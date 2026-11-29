@@ -791,7 +791,7 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU
              'neue Bank ohne Namen (Platzhalter); fremder Automat (4 DM Gebühr).'),
             ('Großbank am Markt [Platzhalter]', lambda l: l.get('ausbau') == 'D' and l['art'] == 'bank' and l.get('gruppe') == 'geschaeftsbank',
              'eine der Banken im Kern um den Markt (Großbank, Platzhalter); Automat an der Tür (fremde Bank).'),
-            ('Postamt [Platzhalter]', lambda l: l.get('ausbau') == 'D' and l['art'] == 'post', 'neues Postamt (Platzhalter, ohne Automat); 1 je 4 824 Bewohner, Fußweg höchstens 2 000 m.'),
+            ('Postamt [Platzhalter]', lambda l: l.get('ausbau') == 'D' and l['art'] == 'post', 'neues Postamt (Platzhalter, ohne Automat); 1 je 6 833 Bewohner (Planziel der Post 1996, WD8), Fußweg höchstens 2 000 m.'),
             ('Bank in der Platte', lambda l: l.get('ausbau') == 'D' and l['art'] == 'bank' and l['viertel'].startswith('Platte'), 'Bank im Erdgeschoss eines Riegels neben der Ladenzeile.'),
             ('Supermarkt [Platzhalter] (Nordvorstadt)', lambda l: l.get('ausbau') == 'D' and l['art'] == 'supermarkt' and l['viertel'] == 'Nordvorstadt',
              'neuer Lebensmittelmarkt im Erdgeschoss (Platzhalter); vorher hatte die Nordvorstadt (31 457 Bewohner) keinen.'),
@@ -807,7 +807,10 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU
             ('Reisebüro [Platzhalter] (Nordvorstadt)', lambda l: l.get('ausbau') == 'D' and l['art'] == 'reisebuero' and l['viertel'] == 'Nordvorstadt',
              'neues Reisebüro (1 je 6 100 Bewohner, Nationalatlas Bd. 10); vorher hatte die Nordvorstadt keines.'),
             ('Gaststätte Platte Ost [Platzhalter]', lambda l: l.get('ausbau') == 'D' and l['art'] == 'kneipe' and l['viertel'] == 'Platte Ost',
-             'Wohngebietszentrum der Platte: Gaststätte, Fleischer, Bäcker (Goldene Kruste), Post im Erdgeschoss der Riegel an der Ladenzeile (WD24).')):
+             'Wohngebietszentrum der Platte: Gaststätte, Fleischer, Bäcker (Goldene Kruste), Post im Erdgeschoss der Riegel an der Ladenzeile (WD24).'),
+            # Lauf 4 (Rundgang über die ganze Stadt, Bauzettel docs/plan/bauzettel-rundgang-ab.md)
+            ('Fußgängerzone (Bekleidung, Fassung 7)', lambda l: l.get('ausbau') == 'D' and l['art'] in ('klamotten', 'schuhe') and '(Fußgängerzone)' in (l.get('strasse') or ''),
+             'Bekleidung und Schuhe zuerst an der Fußgängerzone und am Markt, dann an Haupt- und Sammelstraßen, Gassen erst zuletzt (WD33); vorher lagen 8 von 12 Schuhläden in Gassen.')):
         _l = _erste(_f)
         if not _l: continue
         _x, _y, _b = _vor_laden(_l['id'])
