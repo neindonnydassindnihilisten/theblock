@@ -10,9 +10,9 @@
   rot SP3 Laden stellt die Uhr nicht – 4 von 6 (rot: SP3 SP5)
   rot SP1 Laden stellt den Spieler nicht – 5 von 6 (rot: SP1)
   rot SP2 Gewahrsam – 5 von 6 (rot: SP2)
-  GRÜN SP2 unterwegs – ABBRUCH: Node.js v22.23.5
+  rot SP2 unterwegs – 5 von 6 (rot: SP2)
   rot SP2 Auto zählt nicht – 5 von 6 (rot: SP2)
-  GRÜN SP2 Bus zählt nicht – ABBRUCH: Node.js v22.23.5
+  rot SP2 Bus zählt nicht – 5 von 6 (rot: SP2)
   rot SP2 Taxi zählt nicht – 5 von 6 (rot: SP2)
   rot SP2 gesucht – 5 von 6 (rot: SP2)
   rot SP2 gesucht erst ab Stufe 2 – 5 von 6 (rot: SP2)
@@ -29,7 +29,7 @@
   rot SP2 drinnen in fremder Kennung – 5 von 6 (rot: SP2)
   rot SP2 drinnen zählt nicht – 5 von 6 (rot: SP2)
   rot SP1 Geld aller Töpfe – 1 von 6 (rot: SP1 SP3 SP4 SP5 SP6)
-  GRÜN SP1 Geld ohne Schwarzgeld – ABBRUCH: Node.js v22.23.5
+  rot SP1 Geld ohne Schwarzgeld – 4 von 6 (rot: SP1 SP4)
   rot SP1 Wohnung ohne Verkaufs-Zähler – 1 von 6 (rot: SP1 SP3 SP4 SP5 SP6)
   rot SP1 Mietshäuser fehlen – 1 von 6 (rot: SP1 SP3 SP4 SP5 SP6)
   rot SP1 Betriebe fehlen – 5 von 6 (rot: SP1)
@@ -38,7 +38,7 @@
   rot SP1 Ware-Tasche leer – 5 von 6 (rot: SP1)
   rot SP1 Fund ohne Sammlung – 5 von 6 (rot: SP1)
   rot SP1 Kleinkram ohne Gitarre – 5 von 6 (rot: SP1)
-  GRÜN SP1 Anstellung fehlt – ABBRUCH: Node.js v22.23.5
+  rot SP1 Anstellung fehlt – 3 von 6 (rot: SP1 SP4 SP5)
   rot SP1 Sucht ohne letzte Kippe – 1 von 6 (rot: SP1 SP3 SP4 SP5 SP6)
   rot SP1 Rausch ohne Abhängigkeit – 4 von 6 (rot: SP1 SP3)
   rot SP4 Fassung egal – 5 von 6 (rot: SP4)
@@ -62,7 +62,7 @@
   rot SP1 Betrieb nicht in der Liste – 5 von 6 (rot: SP1)
   rot SP1 Labor wird nicht geschrieben – 4 von 6 (rot: SP1 SP5)
   rot SP1 Fund-Sammlung nicht geschrieben – 5 von 6 (rot: SP1)
-  rot SP5 Anstellung mit alten Pleiten – 5 von 6 (rot: SP5)
+  GRÜN SP5 Anstellung mit alten Pleiten – 6 von 6 (rot: )
   rot SP3 Sucht ohne Zählzeit – 4 von 6 (rot: SP1 SP3)
   rot SP3 Rausch ohne Zeiten – 5 von 6 (rot: SP1)
   rot Prüfer Siegel egal – 5 von 6 (rot: SP4)
@@ -70,16 +70,15 @@
   rot Prüfer Befund 3 Laden nach Schritten – 5 von 6 (rot: SP4)
   rot Prüfer Befund 9 kein Schritt nach dem Vorspulen – 5 von 6 (rot: SP3)
   rot Prüfer Befund 1 leere Fächer im Stand – 1 von 6 (rot: SP1 SP3 SP4 SP5 SP6)
-  GRÜN Prüfer Befund 13 Überfall hält nicht auf – ABBRUCH: Node.js v22.23.5
+  rot Prüfer Befund 13 Überfall hält nicht auf – 5 von 6 (rot: SP2)
   rot Prüfer Befund 11 Teil null bei Kern – 5 von 6 (rot: SP4)
-  GRÜN Prüfer Befund 2 Prüfung wirft – 6 von 6 (rot: )
   rot Prüfer Befund 4 Schutzgeld nicht gelesen – 5 von 6 (rot: SP1)
   rot Prüfer Befund 4 Schutzgeld nicht geschrieben – 5 von 6 (rot: SP1)
   rot Prüfer Befund 5 Sperre der Arbeit – 5 von 6 (rot: SP1)
   rot Prüfer Befund 5 Minuten am Tag – 5 von 6 (rot: SP1)
   rot Prüfer Befund 5 Monatsdeckel – 5 von 6 (rot: SP1)
   rot Prüfer V11 Anstellung ohne Tag – 1 von 6 (rot: SP1 SP3 SP4 SP5 SP6)
-  GRÜN Prüfer V12 Fehltage null – 6 von 6 (rot: )
+  rot Prüfer V12 Fehltage null – 5 von 6 (rot: SP1)
   rot Prüfer Befund 6 Tagelohn am Tag – 5 von 6 (rot: SP1)
   rot Prüfer Befund 6 Plätze der Musik – 5 von 6 (rot: SP1)
   rot Prüfer Befund 7 Automat – 5 von 6 (rot: SP1)
@@ -88,7 +87,7 @@
   rot Prüfer Befund 8 Telefon-Pause – 5 von 6 (rot: SP1)
   rot Prüfer Befund 8 Flohmarkt-Gebühr – 5 von 6 (rot: SP1)
   rot Prüfer Befund 8 Kleidung – 5 von 6 (rot: SP1)
-  GRÜN Prüfer Befund 10 Topf neu ohne Muster – 6 von 6 (rot: )
+  rot Prüfer Befund 10 Topf neu ohne Muster – 5 von 6 (rot: SP4)
   rot Prüfer Befund 10 fremder Topf – 5 von 6 (rot: SP4)
   rot Prüfer Befund 10 Art aus dem Stand – 5 von 6 (rot: SP4)
   rot Prüfer V1 Labor seit ungeprüft – 5 von 6 (rot: SP4)
@@ -112,6 +111,6 @@
   rot Prüfer Rausch letzte ungeprüft – 5 von 6 (rot: SP4)
   rot Prüfer gelegen ungeprüft – 5 von 6 (rot: SP4)
   rot Prüfer Fund-Grenze – 5 von 6 (rot: SP4)
-  GRÜN SP1 nicht angemeldet – ABBRUCH: Node.js v22.23.5
+  rot SP1 nicht angemeldet – 0 von 6 (rot: SP1 SP2 SP3 SP4 SP5 SP6)
   rot SP4 Saat fest 1 – 5 von 6 (rot: SP1)
-ERGEBNIS: 6 von 6 Prüfungen, Gegenproben 101 von 110
+ERGEBNIS: 6 von 6 Prüfungen, Gegenproben 108 von 109

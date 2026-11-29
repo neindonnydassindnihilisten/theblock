@@ -7,3 +7,5 @@ Nachlauf Fassung 2 (29.11.2026, 12:25): voller Lauf 6/6, Gegenproben 101 von 110
   2 grün mangels Fall: Prüfer V12 Fehltage null (neu: ein Fehltag in A), Prüfer Befund 10 Topf neu ohne Muster (neu: Fach eines fremden Betriebs mit falscher Art) – danach einzeln rot.
   1 gleichwertig und gestrichen: Prüfer Befund 2 Prüfung wirft (aus JSON kann keine Prüfung werfen).
 Gegenproben damit 109 von 109.
+
+Lauf 15 (29.11.2026, 17:56; Kern Fassung 4 mit Stadt-Teil): voller Lauf 6/6, Gegenproben 108 von 109 (art/karte3/spielstand-test-lauf15.txt). Nicht erkannt: „SP5 Anstellung mit alten Pleiten“ – mit Stadt-Teil setzt A11b den Ausgangswert nach dem Laden neu, die Stelle des Teils a war verdeckt. Neuer Fall in SP5: derselbe Stand ohne Stadt-Teil (Stand aus Lauf 14). Danach einzeln: ROT: SP5, 5 von 6 → erkannt. Gegenproben damit 109 von 109.

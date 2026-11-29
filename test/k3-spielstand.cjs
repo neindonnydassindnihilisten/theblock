@@ -259,6 +259,9 @@ let A0 = null;   // Welt A mit Besitz, gespeichert (für SP1, SP3, SP5, SP6)
     const { S } = A0, B = welt({ start: S.t }); const L5 = ladeSicher(B, kopie(S)); if (!ok(L5)) f.push('Laden: ' + JSON.stringify(L5));
     // die Anstellung gleich nach dem Laden (später entlässt die Arbeit nach Fehltagen, das ist ihre Regel): Pleiten-Ausgangswert aus der neuen Welt, und sie überlebt den nächsten Schritt
     schritt(B, 1); if (!B.Ar.stelle || B.Ar.stelle.pleiten !== B.Be.S.get(B.Ar.stelle.id).pleiten) f.push('Anstellung: Pleiten-Ausgangswert nicht aus der neuen Welt: ' + JSON.stringify(B.Ar.stelle));
+    // Lauf 15: dasselbe für einen Stand ohne Stadt-Teil (Stand aus Lauf 14) – dort bleiben die Pleiten der frischen Welt, die Stelle muss sie als Ausgangswert nehmen (mit Stadt-Teil setzt A11b sie ohnehin neu)
+    { const J = kopie(S); delete J.stadt; J.siegel = SPK.siegel(J); const B2 = welt({ start: S.t }), r2 = ladeSicher(B2, J); if (!ok(r2)) f.push('Laden ohne Stadt: ' + JSON.stringify(r2));
+      else { schritt(B2, 1); if (!B2.Ar.stelle || B2.Ar.stelle.pleiten !== B2.Be.S.get(B2.Ar.stelle.id).pleiten) f.push('Anstellung (Stand ohne Stadt): Pleiten-Ausgangswert nicht aus der neuen Welt: ' + JSON.stringify(B2.Ar.stelle)); } }
     const lg0 = B.La.lager(WO.id); B.W.laufe(3 * H); if (!(B.La.lager(WO.id) > lg0)) f.push('Labor stellt nach dem Laden nicht her (' + lg0 + ' → ' + B.La.lager(WO.id) + ')');
     if (!B.Q || !B.Q.o.unterschlupfe || !B.Q.o.unterschlupfe().some(u => u.id === WO.id)) f.push('Polizei II kennt die Wohnung nicht als Unterschlupf');
     // Miete im nächsten Spielmonat (bis zum 2. Tag, 0 Uhr – LA14) ins Mietfach
