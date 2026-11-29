@@ -1,0 +1,257 @@
+#!/usr/bin/env python3
+# THE BLOCK – Prüfung Versorgung (AUSBAU-D, Spur D „Stadtdesign“, Paket D1; Auftrag 2026-11-29-1537-stadtdesign; Bauzettel docs/plan/bauzettel-versorgung-ab.md).
+# Misst je Art (Banken, Automaten, Post, Lebensmittelmärkte, Apotheken, Ärzte, Wachen, Telefonzellen, Haltestellen, Schulen, Kirchen):
+#   Anzahl gegen das Soll je Einwohner (Quelle je Zeile in SOLL), Zahl je Viertel, und den FUSSWEG jedes Bewohners auf dem Gehwegnetz (gehwege.json)
+#   von seiner Haustür zur nächsten Stelle dieser Art (Median, 90 %, größter Weg, Anteil über dem Soll-Weg) – gewichtet mit den Bewohnern je Haus.
+# Dazu: Läden je 1 000 Bewohner je Viertel, Telefonzellen ohne Halteplatz bis 40 m (Regel wie src/k3/taxi.js platz_bei), Wohlhabende je Bausatz.
+# Liest nur, ändert nichts. Die Sollwerte stehen in der eigenen Tabelle SOLL (Anhang E Regel 3, F66) – nie aus den Daten oder Kernen abgeleitet.
+# Aufruf: python3 tools/karte3/pruef_versorgung.py [--json aus.json] [--selbsttest]
+#   Rückgabewert 0 = kein Befund, 1 = Befunde (stehen im Bericht), 2 = Prüfung kaputt (Selbsttest rot).
+import json, math, os, sys, collections, heapq
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(ROOT)
+A = 'art/karte3/'
+
+# ---------- Sollwerte mit Quelle (Recherche 29.11.2026, Bauzettel Abschnitt „Quellen“) ----------
+# je: Einwohner je Stelle für die Untergrenze (min) und das Ziel; weg: (Anteil der Bewohner, Meter) – höchstens so weit; median: Meter
+SOLL = {
+ 'bank':        dict(je_min=2455, je_ziel=1863, weg=[(0.9, 1000)], q='Bankstellen neue Länder 2000: 2 455 EW je Bankstelle (Bundesbank, Bankstellenbericht 2000, S. 6); Ziel Bundesgebiet Ende 1996 44 011 Zweigstellen ohne Postbank = 1 je 1 863 (Monatsbericht März 1998, S. 37); Weg: Nahversorgung 500–1 000 m (Thünen 2013) als eigene Wahl übertragen'),
+ 'automat':     dict(je_min=2181, je_ziel=2181, weg=[(0.9, 1000)], q='37 600 Geldautomaten Ende 1996 = 1 je 2 181 EW (Bundesbank Monatsbericht März 1998, S. 37; BIS CPSS Figures 1996, Tab. 6); Weg wie Bank (eigene Wahl)'),
+ 'post':        dict(je_min=6833, je_ziel=4824, weg=[(1.0, 2000)], q='Ende 1996 rund 17 000 Filialen = 1 je 4 824 EW (BT-Drs. 13/6556); Untergrenze Planziel 12 000 = 1 je 6 833 (ebd.); Weg: 2 000-m-Regel (BT-Drs. 13/6687), hier als Fußweg'),
+ 'lebensmittel':dict(je_min=10000, je_ziel=3400, weg=[(0.9, 1000)], median=500, q='Kaufhalle je Einwohner: Rostock-Südstadt 5 Kaufhallen für 17 000 EW = 1 je 3 400 (Magisterarbeit Südstadt 2002, S. 15/23), Berlin-Fennpfuhl 5 für 50 000 = 1 je 10 000 (Untergrenze); Weg: Durchschnitt höchstens 500 m (LWL Nahversorgung 2010), 500–1 000 m (Thünen 2013)'),
+ 'apotheke':    dict(je_min=5000, je_ziel=3873, weg=[(0.9, 1000)], q='21 119 Apotheken 1995 = 1 je 3 873 EW (ABDA ZDF 2024); Rostock 1997 0,2 je 1 000 = 1 je 5 000 (Sozialatlas Rostock, Karte II.3.3); Weg eigene Wahl'),
+ 'arzt':        dict(je_min=1795, je_ziel=1795, weg=[], q='45 687 niedergelassene Allgemein- und praktische Ärzte 31.12.1996 = 1 je 1 795 EW (Bundesärztekammer, Ärztestatistik 1996)'),
+ 'wache':       dict(je_min=52000, je_ziel=52000, weg=[(1.0, 1e8)], q='Hessen nach 2001: 36 Reviere und 80 Stationen für rund 6,1 Mio. EW ≈ 1 Revier oder Station je 52 000 (bpb APuZ „Deutsche Länderpolizeien“; Einwohnerzahl geschätzt) – schwache Quelle, Ost-Zahl nicht gefunden'),
+ 'telefon':     dict(je_min=510, je_ziel=495, weg=[], q='165 100 öffentliche Telefone 1994 = 1 je 495 EW (BT-Drs. 13/5262); „mehr als 160 000“ Mitte der 90er = 1 je 510 (Statista 4415, polizei_daten.py)'),
+ 'haltestelle': dict(je_min=None, je_ziel=None, weg=[(0.9, 800)], q='Fahrgäste laufen ungern mehr als 800 m (Sonnleitner 2014, Uni Stuttgart, Literaturauswertung); VDV-Richtwerte nicht gefunden'),
+ 'kirche':      dict(je_min=None, je_ziel=None, weg=[], q='keine Zahl je Einwohner gefunden (nur gezählt)'),
+ 'grundschule': dict(je_min=3760, je_ziel=3760, weg=[], q='Thüringen 1996/97 660 Grundschulen, rund 1 je 3 760 EW (Thüringer Landesamt für Statistik, Monatsheft 6/1997; Einwohnerzahl geschätzt)'),
+}
+HALTEPLATZ_M = 40          # src/k3/taxi.js R.rand_m (Spielregel, kein Vorbild): Telefonzelle braucht einen Bordsteinplatz bis 40 m
+HALTEPLATZ_ENDE_M = 10     # taxi.js R.ende_m: Plätze näher als 10 m am Anfang/Ende der Spur zählen nicht
+LEBENSMITTEL = ('supermarkt', 'discounter', 'kaufhalle', 'verbrauchermarkt')
+WOHNVIERTEL = ('Altstadt', 'Nordvorstadt', 'Ostvorstadt', 'Bahnhofsviertel', 'Hafenvorstadt mit der Meile', 'Platte West', 'Platte Ost')
+
+
+def lade():
+    D = {}
+    D['W'] = json.load(open(A + 'wirtschaft.json'))
+    D['L'] = json.load(open(A + 'stadt-haeuser/laeden.json'))['laeden']
+    D['G'] = json.load(open(A + 'gehwege.json'))
+    D['N2'] = json.load(open(A + 'npc2-daten.json'))
+    D['GO'] = json.load(open(A + 'geld-orte.json'))
+    D['PD'] = json.load(open(A + 'polizei-daten.json'))
+    D['OE'] = json.load(open(A + 'oepnv-daten.json'))
+    D['TR'] = json.load(open(A + 'tram-daten.json'))
+    D['SN'] = json.load(open(A + 'spurnetz.json'))
+    D['LG'] = json.load(open(A + 'lage.json'))
+    D['H'] = json.load(open(A + 'stadt-haeuser/haeuser.json'))['koerper']
+    return D
+
+
+class Netz:
+    """Gehwegnetz als ungerichteter Graph (Kantenlänge = gehwege.json Spalte 4); Wege mit Dijkstra von allen Stellen einer Art zugleich."""
+    def __init__(self, G):
+        self.P = G['punkte']; self.T = G['tueren']; self.nb = collections.defaultdict(list)
+        for a, b, art, l, *_ in G["kanten"]:
+            l = float(l) if l else math.dist(self.P[a], self.P[b])
+            self.nb[a].append((b, l)); self.nb[b].append((a, l))
+        self.zelle = collections.defaultdict(list)
+        for i, (x, y) in enumerate(self.P): self.zelle[(int(x // 30), int(y // 30))].append(i)
+    def naechster(self, x, y):
+        gx, gy = int(x // 30), int(y // 30)
+        for r in range(0, 40):
+            k = [i for dx in range(-r, r + 1) for dy in range(-r, r + 1) if max(abs(dx), abs(dy)) == r for i in self.zelle.get((gx + dx, gy + dy), ())]
+            if k: return min(k, key=lambda i: (math.dist(self.P[i], (x, y)), i))
+        return None
+    def wege(self, quellen):
+        """kürzester Fußweg von der nächsten Quelle zu jedem Punkt; Quellen: Liste (Punkt, Startlänge)."""
+        d = {}; h = []
+        for q, s in quellen:
+            if q is None: continue
+            if s < d.get(q, 1e18): d[q] = s; heapq.heappush(h, (s, q))
+        while h:
+            s, u = heapq.heappop(h)
+            if s > d[u]: continue
+            for v, l in self.nb[u]:
+                t = s + l
+                if t < d.get(v, 1e18): d[v] = t; heapq.heappush(h, (t, v))
+        return d
+
+
+def stellen(D, Nz):
+    """je Art die Stellen als (Kennung, Viertel, Punkt im Netz, Startlänge, x, y)."""
+    T = Nz.T; LH = D['N2'].get('laden_haus', {}); S = collections.defaultdict(list)
+    def laden_punkt(l):
+        h = LH.get(l['id'])
+        if h and h in T: return T[h], 0.0
+        q = Nz.naechster(l['x'], l['y']); return q, math.dist(Nz.P[q], (l['x'], l['y']))
+    for l in D['W']['laeden']:                          # wirtschaft.json: offene Läden (ohne leere)
+        art = 'lebensmittel' if l['art'] in LEBENSMITTEL else l['art']
+        if art in ('bank', 'post', 'lebensmittel', 'apotheke', 'arzt', 'grundschule', 'kirche'):
+            q, s = laden_punkt(l); S[art].append((l['id'], l['v'], q, s, l['x'], l['y']))
+    for a in D['GO']['automaten']:
+        q = Nz.naechster(a['x'], a['y']); S['automat'].append((a['id'], a['viertel'], q, math.dist(Nz.P[q], (a['x'], a['y'])), a['x'], a['y']))
+    for w in D['PD']['wachen']:
+        S['wache'].append((w['id'], None, w['tuer'], 0.0, w['x'], w['y']))
+    for t in D['PD']['telefone']:
+        S['telefon'].append(('T%d' % t[0], None, t[0], 0.0, t[1], t[2]))
+    for li in D['OE']['linien'] + D['TR']['linien']:
+        for h in li['halte']:
+            x, y = h.get('sx', h['x']), h.get('sy', h['y']); q = Nz.naechster(x, y)
+            S['haltestelle'].append((h['id'], None, q, math.dist(Nz.P[q], (x, y)), x, y))
+    for s in D['LG']['sonderflaechen']:                 # Sonderflächen der Lage: Kirche, Krankenhaus … (Schulen hat die Karte keine)
+        x0, y0, x1, y1 = s['ring']; c = ((x0 + x1) / 2, (y0 + y1) / 2); q = Nz.naechster(*c)
+        art = 'kirche' if 'Kirche' in s['n'] or 'Hospital' in s['n'] else ('grundschule' if 'Schule' in s['n'] else 'sonder:' + s['n'])
+        S[art].append((s['n'], s['viertel'], q, math.dist(Nz.P[q], c) * 0.5, c[0], c[1]))
+    return S
+
+
+def gewichtet(werte):
+    """werte: Liste (Weg, Gewicht) → Median, 90 %, Größtes."""
+    w = sorted(werte); ges = sum(g for _, g in w)
+    if not w or ges <= 0: return None, None, None
+    def q(p):
+        s = 0
+        for x, g in w:
+            s += g
+            if s >= p * ges: return x
+        return w[-1][0]
+    return q(0.5), q(0.9), w[-1][0]
+
+
+def halteplaetze(D):
+    """Bordsteinplätze wie taxi.js: s ≥ 10 m und s ≤ kürzeste Spur der Richtung − 10 m."""
+    R = {r['id']: r for r in D['SN']['richtungen']}
+    def kurz(r): return min(sp['l'] for sp in R[r]['spuren']) if r in R and R[r]['spuren'] else 0
+    return [p for p in D['SN']['parken'] if p['s'] >= HALTEPLATZ_ENDE_M and p['s'] <= kurz(p['richtung']) - HALTEPLATZ_ENDE_M]
+
+
+def messe(D):
+    Nz = Netz(D['G']); S = stellen(D, Nz); W = D['W']
+    bew = sum(h['bw'] for h in W['haeuser']); bv = collections.Counter()
+    for h in W['haeuser']: bv[h['v']] += h['bw']
+    haus_punkt = {}
+    for h in W['haeuser']:
+        haus_punkt[h['id']] = Nz.T[h['id']] if h['id'] in Nz.T else Nz.naechster(h['x'], h['y'])
+    E = dict(bewohner=bew, bewohner_viertel=dict(bv), arten={}, befunde=[])
+    for art, soll in SOLL.items():
+        st = S.get(art, []); n = len(st)
+        r = dict(anzahl=n, quelle=soll['q'])
+        if soll['je_min']:
+            r['soll_min'] = max(1, round(bew / soll['je_min'])); r['soll_ziel'] = max(1, round(bew / soll['je_ziel']))
+            if n < r['soll_min']: E['befunde'].append('%s: %d Stellen, Soll mindestens %d (Ziel %d)' % (art, n, r['soll_min'], r['soll_ziel']))
+        je_v = collections.Counter(v for _, v, *_ in st if v)
+        if any(v for _, v, *_ in st): r['je_viertel'] = {v: je_v.get(v, 0) for v in WOHNVIERTEL if bv.get(v)}
+        if n and (soll['weg'] or soll.get('median')):
+            d = Nz.wege([(q, s) for _, _, q, s, *_ in st])
+            werte = []; je_vw = collections.defaultdict(list); ohne = 0
+            for h in W['haeuser']:
+                x = d.get(haus_punkt[h['id']])
+                if x is None: ohne += h['bw']; x = 1e9
+                werte.append((x, h['bw'])); je_vw[h['v']].append((x, h['bw']))
+            med, p90, mx = gewichtet(werte)
+            r.update(weg_median=round(med), weg_90=round(p90), weg_max=round(mx) if mx < 1e8 else 'kein Weg', ohne_weg=ohne,
+                     weg_viertel={v: [round(x) if x < 1e8 else None for x in gewichtet(je_vw[v])] for v in WOHNVIERTEL if v in je_vw})
+            for anteil, m in soll['weg']:
+                ueber = sum(g for x, g in werte if x > m); r['ueber_%d' % m] = ueber
+                if ueber > (1 - anteil) * bew + 0.5:
+                    E['befunde'].append('%s: %d Bewohner (%.1f %%) haben mehr als %d m Fußweg, Soll höchstens %.0f %%' % (art, ueber, 100 * ueber / bew, m, 100 * (1 - anteil)))
+            if soll.get('median') and med > soll['median']:
+                E['befunde'].append('%s: halber Weg %d m, Soll höchstens %d m' % (art, med, soll['median']))
+        elif not n:
+            r['weg_median'] = 'keine Stelle'
+        E['arten'][art] = r
+    # Telefonzellen ohne Halteplatz bis 40 m
+    HP = halteplaetze(D); zelle = collections.defaultdict(list)
+    for p in HP: zelle[(int(p['x'] // 40), int(p['y'] // 40))].append(p)
+    def platz(x, y):
+        gx, gy = int(x // 40), int(y // 40)
+        return any(math.hypot(p['x'] - x, p['y'] - y) <= HALTEPLATZ_M for dx in (-1, 0, 1) for dy in (-1, 0, 1) for p in zelle.get((gx + dx, gy + dy), ()))
+    ohne_platz = [s[0] for s in S['telefon'] if not platz(s[4], s[5])]
+    E['telefon_ohne_halteplatz'] = len(ohne_platz); E['telefon_ohne_halteplatz_liste'] = ohne_platz
+    if ohne_platz: E['befunde'].append('telefon: %d von %d Zellen ohne Halteplatz bis %d m (dort hält kein gerufenes Taxi)' % (len(ohne_platz), len(S['telefon']), HALTEPLATZ_M))
+    # Läden je 1 000 Bewohner je Viertel (offene Läden aus wirtschaft.json)
+    lv = collections.Counter(l['v'] for l in W['laeden'])
+    E['laeden_je_1000'] = {v: round(1000 * lv[v] / bv[v], 1) for v in WOHNVIERTEL if bv.get(v)}
+    E['laeden_gesamt'] = len(W['laeden'])
+    # Wohlhabende: Häuser, Bewohner und Bausatz (aus haeuser.json, Vorderhaus)
+    bs = {}
+    for k in D['H']:
+        if k.get('bausatz') and k['teil'] in ('vorder', 'riegel', 'hochhaus'): bs.setdefault(k['haus'], k['bausatz'])
+    wh = [h for h in W['haeuser'] if h['s'] == 'wohlhabend']
+    E['wohlhabend'] = dict(haeuser=len(wh), bewohner=sum(h['bw'] for h in wh), je_viertel=dict(collections.Counter(h['v'] for h in wh)),
+                           je_bausatz=dict(collections.Counter(bs.get(h['id'], '?') for h in wh)), bewohner_je_haus_median=sorted(h['bw'] for h in wh)[len(wh) // 2] if wh else None)
+    E['stellen'] = {a: [[s[0], s[1], round(s[4], 1), round(s[5], 1)] for s in v] for a, v in S.items() if a in SOLL}
+    return E
+
+
+def kurz(v): return {'Platte West': 'PlatteW', 'Platte Ost': 'PlatteO'}.get(v, v.split(' ')[0])
+
+
+def bericht(E):
+    z = ['PRÜFUNG VERSORGUNG (tools/karte3/pruef_versorgung.py) – Bewohner %d' % E['bewohner'],
+         'Bewohner je Viertel: ' + ', '.join('%s %d' % (v, n) for v, n in sorted(E['bewohner_viertel'].items(), key=lambda t: -t[1])), '']
+    z.append('%-13s %6s %9s %9s %8s %8s %9s  %s' % ('Art', 'Zahl', 'Soll min', 'Soll Ziel', 'Weg 50%', 'Weg 90%', 'Weg max', 'je Viertel'))
+    for a, r in E['arten'].items():
+        jv = ', '.join('%s %d' % (kurz(v), n) for v, n in (r.get('je_viertel') or {}).items())
+        z.append('%-13s %6d %9s %9s %8s %8s %9s  %s' % (a, r['anzahl'], r.get('soll_min', '–'), r.get('soll_ziel', '–'), r.get('weg_median', '–'), r.get('weg_90', '–'), r.get('weg_max', '–'), jv))
+    z.append('')
+    z.append('Weg je Viertel (Median / 90 % / max, Meter Fußweg):')
+    for a, r in E['arten'].items():
+        if r.get('weg_viertel'): z.append('  %-12s ' % a + ' · '.join('%s %s/%s/%s' % (kurz(v), *x) for v, x in r['weg_viertel'].items()))
+    z.append('')
+    z.append('Läden je 1 000 Bewohner (offene Läden, %d): ' % E['laeden_gesamt'] + ', '.join('%s %.1f' % (v, x) for v, x in E['laeden_je_1000'].items()))
+    z.append('Telefonzellen ohne Halteplatz bis %d m: %d' % (HALTEPLATZ_M, E['telefon_ohne_halteplatz']))
+    w = E['wohlhabend']; z.append('Wohlhabende: %d Häuser, %d Bewohner, je Viertel %s, je Bausatz %s, Bewohner je Haus (Median) %s' % (w['haeuser'], w['bewohner'], w['je_viertel'], w['je_bausatz'], w['bewohner_je_haus_median']))
+    z.append('')
+    z.append('Quellen der Sollwerte:')
+    for a, r in E['arten'].items(): z.append('  %s: %s' % (a, r['quelle']))
+    z.append('')
+    z.append('BEFUNDE: %d' % len(E['befunde']))
+    z += ['  - ' + b for b in E['befunde']]
+    return '\n'.join(z)
+
+
+def selbsttest(D):
+    """Gegenproben an Kopien der Daten: jede muss einen Befund mehr (oder einen anderen Wert) erzeugen als der unveränderte Stand."""
+    import copy
+    E0 = messe(D); b0 = set(E0['befunde']); rot = []
+    def prob(name, f, erwartet):
+        D2 = copy.deepcopy(D); f(D2); E = messe(D2); neu = [b for b in E['befunde'] if b not in b0]
+        ok = any(erwartet in b for b in neu); rot.append((name, ok, neu[:2])); return ok
+    # 1. alle Banken weg → Befund Bank (Anzahl)
+    prob('Banken entfernt', lambda d: d['W'].__setitem__('laeden', [l for l in d['W']['laeden'] if l['art'] != 'bank']), 'bank: 0 Stellen')
+    # 2. alle Telefonzellen auf eine Stelle ohne Bordstein (Hofweg) → mehr ohne Halteplatz
+    def tel(d):                                         # alle Zellen an die Stelle einer Zelle, die schon keinen Platz hat (aus dem Ausgangsstand)
+        t0 = next(t for t in d['PD']['telefone'] if 'T%d' % t[0] in E0['telefon_ohne_halteplatz_liste'])
+        d['PD']['telefone'] = [list(t0) for _ in d['PD']['telefone']]
+    prob('Telefonzellen an eine Stelle ohne Platz', tel, 'telefon: 162 von 162 Zellen ohne Halteplatz')
+    # 3. Weg: die einzige Post ans äußerste Ende → Weg-Befund Post 2 000 m
+    def post(d):
+        far = max(range(len(d['G']['punkte'])), key=lambda i: d['G']['punkte'][i][0] + d['G']['punkte'][i][1])
+        for l in d['W']['laeden']:
+            if l['art'] == 'post': l['x'], l['y'] = d['G']['punkte'][far]; d['N2']['laden_haus'].pop(l['id'], None)
+    prob('Post ans Ende der Stadt', post, 'post: ')
+    # 4. Bewohner verdoppeln → Soll steigt, Telefonzellen zu wenige
+    def doppelt(d):
+        for h in d['W']['haeuser']: h['bw'] *= 2
+    prob('Bewohner verdoppelt', doppelt, 'telefon: 162 Stellen, Soll mindestens 324')
+    # 5. Netz zerschneiden: Kanten um die Lebensmittelmärkte entfernen → Weg länger oder kein Weg
+    def schnitt(d):
+        ids = {l['id'] for l in d['W']['laeden'] if l['art'] in LEBENSMITTEL}; T = d['G']['tueren']; LH = d['N2']['laden_haus']
+        pk = {T[LH[i]] for i in ids if LH.get(i) in T}
+        d['G']['kanten'] = [e for e in d['G']['kanten'] if e[0] not in pk and e[1] not in pk]
+    prob('Lebensmittelmärkte abgeschnitten', schnitt, 'lebensmittel: halber Weg')
+    return rot
+
+
+if __name__ == '__main__':
+    D = lade()
+    if '--selbsttest' in sys.argv:
+        R = selbsttest(D)
+        for n, ok, neu in R: print('%s %-35s %s' % ('✔' if ok else '✘', n, neu))
+        print('SELBSTTEST: %d von %d Gegenproben erkannt' % (sum(1 for r in R if r[1]), len(R)))
+        sys.exit(0 if all(r[1] for r in R) else 2)
+    E = messe(D); print(bericht(E))
+    if '--json' in sys.argv: json.dump(E, open(sys.argv[sys.argv.index('--json') + 1], 'w'), ensure_ascii=False, indent=1)
+    sys.exit(1 if E['befunde'] else 0)
