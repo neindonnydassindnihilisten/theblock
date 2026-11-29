@@ -152,3 +152,8 @@ Bestätigt: Lesart „Ermittlung vor Fahndung Stufe 1“ („Stimmt“). Nicht g
 - **Polizei während der Ermittlung:** „Mischung aus deinem Vorschlag 1 und 3“ – eine Streife fährt zum gemeldeten Ort und schaut sich um; trifft sie den Spieler nach der Beschreibung, spricht sie ihn an und kontrolliert ihn (Taschen); bei verdächtigem Verhalten oder Gefundenem wird es Stufe 1 oder Festnahme, sonst passiert nichts.
 - **Verfall:** „Einige Spielstunden“ ohne neue Hinweise; neue Hinweise verlängern.
 - **Anzeige:** dezent sichtbar – eigenes Zeichen vor den Sternen (Design vom Projektinhaber, bis dahin Platzhalter).
+- **Zweite Runde (29.11., 21:5x):**
+  - **Fund bei der Kontrolle nach Art:** Werkzeug und Sturmhaube nur Hinweis in der Akte (legal zu kaufen); Schusswaffe, Ware, große Beute: Festnahme bzw. Stufe 1, wenn man flieht.
+  - **Entziehen:** „Beides. Man sollte bevor es zu irgendwas kommt aber einfach den Ort verlassen können und der Gefahr entgehen“ – Weglaufen oder Wegfahren aus einer laufenden Kontrolle gibt Stufe 1; Bestechen geht mit Risiko (wie bei Zeugen, NPC II); **vorher** (Streife noch unterwegs oder sucht nur) kann man einfach den Ort verlassen, ohne Folgen.
+  - **Dauer:** 3 Spielstunden ohne neue Hinweise (rund 6 echte Minuten).
+  - **Sturmhaube hilft teilweise:** wer nur vermummt gesehen wurde, ist nach dem Abnehmen nur über Statur und Kleidung erkennbar; Kleidung wechseln plus Sturmhaube ab macht schwer erkennbar (passt zu „Maske hilft nur teilweise“, Fragerunde Überfälle 29.11.).
