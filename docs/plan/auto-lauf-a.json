@@ -1,9 +1,9 @@
 {
- "status": "frei",
- "start": "2026-11-29T09:43:53+01:00",
- "herzschlag": "2026-11-29T12:34:14+01:00",
+ "status": "läuft",
+ "start": "2026-11-29T12:46:23+01:00",
+ "herzschlag": "2026-11-29T12:46:23+01:00",
  "auftrag": "2026-11-29-0943-ausbau-a",
- "paket": "–",
+ "paket": "A11b / A7 / A12 (Prüfung)",
  "erledigt": [
   "A1",
   "A2",
