@@ -27381,7 +27381,7 @@
        "art": "datei",
        "datei": "art/karte3/ausbau-b/b8-test.txt",
        "enthaelt": [
-        "ERGEBNIS: 12 von 12 Prüfungen, Gegenproben 75 von 75 rot"
+        "ERGEBNIS: 12 von 12 Prüfungen, Gegenproben 74 von 74 rot"
        ]
       }
      ]
@@ -27449,7 +27449,7 @@
     "f1": "Daten: Laden L002 autohaendler (wirtschaft.json, Öffnungszeiten), L237 Werkstatt mit Tuning im Platzhalter-Namen, 6 972 Bordsteinplätze (44 bis 60 m vom Händler, rund die Hälfte frei), preise.json auto/tuning/reparatur, fahrzeuge.json im_spiel/laenge_m/breite_m/masse_kg, alt/40-world.js nitro.",
     "f2": "Annahmen A1–A6 im Bauzettel, je an Daten oder Code geprüft (Abstände gerechnet, autoklau.js, geld.js, gesamt.js gelesen).",
     "f3": "Ursache statt Stelle: eigene Wagen als Einträge in B6 (eine Art stehender Wagen, keine zweite), Zustand und Tuning am Wagen-Objekt (überleben Holen und Reparatur), Panzer im Kern Schaden statt in der Probe; LB23, LB24.",
-    "f4": "Prüfung test/k3-autohaendler.cjs vor dem Kern (Ausgangswert 0 von 12), Gegenproben test/k3-autohaendler-mutationen.cjs (75), Ladetest test/k3-autohaendler-welt.cjs mit Gegenprobe an der Gamedesign-Probe.",
+    "f4": "Prüfung test/k3-autohaendler.cjs vor dem Kern (Ausgangswert 0 von 12), Gegenproben test/k3-autohaendler-mutationen.cjs (74), Ladetest test/k3-autohaendler-welt.cjs mit Gegenprobe an der Gamedesign-Probe.",
     "f5": "Bild aus Sicht der Figur: Sprungpunkte „Test: Verkehr B – Autohändler (Kaufen und Holen)“ und „Test: Verkehr B – Tuning (Werkstatt)“; Bildschirmfoto b8_welt_tuner.png im Arbeitsordner des Ladetests; der Projektinhaber sieht es beim Zusammenführen.",
     "f6": "Kleinster Schritt: neuer Kern, abschaltbar über gesamt.js (M.AH) und welt3.py; autoklau.js und schaden.js nur an markierten Stellen; nicht angefasst: Hauptspieldatei (byte-gleich), verkehr.js, geld.js, wirtschaft.js, fahren.js, npc.js, polizei*.js, Motor, alt/."
    },

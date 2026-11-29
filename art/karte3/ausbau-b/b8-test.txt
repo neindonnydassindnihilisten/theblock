@@ -1,0 +1,90 @@
+=== Prüfung Autohändler B8 (test/k3-autohaendler.cjs) ===
+  ✔ H1 Angebot – rostlaube 900, kiste 6500, boombox_van 14000, schlitten 48000, turbo_gt 125000 · Länge, Breite (Katalog), Modell, Preis am Wagen
+  ✔ H2 Kaufen – 39 m: gekauft, 900 DM sauber vom Bargeld in die Kasse L002 · 41 m: zu_weit · im Wagen: im_auto · Sonntag 14 Uhr: geschlossen · Samstag 14 Uhr: geschlossen · Montag 6:54: geschlossen · Montag 18:06: geschlossen · nur Schwarzgeld: zu_wenig · zu wenig sauber: zu_wenig · unbekanntes Modell: unbekannt · im Gewahrsam (frei() wie B6, Befund 7): gewahrsam · Händler pleite (Betriebe, Befund 10): geschlossen · Samstag 12 Uhr: offen · 12 Wagen, der 13.: voll
+  ✔ H3 Stellplatz – B6769 (31.2 m), B6768 (31.2 m), gesperrt · alle belegt bis auf einen (59.9 m): dort · kein Platz frei: kein_platz, nichts bezahlt · Parkverbot am nächsten: der übernächste (B6768)
+  ✔ H4 Einsteigen – F: eigen, eingestiegen ohne Dauer · keine Tat, kein Alarm
+  ✔ H5 Bleibt – B6: höchstens 4 fremde, die 5 eigenen zählen nicht · 400 m weg, 10 Spielminuten: alle 5 eigenen da · nie gesucht
+  ✔ H6 Holen – steht am Händler: bleibt stehen · 300 m weg gelassen, geholt: am Stellplatz, 0 DM, Zustand 70 % und Tuning bleiben · drin: nein · 42 m: zu_weit · im Gewahrsam: nein · anderswo im Blick: im_blick · kein Platz frei: kein_platz · auf der Spur gelassen (stehender Wagen im Verkehr), geholt: dort fort · Sonntag: geschlossen
+  ✔ H7 Wrack – Wrack im Blick bleibt (5 s) · 70 m weg, außer Sicht: abgeschleppt, in der Garage kaputt · beschädigt (50 %) außer Sicht: bleibt · 130 DM: zu_wenig · repariert und geholt: 140 DM (15 % von 900, auf 10 DM), Schwarzgeld zuerst, 100 %, Tuning bleibt · Wrack im Blick am Händler: 140 DM, repariert · Turbo GT: 18750 DM
+  ✔ H8 Farbe – Farbe 3 → 6 (Lackierer) bleibt nach dem Holen · auch nach der Reparatur
+  ✔ H9 Tuning – Stufen der Reihe nach, Preise aus preise.json, schwarz zuerst, Kasse L237; Fahrwerte Spitze 1.21, Zug 1.42, Bremse 1.36, Nitro · Panzer an der Wand: Schaden 11.70 / 6.22 (ohne 15.0) · gegen 1 300 kg: 12.57 / 6.37 · Masse 1120 / 1240 kg · fremder Wagen: tunbar, Panzer wirkt · Turbo GT: Nitro ab Werk, Tuner: voll · geklauter Turbo GT: Nitro ab Werk · zu Fuß: zu_fuss · fährt 3 m/s: faehrt · 32 m: zu_weit · Sonntag: geschlossen · 600 DM für 640: zu_wenig
+  ✔ H10 Gleichlauf – ohne eigenen Wagen: 3028031120 = ohne Kern · mit Kauf gleich, Besitz in der Prüfsumme
+  ✔ H11 Langlauf – saat 201: 3 Wagen gefahren, geholt, 30 Spielminuten am Stellplatz, alle da · saat 202: 3 Wagen gefahren, geholt, 30 Spielminuten am Stellplatz, alle da · saat 203: 3 Wagen gefahren, geholt, 30 Spielminuten am Stellplatz, alle da
+  ✔ H12 Unberührt – npc.js, polizei.js, polizei2.js, fuss.js, fahren.js, geld.js, wirtschaft.js, Motor unverändert; verkehr.js, verkehrsleute.js, polizeiwagen.js, autoklau.js, schaden.js wie test/k3-stand-b.json
+ERGEBNIS: 12 von 12 Prüfungen
+Gegenproben (74), unveränderter Kern: ROT: „“ (leer – richtig)
+  ✔ M01 13 statt 12 Wagen (autohaendler.js) – rot: H2
+  ✔ M02 Kaufen bis 45 statt 40 m (autohaendler.js) – rot: H2,H6
+  ✔ M03 Stellplatz bis 80 statt 60 m (autohaendler.js) – rot: H3
+  ✔ M05 auf 1 statt 10 DM (autohaendler.js) – rot: H7
+  ✔ M06 Tuner bis 35 statt 30 m (autohaendler.js) – rot: H9
+  ✔ M07 steht bis 5 statt 1 m/s (autohaendler.js) – rot: H9
+  ✔ M08 Motor 2 statt 3 Stufen (autohaendler.js) – rot: H9
+  ✔ M09 Panzer 1 statt 2 Stufen (autohaendler.js) – rot: H9
+  ✔ M10 Spitze 0,08 statt 0,07 (autohaendler.js) – rot: H9
+  ✔ M11 Zug 0,07 statt 0,14 (autohaendler.js) – rot: H9
+  ✔ M12 Bremse 0,12 statt 0,18 (autohaendler.js) – rot: H9
+  ✔ M13 Haftung 0,14 statt 0,12 (autohaendler.js) – rot: H9
+  ✔ M14 Lenkung 0,12 statt 0,07 (autohaendler.js) – rot: H9
+  ✔ M15 Nitro ohne Wirkung (autohaendler.js) – rot: H9
+  ✔ M16 Kaufen im Auto (autohaendler.js) – rot: H2
+  ✔ M17 Kaufen auch geschlossen (autohaendler.js) – rot: H2
+  ✔ M18 kein Höchststand (autohaendler.js) – rot: H2
+  ✔ M19 Kauf mit Schwarzgeld (autohaendler.js) – rot: H2
+  ✔ M20 Kauf ohne freien Platz (autohaendler.js) – rot: H3
+  ✔ M21 weitester statt nächster Platz (autohaendler.js) – rot: H3
+  ✔ M22 Platz trotz Belegung (autohaendler.js) – rot: H3
+  ✔ M23 Platz im Parkverbot (autohaendler.js) – rot: H3
+  ✔ M24 Platz erst im nächsten Schritt gesperrt (autohaendler.js) – rot: H3
+  ✔ M25 nicht in B6 aufgenommen (autohaendler.js) – rot: H4,H5
+  ✔ M26 Kasse des Tuners statt des Händlers (autohaendler.js) – rot: H2
+  ✔ M27 Länge fest 4,3 m (autohaendler.js) – rot: H1
+  ✔ M28 Modell nicht am Wagen (autohaendler.js) – rot: H1,H9
+  ✔ M29 kein Ereignis auto_gekauft (autohaendler.js) – rot: H2
+  ✔ M30 Holen auch drin (autohaendler.js) – rot: H6
+  ✔ M31 Holen bis 45 m (autohaendler.js) – rot: H6
+  ✔ M32 Holen auch geschlossen (autohaendler.js) – rot: H6
+  ✔ M33 Holen kostet 10 DM (autohaendler.js) – rot: H6
+  ✔ M34 Reparatur nur mit sauberem Geld (autohaendler.js) – rot: H7
+  ✔ M35 Reparatur ohne Zustand 100 (autohaendler.js) – rot: H7
+  ✔ M36 Eintrag bleibt kaputt (autohaendler.js) – rot: H7
+  ✔ M37 Holen setzt den Zustand neu (autohaendler.js) – rot: H6
+  ✔ M38 Holen setzt die Farbe neu (autohaendler.js) – rot: H8
+  ✔ M39 alter Wagen bleibt stehen (autohaendler.js) – rot: H6
+  ✔ M40 kein Ereignis auto_geholt (autohaendler.js) – rot: H6
+  ✔ M41 Wrack auch im Blick fort (autohaendler.js) – rot: H7
+  ✔ M42 Wrack nie abgeschleppt (autohaendler.js) – rot: H7
+  ✔ M43 abgeschleppt, aber nicht kaputt (autohaendler.js) – rot: H7
+  ✔ M44 kein Ereignis auto_abgeschleppt (autohaendler.js) – rot: H7
+  ✔ M45 Tuning zu Fuß (autohaendler.js) – rot: H9
+  ✔ M46 Tuning nur am eigenen Wagen (autohaendler.js) – rot: H9
+  ✔ M47 Tuning im Fahren (autohaendler.js) – rot: H9
+  ✔ M48 Tuning auch geschlossen (autohaendler.js) – rot: H9
+  ✔ M49 Tuning nur mit sauberem Geld (autohaendler.js) – rot: H9
+  ✔ M50 Preis der nächsten Stufe (autohaendler.js) – rot: H9
+  ✔ M51 Kasse des Händlers statt des Tuners (autohaendler.js) – rot: H9
+  ✔ M52 Fahrwerte nicht nachgeführt (autohaendler.js) – rot: H9
+  ✔ M53 Stufe springt um 2 (autohaendler.js) – rot: H9
+  ✔ M54 Besitz nicht in der Prüfsumme (autohaendler.js) – rot: H10
+  ✔ M55 Kern ohne Wagen in der Prüfsumme (autohaendler.js) – rot: H10
+  ✔ M64 Kaufen ohne frei() (autohaendler.js) – rot: H2
+  ✔ M65 Betriebe nicht gefragt (autohaendler.js) – rot: H2
+  ✔ M66 Wrack im Blick kostenlos (autohaendler.js) – rot: H7
+  ✔ M67 am Händler trotzdem versetzt (autohaendler.js) – rot: H6
+  ✔ M68 im Blick versetzt (autohaendler.js) – rot: H6
+  ✔ M69 Holen ohne Platz (autohaendler.js) – rot: H6
+  ✔ M70 Breite nach Länge statt Katalog (autohaendler.js) – rot: H1
+  ✔ M71 Reparatur-Anteil der Daten nicht gelesen (autohaendler.js) – rot: H7
+  ✔ M72 kein Nitro ab Werk (autohaendler.js) – rot: H9
+  ✔ M73 Tuner baut Nitro ab Werk noch einmal ein (autohaendler.js) – rot: H9
+  ✔ M74 Holen ohne frei() (autohaendler.js) – rot: H6
+  ✔ M75 Panzer ohne Haltbarkeit ab Stufe 2 (schaden.js) – rot: H9
+  ✔ M56 eigene Wagen fort ab 250 m (autoklau.js) – rot: H5
+  ✔ M57 eigene zählen bei höchstens 4 (autoklau.js) – rot: H5
+  ✔ M58 eigener Wagen gesucht (autoklau.js) – rot: H5
+  ✔ M59 eigener Wagen angezeigt (autoklau.js) – rot: H5
+  ✔ M60 Panzer 0,20 statt 0,22 (schaden.js) – rot: H9
+  ✔ M61 Panzer-Masse 0,10 statt 0,12 (schaden.js) – rot: H9
+  ✔ M62 Panzer ohne Wirkung auf den Schaden (schaden.js) – rot: H9
+  ✔ M63 Panzer ohne Wirkung auf die Masse (schaden.js) – rot: H9
+ERGEBNIS: 12 von 12 Prüfungen, Gegenproben 74 von 74 rot
