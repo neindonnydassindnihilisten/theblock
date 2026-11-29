@@ -94,6 +94,7 @@ const AUSSEN_Y = r => r.tueren[0].aussen.y;
   // Treppe auf 1 mm: Fuß und Richtung stehen in den Daten auf 3 Nachkommastellen (der Kern projiziert auf die gerundete Richtung)
   for (const r of R) for (const t of r.treppen) for (let s = 0.02; s <= t.l - 0.02; s += 0.25) { const x = t.a[0] + t.d[0] * s, z = t.a[1] + t.d[1] * s, soll = t.y0 + (t.y1 - t.y0) * s / t.l; n++; const y = W.boden(x, z, soll); if (y === null || Math.abs(y - soll) > 1e-3) f.push(r.id + ' Treppe bei ' + s.toFixed(2) + ' m: ' + y + ' statt ' + soll.toFixed(3)); }
   if (W.boden(LA.tueren[0].aussen.x, LA.tueren[0].aussen.z, LA.tueren[0].aussen.y) !== null) f.push('vor dem Laden liefert der Boden innen etwas (Raum schwebt über der Straße)');
+  { const [mx, mz] = mitte(LA.umriss); if (W.boden(mx, mz, undefined) !== null || W.boden(mx, mz, LA.tueren[0].aussen.y) !== null) f.push('unter dem Schnitt-Raum (Straßenhöhe, auch ohne Bezug) liefert der Boden den Raum'); }
   pruef(PRUEF[1], !f.length && n > 1000, f.length ? f : [n + ' Punkte auf allen Böden und Treppen tragen (Raster ' + SOLL.raster_m + ' m, ±0,2 m), unter der Empore unten']);
 }
 
@@ -128,8 +129,10 @@ const AUSSEN_Y = r => r.tueren[0].aussen.y;
   const g = gaenger(W, t.a[0] - t.d[0] * .8, t.a[1] - t.d[1] * .8, y0, AUSSEN_Y(KH));
   g.richtung(t.a[0] + t.d[0] * (t.l + 1.2), t.a[1] + t.d[1] * (t.l + 1.2), 12);
   const oben = Math.abs(g.y - y1) < 1e-6; if (!oben) f.push('über die Treppe nicht auf die Empore (Höhe ' + g.y.toFixed(2) + ')');
+  W.schritt(SOLL.dt, { x: g.x, z: g.z, y: g.y, blick: 0, auto: false }); if (W.zustand().ebene !== 1) f.push('oben nicht Ebene 1, sondern ' + W.zustand().ebene);
   // wieder hinunter
   g.richtung(t.a[0] - t.d[0] * .8, t.a[1] - t.d[1] * .8, 12); if (Math.abs(g.y - y0) > 1e-6) f.push('über die Treppe nicht wieder hinunter (Höhe ' + g.y.toFixed(2) + ')');
+  W.schritt(SOLL.dt, { x: g.x, z: g.z, y: g.y, blick: 0, auto: false }); if (W.zustand().ebene !== 0) f.push('unten nicht Ebene 0');
   // ohne Treppe: Zufallswege unten und oben (fester Zufall), jeder Wechsel der Ebene muss auf der Treppe geschehen
   let s = 12345; const zuf = () => (s = (Math.imul(s, 1103515245) + 12345) >>> 0) / 4294967296;
   const aufTreppe = (x, z) => KH.treppen.some(q => imPoly(x, z, q.p));
@@ -211,14 +214,20 @@ function kameraSchulter(W, x, z, y, gier, neig) {     // wie zeichne() im Motor 
   // Motor: Höhe mindestens bodenY(ex, ez, steht) + 0,35; danach der Haken der Probe (__innenKamY)
   return { eye, f: r, rechts };
 }
+function decke(r, x, z, y) {     // eigene Rechnung aus den Daten (F66): Unterseite der Empore, Traufe der Hülle, Decke des Schnitt-Raums – die niedrigste über y
+  let d = null; const nimm = v => { if (v > y && (d === null || v < d)) d = v; };
+  for (const b of r.boeden) if (b.ebene > 0 && imPoly(x, z, b.p)) nimm(b.y - r.empore_dicke);
+  if (r.decke) nimm(r.decke.y0); if (r.huelle) for (const h of r.huelle) if (imPoly(x, z, h.p)) nimm(h.oben);
+  return d;
+}
 function durchWand(W, r, eye, f, rechts, fov) {      // Ecken der Nahebene und Strahlen dorthin: liegt ein Punkt in einer Wand, hinter einer Decke oder außerhalb?
   const hh = SOLL.near * Math.tan(fov / 2), hw = hh * SOLL.seiten, oben = [rechts[1] * f[2] - rechts[2] * f[1], rechts[2] * f[0] - rechts[0] * f[2], rechts[0] * f[1] - rechts[1] * f[0]];
   const up = oben[1] < 0 ? oben.map(v => -v) : oben;
   for (const sx of [-1, 0, 1]) for (const sy of [-1, 0, 1]) for (const t of [.25, .5, .75, 1]) {
     const p = [0, 1, 2].map(i => eye[i] + (f[i] * SOLL.near + rechts[i] * sx * hw + up[i] * sy * hh) * t);
     if (t === .25 && sx === 0 && sy === 0 && !imPoly(eye[0], eye[2], r.umriss)) return 'Kamera außerhalb des Raums';   // draußen hinter der Tür sehen ist erlaubt (offene Tür); Wände fangen die Proben darunter
-    for (const k of r.koerper) if (k.art === 'wand' && p[1] >= k.y0 && p[1] <= k.y1 && imPoly(p[0], p[2], k.p)) return 'in der Wand';
-    const d = W.decke(p[0], p[2], eye[1]); if (d !== null && p[1] > d) return 'über der Decke (' + d.toFixed(2) + ')';   // Decke = nächste Fläche über dem Auge
+    for (const k of r.koerper) if ((k.art === 'wand' || k.art === 'treppe') && p[1] >= k.y0 && p[1] <= k.y1 && imPoly(p[0], p[2], k.p)) return k.art === 'wand' ? 'in der Wand' : 'in der Treppenwange';
+    const d = decke(r, p[0], p[2], eye[1]); if (d !== null && p[1] > d) return 'über der Decke (' + d.toFixed(2) + ')';   // Decke = nächste Fläche über dem Auge
     const b = W.boden(p[0], p[2], eye[1] - 1.5); if (b !== null && p[1] < b - .01) return 'unter dem Boden';
   }
   return null;
@@ -250,6 +259,7 @@ function durchWand(W, r, eye, f, rechts, fov) {      // Ecken der Nahebene und S
         if (e1) f.push(r.id + ' Schulter auf der Treppe bei ' + sd.toFixed(1) + ' m, Gier ' + gier.toFixed(2) + ' Neig ' + neig + ': ' + e1);
         const e2 = durchWand(W, r, [x, y + SOLL.ego_hoehe, z], c.f, c.rechts, SOLL.fov_ego); if (e2) f.push(r.id + ' Brust auf der Treppe bei ' + sd.toFixed(1) + ' m: ' + e2); } }
     // draußen: nichts ausgeblendet
+    if (r.art === 'schnitt') { const [mx, mz] = mitte(r.umriss); W.schritt(SOLL.dt, { x: mx, z: mz, y: r.tueren[0].aussen.y, blick: 0, auto: false }); if (W.zustand().drinnen) f.push(r.id + ': auf Straßenhöhe unter dem Raum gilt als drinnen'); }
     const t = r.tueren[0]; W.schritt(SOLL.dt, { x: t.aussen.x + t.n[0] * 3, z: t.aussen.z + t.n[1] * 3, y: t.aussen.y, blick: 0, auto: false });
     for (const m of [0, 1, 2, 4]) if (W.schnittHoehe(m, t.aussen.y) !== Infinity || W.dachAus(m)) f.push(r.id + ': draußen blendet Sicht ' + m + ' aus');
   }
