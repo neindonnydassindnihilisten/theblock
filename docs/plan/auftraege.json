@@ -26990,7 +26990,29 @@
      "nr": 7,
      "text": "Reisebüros tragen sich im Modell (in Not höchstens die Hälfte) – Bauzettel D6b Annahme 3",
      "status": "offen",
-     "fehlt": "14 von 14 Reisebüros in Not; Halbierung nicht mehr gebaut (Zeit), nächster Lauf"
+     "fehlt": "Gemessen in Lauf 4 (art/karte3/probe-versorgung/reisebueros-not-d.txt): schon am Stand f9005ac 4 von 4 Reisebüros in Not; nach der Tabelle des Kerns tragen sich höchstens 2 für die ganze Stadt. Halbieren hilft nicht (WD32); Ursache im Kern Wirtschaft I (Nachfrage 2,31 DM/Kopf/Monat, Fixkosten 9 900 DM) – Spur D ändert keine Kerne: Aufgabe für den Zusammenführ-Lauf, Frage (h)."
+    },
+    {
+     "nr": 8,
+     "text": "Reisebüros in Not: Ursache gemessen (alter Stand gegen Fassung 6b), Entscheidung aufgeschrieben (WD32), Aufgabe für den Kern im Kurzstand",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-versorgung/reisebueros-not-d.txt",
+       "enthaelt": [
+        "4 von 4 Reisebüros in Not",
+        "WD32"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-d.md",
+       "enthaelt": [
+        "WD32"
+       ]
+      }
+     ]
     }
    ],
    "gelesen": {
@@ -27048,7 +27070,7 @@
     "vorbild": "keine Kartenvorbilder in art/vorbilder/; SB10 und die Quellen des Bauzettels bauzettel-antworten-ab.md"
    },
    "probe_okay": "„Das ist das Okay für Bau, Proben und Tests dieser Spur.“ und die Antworten b, c, d, f (Projektinhaber, 29.11.2026, 15:29 und 18:4x, in der geplanten Aufgabe) – kein eigenes Okay zur Probe; der zweite Prüfer lief über Fassung 5 als Probe vor Fassung 6.",
-   "fehlt": "Reisebüros in Not (Anforderung 7); Prüfungen anderer Kerne mit Befunden (Kurzstand); Grundschulen (Karten-Chat)"
+   "fehlt": "Reisebüros in Not (Anforderung 7: Ursache im Kern Wirtschaft I, gemessen, WD32 – Aufgabe Zusammenführ-Lauf); Prüfungen anderer Kerne mit Befunden (Kurzstand); Grundschulen (Karten-Chat)"
   }
  ]
 }
