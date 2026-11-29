@@ -360,7 +360,8 @@ if (will('N15')) {
     // er wartet wie vor einer Zone der Gegenrichtung: ein Hindernis (Kreis n15_r m) n15_h m vor seiner Nase auf seiner Linie, nach t s weg – sein Höchsttempo bleibt (er will fahren)
     const H = punktE(lin(e.r, e.i), a.d + SOLL.n15_h), los = (k, A, V) => { if (k === 0) V.hindernisse = [{ x: H[0], y: H[1], r: SOLL.n15_r }]; if (k === Math.round(t * 30)) V.hindernisse = []; };
     const m = lauf(w, SOLL.n15_s, { jeSchritt: los }), o = lauf(w, SOLL.n15_s, { aus: true, jeSchritt: los }); faelle++; ber += m.ber; kern += m.kern; if (o.ber > 0) leer++;
-    const weg = [0, 1].map(x => { const lane = 'S' + e.r + '_' + (x ? e.j : e.i), k = m.segs[x].length - 1; return m.segs[x][k] !== lane || m.spurD[x][k] - (w[x].seg === lane ? w[x].d : 0) > SOLL.n15_weiter; });
+    // weiter wie N2: mindestens n15_weiter m über die Startlage hinaus oder bis 1 m vor das Ende der Spur (beim ersten Lauf gefunden: Richtung 318, die Spur endet 8 m vor dem Start an einer Ampel)
+    const weg = [0, 1].map(x => { const lane = 'S' + e.r + '_' + (x ? e.j : e.i), k = m.segs[x].length - 1, ziel = Math.min((w[x].seg === lane ? w[x].d : 0) + SOLL.n15_weiter, lin(e.r, x ? e.j : e.i).l - 1); return m.segs[x][k] !== lane || m.spurD[x][k] >= ziel; });
     if (!weg[0] || !weg[1]) { haengt++; if (b.length < 6) b.push('hängt: Richtung ' + e.r + ' ' + e.la + '/' + e.lb + ' m, vor ' + vor + ' m, los nach ' + t + ' s'); }
     if ((m.ber || m.kern) && b.length < 6) b.push('Richtung ' + e.r + ' ' + e.la + '/' + e.lb + ' m, vor ' + vor + ' m, los nach ' + t + ' s: ' + m.ber + ' (Kern ' + m.kern + ')'); }
   pruef(P, faelle >= SOLL.n15_min && leer >= SOLL.n1_leer_min && ber === 0 && kern === 0 && haengt === 0, faelle + ' Fälle (mindestens ' + SOLL.n15_min + '): ' + ber + ' Berührungen, Kern ' + kern + ', ' + haengt + ' kommen nicht ' + SOLL.n15_weiter + ' m weiter · ohne Regel ' + leer + ' Fälle mit Berührung' + (b.length ? ' · ' + b.join('; ') : ''));
