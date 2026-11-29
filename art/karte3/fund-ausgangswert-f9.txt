@@ -1,0 +1,20 @@
+Ausgangswert F9 am Kern ../../../tmp/fund_f1.js (Lauf 9, 2026-11-29T00:04:08.194Z):
+  grün V1 Tonträger zum Drittel
+  grün V2 Schwarzgeld in der Kasse des Trödlers
+  ROT  V3 V4 V16 Wagen, Gewahrsam, drinnen auch mit Kennung und „nur Kram“
+  grün V5 Ereignis 60 Sekunden
+  grün V8 Kleingeld bei leerem Topf ist weg, die Tonne leer
+  grün V9 V10 genau auf der Grenze (8,0 m, 1,5 m)
+  ROT  V11 Prüfsumme sieht Nummer und Sorte in der Tasche
+  grün V13 Sammlung zählt nur, was in die Tasche kommt
+  ROT  V15 Verkauf überspringt, was der Topf nicht zahlen kann
+  ROT  V14 das nächste Ding, nicht der Sperrmüll zuerst
+  grün V18 ohne Welt kein Absturz
+drinnen: {"ok":true,"ding":"TG1015","stuecke":[{"art":"kram","sorte":12,"wert_pf":300}],"pf":0} statt drinnen
+drinnen mit Kennung: {"ok":false,"grund":"leer"} statt drinnen
+drinnen verkaufen: {"ok":true,"laden":"L095","n":1,"pf":100} statt drinnen
+drinnen, nur Kram: {"ok":false,"grund":"nichts_zu_verkaufen"} statt drinnen
+danach zu Fuß draußen: {"ok":false,"grund":"nichts_zu_verkaufen"} statt ok
+V11 Sorte des Krams nicht in der Prüfsumme
+V15 {"ok":false,"grund":"kein_geld"}, Tasche [1800,1700]
+V14 {"ok":true,"ding":"SG1888_34","stuecke":[{"art":"kram","sorte":9,"wert_pf":700},{"art":"tontraeger","sorte":"kassette","wert_pf":300,"nr":27}],"pf":0} statt TG1887 (Sperrmüll an TG1888 weiter weg)

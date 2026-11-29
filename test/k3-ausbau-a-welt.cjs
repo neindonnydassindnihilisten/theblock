@@ -338,7 +338,7 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
           aus.offen = !fd._zu(wi.w.laeden.get(L.id)); const g0 = fd.z.gewuehlt;
           for (let n = 0; n < 60 && !fd.tasche.length; n++) { eval(kVoll); __schritt(0.05, 2); eval(kW); aus.meld.push(A.a8.meldung()); }
           aus.gewuehlt = fd.z.gewuehlt - g0; aus.tasche = fd.tasche.length; aus.wert = fd.tasche.reduce((a, s) => a + window.K3.Fund3.ankauf_pf(s.wert_pf), 0); aus.leer_danach = !!fd.zuletzt && fd._leer(fd.dinge().find(d => d.id === fd.zuletzt.ding));
-          window.__k3zeichne && window.__k3zeichne(() => {}, () => 0, [W.spieler.x, 0, W.spieler.y], []); aus.kaestchen = A.a8.gezeichnet();
+          window.__k3zeichne && window.__k3zeichne(() => {}, () => 0, [A.a8.W.spieler.x, 0, A.a8.W.spieler.y], []); aus.kaestchen = A.a8.gezeichnet();
           __sprung(i); __schritt(0.05, 6); window.__wirtschaftZeichne(); L = wi.hier(); const K = wi.w.laeden.get(L.id), k0 = g.stand(K.kasse).s + g.stand(K.kasse).w, b0 = g.stand('sp:bar').s;
           eval(kVerk); aus.verk = A.a8.meldung(); aus.plus = g.stand('sp:bar').s - b0; aus.kasse = g.stand(K.kasse).s + g.stand(K.kasse).w - k0; aus.tasche_nach = fd.tasche.length;
           window.__ausbauA8Zeichne(); const z = document.getElementById('fundzettel'); aus.zettel = z && z.style.display === 'block' ? z.textContent : null; aus.ids = document.querySelectorAll('#fundzettel').length;

@@ -245,7 +245,7 @@
   // Kern src/k3/fund.js; Orte aus D.k3fd (Tonnen an den Haustüren, Container, Sperrmüll); Wirtschaft, Geld, Betriebe, Gewahrsam der Seite. Dinge als Kästchen, Zettel und Knöpfe: Platzhalter.
   if (wi && gd && window.K3 && window.K3.Fund3 && D.k3fd) {
     const { Fund } = window.K3.Fund3, W = wi.W, dm = window.K3.Geld3.dm;
-    const fd = new Fund({ wirtschaft: wi.w, geld: gd.g, betriebe: be ? be.b : null, daten: D.k3fd, laeden: D.k3w, saat: 1, gewahrsam: () => !!(p2 && p2.Q && p2.Q.gewahrsam),
+    const fd = new Fund({ wirtschaft: wi.w, geld: gd.g, betriebe: be ? be.b : null, daten: D.k3fd, laeden: D.k3w, saat: 1, gewahrsam: () => !!(p2 && p2.Q && p2.Q.gewahrsam), drin: () => !!(p2 && p2.Q && p2.Q.drin),
       unterwegs: () => { const m = window.__mitfahren && window.__mitfahren(), s = window.__strassenbahn && window.__strassenbahn(), t = window.__taxi && window.__taxi();
         return !!((typeof imAuto !== 'undefined' && imAuto) || (m && m.M && m.M.fahrt) || (s && s.M && s.M.fahrt) || (t && t.T && t.T.fahrt)); } });
     W.melde_an('fund', 'folgen', fd); fd.verbinde(W);
@@ -257,8 +257,8 @@
         kasten(d.x + o, bodenY(d.x, d.y) + h / 2, d.y, 0, d.art === 'container' ? 0.9 : 0.35, d.art === 'container' ? 0.6 : 0.35, h, FARBE[d.art]); gezeichnet8++; }
     };
     const G8 = gruppe('Ausbau A8 (Probe): Fundsachen'); let m8 = '';
-    const GRUND = { nichts_hier: 'hier ist nichts zum Durchwühlen (höchstens 1,5 m an Tonne, Container oder Sperrmüll)', leer: 'schon durchwühlt – leer (Tonne und Container bis morgen)', tasche_voll: 'die Tasche ist voll (höchstens 8 Stück) – erst verkaufen',
-      gewahrsam: 'im Gewahrsam', unterwegs: 'erst aussteigen', nicht_moeglich: 'hier nicht möglich', kein_troedel: 'hier kauft keiner an (nur beim Trödel)', nichts_zu_verkaufen: 'nichts zu verkaufen', zu: 'gerade zu',
+    const GRUND = { nichts_hier: 'hier ist nichts zum Durchwühlen (höchstens 1,5 m an Tonne, Container oder Sperrmüll)', leer: 'schon durchwühlt – leer (Tonne und Container 24 Spielstunden, Sperrmüll bis zur Abfuhr)', tasche_voll: 'die Tasche ist voll (höchstens 8 Stück) – erst verkaufen',
+      gewahrsam: 'im Gewahrsam', unterwegs: 'erst aussteigen', drinnen: 'erst rausgehen', nicht_moeglich: 'hier nicht möglich', kein_troedel: 'hier kauft keiner an (nur beim Trödel)', nichts_zu_verkaufen: 'nichts zu verkaufen', zu: 'gerade zu',
       zu_weit: 'zu weit weg (höchstens 8 m vor dem Laden)', kein_geld: 'der Trödler hat gerade kein Geld' };
     const stueck = s => s.art === 'kram' ? '[Kram ' + s.sorte + '] (' + dm(s.wert_pf) + ')' : '[Tonträger ' + s.nr + ', ' + s.sorte + '] (' + dm(s.wert_pf) + ')';
     const naechstes = () => { const p = W.spieler; let b = null, bd = Infinity; for (const d of fd.dinge()) { if (fd._leer(d)) continue; const a = Math.hypot(d.x - p.x, d.y - p.y); if (a < bd) { bd = a; b = d; } } return b ? [b, bd] : null; };
@@ -275,8 +275,9 @@
     G8.knopf('Nur Kram verkaufen (Tonträger behalten)', () => verk('kram'));
     G8.knopf('Zum nächsten vollen Ding', () => { const n = naechstes(); if (!n) { m8 = 'kein volles Ding'; return zeichne8(); } if (window.__sp) { window.__sp.x = n[0].x + 0.8; window.__sp.z = n[0].y; } m8 = 'zum nächsten Ding gesprungen (' + n[0].id + ')'; zeichne8(); });
     G8.knopf('Zum nächsten Sperrmüll', () => { const p = W.spieler; let b = null, bd = Infinity; for (const d of fd.dinge()) { if (d.art !== 'sperrmuell' || fd._leer(d)) continue; const a = Math.hypot(d.x - p.x, d.y - p.y); if (a < bd) { bd = a; b = d; } }
-      if (!b) { m8 = 'heute kein voller Sperrmüll'; return zeichne8(); } if (window.__sp) { window.__sp.x = b.x + 0.8; window.__sp.z = b.y; } m8 = 'zum Sperrmüll gesprungen (' + b.id + ', ' + Math.round(bd) + ' m)'; zeichne8(); });
-    G8.knopf('Bis morgen 9 Uhr vorspulen', () => { const t = W.uhr.t, d = Math.floor(t / 86400); W.uhr.t = (d + 1) * 86400 + 9 * 3600; m8 = 'bis morgen 9 Uhr vorgespult – Tonnen und Container neu'; zeichne8(); });
+      if (!b) { m8 = 'gerade kein voller Sperrmüll (er steht am Termin des Viertels vom Vorabend 16 Uhr bis 9 Uhr)'; return zeichne8(); } if (window.__sp) { window.__sp.x = b.x + 0.8; window.__sp.z = b.y; } m8 = 'zum Sperrmüll gesprungen (' + b.id + ', ' + Math.round(bd) + ' m)'; zeichne8(); });
+    G8.knopf('24 Spielstunden vorspulen', () => { W.uhr.t += 86400; m8 = '24 Spielstunden vorgespult – durchwühlte Tonnen und Container wieder voll'; zeichne8(); });
+    G8.knopf('Zum nächsten Sperrmüll-Abend vorspulen (16:30)', () => { const t = W.uhr.t; for (let d = Math.floor(t / 86400) + 1; d < Math.floor(t / 86400) + 40; d++) { if (window.K3.Fund3.sperrmuell(fd.saat, d, fd.tonnen, fd.R).length && (d - 1) * 86400 + 16.5 * 3600 > t) { W.uhr.t = (d - 1) * 86400 + 16.5 * 3600; m8 = 'zum Vorabend des Sperrmüll-Termins (Tag ' + d + ') vorgespult'; return zeichne8(); } } m8 = 'kein Termin gefunden'; zeichne8(); });
     setInterval(zeichne8, 250); window.__ausbauA8Zeichne = zeichne8;
     A.pakete.push('A8a');
     A.a8 = { fd, W, zettel: () => text8(), meldung: () => m8, gezeichnet: () => gezeichnet8 };

@@ -7,7 +7,7 @@
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..'), DIR = path.join(ROOT, 'src/k3'), A_ = process.argv, MUT = A_.includes('--mutation'), arg = n => A_.includes(n) ? A_[A_.indexOf(n) + 1] : null;
 const log = MUT ? () => {} : console.log;
-const PRUEF = ['GF1 Fund in der Gesamtwelt', 'GF2 Festnahme und Gewahrsam', 'GF3 im eigenen Auto und als Fahrgast', 'GF4 Trödler der echten Wirtschaft', 'GF5 Gleichlauf und unberührt'];
+const PRUEF = ['GF1 Fund in der Gesamtwelt', 'GF2 Festnahme, Gewahrsam und drinnen', 'GF3 im eigenen Auto und als Fahrgast', 'GF4 Trödler der echten Wirtschaft', 'GF5 Gleichlauf und unberührt'];
 const SOLL = { spielsek: 30, ankauf_teil: 3, ankauf_rund: 10 };
 const lade = n => require(path.join(DIR, n + '.js'));
 let M, GS;
@@ -77,6 +77,9 @@ let summe1 = null;
       an(T, K[1]); const a = T.Fd.wuehle(); if (a.ok || a.grund !== 'gewahrsam') f.push('im Gewahrsam wühlen: ' + JSON.stringify(a));
       vor_tuer(T, TR[0]); const b = T.Fd.verkaufe(TR[0].id); if (b.ok || b.grund !== 'gewahrsam') f.push('im Gewahrsam verkaufen: ' + JSON.stringify(b));
       if (T.Fd.tasche.length !== n0) f.push('Tasche nach der Festnahme ' + T.Fd.tasche.length + ' statt ' + n0);
+      // Fassung 2 (Befund 10): drinnen (Polizei II, Unterschlupf oder Lackierer) weder Durchwühlen noch Verkaufen – echter Zustand der Polizei II
+      const alt = T.Q.drin, ag = T.Q.gewahrsam; T.Q.gewahrsam = null; T.Q.drin = { art: 'unterschlupf', id: 'gf' }; an(T, K[2]); const c = T.Fd.wuehle(); vor_tuer(T, TR[0]); const e = T.Fd.verkaufe(TR[0].id); T.Q.drin = alt; T.Q.gewahrsam = ag;
+      if (c.ok || c.grund !== 'drinnen' || e.ok || e.grund !== 'drinnen') f.push('drinnen: ' + JSON.stringify([c, e]));
       beleg = 'Festnahme: im Gewahrsam weder Durchwühlen noch Verkaufen, Tasche bleibt (' + n0 + ')';
     }
   }
@@ -130,7 +133,8 @@ const gruen = erg.filter(e => e.ok).length;
 const MU = [
   ['GF1 Fund meldet sich nicht an', "W.melde_an('fund', 'folgen', T.Fd); T.Fd.verbinde(W);", 'T.Fd.verbinde(W);'],
   ['GF1 eigener Topf statt der Wirtschaft der Welt', 'T.Fd = new M.FD.Fund({ wirtschaft: T.Wi, geld: G,', 'T.Fd = new M.FD.Fund({ wirtschaft: new M.W3.Wirtschaft({ daten: JSON.parse(JSON.stringify(D.k3w)), tabellen: D.k3wt, geld: G }), geld: G,'],
-  ['GF2 Gewahrsam nicht verbunden', "daten: D.k3fd, laeden: D.k3w, gewahrsam: () => !!(T.Q && T.Q.gewahrsam),", 'daten: D.k3fd, laeden: D.k3w, gewahrsam: () => false,'],
+  ['GF2 Gewahrsam nicht verbunden', "daten: D.k3fd, laeden: D.k3w, gewahrsam: () => !!(T.Q && T.Q.gewahrsam), drin:", 'daten: D.k3fd, laeden: D.k3w, gewahrsam: () => false, drin:'],
+  ['GF2 drinnen nicht verbunden', 'drin: () => !!(T.Q && T.Q.drin),\n        unterwegs: () => !!(T.auto || (T.MT && T.MT.fahrt) || (T.MB && T.MB.fahrt) || (T.TX && T.TX.fahrt)) });\n      W.melde_an(\'fund\'', 'drin: () => false,\n        unterwegs: () => !!(T.auto || (T.MT && T.MT.fahrt) || (T.MB && T.MB.fahrt) || (T.TX && T.TX.fahrt)) });\n      W.melde_an(\'fund\''],
   ['GF3 Auto zählt nicht', "(T.TX && T.TX.fahrt)) });\n      W.melde_an('fund'", "(T.TX && T.TX.fahrt)) && false });\n      W.melde_an('fund'"],
   ['GF3 nur das Auto zählt', "(T.MT && T.MT.fahrt) || (T.MB && T.MB.fahrt) || (T.TX && T.TX.fahrt)) });\n      W.melde_an('fund'", "false) });\n      W.melde_an('fund'"],
   // „ohne Betriebe“ ist keine Gegenprobe: die Wirtschaft kennt die Pleite selbst (gemessen Lauf 9: GF4 grün ohne T.Be) – die Übergabe bleibt für den Stand „leer“ (wie A3)
