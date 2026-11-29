@@ -31,7 +31,7 @@
     const sp = W.spieler, je = {}; for (const r of N.r.values()) if (r.vl) je[r.zeige] = (je[r.zeige] || 0) + 1;
     let h = '<b>Leute und Autos (Probe)</b> <small>(Platzhalter; oberes Kästchen: lila schimpft, grün hilft, weiß liegt, gelb schaut/gafft, blau ruft Polizei oder telefoniert, rot flieht)</small><br>';
     h += 'gerade: ' + (Object.keys(je).length ? Object.entries(je).map(([a, z]) => z + ' ' + a).join(', ') : 'nichts') + '<br>';
-    h += '<small>bisher: ' + ['hupen', 'sirene', 'raser', 'rempler', 'beinahe', 'unfall', 'angefahren'].map(a => NAME[a] + ' ' + (L.z[a] || 0)).join(' · ') + ' · Reaktionen ' + L.z.reaktionen + ' · Polizei gerufen ' + L.z.unfall_meldung + ' (sie kommt erst mit Paket B5)</small><br>';
+    h += '<small>bisher: ' + ['hupen', 'sirene', 'raser', 'rempler', 'beinahe', 'unfall', 'angefahren'].map(a => NAME[a] + ' ' + (L.z[a] || 0)).join(' · ') + ' · Reaktionen ' + L.z.reaktionen + ' · Polizei gerufen ' + L.z.unfall_meldung + ' (eine Streife kommt, B5)</small><br>';
     for (const e of letzte.slice(0, 4)) h += '<small>' + NAME[e.art] + (e.von === 'spieler' ? ' (du)' : e.von === 'verkehr' ? ' (Verkehr)' : '') + (e.d.grund ? ', ' + e.d.grund : '') + ', ' + Math.round(Math.hypot(e.x - sp.x, e.y - sp.y)) + ' m</small><br>';
     const c = spielerAuto(); if (c) h += '<small>dein Auto: ' + Math.round(Math.abs(c.v) * 3.6) + ' km/h – Taste G hupt</small>';
     zl.innerHTML = h; zl.style.display = 'block';

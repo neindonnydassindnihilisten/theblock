@@ -903,7 +903,7 @@ if os.environ.get('AUSBAU_B') == '1' and 'k3v' in D:
            'wenn sie frei ist, höchstens 20 km/h (StVO § 20: „nur vorsichtig vorbeifahren“); nie in einer Schlange, an der Haltelinie oder bis 15 m vor der Kreuzung. Gemessen in gebauten Straßen, nicht an der Karte '
            '(art/karte3/ausbau-b/b3-test.txt, D1–D4). Entwickler-Menü (H) → „Verkehrsdynamik (Probe)“: „Panne: Auto vor dir hält 40 s“ und „Einsatzwagen: Auto hinter dir“ – vor einem Einsatzwagen fahren die Autos rechts ran, wenn rechts Platz ist (sonst fahren sie weiter, und er folgt), '
            'er fährt links vorbei und an der Kreuzung auch bei Rot, wenn frei (StVO § 38: „sofort freie Bahn zu schaffen“; D5, D6). Jedes Auto hat einen Fahrstil: vorsichtig, normal oder forsch (Abstand, Anfahren, Geduld; D7). ')
-    _DF = ('Blaulicht und Horn zeichnet und spielt der Motor nicht (gesperrt): wo der Einsatzwagen ist, zeigt nur der Zettel. Den Einsatzwagen setzt später die Polizei (B5). '
+    _DF = ('Blaulicht und Horn zeichnet und spielt der Motor nicht (gesperrt): wo der Einsatzwagen ist, zeigt nur der Zettel. Polizeiwagen im Einsatz gibt es seit Paket B5 (Sprungpunkte „Test: Verkehr B – Streife …“, „… Polizei kommt zum Unfall …“); der Knopf hier macht ein beliebiges Auto zum Einsatzwagen. '
            'Beim Vorbeifahren über die Gegenspur liegt der Wagen um einen festen Versatz neben seiner Spur – in Kurven nicht genau auf der Gegenspur (Bauzettel, Grenzen).')
     if _halt:
         _li, _h, _r = _halt; _sp = _r['spuren'][0]['p']; _a, _c = _sp[0], _sp[-1]; _dx, _dy = _c[0] - _a[0], _c[1] - _a[1]; _ln = math.hypot(_dx, _dy) or 1
@@ -927,7 +927,7 @@ if os.environ.get('AUSBAU_B') == '1' and 'k3v' in D:
            'schimpft, schaut, gafft, flieht, hilft (geht hin) oder ruft die Polizei (geht zur nächsten Telefonzelle und telefoniert dort); das Opfer liegt 20 s (Platzhalter). Wem gehupt wurde oder wer ausweichen musste, schimpft eher, je jähzorniger er ist. '
            'Zahlen: Wahlen W29–W33 (docs/plan/wahlen-b.md), gemessen in art/karte3/ausbau-b/b4-test.txt. Oberes Kästchen über dem Kopf: lila schimpft, grün hilft, weiß liegt, gelb schaut/gafft, blau ruft Polizei oder telefoniert, rot flieht; '
            'Zettel „Leute und Autos (Probe)“ links. Taste G im Auto: hupen. ')
-    _VF = ('Die Polizei kommt nach einem Unfall noch nicht (Paket B5) – die Meldung ist nur ein Ereignis; Einsatzwagen gibt es bisher nur über den Knopf „Einsatzwagen“ der Verkehrsdynamik-Probe. Autos nehmen keinen Schaden und Fahrer steigen nicht aus (B7), Verletzungen gibt es nicht (Spur C); Sätze und Töne sind Platzhalter. '
+    _VF = ('Ruft jemand die Polizei, kommt seit Paket B5 eine Streife (Sprungpunkt „Test: Verkehr B – Polizei kommt zum Unfall (Markt)“); Polizeiwagen im Einsatz fahren mit Blaulicht. Autos nehmen keinen Schaden und Fahrer steigen nicht aus (B7), Verletzungen gibt es nicht (Spur C); Sätze und Töne sind Platzhalter. '
            'Die Kästchen zeichnet der Motor als Kästen (keine Figuren-Bewegung wie Fäusteschütteln).')
     _ab_vl = []
     _oa = next((o for o in D['orte'] if o['n'] == 'Test: Leute – Auto auf Leute zu'), None)
@@ -946,7 +946,35 @@ if os.environ.get('AUSBAU_B') == '1' and 'k3v' in D:
         soll=_VS + 'Hier: Ampel-Übergang am Bahnhof. Bleib auf der Fahrbahn stehen, wenn die Autos Grün haben: nach 4 s hupt der erste Wagen (dann alle 10 s). '
              'Worauf achten: an Rot hupt keiner, auch nicht im ersten Grün; die Wagen dahinter werden nach ihrem Fahrstil ungeduldig und hupen auch; Leute in der Nähe schauen kurz. Im Langlauf am Bahnhof um 8 Uhr (2,5 Minuten auf der Fahrbahn) hupten 6 Wagen 45-mal (art/karte3/ausbau-b/b4-test.txt, L8).',
         fehlt=_VF))
-    D['orte'][1:1] = _ab + _ab_wt + _ab_dy + _ab_vl
+    # B5 Polizei als Autos im Verkehr (Lauf 7, 29.11.2026, Auftrag 2026-11-29-0112-ausbau-b; Bauzettel docs/plan/bauzettel-polizeiwagen-ab.md): Kern polizeiwagen.js, Probe polizeiwagen_probe.js
+    KERN += '\n' + open('src/k3/polizeiwagen.js').read()
+    GELD_PROBE += '\n;' + open('tools/karte3/polizeiwagen_probe.js').read()
+    _PS = ('Polizei, Spur B, Paket B5: Die Streifen (und Sperren, SEK) von Polizei I sind in deiner Nähe Autos im Verkehr statt Marken auf der Fahrbahn: bis 245 m und außer Sicht bekommt eine Einheit ihren Wagen '
+           '(4,8 m, Platz für den ganzen Wagen; ist keiner frei, wartet sie dort bis 60 s), ab 255 m und außer Sicht wird sie wieder zur Marke und fährt von der Stelle weiter. Der Wagen fährt ihren Weg wie jedes Auto: Ampeln, Vorfahrt, Vordermänner, '
+           'auf Streife höchstens 29 km/h; im Einsatz mit Blaulicht (1,2 × Tempo der Straße, höchstens 61 km/h): die Autos vor ihm fahren rechts ran, an der Kreuzung hat er Vorrang, Leute auf der Fahrbahn eilen weg (B3, B4). '
+           'Hält die Einheit (Zugriff, Sperre), bremst der Wagen weich und steht. Erkennt dich eine Streife, fährt sie heran, die Beamten steigen aus (Polizei II); liegt das Ziel bis 30 m hinter dem Wagen, steigen sie gleich aus, sonst fährt er um den Block. '
+           'Nach einem Unfall, zu dem jemand die Polizei ruft (B4), fährt die nach Fahrzeit nächste freie Streife mit Blaulicht hin und steht dort 20 Spielminuten. Gemessen: art/karte3/ausbau-b/b5-test.txt (P1–P15). '
+           'Zettel „Polizeiwagen (Probe)“ rechts unten; Balken auf dem Dach (Platzhalter): dunkel = Streife, blau blinkend = Blaulicht. ')
+    _PF = ('Aussehen (Lackierung, Blaulicht, Martinshorn) ist Platzhalter: der Motor zeichnet den Wagen wie jedes Auto (Farbe nach Nummer) und spielt kein Horn. Keine Verfolgungsjagd mit Rammen und Blockieren, '
+           'keine Polizisten als Figuren, kein Abschleppen (B7). Die Sperre steht als Wagen auf der Spur, nicht quer.')
+    _ab_pw = []
+    _ab_pw.append(dict(n='Test: Verkehr B – Streife im Verkehr (Bahnhof)', x=_ob['x'], z=_ob['z'], blick=_ob['blick'], fest=1, neu=1, k='Neu zum Testen',
+        soll=_PS + 'Hier: Ampel am Bahnhof. Entwickler-Menü (H) → „Polizeiwagen (Probe)“ → „Streife 180 m hinter dich“, dann umdrehen und warten. '
+             'Worauf achten: der Wagen fährt mit dem Verkehr (hält an Rot, folgt dem Vordermann), kein Polizeiwagen taucht im Blick auf oder verschwindet dort; dreh dich weg und geh weiter – außer Sicht wird er wieder zur Marke.',
+        fehlt=_PF))
+    if _om:
+        _ab_pw.append(dict(n='Test: Verkehr B – Polizei kommt zum Unfall (Markt)', x=_om['x'], z=_om['z'], blick=_om['blick'], fest=1, neu=1, k='Neu zum Testen',
+            soll=_PS + 'Hier: Markt. „Polizeiwagen (Probe)“ → „Unfall hier melden“ (oder „Leute und Autos (Probe)“ → „Zusammenstoß hier“ und warten, bis jemand telefoniert hat). '
+                 'Worauf achten: im Zettel wechselt eine Streife auf „zum Unfall“; sie kommt mit Blaulicht (fern als Marke, nah als Wagen), die Autos vor ihr machen Platz; am Unfall steht sie 20 Spielminuten und fährt dann wieder Streife.',
+            fehlt=_PF + ' Am Markt selbst fahren keine Autos (Gassen der Altstadt): der Wagen hält auf der nächsten Fahrbahn.'))
+    _of = next((o for o in D['orte'] if o['n'] == 'Test: Polizei II – Festnahme (Streife kommt)'), None)
+    if _of:
+        _ab_pw.append(dict(n='Test: Verkehr B – Festnahme mit Streifenwagen', x=_of['x'], z=_of['z'], blick=_of['blick'], fest=1, neu=1, k='Neu zum Testen',
+            soll=_PS + 'Hier: wie „Polizei II – Festnahme“. „Polizeiwagen (Probe)“ → „Fahndung hier“ und stehen bleiben. '
+                 'Worauf achten: eine Streife kommt mit Blaulicht als Wagen durch den Verkehr (langsamer als früher die Marke – sie hält an Vordermännern), erkennt dich, fährt heran und hält; die Beamten steigen aus (Polizei II) und nehmen dich fest. '
+                 'In der Prüfung (P10) wurde mit Wagen in 2 von 3 Läufen festgenommen (100 s und 78 s), ohne Wagen in 1 von 3 (38 s).',
+            fehlt=_PF))
+    D['orte'][1:1] = _ab + _ab_wt + _ab_dy + _ab_vl + _ab_pw
 # AUSBAU-B Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))

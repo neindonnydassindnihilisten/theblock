@@ -24,5 +24,10 @@
   "sha1": "7b926423c1cf7f7d3c7f3540df17b126202d50c6",
   "seit": "Lauf 6, B4 nach dem zweiten Prüfer",
   "paket": "B4: neuer Kern Verkehr ↔ Leute (Erkennen: hupen, sirene, raser, beinahe, unfall, angefahren; Reagieren über die Schnittstelle von NPC I, npc.js unverändert)"
+ },
+ "src/k3/polizeiwagen.js": {
+  "sha1": "263e83960c72d19cb258642eebb4e5e00872b6ff",
+  "seit": "Lauf 7, B5",
+  "paket": "B5: neuer Kern Polizeiwagen (Einheiten von Polizei I nah als Wagen im Verkehr, B5b Unfall-Meldung); polizei.js und polizei2.js unverändert"
  }
 }

@@ -25,6 +25,8 @@ try {
     P3: lade('polizei'), P2: lade('polizei2'), OE: lade('oepnv'), MF: lade('mitfahren'), TX: lade('taxi'), SB: lade('strassenbahn') };
   // AUSBAU-B Anfang (B4, Auftrag 2026-11-28-2325-ausbau-b): Kern Verkehr ↔ Leute, wenn es ihn gibt – die Probe-Dateien der Spur B melden ihn an (G1 liest alle Probe-Dateien aus welt3.py)
   if (fs.existsSync(path.join(DIR, 'verkehrsleute.js'))) M.VL = lade('verkehrsleute');
+  // B5 (Auftrag 2026-11-29-0112-ausbau-b): Polizeiwagen ebenso (Probe-Datei polizeiwagen_probe.js)
+  if (fs.existsSync(path.join(DIR, 'polizeiwagen.js'))) M.PW = lade('polizeiwagen');
   // AUSBAU-B Ende
   GS = lade('gesamt');
 } catch (e) { console.log('ROT: LÄDT NICHT ' + e.message); console.log('ERGEBNIS: 0 von ' + PRUEF.length + ' Prüfungen – Kern lädt nicht'); process.exit(1); }

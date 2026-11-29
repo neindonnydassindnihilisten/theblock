@@ -106,10 +106,12 @@
 
     // ---------- Stehen: weich bremsen auf einem Weg, dann fest ----------
     bremse(a, rest, dt) {
-      const vt = rest <= 0.3 ? 0 : Math.sqrt(2 * this.R.brems * rest);
-      a.vmax = Math.max(0.001, vt);
+      // Grenztempo √(2 · brems · Rest): der Kern führt das Tempo selbst (höchstens brems_max), das IDM des Verkehrs bekommt etwas Luft darüber, damit es nicht selbst hart bremst
+      // die letzten Zentimeter mit 0,3 m/s (sonst fällt das Tempo am Ende in einem Schritt des Verkehrs von 0,5 auf 0)
+      const vt = Math.sqrt(2 * this.R.brems * Math.max(0, rest));
       if (a.v > vt) a.v = Math.max(vt, a.v - this.R.brems_max * dt);
-      if (vt === 0 && a.v < this.R.steht_v) a.v = 0;
+      if (vt < this.R.steht_v && a.v < 0.2) a.v = 0;
+      a.vmax = a.v === 0 ? 0.001 : Math.max(vt + 0.5, a.v - this.R.brems_max * 0.1);
       if (a.v === 0) { a.warten = 0; a.haengt = 0; }
     }
 
@@ -185,8 +187,7 @@
         if (a.fort || !V.autos.includes(a)) { this.fern(W); continue; }
         // Einheit fort (Ende der Fahndung: Sperren und SEK), unterwegs zu ihrem Platz, ohne Lage
         if (!da.has(u) || u.zustand === 'anfahrt' || u.zustand === 'aus' || u.r === null || u.r === undefined) { if (!this.imBlick(a)) { V.entferne(a, 'polizeiwagen'); this.wagen.delete(u.id); this.z.entfernt++; } else this.zuWaise(W); continue; }
-        // Polizei II setzt zurück (kurz): der Verkehr fährt nicht rückwärts – mit Wagen fährt die Einheit dorthin (um den Block)
-        // Liegt das Ziel höchstens zu_fuss_m zurück, hält der Wagen und die Beamten laufen (Polizei II: aussteigen, bis 30 m); weiter zurück fährt er um den Block
+        // Polizei II setzt zurück (kurz), der Verkehr fährt nicht rückwärts: liegt das Ziel höchstens zu_fuss_m zurück, hält der Wagen und die Beamten laufen (Polizei II: aussteigen, bis 30 m); weiter zurück fährt er um den Block
         if (u.zustand === 'zugriff' && u.kurz !== null && u.kurz !== undefined) { const z = u.kurz; u.kurz = null; u.r = W.sync.r; u.d = W.sync.d;
           if (W.sync.d - z <= R.zu_fuss_m) { u.zr = null; u.zd = null; u.weg = []; this.z.ausgestiegen++; } else if (P.plane(u, u.r, z, 'einsatz') !== null) this.z.gewendet++; this.plane_wagen(u, W, null); }
         // versetzt (ein anderer Kern hat r/d gesetzt): der Wagen bleibt nicht zurück
@@ -216,7 +217,8 @@
         a.wunsch = ein ? P.R.v_einsatz_mal : 1; a.vmax = ein ? P.R.v_einsatz_max : P.R.v_streife; a.steht = 0;
         const k = V.koerper(a); W.odo += Math.hypot(k.x - W.k.x, k.y - W.k.y); W.k = k;
         let rest = null;
-        if (this.sollStehen(u, W)) { if (!W.stop) W.stop = { rest: a.v * a.v / (2 * R.brems) + 0.5, odo: W.odo }; rest = Math.max(0, W.stop.rest - (W.odo - W.stop.odo)); }
+        // jetzt stehen: Tempo fällt gleichmäßig mit brems (Bremsweg v² / (2 · brems)); als Rest ausgedrückt, den das Grenztempo dieses Tempos hat
+        if (this.sollStehen(u, W)) { if (!W.stop) W.stop = { v0: a.v, t0: this.runde }; const vz = Math.max(0, W.stop.v0 - R.brems * (this.runde - W.stop.t0) / 30); rest = vz > 0 ? vz * vz / (2 * R.brems) : 0; }
         else { W.stop = null; if (this.haltZiel(u) && W.zr !== null && W.zr !== undefined && W.plan.length === 0 && sg.art === 'spur' && sg.r === W.zr) rest = Math.max(0, (W.zd - u.d) * sg.L.l / P.RLEN[sg.r]); }
         if (rest !== null) this.bremse(a, rest, dt);
         // steht er, bleibt er an der Stelle (das Anfahren des IDM aus dem Stand wird jede Runde zurückgenommen, wie beim Bus am Halt)
@@ -240,10 +242,10 @@
   }
 
   // Probelauf: fester Ablauf, gleich in Node und Browser (der Ladetest der Probe-Spieldatei vergleicht die Prüfsumme mit Node auf denselben Daten)
-  function probelauf(GS, M, D, saat = 5) {
-    const T = GS.baue(M, D, { saat, start: 14 * 3600, nur: ['verkehr', 'fuss', 'geld', 'npc', 'npc2', 'polizei', 'polizei2', 'verkehrsleute', 'polizeiwagen'], messen: false });
-    const o = D.orte.find(q => q.n === 'Test: Polizei II – Festnahme (Streife kommt)') || D.orte[0]; Object.assign(T.W.spieler, { x: o.x, y: o.z, blick: o.blick || 0 });
-    T.W.laufe_echt(2); const s = T.W.spieler, tat = T.P.tat({ nr: 'probe', art: 'raub_passant', x: s.x, y: s.y, daten: {} }); T.P.meldung(tat, 'polizei', true, null); T.W.laufe_echt(30);
+  // ort: { x, y, blick } (die Probe nimmt den Sprungpunkt „Test: Verkehr B – Festnahme mit Streifenwagen“)
+  function probelauf(GS, M, D, ort, saat = 5) {
+    const T = GS.baue(M, D, { saat, start: 14 * 3600, nur: ['verkehr', 'fuss', 'geld', 'npc', 'npc2', 'polizei', 'polizei2', 'verkehrsleute', 'polizeiwagen'], messen: false, spieler: { x: ort.x, y: ort.y, blick: ort.blick || 0 } });
+    T.W.laufe_echt(2); const s = T.W.spieler, q = T.P.punkt_bei(s.x + 150, s.y); T.P.stelle(T.P.einheiten[0], q.r, q.d); const tat = T.P.tat({ nr: 'probe', art: 'raub_passant', x: s.x, y: s.y, daten: {} }); T.P.meldung(tat, 'polizei', true, null); T.W.laufe_echt(30);
     return { summe: T.W.pruefsumme(), wagen: T.PW ? T.PW.z.erschienen : -1, stufe: T.P.fahndung.stufe };
   }
 

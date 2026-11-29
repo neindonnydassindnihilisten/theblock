@@ -93,6 +93,7 @@ function beobachter(T) {
         B.n.wagen_runden++; if (q && faehrt(u, t) && Math.hypot(q.x - sp.x, q.y - sp.y) <= SOLL.geist_m) B.n.nah++;
         // P2 Lage
         const k = V.koerper(a); if (!q || Math.hypot(q.x - k.x, q.y - k.y) > SOLL.lage_m) fehler('P2', u.id + ': Lage ' + (q ? Math.hypot(q.x - k.x, q.y - k.y).toFixed(2) + ' m' : 'null') + ' neben dem Wagen');
+        if (Math.abs(a.l - SOLL.laenge[u.art]) > 1e-9) fehler('P2', u.id + ': Wagen ' + a.l + ' m lang (Soll ' + SOLL.laenge[u.art] + ' m, ' + u.art + ')');
         const s0 = aufSpur0(P, V, a); if (u.r !== s0.r || Math.abs(u.d - s0.d) > SOLL.d_m) fehler('P2', u.id + ': r/d ' + u.r + '/' + (+u.d).toFixed(1) + ' statt ' + s0.r + '/' + s0.d.toFixed(1));
         // P3 Tempo: höchstens wie die Einheit (nach einem Wechsel zu langsamer SOLL.v_gnade_s Zeit zum Bremsen)
         const ein = einsatzFahrt(u, t), rr = richtungVon(V, a), grenze = ein ? Math.min(SOLL.v_einsatz_max, SOLL.v_einsatz_mal * tempoR(V, rr)) : Math.min(SOLL.v_streife, tempoR(V, rr));
@@ -182,13 +183,22 @@ if (will('P9')) {
     if (Math.hypot(V.koerper(a).x - q.x, V.koerper(a).y - q.y) > 12) f.push(ort + ': Wagen ' + Math.round(Math.hypot(V.koerper(a).x - q.x, V.koerper(a).y - q.y)) + ' m neben der Stelle');
     let n = 0; lauf(T, null, 20, () => !(a.v > 4 && u.zustand === 'streife' && V.autos.includes(a)) || n++ > 1e9 ? undefined : false);
     if (!(a.v > 4) || !V.autos.includes(a)) { f.push(ort + ': Fall leer – Wagen fährt nicht an (v ' + a.v.toFixed(1) + ')'); continue; }
-    const v0 = a.v, k0 = V.koerper(a); u.zustand = 'halt'; let weg = 0, kv = k0; lauf(T, null, 20, () => { const k = V.koerper(a); weg += Math.hypot(k.x - kv.x, k.y - kv.y); kv = k; });
+    const v0 = a.v, k0 = V.koerper(a); u.zustand = 'halt'; let weg = 0, kv = k0, vv = a.v, bmax = 0, rr = 0; lauf(T, null, 20, () => { const k = V.koerper(a); weg += Math.hypot(k.x - kv.x, k.y - kv.y); kv = k; if (++rr % 3 === 0) { bmax = Math.max(bmax, (vv - a.v) * 10); vv = a.v; } });
+    if (bmax > SOLL.brems + 1) f.push(ort + ': bremst mit ' + bmax.toFixed(1) + ' m/s² (Soll weich, ' + SOLL.brems + ' m/s²)');
     if (!V.autos.includes(a)) { f.push(ort + ': Wagen beim Halten verschwunden'); continue; }
     if (a.v > 0.1) f.push(ort + ': steht nach 20 s nicht (v ' + a.v.toFixed(2) + ')');
     const soll = v0 * v0 / (2 * SOLL.brems) + SOLL.halt_rand_m; if (weg > soll) f.push(ort + ': hält nach ' + weg.toFixed(1) + ' m (Soll ≤ ' + soll.toFixed(1) + ' m aus ' + v0.toFixed(1) + ' m/s)');
     const k1 = V.koerper(a); lauf(T, null, SOLL.steht_s); if (!V.autos.includes(a)) f.push(ort + ': stehender Wagen nach ' + SOLL.steht_s + ' s fort'); else if (Math.hypot(V.koerper(a).x - k1.x, V.koerper(a).y - k1.y) > 0.5) f.push(ort + ': stehender Wagen rollt');
     u.zustand = 'streife'; lauf(T, null, SOLL.los_s); const k2 = V.koerper(a); if (!V.autos.includes(a) || Math.hypot(k2.x - k1.x, k2.y - k1.y) < 3) f.push(ort + ': fährt nach dem Halten nicht wieder');
-    t9.push(ort.replace('Test: ', '') + ': versetzt 150 m hinter dich → Wagen, hält aus ' + v0.toFixed(1) + ' m/s nach ' + weg.toFixed(1) + ' m (Soll ≤ ' + soll.toFixed(1) + '), steht ' + SOLL.steht_s + ' s, fährt wieder');
+    // versetzt mit Wagen: an eine andere Stelle 150 m hinter dir – der alte Wagen ist fort, ein neuer steht dort
+    T.W.spieler.blick += Math.PI / 2; const q2 = punktHinter(T, 150); let vs = '';
+    if (!q2 || Math.hypot(q2.x - V.koerper(a).x, q2.y - V.koerper(a).y) < 40) f.push(ort + ': Fall leer – kein zweiter Punkt zum Versetzen'); else {
+      P.stelle(u, q2.r, q2.d); lauf(T, null, 1.5); const b = wagenVon(V, u);
+      if (V.autos.includes(a) && a.einheit === u.id) f.push(ort + ': nach dem Versetzen fährt der alte Wagen weiter'); if (b.length !== 1 || Math.hypot(V.koerper(b[0]).x - q2.x, V.koerper(b[0]).y - q2.y) > 12) f.push(ort + ': nach dem Versetzen kein Wagen an der neuen Stelle');
+      vs = ', versetzt mit Wagen'; }
+    // die Einheit ist fort (wie Sperren und SEK am Ende der Fahndung): ihr Wagen außer Sicht in ≤ 1 s fort
+    { const b = wagenVon(V, u)[0]; if (!b) f.push(ort + ': Fall leer – kein Wagen, dessen Einheit fort sein könnte'); else { P.einheiten.splice(P.einheiten.indexOf(u), 1); lauf(T, null, 1); if (V.autos.includes(b)) f.push(ort + ': Wagen ohne Einheit außer Sicht nach 1 s noch da'); P.einheiten.push(u); } }
+    t9.push(ort.replace('Test: ', '') + ': versetzt 150 m hinter dich → Wagen, hält aus ' + v0.toFixed(1) + ' m/s nach ' + weg.toFixed(1) + ' m (Soll ≤ ' + soll.toFixed(1) + ', höchstens ' + bmax.toFixed(1) + ' m/s²), steht ' + SOLL.steht_s + ' s, fährt wieder' + vs + ', Wagen ohne Einheit fort');
   }
   pruef(P_('P9'), !f.length, f.length ? f : t9);
 }
@@ -303,6 +313,12 @@ if (will('P15')) {
     t15.push('saat ' + saat + ': ' + u.id + (a ? ' hat einen Wagen' : ' ohne Wagen') + ' (' + Math.round(d) + ' m)');
   }
   if (!mit) f.push('Fall leer: keine Einheit bekam beim Start einen Wagen');
+  // Platz besetzt: ein stehender Wagen genau dort, wo der Polizeiwagen hin müsste – die Einheit wartet fern an der Stelle (höchstens 60 s), dann kommt ihr Wagen
+  { const T = welt({ saat: 74 }), V = T.V, P = T.P; T.W.schritt(); const u = P.einheiten[0], q = P.lage(u); T.W.spieler.x = q.x + 150; T.W.spieler.y = q.y; T.W.spieler.blick = 0;
+    const sg = V.seg.get('S' + u.r + '_0'), d = u.d * sg.L.l / P.RLEN[u.r], X = V.neu(sg.id, Math.min(sg.L.l, d + 3), { v: 0, klasse: 'normal', weg: [] }); const st = () => { if (V.autos.includes(X)) { X.v = 0; X.d = Math.min(sg.L.l, d + 3); X.steht = 0; X.warten = 0; } };
+    const p0 = P.lage(u); let ohne = true; lauf(T, null, 5, () => { st(); if (wagenVon(V, u).length) ohne = false; }); const p1 = P.lage(u);
+    if (!ohne) f.push('besetzt: Wagen trotz besetztem Platz'); if (Math.hypot(p1.x - p0.x, p1.y - p0.y) > 0.5) f.push('besetzt: Einheit fährt fern weiter (' + Math.hypot(p1.x - p0.x, p1.y - p0.y).toFixed(1) + ' m), statt zu warten');
+    V.entferne(X); lauf(T, null, 1); if (!wagenVon(V, u).length) f.push('besetzt: nach dem Freiwerden kein Wagen in 1 s'); t15.push('Platz besetzt: Einheit wartet 5 s an der Stelle, Wagen kommt nach dem Freiwerden'); }
   pruef(P_('P15'), !f.length, f.length ? f : t15);
 }
 
