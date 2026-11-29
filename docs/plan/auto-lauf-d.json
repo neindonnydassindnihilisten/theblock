@@ -1,10 +1,10 @@
 {
  "status": "läuft",
  "start": "2026-11-29T15:38:43+01:00",
- "herzschlag": "2026-11-29T17:51:00+01:00",
+ "herzschlag": "2026-11-29T18:02:06+01:00",
  "auftrag": "2026-11-29-1537-stadtdesign",
- "paket": "D3–D6",
+ "paket": "D2–D6 Prüfungen",
  "erledigt": [],
- "jetzt": "Lauf 1: Kette Fassung 4 seit 18:00 (Bekleidung halbe Dichte nach Messung „in Not“, Ärzte D6 als Daten), Ende etwa 18:14; danach Prüfungen der Kerne (rund 20 min), Probe, Ladetest, Kurzstand.",
+ "jetzt": "Lauf 1: Daten Fassung 4 fertig und hochgeladen; seit 18:1x laufen die Prüfungen der Kerne (rund 20 min) und der Ladetest der Probe-Spieldatei; danach Kurzstand, Abnahme.",
  "notiz": "Spur D Stadtdesign, erster Lauf."
 }
