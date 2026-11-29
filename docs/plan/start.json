@@ -1,7 +1,7 @@
 {
- "system": "geld",
- "schritt": null,
- "zeit": "2026-11-27 11:16",
- "auftrag": "2026-11-27-1113-vorfuehrung",
- "quellen_ok": false
+ "system": "stadtdesign",
+ "schritt": "laeden",
+ "zeit": "2026-11-29 16:02",
+ "auftrag": "2026-11-29-1537-stadtdesign",
+ "quellen_ok": true
 }
