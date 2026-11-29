@@ -55,7 +55,8 @@ const SOLL = { behandlung_pf: 12000, verband_pf: 1200, verband_plus: 25, essen_p
       console.log('Sprungpunkte:', lb.map(x => x[1] + ' [' + x[2] + ']').join(' · '));
       if (lb.length !== 3 || lb.some(x => x[2] !== 'Neu zum Testen')) f.push('Sprungpunkte „Test: Leben – …“: ' + lb.length + ' statt 3 in „Neu zum Testen“');
       // seit Lauf 3 (28.11.2026, Paket C2) stehen dort auch die Sprungpunkte der weiteren Pakete der Spur C (dieselbe Probe-Spieldatei); sonst nichts
-      const SPUR_C = ['Test: Leben – ', 'Test: Nahkampf – '], fremd = neu.filter(o => !SPUR_C.some(v => o[1].startsWith(v)));
+      // dazu seit Lauf 4 (29.11.2026) Schusswaffen (C3), Reaktionen (C4), Crews (C5)
+      const SPUR_C = ['Test: Leben – ', 'Test: Nahkampf – ', 'Test: Schusswaffen – ', 'Test: Reaktionen – ', 'Test: Crews – '], fremd = neu.filter(o => !SPUR_C.some(v => o[1].startsWith(v)));
       if (fremd.length) f.push('in „Neu zum Testen“ steht Fremdes: ' + fremd.map(o => o[1]).slice(0, 3).join(' · '));
       const such = s => lb.find(x => x[1].includes(s));
       const kh = such('Krankenhaus'), ap = such('Apotheke'), im = such('Imbiss'), K = LD.krankenhaus;

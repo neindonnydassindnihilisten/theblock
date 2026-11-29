@@ -31,11 +31,12 @@ const SOLL = { takt: 1.2, schaden: 8, schlag: -5, feind: 1 };
           knopf('Entwickler: Respekt [Crew Meile] auf −60'); O.r1 = C.respekt('meile'); O.m1 = X.meldung();
           knopf('Entwickler: zum nächsten Mitglied'); O.m2 = X.meldung();
           nk.tritt_an(m); const l0 = nk.L.leben; __schritt(1 / 30, Math.round(SOLL.takt * 30) + 4); O.angreifer = C.angreifer.has(m.nr); O.dl = l0 - nk.L.leben;
-          imAuto = karren[0]; const s0 = C.z.schlaege; __schritt(1 / 30, 3 * Math.round(SOLL.takt * 30)); O.auto = C.z.schlaege - s0; O.auto_angreifer = C.angreifer.size; imAuto = null;
           knopf('Entwickler: Respekt [Crew Meile] auf 0'); O.r0 = C.respekt('meile');
           const h0 = C.respekt('hafen'), r0 = C.respekt('meile'); nk.tritt_an(m); knopf('Zuschlagen'); __schritt(1 / 30, 3); O.dr = Math.round((C.respekt('meile') - r0) * 100) / 100; O.dh = Math.round((C.respekt('hafen') - h0) * 100) / 100;
           window.__crewsZeichne(); const zl = document.getElementById('crzettel'); O.zettel = zl && zl.style.display === 'block' ? zl.textContent : null;
           knopf('Zettel Crews an/aus'); O.aus = zl.style.display; knopf('Zettel Crews an/aus'); window.__crewsZeichne(); O.an = zl.style.display;
+          // zuletzt ins Auto (die Figur fährt mit dem Wagen weg; der Läufer bleibt zurück): Vergeltung läuft, aber kein Schlag ins Auto
+          nk.tritt_an(m); __schritt(1 / 30, 2); imAuto = karren[0]; const s0 = C.z.schlaege; __schritt(1 / 30, 3 * Math.round(SOLL.takt * 30)); O.auto = C.z.schlaege - s0; O.auto_angreifer = C.angreifer.size; imAuto = null;
           O.pr = Object.assign({}, C.pruefe(), nk.K.pruefe()); return O; }, SOLL);
         console.log('Meile:', JSON.stringify(a));
         if (!a.mitglied) f.push('Mitglied nicht aufgenommen');

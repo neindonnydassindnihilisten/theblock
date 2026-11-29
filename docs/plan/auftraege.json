@@ -27027,7 +27027,7 @@
    },
    "bezug": "2026-11-27-1607",
    "deutung": "C2 fertig machen, nichts neu erfinden: alle Gegenproben (Mutationen des Kerns) zu Ende laufen lassen und nicht erkannte mit Fällen schließen, Ladetest der Probe am Tag 0, zweiter Prüfer als eigener Agent mit eigenen Fehlervarianten, Befunde beheben (Kern und Prüfung), Wahlen in wahlen-c.md. Danach C3 nach demselben Ablauf. Namen, Sprüche, Aussehen, Steuerung bleiben Platzhalter. Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert.",
-   "status": "offen",
+   "status": "teilweise",
    "anforderungen": [
     {
      "nr": 1,
@@ -27056,20 +27056,44 @@
     {
      "nr": 2,
      "text": "C2: Prüfung grün, alle Gegenproben (Mutationen des Kerns) rot",
-     "status": "offen",
-     "fehlt": "läuft"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/nahkampf-test.txt",
+       "enthaelt": [
+        "Gegenproben 225 von 225"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
      "text": "C2: Ladetest der Probe-Spieldatei ohne Fehler, Sprungpunkte „Test: Nahkampf – …“",
-     "status": "offen",
-     "fehlt": "läuft"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/nahkampf-welt-test.txt",
+       "enthaelt": [
+        "NAHKAMPF-WELT: ok"
+       ]
+      }
+     ]
     },
     {
      "nr": 4,
      "text": "C2: zweiter Prüfer als eigener Agent, Befunde behoben",
-     "status": "offen",
-     "fehlt": "läuft"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-nahkampf-ab.md",
+       "enthaelt": [
+        "## 6. Zweiter Prüfer"
+       ]
+      }
+     ]
     },
     {
      "nr": 5,
@@ -27125,7 +27149,8 @@
     "f4": "Messen zuerst: Gegenproben-Lauf vor dem zweiten Prüfer gestartet; jede grün gebliebene Variante bekommt einen Fall.",
     "f5": "Aus Sicht der Figur: Entwickler-Menü „Nahkampf (Probe)“ und Sprungpunkte „Test: Nahkampf – …“ in dist/der-block-karte3-probe-c.html.",
     "f6": "Kleinster Schritt: nur Kern Nahkampf, seine Prüfung und seine Probe; bestehende Kerne nur über ihre Schnittstellen."
-   }
+   },
+   "fehlt": "Wahlen in wahlen-c.md, Lehren in lehren-c.md, Kurzstand neu gefasst, Sperre frei"
   },
   {
    "id": "2026-11-29-1056-ausbau-c",
@@ -27139,7 +27164,7 @@
    },
    "bezug": "2026-11-27-1607",
    "deutung": "Ein Rechenkern Schusswaffen (src/k3/schuss.js): sieben Schusswaffen mit Schaden, Takt, Reichweite, Magazin, Nachladen; Munition je Waffe; Ziel im Kegel ohne Wand; Treffer gehen über den Nahkampf (dort steht das Leben der Leute), Leben 0 durch Schuss = tot (abgeholt); drei Händler unter der Hand mit Preisen in D-Mark nach Recherche, Geld über geld.js. Nur Regeln und Zahlen; Namen, Aussehen, Steuerung Platzhalter. Reaktionen Dritter, Polizei und Fahndung für Schüsse: C4.",
-   "status": "offen",
+   "status": "erfüllt",
    "anforderungen": [
     {
      "nr": 1,
@@ -27160,26 +27185,58 @@
     {
      "nr": 2,
      "text": "Prüfung zuerst, Ausgangswert „Kern fehlt“",
-     "status": "offen",
-     "fehlt": "läuft"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/schuss-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
      "text": "Rechenkern src/k3/schuss.js, Prüfung grün auf denselben Daten wie die Probe, Langlauf, Gegenproben alle rot",
-     "status": "offen",
-     "fehlt": "läuft"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/schuss-test.txt",
+       "enthaelt": [
+        "Gegenproben 253 von 253"
+       ]
+      }
+     ]
     },
     {
      "nr": 4,
      "text": "Probe-Spieldatei der Spur mit Sprungpunkten „Test: Schusswaffen – …“, Ladetest",
-     "status": "offen",
-     "fehlt": "läuft"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/schuss-welt-test.txt",
+       "enthaelt": [
+        "SCHUSS-WELT: ok"
+       ]
+      }
+     ]
     },
     {
      "nr": 5,
      "text": "zweiter Prüfer als eigener Agent, Befunde behoben",
-     "status": "offen",
-     "fehlt": "läuft"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-schusswaffen-ab.md",
+       "enthaelt": [
+        "## 6. Zweiter Prüfer"
+       ]
+      }
+     ]
     },
     {
      "nr": 6,
@@ -27239,7 +27296,7 @@
    },
    "bezug": "2026-11-27-1607",
    "deutung": "Ein Brückenkern (src/k3/kampfreaktion.js) macht aus den Ereignissen von Nahkampf und Schuss zusammengefasste Taten (Körperverletzung, Schüsse, Tötung), die NPC I und Polizei I schon verarbeiten – die drei Arten kommen in deren Tabellen (Blöcke AUSBAU-C in npc.js und polizei.js); ab Stufe 2 schießt die Polizei zurück (Schaden über leben.js). Nur Regeln und Zahlen; Aussehen, Ton, Polizisten zu Fuß Platzhalter.",
-   "status": "offen",
+   "status": "erfüllt",
    "anforderungen": [
     {
      "nr": 1,
@@ -27274,20 +27331,44 @@
     {
      "nr": 3,
      "text": "Rechenkern, Blöcke in npc.js und polizei.js, Prüfung grün, Gegenproben alle rot, Prüfungen von NPC I und Polizei I neu gelaufen",
-     "status": "offen",
-     "fehlt": "läuft"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/kampfreaktion-test.txt",
+       "enthaelt": [
+        "Gegenproben 152 von 152"
+       ]
+      }
+     ]
     },
     {
      "nr": 4,
      "text": "Probe mit Sprungpunkten „Test: Reaktionen – …“, Ladetest",
-     "status": "offen",
-     "fehlt": "läuft"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/kampfreaktion-welt-test.txt",
+       "enthaelt": [
+        "KAMPFREAKTION-WELT: ok"
+       ]
+      }
+     ]
     },
     {
      "nr": 5,
      "text": "zweiter Prüfer, Befunde behoben",
-     "status": "offen",
-     "fehlt": "läuft"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-kampfreaktion-ab.md",
+       "enthaelt": [
+        "## 6. Zweiter Prüfer"
+       ]
+      }
+     ]
     }
    ],
    "gelesen": {
@@ -27337,7 +27418,7 @@
    },
    "bezug": "2026-11-27-1607",
    "deutung": "Ein Rechenkern (src/k3/crews.js): zwei Crews mit Platzhalter-Namen und Revieren aus ganzen Vierteln (Daten art/karte3/crews-daten.json), Mitglieder unter den Läufern im Revier, Respekt je Crew aus den Taten des Spielers (Nahkampf, Schuss, Kampfreaktion), Angriffe im eigenen Revier ab −20, Waffen ab −50, Vergeltung um ein angegriffenes Mitglied, höchstens vier zugleich, Flucht vor der Polizei; Schaden über leben.js, Crew-Schüsse als Gefahr für die Leute. Ohne Sprühen, Revierkämpfe, Bosse, Namen, Aussehen; bestehende Kerne unverändert.",
-   "status": "offen",
+   "status": "teilweise",
    "anforderungen": [
     {
      "nr": 1,
@@ -27378,14 +27459,30 @@
     {
      "nr": 4,
      "text": "Probe mit Sprungpunkten „Test: Crews – …“, Ladetest",
-     "status": "offen",
-     "fehlt": "läuft"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/crews-welt-test.txt",
+       "enthaelt": [
+        "CREWS-WELT: ok"
+       ]
+      }
+     ]
     },
     {
      "nr": 5,
      "text": "zweiter Prüfer, Befunde behoben",
-     "status": "offen",
-     "fehlt": "läuft"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-crews-ab.md",
+       "enthaelt": [
+        "## 6. Zweiter Prüfer"
+       ]
+      }
+     ]
     },
     {
      "nr": 6,
@@ -27435,7 +27532,8 @@
     "f4": "Prüfung test/k3-crews.cjs (C1–C6), Ausgangswert „Kern fehlt“ (art/karte3/crews-ausgangswert.txt), Gegenproben test/k3-crews-mutationen.cjs, Ladetest test/k3-crews-welt.cjs.",
     "f5": "Zettel „Crews (Probe)“ und zwei Sprungpunkte „Test: Crews – …“ in dist/der-block-karte3-probe-c.html; Mitglieder sind im Bild nicht zu erkennen (Motor unverändert).",
     "f6": "Kleinster Schritt: ein neuer Kern, eine Datendatei, ein Block in welt3.py; nicht angefasst: alle bestehenden Kerne, Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/."
-   }
+   },
+   "fehlt": "Rechenkern, Prüfung grün, Gegenproben alle rot"
   }
  ]
 }

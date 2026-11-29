@@ -14,3 +14,4 @@ Gewahrsam: {"vor":100,"drin":100,"meldung":"geht nicht: du sitzt in Gewahrsam","
 Verknüpfung der Seite: {"auto":"im_auto","drin":"drin","bus":"fahrgast","bahn":"fahrgast","taxi":"fahrgast","leer":"kein_offener_laden","wirtschaft":"kein_offener_laden","wirtschaft_zurueck":true,"danach":75}
 LEBEN-WELT: ok
 rc=0
+LEBEN-WELT: ok (29.11.2026, Lauf 4, nach der Erweiterung um die Sprungpunkte C3–C5)

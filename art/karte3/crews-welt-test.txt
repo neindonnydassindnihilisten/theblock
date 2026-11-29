@@ -1,0 +1,4 @@
+Datei: /home/claude/theblock/dist/der-block-karte3-probe-c.html 16.96 MB
+Sprungpunkte: Test: Crews – Meile (Revier der [Crew Meile]) [Neu zum Testen] · Test: Crews – Hafenkneipe (Revier der [Crew Hafen]) [Neu zum Testen]
+Meile: {"mitglied":true,"r1":-60,"m1":"[Crew Meile]: Respekt −60 – Krieg (Bewaffnete schießen)","m2":"Mitglied 32 von [Crew Meile] steht 8 m vor dir","angreifer":true,"dl":8,"r0":0,"dr":-5,"dh":1,"zettel":"Crews (Probe) (Platzhalter)Hier: Revier von [Crew Meile][Crew Meile]: Respekt -5,0 – lässt dich[Crew Hafen]: Respekt 1,0 – lässt dichMitglieder bis 60 m: 1 – 32 (Crew Meile, 1 m)Angreifer: 0 · Schläge 1 · Schüsse 0 (Treffer 0) · vor der Polizei geflohen 0[Crew Meile]: Respekt 0 – lässt dich","aus":"none","an":"block","auto":0,"auto_angreifer":0,"pr":{"mitglied_ohne_laeufer":0,"angreifer_ohne_mitglied":0,"zu_viele_angreifer":0,"mitglied_alt":0,"respekt_aus_bereich":0,"boerse_ohne_opfer":0,"liegt_bewegt":0,"leben_ausserhalb":0}}
+CREWS-WELT: ok

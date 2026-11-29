@@ -24,7 +24,7 @@ const SOLL = {
   bullen_m: 40, bullen_stufe: 1,
   ereignis: { respekt: { reichweite: 0, dauer: 60 }, angriff: { reichweite: 25, dauer: 60 }, schuss: { art: 'gefahr', reichweite: 150, dauer: 60 } },
   meile: { x: 500, y: 1615 }, hafen: { x: 600, y: 1780 }, aussen: { x: 1150, y: 1700 },
-  runden_je_s: 30, alt: 'HEAD',
+  runden_je_s: 30, alt: '88ab635',
   unberuehrt: ['src/k3/fundament.js', 'src/k3/geld.js', 'src/k3/fuss.js', 'src/k3/leute.js', 'src/k3/npc.js', 'src/k3/npc2.js', 'src/k3/polizei.js', 'src/k3/polizei2.js', 'src/k3/leben.js',
     'src/k3/nahkampf.js', 'src/k3/schuss.js', 'src/k3/kampfreaktion.js', 'src/k3/wirtschaft.js', 'src/k3/gesamt.js', 'src/k3/fahren.js', 'src/k3/verkehr.js', 'tools/welt_motor.html', 'dist/der-block-karte3.html']
 };
