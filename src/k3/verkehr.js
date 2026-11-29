@@ -443,7 +443,7 @@
         for (const sp of this.N.richtungen[g].spuren) { const gs = this.seg.get('S' + g + '_' + sp.i), f = gs.L.l / sb.L.l, L_ = this.busGegen.get(gs.id) || []; L_.push([gs.L.l - b.d * f, gs.L.l - (b.d - b.l) * f]); this.busGegen.set(gs.id, L_); } }
       // 2. Bewegen
       // AUSBAU-B (B1f): Lage jedes Wagens zu Beginn des Bewegens – wer hinten liegt, entscheidet die Lage vor dem Schritt, nicht wer in der Reihe zuerst fuhr (gemessen 29.11., N10)
-      this.nbVor = new Map(); for (const c of this.autos) { this.nbVor.set(c, [c.seg, c.d]); c.ggHaltVor = !!c.ggHalt; }   // AUSBAU-B (B1h): ggHalt vom Beginn des Schritts (LB32; zweiter Prüfer B1h, Befund 2.6)
+      this.nbVor = new Map(); for (const c of this.autos) this.nbVor.set(c, [c.seg, c.d]);
       for (const a of this.autos) {
         const seg = this.seg.get(a.seg); const f = this.voraus(a);
         // AUSBAU-B (B2): nie schneller als das Höchsttempo des Modells
@@ -558,8 +558,8 @@
     // AUSBAU-B Anfang (B1f): Nachbarspur derselben Richtung (auch schon im Bogen davor); nur wenn einer der beiden länger als NB.lang_m ist; der mit der Nase weiter vorn (auf die eigene Spur umgerechnet;
     // gleich: kleinere Nummer) fährt, der andere folgt ihm, wenn sich die Kästen bis NB.zeit_s berühren würden
     nebenspur(a) {
-      const ca = this.nbLage(a); if (!ca) { a.nbHalt = false; return 0; }   // AUSBAU-B (B1h): nbHalt zurück
-      const R = this.N.richtungen[ca.r]; let brems = 0, ba = null, hielt = false;   // AUSBAU-B (B1h): hielt – hinter der Nase eines Vorderen gehalten
+      const ca = this.nbLage(a); if (!ca) return 0;
+      const R = this.N.richtungen[ca.r]; let brems = 0, ba = null;
       // ohne Bremsen der Regel bleibt a gleich schnell (gemessen 29.11., Richtung 149: das Zweirad bremste vor dem Bogen, gerechnet wurde nur das Schnellerwerden – es „überholte“ in der
       // Vorausschau und sah nichts, bis 9 m/s² nötig waren; Schnellerwerden und Weiterbremsen änderten in keiner Prüfung etwas und fielen weg)
       const w0 = ta => a.v * ta;
@@ -577,8 +577,8 @@
           // der andere: gleich schnell, und bremst er gerade, auch mit dieser Verzögerung bis zum Stand (wird er schneller, gleich schnell – für den Hinteren die sichere Seite).
           // Beides: nur mit Bremsen gerechnet, „überholte“ der Hintere ihn in der Vorausschau und sah nichts (gemessen 29.11., Richtung 148)
           const ax = Math.min(0, x.nbAcc || 0), wegeX = [t_ => x.v * t_].concat(ax < 0 ? [t_ => t_ < x.v / -ax ? x.v * t_ + ax * t_ * t_ / 2 : x.v * x.v / (-2 * ax)] : []);
-          // AUSBAU-B (B1h): liegt der andere vorn und ist langsamer als seine Spur (er wartet, er fährt gerade an), rechnet a auch mit seinem Anfahren bis zum Tempo der Spur (Fahrstil),
-          // und zwar so lange wie die Vorausschau der Gegenrichtung (GG.zeit_s) – sonst hielt a neben dem wartenden langen Wagen, und der schwenkte beim Anfahren in ihn (gemessen 29.11., N5, N15)
+          // AUSBAU-B (B1h): liegt der andere vorn und ist langsamer als seine Spur (er wartet, er fährt gerade an), rechnet a auch mit seinem Anfahren bis zum Tempo der Spur (Fahrstil) –
+          // sonst hielt a neben dem wartenden langen Wagen, und der schwenkte beim Anfahren in ihn (gemessen 29.11., N5, N15). Fassung 1 rechnete das 10 s voraus (wie B1g); ohne Wirkung (Gegenprobe MH2), gestrichen
           if (xp > ca.pos && !gleich) { const v0 = Math.min(ts.v0 * (x.wunsch || 1), x.vmax || 99), A = (STIL[x.fahrstil] || STIL.normal).a;
             if (x.v < v0 - 0.1) { const tb = (v0 - x.v) / A, w = t_ => t_ < tb ? x.v * t_ + A * t_ * t_ / 2 : x.v * tb + A * tb * tb / 2 + v0 * (t_ - tb); w.lang = true; wegeX.push(w); } }
           // trifft a den anderen bis zeit_s, wenn a mit b m/s² bremst (b = 0: Verlauf w0 ohne Bremsen der Regel)?
@@ -587,29 +587,25 @@
           const wAn = tbA > 0 ? (t_ => t_ < tbA ? a.v * t_ + AA * t_ * t_ / 2 : a.v * tbA + AA * tbA * tbA / 2 + vA0 * (t_ - tbA)) : null;
           const trifft = (b) => wegeX.some(wegX => trifft1(b, wegX) || (b === 0 && !!wAn && trifft1(0, wegX, wAn)));
           let ohneP = false;   // AUSBAU-B (B1h): Suche ohne Puffer
-          const trifft1 = (b, wegX, wA, roh) => {   // AUSBAU-B (B1h): wA eigener Verlauf statt Bremsen, roh ohne Zugabe
+          const trifft1 = (b, wegX, wA) => {   // AUSBAU-B (B1h): wA eigener Verlauf statt Bremsen
             // a einen Schritt voraus: der andere kann in diesem Schritt schon gefahren sein, a fährt erst noch (gemessen 29.11.: sonst Berührung bei Richtung 116 trotz Regel)
-            for (let t_ = 0; t_ <= (wegX.lang ? GG.zeit_s : NB.zeit_s) + 1e-9; t_ += NB.schritt_s) {   // AUSBAU-B (B1h): Anfahren des Vorderen so weit voraus wie B1g
+            for (let t_ = 0; t_ <= NB.zeit_s + 1e-9; t_ += NB.schritt_s) {
               const ta = t_ + NB.schritt_s, sa = wA ? wA(ta) : b > 0 ? (ta < a.v / b ? a.v * ta - b * ta * ta / 2 : a.v * a.v / (2 * b)) : w0(ta);
               // nur solange a mit der Nase auf den Spuren dieser Richtung ist (danach regelt die Kreuzung die Freigabe, G13)
               if (ca.pos + sa > ca.L) return false;
               // AUSBAU-B (B1h): gegen einen Stehenden mit Puffer (NB.puffer_m; Fassung 1 auch gegen das Anfahren eines fahrenden Vorderen – dann bremste, wer schon neben ihm war, mit 4,75 m/s², N8)
               const ka = this.kastenAuf(ba, a, a.d + sa + (x.v < NB.steh_v && !ohneP ? NB.puffer_m : 0)), kx = t_ === 0 ? this.kasten(x) : this.kastenAuf(bx, x, x.d + wegX(t_));
               if (!ka || !kx) return false;
-              if (roh ? this.ueberlappen(ka, kx) : this.ueberlappen(this.groesser(ka), this.groesser(kx))) return true;
+              if (this.ueberlappen(this.groesser(ka), this.groesser(kx))) return true;
             }
             return false;
           };
           if (!trifft(0)) continue;
-          // AUSBAU-B (B1h): steht der Hintere, gibt der Vordere nur nach, wenn er ihn auch ohne Zugabe berühren würde (sonst standen beide in der Zugabe, bis Regel 8 half – gemessen 29.11., N15)
-          if (xp < ca.pos && !gleich && x.v < NB.steh_v && !wegeX.some(w => trifft1(0, w, null, true) || (!!wAn && trifft1(0, w, wAn, true)))) continue;
           // stehen beide und wartet a länger als seine Geduld (Fahrstil, STIL.geduld_s), fährt er – und der, der länger wartet (gleich: kleinere Nummer): verkehr.md Regel 8 „stehen alle, fährt einer“
           // (zweiter Prüfer B1f, Runde 2: sonst warteten zwei für immer aufeinander, gemessen 58 von 337 Fällen; im Bild nimmt Regel 18 sie nicht heraus)
           // gleich lange gewartet heißt: bis warte_gleich_s (mehr als ein Rechenschritt – der eine zählt im Schritt vor dem anderen; sonst gab keiner nach, gemessen 29.11., N14)
           const wa = a.nbWarte || 0, wx = x.nbWarte || 0;
-          if (a.v < NB.steh_v && x.v < NB.steh_v && wa > (STIL[a.fahrstil] || STIL.normal).geduld_s && (wa > wx + NB.warte_gleich_s || (Math.abs(wa - wx) <= NB.warte_gleich_s && a.nr < x.nr))
-            // AUSBAU-B (B1h): nicht in einen, der auf den Gegenverkehr wartet (B1g, x.ggHalt) – der fährt von selbst, sobald er darf (gemessen 29.11., N5 saat 303: Regel 8 fuhr in ihn)
-            && !((x.ggHaltVor ?? x.ggHalt) && wegeX.some(w => trifft1(0, w, wAn || null, true)))) { (a.nbFrei = a.nbFrei || new Set()).add(x.nr); continue; }
+          if (a.v < NB.steh_v && x.v < NB.steh_v && wa > (STIL[a.fahrstil] || STIL.normal).geduld_s && (wa > wx + NB.warte_gleich_s || (Math.abs(wa - wx) <= NB.warte_gleich_s && a.nr < x.nr))) { (a.nbFrei = a.nbFrei || new Set()).add(x.nr); continue; }
           // kleinste Stufe, die reicht (Suche durch Halbieren; reicht keine, die stärkste)
           let lo = 0, hi = Math.round(NB.brems_max / NB.brems_schritt);
           while (hi - lo > 1) { const m = (lo + hi) >> 1; if (trifft(m * NB.brems_schritt)) lo = m; else hi = m; }
@@ -619,13 +615,10 @@
           // AUSBAU-B (B1h): steht der Vordere, bleibt a mit der Nase NB.puffer_m hinter seiner Nase (sonst tauschen sie die Rollen, und a steht in seinem Weg – gemessen 29.11., N5 saat 301).
           // (Fassung 1 hielt auch, wenn a vorn selbst halten müsste – f0.halt ist aber auch bei Grün gesetzt, das bremste in N8 mit 9 m/s²; gestrichen nach dem zweiten Prüfer, Befund 1.4)
           if (xp > ca.pos && !gleich) { const halt = x.v < NB.steh_v;
-            // wie das Halten vor der Zone (B1g): weiterfahren, solange a dort mit GG.halt_b stehen kann, dann genau dafür bremsen und dabei bleiben (a.nbHalt) – sonst bremste es dicht vor der
-            // Nase mit 9 m/s² (gemessen 29.11., N8); wer dort schon steht, bleibt stehen
-            if (halt) { const D = xp - ca.pos - NB.puffer_m, bh = D > 0.05 ? a.v * a.v / (2 * D) : (a.v < NB.steh_v ? NB.brems_schritt : NB.brems_max);
-              if (bh >= GG.halt_b || a.nbHalt || D <= 0.05) { brems = Math.max(brems, Math.min(NB.brems_max, Math.max(bh, NB.brems_schritt))); hielt = true; } } }
+            // er bremst genau so, dass er dort steht (wer schon steht, bleibt stehen). Fassung 2 bremste erst ab GG.halt_b wie vor der Zone – ohne Wirkung (Gegenprobe MH10), gestrichen
+            if (halt) { const D = xp - ca.pos - NB.puffer_m, bh = D > 0.05 ? a.v * a.v / (2 * D) : (a.v < NB.steh_v ? NB.brems_schritt : NB.brems_max); brems = Math.max(brems, Math.min(NB.brems_max, Math.max(bh, NB.brems_schritt))); } }
         }
       }
-      a.nbHalt = hielt;   // AUSBAU-B (B1h)
       return brems;
     }
     // Lage eines Wagens zu einer mehrspurigen Richtung: auf ihrer Spur (Meter ab Anfang) oder im Bogen, der in sie führt (negativ: Meter bis zum Anfang)

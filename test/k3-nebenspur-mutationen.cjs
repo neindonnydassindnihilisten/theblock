@@ -23,7 +23,7 @@ module.exports = [
   ['M20 höchstens 3 m/s² (reicht spät nicht)', 'verkehr.js', 'brems_max: 9.0', 'brems_max: 3.0', 'N7'],
   ['M21 ohne Rangfolge bei gleicher Lage (beide geben nach)', 'verkehr.js', HINTEN, 'if ((xp < ca.pos && !gleich) && x.v >= NB.steh_v) continue;', 'N10'],
   ['M22 steht der Hintere, gibt der Vordere trotzdem nicht nach', 'verkehr.js', ' && x.v >= NB.steh_v) continue;', ') continue;', 'N11'],
-  ['M23 der andere nur bremsend vorausgesagt', 'verkehr.js', 'wegeX = [t_ => x.v * t_].concat(', 'wegeX = [].concat(', 'N1,N2,N7,N8'],
+  ['M23 der andere nur bremsend vorausgesagt', 'verkehr.js', 'wegeX = [t_ => x.v * t_].concat(', 'wegeX = [].concat(', 'N1,N2,N7,N8,N10,N11'],
   ['M32 der Hintere schneller werdend statt gleich schnell', 'verkehr.js', 'const w0 = ta => a.v * ta;', 'const w0 = ta => a.v * ta + 0.9 * ta * ta;', 'N1,N2,N7,N8'],
   ['M33 kein Lösen nach Regel 8 (beide warten für immer)', 'verkehr.js', '{ (a.nbFrei = a.nbFrei || new Set()).add(x.nr); continue; }', '{ }', 'N14'],
   ['M34 Regel 8 ohne Geduld (fährt sofort)', 'verkehr.js', 'wa > (STIL[a.fahrstil] || STIL.normal).geduld_s &&', 'wa >= 0 &&', 'N11'],
@@ -34,12 +34,8 @@ module.exports = [
   ['M30 Bremsen des anderen nicht gemerkt', 'verkehr.js', 'a.nbAcc = acc;', 'a.nbAcc = 0;', 'N8'],
   // B1h (Lauf 13, 29.11.2026; Bauzettel docs/plan/bauzettel-gegenrichtung-ab.md Abschnitt 6): je Teilregel eine
   ['MH1 Anfahren des Vorderen nicht gerechnet', 'verkehr.js', 'w.lang = true; wegeX.push(w);', '', 'N15,N5'],
-  ['MH2 Anfahren des Vorderen nur 4 s voraus', 'verkehr.js', '(wegX.lang ? GG.zeit_s : NB.zeit_s)', 'NB.zeit_s', 'N15,N5'],
   ['MH3 ohne Puffer', 'verkehr.js', 'puffer_m: 1.0', 'puffer_m: 0', 'N15,N5'],
   ['MH4 eigenes Anfahren nicht gerechnet', 'verkehr.js', '(b === 0 && !!wAn && trifft1(0, wegX, wAn))', 'false', 'N15,N5'],
-  ['MH5 steht der Hintere, gibt der Vordere schon bei der Zugabe nach', 'verkehr.js', "if (xp < ca.pos && !gleich && x.v < NB.steh_v && !wegeX.some(w => trifft1(0, w, null, true) || (!!wAn && trifft1(0, w, wAn, true)))) continue;", '', 'N15,N5'],
-  ['MH6 Regel 8 auch gegen einen, der auf den Gegenverkehr wartet', 'verkehr.js', '&& !((x.ggHaltVor ?? x.ggHalt) && wegeX.some(w => trifft1(0, w, wAn || null, true)))', '', 'N5,N15'],
   ['MH7 bleibt nicht hinter der Nase des stehenden Vorderen', 'verkehr.js', 'const halt = x.v < NB.steh_v;', 'const halt = false;', 'N15,N5'],
   ['MH9 keine Suche ohne Puffer (wer schon im Puffer ist, hält mit 9 m/s²)', 'verkehr.js', 'if (hi === Math.round(NB.brems_max / NB.brems_schritt) && x.v < NB.steh_v) { ohneP = true;', 'if (false) { ohneP = true;', 'N8'],
-  ['MH10 Halten hinter der Nase sofort statt ab halt_b', 'verkehr.js', 'if (bh >= GG.halt_b || a.nbHalt || D <= 0.05) {', 'if (bh > 0 || D <= 0.05) {', 'N15,N5,N8,N3'],
 ];
