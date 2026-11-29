@@ -1,0 +1,5 @@
+verkehr rc=1 dauer=69s
+blase rc=0 dauer=86s
+fuss rc=0 dauer=51s
+gesamt rc=1 dauer=279s
+oepnv rc=0 dauer=33s
