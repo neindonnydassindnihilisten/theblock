@@ -1,0 +1,73 @@
+// THE BLOCK – Gegenproben zu test/k3-rennen.cjs (Spur B, B9; Lauf 9, 29.11.2026): je Zeile [Name, Datei, von, nach, Prüfungen] – „von“ muss genau einmal vorkommen (Arrays: mehrere Stellen).
+// Je Regel und Zahl eine (Anhang E, Regel 1); jede muss in den genannten Prüfungen rot werden.
+'use strict';
+module.exports = [
+  // Uhr und Start
+  ['M01 Nacht ab 22 statt 21 Uhr', 'rennen.js', 'nacht_von: 21,', 'nacht_von: 22,', 'R1'],
+  ['M02 Nacht bis 7 statt 6 Uhr', 'rennen.js', 'nacht_bis: 6,', 'nacht_bis: 7,', 'R1'],
+  ['M03 Start bis 20 statt 15 m', 'rennen.js', 'start_m: 15,', 'start_m: 20,', 'R2'],
+  ['M04 steht bis 5 statt 1 m/s', 'rennen.js', 'steht_v: 1,', 'steht_v: 5,', 'R2'],
+  ['M05 Countdown 2 statt 3 s', 'rennen.js', 'count_s: 3,', 'count_s: 2,', 'R2,R4'],
+  ['M06 Einsatz aus REGELN statt aus den Daten (400)', 'rennen.js', 'if (this.D.einsatz) this.R.einsatz = this.D.einsatz;', 'this.R.einsatz = 400;', 'R2'],
+  ['M07 Gewinn dreifach', 'rennen.js', 'gewinn_mal: 2,', 'gewinn_mal: 3,', 'R6'],
+  ['M08 Start auch tags', 'rennen.js', "if (!this.aktiv()) return this.nein('tag');", '', 'R2'],
+  ['M09 Start zu Fuß', 'rennen.js', "const w = this.spieler_auto(); if (!w) return this.nein('zu_fuss');", "const w = this.spieler_auto() || {};", 'R2'],
+  ['M10 Start ohne frei()', 'rennen.js', "const fr = this.frei(); if (fr) return this.nein(fr);", '', 'R2'],
+  ['M11 Start im Fahren', 'rennen.js', "if (Math.abs(q.v) >= R.steht_v) return this.nein('faehrt');", '', 'R2'],
+  ['M12 Start in der Fahndung', 'rennen.js', "if (this.P && this.P.fahndung && this.P.fahndung.stufe > 0) return this.nein('fahndung');", '', 'R2'],
+  ['M13 Start ohne genug Geld', 'rennen.js', "if (!B || B.s + B.w < R.einsatz * 100) return this.nein('zu_wenig');", '', 'R2'],
+  ['M14 zweiter Start während des Rennens', 'rennen.js', "const R = this.R; if (this.phase) return this.nein('laeuft');", 'const R = this.R;', 'R2'],
+  ['M15 Einsatz sauber zuerst', 'rennen.js', "{ grund: 'rennen' }", "{ grund: 'rennen', nurSauber: true }", 'R2'],
+  ['M16 Gegner ohne Einsatz', 'rennen.js', "this.G.schoepfe('npc:rennszene', R.einsatz * 100 * R.kraft.length, 'w', 'auswaerts');", '', 'R2,R6'],
+  ['M17 kein Ereignis rennen_start', 'rennen.js', "this.melde('rennen_start',", "void ('rennen_start',", 'R2'],
+  // Strecke
+  ['M18 Mindestlänge 300 statt 600 m', 'rennen.js', 'min_m: 600,', 'min_m: 300,', 'R3'],
+  ['M19 höchstens 2 500 statt 1 620 m', 'rennen.js', 'max_m: 1620,', 'max_m: 2500,', 'R3'],
+  ['M20 Runde schließt bis 100 m', 'rennen.js', 'runde_m: 40,', 'runde_m: 100,', 'R3'],
+  ['M21 Tore alle 40 statt 54 m', 'rennen.js', 'tor_m: 54,', 'tor_m: 40,', 'R3'],
+  ['M22 Tor bis 15 statt 12 m', 'rennen.js', 'tor_r: 12,', 'tor_r: 15,', 'R5'],
+  ['M23 verfahren ab 200 statt 270 m', 'rennen.js', 'verfahren_m: 270,', 'verfahren_m: 200,', 'R7'],
+  ['M24 Wegpunkte springen (Abkürzung über die Ecke)', 'rennen.js', 'segs.push(b.id); if (dazu(b.L.p, true)) { zu = true; break; }', 'segs.push(b.id); if (dazu([b.L.p[b.L.p.length - 1]], true)) { zu = true; break; }', 'R3'],
+  ['M25 falscher Bogen (von irgendwo)', 'rennen.js', "let opts = seg.raus.map(b => V.seg.get('B' + b)).filter(b => b && V.seg.get(b.nach));", "let opts = [...V.seg.values()].filter(b => b.art === 'bogen' && Math.hypot(b.L.p[0][0] - seg.L.p[seg.L.p.length - 1][0], b.L.p[0][1] - seg.L.p[seg.L.p.length - 1][1]) < 30 && V.seg.get(b.nach)).slice(0, 4);", 'R3'],
+  ['M26 immer dieselbe Strecke', 'rennen.js', 'verbinde(welt) { this.welt = welt; this.Z = welt.zufall.strang(\'rennen\'); }', 'verbinde(welt) { this.welt = welt; this.Z = { zahl: () => 0.3, ganz: n => 0 }; }', 'R3'],
+  ['M27 letztes Tor nicht im Ziel', 'rennen.js', 'tore.push({ x: E[0], y: E[1], s: L });', '', 'R3,R6'],
+  // Gegner
+  ['M28 zwei Gegner', 'rennen.js', 'kraft: [0.9, 0.955, 1.01],', 'kraft: [0.9, 0.955],', 'R4'],
+  ['M29 Spitze 35 statt 30 m/s', 'rennen.js', 'spitze: 30,', 'spitze: 35,', 'R4'],
+  ['M30 Anfahren 6 statt 3,5', 'rennen.js', 'anfahren: 3.5,', 'anfahren: 6,', 'R4'],
+  ['M31 Kurven 12 statt 7 m/s²', 'rennen.js', 'quer: 7,', 'quer: 12,', 'R4'],
+  ['M32 ohne Bremsen vor der Kurve', 'rennen.js', 'p[i] = Math.min(p[i], Math.sqrt(p[i + 1] * p[i + 1] + 2 * R.bremsen * ds));', 'void ds;', 'R4'],
+  ['M33 Gegner über der Spitze', 'rennen.js', 'p = W.map((_, i) => Math.min(vmax, Math.sqrt(R.quer * this.radius(W, i))));', 'p = W.map((_, i) => Math.min(vmax * 1.2, Math.sqrt(R.quer * this.radius(W, i))));', 'R4'],
+  ['M34 Start ohne Abstand hinter der Linie', 'rennen.js', 'start_ab: 2.4,', 'start_ab: 0,', 'R4'],
+  ['M35 Gegner fahren im Countdown', 'rennen.js', "if (this.phase === 'count') { this.cd -= dt; if (this.cd <= 1e-9) this.phase = 'fahrt'; return; }", "if (this.phase === 'count') { this.cd -= dt; if (this.cd <= 1e-9) this.phase = 'fahrt'; for (const g of this.gegner) { g.v = Math.min(g.v + R.anfahren * dt, g.vmax); g.s += g.v * dt; } return; }", 'R4'],
+  // Tore, Ende
+  ['M36 Tore in beliebiger Reihe', 'rennen.js', 'const z = K.tore[this.idx]; if (z && Math.hypot(q.x - z.x, q.y - z.y) <= R.tor_r) {', 'const z = K.tore.find((x, k) => k >= this.idx && Math.hypot(q.x - x.x, q.y - x.y) <= R.tor_r); if (z) { this.idx = K.tore.indexOf(z);', 'R5'],
+  ['M37 Platz ohne die Gegner im Ziel', 'rennen.js', 'this.platz = 1 + this.gegner.filter(g => g.ziel_t !== null).length;', 'this.platz = 1;', 'R6'],
+  ['M38 Sieg zahlt nichts', 'rennen.js', "if (!this.G.buche_schwarz('npc:rennszene', 'sp:bar', dm * 100, 'rennen')) dm = 0;", 'dm = 0;', 'R6'],
+  ['M39 Gewinn als sauberes Geld', 'rennen.js', "if (!this.G.buche_schwarz('npc:rennszene', 'sp:bar', dm * 100, 'rennen')) dm = 0;", "if (!this.G.buche('npc:rennszene', 'sp:bar', dm * 100, 'rennen', { wie: 'nur_sauber' }) && !this.G.schoepfe('sp:bar', dm * 100, 's', 'auswaerts')) dm = 0;", 'R6'],
+  ['M40 Rest der Kasse bleibt', 'rennen.js', "if (K && K.s + K.w > 0) this.G.vernichte('npc:rennszene', K.s + K.w, 'auswaerts');", 'void K;', 'R6'],
+  ['M41 kein Ereignis rennen_ende', 'rennen.js', "this.melde('rennen_ende',", "void ('rennen_ende',", 'R6'],
+  ['M42 Abbruch beim Aussteigen fehlt', 'rennen.js', "if (!w) return this.ende(false, 'ausgestiegen');", "if (!w) return;", 'R7'],
+  ['M43 Abbruch bei kaputtem Wagen fehlt', 'rennen.js', "if (zustandVon(w) <= 0 || w.kaputt) return this.ende(false, 'kaputt');\n      if (this.phase === 'count')", "if (this.phase === 'count')", 'R7'],
+  ['M44 verfahren fehlt', 'rennen.js', "if (z2 && Math.hypot(q.x - z2.x, q.y - z2.y) > R.verfahren_m) return this.ende(false, 'verfahren');", '', 'R7'],
+  ['M45 Gegner bleiben nach dem Ende', 'rennen.js', 'this.phase = null; this.gegner = []; this.fans = [];', 'this.phase = null; this.fans = [];', 'R7'],
+  // Verkehr
+  ['M46 Sperre bleibt nach dem Rennen', 'rennen.js', 'if (this.V.gesperrt) this.V.gesperrt = new Set();', '', 'R7,R8,R11'],
+  ['M47 keine Sperre', 'rennen.js', "V.gesperrt = new Set(K.segs.map(id => V.seg.get(id)).filter(s => s.art === 'spur').map(s => s.r));", 'V.gesperrt = new Set();', 'R8'],
+  ['M48 Blase achtet nicht auf die Sperre', 'verkehr.js', 'if (this.V.gesperrt && this.V.gesperrt.has(q.s.r)) continue;', '', 'R8'],
+  ['M49 Wagen bleiben auf der Strecke', 'rennen.js', "for (const a of [...V.autos]) if (!a.typ && !a.einsatz && auf.has(a.seg) && !V.imBlick(a, sicht)) { V.entferne(a, 'rennen', sicht); this.z.fort++; }", 'void auf;', 'R8'],
+  ['M50 auch Wagen im Blick fort', 'rennen.js', "auf.has(a.seg) && !V.imBlick(a, sicht)) { V.entferne(a, 'rennen', sicht);", "auf.has(a.seg)) { V.entferne(a, 'rennen', sicht);", 'R8'],
+  // Szene
+  ['M51 Tuningtreffen bis 60 statt 40 m', 'rennen.js', 'szene_m: 40,', 'szene_m: 60,', 'R9'],
+  ['M52 Tuningtreffen bis 3 statt 6 Wagen', 'rennen.js', 'szene_max: 6,', 'szene_max: 1,', 'R9'],
+  ['M53 Tuningtreffen auch tags', 'rennen.js', 'if (n && d < R.szene_nah && !da) this.szene_auf(Tf); else if (da && (!n || d > R.szene_weg)) this.szene_ab(Tf.id);', 'if (d < R.szene_nah && !da) this.szene_auf(Tf); else if (da && d > R.szene_weg) this.szene_ab(Tf.id);', 'R9'],
+  ['M54 Plätze des Treffens nicht gesperrt', 'rennen.js', 'for (const p of K) V.belegt.set(p.id, MARKE); this.szene.set', 'this.szene.set', 'R9'],
+  ['M55 Treffen auf belegten Plätzen', 'rennen.js', 'Math.hypot(p.x - Tf.x, p.y - Tf.y) <= R.szene_m && !V.belegt.has(p.id) &&', 'Math.hypot(p.x - Tf.x, p.y - Tf.y) <= R.szene_m &&', 'R9'],
+  ['M56 Szene bleibt im Rennen', 'rennen.js', 'this.szene_ab();\n      this.gegner =', 'this.gegner =', 'R9'],
+  ['M57 Fans 4 statt 7 m neben der Strecke', 'rennen.js', 'fan_seite: 7,', 'fan_seite: 4,', 'R9'],
+  ['M58 Fans alle 30 statt 21 m', 'rennen.js', 'fan_m: 21,', 'fan_m: 30,', 'R9'],
+  ['M59 alle mit Absperrauto', 'rennen.js', 'absperr: 0.5,', 'absperr: 1,', 'R9'],
+  // Gleichlauf
+  ['M60 Rennen nicht in der Prüfsumme', 'rennen.js', 'for (const g of this.gegner) z.push(g.s, g.v);', '', 'R10'],
+  ['M61 Kern ohne Rennen in der Prüfsumme', 'rennen.js', 'if (!this.phase && !this.szene.size) return [];', 'if (!this.phase && !this.szene.size) return [this.runde];', 'R10']
+];

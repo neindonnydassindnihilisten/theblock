@@ -123,6 +123,14 @@
       W.melde_an('autohaendler', 'folgen', T.AH); T.AH.verbinde(W);
     }
     // AUSBAU-B Ende
+    // AUSBAU-B Anfang (Spur B, B9 Straßenrennen bei Nacht, Auftrag 2026-11-29-0754-ausbau-b): wie rennen_probe.js – nur mit dem Kern (M.RN) und den Daten D.k3rn
+    if (V && hat('rennen') && M.RN) {
+      T.RN = new M.RN.Rennen({ verkehr: V, geld: G, polizei: T.P || null, daten: D.k3rn || { treffs: [] }, parken: (D.k3v && D.k3v.netz && D.k3v.netz.parken) || [], v3: M.V3, sichtbar: sicht,
+        spieler_auto: () => T.auto, an_start: (w, x, y, a) => { w.x = x; w.y = y; w.a = a; w.v = 0; W.spieler.x = x; W.spieler.y = y; },
+        frei: () => (T.Q && T.Q.gewahrsam ? 'gewahrsam' : T.Q && T.Q.drin ? 'drin' : (T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt) || (T.TX && T.TX.fahrt) ? 'fahrgast' : null) });
+      W.melde_an('rennen', 'folgen', T.RN); T.RN.verbinde(W);
+    }
+    // AUSBAU-B Ende
     if (o.messen !== false) { T.mess = new Messen(T); W.melde_an('messen', 'folgen', T.mess); }
     return T;
   }

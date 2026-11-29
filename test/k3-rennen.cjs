@@ -49,7 +49,8 @@ const MOD = () => ({ K3, G3: lade('geld'), W3: lade('wirtschaft'), LW: lade('lie
 // im Wagen am Treffpunkt (5 m neben dem Punkt auf der Spur), nachts 23 Uhr
 function welt(o = {}) {
   const M = MOD(); if (o.ohne) M.RN = null;
-  const nur = ['verkehr', 'fuss', 'geld', 'npc', 'npc2', 'polizei', 'polizei2', 'verkehrsleute', 'polizeiwagen', 'autoklau', 'schaden', 'autohaendler', 'rennen'].concat(o.dazu || []);
+  // o.ohne_stoss: ohne Verkehr ↔ Leute (B4) – der Spieler „fährt“ in R6/R11 ohne Physik die Linie ab und streift an engen Bögen geparkte Wagen; das prüft hier nichts
+  const nur = ['verkehr', 'fuss', 'geld', 'npc', 'npc2', 'polizei', 'polizei2', 'verkehrsleute', 'polizeiwagen', 'autoklau', 'schaden', 'autohaendler', 'rennen'].filter(n => !(o.ohne_stoss && n === 'verkehrsleute')).concat(o.dazu || []);
   const t0 = TR[o.treff ?? 0], sp = Object.assign({ tempo: 0, blick: 0 }, o.ort || { x: t0.x, y: t0.y });
   const T = GS.baue(M, JSON.parse(DSTR), { saat: o.saat ?? 51, start: (o.tag ?? 0) * TAG + (o.stunde ?? 23) * 3600, nur, messen: false, dichte: o.dichte ?? 0, leute: o.leute ?? 0, sichtbar: o.sichtbar || sicht, spieler: sp });
   T.ev = []; T.W.ereignisse.hoere(e => T.ev.push({ art: e.art, nr: e.nr, r: T.W.runde, d: e.daten || {} }));
@@ -95,11 +96,13 @@ if (will('R2')) {
   { const T = welt({ saat: 111 }); T.W.schritt(); geld(T, 700, 'w'); geld(T, 200, 's'); const s0 = summe(T), b0 = bar(T), r0 = T.W.runde; const r = T.RN.starte(); lauf(T, 0.2);
     if (!r.ok) f.push('nachts am Treffpunkt im Wagen: ' + r.grund); else { const b1 = bar(T);
       if (b0.w - b1.w !== pf(SOLL.einsatz) || b1.s !== b0.s) f.push('Einsatz: ' + (b0.w - b1.w) / 100 + ' DM schwarz, ' + (b0.s - b1.s) / 100 + ' sauber (soll 500 schwarz zuerst)');
-      if (summe(T) !== s0) f.push('Geld entstanden oder vergangen: ' + (summe(T) - s0)); const k = T.G.stand('npc:rennszene'); if (!k) f.push('kein Topf der Szene');
+      // die drei Gegner bringen ihre Einsätze von außerhalb mit ('auswaerts'): Kasse der Szene = 4 × 500 DM, Summe + 3 × 500
+      const k = T.G.stand('npc:rennszene'); if (!k) f.push('kein Topf der Szene'); else if (k.s + k.w !== pf(4 * SOLL.einsatz)) f.push('Kasse der Szene ' + (k.s + k.w) / 100 + ' DM');
+      if (summe(T) - s0 !== pf(3 * SOLL.einsatz)) f.push('Summe aller Töpfe +' + (summe(T) - s0) / 100 + ' DM statt 1 500 (Einsätze der Gegner)');
       if (!ev(T, 'rennen_start', r0).length) f.push('kein Ereignis rennen_start'); if (T.RN.phase !== 'count') f.push('Phase ' + T.RN.phase + ' statt count');
       lauf(T, SOLL.count_s - 0.4); if (T.RN.phase !== 'count') f.push('Countdown nach 2,8 s schon vorbei'); lauf(T, 0.5); if (T.RN.phase !== 'fahrt') f.push('nach 3,3 s Phase ' + T.RN.phase);
       const g = T.RN.starte(); if (g.ok || g.grund !== 'laeuft') f.push('zweiter Start: ' + (g.ok ? 'gestartet' : g.grund));
-      if (!f.length) t.push('500 DM schwarz zuerst an die Szene, Countdown 3 s, zweiter Start: laeuft'); } }
+      if (!f.length) t.push('500 DM schwarz zuerst an die Szene (dazu 3 × 500 der Gegner von außerhalb), Countdown 3 s, zweiter Start: laeuft'); } }
   const nein = (o, fn, soll, text) => { const T = welt(Object.assign({ saat: 112 }, o)); T.W.schritt(); geld(T, o.dm ?? 1000, 'w'); if (fn) fn(T); const b0 = bar(T), s0 = summe(T), r = T.RN.starte(); const b1 = bar(T);
     if (r.ok) f.push(text + ': gestartet'); else if (r.grund !== soll) f.push(text + ': ' + r.grund + ' statt ' + soll); else if (b1.s !== b0.s || b1.w !== b0.w || summe(T) !== s0 || T.RN.phase) f.push(text + ': Geld oder Rennen verändert'); else t.push(text + ': ' + soll); };
   nein({ stunde: 14 }, null, 'tag', '14 Uhr');
@@ -108,7 +111,7 @@ if (will('R2')) {
   nein({}, T => { const q = TR[0]; setze(T, q.x + SOLL.start_m + 1, q.y); }, 'zu_weit', '16 m');
   nein({}, T => { T.P.fahndung.stufe = 1; }, 'fahndung', 'Fahndung');
   nein({}, T => { T.Q.gewahrsam = { bis: Infinity }; }, 'gewahrsam', 'Gewahrsam');
-  nein({ dm: 0 }, T => { geld(T, 499, 's'); }, 'zu_wenig', '499 DM');
+  nein({ dm: 0 }, T => { const b = bar(T); T.G.schoepfe('sp:bar', pf(499) - b.s - b.w, 's', 'entwickler'); }, 'zu_wenig', '499 DM');
   { const T = welt({ saat: 113 }); T.W.schritt(); geld(T, 1000, 'w'); const q = TR[0]; setze(T, q.x + SOLL.start_m - 1, q.y); const r = T.RN.starte(); if (!r.ok) f.push('14 m: ' + r.grund); else t.push('14 m: gestartet'); }
   pruef(P_('R2'), !f.length, f.length ? f : t);
 }
@@ -139,10 +142,11 @@ if (will('R3')) {
 // ================= R4 Gegner =================
 if (will('R4')) {
   const f = [], t = [];
-  const T = welt({ saat: 131 }); T.W.schritt(); const r = starte(T);
+  const T = welt({ saat: 131 }); T.W.schritt(); geld(T, 600, 'w'); const r = T.RN.starte();
   if (!r.ok) f.push('Start: ' + r.grund); else {
     const K = T.RN.kurs, G = T.RN.gegner; if (G.length !== SOLL.gegner) f.push(G.length + ' Gegner');
     for (let i = 0; i < G.length; i++) { const soll = SOLL.spitze * SOLL.kraft[i]; if (Math.abs(G[i].vmax - soll) > 1e-9) f.push('Gegner ' + i + ': Spitze ' + G[i].vmax + ' statt ' + soll); if (Math.abs(G[i].s + 2.4 + 1.6 * i) > 1e-6) f.push('Gegner ' + i + ': Start ' + G[i].s); }
+    lauf(T, SOLL.count_s - 0.2); if (G.some(g => Math.abs(g.s + 2.4 + 1.6 * G.indexOf(g)) > 1e-6)) f.push('Gegner fahren im Countdown'); lauf(T, 0.3);
     const v0 = G.map(g => g.v); let zuSchnell = 0, kurve = 0, vmaxK = 0, maxA = 0; const vor = G.map(g => g.v);
     // der Spieler steht am Start (das Rennen läuft für die Gegner)
     for (let i = 0; i < 400 * RUNDEN && G.some(g => g.ziel_t === null); i++) { motor(T); T.W.schritt(); if (!T.RN.phase) break;
@@ -176,11 +180,13 @@ if (will('R5')) {
 // ================= R6 Sieg und Niederlage =================
 if (will('R6')) {
   const f = [], t = [];
-  { const T = welt({ saat: 151 }); T.W.schritt(); const r = starte(T); if (!r.ok) f.push('Start: ' + r.grund); else { const s0 = summe(T), b0 = bar(T), r0 = T.W.runde;
+  { const T = welt({ saat: 151, ohne_stoss: true }); T.W.schritt(); const r = starte(T); if (!r.ok) f.push('Start: ' + r.grund); else { const s0 = summe(T), b0 = bar(T), r0 = T.W.runde;
       fahre(T, 60, 120); lauf(T, 0.2); const E = T.RN.ergebnis;
-      if (!E || !E.gewonnen || E.platz !== 1) f.push('schnell: ' + JSON.stringify(E)); else { const b1 = bar(T); if (b1.w - b0.w !== pf(SOLL.gewinn) || b1.s !== b0.s) f.push('Gewinn ' + (b1.w - b0.w) / 100 + ' DM schwarz, ' + (b1.s - b0.s) / 100 + ' sauber'); if (summe(T) !== s0) f.push('Geld entstanden oder vergangen');
+      if (!E || !E.gewonnen || E.platz !== 1) f.push('schnell: ' + JSON.stringify(E)); else { const b1 = bar(T); if (b1.w - b0.w !== pf(SOLL.gewinn) || b1.s !== b0.s) f.push('Gewinn ' + (b1.w - b0.w) / 100 + ' DM schwarz, ' + (b1.s - b0.s) / 100 + ' sauber');
+        // die Kasse ist leer, der Rest (4 × 500 − 1 000) ging mit den Gegnern: Summe − 1 000
+        const k = T.G.stand('npc:rennszene'); if (k.s + k.w) f.push('Kasse der Szene nach dem Rennen ' + (k.s + k.w) / 100); if (s0 - summe(T) !== pf(4 * SOLL.einsatz - SOLL.gewinn)) f.push('Summe −' + (s0 - summe(T)) / 100 + ' statt −1 000');
         if (!ev(T, 'rennen_ende', r0).some(e => e.d.gewonnen && e.d.platz === 1)) f.push('kein Ereignis rennen_ende (gewonnen)'); else t.push('vor den Gegnern im Ziel: Platz 1, +1 000 DM Schwarzgeld'); } } }
-  { const T = welt({ saat: 152 }); T.W.schritt(); const r = starte(T); if (!r.ok) f.push('Start: ' + r.grund); else { const b0 = bar(T);
+  { const T = welt({ saat: 152, ohne_stoss: true }); T.W.schritt(); const r = starte(T); if (!r.ok) f.push('Start: ' + r.grund); else { const b0 = bar(T);
       fahre(T, 8, 600); lauf(T, 0.2); const E = T.RN.ergebnis; if (!E || E.gewonnen || E.platz !== 4 || E.grund !== 'ziel') f.push('langsam: ' + JSON.stringify(E)); else if (bar(T).w !== b0.w || bar(T).s !== b0.s) f.push('verloren, aber Geld bekommen'); else t.push('hinter allen: Platz 4, nichts'); } }
   pruef(P_('R6'), !f.length, f.length ? f : t);
 }
@@ -235,7 +241,8 @@ if (will('R9')) {
     geld(T, 600, 'w'); setze(T, TR[0].x, TR[0].y); const r = T.RN.starte(); lauf(T, 0.2);
     if (!r.ok) f.push('Start: ' + r.grund); else { if ((T.RN.szene.get(TR[0].id) || []).length || S.some(id => T.V.belegt.get(id) === 'rennen')) f.push('Szene während des Rennens');
       const F = T.RN.fans, K = T.RN.kurs; if (!F.length) f.push('keine Fans'); let schlecht = 0; for (const x of F) { let m = Infinity; for (const p of K.weg) m = Math.min(m, Math.hypot(p.x - x.x, p.y - x.y)); if (Math.abs(m - SOLL.fan_seite) > 1) schlecht++; }
-      const soll = 2 * Math.floor(K.laenge / SOLL.fan_m); if (Math.abs(F.length - soll) > 2) f.push(F.length + ' Fans statt ' + soll); if (schlecht > F.length * 0.1) f.push(schlecht + ' Fans nicht 7 m neben der Strecke');
+      // jeder Fan 7 m neben der Strecke (wer an einer engen Ecke auf der Strecke stünde, fehlt – höchstens 15 % der Plätze)
+      const soll = 2 * Math.floor(K.laenge / SOLL.fan_m); if (F.length > soll + 2 || F.length < soll * 0.85) f.push(F.length + ' Fans statt ' + soll); if (schlecht) f.push(schlecht + ' Fans nicht 7 m neben der Strecke');
       const ab = F.filter(x => x.absperr).length; if (ab < F.length * 0.3 || ab > F.length * 0.7) f.push(ab + ' Absperrautos von ' + F.length); if (!f.length) t.push(F.length + ' Fans 7 m neben der Strecke, ' + ab + ' mit Absperrauto'); } }
   { const T = welt({ saat: 182, stunde: 14, ort: { x: TR[0].x + 30, y: TR[0].y } }); lauf(T, 2); if ((T.RN.szene.get(TR[0].id) || []).length) f.push('tags ein Tuningtreffen'); else t.push('tags: keins'); }
   { const T = welt({ saat: 183, ort: { x: TR[0].x + 30, y: TR[0].y } }); lauf(T, 2); const S = [...(T.RN.szene.get(TR[0].id) || [])]; T.W.spieler.x += 600; lauf(T, 2); if ((T.RN.szene.get(TR[0].id) || []).length || S.some(id => T.V.belegt.get(id) === 'rennen')) f.push('weggefahren: Szene bleibt'); else t.push('weg: Szene abgebaut, Plätze frei'); }
@@ -245,7 +252,8 @@ if (will('R9')) {
 // ================= R10 Gleichlauf =================
 if (will('R10')) {
   const f = [], t = [];
-  const BAHN = D0.orte.find(q => q.n === 'Test: Verkehr B – Streife im Verkehr (Bahnhof)');
+  // ein Sprungpunkt weit weg von allen Treffpunkten (kein Tuningtreffen)
+  const BAHN = D0.orte.find(q => q.n.startsWith('Test:') && TR.every(t => Math.hypot(t.x - q.x, t.y - q.z) > 400));
   const s = o => { const T = welt(Object.assign({ saat: 191, leute: 1, dichte: 1, ort: { x: BAHN.x, y: BAHN.z }, im_auto: false }, o)); lauf(T, 40); return T.W.pruefsumme(); };
   const a = s({}), b = s({}), c = s({ ohne: true }); if (a !== b) f.push('zwei Läufe ungleich'); if (a !== c) f.push('mit Kern ' + a + ', ohne ' + c); else t.push('ohne Rennen (Bahnhof, nachts): ' + a + ' = ohne Kern');
   const s2 = () => { const T = welt({ saat: 192, dichte: 1 }); T.W.schritt(); const r = starte(T); lauf(T, 10); return [T.W.pruefsumme(), r.ok, T]; };
@@ -258,7 +266,7 @@ if (will('R10')) {
 if (will('R11')) {
   const f = [], t = [];
   for (const [saat, ti] of [[201, 0], [202, 1], [203, 2]]) {
-    const T = welt({ saat, treff: ti, dichte: 1, leute: 1 }); T.motor = true; T.W.schritt(); const r = starte(T); if (!r.ok) { f.push('saat ' + saat + ': ' + r.grund); continue; }
+    const T = welt({ saat, treff: ti, dichte: 1, leute: 1, ohne_stoss: true }); T.motor = true; T.W.schritt(); const r = starte(T); if (!r.ok) { f.push('saat ' + saat + ': ' + r.grund); continue; }
     let nan = 0; fahre(T, 20, 300, () => { for (const g of T.RN.gegner) if (!Number.isFinite(g.s) || !Number.isFinite(g.v)) nan++; });
     lauf(T, 1); const E = T.RN.ergebnis; if (!E || E.grund !== 'ziel') f.push('saat ' + saat + ': ' + JSON.stringify(E)); if (nan) f.push('saat ' + saat + ': NaN');
     if (T.V.gesperrt && T.V.gesperrt.size) f.push('saat ' + saat + ': Sperre bleibt'); if (E && E.grund === 'ziel' && !nan) t.push('saat ' + saat + ': im Ziel, Platz ' + E.platz + ', ' + E.t.toFixed(0) + ' s');

@@ -777,6 +777,8 @@
       while (versuche-- > 0) {
         for (let k = 0; k < 20; k++) {
           const q = this.spuren[this.zufall.ganz(this.spuren.length)]; const d = Math.hypot(q.x - sp.x, q.y - sp.y);
+          // AUSBAU-B (B9 Straßenrennen, Auftrag 2026-11-29-0754-ausbau-b): auf gesperrten Richtungen (Strecke eines Rennens, V.gesperrt) entsteht kein neuer Wagen
+          if (this.V.gesperrt && this.V.gesperrt.has(q.s.r)) continue;
           if (d < this.R_ERZ[0] || d > this.R_ERZ[1] || q.s.L.l < 40) continue;
           const ausparken = this.zufall.zahl() < 0.3;                        // rund ein Drittel parkt aus (Fahrten haben Anfang und Ende, Regel 26)
           let pos = this.zufall.zwischen(4, q.s.L.l - 30), park = null;      // nicht in der Schlange vor der Kreuzung erzeugen (Vice City)

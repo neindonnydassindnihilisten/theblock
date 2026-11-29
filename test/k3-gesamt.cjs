@@ -33,6 +33,8 @@ try {
   if (fs.existsSync(path.join(DIR, 'schaden.js'))) M.SC = lade('schaden');
   // B8 (Auftrag 2026-11-29-0647-ausbau-b): Autohändler ebenso (Probe-Datei autohaendler_probe.js)
   if (fs.existsSync(path.join(DIR, 'autohaendler.js'))) M.AH = lade('autohaendler');
+  // B9 (Auftrag 2026-11-29-0754-ausbau-b): Rennen ebenso (Probe-Datei rennen_probe.js)
+  if (fs.existsSync(path.join(DIR, 'rennen.js'))) M.RN = lade('rennen');
   // AUSBAU-B Ende
   GS = lade('gesamt');
 } catch (e) { console.log('ROT: LÄDT NICHT ' + e.message); console.log('ERGEBNIS: 0 von ' + PRUEF.length + ' Prüfungen – Kern lädt nicht'); process.exit(1); }
