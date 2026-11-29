@@ -26778,9 +26778,28 @@
     {
      "nr": 7,
      "text": "Prüfungen der Kerne auf den neuen Daten gelaufen, Abweichungen mit Ursache im Kurzstand",
-     "status": "offen",
-     "pruefung": [],
-     "fehlt": "wird am Ende des Laufs eingetragen"
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-versorgung/kerne-d.txt",
+       "enthaelt": [
+        "KERNE FERTIG",
+        "k3-gesamt"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-d.md",
+       "enthaelt": [
+        "Prüfungen anderer Kerne, die durch die neuen Daten andere Zahlen messen",
+        "B4",
+        "N4",
+        "P5"
+       ]
+      }
+     ],
+     "fehlt": "Betriebe B4, Lieferwagen L1/L10, NPC I N4, Polizei I P5/P10 sind auf den Daten der Spur D rot (Ursachen im Kurzstand); die Kerne gehören anderen Spuren und werden hier nicht geändert, die Prüfungen nicht gelockert (F56)"
     }
    ],
    "neue_regel": true,

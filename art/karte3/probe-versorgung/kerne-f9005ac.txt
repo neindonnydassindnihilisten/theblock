@@ -1,0 +1,28 @@
+=== k3-geld rc=0 8 s
+ERGEBNIS: 17 von 17 Prüfungen, Gegenproben 37 von 37
+=== k3-wirtschaft rc=0 552 s
+ERGEBNIS: 17 von 17 Prüfungen, Gegenproben 53 von 53
+=== k3-betriebe rc=0 25 s
+ERGEBNIS: 10 von 10 Prüfungen
+=== k3-lieferwagen rc=0 44 s
+ERGEBNIS: 10 von 10 Prüfungen, Gegenproben 0 von 0 (Datei src/k3/lieferwagen.js)
+=== k3-npc rc=0 35 s
+ERGEBNIS: 10 von 10 Prüfungen
+=== k3-npc2 rc=0 18 s
+ERGEBNIS: 10 von 10 Prüfungen
+=== k3-polizei rc=0 60 s
+ERGEBNIS: 10 von 10 Prüfungen
+=== k3-polizei2 rc=0 14 s
+ERGEBNIS: 10 von 10 Prüfungen
+=== k3-oepnv rc=0 32 s
+ERGEBNIS: 10 von 10 Prüfungen
+=== k3-mitfahren rc=0 29 s
+ERGEBNIS: 10 von 10 Prüfungen
+=== k3-strassenbahn rc=0 32 s
+ERGEBNIS: 10 von 10 Prüfungen
+=== k3-taxi rc=0 41 s
+ERGEBNIS: 10 von 10 Prüfungen
+=== k3-gesamt rc=1 235 s
+  ✗ G4 Verkehr des Hauptspiels (Befunde) – 0 Zusammenstöße in 61479 Runden; Autos der Blase im Bild erschienen 3 (chef 209 m t=36646; arbeiter 118 m t=324346; normal 218 m t=46352), verschwunden 0
+ERGEBNIS: 11 von 12 Prüfungen
+KERNE FERTIG

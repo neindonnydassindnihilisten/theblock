@@ -27,7 +27,19 @@ Kaufkraft über die Kapazität nach auswärts (Wirtschaft I, 91 Tage): 49,9 → 
 - Probe-Spieldatei `dist/der-block-karte3-probe-d.html` mit 12 Sprungpunkten „Test: Stadt – …“ (Gruppe „Neu zum Testen“), Ladetest siehe unten. Hauptspieldatei byte-gleich (sha1 3af4500c…).
 
 ## Prüfungen anderer Kerne, die durch die neuen Daten andere Zahlen messen
-Ausgangswert am Stand f9005ac: alle grün (Gesamt 11/12 mit dem bekannten Befund G4 Verkehr). Auf den Daten der Spur D (Stand 18:1x): siehe Abschnitt „Kerne“ unten (wird am Ende des Laufs eingetragen).
+Ausgangswert am Stand f9005ac (Vergleichsordner, 29.11., 15:5x–16:4x, `--ohne-gegenproben`, Wirtschaft und Geld mit): alle grün, Gesamt 11/12 mit dem bekannten Befund G4 Verkehr. Auf den Daten der Spur D (Commit mit „Daten Fassung 4“, 29.11., 18:0x–18:2x):
+| Prüfung | f9005ac | Spur D | Ursache (gemessen) | An wen |
+|---|---|---|---|---|
+| Geld `k3-geld` | 17/17 | 17/17 | – (45 Automaten, G11 grün) | – |
+| Wirtschaft `k3-wirtschaft` | 17/17, 53/53 | 17/17, 53/53 | W8 liest die Viertel der Wohlhabenden aus `daten/wirtschaft.json` → `wohlhabend_viertel` (von Spur D angepasst) | Spur A: Zeile `wohlhabend_viertel` beim Zusammenführen übernehmen |
+| Betriebe `k3-betriebe` | 10/10 | **9/10** | B4 nimmt den ersten Supermarkt (`wahl(...)[0]`) und erwartet mittags die Obergrenze 5 000 DM am Tresen; jetzt ist es ein neuer, kleinerer Platzhalter-Markt mit 4 995,94 DM | Spur A: Prüfung auf den Laden festlegen oder Obergrenze je Größe – Prüfung nicht gelockert |
+| Lieferwagen `k3-lieferwagen` | 10/10 | **8/10** | L1 (Spieler kommt beim Entladen, ein Wagen steht schon da: L276, L048, L260) und L10 (7 Zusammenstöße mit fahrenden Wagen): die Szenen werden aus den Lieferungen der Spieltage 4–5 gewählt; mit mehr Läden andere (alte) Läden und neue Lkw-Läden – Schwäche des Kerns an Stellen, die vorher nie geprüft wurden (wie F71/F77) | Spur B (Verkehr) und Spur A |
+| NPC I `k3-npc` | 10/10 | **9/10** | N4: im Langlauf flieht ein Läufer durch eine Tür ohne offenen Laden oder näher als 10 m am Tatort; mit `npc-daten.json` von f9005ac grün → hängt an den Türen der neuen Läden | Spur C (Leben, Reaktionen) |
+| NPC II `k3-npc2` | 10/10 | 10/10 | – | – |
+| Polizei I `k3-polizei` | 10/10 | **8/10** | P5: Fall „Überfall mit 3 Zeugen“ am Laden `LAEDEN[10]` – mit den Zellen von f9005ac grün, also hängt er an der Lage der Zellen (D4); P10: zählt fest 162 Zellen für 82 592 Bewohner, die Stadt hat jetzt 82 203 Bewohner (Wohnungen wurden Läden) → 161 | Spur C (Polizei); P10 Bewohnerzahl aus den Daten lesen |
+| Polizei II, ÖPNV, Mitfahren, Straßenbahn, Taxi | je 10/10 | je 10/10 | – | – |
+| Gesamt `k3-gesamt` | 11/12 | 11/12 | G4 wie vorher (Befund Verkehr) | – |
+Andere Zahlen, die sich verschieben: Bewohner 82 592 → 82 203 (−255 Wohnungen in Vorderhäusern, weil Erdgeschosse Läden wurden), Benannte 2 478 → 2 466, Läden in der Wirtschaft 327 → 406, Prüfsummen der Probeläufe (Geld, Wirtschaft, NPC, Polizei), Kleidungsläden für Polizei II 11 → 20.
 
 ## Was fehlt, was falsch liegt – offen (aus D1 und dem Rundgang)
 **Karten-Chat (braucht Grundstücke, Formen oder Teilung):**
