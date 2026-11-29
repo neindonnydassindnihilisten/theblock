@@ -15,7 +15,7 @@ const log = MUT ? () => {} : console.log;
 const PRUEF = ['Z1 Takt und Auswahl', 'Z2 Prügelei', 'Z3 Handtaschenraub', 'Z4 Der Spieler stört, Blase', 'Z5 Gleichlauf, Zustand, Langlauf'];
 // ---------- Sollwerte aus dem Bauzettel, Abschnitt 4 (eigene Tabelle des Tests, F66) ----------
 const SOLL = {
-  takt: 120, anteil_raub: 0.5, ort_m: 80, paar_m: 3, gehtempo: 1.3, pruegelei: { dauer: 30, streit: 5 }, ereignis: { reichweite: 0, dauer: 60, von: 'szene' },
+  takt: 120, anteil_raub: 0.5, ort_m: 100, paar_m: 3, gehtempo: 1.3, pruegelei: { dauer: 30, streit: 5 }, ereignis: { reichweite: 0, dauer: 60, von: 'szene' },
   meile: { x: 500, y: 1615 }, runden_je_s: 30, alt: '2486a60', arten_n: 2000, arten_tol: 0.035,
   unberuehrt: ['src/k3/fundament.js', 'src/k3/geld.js', 'src/k3/fuss.js', 'src/k3/leute.js', 'src/k3/npc.js', 'src/k3/npc2.js', 'src/k3/polizei.js', 'src/k3/polizei2.js', 'src/k3/leben.js',
     'src/k3/nahkampf.js', 'src/k3/schuss.js', 'src/k3/kampfreaktion.js', 'src/k3/wirtschaft.js', 'src/k3/gesamt.js', 'src/k3/fahren.js', 'src/k3/verkehr.js', 'tools/welt_motor.html', 'dist/der-block-karte3.html']
@@ -90,8 +90,8 @@ versuch(0, () => { (() => {
     let offen = 0, mx = 0; const e0 = T.ev.length; let i = e0;
     for (let k = 0; k < rd(3 * SOLL.takt); k++) { T.W.schritt(); for (; i < T.ev.length; i++) { const e = T.ev[i]; if (e.art === 'szene_start') offen++; if (e.art === 'szene_ende') offen--; } mx = Math.max(mx, offen); }
     const n2 = T.Z.z.pruegeleien + T.Z.z.raube; if (n2 < 3 || n2 > 4) f.push('in 4 Takten ' + n2 + ' Szenen (' + JSON.stringify(T.Z.z) + ')'); if (mx > 1) f.push(mx + ' Szenen zugleich'); })();
-  // Paar bis 3 m genau, 3,1 m nicht; bis 80 m vom Spieler, 80,5 m nicht
-  for (const [name, d, sm, soll] of [['Paar 3,0 m', SOLL.paar_m, undefined, true], ['Paar 3,1 m', SOLL.paar_m + 0.1, undefined, false], ['Spieler 80 m', 2, SOLL.ort_m, true], ['Spieler 80,5 m', 2, SOLL.ort_m + 0.5, false]]) (() => {
+  // Paar bis 3 m genau, 3,1 m nicht; bis ort_m (Fassung 3: 100 m) vom Spieler, 0,5 m darüber nicht
+  for (const [name, d, sm, soll] of [['Paar 3,0 m', SOLL.paar_m, undefined, true], ['Paar 3,1 m', SOLL.paar_m + 0.1, undefined, false], ['Spieler ' + SOLL.ort_m + ' m', 2, SOLL.ort_m, true], ['Spieler ' + SOLL.ort_m + ',5 m', 2, SOLL.ort_m + 0.5, false]]) (() => {
     const T = welt({ regeln: AUS }); const P = paar(T, d, { spieler_m: sm, v: 0 }); schritte(T, 1); const w = T.Z.waehle_paar(); const ok = !!w && new Set(w).has(P.a.nr) && new Set(w).has(P.b.nr);
     if (Math.abs(dist(T, P.a, P.b) - d) > 1e-6) { f.push(name + ': Fall leer, Paar ' + dist(T, P.a, P.b)); return; }
     if (sm !== undefined) { const s = sp(T), q = T.F.lage(P.a); if (Math.abs(Math.hypot(q.x - s.x, q.y - s.y) - sm) > 1e-6) { f.push(name + ': Fall leer, Abstand ' + Math.hypot(q.x - s.x, q.y - s.y)); return; } }
@@ -128,7 +128,7 @@ versuch(0, () => { (() => {
     const e = T.Z.echt; if (Math.abs(T.Z.naechste - (e + SOLL.takt)) > 1e-9) f.push('Takt nach der Prügelei nicht ab dem Beginn: ' + (T.Z.naechste - e)); })();
   (() => { const T = welt({}), n = rd(SOLL.takt); schritte(T, n + rd(10)); if (T.Z.z.ohne_paar !== 1) f.push('ohne Paar: ' + T.Z.z.ohne_paar + ' Versuche in 130 s statt 1');
     if (Math.abs(T.Z.naechste - 2 * SOLL.takt) > 1 / RD + 1e-9) f.push('ohne Paar: nächster Versuch bei ' + T.Z.naechste + ' s statt ' + 2 * SOLL.takt); })();
-  pruef(PRUEF[0], f, 'erste Szene genau nach 120 s (vorher keine), dann je Takt, nie zwei zugleich; Paar 3,0 ja / 3,1 nein; Spieler 80 ja / 80,5 nein; nicht Alte (Junge ja), Liegende, Reagierende, Kämpfende, Angreifer, Stehende von Leute II, nicht auf dem Übergang; Raub nur mit Kriminellem; Arten je rund zur Hälfte');
+  pruef(PRUEF[0], f, 'erste Szene genau nach 120 s (vorher keine), dann je Takt, nie zwei zugleich; Paar 3,0 ja / 3,1 nein; Spieler ' + SOLL.ort_m + ' ja / ' + SOLL.ort_m + ',5 nein; nicht Alte (Junge ja), Liegende, Reagierende, Kämpfende, Angreifer, Stehende von Leute II, nicht auf dem Übergang; Raub nur mit Kriminellem; Arten je rund zur Hälfte');
 })(); });
 
 // ---------- Z2 Prügelei ----------

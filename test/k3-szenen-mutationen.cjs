@@ -1,12 +1,12 @@
 // THE BLOCK – Gegenproben der Prüfung Szenen am Straßenrand (F65), Fassung 2 (nach dem zweiten Prüfer, dessen 13 grüne Varianten als Zeilen dabei): echte Fehler im Kern src/k3/szenen.js.
 // Jede Zeile: [Name, Datei, Stelle (genau einmal), Ersatz]. Jede Zahl hat Zeilen nach beiden Seiten, wo es zwei Seiten gibt (F70, F71). Als gleichwertig nicht aufgenommen: am Ende begründet (F72a).
 const K = 'src/k3/szenen.js';
-const R1 = 'takt_s: 120, anteil_raub: 0.5, ort_m: 80, paar_m: 3,', R2 = 'pruegelei: { dauer_s: 30, streit_s: 5 }, flucht_schwere: 2, unterbricht_ab: 2, gehtempo: 1.3,', R3 = 'ereignis: [0, 60]';
+const R1 = 'takt_s: 120, anteil_raub: 0.5, ort_m: 100, paar_m: 3,', R2 = 'pruegelei: { dauer_s: 30, streit_s: 5 }, flucht_schwere: 2, unterbricht_ab: 2, gehtempo: 1.3,', R3 = 'ereignis: [0, 60]';
 const z = (name, alt, von, nach) => [name, K, alt, alt.replace(von, nach)];
 module.exports = [
   z('Z1 Takt 121 s', R1, 'takt_s: 120', 'takt_s: 121'), z('Z1 Takt 119 s', R1, 'takt_s: 120', 'takt_s: 119'),
   z('Z1 Raub 0,65', R1, 'anteil_raub: 0.5', 'anteil_raub: 0.65'), z('Z1 Raub 0,35', R1, 'anteil_raub: 0.5', 'anteil_raub: 0.35'),
-  z('Z1 Ort 81 m', R1, 'ort_m: 80', 'ort_m: 81'), z('Z1 Ort 79 m', R1, 'ort_m: 80', 'ort_m: 79'),
+  z('Z1 Ort 101 m', R1, 'ort_m: 100', 'ort_m: 101'), z('Z1 Ort 99 m', R1, 'ort_m: 100', 'ort_m: 99'),
   z('Z1 Paar 3,1 m', R1, 'paar_m: 3', 'paar_m: 3.1'), z('Z1 Paar 2,9 m', R1, 'paar_m: 3', 'paar_m: 2.9'),
   z('Z2 Prügelei 31 s', R2, 'dauer_s: 30', 'dauer_s: 31'), z('Z2 Prügelei 29 s', R2, 'dauer_s: 30', 'dauer_s: 29'),
   z('Z2 Streit alle 6 s', R2, 'streit_s: 5', 'streit_s: 6'), z('Z2 Streit alle 4 s', R2, 'streit_s: 5', 'streit_s: 4'),
@@ -23,7 +23,7 @@ module.exports = [
   ['Z1 Reagierende machen mit', K, 'if (!this.darf(m) || this.N.r.has(m.nr)) return false;', 'if (!this.darf(m)) return false;'],
   ['Z1 auf dem Übergang', K, "const K = this.F.K && this.F.K[m.e]; if (K && K[2] === 'uebergang') return false;", ''],
   ['Z1 Ort ohne Grenze', K, 'if (Math.hypot(q.x - s.x, q.y - s.y) <= this.R.ort_m + 1e-9 && this.frei(m)) L.push([m, q]);', 'if (this.frei(m)) L.push([m, q]);'],
-  ['Z1 Ort unter 80 m', K, 'Math.hypot(q.x - s.x, q.y - s.y) <= this.R.ort_m + 1e-9 &&', 'Math.hypot(q.x - s.x, q.y - s.y) < this.R.ort_m - 1e-9 &&'],
+  ['Z1 Ort unter der Grenze', K, 'Math.hypot(q.x - s.x, q.y - s.y) <= this.R.ort_m + 1e-9 &&', 'Math.hypot(q.x - s.x, q.y - s.y) < this.R.ort_m - 1e-9 &&'],
   ['Z1 Paar unter 3 m', K, 'Math.hypot(qa.x - qb.x, qa.y - qb.y) <= this.R.paar_m + 1e-9', 'Math.hypot(qa.x - qb.x, qa.y - qb.y) < this.R.paar_m - 1e-9'],
   ['Z1 Paar durch die Wand', K, ' && this.N.frei(qa.x, qa.y, qb.x, qb.y) && this.N.frei(qb.x, qb.y, qa.x, qa.y)) P.push', ') P.push'],
   ['Z1 immer das erste Paar', K, 'return P.length ? P[Math.min(P.length - 1, Math.floor(this.zufall.zahl() * P.length))] : null;', 'return P.length ? P[0] : null;'],

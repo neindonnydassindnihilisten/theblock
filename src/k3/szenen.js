@@ -10,7 +10,7 @@
 (function (wurzel) {
   'use strict';
   const REGELN = {
-    takt_s: 120, anteil_raub: 0.5, ort_m: 80, paar_m: 3,
+    takt_s: 120, anteil_raub: 0.5, ort_m: 100, paar_m: 3,
     pruegelei: { dauer_s: 30, streit_s: 5 }, flucht_schwere: 2, unterbricht_ab: 2, gehtempo: 1.3,
     ereignis: [0, 60]
   };
