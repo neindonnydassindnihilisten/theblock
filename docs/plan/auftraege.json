@@ -28626,7 +28626,33 @@
    "bezug": "2026-11-27-1607",
    "deutung": "AUSBAU-A. A11b Stadt-Zahlen (verbindungen.md Grundsatz 9: „Stadt-Zahlen je Ort, Erinnerung je Viertel, benannte Personen, Besitz. Nicht jede Figur.“). A12 nach der Wahl des Projektinhabers vom 29.11., 12:3x. Namen, Texte, Aussehen: nur Platzhalter.",
    "status": "offen",
-   "anforderungen": []
+   "anforderungen": [],
+   "vorab": {
+    "f1": "Daten: Zustände der Stadt-Kerne (geld Töpfe ohne Besitzer spieler, wirtschaft Läden/Waren/Häuser/Benannte/Lieferungen, betriebe S, npc2 Gerücht und feste Personen, fund offen, kleinkram Stellen, ware gefragt, flohmarkt H); Kennungen aus D (k3w, k3n2, k3fd, k3fm), gleiche Saat → gleiche Stadt; für A12 die REGELN-Tabellen der Kerne und immobilien-daten.json (Wohnungen ab 90 000 DM).",
+    "f2": "Annahmen im Bauzettel je Punkt an den Daten geprüft (A11b: Töpfe entstehen beim Bau – teils falsch, Polizei II legt Kassen beim Kauf an, berichtigt; Wirtschaft und Betriebe ohne Zufall – bestätigt durch Gleichlauf ST2; A12: Kauf nur sauber, Waschen nur über eigene Betriebe – gelesen).",
+    "f3": "A11b: Ursache „Stadt beginnt nach dem Laden neu“ (Grundsatz 9 nicht umgesetzt); gleicher Grund wie LA24 (Felder aus den Kernen erheben) und LA7 (Zähler statt Zustände: Pleiten der Stelle, LA25). A12: Ursache der langsamen Leiter ist die Regel „Besitz nur mit sauberem Geld“ und Monatsmiete bei 24-h-Spielmonat, nicht eine Zahl.",
+    "f4": "Vor dem Bau: test/k3-stadtstand.cjs (Ausgangswert „Kern fehlt“, am A11a-Kern 0/5), Mutationen test/k3-stadtstand-mutationen.cjs; test/k3-geldleiter.cjs (Ausgangswert art/karte3/geldleiter-ausgangswert.txt, vorher art/karte3/geldleiter-musik-vorher.txt), Mutationen test/k3-geldleiter-mutationen.cjs; Ladetest test/k3-ausbau-a-welt.cjs; Suchskript test/k3-stellen-einmal.cjs.",
+    "f5": "Sicht der Figur: Sprungpunkt „Test: A11b – Stadt speichern: Pleite bleibt nach dem Laden“ – Kiosk vor dir pleite, speichern, Seite neu laden: Laden weiter leer, Zettel „Spielstand“ zeigt leere Läden und Kassen. A12 hat kein Bild (Messung).",
+    "f6": "Kleinster Schritt: spielstand.js Block stadt (ein Kern), eine Zahl in kleinkram.js (markiert AUSBAU-A), Texte in welt3.py/ausbau_a_probe.js; nicht angefasst: Hauptspieldatei, fahren.js, verkehr.js, welt_motor.html, alt/, fremde Kerne."
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Technik: Speichern und Laden; alles zusammenführen; Leben, Tod, Krankenhaus; Sucht und Nüchternheit.",
+     "regel": "Speichern und Laden ist im Umfang; Teil b Stadt-Zahlen nach Vorschlag entschieden (wahlen-a.md Lauf 15); A12 nach der Wahl des Projektinhabers vom 29.11., 12:3x."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Gespeichert wird wenig:** Stadt-Zahlen je Ort, Erinnerung je Viertel, benannte Personen, Besitz. Nicht jede Figur.",
+     "regel": "Block stadt mit Stadt-Zahlen, Gerücht je Viertel und festen Personen; beförderte Namenlose, Läufer und Autos nicht."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Gedachte Leiter: Pfand, Gitarre, Kurier, Taxi-Job → Aufträge und Überfälle → erste Wohnung, besseres Auto, schwere Waffe",
+     "regel": "A12: die erste Wohnung kommt nach Aufträgen und Überfällen – Variante a (Kauf auch mit Schwarzgeld) als Frage; Abschnitt 15: Speichern als abgerissene Seite bleibt Design."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Was davon gibt es in echt nicht? Nenne jede Form, Linie oder Zahl, die in keiner der Quellen vorkommt",
+     "regel": "Zweiter Prüfer je Paket als eigener Agent (A11b: 20 Befunde, A12: 27 Befunde), Befunde als Fehler behandelt."
+    }
+   }
   }
  ]
 }

@@ -1,0 +1,34 @@
+# Bauzettel A7 – Jobs am Steuer (Spur A „Geld und Aufstieg“) – ENTWURF, Lauf 15, 29.11.2026, 16:05
+
+**Stand: Entwurf vor dem Zusammenführen mit Spur B.** Gebaut wird erst, wenn die Sperre der Spur B „frei“ ist und `claude/ausbau-verkehr` hereingeholt ist (`ausbau-lauf-a.md` Punkt 6; um 15:37 lief dort B1g). Dann: Abschnitte 3–5 gegen den neuen Verkehr nachlesen (Wagentypen B2, Dynamik B3, Passanten B4, Schaden B7), Annahmen neu prüfen, Prüfung zuerst. Okay: Wortlaut 27.11., 16:07 mit „Jobs: Fahrjobs (selbst Taxi fahren, Kurier), … Lieferfahrer, dazu eigener Wunsch: „Straßenbahnfahrer, Busfahrer etc.““ (`ausbau-1127.md` Abschnitt 1) und Nachtrag 16:31 („Jedes Job-Paket meldet seine Vorgänge als Ereignisse an die Leute-Kerne“). Wahlen kippbar.
+
+## 1. Was gebaut werden soll (Vorschlag)
+Ein Kern `src/k3/steuer.js` mit vier Jobs, jeder als Anstellung auf Zeit (Schicht) bei einem Betrieb der Wirtschaft, Lohn sauber aus der Kasse des Betriebs (wie `arbeit.js`), der Wagen kommt vom Betrieb:
+1. **Taxi fahren** (erfahrungen.md 7 „Taxi-Job im Taxi: Fahrgast wartet am Straßenrand, Ziel meist in einem anderen Viertel, Zeitlimit, Trinkgeld nach Tempo und Schicht, keins bei viel Schaden“): Fahrgast am Bordstein (Plätze der Taxi-Kerns), Ziel in einem anderen Viertel, Fahrpreis nach Tarif (`preise.json` taxi: 3 DM + 1,93 DM/km, nachts 2,10), Anteil des Fahrers [Zahl A], Trinkgeld nach Zeit, keins bei Schaden (B7).
+2. **Kurier vom Kiosk** (erfahrungen.md 7 „6 Päckchen an Haustüren, jedes mit Zeitlimit, Lohn steigt“): zu Fuß oder im Wagen; Lohn je Päckchen steigt.
+3. **Lieferfahrer:** die Lieferungen der Wirtschaft (`wirtschaft.lieferungen`) selbst fahren – vom Großhandel zum Laden, pünktlich zur Lieferzeit; der Lieferwagen-Kern lässt diese Lieferung dann aus.
+4. **Bus- und Straßenbahnfahrer:** eine Runde der Linie nach Fahrplan (`oepnv.js`, `strassenbahn.js`), an jedem Halt halten; Fahrgäste steigen ein und aus; zu spät → Ärger (Ereignis).
+Jeder Job meldet seine Vorgänge als Ereignisse (`job_taxi_winkt`, `job_taxi_faehrt`, `job_kurier_uebergabe`, `job_liefer_entladen`, `job_bus_halt`, `job_bus_zu_spaet`) an `npc.js`/`npc2.js` (Arten der Klasse „job“, markiert AUSBAU-A), damit Passanten winken, warten, einsteigen, schimpfen.
+
+## 2. Was nicht gebaut wird
+Fahren selbst (`fahren.js` gesperrt – der Kern liest nur „sitzt im Wagen X mit Tempo v“ wie die Telefon-Aufträge), kein neues Bild, keine Namen und Sprüche (Platzhalter), keine Uniform.
+
+## 3. Verbindungsplan (vorläufig)
+| Womit | Über | Was nie passieren darf | Gemessen in |
+|---|---|---|---|
+| Steuer ↔ Arbeit | eine Anstellung zur Zeit (`arbeit.js stelle`), Schicht-Sperren | zwei Schichten zugleich; Lohn doppelt | P1 |
+| Steuer ↔ Taxi, ÖPNV, Straßenbahn, Lieferwagen | Linien, Halte, Plätze, Lieferungen | Bus der Linie fährt doppelt (Kern und Spieler); Lieferung doppelt geliefert | P2–P4 |
+| Steuer ↔ Geld | Lohn aus der Kasse des Betriebs (Topf der Bewohner wie `arbeit.js`), Fahrpreis vom Fahrgast-Haushalt | Geld aus dem Nichts; Schwarzgeld wird sauber | P5 |
+| Steuer ↔ Leute | Ereignisse der Klasse „job“ | Ereignis ohne Vorgang; Vorgang ohne Ereignis | P6 |
+| Steuer ↔ Polizei | Fahndung sperrt den Schichtbeginn | Job als Gesuchter | P1 |
+
+## Quellen
+- `docs/plan/ausbau-1127.md` Abschnitt 1 und 4 (gelesen 29.11.2026).
+- `docs/plan/erfahrungen.md` Abschnitt 7 und 8 (Taxi-Job, Kurier, Ruf: Taxi-Fahrt 1, Kurier 1).
+- `daten/preise.json` taxi (Tarif), autos taxi/bus (Preise).
+- Kerne (Köpfe gelesen 29.11., 16:00): `taxi.js`, `oepnv.js`, `lieferwagen.js`, `arbeit.js`, `telefon.js` (Fahrdienst: „im eigenen Auto bis 8 m unter 1 m/s“).
+
+## Annahmen (vor dem Bau neu prüfen – Stand Spur B ändert sie)
+1. Der Spieler im Wagen ist für die Kerne `T.auto = { id, v }` (wie `telefon.js` Fahrdienst) – nach dem Zusammenführen gegen Spur B (B6 Autos klauen, B7 Schaden) prüfen.
+2. Ein Bus des Spielers darf den Bus des Kerns derselben Fahrt nicht verdoppeln – `oepnv.js` muss die Fahrt dann auslassen (Haken nötig, markiert).
+3. **Geprüft 29.11., 16:07 (`art/karte3/wirtschaft.json`, 327 Läden):** es gibt eine Spedition (1), Lager (7), Post (1), Kioske (33) – **keinen** Taxi-Betrieb und **keinen** Verkehrsbetrieb (Bus, Straßenbahn). Taxi- und Busfahrer brauchen also einen Arbeitgeber außerhalb der Wirtschaft (Taxistand des Taxi-Kerns, Betriebshof des ÖPNV) oder neue Daten – Frage an den Projektinhaber bzw. Wahl beim Bau.

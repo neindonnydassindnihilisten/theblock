@@ -40,6 +40,7 @@ Keine neuen Wege, keine Preise der Daten (Wohnungen, Mietshäuser: `immobilien-d
 - Kerne (REGELN gelesen 29.11., 13:30–13:45): `arbeit.js`, `kleinkram.js`, `aufstieg.js`, `immobilien.js`, `ware.js`, `labor.js`, `fund.js`, `flohmarkt.js`, `telefon.js`, `betriebe.js`, `geld.js` (einziger Weg schwarz → sauber: Kasse eines eigenen Betriebs; Wohnung, Haus, Betrieb nur mit sauberem Geld).
 - Netz (29.11.2026): gtabase.com „GTA Vice City Properties“ (Preise und Tageserträge der Geschäfte, Safehouses 1 000–14 000 $); TheGamer „How long to beat GTA Vice City“ (Hauptgeschichte 19 h, alles 43 h, nach HowLongToBeat).
 - `src/k3/fundament.js`: 30 Spielsekunden je echte Sekunde (1 Spieltag = 48 echte Minuten).
+- `docs/plan/erfahrungen.md` Abschnitt 8 (Stand 13.11.2026, gelesen 29.11., 15:5x): „Gedachte Leiter: Pfand, Gitarre, Kurier, Taxi-Job → Aufträge und Überfälle → erste Wohnung, besseres Auto, schwere Waffe → Juwelier → Transporter → Bank, Villa, Sportwagen.“ – die erste Wohnung kommt dort **nach** Aufträgen und Überfällen (stützt Variante a); „Immobilien rechnen sich damit sehr langsam – gewollt, zum Nachjustieren vorgemerkt.“ (im alten Spiel; keine Idee gilt als beschlossen, Ideen-Durchgang).
 
 ## Annahmen (vor dem Bau an den Daten geprüft)
 1. **Wohnung, Mietshaus und Betrieb kosten nur sauberes Geld** – gelesen: `immobilien.js _kauf` (nur sauber), `betriebe.js kaufen` (nur sauber); Labor `vernichte … schwarz_zuerst` (jedes Geld).
@@ -50,3 +51,26 @@ Keine neuen Wege, keine Preise der Daten (Wohnungen, Mietshäuser: `immobilien-d
 ## 6. Befunde des zweiten Prüfers (Lauf 15; 27 Befunde, 9 Varianten) und Fassung 2 der Messung
 Alle als Fehler behandelt. Die schweren: (8) das Gewaschene steckte schon in den Einnahmen des Ladens und wurde in der Leiter ein zweites Mal gezählt, die Amortisation des Ladens rechnete es als Ertrag (jetzt: Laden ohne Waschen, Waschen nach Steuer einmal); (9) der Monatsdeckel der Arbeit begrenzt die Dauer-Rate auf 68,75 DM je Stunde (jetzt in der Leiter); (10) die Leiter zählte zwei Tätigkeiten zugleich und keinen Zukauf von Läden (jetzt Ablauf, eine Tätigkeit, mit und ohne Zukauf); (11) während der Reise stand der Spieler am alten Ort (am Tatort), nach dem Gewahrsam nicht an der Wache (jetzt Gehen in Schritten, Wache); (12) Ticken ohne echten Abstand (jetzt nur, wenn der Läufer bis 3 m erreicht ist); (13) Raten aus verschiedenen Dauern ohne Wochenende (jetzt je Weg eine Spielwoche, Schutzgeld zwei); (16) Risiko zu schwach (jetzt je schwarzem Weg, Festnahmen zählen); (21) Gegenproben sahen nur ganze Prüfungen (jetzt Teile); (22) Geld „von auswärts“ für den Spieler fiel nicht auf (jetzt gezählt, nur Telefon-Lohn erlaubt). Sollwerte S2/S3 an die Quelle angeglichen (strenger), Musik-Startkapital 30 statt 80 DM. Nicht prüfbar, solange Teile von GL3/GL4 am unveränderten Kern rot sind: Varianten V1, V3, V6–V9 (Labor-Kosten, Monatsdeckel, Steuer, Vorsicht, Mietshaus-Preis, Waschgrenze).
 **Schluss des Prüfers zu Frage 5 (übernommen):** Die Amortisation des Mietshauses ist `haus_jahre` × 288 h (Miete monatlich, ein Spielmonat = 24 echte Stunden) – mit REGELN-Zahlen allein nur über einen unsinnigen Preis (≤ 0,1 Jahresmieten) erreichbar. Die Leiter scheitert am sauberen Einstieg (Preis des ersten Ladens, Wohnung 90 000 DM aus `preise.json`) – Entscheidung nötig.
+
+## 7. Gemessen – vorher und nachher (Lauf 15, 29.11.2026; Messung Fassung 2, je Weg eine Spielwoche ab Dienstag 7 Uhr, Gesamtwelt Saat 7)
+Ausgangswert der Fassung 1 (`art/karte3/geldleiter-ausgangswert.txt`) – Methode vom zweiten Prüfer verworfen (Befunde 8–13). **Vorher** = Fassung 2 mit `kleinkram.js` vor A12 (nur die Musik ändert sich: `art/karte3/geldleiter-musik-vorher.txt`), **nachher** = `art/karte3/geldleiter-test.txt`.
+
+| Weg | Klasse | vorher DM/h | nachher DM/h | Ruf/h | Fahndungen/h | Festnahmen/h | Startkapital |
+|---|---|---|---|---|---|---|---|
+| Überfall | schwarz | 16 297 | 16 297 | 31,2 | 15,61 | 0,18 | – |
+| Ware ticken | schwarz | 5 724 | 5 724 | 3,7 | 3,21 | 0,54 | 2 000 DM |
+| Telefon-Kurier | schwarz | 1 262 | 1 262 | 5,7 | 0 | 0 | – |
+| Schutzgeld (2 Wochen) | schwarz | 255 | 255 | 2,0 | 0,17 | 0 | – |
+| Anstellung (Kiosk) | sauber | 98 (Dauer 69 mit Monatsdeckel) | 98 | 0 | 0 | 0 | – |
+| Tonnen und Trödel | sauber | 89 | 89 | 0 | 0 | 0 | – |
+| Straßenmusik | sauber | **2** | **31** | 0 | 0 | 0 | 30 DM |
+| Tagelohn | schwarz | 29 | 29 | 0 | 0 | 0 | – |
+| Pfand | sauber | 27 | 27 | 0 | 0 | 0 | – |
+| eigener Laden (Café, still) | sauber | 174 ohne Waschen, Waschen 224 | gleich | | | | 29 700 DM, Amortisation 171 h |
+| Mietshaus (still) | sauber | 131 | 131 | | | | 451 440 DM, Amortisation 3 456 h |
+
+**Leiter (nachher):** erster Laden 334 h, Wohnung 582 h, Labor 582 h, Mietshaus 752 h (nur sauber bis zur Wohnung 1 012 h). **Prüfungen:** vorher 2/5 (GL1, GL5; Musik knapp positiv), nachher 2/5 – GL1 ✔, GL5 ✔; GL2 ✗ (Telefon schneller als jeder saubere Weg und ohne Risiko), GL3 ✗ (Leiter), GL4 ✗ (Amortisation Laden und Mietshaus).
+
+**Abgestimmt (Wahl, kippbar):** `kleinkram.js` REGELN `zuhoerer_m` 12 → 25 – so weit hört man die Musik (`job_musik` 25 m im selben Kern, `npc.js` hören 25 m); Musik 2 → 31 DM je echte Stunde (mit Platzwechsel nach 20 Liedern), Prüfung `k3-kleinkram` 10/10.
+
+**Nicht abgestimmt, weil REGELN-Zahlen allein nur Unsinn ergäben** (Prüfer Befunde 24–26): Mietshaus (Amortisation = `haus_jahre` × 288 h → ≤ 0,05 Jahresmieten für 13 h); erster Laden (sauber höchstens 69–98 DM/h → Preis ≤ 400 DM für 4 h); Telefon (Risiko ist keine Zahl im Kern). **Gerechnete Varianten zur Entscheidung:** (a) Laden, Wohnung, Mietshaus auch mit Schwarzgeld: Laden 2 h, Wohnung 7,5 h, Labor 10,3 h, Mietshaus 37,8 h; (b) Waschen 2 ×: Wohnung 563 h; (c) Miete wöchentlich: Mietshaus-Amortisation 806 h.
