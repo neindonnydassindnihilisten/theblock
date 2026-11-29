@@ -1077,9 +1077,9 @@ if os.environ.get('AUSBAU_B') == '1' and 'k3v' in D:
             _P = _r['spuren'][0]['p']; _L = [0.0]
             for _i in range(1, len(_P)): _L.append(_L[-1] + math.dist(_P[_i - 1], _P[_i]))
             if _L[-1] < 80: continue
-            # an 9 Stellen der Spur (10 … 90 %) die mit den meisten Bordsteinplätzen bis 40 m (Hauptstraßen haben selbst keine – die Plätze liegen in den Nebenstraßen daneben)
+            # an 7 Stellen der Spur (20 … 80 %, nicht direkt an der Kreuzung – Befund 15; bei 30 … 70 % blieben nur 5 Kandidaten mit Plätzen, die drei Punkte lagen 249 m auseinander) die mit den meisten Bordsteinplätzen bis 40 m (Hauptstraßen haben selbst keine – die Plätze liegen in den Nebenstraßen daneben)
             _best = None
-            for _k in range(1, 10):
+            for _k in range(2, 9):
                 _h = _L[-1] * _k / 10; _j = next(_i for _i in range(1, len(_P)) if _L[_i] >= _h); _u = (_h - _L[_j - 1]) / ((_L[_j] - _L[_j - 1]) or 1)
                 _x, _y = _P[_j - 1][0] + _u * (_P[_j][0] - _P[_j - 1][0]), _P[_j - 1][1] + _u * (_P[_j][1] - _P[_j - 1][1])
                 _n = sum(1 for _q in _pk if abs(_q['x'] - _x) <= 40 and abs(_q['y'] - _y) <= 40 and math.hypot(_q['x'] - _x, _q['y'] - _y) <= 40)
@@ -1089,15 +1089,17 @@ if os.environ.get('AUSBAU_B') == '1' and 'k3v' in D:
         _m = 768 * 3 / 2; _W = [min(_K, key=lambda k: (math.hypot(k['x'] - _m, k['y'] - _m), k['r']))]
         while len(_W) < 3: _W.append(max(_K, key=lambda k: (min(math.hypot(k['x'] - w['x'], k['y'] - w['y']) for w in _W), -k['r'])))
         return [dict(id='T%d' % (_n + 1), name='[Treffpunkt %d]' % (_n + 1), **_w) for _n, _w in enumerate(_W)]
-    D['k3rn'] = dict(treffs=_treffs(), einsatz=_pr['rennen'], gegner=['turbo_gt', 'kings_coupe', 'bomber_buggy'])
+    # Gegner wie im alten Spiel (Sport, Kings, Bomber – Platzhalter-Modelle), mit ihrer Spitze aus dem Katalog (Befund 3)
+    _vk = {f['id']: f['vmax_kmh'] for f in _fz}
+    D['k3rn'] = dict(treffs=_treffs(), einsatz=_pr['rennen'], gegner=[dict(modell=_m, vmax_kmh=_vk[_m]) for _m in ('turbo_gt', 'kings_coupe', 'bomber_buggy')])
     KERN += '\n' + open('src/k3/rennen.js').read()
     GELD_PROBE += '\n;' + open('tools/karte3/rennen_probe.js').read()
-    _RS = ('Autos, Spur B, Paket B9: Straßenrennen bei Nacht. Drei Treffpunkte an Hauptstraßen (Platzhalter), nur nachts 21–6 Uhr (gelbes Kästchen); dort nachts ohne Rennen ein Tuningtreffen (bunte Wagen auf freien Bordsteinplätzen bis 40 m). '
+    _RS = ('Autos, Spur B, Paket B9: Straßenrennen bei Nacht. Drei Treffpunkte an Hauptstraßen (Platzhalter), nur nachts 21–6 Uhr (gelbes Kästchen); dort nachts ohne Rennen ein Tuningtreffen (bunte Wagen auf freien Bordsteinplätzen bis 40 m, kommt und geht nur, wenn du nicht hinsiehst). '
            'Im Wagen am Treffpunkt (bis 15 m, stehend, ohne Fahndung): „Rennen starten“ kostet %d DM Einsatz (Bargeld, Schwarzgeld zuerst); die drei Gegner bringen ihren Einsatz von außerhalb mit. '
-           'Die Strecke ist jedes Mal neu und folgt dem Spurnetz: eine Runde (600–1 620 m, zurück bis 40 m an den Start), sonst ein Sprint; Tore alle 54 m (gelbes hohes Kästchen, bis 12 m). '
-           'Countdown 3 s, dann fahren die Gegner (rote Kästchen) mit 27, 28,6 und 30,3 m/s Spitze, in Kurven höchstens √(7 · Radius). Im Ziel als Erster: %d DM Schwarzgeld; sonst ist der Einsatz weg. '
+           'Die Strecke ist jedes Mal neu und folgt dem Spurnetz: eine Runde (510–1 620 m, zurück bis 40 m an den Start), sonst ein Sprint; letzter Start vor 5 Uhr; Tore alle 54 m (gelbes hohes Kästchen, bis 12 m). '
+           'Countdown 3 s (wer rollt: Fehlstart), dann fahren die Gegner (rote Kästchen, aufgestellt 7–17 m hinter der Linie) mit der Spitze ihres Wagens × 0,9 / 0,955 / 1,01, in Kurven höchstens √(7 · Kraft · Radius). Sind alle Gegner im Ziel, ist das Rennen aus. Im Ziel als Erster: %d DM Schwarzgeld; sonst ist der Einsatz weg. '
            'Mehr als 270 m vom nächsten Tor (verfahren), aussteigen oder Wagen kaputt: verloren. Während des Rennens setzt der Verkehr keine neuen Wagen auf die Strecke; Fans (grau) und Absperrautos (dunkel) stehen 7 m daneben. '
-           'Das Rennen ist keine Tat (1996 eine Ordnungswidrigkeit, § 29 StVO). Gemessen: art/karte3/ausbau-b/b9-test.txt (R1–R12). Zettel „Straßenrennen (Probe)“ rechts. ' % (D['k3rn']['einsatz'], 2 * D['k3rn']['einsatz']))
+           'Das Rennen ist keine Tat (1996 eine Ordnungswidrigkeit nach § 29 StVO, Bußgeld und Fahrverbot; die Polizei hält es hier noch nicht an – Frage). Gemessen: art/karte3/ausbau-b/b9-test.txt (R1–R12). Zettel „Straßenrennen (Probe)“ rechts. ' % (D['k3rn']['einsatz'], 2 * D['k3rn']['einsatz']))
     _RF = ('Platzhalter: Treffpunkt-Namen, keine Fans als Figuren, keine Stimmen, Gegner ohne Körper (kein Rammen, sie fahren durch alles), Kreuzungsverkehr hält nicht an, keine Wetten, keine Razzia; '
            'die Fahrwerte des Tunings (B8) wirken nicht (fahren.js gesperrt). Die Uhr läuft 30 Spielsekunden je echter Sekunde.')
     _T1 = D['k3rn']['treffs'][0]; _sp1 = next(x for x in D['k3v']['netz']['richtungen'][_T1['r']]['spuren'] if x['i'] == _T1['i'])['p']

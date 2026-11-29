@@ -18,10 +18,12 @@
   const RN = new Rennen({ verkehr: V, geld: g, polizei: P, daten: D.k3rn, parken: (D.k3v && D.k3v.netz && D.k3v.netz.parken) || [], sichtbar: sicht, spieler_auto: spielerAuto,
     lage: w => lageM(w.k || w), an_start: anStart, frei: () => (Q && Q.gewahrsam ? 'gewahrsam' : Q && Q.drin ? 'drin' : fahrgast() ? 'fahrgast' : null) });
   W.melde_an('rennen', 'folgen', RN); RN.verbinde(W);
+  // im Countdown steht der Wagen (wie im alten Spiel); Fassung 2
+  if (typeof fahren === 'function') { const f0 = fahren; window.fahren = dt => { const c = karre(); if (c && RN.haelt()) { c.v = 0; if (c.fz) { c.fz.vx = 0; c.fz.vy = 0; } return; } f0(dt); }; }
   let meldung = '';
   W.ereignisse.hoere(e => { const d = e.daten || {};
     if (e.art === 'rennen_start') meldung = (d.runde ? 'Runde' : 'Sprint') + ' über ' + d.laenge + ' m – Einsatz ' + RN.R.einsatz + ' DM';
-    else if (e.art === 'rennen_ende') meldung = d.gewonnen ? 'Gewonnen! +' + d.dm + ' DM' : 'Verloren (' + ({ ziel: 'Platz ' + d.platz, verfahren: 'verfahren', ausgestiegen: 'ausgestiegen', kaputt: 'Wagen kaputt', aufgegeben: 'aufgegeben' }[d.grund] || d.grund) + ')';
+    else if (e.art === 'rennen_ende') meldung = d.gewonnen ? 'Gewonnen! +' + d.dm + ' DM' : 'Verloren (' + ({ ziel: 'Platz ' + d.platz, verfahren: 'verfahren', ausgestiegen: 'ausgestiegen', kaputt: 'Wagen kaputt', aufgegeben: 'aufgegeben', fehlstart: 'Fehlstart', zu_langsam: 'alle Gegner im Ziel' }[d.grund] || d.grund) + ')';
   }, ['rennen_start', 'rennen_ende']);
   const PARK = new Map(((D.k3v && D.k3v.netz && D.k3v.netz.parken) || []).map(p => [p.id, p]));
   const vorher = window.__k3zeichne;
@@ -34,11 +36,15 @@
       return;
     }
     const K = RN.kurs, z = K.tore[RN.idx], z2 = K.tore[RN.idx + 1];
-    if (z) kasten(z.x, bodenY(z.x, z.y) + 3, z.y, 0, 0.5, 6, 0.5, an ? [1, 0.85, 0.1] : [0.9, 0.6, 0.05]);
-    if (z2) kasten(z2.x, bodenY(z2.x, z2.y) + 2, z2.y, 0, 0.3, 4, 0.3, [0.6, 0.5, 0.2]);
-    const s = K.start; kasten(s.x, bodenY(s.x, s.y) + 0.05, s.y, 0, 9, 0.1, 0.8, [0.95, 0.95, 0.95]);
+    // Linie quer zur Strecke an der Stelle s (Start, Ziel), Tore als zwei Pfosten links und rechts (Fassung 2, Befund 14)
+    const quer = (s0, w0, farbe, h) => { const a = RN.bei(K.weg, Math.max(0, s0 - 1)), b = RN.bei(K.weg, s0 + 1), q = RN.bei(K.weg, s0), r = Math.atan2(b.y - a.y, b.x - a.x);
+      if (h) for (const sg of [-1, 1]) { const x = q.x - Math.sin(r) * sg * w0, y = q.y + Math.cos(r) * sg * w0; kasten(x, bodenY(x, y) + h / 2, y, 0, 0.4, 0.4, h, farbe); }
+      else kasten(q.x, bodenY(q.x, q.y) + 0.05, q.y, r + Math.PI / 2, 0.8, 2 * w0, 0.1, farbe); };
+    if (z) quer(z.s, 5, an ? [1, 0.85, 0.1] : [0.9, 0.6, 0.05], 3);
+    if (z2) quer(z2.s, 5, [0.6, 0.5, 0.2], 2);
+    quer(0, 4.5, [0.95, 0.95, 0.95], 0); quer(K.laenge, 4.5, [0.95, 0.95, 0.95], 0);
     for (const gg of RN.gegner) { const q = RN.lage_gegner(gg); kasten(q.x, bodenY(q.x, q.y), q.y, q.a + Math.PI / 2, 4.3, 1.75, 1.3, [0.85, 0.1, 0.1]); }
-    for (const f of RN.fans) { if (!nah(f)) continue; if (f.absperr) kasten(f.x, bodenY(f.x, f.y), f.y, 0, 4.3, 1.7, 1.3, [0.15, 0.15, 0.2]); else kasten(f.x, bodenY(f.x, f.y) + 0.85, f.y, 0, 0.5, 1.7, 0.5, [0.55, 0.55, 0.55]); }
+    for (const f of RN.fans) { if (!nah(f)) continue; if (f.absperr) kasten(f.x, bodenY(f.x, f.y), f.y, 0, 4.3, 1.7, 1.3, [0.15, 0.15, 0.2]); else kasten(f.x, bodenY(f.x, f.y) + 0.85, f.y, 0, 0.5, 0.5, 1.7, [0.55, 0.55, 0.55]); }
   };
   const zl = document.createElement('div'); zl.className = 'zettel'; zl.style.cssText = 'right:12px;top:260px;display:none;max-width:320px;font-size:12px'; zl.id = 'rnzettel'; document.body.appendChild(zl);
   function zeige() {

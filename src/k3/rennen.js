@@ -9,14 +9,15 @@
 (function (wurzel) {
   'use strict';
   const REGELN = {
-    nacht_von: 21, nacht_bis: 6,                 // wie Polizei I (W55)
-    start_m: 15, steht_v: 1, count_s: 3,         // Start im Wagen, stehend, bis 15 m vom Treffpunkt; Countdown (W56)
+    nacht_von: 21, nacht_bis: 6, start_bis: 5,   // wie Polizei I; letzter Start vor 5 Uhr, damit kein Rennen in den Tag läuft (W55 Fassung 2)
+    start_m: 15, steht_v: 1, count_s: 3, fehlstart_m: 3,   // Start im Wagen, stehend, bis 15 m vom Treffpunkt; Countdown; wer im Countdown mehr als 3 m rollt: Fehlstart (W56 Fassung 2)
     einsatz: 500, gewinn_mal: 2,                 // preise.json rennen; Sieg = doppelter Einsatz. Die Gegner kommen von außerhalb (Geld-Quelle/Senke 'auswaerts'): ihre Einsätze kommen mit, der Rest der Kasse geht mit ihnen (W56)
-    min_m: 600, max_m: 1620, runde_m: 40, versuche: 26, grade: 0.62, zurueck: 0.8, grade_w: 0.35,   // Strecke (altes Spiel: 170/540 Felder, 62 %, ¾ zurück mit 80 %, 26 Versuche) (W57)
+    min_m: 510, max_m: 1620, runde_m: 40, versuche: 26, grade: 0.62, zurueck: 0.8, grade_w: 0.35,   // Strecke (altes Spiel: 170/540 Felder × 3 m, 62 %, ¾ zurück mit 80 %, 26 Versuche) (W57 Fassung 2)
     tor_m: 54, tor_r: 12, verfahren_m: 270, schritt_m: 5,   // Tore alle 18 Felder, bis 12 m; verfahren ab 90 Feldern; Wegpunkte alle 5 m (W57)
-    spitze: 30, kraft: [0.9, 0.955, 1.01], anfahren: 3.5, bremsen: 7, quer: 7, fenster_m: 20, start_ab: 2.4, start_je: 1.6,   // Gegner (W58)
+    // Gegner: Spitze ihres Wagens (Katalog) × Kraft wie im alten Spiel; die Kraft gilt auch in den Kurven (Querbeschleunigung 7 m/s² ≈ 0,7 g × Kraft); Aufstellung 2,4 + 1,6·i Felder dahinter, ±1,3 Felder seitlich (W58 Fassung 2)
+    spitze: 30, kraft: [0.9, 0.955, 1.01], anfahren: 3.5, bremsen: 7, quer: 7, fenster_m: 20, start_ab: 7.2, start_je: 4.8, seite_m: 3.9, seite_bis_m: 60,
     fan_m: 21, fan_seite: 7, absperr: 0.5,       // Fans und Absperrautos (altes Spiel: Hälfte) (W58)
-    szene_m: 40, szene_max: 6, szene_nah: 150, szene_weg: 170, takt: 15,   // Tuningtreffen (W58)
+    szene_m: 40, szene_max: 6, szene_nah: 150, szene_weg: 170, takt: 15, fan_spur_m: 3.5,   // Tuningtreffen, nur außer Sicht auf- und abgebaut; Fans nicht näher als 3,5 m an einer Fahrspur (W58 Fassung 2)
     sp_runden: 30
   };
   const breite = l => (l > 6 ? 2.4 : l < 2.5 ? 0.8 : 1.75);
@@ -34,7 +35,7 @@
       this.lage_auf = (o.v3 && o.v3.lage) || (wurzel.K3 && wurzel.K3.Verkehr3 && wurzel.K3.Verkehr3.lage) || (typeof require !== 'undefined' ? require('./verkehr.js').lage : null);
       this.welt = null; this.Z = null; this.runde = 0;
       this.phase = null; this.kurs = null; this.gegner = []; this.fans = []; this.idx = 0; this.t = 0; this.cd = 0; this.platz = 1; this.ergebnis = null; this.treff = null;
-      this.szene = new Map();
+      this.szene = new Map(); this.letzte = new Map();
       this.z = { starts: 0, gewonnen: 0, verloren: 0, abgelehnt: 0, fort: 0 };
     }
     verbinde(welt) { this.welt = welt; this.Z = welt.zufall.strang('rennen'); }
@@ -48,6 +49,7 @@
     starte() {
       const R = this.R; if (this.phase) return this.nein('laeuft');
       if (!this.aktiv()) return this.nein('tag');
+      { const h = this.welt.uhr.stunde; if (h >= R.start_bis && h < R.nacht_bis) return this.nein('zu_spaet'); }
       const w = this.spieler_auto(); if (!w) return this.nein('zu_fuss');
       const fr = this.frei(); if (fr) return this.nein(fr);
       const q = this.wo(); if (Math.abs(q.v) >= R.steht_v) return this.nein('faehrt');
@@ -61,10 +63,10 @@
       this.G.topf('npc:rennszene', 'npc', 'rennszene (Platzhalter)');
       if (!this.G.bezahle('npc:rennszene', R.einsatz * 100, { grund: 'rennen' })) return this.nein('zu_wenig');
       this.G.schoepfe('npc:rennszene', R.einsatz * 100 * R.kraft.length, 'w', 'auswaerts');
-      this.kurs = K; this.treff = Tf; this.phase = 'count'; this.cd = R.count_s; this.t = 0; this.idx = 0; this.platz = 1; this.ergebnis = null; this.z.starts++;
-      this.szene_ab();
-      this.gegner = R.kraft.map((k, i) => ({ id: 'G' + (i + 1), modell: (this.D.gegner || [])[i] || null, s: -(R.start_ab + R.start_je * i), v: 0, vmax: R.spitze * k, ziel_t: null, prof: null }));
-      for (const g of this.gegner) g.prof = this.profil(g.vmax);
+      this.letzte.set(Tf.id, K.segs.join(',')); this.kurs = K; this.treff = Tf; this.phase = 'count'; this.cd = R.count_s; this.t = 0; this.idx = 0; this.platz = 1; this.ergebnis = null; this.z.starts++;
+      this.gegner = R.kraft.map((k, i) => { const m = (this.D.gegner || [])[i] || {}, top = m.vmax_kmh ? m.vmax_kmh / 3.6 : R.spitze;
+        return { id: 'G' + (i + 1), modell: m.modell || null, i, s: -(R.start_ab + R.start_je * i), v: 0, vmax: top * k, quer: R.quer * k, ziel_t: null, prof: null }; });
+      for (const g of this.gegner) g.prof = this.profil(g.vmax, g.quer);
       this.fans = this.fans_legen(K);
       // Verkehr: Strecke sperren, ungesehene Wagen des Zufallsverkehrs herunter
       const V = this.V, auf = new Set(K.segs), sicht = this.sicht_p();
@@ -80,8 +82,8 @@
       const R = this.R, V = this.V, sid = 'S' + Tf.r + '_' + Tf.i, s0 = V.seg.get(sid); if (!s0) return null;
       const st = this.lage_auf(s0.L, Tf.d); let beste = null;
       for (let v = 0; v < R.versuche; v++) {
-        const segs = [sid], P = [[st.x, st.y]]; let L = 0, seg = s0, zu = false;
-        const dazu = (pts, ab) => { for (const p of pts) { const l = P[P.length - 1]; const d = Math.hypot(p[0] - l[0], p[1] - l[1]); if (d < 1e-6) continue; P.push([p[0], p[1]]); L += d;
+        const segs = [sid], P = [[st.x, st.y]], PS = [0]; let L = 0, seg = s0, zu = false;
+        const dazu = (pts, ab) => { for (const p of pts) { const l = P[P.length - 1]; const d = Math.hypot(p[0] - l[0], p[1] - l[1]); if (d < 1e-6) continue; P.push([p[0], p[1]]); PS.push(segs.length - 1); L += d;
           if (ab && L >= R.min_m && Math.hypot(p[0] - st.x, p[1] - st.y) <= R.runde_m) return true; } return false; };
         // erste Spur ab dem Treffpunkt
         { const Lp = s0.L.p, S = s0.L.s; const rest = []; for (let k = 0; k < Lp.length; k++) if (S[k] > Tf.d) rest.push(Lp[k]); dazu(rest, false); }
@@ -100,13 +102,17 @@
           const nx = V.seg.get(b.nach); segs.push(nx.id); if (dazu(nx.L.p, true)) { zu = true; break; }
           seg = nx;
         }
-        if (zu && L >= R.min_m && L <= R.max_m) return this.fertig(P, segs, true);
-        if (L >= R.min_m && (!beste || L > beste.L)) beste = { P, segs, L };
+        // nicht dieselbe Strecke wie beim letzten Rennen an diesem Treffpunkt („jedes Mal neu“, Befund 16)
+        const neu_ = segs.slice(0, PS[PS.length - 1] + 1); if (zu && this.letzte.get(Tf.id) === neu_.join(',') && v < R.versuche - 1) continue;
+        if (zu && L >= R.min_m && L <= R.max_m) return this.fertig(P, neu_, true);
+        // ohne Runde: der erste lange genug Versuch wird ein Sprint (nicht immer der längste – mehr Abwechslung, Befund 16)
+        if (L >= R.min_m && !beste) beste = { P, PS, segs, L };
       }
       // keine Runde: Sprint auf dem längsten Versuch, höchstens max_m
       if (!beste) return null;
-      const P = [beste.P[0]]; let L = 0; for (let k = 1; k < beste.P.length; k++) { const d = Math.hypot(beste.P[k][0] - P[P.length - 1][0], beste.P[k][1] - P[P.length - 1][1]); if (L + d > R.max_m) break; P.push(beste.P[k]); L += d; }
-      return this.fertig(P, beste.segs, false);
+      const P = [beste.P[0]]; let L = 0, last = 0; for (let k = 1; k < beste.P.length; k++) { const d = Math.hypot(beste.P[k][0] - P[P.length - 1][0], beste.P[k][1] - P[P.length - 1][1]); if (L + d > R.max_m) break; P.push(beste.P[k]); L += d; last = beste.PS[k]; }
+      // die Sperre gilt nur bis zum Ziel (Befund 7)
+      return this.fertig(P, beste.segs.slice(0, last + 1), false);
     }
     fertig(P, segs, runde) {
       const R = this.R, W = []; let s = 0, rest = 0; W.push({ x: P[0][0], y: P[0][1], s: 0 });
@@ -118,16 +124,26 @@
     }
     bei(W, s) { if (s <= 0) return W[0]; let lo = 0, hi = W.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (W[m].s < s) lo = m; else hi = m; }
       const a = W[lo], b = W[hi], u = (s - a.s) / ((b.s - a.s) || 1); return { x: a.x + (b.x - a.x) * Math.max(0, Math.min(1, u)), y: a.y + (b.y - a.y) * Math.max(0, Math.min(1, u)) }; }
-    // Kurvenradius an Wegpunkt i: Richtungsänderung über ±fenster/2 (verkehr.md Regel 4)
+    // Kurvenradius an Wegpunkt i: Kreis durch die Punkte ±fenster/2 davor und danach und den Punkt selbst (Umkreis; verkehr.md Regel 4; Fassung 2, Befund 1)
     radius(W, i) { const h = Math.round(this.R.fenster_m / 2 / this.R.schritt_m), a = W[Math.max(0, i - h)], b = W[i], c = W[Math.min(W.length - 1, i + h)];
-      const d = winkel(Math.atan2(c.y - b.y, c.x - b.x), Math.atan2(b.y - a.y, b.x - a.x)), L = Math.hypot(b.x - a.x, b.y - a.y) + Math.hypot(c.x - b.x, c.y - b.y); return d < 1e-6 ? Infinity : L / d; }
+      const ab = Math.hypot(b.x - a.x, b.y - a.y), bc = Math.hypot(c.x - b.x, c.y - b.y), ca = Math.hypot(a.x - c.x, a.y - c.y), kr = Math.abs((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x));
+      return kr < 1e-9 ? Infinity : ab * bc * ca / (2 * kr); }
     // Tempo-Profil: Kurventempo √(quer · r), Spitze, rechtzeitig gebremst
-    profil(vmax) { const R = this.R, W = this.kurs.weg, p = W.map((_, i) => Math.min(vmax, Math.sqrt(R.quer * this.radius(W, i))));
+    profil(vmax, quer) { const R = this.R, W = this.kurs.weg, p = W.map((_, i) => Math.min(vmax, Math.sqrt((quer || R.quer) * this.radius(W, i))));
       for (let i = p.length - 2; i >= 0; i--) { const ds = W[i + 1].s - W[i].s; p[i] = Math.min(p[i], Math.sqrt(p[i + 1] * p[i + 1] + 2 * R.bremsen * ds)); } return p; }
     fans_legen(K) { const R = this.R, F = []; for (let s = R.fan_m; s < K.laenge; s += R.fan_m) { const a = this.bei(K.weg, s - 1), b = this.bei(K.weg, s + 1), q = this.bei(K.weg, s), d = Math.hypot(b.x - a.x, b.y - a.y) || 1, nx = -(b.y - a.y) / d, ny = (b.x - a.x) / d;
       for (const sg of [-1, 1]) { const x = q.x + nx * sg * R.fan_seite, y = q.y + ny * sg * R.fan_seite, ab = this.Z.zahl() < R.absperr;
         // wer an einer engen Ecke auf einem anderen Stück der Strecke stünde, bleibt weg
-        if (K.weg.some(p => Math.hypot(p.x - x, p.y - y) < R.fan_seite - 1)) continue; F.push({ x, y, absperr: ab }); } } return F; }
+        if (K.weg.some(p => Math.hypot(p.x - x, p.y - y) < R.fan_seite - 1)) continue;
+        // und keiner auf einer anderen Fahrbahn (Gegenfahrbahn, Querstraße; Befund 10)
+        if (this.spurNah(x, y) < R.fan_spur_m) continue; F.push({ x, y, absperr: ab }); } } return F; }
+    // Abstand zur nächsten Fahrspur: Linienstücke aller Spuren in einem 20-m-Gitter (einmal gebaut), genau gerechnet
+    spurNah(x, y) {
+      if (!this.gitter) { this.gitter = new Map(); for (const sg of this.V.seg.values()) { if (sg.art !== 'spur') continue; const P = sg.L.p;
+        for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i]; for (let gx = Math.floor(Math.min(a[0], b[0]) / 20) - 1; gx <= Math.floor(Math.max(a[0], b[0]) / 20) + 1; gx++) for (let gy = Math.floor(Math.min(a[1], b[1]) / 20) - 1; gy <= Math.floor(Math.max(a[1], b[1]) / 20) + 1; gy++) {
+          const k = gx * 100003 + gy; if (!this.gitter.has(k)) this.gitter.set(k, []); this.gitter.get(k).push([a, b]); } } } }
+      let m = Infinity; for (const [a, b] of this.gitter.get(Math.floor(x / 20) * 100003 + Math.floor(y / 20)) || []) { const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy; let u = L ? ((x - a[0]) * dx + (y - a[1]) * dy) / L : 0; u = Math.max(0, Math.min(1, u)); m = Math.min(m, Math.hypot(x - a[0] - u * dx, y - a[1] - u * dy)); }
+      return m; }
 
     // ---------- Ende ----------
     ende(gewonnen, grund) {
@@ -143,25 +159,28 @@
 
     // ---------- Tuningtreffen: nachts ohne Rennen, wenn der Spieler nah ist ----------
     szene_ab(id) { for (const [k, L] of [...this.szene]) { if (id !== undefined && k !== id) continue; for (const p of L) if (this.V.belegt.get(p) === MARKE) this.V.belegt.delete(p); this.szene.delete(k); } }
+    szene_sichtbar(L) { const sicht = this.sicht_p(); for (const id of L) { const p = this.parken.find(q => q.id === id); if (p && sicht(p)) return true; } return false; }
     szene_auf(Tf) {
       const R = this.R, V = this.V, K = this.parken.filter(p => Math.abs(p.x - Tf.x) <= R.szene_m && Math.abs(p.y - Tf.y) <= R.szene_m && Math.hypot(p.x - Tf.x, p.y - Tf.y) <= R.szene_m && !V.belegt.has(p.id) && !(V.belegt.verbot && V.belegt.verbot(p.id)))
         .sort((a, b) => Math.hypot(a.x - Tf.x, a.y - Tf.y) - Math.hypot(b.x - Tf.x, b.y - Tf.y) || (a.id < b.id ? -1 : 1)).slice(0, R.szene_max);
+      // nur außer Sicht aufbauen (wie die Blase des Verkehrs; Befund 8)
+      if (this.szene_sichtbar(K.map(p => p.id))) return;
       for (const p of K) V.belegt.set(p.id, MARKE); this.szene.set(Tf.id, K.map(p => p.id));
     }
 
     // ---------- Stufe 'folgen' ----------
     schritt(dt, welt) {
       this.welt = welt; this.runde++; const R = this.R;
-      if (!this.phase) {
-        if (this.runde % R.takt === 0) { const sp = welt.spieler, n = this.aktiv();
-          for (const Tf of this.treffs) { const d = Math.hypot(sp.x - Tf.x, sp.y - Tf.y), da = this.szene.has(Tf.id);
-            if (n && d < R.szene_nah && !da) this.szene_auf(Tf); else if (da && (!n || d > R.szene_weg)) this.szene_ab(Tf.id); } }
-        return;
-      }
+      // Tuningtreffen: auf (nachts, nah, ohne Rennen) und ab (tags oder weit) nur außer Sicht; während des Rennens bleibt es stehen (Zuschauer)
+      if (this.runde % R.takt === 0) { const sp = welt.spieler, n = this.aktiv();
+        for (const Tf of this.treffs) { const d = Math.hypot(sp.x - Tf.x, sp.y - Tf.y), da = this.szene.has(Tf.id);
+          if (!this.phase && n && d < R.szene_nah && !da) this.szene_auf(Tf); else if (da && (!n || d > R.szene_weg) && !this.szene_sichtbar(this.szene.get(Tf.id))) this.szene_ab(Tf.id); } }
+      if (!this.phase) return;
       const w = this.spieler_auto();
       if (!w) return this.ende(false, 'ausgestiegen');
       if (zustandVon(w) <= 0 || w.kaputt) return this.ende(false, 'kaputt');
-      if (this.phase === 'count') { this.cd -= dt; if (this.cd <= 1e-9) this.phase = 'fahrt'; return; }
+      if (this.phase === 'count') { const q0 = this.wo(), s0 = this.kurs.weg[0]; if (Math.hypot(q0.x - s0.x, q0.y - s0.y) > R.fehlstart_m) return this.ende(false, 'fehlstart');
+        this.cd -= dt; if (this.cd <= 1e-9) this.phase = 'fahrt'; return; }
       this.t += dt; const K = this.kurs, q = this.wo();
       // Tore des Spielers der Reihe nach
       const z = K.tore[this.idx]; if (z && Math.hypot(q.x - z.x, q.y - z.y) <= R.tor_r) { this.idx++; if (this.idx >= K.tore.length) { this.platzRechnen(q); this.platz = 1 + this.gegner.filter(g => g.ziel_t !== null).length; return this.ende(this.platz === 1, 'ziel'); } }
@@ -171,8 +190,11 @@
         // erlaubt: das Profil hier und die Bremskurve zum nächsten Wegpunkt (gleichmäßig mit höchstens R.bremsen verzögert)
         const i0 = Math.max(0, Math.min(K.weg.length - 1, Math.floor(g.s / R.schritt_m))), i1 = Math.min(K.weg.length - 1, i0 + 1), erl = Math.min(g.prof[i0], Math.sqrt(g.prof[i1] * g.prof[i1] + 2 * R.bremsen * Math.max(0, K.weg[i1].s - g.s)));
         g.v = Math.min(g.v + R.anfahren * dt, erl); g.s += g.v * dt;
-        if (g.s >= K.laenge) { g.s = K.laenge; g.v = 0; g.ziel_t = this.t; }
+        // im Ziel wie der Spieler: bis tor_r vor der Linie (Befund 13)
+        if (g.s >= K.laenge - R.tor_r) { g.v = 0; g.ziel_t = this.t; }
       }
+      // alle Gegner im Ziel: das Rennen ist aus (Befund 5)
+      if (this.gegner.length && this.gegner.every(g => g.ziel_t !== null)) { this.platz = this.gegner.length + 1; return this.ende(false, 'zu_langsam'); }
       this.platzRechnen(q);
       const z2 = K.tore[this.idx]; if (z2 && Math.hypot(q.x - z2.x, q.y - z2.y) > R.verfahren_m) return this.ende(false, 'verfahren');
     }
@@ -180,7 +202,11 @@
     platzRechnen(q) { const K = this.kurs, z = K.tore[this.idx], mein = this.idx - (z ? Math.hypot(q.x - z.x, q.y - z.y) / 400 : 0); let vorn = 1;
       for (const g of this.gegner) { let n = 0; while (n < K.tore.length && K.tore[n].s <= g.s) n++; const zt = K.tore[n], p = this.bei(K.weg, g.s); const sein = n - (zt ? Math.hypot(p.x - zt.x, p.y - zt.y) / 400 : 0); if (sein > mein) vorn++; }
       this.platz = vorn; }
-    lage_gegner(g) { const K = this.kurs, a = this.bei(K.weg, Math.max(0, g.s)), b = this.bei(K.weg, Math.max(0, g.s) + 1); return { x: a.x, y: a.y, a: Math.atan2(b.y - a.y, b.x - a.x) }; }
+    // Lage eines Gegners: vor der Linie rückwärts verlängert, in den ersten 60 m seitlich versetzt (Aufstellung, Befund 2)
+    lage_gegner(g) { const R = this.R, K = this.kurs, W = K.weg, s = g.s, a0 = Math.atan2(W[1].y - W[0].y, W[1].x - W[0].x);
+      let x, y, a; if (s < 0) { x = W[0].x + Math.cos(a0) * s; y = W[0].y + Math.sin(a0) * s; a = a0; } else { const p = this.bei(W, s), q = this.bei(W, s + 1); x = p.x; y = p.y; a = Math.atan2(q.y - p.y, q.x - p.x); }
+      const o = (g.i - 1) * R.seite_m * Math.max(0, Math.min(1, 1 - s / R.seite_bis_m)); return { x: x - Math.sin(a) * o, y: y + Math.cos(a) * o, a }; }
+    haelt() { return this.phase === 'count'; }
     // Gleichlauf: ohne Rennen und Treffen nichts
     zustand() {
       if (!this.phase && !this.szene.size) return [];
