@@ -28055,8 +28055,173 @@
    },
    "bezug": "2026-11-27-1607",
    "deutung": "AUSBAU-A. Plan A10 „Sucht und Nüchternheit“; ideen.md (Sucht und Nüchternheit), erfahrungen.md 10, 13, 19 (Rausch-Fundsachen weg), daten/erfahrung-altes-spiel.json KONSUM/WARE. Namen der Sorten, Wirkungen im Bild, Sprüche: nur Platzhalter.",
-   "status": "offen",
-   "anforderungen": [],
+   "status": "erfüllt",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Bauzettel mit Verbindungsplan, Regeln, Prüfung, Gebaut und gemessen, Befunden des zweiten Prüfers, Quellen, Annahmen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-sucht-ab.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## 6. Gebaut und gemessen",
+        "### Befunde des zweiten Prüfers (A10a",
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst mit Ausgangswert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/sucht-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 0 von 7 Prüfungen – Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Kern Sucht Fassung 2",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/k3/sucht.js",
+       "enthaelt": [
+        "Fassung 2",
+        "spieler_kauft",
+        "rueckfall_n: 3",
+        "_uhr(t)"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Kauf über die Wirtschaft (markierte Stelle)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/k3/wirtschaft.js",
+       "enthaelt": [
+        "AUSBAU-A Anfang (Paket A10a",
+        "spieler_kauft(L, name)"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Node-Test mit Gegenproben (voller Lauf) und Langlauf",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/sucht-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 7 von 7 Prüfungen, Gegenproben 82 von 82",
+        "Langlauf 30 Spieltage"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Gesamtwelt zuerst (Ausgangswert) und grün mit Gegenproben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/sucht-gesamt-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 0 von 4 Prüfungen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/sucht-gesamt-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 4 von 4 Prüfungen, Gegenproben 8 von 8"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Verknüpfung in gesamt.js (markierte Stelle)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/k3/gesamt.js",
+       "enthaelt": [
+        "Paket A10a (29.11.2026, Auftrag 2026-11-29-0602-ausbau-a)"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Sprungpunkt in der Probe-Spieldatei der Spur",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "dist/der-block-karte3-probe-a.html",
+       "enthaelt": [
+        "Test: A10 – Rauchen: Kippen am Kiosk, Entzug, Nüchternheit",
+        "rauchzettel"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "Ladetest der Probe der Spur",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-a-welt-lauf12.txt",
+       "enthaelt": [
+        "AUSBAU-A-WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 10,
+     "text": "Wahlen und Lehre",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/lehren-a.md",
+       "enthaelt": [
+        "LA22"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-a.md",
+       "enthaelt": [
+        "Lauf 12 – Paket A10a"
+       ]
+      }
+     ]
+    }
+   ],
    "vorab": {
     "f1": "Daten: wirtschaft.json laeden (art, x, y, tuer, kasse; 91 Läden der Verkaufs-Arten), Öffnungszeiten aus wirtschaft.js offen(), Stand der Betriebe; daten/preise.json kippen 5 DM; Uhr des Fundaments (Spielzeit, 1 Spielminute = 2 echte s).",
     "f2": "Annahmen 1–4 im Bauzettel an den Daten gezählt (Arten und Zahl der Läden); Stufe nur aus der Zeit der letzten Kippe (zeitsprungfest, LA7); keine Folgekosten.",

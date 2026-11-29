@@ -54,10 +54,10 @@ Kein Drehen (Minispiel, Drehtabak 6,50 DM – später), kein Rauch-Angriff und k
 - Langlauf (Messgröße): 30 Spieltage Raucher (rauchen, sobald Verlangen kommt, kaufen, wenn leer) gegen Aufhören am Tag 2: Kippen je Tag, DM je Spieltag, Tag des Nichtrauchers.
 
 ## 6. Gebaut und gemessen (Lauf 12, 29.11.2026; Fassung 2)
-- **Prüfung** `test/k3-sucht.cjs`: Ausgangswert „Kern fehlt“; Fassung 1 7/7 mit 61/61 Gegenproben; Fassung 2 7/7, Gegenproben siehe `art/karte3/sucht-test.txt`.
+- **Prüfung** `test/k3-sucht.cjs`: Ausgangswert „Kern fehlt“; Fassung 1 7/7 mit 61/61 Gegenproben; Fassung 2 7/7 mit **82/82** (Gegenproben an `wirtschaft.js` mit `--wirtschaft`); die Fassung-2-Fälle am Kern Fassung 1 rot.
 - **Langlauf** (30 Spieltage, 2 000 DM Bargeld, rauchen bei Verlangen, kaufen an der nächsten offenen Stelle mit Lager): 11,4 Kippen je Spieltag, 18 Schachteln, rund 3 DM je Spieltag; 70-mal (von rund 340 Verlangen) war nachts nichts zu bekommen. Wer ab Tag 2 nicht mehr raucht, ist 21 Tage nach der letzten Kippe Nichtraucher.
 - **Geld:** jeder Topf außer Bargeld, den Kassen der Kioske und dem Markt nach jedem Tag gleich; der Markt weicht ab, weil ein Bewohner am leeren Lager nicht kaufen kann (seine Kaufkraft geht nach auswärts, wie bei jedem Mangel – eine Wahrheit).
-- **Gesamtwelt** `test/k3-sucht-gesamt.cjs`: Ausgangswert 0/4, dann 4/4 (Gegenproben siehe `art/karte3/sucht-gesamt-test.txt`).
+- **Gesamtwelt** `test/k3-sucht-gesamt.cjs`: Ausgangswert 0/4, dann 4/4 mit 8/8 Gegenproben (auch Kauf im Auto und drinnen gesperrt, Tür über 8,2 m).
 - **Geänderter fremder Kern:** `wirtschaft.js` – neue Funktion `spieler_kauft` (markiert AUSBAU-A, Paket A10a); dessen Prüfungen neu gelaufen.
 - Fehler: ein Grenzfall der brennenden Kippe in der Prüfung (Fassung 1); zweimal ein Kommentar mitten in eine Zeile (F59 erneut, `node --check` fand einen, beim Ansehen der Zeile der zweite).
 
