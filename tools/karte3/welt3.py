@@ -1044,7 +1044,30 @@ if os.environ.get('AUSBAU_B') == '1' and 'k3v' in D:
     D['k3ah'] = dict(angebot=sorted(_ang, key=lambda a: a['preis_dm']), tuning=_pr['tuning'], reparatur=_pr['reparatur'],
                      haendler=[dict(id=l['id'], x=l['x'], y=l['y'], auf=l['auf']) for l in _lw if l['art'] == 'autohaendler'],
                      tuner=[dict(id=l['id'], x=l['x'], y=l['y'], auf=l['auf']) for l in _lw if l['art'] == 'werkstatt' and 'Tuning' in (l.get('name') or '')])
-    D['orte'][1:1] = _ab + _ab_wt + _ab_dy + _ab_vl + _ab_pw + _ab_ak + _ab_sc
+    KERN += '\n' + open('src/k3/autohaendler.js').read()
+    GELD_PROBE += '\n;' + open('tools/karte3/autohaendler_probe.js').read()
+    _AS = ('Autos, Spur B, Paket B8: Autohändler, Garage, Tuning. Kaufen beim Händler (%s, werktags 7–18, samstags 7–13 Uhr) zu Fuß bis 40 m, nur mit sauberem Bargeld: %s. '
+           'Bis 12 eigene Wagen; ein gekaufter Wagen steht auf dem nächsten freien Bordsteinplatz beim Händler, gehört dir (kein Klauen, keine Fahndung) und bleibt, wo du ihn lässt. '
+           '„Holen“ am Händler stellt einen eigenen Wagen dorthin (wo er stand, ist er fort); ein Wrack (0 %%) wird abgeschleppt, sobald keiner hinsieht, und kostet beim Holen 15 %% des Preises (repariert). '
+           'Tuning beim Tuner (%s, im eigenen Wagen, stehend, bis 30 m): Motor 3 Stufen (380, 2 900, 7 800 DM), Bremsen 2 (640, 1 500), Reifen 2 (900, 1 700), Panzer 2 (1 300, 3 600), Nitro (2 400) – Preise aus preise.json; '
+           'Panzer: −22 %% Schaden je Stufe (B7). Gemessen: art/karte3/ausbau-b/b8-test.txt (H1–H12). Violettes Kästchen über eigenen Wagen, Zettel „Autohändler (Probe)“ links. '
+           % (D['k3ah']['haendler'][0]['id'], ', '.join('%s %s DM' % (a['name'], format(a['preis_dm'], ',').replace(',', ' ')) for a in D['k3ah']['angebot']), D['k3ah']['tuner'][0]['id']))
+    _AF = ('Platzhalter: Modell- und Ladennamen aus den Daten, keine Lacke, Muster, Felgen (Design: Frage), kein Verkaufen/Schrottpresse, kein Radar (Motor gesperrt), kein Händler als Figur. '
+           'Motor, Bremsen, Reifen und Nitro stehen nur als Werte am Wagen – die Fahrphysik (fahren.js) ist gesperrt und liest sie nicht. „Versenkt“ gibt es nicht (kein Wasser für Autos).')
+    _ab_ah = []
+    def _naechster_platz(x, y):
+        return min(D['k3v']['netz']['parken'], key=lambda q: math.hypot(q['x'] - x, q['y'] - y))
+    _H = D['k3ah']['haendler'][0]; _q = _naechster_platz(_H['x'], _H['y']); _dx, _dy = _H['x'] - _q['x'], _H['y'] - _q['y']; _dd = math.hypot(_dx, _dy) or 1
+    _ab_ah.append(dict(n='Test: Verkehr B – Autohändler (Kaufen und Holen)', x=round(_q['x'] + _dx / _dd * 2.5, 1), z=round(_q['y'] + _dy / _dd * 2.5, 1), blick=round(math.atan2(_dy, _dx), 3), fest=1, neu=1, k='Neu zum Testen',
+        soll=_AS + 'Hier: am Gehweg vor dem Händler (%.0f m bis zum Laden). Entwickler-Menü (H) → „Autohändler (Probe)“: „Probe: +10 000 DM sauber“, dann „Kaufen: …“. ' % (_dd - 2.5)
+             + 'Worauf achten: der Wagen steht auf einem freien Platz am Bordstein (violettes Kästchen), F steigt ein; fahr ihn weg, lass ihn stehen, komm zurück und „Holen“ – er steht wieder hier; mit Schwarzgeld geht Kaufen nicht.',
+        fehlt=_AF))
+    _T = D['k3ah']['tuner'][0]; _q2 = _naechster_platz(_T['x'], _T['y']); _dx, _dy = _T['x'] - _q2['x'], _T['y'] - _q2['y']; _dd = math.hypot(_dx, _dy) or 1
+    _ab_ah.append(dict(n='Test: Verkehr B – Tuning (Werkstatt)', x=round(_q2['x'] + _dx / _dd * 2.5, 1), z=round(_q2['y'] + _dy / _dd * 2.5, 1), blick=round(math.atan2(_dy, _dx), 3), fest=1, neu=1, k='Neu zum Testen',
+        soll=_AS + 'Hier: vor dem Tuner %s (%.0f m). Erst einen Wagen kaufen (Sprungpunkt „Test: Verkehr B – Autohändler (Kaufen und Holen)“), dann hier „Probe: ersten eigenen Wagen neben mich“ (nur in der Probe), einsteigen (F), stehen bleiben, „Tuning: motor“ … ' % (_T['id'], _dd - 2.5)
+             + 'Worauf achten: Stufen der Reihe nach, Preise wie oben, Bargeld (Schwarzgeld zuerst); im fremden Wagen, fahrend, weiter als 30 m oder sonntags geht es nicht; mit Panzer weniger Schaden („Schaden −30 %“ zeigt dann −23 %).',
+        fehlt=_AF))
+    D['orte'][1:1] = _ab + _ab_wt + _ab_dy + _ab_vl + _ab_pw + _ab_ak + _ab_sc + _ab_ah
 # AUSBAU-B Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))

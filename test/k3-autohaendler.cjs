@@ -212,6 +212,12 @@ if (will('H6')) {
     setze(T, beiHaendler(SOLL.kauf_m + 2)); const h3 = T.AH.hole(e.id); if (h3.ok || h3.grund !== 'zu_weit') f.push('42 m: ' + (h3.ok ? 'geholt' : h3.grund)); else t.push('42 m: zu_weit');
     setze(T, beiHaendler(10)); if (T.AH.hole('E999').ok) f.push('unbekannter Eintrag geholt');
   }
+  // auf der Spur gelassen: dort ein stehender Wagen im Verkehr (B6) – nach dem Holen ist er dort fort (zweiter Fall: Geist)
+  { const T3 = welt({ saat: 153 }); T3.W.schritt(); geld(T3, 2000, 's'); setze(T3, beiHaendler(10)); const r3 = T3.AH.kaufe('rostlaube'); lauf(T3, 0.3);
+    let sg = null, bd = Infinity; for (const s2 of T3.V.seg.values()) { if (s2.art !== 'spur' || s2.L.l < 40 || s2.autos.length) continue; const q = V3.lage(s2.L, 20), d = Math.hypot(q.x - HA.x, q.y - HA.y); if (d < bd) { bd = d; sg = s2; } }
+    if (!r3.ok || !sg) f.push('Geist: Fall leer'); else { const w = r3.w, q = V3.lage(sg.L, 20), q2 = V3.lage(sg.L, 20.5); T3.auto = w; w.x = q.x; w.y = q.y; w.a = Math.atan2(q2.y - q.y, q2.x - q.x); w.v = 0; setze(T3, { x: w.x, y: w.y }); lauf(T3, 0.3); T3.auto = null; T3.W.spieler.x += 3; lauf(T3, 2);
+      const g = w.geist; if (!g) f.push('Geist: auf der Spur kein stehender Wagen im Verkehr'); else { setze(T3, beiHaendler(10)); const h = T3.AH.hole(T3.AH.besitz[0].id); lauf(T3, 0.3);
+        if (!h.ok) f.push('Geist: Holen ' + h.grund); else if (T3.V.autos.includes(g) || w.geist) f.push('Geist: nach dem Holen steht er noch im Verkehr'); else t.push('auf der Spur gelassen (stehender Wagen im Verkehr), geholt: dort fort'); } } }
   { const T2 = welt({ saat: 152, tag: 6 }); T2.W.schritt(); geld(T2, 2000, 's'); T2.W.uhr.t = 0 * TAG + 14 * 3600; setze(T2, beiHaendler(10)); const r2 = T2.AH.kaufe('rostlaube'); T2.W.uhr.t = 6 * TAG + 14 * 3600; lauf(T2, 0.2);
     const h = r2.ok ? T2.AH.hole(T2.AH.besitz[0].id) : null; if (!h) f.push('Sonntag: Fall leer'); else if (h.ok || h.grund !== 'geschlossen') f.push('Sonntag: ' + (h.ok ? 'geholt' : h.grund)); else t.push('Sonntag: geschlossen'); }
   pruef(P_('H6'), !f.length, f.length ? f : t);

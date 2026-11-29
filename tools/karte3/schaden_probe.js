@@ -9,17 +9,20 @@
   if (!k || !k.V || !k.W || !window.K3 || !window.K3.Schaden3 || typeof karren === 'undefined') { window.__schaden = () => null; return; }
   const { Schaden, REGELN } = window.K3.Schaden3, W = k.W, V = k.V, P = po && po.P;
   const sicht = typeof k3sicht === 'function' ? p => k3sicht(p, W.spieler) : p => Math.hypot(p.x - W.spieler.x, p.y - W.spieler.y) < 90;
-  const autoIst = () => (typeof imAuto !== 'undefined' && imAuto) ? imAuto : null;
-  // Lage eines Wagens des Motors in Karten-Richtung (wie verkehrsleute_probe.js)
-  const lageK = c => { const z = c.fz, b = z ? z.b : c.b, fx = Math.sin(b), fy = -Math.cos(b); return { x: z ? z.x : c.x, y: z ? z.y : c.z, a: Math.atan2(fy, fx), v: z ? (z.vx * fx + z.vy * fy) : (c.v || 0) }; };
+  // B8 (Lauf 9): sitzt der Spieler in einem Wagen aus B6/B8, steht der Zustand an dessen Eintrag (wie gesamt.js: T.auto = Eintrag) – sonst am Wagen des Motors
+  const karre = () => (typeof imAuto !== 'undefined' && imAuto) ? imAuto : null;
+  const autoIst = () => { const c = karre(); if (!c) return null; const ak = window.__autoklau && window.__autoklau(); return (ak && ak.AK && ak.AK.wagen.find(w => w.k === c)) || c; };
+  // Lage eines Wagens des Motors in Karten-Richtung (wie verkehrsleute_probe.js); ein Eintrag aus B6/B8 hat seinen Wagen des Motors in w.k
+  const lageM = c => { const z = c.fz, b = z ? z.b : c.b, fx = Math.sin(b), fy = -Math.cos(b); return { x: z ? z.x : c.x, y: z ? z.y : c.z, a: Math.atan2(fy, fx), v: z ? (z.vx * fx + z.vy * fy) : (c.v || 0) }; };
+  const lageK = c => lageM(c.k || c);
   const SC = new Schaden({ verkehr: V, polizei: P, polizeiwagen: pw && pw.PW, geld: ge && ge.g, werkstaetten: (D.k3p2 && D.k3p2.werkstaetten) || [], spieler_auto: autoIst, lage: lageK, sichtbar: sicht,
     // Fassung 2 (Befunde 4 und 5 des zweiten Prüfers): Besitzer eines Geist-Wagens aus B6 (Schaden landet am Wagen des Motors) und Masse je Modell aus dem Katalog (sonst 1 300 kg)
     besitzer: a => { const ak = window.__autoklau && window.__autoklau(); return ak && ak.AK ? ak.AK.wagen.find(w => w.geist === a) || null : null; },
     masse: w => { const f = w && w.modell && D.k3typ && (D.k3typ.fahrzeuge || []).find(x => x.id === w.modell); return f && f.masse_kg ? f.masse_kg : null; } });
   W.melde_an('schaden', 'folgen', SC); SC.verbinde(W);
   // Motor aus (kaputt) und in der Werkstatt: der Wagen steht; Wände: Stoß an den Kern
-  if (typeof fahren === 'function') { const f0 = fahren; window.fahren = dt => { const c = autoIst();
-      if (c && (c.kaputt || (SC.rep && SC.rep.w === c))) { c.v = 0; if (c.fz) { c.fz.vx = 0; c.fz.vy = 0; } return; }
+  if (typeof fahren === 'function') { const f0 = fahren; window.fahren = dt => { const c = karre(), a = autoIst();
+      if (c && a && (a.kaputt || (SC.rep && SC.rep.w === a))) { c.v = 0; if (c.fz) { c.fz.vx = 0; c.fz.vy = 0; } return; }
       f0(dt); if (c && c.stoss) { SC.stoss(c.stoss); c.stoss = 0; } }; }
   let meldung = '';
   W.ereignisse.hoere(e => {
