@@ -1,7 +1,7 @@
 From 620dcb602a02c20e86b8e9d661ff0f44132cfe7b Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 20:12:08 +0100
-Subject: [PATCH 1/6] =?UTF-8?q?Ausbau=20C=20Lauf=207:=20Szenen=20Fassung?=
+Subject: [PATCH 1/7] =?UTF-8?q?Ausbau=20C=20Lauf=207:=20Szenen=20Fassung?=
  =?UTF-8?q?=203=20=E2=80=93=20Ort=20bis=20100=20m=20(nach=20Langlauf-Messu?=
  =?UTF-8?q?ng);=20Pr=C3=BCfung=20zuerst=20(Ausgangswert=204=20von=205),=20?=
  =?UTF-8?q?dann=205=20von=205?=
@@ -112,7 +112,7 @@ index d290135..f435672 100644
 From d9eff3c5eaaf59a09b4619f892be8d6fef988651 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 20:14:31 +0100
-Subject: [PATCH 2/6] =?UTF-8?q?Ausbau=20C=20Lauf=207:=20Messwerkzeug=20Lan?=
+Subject: [PATCH 2/7] =?UTF-8?q?Ausbau=20C=20Lauf=207:=20Messwerkzeug=20Lan?=
  =?UTF-8?q?glauf=20=E2=80=93=20Fall=20A2=20nachts=20(Raub-Ziel),=20Raub=20?=
  =?UTF-8?q?mittags=20als=20Frage=20(keine=20Kriminellen=20in=20der=20Beleg?=
  =?UTF-8?q?ung)?=
@@ -155,7 +155,7 @@ index e886a16..48bcd64 100644
 From cbbdadf56ca24b636058b0613dd1ee9b1dc99316 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 20:20:23 +0100
-Subject: [PATCH 3/6] =?UTF-8?q?Ausbau=20C=20Lauf=207:=20Szenen=20Fassung?=
+Subject: [PATCH 3/7] =?UTF-8?q?Ausbau=20C=20Lauf=207:=20Szenen=20Fassung?=
  =?UTF-8?q?=203=20=E2=80=93=20Bauzettel=20Abschnitt=206a=20(Suchlauf,=20Wa?=
  =?UTF-8?q?hl=20Ort=20100=20m,=20Raub=20nur=20nachts),=20Wahlen,=20Lehren?=
  =?UTF-8?q?=20LC13/LC14,=20Probe-Text=203=20m=20und=20100=20m?=
@@ -275,7 +275,7 @@ index c72f540..718a08a 100644
 From 3c2464a13d5724ad722a71e9c9b9dc32f159c0a0 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 20:29:52 +0100
-Subject: [PATCH 4/6] =?UTF-8?q?Ausbau=20C=20Lauf=207:=20Szenen=20Fassung?=
+Subject: [PATCH 4/7] =?UTF-8?q?Ausbau=20C=20Lauf=207:=20Szenen=20Fassung?=
  =?UTF-8?q?=203=20=E2=80=93=20Gegenproben=20Z1=2030=20von=2030=20rot;=20Ku?=
  =?UTF-8?q?rzstand=20Fassung=204=20(Entwurf)?=
 MIME-Version: 1.0
@@ -497,7 +497,7 @@ G!4&|gG!cCO
 From 1945b33375445e027064366cea7aa7a94e020de9 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 20:34:21 +0100
-Subject: [PATCH 5/6] =?UTF-8?q?Ausbau=20C=20Lauf=207:=20Langlauf-Messung?=
+Subject: [PATCH 5/7] =?UTF-8?q?Ausbau=20C=20Lauf=207:=20Langlauf-Messung?=
  =?UTF-8?q?=20nachher=20(art/karte3/c-langlauf.txt):=20mittags=201,00=20Sz?=
  =?UTF-8?q?enen=20je=20Spielstunde,=200=20ohne=20Paar=20=E2=80=93=20im=20Z?=
  =?UTF-8?q?iel;=20nachts=20A2=200,60,=20Raub=200,17=20=E2=80=93=20Frage?=
@@ -566,7 +566,7 @@ index fd214e5..8c03ee6 100644
 From 91f8bf42c774dbd1156e1298771c1dec6d0c2de2 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sun, 29 Nov 2026 20:34:36 +0100
-Subject: [PATCH 6/6] Ausbau C Lauf 7: Docs Szenen Fassung 3 nach Messung
+Subject: [PATCH 6/7] Ausbau C Lauf 7: Docs Szenen Fassung 3 nach Messung
  nachgezogen (Lehren, Wahlen, Kurzstand), Ladetest-Ausgabe
  art/karte3/szenen-welt-test-f3.txt
 
@@ -645,6 +645,37 @@ index 445da54..8409a15 100644
  - **Probe-Text:** „bis 3 m auseinander“ (stand noch „8 m“ aus Fassung 1) und „bis 100 m von dir“.
 -- **Messung Raub:** Ziel „Anteil Raub 0,3–0,7“ nur noch nachts (Fall A2, 23 Uhr); mittags „Frage“, weil die Belegung an der Meile mittags keine Kriminellen hat (Stichprobe 0 von 785). Grund: Daten statt Schluss aus der Regel (F35).
 +- **Messung Raub:** Ziel „Anteil Raub 0,3–0,7“ nur noch nachts (Fall A2, 23 Uhr); mittags „Frage“, weil die Belegung an der Meile mittags fast keine Kriminellen hat (Stichprobe 0 von 785). Gemessen nachher (Saat 7): mittags 1,00 Szenen je Spielstunde, 0,00 ohne Paar; nachts 0,60, 0,40, Raub 0,17. Grund: Daten statt Schluss aus der Regel (F35).
+-- 
+2.43.0
+
+
+From fddf74fae569178a8ed544e2186bc82f8a1059e6 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 29 Nov 2026 20:48:12 +0100
+Subject: [PATCH 7/7] =?UTF-8?q?Ausbau=20C=20Lauf=207:=20Kurzstand=20?=
+ =?UTF-8?q?=E2=80=93=20Abnahme-Hinweis?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ docs/plan/kurzstand-c.md | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/docs/plan/kurzstand-c.md b/docs/plan/kurzstand-c.md
+index 3c3b064..6f0ebcd 100644
+--- a/docs/plan/kurzstand-c.md
++++ b/docs/plan/kurzstand-c.md
+@@ -18,6 +18,8 @@ Zweig `claude/ausbau-kampf`. Plan: `docs/plan/ausbau-1127.md` (Abschnitt 2 Spur
+ 
+ **Offen:** Gegenproben Szenen Fassung 3 außerhalb Z1 (71 Zeilen, Z2–Z5; die Änderung betrifft nur den Ort – LC14); Langlauf-Ziele nachts (Fall A2): Raub kommt mit REGELN-Zahlen allein nicht auf die Hälfte (Frage 12); Crew-Stärke und Polizei bei Vermummten nur gemessen, nicht abgestimmt (Fragen 5 und 10). Zusammenführen mit Spur A (Abschnitt 4).
+ 
++**Abnahme (`python3 tools/abnahme.py`, Lauf 7):** eigene Anforderungen belegt; zwei Daueranforderungen bleiben rot, die dieser Lauf nach den Grenzen der Spur nicht beheben darf: „Uhrzeiten (F25)“ – `ausbau-1127.md` nennt die Stopp-Zeit 21:30, die nach der letzten Änderung der Datei liegt (Plan-Datei des Projektinhabers, im frischen Klon gilt das Datum des Auscheckens); „Übergabe vollständig“ – die Aufträge der Spur C von heute stehen nicht in `uebergabe*.md` (darf die Spur nicht ändern; macht der Zusammenführ-Lauf).
++
+ ## 1. Was ein späterer Heist-Bau aus C7a weiterverwenden kann, was neu muss
+ **Weiterverwenden:** Alarm als Tat `ueberfall_laden` (NPC I, NPC II, Polizei I reagieren schon); Beute als eigener Stand, weg bei `festnahme` und `spieler_tot`; Verkauf beim Hehler (40 %, schwarz, Öffnungszeit); „zu heiß“ je Ort; Abbruch über Abstand; Sperren aus Leben und `im_auto()`; Prüfung mit eigener Sollwert-Tabelle und 97 Gegenproben-Zeilen als Vorlage (vor dem Weiterbau voll laufen lassen). **Aus C8:** Beute ins Inventar (`packe_beute(art, kg, wert_pf)`; ab 5 000 DM nur mit Tasche, macht langsamer), Ausrüstung abfragen (`hat('bolzenschneider')`), vermummt (`vermummt()`, `beschreibung()`), Tresorbohrer und Sprengmittel als Platzhalter (nicht kaufbar, „Spezialhändler über Kontakte – ruht mit den Heists“).
+ **Neu muss:** Vorbereitung als kleine Missionen (Schritte mit Ziel und Ende: Ausrüstung besorgen, Bohrer abholen, Transportauto, Fluchtauto); Auskundschaften (Wachen, Kameras, Öffnungszeit, Fluchtweg als Wissen); Ausrüstung **klauen** (es gibt nur Kaufen); Spezialhändler über Kontakte; leise oder laut (leise ohne sofortigen Alarm: Zeit, Werkzeug, gesehen werden); Fluchtauto (Spur B); Tresor (Bohrer, Zeit, Lärm), Innenräume, Wachleute, Banken (Spur D).
 -- 
 2.43.0
 
