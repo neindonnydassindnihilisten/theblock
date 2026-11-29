@@ -1,6 +1,6 @@
 # THE BLOCK – Gegenproben zur Prüfung A5c (Lauf 16, 29.11.2026): verfälschte Daten von Fassung 2 müssen in der richtigen Prüfung rot werden. Aufruf: python3 tools/karte3/immobilien_verteilung_gegenproben.py
 import json, copy, subprocess, sys, os
-import tempfile; S = tempfile.mkdtemp(); D = json.load(open('art/karte3/immobilien-daten-f2.json')); PD = json.load(open('art/karte3/polizei-daten.json'))
+import tempfile; S = tempfile.mkdtemp(); D = json.load(open('art/karte3/immobilien-daten.json')); PD = json.load(open('art/karte3/polizei-daten.json'))
 def nord(d): return [w for w in d['wohnungen'] if w['viertel'] == 'Nordvorstadt']
 M = []
 def m(name, fn, soll): M.append((name, fn, soll))
@@ -17,7 +17,7 @@ for i, (n, fn, soll) in enumerate(M):
     rot = [l.split()[1] for l in out.splitlines() if l.startswith('  ✗')]; e = soll in rot; ok += e
     print(('  rot ' if e else '  GRÜN ') + n + ' – rot: ' + ' '.join(rot))
 # V5: sha1 zurück im Generator
-src = open('tools/karte3/immobilien_daten_f2.py').read(); g = os.path.join(S, 'gen_sha1.py')
-out = subprocess.run([sys.executable, '-c', "import re;s=open('tools/karte3/immobilien_daten_f2.py').read()+\"\\n# hs = sorted(hs, key=lambda h: hashlib.sha1(('immo:' + h['id']).encode()).hexdigest())\";print(bool(re.search(r\"sha1\\(\\('(immo|mietshaus):\", s)))"], capture_output=True, text=True).stdout.strip()
+src = open('tools/karte3/immobilien_daten.py').read(); g = os.path.join(S, 'gen_sha1.py')
+out = subprocess.run([sys.executable, '-c', "import re;s=open('tools/karte3/immobilien_daten.py').read()+\"\\n# hs = sorted(hs, key=lambda h: hashlib.sha1(('immo:' + h['id']).encode()).hexdigest())\";print(bool(re.search(r\"sha1\\(\\('(immo|mietshaus):\", s)))"], capture_output=True, text=True).stdout.strip()
 e = out == 'True'; ok += e; print(('  rot ' if e else '  GRÜN ') + 'sha1-Wahl im Generator erkannt (Muster)')
 print('GEGENPROBEN: %d von %d' % (ok, len(M) + 1))

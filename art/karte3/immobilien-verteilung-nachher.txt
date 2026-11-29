@@ -1,0 +1,6 @@
+  ✔ V1 Anzahl nach Bewohnern – Altstadt 4/2, Bahnhofsviertel 3/2, Hafenvorstadt 3/2, Nordvorstadt 10/5, Ostvorstadt 5/2, Platte 3/2, Platte 3/2
+  ✔ V2 Schichten nach den Häusern des Viertels – wohlhabende Wohnungen 3 von 31
+  ✔ V3 Lage nach Regeln (Wache, Unterschlupf, Abstand) – 48 Objekte, Wache 1, Unterschlüpfe 2
+  ✔ V4 Erreichbarkeit (Haltestelle) – Mittel/Median m: Altstadt 99/267, Bahnhofsviertel 22/134, Hafenvorstadt 55/166, Nordvorstadt 69/226, Ostvorstadt 85/245, Platte 114/254, Platte 112/198
+  ✔ V5 Wahl nach Regeln, nicht über sha1 – Generator tools/karte3/immobilien_daten.py
+ERGEBNIS: 5 von 5 Prüfungen

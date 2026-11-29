@@ -12,7 +12,8 @@ const KERN = arg('--kern') || path.join(ROOT, 'src/k3/immobilien.js');
 const log = MUT ? () => {} : console.log;
 const PRUEF = ['M1 Daten', 'M2 Kaufen', 'M3 Miete', 'M4 Abholen', 'M5 Verkaufen', 'M6 Langlauf', 'M7 Lücken nach dem zweiten Prüfer'];
 const TAG = 86400, pf = dm => Math.round(dm * 100);
-const SOLL = { je_viertel: 2, viertel: 7, min_b: 10, jahre: 12, nah_m: 5, verkauf: 0.60, miete_kopf: 285, faktor: { arm: 0.85, einfach: 1, wohlhabend: 1.6 } };
+// Lauf 17 (A5c): Mietshäuser je Viertel nach Bewohnern – max(min_viertel, round(Bewohner / je_bewohner)); Bewohner aus wirtschaft.json
+const SOLL = { je_viertel_min: 2, je_bewohner: 6000, viertel: 7, min_b: 10, jahre: 12, nah_m: 5, verkauf: 0.60, miete_kopf: 285, faktor: { arm: 0.85, einfach: 1, wohlhabend: 1.6 } };
 const ZEIG = process.env.ALLE ? 99 : 8;
 const erg = [];
 function pruef(name, ok, beleg) { erg.push({ name, ok: !!ok }); log((ok ? '  ✔ ' : '  ✗ ') + name + ' – ' + beleg); }
@@ -45,9 +46,11 @@ const miete = h => pf(HSH.get(h.haus).b * SOLL.miete_kopf * SOLL.faktor[h.s]);
 // ---------- M1 Daten ----------
 {
   const f = [], je = {}, wh = new Set(ID.wohnungen.map(x => x.haus)), T = GW.tueren;
-  if (HS.length !== SOLL.je_viertel * SOLL.viertel) f.push(HS.length + ' Mietshäuser');
+  const bew = {}; for (const h of WD.haeuser) if (h.b > 0) bew[h.v] = (bew[h.v] || 0) + h.b;
+  const sollV = v => Math.max(SOLL.je_viertel_min, Math.round((bew[v] || 0) / SOLL.je_bewohner)), sollN = Object.keys(bew).reduce((a, v) => a + sollV(v), 0);
+  if (HS.length !== sollN) f.push(HS.length + ' Mietshäuser statt ' + sollN);
   for (const h of HS) { const H = HSH.get(h.haus); je[h.viertel] = (je[h.viertel] || 0) + 1; if (!H || H.b < SOLL.min_b || H.b !== h.b || H.s !== h.s) f.push(h.id + ': Haus ' + JSON.stringify(H)); if (wh.has(h.haus)) f.push(h.id + ': Haus einer Wohnung'); if (T[h.haus] !== h.tuer) f.push(h.id + ': Tür'); }
-  if (Object.values(je).some(n => n !== SOLL.je_viertel)) f.push('je Viertel ' + JSON.stringify(je));
+  if (Object.keys(je).length !== SOLL.viertel || Object.entries(je).some(([v, n]) => n !== sollV(v))) f.push('je Viertel ' + JSON.stringify(je));
   const T0 = welt(); for (const h of HS) if (T0.k.preis_haus(h.id) !== SOLL.jahre * 12 * miete(h)) { f.push(h.id + ': Preis ' + T0.k.preis_haus(h.id) + ' statt ' + SOLL.jahre * 12 * miete(h)); break; }
   pruef(PRUEF[0], !f.length, HS.length + ' Mietshäuser; ' + (M1 ? M1.id + ' (' + M1.b + ' Bewohner): Miete ' + miete(M1) / 100 + ' DM im Monat, Preis ' + SOLL.jahre * 12 * miete(M1) / 100 + ' DM' : '') + fehlerAus(f));
 }

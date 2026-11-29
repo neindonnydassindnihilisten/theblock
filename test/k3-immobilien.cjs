@@ -13,7 +13,8 @@ const KERN = arg('--kern') || path.join(ROOT, 'src/k3/immobilien.js');
 const log = MUT ? () => {} : console.log;
 const PRUEF = ['I1 Daten', 'I2 Kaufen', 'I3 Unterschlupf', 'I4 Fach', 'I5 Verkaufen', 'I6 Unberührt und Gleichlauf', 'I7 Lücken nach dem zweiten Prüfer'];
 const TAG = 86400, pf = dm => Math.round(dm * 100);
-const SOLL = { je_viertel: 3, viertel: 7, basis_dm: 180000, faktor: { arm: 0.5, einfach: 1.0, wohlhabend: 2.6 }, nah_m: 5, verkauf: 0.60, gesucht_ab: 1, laden_m: 4 };
+// Lauf 17 (A5c, Auftrag des Projektinhabers 29.11., 15:3x): Wohnungen je Viertel nach Bewohnern – max(min_viertel, round(Bewohner / je_bewohner)); Bewohner aus wirtschaft.json (Spur D ändert sie)
+const SOLL = { je_viertel_min: 3, je_bewohner: 3000, viertel: 7, basis_dm: 180000, faktor: { arm: 0.5, einfach: 1.0, wohlhabend: 2.6 }, nah_m: 5, verkauf: 0.60, gesucht_ab: 1, laden_m: 4 };
 const ZEIG = process.env.ALLE ? 99 : 8;
 const erg = [];
 function pruef(name, ok, beleg) { erg.push({ name, ok: !!ok }); log((ok ? '  ✔ ' : '  ✗ ') + name + ' – ' + beleg); }
@@ -44,18 +45,20 @@ const W1 = ID.wohnungen.find(x => x.s === 'einfach'), WA = ID.wohnungen.find(x =
 // ---------- I1 Daten ----------
 {
   const f = [], H = new Map(WD.haeuser.map(h => [h.id, h])), T = GW.tueren, P = GW.punkte, lt = WD.laeden.filter(l => l.tuer).map(l => l.tuer), us = new Set(P2D.unterschlupfe.map(u => u.haus)), je = {};
-  if (ID.wohnungen.length !== SOLL.je_viertel * SOLL.viertel) f.push(ID.wohnungen.length + ' Wohnungen statt ' + SOLL.je_viertel * SOLL.viertel);
+  const bew = {}; for (const h of WD.haeuser) if (h.b > 0) bew[h.v] = (bew[h.v] || 0) + h.b;
+  const sollV = v => Math.max(SOLL.je_viertel_min, Math.round((bew[v] || 0) / SOLL.je_bewohner)), sollN = Object.keys(bew).reduce((a, v) => a + sollV(v), 0);
+  if (ID.wohnungen.length !== sollN) f.push(ID.wohnungen.length + ' Wohnungen statt ' + sollN);
   for (const x of ID.wohnungen) { const h = H.get(x.haus); je[x.viertel] = (je[x.viertel] || 0) + 1;
     if (!h || !(h.b > 0)) { f.push(x.id + ': kein Wohnhaus'); continue; } if (T[x.haus] !== x.tuer || Math.hypot(P[x.tuer][0] - x.x, P[x.tuer][1] - x.y) > 0.06) f.push(x.id + ': Tür nicht die Gehwegtür des Hauses');
     if (lt.some(t => Math.hypot(t[0] - x.x, t[1] - x.y) <= SOLL.laden_m)) f.push(x.id + ': Ladentür bis 4 m'); if (us.has(x.haus)) f.push(x.id + ': im Haus eines Unterschlupfs');
     if (x.s !== h.s || x.viertel !== h.v || x.preis_dm !== Math.round(SOLL.basis_dm * SOLL.faktor[h.s])) f.push(x.id + ': Schicht/Viertel/Preis ' + JSON.stringify([x.s, x.viertel, x.preis_dm])); }
-  if (Object.keys(je).length !== SOLL.viertel || Object.values(je).some(n => n !== SOLL.je_viertel)) f.push('je Viertel ' + JSON.stringify(je));
+  if (Object.keys(je).length !== SOLL.viertel || Object.entries(je).some(([v, n]) => n !== sollV(v))) f.push('je Viertel ' + JSON.stringify(je) + ' statt ' + JSON.stringify(Object.fromEntries(Object.keys(bew).sort().map(v => [v, sollV(v)]))));
   if (new Set(ID.wohnungen.map(x => x.haus)).size !== ID.wohnungen.length) f.push('zwei Wohnungen im selben Haus');
   { const tmp = path.join(os.tmpdir(), 'immo-frisch-' + process.pid + '.json'); if (!MUT) { cp.execSync('python3 tools/karte3/immobilien_daten.py ' + tmp, { cwd: ROOT, stdio: 'ignore' }); if (fs.readFileSync(tmp, 'utf8') !== fs.readFileSync(path.join(ROOT, 'art/karte3/immobilien-daten.json'), 'utf8')) f.push('immobilien-daten.json nicht frisch'); fs.unlinkSync(tmp); } }
   if (!W1 || !WA || !WR || !W2) f.push('Fall leer: nicht jede Schicht vertreten');
   // der Kern übernimmt die Daten (Preis in Pfennig)
   { const T = welt(); const k = T.k.wohnungen.get(W1.id); if (!k || T.k.preis(W1.id) !== pf(W1.preis_dm) || T.k.wohnungen.size !== ID.wohnungen.length) f.push('Kern: ' + JSON.stringify([!!k, T.k.preis(W1.id), T.k.wohnungen.size])); }
-  pruef(PRUEF[0], !f.length, ID.wohnungen.length + ' Wohnungen, je Viertel 3; Preise ' + ['arm', 'einfach', 'wohlhabend'].map(s => s + ' ' + SOLL.basis_dm * SOLL.faktor[s] + ' DM').join(', ') + fehlerAus(f));
+  pruef(PRUEF[0], !f.length, ID.wohnungen.length + ' Wohnungen, je Viertel nach Bewohnern (' + Object.keys(je).sort().map(v => je[v]).join('/') + '); Preise ' + ['arm', 'einfach', 'wohlhabend'].map(s => s + ' ' + SOLL.basis_dm * SOLL.faktor[s] + ' DM').join(', ') + fehlerAus(f));
 }
 
 // ---------- I2 Kaufen ----------
