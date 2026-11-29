@@ -237,14 +237,15 @@ function leiter(o = {}) {
   return Object.assign(z, { laeden: n, rs, rw });
 }
 // zwei Wege durch die Leiter: ohne und mit Zukauf weiterer Läden (mehr Waschgrenze); je Stufe zählt der schnellere
-const L_ohne = leiter(), L_mit = leiter({ zukauf: true }), L_best = {}; for (const k of ['laden', 'wohnung', 'labor', 'mietshaus']) L_best[k] = Math.min(L_ohne[k], L_mit[k]);
+// Fassung 3 (Lauf 16): Kauf auch mit Schwarzgeld ist seit 29.11. die Regel (Entscheidung des Projektinhabers a, immobilien.js/betriebe.js) – die Leiter rechnet damit; „nur sauber“ bleibt als Variante zum Vergleich
+const L_ohne = leiter({ schwarz: true }), L_mit = leiter({ schwarz: true, zukauf: true }), L_best = {}; for (const k of ['laden', 'wohnung', 'labor', 'mietshaus']) L_best[k] = Math.min(L_ohne[k], L_mit[k]);
 const LEITER = Object.assign(L_best, { laeden: L_mit.laeden, rs: L_ohne.rs, rw: L_ohne.rw, ohne: { wohnung: L_ohne.wohnung, mietshaus: L_ohne.mietshaus }, mit: { wohnung: L_mit.wohnung, mietshaus: L_mit.mietshaus, laeden: L_mit.laeden } }, { nur_sauber_wohnung: (ST.wohnung_labor_dm) / Math.max(1e-9, Math.max(0, ...saub.map(W => W.name === 'arbeit' ? Math.min(W.rate, M.AR.REGELN.monat_max_pf / 100 / 24) : W.rate))) });
 { const f = []; for (const k of Object.keys(SOLL.leiter_h)) teil(f, 'GL3:' + k, LEITER[k] <= SOLL.leiter_h[k], k + ' nach ' + (isFinite(LEITER[k]) ? LEITER[k].toFixed(1) : '∞') + ' h (Soll ≤ ' + SOLL.leiter_h[k] + ')');
   teil(f, 'GL3:mietshaus_min', LEITER.mietshaus >= SOLL.mietshaus_min_h, 'Mietshaus schon nach ' + LEITER.mietshaus.toFixed(1) + ' h');
   pruef(PRUEF[2], !f.length, (f.length ? 'FEHLER ' + f.join(' · ') + ' – ' : '') + 'Laden ' + LEITER.laden.toFixed(1) + ' h, Wohnung ' + LEITER.wohnung.toFixed(1) + ' h, Labor ' + LEITER.labor.toFixed(1) + ' h, Mietshaus ' + LEITER.mietshaus.toFixed(1) + ' h, ' + LEITER.laeden + ' Läden (nur sauber bis zur Wohnung ' + LEITER.nur_sauber_wohnung.toFixed(0) + ' h)'); }
-// Varianten zur Entscheidung des Projektinhabers (nur gerechnet aus den Messwerten, keine Sollwerte): (a) Laden und Wohnung auch mit Schwarzgeld, (b) Waschen 4 ×, (c) Miete wöchentlich
+// Varianten (nur gerechnet aus den Messwerten, keine Sollwerte): (a) wie vor dem 29.11. nur mit sauberem Geld kaufen, (b) Waschen 2 ×, (c) Miete wöchentlich
 const VARIANTEN = (() => { const MH = ST.mietshaus || { preis_dm: Infinity, rate: 0 }, r = {}, k = z => ({ laden: z.laden, wohnung: z.wohnung, labor: z.labor, mietshaus: z.mietshaus, laeden: z.laeden });
-  r.a_schwarz_kauft = k(leiter({ schwarz: true })); r.b_waschen_2x = k(leiter({ wasch: 2, zukauf: true }));
+  r.a_nur_sauber_kauft = k(leiter({ zukauf: true })); r.b_waschen_2x = k(leiter({ schwarz: true, wasch: 2, zukauf: true }));
   r.c_miete_woechentlich = { mietshaus_amort_h: MH.rate > 0 ? MH.preis_dm / (MH.rate * 30 / 7) : Infinity };
   for (const v of Object.values(r)) for (const q of Object.keys(v)) v[q] = Math.round(v[q] * 10) / 10; return r; })();
 log('  · Varianten (nur gerechnet): ' + JSON.stringify(VARIANTEN));
