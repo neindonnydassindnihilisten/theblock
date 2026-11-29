@@ -208,11 +208,12 @@ if (will('S5')) {
 }
 
 // ================= S6 Angefahren ist eine Tat =================
-function anfahren(T, vp) {
+function anfahren(T, vp, m0) {
   // ein Läufer auf dem Gehweg nahe dem Ort; das Auto des Spielers fährt mit vp auf ihn zu (aus 6 m)
-  const F = T.F, sp = T.W.spieler; const m = F.leute.filter(x => F.K[x.e][2] === 'gehweg').sort((a, b) => Math.hypot(F.lage(a).x - sp.x, F.lage(a).y - sp.y) - Math.hypot(F.lage(b).x - sp.x, F.lage(b).y - sp.y) || a.nr - b.nr)[0];
-  if (!m) return null; const q = F.lage(m), w = neuesAuto(); T.auto = w; w.a = q.a + Math.PI / 2; let s = -6 - w.l / 2; const r0 = T.W.runde;
-  for (let i = 0; i < 30 * 3; i++) { s += vp / RUNDEN; const ql = F.lage(m); w.x = ql.x + Math.cos(w.a) * s; w.y = ql.y + Math.sin(w.a) * s; w.v = vp; sp.x = w.x; sp.y = w.y; T.W.schritt(); if (T.ev.some(e => e.art === 'angefahren' && e.r >= r0)) break; }
+  const F = T.F, sp = T.W.spieler; let m = F.leute.filter(x => F.K[x.e][2] === 'gehweg').sort((a, b) => Math.hypot(F.lage(a).x - sp.x, F.lage(a).y - sp.y) - Math.hypot(F.lage(b).x - sp.x, F.lage(b).y - sp.y) || a.nr - b.nr)[0];
+  if (m0) m = m0; if (!m) return null; const q = F.lage(m), w = neuesAuto(); T.auto = w; w.a = q.a + Math.PI / 2; let s = -6 - w.l / 2; const r0 = T.W.runde;
+  // der Läufer bleibt stehen (sonst geht er bis zum Aufprall weiter, und der Abstand zur Streife stimmt nicht)
+  for (let i = 0; i < 30 * 3; i++) { m.v = 0; s += vp / RUNDEN; const ql = F.lage(m); w.x = ql.x + Math.cos(w.a) * s; w.y = ql.y + Math.sin(w.a) * s; w.v = vp; sp.x = w.x; sp.y = w.y; T.W.schritt(); if (T.ev.some(e => e.art === 'angefahren' && e.r >= r0)) break; }
   w.v = 0; lauf(T, 0.5); return { m, w, e: T.ev.find(e => e.art === 'angefahren' && e.r >= r0) };
 }
 if (will('S6')) {
@@ -227,10 +228,12 @@ if (will('S6')) {
   if (!zeugen) f.push('Fall leer: keine Zeugen');
   // Streife 38 m mit Sicht → Stufe 1, 4 Punkte (Schwere 2 × 2); 42 m → nicht
   for (const [d, soll] of [[SOLL.sehen_person - 2, true], [SOLL.sehen_person + 2, false]]) {
-    const T = welt({ saat: 254, ort: ORT(MARKT) }); lauf(T, 3); const F = T.F; const m = F.leute.find(x => F.K[x.e][2] === 'gehweg'); if (!m) { f.push('kein Läufer'); continue; } const q = F.lage(m);
-    const E = einheitBei(T, q.x, q.y, d); if (!E) { f.push('keine Stelle ' + d + ' m'); continue; }
-    for (const x of F.leute) if (x !== m) x.v = x.v; const A = anfahren(T, 6); if (!A || !A.e) { f.push(d + ' m: kein Anfahren'); continue; } const st = fa(T).stufe, pk = fa(T).punkte;
-    const dd = Math.hypot(E.q.x - A.e.x, E.q.y - A.e.y); if (Math.abs(dd - d) > 1.5) { t.push('Abstand ' + dd.toFixed(1) + ' statt ' + d + ' – nicht gezählt'); continue; }
+    // ein Läufer am Bahnhof, zu dem es eine Stelle des Spurnetzes in genau d m mit freier Sicht gibt
+    const T = welt({ saat: 254, ort: ORT(BAHNHOF) }); lauf(T, 3); const F = T.F; let m = null, E = null;
+    for (const x of F.leute.filter(y => F.K[y.e][2] === 'gehweg').slice(0, 40)) { const q = F.lage(x); E = einheitBei(T, q.x, q.y, d); if (E) { m = x; break; } }
+    if (!m) { f.push('keine Stelle ' + d + ' m an 40 Läufern'); continue; }
+    const A = anfahren(T, 6, m); if (!A || !A.e) { f.push(d + ' m: kein Anfahren'); continue; } const st = fa(T).stufe, pk = fa(T).punkte;
+    const dd = Math.hypot(E.q.x - A.e.x, E.q.y - A.e.y); if (Math.abs(dd - d) > 1.5) { f.push('Abstand Streife – Anfahren ' + dd.toFixed(1) + ' statt ' + d + ' (Fall nicht gültig)'); continue; }
     if (!!st !== soll) f.push('Streife ' + dd.toFixed(1) + ' m: Stufe ' + st); if (soll && pk !== 4) f.push('Anfahren gesehen: ' + pk + ' Punkte (soll 4)'); t.push('Streife ' + dd.toFixed(1) + ' m → Stufe ' + st + (st ? ' (' + pk + ' P.)' : ''));
   }
   pruef(P_('S6'), !f.length, f.length ? f : t);
