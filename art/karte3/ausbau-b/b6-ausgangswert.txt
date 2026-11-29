@@ -1,0 +1,18 @@
+Ausgangswert: src/k3/autoklau.js fehlt
+  ✗ K1 Aufbrechen eines geparkten Autos – Kern fehlt
+  ✗ K2 Abbruch beim Aufbrechen – Kern fehlt
+  ✗ K3 Fahrer herausziehen – Kern fehlt
+  ✗ K4 Nicht klaubar – Kern fehlt
+  ✗ K5 Reichweite – Kern fehlt
+  ✗ K6 Zeugen und Polizei sehen es – Kern fehlt
+  ✗ K7 Beschreibung mit dem Auto – Kern fehlt
+  ✗ K8 Besitzer zeigt an, Sachfahndung – Kern fehlt
+  ✗ K9 Alarmanlage – Kern fehlt
+  ✗ K10 Stehengelassener Wagen ist Hindernis – Kern fehlt
+  ✗ K11 Aufräumen stehengelassener Wagen – Kern fehlt
+  ✗ K12 Gleichlauf ohne Versuch – Kern fehlt
+  ✗ K13 Gesperrt – Kern fehlt
+  ✗ K14 Spielstart und Langlauf – Kern fehlt
+  ✗ K15 Opfer – Kern fehlt
+  ✗ K16 Unberührt – Kern fehlt
+ERGEBNIS: 0 von 16 Prüfungen – Kern fehlt

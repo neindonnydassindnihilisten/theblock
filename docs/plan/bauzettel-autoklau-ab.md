@@ -44,7 +44,7 @@ Kern: `src/k3/autoklau.js` (neu, Stufe `folgen`, dazu ein kleiner Helfer in Stuf
 | K13 | Gesperrt | im Auto, in Gewahrsam, drinnen, als Fahrgast, während eines Vorgangs → abgelehnt |
 | K14 | Spielstart und Langlauf | Versuch in der ersten Runde geht; 5 Saaten × 2 Minuten mit Versuchen alle 5 s an Orten mit Verkehr: kein Abbruch, kein Wagen doppelt, kein Stoß mit dem gehaltenen Wagen |
 | K15 | Opfer | der Fahrer ist kein Zeuge seines eigenen Raubs; er geht (Tempo ≥ 1,8 m/s), statt zu stehen |
-| K16 | Unberührt | `polizei.js`, `polizei2.js`, `verkehr.js`, `fuss.js`, `fahren.js`, Motor als Prüfsumme gegen `test/k3-stand-b.json`; `npc.js` nur an der markierten Stelle |
+| K16 | Unberührt | `npc.js` (Arten über `eintragen` an der Tabelle, Datei unverändert), `polizei.js`, `polizei2.js`, `verkehr.js`, `fuss.js`, `fahren.js`, Motor als Prüfsumme gegen `test/k3-stand-b.json`; `npc.js` nur an der markierten Stelle |
 
 ## Quellen
 - `ausbau-1127.md` Abschnitt 2 (Stand 28.11.): „B5 Autos klauen (einsteigen in parkende und stehende Autos, Besitzer, Zeugen, Fahndung)“ (seit Nachtrag 4 als B6).
