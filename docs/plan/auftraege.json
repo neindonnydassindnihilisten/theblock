@@ -28454,8 +28454,164 @@
    },
    "bezug": "2026-11-27-1607",
    "deutung": "AUSBAU-A. Plan A11 „Speichern und Laden“, Teil a: Spieler und Besitz (verbindungen.md Grundsatz 9); Stadt-Zahlen als Teil b. Aussehen (abgerissene Seite), Texte: nur Platzhalter.",
-   "status": "offen",
-   "anforderungen": []
+   "status": "erfüllt",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Bauzettel mit Verbindungsplan, Regeln, Prüfung, Gebaut und gemessen, Befunden des zweiten Prüfers, Quellen, Annahmen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-spielstand-ab.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## 6. Gebaut und gemessen",
+        "## 7. Befunde des zweiten Prüfers",
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst mit Ausgangswert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/spielstand-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 0 von 6 Prüfungen – Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Kern Spielstand Fassung 2",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/k3/spielstand.js",
+       "enthaelt": [
+        "Fassung 2",
+        "function siegel(stand)",
+        "(T.W.runde || 0) === 0",
+        "laeuft_ueberfall"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Verknüpfung in gesamt.js (markiert)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/k3/gesamt.js",
+       "enthaelt": [
+        "Paket A11a (29.11.2026",
+        "T.Sp = new M.SP.Spielstand"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Prüfung und Gegenproben (101 von 110 voll, 8 nach Nachlauf rot, 1 gleichwertig gestrichen)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/spielstand-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 6 von 6 Prüfungen, Gegenproben 101 von 110"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/spielstand-gegenproben-nachlauf.txt",
+       "enthaelt": [
+        "109 von 109"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Probe der Spur mit Sprungpunkt und Ladetest (Seite neu laden)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "dist/der-block-karte3-probe-a.html",
+       "enthaelt": [
+        "Test: A11 – Speichern in der eigenen Wohnung, Laden",
+        "Ausbau A11 (Probe): Speichern und Laden"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-a-welt-lauf14.txt",
+       "enthaelt": [
+        "AUSBAU-A-WELT: ok",
+        "A11a nach dem Laden"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Wahlen und Lehre",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-a.md",
+       "enthaelt": [
+        "## Lauf 14 – Paket A11a"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/lehren-a.md",
+       "enthaelt": [
+        "LA24"
+       ]
+      }
+     ]
+    }
+   ],
+   "vorab": {
+    "f1": "Daten: Zustände des Spielers in 15 Kernen (geld, immobilien, betriebe, labor, aufstieg, ware, fund, kleinkram, arbeit, sucht, rausch, telefon, flohmarkt, polizei2; Uhr des Fundaments); Kennungen aus D (k3im, k3w), gleiche Saat → gleiche Stadt.",
+    "f2": "Annahmen 1–4 im Bauzettel an den Kernen geprüft; Annahme 4 (Speichern ändert nichts außer der Uhr) vom zweiten Prüfer widerlegt und berichtigt (ein Schritt nach dem Vorspulen).",
+    "f3": "Neues System. Gleiche Ursachen früher: Zeit über Zähler statt Zustände (LA7), Zahl ohne Zusammenhang (LA21); neu LA24 (Vergleich über dieselbe Lese-Funktion, Felder nicht aus den Kernen erhoben).",
+    "f4": "test/k3-spielstand.cjs vor dem Kern (Ausgangswert „Kern fehlt“), Mutationen test/k3-spielstand-mutationen.cjs, Ladetest test/k3-ausbau-a-welt.cjs (Seite neu laden), Suchskript test/k3-stellen-einmal.cjs, k3-gesamt.",
+    "f5": "Sicht der Figur: Zettel „Spielstand“ in der Probe der Spur; Sprungpunkt „Test: A11 – Speichern in der eigenen Wohnung, Laden“; nach „Laden (Seite neu)“ steht die Figur an der Haustür, Besitz und Geld sind da.",
+    "f6": "Kleinster Schritt: neuer Kern spielstand.js, eine Zeile in gesamt.js (markiert), Block in der Probe der Spur; nicht angefasst: Hauptspieldatei, fahren.js, verkehr.js, welt_motor.html, alt/, alle übrigen Kerne."
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Technik: Speichern und Laden; alles zusammenführen; Leben, Tod, Krankenhaus; Sucht und Nüchternheit.",
+     "regel": "Speichern und Laden ist im Umfang; Teil a (Spieler und Besitz) nach Vorschlag entschieden, jede Wahl kippbar (wahlen-a.md, Lauf 14)."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Gespeichert wird wenig:** Stadt-Zahlen je Ort, Erinnerung je Viertel, benannte Personen, Besitz. Nicht jede Figur.",
+     "regel": "Spielstand mit Spieler und Besitz (A11a), Stadt-Zahlen als Teil b; die Stadt entsteht aus der Saat neu."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Speichern als abgerissene Seite, am Rand bleiben die Reste aller Speicherungen stehen.",
+     "regel": "Aussehen des Speicherns ist Design (Frage); gebaut nur die Regel und ein Platz im Browser-Speicher der Probe."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Was davon gibt es in echt nicht? Nenne jede Form, Linie oder Zahl, die in keiner der Quellen vorkommt",
+     "regel": "Zweiter Prüfer als eigener Agent; 16 Befunde als Fehler behandelt (Fassung 2)."
+    }
+   }
   }
  ]
 }
