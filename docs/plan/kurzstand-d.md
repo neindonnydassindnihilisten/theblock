@@ -57,3 +57,8 @@ Andere Zahlen, die sich verschieben: Bewohner 82 592 → 82 203 (−255 Wohnunge
 - Messen: `python3 tools/karte3/pruef_versorgung.py [--selbsttest]`, `python3 tools/karte3/pruef_d_gleich.py [--selbsttest]`, `node tools/karte3/mess_kaufkraft_d.cjs 91`.
 - Probe: `GAMEDESIGN=1 AUSBAU_D=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json <arb> --aus dist/der-block-karte3-probe-d.html`; Ladetest aus einem Arbeitsordner `node /home/claude/theblock/test/karte3-lade.cjs <datei>`.
 - Für den Zusammenführ-Lauf: die Daten in `art/karte3/` dieses Zweigs sind fertig gebaut; wer `laeden.py` neu laufen lässt, braucht `art/karte3/versorgung-nachfrage.json` (eingefroren, WD4).
+
+## Abnahme (29.11., 18:2x) und nächster Lauf
+- `python3 tools/abnahme.py`: alles grün bis auf **„Übergabe vollständig“** – sie verlangt, dass `uebergabe.md` den Auftrag 2026-11-29-1529 (15:29, Wortlaut des Projektinhabers) erwähnt; die Ausbau-Läufe dürfen `uebergabe*.md` nicht ändern (`ausbau-1127.md` Abschnitt 3.4). Nicht umgangen – nachtragen im Zusammenführ-Lauf oder durch den Projektinhaber.
+- Quellen-Check `stadtdesign` bestanden (abgeglichen 29.11.; gelesen wie im Hinweis in `quellen.json`).
+- **Nächster Lauf (D6 weiter):** Platte als Dienstleistungszentrum (Bäckerei, Gaststätte, Fleischer in Platte Ost; Post in Platte West), Nordvorstadt Optiker/Buchladen/Reisebüro, gleiche Läden des Bestands zu dicht, „arm“ auch in unsanierten Altbauten?; danach zweiter Prüfer über Fassung 4 (Rundgang erneut). Vorher Kurzstand, `lehren-d.md`, Fehlerliste lesen; Prüfungen der Kerne nach jedem Datenlauf (Liste oben).
