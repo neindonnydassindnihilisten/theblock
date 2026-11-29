@@ -10,7 +10,7 @@ const ROOT = path.join(__dirname, '..');
 const A_ = process.argv, MUT = A_.includes('--mutation'), arg = n => (A_.includes(n) ? A_[A_.indexOf(n) + 1] : null);
 const lade = n => require(path.join(ROOT, 'src/k3', n + '.js'));
 const KERN = arg('--kern') || path.join(ROOT, 'src/k3/inventar.js');
-const K3 = lade('fundament'), LM = lade('leben');
+const K3 = lade('fundament'), LM = lade('leben'), NK = lade('nahkampf'), SK = lade('schuss');
 const log = MUT ? () => {} : console.log;
 const PRUEF = ['I1 Plätze, Gewicht, Tempo', 'I2 Kaufen', 'I3 Ablegen und holen', 'I4 Festnahme und Tod', 'I5 Verdächtig', 'I6 Gleichlauf, Zustand, Langlauf'];
 // ---------- Sollwerte aus dem Bauzettel, Abschnitt 4 (eigene Tabelle des Tests, F66) ----------
@@ -19,20 +19,21 @@ const SOLL = {
     sturmhaube: { dm: 12, kg: 0.1, gross: false }, handschuhe: { dm: 8, kg: 0.2, gross: false }, seil: { dm: 19, kg: 1.5, gross: true }, tasche: { dm: 35, kg: 0.8, gross: false } },
   plaetze: 4, plaetze_tasche: 8, max_kg: 30, tempo_ab_kg: 10, tempo_max: 0.6,
   waffen_kg: { pistole: 1.0, revolver: 1.2, mp: 3.0, flinte: 3.5, abgesaegt: 2.5, kalasch: 4.3, sniper: 6.0, baseball: 1.0, messer: 0.2, schlagring: 0.2, machete: 0.8 },
-  laden_m: 3, ablage_m: 3, ablage_max: 40, hehler: 0.6, verdacht_s: 30,
-  art: { hoeren: 0, sehen: 20, schwere: 1, klasse: 'verbrechen' },
+  laden_m: 3, ablage_m: 3, ablage_max: 40, hehler: 0.6, verdacht_s: 60, haende: 2, ware_kg: 0.5,
+  art: { hoeren: 0, sehen: 20, schwere: 1, klasse: 'verbrechen' }, polizei_schwere: { verdaechtig: 0, vermummt: 1 }, gesehen_mal: 2,
   sortiment: { baumarkt: ['brecheisen', 'bolzenschneider', 'bohrmaschine', 'sturmhaube', 'handschuhe', 'seil', 'tasche'], elektro: ['bohrmaschine'],
     pfandhaus: ['brecheisen', 'bolzenschneider', 'bohrmaschine', 'sturmhaube', 'tasche', 'handschuhe'], hafenkneipe: ['sturmhaube', 'handschuhe'] },
   unter_der_hand: ['pfandhaus', 'hafenkneipe'], baumarkt: 'L001', hehler_id: 'L145', waffen_id: 'L007', elektro_id: 'L081',
   meile: { x: 500, y: 1615 }, runden_je_s: 30, tag: 86400, alt: '5c7009a',
-  unberuehrt: ['src/k3/fundament.js', 'src/k3/geld.js', 'src/k3/fuss.js', 'src/k3/leute.js', 'src/k3/npc2.js', 'src/k3/polizei.js', 'src/k3/leben.js', 'src/k3/nahkampf.js',
+  unberuehrt: ['src/k3/fundament.js', 'src/k3/geld.js', 'src/k3/fuss.js', 'src/k3/leute.js', 'src/k3/npc2.js', 'src/k3/leben.js', 'src/k3/nahkampf.js',
     'src/k3/schuss.js', 'src/k3/kampfreaktion.js', 'src/k3/crews.js', 'src/k3/szenen.js', 'src/k3/wirtschaft.js', 'src/k3/gesamt.js', 'src/k3/fahren.js', 'src/k3/verkehr.js',
     'tools/welt_motor.html', 'dist/der-block-karte3.html'],
-  markiert: ['src/k3/npc.js', 'src/k3/polizei2.js']   // nur der Block „AUSBAU-C Anfang (Paket C8“ … „AUSBAU-C Ende“ darf neu sein
+  markiert: ['src/k3/npc.js', 'src/k3/polizei.js', 'src/k3/polizei2.js']   // nur der Block „AUSBAU-C Anfang (Paket C8“ … „AUSBAU-C Ende“ darf neu sein
 };
 const RD = SOLL.runden_je_s, rd = s => Math.round(s * RD), pf = dm => Math.round(dm * 100);
 const ID0 = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/karte3/inventar-daten.json'), 'utf8'));
 const LD0 = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/karte3/leben-daten.json'), 'utf8'));
+const WD0 = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/karte3/waffen-daten.json'), 'utf8'));
 const erg = [], MESS = [];
 function pruef(name, f, beleg) { const ok = !f.length; erg.push({ name, ok }); if (MUT && !ok) { console.log('ROT: ' + name.split(' ')[0]); console.log('ERGEBNIS: ' + erg.filter(e => e.ok).length + ' von ' + PRUEF.length + ' Prüfungen'); process.exit(1); }
   log((ok ? '  ✔ ' : '  ✗ ') + name + ' – ' + beleg + (ok ? '' : ' · FEHLER: ' + f.slice(0, 6).join(' | ') + (f.length > 6 ? ' … (' + f.length + ')' : ''))); }
@@ -63,7 +64,9 @@ function welt(o = {}) {
   T.D = D; T.ev = []; T.W.ereignisse.hoere(e => T.ev.push(e)); T.fahrgast = { fahrt: null }; T.auto = null;
   if (!o.leute) T.N2.mit_benannten = false;
   T.L = LM.verknuepfe({ W: T.W, G: T.G, P: T.P, Q: T.Q, MB: T.fahrgast, daten: JSON.parse(JSON.stringify(LD0)), im_auto: () => !!T.auto });
-  if (!o.ohneI) T.I = (o.IM || IM).verknuepfe({ W: T.W, G: T.G, Wi: T.Wi, N: T.N, Q: T.Q, L: T.L, daten: JSON.parse(JSON.stringify(ID0)), im_auto: () => !!T.auto, wohnungen: o.wohnungen, regeln: o.regeln });
+  T.K = NK.verknuepfe({ W: T.W, F: T.F, N: T.N, N2: T.N2, G: T.G, L: T.L, Q: T.Q, im_auto: () => !!T.auto });
+  T.S = SK.verknuepfe({ W: T.W, K: T.K, F: T.F, N: T.N, G: T.G, L: T.L, Q: T.Q, Wi: T.Wi, daten: JSON.parse(JSON.stringify(WD0)), im_auto: () => !!T.auto });
+  if (!o.ohneI) T.I = (o.IM || IM).verknuepfe({ W: T.W, G: T.G, Wi: o.ohneWi ? null : T.Wi, N: T.N, Q: T.Q, L: T.L, P: T.P, S: T.S, daten: o.daten || JSON.parse(JSON.stringify(ID0)), im_auto: () => !!T.auto, wohnungen: o.wohnungen, regeln: o.regeln });
   return T;
 }
 const schritte = (T, n) => { for (let i = 0; i < n; i++) T.W.schritt(); };
@@ -112,7 +115,12 @@ versuch(0, () => { (() => {
     if (I.belegt() !== 0) f.push('Waffen belegen ' + I.belegt() + ' Plätze'); if (Math.abs(I.tempo_faktor() - (1 - 0.4 * (s - 10) / 20)) > 1e-9) f.push('Tempo mit ' + s + ' kg Waffen: ' + I.tempo_faktor());
     T.Q.inventar.waffen.push('kalasch', 'sniper'); if (I.tempo_faktor() !== SOLL.tempo_max) f.push('über 30 kg: Tempo ' + I.tempo_faktor()); const r = I.packe_beute('platzhalter', 0.1, 1); if (r.ok) f.push('mit 33,8 kg Waffen noch Beute');
     MESS.push('alle elf Waffen: ' + s.toFixed(1) + ' kg'); })();
-  pruef(PRUEF[0], f, '4 Plätze, mit Tasche 8 (Tasche ohne Platz, nur eine), der 5. und 9. abgelehnt ohne Änderung; 30,0 kg ja, 30,1 nein; Tempo 1 bei 10 kg, 0,8 bei 20, 0,6 bei 30; Waffen nur beim Gewicht; Beute ein Platz je Stück');
+  // Fassung 2: ohne Tasche höchstens zwei große Dinge (zwei Hände), mit Tasche mehr; Ware aus Polizei II wiegt 0,5 kg je Einheit
+  (() => { const T = welt(); geld(T, 2000); offen(T, B); vor(T, B); schritte(T, 1); const I = T.I; for (const d of ['brecheisen', 'seil']) if (!I.kaufe(d).ok) f.push('Hände: ' + d);
+    const z0 = zust(T), r = I.kaufe('bolzenschneider'); if (r.ok || r.grund !== 'haende_voll') f.push('drittes großes Ding ohne Tasche: ' + JSON.stringify(r)); if (zust(T) !== z0) f.push('haende_voll ändert den Zustand');
+    if (!I.kaufe('handschuhe').ok) f.push('kleines Ding neben zwei großen abgelehnt'); I.kaufe('tasche'); const r2 = I.kaufe('bolzenschneider'); if (!r2.ok) f.push('drittes großes Ding mit Tasche: ' + JSON.stringify(r2));
+    const k0 = kg(T); T.Q.inventar.ware = 3; if (Math.abs(kg(T) - k0 - 3 * SOLL.ware_kg) > 1e-9) f.push('Ware: ' + (kg(T) - k0) + ' kg für 3 Einheiten'); })();
+  pruef(PRUEF[0], f, 'zwei große Dinge ohne Tasche (drittes: Hände voll, ohne Änderung), mit Tasche mehr; Ware 0,5 kg je Einheit; 4 Plätze, mit Tasche 8 (Tasche ohne Platz, nur eine), der 5. und 9. abgelehnt ohne Änderung; 30,0 kg ja, 30,1 nein; Tempo 1 bei 10 kg, 0,8 bei 20, 0,6 bei 30; Waffen nur beim Gewicht; Beute ein Platz je Stück');
 })(); });
 
 // ---------- I2 Kaufen ----------
@@ -154,7 +162,24 @@ versuch(1, () => { (() => {
     ['eine Minute vor Schluss', T => { zeit(T, tag_mit(T, 'werktag'), B.auf.werktag[1] - 1, 59); return false; }], ['Samstag', T => { zeit(T, tag_mit(T, 'samstag'), B.auf.samstag[0] + 30); return false; }],
     ['genau das Geld', T => { setze_bar(T, pf(SOLL.dinge.brecheisen.dm)); return false; }], ['genau 30 kg', T => { T.I.packe_beute('platzhalter', SOLL.max_kg - SOLL.dinge.brecheisen.kg, 1); return false; }]]) (() => {
     const T = welt(); geld(T, 1000); offen(T, B); vor(T, B); schritte(T, 1); if (an(T)) { f.push(name + ': Fall leer'); return; } const r = T.I.kaufe('brecheisen'); if (!r.ok) f.push(name + ': ' + JSON.stringify(r)); })();
-  // zwei Läden in Reichweite: der nächste mit dem Ding (Hehler 60 % gegen Waffenhändler voll – beide unter der Hand; hier der Baumarkt allein)
+  nein('liegt', T => { T.L.liegt = () => true; return false; }, 'liegt');
+  // zwei Läden in Reichweite (Daten mit einem zweiten Laden „L000“ am selben Punkt bzw. 1 m näher): bei gleichem Abstand die kleinere Kennung, sonst der nächste
+  for (const [name, dx, soll] of [['gleich weit', 0, 'L000'], ['L000 1 m weiter', 1, SOLL.baumarkt], ['L000 näher', -1, 'L000']]) (() => {
+    const D = JSON.parse(JSON.stringify(ID0)), b = D.laeden.find(l => l.id === SOLL.baumarkt), c = Object.assign({}, b, { id: 'L000', x: b.x + (dx > 0 ? dx : 0), y: b.y }); D.laeden.push(c);
+    const T = welt({ daten: D }); geld(T, 500); offen(T, B); sp(T).x = b.x + (dx < 0 ? 2 : 0); sp(T).y = b.y; if (dx < 0) { c.x = b.x + 1; T.I.D = D; } schritte(T, 1);
+    const r = T.I.kaufe('seil'); if (!r.ok || r.laden !== soll) f.push('zwei Läden, ' + name + ': ' + JSON.stringify(r) + ' statt ' + soll); })();
+  // Öffnungszeit ohne Wirtschaft (Regel aus den Daten) gleich wie mit: Waffenhändler in der Kneipe über Mitternacht (bis 1 Uhr), 0:59 offen, 1:00 zu
+  for (const ohneWi of [false, true]) (() => { const H = laden(SOLL.waffen_id), T = welt({ ohneWi }); geld(T, 500); vor(T, H); schritte(T, 1); const d = tag_mit(T, 'werktag'), a = H.auf.werktag;
+    if (!(a[1] > 1440)) { f.push('Kneipe: Fall leer (schließt vor Mitternacht)'); return; } zeit(T, d + 1, a[1] - 1440 - 1, 59); const r1 = T.I.kaufe('handschuhe'); zeit(T, d + 1, a[1] - 1440); const r2 = T.I.kaufe('handschuhe');
+    if (!r1.ok || r2.ok || r2.grund !== 'zu') f.push('Kneipe über Mitternacht' + (ohneWi ? ' ohne Wirtschaft' : '') + ': ' + JSON.stringify([r1, r2])); })();
+  // Schwarzgeld zuerst (unter der Hand und im Laden)
+  for (const id of [SOLL.waffen_id, SOLL.baumarkt]) (() => { const L = laden(id), T = welt(); setze_bar(T, 0); T.G.schoepfe('sp:bar', 5000, 's', 'entwickler'); T.G.schoepfe('sp:bar', 5000, 'w', 'auswaerts'); offen(T, L); vor(T, L); schritte(T, 1);
+    const w0 = T.G.stand('sp:bar').w, s0 = T.G.stand('sp:bar').s, r = T.I.kaufe('sturmhaube'); if (!r.ok) { f.push(id + ' schwarz zuerst: Fall leer ' + JSON.stringify(r)); return; }
+    if (w0 - T.G.stand('sp:bar').w !== r.betrag_pf || T.G.stand('sp:bar').s !== s0) f.push(id + ': nicht zuerst schwarz bezahlt'); })();
+  // Schusswaffen nur bis 30 kg (Mantel um Schuss.kaufe): 29,5 kg + Pistole 1,0 nein (ohne Änderung), 29,0 kg + Pistole ja
+  for (const [b, soll] of [[29.5, false], [29.0, true]]) (() => { const H = laden(SOLL.waffen_id), T = welt(); geld(T, 2000); offen(T, H); vor(T, H); schritte(T, 1); T.I.packe_beute('platzhalter', b, 1);
+    const z0 = zust(T), r = T.S.kaufe('pistole'); if (!!r.ok !== soll) f.push('Pistole bei ' + b + ' kg: ' + JSON.stringify(r)); if (!soll && (r.grund !== 'zu_schwer' || zust(T) !== z0 || T.Q.inventar.waffen.length)) f.push('Pistole zu schwer: ' + JSON.stringify(r) + ' / Zustand');
+    if (soll && Math.abs(kg(T) - (b + SOLL.waffen_kg.pistole)) > 1e-9) f.push('nach der Pistole ' + kg(T) + ' kg'); })();
   pruef(PRUEF[1], f, n + ' Käufe in ' + ID0.laeden.length + ' Läden (Sortiment, Preis, Kasse oder auswärts, Hehler 60 %, Ereignis, Geld stimmt); abgelehnt ohne Änderung: 3,1 m, Wand (auch nur in eine Richtung), falscher Laden, unbekannt, vor der Öffnung, zum Schluss, Sonntag, Auto, gesperrt, 1 Pf zu wenig, zu schwer; genau 3,0 m, Öffnung, Schluss − 1 min, Samstag, Geld, 30 kg');
 })(); });
 
@@ -185,7 +210,26 @@ versuch(2, () => { (() => {
   // höchstens 40 Stück je Ablage
   (() => { const T = welt(); schritte(T, 1); const S = T.Q.D.unterschlupfe[1]; vor(T, S); let ok = 0; for (let k = 0; k < SOLL.ablage_max; k++) { T.I.packe_beute('platzhalter', 0.5, 1); if (T.I.lege_ab('beute').ok) ok++; }
     if (ok !== SOLL.ablage_max) f.push('nur ' + ok + ' abgelegt'); T.I.packe_beute('platzhalter', 0.5, 1); const z0 = zust(T), r = T.I.lege_ab('beute'); if (r.ok || r.grund !== 'voll') f.push('41.: ' + JSON.stringify(r)); if (zust(T) !== z0) f.push('voll ändert den Zustand'); })();
-  pruef(PRUEF[2], f, 'Unterschlüpfe von Polizei II als Ablagen, 3,0 m ja, 3,1 m nein; Sturmhaube abgelegt ist ab; nicht getragen, nicht da, ohne Platz, zu schwer, im Auto, gesperrt abgelehnt ohne Änderung; Wohnung über den Haken, ohne Haken keine; Tasche nur, wenn das Übrige passt; 40 Stück, das 41. nicht');
+  // Fassung 2: abgelehnte Tasche an einer frischen Ablage legt nichts an; drinnen im Unterschlupf ablegen und holen; Beute-Stück wählbar; Kopie des Lagers; zweite Tasche holen; Tasche zu schwer; Hände voll
+  (() => { const W1 = { id: 'W-frisch', x: 0, y: 0 }; const T = welt({ wohnungen: () => [W1] }); if (!mit(T, ['tasche'])) { f.push('frische Ablage: Fall leer'); return; } const q = sp(T); W1.x = q.x + 1; W1.y = q.y;
+    for (let k = 0; k < SOLL.plaetze + 1; k++) T.I.packe_beute('platzhalter', 1, 1); const z0 = zust(T), r = T.I.lege_ab('tasche'); if (r.ok || r.grund !== 'kein_platz') f.push('frische Ablage: ' + JSON.stringify(r)); if (zust(T) !== z0) f.push('abgelehnte Tasche legt eine Ablage an'); })();
+  (() => { const T = welt(); if (!mit(T, ['seil'])) { f.push('drinnen: Fall leer'); return; } const S = T.Q.D.unterschlupfe[0]; vor(T, S); const rr = T.Q.rein(); if (!rr || !rr.ok || !T.Q.drin) { f.push('drinnen: rein ' + JSON.stringify(rr)); return; }
+    if (T.L.gesperrt() !== 'drin') f.push('drinnen: Leben sperrt nicht (' + T.L.gesperrt() + ')'); const r = T.I.lege_ab('seil'); if (!r.ok || r.ablage !== S.id) f.push('drinnen ablegen: ' + JSON.stringify(r)); const r2 = T.I.hole('seil'); if (!r2.ok) f.push('drinnen holen: ' + JSON.stringify(r2));
+    const r3 = T.I.kaufe('seil'); if (r3.ok || r3.grund !== 'drin') f.push('drinnen kaufen: ' + JSON.stringify(r3)); })();
+  (() => { const T = welt(); schritte(T, 1); const S = T.Q.D.unterschlupfe[0]; vor(T, S); T.I.packe_beute('a', 1, 100); T.I.packe_beute('b', 2, 200); const r = T.I.lege_ab('beute', 1);
+    const L = T.I.lager(S.id); if (!r.ok || L.length !== 1 || L[0].wert_pf !== 200 || T.I.getragen[0].wert_pf !== 100) f.push('zweites Beute-Stück: ' + JSON.stringify([r, L, T.I.getragen]));
+    const r0 = T.I.lege_ab('beute', 1); if (r0.ok || r0.grund !== 'hat_nicht') f.push('Beute-Stück 2 von 1: ' + JSON.stringify(r0));
+    L.push({ d: 'seil' }); if (T.I.lager(S.id).length !== 1) f.push('lager() gibt keine Kopie'); T.I.packe_beute('c', 3, 300); T.I.lege_ab('beute', 1); const r2 = T.I.hole('beute', 1); if (!r2.ok || T.I.getragen.find(x => x.wert_pf === 300) === undefined) f.push('Beute-Stück 2 holen: ' + JSON.stringify(T.I.getragen)); })();
+  (() => { const T = welt(); if (!mit(T, ['tasche'])) { f.push('Tasche holen: Fall leer'); return; } const S = T.Q.D.unterschlupfe[0]; vor(T, S); T.I.lege_ab('tasche'); vor(T, B); T.I.kaufe('tasche'); vor(T, S);
+    const z0 = zust(T), r = T.I.hole('tasche'); if (r.ok || r.grund !== 'hat_schon') f.push('zweite Tasche geholt: ' + JSON.stringify(r)); if (zust(T) !== z0) f.push('hat_schon ändert den Zustand');
+    T.I.einziehen(); T.I.packe_beute('platzhalter', SOLL.max_kg - SOLL.dinge.tasche.kg + 0.1, 1); const z1 = zust(T), r2 = T.I.hole('tasche'); if (r2.ok || r2.grund !== 'zu_schwer') f.push('Tasche zu schwer geholt: ' + JSON.stringify(r2)); if (zust(T) !== z1) f.push('Tasche zu schwer ändert den Zustand'); })();
+  (() => { const T = welt(); if (!mit(T, ['tasche', 'brecheisen', 'seil', 'bolzenschneider'])) { f.push('Hände: Fall leer'); return; } const S = T.Q.D.unterschlupfe[0]; vor(T, S);
+    const z0 = zust(T), r = T.I.lege_ab('tasche'); if (r.ok || r.grund !== 'kein_platz') f.push('Tasche weg mit drei großen: ' + JSON.stringify(r)); if (zust(T) !== z0) f.push('Tasche weg ändert den Zustand');
+    T.I.lege_ab('bolzenschneider'); T.I.lege_ab('tasche'); const z1 = zust(T), r2 = T.I.hole('bolzenschneider'); if (r2.ok || r2.grund !== 'haende_voll') f.push('drittes großes geholt ohne Tasche: ' + JSON.stringify(r2)); if (zust(T) !== z1) f.push('haende_voll beim Holen ändert den Zustand'); })();
+  (() => { const T = welt(); schritte(T, 1); for (const [name, an, gr] of [['Gewahrsam', T => { T.L.gesperrt = () => 'gewahrsam'; }, 'gewahrsam'], ['Auto', T => { T.auto = { id: 'x' }; }, 'im_auto'], ['liegt', T => { T.L.liegt = () => true; }, 'liegt']]) {
+      const g0 = T.L.gesperrt, l0 = T.L.liegt; an(T); const z0 = zust(T), r = T.I.packe_beute('platzhalter', 1, 1); if (r.ok || r.grund !== gr) f.push('Beute ' + name + ': ' + JSON.stringify(r)); if (zust(T) !== z0) f.push('Beute ' + name + ' ändert den Zustand'); T.L.gesperrt = g0; T.L.liegt = l0; T.auto = null; }
+    for (const [kg_, w] of [[0, 1], [-1, 1], [1, -1], [1, 0.5]]) { const r = T.I.packe_beute('platzhalter', kg_, w); if (r.ok || r.grund !== 'betrag') f.push('Beute ' + kg_ + ' kg, ' + w + ' Pf: ' + JSON.stringify(r)); } })();
+  pruef(PRUEF[2], f, 'frische Ablage bleibt bei Ablehnung leer; drinnen im Unterschlupf ablegen und holen (kaufen nicht); Beute-Stück wählbar; lager() ist eine Kopie; zweite Tasche und zu schwere Tasche nicht geholt; Hände voll beim Ablegen und Holen; Beute gesperrt, im Auto, im Liegen und mit falschem Betrag abgelehnt; Unterschlüpfe von Polizei II als Ablagen, 3,0 m ja, 3,1 m nein; Sturmhaube abgelegt ist ab; nicht getragen, nicht da, ohne Platz, zu schwer, im Auto, gesperrt abgelehnt ohne Änderung; Wohnung über den Haken, ohne Haken keine; Tasche nur, wenn das Übrige passt; 40 Stück, das 41. nicht');
 })(); });
 
 // ---------- I4 Festnahme und Tod ----------
@@ -198,41 +242,53 @@ versuch(3, () => { (() => {
     if (T.I.getragen.length || T.I.tasche || T.I.auf || T.I.belegt()) f.push('nach der Festnahme noch getragen: ' + JSON.stringify(T.I.getragen));
     if (Gw.eingezogen.waffen !== 1) f.push('Waffen nicht wie vorher eingezogen: ' + Gw.eingezogen.waffen);
     const E = evs(T, 'festnahme', e0); if (E.length !== 1 || !E[0].daten.eingezogen.ausruestung) f.push('Ereignis festnahme ohne Ausrüstung');
-    if (JSON.stringify(T.I.lager(S.id).map(x => x.d)) !== '["seil"]') f.push('Abgelegtes eingezogen: ' + JSON.stringify(T.I.lager(S.id))); void S0; })();
+    if (JSON.stringify(T.I.lager(S.id).map(x => x.d)) !== '["seil"]') f.push('Abgelegtes eingezogen: ' + JSON.stringify(T.I.lager(S.id))); void S0;
+    if (T.I.z.eingezogen !== 1 || T.I.z.abgelegt !== 1 || T.I.z.gekauft !== 4 || T.I.z.kauf_pf !== pf(35 + 28 + 12 + 19)) f.push('Zähler: ' + JSON.stringify(T.I.z)); })();
+  (() => { const T = welt(); schritte(T, 1); T.Q.festnahme(); if (T.I.z.eingezogen !== 0) f.push('Festnahme ohne Getragenes zählt eingezogen ' + T.I.z.eingezogen); })();
   // ohne Inventar ist die Festnahme wie vorher: dieselben Felder in eingezogen
   (() => { const T = welt({ ohneI: true }); schritte(T, 1); T.Q.inventar.waffen.push('pistole'); T.Q.festnahme(); const ez = T.Q.gewahrsam && T.Q.gewahrsam.eingezogen; if (!ez) { f.push('ohne Inventar: Fall leer'); return; }
     if (JSON.stringify(Object.keys(ez).sort()) !== JSON.stringify(['liste', 'uniform', 'waffen', 'ware'])) f.push('ohne Inventar: eingezogen ' + JSON.stringify(Object.keys(ez))); })();
   // Tod über Leben: Getragenes weg (eine Runde später), Abgelegtes bleibt
   (() => { const T = welt(); geld(T, 2000); offen(T, B); vor(T, B); schritte(T, 1); for (const d of ['brecheisen', 'sturmhaube', 'tasche']) T.I.kaufe(d); T.I.setze_auf(); const S = T.Q.D.unterschlupfe[0]; vor(T, S); T.I.lege_ab('brecheisen');
-    const r = T.L.schaden(500, 'schuss'); if (!r || !r.tot) { f.push('Tod: Fall leer ' + JSON.stringify(r)); return; } schritte(T, 2);
+    const S2 = T.Q.D.unterschlupfe[1]; T.I.packe_beute('platzhalter', 1, 1); vor(T, S2); T.I.lege_ab('beute'); vor(T, S);
+    const r = T.L.schaden(500, 'schuss'); if (!r || !r.tot) { f.push('Tod: Fall leer ' + JSON.stringify(r)); return; } schritte(T, 2); if (T.I.lager(S2.id).length !== 1) f.push('Tod leert die zweite Ablage');
     if (T.I.getragen.length || T.I.tasche || T.I.auf) f.push('nach dem Tod noch getragen: ' + JSON.stringify(T.I.getragen) + ' Tasche ' + T.I.tasche); if (T.I.lager(S.id).length !== 1) f.push('nach dem Tod Ablage ' + JSON.stringify(T.I.lager(S.id)));
     if (T.I.z.verloren !== 1) f.push('Zähler verloren ' + T.I.z.verloren); })();
-  pruef(PRUEF[3], f, 'Festnahme über Polizei II: alles Getragene (mit Tasche und Beute) in eingezogen.ausruestung und im Ereignis, danach leer, Waffen wie vorher, Abgelegtes bleibt; ohne Inventar dieselben Felder wie vorher; Tod: Getragenes weg, Abgelegtes bleibt');
+  (() => { const T = welt(); geld(T, 100); offen(T, B); vor(T, B); schritte(T, 1); T.I.kaufe('tasche'); const r = T.L.schaden(500, 'schuss'); if (!r || !r.tot) { f.push('Tod nur Tasche: Fall leer'); return; } schritte(T, 2);
+    if (T.I.tasche || T.I.z.verloren !== 1) f.push('Tod mit nur der Tasche: Tasche ' + T.I.tasche + ', verloren ' + T.I.z.verloren); })();
+  pruef(PRUEF[3], f, 'Zähler eingezogen (nur mit Getragenem), abgelegt, gekauft, Betrag; Tod nimmt auch die Tasche allein, lässt beide Ablagen; Festnahme über Polizei II: alles Getragene (mit Tasche und Beute) in eingezogen.ausruestung und im Ereignis, danach leer, Waffen wie vorher, Abgelegtes bleibt; ohne Inventar dieselben Felder wie vorher; Tod: Getragenes weg, Abgelegtes bleibt');
 })(); });
 
 // ---------- I5 Verdächtig ----------
 versuch(4, () => { (() => {
   const f = [], B = laden(SOLL.baumarkt);
-  (() => { const T = welt(); const A = lade('npc').ARTEN.verdaechtig; if (!A || A.hoeren !== SOLL.art.hoeren || A.sehen !== SOLL.art.sehen || A.schwere !== SOLL.art.schwere || A.klasse !== SOLL.art.klasse) f.push('Art verdaechtig in NPC I: ' + JSON.stringify(A)); void T; })();
+  (() => { const T = welt(); const AR = lade('npc').ARTEN, A = AR.verdaechtig; if (JSON.stringify(AR.vermummt) !== JSON.stringify(SOLL.art)) f.push('Art vermummt in NPC I: ' + JSON.stringify(AR.vermummt));
+    const PS = lade('polizei').REGELN.schwere; for (const [k, v] of Object.entries(SOLL.polizei_schwere)) if (PS[k] !== v) f.push('Polizei I Schwere ' + k + ': ' + PS[k]); if (!A || A.hoeren !== SOLL.art.hoeren || A.sehen !== SOLL.art.sehen || A.schwere !== SOLL.art.schwere || A.klasse !== SOLL.art.klasse) f.push('Art verdaechtig in NPC I: ' + JSON.stringify(A)); void T; })();
   const mit = (T, dinge) => { geld(T, 2000); offen(T, B); vor(T, B); schritte(T, 1); for (const d of dinge) if (!T.I.kaufe(d).ok) return false; schritte(T, 1); return true; };
   // Sturmhaube auf: sofort ein Ereignis am Spieler, dann genau alle 30 s; ab: keines mehr
   (() => { const T = welt(); if (!mit(T, ['sturmhaube'])) { f.push('Sturmhaube: Fall leer'); return; } const z0 = zust(T), r0 = (() => { const I2 = T.I; return I2.setze_ab(); })(); if (r0.ok) f.push('ab, obwohl nicht auf'); if (zust(T) !== z0) f.push('setze_ab ohne auf ändert den Zustand');
     const e0 = T.ev.length; schritte(T, 3); if (evs(T, 'verdaechtig', e0).length) f.push('Sturmhaube in der Tasche: verdächtig');
-    const e1 = T.ev.length, r = T.I.setze_auf(); if (!r.ok || !T.I.auf) { f.push('aufsetzen: ' + JSON.stringify(r)); return; } schritte(T, 2); let E = evs(T, 'verdaechtig', e1);
+    const e1 = T.ev.length, r = T.I.setze_auf(); if (!r.ok || !T.I.auf) { f.push('aufsetzen: ' + JSON.stringify(r)); return; } schritte(T, 2); let E = evs(T, 'vermummt', e1);
     const s = sp(T); if (E.length !== 1 || E[0].von !== 'spieler' || E[0].reichweite !== 0 || Math.abs(E[0].x - s.x) > 1e-9 || Math.abs(E[0].y - s.y) > 1e-9 || !(E[0].daten.was || []).includes('sturmhaube')) f.push('erstes Ereignis: ' + JSON.stringify(E.map(e => [e.von, e.reichweite, e.daten])));
-    schritte(T, rd(SOLL.verdacht_s) - 3); if (evs(T, 'verdaechtig', e1).length !== 1) f.push('vor 30 s schon ' + evs(T, 'verdaechtig', e1).length); schritte(T, 3); if (evs(T, 'verdaechtig', e1).length !== 2) f.push('nach 30 s ' + evs(T, 'verdaechtig', e1).length + ' Ereignisse');
-    const r2 = T.I.setze_ab(); if (!r2.ok || T.I.auf) f.push('absetzen: ' + JSON.stringify(r2)); const e2 = T.ev.length; schritte(T, rd(SOLL.verdacht_s * 2)); if (evs(T, 'verdaechtig', e2).length) f.push('nach dem Absetzen verdächtig');
+    schritte(T, rd(SOLL.verdacht_s) - 3); if (evs(T, 'vermummt', e1).length !== 1) f.push('vor 60 s schon ' + evs(T, 'vermummt', e1).length); schritte(T, 3); if (evs(T, 'vermummt', e1).length !== 2) f.push('nach 60 s ' + evs(T, 'vermummt', e1).length + ' Ereignisse'); if (evs(T, 'verdaechtig', e1).length) f.push('Sturmhaube als verdaechtig statt vermummt');
+    const k0 = T.P.merkmale().kleidung; if (k0 !== 'vermummt') f.push('Beschreibung mit Sturmhaube: ' + k0);
+    const r2 = T.I.setze_ab(); if (!r2.ok || T.I.auf) f.push('absetzen: ' + JSON.stringify(r2)); if (T.P.merkmale().kleidung === 'vermummt') f.push('nach dem Absetzen noch vermummt beschrieben'); const e2 = T.ev.length; schritte(T, rd(SOLL.verdacht_s * 2)); if (evs(T, 'vermummt', e2).length) f.push('nach dem Absetzen verdächtig');
     // wieder auf: sofort (die Zeit fängt neu an)
-    const e3 = T.ev.length; T.I.setze_auf(); schritte(T, 2); if (evs(T, 'verdaechtig', e3).length !== 1) f.push('wieder auf: ' + evs(T, 'verdaechtig', e3).length); })();
+    const e3 = T.ev.length; T.I.setze_auf(); schritte(T, 2); if (evs(T, 'vermummt', e3).length !== 1) f.push('wieder auf: ' + evs(T, 'vermummt', e3).length);
+    const z3 = zust(T), r3 = T.I.setze_auf(); if (r3.ok || r3.grund !== 'hat_schon') f.push('doppelt aufsetzen: ' + JSON.stringify(r3)); if (zust(T) !== z3) f.push('doppelt aufsetzen ändert den Zustand');
+    T.auto = { id: 'x' }; const r4 = T.I.setze_ab(); if (!r4.ok) f.push('absetzen im Auto: ' + JSON.stringify(r4)); T.auto = null;
+    T.L.gesperrt = () => 'drin'; const z5 = zust(T), r5 = T.I.setze_auf(); if (r5.ok || r5.grund !== 'drin') f.push('aufsetzen drinnen: ' + JSON.stringify(r5)); if (zust(T) !== z5) f.push('aufsetzen drinnen ändert den Zustand');
+    if (T.I.z.verdaechtig !== 3) f.push('Zähler verdächtig ' + T.I.z.verdaechtig + ' statt 3 (auf, nach 60 s, wieder auf)'); })();
   (() => { const T = welt(); schritte(T, 1); const z0 = zust(T), r = T.I.setze_auf(); if (r.ok || r.grund !== 'keine_sturmhaube') f.push('aufsetzen ohne Sturmhaube: ' + JSON.stringify(r)); if (zust(T) !== z0) f.push('keine_sturmhaube ändert den Zustand'); })();
   // großes Werkzeug ohne Tasche ja (jedes), mit Tasche nein; kleine Dinge nein
   for (const d of Object.keys(SOLL.dinge)) (() => { if (d === 'tasche') return; const T = welt(); if (!mit(T, [d])) { f.push(d + ': Fall leer'); return; } const e0 = T.ev.length; schritte(T, 3); const n = evs(T, 'verdaechtig', e0).length;
     if (SOLL.dinge[d].gross ? n !== 1 : n !== 0) f.push(d + ' ohne Tasche: ' + n + ' Ereignisse'); if (n && !evs(T, 'verdaechtig', e0)[0].daten.was.includes(d)) f.push(d + ': nicht in was');
     if (!T.I.kaufe('tasche').ok) { f.push(d + ': Tasche nicht gekauft'); return; } schritte(T, 1); const e1 = T.ev.length; schritte(T, rd(SOLL.verdacht_s) + 3); if (evs(T, 'verdaechtig', e1).length) f.push(d + ' mit Tasche verdächtig'); })();
+  (() => { const T = welt(); schritte(T, 1); T.I.packe_beute('platzhalter', 5, 1000); const e0 = T.ev.length; schritte(T, 3); if (evs(T, 'verdaechtig', e0).length || evs(T, 'vermummt', e0).length || T.I.sichtbar().length) f.push('Beute ist sichtbar'); })();
   // nicht im Auto, nicht gesperrt (drinnen, Gewahrsam) – und sofort, sobald das vorbei ist
   for (const [name, an, aus] of [['im Auto', T => { T.auto = { id: 'x' }; }, T => { T.auto = null; }], ['gesperrt', T => { T.L.gesperrt = () => 'drinnen'; }, T => { T.L.gesperrt = () => null; }]]) (() => {
-    const T = welt(); if (!mit(T, ['sturmhaube'])) { f.push(name + ': Fall leer'); return; } T.I.setze_auf(); an(T); const e0 = T.ev.length; schritte(T, rd(SOLL.verdacht_s) + 3); if (evs(T, 'verdaechtig', e0).length) f.push(name + ': verdächtig');
-    aus(T); const e1 = T.ev.length; schritte(T, 2); if (evs(T, 'verdaechtig', e1).length !== 1) f.push(name + ' vorbei: ' + evs(T, 'verdaechtig', e1).length + ' Ereignisse'); })();
+    const T = welt(); if (!mit(T, ['sturmhaube'])) { f.push(name + ': Fall leer'); return; } T.I.setze_auf(); an(T); const e0 = T.ev.length; schritte(T, rd(SOLL.verdacht_s) + 3); if (evs(T, 'vermummt', e0).length) f.push(name + ': verdächtig');
+    aus(T); const e1 = T.ev.length; schritte(T, 2); if (evs(T, 'vermummt', e1).length !== 1) f.push(name + ' vorbei: ' + evs(T, 'vermummt', e1).length + ' Ereignisse'); })();
   // ein Läufer in 15 m mit Sicht sieht es; Polizei I hat danach die Tat
   (() => { const T = welt({ leute: 1.5, dichte: 1 }); schritte(T, rd(3)); if (!mit(T, ['sturmhaube'])) { f.push('Zeugen: Fall leer'); return; } const s = sp(T); s.x = SOLL.meile.x; s.y = SOLL.meile.y; schritte(T, 1); let m = null;
     // ein Läufer auf einem geraden Gehwegstück nahe der Meile, der Spieler 8 m weiter auf demselben Stück (freie Sicht geprüft)
@@ -240,10 +296,17 @@ versuch(4, () => { (() => {
       const h = T.F.neu(q.i, 10, true), ph = T.F.lage(h); T.F.entferne(h, 'test'); const c = T.F.neu(q.i, 2, true), pc = T.F.lage(c);
       if (Math.hypot(ph.x - pc.x, ph.y - pc.y) > 6 && T.N.frei(pc.x, pc.y, ph.x, ph.y) && T.N.frei(ph.x, ph.y, pc.x, pc.y)) { m = c; m.v = 0; s.x = ph.x; s.y = ph.y; break; } T.F.entferne(c, 'test'); }
     if (!m) { f.push('Zeugen: kein Läufer'); return; } m.npc = Object.assign({}, m.npc || {}, { gruppe: 'Normale', frau: false, alter: 'mittel', angst: 10, jaehzorn: 50, gesetz: 100 }); m.v = 0;
-    const t0 = T.P.taten.size; T.I.setze_auf(); schritte(T, rd(2)); const taten = [...T.P.taten.values()].filter(x => x.art === 'verdaechtig');
-    if (!taten.length || T.P.taten.size === t0) f.push('Polizei I ohne Tat verdaechtig'); if (!T.N.r.has(m.nr) && !T.N.zeugen.some(z => z.nr === m.nr)) f.push('Läufer in Sicht reagiert nicht');
+    const t0 = T.P.taten.size; T.I.setze_auf(); schritte(T, rd(2)); const taten = [...T.P.taten.values()].filter(x => x.art === 'vermummt');
+    if (!taten.length || T.P.taten.size === t0) f.push('Polizei I ohne Tat vermummt'); if (taten.length && taten[0].merkmale.kleidung !== 'vermummt') f.push('Tat ohne Beschreibung vermummt: ' + JSON.stringify(taten[0].merkmale)); if (!T.N.r.has(m.nr) && !T.N.zeugen.some(z => z.nr === m.nr)) f.push('Läufer in Sicht reagiert nicht');
     MESS.push('Sturmhaube vor einem Läufer: Reaktion ' + ((T.N.r.get(m.nr) || {}).art || '–') + ', Taten ' + taten.length); })();
-  pruef(PRUEF[4], f, 'Art verdaechtig in NPC I (sehen 20, hören 0, Schwere 1, verbrechen); Sturmhaube auf: sofort, dann alle 30 s, ab: keines, wieder auf: sofort; großes Werkzeug ohne Tasche ja, mit Tasche nein, Kleines nie; nicht im Auto, nicht gesperrt; Läufer reagiert, Polizei I hat die Tat');
+  // Streife bis 20 m mit Sicht: mit Sturmhaube Fahndung (Schwere 1, gesehen doppelt), mit Brecheisen allein keine (Schwere 0)
+  for (const [name, dinge, auf, punkte] of [['Sturmhaube', ['sturmhaube'], true, SOLL.polizei_schwere.vermummt * SOLL.gesehen_mal], ['Brecheisen', ['brecheisen'], false, 0]]) (() => {
+    const T = welt(); if (!mit(T, dinge)) { f.push('Streife ' + name + ': Fall leer'); return; } const s = sp(T), u = T.P.einheiten[0], z = T.P.punkt_bei(SOLL.meile.x, SOLL.meile.y); T.P.stelle(u, z.r, z.d, { halt: true }); schritte(T, 1);
+    const q = T.P.lage(u); let ok = false; for (let k = 0; k < 64 && !ok; k++) { const w = k * Math.PI / 32, x = q.x + 8 * Math.cos(w), y = q.y + 8 * Math.sin(w); if (T.N.frei(x, y, q.x, q.y) && T.N.frei(q.x, q.y, x, y)) { s.x = x; s.y = y; ok = true; } }
+    if (!ok) { f.push('Streife ' + name + ': kein Platz mit Sicht'); return; } for (const v of T.P.einheiten) if (v !== u) { const z2 = T.P.punkt_bei(s.x + 1500, s.y - 1200); T.P.stelle(v, z2.r, z2.d); }
+    const p0 = T.P.fahndung.punkte; if (auf) T.I.setze_auf(); schritte(T, 3); const dp = T.P.fahndung.punkte - p0;
+    if (dp !== punkte) f.push('Streife sieht ' + name + ': ' + dp + ' Punkte statt ' + punkte); if (!punkte && T.P.fahndung.stufe) f.push('Brecheisen bringt Fahndung'); MESS.push('Streife 8 m, ' + name + ': ' + dp + ' Punkte, Stufe ' + T.P.fahndung.stufe); })();
+  pruef(PRUEF[4], f, 'Arten verdaechtig und vermummt in NPC I (sehen 20, hören 0, Schwere 1, verbrechen), Polizei I Schwere 0 und 1; Sturmhaube: vermummt, Beschreibung „vermummt“, ab wieder die eigene; Beute nie sichtbar; doppelt auf, drinnen auf abgelehnt, ab im Auto geht; Streife sieht Sturmhaube: 2 Punkte, Brecheisen: 0; Sturmhaube auf: sofort, dann alle 60 s, ab: keines, wieder auf: sofort; großes Werkzeug ohne Tasche ja, mit Tasche nein, Kleines nie; nicht im Auto, nicht gesperrt; Läufer reagiert, Polizei I hat die Tat');
 })(); });
 
 // ---------- I6 Gleichlauf, Zustand, Langlauf ----------
@@ -269,8 +332,8 @@ versuch(5, () => { (() => {
   // Langlauf: 6 echte Minuten an der Meile mit Leuten, Sturmhaube auf und Brecheisen ohne Tasche; Selbstprüfungen aller Kerne; Zahl der Ereignisse
   (() => { const T = welt({ saat: 9, leute: 2, dichte: 1, stunde: 12 }); geld(T, 2000); const tag = offen(T, B); vor(T, B); schritte(T, 1); T.I.kaufe('brecheisen'); T.I.kaufe('sturmhaube'); T.I.setze_auf(); const s = sp(T); s.x = SOLL.meile.x; s.y = SOLL.meile.y; void tag;
     const e0 = T.ev.length, p0 = T.P.fahndung.punkte; let fehler = 0; for (let k = 0; k < 360; k++) { schritte(T, RD); if (k % 20 === 0) for (const [n_, v] of [...Object.entries(T.I.pruefe()), ...Object.entries(T.N.pruefe()), ...Object.entries(T.G.pruefe())]) if (v) { fehler++; if (f.length < 6) f.push('Sekunde ' + k + ': ' + n_ + ' = ' + v); } }
-    const n = evs(T, 'verdaechtig', e0).length, soll = 360 / SOLL.verdacht_s + 1; if (Math.abs(n - soll) > 1) f.push('Langlauf: ' + n + ' Ereignisse statt ' + soll); if (fehler) f.push(fehler + ' Fehler der Selbstprüfungen');
-    MESS.push('Langlauf 6 echte Minuten an der Meile mit Sturmhaube und Brecheisen: ' + n + ' Ereignisse verdächtig, ' + [...T.P.taten.values()].filter(x => x.art === 'verdaechtig' && x.gemeldet).length + ' gemeldet, Fahndungspunkte ' + p0 + ' → ' + T.P.fahndung.punkte + ', Stufe ' + T.P.fahndung.stufe); })();
+    const n = evs(T, 'vermummt', e0).length, soll = 360 / SOLL.verdacht_s + 1; if (Math.abs(n - soll) > 1) f.push('Langlauf: ' + n + ' Ereignisse statt ' + soll); if (fehler) f.push(fehler + ' Fehler der Selbstprüfungen');
+    MESS.push('Langlauf 6 echte Minuten an der Meile mit Sturmhaube und Brecheisen: ' + n + ' Ereignisse verdächtig, ' + [...T.P.taten.values()].filter(x => x.art === 'vermummt' && x.gemeldet).length + ' gemeldet, Fahndungspunkte ' + p0 + ' → ' + T.P.fahndung.punkte + ', Stufe ' + T.P.fahndung.stufe); })();
   (() => { let n = 0; for (const d of SOLL.unberuehrt) { n++; let alt = null; try { alt = cp.execSync('git show ' + SOLL.alt + ':' + d, { cwd: ROOT, maxBuffer: 1 << 28 }); } catch (e) { f.push(d + ': nicht im Stand ' + SOLL.alt); continue; } if (!fs.readFileSync(path.join(ROOT, d)).equals(alt)) f.push(d + ': geändert'); }
     const ohne = s => { const a = s.indexOf('AUSBAU-C Anfang (Paket C8'); if (a < 0) return s; const z0 = s.lastIndexOf('\n', a) + 1, e = s.indexOf('AUSBAU-C Ende', a); if (e < 0) return s; const z1 = s.indexOf('\n', e) + 1; return ohne(s.slice(0, z0) + s.slice(z1)); };
     for (const d of SOLL.markiert) { n++; let alt = null; try { alt = cp.execSync('git show ' + SOLL.alt + ':' + d, { cwd: ROOT, maxBuffer: 1 << 28 }).toString(); } catch (e) { f.push(d + ': nicht im Stand ' + SOLL.alt); continue; } const neu = fs.readFileSync(path.join(ROOT, d), 'utf8');

@@ -432,8 +432,8 @@ versuch(5, () => { (() => {
     for (let k = 0; k < 5; k++) C.angreifer.set(880000 + k, { crew: 'meile' }); if (!C.pruefe().zu_viele_angreifer) f.push('Selbstprüfung sieht zu viele Angreifer nicht'); for (let k = 0; k < 5; k++) C.angreifer.delete(880000 + k); })();
   // Kerne unverändert gegen den Stand vor C5
   (() => { let n = 0; for (const d of SOLL.unberuehrt) { n++; let alt = null; try { alt = cp.execSync('git show ' + SOLL.alt + ':' + d, { cwd: ROOT, maxBuffer: 1 << 28 }); } catch (e) { f.push(d + ': nicht im Stand ' + SOLL.alt); continue; }
-      const ohneB = x => x.toString().replace(/\n[^\n]*AUSBAU-C Anfang[\s\S]*?AUSBAU-C Ende[^\n]*/g, '');   // npc.js und polizei2.js: Blöcke AUSBAU-C des Pakets C8 (Lauf 6, 29.11.) – außerhalb der Blöcke gleich
-    if (['src/k3/npc.js', 'src/k3/polizei2.js'].includes(d) ? ohneB(fs.readFileSync(path.join(ROOT, d))) !== ohneB(alt) : !fs.readFileSync(path.join(ROOT, d)).equals(alt)) f.push(d + ': geändert'); } MESS.push(n + ' Dateien unverändert'); })();
+      const ohneB = x => x.toString().replace(/\n[^\n]*AUSBAU-C Anfang[\s\S]*?AUSBAU-C Ende[^\n]*/g, '');   // npc.js, polizei.js und polizei2.js: Blöcke AUSBAU-C des Pakets C8 (Lauf 6, 29.11.) – außerhalb der Blöcke gleich
+    if (['src/k3/npc.js', 'src/k3/polizei.js', 'src/k3/polizei2.js'].includes(d) ? ohneB(fs.readFileSync(path.join(ROOT, d))) !== ohneB(alt) : !fs.readFileSync(path.join(ROOT, d)).equals(alt)) f.push(d + ': geändert'); } MESS.push(n + ' Dateien unverändert'); })();
   pruef(PRUEF[5], f, 'Langlauf 4 echte Minuten (Selbstprüfungen, höchstens 4 Angreifer); Anteil 0 ändert nichts; ohne Kampf keine Crew-Ereignisse; Prüfsumme zweimal gleich; jedes Feld im Zustand; Kerne unverändert');
 })(); });
 

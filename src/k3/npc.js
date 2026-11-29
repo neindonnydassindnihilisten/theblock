@@ -15,8 +15,9 @@
     // die Polizei schießt: eine Gefahr wie ein Schuss (zu einer Gefahr geht keiner hin, Zeugen gibt es nicht)
     polizei_schuss: { hoeren: 150, sehen: 60, schwere: 3, klasse: 'gefahr' },
     // AUSBAU-C Ende
-    // AUSBAU-C Anfang (Paket C8, 29.11.2026, Auftrag 2026-11-29-1655-ausbau-c; Bauzettel docs/plan/bauzettel-inventar-ab.md): mit Sturmhaube oder großem Werkzeug gesehen (src/k3/inventar.js) – nur zu sehen, wie „bedrohung“
+    // AUSBAU-C Anfang (Paket C8, 29.11.2026, Auftrag 2026-11-29-1655-ausbau-c; Bauzettel docs/plan/bauzettel-inventar-ab.md): mit großem Werkzeug ohne Tasche (verdaechtig) oder mit Sturmhaube (vermummt) gesehen (src/k3/inventar.js) – nur zu sehen, wie „bedrohung“
     verdaechtig: { hoeren: 0, sehen: 20, schwere: 1, klasse: 'verbrechen' },
+    vermummt: { hoeren: 0, sehen: 20, schwere: 1, klasse: 'verbrechen' },
     // AUSBAU-C Ende
     ueberfall_laden: { hoeren: 25, sehen: 40, schwere: 3, klasse: 'verbrechen' },
     schutzgeld_gefordert: { hoeren: 4, sehen: 12, schwere: 1, klasse: 'verbrechen' },

@@ -1,14 +1,15 @@
 {
  "status": "läuft",
  "start": "2026-11-29T16:39:38+01:00",
- "herzschlag": "2026-11-29T17:34:52+01:00",
+ "herzschlag": "2026-11-29T17:41:00+01:00",
  "auftrag": "2026-11-29-1315-ausbau-c",
  "paket": "C8: zweiter Prüfer zurück (21 Befunde, 19 Varianten grün) – Fassung 2 als Nächstes; C6 ebenfalls zu schließen (Kurzstand)",
  "erledigt": [
   "C1 Leben, Verletzung, Tod, Krankenhaus",
   "C2 Nahkampf",
-  "C5 Crews und Reviere"
+  "C5 Crews und Reviere",
+  "C6 Szenen am Straßenrand"
  ],
  "notiz": "Lauf 6 übernimmt auf Wunsch des Projektinhabers (29.11., 16:3x, „Ja, übernimm jetzt“) von Lauf 4 (Herzschlag 16:11). Lauf 4: bitte stoppen, nichts mehr hochladen (LC11).",
- "jetzt": "seit 17:34: Probe-Spieldatei mit C8 bauen (rund 3 min), Prüfungen Polizei I/II und Kampfreaktion neu; danach C8 Fassung 2 nach dem zweiten Prüfer (Ende etwa 18:30)"
+ "jetzt": "seit 17:41: Probe-Spieldatei mit C8 Fassung 2 bauen und Ladetest (Ende etwa 17:50); daneben Gegenproben-Zeilen auf Fassung 2 nachführen, dann voller Gegenproben-Lauf (rund 60–80 min)"
 }
