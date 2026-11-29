@@ -225,7 +225,7 @@ def laden(H, hoehe):
     STELL = []
     for s_ in V['stellflaechen']:
         STELL.append(dict(id=s_['id'], zweck=s_['zweck'], name=s_['name'], ebene=0, zone=s_['zone'], y=R2(yr + s_.get('y', 0)), p=[[R2(x), R2(z)] for x, z in q(s_['u'][0], s_['u'][1], s_['v'][0], s_['v'][1])],
-                          **({'auf': s_['auf']} if s_.get('auf') else {}), **({'unter': s_['unter']} if s_.get('unter') else {})))
+                          **({'auf': s_['auf']} if s_.get('auf') else {}), **({'unter': s_['unter']} if s_.get('unter') else {}), **({'in': s_['in']} if s_.get('in') else {})))
     innen_tuer = np.array(W_(uc, 0)); innen = innen_tuer + ev * T_['innen_abstand']; aus = tuer + nrm * T_['aussen_abstand']
     TUER = dict(id=T_['id'], art='schnitt', name=T_['name'], x=R2(tx), z=R2(tz), n=[R2(nrm[0]), R2(nrm[1])], breite=R2(T_['u'][1] - T_['u'][0]),
                 innen_tuer=dict(x=R2(innen_tuer[0]), z=R2(innen_tuer[1]), y=yr),

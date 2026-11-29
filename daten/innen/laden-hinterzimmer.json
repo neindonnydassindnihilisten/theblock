@@ -36,8 +36,8 @@
   {"id": "kunde_3", "zweck": "kunde", "zone": "verkauf", "u": [0.8, 1.8], "v": [3.0, 3.9], "name": "[Platz Kunde]"},
   {"id": "auslage_1", "zweck": "auslage", "zone": "verkauf", "u": [3.2, 5.0], "v": [2.6, 3.3], "y": 1.0, "auf": "[Vitrine]", "name": "[Auslage]"},
   {"id": "auslage_2", "zweck": "auslage", "zone": "verkauf", "u": [5.6, 7.4], "v": [2.6, 3.3], "y": 1.0, "auf": "[Vitrine]", "name": "[Auslage]"},
-  {"id": "auslage_3", "zweck": "auslage", "zone": "verkauf", "u": [0.1, 0.6], "v": [1.0, 4.0], "y": 1.0, "auf": "[Regal]", "name": "[Auslage]"},
-  {"id": "auslage_4", "zweck": "auslage", "zone": "verkauf", "u": [0.1, 0.6], "v": [4.2, 7.4], "y": 1.0, "auf": "[Regal]", "name": "[Auslage]"},
+  {"id": "auslage_3", "zweck": "auslage", "zone": "verkauf", "u": [0.1, 0.6], "v": [1.0, 4.0], "y": 1.0, "in": "[Regal]", "name": "[Auslage]"},
+  {"id": "auslage_4", "zweck": "auslage", "zone": "verkauf", "u": [0.1, 0.6], "v": [4.2, 7.4], "y": 1.0, "in": "[Regal]", "name": "[Auslage]"},
   {"id": "tresor", "zweck": "tresor", "zone": "hinterzimmer", "u": [0.4, 1.4], "v": [10.8, 11.7], "name": "[Tresorplatz]"},
   {"id": "lager_hinten", "zweck": "lager", "zone": "hinterzimmer", "u": [5.2, 7.0], "v": [10.4, 11.7], "name": "[Lagerplatz]"}
  ],

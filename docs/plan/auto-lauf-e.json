@@ -1,10 +1,10 @@
 {
  "status": "läuft",
  "start": "2026-11-29T23:14:38+01:00",
- "herzschlag": "2026-11-29T23:37:55+01:00",
+ "herzschlag": "2026-11-29T23:43:31+01:00",
  "auftrag": "2026-11-29-2319-ausbau-e",
- "paket": "E1+E2 (Kern)",
+ "paket": "E1+E2 (Motor, Probe)",
  "erledigt": [],
- "jetzt": "Lauf 1 seit 23:13: Prüfung test/k3-innen.cjs geschrieben, Ausgangswert 0/8 (Kern fehlt); jetzt Kern src/k3/innen.js, erwartet bis etwa 01:30.",
+ "jetzt": "Lauf 1 seit 23:13: Kern src/k3/innen.js steht, Prüfung I1–I8 8/8 ohne Gegenproben; jetzt Motor-Haken und Probe-Spieldatei, erwartet bis etwa 02:30.",
  "notiz": "Spur E Innenräume, Lauf 1 (erster Lauf)."
 }

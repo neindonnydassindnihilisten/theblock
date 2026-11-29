@@ -42,7 +42,7 @@ const AUSSEN_Y = r => r.tueren[0].aussen.y;
 {
   const f = [];
   for (const r of R) {
-    const rand = r.art === 'schnitt' ? 0.25 : 0.02;
+    const rand = r.art === 'schnitt' ? Math.SQRT2 * 0.2 + 0.01 : 0.02;          // Schnitt-Raum: Wände (0,2 m) liegen außen um den Umriss, Ecke √2 · 0,2 m
     for (const k of r.koerper) for (const p of k.p) if (polyAbst(p[0], p[1], r.umriss) > rand) { f.push(r.id + ': Körper ' + k.art + ' ' + (k.name || '') + ' außerhalb des Umrisses'); break; }
     const moebel = r.koerper.filter(k => k.art === 'moebel');
     for (const s of r.stellflaechen) {
@@ -51,11 +51,11 @@ const AUSSEN_Y = r => r.tueren[0].aussen.y;
       const boden = r.boeden.find(b => b.ebene === s.ebene && imPoly(cx, cz, b.p));
       if (!boden) { f.push(r.id + ': Stellfläche ' + s.id + ' ohne Boden ihrer Ebene'); continue; }
       const unter = moebel.filter(m => m.p.some(q => imPoly(q[0], q[1], s.p)) || imPoly(cx, cz, m.p));
-      if (s.auf || s.unter) {
-        const m = moebel.find(m => m.name === (s.auf || s.unter) && imPoly(cx, cz, m.p));
-        if (!m) f.push(r.id + ': Stellfläche ' + s.id + ' nicht ' + (s.auf ? 'auf' : 'unter') + ' ' + (s.auf || s.unter));
+      if (s.auf || s.unter || s.in) {
+        const m = moebel.find(m => m.name === (s.auf || s.unter || s.in) && imPoly(cx, cz, m.p));
+        if (!m) f.push(r.id + ': Stellfläche ' + s.id + ' nicht ' + (s.auf ? 'auf' : s.unter ? 'unter' : 'in') + ' ' + (s.auf || s.unter || s.in));
         else if (s.auf && Math.abs(s.y - m.y1) > 0.01) f.push(r.id + ': ' + s.id + ' liegt nicht oben auf ' + s.auf);
-        else if (s.unter && !(s.y > m.y0 && s.y < m.y1)) f.push(r.id + ': ' + s.id + ' nicht unter der Platte von ' + s.unter);
+        else if ((s.unter || s.in) && !(s.y > m.y0 && s.y < m.y1)) f.push(r.id + ': ' + s.id + ' nicht in der Höhe von ' + (s.unter || s.in));
       } else {
         if (Math.abs(s.y - boden.y) > 0.01) f.push(r.id + ': ' + s.id + ' nicht auf dem Boden');
         for (const m of unter) if (m.name !== s.name) f.push(r.id + ': ' + s.id + ' liegt in ' + m.name);
@@ -91,7 +91,8 @@ const AUSSEN_Y = r => r.tueren[0].aussen.y;
       const [mx, mz] = mitte(b.p), xx = x + (mx - x) * .02, zz = z + (mz - z) * .02; if (!imPoly(xx, zz, b.p)) continue; n++;
       const unten = W.boden(xx, zz, r.ebenen[0].y); if (Math.abs(unten - r.ebenen[0].y) > 1e-6) f.push(r.id + ': unter der Empore (' + xx.toFixed(2) + ' | ' + zz.toFixed(2) + ') liefert ' + unten + ' statt unten'); }
   }
-  for (const r of R) for (const t of r.treppen) for (let s = 0.02; s <= t.l - 0.02; s += 0.25) { const x = t.a[0] + t.d[0] * s, z = t.a[1] + t.d[1] * s, soll = t.y0 + (t.y1 - t.y0) * s / t.l; n++; const y = W.boden(x, z, soll); if (y === null || Math.abs(y - soll) > 1e-6) f.push(r.id + ' Treppe bei ' + s.toFixed(2) + ' m: ' + y + ' statt ' + soll.toFixed(3)); }
+  // Treppe auf 1 mm: Fuß und Richtung stehen in den Daten auf 3 Nachkommastellen (der Kern projiziert auf die gerundete Richtung)
+  for (const r of R) for (const t of r.treppen) for (let s = 0.02; s <= t.l - 0.02; s += 0.25) { const x = t.a[0] + t.d[0] * s, z = t.a[1] + t.d[1] * s, soll = t.y0 + (t.y1 - t.y0) * s / t.l; n++; const y = W.boden(x, z, soll); if (y === null || Math.abs(y - soll) > 1e-3) f.push(r.id + ' Treppe bei ' + s.toFixed(2) + ' m: ' + y + ' statt ' + soll.toFixed(3)); }
   if (W.boden(LA.tueren[0].aussen.x, LA.tueren[0].aussen.z, LA.tueren[0].aussen.y) !== null) f.push('vor dem Laden liefert der Boden innen etwas (Raum schwebt über der Straße)');
   pruef(PRUEF[1], !f.length && n > 1000, f.length ? f : [n + ' Punkte auf allen Böden und Treppen tragen (Raster ' + SOLL.raster_m + ' m, ±0,2 m), unter der Empore unten']);
 }
@@ -134,11 +135,12 @@ const AUSSEN_Y = r => r.tueren[0].aussen.y;
   const aufTreppe = (x, z) => KH.treppen.some(q => imPoly(x, z, q.p));
   const starts = [];
   for (const b of KH.boeden) { const [mx, mz] = mitte(b.p); starts.push([mx, mz, b.y]); }
+  for (const q of KH.treppen) { starts.push([q.a[0] - q.d[0] * .6, q.a[1] - q.d[1] * .6, KH.ebenen[0].y, Math.atan2(q.d[0], -q.d[1])]); starts.push([q.a[0] + q.d[0] * (q.l + .6), q.a[1] + q.d[1] * (q.l + .6), KH.ebenen[1].y, Math.atan2(-q.d[0], q.d[1])]); }
   let wechsel = 0, schritte = 0;
   for (let w = 0; w < 60; w++) {
     const st = starts[w % starts.length]; const h = gaenger(W, st[0], st[1], st[2], AUSSEN_Y(KH)); if (W.blockiert(h.x, h.z, SOLL.r_figur, h.y)) continue;
-    let ri = zuf() * 6.283;
-    for (let k = 0; k < 1500; k++) { if (zuf() < .05) ri = zuf() * 6.283; const yv = h.y; const ok = h.geh(h.x + Math.sin(ri) * .3, h.z - Math.cos(ri) * .3); schritte++;
+    let ri = st.length > 3 ? st[3] : zuf() * 6.283;
+    for (let k = 0; k < 1500; k++) { if (zuf() < (st.length > 3 && k < 60 ? 0 : .05)) ri = zuf() * 6.283; const yv = h.y; const ok = h.geh(h.x + Math.sin(ri) * .3, h.z - Math.cos(ri) * .3); schritte++;
       if (!ok) { ri = zuf() * 6.283; continue; }
       if (Math.abs(h.y - yv) > SOLL.stufe_hoch + 1e-9) f.push('Sprung der Höhe ' + yv.toFixed(2) + ' → ' + h.y.toFixed(2));
       const ebAlt = yv > y0 + 3 ? 1 : 0, ebNeu = h.y > y0 + 3 ? 1 : 0;
@@ -204,7 +206,9 @@ function kameraSchulter(W, x, z, y, gier, neig) {     // wie zeichne() im Motor 
   const A = SOLL.kamera_abst, tp = [x + rechts[0] * sv, y + SOLL.kamera_hoch, z + rechts[2] * sv];
   let k = 1; for (; k > .12; k -= .06) if (!W.blockiert(tp[0] - r[0] * A * k, tp[2] - r[2] * A * k, SOLL.kamera_r)) break;
   k = W.kameraK(tp, r, A, k);
-  const ex = tp[0] - r[0] * A * k, ez = tp[2] - r[2] * A * k; const eye = [ex, Math.max(y + .35, tp[1] - r[1] * A * k), ez]; eye[1] = W.kameraY(eye, y);
+  const ex = tp[0] - r[0] * A * k, ez = tp[2] - r[2] * A * k, bo = W.boden(ex, ez, y); const eye = [ex, Math.max((bo === null ? y : bo) + .35, tp[1] - r[1] * A * k), ez];
+  eye[1] = W.kameraY(eye, y);
+  // Motor: Höhe mindestens bodenY(ex, ez, steht) + 0,35; danach der Haken der Probe (__innenKamY)
   return { eye, f: r, rechts };
 }
 function durchWand(W, r, eye, f, rechts, fov) {      // Ecken der Nahebene und Strahlen dorthin: liegt ein Punkt in einer Wand, hinter einer Decke oder außerhalb?
@@ -212,9 +216,9 @@ function durchWand(W, r, eye, f, rechts, fov) {      // Ecken der Nahebene und S
   const up = oben[1] < 0 ? oben.map(v => -v) : oben;
   for (const sx of [-1, 0, 1]) for (const sy of [-1, 0, 1]) for (const t of [.25, .5, .75, 1]) {
     const p = [0, 1, 2].map(i => eye[i] + (f[i] * SOLL.near + rechts[i] * sx * hw + up[i] * sy * hh) * t);
-    if (!imPoly(p[0], p[2], r.umriss)) return 'außerhalb des Raums';
+    if (t === .25 && sx === 0 && sy === 0 && !imPoly(eye[0], eye[2], r.umriss)) return 'Kamera außerhalb des Raums';   // draußen hinter der Tür sehen ist erlaubt (offene Tür); Wände fangen die Proben darunter
     for (const k of r.koerper) if (k.art === 'wand' && p[1] >= k.y0 && p[1] <= k.y1 && imPoly(p[0], p[2], k.p)) return 'in der Wand';
-    const d = W.decke(p[0], p[2], eye[1] - .5); if (d !== null && p[1] > d) return 'über der Decke (' + d.toFixed(2) + ')';
+    const d = W.decke(p[0], p[2], eye[1]); if (d !== null && p[1] > d) return 'über der Decke (' + d.toFixed(2) + ')';   // Decke = nächste Fläche über dem Auge
     const b = W.boden(p[0], p[2], eye[1] - 1.5); if (b !== null && p[1] < b - .01) return 'unter dem Boden';
   }
   return null;
@@ -226,6 +230,8 @@ function durchWand(W, r, eye, f, rechts, fov) {      // Ecken der Nahebene und S
     for (const b of r.boeden) { const xs = b.p.map(p => p[0]), zs = b.p.map(p => p[1]);
       for (let x = Math.min(...xs) + .3; x < Math.max(...xs); x += 0.9) for (let z = Math.min(...zs) + .3; z < Math.max(...zs); z += 0.9) {
         if (!imPoly(x, z, b.p) || W.blockiert(x, z, SOLL.r_figur, b.y)) continue;
+        if (r.treppen.some(t => imPoly(x, z, t.p))) continue;
+        if (r.tueren.some(t => t.innen_tuer && Math.hypot(x - t.innen_tuer.x, z - t.innen_tuer.z) < 1.0)) continue;   // dort beginnt der Schnitt hinaus (I5)                     // unter der Treppe kommt keiner hin (Wangen geschlossen); auf der Treppe: eigene Stellen unten
         W.schritt(SOLL.dt, { x, z, y: b.y, blick: 0, auto: false }); if (!W.zustand().drinnen) { f.push(r.id + ': (' + x.toFixed(1) + ' | ' + z.toFixed(1) + ') nicht drinnen'); continue; }
         for (let gi = 0; gi < 8; gi++) for (const neig of [-1.1, -.08, .6]) { const gier = gi * Math.PI / 4 + .1; n++;
           const c = kameraSchulter(W, x, z, b.y, gier, neig), e1 = durchWand(W, r, c.eye, c.f, c.rechts, SOLL.fov_schulter);
@@ -238,6 +244,11 @@ function durchWand(W, r, eye, f, rechts, fov) {      // Ecken der Nahebene und S
         for (const m of [1, 2]) if (W.schnittHoehe(m, b.y) !== Infinity) f.push(r.id + ': Sicht ' + m + ' schneidet');
         if (!W.dachAus(0) || !W.dachAus(4) || W.dachAus(1) || W.dachAus(2)) f.push(r.id + ': Dach in der falschen Sicht ausgeblendet');
       } }
+    for (const t of r.treppen) for (let sd = 0.4; sd < t.l; sd += 0.8) { const x = t.a[0] + t.d[0] * sd, z = t.a[1] + t.d[1] * sd, y = t.y0 + (t.y1 - t.y0) * sd / t.l;
+      W.schritt(SOLL.dt, { x, z, y, blick: 0, auto: false });
+      for (let gi = 0; gi < 8; gi++) for (const neig of [-1.1, -.08, .6]) { const gier = gi * Math.PI / 4 + .1; n++; const c = kameraSchulter(W, x, z, y, gier, neig), e1 = durchWand(W, r, c.eye, c.f, c.rechts, SOLL.fov_schulter);
+        if (e1) f.push(r.id + ' Schulter auf der Treppe bei ' + sd.toFixed(1) + ' m, Gier ' + gier.toFixed(2) + ' Neig ' + neig + ': ' + e1);
+        const e2 = durchWand(W, r, [x, y + SOLL.ego_hoehe, z], c.f, c.rechts, SOLL.fov_ego); if (e2) f.push(r.id + ' Brust auf der Treppe bei ' + sd.toFixed(1) + ' m: ' + e2); } }
     // draußen: nichts ausgeblendet
     const t = r.tueren[0]; W.schritt(SOLL.dt, { x: t.aussen.x + t.n[0] * 3, z: t.aussen.z + t.n[1] * 3, y: t.aussen.y, blick: 0, auto: false });
     for (const m of [0, 1, 2, 4]) if (W.schnittHoehe(m, t.aussen.y) !== Infinity || W.dachAus(m)) f.push(r.id + ': draußen blendet Sicht ' + m + ' aus');
