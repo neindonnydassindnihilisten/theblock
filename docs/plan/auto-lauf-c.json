@@ -1,7 +1,7 @@
 {
  "status": "läuft",
  "start": "2026-11-29T21:28:14+01:00",
- "herzschlag": "2026-11-29T22:10:15+01:00",
+ "herzschlag": "2026-11-29T22:14:26+01:00",
  "auftrag": "2026-11-29-1315-ausbau-c",
  "paket": "C8 Fassung 4 (zweiter Prüfer über F3)",
  "erledigt": [
@@ -13,6 +13,6 @@
   "C6 Szenen Fassung 3 (Ort 100 m, bis auf Gegenproben Z2–Z5)"
  ],
  "notiz": "Lauf 8 ab 21:28: Sperre war frei; Regel 20:09 (kein Stopp 21:30, bis fertig, längstens 30.11. 11:30)",
- "jetzt": "Lauf 8 seit 21:27: Gegenproben C8 Fassung 4 voll (248 Zeilen) seit 22:10, Ende gegen 23:35; daneben Docs F4 und Szenen-Raub im Arbeitsbaum",
+ "jetzt": "Lauf 8 seit 21:27: Gegenproben C8 Fassung 4 voll (248 Zeilen) seit 22:10, Ende gegen 23:35; daneben Docs F4 und Szenen-Raub im Arbeitsbaum · inventar-f4.txt: STAND 14 von 248 · rot 14 · 4 min · 2026-11-29T21:13:53.909Z (Herzschlag 22:14)",
  "naechstes_paket": "Stopp 21:30 – nur noch Zusammenführen (Kurzstand Abschnitt 4); danach Gegenproben Szenen Z2–Z5"
 }
