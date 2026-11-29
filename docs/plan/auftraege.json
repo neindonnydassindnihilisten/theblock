@@ -28074,6 +28074,26 @@
     "docs/plan/pruefer-vorlage.md": {
      "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
      "regel": "Kein neues Paket in Lauf 7; die Abstimmung ist eine einzelne REGELN-Zahl mit Prüfung zuerst und Gegenproben der betroffenen Prüfung."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Mit Beute auf dem Rücken (Heist) läuft man langsamer.",
+     "regel": "Ganz gelesen (Lauf 7): Abschnitte 2, 9, 12 tragen C8 (große Beute macht langsamer, Baumarkt mit Brecheisen, Bolzenschneider, Maske, Tasche) und C6 („Szenen am Straßenrand … passieren, ob man hinschaut oder nicht“) – Abstimmung so, dass Szenen wirklich passieren."
+    },
+    "docs/plan/bauzettel-schusswaffen-ab.md": {
+     "zitat": "drei Händler „unter der Hand“ an Orten aus den Daten (Hinterzimmer der beiden Hafenkneipen, Pfandhaus an der Meile)",
+     "regel": "Ganz gelesen: Händler und Öffnungszeiten, an denen C8 verkauft, bleiben; die Gegenproben C8 prüfen die Läden L007, L145."
+    },
+    "docs/plan/bauzettel-heist-juwelier-ab.md": {
+     "zitat": "Ausrüstung kaufen oder klauen: kommt aus C8 Inventar und Ausrüstung",
+     "regel": "Ganz gelesen: C7a bleibt vorläufig; Kurzstand Abschnitt 1 nennt, was ein späterer Heist-Bau aus C7a und C8 weiterverwendet."
+    },
+    "docs/plan/gamedesign-1125.md": {
+     "zitat": "nur über Messgrößen in Langläufen (z. B. Geldmenge, Pleiten je Spielmonat, Zeit bis zur Meldung",
+     "regel": "Ganz gelesen: Abstimmung der Szenen nur über gemessene Größen (Langlauf an der Meile), jede Zahl als Wahl; Festnahme zieht das Platzhalter-Inventar ein (C8)."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Folgen (Schaden, neue Ereignisse) → Zeichnen. Ereignisse wirken erst in der nächsten Runde.",
+     "regel": "Ganz gelesen: Grundsatz 2 (Ereignisse eine Runde später, LC6) und 13 (erst messen, dann glauben) – Messung vor und nach der Abstimmung."
     }
    },
    "vorab": {
