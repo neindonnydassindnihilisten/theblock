@@ -479,6 +479,8 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
       if (!pl || pl[2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: ' + n11);
       else { const r = await p.evaluate(([i, kKonto, kKauf, kSpeichern]) => { const A = window.__ausbauA(), sp = A.a11.sp, im = A.a5.im, wa = A.a6.wa, W = A.a11.W, g = window.__geld().g, aus = {};
           __sprung(i); __schritt(0.05, 30); const X = im.hier(); aus.hier = X && X.id; aus.text = !!X && D.orte[i].soll.includes('Wohnung ' + X.id + ' (');
+          // Lauf 16 (A12b): eine Fahndung aus den Abschnitten davor (Kontrolle am Ziel der Telefon-Aufträge, stiller Alarm) beenden – sonst sperrt sie Kauf und Speichern; gemeldet in fahndung_vorher
+          { const P = window.__polizei().P; aus.fahndung_vorher = P.fahndung.stufe; if (P.fahndung.stufe > 0) { P.ende(); __schritt(0.05, 3); } }
           if (!X) return aus; eval(kKonto); eval(kKauf); aus.eigen = im.eigen(X.id); wa.einlege('w3', 2); aus.w3 = wa.tasche.w3;
           // was noch läuft, hält das Speichern auf (Abschnitte davor): nur ansehen und melden, nicht verstellen
           aus.kann = sp.kann(); const t0 = W.uhr.t; eval(kSpeichern); aus.meldung = A.a11.meldung(); aus.dt = W.uhr.t - t0;
