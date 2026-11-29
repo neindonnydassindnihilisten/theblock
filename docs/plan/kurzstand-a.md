@@ -25,6 +25,7 @@ Zweig `claude/ausbau-geld` (nie main, claude/karte3, claude/gamedesign, andere S
 - Langlauf M1 (34 Tage, werktags Tonnen und ein Kauf, Wochenende eigener Stand zu 0,5): je Markttag mit Stand nach Gebühr rund 27 DM, rund 3,40 DM je Spielstunde – unter dem Tagelohn (8 DM). Kaufchance (M6): 24 Wochenendtage 1 144 Verkäufe (erwartet 1 185).
 - Fehler am ersten Lauf: der Wurf eines verkauften Stücks ging aufs nächste über; ein Band schmaler als die Streuung; ein Gegenproben-Lauf starb an einer zweiten Prüfung daneben (LA20). Zweiter Prüfer: 20 Befunde, 12 von 16 Varianten grün – alle eingearbeitet (Fassung 2, Gegenproben „Prüfer v…“).
 - Hauptspieldatei byte-gleich; Mutationslisten nur die 16 bekannten „P V“; Quellen-Check „fund“ bestanden; `k3-gesamt` 11/12 (nur G4, alter Befund Spur B; Flohmarkt in G1 ergänzt, Vergleichsstand fund.js/flohmarkt.js 10cd435, Klon vertieft F78; `art/karte3/gesamt-test-lauf10.txt`); Fund 9/9, Fund-Gesamtwelt 5/5. Abnahme: eigene Punkte erfüllt; offen wie Lauf 5–9 (Entscheidungsliste heute, 21:30 als Stoppzeit – für den Zusammenführ-Lauf).
+- Selbststart des nächsten Laufs (`fire_trigger`) um 04:29 von der Umgebung abgelehnt (nicht umgangen) – der stündliche Start bleibt als Rückfall.
 - Spur B beim Schluss von Lauf 10: Sperre „läuft 2026-11-29T04:18:44+01:00 B6 Autos klauen (Lauf 8, angefangen)“.
 
 ## 3c. Lauf 9 – gemessen (29.11., 00:04–01:55, Opus 5.5)
