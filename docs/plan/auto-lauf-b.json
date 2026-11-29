@@ -1,7 +1,7 @@
 {
  "status": "läuft",
  "start": "2026-11-29T15:18:31+01:00",
- "herzschlag": "2026-11-29T18:28:25+01:00",
+ "herzschlag": "2026-11-29T18:38:24+01:00",
  "auftrag": "2026-11-28-2325-ausbau-b",
  "paket": "B1g (Gegenrichtung am Knick: langer Wagen wartet, StVO § 6) – angefangen",
  "erledigt": [
@@ -18,5 +18,5 @@
  ],
  "notiz": "Spur B Lauf 10 (29.11., 09:18 – 15:00, Opus 5.5): Prüflauf – alles grün; Ursache des flackernden Ladetests B1 gefunden (12-m-Wagen neben der Nachbarspur am Knick) und als B1f behoben (Prüfung N1–N14 14/14, Gegenproben 28/28, zwei Runden zweiter Prüfer, Pflichtprüfungen wie vorher, alle Ladetests ok, B1-Ladetest 54/54 unter Last). Offen: B1g Gegenrichtung (Frage an den Projektinhaber). Davor: Spur B Lauf 9 (29.11., 05:32 – 09:09): B7, B8, B9; Läufe 1–8: B1–B6 (Einzelheiten im Kurzstand und git log).",
  "naechstes_paket": "keins (spätere Läufe nur prüfen und Schlussstand nachführen; B1g erst nach Antwort des Projektinhabers)",
- "jetzt": "Seit 18:23: Prüfung B1g mit Gegenproben läuft (19/19 Prüfungen grün, Gegenproben im Gang, Ende ~18:40); danach Pflichtprüfungen (sh test/k3-pflicht-b.sh b11) und Prüfungen der Spur"
+ "jetzt": "Seit 18:38: laufen gleichzeitig: die acht Pflichtprüfungen (sh test/k3-pflicht-b.sh b11, ~15 min) und die Prüfung B1g mit allen 40 Gegenproben (~20 min); erwartetes Ende ~19:10"
 }

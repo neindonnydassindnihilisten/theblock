@@ -1,6 +1,9 @@
+# Gegenproben B1g, die mit den Prüfungen ihrer Liste grün blieben, gegen alle 19 Prüfungen (LB31), 29.11.2026 Lauf 11 (node mutvoll: Kopie des Kerns, eine Stelle verfälscht, test/k3-gegenrichtung.cjs --kerne … --mutation ohne --nur)
 M9 Vorausschau 3 s statt 10 s → ROT: G5,G8,G12,G15,G16
 M8 Gegenverkehr bremst in der Vorausschau nicht weiter → ROT: 
 M46 wer nachgibt, bremst sofort ganz wenig (nicht erst, wenn es halt_b braucht) → ROT: G9,G15
 M23 der Wartende nicht einen Schritt voraus → ROT: G19
 M45 Vorausschau 4 s statt 10 s → ROT: G8,G12
 M48 wer angefangen hat zu halten, hört unter halt_b auf → ROT: G15
+M18 ohne Rand um die Kästen → ROT: G7,G8,G12,G17,G19
+M23 der Wartende nicht einen Schritt voraus → ROT: G8,G12
