@@ -73,9 +73,9 @@ const sp = T => T.W.spieler;
 const evs = (T, art, ab = 0) => T.ev.slice(ab).filter(e => e.art === art);
 const bar = T => { const B = T.G.stand('sp:bar'); return [B.s, B.w]; };
 const geldfehler = T => Object.entries(T.G.pruefe()).filter(([, v]) => v).map(([k, v]) => k + '=' + v);
-// eine Richtung vor der Tür, in der bis 3,5 m nichts im Weg ist (beide Richtungen, N.frei ist nicht symmetrisch); dann den Spieler genau d Meter davor stellen
+// eine Richtung vor der Tür, in der bis 3,5 m nichts im Weg ist (beide Richtungen, N.frei ist nicht symmetrisch) – oder (frei false) ab 1 m immer eine Wand (die Tür liegt 0,5 m vor der Wand); dann den Spieler genau d Meter davor stellen
 function richtung(T, O, frei = true) {
-  for (let k = 0; k < 32; k++) { const w = k * Math.PI / 16; let ok = true; for (const d of [0.5, 1, 2, 3, 3.5]) { const px = O.x + d * Math.cos(w), py = O.y + d * Math.sin(w); const f2 = T.N.frei(px, py, O.x, O.y) && T.N.frei(O.x, O.y, px, py); if (f2 !== frei) { ok = false; break; } } if (ok) return w; }
+  for (let k = 0; k < 32; k++) { const w = k * Math.PI / 16; let ok = true; for (const d of (frei ? [0.5, 1, 2, 3, 3.5] : [1, 2, 3, 3.5])) { const px = O.x + d * Math.cos(w), py = O.y + d * Math.sin(w); const f2 = T.N.frei(px, py, O.x, O.y) && T.N.frei(O.x, O.y, px, py); if (f2 !== frei) { ok = false; break; } } if (ok) return w; }
   return null;
 }
 function stelle(T, O, d, w) { if (w === undefined) w = richtung(T, O); if (w === null) throw new Error('Fall leer: keine freie Richtung vor ' + O.id); sp(T).x = O.x + d * Math.cos(w); sp(T).y = O.y + d * Math.sin(w); return w; }
@@ -85,7 +85,6 @@ function bis(T, t) { const U = T.W.uhr; while (t - U.t > 7200) { U.tempo = 1800;
 function ruhe(T) { const P = T.P; for (const X of P.taten.values()) X.gemeldet = true; for (const M of [...P.melder.values()]) P.ende_melder(M, 'nach_festnahme'); P.laden.length = 0; P.ende(); for (const z of T.N.zeugen) z.will_melden = false; }
 // Heist beginnen und k Vitrinen einschlagen (je schlage(), dann genau 2 s)
 function vitrinen(T, k, f, name) { for (let i = 0; i < k; i++) { const r = T.H.schlage(); if (!r || !r.ok) { f.push(name + ': schlage ' + (i + 1) + ' abgelehnt (' + (r && r.grund) + ')'); return false; } schritte(T, rd(SOLL.vitrine_s)); } return true; }
-const H_ = T => T.H;
 
 // ---------- H1 Beginnen ----------
 versuch(0, () => { (() => {
@@ -181,7 +180,7 @@ versuch(2, () => { (() => {
   (() => { const T = welt(); schritte(T, 1); stelle(T, He, 1); const b0 = bar(T), e0 = T.ev.length; const r = T.H.verkaufe(); schritte(T, 2); if ((r && r.ok) || bar(T)[1] !== b0[1] || evs(T, SOLL.verkauf.art, e0).length) f.push('ohne Schmuck verkauft'); })();
   for (const [name, an] of [['im Auto', T => { T.auto = {}; }], ['Fahrgast', T => { T.fahrgast.fahrt = {}; }]]) (() => { const T = mit(1); stelle(T, He, 1); an(T); const b0 = bar(T); const r = T.H.verkaufe(); schritte(T, 1); if ((r && r.ok) || bar(T)[1] !== b0[1] || T.H.schmuck_pf !== P) f.push('Hehler ' + name + ': verkauft'); })();
   // Geld nur über geld.js: ohne Verkauf ändert der Heist kein Geld (Bilanz und Bargeld gleich)
-  (() => { const T = mit(4); const g = JSON.stringify(T.G.bilanz), b = bar(T); schritte(T, rd(5)); if (JSON.stringify(T.G.bilanz) !== g || bar(T).join() !== b.join()) f.push('Geld ohne Verkauf geändert'); })();
+  (() => { const T = mit(4); const gw = T.G.bilanz.gw, b = bar(T); schritte(T, rd(5)); if (T.G.bilanz.gw !== gw || bar(T).join() !== b.join()) f.push('Geld ohne Verkauf geändert ' + JSON.stringify([T.G.bilanz.gw - gw, bar(T)[0] - b[0], bar(T)[1] - b[1]])); })();
   pruef(PRUEF[2], f, '1 und 4 Vitrinen: genau 40 % als Schwarzgeld ins Bargeld, Bilanz und Selbstprüfung des Geldes stimmen, Ereignis am Hehler; nur am Hehler bis 3,0 m (3,1 m, Juwelier, Wand nein), nur offen (18:29 ja, 18:30 nein); ohne Schmuck, im Auto, als Fahrgast nichts; zweimal nicht; ohne Verkauf kein Geld');
 })(); });
 
@@ -190,11 +189,11 @@ versuch(3, () => { (() => {
   const f = []; const J = SOLL.juwelier, P = SOLL.vitrine_pf;
   const mit = (k, o) => { const T = welt(o); schritte(T, 1); stelle(T, J, 1); if (!T.H.beginne().ok) throw new Error('Fall leer: Heist beginnt nicht'); schritte(T, 1); const g = []; if (!vitrinen(T, k, g, 'mit')) throw new Error('Fall leer: ' + g); return T; };
   // Festnahme (Polizei II) und Tod (Leben) nehmen den Schmuck und beenden den Heist; eine Verletzung nicht
-  (() => { const T = mit(2); T.P2.festnahme(); schritte(T, 2); if (!evs(T, 'festnahme').length) { f.push('Festnahme: Fall leer'); return; } if (T.H.schmuck_pf !== 0) f.push('Festnahme: Schmuck bleibt ' + T.H.schmuck_pf); if (T.H.lauf) f.push('Festnahme: Heist läuft weiter'); })();
+  (() => { const T = mit(2); T.Q.festnahme(); schritte(T, 2); if (!evs(T, 'festnahme').length) { f.push('Festnahme: Fall leer'); return; } if (T.H.schmuck_pf !== 0) f.push('Festnahme: Schmuck bleibt ' + T.H.schmuck_pf); if (T.H.lauf) f.push('Festnahme: Heist läuft weiter'); })();
   (() => { const T = mit(2); T.L.schaden(500, 'schlag'); schritte(T, 2); if (!evs(T, 'spieler_tot').length) { f.push('Tod: Fall leer'); return; } if (T.H.schmuck_pf !== 0) f.push('Tod: Schmuck bleibt ' + T.H.schmuck_pf); if (T.H.lauf) f.push('Tod: Heist läuft weiter'); })();
   (() => { const T = mit(2); T.L.schaden(10, 'schlag'); schritte(T, 2); if (!evs(T, 'spieler_verletzt').length) { f.push('Verletzung: Fall leer'); return; } if (T.H.schmuck_pf !== 2 * P) f.push('Verletzung nimmt den Schmuck (' + T.H.schmuck_pf + ')'); if (!T.H.lauf) f.push('Verletzung beendet den Heist'); })();
   // Schmuck aus einem früheren Heist geht bei der Festnahme auch verloren (fertiger Heist, auf dem Weg zum Hehler)
-  (() => { const T = mit(4); stelle(T, SOLL.hehler, 40); schritte(T, 2); T.P2.festnahme(); schritte(T, 2); if (T.H.schmuck_pf !== 0) f.push('Festnahme nach dem Heist: Schmuck bleibt'); })();
+  (() => { const T = mit(4); stelle(T, SOLL.hehler, 40); schritte(T, 2); T.Q.festnahme(); schritte(T, 2); if (T.H.schmuck_pf !== 0) f.push('Festnahme nach dem Heist: Schmuck bleibt'); })();
   // zu heiß: 3 Spieltage ab dem Beginn – eine Spielminute davor noch zu, danach wieder; der Hehler-Verkauf ist davon frei
   (() => { const T = welt(); schritte(T, 1); const w = stelle(T, J, 1); const t0 = T.W.uhr.t; if (!T.H.beginne().ok) { f.push('zu heiß: Fall leer'); return; } schritte(T, 2); stelle(T, J, 40, w); schritte(T, 2); if (T.H.lauf) { f.push('zu heiß: Abbruch fehlt'); return; } ruhe(T);
     stelle(T, J, 1, w); const r1 = T.H.beginne(); if (r1 && r1.ok) f.push('gleich danach wieder begonnen');

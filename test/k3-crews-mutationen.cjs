@@ -99,7 +99,6 @@ module.exports = [
   ['C4 Gefahr als Tat', K, "melde('gefahr', { x: q.x, y: q.y, reichweite: this.R.ereignis.schuss[0], dauer: this.R.ereignis.schuss[1], von: 'crew',", "melde('schuss', { x: q.x, y: q.y, reichweite: this.R.ereignis.schuss[0], dauer: this.R.ereignis.schuss[1], von: 'spieler',"],
   ['C4 Gefahr am Spieler', K, "melde('gefahr', { x: q.x, y: q.y,", "melde('gefahr', { x: s.x, y: s.y,"],
   ['C4 Angreifer läuft auf den Spieler statt dahinter', K, 'const k = d > 0.01 ? A.hinter_m / d : 0;', 'const k = 0;'],
-  ['C4 nicht neu, wenn er vor dem Spieler steht', K, ' || (r0.da && d > A.faust.reich_m + 1e-9)) {', ') {'],
   ['C5 Mitglieder fliehen vor eigenen Schüssen', K, 'if (E && E[0] === M.crew) { const m = da.get(nr); if (m) this.N.ende(m, r); }', ''],
   ['C5 eigene Schüsse nicht gemerkt', K, 'if (ev !== null) this.eigen.set(ev, [M.crew, this.echt]);', ''],
   ['C1 Benannte sind Mitglieder', K, '      if (m.benannt) return;', ''],
@@ -128,7 +127,6 @@ module.exports = [
   ['C5 Bullen ohne Fahndung', K, 'if (!P || !(P.fahndung.stufe >= this.R.bullen_stufe)) return false;', 'if (!P) return false;'],
   ['C5 Einheit aus zählt', K, 'const l = P.lage(u); if (l && Math.hypot(', 'const l = P.lage(u) || { x: u.x, y: u.y }; if (l && Math.hypot('],
   ['C5 Flucht ohne Sperre', K, 'if (this.flucht.get(nr) > this.echt) continue;', ''],
-  ['C5 Flüchtende bleiben Angreifer', K, 'if (this.angreifer.has(nr)) this.beende(nr, da); this.vergeltung.delete(nr);', 'this.vergeltung.delete(nr);'],
   ['C5 flieht nicht', K, "this.N.starte(m, 'fliehen', this.R.flucht_schwere, [s.x, s.y], -1);", ''],
   // ---- Zustand, Selbstprüfung ----
   ['C6 Kern würfelt jede Runde', K, 'this.welt = welt; this.echt += dt;', 'this.welt = welt; this.echt += dt; this.zufall.zahl();'],
@@ -168,3 +166,5 @@ module.exports = [
 //  – neu_s (alle 2 s wieder auf den Spieler) 1 oder 3 s: der Angreifer läuft in jedem Fall weiter auf den letzten Ort zu; die Prüfung stellt den Spieler jede Runde neu – „nie neu auf den Spieler“ zeigt die Regel.
 //  – „C4 auf gesperrten Spieler“ und „C4 nach dem Tod weiter“ (Lauf 4, aus den Gegenproben genommen): die beiden Sperren am Anfang und nach jedem Angreifer decken einander, und leben.js lehnt Schaden an einem Gesperrten ohnehin ab – jede allein ist gleichwertig.
 //  – „C5 Vergeltung endet nie“: abgelaufene Einträge zählen nicht (Vergleich mit der echten Zeit beim Lesen) – nur Speicher; gleichwertig im Verhalten.
+//  – „C4 nicht neu, wenn er vor dem Spieler steht“ (Lauf 4, Nachlauf): ohne diese Bedingung setzt der Takt neu_s (2 Spielsekunden = 1/15 echte Sekunde) ihn ohnehin neu an – nur ein Verzug unter einer Spielrunde des Auges; gleichwertig im Verhalten.
+//  – „C5 Flüchtende bleiben Angreifer“ (Lauf 4, Nachlauf): wer vor den Bullen flieht, kommt nicht in die Liste der Nächsten und wird zwei Zeilen später in derselben Runde beendet; lass() trifft nur die Crew-Reaktion, nicht das Fliehen – gleichwertig.

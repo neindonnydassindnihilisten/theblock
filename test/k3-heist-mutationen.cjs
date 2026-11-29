@@ -1,0 +1,103 @@
+// THE BLOCK – Gegenproben der Prüfung Heist I: Juwelier (F65), Fassung 1: echte Fehler im Kern src/k3/heist.js.
+// Jede Zeile: [Name, Datei, Stelle (genau einmal), Ersatz]. Jede Zahl hat Zeilen nach beiden Seiten, wo es zwei Seiten gibt (F70, F71). Als gleichwertig nicht aufgenommen: am Ende begründet (F72a).
+const K = 'src/k3/heist.js';
+const z = (name, alt, von, nach) => [name, K, alt, alt.replace(von, nach)];
+module.exports = [
+  // ---- Zahlen ----
+  z('H1 Tür 3,1 m', 'tuer_m: 3,', 'tuer_m: 3,', 'tuer_m: 3.1,'), z('H1 Tür 2,9 m', 'tuer_m: 3,', 'tuer_m: 3,', 'tuer_m: 2.9,'),
+  z('H2 Abbruch 15,1 m', 'abbruch_m: 15,', 'abbruch_m: 15,', 'abbruch_m: 15.1,'), z('H2 Abbruch 14,9 m', 'abbruch_m: 15,', 'abbruch_m: 15,', 'abbruch_m: 14.9,'),
+  z('H1 Werkzeug auch Messer', "werkzeug: ['baseball', 'machete'],", "'machete'", "'machete', 'messer'"), z('H1 Werkzeug auch Faust', "werkzeug: ['baseball', 'machete'],", "'machete'", "'machete', 'faust'"),
+  z('H1 ohne Machete', "werkzeug: ['baseball', 'machete'],", ", 'machete'", ''), z('H1 ohne Baseballschläger', "werkzeug: ['baseball', 'machete'],", "'baseball', ", ''),
+  z('H2 fünf Vitrinen', 'vitrinen: 4,', '4', '5'), z('H2 drei Vitrinen', 'vitrinen: 4,', '4', '3'),
+  z('H2 Vitrine 2,1 s', 'vitrine_s: 2,', '2', '2.1'), z('H2 Vitrine 1,9 s', 'vitrine_s: 2,', '2', '1.9'),
+  z('H2 Wert 2 600 DM', 'vitrine_dm: 2500,', '2500', '2600'), z('H2 Wert 2 400 DM', 'vitrine_dm: 2500,', '2500', '2400'),
+  z('H3 Hehler 41 %', 'hehler_anteil: 0.4,', '0.4', '0.41'), z('H3 Hehler 39 %', 'hehler_anteil: 0.4,', '0.4', '0.39'),
+  z('H4 zu heiß 4 Tage', 'heiss_tage: 3,', '3', '4'), z('H4 zu heiß 2 Tage', 'heiss_tage: 3,', '3', '2'),
+  z('H1 Alarm 41 m', 'alarm: [40, 600],', '40', '41'), z('H1 Alarm 39 m', 'alarm: [40, 600],', '40', '39'),
+  z('H1 Alarm 601 s', 'alarm: [40, 600],', '600', '601'), z('H1 Alarm 599 s', 'alarm: [40, 600],', '600', '599'),
+  z('H3 Verkauf Reichweite 1 m', 'verkauf: [0, 60]', '[0,', '[1,'), z('H3 Verkauf 61 s', 'verkauf: [0, 60]', '60', '61'),
+  // ---- Beginnen ----
+  ['H1 gesperrt egal', K, "const g = this.L ? this.L.gesperrt() : 'kein_leben'; if (g) return g; if (this.im_auto()) return 'im_auto'; return null;", "if (this.im_auto()) return 'im_auto'; return null;"],
+  ['H1 im Auto egal', K, "if (g) return g; if (this.im_auto()) return 'im_auto'; return null; }", 'if (g) return g; return null; }'],
+  ['H1 zweimal beginnen', K, "if (this.lauf) return this.nein('laeuft');", ''],
+  ['H1 Nähe egal', K, "if (!this.nah(this.J)) return this.nein('zu_weit');", ''],
+  ['H1 Wand egal', K, ' && (!this.N || this.N.frei(s.x, s.y, O.x, O.y));', ';'],
+  ['H1 Nähe unter 3 m', K, 'this.abstand(O) <= this.R.tuer_m + 1e-9', 'this.abstand(O) < this.R.tuer_m - 1e-9'],
+  ['H1 Öffnung egal', K, "if (!this.offen(this.J)) return this.nein('zu');", ''],
+  ['H1 Öffnung bis zur Schlussminute', K, 'if (a && mi >= a[0] && mi < a[1]) return true;', 'if (a && mi >= a[0] && mi <= a[1]) return true;'],
+  ['H1 Öffnung eine Minute später', K, 'if (a && mi >= a[0] && mi < a[1]) return true;', 'if (a && mi > a[0] && mi < a[1]) return true;'],
+  ['H1 Werkzeug egal', K, "if (!this.werkzeug()) return this.nein('kein_werkzeug');\n      this.lauf", '\n      this.lauf'],
+  ['H1 Werkzeug im Inventar genügt', K, 'this.R.werkzeug.includes(this.K.hand())', "this.R.werkzeug.some(w => this.K.besitzt(w))"],
+  ['H1 ohne Alarm', K, "this.melde('ueberfall_laden', this.J, this.R.alarm, { laden: this.J.id, heist: true });", ''],
+  ['H1 Alarm am Spieler', K, "this.melde('ueberfall_laden', this.J, this.R.alarm,", "this.melde('ueberfall_laden', this.welt.spieler, this.R.alarm,"],
+  ['H1 Alarm ohne Laden', K, '{ laden: this.J.id, heist: true }', '{ heist: true }'],
+  ['H1 Alarm als andere Art', K, "this.melde('ueberfall_laden', this.J,", "this.melde('heist_alarm', this.J,"],
+  ['H1 Quelle Betriebe', K, "von: 'heist', daten }", "von: 'betriebe', daten }"],
+  ['H1 zu heiß egal', K, "if (this.welt.uhr.t < this.heiss_bis - 1e-9) return this.nein('zu_heiss');", ''],
+  ['H1 abgelehnt macht heiß', K, "if (!this.offen(this.J)) return this.nein('zu');", "this.heiss_bis = this.welt.uhr.t + this.R.heiss_tage * TAG; if (!this.offen(this.J)) return this.nein('zu');"],
+  ['H1 Alarm vor der Prüfung', K, "if (this.lauf) return this.nein('laeuft');", "this.melde('ueberfall_laden', this.J, this.R.alarm, { laden: this.J.id, heist: true }); if (this.lauf) return this.nein('laeuft');"],
+  // ---- Vitrinen ----
+  ['H2 schlage ohne Heist', K, "const U = this.lauf; if (!U) return this.nein('kein_heist');", "const U = this.lauf || (this.lauf = { vitrinen: 0, fort: 0, schlaegt: false });"],
+  ['H2 schlage ohne Prüfung', K, "const g = this.kann_schlagen(); if (g) return this.nein(g);\n      if (!U.schlaegt)", '\n      if (!U.schlaegt)'],
+  ['H2 zweites schlage setzt zurück', K, 'if (!U.schlaegt) { U.schlaegt = true; U.fort = 0; }', 'U.schlaegt = true; U.fort = 0;'],
+  ['H2 zweites schlage zählt doppelt', K, 'if (!U.schlaegt) { U.schlaegt = true; U.fort = 0; }', 'if (!U.schlaegt) { U.schlaegt = true; U.fort = 0; } else U.fort += 1;'],
+  ['H2 fünfte Vitrine geht', K, "if (U.vitrinen >= this.R.vitrinen) return this.nein('leer');", ''],
+  ['H2 Abbruch egal', K, 'if (this.abstand(this.J) > this.R.abbruch_m + 1e-9) { this.lauf = null; this.z.abgebrochen++; return; }', ''],
+  ['H2 Abbruch ab 15 m', K, 'this.abstand(this.J) > this.R.abbruch_m + 1e-9', 'this.abstand(this.J) >= this.R.abbruch_m - 1e-9'],
+  ['H2 Abbruch nimmt den Schmuck', K, '{ this.lauf = null; this.z.abgebrochen++; return; }', '{ this.lauf = null; this.schmuck_pf = 0; this.z.abgebrochen++; return; }'],
+  ['H2 weggehen beim Einschlagen egal', K, "if (this.kann_schlagen()) { U.schlaegt = false; U.fort = 0; return; }", ''],
+  ['H2 weggehen beim Einschlagen pausiert nur', K, "if (this.kann_schlagen()) { U.schlaegt = false; U.fort = 0; return; }", 'if (this.kann_schlagen()) return;'],
+  ['H2 Einschlagen ohne Nähe', K, "if (!this.nah(this.J)) return 'zu_weit'; if (!this.werkzeug())", 'if (!this.werkzeug())'],
+  ['H2 Einschlagen ohne Werkzeug', K, "if (!this.werkzeug()) return 'kein_werkzeug'; return null; }", 'return null; }'],
+  ['H2 Einschlagen gesperrt', K, "kann_schlagen() { const g = this.darf(); if (g) return g;", 'kann_schlagen() {'],
+  ['H2 Vitrine eine Runde früher', K, 'U.fort += dt; if (U.fort < this.R.vitrine_s - 1e-9) return;', 'U.fort += dt; if (U.fort + dt < this.R.vitrine_s - 1e-9) return;'],
+  ['H2 Vitrine eine Runde später', K, 'U.fort += dt; if (U.fort < this.R.vitrine_s - 1e-9) return;', 'if (U.fort < this.R.vitrine_s - 1e-9) { U.fort += dt; return; }'],
+  ['H2 Fortschritt anderthalbfach', K, 'U.fort += dt;', 'U.fort += dt * welt.uhr.tempo / 30 * 1.5;'],
+  ['H2 Schmuck doppelt', K, 'this.schmuck_pf += pf(this.R.vitrine_dm);', 'this.schmuck_pf += 2 * pf(this.R.vitrine_dm);'],
+  ['H2 nach 4 Vitrinen weiter', K, 'if (U.vitrinen >= this.R.vitrinen) { this.lauf = null; this.z.fertig++; }', ''],
+  ['H2 schlägt weiter von selbst', K, 'U.schlaegt = false; U.fort = 0; U.vitrinen++;', 'U.fort = 0; U.vitrinen++;'],
+  // ---- Hehler ----
+  ['H3 Hehler gesperrt egal', K, "if (!this.welt || !this.He) return this.nein('kein_hehler');\n      const g = this.darf(); if (g) return this.nein(g);", "if (!this.welt || !this.He) return this.nein('kein_hehler');"],
+  ['H3 Hehler Nähe egal', K, "if (!this.nah(this.He)) return this.nein('kein_hehler');", ''],
+  ['H3 Hehler am Juwelier', K, "if (!this.nah(this.He)) return this.nein('kein_hehler');", "if (!this.nah(this.He) && !this.nah(this.J)) return this.nein('kein_hehler');"],
+  ['H3 Hehler Öffnung egal', K, "if (!this.offen(this.He)) return this.nein('zu');", ''],
+  ['H3 ohne Schmuck', K, "if (!(this.schmuck_pf > 0)) return this.nein('kein_schmuck');", ''],
+  ['H3 abgerundet', K, 'b = Math.round(wert * this.R.hehler_anteil);', 'b = Math.floor(wert * this.R.hehler_anteil) - 1;'],
+  ['H3 sauber', K, "this.G.schoepfe('sp:bar', b, 'w', 'auswaerts')", "this.G.schoepfe('sp:bar', b, 's', 'auswaerts')"],
+  ['H3 voller Wert', K, "this.G.schoepfe('sp:bar', b, 'w', 'auswaerts')", "this.G.schoepfe('sp:bar', wert, 'w', 'auswaerts')"],
+  ['H3 Geld neben geld.js', K, "if (!this.G || !this.G.schoepfe('sp:bar', b, 'w', 'auswaerts')) return this.nein('buchung');", "if (!this.G) return this.nein('buchung'); this.G.t.get('sp:bar').w += b;"],
+  ['H3 Schmuck bleibt', K, 'this.schmuck_pf = 0; this.z.verkauft++;', 'this.z.verkauft++;'],
+  ['H3 ohne Ereignis', K, "this.melde('schmuck_verkauft', this.He, this.R.verkauf, { hehler: this.He.id, wert, betrag: b });", ''],
+  ['H3 Ereignis am Spieler', K, "this.melde('schmuck_verkauft', this.He,", "this.melde('schmuck_verkauft', this.welt.spieler,"],
+  ['H3 Ereignis ohne Betrag', K, '{ hehler: this.He.id, wert, betrag: b }', '{ hehler: this.He.id, wert }'],
+  // ---- Folgen ----
+  ['H4 Festnahme egal', K, "const VERLUST = ['spieler_tot', 'festnahme'];", "const VERLUST = ['spieler_tot'];"],
+  ['H4 Tod egal', K, "const VERLUST = ['spieler_tot', 'festnahme'];", "const VERLUST = ['festnahme'];"],
+  ['H4 Verletzung nimmt den Schmuck', K, "const VERLUST = ['spieler_tot', 'festnahme'];", "const VERLUST = ['spieler_tot', 'festnahme', 'spieler_verletzt'];"],
+  ['H4 Verlust lässt den Heist laufen', K, 'if (this.lauf) { this.lauf = null; this.z.abgebrochen++; } }', '}'],
+  ['H4 Verlust nimmt den Schmuck nicht', K, 'if (this.schmuck_pf > 0) this.z.verloren++; this.schmuck_pf = 0;', 'if (this.schmuck_pf > 0) this.z.verloren++;'],
+  ['H4 Verlust nur im Heist', K, 'for (const e of w) if (VERLUST.includes(e.art)) {', 'for (const e of w) if (VERLUST.includes(e.art) && this.lauf) {'],
+  ['H4 heiß ab Spielzeit null', K, 'this.heiss_bis = this.welt.uhr.t + this.R.heiss_tage * TAG;', 'this.heiss_bis = this.R.heiss_tage * TAG;'],
+  ['H4 heiß eine Minute länger', K, 'if (this.welt.uhr.t < this.heiss_bis - 1e-9)', 'if (this.welt.uhr.t < this.heiss_bis + 60)'],
+  ['H4 heiß eine Minute kürzer', K, 'if (this.welt.uhr.t < this.heiss_bis - 1e-9)', 'if (this.welt.uhr.t < this.heiss_bis - 61)'],
+  // ---- Zustand, Selbstprüfung ----
+  ['H5 Zustand ohne Schmuck', K, 'const a = [r3(this.echt), this.schmuck_pf,', 'const a = [r3(this.echt), 0,'],
+  ['H5 Zustand ohne echte Zeit', K, 'const a = [r3(this.echt), this.schmuck_pf,', 'const a = [0, this.schmuck_pf,'],
+  ['H5 Zustand ohne heiß', K, 'r3(this.heiss_bis), this.warte.length,', '0, this.warte.length,'],
+  ['H5 Zustand ohne Wartende', K, 'r3(this.heiss_bis), this.warte.length,', 'r3(this.heiss_bis), 0,'],
+  ['H5 Zustand ohne Lauf', K, 'U ? 1 : 0, U ? U.vitrinen : -1,', '0, U ? U.vitrinen : -1,'],
+  ['H5 Zustand ohne Vitrinen', K, 'U ? U.vitrinen : -1, U ? r3(U.fort) : -1,', '-1, U ? r3(U.fort) : -1,'],
+  ['H5 Zustand ohne Fortschritt', K, 'U ? r3(U.fort) : -1, U && U.schlaegt ? 1 : 0];', '-1, U && U.schlaegt ? 1 : 0];'],
+  ['H5 Zustand ohne schlägt', K, 'U ? r3(U.fort) : -1, U && U.schlaegt ? 1 : 0];', 'U ? r3(U.fort) : -1, 0];'],
+  ['H5 Zustand ohne Zähler', K, 'for (const k of Object.keys(this.z)) a.push(this.z[k]);', ''],
+  ['H5 Selbstprüfung negativ blind', K, 'schmuck_negativ: this.schmuck_pf < 0 ? 1 : 0', 'schmuck_negativ: 0'],
+  ['H5 Selbstprüfung krumm blind', K, 'schmuck_krumm: this.schmuck_pf % v ? 1 : 0', 'schmuck_krumm: 0'],
+  ['H5 Selbstprüfung Vitrinen blind', K, 'vitrinen_aus_bereich: U && !(U.vitrinen >= 0 && U.vitrinen < this.R.vitrinen) ? 1 : 0', 'vitrinen_aus_bereich: 0'],
+  ['H5 Heist wirkt ohne Benutzung', K, 'this.welt = welt; this.echt += dt;', "this.welt = welt; this.echt += dt; if (Math.floor(this.echt * 30 + 1e-6) % 300 === 0) welt.ereignisse.melde('schuss', { x: welt.spieler.x, y: welt.spieler.y, von: 'spieler' });"]
+];
+// Gleichwertig oder ohne zweite Seite, deshalb keine Zeile (F72a):
+//  – „Werkzeug ohne Kern Nahkampf“ (this.K fehlt): die Verknüpfung übergibt ihn immer; ohne ihn gäbe es keine Waffe in der Hand.
+//  – Zähler (z.heists, z.vitrinen, z.fertig, z.abgebrochen, z.verkauft, z.verkauf_pf, z.verloren) einzeln falsch: nur Anzeige im Zettel; „Zustand ohne Zähler“ deckt, dass sie im Zustand stehen.
+//  – „Öffnung ohne Wirtschaft“ (eigene Regel statt wirtschaft.js offen): dieselbe Regel Zeile für Zeile – gleichwertig.
+//  – „Weggehen beim Einschlagen hält die Zeit“ und „Fortschritt bleibt nach der Vitrine“: schlage() setzt den Fortschritt beim nächsten Ansetzen ohnehin auf 0 – gleichwertig.
+//  – Öffnung über Mitternacht (Vortag): Juwelier und Pfandhaus schließen um 18:30 bzw. 14:00 – der Zweig wird bei beiden nie erreicht; dieselbe Regel steht in wirtschaft.js und schuss.js.
