@@ -1,1 +1,68 @@
 === Prüfung B1g Gegenrichtung (test/k3-gegenrichtung.cjs) ===
+  ✔ G1 Wallring: 12 m gegen 4,4 m am Knick, Gegenverkehr versetzt – 3 Engstellen am Wallring, 27 Fälle: 0 Berührungen (eigene Rechnung), Kern 0 · ohne Regel 10 Fälle mit Berührung (mindestens 3)
+  ✔ G2 Alle Engstellen der Stadt (eigene Abtastung) – 25 Engstellen auf haupt/sammel/schnell (12/4.4, 12/2.1, 8.5/4.4, 7.5/4.4, 12/12 m; mindestens 20, 0 nicht aufstellbar; 366 in Wohnstraßen nicht geprüft – dort fährt kein Wagen über 6 m), 41 Fälle: 0 Berührungen, Kern 0 (übrige Zusammenstöße der beiden, auch in Bögen 0, ohne Regel 0, Soll 0), 2 Fälle unter 12 m mit Berührung ohne Regel (mindestens 1), 0 kommen nicht weiter · ohne Regel 12 mit Berührung
+  ✔ G3 Vorrang: der Gegenverkehr wartet nicht, der lange Wagen wartet – 10 Fälle mit Berührung ohne Regel: der Gegenverkehr 0-mal später (über 1 s) oder stärker gebremst (über 0.5 m/s²) als ohne Regel (am spätesten 0.0 s), der lange Wagen 10-mal langsamer
+  ✔ G4 Unberührt: gerade Stücke, Pkw gegen Pkw, ohne Gegenverkehr – 32 Fälle (6 gerade Kanten, Pkw gegen Pkw und lange Wagen allein an Engstellen): 0 fahren anders als ohne Regel
+  ✔ G5 Langlauf Wallring mit Gegenverkehr – 6 Richtungen des Wallrings, 10 Spielminuten je Saat · saat 301: Kern Gegenrichtung 0 (ohne Regel 31), eigene Rechnung 0 (ohne 32), derselben Richtung 9 (ohne Regel 0), sonst 0, längstes Stehen 37.1 s (ohne Regel 0.0), durch 863 / 912 (95 %) · saat 302: Kern Gegenrichtung 0 (ohne Regel 31), eigene Rechnung 0 (ohne 31), derselben Richtung 10 (ohne Regel 0), sonst 0, längstes Stehen 44.2 s (ohne Regel 0.0), durch 847 / 953 (89 %) · saat 303: Kern Gegenrichtung 0 (ohne Regel 45), eigene Rechnung 0 (ohne 48), derselben Richtung 13 (ohne Regel 0), sonst 0, längstes Stehen 38.6 s (ohne Regel 0.1), durch 855 / 941 (91 %)
+  ✔ G6 Stand der Dateien – verkehr.js markiert (AUSBAU-B B1g, GG); fahren.js, Motor, Hauptspieldatei, Spurnetz (spurnetz3.py, spurnetz.json) unverändert
+  ✔ G7 Spät: der lange Wagen kann nicht mehr halten, der Gegenverkehr gibt nach – 39 Fälle (langer Wagen 15 m vor der Berührung, Gegenverkehr 28 m): 0 Berührungen, Kern 0, der lange Wagen 0-mal anders als ohne Regel (höchstens ein Zehntel) · ohne Regel 11 mit Berührung
+  ✔ G8 Sanft: wer wartet, bremst komfortabel – 25 Engstellen, Start 60 m davor: stärkste Verzögerung über der ohne Regel 3.25 m/s² (Richtung 230 12/12 m, Wagen 2, ohne Regel 1.37); am nächsten an der Grenze (höchstens 3.5 oder der andere + 0.5): Richtung 101 12/4.4 m, Wagen 1: 87.42 m/s² · 16-mal bremst einer stärker als ohne Regel (Fall nicht leer)
+  ✔ G9 Anfahren aus dem Stand vor dem Knick – 52 Fälle (langer Wagen steht 8 m vor der Berührung, Gegenverkehr 30/45/60/75 m davor): 0 Berührungen, Kern 0, Gegenverkehr 0-mal anders als ohne Regel, 0-mal kommt der lange nicht weiter · ohne Regel 13 mit Berührung
+  ✔ G10 Kolonne im Gegenverkehr – 13 Fälle (drei Wagen Gegenverkehr): 0 Berührungen, Kern 0, 0-mal kommt der lange Wagen nicht 15 s nach dem letzten weiter · ohne Regel 3 mit Berührung
+  ✔ G11 Gegenverkehr steht am Knick, fährt dann – 39 Fälle (alle drei Fahrstile; Gegenverkehr steht 20 s an der Engstelle): 0 Berührungen, Kern 0, 0-mal hängt einer (der lange spätestens 15 s nach dem Losfahren 30 m weiter)
+  ✗ G12 Zwei lange Wagen: höchstens einer wartet – 60 Fälle 12/12 m: 0 Berührungen, Kern 0, 0-mal warten beide, 2-mal bremst einer bei 60 m Vorlauf über 3.5 m/s² (und über ohne Regel), 0-mal hängt einer · ohne Regel 34 mit Berührung · Richtung 116/117, Versatz 10 (60 m Vorlauf): Wagen 2 bremst 3.75 m/s²; Richtung 149/148, Versatz 5 (60 m Vorlauf): Wagen 2 bremst 4.04 m/s²
+  ✔ G13 Bus (Kern-Wagen) statt Sattelzug – 27 Fälle wie G1, der lange Wagen mit typ „bus“: 0 Berührungen, Kern 0 · ohne Regel 10 mit Berührung
+  ✔ G14 Beide stehen in der Engstelle: einer fährt (Regel 8) – 78 Fälle (beide stehen ohne Berührung, 60 s): 0-mal kommt einer nicht 10 m weiter · 11-mal warten beide aufeinander, davon 0-mal fährt einer vor 24.5 s (Regel 8: nach der Geduld) · Schritte mit Berührung 111 (ohne Regel 254, höchstens so viele)
+  ✗ G15 Langlauf Wallring: derselben Richtung weiter ohne Berührung (B1f) – Zusammenstöße derselben Richtung im Langlauf G5: 32 (ohne Regel 0; Soll 0 wie in k3-nebenspur N5)
+  ✗ G16 Gegenverkehr fährt gerade an – 130 Fälle (Gegenverkehr 15/20/25/30/35 m vor der Berührung mit 1/3 m/s): 0 Berührungen, Kern 0, der Gegenverkehr 4-mal später oder stärker gebremst als ohne Regel · ohne Regel 32 mit Berührung · Richtung 96, 35 m, 3 m/s: Gegenverkehr 2.2 s später, 1.42 m/s² stärker gebremst; Richtung 116, 25 m, 1 m/s: Gegenverkehr 0.0 s später, 0.74 m/s² stärker gebremst; Richtung 116, 30 m, 3 m/s: Gegenverkehr 0.0 s später, 0.74 m/s² stärker gebremst; Richtung 116, 30 m, 3 m/s: Gegenverkehr 0.0 s später, 0.74 m/s² stärker gebremst
+  ✔ G17 Wer drin ist, fährt nicht in einen Stehenden – 39 Fälle (der lange Wagen drin mit 1/2/3 m/s, der Gegenverkehr steht an der Engstelle): 0 Berührungen, Kern 0 · ohne Regel 36 mit Berührung
+  ✔ G18 Keiner fährt an einem Wartenden vorbei (B3a) – 11 Fälle auf Richtungen mit Nachbarspur (der lange Wagen wartet vor der Zone, ein Pkw 3 m dahinter): 11-mal wartet der lange Wagen mindestens 4 s (mindestens 2: Fall nicht leer), 0-mal fährt der Pkw über die Nachbarspur vorbei, 0 Berührungen
+  ✔ G19 Nach der Geduld drängt der lange Wagen, der Gegenverkehr bremst sanft – 58 Fälle (der lange Wagen hat schon 30 s gewartet, Gegenverkehr 30/45/60/80/100 m davor): 4-mal drängt der lange Wagen vor, und der Gegenverkehr gibt nach (mindestens 3), 0-mal bremst der Gegenverkehr dabei über 4 m/s²; 0 Zusammenstöße; 0-mal gilt er nach seiner Zone weiter als drängend, 0-mal klingt sein Warten nicht ab
+Gegenproben (41), unveränderter Kern im selben Modus: ROT: „G12,G15,G16“ – schon am unveränderten Kern rot, zählt bei den Gegenproben nicht
+  ✔ M1 Regel aus (keiner wartet) – rot: G1,G2,G5
+  ✔ M2 Vorrang umgekehrt (der Gegenverkehr wartet) – rot: G3
+  ✔ M3 nie „schon drin oder kann nicht halten“ – rot: G7
+  ✔ M4 „kann nicht mehr halten“ zählt nur, wenn schon drin – rot: G7
+  ✔ M6 Anfahren des Wartenden nicht vorausgerechnet – rot: G9
+  ✗ M7 Gegenverkehr nur gleich schnell (nicht schneller) – bleibt grün (nur schon rote: G16)
+  ✗ M8 Gegenverkehr bremst in der Vorausschau nicht weiter – bleibt grün (nur schon rote: G12)
+  ✗ M9 Vorausschau 3 s statt 10 s – bleibt grün
+  ✔ M10 Zone nur an den Ecken des Kastens – rot: G1,G2
+  ✔ M13 Regel 8 aus (warten beide, wartet jeder) – rot: G14
+  ✔ M14 Regel 8 sofort (ohne Geduld) – rot: G14
+  ✗ M15 ragen beide: beide warten – bleibt grün (nur schon rote: G12)
+  ✗ M16 ragen beide: keiner wartet – bleibt grün (nur schon rote: G12)
+  ✔ M17 aneinander vorbei schon 30 m zu früh – rot: G2
+  ✗ M18 ohne Rand um die Kästen – bleibt grün
+  ✔ M19 immer die stärkste Bremsstufe – rot: G8
+  ✔ M21 kürzer als 8 m ohne Zone – rot: G2
+  ✔ M22 Vorausschau in Schritten von 1 s – rot: G1,G2,G7
+  ✗ M23 der Wartende nicht einen Schritt voraus – bleibt grün
+  ✔ M24 Berührung nur, wenn der Wartende in seiner Zone ist – rot: G7
+  ✔ M26 Drängen aus – rot: G19
+  ✔ M27 Drängen ohne Rücksicht auf den Gegenverkehr – rot: G19
+  ✔ M28 in einen stehenden Wagen darf man fahren – rot: G14,G17
+  ✔ M34 B3a fährt an einem Wartenden vorbei – rot: G15,G18
+  ✔ M30 Halt vor der Zone erst mit 9 m/s² – rot: G8
+  ✔ M31 Halt 3 m in der Zone statt 1 m davor – rot: G2
+  ✗ M32 ragen beide: kein Entscheid nach Länge und Nummer – bleibt grün (nur schon rote: G12)
+  ✗ M33 Wer wartet, bleibt nicht haltefähig (nur sanft nachgeben) – bleibt grün (nur schon rote: G12)
+  ✗ M46 wer nachgibt, bremst sofort ganz wenig (nicht erst, wenn es halt_b braucht) – bleibt grün (nur schon rote: G12)
+  ✔ M37 Drängen: Gegenverkehr darf bis 9 m/s² bremsen (Fehlervariante A) – rot: G19
+  ✔ M38 wer gedrängt hat, drängt für immer (Fehlervariante B) – rot: G19
+  ✔ M39 Regel 8 auch gegen fahrenden Gegenverkehr (Fehlervariante C) – rot: G19
+  ✗ M40 Zone endet am Spurende (Fehlervariante D) – bleibt grün
+  ✔ M41 Warten klingt nie ab (Fehlervariante E) – rot: G19
+  ✗ M42 Regel 8 auch gegen einen, der aus eigenem Grund im Weg steht – bleibt grün
+  ✗ M43 im Bogen hinaus nicht mehr zur Spur davor – bleibt grün
+  ✗ M44 Gegenverkehr im Bogen hinaus nicht gesehen – bleibt grün
+  ✗ M47 wer hält, lässt sofort los (ohne 0,5 s) – bleibt grün (nur schon rote: G12)
+  ✗ M48 wer angefangen hat zu halten, hört unter halt_b auf – bleibt grün (nur schon rote: G12)
+  ✗ M49 der Wartende rechnet nicht mit seinem eigenen Bremsen – bleibt grün (nur schon rote: G16)
+  ✗ M45 Vorausschau 4 s statt 10 s – bleibt grün (nur schon rote: G16)
+ERGEBNIS: 16 von 19 Prüfungen, Gegenproben 23 von 41 rot (NICHT rot: M7 Gegenverkehr nur gleich schnell (nicht schneller); M8 Gegenverkehr bremst in der Vorausschau nicht weiter; M9 Vorausschau 3 s statt 10 s; M15 ragen beide: beide warten; M16 ragen beide: keiner wartet; M18 ohne Rand um die Kästen; M23 der Wartende nicht einen Schritt voraus; M32 ragen beide: kein Entscheid nach Länge und Nummer; M33 Wer wartet, bleibt nicht haltefähig (nur sanft nachgeben); M46 wer nachgibt, bremst sofort ganz wenig (nicht erst, wenn es halt_b braucht); M40 Zone endet am Spurende (Fehlervariante D); M42 Regel 8 auch gegen einen, der aus eigenem Grund im Weg steht; M43 im Bogen hinaus nicht mehr zur Spur davor; M44 Gegenverkehr im Bogen hinaus nicht gesehen; M47 wer hält, lässt sofort los (ohne 0,5 s); M48 wer angefangen hat zu halten, hört unter halt_b auf; M49 der Wartende rechnet nicht mit seinem eigenen Bremsen; M45 Vorausschau 4 s statt 10 s)
+
+real	9m26.773s
+user	15m12.459s
+sys	0m17.816s
+RC=1
