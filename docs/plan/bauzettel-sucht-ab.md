@@ -1,4 +1,4 @@
-# Bauzettel A10 – Sucht und Nüchternheit (Spur A „Geld und Aufstieg“, Lauf 12, 29.11.2026, 06:02)
+# Bauzettel A10 – Sucht und Nüchternheit (Spur A „Geld und Aufstieg“, Lauf 12, 29.11.2026, 06:02; Fassung 2 nach dem zweiten Prüfer, Abschnitt 6)
 
 Auftrag 2026-11-29-0602-ausbau-a (bezug 2026-11-27-1607). Zweig `claude/ausbau-geld`. Okay: Wortlaut vom 27.11., 16:07 mit den Antworten der Fragerunde (`ausbau-1127.md` Abschnitt 1, Umfang „Technik: … Sucht und Nüchternheit“; Ideen-Durchgang `erfahrungen.md` 10: „Ja, Claude entscheidet“). Alle Regeln und Zahlen hier: **entschieden nach Vorschlag, 27.–29.11., kippbar** (`wahlen-a.md`, Lauf 12). Maßstab: „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel“.
 
@@ -7,10 +7,10 @@ Auftrag 2026-11-29-0602-ausbau-a (bezug 2026-11-27-1607). Zweig `claude/ausbau-g
 ## 1. Was gebaut wird (A10a)
 Ein Rechenkern `src/k3/sucht.js` (Hülle wie `fundament.js`, Node und Browser, fester Spielschritt, kein Zufall, Geld nur über `geld.js`):
 1. **Der Spieler ist Raucher** (`ideen.md`: „Man ist Raucher, und muss auch Rauchen um entspannt zu bleiben“). Zum Spielstart hat er vor einer Spielstunde geraucht und 5 Kippen dabei.
-2. **Kippen kaufen:** eine Schachtel (19 Stück) für 5 DM (`daten/preise.json` → kippen) an Kiosk, Späti, Tankstelle, Supermarkt, Discounter, Kaufhalle und am Automaten in Kneipe und Hafenkneipe; zu Fuß bis 8 m an Tür oder Mitte, Laden offen. Höchstens 40 Kippen dabei. Geld wie jeder Kauf: Bargeld (Schwarzgeld zuerst) in die Kasse des Ladens.
-3. **Rauchen:** eine Kippe dauert 5 Spielminuten (10 echte Sekunden); zu Fuß, drinnen und im eigenen Auto erlaubt (1996), nicht als Fahrgast in Bus, Bahn, Taxi, nicht im Gewahrsam.
+2. **Kippen kaufen (Fassung 2):** die Ware „Schachtel Zigaretten“ der Wirtschaft (19 Stück) dort, wo sie geführt wird – laut `daten/wirtschaft.json` Kiosk, Späti, Tankstelle –, über `wirtschaft.spieler_kauft` (markierte Stelle): Preis des Ladens (5 DM wie `preise.json`, bei leerem Lager bis 30 % mehr), Lager weniger, Umsatz; ausverkauft geht nichts. Zu Fuß draußen bis 8 m an Tür oder Mitte, Laden offen, nicht im eigenen Laden. Höchstens 40 Kippen dabei. Bargeld, Schwarzgeld zuerst, in die Kasse.
+3. **Rauchen:** eine Kippe dauert 5 Spielminuten (10 echte Sekunden); zu Fuß, drinnen und im eigenen Auto erlaubt, nicht als Fahrgast (Bus und Bahn: Rauchverbot; Taxi nur mit Zustimmung des Fahrers – vereinfacht gesperrt, A), nicht im Gewahrsam.
 4. **Verlangen und Entzug** hängen nur an der Zeit seit der letzten Kippe (Spielzeit – hält über jeden Zeitsprung, LA7): bis 2 Stunden ruhig; ab 2 Stunden **Verlangen**; ab 4 Stunden **Entzug 1**; ab 8 Stunden **Entzug 2**.
-5. **Nüchternheit als eigener Weg** („Man kann aber wenn man will komplett sober werden und dann krasse Vorteile davon bekommen, aber das braucht aufwand und commitment, wie in Echt“): nach 24 Spielstunden ohne Kippe beginnt die **Entwöhnung** – Entzug 2 bis zum 3. Tag, Entzug 1 bis zum 10. Tag, Verlangen bis zum 21. Tag (Höhepunkt des Nikotinentzugs in den ersten Tagen, Beschwerden 2–4 Wochen). Nach 21 Tagen Entwöhnung (22 Spieltage ohne Kippe, rund 18 echte Stunden) ist der Spieler **Nichtraucher**. Eine Kippe setzt alles zurück (Rückfall).
+5. **Nüchternheit als eigener Weg** („Man kann aber wenn man will komplett sober werden und dann krasse Vorteile davon bekommen, aber das braucht aufwand und commitment, wie in Echt“): nach 24 Spielstunden ohne Kippe beginnt die **Entwöhnung**; gezählt ab der letzten Kippe: Entzug 2 bis 3 Tage, Entzug 1 bis 10 Tage, dann Verlangen (Höhepunkt des Nikotinentzugs in den ersten Tagen, Beschwerden 2–4 Wochen). Nach 21 Spieltagen ohne Kippe (rund 17 echte Stunden) ist der Spieler **Nichtraucher**. In der Entwöhnung ist jede Kippe ein Rückfall; ein Nichtraucher wird erst mit der 3. Kippe in 7 Tagen wieder Raucher (Fassung 2).
 6. **Wirkung als Zahlen** (`wirkung()`): Ruhe (1,0 ruhig, 0,9 Verlangen, 0,8 Entzug 1, 0,6 Entzug 2) und Puste (Raucher 0,9, Entwöhnung 0,95, Nichtraucher 1,15). **Noch nirgends eingebaut:** der Motor (Rennen, Zielen) ist gesperrt, Kampf ist Spur C – Frage an den Projektinhaber, wo sie wirken sollen.
 7. **Ereignis** `rauchen` (Reichweite 5 m, 5 Spielminuten) – nur zum Mitzählen; Leute reagieren nicht.
 8. **Sichtbar** in der Probe-Spieldatei der Spur (Zettel „Rauchen“ mit Stufe, Zeit seit der letzten Kippe, Kippen, Wirkung; Sprungpunkt „Test: A10 – …“), Ladetest; in der Gesamtwelt angemeldet.
@@ -30,15 +30,15 @@ Kein Drehen (Minispiel, Drehtabak 6,50 DM – später), kein Rauch-Angriff und k
 ## 4. Regeln mit Zahlen (alle **A**, entschieden nach Vorschlag, 27.–29.11., kippbar)
 | Regel | Zahl | Herkunft |
 |---|---|---|
-| Schachtel | 5 DM, 19 Stück | `daten/preise.json` kippen 5 DM; 19er-Schachtel der 90er (A, ohne Beleg) |
-| Verkauf | kiosk, spaeti, tankstelle, supermarkt, discounter, kaufhalle, kneipe, hafenkneipe (Automat) | A |
+| Schachtel | Preis der Wirtschaft (Grundpreis 5 DM, Mangel bis +30 %), 19 Stück | `daten/wirtschaft.json` (Ware „Schachtel Zigaretten“), `daten/preise.json` kippen 5 DM; 19er-Schachtel der 90er (A, ohne Beleg) |
+| Verkauf | wer die Ware führt: kiosk, spaeti, tankstelle | `daten/wirtschaft.json` (eine Wahrheit) |
 | Nähe | 8 m an Tür oder Mitte | wie A3, A8 |
 | höchstens | 40 Kippen | A (zwei Schachteln) |
 | Kippe | 5 Spielminuten | echte Zigarette rund 5 Minuten; Spielzeit = echte Zeit der Figur |
 | Start | vor 1 Spielstunde geraucht, 5 Kippen | A |
-| Verlangen / Entzug 1 / Entzug 2 | ab 2 / 4 / 8 Spielstunden | A (Raucher mit rund 10 Kippen je wachem Tag) |
-| Entwöhnung | ab 24 Spielstunden; Entzug 2 bis Tag 3, Entzug 1 bis Tag 10, Verlangen bis Tag 21 | Nikotinentzug: Höhepunkt in den ersten Tagen, Beschwerden 2–4 Wochen (allgemein bekannt, ohne Tabelle) |
-| Nichtraucher | 22 Spieltage ohne Kippe | wie oben |
+| Verlangen / Entzug 1 / Entzug 2 | ab 2 / 4 / 8 Spielstunden | A; höchstens 12 Kippen je 24 Stunden (es gibt keinen Schlaf); gemessen 11,4 je Tag |
+| Entwöhnung | ab 24 Spielstunden; ab der letzten Kippe Entzug 2 bis 3 Tage, Entzug 1 bis 10 Tage, dann Verlangen | Nikotinentzug: Höhepunkt in den ersten Tagen, Beschwerden 2–4 Wochen (allgemein bekannt, ohne Tabelle) |
+| Nichtraucher | 21 Spieltage ohne Kippe; Rückfall erst mit der 3. Kippe in 7 Tagen | wie oben; Rückfall: A (eine Kippe macht nicht wieder abhängig) |
 | Ruhe | 1,0 / 0,9 / 0,8 / 0,6 | A, Platzhalter für Motor/Kampf |
 | Puste | Raucher 0,9, Entwöhnung 0,95, Nichtraucher 1,15 | A („krasse Vorteile“) |
 | Ereignis | 5 m, 300 Spielsekunden | A |
@@ -52,6 +52,30 @@ Kein Drehen (Minispiel, Drehtabak 6,50 DM – später), kein Rauch-Angriff und k
 - **S6 Wirkung:** Ruhe und Puste je Stufe aus der Tabelle.
 - **S7 Ereignisse und Gleichlauf:** je Kippe ein Ereignis; Prüfsumme gleich in gleichen Welten, sieht Kippen, letzte Kippe, Rauchen.
 - Langlauf (Messgröße): 30 Spieltage Raucher (rauchen, sobald Verlangen kommt, kaufen, wenn leer) gegen Aufhören am Tag 2: Kippen je Tag, DM je Spieltag, Tag des Nichtrauchers.
+
+## 6. Gebaut und gemessen (Lauf 12, 29.11.2026; Fassung 2)
+- **Prüfung** `test/k3-sucht.cjs`: Ausgangswert „Kern fehlt“; Fassung 1 7/7 mit 61/61 Gegenproben; Fassung 2 7/7, Gegenproben siehe `art/karte3/sucht-test.txt`.
+- **Langlauf** (30 Spieltage, 2 000 DM Bargeld, rauchen bei Verlangen, kaufen an der nächsten offenen Stelle mit Lager): 11,4 Kippen je Spieltag, 18 Schachteln, rund 3 DM je Spieltag; 70-mal (von rund 340 Verlangen) war nachts nichts zu bekommen. Wer ab Tag 2 nicht mehr raucht, ist 21 Tage nach der letzten Kippe Nichtraucher.
+- **Geld:** jeder Topf außer Bargeld, den Kassen der Kioske und dem Markt nach jedem Tag gleich; der Markt weicht ab, weil ein Bewohner am leeren Lager nicht kaufen kann (seine Kaufkraft geht nach auswärts, wie bei jedem Mangel – eine Wahrheit).
+- **Gesamtwelt** `test/k3-sucht-gesamt.cjs`: Ausgangswert 0/4, dann 4/4 (Gegenproben siehe `art/karte3/sucht-gesamt-test.txt`).
+- **Geänderter fremder Kern:** `wirtschaft.js` – neue Funktion `spieler_kauft` (markiert AUSBAU-A, Paket A10a); dessen Prüfungen neu gelaufen.
+- Fehler: ein Grenzfall der brennenden Kippe in der Prüfung (Fassung 1); zweimal ein Kommentar mitten in eine Zeile (F59 erneut, `node --check` fand einen, beim Ansehen der Zeile der zweite).
+
+### Befunde des zweiten Prüfers (A10a, Lauf 12; 17 Befunde, 8 von 18 eigenen Fehlervarianten grün)
+1. Keine Straßenautomaten, nachts kein Kauf → offen gelassen, Frage an den Projektinhaber (Automaten an der Hauswand brauchen Orte in der Karte).
+2. Kippen je Tag ↔ Zettel → Zettel berichtigt (höchstens 12 je 24 Stunden), gemessen 11,4.
+3. Rückfall nach einer Kippe unplausibel → Nichtraucher erst mit der 3. Kippe in 7 Tagen wieder Raucher.
+4. Entzug 2 bis Tag 4 → Tage ab der letzten Kippe; Nichtraucher ab 21 Tagen.
+5. Fahrgast-Verbot mit „1996“ begründet → Begründung berichtigt (Bus/Bahn Verbot, Taxi vereinfacht).
+6. Zahlen ohne Beleg → in der Tabelle als A gekennzeichnet; der Preis kommt jetzt aus der Wirtschaft.
+7., 14., 16. Kauf im Auto und drinnen → gesperrt (Übergaben `auto`, `drin`).
+8. Kauf an der Wirtschaft vorbei → über `spieler_kauft` (Lager, Mangelpreis, Umsatz), nur wer die Ware führt.
+9. Langlauf maß das Startgeld → mit 2 000 DM, Raucher bleibt Raucher, Band 9–12 Kippen je Tag.
+10., 11. ungeprüfte Regeln (Schwarzgeld zuerst, kein Ereignis ohne Kippe, Ort des Ereignisses, keine Kippen ohne Geld, Abstand schräg) → Fälle und Gegenproben „Prüfer V…“.
+12. `ideen.md` ohne Stand → Hinweis auf A10a ergänzt.
+13. Uhr zurückgestellt → die letzte Kippe liegt nie in der Zukunft (Fall und Gegenproben).
+15. Kauf im eigenen Laden (Wäsche) → gesperrt; dasselbe Muster beim Gitarrenkauf (A3) ist offen – Frage.
+17. Gewahrsam: Kippen bleiben, Entzug läuft → Fall „Gewahrsam 9 h“ (Variante V6 jetzt rot).
 
 ## Quellen
 - `docs/plan/ideen.md` (Stand 29.11.2026, Abschnitt Ideen gelesen): „Sucht und Nüchternheit als zwei Wege (12.11., 15:43, Idee des Projektinhabers)“ mit Wortlaut; Brustkamera (12.11., 16:42) mit „Wir machen jetzt erstmal mit den Raucher "fertig"“; Einschätzung Claude dort: zwei gleich starke Spielweisen, Entzug als Durststrecke mit Rückfall.

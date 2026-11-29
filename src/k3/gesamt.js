@@ -162,7 +162,7 @@
     if (T.Wi && M.SU && hat('sucht')) {
       T.Su = new M.SU.Sucht({ wirtschaft: T.Wi, geld: G,
         betriebe: T.Be || null, laeden: D.k3w,
-        gewahrsam: () => Boolean(T.Q && T.Q.gewahrsam),
+        gewahrsam: () => Boolean(T.Q && T.Q.gewahrsam), auto: () => Boolean(T.auto), drin: () => Boolean(T.Q && T.Q.drin),
         unterwegs: () => Boolean((T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt) || (T.TX && T.TX.fahrt)) });
       W.melde_an('sucht', 'folgen', T.Su); T.Su.verbinde(W);
     }

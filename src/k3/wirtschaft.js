@@ -222,6 +222,15 @@
       if (n <= 0) { this.z.kein_geld++; return; }
       this._bu(B.bar, L.kasse, n * p); x.bestand -= n; x.verkauft += n; x.heute += n; L.z.umsatz_pf += n * p; this.z.kauf++;
     }
+    // AUSBAU-A Anfang (Paket A10a, 29.11.2026, Auftrag 2026-11-29-0602-ausbau-a): der Spieler kauft ein Stück einer Ware wie ein Bewohner – Preis nach Lager (Mangel), Lager weniger, Umsatz;
+    // Bargeld des Spielers (Schwarzgeld zuerst) in die Kasse. Offen und Nähe prüft der Kern, der kauft.
+    spieler_kauft(L, name) {
+      const i = L.ware.findIndex(x => x.n === name); if (i < 0) return { ok: false, grund: 'keine_ware' };
+      const x = L.ware[i]; if (x.bestand <= 0) return { ok: false, grund: 'leer' };
+      const p = this.preis(L, i); if (!this.G.bezahle(L.kasse, p, { grund: name })) return { ok: false, grund: 'kein_geld' };
+      x.bestand -= 1; x.verkauft += 1; x.heute += 1; L.z.umsatz_pf += p; return { ok: true, pf: p };
+    }
+    // AUSBAU-A Ende
     // ---------- Prüfung, Kennzahlen, Gleichlauf ----------
     pruefe() {
       let nf = 0, neg = 0; for (const L of this.laeden.values()) { nf += L.nachfrage; for (const x of L.ware) if (x.bestand < 0) neg++; }

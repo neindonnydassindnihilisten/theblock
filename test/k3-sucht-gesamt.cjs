@@ -71,9 +71,10 @@ const vor = (T, l) => { T.W.spieler.x = l.tuer[0]; T.W.spieler.y = l.tuer[1]; };
   const f = [];
   const T = welt(); if (!T.Su) f.push('Fall leer'); else {
     spielmin(T, 1); for (const k of ['MB', 'MT', 'TX']) { if (!T[k]) { f.push('Fall leer: ' + k); continue; } const alt = T[k].fahrt; T[k].fahrt = { platzhalter: 1 }; const r = T.Su.rauche(); T[k].fahrt = alt; if (r.ok || r.grund !== 'unterwegs') f.push(k + ' Fahrgast: ' + JSON.stringify(r)); }
-    T.auto = { id: 'A1', farbe: 0, v: 5 }; const r = T.Su.rauche(); T.auto = null; if (!ok(r)) f.push('im eigenen Auto: ' + JSON.stringify(r));
+    T.auto = { id: 'A1', farbe: 0, v: 5 }; const r = T.Su.rauche(); const K = offenerKiosk(T); let q = null; if (K) { vor(T, K); T.Su.kippen = 0; q = T.Su.kaufe(K.id); } T.auto = null; if (!ok(r)) f.push('im eigenen Auto rauchen: ' + JSON.stringify(r)); if (!q || q.ok || q.grund !== 'im_auto') f.push('im eigenen Auto kaufen: ' + JSON.stringify(q));
+    { const K2 = offenerKiosk(T); if (K2) { vor(T, K2); T.Su.kippen = 0; const ag = T.Q.drin; T.Q.drin = { art: 'unterschlupf', id: 'gs' }; const d = T.Su.kaufe(K2.id); T.Q.drin = ag; if (d.ok || d.grund !== 'drinnen') f.push('drinnen kaufen: ' + JSON.stringify(d)); } }
   }
-  pruef(PRUEF[2], !f.length, f.length ? 'FEHLER ' + f.join(' · ') : 'im eigenen Auto rauchen; als Fahrgast in Bus, Bahn, Taxi nicht');
+  pruef(PRUEF[2], !f.length, f.length ? 'FEHLER ' + f.join(' · ') : 'im eigenen Auto rauchen, aber nicht kaufen; drinnen nicht kaufen; als Fahrgast in Bus, Bahn, Taxi nicht rauchen');
 }
 // ---------- GS4 Gleichlauf und unberührt ----------
 {
@@ -91,6 +92,8 @@ const MU = [
   ['GS1 Türen der Läden fehlen', 'betriebe: T.Be || null, laeden: D.k3w,', 'betriebe: T.Be || null, laeden: null,'],
   ['GS2 Gewahrsam nicht verbunden', 'gewahrsam: () => Boolean(T.Q && T.Q.gewahrsam),', 'gewahrsam: () => false,'],
   ['GS3 Fahrgast zählt nicht', 'unterwegs: () => Boolean((T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt) || (T.TX && T.TX.fahrt)) });', 'unterwegs: () => false });'],
+  ['GS3 eigenes Auto nicht verbunden', 'auto: () => Boolean(T.auto), drin:', 'auto: () => false, drin:'],
+  ['GS3 drinnen nicht verbunden', 'drin: () => Boolean(T.Q && T.Q.drin),\n', 'drin: () => false,\n'],
   ['GS3 eigenes Auto zählt als Fahrgast', 'unterwegs: () => Boolean((T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt) || (T.TX && T.TX.fahrt)) });', 'unterwegs: () => Boolean(T.auto || (T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt) || (T.TX && T.TX.fahrt)) });']
 ];
 if (!MUT && !A_.includes('--ohne-gegenproben') && !arg('--gesamt')) {
