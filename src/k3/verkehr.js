@@ -685,9 +685,10 @@
           const w0 = [konst(a)], wan = anfahren(a, ca); if (wan) w0.push(wan);
           const r0 = trifft(w0); if (!r0.ta && !r0.tx) continue;
           // wer wartet: ragt nur a (und kann noch halten), wartet a – der Gegenverkehr hat Vorrang; ist x schon drin oder kann nicht mehr halten, wartet a;
-          // ragen beide und können beide noch halten (oder sind beide drin): der längere wartet, gleich lang: die höhere Nummer
+          // haben beide eine Zone vor sich und können beide noch halten (oder sind beide drin): der längere wartet, gleich lang: die höhere Nummer – gleich, in wessen Zone
+          // sie sich berühren würden (gemessen 29.11., Richtung 117/116: zwei 12-m-Wagen, jeder sah die Berührung nur in seiner Zone, beide warteten)
           const cxv = this.ggLage(x, true) || cx, aF = fest(a, cav, na), xF = fest(x, cxv, nx), vorA = a.l < x.l || (a.l === x.l && a.nr < x.nr);
-          const gibt = r0.tx && xF ? !(r0.ta && aF && vorA) : (r0.ta && !aF && !(r0.tx && !xF && vorA));
+          const gibt = na && nx && aF === xF ? !vorA : r0.tx && xF ? !(r0.ta && aF && vorA) : (r0.ta && !aF);
           if (!gibt) continue;
           // stehen beide, fährt nach der Geduld (Fahrstil) der, der wegen dieser Regel länger wartet (gleich lange bis gleich_s: kleinere Nummer) – verkehr.md Regel 8 „stehen alle,
           // fährt einer“. Auch wenn der andere aus einem anderen Grund steht (gemessen 29.11., Richtung 802/801: der lange Wagen stand drin an der Linie, weil das Heck des Wartenden

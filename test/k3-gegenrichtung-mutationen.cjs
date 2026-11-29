@@ -2,13 +2,13 @@
 // je Zeile [Name, Datei in src/k3 (Kopie), Stelle, Ersatz, Prüfungen]. Jede Stelle muss genau einmal im Kern vorkommen; jede Mutation muss mindestens eine der genannten Prüfungen rot machen
 // (je Regel und je Zahl der Regel eine). Eine grüne Gegenprobe vor dem Streichen ohne Einschränkung gegen alle Prüfungen laufen lassen (LB31).
 'use strict';
-const GIBT = 'const gibt = r0.tx && xF ? !(r0.ta && aF && vorA) : (r0.ta && !aF && !(r0.tx && !xF && vorA));';
+const GIBT = 'const gibt = na && nx && aF === xF ? !vorA : r0.tx && xF ? !(r0.ta && aF && vorA) : (r0.ta && !aF);';
 const FEST = 'const fest = (c, cl, n) => !!n && (cl.pos >= n[0] || !this.kannHalten(c, n[0] - cl.pos));';
 const VORA = 'vorA = a.l < x.l || (a.l === x.l && a.nr < x.nr);';
 const GEDULD = 'if (a.v < GG.steh_v && x.v < GG.steh_v && wa > geduld && ';
 module.exports = [
   ['M1 Regel aus (keiner wartet)', 'verkehr.js', '{ const gg = this.gegenspur(a); if (gg) f.ggBrems = gg; }', '{ }', 'G1,G2,G5'],
-  ['M2 Vorrang umgekehrt (der Gegenverkehr wartet)', 'verkehr.js', GIBT, 'const gibt = (r0.ta || r0.tx) && !(r0.tx && xF ? !(r0.ta && aF && vorA) : (r0.ta && !aF && !(r0.tx && !xF && vorA)));', 'G3'],
+  ['M2 Vorrang umgekehrt (der Gegenverkehr wartet)', 'verkehr.js', GIBT, 'const gibt = (r0.ta || r0.tx) && !(na && nx && aF === xF ? !vorA : r0.tx && xF ? !(r0.ta && aF && vorA) : (r0.ta && !aF));', 'G3'],
   ['M3 nie „schon drin oder kann nicht halten“', 'verkehr.js', FEST, 'const fest = () => false;', 'G7,G14'],
   ['M4 „kann nicht mehr halten“ zählt nicht (nur drin)', 'verkehr.js', ' || !this.kannHalten(c, n[0] - cl.pos));', ');', 'G7'],
   ['M5 „schon drin“ zählt nicht (nur kann nicht halten)', 'verkehr.js', '!!n && (cl.pos >= n[0] || ', '!!n && (false || ', 'G7,G14'],

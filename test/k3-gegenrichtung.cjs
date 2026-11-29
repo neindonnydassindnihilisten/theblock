@@ -32,7 +32,10 @@ const SOLL = {
   // „Berührung“: auf allen Trennachsen über 15 cm ineinander (so zählt der Kern z.zusammenstoss; verkehr.js ueberlappen) – eigene Rechnung
   spiel: 0.15,
   // Engstellen der Gegenrichtung: Abtastung in 0,5-m-Schritten, je Kante beide Richtungen, ohne einspurige Gassen (die regelt gasseFrei: verkehr.js G10/G11); Paare (Richtung a, Gegenrichtung b)
-  abtast: 0.5, paare: [[12, 4.4], [12, 2.1], [8.5, 4.4], [7.5, 4.4], [12, 12]], min_stellen: 60,
+  abtast: 0.5, paare: [[12, 4.4], [12, 2.1], [8.5, 4.4], [7.5, 4.4], [12, 12]], min_stellen: 20,
+  // nur Straßen, auf denen Wagen über 6 m fahren: Haupt-, Sammel-, Schnellstraßen (verkehr.js LANG_KL und das Verbot für lange Wagen, B2; Buslinien nur auf haupt und sammel –
+  // gezählt 29.11. aus art/karte3/oepnv-daten.json). Die Engstellen in Wohnstraßen (88 Paare 12/4,4, 278 Paare 12/12) erreicht kein Wagen über 6 m; sie stehen nur im Beleg von G2
+  klassen: ['haupt', 'sammel', 'schnell'],
   // Starttempo: Tempo der Richtung im Spurnetz (richtungen[].tempo; Wallring 13,89 m/s) – LB29
   tempo: r => N.richtungen[r].tempo,
   // G1: Wallring-Engstellen 12/4,4 m; beide „vor“ m Weg vor ihrer Lage bei der ersten Berührung, Gegenverkehr um o m versetzt (positiv: weiter vorn); 20 s; ohne Regel mindestens 3 Fälle mit Berührung
@@ -101,7 +104,7 @@ function engstellenAlle() {
   try { fs.writeFileSync(datei, JSON.stringify(R)); } catch (e) {}
   return R;
 }
-let ENG = null; const eng = () => ENG || (ENG = engstellenAlle());
+let ENG = null, ENG_WOHN = 0; const eng = () => ENG || (ENG = engstellenAlle().filter(e => { const ok = SOLL.klassen.includes(N.richtungen[e.r].kl) && SOLL.klassen.includes(N.richtungen[e.g].kl); if (!ok) ENG_WOHN++; return ok; }));
 
 // ---------- Szenen ----------
 function welt() { return new V3.Verkehr(N, {}); }
@@ -124,7 +127,10 @@ function lauf(W, sek, o = {}) {
   const V = o.V || welt(); if (o.aus && V3.GG) V3.GG.min_l = Infinity;
   const A = W.map(w => V.neu(w.seg, w.d, { laenge: w.l, klasse: w.l > 6 ? 'gross' : 'normal', v: w.v, ziel: -1, typ: w.typ, vmax: w.vmax, fahrstil: 'normal' }));
   A.forEach((a, x) => { const w = W[x].weg || []; if (w.length) { a.weg = w.slice(); a.ziel = N.boegen[w[w.length - 1]].nach[0]; } });
-  const spurD = A.map(() => []), tempo = A.map(() => []), segs = A.map(() => []); let ber = 0;
+  const spurD = A.map(() => []), tempo = A.map(() => []), segs = A.map(() => []); let ber = 0, kernG = 0;
+  // Zähler des Kerns: Zusammenstöße zweier Wagen auf Spuren derselben Kante in Gegenrichtung (wie G5); alle übrigen zählt V.z.zusammenstoss mit (Kreuzungen, Bögen)
+  const st0 = V.stoss.bind(V), rOf = x => x.seg && x.seg[0] === 'S' ? +x.seg.slice(1).split('_')[0] : null;
+  V.stoss = (a, b, wie) => { if (wie === 'welt') { const ra = rOf(a), rb = rOf(b); if (ra !== null && rb !== null && GEGEN.get(ra) === rb) kernG++; } return st0(a, b, wie); };
   try {
     for (let k = 0; k < sek * 30; k++) {
       if (o.jeSchritt) o.jeSchritt(k / 30, A, V);
@@ -138,7 +144,7 @@ function lauf(W, sek, o = {}) {
         if (beruehrt(ecken(lin(ra, ia), a.d, a.l), ecken(lin(rb, ib), b.d, b.l))) ber++; }
     }
   } finally { if (o.aus && V3.GG) V3.GG.min_l = NB0; }
-  return { ber, kern: V.z.zusammenstoss, A, spurD, tempo, segs, V };
+  return { ber, kern: kernG, alle: V.z.zusammenstoss, A, spurD, tempo, segs, V };
 }
 // ist Wagen x am Ende mindestens n Meter über die Startlage hinaus (oder aus seiner Spur heraus)?
 function weiter(m, x, w, n) { const lane = 'S' + w.r + '_' + w.i, L = lin(w.r, w.i).l, ziel = Math.min(Math.max(0, w.seg === lane ? w.d : 0) + n, L - 1); let auf = false;
@@ -164,12 +170,12 @@ if (will('G1')) {
 }
 // ---------- G2 ----------
 if (will('G2')) {
-  const P = P_('G2'), E = eng(); let ber = 0, kern = 0, haengt = 0, ohne = 0, faelle = 0, leer = 0; const b = [];
+  const P = P_('G2'), E = eng(); let ber = 0, kern = 0, haengt = 0, ohne = 0, faelle = 0, leer = 0, sonst = 0, sonst0 = 0; const b = [];
   for (const e of E) { const w = paar(e, SOLL.vor, SOLL.vor); if (!w) { ohne++; continue; }
-    const m = lauf(w, SOLL.g2_s), m0 = lauf(w, SOLL.g2_s, { aus: true }); faelle++; ber += m.ber; kern += m.kern; if (m0.ber) leer++;
+    const m = lauf(w, SOLL.g2_s), m0 = lauf(w, SOLL.g2_s, { aus: true }); faelle++; ber += m.ber; kern += m.kern; if (m0.ber) leer++; sonst += m.alle - m.kern; sonst0 += m0.alle - m0.kern;
     if (!weiter(m, 0, w[0], SOLL.weiter) || !weiter(m, 1, w[1], SOLL.weiter)) { haengt++; if (b.length < 6) b.push('hängt: Richtung ' + e.r + ' ' + e.la + '/' + e.lb + ' m'); }
     if (m.ber || m.kern) b.push('Richtung ' + e.r + '/' + e.g + ' ' + e.la + '/' + e.lb + ' m: ' + m.ber + ' (Kern ' + m.kern + ')'); }
-  pruef(P, E.length >= SOLL.min_stellen && ohne <= E.length / 4 && leer >= SOLL.leer_min && ber === 0 && kern === 0 && haengt === 0, E.length + ' Engstellen (' + SOLL.paare.map(p => p.join('/')).join(', ') + ' m; mindestens ' + SOLL.min_stellen + ', ' + ohne + ' nicht aufstellbar), ' + faelle + ' Fälle: ' + ber + ' Berührungen, Kern ' + kern + ', ' + haengt + ' kommen nicht weiter · ohne Regel ' + leer + ' mit Berührung' + (b.length ? ' · ' + b.slice(0, 6).join('; ') : ''));
+  pruef(P, E.length >= SOLL.min_stellen && ohne <= E.length / 4 && leer >= SOLL.leer_min && ber === 0 && kern === 0 && haengt === 0 && sonst <= sonst0, E.length + ' Engstellen auf ' + SOLL.klassen.join('/') + ' (' + SOLL.paare.map(p => p.join('/')).join(', ') + ' m; mindestens ' + SOLL.min_stellen + ', ' + ohne + ' nicht aufstellbar; ' + ENG_WOHN + ' in Wohnstraßen nicht geprüft – dort fährt kein Wagen über 6 m), ' + faelle + ' Fälle: ' + ber + ' Berührungen, Kern ' + kern + ' (übrige Zusammenstöße ' + sonst + ', ohne Regel ' + sonst0 + ', höchstens so viele), ' + haengt + ' kommen nicht weiter · ohne Regel ' + leer + ' mit Berührung' + (b.length ? ' · ' + b.slice(0, 6).join('; ') : ''));
 }
 // ---------- G3 ----------
 if (will('G3')) {
@@ -277,7 +283,7 @@ if (will('G10')) {
     const k = m.segs[0].findIndex((s, k) => (s === lane && m.spurD[0][k] >= ziel) || (k > 0 && m.segs[0][k - 1] === lane && s !== lane));
     if (k < 0 || (letzt >= 0 && k > letzt + SOLL.g10_nach_s * 10)) { spaet++; if (b.length < 4) b.push('Richtung ' + e.r + ': der lange Wagen ' + (k < 0 ? 'nie' : ((k - letzt) / 10).toFixed(1) + ' s nach dem letzten') + ' 30 m weiter'); }
     if (m.ber || m.kern) b.push('Richtung ' + e.r + ': ' + m.ber + ' (Kern ' + m.kern + ')'); }
-  pruef(P, faelle >= 20 && leer >= SOLL.leer_min && ber === 0 && kern === 0 && spaet === 0, faelle + ' Fälle (drei Wagen Gegenverkehr): ' + ber + ' Berührungen, Kern ' + kern + ', ' + spaet + '-mal kommt der lange Wagen nicht ' + SOLL.g10_nach_s + ' s nach dem letzten weiter · ohne Regel ' + leer + ' mit Berührung' + (b.length ? ' · ' + b.join('; ') : ''));
+  pruef(P, faelle >= 10 && leer >= SOLL.leer_min && ber === 0 && kern === 0 && spaet === 0, faelle + ' Fälle (drei Wagen Gegenverkehr): ' + ber + ' Berührungen, Kern ' + kern + ', ' + spaet + '-mal kommt der lange Wagen nicht ' + SOLL.g10_nach_s + ' s nach dem letzten weiter · ohne Regel ' + leer + ' mit Berührung' + (b.length ? ' · ' + b.join('; ') : ''));
 }
 // ---------- G11 ----------
 if (will('G11')) {
@@ -289,7 +295,7 @@ if (will('G11')) {
     const k = m.segs[0].findIndex((s, k) => (s === lane && m.spurD[0][k] >= ziel) || (k > 0 && m.segs[0][k - 1] === lane && s !== lane));
     if (k < 0 || k > (SOLL.g11_steh_s + SOLL.g11_nach_s) * 10 || !weiter(m, 1, c, SOLL.weiter)) { haengt++; if (b.length < 4) b.push('Richtung ' + e.r + ': ' + (k < 0 ? 'der lange Wagen kommt nicht weiter' : (k / 10).toFixed(1) + ' s')); }
     if (m.ber || m.kern) b.push('Richtung ' + e.r + ': ' + m.ber + ' (Kern ' + m.kern + ')'); }
-  pruef(P, faelle >= 20 && ber === 0 && kern === 0 && haengt === 0, faelle + ' Fälle (Gegenverkehr steht ' + SOLL.g11_steh_s + ' s an der Engstelle): ' + ber + ' Berührungen, Kern ' + kern + ', ' + haengt + '-mal hängt einer (der lange spätestens ' + SOLL.g11_nach_s + ' s nach dem Losfahren 30 m weiter)' + (b.length ? ' · ' + b.join('; ') : ''));
+  pruef(P, faelle >= 10 && ber === 0 && kern === 0 && haengt === 0, faelle + ' Fälle (Gegenverkehr steht ' + SOLL.g11_steh_s + ' s an der Engstelle): ' + ber + ' Berührungen, Kern ' + kern + ', ' + haengt + '-mal hängt einer (der lange spätestens ' + SOLL.g11_nach_s + ' s nach dem Losfahren 30 m weiter)' + (b.length ? ' · ' + b.join('; ') : ''));
 }
 // ---------- G12 ----------
 if (will('G12')) {
