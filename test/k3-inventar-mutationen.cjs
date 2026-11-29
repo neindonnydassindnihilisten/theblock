@@ -183,14 +183,12 @@ module.exports = [
   ['Sturmhaube ersetzt die Kleidung (Fassung 3)', K, "Object.assign({}, m, { vermummt: true })", "Object.assign({}, m, { kleidung: 'vermummt', vermummt: true })"],
   ['Grenze je Stück statt für die Summe', K, "(this.beute_pf() >= this.R.beute_gross_pf ||", "(x.wert_pf >= this.R.beute_gross_pf ||"],
   ['Summe ohne die Grenze genau', K, "(this.beute_pf() >= this.R.beute_gross_pf ||", "(this.beute_pf() > this.R.beute_gross_pf ||"],
-  ['Summe zählt auch Werkzeug', K, "for (const x of this.getragen) if (x.d === 'beute') s += x.wert_pf; return s;", "for (const x of this.getragen) s += x.wert_pf || 0; return s;"],
   ['Summe nur des ersten Stücks', K, "for (const x of this.getragen) if (x.d === 'beute') s += x.wert_pf; return s;", "for (const x of this.getragen) if (x.d === 'beute') return x.wert_pf; return s;"],
   ['schweres Stück zählt nicht', K, " || x.kg > this.R.beute_klein_kg + 1e-9); }", "); }"],
   ['schweres Stück ab genau 2 kg', K, "x.kg > this.R.beute_klein_kg + 1e-9", "x.kg >= this.R.beute_klein_kg - 1e-9"],
   z('kleine Beute bis 2,1 kg', "    beute_gross_pf: 500000, beute_klein_kg: 2,", 'beute_klein_kg: 2', 'beute_klein_kg: 2.1'), z('kleine Beute bis 1,9 kg', "    beute_gross_pf: 500000, beute_klein_kg: 2,", 'beute_klein_kg: 2', 'beute_klein_kg: 1.9'),
   ['Beute dazu: Ablehnung bleibt drin', K, "      if (v) this.getragen.pop(); return v;", '      return v;'],
   ['Beute dazu ohne Tasche-Prüfung', K, "if (!this.tasche && this.getragen.some(y => this.gross_beute(y))) v = 'braucht_tasche';", "if (false) v = 'braucht_tasche';"],
-  ['Beute dazu: Tasche-Prüfung nur am neuen Stück', K, "if (!this.tasche && this.getragen.some(y => this.gross_beute(y))) v = 'braucht_tasche';", "if (!this.tasche && this.gross_beute(x)) v = 'braucht_tasche';"],
   ['holen: Beute bleibt in der Ablage', K, "if (v) return this.nein(v); L.splice(i, 1); }", "if (v) return this.nein(v); }"],
   ['holen: Beute doppelt', K, "if (v) return this.nein(v); L.splice(i, 1); }", "if (v) return this.nein(v); L.splice(i, 1); this.getragen.push(Object.assign({}, this.getragen[this.getragen.length - 1])); }"],
   ['Beschreibung im Auto mit Werkzeug', K, "sichtbar: a ? [] : this.sichtbar(),", 'sichtbar: this.sichtbar(),'],
@@ -204,3 +202,7 @@ module.exports = [
 //  – Blöcke in fremden Kernen (Arten in npc.js, Schwere in polizei.js, Haken in polizei2.js): der Prüfmodus tauscht nur inventar.js; ihre Werte prüft I5 direkt gegen die eigene Tabelle (SOLL.art, SOLL.polizei_schwere), den Haken I4 (echte Festnahme).
 //  – Munition ohne Gewicht: eine Packung wiegt unter 1 kg; nicht gezählt (Bauzettel, Fassung 2).
 //  – „drinnen in Gewahrsam“ (Lauf 6, Nachlauf): Polizei II setzt bei der Festnahme drin = null – drinnen und Gewahrsam zugleich gibt es nicht; die Bedingung bleibt als Sicherung, gleichwertig im Verhalten.
+// Fassung 4, nach dem vollen Lauf (Lauf 8, 244 von 248) gestrichen als gleichwertig (F72a):
+//  – „Summe zählt auch Werkzeug“ (s += x.wert_pf || 0): Werkzeug und Tasche tragen kein wert_pf – derselbe Wert.
+//  – „Beute dazu: Tasche-Prüfung nur am neuen Stück“: gross_beute hängt an der Summe aller Beute (dann ist das neue Stück selbst groß) oder am Gewicht des Stücks;
+//    ein schweres Stück ohne Tasche kann es vorher nicht geben (beute_dazu lässt es nicht zu, pruefe() meldet es) – derselbe Ausgang.

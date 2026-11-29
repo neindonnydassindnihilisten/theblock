@@ -26,7 +26,7 @@ const SOLL = {
   sortiment: { baumarkt: ['brecheisen', 'bolzenschneider', 'bohrmaschine', 'sturmhaube', 'handschuhe', 'seil', 'tasche'], elektro: ['bohrmaschine'],
     pfandhaus: ['brecheisen', 'bolzenschneider', 'bohrmaschine', 'sturmhaube', 'tasche', 'handschuhe'], hafenkneipe: ['sturmhaube', 'handschuhe'] },
   unter_der_hand: ['pfandhaus', 'hafenkneipe'], baumarkt: 'L001', hehler_id: 'L145', waffen_id: 'L007', elektro_id: 'L081',
-  meile: { x: 500, y: 1615 }, runden_je_s: 30, tag: 86400, alt: '5c7009a', alt_je: { 'src/k3/szenen.js': '40b3469' },   // Lauf 7: szenen.js Fassung 3 (Ort 100 m) – gegen diesen Stand gleich
+  meile: { x: 500, y: 1615 }, runden_je_s: 30, tag: 86400, alt: '5c7009a', alt_je: { 'src/k3/szenen.js': '273af8b', 'src/k3/crews.js': '273af8b' },   // Lauf 7: szenen.js Fassung 3 (Ort 100 m); Lauf 8: szenen.js Fassung 4, crews.js Fassung 3 – gegen diesen Stand gleich
   unberuehrt: ['src/k3/fundament.js', 'src/k3/geld.js', 'src/k3/fuss.js', 'src/k3/leute.js', 'src/k3/npc2.js', 'src/k3/leben.js', 'src/k3/nahkampf.js',
     'src/k3/schuss.js', 'src/k3/kampfreaktion.js', 'src/k3/crews.js', 'src/k3/szenen.js', 'src/k3/wirtschaft.js', 'src/k3/gesamt.js', 'src/k3/fahren.js', 'src/k3/verkehr.js',
     'tools/welt_motor.html', 'dist/der-block-karte3.html'],
@@ -277,12 +277,14 @@ versuch(2, () => { (() => {
   // Fassung 4 (zweiter Prüfer über Fassung 3, Befund 12): Tasche ablegen, wenn die große Beute nicht das erste Stück ist; mit nur kleiner Beute geht es; große Beute holen an der Platz- und Gewichtsgrenze; kleines Stück holen, das die Summe über die Grenze bringt
   (() => { const T = welt(); schritte(T, 1); const S = T.Q.D.unterschlupfe[0]; vor(T, S); const I = T.I; I.tasche = true; I.packe_beute('klein', 1, 100); I.packe_beute('gross', 1, SOLL.beute_gross_pf);
     const z0 = zust(T), r = I.lege_ab('tasche'); if (r.ok || r.grund !== 'braucht_tasche') f.push('Tasche weg, große Beute an zweiter Stelle: ' + JSON.stringify(r)); if (zust(T) !== z0) f.push('Tasche weg (zweite Stelle) ändert den Zustand');
+    { I.getragen.unshift({ d: 'handschuhe' }); const z5 = zust(T), r7 = I.lege_ab('tasche'); if (r7.ok || r7.grund !== 'braucht_tasche') f.push('Tasche weg, Werkzeug vorn, große Beute dahinter: ' + JSON.stringify(r7)); if (zust(T) !== z5) f.push('Tasche weg (Werkzeug vorn) ändert den Zustand'); I.getragen.shift(); }
     I.lege_ab('beute', 1); const r2 = I.lege_ab('tasche'); if (!r2.ok || I.tasche) f.push('Tasche weg mit nur kleiner Beute: ' + JSON.stringify(r2));
     // das kleine Stück (1 DM) bringt die Summe mit dem abgelegten großen nicht – aber holen wir das große ohne Tasche: abgelehnt; holen wir es mit voller Tasche: kein Platz
     const z1 = zust(T), r3 = I.hole('beute', 0); if (r3.ok || r3.grund !== 'braucht_tasche') f.push('große Beute ohne Tasche geholt: ' + JSON.stringify(r3)); if (zust(T) !== z1) f.push('holen braucht_tasche ändert den Zustand');
     I.hole('tasche'); for (let k = 0; k < SOLL.plaetze_tasche - 1; k++) I.getragen.push({ d: 'handschuhe' }); const z2 = zust(T), r4 = I.hole('beute', 0); if (r4.ok || r4.grund !== 'kein_platz') f.push('große Beute in volle Tasche: ' + JSON.stringify(r4) + ' (belegt ' + I.belegt() + ')'); if (zust(T) !== z2) f.push('kein_platz (holen) ändert den Zustand');
     I.getragen = I.getragen.filter(x => x.d !== 'handschuhe'); T.Q.inventar.ware = Math.round((SOLL.max_kg - SOLL.dinge.tasche.kg - 1 - 0.5) / SOLL.ware_kg); const z3 = zust(T), r5 = I.hole('beute', 0); if (r5.ok || r5.grund !== 'zu_schwer') f.push('große Beute über 30 kg geholt: ' + JSON.stringify(r5) + ' (' + kg(T) + ' kg)'); if (zust(T) !== z3) f.push('zu_schwer (holen) ändert den Zustand');
-    T.Q.inventar.ware = 0; const r6 = I.hole('beute', 0); if (!r6.ok || I.belegt() !== 2) f.push('große Beute mit Tasche geholt: ' + JSON.stringify(r6) + ', Plätze ' + I.belegt()); })();
+    T.Q.inventar.ware = 0; const n0 = I.lager(S.id).length, r6 = I.hole('beute', 0); if (!r6.ok || I.belegt() !== 2) f.push('große Beute mit Tasche geholt: ' + JSON.stringify(r6) + ', Plätze ' + I.belegt());
+    if (I.lager(S.id).length !== n0 - 1 || I.lager(S.id).some(x => x.d === 'beute')) f.push('geholte Beute liegt noch in der Ablage: ' + JSON.stringify(I.lager(S.id))); })();
   (() => { const T = welt(); schritte(T, 1); const S = T.Q.D.unterschlupfe[0]; vor(T, S); const I = T.I; I.packe_beute('a', 1, 300000); I.lege_ab('beute'); I.packe_beute('b', 1, 300000);
     const z0 = zust(T), r = I.hole('beute'); if (r.ok || r.grund !== 'braucht_tasche') f.push('kleines Stück, Summe über der Grenze, ohne Tasche geholt: ' + JSON.stringify(r)); if (zust(T) !== z0) f.push('Summe beim Holen ändert den Zustand'); })();
   // Ablage: Wand (auch nur in eine Richtung) und Sperren auch beim Ablegen (Auto, Gewahrsam)
