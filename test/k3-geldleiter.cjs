@@ -173,7 +173,9 @@ function still() {
 // ---------- Lauf ----------
 const t_ms = Date.now();
 const klasse = { arbeit: 'sauber', tagelohn: 'schwarz', pfand: 'sauber', musik: 'schwarz', fund: 'sauber', telefon: 'schwarz', ware: 'schwarz', ueberfall: 'schwarz', schutzgeld: 'schwarz' };
-for (const k of Object.keys(AB)) miss(k, klasse[k], SOLL.dauer_h[k], AB[k], k === 'ware' ? { start_dm: SOLL.ware_start_dm, start_art: 'w' } : {});
+// --wege a,b: nur diese Wege (Fehlersuche; die Prüfungen sind dann nicht vollständig)
+const NURW = arg('--wege') ? arg('--wege').split(',') : null;
+for (const k of Object.keys(AB).filter(k => !NURW || NURW.includes(k))) miss(k, klasse[k], SOLL.dauer_h[k], AB[k], k === 'ware' ? { start_dm: SOLL.ware_start_dm, start_art: 'w' } : {});
 const ST = still();
 log('  · still: ' + JSON.stringify(ST));
 // Klasse nach dem Geld, das wirklich ankam (Messung, nicht Annahme)
