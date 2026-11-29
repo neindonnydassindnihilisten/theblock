@@ -201,7 +201,7 @@ versuch(3, () => { (() => {
     if (JSON.stringify(T.I.lager(S.id).map(x => x.d)) !== '["seil"]') f.push('Abgelegtes eingezogen: ' + JSON.stringify(T.I.lager(S.id))); void S0; })();
   // ohne Inventar ist die Festnahme wie vorher: dieselben Felder in eingezogen
   (() => { const T = welt({ ohneI: true }); schritte(T, 1); T.Q.inventar.waffen.push('pistole'); T.Q.festnahme(); const ez = T.Q.gewahrsam && T.Q.gewahrsam.eingezogen; if (!ez) { f.push('ohne Inventar: Fall leer'); return; }
-    if (JSON.stringify(Object.keys(ez).sort()) !== JSON.stringify(['liste', 'uniform', 'ware', 'waffen'])) f.push('ohne Inventar: eingezogen ' + JSON.stringify(Object.keys(ez))); })();
+    if (JSON.stringify(Object.keys(ez).sort()) !== JSON.stringify(['liste', 'uniform', 'waffen', 'ware'])) f.push('ohne Inventar: eingezogen ' + JSON.stringify(Object.keys(ez))); })();
   // Tod über Leben: Getragenes weg (eine Runde später), Abgelegtes bleibt
   (() => { const T = welt(); geld(T, 2000); offen(T, B); vor(T, B); schritte(T, 1); for (const d of ['brecheisen', 'sturmhaube', 'tasche']) T.I.kaufe(d); T.I.setze_auf(); const S = T.Q.D.unterschlupfe[0]; vor(T, S); T.I.lege_ab('brecheisen');
     const r = T.L.schaden(500, 'schuss'); if (!r || !r.tot) { f.push('Tod: Fall leer ' + JSON.stringify(r)); return; } schritte(T, 2);
@@ -220,7 +220,7 @@ versuch(4, () => { (() => {
     const e0 = T.ev.length; schritte(T, 3); if (evs(T, 'verdaechtig', e0).length) f.push('Sturmhaube in der Tasche: verdächtig');
     const e1 = T.ev.length, r = T.I.setze_auf(); if (!r.ok || !T.I.auf) { f.push('aufsetzen: ' + JSON.stringify(r)); return; } schritte(T, 2); let E = evs(T, 'verdaechtig', e1);
     const s = sp(T); if (E.length !== 1 || E[0].von !== 'spieler' || E[0].reichweite !== 0 || Math.abs(E[0].x - s.x) > 1e-9 || Math.abs(E[0].y - s.y) > 1e-9 || !(E[0].daten.was || []).includes('sturmhaube')) f.push('erstes Ereignis: ' + JSON.stringify(E.map(e => [e.von, e.reichweite, e.daten])));
-    schritte(T, rd(SOLL.verdacht_s) - 3); if (evs(T, 'verdaechtig', e1).length !== 1) f.push('vor 30 s schon ' + evs(T, 'verdaechtig', e1).length); schritte(T, 2); if (evs(T, 'verdaechtig', e1).length !== 2) f.push('nach 30 s ' + evs(T, 'verdaechtig', e1).length + ' Ereignisse');
+    schritte(T, rd(SOLL.verdacht_s) - 3); if (evs(T, 'verdaechtig', e1).length !== 1) f.push('vor 30 s schon ' + evs(T, 'verdaechtig', e1).length); schritte(T, 3); if (evs(T, 'verdaechtig', e1).length !== 2) f.push('nach 30 s ' + evs(T, 'verdaechtig', e1).length + ' Ereignisse');
     const r2 = T.I.setze_ab(); if (!r2.ok || T.I.auf) f.push('absetzen: ' + JSON.stringify(r2)); const e2 = T.ev.length; schritte(T, rd(SOLL.verdacht_s * 2)); if (evs(T, 'verdaechtig', e2).length) f.push('nach dem Absetzen verdächtig');
     // wieder auf: sofort (die Zeit fängt neu an)
     const e3 = T.ev.length; T.I.setze_auf(); schritte(T, 2); if (evs(T, 'verdaechtig', e3).length !== 1) f.push('wieder auf: ' + evs(T, 'verdaechtig', e3).length); })();
@@ -231,12 +231,14 @@ versuch(4, () => { (() => {
     if (!T.I.kaufe('tasche').ok) { f.push(d + ': Tasche nicht gekauft'); return; } schritte(T, 1); const e1 = T.ev.length; schritte(T, rd(SOLL.verdacht_s) + 3); if (evs(T, 'verdaechtig', e1).length) f.push(d + ' mit Tasche verdächtig'); })();
   // nicht im Auto, nicht gesperrt (drinnen, Gewahrsam) – und sofort, sobald das vorbei ist
   for (const [name, an, aus] of [['im Auto', T => { T.auto = { id: 'x' }; }, T => { T.auto = null; }], ['gesperrt', T => { T.L.gesperrt = () => 'drinnen'; }, T => { T.L.gesperrt = () => null; }]]) (() => {
-    const T = welt(); if (!mit(T, ['sturmhaube'])) { f.push(name + ': Fall leer'); return; } an(T); T.I.setze_auf(); const e0 = T.ev.length; schritte(T, rd(SOLL.verdacht_s) + 3); if (evs(T, 'verdaechtig', e0).length) f.push(name + ': verdächtig');
+    const T = welt(); if (!mit(T, ['sturmhaube'])) { f.push(name + ': Fall leer'); return; } T.I.setze_auf(); an(T); const e0 = T.ev.length; schritte(T, rd(SOLL.verdacht_s) + 3); if (evs(T, 'verdaechtig', e0).length) f.push(name + ': verdächtig');
     aus(T); const e1 = T.ev.length; schritte(T, 2); if (evs(T, 'verdaechtig', e1).length !== 1) f.push(name + ' vorbei: ' + evs(T, 'verdaechtig', e1).length + ' Ereignisse'); })();
   // ein Läufer in 15 m mit Sicht sieht es; Polizei I hat danach die Tat
-  (() => { const T = welt({ leute: 1.5, dichte: 1 }); schritte(T, rd(3)); if (!mit(T, ['sturmhaube'])) { f.push('Zeugen: Fall leer'); return; } const s = sp(T); let m = null;
-    for (const q of T.F.leute) { const p = T.F.lage(q), d = Math.hypot(p.x - s.x, p.y - s.y); if (d > 4 && d < 15 && T.N.frei(p.x, p.y, s.x, s.y)) { m = q; break; } }
-    for (const q of T.F.gehwege) { if (m) break; const d = Math.hypot(q.x - s.x, q.y - s.y); if (d > 6 && d < 14 && T.N.frei(q.x, q.y, s.x, s.y)) { m = T.F.neu(q.i, q.l / 2, true); m.v = 0; } }
+  (() => { const T = welt({ leute: 1.5, dichte: 1 }); schritte(T, rd(3)); if (!mit(T, ['sturmhaube'])) { f.push('Zeugen: Fall leer'); return; } const s = sp(T); s.x = SOLL.meile.x; s.y = SOLL.meile.y; schritte(T, 1); let m = null;
+    // ein Läufer auf einem geraden Gehwegstück nahe der Meile, der Spieler 8 m weiter auf demselben Stück (freie Sicht geprüft)
+    for (const q of T.F.gehwege.filter(q => q.l >= 12 && (!T.F.K[q.i] || T.F.K[q.i][2] === 'gehweg')).sort((a, b) => Math.hypot(a.x - s.x, a.y - s.y) - Math.hypot(b.x - s.x, b.y - s.y)).slice(0, 40)) {
+      const h = T.F.neu(q.i, 10, true), ph = T.F.lage(h); T.F.entferne(h, 'test'); const c = T.F.neu(q.i, 2, true), pc = T.F.lage(c);
+      if (Math.hypot(ph.x - pc.x, ph.y - pc.y) > 6 && T.N.frei(pc.x, pc.y, ph.x, ph.y) && T.N.frei(ph.x, ph.y, pc.x, pc.y)) { m = c; m.v = 0; s.x = ph.x; s.y = ph.y; break; } T.F.entferne(c, 'test'); }
     if (!m) { f.push('Zeugen: kein Läufer'); return; } m.npc = Object.assign({}, m.npc || {}, { gruppe: 'Normale', frau: false, alter: 'mittel', angst: 10, jaehzorn: 50, gesetz: 100 }); m.v = 0;
     const t0 = T.P.taten.size; T.I.setze_auf(); schritte(T, rd(2)); const taten = [...T.P.taten.values()].filter(x => x.art === 'verdaechtig');
     if (!taten.length || T.P.taten.size === t0) f.push('Polizei I ohne Tat verdaechtig'); if (!T.N.r.has(m.nr) && !T.N.zeugen.some(z => z.nr === m.nr)) f.push('Läufer in Sicht reagiert nicht');

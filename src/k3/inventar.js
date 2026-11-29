@@ -1,0 +1,175 @@
+// THE BLOCK – Inventar und Ausrüstung für Karte 3 (Ausbau-Lauf C 6, 29.11.2026, Auftrag 2026-11-29-1655-ausbau-c; Bauzettel docs/plan/bauzettel-inventar-ab.md, Paket C8).
+// Wunsch des Projektinhabers (29.11., 16:3x): „Inventar mit Plätzen und Gewicht (große Beute macht langsamer), Werkzeug … mit Preisen in D-Mark, kaufen nur in passenden Läden zu deren
+// Öffnungszeiten …, ablegen im Versteck oder in der eigenen Wohnung …, bei Festnahme über das Inventar von Polizei II eingezogen …, verdächtig, wenn man mit Werkzeug oder Sturmhaube
+// gesehen wird.“ Maßstab: „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel“. Alle Zahlen: entschieden nach Vorschlag, 27.–29.11., kippbar (docs/plan/wahlen-c.md).
+// Läuft ohne Bild in Node und im Browser, Stufe 'leute', ohne Zufall. Abhängigkeiten nur als Übergabe (F68): Geld G, Wirtschaft Wi (Öffnungszeiten), NPC I N (frei() = Wand),
+// Polizei II Q (Waffen im Inventar – dort bleibt die eine Wahrheit –, Unterschlüpfe als Ablagen, Haken taschen beim Einziehen), Leben L (gesperrt), im_auto(), wohnungen() (Spur A).
+// Bezeichnungen der Dinge sind Gattungen (Platzhalter), keine Namen oder Marken. Kein Code aus alt/.
+(function (wurzel) {
+  'use strict';
+  // Dinge: Preis (DM, daten/preise.json → baumarkt, sonst A), Gewicht (kg, A), groß (sichtbar ohne Tasche)
+  const DINGE = {
+    brecheisen: { dm: 28, kg: 1.8, gross: true },
+    bolzenschneider: { dm: 65, kg: 2.5, gross: true },
+    bohrmaschine: { dm: 129, kg: 2.2, gross: true },
+    sturmhaube: { dm: 12, kg: 0.1, gross: false },
+    handschuhe: { dm: 8, kg: 0.2, gross: false },
+    seil: { dm: 19, kg: 1.5, gross: true },
+    tasche: { dm: 35, kg: 0.8, gross: false }
+  };
+  const REGELN = {
+    plaetze: 4, plaetze_tasche: 8, max_kg: 30,
+    tempo: { ab_kg: 10, bei_max: 0.6 },
+    waffen_kg: { pistole: 1.0, revolver: 1.2, mp: 3.0, flinte: 3.5, abgesaegt: 2.5, kalasch: 4.3, sniper: 6.0, baseball: 1.0, messer: 0.2, schlagring: 0.2, machete: 0.8 },
+    laden_m: 3, ablage_m: 3, ablage_max: 40, hehler_anteil: 0.6,
+    verdacht_s: 30, verdacht: [0, 60],      // alle 30 echte s; Reichweite 0 (NPC I nimmt Sicht 20 m aus seiner Art), Dauer 60 Spielsekunden
+    kauf: [0, 60]
+  };
+  const TAG = 86400, g = kg => Math.round(kg * 1000);   // Gewicht in Gramm rechnen (keine krummen Summen)
+  const VERLUST = ['spieler_tot'];
+
+  class Inventar {
+    constructor(o = {}) {
+      this.R = Object.assign({}, REGELN, o.regeln || {}); this.DI = DINGE;
+      this.G = o.geld || null; this.Wi = o.wirtschaft || null; this.N = o.npc || null; this.Q = o.polizei2 || null; this.L = o.leben || null;
+      this.im_auto = o.im_auto || (() => false); this.wohnungen = o.wohnungen || (() => []);
+      this.D = o.daten || { laeden: [] };
+      this.welt = null; this.echt = 0; this.warte = [];
+      this.getragen = [];          // [{ d }] und Beute { d: 'beute', art, kg, wert_pf }
+      this.tasche = false; this.auf = false;
+      this.lagerung = new Map();   // Ablage-Kennung → [{ d, … }]
+      this.verdacht_bis = -Infinity;   // echte Zeit des nächsten Ereignisses „verdächtig“; -Infinity = nicht sichtbar gewesen
+      this.z = { gekauft: 0, kauf_pf: 0, abgelegt: 0, geholt: 0, eingezogen: 0, verloren: 0, verdaechtig: 0 };
+    }
+    verbinde(welt) { this.welt = welt; welt.ereignisse.hoere(e => this.warte.push(e), VERLUST); }
+    nein(grund) { return { ok: false, grund }; }   // ein abgelehnter Aufruf ändert nichts, auch keinen Zähler (LC2 d)
+    melde(art, x, y, rw, daten) { return this.welt.ereignisse.melde(art, { x, y, reichweite: rw[0], dauer: rw[1], von: 'spieler', daten }); }
+    // warum der Spieler gerade nichts tun kann: gesperrt laut Leben (Krankenhaus, Gewahrsam, drinnen, Fahrgast), im Auto
+    darf() { const s = this.L ? this.L.gesperrt() : null; if (s) return s; if (this.im_auto()) return 'im_auto'; return null; }
+    // ---------- Plätze und Gewicht ----------
+    plaetze() { return this.tasche ? this.R.plaetze_tasche : this.R.plaetze; }
+    belegt() { return this.getragen.length; }
+    gramm_von(x) { return x.d === 'beute' ? g(x.kg) : g(this.DI[x.d] ? this.DI[x.d].kg : 0); }
+    waffen() { const I = this.Q && this.Q.inventar; return I && I.waffen ? I.waffen : []; }
+    gramm() { let s = this.tasche ? g(this.DI.tasche.kg) : 0; for (const x of this.getragen) s += this.gramm_von(x); for (const w of this.waffen()) s += g(this.R.waffen_kg[w] || 0); return s; }
+    gewicht() { return this.gramm() / 1000; }
+    // Tempo zu Fuß: bis ab_kg voll, dann gerade Linie bis bei_max bei max_kg, darüber nicht langsamer
+    tempo_faktor() { const k = this.gewicht(), T = this.R.tempo; if (k <= T.ab_kg) return 1; if (k >= this.R.max_kg) return T.bei_max; return 1 - (1 - T.bei_max) * (k - T.ab_kg) / (this.R.max_kg - T.ab_kg); }
+    passt(gramm, platz = 1) { if (this.belegt() + platz > this.plaetze()) return 'kein_platz'; if (this.gramm() + gramm > g(this.R.max_kg)) return 'zu_schwer'; return null; }
+    // ---------- Läden ----------
+    offen(H) {
+      const t = this.welt.uhr.t, tag = Math.floor(t / TAG), mi = Math.floor((t % TAG) / 60);
+      if (this.Wi && this.Wi.offen) return !!this.Wi.offen((this.Wi.laeden && this.Wi.laeden.get(H.id)) || { auf: H.auf }, tag, mi);
+      const auf = H.auf; if (!auf) return false;
+      const typ = d => { const w = ((d % 7) + 7) % 7; return w < 5 ? 'werktag' : w === 5 ? 'samstag' : 'sonntag'; }, a = auf[typ(tag)], v = auf[typ(tag - 1)];
+      if (a && mi >= a[0] && mi < a[1]) return true;
+      return !!(v && v[1] > 1440 && mi < v[1] - 1440);
+    }
+    sicht(x, y) { const s = this.welt.spieler; return !this.N || (this.N.frei(s.x, s.y, x, y) && this.N.frei(x, y, s.x, s.y)); }
+    // der nächste Laden bis laden_m vor der Tür, ohne Wand, der das Ding führt; bei gleichem Abstand die kleinere Kennung
+    laden(ding) { const s = this.welt.spieler; let b = null, bd = Infinity;
+      for (const H of this.D.laeden) { if (!H.sortiment.includes(ding)) continue; const d = Math.hypot(H.x - s.x, H.y - s.y); if (d > this.R.laden_m + 1e-9 || !this.sicht(H.x, H.y)) continue; if (d < bd - 1e-9 || (Math.abs(d - bd) <= 1e-9 && H.id < b.id)) { bd = d; b = H; } }
+      return b; }
+    preis(H, ding) { return Math.round(this.DI[ding].dm * 100 * (H.anteil ?? 1)); }
+    kaufe(ding) {
+      if (!Object.prototype.hasOwnProperty.call(this.DI, ding)) return this.nein('unbekannt');
+      const d = this.darf(); if (d) return this.nein(d);
+      const H = this.laden(ding); if (!H) return this.nein('kein_laden'); if (!this.offen(H)) return this.nein('zu');
+      if (ding === 'tasche' && this.tasche) return this.nein('hat_schon');
+      const p = this.preis(H, ding); if (!this.G) return this.nein('kein_geld'); const B = this.G.stand('sp:bar'); if (!B || B.s + B.w < p) return this.nein('kein_geld');
+      const v = this.passt(g(this.DI[ding].kg), ding === 'tasche' ? 0 : 1); if (v) return this.nein(v);
+      // normale Läden: in die Kasse des Ladens (wie Verband und Essen, C1); unter der Hand: nach auswärts (wie Waffen, C3)
+      let ok; if (H.unter_der_hand) ok = this.G.vernichte('sp:bar', p, 'auswaerts', { wie: 'schwarz_zuerst' });
+      else { this.G.topf('kasse:' + H.id, 'kasse', H.id); ok = this.G.bezahle('kasse:' + H.id, p, { grund: 'ausruestung' }); }
+      if (!ok) return this.nein('buchung');
+      if (ding === 'tasche') this.tasche = true; else this.getragen.push({ d: ding });
+      this.z.gekauft++; this.z.kauf_pf += p;
+      const s = this.welt.spieler; this.melde('ausruestung_gekauft', s.x, s.y, this.R.kauf, { laden: H.id, ding, betrag_pf: p });
+      return { ok: true, ding, betrag_pf: p, laden: H.id };
+    }
+    // ---------- Sturmhaube ----------
+    hat(ding) { return ding === 'tasche' ? this.tasche : this.getragen.some(x => x.d === ding); }
+    setze_auf() { const d = this.darf(); if (d) return this.nein(d); if (!this.hat('sturmhaube')) return this.nein('keine_sturmhaube'); if (this.auf) return this.nein('hat_schon'); this.auf = true; return { ok: true }; }
+    setze_ab() { if (!this.auf) return this.nein('nicht_auf'); this.auf = false; return { ok: true }; }
+    // ---------- Beute (Schnittstelle für spätere Heists) ----------
+    packe_beute(art, kg, wert_pf) {
+      if (!(kg > 0) || !(Number.isInteger(wert_pf) && wert_pf >= 0)) return this.nein('betrag');
+      const v = this.passt(g(kg)); if (v) return this.nein(v);
+      this.getragen.push({ d: 'beute', art: String(art), kg, wert_pf }); return { ok: true };
+    }
+    // ---------- Ablagen: Unterschlüpfe von Polizei II und eigene Wohnungen (Haken von Spur A) ----------
+    ablagen() {
+      const A = [], U = (this.Q && this.Q.D && this.Q.D.unterschlupfe) || [];
+      for (const u of U) A.push({ id: u.id, x: u.x, y: u.y, art: 'versteck' });
+      for (const w of (this.wohnungen() || [])) A.push({ id: w.id, x: w.x, y: w.y, art: 'wohnung' });
+      return A;
+    }
+    ablage_hier() { const s = this.welt.spieler; let b = null, bd = Infinity;
+      for (const A of this.ablagen()) { const d = Math.hypot(A.x - s.x, A.y - s.y); if (d > this.R.ablage_m + 1e-9 || !this.sicht(A.x, A.y)) continue; if (d < bd - 1e-9 || (Math.abs(d - bd) <= 1e-9 && A.id < b.id)) { bd = d; b = A; } }
+      return b; }
+    lager_von(id) { if (!this.lagerung.has(id)) this.lagerung.set(id, []); return this.lagerung.get(id); }
+    lager(id) { return JSON.parse(JSON.stringify(this.lagerung.get(id) || [])); }
+    lege_ab(ding) {
+      const d = this.darf(); if (d) return this.nein(d);
+      const A = this.ablage_hier(); if (!A) return this.nein('keine_ablage');
+      if (!this.hat(ding)) return this.nein('hat_nicht');
+      const L = this.lager_von(A.id); if (L.length >= this.R.ablage_max) return this.nein('voll');
+      if (ding === 'tasche') { if (this.belegt() > this.R.plaetze) return this.nein('kein_platz'); this.tasche = false; L.push({ d: 'tasche' }); }
+      else { const i = this.getragen.findIndex(x => x.d === ding); L.push(this.getragen.splice(i, 1)[0]); if (ding === 'sturmhaube' && !this.hat('sturmhaube')) this.auf = false; }
+      this.z.abgelegt++; return { ok: true, ablage: A.id };
+    }
+    hole(ding) {
+      const d = this.darf(); if (d) return this.nein(d);
+      const A = this.ablage_hier(); if (!A) return this.nein('keine_ablage');
+      const L = this.lagerung.get(A.id) || [], i = L.findIndex(x => x.d === ding); if (i < 0) return this.nein('nicht_da');
+      if (ding === 'tasche' && this.tasche) return this.nein('hat_schon');
+      const v = this.passt(ding === 'tasche' ? g(this.DI.tasche.kg) : this.gramm_von(L[i]), ding === 'tasche' ? 0 : 1); if (v) return this.nein(v);
+      const x = L.splice(i, 1)[0]; if (ding === 'tasche') this.tasche = true; else this.getragen.push(x);
+      this.z.geholt++; return { ok: true, ablage: A.id };
+    }
+    // ---------- Festnahme (Haken taschen in Polizei II) und Tod ----------
+    einziehen() { const r = { getragen: this.getragen, tasche: this.tasche }; this.getragen = []; this.tasche = false; this.auf = false; return r; }
+    // ---------- verdächtig ----------
+    sichtbar() { const S = []; if (this.auf && this.hat('sturmhaube')) S.push('sturmhaube'); if (!this.tasche) for (const x of this.getragen) if (this.DI[x.d] && this.DI[x.d].gross && !S.includes(x.d)) S.push(x.d); return S; }
+    // ---------- Spielschritt ----------
+    schritt(dt, welt) {
+      this.welt = welt; this.echt += dt;
+      const w = this.warte; this.warte = [];
+      for (const e of w) if (e.art === 'spieler_tot' && (this.getragen.length || this.tasche)) { this.einziehen(); this.z.verloren++; }
+      const S = this.sichtbar();
+      if (!S.length || this.darf()) { this.verdacht_bis = -Infinity; return; }
+      if (this.echt >= this.verdacht_bis - 1e-9) {
+        const s = welt.spieler; this.melde('verdaechtig', s.x, s.y, this.R.verdacht, { was: S }); this.z.verdaechtig++;
+        this.verdacht_bis = (this.verdacht_bis === -Infinity ? this.echt : this.verdacht_bis) + this.R.verdacht_s;
+      }
+    }
+    pruefe() {
+      let fremd = 0, schwer = 0, viel = 0; for (const x of this.getragen) if (x.d !== 'beute' && (!this.DI[x.d] || x.d === 'tasche')) fremd++;
+      if (this.getragen.length > this.plaetze()) viel++;
+      // Gewicht ohne die Waffen (die kauft der Spieler bei Schuss, ohne Grenze hier)
+      let gr = this.tasche ? g(this.DI.tasche.kg) : 0; for (const x of this.getragen) gr += this.gramm_von(x); if (gr > g(this.R.max_kg)) schwer++;
+      let lager = 0; for (const L of this.lagerung.values()) if (L.length > this.R.ablage_max) lager++;
+      return { zu_viele_stueck: viel, zu_schwer: schwer, fremdes_ding: fremd, auf_ohne_sturmhaube: this.auf && !this.hat('sturmhaube') ? 1 : 0, ablage_zu_voll: lager };
+    }
+    zustand() {
+      const r3 = v => Number.isFinite(v) ? Math.round(v * 1000) / 1000 : -1, a = [r3(this.echt), r3(this.verdacht_bis), this.warte.length, this.tasche ? 1 : 0, this.auf ? 1 : 0, this.getragen.length];
+      const ding = x => { a.push(Object.keys(this.DI).indexOf(x.d)); if (x.d === 'beute') a.push(r3(x.kg), x.wert_pf, x.art.length); };
+      for (const x of this.getragen) ding(x);
+      for (const id of [...this.lagerung.keys()].sort()) { const L = this.lagerung.get(id); a.push(id.length, L.length); for (const x of L) ding(x); }
+      for (const k of Object.keys(this.z)) a.push(this.z[k]);
+      return a;
+    }
+  }
+
+  // Verknüpfung – dieselbe für die Probe-Spieldatei und die Prüfung (F58). Meldet den Kern als „inventar“ in Stufe leute an; hängt den Haken taschen an Polizei II.
+  function verknuepfe(q) {
+    const I = new Inventar({ geld: q.G, wirtschaft: q.Wi || null, npc: q.N || null, polizei2: q.Q || null, leben: q.L || null, im_auto: q.im_auto, wohnungen: q.wohnungen, daten: q.daten, regeln: q.regeln });
+    q.W.melde_an('inventar', 'leute', I); I.verbinde(q.W);
+    if (q.Q) q.Q.taschen = () => { I.z.eingezogen++; return I.einziehen(); };
+    return I;
+  }
+
+  const IN3 = { Inventar, DINGE, REGELN, verknuepfe };
+  if (typeof module !== 'undefined' && module.exports) module.exports = IN3;
+  else wurzel.K3 = Object.assign(wurzel.K3 || {}, { Inventar3: IN3 });
+})(typeof window !== 'undefined' ? window : globalThis);

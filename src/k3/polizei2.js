@@ -150,6 +150,9 @@
       P.laden.length = 0;
       P.ende();
       this.drin = null; this.dran = 0; this.nah.clear(); this.sah.clear();
+      // AUSBAU-C Anfang (Paket C8, 29.11.2026, Auftrag 2026-11-29-1655-ausbau-c; Bauzettel docs/plan/bauzettel-inventar-ab.md): Ausrüstung und Beute aus dem Inventar (src/k3/inventar.js) mit einziehen – Haken taschen, sonst wie vorher
+      if (this.taschen) ez.ausruestung = this.taschen();
+      // AUSBAU-C Ende
       const W_ = this.D.wache; this.gewahrsam = { seit: t, stufe, kaution: pf(this.R.kaution[stufe] || this.R.kaution[1]), frei_t: this.frei_um(t), ort: { x: W_.x, y: W_.y }, eingezogen: ez };
       this.z.festnahmen++;
       this.welt.ereignisse.melde('festnahme', { x: s.x, y: s.y, reichweite: 0, dauer: 60, von: 'polizei', daten: { stufe, kaution: this.gewahrsam.kaution, eingezogen: ez } });
