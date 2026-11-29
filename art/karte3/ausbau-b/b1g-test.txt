@@ -14,3 +14,45 @@
   ✔ G13 Bus (Kern-Wagen) statt Sattelzug – 27 Fälle wie G1, der lange Wagen mit typ „bus“: 0 Berührungen, Kern 0 · ohne Regel 10 mit Berührung
   ✔ G14 Beide stehen in der Engstelle: einer fährt (Regel 8) – 78 Fälle (beide stehen ohne Berührung, 60 s): 0-mal kommt einer nicht 10 m weiter · Schritte mit Berührung 111 (ohne Regel 254, höchstens so viele)
 Gegenproben (36), unveränderter Kern im selben Modus: ROT: „G5“ – schon am unveränderten Kern rot, zählt bei den Gegenproben nicht
+  ✔ M1 Regel aus (keiner wartet) – rot: G1,G2,G5
+  ✔ M2 Vorrang umgekehrt (der Gegenverkehr wartet) – rot: G3
+  ✔ M3 nie „schon drin oder kann nicht halten“ – rot: G7,G14
+  ✔ M4 „kann nicht mehr halten“ zählt nicht (nur drin) – rot: G7
+  ✗ M5 „schon drin“ zählt nicht (nur kann nicht halten) – bleibt grün
+  ✔ M6 Anfahren des Wartenden nicht vorausgerechnet – rot: G9
+  ✗ M7 Gegenverkehr nur gleich schnell (nicht schneller) – bleibt grün
+  ✔ M8 Gegenverkehr bremst in der Vorausschau nicht weiter – rot: G12
+  ✗ M9 Vorausschau 3 s statt 10 s – bleibt grün
+  ✔ M10 Zone nur an den Ecken des Kastens – rot: G1,G2
+  ✗ M11 Zone überall (ragt, wenn näher an der eigenen Linie) – bleibt grün
+  ✗ M12 Linien nicht verlängert (Ecken hinter dem Ende) – bleibt grün
+  ✔ M13 Regel 8 aus (warten beide, wartet jeder) – rot: G14
+  ✗ M14 Regel 8 sofort (ohne Geduld) – bleibt grün
+  ✔ M15 ragen beide: beide warten – rot: G12
+  ✗ M16 ragen beide: keiner wartet – bleibt grün
+  ✔ M17 aneinander vorbei schon 30 m zu früh – rot: G1,G2
+  ✗ M18 ohne Rand um die Kästen – bleibt grün (nur schon rote: G5)
+  ✔ M19 immer die stärkste Bremsstufe – rot: G8
+  ✗ M20 Gegenverkehr im Bogen davor nicht gesehen – bleibt grün
+  ✗ M21 kürzer als 8 m ohne Zone – bleibt grün
+  ✔ M22 Vorausschau in Schritten von 1 s – rot: G1,G2,G7
+  ✔ M23 der Wartende nicht einen Schritt voraus – rot: G1,G2
+  ✔ M24 Berührung nur, wenn der Wartende in seiner Zone ist – rot: G7
+  ✗ M25 einspurige Gassen nicht ausgenommen – bleibt grün
+  ✗ M26 Drängen aus – bleibt grün (nur schon rote: G5)
+  ✗ M27 Drängen ohne Rücksicht auf den Gegenverkehr – bleibt grün (nur schon rote: G5)
+  ✗ M28 in einen stehenden Wagen darf man fahren – bleibt grün (nur schon rote: G5)
+  ✗ M29 B1f gibt auch gegen einen B1g-Wartenden frei – bleibt grün (nur schon rote: G5)
+  ✗ M34 B3a fährt an einem Wartenden vorbei – bleibt grün (nur schon rote: G5)
+  ✗ M35 B1f rechnet nicht mit dem Anfahren eines stehenden langen Wagens – bleibt grün (nur schon rote: G5)
+  ✗ M36 Regel 8 gibt beide frei (B1f) – bleibt grün (nur schon rote: G5)
+  ✔ M30 Halt vor der Zone erst mit 9 m/s² – rot: G8
+  ✔ M31 Halt 3 m in der Zone statt 1 m davor – rot: G1,G2
+  ✔ M32 ragen beide: kein Entscheid nach Länge und Nummer – rot: G12
+  ✗ M33 Wer wartet, bleibt nicht haltefähig (nur sanft nachgeben) – bleibt grün
+ERGEBNIS: 13 von 14 Prüfungen, Gegenproben 17 von 36 rot (NICHT rot: M5 „schon drin“ zählt nicht (nur kann nicht halten); M7 Gegenverkehr nur gleich schnell (nicht schneller); M9 Vorausschau 3 s statt 10 s; M11 Zone überall (ragt, wenn näher an der eigenen Linie); M12 Linien nicht verlängert (Ecken hinter dem Ende); M14 Regel 8 sofort (ohne Geduld); M16 ragen beide: keiner wartet; M20 Gegenverkehr im Bogen davor nicht gesehen; M21 kürzer als 8 m ohne Zone; M18 ohne Rand um die Kästen; M25 einspurige Gassen nicht ausgenommen; M27 Drängen ohne Rücksicht auf den Gegenverkehr; M28 in einen stehenden Wagen darf man fahren; M26 Drängen aus; M29 B1f gibt auch gegen einen B1g-Wartenden frei; M34 B3a fährt an einem Wartenden vorbei; M35 B1f rechnet nicht mit dem Anfahren eines stehenden langen Wagens; M36 Regel 8 gibt beide frei (B1f); M33 Wer wartet, bleibt nicht haltefähig (nur sanft nachgeben))
+
+real	11m14.005s
+user	16m16.091s
+sys	0m17.870s
+RC=1
