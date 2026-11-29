@@ -12,8 +12,8 @@ const KERN = arg('--kern') || path.join(ROOT, 'src/k3/immobilien.js');
 const log = MUT ? () => {} : console.log;
 const PRUEF = ['M1 Daten', 'M2 Kaufen', 'M3 Miete', 'M4 Abholen', 'M5 Verkaufen', 'M6 Langlauf', 'M7 Lücken nach dem zweiten Prüfer'];
 const TAG = 86400, pf = dm => Math.round(dm * 100);
-// Lauf 17 (A5c): Mietshäuser je Viertel nach Bewohnern – max(min_viertel, round(Bewohner / je_bewohner)); Bewohner aus wirtschaft.json
-const SOLL = { je_viertel_min: 2, je_bewohner: 6000, viertel: 7, min_b: 10, jahre: 12, nah_m: 5, verkauf: 0.60, miete_kopf: 285, faktor: { arm: 0.85, einfach: 1, wohlhabend: 1.6 } };
+// Lauf 17 (A5c, Fassung 3 nach dem zweiten Prüfer: je 4 000 Bewohner, Häuser mit 10–60 Bewohnern – kein ganzer Plattenblock): Mietshäuser je Viertel nach Bewohnern – max(min_viertel, round(Bewohner / je_bewohner)); Bewohner aus wirtschaft.json
+const SOLL = { je_viertel_min: 2, je_bewohner: 4000, viertel: 7, min_b: 10, max_b: 60, jahre: 12, nah_m: 5, verkauf: 0.60, miete_kopf: 285, faktor: { arm: 0.85, einfach: 1, wohlhabend: 1.6 } };
 const ZEIG = process.env.ALLE ? 99 : 8;
 const erg = [];
 function pruef(name, ok, beleg) { erg.push({ name, ok: !!ok }); log((ok ? '  ✔ ' : '  ✗ ') + name + ' – ' + beleg); }
@@ -49,7 +49,7 @@ const miete = h => pf(HSH.get(h.haus).b * SOLL.miete_kopf * SOLL.faktor[h.s]);
   const bew = {}; for (const h of WD.haeuser) if (h.b > 0) bew[h.v] = (bew[h.v] || 0) + h.b;
   const sollV = v => Math.max(SOLL.je_viertel_min, Math.round((bew[v] || 0) / SOLL.je_bewohner)), sollN = Object.keys(bew).reduce((a, v) => a + sollV(v), 0);
   if (HS.length !== sollN) f.push(HS.length + ' Mietshäuser statt ' + sollN);
-  for (const h of HS) { const H = HSH.get(h.haus); je[h.viertel] = (je[h.viertel] || 0) + 1; if (!H || H.b < SOLL.min_b || H.b !== h.b || H.s !== h.s) f.push(h.id + ': Haus ' + JSON.stringify(H)); if (wh.has(h.haus)) f.push(h.id + ': Haus einer Wohnung'); if (T[h.haus] !== h.tuer) f.push(h.id + ': Tür'); }
+  for (const h of HS) { const H = HSH.get(h.haus); je[h.viertel] = (je[h.viertel] || 0) + 1; if (!H || H.b < SOLL.min_b || H.b > SOLL.max_b || H.b !== h.b || H.s !== h.s || H.v !== h.viertel) f.push(h.id + ': Haus ' + JSON.stringify(H)); if (T[h.haus] !== undefined && Math.hypot(GW.punkte[T[h.haus]][0] - h.x, GW.punkte[T[h.haus]][1] - h.y) > 0.06) f.push(h.id + ': x/y nicht an der Tür'); if (wh.has(h.haus)) f.push(h.id + ': Haus einer Wohnung'); if (T[h.haus] !== h.tuer) f.push(h.id + ': Tür'); }
   if (Object.keys(je).length !== SOLL.viertel || Object.entries(je).some(([v, n]) => n !== sollV(v))) f.push('je Viertel ' + JSON.stringify(je));
   const T0 = welt(); for (const h of HS) if (T0.k.preis_haus(h.id) !== SOLL.jahre * 12 * miete(h)) { f.push(h.id + ': Preis ' + T0.k.preis_haus(h.id) + ' statt ' + SOLL.jahre * 12 * miete(h)); break; }
   pruef(PRUEF[0], !f.length, HS.length + ' Mietshäuser; ' + (M1 ? M1.id + ' (' + M1.b + ' Bewohner): Miete ' + miete(M1) / 100 + ' DM im Monat, Preis ' + SOLL.jahre * 12 * miete(M1) / 100 + ' DM' : '') + fehlerAus(f));
@@ -86,7 +86,11 @@ let m3 = '';
   // die Wirtschaft zahlt um genau die Miete weniger nach auswärts
   if (o.T.w.z.abfluss_pf - m.T.w.z.abfluss_pf !== soll) f.push('Abfluss nach auswärts −' + (o.T.w.z.abfluss_pf - m.T.w.z.abfluss_pf) + ' statt −' + soll);
   // nach dem ersten Monatswechsel genau eine Miete (Tag des Monatswechsels aus der Tabelle: monat_tage)
-  { const d1 = TAB.monat_tage, a = m.tage[d1 - 2] ? (m.tage[d1 - 2].get(fach) || 0) : -1, b = m.tage[d1] ? (m.tage[d1].get(fach) || 0) : -1; if (a !== 0 || b !== miete(M1)) f.push('Mietfach vor/nach dem ersten Monatswechsel ' + a + ' / ' + b); }
+  // Lauf 17 (A5c): der Haushalt zahlt in der Minute seines Platzes (wirtschaft.js slot: Index des Hauses × 1440 / Zahl der Häuser); gemessen wird um 10 Uhr – vor dem Monatswechsel-Tag 0,
+  // an diesem Tag schon eine Miete, wenn der Platz vor 10 Uhr liegt (vorher hing der Fall an einem Haus mit spätem Platz)
+  { const d1 = TAB.monat_tage, z = d => m.tage[d] ? (m.tage[d].get(fach) || 0) : -1, a0 = z(d1 - 3), a = z(d1 - 2), b = z(d1);
+    const hi = m.T.w.haeuser.findIndex(H => H.id === M1.haus), mi = Math.floor(hi * 1440 / m.T.w.haeuser.length), sa = mi < 600 ? miete(M1) : 0;
+    if (hi < 0 || a0 !== 0 || a !== sa || b !== miete(M1)) f.push('Mietfach vor/am/nach dem ersten Monatswechsel ' + a0 + ' / ' + a + ' / ' + b + ' (Platz ' + mi + ' min, Soll ' + sa + ')'); }
   if (!nul(m.T.g.pruefe()) || !nul(m.T.w.pruefe())) f.push('Prüfung Geld/Wirtschaft');
   m3 = '65 Tage: jeder Topf außer Spieler, Topf der Bewohner und Mietfach an jedem Tag gleich; Mietfach ' + im / 100 + ' DM (2 Monatsmieten), Abfluss nach auswärts um ebenso viel kleiner';
   pruef(PRUEF[2], !f.length, m3 + fehlerAus(f));

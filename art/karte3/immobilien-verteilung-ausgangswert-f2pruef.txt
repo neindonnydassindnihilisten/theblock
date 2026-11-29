@@ -1,0 +1,7 @@
+  ✗ V1 Anzahl nach Bewohnern – FEHLER Altstadt: 2 Mietshäuser statt 3 · Nordvorstadt: 5 Mietshäuser statt 8 · Ostvorstadt: 2 Mietshäuser statt 4 · Altstadt 4/2, Bahnhofsviertel 3/2, Hafenvorstadt 3/2, Nordvorstadt 10/5, Ostvorstadt 5/2, Platte 3/2, Platte 3/2
+  ✗ V2 Schichten nach den Häusern des Viertels – FEHLER Altstadt: Mietshäuser {'einfach': 2} statt {'einfach': 1, 'wohlhabend': 1} · Nordvorstadt: Mietshäuser {'einfach': 5} statt {'einfach': 4, 'wohlhabend': 1} · wohlhabende Wohnungen 3 von 31, Mietshäuser 0 von 17
+  ✗ V3 Lage nach Regeln (Wache, Unterschlupf, Abstand) – FEHLER W3–W8 73 m · W5–W17 74 m · W7–W24 78 m · M2–M6 75 m · 48 Objekte, Wache 1, Unterschlüpfe 2
+  ✔ V4 Erreichbarkeit (Haltestelle) – Mittel/Median m: Altstadt 99/267, Bahnhofsviertel 22/134, Hafenvorstadt 55/166, Nordvorstadt 69/226, Ostvorstadt 85/245, Platte 114/254, Platte 112/198
+  ✔ V5 Wahl nach Regeln, nicht über sha1 – Generator tools/karte3/immobilien_daten.py
+  ✗ V6 Daten stimmen mit dem Haus – FEHLER W1: Preis 468000 · W2: Preis 468000 · W3: Preis 180000 · W4: Preis 180000 · W5: Preis 180000 · W6: Preis 180000 · W7: Preis 180000 · W8: Preis 180000 · 48 Objekte gegen wirtschaft.json und gehwege.json
+ERGEBNIS: 2 von 6 Prüfungen

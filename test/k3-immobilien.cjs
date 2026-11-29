@@ -13,8 +13,8 @@ const KERN = arg('--kern') || path.join(ROOT, 'src/k3/immobilien.js');
 const log = MUT ? () => {} : console.log;
 const PRUEF = ['I1 Daten', 'I2 Kaufen', 'I3 Unterschlupf', 'I4 Fach', 'I5 Verkaufen', 'I6 Unberührt und Gleichlauf', 'I7 Lücken nach dem zweiten Prüfer'];
 const TAG = 86400, pf = dm => Math.round(dm * 100);
-// Lauf 17 (A5c, Auftrag des Projektinhabers 29.11., 15:3x): Wohnungen je Viertel nach Bewohnern – max(min_viertel, round(Bewohner / je_bewohner)); Bewohner aus wirtschaft.json (Spur D ändert sie)
-const SOLL = { je_viertel_min: 3, je_bewohner: 3000, viertel: 7, basis_dm: 180000, faktor: { arm: 0.5, einfach: 1.0, wohlhabend: 2.6 }, nah_m: 5, verkauf: 0.60, gesucht_ab: 1, laden_m: 4 };
+// Lauf 17 (A5c, Auftrag des Projektinhabers 29.11., 15:3x; Fassung 3 nach dem zweiten Prüfer: Faktor aus der alten Tabelle KLASSE – einfach 0,85, wohlhabend Mittel der Klassen 3–4 = 2,05): Wohnungen je Viertel nach Bewohnern – max(min_viertel, round(Bewohner / je_bewohner)); Bewohner aus wirtschaft.json (Spur D ändert sie)
+const SOLL = { je_viertel_min: 3, je_bewohner: 3000, viertel: 7, basis_dm: 180000, faktor: { arm: 0.5, einfach: 0.85, wohlhabend: 2.05 }, nah_m: 5, verkauf: 0.60, gesucht_ab: 1, laden_m: 4 };
 const ZEIG = process.env.ALLE ? 99 : 8;
 const erg = [];
 function pruef(name, ok, beleg) { erg.push({ name, ok: !!ok }); log((ok ? '  ✔ ' : '  ✗ ') + name + ' – ' + beleg); }
@@ -58,7 +58,7 @@ const W1 = ID.wohnungen.find(x => x.s === 'einfach'), WA = ID.wohnungen.find(x =
   if (!W1 || !WA || !WR || !W2) f.push('Fall leer: nicht jede Schicht vertreten');
   // der Kern übernimmt die Daten (Preis in Pfennig)
   { const T = welt(); const k = T.k.wohnungen.get(W1.id); if (!k || T.k.preis(W1.id) !== pf(W1.preis_dm) || T.k.wohnungen.size !== ID.wohnungen.length) f.push('Kern: ' + JSON.stringify([!!k, T.k.preis(W1.id), T.k.wohnungen.size])); }
-  pruef(PRUEF[0], !f.length, ID.wohnungen.length + ' Wohnungen, je Viertel nach Bewohnern (' + Object.keys(je).sort().map(v => je[v]).join('/') + '); Preise ' + ['arm', 'einfach', 'wohlhabend'].map(s => s + ' ' + SOLL.basis_dm * SOLL.faktor[s] + ' DM').join(', ') + fehlerAus(f));
+  pruef(PRUEF[0], !f.length, ID.wohnungen.length + ' Wohnungen, je Viertel nach Bewohnern (' + Object.keys(je).sort().map(v => je[v]).join('/') + '); Preise ' + ['arm', 'einfach', 'wohlhabend'].map(s => s + ' ' + Math.round(SOLL.basis_dm * SOLL.faktor[s]) + ' DM').join(', ') + fehlerAus(f));
 }
 
 // ---------- I2 Kaufen ----------

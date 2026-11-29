@@ -1,8 +1,28 @@
   rot eine Wohnung zu wenig – rot: V1
-  rot ein Mietshaus zu viel – rot: V1 V3
-  rot Schicht vertauscht – rot: V2
-  rot Wohnung an die Wache – rot: V3
-  rot zwei Objekte übereinander – rot: V3
-  rot Viertel weit weg von Halten – rot: V4
+  rot ein Mietshaus zu viel – rot: V1 V2 V3 V6
+  rot Schicht vertauscht – rot: V2 V6
+  rot Wohnung an die Wache – rot: V3 V6
+  rot zwei Objekte übereinander – rot: V3 V6
+  rot Viertel weit weg von Halten – rot: V3 V4 V6
+  rot D1 Preis einer Wohnung doppelt – rot: V6
+  rot D2 Mietshaus im Haus einer Wohnung – rot: V6
+  rot D3 Wohnung im Haus eines Unterschlupfs – rot: V6
+  rot D6 Mietshaus mit 3 Bewohnern – rot: V6
+  rot D9 Viertel zweier Mietshäuser vertauscht – rot: V1 V6
+  rot D10 Mietshaus auf ein anderes Haus, x/y alt – rot: V6
+  rot D11 Abstand über die Viertelgrenze – rot: V3 V6
+  rot G1 Abstand Wache 100 – rot: V5
+  rot G2 Gewicht wohlhabend 1 – rot: V5
+  rot G3 Mietshäuser mit int statt rnd – rot: V5
+  rot G5 Ladentür-Regel aus – rot: V5
+  rot G6 nach Kennung statt Nähe – rot: V5
+  rot G7 Faktor wohlhabend 1,5 – rot: V5
+  rot G8 Mietshaus ab 1 Bewohner – rot: V5
+  rot G10 sha1 mit anderem Präfix – rot: V5
+  rot G11 Zufall nach Uhrzeit – rot: V5
+  rot G13 Schichten umgekehrt – rot: V5
+  rot G14 Abstand-Regel aus – rot: V5
+  rot G15 Abstand nur im Viertel (Fassung 2) – rot: V5
+  rot G16 Mietshaus bis 200 Bewohner – rot: V5
   rot sha1-Wahl im Generator erkannt (Muster)
-GEGENPROBEN: 7 von 7
+GEGENPROBEN: 27 von 27
