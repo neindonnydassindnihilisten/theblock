@@ -51,8 +51,9 @@
   // keines unter 7,5 m). Wer dort ragen würde, fährt nicht in den Knick, solange Gegenverkehr dort ist oder kommt; der Gegenverkehr hat Vorrang, außer der lange Wagen ist schon drin oder
   // kann nicht mehr komfortabel halten (kannHalten). min_l: kürzere Wagen haben keine Zone (0: alle; Infinity schaltet die Regel ab – nur für Prüfungen); zeit_s: Vorausschau höchstens;
   // abtast_m/punkt_m: Zone je Spur und Länge in diesen Schritten der Nase, Punkte der Längsseiten in diesem Abstand; halt_b: wer wartet, hält mit dieser Verzögerung 1 m vor der Zone
-  // (unter kannHalten 3,5 m/s² – so bleibt er haltefähig); draengen_b: nach der Geduld fährt er, wenn der Gegenverkehr dafür nur so stark bremsen muss (kannHalten) (Wahl W61)
-  const GG = { min_l: 0, zeit_s: 10.0, schritt_s: 0.1, abtast_m: 0.5, punkt_m: 0.5, steh_v: 0.5, gleich_s: 0.15, halt_b: 2.5, draengen_b: 3.5 };
+  // (unter kannHalten 3,5 m/s² – so bleibt er haltefähig); draengen_b: nach der Geduld fährt er, wenn der Gegenverkehr dafür nur so stark bremsen muss (kannHalten); kriech_v: wer nachgibt,
+  // rechnet auch damit, dass der andere so langsam durch die Engstelle kriecht (Wahl W61)
+  const GG = { min_l: 0, zeit_s: 10.0, schritt_s: 0.1, abtast_m: 0.5, punkt_m: 0.5, steh_v: 0.5, gleich_s: 0.15, halt_b: 2.5, draengen_b: 3.5, kriech_v: 2.0 };
   // AUSBAU-B Ende
   const EZ = { rot_v: 30 / 3.6, hinten_m: 40, rechts_m: 1.4, links_m: 0.8, gleiten_s: 1.5, brems: 2.5, vorrang_m: 50, vorbei_m: 2, rand_m: 0.1, raum_vor_m: 8, raum_hinter_m: 15 };
   // AUSBAU-B (B3b, Befunde 1, 2 des zweiten Prüfers B3): rechts ran nur so weit, wie rechts Platz ist (Nachbarspur mit Wagen, geparkte Wagen; rand_m Luft, raum_vor_m/raum_hinter_m: so weit vor/hinter
@@ -694,7 +695,7 @@
           const cxv = this.ggLage(x, true) || cx, aF = fest(a, cav, na), xF = fest(x, cxv, nx), vorA = a.l < x.l || (a.l === x.l && a.nr < x.nr);
           let gibt = na && nx && aF === xF ? !vorA : r0.tx && xF ? !(r0.ta && aF && vorA) : (r0.ta && !aF);
           // in einen stehenden Wagen fährt keiner, auch wer drin ist oder drängt (gemessen 29.11., G5 saat 302: der drängende Sattelzug fuhr in den Pkw, der für ihn angehalten hatte)
-          if (!gibt && x.v < GG.steh_v) { const r1 = trifft(w0, [konst(x)]); gibt = r1.ta || r1.tx; }
+          if (!gibt && x.v < GG.steh_v) { const r1 = trifft(w0, [() => 0]); gibt = r1.ta || r1.tx; }
           if (!gibt) continue;
           // wartet a wegen dieser Regel länger als seine Geduld und berührt er den fahrenden anderen nicht, wenn der komfortabel bremst (draengen_b, wie kannHalten), fährt a („drängt“) und gilt bis
           // aus seiner Zone als drin – der andere gibt nach (sonst wartete ein Sattelzug im dichten Gegenverkehr des Wallrings bis 44 s, gemessen 29.11., G5 saat 302;
@@ -715,7 +716,11 @@
           // ragt nur er selbst, reicht das Halten vor der Zone
           if (r0.ta && !r0.tx && !aF && na) { brems = Math.max(h, brems); continue; }
           // sonst (der andere ist schon drin oder kann nicht mehr halten, oder beide ragen): kleinste Stufe, die reicht (Suche durch Halbieren; reicht keine, die stärkste)
-          const hilft = b => { const r = trifft([bremsen(a.v, b)]); return !(r.ta || r.tx); };
+          // dabei auch: der andere wird langsamer und kriecht mit kriech_v durch (sonst blieb, wer nachgab, in dessen Weg stehen, als der langsamer wurde – gemessen 29.11.,
+          // Richtung 117/116: beide 12-m-Wagen standen danach für immer)
+          // und auch der andere einen Schritt voraus (er rechnet sich selbst einen Schritt voraus – sonst hielt, wer nachgab, genau an der Grenze, und der andere sah ihn im Weg)
+          const wxK0 = x.v > GG.kriech_v ? wx.concat([t_ => GG.kriech_v * t_]) : wx, wxK = wxK0.concat(wxK0.map(w => t_ => w(t_ + GG.schritt_s)));
+          const hilft = b => { const r = trifft([bremsen(a.v, b)], wxK); return !(r.ta || r.tx); };
           let un = 0, ob = Math.round(NB.brems_max / NB.brems_schritt);
           while (ob - un > 1) { const m = (un + ob) >> 1; if (hilft(m * NB.brems_schritt)) ob = m; else un = m; }
           brems = Math.max(ob * NB.brems_schritt, h, brems);

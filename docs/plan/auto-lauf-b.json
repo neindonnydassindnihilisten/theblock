@@ -1,7 +1,7 @@
 {
  "status": "läuft",
  "start": "2026-11-29T15:18:31+01:00",
- "herzschlag": "2026-11-29T16:12:20+01:00",
+ "herzschlag": "2026-11-29T16:17:28+01:00",
  "auftrag": "2026-11-28-2325-ausbau-b",
  "paket": "B1g (Gegenrichtung am Knick: langer Wagen wartet, StVO § 6) – angefangen",
  "erledigt": [
@@ -18,5 +18,5 @@
  ],
  "notiz": "Spur B Lauf 10 (29.11., 09:18 – 15:00, Opus 5.5): Prüflauf – alles grün; Ursache des flackernden Ladetests B1 gefunden (12-m-Wagen neben der Nachbarspur am Knick) und als B1f behoben (Prüfung N1–N14 14/14, Gegenproben 28/28, zwei Runden zweiter Prüfer, Pflichtprüfungen wie vorher, alle Ladetests ok, B1-Ladetest 54/54 unter Last). Offen: B1g Gegenrichtung (Frage an den Projektinhaber). Davor: Spur B Lauf 9 (29.11., 05:32 – 09:09): B7, B8, B9; Läufe 1–8: B1–B6 (Einzelheiten im Kurzstand und git log).",
  "naechstes_paket": "keins (spätere Läufe nur prüfen und Schlussstand nachführen; B1g erst nach Antwort des Projektinhabers)",
- "jetzt": "Seit 16:12: sechster Lauf der Prüfung B1g (~5 min); Lauf 5: 13 von 14 (G5 saat 302 rot), behoben: Drängen nach der Geduld (Regel 8), keiner fährt in einen stehenden Wagen, B1f gibt nicht gegen einen B1g-Wartenden frei"
+ "jetzt": "Seit 16:17: siebter Lauf der Prüfung B1g (~5 min); Lauf 6: 13 von 14 (G12: ein Fall, in dem beide warteten) – behoben (stehender Wagen wirklich stehend gerechnet, Nachgebender rechnet mit Kriechen); danach Gegenproben (33)"
 }

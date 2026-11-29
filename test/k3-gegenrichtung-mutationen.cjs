@@ -2,15 +2,15 @@
 // je Zeile [Name, Datei in src/k3 (Kopie), Stelle, Ersatz, Prüfungen]. Jede Stelle muss genau einmal im Kern vorkommen; jede Mutation muss mindestens eine der genannten Prüfungen rot machen
 // (je Regel und je Zahl der Regel eine). Eine grüne Gegenprobe vor dem Streichen ohne Einschränkung gegen alle Prüfungen laufen lassen (LB31).
 'use strict';
-const GIBT = 'const gibt = na && nx && aF === xF ? !vorA : r0.tx && xF ? !(r0.ta && aF && vorA) : (r0.ta && !aF);';
-const FEST = 'const fest = (c, cl, n) => !!n && (cl.pos >= n[0] || !this.kannHalten(c, n[0] - cl.pos));';
+const GIBT = 'let gibt = na && nx && aF === xF ? !vorA : r0.tx && xF ? !(r0.ta && aF && vorA) : (r0.ta && !aF);';
+const FEST = 'const fest = (c, cl, n) => !!n && (cl.pos >= n[0] || !this.kannHalten(c, n[0] - cl.pos) || !!c.ggDraengt);';
 const VORA = 'vorA = a.l < x.l || (a.l === x.l && a.nr < x.nr);';
 const GEDULD = 'if (a.v < GG.steh_v && x.v < GG.steh_v && wa > geduld && ';
 module.exports = [
   ['M1 Regel aus (keiner wartet)', 'verkehr.js', '{ const gg = this.gegenspur(a); if (gg) f.ggBrems = gg; }', '{ }', 'G1,G2,G5'],
-  ['M2 Vorrang umgekehrt (der Gegenverkehr wartet)', 'verkehr.js', GIBT, 'const gibt = (r0.ta || r0.tx) && !(na && nx && aF === xF ? !vorA : r0.tx && xF ? !(r0.ta && aF && vorA) : (r0.ta && !aF));', 'G3'],
+  ['M2 Vorrang umgekehrt (der Gegenverkehr wartet)', 'verkehr.js', GIBT, 'let gibt = (r0.ta || r0.tx) && !(na && nx && aF === xF ? !vorA : r0.tx && xF ? !(r0.ta && aF && vorA) : (r0.ta && !aF));', 'G3'],
   ['M3 nie „schon drin oder kann nicht halten“', 'verkehr.js', FEST, 'const fest = () => false;', 'G7,G14'],
-  ['M4 „kann nicht mehr halten“ zählt nicht (nur drin)', 'verkehr.js', ' || !this.kannHalten(c, n[0] - cl.pos));', ');', 'G7'],
+  ['M4 „kann nicht mehr halten“ zählt nicht (nur drin)', 'verkehr.js', ' || !this.kannHalten(c, n[0] - cl.pos) || !!c.ggDraengt);', ' || !!c.ggDraengt);', 'G7'],
   ['M5 „schon drin“ zählt nicht (nur kann nicht halten)', 'verkehr.js', '!!n && (cl.pos >= n[0] || ', '!!n && (false || ', 'G7,G14'],
   ['M6 Anfahren des Wartenden nicht vorausgerechnet', 'verkehr.js', 'if (wan) w0.push(wan);', '', 'G9'],
   ['M7 Gegenverkehr nur gleich schnell (nicht schneller)', 'verkehr.js', 'if (x.v >= GG.steh_v) { const w = anfahren(x, cx); if (w) wx.push(w); }', '', 'G11,G10'],
@@ -25,11 +25,19 @@ module.exports = [
   ['M16 ragen beide: keiner wartet', 'verkehr.js', VORA, 'vorA = true;', 'G12'],
   ['M17 aneinander vorbei schon 30 m zu früh', 'verkehr.js', 'if (ca.L - (cx.pos - x.l) * f_ < ca.pos - a.l - 1) {', 'if (ca.L - (cx.pos - x.l) * f_ < ca.pos + 30) {', 'G1,G2'],
   ['M18 ohne Rand um die Kästen', 'verkehr.js', 'if (this.ueberlappen(this.groesser(ka), this.groesser(kx))) { if (aIn)', 'if (this.ueberlappen(ka, kx)) { if (aIn)', 'G1,G2,G5'],
-  ['M19 immer die stärkste Bremsstufe', 'verkehr.js', 'brems = Math.max(ob * NB.brems_schritt, brems);', 'brems = Math.max(NB.brems_max, brems);', 'G8'],
+  ['M19 immer die stärkste Bremsstufe', 'verkehr.js', 'brems = Math.max(ob * NB.brems_schritt, h, brems);', 'brems = Math.max(NB.brems_max, h, brems);', 'G8'],
   ['M20 Gegenverkehr im Bogen davor nicht gesehen', 'verkehr.js', "for (const j of ts.rein || []) for (const y of this.seg.get('B' + j).autos) X.push(y);", '', 'G1,G2'],
   ['M21 kürzer als 8 m ohne Zone', 'verkehr.js', 'min_l: 0,', 'min_l: 8,', 'G2'],
   ['M22 Vorausschau in Schritten von 1 s', 'verkehr.js', 'zeit_s: 10.0, schritt_s: 0.1,', 'zeit_s: 10.0, schritt_s: 1.0,', 'G1,G2,G7'],
   ['M23 der Wartende nicht einen Schritt voraus', 'verkehr.js', 'const sa = wA(s_ + GG.schritt_s)', 'const sa = wA(s_)', 'G1,G2,G7'],
   ['M24 Berührung nur, wenn der Wartende in seiner Zone ist', 'verkehr.js', 'const aIn = inZ(za, pa), xIn = inZ(zx, px); if (!aIn && !xIn) continue;', 'const aIn = inZ(za, pa), xIn = false; if (!aIn) continue;', 'G7'],
   ['M25 einspurige Gassen nicht ausgenommen', 'verkehr.js', 'const R = this.N.richtungen[sp.r]; if (!R || R.einspurig) return null;', 'const R = this.N.richtungen[sp.r]; if (!R) return null;', 'G4'],
+  ['M26 Drängen aus', 'verkehr.js', "if ((a.ggWarte || 0) > geduld && x.v >= GG.steh_v && (", "if (false && (a.ggWarte || 0) > geduld && x.v >= GG.steh_v && (", 'G5'],
+  ['M27 Drängen ohne Rücksicht auf den Gegenverkehr', 'verkehr.js', 'const r1 = trifft(w0, [bremsen(x.v, GG.draengen_b)]); return !(r1.ta || r1.tx); })()) { a.ggDraengt = true; continue; }', 'return true; })()) { a.ggDraengt = true; continue; }', 'G5,G10'],
+  ['M28 in einen stehenden Wagen darf man fahren', 'verkehr.js', 'if (!gibt && x.v < GG.steh_v) { const r1 = trifft(w0, [() => 0]); gibt = r1.ta || r1.tx; }', '', 'G5,G14,G11'],
+  ['M29 B1f gibt auch gegen einen B1g-Wartenden frei', 'verkehr.js', '!(x.ggWarte > 0) && ', '', 'G5'],
+  ['M30 Halt vor der Zone erst mit 9 m/s²', 'verkehr.js', 'halt_b: 2.5,', 'halt_b: 9,', 'G8'],
+  ['M31 Halt 3 m in der Zone statt 1 m davor', 'verkehr.js', 'const D = na[0] - cav.pos - 1,', 'const D = na[0] - cav.pos + 3,', 'G1,G2'],
+  ['M32 ragen beide: kein Entscheid nach Länge und Nummer', 'verkehr.js', 'let gibt = na && nx && aF === xF ? !vorA : ', 'let gibt = false ? !vorA : ', 'G12'],
+  ['M33 Wer wartet, bleibt nicht haltefähig (nur sanft nachgeben)', 'verkehr.js', 'brems = Math.max(ob * NB.brems_schritt, h, brems);', 'brems = Math.max(ob * NB.brems_schritt, brems);', 'G8,G12'],
 ];
