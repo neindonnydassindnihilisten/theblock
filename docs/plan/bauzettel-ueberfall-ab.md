@@ -44,6 +44,14 @@ Gegenfälle in jeder Prüfung (ohne Kontrolle keine Meldung, anderes Viertel × 
 ## 4. Zweiter Prüfer (Lauf 16, 29.11., 19:5x–20:05)
 28 Fehlervarianten, 18 rot, 10 nicht erkannt; 13 Befunde. Behoben: Läden ohne Viertel (5; Fall in B11, Mutation X19), Grund `kein_geld` und `aus_schwarz_pf` (10), Absturz in `k3-immobilien` I4 bei gescheitertem Kauf (X27 jetzt Mutation), Fälle in R10 (d2) für X5 und X12. Als Wahl festgehalten (`wahlen-a.md`, Lauf 15/16): Befunde 1, 2, 4, 6, 7, 8. Offen: X1 (Kante genau 7 Tage), X7/X8 (Abnahme bei Schutzgeld und Heist ohne eigenen Fall), X10 (`geschafft` meldet den Ruf), X17 (stiller Alarm ohne Beute), X24 (Kontrolle in der Prüfsumme des Angebots), Befund 9 (Spielstand prüft die Arten nicht gegen die Quellen), Befund 12 (Waschen über Kauf und Verkauf von Immobilien – Frage an den Projektinhaber).
 
+## 5. Gemessen nach dem Bau (Lauf 16, Geld-Leiter Fassung 3, 20:21–21:00)
+| Weg | DM je echte Stunde vorher → nachher | Ruf/h | Fahndungen/h | Festnahmen/h |
+|---|---|---|---|---|
+| Überfall | 16 297 → 2 277 | 31 → 0,5 | 15,6 | 0,18 |
+| Telefon | 1 262 → 1 393 | 5,7 | 0 → 0,52 | 0 → 0,17 |
+| Ware | 5 724 → 5 724 | 3,7 → 2,5 | 3,2 | 0,54 |
+Leiter mit Kauf auch mit Schwarzgeld: Laden 5,3 h, Wohnung 20,8 h, Labor 28,3 h, Mietshaus 105,3 h (vorher nur sauber: 334 / 582 / – / 752 h). Überfälle bleiben schnell (23 × Arbeit), sind riskant (15,6 Fahndungen je h) und machen keinen Weg überflüssig (Ware vorn, Faktor 2,5). GL3 und GL4 rot: hängen an den echten Preisen (Frage in `kurzstand-a.md` Abschnitt 8). Keine REGELN-Zahl nachgestellt.
+
 ## Quellen
 - Entscheidungen des Projektinhabers 29.11.2026, 17:1x–17:5x (Wortlaut im Auftrag).
 - Messung A12 (`art/karte3/geldleiter-test.txt`, `bauzettel-geldleiter-ab.md` Abschnitt 7): Überfall 16 297 DM/h, Ruf 31/h; Telefon 1 262 DM/h ohne Risiko.
