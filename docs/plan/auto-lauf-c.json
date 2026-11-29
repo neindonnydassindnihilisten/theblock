@@ -1,7 +1,7 @@
 {
  "status": "läuft",
  "start": "2026-11-29T19:54:28+01:00",
- "herzschlag": "2026-11-29T20:00:01+01:00",
+ "herzschlag": "2026-11-29T20:05:05+01:00",
  "auftrag": "2026-11-29-1315-ausbau-c",
  "paket": "C8 Fassung 3: voller Gegenproben-Lauf (neu gemessen in Lauf 7); danach Abstimmung Szenen",
  "erledigt": [
@@ -11,5 +11,5 @@
   "C6 Szenen am Straßenrand"
  ],
  "notiz": "Lauf 7 übernommen nach Limit, Wunsch des Projektinhabers 19:29 (Herzschlag von Lauf 6: 18:51, verwaist). Vorher: Lauf 6 übernimmt auf Wunsch des Projektinhabers (29.11., 16:3x, „Ja, übernimm jetzt“) von Lauf 4 (Herzschlag 16:11). Lauf 4: bitte stoppen, nichts mehr hochladen (LC11).",
- "jetzt": "seit 19:57: voller Gegenproben-Lauf C8 Fassung 3 (213 Zeilen, 2 zugleich; STAND 15 von 213, grün 0, 3 min), Ende etwa 20:35; daneben seit 19:59 Suchlauf Szenen-REGELN außerhalb des Projekts (Messwerkzeug mit regeln-Übergabe, Kern unverändert)"
+ "jetzt": "seit 19:57: voller Gegenproben-Lauf C8 Fassung 3 (STAND 32 von 213, grün 0, 8 min), Ende etwa 20:50; daneben Suchlauf Szenen-REGELN außerhalb des Projekts (bisher: takt 80 s → 0,97 Szenen/Spielstunde, Paar 4 m → 0,80, Ort 120 m → 0,90; Raub überall fast 0)"
 }
