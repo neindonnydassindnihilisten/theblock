@@ -240,3 +240,6 @@ Lauf 16 nach dem zweiten Prüfer (28 Fehlervarianten, 10 nicht erkannt), alle **
 - **Läden ohne Viertel in den Daten** zählen zu keinem Viertel (Befund 5, behoben: `betriebe.js`). Grund: Spur D ändert die Läden.
 - **Grund `kein_geld`** auch bei gescheiterter Teilbuchung, Ergebnis mit `aus_schwarz_pf` (Befund 10, behoben).
 - **Offen, Frage an den Projektinhaber (Befund 12):** Wer mit Schwarzgeld kauft und verkauft, bekommt 60 % sauber aufs Konto – ein Waschweg ohne Grenze (mit 40 % Verlust statt 15 % Steuer im eigenen Laden). Vorschlag: der Verkauf zahlt den Schwarz-Anteil des Kaufs schwarz aus (braucht ein Feld im Spielstand; nicht in Lauf 16, weil die Gegenproben des Spielstands 70 Minuten brauchen).
+
+## Lauf 16 – Paket A5c Verteilung der Immobilien (29.11.2026; Bauzettel `bauzettel-immobilien-verteilung-ab.md`, angefangen)
+Alle **entschieden nach Vorschlag, 27.–29.11., kippbar**: Wohnungen je Viertel max(3, round(Bewohner / 3 000)), Mietshäuser max(2, round(Bewohner / 6 000)) – die alte Zahl bleibt Mindestzahl; Schichten nach den Häusern des Viertels, wohlhabend × 3, jede Schicht mindestens eine; mindestens 150 m zur Wache, 60 m zu den Unterschlüpfen, 80 m untereinander; Wahl nach Nähe zur Haltestelle statt sha1. Grund: Auftrag des Projektinhabers 29.11., 15:3x; Befund W4/W5 56 m und 54 m neben der Wache.

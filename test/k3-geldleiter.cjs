@@ -253,7 +253,7 @@ log('  · Varianten (nur gerechnet): ' + JSON.stringify(VARIANTEN));
 // ---------- GL4 kein Weg macht alle anderen überflüssig ----------
 { const f = [], R = WEGE.slice().sort((a, b) => b.rate - a.rate), dom = (a, b) => a.rate >= b.rate && a.fahndungen <= b.fahndungen && a.start_dm <= b.start_dm;
   for (const a of WEGE) teil(f, 'GL4:' + a.name + ':vorn', !WEGE.every(b => b === a || dom(a, b)), a.name + ' ist in Rate, Risiko und Startkapital mindestens so gut wie jeder andere Weg');
-  teil(f, 'GL4:faktor', !(R.length > 1 && R[0].rate > SOLL.faktor_max * R[1].rate), R[0].name + ' ' + R[0].rate.toFixed(0) + ' DM/h > ' + SOLL.faktor_max + ' × ' + (R[1] ? R[1].name + ' ' + R[1].rate.toFixed(0) : '–'));
+  teil(f, 'GL4:faktor', !(R.length > 1 && R[0].rate > SOLL.faktor_max * R[1].rate), (R[0] ? R[0].name + ' ' + R[0].rate.toFixed(0) : '–') + ' DM/h > ' + SOLL.faktor_max + ' × ' + (R[1] ? R[1].name + ' ' + R[1].rate.toFixed(0) : '–'));
   for (const k of ['mietshaus', 'laden']) { const a = ST[k] && ST[k].amort_h; teil(f, 'GL4:amort_' + k, a >= SOLL.amort_h[0] && a <= SOLL.amort_h[1], k + ' amortisiert sich in ' + (isFinite(a) ? a.toFixed(1) : '∞') + ' h (Soll ' + SOLL.amort_h.join('–') + ')'); }
   pruef(PRUEF[3], !f.length, (f.length ? 'FEHLER ' + f.join(' · ') + ' – ' : '') + 'Rangfolge: ' + R.map(W => W.name + ' ' + W.rate.toFixed(0)).join(', ') + '; Amortisation Mietshaus ' + (ST.mietshaus ? ST.mietshaus.amort_h.toFixed(1) : '–') + ' h, Laden ' + (ST.laden ? ST.laden.amort_h.toFixed(1) : '–') + ' h'); }
 // ---------- GL5 Geld aus dem Nichts ----------

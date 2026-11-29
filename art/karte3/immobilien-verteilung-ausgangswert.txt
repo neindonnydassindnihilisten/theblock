@@ -1,0 +1,6 @@
+✗ V1 Anzahl nach Bewohnern
+✗ V2 Schichten nach den Häusern des Viertels
+✗ V3 Lage nach Regeln (Wache, Unterschlupf, Abstand)
+✗ V4 Erreichbarkeit (Haltestelle)
+✗ V5 Wahl nach Regeln, nicht über sha1
+ERGEBNIS: 0 von 5 Prüfungen
