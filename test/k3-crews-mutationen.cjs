@@ -105,11 +105,11 @@ module.exports = [
   ['C1 Benannte sind Mitglieder', K, '      if (m.benannt) return;', ''],
   ['C5 das Opfer rächt sich selbst', K, 'if (M.crew !== c || nr === opfer) continue;', 'if (M.crew !== c) continue;'],
   ['C4 kein Angriffs-Ereignis', K, "this.melde('crew_angriff',", "if (false) this.melde('crew_angriff',"],
-  ['C4 auf gesperrten Spieler', K, 'if (!L || L.gesperrt() || this.im_auto()) {', 'if (!L || this.im_auto()) {'],
+  
   ['C4 ins Auto', K, 'if (!L || L.gesperrt() || this.im_auto()) {', 'if (!L || L.gesperrt()) {'],
   ['C4 Liegende greifen an', K, 'if (this.K && (this.K.liegt(m) || ', 'if (this.K && (false || '],
   ['C4 Fliehende greifen an', K, "((this.K.stand(m) || {}).haltung === 'flieht')", 'false'],
-  ['C4 nach dem Tod weiter', K, 'if (L.gesperrt()) { for (const n of [...this.angreifer.keys()]) this.beende(n, da); return; }', ''],
+  
   ['C4 läuft nicht hin', K, "this.N.starte(m, 'einmischen', 2, [s.x + (s.x - q.x) * k, s.y + (s.y - q.y) * k], -1, this.R.vergeltung_s);", ''],
   ['C4 Reaktion ohne Merkmal', K, 'const r = this.N.r.get(nr); if (r) r.crew = true; X.neu', 'const r = null; X.neu'],
   ['C4 nach dem Ende weiter hin', K, 'lass(m) { const r = this.N.r.get(m.nr); if (r && r.crew) this.N.ende(m, r); }', 'lass(m) { }'],
@@ -121,7 +121,7 @@ module.exports = [
   ['C5 Vergeltung jeder Crew', K, 'if (M.crew !== c || nr === opfer) continue;', 'if (nr === opfer) continue;'],
   ['C5 Vergeltung ohne Abstand', K, 'if (Math.hypot(q.x - x, q.y - y) <= this.R.vergeltung_m + 1e-9) {', 'if (true) {'],
   ['C5 Vergeltung um den Spieler', K, 'if (Math.hypot(q.x - x, q.y - y) <=', 'if (Math.hypot(q.x - this.welt.spieler.x, q.y - this.welt.spieler.y) <='],
-  ['C5 Vergeltung endet nie', K, 'for (const [nr, t] of [...this.vergeltung]) if (this.echt >= t - 1e-9) this.vergeltung.delete(nr);', ''],
+  
   ['C5 Vergeltung nur in der Pause nicht', K, '{ this.vergelte(M.crew, e.x, e.y, d.opfer, da); return; }', '{ return; }'],
   ['C5 Vergeltung braucht Respekt', K, "if (this.vergeltung.get(m.nr) > this.echt) return 'vergeltung';", ''],
   ['C5 keine Bullen', K, 'if (this.bullen(q)) {', 'if (false) {'],
@@ -166,3 +166,5 @@ module.exports = [
 //  – Minimum −101 und Maximum 101: die Grenze liegt dann außerhalb jedes erreichbaren Werts der Prüfung bis auf den Grenzfall, den „Minimum −99“ und „Maximum 99“ zeigen; „ohne untere/obere Grenze“ deckt die andere Seite.
 //  – Flucht 61 s und 59 s: die Prüfung misst nur „kommt nicht zurück, solange die Polizei da ist“ (10 s); „Flucht 1 s“ zeigt die Regel. Fluchtschwere 1/3: NPC I flieht bei jeder Schwere gleich.
 //  – neu_s (alle 2 s wieder auf den Spieler) 1 oder 3 s: der Angreifer läuft in jedem Fall weiter auf den letzten Ort zu; die Prüfung stellt den Spieler jede Runde neu – „nie neu auf den Spieler“ zeigt die Regel.
+//  – „C4 auf gesperrten Spieler“ und „C4 nach dem Tod weiter“ (Lauf 4, aus den Gegenproben genommen): die beiden Sperren am Anfang und nach jedem Angreifer decken einander, und leben.js lehnt Schaden an einem Gesperrten ohnehin ab – jede allein ist gleichwertig.
+//  – „C5 Vergeltung endet nie“: abgelaufene Einträge zählen nicht (Vergleich mit der echten Zeit beim Lesen) – nur Speicher; gleichwertig im Verhalten.

@@ -20,7 +20,7 @@ const SOLL = {
   anteil: 0.1, bewaffnet: 0.5, profil: { angst: 20, jaehzorn: 65, gesetz: 10 },
   respekt: { min: -100, max: 100, schlag: -5, schuss: -10, tot: -15, feind: { schlag: 1, schuss: 2, tot: 3 }, schuesse_revier: -2, schlag_pause_s: 20, zurueck_je_h: 2 },
   haltung: { feindlich: -20, krieg: -50, mag: 20 }, sicht_m: 25, vergeltung_m: 20, vergeltung_s: 60,
-  angriff: { zugleich: 4, faust: { reich: 1.5, takt: 1.2, schaden: 8 }, pistole: { reich: 30, takt: 1.5, p: 0.3, schaden: 15 } },
+  angriff: { zugleich: 4, hinter: 4, faust: { reich: 1.5, takt: 1.2, schaden: 8 }, pistole: { reich: 30, takt: 1.5, p: 0.3, schaden: 15 } },
   bullen_m: 40, bullen_stufe: 1,
   ereignis: { respekt: { reichweite: 0, dauer: 60 }, angriff: { reichweite: 25, dauer: 60 }, schuss: { art: 'gefahr', reichweite: 150, dauer: 60 } },
   meile: { x: 500, y: 1615 }, hafen: { x: 600, y: 1780 }, aussen: { x: 1150, y: 1700 },
@@ -66,7 +66,7 @@ function welt(o = {}) {
   T.K = NK.verknuepfe({ W: T.W, F: T.F, N: T.N, N2: T.N2, G: T.G, L: T.L || null, Q: T.Q, im_auto: () => !!T.auto });
   T.S = SK.verknuepfe({ W: T.W, K: T.K, F: T.F, N: T.N, G: T.G, L: T.L || null, Q: T.Q, Wi: T.Wi, daten: JSON.parse(JSON.stringify(WD0)), im_auto: () => !!T.auto });
   T.R = KRM.verknuepfe({ W: T.W, P: T.P, L: T.L || null, N: T.N, K: T.K, F: T.F, im_auto: () => !!T.auto });
-  if (!o.ohneCR) T.C = CM.verknuepfe({ W: T.W, F: T.F, N: T.N, K: T.K, L: T.L || null, P: o.P ? o.P(T) : T.P, daten: JSON.parse(JSON.stringify(CD0)), wuerfel: K3.wuerfel, im_auto: () => !!T.auto, regeln: o.regeln });
+  if (!o.ohneCR) T.C = (o.CM || CM).verknuepfe({ W: T.W, F: T.F, N: T.N, K: T.K, L: T.L || null, P: o.P ? o.P(T) : T.P, daten: JSON.parse(JSON.stringify(CD0)), wuerfel: K3.wuerfel, im_auto: () => !!T.auto, regeln: o.regeln });
   return T;
 }
 const schritte = (T, n) => { for (let i = 0; i < n; i++) T.W.schritt(); };
@@ -119,6 +119,16 @@ versuch(0, () => { (() => {
     MESS.push((ort === SOLL.meile ? 'Meile' : 'Hafen') + ': ' + imr + ' Läufer im Revier zuerst gesehen, ' + mit + ' Mitglieder (' + waffe + ' bewaffnet)');
     if (imr < 40 || !mit) f.push('Fall leer: ' + imr + ' im Revier, ' + mit + ' Mitglieder');
     if (falsch) f.push(falsch + ' Läufer falsch eingeteilt'); if (alt) f.push(alt + ' alte Mitglieder'); if (aussen) f.push(aussen + ' Mitglieder außerhalb zuerst gesehen'); if (profil) f.push(profil + ' Mitglieder ohne Bandenprofil (20/65/10)'); })();
+  // viele gestellte Läufer (in den Revieren, außerhalb, Benannte): der Kern teilt genau nach den Würfeln ein – Anteil, Waffe, keine außerhalb, keine Benannten
+  (() => { const T = welt(); const F = T.F, n0 = F.leute.length; let drin = 0, aus = 0, ben = 0, falsch = 0, mit = 0, waffe = 0;
+    const kanten = F.gehwege.filter(q => q.l >= 6); let k = 0;
+    for (const q of kanten) { if (k >= 1600) break; const c = revier_soll(q.x, q.y); if (c && drin > 1200) continue; if (!c && aus > 300) continue; const m = F.neu(q.i, q.l / 2, true); m.v = 0; m.seite = 0.5; m.npc = { gruppe: 'Normale', frau: false, alter: 'mittel', angst: 50, jaehzorn: 50, gesetz: 50 };
+      if (c && ben < 100 && k % 10 === 5) { m.benannt = 'TEST' + k; ben++; } if (c) drin++; else aus++; k++; }
+    T.W.schritt();
+    for (const m of F.leute.slice(n0)) { const q = F.lage(m), c = revier_soll(q.x, q.y), M = T.C.mitglied(m); const soll = c && !m.benannt && K3.wuerfel(T.W.saat, 'crew-mitglied', m.nr) < SOLL.anteil ? c : null;
+      if ((M ? M.crew : null) !== soll) falsch++; if (M) { mit++; if (M.waffe !== (K3.wuerfel(T.W.saat, 'crew-waffe', m.nr) < SOLL.bewaffnet)) falsch++; if (M.waffe) waffe++; } }
+    MESS.push('gestellt: ' + drin + ' im Revier, ' + aus + ' außerhalb, ' + ben + ' Benannte → ' + mit + ' Mitglieder, ' + waffe + ' bewaffnet');
+    if (drin < 800 || aus < 100 || mit < 60) f.push('gestellt: Fall leer ' + [drin, aus, mit]); if (falsch) f.push('gestellt: ' + falsch + ' falsch eingeteilt'); })();
   // Anteil über die Würfel (viele Nummern): 10 % und 50 % mit enger Grenze – der Kern nimmt dieselbe Schwelle (die Läufer oben)
   (() => { let a = 0, w = 0; for (let nr = 1; nr <= 20000; nr++) { if (K3.wuerfel(31, 'crew-mitglied', nr) < SOLL.anteil) a++; if (K3.wuerfel(31, 'crew-waffe', nr) < SOLL.bewaffnet) w++; }
     if (Math.abs(a / 20000 - SOLL.anteil) > 0.01 || Math.abs(w / 20000 - SOLL.bewaffnet) > 0.02) f.push('Würfel: ' + a + ' / ' + w); })();
@@ -174,7 +184,10 @@ versuch(1, () => { (() => {
   (() => { const T = welt({ ohneLeben: true }), m = stell_frei(T, { crew: 'meile' }); schritte(T, 2); const e0 = T.ev.length; let n = 0;
     for (const t of [0, rd(10), rd(10)]) { schritte(T, t); T.K.k.delete(m.nr); const r = faust(T, m); if (r.ok && r.treffer) n++; schritte(T, 1); } schritte(T, 2);
     if (n !== 3) f.push('drei Schläge: Fall leer ' + n); const L = resp(T, e0).filter(x => x[2] === 'schlag').length; if (L !== 2) f.push('Schläge bei 0, 10, 20 s: ' + L + ' gezählt statt 2');
-    const e1 = T.ev.length; T.W.ereignisse.melde('nahkampf_treffer', { x: 0, y: 0, reichweite: 0, dauer: 60, von: 'npc', daten: { opfer: m.nr } }); schritte(T, 3); if (resp(T, e1).length) f.push('Schlag von NPC zählt'); })();
+    const o = stell(T, { crew: 'meile', x: T.F.lage(m).x + 40, y: T.F.lage(m).y }); schritte(T, 1); const e1 = T.ev.length; T.W.ereignisse.melde('nahkampf_treffer', { x: 0, y: 0, reichweite: 0, dauer: 60, von: 'npc', daten: { opfer: o.nr } }); schritte(T, 3); if (resp(T, e1).length) f.push('Schlag von NPC zählt'); })();
+  // Setzen: nur bis −100 / +100, und der Rest zum nächsten Punkt beginnt neu
+  (() => { const T = welt({ ohneLeben: true }); schritte(T, 2); T.C.setze('meile', -150); T.C.setze('hafen', 150); if (T.C.respekt('meile') !== R.min || T.C.respekt('hafen') !== R.max) f.push('Setzen über die Grenzen: ' + T.C.respekt('meile') + ' / ' + T.C.respekt('hafen'));
+    T.C.setze('meile', -40); T.W.uhr.t += 900; T.W.schritt(); if (!(T.C.rest.meile > 0)) { f.push('Rest: Fall leer'); return; } T.C.setze('meile', -40); if (T.C.rest.meile !== 0) f.push('Setzen behält den Rest ' + T.C.rest.meile); })();
   // ein Toter durch andere als den Spieler (Ereignis ohne Auslöser Spieler) zählt nicht
   (() => { const T = welt({ ohneLeben: true }), m = stell(T, { crew: 'meile' }); schritte(T, 2); const e0 = T.ev.length; T.W.ereignisse.melde('person_tot', { x: 0, y: 0, reichweite: 0, dauer: 60, von: 'verkehr', daten: { opfer: m.nr } }); schritte(T, 3);
     if (resp(T, e0).length) f.push('fremder Toter zählt: ' + JSON.stringify(resp(T, e0))); })();
@@ -233,13 +246,16 @@ versuch(3, () => { (() => {
   (() => { const T = welt(); polizei_weg(T); const m = stell(T, { crew: 'meile' }); schritte(T, 2); T.C.setze('meile', -30); let n = 0; for (let k = 0; k < rd(4); k++) { ran(T, m, 1.6); const l = T.L.leben; T.W.schritt(); if (T.L.leben < l) n++; }
     if (!T.C.angreifer.has(m.nr)) f.push('1,6 m: Fall leer'); if (n) f.push('Faust auf 1,6 m: ' + n + ' Schläge'); })();
   // Pistole im Krieg: Takt 1,5 s (erst zielen), Trefferanteil 0,3, 15 Punkte; jeder Schuss eine Gefahr am Mitglied (150 m, 60 s, Auslöser crew)
-  (() => { const T = welt(); polizei_weg(T); const m = stell(T, { crew: 'meile', waffe: true }); schritte(T, 2); T.C.setze('meile', -80); const e0 = T.ev.length, n = rd(A.pistole.takt); const t = []; let tr = 0, sch = 0;
-    for (let k = 1; k <= 300 * n; k++) { ran(T, m, 10); const z = T.C.z.schuesse, l = T.L.leben; T.W.schritt(); if (T.C.z.schuesse > z) { t.push(k); sch++; if (T.L.leben < l) { tr++; if (l - T.L.leben !== A.pistole.schaden) f.push('Schaden ' + (l - T.L.leben)); } } T.L.leben = 100; if (k % 600 === 0) T.C.setze('meile', -80); }
-    if (sch < 200) { f.push('Fall leer: ' + sch + ' Schüsse'); return; }
+  (() => { const T = welt(); polizei_weg(T); const m = stell(T, { crew: 'meile', waffe: true }); schritte(T, 2); T.C.setze('meile', -80); const e0 = T.ev.length, n = rd(A.pistole.takt); const t = [], orte = []; let tr = 0, sch = 0;
+    for (let k = 1; k <= 1000 * n; k++) { ran(T, m, 10); const z = T.C.z.schuesse, l = T.L.leben; T.W.schritt(); if (T.C.z.schuesse > z) { t.push(k); sch++; const qq = T.F.lage(m); orte.push([qq.x, qq.y]); if (T.L.leben < l) { tr++; if (l - T.L.leben !== A.pistole.schaden) f.push('Schaden ' + (l - T.L.leben)); } } T.L.leben = 100; if (k % 600 === 0) T.C.setze('meile', -80); }
+    if (sch < 800) { f.push('Fall leer: ' + sch + ' Schüsse'); return; }
     if (t[0] < n || t[0] > n + 1) f.push('erster Schuss in Runde ' + t[0]); let tk = 0; for (let i = 1; i < t.length; i++) if (Math.abs(t[i] - t[i - 1] - n) > 1) tk++; if (tk) f.push(tk + '× Takt falsch');
-    const a = tr / sch; MESS.push('Crew-Pistole: ' + Math.round(a * 100) + ' % Treffer (Soll ' + A.pistole.p * 100 + ' %, ' + sch + ' Schüsse)'); if (Math.abs(a - A.pistole.p) > 0.06) f.push('Trefferanteil ' + a.toFixed(3));
+    const a = tr / sch; MESS.push('Crew-Pistole: ' + Math.round(a * 100) + ' % Treffer (Soll ' + A.pistole.p * 100 + ' %, ' + sch + ' Schüsse)'); if (Math.abs(a - A.pistole.p) > 0.045) f.push('Trefferanteil ' + a.toFixed(3));
     const G = evs(T, SOLL.ereignis.schuss.art, e0).filter(e => e.von === 'crew'); if (G.length !== sch || G.some(e => e.reichweite !== SOLL.ereignis.schuss.reichweite || e.dauer !== SOLL.ereignis.schuss.dauer || e.daten.crew !== 'meile' || e.daten.nr !== m.nr)) f.push('Gefahr: ' + G.length + ' zu ' + sch + ' ' + JSON.stringify(G[0]));
-    const q = G[0] && G[0]; if (q && Math.hypot(q.x - SOLL.meile.x, q.y - SOLL.meile.y) > 60) f.push('Gefahr weit weg'); })();
+    let weg = 0; G.forEach((e, i) => { if (!orte[i] || Math.abs(e.x - orte[i][0]) > 1e-6 || Math.abs(e.y - orte[i][1]) > 1e-6) weg++; }); if (weg) f.push(weg + ' Gefahren nicht am Ort des Schützen'); })();
+  // Pistole bis 30 m: auf 29,5 m Schüsse (Vergeltung, freie Sicht)
+  (() => { const T = welt(); polizei_weg(T); const m = stell_frei(T, { crew: 'meile', waffe: true }); schritte(T, 2); T.C.setze('meile', -80); T.C.vergeltung.set(m.nr, 1e12); const z0 = T.C.z.schuesse;
+    for (let k = 0; k < rd(4); k++) { if (ran(T, m, 29.5) === null) { f.push('29,5 m: Fall leer'); return; } T.W.schritt(); T.L.leben = 100; } if (T.C.z.schuesse === z0) f.push('kein Schuss auf 29,5 m'); })();
   // Pistole nur bis 30 m: auf 30,5 m kein Schuss (Krieg, freie Sicht)
   (() => { const T = welt(); polizei_weg(T); const m = stell(T, { crew: 'meile', waffe: true }); schritte(T, 2); T.C.setze('meile', -80); T.C.vergeltung.set(m.nr, 1e12); const z0 = T.C.z.schuesse;
     for (let k = 0; k < rd(4); k++) { if (ran(T, m, 30.5) === null) { f.push('30,5 m: Fall leer'); return; } T.W.schritt(); T.L.leben = 100; } if (!T.C.angreifer.has(m.nr)) f.push('30,5 m: kein Angreifer (Vergeltung)'); if (T.C.z.schuesse !== z0) f.push('Schuss auf 30,5 m'); })();
@@ -281,6 +297,23 @@ versuch(3, () => { (() => {
     if (n) f.push('Faust durch die Wand: ' + n); })();
   (() => { const T = welt(); polizei_weg(T); const m = stell_frei(T, { crew: 'meile', waffe: true }); schritte(T, 2); T.C.setze('meile', -80); const e0 = T.ev.length; for (let k = 0; k < rd(15); k++) { ran(T, m, 10); T.W.schritt(); if (T.L.leben < 30) T.L.leben = 100; }
     const V = evs(T, 'spieler_verletzt', e0); if (!V.length) f.push('Pistole: Fall leer, kein Schaden'); if (V.some(e => e.daten.art !== 'schuss' || e.daten.von !== 'crew' || e.daten.crew !== 'meile')) f.push('Pistolenschaden: ' + JSON.stringify(V[0].daten)); })();
+  // Gegenproben Lauf 4: neun Mitglieder in Sicht – genau vier greifen an; Wechsel Pistole → Faust: erst ausholen; wer vor dem Spieler steht (NPC I „da“), läuft sofort weiter;
+  // der Spieler geht 15 m zur Seite: binnen 2,5 s läuft der Angreifer auf den neuen Ort zu
+  (() => { const T = welt(); polizei_weg(T); const s = sp(T); s.x = SOLL.meile.x; s.y = SOLL.meile.y; const g = T.F.gehwege.filter(q => q.l >= 6).map(q => [Math.hypot(q.x - s.x, q.y - s.y), q]).sort((a, b) => a[0] - b[0]).slice(0, 3).map(x => x[1]);
+    s.x = g[0].x; s.y = g[0].y; const M = []; for (const q of g) for (const u of [0.2, 0.5, 0.8]) { const m = T.F.neu(q.i, q.l * u, true); m.v = 0; m.seite = 0.5; m.npc = { gruppe: 'Normale', frau: false, alter: 'mittel', angst: 50, jaehzorn: 50, gesetz: 50 }; T.C.nimm_auf(m, 'meile', false); M.push(m); }
+    const ok = M.filter(m => { const q = T.F.lage(m); return Math.hypot(q.x - s.x, q.y - s.y) <= SOLL.sicht_m && T.N.frei(q.x, q.y, s.x, s.y) && revier_soll(q.x, q.y) === 'meile'; }).length; if (ok < 6) { f.push('neun: Fall leer, ' + ok + ' in Sicht'); return; }
+    schritte(T, 1); T.C.setze('meile', -30); const ss = { x: s.x, y: s.y }; let mx = 0; for (let k = 0; k < rd(2); k++) { s.x = ss.x; s.y = ss.y; T.W.schritt(); T.L.leben = 100; mx = Math.max(mx, T.C.angreifer.size); } if (mx !== A.zugleich) f.push('neun in Sicht: ' + mx + ' Angreifer'); })();
+  (() => { const T = welt(); polizei_weg(T); const m = stell_frei(T, { crew: 'meile', waffe: true }); schritte(T, 2); T.C.setze('meile', -80); for (let k = 0; k < rd(3); k++) { ran(T, m, 10); T.W.schritt(); T.L.leben = 100; }
+    if (!T.C.z.schuesse) { f.push('Wechsel zur Faust: Fall leer'); return; } const s0 = T.C.z.schlaege; let t = null; for (let k = 1; k <= rd(3) && t === null; k++) { ran(T, m, 1.0); T.W.schritt(); T.L.leben = 100; if (T.C.z.schlaege > s0) t = k; }
+    if (t === null) f.push('Wechsel zur Faust: kein Schlag'); else if (t < rd(A.faust.takt)) f.push('nach dem Wechsel zur Faust geschlagen nach ' + t + ' Runden'); })();
+  (() => { const T = welt(); polizei_weg(T); let m = null; for (let k = 0; k < 20 && !m; k++) { const x = stell(T, { crew: 'meile', v: 1.3 }); if (ran(T, x, 14) !== null) m = x; else T.F.entferne(x, 'test'); } if (!m) { f.push('da: Fall leer'); return; }
+    schritte(T, 2); T.C.setze('meile', -30); const s = sp(T), ss = { x: s.x, y: s.y }; let lang = 0, folge = 0, da = 0;
+    for (let k = 0; k < rd(20); k++) { s.x = ss.x; s.y = ss.y; T.W.schritt(); T.L.leben = 100; const r = T.N.r.get(m.nr), q = T.F.lage(m), d = Math.hypot(q.x - s.x, q.y - s.y); if (r && r.crew && r.da && d > A.faust.reich + 0.01) { folge++; da++; lang = Math.max(lang, folge); } else folge = 0; }
+    if (lang > 1) f.push('Angreifer steht ' + lang + ' Runden vor dem Spieler, ohne weiterzugehen'); MESS.push('vor dem Spieler angehalten: ' + da + ' Runden'); })();
+  (() => { const T = welt(); polizei_weg(T); const m = stell_frei(T, { crew: 'meile' }); schritte(T, 2); T.C.setze('meile', -30); for (let k = 0; k < rd(1); k++) { ran(T, m, 10); T.W.schritt(); T.L.leben = 100; }
+    if (!T.C.angreifer.has(m.nr)) { f.push('folgen: Fall leer'); return; } const s = sp(T), q = T.F.lage(m); let neu = null; for (let k = 0; k < 64 && !neu; k++) { const w = k * Math.PI / 32, x = s.x + 15 * Math.cos(w), y = s.y + 15 * Math.sin(w); if (Math.hypot(x - q.x, y - q.y) < 24 && T.N.frei(x, y, q.x, q.y) && revier_soll(q.x, q.y) === 'meile') neu = { x, y }; }
+    if (!neu) { f.push('folgen: kein Platz'); return; } for (let k = 0; k < rd(2.5); k++) { s.x = neu.x; s.y = neu.y; T.W.schritt(); T.L.leben = 100; } const r = T.N.r.get(m.nr);
+    if (!T.C.angreifer.has(m.nr)) f.push('folgen: kein Angreifer mehr'); else if (!r || Math.hypot(r.x - neu.x, r.y - neu.y) > A.hinter + 0.5) f.push('folgen: Ziel des Angreifers ' + (r ? Math.round(Math.hypot(r.x - neu.x, r.y - neu.y)) + ' m vom neuen Ort' : 'fehlt')); })();
   pruef(PRUEF[3], f, 'höchstens 4 zugleich, die nächsten; Faust erst nach 1,2 s, dann im Takt, 8 Punkte, bis 1,5 m; Pistole im Krieg: Takt 1,5 s, Trefferanteil 0,3, 15 Punkte, bis 30 m; Crew-Schüsse als Gefahr: keine Tat, keine Fahndung, Leute fliehen; gesperrt, Auto, liegend, fliehend nicht');
 })(); });
 
@@ -324,10 +357,26 @@ versuch(4, () => { (() => {
   for (const [name, stufe, d, soll] of [['Stufe 1, 39,9 m', 1, 39.9, 'flieht'], ['Stufe 1, 40,0 m', 1, 40, 'flieht'], ['Stufe 1, 40,1 m', 1, 40.1, 'bleibt'], ['Stufe 0, 10 m', 0, 10, 'bleibt'], ['Stufe 1, Einheit aus', 1, 10, 'bleibt-aus']]) (() => {
     const E = [{ id: 'S1', art: 'streife', zustand: soll === 'bleibt-aus' ? 'aus' : 'einsatz', x: 0, y: 0 }];
     const T = welt({ P: fakeP(stufe, E) }); const m = stell(T, { crew: 'meile' }); schritte(T, 2); T.C.setze('meile', -30); for (let k = 0; k < rd(1); k++) { ran(T, m, 5); T.W.schritt(); }
-    if (!T.C.angreifer.has(m.nr)) { f.push(name + ': Fall leer'); return; } const q = T.F.lage(m); E[0].x = q.x + d; E[0].y = q.y; ran(T, m, 5); schritte(T, 2);
-    const r = T.N.r.get(m.nr), flieht = !T.C.angreifer.has(m.nr) && !!r && r.art === 'fliehen';
+    if (!T.C.angreifer.has(m.nr)) { f.push(name + ': Fall leer'); return; } let r = null, flieht = false, zugleich = false;
+    for (let k = 0; k < 3; k++) { const q = T.F.lage(m); E[0].x = q.x + d; E[0].y = q.y; ran(T, m, 5); T.W.schritt(); r = T.N.r.get(m.nr); if (r && r.art === 'fliehen') { flieht = true; zugleich = T.C.angreifer.has(m.nr); break; } }
+    if (zugleich) f.push(name + ': flieht und bleibt Angreifer');
     if ((soll === 'flieht') !== flieht) f.push(name + ': ' + (flieht ? 'flieht' : 'bleibt') + ' (Angreifer ' + T.C.angreifer.has(m.nr) + ', ' + (r && r.art) + ')');
     if (soll === 'flieht') { for (let k = 0; k < rd(10); k++) { ran(T, m, 5); T.W.schritt(); } if (T.C.angreifer.has(m.nr)) f.push(name + ': kommt zurück, solange die Polizei da ist'); } })();
+  // Gegenproben Lauf 4: vor den Schüssen der eigenen Crew flieht auch ein Mitglied nicht, das selbst nicht angreift (nur der Schütze hat Vergeltung, Sicht im Revier aus)
+  (() => { const T = welt({ regeln: { sicht_m: 0 } }); polizei_weg(T); const m = stell_frei(T, { crew: 'meile', waffe: true }), q = T.F.lage(m), b = stell(T, { crew: 'meile', x: q.x, y: q.y }); b.npc.angst = 100;
+    schritte(T, 2); T.C.setze('meile', -80); T.C.vergeltung.set(m.nr, 1e12); let fl = 0;
+    const crew_ev = new Set(); for (let k = 0; k < rd(8); k++) { ran(T, m, 10); T.W.schritt(); T.L.leben = 100; for (const e of T.ev) if (e.art === 'gefahr' && e.von === 'crew') crew_ev.add(e.nr); const rb = T.N.r.get(b.nr); if (rb && rb.art === 'fliehen' && crew_ev.has(rb.ev)) fl++; }
+    if (T.C.z.schuesse < 3 || T.C.angreifer.has(b.nr)) { f.push('eigene Schüsse (Nachbar): Fall leer ' + [T.C.z.schuesse, T.C.angreifer.has(b.nr)]); return; } if (Math.hypot(T.F.lage(b).x - q.x, T.F.lage(b).y - q.y) > 60) f.push('eigene Schüsse: Nachbar weit weg'); if (fl) f.push('Nachbar derselben Crew flieht vor den Schüssen seiner Crew (' + fl + ' Runden)'); })();
+  // ein zweiter Schlag in der Pause (10 s) verlängert die Vergeltung trotzdem; B genau zwischen 19 und 20 m, C zwischen 20 und 21 m
+  (() => { const T = welt({ ort: SOLL.aussen }); polizei_weg(T); const a = stell_frei(T, { crew: 'meile' }), qa = T.F.lage(a); const s0 = { x: sp(T).x, y: sp(T).y };
+    const nah = (lo, hi) => { for (const q of T.F.gehwege) { if (T.benutzt.has(q.i) || q.l < 1) continue; for (let u = 0; u <= q.l; u += 0.25) { const m = T.F.neu(q.i, u, true); m.seite = 0.5; const p = T.F.lage(m); T.F.entferne(m, 'test'); const d = Math.hypot(p.x - qa.x, p.y - qa.y); if (d >= lo && d <= hi) return [q.i, u, d]; } } return null; };
+    const mk = (g) => { T.benutzt.add(g[0]); const m = T.F.neu(g[0], g[1], true); m.v = 0; m.seite = 0.5; m.npc = { gruppe: 'Normale', frau: false, alter: 'mittel', angst: 50, jaehzorn: 50, gesetz: 50 }; T.C.nimm_auf(m, 'meile', false); return m; };
+    const gb = nah(19.1, 19.9), gc = nah(20.1, 20.9); if (!gb || !gc) { f.push('19/21 m: Fall leer ' + JSON.stringify([gb, gc])); return; } const b = mk(gb), c = mk(gc); void s0;
+    schritte(T, 1); const r1 = faust(T, a); schritte(T, 2); if (!r1.ok || !r1.treffer) { f.push('19/21 m: Schlag'); return; } const ist = [b, c].map(m => T.C.vergeltung.get(m.nr) > T.C.echt ? 1 : 0).join('');
+    if (ist !== '10') f.push('Vergeltung B (19,1–19,9 m) / C (20,1–20,9 m): ' + ist + ' (B ' + gb[2].toFixed(2) + ', C ' + gc[2].toFixed(2) + ')');
+    const v0 = T.C.vergeltung.get(b.nr); for (let k = 0; k < rd(10); k++) { ran(T, a, 1.0); T.W.schritt(); T.L.leben = 100; } T.K.k.delete(a.nr); const qa2 = T.F.lage(a), qb2 = T.F.lage(b);
+    if (Math.hypot(qa2.x - qb2.x, qa2.y - qb2.y) > SOLL.vergeltung_m) { MESS.push('Pause: A und B auseinander'); return; } const r2 = faust(T, a); schritte(T, 2); if (!r2.ok || !r2.treffer) { f.push('Pause: zweiter Schlag'); return; }
+    if (!(T.C.vergeltung.get(b.nr) > v0 + 5)) f.push('Schlag in der Pause verlängert die Vergeltung nicht'); })();
   pruef(PRUEF[4], f, 'ein Schlag an einem Mitglied: dieselbe Crew bis 20 m greift an (auch außerhalb und bei Respekt 0), 20,6 m und andere Crew nicht; Ende genau nach 60 s; ebenso nach einem Schuss; Bullen: Stufe 1 und 39,9 m flieht, 40,1 m, Stufe 0, Einheit aus nicht');
 })(); });
 
@@ -357,19 +406,28 @@ versuch(5, () => { (() => {
   // Prüfsumme zweimal gleich (mit Kampf)
   (() => { const lauf = () => { const T = welt({ leute: 2, dichte: 1 }); schritte(T, 60); const m = T.F.leute.find(x => T.C.mitglied(x)) || stell(T, { crew: 'meile' }); T.C.setze('meile', -60); for (let k = 0; k < rd(6); k++) { if (k % 20 === 0) faust(T, m); T.W.schritt(); } return T.W.pruefsumme() + ':' + T.C.zustand().join(','); };
     const x = lauf(), y = lauf(); if (x !== y) f.push('Prüfsumme zweimal verschieden');
-    const lauf2 = () => { const T = welt(); polizei_weg(T); const m = stell_frei(T, { crew: 'meile', waffe: true }); schritte(T, 2); T.C.setze('meile', -80); const z = []; for (let k = 0; k < rd(20); k++) { ran(T, m, 10); const l = T.L.leben; T.W.schritt(); if (T.L.leben < l) z.push(k); T.L.leben = 100; } return z.join(',') + ':' + T.W.pruefsumme(); };
-    const a = lauf2(), b = lauf2(); if (!a.includes(',')) f.push('Krieg zweimal: Fall leer'); if (a !== b) f.push('Krieg mit Pistole zweimal verschieden'); })();
+    const lauf2 = (mod) => { const T = welt({ CM: mod }); polizei_weg(T); const m = stell_frei(T, { crew: 'meile', waffe: true }); schritte(T, 2); T.C.setze('meile', -80); const z = []; for (let k = 0; k < rd(20); k++) { ran(T, m, 10); const l = T.L.leben; T.W.schritt(); if (T.L.leben < l) z.push(k); T.L.leben = 100; } return z.join(',') + ':' + T.W.pruefsumme(); };
+    const a = lauf2(), b = lauf2(); if (!a.includes(',')) f.push('Krieg zweimal: Fall leer'); if (a !== b) f.push('Krieg mit Pistole zweimal verschieden');
+    // Probelauf: derselbe Ablauf mit dem Kern des Stands (src/k3/crews.js) – im Prüfmodus gegen den veränderten Kern
+    if (lauf2(require(path.join(ROOT, 'src/k3/crews.js'))) !== a) f.push('Probelauf weicht vom Kern des Stands ab'); })();
   (() => { const T = welt(); const m = stell(T, { crew: 'meile' }); schritte(T, 2); if (!T.C.mit.has(m.nr)) { f.push('Blase: Fall leer'); return; } T.F.entferne(m, 'test'); schritte(T, 1); if (T.C.mit.has(m.nr)) f.push('Mitglied bleibt nach dem Verlassen der Blase');
     T.C.mit.set(424242, { crew: 'meile', waffe: false }); if (T.C.pruefe().mitglied_ohne_laeufer !== 1) f.push('Selbstprüfung sieht Mitglied ohne Läufer nicht'); T.C.mit.delete(424242); })();
-  // Zustand: jedes Feld verändert die Liste
-  (() => { const T = welt(); const m = stell(T, { crew: 'meile', waffe: true }); schritte(T, 2); T.C.setze('meile', -60); for (let k = 0; k < rd(2); k++) { ran(T, m, 5); T.W.schritt(); } const Z0 = JSON.stringify(T.C.zustand()); let n = 0;
-    const ver = [['respekt', () => { T.C.r.meile += 1; }], ['respekt hafen', () => { T.C.r.hafen += 1; }], ['echt', () => { T.C.echt += 1; }], ['Uhr', () => { T.C.t_uhr += 1; }], ['Mitglied', () => { T.C.mit.set(999999, { crew: 'hafen', waffe: false }); }],
-      ['gesehen', () => { T.C.gesehen.add(999998); }], ['Angreifer', () => { const A = T.C.angreifer.get(m.nr); A.naechster += 1; }], ['Schuss', () => { const A = T.C.angreifer.get(m.nr); A.schuss += 1; }], ['neu zielen', () => { const A = T.C.angreifer.get(m.nr); A.neu += 1; }],
-      ['Vergeltung', () => { T.C.vergeltung.set(m.nr, 5); }], ['Schlag-Pause', () => { T.C.schlag.set(m.nr, 5); }], ['Flucht', () => { T.C.flucht.set(m.nr, 5); }], ['Wartende', () => { T.C.warte.push({ art: 'x' }); }], ['Zähler', () => { T.C.z.angriffe++; }], ['Rest', () => { T.C.rest.meile += 0.25; }], ['eigene Schüsse', () => { T.C.eigen.set(77, ['meile', 1]); }], ['Modus', () => { const A = T.C.angreifer.get(m.nr); A.modus = A.modus === 'faust' ? 'pistole' : 'faust'; }]];
-    for (const [name, fn] of ver) { const sic = JSON.stringify([...T.C.angreifer.entries()]), r = Object.assign({}, T.C.r), e = T.C.echt, tu = T.C.t_uhr, z = Object.assign({}, T.C.z), rs = Object.assign({}, T.C.rest); fn(); n++;
-      if (JSON.stringify(T.C.zustand()) === Z0) f.push('Zustand ohne ' + name);
-      T.C.r = r; T.C.echt = e; T.C.t_uhr = tu; T.C.z = z; T.C.rest = rs; T.C.eigen.delete(77); T.C.mit.delete(999999); T.C.gesehen.delete(999998); T.C.angreifer = new Map(JSON.parse(sic)); T.C.vergeltung.delete(m.nr); T.C.schlag.delete(m.nr); T.C.flucht.delete(m.nr); T.C.warte.length = 0; }
-    if (n < 17) f.push('Fall leer'); })();
+  // Zustand: jedes Feld verändert die Liste – auch der Wert eines Eintrags, nicht nur die Zahl der Einträge (Gegenproben Lauf 4)
+  (() => { const T = welt(); const m = stell(T, { crew: 'meile', waffe: true }); schritte(T, 2); T.C.setze('meile', -60); for (let k = 0; k < rd(2); k++) { ran(T, m, 5); T.W.schritt(); } let n = 0;
+    const C = T.C, A = () => C.angreifer.get(m.nr); if (!A()) { f.push('Zustand: Fall leer'); return; }
+    C.vergeltung.set(m.nr, 5); C.schlag.set(m.nr, 5); C.flucht.set(m.nr, 5); C.eigen.set(77, ['meile', 1]); const Z0 = JSON.stringify(C.zustand());
+    const ver = [['Respekt', () => { C.r.meile += 1; return () => { C.r.meile -= 1; }; }], ['Respekt Hafen', () => { C.r.hafen += 1; return () => { C.r.hafen -= 1; }; }], ['echte Zeit', () => { C.echt += 1; return () => { C.echt -= 1; }; }],
+      ['Uhr', () => { C.t_uhr += 1; return () => { C.t_uhr -= 1; }; }], ['Waffe des Mitglieds', () => { const M = C.mit.get(m.nr); M.waffe = !M.waffe; return () => { M.waffe = !M.waffe; }; }], ['Crew des Mitglieds', () => { const M = C.mit.get(m.nr); M.crew = 'hafen'; return () => { M.crew = 'meile'; }; }],
+      ['gesehen', () => { C.gesehen.add(999998); return () => C.gesehen.delete(999998); }], ['Ausholen', () => { A().naechster += 1; return () => { A().naechster -= 1; }; }], ['Zielen', () => { A().schuss += 1; return () => { A().schuss -= 1; }; }],
+      ['neu zielen', () => { A().neu += 1; return () => { A().neu -= 1; }; }], ['Modus', () => { const v = A().modus; A().modus = v === 'faust' ? 'pistole' : 'faust'; return () => { A().modus = v; }; }],
+      ['Vergeltung', () => { C.vergeltung.set(m.nr, 6); return () => C.vergeltung.set(m.nr, 5); }], ['Schlag-Pause', () => { C.schlag.set(m.nr, 6); return () => C.schlag.set(m.nr, 5); }], ['Flucht', () => { C.flucht.set(m.nr, 6); return () => C.flucht.set(m.nr, 5); }],
+      ['eigene Schüsse', () => { C.eigen.set(77, ['hafen', 1]); return () => C.eigen.set(77, ['meile', 1]); }], ['Rest', () => { C.rest.meile += 0.25; return () => { C.rest.meile -= 0.25; }; }],
+      ['Wartende', () => { C.warte.push({ art: 'x' }); return () => C.warte.pop(); }]].concat(Object.keys(C.z).map(k => ['Zähler ' + k, () => { C.z[k]++; return () => { C.z[k]--; }; }]));
+    for (const [name, fn] of ver) { const zur = fn(); n++; if (JSON.stringify(C.zustand()) === Z0) f.push('Zustand ohne ' + name); zur(); if (JSON.stringify(C.zustand()) !== Z0) { f.push('Zustand: ' + name + ' nicht zurückgestellt'); break; } }
+    C.vergeltung.delete(m.nr); C.schlag.delete(m.nr); C.flucht.delete(m.nr); C.eigen.delete(77);
+    if (n < 20) f.push('Fall leer');
+    // Selbstprüfung: zu viele Angreifer
+    for (let k = 0; k < 5; k++) C.angreifer.set(880000 + k, { crew: 'meile' }); if (!C.pruefe().zu_viele_angreifer) f.push('Selbstprüfung sieht zu viele Angreifer nicht'); for (let k = 0; k < 5; k++) C.angreifer.delete(880000 + k); })();
   // Kerne unverändert gegen den Stand vor C5
   (() => { let n = 0; for (const d of SOLL.unberuehrt) { n++; let alt = null; try { alt = cp.execSync('git show ' + SOLL.alt + ':' + d, { cwd: ROOT, maxBuffer: 1 << 28 }); } catch (e) { f.push(d + ': nicht im Stand ' + SOLL.alt); continue; }
       if (!fs.readFileSync(path.join(ROOT, d)).equals(alt)) f.push(d + ': geändert'); } MESS.push(n + ' Dateien unverändert'); })();

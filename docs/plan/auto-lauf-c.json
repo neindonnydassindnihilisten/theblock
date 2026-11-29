@@ -1,9 +1,9 @@
 {
  "status": "läuft",
  "start": "2026-11-29T09:57:29+01:00",
- "herzschlag": "2026-11-29T15:23:49+01:00",
+ "herzschlag": "2026-11-29T15:33:40+01:00",
  "auftrag": "2026-11-29-1315-ausbau-c",
- "paket": "C5 Gegenproben laufen · C6 Szenen (Prüfung 5 von 5, Ladetest ok; offen: Gegenproben)",
+ "paket": "C5 Nachlauf der Gegenproben · C6 Gegenproben laufen",
  "erledigt": [
   "C1 Leben, Verletzung, Tod, Krankenhaus",
   "C2 Nahkampf"
