@@ -27645,8 +27645,193 @@
    },
    "bezug": "2026-11-27-1607",
    "deutung": "AUSBAU-A. Plan A8 „Fundsachen und Flohmarkt“, Teil b; ideen.md (Flohmarkt in der Altstadt: wechselndes Angebot, Feilschen, eigener Stand); erfahrungen.md 10, 19. Zahlen nach Vorschlag, kippbar. Namen der Stücke, Aussehen, Sprüche: nur Platzhalter. Kein Kreislauf „kaufen und anderswo teurer verkaufen“.",
-   "status": "in Arbeit",
-   "anforderungen": []
+   "status": "erfüllt",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Ortsdaten aus der Karte (24 Stände im Hof um den Speicher, eigener Platz)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/flohmarkt-daten.json",
+       "enthaelt": [
+        "\"staende\"",
+        "\"eigen\"",
+        "\"speicher\""
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Bauzettel Abschnitt 7 mit Verbindungsplan, Regeln, Prüfung, Gebaut und gemessen, Befunden des zweiten Prüfers",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-fund-ab.md",
+       "enthaelt": [
+        "### 7.3 Verbindungsplan",
+        "### 7.6 Gebaut und gemessen",
+        "### Befunde des zweiten Prüfers (A8b",
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Prüfung zuerst mit Ausgangswert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/flohmarkt-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 0 von 8 Prüfungen – Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Kern Flohmarkt Fassung 2",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/k3/flohmarkt.js",
+       "enthaelt": [
+        "Fassung 2",
+        "aufbau_h",
+        "nurSauber: true",
+        "_nachrechnen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Node-Test mit Gegenproben (voller Lauf)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/flohmarkt-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 8 von 8 Prüfungen, Gegenproben 107 von 107"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Gesamtwelt zuerst (Ausgangswert) und grün mit Gegenproben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/flohmarkt-gesamt-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 5 von 5 Prüfungen, Gegenproben 9 von 9"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Verknüpfung in gesamt.js (markierte Stelle)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/k3/gesamt.js",
+       "enthaelt": [
+        "Paket A8b (29.11.2026, Auftrag 2026-11-29-0158-ausbau-a)"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Sprungpunkte in der Probe-Spieldatei der Spur",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "dist/der-block-karte3-probe-a.html",
+       "enthaelt": [
+        "Test: A8b – Flohmarkt: am Stand feilschen",
+        "Test: A8b – Flohmarkt: eigener Stand",
+        "flohzettel"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "Ladetest der Probe der Spur",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-a-welt-lauf10.txt",
+       "enthaelt": [
+        "AUSBAU-A-WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 10,
+     "text": "Wahlen und Lehre",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/lehren-a.md",
+       "enthaelt": [
+        "LA20"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-a.md",
+       "enthaelt": [
+        "Lauf 10 – Paket A8b Flohmarkt"
+       ]
+      }
+     ]
+    }
+   ],
+   "vorab": {
+    "f1": "Daten: karte.json sonderflaechen „Flohmarkt“ (Grund 1033,5–1091,5 × 1928,5–1974,0; Seiten Gasse/Kaistraße), haeuser.json: Platzhalter-Körper P3284 füllt die Mitte (6 m Rand) – die Stände stehen im Streifen; wirtschaft.js TAGTYP (Tag % 7: 5 Samstag, 6 Sonntag); fund.js Tasche (8), Sammlung (40), Wertmodell kram/tontraeger; geld.js bezahle/buche (nur_sauber), Topf der Bewohner hh:lohn (wirtschaft.js zahlt ihn schwarz_zuerst an Haushalte aus).",
+    "f2": "Annahmen im Bauzettel (9–12) an den Daten geprüft: Platz im Hof (Werkzeug prüft selbst), Wochentag, Topf zahlt, Monatsverteilung unberührt (M1 gemessen). Nicht selbstverständlich, vom zweiten Prüfer gefunden: Schwarzgeld wird über den Topf sauber (jetzt nur sauberes Geld), Spottgebot verrät die Untergrenze.",
+    "f3": "Ursache statt Stelle: der vererbte Wurf war ein Fehler der Schleife (Abzug der Liste), nicht der Zahl; die Prüfung rechnet Verkäufe jetzt genau nach. Gleiche Ursache wie LA7 (Zeit nur am Schrittende) – Nachrechnen vor jeder Änderung des Stands.",
+    "f4": "test/k3-flohmarkt.cjs vor dem Kern (Ausgangswert „Kern fehlt“), test/k3-flohmarkt-gesamt.cjs vor der Verknüpfung (0/5), 107 Gegenproben, Varianten des zweiten Prüfers, Suchskript test/k3-stellen-einmal.cjs.",
+    "f5": "Sicht der Figur: Zettel „Flohmarkt“ links, Stände als braune Kästchen im Hof um den Speicher (nur zur Marktzeit), eigener Platz grau/grün; Ladetest geht beide Sprungpunkte über die Knöpfe ab (Samstag vorspulen, bieten, kaufen, Tasche füllen, Stand auf, 1 Spielstunde).",
+    "f6": "Kleinster Schritt: neuer Kern flohmarkt.js, Daten flohmarkt_daten.py, Export kram/tontraeger in fund.js (markiert), Verknüpfung in gesamt.js, Block in der Probe der Spur; nicht angefasst: Hauptspieldatei (byte-gleich geprüft), fahren.js, verkehr.js, welt_motor.html, alt/, npc.js."
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Aktivitäten: Telefon-Aufträge; Straßenrennen bei Nacht; Szenen am Straßenrand; Pfand, Fundsachen, Flohmarkt.",
+     "regel": "Flohmarkt ist im Umfang angekreuzt; „Ja, Claude entscheidet“ – jede Wahl kippbar in wahlen-a.md (Lauf 10)."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Nichts hängt für immer:** Jeder Wartezustand hat ein Ende (Zeitgrenze, Ausweichplan, zuletzt Entfernen außer Sicht).",
+     "regel": "Eigener Stand endet am Marktende seines Tages, beim Weggehen, bei Sperren; Händler-Zustand endet mit dem Tag."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Kassetten, Platten, CDs kommen wieder – als Collectibles, Feinheiten später.",
+     "regel": "Tonträger am Flohmarkt geben der Sammlung aus A8a einen Zweck (fehlende Nummern zukaufen), ohne Belohnung."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Was davon gibt es in echt nicht? Nenne jede Form, Linie oder Zahl, die in keiner der Quellen vorkommt",
+     "regel": "Zweiter Prüfer als eigener Agent; 20 Befunde als Fehler eingearbeitet (Fassung 2, Bauzettel 7.6)."
+    }
+   }
   }
  ]
 }
