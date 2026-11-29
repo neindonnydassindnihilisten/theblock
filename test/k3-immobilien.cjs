@@ -65,19 +65,23 @@ const W1 = ID.wohnungen.find(x => x.s === 'einfach'), WA = ID.wohnungen.find(x =
   an(T.W, W1.x + SOLL.nah_m + 0.1, W1.y); g.schoepfe('sp:bar', P, 's', 'entwickler'); erwarte(f, '5,1 m', T.k.kaufen(W1.id), 'zu_weit');
   an(T.W, W1.x + SOLL.nah_m - 0.1, W1.y); T.zs.stufe = SOLL.gesucht_ab; erwarte(f, 'gesucht', T.k.kaufen(W1.id), 'gesucht'); T.zs.stufe = 0;
   T.zs.gewahrsam = true; erwarte(f, 'Gewahrsam', T.k.kaufen(W1.id), 'gewahrsam'); T.zs.gewahrsam = false; T.zs.unterwegs = true; erwarte(f, 'im Wagen', T.k.kaufen(W1.id), 'unterwegs'); T.zs.unterwegs = false;
-  // Schwarzgeld zählt nicht: Preis − 1 Pf sauber + viel Schwarzgeld → kein sauberes Geld
-  leere(g, 'sp:bar'); g.schoepfe('sp:bar', P - 1, 's', 'entwickler'); g.schoepfe('sp:bar', pf(500000), 'w', 'entwickler'); const b0 = bar(g); erwarte(f, 'Preis − 1 Pf sauber, Rest schwarz', T.k.kaufen(W1.id), 'kein_sauberes');
+  // A12b (vom Projektinhaber entschieden, 29.11.: „Kauf auch mit Schwarzgeld“): zu wenig Geld insgesamt (Preis − 1 Pf aus Schwarzgeld, sauberem Bargeld und Konto) → abgelehnt, nichts gebucht
+  leere(g, 'sp:bar'); { const kk = konto(g); if (kk) g.vernichte('sp:konto', kk, 'entwickler', { wie: 'nur_sauber' }); } g.schoepfe('sp:bar', P - 1 - pf(300), 's', 'entwickler'); g.schoepfe('sp:bar', pf(300), 'w', 'entwickler');
+  const b0 = bar(g); erwarte(f, 'Preis − 1 Pf (sauber und schwarz)', T.k.kaufen(W1.id), 'kein_geld');
   if (bar(g).s !== b0.s || bar(g).w !== b0.w || T.k.eigen(W1.id)) f.push('abgelehnter Kauf hat gebucht');
-  // Bargeld zuerst, Rest vom Konto: 100 000 DM bar sauber, Rest auf dem Konto
+  // Reihenfolge: erst Schwarzgeld aus dem Bargeld, dann sauberes Bargeld, dann das Konto: 300 DM schwarz, 100 000 DM bar sauber, Rest vom Konto
   leere(g, 'sp:bar'); g.schoepfe('sp:bar', pf(100000), 's', 'entwickler'); g.schoepfe('sp:bar', pf(300), 'w', 'entwickler'); g.schoepfe('sp:konto', P, 's', 'entwickler');
-  const k0 = konto(g), p0 = g.stand(pid).s + g.stand(pid).w, r = T.k.kaufen(W1.id), b1 = bar(g);
-  if (!r || !r.ok || !T.k.eigen(W1.id) || b1.s !== 0 || b1.w !== pf(300) || k0 - konto(g) !== P - pf(100000) || g.stand(pid).s + g.stand(pid).w - p0 !== P) f.push('Kauf: ' + JSON.stringify(r) + ', bar ' + b1.s + '/' + b1.w + ', Konto −' + (k0 - konto(g)) + ', Topf +' + (g.stand(pid).s + g.stand(pid).w - p0));
+  const k0 = konto(g), p0 = g.stand(pid).s + g.stand(pid).w, w0 = g.stand(pid).w, r = T.k.kaufen(W1.id), b1 = bar(g);
+  if (!r || !r.ok || !T.k.eigen(W1.id) || b1.s !== 0 || b1.w !== 0 || k0 - konto(g) !== P - pf(100300) || g.stand(pid).s + g.stand(pid).w - p0 !== P || g.stand(pid).w - w0 !== pf(300)) f.push('Kauf: ' + JSON.stringify(r) + ', bar ' + b1.s + '/' + b1.w + ', Konto −' + (k0 - konto(g)) + ', Topf +' + (g.stand(pid).s + g.stand(pid).w - p0));
+  // nur mit Schwarzgeld (reiner Barkauf schwarz) in einer frischen Welt
+  { const T2 = welt(), g2 = T2.g; an(T2.W, W1.x, W1.y); leere(g2, 'sp:bar'); { const kk = konto(g2); if (kk) g2.vernichte('sp:konto', kk, 'entwickler', { wie: 'nur_sauber' }); } g2.schoepfe('sp:bar', P, 'w', 'entwickler');
+    const r2 = T2.k.kaufen(W1.id); if (!r2 || !r2.ok || bar(g2).w !== 0 || !T2.k.eigen(W1.id)) f.push('nur mit Schwarzgeld: ' + JSON.stringify(r2)); if (!nul(g2.pruefe())) f.push('geld.pruefe (schwarz) ' + JSON.stringify(g2.pruefe())); }
   if (!T.k.zuletzt || T.k.zuletzt.pf !== P) f.push('zuletzt nach dem Kauf: ' + JSON.stringify(T.k.zuletzt) + ' statt Preis ' + P);
   erwarte(f, 'zweimal kaufen', T.k.kaufen(W1.id), 'gehoert_dir');
   // Preis nach Schicht in der Welt
   for (const X of [WA, WR]) if (T.k.preis(X.id) !== pf(SOLL.basis_dm * SOLL.faktor[X.s])) f.push(X.id + ' Preis ' + T.k.preis(X.id));
   if (!nul(g.pruefe())) f.push('geld.pruefe ' + JSON.stringify(g.pruefe())); if (!nul(T.k.pruefe())) f.push('pruefe ' + JSON.stringify(T.k.pruefe()));
-  pruef(PRUEF[1], !f.length, W1.id + ' für ' + W1.preis_dm + ' DM: bar zuerst, Rest vom Konto, nur sauber' + fehlerAus(f));
+  pruef(PRUEF[1], !f.length, W1.id + ' für ' + W1.preis_dm + ' DM: erst Schwarzgeld, dann sauberes Bargeld, Rest vom Konto (A12b); zu wenig: kein_geld' + fehlerAus(f));
 }
 
 // ---------- I3 Unterschlupf ----------
@@ -141,7 +145,8 @@ const W1 = ID.wohnungen.find(x => x.s === 'einfach'), WA = ID.wohnungen.find(x =
   const ohneBuchung = (T, name, fn, soll) => { const a = toepfe(T.g), e0 = T.k.eigen(W1.id); let r; try { r = fn(); } catch (e) { r = { ok: false, grund: 'Abbruch ' + e.message }; } erwarte(f, name, r, soll); if (toepfe(T.g) !== a || T.k.eigen(W1.id) !== e0) f.push(name + ': abgelehnt, aber gebucht oder Besitz geändert'); };
   { const T = welt(), g = T.g; g.schoepfe('sp:konto', pf(2e6), 's', 'entwickler'); g.schoepfe('sp:bar', pf(500), 'w', 'entwickler');
     an(T.W, W1.x, W1.y); T.zs.stufe = 1; ohneBuchung(T, 'kaufen gesucht', () => T.k.kaufen(W1.id), 'gesucht'); T.zs.stufe = 0;
-    T.k.kaufen(W1.id); T.k.einlegen(W1.id, pf(10));
+    // A12b: der Kauf nimmt jetzt das Schwarzgeld zuerst – Schwarzgeld fürs Fach erst danach
+    T.k.kaufen(W1.id); g.schoepfe('sp:bar', pf(500), 'w', 'entwickler'); T.k.einlegen(W1.id, pf(10));
     ohneBuchung(T, 'verkaufen mit Schwarzgeld im Fach', () => T.k.verkaufen(W1.id), 'fach_nicht_leer');
     T.k.herausnehmen(W1.id, pf(10)); T.zs.drin = W1.id; for (let i = 0; i < 3; i++) ohneBuchung(T, 'verkaufen von drinnen', () => T.k.verkaufen(W1.id), 'drinnen'); T.zs.drin = null;
     T.zs.gewahrsam = true; ohneBuchung(T, 'verkaufen im Gewahrsam', () => T.k.verkaufen(W1.id), 'gewahrsam'); ohneBuchung(T, 'herausnehmen im Gewahrsam', () => T.k.herausnehmen(W1.id, 1), 'gewahrsam'); T.zs.gewahrsam = false;

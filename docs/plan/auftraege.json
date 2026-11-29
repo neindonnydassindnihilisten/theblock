@@ -28873,6 +28873,21 @@
      "regel": "Zweiter Prüfer je Paket als eigener Agent (A11b: 20 Befunde, A12: 27 Befunde), Befunde als Fehler behandelt."
     }
    }
+  },
+  {
+   "id": "2026-11-29-1805-ausbau-a",
+   "zeit": "2026-11-29 18:05",
+   "eingetragen": "29.11.2026, 18:05",
+   "system": "aufstieg",
+   "wortlaut": "ENTSCHEIDUNGEN DES PROJEKTINHABERS ZU A12 UND ZU ÜBERFÄLLEN (29.11.2026, 17:1x–17:5x, Auswahl im Chat nach den Messwerten in kurzstand-a.md Abschnitte 8 und 9). a) Leiter: „Kauf auch mit Schwarzgeld (Vorschlag)“ – Laden, Wohnung und Mietshaus lassen sich auch mit Schwarzgeld kaufen; sauber bleibt der langsame, sichere Weg. b) Telefonaufträge (gemessen 1 262 DM je Stunde bei Risiko 0): „Risiko statt weniger Lohn (Vorschlag)“ – Lohn bleibt, dafür Risiko: Kontrollen unterwegs, Polizei oder Wachen am Ziel, die Polizei kann Übergaben sehen. c) Ruf: „Festnahme kostet Ruf (Vorschlag)“ – eine Festnahme kostet einen Teil des Rufs. d) Überfälle schwerer machen (gemessen 16 297 DM je Stunde, 15,6 Fahndungen und 0,18 Festnahmen je Stunde, Ruf 31 je Stunde – macht die anderen Wege überflüssig). Reaktion der Stadt: „Viertel wird vorsichtig, Läden rüsten auf, Mehr Streifen im Viertel, Ladenbesitzer wehrt sich“. Ruf: „Gleiches bringt weniger, Stufen brauchen Vielfalt“. Wo das Geld liegt: Kasse am Tresen, Tresor hinten, Tageseinnahme auf dem Weg zur Bank (braucht die Banken aus Spur D – später), Geld beim Besitzer. Menge: „Aus der echten Kasse (Vorschlag)“. Tresor: kleine Läden (Kiosk, Imbiss, Späti) haben keinen; „unterschiedliche tresorknackmechaniken“: Besitzer zwingen, Zahlenschloss nach Gehör, Sprengen, Kombination vorher besorgen, Bohren nur mit spezieller Ausrüstung von einem Spezialhändler. Spezialhändler: „Über Kontakte, aber nicht ganz wie du es vorgeschlagen hast, wir haben doch geplant, dass man überfälle planen kann, dafür muss man die ausrüstung eben besorgen, den bohrer abholen und Transportauto für die Werkzeuge organisieren, danach auch Fluchtauto usw., weißt was ich mein?“ – nur in den Plan. Haken der Beute: Farbpatrone nur in großen Läden und Banken; notierte Scheine nur über Hehler oder Waschen; Gewicht erst ab großer Beute (ab etwa 5 000 DM Tasche – C8). Ablauf: stiller Alarm in aufgerüsteten Läden; Kunden fliehen, verstecken sich, rufen von draußen die Polizei, einer greift ein, werden Zeugen; „Manche könnten auch mitmachen wollen bzw. helfen für einen Anteil, oder man zwingt leute mitzuhelfen usw. Je nach Persönlichkeit“; Beschreibung des Täters: Kleidung und Statur, Fahrzeug und Kennzeichen, Maske hilft nur teilweise, Zeugen vergessen mit der Zeit; „Verhaltensweise, wer etwas auf andere Art und Weise überfällt als das letzte mal fällt anders auf, sowas wie ein Täterprofil oder so?“. Restliche Pakete: 1. A12 mit diesen Entscheidungen, 2. A5c Verteilung der Immobilien, 3. A7 Jobs am Steuer.",
+   "okay": {
+    "wortlaut": "Entscheidungen des Projektinhabers zu A12 und zu Überfällen (Auswahl im Chat, 29.11.2026, 17:1x–17:5x), übermittelt in der geplanten Aufgabe „THE BLOCK Ausbau A – Geld und Aufstieg“",
+    "zeit": "29.11.2026, 17:5x"
+   },
+   "bezug": "2026-11-29-1248-ausbau-a",
+   "deutung": "AUSBAU-A. A12 fortsetzen mit den Entscheidungen a)–d); erst Bauzettel bauzettel-ueberfall-ab.md (je Punkt Kern, Spur, heute, später), dann bauen, was in den Kernen der Spur geht; Namen, Texte, Aussehen nur Platzhalter.",
+   "status": "offen",
+   "anforderungen": []
   }
  ]
 }

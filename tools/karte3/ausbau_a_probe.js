@@ -115,7 +115,9 @@
   // ---------- Paket A4: Aufstieg – Ruf als Leiter (Auftrag 2026-11-28-1440-ausbau-a, Bauzettel docs/plan/bauzettel-aufstieg-ab.md) ----------
   // Kern src/k3/aufstieg.js; liest die Betriebe (Überfälle, Schutzgeld) und Leute II (Beute aus Raub) der Seite. Zettel und Knöpfe: Platzhalter.
   if (wi && window.K3 && window.K3.Aufstieg3) {
-    const { Aufstieg } = window.K3.Aufstieg3, W = wi.W, au = new Aufstieg({ betriebe: be ? be.b : null, npc2: n2p ? n2p.n2 : null });
+    const { Aufstieg } = window.K3.Aufstieg3, W = wi.W, au = new Aufstieg({ betriebe: be ? be.b : null, npc2: n2p ? n2p.n2 : null,
+      // Lauf 15 (A12b): eine Festnahme kostet Ruf – Zähler von Polizei II
+      festnahmen: () => (p2 && p2.Q ? p2.Q.z.festnahmen : 0) });
     W.melde_an('aufstieg', 'folgen', au); au.verbinde(W);
     const G4 = gruppe('Ausbau A4 (Probe): Ruf'); let m4 = '';
     const QUELLE = { ueberfall: 'Ladenüberfall', schutzgeld: 'erstes Schutzgeld', raub: 'Raub an einem Passanten', heist: 'größeres Ding', taxi_fahrt: 'Taxi-Fahrt', kurier: 'Kurier', ticken: 'Ticken', auftrag: 'Auftrag' };

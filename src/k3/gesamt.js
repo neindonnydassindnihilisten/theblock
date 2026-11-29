@@ -102,6 +102,8 @@
     // Paket A4 (28.11.2026, Auftrag 2026-11-28-1440-ausbau-a): Ruf – liest Betriebe (Überfälle, Schutzgeld) und Leute II (Beute aus Raub); nach den Betrieben angemeldet
     if (M.AU && hat('aufstieg')) {
       T.Au = new M.AU.Aufstieg({ betriebe: T.Be || null, npc2: T.N2 || null });
+      // AUSBAU-A (Paket A12b, Lauf 15): eine Festnahme kostet Ruf – der Aufstieg liest den Zähler von Polizei II
+      if (T.Au.festnahmen === null) T.Au.festnahmen = () => (T.Q ? T.Q.z.festnahmen : 0);
       W.melde_an('aufstieg', 'folgen', T.Au); T.Au.verbinde(W);
     }
     // Paket A5 (28.11.2026, Auftrag 2026-11-28-1536-ausbau-a): Immobilien – eigene Wohnungen werden Unterschlüpfe von Polizei II (Haken o.unterschlupfe)

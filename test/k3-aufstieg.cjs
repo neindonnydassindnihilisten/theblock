@@ -12,11 +12,15 @@ const lies = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const WD = lies('art/karte3/wirtschaft.json'), TAB = lies('daten/wirtschaft.json'), GO = lies('art/karte3/geld-orte.json');
 const KERN = arg('--kern') || path.join(ROOT, 'src/k3/aufstieg.js');
 const log = MUT ? () => {} : console.log;
-const PRUEF = ['R1 Grundlagen', 'R2 Ladenüberfall', 'R3 Schutzgeld', 'R4 Raub an Passanten', 'R5 Ruf aus späteren Paketen', 'R6 Größere Dinger', 'R7 Unberührt', 'R8 Langlauf', 'R9 Befunde des zweiten Prüfers'];
+const PRUEF = ['R1 Grundlagen', 'R2 Ladenüberfall', 'R3 Schutzgeld', 'R4 Raub an Passanten', 'R5 Ruf aus späteren Paketen', 'R6 Größere Dinger', 'R7 Unberührt', 'R8 Langlauf', 'R9 Befunde des zweiten Prüfers', 'R10 Entscheidungen 29.11. (Festnahme, Gleiches, Vielfalt)'];
 // ---------- Sollwerte aus dem Bauzettel, Abschnitt 4 (eigene Tabelle des Tests, F66) ----------
 const TAG = 86400;
 const SOLL = { ueberfall: 2, laden_tage: 7, schutz: 2, raub: 1, raub_tag_max: 3, quellen: { taxi_fahrt: 1, kurier: 1, ticken: 1, auftrag: 3 }, heist: 10,
-  dinge: [['juwelier', 12, null], ['transporter', 35, 'juwelier'], ['bank', 70, 'transporter']] };
+  dinge: [['juwelier', 12, null], ['transporter', 35, 'juwelier'], ['bank', 70, 'transporter']],
+  // A12b (Lauf 15, vom Projektinhaber entschieden 29.11.; Zahlen nach Vorschlag): Festnahme −25 %, gleiche Tat in 7 Spieltagen halb so viel (gerundet), Vielfalt 2/3/4 Arten
+  festnahme_anteil: 0.25, gleich_tage: 7, gleich_faktor: 0.5, gleich_quellen: ['ueberfall', 'schutzgeld', 'raub', 'heist'], vielfalt: { juwelier: 2, transporter: 3, bank: 4 } };
+// R1–R9 prüfen die Grundregeln ohne die neuen Regeln von A12b (gleich_quellen leer, keine Vielfalt); R10 prüft die neuen Regeln mit den Zahlen des Kerns
+const NEUTRAL = { gleich_quellen: [], vielfalt: {} };
 const ZEIG = process.env.ALLE ? 99 : 8;
 const erg = [];
 function pruef(name, ok, beleg) { erg.push({ name, ok: !!ok }); log((ok ? '  ✔ ' : '  ✗ ') + name + ' – ' + beleg); }
@@ -39,7 +43,7 @@ function welt(o = {}) {
   W.melde_an('wirtschaft', 'stadt', w); W.melde_an('geld', 'folgen', g); g.verbinde(W); w.verbinde(W);
   const b = new B3.Betriebe({ wirtschaft: w, geld: g, tabellen: TAB, daten: wd }); W.melde_an('betriebe', 'folgen', b); b.verbinde(W);
   const n2 = { z: { beute_pf: 0 } }; let a = null;
-  if (o.mitKern !== false) { a = new AU.Aufstieg({ betriebe: o.ohneBetriebe ? null : b, npc2: o.ohneNpc2 ? null : n2, regeln: o.regeln }); W.melde_an('aufstieg', 'folgen', a); a.verbinde(W); }
+  if (o.mitKern !== false) { const fz = { n: 0 }; a = new AU.Aufstieg({ betriebe: o.ohneBetriebe ? null : b, npc2: o.ohneNpc2 ? null : n2, regeln: o.neu ? o.regeln : Object.assign({}, NEUTRAL, o.regeln || {}), festnahmen: o.neu ? () => fz.n : undefined }); a.__fz = fz; W.melde_an('aufstieg', 'folgen', a); a.verbinde(W); }
   W.spieler = { x: 0, y: 0, blick: 0 };
   return { W, g, w, b, a, n2, wd };
 }
@@ -212,6 +216,43 @@ const R9 = {};
     const T3 = welt({ ohneBetriebe: true }); sek(T3.W, 2); T3.n2.z.beute_pf += 500; sek(T3.W, 2); if (T3.a.ruf !== SOLL.raub) f.push('ohne Betriebe: Raub → ' + T3.a.ruf); });
   pruef('R9 Befunde des zweiten Prüfers', !f.length, Object.entries(R9).map(([n, ok]) => (ok ? '✔ ' : '✗ ') + n).join(' · ') + fehlerAus(f));
   if (A_.includes('--ausgangswert')) fs.writeFileSync(path.join(ROOT, 'art/karte3/aufstieg-ausgangswert-lauf5.txt'), 'Ausgangswert R9 am Kern Fassung 1 (Lauf 5):\n' + Object.entries(R9).map(([n, ok]) => (ok ? '  grün ' : '  ROT  ') + n).join('\n') + '\n' + f.join('\n') + '\n');
+}
+
+// ---------- R10 Entscheidungen 29.11. (A12b): Festnahme kostet Ruf, Gleiches bringt weniger, Stufen brauchen Vielfalt ----------
+{
+  const f = [], beleg = [];
+  try {
+    // (a) Überfälle an vier verschiedenen Läden am selben Tag: 2, 1, 1, 0 (gerundet 2 × 0,5^k); nach 7 Spieltagen wieder 2
+    { const T = welt({ neu: true }); sek(T.W, 3); const L4 = LADEN.slice(0, 5), z = [];
+      for (const l of L4.slice(0, 4)) { const r0 = T.a.ruf; ueberfall(T, l); z.push(T.a.ruf - r0); }
+      const soll = [0, 1, 2, 3].map(k => Math.round(SOLL.ueberfall * Math.pow(SOLL.gleich_faktor, k))); if (JSON.stringify(z) !== JSON.stringify(soll)) f.push('Überfälle in Folge ' + JSON.stringify(z) + ' statt ' + JSON.stringify(soll));
+      if (L4.slice(0, 4).some(l => !(T.b.S.get(l.id).ueberfall_mm >= 0))) f.push('Fall leer: nicht jeder Überfall gelang');
+      const tag = Math.floor(T.W.uhr.t / TAG); bis(T.W, tag + SOLL.gleich_tage + 1, 10); const r0 = T.a.ruf; ueberfall(T, L4[4]); if (T.a.ruf - r0 !== SOLL.ueberfall) f.push('nach ' + SOLL.gleich_tage + ' Tagen: +' + (T.a.ruf - r0) + ' statt +' + SOLL.ueberfall);
+      beleg.push('Überfälle ' + z.join('/') + ', nach 8 Tagen +' + (T.a.ruf - r0)); }
+    // (b) Raub: 1, 1, 0 (gerundet); Ticken, Kurier, Auftrag ohne Abnahme
+    { const T = welt({ neu: true }); sek(T.W, 3); const z = []; for (let i = 0; i < 3; i++) { const r0 = T.a.ruf; T.n2.z.beute_pf += 100; sek(T.W, 2); z.push(T.a.ruf - r0); }
+      if (JSON.stringify(z) !== JSON.stringify([1, 1, 0])) f.push('Raub in Folge ' + JSON.stringify(z) + ' statt [1,1,0]');
+      const t0 = T.a.ruf; for (let i = 0; i < 4; i++) T.a.gib('ticken'); if (T.a.ruf - t0 !== 4) f.push('Ticken 4 × ergab +' + (T.a.ruf - t0) + ' statt +4');
+      beleg.push('Raub ' + z.join('/') + ', Ticken ohne Abnahme'); }
+    // (c) Vielfalt: Ruf 15 aus einer Art reicht nicht für den Juwelier; eine zweite Art macht ihn möglich; Transporter braucht 3, Bank 4 Arten
+    { const T = welt({ neu: true }); sek(T.W, 3); for (let i = 0; i < 5; i++) T.a.gib('auftrag');
+      const d1 = T.a.darf('juwelier'); if (d1.ok || d1.grund !== 'vielfalt' || d1.fehlt !== 1) f.push('Juwelier mit einer Art: ' + JSON.stringify(d1));
+      T.a.gib('ticken'); const d2 = T.a.darf('juwelier'); if (!d2.ok) f.push('Juwelier mit zwei Arten: ' + JSON.stringify(d2));
+      // danach Arten auftrag, ticken, heist (3): Transporter ab Ruf 35 möglich; Bank ab Ruf 70 erst mit einer vierten Art (Raub)
+      T.a.geschafft('juwelier'); while (T.a.ruf < 35) T.a.gib('auftrag'); const d3 = T.a.darf('transporter'); if (!d3.ok) f.push('Transporter mit 3 Arten und Ruf ' + T.a.ruf + ': ' + JSON.stringify(d3));
+      T.a.geschafft('transporter'); while (T.a.ruf < 70) T.a.gib('auftrag'); const d4 = T.a.darf('bank'); if (d4.ok || d4.grund !== 'vielfalt' || d4.fehlt !== 1) f.push('Bank mit 3 Arten: ' + JSON.stringify(d4));
+      T.n2.z.beute_pf += 100; sek(T.W, 2); const d5 = T.a.darf('bank'); if (!d5.ok) f.push('Bank mit 4 Arten: ' + JSON.stringify(d5) + ' Arten ' + T.a.arten.size);
+      beleg.push('Vielfalt: Juwelier ab 2 Arten, Bank erst mit der 4. Art'); }
+    // (d) Festnahme: Ruf 15 → 12 (−floor 25 %); zwei Festnahmen in einem Sprung → zweimal; Zähler sinkt (neue Welt) → neuer Ausgangswert, kein Abzug
+    { const T = welt({ neu: true }); sek(T.W, 3); for (let i = 0; i < 5; i++) T.a.gib('auftrag'); T.a.__fz.n = 1; sek(T.W, 2); if (T.a.ruf !== 15 - Math.floor(15 * SOLL.festnahme_anteil)) f.push('nach einer Festnahme Ruf ' + T.a.ruf + ' statt ' + (15 - Math.floor(15 * SOLL.festnahme_anteil)));
+      const r1 = T.a.ruf; T.a.__fz.n = 3; sek(T.W, 2); const e2 = r1 - Math.floor(r1 * 0.25), e3 = e2 - Math.floor(e2 * 0.25); if (T.a.ruf !== e3) f.push('zwei Festnahmen: Ruf ' + T.a.ruf + ' statt ' + e3);
+      const r2 = T.a.ruf; T.a.__fz.n = 0; sek(T.W, 2); if (T.a.ruf !== r2) f.push('Zähler kleiner: Ruf ' + T.a.ruf + ' statt ' + r2); T.a.__fz.n = 1; sek(T.W, 2); if (T.a.ruf !== r2 - Math.floor(r2 * 0.25)) f.push('nach neuem Ausgangswert: ' + T.a.ruf);
+      if (!nul(T.a.pruefe())) f.push('pruefe ' + JSON.stringify(T.a.pruefe()));
+      beleg.push('Festnahme 15 → ' + (15 - Math.floor(15 * SOLL.festnahme_anteil)) + ', zweimal ' + e3); }
+    // (e) die Prüfsumme sieht die neuen Zustände
+    { const A = welt({ neu: true }), B = welt({ neu: true }); sek(A.W, 3); sek(B.W, 3); A.n2.z.beute_pf += 100; B.a.gib('ticken'); sek(A.W, 2); sek(B.W, 2); if (A.W.pruefsumme() === B.W.pruefsumme()) f.push('Prüfsumme sieht Arten und Fenster nicht'); }
+  } catch (e) { f.push('ABSTURZ ' + String(e && e.message || e).split('\n')[0]); }
+  pruef(PRUEF[9], !f.length, beleg.join('; ') + fehlerAus(f));
 }
 
 // ---------- R8 Langlauf: 40 Spieltage, jeden Werktag ein echter Überfall reihum an 10 Läden und ein Raub ----------

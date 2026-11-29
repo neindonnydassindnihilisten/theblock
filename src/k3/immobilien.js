@@ -10,7 +10,9 @@
     nah_m: 5,                // an der Haustür (wie polizei2.js unterschlupf_m)
     verkauf: 0.60,           // Wiederverkauf (erfahrungen.md 11)
     gesucht_ab: 1,           // ab dieser Fahndungsstufe kein Kauf (A, wie Arbeit)
-    haus_jahre: 12           // Preis eines Mietshauses: so viele Jahresmieten der Bewohner (A)
+    haus_jahre: 12,          // Preis eines Mietshauses: so viele Jahresmieten der Bewohner (A)
+    // AUSBAU-A (Paket A12b, Lauf 15): Kauf auch mit Schwarzgeld – vom Projektinhaber entschieden, 29.11. („Kauf auch mit Schwarzgeld“); Reihenfolge nach Vorschlag (kippbar)
+    schwarz_kauf: true
   };
 
   class Immobilien {
@@ -52,11 +54,13 @@
     // bezahlt P nur mit sauberem Geld, erst Bargeld, dann Konto, an den Topf der Bewohner; legt das Fach an; gibt das Ergebnis oder eine Ablehnung (dann ist nichts gebucht)
     _kauf(X, P, fach, was) {
       if (this.fahndung() >= this.R.gesucht_ab) return this._nein('gesucht');
-      const B = this.g.stand('sp:bar'), K = this.g.stand('sp:konto'), ausBar = Math.min(P, B ? B.s : 0);
-      if (ausBar + (K ? K.s : 0) < P) return this._nein('kein_sauberes');
+      // AUSBAU-A (A12b): erst Schwarzgeld aus dem Bargeld (wenn erlaubt), dann sauberes Bargeld, dann das Konto; alles oder nichts
+      const B = this.g.stand('sp:bar'), K = this.g.stand('sp:konto'), ausW = this.R.schwarz_kauf ? Math.min(P, B ? B.w : 0) : 0, ausBar = Math.min(P - ausW, B ? B.s : 0);
+      if (ausW + ausBar + (K ? K.s : 0) < P) return this._nein(this.R.schwarz_kauf ? 'kein_geld' : 'kein_sauberes');
       const pid = this.w.pool.id;
-      if (ausBar > 0 && !this.g.buche('sp:bar', pid, ausBar, 'immobilie', { wie: 'nur_sauber' })) return this._nein('kein_sauberes');
-      if (P - ausBar > 0 && !this.g.buche('sp:konto', pid, P - ausBar, 'immobilie', { wie: 'nur_sauber' })) { this.g.buche(pid, 'sp:bar', ausBar, 'immobilie', { wie: 'nur_sauber' }); return this._nein('kein_sauberes'); }
+      if (ausW > 0 && !this.g.buche('sp:bar', pid, ausW, 'immobilie', { wie: 'nur_schwarz' })) return this._nein('kein_geld');
+      if (ausBar > 0 && !this.g.buche('sp:bar', pid, ausBar, 'immobilie', { wie: 'nur_sauber' })) { if (ausW) this.g.buche(pid, 'sp:bar', ausW, 'immobilie', { wie: 'nur_schwarz' }); return this._nein('kein_sauberes'); }
+      if (P - ausW - ausBar > 0 && !this.g.buche('sp:konto', pid, P - ausW - ausBar, 'immobilie', { wie: 'nur_sauber' })) { this.g.buche(pid, 'sp:bar', ausBar, 'immobilie', { wie: 'nur_sauber' }); if (ausW) this.g.buche(pid, 'sp:bar', ausW, 'immobilie', { wie: 'nur_schwarz' }); return this._nein('kein_sauberes'); }
       X.eigen = true; X.gezahlt_pf = P; this.g.topf(fach, 'versteck', 'spieler'); this.z.gekauft++; this.z.kauf_pf += P;
       this.zuletzt = { nr: ++this.nr, was, id: X.id, pf: P };
       return { ok: true, id: X.id, preis_pf: P, aus_bar_pf: ausBar };

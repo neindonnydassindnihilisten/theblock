@@ -106,7 +106,9 @@
     _lies_labor() { const La = this.T.La; if (!La) return null; return { labore: [...La.labore.values()].map(L => ({ wohnung: L.wohnung, sorte: L.sorte, lager: L.lager, seit: L.seit, verk: L.verk })).sort((a, b) => (a.wohnung < b.wohnung ? -1 : 1)) }; }
     _lies_aufstieg() {
       const Au = this.T.Au; if (!Au) return null;
-      return { ruf: Au.ruf, laden: [...Au.laden.entries()].sort(), schutz: [...Au.schutz].sort(), raub_tag: Au.raub_tag, raub_heute: Au.raub_heute, geschafft: [...Au.geschafft_.entries()].sort() };
+      return { ruf: Au.ruf, laden: [...Au.laden.entries()].sort(), schutz: [...Au.schutz].sort(), raub_tag: Au.raub_tag, raub_heute: Au.raub_heute, geschafft: [...Au.geschafft_.entries()].sort(),
+        // A12b (Lauf 15): Fenster der gleichen Taten und Arten mit Ruf (aufstieg.js Fassung 3); fehlen sie (älterer Kern), bleiben sie leer
+        gleich: Au.gleich ? [...Au.gleich.entries()].map(([q, L]) => [q, L.slice()]).sort() : [], arten: Au.arten ? [...Au.arten].sort() : [] };
     }
     _lies_ware() { const Wa = this.T.Wa; if (!Wa) return null; return { tasche: Object.assign({}, Wa.tasche), ruf_tag: Wa.ruf_tag, ruf_heute: Wa.ruf_heute }; }
     _lies_fund() { const Fd = this.T.Fd; if (!Fd) return null; return { tasche: Fd.tasche.map(s => Object.assign({}, s)), sammlung: [...Fd.sammlung].sort((a, b) => a - b) }; }
@@ -199,6 +201,9 @@
       // geschafft: nur bekannte Dinge, je mindestens einmal, und was ein Ding voraussetzt, ist auch geschafft
       const g = new Map(Array.isArray(d.geschafft) ? d.geschafft : []); if (!paare(d.geschafft, (k, n) => hat(Au.R.dinge, k) && ganz(n) && n >= 1)) return false;
       for (const k of g.keys()) { const D = Au.R.dinge[k]; if (D.nach && !g.get(D.nach)) return false; }
+      // A12b: Fenster je Art (Zeiten bis zum Spielstand, aufsteigend) und Arten (Namen, keine doppelt); fehlen sie in einem Stand aus Lauf 14, gelten sie als leer
+      const gl = d.gleich === undefined ? [] : d.gleich, ar = d.arten === undefined ? [] : d.arten;
+      if (!paare(gl, (q, L) => typeof q === 'string' && Array.isArray(L) && L.every((x, i) => zeit(x, S.t) && (i === 0 || x >= L[i - 1]))) || !Array.isArray(ar) || !ar.every(q => typeof q === 'string') || new Set(ar).size !== ar.length) return false;
       return true;
     }
     _gut_ware(d) {
@@ -267,6 +272,7 @@
     _schreibe_labor(d) { const La = this.T.La; for (const L of d.labore) La.labore.set(L.wohnung, { wohnung: L.wohnung, sorte: L.sorte, lager: L.lager, seit: L.seit, verk: L.verk }); }
     _schreibe_aufstieg(d) {
       const Au = this.T.Au; Au.ruf = d.ruf; Au.laden = new Map(d.laden); Au.schutz = new Set(d.schutz); Au.raub_tag = d.raub_tag; Au.raub_heute = d.raub_heute; Au.geschafft_ = new Map(d.geschafft);
+      if (Au.gleich) { Au.gleich = new Map((d.gleich || []).map(([q, L]) => [q, L.slice()])); Au.arten = new Set(d.arten || []); Au.fest0 = null; }
       // Zähler fremder Kerne (Überfälle, Beute) gehören der neuen Welt: beim nächsten Schritt neu als Ausgangswert
       Au.beute0 = null; Au.ue0 = null; Au.ub0 = null; Au.um = null;
     }

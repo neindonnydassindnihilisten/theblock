@@ -60,9 +60,12 @@ const miete = h => pf(HSH.get(h.haus).b * SOLL.miete_kopf * SOLL.faktor[h.s]);
   T.zs.stufe = 1; erwarte(f, 'gesucht', T.k.kaufe_haus(M1.id), 'gesucht'); T.zs.stufe = 0; T.zs.unterwegs = true; erwarte(f, 'im Wagen', T.k.kaufe_haus(M1.id), 'unterwegs'); T.zs.unterwegs = false;
   const k0 = konto(g), p0 = st(g, pid), r = T.k.kaufe_haus(M1.id); if (!r || !r.ok || st(g, pid) - p0 !== P || (k0 - konto(g)) + 0 > P) f.push('Kauf: ' + JSON.stringify(r) + ', Topf +' + (st(g, pid) - p0));
   erwarte(f, 'zweimal', T.k.kaufe_haus(M1.id), 'gehoert_dir'); if (!T.k.haus_eigen(M1.id)) f.push('nicht eigen');
-  const T2 = welt(); T2.g.vernichte('sp:konto', konto(T2.g), 'entwickler', { wie: 'nur_sauber' }); T2.g.schoepfe('sp:bar', P, 'w', 'entwickler'); an(T2.W, M1); erwarte(f, 'mit Schwarzgeld', T2.k.kaufe_haus(M1.id), 'kein_sauberes');
+  // A12b (vom Projektinhaber entschieden, 29.11.): auch mit Schwarzgeld – der ganze Preis schwarz bar geht; 1 Pf zu wenig nicht
+  { const T2 = welt(); T2.g.vernichte('sp:konto', konto(T2.g), 'entwickler', { wie: 'nur_sauber' }); const b2 = T2.g.stand('sp:bar'); if (b2.s) T2.g.vernichte('sp:bar', b2.s, 'entwickler', { wie: 'nur_sauber' }); T2.g.schoepfe('sp:bar', P, 'w', 'entwickler'); an(T2.W, M1);
+    const r2 = T2.k.kaufe_haus(M1.id); if (!r2 || !r2.ok || T2.g.stand('sp:bar').w !== 0) f.push('mit Schwarzgeld: ' + JSON.stringify(r2)); if (!nul(T2.g.pruefe())) f.push('geld.pruefe (schwarz)'); }
+  { const T3 = welt(); T3.g.vernichte('sp:konto', konto(T3.g), 'entwickler', { wie: 'nur_sauber' }); const b3 = T3.g.stand('sp:bar'); if (b3.s) T3.g.vernichte('sp:bar', b3.s, 'entwickler', { wie: 'nur_sauber' }); T3.g.schoepfe('sp:bar', P - 1, 'w', 'entwickler'); an(T3.W, M1); erwarte(f, 'schwarz 1 Pf zu wenig', T3.k.kaufe_haus(M1.id), 'kein_geld'); }
   if (!nul(g.pruefe())) f.push('geld.pruefe');
-  pruef(PRUEF[1], !f.length, M1.id + ' für ' + P / 100 + ' DM, nur sauber' + fehlerAus(f));
+  pruef(PRUEF[1], !f.length, M1.id + ' für ' + P / 100 + ' DM, auch mit Schwarzgeld (A12b)' + fehlerAus(f));
 }
 
 // ---------- M3 Miete: zwei Welten über zwei Monatswechsel – mit und ohne Haus; jeder Topf außer Spieler, Topf der Bewohner und Mietfach an jedem Tag gleich ----------
