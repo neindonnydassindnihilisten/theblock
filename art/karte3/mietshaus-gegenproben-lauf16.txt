@@ -1,0 +1,43 @@
+=== Prüfung Immobilien A5b: Mietshaus (test/k3-mietshaus.cjs) ===
+  ✔ M1 Daten – 14 Mietshäuser; M1 (27 Bewohner): Miete 7695 DM im Monat, Preis 1108080 DM
+  ✔ M2 Kaufen – M1 für 1108080 DM, auch mit Schwarzgeld (A12b)
+  ✔ M3 Miete – 65 Tage: jeder Topf außer Spieler, Topf der Bewohner und Mietfach an jedem Tag gleich; Mietfach 15390 DM (2 Monatsmieten), Abfluss nach auswärts um ebenso viel kleiner
+  ✔ M4 Abholen – Mietfach ganz in die Tasche, wie es liegt; nur am eigenen Haus, bis 5 m, zu Fuß
+  ✔ M5 Verkaufen – Verkauf 60 % aufs Konto, nur mit leerem Mietfach; danach Miete wieder nach auswärts
+  ✔ M6 Langlauf – 3 Monate: M1 23085 DM Miete; M2 (Haushalt ohne Geld im ersten Monat) 0 DM
+  ✔ M7 Lücken nach dem zweiten Prüfer – Ablehnungen buchen nichts, Erlös aus dem Topf der Bewohner, Kürzung; knappe Haushalte zahlen, was sie haben, Miete zuerst
+Gegenproben (Mutationen, test/k3-mietshaus-mutationen.cjs):
+  ✔ M1 Preis 10 Jahresmieten – 3 von 7 (rot: M1 M2 M5 M7)
+  ✔ M1 Preis ohne Monate – 3 von 7 (rot: M1 M2 M5 M7)
+  ✔ M2 Haus als Gesuchter – 5 von 7 (rot: M2 M7)
+  ✔ M2 Haus ohne Schwarzgeld (A12b) – 6 von 7 (rot: M2)
+  ✔ M2 Hauspreis verschwindet – 6 von 7 (rot: M2)
+  ✔ M3 Miete nicht umgeleitet – 3 von 7 (rot: M2 M3 M6 M7)
+  ✔ M3 Vermieter gibt immer ein Fach – 6 von 7 (rot: M3)
+  ✔ M3 Wirtschaft: Miete doppelt – 6 von 7 (rot: M3)
+  ✔ M3 Wirtschaft: Haken nicht gefragt – 4 von 7 (rot: M3 M6 M7)
+  ✔ M3 Wirtschaft: Miete aus dem Nichts – 4 von 7 (rot: M3 M6 M7)
+  ✔ M6 Wirtschaft: volle Miete auch ohne Geld – 6 von 7 (rot: M7)
+  ✔ M6 Wirtschaft: unbezahlt nicht gezählt – 6 von 7 (rot: M6)
+  ✔ M4 abholen fremdes Haus – 6 von 7 (rot: M4)
+  ✔ M4 abholen wäscht – 6 von 7 (rot: M4)
+  ✔ M5 Verkauf mit vollem Mietfach – 5 von 7 (rot: M5 M7)
+  ✔ M5 Miete nach dem Verkauf weiter ins Fach – 6 von 7 (rot: M5)
+  ✔ M5 Hausverkauf 100 % – 5 von 7 (rot: M5 M7)
+  ✔ M1 Häuser ohne Wohnhaus der Wirtschaft – 0 von 7 (rot: M1 M2 M3 M4 M5 M6 M7)
+  ✔ P K1 Verkauf ohne Nähe, Gewahrsam, Wagen – 6 von 7 (rot: M7)
+  ✔ P K2 Hauskauf im Gewahrsam – 6 von 7 (rot: M7)
+  ✔ P K3 Verkaufserlös aus dem Nichts – 6 von 7 (rot: M7)
+  ✔ P K4 Verkauf ohne Kürzung – 6 von 7 (rot: M7)
+  ✔ P K5 Hauskauf Konto zuerst – 6 von 7 (rot: M7)
+  ✔ P K7 Prüfsumme ohne Mietshäuser – 6 von 7 (rot: M7)
+  ✔ P K8 haus_hier sucht Wohnungen – 6 von 7 (rot: M7)
+  ✔ P K9 Hauspreis halb aus dem Nichts – 6 von 7 (rot: M7)
+  ✔ P K10 pruefe blind für Vermietung – 6 von 7 (rot: M7)
+  ✔ P K11 Kauf ab Fahndungsstufe 2 erlaubt – 6 von 7 (rot: M7)
+  ✔ P K12 Verkauf mit Schwarzgeld im Mietfach – 6 von 7 (rot: M7)
+  ✔ P W2 beim Vermieter Kosten vor Miete – 6 von 7 (rot: M7)
+  ✔ P W3 Ziel der Miete einmal gemerkt – 6 von 7 (rot: M7)
+  ✔ P W4 Teilmiete nach auswärts statt ins Mietfach – 6 von 7 (rot: M7)
+  ✔ M7 B Haus ohne Haus der Wirtschaft – 6 von 7 (rot: M7)
+ERGEBNIS: 7 von 7 Prüfungen, Gegenproben 33 von 33

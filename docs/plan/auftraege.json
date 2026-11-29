@@ -28881,13 +28881,103 @@
    "system": "aufstieg",
    "wortlaut": "ENTSCHEIDUNGEN DES PROJEKTINHABERS ZU A12 UND ZU ÜBERFÄLLEN (29.11.2026, 17:1x–17:5x, Auswahl im Chat nach den Messwerten in kurzstand-a.md Abschnitte 8 und 9). a) Leiter: „Kauf auch mit Schwarzgeld (Vorschlag)“ – Laden, Wohnung und Mietshaus lassen sich auch mit Schwarzgeld kaufen; sauber bleibt der langsame, sichere Weg. b) Telefonaufträge (gemessen 1 262 DM je Stunde bei Risiko 0): „Risiko statt weniger Lohn (Vorschlag)“ – Lohn bleibt, dafür Risiko: Kontrollen unterwegs, Polizei oder Wachen am Ziel, die Polizei kann Übergaben sehen. c) Ruf: „Festnahme kostet Ruf (Vorschlag)“ – eine Festnahme kostet einen Teil des Rufs. d) Überfälle schwerer machen (gemessen 16 297 DM je Stunde, 15,6 Fahndungen und 0,18 Festnahmen je Stunde, Ruf 31 je Stunde – macht die anderen Wege überflüssig). Reaktion der Stadt: „Viertel wird vorsichtig, Läden rüsten auf, Mehr Streifen im Viertel, Ladenbesitzer wehrt sich“. Ruf: „Gleiches bringt weniger, Stufen brauchen Vielfalt“. Wo das Geld liegt: Kasse am Tresen, Tresor hinten, Tageseinnahme auf dem Weg zur Bank (braucht die Banken aus Spur D – später), Geld beim Besitzer. Menge: „Aus der echten Kasse (Vorschlag)“. Tresor: kleine Läden (Kiosk, Imbiss, Späti) haben keinen; „unterschiedliche tresorknackmechaniken“: Besitzer zwingen, Zahlenschloss nach Gehör, Sprengen, Kombination vorher besorgen, Bohren nur mit spezieller Ausrüstung von einem Spezialhändler. Spezialhändler: „Über Kontakte, aber nicht ganz wie du es vorgeschlagen hast, wir haben doch geplant, dass man überfälle planen kann, dafür muss man die ausrüstung eben besorgen, den bohrer abholen und Transportauto für die Werkzeuge organisieren, danach auch Fluchtauto usw., weißt was ich mein?“ – nur in den Plan. Haken der Beute: Farbpatrone nur in großen Läden und Banken; notierte Scheine nur über Hehler oder Waschen; Gewicht erst ab großer Beute (ab etwa 5 000 DM Tasche – C8). Ablauf: stiller Alarm in aufgerüsteten Läden; Kunden fliehen, verstecken sich, rufen von draußen die Polizei, einer greift ein, werden Zeugen; „Manche könnten auch mitmachen wollen bzw. helfen für einen Anteil, oder man zwingt leute mitzuhelfen usw. Je nach Persönlichkeit“; Beschreibung des Täters: Kleidung und Statur, Fahrzeug und Kennzeichen, Maske hilft nur teilweise, Zeugen vergessen mit der Zeit; „Verhaltensweise, wer etwas auf andere Art und Weise überfällt als das letzte mal fällt anders auf, sowas wie ein Täterprofil oder so?“. Restliche Pakete: 1. A12 mit diesen Entscheidungen, 2. A5c Verteilung der Immobilien, 3. A7 Jobs am Steuer.",
    "okay": {
-    "wortlaut": "Entscheidungen des Projektinhabers zu A12 und zu Überfällen (Auswahl im Chat, 29.11.2026, 17:1x–17:5x), übermittelt in der geplanten Aufgabe „THE BLOCK Ausbau A – Geld und Aufstieg“",
+    "wortlaut": "Kauf auch mit Schwarzgeld (Vorschlag)",
     "zeit": "29.11.2026, 17:5x"
    },
    "bezug": "2026-11-29-1248-ausbau-a",
    "deutung": "AUSBAU-A. A12 fortsetzen mit den Entscheidungen a)–d); erst Bauzettel bauzettel-ueberfall-ab.md (je Punkt Kern, Spur, heute, später), dann bauen, was in den Kernen der Spur geht; Namen, Texte, Aussehen nur Platzhalter.",
-   "status": "offen",
-   "anforderungen": []
+   "status": "teilweise",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Bauzettel bauzettel-ueberfall-ab.md mit allen Punkten (Kern, Spur, heute, später)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-ueberfall-ab.md",
+       "enthaelt": [
+        "## 1. Jeder Punkt: welcher Kern, welche Spur, heute oder später",
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "a) Kauf auch mit Schwarzgeld",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/k3/immobilien.js",
+       "enthaelt": [
+        "schwarz_kauf: true"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "b) Telefon: Kontrolle am Ziel",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/k3/telefon.js",
+       "enthaelt": [
+        "kontrolle_p: 0.15"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "c) Festnahme kostet Ruf; d) Gleiches bringt weniger, Vielfalt",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/k3/aufstieg.js",
+       "enthaelt": [
+        "festnahme_anteil: 0.25",
+        "gleich_faktor: 0.5"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "d) Tresor, Viertel vorsichtig, aufgerüstet mit stillem Alarm",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/k3/betriebe.js",
+       "enthaelt": [
+        "tresorlos: ['kiosk', 'imbiss', 'currywurst', 'spaeti']",
+        "aufgeruestet_tage: 30"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Leiter danach neu messen",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "test/k3-geldleiter.cjs",
+       "enthaelt": [
+        "Fassung 3 (Lauf 16)"
+       ]
+      }
+     ]
+    }
+   ],
+   "fehlt": "Fortgesetzt in 2026-11-29-1949-ausbau-a (dort Feld fehlt)."
   },
   {
    "id": "2026-11-29-1949-ausbau-a",
@@ -28896,13 +28986,125 @@
    "system": "aufstieg",
    "wortlaut": "Lauf 16 der geplanten Aufgabe „THE BLOCK Ausbau A – Geld und Aufstieg“: Sperre nach dem Limit übernehmen (Projektinhaber 29.11., 19:29: „Limit wieder da“, Auswahl „Jetzt alle vier übernehmen (Vorschlag)“), am letzten hochgeladenen Stand weiter: A12b Gegenproben Betriebe, Telefon, Aufstieg, Immobilien, danach Geld-Leiter neu; dann A5c, A7 (nach Spur B).",
    "okay": {
-    "wortlaut": "Entscheidungen des Projektinhabers zu A12 und zu Überfällen (Auswahl im Chat, 29.11.2026, 17:1x–17:5x), übermittelt in der geplanten Aufgabe „THE BLOCK Ausbau A – Geld und Aufstieg“",
+    "wortlaut": "Kauf auch mit Schwarzgeld (Vorschlag)",
     "zeit": "29.11.2026, 17:5x"
    },
    "bezug": "2026-11-29-1805-ausbau-a",
    "deutung": "AUSBAU-A. Fortsetzung von 2026-11-29-1805-ausbau-a ohne neue Entscheidungen; Ungeprüftes aus Lauf 15 neu messen statt annehmen.",
-   "status": "offen",
-   "anforderungen": []
+   "status": "teilweise",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Gegenproben der A12b-Kerne neu gemessen (Aufstieg, Mietshaus, Telefon)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/aufstieg-gegenproben-nachlauf-lauf16.txt",
+       "enthaelt": [
+        "GEGENPROBEN: 75 von 75"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Zweiter Prüfer A12b eingearbeitet (Bauzettel Abschnitt 4, Wahlen)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-ueberfall-ab.md",
+       "enthaelt": [
+        "## 4. Zweiter Prüfer (Lauf 16"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-a.md",
+       "enthaelt": [
+        "Vom Projektinhaber entschieden, 29.11.**"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Geld-Leiter nach den Entscheidungen gemessen (Fassung 3)",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "test/k3-geldleiter.cjs",
+       "enthaelt": [
+        "Fassung 3 (Lauf 16)"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Probe der Spur mit Sprungpunkt A12b, Hauptspieldatei byte-gleich",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "dist/der-block-karte3-probe-a.html",
+       "enthaelt": [
+        "Test: A12b – Überfall: Tresor, Viertel vorsichtig, stiller Alarm"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "A5c Prüfung zuerst mit Ausgangswert, Fassung 2 neben den Spieldaten",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/immobilien-verteilung-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 0 von 5 Prüfungen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/immobilien-verteilung-gegenproben.txt",
+       "enthaelt": [
+        "GEGENPROBEN: 7 von 7"
+       ]
+      }
+     ]
+    }
+   ],
+   "vorab": {
+    "f1": "Daten: Zustände von aufstieg.js, betriebe.js (ueberfall_mm, v je Laden aus wirtschaft.json Feld v), immobilien.js, telefon.js in der Gesamtwelt mit den Daten der Probe; Geld-Leiter misst DM je echte Stunde (30 Spielstunden). A5c: wirtschaft.json (3 371 Häuser, b Bewohner, s Schicht, v Viertel), polizei-daten.json (1 Wache), polizei2-daten.json (2 Unterschlüpfe), oepnv-daten.json (3 Linien mit Halten).",
+    "f2": "Annahmen im Bauzettel bauzettel-ueberfall-ab.md (5) und bauzettel-immobilien-verteilung-ab.md (4); geprüft: ueberfall_mm in Spielminuten (TAG = 1440 in betriebe.js), Laden ohne Feld v ergab undefined (zweiter Prüfer, behoben), Kauf nimmt Schwarzgeld zuerst – daher fehlte es in der Messung beim Einlegen (gemessen wasch_rate 0, behoben).",
+    "f3": "Messfehler der Geld-Leiter war eine Folge der Entscheidung a (Kauf mit Schwarzgeld), nicht der Kerne; dieselbe Ursache wie LA6 (was wird doppelt genommen?). Ungeprüfte Gegenproben aus Lauf 15: neu gemessen statt angenommen.",
+    "f4": "Prüfungen vor dem Bau: k3-aufstieg R10, k3-betriebe B11, k3-telefon T9/T8, k3-immobilien I2; A5c: tools/karte3/immobilien_verteilung_pruef.py, Ausgangswert 0/5 (art/karte3/immobilien-verteilung-ausgangswert.txt); Gegenproben je Kern.",
+    "f5": "Sprungpunkt „Test: A12b – Überfall: Tresor, Viertel vorsichtig, stiller Alarm“ in der Probe der Spur; Bild sieht der Projektinhaber beim Zusammenführen.",
+    "f6": "Kleinster Schritt: je Kern eine Prüfung mit Gegenproben; A5c bleibt neben den Spieldaten (immobilien-daten-f2.json), bis die Tests umgestellt sind. Nicht angefasst: Hauptspieldatei, fahren.js, verkehr.js, welt_motor.html, alt/, Läden- und Stadtdaten von Spur D."
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Auswahl des Projektinhabers im Chat nach den Messwerten der Geld-Leiter",
+     "regel": "Nachtrag 29.11., 17:5x gelesen (nicht das ganze Doc in diesem Lauf): die Entscheidungen a)–d) gelten; Heist-Planung, Spezialhändler, Bank-Weg ruhen."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Erst messen, dann glauben:** Zu jeder Verbindung gibt es einen Test, der ohne Bild viele Minuten vorrechnet und zählt.",
+     "regel": "Abschnitt 2 gelesen: Geld-Leiter als Langlauf ohne Bild; Ereignisse wirken in der nächsten Runde; eigener Zufall."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Immobilien rechnen sich damit sehr langsam – gewollt, zum Nachjustieren vorgemerkt.",
+     "regel": "Abschnitte 8 und 11 gelesen: Leiter Pfand → Aufträge und Überfälle → erste Wohnung; Kaufpreis 0,5- bis 2,6-fach nach Schicht – Grundlage für A12 und A5c."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Zweiter Prüfer A12b nach der Vorlage, Befunde als Fehler behandelt (behoben oder als Wahl/Frage)."
+    }
+   },
+   "fehlt": "GL3 Leiter und GL4 Amortisation rot (Entscheidung des Projektinhabers nötig, kurzstand-a.md Abschnitt 8); A5c: Spieldaten umstellen, Tests, Probe, zweiter Prüfer; A12b-Reste X1, X7/X8, X10, X17, Befund 9 und 12; A7 wartet auf Spur B."
   }
  ]
 }
