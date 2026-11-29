@@ -38,14 +38,14 @@ const SOLL = {
   // N8: wer nachgibt, bremst bei Start vor_n8 = 40 m davor (2,9 s bei 13,89 m/s; bei 30 m standen beide schon nebeneinander, und zurückfallen ging nur mit über 5 m/s² – gemessen 29.11.)
   // höchstens so stark (verkehr.js kannHalten: „komfortabel bremsen mit 3,5 m/s²“) oder wie der andere selbst bremst + n8_folge
   brems_max: 3.5, n8_nach: 10, n8_folge: 0.5, vor_n8: 40,
-  // N9: langer Wagen mit 3 m/s, Nase 12 m vor der Engstelle; der andere steht 1–5 m hinter dessen Nase (Tempo 0) und fährt an; 15 s. N10: beide 5 m vor dem Anfang der Spur in den Bögen, nur die erste Messung (0,1 s; danach liegen sie nicht mehr gleich)
+  // N9: langer Wagen mit 3 m/s, Nase 12 m vor der Engstelle; der andere steht 1–5 m hinter dessen Nase (Tempo 0) und fährt an; 15 s. N10: gleiche Lage 5 m vor der Engstelle, nur die erste Messung (0,1 s; danach liegen sie nicht mehr gleich)
   n9_v: 3, n9_vor: 12, n9_versatz: [1, 3, 5], n9_s: 15, n10_vor: 5, n10_k: 1,
   // N2 (Paar 12/2,1 nach Befund 7: Zweirad 2,1 m; die Straßenbahn, 18,1 m, fährt nur auf den Gleisrichtungen, und dort gibt es keine Engstelle – abgetastet vom zweiten Prüfer, b1f-zweiter-pruefer.md): Abtastung aller Spurpaare gleicher Richtung in 0,5-m-Schritten; Start „vor“ m vor der Engstelle (wie N1); Paare (lang, kurz) wie gemessen; je Engstelle 30 s; beide kommen mindestens 30 m weiter (oder bis 1 m vor das Ende ihrer Spur)
   abtast: 0.5, paare: [[12, 4.4], [12, 7.5], [7.5, 7.5], [12, 12], [12, 2.1]], n2_s: 30, n2_weiter: 30, n2_min_stellen: 8,
   // N3: der Vordere fährt wie allein: Tempo je Schritt höchstens 0,05 m/s anders; der Hintere ist im Mittel langsamer als ohne Regel (Fall nicht leer)
   n3_dv: 0.05, n3_klar: 2,
   // N4: Spurpaare ohne Engstelle (Abtastung mit 12/12) und zwei 4,4-m-Wagen auf Engstellen-Richtungen: Lage und Tempo gleich bis 1 mm
-  n4_eps: 0.001, n4_paare: 6, n4_ende: 15,
+  n4_eps: 0.001, n4_paare: 6, n4_ende: 0,
   // N5: Wallring-Richtungen mit Engstelle; alle 2,5 s auf jeder Spur ein Wagen am Anfang (wenn frei), ein Drittel lang (12 oder 7,5 m); am Ende der Spur fort; 10 Spielminuten, drei Saaten;
   // Durchsatz mit Regel mindestens 85 % von ohne Regel (Wahl W59: lange Wagen nehmen am Knick beide Spuren – etwas Durchsatz darf es kosten); gezählt werden Berührungen derselben Richtung
   // (eigene Rechnung und Zähler des Kerns); die Gegenrichtung am Knick (Lauf 10 gefunden, eigener Befund B1g) steht nur im Beleg
@@ -126,6 +126,8 @@ function aufstellen(r, i, j, p) {
 const ausfahrt = (r, i) => { const B = N.boegen.filter(q => q.von[0] === r && q.von[1] === i); const g = B.find(q => N.richtungen[q.nach[0]].strasse === N.richtungen[r].strasse && N.richtungen[q.nach[0]].kante !== N.richtungen[r].kante) || B[0]; return g ? g.id : undefined; };
 function paar(e, vor, o = 0) { const a = aufstellen(e.r, e.i, e.j, e.di - vor), b = aufstellen(e.r, e.j, e.i, e.dj - vor + o); if (!a || !b) return null;
   const v = SOLL.tempo(e.r); return [Object.assign(a, { l: e.la, v, bogen: ausfahrt(e.r, e.i) }), Object.assign(b, { l: e.lb, v, bogen: ausfahrt(e.r, e.j) })]; }
+// steht ein Wagen im Bogen vor seiner Spur (unter 0,3 m/s)? Befund 3 des zweiten Prüfers: nicht in der Kreuzung stehen bleiben (StVO § 11 Abs. 1, aus dem Wissen)
+const standImBogen = (m, x, lane) => { const k0 = m.segs[x].indexOf(lane); for (let k = 0; k < (k0 < 0 ? m.segs[x].length : k0); k++) if (m.segs[x][k][0] === 'B' && m.tempo[x][k] < 0.3) return true; return false; };
 // wer gibt nach: der mit der Nase weiter hinten (Lage auf der eigenen Spur, vor dem Anfang negativ)
 const lageNase = w => w.seg[0] === 'S' ? w.d : w.d - linieE(N.boegen[+w.seg.slice(1)].p).l;
 const NB0 = V3.NB ? V3.NB.lang_m : null;
@@ -147,19 +149,19 @@ if (will('N1')) {
 let ENG = null; const eng = () => ENG || (ENG = SOLL.paare.map(([la, lb]) => engstellen(la, lb)).flat());
 if (will('N2')) {
   const P = P_('N2'), E = eng(); let ber = 0, kern = 0, haengt = 0; const b = [];
-  let ohne = 0;
+  let ohne = 0, stand = 0;
   for (const e of E) {
     const Li = lin(e.r, e.i), Lj = lin(e.r, e.j);
     // Startlage: beide „vor“ m Weg vor der Engstelle, mit dem gemessenen Versatz, Tempo 9 m/s (vor dem Anfang der Spur im Bogen davor)
     const w = paar(e, SOLL.vor); if (!w) { ohne++; continue; }
-    const m = lauf(w, SOLL.n2_s); ber += m.ber; kern += m.kern;
+    const m = lauf(w, SOLL.n2_s); ber += m.ber; kern += m.kern; for (let x = 0; x < 2; x++) if (standImBogen(m, x, 'S' + e.r + '_' + (x ? e.j : e.i))) stand++;
     // weiter: irgendwann auf der eigenen Spur mindestens n2_weiter m über den Start hinaus (oder bis 1 m vor ihr Ende), oder nach der Spur schon weitergefahren
     const weiter = m.A.map((a, x) => { const L = x ? Lj : Li, lane = 'S' + e.r + '_' + (x ? e.j : e.i), ziel = Math.min(Math.max(0, lageNase(w[x])) + SOLL.n2_weiter, L.l - 1); let auf = false;
       for (let k = 0; k < m.segs[x].length; k++) { if (m.segs[x][k] === lane) { auf = true; if (m.spurD[x][k] >= ziel) return true; } else if (auf) return true; } return false; });
     if (!weiter.every(Boolean)) { haengt++; b.push('hängt: Richtung ' + e.r + ' ' + e.la + '/' + e.lb + ' m'); }
     if (m.ber || m.kern) b.push('Richtung ' + e.r + ' Spur ' + e.i + '/' + e.j + ' ' + e.la + '/' + e.lb + ' m: ' + m.ber + ' (Kern ' + m.kern + ')');
   }
-  pruef(P, E.length >= SOLL.n2_min_stellen && ohne <= E.length / 4 && ber === 0 && kern === 0 && haengt === 0, E.length + ' Engstellen (mindestens ' + SOLL.n2_min_stellen + ', davon ' + ohne + ' nicht aufstellbar, höchstens ein Viertel; ' + SOLL.paare.map(p => p.join('/')).join(', ') + ' m): ' + ber + ' Berührungen, Kern ' + kern + ', ' + haengt + ' kommen nicht weiter' + (b.length ? ' · ' + b.slice(0, 5).join('; ') : ''));
+  pruef(P, E.length >= SOLL.n2_min_stellen && ohne <= E.length / 4 && ber === 0 && kern === 0 && haengt === 0 && stand === 0, E.length + ' Engstellen (mindestens ' + SOLL.n2_min_stellen + ', davon ' + ohne + ' nicht aufstellbar, höchstens ein Viertel; ' + SOLL.paare.map(p => p.join('/')).join(', ') + ' m): ' + ber + ' Berührungen, Kern ' + kern + ', ' + haengt + ' kommen nicht weiter, ' + stand + '-mal steht einer im Bogen davor' + (b.length ? ' · ' + b.slice(0, 5).join('; ') : ''));
 }
 // ---------- N3 ----------
 if (will('N3')) {
@@ -190,8 +192,8 @@ if (will('N4')) {
     const mitEng = new Set(engstellen(SOLL.lang, SOLL.lang).map(e => e.r));
     const frei = N.richtungen.filter(r => r.spuren.length >= 2 && !mitEng.has(r.id) && Math.min(...r.spuren.map(s => lin(r.id, s.i).l)) > 40).slice(0, SOLL.n4_paare);
     const vergleiche = (w, txt) => { const m = lauf(w, 8), o = lauf(w, 8, { aus: true }); faelle++;
-      // verglichen wird, bis eine Nase im Lauf ohne Regel n4_ende m vor das Ende ihrer Spur kommt: dort biegen lange Wagen ab, und wessen Heck noch neben dem anderen liegt, ist eine Engstelle
-      // der Ausfahrt (Befund 4 des zweiten Prüfers) – dort darf die Regel greifen
+      // verglichen wird, bis eine Nase im Lauf ohne Regel n4_ende m vor das Ende ihrer Spur kommt (0: bis zum Ende der Spur; in Fassung 2 mit den Bögen aus der Nachbarspur waren es 15 m,
+      // die Bögen sind wieder gestrichen)
       const bis = o.tempo[0].findIndex((_, k) => w.some((q, x) => { const s = o.segs[x][k]; return s[0] !== 'S' || o.spurD[x][k] > lin(+s.slice(1).split('_')[0], +s.split('_')[1]).l - SOLL.n4_ende; }));
       const K = bis < 0 ? o.tempo[0].length : bis;
       let d = 0; for (let x = 0; x < w.length; x++) for (let k = 0; k < K; k++) d = Math.max(d, Math.abs(m.spurD[x][k] - o.spurD[x][k]), Math.abs(m.tempo[x][k] - o.tempo[x][k]));
@@ -248,10 +250,10 @@ if (will('N5')) {
 // ---------- N7 ----------
 // spät gesehen (die Blase setzt Wagen auch nah an eine Engstelle, ein Spurwechsel bringt zwei nebeneinander): Start 15 m vor der Engstelle; stark bremsen ist erlaubt, berühren nicht
 if (will('N7')) {
-  const P = P_('N7'), E = eng(); let ber = 0, kern = 0, faelle = 0; const b = [];
-  for (const e of E) { const w = paar(e, SOLL.spaet); if (!w) continue; const m = lauf(w, SOLL.n2_s); faelle++; ber += m.ber; kern += m.kern;
+  const P = P_('N7'), E = eng(); let ber = 0, kern = 0, faelle = 0, stand = 0; const b = [];
+  for (const e of E) { const w = paar(e, SOLL.spaet); if (!w) continue; const m = lauf(w, SOLL.n2_s); faelle++; ber += m.ber; kern += m.kern; for (let x = 0; x < 2; x++) if (standImBogen(m, x, 'S' + e.r + '_' + (x ? e.j : e.i))) stand++;
     if (m.ber || m.kern) b.push('Richtung ' + e.r + ' Spur ' + e.i + '/' + e.j + ' ' + e.la + '/' + e.lb + ' m: ' + m.ber + ' (Kern ' + m.kern + ')'); }
-  pruef(P, faelle >= E.length * 3 / 4 && ber === 0 && kern === 0, faelle + ' von ' + E.length + ' Engstellen, Start ' + SOLL.spaet + ' m davor: ' + ber + ' Berührungen, Kern ' + kern + (b.length ? ' · ' + b.slice(0, 5).join('; ') : ''));
+  pruef(P, faelle >= E.length * 3 / 4 && ber === 0 && kern === 0 && stand === 0, faelle + ' von ' + E.length + ' Engstellen, Start ' + SOLL.spaet + ' m davor: ' + ber + ' Berührungen, Kern ' + kern + ', ' + stand + '-mal steht einer im Bogen davor' + (b.length ? ' · ' + b.slice(0, 5).join('; ') : ''));
 }
 // ---------- N8 ----------
 if (will('N8')) {
@@ -276,19 +278,21 @@ if (will('N9')) {
   pruef(P, faelle >= 10 && leer >= SOLL.n1_leer_min && ber === 0 && kern === 0, faelle + ' Fälle (langer Wagen mit ' + SOLL.n9_v + ' m/s, ' + SOLL.n9_vor + ' m vor der Engstelle; der andere steht ' + SOLL.n9_versatz.join('/') + ' m hinter dessen Nase): ' + ber + ' Berührungen, Kern ' + kern + ' · ohne Regel ' + leer + ' Fälle mit Berührung' + (b.length ? ' · ' + b.slice(0, 4).join('; ') : ''));
 }
 // ---------- N10 ----------
-// zwei Wagen in Bögen, die nebeneinander in die Spuren führen, auf genau gleicher Lage vor dem Anfang der Spur (der Kern rechnet dort nicht um): genau einer bremst (der mit der höheren Nummer)
+// zwei gleich lange Wagen auf den beiden Spuren, die Nase des zweiten genau auf die Lage des ersten umgerechnet (Länge der Spuren wie im Kern), n10_vor m vor der Engstelle des ersten:
+// genau einer bremst in der ersten Messung (der mit der höheren Nummer)
 if (will('N10')) {
   const P = P_('N10'), E = eng().filter(e => e.la === e.lb); let faelle = 0, falsch = 0; const b = [];
   for (const e of E) {
-    const a = aufstellen(e.r, e.i, e.j, -SOLL.n10_vor), c = aufstellen(e.r, e.j, e.i, -SOLL.n10_vor); if (!a || !c || a.seg[0] !== 'B' || c.seg[0] !== 'B') continue;
-    const w = [Object.assign(a, { l: e.la, v: SOLL.tempo(e.r) }), Object.assign(c, { l: e.lb, v: SOLL.tempo(e.r) })], m = lauf(w, SOLL.n2_s), o = lauf(w, SOLL.n2_s, { aus: true });
+    const da = e.di - SOLL.n10_vor; if (da < e.la) continue;
+    const a = { seg: 'S' + e.r + '_' + e.i, d: da }, c = { seg: 'S' + e.r + '_' + e.j, d: da * lin(e.r, e.j).l / lin(e.r, e.i).l };
+    const w = [Object.assign(a, { l: e.la, v: SOLL.tempo(e.r), bogen: ausfahrt(e.r, e.i) }), Object.assign(c, { l: e.lb, v: SOLL.tempo(e.r), bogen: ausfahrt(e.r, e.j) })], m = lauf(w, SOLL.n2_s), o = lauf(w, SOLL.n2_s, { aus: true });
     const lane = x => 'S' + e.r + '_' + (x ? e.j : e.i), dz = x => x ? e.dj : e.di;
     // nur die ersten n10_k Messungen: danach rechnen die Spuren verschieden lang um, und wer vorn ist, kann wechseln
     const bremst = [0, 1].map(x => m.tempo[x].some((v, k) => k < SOLL.n10_k && o.tempo[x][k] - v > SOLL.n3_dv / 5));
     if (!bremst[0] && !bremst[1]) continue; faelle++;
     if (bremst[0] || !bremst[1]) { falsch++; b.push('Richtung ' + e.r + ' ' + e.la + ' m: Nr. 1 ' + (bremst[0] ? 'bremst' : 'fährt') + ', Nr. 2 ' + (bremst[1] ? 'bremst' : 'fährt')); }
   }
-  pruef(P, faelle >= 2 && falsch === 0, faelle + ' Fälle gleicher Lage (' + SOLL.n10_vor + ' m vor dem Anfang der Spur, gleich lang): ' + falsch + '-mal nicht genau der Zweite' + (b.length ? ' · ' + b.slice(0, 4).join('; ') : ''));
+  pruef(P, faelle >= 2 && falsch === 0, faelle + ' Fälle gleicher Lage (' + SOLL.n10_vor + ' m vor der Engstelle, gleich lang): ' + falsch + '-mal nicht genau der Zweite' + (b.length ? ' · ' + b.slice(0, 4).join('; ') : ''));
 }
 // ---------- N11 ----------
 if (will('N11')) {
