@@ -194,3 +194,19 @@ Befunde gekürzt: `art/karte3/innen/pruefer2-n2.txt`. Jeder Befund galt als Fehl
 - **In echt (12–15):** Hauseingang mit Hausflur und Treppe, Hintertür zum Hof (Kneipe), Waschbecken; Notausgang der Halle; „Oberlicht“ in der Wand heißt jetzt Fensterband (die echten Oberlichter sind Nachbarteile auf dem Dach). Tragwerk der Halle und Toiletten getrennt nach Damen/Herren: offen.
 - **Nicht umgesetzt (16–18):** Tresor als Kasten in Halle und Kneipe; Wachen bleiben Plätze (Leute drinnen: offen); Flugsicht ohne Schnitt (W33).
 - **Gegenproben:** 29 von 29 rot (10 neue).
+
+## 12. Nachtarbeit N4a – Kamera an der Wand hebt sich (30.11.2026, 02:5x)
+Frage 4 aus Lauf 1, entschieden nach Vorschlag (a), Wahl W34 (kippbar).
+- **Verbindungsplan:** Kern `kameraNah(eye, kopf, r)` (rein rechnend, nur drinnen) ← Motor-Haken 7 in `innen_probe.py` (`ziel=…` in `zeichne`, nur Sicht 2 zu Fuß) über `window.__innenZiel`; gibt `{eye, ziel}` oder `null` (dann bleibt alles wie vorher). Nie passieren darf: draußen, im Auto oder in anderen Sichten eine Änderung; Kamera in einer Wand, über der Decke, Figur nicht im Bild. Messung: `test/k3-innen-kamera.cjs` K1–K3 (Ausgangswert 0 von 3 vor dem Kern), Gegenproben `test/k3-innen-kamera-mutationen.cjs` (7 von 7 rot), Weltprüfung X5 in `test/k3-innen-vorlagen-welt.cjs`.
+- **Was:** unter 0,9 m waagrecht vom Kopf → zurück bis 1,2 m, wo frei ist; Höhe bis 1,3 m über den Kopf, unter der Decke (Kern `kameraY`) und ohne harten Körper in 0,46 m (Türsturz); weniger als 0,5 m Luft → wie vorher; Blick auf die Mitte der Figur (1,3 m über dem Fuß), fast senkrecht darüber 0,4 m davor.
+- **Nicht:** Brustsicht, von oben, isometrisch, Auto, draußen.
+
+### Quellen (N4a)
+- Schlussstand Lauf 1 (`kurzstand-e.md`, Frage 4: „Kamera direkt an einer Wand springt an den Kopf (die Figur füllt dann das Bild, wie draußen): (a) Kamera hebt sich und schaut von oben auf die Figur (Vorschlag)“) – Stand 30.11., 01:13.
+- Auftrag „Nachts weiterarbeiten“ (Fragen nach Vorschlag entscheiden, kippbar) – 30.11., 00:31.
+- Motor `tools/welt_motor.html`, `zeichne` (Schultersicht: `kam.abst` 2,4, `kam.hoch` 1,6, `kam.seite` 0,55, fov 1,12, Nahebene 0,3) – gelesen 30.11., 02:5x.
+
+### Annahmen (N4a)
+1. `ziel=[eye[0]+r[0],…]}` steht genau einmal im Motor und kommt nach der Berechnung von `eye` (geprüft: einmal mit schließender Klammer, Zeile 428).
+2. `eye` ist im Motor eine Variable auf Skriptebene, die der Probe-Teil überschreiben kann (wie schon `__innenVP` in Lauf 1).
+3. Die Figur hält von harten Körpern 0,58 m (W7) – eine Kamera senkrecht über der Kopfmitte ist darum mindestens 0,46 m von Wänden entfernt (K1 misst es).

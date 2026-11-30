@@ -26912,7 +26912,7 @@
     {
      "nr": 5,
      "text": "N1 im echten Motor: hinein und hinaus mit Schnitt, Wände halten, Kamera in allen Sichten (Probe-Spieldatei)",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
@@ -26947,6 +26947,104 @@
        "datei": "docs/plan/bauzettel-innen-ab.md",
        "enthaelt": [
         "## 9. Zweiter Prüfer N1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "N2 nahtlose Räume in gewöhnlichen Häusern: Kneipe (G2004, L103) und Lagerhalle am Hafen (H1, L333) – Hülle des Hauses, Decke, Ausblenden über Fußhöhe + 2,6 m, Fenster, Wege",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-innen-nahtlos.cjs",
+       "erwartet": [
+        "ERGEBNIS: 8 von 8"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "N2 Gegenproben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/nahtlos-gegenproben.txt",
+       "enthaelt": [
+        "ERGEBNIS: 29 von 29"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 10,
+     "text": "N2/N2b im echten Motor: hinein und hinaus, Wände, Sichten, Nachbarhäuser im Umkreis isometrisch geschnitten",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/nahtlos-welt-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 5 von 5"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 11,
+     "text": "N4a Kamera an der Wand hebt sich (Frage 4 aus Lauf 1 nach Vorschlag)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-innen-kamera.cjs",
+       "erwartet": [
+        "ERGEBNIS: 3 von 3"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 12,
+     "text": "N4a Gegenproben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/kamera-gegenproben.txt",
+       "enthaelt": [
+        "ERGEBNIS: 7 von 7"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 13,
+     "text": "Weltprüfung Lauf 1 weiter grün (Kesselhaus, Laden)",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/innen-welt-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 7 von 7"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 14,
+     "text": "Zweiter Prüfer N2, Befunde behoben oder als Frage",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-innen-ab.md",
+       "enthaelt": [
+        "## 11. Zweiter Prüfer N2"
        ]
       }
      ]

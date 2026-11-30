@@ -185,6 +185,50 @@
       }
       return true;
     }
+    // ---------- AUSBAU-E Nachtarbeit N5: Wege drinnen (für Leute, Personal, Kunden, Wachen, Polizei – Spur A/C) ----------
+    // A* auf einem Raster von 0,25 m mit acht Nachbarn und den Regeln des Gehens im Motor (Radius 0,38, Stufe hinauf 0,6, hinunter 1,5); Ebenen und Treppen über die Höhe des Bodens.
+    // Ziel im Möbel oder an der Wand: der nächste erreichbare Punkt (höchstens 1,5 m daneben), sonst null. Danach geglättet (gerade Stücke, die der Gänger schafft).
+    weg(raumId, von, nach, opt) {
+      const r = this.raumNach(raumId); if (!r || !von || !nach) return null;
+      const flaeche = opt && opt.flaeche, nahZiel = (x, z) => flaeche ? (imPoly(x, z, flaeche) ? 0 : Math.min(...flaeche.map((p, i) => Math.sqrt(abst2(x, z, p, flaeche[(i + 1) % flaeche.length]))))) : Math.hypot(x - nach[0], z - nach[1]);
+      const h = .1, x0 = r.a - .5, z0 = r.b - .5, nx = Math.ceil((r.c - r.a + 1) / h), nz = Math.ceil((r.d - r.b + 1) / h), RF = .38, WP = this.REGELN.wand_plus;
+      // Kollision wie blockiert(), nur mit den Körpern dieses Raums (schneller; andere Räume liegen weit weg)
+      const sperrt = (x, z, y) => { for (const k of r.k) { if (k.y1 < y + .35 || k.y0 > y + 2) continue; if (nahe(x, z, k, k.hart ? RF + WP : RF)) return true; } return false; };
+      const geht = (ax, az, ay, bx, bz) => { if (sperrt(bx, bz, ay)) return null; const b = this.boden(bx, bz, ay); if (b === null || b > ay + .6 || b < ay - 1.5) return null; return b; };
+      this._wegC = this._wegC || {}; const GC = this._wegC[raumId] || (this._wegC[raumId] = new Map()), gehtR = (a, b, ay) => { const kk = (a * nz + b) * 4096 + Math.round((ay - r.y0 + 50) * 20); let v = GC.get(kk); if (v === undefined) { v = geht(0, 0, ay, x0 + a * h, z0 + b * h); GC.set(kk, v); } return v; };   // Zwischenspeicher je Raum, Rasterpunkt und Höhe (bleibt: die Räume ändern sich nicht)
+      const strecke = (A, B) => { let y = A[2]; const L = Math.hypot(B[0] - A[0], B[1] - A[1]), n = Math.max(1, Math.ceil(L / .05));
+        for (let k = 1; k <= n; k++) { const x = A[0] + (B[0] - A[0]) * k / n, z = A[1] + (B[1] - A[1]) * k / n, b = geht(0, 0, y, x, z); if (b === null) return null; y = b; } return y; };
+      const y0 = this.boden(von[0], von[1], von[2]); if (y0 === null || sperrt(von[0], von[1], y0)) return null;
+      const key = (i, j, y) => (i * nz + j) * 4096 + Math.max(0, Math.min(4095, Math.round((y - r.y0 + 50) * 20)));
+      const H = [], g = new Map(), vor = new Map(), pos = new Map(), push = (f, k) => { H.push([f, k]); let i = H.length - 1; while (i) { const p = (i - 1) >> 1; if (H[p][0] <= H[i][0]) break; [H[p], H[i]] = [H[i], H[p]]; i = p; } };
+      const pop = () => { const top = H[0], l = H.pop(); if (H.length) { H[0] = l; let i = 0; for (;;) { const a = 2 * i + 1, b = a + 1; let m = i; if (a < H.length && H[a][0] < H[m][0]) m = a; if (b < H.length && H[b][0] < H[m][0]) m = b; if (m === i) break; [H[m], H[i]] = [H[i], H[m]]; i = m; } } return top; };
+      const hz = (x, z, y) => 1.2 * (Math.hypot(x - nach[0], z - nach[1]) + Math.abs(y - nach[2]) * 2);       // leicht gewichtet (schneller, Wege bleiben kurz – W3 misst)
+      const si = Math.round((von[0] - x0) / h), sj = Math.round((von[1] - z0) / h), sk = -1;
+      pos.set(sk, [von[0], von[1], y0, si, sj]); g.set(sk, 0); push(hz(von[0], von[1], y0), sk);
+      let best = sk, bestD = hz(von[0], von[1], y0), n = 0;
+      while (H.length && n++ < 400000) {
+        const [, k] = pop(), [x, z, y, i, j] = pos.get(k), gk = g.get(k), d = nahZiel(x, z);
+        if (d + Math.abs(y - nach[2]) * 2 < bestD) { bestD = d + Math.abs(y - nach[2]) * 2; best = k; }
+        if (d < (flaeche ? .6 : h * .75) && Math.abs(y - nach[2]) < .6) { best = k; break; }
+        for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) { if (!di && !dj) continue; const a = i + di, b = j + dj; if (a < 0 || b < 0 || a >= nx || b >= nz) continue;
+          const bx = x0 + a * h, bz = z0 + b * h; if (di && dj && (sperrt(x0 + a * h, z0 + j * h, y) || sperrt(x0 + i * h, z0 + b * h, y))) continue;
+          const yb = gehtR(a, b, y); if (yb === null) continue; const kb = key(a, b, yb), gb = gk + Math.hypot(bx - x, bz - z) + Math.abs(yb - y);
+          if (g.has(kb) && g.get(kb) <= gb) continue; g.set(kb, gb); vor.set(kb, k); pos.set(kb, [bx, bz, yb, a, b]); push(gb + hz(bx, bz, yb), kb); } }
+      const [bx_, bz_, by_] = pos.get(best); if (nahZiel(bx_, bz_) > (flaeche ? .7 : 1.5) || Math.abs(by_ - nach[2]) > .6) return null;
+      const roh = []; for (let k = best; k !== undefined; k = vor.get(k)) { const p = pos.get(k); roh.push([p[0], p[1], p[2]]); } roh.reverse();
+      // Ziel genau, wenn erreichbar
+      if (!flaeche && Math.hypot(roh[roh.length - 1][0] - nach[0], roh[roh.length - 1][1] - nach[1]) > 1e-6) { const yz = strecke(roh[roh.length - 1], nach); if (yz !== null && Math.abs(yz - nach[2]) < .6) roh.push([nach[0], nach[1], yz]); }
+      const out = [roh[0]]; let i = 0;
+      while (i < roh.length - 1) { let j = Math.min(roh.length - 1, i + 60); for (; j > i + 1; j--) { const yy = strecke(roh[i], roh[j]); if (yy !== null && Math.abs(yy - roh[j][2]) < .02) break; } out.push(roh[j]); i = j; }
+      return out.map(p => [Math.round(p[0] * 1000) / 1000, Math.round(p[1] * 1000) / 1000, Math.round(p[2] * 1000) / 1000]);
+    }
+    wegZu(raumId, zweck, von) {
+      const r = this.raumNach(raumId); if (!r) return null; let best = null;
+      for (const s of r.stellflaechen) { if (s.zweck !== zweck) continue; const m = s.p.reduce((q, p) => [q[0] + p[0] / s.p.length, q[1] + p[1] / s.p.length], [0, 0]), e = r.ebenen.find(q => q.n === s.ebene) || r.ebenen[0];
+        const mb = (s.auf || s.in || s.unter) ? r.koerper.find(k => k.art === 'moebel' && k.name === (s.auf || s.in || s.unter) && imPoly(m[0], m[1], k.p)) : null;     // Zugang: an das Möbel heran
+        const w = this.weg(raumId, von, [m[0], m[1], e.y], { flaeche: mb ? mb.p : s.p }); if (!w) continue; const L = w.reduce((a, p, i) => i ? a + Math.hypot(p[0] - w[i - 1][0], p[1] - w[i - 1][1]) : 0, 0); if (!best || L < best.L) best = { id: s.id, weg: w, L }; }
+      return best ? { id: best.id, weg: best.weg } : null;
+    }
     pruefsumme() { return JSON.stringify([this.zust, this.zaehler, this.blende ? [this.blende.tuer, this.blende.wohin, +this.blende.t.toFixed(6)] : 0]); }
   }
   // Treppe: Fuß a, Richtung d (Daten heißen a und d; a/b/c/d der Kästen sind belegt, darum hier umbenannt)

@@ -1,0 +1,14 @@
+# Ausgangswert test/k3-innen-wege.cjs vor dem Kern (Stand 3d50289)
+ROT  W1 von der Tür zu jeder Stellfläche ein Weg
+       Kern hat weg/wegZu nicht
+ROT  W2 jeder Weg ist begehbar (eigener Gänger: keine Wand, kein Körper, keine Stufe zu hoch)
+       Kern hat weg/wegZu nicht
+ROT  W3 kein unsinniger Umweg, Ziel erreicht
+       Kern hat weg/wegZu nicht
+ROT  W4 unmögliche Ziele: null
+       Kern hat weg/wegZu nicht
+ROT  W5 Empore nur über die Treppe (Kesselhaus)
+       Kern hat weg/wegZu nicht
+ROT  W6 wiederholbar und schnell
+       Kern hat weg/wegZu nicht
+ERGEBNIS: 0 von 6 Prüfungen grün

@@ -94,11 +94,12 @@ const SOLL = { vorlagen: ['altbauwohnung', 'plattenwohnung', 'garage-werkstatt',
       if (m !== 2) { await p.evaluate(() => { document.getElementById('soll').style.display = 'none'; }); await p.waitForTimeout(1200); const fn = path.join(ROOT, 'art/karte3/innen', 'vorlage-' + r.vorlage_id + '-sicht' + (m + 1) + '.png'); await p.screenshot({ path: fn }); bilder.push(path.basename(fn)); } }
     pr('X4 Kamera und Ausblenden in Sicht 1, 2, 3, 5 (Motor, zeichne)', w, ['Schulter und Brust im Raum unter der Decke, von oben und isometrisch Schnitt bei Fußhöhe + ' + SOLL.schnitt_ueber + ' m; Bilder: ' + bilder.join(', ')]);
   }
-  // X5 (N4a): Rücken zur Eingangstür, 1,4 m dahinter – die Schulterkamera kommt nicht hinaus, rückt an den Kopf und hebt sich (Räume ab 2,5 m Höhe; Keller 2,3 m bleibt wie vorher)
+  // X5 (N4a): Rücken zur Eingangstür, 1,05 m dahinter (die Tür löst erst unter 0,9 m aus) – die Schulterkamera kommt nicht hinaus (Sturz), rückt an den Kopf und hebt sich
+  // (Räume ab 2,5 m Höhe; Keller 2,3 m bleibt wie vorher)
   { const w = [], info = [];
     for (const r of RAEUME) { const T = r.tueren[0], hoch = r.dach - r.y0 >= 2.5;
       const q = await p.evaluate(([n, x, z, y, g]) => { __t.hin(n); sp.x = x; sp.z = z; steht = y; __innen.abbrechen(); __innen.schritt(0, { x, z, y, blick: 0, auto: false }); sicht(1); kam.gier = g; kam.neig = -.08; zeichne(1 / 30); return { eye: eye.slice(), nah: !!window.__innenNah, steht }; },
-        ['Test: Innen – ' + r.name.slice(1, -1) + ' drinnen', T.innen.x, T.innen.z, T.innen.y, Math.atan2(-T.n[0], T.n[1])]);
+        ['Test: Innen – ' + r.name.slice(1, -1) + ' drinnen', T.innen_tuer.x - T.n[0] * 1.05, T.innen_tuer.z - T.n[1] * 1.05, T.innen.y, Math.atan2(-T.n[0], T.n[1])]);
       if (hoch && !q.nah) w.push(r.id + ': Kamera an der Tür nicht gehoben');
       if (!hoch && q.nah) w.push(r.id + ': im niedrigen Raum gehoben');
       if (q.nah && (!imPoly(q.eye[0], q.eye[2], r.umriss) || q.eye[1] > r.dach - .3 + 1e-6 || q.eye[1] < q.steht + 1.6 + .45)) w.push(r.id + ': gehobene Kamera falsch (' + q.eye.map(v => v.toFixed(2)).join(' | ') + ')');
