@@ -1,7 +1,7 @@
 {
  "status": "läuft",
  "start": "2026-11-30T01:25:51+01:00",
- "herzschlag": "2026-11-30T02:47:31+01:00",
+ "herzschlag": "2026-11-30T02:57:35+01:00",
  "auftrag": "2026-11-30-0124-ausbau-c",
  "paket": "C9 Wurfwaffen Fassung 2: Gegenproben voll laufen; danach Probe neu, Bauzettel Abschnitt 6, Wahlen, Kurzstand",
  "erledigt": [
@@ -19,6 +19,6 @@
   "C7a als vorläufig markiert (ruht)"
  ],
  "notiz": "Lauf 9 übernimmt die Sperre „fertig“ von 01:04 (vor 30.11., 11:00 wie frei, Regel „Nachts weiterarbeiten“ 30.11., 00:31).",
- "jetzt": "Gegenproben C9 Fassung 2 voll (151 Zeilen, seit 02:36, Ende gegen 03:20) (STAND 82 von 151, Herzschlag 02:47)",
+ "jetzt": "Gegenproben C9 Fassung 2 voll (151 Zeilen, seit 02:36, Ende gegen 03:20) (STAND 112 von 151, Herzschlag 02:57)",
  "naechstes_paket": "keins in Spur C – Zusammenführen, sobald alle vier Sperren auf „fertig“ stehen; danach als neues Paket die Stufe „Ermittlung“"
 }
