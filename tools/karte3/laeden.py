@@ -149,10 +149,15 @@ VERSORGUNG_D = [   # (Paket, Art, Gruppe gleicher Arten, Einwohner je Stelle, An
  # AUSBAU-D Anfang (Lauf 5, 30.11.2026, Nachtauftrag 00:31; Bauzettel docs/plan/bauzettel-fachhandel-ab.md): Fleischer nach Dichte – angehängt, damit alle früheren Stellen und Kennungen gleich bleiben (LD14).
  # Bäcker bleiben 13 (Goldene Kruste, 13 Filialen, Monopol – Ladenliste v1, Entscheidung des Projektinhabers); Optiker und Buchläden passen schon (pruef_versorgung).
  ('D7', 'fleischer', ('fleischer',), 3700, 0.0, 150, '22 100 Meisterbetriebe des Fleischerhandwerks 1996 = 1 je rund 3 700 EW (Bund, ohne Filialen; heimischelandwirtschaft.de ohne eigene Quellenangabe – schwache Quelle); Untergrenze 1 je 5 570 (Einzelhandel mit Fleisch Brandenburg 1993, HGZ-3/93 Tab. 3.1, ohne Handwerk); Lage wie Fachhandel, 150 m gleicher Art (eigene Wahl WD38)'),
+ # Lauf 5, N6 (Bauzettel docs/plan/bauzettel-fachhandel2-ab.md, WD48): höchstens die Landdichte (HGZ-3/93) und höchstens, was der Kern Wirtschaft I trägt – das Kleinere (STADT_DECKEL_D)
+ ('D8', 'elektro', ('elektro',), 3956, 0.3, 50, 'Elektro, Rundfunk, TV Brandenburg 1993: 642 Arbeitsstätten = 1 je 3 956 (HGZ-3/93 Tab. 3.1, WZ 52.45); gedeckelt auf 15, die der Kern Wirtschaft I trägt (WD48); zentrenrelevant, 30 % im Kern (eigene Wahl wie WD30)'),
+ ('D8', 'getraenke', ('getraenke', 'getraenkemarkt'), 2024, 0.0, 150, 'Getränke Brandenburg 1993: 1 255 = 1 je 2 024 (HGZ-3/93 Tab. 3.1, WZ 52.25; mit Getränkestützpunkten der Dörfer); gedeckelt auf 11, die der Kern trägt (WD48; WD18 hatte Getränke mangels Ost-Quelle gestrichen)'),
+ ('D8', 'drogerie', ('drogerie',), 9039, 0.0, 150, 'Drogerie nach eigenem Schwerpunkt Brandenburg 1993: 281 = 1 je 9 039 (HGZ-3/93 Tab. 3.1, WZ 52.33.2); der Kern trüge 18 (WD48)'),
  # AUSBAU-D Ende
 ]
+STADT_DECKEL_D = {('D8', 'elektro'): 15, ('D8', 'getraenke'): 11}   # Lauf 5 (N6): Tragfähigkeit im Kern Wirtschaft I, gemessen 30.11. (kaufkraft-fassung8.txt) – WD48
 ECKLADEN_GRUPPE_D, ECKLADEN_ABST_D = next((g_, a_) for _p, a, g_, _j, _k, a_, _q in VERSORGUNG_D if a == 'eckladen')   # Lauf 5: Gruppe und Abstand der Eckläden (eine Stelle, L23)
-PAKETE_D = ('D2', 'D3', 'D6', 'D7')  # welche Pakete der Spur D gebaut sind (D7: Lauf 5, Fleischer)
+PAKETE_D = ('D2', 'D3', 'D6', 'D7', 'D8')  # welche Pakete der Spur D gebaut sind (D7: Lauf 5, Fleischer; D8: Lauf 5, N6)
 WOHNVIERTEL_D = ('Platte Ost', 'Platte West', 'Altstadt', 'Nordvorstadt', 'Ostvorstadt', 'Bahnhofsviertel', 'Hafenvorstadt mit der Meile')   # Platte zuerst (Dienstleistungszentrum), dann der Kern
 KERN_D = 'Altstadt'                  # Kern der Stadt (Markt mit Rathaus); SB10
 KERN_BANK_D = ('geschaeftsbank', 'geschaeftsbank', 'geschaeftsbank', 'genossenschaft', 'geschaeftsbank', 'geschaeftsbank')   # Großbanken und Hauptstelle der Genossenschaftsbank am Markt (WD13)
@@ -163,7 +168,8 @@ NICHT_GESETZT_D = []                 # Stellen, für die kein Platz war (Ausgabe
 PLATZHALTER_D = {'bank': '[Bank %d]', 'post': '[Postamt %d]', 'supermarkt': '[Supermarkt %d]', 'klamotten': '[Bekleidung %d]', 'schuhe': '[Schuhe %d]', 'drogerie': '[Drogerie %d]',
                  'getraenke': '[Getränke %d]', 'apotheke': '[Apotheke %d]',
                  'reisebuero': '[Reisebüro %d]', 'baeckerei': '[Bäckerei %d]', 'fleischer': '[Fleischer %d]', 'kneipe': '[Gaststätte %d]',   # Lauf 2 (D6b)
-                 'eckladen': '[Eckladen %d]'}   # Lauf 3 (f)
+                 'eckladen': '[Eckladen %d]',   # Lauf 3 (f)
+                 'elektro': '[Elektro %d]'}     # Lauf 5 (N6)
 # Lauf 3 (f): Altbau-Wohnviertel für Eckläden stehen in pruef_laeden.ECKLADEN_VIERTEL_D (eine Liste für Generator und Prüfung, Prüfer Lauf 3 Befund 13)
 DECKEL_D = {'klamotten': {'Platte Ost': 0, 'Platte West': 0, 'Bahnhofsviertel': 0}, 'schuhe': {'Platte Ost': 0, 'Platte West': 0, 'Bahnhofsviertel': 0},
             'reisebuero': {'Platte Ost': 1, 'Platte West': 0}}   # Fassung 6: keine Bekleidung in Platte/Bahnhofsviertel; ein Reisebüro für beide Plattenviertel (WD29, WD30)
@@ -208,7 +214,9 @@ def versorgung_d(LL, ziel, frei_kand, setze, neu, G, GP, BP, D, e, wert, klasse,
             if art == 'eckladen':                                                # Lauf 3 (f): nur Altbau-Wohnviertel, Zahl nach deren Bewohnern
                 soll = {v: (round(bew[v] / je_ew) if v in PL_ECKLADEN_VIERTEL_D else 0) for v in WOHNVIERTEL_D}; kern = 0
             else:
-              gesamt = round(bew_ges / je_ew); kern = round(gesamt * kern_anteil); deck_ = dict(DECKEL_D.get(art) or {v: 1 for v in WOHNVIERTEL_D if v.startswith('Platte')})
+              gesamt = min(round(bew_ges / je_ew), STADT_DECKEL_D.get((paket, art), 10 ** 6)); kern = round(gesamt * kern_anteil)   # Lauf 5 (N6): Deckel aus dem Kern (WD48)
+              if paket == 'D8': gesamt -= sum(1 for l in LL if l['art'] in gruppe and l['viertel'] not in WOHNVIERTEL_D); kern = round(gesamt * kern_anteil)   # Lauf 5 (N6): Stellen außerhalb der Wohnviertel zählen mit (Getränkemarkt im Gewerbe)
+              deck_ = dict(DECKEL_D.get(art) or {v: 1 for v in WOHNVIERTEL_D if v.startswith('Platte')})
               n_bhf_ = sum(1 for l in LL if l['art'] in gruppe and l['viertel'] == 'Bahnhofsviertel')   # Fassung 7b: im Bahnhofsviertel keine neuen Stellen (LD8, WD19) – sein Anteil geht an die übrigen Viertel
               deck_['Bahnhofsviertel'] = min(deck_.get('Bahnhofsviertel', 10 ** 6), n_bhf_)
               soll = verteile_d(gesamt, {v: bew[v] for v in WOHNVIERTEL_D}, deck_)

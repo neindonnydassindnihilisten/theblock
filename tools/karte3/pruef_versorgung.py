@@ -38,6 +38,11 @@ SOLL = {
  'zahnarzt':    dict(je_min=1560, je_ziel=1560, weg=[(0.9, 1000)], q='Richtwert: 1 667 Zahnärzte in freier Praxis Brandenburg 2000 = 1 je rund 1 560 EW (LDS Brandenburg, Statistischer Bericht A IV 1 – j/00, Tab. 11; Texterkennung; Einwohner 2,60 Mio. angesetzt), für 1996 übernommen (WD39); Vergleich 1996: 1 854 berufstätige Zahnärzte einschließlich angestellter (ebd. Tab. 4) = 1 je 1 370; Weg wie Hausarzt (eigene Wahl WD23)'),
  'facharzt':    dict(je_min=1357, je_ziel=1357, weg=[], q='Richtwert: Brandenburg 2000: 3 320 Ärzte in freier Praxis, davon 1 092 Allgemeinmedizin und 310 praktische Ärzte – Rest 1 918 = 1 je rund 1 357 EW (LDS Brandenburg, A IV 1 – j/00; Texterkennung; Rest eigene Rechnung, enthält Ärzte ohne Gebiet), für 1996 übernommen (WD39); Vergleich Bund 31.12.1996: 66 973 = 1 je 1 225 (Dt. Ärzteblatt, Ärztestatistik 1996); ohne die angestellten Ärzte des Gesundheitszentrums'),
  'poliklinik':  dict(je_min=84000, je_ziel=45000, weg=[], q='Brandenburg 2001: 31 Gesundheitszentren (Nachfolger der Polikliniken, § 311 SGB V) mit 141 angestellten Ärzten = 1 je rund 84 000 EW (Dt. Ärzteblatt 43/2001, „Gesundheitszentren: Vom Auslaufmodell zur Alternative“; sinngemäß gelesen; Einwohner angesetzt); Ziel: neue Länder 1993 noch 343 Einrichtungen (Ärzte Zeitung 02.10.2015) = 1 je rund 45 000 (Einwohner 15,5 Mio. angesetzt) – die Zahl fiel bis 2001, 1996 lag sie dazwischen'),
+ # Lauf 5, N6 (Bauzettel docs/plan/bauzettel-fachhandel2-ab.md, WD48): Soll = höchstens die Landdichte (HGZ-3/93) und höchstens, was der Kern Wirtschaft I trägt
+ # (Messung 30.11., kaufkraft-fassung8.txt: n + n × nicht gedeckte Nachfrage je Laden / Umsatz je Laden) – das Kleinere, als feste Zahl für die Stadt (n_min)
+ 'elektro':     dict(je_min=None, je_ziel=None, n_min=15, weg=[], q='Elektro, Rundfunk, TV: Land Brandenburg 1993 1 je 3 956 (HGZ-3/93 Tab. 3.1, WZ 52.45: 642) → 21; Kern Wirtschaft I trägt 6 + 6 × 61 442 / 40 764 ≈ 15 (Messung 30.11.) → Soll 15 (WD48)'),
+ 'getraenke':   dict(je_min=None, je_ziel=None, n_min=11, weg=[], q='Getränke: Land Brandenburg 1993 1 je 2 024 (HGZ-3/93 Tab. 3.1, WZ 52.25: 1 255, mit Getränkestützpunkten der Dörfer) → 40; Kern trägt 5 + 5 × 103 079 / 89 786 ≈ 11 (Getränke und Getränkemarkt) → Soll 11 (WD48)'),
+ 'drogerie9':   dict(je_min=None, je_ziel=None, n_min=9, weg=[], q='Drogerie nach eigenem Schwerpunkt: Land Brandenburg 1993 1 je 9 039 (HGZ-3/93 Tab. 3.1, WZ 52.33.2: 281) → 9; Kern trägt 7 + 7 × 66 942 / 41 639 ≈ 18 → Soll 9 (WD48); die Zeile „drogerie“ (HGZ-1, 1 je 13 000) bleibt als Untergrenze'),
  # AUSBAU-D Ende
 }
 # Lauf 2 (D6b): Grundausstattung eines Wohngebietszentrums in der Platte – je Plattenviertel mindestens eine Stelle jeder Art.
@@ -144,7 +149,8 @@ def stellen(D, Nz):
         q = Nz.naechster(l['x'], l['y']); return q, math.dist(Nz.P[q], (l['x'], l['y']))
     for l in D['W']['laeden']:                          # wirtschaft.json: offene Läden (ohne leere)
         art = 'lebensmittel' if l['art'] in LEBENSMITTEL else l['art']
-        if art in ('bank', 'post', 'lebensmittel', 'apotheke', 'arzt', 'grundschule', 'kirche', 'reisebuero', 'klamotten', 'schuhe', 'eckladen', 'fleischer', 'buchladen', 'optiker'):   # Lauf 3: klamotten, schuhe, eckladen; Lauf 5: fleischer, buchladen, optiker
+        if art in ('getraenkemarkt',): art = 'getraenke'                    # Lauf 5 (N6): eine Gruppe wie im Kern
+        if art in ('bank', 'post', 'lebensmittel', 'apotheke', 'arzt', 'grundschule', 'kirche', 'reisebuero', 'klamotten', 'schuhe', 'eckladen', 'fleischer', 'buchladen', 'optiker', 'elektro', 'getraenke', 'drogerie'):   # Lauf 3: klamotten, schuhe, eckladen; Lauf 5: fleischer, buchladen, optiker, elektro, getraenke, drogerie
             q, s = laden_punkt(l); S[art].append((l['id'], l['v'], q, s, l['x'], l['y']))
     for p_ in D['AE']['praxen']:
         S[p_.get('art', 'arzt')].append((p_['id'], p_['viertel'], T.get(p_['haus']) if p_['haus'] in T else Nz.naechster(p_['x'], p_['y']), 0.0, p_['x'], p_['y']))   # AUSBAU-D Lauf 5: Zahn-, Fachärzte, Poliklinik je eigene Art
@@ -194,11 +200,14 @@ def messe(D):
         haus_punkt[h['id']] = Nz.T[h['id']] if h['id'] in Nz.T else Nz.naechster(h['x'], h['y'])
     E = dict(bewohner=bew, bewohner_viertel=dict(bv), arten={}, befunde=[])
     for art, soll in SOLL.items():
-        st = S.get(art, []); n = len(st)
+        st = S.get('drogerie' if art == 'drogerie9' else art, []); n = len(st)   # Lauf 5 (N6): drogerie9 misst die Drogerien gegen die zweite Zahl
         r = dict(anzahl=n, quelle=soll['q'])
         if soll['je_min']:
             r['soll_min'] = max(1, round(bew / soll['je_min'])); r['soll_ziel'] = max(1, round(bew / soll['je_ziel']))
             if n < r['soll_min']: E['befunde'].append('%s: %d Stellen, Soll mindestens %d (Ziel %d)' % (art, n, r['soll_min'], r['soll_ziel']))
+        if soll.get('n_min'):                                              # Lauf 5 (N6): feste Zahl für die Stadt (WD48)
+            r['soll_min'] = r['soll_ziel'] = soll['n_min']
+            if n < soll['n_min']: E['befunde'].append('%s: %d Stellen, Soll mindestens %d (WD48)' % (art, n, soll['n_min']))
         je_v = collections.Counter(v for _, v, *_ in st if v)
         if any(v for _, v, *_ in st): r['je_viertel'] = {v: je_v.get(v, 0) for v in WOHNVIERTEL if bv.get(v)}
         if n and (soll['weg'] or soll.get('median')):
