@@ -10,3 +10,4 @@ wagentypen rc=1 dauer=1447s ERGEBNIS: 5 von 6 Prüfungen, Gegenproben 29 von 31 
 - T20 (Platz beim Erzeugen nur für 4,5 m): die Szene in W3 (stehender Wagen 4 m hinter dem Heck) fängt schon die 9-m-Freiheit an Mitte und Heck (B2) – der Abstand nach dem Tempo des Hinteren war nicht eigens geprüft. Neue Szene in W3: Hinterer mit 10 m/s, Heck des 12-m-Wagens 28 m vor dessen Nase (Soll 33 m) → nein; 4,5-m-Wagen (Heck 35,5 m davor) → ja. Unveränderter Kern --nur W3: ROT „“; T20: ROT W3.
 - node test/k3-wagentypen.cjs --ohne-gegenproben nach der Änderung:
 ERGEBNIS: 6 von 6 Prüfungen
+- Unveränderter Kern --mutation --nur W1 mit der geänderten W1: ROT „“ (leer – richtig).
