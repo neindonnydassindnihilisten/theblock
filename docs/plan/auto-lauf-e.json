@@ -1,13 +1,13 @@
 {
  "status": "läuft",
  "start": "2026-11-30T01:24:42+01:00",
- "herzschlag": "2026-11-30T01:30:27+01:00",
+ "herzschlag": "2026-11-30T01:35:17+01:00",
  "auftrag": "2026-11-29-2319-ausbau-e",
  "paket": "N1 Vorlagen-Baukasten (Schnitt)",
  "erledigt": [
   "E1",
   "E2"
  ],
- "jetzt": "N1 Vorlagen-Baukasten: Bauzettel Abschnitt 8 steht (01:3x); als Nächstes Laden-Stand sichern und Prüfung V0–V8 schreiben, Ende des Pakets gegen 05:00.",
+ "jetzt": "N1: Prüfung test/k3-innen-vorlagen.cjs steht, Ausgangswert 4 von 9 (Vorlagen fehlen); jetzt Baukasten in innen_daten.py (seit 01:5x), Ende des Pakets gegen 05:00.",
  "notiz": "Lauf 2 (Nachtarbeit nach Auftrag 30.11., 00:31): Sperre 'fertig' von 01:13 liegt vor 11:00 und gilt als frei."
 }

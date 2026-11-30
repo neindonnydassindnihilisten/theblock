@@ -1,0 +1,23 @@
+OK   V0 Laden aus dem Baukasten unverändert (Lauf 1)
+       alle 27 Felder gleich, neu nur 
+ROT  V1 Daten: Vorlagen, Häuser, Zwecke, Stellflächen, Raumhöhe, Überstand
+       Vorlage altbauwohnung.json fehlt
+       Vorlage plattenwohnung.json fehlt
+       Vorlage garage-werkstatt.json fehlt
+       Vorlage keller.json fehlt
+       Vorlage laube.json fehlt
+OK   V2 Boden: jeder Punkt trägt
+       4608 Bodenproben in 1 Räumen, alle tragen
+OK   V3 Wände und Wege: alles Nötige erreichbar, nichts außerhalb
+       laden-hinterzimmer:L119: 4343 erreichbare Rasterpunkte, 2 Zonen
+ROT  V4 Hin und zurück mit Schnitt (je 10×)
+       1 Räume mit Schnitt je 10× hinein und hinaus, immer gleich
+ROT  V5 Kamera bleibt im Raum
+       320 Kamerastellungen der Schultersicht, alle im Raum und ≥ 0.45 m von Wänden
+ROT  V6 Fensterblick auf die echte Fassade und Straße
+       laden-hinterzimmer:L119: 0 Fensterblicke für 2 Fenster
+ROT  V7 Labor, Growhaus, Versteck von der Straße nicht einsehbar
+       0 Sichtlinien von Fenstern und Eingangstür zu verborgenen Stellflächen, alle durch eine Wand
+OK   V8 Räume und Türen getrennt
+       2 Räume ohne Überdeckung, 2 Türen mindestens 2.6 m auseinander, je Haus höchstens ein Raum mit Schnitt
+ERGEBNIS: 4 von 9 Prüfungen grün
