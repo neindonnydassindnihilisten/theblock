@@ -18,6 +18,11 @@ const FAELLE = [   // Lauf 3: neu gefasst für das Netz (die Ersätze von N5 tre
   ['W7', 'Belegung nicht beachtet', k => k.replace("if (s.zweck !== zweck || belegt.has(s.id)) continue;", "if (s.zweck !== zweck) continue;")],
   ['W8', 'Start im Körper: null (kein Ausweichen)', k => k.replace('if (!vonDabei) s0 = knoten(von[0], von[1], y0, .6); if (s0 < 0) return null;', 'if (!vonDabei) return null;')],
   ['W8', 'Ziel ohne Höhe: falscher Boden (6 m höher)', k => k.replace("const ny = Number.isFinite(nach[2]) ? nach[2] : (this.boden(nach[0], nach[1], y0) ?? y0);", "const ny = Number.isFinite(nach[2]) ? nach[2] : y0 + 6;")],
+  ['W10', 'Lauf 3, zweiter Prüfer Befund 2: Kante nur in der Mitte und nur, wenn beide Enden knapp', k => k.replace('if (sp[c * KM + q] + sp[c2 * KM + q2] < L + 1e-6) {', 'if (Math.max(sp[c * KM + q], sp[c2 * KM + q2]) < L / 2 + 1e-6) {').replace('n = Math.ceil(L / .01);', 'n = 2;')],
+  ['W10', 'Lauf 3, Befund 3: Ausgabe auf mm gerundet', k => k.replace('      return out;          // ungerundet', '      return out.map(p => p.map(v => Math.round(v * 1000) / 1000));          // ungerundet')],
+  ['W10', 'Lauf 3: ohne Zugabe weg_rand und mit 5-cm-Schritten', k => k.replace('weg_rand: 0.005 ', 'weg_rand: 0.0 ').replace('n = Math.max(1, Math.ceil(L / .01));', 'n = Math.max(1, Math.ceil(L / .05));')],
+  ['W9', 'Lauf 3, Befund 5: Teile nur schwach (jeder erreicht jeden)', k => k.replace('!I.has(teil[u])', 'false')],
+  ['W9', 'Lauf 3, Befund 8: höchstens 3 Böden je Zelle', k => k.replace('let KM = 1; for (const L of liste.values()) KM = Math.max(KM, L.length);', 'let KM = 3;').replace('for (const [c, L] of liste) { L.sort((a, b) => a - b);', 'for (const [c, L] of liste) { L.splice(3); L.sort((a, b) => a - b);')],
   ['W1', 'Suche bricht nach 50 Knoten ab', k => k.replace("while (H.length) { const [, u] = pop(); if (zu.has(u)) continue; zu.add(u);", "while (H.length && zu.size < 50) { const [, u] = pop(); if (zu.has(u)) continue; zu.add(u);")],
 ];
 let ok = 0; const aus = [];

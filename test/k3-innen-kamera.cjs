@@ -10,7 +10,8 @@ const DATEN = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/karte3/innen/innen
 const SOLL = { abst: 2.4, hoch: 1.6, seite: .55, r_figur: .38, fov: 1.12, seiten: 16 / 9, nah_ab: .9, decke_abst: .3, wand_abst: .45, figur_oben: 1.9, figur_mitte: 1.0, min_faelle: 40, luft: 0.55, sturz_abst: 0.5, dt: 1 / 30,
   scheitel: 2.0, ueber_scheitel: 0.3, kopf_abst: 0.6, zurueck: 1.2, zurueck_frei: .5, sprung: .3, sprung_mehr: 1.1, sprung_plus: 5, nahebene: .3, ruhe: 1.0, min_empore: 15 };   // Lauf 3 (Befunde 1–3, 6, 7 des zweiten Prüfers N4a/N5): Scheitel 2,0 m, Kamera mindestens 0,3 m darüber und 0,6 m vom Kopf   // luft: Kopf bis Decke − 0,3 m; darunter darf die Kamera am Kopf bleiben (eigene Regel, etwas über nah_luft des Kerns)
 const PRUEF = ['K1 an der Wand: Kamera hebt sich, bleibt im Raum, unter der Decke, weg von Wänden, Figur im Bild', 'K2 sonst unverändert (frei, draußen, Schnitt-Raum gleich wie vorher)', 'K3 wiederholbar',
-  'K4 Folge im Lauf: kein zusätzlicher Sprung, nie in Wand oder Platte, kommt im Stand am Ziel an', 'K5 Prüfraum ohne Treppenwangen: Kamera an der Treppe nie in der Empore, Sicht nie durch die Empore'];
+  'K4 Folge im Lauf: kein zusätzlicher Sprung, nie in Wand oder Platte, kommt im Stand am Ziel an', 'K5 Prüfraum ohne Treppenwangen: Kamera an der Treppe nie in der Empore, Sicht nie durch die Empore',
+  'K6 nach einem Sprung im Raum (mit und ohne abbrechen): Kamera im Raum, keine Wand zwischen Kamera und Kopf (Lauf 3, zweiter Prüfer Befund 1)'];
 const ERG = []; const pruef = (n, ok, info) => { ERG.push(ok); if (!still) console.log((ok ? 'OK   ' : 'ROT  ') + n + (info && info.length ? '\n       ' + info.slice(0, 12).join('\n       ') : '')); if (!ok && still) console.log('ROT: ' + n); };
 const ende = () => { const n = ERG.filter(Boolean).length; console.log('ERGEBNIS: ' + n + ' von ' + ERG.length + ' Prüfungen grün'); process.exit(n === ERG.length ? 0 : 1); };
 process.on('uncaughtException', e => { console.log('ROT: Absturz der Prüfung (' + String(e && e.message).split('\n')[0] + ')'); process.exit(1); });
@@ -139,5 +140,41 @@ let faelle = 0, frei = 0, niedrig = 0, tuer = 0, empore = 0, empore_geh = 0;
         for (const hy of [SOLL.hoch, 1.3]) for (let u = .05; u < .95; u += .05) { const px = e[0] + (x - e[0]) * u, pz = e[2] + (z - e[2]) * u, py = e[1] + (y + hy - e[1]) * u; if (inPlatte(K, px, pz, py)) { f.push(nm + ': Empore zwischen Kamera und Figur'); u = 2; } }
         if (f.length > 20) break; } } }
   pruef(PRUEF[4], !f.length && geh >= 40, f.length ? f : [n + ' Stellungen auf und neben der Treppe ohne Wangen, ' + geh + ' gehoben: nie näher als ' + SOLL.wand_abst + ' m an der Empore, Sicht frei']);
+}
+// ================= K6 (Lauf 3, zweiter Prüfer Befund 1): Sprung innerhalb des Raums, während die Kamera gehoben ist =================
+// Erst 40 Bilder an einer Stelle, an der sie sich hebt; dann Sprung an eine andere Stelle ≥ 4 m weiter (a: mit abbrechen() wie der Motor beim Sprungpunkt und Spielstand, b: ohne),
+// je 20 Bilder: jedes Bild muss die Kamera im Umriss des Raums haben und keine Wand (eigene Rechnung) zwischen Kamera und Kopf.
+{
+  const f = []; let n = 0, spruenge = 0;
+  if (typeof neu().kameraFolge !== 'function') f.push('Kern hat kameraFolge nicht');
+  else for (const r of R) { const wand = r.koerper.filter(k => k.art === 'wand'), S = stellen(r).filter(q => q[3] !== 't'), W0 = neu();
+    const geh = []; for (const q of S) { if (W0.blockiert(q[0], q[1], SOLL.r_figur, q[2]) || r.tueren.some(t => Math.hypot(q[0] - (t.innen_tuer || t).x, q[1] - (t.innen_tuer || t).z) < 2)) continue; W0.abbrechen(); W0.schritt(SOLL.dt, { x: q[0], z: q[1], y: q[2], blick: 0, auto: false }); if (!W0.zustand().drinnen) continue;
+      for (let gi = 0; gi < 8; gi++) { const sh = schulter(W0, q[0], q[1], q[2], gi * Math.PI / 4 + .1, -.08); if (W0.kameraNah(sh.eye, [q[0], q[2] + SOLL.hoch, q[1]], sh.r)) { geh.push([q, gi]); break; } } if (geh.length >= 6) break; }
+    const frei = S.filter(q => !W0.blockiert(q[0], q[1], SOLL.r_figur, q[2]));
+    // Ziel nicht an einer Tür (die Blende setzte die Figur sonst hinaus)
+    // Ziele an den Außenwänden (höchstens 1,2 m vom Umriss: dort zeigte der alte Versatz durch die Wand), je Raum bis 12, jedes mit und ohne abbrechen
+    const ziele = frei.filter(o => r.tueren.every(t => Math.hypot(o[0] - (t.innen_tuer || t).x, o[1] - (t.innen_tuer || t).z) > 2) && Math.min(...r.umriss.map((p, i) => segAbst(o[0], o[1], p, r.umriss[(i + 1) % r.umriss.length]))) < 1.2);
+    const Z = ziele.filter((o, i) => i % Math.max(1, Math.floor(ziele.length / 12)) === 0).slice(0, 12);
+    for (const [q, gi] of geh.slice(0, 3)) for (const ziel of Z) for (const mitAbbr of [true, false]) { if (Math.hypot(ziel[0] - q[0], ziel[1] - q[1]) < 2 || Math.abs(ziel[2] - q[2]) > .1) continue; spruenge++;
+      const W = neu(), lauf = (x, z, y, g, N) => { for (let k = 0; k < N; k++) { W.schritt(SOLL.dt, { x, z, y, blick: 0, auto: false }); if (!W.zustand().drinnen || W.zustand().blende > 0) { f.push(r.id + ': Prüffall verlässt den Raum (Tür)'); return; } const sh = schulter(W, x, z, y, g, -.08), kopf = [x, y + SOLL.hoch, z], o = W.kameraFolge(sh.eye, sh.ziel, kopf, sh.r, SOLL.dt), e = o ? o.eye : sh.eye; n++;
+          if (!imPoly(e[0], e[2], r.umriss)) { f.push(r.id + ': Kamera außerhalb des Raums (' + e.map(v => v.toFixed(2)).join(' | ') + ')' + (mitAbbr ? ' nach abbrechen' : ' ohne abbrechen')); return; }
+          for (let u = .05; u < .95; u += .05) { const px = e[0] + (x - e[0]) * u, pz = e[2] + (z - e[2]) * u, py = e[1] + (kopf[1] - e[1]) * u; if (wand.some(w => py >= w.y0 && py <= w.y1 && imPoly(px, pz, w.p))) { f.push(r.id + ': Wand zwischen Kamera und Kopf nach dem Sprung' + (mitAbbr ? ' (abbrechen)' : '')); return; } } } };
+      lauf(q[0], q[1], q[2], gi * Math.PI / 4 + .1, 40); if (mitAbbr) W.abbrechen(); for (const g of [0, 1.6, 3.1, 4.7]) lauf(ziel[0], ziel[1], ziel[2], g, 5); } }
+  // K6b (Fall des zweiten Prüfers): gehoben mit einem Versatz ≥ 1 m, dann Sprung an eine Stelle, von der aus derselbe Versatz durch eine Außenwand zeigt, die Kamera des Motors
+  // aber weit hinten frei ist (dort hebt sich nichts) – das erste Bild danach darf die Kamera nicht hinter die Wand setzen
+  if (typeof neu().kameraFolge === 'function') for (const r of R.filter(q => q.art === 'nahtlos')) { const wand = r.koerper.filter(k => k.art === 'wand'), y = r.y0, S = stellen(r).filter(q => q[3] === 0 && Math.abs(q[2] - y) < .01); let gefunden = 0;
+    const kreuzt = (a, b) => wand.some(w => { for (let i = 0; i <= 40; i++) { const u = i / 40; if (imPoly(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, w.p)) return true; } return false; });
+    for (const q of S) { if (gefunden >= 3) break; const W = neu(); if (W.blockiert(q[0], q[1], SOLL.r_figur, y)) continue;
+      for (let a = 0; a < 8 && gefunden < 3; a++) { const g = a * Math.PI / 4, rv = [Math.sin(g), 0, -Math.cos(g)], kopf = [q[0], y + SOLL.hoch, q[1]], e = [q[0] - rv[0] * .5, kopf[1], q[1] - rv[2] * .5], zi = [q[0] + rv[0], kopf[1], q[1] + rv[2]];
+        W.abbrechen(); W.schritt(SOLL.dt, { x: q[0], z: q[1], y, blick: g, auto: false }); let o = null; for (let k = 0; k < 45; k++) o = W.kameraFolge(e, zi, kopf, rv, SOLL.dt); if (!o) continue;
+        const off = [o.eye[0] - kopf[0], o.eye[1] - kopf[1], o.eye[2] - kopf[2]]; if (Math.hypot(off[0], off[2]) < 1) continue;
+        for (const q2 of S) { if (W.blockiert(q2[0], q2[1], SOLL.r_figur, y) || !kreuzt([q2[0], q2[1]], [q2[0] + off[0], q2[1] + off[2]])) continue;
+          let ok = false; for (let b = 0; b < 8 && !ok; b++) { const g2 = b * Math.PI / 4, r2 = [Math.sin(g2), 0, -Math.cos(g2)], e2 = [q2[0] - r2[0] * 2.4, y + SOLL.hoch + .3, q2[1] - r2[2] * 2.4];
+            if (W.blockiert(e2[0], e2[2], .22) || !imPoly(e2[0], e2[2], r.umriss)) continue; ok = true; spruenge++; gefunden++;
+            const V = neu(); V.schritt(SOLL.dt, { x: q[0], z: q[1], y, blick: g, auto: false }); for (let k = 0; k < 45; k++) V.kameraFolge(e, zi, kopf, rv, SOLL.dt);
+            V.schritt(SOLL.dt, { x: q2[0], z: q2[1], y, blick: g2, auto: false }); const k2 = [q2[0], y + SOLL.hoch, q2[1]], o2 = V.kameraFolge(e2, [q2[0] + r2[0], k2[1], q2[1] + r2[2]], k2, r2, SOLL.dt); n++;
+            if (o2 && (kreuzt([q2[0], q2[1]], [o2.eye[0], o2.eye[2]]) || !imPoly(o2.eye[0], o2.eye[2], r.umriss))) f.push(r.id + ': nach dem Sprung (' + q2[0].toFixed(1) + ' | ' + q2[1].toFixed(1) + ') Kamera hinter der Wand (' + o2.eye.map(v => v.toFixed(2)).join(' | ') + ')'); }
+          if (ok) break; } } } }
+  pruef(PRUEF[5], !f.length && spruenge >= 20, f.length ? f.slice(0, 12) : [spruenge + ' Sprünge aus gehobener Kamera, ' + n + ' Bilder: Kamera immer im Raum, keine Wand vor dem Kopf']);
 }
 ende();

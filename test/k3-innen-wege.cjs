@@ -10,11 +10,12 @@ const KERN = arg.includes('--kern') ? path.resolve(arg[arg.indexOf('--kern') + 1
 const DATEN = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/karte3/innen/innen-daten.json'), 'utf8'));
 // Sollwerte (eigene Tabelle, F66). Regeln des Gehens wie im Motor (welt_motor.html gang: Radius 0,38, Stufe hinauf 0,6, hinunter 1,5) und W7 (harte Körper 0,2 m mehr);
 // Boden trägt bis 1 cm über den Plattenrand (B1); Umweg gegen den eigenen kürzesten Weg auf dem 0,1-m-Raster (8 Nachbarn, also eher zu lang); Zeiten je Weg als Median aus 3 Läufen.
-const SOLL = { r_figur: .38, hart_plus: .2, stufe_hoch: .6, absturz: 1.5, greift: 1.5, naht: .01, schritt: .05, zugang: .7, raster: .1, umweg_faktor: 1.05, umweg_plus: .3,
+const SOLL = { r_figur: .38, hart_plus: .2, stufe_hoch: .6, absturz: 1.5, greift: 1.5, naht: .01, schritt: .01, zufall: 1500, zugang: .7, raster: .1, umweg_faktor: 1.05, umweg_plus: .3,
   ms_median: 150, ms_max: 400, ms_unmoeglich: 100, ms_erster: 2000, start_weg: .7, kuerzest_plus: .5, min_wege: 70, empore: 6.0 };
 const PRUEF = ['W1 von der Tür zu jeder Stellfläche ein Weg', 'W2 jeder Weg ist begehbar (eigener Gänger: keine Wand, kein Körper, keine Stufe zu hoch)', 'W3 kein Umweg gegen den eigenen kürzesten Weg, Ziel erreicht (in der Fläche)',
   'W4 unmögliche Ziele: null, und schnell', 'W5 Empore nur über die Treppe (Kesselhaus)', 'W6 wiederholbar, unabhängig von der Reihenfolge, schnell', 'W7 wegZu nimmt die nächste freie Stellfläche (Belegung)', 'W8 Start im Körper, Ziel ohne Höhe',
-  'W9 Prüfräume: Treppe ohne Wangen nur von unten betreten; abgeschlossener Bereich in der Lagerhalle sofort null'];
+  'W9 Prüfräume: Treppe ohne Wangen nur von unten betreten; abgeschlossener Bereich und Podest nur hinunter sofort null; vier Böden übereinander',
+  'W10 Zufallswege zwischen erreichbaren Punkten aller Räume: immer ein Weg, immer begehbar (Lauf 3, zweiter Prüfer Befund 4)'];
 const ERG = []; const pruef = (n, ok, info) => { ERG.push(ok); if (!still) console.log((ok ? 'OK   ' : 'ROT  ') + n + (info && info.length ? '\n       ' + info.slice(0, 12).join('\n       ') : '')); if (!ok && still) console.log('ROT: ' + n); };
 const ende = () => { const n = ERG.filter(Boolean).length; console.log('ERGEBNIS: ' + n + ' von ' + ERG.length + ' Prüfungen grün'); process.exit(n === ERG.length ? 0 : 1); };
 process.on('uncaughtException', e => { console.log('ROT: Absturz der Prüfung (' + String(e && e.message).split('\n')[0] + ')'); process.exit(1); });
@@ -151,5 +152,33 @@ pruef(PRUEF[2], !f3.length && !f1.length, f3.length ? f3 : ['jeder Weg endet in 
     const [P, ms] = zeitMedian(() => W3.weg(L.id, von, [c[0], c[1], L.y0], { flaeche: [[c[0] - .5, c[1] - .5], [c[0] + .5, c[1] - .5], [c[0] + .5, c[1] + .5], [c[0] - .5, c[1] + .5]] }));
     if (P !== null) f.push('Weg in den geschlossenen Kasten'); if (ms > SOLL.ms_unmoeglich) f.push('geschlossener Kasten braucht ' + ms.toFixed(0) + ' ms (Grenze ' + SOLL.ms_unmoeglich + ')');
     W9info = 'Kasten bei (' + c[0].toFixed(1) + ' | ' + c[1].toFixed(1) + '): null in ' + ms.toFixed(1) + ' ms'; }
+  // (a2) seitlich neben der Treppenmitte auf die Treppe (Höhe dort etwa 1,2 m): ohne Stufenregel ginge es direkt hinauf
+  { const tt = K.treppen[0], sm = 2.0, qx = -tt.d[1], qz = tt.d[0]; for (const sg of [1, -1]) { const ax = tt.a[0] + tt.d[0] * sm + qx * sg * 1.8, az = tt.a[1] + tt.d[1] * sm + qz * sg * 1.8;
+      if (w2.sperrt(ax, az, K.y0) || w2.boden(ax, az, K.y0) !== K.y0) continue; const ty = tt.y0 + (tt.y1 - tt.y0) * sm / tt.l, P = W2.weg(K.id, [ax, az, K.y0], [tt.a[0] + tt.d[0] * sm, tt.a[1] + tt.d[1] * sm, ty]);
+      W9info += '; seitlich zur Treppe: ' + (P ? P.length + ' Punkte' : 'kein Weg'); if (P) { const g = geh(w2, P); if (g) f.push('seitlich auf die Treppe: ' + g); } } }
+  // (c) Podest 4 × 4 m auf +1,0 m in der Lagerhalle: hinunter geht (Stufe bis 1,5 m), hinauf nicht (über 0,6 m) – Ziel oben vom Boden aus: null, schnell (Befund 5)
+  { const D4 = JSON.parse(JSON.stringify(DATEN)), L4 = D4.raeume.find(r => r.id.startsWith('lagerhalle')); let c4 = null;
+    const [xa, xb, za, zb] = kast(L4.umriss); for (let x = xa + 4; x < xb - 4 && !c4; x += .5) for (let zz = za + 4; zz < zb - 4 && !c4; zz += .5) if (imPoly(x, zz, L4.umriss) && !L4.koerper.some(k => polyAbst(x, zz, k.p) < 3.5) && !L4.stellflaechen.some(q => polyAbst(x, zz, q.p) < 3)) c4 = [x, zz];
+    if (!c4) f.push('kein Platz für das Podest'); else { L4.boeden.push({ ebene: 0, y: L4.y0 + 1.0, p: [[c4[0] - 2, c4[1] - 2], [c4[0] + 2, c4[1] - 2], [c4[0] + 2, c4[1] + 2], [c4[0] - 2, c4[1] + 2]] });
+      const W4 = IN.erstelle(D4), w4 = welt(L4), tl = L4.tueren[0], von = [tl.innen.x, tl.innen.z, tl.innen.y]; W4.weg(L4.id, von, [...mitte(L4.stellflaechen[0].p), L4.y0]);
+      const [P1, ms1] = zeitMedian(() => W4.weg(L4.id, von, [c4[0], c4[1], L4.y0 + 1])), [P2, ms2] = zeitMedian(() => W4.weg(L4.id, von, [c4[0], c4[1], L4.y0 + 1], { flaeche: [[c4[0] - 1, c4[1] - 1], [c4[0] + 1, c4[1] - 1], [c4[0] + 1, c4[1] + 1], [c4[0] - 1, c4[1] + 1]] }));
+      if (P1 && P1[P1.length - 1][2] > L4.y0 + .5) f.push('Weg hinauf aufs Podest'); if (P2) f.push('Weg in die Fläche auf dem Podest'); if (Math.max(ms1, ms2) > SOLL.ms_unmoeglich) f.push('Podest: null nach ' + Math.max(ms1, ms2).toFixed(0) + ' ms (Grenze ' + SOLL.ms_unmoeglich + ')');
+      const P3 = W4.weg(L4.id, [c4[0], c4[1], L4.y0 + 1], von); if (!P3) f.push('vom Podest hinunter kein Weg'); else { const g = geh(w4, P3); if (g) f.push('vom Podest hinunter: ' + g); }
+      W9info += '; Podest: hinauf null in ' + Math.max(ms1, ms2).toFixed(1) + ' ms, hinunter ' + (P3 ? 'ein Weg' : 'keiner'); } }
+  // (d) vier Böden übereinander (Prüfraum aus dem Laden: drei Platten mehr über dem Verkaufsraum, je 3 m): auf der obersten von Ecke zu Ecke (Befund 8)
+  { const D5 = JSON.parse(JSON.stringify(DATEN)), R5 = D5.raeume.find(r => r.id.startsWith('laden')), B0 = R5.boeden[0], [xa, xb, za, zb] = kast(B0.p), m5 = [(xa + xb) / 2, (za + zb) / 2];
+    const Q = [[m5[0] - 1, m5[1] - 1], [m5[0] + 1, m5[1] - 1], [m5[0] + 1, m5[1] + 1], [m5[0] - 1, m5[1] + 1]]; for (const dy of [3, 6, 9]) R5.boeden.push({ ebene: 0, y: R5.y0 + dy, p: Q });
+    R5.koerper = R5.koerper.filter(k => polyAbst(m5[0], m5[1], k.p) > 1.8); R5.dach = R5.y0 + 12;
+    const W5 = IN.erstelle(D5), w5 = welt(R5), P = W5.weg(R5.id, [m5[0] - .8, m5[1] - .8, R5.y0 + 9], [m5[0] + .8, m5[1] + .8, R5.y0 + 9]);
+    if (!P) f.push('vierter Boden: kein Weg auf der obersten Platte'); else { const g = geh(w5, P); if (g) f.push('vierter Boden: ' + g); if (Math.abs(P[P.length - 1][2] - (R5.y0 + 9)) > .01) f.push('vierter Boden: Weg endet auf ' + P[P.length - 1][2]); }
+    W9info += '; vier Böden übereinander: ' + (P ? 'Weg oben' : 'kein Weg'); }
   pruef(PRUEF[8], !f.length, f.length ? f : ['ohne Wangen zum Bett nur von unten über die Treppe; ' + W9info]); }
+// ---------- W10 (Lauf 3, Befund 4): Zufallswege zwischen Punkten, die der eigene kürzeste Weg von der Tür erreicht ----------
+{ const f = []; let n = 0, seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (const r of DATEN.raeume) { const w = WELT[r.id], t = r.tueren[0], K = kuerzest(w, [t.innen.x, t.innen.z, t.innen.y]), E = [...K.fertig].map(k => K.Y.get(k)), m = Math.round(SOLL.zufall / DATEN.raeume.length);
+    for (let i = 0; i < m && E.length; i++) { const a = E[Math.floor(rnd() * E.length)], b = E[Math.floor(rnd() * E.length)], von = [K.X(a[0]) + (rnd() - .5) * .08, K.Z(a[1]) + (rnd() - .5) * .08, a[2]], nach = [K.X(b[0]) + (rnd() - .5) * .08, K.Z(b[1]) + (rnd() - .5) * .08, b[2]];
+      if (w.sperrt(von[0], von[1], von[2]) || w.boden(von[0], von[1], von[2]) === null) continue; n++;
+      const P = W.weg(r.id, von, nach); if (!P) { f.push(r.id + ': kein Weg (' + von.map(v => v.toFixed(2)).join(' | ') + ') → (' + nach.map(v => v.toFixed(2)).join(' | ') + ')'); continue; }
+      const g = geh(w, P); if (g) f.push(r.id + ' (' + von.map(v => v.toFixed(2)).join(' | ') + ') → (' + nach.map(v => v.toFixed(2)).join(' | ') + '): ' + g); } }
+  pruef(PRUEF[9], !f.length && n >= SOLL.zufall * .9, f.length ? [f.length + ' von ' + n + ' Zufallswegen falsch'].concat(f) : [n + ' Zufallswege (eigener Gänger in ' + SOLL.schritt * 100 + '-cm-Schritten): alle gefunden und begehbar']); }
 ende();

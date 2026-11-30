@@ -3,9 +3,10 @@
 const fs = require('fs'), path = require('path'), os = require('os'), { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..'), KERN = fs.readFileSync(path.join(ROOT, 'src/k3/innen.js'), 'utf8'), TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'innen-naht-'));
 const FAELLE = [
-  ['B1', 'ohne Toleranz (Stand vor Lauf 3)', k => k.replace('naht_toleranz: 0.01 ', 'naht_toleranz: 0.0 ')],
-  ['B3', 'Toleranz 5 cm (Empore wächst in den Luftraum)', k => k.replace('naht_toleranz: 0.01 ', 'naht_toleranz: 0.05 ')],
+  ['B1', 'ohne Toleranz (Stand vor Lauf 3)', k => k.replace('naht_toleranz: 0.01,', 'naht_toleranz: 0.0,')],
+  ['B3', 'Toleranz 5 cm (Empore wächst in den Luftraum)', k => k.replace('naht_toleranz: 0.01,', 'naht_toleranz: 0.05,')],
   ['B1', 'Toleranz nur an Treppen', k => k.replace('z >= b.b - E && z <= b.d + E && imPolyT(x, z, b.p, E)) best = b.y;', 'z >= b.b - E && z <= b.d + E && imPoly(x, z, b.p)) best = b.y;')],
+  ['B3', 'Lauf 3, zweiter Prüfer Befund 7: Toleranz 2,5 cm', k => k.replace('naht_toleranz: 0.01,', 'naht_toleranz: 0.025,')],
   ['B2', 'Plattenrand 1 cm nach innen', k => k.replace('function imPolyT(x, z, P, e) { if (imPoly(x, z, P)) return true;', 'function imPolyT(x, z, P, e) { if (imPoly(x, z, P)) { for (let n = 0; n < P.length; n++) if (abst2(x, z, P[n], P[(n + 1) % P.length]) < 1e-4) return false; return true; }')],
 ];
 let ok = 0; const aus = [];
