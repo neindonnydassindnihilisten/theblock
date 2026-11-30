@@ -34,6 +34,11 @@ bew = {}
 for h in W['haeuser']: bew[h['v']] = bew.get(h['v'], 0) + h['bw']
 gesamt = round(sum(bew.values()) / JE_EW)
 soll = verteile_d(gesamt, {v: bew.get(v, 0) for v in WOHNVIERTEL_D}, {})
+# AUSBAU-D Lauf 5 (N2/N3): Geschosse je Wohnhaus, eigener Zufallsstrang
+SAAT = 19960301           # eigener Zufallsstrang (fest, damit die Datei bei gleichem Stand byte-gleich bleibt)
+STOCK = {}
+for k_ in json.load(open('art/karte3/stadt-haeuser/haeuser.json'))['koerper']:
+    if k_['teil'] in ('vorder', 'riegel', 'hochhaus'): STOCK[k_['haus']] = max(STOCK.get(k_['haus'], 0), k_.get('stock') or 0)
 praxen = []
 for v in WOHNVIERTEL_D:
     hs = [h for h in W['haeuser'] if h['v'] == v and h['id'] in T and h['bw'] > 0]
@@ -44,24 +49,18 @@ for v in WOHNVIERTEL_D:
         h = min(hs, key=lambda h: (math.hypot(h['x'] - mx, h['y'] - my), h['id']))
         for k in range(soll[v]): praxen.append(dict(id='A%02d' % (len(praxen) + 1), art='arzt', haus=h['id'], viertel=v, x=round(P[T[h['id']]][0], 1), y=round(P[T[h['id']]][1], 1), ort='Ärztehaus an der Ladenzeile', geschoss=1))
         continue
-    import numpy as np
-    kand = [h for h in hs if an_strasse(*P[T[h['id']]])]
-    HX = np.array([(h['x'], h['y']) for h in hs]); HB = np.array([h['bw'] for h in hs], float)
-    KX = np.array([P[T[c['id']]] for c in kand]) if kand else np.zeros((0, 2))
-    DK = np.sqrt(((HX[None, :, :] - KX[:, None, :]) ** 2).sum(-1)) if kand else None      # Kandidat × Haus
+    # AUSBAU-D Anfang (Lauf 5, Paket N3, Bauzettel docs/plan/bauzettel-hausaerzte-ab.md): Hausärzte nach derselben Regel wie Zahn- und Fachärzte (Fassung 8d, WD41) –
+    # Zufall nach Bewohnern, Wohnhaus mit mindestens 2 Geschossen, 80 m zur nächsten Hausarztpraxis. Vorher (WD22, Lauf 1): gierig nach Weg nur an Haupt-/Sammelstraßen –
+    # 15 von 41 Praxen bis 30 m vom Viertelrand (Bewohner dort 16,8 %), Ketten an den Grenzstraßen der Nordvorstadt (zweiter Prüfer N1/N2 Befund 2).
+    import random
+    rnd_a = random.Random('%d-arzt' % SAAT)
     for k in range(soll[v]):
-        S = [(p['x'], p['y']) for p in praxen]
-        dmin = np.sqrt(((HX[:, None, :] - np.array(S)[None, :, :]) ** 2).sum(-1)).min(1) if S else np.full(len(hs), 3000.0)
-        gew = (HB[None, :] * np.maximum(0.0, dmin[None, :] - DK)).sum(1) if kand else np.zeros(0)
-        best = None
-        for j, c in enumerate(kand):
-            cx, cy = KX[j]
-            if any(math.hypot(cx - x, cy - y) < ABSTAND for x, y in S): continue
-            key = (round(float(gew[j]), 1), c['id'])
-            if best is None or key > best[0]: best = (key, c)
-        if best is None: continue
-        c = best[1]
+        S = [(p['x'], p['y']) for p in praxen if p['art'] == 'arzt']
+        kand = [h for h in sorted(hs, key=lambda h: h['id']) if STOCK.get(h['id'], 0) >= 2 and h['id'] not in {p['haus'] for p in praxen} and all(math.hypot(P[T[h['id']]][0] - x, P[T[h['id']]][1] - y) >= ABSTAND for x, y in S)]
+        if not kand: continue
+        c = rnd_a.choices(kand, weights=[h['bw'] for h in kand])[0]
         praxen.append(dict(id='A%02d' % (len(praxen) + 1), art='arzt', haus=c['id'], viertel=v, x=round(P[T[c['id']]][0], 1), y=round(P[T[c['id']]][1], 1), ort='Praxis im 1. Obergeschoss', geschoss=1))
+    # AUSBAU-D Ende
 # AUSBAU-D Anfang (Lauf 5, Paket N2): Zahnärzte, Fachärzte, Gesundheitszentrum – angehängt, damit A01 … gleich bleiben
 # Fassung 8d (zweiter Prüfer Runde 3, LD19): jede gierige Regel nach Weg setzt zwei Arten mit demselben Ziel auf dieselben Häuser (Paare Zahnarzt–Facharzt, 10–11 m)
 # und packt sie knapp über dem Mindestabstand (Raster). Darum: Zahn- und Facharztpraxen per eigenem Zufallsstrang, gewichtet mit den Bewohnern des Hauses
@@ -74,10 +73,6 @@ ARTEN_N2 = [   # (Art, Kennbuchstabe, Einwohner je Praxis, Mindestabstand gleich
 ]
 PLATTE_JE_HAUS = 4        # Ärztehaus der Platte: höchstens 4 Praxen je Wohnhaus, die nächsten Häuser an der Ladenzeile danach (eigene Wahl WD41)
 GZ_AERZTE = 5             # Brandenburg 2001: 141 angestellte Ärzte in 31 Zentren ≈ 4,5, aufgerundet (Dt. Ärzteblatt 43/2001); angestellt, zusätzlich zu den Praxen
-SAAT = 19960301           # eigener Zufallsstrang (fest, damit die Datei bei gleichem Stand byte-gleich bleibt)
-STOCK = {}
-for k_ in json.load(open('art/karte3/stadt-haeuser/haeuser.json'))['koerper']:
-    if k_['teil'] in ('vorder', 'riegel', 'hochhaus'): STOCK[k_['haus']] = max(STOCK.get(k_['haus'], 0), k_.get('stock') or 0)
 belegt = {p['haus'] for p in praxen}                                     # ein Haus, eine Praxis (außer Ärztehaus der Platte)
 nicht_gesetzt = []
 LG = json.load(open('art/karte3/lage.json'))

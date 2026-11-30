@@ -210,6 +210,18 @@ def messe(D):
         n_ = sum(1 for s_ in PR[a] if any(math.dist((s_[4], s_[5]), (t[4], t[5])) < 20 for b in PR if b != a for t in PR[b]))
         E['praxen_paare_20m'][a] = '%d von %d' % (n_, len(PR[a]))
         if n_ > 0.1 * len(PR[a]): E['befunde'].append('%s: %d von %d Praxen mit einer Praxis anderer Art unter 20 m (Paare aus dem Rechenweg, Grenze 10 %%)' % (a, n_, len(PR[a])))
+    # AUSBAU-D Lauf 5 (N3, zweiter Prüfer N1/N2 Befund 2): Ketten an den Grenzstraßen – Anteil der Praxen je Art (ohne Platte) bis 30 m vom Rand ihres Viertels gegen den Anteil
+    # der Bewohner dort; Befund, wenn mehr als doppelt so hoch (Grenze eigene Wahl; Zufall nach Bewohnern liegt beim Anteil der Bewohner)
+    from shapely.geometry import Polygon as _PolyV, Point as _PtV
+    VP = {v['n']: _PolyV(v['p']) for v in D['LG']['viertel'] if v.get('p') and len(v['p']) > 2}
+    rnd_ = lambda x, y, v: VP[v].exterior.distance(_PtV(x, y)) if v in VP else 1e9
+    hb_ = [(h['bw'], rnd_(h['x'], h['y'], h['v'])) for h in W['haeuser'] if h['v'] in VP and not h['v'].startswith('Platte')]
+    anteil_bew = sum(b for b, d in hb_ if d <= 30) / max(1, sum(b for b, _ in hb_)); E['praxen_rand_30m'] = {'bewohner': round(100 * anteil_bew, 1)}
+    for a in ('arzt', 'zahnarzt', 'facharzt'):
+        q_ = [s_ for s_ in S.get(a, []) if s_[1] in VP and not s_[1].startswith('Platte')]
+        if not q_: continue
+        n_ = sum(1 for s_ in q_ if rnd_(s_[4], s_[5], s_[1]) <= 30); E['praxen_rand_30m'][a] = '%d von %d' % (n_, len(q_))
+        if n_ / len(q_) > 2 * anteil_bew: E['befunde'].append('%s: %d von %d Praxen bis 30 m vom Rand ihres Viertels (%.0f %%; Bewohner dort %.1f %%) – Kette an Grenzstraßen' % (a, n_, len(q_), 100 * n_ / len(q_), 100 * anteil_bew))
     # Telefonzellen ohne Halteplatz bis 40 m
     HP = halteplaetze(D); zelle = collections.defaultdict(list)
     for p in HP: zelle[(int(p['x'] // 40), int(p['y'] // 40))].append(p)
@@ -365,6 +377,13 @@ def selbsttest(D):
         f = [p_ for p_ in d['AE']['praxen'] if p_.get('art') == 'facharzt' and not p_['viertel'].startswith('Platte')]
         for k, p_ in enumerate(f): p_.update(x=z[k % len(z)]['x'] + 5, y=z[k % len(z)]['y'], haus=None)
     prob('Fachärzte neben Zahnärzte gelegt (Paare)', paare, 'facharzt: ')
+    def kette(d):                                        # alle Zahnarztpraxen der Nordvorstadt an den Rand des Viertels (Grenzstraße) → Ketten-Befund
+        from shapely.geometry import Polygon as _P2, Point as _Q2
+        vp = _P2(next(v['p'] for v in d['LG']['viertel'] if v['n'] == 'Nordvorstadt')); ex = vp.exterior
+        for p_ in d['AE']['praxen']:
+            if p_.get('art') == 'zahnarzt' and p_['viertel'] in ('Nordvorstadt', 'Ostvorstadt', 'Altstadt'):
+                q = ex.interpolate(ex.project(_Q2(p_['x'], p_['y']))); p_.update(x=q.x, y=q.y, viertel='Nordvorstadt', haus=None)
+    prob('Zahnärzte an den Rand gelegt (Kette)', kette, 'zahnarzt: ')
     def zahn_weit(d):                                   # alle Zahnarztpraxen an einen Punkt → Weg-Befund
         z = [p_ for p_ in d['AE']['praxen'] if p_.get('art') == 'zahnarzt']
         for p_ in z: p_.update(haus=z[0]['haus'], x=z[0]['x'], y=z[0]['y']) if z else None
