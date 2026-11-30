@@ -3,7 +3,7 @@
 ✔ GK3 eigenes Auto und Fahrgast
 ✔ GK4 eine Tätigkeit zur Zeit
 ✔ GK5 Spielstand, Gleichlauf, unberührt
-  GRÜN GK1 Kurier meldet sich nicht an – ABBRUCH: Node.js v22.23.5
+  rot GK1 Kurier meldet sich nicht an – 2 von 5 (rot: GK1 GK2 GK3)
   rot GK1 Lohn aus einer fremden Kasse (keine Wirtschaft) – 4 von 5 (rot: GK1)
   rot GK2 Festnahme nicht verbunden – 4 von 5 (rot: GK2)
   rot GK2 Gewahrsam nicht verbunden – 4 von 5 (rot: GK2)
@@ -18,6 +18,10 @@
   rot GK4 Tagelohn zählt nicht – 4 von 5 (rot: GK4)
   rot GK4 Musik zählt nicht – 4 von 5 (rot: GK4)
   rot GK4 Telefon-Auftrag zählt nicht – 4 von 5 (rot: GK4)
+  rot GK4 eigener Stand zählt nicht – 4 von 5 (rot: GK4)
+  rot GK4 Überfall zählt nicht – 4 von 5 (rot: GK4)
+  rot GK4 Betriebe nicht verbunden (Pleite) – 4 von 5 (rot: GK4)
+  rot GK5 Tagesstand nicht gespeichert – 4 von 5 (rot: GK5)
   rot GK5 Speichern während der Runde – 4 von 5 (rot: GK5)
-  GRÜN GK5 andere Saat – 5 von 5 (rot: )
-ERGEBNIS: 5 von 5 Prüfungen, Gegenproben 15 von 17
+  rot GK5 andere Saat – 4 von 5 (rot: GK1)
+ERGEBNIS: 5 von 5 Prüfungen, Gegenproben 21 von 21
