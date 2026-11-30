@@ -106,3 +106,19 @@ Ergebnis (Fassung 2): T allein: L7, B8, N4. K: L1 (je Fall offen), L10 (mit D). 
 F: P10 (mit D: Bewohner sinken durch Läden). T + D: P5 (Zellen nach D4). Ob ein Datensatz der Spur D falsch ist, bleibt offen: quelle_d der neuen Märkte ist veraltet (Punkt 2), und
 ob Märkte ohne Lkw-Platz außerhalb der Wohnstraßen so bleiben (Ladezonen), ist eine Frage an den Projektinhaber. Die neuen Märkte ohne Lkw-Platz außerhalb der Wohnstraßen (13 von 18), die verschobenen Zellen und die kleinere
 Bewohnerzahl tragen zu L10, L1, P5, P10 und B4 bei. Keine Prüfung gelockert, kein Kern geändert.
+
+----------------------------------------------------------------------------------------------------------------------------
+Nachtrag Fassung 10 (Lauf 6, N10: Märkte nur ab 500 m² Erdgeschoss, zweite Wache nach Fußweg; 30.11., 07:14–07:3x)
+Neue Daten verschieben die Fälle der Tests; nachverfolgt mit denselben Diagnose-Kopien:
+- Lieferwagen L10 jetzt grün (L392 der Fassung 9b – 328 m² – gibt es nicht mehr; der Markt von L400 im Haus G3136 besteht weiter als L395, zweiter Prüfer N10).
+- Lieferwagen L4 „nie im Bild erscheinen“ neu rot – T: L127 (Bestand) erscheint in Runde 3 600 = 2 × 1 800; der Test dreht den Blick
+  des Spielers nach W.schritt() in derselben Runde (r % 1800 = 0) und prüft danach – mit dem Blick vor der Drehung war der Wagen
+  nicht sichtbar (diag-lieferwagen.cjs, „DIAG L4 … sichtbar mit Blick vor der Drehung false“). Für Spur B: Sichtprüfung vor der Drehung.
+- Lieferwagen L7 weiter rot, gleiche Ursache wie Punkt 1 (Szene „Spieler kommt beim Entladen“, Ziel L133, Sprung bei 6188,0;
+  L097 und L400 an der Warteposition abgeräumt, 468/472 m nach dem Sprung).
+- Lieferwagen L1 kein_start 9 (vorher 5) – wie Punkt 3, je Fall nicht nachverfolgt.
+- NPC II B8 jetzt grün; B2 „Erinnerung“ neu rot – T: „Freund des Freundes P1889: −20“. P1889 ist kein Freund von P0000 (Fall des
+  Tests), aber Freund von N0001 – dem Läufer, den der Test vorher in derselben Welt bedroht hat (−40, die Freunde erfahren die
+  Hälfte am nächsten Tag). Der Test trennt die Fälle nicht in eigene Welten (Anhang E 8); welche Benannten über Arbeit, Kneipe
+  oder Wohnung befreundet sind, hängt an den Läden. Für Spur C: Fall „Freunde“ in eigener Welt.
+- Betriebe B4 (L019 Beute 3 032 statt 5 000 DM), B3 (4,1 %), NPC I N4, Polizei I P5/P10: wie oben.

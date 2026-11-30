@@ -67,8 +67,8 @@ while len(wahl) < n_soll:
 ow = B['orte']['O:Wache']; T = G['tueren']
 haus = min((h for h in T), key=lambda h: (math.hypot(P[T[h]][0] - ow['x'], P[T[h]][1] - ow['y']), h))
 # AUSBAU-D Anfang (Paket D4): zweite Wache (Polizeistation) – 1 Revier oder Station je rund 52 000 EW (bpb APuZ „Deutsche Länderpolizeien“, Hessen nach 2001;
-# schwache Quelle). Lage: das Haus mit Tür an einer Haupt- oder Sammelstraße, das den mit Bewohnern gewichteten Luftlinien-Weg zur nächsten Wache am stärksten
-# verkürzt (gleiche Regel wie Banken, laeden.py versorgung_d). Daten zur Probe: das Haus bleibt Wohnhaus wie bei W1; polizei.js liest bisher nur wachen[0].
+# schwache Quelle). Lage: das Haus mit Tür an einer Haupt- oder Sammelstraße, das den mit Bewohnern gewichteten FUSSWEG (Gehwegnetz) zur nächsten Wache am stärksten
+# verkürzt (Fassung 2; eigene Wahl WD21 – Lage einer Wache nach dem Weg der Bewohner hat kein Vorbild). Daten zur Probe: das Haus bleibt Wohnhaus wie bei W1; polizei.js liest bisher nur wachen[0].
 WACHEN_D = max(1, round(bewohner / 52000))
 _str = [sp['p'] for r in SN['richtungen'] if r['kl'] in ('haupt', 'sammel') for sp in r['spuren'][:1]]
 _sz = {}
@@ -92,10 +92,11 @@ def wege(qs):
         for v_, l_ in NB.get(u, ()):
             if s_ + l_ < d.get(v_, 1e18): d[v_] = s_ + l_; heapq.heappush(h, (s_ + l_, v_))
     return d
-wh = [h for h in W['haeuser'] if h['id'] in T and h['b'] > 0]
+_mit_laden = {'G%d' % k['grund'] for k in H['koerper'] if k.get('grund') is not None and (k.get('laeden') or k.get('laden'))}   # Lauf 6 (zweiter Prüfer N10, Befund 1): keine Wache im Haus eines Ladens (W2 lag im Haus des Markts L032)
+wh = [h for h in W['haeuser'] if h['id'] in T and h['b'] > 0 and h['id'] not in _mit_laden]
 while len(wachen_d) < WACHEN_D:
     dj = wege([T[w_] for w_ in wachen_d]); dh = [(hh, dj.get(T.get(hh['id'], -1), 5000.0)) for hh in W['haeuser']]
-    luft = sorted((h for h in wh if an_strasse(T[h['id']]) and h['id'] not in wachen_d), key=lambda c: (-sum(hh['bw'] * max(0.0, d - math.hypot(hh['x'] - P[T[c['id']]][0], hh['y'] - P[T[c['id']]][1])) for hh, d in dh), c['id']))[:40]
+    luft = sorted((h for h in wh if an_strasse(T[h['id']]) and h['id'] not in wachen_d), key=lambda c: c['id'])   # Lauf 6 (Rundgang-Prüfer Befund 3): alle Kandidaten genau nach Fußweg (vorher 40 nach einem gemischten Maß aus Fußweg und Luftlinie)
     def gewinn(c):
         dc = wege([T[c['id']]]); return round(sum(hh['bw'] * (d - min(d, dc.get(T.get(hh['id'], -1), 5000.0))) for hh, d in dh), 1)
     best = max(luft, key=lambda c: (gewinn(c), c['id']))

@@ -1,0 +1,27 @@
+DIAG bank 0 kand 111 frei 111 y>=1000 40 frei y>=1000 40 gewaehlt (565, 827) gewinn 7885977.764
+DIAG bank 1 kand 110 frei 107 y>=1000 40 frei y>=1000 40 gewaehlt (1190, 830) gewinn 2638428.642
+DIAG bank 2 kand 109 frei 103 y>=1000 40 frei y>=1000 40 gewaehlt (1779, 864) gewinn 1528765.525
+DIAG bank 3 kand 108 frei 103 y>=1000 40 frei y>=1000 40 gewaehlt (198, 1038) gewinn 1229453.932
+DIAG bank 4 kand 107 frei 101 y>=1000 39 frei y>=1000 39 gewaehlt (1484, 1018) gewinn 359686.548
+DIAG bank 5 kand 106 frei 95 y>=1000 38 frei y>=1000 33 gewaehlt (470, 688) gewinn 341661.32
+DIAG bank 6 kand 105 frei 94 y>=1000 38 frei y>=1000 35 gewaehlt (1162, 648) gewinn 321902.471
+DIAG bank 7 kand 104 frei 85 y>=1000 38 frei y>=1000 33 gewaehlt (835, 571) gewinn 232391.792
+DIAG bank 8 kand 103 frei 82 y>=1000 38 frei y>=1000 33 gewaehlt (1757, 572) gewinn 231905.518
+DIAG bank 9 kand 102 frei 84 y>=1000 38 frei y>=1000 35 gewaehlt (978, 1031) gewinn 223556.622
+DIAG bank 10 kand 101 frei 73 y>=1000 37 frei y>=1000 29 gewaehlt (660, 986) gewinn 149435.441
+DIAG bank 11 kand 100 frei 69 y>=1000 37 frei y>=1000 29 gewaehlt (357, 1031) gewinn 134629.195
+DIAG bank 12 kand 99 frei 72 y>=1000 36 frei y>=1000 27 gewaehlt (1320, 578) gewinn 111203.843
+DIAG bank 13 kand 98 frei 58 y>=1000 36 frei y>=1000 20 gewaehlt (65, 1037) gewinn 110860.223
+DIAG supermarkt 0 kand 58 frei 54 y>=1000 24 frei y>=1000 24 gewaehlt (555, 774) gewinn 5376708.909
+DIAG supermarkt 1 kand 57 frei 47 y>=1000 24 frei y>=1000 24 gewaehlt (1188, 793) gewinn 2150896.238
+DIAG supermarkt 2 kand 56 frei 37 y>=1000 24 frei y>=1000 24 gewaehlt (252, 1035) gewinn 1170701.298
+DIAG supermarkt 3 kand 55 frei 32 y>=1000 23 frei y>=1000 19 gewaehlt (1561, 1002) gewinn 1093200.179
+DIAG supermarkt 4 kand 54 frei 23 y>=1000 22 frei y>=1000 10 gewaehlt (1793, 570) gewinn 517516.694
+DIAG supermarkt 5 kand 53 frei 21 y>=1000 22 frei y>=1000 10 gewaehlt (908, 582) gewinn 310832.51
+DIAG supermarkt 6 kand 52 frei 18 y>=1000 22 frei y>=1000 10 gewaehlt (1059, 1032) gewinn 271282.443
+DIAG supermarkt 7 kand 51 frei 13 y>=1000 21 frei y>=1000 5 gewaehlt (422, 612) gewinn 243878.643
+DIAG supermarkt 8 kand 50 frei 6 y>=1000 21 frei y>=1000 5 gewaehlt (664, 1038) gewinn 200060.135
+DIAG supermarkt 9 kand 49 frei 3 y>=1000 20 frei y>=1000 2 gewaehlt (1281, 1033) gewinn 138197.348
+DIAG supermarkt 10 kand 48 frei 2 y>=1000 19 frei y>=1000 1 gewaehlt (461, 1038) gewinn 107713.354
+{"gesamt": 495, "je_viertel": {"Gewerbe am Güterbahnhof": 12, "Ostvorstadt": 70, "Nordvorstadt": 159, "Hafen West": 9, "Stadthafen": 8, "Hafenvorstadt mit der Meile": 51, "Platte West": 12, "Platte Ost": 18, "Wallanlagen": 1, "Brache": 4, "Altstadt": 130, "Bahnhofsviertel": 20, "Volkspark": 1}, "ziel": {"Altstadt": 130, "Nordvorstadt": 159, "Ostvorstadt": 70, "Bahnhofsviertel": 20, "Hafenvorstadt mit der Meile": 51, "Platte West": 12, "Platte Ost": 18, "Gewerbe am Güterbahnhof": 12, "Hafen West": 9, "Stadthafen": 8, "Brache": 4, "Volkspark": 1, "Wallanlagen": 1}, "je_lage": {"eigener_bau": 7, "haus": 444, "flaeche": 4, "ladenzeile": 25, "flaeche_frei": 4, "frei": 11}, "leer": 15}
+rc=0

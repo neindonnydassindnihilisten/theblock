@@ -175,7 +175,7 @@ const t_u = U.W.uhr.t;
   for (const p of ND2.personen) { const fs1 = C.n2.freunde(p.id); if (fs1.length < 2) continue; const ff = fs1.flatMap(x => C.n2.freunde(x)).filter(x => x !== p.id && !fs1.includes(x)); if (ff.length) { fall = { p, fs1, ff }; break; } }
   if (!fall) f.push('kein Benannter mit Freunden von Freunden');
   else {
-    const mb = laeufer(C, P0.bahnhof[0] + 150, P0.bahnhof[1], { angst: 100, jaehzorn: 0, gesetz: 0 }); C.n2.binde(mb, fall.p.id); C.n2.bedrohen(mb); echt(C, 0.1);
+    const mb = laeufer(C, P0.bahnhof[0] + 150, P0.bahnhof[1], { angst: 100, jaehzorn: 0, gesetz: 0 }); console.log('DIAG B2 vor binde', fall.p.id, 'fs1', JSON.stringify(fall.fs1), 'freunde jetzt', JSON.stringify(C.n2.freunde(fall.p.id))); C.n2.binde(mb, fall.p.id); console.log('DIAG B2 nach binde freunde', JSON.stringify(C.n2.freunde(fall.p.id)), 'P1889 freunde', JSON.stringify(C.n2.freunde('P1889'))); C.n2.bedrohen(mb); echt(C, 0.1);
     for (const x of fall.fs1) if (Math.abs(C.n2.mag(x, C.W.uhr.t)) > 0.01) f.push('Freund ' + x + ' weiß es sofort: ' + C.n2.mag(x, C.W.uhr.t));
     C.W.uhr.t = (Math.floor(C.W.uhr.t / TAG) + 1) * TAG + 5; C.W.schritt();
     for (const x of fall.fs1) { if (Math.abs(C.n2.mag(x, C.W.uhr.t) - E.bedroht * E.freund_anteil) > 0.01) f.push('Freund ' + x + ' am nächsten Tag: ' + C.n2.mag(x, C.W.uhr.t)); const rf = C.n2.rec(x); if (!rf.letzter || rf.letzter.viertel !== -1) f.push('Freund ' + x + ' trägt das Gerücht: ' + JSON.stringify(rf.letzter)); }

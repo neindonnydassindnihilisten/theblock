@@ -1,5 +1,8 @@
 # THE BLOCK – Messung Stadtbild (AUSBAU-D, Lauf 6, 30.11.2026; nur lesen): offene Läden je 100 m Haupt-/Sammelstraße je Viertel (Adresse = Straße),
 # Länge der Straße im Viertel aus karte.json (beide Seiten zusammen). Vergleich: 4 je 100 m = jedes zweite Haus (Kodydek 2019, WD25) – kein Soll.
+# Fassung 2 (Rundgang-Prüfer Lauf 6, Befund 6): die Viertel-Polygone überlappen – jedes 5-m-Stück der Straße zählt nur für ein Viertel (das des nächsten Ladens dieser Straße,
+# sonst das erste, das es enthält); gezählt werden nur Läden mit Adresse an der Hauptstraße (Eckhäuser mit Tür an der Nebenstraße nicht); die Platte hat ihre Läden an der
+# Ladenzeile (ohne Straßenadresse) – dort ist 0 kein Befund.
 import json, sys, collections
 from shapely.geometry import LineString, Polygon
 root = sys.argv[1] if len(sys.argv) > 1 else '.'
@@ -10,7 +13,14 @@ laenge = collections.defaultdict(float); haupt = set()
 for s in K['strassen']:
     if len(s['p']) < 2 or s['kl'] not in ('haupt', 'sammel'): continue
     g = LineString([(q[0], q[1]) for q in s['p']]); n = (s.get('n') or '').split(' (')[0]; haupt.add(n)
-    for v in WOHN: laenge[(v, n)] += g.intersection(VI[v]).length
+    k_ = max(1, int(g.length // 5))
+    for i_ in range(k_):
+        q_ = g.interpolate((i_ + 0.5) * g.length / k_); vs = [v for v in WOHN if VI[v].contains(q_)]
+        if not vs: continue
+        if len(vs) > 1:
+            nah = [l for l in L if (l.get('strasse') or '').split(' (')[0] == n and l['viertel'] in vs]
+            if nah: vs = [min(nah, key=lambda l: (l['x'] - q_.x) ** 2 + (l['y'] - q_.y) ** 2)['viertel']]
+        laenge[(vs[0], n)] += g.length / k_
 zahl = collections.Counter((l['viertel'], (l.get('strasse') or '').split(' (')[0]) for l in L if l['art'] != 'leer' and (l.get('strasse') or '').split(' (')[0] in haupt)
 for v in WOHN:
     m = sum(x for (vv, n), x in laenge.items() if vv == v); z = sum(c for (vv, n), c in zahl.items() if vv == v)

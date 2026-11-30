@@ -126,6 +126,10 @@ def namen_vergeben(LL):
 # Nur Grundstücke mit Wohnhaus (wohnhaus_grund, eingefroren), damit kein leeres Grundstück ein Haus bekommt; Platte im Erdgeschoss bis 20 m an einem Riegel.
 # Namen: nur Ketten mit beschlossenem Namen, die an kein Viertel gebunden sind (Schweinspart), sonst Platzhalter in eckigen Klammern (CLAUDE.md 10).
 BEWOHNER_D = 'art/karte3/versorgung-nachfrage.json'
+# AUSBAU-D Lauf 6 (N10, Bauzettel docs/plan/bauzettel-maerkte-flaeche-ab.md; Rundgang-Prüfer Lauf 6, Befund 2): ein Lebensmittelmarkt braucht ein Erdgeschoss ab 500 m² brutto
+# (Supermarkt ab 400 m² Verkaufsfläche, WD15; rund 80 % des Grundrisses als Verkaufsfläche – eigene Wahl WD51). Gemessen am Vorderhaus des Grundstücks (eingefroren, flaeche_d.py).
+FLAECHE_D = 'art/karte3/versorgung-flaeche-d.json'
+MIN_EG_D = {'supermarkt': 500, 'discounter': 500}
 VERSORGUNG_D = [   # (Paket, Art, Gruppe gleicher Arten, Einwohner je Stelle, Anteil im Kern, Mindestabstand gleicher Art in m, Quelle)
  ('D2', 'bank', ('bank',), 2455, 0.2, 50, 'Bankstellen neue Länder 2000: 2 455 EW je Bankstelle (Bundesbank, Bankstellenbericht 2000, S. 6; 1996 eher mehr); Kern 20 % (eigene Wahl, SB10)'),
  ('D2', 'post', ('post',), 6833, 0.0, 300, 'Planziel der Post Ende 1996: 12 000 Filialen = 1 je 6 833 EW (BT-Drs. 13/6556); die 17 000 von 1996 enthalten die vielen Landposten (Prüfer 7)'),
@@ -192,6 +196,8 @@ def verteile_d(gesamt, gewicht, deckel):
 def versorgung_d(LL, ziel, frei_kand, setze, neu, G, GP, BP, D, e, wert, klasse, frontpunkt, orte, ST):
     import numpy as np
     NF = json.load(open(BEWOHNER_D)); WG = set(NF['wohnhaus_grund'])
+    EG_ = {int(g): f for g, f in json.load(open(FLAECHE_D))['vorderhaus_m2'].items()}            # Lauf 6 (N10)
+    eg_ok = lambda i: EG_.get(i, 0.0) >= MIN_EG_D.get(art, 0)
     nach = collections.defaultdict(list)
     for x, y, b, v in NF['haeuser']: nach[v].append((x, y, b))
     bew = {v: sum(b for _, _, b in nach[v]) for v in WOHNVIERTEL_D}; bew_ges = sum(b for _, _, b, _ in NF['haeuser'])
@@ -249,7 +255,7 @@ def versorgung_d(LL, ziel, frei_kand, setze, neu, G, GP, BP, D, e, wert, klasse,
             n_kern = min(n_neu, max(0, kern - len(da))) if v == KERN_D else 0
             for k in range(n_kern):                                               # Kern: nächst dem Markt (SB10)
                 name_, grp = name_gruppe(True)
-                kand_ = sorted((i for i in frei_kand(v) if GP[i].area >= MIN_HAUS.get(art, 0) and i in WG and haupt_lage(i)), key=lambda i: (round(GP[i].distance(markt), 1), i))
+                kand_ = sorted((i for i in frei_kand(v) if GP[i].area >= MIN_HAUS.get(art, 0) and i in WG and haupt_lage(i) and eg_ok(i)), key=lambda i: (round(GP[i].distance(markt), 1), i))
                 if art in PL_KERN_FREI_D:                                            # Fassung 7 (Rundgang Befunde 1–2): erst Fußgängerzone und Markt, dann Haupt-/Sammelstraßen im Kern, Gassen zuletzt (WD33)
                     kand_ = sorted((i for i in frei_kand(v) if GP[i].area >= MIN_HAUS.get(art, 0) and i in WG and markt.distance(frontpunkt(i)) <= PL_KERN_R_D),
                                    key=lambda i: (PL_STUFE_D(klasse(i)), sum(1 for l in LL if l['art'] == art and math.dist((l['x'], l['y']), (frontpunkt(i).x, frontpunkt(i).y)) < PL_MISCH_R_D),
@@ -277,18 +283,19 @@ def versorgung_d(LL, ziel, frei_kand, setze, neu, G, GP, BP, D, e, wert, klasse,
                     neu(art, v, 'ladenzeile', gesetzt.x, gesetzt.y, block=bl_['id'], name=name_ or PLATZHALTER_D[art] % nr[art], marke=bool(name_), name_quelle=None if name_ else 'Platzhalter AUSBAU-D 29.11. (Name offen)',
                         bauform='Erdgeschoss eines Plattenbaus', gruppe=grp, ausbau='D', quelle_d=quelle)
                     continue
-                best = None
+                best = None; klein_ = [0]
                 for i in frei_kand(v):
                     if art == 'eckladen':                                                    # Lauf 3 (f): nur Eckgrundstück an einer Wohnstraße, nicht an der Hauptlage
                         if not (i in WG and G[i]['art'] == 'eck' and klasse(i) == 'wohn' and not haupt_lage(i)): continue
                     elif art in PL_KERN_FREI_D and v == KERN_D and markt.distance(frontpunkt(i)) <= PL_KERN_R_D: continue   # Fassung 6: Vorstadt-Anteil nicht in den Kern
                     elif not (GP[i].area >= MIN_HAUS.get(art, 0) and i in WG and (haupt_lage(i) or (art in ECKE_D and G[i]['art'] == 'eck'))): continue   # nie im Bahnhofsviertel (nutzung 34): dort teilt haeuser.py die Blöcke nach den Läden neu (LD8)
+                    elif not eg_ok(i): klein_[0] += frei(i, name_); continue       # Lauf 6 (N10): Markt nur mit Erdgeschoss ab 500 m² (WD51); gezählt, wenn nur die Größe fehlt (Grund unten)
                     if not frei(i, name_): continue
                     q = frontpunkt(i); dk = np.sqrt(((P - np.array([q.x, q.y])) ** 2).sum(1)); gewinn = float((W_ * (dj - np.minimum(dj, dk))).sum())
                     key = (round(gewinn, 3), round(wert(i), 4), -i)
                     if best is None or key > best[0]: best = (key, i)
                 if best is not None: setze_d(best[1], name_, grp)
-                else: nicht_gesetzt(v, 'kein Platz an Haupt-/Sammelstraße mit Abstand')
+                else: nicht_gesetzt(v, 'kein Haus ab %d m² Erdgeschoss an Haupt-/Sammelstraße mit Abstand (%d freie Stellen nur in kleineren Häusern)' % (MIN_EG_D[art], klein_[0]) if klein_[0] else 'kein Platz an Haupt-/Sammelstraße mit Abstand')   # Lauf 6 (zweiter Prüfer N10, Befund 8)
 # AUSBAU-D Ende
 
 

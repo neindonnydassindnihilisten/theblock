@@ -2,3 +2,5 @@ f9005ac n 162 median 76 90 144 max 363 ueber300 424 ueber600 0
 {"Altstadt": [74, 131, 205], "Nordvorstadt": [73, 128, 196], "Ostvorstadt": [75, 132, 188], "Bahnhofsviertel": [75, 143, 191], "Hafenvorstadt mit der Meile": [70, 143, 214], "Platte West": [133, 210, 278], "Platte Ost": [143, 284, 363]}
 Fassung 9b n 160 median 76 90 145 max 427 ueber300 388 ueber600 0
 {"Altstadt": [76, 129, 184], "Nordvorstadt": [74, 127, 215], "Ostvorstadt": [71, 125, 193], "Bahnhofsviertel": [71, 144, 185], "Hafenvorstadt mit der Meile": [67, 147, 214], "Platte West": [135, 220, 294], "Platte Ost": [151, 284, 427]}
+Fassung 10 n 160 median 76 90 148 max 427 ueber300 388 ueber600 0
+{"Altstadt": [76, 129, 184], "Nordvorstadt": [74, 131, 215], "Ostvorstadt": [71, 125, 193], "Bahnhofsviertel": [73, 148, 189], "Hafenvorstadt mit der Meile": [66, 144, 214], "Platte West": [135, 217, 234], "Platte Ost": [151, 284, 427]}

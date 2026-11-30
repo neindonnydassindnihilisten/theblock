@@ -13,6 +13,7 @@ A = 'art/karte3/'
 
 # ---------- Sollwerte mit Quelle (Recherche 29.11.2026, Bauzettel Abschnitt „Quellen“) ----------
 # je: Einwohner je Stelle für die Untergrenze (min) und das Ziel; weg: (Anteil der Bewohner, Meter) – höchstens so weit; median: Meter
+MARKT_EG_M2 = 500   # AUSBAU-D Lauf 6 (N10): Supermarkt ab 400 m² Verkaufsfläche (WD15), Verkaufsfläche rund 80 % des Grundrisses (eigene Wahl WD51)
 SOLL = {
  'bank':        dict(je_min=2455, je_ziel=1863, weg=[(0.9, 1000)], q='Bankstellen neue Länder 2000: 2 455 EW je Bankstelle (Bundesbank, Bankstellenbericht 2000, S. 6); Ziel Bundesgebiet Ende 1996 44 011 Zweigstellen ohne Postbank = 1 je 1 863 (Monatsbericht März 1998, S. 37); Weg: Nahversorgung 500–1 000 m (Thünen 2013) als eigene Wahl übertragen'),
  'automat':     dict(je_min=2181, je_ziel=2181, weg=[(0.9, 1000)], q='37 600 Geldautomaten Ende 1996 = 1 je 2 181 EW (Bundesbank Monatsbericht März 1998, S. 37; BIS CPSS Figures 1996, Tab. 6); Weg wie Bank (eigene Wahl)'),
@@ -329,6 +330,29 @@ def messe(D):
     E['staedte_bb_1993'] = [dict(gruppe=z, je_stadt={s_: round(bew * n / ew) for (s_, ew), n in zip(STAEDTE_BB_EW.items(), ns)}, stadt=sum(ca[a] for a in (arten if arten else einz_))) for z, ns, arten in STAEDTE_BB_1993]   # Lauf 5 (N5b)
     E['land_bb_1993'] = [dict(zeile=z, land_je=round(LAND_BB_EW / n), erwartet=round(bew * n / LAND_BB_EW, 1), stadt=sum(ca[a] for a in arten)) for z, n, arten in LAND_BB_1993]
     E['stellen'] = {a: [[s[0], s[1], round(s[4], 1), round(s[5], 1)] for s in v] for a, v in S.items() if a in SOLL}
+    # AUSBAU-D Lauf 6 (N10, Bauzettel docs/plan/bauzettel-maerkte-flaeche-ab.md; Rundgang-Prüfer Lauf 6, Befund 2): neue Lebensmittelmärkte nur in Häusern mit Erdgeschoss ab
+    # MARKT_EG_M2 m² brutto (Vorderhaus des Grundstücks, gemessen an den heutigen Körpern, nicht am Generator) – WD15/WD51
+    from shapely.geometry import Polygon as _PE, Point as _QE
+    vg = collections.defaultdict(float); lg = {}
+    for k in D['H']:
+        if k.get('teil') == 'vorder' and k.get('grund') is not None: vg[k['grund']] += _PE(k['p']).area
+        for lid in (k.get('laeden') or ([k['laden']] if k.get('laden') else [])): lg.setdefault(lid, k['grund'])
+    im_vorder = {lid for k in D['H'] if k.get('teil') == 'vorder' for lid in (k.get('laeden') or ([k['laden']] if k.get('laden') else []))}   # Lauf 6 (zweiter Prüfer N10, Befund 9)
+    for l in D['L']:
+        if l.get('ausbau') == 'D' and l['art'] in ('supermarkt', 'discounter') and l.get('lage') == 'haus' and l['id'] not in im_vorder: lg[l['id']] = None   # nicht im Vorderhaus → 0 m², Befund
+    klein = [(l['id'], round(vg.get(lg.get(l['id']), 0.0))) for l in D['L'] if l.get('ausbau') == 'D' and l['art'] in ('supermarkt', 'discounter') and l.get('lage') == 'haus' and vg.get(lg.get(l['id']), 0.0) < MARKT_EG_M2]
+    E['markt_eg_klein'] = klein
+    E['markt_eg'] = {l['id']: round(vg.get(lg.get(l['id']), 0.0)) for l in D['L'] if l.get('ausbau') == 'D' and l['art'] in ('supermarkt', 'discounter') and l.get('lage') == 'haus'}
+    if klein: E['befunde'].append('markt: %d neue Lebensmittelmärkte in Häusern mit Erdgeschoss unter %d m² (%s)' % (len(klein), MARKT_EG_M2, ', '.join('%s %d m²' % k for k in klein)))
+    # Lauf 6 (Rundgang-Prüfer Befund 1): neue Läden der Hauptlage bis 40 m vom Rand ihres Viertels gegen den Anteil der Bewohner dort – Messung (Ausgangswert), Befund siehe WD52
+    rand = {}
+    VP = {v['n']: _PE(v['p']) for v in D['LG']['viertel']}
+    for v in WOHNVIERTEL:
+        if v not in VP or v.startswith('Platte'): continue
+        ex = VP[v].exterior; ls_ = [l for l in D['L'] if l.get('ausbau') == 'D' and l['viertel'] == v and l['art'] not in ('eckladen',) and l.get('lage') == 'haus']
+        hb = [h for h in W['haeuser'] if h['v'] == v]; bw_ = sum(h['bw'] for h in hb) or 1
+        rand[v] = dict(laeden=len(ls_), am_rand=sum(1 for l in ls_ if ex.distance(_QE(l['x'], l['y'])) <= 40), bewohner_rand_anteil=round(sum(h['bw'] for h in hb if ex.distance(_QE(h['x'], h['y'])) <= 40) / bw_, 3))
+    E['laeden_rand'] = rand
     return E
 
 
@@ -351,11 +375,13 @@ def bericht(E):
     z.append('Eckläden (Zahl/Soll): ' + ' · '.join('%s %d/%d' % (kurz(v), r['anzahl'], r['soll']) for v, r in E['eckladen'].items()))   # Lauf 3
     z.append('Wohngebietszentrum Platte (je Art Zahl): ' + ' · '.join('%s %s' % (kurz(v), ', '.join('%s %d' % (a, n) for a, n in r.items())) for v, r in E['wohngebiet_platte'].items()))
     z.append('Telefonzellen ohne Halteplatz bis %d m: %d (dazu %d in Plattenhöfen, Wahl WD20)' % (HALTEPLATZ_M, E['telefon_ohne_halteplatz'], E['telefon_platte_hof']))
+    if 'markt_eg' in E: z.append('Neue Lebensmittelmärkte, Erdgeschoss des Vorderhauses (Soll ab %d m², WD51): %s' % (MARKT_EG_M2, ', '.join('%s %d' % kv for kv in sorted(E['markt_eg'].items()))))   # AUSBAU-D Lauf 6 (N10)
+    if 'laeden_rand' in E: z.append('Neue Läden im Haus bis 40 m vom Viertelrand (Läden am Rand / alle, Bewohner dort): ' + ' · '.join('%s %d/%d (%.0f %%)' % (kurz(v), r['am_rand'], r['laeden'], 100 * r['bewohner_rand_anteil']) for v, r in E['laeden_rand'].items()))   # AUSBAU-D Lauf 6
     if E.get('praxen_rand_30m'): z.append('Praxen bis 30 m vom Viertelrand (ohne Platte; Bewohner dort %s %%): %s · mit anderer Praxis unter 20 m: %s · Fachärzte je 1 000 in Ringen um den Markt: %s' % (E['praxen_rand_30m']['bewohner'], ', '.join('%s %s' % (a, n) for a, n in E['praxen_rand_30m'].items() if a != 'bewohner'), ', '.join('%s %s' % x for x in E.get('praxen_paare_20m', {}).items()), E.get('facharzt_ringe_je_1000')))   # AUSBAU-D Lauf 5
     # AUSBAU-D Lauf 4 (zweiter Prüfer Fassung 7, Befund 6): Stellen des Generators ohne Platz – offen für den Karten-Chat (kein Befund dieser Prüfung, eigene Liste)
     try: ng_ = json.load(open(A + 'stadt-haeuser/laeden.json')).get('nicht_gesetzt_d') or []
     except OSError: ng_ = []
-    z.append('Stellen ohne Platz: %d – %s' % (len(ng_), ', '.join('%s %s (%s)' % (g['art'], g['viertel'], 'keine freie Ecke an einer Wohnstraße 150 m von Lebensmitteln' if g['art'] == 'eckladen' else 'Karten-Chat: kein Grundstück an der Hauptlage') for g in ng_) or '–'))
+    z.append('Stellen ohne Platz: %d – %s' % (len(ng_), ', '.join('%s %s (%s)' % (g['art'], g['viertel'], 'keine freie Ecke an einer Wohnstraße 150 m von Lebensmitteln' if g['art'] == 'eckladen' else ('Karten-Chat: größere Häuser an der Hauptlage – ' + g['grund'] if 'Erdgeschoss' in (g.get('grund') or '') else 'Karten-Chat: kein Grundstück an der Hauptlage')) for g in ng_) or '–'))
     w = E['wohlhabend']; z.append('Wohlhabende: %d Häuser, %d Bewohner, je Viertel %s, je Bausatz %s, Bewohner je Haus (Median) %s' % (w['haeuser'], w['bewohner'], w['je_viertel'], w['je_bausatz'], w['bewohner_je_haus_median']))
     if E.get('staedte_bb_1993'):                                                   # AUSBAU-D Lauf 5 (N5b)
         z.append(''); z.append('Vergleich mit den kreisfreien Städten Brandenburgs 1993 (HGZ-3/93 Tab. 3.4/4.5, auf %d Bewohner umgerechnet; kein Soll):' % E['bewohner'])
@@ -465,6 +491,19 @@ def selbsttest(D):
         z = [p_ for p_ in d['AE']['praxen'] if p_.get('art') == 'zahnarzt']
         for p_ in z: p_.update(haus=z[0]['haus'], x=z[0]['x'], y=z[0]['y']) if z else None
     prob('Zahnärzte an eine Stelle', zahn_weit, 'zahnarzt: ')
+    def markt_klein(d):                                 # Lauf 6 (N10): das Vorderhaus eines neuen Markts auf 10 × 10 m verkleinern → Befund Erdgeschoss
+        ids = [l['id'] for l in d['L'] if l.get('ausbau') == 'D' and l['art'] == 'supermarkt' and l.get('lage') == 'haus']
+        g_ = next((k['grund'] for k in d['H'] if ids and ids[-1] in (k.get('laeden') or ([k['laden']] if k.get('laden') else []))), None)
+        for k in d['H']:
+            if k.get('grund') == g_ and k.get('teil') == 'vorder': x0, y0 = k['p'][0]; k['p'] = [[x0, y0], [x0 + 10, y0], [x0 + 10, y0 + 10], [x0, y0 + 10]]
+    prob('Markt in einem kleinen Haus', markt_klein, 'markt: ')
+    def markt_hof(d):                                   # Lauf 6 (zweiter Prüfer N10, Befund 9): Markt nur noch an einem Hof-Körper → Befund
+        lid = next(l['id'] for l in d['L'] if l.get('ausbau') == 'D' and l['art'] == 'supermarkt' and l.get('lage') == 'haus')
+        for k in d['H']:
+            ls_ = k.get('laeden') or []
+            if lid in ls_ and k.get('teil') == 'vorder': k['laeden'] = [x for x in ls_ if x != lid]
+            if k.get('laden') == lid and k.get('teil') == 'vorder': k['laden'] = None
+    prob('Markt nicht im Vorderhaus', markt_hof, 'markt: ')
     return rot
 
 

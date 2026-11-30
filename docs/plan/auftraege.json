@@ -27748,6 +27748,97 @@
     "runde1": "30.11., 06:0x–06:1x, 12 Befunde, „Bericht haltbar: nein“: L10 Ablauf falsch (Einparken/Abbiegen, B5687 ist ein Parkplatz), L10 Teil D (Lkw-Plätze der neuen Märkte an Wohnstraßen, quelle_d veraltet), L1 Zahl falsch (12 → 30 Lkw-Szenen), L1 Zuordnung nicht gemessen, B4 falsch (L019 Bestand, nicht D), P10 Ursache in D verschwiegen, P5 Einordnung T nicht haltbar (D4), P5 Folgefehler nicht gezeigt, L7 Nebenaussage (L428 nicht Fußgängerzone), B8 bestätigt, N4/B3 nicht geprüft, G4 fehlt. Alle eingearbeitet (Fassung 2).",
     "runde2": "30.11., 06:2x, „Bericht haltbar: ja, mit Korrekturen“: 3 Zahlenfehler (Altstadt-Märkte, P5 an f9005ac 131 m und 2 287 Runden = 5 % Luft, 7 statt 5 Zellen bis 240 m) und „kein Datensatz falsch“ als offene Frage statt Befund – alle berichtigt (Fassung 2b)."
    }
+  },
+  {
+   "id": "2026-11-30-0710-maerkte-d",
+   "zeit": "2026-11-30 00:31",
+   "eingetragen": "30.11.2026, 07:0x (automatischer Lauf 6 der Spur D, Wortlaut aus der geplanten Aufgabe)",
+   "system": "stadtdesign",
+   "wortlaut": "Projektinhaber 30.11.2026, 00:31: „Wir haben genug zu tun oder? Nachts bleibt nichts stehen?“; Auswahl „Offene Punkte abarbeiten (Vorschlag)“ – „Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen. … Zusammengeführt wird dann Montag um 12:00.“ und zu Fragen „Nach Vorschlag entscheiden“ – „Die Spur entscheidet selbst, markiert es als kippbar und baut weiter. Namen und Design bleiben trotzdem Platzhalter.“",
+   "okay": {
+    "wortlaut": "Projektinhaber 30.11.2026, 00:31: „Wir haben genug zu tun oder? Nachts bleibt nichts stehen?“; Auswahl „Offene Punkte abarbeiten (Vorschlag)“ – „Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen. … Zusammengeführt wird dann Montag um 12:00.“ und zu Fragen „Nach Vorschlag entscheiden“ – „Die Spur entscheidet selbst, markiert es als kippbar und baut weiter. Namen und Design bleiben trotzdem Platzhalter.“",
+    "wer": "Projektinhaber",
+    "wann": "30.11.2026, 00:31 (in der geplanten Aufgabe)",
+    "zeit": "2026-11-30 00:31"
+   },
+   "bezug": "2026-11-30-0600-kerne-ursachen-d, 2026-11-30-0105-nacht-d",
+   "deutung": "AUSBAU-D, Grenzen wie 2026-11-29-1537-stadtdesign. Befunde des Rundgang-Prüfers Lauf 6 (9 Befunde): N10 baut (2) Lebensmittelmärkte nur in Häusern mit Erdgeschoss ab 500 m² (WD15 richtig gemessen, WD51) und (3) zweite Wache genau nach Fußweg; (1, 4–9) gemessen bzw. Doc berichtigt, Fragen (p), (q) nach Vorschlag. Keine neue Bauregel im Sinne der Abnahme: WD15 bestand, sie wird am Haus statt am Grundstück gemessen; die Wache nutzt ihre bestehende Regel mit allen Kandidaten.",
+   "status": "offen",
+   "vorab": {
+    "f1": "Daten: haeuser.json (Körper mit teil = vorder, grund, laeden) am Stand f9005ac, eingefroren in versorgung-flaeche-d.json; laeden.json; polizei-daten.json; gehwege.json.",
+    "f2": "Annahmen: Häuserformen gleich seit f9005ac (geprüft: 0 von 3 163 abweichend); Markt sitzt im Vorderhaus (geprüft: Feld laeden der Körper); W2 liest kein Kern (Kurzstand).",
+    "f3": "Ursache: MIN_HAUS maß das Grundstück statt des Hauses (Stelle im Generator, nicht in der Welt); Wache: Vorauswahl mit gemischtem Maß. Derselbe Grund wie LD17 (am falschen Ding gemessen).",
+    "f4": "Werkzeug vor dem Bau: pruef_versorgung.py Befund „markt“ mit Gegenprobe; Ausgangswert versorgung-n10-ausgangswert.txt (12 Märkte unter 500 m²; Rand Nordvorstadt 27/50).",
+    "f5": "Bild: Sprungpunkt „Test: Stadt – Markt ab 500 m²“ in der Probe; vorher/nachher als Liste der Märkte mit Grundfläche.",
+    "f6": "Kleinster Schritt: nur Märkte und W2; Banken, Post, übrige Läden unverändert in der Regel (Kennungen rücken, LD14)."
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Bestehende Kerne (Geld, Wirtschaft, Betriebe, Leute, Polizei, ÖPNV, Taxi, Bahn) werden über ihre Schnittstellen benutzt.",
+     "regel": "Kerne und Tests der anderen Spuren nicht ändern; Ursachen nur messen und im Kurzstand übergeben."
+    },
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "SB10 | **Dichte fällt vom Zentrum;** Läden an Hauptstraßen und Ecken, Industrie an Gleis und Wasser",
+     "regel": "Märkte als Eckhaus an der Einmündung sind nach SB10 richtig gelegen; der Zusammenstoß beim Ausparken dort ist kein Lagefehler."
+    },
+    "docs/plan/bauzettel-laeden-karte3.md": {
+     "zitat": "A26: Läden an Hauptstraßen und Ecken, Industrie an Gleis und Wasser.",
+     "regel": "Lage der neuen Märkte (Ecke) bleibt; Befund L10 geht an den Kern."
+    },
+    "docs/plan/uebergabe-gamedesign.md": {
+     "zitat": "wird eine Prüfung rot, zuerst die Fälle ausgeben und die Ursache im Kern suchen, nie die Grenze verschieben",
+     "regel": "Je rote Prüfung die Fälle ausgeben (Diagnose-Kopie) und die Ursache im Kern oder Test benennen; keine Grenze verschieben."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "Zweiter Prüfer über den Bericht; Befunde als Fehler beheben."
+    }
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "N10 Märkte nur ab 500 m² Erdgeschoss, Prüfung mit Gegenprobe; Bauzettel mit Quellen und Annahmen",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-maerkte-flaeche-ab.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Zweite Wache genau nach Fußweg",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/karte3/polizei_daten.py",
+       "enthaelt": [
+        "alle Kandidaten genau nach Fußweg"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Prüfungen der Kerne auf den neuen Daten, Probe, zweiter Prüfer",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/auftraege.json",
+       "enthaelt": [
+        "pruefer_n10"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

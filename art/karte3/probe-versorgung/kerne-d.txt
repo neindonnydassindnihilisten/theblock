@@ -1,38 +1,38 @@
-Prüfungen der Kerne auf den Daten Fassung 9b (Spur D, Lauf 5, 30.11.2026, 03:09–03:2x; aus einem Arbeitsordner, --ohne-gegenproben wo vorhanden, zwei Gruppen zu je einer Prüfung nebeneinander, Gesamt allein am Ende – LD20)
-=== k3-geld rc=0 8 s
+Prüfungen der Kerne auf den Daten Fassung 10 (Spur D, Lauf 6, N10, 30.11.2026, 07:14–07:3x; aus einem Arbeitsordner, --ohne-gegenproben außer Geld und Wirtschaft, Wirtschaft neben den übrigen nacheinander, Gesamt allein am Ende – LD20)
+=== k3-geld rc=0 7 s
 ERGEBNIS: 17 von 17 Prüfungen, Gegenproben 37 von 37
-=== k3-wirtschaft rc=0 425 s
-ERGEBNIS: 17 von 17 Prüfungen, Gegenproben 53 von 53
-=== k3-betriebe rc=1 36 s
-  ✗ B4 Überfall – nur nah und offen, kein Gewerbe; 7 s dabeibleiben; Beute nach Formel; zweiter am selben Tag seit dem ersten × ¼; nach 8 Tagen wieder voll · FEHLER Supermarkt mittags: Beute 251336 statt Obergrenze 500000
-  ✗ B3 Neueröffnung – nach 14 Tagen (je weitere Pleite doppelt) gleiche Art, ein Platz weniger, Kasse 2 Monate Fixkosten, Lager voll, alte Angestellte; Langlauf 180 Tage ≤ 3 % je Monat im Schnitt · FEHLER Pleiten je Monat 4.0 %
+=== k3-betriebe rc=1 23 s
+  ✗ B4 Überfall – nur nah und offen, kein Gewerbe; 7 s dabeibleiben; Beute nach Formel; zweiter am selben Tag seit dem ersten × ¼; nach 8 Tagen wieder voll · FEHLER Supermarkt mittags: Beute 303176 statt Obergrenze 500000
+  ✗ B3 Neueröffnung – nach 14 Tagen (je weitere Pleite doppelt) gleiche Art, ein Platz weniger, Kasse 2 Monate Fixkosten, Lager voll, alte Angestellte; Langlauf 180 Tage ≤ 3 % je Monat im Schnitt · FEHLER Pleiten je Monat 4.1 %
 ERGEBNIS: 8 von 10 Prüfungen
-=== k3-lieferwagen rc=1 115 s
-  ✗ L1 jede nahe Lieferung bekommt einen Wagen oder einen Grund – nahe 156, ohne Eintrag 0 (–), kein Start 5, kein Platz 6, mitgenommen 57, Platz im Blick 0; Spieler kommt beim Entladen: L040: wagen; L213: wagen; L135: wagen (mindestens ein Wagen steht schon da)
-  ✗ L7 fährt wieder weg – Abfahrten 117 (mit Ziel 117, mindestens 90 %) von 122 Ende des Entladens, außerhalb [bis − 1, bis + 11] min: 3 (L092: -8.8 min neben der Zeit; L409: -13.8 min neben der Zeit; L422: -14.8 min neben der Zeit), auf eine Lücke gewartet (> 1 min, höchstens 20 %): 11 (L040 3.3 min; L206 2.4 min; L151 3.5 min; L278 2.5 min …), ohne Auto danach 0; Standzeiten (min) 32; 15; 22; 26 …
-  ✗ L10 kein Zusammenstoß – Überlappung mit stehendem Wagen 0 Runden, Zusammenstöße mit fahrendem Wagen 8
+=== k3-lieferwagen rc=1 59 s
+  ✗ L1 jede nahe Lieferung bekommt einen Wagen oder einen Grund – nahe 134, ohne Eintrag 0 (–), kein Start 9, kein Platz 15, mitgenommen 44, Platz im Blick 0; Spieler kommt beim Entladen: L040: wagen; L133: wagen; L106: kein_platz (mindestens ein Wagen steht schon da)
+  ✗ L4 nie im Bild erscheinen – im Bild erschienen 1 (L127 faehrt 184 m), im Bild abgeräumt 0, erschienen außerhalb 110–230 m 0 (–)
+  ✗ L7 fährt wieder weg – Abfahrten 96 (mit Ziel 96, mindestens 90 %) von 98 Ende des Entladens, außerhalb [bis − 1, bis + 11] min: 2 (L097: -2.0 min neben der Zeit; L400: -12.4 min neben der Zeit), auf eine Lücke gewartet (> 1 min, höchstens 20 %): 9 (L012 2.4 min; L174 3.5 min; L111 1.4 min; L056 1.1 min …), ohne Auto danach 0; Standzeiten (min) 28; 15; 15; 15 …
 ERGEBNIS: 7 von 10 Prüfungen, Gegenproben 0 von 0 (Datei src/k3/lieferwagen.js)
-=== k3-npc rc=1 26 s
-  ✗ N4 Bewegung – fliehen schnell genug 100 % von 14361, weiter weg nach 4 s 98 % von 166 · gaffen/schauen steht 100 % von 72522, Blick zum Ort 100 % von 72522 · Polizei rufen weiter weg nach 10 s 97 % von 36 · einmischen kommt heran 80 % von 30 · Flucht an einer offenen Tür (Laden) hinein 39 % von 150, an einer verschlossenen 0 von 150, am Ort selbst 0 von 60 · im Langlauf durch eine Tür geflohen 2, davon in ein Haus ohne offenen Laden oder näher als 10 m am Ort 1 · Sprünge beim U
+=== k3-npc rc=1 35 s
+  ✗ N4 Bewegung – fliehen schnell genug 100 % von 15010, weiter weg nach 4 s 98 % von 175 · gaffen/schauen steht 100 % von 63761, Blick zum Ort 100 % von 63761 · Polizei rufen weiter weg nach 10 s 95 % von 39 · einmischen kommt heran 83 % von 30 · Flucht an einer offenen Tür (Laden) hinein 38 % von 150, an einer verschlossenen 0 von 150, am Ort selbst 0 von 60 · im Langlauf durch eine Tür geflohen 1, davon in ein Haus ohne offenen Laden oder näher als 10 m am Ort 1 · Sprünge beim Umdrehen 0
 ERGEBNIS: 9 von 10 Prüfungen
-=== k3-npc2 rc=1 26 s
-  ✗ B8 Benannte sichtbar – 240 s am Grün G:38, 15 Uhr: 17 Auftritte Benannter, höchstens 9 zugleich; jeder laut Plan zu Fuß/draußen und nah am Ort des Plans, ungesehen erschienen, nach Ende des Abschnitts ab; nie doppelt; Profil beim zweiten Auftritt gleich · FEHLER P2176 erscheint, Plan: zuhause
+=== k3-npc2 rc=1 16 s
+  ✗ B2 Erinnerung – 3 Zeugen des Überfalls (erkennt −30, sonst 0), nach 7 Tagen halb (-40 → -20.0), Spieler als Opfer: 4 Zeugen ohne Änderung; bedroht −40, beraubt −60, Grenze −100, freundlich +5 einmal am Tag, bestochen +10, abgelehnt −10; Freunde halb (5), deren Freunde 0 (21) · FEHLER Freund des Freundes P1889: -19.999862471270365
 ERGEBNIS: 9 von 10 Prüfungen
-=== k3-polizei rc=1 19 s
+=== k3-polizei rc=1 39 s
   ✗ P5 Punkte und Stufen – 8 Fälle (Überfall mit 3 Zeugen und Laden; 1/3/5/6/11/12 Punkte; Sperren und SEK mit Zeit, Ring, Straße; Ende Stufe 2 und 3; NPC II Opfer + Zeuge; Polizei sieht es; Sichtung nach Lücke): 0 Punkte → Stufe 0 statt 2; 2 Punkte → Stufe 1 statt 3; vier Überfälle: 2 Punkte, Stufe 1; Stufe 3: {"streife":1,"sperre":0,"sek":0}; SEK nie da; Stufe 3 endet nach 32.4 Spielminuten
   ✗ P10 Gleichlauf und unberührt – Prüfsumme 2531567218 zweimal; Probelauf 1928996978 zweimal (1 Meldungen, Stufe 1); Läufer ohne Melder wie ohne Kern; fuss/leute/npc/npc2 wie 7382d66; 160 Zellen: 160 Telefonzellen
 ERGEBNIS: 8 von 10 Prüfungen
-=== k3-polizei2 rc=0 8 s
+=== k3-polizei2 rc=0 6 s
 ERGEBNIS: 10 von 10 Prüfungen
-=== k3-oepnv rc=0 9 s
+=== k3-oepnv rc=0 16 s
 ERGEBNIS: 10 von 10 Prüfungen
-=== k3-mitfahren rc=0 12 s
+=== k3-mitfahren rc=0 17 s
 ERGEBNIS: 10 von 10 Prüfungen
-=== k3-strassenbahn rc=0 10 s
+=== k3-strassenbahn rc=0 18 s
 ERGEBNIS: 10 von 10 Prüfungen
-=== k3-taxi rc=0 17 s
+=== k3-taxi rc=0 21 s
 ERGEBNIS: 10 von 10 Prüfungen
-=== k3-gesamt rc=1 91 s
+=== k3-wirtschaft rc=0 451 s
+ERGEBNIS: 17 von 17 Prüfungen, Gegenproben 53 von 53
+=== k3-gesamt rc=1 108 s
   ✗ G4 Verkehr des Hauptspiels (Befunde) – 0 Zusammenstöße in 61479 Runden; Autos der Blase im Bild erschienen 3 (chef 209 m t=36646; arbeiter 118 m t=324346; normal 218 m t=46352), verschwunden 0
 ERGEBNIS: 11 von 12 Prüfungen
 KERNE FERTIG

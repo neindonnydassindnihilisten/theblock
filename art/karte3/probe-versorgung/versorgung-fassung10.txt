@@ -1,0 +1,111 @@
+PRÜFUNG VERSORGUNG (tools/karte3/pruef_versorgung.py) – Bewohner 81854
+Bewohner je Viertel: Nordvorstadt 31084, Ostvorstadt 14377, Altstadt 13203, Bahnhofsviertel 8560, Hafenvorstadt mit der Meile 5642, Platte Ost 5479, Platte West 3509
+
+Art             Zahl  Soll min Soll Ziel  Weg 50%  Weg 90%   Weg max  je Viertel
+bank              34        33        44      182      381       807  Altstadt 7, Nordvorstadt 14, Ostvorstadt 6, Bahnhofsviertel 2, Hafenvorstadt 3, PlatteW 1, PlatteO 1
+automat           47        38        38      168      374       807  Altstadt 9, Nordvorstadt 19, Ostvorstadt 8, Bahnhofsviertel 3, Hafenvorstadt 4, PlatteW 2, PlatteO 2
+post              13        12        17      272      511       807  Altstadt 2, Nordvorstadt 5, Ostvorstadt 2, Bahnhofsviertel 1, Hafenvorstadt 1, PlatteW 1, PlatteO 1
+lebensmittel      19         8        24      243      470       759  Altstadt 1, Nordvorstadt 8, Ostvorstadt 5, Bahnhofsviertel 0, Hafenvorstadt 1, PlatteW 1, PlatteO 2
+apotheke          18        16        21      261      498       807  Altstadt 4, Nordvorstadt 7, Ostvorstadt 4, Bahnhofsviertel 0, Hafenvorstadt 1, PlatteW 1, PlatteO 1
+arzt              46        46        46      152      292       804  Altstadt 7, Nordvorstadt 18, Ostvorstadt 8, Bahnhofsviertel 5, Hafenvorstadt 3, PlatteW 2, PlatteO 3
+wache              2         2         2      725     1245      1775  
+telefon          160       160       165        –        –         –  
+haltestelle       36         –         –      323      712      1083  
+kirche             2         –         –        –        –         –  Altstadt 2, Nordvorstadt 0, Ostvorstadt 0, Bahnhofsviertel 0, Hafenvorstadt 0, PlatteW 0, PlatteO 0
+grundschule        0        22        22 keine Stelle        –         –  
+klamotten         40        38        38        –        –         –  Altstadt 31, Nordvorstadt 5, Ostvorstadt 2, Bahnhofsviertel 0, Hafenvorstadt 1, PlatteW 0, PlatteO 1
+schuhe            12        12        12        –        –         –  Altstadt 10, Nordvorstadt 1, Ostvorstadt 1, Bahnhofsviertel 0, Hafenvorstadt 0, PlatteW 0, PlatteO 0
+reisebuero        14        13        13        –        –         –  Altstadt 4, Nordvorstadt 5, Ostvorstadt 2, Bahnhofsviertel 1, Hafenvorstadt 1, PlatteW 0, PlatteO 1
+fleischer         22        15        37        –        –         –  Altstadt 4, Nordvorstadt 10, Ostvorstadt 4, Bahnhofsviertel 0, Hafenvorstadt 2, PlatteW 1, PlatteO 1
+buchladen          4         4         4        –        –         –  Altstadt 2, Nordvorstadt 0, Ostvorstadt 2, Bahnhofsviertel 0, Hafenvorstadt 0, PlatteW 0, PlatteO 0
+optiker            4         –         –        –        –         –  Altstadt 2, Nordvorstadt 0, Ostvorstadt 2, Bahnhofsviertel 0, Hafenvorstadt 0, PlatteW 0, PlatteO 0
+zahnarzt          52        52        52      146      297       804  Altstadt 8, Nordvorstadt 20, Ostvorstadt 9, Bahnhofsviertel 5, Hafenvorstadt 4, PlatteW 2, PlatteO 4
+facharzt          60        60        60        –        –         –  Altstadt 18, Nordvorstadt 19, Ostvorstadt 9, Bahnhofsviertel 5, Hafenvorstadt 4, PlatteW 2, PlatteO 3
+poliklinik         1         1         2        –        –         –  Altstadt 0, Nordvorstadt 1, Ostvorstadt 0, Bahnhofsviertel 0, Hafenvorstadt 0, PlatteW 0, PlatteO 0
+drogerie9          9         9         9        –        –         –  Altstadt 1, Nordvorstadt 4, Ostvorstadt 2, Bahnhofsviertel 0, Hafenvorstadt 1, PlatteW 0, PlatteO 1
+
+Weg je Viertel (Median / 90 % / max, Meter Fußweg):
+  bank         Altstadt 189/336/446 · Nordvorstadt 166/283/456 · Ostvorstadt 151/233/352 · Bahnhofsviertel 336/481/542 · Hafenvorstadt 125/202/251 · PlatteW 338/777/807 · PlatteO 399/655/686
+  automat      Altstadt 159/303/437 · Nordvorstadt 157/282/456 · Ostvorstadt 141/227/352 · Bahnhofsviertel 326/481/542 · Hafenvorstadt 114/187/226 · PlatteW 338/777/807 · PlatteO 399/655/686
+  post         Altstadt 258/456/618 · Nordvorstadt 253/405/613 · Ostvorstadt 224/358/534 · Bahnhofsviertel 429/635/723 · Hafenvorstadt 246/413/490 · PlatteW 459/777/807 · PlatteO 500/686/772
+  lebensmittel Altstadt 339/543/670 · Nordvorstadt 211/332/533 · Ostvorstadt 171/271/402 · Bahnhofsviertel 380/487/561 · Hafenvorstadt 238/356/414 · PlatteW 336/658/687 · PlatteO 368/663/759
+  apotheke     Altstadt 225/385/509 · Nordvorstadt 250/415/612 · Ostvorstadt 175/346/515 · Bahnhofsviertel 463/580/640 · Hafenvorstadt 237/419/537 · PlatteW 411/777/807 · PlatteO 498/714/781
+  arzt         Altstadt 147/230/311 · Nordvorstadt 135/226/355 · Ostvorstadt 138/248/352 · Bahnhofsviertel 148/272/347 · Hafenvorstadt 144/244/340 · PlatteW 388/774/804 · PlatteO 402/691/753
+  wache        Altstadt 657/926/1089 · Nordvorstadt 822/1131/1349 · Ostvorstadt 430/683/918 · Bahnhofsviertel 347/481/587 · Hafenvorstadt 1015/1320/1471 · PlatteW 1352/1669/1698 · PlatteO 1397/1679/1775
+  haltestelle  Altstadt 428/699/805 · Nordvorstadt 352/864/1083 · Ostvorstadt 356/587/822 · Bahnhofsviertel 172/255/323 · Hafenvorstadt 225/389/539 · PlatteW 387/694/724 · PlatteO 368/684/780
+  zahnarzt     Altstadt 128/212/343 · Nordvorstadt 134/268/402 · Ostvorstadt 145/218/302 · Bahnhofsviertel 137/237/328 · Hafenvorstadt 150/228/274 · PlatteW 388/774/804 · PlatteO 397/649/738
+
+Läden je 1 000 Bewohner (offene Läden, 474): Altstadt 9.3, Nordvorstadt 5.0, Ostvorstadt 4.7, Bahnhofsviertel 2.0, Hafenvorstadt mit der Meile 8.7, Platte West 3.4, Platte Ost 3.3
+Eckläden (Zahl/Soll): Altstadt 3/3 · Nordvorstadt 8/8 · Ostvorstadt 2/4 · Hafenvorstadt 1/1
+Wohngebietszentrum Platte (je Art Zahl): PlatteW lebensmittel 1, bank 1, post 1, apotheke 1, baeckerei 1, fleischer 1, kneipe 1, friseur 2 · PlatteO lebensmittel 2, bank 1, post 1, apotheke 1, baeckerei 1, fleischer 1, kneipe 1, friseur 2
+Telefonzellen ohne Halteplatz bis 40 m: 0 (dazu 13 in Plattenhöfen, Wahl WD20)
+Neue Lebensmittelmärkte, Erdgeschoss des Vorderhauses (Soll ab 500 m², WD51): L385 759, L386 613, L387 566, L388 528, L389 973, L390 723, L391 640, L392 673, L393 545, L394 545, L395 754, L396 512, L397 561
+Neue Läden im Haus bis 40 m vom Viertelrand (Läden am Rand / alle, Bewohner dort): Altstadt 0/43 (19 %) · Nordvorstadt 24/47 (18 %) · Ostvorstadt 4/21 (14 %) · Bahnhofsviertel 0/0 (29 %) · Hafenvorstadt 0/11 (43 %)
+Praxen bis 30 m vom Viertelrand (ohne Platte; Bewohner dort 16.9 %): arzt 3 von 41, zahnarzt 8 von 46, facharzt 8 von 55 · mit anderer Praxis unter 20 m: arzt 0 von 41, zahnarzt 0 von 46, facharzt 0 von 55 · Fachärzte je 1 000 in Ringen um den Markt: {'0–500 m': 1.06, '500–1000 m': 0.64, '1000–1500 m': 0.69, '1500–2000 m': 0.0}
+Stellen ohne Platz: 9 – supermarkt Altstadt (Karten-Chat: größere Häuser an der Hauptlage – kein Haus ab 500 m² Erdgeschoss an Haupt-/Sammelstraße mit Abstand (1 freie Stellen nur in kleineren Häusern)), supermarkt Altstadt (Karten-Chat: größere Häuser an der Hauptlage – kein Haus ab 500 m² Erdgeschoss an Haupt-/Sammelstraße mit Abstand (1 freie Stellen nur in kleineren Häusern)), supermarkt Altstadt (Karten-Chat: größere Häuser an der Hauptlage – kein Haus ab 500 m² Erdgeschoss an Haupt-/Sammelstraße mit Abstand (1 freie Stellen nur in kleineren Häusern)), supermarkt Nordvorstadt (Karten-Chat: größere Häuser an der Hauptlage – kein Haus ab 500 m² Erdgeschoss an Haupt-/Sammelstraße mit Abstand (7 freie Stellen nur in kleineren Häusern)), supermarkt Nordvorstadt (Karten-Chat: größere Häuser an der Hauptlage – kein Haus ab 500 m² Erdgeschoss an Haupt-/Sammelstraße mit Abstand (7 freie Stellen nur in kleineren Häusern)), supermarkt Nordvorstadt (Karten-Chat: größere Häuser an der Hauptlage – kein Haus ab 500 m² Erdgeschoss an Haupt-/Sammelstraße mit Abstand (7 freie Stellen nur in kleineren Häusern)), supermarkt Hafenvorstadt mit der Meile (Karten-Chat: größere Häuser an der Hauptlage – kein Haus ab 500 m² Erdgeschoss an Haupt-/Sammelstraße mit Abstand (4 freie Stellen nur in kleineren Häusern)), eckladen Ostvorstadt (keine freie Ecke an einer Wohnstraße 150 m von Lebensmitteln), eckladen Ostvorstadt (keine freie Ecke an einer Wohnstraße 150 m von Lebensmitteln)
+Wohlhabende: 255 Häuser, 4083 Bewohner, je Viertel {'Altstadt': 94, 'Nordvorstadt': 77, 'Ostvorstadt': 84}, je Bausatz {'Giebelhaus': 87, '?': 15, 'Gründerzeit': 102, 'Siedlungshaus': 51}, Bewohner je Haus (Median) 11
+
+Vergleich mit den kreisfreien Städten Brandenburgs 1993 (HGZ-3/93 Tab. 3.4/4.5, auf 81854 Bewohner umgerechnet; kein Soll):
+  Gruppe                                               Brandenbur     Cottbus  Frankfurt      Potsdam  · Spiel
+  52.1 Waren verschiedener Art (auch Kauf-/Warenhäuser – im Spiel keine)         53          36          47          46  ·   38
+  52.2 Fach-Eh. Nahrungsmittel, Getränke, Tabak – mit Kiosken         55          37          32          44  ·   39
+  52.2 dieselbe Gruppe ohne Kioske (Kiosk ist Tabak, Zeitschriften, Getränke zugleich)         55          37          32          44  ·    6  (unter allen vier)
+  52.3 Apotheken, med. Artikel, Drogerie                       25          23          20          24  ·   27  (über allen vier)
+  52.4 sonstiger Facheinzelhandel                             161         209         172         148  ·   78  (unter allen vier)
+  52.5 Antiquitäten, Gebrauchtwaren                             2           2           2           2  ·   11  (über allen vier)
+  52.1–52.5 Einzelhandel in Verkaufsräumen                    296         308         274         265  ·  193  (unter allen vier)
+  55.1 Hotels, Gasthöfe, Pensionen                              4           5           7           6  ·    1  (unter allen vier)
+  55.3 Restaurants, Cafés, Eisdielen, Imbiss                   82          75          46          72  ·   48
+  55.4 Schankwirtschaften, Bars, Diskotheken                   28          27          17          18  ·   47  (über allen vier)
+
+Vergleich mit dem Land Brandenburg 1993 (HGZ-3/93, Arbeitsstätten nach eigenem Schwerpunkt; kein Soll – Land mit Dörfern, Stadt mit Umland):
+  Einzelhandel gesamt (52; Spiel ohne Handwerk und Dienste) Land 1 je    190  →  431.8 erwartet  · Stadt  193  (45 %)
+  Lebensmittel mit Schwerpunkt (52.11)   Land 1 je   1261  →   64.9 erwartet  · Stadt   38  (59 %)
+  Fleisch (52.22, ohne Handwerk – Spiel mit Handwerk) Land 1 je   5570  →   14.7 erwartet  · Stadt   22  (150 %)
+  Getränke (52.25)                       Land 1 je   2024  →   40.4 erwartet  · Stadt    5  (12 %)
+  Apotheken (52.31)                      Land 1 je   7913  →   10.3 erwartet  · Stadt   18  (175 %)
+  Drogerie (52.33.2)                     Land 1 je   9039  →    9.1 erwartet  · Stadt    9  (99 %)
+  Bekleidung (52.42)                     Land 1 je   1886  →   43.4 erwartet  · Stadt   40  (92 %)
+  Schuhe und Lederwaren (52.43)          Land 1 je   5486  →   14.9 erwartet  · Stadt   12  (81 %)
+  Elektro, Rundfunk, TV (52.45)          Land 1 je   3956  →   20.7 erwartet  · Stadt    6  (29 %)
+  Bücher (52.47.2)                       Land 1 je  22087  →    3.7 erwartet  · Stadt    4  (108 %)
+  Tabak, Zeitschriften, Trinkhallen (52.26 + 52.47.3 + 55.40.4) Land 1 je  11092  →    7.4 erwartet  · Stadt   33  (446 %)
+  Blumen, Pflanzen, Zoo (52.48.3)        Land 1 je   3831  →   21.4 erwartet  · Stadt    9  (42 %)
+  Uhren, Schmuck (52.48.5)               Land 1 je  10763  →    7.6 erwartet  · Stadt    2  (26 %)
+  Fahrräder (52.48.7, laut Rechercheur mit Sportartikeln; WZ-Gliederung nicht geprüft) Land 1 je   8439  →    9.7 erwartet  · Stadt    0  (0 %)
+  Spielwaren (52.48.6)                   Land 1 je  12700  →    6.4 erwartet  · Stadt    0  (0 %)
+  Antiquitäten, Gebrauchtwaren (52.5)    Land 1 je  47037  →    1.7 erwartet  · Stadt   11  (647 %)
+  Tankstellen (50.5; nur Arbeitsstätten des Handels – Agenturtankstellen der Mineralölfirmen vermutlich nicht alle; Zahl unplausibel niedrig) Land 1 je  15975  →    5.1 erwartet  · Stadt    2  (39 %)
+  Restaurants mit Bedienung (55.30.1)    Land 1 je   1280  →   64.0 erwartet  · Stadt    1  (2 %)
+  Schankwirtschaften (55.40.1)           Land 1 je   2688  →   30.5 erwartet  · Stadt   46  (151 %)
+  Cafés (55.30.3)                        Land 1 je  11339  →    7.2 erwartet  · Stadt   12  (167 %)
+  Imbisshallen (55.30.5)                 Land 1 je   2560  →   32.0 erwartet  · Stadt   35  (109 %)
+  Diskotheken, Tanzlokale (55.40.3)      Land 1 je  30602  →    2.7 erwartet  · Stadt    1  (37 %)
+  Hotels, Gasthöfe, Pensionen (55.1)     Land 1 je   7299  →   11.2 erwartet  · Stadt    1  (9 %)
+
+Quellen der Sollwerte:
+  bank: Bankstellen neue Länder 2000: 2 455 EW je Bankstelle (Bundesbank, Bankstellenbericht 2000, S. 6); Ziel Bundesgebiet Ende 1996 44 011 Zweigstellen ohne Postbank = 1 je 1 863 (Monatsbericht März 1998, S. 37); Weg: Nahversorgung 500–1 000 m (Thünen 2013) als eigene Wahl übertragen
+  automat: 37 600 Geldautomaten Ende 1996 = 1 je 2 181 EW (Bundesbank Monatsbericht März 1998, S. 37; BIS CPSS Figures 1996, Tab. 6); Weg wie Bank (eigene Wahl)
+  post: Ende 1996 rund 17 000 Filialen = 1 je 4 824 EW (BT-Drs. 13/6556); Untergrenze Planziel 12 000 = 1 je 6 833 (ebd.); Weg: 2 000-m-Regel (BT-Drs. 13/6687), hier als Fußweg
+  lebensmittel: Kaufhalle je Einwohner: Rostock-Südstadt 5 Kaufhallen für 17 000 EW = 1 je 3 400 (Magisterarbeit Südstadt 2002, S. 15/23), Berlin-Fennpfuhl 5 für 50 000 = 1 je 10 000 (Untergrenze); Weg: Durchschnitt höchstens 500 m (LWL Nahversorgung 2010), 500–1 000 m (Thünen 2013)
+  apotheke: 21 119 Apotheken 1995 = 1 je 3 873 EW (ABDA ZDF 2024); Rostock 1997 0,2 je 1 000 = 1 je 5 000 (Sozialatlas Rostock, Karte II.3.3); Weg eigene Wahl
+  arzt: 45 687 niedergelassene Allgemein- und praktische Ärzte 31.12.1996 = 1 je 1 795 EW (Bundesärztekammer, Ärztestatistik 1996)
+  wache: Hessen nach 2001: 36 Reviere und 80 Stationen für rund 6,1 Mio. EW ≈ 1 Revier oder Station je 52 000 (bpb APuZ „Deutsche Länderpolizeien“; Einwohnerzahl geschätzt) – schwache Quelle, Ost-Zahl nicht gefunden
+  telefon: 165 100 öffentliche Telefone 1994 = 1 je 495 EW (BT-Drs. 13/5262); „mehr als 160 000“ Mitte der 90er = 1 je 510 (Statista 4415, polizei_daten.py)
+  haltestelle: Fahrgäste laufen ungern mehr als 800 m (Sonnleitner 2014, Uni Stuttgart, Literaturauswertung); VDV-Richtwerte nicht gefunden
+  kirche: keine Zahl je Einwohner gefunden (nur gezählt)
+  grundschule: Thüringen 1996/97 660 Grundschulen, rund 1 je 3 760 EW (Thüringer Landesamt für Statistik, Monatsheft 6/1997; Einwohnerzahl geschätzt)
+  klamotten: Bekleidung Brandenburg 1993: 1 190 Arbeitsstätten = 1 je rund 2 130 EW (HGZ-1/93 „Unternehmen“, Tab. 3.1, Spalte Arbeitsstätten nach dem Zweig des Unternehmens; HGZ-3/93 nach eigenem Schwerpunkt: 1 347, Landvergleich unten); volle Dichte, weil die Kundschaft aus dem Umland mitkauft (Antwort d des Projektinhabers)
+  schuhe: Schuhe und Lederwaren Brandenburg 1993: 357 = 1 je rund 7 100 EW (HGZ-1/93, Tab. 3.1, Spalte Arbeitsstätten nach dem Zweig des Unternehmens; HGZ-3/93: 463); volle Dichte wie Bekleidung
+  reisebuero: „In beiden Teilen Deutschlands kommen etwa 6100 Einwohner auf ein Reisebüro“ (Nationalatlas Bundesrepublik Deutschland Bd. 10, S. 124–127, IfL, um 1999/2000, Karten Stand 1998; keine amtliche Statistik)
+  fleischer: Untergrenze: Einzelhandel mit Fleisch, Fleischwaren Brandenburg 30.04.1993: 456 Arbeitsstätten = 1 je rund 5 570 EW (LDS Brandenburg, HGZ-3/93, Tab. 3.1, WZ 52.22; Texterkennung, von zwei Lesern gleich gelesen; ohne Ladengeschäfte des Fleischerhandwerks – Nürnberg HGZ 1993 Kap. 2; Einwohner 2,54 Mio. angesetzt). Ziel = Handel + Handwerk: dazu 22 100 Meisterbetriebe 1996 = 1 je rund 3 700 (Bund, ohne Filialen, auf den Osten übertragen; heimischelandwirtschaft.de ohne eigene Quellenangabe – schwache Quelle) → zusammen 1 je rund 2 230 (Summe beider Zählungen; Richtung der Abweichung unbelegt: ohne Filialen eher zu niedrig, Bundeszahl im Osten eher zu hoch). Der Generator setzt 1 je 3 700 (WD38)
+  buchladen: Einzelhandel mit Büchern und Fachzeitschriften Brandenburg 1993: 115 Arbeitsstätten = 1 je rund 22 100 EW (LDS Brandenburg, HGZ-3/93, Tab. 3.1, WZ 52.47.2; Texterkennung, über die Summe 52.47 = 234 + 115 + 105 = 454 geprüft; Einwohner angesetzt)
+  optiker: nur gezählt: Zahl der Augenoptiker 1996 nicht gefunden; die Sammelzeile WZ 52.48.4 (feinmech. und opt. Erzeugnisse, Computer u. ä., Brandenburg 1993: 173 = 1 je 14 700) ist keine Obergrenze, weil Optiker Handwerk sind und die Zählung Läden des Handwerks nicht sicher erfasst (zweiter Prüfer, Befund 14)
+  zahnarzt: Richtwert: 1 667 Zahnärzte in freier Praxis Brandenburg 2000 = 1 je rund 1 560 EW (LDS Brandenburg, Statistischer Bericht A IV 1 – j/00, Tab. 11; Texterkennung; Einwohner 2,60 Mio. angesetzt), für 1996 übernommen (WD39); Vergleich 1996: 1 854 berufstätige Zahnärzte einschließlich angestellter (ebd. Tab. 4) = 1 je 1 370; Weg wie Hausarzt (eigene Wahl WD23)
+  facharzt: Richtwert: Brandenburg 2000: 3 320 Ärzte in freier Praxis, davon 1 092 Allgemeinmedizin und 310 praktische Ärzte – Rest 1 918 = 1 je rund 1 357 EW (LDS Brandenburg, A IV 1 – j/00; Texterkennung; Rest eigene Rechnung, enthält Ärzte ohne Gebiet), für 1996 übernommen (WD39); Vergleich Bund 31.12.1996: 66 973 = 1 je 1 225 (Dt. Ärzteblatt, Ärztestatistik 1996); ohne die angestellten Ärzte des Gesundheitszentrums
+  poliklinik: Brandenburg 2001: 31 Gesundheitszentren (Nachfolger der Polikliniken, § 311 SGB V) mit 141 angestellten Ärzten = 1 je rund 84 000 EW (Dt. Ärzteblatt 43/2001, „Gesundheitszentren: Vom Auslaufmodell zur Alternative“; sinngemäß gelesen; Einwohner angesetzt); Ziel: neue Länder 1993 noch 343 Einrichtungen (Ärzte Zeitung 02.10.2015) = 1 je rund 45 000 (Einwohner 15,5 Mio. angesetzt) – die Zahl fiel bis 2001, 1996 lag sie dazwischen
+  drogerie9: Drogerie nach eigenem Schwerpunkt: Land Brandenburg 1993 1 je 9 039 (HGZ-3/93 „Arbeitsstätten“, Tab. 3.1, WZ 52.33.2: 281) → 9 (WD48; der Kern trüge rund 18 – nur Gegenprobe, keine Zahl); die Zeile „drogerie“ (HGZ-1/93, 1 je 13 000) bleibt als Untergrenze
+
+BEFUNDE: 2
+  - grundschule: 0 Stellen, Soll mindestens 22 (Ziel 22)
+  - eckladen Ostvorstadt: 2 Stellen, Soll mindestens 4 (1 je 4000 Bewohner)

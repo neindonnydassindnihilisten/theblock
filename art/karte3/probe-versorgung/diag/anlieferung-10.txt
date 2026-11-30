@@ -1,0 +1,26 @@
+L001 baumarkt  kand 4 nicht_wohn 4 sammel+sammel
+L003 getraenkemarkt  kand 13 nicht_wohn 13 sammel+sammel
+L010 kaufhalle  kand 17 nicht_wohn 17 sammel+sammel
+L011 discounter  kand 12 nicht_wohn 12 sammel+sammel
+L012 discounter  kand 20 nicht_wohn 20 sammel+sammel
+L019 supermarkt  kand 0 nicht_wohn 0 
+L031 supermarkt  kand 0 nicht_wohn 0 
+L032 supermarkt  kand 0 nicht_wohn 0 
+L228 getraenke  kand 12 nicht_wohn 0 wohn+wohn
+L229 getraenke  kand 9 nicht_wohn 0 wohn+wohn
+L230 getraenke  kand 1 nicht_wohn 0 wohn+wohn
+L231 getraenke  kand 3 nicht_wohn 0 wohn+wohn
+L385 supermarkt  kand 9 nicht_wohn 0 wohn+wohn
+L386 supermarkt  kand 3 nicht_wohn 0 wohn+wohn
+L387 supermarkt  kand 22 nicht_wohn 20 sammel+sammel,wohn+wohn
+L388 supermarkt  kand 10 nicht_wohn 3 wohn+wohn,sammel+sammel
+L389 supermarkt  kand 8 nicht_wohn 0 wohn+wohn
+L390 supermarkt  kand 5 nicht_wohn 5 sammel+sammel
+L391 supermarkt  kand 11 nicht_wohn 0 wohn+wohn
+L392 supermarkt  kand 6 nicht_wohn 0 wohn+wohn
+L393 supermarkt  kand 11 nicht_wohn 0 wohn+wohn
+L394 supermarkt  kand 12 nicht_wohn 0 wohn+wohn
+L395 supermarkt  kand 24 nicht_wohn 24 sammel+sammel
+L396 supermarkt  kand 0 nicht_wohn 0 
+L397 supermarkt  kand 10 nicht_wohn 0 wohn+wohn
+Lkw-Läden 25 ohne Platzpaar außerhalb Wohnstraße 16

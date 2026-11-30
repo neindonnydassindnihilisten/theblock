@@ -103,7 +103,7 @@ function szene(ziel, saat, mitWagen = true, beob = true, spaet = false) {
         if (p) { const dp = Math.hypot(p.x - W.spieler.x, p.y - W.spieler.y); if (dp < 109.5 || dp > 230.5) M.erz_fern.push(g.laden + ' ' + Math.round(dp) + ' m'); } } else { p = lw.mitte(g); M.direkt++; }
       const mass = MASS[LKW.has(L.art) ? 'lkw' : 'transporter']; if (g.laenge !== mass[0] || g.breite !== mass[1] || g.hoehe !== mass[2]) M.mass_falsch.push(g.laden + ': ' + [g.laenge, g.breite, g.hoehe].join(' × '));
       if (!p) M.haengt.push(g.laden + ': erschienen ohne Auto');
-      else if (sicht(p, W.spieler)) M.im_bild.push(g.laden + ' ' + g.zustand + ' ' + Math.round(Math.hypot(p.x - W.spieler.x, p.y - W.spieler.y)) + ' m');
+      else if (sicht(p, W.spieler)) { M.im_bild.push(g.laden + ' ' + g.zustand + ' ' + Math.round(Math.hypot(p.x - W.spieler.x, p.y - W.spieler.y)) + ' m'); const b0 = W.spieler.blick; W.spieler.blick -= (r % 1800 === 0 && !spaet) ? Math.PI / 2 : 0; console.log('DIAG L4', g.laden, 'r', r, 'r%1800', r % 1800, 'sichtbar mit Blick vor der Drehung', sicht(p, W.spieler), 'szene', ziel.L.id); W.spieler.blick = b0; }
       // Plätze vor dem Laden; Lkw auf zwei benachbarten Plätzen derselben Richtung
       for (const id of g.plaetze) { const q = PL.get(id); if (!q || Math.hypot(q.x - t[0], q.y - t[1]) > PARK_MAX + 0.01) M.park_fern.push(g.laden + ' ' + id); }
       const sollN = LKW.has(L.art) ? 2 : 1; if (sollN === 2) M.lkw_wagen++; if (g.plaetze.length !== sollN) M.lkw_falsch.push(g.laden + ': ' + g.plaetze.length + ' Plätze statt ' + sollN);
