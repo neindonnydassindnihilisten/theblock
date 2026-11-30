@@ -117,7 +117,7 @@ if (will('W1')) {
   let pz = 0, zfalsch = 0, mfalsch = 0; const zbsp = []; { const SP = N0.richtungen.flatMap(r => r.spuren.map(s => s.p)), ZP = new K3.Zufall(77);
     for (let i = 0; i < SOLL.w_punkte; i++) { const P = SP[ZP.ganz(SP.length)], q = punkt(P, ZP.zahl() * llen(P)), eig = zonen_bei(q.x, q.y), kern = T.zonen(q.x, q.y); pz++;
       if (JSON.stringify([...eig].sort()) !== JSON.stringify([...kern].sort())) { zfalsch++; if (zbsp.length < 3) zbsp.push('(' + q.x.toFixed(0) + ', ' + q.y.toFixed(0) + '): Kern ' + kern.join('/') + ' statt ' + eig.join('/')); }
-      for (const kl of ['gross', 'chef', 'besonders']) for (const h of [2, 13]) { const m = T.waehle(kl, q.x, q.y, { stunde: h, werktag: true, fenster: h >> 1 }, Z, {}); if (m && !darf(EL.get(m.id), q.x, q.y, h)) { mfalsch++; if (zbsp.length < 5) zbsp.push(m.id + ' bei (' + q.x.toFixed(0) + ', ' + q.y.toFixed(0) + ') ' + h + ' Uhr'); } } } }
+      for (const kl of ['gross', 'chef', 'besonders']) for (const h of [2, 13]) { const m = T.waehle(kl, q.x, q.y, { stunde: h, werktag: true, fenster: h >> 1 }, Z, {}); if (m && (!EL.get(m.id) || !darf(EL.get(m.id), q.x, q.y, h))) { mfalsch++;   /* AUSBAU-B Lauf 15: ein Modell, das die eigene Liste nicht kennt (ausgeschlossen, z. B. Linienbus), ist nicht erlaubt – vorher brach der Test ab (Gegenprobe T08 „lädt nicht“) */ if (zbsp.length < 5) zbsp.push(m.id + ' bei (' + q.x.toFixed(0) + ', ' + q.y.toFixed(0) + ') ' + h + ' Uhr'); } } } }
   if (zfalsch || mfalsch) f.push('an ' + zfalsch + ' von ' + pz + ' Punkten der Spuren rechnet der Kern eine andere Zone, ' + mfalsch + ' Modelle dort nicht erlaubt – z. B. ' + zbsp.join('; '));
   t.push('Punkte auf Spuren: ' + pz + ', Zone falsch ' + zfalsch + ', Modell falsch ' + mfalsch);
   const nie = ELIG.filter(m => !gesehen.has(m.id)).map(m => m.id);
@@ -204,7 +204,14 @@ if (will('W3')) {
   const T = welt(9, 12, { faktor: 0, sicht: () => true }), S = T.V.N.richtungen.find(r => ['haupt', 'sammel'].includes(r.kl) && !r.einspurig && r.spuren[0].l > 120), sid = S ? 'S' + S.id + '_' + S.spuren[0].i : null;
   if (!sid) f.push('Fall leer: keine lange Hauptstraße'); else { const b = T.V.neu(sid, 40, { v: 0, klasse: 'normal' });
     const lang = T.V.platzFrei(sid, 40 + 12 + 4, 0, 12), kurz = T.V.platzFrei(sid, 40 + 12 + 4, 0, 4.5); T.V.entferne(b);
-    if (lang) f.push('platzFrei: ein 12-m-Wagen darf 16 m vor einem stehenden entstehen (Heck 4 m vor dessen Nase)'); if (!kurz) f.push('platzFrei: ein 4,5-m-Wagen darf 16 m vor einem stehenden nicht entstehen (zu streng)'); }
+    if (lang) f.push('platzFrei: ein 12-m-Wagen darf 16 m vor einem stehenden entstehen (Heck 4 m vor dessen Nase)'); if (!kurz) f.push('platzFrei: ein 4,5-m-Wagen darf 16 m vor einem stehenden nicht entstehen (zu streng)');
+    // AUSBAU-B Anfang (Lauf 15, 30.11.2026; Gegenprobe T20 blieb seit B2 grün: die Szene oben fängt schon die 9-m-Freiheit an Mitte und Heck (B2) – der Abstand vor dem Heck nach dem Tempo
+    // des Hinteren (8 m + 2,5 s × Tempounterschied, verkehr.js platzFrei) war nicht eigens geprüft). Hinter der Stelle fährt ein Wagen mit 10 m/s: Abstand nach dem Heck 8 + 25 = 33 m.
+    // Heck 28 m vor seiner Nase: ein 12-m-Wagen darf so nicht entstehen; ein 4,5-m-Wagen mit der Nase an derselben Stelle (Heck 35,5 m davor) schon.
+    const c = T.V.neu(sid, 40, { v: 10, klasse: 'normal' }), lang2 = T.V.platzFrei(sid, 40 + 28 + 12, 0, 12), kurz2 = T.V.platzFrei(sid, 40 + 28 + 12, 0, 4.5); T.V.entferne(c);
+    if (lang2) f.push('platzFrei: ein 12-m-Wagen darf mit dem Heck 28 m vor einem Wagen mit 10 m/s entstehen (Soll 33 m)'); if (!kurz2) f.push('platzFrei: ein 4,5-m-Wagen darf mit dem Heck 35,5 m vor einem Wagen mit 10 m/s nicht entstehen (zu streng)');
+    // AUSBAU-B Ende
+  }
   pruef(P_('W3'), !f.length, f.length ? f : [LANG.lang + ' lange Wagen (alle auf großen Straßen, Ziele groß, auch unterwegs), ' + LANG.ausgeparkt + ' ausgeparkt (alle bis ' + SOLL.park_max_m + ' m), Platz beim Erzeugen frei, Heck auf der Spur; ' + LANG.ohne_ziel]);
 }
 

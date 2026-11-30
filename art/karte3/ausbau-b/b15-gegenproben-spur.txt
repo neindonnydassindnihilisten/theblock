@@ -1,0 +1,12 @@
+# Lauf 15 (30.11.2026, 09:06–10:1x): Gegenproben der Spur-B-Prüfungen am Kern B1h (429665ea; seit B1f/B1g/B1h nicht mehr ganz gelaufen, LB40/LB46), nacheinander, je node test/k3-<x>.cjs
+autoklau rc=0 dauer=758s ERGEBNIS: 16 von 16 Prüfungen, Gegenproben 88 von 88 rot
+schaden rc=0 dauer=291s ERGEBNIS: 12 von 12 Prüfungen, Gegenproben 60 von 60 rot
+rennen rc=0 dauer=228s ERGEBNIS: 12 von 12 Prüfungen, Gegenproben 77 von 77 rot
+autohaendler rc=0 dauer=162s ERGEBNIS: 12 von 12 Prüfungen, Gegenproben 74 von 74 rot
+wagentypen rc=1 dauer=1447s ERGEBNIS: 5 von 6 Prüfungen, Gegenproben 29 von 31 rot (NICHT rot: T08 Linienbus nicht ausgeschlossen; T20 Platz beim Erzeugen für 4,5 m)
+
+## wagentypen: T08 und T20 (beide seit B2 offen, b1e-b2-zweiter-pruefer.md Befund 5) – verstanden und Prüfung geschärft (Kern unverändert)
+- T08 „lädt nicht“: nicht der Kern – W1 brach ab (TypeError in darf(): der Kern wählte den ausgeschlossenen Linienbus, die eigene Liste kennt ihn nicht). Behoben: ein unbekanntes Modell zählt als nicht erlaubt. Danach --nur W1: ROT W1.
+- T20 (Platz beim Erzeugen nur für 4,5 m): die Szene in W3 (stehender Wagen 4 m hinter dem Heck) fängt schon die 9-m-Freiheit an Mitte und Heck (B2) – der Abstand nach dem Tempo des Hinteren war nicht eigens geprüft. Neue Szene in W3: Hinterer mit 10 m/s, Heck des 12-m-Wagens 28 m vor dessen Nase (Soll 33 m) → nein; 4,5-m-Wagen (Heck 35,5 m davor) → ja. Unveränderter Kern --nur W3: ROT „“; T20: ROT W3.
+- node test/k3-wagentypen.cjs --ohne-gegenproben nach der Änderung:
+ERGEBNIS: 6 von 6 Prüfungen
