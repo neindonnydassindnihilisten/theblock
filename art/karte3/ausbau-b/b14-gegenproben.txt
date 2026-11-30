@@ -14,3 +14,11 @@ ohne den Stehenden zu streifen; der Stehende kann nicht nach vorn, ohne den Vord
 vorher wartet oder nicht. Das Hindernis ändert nichts (gleiche Zahlen für 3/6/10 s): der Nachbar wartet ohnehin nach B1f. Im Langlauf (N5) entsteht diese Lage nicht (B1h).
 Folge: die Regel „Vordere wartet auf einen stehenden Hinteren“ verschiebt nur den Zeitpunkt; die Frage dahinter ist (b)/(B1h 4) „Patts mit Berührung lösen“ (W67: so lassen).
 Der Entwurf N16 ist rot am Kern (genau diese Patts) und wurde deshalb nicht eingecheckt (der Zweig bleibt grün; die Prüfung würde eine Frage des Projektinhabers entscheiden).
+
+## Nebenbefund: N15 mit langem Warten (Lauf 14, 03:0x; Kopie der Prüfung mit n15_los 20/30 s statt 3/6/10 s, nicht eingecheckt)
+Am Kern 429665ea: 422 Fälle, 228 Schritte mit Berührung (Kern 228), alle in den Fällen „los nach 30 s“ (z. B. Richtung 96/97/100, 12/4,4 m, vor 0 und 3 m); ohne Regel 114 Fälle mit Berührung.
+Ablauf: der lange Wagen wartet (Hindernis vor ihm) und ragt am Knick in die Nachbarspur; der Nachbar hält hinter ihm (B1f/B1h), beide stehen über die Geduld, Regel 8 gibt den Nachbarn frei,
+und der fährt am stehenden langen Wagen vorbei durch dessen Kasten. Bis 20 s Warten keine Berührung (die Geduld reicht, oder der lange Wagen fährt vorher).
+Das ist dieselbe Frage wie (b)/(B1h 4) „Patts nach Regel 8 mit Berührung lösen“: B1g hat „In einen Stehenden fährt keiner“, B1f-Regel 8 nicht. Mit dieser Bedingung bliebe ein echtes Patt
+(N14) stehen, bis Regel 18 nach 45 s ungesehen aufräumt – N14 verlangt heute, dass einer fährt (Berührungen beim Lösen gezählt, nicht verboten). Nicht geändert (W67: so lassen);
+als Kipp-Möglichkeit im Kurzstand.
