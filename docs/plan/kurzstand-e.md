@@ -1,46 +1,72 @@
-# Kurzstand Spur E – Innenräume (Fassung 1, Lauf 1, 29./30.11.2026)
+# Kurzstand Spur E – Innenräume (Fassung 2, Lauf 3, 30.11.2026)
 
-Zweig `claude/ausbau-innen` ab `f9005ac`. Auftrag `2026-11-29-2319-ausbau-e`. Sperre `docs/plan/auto-lauf-e.json`. Bauzettel `bauzettel-innen-ab.md` (mit Abschnitt 6: zweiter Prüfer), Wahlen `wahlen-e.md` (W1–W17), Lehren `lehren-e.md` (LE1–LE3).
+Zweig `claude/ausbau-innen` ab `f9005ac`. Aufträge `2026-11-29-2319-ausbau-e` (Lauf 1: E1, E2) und `2026-11-30-0126-ausbau-e-nacht` (Lauf 2 und 3: Nachtarbeit). Sperre `docs/plan/auto-lauf-e.json`. Bauzettel `bauzettel-innen-ab.md` (Abschnitte 1–14), Wahlen `wahlen-e.md` (W1–W42), Lehren `lehren-e.md` (LE1–LE12), Befunde der zweiten Prüfer `art/karte3/innen/pruefer2-*.txt`. Alles nur hinter `INNEN=1`, Namen und Aussehen nur Platzhalter-Kästen, keine Bilder.
 
-## Stand
-- **E1 Betreten und Verlassen** – gebaut und geprüft: nahtlos (Kesselhaus: durch die Tür hinein, Dach und alles über Fußhöhe + 2,6 m blenden von oben und isometrisch aus, Kamera bleibt) und mit Schnitt (Laden: 0,3 s Blende, Raum 400 m über der Tür, zurück 1,6 m vor derselben Tür mit Blick nach draußen). Sichten innen: 1 von oben, 2 Schulter, 3 Brust, **5 isometrisch (neu)**. Kern `src/k3/innen.js`.
-- **E2 Zwei Räume im Grauraum** – gebaut und geprüft: Kesselhaus (Vorraum, Tor, Halle mit Dampfmaschine und Schwungrad, Lagerplatz mit 6 Stellflächen, umlaufende Empore 6 m mit Geländer und Säulen, Treppe 31°, Wohnbereich in der Ecke rechts hinten an der Fensterwand des Flügels mit zwei Fenstern, Schalttafeln, Stützen) und Vorlage „Laden mit Hinterzimmer“ auf L119 (Juwelier): Tresen, Kasse, Vitrinen, Regale, Kunden, Personal, Hinterzimmer mit Tresorplatz, stiller Alarm unter dem Tresen. Vorlagen als Daten in `daten/innen/*.json`.
-- Prüfung `test/k3-innen.cjs` 8/8 (`art/karte3/innen/innen-test.txt`), Gegenproben `test/k3-innen-mutationen.cjs` (`art/karte3/innen/innen-gegenproben.txt`), Weltprüfung `test/k3-innen-welt.cjs` 7/7 (`art/karte3/innen/innen-welt-test.txt`, Bilder `art/karte3/innen/welt-*.png`). Ausgangswert vor dem Kern: 0/8 (`innen-ausgangswert.txt`).
-- **Byte-gleich ohne Schalter:** Hauptspieldatei aus `haeuser_probe.py` neu gebaut = `dist/der-block-karte3.html` = Stand `f9005ac`; Gamedesign-Probe neu gebaut = Datei im Zweig. `tools/welt_motor.html` unverändert (W1).
+## Stand (fertig und geprüft)
+- **E1 Betreten und Verlassen** (Lauf 1): nahtlos (Kesselhaus, Kneipe, Lagerhalle: durch die Tür, von oben und isometrisch alles über Fußhöhe + 2,6 m weg, Kamera bleibt) und mit Schnitt (Laden, Wohnungen, Garage, Keller: 0,3 s Blende, Raum 400 m über der Tür, zurück 1,6 m vor derselben Tür, Blick nach draußen). Sichten innen 1 von oben, 2 Schulter, 3 Brust, **5 isometrisch**. Kern `src/k3/innen.js`.
+- **E2 Zwei Räume** (Lauf 1): Kesselhaus (Halle, Dampfmaschine, Lagerplatz, umlaufende Empore 6 m mit Geländer, Treppe 31°, Wohnbereich, Schalttafeln) und „Laden mit Hinterzimmer“ auf L119 (Tresen, Kasse, Vitrinen, Kunden, Tresorplatz, stiller Alarm unter dem Tresen).
+- **N1 Vorlagen mit Schnitt** (Lauf 2): Baukasten `schnitt_raum`; Altbauwohnung G503, Plattenwohnung L1758_3, Garage/Werkstatt L238, Keller unter G2721, Laube (nur Vorlage – keine Laube in den Stadtdaten). Stellflächen je Zweck, **Fensterblick als Daten** (Straße mit Gegenfassade, Hof, Brandwand = Fehler).
+- **N2/N2b nahtlose Räume in gewöhnlichen Häusern** (Lauf 2): Kneipe G2004/L103 (mit Hausflur und eigener Haustür), Lagerhalle am Hafen H1/L333; drinnen werden isometrisch auch die Nachbarhäuser im Umkreis geschnitten.
+- **N4a Kamera an der Wand hebt sich** (Lauf 2, Frage 4 nach Vorschlag) und **N5 Wege drinnen** (Lauf 2) – in **Lauf 3 nach dem zweiten Prüfer neu gefasst**:
+  - B1 Nähte der Emporenplatten: die Figur fiel an einem Keil unter 1 mm 6 m tief → Platten tragen 1 cm über den Rand (W38).
+  - B2 Kamera: hebt sich nur 0,3 m über den Scheitel und mit 0,35 m unter der Decke (Räume ab 2,65 m, W36), Übergang 0,6 s, Gleiten 4 m/s, neu nach Sprung/Raumwechsel/`abbrechen` (W37), Emporen als Körper mit 3D-Abstand, Sicht nicht durch Wand oder Empore.
+  - B3 Wege: Netz je Raum (Raster 0,1 m, Spielraum, 5 mm Rand, Kanten in 1-cm-Schritten), stark zusammenhängende Teile mit Erreichbarkeit, Ende in der Fläche, Belegung, Start im Körper, Ziel ohne Höhe (W39, W40).
+  - B4 (selbst gefunden): der rechte Umlauf der Empore war seit Lauf 1 unerreichbar (Geländer über den Nähten) → Vereinigung geschlossen, ein Geländerstück und drei Säulen weniger (W41).
+- **Byte-gleich ohne Schalter:** `python3 tools/karte3/innen_bytegleich.py` (Hauptspieldatei und Gamedesign-Probe neu gebaut = Dateien im Zweig = `f9005ac`); `tools/welt_motor.html` unverändert (W1, sieben Haken per Textersatz in `innen_probe.py`).
 
-## Dateien (alle neu, außer welt3.py)
-`daten/innen/kesselhaus.json`, `daten/innen/laden-hinterzimmer.json` · `tools/karte3/innen_daten.py` → `art/karte3/innen/innen-daten.json` · `src/k3/innen.js` · `tools/karte3/innen_probe.py`, `tools/karte3/innen_motor.js` · `tools/karte3/welt3.py` (zwei Blöcke `AUSBAU-E Anfang/Ende`, nur `INNEN=1`) · `test/k3-innen*.cjs` · Probe `dist/der-block-karte3-probe-e.html` · `docs/plan/quellen.json` (System `innen`, R35 um `innen` ergänzt) · `docs/plan/auftraege.json` (Auftrag).
+## Prüfungen (alle grün am Stand dieses Laufs; Ergebnisse in `art/karte3/innen/*.txt`)
+| Prüfung | Inhalt | Ergebnis |
+|---|---|---|
+| `test/k3-innen.cjs` | I1–I8 Lauf 1 über alle Räume | 8/8 |
+| `test/k3-innen-vorlagen.cjs` | V0–V8 Schnitt-Vorlagen, Fensterblick | 9/9 |
+| `test/k3-innen-nahtlos.cjs` | N1–N8 Kneipe, Lagerhalle | 8/8 |
+| `test/k3-innen-naehte.cjs` | B1–B4 Nähte, Ränder, Empore ganz begehbar | 4/4 |
+| `test/k3-innen-kamera.cjs` | K1–K6 Kamera an der Wand, Folge, Prüfraum ohne Wangen, Sprung | 6/6 |
+| `test/k3-innen-wege.cjs` | W1–W10 mit eigenem Gänger (1 cm), eigenem kürzesten Weg, Prüfräumen, 1482 Zufallswegen | 10/10 |
+| Weltprüfungen (Playwright, echte Probe) | `k3-innen-welt` W0–W7, `k3-innen-vorlagen-welt` X0–X5, `k3-innen-nahtlos-welt` Y0–Y4 | 8/8, 6/6, 5/5 |
+| Gegenproben `*-mutationen.cjs` | je Zahl und Regel eine Änderung des Kerns oder der Daten | siehe Schlussstand |
+Ausgangswerte vor jeder Behebung: `*-ausgangswert*.txt` (Nähte 2/4 → 4/4, Kamera 2/4 → 6/6, Wege 3/8 bzw. 6/10 → 10/10).
+
+## Dateien
+Neu: `src/k3/innen.js` · `daten/innen/*.json` (9 Vorlagen) · `tools/karte3/innen_daten.py` → `art/karte3/innen/innen-daten.json` · `tools/karte3/innen_probe.py`, `innen_motor.js`, `innen_bytegleich.py` · `test/k3-innen*.cjs` · Probe `dist/der-block-karte3-probe-e.html`. Geändert: `tools/karte3/welt3.py` (zwei Blöcke `AUSBAU-E Anfang/Ende`, nur `INNEN=1`), `docs/plan/quellen.json` (System `innen`), `docs/plan/auftraege.json`.
 
 ## Befehle
-- Daten: `python3 tools/karte3/innen_daten.py` (1 s).
-- Probe: `INNEN=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json /tmp/arb-e --aus dist/der-block-karte3-probe-e.html` (30 s; braucht `shapely`).
-- Prüfen: `node test/k3-innen.cjs` (3 s) · `node test/k3-innen-mutationen.cjs` (6–8 min) · aus einem Arbeitsordner `node /home/claude/theblock/test/k3-innen-welt.cjs` (3 min).
+- Daten: `python3 tools/karte3/innen_daten.py` (1 s; braucht `shapely`).
+- Probe: `INNEN=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json /tmp/arb-e --aus dist/der-block-karte3-probe-e.html` (35 s).
+- Schnell: `node test/k3-innen.cjs`, `-vorlagen`, `-nahtlos`, `-naehte` (je unter 10 s), `-kamera` (1 min), `-wege` (70 s).
+- Gegenproben: `node test/k3-innen-*-mutationen.cjs` (Wege 25 min, Kamera 10 min, Lauf 1 8 min). Welt: aus einem Arbeitsordner `node /home/claude/theblock/test/k3-innen-welt.cjs` (und `-vorlagen-welt`, `-nahtlos-welt`, je 3–5 min).
+- Nach jedem Textersatz in JS: `node --check` (LE8) und den Ersatz selbst sperren, wenn er mit einem Kommentar mitten in einer Zeile endet (LE12).
 
 ## Schnittstelle für den Zusammenführ-Lauf (fremde Kerne hier nicht geändert)
-`const IN = K3.Innen.erstelle(daten)`; im Spiel liegt die Welt als `window.__innen`.
-- **Spielstand (A11a):** `IN.speichern()` → `{v:1, raum, x, z, y, blick}` (draußen `raum: null`); `IN.laden(stand)` → `{x, z, y, blick}` zum Setzen der Figur, kaputter Stand → vor die Tür, unbekannter Raum → `null`. Danach `IN.abbrechen()` und Figur setzen (`steht = y`).
-- **Polizei / Leute (polizei.js, npc.js):** `IN.spielerDrinnen()`, `IN.raum()`, `IN.zustand()` (`drinnen, raum, art, ebene, blende`), `IN.abonniere(fn)` mit `{art: 'betreten'|'verlassen', raum}` (wirkt in der nächsten Runde; Rückgabe = Abmelden), `IN.sichtFrei(ax, az, bx, bz, y)` (Wände sperren, Schnitt-Raum von draußen nie sichtbar). Vorschlag: Zeugen und Streifen prüfen `sichtFrei`, Fahndung „Spieler drinnen“ → Suche an der Tür.
-- **Überfall (A12b) und Heist (C7):** `IN.stellflaechen(raum, zweck)` – Kopien; Zwecke im Laden: `kasse`, `stiller_alarm`, `personal`, `kunde`, `auslage`, `tresor`, `lager`; Kesselhaus: `lager`, `bett`, `sitzen`, `tisch`, `kueche`, `frei`. Laden-Raum-Id `laden-hinterzimmer:L119` (Feld `laden` = Laden-Id aus `laeden.json`).
-- **Motor:** sechs Textstellen in `welt_motor.html` (Liste `HAKEN` in `innen_probe.py`); ändert eine andere Spur diese Zeilen, bricht der Bau der Probe mit „Haken … nicht genau einmal“ ab – dann den Haken nachziehen.
-- **Bekannt für den Zusammenführ-Lauf:** `test/k3-gesamt.cjs` G10 vergleicht alle Kerne in `src/k3/` mit einem alten Stand – `innen.js` erscheint dort als „geändert“, bis er in `SOLL.stand` eingetragen ist (hier nicht geändert, fremder Test).
+`const IN = K3.Innen.erstelle(daten)`; im Spiel `window.__innen`.
+- **Spielstand (A11a):** `IN.speichern()` → `{v:1, raum, x, z, y, blick}`; `IN.laden(stand)` → Lage zum Setzen (kaputt → vor die Tür, unbekannter Raum → null), danach `IN.abbrechen()` (setzt auch die Kamera-Folge zurück).
+- **Polizei / Leute:** `spielerDrinnen()`, `raum()`, `zustand()`, `abonniere(fn)` (`betreten`/`verlassen`, nächste Runde), `sichtFrei(ax, az, bx, bz, y)`.
+- **Überfall (A12b), Heist (C7), Leute drinnen:** `stellflaechen(raum, zweck)`; **Wege** `weg(raum, [x, z, y], [x, z, y?], {flaeche, zugang})` → Punkte `[x, z, y]` oder null; `wegZu(raum, zweck, [x, z, y], {belegt: [Ids]})` → `{id, weg}`. Achtung: Wege nehmen `[x, z, y]`, die Kamera `[x, y, z]` (Motor). Das Netz eines Raums entsteht beim ersten Weg (bis 0,75 s in der Lagerhalle, rund 14 MB) – für Spur A/C: beim Betreten oder in einer ruhigen Runde vorbauen.
+- **Kamera:** Motor-Teil ruft `kameraFolge(eye, ziel, kopf, r, dt)` (Sicht 2 zu Fuß).
+- **Motor:** sieben Textstellen in `welt_motor.html` (Liste `HAKEN` in `innen_probe.py`); ändert eine andere Spur sie, bricht der Bau mit „Haken … nicht genau einmal“ ab.
+- **Bekannt:** `test/k3-gesamt.cjs` G10 kennt `innen.js` noch nicht (fremder Test, hier nicht geändert). LE10 (Rundung macht Nähte) gehört als Ursache nach `ursachen.md` (fremde Datei).
 
 ## Lehren (Kurzform)
-LE1 Kommentar am Zeilenende schluckt Code (F59 wieder) · LE2 Riesenfläche im Dunst (Kacheln, Bild jeder Sicht ansehen) · LE3 Vergleich nur mit Entferntem, nie mit Hinzugefügtem · LE4 LE1 ein zweites Mal – nach jedem Textersatz sofort laden/prüfen. Bewährt: Prüfung zuerst mit Ausgangswert, Gegenproben je Zahl, zweiter Prüfer findet Prüflücken (Runde 1: 16 grüne Fehlervarianten, Runde 2: 2 – alle mit neuen Fällen gedeckt oder als gleichwertig belegt).
+LE1/4/5/8/9/12 Zeilenende-Kommentar im Textersatz schluckt Code – sechsmal; mechanisch: `node --check` und Sperre im Ersatz-Helfer · LE2 Riesenfläche im Dunst · LE3 Vergleich nur mit Entferntem · LE6 Prüfung übernimmt keinen Sonderfall des Baukastens · LE7 Prüfung vor den Daten · LE10 Rundung macht Nähte: Kanten abtasten, Zusammenhang fluten · LE11 Regeln ohne Prüffall: Prüfräume.
+
+## Für den Projektinhaber zum Kippen (nach Vorschlag entschieden, 30.11., kippbar)
+Wahl → Gegenvorschlag; Einzelheiten in `wahlen-e.md`.
+1. W5 Raum mit Schnitt 400 m über der Tür → neben der Karte. (Lauf 1, Frage 5)
+2. W9 Isometrische Sicht als Sicht 5 auch draußen → nur drinnen. (Lauf 1, Frage 6)
+3. W11/W41 Empore um den ganzen Raum, jetzt wirklich umlaufend begehbar → nur um die Halle oder nur über Eck. (Lauf 1, Frage 3)
+4. W12/W17 zwei Fenster an der Empore, unten geschlossen → hohe Fensterwand über beide Ebenen. (Lauf 1, Frage 2)
+5. W20 Häuser der Vorlagen (Altbau G503, Platte L1758_3, Garage L238, Keller G2721, Kneipe G2004, Halle H1) → andere Häuser.
+6. W21 Wohnungen mit Treppenhaus-Podest im Schnitt-Raum → Schnitt direkt in die Wohnung.
+7. W22 Spielmaße: Türen 1,3 m, Gänge 1,9 m → echte Maße (0,8–0,9 m) mit kleinerem Abstand der Figur.
+8. W28 Unterschlupf ohne Garage in der Wohnung, Garage mit Schnitt ohne Tor → Tor für Autos (nahtlos).
+9. W31 Lagerhalle ohne Tor für Autos → mit Tor (dann darf man drinnen aussteigen).
+10. W34/W36/W37 Kamera hebt sich an der Wand (ab 2,65 m Raumhöhe, Übergang 0,6 s) → so lassen wie vorher (am Kopf).
+11. W35 Bahnhofshalle zurückgestellt (Bahnhof ist in Karte 3 ein Platzhalter-Kasten) → jetzt in den Kasten bauen.
+12. W39 Wege: Netz beim ersten Weg (bis 0,75 s) → beim Laden des Spiels für alle Räume.
+**Noch offen (nicht gebaut):** Außentreppe zur Wohnung im Kesselhaus begehbar mit Tür vom Podest (Lauf 1, Frage 1, Vorschlag a) – berührt die Hülle des Sonderbaus draußen.
+
+## Sprungpunkte (Probe, H → „Neu zum Testen“, 28)
+Kesselhaus: vor der Tür · Halle unten · Fuß der Treppe · Empore, Wohnbereich · isometrisch · von oben · **Empore an der Naht zweier Platten (Lauf 3: kein Fall)** · **oben an der Treppe (Lauf 3: Kamera hebt sich, Sicht 2)**. Laden: vor der Tür · Verkaufsraum · Hinterzimmer · isometrisch. Je Vorlage mit Schnitt (Altbauwohnung, Plattenwohnung, Garage/Werkstatt, Keller): vor der Tür · drinnen. Je nahtlose Vorlage (Kneipe, Lagerhalle): vor der Tür · drinnen · von oben · isometrisch.
 
 ## Schlussstand
-**Fertig und geprüft:** E1 (nahtlos, Schnitt, Sichten 1/2/3 und 5 isometrisch, Kern mit Schnittstelle) und E2 (Kesselhaus, Laden mit Hinterzimmer, Vorlagen als Daten). Prüfung 8/8, Gegenproben 48 von 48 rot (eine weitere gleichwertig gestrichen, Grund im Kopf der Datei), Weltprüfung 7/7 im echten Motor, ohne Schalter byte-gleich. Zweiter Prüfer zwei Runden, Befunde behoben (Bauzettel Abschnitte 6 und 7).
-**Angefangen:** nichts.
-**Offen:** Gefallen und flüssiges Laufen (nur mit Grafikkarte prüfbar); Fragen unten. Abnahme: ein Haken der Daueranforderung „Uhrzeiten der Entscheidungsliste“ schlägt auf die Frist „11:30“ aus dem Auftragstext an, die im Bericht `abnahme-letzter.md` steht (keine Entscheidungszeit) – nicht umgangen, nur gemeldet. Für den Zusammenführ-Lauf: `k3-gesamt` G10 kennt `innen.js` noch nicht (siehe oben).
-
-**Fragen an den Projektinhaber (Auswahl, Vorschlag zuerst):**
-1. Außentreppe zur Wohnung (steht draußen vor der Fensterwand, noch nicht begehbar): (a) begehbar machen und Tür vom Podest (6 m) in den Wohnbereich (Vorschlag) · (b) weglassen.
-2. Fensterwand des Flügels: (a) zwei Fenster an der Empore wie gebaut, unten geschlossen (Vorschlag) · (b) hohe Fensterwand über beide Ebenen.
-3. Empore: (a) um den ganzen Raum wie gebaut (Vorschlag) · (b) nur um die Halle 14,5 × 13 m · (c) nur über Eck wie auf dem Foto.
-4. Kamera direkt an einer Wand springt an den Kopf (die Figur füllt dann das Bild, wie draußen): (a) Kamera hebt sich und schaut von oben auf die Figur (Vorschlag) · (b) so lassen.
-5. Raum mit Schnitt: (a) 400 m über der Tür wie gebaut (Vorschlag) · (b) neben der Karte.
-6. Isometrische Sicht: (a) auch draußen als Sicht 5 behalten (Vorschlag) · (b) nur drinnen.
-
-## Sprungpunkte (Probe, H → „Neu zum Testen“)
-Test: Innen – Kesselhaus vor der Tür (nahtlos hinein) · Kesselhaus Halle unten · Kesselhaus Fuß der Treppe · Kesselhaus Empore, Wohnbereich · Kesselhaus isometrisch (Sicht 5) · Kesselhaus von oben (Sicht 1) · Laden vor der Tür (Schnitt hinein) · Laden Verkaufsraum · Laden Hinterzimmer · Laden isometrisch (Sicht 5).
-
-Spur E fertig – 30.11.2026, 01:13 (Lauf 1; Abnahme 8 erfüllt, 1 teilweise, ein gemeldeter Fehlalarm der Uhrzeit-Prüfung, siehe Schlussstand).
+Wird am Ende des Laufs ergänzt.
