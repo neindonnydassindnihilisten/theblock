@@ -52,6 +52,7 @@ module.exports = [
   ['SP4 fehlender Teil egal', K, "      for (const k of TEILE) if (!hat(stand.teile, k)) return this._nein('fehlt:' + k);\n", ''],
   ['SP4 kaputt egal', K, "if (!gut) return this._nein('kaputt:' + k); }", '}'],
   ['SP4 Wohnung unbekannt', K, "for (const x of d.wohnungen) if (!x || !Im.wohnungen.has(x.id) ||", 'for (const x of d.wohnungen) if (!x ||'],
+  ['SP4 Mietshaus unbekannt', K, "for (const x of d.haeuser) if (!x || !Im.haeuser.has(x.id) ||", 'for (const x of d.haeuser) if (!x ||'],   // Lauf 19
   ['SP4 Bruch-Pfennig', K, "const ganz = v => Number.isInteger(v) && v >= 0;", "const ganz = v => typeof v === 'number' && v >= 0;"],
   ['SP4 negativ', K, "const ganz = v => Number.isInteger(v) && v >= 0;", 'const ganz = v => Number.isInteger(v);'],
   ['SP4 Schwarzgeld aufs Konto', K, "if (t.art === 'konto' && t.w) return false;", ''],

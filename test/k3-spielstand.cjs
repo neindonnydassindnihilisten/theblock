@@ -217,7 +217,9 @@ let A0 = null;   // Welt A mit Besitz, gespeichert (für SP1, SP3, SP5, SP6)
     { const B = welt({ start: S.t }); B.G.schoepfe('sp:bar', 500000000, 's', 'entwickler'); const l = D0.k3w.laeden.find(l => l.id === A0.BE); an(B, l.tuer[0], l.tuer[1]); B.W.runde = 0; if (ok(B.Be.kaufen(A0.BE)) || ok(B.Be.kaufen(A0.BE))) nein('Welt mit eigenem Betrieb', kopie(S), 'nicht_frisch', { welt: B }); else f.push('Fall leer: Betrieb in B'); }
     { const B = welt({ start: S.t }); schritt(B, 1); nein('Welt nach dem ersten Schritt', kopie(S), 'nicht_frisch', { welt: B }); }
     for (const k of SOLL.teile) nein('Teil ' + k + ' fehlt', mach(s => { delete s.teile[k]; }), 'fehlt:' + k);
-    nein('unbekannte Wohnung', mach(s => { s.teile.immobilien.wohnungen.push({ id: 'W999999', gezahlt_pf: 100, verkauft_n: 0 }); }), 'kaputt:immobilien');
+    // Lauf 19: mit schwarz_pf (seit Fassung 3 Pflicht) – ohne das Feld lehnte schon die Prüfung des Schwarz-Anteils ab, die Kennung blieb ungeprüft (Gegenprobe „SP4 Wohnung unbekannt“ grün im vollen Lauf Lauf 19)
+    nein('unbekannte Wohnung', mach(s => { s.teile.immobilien.wohnungen.push({ id: 'W999999', gezahlt_pf: 100, schwarz_pf: 0, verkauft_n: 0 }); }), 'kaputt:immobilien');
+    nein('unbekanntes Mietshaus', mach(s => { s.teile.immobilien.haeuser.push({ id: 'M999999', gezahlt_pf: 100, schwarz_pf: 0 }); }), 'kaputt:immobilien');
     nein('Tasche über der Grenze', mach(s => { s.teile.ware.tasche.w1 = 999; }), 'kaputt:ware');
     nein('Bruch-Pfennig', mach(s => { s.teile.geld.toepfe[0].s += 0.5; }), 'kaputt:geld');
     nein('negatives Geld', mach(s => { s.teile.geld.toepfe[0].s = -1; }), 'kaputt:geld');
