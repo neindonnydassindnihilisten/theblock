@@ -1,0 +1,20 @@
+OK   N1 Daten: Haus der Karte, Höhen, Decke, Stellflächen, Nachbarteile
+       kneipe:L103 (kern, Altstadt, 4 Geschosse): Boden 5.942, Decke 3.45 m, 10 Stellflächen, 0 Nachbarteile
+       lagerhalle:L333 (halle, Hafen West, 1 Geschosse): Boden 2.74, bis unters Dach 8.97 m, 12 Stellflächen, 11 Nachbarteile
+OK   N2 Hülle: Wände bis zur Traufe, nur Tür und Fenster offen
+       2067 Stellen rund um die Häuser in allen Geschossen in einer Wand oder in Tür und Fenstern
+OK   N3 Draußen: Kamera und Leute sehen das Haus wie vorher
+       299 Stellen: draußen vor der Wand frei, im Haus für die Kamera von draußen gesperrt (wie die massiven Häuser)
+OK   N4 Hin und zurück nahtlos (je 10×)
+       kneipe:L103: 10× durch die Tür hinein und hinaus, ohne Blende, Ereignisse je einmal
+       lagerhalle:L333: 10× durch die Tür hinein und hinaus, ohne Blende, Ereignisse je einmal
+OK   N5 Kamera drinnen im Raum und unter der Decke
+       2928 Kamerastellungen (Schulter, 8 Richtungen × 3 Neigungen) im Raum und mindestens 0.3 m unter Decke oder Dach
+OK   N6 Ausblenden nur drinnen über Fußhöhe + 2,6 m, Decke und obere Stockwerke darüber
+       drinnen von oben und isometrisch Schnitt bei Fußhöhe + 2.6 m (Decke und obere Stockwerke liegen darüber), Schulter und Brust ohne Schnitt, draußen nichts
+OK   N7 Fenster: Blick hinaus frei, kein Durchgang
+       6 Fenster: Blick hinaus frei, darüber Wand, kein Durchgang
+OK   N8 Wege: alles erreichbar, Zonen nur durch Türen
+       kneipe:L103: 4754 erreichbare Rasterpunkte, 3 Zonen, 10 Stellflächen erreichbar
+       lagerhalle:L333: 276838 erreichbare Rasterpunkte, 3 Zonen, 12 Stellflächen erreichbar
+ERGEBNIS: 8 von 8 Prüfungen grün

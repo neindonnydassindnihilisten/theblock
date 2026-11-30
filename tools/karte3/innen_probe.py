@@ -13,19 +13,26 @@ GRUND = ('Innenräume (Probe, Spur E, Grauraum): Wände, Böden und Möbel sind 
 FEHLT = 'Bilder, Glas in den Fenstern, Bild im Fenster (der Fensterblick steht nur als Daten), Außentreppe zur Wohnung, Treppenhaus (der Schnitt springt von der Haustür in die Wohnung), Tor für Autos, Leute und Polizei drinnen, Überfall-Ablauf (Spur A), Einrichten, Kneipe und Lagerhalle; Aussehen und Namen: Platzhalter.'
 # AUSBAU-E Nachtarbeit N1: Texte der weiteren Vorlagen (je Vorlage: vor der Tür, drinnen)
 SOLL_VORLAGE = {
-    'altbauwohnung': ('Altbauwohnung (Vorlage, Schnitt) im Gründerzeithaus: an die Haustür – Blende, du stehst im Hausflur (Treppe als Kasten, nicht begehbar), rechts die Wohnungstür. Die Wohnung gilt als 1. Obergeschoss (Fensterblick). Hinaus: an die Haustür innen – 1,6 m vor derselben Tür, Blick auf die Straße.',
-                      'Altbauwohnung, Flur: vorn Wohnzimmer und Schlafzimmer (Fenster zur Straße, blau), hinten Küche, Bad (Fenster zum Hof) und Kammer ohne Fenster (Versteck, Lager). Stellflächen: Bett, Kleiderschrank, Sofa, Tisch, Küchenzeile, Bad, Versteck, freie Fläche.'),
-    'plattenwohnung': ('Plattenwohnung (Vorlage, Schnitt) im Plattenriegel: an die Haustür – Blende, du stehst im Treppenhaus, rechts die Wohnungstür. Die Wohnung (6 × 12 m) gilt als 2. Geschoss. Hinaus an der Haustür innen.',
-                       'Plattenwohnung, Flur: vorn Wohnzimmer (Fenster zur Straße), daneben Küche, innen Bad und Abstellraum ohne Fenster (Platz Growhaus), hinten Schlafzimmer. Raumhöhe 2,5 m (Geschoss 2,8 m).'),
-    'garage-werkstatt': ('Garage oder Werkstatt (Vorlage, Schnitt) im Hofbau: an die Tür – Blende, drinnen Stellplatz für ein Auto (Fläche), Werkbank, Werkzeugschrank, hinten ein Lager. Ein Tor für Autos gibt es noch nicht.',
+    'altbauwohnung': ('Altbauwohnung (Vorlage, Schnitt) im Gründerzeithaus: an die Haustür – Blende, du stehst im Treppenhaus (Treppe als Kasten, nicht begehbar), rechts die Wohnungstür. Die Wohnung gilt als 1. Obergeschoss (Fensterblick als Daten). Hinaus: an die Haustür innen – 1,6 m vor derselben Tür, Blick auf die Straße.',
+                      'Altbauwohnung, Flur: vorn Wohnzimmer und Schlafzimmer (Fenster zur Straße, blau), hinten Küche und Bad (Fenster zum Hof) und Kammer ohne Fenster (Versteck, Lager). Stellflächen: Bett, Kleiderschrank, Sofa, Tisch, Küchenzeile, Bad, Versteck, freie Fläche. Türen 1,3 m breit (Spielmaß).'),
+    'plattenwohnung': ('Plattenwohnung (Vorlage, Schnitt) im Plattenriegel: an die Haustür – Blende, du stehst im Treppenhaus, rechts die Wohnungstür. 3-Raum-Wohnung 6 × 12 m, gilt als 2. Geschoss. Hinaus an der Haustür innen.',
+                       'Plattenwohnung, Flur: vorn Wohnzimmer (Fenster zur Straße) mit Tür zur Küche, innen Bad und Abstellraum ohne Fenster (Platz Growhaus), hinten Schlaf- und Kinderzimmer. Lichte Höhe 2,6 m.'),
+    'garage-werkstatt': ('Garage oder Werkstatt (Vorlage, Schnitt) im Hofbau (Laden L238): an die Tür – Blende, drinnen Stellplatz für ein Auto (Fläche), Werkbank, Werkzeugschrank, hinten ein Lager. Ein Tor für Autos gibt es noch nicht (Frage).',
                          'Werkstatt drinnen: Stellplatz Auto, Werkbank, Werkzeugschrank, Tür zum Lager hinten rechts.'),
-    'keller': ('Keller (Vorlage, Schnitt) unter einem Gründerzeithaus: an die Haustür – Blende, du stehst im Kellergang (die Kellertreppe spart der Schnitt). Rechts zwei Verschläge, hinten der Kellerraum ohne Fenster (Platz Labor). Raumhöhe 2,3 m.',
-               'Kellergang: Türen zu zwei Verschlägen (Lagerplätze) und zum Kellerraum (Platz Labor, von keinem Fenster und nicht von der Tür aus zu sehen). Kellerfenster knapp unter der Decke.')}
+    'keller': ('Keller (Vorlage, Schnitt) unter einem Gründerzeithaus: an die Haustür – Blende, du stehst im Kellergang (die Kellertreppe spart der Schnitt). Rechts drei Verschläge, hinten der Kellerraum ohne Fenster (Platz Labor). Raumhöhe 2,3 m.',
+               'Kellergang: Türen zu drei Verschlägen (Lagerplätze) und hinten zum Kellerraum (Platz Labor, von keinem Fenster und nicht von der Tür aus zu sehen). Ein Kellerfenster zur Straße knapp unter der Decke.')}
+
+
+SOLL_VORLAGE.update({     # AUSBAU-E Nachtarbeit N2: nahtlose Räume (vor der Tür, drinnen; von oben und isometrisch: gemeinsamer Text)
+    'kneipe': ('Kneipe (Vorlage, nahtlos) im Altstadthaus: geh durch die Kneipentür hinein – kein Schnitt, die Kamera bleibt. Von oben und isometrisch blenden Dach und obere Stockwerke über Fußhöhe + 2,6 m aus; Schulter und Brust zeigen die Decke über dem Erdgeschoss. Fenster der Front sind offen (Blick auf die echte Straße). Wieder hinaus durch dieselbe Tür.',
+               'Kneipe, Gastraum: Tresen mit Kasse (orange), drei Tische, Automat, Plätze für Gäste (grün) und Personal (blau); hinten Toiletten und Lager. Stellflächen gelb/grün/blau auf dem Boden.'),
+    'lagerhalle': ('Lagerhalle am Hafen (Vorlage, nahtlos): durch die Hallentür hinein – kein Schnitt. Eine Halle bis unters Dach (9 m), sechs Hochregale, Lagerflächen, Plätze für Wachen, Büro mit Tresorplatz vorn rechts. Von oben und isometrisch wird über Fußhöhe + 2,6 m geschnitten (auch die Oberlichter auf dem Dach).',
+                   'Lagerhalle drinnen: Hochregale (5 m) in zwei Blöcken, dazwischen Lagerflächen; Büro vorn rechts (Tür innen), Wachen-Plätze als Daten. Kein Tor für Autos (Frage).')})
 
 
 def soll_text(o):
     if o['id'] in SOLL: return SOLL[o['id']]
-    t = SOLL_VORLAGE[o['vorlage']]; return t[0] if o['id'].endswith('_tuer') else t[1]
+    t = SOLL_VORLAGE[o['vorlage']]; return t[0] if o['id'].endswith('_tuer') or o['id'].endswith('_oben') or o['id'].endswith('_iso') else t[1]
 SOLL = {
     'k_tuer': 'Kesselhaus (nahtlos): geh durch die Tür im vorderen Anbau (1,6 m breit) hinein – kein Schnitt, die Kamera bleibt. Drinnen Vorraum, durch das Tor die Halle mit Dampfmaschine und Schwungrad, '
               'sechs gelbe Stellflächen (Lagerplatz), hinten links die Treppe zur Empore (6 m), rechts hinten in der Ecke an der Fensterwand des Flügels der Wohnbereich auf der Empore. Wieder hinaus durch dieselbe Tür.',
@@ -45,8 +52,10 @@ def daten(D, K):
     for ir, r in enumerate(I['raeume']):
         if r['art'] != 'nahtlos': continue
         idx = {}
+        # AUSBAU-E Nachtarbeit N2: Hülle in gewöhnlichen Häusern – Körper der Karte mit n = Haus-Id (haeuser_probe.py), beim Kesselhaus n = S-Kesselhaus
+        name = 'S-Kesselhaus' if r['id'] == 'kesselhaus' else r['haus']
         for i, k in enumerate(K['koerper']):
-            if k.get('n') != 'S-Kesselhaus': continue
+            if k.get('n') != name: continue
             for j, h in enumerate(r['huelle']):
                 if k['p'] == h['p'] and j not in idx: idx[j] = i
             for h in r['aufsatz']:

@@ -89,11 +89,13 @@ void main(){if(vp.y>schnitt)discard;vec3 c=vc;if(vuv.y>-50.){if(vuv.y<0.)c*=.8;e
         for (const [p, q] of [[o.a, ia], [o.b, ib]]) quad([p[0], o.y0, p[1]], [q[0], o.y0, q[1]], [q[0], o.y1, q[1]], [p[0], o.y1, p[1]], null, null, FARBE.wand_innen, .9);
         quad([o.a[0], o.y1, o.a[1]], [o.b[0], o.y1, o.b[1]], [ib[0], o.y1, ib[1]], [ia[0], o.y1, ia[1]], null, null, FARBE.wand_innen, .75);
         if (o.art === 'fenster') quad([o.a[0], o.y0, o.a[1]], [o.b[0], o.y0, o.b[1]], [ib[0], o.y0, ib[1]], [ia[0], o.y0, ia[1]], null, null, FARBE.wand_innen, 1); }
-      const B = r.bild, ye = r.ebenen[1].y, du = ye - r.empore_dicke;
+      const B = r.bild;
       for (let i = 0; i < B.boden.length; i += 2) P(B.boden[i], r.y0, B.boden[i + 1], 0, -100, FARBE.boden, 1);
-      for (let i = 0; i < B.empore.length; i += 2) P(B.empore[i], ye, B.empore[i + 1], 0, -100, FARBE.empore, 1);
-      for (let i = 0; i < B.empore.length; i += 2) P(B.empore[i], du, B.empore[i + 1], 0, -100, FARBE.empore, .7);
-      for (const ring of B.empore_rand) for (let i = 0; i + 3 < ring.length; i += 2) quad([ring[i], du, ring[i + 1]], [ring[i + 2], du, ring[i + 3]], [ring[i + 2], ye, ring[i + 3]], [ring[i], ye, ring[i + 1]], null, null, FARBE.empore, .85);
+      if (B.empore) { const ye = r.ebenen[1].y, du = ye - r.empore_dicke;      // Empore (Kesselhaus); gewöhnliche Häuser haben keine (Nachtarbeit N2)
+        for (let i = 0; i < B.empore.length; i += 2) P(B.empore[i], ye, B.empore[i + 1], 0, -100, FARBE.empore, 1);
+        for (let i = 0; i < B.empore.length; i += 2) P(B.empore[i], du, B.empore[i + 1], 0, -100, FARBE.empore, .7);
+        for (const ring of B.empore_rand) for (let i = 0; i + 3 < ring.length; i += 2) quad([ring[i], du, ring[i + 1]], [ring[i + 2], du, ring[i + 3]], [ring[i + 2], ye, ring[i + 3]], [ring[i], ye, ring[i + 1]], null, null, FARBE.empore, .85); }
+      if (r.decke) kasten(r.decke.p, r.decke.y0, r.decke.y1, FARBE.decke);     // Decke über dem Erdgeschoss (Kneipe): von oben und isometrisch fällt sie mit dem Schnitt weg
     } else {
       for (const w of r.waende_frei) kasten(w.p, w.y0, w.y1, FARBE.wand_innen);
       const b = r.boeden[0].p; quad([b[0][0], r.y0, b[0][1]], [b[1][0], r.y0, b[1][1]], [b[2][0], r.y0, b[2][1]], [b[3][0], r.y0, b[3][1]], null, null, FARBE.boden, 1);

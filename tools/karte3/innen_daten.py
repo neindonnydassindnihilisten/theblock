@@ -338,6 +338,92 @@ def schnitt_raum(V, an, H, hoehe, G, blick):
     return raum
 
 
+VORLAGEN_NAHTLOS = ['kneipe', 'lagerhalle']        # AUSBAU-E Nachtarbeit N2: nahtlose Räume in gewöhnlichen Häusern (Auftrag: „Bahnhof, Hallen und Kneipen nahtlos“)
+
+
+def nahtlos_raum(V, an, H, hoehe):
+    """Nahtloser Raum im Erdgeschoss eines gewöhnlichen Hauses (Bauzettel Abschnitt 10): Hülle = der Hauskörper der Karte; seine Wände kommen aus den Raumdaten
+    (mit Tür und Fenstern, in voller Höhe bis zur Traufe, damit das Haus von außen gleich aussieht), Decke über dem Erdgeschoss (oder keine: Halle bis unters Dach),
+    Einbauten im Rahmen u (längs der Front, von außen links → rechts) und v (ins Haus), Ursprung u = 0 am Punkt tuer − u_tür."""
+    ks = [k for k in H['koerper'] if k.get('haus') == an['haus'] and k.get('tuer') and (not an.get('teil') or k.get('teil') == an['teil'])]
+    assert len(ks) == 1, 'Haus %s: %d Körper mit Tür' % (an['haus'], len(ks)); k = ks[0]
+    if an.get('laden'): assert k.get('laden') == an['laden'], 'Haus %s hat nicht den Laden %s' % (an['haus'], an['laden'])
+    poly = Polygon(k['p']); best, nrm = front(k); tuer = np.array(k['tuer']); ev = -nrm; eu = np.array([-ev[1], ev[0]]); d = V['wand_dicke']
+    T_ = V['tuer']; uc = (T_['u'][0] + T_['u'][1]) / 2; O = tuer - eu * uc
+    W_ = lambda uu, vv: (float(O[0] + eu[0] * uu + ev[0] * vv), float(O[1] + eu[1] * uu + ev[1] * vv))
+    q = lambda u0, u1, v0, v1: [W_(u0, v0), W_(u1, v0), W_(u1, v1), W_(u0, v1)]
+    gh = (k['oben'] - k['unten']) / max(1, k['stock']); unten = k['unten']
+    y0 = max(unten, hoechster(hoehe, poly) + .03)
+    Hh = round(gh - V['decke_dicke'], 2) if V.get('hoehe') == 'geschoss' else round(k['oben'] - y0, 2)
+    innen_ = poly.buffer(-d, join_style=2)
+    def drin(pp, name):
+        assert innen_.buffer(1e-6).contains(Polygon(pp)), '%s: %s liegt nicht innerhalb der Wände von %s' % (V['id'], name, k['haus'])
+    KOERPER = []; WN = []; OEFF = []
+    # Öffnungen der Hülle in Weltkoordinaten: Tür und Fenster der Front (v = 0)
+    oeff = [dict(id=T_['id'], art='tuer', name=T_['name'], a=W_(T_['u'][0], 0), b=W_(T_['u'][1], 0), y=(None, T_['y'][1]))]
+    for i_, f_ in enumerate(V.get('fenster', [])): oeff.append(dict(id='fenster_%d' % (i_ + 1), art='fenster', name=f_['name'], a=W_(f_['u'][0], 0), b=W_(f_['u'][1], 0), y=tuple(f_['y'])))
+    p_ = k['p']; n_ = len(p_); lauf = 0.0; gefunden = set()
+    for e in range(n_):
+        A = np.array(p_[e]); B = np.array(p_[(e + 1) % n_]); l = float(np.linalg.norm(B - A)); u = (B - A) / l; nn = np.array([u[1], -u[0]])
+        if poly.contains(Point(*(A + u * l / 2 + nn * .05))): nn = -nn
+        loecher = []
+        for o in oeff:
+            if LineString([o['a'], o['b']]).distance(LineString([A, B])) > .05: continue
+            gefunden.add(o['id']); t1_, t2_ = sorted(((np.array(o['a']) - A) @ u, (np.array(o['b']) - A) @ u))
+            c0 = unten if o['art'] == 'tuer' else y0 + o['y'][0]; c1 = y0 + o['y'][1]; loecher.append((float(t1_), float(t2_), c0, c1))
+            OEFF.append(dict(id=o['id'], art=o['art'], name=o['name'], a=[R2(v) for v in A + u * t1_], b=[R2(v) for v in A + u * t2_], y0=R2(c0), y1=R2(c1), n=[R2(nn[0]), R2(nn[1])], dicke=d))
+        for (ta, tb, ya, yb) in rechtecke_ohne(0.0, l, unten, k['oben'], loecher):
+            pa, pb = A + u * ta, A + u * tb
+            WN.append(dict(rolle=0, e=e, lauf=R2(lauf), t0=R2(ta), t1=R2(tb), y0=R2(ya), y1=R2(yb), a=[R2(v) for v in pa], b=[R2(v) for v in pb], n=[R2(nn[0]), R2(nn[1])], dicke=d))
+            # Körper für die Kollision auf den Grundriss geschnitten (an spitzen und einspringenden Ecken ragte das Rechteck sonst hinaus)
+            g = Polygon([pa, pb, pb - nn * d, pa - nn * d]).intersection(poly); g = max(getattr(g, 'geoms', [g]), key=lambda x: x.area)
+            prisma(KOERPER, list(g.exterior.coords)[:-1], ya, yb, 'wand')
+        lauf += l
+    assert gefunden == {o['id'] for o in oeff}, '%s: Öffnungen nicht auf der Front: %s' % (V['id'], {o['id'] for o in oeff} - gefunden)
+    for iw in V.get('innenwaende', []):
+        tl = iw.get('tueren', [])
+        if 'v' in iw and not isinstance(iw['v'], list): pp_ = (iw['u'][0], iw['u'][1], iw['v'] - .06, iw['v'] + .06); lang = 'u'
+        else: pp_ = (iw['u'] - .06, iw['u'] + .06, iw['v'][0], iw['v'][1]); lang = 'v'
+        t0, t1 = (pp_[0], pp_[1]) if lang == 'u' else (pp_[2], pp_[3])
+        for (a_, b_, c_, e_) in rechtecke_ohne(t0, t1, 0, Hh, [(t[lang][0], t[lang][1], 0, t['y'][1]) for t in tl]):
+            pp = q(a_, b_, pp_[2], pp_[3]) if lang == 'u' else q(pp_[0], pp_[1], a_, b_); drin(pp, iw['id'])
+            prisma(KOERPER, pp, y0 + c_, y0 + e_, 'wand', '[Trennwand]', innen=1)
+        for n2, t in enumerate(tl):
+            a_, b_ = (W_(t['u'][0], iw['v']), W_(t['u'][1], iw['v'])) if lang == 'u' else (W_(iw['u'], t['v'][0]), W_(iw['u'], t['v'][1]))
+            nv = -ev if lang == 'u' else -eu
+            OEFF.append(dict(id=iw['id'] + '_tuer' + ('' if n2 == 0 else str(n2 + 1)), art='tuer_innen', name=t['name'], a=[R2(v) for v in a_], b=[R2(v) for v in b_], y0=R2(y0), y1=R2(y0 + t['y'][1]), n=[R2(nv[0]), R2(nv[1])], dicke=.12))
+    for m_ in V['moebel']:
+        pp = q(m_['u'][0], m_['u'][1], m_['v'][0], m_['v'][1]); drin(pp, m_['name'])
+        prisma(KOERPER, pp, y0 + m_['y'][0], y0 + m_['y'][1], 'moebel', m_['name'], ebene=0)
+    STELL = []
+    for s_ in V['stellflaechen']:
+        pp = q(s_['u'][0], s_['u'][1], s_['v'][0], s_['v'][1]); drin(pp, s_['id'])
+        STELL.append(dict(id=s_['id'], zweck=s_['zweck'], name=s_['name'], ebene=0, zone=s_['zone'], y=R2(y0 + s_.get('y', 0)), p=[[R2(x), R2(z)] for x, z in pp],
+                          **({'auf': s_['auf']} if s_.get('auf') else {}), **({'unter': s_['unter']} if s_.get('unter') else {}), **({'in': s_['in']} if s_.get('in') else {})))
+    zonen = [dict(id=z_['id'], name=z_['name'], p=[[R2(x), R2(zz)] for x, zz in q(*(z_['u'] + z_['v']))]) for z_ in V['zonen']]
+    td = next(o for o in OEFF if o['art'] == 'tuer'); tm = (np.array(td['a']) + np.array(td['b'])) / 2; tn = np.array(td['n']); aus = tm + tn * V['eingang']['aussen_abstand']
+    TUER = dict(id=td['id'], art='nahtlos', name=td['name'], x=R2(tm[0]), z=R2(tm[1]), n=td['n'], breite=R2(math.dist(td['a'], td['b'])),
+                aussen=dict(x=R2(aus[0]), z=R2(aus[1]), y=R2(hoehe(*aus)), blick=R2(math.atan2(tn[0], -tn[1]))), schwelle_y=R2(max(hoehe(*(tm + tn * t_)) for t_ in (.05, .3, .6))),
+                innen=dict(x=R2(tm[0] - tn[0] * 1.6), z=R2(tm[1] - tn[1] * 1.6), y=R2(y0), blick=R2(math.atan2(-tn[0], tn[1]))))
+    def dreiecke(g):
+        out = []
+        for t in getattr(shapely.constrained_delaunay_triangles(g), 'geoms', []):
+            c = t.exterior.coords[:3]; out += [R2(v) for xy in c for v in xy]
+        return out
+    um = [[R2(x), R2(z)] for x, z in k['p']]
+    nachbarn = [dict(rolle='nachbar', p=b['p']) for b in H['koerper'] if b['haus'] == k['haus'] and b is not k and Polygon(b['p']).buffer(0).intersects(poly)]
+    if k.get('dachp') and k.get('f') and len(k['p']) != 4: nachbarn.append(dict(rolle='dach', p=k['dachp']))       # flaches Dach als eigener Körper (haeuser_probe.py)
+    raum = dict(id=V['id'] + ':' + (an.get('laden') or an['haus']), vorlage_id=V['id'], name=V['name'], laden=an.get('laden'), laden_name=k.get('laden_name'), haus=an['haus'], art='nahtlos', vorlage=V['id'],
+                umriss=um, y0=R2(y0), y_unten=R2(unten), dach=R2(k['oben']), ebenen=[dict(n=0, name=V.get('ebene_name', '[Erdgeschoss]'), y=R2(y0))],
+                boeden=[dict(ebene=0, p=um, y=R2(y0))], empore_dicke=0, treppen=[], koerper=KOERPER, waende=WN, oeffnungen=OEFF, stellflaechen=STELL, tueren=[TUER],
+                bild=dict(boden=dreiecke(poly)), zonen=zonen,
+                huelle=[dict(rolle='haus', name='[Haus]', p=k['p'], unten=unten, oben=k['oben'])], aufsatz=[], nachbarn=nachbarn,
+                rahmen=dict(O=[R2(v) for v in O], u=[R2(v) for v in eu], v=[R2(v) for v in ev]), geschoss=R2(gh), zweck=V.get('zweck'), hausmasse=dict(breite=R2(float(np.linalg.norm(best[2] - best[1])))))
+    if V.get('hoehe') == 'geschoss':
+        raum['decke'] = dict(p=[[R2(x), R2(z)] for x, z in poly.buffer(-d - .01, join_style=2).exterior.coords[:-1]], y0=R2(y0 + Hh), y1=R2(y0 + gh - 0.0 if y0 + gh <= k['oben'] else k['oben']))
+    return raum
+
+
 def vorlagen(H, hoehe):
     """Alle Vorlagen mit Schnitt: je Anwendung ein Raum (in der Welt), ohne Anwendung eine Probe im neutralen Rahmen."""
     G = json.load(open('art/karte3/gehwege.json')); blick = Blick(H, G); R = []; PR = []
@@ -347,6 +433,9 @@ def vorlagen(H, hoehe):
         if V.get('anwendung'):
             for an in V['anwendung']: R.append(schnitt_raum(V, an, H, hoehe, G, blick))
         else: PR.append(schnitt_raum(V, None, H, hoehe, G, blick))
+    for vid in VORLAGEN_NAHTLOS:
+        V = json.load(open('daten/innen/%s.json' % vid))
+        for an in V['anwendung']: R.append(nahtlos_raum(V, an, H, hoehe))
     return R, PR
 
 
@@ -371,9 +460,15 @@ def sprungpunkte(R):
     p = W_(4.2, 1.6); out.append(dict(id='l_iso', n='Test: Innen – Laden isometrisch (Sicht 5)', x=p[0], z=p[1], blick=bl(*ro['v']), ebene_y=L_['y0'], sicht=4))
     # AUSBAU-E Nachtarbeit N1: je weitere Vorlage mit Ort zwei Sprungpunkte – vor der Tür (Schnitt hinein) und drinnen (Stelle aus der Vorlage, Feld „sprung“)
     for r in R[2:]:
-        if r['art'] != 'schnitt': continue
         V = json.load(open('daten/innen/%s.json' % r['vorlage_id'])); T = r['tueren'][0]; ro = r['rahmen']; nm = V['name'].strip('[]')
         W_ = lambda uu, vv: (ro['O'][0] + ro['u'][0] * uu + ro['v'][0] * vv, ro['O'][1] + ro['u'][1] * uu + ro['v'][1] * vv)
+        if r['art'] == 'nahtlos':          # AUSBAU-E Nachtarbeit N2: vor der Tür, drinnen, von oben, isometrisch
+            out.append(dict(id='v_%s_tuer' % r['vorlage_id'], vorlage=r['vorlage_id'], n='Test: Innen – %s vor der Tür (nahtlos hinein, Haus %s)' % (nm, r['haus']), x=T['x'] + T['n'][0] * 4, z=T['z'] + T['n'][1] * 4, blick=bl(-T['n'][0], -T['n'][1])))
+            p = W_(V['sprung']['u'], V['sprung']['v'])
+            out.append(dict(id='v_%s_innen' % r['vorlage_id'], vorlage=r['vorlage_id'], n='Test: Innen – %s drinnen' % nm, x=p[0], z=p[1], blick=bl(*ro['v']), ebene_y=r['y0']))
+            out.append(dict(id='v_%s_oben' % r['vorlage_id'], vorlage=r['vorlage_id'], n='Test: Innen – %s von oben (Sicht 1, Dach und obere Stockwerke blenden aus)' % nm, x=p[0], z=p[1], blick=bl(*ro['v']), ebene_y=r['y0'], sicht=0))
+            out.append(dict(id='v_%s_iso' % r['vorlage_id'], vorlage=r['vorlage_id'], n='Test: Innen – %s isometrisch (Sicht 5)' % nm, x=p[0], z=p[1], blick=bl(*ro['v']), ebene_y=r['y0'], sicht=4))
+            continue
         out.append(dict(id='v_%s_tuer' % r['vorlage_id'], vorlage=r['vorlage_id'], n='Test: Innen – %s vor der Tür (Schnitt hinein, Haus %s)' % (nm, r['haus']), x=T['x'] + T['n'][0] * 3, z=T['z'] + T['n'][1] * 3, blick=bl(-T['n'][0], -T['n'][1])))
         p = W_(V['sprung']['u'], V['sprung']['v'])
         out.append(dict(id='v_%s_innen' % r['vorlage_id'], vorlage=r['vorlage_id'], n='Test: Innen – %s drinnen' % nm, x=p[0], z=p[1], blick=bl(*ro['v']), ebene_y=r['y0']))
@@ -388,7 +483,7 @@ if __name__ == '__main__':
     VR, PROBEN = vorlagen(H, hoehe)
     R = [kesselhaus(H, hoehe)] + VR
     import hashlib
-    q = {f: hashlib.sha1(open(f, 'rb').read()).hexdigest()[:12] for f in ['daten/innen/kesselhaus.json'] + ['daten/innen/%s.json' % v for v in VORLAGEN_SCHNITT] + [hp, 'art/karte3/gehwege.json', 'art/karte3/l3/hoehe.npy']}
+    q = {f: hashlib.sha1(open(f, 'rb').read()).hexdigest()[:12] for f in ['daten/innen/kesselhaus.json'] + ['daten/innen/%s.json' % v for v in VORLAGEN_SCHNITT + VORLAGEN_NAHTLOS] + [hp, 'art/karte3/gehwege.json', 'art/karte3/l3/hoehe.npy']}
     D = dict(version=1, hinweis='AUSBAU-E: erzeugt von tools/karte3/innen_daten.py – nicht von Hand ändern', quelle=q, schnitt_ueber=2.6, raeume=R, orte=sprungpunkte(R), proben=PROBEN)
     os.makedirs(os.path.dirname(aus), exist_ok=True); json.dump(D, open(aus, 'w'), ensure_ascii=False, separators=(',', ':'))
     print(aus, '·', ', '.join('%s (%s): %d Körper, %d Stellflächen, Boden %.2f m' % (r['id'], r['art'], len(r['koerper']), len(r['stellflaechen']), r['y0']) for r in R))

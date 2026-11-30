@@ -303,7 +303,7 @@ function durchWand(W, r, eye, f, rechts, fov) {      // Ecken der Nahebene und S
           if (ab < SOLL.kamera_frei_k * SOLL.kamera_abst * Math.cos(.08) - .01) { f.push(r.id + ' Schulter (' + x.toFixed(1) + ' | ' + z.toFixed(1) + ' | ' + b.y.toFixed(1) + ') Gier ' + gier.toFixed(2) + ': Kamera ohne Grund nah am Kopf (' + ab.toFixed(2) + ' m)'); if (f.length > 40) break; } } } }
       if (r.art === 'nahtlos' && frei < 50) f.push(r.id + ': zu wenig freie Kamerastellungen (' + frei + ')'); }
     // Decke im Umkreis: Auge 0,1 m unter der Unterseite der Empore, 0,3 m neben ihrer Kante – die Kamera muss mindestens kamera_decke_min darunter
-    if (r.art === 'nahtlos') { const b = r.boeden.find(q => q.ebene === 1 && q.name), [mx, mz] = mitte(b.p);
+    if (r.art === 'nahtlos' && r.boeden.some(q => q.ebene === 1 && q.name)) { const b = r.boeden.find(q => q.ebene === 1 && q.name), [mx, mz] = mitte(b.p);   // nur Räume mit Empore (Nachtarbeit N2: Kneipe und Halle haben keine)
       for (let i = 0; i < b.p.length; i++) { const p0 = b.p[i], p1 = b.p[(i + 1) % b.p.length], ex = (p0[0] + p1[0]) / 2, ez = (p0[1] + p1[1]) / 2, dx = ex - mx, dz = ez - mz, l = Math.hypot(dx, dz), x = ex + dx / l * .3, z = ez + dz / l * .3;
         if (!imPoly(x, z, r.umriss) || r.boeden.some(q => q.ebene === 1 && imPoly(x, z, q.p))) continue; W.schritt(SOLL.dt, { x, z, y: r.y0, blick: 0, auto: false });
         const unter = b.y - r.empore_dicke, y = W.kameraY([x, unter - .1, z], r.y0); n++; if (y > unter - SOLL.kamera_decke_min + 1e-9) f.push(r.id + ': Kamera neben der Empore auf ' + y.toFixed(2) + ' (Unterseite ' + unter.toFixed(2) + ')'); } }

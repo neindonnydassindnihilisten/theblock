@@ -1,0 +1,17 @@
+# Ausgangswert test/k3-innen-nahtlos.cjs am Stand a5939ee (vor N2, Daten ohne nahtlose Vorlagen)
+ROT  N1 Daten: Haus der Karte, Höhen, Decke, Stellflächen, Nachbarteile
+       nahtloser Raum kneipe fehlt
+       nahtloser Raum lagerhalle fehlt
+ROT  N2 Hülle: Wände bis zur Traufe, nur Tür und Fenster offen
+       0 Stellen rund um die Häuser in allen Geschossen in einer Wand oder in Tür und Fenstern
+ROT  N3 Draußen: Kamera und Leute sehen das Haus wie vorher
+       0 Stellen: draußen vor der Wand frei, im Haus für die Kamera von draußen gesperrt (wie die massiven Häuser)
+ROT  N4 Hin und zurück nahtlos (je 10×)
+ROT  N5 Kamera drinnen im Raum und unter der Decke
+       0 Kamerastellungen (Schulter, 8 Richtungen × 3 Neigungen) im Raum und mindestens 0.3 m unter Decke oder Dach
+ROT  N6 Ausblenden nur drinnen über Fußhöhe + 2,6 m, Decke und obere Stockwerke darüber
+       drinnen von oben und isometrisch Schnitt bei Fußhöhe + 2.6 m (Decke und obere Stockwerke liegen darüber), Schulter und Brust ohne Schnitt, draußen nichts
+ROT  N7 Fenster: Blick hinaus frei, kein Durchgang
+       0 Fenster: Blick hinaus frei, darüber Wand, kein Durchgang
+ROT  N8 Wege: alles erreichbar, Zonen nur durch Türen
+ERGEBNIS: 0 von 8 Prüfungen grün

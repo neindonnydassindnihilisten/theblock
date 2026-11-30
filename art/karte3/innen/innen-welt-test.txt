@@ -1,4 +1,4 @@
-Datei: /home/claude/theblock/dist/der-block-karte3-probe-e.html 12.23 MB, geladen in 6 s
+Datei: /home/claude/theblock/dist/der-block-karte3-probe-e.html 12.23 MB, geladen in 5 s
 OK   W0 Ladetest (lädt ohne Fehler, Kern und Daten gleich, Sprungpunkte)
        geladen, Kern = src/k3/innen.js, Daten gleich, 18 Sprungpunkte in „Neu zum Testen“
 OK   W1 Kesselhaus nahtlos hinein und hinaus (Motor)

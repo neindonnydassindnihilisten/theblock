@@ -26851,7 +26851,107 @@
      "regel": "eigener Bauzettel, Prüfungen I1–I8 vor dem Kern."
     }
    },
-   "anforderungen": []
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "N1 Baukasten für Vorlagen mit Schnitt; Laden unverändert; Vorlagen Altbauwohnung, Plattenwohnung, Garage/Werkstatt, Keller (auf Häusern der Karte) und Laube (Probe) als Daten mit Stellflächen je Zweck",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-innen-vorlagen.cjs",
+       "erwartet": [
+        "ERGEBNIS: 9 von 9"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "N1 Fensterblick als Daten (Fassade, Augenhöhe, Straße mit Gegenfassade, Brandwand verboten), Labor/Growhaus/Versteck nicht einsehbar (3D)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/vorlagen-test.txt",
+       "enthaelt": [
+        "OK   V6",
+        "OK   V7"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "N1 Gegenproben: jede Prüfregel wird rot, wenn die Daten an der Stelle falsch sind",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/vorlagen-gegenproben.txt",
+       "enthaelt": [
+        "ERGEBNIS: 36 von 36"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "N1 Innenräume aus Lauf 1 weiter grün (I1–I8 laufen jetzt auch über die neuen Räume)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-innen.cjs",
+       "erwartet": [
+        "ERGEBNIS: 8 von 8"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "N1 im echten Motor: hinein und hinaus mit Schnitt, Wände halten, Kamera in allen Sichten (Probe-Spieldatei)",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/vorlagen-welt-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 5 von 5"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Ohne Schalter byte-gleich (Hauptspieldatei und Gamedesign-Probe)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/innen_bytegleich.py",
+       "erwartet": [
+        "ERGEBNIS: byte-gleich"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Zweiter Prüfer N1, Befunde behoben oder als Frage im Kurzstand",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-innen-ab.md",
+       "enthaelt": [
+        "## 9. Zweiter Prüfer N1"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

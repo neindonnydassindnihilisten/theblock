@@ -1,0 +1,457 @@
+{
+ "id": "lagerhalle",
+ "name": "[Lagerhalle]",
+ "art": "nahtlos",
+ "vorlage": true,
+ "zweck": "lager",
+ "hinweis": "AUSBAU-E Nachtarbeit N2 (Auftrag 2026-11-30-0126-ausbau-e-nacht, Bauzettel bauzettel-innen-ab.md Abschnitt 10): nahtloser Raum im Erdgeschoss eines Hauses der Karte (Auftrag 29.11.: „Bahnhof, Hallen und Kneipen nahtlos (Dach und obere Stockwerke blenden aus, Kamera bleibt)“). Rahmen: u längs der Front (von außen links → rechts, u = 0 an der linken Ecke), v ins Haus; Höhen über dem Boden. Hülle = der Hauskörper der Karte, ihre Wände in voller Höhe aus den Raumdaten (Tür und Fenster der Front als Öffnungen). Maße und Aufteilung: Wahl nach Vorschlag, 30.11., kippbar; Namen in eckigen Klammern sind Platzhalter. Spielmaße wie W22 (Türen 1,3–1,6 m, hinter jeder Tür 1,2 m frei). Vorlage 6 von 8 (architektur.md 5a: Halle = Lager; erfahrungen.md 12: Lagerhallen von innen mit Wachen und Tresor). Eine Halle bis unters Dach (keine Zwischendecke; von oben und isometrisch Schnitt bei Fußhöhe + 2,6 m), Hochregale, Lagerflächen, Plätze für Wachen, Büro mit Tresorplatz. Kein Tor für Autos (Frage F11) – nur die Tür der Karte.",
+ "hoehe": "halle",
+ "decke_dicke": 0.0,
+ "wand_dicke": 0.4,
+ "ebene_name": "[Halle]",
+ "tuer": {
+  "id": "tuer_strasse",
+  "u": [
+   46.13,
+   47.73
+  ],
+  "y": [
+   0,
+   2.4
+  ],
+  "name": "[Hallentür]"
+ },
+ "eingang": {
+  "aussen_abstand": 1.6
+ },
+ "fenster": [
+  {
+   "name": "[Fenster Büro]",
+   "u": [
+    58.4,
+    61.6
+   ],
+   "y": [
+    1.0,
+    2.4
+   ]
+  },
+  {
+   "name": "[Oberlicht]",
+   "u": [
+    10,
+    20
+   ],
+   "y": [
+    4.5,
+    6.5
+   ]
+  },
+  {
+   "name": "[Oberlicht]",
+   "u": [
+    30,
+    40
+   ],
+   "y": [
+    4.5,
+    6.5
+   ]
+  },
+  {
+   "name": "[Oberlicht]",
+   "u": [
+    70,
+    80
+   ],
+   "y": [
+    4.5,
+    6.5
+   ]
+  }
+ ],
+ "innenwaende": [
+  {
+   "id": "w_buero_l",
+   "u": 56.0,
+   "v": [
+    0.4,
+    6.0
+   ],
+   "tueren": []
+  },
+  {
+   "id": "w_buero",
+   "v": 6.0,
+   "u": [
+    56.0,
+    64.0
+   ],
+   "tueren": [
+    {
+     "u": [
+      57.0,
+      58.3
+     ],
+     "y": [
+      0,
+      2.2
+     ],
+     "name": "[Tür Büro]"
+    }
+   ]
+  },
+  {
+   "id": "w_buero_r",
+   "u": 64.0,
+   "v": [
+    0.4,
+    6.0
+   ],
+   "tueren": []
+  }
+ ],
+ "zonen": [
+  {
+   "id": "halle",
+   "name": "[Halle]",
+   "u": [
+    2.0,
+    44.0
+   ],
+   "v": [
+    0.4,
+    32.0
+   ]
+  },
+  {
+   "id": "halle_ost",
+   "name": "[Halle]",
+   "u": [
+    44.0,
+    88.0
+   ],
+   "v": [
+    6.0,
+    32.0
+   ]
+  },
+  {
+   "id": "buero",
+   "name": "[Büro]",
+   "u": [
+    56.0,
+    64.0
+   ],
+   "v": [
+    0.4,
+    6.0
+   ]
+  }
+ ],
+ "moebel": [
+  {
+   "name": "[Hochregal]",
+   "u": [
+    20,
+    44
+   ],
+   "v": [
+    12.0,
+    13.2
+   ],
+   "y": [
+    0,
+    5.0
+   ]
+  },
+  {
+   "name": "[Hochregal]",
+   "u": [
+    20,
+    44
+   ],
+   "v": [
+    18.0,
+    19.2
+   ],
+   "y": [
+    0,
+    5.0
+   ]
+  },
+  {
+   "name": "[Hochregal]",
+   "u": [
+    20,
+    44
+   ],
+   "v": [
+    24.0,
+    25.2
+   ],
+   "y": [
+    0,
+    5.0
+   ]
+  },
+  {
+   "name": "[Hochregal]",
+   "u": [
+    50,
+    74
+   ],
+   "v": [
+    12.0,
+    13.2
+   ],
+   "y": [
+    0,
+    5.0
+   ]
+  },
+  {
+   "name": "[Hochregal]",
+   "u": [
+    50,
+    74
+   ],
+   "v": [
+    18.0,
+    19.2
+   ],
+   "y": [
+    0,
+    5.0
+   ]
+  },
+  {
+   "name": "[Hochregal]",
+   "u": [
+    50,
+    74
+   ],
+   "v": [
+    24.0,
+    25.2
+   ],
+   "y": [
+    0,
+    5.0
+   ]
+  },
+  {
+   "name": "[Schreibtisch]",
+   "u": [
+    60.5,
+    62.5
+   ],
+   "v": [
+    2.6,
+    3.4
+   ],
+   "y": [
+    0,
+    0.75
+   ]
+  },
+  {
+   "name": "[Schrank]",
+   "u": [
+    63.3,
+    63.8
+   ],
+   "v": [
+    0.8,
+    3.0
+   ],
+   "y": [
+    0,
+    2.0
+   ]
+  }
+ ],
+ "stellflaechen": [
+  {
+   "id": "lager_1",
+   "zweck": "lager",
+   "zone": "halle",
+   "u": [
+    22,
+    42
+   ],
+   "v": [
+    14.4,
+    16.8
+   ],
+   "name": "[Lagerfläche]"
+  },
+  {
+   "id": "lager_2",
+   "zweck": "lager",
+   "zone": "halle",
+   "u": [
+    22,
+    42
+   ],
+   "v": [
+    20.4,
+    22.8
+   ],
+   "name": "[Lagerfläche]"
+  },
+  {
+   "id": "lager_3",
+   "zweck": "lager",
+   "zone": "halle_ost",
+   "u": [
+    52,
+    72
+   ],
+   "v": [
+    14.4,
+    16.8
+   ],
+   "name": "[Lagerfläche]"
+  },
+  {
+   "id": "lager_4",
+   "zweck": "lager",
+   "zone": "halle_ost",
+   "u": [
+    52,
+    72
+   ],
+   "v": [
+    20.4,
+    22.8
+   ],
+   "name": "[Lagerfläche]"
+  },
+  {
+   "id": "lager_5",
+   "zweck": "lager",
+   "zone": "halle",
+   "u": [
+    30,
+    40
+   ],
+   "v": [
+    2.0,
+    8.0
+   ],
+   "name": "[Ladefläche]"
+  },
+  {
+   "id": "regal_1",
+   "zweck": "lager",
+   "zone": "halle",
+   "u": [
+    20,
+    44
+   ],
+   "v": [
+    12.0,
+    13.2
+   ],
+   "name": "[Hochregal]",
+   "y": 2.0,
+   "in": "[Hochregal]"
+  },
+  {
+   "id": "wache_1",
+   "zweck": "wache",
+   "zone": "halle",
+   "u": [
+    45.0,
+    46.0
+   ],
+   "v": [
+    10.0,
+    11.0
+   ],
+   "name": "[Platz Wache]"
+  },
+  {
+   "id": "wache_2",
+   "zweck": "wache",
+   "zone": "halle",
+   "u": [
+    47.0,
+    48.0
+   ],
+   "v": [
+    27.0,
+    28.0
+   ],
+   "name": "[Platz Wache]"
+  },
+  {
+   "id": "wache_3",
+   "zweck": "wache",
+   "zone": "halle_ost",
+   "u": [
+    76.0,
+    77.0
+   ],
+   "v": [
+    18.0,
+    19.0
+   ],
+   "name": "[Platz Wache]"
+  },
+  {
+   "id": "tresor",
+   "zweck": "tresor",
+   "zone": "buero",
+   "u": [
+    56.6,
+    57.6
+   ],
+   "v": [
+    0.8,
+    1.8
+   ],
+   "name": "[Tresorplatz]"
+  },
+  {
+   "id": "tisch",
+   "zweck": "tisch",
+   "zone": "buero",
+   "u": [
+    60.5,
+    62.5
+   ],
+   "v": [
+    2.6,
+    3.4
+   ],
+   "name": "[Schreibtisch]"
+  },
+  {
+   "id": "frei",
+   "zweck": "frei",
+   "zone": "halle",
+   "u": [
+    4.0,
+    14.0
+   ],
+   "v": [
+    10.0,
+    20.0
+   ],
+   "name": "[freie Stellfläche]"
+  }
+ ],
+ "sprung": {
+  "u": 46.9,
+  "v": 9.0
+ },
+ "anwendung": [
+  {
+   "haus": "H1",
+   "laden": "L333",
+   "grund": "Halle der Karte in Hafen West (Laden L333, leer – eine Lagerhalle, die man nutzen kann), 93,7 × 39 m Trapez, ein Geschoss 9 m, Gelände eben (Tür 2,72 m, höchster Punkt 2,71 m); gemessen 30.11., 02:2x."
+  }
+ ]
+}
