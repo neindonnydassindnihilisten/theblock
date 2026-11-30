@@ -27317,7 +27317,7 @@
     "zeit": "2026-11-30 00:31"
    },
    "bezug": "2026-11-29-1537-stadtdesign, 2026-11-29-1957-antworten-d, 2026-11-29-2105-rundgang-d",
-   "deutung": "AUSBAU-D, Grenzen wie 2026-11-29-1537-stadtdesign. Offene Punkte aus dem Schlussstand (kurzstand-d.md Fassung 4) nach Wichtigkeit, je gründlich wie ein Paket: N1 Fleischer nach Dichte (Bäcker bleiben 13 – Goldene Kruste, Entscheidung des Projektinhabers), Optiker und Buchläden mit Quelle gemessen; N2 Zahn- und Fachärzte, Poliklinik als Daten zur Probe; Fragen g–m nach Vorschlag (Wahl „nach Vorschlag, 30.11., kippbar“, Kurzstand „Für den Projektinhaber zum Kippen“). Keine Namen, kein Design, keine fal-Bilder, keine Aufträge des Karten-Chats. Ab 30.11., 11:00 kein neues Stück; bis 11:30 Schlussstand, Sperre „fertig“. Dazu N3: Hausärzte nach der Regel der Zahn-/Fachärzte (Befund 2 des zweiten Prüfers N1/N2, WD44).",
+   "deutung": "AUSBAU-D, Grenzen wie 2026-11-29-1537-stadtdesign. Offene Punkte aus dem Schlussstand (kurzstand-d.md Fassung 4) nach Wichtigkeit, je gründlich wie ein Paket: N1 Fleischer nach Dichte (Bäcker bleiben 13 – Goldene Kruste, Entscheidung des Projektinhabers), Optiker und Buchläden mit Quelle gemessen; N2 Zahn- und Fachärzte, Poliklinik als Daten zur Probe; Fragen g–m nach Vorschlag (Wahl „nach Vorschlag, 30.11., kippbar“, Kurzstand „Für den Projektinhaber zum Kippen“). Keine Namen, kein Design, keine fal-Bilder, keine Aufträge des Karten-Chats. Ab 30.11., 11:00 kein neues Stück; bis 11:30 Schlussstand, Sperre „fertig“. Dazu N3: Hausärzte nach der Regel der Zahn-/Fachärzte (Befund 2 des zweiten Prüfers N1/N2, WD44). N4: Teilwort-Fehler „Meile“ in frei_kand und L8 (byte-gleich).",
    "status": "teilweise",
    "anforderungen": [
     {
@@ -27526,6 +27526,29 @@
        "enthaelt": [
         "Zweiter Prüfer Runde 3",
         "Zweiter Prüfer N3"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 10,
+     "text": "N4 Obergrenze auch an den Nebenstraßen der Meile (Generator und L8), Daten byte-gleich",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-obergrenze-meile-ab.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "byte-gleich"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_laeden.py art/karte3/stadt-haeuser/laeden.json --gegenprobe",
+       "erwartet": [
+        "'L8 Nebenstraße der Meile': True"
        ]
       }
      ]

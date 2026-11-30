@@ -435,7 +435,7 @@ def baue(D, K, L):
             if je_block[g['block']] < 2: belegt.discard(gid)
         return neu(art, viertel(gid), 'haus', q.x, q.y, grund=gid, block=g['block'], strasse=s, **kw)
     def frei_kand(v, nutz=(30, 31, 32, 34), cap=None):                    # AUSBAU-D: cap = Obergrenze je Straße (Lauf 3, Antwort b); ohne cap wie vorher 12
-        meile_markt = lambda s: s and ('Meile' in s or 'Markt' in s)
+        meile_markt = lambda s: s and PL.frei_strasse(s)                     # AUSBAU-D Lauf 5 (N4): nur „Meile“/„Markt“ selbst, nicht die Nebenstraßen „Hafenvorstadt mit der Meile, …“ (vorher Teilwort)
         return sorted([i for i in kand[v] if i not in belegt and G[i]['nutzung'] in nutz and (G[i]['nutzung'] in (36, 37, 38) or je_str[strasse(i)] < (cap(strasse(i)) if cap else 12) or meile_markt(strasse(i)))], key=lambda i: -wert(i))
 
     # 3. Ketten und benannte Einzelläden: die besten Lagen
