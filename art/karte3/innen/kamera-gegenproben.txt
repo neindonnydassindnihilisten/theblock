@@ -1,7 +1,7 @@
 # Gegenproben test/k3-innen-kamera.cjs
 ROT  ok K1 nie heben (nah_ab 0) (auch K5, K6)
 ROT  ok K1 Decke nicht beachten
-ROT  ok K1 zurück ohne Wände zu prüfen (auch K4, K6)
+ROT  ok K1 zurück ohne Wände zu prüfen (auch K6)
 ROT  ok K1 Ziel 3 m vor der Figur
 ROT  ok K1 Türsturz und Wände nicht beachten
 ROT  ok K1 kaum heben (0,1 m)
