@@ -146,8 +146,12 @@ VERSORGUNG_D = [   # (Paket, Art, Gruppe gleicher Arten, Einwohner je Stelle, An
  # Lauf 3 (Antwort f des Projektinhabers, Bauzettel docs/plan/bauzettel-antworten-ab.md): Eckläden – kleine Lebensmittelläden an Ecken von Wohnstraßen, nur im Altbau.
  # Abstand 150 m zu jedem Lebensmittelladen (Gruppe), Zahl 1 je 4 000 Bewohner der Altbau-Wohnviertel (eigene Wahl WD27).
  ('D6', 'eckladen', ('eckladen', 'supermarkt', 'discounter', 'kaufhalle', 'spaeti', 'baeckerei', 'fleischer'), 4000, 0.0, 150, 'Vorbild Konsum/HO-Verkaufsstelle: DDR-Durchschnitt 70 m² (IWH, Wirtschaft im Wandel 4/1998, S. 8, Fn. 5); 1989 rund 52 000 HO- und Konsum-Verkaufseinrichtungen mit 13 500 Gaststätten (Stat. Bundesamt, Sonderreihe DDR, Heft 21, S. 7–8); 1 je 4 000 im Jahr 1996 eigene Wahl WD27'),
+ # AUSBAU-D Anfang (Lauf 5, 30.11.2026, Nachtauftrag 00:31; Bauzettel docs/plan/bauzettel-fachhandel-ab.md): Fleischer nach Dichte – angehängt, damit alle früheren Stellen und Kennungen gleich bleiben (LD14).
+ # Bäcker bleiben 13 (Goldene Kruste, 13 Filialen, Monopol – Ladenliste v1, Entscheidung des Projektinhabers); Optiker und Buchläden passen schon (pruef_versorgung).
+ ('D7', 'fleischer', ('fleischer',), 3700, 0.0, 150, '22 100 Meisterbetriebe des Fleischerhandwerks 1996 = 1 je rund 3 700 EW (Bund, ohne Filialen; heimischelandwirtschaft.de ohne eigene Quellenangabe – schwache Quelle); Untergrenze 1 je 5 570 (Einzelhandel mit Fleisch Brandenburg 1993, HGZ-3/93 Tab. 3.1, ohne Handwerk); Lage wie Fachhandel, 150 m gleicher Art (eigene Wahl WD38)'),
+ # AUSBAU-D Ende
 ]
-PAKETE_D = ('D2', 'D3', 'D6')        # welche Pakete der Spur D gebaut sind
+PAKETE_D = ('D2', 'D3', 'D6', 'D7')  # welche Pakete der Spur D gebaut sind (D7: Lauf 5, Fleischer)
 WOHNVIERTEL_D = ('Platte Ost', 'Platte West', 'Altstadt', 'Nordvorstadt', 'Ostvorstadt', 'Bahnhofsviertel', 'Hafenvorstadt mit der Meile')   # Platte zuerst (Dienstleistungszentrum), dann der Kern
 KERN_D = 'Altstadt'                  # Kern der Stadt (Markt mit Rathaus); SB10
 KERN_BANK_D = ('geschaeftsbank', 'geschaeftsbank', 'geschaeftsbank', 'genossenschaft', 'geschaeftsbank', 'geschaeftsbank')   # Großbanken und Hauptstelle der Genossenschaftsbank am Markt (WD13)
