@@ -84,9 +84,9 @@ versuch(0, () => { (() => {
   const f = [];
   // vermummt vor einem offenen Laden: 8,0 m und 3 s → gemeldet; 8,1 m nicht; 2,9 s nicht; bis 3 m sofort (3,0 ja; 3,1 erst nach 3 s); geschlossen nicht; ohne Sturmhaube nicht; im Auto nicht
   for (const [name, d, s_, soll, an] of [['8,0 m, 3 s', SOLL.laden_m, SOLL.laden_s, true], ['8,1 m, 3 s', SOLL.laden_m + 0.1, SOLL.laden_s, false], ['8,0 m, 2,9 s', SOLL.laden_m, SOLL.laden_s - 0.1, false],
-    ['3,0 m sofort', SOLL.tuer_m, 2 / RD, true], ['3,1 m sofort', SOLL.tuer_m + 0.1, 2 / RD, false], ['geschlossen', 1, 5, false, T => 'zu'], ['ohne Sturmhaube', 1, 5, false, T => 'ohne'], ['im Auto', 1, 5, false, T => { T.auto = { id: 'A1', farbe: 0, v: 0 }; }]]) (() => {
+    ['3,0 m sofort', SOLL.tuer_m, 2 / RD, true], ['3,1 m sofort', SOLL.tuer_m + 0.1, 2 / RD, false], ['geschlossen', 1, 5, false, T => 'zu'], ['ohne Sturmhaube', 1, 5, false, T => 'ohne'], ['im Auto', 1, 5, false, T => 'auto']]) (() => {
     const T = welt(); schritte(T, 1); const H = laden(T, 'kiosk'); const extra = an ? an(T) : null; uhr(T, H, extra !== 'zu'); streifen(T, null); if (!vor(T, H, d)) { f.push(name + ': Fall leer'); return; }
-    const e0 = T.ev.length; if (extra !== 'ohne') vermummt(T); schritte(T, 1); schritte(T, Math.round(s_ * RD)); schritte(T, 1);
+    const e0 = T.ev.length; if (extra !== 'ohne') vermummt(T); if (extra === 'auto') T.auto = { id: 'A1', farbe: 0, v: 0 }; schritte(T, 1); schritte(T, Math.round(s_ * RD)); schritte(T, 1);
     const n = evs(T, SOLL.art, e0).length; if ((n > 0) !== soll) f.push(name + ': ' + n + ' Meldungen'); if (n > 1) f.push(name + ': ' + n + ' Meldungen statt einer');
     if (n) { const e = evs(T, SOLL.art, e0)[0]; if (e.von !== 'spieler' || Math.abs(e.x - sp(T).x) > 1e-6 || !e.daten || e.daten.was !== 'laden' || e.daten.laden !== H.L.id) f.push(name + ': Ereignis ' + JSON.stringify([e.von, e.daten])); } })();
   // Takt: sofort, dann alle 60 s (59,9 s noch nicht); hört das Verhalten auf, beim nächsten Mal wieder sofort
@@ -102,7 +102,7 @@ versuch(0, () => { (() => {
   (() => { const T = welt(); schritte(T, 1); streifen(T, null); const H = laden(T, 'kiosk'); uhr(T, H); vor(T, H, 30); vermummt(T); const e0 = T.ev.length; schritte(T, rd(10)); if (evs(T, SOLL.art, e0).length) f.push('Sturmhaube allein: verdächtig');
     T.I.setze_ab(); const r = T.E.verhalten('werkzeug'); schritte(T, 2); const E = evs(T, SOLL.art, e0); if (!r || !r.ok || E.length !== 1 || E[0].daten.was !== 'werkzeug') f.push('Werkzeug: ' + JSON.stringify(r) + ' ' + E.length); })();
   // gesperrt (Krankenhaus) und in Gewahrsam: nichts
-  for (const [name, an] of [['Krankenhaus', T => { T.L.krankenhaus = { bis: Infinity, seit: 0 }; }], ['Gewahrsam', T => { T.Q.gewahrsam = { seit: 0, frei_t: Infinity, ort: { x: 0, y: 0 }, stufe: 1 }; }]]) (() => {
+  for (const [name, an] of [['Krankenhaus', T => { T.L.schaden(999, 'schlag', {}); }], ['Gewahrsam', T => { T.Q.gewahrsam = { seit: 0, frei_t: Infinity, ort: { x: 0, y: 0 }, stufe: 1 }; }]]) (() => {
     const T = welt(); schritte(T, 1); streifen(T, null); T.S.gib('pistole'); T.S.waehle('pistole'); an(T); const g = T.L.gesperrt() || (T.Q.gewahrsam ? 'gw' : null); if (!g) { f.push(name + ': Fall leer'); return; } const e0 = T.ev.length; schritte(T, 3);
     if (evs(T, SOLL.art, e0).length) f.push(name + ': verdächtig'); })();
   pruef(PRUEF[0], f, 'vermummt vor offenem Laden 8,0 m/3 s ja, 8,1 m nein, 2,9 s nein, bis 3 m sofort; geschlossen, ohne Sturmhaube, im Auto nein; Takt 60 s; Pistole und Messer in der Hand ja, Faust nein; Sturmhaube allein nein; Werkzeug sofort; gesperrt nein');
@@ -117,6 +117,19 @@ versuch(1, () => { (() => {
     if (!A.beschreibung || A.beschreibung.kleidung !== T.Q.kleidung || A.beschreibung.vermummt !== true) f.push('Beschreibung ' + JSON.stringify(A.beschreibung));
     if (!A.ort || Math.hypot(A.ort.x - sp(T).x, A.ort.y - sp(T).y) > 1) f.push('Ort ' + JSON.stringify(A.ort)); if (A.hinweise.length !== 1) f.push(A.hinweise.length + ' Hinweise');
     if (evs(T, 'ermittlung_start').length !== 1) f.push(evs(T, 'ermittlung_start').length + '-mal ermittlung_start'); if (Math.abs(A.ende - (A.letzte + SOLL.akte_s)) > 1e-6) f.push('Ende ' + (A.ende - A.letzte) + ' s nach dem Hinweis'); })();
+  // ein Zeuge meldet zu Fuß (Telefonzelle): Hinweis erst mit seiner Meldung, Beschreibung aus dem Augenblick des Verhaltens; keine Streife in Sicht
+  (() => { const T = welt(); schritte(T, 1); const H = laden(T, 'kiosk'); uhr(T, H); if (!vor(T, H, 1)) { f.push('Zeuge: Fall leer'); return; } streifen(T, null); const s = sp(T), F = T.F; let g = null, bd = Infinity;
+    for (const q of F.gehwege) { if (q.l < 12 || (F.K[q.i] && F.K[q.i][2] !== 'gehweg')) continue; const d = Math.hypot(q.x - s.x, q.y - s.y); if (d < bd) { bd = d; g = q; } }
+    if (!g) { f.push('Zeuge: Fall leer (Gehweg)'); return; } const Z = []; for (const st of [2, 5, 8, 11]) for (const vor_ of [true, false]) { const m = F.neu(g.i, st, vor_); m.v = 0; m.npc = { gruppe: 'Normale', frau: false, alter: 'mittel', angst: 0, jaehzorn: 0, gesetz: 100 }; Z.push(m); }
+    vermummt(T); schritte(T, 1); const k0 = T.Q.kleidung; T.Q.kleidung = 'k5'; T.I.setze_ab(); s.x += 60;   // nach dem Verhalten umgezogen und weg: die Beschreibung bleibt die vom Verhalten
+    let k = 0; while (!T.E.akte && k < rd(240)) { schritte(T, 1); k++; } const A = T.E.akte;
+    if (!A) { f.push('Zeuge: keine Akte in 240 s (' + T.N.z.melden + ' wollen melden, ' + T.P.z.melder + ' Melder, ' + T.P.meldungen.length + ' Meldungen)'); return; }
+    const M = T.P.meldungen.filter(m => m.art === SOLL.art || m.art === 'vermummt');   // der Zeuge meldet die Szene – oft als „vermummt“ (Inventar), dann zählt die gleichzeitige Meldung des Verhaltens if (!M.length || M[0].quelle !== 'zeuge') f.push('Zeuge: Quelle ' + JSON.stringify(M.map(m => m.quelle)));
+    if (M.length && M[0].beschreibung && (!A.beschreibung || A.beschreibung.kleidung !== k0 || !A.beschreibung.vermummt)) f.push('Zeuge: Beschreibung ' + JSON.stringify(A.beschreibung) + ' statt ' + k0 + ' vermummt');
+    MESS.push('Zeuge: Hinweis nach ' + (k / RD).toFixed(0) + ' echten s'); })();
+  // Sturmhaube allein vor einer Streife (kein Laden bis 8 m): die Streife sieht „vermummt“ (Inventar), das ist kein Hinweis – keine Akte („sollte kein Problem bekommen“)
+  (() => { const T = welt(); schritte(T, 1); const H = laden(T, 'kiosk'); uhr(T, H); if (!vor(T, H, 30)) { f.push('Sturmhaube allein: Fall leer'); return; } const s = sp(T); streifen(T, s.x, s.y); vermummt(T); schritte(T, rd(5));
+    if (!T.P.meldungen.some(m => m.art === 'vermummt')) f.push('Sturmhaube allein: Fall leer (keine Meldung „vermummt“)'); if (T.E.akte || T.E.z.hinweise) f.push('Sturmhaube allein macht eine Akte'); })();
   // ohne Zeugen und ohne Streife in Sicht: keine Akte (3 Spielstunden)
   (() => { const { T } = verdacht({ streife: false }); schritte(T, rd(SOLL.akte_s / 30)); if (T.E.akte || T.P.meldungen.length) f.push('Akte ohne Quelle: ' + T.P.meldungen.length + ' Meldungen'); })();
   // Verfall genau 3 Spielstunden nach dem letzten Hinweis (eine Runde vorher noch da); ein neuer Hinweis verlängert
@@ -126,7 +139,7 @@ versuch(1, () => { (() => {
   (() => { const { T, H } = verdacht(); schritte(T, 2); const A = T.E.akte; if (!A) { f.push('Verlängern: Fall leer'); return; } const e1 = A.ende; T.W.uhr.t += 3600; T.I.setze_ab(); schritte(T, 2); T.I.setze_auf(); schritte(T, rd(SOLL.laden_s) + 6);
     const B = T.E.akte, hv = B ? B.hinweise.filter(h => h.art === 'verhalten').length : 0; if (!B || hv !== 2 || !(B.ende > e1 + 3000)) f.push('Verlängern: ' + JSON.stringify(B && [B.hinweise.length, B.ende - e1])); })();
   // eine Meldung anderer Art (Körperverletzung vor der Streife) macht keinen Hinweis
-  (() => { const T = welt(); schritte(T, 1); const s = sp(T); streifen(T, s.x, s.y); T.W.ereignisse.melde('bedrohung', { x: s.x, y: s.y, reichweite: 0, dauer: 60, von: 'spieler', daten: {} }); schritte(T, 4);
+  (() => { const T = welt(); schritte(T, 1); const H = laden(T, 'kiosk'); uhr(T, H); vor(T, H, 1); const s = sp(T); streifen(T, s.x, s.y); T.W.ereignisse.melde('bedrohung', { x: s.x, y: s.y, reichweite: 0, dauer: 60, von: 'spieler', daten: {} }); schritte(T, 4);
     if (!T.P.meldungen.length) f.push('andere Art: Fall leer'); if (T.E.akte) f.push('andere Art macht eine Akte'); })();
   pruef(PRUEF[1], f, 'gesehenes Verhalten → Akte mit Ort, Beschreibung (Kleidung, vermummt), 0 Punkte; ohne Quelle keine; Verfall genau 3 Spielstunden nach dem letzten Hinweis, neuer Hinweis verlängert; andere Art kein Hinweis');
 })(); });
@@ -138,9 +151,10 @@ versuch(2, () => { (() => {
   (() => { const T = welt(); schritte(T, 1); const H = laden(T, 'kiosk'); uhr(T, H); vor(T, H, 1); const s = sp(T), o = { x: s.x, y: s.y }; streifen(T, null);
     // zwei Streifen in 300 und 600 m; der Spieler sieht keine; die Tat sieht eine dritte direkt am Ort, die danach wegfährt
     const U = T.P.einheiten, z1 = T.P.punkt_bei(o.x + 300, o.y), z2 = T.P.punkt_bei(o.x + 600, o.y), z0 = T.P.punkt_bei(o.x, o.y); T.P.stelle(U[1], z1.r, z1.d); T.P.stelle(U[2], z2.r, z2.d); T.P.stelle(U[0], z0.r, z0.d);
-    vermummt(T); schritte(T, rd(SOLL.laden_s) + 4); if (!T.E.akte) { f.push('Streife: Fall leer (keine Akte)'); return; }
+    vermummt(T); schritte(T, 1); T.I.setze_ab(); T.Q.kleidung = 'k7'; s.x += 300;   // gemeldet; danach passt er nicht mehr auf die Beschreibung und ist weg vom Ort
+    schritte(T, 3); if (!T.E.akte) { f.push('Streife: Fall leer (keine Akte)'); return; }
     const im = T.P.einheiten.filter(u => u.zustand === 'ermittelt'); if (im.length !== 1) f.push(im.length + ' Streifen ermitteln statt 1'); const u = im[0]; if (!u) return;
-    if (u !== U[0]) f.push('nicht die nächste Streife: ' + u.id); T.I.setze_ab(); s.x += 300;   // weg vom Ort: sie sieht ihn nicht
+    if (u !== U[0]) f.push('nicht die nächste Streife: ' + u.id);
     let k = 0; while (T.E.streife && T.E.streife.phase === 'hin' && k < rd(120)) { schritte(T, 1); k++; } const q = lage(T, u); if (!T.E.streife || T.E.streife.phase !== 'schaut' || Math.hypot(q.x - o.x, q.y - o.y) > 15) f.push('Ankunft: ' + JSON.stringify(T.E.streife) + ' ' + (q && Math.hypot(q.x - o.x, q.y - o.y)));
     schritte(T, rd(SOLL.schauen_s) - 2); const noch = u.zustand === 'ermittelt'; schritte(T, 3); if (!noch || u.zustand !== 'streife' || T.E.streife) f.push('nach 60 s schauen: ' + noch + ' ' + u.zustand); })();
   // neuer Ort ab 30,1 m schickt die Streife neu hin, bis 30 m nicht
@@ -195,7 +209,7 @@ versuch(4, () => { (() => {
   (() => { const lauf = () => { const { T } = verdacht(); schritte(T, rd(20)); return T.W.pruefsumme() + ':' + JSON.stringify(T.E.zustand()); }; if (lauf() !== lauf()) f.push('Prüfsumme zweimal verschieden'); })();
   (() => { const { T } = verdacht(); schritte(T, 3); const E = T.E; if (!E.akte || !E.streife) { f.push('Zustand: Fall leer'); return; } const z0 = JSON.stringify(E.zustand());
     for (const [name, an] of [['Ende der Akte', () => { E.akte.ende += 1; return () => E.akte.ende -= 1; }], ['letzter Hinweis', () => { E.akte.letzte += 1; return () => E.akte.letzte -= 1; }], ['Ort', () => { E.akte.ort.x += 1; return () => E.akte.ort.x -= 1; }],
-      ['Hinweise', () => { E.akte.hinweise.push({}); return () => E.akte.hinweise.pop(); }], ['kontrolliert', () => { E.akte.kontrolliert = !E.akte.kontrolliert; return () => E.akte.kontrolliert = !E.akte.kontrolliert; }],
+      ['Hinweise', () => { E.akte.hinweise.push({}); return () => E.akte.hinweise.pop(); }], ['kontrolliert', () => { E.akte.kontrolliert = !E.akte.kontrolliert; return () => E.akte.kontrolliert = !E.akte.kontrolliert; }], ['besucht', () => { E.akte.besucht = !E.akte.besucht; return () => E.akte.besucht = !E.akte.besucht; }],
       ['Phase', () => { const v = E.streife.phase; E.streife.phase = 'x'; return () => E.streife.phase = v; }], ['Streife bis', () => { E.streife.bis = (E.streife.bis || 0) + 1; return () => E.streife.bis -= 1; }], ['Beamte zu Fuß', () => { E.streife.fuss = (E.streife.fuss || 0) + 1; return () => E.streife.fuss -= 1; }],
       ['Zähler', () => { E.z.hinweise++; return () => E.z.hinweise--; }], ['echte Zeit', () => { E.echt += 1; return () => E.echt -= 1; }], ['Takt', () => { E.takt_bis += 1; return () => E.takt_bis -= 1; }]]) {
       const zur = an(); if (JSON.stringify(E.zustand()) === z0) f.push('Zustand ohne ' + name); zur(); }

@@ -19,6 +19,9 @@
     verdaechtig: { hoeren: 0, sehen: 20, schwere: 1, klasse: 'verbrechen' },
     vermummt: { hoeren: 0, sehen: 20, schwere: 1, klasse: 'verbrechen' },
     // AUSBAU-C Ende
+    // AUSBAU-C Anfang (Paket C10, 30.11.2026, Auftrag 2026-11-30-0637-ausbau-c; Bauzettel docs/plan/bauzettel-ermittlung-ab.md): verdächtiges Verhalten (src/k3/ermittlung.js) – vermummt vor einem offenen Laden, Waffe in der Hand; nur zu sehen wie „vermummt“
+    verdaechtiges_verhalten: { hoeren: 0, sehen: 20, schwere: 1, klasse: 'verbrechen' },
+    // AUSBAU-C Ende
     ueberfall_laden: { hoeren: 25, sehen: 40, schwere: 3, klasse: 'verbrechen' },
     schutzgeld_gefordert: { hoeren: 4, sehen: 12, schwere: 1, klasse: 'verbrechen' },
     schutzgeld_abgeholt: { hoeren: 4, sehen: 12, schwere: 1, klasse: 'verbrechen' },
