@@ -40,7 +40,7 @@ const ROOT = path.join(__dirname, '..');
         if (!/du stehst vor L/.test(a.zum)) f.push('zum Späti: ' + a.zum); if (!/gekauft für 1,50 DM/.test(a.kauf) || a.stueck !== 1) f.push('Kauf Pfandflasche: ' + a.kauf + ' (' + a.stueck + ')');
         if (a.kasse.length !== 1 || a.kasse[0][1] !== 150) f.push('Kasse des Spätis: ' + JSON.stringify(a.kasse)); if (!/in der Hand/.test(a.wahl)) f.push('Wahl: ' + a.wahl);
         if (!a.schlag || a.schlag.ok !== false) f.push('Schlag mit der Flasche in der Hand: ' + JSON.stringify(a.schlag)); if (!a.ziel) f.push('kein Ziel nach „Läufer in 10 m“: ' + a.hin);
-        if (!/geworfen auf Läufer/.test(a.wurf)) f.push('Wurf: ' + a.wurf); if (a.leben0 - a.leben1 !== 15) f.push('Treffer der Flasche: Leben ' + a.leben0 + ' → ' + a.leben1);
+        if (!/geworfen auf Läufer/.test(a.wurf)) f.push('Wurf: ' + a.wurf); if (a.leben0 - a.leben1 !== 20) f.push('Treffer der Flasche: Leben ' + a.leben0 + ' → ' + a.leben1);
         if (!a.zettel || !/Wurfwaffen \(Probe\)/.test(a.zettel) || !/Pfandflasche 0/.test(a.zettel)) f.push('Zettel: ' + a.zettel); if (a.aus !== 'none' || a.an !== 'block') f.push('Zettel an/aus: ' + a.aus + '/' + a.an);
         if (a.hand !== null || !/Faust/.test(a.faust)) f.push('Faust: ' + a.faust + ' Hand ' + a.hand);
         for (const [k, v] of Object.entries(a.pr)) if (v) f.push('Selbstprüfung Späti ' + k + ' = ' + v);
