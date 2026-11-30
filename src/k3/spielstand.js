@@ -17,7 +17,8 @@
   'use strict';
   const H = 3600, TAG = 86400;
   // Lauf 17 (A5c, zweiter Prüfer Befund 17): Fassung 2 – die Kennungen der Wohnungen und Mietshäuser zeigen seit der neuen Verteilung auf andere Häuser; ein Stand von vorher wird abgelehnt
-  const FASSUNG = 2;
+  // Lauf 18 (Befund 12 A12b, nach Vorschlag 30.11., kippbar): Fassung 3 – je Wohnung und Mietshaus der Schwarz-Anteil des Kaufs (der Verkauf zahlt ihn schwarz zurück)
+  const FASSUNG = 3;
   const REGELN = { uhr_s: 6 * H };   // Speichern rückt die Uhr 6 Spielstunden vor (GTA III bis San Andreas)
   const TEILE = ['uhr', 'geld', 'immobilien', 'betriebe', 'labor', 'aufstieg', 'ware', 'fund', 'kleinkram', 'arbeit', 'sucht', 'rausch', 'telefon', 'flohmarkt', 'polizei'];
   // A11b: Teile des Blocks stadt (je null, wenn der Kern in der Welt fehlt)
@@ -100,8 +101,8 @@
     }
     _lies_immobilien() {
       const Im = this.T.Im; if (!Im) return null;
-      return { wohnungen: [...Im.wohnungen.values()].filter(X => X.eigen).map(X => ({ id: X.id, gezahlt_pf: X.gezahlt_pf, verkauft_n: X.verkauft_n || 0 })).sort(nach_id),
-        haeuser: [...Im.haeuser.values()].filter(X => X.eigen).map(X => ({ id: X.id, gezahlt_pf: X.gezahlt_pf })).sort(nach_id) };
+      return { wohnungen: [...Im.wohnungen.values()].filter(X => X.eigen).map(X => ({ id: X.id, gezahlt_pf: X.gezahlt_pf, schwarz_pf: X.schwarz_pf || 0, verkauft_n: X.verkauft_n || 0 })).sort(nach_id),
+        haeuser: [...Im.haeuser.values()].filter(X => X.eigen).map(X => ({ id: X.id, gezahlt_pf: X.gezahlt_pf, schwarz_pf: X.schwarz_pf || 0 })).sort(nach_id) };
     }
     _lies_betriebe() { const Be = this.T.Be; if (!Be) return null; return { eigen: Be.eigene.map(s => s.id).sort(), schutz: [...Be.S.values()].filter(s => s.schutz).map(s => [s.id, Object.assign({}, s.schutz)]).sort((a, b) => (a[0] < b[0] ? -1 : 1)) }; }
     _lies_labor() { const La = this.T.La; if (!La) return null; return { labore: [...La.labore.values()].map(L => ({ wohnung: L.wohnung, sorte: L.sorte, lager: L.lager, seit: L.seit, verk: L.verk })).sort((a, b) => (a.wohnung < b.wohnung ? -1 : 1)) }; }
@@ -177,8 +178,10 @@
     }
     _gut_immobilien(d, S) {
       const Im = this.T.Im; if (!Im || !d || !Array.isArray(d.wohnungen) || !Array.isArray(d.haeuser)) return false;
-      for (const x of d.wohnungen) if (!x || !Im.wohnungen.has(x.id) || !(ganz(x.gezahlt_pf) && x.gezahlt_pf > 0) || !ganz(x.verkauft_n)) return false;
-      for (const x of d.haeuser) if (!x || !Im.haeuser.has(x.id) || !(ganz(x.gezahlt_pf) && x.gezahlt_pf > 0)) return false;
+      // Fassung 3: Schwarz-Anteil ganz, nicht negativ, höchstens der Preis
+      const swok = x => ganz(x.schwarz_pf) && x.schwarz_pf <= x.gezahlt_pf;
+      for (const x of d.wohnungen) if (!x || !Im.wohnungen.has(x.id) || !(ganz(x.gezahlt_pf) && x.gezahlt_pf > 0) || !swok(x) || !ganz(x.verkauft_n)) return false;
+      for (const x of d.haeuser) if (!x || !Im.haeuser.has(x.id) || !(ganz(x.gezahlt_pf) && x.gezahlt_pf > 0) || !swok(x)) return false;
       // jedes Fach gehört zu einer eigenen Wohnung, jedes Mietfach zu einem eigenen Haus
       const G = S.teile.geld; if (G) for (const t of G.toepfe) {
         if (t.id.startsWith('sp:wohnung:') && !d.wohnungen.some(x => 'sp:wohnung:' + x.id === t.id)) return false;
@@ -266,8 +269,8 @@
     }
     _schreibe_immobilien(d) {
       const Im = this.T.Im;
-      for (const x of d.wohnungen) { const X = Im.wohnungen.get(x.id); X.eigen = true; X.gezahlt_pf = x.gezahlt_pf; X.verkauft_n = x.verkauft_n; }
-      for (const x of d.haeuser) { const X = Im.haeuser.get(x.id); X.eigen = true; X.gezahlt_pf = x.gezahlt_pf; Im.vermietet.set(X.haus, Im.mietfach(x.id)); }
+      for (const x of d.wohnungen) { const X = Im.wohnungen.get(x.id); X.eigen = true; X.gezahlt_pf = x.gezahlt_pf; X.schwarz_pf = x.schwarz_pf; X.verkauft_n = x.verkauft_n; }
+      for (const x of d.haeuser) { const X = Im.haeuser.get(x.id); X.eigen = true; X.gezahlt_pf = x.gezahlt_pf; X.schwarz_pf = x.schwarz_pf; Im.vermietet.set(X.haus, Im.mietfach(x.id)); }
     }
     _schreibe_betriebe(d) {
       const Be = this.T.Be, G = this.T.G;

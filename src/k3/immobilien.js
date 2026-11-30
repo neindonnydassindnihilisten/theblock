@@ -61,20 +61,25 @@
       if (ausW > 0 && !this.g.buche('sp:bar', pid, ausW, 'immobilie', { wie: 'nur_schwarz' })) return this._nein('kein_geld');
       if (ausBar > 0 && !this.g.buche('sp:bar', pid, ausBar, 'immobilie', { wie: 'nur_sauber' })) { if (ausW) this.g.buche(pid, 'sp:bar', ausW, 'immobilie', { wie: 'nur_schwarz' }); return this._nein(this.R.schwarz_kauf ? 'kein_geld' : 'kein_sauberes'); }
       if (P - ausW - ausBar > 0 && !this.g.buche('sp:konto', pid, P - ausW - ausBar, 'immobilie', { wie: 'nur_sauber' })) { this.g.buche(pid, 'sp:bar', ausBar, 'immobilie', { wie: 'nur_sauber' }); if (ausW) this.g.buche(pid, 'sp:bar', ausW, 'immobilie', { wie: 'nur_schwarz' }); return this._nein(this.R.schwarz_kauf ? 'kein_geld' : 'kein_sauberes'); }
-      X.eigen = true; X.gezahlt_pf = P; this.g.topf(fach, 'versteck', 'spieler'); this.z.gekauft++; this.z.kauf_pf += P;
+      // AUSBAU-A (Lauf 18, Befund 12 A12b, nach Vorschlag 30.11., kippbar): der Schwarz-Anteil des Kaufs bleibt am Besitz – der Verkauf zahlt ihn schwarz zurück
+      X.eigen = true; X.gezahlt_pf = P; X.schwarz_pf = ausW; this.g.topf(fach, 'versteck', 'spieler'); this.z.gekauft++; this.z.kauf_pf += P;
       this.zuletzt = { nr: ++this.nr, was, id: X.id, pf: P };
       return { ok: true, id: X.id, preis_pf: P, aus_bar_pf: ausBar, aus_schwarz_pf: ausW };
     }
-    // 60 % des bezahlten Preises aufs Konto, aus dem Topf der Bewohner (so viel er sauber hat); nur mit leerem Fach
+    // 60 % des bezahlten Preises zurück, aus dem Topf der Bewohner; nur mit leerem Fach
+    // AUSBAU-A (Lauf 18, Befund 12 A12b, nach Vorschlag 30.11., kippbar): der Anteil, der beim Kauf schwarz bezahlt wurde, kommt schwarz ins Bargeld (so viel Schwarzgeld der Topf hat),
+    // der Rest sauber aufs Konto (so viel er sauber hat) – was fehlt, wird gekürzt, nie mit der anderen Sorte aufgefüllt (sonst wäscht Kaufen und Verkaufen ohne Grenze)
     _verkauf(X, fach, was) {
       const F = this.g.stand(fach); if (F && F.s + F.w > 0) return this._nein('fach_nicht_leer');
-      const pid = this.w.pool.id, soll = Math.round(X.gezahlt_pf * this.R.verkauf), P = this.g.stand(pid), b = Math.min(soll, P ? P.s : 0);
-      if (b > 0 && !this.g.buche(pid, 'sp:konto', b, 'immobilie', { wie: 'nur_sauber' })) return this._nein('kein_geld');
-      X.eigen = false; X.gezahlt_pf = 0; this.z.verkauft++; this.z.verkauf_pf += b; this.z.gekuerzt_pf += soll - b;
+      const pid = this.w.pool.id, soll = Math.round(X.gezahlt_pf * this.R.verkauf), soll_w = X.gezahlt_pf > 0 ? Math.round(soll * (X.schwarz_pf || 0) / X.gezahlt_pf) : 0, P = this.g.stand(pid);
+      const bw = Math.min(soll_w, P ? P.w : 0), bs = Math.min(soll - soll_w, P ? P.s : 0), b = bw + bs;
+      if (bw > 0 && !this.g.buche(pid, 'sp:bar', bw, 'immobilie', { wie: 'nur_schwarz' })) return this._nein('kein_geld');
+      if (bs > 0 && !this.g.buche(pid, 'sp:konto', bs, 'immobilie', { wie: 'nur_sauber' })) { if (bw > 0) this.g.buche('sp:bar', pid, bw, 'immobilie', { wie: 'nur_schwarz' }); return this._nein('kein_geld'); }
+      X.eigen = false; X.gezahlt_pf = 0; X.schwarz_pf = 0; this.z.verkauft++; this.z.verkauf_pf += b; this.z.gekuerzt_pf += soll - b;
       // AUSBAU-A (Paket A6b, Lauf 8): Verkaufs-Zähler je Wohnung – das Labor (labor.js) erkennt daran auch Verkauf und Rückkauf ohne Schritt dazwischen
       X.verkauft_n = (X.verkauft_n || 0) + 1;
       this.zuletzt = { nr: ++this.nr, was, id: X.id, pf: b };
-      return { ok: true, id: X.id, erloes_pf: b, gekuerzt_pf: soll - b };
+      return { ok: true, id: X.id, erloes_pf: b, gekuerzt_pf: soll - b, schwarz_pf: bw };
     }
     kaufen(id) { const X = this._vor(id, false); if (!X.id) return X; return this._kauf(X, X.preis_pf, this.fach(id), 'gekauft'); }
     verkaufen(id) {
@@ -123,11 +128,14 @@
     // ---------- für Polizei II: die eigenen Wohnungen als Unterschlüpfe ----------
     unterschlupfe() { const r = []; for (const X of this.wohnungen.values()) if (X.eigen) r.push({ id: X.id, name: '[Wohnung ' + X.id + ']', haus: X.haus, x: X.x, y: X.y }); return r; }
     schritt(dt, welt) { this.welt = welt; }
-    pruefe() { let f = 0, v = 0; for (const X of this.wohnungen.values()) if (X.eigen !== (X.gezahlt_pf > 0)) f++; for (const X of this.haeuser.values()) { if (X.eigen !== (X.gezahlt_pf > 0)) f++; if (X.eigen !== this.vermietet.has(X.haus)) v++; } return { besitz_ohne_preis: f, vermietet_ohne_besitz: v }; }
+    // AUSBAU-A (Lauf 18, Befund 12): Schwarz-Anteil nie über dem Preis und nur am Besitz
+    pruefe() { let f = 0, v = 0, w = 0; const sw = X => { const q = X.schwarz_pf || 0; if (q < 0 || q > (X.gezahlt_pf || 0) || (!X.eigen && q)) w++; };
+      for (const X of this.wohnungen.values()) { if (X.eigen !== (X.gezahlt_pf > 0)) f++; sw(X); } for (const X of this.haeuser.values()) { if (X.eigen !== (X.gezahlt_pf > 0)) f++; if (X.eigen !== this.vermietet.has(X.haus)) v++; sw(X); }
+      return { besitz_ohne_preis: f, vermietet_ohne_besitz: v, schwarz_anteil_falsch: w }; }
     zustand() {
       const z = Object.values(this.z);
-      for (const X of this.wohnungen.values()) if (X.eigen) { const F = this.g.stand(this.fach(X.id)); z.push(+X.id.replace(/\D/g, ''), X.gezahlt_pf / 100, F ? F.s / 100 : 0, F ? F.w / 100 : 0); }
-      for (const X of this.haeuser.values()) if (X.eigen) { const F = this.g.stand(this.mietfach(X.id)); z.push(1000 + +X.id.replace(/\D/g, ''), X.gezahlt_pf / 100, F ? F.s / 100 : 0, F ? F.w / 100 : 0); }
+      for (const X of this.wohnungen.values()) if (X.eigen) { const F = this.g.stand(this.fach(X.id)); z.push(+X.id.replace(/\D/g, ''), X.gezahlt_pf / 100, F ? F.s / 100 : 0, F ? F.w / 100 : 0, (X.schwarz_pf || 0) / 100); }
+      for (const X of this.haeuser.values()) if (X.eigen) { const F = this.g.stand(this.mietfach(X.id)); z.push(1000 + +X.id.replace(/\D/g, ''), X.gezahlt_pf / 100, F ? F.s / 100 : 0, F ? F.w / 100 : 0, (X.schwarz_pf || 0) / 100); }
       return z;
     }
   }

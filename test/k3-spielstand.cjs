@@ -13,7 +13,8 @@ const ROOT = path.join(__dirname, '..'), DIR = path.join(ROOT, 'src/k3'), A_ = p
 const log = MUT ? () => {} : console.log;
 const PRUEF = ['SP1 Hin und zurück', 'SP2 Speichern nur, wo es geht', 'SP3 Uhr', 'SP4 Laden prüft', 'SP5 Weiter nach dem Laden', 'SP6 JSON und Geld'];
 const H = 3600, TAG = 86400;
-const SOLL = { fassung: 2,   // Lauf 17: Fassung 2 seit der neuen Verteilung der Immobilien (A5c, zweiter Prüfer Befund 17)
+const SOLL = { fassung: 3,   // Lauf 18: Fassung 3 – Schwarz-Anteil des Kaufs je Wohnung und Mietshaus (Befund 12 A12b)
+    // Lauf 17: Fassung 2 seit der neuen Verteilung der Immobilien (A5c, zweiter Prüfer Befund 17)
   uhr_s: 6 * H, nah_m: 5,
   teile: ['uhr', 'geld', 'immobilien', 'betriebe', 'labor', 'aufstieg', 'ware', 'fund', 'kleinkram', 'arbeit', 'sucht', 'rausch', 'telefon', 'flohmarkt', 'polizei'],
   // Fassung 2: Grenzen der Kerne, die beim Laden geprüft werden (aus deren REGELN-Tabellen: ware.js 30, fund.js 8, sucht.js 40, kleinkram.js 20, labor.js 12)
@@ -64,10 +65,13 @@ function mitBesitz(o = {}) {
   const T = welt(o), f = []; schritt(T, 2);
   T.G.schoepfe('sp:bar', 1000000000, 's', 'entwickler'); T.G.schoepfe('sp:konto', 5000000, 's', 'entwickler');
   // kaufen, verkaufen, wieder kaufen: der Verkaufs-Zähler der Wohnung ist dann 1 (das Labor hängt an ihm, LA17 c)
-  an(T, WO.x, WO.y); if (!ok(T.Im.kaufen(WO.id)) || !ok(T.Im.verkaufen(WO.id)) || !ok(T.Im.kaufen(WO.id))) f.push('Wohnung');
+  // Lauf 18 (Befund 12 A12b): der zweite Kauf zum Teil mit Schwarzgeld (40 000 DM) – der Schwarz-Anteil hängt am Besitz und muss mitgespeichert werden
+  an(T, WO.x, WO.y); if (!ok(T.Im.kaufen(WO.id)) || !ok(T.Im.verkaufen(WO.id)) || !T.G.schoepfe('sp:bar', 4000000, 'w', 'entwickler') || !ok(T.Im.kaufen(WO.id))) f.push('Wohnung');
+  if (!(T.Im.wohnungen.get(WO.id).schwarz_pf > 0)) f.push('Fall leer: Wohnung ohne Schwarz-Anteil');
   // eine zweite Wohnung kaufen und wieder verkaufen: ihr leeres Fach bleibt in der Welt stehen (zweiter Prüfer, Befund 1)
   an(T, WO2.x, WO2.y); if (!ok(T.Im.kaufen(WO2.id)) || !ok(T.Im.verkaufen(WO2.id))) f.push('zweite Wohnung');
-  an(T, HA.x, HA.y); if (!ok(T.Im.kaufe_haus(HA.id))) f.push('Mietshaus');
+  an(T, HA.x, HA.y); if (!T.G.schoepfe('sp:bar', 10000000, 'w', 'entwickler') || !ok(T.Im.kaufe_haus(HA.id))) f.push('Mietshaus');
+  if (!(T.Im.haeuser.get(HA.id).schwarz_pf > 0)) f.push('Fall leer: Mietshaus ohne Schwarz-Anteil');
   let BE = null; for (const l of D0.k3w.laeden.filter(l => l.tuer).sort((a, b) => (a.id < b.id ? -1 : 1))) { if (!T.Be.kaufbar(l.id)) continue; an(T, l.tuer[0], l.tuer[1]); if (ok(T.Be.kaufen(l.id))) { BE = l.id; break; } } if (!BE) f.push('Betrieb');
   an(T, WO.x, WO.y); if (!ok(T.La.einrichte(WO.id, 'w9'))) f.push('Labor');
   // Lauf 17: das Schwarzgeld erst nach den Käufen – seit A12b (Kauf auch mit Schwarzgeld) nähme jeder Kauf es zuerst, und der Stand trüge keins (SP4 „kein Schwarzgeld“)
@@ -197,6 +201,7 @@ let A0 = null;   // Welt A mit Besitz, gespeichert (für SP1, SP3, SP5, SP6)
     const mach = fn => { const s = kopie(S); try { fn(s); } catch (e) { f.push('Fall leer (Einrichten): ' + e.message); } return s; };
     nein('andere Fassung', mach(s => { s.fassung = SOLL.fassung + 1; }), 'fassung');
     nein('Fassung 1 (vor A5c)', mach(s => { s.fassung = 1; }), 'fassung');
+    nein('Fassung 2 (vor Befund 12)', mach(s => { s.fassung = 2; }), 'fassung');
     nein('andere Saat', mach(s => { s.saat = 8; }), 'andere_welt');
     { const B = welt({ start: S.t }); B.G.schoepfe('sp:bar', 50000000, 's', 'entwickler'); an(B, WO.x, WO.y); B.Im.kaufen(WO.id); nein('Welt mit eigener Wohnung', kopie(S), 'nicht_frisch', { welt: B }); }
     { const B = welt({ start: S.t }); B.G.schoepfe('sp:bar', 5000000000, 's', 'entwickler'); an(B, HA.x, HA.y); if (ok(B.Im.kaufe_haus(HA.id))) nein('Welt mit eigenem Haus', kopie(S), 'nicht_frisch', { welt: B }); else f.push('Fall leer: Haus in B'); }
@@ -232,6 +237,11 @@ let A0 = null;   // Welt A mit Besitz, gespeichert (für SP1, SP3, SP5, SP6)
     nein('Prüfer V16 41 Kippen', neu(s => { s.teile.sucht.kippen = SOLL.grenzen.kippen + 1; }), 'kaputt:sucht');
     nein('Prüfer V17 Beutel 21', neu(s => { s.teile.kleinkram.beutel = SOLL.grenzen.beutel + 1; }), 'kaputt:kleinkram');
     nein('Prüfer V18 Anstellung bei unbekanntem Laden', neu(s => { s.teile.arbeit.stelle.id = 'L999999'; }), 'kaputt:arbeit');
+    // Lauf 18 (Befund 12 A12b): Schwarz-Anteil des Kaufs – über dem Preis, negativ, gebrochen, fehlend: nein (sonst wäre der Spielstand ein Waschweg)
+    nein('B12 Schwarz-Anteil über dem Preis (Wohnung)', neu(s => { const x = s.teile.immobilien.wohnungen[0]; x.schwarz_pf = x.gezahlt_pf + 1; }), 'kaputt:immobilien');
+    nein('B12 Schwarz-Anteil negativ (Haus)', neu(s => { s.teile.immobilien.haeuser[0].schwarz_pf = -1; }), 'kaputt:immobilien');
+    nein('B12 Schwarz-Anteil gebrochen', neu(s => { s.teile.immobilien.wohnungen[0].schwarz_pf += 0.5; }), 'kaputt:immobilien');
+    nein('B12 Schwarz-Anteil fehlt (Haus)', neu(s => { delete s.teile.immobilien.haeuser[0].schwarz_pf; }), 'kaputt:immobilien');
     nein('Prüfer Anstellung seit in der Zukunft', neu(s => { s.teile.arbeit.stelle.seit = s.t + 60; s.teile.arbeit.stelle.seit_tag = Math.floor((s.t + 60) / TAG); }), 'kaputt:arbeit');
     nein('Prüfer erfundener Topf', neu(s => { s.teile.geld.toepfe.push({ id: 'sp:erfunden', art: 'versteck', s: 100000000, w: 0 }); }), 'kaputt:geld');
     { const L2 = D0.k3w.laeden.filter(l => l.id !== A0.BE && A0.T.Be.S.has(l.id)).sort((a, b) => (a.id < b.id ? -1 : 1))[0]; nein('Prüfer Fach eines fremden Betriebs mit falscher Art', neu(s => { s.teile.geld.toepfe.push({ id: 'fach:' + L2.id, art: 'versteck', s: 100, w: 0 }); }), 'kaputt:geld'); }

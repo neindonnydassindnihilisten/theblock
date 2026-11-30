@@ -11,5 +11,8 @@ module.exports = [
   // Varianten des zweiten Prüfers (Lauf 15); V1, V3, V6–V9 wirken nur auf Teile von GL3/GL4, die schon am unveränderten Kern rot sind – erst nach einer Entscheidung prüfbar (Bauzettel Abschnitt 7)
   ['Prüfer V2 Tagelohn aus dem Nichts', 'src/k3/kleinkram.js', "if (b > 0 && !this.g.buche_schwarz(this.w.pool.id, 'sp:bar', b, 'tagelohn')) b = 0;", "if (b > 0 && !this.g.schoepfe('sp:bar', b, 'w', 'auswaerts')) b = 0;"],
   ['Prüfer V4 Kurier immer zu spät', 'src/k3/telefon.js', 'kurier_v: [3.5, 4.25, 5.0]', 'kurier_v: [350, 425, 500]'],
-  ['Prüfer V5 Festnahmen nicht gezählt', 'src/k3/polizei2.js', 'this.z.festnahmen++;', '']
+  ['Prüfer V5 Festnahmen nicht gezählt', 'src/k3/polizei2.js', 'this.z.festnahmen++;', ''],
+  // Fassung 4 (Lauf 18, 30.11.2026, Auftrag 2026-11-30-0108-ausbau-a): Weg „ware_labor“ – das Labor muss wirklich liefern
+  ['GL1 Labor stellt nichts her', 'src/k3/labor.js', 'takt_s: 3600,', 'takt_s: 3600000000,'],
+  ['GL1 Labor-Kauf scheitert (Wohnung nicht mit Schwarzgeld)', 'src/k3/immobilien.js', 'schwarz_kauf: true', 'schwarz_kauf: false']
 ];

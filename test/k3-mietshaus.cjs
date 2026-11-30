@@ -117,7 +117,11 @@ let m3 = '';
   // nach dem Verkauf geht die Miete wieder nach auswärts
   T.W.laufe(TAB.monat_tage * TAG); if (st(g, fach) !== 0) f.push('Miete nach dem Verkauf ins Mietfach: ' + st(g, fach));
   if (!nul(T.k.pruefe()) || !nul(g.pruefe())) f.push('Prüfung ' + JSON.stringify([T.k.pruefe(), g.pruefe()]));
-  pruef(PRUEF[4], !f.length, 'Verkauf 60 % aufs Konto, nur mit leerem Mietfach; danach Miete wieder nach auswärts' + fehlerAus(f));
+  // Lauf 18 (30.11.2026, Befund 12 A12b, nach Vorschlag 30.11., kippbar): Haus mit Schwarzgeld gekauft (Bargeld schwarz) → der Verkauf zahlt den Schwarz-Anteil schwarz ins Bargeld, nichts aufs Konto
+  { const T2 = welt(), g2 = T2.g, P2 = SOLL.jahre * 12 * miete(M1); an(T2.W, M1); g2.schoepfe('sp:bar', P2, 'w', 'entwickler'); const k = T2.k.kaufe_haus(M1.id), k0 = konto(g2), b0 = bar(g2), r2 = T2.k.verkaufe_haus(M1.id), b1 = bar(g2), soll = Math.round(P2 * SOLL.verkauf);
+    if (!k || !k.ok || k.aus_schwarz_pf !== P2 || !r2 || !r2.ok || b1.w - b0.w !== soll || konto(g2) !== k0 || b1.s !== b0.s) f.push('Haus schwarz gekauft: ' + JSON.stringify([k, r2]) + ', bar schwarz +' + (b1.w - b0.w) + ' (soll ' + soll + '), Konto +' + (konto(g2) - k0));
+    if (!nul(T2.k.pruefe()) || !nul(g2.pruefe())) f.push('Prüfung (schwarz) ' + JSON.stringify([T2.k.pruefe(), g2.pruefe()])); }
+  pruef(PRUEF[4], !f.length, 'Verkauf 60 % zurück (Schwarz-Anteil schwarz ins Bargeld, Rest aufs Konto), nur mit leerem Mietfach; danach Miete wieder nach auswärts' + fehlerAus(f));
 }
 
 // ---------- M6 Langlauf: 3 Monate, zwei Häuser; ein Haushalt ohne Geld zahlt nichts (nichts wird negativ) ----------
@@ -149,6 +153,8 @@ let m3 = '';
     T.zs.gewahrsam = true; ohneBuchung(T, 'Verkauf im Gewahrsam', () => T.k.verkaufe_haus(M1.id), 'gewahrsam'); T.zs.gewahrsam = false; T.zs.unterwegs = true; ohneBuchung(T, 'Verkauf im Wagen', () => T.k.verkaufe_haus(M1.id), 'unterwegs'); T.zs.unterwegs = false;
     g.schoepfe(F, 100, 'w', 'entwickler'); ohneBuchung(T, 'Verkauf mit Schwarzgeld im Mietfach', () => T.k.verkaufe_haus(M1.id), 'fach_nicht_leer'); T.k.miete_abholen(M1.id);
     const p0 = g.stand(pid).s, k0 = konto(g), v = T.k.verkaufe_haus(M1.id); if (!v.ok || p0 - g.stand(pid).s !== Math.round(P * SOLL.verkauf) || konto(g) - k0 !== Math.round(P * SOLL.verkauf)) f.push('Erlös aus dem Topf der Bewohner: Topf −' + (p0 - g.stand(pid).s) + ', Konto +' + (konto(g) - k0));
+    // Lauf 18: das Schwarzgeld aus dem Mietfach (100 Pf) liegt jetzt im Bargeld – der Kauf nähme es zuerst, der Verkauf gäbe es schwarz zurück (Befund 12); hier geht es um den knappen Topf: Bargeld vorher ohne Schwarzgeld
+    { const q = g.stand('sp:bar').w; if (q) g.vernichte('sp:bar', q, 'entwickler', { wie: 'nur_schwarz' }); }
     an(T.W, M1); T.k.kaufe_haus(M1.id); const s0 = g.stand(pid).s; g.vernichte(pid, s0 - pf(1000), 'entwickler', { wie: 'nur_sauber' }); const k1 = konto(g), v2 = T.k.verkaufe_haus(M1.id);
     if (!v2.ok || konto(g) - k1 !== pf(1000) || v2.gekuerzt_pf !== Math.round(P * SOLL.verkauf) - pf(1000)) f.push('knapper Topf: ' + JSON.stringify(v2) + ', Konto +' + (konto(g) - k1));
     { const X = T.k.haeuser.get(M2.id); T.k.vermietet.set(X.haus, 'x'); const q = T.k.pruefe(); T.k.vermietet.delete(X.haus); if (nul(q)) f.push('pruefe sieht Vermietung ohne Besitz nicht'); }

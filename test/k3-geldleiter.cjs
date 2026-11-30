@@ -15,13 +15,14 @@ const H = 3600, TAG = 86400, ECHT_H = 30 * H;   // eine echte Stunde = 30 Spiels
 const SOLL = {
   // Dauer je Weg in echten Stunden (--kurz: Gegenproben)
   // Fassung 2: je Weg eine Spielwoche (7 Spieltage = 5,6 echte Stunden, mit Wochenende), Schutzgeld zwei (zwei Montage); --kurz für Gegenproben
-  dauer_h: KURZ ? { arbeit: 1.5, tagelohn: 1.5, pfand: 1.5, musik: 1.5, fund: 1.5, telefon: 1.5, ware: 1.5, ueberfall: 1.5, schutzgeld: 6 } : { arbeit: 5.6, tagelohn: 5.6, pfand: 5.6, musik: 5.6, fund: 5.6, telefon: 5.6, ware: 5.6, ueberfall: 5.6, schutzgeld: 11.2 },
+  dauer_h: KURZ ? { arbeit: 1.5, tagelohn: 1.5, pfand: 1.5, musik: 1.5, fund: 1.5, telefon: 1.5, ware: 1.5, ware_labor: 1.5, ueberfall: 1.5, schutzgeld: 6 } : { arbeit: 5.6, tagelohn: 5.6, pfand: 5.6, musik: 5.6, fund: 5.6, telefon: 5.6, ware: 5.6, ware_labor: 5.6, ueberfall: 5.6, schutzgeld: 11.2 },
   tempo: 4.0, umweg: 1.32,                         // Bezugstempo (test/k3-telefon.cjs Langlauf)
   // S2 (Bauzettel Abschnitt 4, Fassung 2): Wohnung, Labor in der ersten Hälfte der Hauptgeschichte von Vice City (19 h), Mietshaus bis zu ihrem Ende
   leiter_h: { laden: 4, wohnung: 8, labor: 9.5, mietshaus: 19 }, mietshaus_min_h: 2,
   faktor_max: 4,                                   // S3: schnellster Weg höchstens 4 × der zweitschnellste (A)
   amort_h: [2, 13],                                // S3: Amortisation still – Vice City 5–33 Spieltage zu 24 echten Minuten (Fassung 2: 30 h hatte keine Quelle)
   schutz_laeden: 12, ware_sorte: 'w7', ware_n: 30, ware_start_dm: 2000,
+  labor_ab: 6,          // Fassung 4: ab so vielen Stück im Lager holt der Spieler beim Labor ab statt beim Hehler zu kaufen (A; Lager höchstens 12, labor.js)
   musik_start_dm: 30   // die Gitarre kostet 80 DM (kleinkram.js gitarre_pf), das Startgeld ist 50 DM (geld.js start): es fehlen 30 DM
 };
 const lade = n => require(path.join(DIR, n + '.js'));
@@ -68,6 +69,8 @@ const WEGE = [];
 function miss(name, klasse, h, ablauf, o = {}) {
   const T = welt(o), f = []; T.W.schritt(); T.W.schritt();
   const start = o.start_dm || 0; if (start) T.G.schoepfe('sp:bar', start * 100, o.start_art || 's', 'entwickler');
+  // Fassung 4 (Lauf 18): vorher – Käufe vor dem Messen (Wohnung und Labor des Wegs „ware_labor“); was sie kosten, zählt als Startkapital, nicht als Rate
+  if (o.vorher) { try { o.vorher(T, f); } catch (e) { f.push('ABSTURZ vorher ' + name + ': ' + String(e && e.message || e).split('\n')[0]); } }
   // Geld, das für den Spieler neu entsteht (nicht aus einem Topf der Stadt): gezählt je Quelle (zweiter Prüfer, Befund 22)
   const neu = {}; { const g = T.G, s0 = g.schoepfe.bind(g); g.schoepfe = (nach, b, sorte, q) => { const r = s0(nach, b, sorte, q); if (r && String(nach).startsWith('sp:')) neu[q] = (neu[q] || 0) + b / 100; return r; }; }
   const g0 = spielerGeld(T), r0 = T.Au ? T.Au.ruf : 0, fa0 = T.P ? T.P.z.fahndungen : 0, fe0 = T.Q ? T.Q.z.festnahmen : 0, t0 = T.W.uhr.t, ende = t0 + h * ECHT_H, ms = Date.now();
@@ -150,6 +153,23 @@ const AB = {
       gefragt.add(m[0].nr); if (!T.F.leute.includes(m[0])) continue; if (ok(T.Wa.ticke(m[0].nr, S))) n++;
     } return { verkauft: n, stueck: T.Wa.z.stueck };
   },
+  // Fassung 4 (Lauf 18): Ware mit eigenem Labor – die Tasche zuerst aus dem Labor füllen (ab LABOR_AB Stück im Lager), sonst beim Hehler; ticken wie beim Weg „ware“
+  ware_labor(T, ende, f) {
+    const S = SOLL.ware_sorte, X = T._wl, gefragt = new Set(); let n = 0, gefragt_tag = -1, ab_lab = 0;
+    if (!X) { f.push('Fall leer: kein Labor'); return; }
+    while (T.W.uhr.t < ende) {
+      if (T.Q && T.Q.gewahrsam) { frei(T, ende); continue; }
+      if (!(T.Wa.tasche[S] > 0)) {
+        if (T.La.lager(X.id) >= SOLL.labor_ab) { reise(T, X.x, X.y); const r = T.La.abhole(X.id); if (ok(r)) { ab_lab += r.n; reise(T, ...MARKT); continue; } }
+        const h = naechste(T, T.Wa.hehler().map(x => Object.assign({ tuer: [x.x, x.y] }, x)), x => offen(T, x.id))[0]; if (!h) { warte(T, 120); continue; } reise(T, h.x, h.y);
+        const k = Math.min(SOLL.ware_n, Math.floor(spielerGeld(T).reduce((a, b) => a + b, 0) / T.Wa.einkaufspreis(S))); if (k < 1 || !ok(T.Wa.kaufe(h.id, S, k))) { warte(T, 120); continue; } reise(T, ...MARKT); }
+      const tag = Math.floor(T.W.uhr.t / TAG); if (gefragt_tag !== tag) { gefragt_tag = tag; gefragt.clear(); }
+      const m = (T.F ? T.F.leute : []).map(m => [m, T.F.lage(m)]).filter(([m]) => !gefragt.has(m.nr)).sort((a, b) => ab(T, a[1].x, a[1].y) - ab(T, b[1].x, b[1].y))[0];
+      if (!m || ab(T, m[1].x, m[1].y) > 150) { reise(T, ...MARKT); warte(T, 20); continue; }
+      for (let k = 0; k < 3; k++) { const q = T.F.lage(m[0]); if (ab(T, q.x, q.y) <= T.Wa.R.kunde_m) break; reise(T, q.x, q.y); }
+      gefragt.add(m[0].nr); if (!T.F.leute.includes(m[0])) continue; if (ok(T.Wa.ticke(m[0].nr, S))) n++;
+    } return { verkauft: n, stueck: T.Wa.z.stueck, labor_stueck: ab_lab, wohnung: X.id };
+  },
   // Ladenüberfall: der nächste offene Laden ohne Vorsicht, 8 echte Sekunden bleiben, 300 m weg, warten bis die Fahndung endet
   ueberfall(T, ende, f) {
     let n = 0, beute = 0; while (T.W.uhr.t < ende) {
@@ -194,10 +214,15 @@ function still() {
 
 // ---------- Lauf ----------
 const t_ms = Date.now();
-const klasse = { arbeit: 'sauber', tagelohn: 'schwarz', pfand: 'sauber', musik: 'sauber', fund: 'sauber', telefon: 'schwarz', ware: 'schwarz', ueberfall: 'schwarz', schutzgeld: 'schwarz' };
+const klasse = { arbeit: 'sauber', tagelohn: 'schwarz', pfand: 'sauber', musik: 'sauber', fund: 'sauber', telefon: 'schwarz', ware: 'schwarz', ware_labor: 'schwarz', ueberfall: 'schwarz', schutzgeld: 'schwarz' };
+// Fassung 4 (Lauf 18): Wohnung für das Labor – die günstigste Lage zum Ticken: arm/einfach (labor.js schichten), nächste zum Markt (Daten, nicht Annahme)
+const WL = D0.k3im.wohnungen.filter(x => M.LA.REGELN.schichten.includes(x.s)).map(x => [x, Math.hypot(x.x - MARKT[0], x.y - MARKT[1])]).sort((a, b) => a[1] - b[1]).map(x => x[0])[0];
+const opt_wl = () => WL ? { start_dm: WL.preis_dm + M.LA.REGELN.kosten_pf / 100 + SOLL.ware_start_dm, start_art: 'w', vorher: (T, f) => { const X = T.Im.wohnungen.get(WL.id); if (!X) { f.push('Fall leer: Wohnung ' + WL.id + ' fehlt'); return; } an(T, X.x, X.y);
+  const k = T.Im.kaufen(X.id); if (!ok(k)) { f.push('Kauf der Wohnung: ' + JSON.stringify(k)); return; } const e = T.La.einrichte(X.id, SOLL.ware_sorte); if (!ok(e)) { f.push('Labor: ' + JSON.stringify(e)); return; } T._wl = X; } } : {};
+
 // --wege a,b: nur diese Wege (Fehlersuche; die Prüfungen sind dann nicht vollständig)
 const NURW = arg('--wege') ? arg('--wege').split(',') : null;
-for (const k of Object.keys(AB).filter(k => !NURW || NURW.includes(k))) miss(k, klasse[k], SOLL.dauer_h[k], AB[k], k === 'ware' ? { start_dm: SOLL.ware_start_dm, start_art: 'w' } : k === 'musik' ? { start_dm: SOLL.musik_start_dm } : {});
+for (const k of Object.keys(AB).filter(k => !NURW || NURW.includes(k))) miss(k, klasse[k], SOLL.dauer_h[k], AB[k], k === 'ware' ? { start_dm: SOLL.ware_start_dm, start_art: 'w' } : k === 'ware_labor' ? opt_wl() : k === 'musik' ? { start_dm: SOLL.musik_start_dm } : {});
 const ST = still();
 log('  · still: ' + JSON.stringify(ST));
 // Klasse nach dem Geld, das wirklich ankam (Messung, nicht Annahme)
@@ -208,6 +233,8 @@ const ROT_TEILE = []; const teil = (f, id, gut, text) => { if (!gut) { ROT_TEILE
 { const f = []; for (const W of WEGE) { teil(f, 'GL1:' + W.name + ':ablauf', !W.fehler.length, W.name + ': ' + W.fehler.join(', ')); teil(f, 'GL1:' + W.name + ':geld', W.rate > 0, W.name + ': kein Geld (' + W.rate.toFixed(0) + ' DM/h)');
     teil(f, 'GL1:' + W.name + ':klasse', W.klasse_gemessen === W.klasse, W.name + ': Klasse ' + W.klasse_gemessen + ' statt ' + W.klasse); }
   for (const k of ['mietshaus', 'laden']) teil(f, 'GL1:' + k, ST[k] && ST[k].gekauft && ST[k].rate > 0, 'still ' + k + ': ' + JSON.stringify(ST[k]));
+  // Fassung 4: das eigene Labor lieferte wirklich (sonst misst „ware_labor“ nur den Hehler)
+  { const X = WEGE.find(W => W.name === 'ware_labor'); if (X) teil(f, 'GL1:ware_labor:labor', X.info && X.info.labor_stueck > 0, 'ware_labor: das Labor lieferte nichts (' + JSON.stringify(X.info) + ')'); }
   pruef(PRUEF[0], !f.length, f.length ? 'FEHLER ' + f.slice(0, 8).join(' · ') : WEGE.length + ' Wege und 2 stille, jeder bringt Geld in seiner Klasse'); }
 const saub = WEGE.filter(W => W.klasse === 'sauber'), schw = WEGE.filter(W => W.klasse === 'schwarz'), best = L => L.slice().sort((a, b) => b.rate - a.rate)[0];
 // ---------- GL2 sauber langsamer, aber sicherer ----------
@@ -223,32 +250,43 @@ const saub = WEGE.filter(W => W.klasse === 'sauber'), schw = WEGE.filter(W => W.
 // mit Laden geht er dem besten schwarzen Weg nach, die Läden waschen (je Laden die gemessene Waschrate, nach Steuer) und bringen ihre eigenen Einnahmen. Gekauft wird: der erste Laden, dann die Wohnung (Schicht für das Labor),
 // dazwischen weitere Läden, solange ihre Waschgrenze kleiner ist als das Schwarzgeld je Stunde (Preise der kaufbaren Läden aufsteigend; Annahme: jeder weitere Laden bringt und wäscht wie der erste); Labor mit jedem Geld (labor.js), Mietshaus sauber.
 function leiter(o = {}) {
-  const L = ST.laden || { preis_dm: Infinity, eigen_rate: 0, wasch_rate: 0, steuer: 0.15 }, MH = ST.mietshaus || { preis_dm: Infinity }, P = ST.laden_preise_dm || [L.preis_dm];
+  // Fassung 4: o.preis skaliert alle Preise (nur für die gerechnete Variante b), o.eigen die eigenen Einnahmen der Läden (Variante c)
+  const kp = o.preis || 1, L = ST.laden || { preis_dm: Infinity, eigen_rate: 0, wasch_rate: 0, steuer: 0.15 }, MH = { preis_dm: (ST.mietshaus || { preis_dm: Infinity }).preis_dm * kp }, P = (ST.laden_preise_dm || [L.preis_dm]).map(x => x * kp), WO = ST.wohnung_labor_dm * kp;
   const dauer = W => W.name === 'arbeit' ? Math.min(W.rate, M.AR.REGELN.monat_max_pf / 100 / 24) : W.rate;
-  const rs = Math.max(0, ...saub.map(dauer)), rw = best(schw) ? best(schw).rate : 0, wr = L.wasch_rate * (o.wasch || 1), kl = M.LA.REGELN.kosten_pf / 100;
+  const sw = schw.filter(W => W.name !== 'ware_labor'), WLm = WEGE.find(W => W.name === 'ware_labor');
+  // Fassung 4 (Lauf 18): ohne Labor zählt der beste schwarze Weg ohne „ware_labor“; ab dem Labor (o.labor) der bessere von beiden (Ertrag des eigenen Labors, zweiter Prüfer Lauf 15, Befund 4)
+  const rs = Math.max(0, ...saub.map(dauer)), rw0 = best(sw) ? best(sw).rate : 0, rwl = o.labor && WLm ? Math.max(rw0, WLm.rate) : rw0, wr = L.wasch_rate * (o.wasch || 1), kl = M.LA.REGELN.kosten_pf / 100 * kp;
+  let rw = rw0;
   let S = 0, W = 0, n = 0, t = 0; const z = { laden: Infinity, wohnung: Infinity, labor: Infinity, mietshaus: Infinity }, dt = 0.25, kauf = b => { if (o.schwarz) { const a = Math.min(S, b); S -= a; W -= b - a; } else S -= b; }, hat = b => (o.schwarz ? S + W : S) >= b;
   while (t < 3000 && z.mietshaus === Infinity) {
-    t += dt; if (!n) { if (o.schwarz) W += rw * dt; else S += rs * dt; } else { W += rw * dt; const w = Math.min(W, n * wr * dt); W -= w; S += w * (1 - L.steuer) + n * L.eigen_rate * dt; }
+    t += dt; if (!n) { if (o.schwarz) W += rw * dt; else S += rs * dt; } else { W += rw * dt; const w = Math.min(W, n * wr * dt); W -= w; S += w * (1 - L.steuer) + n * L.eigen_rate * (o.eigen || 1) * dt; }
     if (!n) { if (hat(P[0])) { kauf(P[0]); n = 1; z.laden = t; } continue; }
-    if (z.wohnung === Infinity && hat(ST.wohnung_labor_dm)) { kauf(ST.wohnung_labor_dm); z.wohnung = t; }
-    if (z.wohnung < Infinity && z.labor === Infinity && S + W >= kl) { const a = Math.min(W, kl); W -= a; S -= kl - a; z.labor = t; }
+    if (z.wohnung === Infinity && hat(WO)) { kauf(WO); z.wohnung = t; }
+    if (z.wohnung < Infinity && z.labor === Infinity && S + W >= kl) { const a = Math.min(W, kl); W -= a; S -= kl - a; z.labor = t; rw = rwl; }
     if (z.labor < Infinity && hat(MH.preis_dm)) { kauf(MH.preis_dm); z.mietshaus = t; }
     if (o.zukauf && n < P.length && n * wr < rw && hat(P[n])) { kauf(P[n]); n++; }
   }
-  return Object.assign(z, { laeden: n, rs, rw });
+  return Object.assign(z, { laeden: n, rs, rw: rw0, rw_labor: rwl });
 }
 // zwei Wege durch die Leiter: ohne und mit Zukauf weiterer Läden (mehr Waschgrenze); je Stufe zählt der schnellere
 // Fassung 3 (Lauf 16): Kauf auch mit Schwarzgeld ist seit 29.11. die Regel (Entscheidung des Projektinhabers a, immobilien.js/betriebe.js) – die Leiter rechnet damit; „nur sauber“ bleibt als Variante zum Vergleich
-const L_ohne = leiter({ schwarz: true }), L_mit = leiter({ schwarz: true, zukauf: true }), L_best = {}; for (const k of ['laden', 'wohnung', 'labor', 'mietshaus']) L_best[k] = Math.min(L_ohne[k], L_mit[k]);
-const LEITER = Object.assign(L_best, { laeden: L_mit.laeden, rs: L_ohne.rs, rw: L_ohne.rw, ohne: { wohnung: L_ohne.wohnung, mietshaus: L_ohne.mietshaus }, mit: { wohnung: L_mit.wohnung, mietshaus: L_mit.mietshaus, laeden: L_mit.laeden } }, { nur_sauber_wohnung: (ST.wohnung_labor_dm) / Math.max(1e-9, Math.max(0, ...saub.map(W => W.name === 'arbeit' ? Math.min(W.rate, M.AR.REGELN.monat_max_pf / 100 / 24) : W.rate))) });
+const L_ohne = leiter({ schwarz: true, labor: true }), L_mit = leiter({ schwarz: true, zukauf: true, labor: true }), L_best = {}; for (const k of ['laden', 'wohnung', 'labor', 'mietshaus']) L_best[k] = Math.min(L_ohne[k], L_mit[k]);
+const LEITER = Object.assign(L_best, { laeden: L_mit.laeden, rs: L_ohne.rs, rw: L_ohne.rw, rw_labor: L_ohne.rw_labor, ohne_labor_mietshaus: Math.min(leiter({ schwarz: true }).mietshaus, leiter({ schwarz: true, zukauf: true }).mietshaus), ohne: { wohnung: L_ohne.wohnung, mietshaus: L_ohne.mietshaus }, mit: { wohnung: L_mit.wohnung, mietshaus: L_mit.mietshaus, laeden: L_mit.laeden } }, { nur_sauber_wohnung: (ST.wohnung_labor_dm) / Math.max(1e-9, Math.max(0, ...saub.map(W => W.name === 'arbeit' ? Math.min(W.rate, M.AR.REGELN.monat_max_pf / 100 / 24) : W.rate))) });
 { const f = []; for (const k of Object.keys(SOLL.leiter_h)) teil(f, 'GL3:' + k, LEITER[k] <= SOLL.leiter_h[k], k + ' nach ' + (isFinite(LEITER[k]) ? LEITER[k].toFixed(1) : '∞') + ' h (Soll ≤ ' + SOLL.leiter_h[k] + ')');
   teil(f, 'GL3:mietshaus_min', LEITER.mietshaus >= SOLL.mietshaus_min_h, 'Mietshaus schon nach ' + LEITER.mietshaus.toFixed(1) + ' h');
-  pruef(PRUEF[2], !f.length, (f.length ? 'FEHLER ' + f.join(' · ') + ' – ' : '') + 'Laden ' + LEITER.laden.toFixed(1) + ' h, Wohnung ' + LEITER.wohnung.toFixed(1) + ' h, Labor ' + LEITER.labor.toFixed(1) + ' h, Mietshaus ' + LEITER.mietshaus.toFixed(1) + ' h, ' + LEITER.laeden + ' Läden (nur sauber bis zur Wohnung ' + LEITER.nur_sauber_wohnung.toFixed(0) + ' h)'); }
+  pruef(PRUEF[2], !f.length, (f.length ? 'FEHLER ' + f.join(' · ') + ' – ' : '') + 'Laden ' + LEITER.laden.toFixed(1) + ' h, Wohnung ' + LEITER.wohnung.toFixed(1) + ' h, Labor ' + LEITER.labor.toFixed(1) + ' h, Mietshaus ' + LEITER.mietshaus.toFixed(1) + ' h (ohne Labor-Ertrag ' + LEITER.ohne_labor_mietshaus.toFixed(1) + ' h; schwarz ' + LEITER.rw.toFixed(0) + ', mit Labor ' + LEITER.rw_labor.toFixed(0) + ' DM/h), ' + LEITER.laeden + ' Läden (nur sauber bis zur Wohnung ' + LEITER.nur_sauber_wohnung.toFixed(0) + ' h)'); }
 // Varianten (nur gerechnet aus den Messwerten, keine Sollwerte): (a) wie vor dem 29.11. nur mit sauberem Geld kaufen, (b) Waschen 2 ×, (c) Miete wöchentlich
 const VARIANTEN = (() => { const MH = ST.mietshaus || { preis_dm: Infinity, rate: 0 }, r = {}, k = z => ({ laden: z.laden, wohnung: z.wohnung, labor: z.labor, mietshaus: z.mietshaus, laeden: z.laeden });
   r.a_nur_sauber_kauft = k(leiter({ zukauf: true })); r.b_waschen_2x = k(leiter({ schwarz: true, wasch: 2, zukauf: true }));
   r.c_miete_woechentlich = { mietshaus_amort_h: MH.rate > 0 ? MH.preis_dm / (MH.rate * 30 / 7) : Infinity };
-  for (const v of Object.values(r)) for (const q of Object.keys(v)) v[q] = Math.round(v[q] * 10) / 10; return r; })();
+  // Fassung 4 (Lauf 18, für die Entscheidung): (c) Ertrag nach GTA-Art – Monatsergebnis je Spieltag (× 30; das Geld gäbe es in der Stadt nicht, es käme von auswärts)
+  const LD = ST.laden || { amort_h: Infinity }, lc = leiter({ schwarz: true, zukauf: true, labor: true, eigen: 30 });
+  r.c_gta_ertrag_je_spieltag = { mietshaus_amort_h: MH.rate > 0 ? MH.preis_dm / (MH.rate * 30) : Infinity, laden_amort_h: LD.amort_h / 30, wohnung: lc.wohnung, labor: lc.labor, mietshaus: lc.mietshaus };
+  // (b) alle Preise × k: das größte k (Halbierung), bei dem jede Stufe ihr Soll erreicht – „so billig müsste es sein“
+  { const passt = k => { const a = leiter({ schwarz: true, labor: true, preis: k }), b = leiter({ schwarz: true, zukauf: true, labor: true, preis: k }); return Object.keys(SOLL.leiter_h).every(q => Math.min(a[q], b[q]) <= SOLL.leiter_h[q]); };
+    let lo = 0, hi = 1; if (passt(1)) lo = 1; else for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (passt(m)) lo = m; else hi = m; }
+    r.b_preise_noetig = { faktor: lo, laden_dm: (ST.laden_preise_dm || [Infinity])[0] * lo, wohnung_dm: ST.wohnung_labor_dm * lo, labor_dm: M.LA.REGELN.kosten_pf / 100 * lo, mietshaus_dm: (ST.mietshaus || { preis_dm: Infinity }).preis_dm * lo }; }
+  for (const v of Object.values(r)) for (const q of Object.keys(v)) v[q] = q === 'faktor' ? Math.round(v[q] * 1e4) / 1e4 : Math.round(v[q] * 10) / 10; return r; })();
 log('  · Varianten (nur gerechnet): ' + JSON.stringify(VARIANTEN));
 // ---------- GL4 kein Weg macht alle anderen überflüssig ----------
 { const f = [], R = WEGE.slice().sort((a, b) => b.rate - a.rate), dom = (a, b) => a.rate >= b.rate && a.fahndungen <= b.fahndungen && a.start_dm <= b.start_dm;

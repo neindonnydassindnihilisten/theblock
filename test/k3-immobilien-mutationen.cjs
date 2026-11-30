@@ -55,4 +55,10 @@ module.exports = [
   ["P V19 zuletzt mit Bar-Anteil statt Preis", K, "this.zuletzt = { nr: ++this.nr, was, id: X.id, pf: P };", "this.zuletzt = { nr: ++this.nr, was, id: X.id, pf: ausBar };"],
   // Lauf 16: Fehlervariante des zweiten Prüfers A12b (X27): Schwarzanteil aus dem ganzen Bargeld – vorher stürzte I4 ab (Test berichtigt: fehlendes Fach ist rot, kein Absturz)
   ["P X27 Schwarzanteil aus dem ganzen Bargeld", K, "ausW = this.R.schwarz_kauf ? Math.min(P, B ? B.w : 0) : 0", "ausW = this.R.schwarz_kauf ? Math.min(P, B ? B.w + B.s : 0) : 0"],
+  // Lauf 18 (30.11.2026, Auftrag 2026-11-30-0108-ausbau-a): Befund 12 A12b – Verkauf zahlt den Schwarz-Anteil des Kaufs schwarz zurück
+  ["B12a Schwarz-Anteil nicht gemerkt", K, "X.gezahlt_pf = P; X.schwarz_pf = ausW;", "X.gezahlt_pf = P; X.schwarz_pf = 0;"],
+  ["B12b fehlendes Schwarzgeld sauber aufgefüllt", K, "bs = Math.min(soll - soll_w, P ? P.s : 0)", "bs = Math.min(soll - bw, P ? P.s : 0)"],
+  ["B12c Schwarz-Anteil ohne Abschlag", K, "Math.round(soll * (X.schwarz_pf || 0) / X.gezahlt_pf)", "(X.schwarz_pf || 0)"],
+  ["B12d Schwarz-Anteil sauber aufs Konto", K, "if (bw > 0 && !this.g.buche(pid, 'sp:bar', bw, 'immobilie', { wie: 'nur_schwarz' })) return this._nein('kein_geld');", "if (bw > 0 && !this.g.buche(pid, 'sp:konto', bw, 'immobilie', { wie: 'nur_sauber' })) return this._nein('kein_geld');"],
+  ["B12e Schwarz-Anteil bleibt nach dem Verkauf", K, "X.gezahlt_pf = 0; X.schwarz_pf = 0; this.z.verkauft++;", "X.gezahlt_pf = 0; this.z.verkauft++;"],
 ];
