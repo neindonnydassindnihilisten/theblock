@@ -1,7 +1,7 @@
 {
  "status": "läuft",
  "start": "2026-11-30T01:25:51+01:00",
- "herzschlag": "2026-11-30T03:22:43+01:00",
+ "herzschlag": "2026-11-30T03:25:36+01:00",
  "auftrag": "2026-11-30-0124-ausbau-c",
  "paket": "Szenen Fassung 5 (Frage 12: Täter läuft sichtbar hin) – im Arbeitsbaum vorbereitet, jetzt übernehmen",
  "erledigt": [
@@ -20,6 +20,6 @@
   "C9 Wurfwaffen (Fassung 2, 151/151)"
  ],
  "notiz": "Lauf 9 übernimmt die Sperre „fertig“ von 01:04 (vor 30.11., 11:00 wie frei, Regel „Nachts weiterarbeiten“ 30.11., 00:31).",
- "jetzt": "Vergleichsstände der Prüfungen Inventar, Heist, Wurf auf szenen.js Fassung 5 umstellen (seit 03:22)",
+ "jetzt": "Gegenproben Szenen Fassung 5 voll (130 Zeilen, seit 03:24, Ende gegen 04:30)",
  "naechstes_paket": "keins in Spur C – Zusammenführen, sobald alle vier Sperren auf „fertig“ stehen; danach als neues Paket die Stufe „Ermittlung“"
 }

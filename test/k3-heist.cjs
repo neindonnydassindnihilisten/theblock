@@ -19,7 +19,8 @@ const SOLL = {
   tuer_m: 3, abbruch_m: 15, werkzeug: ['baseball', 'machete'], kein_werkzeug: ['faust', 'messer', 'schlagring'],
   vitrinen: 4, vitrine_s: 2, vitrine_pf: 250000, hehler_anteil: 0.4, heiss_s: 3 * 86400,
   alarm: { art: 'ueberfall_laden', reichweite: 40, dauer: 600, von: 'heist' }, verkauf: { art: 'schmuck_verkauft', reichweite: 0, dauer: 60, von: 'heist' },
-  auf: [420, 1110], runden_je_s: 30, alt: '1a6f0bf', alt_je: { 'src/k3/szenen.js': '273af8b', 'src/k3/crews.js': '273af8b' },   // Lauf 7: szenen.js Fassung 3 (Ort 100 m) – gegen diesen Stand gleich
+  auf: [420, 1110], runden_je_s: 30, alt: '1a6f0bf', alt_je: { 'src/k3/szenen.js': '32e3ade',   // Lauf 9: szenen.js Fassung 5 (Täter läuft hin)
+    'src/k3/crews.js': '273af8b' },   // Lauf 7: szenen.js Fassung 3 (Ort 100 m) – gegen diesen Stand gleich
   unberuehrt: ['src/k3/fundament.js', 'src/k3/geld.js', 'src/k3/fuss.js', 'src/k3/leute.js', 'src/k3/npc.js', 'src/k3/npc2.js', 'src/k3/polizei.js', 'src/k3/polizei2.js', 'src/k3/leben.js',
     'src/k3/nahkampf.js', 'src/k3/schuss.js', 'src/k3/kampfreaktion.js', 'src/k3/crews.js', 'src/k3/szenen.js', 'src/k3/wirtschaft.js', 'src/k3/betriebe.js', 'src/k3/gesamt.js', 'src/k3/fahren.js', 'src/k3/verkehr.js',
     'tools/welt_motor.html', 'dist/der-block-karte3.html']

@@ -26,7 +26,8 @@ const SOLL = {
   sortiment: { baumarkt: ['brecheisen', 'bolzenschneider', 'bohrmaschine', 'sturmhaube', 'handschuhe', 'seil', 'tasche'], elektro: ['bohrmaschine'],
     pfandhaus: ['brecheisen', 'bolzenschneider', 'bohrmaschine', 'sturmhaube', 'tasche', 'handschuhe'], hafenkneipe: ['sturmhaube', 'handschuhe'] },
   unter_der_hand: ['pfandhaus', 'hafenkneipe'], baumarkt: 'L001', hehler_id: 'L145', waffen_id: 'L007', elektro_id: 'L081',
-  meile: { x: 500, y: 1615 }, runden_je_s: 30, tag: 86400, alt: '5c7009a', alt_je: { 'src/k3/szenen.js': '273af8b', 'src/k3/crews.js': '273af8b' },   // Lauf 7: szenen.js Fassung 3 (Ort 100 m); Lauf 8: szenen.js Fassung 4, crews.js Fassung 3 – gegen diesen Stand gleich
+  meile: { x: 500, y: 1615 }, runden_je_s: 30, tag: 86400, alt: '5c7009a', alt_je: { 'src/k3/szenen.js': '32e3ade',   // Lauf 9: szenen.js Fassung 5 (Täter läuft hin)
+    'src/k3/crews.js': '273af8b' },   // Lauf 7: szenen.js Fassung 3 (Ort 100 m); Lauf 8: szenen.js Fassung 4, crews.js Fassung 3 – gegen diesen Stand gleich
   unberuehrt: ['src/k3/fundament.js', 'src/k3/geld.js', 'src/k3/fuss.js', 'src/k3/leute.js', 'src/k3/npc2.js', 'src/k3/leben.js', 'src/k3/nahkampf.js',
     'src/k3/schuss.js', 'src/k3/kampfreaktion.js', 'src/k3/crews.js', 'src/k3/szenen.js', 'src/k3/wirtschaft.js', 'src/k3/gesamt.js', 'src/k3/fahren.js', 'src/k3/verkehr.js',
     'tools/welt_motor.html', 'dist/der-block-karte3.html'],
