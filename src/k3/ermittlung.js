@@ -11,7 +11,8 @@
 // Kontrolle → Stufe 1; Fund „Schusswaffe“ nur Schusswaffen (Messer, Schläger: Hinweis); drinnen, als Fahrgast oder gesperrt keine Kontrolle (hineingehen oder wegfahren aus
 // der Kontrolle = entzogen); höchstens 60 s im Anfahren, dann schaut sie und gibt auf; Erkennen über Kleidung oder vermummt (verdächtiges Verhalten gibt es nur zu Fuß).
 // Fassung 3 (Lauf 10, nach dem zweiten Prüfer über Fassung 2, Bauzettel Abschnitt 6a): Verdacht in der Kontrolle nur, wenn die Streife ihn sieht, und vor dem Laden erst nach
-// 3 s neuem Stehen in der Kontrolle (Zeit zum Absetzen der Sturmhaube; eine Waffe in der Hand sofort); höchstens 180 s im Hinfahren; Zustand mit den Szenen.
+// 3 s neuem Stehen in der Kontrolle (Zeit zum Absetzen der Sturmhaube; eine Waffe in der Hand sofort); höchstens 180 s im Hinfahren; Zustand mit den Szenen; Wurfwaffen (C9):
+// Molli und Granate in der Hand sind eine sichtbare Waffe, in der Tasche ein Fund wie eine Schusswaffe; die Pfandflasche (eine Bierflasche) nicht.
 // Kein Code aus alt/.
 (function (wurzel) {
   'use strict';
@@ -23,13 +24,14 @@
   const WERKZEUG = ['brecheisen', 'bolzenschneider', 'bohrmaschine', 'sturmhaube'];   // „Werkzeug (Brecheisen, Bolzenschneider, Bohrer)“ und die Sturmhaube: nur Hinweis
   const PHASEN = ['hin', 'schaut', 'zu', 'kontrolle'];
   const OHNE_KUNDSCHAFT = ['lager', 'spedition', 'bootswerft'];   // Betriebe ohne Laufkundschaft: davor stehen ist nicht verdächtig (A)
+  const HARMLOS = ['pfandflasche'];                                // Wurfwaffe, die nicht auffällt: eine volle Bierflasche (A)
   const VERDACHT = 'kontrolle_verdacht';                          // verdächtiges Verhalten vor den Augen der kontrollierenden Streife (Polizei I: Schwere 1 wie jede Tat ohne eigenen Eintrag)
 
   class Ermittlung {
     constructor(o = {}) {
       this.o = o; this.R = Object.assign({}, REGELN, o.regeln || {}); this.P = o.polizei; this.Q = o.polizei2;
       if (!this.P || !this.Q) throw new Error('Ermittlung braucht Polizei I (polizei) und Polizei II (polizei2)');
-      this.I = o.inventar || null; this.K = o.nahkampf || null; this.S = o.schuss || null; this.L = o.leben || null; this.Wi = o.wirtschaft || null; this.im_auto = o.im_auto || (() => false);
+      this.I = o.inventar || null; this.K = o.nahkampf || null; this.S = o.schuss || null; this.L = o.leben || null; this.Wi = o.wirtschaft || null; this.Wf = o.wurf || null; this.im_auto = o.im_auto || (() => false);
       // Läden mit Punkt vor der Tür (npc-daten.json, Feld 3) und Öffnungszeiten der Wirtschaft; feste Reihenfolge nach Kennung
       this.laeden = []; const LP = this.P.laeden || {};
       if (this.Wi && this.Wi.laeden) for (const L of this.Wi.laeden.values()) { const p = LP[L.id]; if (p && p[2] && !OHNE_KUNDSCHAFT.includes(L.art)) this.laeden.push({ id: L.id, x: p[0], y: p[1], L }); }
@@ -55,6 +57,7 @@
       if (this.darf()) { this.vor_seit = null; return null; }
       const sh = this.S && this.S.hand(); if (sh) return { was: 'waffe', waffe: sh };
       const kh = this.K && this.K.hand(); if (kh && kh !== 'faust') return { was: 'waffe', waffe: kh };
+      const wh = this.Wf && this.Wf.hand(); if (wh && !HARMLOS.includes(wh)) return { was: 'waffe', waffe: wh };
       // vermummt vor einem offenen Laden stehen (davor warten): bis steht_fuss_v, laden_s lang, immer derselbe Laden; vorbeigehen ist nicht verdächtig
       if (this.I && this.I.vermummt() && (this.welt.spieler.tempo || 0) <= this.R.steht_fuss_v + 1e-9) { const H = this.laden_nah(); if (H) {
         if (this.vor_seit === null || this.vor_laden !== H.id) { this.vor_seit = this.echt; this.vor_laden = H.id; } if (this.echt - this.vor_seit >= this.R.laden_s - 1e-9) return { was: 'laden', laden: H.id }; return null; } }
@@ -141,8 +144,8 @@
     }
     fund(u) {
       const Iq = this.Q.inventar || { waffen: [], ware: 0 }, I = this.I, s = this.welt.spieler;
-      // Schusswaffe (die kennt der Kern Schuss), Ware, große Beute (C8): Festnahme; Messer, Schläger, Werkzeug, Sturmhaube: Hinweis
-      const schuss = (Iq.waffen || []).filter(w => this.S ? this.S.kennt(w) : true), nah = (Iq.waffen || []).filter(w => !schuss.includes(w));
+      // Schusswaffe (die kennt der Kern Schuss), Molli, Granate, Ware, große Beute (C8): Festnahme; Messer, Schläger, Werkzeug, Sturmhaube: Hinweis; Pfandflasche: nichts
+      const wurf = w => !!(this.Wf && this.Wf.kennt(w)), schuss = (Iq.waffen || []).filter(w => (this.S ? this.S.kennt(w) : !wurf(w)) || (wurf(w) && !HARMLOS.includes(w))), nah = (Iq.waffen || []).filter(w => !schuss.includes(w) && !wurf(w));
       const schwer = schuss.length > 0 || Iq.ware > 0 || (I && I.getragen.some(x => I.gross_beute(x)));
       if (schwer) { this.melde('kontrolle_ende', { ergebnis: 'festnahme' }); this.z.festnahmen++; this.frei_geben(u); this.Q.festnahme(); this.ende_akte('festnahme'); return; }
       const was = (I ? WERKZEUG.filter(d => I.hat(d)) : []).concat(nah);
@@ -194,12 +197,12 @@
 
   // Verknüpfung – dieselbe für die Probe-Spieldatei und die Prüfung (F58). Meldet den Kern als „ermittlung“ in Stufe leute an (nach Polizei II und Inventar).
   function verknuepfe(q) {
-    const E = new Ermittlung({ polizei: q.P, polizei2: q.Q, inventar: q.I || null, nahkampf: q.K || null, schuss: q.S || null, leben: q.L || null, wirtschaft: q.Wi || null, im_auto: q.im_auto, regeln: q.regeln });
+    const E = new Ermittlung({ polizei: q.P, polizei2: q.Q, inventar: q.I || null, nahkampf: q.K || null, schuss: q.S || null, wurf: q.Wf || null, leben: q.L || null, wirtschaft: q.Wi || null, im_auto: q.im_auto, regeln: q.regeln });
     q.W.melde_an('ermittlung', 'leute', E); E.verbinde(q.W);
     return E;
   }
 
-  const ER3 = { Ermittlung, REGELN, ART, ENTZOGEN, VERDACHT, WERKZEUG, OHNE_KUNDSCHAFT, verknuepfe };
+  const ER3 = { Ermittlung, REGELN, ART, ENTZOGEN, VERDACHT, WERKZEUG, OHNE_KUNDSCHAFT, HARMLOS, verknuepfe };
   if (typeof module !== 'undefined' && module.exports) module.exports = ER3;
   else wurzel.K3 = Object.assign(wurzel.K3 || {}, { Ermittlung3: ER3 });
 })(typeof window !== 'undefined' ? window : globalThis);

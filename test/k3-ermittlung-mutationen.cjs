@@ -103,7 +103,7 @@ module.exports = [
   ['E4 entzogen ohne Meldung', K, "this.P.meldung(T, 'polizei', true, u.id);", ''],
   ['E4 entzogen als Zeuge statt Polizei', K, "this.P.meldung(T, 'polizei', true, u.id);", "this.P.meldung(T, 'zeuge', true, u.id);"],
   ['E4 Pistole kein Fund', K, 'const schwer = schuss.length > 0 || ', 'const schwer = '],
-  ['E4 Messer als Fund', K, "filter(w => this.S ? this.S.kennt(w) : true)", "filter(w => true)"],
+  ['E4 Messer als Fund', K, "filter(w => (this.S ? this.S.kennt(w) : !wurf(w)) || (wurf(w)", "filter(w => true || (wurf(w)"],
   ['E4 Messer kein Hinweis', K, "const was = (I ? WERKZEUG.filter(d => I.hat(d)) : []).concat(nah);", "const was = (I ? WERKZEUG.filter(d => I.hat(d)) : []);"],
   ['E4 Sturmhaube kein Hinweis', K, "'bohrmaschine', 'sturmhaube'];", "'bohrmaschine'];"],
   ['E4 Bohrmaschine kein Hinweis', K, "'bolzenschneider', 'bohrmaschine', 'sturmhaube'];", "'bolzenschneider', 'bohrer', 'sturmhaube'];"],
@@ -134,6 +134,12 @@ module.exports = [
   ['E5 Zustand ohne Takt', K, 'a = [r3(this.echt), r3(this.takt_bis), r3(this.vor_seit),', 'a = [r3(this.echt), r3(this.vor_seit),'],
   ['E5 Zustand ohne Ende der Akte', K, 'r3(A.seit), r3(A.letzte), r3(A.ende), r3(A.ort.x)', 'r3(A.seit), r3(A.letzte), r3(A.ort.x)'],
   ['E5 Selbstprüfung blind', K, "akte_abgelaufen: this.akte && t > this.akte.ende + 60 ? 1 : 0", 'akte_abgelaufen: 0'],
+  // ---- Fassung 3: Wurfwaffen (C9) ----
+  ['F3 Wurfwaffe in der Hand nicht verdächtig', K, "const wh = this.Wf && this.Wf.hand(); if (wh && !HARMLOS.includes(wh)) return { was: 'waffe', waffe: wh };", ''],
+  ['F3 Pfandflasche verdächtig', K, "if (wh && !HARMLOS.includes(wh)) return", "if (wh) return"],
+  ['F3 Granate in der Tasche kein Fund', K, " || (wurf(w) && !HARMLOS.includes(w))), nah", "), nah"],
+  ['F3 Pfandflasche als Fund', K, "(wurf(w) && !HARMLOS.includes(w))), nah", "wurf(w)), nah"],
+  ['F3 Wurfwaffen als Hinweis', K, "nah = (Iq.waffen || []).filter(w => !schuss.includes(w) && !wurf(w));", "nah = (Iq.waffen || []).filter(w => !schuss.includes(w));"],
   // ---- Fassung 3: Varianten v1–v12 des zweiten Prüfers über Fassung 2 (art/karte3/ermittlung-pruefer-f2/varianten.json) ----
   ["F3 v1 Zeugen-Zuordnung nur nach vorn begrenzt (beliebig lange v", K, "Math.abs(v.t - T.t) <= this.R.gleich_s", "T.t - v.t <= this.R.gleich_s"],
   ["F3 v2 Zeuge meldet „verdaechtig“ (Werkzeug) zählt nie", K, "(m.art === 'vermummt' || m.art === 'verdaechtig') && T", "m.art === 'vermummt' && T"],

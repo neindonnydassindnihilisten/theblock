@@ -10,10 +10,11 @@ const ROOT = path.join(__dirname, '..');
 const A_ = process.argv, MUT = A_.includes('--mutation'), arg = n => (A_.includes(n) ? A_[A_.indexOf(n) + 1] : null);
 const lade = n => require(path.join(ROOT, 'src/k3', n + '.js'));
 const KERN = arg('--kern') || path.join(ROOT, 'src/k3/ermittlung.js');
-const K3 = lade('fundament'), LM = lade('leben'), NK = lade('nahkampf'), SK = lade('schuss'), IM = lade('inventar');
+const K3 = lade('fundament'), LM = lade('leben'), NK = lade('nahkampf'), SK = lade('schuss'), IM = lade('inventar'), WFM = lade('wurf');
 const log = MUT ? () => {} : console.log;
 // Fassung 2 (Lauf 10, nach dem zweiten Prüfer, Bauzettel Abschnitt 6): stehen statt Tür, Ladenarten, Stufe 1 bei Verdacht in der Kontrolle, nur Schusswaffen als Fund, drinnen und Fahrgast
 // Fassung 3 (Lauf 10, nach dem zweiten Prüfer über Fassung 2, Bauzettel Abschnitt 6a): Fälle zu seinen Varianten v1–v12 und Befunden 8, 12, 13, 16
+// dazu (Fassung 3, C9): Molli und Granate in der Hand verdächtig, in der Tasche Festnahme; die Pfandflasche weder noch
 const PRUEF = ['E1 Verhalten', 'E2 Hinweis und Akte', 'E3 Streife', 'E4 Kontrolle', 'E5 Gleichlauf, Zustand, Langlauf'];
 // ---------- Sollwerte aus dem Bauzettel, Abschnitt 4 (eigene Tabelle des Tests, F66) ----------
 const SOLL = {
@@ -26,6 +27,7 @@ const RD = SOLL.runden_je_s, rd = s => Math.round(s * RD);
 const LD0 = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/karte3/leben-daten.json'), 'utf8'));
 const WD0 = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/karte3/waffen-daten.json'), 'utf8'));
 const ID0 = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/karte3/inventar-daten.json'), 'utf8'));
+const WF0 = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/karte3/wurf-daten.json'), 'utf8'));
 const erg = [], MESS = [];
 function pruef(name, f, beleg) { const ok = !f.length; erg.push({ name, ok }); if (MUT && !ok) { console.log('ROT: ' + name.split(' ')[0]); console.log('ERGEBNIS: ' + erg.filter(e => e.ok).length + ' von ' + PRUEF.length + ' Prüfungen'); process.exit(1); }
   log((ok ? '  ✔ ' : '  ✗ ') + name + ' – ' + beleg + (ok ? '' : ' · FEHLER: ' + f.slice(0, 6).join(' | ') + (f.length > 6 ? ' … (' + f.length + ')' : ''))); }
@@ -59,7 +61,8 @@ function welt(o = {}) {
   T.K = NK.verknuepfe({ W: T.W, F: T.F, N: T.N, N2: T.N2, G: T.G, L: T.L, Q: T.Q, im_auto: () => !!T.auto });
   T.S = SK.verknuepfe({ W: T.W, K: T.K, F: T.F, N: T.N, G: T.G, L: T.L, Q: T.Q, Wi: T.Wi, daten: JSON.parse(JSON.stringify(WD0)), im_auto: () => !!T.auto });
   T.I = IM.verknuepfe({ W: T.W, G: T.G, Wi: T.Wi, N: T.N, Q: T.Q, L: T.L, P: T.P, S: T.S, daten: JSON.parse(JSON.stringify(ID0)), im_auto: () => !!T.auto });
-  if (!o.ohneE) T.E = (o.EM || EM).verknuepfe({ W: T.W, P: T.P, Q: T.Q, I: T.I, K: T.K, S: T.S, L: T.L, Wi: T.Wi, N: T.N, im_auto: () => !!T.auto, regeln: o.regeln });
+  T.Wf = WFM.verknuepfe({ W: T.W, K: T.K, S: T.S, F: T.F, N: T.N, G: T.G, L: T.L, Q: T.Q, I: T.I, Wi: T.Wi, daten: JSON.parse(JSON.stringify(WF0)), im_auto: () => !!T.auto });
+  if (!o.ohneE) T.E = (o.EM || EM).verknuepfe({ W: T.W, P: T.P, Q: T.Q, I: T.I, K: T.K, S: T.S, Wf: T.Wf, L: T.L, Wi: T.Wi, N: T.N, im_auto: () => !!T.auto, regeln: o.regeln });
   return T;
 }
 const schritte = (T, n) => { for (let i = 0; i < n; i++) T.W.schritt(); };
@@ -109,10 +112,10 @@ versuch(0, () => { (() => {
     const n1 = evs(T, SOLL.art, e0).length; schritte(T, rd(SOLL.melde_s) - 4); const n2 = evs(T, SOLL.art, e0).length; schritte(T, 5); const n3 = evs(T, SOLL.art, e0).length;
     if (n1 !== 1 || n2 !== 1 || n3 !== 2) f.push('Takt: ' + [n1, n2, n3].join('/') + ' statt 1/1/2'); T.I.setze_ab(); schritte(T, 5); T.I.setze_auf(); const e1 = T.ev.length; schritte(T, rd(SOLL.laden_s) + 2); if (evs(T, SOLL.art, e1).length !== 1) f.push('nach Absetzen nicht wieder nach 3 s'); })();
   // Waffe sichtbar in der Hand: Pistole ja, Messer ja, Faust nein; im Auto nein; auf der Straße ohne Laden
-  for (const [name, an, soll] of [['Pistole', T => { T.S.gib('pistole'); T.S.waehle('pistole'); }, true], ['Messer', T => { T.Q.inventar.waffen.push('messer'); T.K.waehle('messer'); }, true], ['Faust', T => { T.K.waehle('faust'); }, false],
+  for (const [name, an, soll] of [['Pistole', T => { T.S.gib('pistole'); T.S.waehle('pistole'); }, true], ['Messer', T => { T.Q.inventar.waffen.push('messer'); T.K.waehle('messer'); }, true], ['Faust', T => { T.K.waehle('faust'); }, false], ['Granate', T => { T.Wf.gib('granate'); T.Wf.waehle('granate'); }, true], ['Molli', T => { T.Wf.gib('molli'); T.Wf.waehle('molli'); }, true], ['Pfandflasche', T => { T.Wf.gib('pfandflasche'); T.Wf.waehle('pfandflasche'); }, false],
     ['Pistole im Auto', T => { T.S.gib('pistole'); T.S.waehle('pistole'); T.auto = { id: 'A1', farbe: 0, v: 0 }; }, false], ['Pistole weggesteckt', T => { T.S.gib('pistole'); T.S.waehle('pistole'); T.K.waehle('faust'); }, false]]) (() => {
     const T = welt(); schritte(T, 1); streifen(T, null); an(T); const e0 = T.ev.length; schritte(T, 3); const E = evs(T, SOLL.art, e0);
-    if ((E.length > 0) !== soll) f.push('Waffe ' + name + ': ' + E.length + ' Meldungen (Hand ' + T.S.hand() + '/' + T.K.hand() + ')'); if (E.length && E[0].daten.was !== 'waffe') f.push('Waffe ' + name + ': was ' + E[0].daten.was); })();
+    if ((E.length > 0) !== soll) f.push('Waffe ' + name + ': ' + E.length + ' Meldungen (Hand ' + T.S.hand() + '/' + T.K.hand() + '/' + T.Wf.hand() + ')'); if (E.length && E[0].daten.was !== 'waffe') f.push('Waffe ' + name + ': was ' + E[0].daten.was); })();
   // Sturmhaube allein auf der Straße (kein Laden bis 8 m): kein verdächtiges Verhalten; Schnittstelle Werkzeug: sofort
   (() => { const T = welt(); schritte(T, 1); streifen(T, null); const H = laden(T, 'kiosk'); uhr(T, H); vor(T, H, 30); vermummt(T); const e0 = T.ev.length; schritte(T, rd(10)); if (evs(T, SOLL.art, e0).length) f.push('Sturmhaube allein: verdächtig');
     T.I.setze_ab(); const r = T.E.verhalten('werkzeug'); schritte(T, 2); const E = evs(T, SOLL.art, e0); if (!r || !r.ok || E.length !== 1 || E[0].daten.was !== 'werkzeug') f.push('Werkzeug: ' + JSON.stringify(r) + ' ' + E.length); })();
@@ -232,6 +235,8 @@ versuch(3, () => { (() => {
   ablauf('Ware', T => { T.Q.inventar.ware = 2; }, 'festnahme');
   ablauf('große Beute', T => { T.I.tasche = true; T.I.packe_beute('platzhalter', 1, 500000); }, 'festnahme');
   ablauf('kleine Beute', T => { T.I.packe_beute('platzhalter', 0.1, 499999); T.I.getragen = T.I.getragen.filter(x => x.d !== 'sturmhaube'); }, 'nichts');
+  ablauf('Granate in der Tasche', T => { T.I.getragen = T.I.getragen.filter(x => x.d !== 'sturmhaube'); T.Wf.gib('granate'); }, 'festnahme');
+  ablauf('Pfandflasche in der Tasche', T => { T.I.getragen = T.I.getragen.filter(x => x.d !== 'sturmhaube'); T.Wf.gib('pfandflasche'); }, 'nichts');
   ablauf('Messer in der Tasche', T => { T.I.getragen = T.I.getragen.filter(x => x.d !== 'sturmhaube'); T.Q.inventar.waffen.push('messer'); }, 'hinweis');
   for (const d of ['sturmhaube', 'brecheisen', 'bolzenschneider', 'bohrmaschine']) ablauf('nur ' + d, T => { T.I.getragen = T.I.getragen.filter(x => x.d !== 'sturmhaube'); T.I.getragen.push({ d }); }, 'hinweis');
   { const T = ablauf('Werkzeug', T => { T.I.getragen.push({ d: 'brecheisen' }); }, 'hinweis'); if (T && T.E.akte && !T.E.akte.hinweise.some(h => h.art === 'fund')) f.push('Werkzeug: kein Hinweis „fund“ in der Akte'); if (T && T.E.akte && !T.E.akte.kontrolliert) f.push('Werkzeug: nicht als kontrolliert vermerkt'); }
