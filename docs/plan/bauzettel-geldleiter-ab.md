@@ -92,3 +92,8 @@ Ausgangswert der Fassung 1 (`art/karte3/geldleiter-ausgangswert.txt`) – Method
 | Prüfungen | 3 von 5 | 3 von 5 (GL1, GL2, GL5) |
 
 Belege: `art/karte3/geldleiter-lauf18-voll.txt` (Fassung 4 a mit der Wohnung am Markt: `geldleiter-lauf18-fassung4a.txt`).
+
+## Nachtrag Lauf 19 (30.11.2026, Auftrag 2026-11-30-0558-ausbau-a): Weg „kurier“ (A7a)
+- Neuer Weg in der Messung: Kurier vom Kiosk (`kurier.js` Fassung 3) – am nächsten offenen Kiosk annehmen, die 6 Päckchen mit Bezugstempo austragen, höchstens 3 Runden je Spieltag, sonst warten. Klasse sauber. Gegenproben: „GL1 Kurier bringt nichts“, „GL5 Kurier-Lohn aus dem Nichts“.
+- Gemessen (`art/karte3/geldleiter-lauf19-voll.txt`): **480 DM je echte Stunde sauber** (21 Runden in 7 Spieltagen, alle 6 Päckchen), bester sauberer Weg; alle übrigen Wege genau wie in Lauf 18. Ergebnis weiter 3 von 5 (GL3/GL4 rot wie entschieden, E1). Die Leiter nur mit sauberem Geld wird kürzer (Laden 62 h statt 334 h, Wohnung 187 h statt 1 012 h); die Leiter mit Schwarzgeld bleibt gleich.
+- Bewertung (zum Kippen, Kurzstand Abschnitt 8 E6): Der Kurier bringt in 12 Minuten Arbeit je Spieltag mehr als die Anstellung (Monatsdeckel) – wie im alten Spiel ein guter Einstieg; die Tagesgrenze verhindert, dass er alles andere überflüssig macht.
