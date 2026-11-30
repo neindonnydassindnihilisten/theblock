@@ -27317,7 +27317,7 @@
     "zeit": "2026-11-30 00:31"
    },
    "bezug": "2026-11-29-1537-stadtdesign, 2026-11-29-1957-antworten-d, 2026-11-29-2105-rundgang-d",
-   "deutung": "AUSBAU-D, Grenzen wie 2026-11-29-1537-stadtdesign. Offene Punkte aus dem Schlussstand (kurzstand-d.md Fassung 4) nach Wichtigkeit, je gründlich wie ein Paket: N1 Fleischer nach Dichte (Bäcker bleiben 13 – Goldene Kruste, Entscheidung des Projektinhabers), Optiker und Buchläden mit Quelle gemessen; N2 Zahn- und Fachärzte, Poliklinik als Daten zur Probe; Fragen g–m nach Vorschlag (Wahl „nach Vorschlag, 30.11., kippbar“, Kurzstand „Für den Projektinhaber zum Kippen“). Keine Namen, kein Design, keine fal-Bilder, keine Aufträge des Karten-Chats. Ab 30.11., 11:00 kein neues Stück; bis 11:30 Schlussstand, Sperre „fertig“. Dazu N3: Hausärzte nach der Regel der Zahn-/Fachärzte (Befund 2 des zweiten Prüfers N1/N2, WD44). N4: Teilwort-Fehler „Meile“ in frei_kand und L8 (byte-gleich).",
+   "deutung": "AUSBAU-D, Grenzen wie 2026-11-29-1537-stadtdesign. Offene Punkte aus dem Schlussstand (kurzstand-d.md Fassung 4) nach Wichtigkeit, je gründlich wie ein Paket: N1 Fleischer nach Dichte (Bäcker bleiben 13 – Goldene Kruste, Entscheidung des Projektinhabers), Optiker und Buchläden mit Quelle gemessen; N2 Zahn- und Fachärzte, Poliklinik als Daten zur Probe; Fragen g–m nach Vorschlag (Wahl „nach Vorschlag, 30.11., kippbar“, Kurzstand „Für den Projektinhaber zum Kippen“). Keine Namen, kein Design, keine fal-Bilder, keine Aufträge des Karten-Chats. Ab 30.11., 11:00 kein neues Stück; bis 11:30 Schlussstand, Sperre „fertig“. Dazu N3: Hausärzte nach der Regel der Zahn-/Fachärzte (Befund 2 des zweiten Prüfers N1/N2, WD44). N4: Teilwort-Fehler „Meile“ in frei_kand und L8 (byte-gleich). N5: Vergleich mit dem Land Brandenburg 1993 (HGZ-3), nur Messung.",
    "status": "teilweise",
    "anforderungen": [
     {
@@ -27550,6 +27550,31 @@
        "erwartet": [
         "'L8 Nebenstraße der Meile': True"
        ]
+      }
+     ]
+    },
+    {
+     "nr": 11,
+     "text": "N5 Vergleich mit dem Land Brandenburg 1993 als Messung (kein Soll), Vorschlag zum Kippen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-landvergleich-ab.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "Tab. 4.1"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_versorgung.py",
+       "erwartet": [
+        "Vergleich mit dem Land Brandenburg 1993",
+        "Restaurants mit Bedienung"
+       ],
+       "code_egal": true
       }
      ]
     }

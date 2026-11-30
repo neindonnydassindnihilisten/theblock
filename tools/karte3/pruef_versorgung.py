@@ -47,6 +47,38 @@ SOLL = {
 # Quelle der Größe: DDR-Durchschnitt 70 m² je Verkaufsstelle (IWH, Wirtschaft im Wandel 4/1998, S. 8, Fn. 5); 1989 rund 22 000 HO- und 30 000 Konsum-Verkaufseinrichtungen
 # einschließlich etwa 13 500 Gaststätten (Stat. Bundesamt, Sonderreihe DDR, Heft 21, 1995, S. 7–8) = rund 1 je 425 EW in allen Branchen; 1991 wurden 5 500 HO-Läden
 # geschlossen (IWH ebd., Fn. 6). Wie viele 1996 noch an den Ecken lagen, ist nicht belegt: 1 je 4 000 ist eigene Wahl WD27.
+# AUSBAU-D Lauf 5 (N5, 30.11.2026, Bauzettel docs/plan/bauzettel-landvergleich-ab.md): Vergleich mit dem Land Brandenburg 1993 – nur Bericht, kein Befund.
+# Quelle: LDS Brandenburg, HGZ-3/93 (Arbeitsstätten nach eigenem Schwerpunkt, Stichtag 30.04.1993; Texterkennung, Zeilen über Summen geprüft vom Rechercheur 30.11.):
+# Tab. 3.1/3.5 Einzelhandel, Tab. 1.1 Tankstellen, Tab. 4.1 Gastgewerbe; Einwohner 2,54 Mio. angesetzt. Kein Soll: das Land zählt die Dörfer mit (Gasthof, Dorfladen,
+# Getränkestützpunkt), die Stadt kauft für das Umland mit (Fachhandel) – die Abweichung je Zeile zeigt nur, wo die Stadt weit vom Land liegt (LD9, LD11).
+EINZELHANDEL_D = ('supermarkt', 'discounter', 'kaufhalle', 'eckladen', 'spaeti', 'baeckerei', 'fleischer', 'fischhalle', 'getraenke', 'getraenkemarkt', 'kiosk', 'apotheke', 'drogerie',
+                  'klamotten', 'schuhe', 'elektro', 'buchladen', 'optiker', 'blumen', 'uhren', 'troedel', 'mixtape', 'sexshop', 'baumarkt')   # ohne Dienste, Gastgewerbe, Kfz
+LAND_BB_1993 = [   # (Zeile, Arbeitsstätten im Land, Arten im Spiel)
+ ('Einzelhandel gesamt (52; im Spiel: Läden mit Waren, mit Bäckerei/Fleischer)', 13400, EINZELHANDEL_D),
+ ('Lebensmittel mit Schwerpunkt (52.11)', 2015, ('supermarkt', 'discounter', 'kaufhalle', 'eckladen', 'spaeti')),
+ ('Fleisch (52.22, ohne Handwerk)', 456, ('fleischer',)),
+ ('Getränke (52.25)', 1255, ('getraenke', 'getraenkemarkt')),
+ ('Apotheken (52.31)', 321, ('apotheke',)),
+ ('Drogerie (52.33.2)', 281, ('drogerie',)),
+ ('Bekleidung (52.42)', 1347, ('klamotten',)),
+ ('Schuhe und Lederwaren (52.43)', 463, ('schuhe',)),
+ ('Elektro, Rundfunk, TV (52.45)', 642, ('elektro',)),
+ ('Bücher (52.47.2)', 115, ('buchladen',)),
+ ('Zeitschriften, Zeitungen (52.47.3)', 105, ('kiosk',)),
+ ('Blumen, Pflanzen, Zoo (52.48.3)', 663, ('blumen',)),
+ ('Uhren, Schmuck (52.48.5)', 236, ('uhren',)),
+ ('Fahrräder, Sport (52.48.7)', 301, ()),
+ ('Spielwaren (52.48.6)', 200, ()),
+ ('Antiquitäten, Gebrauchtwaren (52.5)', 54, ('troedel',)),
+ ('Tankstellen (50.5)', 159, ('tankstelle',)),
+ ('Restaurants mit Bedienung (55.30.1)', 1985, ()),
+ ('Schankwirtschaften (55.40.1)', 945, ('kneipe', 'hafenkneipe', 'gaststaette_schale')),
+ ('Cafés (55.30.3)', 224, ('cafe',)),
+ ('Imbisshallen (55.30.5)', 992, ('imbiss', 'currywurst')),
+ ('Diskotheken, Tanzlokale (55.40.3)', 83, ('club',)),
+ ('Hotels, Gasthöfe, Pensionen (55.1)', 348, ('hotel',)),
+]
+LAND_BB_EW = 2540000
 ECKLADEN_JE = 4000
 ECKLADEN_VIERTEL = ('Altstadt', 'Nordvorstadt', 'Ostvorstadt', 'Hafenvorstadt mit der Meile')
 WGZ_PLATTE = ('lebensmittel', 'bank', 'post', 'apotheke', 'baeckerei', 'fleischer', 'kneipe', 'friseur')
@@ -263,6 +295,9 @@ def messe(D):
     wh = [h for h in W['haeuser'] if h['s'] == 'wohlhabend']
     E['wohlhabend'] = dict(haeuser=len(wh), bewohner=sum(h['bw'] for h in wh), je_viertel=dict(collections.Counter(h['v'] for h in wh)),
                            je_bausatz=dict(collections.Counter(bs.get(h['id'], '?') for h in wh)), bewohner_je_haus_median=sorted(h['bw'] for h in wh)[len(wh) // 2] if wh else None)
+    # AUSBAU-D Lauf 5 (N5): Vergleich mit dem Land Brandenburg 1993 (nur Bericht)
+    ca = collections.Counter(l['art'] for l in W['laeden'])
+    E['land_bb_1993'] = [dict(zeile=z, land_je=round(LAND_BB_EW / n), erwartet=round(bew * n / LAND_BB_EW, 1), stadt=sum(ca[a] for a in arten)) for z, n, arten in LAND_BB_1993]
     E['stellen'] = {a: [[s[0], s[1], round(s[4], 1), round(s[5], 1)] for s in v] for a, v in S.items() if a in SOLL}
     return E
 
@@ -292,6 +327,9 @@ def bericht(E):
     except OSError: ng_ = []
     z.append('Stellen ohne Platz: %d – %s' % (len(ng_), ', '.join('%s %s (%s)' % (g['art'], g['viertel'], 'keine freie Ecke an einer Wohnstraße 150 m von Lebensmitteln' if g['art'] == 'eckladen' else 'Karten-Chat: kein Grundstück an der Hauptlage') for g in ng_) or '–'))
     w = E['wohlhabend']; z.append('Wohlhabende: %d Häuser, %d Bewohner, je Viertel %s, je Bausatz %s, Bewohner je Haus (Median) %s' % (w['haeuser'], w['bewohner'], w['je_viertel'], w['je_bausatz'], w['bewohner_je_haus_median']))
+    if E.get('land_bb_1993'):                                                      # AUSBAU-D Lauf 5 (N5)
+        z.append(''); z.append('Vergleich mit dem Land Brandenburg 1993 (HGZ-3/93, Arbeitsstätten nach eigenem Schwerpunkt; kein Soll – Land mit Dörfern, Stadt mit Umland):')
+        for r in E['land_bb_1993']: z.append('  %-38s Land 1 je %6d  → %6.1f erwartet  · Stadt %4d  (%s)' % (r['zeile'], r['land_je'], r['erwartet'], r['stadt'], '%.0f %%' % (100 * r['stadt'] / r['erwartet']) if r['erwartet'] else '–'))
     z.append('')
     z.append('Quellen der Sollwerte:')
     for a, r in E['arten'].items(): z.append('  %s: %s' % (a, r['quelle']))

@@ -1,4 +1,4 @@
-Fassung 8e (Lauf 5, 30.11.2026; Läden Fassung 8, Ärzte N2+N3 nach Prüfer N3) – PRÜFUNG VERSORGUNG (tools/karte3/pruef_versorgung.py) – Bewohner 81842
+Fassung 8e (Lauf 5, 30.11.2026; Läden Fassung 8, Ärzte N2+N3; mit Landvergleich N5) – PRÜFUNG VERSORGUNG (tools/karte3/pruef_versorgung.py) – Bewohner 81842
 Bewohner je Viertel: Nordvorstadt 31076, Ostvorstadt 14382, Altstadt 13198, Bahnhofsviertel 8560, Hafenvorstadt mit der Meile 5638, Platte Ost 5479, Platte West 3509
 
 Art             Zahl  Soll min Soll Ziel  Weg 50%  Weg 90%   Weg max  je Viertel
@@ -38,8 +38,34 @@ Läden je 1 000 Bewohner (offene Läden, 478): Altstadt 9.4, Nordvorstadt 5.0, O
 Eckläden (Zahl/Soll): Altstadt 3/3 · Nordvorstadt 8/8 · Ostvorstadt 3/4 · Hafenvorstadt 1/1
 Wohngebietszentrum Platte (je Art Zahl): PlatteW lebensmittel 1, bank 1, post 1, apotheke 1, baeckerei 1, fleischer 1, kneipe 1, friseur 2 · PlatteO lebensmittel 2, bank 1, post 1, apotheke 1, baeckerei 1, fleischer 1, kneipe 1, friseur 2
 Telefonzellen ohne Halteplatz bis 40 m: 0 (dazu 12 in Plattenhöfen, Wahl WD20)
+Praxen bis 30 m vom Viertelrand (ohne Platte; Bewohner dort 16.8 %): arzt 4 von 41, zahnarzt 6 von 46, facharzt 12 von 55 · mit anderer Praxis unter 20 m: arzt 1 von 41, zahnarzt 0 von 46, facharzt 3 von 55 · Fachärzte je 1 000 in Ringen um den Markt: {'0–500 m': 1.01, '500–1000 m': 0.64, '1000–1500 m': 0.72, '1500–2000 m': 0.0}
 Stellen ohne Platz: 3 – supermarkt Altstadt (Karten-Chat: kein Grundstück an der Hauptlage), supermarkt Altstadt (Karten-Chat: kein Grundstück an der Hauptlage), eckladen Ostvorstadt (keine freie Ecke an einer Wohnstraße 150 m von Lebensmitteln)
 Wohlhabende: 255 Häuser, 4074 Bewohner, je Viertel {'Altstadt': 94, 'Nordvorstadt': 77, 'Ostvorstadt': 84}, je Bausatz {'Giebelhaus': 87, '?': 15, 'Gründerzeit': 102, 'Siedlungshaus': 51}, Bewohner je Haus (Median) 11
+
+Vergleich mit dem Land Brandenburg 1993 (HGZ-3/93, Arbeitsstätten nach eigenem Schwerpunkt; kein Soll – Land mit Dörfern, Stadt mit Umland):
+  Einzelhandel gesamt (52; im Spiel: Läden mit Waren, mit Bäckerei/Fleischer) Land 1 je    190  →  431.8 erwartet  · Stadt  236  (55 %)
+  Lebensmittel mit Schwerpunkt (52.11)   Land 1 je   1261  →   64.9 erwartet  · Stadt   44  (68 %)
+  Fleisch (52.22, ohne Handwerk)         Land 1 je   5570  →   14.7 erwartet  · Stadt   22  (150 %)
+  Getränke (52.25)                       Land 1 je   2024  →   40.4 erwartet  · Stadt    5  (12 %)
+  Apotheken (52.31)                      Land 1 je   7913  →   10.3 erwartet  · Stadt   18  (175 %)
+  Drogerie (52.33.2)                     Land 1 je   9039  →    9.1 erwartet  · Stadt    7  (77 %)
+  Bekleidung (52.42)                     Land 1 je   1886  →   43.4 erwartet  · Stadt   40  (92 %)
+  Schuhe und Lederwaren (52.43)          Land 1 je   5486  →   14.9 erwartet  · Stadt   12  (81 %)
+  Elektro, Rundfunk, TV (52.45)          Land 1 je   3956  →   20.7 erwartet  · Stadt    6  (29 %)
+  Bücher (52.47.2)                       Land 1 je  22087  →    3.7 erwartet  · Stadt    4  (108 %)
+  Zeitschriften, Zeitungen (52.47.3)     Land 1 je  24190  →    3.4 erwartet  · Stadt   33  (971 %)
+  Blumen, Pflanzen, Zoo (52.48.3)        Land 1 je   3831  →   21.4 erwartet  · Stadt    9  (42 %)
+  Uhren, Schmuck (52.48.5)               Land 1 je  10763  →    7.6 erwartet  · Stadt    2  (26 %)
+  Fahrräder, Sport (52.48.7)             Land 1 je   8439  →    9.7 erwartet  · Stadt    0  (0 %)
+  Spielwaren (52.48.6)                   Land 1 je  12700  →    6.4 erwartet  · Stadt    0  (0 %)
+  Antiquitäten, Gebrauchtwaren (52.5)    Land 1 je  47037  →    1.7 erwartet  · Stadt   11  (647 %)
+  Tankstellen (50.5)                     Land 1 je  15975  →    5.1 erwartet  · Stadt    2  (39 %)
+  Restaurants mit Bedienung (55.30.1)    Land 1 je   1280  →   64.0 erwartet  · Stadt    0  (0 %)
+  Schankwirtschaften (55.40.1)           Land 1 je   2688  →   30.4 erwartet  · Stadt   47  (155 %)
+  Cafés (55.30.3)                        Land 1 je  11339  →    7.2 erwartet  · Stadt   12  (167 %)
+  Imbisshallen (55.30.5)                 Land 1 je   2560  →   32.0 erwartet  · Stadt   35  (109 %)
+  Diskotheken, Tanzlokale (55.40.3)      Land 1 je  30602  →    2.7 erwartet  · Stadt    1  (37 %)
+  Hotels, Gasthöfe, Pensionen (55.1)     Land 1 je   7299  →   11.2 erwartet  · Stadt    1  (9 %)
 
 Quellen der Sollwerte:
   bank: Bankstellen neue Länder 2000: 2 455 EW je Bankstelle (Bundesbank, Bankstellenbericht 2000, S. 6); Ziel Bundesgebiet Ende 1996 44 011 Zweigstellen ohne Postbank = 1 je 1 863 (Monatsbericht März 1998, S. 37); Weg: Nahversorgung 500–1 000 m (Thünen 2013) als eigene Wahl übertragen
