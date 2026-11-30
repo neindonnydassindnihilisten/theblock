@@ -295,3 +295,24 @@ Jeder Befund gilt als Fehler. Reihenfolge nach Wichtigkeit: was die Figur fallen
 - **5, 6 (Zettel):** Höhe im Motor-Teil ohne `steht` aus `bodenY` (vorher 0 – auch Möbel und Stellflächen fehlten im Zettel, seit Lauf 1), Fenster bis 6 m über den Füßen (Fensterband); Y5 lief vorher rot (3 von 8), prüft jetzt auch ohne `steht`.
 - **7:** die Commit-Nachricht e25d3be nennt „1/4 → 4/4“, richtig ist 0/4 → 4/4 (Datei `fenster-ausgangswert.txt`); Nachrichten werden nicht umgeschrieben.
 - **B (Außentreppe):** Befund aus Abschnitt 15 bestätigt.
+
+## 17. N6a Außentreppe: Tür vom Podest auf 6 m in den Wohnbereich (Lauf 4, 30.11.2026, ab 09:47; Auftrag 2026-11-30-0955-ausbau-e-n6)
+- **Was:** der Teil von W43 („Begehbar mit Tür“), der zu Spur E gehört: (1) Tür 1,3 × 2,2 m in der Fensterwand des Flügels auf Emporenhöhe (W48), (2) das Podest der Außentreppe auf 6 m (Sonderbau, Lage aus `haeuser.json`) als begehbarer Boden „aussen“ im Kern – zählt nicht als drinnen (W49), (3) Schwelle in der Wanddicke, (4) Geländer 1 m an den drei freien Kanten (W50), (5) zweite nahtlose Tür in `tueren` mit Platz draußen 1,6 m auf dem Podest und drinnen 1,6 m auf der Empore, (6) Sprungpunkt „Test: Innen – Kesselhaus Außentreppe oben (Podest 6 m, Tür in den Wohnbereich)“.
+- **Was nicht:** die Läufe zwischen den Podesten und ein kürzeres Podest (Sonderbau `sonderbauten.py`, Häuserformen – nicht E; Bauzettel 15). Bis dahin erreicht man das Podest nur von der Wohnung aus. Wege (`weg()`) führen nicht aufs Podest (Netz nur im Umriss). Keine Bilder, keine Namen außer Platzhaltern.
+- **Verbindungsplan:** Vorlage `daten/innen/kesselhaus.json` (Öffnung `tuer_treppe` Art `tuer_empore`, Block `aussentreppe`) → `innen_daten.py` (Podest aus dem Sonderbau, Schwelle, Geländer, Tür) → `innen-daten.json` → Kern `boden()` (draußen nur Böden „aussen“, nur mit Bezug ≥ Boden − 1,5 m) und `blockiert()` (Kasten über alle Körper) → Motor über die bestehenden Hüllen `bodenY`/`blockiert` (keine neue Textstelle). Nie passieren darf: Fall vom Podest, Fall in der Türöffnung, Podest trägt vom Hof aus, Podest gilt als drinnen, Dach blendet draußen aus.
+- **Prüfung zuerst:** `test/k3-innen-treppe.cjs` T1–T7 (Tür; Podest trägt, nicht drinnen, nicht vom Hof; Durchgang in 1-cm-Schritten mit Ereignissen; kein Fall von 21 Startpunkten in je 24 Richtungen; zweite Tür als Daten; Sprungpunkt; unter dem Podest sperrt nichts zusätzlich). Ausgangswert am Stand vor dem Bau 1 von 7 (`treppe-ausgangswert.txt`; T7 ist eine Prüfung „nichts verschlechtert“ und war darum schon grün). Danach 7 von 7. Gegenproben `test/k3-innen-treppe-mutationen.cjs` 18 von 18 rot (`treppe-gegenproben.txt`) – zwei blieben zuerst grün (Geländer bis zum Boden, Kollision nur im Kasten des Umrisses); T4 und T7 wurden darauf dichter (Startpunkte übers ganze Podest, Raster bis 2 cm an den Rand), nicht die Gegenproben gestrichen (LE13).
+- **Weltprüfung:** `test/k3-innen-treppe-welt.cjs` Z0–Z4 im echten Motor 5 von 5 (auf dem Podest stehen, hinein und hinaus, 12 Richtungen ohne Fall, Ausblenden nur drinnen). `k3-innen-welt.cjs` zählt jetzt 29 Sprungpunkte (8 von 8).
+- **Bestehende Prüfungen ergänzt (nicht gelockert):** I1 Körper „aussen“ müssen auf einem Boden „aussen“ stehen (statt im Umriss, gleiche Toleranz); I2 unter einem Boden „aussen“ außerhalb des Umrisses liefert der Kern nichts (statt „unten“); I6 Punkte auf Böden „aussen“ außerhalb des Umrisses werden nicht als drinnen verlangt (T2 verlangt das Gegenteil).
+
+## Quellen
+- Antwort des Projektinhabers 30.11., 07:0x (W43): „Begehbar mit Tür (Vorschlag) – man kann sie hochgehen, oben auf 6 m geht vom Podest eine Tür in den Wohnbereich (zweiter Eingang)“ – Stand 30.11.
+- `architektur.md` 5: Wohnung oben in einer Ecke der Empore an der Fensterwand, Außentreppe davor – Stand 18.11.
+- `sonderbauten.py` (Außentreppe 6,5 × 2,5 m, Podeste auf 3, 6, 9 m) und `haeuser.json` (Podest 9,48–9,63 m) – Stand des Zweigs `f9005ac`.
+- W22 (Spielmaß Türen 1,3 m), W38 (Nahttoleranz 1 cm), LE10/LE11/LE13 – 30.11.
+
+## Annahmen (vor dem Bau an den Daten geprüft)
+1. Das Podest auf 6 m liegt direkt an der Fensterwand des Flügels (q 15,0 = Außenseite der Wand): gemessen, der Punkt 0,3 m vor der Türmitte liegt im Podest (Generator bricht sonst ab), T1.
+2. Podest (9,63 m) und Empore (9,699 m) liegen 7 cm auseinander – eine Stufe, die Motor und Kern gehen (0,6 m hinauf): gemessen in `haeuser.json` bzw. `innen-daten.json`.
+3. Die Stützen der Außentreppe (0,2 × 0,2 m bei s 43,5 und 49,8) stehen nicht vor der Tür (s 45,6–46,9): gemessen, 1,9 m bzw. 2,9 m daneben; Weltprüfung Z2 geht im echten Motor (mit den Stützen) durch.
+4. Das obere Podest (12,48 m) lässt über dem 6-m-Podest 2,85 m frei – der Motor sperrt es nicht (Körper erst ab Füße + 2 m): Z1–Z3 im echten Motor.
+5. Tür und Fenster überschneiden sich nicht mehr: T1 (Projektion auf die Wand, 0,3 m Pfeiler).

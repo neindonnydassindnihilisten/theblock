@@ -15,7 +15,7 @@ const SOLL = { tuer_breite: 1.3, tuer_hoehe: 2.1, tuer_y: .03, fenster_abstand: 
 const PRUEF = ['T1 Tür in der Fensterwand des Flügels auf Emporenhöhe zum Podest (Breite ≥ 1,3 m, Höhe ≥ 2,1 m, kein Fenster in der Öffnung)',
   'T2 Podest auf 6 m trägt überall (eigene Lage aus haeuser.json), zählt nicht als drinnen; vom Boden darunter aus trägt es nicht',
   'T3 Durchgang: vom Wohnbereich durch die Tür aufs Podest und zurück in 1-cm-Schritten ohne Sperre, ohne Fall; drinnen/draußen und Ereignisse stimmen',
-  'T4 Vom Podest fällt keiner: in 24 Richtungen bis zur Sperre trägt der Boden auf Podesthöhe (Geländer an den freien Kanten)',
+  'T4 Vom Podest fällt keiner: von 21 Punkten des Podests in je 24 Richtungen bis zur Sperre trägt der Boden auf Podesthöhe (Geländer an den freien Kanten)',
   'T5 Zweiter Eingang als Daten: Tür „nahtlos“ mit Punkt draußen auf dem Podest und drinnen auf der Empore',
   'T6 Sprungpunkt „Test: Innen – Kesselhaus Außentreppe …“ auf dem Podest mit Höhe',
   'T7 Unter dem Podest bleibt alles wie vorher: am Boden sperrt der Kern dort nichts zusätzlich'];
@@ -75,12 +75,16 @@ const TD = T[0];
   pruef(PRUEF[2], ok, info); }
 // T4
 { const info = []; let fall = 0, n = 0;
-  for (let i = 0; i < SOLL.richtungen; i++) { const w = 2 * Math.PI * i / SOLL.richtungen, d = [Math.cos(w), Math.sin(w)]; let y = py, x = pm[0], z = pm[1];
-    for (let s = SOLL.schritt; s <= SOLL.weg_max; s += SOLL.schritt) { const nx = pm[0] + d[0] * s, nz = pm[1] + d[1] * s; if (W.blockiert(nx, nz, SOLL.figur, y)) break;
+  // Lauf 4 (Gegenprobe „Kollision nur im Kasten des Umrisses“ blieb mit einem Startpunkt grün): Startpunkte über das ganze Podest (3 × 7), je 24 Richtungen
+  const starts = []; for (let a = 1; a <= 7; a++) for (let b = 1; b <= 3; b++) { const u = a / 8, v = b / 4; starts.push([PP[0][0] + (PP[1][0] - PP[0][0]) * v + (PP[3][0] - PP[0][0]) * u, PP[0][1] + (PP[1][1] - PP[0][1]) * v + (PP[3][1] - PP[0][1]) * u]); }
+  let st0 = 0; for (const S of starts) { if (W.blockiert(S[0], S[1], SOLL.figur, py)) continue; st0++;
+  for (let i = 0; i < SOLL.richtungen; i++) { const w = 2 * Math.PI * i / SOLL.richtungen, d = [Math.cos(w), Math.sin(w)]; let y = py, x = S[0], z = S[1];
+    for (let s = SOLL.schritt; s <= SOLL.weg_max; s += SOLL.schritt) { const nx = S[0] + d[0] * s, nz = S[1] + d[1] * s; if (W.blockiert(nx, nz, SOLL.figur, y)) break;
       const g = W.boden(nx, nz, y); if (g === null || g < y - SOLL.stufe) { fall++; info.push(`Richtung ${i * 360 / SOLL.richtungen}°: Fall bei (${nx.toFixed(2)} | ${nz.toFixed(2)}) auf ${g === null ? 'den Boden der Welt' : g.toFixed(2)}`); break; }
       y = g; x = nx; z = nz; if (s + SOLL.schritt > SOLL.weg_max) info.push(`Richtung ${i * 360 / SOLL.richtungen}°: nach ${SOLL.weg_max} m nicht gesperrt (${y.toFixed(2)})`); }
-    n++; }
-  pruef(PRUEF[3], n === SOLL.richtungen && !fall, info); }
+    n++; } }
+  info.unshift(`${st0} Startpunkte frei, ${n} Strahlen, ${fall} Fälle`);
+  pruef(PRUEF[3], st0 >= 15 && n === st0 * SOLL.richtungen && !fall, info); }
 // T5
 { const info = []; const t = R.tueren.find(q => TD && q.id === TD.id); let ok = !!t && t.art === 'nahtlos';
   if (ok) { const ga = W.boden(t.aussen.x, t.aussen.z, py), gi = W.boden(t.innen.x, t.innen.z, yE);
@@ -95,7 +99,8 @@ const TD = T[0];
   pruef(PRUEF[5], ok, info); }
 // T7
 { const info = []; let n = 0, s = 0;
-  for (let i = 1; i < 10; i++) for (let j = 1; j < 5; j++) { const a = i / 10, b = j / 5, x = PP[0][0] + (PP[1][0] - PP[0][0]) * b + (PP[3][0] - PP[0][0]) * a, z = PP[0][1] + (PP[1][1] - PP[0][1]) * b + (PP[3][1] - PP[0][1]) * a;
+  // Lauf 4 (Gegenprobe „Geländer bis zum Boden“ blieb grün): Raster bis 2 cm an den Rand des Podests
+  for (let i = 0; i <= 20; i++) for (let j = 0; j <= 10; j++) { const a = .01 + .98 * i / 20, b = .01 + .98 * j / 10, x = PP[0][0] + (PP[1][0] - PP[0][0]) * b + (PP[3][0] - PP[0][0]) * a, z = PP[0][1] + (PP[1][1] - PP[0][1]) * b + (PP[3][1] - PP[0][1]) * a;
     if (STUETZEN.some(k => randAbst(x, z, k.p) < SOLL.figur + .3 || imPoly(x, z, k.p)) || randAbst(x, z, R.umriss) < SOLL.figur + .3) continue; n++; if (W.blockiert(x, z, SOLL.figur, yGrund)) { if (s++ < 4) info.push(`(${x.toFixed(2)} | ${z.toFixed(2)}) am Boden gesperrt`); } }
-  info.unshift(`${n} Punkte unter dem Podest, ${s} gesperrt`); pruef(PRUEF[6], n >= 20 && !s, info); }
+  info.unshift(`${n} Punkte unter dem Podest, ${s} gesperrt`); pruef(PRUEF[6], n >= 100 && !s, info); }
 ende();

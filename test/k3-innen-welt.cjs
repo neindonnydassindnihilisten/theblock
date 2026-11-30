@@ -8,7 +8,8 @@
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 // Lauf 3: zwei Sprungpunkte mehr (Naht der Empore, oben an der Treppe) – 28
-const SOLL = { orte: 28, schnitt_ueber: 2.6, tuer_aussen_m: 1.6, dt: 1 / 30, r_figur: 0.38 };
+// Lauf 4 (N6a): ein Sprungpunkt mehr (Außentreppe oben) – 29
+const SOLL = { orte: 29, schnitt_ueber: 2.6, tuer_aussen_m: 1.6, dt: 1 / 30, r_figur: 0.38 };
 (async () => {
   const datei = process.argv[2] || path.join(ROOT, 'dist/der-block-karte3-probe-e.html');
   const KERN = fs.readFileSync(path.join(ROOT, 'src/k3/innen.js'), 'utf8'), DATEN = fs.readFileSync(path.join(ROOT, 'art/karte3/innen/innen-daten.json'), 'utf8');
