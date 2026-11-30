@@ -26582,51 +26582,145 @@
    "anforderungen": [
     {
      "nr": 1,
-     "text": "E1 Betreten und Verlassen im Motor, nahtlos und mit Schnitt, Kern src/k3/innen.js mit Schnittstelle",
-     "status": "teilweise",
+     "text": "E1a nahtlos: Kesselhaus durch die Tür hinein und hinaus, Dach und obere Teile von oben und isometrisch über Fußhöhe + 2,6 m ausgeblendet, Kamera bleibt, Kollision mit Innenwänden, Empore über die Treppe",
+     "status": "erfüllt",
      "pruefung": [
       {
-       "art": "datei",
-       "datei": "src/k3/innen.js",
-       "enthaelt": [
-        "AUSBAU-E"
+       "art": "befehl",
+       "befehl": "node test/k3-innen.cjs",
+       "erwartet": [
+        "ERGEBNIS: 8 von 8"
        ]
       }
-     ],
-     "fehlt": "noch nicht gebaut"
+     ]
     },
     {
      "nr": 2,
-     "text": "E2 Kesselhaus nahtlos und Vorlage Laden mit Hinterzimmer als Daten mit Stellflächen im Grauraum",
-     "status": "teilweise",
+     "text": "E1b Schnitt: Blende an der Tür, Raum an eigenem Ort, hinaus vor der richtigen Tür mit Blick nach draußen (auch im echten Motor)",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
-       "datei": "daten/innen/kesselhaus.json",
+       "datei": "art/karte3/innen/innen-welt-test.txt",
        "enthaelt": [
-        "stellflaechen"
+        "OK   W4",
+        "ERGEBNIS: 7 von 7"
        ]
       }
-     ],
-     "fehlt": "noch nicht gebaut"
+     ]
     },
     {
      "nr": 3,
-     "text": "Ohne Schalter byte-gleiche Ausgabe (Hauptspieldatei gegen f9005ac)",
-     "status": "teilweise",
+     "text": "E1 Sichten innen: oben, Schulter, Brust und isometrisch (Sicht 5) ohne Blick durch Wände",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/innen-welt-test.txt",
+       "enthaelt": [
+        "OK   W5"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "E1 Kern src/k3/innen.js mit Schnittstelle für Spielstand, Polizei/Leute, Überfall (Verbindung im Kurzstand)",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
        "datei": "docs/plan/kurzstand-e.md",
        "enthaelt": [
-        "byte-gleich"
+        "Schnittstelle für den Zusammenführ-Lauf",
+        "IN.speichern()",
+        "IN.stellflaechen(raum, zweck)"
        ]
       }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "E2 Kesselhaus nahtlos im Grauraum nach der Beschreibung; Laden mit Hinterzimmer als Vorlage mit Stellflächen auf L119; Vorlagen als Daten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "daten/innen/laden-hinterzimmer.json",
+       "enthaelt": [
+        "stiller_alarm",
+        "tresor",
+        "kasse"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "daten/innen/kesselhaus.json",
+       "enthaelt": [
+        "[Dampfmaschine]",
+        "[Schalttafel]",
+        "[Wohnbereich]"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Gegenproben als Mutationen des Kerns, jede rot",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/innen-gegenproben.txt",
+       "enthaelt": [
+        "RC=0"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Ohne Schalter byte-gleich (Hauptspieldatei und Gamedesign-Probe gegen f9005ac)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/innen_bytegleich.py",
+       "erwartet": [
+        "ERGEBNIS: byte-gleich"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Zweiter Prüfer (zwei Runden), Befunde behoben oder als Frage im Kurzstand",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-innen-ab.md",
+       "enthaelt": [
+        "## 6. Zweiter Prüfer",
+        "## 7. Zweiter Prüfer, Runde 2"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "Gefallen, flüssiges Laufen mit Grafikkarte, Fragen im Schlussstand",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "blick",
+       "was": "Probe-Spieldatei, Sprungpunkte „Test: Innen – …“"
+      }
      ],
-     "fehlt": "noch nicht gemessen"
+     "fehlt": "braucht den Blick des Projektinhabers (Tests ohne Grafikkarte)"
     }
    ],
-   "fehlt": "siehe Anforderungen",
+   "fehlt": "Anforderung 9 braucht den Projektinhaber",
    "vorab": {
     "f1": "Daten: art/karte3/stadt-haeuser/haeuser.json (20 Körper des Kesselhauses, Rahmen aus Körper haupt), laeden.json und gehwege.json (Laden L119, Haus G1918, Tür mit Kante zum Gehweg), art/karte3/l3 (Höhe wie der Motor). Gemessen: Hülle unten 3,63 m, Halle 14,5 × 13 m, Flügel 7,75 m, Anbau links 7,75 m, Anbau vorn 6 m mit Tür P(34, 1,5); Erdgeschoss G1918 8,2 × 13,3 m.",
     "f2": "Annahmen im Bauzettel Abschnitt „Annahmen“ (1–7), je mit Prüfung an den Daten oder am Motor-Text (bodenY, blockiert ohne Höhe für die Kamera, steht je Bild aus bodenY).",

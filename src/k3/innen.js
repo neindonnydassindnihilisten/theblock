@@ -33,8 +33,9 @@
   class Innen {
     constructor(daten, opt) {
       this.REGELN = Object.assign({}, REGELN, (opt && opt.regeln) || {});
+      // hart: Wände und alles ab 1,6 m Höhe (auch jede Treppenwange: Stufe + 1 m ≥ 1,6 m) – Abstand wie an Wänden, sperrt die Kamera
       this.raeume = daten.raeume.map(r => {
-        kasten(r); r.k = r.koerper.map(k => kasten(Object.assign({}, k))); r.w = r.k.filter(k => k.art === 'wand'); r.k.forEach(k => { k.hart = k.art === 'wand' || (k.art !== 'gelaender' && k.y1 - k.y0 >= 1.6);   // Wände und alles ab 1,6 m Höhe (auch jede Treppenwange: Stufe + 1 m ≥ 1,6 m) }); r.kw = r.k.filter(k => k.hart);
+        kasten(r); r.k = r.koerper.map(k => kasten(Object.assign({}, k))); r.w = r.k.filter(k => k.art === 'wand'); r.k.forEach(k => { k.hart = k.art === 'wand' || (k.art !== 'gelaender' && k.y1 - k.y0 >= 1.6); }); r.kw = r.k.filter(k => k.hart);
         r.oben = r.dach; r.boeden.forEach(kasten); r.treppen.forEach(kasten); return r; });
       this.tueren = [];
       for (const r of this.raeume) for (const t of r.tueren) if (t.art === 'schnitt') this.tueren.push({ t, r });

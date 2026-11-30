@@ -1,15 +1,15 @@
 OK   I1 Daten: Wände, Böden, Stellflächen im Raum; Vorlage passt zum Haus
-       2 Räume, 24 Stellflächen, 94 Körper; Haus 8.154 × 13.251 m, Vorlage 8 × 12 m
+       2 Räume, 23 Stellflächen, 116 Körper; Haus 8.154 × 13.251 m, Vorlage 8 × 12 m, ragt höchstens 0.38 m über den Grundriss
 OK   I2 Sturzkarte innen: jeder Boden trägt
-       38706 Punkte auf allen Böden und Treppen tragen (Raster 0.25 m, ±0,2 m), unter der Empore unten
+       36656 Punkte auf allen Böden und Treppen tragen (Raster 0.25 m, ±0,2 m), unter der Empore unten
 OK   I3 Wände: kein Durchgang außer Tür
-       397 Stellen an allen Wänden je beide Richtungen gesperrt, 3 Türen begehbar, Fenster gesperrt
+       419 Stellen an allen Wänden je beide Richtungen gesperrt, 3 Türen begehbar, Fenster gesperrt; Möbel, Säulen, Wangen: 125 Wege hinein gesperrt
 OK   I4 Empore nur über die Treppe
-       Treppe hinauf und hinunter; 90000 Zufallsschritte, 17 Ebenenwechsel – alle auf der Treppe; Sprung an der Kante bleibt unten
+       Treppe hinauf und hinunter; 78000 Zufallsschritte, 26 Ebenenwechsel – alle auf der Treppe; Sprung an der Kante bleibt unten
 OK   I5 Hin und zurück (nahtlos und Schnitt)
        Kesselhaus nahtlos hinein und hinaus, Laden mit Blende (setzt nach 0.3 s), drinnen hinter der Tür mit Blick in den Raum, draußen 1.6 m vor der richtigen Tür mit Blick nach draußen; je 10× gleich; Ereignisse je einmal; im Auto kein Schnitt
 OK   I6 Kamera: kein Blick durch Wände, Ausblenden nur über dem Spieler
-       14568 Kamerastellungen (Schulter und Brust, 8 Richtungen × 3 Neigungen auf allen Böden) ohne Blick durch Wand, Decke oder Boden; von oben und isometrisch Schnitt bei Spielerhöhe + 2.6 m nur drinnen
+       11756 Kamerastellungen (Schulter und Brust, 8 Richtungen × 3 Neigungen auf allen Böden) ohne Blick durch Wand, Decke oder Boden; von oben und isometrisch Schnitt bei Spielerhöhe + 2.6 m nur drinnen
 OK   I7 Schnittstelle: Ereignisse, Speichern/Laden, Sichtlinie, Stellflächen
        Speichern/Laden drinnen gleich, kaputter Stand vor der Tür, unbekannter Raum abgewiesen; Sicht durch Tür frei, durch Wand und in den Schnitt-Raum gesperrt; Stellflächen Kasse, Tresor, stiller Alarm, Kunde; Ereignis in der nächsten Runde
 OK   I8 Gleichlauf: wiederholbar, unabhängig von der Schrittgröße
