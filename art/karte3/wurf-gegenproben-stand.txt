@@ -1,4 +1,4 @@
-STAND 122 von 125 · 2026-11-30T01:24:02.351Z
+STAND 125 von 125 · 2026-11-30T01:25:39.051Z
   rot W1 Flasche Reichweite 16 – 0 von 10 (rot: W1)
   rot W1 Flasche Takt 0,7 – 0 von 10 (rot: W1)
   rot W1 Flasche 1,0 kg – 0 von 10 (rot: W1)
@@ -121,3 +121,6 @@ STAND 122 von 125 · 2026-11-30T01:24:02.351Z
   GRÜN W9 Gewicht nach Festnahme – 10 von 10 (rot: )
   rot W10 Zustand ohne Zünder – 9 von 10 (rot: W10)
   rot W10 Zustand ohne Feuer-Takt – 9 von 10 (rot: W10)
+  rot W10 Zustand ohne Hand – 9 von 10 (rot: W10)
+  rot W10 Zustand ohne Stückzahl – 9 von 10 (rot: W10)
+  rot W10 Zustand ohne Würfe – 9 von 10 (rot: W10)
