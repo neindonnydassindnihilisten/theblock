@@ -1844,3 +1844,8 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - Frage des Projektinhabers (29.11., 15:29): „Sind die ganzen Läden und Immobilien sowie Banken usw. auch sinnvoll platziert usw.?“ – gemessen mit `tools/karte3/pruef_versorgung.py` (Fußweg je Bewohner, Sollwerte aus Quellen 1993–2000): vorher 13 Befunde, jetzt 1 (Grundschulen – Karten-Chat).
 - Gebaut (Generator `laeden.py` AUSBAU-D, `polizei_daten.py`, `wirtschaft_daten.py`, `aerzte_d.py`; Formen und Netze unverändert): 33 Banken, 45 Automaten, 12 Postämter, 21 Lebensmittelmärkte, Bekleidung und Schuhe im Kern, Apotheken, Drogerien, Zellen mit Halteplatz, zweite Wache (Daten), Wohlhabende in besseren Lagen, 46 Arztpraxen (Daten). Neue Namen nur als Platzhalter in eckigen Klammern.
 - Eigene Wahlen: `wahlen-d.md` WD1–WD23 (entschieden nach Vorschlag, 29.11., kippbar); Lehren `lehren-d.md` LD1–LD11; Stand und offene Fragen: `kurzstand-d.md`.
+
+## 30.11.2026, 02:06 – Ausbau-Lauf 5 der Spur D „Stadtdesign“ (Nachtauftrag, Auftrag 2026-11-30-0105-nacht-d, automatisch, Zweig claude/ausbau-stadt)
+- Nachtauftrag des Projektinhabers (30.11., 00:31): offene Punkte aus dem Schlussstand, Fragen nach Vorschlag, Namen und Design Platzhalter.
+- Gebaut: Fleischer 13 → 22 (1 je 3 700; Bäcker bleiben 13, Goldene Kruste entschieden); Zahn- (52) und Facharztpraxen (60) und ein Gesundheitszentrum als Daten; Hausärzte nach derselben Regel (Zufall nach Bewohnern statt Ketten an Grenzstraßen). Optiker, Buchläden gemessen, nichts gebaut.
+- Eigene Wahlen: `wahlen-d.md` WD38–WD45 (entschieden nach Vorschlag, 30.11., kippbar), Fragen g–m im Kurzstand „Für den Projektinhaber zum Kippen“; Lehren LD18–LD20.

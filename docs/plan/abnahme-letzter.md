@@ -1,19 +1,20 @@
-# Abnahme-Bericht 2026-11-29-2105-rundgang-d (29.11.2026)
+# Abnahme-Bericht 2026-11-30-0105-nacht-d (30.11.2026)
 
-Auftrag im Wortlaut: „Projektinhaber 29.11.2026, 20:09: „Der Stopp und das zusammenführen an den festgelegten Uhrzeiten ist kein Muss, vor allem wenn die Sachen noch nicht fertig sind“; Auswahl „Bis fertig, Merge danach (Vorschlag)“ und „Nur fertig machen (Vorschlag)“ – „Die offenen Pakete abschließen und prüfen, nichts Neues anfangen.“ Liste der Spur D laut geplanter Aufgabe: Antworten b, c, f, d, D6b, danach die Prüfungen der Kerne auf den neuen Daten und der zweite Prüfer über die ganze Stadt (Rundgang über Fassung 4 und neuer) mit Behebung seiner Befunde – keine weiteren Punkte aus der D6-Liste."
+Auftrag im Wortlaut: „Projektinhaber 30.11.2026, 00:31: „Wir haben genug zu tun oder? Nachts bleibt nichts stehen?“; Auswahl „Offene Punkte abarbeiten (Vorschlag)“ – „Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen. … Zusammengeführt wird dann Montag um 12:00.“ und zu Fragen „Nach Vorschlag entscheiden“ – „Die Spur entscheidet selbst, markiert es als kippbar und baut weiter. Namen und Design bleiben trotzdem Platzhalter.“"
 
-**7 erfüllt · 1 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 1**
+**8 erfüllt · 1 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Zweiter Prüfer über die ganze Stadt gelaufen, Befunde nummeriert im Auftrag (Feld pruefer_rundgang) | ✔ erfüllt | docs/plan/auftraege.json vorhanden und belegt |
-| 2 | Befunde behoben oder mit Grund offen (Kurzstand, Schlussstand) | ✔ erfüllt | docs/plan/bauzettel-rundgang-ab.md vorhanden und belegt; docs/plan/kurzstand-d.md vorhanden und belegt |
-| 3 | Formen, Netze, Grundstücke und Hauptspieldatei unverändert | ✔ erfüllt | PRÜFUNG GLEICH (gegen f9005ac): 0 Befunde · Wohnungen in Vorderhäusern 44647 → 44167 (-480) |
-| 4 | Versorgung nur noch der Befund Grundschulen | ◐ teilweise | 2 Befunde: Grundschulen (Karten-Chat) und Eckladen Ostvorstadt 3 von 4 – jede freie Ecke an einer Wohnstraße liegt dort unter 150 m von Lebensmitteln (nächste 148 m), Frage (i) an den Projektinhaber; kein Lockern der Prüfung (F56). |
-| 5 | Läden L1–L26 ohne Befund, Gegenproben alle (neu L24 Stufe, L25 Hauptlage, L26 Mischung) | ✔ erfüllt | Summe {'gesamt': 484, 'je_lage': {'eigener_bau': 7, 'haus': 433, 'flaeche': 4, 'ladenzeile': 25, 'flaeche_frei': 4, 'frei': 11}, 'leer': 15, 'im_haus': 433, 'gut_gelegen': 429, 'ketten': 45, 'ohne_nam; Gegenprobe (jede Prüfung muss anschlagen): {'L1': True, 'L2': True, 'L3': True, 'L4': True, 'L5': True, 'L6': True, 'L7': True, 'L8': True, 'L9': True, 'L10': True, 'L11': True, 'L13': True, 'L14': Tr |
-| 6 | Probe-Spieldatei mit Sprungpunkt „Test: Stadt – Fußgängerzone (Bekleidung, Fassung 7)“, Ladetest | ✔ erfüllt | dist/der-block-karte3-probe-d.html vorhanden und belegt; art/karte3/probe-versorgung/ladetest-d.txt vorhanden und belegt |
-| 7 | Prüfungen der Kerne auf Fassung 7b gelaufen, Abweichungen mit Ursache im Kurzstand | ✔ erfüllt | art/karte3/probe-versorgung/kerne-d.txt vorhanden und belegt; docs/plan/kurzstand-d.md vorhanden und belegt |
-| 8 | Zweiter Prüfer über die Behebung (Fassung 7) gelaufen, Befunde behoben oder mit Grund offen | ✔ erfüllt | docs/plan/auftraege.json vorhanden und belegt; docs/plan/bauzettel-rundgang-ab.md vorhanden und belegt |
+| 1 | N1 Fleischer nach Dichte (22, Bäcker bleiben 13), Optiker und Buchläden mit Quelle gemessen; Bauzettel mit Quellen und Annahmen | ✔ erfüllt | docs/plan/bauzettel-fachhandel-ab.md vorhanden und belegt;   - eckladen Ostvorstadt: 3 Stellen, Soll mindestens 4 (1 je 4000 Bewohner) |
+| 2 | N2 Zahn-, Fachärzte, Gesundheitszentrum als Daten zur Probe (Soll erreicht, SB10, keine Paare/Ketten), Prüfung mit Gegenproben | ✔ erfüllt | docs/plan/bauzettel-fachaerzte-ab.md vorhanden und belegt;   - eckladen Ostvorstadt: 3 Stellen, Soll mindestens 4 (1 je 4000 Bewohner); SELBSTTEST: 17 von 17 Gegenproben erkannt |
+| 3 | N3 Hausärzte nach derselben Regel (Kette an Grenzstraßen behoben) | ✔ erfüllt | docs/plan/bauzettel-hausaerzte-ab.md vorhanden und belegt |
+| 4 | Läden L1–L26 ohne Befund, Gegenproben alle; Formen, Netze, Hauptspieldatei unverändert | ✔ erfüllt | Summe {'gesamt': 493, 'je_lage': {'eigener_bau': 7, 'haus': 442, 'flaeche': 4, 'ladenzeile': 25, 'flaeche_frei': 4, 'frei': 11}, 'leer': 15, 'im_haus': 442, 'gut_gelegen': 438, 'ketten': 45, 'ohne_nam; PRÜFUNG GLEICH (gegen f9005ac): 0 Befunde · Wohnungen in Vorderhäusern 44647 → 44132 (-515) |
+| 5 | Versorgung nur noch die alten Befunde (Grundschulen, Eckladen Ostvorstadt) | ◐ teilweise | 2 Befunde: Grundschulen (Karten-Chat) und Eckladen Ostvorstadt 3 von 4 – Frage (i) nach Vorschlag: Untergrenze bleibt, Prüfung nicht gelockert (F56). |
+| 6 | Probe-Spieldatei mit Sprungpunkten Lauf 5, Ladetest | ✔ erfüllt | dist/der-block-karte3-probe-d.html vorhanden und belegt; art/karte3/probe-versorgung/ladetest-d.txt vorhanden und belegt |
+| 7 | Prüfungen der Kerne auf Fassung 8, Abweichungen mit Ursache im Kurzstand; Kaufkraft gemessen | ✔ erfüllt | art/karte3/probe-versorgung/kerne-d.txt vorhanden und belegt; art/karte3/probe-versorgung/kaufkraft-fassung8.txt vorhanden und belegt; docs/plan/kurzstand-d.md vorhanden und belegt |
+| 8 | Fragen g–m nach Vorschlag entschieden, kippbar, im Kurzstand | ✔ erfüllt | docs/plan/kurzstand-d.md vorhanden und belegt; docs/plan/wahlen-d.md vorhanden und belegt |
+| 9 | Zweiter Prüfer je Paket, Befunde behoben oder mit Grund offen | ✔ erfüllt | docs/plan/auftraege.json vorhanden und belegt |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -26,15 +27,12 @@ Auftrag im Wortlaut: „Projektinhaber 29.11.2026, 20:09: „Der Stopp und das z
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 1 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „stadtdesign“ um 2026-11-29 22:31, Quellen-Check bestanden |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „stadtdesign“ um 2026-11-30 01:00, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (17 SB-Regeln) |
 | Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 5 Docs gelesen und belegt |
-| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Probe, Prüfer und Okay vor dem Bau |
-| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-29-2105-rundgang-d ist keine Lieferung |
-| Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✗ | FEHLER: Auftrag 2026-11-29-1529 (15:29) nicht erwähnt · Auftrag 2026-11-29-1957-antworten-d (18:4x) nicht erwähnt · Auftrag 2026-11-29-2105-rundgang-d (20:09) nicht erwähnt (Rückgabewert 1) |
-| Okay-Sperre | ✔ | Okay belegt: „Projektinhaber 29.11.2026, 20:09: „Der Stopp und das zusamme“ (2026-11-29 20:09) für 6 gesperrte Dateien |
-
-## Fehler
-- Daueranforderung „Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute)" nicht bestanden – FEHLER: Auftrag 2026-11-29-1529 (15:29) nicht erwähnt · Auftrag 2026-11-29-1957-antworten-d (18:4x) nicht erwähnt · Auftrag 2026-11-29-2105-rundgang-d (20:09) nicht erwähnt (Rückgabewert 1)
+| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-30-0105-nacht-d ohne neue Bauregel |
+| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-30-0105-nacht-d ist keine Lieferung |
+| Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
+| Okay-Sperre | ✔ | Okay belegt: „Projektinhaber 30.11.2026, 00:31: „Wir haben genug zu tun od“ (2026-11-30 00:31) für 5 gesperrte Dateien |

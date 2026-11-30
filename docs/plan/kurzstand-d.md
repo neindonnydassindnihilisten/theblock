@@ -81,5 +81,5 @@ Keine Prüfung wurde gelockert (F56). Zahlen, die sich verschieben: Läden 478 o
 - Probe: `GAMEDESIGN=1 AUSBAU_D=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json <arb> --aus dist/der-block-karte3-probe-d.html`; Ladetest aus einem Arbeitsordner `node /home/claude/theblock/test/karte3-lade.cjs <datei>`.
 - Wer `laeden.py` neu laufen lässt, braucht `art/karte3/versorgung-nachfrage.json` (eingefroren, WD4).
 
-## Abnahme
-Lauf 5: am Ende des Laufs (Abschnitt wird beim Schluss neu gefasst).
+## Abnahme (Lauf 5, Auftrag 2026-11-30-0105-nacht-d, 02:06)
+`python3 tools/abnahme.py`: RC 0 – 8 erfüllt, 1 teilweise (Versorgung 2 alte Befunde: Grundschulen, Eckladen Ostvorstadt 3/4 – Frage i nach Vorschlag); Daueranforderungen grün. Eigener Fehler der ersten Abnahme: Zeit im Eintrag der Entscheidungsliste geschätzt (02:10 statt 02:06, F25) – berichtigt.

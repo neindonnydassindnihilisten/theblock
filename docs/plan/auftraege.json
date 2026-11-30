@@ -27318,8 +27318,219 @@
    },
    "bezug": "2026-11-29-1537-stadtdesign, 2026-11-29-1957-antworten-d, 2026-11-29-2105-rundgang-d",
    "deutung": "AUSBAU-D, Grenzen wie 2026-11-29-1537-stadtdesign. Offene Punkte aus dem Schlussstand (kurzstand-d.md Fassung 4) nach Wichtigkeit, je gründlich wie ein Paket: N1 Fleischer nach Dichte (Bäcker bleiben 13 – Goldene Kruste, Entscheidung des Projektinhabers), Optiker und Buchläden mit Quelle gemessen; N2 Zahn- und Fachärzte, Poliklinik als Daten zur Probe; Fragen g–m nach Vorschlag (Wahl „nach Vorschlag, 30.11., kippbar“, Kurzstand „Für den Projektinhaber zum Kippen“). Keine Namen, kein Design, keine fal-Bilder, keine Aufträge des Karten-Chats. Ab 30.11., 11:00 kein neues Stück; bis 11:30 Schlussstand, Sperre „fertig“. Dazu N3: Hausärzte nach der Regel der Zahn-/Fachärzte (Befund 2 des zweiten Prüfers N1/N2, WD44).",
-   "status": "in Arbeit",
-   "anforderungen": [],
+   "status": "teilweise",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "N1 Fleischer nach Dichte (22, Bäcker bleiben 13), Optiker und Buchläden mit Quelle gemessen; Bauzettel mit Quellen und Annahmen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-fachhandel-ab.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "Zweiter Prüfer"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_versorgung.py",
+       "erwartet": [
+        "fleischer +22 ",
+        "buchladen +4 ",
+        "optiker +4 "
+       ],
+       "code_egal": true
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "N2 Zahn-, Fachärzte, Gesundheitszentrum als Daten zur Probe (Soll erreicht, SB10, keine Paare/Ketten), Prüfung mit Gegenproben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-fachaerzte-ab.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "Runde 3"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_versorgung.py",
+       "erwartet": [
+        "zahnarzt +52 ",
+        "facharzt +60 ",
+        "poliklinik +1 "
+       ],
+       "code_egal": true
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_versorgung.py --selbsttest",
+       "erwartet": [
+        "SELBSTTEST: 17 von 17"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "N3 Hausärzte nach derselben Regel (Kette an Grenzstraßen behoben)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-hausaerzte-ab.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "4/41"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Läden L1–L26 ohne Befund, Gegenproben alle; Formen, Netze, Hauptspieldatei unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_laeden.py art/karte3/stadt-haeuser/laeden.json",
+       "erwartet": [
+        "L23 +0",
+        "L25 +0"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_d_gleich.py",
+       "erwartet": [
+        "0 Befunde"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Versorgung nur noch die alten Befunde (Grundschulen, Eckladen Ostvorstadt)",
+     "status": "teilweise",
+     "fehlt": "2 Befunde: Grundschulen (Karten-Chat) und Eckladen Ostvorstadt 3 von 4 – Frage (i) nach Vorschlag: Untergrenze bleibt, Prüfung nicht gelockert (F56).",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_versorgung.py",
+       "erwartet": [
+        "BEFUNDE: 2",
+        "grundschule: 0 Stellen",
+        "eckladen Ostvorstadt: 3 Stellen"
+       ],
+       "code_egal": true
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Probe-Spieldatei mit Sprungpunkten Lauf 5, Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "dist/der-block-karte3-probe-d.html",
+       "enthaelt": [
+        "Test: Stadt – Fleischer [Platzhalter] (neu, Lauf 5)",
+        "Test: Stadt – Gesundheitszentrum (ehemalige Poliklinik, nur Daten)"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-versorgung/ladetest-d.txt",
+       "enthaelt": [
+        "Fassung 8e",
+        "LADETEST: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Prüfungen der Kerne auf Fassung 8, Abweichungen mit Ursache im Kurzstand; Kaufkraft gemessen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-versorgung/kerne-d.txt",
+       "enthaelt": [
+        "Fassung 8",
+        "KERNE FERTIG",
+        "k3-gesamt"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-versorgung/kaufkraft-fassung8.txt",
+       "enthaelt": [
+        "in Not je Art"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-d.md",
+       "enthaelt": [
+        "Fassung 8",
+        "Keine Prüfung wurde gelockert",
+        "NPC II"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Fragen g–m nach Vorschlag entschieden, kippbar, im Kurzstand",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-d.md",
+       "enthaelt": [
+        "## Für den Projektinhaber zum Kippen",
+        "(g) Obergrenze",
+        "(m) Mischung"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-d.md",
+       "enthaelt": [
+        "WD43",
+        "WD44",
+        "WD45"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "Zweiter Prüfer je Paket, Befunde behoben oder mit Grund offen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/auftraege.json",
+       "enthaelt": [
+        "Zweiter Prüfer Runde 3",
+        "Zweiter Prüfer N3"
+       ]
+      }
+     ]
+    }
+   ],
    "gelesen": {
     "docs/plan/ausbau-1127.md": {
      "zitat": "Verbindungsplan → Bauzettel `docs/plan/bauzettel-<system>-ab.md` mit „## Quellen“ und „## Annahmen“ → Prüfung zuerst mit Ausgangswert",
