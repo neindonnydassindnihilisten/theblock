@@ -1,0 +1,23 @@
+=== Prüfung Telefon-Aufträge in der Gesamtwelt (test/k3-telefon-gesamt.cjs) ===
+  ✔ GT1 Telefon in der Gesamtwelt – 7 klingelnde Zellen an der Lage von Polizei I; Kurier G92 → G753: +500 DM schwarz, Ruf +3
+  ✔ GT2 Festnahme, Gewahrsam und drinnen – Festnahme der Polizei II beendet den Kurier (festnahme), im Gewahrsam und drinnen kein Abnehmen
+  ✔ GT3 im eigenen Auto und als Fahrgast – im Auto und als Fahrgast (Bus, Bahn, Taxi) kein Abnehmen; Fahrdienst mit T.auto: +300 DM
+  ✔ GT4 Fahndung der Polizei I – Stufe der Polizei I der Welt: 2 sperrt, 1 nicht
+  ✔ GT5 Gleichlauf und unberührt – zweimal 2827802019; ohne Handlung alle Töpfe wie ohne Kern
+  ✔ GT6 Kontrolle am Ziel meldet der Polizei – Kurier unter Kontrolle: Meldung polizei, Fahndung Stufe 1 am Ziel, Lohn 500 DM; ohne Kontrolle keine Meldung
+Gegenproben (Verknüpfungen in src/k3/gesamt.js):
+  ✔ GT1 Telefon meldet sich nicht an – 2 von 6 (rot: GT1 GT2 GT3 GT6)
+  ✔ GT1 ohne Aufstieg der Welt – 5 von 6 (rot: GT1)
+  ✔ GT2 Festnahme nicht verbunden – 5 von 6 (rot: GT2)
+  ✔ GT2 Gewahrsam nicht verbunden – 5 von 6 (rot: GT2)
+  ✔ GT2 drinnen nicht verbunden – 5 von 6 (rot: GT2)
+  ✔ GT4 Fahndung nicht verbunden – 5 von 6 (rot: GT4)
+  ✔ GT3 eigenes Auto nicht verbunden – 5 von 6 (rot: GT3)
+  ✔ GT3 Auto ohne Tempo – 5 von 6 (rot: GT3)
+  ✔ GT3 Fahrgast zählt nicht – 5 von 6 (rot: GT3)
+  ✔ GT5 andere Saat – 3 von 6 (rot: GT1 GT3 GT6)
+  ✔ GT6 Kontrolle nicht an die Polizei – 5 von 6 (rot: GT6)
+  ✔ GT6 Kontrolle als Zeuge statt Einheit – 5 von 6 (rot: GT6)
+  ✗ NICHT ERKANNT GT6 Kontrolle am Ort der Zelle – 6 von 6 (rot: )
+ERGEBNIS: 6 von 6 Prüfungen, Gegenproben 12 von 13
+EXIT 1

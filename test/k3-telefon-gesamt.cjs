@@ -144,6 +144,8 @@ const nehme = (T, z) => { an(T, z.x + 1, z.y); const a = T.Tf.abnehmen(); return
       if (m.length !== 1 || m[0].quelle !== 'polizei') f.push('Meldungen ' + JSON.stringify(m));
       if (!(Fa.stufe >= 1) || !Fa.ort || Math.hypot(Fa.ort.x - A.b.x, Fa.ort.y - A.b.y) > 5) f.push('Fahndung ' + JSON.stringify({ stufe: Fa.stufe, ort: Fa.ort }) + ' statt am Ziel ' + A.b.x + ',' + A.b.y);
       if (!T.Tf.zuletzt || !T.Tf.zuletzt.ok || bar(T).w - b0.w !== SOLL.lohn_kurier_pf) f.push('Lohn unter Kontrolle ' + (bar(T).w - b0.w));
+      // Lauf 19: die Tat liegt am Ziel (die Fahndung nimmt bei einer Einheit den Ort des Spielers – sie allein sah den Tatort nicht; Gegenprobe „GT6 Kontrolle am Ort der Zelle“ blieb grün)
+      { const Ta = [...T.P.taten.values()].find(q => q.art === 'auftrag_uebergabe'); if (!Ta || Math.hypot(Ta.x - A.b.x, Ta.y - A.b.y) > 5) f.push('Tatort ' + (Ta ? Ta.x.toFixed(0) + ',' + Ta.y.toFixed(0) : '–') + ' statt am Ziel ' + A.b.x + ',' + A.b.y); }
       beleg = 'Kurier unter Kontrolle: Meldung ' + (m[0] ? m[0].quelle : '-') + ', Fahndung Stufe ' + Fa.stufe + ' am Ziel, Lohn ' + (bar(T).w - b0.w) / 100 + ' DM'; } }
   { const { T, A, M: L } = lauf(false); if (!A) f.push('Fall leer: kein Kurier ohne Kontrolle'); else { if (L.some(q => q.art === 'auftrag_uebergabe') || T.P.fahndung.stufe) f.push('ohne Kontrolle gemeldet: ' + JSON.stringify(L)); beleg += '; ohne Kontrolle keine Meldung'; } }
   pruef(PRUEF[5], !f.length, f.length ? 'FEHLER ' + f.join(' · ') : beleg);

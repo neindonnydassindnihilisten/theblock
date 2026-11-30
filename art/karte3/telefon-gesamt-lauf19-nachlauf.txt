@@ -1,0 +1,2 @@
+Telefon-Gesamt (Lauf 19, 30.11.2026 10:21, nach der Änderung an gesamt.js): voller Lauf 12 von 13 (art/karte3/telefon-gesamt-lauf19-voll.txt) – die drei GT6-Gegenproben aus Lauf 15 liefen hier zum ersten Mal voll (LA28); „GT6 Kontrolle am Ort der Zelle“ grün: die Fahndung nimmt bei einer Einheit den Ort des Spielers, GT6 sah den Tatort nicht. Neuer Fall in GT6 (Tat liegt am Ziel); gegen die Mutation: ROT: GT6, 5 von 6.
+Gegenproben 13 von 13.

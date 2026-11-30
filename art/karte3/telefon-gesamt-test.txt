@@ -3,14 +3,18 @@
 ✔ GT3 im eigenen Auto und als Fahrgast
 ✔ GT4 Fahndung der Polizei I
 ✔ GT5 Gleichlauf und unberührt
-  rot GT1 Telefon meldet sich nicht an – 2 von 5 (rot: GT1 GT2 GT3)
-  rot GT1 ohne Aufstieg der Welt – 4 von 5 (rot: GT1)
-  rot GT2 Festnahme nicht verbunden – 4 von 5 (rot: GT2)
-  rot GT2 Gewahrsam nicht verbunden – 4 von 5 (rot: GT2)
-  rot GT2 drinnen nicht verbunden – 4 von 5 (rot: GT2)
-  rot GT4 Fahndung nicht verbunden – 4 von 5 (rot: GT4)
-  rot GT3 eigenes Auto nicht verbunden – 4 von 5 (rot: GT3)
-  rot GT3 Auto ohne Tempo – 4 von 5 (rot: GT3)
-  rot GT3 Fahrgast zählt nicht – 4 von 5 (rot: GT3)
-  rot GT5 andere Saat – 3 von 5 (rot: GT1 GT3)
-ERGEBNIS: 5 von 5 Prüfungen, Gegenproben 10 von 10
+✔ GT6 Kontrolle am Ziel meldet der Polizei
+  rot GT1 Telefon meldet sich nicht an – 2 von 6 (rot: GT1 GT2 GT3 GT6)
+  rot GT1 ohne Aufstieg der Welt – 5 von 6 (rot: GT1)
+  rot GT2 Festnahme nicht verbunden – 5 von 6 (rot: GT2)
+  rot GT2 Gewahrsam nicht verbunden – 5 von 6 (rot: GT2)
+  rot GT2 drinnen nicht verbunden – 5 von 6 (rot: GT2)
+  rot GT4 Fahndung nicht verbunden – 5 von 6 (rot: GT4)
+  rot GT3 eigenes Auto nicht verbunden – 5 von 6 (rot: GT3)
+  rot GT3 Auto ohne Tempo – 5 von 6 (rot: GT3)
+  rot GT3 Fahrgast zählt nicht – 5 von 6 (rot: GT3)
+  rot GT5 andere Saat – 3 von 6 (rot: GT1 GT3 GT6)
+  rot GT6 Kontrolle nicht an die Polizei – 5 von 6 (rot: GT6)
+  rot GT6 Kontrolle als Zeuge statt Einheit – 5 von 6 (rot: GT6)
+  GRÜN GT6 Kontrolle am Ort der Zelle – 6 von 6 (rot: )
+ERGEBNIS: 6 von 6 Prüfungen, Gegenproben 12 von 13
