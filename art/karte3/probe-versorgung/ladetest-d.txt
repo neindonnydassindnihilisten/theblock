@@ -1,4 +1,4 @@
-Ladetest der Probe-Spieldatei Spur D, Fassung 8e (Lauf 5, 30.11.2026, 01:57–02:0x): node test/karte3-lade.cjs dist/der-block-karte3-probe-d.html (aus einem Arbeitsordner), RC=0
+Ladetest der Probe-Spieldatei Spur D, Fassung 8e (Lauf 5, 30.11.2026, 02:4x, nach Rundgang): node test/karte3-lade.cjs dist/der-block-karte3-probe-d.html (aus einem Arbeitsordner), RC=0
 Gehtest Brücke Teichgrabenbrücke Seite -1 durch [82,32]
 Gehtest Brücke Teichgrabenbrücke Seite 0 durch [82,32]
 Gehtest Brücke Teichgrabenbrücke Seite 1 durch [82,32]
