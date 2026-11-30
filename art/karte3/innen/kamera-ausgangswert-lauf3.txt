@@ -1,0 +1,22 @@
+# Ausgangswert test/k3-innen-kamera.cjs (Lauf 3, erweitert um Empore, Treppe, Scheitel, Zurück, K4) am Stand f02c066, 30.11.2026, 06:4x
+ROT  K1 an der Wand: Kamera hebt sich, bleibt im Raum, unter der Decke, weg von Wänden, Figur im Bild
+       kesselhaus (655.0 | 1255.5) Gier 0: Kamera 0.20 m am Kopf, nicht gehoben
+       plattenwohnung:L1758_3 (870.8 | 316.3) Gier 1: Kamera nur 0.25 m über dem Scheitel
+       plattenwohnung:L1758_3 (870.8 | 316.3) Gier 2: Kamera nur 0.25 m über dem Scheitel
+       plattenwohnung:L1758_3 (870.8 | 316.3) Gier 3: Kamera nur 0.25 m über dem Scheitel
+       plattenwohnung:L1758_3 (870.8 | 316.3) Gier 4: Kamera nur 0.25 m über dem Scheitel
+       plattenwohnung:L1758_3 (870.8 | 316.3) Gier 5: Kamera nur 0.25 m über dem Scheitel
+       plattenwohnung:L1758_3 (870.8 | 316.9) Gier 1: Kamera nur 0.25 m über dem Scheitel
+       plattenwohnung:L1758_3 (870.8 | 316.9) Gier 2: Kamera nur 0.25 m über dem Scheitel
+       plattenwohnung:L1758_3 (870.8 | 316.9) Gier 3: Kamera nur 0.25 m über dem Scheitel
+       plattenwohnung:L1758_3 (870.8 | 316.9) Gier 4: Kamera nur 0.25 m über dem Scheitel
+       plattenwohnung:L1758_3 (870.8 | 316.9) Gier 5: Kamera nur 0.25 m über dem Scheitel
+       plattenwohnung:L1758_3 (870.8 | 317.5) Gier 1: Kamera nur 0.25 m über dem Scheitel
+OK   K2 sonst unverändert (frei, draußen, Schnitt-Raum gleich wie vorher)
+       draußen nie, frei nie gehoben (61272 freie Stellungen)
+OK   K3 wiederholbar
+       gleiche Eingabe, gleiche Kamera
+ROT  K4 Folge im Lauf: kein zusätzlicher Sprung, nie in Wand oder Platte, kommt im Stand am Ziel an
+       Kern hat kameraFolge nicht
+       zu wenig Läufe (0)
+ERGEBNIS: 2 von 4 Prüfungen grün

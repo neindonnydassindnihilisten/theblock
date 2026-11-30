@@ -21,7 +21,11 @@
     nah_ab: 0.9,            // rückt die Schulterkamera waagrecht näher als das an den Kopf, hebt sie sich
     nah_zurueck: 1.2,       // so weit geht sie höchstens hinter den Kopf zurück (wo frei ist)
     nah_hoch: 1.3,          // so weit über den Kopf (unter der Decke begrenzt)
-    nah_luft: 0.5,          // mindestens so weit über dem Kopf, sonst wird nicht gehoben (Keller 2,3 m)
+    nah_luft: 0.7,          // Lauf 3 (Befund 1): mindestens so weit über dem Auge (Scheitel 0,4 m darüber + 0,3 m), sonst wird nicht gehoben (Keller 2,3 m, Platte 2,6 m)
+    nah_hyst: 0.2,          // Lauf 3 (Befund 2): ist sie gehoben, senkt sie sich erst ab nah_ab + nah_hyst wieder
+    nah_zeit: 0.6,          // Lauf 3 (Befund 2): Übergang gehoben/ungehoben in so vielen Sekunden (kameraFolge), statt Sprung (bis 2 m Weg: höchstens 0,17 m je Bild bei 30 Bildern)
+    kamera_nah: 0.34,       // Lauf 3: so weit bleibt jede Kamera drinnen (auch im Übergang) von harten Körpern und Emporen (Nahebene 0,3 m + Rand)
+    nah_tempo: 4.0,         // Lauf 3 (Befund 2): so schnell (m/s) gleitet die gehobene Stellung, wenn sich Zurück oder Höhe ändern
     nah_ziel: 0.4,          // steht sie fast senkrecht über dem Kopf, schaut sie so weit vor die Figur
     naht_toleranz: 0.01     // Lauf 3: eine Bodenplatte trägt bis 1 cm über ihren Rand (Nähte zwischen Platten, Befund 14)
   };
@@ -114,20 +118,55 @@
       for (let i = -1; i < 8; i++) { const x = eye[0] + (i < 0 ? 0 : Math.cos(i * Math.PI / 4) * .5), z = eye[2] + (i < 0 ? 0 : Math.sin(i * Math.PI / 4) * .5), d = this.decke(x, z, Math.min(steht + 0.5, eye[1] - 0.4)); if (d !== null) y = Math.min(y, d - this.REGELN.kamera_decke); }   // auch eine Platte neben der Treppe, in die das Auge ragen würde
       return y;
     }
-    // Kamera an der Wand (N4a): eye und kopf als [x, y, z], r = Blickrichtung der Schulterkamera; drinnen und zu nah → { eye, ziel }, sonst null (Kamera wie vorher)
-    kameraNah(eye, kopf, r) {
+    // Kamera an der Wand (N4a, neu gefasst in Lauf 3 nach den Befunden 1, 3, 6 des zweiten Prüfers): eye und kopf als [x, y, z] (wie im Motor; weg() nimmt [x, z, y]),
+    // r = Blickrichtung der Schulterkamera; drinnen und zu nah → { eye, ziel } (Ziel der gehobenen Kamera, ohne Übergang), sonst null (Kamera wie vorher)
+    kameraNah(eye, kopf, r, ab) {
       if (!this.zust.raum) return null; const R = this.REGELN;
-      if (Math.hypot(eye[0] - kopf[0], eye[2] - kopf[2]) >= R.nah_ab) return null;
+      if (Math.hypot(eye[0] - kopf[0], eye[2] - kopf[2]) >= (ab || R.nah_ab)) return null;
       const ll = Math.hypot(r[0], r[2]) || 1, bx = -r[0] / ll, bz = -r[2] / ll; let t = 0;
       for (let s = .05; s <= R.nah_zurueck + 1e-9; s += .05) { if (this.blockiert(kopf[0] + bx * s, kopf[2] + bz * s, 0.22)) break; t = s; }
-      const x = kopf[0] + bx * t, z = kopf[2] + bz * t, fuss = this.letzt ? this.letzt.y : kopf[1] - 1.6;
-      // Höhe: bis nah_hoch über den Kopf, unter der Decke; über einer Türöffnung (Sturz) so tief, bis kein harter Körper in kamera_wand ringsum ist – sonst bleibt alles wie vorher
-      const a = this.raumNach(this.zust.raum), frei = yy => !a.kw.some(k => k.y0 <= yy + .2 && k.y1 >= yy - .2 && nahe(x, z, k, R.kamera_wand - .04));
-      let y = this.kameraY([x, kopf[1] + R.nah_hoch, z], fuss); while (y > kopf[1] + R.nah_luft && !frei(y)) y -= .05;
-      if (y < kopf[1] + R.nah_luft || !frei(y)) return null;          // zu niedrig (Keller): Kamera bleibt wie vorher
+      const x = kopf[0] + bx * t, z = kopf[2] + bz * t, fuss = this.letzt ? this.letzt.y : kopf[1] - 1.6, a = this.raumNach(this.zust.raum);
+      // Decke: Decke des Raums und Dach der Hülle über (x, z); Emporen zählen nicht als Decke, sondern als Körper mit Abstand im Raum (Befund 3: oben an der Treppe
+      // galt die Empore daneben als Decke, die Kamera blieb am Kopf)
+      let oben = kopf[1] + R.nah_hoch; if (a.decke) oben = Math.min(oben, a.decke.y0 - R.kamera_decke); if (a.huelle) for (const h of a.huelle) if (imPoly(x, z, h.p) && h.oben > kopf[1]) oben = Math.min(oben, h.oben - R.kamera_decke);
+      const kw = R.kamera_wand - .04, platten = a.boeden.filter(b => b.ebene > 0), dk = a.empore_dicke || 0;
+      const inPlatte = (px, pz, py) => platten.some(b => py >= b.y - dk - .02 && py <= b.y + .02 && px >= b.a && px <= b.c && pz >= b.b && pz <= b.d && imPoly(px, pz, b.p));
+      const plattenFern = (px, pz, py) => platten.every(b => { const dy = py > b.y ? py - b.y : py < b.y - dk ? b.y - dk - py : 0; if (dy >= kw) return true; return !nahe(px, pz, b, Math.sqrt(kw * kw - dy * dy)); });
+      const sicht = (yy, ty) => { for (let q = .1; q < .95; q += .1) { const px = x + (kopf[0] - x) * q, pz = z + (kopf[2] - z) * q, py = yy + (ty - yy) * q; if (inPlatte(px, pz, py) || a.kw.some(k => py >= k.y0 && py <= k.y1 && px >= k.a && px <= k.c && pz >= k.b && pz <= k.d && imPoly(px, pz, k.p))) return false; } return true; };
+      // Abstand zu harten Körpern im Raum (Lauf 3: auch über einer Wand, die unter der Kamera endet – die Nahebene reicht nach unten)
+      const koerperFern = (px, pz, py) => a.kw.every(k => { const dy = py > k.y1 ? py - k.y1 : py < k.y0 ? k.y0 - py : 0; if (dy >= kw) return true; return !nahe(px, pz, k, Math.sqrt(kw * kw - dy * dy)); });
+      const frei = yy => koerperFern(x, z, yy) && plattenFern(x, z, yy) && sicht(yy, kopf[1]) && sicht(yy, fuss + 1.3);
+      let y = oben, ok = false; for (; y >= kopf[1] + R.nah_luft - 1e-9; y -= .05) if (frei(y)) { ok = true; break; }
+      if (!ok) return null;          // zu niedrig (Keller, Platte) oder unter einem Türsturz: Kamera bleibt wie vorher
       // Ziel: die Mitte der Figur (1,3 m über dem Fuß); steht die Kamera fast senkrecht darüber, ein Stück davor (sonst kippt die Blickrichtung)
       const vor = t < .15 ? R.nah_ziel : 0;
       return { eye: [x, y, z], ziel: [kopf[0] - bx * vor, fuss + 1.3, kopf[2] - bz * vor] };
+    }
+    // Lauf 3 (Befund 2): Übergang in der Zeit – der Motor ruft das jedes Bild; eye/ziel = Kamera des Motors, dt in Sekunden. Rückgabe { eye, ziel } oder null (unverändert).
+    kameraFolge(eye, ziel, kopf, r, dt) {
+      const R = this.REGELN, F = this.folge || (this.folge = { w: 0, off: null });
+      if (!this.zust.raum) { F.w = 0; F.off = null; return null; }
+      const n = this.kameraNah(eye, kopf, r, F.w > 0 ? R.nah_ab + R.nah_hyst : R.nah_ab);
+      const st = Math.max(0, Math.min(.25, dt || 0));
+      if (n) { const soll = { eye: n.eye.map((v, i) => v - kopf[i]), ziel: n.ziel.map((v, i) => v - kopf[i]) };
+        // die gehobene Stellung selbst gleitet (höchstens nah_tempo m/s), statt mit jedem Schritt von Zurück und Höhe zu springen; liegt der Zwischenstand an einer Wand: gleich ans Ziel
+        if (!F.off) F.off = soll; else for (const q of ['eye', 'ziel']) { const d = soll[q].map((v, i) => v - F.off[q][i]), l = Math.hypot(...d), m = R.nah_tempo * st; F.off[q] = l <= m ? soll[q] : F.off[q].map((v, i) => v + d[i] * m / l); }
+        if (this.blockiert(F.off.eye[0] + kopf[0], F.off.eye[2] + kopf[2], 0.22)) F.off = soll; }
+      F.w = Math.max(0, Math.min(1, F.w + (n ? 1 : -1) * st / R.nah_zeit));
+      if (F.w <= 0 || !F.off) { F.w = 0; return null; }
+      const L = { eye: F.off.eye.map((v, i) => v + kopf[i]), ziel: F.off.ziel.map((v, i) => v + kopf[i]) };
+      // beim Senken mitgeführt: liegt die alte Stellung jetzt an einer Wand oder Empore, sofort zurück (lieber ein Sprung als eine Kamera in der Wand)
+      if (!n && this.blockiert(L.eye[0], L.eye[2], 0.22)) { F.w = 0; return null; }
+      const s = F.w * F.w * (3 - 2 * F.w), mix = (A, B) => A.map((v, i) => v + (B[i] - v) * s), out = { eye: mix(eye, L.eye), ziel: mix(ziel, L.ziel) };
+      // der Zwischenweg darf nicht an einer Stütze, Wand oder Empore vorbei schrammen: dann gleich ganz gehoben (wenn frei) oder unverändert
+      if (!this.kameraFern(out.eye)) { if (n && this.kameraFern(L.eye)) { F.w = 1; return L; } F.w = 0; return null; }
+      return out;
+    }
+    // Abstand eines Kamerapunkts [x, y, z] im Raum zu harten Körpern und Emporen (3D) mindestens kamera_nah (Nahebene des Motors 0,3 m)
+    kameraFern(e) {
+      const a = this.zust.raum ? this.raumNach(this.zust.raum) : null; if (!a) return true; const d = this.REGELN.kamera_nah, dk = a.empore_dicke || 0;
+      const fern = (k, y0, y1) => { const dy = e[1] > y1 ? e[1] - y1 : e[1] < y0 ? y0 - e[1] : 0; return dy >= d || !nahe(e[0], e[2], k, Math.sqrt(d * d - dy * dy)); };
+      return a.kw.every(k => fern(k, k.y0, k.y1)) && a.boeden.every(b => !(b.ebene > 0) || fern(b, b.y - dk, b.y));
     }
     schnittHoehe(sicht, steht) { return this.zust.raum && this.REGELN.sichten_mit_schnitt.includes(sicht) ? steht + this.REGELN.schnitt_ueber : Infinity; }
     dachAus(sicht) { return !!this.zust.raum && this.REGELN.sichten_mit_schnitt.includes(sicht); }

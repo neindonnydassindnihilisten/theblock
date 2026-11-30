@@ -7,8 +7,10 @@ const ROOT = path.join(__dirname, '..'), arg = process.argv.slice(2), still = ar
 const KERN = arg.includes('--kern') ? path.resolve(arg[arg.indexOf('--kern') + 1]) : path.join(ROOT, 'src/k3/innen.js');
 const DATEN = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/karte3/innen/innen-daten.json'), 'utf8'));
 // Sollwerte (eigene Tabelle): Motor (kam.abst 2,4, kam.hoch 1,6, kam.seite 0,55, Nahebene 0,3, fov Schulter 1,12, Seitenverhältnis 16:9), Figur 2,0 m
-const SOLL = { abst: 2.4, hoch: 1.6, seite: .55, r_figur: .38, fov: 1.12, seiten: 16 / 9, nah_ab: .9, decke_abst: .3, wand_abst: .45, figur_oben: 1.9, figur_mitte: 1.0, min_faelle: 40, luft: 0.55, sturz_abst: 0.5, dt: 1 / 30 };   // luft: Kopf bis Decke − 0,3 m; darunter darf die Kamera am Kopf bleiben (eigene Regel, etwas über nah_luft des Kerns)
-const PRUEF = ['K1 an der Wand: Kamera hebt sich, bleibt im Raum, unter der Decke, weg von Wänden, Figur im Bild', 'K2 sonst unverändert (frei, draußen, Schnitt-Raum gleich wie vorher)', 'K3 wiederholbar'];
+const SOLL = { abst: 2.4, hoch: 1.6, seite: .55, r_figur: .38, fov: 1.12, seiten: 16 / 9, nah_ab: .9, decke_abst: .3, wand_abst: .45, figur_oben: 1.9, figur_mitte: 1.0, min_faelle: 40, luft: 0.55, sturz_abst: 0.5, dt: 1 / 30,
+  scheitel: 2.0, ueber_scheitel: 0.3, kopf_abst: 0.6, zurueck: 1.2, zurueck_frei: .5, sprung: .3, sprung_mehr: 1.1, sprung_plus: 5, nahebene: .3, ruhe: 1.0, min_empore: 15 };   // Lauf 3 (Befunde 1–3, 6, 7 des zweiten Prüfers N4a/N5): Scheitel 2,0 m, Kamera mindestens 0,3 m darüber und 0,6 m vom Kopf   // luft: Kopf bis Decke − 0,3 m; darunter darf die Kamera am Kopf bleiben (eigene Regel, etwas über nah_luft des Kerns)
+const PRUEF = ['K1 an der Wand: Kamera hebt sich, bleibt im Raum, unter der Decke, weg von Wänden, Figur im Bild', 'K2 sonst unverändert (frei, draußen, Schnitt-Raum gleich wie vorher)', 'K3 wiederholbar',
+  'K4 Folge im Lauf: kein zusätzlicher Sprung, nie in Wand oder Platte, kommt im Stand am Ziel an'];
 const ERG = []; const pruef = (n, ok, info) => { ERG.push(ok); if (!still) console.log((ok ? 'OK   ' : 'ROT  ') + n + (info && info.length ? '\n       ' + info.slice(0, 12).join('\n       ') : '')); if (!ok && still) console.log('ROT: ' + n); };
 const ende = () => { const n = ERG.filter(Boolean).length; console.log('ERGEBNIS: ' + n + ' von ' + ERG.length + ' Prüfungen grün'); process.exit(n === ERG.length ? 0 : 1); };
 process.on('uncaughtException', e => { console.log('ROT: Absturz der Prüfung (' + String(e && e.message).split('\n')[0] + ')'); process.exit(1); });
@@ -18,6 +20,12 @@ const polyAbst = (x, z, P) => imPoly(x, z, P) ? 0 : Math.min(...P.map((p, i) => 
 let IN; try { IN = require(KERN); } catch (e) { PRUEF.forEach(p => pruef(p, false, ['Kern lädt nicht'])); ende(); }
 const neu = () => IN.erstelle(JSON.parse(JSON.stringify(DATEN)));
 const hart = k => k.art === 'wand' || k.art === 'treppe' || (k.art !== 'gelaender' && k.y1 - k.y0 >= 1.6);
+// Platten der Ebenen über dem Boden als Scheiben (Unterseite = Boden − Emporendicke); Lauf 3: die Sicht darf auch nicht durch eine Empore gehen (Befund 6)
+const inPlatte = (r, x, z, y) => r.boeden.some(b => b.ebene > 0 && y >= b.y - (r.empore_dicke || 0) - .02 && y <= b.y + .02 && imPoly(x, z, b.p));
+const plattenAbst = (r, x, z, y) => Math.min(9, ...r.boeden.filter(b => b.ebene > 0).map(b => { const dy = y > b.y ? y - b.y : y < b.y - (r.empore_dicke || 0) ? b.y - (r.empore_dicke || 0) - y : 0; return Math.hypot(polyAbst(x, z, b.p), dy); }));
+// Standorte: jede Bodenplatte (auch die Empore) und jede Treppe (Lauf 3, Befund 6: vorher nur der unterste Boden)
+const stellen = r => { const S = []; for (const b of r.boeden) { const xs = b.p.map(p => p[0]), zs = b.p.map(p => p[1]); for (let x = Math.min(...xs) + .2; x < Math.max(...xs); x += .6) for (let z = Math.min(...zs) + .2; z < Math.max(...zs); z += .6) if (imPoly(x, z, b.p) && !r.treppen.some(t => imPoly(x, z, t.p))) S.push([x, z, b.y, b.ebene || 0]); }
+  for (const t of r.treppen) for (let s = .6; s < t.l - .3; s += .4) S.push([t.a[0] + t.d[0] * s, t.a[1] + t.d[1] * s, t.y0 + (t.y1 - t.y0) * s / t.l, 't']); return S; };
 function decke(r, x, z, y) { let d = null; const nimm = v => { if (v > y && (d === null || v < d)) d = v; };      // eigene Rechnung (wie test/k3-innen.cjs)
   for (const b of r.boeden) if (b.ebene > 0 && imPoly(x, z, b.p)) nimm(b.y - (r.empore_dicke || 0)); if (r.decke) nimm(r.decke.y0); if (r.huelle) for (const h of r.huelle) if (imPoly(x, z, h.p)) nimm(h.oben); return d; }
 // Schulterkamera wie der Motor (zeichne, Haken der Probe)
@@ -30,14 +38,14 @@ function schulter(W, x, z, y, gier, neig) {
   return { eye, r, tp, ziel: [eye[0] + r[0], eye[1] + r[1], eye[2] + r[2]] };
 }
 const R = DATEN.raeume;
-let faelle = 0, frei = 0, niedrig = 0, tuer = 0;
+let faelle = 0, frei = 0, niedrig = 0, tuer = 0, empore = 0, empore_geh = 0;
 // ================= K1 =================
 {
   const f = [];
   if (typeof neu().kameraNah !== 'function') f.push('Kern hat kameraNah nicht');
-  else for (const r of R) { const W = neu(), b = r.boeden[0], xs = b.p.map(p => p[0]), zs = b.p.map(p => p[1]), wand = r.koerper.filter(hart);
-    for (let x = Math.min(...xs) + .2; x < Math.max(...xs); x += .6) for (let z = Math.min(...zs) + .2; z < Math.max(...zs); z += .6) {
-      if (!imPoly(x, z, b.p) || W.blockiert(x, z, SOLL.r_figur, b.y) || r.treppen.some(t => imPoly(x, z, t.p))) continue;
+  else for (const r of R) { const W = neu(), wand = r.koerper.filter(hart);
+    for (const [x, z, by, eb] of stellen(r)) { const b = { y: by };
+      if (W.blockiert(x, z, SOLL.r_figur, b.y) || Math.abs((W.boden(x, z, b.y) ?? -99) - b.y) > .02) continue; if (eb !== 0) empore++;
       if (r.tueren.some(t => Math.hypot(x - (t.innen_tuer || t).x, z - (t.innen_tuer || t).z) < 1.4)) continue;
       W.abbrechen(); W.schritt(SOLL.dt, { x, z, y: b.y, blick: 0, auto: false }); if (!W.zustand().drinnen) continue;
       // Kopf = Mitte der Figur in Kopfhöhe (der Motor-Haken übergibt [sp.x, Fuß + kam.hoch, sp.z]); die Figur hält 0,58 m von harten Körpern
@@ -45,21 +53,30 @@ let faelle = 0, frei = 0, niedrig = 0, tuer = 0;
         const n = W.kameraNah(s.eye, kopf, s.r);
         if (dh >= SOLL.nah_ab) { if (n) f.push(r.id + ': Kamera frei (' + dh.toFixed(2) + ' m) und trotzdem gehoben'); else frei++; continue; }
         faelle++; const nm = r.id + ' (' + x.toFixed(1) + ' | ' + z.toFixed(1) + ') Gier ' + gi;
-        if (!n) { const d0 = decke(r, x, z, b.y + .5); if (d0 !== null && d0 - SOLL.decke_abst - kopf[1] < SOLL.luft) { niedrig++; continue; }      // zu niedrig zum Heben (Keller): erlaubt
+        if (!n) { const d0 = decke(r, x, z, b.y + .5); if (d0 !== null && d0 - SOLL.decke_abst - (b.y + SOLL.scheitel + SOLL.ueber_scheitel) < .05) { niedrig++; continue; }      // zu niedrig zum Heben (Keller, Platte 2,6 m): erlaubt – Lauf 3: gemessen am Scheitel, nicht am Auge
           if (wand.some(w => w.y0 > kopf[1] && w.y0 < kopf[1] + 1.5 && polyAbst(x, z, w.p) < SOLL.sturz_abst)) { tuer++; continue; }                   // unter einem Türsturz: erlaubt (kurz beim Durchgehen)
           f.push(nm + ': Kamera ' + dh.toFixed(2) + ' m am Kopf, nicht gehoben'); continue; }
         const e = n.eye; if (!imPoly(e[0], e[2], r.umriss)) { f.push(nm + ': gehobene Kamera außerhalb'); continue; }
         const d = decke(r, e[0], e[2], b.y + .5); if (d !== null && e[1] > d - SOLL.decke_abst + 1e-6) f.push(nm + ': Kamera ' + (e[1] - b.y).toFixed(2) + ' m, Decke ' + (d - b.y).toFixed(2));
-        if (e[1] < kopf[1] + .3 - 1e-6) f.push(nm + ': Kamera nicht über dem Kopf (' + (e[1] - b.y).toFixed(2) + ' m)');
+        if (e[1] < b.y + SOLL.scheitel + SOLL.ueber_scheitel - 1e-6) f.push(nm + ': Kamera nur ' + (e[1] - b.y - SOLL.scheitel).toFixed(2) + ' m über dem Scheitel');
+        if (Math.hypot(e[0] - kopf[0], e[1] - kopf[1], e[2] - kopf[2]) < SOLL.kopf_abst - 1e-6) f.push(nm + ': Kamera ' + Math.hypot(e[0] - kopf[0], e[1] - kopf[1], e[2] - kopf[2]).toFixed(2) + ' m vom Kopf');
+        if (plattenAbst(r, e[0], e[2], e[1]) < SOLL.wand_abst - 1e-6) f.push(nm + ': Kamera ' + plattenAbst(r, e[0], e[2], e[1]).toFixed(2) + ' m an einer Empore');
+        if (eb !== 0) empore_geh++;
+        { // zurück so weit, wie frei ist (Befund 7): 0,1 m weiter hinten wäre noch frei und das Höchstmaß nicht erreicht → Fehler
+          const bv = [-s.r[0], -s.r[2]], lb = Math.hypot(...bv), ux = bv[0] / lb, uz = bv[1] / lb, t = (e[0] - x) * ux + (e[2] - z) * uz;
+          if (t < SOLL.zurueck - .06) { let freiW = true; for (let q = .05; q <= t + .1 + 1e-9 && freiW; q += .05) { const px = x + ux * q, pz = z + uz * q; if (r.koerper.some(w => hart(w) && w.y0 <= b.y + 3.95 && w.y1 >= b.y + .3 && polyAbst(px, pz, w.p) < SOLL.zurueck_frei)) freiW = false; }
+            if (freiW && imPoly(x + ux * (t + .1), z + uz * (t + .1), r.umriss)) f.push(nm + ': Kamera nur ' + t.toFixed(2) + ' m zurück, frei wäre mehr'); } }
         for (const w of wand) if (e[1] >= w.y0 && e[1] <= w.y1 + .5 && polyAbst(e[0], e[2], w.p) < SOLL.wand_abst - 1e-6) { f.push(nm + ': Kamera ' + polyAbst(e[0], e[2], w.p).toFixed(2) + ' m an ' + (w.name || w.art)); break; }
         // Figur im Bild: Kopf (1,9 m) und Mitte (1,0 m) innerhalb des Sichtkegels, Sicht zum Kopf frei von Wänden
         const v = [n.ziel[0] - e[0], n.ziel[1] - e[1], n.ziel[2] - e[2]], lv = Math.hypot(...v);
         for (const hy of [SOLL.figur_oben, SOLL.figur_mitte]) { const q = [x - e[0], b.y + hy - e[1], z - e[2]], lq = Math.hypot(...q), cw = (v[0] * q[0] + v[1] * q[1] + v[2] * q[2]) / (lv * lq);
           if (Math.acos(Math.min(1, cw)) > SOLL.fov / 2) { f.push(nm + ': Figur (' + hy + ' m) nicht im Bild (' + (Math.acos(cw) * 180 / Math.PI).toFixed(0) + '°)'); break; } }
         for (let t = .05; t < .95; t += .05) { const px = e[0] + (x - e[0]) * t, pz = e[2] + (z - e[2]) * t, py = e[1] + (b.y + SOLL.figur_oben - e[1]) * t;
-          if (r.koerper.some(w => w.art === 'wand' && py >= w.y0 && py <= w.y1 && imPoly(px, pz, w.p))) { f.push(nm + ': Wand zwischen Kamera und Kopf'); break; } }
+          if (r.koerper.some(w => w.art === 'wand' && py >= w.y0 && py <= w.y1 && imPoly(px, pz, w.p))) { f.push(nm + ': Wand zwischen Kamera und Kopf'); break; }
+          if (inPlatte(r, px, pz, py)) { f.push(nm + ': Empore zwischen Kamera und Kopf'); break; } }
         if (f.length > 25) break; } } }
-  pruef(PRUEF[0], !f.length && faelle - niedrig - tuer >= SOLL.min_faelle, f.length ? f : [faelle + ' Stellungen an Wänden: Kamera gehoben, im Raum, unter der Decke, Figur im Bild (davon ' + niedrig + ' in zu niedrigen Räumen und ' + tuer + ' unter Türstürzen wie vorher am Kopf); ' + frei + ' freie Stellungen unverändert']);
+  if (empore_geh < SOLL.min_empore) f.push('nur ' + empore_geh + ' gehobene Stellungen auf Empore und Treppe (' + empore + ' Standorte)');
+  pruef(PRUEF[0], !f.length && faelle - niedrig - tuer >= SOLL.min_faelle, f.length ? f : [faelle + ' Stellungen an Wänden: Kamera gehoben, im Raum, unter der Decke, Figur im Bild (davon ' + niedrig + ' in zu niedrigen Räumen und ' + tuer + ' unter Türstürzen wie vorher am Kopf; ' + empore_geh + ' auf Empore und Treppe); ' + frei + ' freie Stellungen unverändert']);
 }
 // ================= K2 =================
 {
@@ -77,5 +94,32 @@ let faelle = 0, frei = 0, niedrig = 0, tuer = 0;
     const e = [t.innen.x - t.n[0] * .2, t.innen.y + 1.6, t.innen.z - t.n[1] * .2], k = [t.innen.x, t.innen.y + 1.6, t.innen.z], rv = [-t.n[0], 0, -t.n[1]];
     if (JSON.stringify(W1.kameraNah(e, k, rv)) !== JSON.stringify(W2.kameraNah(e, k, rv))) f.push('zweimal verschieden'); }
   pruef(PRUEF[2], !f.length, f.length ? f : ['gleiche Eingabe, gleiche Kamera']);
+}
+// ================= K4 (Lauf 3, Befunde 2 und 3): Folge im Lauf – rückwärts an Wände, die Treppe hinauf und hinunter, 30 Bilder je Sekunde =================
+{
+  const f = []; let bilder = 0, spr0 = 0, spr1 = 0, ruhig = 0, laeufe = 0, vorher = 0;
+  if (typeof neu().kameraFolge !== 'function') f.push('Kern hat kameraFolge nicht');
+  else for (const r of R) { const wand = r.koerper.filter(hart), S = stellen(r).filter(s => s[3] !== 't');
+    // Läufe: von jedem 7. Standort 2,5 m rückwärts (Blick fest), 1,4 m/s, dann 1 s Stand; dazu jede Treppe ganz hinauf und hinunter
+    const L = []; for (let i = 0; i < S.length; i += 7) for (const g of [.3, 1.9, 3.5, 5.1]) L.push({ start: S[i], gier: g });
+    for (const t of r.treppen) { L.push({ treppe: t, hoch: true }); L.push({ treppe: t, hoch: false }); }
+    for (const l of L) { const W = neu(); let x, z, y, gier, prev0 = null, prev1 = null, n = 0; const N = Math.round((l.treppe ? l.treppe.l + 1.2 : 2.5) / 1.4 / SOLL.dt), NR = Math.round(SOLL.ruhe / SOLL.dt);
+      for (let k = 0; k <= N + NR; k++) { const s = Math.min(k, N) / N;
+        if (l.treppe) { const t = l.treppe, q = l.hoch ? s : 1 - s, d = -.6 + q * (t.l + 1.2); x = t.a[0] + t.d[0] * d; z = t.a[1] + t.d[1] * d; gier = Math.atan2(t.d[0], -t.d[1]) + (l.hoch ? 0 : Math.PI); }
+        else { gier = l.gier; const bx = -Math.sin(gier), bz = Math.cos(gier); x = l.start[0] + bx * 2.5 * s; z = l.start[1] + bz * 2.5 * s; }
+        const yb = W.boden(x, z, y === undefined ? (l.treppe ? (l.hoch ? l.treppe.y0 : l.treppe.y1) : l.start[2]) : y); if (yb === null || W.blockiert(x, z, SOLL.r_figur, yb) || (y !== undefined && (yb > y + .6 || yb < y - 1.5))) break; y = yb;
+        W.schritt(SOLL.dt, { x, z, y, blick: gier, auto: false }); if (!W.zustand().drinnen) break;
+        const sh = schulter(W, x, z, y, gier, -.08), kopf = [x, y + SOLL.hoch, z], e0 = sh.eye, out = W.kameraFolge(e0, sh.ziel, kopf, sh.r, SOLL.dt), e1 = out ? out.eye : e0; n++; bilder++;
+        if (prev0 && Math.hypot(e0[0] - prev0[0], e0[1] - prev0[1], e0[2] - prev0[2]) > SOLL.sprung) spr0++;
+        if (prev1 && Math.hypot(e1[0] - prev1[0], e1[1] - prev1[1], e1[2] - prev1[2]) > SOLL.sprung) spr1++;
+        prev0 = e0; prev1 = e1;
+        const inW = e => wand.some(w => e[1] >= w.y0 && e[1] <= w.y1 && polyAbst(e[0], e[2], w.p) < SOLL.nahebene - 1e-6) || plattenAbst(r, e[0], e[2], e[1]) < SOLL.nahebene - 1e-6;
+        if (inW(e0)) vorher++;      // die Kamera des Motors selbst (ohne Heben) – nur gezählt; Fehler ist nur, was das Heben verursacht
+        if (out && inW(e1)) { if (f.length < 30) f.push(r.id + ': gehobene Kamera im Lauf ' + (l.treppe ? 'Treppe' : 'rückwärts') + ' in Wand oder Empore bei (' + e1.map(v => v.toFixed(2)).join(' | ') + ')' + (inW(e0) ? ' (ungehoben auch)' : '')); }
+        if (k === N + NR) { const zn = W.kameraNah(e0, kopf, sh.r), soll = zn ? zn.eye : e0; if (Math.hypot(e1[0] - soll[0], e1[1] - soll[1], e1[2] - soll[2]) > .01) f.push(r.id + ': nach ' + SOLL.ruhe + ' s Stand ' + Math.hypot(e1[0] - soll[0], e1[1] - soll[1], e1[2] - soll[2]).toFixed(2) + ' m neben dem Ziel'); else ruhig++; } }
+      if (n > 5) laeufe++; } }
+  if (spr1 > spr0 * SOLL.sprung_mehr + SOLL.sprung_plus) f.push('Sprünge über ' + SOLL.sprung + ' m je Bild: ' + spr1 + ' mit, ' + spr0 + ' ohne Heben');
+  if (laeufe < 100) f.push('zu wenig Läufe (' + laeufe + ')');
+  pruef(PRUEF[3], !f.length, f.length ? f : [laeufe + ' Läufe, ' + bilder + ' Bilder: Sprünge über ' + SOLL.sprung + ' m ' + spr1 + ' mit, ' + spr0 + ' ohne Heben; nie in Wand oder Empore; ' + ruhig + ' Läufe im Stand am Ziel']);
 }
 ende();
