@@ -1,0 +1,4 @@
+Datei: /home/claude/theblock/dist/der-block-karte3-probe-c.html 17.06 MB
+Sprungpunkte: Test: Szenen – Markt (Prügelei und Raub unter Leuten) [Neu zum Testen] · Test: Szenen – Meile (dazwischengehen) [Neu zum Testen]
+Markt: {"abstand":1.9995041461678391,"m1":"Prügelei beginnt zwischen Läufer 38 und 39","laeuft":true,"stehen":true,"ende":true,"flieht":1,"m2":"Handtaschenraub beginnt: Läufer 38 reißt Läufer 39 die Tasche weg","raub_flieht":2,"zettel":"Szenen (Probe) (Platzhalter)Gerade keine Szene · nächste in 120 sBisher: 1 Prügeleien, 1 Raub-Anläufe (1 vollendet, 0 entwischt), gestört 0, ohne Paar 0Handtaschenraub beginnt: Läufer 38 reißt Läufer 39 die Tasche weg","aus":"none","an":"block","pr":{"szene_ohne_laeufer":0,"boerse_ohne_opfer":0,"liegt_bewegt":0,"leben_ausserhalb":0}}
+SZENEN-WELT: ok
