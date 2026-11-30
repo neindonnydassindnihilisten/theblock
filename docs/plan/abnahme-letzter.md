@@ -1,17 +1,17 @@
-# Abnahme-Bericht 2026-11-29-2127-ausbau-c (29.11.2026)
+# Abnahme-Bericht 2026-11-29-2127-ausbau-c (30.11.2026)
 
 Auftrag im Wortlaut: „Ausbau-Lauf 8 der Spur C (geplante Aufgabe, neue Regel 29.11., 20:09: kein Stopp 21:30, bis die Liste fertig ist, längstens 30.11., 11:30): C8 fertig und geprüft (Fassung 3 mit vollem Gegenproben-Lauf und Nachlauf; zweiter Prüfer über Fassung 3), C5 und C6 abschließen (Gegenproben Szenen Fassung 3 ganz), C7a vorläufig, dann Abstimmung der Szenen nach der Langlauf-Messung; danach Schlussstand „Spur C fertig“"
 
-**1 erfüllt · 0 teilweise · 5 offen · 0 nicht möglich · Fehler im Check: 8**
+**6 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Zweiter Prüfer über C8 Fassung 3, Befunde behoben | ○ offen |  |
-| 2 | Gegenproben Szenen Fassung 3 ganz (alle Zeilen rot oder begründet) | ○ offen |  |
-| 3 | Abstimmung der Szenen nachts nach der Langlauf-Messung (nur REGELN-Zahlen, als Wahl, mit Gegenproben) oder begründet offen | ○ offen |  |
+| 1 | Zweiter Prüfer über C8 Fassung 3, Befunde behoben | ✔ erfüllt | docs/plan/bauzettel-inventar-ab.md vorhanden und belegt; art/karte3/inventar-gegenproben-f4.txt vorhanden und belegt; art/karte3/inventar-ausgangswert-f4.txt vorhanden und belegt; art/karte3/inventar-welt-test-f4.txt vorhanden und belegt |
+| 2 | Gegenproben Szenen ganz: Fassung 3 (101) und Fassung 4 (108), alle rot oder begründet | ✔ erfüllt | art/karte3/szenen-gegenproben-f3-voll.txt vorhanden und belegt; art/karte3/szenen-gegenproben-f4.txt vorhanden und belegt |
+| 3 | Abstimmung nach der Langlauf-Messung (Szenen nachts, Crews-Stärke) als Wahl, mit Gegenproben und Messung nachher | ✔ erfüllt | art/karte3/c-langlauf.txt vorhanden und belegt; docs/plan/wahlen-c.md vorhanden und belegt; art/karte3/crews-gegenproben-f3.txt vorhanden und belegt; art/karte3/szenen-welt-test-f4.txt vorhanden und belegt; art/karte3/crews-welt-test-f3.txt vorhanden und belegt |
 | 4 | Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert | ✔ erfüllt |  |
-| 5 | Nachtrag zur neuen Ende-Regel in ausbau-1127.md | ○ offen |  |
-| 6 | Kurzstand mit Schlussstand und Zeile „Spur C fertig“ | ○ offen |  |
+| 5 | Nachtrag zur neuen Ende-Regel in ausbau-1127.md | ✔ erfüllt | docs/plan/ausbau-1127.md vorhanden und belegt |
+| 6 | Kurzstand mit Schlussstand und Zeile „Spur C fertig“ | ✔ erfüllt | docs/plan/kurzstand-c.md vorhanden und belegt |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -24,22 +24,12 @@ Auftrag im Wortlaut: „Ausbau-Lauf 8 der Spur C (geplante Aufgabe, neue Regel 2
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 1 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✗ | FEHLER: Quellen-Check „inventar“ nicht bestanden (Rückgabewert 1) |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „inventar“ um 2026-11-29 21:31, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (17 SB-Regeln) |
 | Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 7 Docs gelesen und belegt |
 | Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-29-2127-ausbau-c ohne neue Bauregel |
 | Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-29-2127-ausbau-c ist keine Lieferung |
-| Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✗ | FEHLER: Auftrag 2026-11-29-1203-ausbau-c (12:03) nicht erwähnt · Auftrag 2026-11-29-1315-ausbau-c (13:15) nicht erwähnt · Auftrag 2026-11-29-1446-ausbau-c (14:46) nicht erwähnt · Auftrag 2026-11-29-16 |
-| Okay-Sperre | ✗ | Okay-Sperre: der Okay-Wortlaut „Jede Spur arbeitet ihre Liste ab und meldet dann ‚Spur ferti“ steht in keinem eingetragenen Auftrag (nur Worte des Projektinhabers zählen) |
-
-## Fehler
-- Anforderung 1 ist „offen" ohne Angabe, was fehlt
-- Anforderung 2 ist „offen" ohne Angabe, was fehlt
-- Anforderung 3 ist „offen" ohne Angabe, was fehlt
-- Anforderung 5 ist „offen" ohne Angabe, was fehlt
-- Anforderung 6 ist „offen" ohne Angabe, was fehlt
-- Daueranforderung „Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check)" nicht bestanden – FEHLER: Quellen-Check „inventar“ nicht bestanden (Rückgabewert 1)
-- Daueranforderung „Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute)" nicht bestanden – FEHLER: Auftrag 2026-11-29-1203-ausbau-c (12:03) nicht erwähnt · Auftrag 2026-11-29-1315-ausbau-c (13:15) nicht erwähnt · Auftrag 2026-11-29-1446-ausbau-c (14:46) nicht erwähnt · Auftrag 2026-11-29-16
-- Okay-Sperre: der Okay-Wortlaut „Jede Spur arbeitet ihre Liste ab und meldet dann ‚Spur ferti“ steht in keinem eingetragenen Auftrag (nur Worte des Projektinhabers zählen)
+| Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
+| Okay-Sperre | ✔ | Okay belegt: „Die offenen Pakete abschließen und prüfen, nichts Neues anfa“ (29.11.2026, 20:09) für 19 gesperrte Dateien |

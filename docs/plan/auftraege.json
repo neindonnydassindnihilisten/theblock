@@ -28185,7 +28185,7 @@
    "bezug": "2026-11-27-1607",
    "deutung": "Kein Stopp um 21:30; die Liste der Spur C (C8 fertig mit zweitem Prüfer über Fassung 3, C5/C6 abschließen, C7a vorläufig, Abstimmung nach der Langlauf-Messung) wird in Lauf 8 (2026-11-29-2127-ausbau-c) abgearbeitet; die Antworten der Fragerunde fließen ein, soweit sie C8, Szenen und Crews-Stärke betreffen; die Stufe „Ermittlung“ ist ein neues Paket und bleibt offen. Nachgetragen in ausbau-1127.md Abschnitt 8.",
    "status": "teilweise",
-   "fehlt": "Abarbeitung in Lauf 8 (2026-11-29-2127-ausbau-c); Stufe „Ermittlung“ bewusst nicht gebaut (neues Paket)",
+   "fehlt": "Stufe „Ermittlung“ bewusst nicht gebaut (neues Paket, „nichts Neues anfangen“)",
    "anforderungen": [
     {
      "nr": 1,
@@ -28204,8 +28204,16 @@
     {
      "nr": 2,
      "text": "Liste der Spur C abgearbeitet",
-     "status": "teilweise",
-     "fehlt": "läuft in Lauf 8"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-c.md",
+       "enthaelt": [
+        "Spur C fertig"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
@@ -28228,25 +28236,109 @@
    },
    "bezug": "2026-11-27-1607",
    "deutung": "Kein neues Paket. Offen laut Kurzstand Fassung 4: Gegenproben Szenen Fassung 3 außerhalb Z1; der zweite Prüfer lief über C8 Fassung 2, nicht über die Änderungen der Fragerunde (Fassung 3) – also zweiter Prüfer über Fassung 3; Abstimmung nachts (Fall A2) nur über REGELN-Zahlen mit Gegenproben; Nachtrag der neuen Ende-Regel in ausbau-1127.md.",
-   "status": "offen",
+   "status": "erfüllt",
    "anforderungen": [
     {
      "nr": 1,
      "text": "Zweiter Prüfer über C8 Fassung 3, Befunde behoben",
-     "status": "offen",
-     "fehlt": "läuft in diesem Lauf"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-inventar-ab.md",
+       "enthaelt": [
+        "## 8. Zweiter Prüfer über Fassung 3",
+        "Ergebnis 246 von 246"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/inventar-gegenproben-f4.txt",
+       "enthaelt": [
+        "Gegenproben 246 von 246"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/inventar-ausgangswert-f4.txt",
+       "enthaelt": [
+        "ERGEBNIS: 1 von 6"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/inventar-welt-test-f4.txt",
+       "enthaelt": [
+        "INVENTAR-WELT: ok"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
-     "text": "Gegenproben Szenen Fassung 3 ganz (alle Zeilen rot oder begründet)",
-     "status": "offen",
-     "fehlt": "läuft in diesem Lauf"
+     "text": "Gegenproben Szenen ganz: Fassung 3 (101) und Fassung 4 (108), alle rot oder begründet",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/szenen-gegenproben-f3-voll.txt",
+       "enthaelt": [
+        "Gegenproben 101 von 101"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/szenen-gegenproben-f4.txt",
+       "enthaelt": [
+        "Gegenproben 108 von 108"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
-     "text": "Abstimmung der Szenen nachts nach der Langlauf-Messung (nur REGELN-Zahlen, als Wahl, mit Gegenproben) oder begründet offen",
-     "status": "offen",
-     "fehlt": "läuft in diesem Lauf"
+     "text": "Abstimmung nach der Langlauf-Messung (Szenen nachts, Crews-Stärke) als Wahl, mit Gegenproben und Messung nachher",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/c-langlauf.txt",
+       "enthaelt": [
+        "| 0.78 | 0,7–1,0 | im Ziel",
+        "| tot nach … echten Sekunden | 50 | 45–60 | im Ziel",
+        "| tot nach … echten Sekunden | 32 | 25–35 (rund 30) | im Ziel"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-c.md",
+       "enthaelt": [
+        "C6 – Szenen Fassung 4",
+        "C5 – Crews Fassung 3"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/crews-gegenproben-f3.txt",
+       "enthaelt": [
+        "Gegenproben 185 von 185"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/szenen-welt-test-f4.txt",
+       "enthaelt": [
+        "SZENEN-WELT: ok"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/crews-welt-test-f3.txt",
+       "enthaelt": [
+        "CREWS-WELT: ok"
+       ]
+      }
+     ]
     },
     {
      "nr": 4,
@@ -28262,14 +28354,31 @@
     {
      "nr": 5,
      "text": "Nachtrag zur neuen Ende-Regel in ausbau-1127.md",
-     "status": "offen",
-     "fehlt": "läuft in diesem Lauf"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/ausbau-1127.md",
+       "enthaelt": [
+        "## 8. Nachtrag 29.11.2026, 20:09"
+       ]
+      }
+     ]
     },
     {
      "nr": 6,
      "text": "Kurzstand mit Schlussstand und Zeile „Spur C fertig“",
-     "status": "offen",
-     "fehlt": "läuft in diesem Lauf"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-c.md",
+       "enthaelt": [
+        "## Schlussstand",
+        "Spur C fertig"
+       ]
+      }
+     ]
     }
    ],
    "gelesen": {

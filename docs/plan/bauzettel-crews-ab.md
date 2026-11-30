@@ -98,7 +98,7 @@ Eigener Agent nach `pruefer-vorlage.md` gegen Fassung 1; 14 Befunde, 22 eigene F
 | Faust 5 Punkte, 2,0 s | 49 / 105 / nie | 31 / 87 / nie |
 
 **Gewählt: Faust 3 Punkte** (entschieden nach Vorschlag, 27.–30.11., kippbar): die eine Zahl, die beide Ziele trifft (50 s und 32 s); im Krieg zählen danach vor allem die Schüsse. Pistole (15 Punkte, 0,3) unverändert.
-- **Prüfung zuerst:** Sollwert in `test/k3-crews.cjs` auf 3 Punkte; Ausgangswert am Kern Fassung 2: **5 von 6** (`art/karte3/crews-ausgangswert-f3.txt`, rot C4 „Schaden: … 8“), danach 6 von 6. Gegenproben „C4 Faust 4 Punkte“ und „C4 Faust 2 Punkte“ statt 9/7; voller Lauf – Ergebnis unten.
+- **Prüfung zuerst:** Sollwert in `test/k3-crews.cjs` auf 3 Punkte; Ausgangswert am Kern Fassung 2: **5 von 6** (`art/karte3/crews-ausgangswert-f3.txt`, rot C4 „Schaden: … 8“), danach 6 von 6. Gegenproben „C4 Faust 4 Punkte“ und „C4 Faust 2 Punkte“ statt 9/7. **Voller Lauf (29./30.11., 23:42–01:00): 185 von 185** (`art/karte3/crews-gegenproben-f3.txt`). Ladetest CREWS-WELT ok (Sollwert Faustschaden dort auf 3).
 - **Messung nachher** (`art/karte3/c-langlauf.txt`, Lauf 8): feindlich tot nach **50 s** (34 Schläge; Ziel 45–60), Krieg nach **32 s** (19 Schläge, 12 Schüsse, 3 Treffer; Ziel rund 30) – beide im Ziel; die Messung hat die Ziele des Projektinhabers jetzt als Spalte „Ziel“ (vorher „Frage“).
 
 ## Quellen

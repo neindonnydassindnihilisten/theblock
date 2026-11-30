@@ -1844,3 +1844,9 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - C8 Inventar und Ausrüstung Fassung 3: Gegenproben 213 von 213 (eine grüne Zeile mit neuem Fall in I6), Prüfung 6/6.
 - Szenen Fassung 3: Beteiligte bis 100 m statt 80 m nach Langlauf-Messung (mittags 1,00 Szenen je Spielstunde statt 0,50); Raub kommt mittags kaum vor (keine Kriminellen in der Belegung), nachts außerhalb des Ziels – Frage an den Projektinhaber.
 - Eigene Wahlen: `wahlen-c.md` („C6 Szenen Fassung 3“, entschieden nach Vorschlag, 27.–29.11., kippbar). Lehren LC13, LC14 in `lehren-c.md`. Stand: `kurzstand-c.md` (Schlussstand).
+
+## 30.11.2026, 01:02 – Ausbau-Lauf C 8: Spur C fertig (Aufträge 2026-11-29-2009-ausbau-c und 2026-11-29-2127-ausbau-c, automatisch nach Plan ausbau-lauf-c.md und der Ende-Regel vom 29.11., 20:09)
+- C8 Inventar Fassung 4 nach dem zweiten Prüfer über Fassung 3 (16 Befunde): Beute-Grenze 5 000 DM für die Summe, Stück über 2 kg braucht die Tasche, Tresorbohrer 35 kg, Beschreibung mit Sturmhaube behält die Kleidung; Polizei I: Sturmhaube allein Schwere 0 (vom Projektinhaber entschieden, 29.11.). Gegenproben 246 von 246.
+- Szenen Fassung 4 „Krimineller sucht Opfer“ (vom Projektinhaber entschieden, 29.11.): Raub mit Opfer bis 10 m, Raub statt „kein Paar“; nachts 0,78 Szenen je Spielstunde, Raub 0,41 – im Ziel. Gegenproben Fassung 3: 101 von 101, Fassung 4: 108 von 108.
+- Crews Fassung 3 „etwas schwächer“ (vom Projektinhaber entschieden, 29.11.): Faustschaden 3 statt 8 – feindlich tot nach 50 s, Krieg 32 s. Gegenproben 185 von 185.
+- Nicht gebaut (neues Paket): Stufe „Ermittlung“ vor der Fahndung. Wahlen: `wahlen-c.md` (Lauf 8); Lehren LC15, LC16; Stand: `kurzstand-c.md` (Schlussstand, „Spur C fertig“).

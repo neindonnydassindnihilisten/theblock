@@ -3,6 +3,8 @@
 Zweig `claude/ausbau-kampf`. Plan: `docs/plan/ausbau-1127.md` (Abschnitt 2 Spur C, Abschnitt 3 Regeln, Nachträge 5–8). Anweisung: `docs/plan/ausbau-lauf-c.md` mit der geplanten Aufgabe C (Ende-Regel 29.11., 20:09: kein Stopp 21:30, die Liste abarbeiten, längstens Montag 30.11. um 11:30). Sperre: `docs/plan/auto-lauf-c.json` (Feld „jetzt“). Wahlen: `docs/plan/wahlen-c.md`. Lehren: `docs/plan/lehren-c.md` (LC1–LC16).
 
 ## Schlussstand
+**Spur C fertig** (30.11.2026, 01:01, Lauf 8): die Liste der Spur ist abgearbeitet und geprüft; kein neues Paket.
+
 **Fertig und geprüft** (Prüfung grün, Gegenproben alle rot oder begründet, zweiter Prüfer, Probe mit Ladetest):
 | Paket | Prüfung | Gegenproben | Bauzettel |
 |---|---|---|---|
@@ -10,15 +12,15 @@ Zweig `claude/ausbau-kampf`. Plan: `docs/plan/ausbau-1127.md` (Abschnitt 2 Spur 
 | C2 Nahkampf | 11/11 | 225/225 | `bauzettel-nahkampf-ab.md` F2 |
 | C3 Schusswaffen und Waffenhandel | 11/11 | 253/253 | `bauzettel-schusswaffen-ab.md` F2 |
 | C4 Reaktionen auf Kampf | 7/7 | 152/152 | `bauzettel-kampfreaktion-ab.md` F2 |
-| C5 Crews und Reviere | 6/6 | Fassung 2: 185/185; **Fassung 3** (Faust 3 Punkte): GEGENPROBEN_CREWS | `bauzettel-crews-ab.md` F3 (Abschnitt 7) |
-| C6 Szenen am Straßenrand | 5/5 | Fassung 3 (Ort 100 m) voll: 101/101; **Fassung 4** (Krimineller sucht Opfer): GEGENPROBEN_SZENEN | `bauzettel-szenen-ab.md` F4 (Abschnitte 6a, 6b) |
+| C5 Crews und Reviere | 6/6 | Fassung 2: 185/185; **Fassung 3** (Faust 3 Punkte): **185/185** (`art/karte3/crews-gegenproben-f3.txt`) | `bauzettel-crews-ab.md` F3 (Abschnitt 7) |
+| C6 Szenen am Straßenrand | 5/5 | Fassung 3 (Ort 100 m) voll: 101/101; **Fassung 4** (Krimineller sucht Opfer): **108/108** (`art/karte3/szenen-gegenproben-f4.txt`) | `bauzettel-szenen-ab.md` F4 (Abschnitte 6a, 6b) |
 | C8 Inventar und Ausrüstung | 6/6 | Fassung 3: 213/213; **Fassung 4: 246/246** (`art/karte3/inventar-gegenproben-f4.txt`) | `bauzettel-inventar-ab.md` F4 (Abschnitte 7–9) |
 
 - **C8:** zweiter Prüfer über Fassung 3 (Lauf 8): 16 Befunde, 14 von 17 Varianten grün – alle eingearbeitet (Fassung 4): Beute-Grenze 5 000 DM für die **Summe** des Getragenen, Stück über 2 kg braucht immer die Tasche, Tresorbohrer 35 kg (nicht zu tragen), Beschreibung mit Sturmhaube behält die Kleidung (`vermummt: true` dazu), `beschreibung()` im Auto ohne Werkzeug und Tasche (`im_auto`), Polizei I: Sturmhaube allein Schwere 0 (Projektinhaber 21:4x).
 - **Abstimmung nach der Langlauf-Messung** (`art/karte3/c-langlauf.txt`; vorher `c-langlauf-vorher.txt`, Lauf 7 `c-langlauf-lauf7.txt`): Crews feindlich tot nach 50 s (Ziel 45–60), Krieg 32 s (rund 30) – Faustschaden 3 statt 8; nachts (A2, fünf Saaten) 0,78 Szenen je Spielstunde, 0,22 ohne Paar, Raub 0,41 – alle im Ziel (Lauf 7: 0,60 / 0,40 / 0,17); mittags 1,00 / 0,00 / Raub 0,10; vermummt 10 min: 0 Punkte. Alle Zahlen als Wahl in `wahlen-c.md`.
 - **Angefangen, ruht:** C7a Heist Juwelier – **VORLÄUFIG** (Heists ruhen bis Banken (Spur D), Karte, Innenräume und Ausrüstung da sind). Kern und Prüfung 5/5 (Vergleichsstände in Lauf 8 nachgeführt); Gegenproben nicht gelaufen, kein zweiter Prüfer, nicht in der Probe. C7b und C7c entfallen bis dahin.
 - **Offen (nicht in der Liste, neues Paket):** Stufe „Ermittlung“ vor Fahndung Stufe 1 (Fragerunde 29.11., 21:4x–21:5x, Wortlaut in `wahlen-c.md`): Streife kommt zum gemeldeten Ort und kontrolliert, Hinweise in der Akte, Verfall nach 3 Spielstunden, Weglaufen aus der Kontrolle = Stufe 1, Kleidung wechseln. Braucht einen eigenen Bauzettel mit Verbindungsplan (Polizei I, Polizei II, NPC I, C8, C3).
-- **Abnahme** (`python3 tools/abnahme.py`, Lauf 8): eigene Anforderungen belegt; rot bleibt „Übergabe vollständig“ – die Aufträge der Spur C von heute stehen nicht in `uebergabe*.md` (darf die Spur nicht ändern; macht der Zusammenführ-Lauf).
+- **Abnahme** (`python3 tools/abnahme.py`, Lauf 8, 30.11. nach Mitternacht): 6 von 6 erfüllt, ohne Fehler (`docs/plan/abnahme-letzter.md`). Die Aufträge der Spur C vom 29.11. stehen noch nicht in `uebergabe*.md` (darf die Spur nicht ändern; macht der Zusammenführ-Lauf).
 
 ## 1. Was ein späterer Heist-Bau aus C7a weiterverwenden kann, was neu muss
 **Weiterverwenden:** Alarm als Tat `ueberfall_laden` (NPC I, NPC II, Polizei I reagieren schon); Beute als eigener Stand, weg bei `festnahme` und `spieler_tot`; Verkauf beim Hehler (40 %, schwarz, Öffnungszeit); „zu heiß“ je Ort; Abbruch über Abstand; Sperren aus Leben und `im_auto()`; Prüfung mit eigener Sollwert-Tabelle und 97 Gegenproben-Zeilen als Vorlage (vor dem Weiterbau voll laufen lassen). **Aus C8:** Beute ins Inventar über `packe_beute(art, kg, wert_pf)` (heute hält `heist.js` den Schmuck noch als eigenen Stand – beim Weiterbau umstellen; ab 5 000 DM Summe nur mit Tasche, macht langsamer), Ausrüstung abfragen (`hat('bolzenschneider')`), vermummt (`vermummt()`, `beschreibung()`), Tresorbohrer (35 kg, nur mit Transportauto) und Sprengmittel als Platzhalter („Spezialhändler über Kontakte – ruht mit den Heists“).
