@@ -158,3 +158,5 @@ module.exports = [
 //  – suche_s (5 s bis zum nächsten Versuch, wenn keine Streife frei ist): in den Fällen ist immer eine frei; Messgröße im Langlauf (A).
 //  – verlieren_s ±: der Fall „vorher gehen“ beendet die Ermittlung über die Beschreibung, nicht über das Verlieren; „nie verloren“ steht als Zeile.
 //  – fuss_max ±: die Kontrolle beginnt in allen Fällen bis 8 m vom Wagen; „Beamte laufen ohne Grenze“ steht als Zeile.
+// Fassung 3, Nachlauf: „E1 drinnen“ und „E1 Gewahrsam“ (die Abfrage von Polizei II in darf() weg) sind in dieser Verknüpfung gleichwertig: Leben meldet drinnen und Gewahrsam
+// schon über gesperrt() (geschuetzt: Gewahrsam, drinnen, Fahrgast) – sie bleiben als Zeilen stehen, gezählt werden sie als begründet grün (F72a), solange Leben mit Polizei II verknüpft ist.
