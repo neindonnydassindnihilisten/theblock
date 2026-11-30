@@ -29324,13 +29324,113 @@
    "system": "aufstieg",
    "wortlaut": "Lauf 18 der geplanten Aufgabe „THE BLOCK Ausbau A – Geld und Aufstieg“. NACHTS WEITERARBEITEN (Projektinhaber 30.11.2026, 00:31: „Wir haben genug zu tun oder? Nachts bleibt nichts stehen?“; Auswahl „Offene Punkte abarbeiten (Vorschlag)“ – „Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen. … A nutzt die Wartezeit für die offenen Punkte der Geld-Leiter. Zusammengeführt wird dann Montag um 12:00.“ und zu Fragen „Nach Vorschlag entscheiden“ – „Die Spur entscheidet selbst, markiert es als kippbar und baut weiter. Namen und Design bleiben trotzdem Platzhalter.“). Solange A7 auf Spur B wartet: A12 (offene Entscheidung, Ziele 3 von 5), danach weitere offene Punkte aus dem Kurzstand; sobald B frei oder fertig ist, A7. Ab 11:00 kein neues Stück, bis 11:30 Schlussstand.",
    "okay": {
-    "wortlaut": "Offene Punkte abarbeiten (Vorschlag); Nach Vorschlag entscheiden",
+    "wortlaut": "Offene Punkte abarbeiten (Vorschlag)",
     "zeit": "30.11.2026, 00:31"
    },
    "bezug": "2026-11-29-2123-ausbau-a",
    "deutung": "AUSBAU-A. A12: Entscheidung zur Leiter gegen echte Preise nach Vorschlag (kippbar), Messung vervollständigen, Ziele GL3/GL4 bearbeiten ohne Prüfer zu lockern; danach offene Punkte des Kurzstands nach Wichtigkeit (zuerst Befund 12 Waschen über Immobilien, Vorschlag liegt vor). Fragen nach Vorschlag im Kurzstand unter „Für den Projektinhaber zum Kippen“.",
-   "status": "offen",
-   "anforderungen": []
+   "status": "teilweise",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "A12: offene Entscheidung nach Vorschlag (E1, kippbar), Ziele 3 von 5 bearbeitet ohne Prüfer zu lockern; Messung Fassung 4 mit Labor-Ertrag und gerechneten Varianten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-a.md",
+       "enthaelt": [
+        "E1 – A12 Leiter gegen echte Preise"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/geldleiter-lauf18-voll.txt",
+       "enthaelt": [
+        "ware_labor",
+        "ERGEBNIS: 3 von 5 Prüfungen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Befund 12: Verkauf zahlt den Schwarz-Anteil des Kaufs schwarz zurück (Wohnung, Mietshaus, Spielstand Fassung 3); Prüfungen zuerst, Gegenproben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/immobilien-gegenproben-lauf18.txt",
+       "enthaelt": [
+        "Gegenproben 62 von 63",
+        "62 von 62"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/mietshaus-gegenproben-lauf18.txt",
+       "enthaelt": [
+        "36 von 36"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Zweiter Prüfer eingearbeitet (Befund 12, Leiter, E1); Lehre LA31",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/lehren-a.md",
+       "enthaelt": [
+        "LA31 (Lauf 18"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Fragen des Kurzstands nach Vorschlag entschieden, gesammelt unter „Für den Projektinhaber zum Kippen“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-a.md",
+       "enthaelt": [
+        "Für den Projektinhaber zum Kippen"
+       ]
+      }
+     ]
+    }
+   ],
+   "vorab": {
+    "f1": "Daten: art/karte3/immobilien-daten.json (31 Wohnungen, 23 Mietshäuser; Preise aus preise.json × Schicht), Topf der Bewohner hh:lohn (wirtschaft.js: zahlt monatlich aus, schwarz_zuerst), Spielstand Fassung 2; Messung Geld-Leiter auf der Gesamtwelt der Probe (Saat 7). Zahlen aus den Daten, nicht aus Namen: die Wohnung der Leiter ist die billigste arm/einfach (90 000 DM, W26), nicht die am Markt.",
+    "f2": "Annahmen: (1) der Topf hat beim Verkauf Schwarzgeld – falsch, er zahlt es monatlich aus (zweiter Prüfer Befund 1) → Fassung 2 mit buche_schwarz; (2) der Kauf nimmt Schwarzgeld zuerst – in zwei eigenen Fällen übersehen (LA31 b); (3) die Leiter rechnet mit derselben Wohnung wie die Messung – war falsch (Befund 5), jetzt geprüft (GL1:ware_labor:wohnung).",
+    "f3": "Ursache: der Verkauf kannte nur einen Preis, keine Herkunft des Geldes – darum am Besitz (schwarz_pf) behoben, nicht an einer Stelle des Verkaufs; derselbe Grund wie LA27/LA30 (eine Regel ändert die Abläufe, die sie benutzen).",
+    "f4": "Gemessen mit test/k3-immobilien.cjs I5, k3-mietshaus.cjs M5, k3-spielstand.cjs SP1/SP4 (zuerst geschrieben, Ausgangswerte art/karte3/immobilien-befund12-ausgangswert.txt, spielstand-befund12-ausgangswert.txt) und Gegenproben; Geld-Leiter vorher = Lauf 17 (geldleiter-lauf17-voll.txt).",
+    "f5": "Sprungpunkt „Test: A12c – Wohnung mit Schwarzgeld kaufen und verkaufen (Schwarz-Anteil zurück)“ in der Probe der Spur: Zettel zeigt den Schwarz- und den sauberen Anteil; sieht der Projektinhaber nach dem Zusammenführen.",
+    "f6": "Kleinster Schritt: E1 nur entschieden und gemessen (keine Zahl gedreht), E2 nur am Verkauf und im Spielstand; nicht angefasst: Hauptspieldatei, fahren.js, verkehr.js, welt_motor.html, alt/, Läden- und Stadtdaten von Spur D, Sollwerte der Geld-Leiter."
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Liste der Spur A: A12 mit den Entscheidungen (A12b), dann A5c, dann A7 – nichts darüber hinaus.",
+     "regel": "Abschnitte 1–5 und alle Nachträge gelesen; Nachtrag 30.11., 00:31 (nachts weiterarbeiten) eingetragen – er geht dem „nichts darüber hinaus“ vor."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Gespeichert wird wenig:** Stadt-Zahlen je Ort, Erinnerung je Viertel, benannte Personen, Besitz. Nicht jede Figur.",
+     "regel": "Abschnitte 1–9 gelesen: der Schwarz-Anteil gehört zum Besitz und wird mitgespeichert (Spielstand Fassung 3); Erst messen, dann glauben (Grundsatz 13) – Messung Fassung 4 vor jeder Zahl."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Immobilien rechnen sich damit sehr langsam – gewollt, zum Nachjustieren vorgemerkt.",
+     "regel": "Abschnitte 8 und 11 gelesen (für A12 und Immobilien): Grundlage von E1 (d), dazu die gedachte Leiter (große Häuser nach den Heists) als Kipp-Variante (a)."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Zweiter Prüfer für Befund 12 und Messung Fassung 4: 12 Befunde, alle als Fehler eingearbeitet (Fassung 2 von _verkauf, neue Fälle, Begründung E1 berichtigt)."
+    }
+   },
+   "fehlt": "A7 (Konflikte mit Spur B, nach Anweisung im Zusammenführ-Lauf); volle Gegenproben Spielstand und Geld-Leiter, Probe und Ladetest laufen noch"
   }
  ]
 }
