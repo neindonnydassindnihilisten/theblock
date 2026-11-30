@@ -16,7 +16,13 @@
     ebene_ueber: 0.5,       // Ebene: höchste, deren Boden höchstens so weit über den Füßen liegt
     raum_unter: 1.0, raum_ueber: 0.5,  // Höhenband eines Raums: vom Boden minus 1 m bis zum Dach plus 0,5 m
     schnitt_ueber: 2.6,     // von oben und isometrisch: drinnen alles über Spielerhöhe + 2,6 m weg (Kopf + Luft)
-    sichten_mit_schnitt: [0, 4]       // 0 = von oben, 4 = isometrisch (1 Schulter, 2 Brust, 3 Flug ohne Schnitt)
+    sichten_mit_schnitt: [0, 4],      // 0 = von oben, 4 = isometrisch (1 Schulter, 2 Brust, 3 Flug ohne Schnitt)
+    // AUSBAU-E Nachtarbeit N4a (Frage 4 aus Lauf 1, Vorschlag a, Wahl W34, kippbar): Kamera an der Wand hebt sich und schaut von oben auf die Figur
+    nah_ab: 0.9,            // rückt die Schulterkamera waagrecht näher als das an den Kopf, hebt sie sich
+    nah_zurueck: 1.2,       // so weit geht sie höchstens hinter den Kopf zurück (wo frei ist)
+    nah_hoch: 1.3,          // so weit über den Kopf (unter der Decke begrenzt)
+    nah_luft: 0.5,          // mindestens so weit über dem Kopf, sonst wird nicht gehoben (Keller 2,3 m)
+    nah_ziel: 0.4           // steht sie fast senkrecht über dem Kopf, schaut sie so weit vor die Figur
   };
 
   function imPoly(x, z, P) { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
@@ -103,6 +109,21 @@
       if (!this.zust.raum) return eye[1]; let y = eye[1];
       for (let i = -1; i < 8; i++) { const x = eye[0] + (i < 0 ? 0 : Math.cos(i * Math.PI / 4) * .5), z = eye[2] + (i < 0 ? 0 : Math.sin(i * Math.PI / 4) * .5), d = this.decke(x, z, Math.min(steht + 0.5, eye[1] - 0.4)); if (d !== null) y = Math.min(y, d - this.REGELN.kamera_decke); }   // auch eine Platte neben der Treppe, in die das Auge ragen würde
       return y;
+    }
+    // Kamera an der Wand (N4a): eye und kopf als [x, y, z], r = Blickrichtung der Schulterkamera; drinnen und zu nah → { eye, ziel }, sonst null (Kamera wie vorher)
+    kameraNah(eye, kopf, r) {
+      if (!this.zust.raum) return null; const R = this.REGELN;
+      if (Math.hypot(eye[0] - kopf[0], eye[2] - kopf[2]) >= R.nah_ab) return null;
+      const ll = Math.hypot(r[0], r[2]) || 1, bx = -r[0] / ll, bz = -r[2] / ll; let t = 0;
+      for (let s = .05; s <= R.nah_zurueck + 1e-9; s += .05) { if (this.blockiert(kopf[0] + bx * s, kopf[2] + bz * s, 0.22)) break; t = s; }
+      const x = kopf[0] + bx * t, z = kopf[2] + bz * t, fuss = this.letzt ? this.letzt.y : kopf[1] - 1.6;
+      // Höhe: bis nah_hoch über den Kopf, unter der Decke; über einer Türöffnung (Sturz) so tief, bis kein harter Körper in kamera_wand ringsum ist – sonst bleibt alles wie vorher
+      const a = this.raumNach(this.zust.raum), frei = yy => !a.kw.some(k => k.y0 <= yy + .2 && k.y1 >= yy - .2 && nahe(x, z, k, R.kamera_wand - .04));
+      let y = this.kameraY([x, kopf[1] + R.nah_hoch, z], fuss); while (y > kopf[1] + R.nah_luft && !frei(y)) y -= .05;
+      if (y < kopf[1] + R.nah_luft || !frei(y)) return null;          // zu niedrig (Keller): Kamera bleibt wie vorher
+      // Ziel: die Mitte der Figur (1,3 m über dem Fuß); steht die Kamera fast senkrecht darüber, ein Stück davor (sonst kippt die Blickrichtung)
+      const vor = t < .15 ? R.nah_ziel : 0;
+      return { eye: [x, y, z], ziel: [kopf[0] - bx * vor, fuss + 1.3, kopf[2] - bz * vor] };
     }
     schnittHoehe(sicht, steht) { return this.zust.raum && this.REGELN.sichten_mit_schnitt.includes(sicht) ? steht + this.REGELN.schnitt_ueber : Infinity; }
     dachAus(sicht) { return !!this.zust.raum && this.REGELN.sichten_mit_schnitt.includes(sicht); }

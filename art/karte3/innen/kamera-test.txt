@@ -1,0 +1,7 @@
+OK   K1 an der Wand: Kamera hebt sich, bleibt im Raum, unter der Decke, weg von Wänden, Figur im Bild
+       5783 Stellungen an Wänden: Kamera gehoben, im Raum, unter der Decke, Figur im Bild (davon 231 in zu niedrigen Räumen und 97 unter Türstürzen wie vorher am Kopf); 65833 freie Stellungen unverändert
+OK   K2 sonst unverändert (frei, draußen, Schnitt-Raum gleich wie vorher)
+       draußen nie, frei nie gehoben (65833 freie Stellungen)
+OK   K3 wiederholbar
+       gleiche Eingabe, gleiche Kamera
+ERGEBNIS: 3 von 3 Prüfungen grün

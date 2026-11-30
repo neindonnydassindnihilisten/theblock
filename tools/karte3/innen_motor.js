@@ -29,6 +29,8 @@
   };
   window.__innenKamK = (tp, r, A, k) => IN.kameraK(tp, r, A, k);
   window.__innenKamY = (e, st) => IN.kameraY(e, st);
+  // N4a (Wahl W34): rückt die Schulterkamera drinnen an den Kopf, hebt sie sich und schaut von oben auf die Figur (Kern kameraNah); sonst bleibt alles
+  window.__innenZiel = (r, ziel) => { const n = IN.kameraNah(eye, [sp.x, (steht === undefined ? 0 : steht) + kam.hoch, sp.z], r); window.__innenNah = !!n; if (!n) return ziel; eye = n.eye; return n.ziel; };
   // ---------- Schritt: Kern nach dem Motor; Blende, Halten, Setzen ----------
   const blende = document.createElement('div'); blende.id = 'innenBlende'; blende.style.cssText = 'position:fixed;inset:0;background:#141210;opacity:0;pointer-events:none;z-index:30';
   document.body.appendChild(blende);

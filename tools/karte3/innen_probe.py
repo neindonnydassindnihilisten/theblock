@@ -87,6 +87,8 @@ HAKEN = [   # (Stelle im Motor, Ersatz) – jede genau einmal
      'if(window.__innenKamK)k=__innenKamK(tp,r,A,k);const ex=tp[0]-r[0]*A*k,ez=tp[2]-r[2]*A*k;eye=[ex,Math.max(bodenY(ex,ez,steht)+.35,tp[1]-r[1]*A*k),ez];if(window.__innenKamY)eye[1]=__innenKamY(eye,steht);fov=1.12}'),
     ('VP=mul(persp(fov,w/h,kam.modus===0?Math.max(.5,hO*.02):.3,kam.modus===0?hO+400:7000),lookAt(eye,ziel,auf));',
      'VP=window.__innenVP&&kam.modus===4?__innenVP(w,h):mul(persp(fov,w/h,kam.modus===0?Math.max(.5,hO*.02):.3,kam.modus===0?hO+400:7000),lookAt(eye,ziel,auf));'),
+    # AUSBAU-E Nachtarbeit N4a: Schulterkamera an der Wand hebt sich (Kern kameraNah), nur zu Fuß in Sicht 2
+    ('ziel=[eye[0]+r[0],eye[1]+r[1],eye[2]+r[2]]}', 'ziel=[eye[0]+r[0],eye[1]+r[1],eye[2]+r[2]];if(window.__innenZiel&&kam.modus===1&&!imAuto)ziel=__innenZiel(r,ziel)}'),
 ]
 
 

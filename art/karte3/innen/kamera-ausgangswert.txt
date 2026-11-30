@@ -1,0 +1,8 @@
+# Ausgangswert test/k3-innen-kamera.cjs vor dem Kern (Stand 890e03d)
+ROT  K1 an der Wand: Kamera hebt sich, bleibt im Raum, unter der Decke, weg von Wänden, Figur im Bild
+       Kern hat kameraNah nicht
+ROT  K2 sonst unverändert (frei, draußen, Schnitt-Raum gleich wie vorher)
+       Kern hat kameraNah nicht
+ROT  K3 wiederholbar
+       Kern hat kameraNah nicht
+ERGEBNIS: 0 von 3 Prüfungen grün

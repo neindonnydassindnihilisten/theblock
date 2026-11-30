@@ -1,0 +1,9 @@
+# Gegenproben test/k3-innen-kamera.cjs
+ROT  ok K1 nie heben (nah_ab 0)
+ROT  ok K1 Decke nicht beachten
+ROT  ok K1 zurück ohne Wände zu prüfen
+ROT  ok K1 Ziel 3 m vor der Figur
+ROT  ok K1 Türsturz nicht beachten
+ROT  ok K1 kaum heben (0,1 m)
+ROT  ok K2 auch draußen heben
+ERGEBNIS: 7 von 7 Gegenproben rot
