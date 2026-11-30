@@ -109,5 +109,10 @@ A3: „Test: A3 – Pfand: Flaschen aufheben und am Kiosk abgeben“, „Test: A
 2. **Kurier nach dem Zusammenführen:** neue Jobs (Taxi, Lieferfahrer, Bus/Bahn) in `beschaeftigt` des Kuriers und umgekehrt (`bauzettel-steuer-ab.md` letzter Abschnitt); in `spielstand.kann` „laeuft_kurier“ steht schon. Mit Spur D (neue `wirtschaft.json`, mehr Häuser/Kioske): `node test/k3-kurier.cjs` (K1 misst die Abdeckung der Kioske, Soll ≥ 80 %), `k3-kurier-gesamt.cjs`, Probe neu bauen (`k3ku` aus den neuen Häusern). Mit Spur B: `T.auto` ist dort der gefahrene Wagen (`autoklau.js`) – Übergabe aus jedem stehenden Wagen wie gebaut.
 3. Im Zweig (Lauf 19, Kette im Hintergrund): volle Gegenproben Spielstand Fassung 4, Geld-Leiter voll mit dem Kurier und 12 Gegenproben, `k3-gesamt` G10 nach dem Vertiefen des Klons – Ergebnisse im Schlussstand.
 
-## 10. Schlussstand
-(wird am Ende von Lauf 18 neu gefasst)
+## 10. Schlussstand (Lauf 19, 30.11.2026 – wird bis 11:30 nachgezogen)
+**Fertig und geprüft:** A1–A6b, A8a–A11b, A12b, A12c, A5c (Abschnitt 1) und **A7a Kurier vom Kiosk** (Lauf 19: 7/7 mit 76/76, Gesamtwelt 5/5 mit 21/21, Ladetest, zweiter Prüfer). A12 Geld-Leiter entschieden nach Vorschlag (E1 d), gemessen 3/5.
+**Angefangen:** – (Messungen im Hintergrund: Spielstand Fassung 4 voll, Geld-Leiter mit dem Kurier; Ergebnisse folgen hier).
+**Offen:** A7b–d Taxi fahren, Lieferfahrer, Bus/Bahn (Zusammenführ-Lauf, Verkehr von Spur B); Schnittstellen zu anderen Spuren (Abschnitt 9).
+**Fragen (nach Vorschlag entschieden, zum Kippen):** Abschnitt 8 (E1–E6).
+**Sprungpunkte:** Abschnitt 7, neu „Test: A7a – Kurier vom Kiosk: 6 Päckchen an Haustüren“.
+**Abnahme:** drei Daueranforderungen rot, keine aus Lauf 19 – „Entscheidungsliste nachgezogen (heute)“ (Spur A schreibt Wahlen nach `wahlen-a.md`, nicht `entscheidungen.md` – seit Lauf 1 so), „Uhrzeiten der Entscheidungsliste“ (`ausbau-1127.md` nennt die Frist „11:30“ und die Datei ist im Klon älter – Folge des Nachtrags 30.11.), dazu „Neue Seite hängt nicht am alten Spiel“ (behoben in Lauf 19: Pfad im Kommentar von `kurier.js`).
