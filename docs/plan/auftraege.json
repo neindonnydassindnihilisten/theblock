@@ -29316,6 +29316,21 @@
     }
    },
    "fehlt": "A12 GL3/GL4 (Entscheidung), A7 (Spur B, Konflikte)"
+  },
+  {
+   "id": "2026-11-30-0108-ausbau-a",
+   "zeit": "2026-11-30 01:08",
+   "eingetragen": "30.11.2026, 01:08",
+   "system": "aufstieg",
+   "wortlaut": "Lauf 18 der geplanten Aufgabe „THE BLOCK Ausbau A – Geld und Aufstieg“. NACHTS WEITERARBEITEN (Projektinhaber 30.11.2026, 00:31: „Wir haben genug zu tun oder? Nachts bleibt nichts stehen?“; Auswahl „Offene Punkte abarbeiten (Vorschlag)“ – „Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen. … A nutzt die Wartezeit für die offenen Punkte der Geld-Leiter. Zusammengeführt wird dann Montag um 12:00.“ und zu Fragen „Nach Vorschlag entscheiden“ – „Die Spur entscheidet selbst, markiert es als kippbar und baut weiter. Namen und Design bleiben trotzdem Platzhalter.“). Solange A7 auf Spur B wartet: A12 (offene Entscheidung, Ziele 3 von 5), danach weitere offene Punkte aus dem Kurzstand; sobald B frei oder fertig ist, A7. Ab 11:00 kein neues Stück, bis 11:30 Schlussstand.",
+   "okay": {
+    "wortlaut": "Offene Punkte abarbeiten (Vorschlag); Nach Vorschlag entscheiden",
+    "zeit": "30.11.2026, 00:31"
+   },
+   "bezug": "2026-11-29-2123-ausbau-a",
+   "deutung": "AUSBAU-A. A12: Entscheidung zur Leiter gegen echte Preise nach Vorschlag (kippbar), Messung vervollständigen, Ziele GL3/GL4 bearbeiten ohne Prüfer zu lockern; danach offene Punkte des Kurzstands nach Wichtigkeit (zuerst Befund 12 Waschen über Immobilien, Vorschlag liegt vor). Fragen nach Vorschlag im Kurzstand unter „Für den Projektinhaber zum Kippen“.",
+   "status": "offen",
+   "anforderungen": []
   }
  ]
 }

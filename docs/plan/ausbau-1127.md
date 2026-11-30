@@ -77,3 +77,9 @@ Auswahl des Projektinhabers im Chat nach den Messwerten der Geld-Leiter (`kurzst
 - Liste der Spur A: A12 mit den Entscheidungen (A12b), dann A5c, dann A7 – nichts darüber hinaus. Fertig: Kurzstand mit „Schlussstand“ und „Spur A fertig“, Sperre `status: "fertig"`.
 - Sperre nach dem Limit (19:29): ein „läuft“ mit Herzschlag älter als 30 Minuten gilt als verwaist und wird übernommen.
 - Zusammenführen erst, wenn alle vier Sperren auf „fertig“ stehen (spätestens 30.11., 12:00).
+
+### Nachtrag 30.11.2026, 00:31: nachts weiterarbeiten, Fragen nach Vorschlag (eingetragen von Spur A, Lauf 18)
+**Wortlaut (00:31):** „Wir haben genug zu tun oder? Nachts bleibt nichts stehen?“ **Auswahl:** „Offene Punkte abarbeiten (Vorschlag)“ – „Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen. … A nutzt die Wartezeit für die offenen Punkte der Geld-Leiter. Zusammengeführt wird dann Montag um 12:00.“ und zu Fragen „Nach Vorschlag entscheiden“ – „Die Spur entscheidet selbst, markiert es als kippbar und baut weiter. Namen und Design bleiben trotzdem Platzhalter.“
+- Das gilt vor „Nur fertig machen“ (Nachtrag 20:09): Nicht warten, sondern arbeiten. Spur A: solange A7 auf Spur B wartet, die offenen Punkte der Geld-Leiter (A12: offene Entscheidung und die Ziele, die die Messung nicht erfüllt), danach weitere offene Punkte aus dem Kurzstand nach Wichtigkeit; sobald B frei oder fertig ist, A7.
+- Fragen an den Projektinhaber entscheidet die Spur nach Vorschlag: Wahl „nach Vorschlag, 30.11., kippbar“, gesammelt im Kurzstand unter „Für den Projektinhaber zum Kippen“. Namen, Sprüche, Design und fal-Bilder bleiben Platzhalter bzw. verboten.
+- Ende: ab 30.11., 11:00 kein neues Stück, bis 11:30 Schlussstand, dann Sperre „fertig“ mit „Spur A fertig“. Eine Sperre „fertig“ mit Zeit vor dem 30.11., 11:00 gilt wie eine freie. Zusammenführen Montag, 30.11., 12:00.
