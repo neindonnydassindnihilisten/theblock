@@ -65,8 +65,8 @@ function mitBesitz(o = {}) {
   const T = welt(o), f = []; schritt(T, 2);
   T.G.schoepfe('sp:bar', 1000000000, 's', 'entwickler'); T.G.schoepfe('sp:konto', 5000000, 's', 'entwickler');
   // kaufen, verkaufen, wieder kaufen: der Verkaufs-Zähler der Wohnung ist dann 1 (das Labor hängt an ihm, LA17 c)
-  // Lauf 18 (Befund 12 A12b): der zweite Kauf zum Teil mit Schwarzgeld (40 000 DM) – der Schwarz-Anteil hängt am Besitz und muss mitgespeichert werden
-  an(T, WO.x, WO.y); if (!ok(T.Im.kaufen(WO.id)) || !ok(T.Im.verkaufen(WO.id)) || !T.G.schoepfe('sp:bar', 4000000, 'w', 'entwickler') || !ok(T.Im.kaufen(WO.id))) f.push('Wohnung');
+  // Lauf 18 (Befund 12 A12b): der zweite Kauf zu drei Vierteln mit Schwarzgeld – der Schwarz-Anteil hängt am Besitz und muss mitgespeichert werden (über der Hälfte: zweiter Prüfer s04)
+  an(T, WO.x, WO.y); if (!ok(T.Im.kaufen(WO.id)) || !ok(T.Im.verkaufen(WO.id)) || !T.G.schoepfe('sp:bar', Math.round(T.Im.preis(WO.id) * 0.75), 'w', 'entwickler') || !ok(T.Im.kaufen(WO.id))) f.push('Wohnung');
   if (!(T.Im.wohnungen.get(WO.id).schwarz_pf > 0)) f.push('Fall leer: Wohnung ohne Schwarz-Anteil');
   // eine zweite Wohnung kaufen und wieder verkaufen: ihr leeres Fach bleibt in der Welt stehen (zweiter Prüfer, Befund 1)
   an(T, WO2.x, WO2.y); if (!ok(T.Im.kaufen(WO2.id)) || !ok(T.Im.verkaufen(WO2.id))) f.push('zweite Wohnung');
