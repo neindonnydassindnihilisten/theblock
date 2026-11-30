@@ -13,10 +13,11 @@ const ROOT = path.join(__dirname, '..'), DIR = path.join(ROOT, 'src/k3'), A_ = p
 const log = MUT ? () => {} : console.log;
 const PRUEF = ['SP1 Hin und zurück', 'SP2 Speichern nur, wo es geht', 'SP3 Uhr', 'SP4 Laden prüft', 'SP5 Weiter nach dem Laden', 'SP6 JSON und Geld'];
 const H = 3600, TAG = 86400;
-const SOLL = { fassung: 3,   // Lauf 18: Fassung 3 – Schwarz-Anteil des Kaufs je Wohnung und Mietshaus (Befund 12 A12b)
+const SOLL = { fassung: 4,   // Lauf 19: Fassung 4 – Tagesstand des Kuriers (A7a, zweiter Prüfer Befund 8)
+    // Lauf 18: Fassung 3 – Schwarz-Anteil des Kaufs je Wohnung und Mietshaus (Befund 12 A12b)
     // Lauf 17: Fassung 2 seit der neuen Verteilung der Immobilien (A5c, zweiter Prüfer Befund 17)
   uhr_s: 6 * H, nah_m: 5,
-  teile: ['uhr', 'geld', 'immobilien', 'betriebe', 'labor', 'aufstieg', 'ware', 'fund', 'kleinkram', 'arbeit', 'sucht', 'rausch', 'telefon', 'flohmarkt', 'polizei'],
+  teile: ['uhr', 'geld', 'immobilien', 'betriebe', 'labor', 'aufstieg', 'ware', 'fund', 'kleinkram', 'arbeit', 'sucht', 'rausch', 'telefon', 'kurier', 'flohmarkt', 'polizei'],
   // Fassung 2: Grenzen der Kerne, die beim Laden geprüft werden (aus deren REGELN-Tabellen: ware.js 30, fund.js 8, sucht.js 40, kleinkram.js 20, labor.js 12)
   grenzen: { ware: 30, fund: 8, kippen: 40, beutel: 20, lager: 12 } };
 const lade = n => require(path.join(DIR, n + '.js'));
@@ -24,7 +25,7 @@ let M, GS, SPK;
 try {
   M = { K3: lade('fundament'), G3: lade('geld'), W3: lade('wirtschaft'), LW: lade('lieferwagen'), B3: lade('betriebe'), V3: lade('verkehr'), FU: lade('fuss'), L3: lade('leute'), N3: lade('npc'), M2: lade('npc2'),
     P3: lade('polizei'), P2: lade('polizei2'), OE: lade('oepnv'), MF: lade('mitfahren'), TX: lade('taxi'), SB: lade('strassenbahn'), AR: lade('arbeit'), KK: lade('kleinkram'), AU: lade('aufstieg'), IM: lade('immobilien'),
-    WA: lade('ware'), LA: lade('labor'), FD: lade('fund'), FM: lade('flohmarkt'), TF: lade('telefon'), SU: lade('sucht'), RA: lade('rausch') };
+    WA: lade('ware'), LA: lade('labor'), FD: lade('fund'), FM: lade('flohmarkt'), TF: lade('telefon'), SU: lade('sucht'), RA: lade('rausch'), KU: lade('kurier') };   // Lauf 19: Kurier (Teil „kurier“, Fassung 4)
   GS = require(arg('--gesamt') || path.join(DIR, 'gesamt.js'));
 } catch (e) { console.log('ROT: LÄDT NICHT ' + e.message); console.log('ERGEBNIS: 0 von ' + PRUEF.length + ' Prüfungen – Kern lädt nicht'); process.exit(1); }
 const KERN = arg('--kern') || path.join(DIR, 'spielstand.js');
@@ -40,7 +41,9 @@ const DSTR = (() => { const s = fs.readFileSync(PROBE, 'utf8'), i = s.indexOf('c
     if (c === '"') inS = true; else if (c === '{') t++; else if (c === '}') { if (--t === 0) return s.slice(i, j + 1); } } throw new Error('D nicht gefunden'); })();
 const liesf = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const IMD = liesf('art/karte3/immobilien-daten.json'), FDS = liesf('art/karte3/fund-daten.json'), FMS = liesf('art/karte3/flohmarkt-daten.json'), TFS = liesf('art/karte3/telefon-daten.json');
-const neueD = () => Object.assign(JSON.parse(DSTR), { k3im: JSON.parse(IMD), k3fd: JSON.parse(FDS), k3fm: JSON.parse(FMS), k3tf: JSON.parse(TFS) }), D0 = neueD();
+// Lauf 19: Haustüren für den Kurier (k3ku) wie welt3.py – aus den Häusern der Daten und den Gehwegen
+const KUS = JSON.stringify({ tueren: M.KU.tueren_aus(JSON.parse(DSTR).k3w.haeuser, JSON.parse(liesf('art/karte3/gehwege.json'))) });
+const neueD = () => Object.assign(JSON.parse(DSTR), { k3im: JSON.parse(IMD), k3fd: JSON.parse(FDS), k3fm: JSON.parse(FMS), k3tf: JSON.parse(TFS), k3ku: JSON.parse(KUS) }), D0 = neueD();
 const ZEIG = process.env.ALLE ? 99 : 8;
 const erg = [];
 function pruef(name, ok, beleg) { erg.push({ name, ok: !!ok }); log((ok ? '  ✔ ' : '  ✗ ') + name + ' – ' + beleg); }
@@ -90,7 +93,7 @@ function mitBesitz(o = {}) {
   // Tagesstände und Sperren (Einrichten mit gültigen Werten): Arbeit, Kleinkram, Geld, Telefon, Flohmarkt, Kleidung
   { const t = T.W.uhr.t, d = Math.floor(t / TAG); const fremd = D0.k3w.laeden.find(l => l.art === 'kneipe').id; T.Ar.sperre.set(fremd, t + 5 * TAG); T.Ar.min_tag.set(d, 480); T.Ar.monat = Math.floor(d / T.Wi.T.monat_tage); T.Ar.monat_pf = 165000;
     T.Kk.tagelohn_tag = d; T.Kk.platz_tag = d; T.Kk.plaetze = [{ x: 10, y: 20, n: 3 }]; T.G.abgehoben = { tag: d, pf: 100000 }; T.G.eingezahlt.set(T.G.eigene_bank, { tag: d, pf: 1999900 }); T.G.rueck.set('sp:konto', 1200);
-    T.Tf.pause_f = 4711; T.Fm.gebuehr_tag = d; T.Q.n_kl = 2; T.Q.kleidung = 'k2'; T.Q.eigene = 'k2'; }
+    T.Tf.pause_f = 4711; T.Ku.tag = d; T.Ku.n_tag = 2; T.Ku.nr = 5; T.Fm.gebuehr_tag = d; T.Q.n_kl = 2; T.Q.kleidung = 'k2'; T.Q.eigene = 'k2'; }
   // 3 Spielstunden: das Labor hat Ware auf Lager
   T.W.laufe(3 * H); if (!(T.La.lager(WO.id) > 0)) f.push('Labor ohne Lager');
   // Einrichten (gültige Zustände, damit jedes Feld etwas trägt): ein Nichtraucher, der vor kurzem eine Kippe rauchte (letzte ≠ zählt, eine gelegentliche),
@@ -134,7 +137,7 @@ let A0 = null;   // Welt A mit Besitz, gespeichert (für SP1, SP3, SP5, SP6)
         // Tagesstände und Sperren (zweiter Prüfer, Befunde 4–8), direkt an den Kernen
         { const w = [['Arbeit Sperre', [...B.Ar.sperre], [...T.Ar.sperre]], ['Arbeit Minuten', [...B.Ar.min_tag], [...T.Ar.min_tag]], ['Arbeit Monat', [B.Ar.monat, B.Ar.monat_pf], [T.Ar.monat, T.Ar.monat_pf]],
             ['Tagelohn', [B.Kk.tagelohn_tag, B.Kk.platz_tag, B.Kk.plaetze], [T.Kk.tagelohn_tag, T.Kk.platz_tag, T.Kk.plaetze]], ['Automat', B.G.abgehoben, T.G.abgehoben], ['Schalter', [...B.G.eingezahlt], [...T.G.eingezahlt]],
-            ['Kontoführung', B.G.rueckstand('sp:konto'), T.G.rueckstand('sp:konto')], ['Telefon', B.Tf.pause_f, T.Tf.pause_f], ['Flohmarkt', B.Fm.gebuehr_tag, T.Fm.gebuehr_tag], ['Kleidung', [B.Q.kleidung, B.Q.eigene, B.Q.n_kl], [T.Q.kleidung, T.Q.eigene, T.Q.n_kl]],
+            ['Kontoführung', B.G.rueckstand('sp:konto'), T.G.rueckstand('sp:konto')], ['Telefon', B.Tf.pause_f, T.Tf.pause_f], ['Kurier', [B.Ku.tag, B.Ku.n_tag, B.Ku.nr], [T.Ku.tag, T.Ku.n_tag, T.Ku.nr]], ['Flohmarkt', B.Fm.gebuehr_tag, T.Fm.gebuehr_tag], ['Kleidung', [B.Q.kleidung, B.Q.eigene, B.Q.n_kl], [T.Q.kleidung, T.Q.eigene, T.Q.n_kl]],
             ['Schutzgeld', B.Be.S.get(SG).schutz, T.Be.S.get(SG).schutz]];
           for (const [n, x, y] of w) if (!gleich(x, y)) f.push(n + ' in B: ' + JSON.stringify(x).slice(0, 120) + ' statt ' + JSON.stringify(y).slice(0, 120));
           const fall = { schutz: !!T.Be.S.get(SG).schutz, n_kl: T.Q.n_kl, sperre: T.Ar.sperre.size, pause_f: T.Tf.pause_f }; if (!fall.schutz || fall.n_kl < 1 || !fall.sperre || fall.pause_f !== 4711) f.push('Fall: Tagesstände in A nicht eingerichtet ' + JSON.stringify(fall)); }
@@ -205,6 +208,9 @@ let A0 = null;   // Welt A mit Besitz, gespeichert (für SP1, SP3, SP5, SP6)
     nein('andere Fassung', mach(s => { s.fassung = SOLL.fassung + 1; }), 'fassung');
     nein('Fassung 1 (vor A5c)', mach(s => { s.fassung = 1; }), 'fassung');
     nein('Fassung 2 (vor Befund 12)', mach(s => { s.fassung = 2; }), 'fassung');
+    nein('Fassung 3 (vor dem Kurier)', mach(s => { s.fassung = 3; }), 'fassung');
+    nein('Kurier: 4 Runden am Tag', mach(s => { s.teile.kurier.n_tag = 4; }), 'kaputt:kurier');
+    nein('Kurier: Bruch-Tag', mach(s => { s.teile.kurier.tag = 1.5; }), 'kaputt:kurier');
     nein('andere Saat', mach(s => { s.saat = 8; }), 'andere_welt');
     { const B = welt({ start: S.t }); B.G.schoepfe('sp:bar', 50000000, 's', 'entwickler'); an(B, WO.x, WO.y); B.Im.kaufen(WO.id); nein('Welt mit eigener Wohnung', kopie(S), 'nicht_frisch', { welt: B }); }
     { const B = welt({ start: S.t }); B.G.schoepfe('sp:bar', 5000000000, 's', 'entwickler'); an(B, HA.x, HA.y); if (ok(B.Im.kaufe_haus(HA.id))) nein('Welt mit eigenem Haus', kopie(S), 'nicht_frisch', { welt: B }); else f.push('Fall leer: Haus in B'); }

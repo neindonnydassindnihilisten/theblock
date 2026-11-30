@@ -1,4 +1,4 @@
-# Bauzettel A7a – Kurier vom Kiosk (Spur A „Geld und Aufstieg“, Lauf 18, 30.11.2026)
+# Bauzettel A7a – Kurier vom Kiosk (Spur A „Geld und Aufstieg“, Lauf 18–19, 30.11.2026)
 
 Auftrag 2026-11-30-0108-ausbau-a (bezug 2026-11-27-1607; Okay „Offene Punkte abarbeiten (Vorschlag)“, 30.11., 00:31 – „sobald B frei oder fertig ist, A7“). Zweig `claude/ausbau-geld`. Teil a von A7 „Jobs am Steuer“ (Taxi fahren, Kurier, Lieferfahrer, Bus- und Straßenbahnfahrer).
 
@@ -42,3 +42,8 @@ Frist nur am Schrittende geprüft (Zeitsprung über die Frist zahlt trotzdem –
 1. Jeder Kiosk hat Wohnhäuser bis 400 m mit Gehwegtür – zu prüfen in K1 über alle Kioske der Daten (`wirtschaft.json` häuser mit `b` > 0, `gehwege.json` tueren); Kioske ohne 6 Ziele bieten keine Runde an (Grund `keine_ziele`).
 2. 3 Runden je Kiosk und Tag, 400 m, 30 m Abstand: Annahmen A (kippbar).
 3. Die Kasse des Kiosks braucht keine Deckung (das Geld kommt aus dem Topf der Bewohner, wie bei Pfand und Lohn).
+
+## 5. Nachtrag Lauf 19 (30.11.2026, Auftrag 2026-11-30-0558-ausbau-a; übernommen nach Limit)
+- **Gemessen statt angenommen:** Prüfung 7/7, Gegenproben Fassung 1 **47 von 51** (`art/karte3/kurier-test.txt` des Laufs): nicht erkannt „Pleite egal beim Annehmen“ (gleichwertig – die Pleite nimmt dem Laden die Öffnungszeiten, gestrichen), „Häuser ohne Bewohner“ (Regel stand zweimal im Kern, LA18 – jetzt nur `tueren_aus`), „Lohn bleibt in der Kasse“ (Mutation brach die Klammer, Kern lud nicht, F68 – berichtigt), „Prüfsumme ohne Runde“ (K7 sah nur Zähler – neuer Fall: dieselbe Runde zu anderer Zeit).
+- **Fassung 2 des Kerns:** (a) beginnt während der Runde eine andere Tätigkeit, endet die Runde (Wahl E4); (b) die Prüfsumme kennt die verbrauchten Runden je Kiosk (vorher nur je Tag – zwei Welten mit Runden an verschiedenen Kiosken hatten nach dem Aufgeben dieselbe Summe); (c) Haustüren an einer Stelle. Ausgangswert der neuen Fälle am Kern Fassung 1: 5 von 7 (`kurier-lauf19-ausgangswert.txt`).
+- **Verknüpfung in `gesamt.js`:** drei Zeilen wiederholten die Telefon-Stelle wörtlich – drei Gegenproben der Telefon-Gesamtprüfung fanden ihre Stelle zweimal (`k3-stellen-einmal`), eigene Zeilen jetzt. Neue Gesamtprüfung `test/k3-kurier-gesamt.cjs` (GK1–GK5: angemeldet, Haustüren der Probe = `tueren_aus`, ganze Runde mit echtem Geld; Festnahme, Gewahrsam, drinnen, Fahndung; Auto und Fahrgast; eine Tätigkeit zur Zeit; Spielstand gesperrt, Gleichlauf, unberührt) mit 17 Gegenproben; Ausgangswert an der Verknüpfung von Lauf 18: 3 von 5 (`kurier-gesamt-ausgangswert.txt`).

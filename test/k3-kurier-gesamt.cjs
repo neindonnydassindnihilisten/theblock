@@ -62,12 +62,16 @@ const fahndung_hier = T => { const s = T.W.spieler, Tt = T.P.tat({ nr: 'gk' + T.
       else { const a = new Map(DA.k3ku.tueren.map(t => [t[0], t])), b = M.KU.tueren_aus(DA.k3w.haeuser, GW); let ab = 0;
         if (a.size !== b.length) f.push('Haustüren Probe ' + a.size + ' / tueren_aus ' + b.length);
         for (const t of b) { const u = a.get(t[0]); if (!u || Math.abs(u[1] - t[1]) > 0.011 || Math.abs(u[2] - t[2]) > 0.011) ab++; } if (ab) f.push(ab + ' Haustüren der Probe anders als tueren_aus'); } }
+    // die Saat der Welt: dieselben Ziele wie ein Kurier mit Saat 7 auf denselben Daten
+    { const L = kiosk(T); if (L) { const R = new M.KU.Kurier({ wirtschaft: T.Wi, geld: T.G, laeden: D0.k3w.laeden, tueren: JSON.parse(KUS).tueren, saat }), tg = Math.floor(T.W.uhr.t / TAG);
+      if (JSON.stringify(R.ziele(L.id, tg, 0)) !== JSON.stringify(T.Ku.ziele(L.id, tg, 0))) f.push('Ziele nicht nach der Saat der Welt'); } }
     const q = starte(T); if (!q) f.push('Fall leer: keine Runde an einem offenen Kiosk');
     else {
       const kasse = T.Wi.laeden.get(q.L.id).kasse, k0 = T.G.stand(kasse).s + T.G.stand(kasse).w, b0 = bar(T), pid = T.Wi.pool.id, p0 = T.G.stand(pid).s + T.G.stand(pid).w, L = [];
       for (const z of q.Z) { const v = bar(T).s; an(T, z.x, z.y); spielmin(T, 0.1); L.push(bar(T).s - v); }
-      const b1 = bar(T), k1 = T.G.stand(kasse).s + T.G.stand(kasse).w, p1 = T.G.stand(pid).s + T.G.stand(pid).w, summe = SOLL.lohn_pf.reduce((a, x) => a + x, 0);
-      if (JSON.stringify(L) !== JSON.stringify(SOLL.lohn_pf) || b1.w !== b0.w) f.push('Lohn ' + JSON.stringify(L) + ', schwarz +' + (b1.w - b0.w));
+      const b1 = bar(T), k1 = T.G.stand(kasse).s + T.G.stand(kasse).w, p1 = T.G.stand(pid).s + T.G.stand(pid).w, summe = L.reduce((a, x) => a + x, 0);
+      // je Päckchen der Grundlohn 12, 14 … 22 DM mal 1,4–1,5 (gleich nach der vorigen Tür: schnell bis +50 %)
+      if (L.length !== 6 || L.some((v, i) => v < SOLL.lohn_pf[i] * 1.4 || v > SOLL.lohn_pf[i] * 1.5) || b1.w !== b0.w) f.push('Lohn ' + JSON.stringify(L) + ', schwarz +' + (b1.w - b0.w));
       if (k1 !== k0) f.push('Kasse des Kiosks ' + (k1 - k0) + ' Pf anders');
       // der Topf der Bewohner zahlt den Lohn (und lebt weiter: Wirtschaft bucht in derselben Zeit eigene Dinge – darum nur „mindestens der Lohn weniger“ nicht prüfbar; Lohnbuchungen gezählt)
       if (!T.Ku.zuletzt || T.Ku.zuletzt.ende !== 'fertig' || T.Ku.zuletzt.lohn_pf !== summe || T.Ku.z.lohn_pf !== summe) f.push('Ende ' + JSON.stringify(T.Ku.zuletzt));
@@ -93,7 +97,7 @@ const fahndung_hier = T => { const s = T.W.spieler, Tt = T.P.tat({ nr: 'gk' + T.
       else {
         if (T.Ku.runde || !T.Ku.zuletzt || !['festnahme', 'gewahrsam'].includes(T.Ku.zuletzt.ende)) f.push('nach der Festnahme: ' + JSON.stringify(T.Ku.zuletzt));
         an(T, (q.L.tuer || [q.L.x])[0], (q.L.tuer || [0, q.L.y])[1]); const a = T.Ku.annehmen(q.L.id); if (grund(a) !== 'gewahrsam') f.push('im Gewahrsam annehmen: ' + grund(a));
-        beleg = 'Festnahme der Polizei II beendet die Runde (' + T.Ku.zuletzt.ende + '), im Gewahrsam kein Annehmen';
+        beleg = 'Festnahme der Polizei II beendet die Runde (' + (T.Ku.zuletzt ? T.Ku.zuletzt.ende : '–') + '), im Gewahrsam kein Annehmen';
       }
     }
     // Festnahme, deren Gewahrsam schon vorbei ist (Zeitsprung, LA7): nur der Zähler der Polizei II sagt es
@@ -126,7 +130,7 @@ const fahndung_hier = T => { const s = T.W.spieler, Tt = T.P.tat({ nr: 'gk' + T.
 // ---------- GK4 eine Tätigkeit zur Zeit: Schicht (Arbeit), Tagelohn und Musik (Kleinkram), Telefon-Auftrag sperren den Beginn; beginnt eine davon während der Runde, endet die Runde ----------
 {
   const f = []; const geprueft = [];
-  for (const [k, feld, soll] of [['Ar', 'schicht', 'schicht'], ['Kk', 'tagelohn', 'tagelohn'], ['Kk', 'musik', 'musik'], ['Tf', 'auftrag', 'auftrag']]) {
+  for (const [k, feld, soll] of [['Ar', 'schicht', 'schicht'], ['Kk', 'tagelohn', 'tagelohn'], ['Kk', 'musik', 'musik'], ['Tf', 'auftrag', 'auftrag'], ['Fm', 'eigen', 'stand'], ['Be', 'lauf', 'ueberfall']]) {
     const T = welt(); if (!T.Ku || !T[k]) { f.push('Fall leer: ' + k); continue; }
     const L = kiosk(T); if (!L) { f.push('Fall leer: Kiosk'); continue; }
     const alt = T[k][feld]; T[k][feld] = { platzhalter: 1 }; const r = T.Ku.annehmen(L.id); T[k][feld] = alt; if (grund(r) !== soll) f.push(k + '.' + feld + ': ' + grund(r) + ' statt ' + soll);
@@ -137,6 +141,9 @@ const fahndung_hier = T => { const s = T.W.spieler, Tt = T.P.tat({ nr: 'gk' + T.
     if (laeuft || bar(T).s !== v || ende !== 'andere_taetigkeit') f.push(k + '.' + feld + ' während der Runde: läuft ' + laeuft + ', +' + (bar(T).s - v) + ', Ende ' + ende);
     geprueft.push(soll);
   }
+  // Pleite des Kiosks der Betriebe der Welt beendet die Runde (zweiter Prüfer G1: Betriebe verbunden)
+  { const T = welt(), q = T.Ku ? starte(T) : null; if (!q || !T.Be) f.push('Fall leer: Pleite'); else { const p = T.Be.pleite_erzwingen(q.L.id); if (!ok(p)) f.push('Fall leer: Pleite nicht erzwungen ' + grund(p));
+    else { T.Ku.schritt(0, T.W); if (T.Ku.runde || !T.Ku.zuletzt || T.Ku.zuletzt.ende !== 'kiosk_weg') f.push('Pleite in der Gesamtwelt: ' + JSON.stringify(T.Ku.zuletzt)); else geprueft.push('Pleite (kiosk_weg)'); } } }
   pruef(PRUEF[3], !f.length, f.length ? 'FEHLER ' + f.join(' · ') : geprueft.join(', ') + ': sperren den Beginn und beenden eine laufende Runde');
 }
 
@@ -145,6 +152,10 @@ const fahndung_hier = T => { const s = T.W.spieler, Tt = T.P.tat({ nr: 'gk' + T.
   const f = []; let s1 = null;
   { const T = welt(); if (!T.Sp || !T.Ku) f.push('Fall leer: Spielstand oder Kurier fehlt'); else { const q = starte(T); if (!q) f.push('Fall leer: Runde'); else {
       const a = T.Sp.kann({ entwickler: true }); if (grund(a) !== 'laeuft_kurier') f.push('Speichern während der Runde: ' + grund(a)); T.Ku.aufgeben(); const b = T.Sp.kann({ entwickler: true }); if (!ok(b)) f.push('nach dem Aufgeben: ' + grund(b)); } } }
+  // Tagesstand überlebt Speichern und Laden (zweiter Prüfer Befund 8): 3 Runden, speichern (+6 h, derselbe Spieltag), in einer frischen Welt laden → keine vierte Runde
+  { const T = welt(); if (!T.Sp || !T.Ku) f.push('Fall leer: Spielstand'); else { let L = null; for (let i = 0; i < 3; i++) { const q = starte(T); if (q) { L = q.L; T.Ku.aufgeben(); } }
+      const r = T.Sp.speichere({ entwickler: true }); if (!ok(r) || !L) f.push('Fall leer: Speichern ' + grund(r)); else if (Math.floor(r.stand.t / TAG) !== Math.floor(START / TAG)) f.push('Fall leer: Speichern über Mitternacht');
+      else { const B = welt({ start: r.stand.t }), l = B.Sp.lade(r.stand); if (!ok(l)) f.push('Laden: ' + grund(l)); else { const q = L.tuer || [L.x, L.y]; an(B, q[0], q[1]); const a = B.Ku.annehmen(L.id); if (grund(a) !== 'genug_heute') f.push('nach dem Laden am selben Tag: ' + grund(a) + ' statt genug_heute'); } } } }
   const lauf = o => { const T = welt(o); spielmin(T, 5); if (T.Ku && o.runde) starte(T); spielmin(T, 5); return T; };
   const A = lauf({ runde: true }), B = lauf({ runde: true }); if (!A.Ku) f.push('Fall leer'); else { if (!A.Ku.runde) f.push('Fall leer: keine Runde'); s1 = A.W.pruefsumme(); if (s1 !== B.W.pruefsumme()) f.push('zwei gleiche Welten: ' + s1 + ' / ' + B.W.pruefsumme()); }
   const C = lauf({}), O = lauf({ ohneKurier: true }); let ab = 0; for (const t of O.G.toepfe()) { const u = C.G.stand(t.id); if (!u || u.s !== t.s || u.w !== t.w) ab++; } if (ab) f.push(ab + ' Töpfe anders mit Kurier ohne Handlung');
@@ -156,23 +167,27 @@ const gruen = erg.filter(e => e.ok).length;
 // Gegenproben: die Verknüpfungen des Kuriers in gesamt.js (markierte Stelle AUSBAU-A, Paket A7a) und die Sperre im Spielstand
 const GE = 'src/k3/gesamt.js', SPD = 'src/k3/spielstand.js';
 const MU = [
-  ['GK1 Kurier meldet sich nicht an', GE, "W.melde_an('kurier', 'folgen', T.Ku); T.Ku.verbinde(W);", 'T.Ku.verbinde(W);'],
-  ['GK1 Lohn aus einer fremden Kasse (keine Wirtschaft)', GE, 'T.Ku = new M.KU.Kurier({ wirtschaft: T.Wi, geld: G,', 'T.Ku = new M.KU.Kurier({ wirtschaft: T.Wi, geld: new M.G3.Geld({ orte: D.k3g }),'],
-  ['GK2 Festnahme nicht verbunden', GE, 'festnahmen: () => (T.Q ? (T.Q.z.festnahmen || 0) : 0),', 'festnahmen: () => 0,'],
-  ['GK2 Gewahrsam nicht verbunden', GE, 'kugewahrsam = () => !!(T.Q && T.Q.gewahrsam)', 'kugewahrsam = () => false'],
-  ['GK2 drinnen nicht verbunden', GE, 'kudrin = () => !!(T.Q && T.Q.drin)', 'kudrin = () => false'],
-  ['GK2 Fahndung nicht verbunden', GE, 'saat: o.saat ?? 1, fahndung: stufe,', 'saat: o.saat ?? 1, fahndung: () => 0,'],
-  ['GK3 eigenes Auto nicht verbunden', GE, 'auto: () => (T.auto ? { v: Math.abs(T.auto.v || 0), id: T.auto.id } : null),', 'auto: () => null,'],
-  ['GK3 Auto ohne Tempo', GE, 'auto: () => (T.auto ? { v: Math.abs(T.auto.v || 0), id: T.auto.id } : null),', 'auto: () => (T.auto ? { v: 0, id: T.auto.id } : null),'],
-  ['GK3 Bus zählt nicht', GE, 'unterwegs: () => !!((T.TX && T.TX.fahrt) || (T.MT && T.MT.fahrt) || (T.MB && T.MB.fahrt)),', 'unterwegs: () => !!((T.TX && T.TX.fahrt) || (T.MT && T.MT.fahrt)),'],
-  ['GK3 Bahn zählt nicht', GE, 'unterwegs: () => !!((T.TX && T.TX.fahrt) || (T.MT && T.MT.fahrt) || (T.MB && T.MB.fahrt)),', 'unterwegs: () => !!((T.TX && T.TX.fahrt) || (T.MB && T.MB.fahrt)),'],
-  ['GK3 Taxi zählt nicht', GE, 'unterwegs: () => !!((T.TX && T.TX.fahrt) || (T.MT && T.MT.fahrt) || (T.MB && T.MB.fahrt)),', 'unterwegs: () => !!((T.MT && T.MT.fahrt) || (T.MB && T.MB.fahrt)),'],
-  ['GK4 Schicht zählt nicht', GE, "(T.Ar && T.Ar.schicht) ? 'schicht'", "false ? 'schicht'"],
-  ['GK4 Tagelohn zählt nicht', GE, "(T.Kk && T.Kk.tagelohn) ? 'tagelohn'", "false ? 'tagelohn'"],
-  ['GK4 Musik zählt nicht', GE, "(T.Kk && T.Kk.musik) ? 'musik'", "false ? 'musik'"],
-  ['GK4 Telefon-Auftrag zählt nicht', GE, "(T.Tf && T.Tf.auftrag) ? 'auftrag'", "false ? 'auftrag'"],
-  ['GK5 Speichern während der Runde', SPD, "if (T.Ku && T.Ku.runde) return this._nein('laeuft_kurier');", ''],
-  ['GK5 andere Saat', GE, 'tueren: D.k3ku.tueren, saat: o.saat ?? 1,', 'tueren: D.k3ku.tueren, saat: 99,']
+  ['GK1 Kurier meldet sich nicht an', 'src/k3/gesamt.js', "W.melde_an('kurier', 'folgen', T.Ku); T.Ku.verbinde(W);", 'T.Ku.verbinde(W);'],
+  ['GK1 Lohn aus einer fremden Kasse (keine Wirtschaft)', 'src/k3/gesamt.js', 'T.Ku = new M.KU.Kurier({ wirtschaft: T.Wi, geld: G,', 'T.Ku = new M.KU.Kurier({ wirtschaft: T.Wi, geld: new M.G3.Geld({ orte: D.k3g }),'],
+  ['GK2 Festnahme nicht verbunden', 'src/k3/gesamt.js', 'festnahmen: () => (T.Q ? (T.Q.z.festnahmen || 0) : 0),', 'festnahmen: () => 0,'],
+  ['GK2 Gewahrsam nicht verbunden', 'src/k3/gesamt.js', 'kugewahrsam = () => !!(T.Q && T.Q.gewahrsam)', 'kugewahrsam = () => false'],
+  ['GK2 drinnen nicht verbunden', 'src/k3/gesamt.js', 'kudrin = () => !!(T.Q && T.Q.drin)', 'kudrin = () => false'],
+  ['GK2 Fahndung nicht verbunden', 'src/k3/gesamt.js', 'saat: o.saat ?? 1, fahndung: stufe,', 'saat: o.saat ?? 1, fahndung: () => 0,'],
+  ['GK3 eigenes Auto nicht verbunden', 'src/k3/gesamt.js', 'auto: () => (T.auto ? { v: Math.abs(T.auto.v || 0), id: T.auto.id } : null),', 'auto: () => null,'],
+  ['GK3 Auto ohne Tempo', 'src/k3/gesamt.js', 'auto: () => (T.auto ? { v: Math.abs(T.auto.v || 0), id: T.auto.id } : null),', 'auto: () => (T.auto ? { v: 0, id: T.auto.id } : null),'],
+  ['GK3 Bus zählt nicht', 'src/k3/gesamt.js', 'unterwegs: () => !!((T.TX && T.TX.fahrt) || (T.MT && T.MT.fahrt) || (T.MB && T.MB.fahrt)),', 'unterwegs: () => !!((T.TX && T.TX.fahrt) || (T.MT && T.MT.fahrt)),'],
+  ['GK3 Bahn zählt nicht', 'src/k3/gesamt.js', 'unterwegs: () => !!((T.TX && T.TX.fahrt) || (T.MT && T.MT.fahrt) || (T.MB && T.MB.fahrt)),', 'unterwegs: () => !!((T.TX && T.TX.fahrt) || (T.MB && T.MB.fahrt)),'],
+  ['GK3 Taxi zählt nicht', 'src/k3/gesamt.js', 'unterwegs: () => !!((T.TX && T.TX.fahrt) || (T.MT && T.MT.fahrt) || (T.MB && T.MB.fahrt)),', 'unterwegs: () => !!((T.MT && T.MT.fahrt) || (T.MB && T.MB.fahrt)),'],
+  ['GK4 Schicht zählt nicht', 'src/k3/gesamt.js', "(T.Ar && T.Ar.schicht) ? 'schicht'", "false ? 'schicht'"],
+  ['GK4 Tagelohn zählt nicht', 'src/k3/gesamt.js', "(T.Kk && T.Kk.tagelohn) ? 'tagelohn'", "false ? 'tagelohn'"],
+  ['GK4 Musik zählt nicht', 'src/k3/gesamt.js', "(T.Kk && T.Kk.musik) ? 'musik'", "false ? 'musik'"],
+  ['GK4 Telefon-Auftrag zählt nicht', 'src/k3/gesamt.js', "(T.Tf && T.Tf.auftrag) ? 'auftrag'", "false ? 'auftrag'"],
+  ['GK4 eigener Stand zählt nicht', 'src/k3/gesamt.js', "(T.Fm && T.Fm.eigen) ? 'stand'", "false ? 'stand'"],
+  ['GK4 Überfall zählt nicht', 'src/k3/gesamt.js', "(T.Be && T.Be.lauf) ? 'ueberfall'", "false ? 'ueberfall'"],
+  ['GK4 Betriebe nicht verbunden (Pleite)', 'src/k3/gesamt.js', 'T.Ku = new M.KU.Kurier({ wirtschaft: T.Wi, geld: G, betriebe: T.Be || null,', 'T.Ku = new M.KU.Kurier({ wirtschaft: T.Wi, geld: G, betriebe: null,'],
+  ['GK5 Tagesstand nicht gespeichert', 'src/k3/spielstand.js', "'telefon', 'kurier', 'flohmarkt'", "'telefon', 'flohmarkt'"],
+  ['GK5 Speichern während der Runde', 'src/k3/spielstand.js', "if (T.Ku && T.Ku.runde) return this._nein('laeuft_kurier');", ''],
+  ['GK5 andere Saat', 'src/k3/gesamt.js', 'tueren: D.k3ku.tueren, saat: o.saat ?? 1,', 'tueren: D.k3ku.tueren, saat: 99,']
 ];
 if (!MUT && !A_.includes('--ohne-gegenproben') && !arg('--gesamt') && !arg('--spielstand') && !arg('--kern')) {
   if (gruen !== PRUEF.length) { console.log('Gegenproben nicht gelaufen: die Prüfung ist ohne Mutation nicht grün (F72)'); console.log('ERGEBNIS: ' + gruen + ' von ' + PRUEF.length + ' Prüfungen'); process.exit(1); }

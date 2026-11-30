@@ -18,9 +18,10 @@
   const H = 3600, TAG = 86400;
   // Lauf 17 (A5c, zweiter Prüfer Befund 17): Fassung 2 – die Kennungen der Wohnungen und Mietshäuser zeigen seit der neuen Verteilung auf andere Häuser; ein Stand von vorher wird abgelehnt
   // Lauf 18 (Befund 12 A12b, nach Vorschlag 30.11., kippbar): Fassung 3 – je Wohnung und Mietshaus der Schwarz-Anteil des Kaufs (der Verkauf zahlt ihn schwarz zurück)
-  const FASSUNG = 3;
+  // Lauf 19 (A7a, zweiter Prüfer Befund 8): Fassung 4 – Teil „kurier“ (Tagesstand: Spieltag und Runden an diesem Tag, Nummer der letzten Runde); sonst gäbe Laden am selben Tag 3 neue Runden
+  const FASSUNG = 4;
   const REGELN = { uhr_s: 6 * H };   // Speichern rückt die Uhr 6 Spielstunden vor (GTA III bis San Andreas)
-  const TEILE = ['uhr', 'geld', 'immobilien', 'betriebe', 'labor', 'aufstieg', 'ware', 'fund', 'kleinkram', 'arbeit', 'sucht', 'rausch', 'telefon', 'flohmarkt', 'polizei'];
+  const TEILE = ['uhr', 'geld', 'immobilien', 'betriebe', 'labor', 'aufstieg', 'ware', 'fund', 'kleinkram', 'arbeit', 'sucht', 'rausch', 'telefon', 'kurier', 'flohmarkt', 'polizei'];
   // A11b: Teile des Blocks stadt (je null, wenn der Kern in der Welt fehlt)
   const STADT = ['geld', 'wirtschaft', 'betriebe', 'leute', 'fund', 'kleinkram', 'ware', 'flohmarkt'];
   const ganzab = (v, a) => Number.isInteger(v) && v >= a;
@@ -123,6 +124,7 @@
     }
     _lies_sucht() { const Su = this.T.Su; if (!Su) return null; return { kippen: Su.kippen, letzte: Su.letzte, zaehlt: Su.zaehlt, gelegen: Su.gelegen.slice() }; }
     _lies_telefon() { const Tf = this.T.Tf; if (!Tf) return null; return { pause_f: Tf.pause_f }; }
+    _lies_kurier() { const Ku = this.T.Ku; if (!Ku) return null; return { tag: Ku.tag, n_tag: Ku.n_tag, nr: Ku.nr }; }
     _lies_flohmarkt() { const Fm = this.T.Fm; if (!Fm) return null; return { gebuehr_tag: Fm.gebuehr_tag }; }
     _lies_polizei() { const Q = this.T.Q; if (!Q) return null; return { kleidung: Q.kleidung, eigene: Q.eigene, n_kl: Q.n_kl }; }
     _lies_rausch() { const Ra = this.T.Ra; if (!Ra) return null; const c = o => JSON.parse(JSON.stringify(o)); return { letzte: c(Ra.letzte), zeiten: c(Ra.zeiten), abh: c(Ra.abh) }; }
@@ -250,6 +252,7 @@
       return true;
     }
     _gut_telefon(d) { return !!this.T.Tf && !!d && (d.pause_f === null || zahl(d.pause_f)); }
+    _gut_kurier(d) { const Ku = this.T.Ku; return !!Ku && !!d && Number.isInteger(d.tag) && d.tag >= -1 && Number.isInteger(d.n_tag) && d.n_tag >= 0 && d.n_tag <= Ku.R.runden_tag && ganz(d.nr); }
     _gut_flohmarkt(d) { return !!this.T.Fm && !!d && (d.gebuehr_tag === null || Number.isInteger(d.gebuehr_tag)); }
     _gut_polizei(d) { return !!this.T.Q && !!d && typeof d.kleidung === 'string' && typeof d.eigene === 'string' && ganz(d.n_kl);
     }
@@ -296,6 +299,7 @@
       Ar.min_tag = new Map(d.min_tag); Ar.sperre = new Map(d.sperre); Ar.monat = d.monat; Ar.monat_pf = d.monat_pf;
     }
     _schreibe_telefon(d) { this.T.Tf.pause_f = d.pause_f; }
+    _schreibe_kurier(d) { const Ku = this.T.Ku; Ku.tag = d.tag; Ku.n_tag = d.n_tag; Ku.nr = d.nr; }
     _schreibe_flohmarkt(d) { this.T.Fm.gebuehr_tag = d.gebuehr_tag; }
     _schreibe_polizei(d) { const Q = this.T.Q; Q.kleidung = d.kleidung; Q.eigene = d.eigene; Q.n_kl = d.n_kl; }
     _schreibe_sucht(d) { const Su = this.T.Su; Su.kippen = d.kippen; Su.letzte = d.letzte; Su.zaehlt = d.zaehlt; Su.gelegen = d.gelegen.slice(); }

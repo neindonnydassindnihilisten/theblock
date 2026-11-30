@@ -123,9 +123,9 @@ module.exports = [
   ['Prüfer Befund 9 Fenster ungeprüft', K, 'if (!ar.every(q => Q.has(q)) || !gl.every(([q]) => GQ.has(q))) return false; }', 'if (!ar.every(q => Q.has(q))) return false; }'],
   ['Prüfer Befund 9 Regel-Quellen fehlen', K, "['ueberfall', 'schutzgeld', 'raub', 'heist'].concat(Object.keys(Au.R.quellen || {}))", "['ueberfall', 'schutzgeld', 'raub', 'heist']"],
   // Lauf 17 (A5c, Befund 17): Fassung bleibt 1 – alte Stände mit verschobenen Kennungen laden
-  ['A5c Fassung bleibt 1', K, '  const FASSUNG = 3;', '  const FASSUNG = 1;'],
+  ['A5c Fassung bleibt 1', K, '  const FASSUNG = 4;', '  const FASSUNG = 1;'],
   // Lauf 18 (30.11.2026, Befund 12 A12b): Schwarz-Anteil des Kaufs je Wohnung und Mietshaus
-  ['B12 Fassung bleibt 2', K, '  const FASSUNG = 3;', '  const FASSUNG = 2;'],
+  ['B12 Fassung bleibt 2', K, '  const FASSUNG = 4;', '  const FASSUNG = 2;'],
   ['B12 Schwarz-Anteil der Wohnung nicht gespeichert', K, 'gezahlt_pf: X.gezahlt_pf, schwarz_pf: X.schwarz_pf || 0, verkauft_n: X.verkauft_n || 0', 'gezahlt_pf: X.gezahlt_pf, schwarz_pf: 0, verkauft_n: X.verkauft_n || 0'],
   ['B12 Schwarz-Anteil des Hauses nicht geladen', K, 'X.schwarz_pf = x.schwarz_pf; Im.vermietet.set', 'Im.vermietet.set'],
   ['B12 Schwarz-Anteil über dem Preis erlaubt', K, 'const swok = x => ganz(x.schwarz_pf) && x.schwarz_pf <= x.gezahlt_pf;', 'const swok = x => ganz(x.schwarz_pf);'],
@@ -134,6 +134,12 @@ module.exports = [
   ['Prüfer s01 Schwarz-Anteil gleich dem Preis abgelehnt', K, 'x.schwarz_pf <= x.gezahlt_pf;', 'x.schwarz_pf < x.gezahlt_pf;'],
   ['Prüfer s03 Haus speichert Schwarz-Anteil 0', K, "map(X => ({ id: X.id, gezahlt_pf: X.gezahlt_pf, schwarz_pf: X.schwarz_pf || 0 })).sort(nach_id) };", "map(X => ({ id: X.id, gezahlt_pf: X.gezahlt_pf, schwarz_pf: 0 })).sort(nach_id) };"],
   ['Prüfer s04 Schwarz-Anteil beim Laden geklemmt', K, 'X.schwarz_pf = x.schwarz_pf; X.verkauft_n', 'X.schwarz_pf = Math.min(x.schwarz_pf, Math.round(x.gezahlt_pf / 2)); X.verkauft_n'],
+  // ---- Lauf 19 (A7a, Fassung 4): Tagesstand des Kuriers ----
+  ['K19a Kurier-Teil nicht gelesen', K, "_lies_kurier() { const Ku = this.T.Ku; if (!Ku) return null; return { tag: Ku.tag, n_tag: Ku.n_tag, nr: Ku.nr }; }", "_lies_kurier() { const Ku = this.T.Ku; if (!Ku) return null; return { tag: Ku.tag, n_tag: 0, nr: Ku.nr }; }"],
+  ['K19b Kurier-Teil nicht geschrieben', K, 'Ku.tag = d.tag; Ku.n_tag = d.n_tag; Ku.nr = d.nr; }', 'Ku.tag = d.tag; Ku.nr = d.nr; }'],
+  ['K19c Kurier-Grenze nicht geprüft', K, '&& d.n_tag <= Ku.R.runden_tag &&', '&&'],
+  ['K19d Kurier-Tag als Bruch erlaubt', K, 'Number.isInteger(d.tag) && d.tag >= -1', 'typeof d.tag === "number"'],
+  ['K19e alte Fassung 3 angenommen', K, '  const FASSUNG = 4;', '  const FASSUNG = 3;'],
   // ---- Gesamtwelt ----
   ['SP1 nicht angemeldet', G, "    if (M.SP && hat('spielstand')) T.Sp = new M.SP.Spielstand({ T, saat: o.saat ?? 1 });", "    if (false) T.Sp = new M.SP.Spielstand({ T, saat: o.saat ?? 1 });"],
   ['SP4 Saat fest 1', G, 'T.Sp = new M.SP.Spielstand({ T, saat: o.saat ?? 1 });', 'T.Sp = new M.SP.Spielstand({ T, saat: 1 });']

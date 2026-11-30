@@ -193,7 +193,9 @@
         gewahrsam: kugewahrsam, drin: kudrin, festnahmen: () => (T.Q ? (T.Q.z.festnahmen || 0) : 0),
         auto: () => (T.auto ? { v: Math.abs(T.auto.v || 0), id: T.auto.id } : null),
         unterwegs: () => !!((T.TX && T.TX.fahrt) || (T.MT && T.MT.fahrt) || (T.MB && T.MB.fahrt)),
-        beschaeftigt: () => ((T.Ar && T.Ar.schicht) ? 'schicht' : (T.Kk && T.Kk.tagelohn) ? 'tagelohn' : (T.Kk && T.Kk.musik) ? 'musik' : (T.Tf && T.Tf.auftrag) ? 'auftrag' : null) });
+        // Lauf 19 (zweiter Prüfer Befund 10): auch der eigene Flohmarkt-Stand und ein laufender Überfall sind Tätigkeiten (wie im Spielstand)
+        beschaeftigt: () => ((T.Ar && T.Ar.schicht) ? 'schicht' : (T.Kk && T.Kk.tagelohn) ? 'tagelohn' : (T.Kk && T.Kk.musik) ? 'musik' : (T.Tf && T.Tf.auftrag) ? 'auftrag'
+          : (T.Fm && T.Fm.eigen) ? 'stand' : (T.Be && T.Be.lauf) ? 'ueberfall' : null) });
       W.melde_an('kurier', 'folgen', T.Ku); T.Ku.verbinde(W);
     }
     // Paket A11a (29.11.2026, Auftrag 2026-11-29-0943-ausbau-a): Speichern und Laden – liest und schreibt die Teile des Spielers dieser Welt; läuft nicht im Spielschritt

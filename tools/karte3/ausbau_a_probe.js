@@ -472,7 +472,8 @@
       auto: () => { const a = autoIst(); return a ? { id: 'K' + (typeof karren !== 'undefined' ? karren.indexOf(a) : 0), v: Math.abs(a.v || 0) } : null; },
       unterwegs: () => { const m = window.__mitfahren && window.__mitfahren(), s = window.__strassenbahn && window.__strassenbahn(), t = window.__taxi && window.__taxi();
         return !!((m && m.M && m.M.fahrt) || (s && s.M && s.M.fahrt) || (t && t.T && t.T.fahrt)); },
-      beschaeftigt: () => (A.a2 && A.a2.ar.schicht ? 'schicht' : A.a3 && A.a3.kk.tagelohn ? 'tagelohn' : A.a3 && A.a3.kk.musik ? 'musik' : A.a9 && A.a9.tf.auftrag ? 'auftrag' : null) });
+      beschaeftigt: () => (A.a2 && A.a2.ar.schicht ? 'schicht' : A.a3 && A.a3.kk.tagelohn ? 'tagelohn' : A.a3 && A.a3.kk.musik ? 'musik' : A.a9 && A.a9.tf.auftrag ? 'auftrag'
+        : A.a8b && A.a8b.fm.eigen ? 'stand' : be && be.b && be.b.lauf ? 'ueberfall' : null) });
     W.melde_an('kurier', 'folgen', ku); ku.verbinde(W);
     // das nächste Ziel als grüner Kasten (bis 2 km, damit man es von Weitem sucht), die übrigen klein und blass
     const vorher7 = window.__k3zeichne; let gezeichnet7 = 0;
@@ -482,15 +483,15 @@
       X.ziele.forEach((z, i) => { if (i < X.i) return; const d = Math.abs(z.x - eye[0]) + Math.abs(z.y - eye[2]); if (i === X.i ? d < 2000 : d < 400) { kasten(z.x, bodenY(z.x, z.y) + (i === X.i ? 1.0 : 0.4), z.y, 0, i === X.i ? 0.5 : 0.3, i === X.i ? 0.5 : 0.3, i === X.i ? 2.0 : 0.8, i === X.i ? [0.2, 0.75, 0.3] : [0.5, 0.65, 0.5]); gezeichnet7++; } });
     };
     const G7 = gruppe('Ausbau A7a (Probe): Kurier vom Kiosk'); let m7 = '';
-    const GRUND = { nicht_moeglich: 'hier ist kein Laden', kein_kiosk: 'nur an einem Kiosk', zu_weit: 'zu weit vom Kiosk (höchstens 8 m)', zu: 'der Kiosk hat zu', genug_heute: 'heute schon 3 Runden an diesem Kiosk',
-      keine_ziele: 'keine 6 Haustüren bis 400 m', laeuft: 'es läuft schon eine Runde', gewahrsam: 'im Gewahrsam', unterwegs: 'erst aussteigen (Bus, Bahn, Taxi)', drinnen: 'erst rausgehen', gesucht: 'die Polizei sucht dich',
-      schicht: 'erst die Schicht beenden', tagelohn: 'erst den Tagelohn beenden', musik: 'erst aufhören zu spielen', auftrag: 'erst den Telefon-Auftrag beenden', keine_runde: 'keine Runde',
+    const GRUND = { nicht_moeglich: 'hier ist kein Laden', kein_kiosk: 'nur an einem Kiosk', zu_weit: 'zu weit vom Kiosk (höchstens 8 m)', zu: 'der Kiosk hat zu', genug_heute: 'heute schon 3 Runden',
+      keine_ziele: 'keine 6 Haustüren in Reichweite (je 35–110 m)', laeuft: 'es läuft schon eine Runde', gewahrsam: 'im Gewahrsam', unterwegs: 'erst aussteigen (Bus, Bahn, Taxi)', drinnen: 'erst rausgehen', gesucht: 'die Polizei sucht dich',
+      schicht: 'erst die Schicht beenden', tagelohn: 'erst den Tagelohn beenden', musik: 'erst aufhören zu spielen', auftrag: 'erst den Telefon-Auftrag beenden', stand: 'erst den Flohmarkt-Stand abbauen', ueberfall: 'erst den Überfall beenden', keine_runde: 'keine Runde',
       fertig: 'alle 6 Päckchen abgegeben', zu_spaet: 'zu spät – die übrigen Päckchen gehen zurück', aufgegeben: 'aufgegeben', festnahme: 'festgenommen', kiosk_weg: 'der Kiosk ist pleite', andere_taetigkeit: 'eine andere Tätigkeit begonnen – die Päckchen gehen zurück' };
     const echt = t => Math.max(0, Math.round(t / W.uhr.tempo));
     const kioskHier = () => { const p = W.spieler; let b = null, bd = Infinity; for (const l of D.k3w.laeden) if (l.art === ku.R.art) { const q = l.tuer || [l.x, l.y], d = Math.min(Math.hypot(q[0] - p.x, q[1] - p.y), Math.hypot(l.x - p.x, l.y - p.y)); if (d < bd) { bd = d; b = l; } } return b && bd <= ku.R.nah_m ? b : null; };
     const zl = document.createElement('div'); zl.className = 'zettel'; zl.style.cssText = 'left:12px;bottom:820px;display:none;max-width:340px;font-size:12px;white-space:pre-line'; zl.id = 'kurierzettel'; document.body.appendChild(zl);
     const text7 = () => { const p = W.spieler, z = ['[Kurier vom Kiosk – Platzhalter]'], X = ku.runde, k = kioskHier();
-      if (!X && k) { const a = ku.angebot(k.id); z.push('Kiosk ' + k.id + ': ' + (a.ok ? '6 Päckchen an Haustüren bis 400 m, Lohn ' + a.lohn_pf.map(dm).join(' / ') + ' (sauber)' : GRUND[a.grund] || a.grund)); }
+      if (!X && k) { const a = ku.angebot(k.id); z.push('Kiosk ' + k.id + ': ' + (a.ok ? '6 Päckchen an Haustüren, Lohn ' + a.lohn_pf.map(dm).join(' / ') + ' (sauber, schnell bis +50 %)' : GRUND[a.grund] || a.grund)); }
       if (X) { const q = X.ziele[X.i]; z.push('Runde ' + X.nr + ' (' + X.kiosk + '): Päckchen ' + (X.i + 1) + ' von ' + X.ziele.length + ' an ' + q.haus + ' in ' + Math.round(Math.hypot(q.x - p.x, q.y - p.y)) + ' m, noch ' + echt(X.bis_t - W.uhr.t) + ' echte s · bisher ' + dm(X.lohn_pf)); }
       if (ku.zuletzt) { const L = ku.zuletzt; z.push('zuletzt: ' + (GRUND[L.ende] || L.ende) + ' – ' + L.geschafft + ' Päckchen, ' + dm(L.lohn_pf)); }
       if (m7) z.push(m7); return z.join('\n'); };

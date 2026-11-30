@@ -1,0 +1,23 @@
+✔ GK1 Kurier in der Gesamtwelt
+✔ GK2 Festnahme, Gewahrsam, drinnen, Fahndung
+✔ GK3 eigenes Auto und Fahrgast
+✔ GK4 eine Tätigkeit zur Zeit
+✔ GK5 Spielstand, Gleichlauf, unberührt
+  GRÜN GK1 Kurier meldet sich nicht an – ABBRUCH: Node.js v22.23.5
+  rot GK1 Lohn aus einer fremden Kasse (keine Wirtschaft) – 4 von 5 (rot: GK1)
+  rot GK2 Festnahme nicht verbunden – 4 von 5 (rot: GK2)
+  rot GK2 Gewahrsam nicht verbunden – 4 von 5 (rot: GK2)
+  rot GK2 drinnen nicht verbunden – 4 von 5 (rot: GK2)
+  rot GK2 Fahndung nicht verbunden – 4 von 5 (rot: GK2)
+  rot GK3 eigenes Auto nicht verbunden – 4 von 5 (rot: GK3)
+  rot GK3 Auto ohne Tempo – 4 von 5 (rot: GK3)
+  rot GK3 Bus zählt nicht – 4 von 5 (rot: GK3)
+  rot GK3 Bahn zählt nicht – 4 von 5 (rot: GK3)
+  rot GK3 Taxi zählt nicht – 4 von 5 (rot: GK3)
+  rot GK4 Schicht zählt nicht – 4 von 5 (rot: GK4)
+  rot GK4 Tagelohn zählt nicht – 4 von 5 (rot: GK4)
+  rot GK4 Musik zählt nicht – 4 von 5 (rot: GK4)
+  rot GK4 Telefon-Auftrag zählt nicht – 4 von 5 (rot: GK4)
+  rot GK5 Speichern während der Runde – 4 von 5 (rot: GK5)
+  GRÜN GK5 andere Saat – 5 von 5 (rot: )
+ERGEBNIS: 5 von 5 Prüfungen, Gegenproben 15 von 17
