@@ -28474,17 +28474,18 @@
     {
      "nr": 2,
      "text": "k3-nebenspur ganz mit allen Gegenproben (39, mit MH12) am Kern B1h gelaufen",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
        "datei": "art/karte3/ausbau-b/b15-nebenspur.txt",
        "enthaelt": [
-        "ERGEBNIS"
+        "ERGEBNIS: 14 von 15 Prüfungen, Gegenproben 33 von 39 rot",
+        "MH12 MH2 und MH6 zusammen – rot: N5"
        ]
       }
      ],
-     "fehlt": "läuft seit 05:58"
+     "ergebnis": "N1–N15 15/15 grün, Vergleichslauf leer; Gegenproben 33/39 rot (Lauf 13: 32/38) – neu rot MH12; nicht rot wie in Lauf 13/14 verstanden: M22 (nur Zeitpunkt), M38 (äquivalent), MH2/MH6 (ersetzen einander, MH12 fängt beide), MH5/MH10 (überzählig, W76). Das Gesamtergebnis des Tests zählt deshalb 14 von 15 – keine Prüfung gelockert."
     },
     {
      "nr": 3,

@@ -1,7 +1,7 @@
 {
  "status": "läuft",
  "start": "2026-11-30T05:57:24+01:00",
- "herzschlag": "2026-11-30T06:29:37+01:00",
+ "herzschlag": "2026-11-30T06:29:58+01:00",
  "auftrag": "2026-11-30-0557-ausbau-b",
  "paket": "Nachts weiterarbeiten: offene Punkte Kurzstand Abschnitt 6",
  "erledigt": [
@@ -20,5 +20,5 @@
  ],
  "notiz": "Lauf 15 (30.11., ab 05:57, Opus 5.5): übernommen nach Limit (Herzschlag 03:21 > 30 min). Vorheriger Lauf 14: Lauf 14 (30.11., ab 02:19, Opus 5.5): übernommen (Sperre fertig vor 11:00 = frei). Commit für Spur A: 429665ea. B1g an.",
  "naechstes_paket": "keins (Liste fertig); Zusammenführen, sobald alle vier Sperren fertig stehen",
- "jetzt": "Seit 06:10 die 39 Gegenproben von k3-nebenspur (N1–N15 15/15 grün, Vergleichslauf leer; Ende ~06:50); danach Gegenproben k3-verkehr-b1 (101) in Gruppen bis ~10:45 (06:29)"
+ "jetzt": "k3-nebenspur fertig (06:29): 15/15, Gegenproben 33/39 (MH12 rot). Seit 06:29 Gegenproben k3-verkehr-b1 (101, Vergleichslauf zuerst; B1h-nahe Gruppen V8/V10/V12/V14 zuerst, dann V13, V15, zuletzt die Sicht-Gruppe V1–V7 mit Langlauf V4); erwartetes Ende ~10:30 (06:29)"
 }
