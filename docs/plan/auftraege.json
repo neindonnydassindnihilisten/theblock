@@ -27284,10 +27284,10 @@
        ]
       }
      ],
-     "notiz": "nicht gebaut: die Außentreppe draußen hat nur volle Podeste ohne Läufe (sonderbauten.py); begehbar braucht eine Änderung am Sonderbau, die nicht zu Spur E gehört (Bauzettel 15) – offen für den Zusammenführ-Lauf/Karten-Chat"
+     "notiz": "nicht gebaut: die Außentreppe draußen hat nur volle Podeste ohne Läufe (sonderbauten.py); begehbar braucht eine Änderung am Sonderbau, die nicht zu Spur E gehört (Bauzettel 15) – offen für den Zusammenführ-Lauf/Karten-Chat · Lauf 4 (Auftrag 2026-11-30-0955-ausbau-e-n6): Tür vom Podest auf 6 m in den Wohnbereich, Podest begehbar, Geländer gebaut und geprüft; nur die Läufe fehlen."
     }
    ],
-   "fehlt": "N6 Außentreppe nicht gebaut (braucht Änderung am Sonderbau, Bauzettel 15)"
+   "fehlt": "Läufe der Außentreppe (Sonderbau, nicht E); Tür und Podest seit Lauf 4 gebaut (Bauzettel 17)"
   },
   {
    "id": "2026-11-30-0955-ausbau-e-n6",
@@ -27301,7 +27301,7 @@
    },
    "bezug": "2026-11-30-0814-ausbau-e-antworten",
    "deutung": "AUSBAU-E Lauf 4. N6a: der Teil der Außentreppe, der zu Spur E gehört – Tür in der Flügelwand auf Emporenhöhe (6 m) in den Wohnbereich, das Podest auf 6 m als begehbares Außenstück im Kern (zählt nicht als drinnen), Geländer als Platzhalter-Kasten an den freien Kanten, Sprungpunkt. Die Läufe zwischen den Podesten bleiben beim Sonderbau (sonderbauten.py gehört nicht zu E, Bauzettel 15) – Auftrag an den Karten-Chat/Zusammenführ-Lauf. Gleiche Grenzen: nur INNEN=1, Hauptspieldatei byte-gleich. Ab 11:00 kein neues Stück.",
-   "status": "offen",
+   "status": "teilweise",
    "vorab": {
     "f1": "Daten: haeuser.json (Sonderbau Kesselhaus, Rolle treppe: 4 Stützen 3,63–12,63 m, drei Podeste 6,5 × 2,5 m auf 6,63/9,63/12,63 m), innen-daten.json (Empore 9,699 m, Fensterwand des Flügels q 15, Wohnbereich s 46,5–52,5).",
     "f2": "Annahmen im Bauzettel 17 „Annahmen“ (Podest an der Wand, 7 cm Stufe, Stützen neben der Tür, 2,85 m Luft unter dem oberen Podest, Fenster frei), je gemessen.",
@@ -27363,34 +27363,168 @@
    "anforderungen": [
     {
      "nr": 1,
-     "text": "N6a Tür vom Podest auf 6 m in den Wohnbereich, Podest begehbar (Außenstück, nicht drinnen), Geländer; Prüfung test/k3-innen-treppe.cjs zuerst mit Ausgangswert",
-     "status": "offen",
+     "text": "Prüfung test/k3-innen-treppe.cjs vor dem Bau mit Ausgangswert",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
-       "datei": "docs/plan/bauzettel-innen-ab.md",
+       "datei": "art/karte3/innen/treppe-ausgangswert.txt",
        "enthaelt": [
-        "## 17. N6a"
+        "ERGEBNIS: 1 von 7"
        ]
       }
      ]
     },
     {
      "nr": 2,
-     "text": "Schlussstand und Sperre „fertig“ ab 11:00",
+     "text": "Tür vom Podest auf 6 m in den Wohnbereich (1,3 × 2,2 m, kein Fenster in der Öffnung, ganz über dem Wohnbereich)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-innen-treppe.cjs",
+       "erwartet": [
+        "OK   T1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Podest begehbar als Außenstück: trägt, zählt nicht als drinnen, nicht von unten/oben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-innen-treppe.cjs",
+       "erwartet": [
+        "OK   T2"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Durch die Tür hinein und hinaus ohne Fall (Kern und echter Motor)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-innen-treppe.cjs",
+       "erwartet": [
+        "OK   T3"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/treppe-welt.txt",
+       "enthaelt": [
+        "ERGEBNIS: 5 von 5"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Geländer 1 m an den freien Kanten, vom Podest fällt keiner",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-innen-treppe.cjs",
+       "erwartet": [
+        "OK   T4"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Läufe der Außentreppe (hochgehen vom Hof)",
      "status": "offen",
+     "fehlt": "gehört zum Sonderbau sonderbauten.py, nicht zu Spur E (Bauzettel 15, 17.1) – Auftrag an Karten-Chat/Zusammenführ-Lauf im Kurzstand",
      "pruefung": [
       {
        "art": "datei",
        "datei": "docs/plan/kurzstand-e.md",
        "enthaelt": [
-        "Lauf 4"
+        "Für den Karten-Chat / Zusammenführ-Lauf"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Gegenproben und zweiter Prüfer mit Behebung",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-innen-treppe-mutationen.cjs",
+       "erwartet": [
+        "ERGEBNIS: 25 von 25"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/pruefer2-n6a.txt",
+       "enthaelt": [
+        "Befunde"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Bestehende Prüfungen grün, Probe mit Sprungpunkt, ohne Schalter byte-gleich",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-innen.cjs",
+       "erwartet": [
+        "ERGEBNIS: 8 von 8"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/welt-lauf4.txt",
+       "enthaelt": [
+        "ERGEBNIS: 8 von 8"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "Ansehen mit Grafikkarte",
+     "status": "offen",
+     "fehlt": "braucht den Blick des Projektinhabers",
+     "pruefung": [
+      {
+       "art": "blick",
+       "was": "Podest und Tür (Sprungpunkt „Test: Innen – Kesselhaus Außentreppe oben“)"
+      }
+     ]
+    },
+    {
+     "nr": 10,
+     "text": "Schlussstand und Sperre „fertig“ ab 11:00",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-e.md",
+       "enthaelt": [
+        "Schlussstand (Lauf 4",
+        "Spur E fertig"
        ]
       }
      ]
     }
    ],
-   "pruefer_vorab": "Zweiter Prüfer N6a (Subagent, 10:08–10:14): 6 Befunde, siehe art/karte3/innen/pruefer2-n6a.txt und Bauzettel 17.1 (1, 4, 6a, 6b, 6d behoben; 2, 3, 5 offen mit Grund; 6c bewusst)."
+   "pruefer_vorab": "Zweiter Prüfer N6a (Subagent, 10:08–10:14): 6 Befunde, siehe art/karte3/innen/pruefer2-n6a.txt und Bauzettel 17.1 (1, 4, 6a, 6b, 6d behoben; 2, 3, 5 offen mit Grund; 6c bewusst).",
+   "fehlt": "Läufe der Außentreppe (hinauf vom Hof) – gehören zum Sonderbau sonderbauten.py, nicht zu Spur E (Bauzettel 15, 17.1 Befund 2); Gefallen und flüssiges Laufen prüft nur der Projektinhaber"
   }
  ]
 }
