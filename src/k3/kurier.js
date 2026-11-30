@@ -3,7 +3,7 @@
 // Fassung 2 (Lauf 19): beginnt während der Runde eine andere Tätigkeit, endet die Runde (E4); Haustüren an einer Stelle (tueren_aus; LA18).
 // Fassung 3 (Lauf 19, nach dem zweiten Prüfer, Bauzettel Abschnitt 6, Wahl E6): Ziele als Kette – jedes nächste 35–110 m vom vorigen Punkt (altes Spiel door(f,35,110)), das erste also nie an der
 // Kiosktür; Frist mit dem Tempo des Einstiegs (3,5 m/s zu Fuß wie Telefon-Stufe 0, 6,0 m/s im Auto nach dem Verhältnis des alten Spiels 5,5 : 3,2), Weg × 1,32 (gemessener Median Netz/Luftlinie,
-// bauzettel-telefon-ab.md Annahme 4); schnell bis +50 % (altes Spiel deliver, src/05-preise.js „schnell bis +50 %“); höchstens 3 Runden je Spieltag für den Spieler (nicht je Kiosk);
+// bauzettel-telefon-ab.md Annahme 4); schnell bis +50 % (altes Spiel: deliver und der Kommentar der Preistabelle „schnell bis +50 %“); höchstens 3 Runden je Spieltag für den Spieler (nicht je Kiosk);
 // die Auskunft zählt nichts (Prüfsumme hängt nicht an der Anzeige); Tagesstand im Spielstand (spielstand.js Teil „kurier“).
 // Am Kiosk eine Runde annehmen: 6 Päckchen an Haustüren von Wohnhäusern, der Reihe nach, jedes mit Frist. Übergabe zu Fuß bis 2 m an der Tür oder aus einem stehenden Auto bis 8 m
 // (das alte Spiel erlaubte „alles, was fährt“; 8 m ist der Abstand Bordstein–Tür des Fahrdiensts, telefon.js fahrgast_m). Lohn je Päckchen 12 DM, jedes weitere geschaffte 2 DM mehr

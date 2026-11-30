@@ -29445,7 +29445,106 @@
    "bezug": "2026-11-27-1607",
    "deutung": "AUSBAU-A. Zuerst den nicht hochgeladenen bzw. nicht gemessenen Stand von Lauf 18 neu messen (A7a Kurier vom Kiosk: Prüfung, Gegenproben, Probe, Ladetest; Spielstand-Gegenproben voll; Gegenproben Geld-Leiter), dann A7a mit zweitem Prüfer fertig machen; danach offene Punkte des Kurzstands. Spur B steht auf „läuft“ (Herzschlag 03:21) – kein Merge.",
    "status": "offen",
-   "anforderungen": [],
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Stand von Lauf 18 neu gemessen (übernommen nach Limit): Kurier Prüfung und Gegenproben, Stellen-Check, Probe",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-kurier-ab.md",
+       "enthaelt": [
+        "Gegenproben Fassung 1 **47 von 51**"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "A7a Kurier vom Kiosk Fassung 3 nach dem zweiten Prüfer: Prüfung 7/7, Gegenproben 76/76",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/kurier-gegenproben-nachlauf.txt",
+       "enthaelt": [
+        "Gegenproben 76 von 76"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/kurier-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 7 von 7 Prüfungen, Gegenproben 75 von 76"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Kurier in der Gesamtwelt (neue Prüfung k3-kurier-gesamt): 5/5, Gegenproben 21/21; Ausgangswert an der Verknüpfung von Lauf 18 3/5",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/kurier-gesamt-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 5 von 5 Prüfungen, Gegenproben 21 von 21"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/kurier-gesamt-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 3 von 5"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Zweiter Prüfer eingearbeitet (13 Befunde), Wahlen E4–E6, Lehre LA32",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-kurier-ab.md",
+       "enthaelt": [
+        "## 6. Zweiter Prüfer (Lauf 19"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-a.md",
+       "enthaelt": [
+        "E6 – A7a Fassung 3"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/lehren-a.md",
+       "enthaelt": [
+        "LA32 (Lauf 19"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Probe mit Sprungpunkt A7a, Ladetest ok, Hauptspieldatei byte-gleich",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-a-welt-lauf19.txt",
+       "enthaelt": [
+        "AUSBAU-A-WELT: ok"
+       ]
+      }
+     ]
+    }
+   ],
    "vorab": {
     "f1": "Daten: art/karte3/wirtschaft.json (Läden der Art kiosk, Häuser mit Bewohnern b > 0), art/karte3/gehwege.json (tueren, punkte), daten/preise.json kurier {je 12, mehr 2}, art/karte3/geld-orte.json; Probe-Spieldatei dist/der-block-karte3-probe-a.html; Zahl der Kioske und Ziele werden aus den Daten gemessen (K1), nicht angenommen.",
     "f2": "Annahmen: (1) jeder offene Kiosk hat 6 Haustüren bis 400 m mit 30 m Abstand – K1 misst es an allen Kiosken (≥ 80 %); (2) der Topf der Bewohner hat sauberes Geld für den Lohn – K5 prüft den knappen Fall; (3) der Stand von Lauf 18 nach 03:17 ist unbekannt – alles neu messen statt aus dem Kurzstand übernehmen.",
