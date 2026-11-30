@@ -24,10 +24,12 @@ module.exports = [
   // ---- Fehlervarianten des zweiten Prüfers (Lauf 5) ----
   ["P K1 Verkauf ohne Nähe, Gewahrsam, Wagen", K, "    verkaufe_haus(id) {\n      const X = this._vor(id, true, this.haeuser); if (!X.id) return X;", "    verkaufe_haus(id) {\n      const X = this.haeuser.get(id); if (!X || !X.eigen) return this._nein(X ? 'nicht_deine' : 'nicht_moeglich');"],
   ["P K2 Hauskauf im Gewahrsam", K, "    kaufe_haus(id) {\n      const X = this._vor(id, false, this.haeuser); if (!X.id) return X;", "    kaufe_haus(id) {\n      const gw0 = this.gewahrsam; this.gewahrsam = () => false; const X = this._vor(id, false, this.haeuser); this.gewahrsam = gw0; if (!X.id) return X;"],
-  ["P K3 Verkaufserlös aus dem Nichts", K, "if (b > 0 && !this.g.buche(pid, 'sp:konto', b, 'immobilie', { wie: 'nur_sauber' })) return this._nein('kein_geld');", "if (b > 0 && !this.g.schoepfe('sp:konto', b, 's', 'start')) return this._nein('kein_geld');"],
-  ["P K4 Verkauf ohne Kürzung", K, "b = Math.min(soll, P ? P.s : 0);", "b = soll;"],
+  // Lauf 18: Stellen nach Befund 12 nachgezogen (Verkauf in zwei Buchungen) – dieselben Fehler an der neuen Stelle
+  ["P K3 Verkaufserlös aus dem Nichts", K, "if (bs > 0 && !this.g.buche(pid, 'sp:konto', bs, 'immobilie', { wie: 'nur_sauber' })) {", "if (bs > 0 && !this.g.schoepfe('sp:konto', bs, 's', 'start')) {"],
+  ["P K4 Verkauf ohne Kürzung", K, "bs = Math.min(soll - soll_w, P ? P.s : 0)", "bs = soll - soll_w"],
+  ["B12 Haus: Schwarz-Anteil nicht gemerkt", K, "X.gezahlt_pf = P; X.schwarz_pf = ausW;", "X.gezahlt_pf = P; X.schwarz_pf = 0;"],
   ["P K5 Hauskauf Konto zuerst", K, "ausBar = Math.min(P - ausW, B ? B.s : 0);", "ausBar = Math.max(0, Math.min(P - ausW, B ? B.s : 0, P - ausW - (K ? K.s : 0)));"],
-  ["P K7 Prüfsumme ohne Mietshäuser", K, "      for (const X of this.haeuser.values()) if (X.eigen) { const F = this.g.stand(this.mietfach(X.id)); z.push(1000 + +X.id.replace(/\\D/g, ''), X.gezahlt_pf / 100, F ? F.s / 100 : 0, F ? F.w / 100 : 0); }\n", ""],
+  ["P K7 Prüfsumme ohne Mietshäuser", K, "      for (const X of this.haeuser.values()) if (X.eigen) { const F = this.g.stand(this.mietfach(X.id)); z.push(1000 + +X.id.replace(/\\D/g, ''), X.gezahlt_pf / 100, F ? F.s / 100 : 0, F ? F.w / 100 : 0, (X.schwarz_pf || 0) / 100); }\n", ""],
   ["P K8 haus_hier sucht Wohnungen", K, "haus_hier() { return this._naechst(this.haeuser); }", "haus_hier() { return this._naechst(this.wohnungen); }"],
   ["P K9 Hauspreis halb aus dem Nichts", K, "if (P - ausW - ausBar > 0 && !this.g.buche('sp:konto', pid, P - ausW - ausBar, 'immobilie', { wie: 'nur_sauber' }))", "if (P - ausW - ausBar > 0 && !(this.g.buche('sp:konto', pid, Math.round((P - ausW - ausBar) / 2), 'immobilie', { wie: 'nur_sauber' }) && this.g.schoepfe(pid, P - ausW - ausBar - Math.round((P - ausW - ausBar) / 2), 's', 'start')))"],
   ["P K10 pruefe blind für Vermietung", K, "if (X.eigen !== this.vermietet.has(X.haus)) v++;", ""],

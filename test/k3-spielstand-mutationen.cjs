@@ -62,7 +62,8 @@ module.exports = [
   // ---- Schreiben je Teil ----
   ['SP6 Schwarzgeld kommt sauber', K, "        if (z.w > t.w) G.schoepfe(t.id, z.w - t.w, 'w', 'start');", "        if (z.w > t.w) G.schoepfe(t.id, z.w - t.w, t.art === 'konto' ? 'w' : 's', 'start');"],
   ['SP6 Startgeld bleibt', K, "        if (t.s > z.s) G.vernichte(t.id, t.s - z.s, 'entwickler', { wie: 'nur_sauber' });\n", ''],
-  ['SP1 Mietshaus ohne Miete', K, ' X.eigen = true; X.gezahlt_pf = x.gezahlt_pf; Im.vermietet.set(X.haus, Im.mietfach(x.id)); }', ' X.eigen = true; X.gezahlt_pf = x.gezahlt_pf; }'],
+  // Lauf 18: Stelle nachgezogen (Fassung 3 lädt dazwischen den Schwarz-Anteil)
+  ['SP1 Mietshaus ohne Miete', K, ' X.eigen = true; X.gezahlt_pf = x.gezahlt_pf; X.schwarz_pf = x.schwarz_pf; Im.vermietet.set(X.haus, Im.mietfach(x.id)); }', ' X.eigen = true; X.gezahlt_pf = x.gezahlt_pf; X.schwarz_pf = x.schwarz_pf; }'],
   ['SP1 Betrieb ohne Kasse beim Geld', K, ' Be.eigene.push(s); if (G) G.betrieb_an(id); }', ' Be.eigene.push(s); }'],
   ['SP1 Betrieb nicht in der Liste', K, ' s.eigen = true; s.schutz = null; Be.eigene.push(s);', ' s.eigen = true; s.schutz = null;'],
   ['SP1 Labor wird nicht geschrieben', K, '_schreibe_labor(d) { const La = this.T.La; for (const L of d.labore)', '_schreibe_labor(d) { const La = this.T.La; for (const L of [])'],
@@ -122,7 +123,13 @@ module.exports = [
   ['Prüfer Befund 9 Fenster ungeprüft', K, 'if (!ar.every(q => Q.has(q)) || !gl.every(([q]) => GQ.has(q))) return false; }', 'if (!ar.every(q => Q.has(q))) return false; }'],
   ['Prüfer Befund 9 Regel-Quellen fehlen', K, "['ueberfall', 'schutzgeld', 'raub', 'heist'].concat(Object.keys(Au.R.quellen || {}))", "['ueberfall', 'schutzgeld', 'raub', 'heist']"],
   // Lauf 17 (A5c, Befund 17): Fassung bleibt 1 – alte Stände mit verschobenen Kennungen laden
-  ['A5c Fassung bleibt 1', K, '  const FASSUNG = 2;', '  const FASSUNG = 1;'],
+  ['A5c Fassung bleibt 1', K, '  const FASSUNG = 3;', '  const FASSUNG = 1;'],
+  // Lauf 18 (30.11.2026, Befund 12 A12b): Schwarz-Anteil des Kaufs je Wohnung und Mietshaus
+  ['B12 Fassung bleibt 2', K, '  const FASSUNG = 3;', '  const FASSUNG = 2;'],
+  ['B12 Schwarz-Anteil der Wohnung nicht gespeichert', K, 'gezahlt_pf: X.gezahlt_pf, schwarz_pf: X.schwarz_pf || 0, verkauft_n: X.verkauft_n || 0', 'gezahlt_pf: X.gezahlt_pf, schwarz_pf: 0, verkauft_n: X.verkauft_n || 0'],
+  ['B12 Schwarz-Anteil des Hauses nicht geladen', K, 'X.schwarz_pf = x.schwarz_pf; Im.vermietet.set', 'Im.vermietet.set'],
+  ['B12 Schwarz-Anteil über dem Preis erlaubt', K, 'const swok = x => ganz(x.schwarz_pf) && x.schwarz_pf <= x.gezahlt_pf;', 'const swok = x => ganz(x.schwarz_pf);'],
+  ['B12 Schwarz-Anteil ungeprüft', K, 'const swok = x => ganz(x.schwarz_pf) && x.schwarz_pf <= x.gezahlt_pf;', 'const swok = x => true;'],
   // ---- Gesamtwelt ----
   ['SP1 nicht angemeldet', G, "    if (M.SP && hat('spielstand')) T.Sp = new M.SP.Spielstand({ T, saat: o.saat ?? 1 });", "    if (false) T.Sp = new M.SP.Spielstand({ T, saat: o.saat ?? 1 });"],
   ['SP4 Saat fest 1', G, 'T.Sp = new M.SP.Spielstand({ T, saat: o.saat ?? 1 });', 'T.Sp = new M.SP.Spielstand({ T, saat: 1 });']

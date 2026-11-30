@@ -156,24 +156,28 @@
       gesucht: 'gesucht – kein Kauf', kein_sauberes: 'nicht genug sauberes Geld (Bargeld und Konto; Schwarzgeld zählt nicht)', drinnen: 'erst rausgehen', fach_nicht_leer: 'erst das Fach leeren', zu_wenig: 'nicht genug Geld', kein_geld: 'zu wenig Geld (Schwarzgeld, Bargeld, Konto – A12b)', leer: 'das Mietfach ist leer' };
     const zl = document.createElement('div'); zl.className = 'zettel'; zl.style.cssText = 'right:330px;bottom:12px;display:none;max-width:300px;font-size:12px;white-space:pre-line'; zl.id = 'izettel'; document.body.appendChild(zl);
     const text5 = () => { const X = im.hier(), Hh = im.haus_hier(), z = ['[Immobilien – Platzhalter]']; const eig = [...im.wohnungen.values(), ...im.haeuser.values()].filter(w => w.eigen);
-      if (Hh) { const F = gd.g.stand(im.mietfach(Hh.id)); z.push('Mietshaus ' + Hh.id + ' (' + Hh.viertel + ', ' + Hh.s + '): Miete ' + dm(im.miete(Hh.id)) + ' im Monat · ' + (Hh.eigen ? 'gehört dir – im Mietfach ' + dm(F ? F.s + F.w : 0) : 'ZU VERKAUFEN für ' + dm(im.preis_haus(Hh.id)) + ' (12 Jahresmieten, nur sauberes Geld)')); }
-      if (X) { z.push('Wohnung ' + X.id + ' (' + X.viertel + ', ' + X.s + '): ' + (X.eigen ? 'gehört dir – Unterschlupf (Polizei II: „Unterschlupf: rein“)' : 'ZU VERKAUFEN für ' + dm(X.preis_pf) + ' (nur sauberes Geld)'));
-        if (X.eigen) { const F = gd.g.stand(im.fach(X.id)); z.push('Fach: ' + dm(F ? F.s : 0) + ' sauber, ' + dm(F ? F.w : 0) + ' schwarz · Verkauf bringt ' + dm(Math.round(X.gezahlt_pf * im.R.verkauf))); } }
+      if (Hh) { const F = gd.g.stand(im.mietfach(Hh.id)); z.push('Mietshaus ' + Hh.id + ' (' + Hh.viertel + ', ' + Hh.s + '): Miete ' + dm(im.miete(Hh.id)) + ' im Monat · ' + (Hh.eigen ? 'gehört dir – im Mietfach ' + dm(F ? F.s + F.w : 0) : 'ZU VERKAUFEN für ' + dm(im.preis_haus(Hh.id)) + ' (12 Jahresmieten; erst Schwarzgeld, dann sauberes Bargeld, dann Konto – A12b)')); }
+      if (X) { z.push('Wohnung ' + X.id + ' (' + X.viertel + ', ' + X.s + '): ' + (X.eigen ? 'gehört dir – Unterschlupf (Polizei II: „Unterschlupf: rein“)' : 'ZU VERKAUFEN für ' + dm(X.preis_pf) + ' (erst Schwarzgeld, dann sauberes Bargeld, dann Konto – A12b)'));
+        if (X.eigen) { const F = gd.g.stand(im.fach(X.id)); // Lauf 18 (Befund 12): der Verkauf zahlt den Schwarz-Anteil des Kaufs schwarz zurück
+        const vk = Math.round(X.gezahlt_pf * im.R.verkauf), vw = X.gezahlt_pf > 0 ? Math.round(vk * (X.schwarz_pf || 0) / X.gezahlt_pf) : 0;
+        z.push('Fach: ' + dm(F ? F.s : 0) + ' sauber, ' + dm(F ? F.w : 0) + ' schwarz · Verkauf bringt ' + dm(vk) + ' (' + dm(vw) + ' schwarz ins Bargeld, ' + dm(vk - vw) + ' sauber aufs Konto)'); } }
       else if (!Hh && !eig.length && !m5) return null;
       if (eig.length) z.push('deine Wohnungen: ' + eig.map(w => w.id).join(', ')); if (m5) z.push(m5); return z.join('\n'); };
     const zeichne5 = () => { const t = text5(); zl.style.display = t ? 'block' : 'none'; if (t) zl.textContent = t; };
-    const tu5 = (was, fn) => { const X = im.hier(); if (!X) { m5 = was + ': keine Wohnung bis 5 m'; return zeichne5(); } const r = fn(X.id); m5 = was + ' (' + X.id + '): ' + (r.ok ? 'ok' + (r.preis_pf ? ' (' + dm(r.preis_pf) + ')' : r.erloes_pf !== undefined ? ' (' + dm(r.erloes_pf) + ' aufs Konto)' : r.pf ? ' (' + dm(r.pf) + ')' : '') : GRUND[r.grund] || r.grund); zeichne5(); };
+    const tu5 = (was, fn) => { const X = im.hier(); if (!X) { m5 = was + ': keine Wohnung bis 5 m'; return zeichne5(); } const r = fn(X.id); m5 = was + ' (' + X.id + '): ' + (r.ok ? 'ok' + (r.preis_pf ? ' (' + dm(r.preis_pf) + ')' : r.erloes_pf !== undefined ? ' (' + dm(r.erloes_pf - (r.schwarz_pf || 0)) + ' sauber aufs Konto, ' + dm(r.schwarz_pf || 0) + ' schwarz ins Bargeld' + (r.gekuerzt_pf ? ', ' + dm(r.gekuerzt_pf) + ' gekürzt' : '') + ')' : r.pf ? ' (' + dm(r.pf) + ')' : '') : GRUND[r.grund] || r.grund); zeichne5(); };
     G5.knopf('Wohnung kaufen', () => tu5('Kaufen', id => im.kaufen(id)));
     G5.knopf('Wohnung verkaufen (60 %)', () => tu5('Verkaufen', id => im.verkaufen(id)));
     G5.knopf('100 DM ins Fach', () => tu5('Einlegen', id => im.einlegen(id, 10000)));
     G5.knopf('Fach leeren', () => tu5('Herausnehmen', id => { const F = gd.g.stand(im.fach(id)); return im.herausnehmen(id, F ? F.s + F.w : 0); }));
-    const tuH = (was, fn) => { const X = im.haus_hier(); if (!X) { m5 = was + ': kein Mietshaus bis 5 m'; return zeichne5(); } const r = fn(X.id); m5 = was + ' (' + X.id + '): ' + (r.ok ? 'ok' + (r.preis_pf ? ' (' + dm(r.preis_pf) + ')' : r.erloes_pf !== undefined ? ' (' + dm(r.erloes_pf) + ' aufs Konto)' : r.pf ? ' (' + dm(r.pf) + ')' : '') : GRUND[r.grund] || r.grund); zeichne5(); };
+    const tuH = (was, fn) => { const X = im.haus_hier(); if (!X) { m5 = was + ': kein Mietshaus bis 5 m'; return zeichne5(); } const r = fn(X.id); m5 = was + ' (' + X.id + '): ' + (r.ok ? 'ok' + (r.preis_pf ? ' (' + dm(r.preis_pf) + ')' : r.erloes_pf !== undefined ? ' (' + dm(r.erloes_pf - (r.schwarz_pf || 0)) + ' sauber aufs Konto, ' + dm(r.schwarz_pf || 0) + ' schwarz ins Bargeld' + (r.gekuerzt_pf ? ', ' + dm(r.gekuerzt_pf) + ' gekürzt' : '') + ')' : r.pf ? ' (' + dm(r.pf) + ')' : '') : GRUND[r.grund] || r.grund); zeichne5(); };
     G5.knopf('Mietshaus kaufen', () => tuH('Haus kaufen', id => im.kaufe_haus(id)));
     G5.knopf('Miete abholen', () => tuH('Miete abholen', id => im.miete_abholen(id)));
     G5.knopf('Mietshaus verkaufen (60 %)', () => tuH('Haus verkaufen', id => im.verkaufe_haus(id)));
     // bis zum 2. Tag des nächsten Spielmonats, 0 Uhr: jedes Haus rechnet seinen Monat zu seiner eigenen Minute des Tages (Wirtschaft, Fächer je Minute), also erst nach einem ganzen Tag alle (Ladetest A5b, 28.11.)
     G5.knopf('Bis zum nächsten Spielmonat vorspulen', () => { const mt = wi.w.T.monat_tage, tag = Math.floor(W.uhr.t / 86400); W.uhr.t = ((Math.floor(tag / mt) + 1) * mt + 1) * 86400; m5 = 'vorgespult bis zum 2. Tag des nächsten Spielmonats, 0 Uhr'; zeichne5(); });
     G5.knopf('2 Mio. DM sauber aufs Konto (Entwickler)', () => { gd.g.schoepfe('sp:konto', 200000000, 's', 'entwickler'); m5 = '2 Mio. DM aufs Konto gebucht (Entwickler)'; zeichne5(); });
+    // Lauf 18 (Befund 12): Schwarzgeld zum Probieren von Kauf und Verkauf
+    G5.knopf('200 000 DM schwarz ins Bargeld (Entwickler)', () => { gd.g.schoepfe('sp:bar', 20000000, 'w', 'entwickler'); m5 = '200 000 DM schwarz ins Bargeld gebucht (Entwickler)'; zeichne5(); });
     G5.knopf('200 000 DM sauber aufs Konto (Entwickler)', () => { gd.g.schoepfe('sp:konto', 20000000, 's', 'entwickler'); m5 = '200 000 DM aufs Konto gebucht (Entwickler)'; zeichne5(); });
     setInterval(zeichne5, 250); window.__ausbauA5Zeichne = zeichne5;
     A.pakete.push('A5');
