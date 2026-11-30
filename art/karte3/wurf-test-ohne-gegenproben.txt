@@ -1,0 +1,13 @@
+=== Prüfung Wurfwaffen (test/k3-wurf.cjs) ===
+  ✔ W1 Waffen, Besitz, Stückzahl – drei Wurfwaffen mit allen Zahlen; 7 falsche Aufrufe ändern nichts; Stückzahl bis max; letztes Stück → aus Inventar und Hand; Festnahme und Tod: weg; Art ohne Stück nicht wählbar; ohne Inventar nichts
+  ✔ W2 Eine Hand – Wurf ↔ Schuss ↔ Nahkampf in beiden Richtungen, auch über waehle des Wurfs; Schlag und Schuss mit Wurfwaffe abgelehnt ohne Spur; Wurf zu Wurf
+  ✔ W3 Werfen, Ziel, Sperren, Takt – Reichweite je Wurfwaffe genau und 5 cm darüber; Kegel 10° beidseitig, 10,5° nicht; ohne Ziel genau 10 m; vor der Wand; kein Ziel durch die Wand; Takt auf die Runde; 6 Sperren für Wurf und Kauf ohne Spur
+  ✔ W4 Flug und Pfandflasche – Treffer genau in der Runde des Aufschlags (Weite ÷ 15 s), 15 Punkte als Schlag; Radius 1 m genau, 1,05 m nicht; ausgewichen 1,05 m nein, 0,95 m ja; nicht am Liegenden; Streuung bis 5 %; Spieler unberührt
+  ✔ W5 Molli – direkt 25 bis 1 m; 8 Brand-Takte zu 10 je genau auf die Runde, dann aus; Spieler 2,5 m genau 80, 2,55 m nichts; Liegende sterben; kein Brand durch die Wand
+  ✔ W6 Granate – Zünder genau 3 s; Schaden 2 / 3 / 3,05 / 5,5 / 7,95 / 8 m nach der Tabelle, genau einmal; Spieler 4 m: 80; nicht durch die Wand; Liegende sterben; mehrere Opfer; Zünder läuft nach der Festnahme
+  ✔ W7 Ereignisse – wurf am Spieler mit Ziel und Punkt; schuss und explosion am Aufschlag (150 m, 60 s); Tat „Schüsse“ in der Kampfreaktion; feuer beim Molli; Flasche ins Leere nur wurf; abgelehnt meldet nichts
+  ✔ W8 Kauf – zwölf Läden aus den Daten; Flasche 1,50 DM in die Kasse, 3 m genau, 3,05 nicht, Wand; 9 Öffnungsgrenzen; Granate schwarz zuerst nach auswärts, Molli 5 DM; höchstens 6 Flaschen; 149,99 DM nein, 150 DM ja
+  ✔ W9 Gewicht – Gewicht je Stück, nach dem Wurf weniger, nach der Festnahme 0; Kauf bis genau zur Grenze; Tempo nach dem Inventar
+  ✔ W10 Zustände, Gleichlauf, Langlauf – Prüfsumme zweimal gleich; 12 Felder im Zustand; übrige Systeme ohne Wurf gleich; Langlauf 3 echte Minuten (Selbstprüfungen, Listen leer); Flaschen bis umgehauen; Kerne unverändert; Probelauf
+Gemessen: Streuung auf 10 m: Mittel 0.26 m, größte 0.50 m · Langlauf 3 echte Minuten: 60 Würfe, 18 Explosionen, 18 Feuer, 11 Tote, 40 Treffer · Flaschen bis umgehauen: 7 · 21 Dateien unverändert · Probelauf 912538317
+ERGEBNIS: 10 von 10 Prüfungen

@@ -1,9 +1,9 @@
 {
  "status": "läuft",
  "start": "2026-11-30T01:25:51+01:00",
- "herzschlag": "2026-11-30T01:42:39+01:00",
+ "herzschlag": "2026-11-30T01:46:37+01:00",
  "auftrag": "2026-11-30-0124-ausbau-c",
- "paket": "C9 Wurfwaffen: Prüfung zuerst fertig (Ausgangswert 0/10), als Nächstes Kern src/k3/wurf.js",
+ "paket": "C9 Wurfwaffen: Kern und Prüfung 10/10; als Nächstes Gegenproben-Zeilen, Probe, zweiter Prüfer",
  "erledigt": [
   "C1 Leben, Verletzung, Tod, Krankenhaus",
   "C2 Nahkampf",
@@ -19,6 +19,6 @@
   "C7a als vorläufig markiert (ruht)"
  ],
  "notiz": "Lauf 9 übernimmt die Sperre „fertig“ von 01:04 (vor 30.11., 11:00 wie frei, Regel „Nachts weiterarbeiten“ 30.11., 00:31).",
- "jetzt": "Kern src/k3/wurf.js schreiben (seit 01:42), danach Prüfung laufen lassen; Ende gegen 03:30",
+ "jetzt": "Gegenproben-Zeilen test/k3-wurf-mutationen.cjs schreiben (seit 01:46); danach Lauf (rund 40 s je Zeile)",
  "naechstes_paket": "keins in Spur C – Zusammenführen, sobald alle vier Sperren auf „fertig“ stehen; danach als neues Paket die Stufe „Ermittlung“"
 }

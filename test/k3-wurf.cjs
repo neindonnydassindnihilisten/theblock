@@ -129,6 +129,11 @@ const zeit = (T, tag, stunde, minute = 0, sek = 0) => { T.W.uhr.t = tag * SOLL.t
 const am = (T, id, d = 1, wand = false) => { const H = WF0.laeden.find(h => h.id === id), s = sp(T); let w = null;
   for (let k = 0; k < 32 && w === null; k++) { const a = k * Math.PI / 16; if ((T.N.frei(H.x + d * Math.cos(a), H.y + d * Math.sin(a), H.x, H.y) && T.N.frei(H.x, H.y, H.x + d * Math.cos(a), H.y + d * Math.sin(a))) !== wand) w = a; }
   if (w === null) throw new Error('Fall leer: keine Richtung ' + (wand ? 'mit' : 'ohne') + ' Wand an ' + id); s.x = H.x + d * Math.cos(w); s.y = H.y + d * Math.sin(w); return H; };
+// Langlauf: der nächste stehende Läufer in freier Sicht zwischen 9 m und der Reichweite; sonst geht der Spieler an den Nächsten heran (10 m, freie Linie)
+function ziel_wurf(T, w) { const s = sp(T), R = SOLL.waffen[w].reich; let b = null, bd = R; const steht = m => { const X = st(T, m); return !X || X.lage === 'steht' || X.lage === 'boden'; };
+  for (const m of T.F.leute) { if (!steht(m)) continue; const q = T.F.lage(m), d = Math.hypot(q.x - s.x, q.y - s.y); if (d >= 9 && d < bd && T.N.frei(s.x, s.y, q.x, q.y)) { bd = d; b = m; } }
+  if (!b) { let c = null, cd = 120; for (const m of T.F.leute) { if (!steht(m)) continue; const q = T.F.lage(m), d = Math.hypot(q.x - s.x, q.y - s.y); if (d < cd) { cd = d; c = m; } } return c && ran(T, c, 10) !== null ? c : null; }
+  const q = T.F.lage(b); s.blick = Math.atan2(q.y - s.y, q.x - s.x); return b; }
 const geld = (T, s, w = 0) => { T.G.schoepfe('sp:bar', s, 's', 'entwickler'); if (w) T.G.schoepfe('sp:bar', w, 'w', 'entwickler'); };
 
 // ---------- W1 Waffen, Besitz, Stückzahl ----------
@@ -331,8 +336,8 @@ versuch(7, () => { (() => {
   for (const [id, tag, h, mi, s, ok] of [['L127', 0, 10, 0, 0, true], ['L127', 0, 9, 59, 59, false], ['L127', 0, 23, 59, 0, true], ['L127', 1, 0, 0, 0, false], ['L228', 6, 12, 0, 0, false], ['L228', 5, 13, 59, 0, true], ['L228', 5, 14, 0, 0, false], ['L007', 1, 0, 59, 0, true], ['L007', 1, 1, 0, 0, false]]) {
     const T = welt(); geld(T, 100000); am(T, id, 1); zeit(T, tag, h, mi, s); const w = id === 'L007' ? 'granate' : 'flasche', r = T.X.kaufe(w); if (!!(r && r.ok) !== ok || (!ok && r.grund !== 'zu')) f.push(id + ' Tag ' + tag + ' ' + h + ':' + mi + ':' + s + ' – ' + JSON.stringify(r)); }
   // Granate unter der Hand: 150 DM bar, schwarz zuerst, nach auswärts (keine Kasse)
-  (() => { const T = welt(); T.G.vernichte('sp:bar', T.G.stand('sp:bar').s, 'entwickler'); geld(T, 20000, 5000); zeit(T, 0, 12); am(T, 'L007', 1); const r = T.X.kaufe('granate'), b = bar(T);
-    if (!r || !r.ok || b.w !== 0 || b.s !== 10000 || hat(T, 'kasse:L007') !== 0) f.push('Granate: ' + JSON.stringify(r) + ' bar ' + JSON.stringify(b));
+  (() => { const T = welt(); T.G.vernichte('sp:bar', T.G.stand('sp:bar').s, 'entwickler'); geld(T, 20000, 5000); zeit(T, 0, 12); am(T, 'L007', 1); const k0 = hat(T, 'kasse:L007'), r = T.X.kaufe('granate'), b = bar(T);
+    if (!r || !r.ok || b.w !== 0 || b.s !== 10000 || hat(T, 'kasse:L007') !== k0) f.push('Granate: ' + JSON.stringify(r) + ' bar ' + JSON.stringify(b));
     const r2 = T.X.kaufe('molli'); if (!r2 || !r2.ok || bar(T).s !== 9500) f.push('Molli 5 DM: ' + JSON.stringify(r2) + ' ' + JSON.stringify(bar(T))); })();
   // höchstens max; kein Geld; abgelehnt ändert nichts
   (() => { const T = welt(); geld(T, 100000); zeit(T, 0, 12); am(T, 'L127', 1); for (let k = 0; k < SOLL.waffen.flasche.max; k++) T.X.kaufe('flasche'); if (T.X.stueck('flasche') !== SOLL.waffen.flasche.max) f.push('nicht 6 Flaschen: ' + T.X.stueck('flasche'));
@@ -361,7 +366,7 @@ versuch(8, () => { (() => {
 versuch(9, () => { (() => {
   const f = [];
   const ablauf = () => { const T = welt({ saat: 77, leute: 1.2, dichte: 0.5 }); schritte(T, 300); for (const w of WN) gib(T, w, 6);
-    for (let s = 0; s < 40; s++) { const w = WN[s % 3]; if (!T.X.stueck(w)) gib(T, w, 6); T.X.waehle(w); sp(T).blick = s * 0.7; T.X.werfe(); schritte(T, 15); }
+    for (let s = 0; s < 40; s++) { const w = WN[s % 3]; if (!T.X.stueck(w)) gib(T, w, 6); T.X.waehle(w); if (s % 2) sp(T).blick = s * 0.7; else ziel_wurf(T, w); T.X.werfe(); schritte(T, 30); }
     return { summe: T.W.pruefsumme(), z: JSON.stringify(T.X.z) }; };
   const A = ablauf(), B = ablauf(); if (A.summe !== B.summe || A.z !== B.z) f.push('Prüfsumme nicht gleich: ' + A.summe + ' / ' + B.summe); if (!(JSON.parse(A.z).wuerfe >= 30)) f.push('Fall leer: ' + A.z);
   // jedes Feld im Zustand
@@ -380,8 +385,7 @@ versuch(9, () => { (() => {
   // Langlauf am Markt: 3 echte Minuten, alle drei Wurfwaffen reihum; Selbstprüfungen, Listen leer danach
   (() => { const T = welt({ saat: 9, leute: 1.5, dichte: 0.5 }), X = T.X; let fehler = 0; schritte(T, 300); const b0 = T.G.pruefe();
     for (let s = 0; s < 180; s++) { const w = WN[Math.floor(s / 10) % 3]; if (!X.stueck(w)) gib(T, w, 4); X.waehle(w);
-      if (s % 3 === 0) { let b = null, bd = 1e9; for (const m of T.F.leute) { const q = T.F.lage(m), d = Math.hypot(q.x - sp(T).x, q.y - sp(T).y); if (d > 6 && d < 18 && d < bd && !(st(T, m) && st(T, m).lage === 'tot')) { bd = d; b = q; } }
-        if (b) { sp(T).blick = Math.atan2(b.y - sp(T).y, b.x - sp(T).x); X.werfe(); } }
+      if (s % 3 === 0 && ziel_wurf(T, w)) X.werfe();
       schritte(T, 30); if (T.Q.gewahrsam || T.Q.drin) { T.Q.gewahrsam = null; T.Q.drin = null; } if (T.L.gesperrt()) { T.L.krankenhaus = null; T.L.leben = 100; }
       if (s % 10 === 0) for (const [k, v] of [...Object.entries(X.pruefe()), ...Object.entries(T.K.pruefe()), ...Object.entries(T.G.pruefe())]) if (v) { fehler++; if (f.length < 8) f.push('Langlauf Sekunde ' + s + ': ' + k + ' = ' + v); } }
     schritte(T, rd(15)); if (X.flug.length || X.feuer.length) f.push('nach dem Langlauf: Flug ' + X.flug.length + ', Feuer ' + X.feuer.length); if (fehler) f.push('Langlauf: ' + fehler + ' Fehler');
