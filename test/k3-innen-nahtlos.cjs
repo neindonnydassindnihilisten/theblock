@@ -84,7 +84,7 @@ const gh = k => (k.oben - k.unten) / Math.max(1, k.stock);
       let nx = -uz, nz = ux; if (imPoly((p0[0] + p1[0]) / 2 + nx * .05, (p0[1] + p1[1]) / 2 + nz * .05, r.umriss)) { nx = -nx; nz = -nz; }
       for (let tt = .5; tt < L - .5; tt += 1) { const x = p0[0] + ux * tt, z = p0[1] + uz * tt; n++;
         if (W.blockiert(x + nx * .3, z + nz * .3, .22)) f.push(r.id + ': draußen 0,3 m vor der Wand für die Kamera gesperrt');
-        if (!W.blockiert(x - nx * .3, z - nz * .3, .22)) f.push(r.id + ': von draußen kommt die Kamera ins Haus (' + (x - nx * .3).toFixed(1) + ' | ' + (z - nz * .3).toFixed(1) + ')'); if (f.length > 20) break; } } }
+        for (const ab of [.3, 1.0]) if (!W.blockiert(x - nx * ab, z - nz * ab, .22)) f.push(r.id + ': von draußen kommt die Kamera ins Haus (' + (x - nx * ab).toFixed(1) + ' | ' + (z - nz * ab).toFixed(1) + ')'); if (f.length > 20) break; } } }
   pruef(PRUEF[2], !f.length && n > 50 && NR.length >= 2, f.length ? f : [n + ' Stellen: draußen vor der Wand frei, im Haus für die Kamera von draußen gesperrt (wie die massiven Häuser)']);
 }
 // ================= N4 Hin und zurück =================

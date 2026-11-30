@@ -3,11 +3,11 @@
 // W0 lädt ohne Fehler, Kern = src/k3/innen.js, Daten = art/karte3/innen/innen-daten.json, Sprungpunkte · W1 Kesselhaus hinein und hinaus · W2 Treppe hinauf, Empore nicht herunter
 // W3 Wände (16 Richtungen, hinaus nur durch die Tür) · W4 Laden mit Schnitt hin und zurück · W5 Kamera und Ausblenden in allen Sichten · W6 drinnen kein Einsteigen ins Auto.
 // Gegenprobe: mit der Hauptspieldatei als Datei meldet W0 „Innenräume fehlen“. Aufruf aus einem Arbeitsordner: node /home/claude/theblock/test/k3-innen-welt.cjs [datei]
-// Nachtarbeit N1 (30.11.2026): Sprungpunkte „Test: Innen – …“ jetzt 18 (10 aus Lauf 1 + je zwei für Altbauwohnung, Plattenwohnung, Garage/Werkstatt, Keller); die neuen Räume prüft test/k3-innen-vorlagen-welt.cjs.
+// Nachtarbeit (30.11.2026): Sprungpunkte „Test: Innen – …“ jetzt 26 (10 aus Lauf 1, je zwei für Altbauwohnung, Plattenwohnung, Garage/Werkstatt, Keller – N1 –, je vier für Kneipe und Lagerhalle – N2); die neuen Räume prüfen test/k3-innen-vorlagen-welt.cjs und test/k3-innen-nahtlos-welt.cjs.
 'use strict';
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
-const SOLL = { orte: 18, schnitt_ueber: 2.6, tuer_aussen_m: 1.6, dt: 1 / 30, r_figur: 0.38 };
+const SOLL = { orte: 26, schnitt_ueber: 2.6, tuer_aussen_m: 1.6, dt: 1 / 30, r_figur: 0.38 };
 (async () => {
   const datei = process.argv[2] || path.join(ROOT, 'dist/der-block-karte3-probe-e.html');
   const KERN = fs.readFileSync(path.join(ROOT, 'src/k3/innen.js'), 'utf8'), DATEN = fs.readFileSync(path.join(ROOT, 'art/karte3/innen/innen-daten.json'), 'utf8');

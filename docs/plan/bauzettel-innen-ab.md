@@ -144,3 +144,36 @@ Befunde gekürzt: `art/karte3/innen/pruefer2-n1.txt`. Jeder Befund galt als Fehl
 - **Quellen (13, 18, 19, 20):** Pflicht-Zwecke im Test getrennt nach Quelle (`q`) und eigener Wahl; Abschnitt 8.4 gilt mit W21 (Treppenhaus nur als Podest im Schnitt-Raum, Frage F9); Hinweis des Kellers berichtigt; Decke, Augenhöhen als Wahlen W23, W24; § 20a als „nicht geprüft“ vermerkt.
 - **Prüflücken (21–24):** V7 rechnet in 3D von Fensterecken und offener Tür (Augen 1,0 und 1,7 m) zu Ecken und Mitte in 0,1 und 1,0 m Höhe; V3 meldet jeden Übergang zwischen Zonen ohne Tür (Trennwände); V1 prüft Raumhöhe ≥ 2,2 m, Türen ≥ 2,05 m mit Sturz, Fenster zwischen Boden und Decke, Mindestmaße der Stellflächen, Boden vor der Tür gegen `unten` des Hauses (±0,1 m) und 400 m auf 6 mm. Gegenproben dazu: 36 von 36 rot.
 - **Offen als Frage (4, 7, 14):** Garage zum Unterschlupf (F7), Tor der Garage (F8).
+
+## 10. Nachtarbeit N2 – nahtlose Räume in gewöhnlichen Häusern: Kneipe und Lagerhalle am Hafen (30.11.2026, 02:1x)
+Auftrag 29.11.: „Bahnhof, Hallen und Kneipen nahtlos (Dach und obere Stockwerke blenden aus, Kamera bleibt)“. Lauf 1 konnte nahtlos nur das Kesselhaus (Einzelstück mit Empore). N2 baut den allgemeinen Weg für einen Hauskörper der Karte.
+
+### 10.1 Verbindungsplan
+| Verbindung | Weg | Nie passieren darf | Messung |
+|---|---|---|---|
+| Haus der Karte → Raum | `nahtlos_raum()` in `innen_daten.py`: Umriss = Grundriss des Hauskörpers, Hülle = der Körper (unten, oben), Wände aus seinen Kanten in voller Höhe mit Tür und Fenstern der Front | Haus sieht von außen anders aus (Wände fehlen in oberen Geschossen, Lücken) | N2: rund um den Umriss in jedem Geschoss eine Wand, außer Tür und Fenster |
+| Raum → Motor-Teil (`innen_probe.py`, `innen_motor.js`) | Hülle per Haus-Id gefunden (Körper `n` = Haus-Id), Kollision des Motors aus (`k = 0`), Wände und Dach in eigenen Bereichen wie beim Kesselhaus; Decke über dem Erdgeschoss als Kasten; Nachbarteile (Oberlichter, flaches Dach) mit Schnitt | Kesselhaus oder andere Häuser ändern sich; Motor-Datei ändert sich | Y0: genau ein Hüllkörper mit k = 0; Weltprüfungen Lauf 1 und N1 weiter grün; Byte-Gleichheit ohne Schalter |
+| Raum → Kern `innen.js` (unverändert) | Böden, Körper, Decke, Hülle wie beim Kesselhaus | Kern braucht neue Wege | Kern unverändert (`git diff`) |
+| draußen | Kern sperrt ohne Höhe den ganzen Umriss (Kamera, Passanten) wie vorher die massive Hülle | Kamera schaut von draußen ins Haus; draußen gilt als drinnen | N3 |
+
+### 10.2 Was gebaut wird
+`daten/innen/kneipe.json` (Vorlage 4 von 8) auf der Kneipe der Karte L103 im Altstadthaus G2004 (8,8 × 13,3 m, 4 Geschosse): Gastraum mit Tresen, Kasse, drei Tischen, Automat, Plätze für Gäste und Personal; hinten Toiletten und Lager; Decke über dem Erdgeschoss (3,75 − 0,3 m). `daten/innen/lagerhalle.json` (Vorlage 6 von 8) auf der leeren Halle L333 in Hafen West (H1, 93,7 × 39 m Trapez, 9 m): eine Halle bis unters Dach, sechs Hochregale (5 m), Lagerflächen, Plätze für Wachen, Büro mit Tresorplatz; Oberfenster. Je vier Sprungpunkte (vor der Tür, drinnen, von oben, isometrisch).
+
+### 10.3 Was nicht dazugehört
+Tor für Autos in der Halle (mit Auto drinnen sperrt der Kern das Aussteigen – Frage F11), obere Stockwerke begehbar, Keller der Kneipe, Bahnhofshalle (N3), Aussehen und Namen.
+
+### 10.4 Prüfungen
+`test/k3-innen-nahtlos.cjs` N1–N8 (Daten gegen haeuser.json, Hülle in allen Geschossen, draußen wie vorher, hinein und hinaus 10×, Kamera unter der Decke, Schnitt, Fenster, Wege). **Ehrlich:** die Prüfung entstand nach den Daten, aber vor dem Einbau in den Motor; der Ausgangswert ist am Stand vor N2 gemessen (0 von 8, `nahtlos-ausgangswert.txt`) – LE7. Gegenproben `test/k3-innen-nahtlos-mutationen.cjs` (19 von 19 rot), Weltprüfung `test/k3-innen-nahtlos-welt.cjs` (Y0–Y4). Die Prüfung von Lauf 1 (I1–I8) läuft über die neuen Räume mit (einzige Anpassung: die Decke neben der Empore wird nur in Räumen mit Empore geprüft).
+
+### Quellen (N2)
+- Auftrag 29.11.2026 (Übergang „je nach Ort“: Bahnhof, Hallen und Kneipen nahtlos) und entscheidungen.md 18.11., 19:52–20:05 (Bahnhof und Hallen nahtlos) – Stand 29.11.
+- `docs/plan/architektur.md` 5a (Vorlagen Kneipe, Lagerhalle; „Halle: Lager“) und `docs/plan/immobilien.md` 4 (Kneipe als Einzelladen, Lagerhalle als Gewerbe) – Stand 18.11. / 11.11.
+- `docs/plan/erfahrungen.md` 12 („Lagerhallen von innen: springen, schießen, Wachen, Tresor knacken“; Wunsch: Innenräume wie draußen von oben und in der Ego-Sicht) – Stand 13.11.
+- `docs/plan/gta2-studie.md` Abschnitt 1 (von oben verdeckt das Dach – drinnen ausblenden) – Stand 14.11.
+- Stadtdaten `haeuser.json` (G2004: Laden L103 kneipe, 4 Geschosse zu 3,75 m, flaches Dach als eigener Körper; H1: Laden L333 leer, 1 Geschoss 9 m, 11 Oberlichter) – gemessen 30.11., 02:1x.
+
+### Annahmen (N2, vor dem Bau an den Daten geprüft)
+1. Die Hauskörper der Karte stehen in der Probe als Körper mit `n` = Haus-Id und derselben Punktliste (`haeuser_probe.py`, Zeile 21): geprüft, Y0 findet genau einen Hüllkörper.
+2. Das Gelände im Grundriss ist eben genug für eine Tür ohne Stufe: G2004 Tür 5,90, höchster Punkt 5,91; H1 Tür 2,72, höchster Punkt 2,71 (Spähskript 02:1x); N1 misst Boden gegen Schwelle (≤ 0,6 m).
+3. Die obere Decke liegt über dem Schnitt (3,45 m > 2,6 m), sonst bliebe sie von oben stehen: N6.
+4. An spitzen und einspringenden Ecken ragt ein rechteckiges Wandstück aus dem Grundriss: die Körper werden auf den Grundriss geschnitten (I1 fand es).

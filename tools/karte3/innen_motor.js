@@ -8,7 +8,11 @@
   const IN = K3.Innen.erstelle(D.innen); window.__innen = IN;
   const RAEUME = D.innen.raeume, RID = RAEUME.map(r => r.id);
   // ---------- Hülle im Körperpuffer: Bereiche je Körper (bauen() meldet sie) ----------
-  const BER = []; window.__innenBereich = (h, a, b, c) => BER.push({ ix: h.ix, ir: h.ir, a: a / 8, b: b / 8, c: c / 8 });
+  const BER = [], UMG = [];       // UMG: alle übrigen Körper (Nachtarbeit N2b: Nachbarhäuser im Umkreis werden drinnen von oben und isometrisch mit dem Schnitt gezeichnet)
+  window.__innenBereich = (h, a, b, c) => { if (h.ix) { BER.push({ ix: h.ix, ir: h.ir, a: a / 8, b: b / 8, c: c / 8 }); return; }
+    let x0 = 1e9, z0 = 1e9, x1 = -1e9, z1 = -1e9; for (const q of h.p) { x0 = Math.min(x0, q[0]); z0 = Math.min(z0, q[1]); x1 = Math.max(x1, q[0]); z1 = Math.max(z1, q[1]); }
+    if (c > a) UMG.push({ a: a / 8, c: c / 8, x0, z0, x1, z1, oben: h.z + h.h }); };
+  const UMKREIS = 30;             // m um die Figur (Wahl W29, kippbar; Vorbild Project Zomboid in ideen.md)
   // ---------- Kollision und Boden: der Kern zusätzlich zum Motor; drinnen fragt die Kamera nur den Raum ----------
   const _blockiert = blockiert, _bodenY = bodenY, _einAus = einAus, _sprung = sprung, _schritt = schritt, _zeichne = zeichne;
   // Ohne Höhe fragt drinnen nur die Kamera (in zeichne) den Raum; andere Stellen ohne Höhe (z. B. gehwegBei der Passanten) sehen die Welt wie draußen
@@ -120,6 +124,9 @@ void main(){if(vp.y>schnitt)discard;vec3 c=vc;if(vuv.y>-50.){if(vuv.y<0.)c*=.8;e
     let rufe = 0; const z = IN.zustand(), ri = RID.indexOf(z.raum), weg = [];
     const schnittB = [];       // Dach der Hülle, Aufsätze, Nachbarteile: von oben und isometrisch drinnen mit dem Schnitt gezeichnet statt ganz
     for (const e of BER) { const aus = ri === e.ir && IN.dachAus(kam.modus); if (e.ix === 1) { weg.push([e.a, e.b]); if (aus) { weg.push([e.b, e.c]); schnittB.push([e.b, e.c]); } } else if (aus) { weg.push([e.a, e.c]); schnittB.push([e.a, e.c]); } }
+    let umg = 0;
+    if (ri >= 0 && RAEUME[ri].art === 'nahtlos' && IN.dachAus(kam.modus)) { const sh0 = IN.schnittHoehe(kam.modus, steht === undefined ? 0 : steht);   // Nachbarhäuser im Umkreis: über dem Schnitt weg (sonst verdecken sie isometrisch den Raum)
+      for (const e of UMG) { if (e.oben <= sh0) continue; const dx = Math.max(e.x0 - sp.x, 0, sp.x - e.x1), dz = Math.max(e.z0 - sp.z, 0, sp.z - e.z1); if (dx * dx + dz * dz > UMKREIS * UMKREIS) continue; weg.push([e.a, e.c]); schnittB.push([e.a, e.c]); umg++; } }
     weg.sort((p, q) => p[0] - q[0]); let pos = 0;
     for (const [a, b] of weg) { if (a > pos) { gl.drawArrays(gl.TRIANGLES, pos, a - pos); rufe++; } pos = Math.max(pos, b); }
     if (koerper.n > pos) { gl.drawArrays(gl.TRIANGLES, pos, koerper.n - pos); rufe++; }
@@ -129,7 +136,7 @@ void main(){if(vp.y>schnitt)discard;vec3 c=vc;if(vuv.y>-50.){if(vuv.y<0.)c*=.8;e
       gl.uniform1f(gl.getUniformLocation(P_INNEN, 'schnitt'), +i === ri ? sh : 1e9);
       gl.bindVertexArray(GEB[i].b.vao); gl.drawArrays(gl.TRIANGLES, 0, GEB[i].b.n); rufe++;
       if (GEB[i].leere && +i === ri) { gl.bindVertexArray(GEB[i].leere.vao); gl.drawArrays(gl.TRIANGLES, 0, GEB[i].leere.n); rufe++; } }
-    window.__innenBild = { schnitt: sh, weg: weg.length, geschnitten: schnittB.length, raum: z.raum, modus: kam.modus };
+    window.__innenBild = { schnitt: sh, weg: weg.length, geschnitten: schnittB.length, umgebung: umg, raum: z.raum, modus: kam.modus };
     setz(P_FARBE); kr(P_FARBE); return rufe;
   };
 })();

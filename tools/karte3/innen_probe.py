@@ -80,7 +80,7 @@ def daten(D, K):
 HAKEN = [   # (Stelle im Motor, Ersatz) – jede genau einmal
     ('for(const h of D.haus){SH=h.sh||null;', 'for(const h of D.haus){const _ie0=k.length;SH=h.sh||null;'),
     ('lauf+=l}\n  if(h.r3){', 'lauf+=l}\n  const _ie1=k.length;if(h.r3){'),
-    ('else for(const q of d)ve(q[0],top,q[1],0,-100,dc,ton)}\n // Schornstein', 'else for(const q of d)ve(q[0],top,q[1],0,-100,dc,ton);if(h.ix&&window.__innenBereich)__innenBereich(h,_ie0,_ie1,k.length)}\n // Schornstein'),
+    ('else for(const q of d)ve(q[0],top,q[1],0,-100,dc,ton)}\n // Schornstein', 'else for(const q of d)ve(q[0],top,q[1],0,-100,dc,ton);if(window.__innenBereich)__innenBereich(h,_ie0,_ie1,k.length)}\n // Schornstein'),
     ('setz(P_FARBE);kr(P_FARBE);gl.bindVertexArray(koerper.vao);gl.drawArrays(gl.TRIANGLES,0,koerper.n);rufe++;',
      'setz(P_FARBE);kr(P_FARBE);gl.bindVertexArray(koerper.vao);if(window.__innenKoerper)rufe+=__innenKoerper(setz,kr);else{gl.drawArrays(gl.TRIANGLES,0,koerper.n);rufe++}'),
     ('const ex=tp[0]-r[0]*A*k,ez=tp[2]-r[2]*A*k;eye=[ex,Math.max(bodenY(ex,ez,steht)+.35,tp[1]-r[1]*A*k),ez];fov=1.12}',
