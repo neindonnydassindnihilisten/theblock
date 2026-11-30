@@ -810,11 +810,25 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU
              'Wohngebietszentrum der Platte: Gaststätte, Fleischer, Bäcker (Goldene Kruste), Post im Erdgeschoss der Riegel an der Ladenzeile (WD24).'),
             # Lauf 4 (Rundgang über die ganze Stadt, Bauzettel docs/plan/bauzettel-rundgang-ab.md)
             ('Fußgängerzone (Bekleidung, Fassung 7)', lambda l: l.get('ausbau') == 'D' and l['art'] in ('klamotten', 'schuhe') and '(Fußgängerzone)' in (l.get('strasse') or ''),
-             'Bekleidung und Schuhe zuerst an der Fußgängerzone und am Markt, dann an Haupt- und Sammelstraßen, Gassen erst zuletzt (WD33); vorher lagen 8 von 12 Schuhläden in Gassen.')):
+             'Bekleidung und Schuhe zuerst an der Fußgängerzone und am Markt, dann an Haupt- und Sammelstraßen, Gassen erst zuletzt (WD33); vorher lagen 8 von 12 Schuhläden in Gassen.'),
+            # Lauf 5 (Nachtauftrag 30.11., Paket N1, Bauzettel docs/plan/bauzettel-fachhandel-ab.md)
+            ('Fleischer [Platzhalter] (neu, Lauf 5)', lambda l: l.get('ausbau') == 'D' and l['art'] == 'fleischer' and '22 100' in (l.get('quelle_d') or ''),
+             'neuer Fleischer an Haupt- oder Sammelstraße (1 je 3 700 Bewohner – Meisterbetriebe 1996, schwache Quelle; vorher 13 für die Stadt, 1 je 6 300); Bäcker bleiben 13 (Goldene Kruste, entschieden).')):
         _l = _erste(_f)
         if not _l: continue
         _x, _y, _b = _vor_laden(_l['id'])
         _dn.append(dict(n='Test: Stadt – ' + _n, x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_VS + 'Hier: ' + (_l.get('name') or _l['art']) + ' (' + _l['id'] + ', ' + _l['viertel'] + ') – ' + _was, fehlt=_VF))
+    # Lauf 5 (Paket N2, Bauzettel docs/plan/bauzettel-fachaerzte-ab.md): Zahnarzt, Facharzt, Gesundheitszentrum – nur Daten (aerzte-d.json), kein Bau
+    _AE = json.load(open('art/karte3/aerzte-d.json'))['praxen'] if os.path.exists('art/karte3/aerzte-d.json') else []
+    for _art, _n, _was in (('zahnarzt', 'Zahnarztpraxis (nur Daten)', 'Zahnarztpraxis im 1. Obergeschoss (1 je 1 560 Bewohner, Brandenburg 2000, freie Praxis); die Figur sieht nur das Wohnhaus.'),
+                           ('facharzt', 'Facharztpraxis (nur Daten)', 'Facharztpraxis im 1. Obergeschoss (1 je 1 357 Bewohner, Brandenburg 2000); Fachrichtungen offen.')):
+        _c = [p_ for p_ in _AE if p_.get('art') == _art and p_.get('haus') in _GT]
+        if not _c: continue
+        _p = min(_c, key=lambda p_: (math.dist((p_['x'], p_['y']), START[:2]), p_['id'])); _x, _y, _b = _vor_tuer(dict(haus=_p['haus']))
+        _dn.append(dict(n='Test: Stadt – ' + _n, x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_VS + 'Hier: ' + _p['id'] + ' (' + _p['viertel'] + ', Haus ' + _p['haus'] + ') – ' + _was, fehlt=_VF))
+    for _p in [p_ for p_ in _AE if p_.get('art') == 'poliklinik'][:1]:
+        _dn.append(dict(n='Test: Stadt – Gesundheitszentrum (ehemalige Poliklinik, nur Daten)', x=round(_p['x'], 1), z=round(_p['y'], 1), blick=0.0, fest=1, neu=1, k='Neu zum Testen',
+                        soll=_VS + 'Hier: ' + _p['id'] + ' am Rand des Krankenhausgeländes (Nordvorstadt) – Gesundheitszentrum mit 5 Fachärzten (Brandenburg 2001: 31 Zentren, 141 Ärzte). Ein eigenes Gebäude ist ein Auftrag für den Karten-Chat.', fehlt=_VF))
     _PDD = json.load(open('art/karte3/polizei-daten.json'))
     for _w in _PDD['wachen'][1:]:
         _x, _y, _b = _vor_tuer(dict(haus=_w['haus']))

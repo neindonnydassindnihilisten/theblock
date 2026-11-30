@@ -151,6 +151,7 @@ VERSORGUNG_D = [   # (Paket, Art, Gruppe gleicher Arten, Einwohner je Stelle, An
  ('D7', 'fleischer', ('fleischer',), 3700, 0.0, 150, '22 100 Meisterbetriebe des Fleischerhandwerks 1996 = 1 je rund 3 700 EW (Bund, ohne Filialen; heimischelandwirtschaft.de ohne eigene Quellenangabe – schwache Quelle); Untergrenze 1 je 5 570 (Einzelhandel mit Fleisch Brandenburg 1993, HGZ-3/93 Tab. 3.1, ohne Handwerk); Lage wie Fachhandel, 150 m gleicher Art (eigene Wahl WD38)'),
  # AUSBAU-D Ende
 ]
+ECKLADEN_GRUPPE_D, ECKLADEN_ABST_D = next((g_, a_) for _p, a, g_, _j, _k, a_, _q in VERSORGUNG_D if a == 'eckladen')   # Lauf 5: Gruppe und Abstand der Eckläden (eine Stelle, L23)
 PAKETE_D = ('D2', 'D3', 'D6', 'D7')  # welche Pakete der Spur D gebaut sind (D7: Lauf 5, Fleischer)
 WOHNVIERTEL_D = ('Platte Ost', 'Platte West', 'Altstadt', 'Nordvorstadt', 'Ostvorstadt', 'Bahnhofsviertel', 'Hafenvorstadt mit der Meile')   # Platte zuerst (Dienstleistungszentrum), dann der Kern
 KERN_D = 'Altstadt'                  # Kern der Stadt (Markt mit Rathaus); SB10
@@ -233,6 +234,7 @@ def versorgung_d(LL, ziel, frei_kand, setze, neu, G, GP, BP, D, e, wert, klasse,
             if name_ and any(s[2] == G[gid]['block'] and s[3] == name_ for s in S_()): return False                      # Kette nie doppelt im Block (L6)
             if art == 'post' and any(math.dist((q.x, q.y), (l['x'], l['y'])) < POST_BANK_ABSTAND_D for l in LL if l['art'] == 'bank'): return False
             if art == 'eckladen' and any(math.dist((q.x, q.y), (l['x'], l['y'])) < PL_ECK_KIOSK_D for l in LL if l['art'] in ('kiosk', 'getraenke') and not l.get('leer')): return False   # Fassung 6b (Prüfer 5): 80 m zu Kiosk/Getränke
+            if art != 'eckladen' and art in ECKLADEN_GRUPPE_D and any(math.dist((q.x, q.y), (l['x'], l['y'])) < ECKLADEN_ABST_D for l in LL if l['art'] == 'eckladen'): return False   # Lauf 5 (N1): später gesetzte Lebensmittel (Fleischer D7) halten den Abstand der Eckläden (L23, WD31) – Eckladen bleibt der einzige Lebensmittelladen bis 150 m
             return True
         for v in WOHNVIERTEL_D:
             da = [l for l in LL if l['art'] in (('eckladen',) if art == 'eckladen' else gruppe) and l['viertel'] == v]   # Lauf 3 (f): Eckläden zählen nur sich
