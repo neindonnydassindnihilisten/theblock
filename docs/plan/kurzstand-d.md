@@ -104,5 +104,5 @@ Siehe Schlussstand; Dateien `art/karte3/probe-versorgung/kaufkraft-fassung8.txt`
 - Wer `laeden.py` neu laufen lässt, braucht `art/karte3/versorgung-nachfrage.json` (eingefroren, WD4) und seit Lauf 6 `art/karte3/versorgung-flaeche-d.json` (Grundfläche der Vorderhäuser am Stand f9005ac, eingefroren; neu erzeugen nur mit `python3 tools/karte3/flaeche_d.py`, wenn sich Häuserformen ändern).
 - Diagnose der Kerne (Lauf 6): Kopien der Tests in `art/karte3/probe-versorgung/diag/` (`node art/karte3/probe-versorgung/diag/diag-lieferwagen.cjs --ohne-gegenproben` usw., aus dem Projektordner; Pfad `/home/claude/theblock` fest eingetragen).
 
-## Abnahme (Lauf 5, Auftrag 2026-11-30-0105-nacht-d)
-`python3 tools/abnahme.py` (02:3x): RC 0 – 10 erfüllt, 1 teilweise (Versorgung 2 alte Befunde: Grundschulen, Eckladen Ostvorstadt 3/4 – Frage i nach Vorschlag); Daueranforderungen grün. Eigener Fehler der ersten Abnahme: Zeit im Eintrag der Entscheidungsliste geschätzt (02:10 statt 02:06, F25) – berichtigt. Wird am Ende des Laufs noch einmal gelaufen.
+## Abnahme (Lauf 6)
+`python3 tools/abnahme.py` für `2026-11-30-0815-sparkasse-d` (09:2x): erster Lauf 1 Fehler – eigener: Lesenachweis zu `ausbau-1127.md` zitierte nicht wörtlich (Markdown-Sternchen weggelassen; F25-Art) – Zitat berichtigt in allen drei Aufträgen von Lauf 6, Abnahme neu (Ergebnis unten im Schlussstand). Dazu die Aufträge `-0710-maerkte-d` und `-0600-kerne-ursachen-d` einzeln abgenommen. Lauf 5: RC 0 (Versorgung „teilweise“ mit den zwei alten Befunden).
