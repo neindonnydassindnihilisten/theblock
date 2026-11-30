@@ -1,4 +1,4 @@
-Ladetest der Probe-Spieldatei Spur D, Fassung 8e (Lauf 5, 30.11.2026, 02:4x, nach Rundgang): node test/karte3-lade.cjs dist/der-block-karte3-probe-d.html (aus einem Arbeitsordner), RC=0
+Ladetest der Probe-Spieldatei Spur D, Fassung 9b (Lauf 5, 30.11.2026, 03:1x): node test/karte3-lade.cjs dist/der-block-karte3-probe-d.html (aus einem Arbeitsordner), RC=0
 Gehtest Brücke Teichgrabenbrücke Seite -1 durch [82,32]
 Gehtest Brücke Teichgrabenbrücke Seite 0 durch [82,32]
 Gehtest Brücke Teichgrabenbrücke Seite 1 durch [82,32]
@@ -17,11 +17,11 @@ Sprungpunkt 12 Test: Stadt – Reisebüro [Platzhalter] (Nordvorstadt) {"y":5.17
 Sprungpunkt 13 Test: Stadt – Gaststätte Platte Ost [Platzhalter] {"y":8.900999641418457,"typ":8}
 Sprungpunkt 14 Test: Stadt – Fußgängerzone (Bekleidung, Fassung 7) {"y":5.989999771118164,"typ":2}
 Sprungpunkt 15 Test: Stadt – Fleischer [Platzhalter] (neu, Lauf 5) {"y":4.840000152587891,"typ":2}
-Sprungpunkt 16 Test: Stadt – Zahnarztpraxis (nur Daten) {"y":4.744666544596354,"typ":2}
-Sprungpunkt 17 Test: Stadt – Facharztpraxis (nur Daten) {"y":4.090000152587891,"typ":2}
+Sprungpunkt 16 Test: Stadt – Zahnarztpraxis (nur Daten) {"y":4.929999828338623,"typ":2}
+Sprungpunkt 17 Test: Stadt – Facharztpraxis (nur Daten) {"y":4.079999923706055,"typ":2}
 Sprungpunkt 18 Test: Stadt – Gesundheitszentrum (ehemalige Poliklinik, nur Daten) {"y":6.762000083923341,"typ":2}
 Sprungpunkt 19 Test: Stadt – zweite Wache (Polizeistation, nur Daten) {"y":3.7813333034515386,"typ":2}
-Sprungpunkt 20 Test: Stadt – Telefonzelle mit Halteplatz {"y":4.20099983215332,"typ":2}
+Sprungpunkt 20 Test: Stadt – Telefonzelle mit Halteplatz {"y":4.12966677347819,"typ":2}
 Sprungpunkt 21 Test: Stadt – wohlhabendes Haus am Teich {"y":3.7370000123977656,"typ":2}
 Soll-Text: block|✕Test: Stadt – Bank Schweinspart (neue S
 LADETEST: ok
