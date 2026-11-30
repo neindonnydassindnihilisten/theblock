@@ -1,4 +1,4 @@
-Ladetest der Probe-Spieldatei Spur D, Fassung 9b (Lauf 5, 30.11.2026, 03:1x): node test/karte3-lade.cjs dist/der-block-karte3-probe-d.html (aus einem Arbeitsordner), RC=0
+Ladetest der Probe-Spieldatei Spur D, Fassung 9b mit Sprungpunkten Lauf 6 (30.11.2026, 06:4x): node test/karte3-lade.cjs dist/der-block-karte3-probe-d.html (aus einem Arbeitsordner), RC=0
 Gehtest Brücke Teichgrabenbrücke Seite -1 durch [82,32]
 Gehtest Brücke Teichgrabenbrücke Seite 0 durch [82,32]
 Gehtest Brücke Teichgrabenbrücke Seite 1 durch [82,32]
@@ -23,6 +23,9 @@ Sprungpunkt 18 Test: Stadt – Gesundheitszentrum (ehemalige Poliklinik, nur Dat
 Sprungpunkt 19 Test: Stadt – zweite Wache (Polizeistation, nur Daten) {"y":3.7813333034515386,"typ":2}
 Sprungpunkt 20 Test: Stadt – Telefonzelle mit Halteplatz {"y":4.12966677347819,"typ":2}
 Sprungpunkt 21 Test: Stadt – wohlhabendes Haus am Teich {"y":3.7370000123977656,"typ":2}
+Sprungpunkt 22 Test: Stadt – Anlieferung an der Wohnstraße (Supermarkt L392) {"y":4.744666544596354,"typ":2}
+Sprungpunkt 23 Test: Stadt – Markt ohne Lkw-Platz (L385) {"y":2.8469999790191713,"typ":2}
+Sprungpunkt 24 Test: Stadt – Bahnhofstraße (nur leere Läden) {"y":4.128333409627278,"typ":2}
+Sprungpunkt 25 Test: Stadt – Zeuge bei 1300/2000 (Polizei I P5) {"y":2.5036666631698608,"typ":2}
 Soll-Text: block|✕Test: Stadt – Bank Schweinspart (neue S
 LADETEST: ok
-rc=0

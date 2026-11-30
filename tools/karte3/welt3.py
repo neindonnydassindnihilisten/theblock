@@ -843,6 +843,16 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU
         _h = min(_wh, key=lambda h: (math.dist((h['x'], h['y']), (1627, 1705)), h['id'])); _x, _y, _b = _vor_tuer(dict(haus=_h['id']))
         _dn.append(dict(n='Test: Stadt – wohlhabendes Haus am Teich', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen',
                         soll=_VS + 'Hier: Haus ' + _h['id'] + ' (Ostvorstadt, am Stadtteich) – wohlhabende Bewohner (Schicht in den Daten der Wirtschaft): die 5 % Wohlhabenden wohnen jetzt am Teich (50 %, zuerst Häuser mit großen Wohnungen), in der Siedlung der 30er (25 %) und verstreut um Markt und Kirche (25 %) statt zufällig über Altstadt und Nordvorstadt. Villen als eigene Bauform fehlen (Karten-Chat).', fehlt=_VF))
+    # Lauf 6 (30.11., N7, Bericht art/karte3/probe-versorgung/kerne-ursachen-d.txt): Stellen, an denen Prüfungen anderer Kerne rot sind – nur Lage, nichts gebaut
+    for _lid, _n, _was in (('L392', 'Anlieferung an der Wohnstraße (Supermarkt L392)', 'Lkw-Plätze dieses Markts liegen an einer Wohnstraße (Richtung 1160); dort streift der Lkw beim Einparken das Auto auf dem Nachbarplatz (Lieferwagen L10). 13 der 18 neuen Märkte haben kein Lkw-Platzpaar an einer Sammelstraße – Frage (o), Ladezonen.'),
+                           ('L385', 'Markt ohne Lkw-Platz (L385)', 'kein Platzpaar für einen Lkw bis 60 m: hier erscheint nie ein Lieferwagen („kein_platz“, gewollt). Ladezone wäre ein Auftrag an Karten-Chat und Spur B.'),
+                           ('L297', 'Bahnhofstraße (nur leere Läden)', 'die Bahnhofstraße hat an Haupt-/Sammelstraßen des Bahnhofsviertels nur zwei leere Läden (L297, L298); neue Läden dort teilen die Häuser (LD8) – Auftrag an den Karten-Chat.')):
+        _l = _LD.get(_lid)
+        if not _l or not _vor_laden(_lid): continue
+        _x, _y, _b = _vor_laden(_lid)
+        _dn.append(dict(n='Test: Stadt – ' + _n, x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_VS + 'Hier: ' + (_l.get('name') or _l['art']) + ' (' + _l['id'] + ', ' + _l['viertel'] + ') – ' + _was, fehlt=_VF))
+    _dn.append(dict(n='Test: Stadt – Zeuge bei 1300/2000 (Polizei I P5)', x=1306.5, z=1995.4, blick=0.0, fest=1, neu=1, k='Neu zum Testen',
+                    soll=_VS + 'Hier: Ort des Falls „Raub“ der Prüfung Polizei I (P5). Nächste Telefonzelle 165 m Fußweg (vorher 131 m); der Zeuge kommt im Test nicht vor dem Ende der Fahndung an. Weg zur Zelle für die ganze Stadt: halber Weg 76 m, 90 % 145 m (wie vorher).', fehlt=_VF))
     D['orte'][1:1] = _dn
 # AUSBAU-D Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
