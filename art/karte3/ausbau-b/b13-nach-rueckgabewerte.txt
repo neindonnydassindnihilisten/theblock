@@ -5,3 +5,5 @@ gesamt rc=1 dauer=164s
 oepnv rc=0 dauer=26s
 taxi rc=0 dauer=21s
 lieferwagen rc=0 dauer=49s
+strassenbahn rc=0 dauer=24s
+ENDE

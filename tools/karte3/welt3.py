@@ -854,8 +854,10 @@ if os.environ.get('AUSBAU_B') == '1' and 'k3v' in D:
                  'solange Gegenverkehr dort ist oder kommt (StVO § 6: „muß entgegenkommende Fahrzeuge durchfahren lassen“); er bremst dafür höchstens etwa 2,5 m/s². Der Gegenverkehr fährt weiter wie sonst – '
                  'nur wenn der lange Wagen schon im Knick ist oder nicht mehr halten kann, wartet der Gegenverkehr. Nach 15–35 s Warten (Fahrstil) fährt der lange Wagen, wenn der Gegenverkehr dafür nur sanft bremsen muss. '
                  'Hier: am Knick des Wallrings stehen bleiben und auf lange Wagen warten. Worauf achten: kein langer Wagen schneidet im Knick ein entgegenkommendes Auto; er hält vor dem Knick, '
-                 'nicht in der Kreuzung; der Gegenverkehr bremst nicht für ihn.',
+                 'nicht in der Kreuzung; der Gegenverkehr bremst nicht für ihn. Seit B1h (Lauf 13): ein Auto auf der Nachbarspur hält hinter der Nase des wartenden langen Wagens, nicht neben ihm '
+                 '(beim Anfahren schwenkte der sonst in es); an den ersten und letzten 7,5 m einer Spur, also an der Kreuzung, wartet keiner mehr wegen der Gegenrichtung.',
             fehlt='Offen (Befund, im Kurzstand): im dichten Verkehr mit vielen langen Wagen kommt es beim Lösen nach langem Warten selten noch zu einer Berührung (Langlauf: etwa einmal in 20 Spielminuten). '
+                  'Seit B1h (Lauf 13) im Langlauf der Prüfung 0 Berührungen; an der Kreuzung darf der lange Wagen auf den ersten und letzten 7,5 m über die Mitte ragen (Frage an den Projektinhaber). '
                   'Ob das Bild des Sattelzugs dem Kasten folgt, zeigt nur dein Rechner (Motor).'))
     # AUSBAU-B Ende
     # B1d: ein Platz am Knick, den der Kasten eines Lkw überstreicht (Parkverbot im Kern, 72 von 6 972 Plätzen) – der Ladetest prüft, dass der Kern ihn wirklich sperrt.
