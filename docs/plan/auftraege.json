@@ -29444,7 +29444,7 @@
    },
    "bezug": "2026-11-27-1607",
    "deutung": "AUSBAU-A. Zuerst den nicht hochgeladenen bzw. nicht gemessenen Stand von Lauf 18 neu messen (A7a Kurier vom Kiosk: Prüfung, Gegenproben, Probe, Ladetest; Spielstand-Gegenproben voll; Gegenproben Geld-Leiter), dann A7a mit zweitem Prüfer fertig machen; danach offene Punkte des Kurzstands. Spur B steht auf „läuft“ (Herzschlag 03:21) – kein Merge.",
-   "status": "offen",
+   "status": "teilweise",
    "anforderungen": [
     {
      "nr": 1,
@@ -29543,6 +29543,70 @@
        ]
       }
      ]
+    },
+    {
+     "nr": 6,
+     "text": "Spielstand Fassung 4 (Tagesstand des Kuriers): Prüfung 6/6, Gegenproben 127/127",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/spielstand-gegenproben-lauf19-nachlauf.txt",
+       "enthaelt": [
+        "Gegenproben 127 von 127"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Geld-Leiter nach A7a mit dem Weg „kurier“ nachgemessen (3/5 wie vorher, nicht gelockert), Gegenproben 12/12",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/geldleiter-lauf19-voll.txt",
+       "enthaelt": [
+        "kurier",
+        "ERGEBNIS: 3 von 5 Prüfungen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/geldleiter-gegenproben.txt",
+       "enthaelt": [
+        "GEGENPROBEN: 12 von 12"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Gesamtprüfungen nach der Änderung an gesamt.js: alle grün, k3-gesamt 11/12 (G4 Spur B), Telefon-Gesamt 13/13",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/telefon-gesamt-lauf19-nachlauf.txt",
+       "enthaelt": [
+        "Gegenproben 13 von 13"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "Schlussstand im Kurzstand, Sperre „fertig“ mit „Spur A fertig“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-a.md",
+       "enthaelt": [
+        "Spur A fertig"
+       ]
+      }
+     ]
     }
    ],
    "vorab": {
@@ -29570,7 +29634,8 @@
      "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
      "regel": "Ganz gelesen: zweiter Prüfer für A7a als Subagent, Befunde sind Fehler und werden behoben, eigene Fehlervarianten werden Gegenproben."
     }
-   }
+   },
+   "fehlt": "A7b–d (Taxi fahren, Lieferfahrer, Bus/Bahn) brauchen den Verkehr von Spur B – Zusammenführ-Lauf; GL3/GL4 der Geld-Leiter bleiben rot (E1 nach Vorschlag, kippbar)"
   }
  ]
 }
