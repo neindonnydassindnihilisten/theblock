@@ -28292,8 +28292,117 @@
    },
    "bezug": "2026-11-27-1607",
    "deutung": "Offene Punkte der Spur B: (1) Gegenproben von B1h, die nicht rot werden, mit eigenen Szenen schärfen (nur Prüfungen, kein Lockern); (2) die 98 übrigen Gegenproben von k3-verkehr-b1 am Kern B1h laufen lassen; (3) Fragen B1g (b)–(f), B1h (1)–(5), B5–B9 nach Vorschlag entscheiden (wahlen-b.md, kippbar); (4) Zahlen ohne Quelle W46–W62 mit Quelle belegen oder begründen; (5) Bus mit Länge in platzFrei messen und, falls nötig und ohne fremde Kerne möglich, in verkehr.js (markiert AUSBAU-B). Hauptspieldatei, fahren.js, Motor, alt/, Spurnetz unverändert.",
-   "status": "offen",
-   "anforderungen": [],
+   "status": "teilweise",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Sperre frei mit dem Commit für Spur A, dann übernommen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-b.md",
+       "enthaelt": [
+        "429665ea"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Fragen B1g (b)–(f), B1h, B5–B9, G7 nach Vorschlag entschieden, kippbar, im Kurzstand „Für den Projektinhaber zum Kippen“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-b.md",
+       "enthaelt": [
+        "W67",
+        "W73",
+        "nach Vorschlag, 30.11., kippbar"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Zahlen ohne Quelle W46–W62 mit Quelle belegt oder begründet",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-b.md",
+       "enthaelt": [
+        "W75",
+        "AASHTO",
+        "§ 32"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Bus mit Länge in platzFrei gemessen; Behebung nur, soweit verkehr.js es ohne fremde Kerne kann",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b14-bus-laenge.txt",
+       "enthaelt": [
+        "401",
+        "oepnv.js"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Grüne Gegenproben von B1h verstanden (M22, M38, MH2/MH5/MH6/MH10), keine Prüfung gelockert",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b14-gegenproben.txt",
+       "enthaelt": [
+        "M38",
+        "M22"
+       ]
+      }
+     ],
+     "fehlt": "Teilmengen-Läufe MH2/MH5/MH6/MH10 laufen noch"
+    },
+    {
+     "nr": 6,
+     "text": "Übrige Gegenproben von k3-verkehr-b1 am Kern B1h gelaufen",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b14-verkehr-b1.txt",
+       "enthaelt": [
+        "Gegenproben (101)"
+       ]
+      }
+     ],
+     "fehlt": "läuft im Hintergrund seit 02:20"
+    },
+    {
+     "nr": 7,
+     "text": "Schlussstand im Kurzstand, Sperre fertig ab 11:00",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-b.md",
+       "enthaelt": [
+        "Spur B fertig",
+        "Lauf 14"
+       ]
+      }
+     ],
+     "fehlt": "erst am Ende des Laufs"
+    }
+   ],
    "gelesen": {
     "docs/plan/verkehr.md": {
      "zitat": "Kreuzung freihalten:** Einfahren nur, wenn dahinter Platz ist.",
