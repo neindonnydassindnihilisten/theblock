@@ -1,0 +1,44 @@
+# Bauzettel A7a – Kurier vom Kiosk (Spur A „Geld und Aufstieg“, Lauf 18, 30.11.2026)
+
+Auftrag 2026-11-30-0108-ausbau-a (bezug 2026-11-27-1607; Okay „Offene Punkte abarbeiten (Vorschlag)“, 30.11., 00:31 – „sobald B frei oder fertig ist, A7“). Zweig `claude/ausbau-geld`. Teil a von A7 „Jobs am Steuer“ (Taxi fahren, Kurier, Lieferfahrer, Bus- und Straßenbahnfahrer).
+
+**Warum jetzt und nur dieser Teil (nach Vorschlag, 30.11., kippbar):** Spur B ist fertig, ihr Zweig lässt sich hier aber nicht ohne Konflikte hereinholen (Anweisung: dann nicht). Der Kurier braucht den Verkehr nicht: er geht zu Fuß oder hält mit dem eigenen Auto an der Tür – das Auto liest er über dieselbe Übergabe wie die Telefon-Aufträge (`auto () → { id, v }`; in Spur B ist `T.auto` ein Wagen mit `id` und `v`, nachgeprüft in `bauzettel-steuer-ab.md`). Taxi fahren, Lieferfahrer, Bus und Bahn brauchen den Verkehr von Spur B und bleiben für den Zusammenführ-Lauf.
+
+## 1. Was gebaut wird
+Kern `src/k3/kurier.js` (Hülle wie `fundament.js`, Stufe „folgen“, eigener fester Zufall, Geld nur über `geld.js`):
+- Am Kiosk (Art `kiosk`, geöffnet, bis 8 m an Tür oder Mitte) eine **Runde annehmen**: 6 Päckchen an 6 Haustüren von Wohnhäusern bis 400 m vom Kiosk (gewählt nach festem Zufall aus Saat, Kiosk, Spieltag und Runde; je zwei Ziele mindestens 30 m auseinander). Die Päckchen gehen der Reihe nach; das jeweils nächste Ziel ist bekannt.
+- **Frist je Päckchen:** Weg Luftlinie × 1,32 ÷ 4,25 m/s + 24 echte Sekunden (wie der Kurier der Telefon-Aufträge, Stufe 1), ab Annahme bzw. ab dem vorigen Päckchen.
+- **Übergabe:** zu Fuß bis 2 m an der Haustür (wie `telefon.js kurier_m`) oder im eigenen Auto bis 8 m und langsamer als 1 m/s (wie `fahrgast_m`, `steht_v`).
+- **Lohn:** je Päckchen 12 DM, jedes weitere geschaffte der Runde 2 DM mehr (`daten/preise.json` „kurier“: je 12, mehr 2) – sauber, im Augenblick der Übergabe aus dem Topf der Bewohner über die Kasse des Kiosks (wie Lohn in `arbeit.js`: Topf → Kasse → Bargeld, die Kasse bleibt gleich; fehlt dem Topf sauberes Geld, wird gekürzt).
+- **Ende der Runde:** alle 6 übergeben; Frist verpasst (die übrigen Päckchen gehen zurück, nichts mehr verdient); aufgeben; Gewahrsam; Festnahme. Höchstens 3 Runden je Kiosk und Spieltag.
+- **Sperren:** keine Runde als Gesuchter (ab Stufe 1, wie Arbeit), im Gewahrsam, als Fahrgast, drinnen, während einer Schicht der Anstellung, eines Tagelohns, der Straßenmusik oder eines Telefon-Auftrags (eine Tätigkeit zur Zeit – Leiter A12); Speichern während einer Runde gesperrt (wie Telefon-Auftrag).
+- **Ereignis** `job_kurier` an der Haustür (Klasse „job“, `npc.js` ARTEN, markiert AUSBAU-A): Leute in der Nähe sehen die Übergabe (Jobs melden ihre Vorgänge, `ausbau-lauf-a.md` 6).
+
+## 2. Was nicht gebaut wird
+Kein Taxi, kein Lieferfahrer, kein Bus und keine Bahn (Verkehr von Spur B); kein Fahrrad, kein Moped; kein Ruf (ein sauberer Nebenjob); kein Trinkgeld; keine Namen, Sätze, Bilder (Platzhalter); keine Wege über das Fußnetz (Luftlinie × 1,32 wie die Telefon-Aufträge).
+
+## 3. Verbindungsplan
+| Womit | Über | Was nie passieren darf | Gemessen in |
+|---|---|---|---|
+| Kurier ↔ Geld, Wirtschaft | Topf der Bewohner → Kasse des Kiosks → Bargeld, im selben Augenblick | Geld aus dem Nichts; Lohn doppelt; Lohn ohne Übergabe; Schwarzgeld | K3, K5 |
+| Kurier ↔ Betriebe | Kiosk offen, nicht pleite | Runde an einem Kiosk, der zu oder pleite ist | K1 |
+| Kurier ↔ Arbeit, Kleinkram, Telefon | Zähler und Zustände der Kerne (LA7) | zwei Tätigkeiten zugleich | K2 |
+| Kurier ↔ Polizei I/II | Fahndung, Gewahrsam, drinnen, Festnahmen-Zähler | Runde als Gesuchter; Runde läuft im Gewahrsam weiter | K2, K4 |
+| Kurier ↔ Auto des Spielers | `auto () → { id, v }` | Übergabe aus dem fahrenden Auto | K3 |
+| Kurier ↔ Leute I | Ereignis `job_kurier` | Ereignis ohne Übergabe; Übergabe ohne Ereignis | K6 |
+| Kurier ↔ Spielstand | Speichern gesperrt während einer Runde | Runde halb gespeichert | K7 |
+
+## 4. Was unbemerkt falsch sein kann und womit gemessen wird
+Frist nur am Schrittende geprüft (Zeitsprung über die Frist zahlt trotzdem – LA7) → K4 mit Vorspulen; Lohnstufe falsch gezählt (verpasste zählen mit) → K3 mit Zählung je Päckchen; Ziele weit oder doppelt → K1 über alle Kioske; Geld aus dem Nichts → `geld.pruefe` in jedem Fall; Spielstart, anderer Starttag, Mitternacht, Pleite des Kiosks während der Runde → K4/K5. Ausgangswert: Prüfung vor dem Kern (alles rot, „Kern fehlt“).
+
+## Quellen
+- `docs/plan/erfahrungen.md` Abschnitt 12 (gelesen 30.11.2026): „**Kurier** vom Kiosk (6 Päckchen an Haustüren, jedes mit Zeitlimit, Lohn steigt)“.
+- `daten/preise.json` (gelesen 30.11.2026): `kurier` {je: 12, mehr: 2}.
+- `src/k3/telefon.js` (gelesen 30.11.2026): Frist Kurier Weg ÷ 4,25 + 24 s (Stufe 1), Übergabe 2 m zu Fuß, 8 m und < 1 m/s im Auto.
+- `src/k3/arbeit.js` (gelesen 30.11.2026): Lohn Topf → Kasse → Bargeld, nur sauber, Kürzung; gesucht ab Stufe 1.
+- `docs/plan/ausbau-1127.md` Abschnitt 1, 4 und Nachtrag 30.11., 00:31 (gelesen 30.11.2026).
+
+## Annahmen (vor dem Bau an den Daten geprüft)
+1. Jeder Kiosk hat Wohnhäuser bis 400 m mit Gehwegtür – zu prüfen in K1 über alle Kioske der Daten (`wirtschaft.json` häuser mit `b` > 0, `gehwege.json` tueren); Kioske ohne 6 Ziele bieten keine Runde an (Grund `keine_ziele`).
+2. 3 Runden je Kiosk und Tag, 400 m, 30 m Abstand: Annahmen A (kippbar).
+3. Die Kasse des Kiosks braucht keine Deckung (das Geld kommt aus dem Topf der Bewohner, wie bei Pfand und Lohn).
