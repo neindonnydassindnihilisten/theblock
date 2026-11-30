@@ -22,12 +22,16 @@
     nah_zurueck: 1.2,       // so weit geht sie höchstens hinter den Kopf zurück (wo frei ist)
     nah_hoch: 1.3,          // so weit über den Kopf (unter der Decke begrenzt)
     nah_luft: 0.5,          // mindestens so weit über dem Kopf, sonst wird nicht gehoben (Keller 2,3 m)
-    nah_ziel: 0.4           // steht sie fast senkrecht über dem Kopf, schaut sie so weit vor die Figur
+    nah_ziel: 0.4,          // steht sie fast senkrecht über dem Kopf, schaut sie so weit vor die Figur
+    naht_toleranz: 0.01     // Lauf 3: eine Bodenplatte trägt bis 1 cm über ihren Rand (Nähte zwischen Platten, Befund 14)
   };
 
   function imPoly(x, z, P) { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
   function abst2(x, z, a, b) { const dx = b[0] - a[0], dz = b[1] - a[1], l = dx * dx + dz * dz || 1; let t = ((x - a[0]) * dx + (z - a[1]) * dz) / l; t = Math.max(0, Math.min(1, t)); const ex = a[0] + t * dx - x, ez = a[1] + t * dz - z; return ex * ex + ez * ez; }
   function nahe(x, z, k, r) { if (x < k.a - r || x > k.c + r || z < k.b - r || z > k.d + r) return false; if (imPoly(x, z, k.p)) return true; for (let n = 0; n < k.p.length; n++) if (abst2(x, z, k.p[n], k.p[(n + 1) % k.p.length]) < r * r) return true; return false; }
+  // AUSBAU-E Lauf 3 (Befund 14 des zweiten Prüfers N4a/N5): Bodenplatten stoßen auf Millimeter gerundet aneinander – zwischen zwei Platten blieb ein Keil unter 1 mm,
+  // in dem boden() die Platte nicht fand (Fall von der Empore). Darum trägt eine Platte bis naht_toleranz über ihren Rand hinaus (Prüfung test/k3-innen-naehte.cjs).
+  function imPolyT(x, z, P, e) { if (imPoly(x, z, P)) return true; for (let n = 0; n < P.length; n++) if (abst2(x, z, P[n], P[(n + 1) % P.length]) < e * e) return true; return false; }
   function kasten(o) { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const q of o.p || o.umriss) { a = Math.min(a, q[0]); b = Math.min(b, q[1]); c = Math.max(c, q[0]); d = Math.max(d, q[1]); } o.a = a; o.b = b; o.c = c; o.d = d; return o; }
   function schneidet(ax, az, bx, bz, P) {    // Strecke a–b berührt das Vieleck P (Ende drin oder Kante gekreuzt)
     if (imPoly(ax, az, P) || imPoly(bx, bz, P)) return true;
@@ -58,13 +62,13 @@
     ebeneIn(r, y) { let e = 0; for (const q of r.ebenen) if (q.y <= y + this.REGELN.ebene_ueber) e = Math.max(e, q.n); return e; }
     // ---------- Boden: wie die Brückenplatte im Motor – wer unten steht, bleibt unten ----------
     boden(x, z, ref) {
-      const G = this.REGELN.boden_greift;
+      const G = this.REGELN.boden_greift, E = this.REGELN.naht_toleranz;
       for (const r of this.raeume) {
-        if (x < r.a || x > r.c || z < r.b || z > r.d || !imPoly(x, z, r.umriss)) continue;
+        if (x < r.a || x > r.c || z < r.b || z > r.d || !imPoly(x, z, r.umriss)) continue;      // Umriss ohne Toleranz (sonst trüge die Türöffnung 1 cm ins Leere, V3)
         if (ref === undefined) { if (r.art === 'nahtlos') return r.y0; continue; }        // ohne Bezug (Autos, Flug): nur der Boden unten eines nahtlosen Raums
         let best = null;
-        for (const b of r.boeden) if (ref >= b.y - G && (best === null || b.y > best) && x >= b.a && x <= b.c && z >= b.b && z <= b.d && imPoly(x, z, b.p)) best = b.y;
-        for (const t of r.treppen) { if (x < t.a || x > t.c || z < t.b || z > t.d || !imPoly(x, z, t.p)) continue;
+        for (const b of r.boeden) if (ref >= b.y - G && (best === null || b.y > best) && x >= b.a - E && x <= b.c + E && z >= b.b - E && z <= b.d + E && imPolyT(x, z, b.p, E)) best = b.y;
+        for (const t of r.treppen) { if (x < t.a - E || x > t.c + E || z < t.b - E || z > t.d + E || !imPolyT(x, z, t.p, E)) continue;
           const s = Math.max(0, Math.min(t.l, (x - t.a_[0]) * t.d_[0] + (z - t.a_[1]) * t.d_[1])), y = t.y0 + (t.y1 - t.y0) * s / t.l;
           if (ref >= y - G && (best === null || y > best)) best = y; }
         if (best !== null) return best;

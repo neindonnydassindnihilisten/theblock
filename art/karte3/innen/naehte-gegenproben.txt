@@ -1,0 +1,6 @@
+# Gegenproben test/k3-innen-naehte.cjs
+ROT  ok B1 ohne Toleranz (Stand vor Lauf 3)
+ROT  ok B3 Toleranz 5 cm (Empore wächst in den Luftraum)
+ROT  ok B1 Toleranz nur an Treppen
+ROT  ok B2 Plattenrand 1 cm nach innen (auch B1)
+ERGEBNIS: 4 von 4 Gegenproben rot
