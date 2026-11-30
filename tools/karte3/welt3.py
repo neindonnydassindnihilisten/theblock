@@ -901,6 +901,25 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU
            dict(n='Test: Wurfwaffen – Hafenkneipe (Molli und Granate)', x=_HK['x'], z=_HK['y'], blick=0, fest=1, neu=1, k='Neu zum Testen',
                 soll=_WS + 'Hier: vor der Hafenkneipe %s (Waffenhändler im Hinterzimmer, täglich 10–1 Uhr). „Entwickler: je 4 Stück“ oder kaufen (Granate 150 DM, Molli 5 DM, schwarz zuerst), „Wählen: Granate“, „Läufer in 10 m vor dich stellen“, „Werfen“: der Zettel zeigt, wann sie zündet (3 s); bis 3 m tot. Molli: das Feuer brennt 8 s, wer getroffen ist, brennt 3 s weiter – nicht hineinlaufen. Zettel „Reaktionen“: die Tat „Schüsse“.' % _HK['id'], fehlt=_WF)]
     D['orte'][1:1] = _wf
+    # C10 Ermittlung (Auftrag 2026-11-30-0637-ausbau-c, Nachtlauf 30.11.): Kern und Probe; zwei Sprungpunkte „Test: Ermittlung – …“ (Kiosk nächst der Meile, Bank nächst der Meile; Türpunkte aus npc-daten.json)
+    KERN += '\n' + open('src/k3/ermittlung.js').read()
+    GELD_PROBE += '\n;' + open('tools/karte3/ermittlung_probe.js').read()
+    _EN = json.load(open('art/karte3/npc-daten.json'))['laeden']; _EW = json.load(open('art/karte3/wirtschaft.json'))['laeden']
+    def _e_laden(art):
+        _l = [(((_EN[l['id']][0] - 500) ** 2 + (_EN[l['id']][1] - 1615) ** 2) ** 0.5, l['id']) for l in _EW if l['art'] == art and l['id'] in _EN and _EN[l['id']][2]]
+        _i = min(_l)[1]; return dict(id=_i, x=_EN[_i][0], y=_EN[_i][1])
+    _EK = _e_laden('kiosk'); _EB = _e_laden('bank')
+    _ES = ('Ermittlung (Probe, Paket C10, nach den Antworten des Projektinhabers 29.11.; Zahlen nach Vorschlag 30.11., kippbar): die Stufe vor Fahndung Stufe 1. Sturmhaube oder Werkzeug allein: kein Problem. '
+           'Verdächtig ist: vermummt 3 s vor einem offenen Laden stehen (bis 8 m, auch Bank und Post; vorbeigehen nicht) oder eine Waffe sichtbar in der Hand. Zeugen bis 20 m oder eine Streife melden es – das ist ein Hinweis (0 Punkte): '
+           'eine Akte ([E] vor den Sternen, Platzhalter), 3 Spielstunden nach dem letzten Hinweis vorbei. Eine Streife fährt hin und schaut sich 60 s um; erkennt sie dich (Kleidung wie beschrieben oder vermummt), steigen die Beamten aus und kontrollieren dich 10 s: '
+           'Schusswaffe, Ware oder große Beute (ab 5 000 DM) – Festnahme; Werkzeug, Sturmhaube, Messer – Hinweis in der Akte; sonst nichts. Über 15 m weggehen, wegfahren, hineingehen oder verdächtig vor ihren Augen: Stufe 1. Vorher den Ort verlassen oder umziehen und Sturmhaube ab: nichts. '
+           'Entwickler-Menü (H) → „Ermittlung (Probe)“. Zettel oben: Akte, Streife, Kontrolle. ')
+    _EF = 'Bestechen in der Kontrolle, hineingehen in Läden (keine Innenräume), Werkzeug an Türen, Polizisten zu Fuß als Figuren, Durchsuchen von Autos, Täterprofil über mehrere Taten (Spur A), Design des Zeichens, Sprüche, Ton: nicht in diesem Paket; Zettel und Knöpfe sind Platzhalter.'
+    _er = [dict(n='Test: Ermittlung – Kiosk an der Meile (vermummt warten, Kontrolle)', x=_EK['x'], z=_EK['y'], blick=0, fest=1, neu=1, k='Neu zum Testen',
+                soll=_ES + 'Hier: vor dem Kiosk %s. „Sturmhaube geben und aufsetzen“, „Streife hierher“, 3 s stehen bleiben: Zettel „verdächtiges Verhalten“, dann [E]; „Sturmhaube ab“ – die Streife erkennt dich an der Kleidung, die Beamten kommen, Kontrolle 10 s: „Hinweis in der Akte“ (Sturmhaube in der Tasche). Mit „Pistole in die Hand“ stattdessen: Stufe 1.' % _EK['id'], fehlt=_EF),
+           dict(n='Test: Ermittlung – Bank (vermummt davor, weglaufen)', x=_EB['x'], z=_EB['y'], blick=0, fest=1, neu=1, k='Neu zum Testen',
+                soll=_ES + 'Hier: vor der Bank %s (werktags 7–18:30 offen). Vermummt davor stehen, eine Streife kommt; in der Kontrolle über 15 m weggehen: Stufe 1 (Zettel „Polizei“). Oder vorher weggehen und umziehen: nichts passiert.' % _EB['id'], fehlt=_EF)]
+    D['orte'][1:1] = _er
 # AUSBAU-C Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))

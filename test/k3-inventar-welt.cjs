@@ -29,7 +29,7 @@ const ROOT = path.join(__dirname, '..');
           O.geld = knopf('Entwickler: 500 DM bar dazu'); O.k1 = knopf('Brecheisen kaufen'); O.sicht1 = I.sichtbar().slice(); O.k2 = knopf('Sturmhaube kaufen'); O.k3 = knopf('Tasche kaufen'); O.sicht2 = I.sichtbar().slice(); O.plaetze = I.plaetze();
           O.t0 = I.tempo_faktor(); O.b1 = knopf('Platzhalter-Beute 10 kg'); O.b2 = knopf('Platzhalter-Beute 10 kg'); O.t1 = I.tempo_faktor(); O.kg = I.gewicht();
           // Figur zu Fuß gebremst: der Mantel der Probe um window.schritt nimmt tempo_faktor() des Kerns (der Motor selbst bleibt unverändert)
-          O.mantel = typeof window.schritt === 'function' && String(window.schritt).includes('tempo_faktor');
+          O.mantel = false; for (let fn = window.schritt, n = 0; typeof fn === 'function' && n < 10; fn = fn.innen, n++) if (String(fn).includes('tempo_faktor')) O.mantel = true;   // Lauf 10: die Probe Ermittlung legt einen Mantel darüber (.innen)
           knopf('zum Versteck'); __schritt(1 / 30, 2); O.ab = knopf('alles hier ablegen'); const A = I.ablage_hier(); O.lager = A ? I.lager(A.id).length : -1; O.belegt0 = I.belegt();
           O.hol = knopf('alles hier holen'); O.belegt1 = I.belegt();
           O.auf = knopf('Sturmhaube auf'); __schritt(1 / 30, 3); O.verd = X.meldung();

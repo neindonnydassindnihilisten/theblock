@@ -11,7 +11,9 @@
   const wi = teil('wirtschaft');
   const W = k.W, G = lb.G, Q = lb.Q, L = lb.L, N = nk.N;
   const imWagen = () => typeof imAuto !== 'undefined' && !!imAuto;
-  const I = window.K3.Inventar3.verknuepfe({ W, G, Wi: wi && wi.w, N, Q, L, daten: D.k3iv, im_auto: imWagen });
+  // Lauf 10 (F58): wie die Prüfung auch Polizei I (Merkmale mit „vermummt“) und Schusswaffen (Gewichtsgrenze beim Kauf) übergeben – vorher fehlten sie in der Probe
+  const po = teil('polizei'), sc = teil('schuss');
+  const I = window.K3.Inventar3.verknuepfe({ W, G, Wi: wi && wi.w, N, Q, L, P: po && po.P, S: sc && sc.S, daten: D.k3iv, im_auto: imWagen });
   let meldung = '', verdacht = 0;
   const NAME = { brecheisen: 'Brecheisen', bolzenschneider: 'Bolzenschneider', bohrmaschine: 'Bohrmaschine', sturmhaube: 'Sturmhaube', handschuhe: 'Handschuhe', seil: 'Seil', tasche: 'Tasche', beute: '[Beute]' };
   const GRUND = { unbekannt: 'unbekanntes Ding', kein_laden: 'kein Laden mit diesem Ding bis ' + I.R.laden_m + ' m (ohne Wand)', zu: 'der Laden hat zu', kein_geld: 'zu wenig Bargeld', kein_platz: 'kein Platz mehr', zu_schwer: 'zu schwer (höchstens ' + I.R.max_kg + ' kg)',
