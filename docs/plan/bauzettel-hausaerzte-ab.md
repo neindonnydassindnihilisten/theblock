@@ -18,9 +18,9 @@ Wie `bauzettel-fachaerzte-ab.md` (liest wirtschaft.json, gehwege.json, laeden.js
 - Regeln: LD19 (derselbe Rechenweg auf wenigen Kandidaten ergibt Muster), F56.
 
 ## Annahmen
-1. Zufall nach Bewohnern hält den Weg: vorher halber Weg 151 m, 90 % 299 m; nachher 148 / 303 m (gemessen) – Soll 90 % ≤ 1 000 m.
+1. Zufall nach Bewohnern hält den Weg: vorher halber Weg 151 m, 90 % 299 m; nachher 150 / 291 m (Fassung 8e; erster Bau 148 / 303 m) – Soll 90 % ≤ 1 000 m.
 2. Kein Kern liest die Hausärzte (Annahme 1 aus `bauzettel-fachaerzte-ab.md`, grep).
-3. Zahn- und Fachärzte werden danach gesetzt und sehen die neuen Hausarzt-Häuser (ein Haus, eine Praxis) – ihre Lage ändert sich mit (gemessen: Paare 1/46, 3/55; Rand 8/46, 9/55).
+3. Zahn- und Fachärzte werden danach gesetzt und sehen die neuen Hausarzt-Häuser (ein Haus, eine Praxis) – ihre Lage ändert sich mit (Fassung 8e gemessen: mit anderer Praxis unter 20 m 0/46, 3/55; Rand 6/46, 12/55).
 
 ## Ergebnis (Fassung 8e, nach zweitem Prüfer N3)
 Erster Bau: Zufall je Viertel neu gesät (Prüfer N3 Befund 1) – behoben: ein Strang für alle Viertel; fehlende Plätze in `nicht_gesetzt` (Befund 4); Prüfung Paare für alle drei Arten und jede Nachbarpraxis (Befund 3); Kommentare, `stand`, `quelle`, toter Code (`an_strasse`, `spurnetz.json`) bereinigt (Befund 6).

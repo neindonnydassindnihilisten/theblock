@@ -205,11 +205,11 @@ def messe(D):
     # Zufall nach Bewohnern ergibt im Mittel rund 5 % (Prüfer, 200 Läufe: 2,6 von 55), Grenze 10 % eigene Wahl
     # N3 (Prüfer N3 Befund 3): alle drei Arten, und Nachbarn jeder Art (auch gleicher), außer im selben Punkt des Ärztehauses der Platte
     PR = {a: [s_ for s_ in S.get(a, []) if s_[1] and not s_[1].startswith('Platte')] for a in ('arzt', 'zahnarzt', 'facharzt')}
-    ALLE_ = [t for b in PR for t in PR[b]]
+    ALLE_ = [t for a in ('arzt', 'zahnarzt', 'facharzt') for t in S.get(a, [])]   # Nachbarn auch in der Platte (Prüfer N3 Nachblick Befund 10); gezählt werden Praxen außerhalb
     E['praxen_paare_20m'] = {}
     for a in ('arzt', 'zahnarzt', 'facharzt'):
         if not PR[a]: continue
-        n_ = sum(1 for s_ in PR[a] if any(t[0] != s_[0] and math.dist((s_[4], s_[5]), (t[4], t[5])) < 20 for t in ALLE_))
+        n_ = sum(1 for s_ in PR[a] if any(t[0] != s_[0] and math.dist((s_[4], s_[5]), (t[4], t[5])) < 20 for t in ALLE_))   # gleicher Punkt nur im Ärztehaus der Platte, das hier nicht gezählt wird
         E['praxen_paare_20m'][a] = '%d von %d' % (n_, len(PR[a]))
         if n_ > 0.1 * len(PR[a]): E['befunde'].append('%s: %d von %d Praxen mit einer anderen Praxis unter 20 m (Paare aus dem Rechenweg, Grenze 10 %%)' % (a, n_, len(PR[a])))
     # AUSBAU-D Lauf 5 (N3, zweiter Prüfer N1/N2 Befund 2): Ketten an den Grenzstraßen – Anteil der Praxen je Art (ohne Platte) bis 30 m vom Rand ihres Viertels gegen den Anteil
@@ -286,6 +286,7 @@ def bericht(E):
     z.append('Eckläden (Zahl/Soll): ' + ' · '.join('%s %d/%d' % (kurz(v), r['anzahl'], r['soll']) for v, r in E['eckladen'].items()))   # Lauf 3
     z.append('Wohngebietszentrum Platte (je Art Zahl): ' + ' · '.join('%s %s' % (kurz(v), ', '.join('%s %d' % (a, n) for a, n in r.items())) for v, r in E['wohngebiet_platte'].items()))
     z.append('Telefonzellen ohne Halteplatz bis %d m: %d (dazu %d in Plattenhöfen, Wahl WD20)' % (HALTEPLATZ_M, E['telefon_ohne_halteplatz'], E['telefon_platte_hof']))
+    if E.get('praxen_rand_30m'): z.append('Praxen bis 30 m vom Viertelrand (ohne Platte; Bewohner dort %s %%): %s · mit anderer Praxis unter 20 m: %s · Fachärzte je 1 000 in Ringen um den Markt: %s' % (E['praxen_rand_30m']['bewohner'], ', '.join('%s %s' % (a, n) for a, n in E['praxen_rand_30m'].items() if a != 'bewohner'), ', '.join('%s %s' % x for x in E.get('praxen_paare_20m', {}).items()), E.get('facharzt_ringe_je_1000')))   # AUSBAU-D Lauf 5
     # AUSBAU-D Lauf 4 (zweiter Prüfer Fassung 7, Befund 6): Stellen des Generators ohne Platz – offen für den Karten-Chat (kein Befund dieser Prüfung, eigene Liste)
     try: ng_ = json.load(open(A + 'stadt-haeuser/laeden.json')).get('nicht_gesetzt_d') or []
     except OSError: ng_ = []

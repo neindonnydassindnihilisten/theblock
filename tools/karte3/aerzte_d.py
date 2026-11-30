@@ -34,7 +34,7 @@ for v in WOHNVIERTEL_D:
     hs = [h for h in W['haeuser'] if h['v'] == v and h['id'] in T and h['bw'] > 0]
     if v.startswith('Platte'):                                             # Ärztehaus: das Wohnhaus nächst der Ladenzeile des Viertels
         lz = [l for l in LD.values() if l['viertel'] == v and l['lage'] == 'ladenzeile']
-        if not lz or not hs: continue
+        if not lz or not hs: nicht_gesetzt.extend(dict(art='arzt', viertel=v) for _ in range(soll[v])); continue   # Prüfer N3 Nachblick Befund 7
         mx = sum(l['x'] for l in lz) / len(lz); my = sum(l['y'] for l in lz) / len(lz)
         h = min(hs, key=lambda h: (math.hypot(h['x'] - mx, h['y'] - my), h['id']))
         for k in range(soll[v]): praxen.append(dict(id='A%02d' % (len(praxen) + 1), art='arzt', haus=h['id'], viertel=v, x=round(P[T[h['id']]][0], 1), y=round(P[T[h['id']]][1], 1), ort='Ärztehaus an der Ladenzeile', geschoss=1))
@@ -54,7 +54,6 @@ for v in WOHNVIERTEL_D:
 # und packt sie knapp über dem Mindestabstand (Raster). Darum: Zahn- und Facharztpraxen per eigenem Zufallsstrang, gewichtet mit den Bewohnern des Hauses
 # (wo viele wohnen, eröffnen mehr Praxen – eigene Wahl WD41), im 1. Obergeschoss eines Wohnhauses mit mindestens 2 Geschossen, ein Haus eine Praxis,
 # Zahnärzte 80 m zur nächsten Zahnarztpraxis, Fachärzte ohne Mindestabstand; Fachärzte mit Kernanteil in der Altstadt (WD42); Platte höchstens 4 Praxen je Haus; Gesundheitszentrum an der Zufahrt.
-import numpy as np, random
 ARTEN_N2 = [   # (Art, Kennbuchstabe, Einwohner je Praxis, Mindestabstand gleicher Art in m, Anteil in der Altstadt) – Wahlen WD39, WD41, WD42
  ('zahnarzt', 'Z', 1560, 80, 0.0),
  ('facharzt', 'F', 1357, 0, 0.3),    # Fachärzte verschiedener Richtungen sind keine Nachbarn gleicher Art: kein Mindestabstand (Fassung 8d; Raster von 85–99 m in der Altstadt, Prüfer Runde 3)
@@ -79,7 +78,7 @@ for art_, kb, je_ew_, abst_, kern_anteil in ARTEN_N2:
         soll_v = verteile_d(ges_ - kern, {v: bew.get(v, 0) for v in WOHNVIERTEL_D if v != 'Altstadt'}, {}); soll_v['Altstadt'] = kern
     for v in WOHNVIERTEL_D:
         hs = [h for h in W['haeuser'] if h['v'] == v and h['id'] in T and h['bw'] > 0]
-        if not hs: continue
+        if not hs: nicht_gesetzt.extend(dict(art=art_, viertel=v) for _ in range(soll_v[v])); continue
         def neu_p(h, ort):
             praxen.append(dict(id='%s%02d' % (kb, sum(1 for p in praxen if p['art'] == art_) + 1), art=art_, haus=h['id'], viertel=v, x=round(P[T[h['id']]][0], 1), y=round(P[T[h['id']]][1], 1), ort=ort, geschoss=1))
         if v.startswith('Platte'):                                         # Ärztehaus: Haus der Hausärzte, dann die nächsten Wohnhäuser an der Ladenzeile, höchstens 4 je Haus

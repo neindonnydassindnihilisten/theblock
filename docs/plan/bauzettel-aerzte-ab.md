@@ -1,5 +1,7 @@
 # Bauzettel D6: Arztpraxen als Daten zur Probe (Fassung 1, 29.11.2026)
 
+> **Stand 30.11.2026 (Lauf 5):** Die Lage der Hausarztpraxen (gierig nach Weg an Haupt- und Sammelstraßen, unten) ist ersetzt durch WD44 (`bauzettel-hausaerzte-ab.md`: Zufall nach Bewohnern, Wohnhaus mit mindestens 2 Geschossen). Zahl und Weg-Soll gelten weiter. Dazu kamen Zahn-, Fachärzte und ein Gesundheitszentrum (`bauzettel-fachaerzte-ab.md`).
+
 Auftrag 2026-11-29-1537-stadtdesign (AUSBAU-D), Umfang „Alles andere was noch dazu gehört“ – Punkt 10 der Liste aus D1 (`kurzstand-d.md`): die Stadt hat keine Ärzte (Soll 46).
 
 ## Was
