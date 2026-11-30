@@ -813,7 +813,7 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU
              'Bekleidung und Schuhe zuerst an der Fußgängerzone und am Markt, dann an Haupt- und Sammelstraßen, Gassen erst zuletzt (WD33); vorher lagen 8 von 12 Schuhläden in Gassen.'),
             # Lauf 5 (Nachtauftrag 30.11., Paket N1, Bauzettel docs/plan/bauzettel-fachhandel-ab.md)
             ('Fleischer [Platzhalter] (neu, Lauf 5)', lambda l: l.get('ausbau') == 'D' and l['art'] == 'fleischer' and '22 100' in (l.get('quelle_d') or ''),
-             'neuer Fleischer an Haupt- oder Sammelstraße (1 je 3 700 Bewohner – Meisterbetriebe 1996, schwache Quelle; vorher 13 für die Stadt, 1 je 6 300); Bäcker bleiben 13 (Goldene Kruste, entschieden).')):
+             'neuer Fleischer an Haupt- oder Sammelstraße oder im Eckhaus an der Einmündung einer Nebenstraße (1 je 3 700 Bewohner – Meisterbetriebe 1996, schwache Quelle; vorher 13 für die Stadt, 1 je 6 300); Bäcker bleiben 13 (Goldene Kruste, entschieden).')):
         _l = _erste(_f)
         if not _l: continue
         _x, _y, _b = _vor_laden(_l['id'])

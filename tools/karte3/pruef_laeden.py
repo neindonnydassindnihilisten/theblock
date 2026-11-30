@@ -38,8 +38,10 @@ SOLL = {'Alda': 'Ostvorstadt', "E'DICKER": 'Altstadt', 'SHNIDL': 'Brache', 'Halb
 MIN_M2 = {'baumarkt': 3000, 'autohaendler': 1200, 'getraenkemarkt': 900, 'tankstelle': 600, 'fischhalle': 600, 'kaufhalle': 1000, 'gaststaette_schale': 300, 'club': 150}
 KETTEN = {'Fast wie neu', 'Saufland', 'Fetto', 'Penner', 'SHNIDL', "E'DICKER", 'Alda', 'Zeh & Haar', 'Arschlecker', 'FIK', 'Goldene Kruste', 'Halbe Sachen', 'Deutsch & Blank', 'Schweinspart', 'Deutsche Wüste'}
 FREI_STRASSE = ('Meile', 'Markt')
+# AUSBAU-D Anfang (Lauf 5, N4, Bauzettel docs/plan/bauzettel-obergrenze-meile-ab.md)
 def frei_strasse(name):                                                                      # AUSBAU-D Lauf 5 (N4): nur die Straße selbst („Meile“, „Markt“, auch mit Zusatz in Klammern),
     return name.split(' (')[0] in FREI_STRASSE                                               # nicht jede Straße mit dem Wort im Namen (vorher Teilwort: 23 Nebenstraßen „Hafenvorstadt mit der Meile, …“ ohne Obergrenze)
+# AUSBAU-D Ende
 # AUSBAU-D Anfang (Spur D, Lauf 3, Antworten des Projektinhabers 29.11., 18:4x, Auftrag 2026-11-29-1957-antworten-d; Bauzettel docs/plan/bauzettel-antworten-ab.md)
 # (b) „Hauptstraßen höher“: an Haupt-, Sammel- und Schnellstraßen höchstens LAEDEN_JE_100M_D Läden je 100 m Straßenlänge (beide Seiten), mindestens 12; Wohnstraßen bleiben 12.
 #     4 je 100 m = jedes zweite Haus bei Parzellen von 20–31 m Front (Kodydek 2019, StadtParterre Berlin, S. 119, Nollendorfstraße – Stelle nicht wörtlich geprüft,
@@ -165,7 +167,9 @@ def pruefe(LD, D, K, L):
             if any(gp(i).contains(pt) for i in G if G[i]['nutzung'] != 39 and gp(i).distance(pt) < 1): E['L1'].append((l['id'], 'Fläche auf einem Grundstück'))
             if l.get('p') and l['viertel'] == 'Volkspark' and not shapely.union_all([shapely.make_valid(Polygon(r[0], r[1:])) for r in D['gruen']]).contains(Polygon(l['p'])): E['L1'].append((l['id'], 'Bau im Park nicht ganz im Grün'))
         else: E['L1'].append((l['id'], 'unbekannte Lage ' + str(l['lage'])))
+        # AUSBAU-D Anfang (Lauf 5, N4: frei_strasse statt Teilwort „Meile“/„Markt“, Bauzettel docs/plan/bauzettel-obergrenze-meile-ab.md)
         if l.get('strasse') and not frei_strasse(l['strasse']) and l['lage'] == 'haus' and G.get(l.get('grund'), {}).get('nutzung') not in (36, 37, 38): je_str[l['strasse']] += 1
+        # AUSBAU-D Ende
         if l.get('marke') and l.get('name') not in KETTEN: E['L11'].append((l['id'], l.get('name'), 'Kette ohne beschlossenen Namen'))
         if not l.get('marke') and l.get('name') and not l.get('name_quelle'): E['L11'].append((l['id'], l.get('name'), 'Name ohne Quelle'))
     for l in im_haus:
@@ -230,7 +234,9 @@ def pruefe(LD, D, K, L):
         q_ = ST.frontmitte(gp(gid))
         if q_ is None or math.dist((q_.x, q_.y), mk_) > KERN_R_D or viertel_von_(gid) != 'Altstadt': continue
         n_ = ST.von(gid, gp(gid))[0]
+        # AUSBAU-D Anfang (Lauf 5, N4: frei_strasse statt Teilwort „Meile“/„Markt“, Bauzettel docs/plan/bauzettel-obergrenze-meile-ab.md)
         if je_s_[n_] >= obergrenze_d(n_, K) and not (n_ and frei_strasse(n_)): continue   # Lauf 5 (N4): wie Generator, ohne Teilwort
+        # AUSBAU-D Ende
         for a_ in KERN_FREI_D:
             if gp(gid).area >= MIN_HAUS.get(a_, 0): frei_beste_[a_] = min(frei_beste_.get(a_, 9), stufe_(gid))
     E['L24'] = [(l['id'], l['art'], stufe_(l['grund']), frei_beste_[l['art']]) for l in LL if l['art'] in KERN_FREI_D and l.get('ausbau') == 'D' and im_kern_d(l, mk_)
@@ -316,7 +322,9 @@ def gegenprobe(LD, D, K, L):
     # AUSBAU-D Gegenproben (b, c, f): Hauptstraße über ihre Obergrenze; zwei Bekleidungsläden außerhalb des Kerns dicht; Eckladen an einer Hauptstraße
     hs_ = max((n_ for n_, a_ in _LAENGE_D.items() if a_[1]), key=lambda n_: _LAENGE_D[n_][0], default=None)
     if hs_:
+        # AUSBAU-D Anfang (Lauf 5, N4: frei_strasse statt Teilwort „Meile“/„Markt“, Bauzettel docs/plan/bauzettel-obergrenze-meile-ab.md)
         lauf('L8', key='L8 Hauptstraße', f=lambda h: [l.update(strasse=hs_) for l in h['laeden'] if l['lage'] == 'haus' and not frei_strasse(l.get('strasse') or '')])
+        # AUSBAU-D Ende
     # AUSBAU-D Lauf 5 (N4, Kurzstand „frei_kand nimmt ‚Meile‘ im Namen aus“): 13 Läden in eine Nebenstraße der Hafenvorstadt („… mit der Meile, Nebenstraße 2“) → L8 muss anschlagen
     # Grenzfall (Prüfer N4/N5 Befund 3): genau 13 gezählte Läden (12 erlaubt) → Befund; genau 12 → kein Befund
     NB_ = 'Hafenvorstadt mit der Meile, Nebenstraße 2'; GGn = {g['id']: g['nutzung'] for g in D['grundstuecke']}
