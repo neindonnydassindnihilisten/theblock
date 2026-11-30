@@ -1,13 +1,13 @@
 {
  "status": "läuft",
  "start": "2026-11-30T01:24:42+01:00",
- "herzschlag": "2026-11-30T01:47:50+01:00",
+ "herzschlag": "2026-11-30T02:10:24+01:00",
  "auftrag": "2026-11-29-2319-ausbau-e",
  "paket": "N1 Vorlagen-Baukasten (Schnitt)",
  "erledigt": [
   "E1",
   "E2"
  ],
- "jetzt": "N1: Gegenproben 25/25 rot, Vorlagen 9/9, Innen 8/8, alte Weltprüfung 7/7; Weltprüfung der Vorlagen läuft seit 02:0x (rund 3–5 min), danach Byte-Gleichheit und zweiter Prüfer, Ende N1 gegen 04:00.",
+ "jetzt": "N1: Befunde des zweiten Prüfers behoben (Brandwand, Gegenfassade, 3D-Sicht, Trennwände, Höhen, Größen, neue Häuser G503, Keller 5 × 11, Platte 3-Raum, Laube 24 m² außen); Prüfungen 9/9, 8/8, Gegenproben 36/36; jetzt Probe neu und Weltprüfungen (seit 02:3x).",
  "notiz": "Lauf 2 (Nachtarbeit nach Auftrag 30.11., 00:31): Sperre 'fertig' von 01:13 liegt vor 11:00 und gilt als frei."
 }

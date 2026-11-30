@@ -4,10 +4,10 @@
  "art": "schnitt",
  "vorlage": true,
  "zweck": "labor",
- "hinweis": "AUSBAU-E Nachtarbeit N1 (Auftrag 2026-11-30-0126-ausbau-e-nacht, Bauzettel bauzettel-innen-ab.md Abschnitt 8): Vorlage 7 von 8 aus architektur.md 5a, Grauraum. Rahmen wie laden-hinterzimmer.json: u entlang der Front (von außen gesehen links → rechts), v von der Front ins Haus, Höhen über dem Boden; Eingangstür in der Frontwand über der Haustür (Schnitt). Maße und Aufteilung: Wahl nach Vorschlag, 30.11., kippbar (wahlen-e.md). Namen in eckigen Klammern sind Platzhalter. Kellergang links von der Tür (die Kellertreppe spart der Schnitt), zwei Verschläge und ein Kellerraum hinten ohne Fenster (Labor, immobilien.md 4: „Labor: Keller“; Prüfregel: Nebenraum, der von der Straße nicht einsehbar ist). Kellerfenster knapp über dem Gehweg. Kellertür 2,1 m hoch (Figur 2,0 m) (Sturz bis zur Decke 2,3 m, sonst geht die Kamera durch die offene Tür hinaus).",
+ "hinweis": "AUSBAU-E Nachtarbeit N1 (Auftrag 2026-11-30-0126-ausbau-e-nacht, Bauzettel bauzettel-innen-ab.md Abschnitt 8): Vorlage 7 von 8 aus architektur.md 5a, Grauraum. Rahmen wie laden-hinterzimmer.json: u entlang der Front (von außen gesehen links → rechts), v von der Front ins Haus, Höhen über dem Boden; Eingangstür in der Frontwand über der Haustür (Schnitt). Maße und Aufteilung: Wahl nach Vorschlag, 30.11., kippbar (wahlen-e.md). Namen in eckigen Klammern sind Platzhalter. Ausschnitt des Kellers, der zur Immobilie gehört: Kellergang ab der Tür (die Kellertreppe spart der Schnitt), rechts drei Verschläge zu 7,5 m², hinten der Kellerraum ohne Fenster (Labor, immobilien.md 4: „Labor: Keller“; Prüfregel: Nebenraum, der von der Straße nicht einsehbar ist). Ein Kellerfenster zur Straße knapp über dem Gehweg (Blick in Bodenhöhe); zum Hof keins (dort steht die Brandwand zu G2706). Kellertür 2,1 m hoch (Figur 2,0 m, Sturz bis zur Decke 2,3 m). Spielmaße (Wahl W22, kippbar): Türen 1,3 m breit, hinter jeder Tür 1,2 m frei, Flure und Gänge mindestens 1,9 m – die Figur hält 0,58 m Abstand von Wänden (W7); echte Türen wären 0,6–0,9 m.",
  "masse": {
-  "breite": 10.0,
-  "tiefe": 12.4,
+  "breite": 5.0,
+  "tiefe": 11.0,
   "hoehe": 2.3
  },
  "etage": -1,
@@ -17,8 +17,8 @@
  "tuer": {
   "id": "tuer_strasse",
   "u": [
-   0.6,
-   1.9
+   0.35,
+   1.65
   ],
   "y": [
    0,
@@ -31,16 +31,16 @@
  "innenwaende": [
   {
    "id": "w_gang",
-   "u": 2.6,
+   "u": 2.0,
    "v": [
     0,
-    12.4
+    7.5
    ],
    "tueren": [
     {
      "v": [
-      0.8,
-      2.1
+      0.6,
+      1.9
      ],
      "y": [
       0,
@@ -50,8 +50,8 @@
     },
     {
      "v": [
-      3.8,
-      5.1
+      3.1,
+      4.4
      ],
      "y": [
       0,
@@ -61,8 +61,47 @@
     },
     {
      "v": [
-      7.0,
-      8.3
+      5.6,
+      6.9
+     ],
+     "y": [
+      0,
+      2.2
+     ],
+     "name": "[Tür Verschlag]"
+    }
+   ]
+  },
+  {
+   "id": "w_v1",
+   "v": 2.5,
+   "u": [
+    2.0,
+    5.0
+   ],
+   "tueren": []
+  },
+  {
+   "id": "w_v2",
+   "v": 5.0,
+   "u": [
+    2.0,
+    5.0
+   ],
+   "tueren": []
+  },
+  {
+   "id": "w_raum",
+   "v": 7.5,
+   "u": [
+    0,
+    5.0
+   ],
+   "tueren": [
+    {
+     "u": [
+      0.35,
+      1.65
      ],
      "y": [
       0,
@@ -71,24 +110,6 @@
      "name": "[Tür Kellerraum]"
     }
    ]
-  },
-  {
-   "id": "w_v1",
-   "v": 3.0,
-   "u": [
-    2.6,
-    10.0
-   ],
-   "tueren": []
-  },
-  {
-   "id": "w_v2",
-   "v": 6.0,
-   "u": [
-    2.6,
-    10.0
-   ],
-   "tueren": []
   }
  ],
  "zonen": [
@@ -97,47 +118,59 @@
    "name": "[Kellergang]",
    "u": [
     0,
-    2.6
+    2.0
    ],
    "v": [
     0,
-    12.4
+    7.5
    ]
   },
   {
    "id": "verschlag_1",
    "name": "[Verschlag]",
    "u": [
-    2.6,
-    10
+    2.0,
+    5.0
    ],
    "v": [
     0,
-    3
+    2.5
    ]
   },
   {
    "id": "verschlag_2",
    "name": "[Verschlag]",
    "u": [
-    2.6,
-    10
+    2.0,
+    5.0
    ],
    "v": [
-    3,
-    6
+    2.5,
+    5.0
+   ]
+  },
+  {
+   "id": "verschlag_3",
+   "name": "[Verschlag]",
+   "u": [
+    2.0,
+    5.0
+   ],
+   "v": [
+    5.0,
+    7.5
    ]
   },
   {
    "id": "kellerraum",
    "name": "[Kellerraum]",
    "u": [
-    2.6,
-    10
+    0,
+    5.0
    ],
    "v": [
-    6,
-    12.4
+    7.5,
+    11.0
    ]
   }
  ],
@@ -146,20 +179,8 @@
    "name": "[Kellerfenster]",
    "wand": "vorn",
    "u": [
-    5.0,
-    6.0
-   ],
-   "y": [
-    1.7,
-    2.2
-   ]
-  },
-  {
-   "name": "[Kellerfenster]",
-   "wand": "hinten",
-   "u": [
-    0.8,
-    1.8
+    3.0,
+    4.0
    ],
    "y": [
     1.7,
@@ -171,27 +192,12 @@
   {
    "name": "[Regal]",
    "u": [
-    9.4,
-    9.9
+    0.1,
+    0.55
    ],
    "v": [
-    0.2,
-    2.8
-   ],
-   "y": [
-    0,
-    1.8
-   ]
-  },
-  {
-   "name": "[Regal]",
-   "u": [
     9.4,
-    9.9
-   ],
-   "v": [
-    3.2,
-    5.8
+    10.9
    ],
    "y": [
     0,
@@ -205,11 +211,11 @@
    "zweck": "labor",
    "zone": "kellerraum",
    "u": [
-    6.0,
-    9.6
+    2.8,
+    4.8
    ],
    "v": [
-    8.6,
+    8.4,
     10.8
    ],
    "name": "[Platz Labor]"
@@ -219,12 +225,12 @@
    "zweck": "lager",
    "zone": "verschlag_1",
    "u": [
-    3.2,
-    6.0
+    2.6,
+    4.8
    ],
    "v": [
-    0.4,
-    1.6
+    0.3,
+    2.2
    ],
    "name": "[Lagerplatz]"
   },
@@ -233,38 +239,38 @@
    "zweck": "lager",
    "zone": "verschlag_2",
    "u": [
-    3.2,
-    6.0
+    2.6,
+    4.8
    ],
    "v": [
-    4.4,
-    5.6
+    2.8,
+    4.7
    ],
    "name": "[Lagerplatz]"
   },
   {
    "id": "lager_3",
    "zweck": "lager",
-   "zone": "kellerraum",
+   "zone": "verschlag_3",
    "u": [
-    3.2,
-    5.0
+    2.6,
+    4.8
    ],
    "v": [
-    9.4,
-    10.7
+    5.3,
+    7.2
    ],
    "name": "[Lagerplatz]"
   }
  ],
  "sprung": {
-  "u": 1.3,
-  "v": 5.5
+  "u": 1.0,
+  "v": 4.0
  },
  "anwendung": [
   {
    "haus": "G2721",
-   "grund": "Gründerzeit-Vorderhaus ohne Laden, 20,4 × 12,5 m, 4 Geschosse; Keller 10 × 12,4 m (ganze Haustiefe, damit das hintere Kellerfenster auf der Hoffassade liegt) unter der linken Hälfte ab der Tür (Überstand 0,0 m, gemessen 30.11., 01:4x)."
+   "grund": "Gründerzeit-Vorderhaus ohne Laden in der Nordvorstadt (Schicht „einfach“ laut lage.py – Labor nur in armen und einfachen Vierteln, erfahrungen.md 11), 20,4 × 12,5 m, 4 Geschosse; Keller 5 × 11 m rechts der Tür (Überstand 0,0 m)."
   }
  ]
 }

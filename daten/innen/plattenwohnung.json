@@ -4,7 +4,7 @@
  "art": "schnitt",
  "vorlage": true,
  "zweck": "unterschlupf",
- "hinweis": "AUSBAU-E Nachtarbeit N1 (Auftrag 2026-11-30-0126-ausbau-e-nacht, Bauzettel bauzettel-innen-ab.md Abschnitt 8): Vorlage 2 von 8 aus architektur.md 5a, Grauraum. Rahmen wie laden-hinterzimmer.json: u entlang der Front (von außen gesehen links → rechts), v von der Front ins Haus, Höhen über dem Boden; Eingangstür in der Frontwand über der Haustür (Schnitt). Maße und Aufteilung: Wahl nach Vorschlag, 30.11., kippbar (wahlen-e.md). Namen in eckigen Klammern sind Platzhalter. Treppenhaus links (Treppe als Kasten), Wohnung 6 × 12 m rechts im 2. Geschoss (WBS 70: Achse 6 m, Haustiefe 12 m – die Tiefe passt zur Platte der Karte, 12,0 m). Wohnzimmer zur Straße, Schlafzimmer nach hinten, Bad, Küche und Abstellraum innen ohne Fenster (Abstellraum: Growhaus, immobilien.md 4). Bad ohne eingebaute Wanne (nur Stellfläche „bad“ für den Katalog), Flur 1,9 m breit: hinter jeder Tür 1,2 m frei (Prüfung I3).",
+ "hinweis": "AUSBAU-E Nachtarbeit N1 (Auftrag 2026-11-30-0126-ausbau-e-nacht, Bauzettel bauzettel-innen-ab.md Abschnitt 8): Vorlage 2 von 8 aus architektur.md 5a, Grauraum. Rahmen wie laden-hinterzimmer.json: u entlang der Front (von außen gesehen links → rechts), v von der Front ins Haus, Höhen über dem Boden; Eingangstür in der Frontwand über der Haustür (Schnitt). Maße und Aufteilung: Wahl nach Vorschlag, 30.11., kippbar (wahlen-e.md). Namen in eckigen Klammern sind Platzhalter. Treppenhaus links (Treppe als Kasten), 3-Raum-Wohnung 6 × 12 m rechts im 2. Geschoss (WBS 70: Achse 6 m, Haustiefe 12 m – passt zur Platte der Karte, 12,0 m; nicht frisch belegt): Wohnzimmer zur Straße, Küche, Bad und Abstellraum innen ohne Fenster (Abstellraum: Growhaus, wenn die Wohnung leer steht – immobilien.md 4), Schlafzimmer und Kinderzimmer nach hinten. Lichte Höhe 2,6 m (Geschoss 2,8 m, Decke mit Fußboden 0,2 m). Spielmaße (Wahl W22, kippbar): Türen 1,3 m breit, hinter jeder Tür 1,2 m frei, Flure und Gänge mindestens 1,9 m – die Figur hält 0,58 m Abstand von Wänden (W7); echte Türen wären 0,6–0,9 m.",
  "masse": {
   "breite": 8.6,
   "tiefe": 12.0
@@ -52,7 +52,7 @@
   },
   {
    "id": "w_wohn",
-   "v": 4.4,
+   "v": 3.6,
    "u": [
     2.6,
     8.6
@@ -60,8 +60,8 @@
    "tueren": [
     {
      "u": [
-      2.85,
-      4.15
+      2.95,
+      4.25
      ],
      "y": [
       0,
@@ -71,8 +71,8 @@
     },
     {
      "u": [
-      6.9,
-      8.2
+      6.95,
+      8.25
      ],
      "y": [
       0,
@@ -84,16 +84,16 @@
   },
   {
    "id": "w_flur",
-   "u": 4.5,
+   "u": 4.6,
    "v": [
-    4.4,
-    8.0
+    3.6,
+    7.6
    ],
    "tueren": [
     {
      "v": [
-      4.75,
-      6.05
+      3.95,
+      5.25
      ],
      "y": [
       0,
@@ -103,8 +103,8 @@
     },
     {
      "v": [
-      6.55,
-      7.85
+      5.95,
+      7.25
      ],
      "y": [
       0,
@@ -115,35 +115,65 @@
    ]
   },
   {
-   "id": "w_bad_abst",
-   "v": 6.4,
+   "id": "w_bad",
+   "v": 5.6,
    "u": [
-    4.5,
-    6.4
+    4.6,
+    6.6
    ],
    "tueren": []
   },
   {
    "id": "w_kueche",
-   "u": 6.4,
+   "u": 6.6,
    "v": [
-    4.4,
-    8.0
+    3.6,
+    7.6
    ],
    "tueren": []
   },
   {
-   "id": "w_schlaf",
-   "v": 8.0,
+   "id": "w_mitte",
+   "v": 7.6,
+   "u": [
+    4.6,
+    8.6
+   ],
+   "tueren": []
+  },
+  {
+   "id": "w_kinder",
+   "v": 9.0,
    "u": [
     2.6,
-    8.6
+    5.6
    ],
    "tueren": [
     {
      "u": [
-      2.85,
-      4.15
+      2.95,
+      4.25
+     ],
+     "y": [
+      0,
+      2.2
+     ],
+     "name": "[Tür Kinderzimmer]"
+    }
+   ]
+  },
+  {
+   "id": "w_schlaf",
+   "u": 5.6,
+   "v": [
+    7.6,
+    12
+   ],
+   "tueren": [
+    {
+     "v": [
+      7.65,
+      8.95
      ],
      "y": [
       0,
@@ -176,7 +206,7 @@
    ],
    "v": [
     0,
-    4.4
+    3.6
    ]
   },
   {
@@ -184,58 +214,82 @@
    "name": "[Flur]",
    "u": [
     2.6,
-    4.5
+    4.6
    ],
    "v": [
-    4.4,
-    8.0
+    3.6,
+    9.0
+   ]
+  },
+  {
+   "id": "flur_ecke",
+   "name": "[Flur]",
+   "u": [
+    4.6,
+    5.6
+   ],
+   "v": [
+    7.6,
+    9.0
    ]
   },
   {
    "id": "bad",
    "name": "[Bad]",
    "u": [
-    4.5,
-    6.4
+    4.6,
+    6.6
    ],
    "v": [
-    4.4,
-    6.4
+    3.6,
+    5.6
    ]
   },
   {
    "id": "abstellraum",
    "name": "[Abstellraum]",
    "u": [
-    4.5,
-    6.4
+    4.6,
+    6.6
    ],
    "v": [
-    6.4,
-    8.0
+    5.6,
+    7.6
    ]
   },
   {
    "id": "kueche",
    "name": "[Küche]",
    "u": [
-    6.4,
+    6.6,
     8.6
    ],
    "v": [
-    4.4,
-    8.0
+    3.6,
+    7.6
+   ]
+  },
+  {
+   "id": "kinderzimmer",
+   "name": "[Kinderzimmer]",
+   "u": [
+    2.6,
+    5.6
+   ],
+   "v": [
+    9.0,
+    12
    ]
   },
   {
    "id": "schlafzimmer",
    "name": "[Schlafzimmer]",
    "u": [
-    2.6,
+    5.6,
     8.6
    ],
    "v": [
-    8.0,
+    7.6,
     12
    ]
   }
@@ -269,8 +323,8 @@
    "name": "[Fenster]",
    "wand": "hinten",
    "u": [
-    3.9,
-    5.1
+    3.5,
+    4.7
    ],
    "y": [
     0.9,
@@ -281,8 +335,8 @@
    "name": "[Fenster]",
    "wand": "hinten",
    "u": [
-    6.4,
-    7.6
+    6.5,
+    7.7
    ],
    "y": [
     0.9,
@@ -303,18 +357,18 @@
    ],
    "y": [
     0,
-    2.5
+    2.6
    ]
   },
   {
    "name": "[Sofa]",
    "u": [
-    2.8,
-    3.7
+    5.2,
+    7.0
    ],
    "v": [
-    0.6,
-    2.6
+    0.3,
+    1.1
    ],
    "y": [
     0,
@@ -324,12 +378,12 @@
   {
    "name": "[Couchtisch]",
    "u": [
-    4.4,
-    5.4
+    5.5,
+    6.7
    ],
    "v": [
-    1.4,
-    2.4
+    1.6,
+    2.2
    ],
    "y": [
     0,
@@ -339,12 +393,12 @@
   {
    "name": "[Schrankwand]",
    "u": [
-    8.0,
-    8.45
+    8.1,
+    8.5
    ],
    "v": [
-    0.3,
-    2.6
+    0.2,
+    2.0
    ],
    "y": [
     0,
@@ -354,12 +408,12 @@
   {
    "name": "[Küchenzeile]",
    "u": [
-    8.0,
+    8.05,
     8.5
    ],
    "v": [
-    4.6,
-    7.85
+    4.0,
+    7.4
    ],
    "y": [
     0,
@@ -369,12 +423,12 @@
   {
    "name": "[Tisch]",
    "u": [
-    6.6,
+    6.8,
     7.4
    ],
    "v": [
-    6.8,
-    7.6
+    6.4,
+    7.3
    ],
    "y": [
     0,
@@ -384,12 +438,12 @@
   {
    "name": "[Bett]",
    "u": [
-    6.0,
-    8.0
+    6.6,
+    8.4
    ],
    "v": [
-    9.6,
-    11.6
+    9.8,
+    11.8
    ],
    "y": [
     0,
@@ -399,16 +453,31 @@
   {
    "name": "[Kleiderschrank]",
    "u": [
-    2.8,
-    3.4
+    8.0,
+    8.5
    ],
    "v": [
-    9.9,
-    11.85
+    7.8,
+    9.6
    ],
    "y": [
     0,
     2.0
+   ]
+  },
+  {
+   "name": "[Bett]",
+   "u": [
+    4.6,
+    5.45
+   ],
+   "v": [
+    9.8,
+    11.8
+   ],
+   "y": [
+    0,
+    0.55
    ]
   }
  ],
@@ -418,12 +487,12 @@
    "zweck": "bett",
    "zone": "schlafzimmer",
    "u": [
-    6.0,
-    8.0
+    6.6,
+    8.4
    ],
    "v": [
-    9.6,
-    11.6
+    9.8,
+    11.8
    ],
    "name": "[Bett]"
   },
@@ -432,12 +501,12 @@
    "zweck": "schrank",
    "zone": "schlafzimmer",
    "u": [
-    2.8,
-    3.4
+    8.0,
+    8.5
    ],
    "v": [
-    9.9,
-    11.85
+    7.8,
+    9.6
    ],
    "name": "[Kleiderschrank]",
    "y": 1.0,
@@ -448,12 +517,12 @@
    "zweck": "sitzen",
    "zone": "wohnzimmer",
    "u": [
-    2.8,
-    3.7
+    5.2,
+    7.0
    ],
    "v": [
-    0.6,
-    2.6
+    0.3,
+    1.1
    ],
    "name": "[Sofa]"
   },
@@ -462,12 +531,12 @@
    "zweck": "tisch",
    "zone": "kueche",
    "u": [
-    6.6,
+    6.8,
     7.4
    ],
    "v": [
-    6.8,
-    7.6
+    6.4,
+    7.3
    ],
    "name": "[Tisch]"
   },
@@ -476,12 +545,12 @@
    "zweck": "kueche",
    "zone": "kueche",
    "u": [
-    8.0,
+    8.05,
     8.5
    ],
    "v": [
-    4.6,
-    7.85
+    4.0,
+    7.4
    ],
    "name": "[Küchenzeile]",
    "y": 0.9,
@@ -492,12 +561,12 @@
    "zweck": "bad",
    "zone": "bad",
    "u": [
-    4.7,
-    6.2
+    5.2,
+    6.4
    ],
    "v": [
-    4.6,
-    6.2
+    3.8,
+    5.4
    ],
    "name": "[Platz Bad]"
   },
@@ -506,32 +575,46 @@
    "zweck": "growhaus",
    "zone": "abstellraum",
    "u": [
-    5.0,
-    6.3
+    5.2,
+    6.4
    ],
    "v": [
-    6.55,
-    7.9
+    5.8,
+    7.4
    ],
    "name": "[Platz Growhaus]"
   },
   {
-   "id": "frei",
-   "zweck": "frei",
-   "zone": "schlafzimmer",
+   "id": "bett_2",
+   "zweck": "bett",
+   "zone": "kinderzimmer",
    "u": [
-    3.9,
-    5.6
+    4.6,
+    5.45
    ],
    "v": [
-    10.0,
-    11.6
+    9.8,
+    11.8
+   ],
+   "name": "[Bett]"
+  },
+  {
+   "id": "frei",
+   "zweck": "frei",
+   "zone": "kinderzimmer",
+   "u": [
+    2.8,
+    4.2
+   ],
+   "v": [
+    10.6,
+    11.8
    ],
    "name": "[freie Stellfläche]"
   }
  ],
  "sprung": {
-  "u": 3.5,
+  "u": 3.6,
   "v": 6.2
  },
  "anwendung": [
@@ -539,5 +622,6 @@
    "haus": "L1758_3",
    "grund": "Plattenriegel 28,1 × 12,0 m, 5 Geschosse zu 2,80 m, Tür mittig; Wohnung rechts vom Treppenhaus liegt auf dem Grundriss (Überstand 0,0 m, gemessen 30.11., 01:4x)."
   }
- ]
+ ],
+ "decke_dicke": 0.2
 }

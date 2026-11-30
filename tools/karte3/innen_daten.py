@@ -220,25 +220,29 @@ class Blick:
         self.S = [LineString([G['punkte'][a], G['punkte'][b]]) for a, b, art, *_ in G['kanten'] if art in SICHT_SPERRT]
         self.tH = shapely.STRtree(self.P); self.tS = shapely.STRtree(self.S)
     def __call__(self, k, x, z, nx, nz, y):
-        A = Point(x + nx * .05, z + nz * .05); L = LineString([(A.x, A.y), (A.x + nx * 80, A.y + nz * 80)]); best = None
-        for i in self.tS.query(L):
-            q = L.intersection(self.S[i])
-            for g in getattr(q, 'geoms', [q]):
-                if g.is_empty: continue
-                for c in (g.coords if g.geom_type != 'Point' else [g.coords[0]]):
-                    d = math.dist((A.x, A.y), c)
-                    if best is None or d < best[0]: best = (d, 'strasse', c)
-        for i in self.tH.query(L):
-            h = self.H[i]
-            if h is k or not (h['unten'] <= y <= h['oben']) or self.P[i].contains(A): continue
-            q = L.intersection(self.P[i].exterior)
-            for g in getattr(q, 'geoms', [q]):
-                if g.is_empty: continue
-                for c in (g.coords if g.geom_type != 'Point' else [g.coords[0]]):
-                    d = math.dist((A.x, A.y), c)
-                    if best is None or d < best[0]: best = (d, 'haus', c)
-        if best is None: return dict(ziel='frei', zx=R2(A.x + nx * 80), zz=R2(A.y + nz * 80), abstand=80.0)
-        return dict(ziel=best[1], zx=R2(best[2][0]), zz=R2(best[2][1]), abstand=R2(best[0] + .05))
+        A = Point(x + nx * .05, z + nz * .05); L = LineString([(A.x, A.y), (A.x + nx * 80, A.y + nz * 80)])
+        steht = lambda i: self.H[i] is not k and self.H[i]['unten'] <= y <= self.H[i]['oben']
+        # Brandwand: der Punkt 5 cm vor dem Fenster liegt schon in einem anderen Haus in Augenhöhe (zweiter Prüfer N1, Befund 1)
+        for i in self.tH.query(A):
+            if steht(i) and self.P[i].contains(A): return dict(ziel='wand', zx=R2(A.x), zz=R2(A.y), abstand=0.05, haus=self.H[i]['haus'])
+        def treffer(baeume, geo, ok):
+            out = []
+            for i in baeume.query(L):
+                if not ok(i): continue
+                q = L.intersection(geo(i))
+                for g in getattr(q, 'geoms', [q]):
+                    if g.is_empty: continue
+                    for c in (g.coords if g.geom_type != 'Point' else [g.coords[0]]): out.append((math.dist((A.x, A.y), c), c, i))
+            return sorted(out, key=lambda t: t[0])
+        gs = treffer(self.tS, lambda i: self.S[i], lambda i: True); hs = treffer(self.tH, lambda i: self.P[i].exterior, steht)
+        if hs and (not gs or hs[0][0] < gs[0][0]):
+            d, c, i = hs[0]; return dict(ziel='haus', zx=R2(c[0]), zz=R2(c[1]), abstand=R2(d + .05), haus=self.H[i]['haus'])
+        if gs:
+            d, c, _ = gs[0]; out = dict(ziel='strasse', zx=R2(c[0]), zz=R2(c[1]), abstand=R2(d + .05))
+            # gegenüber: das erste Haus in Augenhöhe hinter dem Gehweg (Gegenfassade), sonst frei bis 80 m (Befund 2)
+            out['gegenueber'] = dict(haus=self.H[hs[0][2]]['haus'], x=R2(hs[0][1][0]), z=R2(hs[0][1][1]), abstand=R2(hs[0][0] + .05)) if hs else None
+            return out
+        return dict(ziel='frei', zx=R2(A.x + nx * 80), zz=R2(A.y + nz * 80), abstand=80.0)
 
 
 def schnitt_raum(V, an, H, hoehe, G, blick):
@@ -247,12 +251,15 @@ def schnitt_raum(V, an, H, hoehe, G, blick):
     B_, Tf, d = V['masse']['breite'], V['masse']['tiefe'], V['wand_dicke']; T_ = V['tuer']; uc = (T_['u'][0] + T_['u'][1]) / 2
     if an is not None:
         if an.get('laden'): k = next(k for k in H['koerper'] if k.get('laden') == an['laden'] and k.get('haus') == an['haus'])
-        else: k = next(k for k in H['koerper'] if k.get('haus') == an['haus'] and k.get('tuer') and (not an.get('teil') or k.get('teil') == an['teil']))
+        else:
+            ks = [k for k in H['koerper'] if k.get('haus') == an['haus'] and k.get('tuer') and (not an.get('teil') or k.get('teil') == an['teil'])]
+            assert len(ks) == 1, 'Haus %s: %d Körper mit Tür – Feld „teil“ in der Anwendung angeben' % (an['haus'], len(ks)); k = ks[0]
         poly = Polygon(k['p']); tx, tz = k['tuer']
         best, nrm = front(k)
         # Kante des Hauses an der Tür und Normale nach außen (geprüft gegen die Kante „tuer“ zum Gehweg in gehwege.json)
         i = G['tueren'][an['haus']]; kante = next(e for e in G['kanten'] if e[2] == 'tuer' and i in e[:2]); j = kante[1] if kante[0] == i else kante[0]
         gw = np.array(G['punkte'][j]) - np.array(G['punkte'][i]); assert gw @ nrm > 0, 'Tür zeigt nicht zum Gehweg'
+        assert gw @ nrm > .7 * np.linalg.norm(gw), 'Kante zum Gehweg weicht mehr als 45° von der Normalen ab (%s)' % an['haus']
         tuer = np.array([tx, tz]); yb = hoehe(*(tuer + nrm * T_['aussen_abstand'])); gh = (k['oben'] - k['unten']) / max(1, k['stock'])
     else:
         k = None; nrm = np.array([0.0, -1.0]); tuer = np.array([uc, 0.0]); yb = 0.0; gh = None
@@ -324,7 +331,8 @@ def schnitt_raum(V, an, H, hoehe, G, blick):
             # Punkt genau auf der Fassade: wo die Linie durch das Fenster (längs der Normalen) den Umriss des Hauses schneidet (der Raum kann bis 0,3 m kürzer sein als das Haus)
             sch = LineString([(fx - nn[0] * .5, fz - nn[1] * .5), (fx + nn[0] * .5, fz + nn[1] * .5)]).intersection(Polygon(k['p']).exterior)
             pk = [c for g in getattr(sch, 'geoms', [sch]) if not g.is_empty for c in g.coords]
-            if pk: fx, fz = min(pk, key=lambda c: math.dist(c, (fx, fz)))
+            assert pk, 'Fenster %s von %s liegt nicht an der Fassade des Hauses' % (b_['name'], V['id'])
+            fx, fz = min(pk, key=lambda c: math.dist(c, (fx, fz)))
             FB.append(dict(wand=w, x=R2(fx), z=R2(fz), y=R2(ay), n=[R2(nn[0]), R2(nn[1])], **blick(k, fx, fz, float(nn[0]), float(nn[1]), ay)))
         raum['fensterblick'] = FB
     return raum

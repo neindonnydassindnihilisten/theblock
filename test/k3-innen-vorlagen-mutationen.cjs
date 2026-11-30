@@ -16,7 +16,7 @@ const FAELLE = [
   ['V1', 'Altbauwohnung ohne Versteck', D => { const r = raum(D, 'altbauwohnung'); r.stellflaechen = r.stellflaechen.filter(s => s.zweck !== 'versteck'); }],
   ['V1', 'Plattenwohnung: Bett-Stellfläche 20 m daneben', D => { verschiebe(raum(D, 'plattenwohnung').stellflaechen.find(s => s.zweck === 'bett').p, 20, 0); }],
   ['V1', 'Altbauwohnung: Decke 0,5 m höher als Geschoss − Decke', D => { raum(D, 'altbauwohnung').dach += 0.5; }],
-  ['V1', 'Laube größer als 24 m² mit Freisitz', D => { const r = raum(D, 'laube'); const [cx, cz] = mitte(r.umriss); r.umriss = r.umriss.map(q => [cx + (q[0] - cx) * 1.2, cz + (q[1] - cz) * 1.2]); }],
+  ['V1', 'Laube größer als 24 m² mit Freisitz (Umriss und Wände 1,1-fach)', D => { const r = raum(D, 'laube'); const [cx, cz] = mitte(r.umriss), sk = q => [cx + (q[0] - cx) * 1.1, cz + (q[1] - cz) * 1.1]; r.umriss = r.umriss.map(sk); r.koerper.filter(k => k.art === 'wand').forEach(k => { k.p = k.p.map(sk); }); }],
   ['V1', 'Altbauwohnung: freie Stellfläche liegt im Sofa', D => { const r = raum(D, 'altbauwohnung'), so = r.koerper.find(k => k.name === '[Sofa]'); r.stellflaechen.find(s => s.zweck === 'frei').p = JSON.parse(JSON.stringify(so.p)); }],
   ['V1', 'Keller auf Etage 0 statt −1', D => { raum(D, 'keller').etage = 0; }],
   ['V2', 'Plattenwohnung: Boden nur halb', D => { const b = raum(D, 'plattenwohnung').boeden[0]; b.p[2] = [(b.p[1][0] + b.p[2][0]) / 2, (b.p[1][1] + b.p[2][1]) / 2]; b.p[3] = [(b.p[0][0] + b.p[3][0]) / 2, (b.p[0][1] + b.p[3][1]) / 2]; }],
@@ -37,6 +37,25 @@ const FAELLE = [
     const c = [fx + v[0] * 1.2, fz + v[1] * 1.2], [sx, sz] = mitte(s.p); verschiebe(s.p, c[0] - sx, c[1] - sz); }],
   ['V7', 'Keller: Labor in den Kellergang', D => { const r = raum(D, 'keller'), s = r.stellflaechen.find(s => s.zweck === 'labor'), [sx, sz] = mitte(s.p), t = r.tueren[0]; const c = [t.innen.x - t.n[0] * 2, t.innen.z - t.n[1] * 2];
     s.p = [[c[0] - .3, c[1] - .3], [c[0] + .3, c[1] - .3], [c[0] + .3, c[1] + .3], [c[0] - .3, c[1] + .3]]; }],
+  // nach dem zweiten Prüfer N1 (Befunde 1, 3, 14, 15): Brandwand, 3D-Sicht, Trennwand, Höhen, Größen, Boden vor der Tür, gegenüber
+  ['V6', 'Altbauwohnung: Hoffenster auf die Brandwand zum Nachbarn gesetzt', D => { const r = raum(D, 'altbauwohnung'), H = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/karte3/stadt-haeuser/haeuser.json'), 'utf8')).koerper;
+    const k = H.find(h => h.haus === r.haus && h.tuer), P = k.p; let best = null;
+    for (let i = 0; i < P.length; i++) { const a = P[i], c = P[(i + 1) % P.length], m = [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2], l = Math.hypot(c[0] - a[0], c[1] - a[1]); let n = [(c[1] - a[1]) / l, -(c[0] - a[0]) / l];
+      const inn = (x, z, Q) => { let w = false; for (let u = 0, v = Q.length - 1; u < Q.length; v = u++) { const A = Q[u], B = Q[v]; if ((A[1] > z) !== (B[1] > z) && x < (B[0] - A[0]) * (z - A[1]) / (B[1] - A[1]) + A[0]) w = !w; } return w; };
+      if (inn(m[0] + n[0] * .05, m[1] + n[1] * .05, P)) n = [-n[0], -n[1]];
+      if (H.some(h => h !== k && h.unten <= 10 && h.oben >= 10 && inn(m[0] + n[0] * .05, m[1] + n[1] * .05, h.p))) best = [m, n]; }
+    const b = r.fensterblick[3]; b.x = best[0][0]; b.z = best[0][1]; b.n = best[1]; }],
+  ['V6', 'Plattenwohnung: falsches Haus gegenüber', D => { raum(D, 'plattenwohnung').fensterblick[0].gegenueber.haus = 'X1'; }],
+  ['V6', 'Altbauwohnung: Hoffenster sieht ein anderes Haus', D => { raum(D, 'altbauwohnung').fensterblick.find(b => b.ziel === 'haus').haus = 'X2'; }],
+  ['V7', 'Laube: Growhaus direkt hinter der offenen Geräteraumtür (in Linie mit der Eingangstür)', D => { const r = raum(D, 'laube'), s = r.stellflaechen.find(s => s.zweck === 'growhaus'), o = r.oeffnungen.find(o => o.art === 'tuer_innen'), v = r.rahmen.v;
+    const c = [(o.a[0] + o.b[0]) / 2 + v[0] * 0.8, (o.a[1] + o.b[1]) / 2 + v[1] * 0.8]; s.p = [[c[0] - .55, c[1] - .6], [c[0] + .55, c[1] - .6], [c[0] + .55, c[1] + .6], [c[0] - .55, c[1] + .6]]; }],
+  ['V3', 'Altbauwohnung: Trennwand Wohnzimmer/Schlafzimmer fehlt', D => { const r = raum(D, 'altbauwohnung'), B = 6.5; r.koerper = r.koerper.filter(k => !(k.art === 'wand' && Math.abs(rahmenUV(r, ...mitte(k.p))[0] - B) < 0.07 && rahmenUV(r, ...mitte(k.p))[1] < 5.4)); }],
+  ['V1', 'Keller: Decke auf 1,9 m', D => { const r = raum(D, 'keller'); r.dach = r.y0 + 1.9; r.decke.y0 = r.dach; r.decke.y1 = r.dach + .1; }],
+  ['V1', 'Altbauwohnung: Fenster über die Decke', D => { const r = raum(D, 'altbauwohnung'); r.blinde_fenster[0].y1 = r.dach + .5; }],
+  ['V1', 'Garage: Stellplatz für das Auto 1 × 1 m', D => { const s = raum(D, 'garage-werkstatt').stellflaechen.find(s => s.zweck === 'auto'), [cx, cz] = mitte(s.p); s.p = [[cx - .5, cz - .5], [cx + .5, cz - .5], [cx + .5, cz + .5], [cx - .5, cz + .5]]; }],
+  ['V1', 'Plattenwohnung: Bett 0,3 × 0,3 m', D => { const s = raum(D, 'plattenwohnung').stellflaechen.find(s => s.zweck === 'bett'), [cx, cz] = mitte(s.p); s.p = [[cx - .15, cz - .15], [cx + .15, cz - .15], [cx + .15, cz + .15], [cx - .15, cz + .15]]; }],
+  ['V1', 'Keller: Boden vor der Tür 0,9 m daneben', D => { raum(D, 'keller').tueren[0].aussen.y += 0.9; }],
+  ['V1', 'Keller: Raum 0,5 m tiefer als 400 m über der Tür', D => { const r = raum(D, 'keller'); r.y0 -= 0.5; }],
   ['V8', 'Altbauwohnung doppelt (gleicher Ort, andere Id)', D => { const r = JSON.parse(JSON.stringify(raum(D, 'altbauwohnung'))); r.id += '-b'; r.haus += '-b'; r.tueren[0].x += 3; D.raeume.push(r); }],
   ['V8', 'zwei Räume im selben Haus', D => { const r = raum(D, 'keller'); r.haus = raum(D, 'altbauwohnung').haus; }],
 ];

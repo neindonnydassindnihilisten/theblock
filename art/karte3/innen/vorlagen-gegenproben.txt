@@ -4,7 +4,7 @@ ROT  ok V0 Laden: unerlaubtes neues Feld
 ROT  ok V1 Altbauwohnung ohne Versteck (auch V7)
 ROT  ok V1 Plattenwohnung: Bett-Stellfläche 20 m daneben (auch V3)
 ROT  ok V1 Altbauwohnung: Decke 0,5 m höher als Geschoss − Decke (auch V3)
-ROT  ok V1 Laube größer als 24 m² mit Freisitz (auch V2, V3)
+ROT  ok V1 Laube größer als 24 m² mit Freisitz (Umriss und Wände 1,1-fach) (auch V2, V3)
 ROT  ok V1 Altbauwohnung: freie Stellfläche liegt im Sofa
 ROT  ok V1 Keller auf Etage 0 statt −1
 ROT  ok V2 Plattenwohnung: Boden nur halb (auch V3)
@@ -22,6 +22,17 @@ ROT  ok V6 Altbauwohnung: Hof-Fenster 1 m vor einer Wand
 ROT  ok V6 Garage: Fensterblick fehlt
 ROT  ok V7 Plattenwohnung: Growhaus vor das Wohnzimmerfenster (auch V1)
 ROT  ok V7 Keller: Labor in den Kellergang (auch V1)
+ROT  ok V6 Altbauwohnung: Hoffenster auf die Brandwand zum Nachbarn gesetzt
+ROT  ok V6 Plattenwohnung: falsches Haus gegenüber
+ROT  ok V6 Altbauwohnung: Hoffenster sieht ein anderes Haus
+ROT  ok V7 Laube: Growhaus direkt hinter der offenen Geräteraumtür (in Linie mit der Eingangstür)
+ROT  ok V3 Altbauwohnung: Trennwand Wohnzimmer/Schlafzimmer fehlt
+ROT  ok V1 Keller: Decke auf 1,9 m
+ROT  ok V1 Altbauwohnung: Fenster über die Decke
+ROT  ok V1 Garage: Stellplatz für das Auto 1 × 1 m
+ROT  ok V1 Plattenwohnung: Bett 0,3 × 0,3 m (auch V3)
+ROT  ok V1 Keller: Boden vor der Tür 0,9 m daneben
+ROT  ok V1 Keller: Raum 0,5 m tiefer als 400 m über der Tür (auch V2, V3)
 ROT  ok V8 Altbauwohnung doppelt (gleicher Ort, andere Id) (auch V1, V4)
 ROT  ok V8 zwei Räume im selben Haus (auch V1)
-ERGEBNIS: 25 von 25 Gegenproben rot
+ERGEBNIS: 36 von 36 Gegenproben rot

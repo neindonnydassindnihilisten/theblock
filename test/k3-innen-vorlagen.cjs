@@ -12,17 +12,21 @@ const lies = p => JSON.parse(fs.readFileSync(p, 'utf8'));
 // ---------- Sollwerte (eigene Tabelle, F66; Quellen im Bauzettel Abschnitt 8) ----------
 const SOLL = { r_figur: 0.38, wand_plus: 0.2, stufe_hoch: 0.6, absturz: 1.5, raster_boden: 0.25, raster_weg: 0.1, schritt_m: 0.05, dt: 1 / 30, wiederholungen: 10, tuer_aussen_m: 1.6,
   fassade_m: 0.05, fenster_fassade_m: 0.3, fenster_frei_m: 2.0, augen_ueber_boden: 1.5, augen_keller: 0.3, gehweg_m: 1.0, blick_weit_m: 80, abstand_tueren: 2 * 1.3, kamera_wand: 0.45, laube_max_m2: 24,
-  decke_dicke: 0.3,                       // Raumhöhe = Geschosshöhe − 0,3 m (Decke und Fußboden)
+  min_raumhoehe: 2.2, min_tuerhoehe: 2.05, haus_boden_m: 0.1,   // Figur 2,0 m (Motor); Boden vor der Tür = Unterkante des Hauses in haeuser.json (±0,1 m)
+  schichten_labor: ['arm', 'einfach'],    // erfahrungen.md 11: Labor nur in armen und einfachen Vierteln (Schicht aus art/karte3/lage.json)
   neue_schluessel_laden: ['fensterblick', 'etage', 'geschoss', 'haus_unten', 'zweck', 'ueberstand'] };   // V0: nur diese Felder dürfen am Laden neu sein
-// Je Vorlage: Pflicht-Zwecke (immobilien.md 4–6, architektur.md 5a), erlaubter Überstand über den Hausgrundriss, ob sie auf ein Haus der Karte gesetzt sein muss,
+// Mindestmaße der Stellflächen (kurze, lange Seite in m; eigene Wahl nach üblichen Möbelmaßen: Bett 0,9 × 1,9, Auto 2,2 × 4,6 usw.)
+const MINDEST = { bett: [0.8, 1.9], auto: [2.2, 4.6], labor: [1.2, 1.6], growhaus: [1.0, 1.2], schrank: [0.5, 1.0], sitzen: [0.4, 1.2], tisch: [0.5, 0.5], werkbank: [0.6, 1.5], tresor: [0.5, 0.5], lager: [0.4, 0.6] };
+// Je Vorlage: Pflicht-Zwecke – aus der Quelle (q: immobilien.md 1 und 4–6, architektur.md 5a: Unterschlupf = speichern/Bett und Kleiderschrank, Laden = Tresen und Hinterzimmer, Keller = Labor,
+// Growhaus in Laube und Plattenwohnung, Halle = Lager) und eigene Wahl (w: was ein Raum dieser Art braucht, kippbar) –, Decke (Decke + Fußboden in m), erlaubter Überstand über den Hausgrundriss, ob sie auf ein Haus der Karte gesetzt sein muss,
 // ob mindestens ein Fenster auf die Straße zeigen muss, Etage (für den Fensterblick), Zwecke, die von der Straße nicht einsehbar sein dürfen.
 const VORLAGEN = {
-  'laden-hinterzimmer': { datei: 'laden-hinterzimmer.json', zwecke: ['kasse', 'tresor', 'stiller_alarm', 'kunde', 'personal', 'auslage', 'lager'], ueberstand: 0.5, ort: true, strasse: false, etage: 0, verborgen: [] },
-  'altbauwohnung': { datei: 'altbauwohnung.json', zwecke: ['bett', 'schrank', 'sitzen', 'tisch', 'kueche', 'bad', 'versteck', 'frei'], ueberstand: 0.5, ort: true, strasse: true, etage: 1, verborgen: ['versteck'] },
-  'plattenwohnung': { datei: 'plattenwohnung.json', zwecke: ['bett', 'schrank', 'sitzen', 'tisch', 'kueche', 'bad', 'growhaus', 'frei'], ueberstand: 0.5, ort: true, strasse: true, etage: 1, verborgen: ['growhaus'] },
-  'garage-werkstatt': { datei: 'garage-werkstatt.json', zwecke: ['auto', 'werkbank', 'werkzeug', 'lager'], ueberstand: 0.5, ort: true, strasse: false, etage: 0, verborgen: [] },
-  'keller': { datei: 'keller.json', zwecke: ['labor', 'lager'], ueberstand: 0.5, ort: true, strasse: true, etage: -1, verborgen: ['labor'] },
-  'laube': { datei: 'laube.json', zwecke: ['growhaus', 'sitzen', 'tisch', 'lager'], ueberstand: null, ort: false, strasse: false, etage: 0, verborgen: ['growhaus'] } };
+  'laden-hinterzimmer': { datei: 'laden-hinterzimmer.json', zwecke: ['kasse', 'tresor', 'stiller_alarm', 'kunde', 'personal', 'auslage', 'lager'], q: ['kasse', 'tresor', 'stiller_alarm', 'kunde'], decke: null, ueberstand: 0.5, ort: true, strasse: false, etage: 0, verborgen: [] },
+  'altbauwohnung': { datei: 'altbauwohnung.json', zwecke: ['bett', 'schrank', 'sitzen', 'tisch', 'kueche', 'bad', 'versteck', 'frei'], q: ['bett', 'schrank', 'versteck'], decke: 0.3, ueberstand: 0.5, ort: true, strasse: true, etage: 1, verborgen: ['versteck'] },
+  'plattenwohnung': { datei: 'plattenwohnung.json', zwecke: ['bett', 'schrank', 'sitzen', 'tisch', 'kueche', 'bad', 'growhaus', 'frei'], q: ['bett', 'schrank', 'growhaus'], decke: 0.2, ueberstand: 0.5, ort: true, strasse: true, etage: 1, verborgen: ['growhaus'] },
+  'garage-werkstatt': { datei: 'garage-werkstatt.json', zwecke: ['auto', 'werkbank', 'werkzeug', 'lager'], q: ['lager'], decke: 0.3, ueberstand: 0.5, ort: true, strasse: false, etage: 0, verborgen: [] },
+  'keller': { datei: 'keller.json', zwecke: ['labor', 'lager'], q: ['labor'], decke: null, ueberstand: 0.5, ort: true, strasse: true, etage: -1, verborgen: ['labor'] },
+  'laube': { datei: 'laube.json', zwecke: ['growhaus', 'sitzen', 'tisch', 'lager'], q: ['growhaus'], decke: null, ueberstand: null, ort: false, strasse: false, etage: 0, verborgen: ['growhaus'] } };
 const PRUEF = ['V0 Laden aus dem Baukasten unverändert (Lauf 1)', 'V1 Daten: Vorlagen, Häuser, Zwecke, Stellflächen, Raumhöhe, Überstand', 'V2 Boden: jeder Punkt trägt',
   'V3 Wände und Wege: alles Nötige erreichbar, nichts außerhalb', 'V4 Hin und zurück mit Schnitt (je 10×)', 'V5 Kamera bleibt im Raum', 'V6 Fensterblick auf die echte Fassade und Straße',
   'V7 Labor, Growhaus, Versteck von der Straße nicht einsehbar', 'V8 Räume und Türen getrennt'];
@@ -49,6 +53,7 @@ let DATEN, IN;
 try { DATEN = lies(DATEI); } catch (e) { PRUEF.forEach(p => pruef(p, false, ['Daten fehlen: ' + DATEI])); ende(); }
 try { IN = require(KERN); } catch (e) { PRUEF.forEach(p => pruef(p, false, ['Kern lädt nicht: ' + String(e.message).split('\n')[0]])); ende(); }
 const HAEUSER = lies(path.join(ROOT, 'art/karte3/stadt-haeuser/haeuser.json')).koerper, GW = lies(path.join(ROOT, 'art/karte3/gehwege.json'));
+const LAGE = lies(path.join(ROOT, 'art/karte3/lage.json')).viertel;
 const GEHWEG = GW.kanten.filter(k => ['gehweg', 'ecke', 'uebergang'].includes(k[2])).map(k => [GW.punkte[k[0]], GW.punkte[k[1]]]);
 const R = DATEN.raeume, SR = R.filter(r => r.art === 'schnitt'), PROBEN = DATEN.proben || [];
 const vorlageVon = r => r.vorlage_id || r.id;
@@ -93,17 +98,27 @@ function hausKoerper(r) { return HAEUSER.find(k => k.haus === r.haus && k.tuer &
         if (s.zone && !(r.zonen || []).some(z => z.id === s.zone && imPoly(cx, cz, z.p))) f.push(r.id + ': ' + s.id + ' nicht in Zone ' + s.zone);
       }
       for (const m of moebel) if (!/^\[.*\]$/.test(m.name || '')) f.push(r.id + ': Möbel ohne Platzhalter-Namen');
-      if (r.probe) { if (id === 'laube') { const fl = flaeche(r.umriss) + (V.masse.freisitz || 0); if (fl > SOLL.laube_max_m2 + 1e-6) f.push('Laube ' + fl.toFixed(1) + ' m² mit Freisitz > ' + SOLL.laube_max_m2 + ' m² (BKleingG § 3)'); info.push('Laube (nur Vorlage, keine Laube in den Stadtdaten): ' + fl.toFixed(1) + ' m² mit Freisitz'); } continue; }
+      // Höhen: Raum, Türen (Sturz darüber), Fenster unter der Decke; Mindestmaße der Stellflächen
+      if (r.dach - r.y0 < SOLL.min_raumhoehe) f.push(r.id + ': Raum nur ' + (r.dach - r.y0).toFixed(2) + ' m hoch');
+      for (const o of r.oeffnungen.filter(o => o.art === 'tuer' || o.art === 'tuer_innen')) { if (o.y1 - o.y0 < SOLL.min_tuerhoehe) f.push(r.id + ': ' + o.name + ' nur ' + (o.y1 - o.y0).toFixed(2) + ' m hoch'); if (o.y1 > r.dach - .05) f.push(r.id + ': ' + o.name + ' ohne Sturz bis zur Decke'); }
+      for (const fe of r.blinde_fenster || []) if (fe.y1 > r.dach - .05 || fe.y0 < r.y0) f.push(r.id + ': ' + fe.name + ' nicht zwischen Boden und Decke');
+      for (const s of r.stellflaechen) { const m = MINDEST[s.zweck]; if (!m) continue; const a = Math.hypot(s.p[1][0] - s.p[0][0], s.p[1][1] - s.p[0][1]), c = Math.hypot(s.p[2][0] - s.p[1][0], s.p[2][1] - s.p[1][1]);
+        if (Math.min(a, c) < m[0] - 1e-6 || Math.max(a, c) < m[1] - 1e-6) f.push(r.id + ': Stellfläche ' + s.id + ' ' + Math.min(a, c).toFixed(2) + ' × ' + Math.max(a, c).toFixed(2) + ' m kleiner als ' + m.join(' × ')); }
+      if (r.probe) { if (id === 'laube') { const wp = r.koerper.filter(k => k.art === 'wand').flatMap(k => k.p), au = [Math.min(...wp.map(q => q[0])), Math.min(...wp.map(q => q[1])), Math.max(...wp.map(q => q[0])), Math.max(...wp.map(q => q[1]))];
+          // Außenmaß über die Wände (neutraler Rahmen: achsparallel) + Freisitz aus der Vorlage
+          const fl = (au[2] - au[0]) * (au[3] - au[1]) + (V.masse.freisitz || 0); if (fl > SOLL.laube_max_m2 + 1e-6) f.push('Laube ' + fl.toFixed(1) + ' m² mit Freisitz > ' + SOLL.laube_max_m2 + ' m² (BKleingG § 3)'); info.push('Laube (nur Vorlage, keine Laube in den Stadtdaten): ' + fl.toFixed(1) + ' m² außen mit Freisitz'); } continue; }
       // auf einem echten Haus: Tür, Gehwegkante, Geschoss, Höhe, Überstand
       const k = hausKoerper(r); if (!k) { f.push(r.id + ': Haus ' + r.haus + ' mit dieser Tür nicht in haeuser.json'); continue; }
       const gi = GW.tueren[r.haus]; if (gi === undefined || !GW.kanten.some(e => e[2] === 'tuer' && e.slice(0, 2).includes(gi))) f.push(r.id + ': Tür ohne Kante zum Gehweg');
       const gh = (k.oben - k.unten) / Math.max(1, k.stock);
       if (S.etage >= k.stock) f.push(r.id + ': Etage ' + S.etage + ' gibt es im Haus nicht (' + k.stock + ' Geschosse)');
-      if (V.hoehe === 'geschoss') { const soll = gh - SOLL.decke_dicke, ist = r.dach - r.y0; if (Math.abs(ist - soll) > .02) f.push(r.id + ': Raumhöhe ' + ist.toFixed(2) + ' statt ' + soll.toFixed(2) + ' (Geschoss ' + gh.toFixed(2) + ')'); }
+      if (V.hoehe === 'geschoss') { const soll = gh - S.decke, ist = r.dach - r.y0; if (Math.abs(ist - soll) > .02) f.push(r.id + ': Raumhöhe ' + ist.toFixed(2) + ' statt ' + soll.toFixed(2) + ' (Geschoss ' + gh.toFixed(2) + ')'); }
       if ((r.etage === undefined ? 0 : r.etage) !== S.etage) f.push(r.id + ': Etage ' + r.etage + ' statt ' + S.etage);
       let ue = 0; for (let i = 0; i < r.umriss.length; i++) { const p0 = r.umriss[i], p1 = r.umriss[(i + 1) % r.umriss.length]; for (let t = 0; t <= 40; t++) { const x = p0[0] + (p1[0] - p0[0]) * t / 40, z = p0[1] + (p1[1] - p0[1]) * t / 40; if (!imPoly(x, z, k.p)) ue = Math.max(ue, randAbst(x, z, k.p)); } }
       if (S.ueberstand !== null && ue > S.ueberstand) f.push(r.id + ': ragt ' + ue.toFixed(2) + ' m über den Grundriss von ' + r.haus);
-      if (Math.abs(r.y0 - (r.tueren[0].aussen.y + 400)) > 1.0) f.push(r.id + ': Raum nicht 400 m über der Tür');
+      if (Math.abs(r.tueren[0].aussen.y - k.unten) > SOLL.haus_boden_m) f.push(r.id + ': Boden vor der Tür ' + r.tueren[0].aussen.y + ' passt nicht zum Haus (unten ' + k.unten + ')');
+      if (Math.abs(r.y0 - (r.tueren[0].aussen.y + 400)) > .006) f.push(r.id + ': Raum nicht 400 m über der Tür');
+      if (r.stellflaechen.some(s => s.zweck === 'labor')) { const vi = LAGE.find(v => v.n === k.viertel); if (!vi || !SOLL.schichten_labor.includes(vi.schicht)) f.push(r.id + ': Labor im Viertel ' + k.viertel + ' (Schicht ' + (vi && vi.schicht) + ')'); }
       info.push(r.id + ' (' + k.art + ', ' + k.viertel + '): ' + r.stellflaechen.length + ' Stellflächen, Höhe ' + (r.dach - r.y0).toFixed(2) + ' m, Überstand ' + ue.toFixed(2) + ' m');
     }
   }
@@ -130,15 +145,22 @@ function flut(W, r) {
   const t = r.tueren[0], si = Math.round((t.innen.x - x0) / h), sj = Math.round((t.innen.z - z0) / h), st = [[si, sj]];
   if (!frei[si * nz + sj]) return { fehler: 'Platz hinter der Eingangstür gesperrt' };
   da[si * nz + sj] = 1;
-  while (st.length) { const [i, j] = st.pop(); for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = i + di, b = j + dj; if (a < 0 || b < 0 || a >= nx || b >= nz) continue; const q = a * nz + b; if (frei[q] && !da[q]) { da[q] = 1; st.push([a, b]); } } }
+  // Zone je Rasterpunkt; ein Schritt zwischen zwei Zonen verschiedenen Namens muss durch eine Tür gehen (zweiter Prüfer N1, Befund 14: Trennwände)
+  const Z = r.zonen || [], zone = (x, z) => { for (let k = 0; k < Z.length; k++) if (imPoly(x, z, Z[k].p)) return k; return -1; }, zc = new Int16Array(nx * nz).fill(-2);
+  const tueren = r.oeffnungen.filter(o => o.art === 'tuer' || o.art === 'tuer_innen'), wechsel = [];
+  while (st.length) { const [i, j] = st.pop(); for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = i + di, b = j + dj; if (a < 0 || b < 0 || a >= nx || b >= nz) continue; const q = a * nz + b; if (!frei[q]) continue;
+      const p0 = i * nz + j; if (zc[p0] === -2) zc[p0] = zone(x0 + i * h, z0 + j * h); if (zc[q] === -2) zc[q] = zone(x0 + a * h, z0 + b * h);
+      if (zc[p0] >= 0 && zc[q] >= 0 && zc[p0] !== zc[q] && Z[zc[p0]].name !== Z[zc[q]].name) { const mx = x0 + (i + a) / 2 * h, mz = z0 + (j + b) / 2 * h; if (!tueren.some(o => segAbst(mx, mz, o.a, o.b) < .7)) wechsel.push(Z[zc[p0]].id + '→' + Z[zc[q]].id + ' bei (' + mx.toFixed(2) + ' | ' + mz.toFixed(2) + ')'); }
+      if (!da[q]) { da[q] = 1; st.push([a, b]); } } }
   const pkt = []; for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) if (da[i * nz + j]) pkt.push([x0 + i * h, z0 + j * h]);
-  return { pkt };
+  return { pkt, wechsel };
 }
 {
   const f = [], info = [];
   for (const r of ALLE) { const W = welt([r]), fl = flut(W, r); if (fl.fehler) { f.push(r.id + ': ' + fl.fehler); continue; }
     const P = fl.pkt; for (const p of P) if (!imPoly(p[0], p[1], r.umriss)) { f.push(r.id + ': erreichbar außerhalb des Umrisses (' + p[0].toFixed(2) + ' | ' + p[1].toFixed(2) + ')'); break; }
     for (const z of r.zonen || []) if (!P.some(p => imPoly(p[0], p[1], z.p))) f.push(r.id + ': Zone ' + z.id + ' nicht erreichbar');
+    if (fl.wechsel.length) f.push(r.id + ': ' + fl.wechsel.length + ' Übergänge zwischen Zonen ohne Tür, z. B. ' + fl.wechsel[0]);
     const moebel = r.koerper.filter(k => k.art === 'moebel');
     for (const s of r.stellflaechen) { const ziel = (s.auf || s.in || s.unter) ? (moebel.find(m => m.name === (s.auf || s.in || s.unter) && imPoly(...mitte(s.p), m.p)) || s).p : s.p;
       if (!P.some(p => polyAbst(p[0], p[1], ziel) <= 0.7)) f.push(r.id + ': Stellfläche ' + s.id + ' nicht erreichbar'); }
@@ -198,6 +220,16 @@ function gang(W, r) {        // wie test/k3-innen.cjs laufHin: von 3 m vor der T
 }
 
 // ================= V6 Fensterblick =================
+// Eigener Strahl aus den Stadtdaten (F66): erster Gehweg (Straße) oder erstes Haus in Augenhöhe; ein Fenster, dessen Punkt 5 cm vor der Fassade schon in einem anderen Haus liegt, sitzt auf einer Brandwand.
+function strahl(k, A, n, y) {
+  const E = [A[0] + n[0] * SOLL.blick_weit_m, A[1] + n[1] * SOLL.blick_weit_m]; let g = null, hs = [];
+  for (const [p, q] of GEHWEG) { const t = schnittT(A, E, p, q); if (t !== null && (g === null || t < g)) g = t; }
+  for (const h of HAEUSER) { if (h === k || !(h.unten <= y && h.oben >= y) || h.p.length < 3) continue; let m = null; for (let i = 0; i < h.p.length; i++) { const t = schnittT(A, E, h.p[i], h.p[(i + 1) % h.p.length]); if (t !== null && (m === null || t < m)) m = t; } if (m !== null) hs.push([m, h]); }
+  hs.sort((a, b) => a[0] - b[0]); const L = SOLL.blick_weit_m, P = t => [A[0] + (E[0] - A[0]) * t, A[1] + (E[1] - A[1]) * t];
+  if (hs.length && (g === null || hs[0][0] < g)) return { ziel: 'haus', d: hs[0][0] * L, p: P(hs[0][0]), haus: hs[0][1].haus };
+  if (g !== null) return { ziel: 'strasse', d: g * L, p: P(g), gegen: hs.length ? { haus: hs[0][1].haus, d: hs[0][0] * L } : null };
+  return { ziel: 'frei', d: L, p: E };
+}
 {
   const f = [], info = [];
   for (const r of SR) { const S = VORLAGEN[vorlageVon(r)]; if (!S) continue; const k = hausKoerper(r); if (!k) continue; const FB = r.fensterblick || [];
@@ -208,15 +240,18 @@ function gang(W, r) {        // wie test/k3-innen.cjs laufHin: von 3 m vor der T
       if (imPoly(b.x + b.n[0] * .5, b.z + b.n[1] * .5, k.p) || !imPoly(b.x - b.n[0] * .5, b.z - b.n[1] * .5, k.p)) f.push(nm + ': Richtung zeigt nicht nach außen');
       if (Math.abs(b.y - soll_y) > .02) f.push(nm + ': Augenhöhe ' + b.y + ' statt ' + soll_y.toFixed(2));
       const fe = (r.blinde_fenster || [])[i]; if (fe) { const [fx, fz] = mitte(fe.p); if (Math.hypot(fx - b.x, fz - b.z) > SOLL.fenster_fassade_m) f.push(nm + ': Fassadenpunkt ' + Math.hypot(fx - b.x, fz - b.z).toFixed(2) + ' m neben dem Fenster im Raum'); }
-      const A = [b.x + b.n[0] * .05, b.z + b.n[1] * .05], Z = [b.zx, b.zz], l = Math.hypot(Z[0] - A[0], Z[1] - A[1]);
-      if (b.ziel === 'strasse' || b.ziel === 'haus') { if ((Z[0] - b.x) * b.n[0] + (Z[1] - b.z) * b.n[1] < l * .99) f.push(nm + ': Ziel liegt nicht vor dem Fenster'); if (Math.abs(l + .05 - b.abstand) > .1) f.push(nm + ': Abstand ' + b.abstand + ' passt nicht'); }
-      const haeuserDazwischen = HAEUSER.filter(h => h !== k && h.unten <= b.y && h.oben >= b.y && !imPoly(A[0], A[1], h.p) && h.p.length > 2 && linieDurchPoly(A, [A[0] + (Z[0] - A[0]) * .98, A[1] + (Z[1] - A[1]) * .98], h.p));
-      if (b.ziel === 'strasse') { strasse++; if (!GEHWEG.some(([p, q]) => segAbst(Z[0], Z[1], p, q) <= SOLL.gehweg_m)) f.push(nm + ': „Straße“, aber kein Gehweg am Ziel'); if (haeuserDazwischen.length) f.push(nm + ': „Straße“, aber Haus ' + haeuserDazwischen[0].haus + ' davor'); }
-      else if (b.ziel === 'haus') { if (!HAEUSER.some(h => h !== k && h.unten <= b.y && h.oben >= b.y && randAbst(Z[0], Z[1], h.p) < .05)) f.push(nm + ': „Haus“, aber kein Haus in Augenhöhe am Ziel'); if (GEHWEG.some(([p, q]) => schnittT(A, Z, p, q) !== null && schnittT(A, Z, p, q) < .98)) f.push(nm + ': „Haus“, aber ein Gehweg davor'); if (haeuserDazwischen.length) f.push(nm + ': „Haus“, aber ein Haus davor'); }
-      else if (b.ziel === 'frei') { const E = [A[0] + b.n[0] * SOLL.blick_weit_m, A[1] + b.n[1] * SOLL.blick_weit_m]; if (GEHWEG.some(([p, q]) => kreuzt(A, E, p, q)) || HAEUSER.some(h => h !== k && h.unten <= b.y && h.oben >= b.y && !imPoly(A[0], A[1], h.p) && linieDurchPoly(A, E, h.p))) f.push(nm + ': „frei“, aber etwas im Blick'); }
-      else f.push(nm + ': Ziel ' + b.ziel + ' unbekannt');
+      const A = [b.x + b.n[0] * .05, b.z + b.n[1] * .05];
+      const brand = HAEUSER.find(h => h !== k && h.unten <= b.y && h.oben >= b.y && h.p.length > 2 && imPoly(A[0], A[1], h.p));
+      if (brand) { f.push(nm + ': Fenster auf einer Brandwand (dahinter ' + brand.haus + ')'); return; }
+      const e = strahl(k, A, b.n, b.y);
+      if (b.ziel !== e.ziel) f.push(nm + ': Ziel ' + b.ziel + ', nachgerechnet ' + e.ziel + (e.haus ? ' (' + e.haus + ')' : ''));
+      else { if (Math.abs(b.abstand - (e.d + .05)) > .1 || Math.hypot(b.zx - e.p[0], b.zz - e.p[1]) > .1) f.push(nm + ': Ziel bei ' + b.abstand + ' m, nachgerechnet ' + (e.d + .05).toFixed(2) + ' m');
+        if (e.ziel === 'haus' && b.haus !== e.haus) f.push(nm + ': Haus ' + b.haus + ' statt ' + e.haus);
+        if (e.ziel === 'strasse') { strasse++; const g = b.gegenueber || null;
+          if (!e.gegen !== !g) f.push(nm + ': gegenüber ' + JSON.stringify(g) + ', nachgerechnet ' + JSON.stringify(e.gegen));
+          else if (g && (g.haus !== e.gegen.haus || Math.abs(g.abstand - (e.gegen.d + .05)) > .1)) f.push(nm + ': gegenüber ' + g.haus + ' in ' + g.abstand + ' m, nachgerechnet ' + e.gegen.haus + ' in ' + (e.gegen.d + .05).toFixed(2)); } }
       if (b.ziel === 'haus' && b.abstand < SOLL.fenster_frei_m) f.push(nm + ': Fenster vor einer Wand (' + b.abstand + ' m bis ' + b.ziel + ')');
-      info.push(nm + ': ' + b.ziel + ' in ' + (b.abstand || 0).toFixed(1) + ' m, Auge ' + b.y.toFixed(1) + ' m');
+      info.push(nm + ': ' + b.ziel + ' in ' + (b.abstand || 0).toFixed(1) + ' m' + (b.gegenueber ? ', gegenüber ' + b.gegenueber.haus + ' in ' + b.gegenueber.abstand.toFixed(1) + ' m' : '') + ', Auge ' + b.y.toFixed(1) + ' m');
     });
     if (S.strasse && !strasse) f.push(r.id + ': kein Fenster zeigt auf die Straße');
   }
@@ -224,16 +259,27 @@ function gang(W, r) {        // wie test/k3-innen.cjs laufHin: von 3 m vor der T
 }
 
 // ================= V7 Nicht einsehbar =================
+// In 3D (zweiter Prüfer N1, Befund 3): Sichtlinien von den Ecken und der Mitte jedes Fensters (unten, Mitte, oben) und von der offenen Eingangstür (Augen in 1,0 und 1,7 m)
+// zu Ecken und Mitte jeder verborgenen Stellfläche in 0,1 und 1,0 m Höhe; gesperrt nur, wo die Linie eine Wand in der Höhe trifft, in der sie die Wand durchquert.
+function wandTrifft(A, B, w) {     // A, B = [x, y, z]
+  const ts = [0, 1]; for (let i = 0; i < w.p.length; i++) { const t = schnittT([A[0], A[2]], [B[0], B[2]], w.p[i], w.p[(i + 1) % w.p.length]); if (t !== null) ts.push(t); }
+  ts.sort((a, b) => a - b);
+  for (let i = 0; i + 1 < ts.length; i++) { const t = (ts[i] + ts[i + 1]) / 2, x = A[0] + (B[0] - A[0]) * t, z = A[2] + (B[2] - A[2]) * t, y = A[1] + (B[1] - A[1]) * t; if (imPoly(x, z, w.p) && y >= w.y0 && y <= w.y1) return true; }
+  return false;
+}
 {
   const f = []; let n = 0;
   for (const r of ALLE) { const S = VORLAGEN[vorlageVon(r)]; if (!S) continue; const waende = r.koerper.filter(k => k.art === 'wand');
-    const quellen = (r.blinde_fenster || []).map(fe => fe.p).concat([[[r.tueren[0].innen_tuer.x, r.tueren[0].innen_tuer.z]]]);   // Fenster und die offene Eingangstür
-    for (const s of r.stellflaechen.filter(s => S.verborgen.includes(s.zweck))) for (const q of quellen) { const [qx, qz] = mitte(q);
-      for (const p of s.p.concat([mitte(s.p)])) { n++; const A = [qx, qz], B = [p[0] + (mitte(s.p)[0] - p[0]) * .02, p[1] + (mitte(s.p)[1] - p[1]) * .02];
-        const tr = waende.filter(w => !imPoly(A[0], A[1], w.p) && linieDurchPoly(A, B, w.p) && !(polyAbst(A[0], A[1], w.p) < .25));
-        if (!tr.length) { f.push(r.id + ': ' + s.id + ' (' + s.zweck + ') sichtbar von ' + (q.length === 1 ? 'der Eingangstür' : 'einem Fenster')); break; } } }
+    const quellen = [];
+    for (const fe of r.blinde_fenster || []) { const a = fe.p[0], b = fe.p[1]; for (const t of [0.02, .5, .98]) for (const y of [fe.y0 + .05, (fe.y0 + fe.y1) / 2, fe.y1 - .05]) quellen.push({ art: 'Fenster ' + fe.name, p: [a[0] + (b[0] - a[0]) * t, y, a[1] + (b[1] - a[1]) * t] }); }
+    const td = r.oeffnungen.find(o => o.art === 'tuer'); for (const t of [0.05, .5, .95]) for (const y of [1.0, 1.7]) quellen.push({ art: 'Eingangstür', p: [td.a[0] + (td.b[0] - td.a[0]) * t, r.y0 + y, td.a[1] + (td.b[1] - td.a[1]) * t] });
+    for (const s of r.stellflaechen.filter(s => S.verborgen.includes(s.zweck))) { const [cx, cz] = mitte(s.p), ziele = s.p.map(q => [q[0] + (cx - q[0]) * .02, q[1] + (cz - q[1]) * .02]).concat([[cx, cz]]);
+      let sichtbar = null;
+      for (const q of quellen) { const host = waende.filter(w => polyAbst(q.p[0], q.p[2], w.p) < .25);
+        for (const z of ziele) for (const dy of [.1, 1.0]) { n++; const B = [z[0], s.y + dy, z[1]]; if (!waende.some(w => !host.includes(w) && wandTrifft(q.p, B, w))) sichtbar = q.art; } }
+      if (sichtbar) f.push(r.id + ': ' + s.id + ' (' + s.zweck + ') sichtbar von ' + sichtbar); }
     for (const z of S.verborgen) if (!r.stellflaechen.some(s => s.zweck === z)) f.push(r.id + ': keine Stellfläche ' + z); }
-  pruef(PRUEF[7], !f.length && n > 20, f.length ? f : [n + ' Sichtlinien von Fenstern und Eingangstür zu verborgenen Stellflächen, alle durch eine Wand']);
+  pruef(PRUEF[7], !f.length && n > 200, f.length ? f : [n + ' Sichtlinien (3D) von Fenstern und Eingangstür zu verborgenen Stellflächen, alle durch eine Wand']);
 }
 
 // ================= V8 Getrennt =================

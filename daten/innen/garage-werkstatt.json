@@ -4,7 +4,7 @@
  "art": "schnitt",
  "vorlage": true,
  "zweck": "werkstatt",
- "hinweis": "AUSBAU-E Nachtarbeit N1 (Auftrag 2026-11-30-0126-ausbau-e-nacht, Bauzettel bauzettel-innen-ab.md Abschnitt 8): Vorlage 5 von 8 aus architektur.md 5a, Grauraum. Rahmen wie laden-hinterzimmer.json: u entlang der Front (von außen gesehen links → rechts), v von der Front ins Haus, Höhen über dem Boden; Eingangstür in der Frontwand über der Haustür (Schnitt). Maße und Aufteilung: Wahl nach Vorschlag, 30.11., kippbar (wahlen-e.md). Namen in eckigen Klammern sind Platzhalter. Ein Raum mit Stellplatz für ein Auto, Werkbank, Werkzeugschrank, dahinter ein Lager. Tor für Autos fehlt noch (mit Schnitt fährt man nicht hinein; offen).",
+ "hinweis": "AUSBAU-E Nachtarbeit N1 (Auftrag 2026-11-30-0126-ausbau-e-nacht, Bauzettel bauzettel-innen-ab.md Abschnitt 8): Vorlage 5 von 8 aus architektur.md 5a, Grauraum. Rahmen wie laden-hinterzimmer.json: u entlang der Front (von außen gesehen links → rechts), v von der Front ins Haus, Höhen über dem Boden; Eingangstür in der Frontwand über der Haustür (Schnitt). Maße und Aufteilung: Wahl nach Vorschlag, 30.11., kippbar (wahlen-e.md). Namen in eckigen Klammern sind Platzhalter. Ein Raum mit Stellplatz für ein Auto, Werkbank, Werkzeugschrank, dahinter ein Lager. Tor für Autos fehlt: mit Schnitt fährt man nicht hinein (Frage F8: Garage nahtlos mit Tor oder Auto per Schnitt hineinsetzen). Spielmaße (Wahl W22, kippbar): Türen 1,3 m breit, hinter jeder Tür 1,2 m frei, Flure und Gänge mindestens 1,9 m – die Figur hält 0,58 m Abstand von Wänden (W7); echte Türen wären 0,6–0,9 m.",
  "masse": {
   "breite": 7.0,
   "tiefe": 9.0
@@ -213,8 +213,8 @@
  "anwendung": [
   {
    "haus": "W1373",
-   "laden": null,
-   "grund": "Werkstatt im Hofbau (Nordvorstadt), ein Geschoss zu 4,0 m; der Raum 7 × 9 m an der Tür liegt im Umriss (Überstand 0,0 m, gemessen 30.11., 01:4x). Hallen-Werkstätten bleiben für nahtlos (Auftrag: Hallen nahtlos)."
+   "laden": "L238",
+   "grund": "Werkstatt L238 im Hofbau (Nordvorstadt), ein Geschoss zu 4,0 m; der Raum 7 × 9 m an der Tür liegt im Umriss (Überstand 0,0 m, gemessen 30.11., 01:4x). Hallen-Werkstätten bleiben für nahtlos (Auftrag: Hallen nahtlos)."
   }
  ]
 }

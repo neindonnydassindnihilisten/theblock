@@ -34,7 +34,7 @@ const SOLL = { vorlagen: ['altbauwohnung', 'plattenwohnung', 'garage-werkstatt',
       ort: n => D.orte.findIndex(o => o.n.startsWith(n)),
       hin: n => { const i = __t.ort(n); sprung(i); for (const k in taste) taste[k] = 0; steht = bodenY(sp.x, sp.z, steht); return { x: sp.x, z: sp.z, y: steht }; },
       geh: (sek, gier) => { kam.modus = 1; kam.gier = gier; kam.neig = -.08; taste.KeyW = 1; const log = [];
-        for (let i = 0; i < sek * 30; i++) { schritt(1 / 30); steht = bodenY(sp.x, sp.z, steht); log.push([sp.x, sp.z, steht, __innen.zustand().raum, __innen.zustand().blende]); }
+        for (let i = 0; i < sek * 30; i++) { schritt(1 / 30); steht = bodenY(sp.x, sp.z, steht); log.push([sp.x, sp.z, steht, __innen.zustand().raum, __innen.zustand().blende, blockiert(sp.x, sp.z, .3, steht) ? 1 : 0]); }
         taste.KeyW = 0; return log; },
       gehBis: (sek, gier) => { kam.modus = 1; kam.gier = gier; kam.neig = -.08; taste.KeyW = 1; const n0 = __innenLog.length; let nach = -1;
         for (let i = 0; i < sek * 30; i++) { schritt(1 / 30); steht = bodenY(sp.x, sp.z, steht); if (nach < 0 && __innenLog.length > n0) { nach = 0; taste.KeyW = 0; } if (nach >= 0 && ++nach > 15) break; }
@@ -61,7 +61,7 @@ const SOLL = { vorlagen: ['altbauwohnung', 'plattenwohnung', 'garage-werkstatt',
         const log = await p.evaluate(g => __t.geh(6, g), k * Math.PI / 8 + .05);
         for (const q of log) { n++; if (q[4] > 0 || q[3] !== r.id) continue;            // Blende an der Tür: hinaus ist dort erlaubt (X3)
           if (!imPoly(q[0], q[1], r.umriss)) raus++;
-          if (await p.evaluate(([x, z, y]) => blockiert(x, z, .3, y), [q[0], q[1], q[2]])) inK++; } }
+          if (q[5]) inK++; } }
       if (raus) w.push(r.id + ': ' + raus + ' Bilder außerhalb des Umrisses'); if (inK) w.push(r.id + ': ' + inK + ' Bilder in einem Körper');
       info.push(r.id + ': ' + n + ' Bilder in 16 Richtungen, nie hinaus, nie in einen Körper'); }
     pr('X2 Wände halten (16 Richtungen je Raum, Motor)', w, info);
