@@ -10,12 +10,22 @@ ROT  ok N1 Kneipe: Boden 1 m über der Straße (auch N4, N5, N6, N7, N8)
 ROT  ok N2 Kneipe: obere Stockwerke an einer Seite ohne Wand (auch N5, N7)
 ROT  ok N2 Kneipe: Sturz über einem Fenster fehlt (auch N7)
 ROT  ok N3 Kern: Hülle sperrt die Kamera von draußen nicht
-ROT  ok N4 Kneipe: Tür zugemauert
+ROT  ok N4 Kneipe: Kneipentür zugemauert (auch N2)
 ROT  ok N5 Kern: Kamera bis an die Decke (kamera_decke 0)
 ROT  ok N6 Kern: Schnitt erst 5 m über den Füßen
 ROT  ok N6 Kneipe: Decke unter dem Schnitt (2,4 m) (auch N1)
 ROT  ok N7 Kneipe: Brüstung unter einem Fenster fehlt (auch N2)
-ROT  ok N7 Kneipe: Fenster zugemauert
-ROT  ok N8 Lagerhalle: Bürotür zugemauert
+ROT  ok N7 Kneipe: Fenster zugemauert (auch N2)
+ROT  ok N8 Lagerhalle: Bürotür zugemauert (auch N2)
 ROT  ok N8 Kneipe: Trennwand zu Toiletten und Lager fehlt
-ERGEBNIS: 19 von 19 Gegenproben rot
+ROT  ok N2 Kneipe: Trennwand 15 cm vor der schrägen Außenwand zu Ende (Schlitz)
+ROT  ok N2 Kneipe: eine gezeichnete Wand der Hülle fehlt
+ROT  ok N2 Kneipe: gezeichnete Wände nur bis 9,65 m
+ROT  ok N2 Lagerhalle: gezeichnete Wand ohne Dicke
+ROT  ok N2 Lagerhalle: Bürowand ohne Kennzeichen innen (würde nicht gezeichnet)
+ROT  ok N1 Lagerhalle: Wache in der Zone Büro
+ROT  ok N1 Lagerhalle: Zonen decken nur ein Viertel
+ROT  ok N1 Kneipe: Decke nur ein Dreieck
+ROT  ok N1 Kneipe: Decke ohne Dicke
+ROT  ok N1 Kneipe: Hintertür in die Rückwand des Nachbarn (auch N5, N8)
+ERGEBNIS: 29 von 29 Gegenproben rot

@@ -177,3 +177,20 @@ Tor für Autos in der Halle (mit Auto drinnen sperrt der Kern das Aussteigen –
 2. Das Gelände im Grundriss ist eben genug für eine Tür ohne Stufe: G2004 Tür 5,90, höchster Punkt 5,91; H1 Tür 2,72, höchster Punkt 2,71 (Spähskript 02:1x); N1 misst Boden gegen Schwelle (≤ 0,6 m).
 3. Die obere Decke liegt über dem Schnitt (3,45 m > 2,6 m), sonst bliebe sie von oben stehen: N6.
 4. An spitzen und einspringenden Ecken ragt ein rechteckiges Wandstück aus dem Grundriss: die Körper werden auf den Grundriss geschnitten (I1 fand es).
+
+### 10.5 N2b – Nachbarhäuser im Umkreis isometrisch geschnitten (30.11.2026, 02:3x; nachgetragen nach dem zweiten Prüfer N2)
+Verbindung: Motor-Teil `innen_motor.js` (Haken 3 in `innen_probe.py` meldet jetzt jeden Körper, nicht nur die Hüllen) → beim Zeichnen drinnen in einem nahtlosen Raum, Sicht 1 und 5: jeder Körper, dessen Umrissrechteck im Umkreis liegt, wird mit dem Schnitt gezeichnet. Nie passieren darf: draußen oder in Schulter/Brust wird etwas geschnitten; unter Fußhöhe + 2,6 m fehlt etwas. Messung: Y4 (Zahl der geschnittenen Körper = Zahl der Körper im Umkreis aus den Daten der Seite; draußen 0), W5 von Lauf 1 (draußen fehlen genau die Wände der Hüllen). Auch das Kesselhaus bekommt das (gewollt, W29; die Bilder `welt-kesselhaus-*` ändern sich deshalb).
+
+## 11. Zweiter Prüfer N2 (30.11.2026, 02:4x) und Behebung
+Befunde gekürzt: `art/karte3/innen/pruefer2-n2.txt`. Jeder Befund galt als Fehler.
+- **Trennwände unsichtbar (Befund 1):** der Motor-Teil zeichnete nur die Hüllwände; Trennwände (innen = 1) jetzt als Kasten – das betraf seit Lauf 1 auch die Wand Vorraum–Halle im Kesselhaus. Prüfung: jeder Wandkörper ist Hülle (mit gezeichneter Wand gleicher Enden und Höhe) oder Trennwand mit innen = 1.
+- **Schlitz (2):** Trennwände, deren Ende nah an der Hülle liegt, werden bis in die Außenwand verlängert und auf den Grundriss geschnitten; Prüfung: jede Trennwand schließt an beiden Enden an eine Wand oder Tür an.
+- **Zonen (3, 9):** Wachen in der richtigen Zone; Halle als eine Zone über den ganzen Grundriss, Büro davor; Prüfung: jede Stellfläche in ihrer Zone, freier Boden zu ≥ 98 % in einer Zone.
+- **Kesselhaus ändert sich (4) und N2b ohne Bauzettel (19):** Abschnitt 10.5 und W29; W5 von Lauf 1 prüft draußen genau die Hüllwände.
+- **Schnitt der Nachbarn (5):** ohne Höhenbedingung (unter dem Schnitt bleibt ohnehin alles), Umkreis mit dem Ausschnitt; Y4 zählt nach. Hohle geschnittene Häuser: so gelassen (W29).
+- **Vorlage für ein Haus (6):** W32, offen.
+- **Gezeichnete Wände, Decke (7, 8):** N2 prüft gezeichnete Wände (Enden, Höhen, Dicke, Anzahl), N1 die Decke (deckt den Raum, ≥ 0,1 m dick).
+- **Gegen eigene Werte (10):** flaches Dach wie in der Probe (`not r3`); Y0 prüft in der Seite, dass jeder Körper über dem Grundriss Hülle oder Nachbarteil ist (aus den Daten der Seite).
+- **In echt (12–15):** Hauseingang mit Hausflur und Treppe, Hintertür zum Hof (Kneipe), Waschbecken; Notausgang der Halle; „Oberlicht“ in der Wand heißt jetzt Fensterband (die echten Oberlichter sind Nachbarteile auf dem Dach). Tragwerk der Halle und Toiletten getrennt nach Damen/Herren: offen.
+- **Nicht umgesetzt (16–18):** Tresor als Kasten in Halle und Kneipe; Wachen bleiben Plätze (Leute drinnen: offen); Flugsicht ohne Schnitt (W33).
+- **Gegenproben:** 29 von 29 rot (10 neue).

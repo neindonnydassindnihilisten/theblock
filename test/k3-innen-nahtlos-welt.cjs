@@ -23,8 +23,11 @@ const SOLL = { vorlagen: ['kneipe', 'lagerhalle'], schnitt_ueber: 2.6, kamera_de
     const s = await p.evaluate(ids => ({ innen: !!(typeof D !== 'undefined' && D.innen && window.__innen), raeume: D.innen ? ids.map(id => { const r = D.innen.raeume.find(q => q.id === id); return r ? JSON.stringify(Object.assign({}, r, { waende: r.waende.map(x => Object.assign({}, x, { h: undefined })) })) : null; }) : [],
       huelle: D.innen ? ids.map(id => { const ir = D.innen.raeume.findIndex(q => q.id === id); return D.haus.filter(h => h.ir === ir && h.ix === 1).map(h => [h.k, JSON.stringify(h.p)]); }) : [], orte: D.orte.map(o => [o.n, o.k]),
       ueber: D.innen ? ids.map(id => { const r = D.innen.raeume.find(q => q.id === id); if (!r) return []; const ip = (x, z, P) => { let c = false; for (let a = 0, b = P.length - 1; a < P.length; b = a++) { const A = P[a], B = P[b]; if ((A[1] > z) !== (B[1] > z) && x < (B[0] - A[0]) * (z - A[1]) / (B[1] - A[1]) + A[0]) c = !c; } return c; };
-        const [mx, mz] = r.umriss.reduce((s, p) => [s[0] + p[0] / r.umriss.length, s[1] + p[1] / r.umriss.length], [0, 0]);
-        return D.haus.filter(h => !h.ix && (h.p.some(q => ip(q[0] + (mx - q[0]) * .01, q[1] + (mz - q[1]) * .01, r.umriss)) || r.umriss.some(q => ip(q[0] + (mx - q[0]) * .01, q[1] + (mz - q[1]) * .01, h.p)))).map(h => h.nr); }) : [] }), RAEUME.map(r => r && r.id));
+        // Rasterpunkte (0,5 m) im Grundriss, mindestens 0,3 m vom Rand (gemeinsame Brandwände zählen nicht): liegt einer in einem Körper ohne Schnitt?
+        const sa = (x, z, a, b) => { const dx = b[0] - a[0], dz = b[1] - a[1], l = dx * dx + dz * dz || 1; let t = ((x - a[0]) * dx + (z - a[1]) * dz) / l; t = Math.max(0, Math.min(1, t)); return Math.hypot(a[0] + t * dx - x, a[1] + t * dz - z); };
+        const xs = r.umriss.map(q => q[0]), zs = r.umriss.map(q => q[1]), P = [];
+        for (let x = Math.min(...xs); x <= Math.max(...xs); x += .5) for (let z = Math.min(...zs); z <= Math.max(...zs); z += .5) if (ip(x, z, r.umriss) && Math.min(...r.umriss.map((q, i) => sa(x, z, q, r.umriss[(i + 1) % r.umriss.length]))) > .3) P.push([x, z]);
+        return D.haus.filter(h => !h.ix && P.some(q => ip(q[0], q[1], h.p))).map(h => h.nr); }) : [] }), RAEUME.map(r => r && r.id));
     if (!s.innen) w.push('Innenräume fehlen in der Seite');
     RAEUME.forEach((r, i) => { if (!r) { w.push('Raum ' + SOLL.vorlagen[i] + ' fehlt in den Daten'); return; }
       const c = JSON.parse(s.raeume[i] || 'null'); if (!c) { w.push(r.id + ' fehlt in der Seite'); return; } for (const x of c.waende) delete x.h; if (JSON.stringify(c) !== JSON.stringify(r)) w.push(r.id + ': Daten der Seite ≠ innen-daten.json');

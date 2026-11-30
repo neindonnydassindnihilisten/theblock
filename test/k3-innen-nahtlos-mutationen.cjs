@@ -21,7 +21,7 @@ const FAELLE = [
   ['N2', 'Kneipe: obere Stockwerke an einer Seite ohne Wand', D => { const r = raum(D, 'kneipe'), g = r.geschoss; r.koerper = r.koerper.filter((k, i) => !(k.art === 'wand' && k.y0 > r.y_unten + g && k.p === r.koerper.filter(q => q.art === 'wand' && q.y0 > r.y_unten + g)[0].p)); r.koerper = r.koerper.filter(k => !(k.art === 'wand' && k.y1 - k.y0 > 10)); }],
   ['N2', 'Kneipe: Sturz über einem Fenster fehlt', D => { const r = raum(D, 'kneipe'), o = r.oeffnungen.find(o => o.art === 'fenster'); r.koerper = r.koerper.filter(k => !(k.art === 'wand' && Math.abs(k.y0 - o.y1) < 1e-6)); }],
   ['N3', 'Kern: Hülle sperrt die Kamera von draußen nicht', null, k => k.replace("if (imPoly(x, z, q.umriss)) return true; for (const k of q.w)", "if (false) return true; for (const k of q.w)")],
-  ['N4', 'Kneipe: Tür zugemauert', D => { const r = raum(D, 'kneipe'), o = r.oeffnungen.find(o => o.art === 'tuer'); r.koerper.push({ p: kasten(o.a, o.b, o.n, o.dicke), y0: r.y_unten, y1: r.y0 + 2.5, art: 'wand' }); }],
+  ['N4', 'Kneipe: Kneipentür zugemauert', D => { const r = raum(D, 'kneipe'), o = r.oeffnungen.find(o => o.id === 'tuer_strasse'); r.koerper.push({ p: kasten(o.a, o.b, o.n, o.dicke), y0: r.y_unten, y1: r.y0 + 2.5, art: 'wand' }); }],
   ['N5', 'Kern: Kamera bis an die Decke (kamera_decke 0)', null, k => k.replace('kamera_decke: 0.35,', 'kamera_decke: 0.0,')],
   ['N6', 'Kern: Schnitt erst 5 m über den Füßen', null, k => k.replace('schnitt_ueber: 2.6,', 'schnitt_ueber: 5.0,')],
   ['N6', 'Kneipe: Decke unter dem Schnitt (2,4 m)', D => { const r = raum(D, 'kneipe'); r.decke.y0 = r.y0 + 2.4; }],
@@ -30,6 +30,19 @@ const FAELLE = [
   ['N8', 'Lagerhalle: Bürotür zugemauert', D => { const r = raum(D, 'lagerhalle'), o = r.oeffnungen.find(o => o.art === 'tuer_innen'); const e = [o.n[0] * .06, o.n[1] * .06];
     r.koerper.push({ p: [[o.a[0] + e[0], o.a[1] + e[1]], [o.b[0] + e[0], o.b[1] + e[1]], [o.b[0] - e[0], o.b[1] - e[1]], [o.a[0] - e[0], o.a[1] - e[1]]], y0: r.y0, y1: r.y0 + 3, art: 'wand', name: '[Wand]' }); }],
   ['N8', 'Kneipe: Trennwand zu Toiletten und Lager fehlt', D => { const r = raum(D, 'kneipe'); r.koerper = r.koerper.filter(k => !(k.art === 'wand' && k.innen)); }],
+  // nach dem zweiten Prüfer N2 (Befunde 1–3, 7–9)
+  ['N2', 'Kneipe: Trennwand 15 cm vor der schrägen Außenwand zu Ende (Schlitz)', D => { const r = raum(D, 'kneipe'), ro = r.rahmen, uv0 = q => (q[0] - ro.O[0]) * ro.v[0] + (q[1] - ro.O[1]) * ro.v[1], w = r.koerper.filter(k => k.art === 'wand' && k.innen).sort((a, b) => (Math.max(...b.p.map(uv0)) - Math.min(...b.p.map(uv0))) - (Math.max(...a.p.map(uv0)) - Math.min(...a.p.map(uv0))))[0];
+    const uv = q => [(q[0] - ro.O[0]) * ro.u[0] + (q[1] - ro.O[1]) * ro.u[1], (q[0] - ro.O[0]) * ro.v[0] + (q[1] - ro.O[1]) * ro.v[1]], W_ = (u, v) => [ro.O[0] + ro.u[0] * u + ro.v[0] * v, ro.O[1] + ro.u[1] * u + ro.v[1] * v];
+    const vs = w.p.map(q => uv(q)[1]), lo = Math.min(...vs); w.p = w.p.map(q => { const [u, v] = uv(q); return W_(u, v < lo + .01 ? lo + .6 : v); }); }],
+  ['N2', 'Kneipe: eine gezeichnete Wand der Hülle fehlt', D => { raum(D, 'kneipe').waende.splice(3, 1); }],
+  ['N2', 'Kneipe: gezeichnete Wände nur bis 9,65 m', D => { const r = raum(D, 'kneipe'); r.waende.forEach(x => { x.y1 = Math.min(x.y1, 9.65); }); }],
+  ['N2', 'Lagerhalle: gezeichnete Wand ohne Dicke', D => { raum(D, 'lagerhalle').waende[0].dicke = 0; }],
+  ['N2', 'Lagerhalle: Bürowand ohne Kennzeichen innen (würde nicht gezeichnet)', D => { const w = raum(D, 'lagerhalle').koerper.find(k => k.innen); delete w.innen; }],
+  ['N1', 'Lagerhalle: Wache in der Zone Büro', D => { raum(D, 'lagerhalle').stellflaechen.find(s => s.zweck === 'wache').zone = 'buero'; }],
+  ['N1', 'Lagerhalle: Zonen decken nur ein Viertel', D => { const z = raum(D, 'lagerhalle').zonen.find(z => z.id === 'halle'), [cx, cz] = mitte(z.p); z.p = z.p.map(q => [cx + (q[0] - cx) * .5, cz + (q[1] - cz) * .5]); }],
+  ['N1', 'Kneipe: Decke nur ein Dreieck', D => { const r = raum(D, 'kneipe'); r.decke.p = r.decke.p.slice(0, 3); }],
+  ['N1', 'Kneipe: Decke ohne Dicke', D => { const r = raum(D, 'kneipe'); r.decke.y1 = r.decke.y0; }],
+  ['N1', 'Kneipe: Hintertür in die Rückwand des Nachbarn', D => { const r = raum(D, 'kneipe'), o = r.oeffnungen.find(o => o.name === '[Hintertür]'); o.n = [-o.n[0], -o.n[1]]; }],
 ];
 const aus = []; let ok = 0;
 const lauf = (daten, kern) => { const a = [PRUEF, '--still', '--daten', daten].concat(kern ? ['--kern', kern] : []); try { return execFileSync('node', a, { encoding: 'utf8' }); } catch (e) { return String(e.stdout || ''); } };
