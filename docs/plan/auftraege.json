@@ -28554,8 +28554,44 @@
     {
      "nr": 1,
      "text": "Szenen Fassung 5 fertig: Gegenproben ganz (130), Probe neu mit Ladetest, zweiter Prüfer, Befunde behoben",
-     "status": "offen",
-     "fehlt": "in Arbeit"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/szenen-gegenproben-f6.txt",
+       "enthaelt": [
+        "Gegenproben 154 von 154 erkannt"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/szenen-gegenproben-f5.txt",
+       "enthaelt": [
+        "126 von 130 erkannt"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/szenen-ausgangswert-f6.txt",
+       "enthaelt": [
+        "ERGEBNIS: 2 von 5"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/szenen-welt-test-f6.txt",
+       "enthaelt": [
+        "SZENEN-WELT: ok"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-szenen-ab.md",
+       "enthaelt": [
+        "## 6d. Fassung 6"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,

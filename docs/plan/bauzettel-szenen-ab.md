@@ -129,6 +129,7 @@ Zweiter Prüfer (eigener Agent, `pruefer-vorlage.md`): 11 Befunde, 14 eigene Feh
 | 10 | Hängen kann der Anlauf nicht (endet spätestens nach 15 s) | bestätigt; neu: Selbstprüfung `szene_zu_lang` (eine Szene über ihr Ende + 1 s) |
 | 11 | Zustand ohne Täter, Opfer, Anlauf-Reaktion | im Zustand (`S.t`, `S.o`, Anlauf da/nicht da); Z5 prüft sie beim Raub |
 | v3–v14, x1 | Ziel nicht normiert, Neu-Ausrichtung jede Runde, stehender Täter bleibt stehen, Takt ab dem Zugriff, nur Flucht unterbricht, Schlag ans Opfer, Blase als entwischt, Opfer nicht geprüft, Schwere 3, Dauer aus dem Zufall, Tempo über fremde Reaktion, sofortiger Zugriff ohne Anlauf, Tempo nach Abbruch | je ein Fall in Z3 bzw. Z4 und je eine Gegenprobe (Abschnitt „Fassung 6“ in `test/k3-szenen-mutationen.cjs`); „entwischt“ jetzt mit stehendem Opfer und langsamem Täter (nur `renn_v` 0,5 im Fall), weil an der Meile ein schnelles Opfer an einer Ecke umkehrt oder auf einen Übergang kommt (gemessen in 5 von 5 Stücken) |
+- **Gegenproben Fassung 6 voll (Lauf 10, 06:29–07:47): 154 von 154** (`art/karte3/szenen-gegenproben-f6.txt`). Probe neu, Ladetest mit Anlauf 6 m: SZENEN-WELT ok (`art/karte3/szenen-welt-test-f6.txt`).
 - **Prüfung zuerst:** Fassung-6-Prüfung gegen den Kern Fassung 5: **2 von 5** (`art/karte3/szenen-ausgangswert-f6.txt`; rot Z3, Z4, Z5), gegen Fassung 6: 5 von 5. Gegenproben: 154 Zeilen (24 neu; Vorlauf der neuen Zeilen und der letzten Zeile von Fassung 5: 25 von 25 rot).
 
 ## Quellen

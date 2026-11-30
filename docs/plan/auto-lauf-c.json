@@ -1,7 +1,7 @@
 {
  "status": "läuft",
  "start": "2026-11-30T05:28:21+01:00",
- "herzschlag": "2026-11-30T07:45:54+01:00",
+ "herzschlag": "2026-11-30T07:47:44+01:00",
  "auftrag": "2026-11-30-0124-ausbau-c",
  "paket": "C10 Ermittlung Fassung 2 – Gegenproben, Probe",
  "erledigt": [
@@ -17,9 +17,10 @@
   "C5 Crews Fassung 3 (etwas schwächer, 185/185)",
   "Abstimmung nach der Langlauf-Messung (art/karte3/c-langlauf.txt)",
   "C7a als vorläufig markiert (ruht)",
-  "C9 Wurfwaffen (Fassung 2, 151/151)"
+  "C9 Wurfwaffen (Fassung 2, 151/151)",
+  "C6 Szenen Fassung 5 und 6 (Täter läuft hin, nach dem zweiten Prüfer; 154/154)"
  ],
  "notiz": "Lauf 10 übernimmt die Sperre nach Limit (Herzschlag 03:27, älter als 30 Minuten) – „übernommen nach Limit“.",
- "jetzt": "Gegenproben C10 Ermittlung Fassung 2 voll (131 Zeilen, seit 07:45, Ende gegen 08:55); Szenen F6 fast fertig; daneben Probe C10",
+ "jetzt": "Gegenproben C10 Ermittlung Fassung 2 (131 Zeilen, seit 07:45, STAND 6 von 131, erkannt 6, 1 min); Szenen F6 154/154 fertig; jetzt Probe C10",
  "naechstes_paket": "keins in Spur C – Zusammenführen, sobald alle vier Sperren auf „fertig“ stehen; danach als neues Paket die Stufe „Ermittlung“"
 }
