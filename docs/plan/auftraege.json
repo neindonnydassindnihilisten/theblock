@@ -27050,6 +27050,109 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-30-0814-ausbau-e-antworten",
+   "zeit": "2026-11-30 08:14",
+   "eingetragen": "30.11.2026, 08:14",
+   "system": "innen",
+   "wortlaut": "Antworten des Projektinhabers auf die Fragen im Schlussstand von Spur E (30.11.2026, 07:0x, Auswahl im Chat; übermittelt in der geänderten geplanten Aufgabe „THE BLOCK Ausbau E – Innenräume“): (1) Außentreppe zur Wohnung: „Begehbar mit Tür (Vorschlag)“ – man kann sie hochgehen, oben auf 6 m geht vom Podest eine Tür in den Wohnbereich (zweiter Eingang) → als nächstes Stück bauen, gründlich mit Prüfung zuerst. (3) Empore: „Um den ganzen Raum (Vorschlag)“ – bleibt. (6) Isometrische Sicht: „Auch draußen (Vorschlag)“ – Sicht 5 bleibt überall wählbar. Fragen 2, 4, 5 bleiben nach Vorschlag (kippbar). Trag die Antworten als Auftrag in auftraege.json und als Wahlen „vom Projektinhaber entschieden, 30.11.“ ein.",
+   "okay": {
+    "wortlaut": "Begehbar mit Tür (Vorschlag)",
+    "zeit": "30.11.2026, 07:0x"
+   },
+   "bezug": "2026-11-30-0126-ausbau-e-nacht",
+   "deutung": "AUSBAU-E. Wahlen W43–W45 (vom Projektinhaber entschieden, 30.11.). Nächstes Stück: N6 Außentreppe begehbar mit Tür vom Podest auf 6 m in den Wohnbereich – gleiche Grenzen (nur INNEN=1, Hauptspieldatei byte-gleich, sonderbauten.py und Häuserformen unverändert, nur Platzhalter-Kästen). Ab 11:00 kein neues Stück; was bis dahin nicht fertig und geprüft ist, steht im Schlussstand als angefangen.",
+   "status": "offen",
+   "vorab": {
+    "f1": "Daten: art/karte3/stadt-haeuser/haeuser.json (5101 Körper; Arten altbau 2087, platte 100, halle 43, schuppen 7; Läden u. a. kneipe 65, werkstatt 9, lager 7, boxkeller 3), gehwege.json (Türen, Kanten zum Gehweg), art/karte3/l3 (Höhe wie der Motor), die Vorlage laden-hinterzimmer.json aus Lauf 1. Je Vorlage wird ein echtes Haus passender Größe gewählt und gemessen (Bauzettel Abschnitt 8).",
+    "f2": "Annahmen im Bauzettel Abschnitt 8 „Annahmen“, je an den Daten geprüft (Hausgröße, Tür mit Kante zum Gehweg, Geschosshöhe, Straße vor dem Fenster).",
+    "f3": "Kein Fehler, Neubau. Ursache für die Mühe: laden() in innen_daten.py ist an eine Vorlage gebunden (Wände fest als Rechteck, eine Trennwand längs u) – darum erst der allgemeine Baukasten, dann die Vorlagen als reine Daten (gehört in den Generator, U2).",
+    "f4": "Prüfung test/k3-innen-vorlagen.cjs (V1–V8) vor dem Baukasten; Ausgangswert am Stand 1a7cd10: Vorlagen fehlen. Gegenprobe: der Laden aus dem Baukasten muss genau die Raumdaten von Lauf 1 ergeben (Vergleich), Mutationen der Daten und des Baukastens.",
+    "f5": "Bilder je Sicht in jeder neuen Vorlage (art/karte3/innen/vorlage-*.png) aus der Weltprüfung; vorher: die Häuser sind Punkte mit Tür. Der Projektinhaber sieht sie über „Test: Innen – …“ in der Probe.",
+    "f6": "Kleinster Schritt: eine Vorlage nach der anderen auf dem Baukasten, jede mit Prüfung grün hochgeladen. Nicht angefasst: Hauptspieldatei, welt_motor.html (Datei), fahren.js, verkehr.js, fremde Kerne, Stadtdaten und Generatoren, alt/."
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Neues kommt in neue Dateien. Eigene Dateien je Spur: Sperre `docs/plan/auto-lauf-<spur>.json`",
+     "regel": "Abschnitt 3 ganz: eigene Dateien je Spur, gemeinsame nur markiert, Verbote, Kurzstand, oft hochladen."
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "Umlaufende Empore mit Geländer**, an der Wand alte Schalttafeln. **Wohnung oben in einer Ecke der Empore** an der Fensterwand",
+     "regel": "Abschnitte 4, 5, 5a: Kesselhaus innen, acht Vorlagen, gleiche Stellflächen, Zweck je Art."
+    },
+    "docs/plan/entscheidungen.md": {
+     "zitat": "Halle mit **umlaufender Empore mit Geländer** („man kann oben laufen\")",
+     "regel": "11.11. 22:40–23:17 und 18.11. 19:52–20:05: Empore, Wohnbereich, Sichten innen alle drei und isometrisch."
+    },
+    "docs/plan/ideen.md": {
+     "zitat": "Draufsicht von schräg oben nach Norden ohne Fluchtpunkt (nur Inspiration für das Aussehen)",
+     "regel": "isometrische Sicht = gerade Projektion, fester Winkel; Vorbild Project Zomboid."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "Marker draußen, Ziel drinnen, Öffnungszeiten, Schalter (nur zu Fuß, Autos erlaubt, Gruppe darf mit, Einbruch möglich",
+     "regel": "Abschnitt 18, R35: Türen als Daten mit Ziel und Blick, Räume als eigene Welten (Schnitt-Raum an eigenem Ort)."
+    },
+    "docs/plan/gta2-studie.md": {
+     "zitat": "Ein Dach ist näher an der Kamera als der Boden, also wird es größer",
+     "regel": "Abschnitt 1: von oben verdeckt das Dach – drinnen ausblenden; Treppen als Rampen (Abschnitt 2)."
+    },
+    "docs/plan/vorbilder.md": {
+     "zitat": "Dazu Vorbild fürs **Einrichten gekaufter Immobilien** (Möbelkatalog, Wände, Böden",
+     "regel": "Stellflächen als Daten, damit später ein Katalog darauf passt."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**Wunsch [W]:** Innenräume sollen wie draußen von oben und in der Ego-Sicht gehen.",
+     "regel": "Abschnitt 12: alle Sichten innen; Juwelier mit Vitrinen (Stellflächen Auslage)."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Ziel ist eine **Simulation**, keine Kulisse.",
+     "regel": "Grundsätze fester Takt und Ereignisse; Verbindungsplan vor dem Bau (Bauzettel Abschnitt 1)."
+    },
+    "docs/plan/bauzettel-sonderbauten-k3.md": {
+     "zitat": "Maschinenhalle mit Fliesenboden, große Maschine mit Schwungrad und Generator, Empore über Eck auf Säulen mit Geländer",
+     "regel": "Innenraum nach dem Foto (Empore auf Säulen mit Geländer, Schalttafelwand an der Empore); Maße aus sonderbauten.py; „umlaufend“ nach der Festlegung des Projektinhabers 11.11. (W11)."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "zweiter Prüfer als Subagent nach der Probe, Befunde beheben."
+    },
+    "docs/plan/bauzettel-innen-ab.md": {
+     "zitat": "Kamera der Schultersicht prallt drinnen an den Raumwänden (Abstand 0,5 m)",
+     "regel": "eigener Bauzettel, Prüfungen I1–I8 vor dem Kern."
+    }
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Antworten als Wahlen eingetragen (W43–W45, vom Projektinhaber entschieden, 30.11.)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-e.md",
+       "enthaelt": [
+        "W43",
+        "vom Projektinhaber entschieden, 30.11."
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "N6 Außentreppe begehbar (Boden auf Läufen und Podesten, Kollision), Tür vom Podest auf 6 m in den Wohnbereich; Prüfung zuerst mit Ausgangswert",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-innen-aussentreppe.cjs",
+       "erwartet": [
+        "ERGEBNIS: "
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

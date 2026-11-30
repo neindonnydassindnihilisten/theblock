@@ -36,7 +36,7 @@ const SOLL = { vorlagen: ['kneipe', 'lagerhalle'], schnitt_ueber: 2.6, kamera_de
       const fremd = s.ueber[i]; if (fremd.length) w.push(r.id + ': ' + fremd.length + ' Körper über dem Grundriss ohne Schnitt');
       for (const n of ['vor der Tür', 'drinnen', 'von oben', 'isometrisch']) if (!s.orte.some(o => o[0].startsWith('Test: Innen – ' + NAME(r) + ' ' + n) && o[1] === 'Neu zum Testen')) w.push('Sprungpunkt ' + NAME(r) + ' ' + n + ' fehlt'); });
     pr('Y0 Ladetest (lädt ohne Fehler, Räume gleich den Daten, Hülle ohne Kollision des Motors, Sprungpunkte)', w, ['geladen, ' + RAEUME.length + ' nahtlose Räume gleich den Daten, Hülle je ein Körper mit k = 0, je vier Sprungpunkte']);
-    if (w.length) { await b.close(); console.log('ERGEBNIS: 0 von 5 – Abbruch nach Y0'); process.exit(1); }
+    if (w.length) { await b.close(); console.log('ERGEBNIS: 0 von 6 – Abbruch nach Y0'); process.exit(1); }
   }
   await p.evaluate(() => {
     window.__t = {
@@ -85,6 +85,12 @@ const SOLL = { vorlagen: ['kneipe', 'lagerhalle'], schnitt_ueber: 2.6, kamera_de
       if (m !== 2 && (drinnen || m === 1)) { await p.evaluate(() => { document.getElementById('soll').style.display = 'none'; }); await p.waitForTimeout(1200); const fn = path.join(ROOT, 'art/karte3/innen', 'nahtlos-' + r.vorlage_id + (drinnen ? '' : '-draussen') + '-sicht' + (m + 1) + '.png'); await p.screenshot({ path: fn }); bilder.push(path.basename(fn)); } }
     pr('Y4 Sichten drinnen und draußen (Motor, zeichne)', w, ['drinnen: Schulter und Brust im Raum unter der Decke, von oben und isometrisch Schnitt bei Fußhöhe + ' + SOLL.schnitt_ueber + ' m mit Dach und oberen Teilen; draußen nichts geschnitten; Bilder: ' + bilder.join(', ')]);
   }
+  // Y5 (Lauf 3, N7): nahe jedem Fenster der nahtlosen Räume (Kneipe, Lagerhalle, Kesselhaus) zeigt der Zettel dessen Fensterblick aus den Daten (Ziel und Abstand)
+  { const w = [], info = []; const KH = DATEN.raeume.find(r => r.id === 'kesselhaus');
+    for (const r of RAEUME.concat([KH])) for (const q of (r.fensterblick || [])) { const ey = Math.max(...r.ebenen.filter(e => e.y <= q.y).map(e => e.y));
+      const t = await p.evaluate(([x, z, y]) => { sp.x = x; sp.z = z; steht = y; __innen.abbrechen(); for (let i = 0; i < 12; i++) schritt(1 / 30); return document.getElementById('innenZettel').innerText; }, [q.x - q.n[0] * 1.4, q.z - q.n[1] * 1.4, ey]);
+      const soll = 'Fenster: ' + q.ziel + ' in ' + Number(q.abstand).toFixed(1) + ' m'; if (!t.includes(soll)) w.push(r.id + ' ' + q.fenster + ': Zettel ohne „' + soll + '“ (' + t.replace(/\n/g, ' | ').slice(0, 120) + ')'); else info.push(r.id + ' ' + q.fenster + ': ' + soll); }
+    pr('Y5 Lauf 3: Fensterblick am Fenster im Zettel (Motor)', w, info.length ? info : ['keine Fenster']); }
   await b.close();
   const n = erg.filter(e => e[1]).length; console.log('ERGEBNIS: ' + n + ' von ' + erg.length + ' Weltprüfungen grün'); process.exit(n === erg.length ? 0 : 1);
 })();

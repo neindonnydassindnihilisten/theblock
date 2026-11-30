@@ -453,6 +453,20 @@ def vorlagen(H, hoehe):
     return R, PR
 
 
+def fensterblick_nahtlos(r, H, blick):
+    """AUSBAU-E Lauf 3, N7 (Bauzettel Abschnitt 16): Fensterblick auch für die Fenster nahtloser Räume (vorher nur Räume mit Schnitt). Punkt = Mitte der Öffnung auf der Fassade,
+    Richtung = ihre Normale nach außen, Auge = Boden der Ebene unter dem Fenster + 1,5 m, aber im Fenster (10 cm vom Rand; Wahl W46, kippbar); Strahl wie bei den Vorlagen (Blick)."""
+    eigen = [k for k in H['koerper'] if len(k['p']) > 2 and any(h['p'] == k['p'] for h in r['huelle'])]
+    FB = []
+    for o in [o for o in r['oeffnungen'] if o['art'] == 'fenster']:
+        x, z = (o['a'][0] + o['b'][0]) / 2, (o['a'][1] + o['b'][1]) / 2
+        k = min(eigen, key=lambda k: Polygon(k['p']).exterior.distance(Point(x, z)))
+        boden = max(e['y'] for e in r['ebenen'] if e['y'] <= o['y0'] + .01)
+        ay = min(max(boden + 1.5, o['y0'] + .1), o['y1'] - .1)
+        FB.append(dict(fenster=o['id'], x=R2(x), z=R2(z), y=R2(ay), n=o['n'], **blick(k, x, z, float(o['n'][0]), float(o['n'][1]), ay)))
+    return FB
+
+
 def sprungpunkte(R):
     K_, L_ = R[0], R[1]; out = []
     Tk = K_['tueren'][0]; Tl = L_['tueren'][0]
@@ -500,6 +514,9 @@ if __name__ == '__main__':
     H = json.load(open(hp)); hoehe = gelaende()
     VR, PROBEN = vorlagen(H, hoehe)
     R = [kesselhaus(H, hoehe)] + VR
+    _bl = Blick(H, json.load(open('art/karte3/gehwege.json')))
+    for r in R:
+        if r['art'] == 'nahtlos': r['fensterblick'] = fensterblick_nahtlos(r, H, _bl)
     import hashlib
     q = {f: hashlib.sha1(open(f, 'rb').read()).hexdigest()[:12] for f in ['daten/innen/kesselhaus.json'] + ['daten/innen/%s.json' % v for v in VORLAGEN_SCHNITT + VORLAGEN_NAHTLOS] + [hp, 'art/karte3/gehwege.json', 'art/karte3/l3/hoehe.npy']}
     D = dict(version=1, hinweis='AUSBAU-E: erzeugt von tools/karte3/innen_daten.py – nicht von Hand ändern', quelle=q, schnitt_ueber=2.6, raeume=R, orte=sprungpunkte(R), proben=PROBEN)

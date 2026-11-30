@@ -1,0 +1,19 @@
+# Ausgangswert test/k3-innen-fenster.cjs vor dem Bau (Stand 29f9f45+, 30.11.2026, 08:3x)
+ROT  F1 jedes Fenster jedes nahtlosen Raums hat genau einen Fensterblick
+       kesselhaus: 0 Fensterblicke für 2 Fenster
+       kesselhaus fenster_wohnen_1: 0 Fensterblicke
+       kesselhaus fenster_wohnen_2: 0 Fensterblicke
+       kneipe:L103: 0 Fensterblicke für 2 Fenster
+       kneipe:L103 fenster_1: 0 Fensterblicke
+       kneipe:L103 fenster_2: 0 Fensterblicke
+       lagerhalle:L333: 0 Fensterblicke für 4 Fenster
+       lagerhalle:L333 fenster_1: 0 Fensterblicke
+       lagerhalle:L333 fenster_2: 0 Fensterblicke
+       lagerhalle:L333 fenster_3: 0 Fensterblicke
+       lagerhalle:L333 fenster_4: 0 Fensterblicke
+ROT  F2 Punkt auf der Fassade in der Mitte der Öffnung, Richtung nach außen
+       alle auf der Fassade, in der Mitte der Öffnung, nach außen
+ROT  F3 Augenhöhe: Boden der Ebene + 1,5 m, im Fenster
+       Augenhöhen wie gerechnet
+ROT  F4 Ziel nachgerechnet (Straße mit Gegenfassade, Haus, frei); keine Brandwand, kein Fenster vor einer Wand
+ERGEBNIS: 0 von 4 Prüfungen grün

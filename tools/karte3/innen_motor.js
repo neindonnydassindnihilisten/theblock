@@ -54,7 +54,9 @@
     const r = RAEUME[RID.indexOf(z.raum)], e = r.ebenen.find(q => q.n === z.ebene), yv = steht === undefined ? 0 : steht, n = [];
     for (const k of r.koerper) if (k.name && k.art === 'moebel' && Math.abs(k.y0 - yv) < 2.5) { const m = k.p.reduce((s, p) => [s[0] + p[0] / k.p.length, s[1] + p[1] / k.p.length], [0, 0]); if (Math.hypot(m[0] - sp.x, m[1] - sp.z) < 4) n.push(k.name); }
     for (const s of r.stellflaechen) { const m = s.p.reduce((q, p) => [q[0] + p[0] / s.p.length, q[1] + p[1] / s.p.length], [0, 0]); if (Math.abs(s.y - yv) < 2.5 && Math.hypot(m[0] - sp.x, m[1] - sp.z) < 3) n.push('Stellfläche ' + s.name + ' (' + s.zweck + ')'); }
-    zettel.innerHTML = '<b>Innen (Probe)</b> · ' + r.name + ' · ' + (r.art === 'nahtlos' ? 'nahtlos' : 'Schnitt') + '<br>Ebene ' + (e ? e.name : z.ebene) + (n.length ? '<br><small>nah: ' + [...new Set(n)].join(', ') + '</small>' : '');
+    // Lauf 3 (N7): nahe einem Fenster steht sein Fensterblick (nur Daten; nahtlose Räume liegen in der Welt, Räume mit Schnitt geben den Punkt an der echten Fassade an)
+    const fb = (r.fensterblick || []).filter(q => r.art === 'nahtlos' ? Math.hypot(q.x - sp.x, q.z - sp.z) < 3 && Math.abs(q.y - yv) < 3 : true).map(q => 'Fenster: ' + q.ziel + ' in ' + Number(q.abstand).toFixed(1) + ' m' + (q.gegenueber ? ', gegenüber ' + q.gegenueber.haus : '') + (q.haus ? ' (' + q.haus + ')' : ''));
+    zettel.innerHTML = '<b>Innen (Probe)</b> · ' + r.name + ' · ' + (r.art === 'nahtlos' ? 'nahtlos' : 'Schnitt') + '<br>Ebene ' + (e ? e.name : z.ebene) + (n.length ? '<br><small>nah: ' + [...new Set(n)].join(', ') + '</small>' : '') + (fb.length ? '<br><small>' + fb.slice(0, 3).join('<br>') + '</small>' : '');
   }
   // ---------- Sicht 5: isometrisch (gerade Projektion, fester Neigungswinkel; Q/E und Maus drehen, Mausrad zoomt) ----------
   const ISO_NEIG = Math.atan(1 / Math.SQRT2);           // 35,26° – echte Isometrie (ideen.md: Draufsicht von schräg oben ohne Fluchtpunkt)

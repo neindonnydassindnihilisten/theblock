@@ -54,3 +54,12 @@ Niemand hat zugeschaut; jede Wahl ist einzeln kippbar. Grund und Quelle je Punkt
 | W40 | `wegZu(raum, zweck, von, { belegt: [Ids] })` überspringt belegte Stellflächen; „nächste“ = kürzester Weg in 3D | alle Kunden liefen zu kunde_1 (Befund 13) | Befund 13 |
 | W41 | Empore: Vereinigung der Platten um 1 cm geschlossen; Geländer nur an echten Kanten zur Halle – ein Geländerstück und drei Säulen über den Nähten fallen weg | der rechte Umlauf war von der Treppe aus nicht zu erreichen („man kann oben laufen“, umlaufend) | selbst gefunden (Inseln der Wege), Prüfung B4 |
 | W42 | Zwei Sprungpunkte mehr: „Kesselhaus Empore an der Naht zweier Platten“ (Mitte der Naht hinten links; die Stelle des Befunds liegt 0,27 m am Geländer und ist kein Standplatz) und „Kesselhaus oben an der Treppe“ (0,8 m hinter dem Kopf der Treppe, Sicht 2) | Regel 16 (zu jedem Fix ein Sprungpunkt) | CLAUDE.md 16 |
+
+## Antworten des Projektinhabers (30.11.2026, 07:0x, Auswahl im Chat; Auftrag 2026-11-30-0814-ausbau-e-antworten) – vom Projektinhaber entschieden, 30.11.
+| Nr | Wahl | Grund | Quelle |
+|---|---|---|---|
+| W43 | Außentreppe zur Wohnung **begehbar mit Tür** vom Podest auf 6 m in den Wohnbereich (zweiter Eingang) – nächstes Stück (N6) | Lauf 1, Frage 1, Vorschlag (a) | Projektinhaber 30.11., 07:0x |
+| W44 | Empore **um den ganzen Raum** – bleibt (seit Lauf 3 auch wirklich ganz begehbar, W41) | Lauf 1, Frage 3, Vorschlag (a) | Projektinhaber 30.11., 07:0x |
+| W45 | Isometrische Sicht **auch draußen** – Sicht 5 bleibt überall wählbar | Lauf 1, Frage 6, Vorschlag (a) | Projektinhaber 30.11., 07:0x |
+Fragen 2 (Fensterwand), 4 (Kamera an der Wand, W34) und 5 (Schnitt-Raum 400 m über der Tür) bleiben nach Vorschlag, kippbar.
+| W46 | Fensterblick auch für die Fenster nahtloser Räume; Auge 1,5 m über dem Boden der Ebene unter dem Fenster, aber im Fenster (10 cm vom Rand) – nach Vorschlag, 30.11., kippbar | offener Punkt „Fensterblick als Daten“; Fensterband der Halle beginnt erst 4,5 m über dem Boden | Bauzettel 16 |

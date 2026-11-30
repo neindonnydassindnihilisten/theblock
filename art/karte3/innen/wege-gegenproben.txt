@@ -1,18 +1,23 @@
 # Gegenproben test/k3-innen-wege.cjs
-ROT  ok W2 Körper sperren im Netz nicht (Spielraum fest) (auch W4, W5, W8, W9)
-ROT  ok W2 harte Körper nur mit Radius 0,38 (W7 vergessen) (auch W4, W5, W8, W9)
-ROT  ok W2 Kantenmitte nie geprüft (auch W9)
-ROT  ok W2 Glätten ohne Prüfung (auch W5, W8, W9)
-GRÜN!   W9 Stufe beliebig hoch (seitlich auf die Treppe) (rot: )
+ROT  ok W2 Körper sperren im Netz nicht (Spielraum fest) (auch W4, W5, W8, W9, W1)
+ROT  ok W2 harte Körper nur mit Radius 0,38 (W7 vergessen) (auch W5, W8, W9, W1)
+KAPUTT  Kantenmitte nie geprüft: Ersatz trifft nicht
+ROT  ok W2 Glätten ohne Prüfung (auch W4, W5, W8, W9, W1)
+ROT  ok W9 Stufe beliebig hoch (seitlich auf die Treppe) (auch W4, W6)
 ROT  ok W3 Fläche: davor statt darin (Befund 4) (auch W4)
-ROT  ok W3 Umweg (Schätzung zehnfach, gierig, ohne Glätten) (auch W2, W8)
-ROT  ok W3 Möbel-Zugang 1,5 m weit
-ROT  ok W9 Ziele ohne Inseln (abgeschlossener Bereich: ganze Halle durchsucht) (auch W4)
-ROT  ok W6 Weg hängt von der Reihenfolge ab (Netz wird beim zweiten Mal anders) (auch W1, W2, W3, W4, W7, W8)
+ROT  ok W3 Umweg (Schätzung zehnfach, gierig, ohne Glätten) (auch W9)
+ROT  ok W3 Möbel-Zugang 1,5 m weit (auch W4)
+KAPUTT  Ziele ohne Inseln (abgeschlossener Bereich: ganze Halle durchsucht): Ersatz trifft nicht
+ROT  ok W6 Weg hängt von der Reihenfolge ab (Netz wird beim zweiten Mal anders) (auch W1, W2, W3, W4, W7, W8, W1)
 ROT  ok W6 langsam (Netz bei jeder Anfrage neu) (auch W4, W9)
-ROT  ok W7 wegZu nimmt die längste
-ROT  ok W7 Belegung nicht beachtet (auch W4)
-ROT  ok W8 Start im Körper: null (kein Ausweichen) (auch W4)
-ROT  ok W8 Ziel ohne Höhe: falscher Boden (6 m höher)
+ROT  ok W7 wegZu nimmt die längste (auch W4)
+ROT  ok W7 Belegung nicht beachtet
+ROT  ok W8 Start im Körper: null (kein Ausweichen) (auch W4, W1)
+ROT  ok W8 Ziel ohne Höhe: falscher Boden (6 m höher) (auch W4)
+GRÜN!   W10 Lauf 3, zweiter Prüfer Befund 2: Kante nur in der Mitte und nur, wenn beide Enden knapp (rot: )
+GRÜN!   W10 Lauf 3, Befund 3: Ausgabe auf mm gerundet (rot: W4)
+GRÜN!   W10 Lauf 3: ohne Zugabe weg_rand und mit 5-cm-Schritten (rot: W2, W4, W8, W1)
+ROT  ok W9 Lauf 3, Befund 5: Teile nur schwach (jeder erreicht jeden) (auch W4, W6)
+ROT  ok W9 Lauf 3, Befund 8: höchstens 3 Böden je Zelle (auch W4)
 ROT  ok W1 Suche bricht nach 50 Knoten ab (auch W2, W3, W5, W7, W8, W9)
-ERGEBNIS: 15 von 16 Gegenproben rot
+ERGEBNIS: 16 von 21 Gegenproben rot
