@@ -15,7 +15,7 @@ const H = 3600, TAG = 86400, ECHT_H = 30 * H;   // eine echte Stunde = 30 Spiels
 const SOLL = {
   // Dauer je Weg in echten Stunden (--kurz: Gegenproben)
   // Fassung 2: je Weg eine Spielwoche (7 Spieltage = 5,6 echte Stunden, mit Wochenende), Schutzgeld zwei (zwei Montage); --kurz für Gegenproben
-  dauer_h: KURZ ? { arbeit: 1.5, tagelohn: 1.5, pfand: 1.5, musik: 1.5, fund: 1.5, telefon: 1.5, ware: 1.5, ware_labor: 1.5, ueberfall: 1.5, schutzgeld: 6 } : { arbeit: 5.6, tagelohn: 5.6, pfand: 5.6, musik: 5.6, fund: 5.6, telefon: 5.6, ware: 5.6, ware_labor: 5.6, ueberfall: 5.6, schutzgeld: 11.2 },
+  dauer_h: KURZ ? { arbeit: 1.5, tagelohn: 1.5, pfand: 1.5, musik: 1.5, fund: 1.5, telefon: 1.5, ware: 1.5, ware_labor: 1.5, ueberfall: 1.5, schutzgeld: 6, kurier: 1.5 } : { arbeit: 5.6, tagelohn: 5.6, pfand: 5.6, musik: 5.6, fund: 5.6, telefon: 5.6, ware: 5.6, ware_labor: 5.6, ueberfall: 5.6, schutzgeld: 11.2, kurier: 5.6 },   // Lauf 19: Kurier vom Kiosk (A7a)
   tempo: 4.0, umweg: 1.32,                         // Bezugstempo (test/k3-telefon.cjs Langlauf)
   // S2 (Bauzettel Abschnitt 4, Fassung 2): Wohnung, Labor in der ersten Hälfte der Hauptgeschichte von Vice City (19 h), Mietshaus bis zu ihrem Ende
   leiter_h: { laden: 4, wohnung: 8, labor: 9.5, mietshaus: 19 }, mietshaus_min_h: 2,
@@ -33,7 +33,7 @@ let M, GS;
 try {
   M = { K3: lk('fundament'), G3: lk('geld'), W3: lk('wirtschaft'), LW: lk('lieferwagen'), B3: lk('betriebe'), V3: lk('verkehr'), FU: lk('fuss'), L3: lk('leute'), N3: lk('npc'), M2: lk('npc2'),
     P3: lk('polizei'), P2: lk('polizei2'), OE: lk('oepnv'), MF: lk('mitfahren'), TX: lk('taxi'), SB: lk('strassenbahn'), AR: lk('arbeit'), KK: lk('kleinkram'), AU: lk('aufstieg'), IM: lk('immobilien'),
-    WA: lk('ware'), LA: lk('labor'), FD: lk('fund'), FM: lk('flohmarkt'), TF: lk('telefon'), SU: lk('sucht'), RA: lk('rausch'), SP: lk('spielstand') };
+    WA: lk('ware'), LA: lk('labor'), FD: lk('fund'), FM: lk('flohmarkt'), TF: lk('telefon'), SU: lk('sucht'), RA: lk('rausch'), SP: lk('spielstand'), KU: lk('kurier') };   // Lauf 19: Kurier (A7a)
   GS = require(path.join(DIR, 'gesamt.js'));
 } catch (e) { console.log('ROT: LÄDT NICHT ' + e.message); console.log('ERGEBNIS: 0 von ' + PRUEF.length + ' Prüfungen – Kern lädt nicht'); process.exit(1); }
 const PROBE = path.join(ROOT, 'dist/der-block-karte3-probe-gamedesign.html');
@@ -42,7 +42,9 @@ const DSTR = (() => { const s = fs.readFileSync(PROBE, 'utf8'), i = s.indexOf('c
     if (c === '"') inS = true; else if (c === '{') t++; else if (c === '}') { if (--t === 0) return s.slice(i, j + 1); } } throw new Error('D nicht gefunden'); })();
 const liesf = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const IMD = liesf('art/karte3/immobilien-daten.json'), FDS = liesf('art/karte3/fund-daten.json'), FMS = liesf('art/karte3/flohmarkt-daten.json'), TFS = liesf('art/karte3/telefon-daten.json');
-const neueD = () => Object.assign(JSON.parse(DSTR), { k3im: JSON.parse(IMD), k3fd: JSON.parse(FDS), k3fm: JSON.parse(FMS), k3tf: JSON.parse(TFS) }), D0 = neueD();
+// Lauf 19: Haustüren für den Kurier (k3ku) wie welt3.py
+const KUS = JSON.stringify({ tueren: M.KU.tueren_aus(JSON.parse(DSTR).k3w.haeuser, JSON.parse(liesf('art/karte3/gehwege.json'))) });
+const neueD = () => Object.assign(JSON.parse(DSTR), { k3im: JSON.parse(IMD), k3fd: JSON.parse(FDS), k3fm: JSON.parse(FMS), k3tf: JSON.parse(TFS), k3ku: JSON.parse(KUS) }), D0 = neueD();
 const erg = [];
 function pruef(name, ok, beleg) { erg.push({ name, ok: !!ok }); log((ok ? '  ✔ ' : '  ✗ ') + name + ' – ' + beleg); }
 log('=== Messung Geld-Leiter A12 (test/k3-geldleiter.cjs' + (KURZ ? ', kurz' : '') + ') ===');
@@ -181,6 +183,18 @@ const AB = {
       for (let i = 0; i < 40 && T.P && T.P.fahndung.stufe > 0 && !(T.Q && T.Q.gewahrsam); i++) warte(T, 15);
     } return { ueberfaelle: n, beute_dm: Math.round(beute / 100) };
   },
+  // Lauf 19 (A7a): Kurier vom Kiosk – am nächsten Kiosk mit Angebot annehmen, die 6 Päckchen der Reihe nach austragen (Bezugstempo), höchstens 3 Runden am Tag; sonst warten
+  kurier(T, ende, f) {
+    if (!T.Ku) { f.push('Fall leer: kein Kurier in der Welt'); return; } let runden = 0, pakete = 0, fertig = 0;
+    while (T.W.uhr.t < ende) {
+      if (T.Q && T.Q.gewahrsam) { frei(T, ende); continue; }
+      const tag = Math.floor(T.W.uhr.t / TAG); if (T.Ku.runden_heute(tag) >= T.Ku.R.runden_tag) { warte(T, 300); continue; }
+      const L = naechste(T, LAEDEN, l => l.art === T.Ku.R.art && l.tuer && offen(T, l.id))[0]; if (!L) { warte(T, 300); continue; }
+      reise(T, ...tuer(L)); const r = T.Ku.annehmen(L.id); if (!ok(r)) { warte(T, 60); continue; } runden++;
+      for (let i = 0; i < 12 && T.Ku.runde; i++) { const X = T.Ku.runde, z = X.ziele[X.i]; reise(T, z.x, z.y); }
+      pakete += T.Ku.zuletzt ? T.Ku.zuletzt.geschafft : 0; if (T.Ku.zuletzt && T.Ku.zuletzt.ende === 'fertig') fertig++;
+    } return { runden, fertig, pakete, lohn_dm: T.Ku.z.lohn_pf / 100 };
+  },
   // Schutzgeld: an den nächsten Einzel-Läden fordern, dann jeden Tag reihum abholen
   schutzgeld(T, ende, f) {
     const liste = []; for (const l of naechste(T, LAEDEN, l => l.tuer && T.Be.S.get(l.id) && T.Be.einzel(T.Be.S.get(l.id).L))) { if (liste.length >= SOLL.schutz_laeden) break; reise(T, ...tuer(l)); if (ok(T.Be.schutzgeld_fordern(l.id))) liste.push(l); }
@@ -214,7 +228,7 @@ function still() {
 
 // ---------- Lauf ----------
 const t_ms = Date.now();
-const klasse = { arbeit: 'sauber', tagelohn: 'schwarz', pfand: 'sauber', musik: 'sauber', fund: 'sauber', telefon: 'schwarz', ware: 'schwarz', ware_labor: 'schwarz', ueberfall: 'schwarz', schutzgeld: 'schwarz' };
+const klasse = { kurier: 'sauber', arbeit: 'sauber', tagelohn: 'schwarz', pfand: 'sauber', musik: 'sauber', fund: 'sauber', telefon: 'schwarz', ware: 'schwarz', ware_labor: 'schwarz', ueberfall: 'schwarz', schutzgeld: 'schwarz' };
 // Fassung 4 (Lauf 18): Wohnung für das Labor – dieselbe, mit der die Leiter rechnet: die billigste arm/einfach (labor.js schichten), bei gleichem Preis die nächste zum Markt
 // (zweiter Prüfer Lauf 18, Befund 5: vorher die nächste zum Markt, 153 000 statt 90 000 DM – Preis und Lage passten nicht zusammen)
 const WL = D0.k3im.wohnungen.filter(x => M.LA.REGELN.schichten.includes(x.s)).map(x => [x, x.preis_dm, Math.hypot(x.x - MARKT[0], x.y - MARKT[1])]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(x => x[0])[0];

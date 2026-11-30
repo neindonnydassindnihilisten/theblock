@@ -19,7 +19,10 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
   { const a = dAus(datei), g = dAus(path.join(ROOT, 'dist/der-block-karte3-probe-gamedesign.html')), h = o => crypto.createHash('sha1').update(JSON.stringify(o)).digest('hex').slice(0, 12), ungleich = [];
     // AUSBAU-A Lauf 5: Daten, die nur die Spur hat, gegen ihre Datei (k3im = Paket A5)
     const NUR_A = { k3im: 'art/karte3/immobilien-daten.json', k3fd: 'art/karte3/fund-daten.json', k3fm: 'art/karte3/flohmarkt-daten.json', k3tf: 'art/karte3/telefon-daten.json' };   // Lauf 9: k3fd = Paket A8a; Lauf 10: k3fm = Paket A8b; Lauf 11: k3tf = Paket A9
-    for (const k of new Set(Object.keys(a).concat(Object.keys(g)))) if (k !== 'orte' && !NUR_A[k] && h(a[k] === undefined ? null : a[k]) !== h(g[k] === undefined ? null : g[k])) ungleich.push(k);
+    // Lauf 19: k3ku (Haustüren des Kuriers, Paket A7a) rechnet welt3.py in Python – gegen kurier.js tueren_aus auf den Daten der Seite, ± 1 cm Rundung (wie k3-kurier-gesamt GK1)
+    if (datei.endsWith('probe-a.html')) { const KU = require(path.join(ROOT, 'src/k3/kurier.js')), b = KU.tueren_aus(a.k3w.haeuser, JSON.parse(fs.readFileSync(path.join(ROOT, 'art/karte3/gehwege.json'), 'utf8'))), m = new Map(((a.k3ku || {}).tueren || []).map(t => [t[0], t]));
+      if (m.size !== b.length || b.some(t => { const u = m.get(t[0]); return !u || Math.abs(u[1] - t[1]) > 0.011 || Math.abs(u[2] - t[2]) > 0.011; })) ungleich.push('k3ku (≠ kurier.js tueren_aus)'); }
+    for (const k of new Set(Object.keys(a).concat(Object.keys(g)))) if (k !== 'orte' && k !== 'k3ku' && !NUR_A[k] && h(a[k] === undefined ? null : a[k]) !== h(g[k] === undefined ? null : g[k])) ungleich.push(k);
     for (const [k, d] of Object.entries(NUR_A)) if (datei.endsWith('probe-a.html') && h(a[k] === undefined ? null : a[k]) !== h(JSON.parse(fs.readFileSync(path.join(ROOT, d), 'utf8')))) ungleich.push(k + ' (≠ ' + d + ')');
     console.log('Daten D gegen die Probe Gamedesign:', Object.keys(a).length, 'Schlüssel, ungleich (ohne orte):', ungleich.join(', ') || 'keiner'); if (ungleich.length && datei.endsWith('probe-a.html')) f.push('Daten D weichen ab: ' + ungleich.join(', ')); }
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-dev-shm-usage'] });

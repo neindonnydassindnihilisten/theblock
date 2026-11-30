@@ -91,8 +91,11 @@ const schritte = (T, n = 2) => { for (let i = 0; i < n; i++) T.W.schritt(); };
     // die Auskunft zählt und bucht nichts (die Anzeige fragt sie in jedem Bild; zweiter Prüfer Befund 11)
     { const z0 = JSON.stringify(T.k.z), p0 = T.W.pruefsumme(); const L0 = KIOSK[0]; an(T.W, [0, 0]); for (let i = 0; i < 5; i++) T.k.angebot(L0.id); an(T.W, tuer(L0)); T.k.angebot(L0.id);
       if (JSON.stringify(T.k.z) !== z0 || T.W.pruefsumme() !== p0) f.push('Auskunft ändert Zähler oder Prüfsumme'); }
-    // zu wenig Ziele in der Kette (Schritt höchstens 36 m) → keine Runde (nie weniger als 6 Päckchen)
-    { const K = welt({ regeln: { schritt_max_m: 36 } }), L0 = offenerKiosk(K); an(K.W, tuer(L0)); const r = K.k.angebot(L0.id); if (ok(r)) f.push('Kette mit 36 m: ' + r.ziele.length + ' Ziele angeboten'); else if (grund(r) !== 'keine_ziele') f.push('Kette mit 36 m: ' + grund(r)); }
+    // zu wenig Ziele in der Kette → keine Runde, nie weniger als 6 Päckchen: mit Schritten bis 45 m reißt die Kette an vielen Kiosken (gemessen Lauf 19: 11 von 33 ganz), jede Liste hat 0 oder 6
+    { const K = welt({ regeln: { schritt_max_m: 45 } }); let n0 = 0, n6 = 0; for (const L of KIOSK) { const z = K.k.ziele(L.id, 1, 0); if (z.length === 0) n0++; else if (z.length === SOLL.n) n6++; else f.push('Kette mit 45 m an ' + L.id + ': ' + z.length + ' Ziele'); }
+      if (!n0 || !n6) f.push('Fall leer: Kette mit 45 m ' + n0 + ' leer, ' + n6 + ' ganz');
+      const L0 = offenerKiosk(K), Lk = KIOSK.find(l => K.k.ziele(l.id, Math.floor(K.W.uhr.t / TAG), 0).length === 0 && K.w.offen(K.w.laeden.get(l.id), Math.floor(K.W.uhr.t / TAG), (K.W.uhr.t % TAG) / 60)) || L0;
+      an(K.W, tuer(Lk)); const r = K.k.angebot(Lk.id); if (K.k.ziele(Lk.id, Math.floor(K.W.uhr.t / TAG), 0).length === 0 && grund(r) !== 'keine_ziele') f.push('Kette mit 45 m ohne Ziele: ' + grund(r)); }
     // nur Häuser mit Bewohnern (auf den heutigen Daten hat jedes Haus mit Tür Bewohner – darum ein eigener Fall)
     { const tt = KU.tueren_aus([{ id: 'H1', b: 0 }, { id: 'H2', b: 3 }, { id: 'H3', b: 2 }], { tueren: { H1: 0, H2: 1 }, punkte: [[0, 0], [5, 6]] }); if (JSON.stringify(tt) !== JSON.stringify([['H2', 5, 6]])) f.push('tueren_aus ' + JSON.stringify(tt)); }
     // Ablehnungen: 8,1 m von der Tür (weg von der Mitte des Ladens), unbekannt, kein Kiosk, zu (nachts)
