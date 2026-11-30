@@ -201,15 +201,17 @@ def messe(D):
         E['facharzt_ringe_je_1000'] = {'%d–%d m' % (500 * r, 500 * r + 500): round(1000 * rf[r] / rb[r], 2) for r in sorted(rb) if rb[r]}
         dichter = [r for r in rb if r > 0 and rb[r] >= 1000 and rf[r] / rb[r] >= rf[0] / max(rb[0], 1)]
         if dichter: E['befunde'].append('facharzt: Ring bis 500 m um den Markt nicht am dichtesten (SB10) – Ring %s gleich oder dichter' % ', '.join('%d–%d m' % (500 * r, 500 * r + 500) for r in sorted(dichter)))
-    # AUSBAU-D Lauf 5 (Fassung 8d, zweiter Prüfer Runde 3, LD19): Paare aus dem Rechenweg – Anteil der Zahn-/Facharztpraxen (ohne Platte) mit einer Praxis anderer Art unter 20 m;
+    # AUSBAU-D Lauf 5 (Fassung 8d, zweiter Prüfer Runde 3, LD19): Paare aus dem Rechenweg – Anteil der Praxen je Art (ohne Platte) mit einer anderen Praxis unter 20 m;
     # Zufall nach Bewohnern ergibt im Mittel rund 5 % (Prüfer, 200 Läufe: 2,6 von 55), Grenze 10 % eigene Wahl
+    # N3 (Prüfer N3 Befund 3): alle drei Arten, und Nachbarn jeder Art (auch gleicher), außer im selben Punkt des Ärztehauses der Platte
     PR = {a: [s_ for s_ in S.get(a, []) if s_[1] and not s_[1].startswith('Platte')] for a in ('arzt', 'zahnarzt', 'facharzt')}
+    ALLE_ = [t for b in PR for t in PR[b]]
     E['praxen_paare_20m'] = {}
-    for a in ('zahnarzt', 'facharzt'):
+    for a in ('arzt', 'zahnarzt', 'facharzt'):
         if not PR[a]: continue
-        n_ = sum(1 for s_ in PR[a] if any(math.dist((s_[4], s_[5]), (t[4], t[5])) < 20 for b in PR if b != a for t in PR[b]))
+        n_ = sum(1 for s_ in PR[a] if any(t[0] != s_[0] and math.dist((s_[4], s_[5]), (t[4], t[5])) < 20 for t in ALLE_))
         E['praxen_paare_20m'][a] = '%d von %d' % (n_, len(PR[a]))
-        if n_ > 0.1 * len(PR[a]): E['befunde'].append('%s: %d von %d Praxen mit einer Praxis anderer Art unter 20 m (Paare aus dem Rechenweg, Grenze 10 %%)' % (a, n_, len(PR[a])))
+        if n_ > 0.1 * len(PR[a]): E['befunde'].append('%s: %d von %d Praxen mit einer anderen Praxis unter 20 m (Paare aus dem Rechenweg, Grenze 10 %%)' % (a, n_, len(PR[a])))
     # AUSBAU-D Lauf 5 (N3, zweiter Prüfer N1/N2 Befund 2): Ketten an den Grenzstraßen – Anteil der Praxen je Art (ohne Platte) bis 30 m vom Rand ihres Viertels gegen den Anteil
     # der Bewohner dort; Befund, wenn mehr als doppelt so hoch (Grenze eigene Wahl; Zufall nach Bewohnern liegt beim Anteil der Bewohner)
     from shapely.geometry import Polygon as _PolyV, Point as _PtV

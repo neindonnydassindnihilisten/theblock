@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-# THE BLOCK – Arztpraxen als Daten zur Probe (AUSBAU-D, Spur D Stadtdesign, Paket D6; Bauzettel docs/plan/bauzettel-aerzte-ab.md).
-# Keine Läden, kein Umbau: eine Praxis liegt im ersten Obergeschoss eines bestehenden Wohnhauses (nach dem Ende der Polikliniken 1990–1992 ließen sich die Ärzte
-# in Wohnhäusern nieder; das Erdgeschoss bleibt, Wohnungen und Formen bleiben). Kein Kern liest die Datei bisher; gemessen von tools/karte3/pruef_versorgung.py (arzt).
+# THE BLOCK – Arztpraxen als Daten zur Probe (AUSBAU-D, Spur D Stadtdesign, Paket D6; Bauzettel docs/plan/bauzettel-aerzte-ab.md; Lauf 5: -fachaerzte-ab.md, -hausaerzte-ab.md).
+# Keine Läden, kein Umbau: eine Praxis liegt im ersten Obergeschoss eines bestehenden Wohnhauses (Niederlassung nach dem Ende der meisten Polikliniken 1990–1993:
+# 1993 noch 343 Einrichtungen in den neuen Ländern, Ärzte Zeitung 02.10.2015; dass die Praxen in Wohnhäusern lagen, ist eigene Wahl); Wohnungen und Formen bleiben. Kein Kern liest die Datei bisher; gemessen von tools/karte3/pruef_versorgung.py (arzt).
 # Zahl: niedergelassene Allgemein- und praktische Ärzte 31.12.1996: 45 687 = 1 je 1 795 EW (Bundesärztekammer, Ärztestatistik 1996) – eine Praxis je Arzt (eigene Wahl).
 # Verteilung: nach Bewohnern auf die Wohnviertel (größte Reste, laeden.verteile_d); in der Platte im Haus an der Ladenzeile (Ärztehaus des Wohngebiets).
-# Lage: Wohnhäuser mit Tür an Haupt- oder Sammelstraße (bis 20 m von der Spur), gierig nach dem Gewinn an Fußweg-Nähe (Luftlinie), mindestens 80 m zur nächsten Praxis.
+# Lage (seit Lauf 5, N3, WD44; vorher WD22 gierig nach Luftlinie an Haupt-/Sammelstraßen): Wohnhaus mit mindestens 2 Geschossen, Zufall nach Bewohnern, 80 m zur nächsten Hausarztpraxis.
 # AUSBAU-D Anfang (Lauf 5, 30.11.2026, Paket N2, Bauzettel docs/plan/bauzettel-fachaerzte-ab.md): Zahnärzte, Fachärzte, Gesundheitszentrum (ehemalige Poliklinik).
-#   Die Hausarztpraxen A01 … bleiben unverändert (gleiche Regel, gleiche Reihenfolge); danach dieselbe Regel je Art mit eigener Zahl, eigenem Abstand und ohne Haus,
-#   das schon eine Praxis hat (außer dem Ärztehaus der Platte). Zahlen: Zahnärzte in freier Praxis Brandenburg 2000: 1 667 = 1 je rund 1 560 EW; Fachärzte in freier
+#   Nach den Hausarztpraxen A01 … dieselbe Regel je Art mit eigener Zahl und eigenem Abstand, ohne Haus, das schon eine Praxis hat (außer dem Ärztehaus der Platte). Zahlen: Zahnärzte in freier Praxis Brandenburg 2000: 1 667 = 1 je rund 1 560 EW; Fachärzte in freier
 #   Praxis Brandenburg 2000: 1 918 = 1 je rund 1 357 EW (LDS Brandenburg A IV 1 – j/00). Gesundheitszentrum: Brandenburg 2001 31 Zentren mit 141 Ärzten (1 je rund 84 000 EW,
 #   4–5 angestellte Ärzte je Zentrum; Dt. Ärzteblatt 43/2001; 1993 noch 1 je rund 45 000 – Untergrenze 1, Ziel 2) – eins für die Stadt, an der Zufahrt des Krankenhauses (eigene Wahl WD40), Ärzte zusätzlich zu den Praxen.
 # AUSBAU-D Ende
@@ -17,19 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 JE_EW = 1795; ABSTAND = 80
 from laeden import verteile_d, WOHNVIERTEL_D
 W = json.load(open('art/karte3/wirtschaft.json')); G = json.load(open('art/karte3/gehwege.json')); P = G['punkte']; T = G['tueren']
-SN = json.load(open('art/karte3/spurnetz.json'))
 LD = {l['id']: l for l in json.load(open('art/karte3/stadt-haeuser/laeden.json'))['laeden']}
-_sz = {}
-for r in SN['richtungen']:
-    if r['kl'] not in ('haupt', 'sammel'): continue
-    for sp in r['spuren'][:1]:
-        for a, b in zip(sp['p'], sp['p'][1:]):
-            n = int(math.dist(a, b) // 5) + 1
-            for t in range(n + 1):
-                q = (a[0] + (b[0] - a[0]) * t / n, a[1] + (b[1] - a[1]) * t / n); _sz.setdefault((int(q[0] // 20), int(q[1] // 20)), []).append(q)
-def an_strasse(x, y):
-    gx, gy = int(x // 20), int(y // 20)
-    return any(math.hypot(a - x, b - y) <= 20 for dx in (-1, 0, 1) for dy in (-1, 0, 1) for a, b in _sz.get((gx + dx, gy + dy), ()))
 bew = {}
 for h in W['haeuser']: bew[h['v']] = bew.get(h['v'], 0) + h['bw']
 gesamt = round(sum(bew.values()) / JE_EW)
@@ -39,6 +26,9 @@ SAAT = 19960301           # eigener Zufallsstrang (fest, damit die Datei bei gle
 STOCK = {}
 for k_ in json.load(open('art/karte3/stadt-haeuser/haeuser.json'))['koerper']:
     if k_['teil'] in ('vorder', 'riegel', 'hochhaus'): STOCK[k_['haus']] = max(STOCK.get(k_['haus'], 0), k_.get('stock') or 0)
+import random
+rnd_a = random.Random('%d-arzt' % SAAT)   # ein Strang für alle Viertel (Prüfer N3 Befund 1: je Viertel neu gesät → überall dieselben Ränge)
+nicht_gesetzt = []
 praxen = []
 for v in WOHNVIERTEL_D:
     hs = [h for h in W['haeuser'] if h['v'] == v and h['id'] in T and h['bw'] > 0]
@@ -52,16 +42,14 @@ for v in WOHNVIERTEL_D:
     # AUSBAU-D Anfang (Lauf 5, Paket N3, Bauzettel docs/plan/bauzettel-hausaerzte-ab.md): Hausärzte nach derselben Regel wie Zahn- und Fachärzte (Fassung 8d, WD41) –
     # Zufall nach Bewohnern, Wohnhaus mit mindestens 2 Geschossen, 80 m zur nächsten Hausarztpraxis. Vorher (WD22, Lauf 1): gierig nach Weg nur an Haupt-/Sammelstraßen –
     # 15 von 41 Praxen bis 30 m vom Viertelrand (Bewohner dort 16,8 %), Ketten an den Grenzstraßen der Nordvorstadt (zweiter Prüfer N1/N2 Befund 2).
-    import random
-    rnd_a = random.Random('%d-arzt' % SAAT)
     for k in range(soll[v]):
         S = [(p['x'], p['y']) for p in praxen if p['art'] == 'arzt']
         kand = [h for h in sorted(hs, key=lambda h: h['id']) if STOCK.get(h['id'], 0) >= 2 and h['id'] not in {p['haus'] for p in praxen} and all(math.hypot(P[T[h['id']]][0] - x, P[T[h['id']]][1] - y) >= ABSTAND for x, y in S)]
-        if not kand: continue
+        if not kand: nicht_gesetzt.append(dict(art='arzt', viertel=v)); continue
         c = rnd_a.choices(kand, weights=[h['bw'] for h in kand])[0]
         praxen.append(dict(id='A%02d' % (len(praxen) + 1), art='arzt', haus=c['id'], viertel=v, x=round(P[T[c['id']]][0], 1), y=round(P[T[c['id']]][1], 1), ort='Praxis im 1. Obergeschoss', geschoss=1))
     # AUSBAU-D Ende
-# AUSBAU-D Anfang (Lauf 5, Paket N2): Zahnärzte, Fachärzte, Gesundheitszentrum – angehängt, damit A01 … gleich bleiben
+# AUSBAU-D Anfang (Lauf 5, Paket N2): Zahnärzte, Fachärzte, Gesundheitszentrum – nach den Hausärzten angehängt (Kennungen A01 … zuerst)
 # Fassung 8d (zweiter Prüfer Runde 3, LD19): jede gierige Regel nach Weg setzt zwei Arten mit demselben Ziel auf dieselben Häuser (Paare Zahnarzt–Facharzt, 10–11 m)
 # und packt sie knapp über dem Mindestabstand (Raster). Darum: Zahn- und Facharztpraxen per eigenem Zufallsstrang, gewichtet mit den Bewohnern des Hauses
 # (wo viele wohnen, eröffnen mehr Praxen – eigene Wahl WD41), im 1. Obergeschoss eines Wohnhauses mit mindestens 2 Geschossen, ein Haus eine Praxis,
@@ -74,7 +62,6 @@ ARTEN_N2 = [   # (Art, Kennbuchstabe, Einwohner je Praxis, Mindestabstand gleich
 PLATTE_JE_HAUS = 4        # Ärztehaus der Platte: höchstens 4 Praxen je Wohnhaus, die nächsten Häuser an der Ladenzeile danach (eigene Wahl WD41)
 GZ_AERZTE = 5             # Brandenburg 2001: 141 angestellte Ärzte in 31 Zentren ≈ 4,5, aufgerundet (Dt. Ärzteblatt 43/2001); angestellt, zusätzlich zu den Praxen
 belegt = {p['haus'] for p in praxen}                                     # ein Haus, eine Praxis (außer Ärztehaus der Platte)
-nicht_gesetzt = []
 LG = json.load(open('art/karte3/lage.json'))
 kh = next(s_ for s_ in LG['sonderflaechen'] if s_['n'] == 'Krankenhaus'); kx0, ky0, kx1, ky1 = kh['ring']
 # Zufahrt: Mitte des Gehwegs an der Plattenstraße auf der Krankenhausseite – Punkt auf der Gehwegkante (Fassung 8d: auf die Kante projiziert, nicht nur in ihrer Höhe)
@@ -111,7 +98,7 @@ for art_, kb, je_ew_, abst_, kern_anteil in ARTEN_N2:
             h = rnd.choices(kand, weights=[h['bw'] for h in kand])[0]
             neu_p(h, 'Praxis im 1. Obergeschoss'); belegt.add(h['id'])
 # AUSBAU-D Ende
-aus = dict(stand='29.11.2026, AUSBAU-D Paket D6 (Auftrag 2026-11-29-1537-stadtdesign); Lauf 5 (30.11.2026, Paket N2): Zahn-, Fachärzte, Gesundheitszentrum', quelle='tools/karte3/aerzte_d.py; wirtschaft.json, gehwege.json, spurnetz.json, laeden.json, lage.json',
+aus = dict(stand='29.11.2026, AUSBAU-D Paket D6 (Auftrag 2026-11-29-1537-stadtdesign); Lauf 5 (30.11.2026, Pakete N2 und N3, Fassung 8e): Zahn-, Fachärzte, Gesundheitszentrum, Hausärzte nach Zufall', quelle='tools/karte3/aerzte_d.py; wirtschaft.json, gehwege.json, laeden.json, lage.json, stadt-haeuser/haeuser.json',
            je_ew=JE_EW, soll=gesamt, soll_n2=soll_n2, nicht_gesetzt=nicht_gesetzt, praxen=praxen)
 json.dump(aus, open('art/karte3/aerzte-d.json', 'w'), ensure_ascii=False, indent=0)
 for a_ in ('arzt', 'zahnarzt', 'facharzt', 'poliklinik'):

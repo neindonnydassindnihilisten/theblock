@@ -1,9 +1,9 @@
 # Kurzstand Spur D „Stadtdesign“ (Fassung 5, 30.11.2026, Lauf 5 – Nachtauftrag, Stand 01:5x)
 
-Zweig `claude/ausbau-stadt` (abgezweigt von `f9005ac`). Aufträge `2026-11-29-1537-stadtdesign` (Lauf 1–2), `-1957-antworten-d` (Lauf 3), `-2105-rundgang-d` (Lauf 4), **`2026-11-30-0105-nacht-d` (Lauf 5, Nachtauftrag 00:31: offene Punkte, Fragen nach Vorschlag)**, System `stadtdesign`. Sperre `auto-lauf-d.json`, Wahlen `wahlen-d.md` (WD1–WD43), Lehren `lehren-d.md` (LD1–LD19). Bauzettel: `-versorgung-ab.md` (Verbindungsplan), `-banken-`, `-lebensmittel-`, `-wachen-`, `-villen-`, `-aerzte-`, `-wohngebiet-`, `-antworten-`, `-rundgang-ab.md`, **`-fachhandel-ab.md`, `-fachaerzte-ab.md` (Lauf 5)**. Daten heute: **Fassung 8 (Läden) / 8c (Ärzte)**.
+Zweig `claude/ausbau-stadt` (abgezweigt von `f9005ac`). Aufträge `2026-11-29-1537-stadtdesign` (Lauf 1–2), `-1957-antworten-d` (Lauf 3), `-2105-rundgang-d` (Lauf 4), **`2026-11-30-0105-nacht-d` (Lauf 5, Nachtauftrag 00:31: offene Punkte, Fragen nach Vorschlag)**, System `stadtdesign`. Sperre `auto-lauf-d.json`, Wahlen `wahlen-d.md` (WD1–WD44), Lehren `lehren-d.md` (LD1–LD19). Bauzettel: `-versorgung-ab.md` (Verbindungsplan), `-banken-`, `-lebensmittel-`, `-wachen-`, `-villen-`, `-aerzte-`, `-wohngebiet-`, `-antworten-`, `-rundgang-ab.md`, **`-fachhandel-ab.md`, `-fachaerzte-ab.md`, `-hausaerzte-ab.md` (Lauf 5)**. Daten heute: **Fassung 8 (Läden) / 8e (Ärzte)**.
 
 ## Antwort auf die Frage des Projektinhabers („sinnvoll platziert?“)
-Vorher nein; jetzt (gemessen mit `pruef_versorgung.py`, Fußweg auf dem Gehwegnetz, Fassung 8c, 81 842 Bewohner):
+Vorher nein; jetzt (gemessen mit `pruef_versorgung.py`, Fußweg auf dem Gehwegnetz, Fassung 8e, 81 842 Bewohner):
 | Art | vorher (f9005ac) | jetzt | Soll (Quelle) |
 |---|---|---|---|
 | Banken | 3 | 34 (halber Weg 802 → 182 m) | ≥ 33 (Ost 2000: 1 je 2 455) |
@@ -20,22 +20,24 @@ Vorher nein; jetzt (gemessen mit `pruef_versorgung.py`, Fußweg auf dem Gehwegne
 | Wachen | 1 | 2 (zweite nur Daten) | 2 |
 | Zellen ohne Halteplatz | 33 | 0 | 0 |
 | Grundschulen | 0 | 0 | 22 → Karten-Chat |
-Läden 327 → 478 offene (493 mit leeren und Betrieben). `pruef_versorgung`: **2 Befunde** (Grundschulen; Eckladen Ostvorstadt 3/4 – Frage i), Selbsttest 15/15. Fachärzte je 1 000 Bewohner in Ringen um den Markt 1,12 / 0,64 / 0,65 / 0 (SB10).
+Läden 327 → 478 offene (493 mit leeren und Betrieben). `pruef_versorgung`: **2 Befunde** (Grundschulen; Eckladen Ostvorstadt 3/4 – Frage i), Selbsttest 17/17. Fachärzte je 1 000 Bewohner in Ringen um den Markt 1,01 / 0,64 / 0,72 (SB10: innerster Ring am dichtesten; zweiter Ring steigt – offen); Praxen bis 30 m vom Viertelrand 4/41, 6/46, 12/55 (Bewohner 16,8 %); mit anderer Praxis unter 20 m 1/41, 0/46, 3/55.
 
 ## Schlussstand (Lauf 5, laufend fortgeschrieben)
 **Fertig und geprüft in Lauf 5**
 - **N1 Fachhandel nach Dichte** (Fassung 8): Fleischer 13 → 22 (Zeile D7 am Ende von `VERSORGUNG_D`, frühere Kennungen gleich: L001–L484 unverändert); erster Bau 5 Befunde L23 (Fleischer neben Eckläden) → Fleischer halten 150 m zu Eckläden; L1–L26 0, Gegenproben alle, `pruef_d_gleich` 0 (Hauptspieldatei sha1 3af4500c… unverändert). Kaufkraft 91 Tage: Fleischer 0 in Not, nach auswärts 31,3 → 30,3 Mio. DM, in Not 52 von 478 (`kaufkraft-fassung8.txt`). Optiker, Buchläden: Quelle und Messung, nichts gebaut.
-- **N2 Zahn-, Fachärzte, Gesundheitszentrum** (Fassung 8c, nur Daten in `aerzte-d.json`, kein Kern liest sie): zwei Runden zweiter Prüfer (17 + 18 Befunde) → Praxen im Obergeschoss jedes Wohnhauses nach Weg, Fachärzte 30 % Altstadt, Platte ≤ 4 je Haus, Gesundheitszentrum an der Krankenhauszufahrt; Hausarztpraxen A01–A46 unverändert.
+- **N2 Zahn-, Fachärzte, Gesundheitszentrum** (Fassung 8d, nur Daten in `aerzte-d.json`, kein Kern liest sie): drei Runden zweiter Prüfer (17 + 18 + 12 Befunde) → Praxen im Obergeschoss jedes Wohnhauses mit ≥ 2 Geschossen per Zufall nach Bewohnern (gierige Regeln machten Gruppen, Gitter, Paare – LD19), Fachärzte 30 % Altstadt ohne Mindestabstand, Platte ≤ 4 je Haus, Gesundheitszentrum an der Krankenhauszufahrt (Plattenstraße).
+- **N3 Hausärzte nach derselben Regel** (Fassung 8e, WD44, ersetzt die Lage aus WD22): Ketten an den Grenzstraßen 15/41 → 4/41; zweiter Prüfer 9 Befunde (u. a. Zufall je Viertel neu gesät) behoben.
 - **Fragen g–m nach Vorschlag entschieden** (unten, WD38–WD43).
-- Probe `dist/der-block-karte3-probe-d.html` (Fassung 8c): 205 Sprungpunkte, neu „Test: Stadt – Fleischer [Platzhalter] (neu, Lauf 5)“, „– Zahnarztpraxis (nur Daten)“, „– Facharztpraxis (nur Daten)“, „– Gesundheitszentrum (ehemalige Poliklinik, nur Daten)“.
+- Probe `dist/der-block-karte3-probe-d.html` (Fassung 8e): 205 Sprungpunkte, neu „Test: Stadt – Fleischer [Platzhalter] (neu, Lauf 5)“, „– Zahnarztpraxis (nur Daten)“, „– Facharztpraxis (nur Daten)“, „– Gesundheitszentrum (ehemalige Poliklinik, nur Daten)“.
 **Offen mit Grund (zweiter Prüfer N1/N2)**
 - Fleischer neben Bank/Supermarkt (L488–L491, 14–33 m): Bündel an der Hauptlage aus demselben Rechenweg (Gewinn an Weg); in echt liegen Nahversorger an Hauptstraßen beieinander (SB10, A26), eine Zahl dazu fehlt – kippbar.
 - Keine Fleischer an Wohnstraßen-Ecken (die gehören den Eckläden, WD27) und 150 m zu Eckläden (sonst bräche L23) – eigene Wahl WD38; die Häufung knapp über 150 m (L488 152 m) folgt daraus.
 - Bahnhofsviertel ohne Fleischer (8 560 Bewohner): neue Läden dort ändern die Häuser (LD8) – Karten-Chat, Auftrag 3.
-- Hausarztpraxen (Lauf 1, WD22) behalten die Hauptstraßen-Pflicht; ihre Ketten an den Grenzstraßen der Nordvorstadt sind offen (Zahn-/Fachärzte haben sie nicht mehr).
+- Fachärzte: im zweiten Ring um den Markt (1 000–1 500 m) je Bewohner leicht dichter als im ersten (0,72 gegen 0,64) – Rundung je Viertel; Zahnärzte je Bewohner in Platte Ost und Hafenvorstadt 0,7 gegen 0,6 (Rundung).
+- Ärztehäuser mit mehreren Praxen in früheren Poliklinik-Gebäuden gibt es außerhalb der Platte nicht (keine Quelle gelesen) – kippbar.
 - Zahlen ohne Quelle (eigene Wahl, kippbar): 80 m gleicher Art, 30 % Kern, 4 Praxen je Haus in der Platte, Mitte der Zufahrt, 150 m Fleischer.
 - **Quellenbefund:** dieselbe Tabelle HGZ-3/93 Brandenburg nennt Bekleidung 945 (WD16/WD26 nutzen 1 190) und Schuhe 425 (dort 357); 1 190 und 195 stammen laut Rechercheur aus dem Schwesterheft HGZ-1/93 (nach Unternehmen gezählt), 357 fand er dort nicht. Bekleidung/Schuhe sind Antwort d – nicht geändert; Schuhe nach HGZ-3 wären 1 je 5 980 (14 statt 12).
-**Weiter offen (älter):** „arm“ auch in unsanierten Altbauten; gleiche Läden des Bestands dicht (Getränke L228/L230 73 m; Apotheken L084/L085 84 m – Spur D ändert den Bestand nicht); Leerstand 3 % ohne Quelle; nichts am Stadtrand; Banken am Markt 59–71 m; `frei_kand` nimmt „Meile“-Nebenstraßen von der Obergrenze aus.
+**Weiter offen (älter):** „arm“ auch in unsanierten Altbauten – **nicht gebaut**: Karte 3 kennt keinen Zustand der Häuser (`viertel-karte3.md`: „Zustands-Stufen je Gebiet (Vorschlag folgt)“ – Design; Immobilien sind Spur A), also gibt es keine Daten, welches Haus unsaniert ist (WD45); gleiche Läden des Bestands dicht (Getränke L228/L230 73 m; Apotheken L084/L085 84 m) – **bleibt** (WD45: der Bestand von 342 Läden bleibt gleich, sonst rücken Kennungen und Häuser aller Kerne; Apotheken nahe beieinander gibt es in Innenstädten); Leerstand 3 % ohne Quelle; nichts am Stadtrand; Banken am Markt 59–71 m; `frei_kand` nimmt „Meile“-Nebenstraßen von der Obergrenze aus.
 
 ## Für den Projektinhaber zum Kippen (Fragen nach Vorschlag entschieden, 30.11., kippbar)
 - **(g) Obergrenze für kurze Nebenstraßen:** nein, 12 bleibt (Antwort b). Gemessen: genau 1 Wohnstraße liegt über 4 je 100 m („Nordvorstadt, Nebenstraße 18“, 61 m, 3 Läden: Waschsalon und Schuhreparatur des Bestands, Eckladen L473) – Läden an beiden Enden einer kurzen Querstraße sind normal. Kippen: Grenze 4 je 100 m auch für Wohnstraßen (verschiebt L473).
@@ -74,7 +76,7 @@ Keine Prüfung wurde gelockert (F56). Zahlen, die sich verschieben: Läden 478 o
 
 ## Befehle
 - Ganze Kette (Lauf 4: 10 min): `python3 tools/karte3/stadt.py --aus <arb>/stadt-d.html`, dann `wirtschaft_daten.py`, `npc_daten.py`, `npc2_daten.py`, `geld_orte.py`, `polizei_daten.py`, `polizei2_daten.py`, `node tools/karte3/oepnv_daten.cjs`, `node tools/karte3/tram_daten.cjs`, `aerzte_d.py` – Rückgabewert je Schritt (LD4). `laeden.py --aus <ordner>` allein: 5 min.
-- Ärzte allein (Lauf 5): `python3 tools/karte3/aerzte_d.py` (liest wirtschaft.json, gehwege.json, spurnetz.json, laeden.json, lage.json; 1 s).
+- Ärzte allein (Lauf 5): `python3 tools/karte3/aerzte_d.py` (liest wirtschaft.json, gehwege.json, laeden.json, lage.json, stadt-haeuser/haeuser.json; 1 s; fester Zufallsstrang, byte-gleich).
 - Messen: `pruef_laeden.py art/karte3/stadt-haeuser/laeden.json [--gegenprobe]`, `pruef_versorgung.py [--selbsttest]`, `pruef_d_gleich.py`, `node tools/karte3/mess_kaufkraft_d.cjs 91`.
 - Probe: `GAMEDESIGN=1 AUSBAU_D=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json <arb> --aus dist/der-block-karte3-probe-d.html`; Ladetest aus einem Arbeitsordner `node /home/claude/theblock/test/karte3-lade.cjs <datei>`.
 - Wer `laeden.py` neu laufen lässt, braucht `art/karte3/versorgung-nachfrage.json` (eingefroren, WD4).

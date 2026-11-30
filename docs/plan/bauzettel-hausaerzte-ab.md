@@ -22,5 +22,9 @@ Wie `bauzettel-fachaerzte-ab.md` (liest wirtschaft.json, gehwege.json, laeden.js
 2. Kein Kern liest die Hausärzte (Annahme 1 aus `bauzettel-fachaerzte-ab.md`, grep).
 3. Zahn- und Fachärzte werden danach gesetzt und sehen die neuen Hausarzt-Häuser (ein Haus, eine Praxis) – ihre Lage ändert sich mit (gemessen: Paare 1/46, 3/55; Rand 8/46, 9/55).
 
-## Ergebnis (Fassung 8e)
-Rand bis 30 m: Hausärzte 15/41 → 8/41, Zahnärzte 8/46, Fachärzte 9/55 (Bewohner 16,8 %); Paare unter 20 m 1/46, 3/55; Fachärzte in Ringen 1,06 / 0,64 / 0,69; Versorgung 2 Befunde (alt); Selbsttest 17/17.
+## Ergebnis (Fassung 8e, nach zweitem Prüfer N3)
+Erster Bau: Zufall je Viertel neu gesät (Prüfer N3 Befund 1) – behoben: ein Strang für alle Viertel; fehlende Plätze in `nicht_gesetzt` (Befund 4); Prüfung Paare für alle drei Arten und jede Nachbarpraxis (Befund 3); Kommentare, `stand`, `quelle`, toter Code (`an_strasse`, `spurnetz.json`) bereinigt (Befund 6).
+Rand bis 30 m: Hausärzte 15/41 → 4/41, Zahnärzte 6/46, Fachärzte 12/55 (Bewohner 16,8 %); mit einer anderen Praxis unter 20 m: 1/41, 0/46, 3/55; westlichste 70 m der Stadt 2 von 159 Praxen (Bewohner 1,8 %; Befund 2); Weg Hausarzt 150/291 m; Fachärzte in Ringen 1,01 / 0,64 / 0,72 (zweiter Ring steigt – offen, kippbar); Versorgung 2 Befunde (alt); Selbsttest 17/17.
+
+## Zweiter Prüfer N3 (30.11., 01:5x, Fassung 8e erster Bau)
+9 Befunde, „Baureif: nein“ (Feld `pruefer_n3`): 1, 3, 4, 6–8 behoben; 2 nach dem Strang-Fix gemessen (2/159 am Stadtrand); 5 als eigene Wahl in WD41 benannt, Ärztehäuser in früheren Poliklinik-Gebäuden außerhalb der Platte nicht gebaut (keine Quelle gelesen); 9 Text in WD42 berichtigt.

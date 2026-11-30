@@ -1,4 +1,4 @@
-Fassung 8e (Lauf 5, 30.11.2026; Läden Fassung 8, Ärzte N2+N3) – PRÜFUNG VERSORGUNG (tools/karte3/pruef_versorgung.py) – Bewohner 81842
+Fassung 8e (Lauf 5, 30.11.2026; Läden Fassung 8, Ärzte N2+N3 nach Prüfer N3) – PRÜFUNG VERSORGUNG (tools/karte3/pruef_versorgung.py) – Bewohner 81842
 Bewohner je Viertel: Nordvorstadt 31076, Ostvorstadt 14382, Altstadt 13198, Bahnhofsviertel 8560, Hafenvorstadt mit der Meile 5638, Platte Ost 5479, Platte West 3509
 
 Art             Zahl  Soll min Soll Ziel  Weg 50%  Weg 90%   Weg max  je Viertel
@@ -7,7 +7,7 @@ automat           47        38        38      168      374       807  Altstadt 9
 post              13        12        17      272      511       807  Altstadt 2, Nordvorstadt 5, Ostvorstadt 2, Bahnhofsviertel 1, Hafenvorstadt 1, PlatteW 1, PlatteO 1
 lebensmittel      24         8        24      221      414       759  Altstadt 2, Nordvorstadt 11, Ostvorstadt 5, Bahnhofsviertel 0, Hafenvorstadt 2, PlatteW 1, PlatteO 2
 apotheke          18        16        21      263      495       807  Altstadt 4, Nordvorstadt 7, Ostvorstadt 4, Bahnhofsviertel 0, Hafenvorstadt 1, PlatteW 1, PlatteO 1
-arzt              46        46        46      148      303       804  Altstadt 7, Nordvorstadt 18, Ostvorstadt 8, Bahnhofsviertel 5, Hafenvorstadt 3, PlatteW 2, PlatteO 3
+arzt              46        46        46      150      291       804  Altstadt 7, Nordvorstadt 18, Ostvorstadt 8, Bahnhofsviertel 5, Hafenvorstadt 3, PlatteW 2, PlatteO 3
 wache              2         2         2      756     1224      1775  
 telefon          160       160       165        –        –         –  
 haltestelle       36         –         –      323      712      1083  
@@ -19,7 +19,7 @@ reisebuero        14        13        13        –        –         –  Alts
 fleischer         22        15        37        –        –         –  Altstadt 4, Nordvorstadt 10, Ostvorstadt 4, Bahnhofsviertel 0, Hafenvorstadt 2, PlatteW 1, PlatteO 1
 buchladen          4         4         4        –        –         –  Altstadt 2, Nordvorstadt 0, Ostvorstadt 2, Bahnhofsviertel 0, Hafenvorstadt 0, PlatteW 0, PlatteO 0
 optiker            4         –         –        –        –         –  Altstadt 2, Nordvorstadt 0, Ostvorstadt 2, Bahnhofsviertel 0, Hafenvorstadt 0, PlatteW 0, PlatteO 0
-zahnarzt          52        52        52      145      296       804  Altstadt 8, Nordvorstadt 20, Ostvorstadt 9, Bahnhofsviertel 5, Hafenvorstadt 4, PlatteW 2, PlatteO 4
+zahnarzt          52        52        52      144      293       804  Altstadt 8, Nordvorstadt 20, Ostvorstadt 9, Bahnhofsviertel 5, Hafenvorstadt 4, PlatteW 2, PlatteO 4
 facharzt          60        60        60        –        –         –  Altstadt 18, Nordvorstadt 19, Ostvorstadt 9, Bahnhofsviertel 5, Hafenvorstadt 4, PlatteW 2, PlatteO 3
 poliklinik         1         1         2        –        –         –  Altstadt 0, Nordvorstadt 1, Ostvorstadt 0, Bahnhofsviertel 0, Hafenvorstadt 0, PlatteW 0, PlatteO 0
 
@@ -29,10 +29,10 @@ Weg je Viertel (Median / 90 % / max, Meter Fußweg):
   post         Altstadt 258/456/618 · Nordvorstadt 253/406/613 · Ostvorstadt 224/360/534 · Bahnhofsviertel 429/635/723 · Hafenvorstadt 246/413/490 · PlatteW 459/777/807 · PlatteO 500/686/772
   lebensmittel Altstadt 276/411/519 · Nordvorstadt 195/340/533 · Ostvorstadt 173/263/368 · Bahnhofsviertel 354/442/500 · Hafenvorstadt 161/251/325 · PlatteW 336/658/687 · PlatteO 381/672/759
   apotheke     Altstadt 225/385/509 · Nordvorstadt 257/410/570 · Ostvorstadt 175/346/515 · Bahnhofsviertel 463/583/640 · Hafenvorstadt 237/419/537 · PlatteW 411/777/807 · PlatteO 498/714/781
-  arzt         Altstadt 147/230/312 · Nordvorstadt 130/234/444 · Ostvorstadt 120/224/341 · Bahnhofsviertel 149/248/341 · Hafenvorstadt 180/288/360 · PlatteW 393/774/804 · PlatteO 499/691/753
+  arzt         Altstadt 147/230/312 · Nordvorstadt 133/226/387 · Ostvorstadt 136/242/339 · Bahnhofsviertel 155/240/323 · Hafenvorstadt 135/233/331 · PlatteW 388/774/804 · PlatteO 472/691/753
   wache        Altstadt 771/1014/1189 · Nordvorstadt 773/1091/1349 · Ostvorstadt 549/907/1116 · Bahnhofsviertel 286/419/580 · Hafenvorstadt 1015/1320/1471 · PlatteW 1352/1669/1698 · PlatteO 1337/1679/1775
   haltestelle  Altstadt 428/699/805 · Nordvorstadt 352/864/1083 · Ostvorstadt 356/587/822 · Bahnhofsviertel 172/255/323 · Hafenvorstadt 225/389/539 · PlatteW 387/694/724 · PlatteO 368/684/780
-  zahnarzt     Altstadt 143/255/383 · Nordvorstadt 128/255/415 · Ostvorstadt 133/212/312 · Bahnhofsviertel 144/247/326 · Hafenvorstadt 150/224/264 · PlatteW 388/774/804 · PlatteO 397/649/738
+  zahnarzt     Altstadt 143/255/383 · Nordvorstadt 126/242/383 · Ostvorstadt 139/216/295 · Bahnhofsviertel 131/234/315 · Hafenvorstadt 152/235/322 · PlatteW 388/774/804 · PlatteO 376/649/738
 
 Läden je 1 000 Bewohner (offene Läden, 478): Altstadt 9.4, Nordvorstadt 5.0, Ostvorstadt 4.7, Bahnhofsviertel 2.0, Hafenvorstadt mit der Meile 8.9, Platte West 3.4, Platte Ost 3.3
 Eckläden (Zahl/Soll): Altstadt 3/3 · Nordvorstadt 8/8 · Ostvorstadt 3/4 · Hafenvorstadt 1/1
