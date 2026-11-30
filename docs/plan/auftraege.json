@@ -29636,6 +29636,102 @@
     }
    },
    "fehlt": "A7b–d (Taxi fahren, Lieferfahrer, Bus/Bahn) brauchen den Verkehr von Spur B – Zusammenführ-Lauf; GL3/GL4 der Geld-Leiter bleiben rot (E1 nach Vorschlag, kippbar)"
+  },
+  {
+   "id": "2026-11-30-1110-ausbau-a",
+   "zeit": "2026-11-30 11:10",
+   "eingetragen": "30.11.2026, 11:10",
+   "wortlaut": "Antworten des Projektinhabers zum Kippen (30.11.2026, 07:0x, Auswahl im Chat zu kurzstand-a.md Abschnitt 8): (1) Kurier vom Kiosk (E6, ~500 DM je echte Stunde, bester sauberer Weg, 5 × Anstellung): „Weniger Lohn“ – „Etwa auf das Doppelte einer Anstellung (rund 200 DM je Stunde)“ → als nächstes Stück mit Prüfung zuerst: Lohn des Kuriers so senken, dass er gemessen bei etwa 200 DM je echte Stunde liegt (Runden 3 je Spieltag bleiben), Gegenproben, Geld-Leiter nachmessen, Wahl „vom Projektinhaber entschieden, 30.11.“. (2) Waschen über Immobilien (E2): „So lassen (Vorschlag)“ – als „vom Projektinhaber bestätigt, 30.11.“ in die Wahlen. Trag beides als Auftrag in auftraege.json ein. Laufende Gegenproben fertig laufen lassen, dann (1).",
+   "okay": {
+    "wortlaut": "Etwa auf das Doppelte einer Anstellung (rund 200 DM je Stunde)",
+    "zeit": "30.11.2026, 07:0x"
+   },
+   "bezug": "2026-11-30-0558-ausbau-a",
+   "deutung": "AUSBAU-A, Lauf 20 (11:08). Die Antworten erreichten die Spur erst nach dem Ende von Lauf 19 (Sperre „fertig“ 11:05). Nach 11:00 kein neues Stück: nur eintragen (Auftrag, Wahlen, Kurzstand); (1) bleibt offen für den Zusammenführ-Lauf oder den nächsten Lauf der Spur A. Kein Code geändert. Ohne Feld „system“, weil in diesem Lauf nichts gebaut wird; der Lauf, der (1) baut, trägt einen eigenen Auftrag mit System „arbeit“, Start, Pflichtfragen und Lesenachweis.",
+   "status": "teilweise",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Beides als Auftrag in auftraege.json eingetragen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/auftraege.json",
+       "enthaelt": [
+        "2026-11-30-1110-ausbau-a"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "(2) E2 Waschen über Immobilien als „vom Projektinhaber bestätigt, 30.11.“ in die Wahlen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-a.md",
+       "enthaelt": [
+        "vom Projektinhaber bestätigt, 30.11."
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-a.md",
+       "enthaelt": [
+        "vom Projektinhaber bestätigt, 30.11.: „So lassen“"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Laufende Gegenproben fertig laufen lassen (Lauf 19: Geld-Leiter mit dem Kurier, Gegenproben 12/12)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-a.md",
+       "enthaelt": [
+        "Gegenproben 12/12"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "(1) Prüfung zuerst: Messung Kurier etwa 200 DM je echte Stunde (Ausgangswert ~480)",
+     "status": "offen",
+     "fehlt": "nicht gebaut – Antwort kam nach Bauende (Lauf 19 endete 11:05, ab 11:00 kein neues Stück); als erster Punkt in kurzstand-a.md Abschnitt 9 Punkt 0"
+    },
+    {
+     "nr": 5,
+     "text": "(1) Lohn des Kuriers senken, Runden 3 je Spieltag bleiben",
+     "status": "offen",
+     "fehlt": "nicht gebaut (wie Nr. 4)"
+    },
+    {
+     "nr": 6,
+     "text": "(1) Gegenproben Kurier und Kurier-Gesamt, Geld-Leiter nachmessen",
+     "status": "offen",
+     "fehlt": "nicht gebaut (wie Nr. 4)"
+    },
+    {
+     "nr": 7,
+     "text": "(1) Wahl „vom Projektinhaber entschieden, 30.11.“ in die Wahlen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-a.md",
+       "enthaelt": [
+        "vom Projektinhaber entschieden, 30.11."
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }
