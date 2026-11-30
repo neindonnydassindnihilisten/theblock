@@ -17,3 +17,6 @@ OK   B2 jeder Punkt jeder Platte trägt (Zufall, auch dicht am Rand innen)
 OK   B3 außen an der Empore (zur Halle hin) trägt nichts mehr als 1 cm
        außen an jeder Emporenkante 3 cm daneben: kein Boden auf Emporenhöhe
 ERGEBNIS: 2 von 3 Prüfungen grün
+
+# Nachtrag 07:0x: B4 (Empore ganz begehbar) vor der Behebung am Stand 36da8f1 + B1:
+ROT  B4 … kesselhaus: 31.2 m² Empore frei, aber von der Treppe nicht zu erreichen (Mitte 664.6 | 1244.4)

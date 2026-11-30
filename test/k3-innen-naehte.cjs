@@ -8,8 +8,9 @@ const ROOT = path.join(__dirname, '..'), arg = process.argv.slice(2), still = ar
 const KERN = arg.includes('--kern') ? path.resolve(arg[arg.indexOf('--kern') + 1]) : path.join(ROOT, 'src/k3/innen.js');
 const DATEN = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/karte3/innen/innen-daten.json'), 'utf8'));
 // Sollwerte (eigene Tabelle, F66): Abtastung längs jeder Naht alle 2 cm, quer dazu ±5 mm; Fall = Boden mehr als 5 cm unter der Platte; Zufallspunkte je Platte
-const SOLL = { schritt: .02, quer: [-.005, -.002, -.001, 0, .001, .002, .005], fall: .05, aussen: .01, zufall: 4000, rand: .008, min_naehte: 10 };
-const PRUEF = ['B1 an jeder Naht zweier Bodenplatten (und Treppe–Platte) trägt der Boden', 'B2 jeder Punkt jeder Platte trägt (Zufall, auch dicht am Rand innen)', 'B3 außen an der Empore (zur Halle hin) trägt nichts mehr als 1 cm'];
+const SOLL = { tasche: 25, r_figur: .38, hart_plus: .2, schritt: .02, quer: [-.005, -.002, -.001, 0, .001, .002, .005], fall: .05, aussen: .01, zufall: 4000, rand: .008, min_naehte: 10 };
+const PRUEF = ['B1 an jeder Naht zweier Bodenplatten (und Treppe–Platte) trägt der Boden', 'B2 jeder Punkt jeder Platte trägt (Zufall, auch dicht am Rand innen)', 'B3 außen an der Empore (zur Halle hin) trägt nichts mehr als 1 cm',
+  'B4 die Empore ist ganz begehbar: jeder freie Punkt oben ist von der Treppe aus zu erreichen (eigene Kollision; Lauf 3, selbst gefunden)'];
 const ERG = []; const pruef = (n, ok, info) => { ERG.push(ok); if (!still) console.log((ok ? 'OK   ' : 'ROT  ') + n + (info && info.length ? '\n       ' + info.slice(0, 12).join('\n       ') : '')); if (!ok && still) console.log('ROT: ' + n); };
 const ende = () => { const n = ERG.filter(Boolean).length; console.log('ERGEBNIS: ' + n + ' von ' + ERG.length + ' Prüfungen grün'); process.exit(n === ERG.length ? 0 : 1); };
 process.on('uncaughtException', e => { console.log('ROT: Absturz der Prüfung (' + String(e && e.message).split('\n')[0] + ')'); process.exit(1); });
@@ -54,4 +55,25 @@ for (const r of DATEN.raeume) {
 pruef(PRUEF[0], !f1.length && naehte >= SOLL.min_naehte, f1.length ? [f1.length + ' Stellen ohne Boden'].concat(f1) : [naehte + ' Nähte abgetastet (alle ' + SOLL.schritt * 100 + ' cm, quer ±5 mm), überall Boden'].concat(info.filter(s => !s.endsWith(': 0 Nähte'))));
 pruef(PRUEF[1], !f2.length, f2.length ? [f2.length + ' Punkte ohne Boden'].concat(f2) : ['je Platte ' + SOLL.zufall + ' Zufallspunkte, ein Viertel davon höchstens ' + SOLL.rand * 1000 + ' mm vom Rand: überall Boden']);
 pruef(PRUEF[2], !f3.length, f3.length ? f3 : ['außen an jeder Emporenkante 3 cm daneben: kein Boden auf Emporenhöhe']);
+// B4 (Lauf 3): beim Bau der Wege fiel auf, dass der rechte Umlauf der Empore eine eigene Insel war – das Geländer lief über die Nähte der Platten (die Vereinigung der Platten hatte
+// dieselben Keile wie in B1). Eigene Flutung auf 0,1 m an Emporenhöhe von der Treppe aus; was frei ist und nicht erreicht wird, ist ein Fehler (Taschen unter 0,25 m² in Ecken erlaubt).
+{ const f = []; let n = 0, erreicht = 0;
+  const hart = k => k.art === 'wand' || k.art === 'treppe' || (k.art !== 'gelaender' && k.y1 - k.y0 >= 1.6);
+  for (const r of DATEN.raeume.filter(q => q.treppen.length && q.boeden.some(b => b.ebene > 0))) {
+    const t = r.treppen[0], yE = t.y1, E = r.boeden.filter(b => b.ebene > 0 && Math.abs(b.y - yE) < .05), K = r.koerper.filter(k => !(k.y1 < yE + .35 || k.y0 > yE + 2)).map(k => ({ p: k.p, rr: SOLL.r_figur + (hart(k) ? SOLL.hart_plus : 0) }));
+    const auf = (x, z) => E.some(b => imPoly(x, z, b.p) || randAbst(x, z, b.p) <= .01), frei = (x, z) => auf(x, z) && !K.some(k => imPoly(x, z, k.p) || randAbst(x, z, k.p) < k.rr);
+    const xs = E.flatMap(b => b.p.map(p => p[0])), zs = E.flatMap(b => b.p.map(p => p[1])), h = .1, xa = Math.min(...xs) - .2, za = Math.min(...zs) - .2, nx = Math.ceil((Math.max(...xs) - xa) / h) + 3, nz = Math.ceil((Math.max(...zs) - za) / h) + 3;
+    const F = new Uint8Array(nx * nz); for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) if (frei(xa + i * h, za + j * h)) { F[i * nz + j] = 1; n++; }
+    // Start: am Kopf der Treppe 0,7 m auf die Empore
+    const sx = t.a[0] + t.d[0] * (t.l + .7), sz = t.a[1] + t.d[1] * (t.l + .7); let s0 = -1, bd = 9; for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) if (F[i * nz + j]) { const d = Math.hypot(xa + i * h - sx, za + j * h - sz); if (d < bd) { bd = d; s0 = i * nz + j; } }
+    if (s0 < 0 || bd > .5) { f.push(r.id + ': kein freier Punkt am Kopf der Treppe'); continue; }
+    const seen = new Uint8Array(nx * nz), st = [s0]; seen[s0] = 1;
+    while (st.length) { const u = st.pop(), i = Math.floor(u / nz), j = u % nz; erreicht++;
+      for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) { const a = i + di, b = j + dj; if ((!di && !dj) || a < 0 || b < 0 || a >= nx || b >= nz) continue; const v = a * nz + b; if (!F[v] || seen[v]) continue;
+        if (!frei(xa + (i + a) * h / 2, za + (j + b) * h / 2)) continue; seen[v] = 1; st.push(v); } }
+    // nicht erreichte freie Zellen in Gruppen
+    const g = new Uint8Array(nx * nz); for (let u = 0; u < nx * nz; u++) { if (!F[u] || seen[u] || g[u]) continue; let m = 0, cx = 0, cz = 0; const q = [u]; g[u] = 1;
+      while (q.length) { const w = q.pop(), i = Math.floor(w / nz), j = w % nz; m++; cx += xa + i * h; cz += za + j * h; for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) { const a = i + di, b = j + dj; if (a < 0 || b < 0 || a >= nx || b >= nz) continue; const v = a * nz + b; if (F[v] && !seen[v] && !g[v]) { g[v] = 1; q.push(v); } } }
+      if (m > SOLL.tasche) f.push(r.id + ': ' + (m * h * h).toFixed(1) + ' m² Empore frei, aber von der Treppe nicht zu erreichen (Mitte ' + (cx / m).toFixed(1) + ' | ' + (cz / m).toFixed(1) + ')'); } }
+  pruef(PRUEF[3], !f.length && n > 1000, f.length ? f : [n + ' freie Punkte auf der Empore, ' + erreicht + ' von der Treppe aus erreicht, keine größere Insel']); }
 ende();

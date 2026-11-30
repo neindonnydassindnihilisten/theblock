@@ -45,6 +45,10 @@ SOLL = {
     'l_verkauf': 'Laden, Verkaufsraum: Tresen mit Kasse (oranger Kasten), zwei Vitrinen mit Auslage (gelb), Regal links (seine Auslage nur als Daten), Kundenplätze (grün), hinter dem Tresen Platz für das Personal (blau); der stille Alarm sitzt unter dem Tresen (nur Daten). Tür zum Hinterzimmer hinten rechts.',
     'l_hinten': 'Laden, Hinterzimmer: Tresorplatz (rot) in der Ecke, Lagerplatz, Tisch, Regal. Durch die Tür nach vorn in den Verkaufsraum.',
     'l_iso': 'Laden in Sicht 5 (isometrisch): Decke weg, Wände bei Fußhöhe + 2,6 m abgeschnitten.'}
+SOLL.update({     # AUSBAU-E Lauf 3: Behebung des zweiten Prüfers N4a/N5
+    'k_naht': 'Kesselhaus, Empore: du stehst genau auf der Naht zweier Emporenplatten, an der die Figur vorher 6 m tief durchfallen konnte (Befund 14). Lauf im Zickzack über die Naht hin und her – du bleibst oben.',
+    'k_treppe_oben': 'Kesselhaus, oben an der Treppe (Sicht 2): dreh dich mit der Maus einmal ganz herum. Rückt die Kamera an Wange oder Wand, hebt sie sich weich (0,6 s) über den Kopf und schaut von oben auf die Figur; '
+                     'vorher blieb sie hier am Kopf, weil die Empore daneben als Decke galt (Befund 3). Geh rückwärts an eine Wand: kein Sprung der Kamera.'})
 
 
 def daten(D, K):

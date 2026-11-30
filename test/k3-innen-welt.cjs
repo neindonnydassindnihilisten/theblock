@@ -7,7 +7,8 @@
 'use strict';
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
-const SOLL = { orte: 26, schnitt_ueber: 2.6, tuer_aussen_m: 1.6, dt: 1 / 30, r_figur: 0.38 };
+// Lauf 3: zwei Sprungpunkte mehr (Naht der Empore, oben an der Treppe) – 28
+const SOLL = { orte: 28, schnitt_ueber: 2.6, tuer_aussen_m: 1.6, dt: 1 / 30, r_figur: 0.38 };
 (async () => {
   const datei = process.argv[2] || path.join(ROOT, 'dist/der-block-karte3-probe-e.html');
   const KERN = fs.readFileSync(path.join(ROOT, 'src/k3/innen.js'), 'utf8'), DATEN = fs.readFileSync(path.join(ROOT, 'art/karte3/innen/innen-daten.json'), 'utf8');
@@ -27,7 +28,7 @@ const SOLL = { orte: 26, schnitt_ueber: 2.6, tuer_aussen_m: 1.6, dt: 1 / 30, r_f
     const neu = s.orte.filter(o => o[1] === 'Neu zum Testen'), innen = s.orte.filter(o => o[0].startsWith('Test: Innen – '));
     if (innen.length !== SOLL.orte || innen.some(o => o[1] !== 'Neu zum Testen') || neu.length !== innen.length) w.push('Sprungpunkte: ' + innen.length + ' „Test: Innen – …“, ' + neu.length + ' in „Neu zum Testen“');
     pr('W0 Ladetest (lädt ohne Fehler, Kern und Daten gleich, Sprungpunkte)', w, ['geladen, Kern = src/k3/innen.js, Daten gleich, ' + innen.length + ' Sprungpunkte in „Neu zum Testen“']);
-    if (w.length) { await b.close(); console.log('ERGEBNIS: 0 von 7 – Abbruch nach W0'); process.exit(1); }
+    if (w.length) { await b.close(); console.log('ERGEBNIS: 0 von 8 – Abbruch nach W0'); process.exit(1); }
   }
   // Hilfen in der Seite: gehen mit dem Motor (schritt + Bodenhöhe wie zeichne), Sprung über den Namen
   await p.evaluate(() => {
@@ -125,6 +126,19 @@ const SOLL = { orte: 26, schnitt_ueber: 2.6, tuer_aussen_m: 1.6, dt: 1 / 30, r_f
     if (iso.raum !== LA.id) w.push('Sicht 5: nicht in den Laden gekommen'); else if (Math.abs(iso.gier - g0) > 1e-9 || iso.modus !== 4) w.push('Sicht 5 dreht beim Türdurchgang (' + iso.gier.toFixed(3) + ' statt ' + g0.toFixed(3) + ')');
     await p.evaluate(() => sicht(1));
     pr('W6 drinnen kein Einsteigen, Passanten sehen die Straße, Sicht 5 ohne Drehung', w, ['einAus drinnen ohne Wirkung, blockiert ohne Höhe draußen frei, Sicht 5 durch die Ladentür ohne Drehung']); }
+  // W7 (Lauf 3, Befunde 14 und 3 des zweiten Prüfers): an der Naht zweier Emporenplatten im Zickzack über die Naht – nie tiefer als die Empore;
+  // oben an der Treppe in Sicht 2 in 8 Richtungen je 40 Bilder: wo die Kamera gehoben ist, liegt sie über dem Scheitel und nicht in der Empore, mindestens eine Richtung hebt sich
+  { const w = []; const yE = KH.ebenen[1].y, dk = KH.empore_dicke || 0;
+    await p.evaluate(() => __t.hin('Test: Innen – Kesselhaus Empore an der Naht'));
+    const start = await p.evaluate(() => __t.zust()); if (Math.abs(start.y - yE) > .01) w.push('Sprungpunkt nicht auf der Empore: ' + start.y);
+    const log = await p.evaluate(() => { const L = []; const g0 = Math.atan2(-0.163, -0.987); for (let k = 0; k < 8; k++) L.push(...__t.geh(.5, g0 + (k % 2 ? .5 : -.5) + (k >= 4 ? Math.PI : 0))); return L; });
+    const tief = log.filter(q => q[2] < yE - .01); if (tief.length) w.push(tief.length + ' Bilder unter der Empore an der Naht, z. B. (' + tief[0].slice(0, 3).map(v => v.toFixed(3)).join(' | ') + ')');
+    await p.evaluate(() => __t.hin('Test: Innen – Kesselhaus oben an der Treppe'));
+    const K = await p.evaluate(() => { const A = []; const y = steht; for (let k = 0; k < 8; k++) { kam.modus = 1; kam.gier = k * Math.PI / 4 + .1; kam.neig = -.08; for (let i = 0; i < 40; i++) zeichne(1 / 30); A.push({ nah: !!window.__innenNah, eye: eye.slice(), y }); } return A; });
+    let hoch = 0; for (const q of K) { if (!q.nah) continue; hoch++; if (q.eye[1] < q.y + 1.6 + .7 - 1e-6) w.push('gehoben nur auf ' + (q.eye[1] - q.y).toFixed(2) + ' m');
+      if (KH.boeden.some(bb => bb.ebene > 0 && q.eye[1] >= bb.y - dk - .3 && q.eye[1] <= bb.y + .3 && imPoly(q.eye[0], q.eye[2], bb.p))) w.push('Kamera in der Empore (' + q.eye.map(v => v.toFixed(2)).join(' | ') + ')'); }
+    if (!hoch) w.push('oben an der Treppe in keiner Richtung gehoben');
+    pr('W7 Lauf 3: Naht der Empore trägt, Kamera oben an der Treppe (Motor)', w, [log.length + ' Bilder im Zickzack über die Naht, immer auf ' + yE.toFixed(2) + ' m; oben an der Treppe in ' + hoch + ' von 8 Richtungen gehoben, über dem Scheitel und nicht in der Empore']); }
   await b.close();
   const n = erg.filter(e => e[1]).length; console.log('ERGEBNIS: ' + n + ' von ' + erg.length + ' Weltprüfungen grün'); process.exit(n === erg.length ? 0 : 1);
 })();

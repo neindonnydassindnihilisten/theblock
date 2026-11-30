@@ -2,14 +2,23 @@
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os'), { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..'), KERN = fs.readFileSync(path.join(ROOT, 'src/k3/innen.js'), 'utf8'), TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'innen-weg-'));
-const FAELLE = [
-  ['W2', 'Wände sperren nicht', k => k.replace('const sperrt = (x, z, y) => { for (const k of r.k) {', 'const sperrt = (x, z, y) => { for (const k of []) {')],
-  ['W5', 'Stufe beliebig hoch (auf die Empore springen)', k => k.replace('if (b === null || b > ay + .6 || b < ay - 1.5) return null; return b; };', 'if (b === null) return null; return b; };')],
+const FAELLE = [   // Lauf 3: neu gefasst für das Netz (die Ersätze von N5 treffen den neuen Code nicht mehr)
+  ['W2', 'Körper sperren im Netz nicht (Spielraum fest)', k => k.replace('if (d < sp[c * KM + q]) sp[c * KM + q] = d; } } }', '} } }')],
+  ['W2', 'harte Körper nur mit Radius 0,38 (W7 vergessen)', k => k.replace('for (const k of r.k) { const rr = k.hart ? RF + R.wand_plus : RF, w = rr + SPM;', 'for (const k of r.k) { const rr = RF, w = rr + SPM;')],
+  ['W2', 'Kantenmitte nie geprüft', k => k.replace('if (Math.max(sp[c * KM + q], sp[c2 * KM + q2]) < L / 2 + 1e-6) {', 'if (false) {')],
   ['W2', 'Glätten ohne Prüfung', k => k.replace('const yy = strecke(roh[i], roh[j]); if (yy !== null && Math.abs(yy - roh[j][2]) < .02) break;', 'break;')],
-  ['W2', 'gerade Linie statt Weg', k => k.replace('      const out = [roh[0]]; let i = 0;', '      return [[von[0], von[1], y0], [nach[0], nach[1], nach[2]]]; const out = [roh[0]]; let i = 0;')],
-  ['W3', 'Ziel bis 3 m daneben', k => k.replace('if (nahZiel(bx_, bz_) > (flaeche ? .7 : 1.5)', 'if (nahZiel(bx_, bz_) > (flaeche ? 3 : 1.5)').replace('if (d < (flaeche ? .6 : h * .75)', 'if (d < (flaeche ? 2.9 : h * .75)')],
-  ['W4', 'Ziel im Leeren angenommen', k => k.replace('if (nahZiel(bx_, bz_) > (flaeche ? .7 : 1.5) || Math.abs(by_ - nach[2]) > .6) return null;', '')],
-  ['W1', 'Diagonale ohne Eckprüfung und nur halbe Suche', k => k.replace('while (H.length && n++ < 400000)', 'while (H.length && n++ < 50)')],
+  ['W5', 'Stufe beliebig hoch (auf die Empore springen)', k => k.replace('if (y2 > y + .6 || y2 < y - 1.5 || sp[c2 * KM + q2] < 0) return -1;', 'if (sp[c2 * KM + q2] < 0) return -1;')],
+  ['W3', 'Fläche: davor statt darin (Befund 4)', k => k.replace('const drin = kand.filter(k => k[0] === 0); (drin.length ? drin : kand).forEach(k => ziel.add(k[1]));', 'kand.forEach(k => ziel.add(k[1]));')],
+  ['W3', 'Umweg (Schätzung zehnfach, gierig)', k => k.replace('return Math.hypot(Math.max(0, ga - x, x - gb), Math.max(0, gc - z, z - gd)); };', 'return 10 * Math.hypot(Math.max(0, ga - x, x - gb), Math.max(0, gc - z, z - gd)); };')],
+  ['W3', 'Möbel-Zugang 1,5 m weit', k => k.replace('const rand = fl ? .7 : 1.5, kand = [];', 'const rand = fl ? 1.5 : 1.5, kand = [];')],
+  ['W4', 'unmögliche Ziele über alle Inseln (langsam, Weg ins Leere)', k => k.replace("if (sp[u] < 0 || insel[u] !== I || Math.abs(hy[u] - ny) >= .6) continue;", "if (sp[u] < 0 || Math.abs(hy[u] - ny) >= .6) continue;").replace('const rand = fl ? .7 : 1.5, kand = [];', 'const rand = fl ? .7 : 600, kand = [];')],
+  ['W6', 'Weg hängt von der Reihenfolge ab (Netz wird beim zweiten Mal anders)', k => k.replace("this._netze = this._netze || {}; if (this._netze[r.id]) return this._netze[r.id];", "this._netze = this._netze || {}; if (this._netze[r.id]) { this._netze[r.id].sp[0] = -1; this._mal = (this._mal || 0) + 1; if (this._mal % 2) this._netze[r.id].sp.forEach((v, i, A) => { if (v < .02) A[i] = -1; }); return this._netze[r.id]; }")],
+  ['W6', 'langsam (Netz bei jeder Anfrage neu)', k => k.replace("this._netze = this._netze || {}; if (this._netze[r.id]) return this._netze[r.id];", "this._netze = {};")],
+  ['W7', 'wegZu nimmt die längste', k => k.replace('if (!best || L < best.L - 1e-9) best = { id: s.id, weg: w, L }; }', 'if (!best || L > best.L + 1e-9) best = { id: s.id, weg: w, L }; }')],
+  ['W7', 'Belegung nicht beachtet', k => k.replace("if (s.zweck !== zweck || belegt.has(s.id)) continue;", "if (s.zweck !== zweck) continue;")],
+  ['W8', 'Start im Körper: null (kein Ausweichen)', k => k.replace('if (!vonDabei) s0 = knoten(von[0], von[1], y0, .6); if (s0 < 0) return null;', 'if (!vonDabei) return null;')],
+  ['W8', 'Ziel ohne Höhe: NaN', k => k.replace("const ny = Number.isFinite(nach[2]) ? nach[2] : (this.boden(nach[0], nach[1], y0) ?? y0);", "const ny = nach[2];")],
+  ['W1', 'Suche bricht nach 50 Knoten ab', k => k.replace("while (H.length) { const [, u] = pop(); if (zu.has(u)) continue; zu.add(u);", "while (H.length && zu.size < 50) { const [, u] = pop(); if (zu.has(u)) continue; zu.add(u);")],
 ];
 let ok = 0; const aus = [];
 FAELLE.forEach(([soll, name, f], i) => { const k = f(KERN); if (k === KERN) { aus.push('KAPUTT  ' + name + ': Ersatz trifft nicht'); return; }

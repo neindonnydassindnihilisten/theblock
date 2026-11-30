@@ -123,7 +123,9 @@ def kesselhaus(H, hoehe):
     innen_ = umriss.buffer(-d, join_style=2)                                       # Empore endet an der Innenseite der Wände (auch an der Fase des Flügels)
     def _gross(g): return max(getattr(g, 'geoms', [g]), key=lambda x: x.area)
     eflaechen = [_gross(Polygon(quad(P, f['s'][0], f['s'][1], f['q'][0], f['q'][1])).intersection(innen_)) for f in EM['flaechen']]
-    E = unary_union(eflaechen).buffer(0)
+    # AUSBAU-E Lauf 3: die Flächen stoßen nur in Gleitkomma aneinander – ohne Schließen blieb die Vereinigung in drei Teilen, und das Geländer lief über die Nähte
+    # (der rechte Umlauf war von der Treppe aus nicht zu erreichen; Prüfung test/k3-innen-naehte.cjs B4). Schließen um 1 cm mit spitzen Ecken.
+    E = unary_union(eflaechen).buffer(.01, join_style=2).buffer(-.01, join_style=2).buffer(0)
     # Treppe allgemein: Fuß „von“, Kopf „nach“ (im Rahmen s, q), Breite; Rechteck in der Welt
     tr = V['treppen'][0]; fu = np.array(P(*tr['von'])); ko = np.array(P(*tr['nach'])); tl = float(np.linalg.norm(ko - fu)); td = (ko - fu) / tl; tq = np.array([-td[1], td[0]]); hb = tr['breite'] / 2
     TRE = lambda t0, t1, q0, q1: [tuple(fu + td * t0 + tq * q0), tuple(fu + td * t1 + tq * q0), tuple(fu + td * t1 + tq * q1), tuple(fu + td * t0 + tq * q1)]
@@ -464,6 +466,10 @@ def sprungpunkte(R):
     p = P(49.65, 11.8); out.append(dict(id='k_empore', n='Test: Innen – Kesselhaus Empore, Wohnbereich (Blick auf den Lagerplatz)', x=p[0], z=p[1], blick=bl(-rx, -rz), ebene_y=K_['ebenen'][1]['y']))
     p = P(43.0, 0.6); out.append(dict(id='k_iso', n='Test: Innen – Kesselhaus isometrisch (Sicht 5)', x=p[0], z=p[1], blick=bl(ax, az), sicht=4))
     p = P(43.0, 0.6); out.append(dict(id='k_oben', n='Test: Innen – Kesselhaus von oben (Sicht 1, Dach blendet aus)', x=p[0], z=p[1], blick=bl(ax, az), sicht=0))
+    # Lauf 3 (Behebung des zweiten Prüfers N4a/N5): die Naht zweier Emporenplatten, an der die Figur durchfiel (Befund 14), und oben an der Treppe, wo die Kamera am Kopf blieb (Befund 3)
+    # Naht: Mitte der gemeinsamen Kante der Platten hinten links (dort fiel die Figur, 653,90 | 1257,02 liegt 0,27 m am Geländer und ist kein Standplatz); oben an der Treppe: 0,8 m hinter ihrem Kopf auf der Empore
+    out.append(dict(id='k_naht', n='Test: Innen – Kesselhaus Empore an der Naht zweier Platten (Lauf 3: kein Fall)', x=653.783, z=1257.740, blick=bl(-0.163, 0.987), ebene_y=K_['ebenen'][1]['y']))
+    s_ = t_['l'] + .8; out.append(dict(id='k_treppe_oben', n='Test: Innen – Kesselhaus oben an der Treppe (Lauf 3: Kamera hebt sich, Sicht 2)', x=t_['a'][0] + t_['d'][0] * s_, z=t_['a'][1] + t_['d'][1] * s_, blick=bl(*t_['d']), ebene_y=K_['ebenen'][1]['y'], sicht=1))
     vor = (Tl['x'] + Tl['n'][0] * 3, Tl['z'] + Tl['n'][1] * 3)
     out.append(dict(id='l_tuer', n='Test: Innen – Laden vor der Tür (Schnitt hinein, %s)' % (L_['laden_name'] or L_['laden']), x=vor[0], z=vor[1], blick=bl(-Tl['n'][0], -Tl['n'][1])))
     ro = L_['rahmen']; W_ = lambda uu, vv: (ro['O'][0] + ro['u'][0] * uu + ro['v'][0] * vv, ro['O'][1] + ro['u'][1] * uu + ro['v'][1] * vv)
