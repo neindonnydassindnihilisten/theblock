@@ -14,7 +14,7 @@
   ✔ N13 Bus (Kern-Wagen) statt Sattelzug – 18 Fälle wie N1, der lange Wagen mit typ „bus“: 0 Berührungen, Kern 0 · ohne Regel 12 mit Berührung
   ✔ N14 Beide stehen nebeneinander: einer fährt (Regel 8) – 48 Fälle (12/4,4 m, beide stehen ohne Berührung, 60 s): 0-mal kommt einer nicht 10 m weiter · Schritte mit Berührung 57 (ohne Regel 346, höchstens so viele)
   ✔ N15 Langer Wagen wartet vor dem Knick und fährt an: der Nachbar hält nicht in seinem Weg (B1h) – 633 Fälle (mindestens 60): 0 Berührungen, Kern 0, 0 kommen nicht 10 m weiter · ohne Regel 171 Fälle mit Berührung
-Gegenproben (37), unveränderter Kern im selben Modus: ROT: „“ (leer – richtig)
+Gegenproben (38), unveränderter Kern im selben Modus: ROT: „“ (leer – richtig)
   ✔ M1 Regel aus (keiner gibt nach) – rot: N1,N2,N7
   ✔ M2 der Vordere gibt nach statt des Hinteren – rot: N3
   ✔ M3 nur wer selbst lang ist, gibt nach – rot: N1,N2
@@ -34,7 +34,7 @@ Gegenproben (37), unveränderter Kern im selben Modus: ROT: „“ (leer – ric
   ✔ M20 höchstens 3 m/s² (reicht spät nicht) – rot: N7
   ✔ M21 ohne Rangfolge bei gleicher Lage (beide geben nach) – rot: N10
   ✗ M22 steht der Hintere, gibt der Vordere trotzdem nicht nach – bleibt grün
-  ✗ M23 der andere nur bremsend vorausgesagt – bleibt grün
+  ✔ M23 der andere nur bremsend vorausgesagt – rot: N10,N11
   ✔ M32 der Hintere schneller werdend statt gleich schnell – rot: N8
   ✔ M33 kein Lösen nach Regel 8 (beide warten für immer) – rot: N14
   ✔ M34 Regel 8 ohne Geduld (fährt sofort) – rot: N11
@@ -52,5 +52,6 @@ Gegenproben (37), unveränderter Kern im selben Modus: ROT: „“ (leer – ric
   ✔ MH7 bleibt nicht hinter der Nase des stehenden Vorderen – rot: N5,N15
   ✔ MH9 keine Suche ohne Puffer (wer schon im Puffer ist, hält mit 9 m/s²) – rot: N8
   ✗ MH10 Halten hinter der Nase sofort statt ab halt_b – bleibt grün
-ERGEBNIS: 14 von 15 Prüfungen, Gegenproben 30 von 37 rot (NICHT rot: M22 steht der Hintere, gibt der Vordere trotzdem nicht nach; M23 der andere nur bremsend vorausgesagt; M38 gleich lang gewartet nur genau gleich; MH2 Anfahren des Vorderen nur 4 s voraus; MH5 steht der Hintere, gibt der Vordere schon bei der Zugabe nach; MH6 Regel 8 auch gegen einen, der auf den Gegenverkehr wartet; MH10 Halten hinter der Nase sofort statt ab halt_b)
+  ✔ MH11 MH2, MH5, MH6 und MH10 zusammen – rot: N5
+ERGEBNIS: 14 von 15 Prüfungen, Gegenproben 32 von 38 rot (NICHT rot: M22 steht der Hintere, gibt der Vordere trotzdem nicht nach; M38 gleich lang gewartet nur genau gleich; MH2 Anfahren des Vorderen nur 4 s voraus; MH5 steht der Hintere, gibt der Vordere schon bei der Zugabe nach; MH6 Regel 8 auch gegen einen, der auf den Gegenverkehr wartet; MH10 Halten hinter der Nase sofort statt ab halt_b)
 RC 1
