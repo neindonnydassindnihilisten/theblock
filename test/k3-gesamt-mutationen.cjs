@@ -23,7 +23,9 @@ module.exports = [
   ['Q10 Lackierer ändert das Auto nicht', 'gesamt.js', 'T.auto.farbe = f % farben;', 'T.auto.farbe = T.auto.farbe;'],
   ['Q11 Auto nicht an Polizei II', 'gesamt.js', 'auto: () => (T.auto ? { id: T.auto.id, farbe: T.auto.farbe } : null),', 'auto: () => null,'],
   ['Q12 Bestochene schweigen nicht (schweigt nicht verbunden)', 'gesamt.js', 'schweigt: m => !!(T.N2 && T.N2.schweigt(m.benannt || T.N2.id_von(m.nr)))', 'schweigt: m => false'],
-  ['Q13 pleiter Laden gilt als offen', 'gesamt.js', "offen: id => { const s = T.Be && T.Be.S && T.Be.S.get(id); return !s || s.stand === 'offen'; }", 'offen: id => true'],
+  // AUSBAU-B Anfang (Lauf 15, 30.11.): Q13 mit dem Rest der Zeile – seit B8 (Autohändler) steht dieselbe Prüfung „offen“ zweimal in gesamt.js, Q13 fand seine Stelle nicht mehr; Bedeutung unverändert
+  ['Q13 pleiter Laden gilt als offen', 'gesamt.js', "offen: id => { const s = T.Be && T.Be.S && T.Be.S.get(id); return !s || s.stand === 'offen'; }, regeln: { farben }", 'offen: id => true, regeln: { farben }'],
+  // AUSBAU-B Ende
   ['Q14 Taxistand rückt im Blick nach', 'taxi.js', '(b === undefined || b === \'fest\' || b === STAND) && !this.sichtbar(p))', '(b === undefined || b === \'fest\' || b === STAND))'],
   // zweiter Prüfer Lauf 15 (grüne Varianten, am Code durchgedacht) und die Berichtigung in zurueck()
   ['Q15 Puffer nach dem Abräumen am Endhalt doppelt', 'oepnv.js', "        if (K.halte[b.halt].ende) { b.puffer = (b.halt === 0 ? b.runde - K.plan.U : b.runde) + ':' + b.halt; b.puffer_d = 0; } }", '        }'],

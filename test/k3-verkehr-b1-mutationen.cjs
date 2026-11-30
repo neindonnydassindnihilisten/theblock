@@ -6,7 +6,7 @@
 // Fassung 3 (Lauf 3, 28.11.2026): D = B1c (Freigabe G13 genau, Vortritt, G12 auf dem Weg) und B1d (Parkverbot). Fünftes Feld: die Prüfungen, die die Mutation fangen sollen (nur sie laufen).
 'use strict';
 const ERZ = 'if (this.V.imBlickBei(q.s.id, pos, L_, sicht)) continue;', WEG = 'if (this.V.imBlick(a, sicht)) continue;', R18 = '!(this.o.sichtbar && this.imBlick(a, this.o.sichtbar))';
-const STEH = '(d > 120 && a.steht > 5 && !amRot)', RASTER = 'const n = Math.max(1, Math.ceil(2 * k.hl / UMRISS_M)), P = [];', LAENGS = 'const t = -k.hl + 2 * k.hl * i / n;';
+const STEH = '(d > 120 && a.steht > 5 && !amRot)', RASTER = 'const n = Math.max(1, Math.ceil(2 * k.hl / UMRISS_M)), P = [];', LAENGS = 'const t = -k.hl + 2 * k.hl * i / n; for (const q of [-k.hb, k.hb]) P.push(';   // Lauf 15: mit dem Rest der Zeile – seit B1g (Lauf 11) steht der erste Teil auch in ggZone, A09/A10 fanden ihre Stelle nicht mehr
 const PARK = 'if (park && this.V.imBlickKasten(park.x, park.y, park.a, PARK_L, PARK_B, sicht)) continue;';
 const G6 = "if (andere.nachlauf) for (const x of andere.nachlauf) if (!x.fort && this.heckIm(x, andere) < sDort + 1.0) { this.grund = 'G6'; return false; }";
 const HER1 = 'merke(this, a, s.id);\n            a.seg = nb.id;', HER2 = 'merke(this, a, s.id); (s.nachlauf';
@@ -25,8 +25,8 @@ module.exports = [
   ['A06 Entfernen (Blase) fragt nur die Nase (Stand vor B1a)', 'verkehr.js', WEG, 'if (sicht(q)) continue;', 'V1,V2,V3,V4,V6,V7,V11'],
   ['A07 Blase entfernt nie', 'verkehr.js', WEG, 'if (true) continue;', 'V1,V2,V3,V4,V6,V7,V11'],
   ['A08 Umriss nur aus den vier Ecken (keine Punkte dazwischen)', 'verkehr.js', RASTER, 'const n = 1, P = [];', 'V1,V2,V3,V4,V6,V7,V11'],
-  ['A09 Umriss ohne die hintere Hälfte', 'verkehr.js', LAENGS, 'const t = k.hl * i / n;', 'V1,V2,V3,V4,V6,V7,V11'],
-  ['A10 Umriss ohne die vordere Hälfte', 'verkehr.js', LAENGS, 'const t = -k.hl * i / n;', 'V1,V2,V3,V4,V6,V7,V11'],
+  ['A09 Umriss ohne die hintere Hälfte', 'verkehr.js', LAENGS, 'const t = k.hl * i / n; for (const q of [-k.hb, k.hb]) P.push(', 'V1,V2,V3,V4,V6,V7,V11'],
+  ['A10 Umriss ohne die vordere Hälfte', 'verkehr.js', LAENGS, 'const t = -k.hl * i / n; for (const q of [-k.hb, k.hb]) P.push(', 'V1,V2,V3,V4,V6,V7,V11'],
   ['A11 Regel 18 fragt nur die Nase (Stand vor B1a)', 'verkehr.js', R18, '!(this.o.sichtbar && this.o.sichtbar(this.lage(a)))', 'V1,V2,V3,V4,V6,V7,V11'],
   ['A12 Regel 18 greift nie', 'verkehr.js', 'if (a.warten > 45 && a.haengt > 45 && !(this.o.sichtbar && this.imBlick', 'if (a.warten > 4500 && a.haengt > 4500 && !(this.o.sichtbar && this.imBlick', 'V1,V2,V3,V4,V6,V7,V11'],
   ['A13 Regel 18 schon nach 40 s', 'verkehr.js', 'if (a.warten > 45 && a.haengt > 45 && !(this.o.sichtbar && this.imBlick', 'if (a.warten > 40 && a.haengt > 40 && !(this.o.sichtbar && this.imBlick', 'V1,V2,V3,V4,V6,V7,V11'],
@@ -61,9 +61,10 @@ module.exports = [
   ['C04 Freigabe sieht das Heck im Nachlauf nicht (Stand vor B1b)', 'verkehr.js', G6, '', 'V8,V9,V10,V14'],
   ['C05 Freigabe: Heck sperrt nur bis 3 m vor dem Konfliktpunkt', 'verkehr.js', G6, G6.replace('sDort + 1.0', 'sDort - 3.0'), 'V8,V9,V10,V14'],
   ['C06 Freigabe: wer einmal im Nachlauf war, sperrt für immer', 'verkehr.js', [G6, PFLEGE], [G6.replace('this.heckIm(x, andere) < sDort + 1.0', 'true'), 'bs.nachlauf = bs.nachlauf.filter(x => !x.fort);'], 'V8,V9,V10,V14'],
-  ['C07 Hintermann sieht das Heck im Nachlauf nicht (Stand vor B1b)', 'verkehr.js', 'if (hk < 12) { const g = basis + hk;', 'if (false) { const g = basis + hk;', 'V8,V9,V10,V14'],
-  ['C08 Hintermann sieht das Heck erst 5 m tief in der Spur', 'verkehr.js', 'if (hk < 12) { const g = basis + hk;', 'if (hk < -5) { const g = basis + hk;', 'V8,V9,V10,V14'],
-  ['C09 Hintermann: Heck 6 m zu weit vorn gerechnet', 'verkehr.js', 'if (hk < 12) { const g = basis + hk;', 'if (hk < 12) { const g = basis + hk + 6;', 'V8,V9,V10,V14'],
+  // Lauf 15 (30.11.): C07–C09 auf die Stelle seit B1g (Lauf 11, d0048fb: „&& basis + hk + x.l > 0.5“) nachgeführt – sie fanden ihre Stelle nicht mehr und zählten nicht; Bedeutung unverändert
+  ['C07 Hintermann sieht das Heck im Nachlauf nicht (Stand vor B1b)', 'verkehr.js', 'if (hk < 12 && basis + hk + x.l > 0.5) { const g = basis + hk;', 'if (false) { const g = basis + hk;', 'V8,V9,V10,V14'],
+  ['C08 Hintermann sieht das Heck erst 5 m tief in der Spur', 'verkehr.js', 'if (hk < 12 && basis + hk + x.l > 0.5) { const g = basis + hk;', 'if (hk < -5 && basis + hk + x.l > 0.5) { const g = basis + hk;', 'V8,V9,V10,V14'],
+  ['C09 Hintermann: Heck 6 m zu weit vorn gerechnet', 'verkehr.js', 'if (hk < 12 && basis + hk + x.l > 0.5) { const g = basis + hk;', 'if (hk < 12 && basis + hk + x.l > 0.5) { const g = basis + hk + 6;', 'V8,V9,V10,V14'],
   ['C10 Heck beim Spurwechsel auch auf der Linie davor versetzt', 'verkehr.js', 'if (a.quer && a.d >= a.l) { const k = a.quer.t / 1.5; h =', 'if (a.quer) { const k = a.quer.t / 1.5; h =', 'V8,V9,V10,V14'],
   ['C11 Heck beim Spurwechsel gar nicht versetzt', 'verkehr.js', 'if (a.quer && a.d >= a.l) { const k = a.quer.t / 1.5; h =', 'if (false) { const k = a.quer.t / 1.5; h =', 'V8,V9,V10,V14'],
   ['C12 vor der ältesten Linie nach vorn statt nach hinten', 'verkehr.js', 'const st = lage(s.L, 0); return { x: st.x + Math.cos(st.w) * d, y: st.y + Math.sin(st.w) * d };', 'const st = lage(s.L, 0); return { x: st.x - Math.cos(st.w) * d, y: st.y - Math.sin(st.w) * d };', 'V8,V9,V10,V14'],
