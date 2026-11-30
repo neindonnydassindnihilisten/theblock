@@ -29431,6 +29431,47 @@
     }
    },
    "fehlt": "A7 (Konflikte mit Spur B, nach Anweisung im Zusammenführ-Lauf); volle Gegenproben Spielstand und Geld-Leiter, Probe und Ladetest laufen noch"
+  },
+  {
+   "id": "2026-11-30-0558-ausbau-a",
+   "zeit": "2026-11-30 05:58",
+   "eingetragen": "30.11.2026, 05:58",
+   "system": "arbeit",
+   "wortlaut": "Lauf 19 der geplanten Aufgabe „THE BLOCK Ausbau A – Geld und Aufstieg“ (übernommen nach Limit: Herzschlag von Lauf 18 war 03:17). NACHTS WEITERARBEITEN (Projektinhaber 30.11.2026, 00:31: „Wir haben genug zu tun oder? Nachts bleibt nichts stehen?“; Auswahl „Offene Punkte abarbeiten (Vorschlag)“; Fragen „Nach Vorschlag entscheiden“). Solange A7 auf Spur B wartet (B-Sperre „läuft“): offene Punkte der Geld-Leiter und des Kurzstands nach Wichtigkeit; sobald B frei oder fertig ist, A7. Ab 11:00 kein neues Stück, bis 11:30 Schlussstand, dann Sperre „fertig“ mit „Spur A fertig“.",
+   "okay": {
+    "wortlaut": "Offene Punkte abarbeiten (Vorschlag)",
+    "zeit": "30.11.2026, 00:31"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "AUSBAU-A. Zuerst den nicht hochgeladenen bzw. nicht gemessenen Stand von Lauf 18 neu messen (A7a Kurier vom Kiosk: Prüfung, Gegenproben, Probe, Ladetest; Spielstand-Gegenproben voll; Gegenproben Geld-Leiter), dann A7a mit zweitem Prüfer fertig machen; danach offene Punkte des Kurzstands. Spur B steht auf „läuft“ (Herzschlag 03:21) – kein Merge.",
+   "status": "offen",
+   "anforderungen": [],
+   "vorab": {
+    "f1": "Daten: art/karte3/wirtschaft.json (Läden der Art kiosk, Häuser mit Bewohnern b > 0), art/karte3/gehwege.json (tueren, punkte), daten/preise.json kurier {je 12, mehr 2}, art/karte3/geld-orte.json; Probe-Spieldatei dist/der-block-karte3-probe-a.html; Zahl der Kioske und Ziele werden aus den Daten gemessen (K1), nicht angenommen.",
+    "f2": "Annahmen: (1) jeder offene Kiosk hat 6 Haustüren bis 400 m mit 30 m Abstand – K1 misst es an allen Kiosken (≥ 80 %); (2) der Topf der Bewohner hat sauberes Geld für den Lohn – K5 prüft den knappen Fall; (3) der Stand von Lauf 18 nach 03:17 ist unbekannt – alles neu messen statt aus dem Kurzstand übernehmen.",
+    "f3": "Ursache der offenen Punkte: Lauf 18 brach nach 03:17 am Limit ab, bevor Gegenproben, Probe, Ladetest und zweiter Prüfer von A7a liefen; darum zuerst messen (LA28: eingetragene Mutationen gelten erst nach dem Lauf).",
+    "f4": "Gemessen mit test/k3-kurier.cjs (K1–K7, 51 Gegenproben), test/k3-ausbau-a-welt.cjs (Ladetest), test/k3-stellen-einmal.cjs, test/k3-spielstand.cjs (121 Gegenproben), test/k3-geldleiter.cjs; Ausgangswert Kurier art/karte3/kurier-ausgangswert.txt (0/7).",
+    "f5": "Sprungpunkt „Test: A7a – Kurier vom Kiosk“ (Name aus der Probe nach dem Bau gesucht, F80) in „Neu zum Testen“ der Probe-Spieldatei der Spur; Zettel zeigt Ziel, Frist und Lohn; sieht der Projektinhaber nach dem Zusammenführen.",
+    "f6": "Kleinster Schritt: nur kurier.js und seine markierten Stellen (npc.js, gesamt.js, spielstand.js, welt3.py, Probe) fertig prüfen und nach dem zweiten Prüfer beheben; nicht angefasst: Hauptspieldatei, fahren.js, verkehr.js, welt_motor.html, alt/, Läden- und Stadtdaten von Spur D."
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Fragen an den Projektinhaber entscheidet die Spur nach Vorschlag: Wahl „nach Vorschlag, 30.11., kippbar“, gesammelt im Kurzstand unter „Für den Projektinhaber zum Kippen“.",
+     "regel": "Ganz gelesen (Abschnitte 1–5 und alle Nachträge bis 30.11., 00:31): A7 Kurier ohne Verkehr B weiterführen, Fragen nach Vorschlag, ab 11:00 nichts Neues."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Nichts hängt für immer:** Jeder Wartezustand hat ein Ende (Zeitgrenze, Ausweichplan, zuletzt Entfernen außer Sicht).",
+     "regel": "Abschnitt 2 gelesen: die Runde des Kuriers endet immer (Frist, aufgeben, Gewahrsam, Festnahme, Pleite) – K4/K5 messen jedes Ende."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**Kurier** vom Kiosk (6 Päckchen an Haustüren, jedes mit Zeitlimit, Lohn steigt)",
+     "regel": "Abschnitte 4, 8 und 12 gelesen: Kurier 6 Päckchen, Zeitlimit, Lohn steigt; Ruf als Leiter nennt Kurier 1 – im Bauzettel bewusst ohne Ruf (E3), zum Kippen notieren."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Ganz gelesen: zweiter Prüfer für A7a als Subagent, Befunde sind Fehler und werden behoben, eigene Fehlervarianten werden Gegenproben."
+    }
+   }
   }
  ]
 }
