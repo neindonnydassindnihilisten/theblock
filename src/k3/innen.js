@@ -48,10 +48,12 @@
 
   class Innen {
     constructor(daten, opt) {
+      // AUSBAU-E Lauf 4: Körper der Kollision mit fester Form (gleiche Felder, gleiche Reihenfolge) – die Daten tragen je nach Art andere Felder (name, ebene, innen, aussen);
+      // mit einer Form mehr wurde die Schleife in sperrt() mehrförmig und die Wege doppelt so langsam (gemessen: Kesselhaus → Sofa 205 → 380 ms)
       this.REGELN = Object.assign({}, REGELN, (opt && opt.regeln) || {});
       // hart: Wände und alles ab 1,6 m Höhe (auch jede Treppenwange: Stufe + 1 m ≥ 1,6 m) – Abstand wie an Wänden, sperrt die Kamera
       this.raeume = daten.raeume.map(r => {
-        kasten(r); r.k = r.koerper.map(k => kasten(Object.assign({}, k))); r.w = r.k.filter(k => k.art === 'wand'); r.k.forEach(k => { k.hart = k.art === 'wand' || (k.art !== 'gelaender' && k.y1 - k.y0 >= 1.6); }); r.kw = r.k.filter(k => k.hart);
+        kasten(r); r.k = r.koerper.map(k => kasten({ p: k.p, y0: k.y0, y1: k.y1, art: k.art, aussen: !!k.aussen, hart: false })); r.w = r.k.filter(k => k.art === 'wand'); r.k.forEach(k => { k.hart = k.art === 'wand' || (k.art !== 'gelaender' && k.y1 - k.y0 >= 1.6); }); r.kw = r.k.filter(k => k.hart);
         r.oben = r.dach; r.boeden.forEach(kasten); r.treppen.forEach(kasten);
         // AUSBAU-E Lauf 4 (N6a): Böden „aussen“ (Podest der Außentreppe) tragen auch außerhalb des Umrisses, ohne dass man drinnen ist; Kasten der Kollision über alle Körper
         r.aussen = r.boeden.filter(b => b.aussen); r.ka = Math.min(r.a, ...r.k.map(k => k.a)); r.kb = Math.min(r.b, ...r.k.map(k => k.b)); r.kc = Math.max(r.c, ...r.k.map(k => k.c)); r.kd = Math.max(r.d, ...r.k.map(k => k.d));

@@ -1,4 +1,4 @@
-Datei: /home/claude/theblock/dist/der-block-karte3-probe-e.html 12.31 MB, geladen in 7 s
+Datei: /home/claude/theblock/dist/der-block-karte3-probe-e.html 12.31 MB, geladen in 20 s
 OK   Z0 Ladetest (ohne Fehler, Sprungpunkt Außentreppe)
        geladen, Sprungpunkt 9
 OK   Z1 auf dem Podest stehen: Höhe bleibt 9.63, draußen

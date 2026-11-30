@@ -27303,12 +27303,12 @@
    "deutung": "AUSBAU-E Lauf 4. N6a: der Teil der Außentreppe, der zu Spur E gehört – Tür in der Flügelwand auf Emporenhöhe (6 m) in den Wohnbereich, das Podest auf 6 m als begehbares Außenstück im Kern (zählt nicht als drinnen), Geländer als Platzhalter-Kasten an den freien Kanten, Sprungpunkt. Die Läufe zwischen den Podesten bleiben beim Sonderbau (sonderbauten.py gehört nicht zu E, Bauzettel 15) – Auftrag an den Karten-Chat/Zusammenführ-Lauf. Gleiche Grenzen: nur INNEN=1, Hauptspieldatei byte-gleich. Ab 11:00 kein neues Stück.",
    "status": "offen",
    "vorab": {
-    "f1": "Daten: art/karte3/stadt-haeuser/haeuser.json (5101 Körper; Arten altbau 2087, platte 100, halle 43, schuppen 7; Läden u. a. kneipe 65, werkstatt 9, lager 7, boxkeller 3), gehwege.json (Türen, Kanten zum Gehweg), art/karte3/l3 (Höhe wie der Motor), die Vorlage laden-hinterzimmer.json aus Lauf 1. Je Vorlage wird ein echtes Haus passender Größe gewählt und gemessen (Bauzettel Abschnitt 8).",
-    "f2": "Annahmen im Bauzettel Abschnitt 8 „Annahmen“, je an den Daten geprüft (Hausgröße, Tür mit Kante zum Gehweg, Geschosshöhe, Straße vor dem Fenster).",
-    "f3": "Kein Fehler, Neubau. Ursache für die Mühe: laden() in innen_daten.py ist an eine Vorlage gebunden (Wände fest als Rechteck, eine Trennwand längs u) – darum erst der allgemeine Baukasten, dann die Vorlagen als reine Daten (gehört in den Generator, U2).",
-    "f4": "Prüfung test/k3-innen-vorlagen.cjs (V1–V8) vor dem Baukasten; Ausgangswert am Stand 1a7cd10: Vorlagen fehlen. Gegenprobe: der Laden aus dem Baukasten muss genau die Raumdaten von Lauf 1 ergeben (Vergleich), Mutationen der Daten und des Baukastens.",
-    "f5": "Bilder je Sicht in jeder neuen Vorlage (art/karte3/innen/vorlage-*.png) aus der Weltprüfung; vorher: die Häuser sind Punkte mit Tür. Der Projektinhaber sieht sie über „Test: Innen – …“ in der Probe.",
-    "f6": "Kleinster Schritt: eine Vorlage nach der anderen auf dem Baukasten, jede mit Prüfung grün hochgeladen. Nicht angefasst: Hauptspieldatei, welt_motor.html (Datei), fahren.js, verkehr.js, fremde Kerne, Stadtdaten und Generatoren, alt/."
+    "f1": "Daten: haeuser.json (Sonderbau Kesselhaus, Rolle treppe: 4 Stützen 3,63–12,63 m, drei Podeste 6,5 × 2,5 m auf 6,63/9,63/12,63 m), innen-daten.json (Empore 9,699 m, Fensterwand des Flügels q 15, Wohnbereich s 46,5–52,5).",
+    "f2": "Annahmen im Bauzettel 17 „Annahmen“ (Podest an der Wand, 7 cm Stufe, Stützen neben der Tür, 2,85 m Luft unter dem oberen Podest, Fenster frei), je gemessen.",
+    "f3": "Kein Fehler, Neubau. Ursache, warum nur ein Teil: die Läufe gehören zum Sonderbau (Bauzettel 15) – gehört in den Generator der Sonderbauten, nicht in E.",
+    "f4": "test/k3-innen-treppe.cjs vor dem Bau, Ausgangswert 1 von 7 (treppe-ausgangswert.txt); nach dem zweiten Prüfer 4 von 7 (treppe-ausgangswert-pruefer2.txt); Gegenproben 25 von 25; Welt Z0–Z4.",
+    "f5": "Bild aus Sicht der Figur: Sprungpunkt „Test: Innen – Kesselhaus Außentreppe oben“ (Podest, Blick auf die Tür) in der Probe; sieht der Projektinhaber mit Grafikkarte.",
+    "f6": "Kleinster Schritt: Tür + Podest ohne Läufe; nicht angefasst: sonderbauten.py, Häuser, Hauptspieldatei, Motor."
    },
    "gelesen": {
     "docs/plan/ausbau-1127.md": {
@@ -27389,7 +27389,8 @@
       }
      ]
     }
-   ]
+   ],
+   "pruefer_vorab": "Zweiter Prüfer N6a (Subagent, 10:08–10:14): 6 Befunde, siehe art/karte3/innen/pruefer2-n6a.txt und Bauzettel 17.1 (1, 4, 6a, 6b, 6d behoben; 2, 3, 5 offen mit Grund; 6c bewusst)."
   }
  ]
 }

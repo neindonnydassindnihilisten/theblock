@@ -1,11 +1,11 @@
 OK   K1 an der Wand: Kamera hebt sich, bleibt im Raum, unter der Decke, weg von Wänden, Figur im Bild
-       6430 Stellungen an Wänden: Kamera gehoben, im Raum, unter der Decke, Figur im Bild (davon 483 in zu niedrigen Räumen und 90 unter Türstürzen wie vorher am Kopf; 633 auf Empore und Treppe); 67378 freie Stellungen unverändert
+       6417 Stellungen an Wänden: Kamera gehoben, im Raum, unter der Decke, Figur im Bild (davon 483 in zu niedrigen Räumen und 90 unter Türstürzen wie vorher am Kopf; 623 auf Empore und Treppe); 67399 freie Stellungen unverändert
 OK   K2 sonst unverändert (frei, draußen, Schnitt-Raum gleich wie vorher)
-       draußen nie, frei nie gehoben (67378 freie Stellungen)
+       draußen nie, frei nie gehoben (67399 freie Stellungen)
 OK   K3 wiederholbar
        gleiche Eingabe, gleiche Kamera
 OK   K4 Folge im Lauf: kein zusätzlicher Sprung, nie in Wand oder Platte, kommt im Stand am Ziel an
-       5057 Läufe, 366714 Bilder: Sprünge über 0.3 m 111 mit, 146 ohne Heben; gehoben nie in Wand oder Empore (die Kamera des Motors ungehoben, wie vorher: 0 Bilder näher als 0.3 m); 3949 Läufe im Stand am Ziel
+       5057 Läufe, 366735 Bilder: Sprünge über 0.3 m 112 mit, 146 ohne Heben; gehoben nie in Wand oder Empore (die Kamera des Motors ungehoben, wie vorher: 0 Bilder näher als 0.3 m); 3950 Läufe im Stand am Ziel
 OK   K5 Prüfraum ohne Treppenwangen: Kamera an der Treppe nie in der Empore, Sicht nie durch die Empore
        2304 Stellungen auf und neben der Treppe ohne Wangen, 2263 gehoben: nie näher als 0.45 m an der Empore, Sicht frei
 OK   K6 nach einem Sprung im Raum (mit und ohne abbrechen): Kamera im Raum, keine Wand zwischen Kamera und Kopf (Lauf 3, zweiter Prüfer Befund 1)

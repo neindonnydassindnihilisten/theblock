@@ -1,4 +1,4 @@
-Datei: /home/claude/theblock/dist/der-block-karte3-probe-e.html 12.31 MB, geladen in 6 s
+Datei: /home/claude/theblock/dist/der-block-karte3-probe-e.html 12.31 MB, geladen in 19 s
 OK   Y0 Ladetest (lädt ohne Fehler, Räume gleich den Daten, Hülle ohne Kollision des Motors, Sprungpunkte)
        geladen, 2 nahtlose Räume gleich den Daten, Hülle je ein Körper mit k = 0, je vier Sprungpunkte
 OK   Y1 durch die Tür hinein (Motor, ohne Blende)

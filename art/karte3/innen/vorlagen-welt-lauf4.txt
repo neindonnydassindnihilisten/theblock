@@ -1,4 +1,4 @@
-Datei: /home/claude/theblock/dist/der-block-karte3-probe-e.html 12.31 MB, geladen in 7 s
+Datei: /home/claude/theblock/dist/der-block-karte3-probe-e.html 12.31 MB, geladen in 20 s
 OK   X0 Ladetest (lädt ohne Fehler, Räume und Proben gleich den Daten, Sprungpunkte)
        geladen, 4 Vorlagen-Räume gleich den Daten, je zwei Sprungpunkte
 OK   X1 Schnitt hinein an der Haustür (Motor)

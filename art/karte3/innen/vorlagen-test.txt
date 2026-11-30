@@ -37,5 +37,5 @@ OK   V6 Fensterblick auf die echte Fassade und Straße
 OK   V7 Labor, Growhaus, Versteck von der Straße nicht einsehbar
        1230 Sichtlinien (3D) von Fenstern und Eingangstür zu verborgenen Stellflächen, alle durch eine Wand
 OK   V8 Räume und Türen getrennt
-       8 Räume ohne Überdeckung, 8 Türen mindestens 2.6 m auseinander, je Haus höchstens ein Raum mit Schnitt
+       8 Räume ohne Überdeckung, 9 Türen mindestens 2.6 m auseinander, je Haus höchstens ein Raum mit Schnitt
 ERGEBNIS: 9 von 9 Prüfungen grün
