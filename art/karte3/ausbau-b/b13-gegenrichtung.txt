@@ -19,6 +19,7 @@
   ✔ G18 Keiner fährt an einem Wartenden vorbei (B3a) – 11 Fälle auf Richtungen mit Nachbarspur (der lange Wagen wartet vor der Zone, ein Pkw 3 m dahinter): 11-mal wartet der lange Wagen mindestens 4 s (mindestens 2: Fall nicht leer), 0-mal fährt der Pkw über die Nachbarspur vorbei, 0 Berührungen
   ✔ G19 Nach der Geduld drängt der lange Wagen, der Gegenverkehr bremst sanft – 58 Fälle (der lange Wagen hat schon 30 s gewartet, Gegenverkehr 30/45/60/80/100 m davor): 4-mal drängt der lange Wagen vor, und der Gegenverkehr gibt nach (mindestens 3), 0-mal bremst der Gegenverkehr dabei über 4 m/s²; 0 Zusammenstöße; 0-mal gilt er nach seiner Zone weiter als drängend, 0-mal klingt sein Warten nicht ab
   ✔ G20 Kreuzung frei: keiner wartet wegen der Gegenrichtung in einem Bogen (B1h) – 4160 Szenen (mindestens 300): 0-mal steht der lange Wagen mindestens 1 s wegen der Regel im Bogen, 0-mal ist er nach 20 s noch im Bogen
+  ✔ G21 Wer vor der Zone zu halten anfängt, hält durch (kein Nachfassen) – 25 Engstellen wie G8: 22-mal bremst ein Wagen mit mindestens 2 m/s² (Fall nicht leer), 0-mal fasst er nach (wieder anfahren, wieder bremsen)
 Gegenproben (41), unveränderter Kern im selben Modus: ROT: „“ (leer – richtig)
   ✔ M1 Regel aus (keiner wartet) – rot: G1,G2,G5
   ✔ M2 Vorrang umgekehrt (der Gegenverkehr wartet) – rot: G3
@@ -54,12 +55,12 @@ Gegenproben (41), unveränderter Kern im selben Modus: ROT: „“ (leer – ric
   ✔ M41 Warten klingt nie ab (Fehlervariante E) – rot: G19
   ✔ M42 Regel 8 auch gegen einen, der aus eigenem Grund im Weg steht – rot: G11
   ✔ M47 wer hält, lässt sofort los (ohne 0,5 s) – rot: G8,G12
-  ✗ M48 wer angefangen hat zu halten, hört unter halt_b auf – bleibt grün
+  ✔ M48 wer angefangen hat zu halten, hört unter halt_b auf – rot: G21
   ✔ M49 der Wartende rechnet nicht mit seinem eigenen Bremsen – rot: G16
   ✔ M51 der Wartende rechnet nicht mit dem Halt an der Linie vor ihm – rot: G16
   ✔ M52 Gegenverkehr auf der Spur vor dem Bogen nicht gesehen – rot: G12
   ✔ M53 kein sanftes Ende des Haltens – rot: G12
   ✔ M45 Vorausschau 4 s statt 10 s – rot: G8,G12
   ✔ MG3 Abstand von der Kreuzung 15 m (nimmt der Strecke den Schutz) – rot: G9,G11,G17
-ERGEBNIS: 19 von 20 Prüfungen, Gegenproben 39 von 41 rot (NICHT rot: M39 Regel 8 auch gegen fahrenden Gegenverkehr (Fehlervariante C); M48 wer angefangen hat zu halten, hört unter halt_b auf)
+ERGEBNIS: 20 von 21 Prüfungen, Gegenproben 40 von 41 rot (NICHT rot: M39 Regel 8 auch gegen fahrenden Gegenverkehr (Fehlervariante C))
 RC 1
