@@ -1848,4 +1848,5 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 ## 30.11.2026, 02:06 – Ausbau-Lauf 5 der Spur D „Stadtdesign“ (Nachtauftrag, Auftrag 2026-11-30-0105-nacht-d, automatisch, Zweig claude/ausbau-stadt)
 - Nachtauftrag des Projektinhabers (30.11., 00:31): offene Punkte aus dem Schlussstand, Fragen nach Vorschlag, Namen und Design Platzhalter.
 - Gebaut: Fleischer 13 → 22 (1 je 3 700; Bäcker bleiben 13, Goldene Kruste entschieden); Zahn- (52) und Facharztpraxen (60) und ein Gesundheitszentrum als Daten; Hausärzte nach derselben Regel (Zufall nach Bewohnern statt Ketten an Grenzstraßen). Optiker, Buchläden gemessen, nichts gebaut.
-- Eigene Wahlen: `wahlen-d.md` WD38–WD45 (entschieden nach Vorschlag, 30.11., kippbar), Fragen g–m im Kurzstand „Für den Projektinhaber zum Kippen“; Lehren LD18–LD20.
+- Dazu: Fehler im Ladengenerator behoben (Obergrenze je Straße galt nicht für die Nebenstraßen „Hafenvorstadt mit der Meile, …“; Daten byte-gleich, WD46); Vergleich aller Branchen mit dem Land Brandenburg 1993 als Messung (WD47; Einzelhandel 46 % der Landdichte, Restaurants und Hotels fast keine).
+- Eigene Wahlen: `wahlen-d.md` WD38–WD47 (entschieden nach Vorschlag, 30.11., kippbar), Fragen g–n im Kurzstand „Für den Projektinhaber zum Kippen“; Lehren LD18–LD20.
