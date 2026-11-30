@@ -93,7 +93,10 @@ D = Ursache in den Daten der Spur D. Mehrfach möglich. Fassung 1 schloss „kei
    schon an f9005ac knapp (rund 5 % Luft gegen 2 400 s). Teil D: D4 lässt nur Zellen mit einem
    Bordsteinplatz bis 40 m zu und verschiebt die übrigen; um 1300/2000 lagen an f9005ac 7 Zellen bis 240 m Luftlinie (100, 112, 135, 164,
    184, 238, 239 m), jetzt 6, die nächste bei 121 m (Prüfer Befund 7). Fassung 1 nannte das „keine Versorgungslücke“ mit einem Maß (Zelle–Platz), das
-   die Versorgung nicht misst – gestrichen; der Weg der Bewohner zur Zelle ist nicht gemessen (offen).
+   die Versorgung nicht misst – gestrichen. Nachgemessen (Lauf 6, Fußweg auf dem Gehwegnetz von jeder Haustür, gewichtet
+   mit Bewohnern, pruef_versorgung.py mit Wegmessung für „telefon“, diag/telefon-weg.txt): f9005ac halber Weg 76 m, 90 % 144 m,
+   größter 363 m (Platte Ost); jetzt 76 / 145 / 427 m (Platte Ost), über 300 m 424 → 388 Bewohner. Für die Stadt keine
+   Verschlechterung; der größte Weg in Platte Ost wird 64 m länger.
    Die übrigen fünf Fehler der Kette („2 Punkte → Stufe 1 statt 3“, „vier Überfälle: 2 Punkte, Stufe 1“, „Stufe 3: streife 1,
    sperre 0, sek 0“, „SEK nie da“, „Stufe 3 endet nach 32,4 min“): gemessen nur, dass die Punkte nach dem Raub bei 0 stehen und
    die Bedrohung danach 2 Punkte bringt (Stufe 1); dass die übrigen allein daraus folgen, ist nicht gezeigt (Prüfer Befund 8).
