@@ -1,9 +1,18 @@
 # Gegenproben test/k3-innen-wege.cjs
-ROT  ok W2 Wände sperren nicht (auch W4, W5)
-GRÜN!   W5 Stufe beliebig hoch (auf die Empore springen) (rot: )
-ROT  ok W2 Glätten ohne Prüfung (auch W5)
-ROT  ok W2 gerade Linie statt Weg (auch W4, W5, W6)
-ROT  ok W3 Ziel bis 3 m daneben
-ROT  ok W4 Ziel im Leeren angenommen
-ROT  ok W1 Diagonale ohne Eckprüfung und nur halbe Suche (auch W2, W3, W5)
-ERGEBNIS: 6 von 7 Gegenproben rot
+ROT  ok W2 Körper sperren im Netz nicht (Spielraum fest) (auch W4, W5, W8, W9)
+ROT  ok W2 harte Körper nur mit Radius 0,38 (W7 vergessen) (auch W4, W5, W8, W9)
+ROT  ok W2 Kantenmitte nie geprüft (auch W9)
+ROT  ok W2 Glätten ohne Prüfung (auch W5, W8, W9)
+GRÜN!   W9 Stufe beliebig hoch (seitlich auf die Treppe) (rot: )
+ROT  ok W3 Fläche: davor statt darin (Befund 4) (auch W4)
+ROT  ok W3 Umweg (Schätzung zehnfach, gierig, ohne Glätten) (auch W2, W8)
+ROT  ok W3 Möbel-Zugang 1,5 m weit
+ROT  ok W9 Ziele ohne Inseln (abgeschlossener Bereich: ganze Halle durchsucht) (auch W4)
+ROT  ok W6 Weg hängt von der Reihenfolge ab (Netz wird beim zweiten Mal anders) (auch W1, W2, W3, W4, W7, W8)
+ROT  ok W6 langsam (Netz bei jeder Anfrage neu) (auch W4, W9)
+ROT  ok W7 wegZu nimmt die längste
+ROT  ok W7 Belegung nicht beachtet (auch W4)
+ROT  ok W8 Start im Körper: null (kein Ausweichen) (auch W4)
+ROT  ok W8 Ziel ohne Höhe: falscher Boden (6 m höher)
+ROT  ok W1 Suche bricht nach 50 Knoten ab (auch W2, W3, W5, W7, W8, W9)
+ERGEBNIS: 15 von 16 Gegenproben rot

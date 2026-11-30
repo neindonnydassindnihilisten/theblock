@@ -13,7 +13,8 @@ const DATEN = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/karte3/innen/innen
 const SOLL = { r_figur: .38, hart_plus: .2, stufe_hoch: .6, absturz: 1.5, greift: 1.5, naht: .01, schritt: .05, zugang: .7, raster: .1, umweg_faktor: 1.05, umweg_plus: .3,
   ms_median: 150, ms_max: 400, ms_unmoeglich: 100, ms_erster: 2000, start_weg: .7, kuerzest_plus: .5, min_wege: 70, empore: 6.0 };
 const PRUEF = ['W1 von der Tür zu jeder Stellfläche ein Weg', 'W2 jeder Weg ist begehbar (eigener Gänger: keine Wand, kein Körper, keine Stufe zu hoch)', 'W3 kein Umweg gegen den eigenen kürzesten Weg, Ziel erreicht (in der Fläche)',
-  'W4 unmögliche Ziele: null, und schnell', 'W5 Empore nur über die Treppe (Kesselhaus)', 'W6 wiederholbar, unabhängig von der Reihenfolge, schnell', 'W7 wegZu nimmt die nächste freie Stellfläche (Belegung)', 'W8 Start im Körper, Ziel ohne Höhe'];
+  'W4 unmögliche Ziele: null, und schnell', 'W5 Empore nur über die Treppe (Kesselhaus)', 'W6 wiederholbar, unabhängig von der Reihenfolge, schnell', 'W7 wegZu nimmt die nächste freie Stellfläche (Belegung)', 'W8 Start im Körper, Ziel ohne Höhe',
+  'W9 Prüfräume: Treppe ohne Wangen nur von unten betreten; abgeschlossener Bereich in der Lagerhalle sofort null'];
 const ERG = []; const pruef = (n, ok, info) => { ERG.push(ok); if (!still) console.log((ok ? 'OK   ' : 'ROT  ') + n + (info && info.length ? '\n       ' + info.slice(0, 12).join('\n       ') : '')); if (!ok && still) console.log('ROT: ' + n); };
 const ende = () => { const n = ERG.filter(Boolean).length; console.log('ERGEBNIS: ' + n + ' von ' + ERG.length + ' Prüfungen grün'); process.exit(n === ERG.length ? 0 : 1); };
 process.on('uncaughtException', e => { console.log('ROT: Absturz der Prüfung (' + String(e && e.message).split('\n')[0] + ')'); process.exit(1); });
@@ -68,7 +69,7 @@ const moebel = (r, s) => (s.auf || s.in || s.unter) ? r.koerper.find(k => k.art 
 const stehbar = (w, s, y) => { const [xa, xb, za, zb] = kast(s.p); for (let x = xa; x <= xb; x += .05) for (let z = za; z <= zb; z += .05) if (imPoly(x, z, s.p) && !w.sperrt(x, z, y) && w.boden(x, z, y) !== null && Math.abs(w.boden(x, z, y) - y) < .05) return true; return false; };
 const zeitMedian = f => { const t = []; let v; for (let i = 0; i < 3; i++) { const t0 = process.hrtime.bigint(); v = f(); t.push(Number(process.hrtime.bigint() - t0) / 1e6); } t.sort((a, b) => a - b); return [v, t[1]]; };
 // ---------- W1–W3, W6 (Zeiten) ----------
-let wege = 0; const f1 = [], f2 = [], f3 = [], zeiten = [], erste = [], info = [];
+let W9info = ''; let wege = 0; const f1 = [], f2 = [], f3 = [], zeiten = [], erste = [], info = [];
 for (const r of DATEN.raeume) { const w = WELT[r.id], t = r.tueren[0], von = [t.innen.x, t.innen.z, t.innen.y];
   { const W1 = neu(), s = r.stellflaechen[0], t0 = process.hrtime.bigint(); W1.weg(r.id, von, [...mitte(s.p), r.ebenen.find(e => e.n === s.ebene).y]); erste.push([r.id, Number(process.hrtime.bigint() - t0) / 1e6]); }
   const K = kuerzest(w, von);
@@ -134,4 +135,21 @@ pruef(PRUEF[2], !f3.length && !f1.length, f3.length ? f3 : ['jeder Weg endet in 
     // Ziel ohne Höhe: Boden am Ziel von der Höhe des Starts aus (keine NaN)
     if (ziel) { n++; const P = W.weg(r.id, von, mitte(ziel.p), { flaeche: ziel.p }); if (!P) f.push(r.id + ': Ziel ohne Höhe: kein Weg'); else { const g = geh(w, P); if (g) f.push(r.id + ': Ziel ohne Höhe: ' + g); } } }
   pruef(PRUEF[7], !f.length && n >= 12, f.length ? f : [n + ' Fälle: Start im Körper weicht höchstens ' + SOLL.start_weg + ' m aus, Ziel ohne Höhe nimmt den Boden darunter']); }
+// ---------- W9 (Lauf 3, nach den Gegenproben): Regeln, die die echten Räume nie fordern, an Prüfräumen ----------
+// (a) Kesselhaus ohne Treppenwangen: seitlich auf die Treppe wäre eine Stufe bis 1,5 m – der Weg zum Bett darf die Treppe nur von unten nehmen (Stufe hinauf höchstens 0,6 m).
+// (b) Lagerhalle mit einem geschlossenen Kasten aus vier Wänden (3 × 3 m) um freien Boden: Ziel darin ist unerreichbar – null in höchstens ms_unmoeglich.
+{ const f = []; const D2 = JSON.parse(JSON.stringify(DATEN)), K = D2.raeume.find(r => r.id === 'kesselhaus'); K.koerper = K.koerper.filter(k => k.art !== 'treppe');
+  const W2 = IN.erstelle(D2), w2 = welt(K), t = K.tueren[0], bett = K.stellflaechen.find(s => s.zweck === 'bett');
+  const z = W2.wegZu(K.id, 'bett', [t.innen.x, t.innen.z, t.innen.y]); if (!z) f.push('ohne Wangen kein Weg zum Bett'); else { const g = geh(w2, z.weg); if (g) f.push('ohne Wangen: ' + g); if (z.id !== bett.id) f.push('ohne Wangen falsches Ziel'); }
+  const D3 = JSON.parse(JSON.stringify(DATEN)), L = D3.raeume.find(r => r.id.startsWith('lagerhalle')), wl = welt(L);
+  let c = null; for (const s of L.stellflaechen) { const m = mitte(s.p); if (!L.koerper.some(k => polyAbst(m[0], m[1], k.p) < 2.6) && !wl.sperrt(m[0], m[1], L.y0)) { c = m; break; } }
+  if (!c) { const [xa, xb, za, zb] = kast(L.umriss); for (let x = xa + 3; x < xb - 3 && !c; x += .5) for (let zz = za + 3; zz < zb - 3 && !c; zz += .5) if (imPoly(x, zz, L.umriss) && !L.koerper.some(k => polyAbst(x, zz, k.p) < 2.6)) c = [x, zz]; }
+  if (!c) f.push('kein Platz für den Kasten'); else {
+    for (const [a, b] of [[[-1.5, -1.5], [1.5, -1.5]], [[1.5, -1.5], [1.5, 1.5]], [[1.5, 1.5], [-1.5, 1.5]], [[-1.5, 1.5], [-1.5, -1.5]]]) { const ax = c[0] + a[0], az = c[1] + a[1], bx = c[0] + b[0], bz = c[1] + b[1], l = Math.hypot(bx - ax, bz - az), nx = -(bz - az) / l * .1, nz = (bx - ax) / l * .1;
+      L.koerper.push({ art: 'wand', name: '[Prüfwand]', innen: 1, y0: L.y0, y1: L.y0 + 3, p: [[ax - nx - (bx - ax) / l * .1, az - nz - (bz - az) / l * .1], [bx - nx + (bx - ax) / l * .1, bz - nz + (bz - az) / l * .1], [bx + nx + (bx - ax) / l * .1, bz + nz + (bz - az) / l * .1], [ax + nx - (bx - ax) / l * .1, az + nz - (bz - az) / l * .1]] }); }
+    const W3 = IN.erstelle(D3), tl = L.tueren[0], von = [tl.innen.x, tl.innen.z, tl.innen.y]; W3.weg(L.id, von, [...mitte(L.stellflaechen[0].p), L.y0]);
+    const [P, ms] = zeitMedian(() => W3.weg(L.id, von, [c[0], c[1], L.y0], { flaeche: [[c[0] - .5, c[1] - .5], [c[0] + .5, c[1] - .5], [c[0] + .5, c[1] + .5], [c[0] - .5, c[1] + .5]] }));
+    if (P !== null) f.push('Weg in den geschlossenen Kasten'); if (ms > SOLL.ms_unmoeglich) f.push('geschlossener Kasten braucht ' + ms.toFixed(0) + ' ms (Grenze ' + SOLL.ms_unmoeglich + ')');
+    W9info = 'Kasten bei (' + c[0].toFixed(1) + ' | ' + c[1].toFixed(1) + '): null in ' + ms.toFixed(1) + ' ms'; }
+  pruef(PRUEF[8], !f.length, f.length ? f : ['ohne Wangen zum Bett nur von unten über die Treppe; ' + W9info]); }
 ende();

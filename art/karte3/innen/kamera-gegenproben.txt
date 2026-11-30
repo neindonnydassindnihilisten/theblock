@@ -1,9 +1,18 @@
 # Gegenproben test/k3-innen-kamera.cjs
-ROT  ok K1 nie heben (nah_ab 0)
+ROT  ok K1 nie heben (nah_ab 0) (auch K5)
 ROT  ok K1 Decke nicht beachten
 ROT  ok K1 zurück ohne Wände zu prüfen
 ROT  ok K1 Ziel 3 m vor der Figur
-ROT  ok K1 Türsturz nicht beachten
+ROT  ok K1 Türsturz und Wände nicht beachten
 ROT  ok K1 kaum heben (0,1 m)
+ROT  ok K1 Lauf 3, Befund 1: Luft am Auge statt am Scheitel (0,5 m)
+ROT  ok K5 Lauf 3, Befund 3: Empore ohne Abstand
+ROT  ok K5 Lauf 3: Sicht durch die Empore
+ROT  ok K1 Lauf 3: zurück nur halb so weit
 ROT  ok K2 auch draußen heben
-ERGEBNIS: 7 von 7 Gegenproben rot
+ROT  ok K2 Lauf 3: Folge draußen verändert
+ROT  ok K5 Lauf 3: Sicht nur in 10 Schritten
+ROT  ok K4 Lauf 3, Befund 2: kein Übergang (Sprung)
+ROT  ok K4 Lauf 3: Zwischenweg ungeprüft
+ROT  ok K4 Lauf 3: Übergang nie fertig
+ERGEBNIS: 16 von 16 Gegenproben rot
