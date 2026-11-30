@@ -1,8 +1,8 @@
 {
  "status": "läuft",
  "start": "2026-11-30T02:19:21+01:00",
- "herzschlag": "2026-11-30T02:19:21+01:00",
- "auftrag": "2026-11-30-0222-ausbau-b",
+ "herzschlag": "2026-11-30T02:21:25+01:00",
+ "auftrag": "2026-11-30-0219-ausbau-b",
  "paket": "Nachts weiterarbeiten: offene Punkte Kurzstand Abschnitt 6",
  "erledigt": [
   "B1",
@@ -20,5 +20,5 @@
  ],
  "notiz": "Lauf 14 (30.11., ab 02:19, Opus 5.5): übernommen (Sperre fertig vor 11:00 = frei). Commit für Spur A: 429665ea. B1g an.",
  "naechstes_paket": "keins (Liste fertig); Zusammenführen, sobald alle vier Sperren fertig stehen",
- "jetzt": "Seit 02:19: Lesen und Auftrag eintragen; danach erstes offenes Stück (Gegenproben B1h schärfen)."
+ "jetzt": "Seit 02:20: Gegenproben k3-verkehr-b1 (101) am Kern B1h im Hintergrund (Ende offen, geschätzt 1–2 h); seit 02:21 Fragen nach Vorschlag entscheiden (wahlen-b.md)."
 }

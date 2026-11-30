@@ -28279,6 +28279,59 @@
     "f5": "Bild aus Sicht der Figur: Sprungpunkt „Test: Verkehr B – Sattelzug wartet am Knick auf den Gegenverkehr (Wallring, StVO § 6)“ – vorher hielt ein Auto der Nachbarspur neben dem wartenden Sattelzug, jetzt dahinter; an der Kreuzung wartet keiner mehr im Bogen. Der Projektinhaber sieht es in der Probe dist/der-block-karte3-probe-b.html.",
     "f6": "Kleinster Schritt: verkehr.js (markiert AUSBAU-B B1h); nicht angefasst: Spurnetz, Hauptspieldatei, fahren.js, Motor, alt/. Abschalten bleibt möglich mit GG.min_l: Infinity."
    }
+  },
+  {
+   "id": "2026-11-30-0219-ausbau-b",
+   "zeit": "2026-11-30 02:19",
+   "eingetragen": "30.11.2026, 02:20",
+   "system": "verkehr",
+   "wortlaut": "Automatischer Ausbau-Lauf, Spur B „Verkehr und Autos“, Lauf 14 – nachts weiterarbeiten (Projektinhaber 30.11.2026, 00:31: „Wir haben genug zu tun oder? Nachts bleibt nichts stehen?“; Auswahl „Offene Punkte abarbeiten (Vorschlag)“ – „Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen. … Zusammengeführt wird dann Montag um 12:00.“ und zu Fragen „Nach Vorschlag entscheiden“ – „Die Spur entscheidet selbst, markiert es als kippbar und baut weiter. Namen und Design bleiben trotzdem Platzhalter.“). Ist B1h fertig und geprüft: Sperre frei mit Commit für Spur A, dann wieder übernehmen und die offenen Punkte aus Kurzstand Abschnitt 6 nach Wichtigkeit (Fragen zu B1g (b)–(f), Bus mit Länge in platzFrei nur, soweit verkehr.js es ohne fremde Kerne kann, die offenen Zahlen ohne Quelle W46–W62 mit Quelle belegen oder begründen, die ersten Fragen zu B5–B9) – jedes gründlich wie ein Paket (Prüfung zuerst, acht Pflichtprüfungen, Gegenproben, Ladetests, zweiter Prüfer). Der Zweig muss nach jedem Stück grün sein. Fragen nach Vorschlag: „nach Vorschlag, 30.11., kippbar“, im Kurzstand „Für den Projektinhaber zum Kippen“. Namen, Sprüche, Design, fal-Bilder verboten; src/k3/fahren.js unverändert. Ab 30.11., 11:00 kein neues Stück, bis 11:30 Schlussstand, dann Sperre „fertig“ mit „Spur B fertig“.",
+   "okay": {
+    "wortlaut": "Offene Punkte abarbeiten (Vorschlag)“ – „Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen.“; Fragen: „Nach Vorschlag entscheiden“",
+    "zeit": "30.11.2026, 00:31"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Offene Punkte der Spur B: (1) Gegenproben von B1h, die nicht rot werden, mit eigenen Szenen schärfen (nur Prüfungen, kein Lockern); (2) die 98 übrigen Gegenproben von k3-verkehr-b1 am Kern B1h laufen lassen; (3) Fragen B1g (b)–(f), B1h (1)–(5), B5–B9 nach Vorschlag entscheiden (wahlen-b.md, kippbar); (4) Zahlen ohne Quelle W46–W62 mit Quelle belegen oder begründen; (5) Bus mit Länge in platzFrei messen und, falls nötig und ohne fremde Kerne möglich, in verkehr.js (markiert AUSBAU-B). Hauptspieldatei, fahren.js, Motor, alt/, Spurnetz unverändert.",
+   "status": "offen",
+   "anforderungen": [],
+   "gelesen": {
+    "docs/plan/verkehr.md": {
+     "zitat": "Kreuzung freihalten:** Einfahren nur, wenn dahinter Platz ist.",
+     "regel": "Frage B1h (1) (Kreuzung, 7,5 m) wird an Regel 7 gemessen: was die Kreuzung freihält, regelt der Bogen, nicht die Streckenregel."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "15 Sekunden Gegenüberstehen (einer darf ausweichen)",
+     "regel": "Patts (B1g (b), B1h (4)) lösen wie GTA: nach Wartezeit weicht einer; keine Berührung als Lösung in Kauf nehmen, wo eine Prüfung es misst."
+    },
+    "docs/plan/gta2-studie.md": {
+     "zitat": "Wir übernehmen **Prinzipien**, nicht Karte, Grafiken oder Code.",
+     "regel": "Zahlen ohne Quelle werden mit Prinzipien und echten Maßen (StVO, Fahrzeugmaße) begründet, kein Code übernommen."
+    },
+    "docs/plan/strassenbau.md": {
+     "zitat": "Deutsche Richtlinien für Stadtstraßen (RASt 06): Grundsätze und Größenordnungen **aus dem Gedächtnis**",
+     "regel": "Zahlen aus Richtlinien nachprüfen, nicht aus dem Gedächtnis (LB23); was nicht nachprüfbar ist, als begründet geschätzt markieren."
+    },
+    "docs/plan/verbindungen-karte2.md": {
+     "zitat": "Jede Tatsache steht einmal, und zwar in der Karte. Kein System errät etwas, das die Karte wissen kann.",
+     "regel": "Bus-Länge in platzFrei: die Länge kommt aus dem Wagen bzw. Katalog, nicht geraten; das Spurnetz bleibt unverändert."
+    },
+    "docs/plan/vorbilder.md": {
+     "zitat": "Verkehrssimulationen (SUMO, CARLA):** Spuren, Vorfahrt, Übergänge, Abstand.",
+     "regel": "Für Vorrang an Engstellen (B1h (3)) als Vorbild SUMO (Feinde, keep clear) prüfen, bevor ein Umbau vorgeschlagen wird."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Wenn ein Fehler nur mit Sonderfällen hält, ist der Entwurf falsch.",
+     "regel": "Gegenproben, die nicht rot werden, nicht durch Sonderfälle in der Prüfung erzwingen; erst verstehen, dann eine Szene je Regel."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: art/karte3/spurnetz.json (unverändert) über test/k3-*.cjs mit denselben Daten wie das Spiel; Kern src/k3/verkehr.js Stand 429665ea (B1h, B1g an). Gegenproben-Listen test/k3-nebenspur-mutationen.cjs, k3-gegenrichtung-mutationen.cjs, k3-verkehr-b1-mutationen.cjs; Bus-Erzeugung in src/k3/oepnv.js (nur lesen).",
+    "f2": "Annahmen: (a) die grünen Gegenproben MH2, MH5, MH6, MH10, M22, M38, M39 sind wirksame Regeln, deren Folgen andere Teile abfangen – je in eigener Szene prüfen, ob eine Folge messbar ist (sonst Regel als überzählig melden, nicht streichen); (b) der Bus wird ohne Länge gesetzt – an oepnv.js und verkehr.js nachlesen und messen; (c) Zahlen W46–W62: je Zahl Quelle suchen (StVO, Fahrzeugmaße, Bremswerte), sonst begründet geschätzt.",
+    "f3": "Grüne Gegenproben sind keine Fehler des Kerns, sondern Lücken der Prüfung (Regel 1 Anhang E, LB31, LB38): eine Prüfung je Regel. Gleicher Grund wie in Lauf 9 (M12, M48).",
+    "f4": "Messung zuerst: Gegenproben-Läufe am Stand 429665ea (b13-gegenproben-alle.txt, neu: b14-*); neue Szenen müssen am Kern grün und an der Gegenprobe rot sein (Ausgangswert = grün an der Gegenprobe heute).",
+    "f5": "Bild aus Sicht der Figur: Probe dist/der-block-karte3-probe-b.html, Sprungpunkte B1f/B1g (unverändert, solange der Kern unverändert bleibt).",
+    "f6": "Kleinster Schritt: je Stück ein Commit (Prüfung, Doc, Wahl); verkehr.js nur, wenn eine Messung es verlangt. Nicht angefasst: Hauptspieldatei, fahren.js, Motor, alt/, Spurnetz, fremde Kerne."
+   }
   }
  ]
 }
