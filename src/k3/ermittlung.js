@@ -13,6 +13,7 @@
 // Fassung 3 (Lauf 10, nach dem zweiten Prüfer über Fassung 2, Bauzettel Abschnitt 6a): Verdacht in der Kontrolle nur, wenn die Streife ihn sieht, und vor dem Laden erst nach
 // 3 s neuem Stehen in der Kontrolle (Zeit zum Absetzen der Sturmhaube; eine Waffe in der Hand sofort); höchstens 180 s im Hinfahren; Zustand mit den Szenen; Wurfwaffen (C9):
 // Molli und Granate in der Hand sind eine sichtbare Waffe, in der Tasche ein Fund wie eine Schusswaffe; die Pfandflasche (eine Bierflasche) nicht.
+// Nachlauf Fassung 3 (Gegenproben „Pfandflasche …“ blieben grün): die Pfandflasche heißt im Kern Wurf „flasche“ – mit „pfandflasche“ war sie in der Hand verdächtig und in der Tasche eine Festnahme.
 // Kein Code aus alt/.
 (function (wurzel) {
   'use strict';
@@ -24,7 +25,7 @@
   const WERKZEUG = ['brecheisen', 'bolzenschneider', 'bohrmaschine', 'sturmhaube'];   // „Werkzeug (Brecheisen, Bolzenschneider, Bohrer)“ und die Sturmhaube: nur Hinweis
   const PHASEN = ['hin', 'schaut', 'zu', 'kontrolle'];
   const OHNE_KUNDSCHAFT = ['lager', 'spedition', 'bootswerft'];   // Betriebe ohne Laufkundschaft: davor stehen ist nicht verdächtig (A)
-  const HARMLOS = ['pfandflasche'];                                // Wurfwaffe, die nicht auffällt: eine volle Bierflasche (A)
+  const HARMLOS = ['flasche'];                                     // Wurfwaffe, die nicht auffällt: die Pfandflasche (Kennung „flasche“ im Kern Wurf), eine volle Bierflasche (A)
   const VERDACHT = 'kontrolle_verdacht';                          // verdächtiges Verhalten vor den Augen der kontrollierenden Streife (Polizei I: Schwere 1 wie jede Tat ohne eigenen Eintrag)
 
   class Ermittlung {

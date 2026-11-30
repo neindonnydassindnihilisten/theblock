@@ -162,3 +162,8 @@ module.exports = [
 // schon über gesperrt() (geschuetzt: Gewahrsam, drinnen, Fahrgast) – sie bleiben als Zeilen stehen, gezählt werden sie als begründet grün (F72a), solange Leben mit Polizei II verknüpft ist.
 // Fassung 3, Nachlauf: „E4 erkennt nach Kontrolle wieder“ (A.kontrolliert in erkennt() weg) ist gleichwertig: nach einer Kontrolle wird die Streife frei und keine neue geschickt,
 // solange „kontrolliert“ gilt; ein neuer Hinweis setzt es zurück – erkennt() sieht „kontrolliert“ deshalb nie wahr (F72a).
+// Nachlauf F3 (09:5x): „E5 Tod beendet nicht“ (die Ereignisse spieler_tot und festnahme weg) ist gleichwertig: Leben setzt das Krankenhaus in derselben Runde wie spieler_tot,
+// Polizei II den Gewahrsam in derselben Runde wie festnahme – die Abfrage jede Runde (LC3) beendet die Akte zur selben Zeit mit demselben Grund (F72a). Die Gegenrichtung
+// („Krankenhaus und Gewahrsam beenden nicht“) ist rot: eine Akte, die erst nach dem Tod aufgeht, schließt nur über die Abfrage.
+// Nachlauf F3: die Zeilen „Pfandflasche …“ und „Wurfwaffen als Hinweis“ blieben grün, weil die Prüfung „pfandflasche“ gab – die Kennung im Kern Wurf ist „flasche“; der Kern hatte
+// denselben Fehler (Flasche in der Tasche: Festnahme). Beides berichtigt, die Zeilen sind rot.
