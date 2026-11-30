@@ -1,7 +1,7 @@
 {
  "status": "läuft",
  "start": "2026-11-30T02:19:21+01:00",
- "herzschlag": "2026-11-30T03:05:12+01:00",
+ "herzschlag": "2026-11-30T03:13:40+01:00",
  "auftrag": "2026-11-30-0219-ausbau-b",
  "paket": "Nachts weiterarbeiten: offene Punkte Kurzstand Abschnitt 6",
  "erledigt": [
@@ -20,5 +20,5 @@
  ],
  "notiz": "Lauf 14 (30.11., ab 02:19, Opus 5.5): übernommen (Sperre fertig vor 11:00 = frei). Commit für Spur A: 429665ea. B1g an.",
  "naechstes_paket": "keins (Liste fertig); Zusammenführen, sobald alle vier Sperren fertig stehen",
- "jetzt": "Seit 02:20 Gegenproben k3-verkehr-b1 (101) im Hintergrund (Ende ~07:30); Dreier MH2+MH5+MH10 grün gegen alle 15, MH5+MH6+MH10 läuft bis ~03:20; Nebenbefund N15 mit 30 s Warten (Regel 8 fährt durch den Stehenden) in b14-gegenproben.txt und W67 (03:05)."
+ "jetzt": "Seit 02:20 Gegenproben k3-verkehr-b1 (101, ~20 fertig, Ende ~07:30); seit 03:09 k3-nebenspur mit allen 39 Gegenproben (neu MH12 = MH2+MH6, Ende ~04:30); Dreier MH5+MH6+MH10 läuft (03:13)."
 }

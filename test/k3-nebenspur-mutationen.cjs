@@ -44,4 +44,7 @@ module.exports = [
   ['MH10 Halten hinter der Nase sofort statt ab halt_b', 'verkehr.js', 'if (bh >= GG.halt_b || a.nbHalt || D <= 0.05) {', 'if (bh > 0 || D <= 0.05) {', 'N15,N5,N8,N3'],
   // Lauf 13, nach dem Lauf gegen alle Prüfungen (b13-gegenproben-alle.txt): MH2, MH5, MH6, MH10 sind einzeln ohne Wirkung, zusammen nötig – ohne alle vier (Fassung 3) N5 mit 9 Berührungen
   ['MH11 MH2, MH5, MH6 und MH10 zusammen', 'verkehr.js', ['(wegX.lang ? GG.zeit_s : NB.zeit_s)', "if (xp < ca.pos && !gleich && x.v < NB.steh_v && !wegeX.some(w => trifft1(0, w, null, true) || (!!wAn && trifft1(0, w, wAn, true)))) continue;", '&& !((x.ggHaltVor ?? x.ggHalt) && wegeX.some(w => trifft1(0, w, wAn || null, true)))', 'if (bh >= GG.halt_b || a.nbHalt || D <= 0.05) {'], ['NB.zeit_s', '', '', 'if (bh > 0 || D <= 0.05) {'], 'N5'],
+  // Lauf 14 (30.11., b14-gegenproben.txt): Teilmengen gegen N5/N15 und gegen alle 15 – nur MH2+MH6 ist rot (N5): beide fangen dieselbe Lage (der Nachbar fährt neben den wartenden langen Wagen),
+  // jede allein reicht; MH5 und MH10 sind in keiner Zusammenstellung ohne MH2+MH6 rot (B1h-Teile fangen ihre Folgen ab). M38 ist äquivalent (die Zahl wählt nur, wer fährt), M22 verschiebt nur den Zeitpunkt.
+  ['MH12 MH2 und MH6 zusammen', 'verkehr.js', ['(wegX.lang ? GG.zeit_s : NB.zeit_s)', '&& !((x.ggHaltVor ?? x.ggHalt) && wegeX.some(w => trifft1(0, w, wAn || null, true)))'], ['NB.zeit_s', ''], 'N5'],
 ];
