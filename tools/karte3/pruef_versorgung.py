@@ -82,6 +82,21 @@ LAND_BB_1993 = [   # (Zeile, Arbeitsstätten im Land, Arten im Spiel)
  ('Hotels, Gasthöfe, Pensionen (55.1)', 348, ('hotel',)),
 ]
 LAND_BB_EW = 2540000
+# Lauf 5 (N5b, 03:2x): Vergleich mit den vier kreisfreien Städten Brandenburgs 1993 – nur Bericht, kein Befund. HGZ-3/93 Tab. 3.4 (S. 52–53, Arbeitsstätten nach Kreisen
+# und Gruppen 52.1–52.5, in Verkaufsräumen) und Tab. 4.5 (S. 104, Gastgewerbe nach Kreisen); Summen je Stadt über die Gruppen geprüft (Rechercheur 30.11.); Einwohner am
+# 30.04.1993: LDS Brandenburg, Statistischer Bericht A I 1 – m 04/93 (Brandenburg an der Havel 90 002, Cottbus 129 140, Frankfurt (Oder) 84 654, Potsdam 139 566; Summen geprüft).
+STAEDTE_BB_EW = {'Brandenburg a. d. H.': 90002, 'Cottbus': 129140, 'Frankfurt (Oder)': 84654, 'Potsdam': 139566}
+STAEDTE_BB_1993 = [   # (Gruppe, Arbeitsstätten je Stadt in der Reihenfolge von STAEDTE_BB_EW, Arten im Spiel) – Handwerksläden (Bäcker, Fleischer, Optiker) zählt die HGZ nicht
+ ('52.1 Waren verschiedener Art (Lebensmittel-Schwerpunkt)', (58, 57, 49, 79), ('supermarkt', 'discounter', 'kaufhalle', 'eckladen', 'spaeti')),
+ ('52.2 Fach-Eh. Nahrungsmittel, Getränke, Tabak', (61, 59, 33, 75), ('getraenke', 'getraenkemarkt', 'fischhalle', 'kiosk')),
+ ('52.3 Apotheken, med. Artikel, Drogerie', (27, 37, 21, 41), ('apotheke', 'drogerie')),
+ ('52.4 sonstiger Facheinzelhandel', (177, 330, 178, 252), ('klamotten', 'schuhe', 'elektro', 'buchladen', 'blumen', 'uhren', 'mixtape', 'sexshop', 'baumarkt')),
+ ('52.5 Antiquitäten, Gebrauchtwaren', (2, 3, 2, 4), ('troedel',)),
+ ('52.1–52.5 Einzelhandel in Verkaufsräumen', (325, 486, 283, 451), None),
+ ('55.1 Hotels, Gasthöfe, Pensionen', (4, 8, 7, 11), ('hotel',)),
+ ('55.3 Restaurants, Cafés, Eisdielen, Imbiss', (90, 119, 48, 122), ('cafe', 'imbiss', 'currywurst', 'gaststaette_schale')),
+ ('55.4 Schankwirtschaften, Bars, Diskotheken', (31, 43, 18, 30), ('kneipe', 'hafenkneipe', 'club')),
+]
 ECKLADEN_JE = 4000
 ECKLADEN_VIERTEL = ('Altstadt', 'Nordvorstadt', 'Ostvorstadt', 'Hafenvorstadt mit der Meile')
 WGZ_PLATTE = ('lebensmittel', 'bank', 'post', 'apotheke', 'baeckerei', 'fleischer', 'kneipe', 'friseur')
@@ -304,6 +319,8 @@ def messe(D):
                            je_bausatz=dict(collections.Counter(bs.get(h['id'], '?') for h in wh)), bewohner_je_haus_median=sorted(h['bw'] for h in wh)[len(wh) // 2] if wh else None)
     # AUSBAU-D Lauf 5 (N5): Vergleich mit dem Land Brandenburg 1993 (nur Bericht)
     ca = collections.Counter(l['art'] for l in W['laeden'])
+    einz_ = [a for z_, _, ar in STAEDTE_BB_1993 if ar and z_.startswith('52.') for a in ar]   # Arten der Gruppen 52.1–52.5 (für die Summenzeile)
+    E['staedte_bb_1993'] = [dict(gruppe=z, je_stadt={s_: round(bew * n / ew) for (s_, ew), n in zip(STAEDTE_BB_EW.items(), ns)}, stadt=sum(ca[a] for a in (arten if arten else einz_))) for z, ns, arten in STAEDTE_BB_1993]   # Lauf 5 (N5b)
     E['land_bb_1993'] = [dict(zeile=z, land_je=round(LAND_BB_EW / n), erwartet=round(bew * n / LAND_BB_EW, 1), stadt=sum(ca[a] for a in arten)) for z, n, arten in LAND_BB_1993]
     E['stellen'] = {a: [[s[0], s[1], round(s[4], 1), round(s[5], 1)] for s in v] for a, v in S.items() if a in SOLL}
     return E
@@ -334,6 +351,11 @@ def bericht(E):
     except OSError: ng_ = []
     z.append('Stellen ohne Platz: %d – %s' % (len(ng_), ', '.join('%s %s (%s)' % (g['art'], g['viertel'], 'keine freie Ecke an einer Wohnstraße 150 m von Lebensmitteln' if g['art'] == 'eckladen' else 'Karten-Chat: kein Grundstück an der Hauptlage') for g in ng_) or '–'))
     w = E['wohlhabend']; z.append('Wohlhabende: %d Häuser, %d Bewohner, je Viertel %s, je Bausatz %s, Bewohner je Haus (Median) %s' % (w['haeuser'], w['bewohner'], w['je_viertel'], w['je_bausatz'], w['bewohner_je_haus_median']))
+    if E.get('staedte_bb_1993'):                                                   # AUSBAU-D Lauf 5 (N5b)
+        z.append(''); z.append('Vergleich mit den kreisfreien Städten Brandenburgs 1993 (HGZ-3/93 Tab. 3.4/4.5, auf %d Bewohner umgerechnet; kein Soll):' % E['bewohner'])
+        z.append('  %-52s %s  · Spiel' % ('Gruppe', '  '.join('%10s' % s_[:10] for s_ in STAEDTE_BB_EW)))
+        for r in E['staedte_bb_1993']:
+            lo = min(r['je_stadt'].values()); z.append('  %-52s %s  · %4d%s' % (r['gruppe'], '  '.join('%10d' % n for n in r['je_stadt'].values()), r['stadt'], '  (unter allen vier)' if r['stadt'] < lo else ''))
     if E.get('land_bb_1993'):                                                      # AUSBAU-D Lauf 5 (N5)
         z.append(''); z.append('Vergleich mit dem Land Brandenburg 1993 (HGZ-3/93, Arbeitsstätten nach eigenem Schwerpunkt; kein Soll – Land mit Dörfern, Stadt mit Umland):')
         for r in E['land_bb_1993']: z.append('  %-38s Land 1 je %6d  → %6.1f erwartet  · Stadt %4d  (%s)' % (r['zeile'], r['land_je'], r['erwartet'], r['stadt'], '%.0f %%' % (100 * r['stadt'] / r['erwartet']) if r['erwartet'] else '–'))

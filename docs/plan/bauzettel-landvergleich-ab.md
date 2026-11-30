@@ -41,3 +41,19 @@ Nur Messung: liest `wirtschaft.json` (offene Läden mit Art), schreibt nichts. W
 
 ## Zweiter Prüfer (N4 und N5, 30.11., 02:2x)
 13 Befunde, „Baureif: nein“ (Feld `pruefer_n4n5`). N5: 5 (Bekleidung/Schuhe zwei Hefte) erklärt, Quellentexte genannt; 6 Fleischer markiert; 7 Handwerk aus „Einzelhandel gesamt“ genommen (55 → 46 %); 8 Gaststätte zu Restaurants; 9 Kiosk zu Tabak + Zeitschriften + Trinkhallen; 10 Tankstellen-Vorbehalt; 11 Fahrräder-Zeile als ungeprüft markiert; 12 Vorschlag (n) nach Kaufkraft statt Landdichte; 13 Docs abgeglichen.
+
+## N5b: Vergleich mit den vier kreisfreien Städten (30.11., 03:2x)
+Der Landvergleich zählt die Dörfer mit. HGZ-3/93 hat dazu **Tabellen nach Kreisen** (nur Gruppen): Tab. 3.4 (S. 52–53, Arbeitsstätten 52.1–52.6 je Kreis), Tab. 3.8 (Ladengeschäfte nach Erscheinungsform), Tab. 4.5 (S. 104, Gastgewerbe 55.1–55.5); Summen je Stadt über die Gruppen geprüft (Rechercheur). Einwohner am 30.04.1993: LDS Brandenburg, Statistischer Bericht A I 1 – m 04/93 (Brandenburg an der Havel 90 002, Cottbus 129 140, Frankfurt (Oder) 84 654, Potsdam 139 566, Land 2 548 174 – Summen geprüft). Brandenburg an der Havel und Frankfurt (Oder) sind fast so groß wie die Spielstadt (81 830).
+Umgerechnet auf 81 830 Bewohner (Spiel ohne Handwerksläden):
+| Gruppe | Brandenburg a. d. H. | Cottbus | Frankfurt (O.) | Potsdam | Spiel |
+|---|---|---|---|---|---|
+| 52.1 Waren verschiedener Art (Lebensmittel) | 53 | 36 | 47 | 46 | 44 |
+| 52.2 Fach-Eh. Nahrungsmittel, Getränke, Tabak | 55 | 37 | 32 | 44 | 39 |
+| 52.3 Apotheken, med. Artikel, Drogerie | 25 | 23 | 20 | 24 | 27 |
+| **52.4 sonstiger Facheinzelhandel** | 161 | 209 | 172 | 148 | **78 (unter allen vier)** |
+| 52.5 Gebrauchtwaren | 2 | 2 | 2 | 2 | 11 |
+| **Einzelhandel 52.1–52.5** | 295 | 308 | 274 | 264 | **199 (unter allen vier)** |
+| **55.1 Hotels** | 4 | 5 | 7 | 6 | **1 (unter allen vier)** |
+| 55.3 Restaurants, Cafés, Eis, Imbiss | 82 | 75 | 46 | 72 | 48 |
+| 55.4 Schankwirtschaften, Bars, Disko | 28 | 27 | 17 | 18 | 47 |
+**Folgerung:** Lebensmittel, Getränke/Tabak, Apotheken/Drogerien liegen bei den Städten – die Lücken des Landvergleichs bei Getränken und Lebensmitteln kamen von den Dörfern. Die echte Lücke ist der **sonstige Facheinzelhandel** (78 gegen 148–209: Möbel, Haushaltswaren, Eisenwaren, Farben, Heimtextil, Schreibwaren, Foto, Spielwaren, Sport, Fahrrad, Elektro, Uhren, Blumen …) und die **Hotels** (1 gegen 4–7). Gaststätten liegen im Rahmen (Frankfurt 46), Kneipen darüber (Meile – Spiel). Nichts gebaut (WD47): die meisten fehlenden Läden sind neue Arten (Design, Kaufkraft-Tabellen) → Frage (n).

@@ -1,4 +1,4 @@
-Fassung 9b (Lauf 5, 30.11.2026; N6 nur Drogerie, Ärzte 20 m) – PRÜFUNG VERSORGUNG (tools/karte3/pruef_versorgung.py) – Bewohner 81830
+Fassung 9b (Lauf 5, 30.11.2026; N6 nur Drogerie, Ärzte 20 m; mit Städtevergleich N5b) – PRÜFUNG VERSORGUNG (tools/karte3/pruef_versorgung.py) – Bewohner 81830
 Bewohner je Viertel: Nordvorstadt 31070, Ostvorstadt 14376, Altstadt 13198, Bahnhofsviertel 8560, Hafenvorstadt mit der Meile 5638, Platte Ost 5479, Platte West 3509
 
 Art             Zahl  Soll min Soll Ziel  Weg 50%  Weg 90%   Weg max  je Viertel
@@ -42,6 +42,18 @@ Telefonzellen ohne Halteplatz bis 40 m: 0 (dazu 12 in Plattenhöfen, Wahl WD20)
 Praxen bis 30 m vom Viertelrand (ohne Platte; Bewohner dort 16.8 %): arzt 4 von 41, zahnarzt 2 von 46, facharzt 10 von 55 · mit anderer Praxis unter 20 m: arzt 0 von 41, zahnarzt 0 von 46, facharzt 0 von 55 · Fachärzte je 1 000 in Ringen um den Markt: {'0–500 m': 1.06, '500–1000 m': 0.61, '1000–1500 m': 0.72, '1500–2000 m': 0.0}
 Stellen ohne Platz: 3 – supermarkt Altstadt (Karten-Chat: kein Grundstück an der Hauptlage), supermarkt Altstadt (Karten-Chat: kein Grundstück an der Hauptlage), eckladen Ostvorstadt (keine freie Ecke an einer Wohnstraße 150 m von Lebensmitteln)
 Wohlhabende: 255 Häuser, 4074 Bewohner, je Viertel {'Altstadt': 94, 'Nordvorstadt': 77, 'Ostvorstadt': 84}, je Bausatz {'Giebelhaus': 87, '?': 15, 'Gründerzeit': 102, 'Siedlungshaus': 51}, Bewohner je Haus (Median) 11
+
+Vergleich mit den kreisfreien Städten Brandenburgs 1993 (HGZ-3/93 Tab. 3.4/4.5, auf 81830 Bewohner umgerechnet; kein Soll):
+  Gruppe                                               Brandenbur     Cottbus  Frankfurt      Potsdam  · Spiel
+  52.1 Waren verschiedener Art (Lebensmittel-Schwerpunkt)         53          36          47          46  ·   44
+  52.2 Fach-Eh. Nahrungsmittel, Getränke, Tabak                55          37          32          44  ·   39
+  52.3 Apotheken, med. Artikel, Drogerie                       25          23          20          24  ·   27
+  52.4 sonstiger Facheinzelhandel                             161         209         172         148  ·   78  (unter allen vier)
+  52.5 Antiquitäten, Gebrauchtwaren                             2           2           2           2  ·   11
+  52.1–52.5 Einzelhandel in Verkaufsräumen                    295         308         274         264  ·  199  (unter allen vier)
+  55.1 Hotels, Gasthöfe, Pensionen                              4           5           7           6  ·    1  (unter allen vier)
+  55.3 Restaurants, Cafés, Eisdielen, Imbiss                   82          75          46          72  ·   48
+  55.4 Schankwirtschaften, Bars, Diskotheken                   28          27          17          18  ·   47
 
 Vergleich mit dem Land Brandenburg 1993 (HGZ-3/93, Arbeitsstätten nach eigenem Schwerpunkt; kein Soll – Land mit Dörfern, Stadt mit Umland):
   Einzelhandel gesamt (52; Spiel ohne Handwerk und Dienste) Land 1 je    190  →  431.7 erwartet  · Stadt  199  (46 %)

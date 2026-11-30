@@ -27580,7 +27580,8 @@
        "befehl": "python3 tools/karte3/pruef_versorgung.py",
        "erwartet": [
         "Vergleich mit dem Land Brandenburg 1993",
-        "Restaurants mit Bedienung"
+        "Vergleich mit den kreisfreien Städten Brandenburgs 1993",
+        "sonstiger Facheinzelhandel"
        ],
        "code_egal": true
       }
