@@ -1,0 +1,12 @@
+Ausgangswert: src/k3/wurf.js fehlt (Cannot find module '/home/claude/theblock/src/k3/wurf.js')
+  ✗ W1 Waffen, Besitz, Stückzahl – fehlt
+  ✗ W2 Eine Hand – fehlt
+  ✗ W3 Werfen, Ziel, Sperren, Takt – fehlt
+  ✗ W4 Flug und Pfandflasche – fehlt
+  ✗ W5 Molli – fehlt
+  ✗ W6 Granate – fehlt
+  ✗ W7 Ereignisse – fehlt
+  ✗ W8 Kauf – fehlt
+  ✗ W9 Gewicht – fehlt
+  ✗ W10 Zustände, Gleichlauf, Langlauf – fehlt
+ERGEBNIS: 0 von 10 Prüfungen – Kern fehlt
