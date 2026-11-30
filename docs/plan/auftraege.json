@@ -28358,18 +28358,19 @@
     {
      "nr": 5,
      "text": "Grüne Gegenproben von B1h verstanden (M22, M38, MH2/MH5/MH6/MH10), keine Prüfung gelockert",
-     "status": "teilweise",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
        "datei": "art/karte3/ausbau-b/b14-gegenproben.txt",
        "enthaelt": [
         "M38",
-        "M22"
+        "M22",
+        "MH12",
+        "MH5+MH6+MH10"
        ]
       }
-     ],
-     "fehlt": "Teilmengen-Läufe MH2/MH5/MH6/MH10 laufen noch"
+     ]
     },
     {
      "nr": 6,

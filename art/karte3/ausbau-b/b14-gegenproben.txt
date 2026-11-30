@@ -22,3 +22,11 @@ und der fährt am stehenden langen Wagen vorbei durch dessen Kasten. Bis 20 s Wa
 Das ist dieselbe Frage wie (b)/(B1h 4) „Patts nach Regel 8 mit Berührung lösen“: B1g hat „In einen Stehenden fährt keiner“, B1f-Regel 8 nicht. Mit dieser Bedingung bliebe ein echtes Patt
 (N14) stehen, bis Regel 18 nach 45 s ungesehen aufräumt – N14 verlangt heute, dass einer fährt (Berührungen beim Lösen gezählt, nicht verboten). Nicht geändert (W67: so lassen);
 als Kipp-Möglichkeit im Kurzstand.
+
+## MH2, MH5, MH6, MH10 – Teilmengen (Kopien von src/k3, je mehrere Mutationen zugleich; „ROT:“ leer = alle Prüfungen grün)
+gegen N5,N15: MH2+MH5 grün · MH2+MH6 **rot (N5)** · MH5+MH6 grün · MH2+MH10 grün · MH5+MH10 grün · MH6+MH10 grün · MH2+MH6+MH10 **rot (N5)**
+gegen alle 15: MH2+MH5+MH10 grün (628 s) · MH5+MH6+MH10 grün (668 s); alle vier (MH11, Lauf 13) rot über N5
+Lesart: MH2 (Anfahren des Vorderen 10 s statt 4 s voraus) und MH6 (Regel 8 nicht gegen einen B1g-Wartenden) fangen dieselbe Lage – den Nachbarn, der neben den wartenden langen Wagen
+fährt; jede allein reicht. MH5 (Vorderer gibt nur bei Berührung ohne Zugabe nach) und MH10 (Halten hinter der Nase ab halt_b) sind in keiner gemessenen Zusammenstellung nötig, solange
+MH2 oder MH6 bleibt: ihre Folgen fangen die übrigen B1h-Teile ab (sie wurden in Lauf 13 gegen N15/N8 eingeführt, vor den späteren Teilen).
+Neue Gegenprobe MH12 (MH2 und MH6 zusammen, fünftes Feld N5) in test/k3-nebenspur-mutationen.cjs. Kern nicht vereinfacht (W76).
