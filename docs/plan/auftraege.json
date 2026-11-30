@@ -28420,6 +28420,91 @@
     "f6": "Kleinster Schritt je Paket eine Zahl oder eine Bedingung; nicht angefasst: Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/, Ladendaten; Stufe „Ermittlung“ nicht gebaut."
    },
    "pruefer": "Zweiter Prüfer über C8 Fassung 3 (Agent, 29.11.2026, 21:33–21:55): 16 Befunde (Summe statt je Stück, kleine Beute ohne Gewichtsgrenze, Maske schützt ganz, Tresorbohrer 9 kg in der Tasche, Handschuhe gesehen bei Besitz, Beschreibung im Auto, Kleidung fehlt, zwei Beute-Wege, Bauzettel nicht nachgezogen, Lücken der Prüfung) und 17 eigene Varianten, 14 grün – alle eingearbeitet (Bauzettel Inventar Abschnitt 8, Zeilen in test/k3-inventar-mutationen.cjs)."
+  },
+  {
+   "id": "2026-11-30-0124-ausbau-c",
+   "zeit": "2026-11-30 01:24",
+   "eingetragen": "30.11.2026, 01:5x (Lauf 9)",
+   "system": "wurfwaffen",
+   "wortlaut": "Geplante Aufgabe C, Regel „Nachts weiterarbeiten“ (Projektinhaber 30.11.2026, 00:31: „Wir haben genug zu tun oder? Nachts bleibt nichts stehen?“; Auswahl „Offene Punkte abarbeiten (Vorschlag)“ – „Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen. … Zusammengeführt wird dann Montag um 12:00.“ und zu Fragen „Nach Vorschlag entscheiden“ – „Die Spur entscheidet selbst, markiert es als kippbar und baut weiter. Namen und Design bleiben trotzdem Platzhalter.“). Lauf 9 der Spur C: offene Punkte nach Wichtigkeit (Kampf, Crews, Szenen, Leben, Ausrüstung; nicht C7, keine Heists) – zuerst Kampf: Frage 2 „Wurf- und Sprengwaffen?“ nach Vorschlag als Paket C9 Wurfwaffen.",
+   "okay": {
+    "wortlaut": "Offene Punkte abarbeiten (Vorschlag) – Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen.",
+    "zeit": "30.11.2026, 00:31",
+    "dazu": "Fragen: „Nach Vorschlag entscheiden“ – kippbar markieren, Namen und Design Platzhalter"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Nachtlauf bis 30.11., 11:00 (ab 11:00 kein neues Stück, bis 11:30 Schlussstand, dann Sperre „fertig“). Erstes Stück: C9 Wurfwaffen (Pfandflasche, Molli, Granate) mit voller Prüfkette; die Wahl selbst nach Vorschlag, 30.11., kippbar (Bauzettel Abschnitt 0). Danach weitere offene Punkte nach Wichtigkeit.",
+   "vorab": {
+    "f1": "Daten: Läden aus art/karte3/wirtschaft.json (Späti L127/L128/L129/L155/L307, Getränke L228–L231, alle mit Tür in npc-daten.json; L003 ohne Tür nicht dabei), Händler aus waffen-daten.json (L007, L008, L145), Preise aus daten/wirtschaft.json (Flasche Bier 1,5) und preise.json (muni.granate 1200 je 8, muni.tinte 25). Welt wie die Probe (gesamt.js baue, Objekt D).",
+    "f2": "Annahmen im Bauzettel (Abschnitt Annahmen), je an Daten und Quelltext geprüft: verletze mit art schlag/schuss und d=0, Leben schaden 'schuss', Kampfreaktion macht aus 'schuss' die Tat Schüsse, Inventar rechnet über gramm(), Festnahme ersetzt das Inventar-Objekt. Zahlen ohne Beleg sind als A markiert.",
+    "f3": "Neue Wurfwaffen sind ein neues System, keine Stelle eines Fehlers. Gleicher Grund wie früher: Gegenschlag aus der Ferne (C2 Befund 1) – daher d=0 an verletze; Zustand, der etwas ausschließt, jede Runde durchsetzen (LC3) – Feuer am Spieler nur, wenn Leben nicht sperrt.",
+    "f4": "Gemessen mit test/k3-wurf.cjs (W1–W10) vor dem Kern, Ausgangswert art/karte3/wurf-ausgangswert.txt (Kern fehlt: 0 von 10), Gegenproben test/k3-wurf-mutationen.cjs, Langlauf im Test, Ladetest test/k3-wurf-welt.cjs.",
+    "f5": "Probe-Spieldatei dist/der-block-karte3-probe-c.html, Sprungpunkte „Test: Wurfwaffen – Späti …“ und „… – Hafenkneipe …“; Zettel zeigt Hand, Stück, Flug, Feuer, Granate, Leben des Ziels. Der Projektinhaber sieht es beim Zusammenführen (30.11., 12:00).",
+    "f6": "Kleinster Schritt: Bauzettel mit der Wahl (Abschnitt 0, kippbar); dann Prüfung, Kern, Probe einzeln hochgeladen. Nicht angefasst: fahren.js, verkehr.js, Motor, Hauptspieldatei, alle bestehenden Kerne (nur Hüllen in verknuepfe)."
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Fragen an den Projektinhaber entscheidet die Spur nach Vorschlag: Wahl „nach Vorschlag, 30.11., kippbar“",
+     "regel": "Die Wahl der Wurfwaffen (Frage 2) wird nach Vorschlag getroffen, in wahlen-c.md und im Kurzstand unter „Für den Projektinhaber zum Kippen“ eingetragen; Namen bleiben Platzhalter."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**[W] Pfandflasche wird geworfen:** fliegt im Bogen, zerschellt mit Scherben und Klirren, Glasreste bleiben am Boden; im Wasser nur ein Platscher.",
+     "regel": "Die Pfandflasche wird als Wurfwaffe gebaut (Wunsch); Bogen, Scherben, Klirren und Glasreste sind Aussehen und Ton und bleiben offen; Molli und Granate aus der alten Waffenliste."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "**Nichts hängt für immer:** Jeder Wartezustand hat ein Ende (Zeitgrenze, Ausweichplan, zuletzt Entfernen außer Sicht).",
+     "regel": "Jedes Feuer, jede Granate und jeder Flug hat ein festes Ende; der Langlauf misst, dass die Listen danach leer sind; Leben der Leute bleibt im Nahkampf (eine Wahrheit)."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "Nach der Probe läuft ein zweiter Prüfer als eigener Agent über Kern und Prüfung; jeder Befund wird behoben oder als offen benannt, bevor das Paket fertig ist."
+    },
+    "docs/plan/bauzettel-schusswaffen-ab.md": {
+     "zitat": "**Ziel** ist der nächste Läufer bis zur Reichweite, im Zielkegel (bis 10° neben der Blickrichtung) und ohne Wand dazwischen, der nicht tot ist",
+     "regel": "Der Wurf wählt sein Ziel nach derselben Regel wie der Schuss (Kegel 10°, Wand, nicht tot), Händler und eine Hand wie C3; Treffer nur über K.verletze."
+    }
+   },
+   "status": "offen",
+   "fehlt": "in Arbeit (Lauf 9)",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Bauzettel C9 mit Wahl, Verbindungsplan, Quellen, Annahmen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-wurfwaffen-ab.md",
+       "enthaelt": [
+        "## 0. Die Wahl",
+        "## 3. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst mit Ausgangswert, Kern, Gegenproben, Probe mit Ladetest, zweiter Prüfer",
+     "status": "offen",
+     "fehlt": "in Arbeit"
+    },
+    {
+     "nr": 3,
+     "text": "Nachtrag „Nachts weiterarbeiten“ in ausbau-1127.md",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/ausbau-1127.md",
+       "enthaelt": [
+        "## 9. Nachtrag 30.11.2026, 00:31"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

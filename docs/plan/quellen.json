@@ -389,7 +389,7 @@
    ],
    "hinweis": "AUSBAU-C Anfang/Ende: angelegt 27.11.2026, 17:09 (Ausbau-Lauf 1 der Spur C, Paket C1 Leben). Eigene Wahlen stehen in docs/plan/wahlen-c.md (nicht auf der Leseliste, weil jeder Lauf dort anhängt).",
    "stand": {
-    "docs/plan/ausbau-1127.md": "46c263838819",
+    "docs/plan/ausbau-1127.md": "c704dc3e8634",
     "docs/plan/erfahrungen.md": "451d269c5a7a",
     "docs/plan/verbindungen.md": "b102dc7ac3ce",
     "docs/plan/re3-studie.md": "558573ab09e1",
@@ -398,7 +398,7 @@
     "docs/plan/bewegung.md": "295b8a0b7401",
     "docs/plan/pruefer-vorlage.md": "f491d0581eee"
    },
-   "abgeglichen": "2026-11-27"
+   "abgeglichen": "2026-11-30"
   },
   "nahkampf": {
    "doc": "docs/plan/bauzettel-nahkampf-ab.md",
@@ -414,7 +414,7 @@
    ],
    "hinweis": "AUSBAU-C Anfang/Ende: angelegt 28.11.2026, 02:12 (Ausbau-Lauf 3 der Spur C, Paket C2 Nahkampf). Eigene Wahlen stehen in docs/plan/wahlen-c.md (nicht auf der Leseliste, weil jeder Lauf dort anhängt).",
    "stand": {
-    "docs/plan/ausbau-1127.md": "70802d837bd5",
+    "docs/plan/ausbau-1127.md": "c704dc3e8634",
     "docs/plan/erfahrungen.md": "451d269c5a7a",
     "docs/plan/verbindungen.md": "b102dc7ac3ce",
     "docs/plan/re3-studie.md": "558573ab09e1",
@@ -422,7 +422,7 @@
     "docs/plan/pruefer-vorlage.md": "f491d0581eee",
     "docs/plan/bauzettel-leben-ab.md": "479d08921b1d"
    },
-   "abgeglichen": "2026-11-29"
+   "abgeglichen": "2026-11-30"
   },
   "schusswaffen": {
    "doc": "docs/plan/bauzettel-schusswaffen-ab.md",
@@ -436,13 +436,13 @@
    ],
    "hinweis": "AUSBAU-C Anfang/Ende: angelegt 29.11.2026 (Ausbau-Lauf 4 der Spur C, Paket C3 Schusswaffen und Waffenhandel). Eigene Wahlen stehen in docs/plan/wahlen-c.md.",
    "stand": {
-    "docs/plan/ausbau-1127.md": "70802d837bd5",
+    "docs/plan/ausbau-1127.md": "c704dc3e8634",
     "docs/plan/erfahrungen.md": "451d269c5a7a",
     "docs/plan/verbindungen.md": "b102dc7ac3ce",
     "docs/plan/pruefer-vorlage.md": "f491d0581eee",
     "docs/plan/bauzettel-nahkampf-ab.md": "90b18c641ab1"
    },
-   "abgeglichen": "2026-11-29"
+   "abgeglichen": "2026-11-30"
   },
   "kampfreaktion": {
    "doc": "docs/plan/bauzettel-kampfreaktion-ab.md",
@@ -457,14 +457,14 @@
    ],
    "hinweis": "AUSBAU-C Anfang/Ende: angelegt 29.11.2026 (Ausbau-Lauf 4 der Spur C, Paket C4 Reaktionen auf Kampf). Eigene Wahlen stehen in docs/plan/wahlen-c.md.",
    "stand": {
-    "docs/plan/ausbau-1127.md": "70802d837bd5",
+    "docs/plan/ausbau-1127.md": "c704dc3e8634",
     "docs/plan/erfahrungen.md": "451d269c5a7a",
     "docs/plan/verbindungen.md": "b102dc7ac3ce",
     "docs/plan/pruefer-vorlage.md": "f491d0581eee",
     "docs/plan/bauzettel-nahkampf-ab.md": "90b18c641ab1",
     "docs/plan/bauzettel-schusswaffen-ab.md": "00a0f0ac26dd"
    },
-   "abgeglichen": "2026-11-29"
+   "abgeglichen": "2026-11-30"
   },
   "crews": {
    "doc": "docs/plan/bauzettel-crews-ab.md",
@@ -479,14 +479,14 @@
    ],
    "hinweis": "AUSBAU-C Anfang/Ende: angelegt 29.11.2026 (Ausbau-Lauf 4 der Spur C, Paket C5 Crews und Reviere). Eigene Wahlen stehen in docs/plan/wahlen-c.md.",
    "stand": {
-    "docs/plan/ausbau-1127.md": "70802d837bd5",
+    "docs/plan/ausbau-1127.md": "c704dc3e8634",
     "docs/plan/erfahrungen.md": "451d269c5a7a",
     "docs/plan/re3-studie.md": "558573ab09e1",
     "docs/plan/verbindungen.md": "b102dc7ac3ce",
     "docs/plan/pruefer-vorlage.md": "f491d0581eee",
     "docs/plan/bauzettel-kampfreaktion-ab.md": "dbe53b4809d4"
    },
-   "abgeglichen": "2026-11-29"
+   "abgeglichen": "2026-11-30"
   },
   "szenen": {
    "doc": "docs/plan/bauzettel-szenen-ab.md",
@@ -501,14 +501,14 @@
    ],
    "hinweis": "Angelegt 29.11.2026 (Ausbau-Lauf 4 der Spur C, Paket C6 Szenen am Straßenrand). Eigene Wahlen stehen in docs/plan/wahlen-c.md.",
    "stand": {
-    "docs/plan/ausbau-1127.md": "9684028b1f2b",
+    "docs/plan/ausbau-1127.md": "c704dc3e8634",
     "docs/plan/erfahrungen.md": "451d269c5a7a",
     "docs/plan/re3-studie.md": "558573ab09e1",
     "docs/plan/verbindungen.md": "b102dc7ac3ce",
     "docs/plan/pruefer-vorlage.md": "f491d0581eee",
-    "docs/plan/bauzettel-crews-ab.md": "d0d26e88d746"
+    "docs/plan/bauzettel-crews-ab.md": "9597eccb6935"
    },
-   "abgeglichen": "2026-11-29"
+   "abgeglichen": "2026-11-30"
   },
   "heist": {
    "doc": "docs/plan/bauzettel-heist-juwelier-ab.md",
@@ -523,14 +523,14 @@
    ],
    "hinweis": "Angelegt 29.11.2026 (Ausbau-Lauf 4 der Spur C, Paket C7a Heist Juwelier). Eigene Wahlen stehen in docs/plan/wahlen-c.md.",
    "stand": {
-    "docs/plan/ausbau-1127.md": "9684028b1f2b",
+    "docs/plan/ausbau-1127.md": "c704dc3e8634",
     "docs/plan/erfahrungen.md": "451d269c5a7a",
     "docs/plan/bauzettel-schusswaffen-ab.md": "00a0f0ac26dd",
     "docs/plan/bauzettel-betriebe-gd.md": "e8da7a595149",
     "docs/plan/verbindungen.md": "b102dc7ac3ce",
     "docs/plan/pruefer-vorlage.md": "f491d0581eee"
    },
-   "abgeglichen": "2026-11-29"
+   "abgeglichen": "2026-11-30"
   },
   "inventar": {
    "doc": "docs/plan/bauzettel-inventar-ab.md",
@@ -546,7 +546,7 @@
    ],
    "hinweis": "Angelegt 29.11.2026 (Ausbau-Lauf 6 der Spur C, Paket C8 Inventar und Ausrüstung). Eigene Wahlen stehen in docs/plan/wahlen-c.md.",
    "stand": {
-    "docs/plan/ausbau-1127.md": "30e2bf3bf9ba",
+    "docs/plan/ausbau-1127.md": "c704dc3e8634",
     "docs/plan/erfahrungen.md": "451d269c5a7a",
     "docs/plan/bauzettel-schusswaffen-ab.md": "00a0f0ac26dd",
     "docs/plan/bauzettel-heist-juwelier-ab.md": "674f7fa4592a",
@@ -554,7 +554,27 @@
     "docs/plan/verbindungen.md": "b102dc7ac3ce",
     "docs/plan/pruefer-vorlage.md": "f491d0581eee"
    },
-   "abgeglichen": "2026-11-29"
+   "abgeglichen": "2026-11-30"
+  },
+  "wurfwaffen": {
+   "doc": "docs/plan/bauzettel-wurfwaffen-ab.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/ausbau-1127.md",
+    "docs/plan/erfahrungen.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/pruefer-vorlage.md",
+    "docs/plan/bauzettel-schusswaffen-ab.md"
+   ],
+   "hinweis": "AUSBAU-C Anfang/Ende: angelegt 30.11.2026 (Ausbau-Lauf 9 der Spur C, Paket C9 Wurfwaffen, Nachtlauf). Eigene Wahlen stehen in docs/plan/wahlen-c.md.",
+   "stand": {
+    "docs/plan/ausbau-1127.md": "c704dc3e8634",
+    "docs/plan/erfahrungen.md": "451d269c5a7a",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee",
+    "docs/plan/bauzettel-schusswaffen-ab.md": "00a0f0ac26dd"
+   },
+   "abgeglichen": "2026-11-30"
   }
  },
  "eintraege": [

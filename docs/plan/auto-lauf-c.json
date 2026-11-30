@@ -1,9 +1,9 @@
 {
  "status": "läuft",
  "start": "2026-11-30T01:25:51+01:00",
- "herzschlag": "2026-11-30T01:25:51+01:00",
+ "herzschlag": "2026-11-30T01:32:52+01:00",
  "auftrag": "2026-11-30-0124-ausbau-c",
- "paket": "Nachtlauf (Lauf 9): offene Punkte nach Wichtigkeit – zuerst Kampf",
+ "paket": "C9 Wurfwaffen (Pfandflasche, Molli, Granate): Bauzettel fertig, als Nächstes Prüfung zuerst",
  "erledigt": [
   "C1 Leben, Verletzung, Tod, Krankenhaus",
   "C2 Nahkampf",
@@ -19,6 +19,6 @@
   "C7a als vorläufig markiert (ruht)"
  ],
  "notiz": "Lauf 9 übernimmt die Sperre „fertig“ von 01:04 (vor 30.11., 11:00 wie frei, Regel „Nachts weiterarbeiten“ 30.11., 00:31).",
- "jetzt": "Lesen und Auftrag eintragen (seit 01:27)",
+ "jetzt": "Prüfung test/k3-wurf.cjs schreiben (seit 01:32, Ausgangswert danach, Ende Prüfung gegen 02:45)",
  "naechstes_paket": "keins in Spur C – Zusammenführen, sobald alle vier Sperren auf „fertig“ stehen; danach als neues Paket die Stufe „Ermittlung“"
 }
