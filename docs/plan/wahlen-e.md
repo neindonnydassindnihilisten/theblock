@@ -63,3 +63,4 @@ Niemand hat zugeschaut; jede Wahl ist einzeln kippbar. Grund und Quelle je Punkt
 | W45 | Isometrische Sicht **auch draußen** – Sicht 5 bleibt überall wählbar | Lauf 1, Frage 6, Vorschlag (a) | Projektinhaber 30.11., 07:0x |
 Fragen 2 (Fensterwand), 4 (Kamera an der Wand, W34) und 5 (Schnitt-Raum 400 m über der Tür) bleiben nach Vorschlag, kippbar.
 | W46 | Fensterblick auch für die Fenster nahtloser Räume; Auge 1,5 m über dem Boden der Ebene unter dem Fenster, aber im Fenster (10 cm vom Rand) – nach Vorschlag, 30.11., kippbar | offener Punkt „Fensterblick als Daten“; Fensterband der Halle beginnt erst 4,5 m über dem Boden | Bauzettel 16 |
+| W47 | Fenster: zusätzlich `verdeckt` = Anteil der Fensterhöhe, den Körper bis 2 m vor der Fassade in drei Spalten (15/50/85 % der Breite) verdecken, und der nächste davon – nach Vorschlag, 30.11., kippbar | der Strahl in Augenhöhe übersah das Podest der Außentreppe im Fenster | zweiter Prüfer N7 |

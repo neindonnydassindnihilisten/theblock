@@ -13,7 +13,8 @@ ROT  ok K2 auch draußen heben
 ROT  ok K2 Lauf 3: Folge draußen verändert
 ROT  ok K5 Lauf 3: Sicht nur in 10 Schritten
 ROT  ok K6 Lauf 3, zweiter Prüfer Befund 1: kein Neuanfang nach einem Sprung
+GRÜN!   K4 Lauf 3: Zwischenstand hinter einer Wand nicht erkannt (rot: )
 ROT  ok K4 Lauf 3, Befund 2: kein Übergang (Sprung)
 ROT  ok K4 Lauf 3: Zwischenweg ungeprüft
 ROT  ok K4 Lauf 3: Übergang nie fertig
-ERGEBNIS: 17 von 17 Gegenproben rot
+ERGEBNIS: 17 von 18 Gegenproben rot

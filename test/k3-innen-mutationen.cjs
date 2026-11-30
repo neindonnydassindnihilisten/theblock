@@ -31,7 +31,7 @@ const M = [
   ['Kamera-Deckenregel nur in der Mitte', 'for (let i = -1; i < 8; i++)', 'for (let i = -1; i < 0; i++)'],
   ['Tür in jeder Höhe', 'Math.abs(s.y - t.aussen.y) < 3', 'Math.abs(s.y - t.aussen.y) < 1e9'],
   ['Blende im Auto nicht abgebrochen', 'if (this.blende && s.auto) this.abbrechen();', ''],
-  ['Abbrechen wirkungslos', 'abbrechen() { this.blende = null; }', 'abbrechen() { }'],
+  ['Abbrechen wirkungslos', 'abbrechen() { this.blende = null; this.folge = null; }', 'abbrechen() { this.folge = null; }'],      // Lauf 3: abbrechen setzt auch die Kamera-Folge zurück; die Gegenprobe nimmt weiter nur die Blende heraus
   ['Halten nie', "halte: b ? (b.gesetzt ? { x: b.ziel.x, z: b.ziel.z } : b.start) : null };", 'halte: null };'],
   ['Blende ohne Aufblenden', 'if (b.t >= R.blende_ab + R.blende_auf - 1e-9) this.blende = null;', 'if (b.gesetzt) this.blende = null;'],
   ['Blendewert 0', "const wert = !b ? 0 :", 'const wert = 1 ? 0 :'],

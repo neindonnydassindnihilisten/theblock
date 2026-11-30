@@ -1,6 +1,6 @@
 # Gegenproben test/k3-innen-fenster.cjs
-ROT  ok F1 Kneipe ohne Fensterblick (auch F2, F3, F4)
-ROT  ok F1 ein Fenster doppelt, eines fehlt (auch F2, F3, F4)
+ROT  ok F1 Kneipe ohne Fensterblick (auch F2, F3, F4, F5)
+ROT  ok F1 ein Fenster doppelt, eines fehlt (auch F2, F3, F4, F5)
 ROT  ok F2 Punkt 0,5 m längs der Fassade verschoben (auch F4)
 ROT  ok F2 Richtung nach innen (auch F4)
 ROT  ok F3 Auge 1 m zu hoch (Kesselhaus)
@@ -8,5 +8,7 @@ ROT  ok F3 Auge am Boden (Fensterband der Halle)
 ROT  ok F4 Straße als frei
 ROT  ok F4 Straße 2 m weiter
 ROT  ok F4 gegenüber falsches Haus
+ROT  ok F5 Lauf 3: Podest vor dem Fenster übersehen
+ROT  ok F5 Lauf 3: Kneipe halb verdeckt
 ROT  ok F4 Kesselhaus sieht eine Straße
-ERGEBNIS: 10 von 10 Gegenproben rot
+ERGEBNIS: 12 von 12 Gegenproben rot

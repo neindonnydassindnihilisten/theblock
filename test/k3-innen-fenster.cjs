@@ -10,7 +10,8 @@ const DATEI = arg.includes('--daten') ? path.resolve(arg[arg.indexOf('--daten') 
 // Strahl 80 m; Mitte der Öffnung auf 2 cm; auf der Fassade des eigenen Hauskörpers auf 5 cm; Ziel auf 0,1 m; ein Fenster vor einer Wand näher als 2 m ist ein Fehler (wie V6)
 const SOLL = { auge: 1.5, im_fenster: .1, weit: 80, mitte_m: .02, fassade_m: .05, ziel_m: .1, frei_m: 2.0, min_fenster: 8 };
 const PRUEF = ['F1 jedes Fenster jedes nahtlosen Raums hat genau einen Fensterblick', 'F2 Punkt auf der Fassade in der Mitte der Öffnung, Richtung nach außen',
-  'F3 Augenhöhe: Boden der Ebene + 1,5 m, im Fenster', 'F4 Ziel nachgerechnet (Straße mit Gegenfassade, Haus, frei); keine Brandwand, kein Fenster vor einer Wand'];
+  'F3 Augenhöhe: Boden der Ebene + 1,5 m, im Fenster', 'F4 Ziel nachgerechnet (Straße mit Gegenfassade, Haus, frei); keine Brandwand, kein Fenster vor einer Wand',
+  'F5 was in der ganzen Öffnung bis 2 m davor steht (Anteil der Fensterhöhe, nächster Körper) – auch dünne Podeste (Lauf 3, zweiter Prüfer N7)'];
 const ERG = []; const pruef = (n, ok, info) => { ERG.push(ok); if (!still) console.log((ok ? 'OK   ' : 'ROT  ') + n + (info && info.length ? '\n       ' + info.slice(0, 14).join('\n       ') : '')); if (!ok && still) console.log('ROT: ' + n); };
 const ende = () => { const n = ERG.filter(Boolean).length; console.log('ERGEBNIS: ' + n + ' von ' + ERG.length + ' Prüfungen grün'); process.exit(n === ERG.length ? 0 : 1); };
 process.on('uncaughtException', e => { console.log('ROT: Absturz der Prüfung (' + String(e && e.message).split('\n')[0] + ')'); process.exit(1); });
@@ -35,7 +36,15 @@ function strahl(k, A, n, y) {
   if (g !== null) return { ziel: 'strasse', d: g * SOLL.weit, p: P(g), gegen: hs.length ? { haus: hs[0][1].haus, d: hs[0][0] * SOLL.weit } : null };
   return { ziel: 'frei', d: SOLL.weit, p: E };
 }
-const f1 = [], f2 = [], f3 = [], f4 = [], info = []; let n = 0;
+const f1 = [], f2 = [], f3 = [], f4 = [], f5 = [], info5 = [], info = []; let n = 0;
+// eigene Rechnung F5: drei Spalten (15/50/85 % der Breite), Strecke 5 cm vor der Fassade bis 2 m; jeder Körper (außer dem eigenen), den die Strecke berührt, verdeckt seine Höhe im Fenster
+const beruehrt = (A, B, P) => imPoly(A[0], A[1], P) || imPoly(B[0], B[1], P) || P.some((p, i) => schnittT(A, B, p, P[(i + 1) % P.length]) !== null);
+function davor(o, k) { let anteil = 0, best = null; const hoch = o.y1 - o.y0;
+  for (const t of [.15, .5, .85]) { const q0 = [o.a[0] + (o.b[0] - o.a[0]) * t + o.n[0] * .05, o.a[1] + (o.b[1] - o.a[1]) * t + o.n[1] * .05], q1 = [q0[0] + o.n[0] * 2, q0[1] + o.n[1] * 2], iv = [];
+    for (const h of HAEUSER) { if (h === k) continue; const u = Math.max(h.unten, o.y0), w = Math.min(h.oben, o.y1); if (w <= u || !beruehrt(q0, q1, h.p)) continue; iv.push([u, w]);
+      const d = imPoly(q0[0], q0[1], h.p) ? 0 : randAbst(q0[0], q0[1], h.p); if (!best || d < best[0]) best = [d, h]; }
+    iv.sort((a, b) => a[0] - b[0]); let bed = 0, e = -1e9; for (const [u, w] of iv) { if (u > e) { bed += w - u; e = w; } else if (w > e) { bed += w - e; e = w; } } anteil += bed / hoch / 3; }
+  return { anteil, haus: best ? best[1].haus : null, rolle: best ? best[1].rolle || null : null, abstand: best ? best[0] + .05 : null }; }
 for (const r of NR) { const F = r.oeffnungen.filter(o => o.art === 'fenster'), FB = r.fensterblick || [];
   if (FB.length !== F.length) f1.push(r.id + ': ' + FB.length + ' Fensterblicke für ' + F.length + ' Fenster');
   for (const o of F) { n++; const b = FB.filter(q => q.fenster === o.id); if (b.length !== 1) { f1.push(r.id + ' ' + o.id + ': ' + b.length + ' Fensterblicke'); continue; } const q = b[0], nm = r.id + ' ' + o.id;
@@ -55,10 +64,14 @@ for (const r of NR) { const F = r.oeffnungen.filter(o => o.art === 'fenster'), F
       if (e.ziel === 'haus' && q.haus !== e.haus) f4.push(nm + ': Haus ' + q.haus + ' statt ' + e.haus);
       if (e.ziel === 'strasse') { const g = q.gegenueber || null; if (!e.gegen !== !g) f4.push(nm + ': gegenüber ' + JSON.stringify(g) + ', nachgerechnet ' + JSON.stringify(e.gegen));
         else if (g && (g.haus !== e.gegen.haus || Math.abs(g.abstand - (e.gegen.d + .05)) > SOLL.ziel_m)) f4.push(nm + ': gegenüber ' + g.haus + ', nachgerechnet ' + e.gegen.haus); } }
+    { const v = q.verdeckt, e5 = davor(o, k); if (!v) f5.push(nm + ': Feld verdeckt fehlt'); else { if (Math.abs(v.anteil - e5.anteil) > .011) f5.push(nm + ': verdeckt ' + v.anteil + ', nachgerechnet ' + e5.anteil.toFixed(3));
+        if (v.haus !== e5.haus || (v.rolle || null) !== e5.rolle) f5.push(nm + ': davor ' + v.haus + '/' + v.rolle + ', nachgerechnet ' + e5.haus + '/' + e5.rolle); else if (e5.abstand !== null && Math.abs(v.abstand - e5.abstand) > SOLL.ziel_m) f5.push(nm + ': davor in ' + v.abstand + ' m, nachgerechnet ' + e5.abstand.toFixed(2));
+        info5.push(nm + ': ' + (e5.anteil * 100).toFixed(0) + ' % der Fensterhöhe verdeckt' + (e5.haus ? ' (' + e5.haus + ' ' + (e5.rolle || '') + ' in ' + e5.abstand.toFixed(2) + ' m)' : '')); } }
     if (q.ziel === 'haus' && q.abstand < SOLL.frei_m) f4.push(nm + ': Fenster vor einer Wand (' + q.abstand + ' m bis ' + q.haus + ')');
     info.push(nm + ': ' + q.ziel + ' in ' + Number(q.abstand).toFixed(1) + ' m' + (q.haus ? ' (' + q.haus + ')' : '') + (q.gegenueber ? ', gegenüber ' + q.gegenueber.haus + ' in ' + q.gegenueber.abstand + ' m' : '') + ', Auge ' + q.y); } }
 pruef(PRUEF[0], !f1.length && n >= SOLL.min_fenster, f1.length ? f1 : [n + ' Fenster in ' + NR.length + ' nahtlosen Räumen, je ein Fensterblick']);
 pruef(PRUEF[1], !f2.length && !f1.length, f2.length ? f2 : ['alle auf der Fassade, in der Mitte der Öffnung, nach außen']);
 pruef(PRUEF[2], !f3.length && !f1.length, f3.length ? f3 : ['Augenhöhen wie gerechnet']);
 pruef(PRUEF[3], !f4.length && !f1.length, f4.length ? f4 : info);
+pruef(PRUEF[4], !f5.length && !f1.length && info5.length >= SOLL.min_fenster, f5.length ? f5 : info5);
 ende();

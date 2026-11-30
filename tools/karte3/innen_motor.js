@@ -51,11 +51,12 @@
   };
   function zettelZeigen(z) {
     if (!z.drinnen) { zettel.innerHTML = '<b>Innen (Probe)</b> · draußen'; return; }
-    const r = RAEUME[RID.indexOf(z.raum)], e = r.ebenen.find(q => q.n === z.ebene), yv = steht === undefined ? 0 : steht, n = [];
+    const r = RAEUME[RID.indexOf(z.raum)], e = r.ebenen.find(q => q.n === z.ebene), yv = steht === undefined ? bodenY(sp.x, sp.z) : steht, n = [];
     for (const k of r.koerper) if (k.name && k.art === 'moebel' && Math.abs(k.y0 - yv) < 2.5) { const m = k.p.reduce((s, p) => [s[0] + p[0] / k.p.length, s[1] + p[1] / k.p.length], [0, 0]); if (Math.hypot(m[0] - sp.x, m[1] - sp.z) < 4) n.push(k.name); }
     for (const s of r.stellflaechen) { const m = s.p.reduce((q, p) => [q[0] + p[0] / s.p.length, q[1] + p[1] / s.p.length], [0, 0]); if (Math.abs(s.y - yv) < 2.5 && Math.hypot(m[0] - sp.x, m[1] - sp.z) < 3) n.push('Stellfläche ' + s.name + ' (' + s.zweck + ')'); }
-    // Lauf 3 (N7): nahe einem Fenster steht sein Fensterblick (nur Daten; nahtlose Räume liegen in der Welt, Räume mit Schnitt geben den Punkt an der echten Fassade an)
-    const fb = (r.fensterblick || []).filter(q => r.art === 'nahtlos' ? Math.hypot(q.x - sp.x, q.z - sp.z) < 3 && Math.abs(q.y - yv) < 3 : true).map(q => 'Fenster: ' + q.ziel + ' in ' + Number(q.abstand).toFixed(1) + ' m' + (q.gegenueber ? ', gegenüber ' + q.gegenueber.haus : '') + (q.haus ? ' (' + q.haus + ')' : ''));
+    // Lauf 3 (N7): nahe einem Fenster steht sein Fensterblick (nur Daten; nahtlose Räume liegen in der Welt, Räume mit Schnitt geben den Punkt an der echten Fassade an).
+    // Höhe: Auge über den Füßen, bis 6 m (Fensterband der Halle); die Füße ohne steht aus bodenY (zweiter Prüfer N7, Befunde 5 und 6: vorher 0 und ±3 m – der Zettel blieb leer)
+    const fb = (r.fensterblick || []).filter(q => r.art === 'nahtlos' ? Math.hypot(q.x - sp.x, q.z - sp.z) < 3 && q.y >= yv && q.y - yv < 6 : true).map(q => 'Fenster: ' + q.ziel + ' in ' + Number(q.abstand).toFixed(1) + ' m' + (q.gegenueber ? ', gegenüber ' + q.gegenueber.haus : '') + (q.haus ? ' (' + q.haus + ')' : '') + (q.verdeckt && q.verdeckt.anteil > 0 ? ' · davor ' + (q.verdeckt.rolle || q.verdeckt.haus) + ' ' + Math.round(q.verdeckt.anteil * 100) + ' %' : ''));
     zettel.innerHTML = '<b>Innen (Probe)</b> · ' + r.name + ' · ' + (r.art === 'nahtlos' ? 'nahtlos' : 'Schnitt') + '<br>Ebene ' + (e ? e.name : z.ebene) + (n.length ? '<br><small>nah: ' + [...new Set(n)].join(', ') + '</small>' : '') + (fb.length ? '<br><small>' + fb.slice(0, 3).join('<br>') + '</small>' : '');
   }
   // ---------- Sicht 5: isometrisch (gerade Projektion, fester Neigungswinkel; Q/E und Maus drehen, Mausrad zoomt) ----------

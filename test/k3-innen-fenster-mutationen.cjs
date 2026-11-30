@@ -13,6 +13,8 @@ const FAELLE = [
   ['F4', 'Straße als frei', D => { const q = fb(D, 'kneipe', 1); q.ziel = 'frei'; delete q.gegenueber; }],
   ['F4', 'Straße 2 m weiter', D => { fb(D, 'lagerhalle', 0).abstand += 2; }],
   ['F4', 'gegenüber falsches Haus', D => { fb(D, 'kneipe', 0).gegenueber.haus = 'G1'; }],
+  ['F5', 'Lauf 3: Podest vor dem Fenster übersehen', D => { fb(D, 'kesselhaus', 0).verdeckt = { anteil: 0, haus: null, rolle: null, abstand: null }; }],
+  ['F5', 'Lauf 3: Kneipe halb verdeckt', D => { Object.assign(fb(D, 'kneipe', 0).verdeckt, { anteil: .5, haus: 'G1', rolle: 'kern', abstand: 1 }); }],
   ['F4', 'Kesselhaus sieht eine Straße', D => { Object.assign(fb(D, 'kesselhaus', 1), { ziel: 'strasse', abstand: 5 }); }],
 ];
 let ok = 0; const aus = [];

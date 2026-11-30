@@ -1,0 +1,10 @@
+Zweiter Prüfer Spur E, N7 Fensterblick in nahtlosen Räumen und Befund N6 Außentreppe, 30.11.2026, 08:2x; Stand e25d3be; Subagent nach docs/plan/pruefer-vorlage.md, Befunde sind Fehler. Gekürzt.
+1 Kesselhaus „frei 80 m“: beide Fenster liegen direkt hinter der Außentreppe; das obere Podest (12,48–12,63 m) liegt in der Öffnung (10,60–13,10 m) in 0 m Abstand; das Auge 11,199 trifft die Lücke zwischen den Podesten.
+2 Annahme 2 (Strahl sieht Treppe, Schornstein, Kopfbau; „Zeile 62“) stimmt in der Wirkung nicht – waagrechter Strahl aus der Mitte, Höhenfilter lässt dünne Podeste fast nie durch.
+3 „Garten“ durch die Daten nicht belegt; der Garten des Sonderbaus liegt auf der Gegenseite.
+4 Prüfung bildet das Modell des Generators nach (gleiche blinde Flecken); keine Prüfung der Öffnung in Höhe und Breite; Gegenproben ändern nur erzeugte Daten.
+5 Y5 muss rot sein (Fensterband 4,6 m über dem Boden, Filter ±3 m); Ergebnisdatei von vor N7.
+6 Zettel im Spiel ohne steht: yv = 0, kein Fenster, keine Möbel (seit Lauf 1).
+7 Commit-Nachricht e25d3be „1/4“, richtig 0/4.
+In Ordnung: Punkte auf der Fassade (0–1 mm), Augenhöhen nach W46, Kneipe und Lagerhalle plausibel, Bäume/Zäune kennen die Daten nicht, Befund Außentreppe (Abschnitt 15) stimmt.
+Behebung: docs/plan/bauzettel-innen-ab.md Abschnitt 16.1.

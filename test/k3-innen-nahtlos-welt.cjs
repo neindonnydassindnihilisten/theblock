@@ -89,7 +89,10 @@ const SOLL = { vorlagen: ['kneipe', 'lagerhalle'], schnitt_ueber: 2.6, kamera_de
   { const w = [], info = []; const KH = DATEN.raeume.find(r => r.id === 'kesselhaus');
     for (const r of RAEUME.concat([KH])) for (const q of (r.fensterblick || [])) { const ey = Math.max(...r.ebenen.filter(e => e.y <= q.y).map(e => e.y));
       const t = await p.evaluate(([x, z, y]) => { sp.x = x; sp.z = z; steht = y; __innen.abbrechen(); for (let i = 0; i < 12; i++) schritt(1 / 30); return document.getElementById('innenZettel').innerText; }, [q.x - q.n[0] * 1.4, q.z - q.n[1] * 1.4, ey]);
-      const soll = 'Fenster: ' + q.ziel + ' in ' + Number(q.abstand).toFixed(1) + ' m'; if (!t.includes(soll)) w.push(r.id + ' ' + q.fenster + ': Zettel ohne „' + soll + '“ (' + t.replace(/\n/g, ' | ').slice(0, 120) + ')'); else info.push(r.id + ' ' + q.fenster + ': ' + soll); }
+      const soll = 'Fenster: ' + q.ziel + ' in ' + Number(q.abstand).toFixed(1) + ' m'; if (!t.includes(soll)) w.push(r.id + ' ' + q.fenster + ': Zettel ohne „' + soll + '“ (' + t.replace(/\n/g, ' | ').slice(0, 120) + ')'); else info.push(r.id + ' ' + q.fenster + ': ' + soll);
+      // auch ohne steht (Füße aus bodenY wie im Spiel; zweiter Prüfer N7, Befund 6) – nur im Erdgeschoss, wo der Boden unten der Boden der Ebene ist
+      if (ey === r.y0) { const t2 = await p.evaluate(([x, z]) => { sp.x = x; sp.z = z; steht = undefined; __innen.abbrechen(); for (let i = 0; i < 12; i++) schritt(1 / 30); return document.getElementById('innenZettel').innerText; }, [q.x - q.n[0] * 1.4, q.z - q.n[1] * 1.4]);
+        if (!t2.includes(soll)) w.push(r.id + ' ' + q.fenster + ': ohne steht Zettel ohne „' + soll + '“'); } }
     pr('Y5 Lauf 3: Fensterblick am Fenster im Zettel (Motor)', w, info.length ? info : ['keine Fenster']); }
   await b.close();
   const n = erg.filter(e => e[1]).length; console.log('ERGEBNIS: ' + n + ' von ' + erg.length + ' Weltprüfungen grün'); process.exit(n === erg.length ? 0 : 1);

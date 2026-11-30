@@ -463,7 +463,24 @@ def fensterblick_nahtlos(r, H, blick):
         k = min(eigen, key=lambda k: Polygon(k['p']).exterior.distance(Point(x, z)))
         boden = max(e['y'] for e in r['ebenen'] if e['y'] <= o['y0'] + .01)
         ay = min(max(boden + 1.5, o['y0'] + .1), o['y1'] - .1)
-        FB.append(dict(fenster=o['id'], x=R2(x), z=R2(z), y=R2(ay), n=o['n'], **blick(k, x, z, float(o['n'][0]), float(o['n'][1]), ay)))
+        # Lauf 3 (zweiter Prüfer N7, Befunde 1, 2, 4): ein Strahl aus der Mitte in Augenhöhe übersieht, was in der Öffnung steht (Podeste der Außentreppe vor dem Wohnbereich).
+        # Darum zusätzlich drei Spalten über die Breite der Öffnung (15/50/85 %) bis 2 m vor der Fassade: welcher Teil der Fensterhöhe von Körpern davor verdeckt ist (Höhen der
+        # Körper gegen die Öffnung von unten bis oben, zusammengelegt), im Mittel der Spalten, und der nächste Körper davor (Wahl W47, kippbar).
+        nn = np.array(o['n'], dtype=float); a_, b_ = np.array(o['a'], dtype=float), np.array(o['b'], dtype=float); hits = []; anteil = 0.0; hoch = o['y1'] - o['y0']
+        for t_ in (.15, .5, .85):
+            q0 = a_ + (b_ - a_) * t_ + nn * .05; L = LineString([tuple(q0), tuple(q0 + nn * 2.0)]); iv = []
+            for i in blick.tH.query(L):
+                h_ = blick.H[i]; u_, w_ = max(h_['unten'], o['y0']), min(h_['oben'], o['y1'])
+                if h_ is k or w_ <= u_ or not blick.P[i].intersects(L): continue
+                iv.append((u_, w_)); hits.append((0.0 if blick.P[i].contains(Point(*q0)) else Point(*q0).distance(blick.P[i]), h_))
+            iv.sort(); bed = 0.0; e_ = None
+            for u_, w_ in iv:
+                if e_ is None or u_ > e_: bed += w_ - u_; e_ = w_
+                elif w_ > e_: bed += w_ - e_; e_ = w_
+            anteil += bed / hoch / 3
+        nah = dict(anteil=R2(anteil), haus=None, rolle=None, abstand=None)
+        if hits: d0, h0 = min(hits, key=lambda t: t[0]); nah.update(haus=h0['haus'], rolle=h0.get('rolle'), abstand=R2(d0 + .05))
+        FB.append(dict(fenster=o['id'], x=R2(x), z=R2(z), y=R2(ay), n=o['n'], verdeckt=nah, **blick(k, x, z, float(o['n'][0]), float(o['n'][1]), ay)))
     return FB
 
 
