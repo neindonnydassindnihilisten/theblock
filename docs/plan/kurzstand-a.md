@@ -38,7 +38,7 @@ Kerne in `src/k3/` (neu in Spur A: `arbeit.js`, `kleinkram.js`, `aufstieg.js`, `
 - A12b-Reste fertig (Gegenproben Aufstieg 79/79, Betriebe 85/85, Spielstand 113/113, Labor 59/59; LA29, LA30); A5c fertig (Generator Fassung 3, Prüfung 6/6, Gegenproben 27/27); Geld-Leiter nach A5c 3/5.
 
 ## 3f. Frühere Läufe (Kurzform; Einzelheiten in git log, Bauzetteln und `art/karte3/*-test.txt`)
-- Lauf 16 A12b (Kauf mit Schwarzgeld, Überfälle schwerer), Lauf 15 A11b Stadt-Zahlen und A12 Messung, Lauf 14 A11a Speichern, Lauf 13 A10b Ware nehmen, Lauf 12 A10a Rauchen, Lauf 11 A9 Telefon, Lauf 10 A8b Flohmarkt, Lauf 9 A8a Fundsachen, Lauf 8 A6b Labor, Lauf 6 A6a Ware (Quellen-Check „ware“ von der Umgebung gesperrt, nicht umgangen), Lauf 5 A3/A4/A5, Lauf 1–3 A1, A2.
+- Lauf 16 A12b (Kauf mit Schwarzgeld, Überfälle schwerer), Lauf 15 A11b Stadt-Zahlen und A12 Messung, Lauf 14 A11a Speichern, Lauf 13 A10b Ware nehmen, Lauf 12 A10a Rauchen, Lauf 11 A9 Telefon, Lauf 10 A8b Flohmarkt, Lauf 9 A8a Fundsachen, Lauf 8 A6b Labor, Lauf 6 A6a Ware (Quellen-Check „ware“ damals von der Umgebung gesperrt; in Lauf 18 nach Lesen von ausbau-1127, verbindungen, erfahrungen 8/10/11, pruefer-vorlage bestätigt), Lauf 5 A3/A4/A5, Lauf 1–3 A1, A2.
 - Geänderte fremde Kerne (alle markiert AUSBAU-A): `npc.js`, `betriebe.js`, `polizei2.js`, `wirtschaft.js`, `immobilien.js`, `fund.js`, `gesamt.js`. G4 in `k3-gesamt` ist ein alter Befund des Verkehrs (Spur B).
 
 ## 4. Schnittstellen, die Spur A benutzt

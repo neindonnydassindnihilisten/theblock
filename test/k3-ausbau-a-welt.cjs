@@ -275,6 +275,25 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
         console.log('A5b:', JSON.stringify(r));
         if (!r.hier || !r.text || !r.text_miete) f.push('A5b: Sprungpunkt steht nicht am genannten Mietshaus oder nennt eine andere Miete ' + JSON.stringify(r));
         else if (!r.eigen || !/Haus kaufen .*: ok/.test(r.kauf) || r.fach !== r.miete || r.bar !== r.miete || !/Miete abholen .*: ok/.test(r.ab) || Object.values(r.geld).some(v => v)) f.push('A5b: ' + JSON.stringify(r)); } }
+    // ================= Lauf 18: A12c Befund 12 – Wohnung mit Schwarzgeld kaufen und verkaufen: der Schwarz-Anteil kommt schwarz zurück; zum Vergleich sauber gekauft aufs Konto (Knöpfe des Textes) =================
+    // dazu (F64): die Sprungpunkte A5c und A12b stehen in „Neu zum Testen“ (bis Lauf 17 nur im Bau nachgesehen)
+    await neuLaden();
+    { const tt = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k, o.soll || ''])), such = n => tt.find(x => x[1] === n);
+      for (const n of ['Test: A5c – Wohnung in wohlhabendem Haus (Verteilung nach Bewohnern)', 'Test: A12b – Überfall: Tresor, Viertel vorsichtig, stiller Alarm']) { const q = such(n); if (!q || q[2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: ' + n); }
+      const pc = such('Test: A12c – Wohnung mit Schwarzgeld kaufen und verkaufen (Schwarz-Anteil zurück)');
+      if (!pc || pc[2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: Test: A12c – Wohnung mit Schwarzgeld kaufen und verkaufen (Schwarz-Anteil zurück)');
+      else { const r = await p.evaluate(([i, kSchwarz, kKauf, kVerk, kWeg, kKonto]) => { const A = window.__ausbauA().a5, im = A.im, g = window.__geld().g; __sprung(i); __schritt(0.05, 6); const X = im.hier(); if (!X) return { hier: null };
+          const aus = { hier: X.id, s: X.s, text: D.orte[i].soll.includes('Wohnung ' + X.id + ' '), preis: X.preis_pf, text_vk: D.orte[i].soll.includes(Math.round(X.preis_pf * im.R.verkauf / 100) + ' DM') };
+          eval(kSchwarz); const b0 = { s: g.stand('sp:bar').s, w: g.stand('sp:bar').w }, k0 = g.stand('sp:konto').s; eval(kKauf); aus.kauf = A.meldung(); aus.schwarz_bezahlt = b0.w - g.stand('sp:bar').w;
+          const b1 = g.stand('sp:bar').w, k1 = g.stand('sp:konto').s; eval(kVerk); aus.verk = A.meldung(); aus.zurueck_w = g.stand('sp:bar').w - b1; aus.zurueck_konto = g.stand('sp:konto').s - k1;
+          eval(kWeg); eval(kKonto); const bs = g.stand('sp:bar').s; if (bs) g.vernichte('sp:bar', bs, 'entwickler', { wie: 'nur_sauber' }); eval(kKauf); aus.kauf2 = A.meldung(); const k2 = g.stand('sp:konto').s, b2 = g.stand('sp:bar').w; eval(kVerk); aus.verk2 = A.meldung();
+          aus.sauber_konto = g.stand('sp:konto').s - k2; aus.sauber_bar_w = g.stand('sp:bar').w - b2; aus.geld = g.pruefe(); aus.k0 = k0; return aus; },
+          [pc[0], knopf('200 000 DM schwarz ins Bargeld (Entwickler)'), knopf('Wohnung kaufen'), knopf('Wohnung verkaufen (60 %)'), knopf('Schwarzgeld aus dem Bargeld nehmen (Entwickler)'), knopf('2 Mio. DM sauber aufs Konto (Entwickler)')]);
+        console.log('A12c:', JSON.stringify(r));
+        const vk = r.preis ? Math.round(r.preis * 0.6) : -1;
+        if (!r.hier || !r.text || !r.text_vk || r.s !== 'arm') f.push('A12c: Sprungpunkt steht nicht an der genannten armen Wohnung oder nennt einen anderen Erlös ' + JSON.stringify(r));
+        else if (!/Kaufen .*: ok/.test(r.kauf) || r.schwarz_bezahlt !== r.preis || !/Verkaufen .*: ok/.test(r.verk) || r.zurueck_w !== vk || r.zurueck_konto !== 0 || !/Kaufen .*: ok/.test(r.kauf2) || r.sauber_konto !== vk || r.sauber_bar_w !== 0 || Object.values(r.geld).some(v => v)) f.push('A12c: ' + JSON.stringify(r));
+        await p.screenshot({ path: 'ausbau_a12c.png' }); } }
     // ================= Lauf 6: Paket A6a Ware – Hehler (Kauf über den Knopf), Ticken am Markt an echten Läufern, Festnahme leert die Tasche =================
     await neuLaden();
     const da6 = await p.evaluate(() => { const A = window.__ausbauA && window.__ausbauA(); return A ? A.pakete : null; });

@@ -480,8 +480,13 @@
     "docs/plan/pruefer-vorlage.md"
    ],
    "hinweis": "AUSBAU-A: angelegt 28.11.2026, 17:58 (Ausbau-Lauf 6 der Spur A, Paket A6 Ware und Ticken). In diesem Lauf gelesen: ausbau-1127 ganz, verbindungen Abschnitt 2 (Grundsätze) und die Gliederung, erfahrungen Abschnitte 8–11 und die Gliederung, pruefer-vorlage vor dem zweiten Prüfer; nicht gelesen: verbindungen Abschnitte 1 und 3–10, erfahrungen übrige Abschnitte.",
-   "stand": {},
-   "abgeglichen": ""
+   "stand": {
+    "docs/plan/ausbau-1127.md": "f93e4e0a442b",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/erfahrungen.md": "451d269c5a7a",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee"
+   },
+   "abgeglichen": "2026-11-30"
   },
   "fund": {
    "doc": "docs/plan/bauzettel-fund-ab.md",
