@@ -1,4 +1,6 @@
-# Bauzettel Ermittlung – die Stufe vor Fahndung Stufe 1 (Ausbau-Lauf C 10, 30.11.2026) – Paket C10, Fassung 1
+# Bauzettel Ermittlung – die Stufe vor Fahndung Stufe 1 (Ausbau-Lauf C 10, 30.11.2026) – Paket C10, Fassung 2
+
+**Fassung 2 (Lauf 10, nach dem zweiten Prüfer): Abschnitte 1 und 4 nachgezogen, Abschnitt 6 neu.**
 
 Auftrag 2026-11-30-0528-ausbau-c (bezug 2026-11-27-1607; Regel „Nachts weiterarbeiten“, 30.11., 00:31). Zweig `claude/ausbau-kampf`. Grundlage: die Antworten des Projektinhabers vom 29.11., 21:3x–21:5x (Fragerunden „Sturmhaube / vor der Fahndung“ und „Ermittlung“, Wortlaut in `wahlen-c.md`). Was dort offen blieb, ist **nach Vorschlag, 30.11., kippbar** entschieden. **A** = Annahme ohne Quelle. Maßstab: „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel“.
 
@@ -14,15 +16,15 @@ Auftrag 2026-11-30-0528-ausbau-c (bezug 2026-11-27-1607; Regel „Nachts weitera
 ## 1. Was gebaut wird
 Ein Rechenkern `src/k3/ermittlung.js` (Hülle wie `fundament.js`, Node und Browser, Stufe `leute` nach Polizei II und Inventar, eigener Zufallsstrang `ermittlung` – er würfelt nicht). Abhängigkeiten nur als Übergabe (F68): Polizei I `P`, Polizei II `Q`, Inventar `I`, Nahkampf `K`, Schuss `S`, Wirtschaft `Wi` (Öffnungszeiten), Orte der Läden (`npc-daten.json` → `laeden`), Leben `L` (gesperrt), `im_auto`.
 1. **Verdächtiges Verhalten** (der Kern sieht es am Spieler, jede Runde; gemeldet als neue Art `verdaechtiges_verhalten` bei NPC I, damit Zeugen es sehen und melden wie jede Tat):
-   - **vermummt vor oder in einem offenen Laden** (auch Bank, Post): Sturmhaube auf (`I.vermummt()`), zu Fuß, bis 8 m vor der Tür eines offenen Ladens (wie `laden_m` in Polizei II) und 3 echte s lang (davor warten) – oder bis 3 m an der Tür (hineingehen).
+   - **vermummt vor einem offenen Laden warten** (auch Bank, Post): Sturmhaube auf (`I.vermummt()`), zu Fuß, **stehend** (bis 0,5 m/s), bis 8 m vor der Tür eines offenen Ladens mit Kundschaft (wie `laden_m` in Polizei II; nicht Lager, Spedition, Bootswerft) 3 echte s lang vor demselben Laden (Fassung 2). Vorbeigehen ist nicht verdächtig. **Hineingehen** ist eine Schnittstelle `verhalten('laden')` – die Läden haben noch keine Innenräume (Spur E).
    - **Waffe sichtbar in der Hand:** eine Schusswaffe (`S.hand()`) oder eine Schlag- oder Stichwaffe (`K.hand() !== 'faust'`), zu Fuß.
    - **Werkzeug an einer fremden Tür:** nur als Schnittstelle `verhalten('werkzeug')` (die Welt hat noch keine Tür, kein Schloss, kein Auto zum Aufbrechen – kommt mit Innenräumen und Autos klauen).
    - Beim Beginn sofort, solange es anhält alle 60 echte s eine Meldung (wie `verdacht_s` im Inventar). Nicht im Auto, nicht gesperrt (Leben), nicht drinnen, nicht in Gewahrsam.
 2. **Hinweis:** Erreicht eine Meldung dieser Art die Polizei (Zeuge an der Zelle, Laden, Streife sieht es selbst – Polizei I `meldungen`), ist das ein Hinweis mit Ort, Zeit und Beschreibung (Merkmale beim Verhalten: Kleidung, Auto, vermummt). Polizei I zählt dafür **0 Punkte** (keine Fahndung).
 3. **Akte:** Mit dem ersten Hinweis läuft eine Ermittlung (Zustand `ermittlung` sichtbar für die Anzeige). Sie endet 3 Spielstunden nach dem letzten Hinweis (Spielzeit; bei Tempo 30 sind das 6 echte Minuten), mit einer Fahndung (Polizei I übernimmt), mit Festnahme oder Tod.
 4. **Streife:** Zu jedem neuen Ort (mehr als 30 m vom letzten, wie `neu_ziel_m` in Polizei I) fährt die nächste freie Streife (Zustand `streife`) im Streifentempo hin (Zustand `ermittelt`), schaut sich 60 echte s um (**A**) und fährt dann wieder Streife. Höchstens eine Streife je Ermittlung (**A**: „eine Streife fährt hin“).
-5. **Erkennen und Kontrolle:** Sieht die Streife den Spieler (Erkennweite von Polizei II: 40 m, nachts 24 m, keine Wand) und passt die Beschreibung (Auto gleich, oder Kleidung gleich, oder vermummt gesehen und jetzt vermummt), fährt sie zu ihm. Sie fährt zum Punkt der Fahrbahn neben ihm (wie der Zugriff in Polizei II), die Beamten steigen aus und laufen (3 m/s, bis 30 m vom Wagen); bis 8 m (wie `festnahme_m`) sprechen sie ihn an: **Kontrolle** 10 echte s (**A**). Läuft der Spieler in dieser Zeit mehr als 15 m von der Streife weg oder fährt er weg (Auto schneller als 1 m/s), ist das die Tat `kontrolle_entzogen` (Polizei I, Schwere 1, von der Streife gesehen – doppelt: **Stufe 1**).
-6. **Fund** am Ende der Kontrolle (Taschen): Schusswaffe (Polizei II `inventar.waffen`), Ware (`inventar.ware`) oder große Beute (Inventar, ab 5 000 DM wie C8) → **Festnahme** (Polizei II `festnahme()`, Kaution der Stufe 1); Werkzeug oder Sturmhaube (Inventar) → **Hinweis in der Akte** (verlängert nicht, **A**); sonst nichts. Danach kontrolliert diese Ermittlung ihn nicht noch einmal, bis ein neuer Hinweis kommt (**A**).
+5. **Erkennen und Kontrolle:** Sieht die Streife den Spieler (Erkennweite von Polizei II: 40 m, nachts 24 m, keine Wand) und passt die Beschreibung (Kleidung gleich, oder vermummt gesehen und jetzt vermummt – verdächtiges Verhalten gibt es nur zu Fuß, daher kein Auto), fährt sie zu ihm; kommt sie in 60 s nicht heran (kein Weg, zu weit zum Laufen) oder sieht sie ihn 10 s nicht (wie `verlieren_s` in Polizei II), schaut sie sich noch 60 s um und gibt auf. Drinnen (Unterschlupf), als Fahrgast oder gesperrt (Leben) kann sie ihn nicht kontrollieren. Sie fährt zum Punkt der Fahrbahn neben ihm (wie der Zugriff in Polizei II), die Beamten steigen aus und laufen (3 m/s, bis 30 m vom Wagen); bis 8 m (wie `festnahme_m`) sprechen sie ihn an: **Kontrolle** 10 echte s (**A**). Läuft der Spieler in dieser Zeit mehr als 15 m von der Streife weg oder fährt er weg (Auto schneller als 1 m/s), ist das die Tat `kontrolle_entzogen` (Polizei I, Schwere 1, von der Streife gesehen – doppelt: **Stufe 1**); ebenso hineingehen oder als Fahrgast wegfahren. **Verdächtiges Verhalten vor den Augen der Streife in der Kontrolle** (Waffe in der Hand, vermummt vor dem Laden stehen) ist die Tat `kontrolle_verdacht` (Schwere 1, doppelt: Stufe 1) – „bei verdächtigem Verhalten … wird es Stufe 1“ (Fassung 2).
+6. **Fund** am Ende der Kontrolle (Taschen): Schusswaffe (in Polizei II `inventar.waffen`, nur was der Kern Schuss als Schusswaffe kennt), Ware (`inventar.ware`) oder große Beute (Inventar, wie C8: Summe ab 5 000 DM oder ein Stück über 2 kg) → **Festnahme** (Polizei II `festnahme()`, Kaution der Stufe 1); Werkzeug (Brecheisen, Bolzenschneider, Bohrmaschine), Sturmhaube oder eine Nahkampfwaffe (Messer, Schläger – Fassung 2, **A**) → **Hinweis in der Akte** (verlängert nicht, **A**); sonst nichts. Danach kontrolliert diese Ermittlung ihn nicht noch einmal, bis ein neuer Hinweis kommt (**A**).
 7. **Vorher gehen:** Solange die Streife ihn nicht erkannt hat, passiert nichts – wer den Ort verlässt oder sich umzieht und die Sturmhaube abnimmt, ist sicher.
 8. **Probe-Spieldatei** `dist/der-block-karte3-probe-c.html`: Zettel „Ermittlung (Probe)“ mit Platzhalter-Zeichen `[E]` vor den Sternen, Akte (Hinweise, Ort, Ende in …), Streife (Zustand, Abstand), Kontrolle (Rest); Knöpfe im Entwickler-Menü; zwei Sprungpunkte „Test: Ermittlung – …“.
 
@@ -42,11 +44,13 @@ Bestechen in der Kontrolle (Fassung 2 – braucht die Bestechung aus NPC II mit 
 ## 4. Regeln mit Zahlen
 | Zahl | Wert | Herkunft |
 |---|---|---|
-| Laden | bis 8 m vor der Tür 3 s lang, oder bis 3 m (hineingehen); offen nach der Wirtschaft | 8 m = `laden_m` in Polizei II und Leben; 3 s und 3 m **A** (`kontakt_m` 3 in Polizei I) |
+| Laden | bis 8 m vor der Tür, stehend (bis 0,5 m/s) 3 s lang vor demselben Laden; offen nach der Wirtschaft; nicht Lager, Spedition, Bootswerft (Fassung 2) | 8 m = `laden_m` in Polizei II und Leben; 3 s, 0,5 m/s, Ladenarten **A** |
+| Zeugen-Zuordnung | ein Zeuge meldet in derselben Szene nur „vermummt“ oder „verdächtig“ (Inventar): zählt, wenn das Verhalten bis 60 echte s (ein Meldetakt) und bis 8 m (vor demselben Laden) davon gemeldet wurde; je Melder und Szene ein Hinweis | **A** (Fassung 2; gemessen: der Zeuge sieht zuerst die Sturmhaube und meldet sie, das Verhalten 3 s später übergeht NPC I als „beschäftigt“) |
+| Kleinzahlen | neuer Versuch nach 5 s, wenn keine Streife frei ist; höchstens 50 eigene Meldungen und 50 Hinweise gemerkt | **A** |
 | Meldetakt | beim Beginn, dann alle 60 echte s | wie `verdacht_s` im Inventar (C8, Abschnitt 4: „beim Sichtbarwerden, dann alle 60 echte s“) |
 | Akte | 3 Spielstunden nach dem letzten Hinweis | Projektinhaber 29.11., 21:5x („3 Spielstunden ohne neue Hinweise“) |
 | Streife | eine je Ermittlung, neuer Ort ab 30 m, 60 s umschauen | 30 m = `neu_ziel_m` (Polizei I); eine und 60 s **A** |
-| Erkennen | 40 m, nachts 0,6-mal, keine Wand; Beschreibung: Auto, Kleidung oder vermummt | Polizei I `erkennen_m`, `nacht`; vermummt: Projektinhaber („Sturmhaube hilft teilweise“) |
+| Erkennen | 40 m, nachts 0,6-mal, keine Wand; Beschreibung: Kleidung oder vermummt; kommt sie in 60 s nicht heran oder sieht sie ihn 10 s nicht: aufgeben | Polizei I `erkennen_m`, `nacht`; vermummt: Projektinhaber („Sturmhaube hilft teilweise“ – hier: umgezogen und ohne Sturmhaube nicht erkannt, **A**); 10 s = `verlieren_s` Polizei II; 60 s **A** |
 | Kontrolle | bis 8 m, 10 s; weg ab 15 m oder Auto ab 1 m/s | 8 m `festnahme_m`, 1 m/s `steht_v` (Polizei II); 10 s und 15 m **A** |
 | Entzogen | Tat Schwere 1, von der Streife gesehen (doppelt) → 2 Punkte, Stufe 1 | Polizei I `gesehen_mal` 2, `stufen` [1, 6, 12]; Projektinhaber („Weglaufen … gibt Stufe 1“) |
 | Fund | Schusswaffe, Ware, Beute ab 5 000 DM: Festnahme; Werkzeug, Sturmhaube: Hinweis | Projektinhaber 29.11., 21:5x; 5 000 DM aus C8 |
@@ -58,6 +62,29 @@ Bestechen in der Kontrolle (Fassung 2 – braucht die Bestechung aus NPC II mit 
 - **E4 Kontrolle:** erkannt (Kleidung, vermummt, Auto) → Kontrolle bis 8 m; nach 10 s ohne Fund: nichts; Pistole: Festnahme; große Beute: Festnahme; Werkzeug: Hinweis; weglaufen 15,1 m: Stufe 1, 14,9 m nicht; umgezogen und ohne Sturmhaube: nicht erkannt; vorher gegangen: nichts.
 - **E5 Gleichlauf, Zustand, Langlauf:** ohne Ermittlung (Kern nicht verknüpft) laufen alle anderen Systeme gleich, solange nichts gemeldet wird; Prüfsumme zweimal gleich; jedes Feld im Zustand; Selbstprüfung; Ende nach Tod und Festnahme; Kerne unverändert außerhalb der Blöcke.
 Gegenproben: `test/k3-ermittlung-mutationen.cjs` (jede Zahl beidseitig, jede Bedingung weg).
+
+## 6. Zweiter Prüfer über Fassung 1 (Lauf 10, 30.11.2026) – Befunde und was daraus wurde (Fassung 2; nach Vorschlag, 30.11., kippbar)
+Eigener Agent nach `pruefer-vorlage.md`: 20 Befunde, **14 eigene Fehlervarianten – alle 14 grün** (`art/karte3/ermittlung-pruefer/`). Der Gegenproben-Lauf über Fassung 1 wurde nach 77 von 103 Zeilen abgebrochen (61 rot, 16 grün; welche, ist nicht gespeichert – LC19); Fassung 2 hat einen vollen Lauf.
+| Nr. | Befund | Was daraus wurde |
+|---|---|---|
+| 1.1–1.4, 1.6 | `suche_s`, Zeugen-Zuordnung, `verlieren_s`, Obergrenzen, „besucht“ ohne Herkunft | Abschnitt 4 (Zeilen „Zeugen-Zuordnung“, „Kleinzahlen“, „Erkennen“), Abschnitt 1.4 |
+| 1.5 | „Laden“ waren alle 327 Läden mit Tür (auch Lager, Bootswerft) | Läden mit Kundschaft: ohne Lager, Spedition, Bootswerft (**A**); Kneipen, Amt, Hotel zählen (man geht vermummt hinein); Fall „Lager: nein“, „Bank, Post: ja“ |
+| 2.1 | verdächtiges Verhalten vor der Streife wurde nie Stufe 1 | in der Kontrolle → Tat `kontrolle_verdacht` (Stufe 1); Fälle „Pistole in der Hand“, „vermummt bleibt“ |
+| 2.2 | ein Messer in der Tasche gab Festnahme | nur Schusswaffen (Kern Schuss `kennt`); Messer, Schläger: Hinweis; Fall „Messer in der Tasche“ |
+| 2.3, 2.4 | „davor warten“ auch im Vorbeigehen; 3 m an der Tür reichten | stehen bis 0,5 m/s, 3 s vor demselben Laden; die Tür-Regel entfällt (keine Innenräume – Schnittstelle `verhalten('laden')`); Fälle 0,5 / 0,6 / 1,3 m/s; die Probe gibt dem Kern das Tempo der Figur |
+| 2.5 | „schwer erkennbar“ als Ja/Nein, Statur fehlt | bleibt Ja/Nein (**A**: umgezogen und ohne Sturmhaube nicht erkannt; Statur gibt es im Spiel noch nicht) – zum Kippen im Kurzstand |
+| 2.6 | Anzeige fehlte | Probe mit Zettel und Platzhalter-Zeichen `[E]` vor den Sternen, Ladetest |
+| 2.7 | Inventar meldet „vermummt“ weiter (C8) | bleibt (Zeugen dürfen es sehen; Polizei I zählt 0 Punkte, die Ermittlung macht daraus keinen Hinweis ohne Verhalten – Fall „Sturmhaube allein vor der Streife“) |
+| 3.1 | Kontrolle drinnen oder im fahrenden Bus | drinnen, Fahrgast, gesperrt: vor der Kontrolle verloren, in der Kontrolle entzogen; Fälle „drinnen“, „hineingehen“ |
+| 3.2 | Streife konnte in „zu“ hängen | höchstens 60 s im Anfahren (`zu_s`), dann umschauen und aufgeben; Selbstprüfung `zu_zu_lang`; Fall „nicht heran“ |
+| 3.3 | Kontroll-Schleife ohne Stufe 1 | mit 2.1 behoben (wer vermummt stehen bleibt, bekommt in der nächsten Kontrolle Stufe 1) |
+| 3.4 | Festnahme ohne Fahndung ruft `P.ende()` (Ereignis `fahndung_ende` mit Stufe 0) | bleibt (Polizei II räumt so auf; kein Schaden) – vermerkt |
+| 3.5 | eine Fahndung während der Ermittlung nimmt eine fernere Streife | bleibt (die nahe wird frei und fährt Streife; Polizei II übernimmt sie im Zugriff) |
+| 3.6 | Erkennen über das Auto war toter Code | entfernt (verdächtiges Verhalten nur zu Fuß) |
+| 3.7, 3.8 | Liste der Meldungen nicht gemessen; `ermittlung_start` am Ort des Spielers; Zustand | Fall „volle Liste (500)“; Ereignis am Ort des Hinweises; Zustand mit Laden, Anfahren, Zähler `nr` |
+| v1–v14 | Zuordnung ohne Ort, ohne Zeit; ein Melder je Szene; drinnen erkennen; drinnen melden; Meldungen nach Länge; Sturmhaube und Bohrmaschine als Werkzeug; „kontrolliert“ nicht zurück; nach der Kontrolle wieder Streife; Auto; fremde Streife in der Selbstprüfung; Beschreibung beim Entziehen; neuer Hinweis ohne neuen Ort | je ein Fall in E2–E5 und je eine Zeile „Fassung 2“ in `test/k3-ermittlung-mutationen.cjs` (131 Zeilen) |
+- **Prüfung zuerst:** Fassung-2-Prüfung gegen den Kern Fassung 1: **2 von 5** (`art/karte3/ermittlung-ausgangswert-f2.txt`), gegen Fassung 2: 5 von 5 (`art/karte3/ermittlung-test-f2-ohne.txt`).
+- **Probe:** Ladetest `test/k3-ermittlung-welt.cjs` vor der Probe (Ausgangswert „ERMITTLUNG fehlt“), danach ERMITTLUNG-WELT ok (`art/karte3/ermittlung-welt-test.txt`). Dabei gefunden: die Probe Inventar war ohne Polizei I und Schuss verknüpft (anders als die Prüfung, F58) – „vermummt“ kam in der Probe nie in die Beschreibung; behoben (LC18), INVENTAR-WELT ok.
 
 ## Quellen
 | Quelle | Stand | Was übernommen | Abweichung |

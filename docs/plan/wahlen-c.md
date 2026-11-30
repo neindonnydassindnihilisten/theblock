@@ -184,3 +184,16 @@ Alle: **nach Vorschlag, 30.11., kippbar** (Frage an den Projektinhaber, nach Vor
 Alle: **nach Vorschlag, 30.11., kippbar** (Regel 30.11., 00:31).
 - **Frage 12 Teil 3 „Täter sichtbar hingehen sehen?“ – ja (Fassung 5, Lauf 9):** beim Raub rennt der Täter (3,5 m/s, kleinste Flucht in NPC I) auf das Opfer zu und reißt die Tasche erst bis 2,0 m mit freier Sicht weg; nach 15 s ohne Zugriff ist das Opfer entwischt. Grund: zwei Leute 10 m auseinander rannten sonst plötzlich los, ohne dass man etwas sah. Zahlen **A** (Herkunft Bauzettel Abschnitt 4).
 - **Fassung 6 (Lauf 10, nach dem zweiten Prüfer):** jede Reaktion ab Schwere 2 beendet den Anlauf („unterbrochen“, wie die Prügelei); **eine** Reaktion je Anlauf in NPC I (neu ausgerichtet wird ihr Ziel); **nie auf der Fahrbahn: Täter auf dem Übergang – unterbrochen, Opfer auf dem Übergang – „über die Straße entwischt“** (**A**); nach dem Abbruch geht der Täter auf derselben Kante in seine alte Richtung weiter. Grund: Befunde 5–9 des zweiten Prüfers; Verbindungsplan „eine Szene auf der Fahrbahn darf nie passieren“.
+
+## Lauf 10 – C10 Ermittlung (30.11.2026; Bauzettel `bauzettel-ermittlung-ab.md` Fassung 2; Auftrag 2026-11-30-0637-ausbau-c)
+Grundlage: die Antworten des Projektinhabers vom 29.11., 21:3x–21:5x (oben). Was offen blieb: **nach Vorschlag, 30.11., kippbar** (Regel 30.11., 00:31).
+- **Ermittlung als eigener Kern** `src/k3/ermittlung.js` vor Polizei I: verdächtiges Verhalten wird als neue Art (NPC I, Block AUSBAU-C) gemeldet wie jede Tat; Polizei I zählt 0 Punkte (Block AUSBAU-C), die Ermittlung macht daraus einen Hinweis. Grund: kein bestehender Kern außer zwei kleinen Blöcken wird geändert.
+- **„davor warten“ = stehen (bis 0,5 m/s) 3 s bis 8 m vor einem offenen Laden mit Kundschaft** (nicht Lager, Spedition, Bootswerft; Bank, Post, Kneipe, Amt ja). „Hineingehen“ nur als Schnittstelle (keine Innenräume). Grund: zweiter Prüfer 1.5, 2.3, 2.4 – sonst wäre jeder, der vermummt an einer Ladenzeile vorbeigeht, verdächtig.
+- **Waffe sichtbar in der Hand** = Schusswaffe oder Nahkampfwaffe (nicht die Faust) zu Fuß.
+- **Zeuge meldet „vermummt“ statt des Verhaltens** (gemessen: er sieht zuerst die Sturmhaube): zählt als Hinweis, wenn das Verhalten bis 60 echte s und 8 m davon gemeldet wurde; je Melder und Szene ein Hinweis.
+- **Eine Streife je Ermittlung, 60 s umschauen, höchstens 60 s anfahren**, 10 s ohne Sicht verloren (wie Polizei II); ein abgesuchter Ort bekommt erst mit einem neuen Hinweis wieder eine Streife.
+- **Kontrolle:** Beamte steigen aus (3 m/s, bis 30 m wie Polizei II), bis 8 m, 10 s; über 15 m weg, wegfahren (Auto ab 1 m/s), hineingehen oder einsteigen: Stufe 1; **verdächtiges Verhalten in der Kontrolle: Stufe 1** (Wortlaut „bei verdächtigem Verhalten … Stufe 1“).
+- **Fund:** Schusswaffe, Ware, große Beute (wie C8) – Festnahme ohne Fahndung (Kaution Stufe 1); **Messer, Schläger** wie Werkzeug und Sturmhaube nur Hinweis (Wortlaut nennt nur die Schusswaffe).
+- **Sturmhaube hilft teilweise:** umgezogen und ohne Sturmhaube nicht erkannt; Statur gibt es im Spiel noch nicht.
+- **Anzeige:** Platzhalter `[E]` vor den Sternen im Zettel der Probe (Design vom Projektinhaber).
+- **Nicht gebaut:** Bestechen in der Kontrolle (braucht die Bestechung aus NPC II mit Risiko), Werkzeug an Türen, Polizisten zu Fuß als Figuren, Autos durchsuchen, Täterprofil (Spur A).
