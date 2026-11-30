@@ -372,11 +372,21 @@ if (will('V6')) {
 // Stichprobe: ein dichter Lauf am Bahnhof (Wagen auf gerader Strecke, beim Spurwechsel, im Bogen – jeweils mit dem Heck auf derselben Linie) und der Wagen, der erst entstehen soll (umrissBei).
 if (will('V7')) {
   const f = [], n = { gerade: 0, quer: 0, bogen: 0, heck_davor: 0 }, schl = { aus: 0, ecke: 0, luecke: 0 }, bsp = [];
+  // Fassung 8b (Lauf 15, nach dem zweiten Prüfer): gebaute Lagen – sv Abweichung, ng Anzahl je Lage, nah: davon mit der Nase höchstens 2 m vor der Wagenlänge (d ≥ l − 2)
+  const sv = { aus: 0, ecke: 0, luecke: 0 }, ng = { her: 0, her_nah: 0, quer: 0, quer_nah: 0 };
+  // seitlicher Versatz eines halben Spurwechsels (3 m, t = 0,75 von 1,5 s) quer zur Spur am Ort der Nase
+  const quer_bei = (seg, d) => { const P = linie_von(seg), n0 = punkt(P, d), n1 = punkt(P, d + 0.5), ln = Math.hypot(n1.x - n0.x, n1.y - n0.y) || 1; return { dx: -(n1.y - n0.y) / ln * 3, dy: (n1.x - n0.x) / ln * 3, t: 0.75 }; };
+  const gebaut = (v, was) => { for (const k in sv) sv[k] = Math.max(sv[k], v[k]); if ((v.aus > SOLL.kern_genau || v.ecke > SOLL.kern_genau) && bsp.length < 8) bsp.push(was + ': außen ' + v.aus.toFixed(2) + ', Ecke ' + v.ecke.toFixed(2) + ' m'); };
   const T = welt(81, 14, { faktor: 3 }), [x, y] = STELLEN[0][1]; Object.assign(T.w.spieler, { x, y, blick: 0, tempo: 0 });
   if (typeof T.V.teile !== 'function') f.push('der Kern hat teile(a) nicht');
   else for (let i = 0; i < 9000 && (i < 2700 || n.quer < SOLL.u_min.quer * 4); i++) { T.w.spieler.blick += 0.0035; T.spur.sieh(T.V); T.w.schritt(); T.spur.sieh(T.V); if (i % 5) continue;
     for (const a of T.V.autos) { const l = len_t(a), art = a.d < l ? 'heck_davor' : a.quer ? 'quer' : a.seg[0] === 'B' ? 'bogen' : 'gerade'; n[art]++;
       const v = vergleiche(T.V.teile(a), kasten_t(a, l, T.spur.von(a))); for (const k in schl) schl[k] = Math.max(schl[k], v[k]);
+      // (b) Fassung 8b: ein Wagen, der aus einem Bogen in die Spur gekommen ist (Heck noch auf dem Bogen, eigene Spur kennt die Linie davor), beginnt hier gedacht einen Spurwechsel:
+      // die Nase gleitet, das Heck bleibt auf dem gefahrenen Weg (hinten() im Kern). Kurz gesetzt, ohne Schritt, zurückgesetzt.
+      if (a.seg[0] === 'S' && a.d < l && !a.quer && !a.vorbei && !a.platz && !a.links && T.spur.von(a).length >= 2 && (ng.quer < 200 || (a.d >= l - 2 && ng.quer_nah < 60))) {
+        const qz = quer_bei(a.seg, a.d); a.quer = qz; const vq = vergleiche(T.V.teile(a), kasten_t({ seg: a.seg, d: a.d, quer: qz }, l, T.spur.von(a))); a.quer = null;
+        ng.quer++; if (a.d >= l - 2) ng.quer_nah++; gebaut(vq, 'Spurwechsel mit dem Heck auf ' + T.spur.von(a)[1] + ' (' + a.seg + ' d ' + a.d.toFixed(1) + ' l ' + l + ')'); }
       if ((v.aus > SOLL.kern_genau || v.ecke > SOLL.kern_genau || v.luecke > SOLL.kern_raster + SOLL.kern_genau) && bsp.length < 4) bsp.push(art + ' ' + a.klasse + ' (' + a.seg + ' ' + a.d.toFixed(1) + '): außen ' + v.aus.toFixed(2) + ', Ecke ' + v.ecke.toFixed(2) + ', Lücke ' + v.luecke.toFixed(2) + ' m'); } }
   for (const k in n) if (n[k] < SOLL.u_min[k]) f.push('Fall leer: nur ' + n[k] + ' Wagen der Art „' + k + '“ (Soll mindestens ' + SOLL.u_min[k] + ')');
   // der Wagen, der erst entstehen soll: Nase bei d auf einer Spur, auch dicht hinter dem Spuranfang (Heck davor, gerade nach hinten)
@@ -385,26 +395,20 @@ if (will('V7')) {
   else for (let i = 0; i < SOLL.u_bei; i++) { const s = spuren[Z.ganz(spuren.length)], l = [2.1, 4.4, 7.5, 12, 18.1][i % 5], d = i % 3 === 0 ? Z.zwischen(0, l) : Z.zwischen(0, s.L.l); nb++;
     const v = vergleiche(T.V.umrissBei(s.id, d, l), kasten_t({ seg: s.id, d, quer: null }, l)); for (const k in sb) sb[k] = Math.max(sb[k], v[k]);
     if ((v.aus > SOLL.kern_genau || v.ecke > SOLL.kern_genau || v.luecke > SOLL.kern_raster + SOLL.kern_genau) && bsp.length < 6) bsp.push('umrissBei ' + s.id + ' d ' + d.toFixed(1) + ' l ' + l + ': außen ' + v.aus.toFixed(2) + ', Ecke ' + v.ecke.toFixed(2) + ', Lücke ' + v.luecke.toFixed(2) + ' m'); }
-  // Fassung 8 (Lauf 15, 30.11.2026): zwei Lagen, die im Verkehr kaum vorkommen, die der Kern aber rechnet (gezählt in Lauf 15: im Langlauf V4 Heck vor der ersten Linie 0-mal,
-  // Spurwechsel mit dem Heck auf der Linie davor 2 von 65 450 Schritten beim Spurwechsel; V8 setzt Wagen mit dem Heck vor der ersten Linie 7 647-mal). Die Gegenproben C10 und C12
-  // blieben deshalb grün (b15-verkehr-b1-v7.txt). Gebaut an Wagen des Verkehrs oben, kurz verändert und zurückgesetzt (ohne Schritt dazwischen):
-  //  (a) Heck vor der ersten Linie: a.her leer, Nase dicht hinter dem Anfang einer Spur – das Heck liegt gerade nach hinten (wie der Wagen vor dem Entstehen)
-  //  (b) Spurwechsel mit dem Heck auf der Linie davor: a.quer gesetzt (seitlich 3 m, halb gewechselt) bei einem Wagen mit d < l – die Nase gleitet, das Heck bleibt auf dem gefahrenen Weg
-  const sv = { aus: 0, ecke: 0, luecke: 0 }, ng = { her: 0, quer: 0 };
+  // Fassung 8 (Lauf 15, 30.11.2026; 8b nach dem zweiten Prüfer, b15-zweiter-pruefer.md): zwei Lagen, die im Verkehr selten sind, die der Kern aber rechnet (gezählt in Lauf 15:
+  // im Langlauf V4 Heck vor der ersten Linie 0-mal, Spurwechsel mit dem Heck auf der Linie davor 2 von 65 450 Spurwechsel-Schritten; V8 setzt Wagen mit dem Heck vor der ersten Linie
+  // 7 647-mal). Die Gegenproben C10 und C12 blieben deshalb grün (b15-verkehr-b1-v7.txt).
+  //  (a) Heck vor der ersten Linie: neuer Wagen (kein a.her) dicht hinter dem Anfang einer Spur, Nase bei 0,15 l, 0,5 l, l − 1,5 und l − 0,5 m – das Heck liegt gerade nach hinten
+  //  (b) Spurwechsel mit dem Heck auf der Linie davor: oben in der Schleife an Wagen des Verkehrs nach einem Bogen
   if (typeof T.V.teile === 'function') { const ss = [...T.V.seg.values()].filter(s_ => s_.art === 'spur' && s_.L.l > 30);
-    for (const s_ of ss) { if (ng.her >= SOLL.u_min.heck_davor && ng.quer >= SOLL.u_min.heck_davor) break;
-      for (const l of [4.4, 12]) { const d = 0.4 * l, X = setze(T, s_.id, d, { v: 0, klasse: l > 6 ? 'gross' : 'normal', laenge: l, weg: [] }); if (!X) continue;
-        const her0 = X.her, q0 = X.quer, z = { seg: X.seg, d: X.d, quer: null };
-        if (ng.her < SOLL.u_min.heck_davor) { X.her = []; const v = vergleiche(T.V.teile(X), kasten_t(z, l, [X.seg])); ng.her++; for (const k in sv) sv[k] = Math.max(sv[k], v[k]);
-          if ((v.aus > SOLL.kern_genau || v.ecke > SOLL.kern_genau) && bsp.length < 8) bsp.push('Heck vor der ersten Linie ' + X.seg + ' d ' + X.d.toFixed(1) + ' l ' + l + ': außen ' + v.aus.toFixed(2) + ', Ecke ' + v.ecke.toFixed(2) + ' m'); }
-        X.her = her0;
-        const P = linie_von(X.seg), n0 = punkt(P, X.d), n1 = punkt(P, X.d + 0.5), ln = Math.hypot(n1.x - n0.x, n1.y - n0.y) || 1, qz = { dx: -(n1.y - n0.y) / ln * 3, dy: (n1.x - n0.x) / ln * 3, t: 0.75 };
-        if (ng.quer < SOLL.u_min.heck_davor && X.d < l) { X.quer = qz; const v = vergleiche(T.V.teile(X), kasten_t({ seg: X.seg, d: X.d, quer: qz }, l, T.spur.von(X))); ng.quer++; for (const k in sv) sv[k] = Math.max(sv[k], v[k]);
-          if ((v.aus > SOLL.kern_genau || v.ecke > SOLL.kern_genau) && bsp.length < 8) bsp.push('Spurwechsel mit dem Heck davor ' + X.seg + ' d ' + X.d.toFixed(1) + ' l ' + l + ': außen ' + v.aus.toFixed(2) + ', Ecke ' + v.ecke.toFixed(2) + ' m'); }
-        X.quer = q0; T.V.entferne(X); } }
-    for (const k of ['her', 'quer']) if (ng[k] < SOLL.u_min.heck_davor) f.push('Fall leer: nur ' + ng[k] + ' gebaute Wagen „' + (k === 'her' ? 'Heck vor der ersten Linie' : 'Spurwechsel mit dem Heck davor') + '“ (Soll mindestens ' + SOLL.u_min.heck_davor + ')'); }
+    for (const s_ of ss) { if (ng.her >= 4 * SOLL.u_min.heck_davor) break;
+      for (const l of [4.4, 12]) for (const d of [0.15 * l, 0.5 * l, l - 1.5, l - 0.5]) { const X = setze(T, s_.id, d, { v: 0, klasse: l > 6 ? 'gross' : 'normal', laenge: l, weg: [] }); if (!X) continue;
+        if (!(X.her && X.her.length)) { ng.her++; if (d >= l - 2) ng.her_nah++; gebaut(vergleiche(T.V.teile(X), kasten_t({ seg: X.seg, d: X.d, quer: null }, l, [X.seg])), 'Heck vor der ersten Linie ' + X.seg + ' d ' + X.d.toFixed(1) + ' l ' + l); }
+        T.V.entferne(X); } } }
+  for (const [k, m] of [['her', 4 * SOLL.u_min.heck_davor], ['her_nah', SOLL.u_min.heck_davor], ['quer', SOLL.u_min.heck_davor], ['quer_nah', SOLL.u_min.quer]])
+    if (ng[k] < m) f.push('Fall leer: nur ' + ng[k] + ' gebaute Wagen „' + { her: 'Heck vor der ersten Linie', her_nah: 'Heck vor der ersten Linie, d ≥ l − 2', quer: 'Spurwechsel mit dem Heck auf der Linie davor', quer_nah: 'Spurwechsel mit dem Heck davor, d ≥ l − 2' }[k] + '“ (Soll mindestens ' + m + ')');
   for (const [nm, s] of [['Wagen im Verkehr', schl], ['Wagen vor dem Entstehen', sb], ['Gebaute Wagen (Heck vor der ersten Linie, Spurwechsel mit dem Heck davor)', sv]]) { if (s.aus > SOLL.kern_genau) f.push(nm + ': Punkt des Kerns ' + s.aus.toFixed(2) + ' m außerhalb des eigenen Kastens'); if (s.ecke > SOLL.kern_genau) f.push(nm + ': eigene Ecke ' + (s.ecke === Infinity ? 'ohne' : s.ecke.toFixed(2) + ' m vom nächsten') + ' Punkt des Kerns'); if (s.luecke > SOLL.kern_raster + SOLL.kern_genau) f.push(nm + ': Lücke auf der Längsseite ' + (s.luecke === Infinity ? '∞' : s.luecke.toFixed(2)) + ' m (Soll höchstens ' + SOLL.kern_raster + ')'); }
-  const t = n.gerade + ' gerade, ' + n.quer + ' beim Spurwechsel, ' + n.bogen + ' im Bogen, ' + n.heck_davor + ' mit dem Heck auf der Linie davor: außen ' + schl.aus.toFixed(3) + ', Ecke ' + schl.ecke.toFixed(3) + ', Lücke ' + schl.luecke.toFixed(2) + ' m | vor dem Entstehen ' + nb + ': außen ' + sb.aus.toFixed(3) + ', Ecke ' + sb.ecke.toFixed(3) + ', Lücke ' + sb.luecke.toFixed(2) + ' m | gebaut ' + ng.her + ' Heck vor der ersten Linie, ' + ng.quer + ' Spurwechsel mit dem Heck davor: außen ' + sv.aus.toFixed(3) + ', Ecke ' + sv.ecke.toFixed(3) + ' m';
+  const t = n.gerade + ' gerade, ' + n.quer + ' beim Spurwechsel, ' + n.bogen + ' im Bogen, ' + n.heck_davor + ' mit dem Heck auf der Linie davor: außen ' + schl.aus.toFixed(3) + ', Ecke ' + schl.ecke.toFixed(3) + ', Lücke ' + schl.luecke.toFixed(2) + ' m | vor dem Entstehen ' + nb + ': außen ' + sb.aus.toFixed(3) + ', Ecke ' + sb.ecke.toFixed(3) + ', Lücke ' + sb.luecke.toFixed(2) + ' m | gebaut ' + ng.her + ' Heck vor der ersten Linie (' + ng.her_nah + ' mit d ≥ l − 2), ' + ng.quer + ' Spurwechsel mit dem Heck auf der Linie davor (' + ng.quer_nah + ' mit d ≥ l − 2): außen ' + sv.aus.toFixed(3) + ', Ecke ' + sv.ecke.toFixed(3) + ' m';
   pruef(P_('V7'), !f.length, f.length ? f.concat(bsp, [t]) : [t]);
 }
 

@@ -6,3 +6,6 @@
 ## Schärfung: V7 Fassung 8 baut beide Lagen an Wagen der Prüfwelt (je 50: a.her leer bzw. a.quer 3 m seitlich halb gewechselt bei d < l, ohne Schritt, zurückgesetzt)
 - Kern: V7 grün (gebaut 50 + 50: außen 0,000, Ecke 0,000 m) · C10: ROT V7 · C11: ROT V7 · C12: ROT V7
 - Listen der Gegenproben C10–C12: V7 dazu (fünftes Feld „V7,V8,V9,V10,V14“)
+## Fassung 8b nach dem zweiten Prüfer (b15-zweiter-pruefer.md 1–5): (b) an Wagen des Verkehrs nach einem Bogen (Heck auf der Linie davor), (a) bei vier Lagen der Nase bis l − 0,5
+- Kern: V7 grün – gebaut 200 Heck vor der ersten Linie (100 mit d ≥ l − 2), 200 Spurwechsel mit dem Heck auf der Linie davor (84 mit d ≥ l − 2): außen 0,000, Ecke 0,000 m
+- C10, C11, C12: ROT V7 · Fehlervarianten des Prüfers e1, e2, e3, e7: ROT V7 (neu als Gegenproben C18–C21)
