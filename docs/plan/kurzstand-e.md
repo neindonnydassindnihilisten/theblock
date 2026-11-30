@@ -77,4 +77,4 @@ Kesselhaus: vor der Tür · Halle unten · Fuß der Treppe · Empore, Wohnbereic
 **Nicht gebaut:** N6 Außentreppe (braucht Läufe im Sonderbau, Bauzettel 15) → Auftrag an Karten-Chat/Zusammenführ-Lauf. Bahnhofshalle (W35). Gefallen und flüssiges Laufen prüft nur der Projektinhaber mit Grafikkarte.
 **Angefangen:** nichts.
 **Abnahme:** siehe `abnahme-letzter.md` bzw. Ausgabe von `python3 tools/abnahme.py`; Nachtarbeit „teilweise“ wegen der grünen Gegenproben (Feld `fehlt`), Antworten-Auftrag „teilweise“ wegen N6.
-**Selbststart:** Ergebnis von fire_trigger steht in der Sperre (Feld notiz).
+**Selbststart:** fire_trigger am Ende von Lauf 3 (09:4x) abgelehnt (Sicherung des Laufs); der stündliche Start um :47 bleibt als Rückfall – der nächste Lauf setzt ab 11:00 die Sperre auf „fertig“.
