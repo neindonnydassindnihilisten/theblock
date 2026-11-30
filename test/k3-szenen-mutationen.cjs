@@ -55,7 +55,7 @@ module.exports = [
   ['Z2 Szenenort am ersten', K, 'x = (qa.x + qb.x) / 2, y = (qa.y + qb.y) / 2;', 'x = qa.x, y = qa.y;'],
   ['Z2 Streit nur einmal', K, 'S.streit += this.R.pruegelei.streit_s;', 'S.streit = Infinity;'],
   ['Z2 Streit eine Runde zu spät', K, 'if (this.echt >= S.streit - 1e-9) { const ev', 'if (this.echt > S.streit + 1e-9) { const ev'],
-  ['Z2 erster Streit erst nach 5 s', K, 'streit: this.echt, v0:', 'streit: this.echt + this.R.pruegelei.streit_s, v0:'],
+  ["Z2 erster Streit erst nach 5 s", K, "streit: this.echt, v0: [a.v", "streit: this.echt + this.R.pruegelei.streit_s, v0: [a.v"],
   ['Z2 endet nie', K, "else if (this.echt >= S.bis - 1e-9) this.beende('fertig');", ''],
   ['Z2 endet eine Runde zu früh', K, "else if (this.echt >= S.bis - 1e-9) this.beende('fertig');", "else if (this.echt >= S.bis - 1 / 30 - 1e-9) this.beende('fertig');"],
   ['Z2 keiner flieht', K, "this.N.starte(verl, 'fliehen', this.R.flucht_schwere, [q.x, q.y], -1);", ''],
@@ -68,7 +68,7 @@ module.exports = [
   ['Z2 Stehende bleiben stehen', K, 'v0: [a.v > 0 ? a.v : this.R.gehtempo, b.v > 0 ? b.v : this.R.gehtempo]', 'v0: [a.v, b.v]'],
   ['Z2 alte Richtung nicht zurück', K, 'if (m.e === w.e && !this.N.r.has(m.nr)) { m.vor = w.vor; m.s = w.s; m.seite = w.seite; }', ''],
   ['Z2 kein Start-Ereignis', K, "this.melde('szene_start', x, y, { art, a: a.nr, b: b.nr });", ''],
-  ['Z2 kein Ende-Ereignis', K, "this.melde('szene_ende', S.x, S.y, { art: S.art, a: S.a, b: S.b, grund });", ''],
+  ["Z2 kein Ende-Ereignis", K, "this.melde('szene_ende', S.x, S.y, { art: S.art, a: S.a, b: S.b, grund });\n    }", "\n    }"],
   ['Z2 Ereignis vom Spieler', K, "dauer: this.R.ereignis[1], von: 'szene', daten });", "dauer: this.R.ereignis[1], von: 'spieler', daten });"],
   ['Z2 Streit als Verbrechen', K, "this.melde('streit', S.x, S.y,", "this.melde('koerperverletzung', S.x, S.y,"],
   // ---- Raub ----
@@ -82,18 +82,17 @@ module.exports = [
   ['Z3 Täter flieht nicht', K, "this.N.starte(t, 'fliehen', this.R.flucht_schwere, [qo.x, qo.y], -1);", ''],
   ['Z3 Täter flieht zum Opfer hin', K, "this.N.starte(t, 'fliehen', this.R.flucht_schwere, [qo.x, qo.y], -1);", "this.N.starte(t, 'einmischen', this.R.flucht_schwere, [qo.x, qo.y], -1);"],
   ['Z3 Raub als Verbrechen', K, "this.melde('panik', qo.x, qo.y,", "this.melde('raub_passant', qo.x, qo.y,"],
-  ['Z3 Raub setzt den Takt nicht neu', K, 'this.z.raube++; this.naechste = this.echt + this.R.takt_s;', 'this.z.raube++;'],
-  ['Z3 Raub bleibt als Szene', K, "this.z.raube++; this.naechste = this.echt + this.R.takt_s;\n        return", "this.z.raube++; this.naechste = this.echt + this.R.takt_s; this.szene = { art, a: a.nr, b: b.nr, seit: this.echt, bis: this.echt + 30, streit: Infinity, v0: [1.3, 1.3], x, y, ev: [], weg: [{}, {}] };\n        return"],
+  ["Z3 Raub setzt den Takt nicht neu", K, "this.z.anlaeufe++; this.naechste = this.echt + this.R.takt_s;", "this.z.anlaeufe++;"],
   // ---- stören, Blase ----
   ['Z4 der Spieler stört nicht', K, "if (S && e.von === 'spieler' && (d.opfer === S.a || d.opfer === S.b)) this.beende('gestoert');", ''],
   ['Z4 jeder Treffer stört', K, "if (S && e.von === 'spieler' && (d.opfer === S.a || d.opfer === S.b))", "if (S && e.von === 'spieler')"],
   ['Z4 nur über b gestört', K, "(d.opfer === S.a || d.opfer === S.b)) this.beende('gestoert');", "(d.opfer === S.b)) this.beende('gestoert');"],
   ['Z4 hört keine Schüsse', K, "const QUELLEN = ['nahkampf_treffer', 'schuss_treffer'];", "const QUELLEN = ['nahkampf_treffer'];"],
-  ['Z4 gestört: beide fliehen (keine Zeugen)', K, "if (grund === 'gestoert') this.z.gestoert++;", "if (grund === 'gestoert') { this.z.gestoert++; for (const m of [a, b]) if (m) this.N.starte(m, 'fliehen', 3, [this.welt.spieler.x, this.welt.spieler.y], -1); }"],
-  ['Z4 gestört nicht gezählt', K, "if (grund === 'gestoert') this.z.gestoert++; else", "if (grund === 'gestoert') {} else"],
+  ["Z4 gestört: beide fliehen (keine Zeugen)", K, "if (grund === 'gestoert') this.z.gestoert++; else if (grund === 'unterbrochen') this.z.unterbrochen++; else if (grund === 'blase') this.z.abgebrochen++;\n      this.melde", "if (grund === 'gestoert') { this.z.gestoert++; for (const m of [a, b]) if (m) this.N.starte(m, 'fliehen', 3, [this.welt.spieler.x, this.welt.spieler.y], -1); } else if (grund === 'unterbrochen') this.z.unterbrochen++; else if (grund === 'blase') this.z.abgebrochen++;\n      this.melde"],
+  ["Z4 gestört nicht gezählt", K, "if (grund === 'gestoert') this.z.gestoert++; else if (grund === 'unterbrochen') this.z.unterbrochen++; else if (grund === 'blase') this.z.abgebrochen++;\n      this.melde", "if (grund === 'gestoert') {} else if (grund === 'unterbrochen') this.z.unterbrochen++; else if (grund === 'blase') this.z.abgebrochen++;\n      this.melde"],
   ['Z4 Blase nicht gesehen', K, "if (!this.finde(S.a) || !this.finde(S.b)) this.beende('blase'); else if", 'if (false) {} else if'],
   ['Z4 Blase sieht nur a', K, "if (!this.finde(S.a) || !this.finde(S.b)) this.beende('blase');", "if (!this.finde(S.a)) this.beende('blase');"],
-  ['Z4 Blase nicht gezählt', K, "else if (grund === 'blase') this.z.abgebrochen++;", ''],
+  ["Z4 Blase nicht gezählt", K, "if (grund === 'gestoert') this.z.gestoert++; else if (grund === 'unterbrochen') this.z.unterbrochen++; else if (grund === 'blase') this.z.abgebrochen++;\n      this.melde", "if (grund === 'gestoert') this.z.gestoert++; else if (grund === 'unterbrochen') this.z.unterbrochen++;\n      this.melde"],
   ['Z4 Grund falsch', K, "this.beende('gestoert'); }", "this.beende('fertig'); }"],
   // ---- Zustand, Selbstprüfung ----
   ['Z5 Kern würfelt jede Runde', K, 'this.welt = welt; this.echt += dt;', 'this.welt = welt; this.echt += dt; this.zufall.zahl();'],
@@ -107,10 +106,35 @@ module.exports = [
   ['Z5 Zustand ohne eigene Streite', K, 'r3(S.y), S.ev.length);', 'r3(S.y));'],
   ['Z5 Zustand ohne alte Richtung', K, 'for (const w of S.weg) a.push(w.e, w.vor ? 1 : 0, r3(w.s), r3(w.seite));', ''],
   ['Z5 Zustand ohne Zähler', K, 'for (const k of Object.keys(z)) a.push(z[k]);', ''],
-  ['Z5 Selbstprüfung blind', K, 'return { szene_ohne_laeufer: S && (!this.finde(S.a) || !this.finde(S.b)) ? 1 : 0 };', 'return { szene_ohne_laeufer: 0 };']
+  ['Z5 Selbstprüfung blind', K, 'return { szene_ohne_laeufer: S && (!this.finde(S.a) || !this.finde(S.b)) ? 1 : 0 };', 'return { szene_ohne_laeufer: 0 };'],
+  // ---------- Fassung 5 (Lauf 9, 30.11.2026): Anlauf des Täters beim Handtaschenraub ----------
+  z("Z3 Greifen bis 2,2 m", "raub: { greif_m: 2, anlauf_s: 15, renn_v: 3.5, neu_s: 1, hinter_m: 4 }", "greif_m: 2,", "greif_m: 2.2,"),
+  z("Z3 Greifen bis 1,8 m", "raub: { greif_m: 2, anlauf_s: 15, renn_v: 3.5, neu_s: 1, hinter_m: 4 }", "greif_m: 2,", "greif_m: 1.8,"),
+  z("Z3 Anlauf 14 s", "raub: { greif_m: 2, anlauf_s: 15, renn_v: 3.5, neu_s: 1, hinter_m: 4 }", "anlauf_s: 15", "anlauf_s: 14"),
+  z("Z3 Anlauf 16 s", "raub: { greif_m: 2, anlauf_s: 15, renn_v: 3.5, neu_s: 1, hinter_m: 4 }", "anlauf_s: 15", "anlauf_s: 16"),
+  z("Z3 Renntempo 3", "raub: { greif_m: 2, anlauf_s: 15, renn_v: 3.5, neu_s: 1, hinter_m: 4 }", "renn_v: 3.5", "renn_v: 3"),
+  z("Z3 Neu alle 2 s", "raub: { greif_m: 2, anlauf_s: 15, renn_v: 3.5, neu_s: 1, hinter_m: 4 }", "neu_s: 1", "neu_s: 2"),
+  z("Z3 Ziel am Opfer statt dahinter", "raub: { greif_m: 2, anlauf_s: 15, renn_v: 3.5, neu_s: 1, hinter_m: 4 }", "hinter_m: 4", "hinter_m: 0"),
+  ["Z3 Raub sofort gezählt", K, "this.z.anlaeufe++; this.naechste", "this.z.anlaeufe++; this.z.raube++; this.naechste"],
+  ["Z3 Anlauf ohne Zähler", K, "this.z.anlaeufe++; this.naechste", "this.naechste"],
+  ["Z3 Greifen durch die Wand", K, "if (d <= R.greif_m + 1e-9 && this.N.frei(qt.x, qt.y, qo.x, qo.y)) {", "if (d <= R.greif_m + 1e-9) {"],
+  ["Z3 nie entwischt", K, "if (this.echt >= S.bis - 1e-9) { this.beende('entwischt'); return false; }", ""],
+  ["Z3 fremde Reaktion unterbricht nicht", K, "const r = this.N.r.get(t.nr); if (r && !r.szene) { this.beende('unterbrochen'); return false; }", "const r = this.N.r.get(t.nr);"],
+  ["Z3 Täter rennt nicht", K, "if (r2) { r2.szene = true; r2.v = R.renn_v; t.v = R.renn_v; }", "if (r2) { r2.szene = true; }"],
+  ["Z3 Anlauf nicht neu ausgerichtet", K, "if (!r || this.echt >= S.streit - 1e-9) {", "if (!r) {"],
+  ["Z3 Tempo nach Abbruch nicht zurück", K, "if (t && !this.N.r.has(t.nr)) t.v = S.v0[0];", ""],
+  ["Z3 Anlauf-Reaktion bleibt nach Abbruch", K, "if (r && r.szene) this.N.ende(t, r); if (t && !this.N.r.has(t.nr)) t.v = S.v0[0];", "if (t && !this.N.r.has(t.nr)) t.v = S.v0[0];"],
+  ["Z3 entwischt ohne Zähler", K, "else if (grund === 'entwischt') this.z.entwischt++;", ""],
+  ["Z3 Opfer flieht nicht", K, "this.N.starte(o, 'fliehen', this.R.flucht_schwere, [qt.x, qt.y], -1);\n        this.N.starte(t, 'fliehen', this.R.flucht_schwere, [qo.x, qo.y], -1);\n        this.melde('szene_ende', S.x, S.y,", "this.N.starte(t, 'fliehen', this.R.flucht_schwere, [qo.x, qo.y], -1);\n        this.melde('szene_ende', S.x, S.y,"],
+  ["Z3 Raub ohne Panik", K, "this.melde('panik', qo.x, qo.y, { nr: o.nr, taeter: t.nr, szene: 'raub' });", ""],
+  ["Z3 Szene bleibt nach Zugriff", K, "        if (r) this.N.ende(t, r);\n        this.szene = null;\n", "        if (r) this.N.ende(t, r);\n"],
+  ["Z4 Anlauf übersieht Liegende", K, "if (!this.darf(t) || !this.darf(o)) { this.beende('unterbrochen'); return false; }", ""],
+  ["Z4 Anlauf ohne Blase", K, "if (!t || !o) { this.beende('blase'); return false; }", "if (!t || !o) { this.szene = null; return false; }"],
+  ["Z5 Raub-Anlauf ohne Schritt", K, "      if (S && S.art === 'raub') this.anlauf();\n", "      if (S && S.art === 'raub') { }\n"],
 ];
 // Gleichwertig oder ohne zweite Seite, deshalb keine Zeile (F72a):
 //  – Fluchtschwere 1 oder 3 nach der Prügelei und beim Raub: NPC I flieht bei jeder Schwere gleich; nur eine stärkere Reaktion danach hängt daran.
 //  – „Zustand ohne Beginn der Szene“ (S.seit): Beginn und Ende hängen fest zusammen (bis = seit + Dauer); „ohne Streit-Zeit“ und „ohne Szene“ decken den Zustand.
 //  – Varianten des zweiten Prüfers v1, v3, v9, v10 betrafen Regeln der Fassung 1 (Streit am Spieler, „gestört: nur a flieht“, Flucht vom Szenenort) – in Fassung 2 als „Streit am Spieler“, „gestört: beide fliehen“, „Verlierer flieht vom eigenen Ort“.
+// Fassung 5: „Raub bleibt als Szene“ (Fassung 1–4: der Raub war sofort fertig) ist ersetzt durch „Z3 Szene bleibt nach Zugriff“.
 // Fassung 4: „Raub statt Prügelei ohne die Bedingung ‚ein Raub-Paar da‘“ ist gleichwertig: ohne Raub-Paar findet waehle_paar('raub') nichts – derselbe Ausgang „kein Paar“ (F72a).

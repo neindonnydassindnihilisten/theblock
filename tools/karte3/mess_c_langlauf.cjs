@@ -44,7 +44,7 @@ function lauf(T, sek, je_s = null) { let fehler = 0, leben_min = T.L.leben, tot 
 const t0 = Date.now();
 // A ruhig: der Spieler steht an der Meile; Szenen passieren von selbst, Crews lassen ihn (Respekt 0)
 (() => { const T = welt({ saat: 7 }); const r = lauf(T, MIN_A * 60), z = T.Z.z, h = MIN_A * 60 / 120;
-  zeile('A ruhig ' + MIN_A + ' echte min', 'Szenen je Spielstunde', ((z.pruegeleien + z.raube) / h).toFixed(2), '0,7–1,0 (eine je Takt, ohne Paar fällt aus)', (z.pruegeleien + z.raube) / h >= 0.7 && (z.pruegeleien + z.raube) / h <= 1.0001);
+  zeile('A ruhig ' + MIN_A + ' echte min', 'Szenen je Spielstunde', ((z.pruegeleien + z.anlaeufe) / h).toFixed(2), '0,7–1,0 (eine je Takt, ohne Paar fällt aus)', (z.pruegeleien + z.anlaeufe) / h >= 0.7 && (z.pruegeleien + z.anlaeufe) / h <= 1.0001);
   zeile('A', 'Anteil ohne Paar', (z.ohne_paar / h).toFixed(2), 'unter 0,3', z.ohne_paar / h < 0.3);
   // Lauf 7: mittags gibt es an der Meile keine Kriminellen in der Belegung (Stichprobe 785 Läufer: 0) – Raub nur mit Kriminellem (Bauzettel Szenen); Ziel daher im Fall A2 (nachts)
   zeile('A', 'Anteil Raub', (z.raube / Math.max(1, z.pruegeleien + z.raube)).toFixed(2), 'Frage (mittags kaum Kriminelle in der Belegung; Ziel im Fall A2)', null);
@@ -53,11 +53,12 @@ const t0 = Date.now();
   zeile('A', 'Fehler der Selbstprüfungen', r.fehler, '0', r.fehler === 0); })();
 // A2 nachts (Lauf 7): wie A um 23 Uhr – Nachtschwärmer, Prostituierte, Kriminelle (Stichprobe 800 Läufer: 129 Kriminelle)
 // Lauf 8: fünf Saaten statt einer (eine Saat sind nur 10 Takte – 0,30 „ohne Paar“ waren 3 von 10); Mittel über alle
-(() => { const SA = [7, 11, 13, 17, 19], z = { pruegeleien: 0, raube: 0, ohne_paar: 0 }, r = { fehler: 0 }; for (const saat of SA) { const T = welt({ saat, stunde: 23 }); const r1 = lauf(T, MIN_A * 60); r.fehler += r1.fehler; for (const k of Object.keys(z)) z[k] += T.Z.z[k]; }
-  const h = SA.length * MIN_A * 60 / 120, sz = z.pruegeleien + z.raube;
+(() => { const SA = [7, 11, 13, 17, 19], z = { pruegeleien: 0, raube: 0, anlaeufe: 0, entwischt: 0, ohne_paar: 0 }, r = { fehler: 0 }; for (const saat of SA) { const T = welt({ saat, stunde: 23 }); const r1 = lauf(T, MIN_A * 60); r.fehler += r1.fehler; for (const k of Object.keys(z)) z[k] += T.Z.z[k]; }
+  const h = SA.length * MIN_A * 60 / 120, sz = z.pruegeleien + z.anlaeufe;   // Lauf 9 (Szenen Fassung 5): ein Raub zählt als Szene, sobald der Täter losläuft
   zeile('A2 nachts 23 Uhr ' + MIN_A + ' echte min, Saaten ' + SA.join('/'), 'Szenen je Spielstunde', (sz / h).toFixed(2), '0,7–1,0', sz / h >= 0.7 && sz / h <= 1.0001);
   zeile('A2', 'Anteil ohne Paar', (z.ohne_paar / h).toFixed(2), 'unter 0,3', z.ohne_paar / h < 0.3);
-  zeile('A2', 'Anteil Raub', (z.raube / Math.max(1, sz)).toFixed(2), '0,3–0,7', z.raube / Math.max(1, sz) >= 0.3 && z.raube / Math.max(1, sz) <= 0.7);
+  zeile('A2', 'Anteil Raub', (z.anlaeufe / Math.max(1, sz)).toFixed(2), '0,3–0,7', z.anlaeufe / Math.max(1, sz) >= 0.3 && z.anlaeufe / Math.max(1, sz) <= 0.7);
+  zeile('A2', 'Raube vollendet je Anlauf', (z.raube / Math.max(1, z.anlaeufe)).toFixed(2), 'Frage (Fassung 5: Täter läuft hin, Opfer kann entwischen)', null);
   zeile('A2', 'Fehler der Selbstprüfungen', r.fehler, '0', r.fehler === 0); })();
 // B und C: Crew feindlich (−30) bzw. im Krieg (−60); der Spieler steht 3 echte Minuten im Revier
 for (const [fall, resp] of [['B Crew feindlich (−30)', -30], ['C Crew im Krieg (−60)', -60]]) (() => { const T = welt({ saat: 11, leute: 3, dichte: 1.5, ort: PFAND }); for (let k = 0; k < RD * 2; k++) T.W.schritt(); T.C.setze('meile', resp); let nah = 0;

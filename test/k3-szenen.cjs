@@ -14,9 +14,9 @@ const K3 = lade('fundament'), LM = lade('leben'), NK = lade('nahkampf'), SK = la
 const log = MUT ? () => {} : console.log;
 const PRUEF = ['Z1 Takt und Auswahl', 'Z2 Prügelei', 'Z3 Handtaschenraub', 'Z4 Der Spieler stört, Blase', 'Z5 Gleichlauf, Zustand, Langlauf'];
 // ---------- Sollwerte aus dem Bauzettel, Abschnitt 4 (eigene Tabelle des Tests, F66) ----------
-// opfer_m: Fassung 4 (Projektinhaber 29.11., 21:3x: „Krimineller sucht Opfer“)
+// opfer_m: Fassung 4 (Projektinhaber 29.11., 21:3x: „Krimineller sucht Opfer“); raub: Fassung 5 (Lauf 9, 30.11.: der Täter läuft sichtbar hin, Frage 12 nach Vorschlag)
 const SOLL = {
-  takt: 120, anteil_raub: 0.5, ort_m: 100, paar_m: 3, opfer_m: 10, gehtempo: 1.3, pruegelei: { dauer: 30, streit: 5 }, ereignis: { reichweite: 0, dauer: 60, von: 'szene' },
+  takt: 120, anteil_raub: 0.5, ort_m: 100, paar_m: 3, opfer_m: 10, gehtempo: 1.3, pruegelei: { dauer: 30, streit: 5 }, raub: { greif: 2, anlauf: 15, renn: 3.5, neu: 1, hinter: 4 }, ereignis: { reichweite: 0, dauer: 60, von: 'szene' },
   meile: { x: 500, y: 1615 }, runden_je_s: 30, alt: '2486a60', arten_n: 2000, arten_tol: 0.035,
   unberuehrt: ['src/k3/fundament.js', 'src/k3/geld.js', 'src/k3/fuss.js', 'src/k3/leute.js', 'src/k3/npc.js', 'src/k3/npc2.js', 'src/k3/polizei.js', 'src/k3/polizei2.js', 'src/k3/leben.js',
     'src/k3/nahkampf.js', 'src/k3/schuss.js', 'src/k3/kampfreaktion.js', 'src/k3/wirtschaft.js', 'src/k3/gesamt.js', 'src/k3/fahren.js', 'src/k3/verkehr.js', 'tools/welt_motor.html', 'dist/der-block-karte3.html']
@@ -86,11 +86,11 @@ versuch(0, () => { (() => {
   const f = [];
   // erste Szene genau nach 120 echten s (eine Runde vorher keine – auch kein Raub), danach je Takt; nie zwei zugleich
   (() => { const T = welt({ leute: 2, dichte: 1 }), n = rd(SOLL.takt); let vor = -1;
-    for (let k = 1; k <= n + 2; k++) { T.W.schritt(); if (k === n - 1) vor = T.Z.z.pruegeleien + T.Z.z.raube; } const nach = T.Z.z.pruegeleien + T.Z.z.raube;
+    for (let k = 1; k <= n + 2; k++) { T.W.schritt(); if (k === n - 1) vor = T.Z.z.pruegeleien + T.Z.z.anlaeufe; } const nach = T.Z.z.pruegeleien + T.Z.z.anlaeufe;
     if (vor !== 0) f.push('Szene schon vor 120 s'); if (nach !== 1) f.push('nach 120 s ' + nach + ' Szenen (' + JSON.stringify(T.Z.z) + ')');
     let offen = 0, mx = 0; const e0 = T.ev.length; let i = e0;
     for (let k = 0; k < rd(3 * SOLL.takt); k++) { T.W.schritt(); for (; i < T.ev.length; i++) { const e = T.ev[i]; if (e.art === 'szene_start') offen++; if (e.art === 'szene_ende') offen--; } mx = Math.max(mx, offen); }
-    const n2 = T.Z.z.pruegeleien + T.Z.z.raube; if (n2 < 3 || n2 > 4) f.push('in 4 Takten ' + n2 + ' Szenen (' + JSON.stringify(T.Z.z) + ')'); if (mx > 1) f.push(mx + ' Szenen zugleich'); })();
+    const n2 = T.Z.z.pruegeleien + T.Z.z.anlaeufe; if (n2 < 3 || n2 > 4) f.push('in 4 Takten ' + n2 + ' Szenen (' + JSON.stringify(T.Z.z) + ')'); if (mx > 1) f.push(mx + ' Szenen zugleich'); })();
   // Paar bis 3 m genau, 3,1 m nicht; bis ort_m (Fassung 3: 100 m) vom Spieler, 0,5 m darüber nicht
   for (const [name, d, sm, soll] of [['Paar 3,0 m', SOLL.paar_m, undefined, true], ['Paar 3,1 m', SOLL.paar_m + 0.1, undefined, false], ['Spieler ' + SOLL.ort_m + ' m', 2, SOLL.ort_m, true], ['Spieler ' + SOLL.ort_m + ',5 m', 2, SOLL.ort_m + 0.5, false]]) (() => {
     const T = welt({ regeln: AUS }); const P = paar(T, d, { spieler_m: sm, v: 0 }); schritte(T, 1); const w = T.Z.waehle_paar(); const ok = !!w && new Set(w).has(P.a.nr) && new Set(w).has(P.b.nr);
@@ -206,7 +206,28 @@ versuch(2, () => { (() => {
   // auch die Prügelei bringt keine Zeugen und keine Fahndung; die Taten des Spielers zählen nicht
   (() => { const T = welt({ regeln: AUS, leute: 1, dichte: 0.5 }); polizei_weg(T); schritte(T, rd(3)); const P = paar(T, 2); schritte(T, 1); const e0 = T.ev.length, z0 = T.N.zeugen.length, p0 = T.P.fahndung.punkte, k0 = T.R.z.koerperverletzung;
     T.Z.starte('pruegelei', P.a, P.b); schritte(T, rd(SOLL.pruegelei.dauer) + 3); if (T.N.zeugen.length !== z0 || evs(T, 'zeuge_will_melden', e0).length || T.P.fahndung.punkte !== p0 || T.R.z.koerperverletzung !== k0) f.push('Prügelei: Zeugen, Fahndung oder Tat des Spielers'); })();
-  pruef(PRUEF[2], f, 'nur Kriminelle rauben (a oder b), bei zweien der Jähzornigere, bei Gleichstand die kleinere Nummer; Panik am Opfer mit dem Opfer als Auslöser; beide fliehen voreinander; Takt neu; keine Zeugen, Meldung, Fahndung, Tat des Spielers');
+  // Fassung 5: Anlauf des Täters – Zahlen; bis 2,0 m greift er sofort zu, ab 2,1 m rennt er hin (NPC I einmischen mit Renntempo) und greift beim Erreichen zu
+  (() => { const T = welt({ regeln: AUS }), R = T.Z.R.raub; for (const [k, v] of Object.entries({ greif_m: SOLL.raub.greif, anlauf_s: SOLL.raub.anlauf, renn_v: SOLL.raub.renn, neu_s: SOLL.raub.neu, hinter_m: SOLL.raub.hinter })) if (R[k] !== v) f.push('raub.' + k + ' = ' + R[k] + ' statt ' + v); })();
+  for (const [d, sofort] of [[SOLL.raub.greif, true], [SOLL.raub.greif + 0.1, false]]) (() => { const T = welt({ regeln: AUS }); const P = paar(T, d, { v: 0, pa: { gruppe: 'Kriminelle' } }); schritte(T, 1); const e0 = T.ev.length; const r = T.Z.starte('raub', P.a, P.b);
+    if (!r.ok || r.anlauf !== !sofort || !!T.Z.szene !== !sofort) { f.push('Raub ' + d + ' m: ' + JSON.stringify(r) + ' Szene ' + !!T.Z.szene); return; }
+    if (!sofort) { const x = T.N.r.get(P.a.nr); if (!x || x.art !== 'einmischen' || x.v !== SOLL.raub.renn || P.a.v !== SOLL.raub.renn) f.push('Anlauf: Reaktion ' + JSON.stringify(x && [x.art, x.v]) + ', Tempo ' + P.a.v); if (evs(T, 'panik', e0).length) f.push('Panik vor dem Zugriff');
+      let k = 0; for (; k < rd(3) && T.Z.szene; k++) schritte(T, 1); schritte(T, 1); if (T.Z.szene || T.Z.z.raube !== 1 || evs(T, 'panik', e0).length !== 1) f.push('Anlauf 2,1 m: nach ' + k + ' Runden Szene ' + !!T.Z.szene + ', Raube ' + T.Z.z.raube); } })();
+  // der Täter holt ein gehendes Opfer in 8 m ein (vor dem Ende des Anlaufs), Panik genau einmal, danach fliehen beide; Zähler: ein Anlauf, ein Raub
+  (() => { const T = welt({ regeln: AUS }); const P = paar(T, 8, { pa: { gruppe: 'Kriminelle' } }); schritte(T, 1); const e0 = T.ev.length, r = T.Z.starte('raub', P.a, P.b); if (!r.ok || !r.anlauf) { f.push('8 m: ' + JSON.stringify(r)); return; }
+    let k = 0; for (; k < rd(SOLL.raub.anlauf) && T.Z.szene; k++) schritte(T, 1); schritte(T, 1); const E = evs(T, 'szene_ende', e0);
+    if (T.Z.szene || T.Z.z.raube !== 1 || T.Z.z.anlaeufe !== 1 || evs(T, 'panik', e0).length !== 1 || E.length !== 1 || E[0].daten.grund !== 'fertig') f.push('8 m: Szene ' + !!T.Z.szene + ', ' + JSON.stringify(T.Z.z) + ', Ende ' + JSON.stringify(E.map(e => e.daten)));
+    const ra = T.N.r.get(P.a.nr), rb = T.N.r.get(P.b.nr); if (!ra || ra.art !== 'fliehen' || !rb || rb.art !== 'fliehen') f.push('8 m: nach dem Zugriff fliehen ' + (ra && ra.art) + '/' + (rb && rb.art)); MESS.push('Anlauf 8 m: Zugriff nach ' + (k / RD).toFixed(1) + ' s'); })();
+  // das Opfer ist schneller (5 m/s): nach genau 15 s „entwischt“ – keine Panik, kein Raub, der Täter geht mit seinem alten Tempo weiter
+  (() => { const T = welt({ regeln: AUS }); const P = paar(T, 10, { v: 1.1, pa: { gruppe: 'Kriminelle' } }); schritte(T, 1); P.b.v = 5; const e0 = T.ev.length, r = T.Z.starte('raub', P.a, P.b); if (!r.ok || !r.anlauf) { f.push('entwischt: Fall leer ' + JSON.stringify(r)); return; }
+    schritte(T, rd(SOLL.raub.anlauf) - 1); const noch = !!T.Z.szene; schritte(T, 1); schritte(T, 1); const E = evs(T, 'szene_ende', e0), x = T.N.r.get(P.a.nr);
+    if (!noch || T.Z.szene || T.Z.z.entwischt !== 1 || T.Z.z.raube || evs(T, 'panik', e0).length || E.length !== 1 || E[0].daten.grund !== 'entwischt' || (x && x.art === 'einmischen') || Math.abs(P.a.v - 1.1) > 1e-9)
+      f.push('entwischt: eine Runde vorher ' + noch + ', ' + JSON.stringify(T.Z.z) + ', Ende ' + JSON.stringify(E.map(e => e.daten)) + ', Täter ' + (x && x.art) + ' ' + P.a.v); })();
+  // während des Anlaufs: eine andere Reaktion des Täters (Flucht) beendet ihn („unterbrochen“); schlägt der Spieler den Täter, endet er („gestört“)
+  (() => { const T = welt({ regeln: AUS }); polizei_weg(T); const P = paar(T, 9, { v: 0, pa: { gruppe: 'Kriminelle' } }); schritte(T, 1); T.Z.starte('raub', P.a, P.b); schritte(T, 2); if (!T.Z.szene) { f.push('unterbrochen: Fall leer'); return; }
+    const q = T.F.lage(P.a); T.N.starte(P.a, 'fliehen', 3, [q.x + 5, q.y], 77); schritte(T, 2); const x = T.N.r.get(P.a.nr); if (T.Z.szene || T.Z.z.unterbrochen !== 1 || !x || x.art !== 'fliehen') f.push('unterbrochen: ' + JSON.stringify(T.Z.z) + ' ' + (x && x.art)); })();
+  (() => { const T = welt({ regeln: AUS }); polizei_weg(T); const P = paar(T, 9, { v: 0, pa: { gruppe: 'Kriminelle', angst: 100, jaehzorn: 0 } }); schritte(T, 1); T.Z.starte('raub', P.a, P.b); schritte(T, 2); if (!T.Z.szene) { f.push('gestört: Fall leer'); return; }
+    const r = faust(T, P.a); if (!r.ok || r.opfer !== P.a.nr) { f.push('gestört: Schlag ' + JSON.stringify(r)); return; } schritte(T, 3); if (T.Z.szene || T.Z.z.gestoert !== 1 || T.Z.z.raube) f.push('gestört: ' + JSON.stringify(T.Z.z)); })();
+  pruef(PRUEF[2], f, 'nur Kriminelle rauben (a oder b), bei zweien der Jähzornigere, bei Gleichstand die kleinere Nummer; Panik am Opfer mit dem Opfer als Auslöser; beide fliehen voreinander; Takt neu; keine Zeugen, Meldung, Fahndung, Tat des Spielers; Fassung 5: bis 2,0 m sofort, ab 2,1 m Anlauf mit Renntempo, 8 m eingeholt, nach 15 s entwischt, unterbrochen, gestört');
 })(); });
 function polizei_weg(T) { for (const u of T.P.einheiten) { const z = T.P.punkt_bei(sp(T).x + 1500, sp(T).y - 1200); T.P.stelle(u, z.r, z.d); } }
 
@@ -254,7 +275,7 @@ versuch(4, () => { (() => {
     if (n0 !== 0) f.push('Zufall ohne Szene ' + n0 + '-mal gezogen'); if (n !== 0) f.push('Zufall bei fester Art, festem Paar und klarem Verlierer ' + n + '-mal gezogen'); if (T.Z.z.pruegeleien !== 1) f.push('Zufall: Fall leer'); })();
   // Langlauf: 12 echte Minuten an der Meile mit Leuten, Selbstprüfungen aller Kerne, höchstens eine Szene zugleich
   (() => { const T = welt({ saat: 9, leute: 3, dichte: 1.5, stunde: 22 }); let fehler = 0; for (let s = 0; s < 720; s++) { schritte(T, 30); if (s % 20 === 0) for (const [k, v] of [...Object.entries(T.Z.pruefe()), ...Object.entries(T.K.pruefe()), ...Object.entries(T.N.pruefe()), ...Object.entries(T.G.pruefe())]) if (v) { fehler++; if (f.length < 6) f.push('Sekunde ' + s + ': ' + k + ' = ' + v); } }
-    const z = T.Z.z; MESS.push('Langlauf 12 echte Minuten: ' + z.pruegeleien + ' Prügeleien, ' + z.raube + ' Raube, ' + z.ohne_paar + ' ohne Paar'); if (z.pruegeleien + z.raube < 4) f.push('Fall leer: ' + JSON.stringify(z)); if (z.pruegeleien + z.raube > 720 / SOLL.takt + 1) f.push('zu viele Szenen: ' + JSON.stringify(z)); if (fehler) f.push(fehler + ' Fehler der Selbstprüfungen'); })();
+    const z = T.Z.z; MESS.push('Langlauf 12 echte Minuten: ' + z.pruegeleien + ' Prügeleien, ' + z.anlaeufe + ' Raub-Anläufe (' + z.raube + ' vollendet, ' + z.entwischt + ' entwischt), ' + z.ohne_paar + ' ohne Paar'); if (z.pruegeleien + z.anlaeufe < 4) f.push('Fall leer: ' + JSON.stringify(z)); if (z.pruegeleien + z.anlaeufe > 720 / SOLL.takt + 1) f.push('zu viele Szenen: ' + JSON.stringify(z)); if (fehler) f.push(fehler + ' Fehler der Selbstprüfungen'); })();
   (() => { let n = 0; for (const d of SOLL.unberuehrt) { n++; let alt = null; try { alt = cp.execSync('git show ' + SOLL.alt + ':' + d, { cwd: ROOT, maxBuffer: 1 << 28 }); } catch (e) { f.push(d + ': nicht im Stand ' + SOLL.alt); continue; } const ohneB = x => x.toString().replace(/\n[^\n]*AUSBAU-C Anfang[\s\S]*?AUSBAU-C Ende[^\n]*/g, '');   // npc.js, polizei.js und polizei2.js: Blöcke AUSBAU-C des Pakets C8 (Lauf 6, 29.11.) – außerhalb der Blöcke gleich
     if (['src/k3/npc.js', 'src/k3/polizei.js', 'src/k3/polizei2.js'].includes(d) ? ohneB(fs.readFileSync(path.join(ROOT, d))) !== ohneB(alt) : !fs.readFileSync(path.join(ROOT, d)).equals(alt)) f.push(d + ': geändert'); } MESS.push(n + ' Dateien unverändert'); })();
   pruef(PRUEF[4], f, 'alle Systeme mit Szenen ohne Takt gleich wie ohne; Prüfsumme zweimal gleich; jedes Feld im Zustand; Selbstprüfung; Langlauf 12 echte Minuten; Kerne unverändert');

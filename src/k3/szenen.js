@@ -9,11 +9,14 @@
 // auf seine Tat; nach der Szene gehen beide in ihre alte Richtung weiter.
 // Fassung 3 (Lauf 7): Ort bis 100 m. Fassung 4 (Lauf 8, 29.11.2026; Projektinhaber 29.11., 21:3x: „Krimineller sucht Opfer“): ein Krimineller nimmt sich ein Opfer bis
 // opfer_m (statt nur im Paar bis 3 m), und findet sich für die Prügelei kein Paar, wird es ein Raub, wenn ein Krimineller ein Opfer hat (Bauzettel Abschnitt 6b).
+// Fassung 5 (Lauf 9, 30.11.2026, Frage 12 nach Vorschlag, kippbar): der Täter läuft sichtbar hin – er rennt (NPC I „einmischen“ mit Renntempo) auf das Opfer zu und reißt
+// die Tasche erst bis greif_m weg; entwischt das Opfer anlauf_s lang, endet die Szene ohne Raub (Bauzettel Abschnitt 6c).
 (function (wurzel) {
   'use strict';
   const REGELN = {
     takt_s: 120, anteil_raub: 0.5, ort_m: 100, paar_m: 3, opfer_m: 10,   // opfer_m: Fassung 4 (A: ein paar Schritte, die der Täter heranrennt)
     pruegelei: { dauer_s: 30, streit_s: 5 }, flucht_schwere: 2, unterbricht_ab: 2, gehtempo: 1.3,
+    raub: { greif_m: 2, anlauf_s: 15, renn_v: 3.5, neu_s: 1, hinter_m: 4 },   // Fassung 5: Anlauf des Täters (A)
     ereignis: [0, 60]
   };
   const QUELLEN = ['nahkampf_treffer', 'schuss_treffer'];
@@ -24,7 +27,7 @@
       this.F = o.fuss; this.N = o.npc; this.N2 = o.npc2 || null; this.K = o.nahkampf || null; this.C = o.crews || null;
       this.welt = null; this.echt = 0; this.naechste = this.R.takt_s; this.warte = [];
       this.szene = null;   // { art: 'pruegelei', a, b (Nummern), seit, bis, streit (nächster Streit), v0: [a, b], x, y, ev (eigene Streit-Ereignisse), weg: [a, b] (Kante, Richtung, Stelle, Seite) }
-      this.z = { pruegeleien: 0, raube: 0, gestoert: 0, unterbrochen: 0, abgebrochen: 0, ohne_paar: 0, ohne_taeter: 0 };
+      this.z = { pruegeleien: 0, raube: 0, gestoert: 0, unterbrochen: 0, abgebrochen: 0, ohne_paar: 0, ohne_taeter: 0, anlaeufe: 0, entwischt: 0 };
     }
     verbinde(welt) { this.welt = welt; welt.ereignisse.hoere(e => this.warte.push(e), QUELLEN); }
     melde(art, x, y, daten) { return this.welt.ereignisse.melde(art, { x, y, reichweite: this.R.ereignis[0], dauer: this.R.ereignis[1], von: 'szene', daten }); }
@@ -72,13 +75,12 @@
         // Täter: wer zur Gruppe „Kriminelle“ gehört (GTA 3); sind es beide, der Jähzornigere, bei Gleichstand die kleinere Nummer
         const pa = this.N.profil(a), pb = this.N.profil(b), ka = this.krimi(a), kb = this.krimi(b);
         const t = ka !== kb ? (ka ? a : b) : pa.jaehzorn !== pb.jaehzorn ? (pa.jaehzorn > pb.jaehzorn ? a : b) : (a.nr < b.nr ? a : b), o = t === a ? b : a;
-        const qt = t === a ? qa : qb, qo = t === a ? qb : qa;
-        this.melde('panik', qo.x, qo.y, { nr: o.nr, taeter: t.nr, szene: 'raub' });
-        this.N.starte(o, 'fliehen', this.R.flucht_schwere, [qt.x, qt.y], -1);
-        this.N.starte(t, 'fliehen', this.R.flucht_schwere, [qo.x, qo.y], -1);
-        this.melde('szene_ende', x, y, { art, a: a.nr, b: b.nr, grund: 'fertig' });
-        this.z.raube++; this.naechste = this.echt + this.R.takt_s;
-        return { ok: true, art, taeter: t.nr, opfer: o.nr };
+        // Fassung 5: der Täter läuft hin; ist er schon bis greif_m dran, greift er sofort zu
+        const ort = m => ({ e: m.e, vor: m.vor, s: m.s, seite: m.seite });
+        this.szene = { art, a: a.nr, b: b.nr, t: t.nr, o: o.nr, seit: this.echt, bis: this.echt + this.R.raub.anlauf_s, streit: this.echt, v0: [t.v > 0 ? t.v : this.R.gehtempo, o.v > 0 ? o.v : this.R.gehtempo], x, y, ev: [], weg: [ort(t), ort(o)] };
+        this.z.anlaeufe++; this.naechste = this.echt + this.R.takt_s;
+        if (!this.anlauf()) return { ok: true, art, taeter: t.nr, opfer: o.nr, anlauf: false };
+        return { ok: true, art, taeter: t.nr, opfer: o.nr, anlauf: true };
       }
       const P = this.R.pruegelei, ort = m => ({ e: m.e, vor: m.vor, s: m.s, seite: m.seite });
       this.szene = { art, a: a.nr, b: b.nr, seit: this.echt, bis: this.echt + P.dauer_s, streit: this.echt, v0: [a.v > 0 ? a.v : this.R.gehtempo, b.v > 0 ? b.v : this.R.gehtempo], x, y, ev: [], weg: [ort(a), ort(b)] };
@@ -96,9 +98,39 @@
       if (this.echt >= S.streit - 1e-9) { const ev = this.melde('streit', S.x, S.y, { szene: S.art, a: S.a, b: S.b }); if (ev !== null) S.ev.push(ev); if (S.ev.length > 12) S.ev.shift(); S.streit += this.R.pruegelei.streit_s; }
       return true;
     }
+    // Fassung 5 – Anlauf des Täters: bis greif_m (freie Sicht) reißt er die Tasche weg (Panik am Opfer, beide fliehen voreinander); sonst rennt er auf einen Punkt hinter dem Opfer zu
+    // (NPC I hält einmischen_nah_m vor dem Ziel an), alle neu_s neu; nach anlauf_s ist das Opfer entwischt. Gibt true zurück, solange der Anlauf läuft.
+    anlauf() {
+      const S = this.szene, R = this.R.raub, t = this.finde(S.t), o = this.finde(S.o);
+      if (!t || !o) { this.beende('blase'); return false; }
+      if (!this.darf(t) || !this.darf(o)) { this.beende('unterbrochen'); return false; }
+      const r = this.N.r.get(t.nr); if (r && !r.szene) { this.beende('unterbrochen'); return false; }
+      const qt = this.F.lage(t), qo = this.F.lage(o), d = Math.hypot(qo.x - qt.x, qo.y - qt.y);
+      if (d <= R.greif_m + 1e-9 && this.N.frei(qt.x, qt.y, qo.x, qo.y)) {
+        if (r) this.N.ende(t, r);
+        this.szene = null;
+        this.melde('panik', qo.x, qo.y, { nr: o.nr, taeter: t.nr, szene: 'raub' });
+        this.N.starte(o, 'fliehen', this.R.flucht_schwere, [qt.x, qt.y], -1);
+        this.N.starte(t, 'fliehen', this.R.flucht_schwere, [qo.x, qo.y], -1);
+        this.melde('szene_ende', S.x, S.y, { art: 'raub', a: S.a, b: S.b, grund: 'fertig' });
+        this.z.raube++; return false;
+      }
+      if (this.echt >= S.bis - 1e-9) { this.beende('entwischt'); return false; }
+      if (!r || this.echt >= S.streit - 1e-9) {
+        const k = d > 0.01 ? R.hinter_m / d : 0; this.N.starte(t, 'einmischen', this.R.flucht_schwere, [qo.x + (qo.x - qt.x) * k, qo.y + (qo.y - qt.y) * k], -1, R.anlauf_s);
+        const r2 = this.N.r.get(t.nr); if (r2) { r2.szene = true; r2.v = R.renn_v; t.v = R.renn_v; } S.streit = this.echt + R.neu_s;
+      }
+      return true;
+    }
     // Ende: fertig (der Verlierer flieht vor dem Sieger, der Sieger geht weiter), gestört (beide reagieren wie alle Leute auf die Tat des Spielers), unterbrochen, Blase, test – alle anderen gehen weiter
     beende(grund) {
       const S = this.szene; if (!S) return; this.szene = null;
+      if (S.art === 'raub') {
+        // Anlauf abgebrochen: der Täter hört auf zu rennen und geht mit seinem Tempo von vorher weiter (eine fremde Reaktion bleibt)
+        const t = this.finde(S.t), r = t && this.N.r.get(t.nr); if (r && r.szene) this.N.ende(t, r); if (t && !this.N.r.has(t.nr)) t.v = S.v0[0];
+        if (grund === 'gestoert') this.z.gestoert++; else if (grund === 'unterbrochen') this.z.unterbrochen++; else if (grund === 'blase') this.z.abgebrochen++; else if (grund === 'entwischt') this.z.entwischt++;
+        this.melde('szene_ende', S.x, S.y, { art: S.art, a: S.a, b: S.b, grund }); return;
+      }
       const a = this.finde(S.a), b = this.finde(S.b);
       // zurück in die alte Richtung (eine Reaktion auf den eigenen Streit kann sie umgedreht haben) und mit dem Gehtempo von vorher
       [a, b].forEach((m, i) => { if (!m) return; const w = S.weg[i]; if (m.e === w.e && !this.N.r.has(m.nr)) { m.vor = w.vor; m.s = w.s; m.seite = w.seite; } m.v = S.v0[i]; });
@@ -117,7 +149,8 @@
       const w = this.warte; this.warte = [];
       for (const e of w) { const S = this.szene, d = e.daten || {}; if (S && e.von === 'spieler' && (d.opfer === S.a || d.opfer === S.b)) this.beende('gestoert'); }
       const S = this.szene;
-      if (S) { if (!this.finde(S.a) || !this.finde(S.b)) this.beende('blase'); else if (this.echt >= S.bis - 1e-9) this.beende('fertig'); else this.halte(); }
+      if (S && S.art === 'raub') this.anlauf();
+      else if (S) { if (!this.finde(S.a) || !this.finde(S.b)) this.beende('blase'); else if (this.echt >= S.bis - 1e-9) this.beende('fertig'); else this.halte(); }
       if (!this.szene && this.echt >= this.naechste - 1e-9) { const r = this.starte(null, null, null); if (!r.ok) this.naechste = this.echt + this.R.takt_s; }
     }
     pruefe() { const S = this.szene; return { szene_ohne_laeufer: S && (!this.finde(S.a) || !this.finde(S.b)) ? 1 : 0 }; }

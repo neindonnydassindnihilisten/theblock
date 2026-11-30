@@ -1,0 +1,5 @@
+=== Prüfung Szenen am Straßenrand (test/k3-szenen.cjs) ===
+  ✗ Z1 Takt und Auswahl – erste Szene genau nach 120 s (vorher keine), dann je Takt, nie zwei zugleich; Paar 3,0 ja / 3,1 nein; Raub: Krimineller und Opfer 10,0 ja / 10,1 nein (Prügelei weiter 3 m), ohne Prügelei-Paar ein Raub statt „kein Paar“; Spieler 100 ja / 100,5 nein; nicht Alte (Junge ja), Liegende, Reagierende, Kämpfende, Angreifer, Stehende von Leute II, nicht auf dem Übergang
+  ✗ Z3 Handtaschenraub – abgebrochen · FEHLER: ABBRUCH TypeError: Cannot read properties of undefined (reading 'greif_m') at /tmp/claude-0/wtsz/test/k3-szenen.cjs:210:235 at /tmp/claude-0/wtsz/test/k3-szenen.cjs:210:300
+Gemessen: Arten: 1007 Raube von 2000 Szenen · drei Paare in 300 Wahlen: 90/104/106 · gestört, Schwere des anderen: 2 = 2 · Langlauf 12 echte Minuten: 4 Prügeleien, undefined Raub-Anläufe (2 vollendet, undefined entwischt), 0 ohne Paar · 18 Dateien unverändert
+ERGEBNIS: 3 von 5 Prüfungen
