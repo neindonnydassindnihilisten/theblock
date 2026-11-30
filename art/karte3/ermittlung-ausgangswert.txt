@@ -1,0 +1,7 @@
+Ausgangswert: src/k3/ermittlung.js fehlt (Cannot find module '/home/claude/theblock/src/k3/ermittlung.js')
+  ✗ E1 Verhalten – fehlt
+  ✗ E2 Hinweis und Akte – fehlt
+  ✗ E3 Streife – fehlt
+  ✗ E4 Kontrolle – fehlt
+  ✗ E5 Gleichlauf, Zustand, Langlauf – fehlt
+ERGEBNIS: 0 von 5 Prüfungen – Kern fehlt

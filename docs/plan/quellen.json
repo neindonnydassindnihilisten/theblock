@@ -587,7 +587,16 @@
     "docs/plan/bauzettel-polizei2-gd.md",
     "docs/plan/bauzettel-inventar-ab.md"
    ],
-   "hinweis": "AUSBAU-C Anfang/Ende: angelegt 30.11.2026 (Ausbau-Lauf 10 der Spur C, Paket C10 Ermittlung, Nachtlauf). Eigene Wahlen stehen in docs/plan/wahlen-c.md."
+   "hinweis": "AUSBAU-C Anfang/Ende: angelegt 30.11.2026 (Ausbau-Lauf 10 der Spur C, Paket C10 Ermittlung, Nachtlauf). Eigene Wahlen stehen in docs/plan/wahlen-c.md.",
+   "stand": {
+    "docs/plan/ausbau-1127.md": "c704dc3e8634",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee",
+    "docs/plan/bauzettel-polizei-gd.md": "5eca41cc3373",
+    "docs/plan/bauzettel-polizei2-gd.md": "3acd6cf243dc",
+    "docs/plan/bauzettel-inventar-ab.md": "2cdfa54eb890"
+   },
+   "abgeglichen": "2026-11-30"
   }
  },
  "eintraege": [
