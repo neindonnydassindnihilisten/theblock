@@ -361,6 +361,14 @@ def sprungpunkte(R):
     p = W_(4.2, 1.6); out.append(dict(id='l_verkauf', n='Test: Innen – Laden Verkaufsraum (Tresen, Kasse, Vitrinen)', x=p[0], z=p[1], blick=bl(*ro['v']), ebene_y=L_['y0']))
     p = W_(3.0, 9.0); out.append(dict(id='l_hinten', n='Test: Innen – Laden Hinterzimmer (Tresorplatz)', x=p[0], z=p[1], blick=bl(-ro['u'][0], -ro['u'][1]), ebene_y=L_['y0']))
     p = W_(4.2, 1.6); out.append(dict(id='l_iso', n='Test: Innen – Laden isometrisch (Sicht 5)', x=p[0], z=p[1], blick=bl(*ro['v']), ebene_y=L_['y0'], sicht=4))
+    # AUSBAU-E Nachtarbeit N1: je weitere Vorlage mit Ort zwei Sprungpunkte – vor der Tür (Schnitt hinein) und drinnen (Stelle aus der Vorlage, Feld „sprung“)
+    for r in R[2:]:
+        if r['art'] != 'schnitt': continue
+        V = json.load(open('daten/innen/%s.json' % r['vorlage_id'])); T = r['tueren'][0]; ro = r['rahmen']; nm = V['name'].strip('[]')
+        W_ = lambda uu, vv: (ro['O'][0] + ro['u'][0] * uu + ro['v'][0] * vv, ro['O'][1] + ro['u'][1] * uu + ro['v'][1] * vv)
+        out.append(dict(id='v_%s_tuer' % r['vorlage_id'], vorlage=r['vorlage_id'], n='Test: Innen – %s vor der Tür (Schnitt hinein, Haus %s)' % (nm, r['haus']), x=T['x'] + T['n'][0] * 3, z=T['z'] + T['n'][1] * 3, blick=bl(-T['n'][0], -T['n'][1])))
+        p = W_(V['sprung']['u'], V['sprung']['v'])
+        out.append(dict(id='v_%s_innen' % r['vorlage_id'], vorlage=r['vorlage_id'], n='Test: Innen – %s drinnen' % nm, x=p[0], z=p[1], blick=bl(*ro['v']), ebene_y=r['y0']))
     for o in out: o['x'] = round(o['x'], 2); o['z'] = round(o['z'], 2)
     return out
 

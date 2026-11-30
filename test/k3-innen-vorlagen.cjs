@@ -113,9 +113,9 @@ function hausKoerper(r) { return HAEUSER.find(k => k.haus === r.haus && k.tuer &
 // ================= V2 Boden =================
 {
   const f = []; let n = 0;
-  for (const r of ALLE) { const W = welt([r]); const b = r.boeden[0], xs = b.p.map(p => p[0]), zs = b.p.map(p => p[1]);
+  for (const r of ALLE) { const W = welt([r]); const b = r.boeden[0], xs = r.umriss.map(p => p[0]), zs = r.umriss.map(p => p[1]);     // Raster über dem Umriss des Raums (nicht über dem Boden selbst)
     for (let x = Math.min(...xs) + .01; x < Math.max(...xs); x += SOLL.raster_boden) for (let z = Math.min(...zs) + .01; z < Math.max(...zs); z += SOLL.raster_boden) {
-      if (!imPoly(x, z, b.p)) continue; for (const dy of [0, .2, -.2]) { n++; const y = W.boden(x, z, b.y + dy); if (y === null || Math.abs(y - b.y) > 1e-6) { f.push(r.id + ' (' + x.toFixed(2) + ' | ' + z.toFixed(2) + '): ' + y); break; } } }
+      if (!imPoly(x, z, r.umriss)) continue; for (const dy of [0, .2, -.2]) { n++; const y = W.boden(x, z, r.y0 + dy); if (y === null || Math.abs(y - r.y0) > 1e-6) { f.push(r.id + ' (' + x.toFixed(2) + ' | ' + z.toFixed(2) + '): ' + y); break; } } }
     if (r.boeden.length !== 1 || r.treppen.length) f.push(r.id + ': mehr als ein Boden oder Treppe (Vorlagen mit Schnitt haben eine Ebene)'); }
   pruef(PRUEF[2], !f.length && n > 1000, f.length ? f : [n + ' Bodenproben in ' + ALLE.length + ' Räumen, alle tragen']);
 }
@@ -142,7 +142,14 @@ function flut(W, r) {
     const moebel = r.koerper.filter(k => k.art === 'moebel');
     for (const s of r.stellflaechen) { const ziel = (s.auf || s.in || s.unter) ? (moebel.find(m => m.name === (s.auf || s.in || s.unter) && imPoly(...mitte(s.p), m.p)) || s).p : s.p;
       if (!P.some(p => polyAbst(p[0], p[1], ziel) <= 0.7)) f.push(r.id + ': Stellfläche ' + s.id + ' nicht erreichbar'); }
-    // Wände: an jeder Wandseite (alle 0,5 m) 0,1 m außen ist kein erreichbarer Punkt, außer durch eine Öffnung
+    // Wände: rund um den Umriss (alle 0,25 m, 0,1 m außen) steht eine Wand in voller Raumhöhe, außer in der Eingangstür (bis zu ihrer Höhe)
+    const waende = r.koerper.filter(k => k.art === 'wand'), tuer = r.oeffnungen.find(o => o.art === 'tuer');
+    for (let i = 0; i < r.umriss.length; i++) { const p0 = r.umriss[i], p1 = r.umriss[(i + 1) % r.umriss.length], L = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), ux = (p1[0] - p0[0]) / L, uz = (p1[1] - p0[1]) / L;
+      let nx = uz, nz = -ux; const [mx, mz] = mitte(r.umriss); if ((p0[0] - mx) * nx + (p0[1] - mz) * nz < 0) { nx = -nx; nz = -nz; }
+      for (let t = .125; t < L; t += .25) { const x = p0[0] + ux * t + nx * .1, z = p0[1] + uz * t + nz * .1;
+        for (const yy of [.1, 1.0, 2.0, r.dach - r.y0 - .05]) { const y = r.y0 + yy; if (waende.some(w => y >= w.y0 && y <= w.y1 && imPoly(x, z, w.p))) continue;
+          if (tuer && yy < tuer.y1 - r.y0 && segAbst(x, z, tuer.a, tuer.b) < .15) continue;
+          f.push(r.id + ': keine Wand bei (' + x.toFixed(2) + ' | ' + z.toFixed(2) + ') in ' + yy.toFixed(2) + ' m'); t = L; break; } } }
     info.push(r.id + ': ' + P.length + ' erreichbare Rasterpunkte, ' + (r.zonen || []).length + ' Zonen');
   }
   pruef(PRUEF[3], !f.length, f.length ? f : info);

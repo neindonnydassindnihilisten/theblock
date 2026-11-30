@@ -10,7 +10,22 @@ QUELLE = 'art/karte3/innen/innen-daten.json'
 GRUND = ('Innenräume (Probe, Spur E, Grauraum): Wände, Böden und Möbel sind Kästen, Namen in eckigen Klammern sind Platzhalter. Zettel links: Raum, Ebene, was nah ist '
          '(Möbel, Stellflächen). Sichten: 1 von oben und 5 isometrisch (neu, gerade Projektion) blenden drinnen das Dach und alles über Fußhöhe + 2,6 m aus (auch Turm, Schornstein, Kopfbau); '
          '2 Schulter und 3 Brust zeigen das Dach als Decke, die Kamera bleibt an den Wänden. ')
-FEHLT = 'Bilder, Glas in den Fenstern, Fensterblick, Außentreppe zur Wohnung, Leute und Polizei drinnen, Überfall-Ablauf (Spur A), Einrichten, weitere Vorlagen; Aussehen und Namen: Platzhalter.'
+FEHLT = 'Bilder, Glas in den Fenstern, Bild im Fenster (der Fensterblick steht nur als Daten), Außentreppe zur Wohnung, Treppenhaus (der Schnitt springt von der Haustür in die Wohnung), Tor für Autos, Leute und Polizei drinnen, Überfall-Ablauf (Spur A), Einrichten, Kneipe und Lagerhalle; Aussehen und Namen: Platzhalter.'
+# AUSBAU-E Nachtarbeit N1: Texte der weiteren Vorlagen (je Vorlage: vor der Tür, drinnen)
+SOLL_VORLAGE = {
+    'altbauwohnung': ('Altbauwohnung (Vorlage, Schnitt) im Gründerzeithaus: an die Haustür – Blende, du stehst im Hausflur (Treppe als Kasten, nicht begehbar), rechts die Wohnungstür. Die Wohnung gilt als 1. Obergeschoss (Fensterblick). Hinaus: an die Haustür innen – 1,6 m vor derselben Tür, Blick auf die Straße.',
+                      'Altbauwohnung, Flur: vorn Wohnzimmer und Schlafzimmer (Fenster zur Straße, blau), hinten Küche, Bad (Fenster zum Hof) und Kammer ohne Fenster (Versteck, Lager). Stellflächen: Bett, Kleiderschrank, Sofa, Tisch, Küchenzeile, Bad, Versteck, freie Fläche.'),
+    'plattenwohnung': ('Plattenwohnung (Vorlage, Schnitt) im Plattenriegel: an die Haustür – Blende, du stehst im Treppenhaus, rechts die Wohnungstür. Die Wohnung (6 × 12 m) gilt als 2. Geschoss. Hinaus an der Haustür innen.',
+                       'Plattenwohnung, Flur: vorn Wohnzimmer (Fenster zur Straße), daneben Küche, innen Bad und Abstellraum ohne Fenster (Platz Growhaus), hinten Schlafzimmer. Raumhöhe 2,5 m (Geschoss 2,8 m).'),
+    'garage-werkstatt': ('Garage oder Werkstatt (Vorlage, Schnitt) im Hofbau: an die Tür – Blende, drinnen Stellplatz für ein Auto (Fläche), Werkbank, Werkzeugschrank, hinten ein Lager. Ein Tor für Autos gibt es noch nicht.',
+                         'Werkstatt drinnen: Stellplatz Auto, Werkbank, Werkzeugschrank, Tür zum Lager hinten rechts.'),
+    'keller': ('Keller (Vorlage, Schnitt) unter einem Gründerzeithaus: an die Haustür – Blende, du stehst im Kellergang (die Kellertreppe spart der Schnitt). Rechts zwei Verschläge, hinten der Kellerraum ohne Fenster (Platz Labor). Raumhöhe 2,3 m.',
+               'Kellergang: Türen zu zwei Verschlägen (Lagerplätze) und zum Kellerraum (Platz Labor, von keinem Fenster und nicht von der Tür aus zu sehen). Kellerfenster knapp unter der Decke.')}
+
+
+def soll_text(o):
+    if o['id'] in SOLL: return SOLL[o['id']]
+    t = SOLL_VORLAGE[o['vorlage']]; return t[0] if o['id'].endswith('_tuer') else t[1]
 SOLL = {
     'k_tuer': 'Kesselhaus (nahtlos): geh durch die Tür im vorderen Anbau (1,6 m breit) hinein – kein Schnitt, die Kamera bleibt. Drinnen Vorraum, durch das Tor die Halle mit Dampfmaschine und Schwungrad, '
               'sechs gelbe Stellflächen (Lagerplatz), hinten links die Treppe zur Empore (6 m), rechts hinten in der Ecke an der Fensterwand des Flügels der Wohnbereich auf der Empore. Wieder hinaus durch dieselbe Tür.',
@@ -46,7 +61,7 @@ def daten(D, K):
         if o.get('k') == 'Neu zum Testen': o['k'] = 'Getestet (vor dem 29.11.)'; o['neu'] = 0
     neu = []
     for o in I['orte']:
-        q = dict(n=o['n'], x=o['x'], z=o['z'], blick=o['blick'], fest=1, neu=1, k='Neu zum Testen', soll=GRUND + 'Hier: ' + SOLL[o['id']], fehlt=FEHLT)
+        q = dict(n=o['n'], x=o['x'], z=o['z'], blick=o['blick'], fest=1, neu=1, k='Neu zum Testen', soll=GRUND + 'Hier: ' + soll_text(o), fehlt=FEHLT)
         if 'ebene_y' in o: q['innen_y'] = o['ebene_y']
         if 'sicht' in o: q['sicht'] = o['sicht']
         neu.append(q)
