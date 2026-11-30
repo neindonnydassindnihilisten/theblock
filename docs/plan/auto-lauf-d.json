@@ -1,7 +1,7 @@
 {
  "status": "läuft",
  "start": "2026-11-30T00:34:14+01:00",
- "herzschlag": "2026-11-30T01:48:03+01:00",
+ "herzschlag": "2026-11-30T01:50:08+01:00",
  "auftrag": "2026-11-29-1537-stadtdesign",
  "paket": "Nachtlauf: offene Punkte aus dem Schlussstand",
  "erledigt": [
@@ -18,6 +18,6 @@
   "Prüfungen der Kerne auf Fassung 7b",
   "Schlussstand"
  ],
- "jetzt": "Lauf 5: Fassung 8d der Ärzte (Zufall nach Bewohnern, Paar-Prüfung) nach Prüfer Runde 3; baue Probe und Ladetest seit 01:48 (rund 6 min).",
+ "jetzt": "Lauf 5: N3 Hausärzte nach der Regel der Zahn-/Fachärzte (Ketten an Grenzstraßen 15/41 → 8/41) gebaut seit 01:55; Bauzettel, Probe, Ladetest, Prüfer folgen.",
  "notiz": "Lauf 5 ab 00:34 (Sperre „fertig“ von 22:52 übernommen nach Nachtauftrag 30.11., 00:31). Lauf 4 (21:01–22:52): Reisebüros in Not gemessen, Rundgang (13 + 12 Befunde) → Fassung 7b, Kerne, Probe, Abnahme; Spur D fertig. Lauf 4 ab 21:02 (Sperre war frei). Lauf 3 (19:53–21:0x, übernommen nach Limit, Wunsch des Projektinhabers 19:29): Antworten b, c, f, d und D6b gebaut, zweiter Prüfer 19 Befunde → Fassung 6b; Versorgung 10 → 1 Befund; in Not 54 von 465 (Reisebüros 14/14). übernommen nach Limit, Wunsch des Projektinhabers 19:29. Lauf 1 (15:37–18:2x): 79 neue Läden nach Bewohnern und Wegen, Zellen mit Halteplatz, zweite Wache, Wohlhabende in besseren Lagen, 46 Arztpraxen; Versorgung 13 → 1 Befund; 6 Prüfungen anderer Kerne rot mit Ursache (Kurzstand)."
 }
