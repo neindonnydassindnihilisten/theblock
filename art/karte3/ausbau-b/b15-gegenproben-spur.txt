@@ -3,6 +3,7 @@ autoklau rc=0 dauer=758s ERGEBNIS: 16 von 16 Prüfungen, Gegenproben 88 von 88 r
 schaden rc=0 dauer=291s ERGEBNIS: 12 von 12 Prüfungen, Gegenproben 60 von 60 rot
 rennen rc=0 dauer=228s ERGEBNIS: 12 von 12 Prüfungen, Gegenproben 77 von 77 rot
 autohaendler rc=0 dauer=162s ERGEBNIS: 12 von 12 Prüfungen, Gegenproben 74 von 74 rot
+verkehrsleute rc=0 dauer=983s ERGEBNIS: 15 von 15 Prüfungen, Gegenproben 83 von 83 rot
 wagentypen rc=1 dauer=1447s ERGEBNIS: 5 von 6 Prüfungen, Gegenproben 29 von 31 rot (NICHT rot: T08 Linienbus nicht ausgeschlossen; T20 Platz beim Erzeugen für 4,5 m)
 
 ## wagentypen: T08 und T20 (beide seit B2 offen, b1e-b2-zweiter-pruefer.md Befund 5) – verstanden und Prüfung geschärft (Kern unverändert)

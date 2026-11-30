@@ -28590,6 +28590,26 @@
     },
     {
      "nr": 8,
+     "text": "Gegenproben der Spur-B-Prüfungen B2–B9 am Kern B1h (seit B1f nicht mehr ganz gelaufen); was nicht rot wird, verstanden",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b15-gegenproben-spur.txt",
+       "enthaelt": [
+        "88 von 88",
+        "60 von 60",
+        "77 von 77",
+        "74 von 74",
+        "83 von 83",
+        "T20"
+       ]
+      }
+     ],
+     "ergebnis": "alle rot bis auf wagentypen T08/T20 (seit B2 offen) – beide verstanden, W1/W3 geschärft, jetzt rot; polizeiwagen seit 10:2x"
+    },
+    {
+     "nr": 9,
      "text": "Schlussstand im Kurzstand, Sperre fertig ab 11:00 mit „Spur B fertig“",
      "status": "offen",
      "pruefung": [

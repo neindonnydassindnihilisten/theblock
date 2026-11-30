@@ -26,7 +26,7 @@ Fassung 13, 30.11.2026 (Lauf 15, Opus 5.5, ab 05:57, übernommen nach Limit; nac
 | `k3-verkehr-b1` | **Lauf 15, Prüfung Fassung 8b: 15/15, Gegenproben 104 von 105 rot** (nur D27 grün, auf Karte 3 gleichwertig) – `b15-verkehr-b1.txt`, `b15-verkehr-b1-ganz.txt` |
 | `k3-nebenspur` | Lauf 15: 15/15, Gegenproben 33/39 (MH12 rot; die sechs grünen verstanden, W76) – `b15-nebenspur.txt` |
 | `k3-gegenrichtung` | 21/21, Gegenproben 40/41 (`b13-gegenrichtung.txt`) |
-| B2–B9, `k3-dynamik` | `b13-spur-rueckgabewerte.txt`; **Lauf 15 mit Gegenproben am Kern B1h:** autoklau 88/88, schaden 60/60, rennen 77/77, autohaendler 74/74, wagentypen 6/6 (T08/T20 jetzt rot, W1/W3 geschärft), verkehrsleute siehe Schlussstand; polizeiwagen nicht gelaufen (>1 h) – `b15-gegenproben-spur.txt` |
+| B2–B9, `k3-dynamik` | `b13-spur-rueckgabewerte.txt`; **Lauf 15 mit Gegenproben am Kern B1h:** autoklau 88/88, schaden 60/60, rennen 77/77, autohaendler 74/74, wagentypen 6/6 (T08/T20 jetzt rot, W1/W3 geschärft), verkehrsleute 83/83; polizeiwagen siehe Schlussstand – `b15-gegenproben-spur.txt` |
 | Ladetests der Spur | `b13-welt.txt` (Kern seitdem unverändert) |
 | `k3-gegenproben-stellen` (neu, Lauf 15, LB45) | grün, Selbsttest bestanden – jede Stelle der Gegenproben der Spur genau einmal (1 116 Einträge in 23 Listen); steht am Anfang von `k3-pflicht-b.sh` |
 `art/karte3/gesamt-messung.json` vor dem Commit `git checkout`.
