@@ -201,6 +201,15 @@ def messe(D):
         E['facharzt_ringe_je_1000'] = {'%d–%d m' % (500 * r, 500 * r + 500): round(1000 * rf[r] / rb[r], 2) for r in sorted(rb) if rb[r]}
         dichter = [r for r in rb if r > 0 and rb[r] >= 1000 and rf[r] / rb[r] >= rf[0] / max(rb[0], 1)]
         if dichter: E['befunde'].append('facharzt: Ring bis 500 m um den Markt nicht am dichtesten (SB10) – Ring %s gleich oder dichter' % ', '.join('%d–%d m' % (500 * r, 500 * r + 500) for r in sorted(dichter)))
+    # AUSBAU-D Lauf 5 (Fassung 8d, zweiter Prüfer Runde 3, LD19): Paare aus dem Rechenweg – Anteil der Zahn-/Facharztpraxen (ohne Platte) mit einer Praxis anderer Art unter 20 m;
+    # Zufall nach Bewohnern ergibt im Mittel rund 5 % (Prüfer, 200 Läufe: 2,6 von 55), Grenze 10 % eigene Wahl
+    PR = {a: [s_ for s_ in S.get(a, []) if s_[1] and not s_[1].startswith('Platte')] for a in ('arzt', 'zahnarzt', 'facharzt')}
+    E['praxen_paare_20m'] = {}
+    for a in ('zahnarzt', 'facharzt'):
+        if not PR[a]: continue
+        n_ = sum(1 for s_ in PR[a] if any(math.dist((s_[4], s_[5]), (t[4], t[5])) < 20 for b in PR if b != a for t in PR[b]))
+        E['praxen_paare_20m'][a] = '%d von %d' % (n_, len(PR[a]))
+        if n_ > 0.1 * len(PR[a]): E['befunde'].append('%s: %d von %d Praxen mit einer Praxis anderer Art unter 20 m (Paare aus dem Rechenweg, Grenze 10 %%)' % (a, n_, len(PR[a])))
     # Telefonzellen ohne Halteplatz bis 40 m
     HP = halteplaetze(D); zelle = collections.defaultdict(list)
     for p in HP: zelle[(int(p['x'] // 40), int(p['y'] // 40))].append(p)
@@ -351,6 +360,11 @@ def selbsttest(D):
         for p_ in d['AE']['praxen']:
             if p_.get('art') == 'facharzt' and math.dist((p_['x'], p_['y']), mk) < 500: p_.update(x=mk[0], y=mk[1] - 1200, haus=None)
     prob('Fachärzte aus dem Zentrum verlegt (Ring)', fa_ring, 'facharzt: Ring bis 500 m')
+    def paare(d):                                        # jede Facharztpraxis 5 m neben eine Zahnarztpraxis → Paar-Befund
+        z = [p_ for p_ in d['AE']['praxen'] if p_.get('art') == 'zahnarzt' and not p_['viertel'].startswith('Platte')]
+        f = [p_ for p_ in d['AE']['praxen'] if p_.get('art') == 'facharzt' and not p_['viertel'].startswith('Platte')]
+        for k, p_ in enumerate(f): p_.update(x=z[k % len(z)]['x'] + 5, y=z[k % len(z)]['y'], haus=None)
+    prob('Fachärzte neben Zahnärzte gelegt (Paare)', paare, 'facharzt: ')
     def zahn_weit(d):                                   # alle Zahnarztpraxen an einen Punkt → Weg-Befund
         z = [p_ for p_ in d['AE']['praxen'] if p_.get('art') == 'zahnarzt']
         for p_ in z: p_.update(haus=z[0]['haus'], x=z[0]['x'], y=z[0]['y']) if z else None

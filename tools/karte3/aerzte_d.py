@@ -63,26 +63,34 @@ for v in WOHNVIERTEL_D:
         c = best[1]
         praxen.append(dict(id='A%02d' % (len(praxen) + 1), art='arzt', haus=c['id'], viertel=v, x=round(P[T[c['id']]][0], 1), y=round(P[T[c['id']]][1], 1), ort='Praxis im 1. Obergeschoss', geschoss=1))
 # AUSBAU-D Anfang (Lauf 5, Paket N2): Zahnärzte, Fachärzte, Gesundheitszentrum – angehängt, damit A01 … gleich bleiben
-# Fassung 8c (zweiter Prüfer Runde 2): Zahn- und Facharztpraxen im Obergeschoss jedes Wohnhauses (keine Hauptstraßen-Pflicht – sie machte Perlenketten an den Grenzstraßen
-# und zog alle Praxen an dieselben wenigen Kandidaten neben die Hausärzte); gierig nach Weg für die Bewohner des Viertels wie WD22; Fachärzte mit Kernanteil, in der
-# Altstadt ebenfalls nach Weg (kein Gitter um den Markt); Platte höchstens 4 Praxen je Haus; Gesundheitszentrum auf der Krankenhausseite der Plattenstraße.
-import numpy as np
+# Fassung 8d (zweiter Prüfer Runde 3, LD19): jede gierige Regel nach Weg setzt zwei Arten mit demselben Ziel auf dieselben Häuser (Paare Zahnarzt–Facharzt, 10–11 m)
+# und packt sie knapp über dem Mindestabstand (Raster). Darum: Zahn- und Facharztpraxen per eigenem Zufallsstrang, gewichtet mit den Bewohnern des Hauses
+# (wo viele wohnen, eröffnen mehr Praxen – eigene Wahl WD41), im 1. Obergeschoss eines Wohnhauses mit mindestens 2 Geschossen, ein Haus eine Praxis,
+# Zahnärzte 80 m zur nächsten Zahnarztpraxis, Fachärzte ohne Mindestabstand; Fachärzte mit Kernanteil in der Altstadt (WD42); Platte höchstens 4 Praxen je Haus; Gesundheitszentrum an der Zufahrt.
+import numpy as np, random
 ARTEN_N2 = [   # (Art, Kennbuchstabe, Einwohner je Praxis, Mindestabstand gleicher Art in m, Anteil in der Altstadt) – Wahlen WD39, WD41, WD42
  ('zahnarzt', 'Z', 1560, 80, 0.0),
- ('facharzt', 'F', 1357, 80, 0.3),
+ ('facharzt', 'F', 1357, 0, 0.3),    # Fachärzte verschiedener Richtungen sind keine Nachbarn gleicher Art: kein Mindestabstand (Fassung 8d; Raster von 85–99 m in der Altstadt, Prüfer Runde 3)
 ]
 PLATTE_JE_HAUS = 4        # Ärztehaus der Platte: höchstens 4 Praxen je Wohnhaus, die nächsten Häuser an der Ladenzeile danach (eigene Wahl WD41)
 GZ_AERZTE = 5             # Brandenburg 2001: 141 angestellte Ärzte in 31 Zentren ≈ 4,5, aufgerundet (Dt. Ärzteblatt 43/2001); angestellt, zusätzlich zu den Praxen
+SAAT = 19960301           # eigener Zufallsstrang (fest, damit die Datei bei gleichem Stand byte-gleich bleibt)
+STOCK = {}
+for k_ in json.load(open('art/karte3/stadt-haeuser/haeuser.json'))['koerper']:
+    if k_['teil'] in ('vorder', 'riegel', 'hochhaus'): STOCK[k_['haus']] = max(STOCK.get(k_['haus'], 0), k_.get('stock') or 0)
 belegt = {p['haus'] for p in praxen}                                     # ein Haus, eine Praxis (außer Ärztehaus der Platte)
 nicht_gesetzt = []
 LG = json.load(open('art/karte3/lage.json'))
 kh = next(s_ for s_ in LG['sonderflaechen'] if s_['n'] == 'Krankenhaus'); kx0, ky0, kx1, ky1 = kh['ring']
-gz_n = min((q for q in P if kx0 <= q[0] <= kx1 and ky0 <= q[1] <= ky0 + 15), key=lambda q: q[1])[1]   # Gehweg des Geländes an der Plattenstraße (Krankenhausseite; lage.json „Hauptzufahrt Plattenstraße“)
-gz = ((kx0 + kx1) / 2, gz_n)                                             # Mitte dieser Seite = Zufahrt (eigene Wahl WD40)
+# Zufahrt: Mitte des Gehwegs an der Plattenstraße auf der Krankenhausseite – Punkt auf der Gehwegkante (Fassung 8d: auf die Kante projiziert, nicht nur in ihrer Höhe)
+_kanten = [(P[e[0]], P[e[1]]) for e in G['kanten'] if e[2] == 'gehweg' and all(kx0 <= q[0] <= kx1 and ky0 <= q[1] <= (ky0 + ky1) / 2 for q in (P[e[0]], P[e[1]])) and abs(P[e[0]][1] - P[e[1]][1]) < 1 and abs(P[e[0]][0] - P[e[1]][0]) > 50]
+_ka = min(_kanten, key=lambda k_: k_[0][1])                              # nördlichste waagrechte Gehwegkante des Geländes (an der Plattenstraße)
+gz = ((_ka[0][0] + _ka[1][0]) / 2, (_ka[0][1] + _ka[1][1]) / 2)
 praxen.append(dict(id='P01', art='poliklinik', haus=None, viertel=kh['viertel'], x=round(gz[0], 1), y=round(gz[1], 1), ort='Gesundheitszentrum (ehemalige Poliklinik) an der Zufahrt des Krankenhauses (Plattenstraße, Krankenhausseite)', geschoss=0, aerzte=GZ_AERZTE,
                    aerzte_art='angestellt, Fachrichtungen offen (Potsdam 2001: 23 Ärzte aus elf Fachrichtungen)'))
 soll_n2 = {}
 for art_, kb, je_ew_, abst_, kern_anteil in ARTEN_N2:
+    rnd = random.Random('%d-%s' % (SAAT, art_))
     ges_ = round(sum(bew.values()) / je_ew_); soll_n2[art_] = ges_; kern = round(ges_ * kern_anteil)
     soll_v = verteile_d(ges_, {v: bew.get(v, 0) for v in WOHNVIERTEL_D}, {})
     if soll_v['Altstadt'] < kern:                                        # Kernanteil deckt den Anteil der Altstadt (wie WD34)
@@ -100,16 +108,13 @@ for art_, kb, je_ew_, abst_, kern_anteil in ARTEN_N2:
                 if h is None: nicht_gesetzt.append(dict(art=art_, viertel=v)); continue
                 neu_p(h, 'Ärztehaus an der Ladenzeile')
             continue
-        HX = np.array([(h['x'], h['y']) for h in hs]); HB = np.array([h['bw'] for h in hs], float)
+        hs_s = sorted(hs, key=lambda h: h['id'])
         for k in range(soll_v[v]):
             S = [(p['x'], p['y']) for p in praxen if p['art'] == art_]
-            kand = [h for h in hs if h['id'] not in belegt and all(math.dist(P[T[h['id']]], s_) >= abst_ for s_ in S)]
+            kand = [h for h in hs_s if h['id'] not in belegt and STOCK.get(h['id'], 0) >= 2 and all(math.dist(P[T[h['id']]], s_) >= abst_ for s_ in S)]
             if not kand: nicht_gesetzt.append(dict(art=art_, viertel=v)); continue
-            KX = np.array([P[T[c['id']]] for c in kand]); DK = np.sqrt(((HX[None, :, :] - KX[:, None, :]) ** 2).sum(-1))
-            dmin = np.sqrt(((HX[:, None, :] - np.array(S)[None, :, :]) ** 2).sum(-1)).min(1) if S else np.full(len(hs), 3000.0)
-            gew = (HB[None, :] * np.maximum(0.0, dmin[None, :] - DK)).sum(1)
-            j = max(range(len(kand)), key=lambda j: (round(float(gew[j]), 1), kand[j]['id']))
-            neu_p(kand[j], 'Praxis im 1. Obergeschoss'); belegt.add(kand[j]['id'])
+            h = rnd.choices(kand, weights=[h['bw'] for h in kand])[0]
+            neu_p(h, 'Praxis im 1. Obergeschoss'); belegt.add(h['id'])
 # AUSBAU-D Ende
 aus = dict(stand='29.11.2026, AUSBAU-D Paket D6 (Auftrag 2026-11-29-1537-stadtdesign); Lauf 5 (30.11.2026, Paket N2): Zahn-, Fachärzte, Gesundheitszentrum', quelle='tools/karte3/aerzte_d.py; wirtschaft.json, gehwege.json, spurnetz.json, laeden.json, lage.json',
            je_ew=JE_EW, soll=gesamt, soll_n2=soll_n2, nicht_gesetzt=nicht_gesetzt, praxen=praxen)
