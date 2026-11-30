@@ -294,6 +294,21 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
         if (!r.hier || !r.text || !r.text_vk || r.s !== 'arm') f.push('A12c: Sprungpunkt steht nicht an der genannten armen Wohnung oder nennt einen anderen Erlös ' + JSON.stringify(r));
         else if (!/Kaufen .*: ok/.test(r.kauf) || r.schwarz_bezahlt !== r.preis || !/Verkaufen .*: ok/.test(r.verk) || r.zurueck_w !== vk || r.zurueck_konto !== 0 || !/Kaufen .*: ok/.test(r.kauf2) || r.sauber_konto !== vk || r.sauber_bar_w !== 0 || Object.values(r.geld).some(v => v)) f.push('A12c: ' + JSON.stringify(r));
         await p.screenshot({ path: 'ausbau_a12c.png' }); } }
+    // ================= Lauf 18: A7a Kurier vom Kiosk – Runde am Kiosk des Sprungpunkts annehmen, sechsmal zum Ziel springen, Lohn 102 DM sauber (Knöpfe des Textes) =================
+    await neuLaden();
+    { const tt = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k, o.soll || ''])), pk = tt.find(x => x[1] === 'Test: A7a – Kurier vom Kiosk: 6 Päckchen an Haustüren');
+      const da7 = await p.evaluate(() => { const A = window.__ausbauA && window.__ausbauA(); return A ? A.pakete : null; });
+      if (!da7 || !da7.includes('A7a')) f.push('Ausbau A7a fehlt in der Seite (window.__ausbauA, Paket A7a)');
+      else if (!pk || pk[2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: Test: A7a – Kurier vom Kiosk: 6 Päckchen an Haustüren');
+      else { const r = await p.evaluate(([i, kAn, kSpr]) => { const A = window.__ausbauA().a7a, ku = A.ku, g = window.__geld().g; __sprung(i); __schritt(0.05, 6);
+          const aus = { text: false, lohn: [] }; eval(kAn); aus.an = A.meldung(); const X = ku.runde; if (!X) return aus; aus.kiosk = X.kiosk; aus.text = D.orte[i].soll.includes('(' + X.kiosk + ', Kiosk)');
+          for (let n = 0; n < 6; n++) { const b0 = g.stand('sp:bar').s; eval(kSpr); __schritt(0.05, 4); aus.lohn.push(g.stand('sp:bar').s - b0); }
+          window.__ausbauA7aZeichne(); aus.zettel = document.getElementById('kurierzettel').textContent; aus.ende = ku.zuletzt && ku.zuletzt.ende; aus.runde = !!ku.runde; aus.geld = g.pruefe(); return aus; },
+          [pk[0], knopf('Kurier-Runde annehmen (Kiosk hier)'), knopf('Zum nächsten Kurier-Ziel springen (Entwickler)')]);
+        console.log('A7a:', JSON.stringify(r));
+        if (!r.text) f.push('A7a: Sprungpunkt nennt nicht den Kiosk der Runde ' + JSON.stringify(r));
+        else if (!/läuft/.test(r.an) || JSON.stringify(r.lohn) !== JSON.stringify([1200, 1400, 1600, 1800, 2000, 2200]) || r.ende !== 'fertig' || r.runde || !/alle 6 Päckchen/.test(r.zettel) || Object.values(r.geld).some(v => v)) f.push('A7a: ' + JSON.stringify(r));
+        await p.screenshot({ path: 'ausbau_a7a.png' }); } }
     // ================= Lauf 6: Paket A6a Ware – Hehler (Kauf über den Knopf), Ticken am Markt an echten Läufern, Festnahme leert die Tasche =================
     await neuLaden();
     const da6 = await p.evaluate(() => { const A = window.__ausbauA && window.__ausbauA(); return A ? A.pakete : null; });

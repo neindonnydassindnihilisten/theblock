@@ -462,20 +462,61 @@
     A.pakete.push('A10b');
     A.a10b = { ra, W, zettel: () => text10b(), meldung: () => m10b };
   }
+  // ---------- Paket A7a: Kurier vom Kiosk (Lauf 18, 30.11.2026, Auftrag 2026-11-30-0108-ausbau-a, Bauzettel docs/plan/bauzettel-kurier-ab.md) ----------
+  // Kern src/k3/kurier.js; Haustüren aus D.k3ku, Lohn über Topf → Kasse → Bargeld; eine Tätigkeit zur Zeit (Schicht, Tagelohn, Musik, Telefon-Auftrag) wie gesamt.js. Zettel, Kästen, Knöpfe: Platzhalter.
+  if (gd && wi && window.K3 && window.K3.Kurier3 && D.k3ku) {
+    const KUK = window.K3.Kurier3, W = wi.W, dm = window.K3.Geld3.dm, Q = p2 && p2.Q;
+    const autoIst = () => (typeof imAuto !== 'undefined' && imAuto) ? imAuto : null;
+    const ku = new KUK.Kurier({ wirtschaft: wi.w, geld: gd.g, betriebe: be ? be.b : null, laeden: D.k3w.laeden, tueren: D.k3ku.tueren, saat: 1,
+      fahndung: () => (pz && pz.P && pz.P.fahndung ? pz.P.fahndung.stufe || 0 : 0), festnahmen: () => (Q ? Q.z.festnahmen || 0 : 0), gewahrsam: () => !!(Q && Q.gewahrsam), drin: () => !!(Q && Q.drin),
+      auto: () => { const a = autoIst(); return a ? { id: 'K' + (typeof karren !== 'undefined' ? karren.indexOf(a) : 0), v: Math.abs(a.v || 0) } : null; },
+      unterwegs: () => { const m = window.__mitfahren && window.__mitfahren(), s = window.__strassenbahn && window.__strassenbahn(), t = window.__taxi && window.__taxi();
+        return !!((m && m.M && m.M.fahrt) || (s && s.M && s.M.fahrt) || (t && t.T && t.T.fahrt)); },
+      beschaeftigt: () => (A.a2 && A.a2.ar.schicht ? 'schicht' : A.a3 && A.a3.kk.tagelohn ? 'tagelohn' : A.a3 && A.a3.kk.musik ? 'musik' : A.a9 && A.a9.tf.auftrag ? 'auftrag' : null) });
+    W.melde_an('kurier', 'folgen', ku); ku.verbinde(W);
+    // das nächste Ziel als grüner Kasten (bis 2 km, damit man es von Weitem sucht), die übrigen klein und blass
+    const vorher7 = window.__k3zeichne; let gezeichnet7 = 0;
+    window.__k3zeichne = (kasten, bodenY, eye, AF) => {
+      if (vorher7) vorher7(kasten, bodenY, eye, AF);
+      gezeichnet7 = 0; const X = ku.runde; if (!X) return;
+      X.ziele.forEach((z, i) => { if (i < X.i) return; const d = Math.abs(z.x - eye[0]) + Math.abs(z.y - eye[2]); if (i === X.i ? d < 2000 : d < 400) { kasten(z.x, bodenY(z.x, z.y) + (i === X.i ? 1.0 : 0.4), z.y, 0, i === X.i ? 0.5 : 0.3, i === X.i ? 0.5 : 0.3, i === X.i ? 2.0 : 0.8, i === X.i ? [0.2, 0.75, 0.3] : [0.5, 0.65, 0.5]); gezeichnet7++; } });
+    };
+    const G7 = gruppe('Ausbau A7a (Probe): Kurier vom Kiosk'); let m7 = '';
+    const GRUND = { nicht_moeglich: 'hier ist kein Laden', kein_kiosk: 'nur an einem Kiosk', zu_weit: 'zu weit vom Kiosk (höchstens 8 m)', zu: 'der Kiosk hat zu', genug_heute: 'heute schon 3 Runden an diesem Kiosk',
+      keine_ziele: 'keine 6 Haustüren bis 400 m', laeuft: 'es läuft schon eine Runde', gewahrsam: 'im Gewahrsam', unterwegs: 'erst aussteigen (Bus, Bahn, Taxi)', drinnen: 'erst rausgehen', gesucht: 'die Polizei sucht dich',
+      schicht: 'erst die Schicht beenden', tagelohn: 'erst den Tagelohn beenden', musik: 'erst aufhören zu spielen', auftrag: 'erst den Telefon-Auftrag beenden', keine_runde: 'keine Runde',
+      fertig: 'alle 6 Päckchen abgegeben', zu_spaet: 'zu spät – die übrigen Päckchen gehen zurück', aufgegeben: 'aufgegeben', festnahme: 'festgenommen', kiosk_weg: 'der Kiosk ist pleite' };
+    const echt = t => Math.max(0, Math.round(t / W.uhr.tempo));
+    const kioskHier = () => { const p = W.spieler; let b = null, bd = Infinity; for (const l of D.k3w.laeden) if (l.art === ku.R.art) { const q = l.tuer || [l.x, l.y], d = Math.min(Math.hypot(q[0] - p.x, q[1] - p.y), Math.hypot(l.x - p.x, l.y - p.y)); if (d < bd) { bd = d; b = l; } } return b && bd <= ku.R.nah_m ? b : null; };
+    const zl = document.createElement('div'); zl.className = 'zettel'; zl.style.cssText = 'left:12px;bottom:820px;display:none;max-width:340px;font-size:12px;white-space:pre-line'; zl.id = 'kurierzettel'; document.body.appendChild(zl);
+    const text7 = () => { const p = W.spieler, z = ['[Kurier vom Kiosk – Platzhalter]'], X = ku.runde, k = kioskHier();
+      if (!X && k) { const a = ku.angebot(k.id); z.push('Kiosk ' + k.id + ': ' + (a.ok ? '6 Päckchen an Haustüren bis 400 m, Lohn ' + a.lohn_pf.map(dm).join(' / ') + ' (sauber)' : GRUND[a.grund] || a.grund)); }
+      if (X) { const q = X.ziele[X.i]; z.push('Runde ' + X.nr + ' (' + X.kiosk + '): Päckchen ' + (X.i + 1) + ' von ' + X.ziele.length + ' an ' + q.haus + ' in ' + Math.round(Math.hypot(q.x - p.x, q.y - p.y)) + ' m, noch ' + echt(X.bis_t - W.uhr.t) + ' echte s · bisher ' + dm(X.lohn_pf)); }
+      if (ku.zuletzt) { const L = ku.zuletzt; z.push('zuletzt: ' + (GRUND[L.ende] || L.ende) + ' – ' + L.geschafft + ' Päckchen, ' + dm(L.lohn_pf)); }
+      if (m7) z.push(m7); return z.join('\n'); };
+    const zeichne7 = () => { const t = text7(); zl.style.display = (ku.runde || kioskHier() || m7) ? 'block' : 'none'; zl.textContent = t; };
+    const springe = (x, y) => { const a = autoIst(); if (a && typeof autoSetzen === 'function') autoSetzen(a, x, y, a.b); if (window.__sp) { window.__sp.x = x; window.__sp.z = y; } };
+    G7.knopf('Kurier-Runde annehmen (Kiosk hier)', () => { const k = kioskHier(); if (!k) { m7 = 'Annehmen: kein Kiosk bis 8 m'; return zeichne7(); } const r = ku.annehmen(k.id); m7 = 'Annehmen: ' + (r.ok ? 'läuft – 6 Päckchen, das erste in ' + echt(r.bis_t - W.uhr.t) + ' echten s' : GRUND[r.grund] || r.grund); zeichne7(); });
+    G7.knopf('Kurier-Runde aufgeben', () => { const r = ku.aufgeben(); m7 = 'Aufgeben: ' + (r.ok ? 'aufgegeben' : GRUND[r.grund] || r.grund); zeichne7(); });
+    G7.knopf('Zum nächsten Kurier-Ziel springen (Entwickler)', () => { const X = ku.runde; if (!X) { m7 = 'keine Runde'; return zeichne7(); } const q = X.ziele[X.i]; springe(q.x + 1, q.y); m7 = 'zum Ziel ' + q.haus + ' gesprungen (1 m vor der Tür)'; zeichne7(); });
+    setInterval(zeichne7, 250); window.__ausbauA7aZeichne = zeichne7;
+    A.pakete.push('A7a');
+    A.a7a = { ku, W, zettel: () => text7(), meldung: () => m7, gezeichnet: () => gezeichnet7 };
+  }
   // ---------- Paket A11a: Speichern und Laden – Spieler und Besitz (Lauf 14, Auftrag 2026-11-29-0943-ausbau-a, Bauzettel docs/plan/bauzettel-spielstand-ab.md) ----------
   // Kern src/k3/spielstand.js auf einer Welt T wie gesamt.js, aus den Kernen dieser Probe; der Spielstand liegt im Speicher des Browsers (localStorage), „Laden“ lädt die Seite neu (#laden).
   if (gd && wi && window.K3 && window.K3.Spielstand3) {
     const SPK = window.K3.Spielstand3, W = wi.W, Q = p2 && p2.Q, SCHL = 'theblock-probe-a-spielstand';
     const fahrt = (f, k) => ({ get fahrt() { const x = f && f(); return x && x[k] ? x[k].fahrt : null; } });
     const T = { W, G: gd.g, Wi: wi.w, Be: be ? be.b : null, Im: A.a5 ? A.a5.im : null, La: A.a6b ? A.a6b.la : null, Au: A.a4 ? A.a4.au : null, Wa: A.a6 ? A.a6.wa : null, Fd: A.a8 ? A.a8.fd : null,
-      Kk: A.a3 ? A.a3.kk : null, Ar: A.a2 ? A.a2.ar : null, Tf: A.a9 ? A.a9.tf : null, Fm: A.a8b ? A.a8b.fm : null, Su: A.a10 ? A.a10.su : null, Ra: A.a10b ? A.a10b.ra : null, Q, P: pz ? pz.P : null,
+      Kk: A.a3 ? A.a3.kk : null, Ar: A.a2 ? A.a2.ar : null, Tf: A.a9 ? A.a9.tf : null, Fm: A.a8b ? A.a8b.fm : null, Su: A.a10 ? A.a10.su : null, Ra: A.a10b ? A.a10b.ra : null, Ku: A.a7a ? A.a7a.ku : null, Q, P: pz ? pz.P : null,
       // Lauf 15 (A11b): Leute II für die Erinnerung je Viertel und die festen Personen
       N2: window.__npc2 && window.__npc2() ? window.__npc2().n2 : null,
       get auto() { return typeof imAuto !== 'undefined' && imAuto ? imAuto : null; }, MB: fahrt(window.__mitfahren, 'M'), MT: fahrt(window.__strassenbahn, 'M'), TX: fahrt(window.__taxi, 'T') };
     const sp = new SPK.Spielstand({ T, saat: W.saat ?? 1 });
     const G11 = gruppe('Ausbau A11 (Probe): Speichern und Laden'); let m11 = '';
     const GRUND = { gewahrsam: 'im Gewahrsam', unterwegs: 'erst aussteigen (zu Fuß speichern)', gesucht: 'die Polizei sucht dich – erst entkommen', keine_wohnung: 'nur an oder in einer eigenen Wohnung (bis 5 m an der Haustür)',
-      laeuft_schicht: 'erst die Schicht beenden', laeuft_tagelohn: 'erst den Tagelohn beenden', laeuft_musik: 'erst aufhören zu spielen', laeuft_auftrag: 'erst den Telefon-Auftrag beenden', laeuft_stand: 'erst den Flohmarkt-Stand abbauen',
+      laeuft_schicht: 'erst die Schicht beenden', laeuft_tagelohn: 'erst den Tagelohn beenden', laeuft_musik: 'erst aufhören zu spielen', laeuft_auftrag: 'erst den Telefon-Auftrag beenden', laeuft_kurier: 'erst die Kurier-Runde beenden', laeuft_stand: 'erst den Flohmarkt-Stand abbauen',
       fassung: 'kein gültiger Spielstand', andere_welt: 'Spielstand einer anderen Stadt (Saat)', nicht_frisch: 'die Stadt läuft schon oder hat Besitz – Laden nur gleich nach dem Neuladen der Seite', laeuft_ueberfall: 'erst den Überfall beenden', 'kaputt:siegel': 'der Spielstand wurde verändert (Siegel)' };
     const zl = document.createElement('div'); zl.className = 'zettel'; zl.style.cssText = 'right:12px;bottom:200px;display:none;max-width:300px;font-size:12px;white-space:pre-line'; zl.id = 'spielstandzettel'; document.body.appendChild(zl);
     const gelesen = () => { try { const j = localStorage.getItem(SCHL); return j ? JSON.parse(j) : null; } catch (e) { return null; } };

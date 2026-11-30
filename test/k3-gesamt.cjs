@@ -24,7 +24,7 @@ try {
   M = { K3: lade('fundament'), G3: lade('geld'), W3: lade('wirtschaft'), LW: lade('lieferwagen'), B3: lade('betriebe'), V3: lade('verkehr'), FU: lade('fuss'), L3: lade('leute'), N3: lade('npc'), M2: lade('npc2'),
     P3: lade('polizei'), P2: lade('polizei2'), OE: lade('oepnv'), MF: lade('mitfahren'), TX: lade('taxi'), SB: lade('strassenbahn') };
   // AUSBAU-A (Lauf 5, 28.11.2026): Arbeit und Kleinkram wie in der Probe der Spur (G1 liest ausbau_a_probe.js mit melde_an('arbeit') und melde_an('kleinkram'); war seit Paket A2 rot)
-  M.AR = lade('arbeit'); M.KK = lade('kleinkram'); M.AU = lade('aufstieg'); M.IM = lade('immobilien'); M.WA = lade('ware'); M.LA = lade('labor'); M.FD = lade('fund'); M.FM = lade('flohmarkt'); M.TF = lade('telefon'); M.SU = lade('sucht'); M.RA = lade('rausch'); M.SP = lade('spielstand');   // AUSBAU-A Lauf 6: Ware (A6a); Lauf 8: Labor (A6b); Lauf 9: Fund (A8a); Lauf 10: Flohmarkt (A8b); Lauf 11: Telefon (A9)
+  M.AR = lade('arbeit'); M.KK = lade('kleinkram'); M.AU = lade('aufstieg'); M.IM = lade('immobilien'); M.WA = lade('ware'); M.LA = lade('labor'); M.FD = lade('fund'); M.FM = lade('flohmarkt'); M.TF = lade('telefon'); M.SU = lade('sucht'); M.RA = lade('rausch'); M.SP = lade('spielstand'); M.KU = lade('kurier');   // AUSBAU-A Lauf 18: Kurier vom Kiosk (A7a); Lauf 6: Ware (A6a); Lauf 8: Labor (A6b); Lauf 9: Fund (A8a); Lauf 10: Flohmarkt (A8b); Lauf 11: Telefon (A9)
   GS = lade('gesamt');
 } catch (e) { console.log('ROT: LÄDT NICHT ' + e.message); console.log('ERGEBNIS: 0 von ' + PRUEF.length + ' Prüfungen – Kern lädt nicht'); process.exit(1); }
 
@@ -39,7 +39,9 @@ const IMD = fs.readFileSync(path.join(ROOT, 'art/karte3/immobilien-daten.json'),
 const FDD = fs.readFileSync(path.join(ROOT, 'art/karte3/fund-daten.json'), 'utf8');   // AUSBAU-A Lauf 9: Daten Fund (k3fd)
 const FMDD = fs.readFileSync(path.join(ROOT, 'art/karte3/flohmarkt-daten.json'), 'utf8');   // AUSBAU-A Lauf 10: Daten Flohmarkt (k3fm)
 const TFDD = fs.readFileSync(path.join(ROOT, 'art/karte3/telefon-daten.json'), 'utf8');   // AUSBAU-A Lauf 11: Daten Telefon-Aufträge (k3tf)
-const neueD = () => Object.assign(JSON.parse(DSTR), { k3im: JSON.parse(IMD), k3fd: JSON.parse(FDD), k3fm: JSON.parse(FMDD), k3tf: JSON.parse(TFDD) });   // jede Welt eigene Daten (F71)
+// AUSBAU-A Lauf 18: Haustüren für den Kurier (k3ku) wie welt3.py – aus den Häusern der Daten und den Gehwegen
+const KUD = JSON.stringify({ tueren: M.KU.tueren_aus(D0.k3w.haeuser, JSON.parse(fs.readFileSync(path.join(ROOT, 'art/karte3/gehwege.json'), 'utf8'))) });
+const neueD = () => Object.assign(JSON.parse(DSTR), { k3im: JSON.parse(IMD), k3fd: JSON.parse(FDD), k3fm: JSON.parse(FMDD), k3tf: JSON.parse(TFDD), k3ku: JSON.parse(KUD) });   // jede Welt eigene Daten (F71)
 
 // ---------- Sollwerte (Bauzettel Abschnitt 4; eigene Tabelle des Tests – F66) ----------
 const SOLL = { spielsek: 30, laden_min: [3, 5], meldung_min_ab: 2, fahndung_ende_min: [20, 60], warten_bus_s: 150, warten_tram_s: 90, taxi_s: 90, steht_v: 1.0, pleiten_monat: 0.03, geld_monat: 0.10,

@@ -141,6 +141,9 @@ const schritte = (T, n = 2) => { for (let i = 0; i < n; i++) T.W.schritt(); };
       an(T2.W, [z.x, z.y], SOLL.auto_m - 0.1); const v0 = bar(T2.g); schritte(T2); if (T2.k.runde.i !== 1 || bar(T2.g).s - v0.s !== SOLL.je_pf) f.push('im stehenden Auto 7,9 m: i ' + T2.k.runde.i + ', +' + (bar(T2.g).s - v0.s));
       // im Auto zählt nur das Auto: zu Fuß-Grenze 2 m gilt nicht für das Auto, Auto-Grenze 8 m nicht zu Fuß
       T2.zs.auto = null; const z2 = q.R.ziele[1]; an(T2.W, [z2.x, z2.y], 3); schritte(T2); if (T2.k.runde.i !== 1) f.push('zu Fuß aus 3 m übergeben'); }
+    // als Fahrgast (Bus, Bahn, Taxi) oder von drinnen an der Tür: keine Übergabe
+    { const T4 = welt(), q = starte(T4), z = q.R.ziele[0]; an(T4.W, [z.x, z.y]); T4.zs.unterwegs = true; schritte(T4); if (T4.k.runde.i !== 0) f.push('als Fahrgast übergeben'); T4.zs.unterwegs = false;
+      T4.zs.drin = true; schritte(T4); if (T4.k.runde.i !== 0) f.push('von drinnen übergeben'); T4.zs.drin = false; schritte(T4); if (T4.k.runde.i !== 1) f.push('danach zu Fuß nicht übergeben'); }
     // aufgeben: kein Geld mehr, Runde zu Ende
     { const T3 = welt(), q = starte(T3); const v0 = bar(T3.g); const a = T3.k.aufgeben(); const z = q.R.ziele[0]; an(T3.W, [z.x, z.y]); schritte(T3);
       if (!ok(a) || T3.k.runde || bar(T3.g).s !== v0.s || !T3.k.zuletzt || T3.k.zuletzt.ende !== 'aufgegeben') f.push('aufgeben: ' + JSON.stringify([a, T3.k.zuletzt])); if (grund(T3.k.aufgeben()) !== 'keine_runde') f.push('zweimal aufgeben'); }
@@ -219,7 +222,7 @@ const schritte = (T, n = 2) => { for (let i = 0; i < n; i++) T.W.schritt(); };
   try {
     // 3 Spieltage ohne Handlung: alle Töpfe wie ohne Kern
     const A = welt({ tempo: 1800 }), B = welt({ mitKern: false, tempo: 1800 }); A.W.laufe(3 * TAG); B.W.laufe(3 * TAG);
-    const ta = A.g.toepfe().map(t => t.id + ':' + t.s + ':' + t.w).join(','), tb = B.g.toepfe().map(t => t.id + ':' + t.s + ':' + t.w).join(','); if (ta !== tb) f.push('Kern ohne Handlung ändert Töpfe');
+    const ta = [...A.g.toepfe()].map(t => t.id + ':' + t.s + ':' + t.w).join(','), tb = [...B.g.toepfe()].map(t => t.id + ':' + t.s + ':' + t.w).join(','); if (ta !== tb) f.push('Kern ohne Handlung ändert Töpfe');
     // zwei gleiche Welten mit Runde: gleiche Prüfsumme; Runde ändert die Prüfsumme
     const C = welt(), D = welt(), E = welt(); starte(C); starte(D); schritte(C, 5); schritte(D, 5); schritte(E, 5); ps = C.W.pruefsumme();
     if (ps !== D.W.pruefsumme()) f.push('zwei gleiche Welten, andere Prüfsumme'); if (ps === E.W.pruefsumme()) f.push('Prüfsumme sieht die Runde nicht');

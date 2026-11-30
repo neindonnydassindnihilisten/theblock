@@ -27,6 +27,8 @@
     job_pfand: { hoeren: 0, sehen: 8, schwere: 1, klasse: 'job', g: { schauen: 20, ignorieren: 80 } },
     job_musik: { hoeren: 25, sehen: 15, schwere: 1, klasse: 'job', g: { gaffen: 25, schauen: 30, ignorieren: 45 } },
     job_tagelohn: { hoeren: 0, sehen: 12, schwere: 1, klasse: 'job', g: { schauen: 25, ignorieren: 75 } },
+    // Paket A7a (Lauf 18, 30.11.2026, Auftrag 2026-11-30-0108-ausbau-a; Bauzettel docs/plan/bauzettel-kurier-ab.md): der Spieler gibt an einer Haustür ein Päckchen ab (wie Tagelohn: sehen 12 m, kurz schauen)
+    job_kurier: { hoeren: 0, sehen: 12, schwere: 1, klasse: 'job', g: { schauen: 25, ignorieren: 75 } },
     // Paket A6a (28.11.2026, Auftrag 2026-11-28-1753-ausbau-a; Bauzettel docs/plan/bauzettel-ware-ab.md): der Spieler verkauft einem Läufer Ware – ein leises Verbrechen (nur wer es sieht);
     // der Kunde selbst ist kein Zeuge (daten.opfer); die Polizei hört es als Verbrechen (Schwere aus ihrem Vorgabewert 1)
     // Fassung 2 (zweiter Prüfer, Befund 18): sehen 20 m wie die Bedrohung – mit 10 m sah die Polizei es praktisch nie

@@ -69,6 +69,8 @@
       if (T.Kk && T.Kk.tagelohn) return this._nein('laeuft_tagelohn');
       if (T.Kk && T.Kk.musik) return this._nein('laeuft_musik');
       if (T.Tf && T.Tf.auftrag) return this._nein('laeuft_auftrag');
+      // AUSBAU-A (Lauf 18, A7a): eine Kurier-Runde läuft – erst zu Ende bringen oder aufgeben (wie der Telefon-Auftrag)
+      if (T.Ku && T.Ku.runde) return this._nein('laeuft_kurier');
       if (T.Fm && T.Fm.eigen) return this._nein('laeuft_stand');
       if (T.Be && T.Be.lauf) return this._nein('laeuft_ueberfall');
       if (!o.entwickler && !this._wohnung()) return this._nein('keine_wohnung');
