@@ -1,7 +1,7 @@
 {
  "status": "fertig",
  "start": "2026-11-30T05:28:21+01:00",
- "herzschlag": "2026-11-30T10:58:49+01:00",
+ "herzschlag": "2026-11-30T11:28:30+01:00",
  "auftrag": "2026-11-30-0124-ausbau-c",
  "paket": "Spur C fertig (Lauf 10)",
  "erledigt": [
@@ -21,7 +21,7 @@
   "C6 Szenen Fassung 5 und 6 (Täter läuft hin, nach dem zweiten Prüfer; 154/154)",
   "C10 Ermittlung (Fassung 3, 5/5, Gegenproben 152/156, Probe mit Ladetest)"
  ],
- "notiz": "Lauf 10 übernimmt die Sperre nach Limit (Herzschlag 03:27, älter als 30 Minuten) – „übernommen nach Limit“.",
- "jetzt": "Spur C fertig um 10:57 (30.11.2026) – Schlussstand in docs/plan/kurzstand-c.md, Abschnitt 9",
+ "notiz": "Lauf 10 übernimmt die Sperre nach Limit (Herzschlag 03:27, älter als 30 Minuten) – „übernommen nach Limit“. Lauf 11 (11:28): Sperre stand vor 11:00 auf „fertig“ (10:58) und galt damit als frei; nach 11:00 kein neues Stück erlaubt, Schlussstand (kurzstand-c.md, Abschnitt 9) bleibt gültig – Sperre ab 11:00 bestätigt: Spur C fertig.",
+ "jetzt": "Spur C fertig – bestätigt um 11:28 (30.11.2026) nach 11:00; Schlussstand in docs/plan/kurzstand-c.md, Abschnitt 9",
  "naechstes_paket": "keins in Spur C – Zusammenführen, sobald alle vier Sperren auf „fertig“ stehen; danach als neues Paket die Stufe „Ermittlung“"
 }
