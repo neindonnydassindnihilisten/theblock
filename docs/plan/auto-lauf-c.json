@@ -1,7 +1,7 @@
 {
  "status": "läuft",
  "start": "2026-11-30T05:28:21+01:00",
- "herzschlag": "2026-11-30T07:56:36+01:00",
+ "herzschlag": "2026-11-30T08:08:38+01:00",
  "auftrag": "2026-11-30-0124-ausbau-c",
  "paket": "C10 Ermittlung Fassung 2 – Gegenproben, Probe",
  "erledigt": [
@@ -21,6 +21,6 @@
   "C6 Szenen Fassung 5 und 6 (Täter läuft hin, nach dem zweiten Prüfer; 154/154)"
  ],
  "notiz": "Lauf 10 übernimmt die Sperre nach Limit (Herzschlag 03:27, älter als 30 Minuten) – „übernommen nach Limit“.",
- "jetzt": "Gegenproben C10 Ermittlung Fassung 2 (131 Zeilen, seit 07:45, STAND 27 von 131, erkannt 25, 8 min, Ende gegen 08:25); Bauzettel C10 Abschnitt 6, Wahlen, Lehren LC18/LC19 geschrieben (STAND 2 von 2, erkannt 2, 1 min, Herzschlag 07:56)",
+ "jetzt": "Gegenproben C10 Ermittlung Fassung 2 (131 Zeilen, seit 07:45, STAND 27 von 131, erkannt 25, 8 min, Ende gegen 08:25); Bauzettel C10 Abschnitt 6, Wahlen, Lehren LC18/LC19 geschrieben (STAND 2 von 2, erkannt 2, 1 min, Herzschlag 08:08)",
  "naechstes_paket": "keins in Spur C – Zusammenführen, sobald alle vier Sperren auf „fertig“ stehen; danach als neues Paket die Stufe „Ermittlung“"
 }
