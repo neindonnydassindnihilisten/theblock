@@ -1,9 +1,9 @@
-# Kurzstand Spur C „Leben, Kampf, Crews“ (Fassung 5, 29./30.11.2026, Lauf 8 – Schlussstand)
+# Kurzstand Spur C „Leben, Kampf, Crews“ (Fassung 6, 30.11.2026, Lauf 10 – Schlussstand)
 
-Zweig `claude/ausbau-kampf`. Plan: `docs/plan/ausbau-1127.md` (Abschnitt 2 Spur C, Abschnitt 3 Regeln, Nachträge 5–8). Anweisung: `docs/plan/ausbau-lauf-c.md` mit der geplanten Aufgabe C (Ende-Regel 29.11., 20:09: kein Stopp 21:30, die Liste abarbeiten, längstens Montag 30.11. um 11:30). Sperre: `docs/plan/auto-lauf-c.json` (Feld „jetzt“). Wahlen: `docs/plan/wahlen-c.md`. Lehren: `docs/plan/lehren-c.md` (LC1–LC16).
+Zweig `claude/ausbau-kampf`. Plan: `docs/plan/ausbau-1127.md` (Abschnitt 2 Spur C, 3 Regeln, Nachträge 5–9). Anweisung: `docs/plan/ausbau-lauf-c.md` mit der geplanten Aufgabe C (Ende: ab 30.11., 11:00 kein neues Stück, bis 11:30 Schlussstand, Sperre „fertig“). Sperre: `docs/plan/auto-lauf-c.json` (Feld „jetzt“). Wahlen: `docs/plan/wahlen-c.md`. Lehren: `docs/plan/lehren-c.md` (LC1–LC21).
 
 ## Schlussstand
-**Spur C fertig** (30.11.2026, 01:01, Lauf 8): die Liste der Spur ist abgearbeitet und geprüft; kein neues Paket.
+**Spur C fertig** – Zeile mit Uhrzeit unten (Abschnitt 9), gesetzt beim Schluss des Laufs 10.
 
 **Fertig und geprüft** (Prüfung grün, Gegenproben alle rot oder begründet, zweiter Prüfer, Probe mit Ladetest):
 | Paket | Prüfung | Gegenproben | Bauzettel |
@@ -12,70 +12,77 @@ Zweig `claude/ausbau-kampf`. Plan: `docs/plan/ausbau-1127.md` (Abschnitt 2 Spur 
 | C2 Nahkampf | 11/11 | 225/225 | `bauzettel-nahkampf-ab.md` F2 |
 | C3 Schusswaffen und Waffenhandel | 11/11 | 253/253 | `bauzettel-schusswaffen-ab.md` F2 |
 | C4 Reaktionen auf Kampf | 7/7 | 152/152 | `bauzettel-kampfreaktion-ab.md` F2 |
-| C5 Crews und Reviere | 6/6 | Fassung 2: 185/185; **Fassung 3** (Faust 3 Punkte): **185/185** (`art/karte3/crews-gegenproben-f3.txt`) | `bauzettel-crews-ab.md` F3 (Abschnitt 7) |
-| C6 Szenen am Straßenrand | 5/5 | Fassung 3 (Ort 100 m) voll: 101/101; **Fassung 4** (Krimineller sucht Opfer): **108/108** (`art/karte3/szenen-gegenproben-f4.txt`) | `bauzettel-szenen-ab.md` F4 (Abschnitte 6a, 6b) |
-| C8 Inventar und Ausrüstung | 6/6 | Fassung 3: 213/213; **Fassung 4: 246/246** (`art/karte3/inventar-gegenproben-f4.txt`) | `bauzettel-inventar-ab.md` F4 (Abschnitte 7–9) |
+| C5 Crews und Reviere | 6/6 | F3: 185/185 | `bauzettel-crews-ab.md` F3 |
+| C6 Szenen am Straßenrand | 5/5 | F4: 108/108; F5: 126/130 (Lauf 10 neu gemessen); **F6: 154/154** | `bauzettel-szenen-ab.md` F6 (6c, 6d) |
+| C8 Inventar und Ausrüstung | 6/6 | F4: 246/246 | `bauzettel-inventar-ab.md` F4 |
+| C9 Wurfwaffen (Lauf 9, nach Vorschlag) | 11/11 | F2: 151/151 | `bauzettel-wurfwaffen-ab.md` F2 |
+| **C10 Ermittlung** (Lauf 10, Stufe vor Fahndung Stufe 1) | 5/5 | **F3: siehe Abschnitt 9** | `bauzettel-ermittlung-ab.md` F3 (6, 6a) |
 
-- **C8:** zweiter Prüfer über Fassung 3 (Lauf 8): 16 Befunde, 14 von 17 Varianten grün – alle eingearbeitet (Fassung 4): Beute-Grenze 5 000 DM für die **Summe** des Getragenen, Stück über 2 kg braucht immer die Tasche, Tresorbohrer 35 kg (nicht zu tragen), Beschreibung mit Sturmhaube behält die Kleidung (`vermummt: true` dazu), `beschreibung()` im Auto ohne Werkzeug und Tasche (`im_auto`), Polizei I: Sturmhaube allein Schwere 0 (Projektinhaber 21:4x).
-- **Abstimmung nach der Langlauf-Messung** (`art/karte3/c-langlauf.txt`; vorher `c-langlauf-vorher.txt`, Lauf 7 `c-langlauf-lauf7.txt`): Crews feindlich tot nach 50 s (Ziel 45–60), Krieg 32 s (rund 30) – Faustschaden 3 statt 8; nachts (A2, fünf Saaten) 0,78 Szenen je Spielstunde, 0,22 ohne Paar, Raub 0,41 – alle im Ziel (Lauf 7: 0,60 / 0,40 / 0,17); mittags 1,00 / 0,00 / Raub 0,10; vermummt 10 min: 0 Punkte. Alle Zahlen als Wahl in `wahlen-c.md`.
-- **Angefangen, ruht:** C7a Heist Juwelier – **VORLÄUFIG** (Heists ruhen bis Banken (Spur D), Karte, Innenräume und Ausrüstung da sind). Kern und Prüfung 5/5 (Vergleichsstände in Lauf 8 nachgeführt); Gegenproben nicht gelaufen, kein zweiter Prüfer, nicht in der Probe. C7b und C7c entfallen bis dahin.
-- **Offen (nicht in der Liste, neues Paket):** Stufe „Ermittlung“ vor Fahndung Stufe 1 (Fragerunde 29.11., 21:4x–21:5x, Wortlaut in `wahlen-c.md`): Streife kommt zum gemeldeten Ort und kontrolliert, Hinweise in der Akte, Verfall nach 3 Spielstunden, Weglaufen aus der Kontrolle = Stufe 1, Kleidung wechseln. Braucht einen eigenen Bauzettel mit Verbindungsplan (Polizei I, Polizei II, NPC I, C8, C3).
-- **Abnahme** (`python3 tools/abnahme.py`, Lauf 8, 30.11. nach Mitternacht): 6 von 6 erfüllt, ohne Fehler (`docs/plan/abnahme-letzter.md`). Die Aufträge der Spur C vom 29.11. stehen noch nicht in `uebergabe*.md` (darf die Spur nicht ändern; macht der Zusammenführ-Lauf).
+- **C6 Fassung 5/6:** der Täter rennt sichtbar zum Opfer (3,5 m/s) und reißt bis 2 m die Tasche weg; nach 15 s entwischt. Fassung 6 nach dem zweiten Prüfer: jede Reaktion ab Schwere 2 beendet den Anlauf, eine Reaktion je Anlauf in NPC I, nie auf der Fahrbahn (Täter dort: unterbrochen, Opfer dort: „über die Straße entwischt“), danach alte Richtung. Messung nachts unverändert im Ziel (0,78 / 0,22 / Raub 0,41; 0,81 vollendet je Anlauf, `art/karte3/c-langlauf.txt`).
+- **C10 Ermittlung:** verdächtiges Verhalten (vermummt 3 s vor einem offenen Laden stehen, Waffe – auch Molli, Granate – in der Hand) wird von Zeugen oder einer Streife gemeldet → Hinweis (0 Punkte), Akte 3 Spielstunden; eine Streife fährt hin, schaut 60 s; erkennt sie dich (Kleidung, vermummt), Kontrolle 10 s: Schusswaffe, Molli, Granate, Ware, große Beute → Festnahme; Werkzeug, Sturmhaube, Messer → Hinweis; weglaufen (> 15 m), wegfahren, hineingehen, Verdacht vor ihren Augen → Stufe 1; vorher gehen oder umziehen + Sturmhaube ab → nichts. Zwei zweite Prüfer (über F1: 14/14 Varianten grün; über F2: 12/12 grün und zwei Prüffälle im Kommentar – F59/LC20) → Fassung 3.
+- **Nebenbei gefunden und behoben (Lauf 10):** Probe Inventar ohne Polizei I und Schuss verknüpft (F58, LC18); Ladetest Leben seit C8 rot (LC21); Prüfung der REGELN von Polizei I in `test/k3-kampfreaktion.cjs` stand seit Lauf 8 im Kommentar (LC20) – jetzt aktiv, 7/7.
+- **Angefangen, ruht:** C7a Heist Juwelier – **VORLÄUFIG** (Heists ruhen bis Banken, Karte, Innenräume und Ausrüstung da sind; Abschnitt 1).
+- **Abnahme** (`python3 tools/abnahme.py`): Ergebnis in Abschnitt 9.
 
 ## 1. Was ein späterer Heist-Bau aus C7a weiterverwenden kann, was neu muss
-**Weiterverwenden:** Alarm als Tat `ueberfall_laden` (NPC I, NPC II, Polizei I reagieren schon); Beute als eigener Stand, weg bei `festnahme` und `spieler_tot`; Verkauf beim Hehler (40 %, schwarz, Öffnungszeit); „zu heiß“ je Ort; Abbruch über Abstand; Sperren aus Leben und `im_auto()`; Prüfung mit eigener Sollwert-Tabelle und 97 Gegenproben-Zeilen als Vorlage (vor dem Weiterbau voll laufen lassen). **Aus C8:** Beute ins Inventar über `packe_beute(art, kg, wert_pf)` (heute hält `heist.js` den Schmuck noch als eigenen Stand – beim Weiterbau umstellen; ab 5 000 DM Summe nur mit Tasche, macht langsamer), Ausrüstung abfragen (`hat('bolzenschneider')`), vermummt (`vermummt()`, `beschreibung()`), Tresorbohrer (35 kg, nur mit Transportauto) und Sprengmittel als Platzhalter („Spezialhändler über Kontakte – ruht mit den Heists“).
-**Neu muss:** Vorbereitung als kleine Missionen (Ausrüstung besorgen, Bohrer abholen, Transportauto, Fluchtauto); Auskundschaften (Wachen, Kameras, Öffnungszeit, Fluchtweg); Ausrüstung **klauen**; Spezialhändler über Kontakte; leise oder laut; Fluchtauto (Spur B); Tresor (Bohrer, Zeit, Lärm), Innenräume, Wachleute, Banken (Spur D).
+**Weiterverwenden:** Alarm als Tat `ueberfall_laden`; Beute als eigener Stand, weg bei `festnahme` und `spieler_tot`; Hehler (40 %, schwarz); „zu heiß“ je Ort; Abbruch über Abstand; Sperren aus Leben und `im_auto()`; Prüfung mit eigener Sollwert-Tabelle (97 Gegenproben-Zeilen als Vorlage). **Aus C8:** `packe_beute(art, kg, wert_pf)` (heute hält `heist.js` den Schmuck noch selbst – umstellen), `hat('bolzenschneider')`, `vermummt()`, `beschreibung()`, Tresorbohrer 35 kg und Sprengmittel als Platzhalter. **Aus C10:** vermummt vor der Bank ist verdächtig (Ermittlung), `verhalten('laden')` für das Hineingehen, sobald es Innenräume gibt.
+**Neu muss:** Vorbereitung als kleine Missionen, Auskundschaften, Ausrüstung klauen, Spezialhändler über Kontakte, leise oder laut, Fluchtauto (Spur B), Tresor, Innenräume, Wachleute, Banken (Spur D).
 
-## 2. Sprungpunkte in der Probe-Spieldatei `dist/der-block-karte3-probe-c.html` (Gruppe „Neu zum Testen“)
-- **Test: Inventar – Baumarkt (kaufen, Plätze, Gewicht)** · **Test: Inventar – Versteck am Markt (ablegen, Sturmhaube, verdächtig)** (Fassung 4: Beute-Summe, Sturmhaube ohne Fahndung)
-- **Test: Szenen – Markt (Prügelei und Raub unter Leuten)** · **Test: Szenen – Meile (dazwischengehen)** (Fassung 4: Raub mit Opfer bis 10 m; nachts häufiger)
-- **Test: Crews – Meile** · **Test: Crews – Hafenkneipe** (Fassung 3: Faust 3 Punkte)
-- Test: Reaktionen – Markt · Test: Reaktionen – Kiosk · Test: Schusswaffen – Hafenkneipe · Test: Schusswaffen – Markt · Test: Nahkampf – Kiosk · Test: Nahkampf – Markt · Test: Leben – Apotheke · Test: Leben – Imbiss · Test: Leben – Krankenhaus
-Entwickler-Menü (H): „Leben“, „Nahkampf“, „Schusswaffen“, „Reaktionen“, „Crews“, „Szenen“, „Inventar“ (je „(Probe)“). Alles Sichtbare ist Platzhalter. Probe neu gebaut in Lauf 8; Ladetests INVENTAR-WELT, SZENEN-WELT, CREWS-WELT: ok (`art/karte3/*-welt-test-f4.txt`, `crews-welt-test-f3.txt`).
+## 2. Sprungpunkte in `dist/der-block-karte3-probe-c.html` (Gruppe „Neu zum Testen“)
+- **Test: Ermittlung – Kiosk an der Meile (vermummt warten, Kontrolle)** · **Test: Ermittlung – Bank (vermummt davor, weglaufen)** (neu, Lauf 10)
+- **Test: Szenen – Markt (Prügelei und Raub unter Leuten)** · **Test: Szenen – Meile (dazwischengehen)** (Fassung 6: der Täter rennt hin)
+- Test: Wurfwaffen – Späti an der Meile · Test: Wurfwaffen – Hafenkneipe · Test: Inventar – Baumarkt · Test: Inventar – Versteck am Markt · Test: Crews – Meile · Test: Crews – Hafenkneipe · Test: Reaktionen – Markt · Test: Reaktionen – Kiosk · Test: Schusswaffen – Hafenkneipe · Test: Schusswaffen – Markt · Test: Nahkampf – Kiosk · Test: Nahkampf – Markt · Test: Leben – Apotheke · Test: Leben – Imbiss · Test: Leben – Krankenhaus
+Entwickler-Menü (H): „Leben“, „Nahkampf“, „Schusswaffen“, „Reaktionen“, „Crews“, „Szenen“, „Inventar“, „Wurfwaffen“, „Ermittlung“ (je „(Probe)“). Alles Sichtbare ist Platzhalter (Ermittlung: Zeichen `[E]` vor den Sternen). Alle Ladetests der Spur nach dem letzten Neubau: ok (`art/karte3/*-welt-test-lauf10.txt`, `ermittlung-welt-test-f3.txt`, `wurf-welt-test-f3.txt`).
 
 ## 3. Schnittstellen der Kerne der Spur (nur über diese benutzen)
 - **Leben** `K3.Leben3`: `schaden(n, art, daten)`, `gesperrt()`, `liegt()`, `tempo_faktor()`, `krankenhaus`; Ereignis `spieler_tot`.
-- **Nahkampf** `K3.Nahkampf3`: `waehle`, `nimm`, `schlag()`, `verletze(m, n, {art, waffe, d})`, `liegt(m)`, `stand(m)`; Ereignisse `nahkampf_treffer`, `schuss_treffer`, `person_tot`.
-- **Schuss** `K3.Schuss3`: `gib`, `waehle`, `schiesse()`, `lade()`, `kaufe(w)` (mit Inventar nur bis 30 kg), `kaufe_munition(w)`, `haendler()`.
+- **Nahkampf** `K3.Nahkampf3`: `waehle`, `nimm`, `schlag()`, `hand()`, `verletze(m, n, {art, waffe, d})`, `liegt(m)`, `stand(m)`; Ereignisse `nahkampf_treffer`, `schuss_treffer`, `person_tot`.
+- **Schuss** `K3.Schuss3`: `gib`, `waehle`, `hand()`, `kennt(w)`, `schiesse()`, `lade()`, `kaufe(w)`, `kaufe_munition(w)`, `haendler()`.
+- **Wurf** `K3.Wurf3`: `gib`, `waehle`, `hand()`, `kennt(w)`, `werfe()`, `kaufe(w)`; Ereignisse `wurf`, `explosion`, `feuer` (dazu `schuss` am Aufschlag).
 - **Kampfreaktion** `K3.Kampfreaktion3`: `tat(art, x, y, daten)`; Taten `koerperverletzung`, `schuesse`, `toetung`.
 - **Crews** `K3.Crews3`: `revier`, `mitglied`, `respekt`, `setze`, `haltung`, `angreifer`, `vergeltung`.
-- **Szenen** `K3.Szenen3`: `starte(art, a, b)`, `szene`, `naechste`, `z`, `waehle_paar(art)`; Ereignisse `szene_start`, `szene_ende`, `streit`, `panik`.
-- **Inventar** `K3.Inventar3`: `kaufe(ding)`, `setze_auf()`, `setze_ab()`, `ablagen()`, `lege_ab(ding, nr)`, `hole(ding, nr)`, `lager(id)`, `packe_beute(art, kg, wert_pf)`, `beute_pf()`, `einziehen()`, `plaetze()`, `belegt()`, `gewicht()`, `tempo_faktor()`, `sichtbar()`, `vermummt()`, `hat(ding)`, `beschreibung()` → `{ vermummt, handschuhe, tasche, sichtbar, im_auto }`; Ereignisse `ausruestung_gekauft`, `verdaechtig`, `vermummt`; Mantel um `P.merkmale` (mit Sturmhaube `vermummt: true`, Kleidung bleibt).
-- Blöcke AUSBAU-C in fremden Kernen: `npc.js` (C4 Taten; C8 Arten `verdaechtig`, `vermummt`), `polizei.js` (C4 Punkte; C8 Schwere 0 und 0), `npc2.js` (C4), `polizei2.js` (C8 Haken `taschen` in `festnahme()`).
-- Alle über `verknuepfe({ W, F, N, N2, K, L, P, Q, G, Wi, S, daten, im_auto })` – dieselbe Verknüpfung in Probe und Prüfung (F58).
+- **Szenen** `K3.Szenen3`: `starte(art, a, b)` → `{ ok, art, …, anlauf, grund }`, `szene`, `naechste`, `z` (mit `anlaeufe`, `raube`, `entwischt`), `waehle_paar(art)`; Ereignisse `szene_start`, `szene_ende`, `streit`, `panik`.
+- **Inventar** `K3.Inventar3`: `kaufe`, `setze_auf()`, `setze_ab()`, `lege_ab`, `hole`, `packe_beute`, `beute_pf()`, `gross_beute(x)`, `einziehen()`, `vermummt()`, `hat(ding)`, `beschreibung()`; Ereignisse `verdaechtig`, `vermummt`.
+- **Ermittlung** `K3.Ermittlung3`: `akte` (Ort, Beschreibung, Hinweise, Ende), `streife` (Phase), `kontrolle`, `verhalten(was)` (Schnittstelle für Hineingehen und Werkzeug an Türen), `hinweis(H)`, `ende_akte(grund)`, `abstand(u, x, y)`; Ereignisse `verdaechtiges_verhalten`, `ermittlung_start`, `ermittlung_ende`, `kontrolle_start`, `kontrolle_ende` (`ergebnis`: nichts, hinweis, festnahme, entzogen, verdacht, abgebrochen). Liest `W.spieler.tempo` (die Probe setzt es; ohne Tempo gilt „stehen“).
+- Blöcke AUSBAU-C in fremden Kernen: `npc.js` (C4 Taten; C8 `verdaechtig`, `vermummt`; **C10 `verdaechtiges_verhalten`**), `polizei.js` (C4 Punkte; C8 Schwere 0; **C10 `verdaechtiges_verhalten` 0, `kontrolle_entzogen` 1**), `npc2.js` (C4), `polizei2.js` (C8 Haken `taschen`).
+- Alle über `verknuepfe({ W, F, N, N2, K, L, P, Q, G, Wi, S, Wf, I, daten, im_auto })` – dieselbe Verknüpfung in Probe und Prüfung (F58, LC18).
 
-## 4. Für den Zusammenführ-Lauf (Spur A)
-- **Wohnungen:** `Inventar3.verknuepfe({ …, wohnungen: () => [{ id, x, y }] })` – nur eigene Wohnungen (z. B. `[...I.wohnungen.values()].filter(w => w.eigen)` aus `immobilien.js`).
-- **Ware-Tasche** (`ware.js`, nicht in diesem Zweig): Ware zählt im Inventar 0,5 kg je Einheit; beim Zusammenführen `ware.js` als Quelle der Ware an `Inventar3` übergeben; Festnahme: Block AUSBAU-A (`ware_in_tasche`) und Block AUSBAU-C (`taschen`) in `polizei2.js festnahme()` nebeneinander, beide Prüfungen danach neu.
-- **Überfälle (Spur A baut):** „Ladenbesitzer wehrt sich“ und „ein Kunde greift ein“ über den Nahkampf C2 (`verletze`, `liegt`, `stand`); Kunden machen mit oder werden gezwungen (nach Persönlichkeit aus NPC I: Angst, Jähzorn, Gesetzestreue); Zeugen-Beschreibung: `beschreibung()` (Sturmhaube verdeckt das Gesicht, nicht Kleidung, Statur, Fahrzeug, Kennzeichen – „hilft nur teilweise“), Täterprofil verknüpft gleiche Vorgehensweisen.
-- **Polizei I:** Block AUSBAU-C (C8) setzt `vermummt` auf Schwere 0 – beim Zusammenführen mit der künftigen Stufe „Ermittlung“ abstimmen.
+## 4. Für den Zusammenführ-Lauf
+- **Wohnungen** (Spur A): `Inventar3.verknuepfe({ …, wohnungen: () => [{ id, x, y }] })` – nur eigene Wohnungen.
+- **Ware-Tasche** (`ware.js`, Spur A): Ware zählt 0,5 kg je Einheit; Festnahme: Blöcke AUSBAU-A (`ware_in_tasche`) und AUSBAU-C (`taschen`) in `polizei2.js festnahme()` nebeneinander. Die Ermittlung liest Ware aus `Q.inventar.ware` (Fund → Festnahme).
+- **Überfälle (Spur A):** Ladenbesitzer wehrt sich, Kunde greift ein (C2 `verletze`, `liegt`, `stand`); Zeugen-Beschreibung `beschreibung()`. Mit C10: vermummt vor dem Laden warten ist schon verdächtig (Hinweis, Streife) – der Überfall selbst bleibt die Tat `ueberfall_laden` (Fahndung).
+- **Polizeiwagen im Verkehr (Spur B):** die Ermittlung fährt eine Streife von Polizei I im Zustand `ermittelt` mit `plane`/`fahre` – wenn Spur B die Einheiten zu Autos macht, muss dieser Zustand dort mitlaufen.
+- **Prüfungen mit Vergleichsständen:** `test/k3-wurf.cjs` vergleicht `npc.js`, `polizei.js` mit 94c0d04, `szenen.js` mit 791edda; Inventar und Heist `szenen.js` mit 791edda; Inventar zieht die Blöcke C8 und C10 ab. Vor Prüfungen: `git fetch --deepen=600 origin claude/ausbau-kampf` (LC12).
 
 ## 5. Bauen und prüfen
-- Probe-Spieldatei: `GAMEDESIGN=1 AUSBAU_C=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json <leerer-ordner> --aus dist/der-block-karte3-probe-c.html` (rund 3–5 Minuten; danach `git checkout tools/__pycache__`). Eigener Teil in `welt3.py` zwischen `# AUSBAU-C Anfang` und `# AUSBAU-C Ende`.
-- Prüfung je Kern: `node test/k3-<system>.cjs [--ohne-gegenproben]` (leben, nahkampf, schuss, kampfreaktion, crews, szenen, heist, inventar); Ladetest aus einem Arbeitsordner: `node /home/claude/theblock/test/k3-<system>-welt.cjs`.
-- Langlauf-Messung: `node tools/karte3/mess_c_langlauf.cjs [echte_minuten_A]` → `art/karte3/c-langlauf.txt` (A mittags, A2 nachts mit fünf Saaten, B/C Crew mit Zielen des Projektinhabers, D Schläger, E vermummt).
-- Gegenproben mit Fortschritt: Läufer außerhalb des Projekts (Zeile anwenden, Prüfung mit `--mutation --kern <datei>`, „ROT:“ lesen, „STAND x von y“ schreiben, Vorprüfung „genau einmal gefunden“). Rechenzeit (Lauf 8, zwei Kerne, mit Nebenlast): C8 248 Zeilen 80 min, Szenen 108 Zeilen rund 45 min, Crews 185 Zeilen rund 70 min.
-- Vergleichsstände: Inventar und Heist vergleichen `szenen.js` und `crews.js` mit 273af8b (Lauf 8). Vor Prüfungen mit alten Vergleichs-Commits: `git fetch --deepen=600 origin claude/ausbau-kampf` (LC12).
+- Probe-Spieldatei: `GAMEDESIGN=1 AUSBAU_C=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json <leerer-ordner> --aus dist/der-block-karte3-probe-c.html` (3–5 Minuten; danach `git checkout tools/__pycache__`). Eigener Teil in `welt3.py` zwischen `# AUSBAU-C Anfang` und `# AUSBAU-C Ende`.
+- Prüfung je Kern: `node test/k3-<system>.cjs [--ohne-gegenproben]` (leben, nahkampf, schuss, kampfreaktion, crews, szenen, heist, inventar, wurf, **ermittlung**); Ladetests aus einem Arbeitsordner: `node /home/claude/theblock/test/k3-<system>-welt.cjs` – **nach jedem Neubau alle** (LC21).
+- Langlauf-Messung: `node tools/karte3/mess_c_langlauf.cjs` → `art/karte3/c-langlauf.txt` (rund 80 s).
+- Gegenproben mit Fortschritt: Läufer außerhalb des Projekts (Vorprüfung „genau einmal gefunden, Syntax“, je Zeile sofort in `<ausgabe>.zeilen` – LC19). Rechenzeit Lauf 10: Szenen 154 Zeilen 78 min (neben anderer Last), Ermittlung rund 150 Zeilen 40–50 min.
+- Nach jedem Einfügen per Textersetzung: Suchlauf nach „`//` gefolgt von Code in derselben Zeile“ (LC20).
 - Hauptspieldatei unverändert: `git diff --quiet f9005ac -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js tools/welt_motor.html alt && echo unveraendert`.
-- Stand hochladen: `python3 tools/ausbau_c_stand.py "<Nachricht>" [--paket …] [--notiz …] [--jetzt "…"] [--frei] [--erledigt …] [--naechstes …]`; Herzschlag-Schleife bei Ablehnung mit `git pull --rebase --autostash` (LC16).
+- Stand hochladen: `python3 tools/ausbau_c_stand.py "<Nachricht>" [--paket …] [--jetzt "…"] [--frei|--fertig …]`.
 
-## 6. Regeln, die sich bewährt haben (Lauf 4–8)
-1. Gegenproben dauern 1–2 Stunden: im Prüfmodus beim ersten Rot abbrechen (LC7), Fortschritt in eine Datei, Herzschlag alle 15 Minuten mit „jetzt“; Rechenzeit vor dem Start überschlagen (LC14).
+## 6. Regeln, die sich bewährt haben (Lauf 4–10)
+1. Gegenproben 1–2 Stunden: beim ersten Rot abbrechen (LC7), Fortschritt je Zeile in eine Datei (LC19), Herzschlag alle 12 Minuten mit „jetzt“.
 2. Ereignisse eine Runde später lesen (LC6); Werte mit Schwellen in ganzen Schritten (LC10).
-3. Zweiter Prüfer findet jedes Mal Lücken – erst danach gilt ein Paket als fertig; bei Grenzen aus dem Wortlaut die Bezugsgröße festhalten (LC15).
-4. Fremde Kerne nur in Blöcken AUSBAU-C ändern; solange ein Gegenproben-Lauf eine Prüfung benutzt, die einen Kern als unverändert vergleicht, diesen Kern nicht im Zweig ändern – im Arbeitsbaum vorbereiten und danach übernehmen (LC12, Lauf 7 und 8).
-5. Zielbereiche aus den Daten, nicht aus der Regel (LC13); Messungen mit mehreren Saaten, wenn eine Saat nur wenige Ereignisse hat (Lauf 8, A2).
+3. Zweiter Prüfer findet jedes Mal Lücken – bei C10 zweimal hintereinander alle Varianten grün; ein zweiter Durchgang über die berichtigte Fassung lohnt (Lauf 10).
+4. Fremde Kerne nur in Blöcken AUSBAU-C; Vergleichsstände anderer Prüfungen danach nachziehen (LC12) und alle Ladetests laufen lassen (LC21).
+5. Prüfung gegen den unveränderten Kern einmal ganz laufen lassen, bevor Gegenproben starten; Sollwerte nur aus der eigenen Tabelle (F66).
 
-## 7. Fragen an den Projektinhaber (alles kippbar, Wahlen in `wahlen-c.md`)
-1. Rettungswagen sichtbar? 2. Wurf- und Sprengwaffen? 3. Tote in NPC II vergessen? 4. Polizisten zu Fuß, Schüsse ins Auto? 6. Kampfstile? 7. Hehler und Waffenhändler mit Spur A abgleichen? 8. Crews: Sprühen, Namen, Farben, Bosse, Schutzgeld? 9. Abstand eines Angreifers ohne Waffe?
-10. **C8:** Bohrmaschine und Seil verdächtig? Wirkung der Handschuhe (es gibt keine Spuren; heute „angezogen, solange getragen“)? Baumarkt-Eingang (die Karte hat keine Tür)? Gewichtsgrenze auch beim Aufheben von Nahkampf-Waffen? Preise Bohrmaschine 129 DM und Handschuhe 8 DM ohne Beleg für 1996? Grenze 2 kg für „kleine Beute“ und Tresorbohrer 35 kg recht?
-11. **C7:** Heist-Bau später mit Vorbereitung als Missionen, Auskundschaften, leise/laut, Fluchtauto, Tresor (Abschnitt 1).
-12. **C6 Fassung 4:** Opfer bis 10 m (der Täter „rennt heran“, der Kern lässt niemanden laufen) – reicht das, oder soll man den Täter sichtbar hingehen sehen?
-13. **Ermittlung:** eigenes Paket – wann und in welcher Spur?
-(Frage 5 – Stärke der Crews – und Frage 12 Teil 1 und 2 aus Fassung 4 des Kurzstands sind beantwortet und umgesetzt.)
+## 7. Für den Projektinhaber zum Kippen (nach Vorschlag, 30.11., kippbar – Einzelheiten in `wahlen-c.md`)
+1. **C6 Frage 12 Teil 3:** der Täter läuft sichtbar hin (3,5 m/s, Zugriff bis 2 m, nach 15 s entwischt; Opfer auf der Fahrbahn = über die Straße entwischt).
+2. **C9 Frage 2:** Wurfwaffen Pfandflasche, Molli, Granate (Zahlen in `bauzettel-wurfwaffen-ab.md`).
+3. **C10 Ermittlung – Lesarten:** „davor warten“ = stehen 3 s bis 8 m (vorbeigehen nicht); Ladenarten (ohne Lager, Spedition, Bootswerft – Werkstatt, Schrottplatz, Autohändler zählen); Messer und Schläger in der Tasche nur Hinweis; Molli und Granate wie Schusswaffen, Pfandflasche unverdächtig; Verdacht vor der Streife in der Kontrolle = Stufe 1 (vor dem Laden nach 3 s neuem Stehen, Waffe sofort); ins eigene Auto steigen ist erst mit Wegfahren entzogen; Zeuge, der nur „vermummt“ meldet, zählt bis 60 s und 8 m um das Verhalten; „Sturmhaube hilft teilweise“ = umgezogen und ohne Sturmhaube nicht erkannt; Zeichen `[E]` (Design offen).
+4. **C10 offen:** Lesart „Sturmhaube allein … keine Meldung“ – das Inventar (C8) lässt Zeugen „vermummt“ noch melden (0 Punkte, keine Fahndung). Vorschlag: Klasse dieser Arten in NPC I auf „auffällig“ (schauen, nicht melden) – ändert C4/C8-Prüfungen, daher nicht mehr in Lauf 10.
+5. **C10 nicht gebaut:** Bestechen in der Kontrolle (mit Risiko, wie NPC II), Werkzeug an Türen, Hineingehen in Läden (keine Innenräume), Polizisten zu Fuß, Autos durchsuchen.
+6. Ältere Fragen (Kurzstand F5): Rettungswagen sichtbar? Tote in NPC II vergessen? Polizisten zu Fuß, Schüsse ins Auto? Kampfstile? Hehler und Waffenhändler mit Spur A abgleichen? Crews: Sprühen, Namen, Farben, Bosse, Schutzgeld? Abstand eines Angreifers ohne Waffe (heute bis zur Faust heran)? C8: Bohrmaschine und Seil verdächtig, Handschuhe, Baumarkt-Eingang, Preise ohne Beleg, 2 kg / 35 kg? C7: Heist-Bau später (Abschnitt 1).
 
-## 8. Nächstes
-Nichts mehr in Spur C (Liste fertig). Zusammenführen, sobald alle vier Sperren auf „fertig“ stehen (Abschnitt 4). Danach als neues Paket: Stufe „Ermittlung“.
+## 8. Nächstes (nach dem Zusammenführen)
+Punkt 7.4 (Sturmhaube allein ohne Meldung) als kleines Paket mit C4/C8-Prüfungen; Bestechen in der Kontrolle; Heists, sobald Banken, Innenräume und Ausrüstung da sind.
+
+## 9. Schluss Lauf 10
+(wird beim Schluss gesetzt)
 
 ## Grenzen der Spur
 Nicht ändern: `dist/der-block-karte3.html`, `src/k3/fahren.js`, `src/k3/verkehr.js`, `tools/welt_motor.html`, `alt/`, `arbeitsregeln.md`, `gamedesign-1125.md`, `uebergabe*.md`, `CLAUDE.md`. Gemeinsame Dateien nur an Stellen „AUSBAU-C Anfang/Ende“. Keine Namen, Sprüche, Slang, Designs (nur `[Platzhalter]`), keine fal-Bilder, nichts online, nichts ins claude.ai-Projekt, keine Prüfer lockern, Abnahme und Quellen-Check nicht umgehen.

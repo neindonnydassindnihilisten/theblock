@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # THE BLOCK – Ausbau-Läufe, Spur C: Herzschlag der Sperre schreiben, committen, hochladen (Lehre LC1, 27.11.2026: der Herzschlag wurde von Hand
 # geschrieben und war älter als der letzte Stand). Angelegt in Lauf 3 (28.11.2026).
-# Aufruf: python3 tools/ausbau_c_stand.py "<Commit-Nachricht>" [--paket "<Paket und Stand>"] [--notiz "<was als Nächstes kommt>"] [--frei] [--erledigt "<Paket>"] [--naechstes "<Paket>"] [--jetzt "<was läuft, seit wann, wie weit, Ende>"]
+# Aufruf: python3 tools/ausbau_c_stand.py "<Commit-Nachricht>" [--paket "<Paket und Stand>"] [--notiz "<was als Nächstes kommt>"] [--frei|--fertig] [--erledigt "<Paket>"] [--naechstes "<Paket>"] [--jetzt "<was läuft, seit wann, wie weit, Ende>"]
 # Lädt nur nach claude/ausbau-kampf hoch und nur, wenn dieser Zweig ausgecheckt ist. Uhrzeit nur aus der Uhr des Rechners (F25).
 import sys, os, json, subprocess, datetime, zoneinfo
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
@@ -22,7 +22,7 @@ def main():
     if wert('--erledigt') and wert('--erledigt') not in S.setdefault('erledigt', []): S['erledigt'].append(wert('--erledigt'))
     if wert('--naechstes'): S['naechstes_paket'] = wert('--naechstes')
     if wert('--jetzt'): S['jetzt'] = wert('--jetzt')  # Wunsch 29.11., 14:26/16:3x: was läuft, seit wann, wie weit, Ende
-    S['status'] = 'frei' if '--frei' in arg else 'läuft'
+    S['status'] = 'fertig' if '--fertig' in arg else 'frei' if '--frei' in arg else 'läuft'   # --fertig: Lauf 10 (Regel 30.11., 00:31: ab 11:00 Sperre „fertig“)
     with open(SPERRE, 'w', encoding='utf-8') as f: json.dump(S, f, ensure_ascii=False, indent=1); f.write('\n')
     lauf('git', 'add', '-A')
     nachricht = arg[0] + '\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01SiMaTXUPqTf7Lc13kjVxyM'
