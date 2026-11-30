@@ -134,7 +134,7 @@ VERSORGUNG_D = [   # (Paket, Art, Gruppe gleicher Arten, Einwohner je Stelle, An
  # Bekleidung und Schuhe sind zentrenrelevant – alle neuen im Kern (Innenstadt um den Markt). Getränke (nur Westquelle) gestrichen.
  ('D3', 'schuhe', ('schuhe',), 7100, 0.8, 50, 'Schuhe und Lederwaren Brandenburg 1993: 357 = 1 je rund 7 100 EW (HGZ 93, Tab. 3.1); volle Dichte wie Bekleidung (Lauf 3, WD26); zentrenrelevant – wie Bekleidung (80 % im Kern, WD29); vor der Bekleidung gesetzt, damit die Fußgängerzone gemischt wird (Fassung 7b, WD37)'),
  ('D3', 'klamotten', ('klamotten',), 2130, 0.8, 50, 'Bekleidung Brandenburg 1993: 1 190 Arbeitsstätten = 1 je rund 2 130 EW (HGZ 93, Tab. 3.1); volle Dichte seit Lauf 3 – Kundschaft aus dem Umland (Antwort d des Projektinhabers, daten/wirtschaft.json umland_d, WD26); zentrenrelevant – 80 % im Kern, dort ohne Mindestabstand (Antwort c), erst Fußgängerzone und Markt, dann Haupt- und Sammelstraßen, Gassen zuletzt (Fassung 7, Rundgang Lauf 4, WD33); 20 % an die Hauptstraßen der Vorstädte (WD29)'),
- ('D3', 'drogerie', ('drogerie',), 13000, 0.0, 150, 'Drogerieartikel Brandenburg 1993: 195 = 1 je rund 13 000 EW (HGZ 93, Tab. 3.1)'),
+ ('D3', 'drogerie', ('drogerie',), 13000, 0.0, 150, 'Drogerieartikel Brandenburg 1993: 195 = 1 je rund 13 000 EW (HGZ-1/93 „Unternehmen“, Tab. 3.1, Spalte Arbeitsstätten nach dem Zweig des Unternehmens)'),
  ('D3', 'apotheke', ('apotheke',), 5000, 0.0, 150, 'Rostock 1997: 0,2 Apotheken je 1 000 EW = 1 je 5 000 (Sozialatlas Rostock, Karte II.3.3)'),
  # Lauf 2 (D6b, Bauzettel docs/plan/bauzettel-wohngebiet-ab.md) – angehängt, damit alle Stellen von D2/D3 und ihre Kennungen gleich bleiben.
  ('D6', 'reisebuero', ('reisebuero',), 6100, 0.3, 150, 'Nationalatlas BRD Bd. 10, S. 124–127 (IfL, um 1999/2000): „etwa 6100 Einwohner auf ein Reisebüro“ in beiden Teilen Deutschlands; keine amtliche Statistik; 30 % im Kern, ein Reisebüro für beide Plattenviertel (WD30)'),
@@ -149,13 +149,12 @@ VERSORGUNG_D = [   # (Paket, Art, Gruppe gleicher Arten, Einwohner je Stelle, An
  # AUSBAU-D Anfang (Lauf 5, 30.11.2026, Nachtauftrag 00:31; Bauzettel docs/plan/bauzettel-fachhandel-ab.md): Fleischer nach Dichte – angehängt, damit alle früheren Stellen und Kennungen gleich bleiben (LD14).
  # Bäcker bleiben 13 (Goldene Kruste, 13 Filialen, Monopol – Ladenliste v1, Entscheidung des Projektinhabers); Optiker und Buchläden passen schon (pruef_versorgung).
  ('D7', 'fleischer', ('fleischer',), 3700, 0.0, 150, '22 100 Meisterbetriebe des Fleischerhandwerks 1996 = 1 je rund 3 700 EW (Bund, ohne Filialen; heimischelandwirtschaft.de ohne eigene Quellenangabe – schwache Quelle); Untergrenze 1 je 5 570 (Einzelhandel mit Fleisch Brandenburg 1993, HGZ-3/93 Tab. 3.1, ohne Handwerk); Lage wie Fachhandel, 150 m gleicher Art (eigene Wahl WD38)'),
- # Lauf 5, N6 (Bauzettel docs/plan/bauzettel-fachhandel2-ab.md, WD48): höchstens die Landdichte (HGZ-3/93) und höchstens, was der Kern Wirtschaft I trägt – das Kleinere (STADT_DECKEL_D)
- ('D8', 'elektro', ('elektro',), 3956, 0.3, 50, 'Elektro, Rundfunk, TV Brandenburg 1993: 642 Arbeitsstätten = 1 je 3 956 (HGZ-3/93 Tab. 3.1, WZ 52.45); gedeckelt auf 15, die der Kern Wirtschaft I trägt (WD48); zentrenrelevant, 30 % im Kern (eigene Wahl wie WD30)'),
- ('D8', 'getraenke', ('getraenke', 'getraenkemarkt'), 2024, 0.0, 150, 'Getränke Brandenburg 1993: 1 255 = 1 je 2 024 (HGZ-3/93 Tab. 3.1, WZ 52.25; mit Getränkestützpunkten der Dörfer); gedeckelt auf 11, die der Kern trägt (WD48; WD18 hatte Getränke mangels Ost-Quelle gestrichen)'),
- ('D8', 'drogerie', ('drogerie',), 9039, 0.0, 150, 'Drogerie nach eigenem Schwerpunkt Brandenburg 1993: 281 = 1 je 9 039 (HGZ-3/93 Tab. 3.1, WZ 52.33.2); der Kern trüge 18 (WD48)'),
+ # Lauf 5, N6 (Bauzettel docs/plan/bauzettel-fachhandel2-ab.md, WD48, Fassung 9b nach dem zweiten Prüfer): nur die Drogerie nach der Landdichte (HGZ-3/93, eigener Schwerpunkt);
+ # Elektro und Getränke zurückgenommen – ihre Zahl hätte der Kern bestimmt (Rückrechnung wie WD9), Getränke landeten in Altstadt-Gassen
+ ('D8', 'drogerie', ('drogerie',), 9039, 0.0, 150, 'Drogerie nach eigenem Schwerpunkt Brandenburg 1993: 281 = 1 je 9 039 (HGZ-3/93 „Arbeitsstätten“, Tab. 3.1, WZ 52.33.2; die D3-Zeile nutzt HGZ-1/93 „Unternehmen“: 195 = 1 je 13 000); der Kern trüge rund 18 (nur Gegenprobe, WD48)'),
  # AUSBAU-D Ende
 ]
-STADT_DECKEL_D = {('D8', 'elektro'): 15, ('D8', 'getraenke'): 11}   # Lauf 5 (N6): Tragfähigkeit im Kern Wirtschaft I, gemessen 30.11. (kaufkraft-fassung8.txt) – WD48
+STADT_DECKEL_D = {}   # Lauf 5 (N6): Deckel aus dem Kern – seit Fassung 9b leer (Rückrechnung, zweiter Prüfer N6-7); Mechanik bleibt für künftige Wahlen des Projektinhabers
 ECKLADEN_GRUPPE_D, ECKLADEN_ABST_D = next((g_, a_) for _p, a, g_, _j, _k, a_, _q in VERSORGUNG_D if a == 'eckladen')   # Lauf 5: Gruppe und Abstand der Eckläden (eine Stelle, L23)
 PAKETE_D = ('D2', 'D3', 'D6', 'D7', 'D8')  # welche Pakete der Spur D gebaut sind (D7: Lauf 5, Fleischer; D8: Lauf 5, N6)
 WOHNVIERTEL_D = ('Platte Ost', 'Platte West', 'Altstadt', 'Nordvorstadt', 'Ostvorstadt', 'Bahnhofsviertel', 'Hafenvorstadt mit der Meile')   # Platte zuerst (Dienstleistungszentrum), dann der Kern

@@ -1,9 +1,9 @@
-# Bauzettel „Elektro, Getränke, Drogerie nach Land und Kern“ (Spur D, Lauf 5, Paket N6, 30.11.2026, 02:5x)
+# Bauzettel „Elektro, Getränke, Drogerie nach Land und Kern“ (Spur D, Lauf 5, Paket N6, 30.11.2026, 02:5x; Fassung 9b 03:0x: nur Drogerie)
 
 Auftrag `2026-11-30-0105-nacht-d`. System `stadtdesign`. Frage (n) aus N5 (Landvergleich) nach Vorschlag entschieden, 30.11., kippbar (WD48): mit bestehenden Arten erhöhen, wo **Landdichte und Kern** beide mehr Läden tragen – Soll = das Kleinere von beiden.
 
 ## Was
-- `tools/karte3/laeden.py`, drei Zeilen `D8` am Ende von `VERSORGUNG_D` (frühere Kennungen bleiben, LD14) und `STADT_DECKEL_D`:
+- (Fassung 9, zurückgenommen bis auf die Drogerie – siehe unten) `tools/karte3/laeden.py`, drei Zeilen `D8` am Ende von `VERSORGUNG_D` (frühere Kennungen bleiben, LD14) und `STADT_DECKEL_D`:
   - **Elektro** 6 → 15 (Land 1 je 3 956 → 21; Kern trägt ≈ 15), 30 % im Kern (zentrenrelevant, wie WD30), sonst Hauptlage, 50 m gleicher Art (L14). Platzhalter `[Elektro n]`.
   - **Getränke** 5 → 11 (Land 1 je 2 024 → 40; Kern trägt ≈ 11; Getränkemarkt im Gewerbe zählt mit), Hauptlage, 150 m. Platzhalter `[Getränke n]`.
   - **Drogerie** 7 → 9 (Land nach eigenem Schwerpunkt 1 je 9 039 → 9; Kern trüge ≈ 18), Hauptlage, 150 m (wie WD17). Platzhalter `[Drogerie n]`.
@@ -24,3 +24,7 @@ Wie N1 (`bauzettel-fachhandel-ab.md`): `laeden.py` → `haeuser.py` → `bevoelk
 1. Der Kern verteilt die Nachfrage so, dass neue Läden den Überhang bekommen – nach dem Bau gemessen („in Not“ je Art).
 2. Die Kern-Tragfähigkeit ist eine Rückrechnung aus dem Modell (Gefahr wie WD9); sie wird nur als **Deckel** benutzt, nie als Grund für mehr Läden als die Quelle nennt.
 3. An der Hauptlage gibt es genug freie Wohnhäuser (Fassung 8: 2 Supermärkte der Altstadt ohne Platz) – gemessen in `nicht_gesetzt_d`.
+
+## Zweiter Prüfer (30.11., 02:5x, Fassung 9) und Fassung 9b
+14 Befunde, „Baureif: nein“ (Feld `pruefer_n6`). Entscheidend: **N6-7** – bei Elektro (15 statt Land 21) und Getränken (11 statt Land 40) bestimmte die Tragfähigkeit im Kern die Zahl; das ist genau die Rückrechnung, die Annahme 2 ausschließen sollte (WD9). Dazu N6-2 (zwei neue Getränkeläden in Altstadt-Gassen auf 132–181 m², obwohl Getränkehandel Anlieferung und Parkplatz braucht), N6-1/N6-6 (7 neue Läden auf Eckgrundstücken mit Tür an der Nebenstraße – `haupt_lage` prüft das Grundstück, nicht die Tür; gilt auch für ältere D-Stellen nach WD33), N6-3 (drei Elektroläden in 113 m in der Altstadt), N6-5 (Elektro und Getränke in der Platte ohne Vorbild), N6-9 (Getränke 11 > 10,74).
+**Fassung 9b:** Elektro und Getränke zurückgenommen; nur die Drogerie bleibt (Zahl aus der Quelle: Land 1 je 9 039 → 9; der Kern trüge 18 – nur Gegenprobe). Elektro und Getränke stehen wieder als Frage (n) im Kurzstand – mit den Befunden. Behoben außerdem N6-12 (WD17/WD18 vermerkt), N6-13 (HGZ-1/HGZ-3 in beiden Drogerie-Zeilen genannt), N6-14 (Beschriftung in `mess_kaufkraft_d.cjs`). Offen: N6-1/N6-6 (Tür an der Nebenstraße bei Eckgrundstücken – betrifft die Regel `haupt_lage` aller D-Stellen; Lage der Tür bestimmt `haeuser.py`, das Spur D nicht ändert) → Kurzstand.

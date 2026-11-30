@@ -29,8 +29,8 @@ const aus = { tage, gesamt: k && { ueber_kapazitaet_dm: k.ueber_kapazitaet_dm, v
   in_not_je_art: notArt,
   je_viertel: Object.fromEntries(Object.entries(jeV).sort((a, b) => b[1].verpasst_dm - a[1].verpasst_dm).map(([a, x]) => [a, { n: x.n, verpasst_dm: r(x.verpasst_dm) }])) };
 console.log('KAUFKRAFT (' + tage + ' Spieltage, Wirtschaft I unverändert): über Kapazität nach auswärts ' + (k ? (k.ueber_kapazitaet_dm / 1e6).toFixed(1) : '?') + ' Mio. DM, verpasst gesamt ' + (k ? (k.verpasst_dm / 1e6).toFixed(1) : '?') + ' Mio. DM, Läden in Not ' + (k ? k.in_not : '?') + ' von ' + w.laeden.size);
-console.log('je Gruppe (verpasst DM, je Laden und Monat, Umsatz je Laden und Monat):');
+console.log('je Gruppe (über Kapazität = verpasst ohne Mangel, DM; je Laden und Monat; Umsatz je Laden und Monat):');   // AUSBAU-D Lauf 5: Beschriftung (zweiter Prüfer N6-14)
 for (const [a, x] of Object.entries(aus.je_gruppe).slice(0, 16)) console.log('  %s %d Läden · %s DM · %s DM/Monat · Umsatz %s DM/Monat', a.padEnd(14), x.n, x.verpasst_dm.toLocaleString('de-DE'), x.je_laden_monat.toLocaleString('de-DE'), x.umsatz_je_laden_monat.toLocaleString('de-DE'));
 console.log('in Not je Art: ' + JSON.stringify(notArt));
-console.log('je Viertel (verpasst DM): ' + Object.entries(aus.je_viertel).map(([v, x]) => v + ' ' + x.verpasst_dm.toLocaleString('de-DE')).join(' · '));
+console.log('je Viertel (über Kapazität, DM): ' + Object.entries(aus.je_viertel).map(([v, x]) => v + ' ' + x.verpasst_dm.toLocaleString('de-DE')).join(' · '));
 const ji = process.argv.indexOf('--json'); if (ji > 0) fs.writeFileSync(process.argv[ji + 1], JSON.stringify(aus, null, 1));

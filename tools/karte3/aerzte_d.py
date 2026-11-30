@@ -92,7 +92,8 @@ for art_, kb, je_ew_, abst_, kern_anteil in ARTEN_N2:
         hs_s = sorted(hs, key=lambda h: h['id'])
         for k in range(soll_v[v]):
             S = [(p['x'], p['y']) for p in praxen if p['art'] == art_]
-            kand = [h for h in hs_s if h['id'] not in belegt and STOCK.get(h['id'], 0) >= 2 and all(math.dist(P[T[h['id']]], s_) >= abst_ for s_ in S)]
+            A20 = [(p['x'], p['y']) for p in praxen if not p['viertel'].startswith('Platte') and p['art'] != 'poliklinik']   # Fassung 9b: 20 m zu jeder anderen Praxis (Paare aus dem Zufall, Prüfung „Paare“; eigene Wahl WD41)
+            kand = [h for h in hs_s if h['id'] not in belegt and STOCK.get(h['id'], 0) >= 2 and all(math.dist(P[T[h['id']]], s_) >= abst_ for s_ in S) and all(math.dist(P[T[h['id']]], a_) >= 20 for a_ in A20)]
             if not kand: nicht_gesetzt.append(dict(art=art_, viertel=v)); continue
             h = rnd.choices(kand, weights=[h['bw'] for h in kand])[0]
             neu_p(h, 'Praxis im 1. Obergeschoss'); belegt.add(h['id'])
