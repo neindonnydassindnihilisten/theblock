@@ -1,5 +1,7 @@
 // THE BLOCK – Kurier vom Kiosk (Ausbau-Läufe der Spur A „Geld und Aufstieg“, Paket A7a, Lauf 18, 30.11.2026, Auftrag 2026-11-30-0108-ausbau-a; Bauzettel docs/plan/bauzettel-kurier-ab.md).
 // Fassung 1, geschrieben nach der Prüfung test/k3-kurier.cjs (F73; Ausgangswert art/karte3/kurier-ausgangswert.txt).
+// Fassung 2 (Lauf 19, 30.11.2026, Auftrag 2026-11-30-0558-ausbau-a): beginnt während der Runde eine andere Tätigkeit, endet die Runde (E4); Prüfsumme kennt die verbrauchten Runden je Kiosk;
+// Haustüren an einer Stelle (tueren_aus; LA18). Ausgangswert der neuen Fälle am Kern Fassung 1: art/karte3/kurier-lauf19-ausgangswert.txt (5 von 7).
 // Am Kiosk eine Runde annehmen: 6 Päckchen an 6 Haustüren von Wohnhäusern bis 400 m, der Reihe nach, jedes mit Frist (Weg × 1,32 ÷ 4,25 m/s + 24 echte Sekunden, wie der Kurier
 // der Telefon-Aufträge). Übergabe zu Fuß bis 2 m an der Tür oder im eigenen Auto bis 8 m und langsamer als 1 m/s. Lohn je Päckchen 12 DM, jedes weitere geschaffte 2 DM mehr
 // (daten/preise.json „kurier“), sauber, im Augenblick der Übergabe aus dem Topf der Bewohner über die Kasse des Kiosks (wie der Lohn in arbeit.js – kein Zwischenstand, LA6).
@@ -28,6 +30,8 @@
     h = Math.imul(h ^ (h >>> 16), 0x85EBCA6B) >>> 0; h = Math.imul(h ^ (h >>> 13), 0xC2B2AE35) >>> 0; h = (h ^ (h >>> 16)) >>> 0; return h / 4294967296;
   }
   const lohn_pf = (i, R = REGELN) => R.je_pf + i * R.mehr_pf;
+  // Haustüren der Wohnhäuser als Liste [[haus, x, y], …] aus den Daten (Haus mit Bewohnern und Gehwegtür); die einzige Stelle dieser Regel (welt3.py rechnet dasselbe in Python, k3-kurier-gesamt GK1 vergleicht)
+  const tueren_aus = (haeuser, gehwege) => { const T = (gehwege && gehwege.tueren) || {}, P = (gehwege && gehwege.punkte) || [], r = []; for (const h of haeuser || []) if (h.b > 0 && T[h.id] !== undefined && P[T[h.id]]) r.push([h.id, P[T[h.id]][0], P[T[h.id]][1]]); return r; };
   const frist_s = (von, nach, R = REGELN) => Math.hypot(nach.x - von.x, nach.y - von.y) * R.umweg / R.tempo_ms + R.plus_s;
 
   class Kurier {
@@ -39,9 +43,7 @@
       this.fahndung = o.fahndung || (() => 0); this.gewahrsam = o.gewahrsam || (() => false); this.unterwegs = o.unterwegs || (() => false); this.drin = o.drin || (() => false);
       this.auto = o.auto || (() => null); this.beschaeftigt = o.beschaeftigt || (() => null); this.festnahmen = o.festnahmen || (() => 0);
       // Haustüren der Wohnhäuser (Haus mit Bewohnern und Gehwegtür), nach Kennung
-      const T = (o.gehwege && o.gehwege.tueren) || {}, P = (o.gehwege && o.gehwege.punkte) || [];
-      this.tueren = []; if (o.tueren) { for (const [haus, x, y] of o.tueren) this.tueren.push({ haus, x, y }); this.tueren.sort((a, b) => (a.haus < b.haus ? -1 : a.haus > b.haus ? 1 : 0)); }
-      else for (const h of (o.haeuser || []).slice().sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))) if (h.b > 0 && T[h.id] !== undefined && P[T[h.id]]) this.tueren.push({ haus: h.id, x: P[T[h.id]][0], y: P[T[h.id]][1] });
+      this.tueren = (o.tueren || tueren_aus(o.haeuser, o.gehwege)).map(([haus, x, y]) => ({ haus, x, y })).sort((a, b) => (a.haus < b.haus ? -1 : a.haus > b.haus ? 1 : 0));
       this.kioske = new Map(); for (const l of (o.laeden || [])) if (l.art === this.R.art) this.kioske.set(l.id, { id: l.id, x: l.x, y: l.y, tx: l.tuer ? l.tuer[0] : l.x, ty: l.tuer ? l.tuer[1] : l.y });
       this.runde = null; this.zuletzt = null; this.nr = 0; this.heute = new Map();   // „Kiosk|Tag“ → Runden
       this.z = { runden: 0, abgewiesen: 0, uebergeben: 0, lohn_pf: 0, gekuerzt_pf: 0, zu_spaet: 0, aufgegeben: 0, fertig: 0, abgebrochen: 0 };
@@ -100,6 +102,8 @@
       // Gewahrsam und Festnahme (am Zähler: auch eine Festnahme, deren Gewahrsam schon vorbei ist – LA7), Pleite des Kiosks
       if (this.gewahrsam()) return this._ende('gewahrsam');
       if (this.festnahmen() !== X.festn0) return this._ende('festnahme');
+      // eine Tätigkeit zur Zeit, auch umgekehrt (E4): beginnt eine Schicht, ein Tagelohn, die Musik oder ein Telefon-Auftrag, gehen die Päckchen zurück
+      if (this.beschaeftigt()) return this._ende('andere_taetigkeit');
       { const s = this.b && this.b.S && this.b.S.get(X.kiosk); if ((s && s.stand !== 'offen') || !this.w.laeden.has(X.kiosk)) return this._ende('kiosk_weg'); }
       const t = this.jetzt(); if (t > X.bis_t) { this.z.zu_spaet++; return this._ende('zu_spaet'); }
       const z = X.ziele[X.i], A = this.auto(), p = this._spieler(); if (!p || !z) return;
@@ -115,12 +119,10 @@
     pruefe() { const X = this.runde; return { runde_kaputt: X && (X.i !== X.geschafft || X.i >= X.ziele.length || X.lohn_pf > X.ziele.slice(0, X.i).reduce((a, _, i) => a + lohn_pf(i, this.R), 0)) ? 1 : 0 }; }
     zustand() {
       const z = Object.values(this.z), X = this.runde; z.push(X ? 1 : 0); if (X) z.push(X.nr, +String(X.kiosk).replace(/\D/g, ''), X.tag, X.i, X.geschafft, X.lohn_pf, X.seit, X.bis_t, X.festn0);
-      for (const [k, n] of [...this.heute.entries()].sort()) z.push(+k.split('|')[1], n); return z;
+      for (const [k, n] of [...this.heute.entries()].sort()) { const [ki, tg] = k.split('|'); z.push(+String(ki).replace(/\D/g, ''), +tg, n); } return z;
     }
   }
 
-  // Haustüren der Wohnhäuser als Liste [[haus, x, y], …] aus den Daten (für Prüfungen ohne D.k3ku; welt3.py rechnet dasselbe in Python)
-  const tueren_aus = (haeuser, gehwege) => { const T = (gehwege && gehwege.tueren) || {}, P = (gehwege && gehwege.punkte) || [], r = []; for (const h of haeuser || []) if (h.b > 0 && T[h.id] !== undefined && P[T[h.id]]) r.push([h.id, P[T[h.id]][0], P[T[h.id]][1]]); return r; };
   const KU = { Kurier, REGELN, lohn_pf, frist_s, wurf, tueren_aus };
   if (typeof module !== 'undefined' && module.exports) module.exports = KU; else wurzel.K3 = Object.assign(wurzel.K3 || {}, { Kurier3: KU });
 })(typeof window !== 'undefined' ? window : globalThis);

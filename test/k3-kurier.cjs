@@ -111,8 +111,12 @@ const schritte = (T, n = 2) => { for (let i = 0; i < n; i++) T.W.schritt(); };
       if (n !== SOLL.runden_tag) f.push(n + ' Runden am Tag statt ' + SOLL.runden_tag);
       const K2 = KIOSK.find(l => l.id !== L.id && T.w.offen(T.w.laeden.get(l.id), Math.floor(T.W.uhr.t / TAG), (T.W.uhr.t % TAG) / 60)); if (K2) { an(T.W, tuer(K2)); const r = T.k.annehmen(K2.id); if (!ok(r)) f.push('anderer Kiosk am selben Tag: ' + grund(r)); else T.k.aufgeben(); an(T.W, tuer(L)); }
       T.W.uhr.t = (Math.floor(T.W.uhr.t / TAG) + 1) * TAG + 10 * 3600; schritte(T); an(T.W, tuer(L)); const r = T.k.annehmen(L.id); if (!ok(r)) f.push('nächster Tag: ' + grund(r)); }
+    // Lauf 19 (E4): beginnt während der Runde eine andere Tätigkeit (Schicht, Tagelohn, Musik, Telefon-Auftrag), endet die Runde – kein Lohn danach (eine Tätigkeit zur Zeit, beide Richtungen)
+    for (const bz of ['schicht', 'tagelohn', 'musik', 'auftrag']) { const T = welt(), q = starte(T); if (!ok(q.r)) { f.push('Fall leer: Runde (' + bz + ')'); continue; }
+      T.zs.besch = bz; schritte(T); const z = q.R.ziele[0]; an(T.W, [z.x, z.y]); const v0 = bar(T.g).s; schritte(T); T.zs.besch = null; schritte(T);
+      if (T.k.runde || bar(T.g).s !== v0 || !T.k.zuletzt || T.k.zuletzt.ende !== 'andere_taetigkeit') f.push(bz + ' während der Runde: Runde ' + (T.k.runde ? 'läuft' : 'zu Ende') + ', +' + (bar(T.g).s - v0) + ', Ende ' + JSON.stringify(T.k.zuletzt && T.k.zuletzt.ende)); }
   } catch (e) { f.push('ABSTURZ ' + String(e && e.message || e).split('\n')[0]); }
-  pruef(PRUEF[1], !f.length, 'nicht gesucht, im Gewahrsam, als Fahrgast, drinnen, bei Schicht, Tagelohn, Musik, Telefon-Auftrag; eine Runde zur Zeit; höchstens 3 je Kiosk und Tag' + fehlerAus(f));
+  pruef(PRUEF[1], !f.length, 'nicht gesucht, im Gewahrsam, als Fahrgast, drinnen, bei Schicht, Tagelohn, Musik, Telefon-Auftrag; eine Runde zur Zeit; höchstens 3 je Kiosk und Tag; beginnt eine andere Tätigkeit, endet die Runde' + fehlerAus(f));
 }
 
 // ---------- K3 Übergabe und Lohn ----------
@@ -189,7 +193,9 @@ const schritte = (T, n = 2) => { for (let i = 0; i < n; i++) T.W.schritt(); };
   try {
     // Pleite des Kiosks während der Runde: Runde zu Ende, nichts mehr bezahlt
     { const T = welt(), q = starte(T); const p = T.b.pleite_erzwingen(q.L.id); if (!ok(p)) f.push('Fall leer: Pleite nicht erzwungen ' + JSON.stringify(p)); else { schritte(T); const z = q.R.ziele[0]; an(T.W, [z.x, z.y]); const v0 = bar(T.g).s; schritte(T);
-      if (T.k.runde || bar(T.g).s !== v0 || !T.k.zuletzt || T.k.zuletzt.ende !== 'kiosk_weg') f.push('Pleite: ' + JSON.stringify(T.k.zuletzt)); } }
+      if (T.k.runde || bar(T.g).s !== v0 || !T.k.zuletzt || T.k.zuletzt.ende !== 'kiosk_weg') f.push('Pleite: ' + JSON.stringify(T.k.zuletzt));
+      // Lauf 19: am pleiten Kiosk beginnt keine neue Runde (Grund „zu“; die Pleite nimmt dem Laden auch die Öffnungszeiten – betriebe.js L.auf = null)
+      an(T.W, tuer(q.L)); { const r = T.k.annehmen(q.L.id); if (grund(r) !== 'zu' || T.k.runde) f.push('Annehmen am pleiten Kiosk: ' + grund(r)); } } }
     // Ladenschluss während der Runde: die Päckchen sind unterwegs, die Runde läuft weiter
     { const T = welt(), q = starte(T), L = T.w.laeden.get(q.L.id); let t = T.W.uhr.t; const tag = Math.floor(t / TAG); let n = 0;
       while (T.w.offen(L, tag, (T.W.uhr.t - tag * TAG) / 60) && n++ < 2000) T.W.uhr.t += 600;
@@ -226,6 +232,15 @@ const schritte = (T, n = 2) => { for (let i = 0; i < n; i++) T.W.schritt(); };
     // zwei gleiche Welten mit Runde: gleiche Prüfsumme; Runde ändert die Prüfsumme
     const C = welt(), D = welt(), E = welt(); starte(C); starte(D); schritte(C, 5); schritte(D, 5); schritte(E, 5); ps = C.W.pruefsumme();
     if (ps !== D.W.pruefsumme()) f.push('zwei gleiche Welten, andere Prüfsumme'); if (ps === E.W.pruefsumme()) f.push('Prüfsumme sieht die Runde nicht');
+    // Lauf 19: Runde an einem anderen Kiosk → andere Prüfsumme; nach dem Aufgeben an verschiedenen Kiosken (heute je Kiosk verbraucht) → andere Prüfsumme
+    { const P = welt(), Q = welt(), L1 = offenerKiosk(P), L2 = KIOSK.find(l => l.id !== L1.id && P.w.offen(P.w.laeden.get(l.id), Math.floor(P.W.uhr.t / TAG), (P.W.uhr.t % TAG) / 60) && P.k.angebot && (an(P.W, tuer(l)), ok(P.k.angebot(l.id))));
+      if (!L2) f.push('Fall leer: zweiter offener Kiosk'); else {
+        an(P.W, tuer(L1)); an(Q.W, tuer(L2)); const r1 = P.k.annehmen(L1.id), r2 = Q.k.annehmen(L2.id); an(P.W, [0, 0]); an(Q.W, [0, 0]); schritte(P, 2); schritte(Q, 2);
+        if (!ok(r1) || !ok(r2)) f.push('Fall leer: Runden ' + grund(r1) + '/' + grund(r2)); else { if (P.W.pruefsumme() === Q.W.pruefsumme()) f.push('Runde an anderem Kiosk, gleiche Prüfsumme');
+          P.k.aufgeben(); Q.k.aufgeben(); schritte(P, 2); schritte(Q, 2); if (P.W.pruefsumme() === Q.W.pruefsumme()) f.push('nach dem Aufgeben an anderem Kiosk gleiche Prüfsumme (verbrauchte Runden je Kiosk fehlen)'); } } }
+    // Lauf 19: dieselbe Runde zu anderer Zeit angenommen (gleiche Uhr danach, gleiche Zähler) → andere Prüfsumme (Frist und Beginn der Runde gehören zum Stand)
+    { const P = welt(), Q = welt(), L1 = offenerKiosk(P); an(P.W, tuer(L1)); an(Q.W, tuer(L1)); const r1 = P.k.annehmen(L1.id); schritte(P, 30); schritte(Q, 30); const r2 = Q.k.annehmen(L1.id);
+      if (!ok(r1) || !ok(r2)) f.push('Fall leer: Runden zu anderer Zeit ' + grund(r1) + '/' + grund(r2)); else if (P.W.uhr.t !== Q.W.uhr.t) f.push('Fall leer: Uhren verschieden'); else if (P.W.pruefsumme() === Q.W.pruefsumme()) f.push('Runde zu anderer Zeit, gleiche Prüfsumme'); }
     const za = C.k.zustand(); if (!Array.isArray(za) || za.some(x => typeof x !== 'number' || !isFinite(x))) f.push('zustand() keine Zahlenliste');
     if (!nul(C.k.pruefe())) f.push('pruefe ' + JSON.stringify(C.k.pruefe()));
   } catch (e) { f.push('ABSTURZ ' + String(e && e.message || e).split('\n')[0]); }

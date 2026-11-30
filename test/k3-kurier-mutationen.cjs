@@ -25,7 +25,7 @@ module.exports = [
   ['S beschäftigt egal', K, 'const b = this.beschaeftigt(); if (b) return this._nein(b);', 'const b = null;'],
   ['S zwei Runden zugleich', K, "if (this.runde) return this._nein('laeuft');", ''],
   ['S gesucht egal', K, "if (this.fahndung() >= this.R.gesucht_ab) return this._nein('gesucht');", ''],
-  ['S Pleite egal beim Annehmen', K, "if (s && s.stand !== 'offen') return true; const L = this.w.laeden.get(id)", "const L = this.w.laeden.get(id)"],
+  // „S Pleite egal beim Annehmen“ gleichwertig gestrichen (Lauf 19): die Pleite nimmt dem Laden die Öffnungszeiten (betriebe.js L.auf = null), offen() sagt dann schon „zu“ (K5 prüft den Fall)
   ['S Öffnungszeit egal', K, "return !L || !this.w.offen(L, tag, (t - tag * TAG) / 60); }", "return !L; }"],
   ['S Runden je Tag nicht gezählt', K, "this.heute.set(id + '|' + tag, (this.heute.get(id + '|' + tag) || 0) + 1);", ''],
   ['S nur Tür, nicht Mitte (falsch herum: nur Mitte)', K, 'if (Math.min(this._ab(K.tx, K.ty), this._ab(K.x, K.y)) > this.R.nah_m)', 'if (this._ab(K.x, K.y) > this.R.nah_m)'],
@@ -51,12 +51,16 @@ module.exports = [
   ['L Lohn aus dem Nichts', K, "if (L && b > 0 && this.g.buche(pid, L.kasse, b, 'lohn_ausgleich', { wie: 'nur_sauber' })) {", "if (L && b > 0 && this.g.schoepfe(L.kasse, b, 's', 'auswaerts')) {"],
   ['L Lohn schwarz', K, "if (this.g.buche(L.kasse, 'sp:bar', b, 'kurier', { wie: 'nur_sauber' })) g = b;", "if (this.g.buche_schwarz(L.kasse, 'sp:bar', b, 'kurier')) g = b;"],
   ['L Lohn ohne Kürzung', K, 'b = Math.min(soll, P ? P.s : 0)', 'b = soll'],
-  ['L Lohn bleibt in der Kasse', K, "if (this.g.buche(L.kasse, 'sp:bar', b, 'kurier', { wie: 'nur_sauber' })) g = b;", "g = b;"],
+  ['L Lohn bleibt in der Kasse', K, "if (this.g.buche(L.kasse, 'sp:bar', b, 'kurier', { wie: 'nur_sauber' })) g = b;", "if (true) g = b;"],   // Lauf 19: vorher „g = b;“ – brach die Klammer mit else (Kern lud nicht, F68)
   ['L Aufschlag nach Ziel statt nach geschafften', K, 'const soll = lohn_pf(X.geschafft, this.R)', 'const soll = lohn_pf(X.geschafft + 1, this.R)'],
   // ---- Ereignis, Leute, Zustand ----
   ['E kein Ereignis', K, "welt.ereignisse.melde('job_kurier',", "if (false) welt.ereignisse.melde('job_kurier',"],
   ['E Ereignis 30 s', K, 'ereignis_s: 60', 'ereignis_s: 30'],
   ['E Leute sehen 20 m', N, "job_kurier: { hoeren: 0, sehen: 12,", "job_kurier: { hoeren: 0, sehen: 20,"],
   ['E Leute hören 12 m', N, "job_kurier: { hoeren: 0, sehen: 12,", "job_kurier: { hoeren: 12, sehen: 12,"],
-  ['Zu Prüfsumme ohne Runde', K, 'z.push(X ? 1 : 0); if (X) z.push(X.nr', 'z.push(0); if (false) z.push(X.nr']
+  ['Zu Prüfsumme ohne Runde', K, 'z.push(X ? 1 : 0); if (X) z.push(X.nr', 'z.push(0); if (false) z.push(X.nr'],
+  // ---- Lauf 19 (Fassung 2) ----
+  ['R andere Tätigkeit beendet die Runde nicht', K, "if (this.beschaeftigt()) return this._ende('andere_taetigkeit');", ''],
+  ['Zu verbrauchte Runden ohne Kiosk', K, "z.push(+String(ki).replace(/\\D/g, ''), +tg, n);", 'z.push(+tg, n);'],
+  ['Zu Frist nicht im Stand', K, 'X.lohn_pf, X.seit, X.bis_t, X.festn0);', 'X.lohn_pf, X.festn0);']
 ];

@@ -485,7 +485,7 @@
     const GRUND = { nicht_moeglich: 'hier ist kein Laden', kein_kiosk: 'nur an einem Kiosk', zu_weit: 'zu weit vom Kiosk (höchstens 8 m)', zu: 'der Kiosk hat zu', genug_heute: 'heute schon 3 Runden an diesem Kiosk',
       keine_ziele: 'keine 6 Haustüren bis 400 m', laeuft: 'es läuft schon eine Runde', gewahrsam: 'im Gewahrsam', unterwegs: 'erst aussteigen (Bus, Bahn, Taxi)', drinnen: 'erst rausgehen', gesucht: 'die Polizei sucht dich',
       schicht: 'erst die Schicht beenden', tagelohn: 'erst den Tagelohn beenden', musik: 'erst aufhören zu spielen', auftrag: 'erst den Telefon-Auftrag beenden', keine_runde: 'keine Runde',
-      fertig: 'alle 6 Päckchen abgegeben', zu_spaet: 'zu spät – die übrigen Päckchen gehen zurück', aufgegeben: 'aufgegeben', festnahme: 'festgenommen', kiosk_weg: 'der Kiosk ist pleite' };
+      fertig: 'alle 6 Päckchen abgegeben', zu_spaet: 'zu spät – die übrigen Päckchen gehen zurück', aufgegeben: 'aufgegeben', festnahme: 'festgenommen', kiosk_weg: 'der Kiosk ist pleite', andere_taetigkeit: 'eine andere Tätigkeit begonnen – die Päckchen gehen zurück' };
     const echt = t => Math.max(0, Math.round(t / W.uhr.tempo));
     const kioskHier = () => { const p = W.spieler; let b = null, bd = Infinity; for (const l of D.k3w.laeden) if (l.art === ku.R.art) { const q = l.tuer || [l.x, l.y], d = Math.min(Math.hypot(q[0] - p.x, q[1] - p.y), Math.hypot(l.x - p.x, l.y - p.y)); if (d < bd) { bd = d; b = l; } } return b && bd <= ku.R.nah_m ? b : null; };
     const zl = document.createElement('div'); zl.className = 'zettel'; zl.style.cssText = 'left:12px;bottom:820px;display:none;max-width:340px;font-size:12px;white-space:pre-line'; zl.id = 'kurierzettel'; document.body.appendChild(zl);

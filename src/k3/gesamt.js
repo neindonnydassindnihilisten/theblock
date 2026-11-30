@@ -186,11 +186,14 @@
       W.melde_an('rausch', 'folgen', T.Ra); T.Ra.verbinde(W);
     }
     // Paket A7a (Lauf 18, 30.11.2026, Auftrag 2026-11-30-0108-ausbau-a): Kurier vom Kiosk – Haustüren aus D.k3ku, eine Tätigkeit zur Zeit (Schicht, Tagelohn, Musik, Telefon-Auftrag), Festnahme am Zähler der Polizei II
+    // Lauf 19 (Auftrag 2026-11-30-0558-ausbau-a): eigene Zeilen statt wörtlicher Wiederholung der Telefon-Stelle (deren Gegenproben fanden ihre Stelle zweimal, LA18); geprüft in test/k3-kurier-gesamt.cjs
     if (T.Wi && M.KU && hat('kurier') && D.k3ku) {
-      T.Ku = new M.KU.Kurier({ wirtschaft: T.Wi, geld: G, betriebe: T.Be || null, laeden: D.k3w.laeden, tueren: D.k3ku.tueren, saat: o.saat ?? 1,
-        fahndung: stufe, gewahrsam: () => !!(T.Q && T.Q.gewahrsam), drin: () => !!(T.Q && T.Q.drin), festnahmen: () => (T.Q ? T.Q.z.festnahmen || 0 : 0),
-        auto: () => (T.auto ? { id: T.auto.id, v: Math.abs(T.auto.v || 0) } : null), unterwegs: () => !!((T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt) || (T.TX && T.TX.fahrt)),
-        beschaeftigt: () => (T.Ar && T.Ar.schicht ? 'schicht' : T.Kk && T.Kk.tagelohn ? 'tagelohn' : T.Kk && T.Kk.musik ? 'musik' : T.Tf && T.Tf.auftrag ? 'auftrag' : null) });
+      const kugewahrsam = () => !!(T.Q && T.Q.gewahrsam), kudrin = () => !!(T.Q && T.Q.drin);
+      T.Ku = new M.KU.Kurier({ wirtschaft: T.Wi, geld: G, betriebe: T.Be || null, laeden: D.k3w.laeden, tueren: D.k3ku.tueren, saat: o.saat ?? 1, fahndung: stufe,
+        gewahrsam: kugewahrsam, drin: kudrin, festnahmen: () => (T.Q ? (T.Q.z.festnahmen || 0) : 0),
+        auto: () => (T.auto ? { v: Math.abs(T.auto.v || 0), id: T.auto.id } : null),
+        unterwegs: () => !!((T.TX && T.TX.fahrt) || (T.MT && T.MT.fahrt) || (T.MB && T.MB.fahrt)),
+        beschaeftigt: () => ((T.Ar && T.Ar.schicht) ? 'schicht' : (T.Kk && T.Kk.tagelohn) ? 'tagelohn' : (T.Kk && T.Kk.musik) ? 'musik' : (T.Tf && T.Tf.auftrag) ? 'auftrag' : null) });
       W.melde_an('kurier', 'folgen', T.Ku); T.Ku.verbinde(W);
     }
     // Paket A11a (29.11.2026, Auftrag 2026-11-29-0943-ausbau-a): Speichern und Laden – liest und schreibt die Teile des Spielers dieser Welt; läuft nicht im Spielschritt

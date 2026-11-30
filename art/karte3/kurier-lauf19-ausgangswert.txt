@@ -1,0 +1,4 @@
+=== Prüfung Kurier vom Kiosk A7a (test/k3-kurier.cjs) ===
+  ✗ K2 Sperren – nicht gesucht, im Gewahrsam, als Fahrgast, drinnen, bei Schicht, Tagelohn, Musik, Telefon-Auftrag; eine Runde zur Zeit; höchstens 3 je Kiosk und Tag; beginnt eine andere Tätigkeit, endet die Runde · FEHLER schicht während der Runde: Runde läuft, +1200, Ende null · tagelohn
+  ✗ K7 Unberührt und Gleichlauf – 3 Spieltage ohne Handlung wie ohne Kern; Prüfsumme fest und sieht die Runde · FEHLER nach dem Aufgeben an anderem Kiosk gleiche Prüfsumme (verbrauchte Runden je Kiosk fehlen)
+ERGEBNIS: 5 von 7 Prüfungen
