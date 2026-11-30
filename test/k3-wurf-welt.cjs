@@ -49,7 +49,8 @@ const ROOT = path.join(__dirname, '..');
           const knopf = t => { const k = [...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent.startsWith(t)); if (!k) throw new Error('Knopf fehlt: ' + t); k.click(); return Y.meldung(); };
           Y.Q.gewahrsam = null; Y.Q.drin = null; const tag = Math.floor(W.uhr.t / 86400); W.uhr.t = tag * 86400 + 12 * 3600;
           O.zum = knopf('Zum nächsten Waffenhändler'); __schritt(1 / 30, 2); knopf('200 DM bar dazu'); O.kauf = knopf('Kaufen: Granate'); O.g0 = Y.I ? Y.I.gewicht() : null; O.ent = knopf('Entwickler: je 4 Stück'); O.g1 = Y.I ? Y.I.gewicht() : null;
-          O.wahl = knopf('Wählen: Granate'); O.hin = knopf('Läufer in 10 m vor dich stellen'); const z = X.ziel('granate'); O.ziel = z ? z.m.nr : null; if (z) z.m.v = 0;
+          // Lauf 10: mit der Probe Ermittlung (C10) ist die Granate in der Hand verdächtig – Leute reagieren darauf; erst melden lassen, dann das Ziel stellen (es reagiert nicht mehr), damit der Treffer nach 3 s gemessen wird
+          O.wahl = knopf('Wählen: Granate'); __schritt(1 / 30, 3); O.hin = knopf('Läufer in 10 m vor dich stellen'); const z = X.ziel('granate'); O.ziel = z ? z.m.nr : null; if (z) { z.m.v = 0; if (Y.N && Y.N.r) Y.N.r.delete(z.m.nr); }
           const ev = []; W.ereignisse.hoere(e => ev.push(e.art)); O.wurf = knopf('Werfen'); __schritt(1 / 30, 89); O.vor = z && Y.K.stand(z.m) ? Y.K.stand(z.m).leben : 100; O.ex0 = X.z.explosionen;
           __schritt(1 / 30, 3); O.nach = z && Y.K.stand(z.m) ? Y.K.stand(z.m).lage : 'steht'; O.ex1 = X.z.explosionen; O.ev = ev.slice();
           O.wm = knopf('Wählen: Molli'); const s = W.spieler; s.blick += 0.9; O.w2 = knopf('Werfen'); __schritt(1 / 30, 45); O.feuer = X.feuer.length; __schritt(1 / 30, 30 * 9); O.feuer2 = X.feuer.length;

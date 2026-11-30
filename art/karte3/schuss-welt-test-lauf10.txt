@@ -1,0 +1,8 @@
+Datei: /home/claude/theblock/dist/der-block-karte3-probe-c.html 17.10 MB
+Probelauf Seite: {"summe":491605113,"schuesse":17,"treffer":17,"tot":7,"abgeholt":7,"gekauft":7,"bar":410000,"boersen":3,"leute":0} · Node: {"summe":491605113,"schuesse":17,"treffer":17,"tot":7,"abgeholt":7,"gekauft":7,"bar":410000,"boersen":3,"leute":0}
+Sprungpunkte: Test: Schusswaffen – Hafenkneipe (kaufen, Munition) [Neu zum Testen] · Test: Schusswaffen – Markt (schießen, Schrot nach Abstand, tot) [Neu zum Testen]
+Hafenkneipe: {"zu":"geht nicht: der Laden hat zu","kauf":"Pistole gekauft für 400,00 DM bei L007, mit einer Packung (50 Schuss)","bar":[105000,65000,60500],"mun":[{"mag":12,"vorrat":38},{"mag":12,"vorrat":88}]}
+Markt: {"schuss":"Schrotflinte trifft Läufer 68 (5,0 m): 100 Punkte, Leben 0 – tot, wird nach 60 s abgeholt · Geldbörse fällt: 45,00 DM · Magazin 5, Vorrat 44","stand":{"nr":68,"id":"N0001","leben":0,"max":100,"lage":"tot","haltung":"flieht","kaempft":false,"reich_m":5,"boerse_pf":4500},"liegt":{"da":true,"lage":"tot","weg":0},"abgeholt":false,"fern":"Schrotflinte: Schuss ins Leere (niemand bis 15 m im Zielkegel ohne Wand) · Magazin 4, Vorrat 44","leer":{"mag":0,"vorrat":188},"voll":{"mag":12,"vorrat":176},"faust":{"meldung":"geht nicht: Schusswaffe in der Hand – erst „Waffe weg (Faust)“","schlaege":0}}
+Sperren: {"gew":"geht nicht: du sitzt in Gewahrsam","auto":"geht nicht: nur zu Fuß"}
+Zähler: {"s":{"magazin_ausserhalb":0,"munition_ohne_waffe":0,"munition_krumm":0,"hand_ohne_waffe":0},"k":{"boerse_ohne_opfer":0,"liegt_bewegt":0,"leben_ausserhalb":0},"g":{"negativ":0,"nicht_ganzzahl":0,"konto_schwarz":0,"schwarz_abweichung":0,"sauber_ohne_quelle":0}}
+SCHUSS-WELT: ok

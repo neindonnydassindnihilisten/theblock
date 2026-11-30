@@ -6,11 +6,11 @@
 (function () {
   'use strict';
   const teil = n => { const f = window['__' + n]; return typeof f === 'function' ? f() : null; };
-  const k = teil('k3'), po = teil('polizei'), lb = teil('leben'), nk = teil('nahkampf'), sc = teil('schuss'), iv = teil('inventar'), wi = teil('wirtschaft');
+  const k = teil('k3'), po = teil('polizei'), lb = teil('leben'), nk = teil('nahkampf'), sc = teil('schuss'), iv = teil('inventar'), wi = teil('wirtschaft'), wf = teil('wurf');
   if (!k || !k.W || !po || !po.P || !lb || !lb.L || !nk || !iv || !iv.I || !window.K3 || !window.K3.Ermittlung3) { window.__ermittlung = () => null; return; }
   const W = k.W, P = po.P, Q = lb.Q, L = lb.L, K = nk.K, S = sc ? sc.S : null, I = iv.I;
   const imWagen = () => typeof imAuto !== 'undefined' && !!imAuto;
-  const E = window.K3.Ermittlung3.verknuepfe({ W, P, Q, I, K, S, L, Wi: wi && wi.w, N: nk.N, im_auto: imWagen });
+  const E = window.K3.Ermittlung3.verknuepfe({ W, P, Q, I, K, S, Wf: wf && wf.X, L, Wi: wi && wi.w, N: nk.N, im_auto: imWagen });
   let meldung = '', hier = null;
   const ERG = { nichts: 'nichts gefunden – du kannst gehen', hinweis: 'Werkzeug oder Sturmhaube gefunden – Hinweis in der Akte', festnahme: 'Schusswaffe, Ware oder große Beute gefunden – Festnahme', entzogen: 'aus der Kontrolle entzogen – Fahndung Stufe 1', verdacht: 'verdächtig vor den Augen der Streife – Fahndung Stufe 1', abgebrochen: 'Kontrolle abgebrochen' };
   W.ereignisse.hoere(e => {

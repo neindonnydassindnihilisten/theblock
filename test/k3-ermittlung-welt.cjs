@@ -38,6 +38,7 @@ const SOLL = { laden_s: 3, kontrolle_s: 10 };
           O.pistole = knopf('Entwickler: Pistole in die Hand'); O.hand = X.S.hand(); __schritt(1 / 30, 3); O.pistole_meldung = E.z.verhalten;
           O.weg = knopf('Entwickler: Akte schließen'); O.akte_weg = !E.akte;
           knopf('Zettel Ermittlung an/aus'); O.aus = zl.style.display; knopf('Zettel Ermittlung an/aus'); window.__ermittlungZeichne(); O.an = zl.style.display;
+          O.wurf = !!E.Wf;   // Verknüpfung wie die Prüfung (F58, LC18): auch die Wurfwaffen
           O.pr = Object.assign({}, E.pruefe(), X.Q.pruefe()); return O; }, SOLL);
         console.log('Kiosk:', JSON.stringify(a));
         if (!/Kiosk/.test(a.zum)) f.push('zum Kiosk: ' + a.zum); if (!a.vermummt) f.push('Sturmhaube: ' + a.auf);
@@ -46,6 +47,7 @@ const SOLL = { laden_s: 3, kontrolle_s: 10 };
         if (!a.zettel || !a.zettel.includes('[E]')) f.push('Zettel ohne [E]: ' + a.zettel); if (a.zettel && !/vermummt/.test(a.zettel)) f.push('Beschreibung ohne vermummt (Inventar ohne Polizei I verknüpft?): ' + a.zettel);
         if (!a.kontrolle) f.push('keine Kontrolle nach Sturmhaube ab'); else if (!/Hinweis/.test(a.nach) || !a.kontrolliert) f.push('nach der Kontrolle: ' + a.nach + ', kontrolliert ' + a.kontrolliert);
         if (a.hand !== 'pistole' || !(a.pistole_meldung > a.gemeldet)) f.push('Pistole in der Hand: ' + a.pistole + ' / ' + a.hand + ' / ' + a.pistole_meldung);
+        if (!a.wurf) f.push('Ermittlung ohne Wurfwaffen verknüpft (anders als die Prüfung, F58)');
         if (!a.akte_weg) f.push('Akte schließen: ' + a.weg); if (a.aus !== 'none' || a.an !== 'block') f.push('Zettel an/aus');
         const schlecht = Object.entries(a.pr).filter(e => e[1]); if (schlecht.length) f.push('Zähler: ' + JSON.stringify(schlecht));
       }

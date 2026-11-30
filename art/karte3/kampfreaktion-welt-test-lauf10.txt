@@ -1,0 +1,4 @@
+Datei: /home/claude/theblock/dist/der-block-karte3-probe-c.html 17.10 MB
+Sprungpunkte: Test: Reaktionen – Markt (Zeugen, Panik, Meldung) [Neu zum Testen] · Test: Reaktionen – Kiosk (Polizei schießt ab Stufe 2) [Neu zum Testen]
+Markt: {"arten":[true,true,true],"kv":1,"sch":1,"stufe":2,"m1":"Fahndung: Stufe 2 (6 Punkte)","m2":"Einheit S4 steht 16 m entfernt (Zustand „steht“)","schuesse":1,"dl":15,"ziel":1,"auto":0,"zettel":"Reaktionen (Probe) (Platzhalter)Taten: Körperverletzung 1 · Schüsse 1 · Tötung 0Zeugen (letzte 10 Spielminuten): 5 – melden wollen 0Fahndung: Stufe 2 (6 Punkte) · Melder unterwegs 0Polizei hat dich im Visier: 0 · Schüsse 1, Treffer 1Einheit S4 steht 16 m entfernt (Zustand „steht“)","aus":"none","an":"block","ende":0,"pr":{"ziel_ohne_einheit":0,"boerse_ohne_opfer":0,"liegt_bewegt":0,"leben_ausserhalb":0}}
+KAMPFREAKTION-WELT: ok

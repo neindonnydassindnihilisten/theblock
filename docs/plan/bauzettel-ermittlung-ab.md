@@ -102,6 +102,7 @@ Eigener Agent: 17 Befunde, **12 eigene Varianten – alle grün** (`art/karte3/e
 | 14 | Zeugen-Zuordnung kann eine Sturmhaube allein zum Hinweis machen (bis 60 s um das Verhalten, 8 m) | bleibt **A**: derselbe Mensch stand in dieser Minute vermummt vor demselben Laden – zum Kippen im Kurzstand |
 | 16 | Hinfahren ohne Zeitgrenze | höchstens 180 s (**A**), dann schaut sie, wo sie ist, und gibt auf; Fall „kommt nicht an“ |
 | 17 | Zustand ohne Szenen und Ziel | im Zustand |
+| C9 | Wurfwaffen fehlten (Bauzettel C9: „Verdacht durch eine sichtbare Granate kommt mit der Stufe Ermittlung“; eine Granate in der Tasche war nur ein Hinweis) | Molli und Granate in der Hand: verdächtig; in der Tasche: Fund wie eine Schusswaffe (Festnahme); die Pfandflasche (eine Bierflasche) weder noch (**A**); Fälle in E1 und E4 |
 | v1–v12 | Zuordnung nur nach vorn; Art „verdaechtig“; nur letzte Szene; Fahrgast; neuer Versuch; besucht; neuer Ort beim Schauen; Tempo fehlt; Selbstprüfung Kontrolle; vermummt ohne Beschreibung; Weg der freien Streife; Tod in der Kontrolle | je ein Fall (E1–E5) und je eine Zeile „F3 …“ in `test/k3-ermittlung-mutationen.cjs` (151 Zeilen) |
 - **Prüfung zuerst:** Fassung-3-Prüfung gegen den Kern Fassung 2: **3 von 5** (`art/karte3/ermittlung-ausgangswert-f3.txt`; rot: kommt nicht an, Sturmhaube in 2 s ab, Verdacht ohne Sicht), gegen Fassung 3: 5 von 5 (`art/karte3/ermittlung-test-f3-ohne.txt`). Probe neu: ERMITTLUNG-WELT, INVENTAR-WELT, SZENEN-WELT ok (`art/karte3/ermittlung-welt-test-f3.txt`).
 
