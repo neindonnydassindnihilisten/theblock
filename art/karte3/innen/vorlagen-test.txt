@@ -1,0 +1,42 @@
+OK   V0 Laden aus dem Baukasten unverändert (Lauf 1)
+       alle 27 Felder gleich, neu nur etage, zweck, geschoss, haus_unten, fensterblick
+OK   V1 Daten: Vorlagen, Häuser, Zwecke, Stellflächen, Raumhöhe, Überstand
+       laden-hinterzimmer:L119 (kern, Altstadt): 12 Stellflächen, Höhe 3.40 m, Überstand 0.38 m
+       altbauwohnung:G1511 (altbau, Nordvorstadt): 9 Stellflächen, Höhe 3.42 m, Überstand 0.02 m
+       plattenwohnung:L1758_3 (platte, Platte West): 8 Stellflächen, Höhe 2.50 m, Überstand 0.00 m
+       garage-werkstatt:W1373 (schuppen, Nordvorstadt): 5 Stellflächen, Höhe 3.70 m, Überstand 0.00 m
+       keller:G2721 (altbau, Nordvorstadt): 4 Stellflächen, Höhe 2.30 m, Überstand 0.02 m
+       Laube (nur Vorlage, keine Laube in den Stadtdaten): 24.0 m² mit Freisitz
+OK   V2 Boden: jeder Punkt trägt
+       25836 Bodenproben in 6 Räumen, alle tragen
+OK   V3 Wände und Wege: alles Nötige erreichbar, nichts außerhalb
+       laden-hinterzimmer:L119: 4343 erreichbare Rasterpunkte, 2 Zonen
+       altbauwohnung:G1511: 3743 erreichbare Rasterpunkte, 7 Zonen
+       plattenwohnung:L1758_3: 2986 erreichbare Rasterpunkte, 7 Zonen
+       garage-werkstatt:W1373: 3595 erreichbare Rasterpunkte, 2 Zonen
+       keller:G2721: 6869 erreichbare Rasterpunkte, 4 Zonen
+       laube:probe: 613 erreichbare Rasterpunkte, 2 Zonen
+OK   V4 Hin und zurück mit Schnitt (je 10×)
+       5 Räume mit Schnitt je 10× hinein und hinaus, immer gleich
+OK   V5 Kamera bleibt im Raum
+       1920 Kamerastellungen der Schultersicht, alle im Raum und ≥ 0.45 m von Wänden
+OK   V6 Fensterblick auf die echte Fassade und Straße
+       laden-hinterzimmer:L119 Fenster 0: strasse in 0.6 m, Auge 7.5 m
+       laden-hinterzimmer:L119 Fenster 1: strasse in 0.6 m, Auge 7.5 m
+       altbauwohnung:G1511 Fenster 0: strasse in 0.6 m, Auge 10.3 m
+       altbauwohnung:G1511 Fenster 1: strasse in 0.6 m, Auge 10.3 m
+       altbauwohnung:G1511 Fenster 2: strasse in 0.6 m, Auge 10.3 m
+       altbauwohnung:G1511 Fenster 3: haus in 18.1 m, Auge 10.3 m
+       altbauwohnung:G1511 Fenster 4: haus in 18.0 m, Auge 10.3 m
+       plattenwohnung:L1758_3 Fenster 0: strasse in 7.8 m, Auge 12.8 m
+       plattenwohnung:L1758_3 Fenster 1: strasse in 7.7 m, Auge 12.8 m
+       plattenwohnung:L1758_3 Fenster 2: haus in 73.0 m, Auge 12.8 m
+       plattenwohnung:L1758_3 Fenster 3: haus in 73.0 m, Auge 12.8 m
+       garage-werkstatt:W1373 Fenster 0: haus in 7.2 m, Auge 6.7 m
+       keller:G2721 Fenster 0: strasse in 0.7 m, Auge 5.3 m
+       keller:G2721 Fenster 1: haus in 15.5 m, Auge 5.3 m
+OK   V7 Labor, Growhaus, Versteck von der Straße nicht einsehbar
+       85 Sichtlinien von Fenstern und Eingangstür zu verborgenen Stellflächen, alle durch eine Wand
+OK   V8 Räume und Türen getrennt
+       6 Räume ohne Überdeckung, 6 Türen mindestens 2.6 m auseinander, je Haus höchstens ein Raum mit Schnitt
+ERGEBNIS: 9 von 9 Prüfungen grün

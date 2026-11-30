@@ -196,28 +196,72 @@ def kesselhaus(H, hoehe):
     return raum
 
 
-def laden(H, hoehe):
-    V = json.load(open('daten/innen/laden-hinterzimmer.json')); an = V['anwendung'][0]
-    G = json.load(open('art/karte3/gehwege.json'))
-    k = next(k for k in H['koerper'] if k.get('laden') == an['laden'] and k.get('haus') == an['haus'])
-    poly = Polygon(k['p']); tx, tz = k['tuer']
-    # Kante des Hauses an der Tür und Normale nach außen (geprüft gegen die Kante „tuer“ zum Gehweg in gehwege.json)
-    n = len(k['p']); best = None
+VORLAGEN_SCHNITT = ['laden-hinterzimmer', 'altbauwohnung', 'plattenwohnung', 'garage-werkstatt', 'keller', 'laube']   # AUSBAU-E Nachtarbeit N1: Reihenfolge = Reihenfolge der Räume (Laden bleibt Raum 1)
+SICHT_SPERRT = ('gehweg', 'ecke', 'uebergang')                                    # Gehwegkanten, die als „Straße“ gelten (nicht „tuer“ und nicht „weg“ in Parks und Höfen)
+
+
+def front(k):
+    """Hilfsfunktion: Frontkante des Hauses an der Tür (nächste Kante), Normale nach außen, Länge der Kante."""
+    poly = Polygon(k['p']); tx, tz = k['tuer']; n = len(k['p']); best = None
     for e in range(n):
         A, B = np.array(k['p'][e]), np.array(k['p'][(e + 1) % n]); dd = LineString([A, B]).distance(Point(tx, tz))
         if best is None or dd < best[0]: best = (dd, A, B)
+    assert best[0] < .3, 'Tür liegt nicht auf einer Kante des Hauses (%s)' % k['haus']
     _, A, B = best; u = (B - A) / np.linalg.norm(B - A); nrm = np.array([u[1], -u[0]])
     if poly.contains(Point(tx + nrm[0] * .05, tz + nrm[1] * .05)): nrm = -nrm
-    i = G['tueren'][an['haus']]; kante = next(e for e in G['kanten'] if e[2] == 'tuer' and i in e[:2]); j = kante[1] if kante[0] == i else kante[0]
-    gw = np.array(G['punkte'][j]) - np.array(G['punkte'][i]); assert gw @ nrm > 0, 'Tür zeigt nicht zum Gehweg'
-    tuer = np.array([tx, tz])
-    ev = -nrm; eu = np.array([-ev[1], ev[0]])                                     # Motor: rechts = (−vorn_y, vorn_x); vorn = in den Laden
-    T_ = V['tuer']; uc = (T_['u'][0] + T_['u'][1]) / 2
-    yb = hoehe(*(tuer + nrm * T_['aussen_abstand'])); yr = round(yb + V['hoehe_ueber_tuer'], 2)
+    return best, nrm
+
+
+class Blick:
+    """Fensterblick (architektur.md 5a: „Fensterblick zeigt die echte Straße vor dem Haus“): Strahl von der Fassade nach außen; das Erste, was er trifft –
+    eine Gehwegkante (Straße) oder ein Haus, das in Augenhöhe steht (Haus: Hof, Brandwand, Nachbar) –, sonst frei bis 80 m."""
+    def __init__(self, H, G):
+        self.H = [k for k in H['koerper'] if len(k['p']) > 2]; self.P = [Polygon(k['p']).buffer(0) for k in self.H]
+        self.S = [LineString([G['punkte'][a], G['punkte'][b]]) for a, b, art, *_ in G['kanten'] if art in SICHT_SPERRT]
+        self.tH = shapely.STRtree(self.P); self.tS = shapely.STRtree(self.S)
+    def __call__(self, k, x, z, nx, nz, y):
+        A = Point(x + nx * .05, z + nz * .05); L = LineString([(A.x, A.y), (A.x + nx * 80, A.y + nz * 80)]); best = None
+        for i in self.tS.query(L):
+            q = L.intersection(self.S[i])
+            for g in getattr(q, 'geoms', [q]):
+                if g.is_empty: continue
+                for c in (g.coords if g.geom_type != 'Point' else [g.coords[0]]):
+                    d = math.dist((A.x, A.y), c)
+                    if best is None or d < best[0]: best = (d, 'strasse', c)
+        for i in self.tH.query(L):
+            h = self.H[i]
+            if h is k or not (h['unten'] <= y <= h['oben']) or self.P[i].contains(A): continue
+            q = L.intersection(self.P[i].exterior)
+            for g in getattr(q, 'geoms', [q]):
+                if g.is_empty: continue
+                for c in (g.coords if g.geom_type != 'Point' else [g.coords[0]]):
+                    d = math.dist((A.x, A.y), c)
+                    if best is None or d < best[0]: best = (d, 'haus', c)
+        if best is None: return dict(ziel='frei', zx=R2(A.x + nx * 80), zz=R2(A.y + nz * 80), abstand=80.0)
+        return dict(ziel=best[1], zx=R2(best[2][0]), zz=R2(best[2][1]), abstand=R2(best[0] + .05))
+
+
+def schnitt_raum(V, an, H, hoehe, G, blick):
+    """Baukasten für alle Vorlagen mit Schnitt (Bauzettel Abschnitt 8.3). Rahmen: u längs der Front (von außen gesehen links → rechts), v von der Front ins Haus;
+    die Eingangstür liegt in der Frontwand genau über der Haustür. an = Anwendung auf ein Haus der Karte; an = None: Probe in neutralem Rahmen (Vorlage ohne Ort)."""
+    B_, Tf, d = V['masse']['breite'], V['masse']['tiefe'], V['wand_dicke']; T_ = V['tuer']; uc = (T_['u'][0] + T_['u'][1]) / 2
+    if an is not None:
+        if an.get('laden'): k = next(k for k in H['koerper'] if k.get('laden') == an['laden'] and k.get('haus') == an['haus'])
+        else: k = next(k for k in H['koerper'] if k.get('haus') == an['haus'] and k.get('tuer') and (not an.get('teil') or k.get('teil') == an['teil']))
+        poly = Polygon(k['p']); tx, tz = k['tuer']
+        best, nrm = front(k)
+        # Kante des Hauses an der Tür und Normale nach außen (geprüft gegen die Kante „tuer“ zum Gehweg in gehwege.json)
+        i = G['tueren'][an['haus']]; kante = next(e for e in G['kanten'] if e[2] == 'tuer' and i in e[:2]); j = kante[1] if kante[0] == i else kante[0]
+        gw = np.array(G['punkte'][j]) - np.array(G['punkte'][i]); assert gw @ nrm > 0, 'Tür zeigt nicht zum Gehweg'
+        tuer = np.array([tx, tz]); yb = hoehe(*(tuer + nrm * T_['aussen_abstand'])); gh = (k['oben'] - k['unten']) / max(1, k['stock'])
+    else:
+        k = None; nrm = np.array([0.0, -1.0]); tuer = np.array([uc, 0.0]); yb = 0.0; gh = None
+    ev = -nrm; eu = np.array([-ev[1], ev[0]])                                     # Motor: rechts = (−vorn_y, vorn_x); vorn = in den Raum
+    yr = round(yb + V['hoehe_ueber_tuer'], 2)
+    Hh = round(gh - V['decke_dicke'], 2) if V.get('hoehe') == 'geschoss' else V['masse']['hoehe']
     O = tuer - eu * uc
     W_ = lambda uu, vv: (float(O[0] + eu[0] * uu + ev[0] * vv), float(O[1] + eu[1] * uu + ev[1] * vv))
     q = lambda u0, u1, v0, v1: [W_(u0, v0), W_(u1, v0), W_(u1, v1), W_(u0, v1)]
-    B_, Tf, Hh, d = V['masse']['breite'], V['masse']['tiefe'], V['masse']['hoehe'], V['wand_dicke']
     KOERPER = []; WB = []; OEFF = []
     def wand(u0, u1, v0, v1, loecher_u, y0_, y1_, name):
         """Hilfsfunktion: Wand als Prisma, längs u oder v; Löcher (a, b, y0, y1) entlang der langen Seite."""
@@ -231,8 +275,15 @@ def laden(H, hoehe):
     wand(-d, B_ + d, Tf, Tf + d, [], 0, Hh, '[Wand]')
     wand(-d, 0, 0, Tf, [], 0, Hh, '[Wand]'); wand(B_, B_ + d, 0, Tf, [], 0, Hh, '[Wand]')
     for iw in V['innenwaende']:
-        t = iw['tuer']; wand(iw['u'][0], iw['u'][1], iw['v'] - .06, iw['v'] + .06, [(t['u'][0], t['u'][1], 0, t['y'][1])], 0, Hh, '[Trennwand]')
-        OEFF.append(dict(id=iw['id'] + '_tuer', art='tuer_innen', name=t['name'], a=[R2(v) for v in W_(t['u'][0], iw['v'])], b=[R2(v) for v in W_(t['u'][1], iw['v'])], y0=yr, y1=R2(yr + t['y'][1]), n=[R2(-ev[0]), R2(-ev[1])], dicke=.12))
+        tl = iw['tueren'] if 'tueren' in iw else [iw['tuer']] if 'tuer' in iw else []
+        if 'v' in iw and not isinstance(iw['v'], list):                          # quer: v fest, längs u (Tür-Lage in u)
+            wand(iw['u'][0], iw['u'][1], iw['v'] - .06, iw['v'] + .06, [(t['u'][0], t['u'][1], 0, t['y'][1]) for t in tl], 0, Hh, '[Trennwand]')
+            for n_, t in enumerate(tl):
+                OEFF.append(dict(id=iw['id'] + '_tuer' + ('' if n_ == 0 else str(n_ + 1)), art='tuer_innen', name=t['name'], a=[R2(v) for v in W_(t['u'][0], iw['v'])], b=[R2(v) for v in W_(t['u'][1], iw['v'])], y0=yr, y1=R2(yr + t['y'][1]), n=[R2(-ev[0]), R2(-ev[1])], dicke=.12))
+        else:                                                                       # längs: u fest, längs v (Tür-Lage in v)
+            wand(iw['u'] - .06, iw['u'] + .06, iw['v'][0], iw['v'][1], [(t['v'][0], t['v'][1], 0, t['y'][1]) for t in tl], 0, Hh, '[Trennwand]')
+            for n_, t in enumerate(tl):
+                OEFF.append(dict(id=iw['id'] + '_tuer' + ('' if n_ == 0 else str(n_ + 1)), art='tuer_innen', name=t['name'], a=[R2(v) for v in W_(iw['u'], t['v'][0])], b=[R2(v) for v in W_(iw['u'], t['v'][1])], y0=yr, y1=R2(yr + t['y'][1]), n=[R2(-eu[0]), R2(-eu[1])], dicke=.12))
     for m_ in V['moebel']:
         prisma(KOERPER, q(m_['u'][0], m_['u'][1], m_['v'][0], m_['v'][1]), yr + m_['y'][0], yr + m_['y'][1], 'moebel', m_['name'], ebene=0)
     STELL = []
@@ -240,21 +291,55 @@ def laden(H, hoehe):
         STELL.append(dict(id=s_['id'], zweck=s_['zweck'], name=s_['name'], ebene=0, zone=s_['zone'], y=R2(yr + s_.get('y', 0)), p=[[R2(x), R2(z)] for x, z in q(s_['u'][0], s_['u'][1], s_['v'][0], s_['v'][1])],
                           **({'auf': s_['auf']} if s_.get('auf') else {}), **({'unter': s_['unter']} if s_.get('unter') else {}), **({'in': s_['in']} if s_.get('in') else {})))
     innen_tuer = np.array(W_(uc, 0)); innen = innen_tuer + ev * T_['innen_abstand']; aus = tuer + nrm * T_['aussen_abstand']
-    TUER = dict(id=T_['id'], art='schnitt', name=T_['name'], x=R2(tx), z=R2(tz), n=[R2(nrm[0]), R2(nrm[1])], breite=R2(T_['u'][1] - T_['u'][0]),
+    TUER = dict(id=T_['id'], art='schnitt', name=T_['name'], x=R2(tuer[0]), z=R2(tuer[1]), n=[R2(nrm[0]), R2(nrm[1])], breite=R2(T_['u'][1] - T_['u'][0]),
                 innen_tuer=dict(x=R2(innen_tuer[0]), z=R2(innen_tuer[1]), y=yr),
                 aussen=dict(x=R2(aus[0]), z=R2(aus[1]), y=R2(yb), blick=R2(math.atan2(nrm[0], -nrm[1]))),
                 innen=dict(x=R2(innen[0]), z=R2(innen[1]), y=yr, blick=R2(math.atan2(ev[0], -ev[1]))))
     umr = q(0, B_, 0, Tf)
-    # Maße des Hauses an der Tür: Breite = Länge der Frontkante, Tiefe = Ausdehnung des Grundrisses gegen die Normale
-    pr = [float((np.array(c) - tuer) @ ev) for c in k['p']]
-    hausmasse = dict(breite=R2(float(np.linalg.norm(best[2] - best[1]))), tiefe=R2(max(pr) - min(pr)))
-    zonen = [dict(id=z_['id'], name=z_['name'], p=[[R2(x), R2(zz)] for x, zz in q(0, B_, z_['v'][0], z_['v'][1])]) for z_ in V['zonen']]
-    blind = [dict(name=b_['name'], p=[[R2(x), R2(z)] for x, z in q(b_['u'][0], b_['u'][1], 0, .03)], y0=R2(yr + b_['y'][0]), y1=R2(yr + b_['y'][1])) for b_ in V['blinde_fenster']]
-    return dict(id=V['id'] + ':' + an['laden'], vorlage_id=V['id'], name=V['name'], laden=an['laden'], laden_name=k.get('laden_name'), haus=an['haus'], art='schnitt', vorlage=True,
+    if k is not None:
+        # Maße des Hauses an der Tür: Breite = Länge der Frontkante, Tiefe = Ausdehnung des Grundrisses gegen die Normale
+        pr = [float((np.array(c) - tuer) @ ev) for c in k['p']]
+        hausmasse = dict(breite=R2(float(np.linalg.norm(best[2] - best[1]))), tiefe=R2(max(pr) - min(pr)))
+    zonen = [dict(id=z_['id'], name=z_['name'], p=[[R2(x), R2(zz)] for x, zz in q(*(z_.get('u', [0, B_]) + z_['v']))]) for z_ in V['zonen']]
+    def fenster_q(b_):
+        w = b_.get('wand', 'vorn'); t = b_.get('u', b_.get('v'))
+        return {'vorn': lambda: q(t[0], t[1], 0, .03), 'hinten': lambda: q(t[0], t[1], Tf - .03, Tf), 'links': lambda: q(0, .03, t[0], t[1]), 'rechts': lambda: q(B_ - .03, B_, t[0], t[1])}[w]()
+    blind = [dict(name=b_['name'], p=[[R2(x), R2(z)] for x, z in fenster_q(b_)], y0=R2(yr + b_['y'][0]), y1=R2(yr + b_['y'][1])) for b_ in V['blinde_fenster']]
+    raum = dict(id=V['id'] + ':' + (an.get('laden') or an['haus'] if an else 'probe'), vorlage_id=V['id'], name=V['name'], laden=an.get('laden') if an else None, laden_name=k.get('laden_name') if k else None, haus=an['haus'] if an else None, art='schnitt', vorlage=True,
                 umriss=[[R2(x), R2(z)] for x, z in umr], y0=yr, y_unten=yr, dach=R2(yr + Hh), decke=dict(p=[[R2(x), R2(z)] for x, z in q(-d, B_ + d, -d, Tf + d)], y0=R2(yr + Hh), y1=R2(yr + Hh + .1)),
-                ebenen=[dict(n=0, name='[Laden]', y=yr)], boeden=[dict(ebene=0, p=[[R2(x), R2(z)] for x, z in umr], y=yr)], treppen=[], koerper=KOERPER, waende_frei=WB, oeffnungen=OEFF,
-                stellflaechen=STELL, tueren=[TUER], zonen=zonen, blinde_fenster=blind, masse=V['masse'], hausmasse=hausmasse, haus_p=k['p'],
+                ebenen=[dict(n=0, name=V.get('ebene_name', '[Laden]'), y=yr)], boeden=[dict(ebene=0, p=[[R2(x), R2(z)] for x, z in umr], y=yr)], treppen=[], koerper=KOERPER, waende_frei=WB, oeffnungen=OEFF,
+                stellflaechen=STELL, tueren=[TUER], zonen=zonen, blinde_fenster=blind, masse=V['masse'], **({'hausmasse': hausmasse, 'haus_p': k['p']} if k is not None else {}),
                 rahmen=dict(O=[R2(v) for v in O], u=[R2(v) for v in eu], v=[R2(v) for v in ev]))
+    if an is None: raum['probe'] = True
+    # AUSBAU-E Nachtarbeit N1: Fensterblick als Daten (je blindes Fenster: Punkt auf der echten Fassade, Augenhöhe des Geschosses, Richtung, was davor liegt)
+    et = V.get('etage', 0); raum['etage'] = et; raum['zweck'] = V.get('zweck')
+    if k is not None:
+        raum['geschoss'] = R2(gh); raum['haus_unten'] = R2(k['unten'])
+        ay = k['unten'] + (V['augen_keller'] if et < 0 else et * gh + V['augen_ueber_boden'])
+        FB = []
+        for b_ in V['blinde_fenster']:
+            w = b_.get('wand', 'vorn'); t = b_.get('u', b_.get('v')); m = (t[0] + t[1]) / 2
+            fx, fz = {'vorn': lambda: W_(m, 0), 'hinten': lambda: W_(m, Tf), 'links': lambda: W_(0, m), 'rechts': lambda: W_(B_, m)}[w]()
+            nn = {'vorn': -ev, 'hinten': ev, 'links': -eu, 'rechts': eu}[w]
+            # Punkt genau auf der Fassade: wo die Linie durch das Fenster (längs der Normalen) den Umriss des Hauses schneidet (der Raum kann bis 0,3 m kürzer sein als das Haus)
+            sch = LineString([(fx - nn[0] * .5, fz - nn[1] * .5), (fx + nn[0] * .5, fz + nn[1] * .5)]).intersection(Polygon(k['p']).exterior)
+            pk = [c for g in getattr(sch, 'geoms', [sch]) if not g.is_empty for c in g.coords]
+            if pk: fx, fz = min(pk, key=lambda c: math.dist(c, (fx, fz)))
+            FB.append(dict(wand=w, x=R2(fx), z=R2(fz), y=R2(ay), n=[R2(nn[0]), R2(nn[1])], **blick(k, fx, fz, float(nn[0]), float(nn[1]), ay)))
+        raum['fensterblick'] = FB
+    return raum
+
+
+def vorlagen(H, hoehe):
+    """Alle Vorlagen mit Schnitt: je Anwendung ein Raum (in der Welt), ohne Anwendung eine Probe im neutralen Rahmen."""
+    G = json.load(open('art/karte3/gehwege.json')); blick = Blick(H, G); R = []; PR = []
+    for vid in VORLAGEN_SCHNITT:
+        V = json.load(open('daten/innen/%s.json' % vid))
+        V.setdefault('augen_ueber_boden', 1.5); V.setdefault('augen_keller', 0.3); V.setdefault('decke_dicke', 0.3)
+        if V.get('anwendung'):
+            for an in V['anwendung']: R.append(schnitt_raum(V, an, H, hoehe, G, blick))
+        else: PR.append(schnitt_raum(V, None, H, hoehe, G, blick))
+    return R, PR
 
 
 def sprungpunkte(R):
@@ -284,9 +369,10 @@ if __name__ == '__main__':
     a = sys.argv[1:]; aus = a[a.index('--aus') + 1] if '--aus' in a else 'art/karte3/innen/innen-daten.json'
     hp = next((x for x in a if not x.startswith('--') and x != aus), 'art/karte3/stadt-haeuser/haeuser.json')
     H = json.load(open(hp)); hoehe = gelaende()
-    R = [kesselhaus(H, hoehe), laden(H, hoehe)]
+    VR, PROBEN = vorlagen(H, hoehe)
+    R = [kesselhaus(H, hoehe)] + VR
     import hashlib
-    q = {f: hashlib.sha1(open(f, 'rb').read()).hexdigest()[:12] for f in ('daten/innen/kesselhaus.json', 'daten/innen/laden-hinterzimmer.json', hp, 'art/karte3/gehwege.json', 'art/karte3/l3/hoehe.npy')}
-    D = dict(version=1, hinweis='AUSBAU-E: erzeugt von tools/karte3/innen_daten.py – nicht von Hand ändern', quelle=q, schnitt_ueber=2.6, raeume=R, orte=sprungpunkte(R))
+    q = {f: hashlib.sha1(open(f, 'rb').read()).hexdigest()[:12] for f in ['daten/innen/kesselhaus.json'] + ['daten/innen/%s.json' % v for v in VORLAGEN_SCHNITT] + [hp, 'art/karte3/gehwege.json', 'art/karte3/l3/hoehe.npy']}
+    D = dict(version=1, hinweis='AUSBAU-E: erzeugt von tools/karte3/innen_daten.py – nicht von Hand ändern', quelle=q, schnitt_ueber=2.6, raeume=R, orte=sprungpunkte(R), proben=PROBEN)
     os.makedirs(os.path.dirname(aus), exist_ok=True); json.dump(D, open(aus, 'w'), ensure_ascii=False, separators=(',', ':'))
     print(aus, '·', ', '.join('%s (%s): %d Körper, %d Stellflächen, Boden %.2f m' % (r['id'], r['art'], len(r['koerper']), len(r['stellflaechen']), r['y0']) for r in R))

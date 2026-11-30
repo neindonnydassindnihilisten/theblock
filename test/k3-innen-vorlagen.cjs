@@ -11,7 +11,7 @@ const DATEI = opt('--daten') || path.join(ROOT, 'art/karte3/innen/innen-daten.js
 const lies = p => JSON.parse(fs.readFileSync(p, 'utf8'));
 // ---------- Sollwerte (eigene Tabelle, F66; Quellen im Bauzettel Abschnitt 8) ----------
 const SOLL = { r_figur: 0.38, wand_plus: 0.2, stufe_hoch: 0.6, absturz: 1.5, raster_boden: 0.25, raster_weg: 0.1, schritt_m: 0.05, dt: 1 / 30, wiederholungen: 10, tuer_aussen_m: 1.6,
-  fassade_m: 0.3, augen_ueber_boden: 1.5, augen_keller: 0.3, gehweg_m: 1.0, blick_weit_m: 80, abstand_tueren: 2 * 1.3, kamera_wand: 0.45, laube_max_m2: 24,
+  fassade_m: 0.05, fenster_fassade_m: 0.3, fenster_frei_m: 2.0, augen_ueber_boden: 1.5, augen_keller: 0.3, gehweg_m: 1.0, blick_weit_m: 80, abstand_tueren: 2 * 1.3, kamera_wand: 0.45, laube_max_m2: 24,
   decke_dicke: 0.3,                       // Raumhöhe = Geschosshöhe − 0,3 m (Decke und Fußboden)
   neue_schluessel_laden: ['fensterblick', 'etage', 'geschoss', 'haus_unten', 'zweck', 'ueberstand'] };   // V0: nur diese Felder dürfen am Laden neu sein
 // Je Vorlage: Pflicht-Zwecke (immobilien.md 4–6, architektur.md 5a), erlaubter Überstand über den Hausgrundriss, ob sie auf ein Haus der Karte gesetzt sein muss,
@@ -200,14 +200,15 @@ function gang(W, r) {        // wie test/k3-innen.cjs laufHin: von 3 m vor der T
       if (randAbst(b.x, b.z, k.p) > SOLL.fassade_m) f.push(nm + ': nicht auf der Fassade (' + randAbst(b.x, b.z, k.p).toFixed(2) + ' m)');
       if (imPoly(b.x + b.n[0] * .5, b.z + b.n[1] * .5, k.p) || !imPoly(b.x - b.n[0] * .5, b.z - b.n[1] * .5, k.p)) f.push(nm + ': Richtung zeigt nicht nach außen');
       if (Math.abs(b.y - soll_y) > .02) f.push(nm + ': Augenhöhe ' + b.y + ' statt ' + soll_y.toFixed(2));
-      const fe = (r.blinde_fenster || [])[i]; if (fe) { const [fx, fz] = mitte(fe.p); if (Math.hypot(fx - b.x, fz - b.z) > 0.1) f.push(nm + ': Fassadenpunkt ' + Math.hypot(fx - b.x, fz - b.z).toFixed(2) + ' m neben dem Fenster im Raum'); }
+      const fe = (r.blinde_fenster || [])[i]; if (fe) { const [fx, fz] = mitte(fe.p); if (Math.hypot(fx - b.x, fz - b.z) > SOLL.fenster_fassade_m) f.push(nm + ': Fassadenpunkt ' + Math.hypot(fx - b.x, fz - b.z).toFixed(2) + ' m neben dem Fenster im Raum'); }
       const A = [b.x + b.n[0] * .05, b.z + b.n[1] * .05], Z = [b.zx, b.zz], l = Math.hypot(Z[0] - A[0], Z[1] - A[1]);
-      if (b.ziel === 'strasse' || b.ziel === 'hof') { if ((Z[0] - b.x) * b.n[0] + (Z[1] - b.z) * b.n[1] < l * .99) f.push(nm + ': Ziel liegt nicht vor dem Fenster'); if (Math.abs(l + .05 - b.abstand) > .1) f.push(nm + ': Abstand ' + b.abstand + ' passt nicht'); }
-      const haeuserDazwischen = HAEUSER.filter(h => h !== k && !imPoly(A[0], A[1], h.p) && h.p.length > 2 && linieDurchPoly(A, [A[0] + (Z[0] - A[0]) * .98, A[1] + (Z[1] - A[1]) * .98], h.p));
+      if (b.ziel === 'strasse' || b.ziel === 'haus') { if ((Z[0] - b.x) * b.n[0] + (Z[1] - b.z) * b.n[1] < l * .99) f.push(nm + ': Ziel liegt nicht vor dem Fenster'); if (Math.abs(l + .05 - b.abstand) > .1) f.push(nm + ': Abstand ' + b.abstand + ' passt nicht'); }
+      const haeuserDazwischen = HAEUSER.filter(h => h !== k && h.unten <= b.y && h.oben >= b.y && !imPoly(A[0], A[1], h.p) && h.p.length > 2 && linieDurchPoly(A, [A[0] + (Z[0] - A[0]) * .98, A[1] + (Z[1] - A[1]) * .98], h.p));
       if (b.ziel === 'strasse') { strasse++; if (!GEHWEG.some(([p, q]) => segAbst(Z[0], Z[1], p, q) <= SOLL.gehweg_m)) f.push(nm + ': „Straße“, aber kein Gehweg am Ziel'); if (haeuserDazwischen.length) f.push(nm + ': „Straße“, aber Haus ' + haeuserDazwischen[0].haus + ' davor'); }
-      else if (b.ziel === 'hof') { if (!HAEUSER.some(h => h !== k && randAbst(Z[0], Z[1], h.p) < .05)) f.push(nm + ': „Hof“, aber kein Haus am Ziel'); if (GEHWEG.some(([p, q]) => schnittT(A, Z, p, q) !== null && schnittT(A, Z, p, q) < .98)) f.push(nm + ': „Hof“, aber ein Gehweg davor'); if (haeuserDazwischen.length) f.push(nm + ': „Hof“, aber ein Haus davor'); }
-      else if (b.ziel === 'frei') { const E = [A[0] + b.n[0] * SOLL.blick_weit_m, A[1] + b.n[1] * SOLL.blick_weit_m]; if (GEHWEG.some(([p, q]) => kreuzt(A, E, p, q)) || HAEUSER.some(h => h !== k && !imPoly(A[0], A[1], h.p) && linieDurchPoly(A, E, h.p))) f.push(nm + ': „frei“, aber etwas im Blick'); }
+      else if (b.ziel === 'haus') { if (!HAEUSER.some(h => h !== k && h.unten <= b.y && h.oben >= b.y && randAbst(Z[0], Z[1], h.p) < .05)) f.push(nm + ': „Haus“, aber kein Haus in Augenhöhe am Ziel'); if (GEHWEG.some(([p, q]) => schnittT(A, Z, p, q) !== null && schnittT(A, Z, p, q) < .98)) f.push(nm + ': „Haus“, aber ein Gehweg davor'); if (haeuserDazwischen.length) f.push(nm + ': „Haus“, aber ein Haus davor'); }
+      else if (b.ziel === 'frei') { const E = [A[0] + b.n[0] * SOLL.blick_weit_m, A[1] + b.n[1] * SOLL.blick_weit_m]; if (GEHWEG.some(([p, q]) => kreuzt(A, E, p, q)) || HAEUSER.some(h => h !== k && h.unten <= b.y && h.oben >= b.y && !imPoly(A[0], A[1], h.p) && linieDurchPoly(A, E, h.p))) f.push(nm + ': „frei“, aber etwas im Blick'); }
       else f.push(nm + ': Ziel ' + b.ziel + ' unbekannt');
+      if (b.ziel === 'haus' && b.abstand < SOLL.fenster_frei_m) f.push(nm + ': Fenster vor einer Wand (' + b.abstand + ' m bis ' + b.ziel + ')');
       info.push(nm + ': ' + b.ziel + ' in ' + (b.abstand || 0).toFixed(1) + ' m, Auge ' + b.y.toFixed(1) + ' m');
     });
     if (S.strasse && !strasse) f.push(r.id + ': kein Fenster zeigt auf die Straße');
