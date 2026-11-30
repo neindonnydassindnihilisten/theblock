@@ -31,6 +31,10 @@ const SOLL = { dauer: 30 };
           __schritt(1 / 30, 30); O.stehen = m1.v === 0 && m2.v === 0; __schritt(1 / 30, Math.round(SOLL.dauer * 30)); O.ende = !Z.szene; O.flieht = [m1, m2].filter(m => { const r = N.r.get(m.nr); return r && r.art === 'fliehen'; }).length;
           for (const m of [m1, m2]) N.r.delete(m.nr); m1.v = m2.v = 0; m2.e = m1.e; m2.vor = m1.vor; m2.s = Math.max(0, m1.s - 2); m2.seite = m1.seite; nk.tritt_an(m1); __schritt(1 / 30, 2);
           m1.npc.gruppe = 'Kriminelle'; knopf('Entwickler: Handtaschenraub hier'); O.m2 = X.meldung(); __schritt(1 / 30, 3); O.raub_flieht = [m1, m2].filter(m => { const r = N.r.get(m.nr); return r && r.art === 'fliehen'; }).length;
+          // Fassung 5/6: Anlauf – das Opfer 6 m weiter, der Täter rennt hin (3,5 m/s) und reißt bis 2 m die Tasche weg (oder das Opfer entwischt) – in einem Aufruf (LC4)
+          for (const m of [m1, m2]) { N.r.delete(m.nr); } m1.v = m2.v = 0; m2.e = m1.e; m2.vor = m1.vor; m2.s = Math.max(0, m1.s - 6); m2.seite = m1.seite; nk.tritt_an(m1); __schritt(1 / 30, 2); const r0 = Z.z.raube, e0 = Z.z.entwischt + Z.z.unterbrochen;
+          O.abstand6 = Math.hypot(F.lage(m1).x - F.lage(m2).x, F.lage(m1).y - F.lage(m2).y); knopf('Entwickler: Handtaschenraub hier'); O.m3 = X.meldung(); __schritt(1 / 30, 3); const ta = Z.szene ? F.leute.find(m => m.nr === Z.szene.t) : null; O.renn = ta ? ta.v : null;
+          let k = 0; while (Z.szene && k < 16 * 30) { __schritt(1 / 30, 1); k++; } O.anlauf_s = k / 30; O.anlauf_ende = Z.z.raube > r0 ? 'raub' : (Z.z.entwischt + Z.z.unterbrochen > e0 ? 'ohne' : (Z.szene ? 'läuft' : 'sonst'));
           window.__szenenZeichne(); const zl = document.getElementById('szzettel'); O.zettel = zl && zl.style.display === 'block' ? zl.textContent : null;
           knopf('Zettel Szenen an/aus'); O.aus = zl.style.display; knopf('Zettel Szenen an/aus'); window.__szenenZeichne(); O.an = zl.style.display;
           O.pr = Object.assign({}, Z.pruefe(), nk.K.pruefe()); return O; }, SOLL);
@@ -38,6 +42,7 @@ const SOLL = { dauer: 30 };
         if (!(a.abstand <= 3)) f.push('gestellte Läufer ' + a.abstand + ' m auseinander');
         if (!a.laeuft || !/Prügelei beginnt/.test(a.m1)) f.push('Prügelei hier: ' + a.m1); else { if (!a.stehen) f.push('die beiden stehen nicht'); if (!a.ende || a.flieht !== 1) f.push('nach 30 s: Ende ' + a.ende + ', fliehen ' + a.flieht); }
         if (!/Handtaschenraub beginnt/.test(a.m2) || a.raub_flieht !== 2) f.push('Raub: ' + a.m2 + ', fliehen ' + a.raub_flieht);
+        if (!(a.abstand6 > 2.1) || !/rennt auf Läufer/.test(a.m3 || '') || a.renn !== 3.5 || a.anlauf_ende === 'läuft' || a.anlauf_ende === 'sonst') f.push('Anlauf 6 m: ' + JSON.stringify([a.abstand6, a.m3, a.renn, a.anlauf_s, a.anlauf_ende]));
         if (!a.zettel || !a.zettel.includes('Prügeleien')) f.push('Zettel: ' + a.zettel); if (a.aus !== 'none' || a.an !== 'block') f.push('Zettel an/aus');
         const schlecht = Object.entries(a.pr).filter(e => e[1]); if (schlecht.length) f.push('Zähler: ' + JSON.stringify(schlecht));
       }

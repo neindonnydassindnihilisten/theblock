@@ -1,7 +1,7 @@
 {
  "status": "läuft",
  "start": "2026-11-30T05:28:21+01:00",
- "herzschlag": "2026-11-30T06:32:47+01:00",
+ "herzschlag": "2026-11-30T06:36:26+01:00",
  "auftrag": "2026-11-30-0124-ausbau-c",
  "paket": "Szenen Fassung 6 (zweiter Prüfer über F5 eingearbeitet) – voller Gegenproben-Lauf, Probe",
  "erledigt": [
@@ -20,6 +20,6 @@
   "C9 Wurfwaffen (Fassung 2, 151/151)"
  ],
  "notiz": "Lauf 10 übernimmt die Sperre nach Limit (Herzschlag 03:27, älter als 30 Minuten) – „übernommen nach Limit“.",
- "jetzt": "Gegenproben Szenen Fassung 6 voll (154 Zeilen, seit 06:28, Ende gegen 07:30); daneben Vergleichsstände Inventar/Heist/Wurf, Bauzettel C10 Ermittlung",
+ "jetzt": "Gegenproben Szenen F6 voll (154 Zeilen, seit 06:29, Ende gegen 07:30); Probe neu, Ladetest SZENEN-WELT ok; jetzt C10 Ermittlung: Bauzettel fertig, Prüfung zuerst",
  "naechstes_paket": "keins in Spur C – Zusammenführen, sobald alle vier Sperren auf „fertig“ stehen; danach als neues Paket die Stufe „Ermittlung“"
 }
