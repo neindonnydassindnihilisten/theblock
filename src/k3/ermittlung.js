@@ -143,14 +143,14 @@
       if (!V) this.takt_bis = -Infinity;
       else if (this.echt >= this.takt_bis - 1e-9) this.zeige(V);
       for (const m of this.neue_meldungen()) {
-        const T = this.P.taten.get(m.tat), s = welt.spieler; let V = null;
-        if (m.art === ART) V = this.spur.find(v => v.ev === m.tat) || null;
+        const T = this.P.taten.get(m.tat), s = welt.spieler; let Sz = null;
+        if (m.art === ART) Sz = this.spur.find(v => v.ev === m.tat) || null;
         // ein Zeuge, der dabei nur die Sturmhaube oder das Werkzeug meldet (Inventar, dieselbe Szene): zählt, wenn das Verhalten zur selben Zeit am selben Ort gemeldet wurde
-        else if ((m.art === 'vermummt' || m.art === 'verdaechtig') && T) V = this.spur.find(v => Math.abs(v.t - T.t) <= this.R.gleich_s + 1e-9 && Math.hypot(v.x - T.x, v.y - T.y) <= this.R.gleich_m + 1e-9) || null;
-        if (!V && m.art !== ART) continue;
+        else if ((m.art === 'vermummt' || m.art === 'verdaechtig') && T) Sz = this.spur.find(v => Math.abs(v.t - T.t) <= this.R.gleich_s + 1e-9 && Math.hypot(v.x - T.x, v.y - T.y) <= this.R.gleich_m + 1e-9) || null;
+        if (!Sz && m.art !== ART) continue;
         // eine Szene ist für jeden Melder ein Hinweis (die Streife sieht Sturmhaube und Verhalten zugleich: ein Hinweis)
-        const wer = m.quelle + ':' + (m.nr ?? m.einheit ?? ''); if (V) { if (V.von.has(wer)) continue; V.von.add(wer); }
-        const mk = (V && V.mk) || (T && T.merkmale) || null;
+        const wer = m.quelle + ':' + (m.nr ?? m.einheit ?? ''); if (Sz) { if (Sz.von.has(wer)) continue; Sz.von.add(wer); }
+        const mk = (Sz && Sz.mk) || (T && T.merkmale) || null;
         this.hinweis({ art: 'verhalten', x: T ? T.x : s.x, y: T ? T.y : s.y, beschreibung: m.beschreibung ? mk : null, quelle: m.quelle });
       }
       if (!this.akte) return;
