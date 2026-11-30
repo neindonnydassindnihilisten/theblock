@@ -26767,8 +26767,8 @@
      "regel": "Grundsätze fester Takt und Ereignisse; Verbindungsplan vor dem Bau (Bauzettel Abschnitt 1)."
     },
     "docs/plan/bauzettel-sonderbauten-k3.md": {
-     "zitat": "Innenraum (Dampfmaschine, Empore, Schalttafeln; Fotos `kesselhaus-innen*.jpg`) als Vorgabe eingetragen",
-     "regel": "Maße aus sonderbauten.py; Kopfbau bleibt zu."
+     "zitat": "Maschinenhalle mit Fliesenboden, große Maschine mit Schwungrad und Generator, Empore über Eck auf Säulen mit Geländer",
+     "regel": "Innenraum nach dem Foto (Empore auf Säulen mit Geländer, Schalttafelwand an der Empore); Maße aus sonderbauten.py; „umlaufend“ nach der Festlegung des Projektinhabers 11.11. (W11)."
     },
     "docs/plan/pruefer-vorlage.md": {
      "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",

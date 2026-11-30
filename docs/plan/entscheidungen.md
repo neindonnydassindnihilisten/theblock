@@ -1839,3 +1839,7 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 ## 27.11.2026, 02:30 – Gamedesign-Lauf 14: Paket 10b Feinabstimmung, Teil 1 (Auftrag 2026-11-27-0025-gamedesign, automatisch nach Plan gamedesign-1125.md)
 - Befund G-3 behoben: Bus und Bahn warten fern hinter Autos (höchstens halber Takt), Platz für den ganzen Wagen (Heck), fahrende Wagen vor dem Aufräumen der Blase geschützt (`src/k3/oepnv.js`, `src/k3/strassenbahn.js`); Prüfung G11 in `test/k3-gesamt.cjs` (Gegenproben 41 von 41), Bauzettel `bauzettel-feinabstimmung-gd.md`. Pleiten 12 Monate gemessen (18–19 % im Jahr), nicht verstellt – Frage.
 - Eigene Wahlen: `gamedesign-1125.md` Abschnitt 3, „Wahlen Lauf 14“ (entschieden nach Vorschlag, 25.–27.11., kippbar). Fehler F76.
+
+## 30.11.2026, 01:06 – Ausbau Spur E, Lauf 1: Innenräume E1 und E2 (Auftrag 2026-11-29-2319-ausbau-e, automatisch, Okay aus der Fragerunde 29.11., 22:55–23:0x)
+- Gebaut (nur Probe `dist/der-block-karte3-probe-e.html`, Schalter `INNEN=1`): Kesselhaus nahtlos und Vorlage „Laden mit Hinterzimmer“ mit Schnitt auf L119, Kern `src/k3/innen.js`, Sicht 5 isometrisch; Hauptspieldatei byte-gleich. Stand und Fragen: `kurzstand-e.md`.
+- Eigene Wahlen W1–W17: `wahlen-e.md` (entschieden nach Vorschlag, 29.–30.11., kippbar), u. a. Wohnbereich an der Fensterwand des Flügels, Raum des Ladens 400 m über der Tür, Schnitt bei Fußhöhe + 2,6 m. Lehren LE1–LE4: `lehren-e.md`.
