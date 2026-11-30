@@ -27452,7 +27452,7 @@
        "art": "datei",
        "datei": "art/karte3/probe-versorgung/ladetest-d.txt",
        "enthaelt": [
-        "Fassung 8e",
+        "Fassung 9b",
         "LADETEST: ok"
        ]
       }
@@ -27460,22 +27460,23 @@
     },
     {
      "nr": 7,
-     "text": "Prüfungen der Kerne auf Fassung 8, Abweichungen mit Ursache im Kurzstand; Kaufkraft gemessen",
+     "text": "Prüfungen der Kerne auf Fassung 9b, Abweichungen mit Ursache im Kurzstand; Kaufkraft gemessen",
      "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
        "datei": "art/karte3/probe-versorgung/kerne-d.txt",
        "enthaelt": [
-        "Fassung 8",
+        "Fassung 9b",
         "KERNE FERTIG",
         "k3-gesamt"
        ]
       },
       {
        "art": "datei",
-       "datei": "art/karte3/probe-versorgung/kaufkraft-fassung8.txt",
+       "datei": "art/karte3/probe-versorgung/kaufkraft-fassung9.txt",
        "enthaelt": [
+        "Fassung 9b",
         "in Not je Art"
        ]
       },
@@ -27483,7 +27484,7 @@
        "art": "datei",
        "datei": "docs/plan/kurzstand-d.md",
        "enthaelt": [
-        "Fassung 8",
+        "Fassung 9b",
         "Keine Prüfung wurde gelockert",
         "NPC II"
        ]
@@ -27580,6 +27581,30 @@
        "erwartet": [
         "Vergleich mit dem Land Brandenburg 1993",
         "Restaurants mit Bedienung"
+       ],
+       "code_egal": true
+      }
+     ]
+    },
+    {
+     "nr": 12,
+     "text": "N6 Drogerie nach Landdichte (9); Elektro/Getränke zurückgenommen nach zweitem Prüfer",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-fachhandel2-ab.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "Fassung 9b"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_versorgung.py",
+       "erwartet": [
+        "drogerie9 +9 "
        ],
        "code_egal": true
       }

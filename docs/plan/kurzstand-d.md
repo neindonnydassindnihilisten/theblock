@@ -65,19 +65,19 @@ Läden 327 → 480 offene (495 mit leeren und Betrieben). `pruef_versorgung`: **
 - **Zweite Wache (Antwort e):** Polizei I/II lesen nur `wachen[0]` – beim Zusammenführen.
 - `uebergabe.md` erwähnt die Aufträge 1529, 1957-antworten-d, 2105-rundgang-d und 2026-11-30-0105-nacht-d nicht (Ausbau-Läufe dürfen sie nicht ändern) – nachtragen.
 - Vor den Prüfungen der Kerne `git fetch --deepen` (F78), nicht während (LD16); zeitmessende Prüfungen nicht parallel (LD20).
-- **NPC II B5 neu rot mit Fassung 8** (10/10 → 9/10): Szene „Überfall am Laden L072“ findet mit fester Saat keinen Zeugen mehr, weil die neuen Fleischer andere Benannte auf die Wege schicken (Ursache aus der Fehlermeldung „Zeuge nicht mehr da“ erschlossen, nicht im Kern nachverfolgt) – beim Zusammenführen ansehen; nicht gelockert.
+- **NPC II und Lieferwagen mit den Daten von Lauf 5:** NPC II 9/10 (Fassung 8: B5 kein Zeuge am Laden L072; Fassung 9b: B8 „P2176 erscheint, Plan: zuhause“), Lieferwagen neu L7 (3 von 122 Wagen fahren zu früh ab) – Szenen hängen an Benannten und Lieferungen, die neue Läden verschieben; Ursachen im Kern nicht nachverfolgt – beim Zusammenführen ansehen; nicht gelockert.
 - **Bestand-Code geändert (Lauf 5, N4):** `laeden.py` `frei_kand` und `pruef_laeden.py` (L8, L24, Gegenprobe) nutzen `frei_strasse` statt des Teilworts „Meile“ – als AUSBAU-D-Blöcke markiert; Wirkung heute byte-gleich (`cmp` 02:15).
 
 ## Prüfungen anderer Kerne, die durch die neuen Daten andere Zahlen messen
-Auf **Fassung 8** (Lauf 5, 01:22–01:36, alle 13 parallel auf 2 Kernen, `--ohne-gegenproben` wo vorhanden; NPC II und Gesamt einzeln wiederholt – G10 Rechenzeit fiel parallel, NPC II stürzte parallel beim Lesen ab; `art/karte3/probe-versorgung/kerne-d.txt`): Geld 17/17, Wirtschaft 17/17 (Gegenproben 53/53), Polizei II, ÖPNV, Mitfahren, Straßenbahn, Taxi 10/10, Gesamt 11/12 (G4 wie immer). Die Ärzte-Daten (8e) liest kein Kern.
-| Prüfung | Fassung 4 | Fassung 7b | Fassung 8 | Ursache |
-|---|---|---|---|---|
-| Betriebe | 9/10 (B4) | 8/10 (B4, B3) | 8/10 (B4, B3) | wie 7b: B4 Beute des ersten Supermarkts (251 221), B3 Pleiten 4,0 % je Monat (Reisebüros, Bekleidung ohne Umland) |
-| Lieferwagen | 8/10 | 8/10 (L1, L10) | 8/10 (L1, L10) | wie 7b (Spur B) |
-| NPC I | 9/10 (N4) | 9/10 (N4) | 9/10 (N4) | wie Fassung 4 |
-| NPC II | 10/10 | 10/10 | **9/10 (B5)** | Szene „Überfall am Laden L072“ (nächster Laden am Markt, unverändert) mit fester Saat 31: mit den neuen Arbeitsplätzen der Fleischer gehen andere Benannte vorbei, es bleibt kein Zeuge („Zeuge nicht mehr da“, „kein zweiter Zeuge für Bestechen“) – Szene hängt vom Zufall der Vorbeigehenden ab (wie B3 in Fassung 6b); nicht gelockert |
-| Polizei I | 8/10 (P5, P10) | 8/10 | 8/10 (P5, P10) | wie 7b |
-Keine Prüfung wurde gelockert (F56). Zahlen, die sich verschieben: Läden 478 offene, Bewohner 81 842, Wohnungen −515 gegen f9005ac, Kennungen L485–L493 neu (Fleischer), Prüfsummen der Probeläufe.
+Auf **Fassung 9b** (Lauf 5, 03:09–03:2x, zwei Gruppen nebeneinander, Gesamt allein – LD20; `--ohne-gegenproben` wo vorhanden; `art/karte3/probe-versorgung/kerne-d.txt`): Geld 17/17 (Gegenproben 37/37), Wirtschaft 17/17 (Gegenproben 53/53), Polizei II, ÖPNV, Mitfahren, Straßenbahn, Taxi 10/10, Gesamt 11/12 (G4 wie immer). Die Ärzte-Daten liest kein Kern.
+| Prüfung | Fassung 4 | Fassung 7b | Fassung 8 | Fassung 9b | Ursache |
+|---|---|---|---|---|---|
+| Betriebe | 9/10 (B4) | 8/10 (B4, B3) | 8/10 (B4, B3) | 8/10 (B4, B3) | B4 Beute des ersten Supermarkts (251 336 statt Obergrenze 500 000 – der Fall nimmt den ersten Supermarkt der Liste), B3 Pleiten 4,0 % je Monat (Reisebüros, Bekleidung ohne Umland) |
+| Lieferwagen | 8/10 | 8/10 (L1, L10) | 8/10 (L1, L10) | **7/10 (L1, L7, L10)** | andere Läden → andere Lieferungen (Spur B); neu L7: 3 von 122 Wagen fahren 8,8–14,8 min vor dem Ende des Entladens ab (L092, L409, L422) – Ursache im Kern nicht nachverfolgt |
+| NPC I | 9/10 (N4) | 9/10 (N4) | 9/10 (N4) | 9/10 (N4) | wie Fassung 4 |
+| NPC II | 10/10 | 10/10 | 9/10 (B5) | **9/10 (B8)** | Szenen hängen an den Benannten, die die neuen Läden anders verteilen: Fassung 8 fand die Szene „Überfall am Laden L072“ keinen Zeugen (B5), in 9b besteht B5, dafür meldet B8 „P2176 erscheint, Plan: zuhause“ – Ursache im Kern nicht nachverfolgt; nicht gelockert |
+| Polizei I | 8/10 (P5, P10) | 8/10 | 8/10 | 8/10 (P5, P10) | wie 7b |
+Keine Prüfung wurde gelockert (F56). Zahlen, die sich verschieben: Läden 480 offene, Bewohner 81 830, Wohnungen −521 gegen f9005ac, Kennungen L485–L495 neu (Fleischer, Drogerien), Prüfsummen der Probeläufe.
 
 ## Kaufkraft
 Siehe Schlussstand; Dateien `art/karte3/probe-versorgung/kaufkraft-fassung8.txt`, `kaufkraft-fassung9.txt` (9b).
