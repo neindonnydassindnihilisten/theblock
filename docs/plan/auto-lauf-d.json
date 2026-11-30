@@ -1,7 +1,7 @@
 {
  "status": "läuft",
  "start": "2026-11-30T10:38:23+01:00",
- "herzschlag": "2026-11-30T10:42:08+01:00",
+ "herzschlag": "2026-11-30T10:46:19+01:00",
  "auftrag": "2026-11-29-1537-stadtdesign",
  "paket": "Lauf 7: Schlussstand vor 11:30 (kein neues Stück ab 11:00)",
  "erledigt": [
@@ -24,6 +24,6 @@
   "N11/N11b Sparkassen 250 m, Märkte zuerst, Zelle nicht vor der Wache",
   "Rundgang-Prüfer Runde 2: Stadt haltbar"
  ],
- "jetzt": "Lauf 7: Abnahme der Aufträge von Lauf 6 läuft seit 10:42 (sparkasse-d RC 0 nach Einbau von shapely; maerkte-d und kerne-ursachen-d laufen, Ende gegen 10:55), danach Schlussstand und Sperre fertig ab 11:00.",
+ "jetzt": "Lauf 7: Abnahme aller drei Aufträge von Lauf 6 RC 0 (10:46), Kurzstand Fassung 9 geschrieben; um 11:00 Sperre fertig.",
  "notiz": "Lauf 7 ab 10:38 (Sperre frei übernommen). Lauf 6 (05:38–09:41): N7–N11b, Rundgang-Prüfer über die ganze Stadt (9 Befunde → Runde 2 „haltbar: ja“), Fragen o–s zum Kippen. Lauf 6 ab 05:38 (Sperre „läuft“ mit Herzschlag 03:29 übernommen, älter als 30 Minuten). Lauf 5 ab 00:34 (Sperre „fertig“ von 22:52 übernommen nach Nachtauftrag 30.11., 00:31). Lauf 4 (21:01–22:52): Reisebüros in Not gemessen, Rundgang (13 + 12 Befunde) → Fassung 7b, Kerne, Probe, Abnahme; Spur D fertig. Lauf 4 ab 21:02 (Sperre war frei). Lauf 3 (19:53–21:0x, übernommen nach Limit, Wunsch des Projektinhabers 19:29): Antworten b, c, f, d und D6b gebaut, zweiter Prüfer 19 Befunde → Fassung 6b; Versorgung 10 → 1 Befund; in Not 54 von 465 (Reisebüros 14/14). übernommen nach Limit, Wunsch des Projektinhabers 19:29. Lauf 1 (15:37–18:2x): 79 neue Läden nach Bewohnern und Wegen, Zellen mit Halteplatz, zweite Wache, Wohlhabende in besseren Lagen, 46 Arztpraxen; Versorgung 13 → 1 Befund; 6 Prüfungen anderer Kerne rot mit Ursache (Kurzstand)."
 }
