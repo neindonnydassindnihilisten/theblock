@@ -1,0 +1,11 @@
+# Lauf 14 (30.11.2026, 02:2x): Bus mit Länge in platzFrei (Kurzstand Abschnitt 6, B1f-Frage)
+Frage: oepnv.js platz() ruft V.platzFrei(seg, d, v) ohne Länge (prüft wie ein 4,5-m-Auto) und prüft danach selbst den ganzen 12-m-Bus
+(kein Auto derselben Spur bis 8 m hinter dem Heck plus 2,5 s, keins aus den Bögen davor bei d - l < 40 m, kein Kasten in der Welt, der den Bus mit 1 m Rand berührt).
+Was fehlt gegenüber platzFrei(seg, d, v, 12): (a) Hindernisse (Spieler, stehengelassene Autos) unter dem hinteren Teil (d - 14 … d - 6,5); (b) „niemand näher als 9 m“ an Mitte und Heck.
+Messung: Kopie von src/k3 (Stand 429665ea), in oepnv.js platz() nach jedem „ja“ zusätzlich V.platzFrei(seg, d, v, 12) gerechnet und gezählt (Kern sonst unverändert).
+- test/k3-oepnv.cjs (Langläufe): 74 Mal gesetzt, 2 Mal hätte platzFrei mit Länge nein gesagt – beide (b) 9 m an Mitte/Heck, (a) 0.
+- test/k3-gesamt.cjs (alle Kerne): 401 Mal gesetzt, 7 Mal (1,7 %) nein mit Länge – alle (b), (a) 0. Fälle u. a. S221_0 d 19,2; S98_1 d 18,7; S127_0 d 1,6; S93_1 d 40; S433_0 d 60; S62_0 d 41,1.
+- Folgen: k3-gesamt zählt Zusammenstöße und Erscheinen im Bild (G3, G4) – grün; rot nur G7 (Taxi, vorbestehend, W27) und G10 (Gleichlauf: Prüfsumme der veränderten Kopie, erwartet).
+Ergebnis: keine gemessene Folge; die Lücke ist (b) in 1,7 % der Setzungen. verkehr.js kann die Länge nicht selbst kennen (platzFrei bekommt nur seg, d, v):
+die Behebung ist eine Zeile in oepnv.js (V.platzFrei(seg, d, v, R.bus_l)) – fremder Kern, in Lauf 14 nicht geändert (Auftrag: „nur, soweit verkehr.js es ohne fremde Kerne kann“).
+Vorschlag für den Zusammenführ-Lauf / ÖPNV-Kern: die eine Zeile, danach k3-oepnv und k3-gesamt neu laufen lassen (Wahl W74).
