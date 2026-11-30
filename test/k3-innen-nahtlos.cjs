@@ -15,7 +15,7 @@ const VORLAGEN = {
   kneipe: { datei: 'kneipe.json', zwecke: ['kasse', 'personal', 'gast', 'tisch', 'lager'], q: [], decke: true },
   lagerhalle: { datei: 'lagerhalle.json', zwecke: ['lager', 'wache', 'tresor', 'tisch'], q: ['lager', 'wache', 'tresor'], decke: false } };
 const MINDEST = { lager: [0.4, 0.6], tresor: [0.5, 0.5], tisch: [0.5, 0.5], personal: [0.6, 1.0], gast: [0.5, 0.5], wache: [0.6, 0.6] };
-const PRUEF = ['N1 Daten: Haus der Karte, Höhen, Decke, Stellflächen, Nachbarteile', 'N2 Hülle: Wände bis zur Traufe, nur Tür und Fenster offen', 'N3 Draußen: Kamera und Leute sehen das Haus wie vorher',
+const PRUEF = ['N1 Daten: Haus der Karte, Höhen, Decke, Stellflächen, Zonen, Außentüren, Nachbarteile', 'N2 Hülle: Wände bis zur Traufe, nur Türen und Fenster offen; gezeichnete Wände; Trennwände angeschlossen', 'N3 Draußen: Kamera und Leute sehen das Haus wie vorher',
   'N4 Hin und zurück nahtlos (je 10×)', 'N5 Kamera drinnen im Raum und unter der Decke', 'N6 Ausblenden nur drinnen über Fußhöhe + 2,6 m, Decke und obere Stockwerke darüber',
   'N7 Fenster: Blick hinaus frei, kein Durchgang', 'N8 Wege: alles erreichbar, Zonen nur durch Türen'];
 const ERG = [];
@@ -59,6 +59,18 @@ const gh = k => (k.oben - k.unten) / Math.max(1, k.stock);
     const andere = HAEUSER.filter(b => b.haus === k.haus && b !== k && (b.p.some(q => imPoly(q[0], q[1], k.p)) || k.p.some(q => imPoly(q[0], q[1], b.p))));
     const nb = (r.nachbarn || []).map(n => JSON.stringify(n.p)); for (const b of andere) if (!nb.includes(JSON.stringify(b.p))) f.push(r.id + ': Nachbarteil ' + (b.teil || '') + ' fehlt');
     if (k.dachp && k.f && k.p.length !== 4 && !nb.includes(JSON.stringify(k.dachp))) f.push(r.id + ': flaches Dach fehlt bei den Nachbarteilen');
+    // Zonen: jede Stellfläche in ihrer Zone; freier Boden (Raster 0,5 m, nicht in Körpern) zu mindestens 98 % in einer Zone (zweiter Prüfer N2, Befund 3)
+    for (const s of r.stellflaechen) { const [cx, cz] = mitte(s.p); if (!(r.zonen || []).some(z => z.id === s.zone && imPoly(cx, cz, z.p))) f.push(r.id + ': ' + s.id + ' nicht in Zone ' + s.zone); }
+    { let fr = 0, oz = 0; const xs = r.umriss.map(q => q[0]), zs = r.umriss.map(q => q[1]);
+      for (let x = Math.min(...xs); x <= Math.max(...xs); x += .5) for (let z = Math.min(...zs); z <= Math.max(...zs); z += .5) { if (!imPoly(x, z, r.umriss) || r.koerper.some(q => imPoly(x, z, q.p))) continue; fr++; if (!(r.zonen || []).some(zo => imPoly(x, z, zo.p))) oz++; }
+      if (oz > fr * .02) f.push(r.id + ': ' + oz + ' von ' + fr + ' Bodenpunkten in keiner Zone'); }
+    // Außentüren: auf der Hülle, davor 1,2 m frei von anderen Häusern (Hof oder Straße)
+    for (const o of r.oeffnungen.filter(o => o.art === 'tuer')) { const mx = (o.a[0] + o.b[0]) / 2, mz = (o.a[1] + o.b[1]) / 2; if (randAbst(mx, mz, k.p) > .02) f.push(r.id + ': ' + o.name + ' nicht auf der Hülle');
+      const ax = mx + o.n[0] * 1.2, az = mz + o.n[1] * 1.2; const h2 = HAEUSER.find(h => h !== k && h.p.length > 2 && imPoly(ax, az, h.p)); if (h2 || imPoly(ax, az, k.p)) f.push(r.id + ': vor ' + o.name + ' steht ' + (h2 ? h2.haus : 'das Haus selbst')); }
+    // Decke: deckt den Raum (Raster 1 m, mindestens Wanddicke + 0,1 m vom Rand), mindestens 0,1 m dick
+    if (r.decke) { const d_ = V.wand_dicke + .1, xs = r.umriss.map(q => q[0]), zs = r.umriss.map(q => q[1]); let loch = 0;
+      for (let x = Math.min(...xs); x <= Math.max(...xs); x += 1) for (let z = Math.min(...zs); z <= Math.max(...zs); z += 1) if (imPoly(x, z, r.umriss) && randAbst(x, z, r.umriss) > d_ && !imPoly(x, z, r.decke.p)) loch++;
+      if (loch) f.push(r.id + ': Decke deckt ' + loch + ' Rasterpunkte nicht'); if (r.decke.y1 - r.decke.y0 < .1) f.push(r.id + ': Decke dünner als 0,1 m'); }
     info.push(r.id + ' (' + k.art + ', ' + k.viertel + ', ' + k.stock + ' Geschosse): Boden ' + r.y0 + ', ' + (r.decke ? 'Decke ' + (r.decke.y0 - r.y0).toFixed(2) + ' m' : 'bis unters Dach ' + (r.dach - r.y0).toFixed(2) + ' m') + ', ' + r.stellflaechen.length + ' Stellflächen, ' + andere.length + ' Nachbarteile');
   }
   pruef(PRUEF[0], !f.length && NR.length >= 2, f.length ? f : info);
@@ -73,6 +85,19 @@ const gh = k => (k.oben - k.unten) / Math.max(1, k.stock);
       for (let t = .25; t < L - .2; t += .5) { const x = p0[0] + ux * t + nx * .1, z = p0[1] + uz * t + nz * .1;
         for (const y of hs) { n++; if (W.some(w => y >= w.y0 && y <= w.y1 && imPoly(x, z, w.p))) continue; if (O.some(o => y >= o.y0 && y <= o.y1 && segAbst(x, z, o.a, o.b) < .15)) continue;
           f.push(r.id + ': keine Wand bei (' + x.toFixed(2) + ' | ' + z.toFixed(2) + ') in ' + (y - k.unten).toFixed(2) + ' m'); t = L; break; } } } }
+  // gezeichnete Wände (r.waende, im Motor außen genau wie die Häuser): je Wandkörper der Hülle genau ein Eintrag mit denselben Enden und Höhen; Dicke wie die Vorlage;
+  // jeder Wandkörper ist Hülle (gezeichnet über waende) oder Trennwand (innen = 1, gezeichnet als Kasten); Trennwände schließen an beiden Enden an eine Wand an oder enden an einer Tür (Befunde 1, 2, 7)
+  for (const r of NR) { const V = lies(path.join(ROOT, 'daten/innen', VORLAGEN[r.vorlage_id].datei)), W = r.koerper.filter(q => q.art === 'wand'), TI = r.oeffnungen.filter(o => o.art === 'tuer_innen' || o.art === 'tuer');
+    for (const w of W) { if (w.innen) continue; const nah = (q, P) => P.some(v => Math.hypot(v[0] - q[0], v[1] - q[1]) < .01) || randAbst(q[0], q[1], P) < .01;
+      const e = r.waende.filter(x => Math.abs(x.y0 - w.y0) < 1e-6 && Math.abs(x.y1 - w.y1) < 1e-6 && nah(x.a, w.p) && nah(x.b, w.p) && Math.abs(polyAbst(...mitte([x.a, x.b]), w.p)) < .01);
+      if (e.length !== 1) { f.push(r.id + ': Wandkörper ohne gezeichnete Wand (' + w.p[0].map(v => v.toFixed(1)).join(' | ') + ', ' + w.y0 + '–' + w.y1 + ')'); break; }
+      if (Math.abs(e[0].dicke - V.wand_dicke) > 1e-6 || e[0].dicke <= 0) f.push(r.id + ': Wanddicke ' + e[0].dicke); }
+    if (r.waende.length !== W.filter(w => !w.innen).length) f.push(r.id + ': ' + r.waende.length + ' gezeichnete Wände für ' + W.filter(w => !w.innen).length + ' Wandkörper der Hülle');
+    for (const w of W.filter(w => w.innen)) { let best = null; for (let i = 0; i < w.p.length; i++) { const j = (i + 1) % w.p.length, d = Math.hypot(w.p[i][0] - w.p[j][0], w.p[i][1] - w.p[j][1]); if (!best || d > best[0]) best = [d, w.p[i], w.p[j]]; }   // Achse = längste Kante
+      const [cx, cz] = mitte(w.p), ux = (best[2][0] - best[1][0]) / best[0], uz = (best[2][1] - best[1][1]) / best[0], pr = w.p.map(q => (q[0] - cx) * ux + (q[1] - cz) * uz);
+      for (const t of [Math.min(...pr), Math.max(...pr)]) { const ex = cx + ux * t, ez = cz + uz * t;
+        const an = W.some(o => o !== w && o.y0 <= w.y0 + .5 && o.y1 >= w.y0 + .5 && polyAbst(ex, ez, o.p) < .05) || TI.some(o => segAbst(ex, ez, o.a, o.b) < .15);
+        if (!an) f.push(r.id + ': Trennwand endet frei bei (' + ex.toFixed(2) + ' | ' + ez.toFixed(2) + ')'); } } }
   pruef(PRUEF[1], !f.length && n > 500 && NR.length >= 2, f.length ? f : [n + ' Stellen rund um die Häuser in allen Geschossen in einer Wand oder in Tür und Fenstern']);
 }
 // ================= N3 Draußen =================
@@ -112,9 +137,11 @@ function flut(W, r) {
   const xs = r.umriss.map(p => p[0]), zs = r.umriss.map(p => p[1]), x0 = Math.min(...xs) - 1, z0 = Math.min(...zs) - 1, h = SOLL.raster_weg;
   const nx = Math.ceil((Math.max(...xs) + 1 - x0) / h), nz = Math.ceil((Math.max(...zs) + 1 - z0) / h), frei = new Uint8Array(nx * nz), da = new Uint8Array(nx * nz);
   for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const x = x0 + i * h, z = z0 + j * h; frei[i * nz + j] = imPoly(x, z, r.umriss) && !W.blockiert(x, z, SOLL.r_figur, r.y0) && W.boden(x, z, r.y0) === r.y0 ? 1 : 0; }
-  const t = r.tueren[0], si = Math.round((t.innen.x - x0) / h), sj = Math.round((t.innen.z - z0) / h); if (!frei[si * nz + sj]) return { fehler: 'Platz hinter der Tür gesperrt' };
+  // Start hinter jeder Außentür (Kneipe: Kneipentür, Haustür, Hintertür)
+  const st = []; for (const o of r.oeffnungen.filter(o => o.art === 'tuer')) { const mx = (o.a[0] + o.b[0]) / 2 - o.n[0] * 1.2, mz = (o.a[1] + o.b[1]) / 2 - o.n[1] * 1.2, si = Math.round((mx - x0) / h), sj = Math.round((mz - z0) / h);
+    if (!frei[si * nz + sj]) return { fehler: 'Platz hinter ' + o.name + ' gesperrt' }; da[si * nz + sj] = 1; st.push([si, sj]); }
   const Z = r.zonen || [], zone = (x, z) => { for (let k = 0; k < Z.length; k++) if (imPoly(x, z, Z[k].p)) return k; return -1; }, zc = new Int16Array(nx * nz).fill(-2), wechsel = [];
-  const tueren = r.oeffnungen.filter(o => o.art === 'tuer' || o.art === 'tuer_innen'); da[si * nz + sj] = 1; const st = [[si, sj]];
+  const tueren = r.oeffnungen.filter(o => o.art === 'tuer' || o.art === 'tuer_innen');
   while (st.length) { const [i, j] = st.pop(); for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = i + di, b = j + dj; if (a < 0 || b < 0 || a >= nx || b >= nz) continue; const q = a * nz + b; if (!frei[q]) continue;
     const p0 = i * nz + j; if (zc[p0] === -2) zc[p0] = zone(x0 + i * h, z0 + j * h); if (zc[q] === -2) zc[q] = zone(x0 + a * h, z0 + b * h);
     if (zc[p0] >= 0 && zc[q] >= 0 && zc[p0] !== zc[q] && Z[zc[p0]].name !== Z[zc[q]].name) { const mx = x0 + (i + a) / 2 * h, mz = z0 + (j + b) / 2 * h; if (!tueren.some(o => segAbst(mx, mz, o.a, o.b) < .7)) wechsel.push(Z[zc[p0]].id + '→' + Z[zc[q]].id); }

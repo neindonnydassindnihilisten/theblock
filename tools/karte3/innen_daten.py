@@ -361,6 +361,12 @@ def nahtlos_raum(V, an, H, hoehe):
     KOERPER = []; WN = []; OEFF = []
     # Öffnungen der Hülle in Weltkoordinaten: Tür und Fenster der Front (v = 0)
     oeff = [dict(id=T_['id'], art='tuer', name=T_['name'], a=W_(T_['u'][0], 0), b=W_(T_['u'][1], 0), y=(None, T_['y'][1]))]
+    for i_, t_ in enumerate(V.get('tueren_aussen', [])):      # weitere Türen in der Hülle (Hauseingang, Hintertür, Notausgang): auf die nächste Kante gelegt (zweiter Prüfer N2)
+        pa_, pb_ = (W_(t_['u'][0], t_['v']), W_(t_['u'][1], t_['v'])) if isinstance(t_['u'], list) else (W_(t_['u'], t_['v'][0]), W_(t_['u'], t_['v'][1]))
+        m_ = Point((pa_[0] + pb_[0]) / 2, (pa_[1] + pb_[1]) / 2); ed = min(range(len(k['p'])), key=lambda e: LineString([k['p'][e], k['p'][(e + 1) % len(k['p'])]]).distance(m_))
+        L_ = LineString([k['p'][ed], k['p'][(ed + 1) % len(k['p'])]]); assert L_.distance(m_) < .6, '%s: Tür %s liegt nicht an der Hülle' % (V['id'], t_['name'])
+        pr_ = lambda q_: L_.interpolate(L_.project(Point(q_))).coords[0]
+        oeff.append(dict(id='tuer_%d' % (i_ + 2), art='tuer', name=t_['name'], a=pr_(pa_), b=pr_(pb_), y=(None, t_['y'][1])))
     for i_, f_ in enumerate(V.get('fenster', [])): oeff.append(dict(id='fenster_%d' % (i_ + 1), art='fenster', name=f_['name'], a=W_(f_['u'][0], 0), b=W_(f_['u'][1], 0), y=tuple(f_['y'])))
     p_ = k['p']; n_ = len(p_); lauf = 0.0; gefunden = set()
     for e in range(n_):
@@ -385,8 +391,14 @@ def nahtlos_raum(V, an, H, hoehe):
         if 'v' in iw and not isinstance(iw['v'], list): pp_ = (iw['u'][0], iw['u'][1], iw['v'] - .06, iw['v'] + .06); lang = 'u'
         else: pp_ = (iw['u'] - .06, iw['u'] + .06, iw['v'][0], iw['v'][1]); lang = 'v'
         t0, t1 = (pp_[0], pp_[1]) if lang == 'u' else (pp_[2], pp_[3])
+        # Enden, die nah an der Hülle liegen, bis in die Außenwand verlängern (sonst bleibt an schrägen Wänden ein Schlitz – zweiter Prüfer N2, Befund 2)
+        mq = (pp_[2] + pp_[3]) / 2 if lang == 'u' else (pp_[0] + pp_[1]) / 2
+        end = lambda t: Point(*(W_(t, mq) if lang == 'u' else W_(mq, t)))
+        if innen_.exterior.distance(end(t0)) < .6: t0 -= 1.0
+        if innen_.exterior.distance(end(t1)) < .6: t1 += 1.0
         for (a_, b_, c_, e_) in rechtecke_ohne(t0, t1, 0, Hh, [(t[lang][0], t[lang][1], 0, t['y'][1]) for t in tl]):
-            pp = q(a_, b_, pp_[2], pp_[3]) if lang == 'u' else q(pp_[0], pp_[1], a_, b_); drin(pp, iw['id'])
+            pp = q(a_, b_, pp_[2], pp_[3]) if lang == 'u' else q(pp_[0], pp_[1], a_, b_)
+            g = Polygon(pp).intersection(poly); g = max(getattr(g, 'geoms', [g]), key=lambda x: x.area); pp = list(g.exterior.coords)[:-1]
             prisma(KOERPER, pp, y0 + c_, y0 + e_, 'wand', '[Trennwand]', innen=1)
         for n2, t in enumerate(tl):
             a_, b_ = (W_(t['u'][0], iw['v']), W_(t['u'][1], iw['v'])) if lang == 'u' else (W_(iw['u'], t['v'][0]), W_(iw['u'], t['v'][1]))
@@ -401,7 +413,7 @@ def nahtlos_raum(V, an, H, hoehe):
         STELL.append(dict(id=s_['id'], zweck=s_['zweck'], name=s_['name'], ebene=0, zone=s_['zone'], y=R2(y0 + s_.get('y', 0)), p=[[R2(x), R2(z)] for x, z in pp],
                           **({'auf': s_['auf']} if s_.get('auf') else {}), **({'unter': s_['unter']} if s_.get('unter') else {}), **({'in': s_['in']} if s_.get('in') else {})))
     zonen = [dict(id=z_['id'], name=z_['name'], p=[[R2(x), R2(zz)] for x, zz in q(*(z_['u'] + z_['v']))]) for z_ in V['zonen']]
-    td = next(o for o in OEFF if o['art'] == 'tuer'); tm = (np.array(td['a']) + np.array(td['b'])) / 2; tn = np.array(td['n']); aus = tm + tn * V['eingang']['aussen_abstand']
+    td = next(o for o in OEFF if o['id'] == T_['id']); tm = (np.array(td['a']) + np.array(td['b'])) / 2; tn = np.array(td['n']); aus = tm + tn * V['eingang']['aussen_abstand']
     TUER = dict(id=td['id'], art='nahtlos', name=td['name'], x=R2(tm[0]), z=R2(tm[1]), n=td['n'], breite=R2(math.dist(td['a'], td['b'])),
                 aussen=dict(x=R2(aus[0]), z=R2(aus[1]), y=R2(hoehe(*aus)), blick=R2(math.atan2(tn[0], -tn[1]))), schwelle_y=R2(max(hoehe(*(tm + tn * t_)) for t_ in (.05, .3, .6))),
                 innen=dict(x=R2(tm[0] - tn[0] * 1.6), z=R2(tm[1] - tn[1] * 1.6), y=R2(y0), blick=R2(math.atan2(-tn[0], tn[1]))))
@@ -412,7 +424,7 @@ def nahtlos_raum(V, an, H, hoehe):
         return out
     um = [[R2(x), R2(z)] for x, z in k['p']]
     nachbarn = [dict(rolle='nachbar', p=b['p']) for b in H['koerper'] if b['haus'] == k['haus'] and b is not k and Polygon(b['p']).buffer(0).intersects(poly)]
-    if k.get('dachp') and k.get('f') and len(k['p']) != 4: nachbarn.append(dict(rolle='dach', p=k['dachp']))       # flaches Dach als eigener Körper (haeuser_probe.py)
+    if k.get('dachp') and k.get('f') and len(k['p']) != 4 and not k.get('r3'): nachbarn.append(dict(rolle='dach', p=k['dachp']))       # flaches Dach als eigener Körper (haeuser_probe.py)
     raum = dict(id=V['id'] + ':' + (an.get('laden') or an['haus']), vorlage_id=V['id'], name=V['name'], laden=an.get('laden'), laden_name=k.get('laden_name'), haus=an['haus'], art='nahtlos', vorlage=V['id'],
                 umriss=um, y0=R2(y0), y_unten=R2(unten), dach=R2(k['oben']), ebenen=[dict(n=0, name=V.get('ebene_name', '[Erdgeschoss]'), y=R2(y0))],
                 boeden=[dict(ebene=0, p=um, y=R2(y0))], empore_dicke=0, treppen=[], koerper=KOERPER, waende=WN, oeffnungen=OEFF, stellflaechen=STELL, tueren=[TUER],

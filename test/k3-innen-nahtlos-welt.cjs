@@ -21,11 +21,16 @@ const SOLL = { vorlagen: ['kneipe', 'lagerhalle'], schnitt_ueber: 2.6, kamera_de
   const NAME = r => r.name.slice(1, -1);
   { const w = [...f];
     const s = await p.evaluate(ids => ({ innen: !!(typeof D !== 'undefined' && D.innen && window.__innen), raeume: D.innen ? ids.map(id => { const r = D.innen.raeume.find(q => q.id === id); return r ? JSON.stringify(Object.assign({}, r, { waende: r.waende.map(x => Object.assign({}, x, { h: undefined })) })) : null; }) : [],
-      huelle: D.innen ? ids.map(id => { const ir = D.innen.raeume.findIndex(q => q.id === id); return D.haus.filter(h => h.ir === ir && h.ix === 1).map(h => [h.k, JSON.stringify(h.p)]); }) : [], orte: D.orte.map(o => [o.n, o.k]) }), RAEUME.map(r => r && r.id));
+      huelle: D.innen ? ids.map(id => { const ir = D.innen.raeume.findIndex(q => q.id === id); return D.haus.filter(h => h.ir === ir && h.ix === 1).map(h => [h.k, JSON.stringify(h.p)]); }) : [], orte: D.orte.map(o => [o.n, o.k]),
+      ueber: D.innen ? ids.map(id => { const r = D.innen.raeume.find(q => q.id === id); if (!r) return []; const ip = (x, z, P) => { let c = false; for (let a = 0, b = P.length - 1; a < P.length; b = a++) { const A = P[a], B = P[b]; if ((A[1] > z) !== (B[1] > z) && x < (B[0] - A[0]) * (z - A[1]) / (B[1] - A[1]) + A[0]) c = !c; } return c; };
+        const [mx, mz] = r.umriss.reduce((s, p) => [s[0] + p[0] / r.umriss.length, s[1] + p[1] / r.umriss.length], [0, 0]);
+        return D.haus.filter(h => !h.ix && (h.p.some(q => ip(q[0] + (mx - q[0]) * .01, q[1] + (mz - q[1]) * .01, r.umriss)) || r.umriss.some(q => ip(q[0] + (mx - q[0]) * .01, q[1] + (mz - q[1]) * .01, h.p)))).map(h => h.nr); }) : [] }), RAEUME.map(r => r && r.id));
     if (!s.innen) w.push('Innenräume fehlen in der Seite');
     RAEUME.forEach((r, i) => { if (!r) { w.push('Raum ' + SOLL.vorlagen[i] + ' fehlt in den Daten'); return; }
       const c = JSON.parse(s.raeume[i] || 'null'); if (!c) { w.push(r.id + ' fehlt in der Seite'); return; } for (const x of c.waende) delete x.h; if (JSON.stringify(c) !== JSON.stringify(r)) w.push(r.id + ': Daten der Seite ≠ innen-daten.json');
       const h = s.huelle[i]; if (h.length !== 1 || h[0][0] !== 0 || h[0][1] !== JSON.stringify(r.huelle[0].p)) w.push(r.id + ': Hülle im Motor nicht genau ein Körper ohne Kollision (' + JSON.stringify(h.map(x => x[0])) + ')');
+      // jeder Körper der Seite, der den Grundriss des Raums berührt, ist Hülle (ix 1) oder Nachbarteil mit Schnitt (ix 3) – aus den Daten der Seite, nicht aus dem Baukasten (LE6)
+      const fremd = s.ueber[i]; if (fremd.length) w.push(r.id + ': ' + fremd.length + ' Körper über dem Grundriss ohne Schnitt');
       for (const n of ['vor der Tür', 'drinnen', 'von oben', 'isometrisch']) if (!s.orte.some(o => o[0].startsWith('Test: Innen – ' + NAME(r) + ' ' + n) && o[1] === 'Neu zum Testen')) w.push('Sprungpunkt ' + NAME(r) + ' ' + n + ' fehlt'); });
     pr('Y0 Ladetest (lädt ohne Fehler, Räume gleich den Daten, Hülle ohne Kollision des Motors, Sprungpunkte)', w, ['geladen, ' + RAEUME.length + ' nahtlose Räume gleich den Daten, Hülle je ein Körper mit k = 0, je vier Sprungpunkte']);
     if (w.length) { await b.close(); console.log('ERGEBNIS: 0 von 5 – Abbruch nach Y0'); process.exit(1); }
@@ -63,13 +68,15 @@ const SOLL = { vorlagen: ['kneipe', 'lagerhalle'], schnitt_ueber: 2.6, kamera_de
   }
   { const w = [], bilder = [];
     for (const r of RAEUME) for (const [ort, drinnen] of [['drinnen', true], ['vor der Tür', false]]) for (const m of [0, 1, 2, 4]) {
-      const q = await p.evaluate(([n, m]) => { __t.hin(n); sicht(m); kam.neig = m === 1 ? -.3 : kam.neig; schritt(0); zeichne(1 / 30); return Object.assign({ eye: eye.slice(), steht, bild: window.__innenBild }, __innen.zustand()); }, ['Test: Innen – ' + NAME(r) + ' ' + ort, m]);
+      const q = await p.evaluate(([n, m]) => { __t.hin(n); sicht(m); kam.neig = m === 1 ? -.3 : kam.neig; schritt(0); zeichne(1 / 30); const R = window.__innenBild.umkreis, umgSoll = D.haus.filter(h => !h.ix && h.p.some(q => q) && (() => { let x0 = 1e9, z0 = 1e9, x1 = -1e9, z1 = -1e9; for (const q of h.p) { x0 = Math.min(x0, q[0]); z0 = Math.min(z0, q[1]); x1 = Math.max(x1, q[0]); z1 = Math.max(z1, q[1]); } const dx = Math.max(x0 - sp.x, 0, sp.x - x1), dz = Math.max(z0 - sp.z, 0, sp.z - z1); return dx * dx + dz * dz <= R * R; })()).length;
+        return Object.assign({ eye: eye.slice(), steht, bild: window.__innenBild, umgSoll }, __innen.zustand()); }, ['Test: Innen – ' + NAME(r) + ' ' + ort, m]);
       const nm = r.id + ' ' + ort + ' Sicht ' + (m + 1), oben = r.decke ? r.decke.y0 : r.dach;
       if (drinnen) {
         if (q.raum !== r.id) { w.push(nm + ': nicht drinnen'); continue; }
         if ((m === 1 || m === 2) && !imPoly(q.eye[0], q.eye[2], r.umriss)) w.push(nm + ': Kamera außerhalb');
         if ((m === 1 || m === 2) && q.eye[1] > oben - SOLL.kamera_decke + 1e-6) w.push(nm + ': Kamera über der Decke');
-        if (m === 0 || m === 4) { if (Math.abs(q.bild.schnitt - (q.steht + SOLL.schnitt_ueber)) > 1e-6) w.push(nm + ': Schnitt ' + q.bild.schnitt); if (!(q.bild.geschnitten > 0)) w.push(nm + ': Dach/obere Stockwerke nicht geschnitten'); if (r.vorlage_id === 'kneipe' && !(q.bild.umgebung > 0)) w.push(nm + ': Nachbarhäuser im Umkreis nicht geschnitten (verdecken isometrisch den Raum)'); }
+        if (m === 0 || m === 4) { if (Math.abs(q.bild.schnitt - (q.steht + SOLL.schnitt_ueber)) > 1e-6) w.push(nm + ': Schnitt ' + q.bild.schnitt); if (!(q.bild.geschnitten > 0)) w.push(nm + ': Dach/obere Stockwerke nicht geschnitten'); if (r.vorlage_id === 'kneipe' && !(q.bild.umgebung > 0)) w.push(nm + ': Nachbarhäuser im Umkreis nicht geschnitten (verdecken isometrisch den Raum)');
+          if (q.umgSoll !== q.bild.umgebung) w.push(nm + ': ' + q.bild.umgebung + ' Nachbarkörper geschnitten, im Umkreis ' + q.bild.umkreis.toFixed(0) + ' m liegen ' + q.umgSoll); }
         else if (isFinite(q.bild.schnitt)) w.push(nm + ': schneidet');
       } else if (q.raum !== null || isFinite(q.bild.schnitt) || q.bild.geschnitten || q.bild.umgebung) w.push(nm + ': draußen geschnitten (' + JSON.stringify(q.bild) + ')');
       if (m !== 2 && (drinnen || m === 1)) { await p.evaluate(() => { document.getElementById('soll').style.display = 'none'; }); await p.waitForTimeout(1200); const fn = path.join(ROOT, 'art/karte3/innen', 'nahtlos-' + r.vorlage_id + (drinnen ? '' : '-draussen') + '-sicht' + (m + 1) + '.png'); await p.screenshot({ path: fn }); bilder.push(path.basename(fn)); } }

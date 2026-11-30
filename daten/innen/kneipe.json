@@ -4,7 +4,7 @@
  "art": "nahtlos",
  "vorlage": true,
  "zweck": "kneipe",
- "hinweis": "AUSBAU-E Nachtarbeit N2 (Auftrag 2026-11-30-0126-ausbau-e-nacht, Bauzettel bauzettel-innen-ab.md Abschnitt 10): nahtloser Raum im Erdgeschoss eines Hauses der Karte (Auftrag 29.11.: „Bahnhof, Hallen und Kneipen nahtlos (Dach und obere Stockwerke blenden aus, Kamera bleibt)“). Rahmen: u längs der Front (von außen links → rechts, u = 0 an der linken Ecke), v ins Haus; Höhen über dem Boden. Hülle = der Hauskörper der Karte, ihre Wände in voller Höhe aus den Raumdaten (Tür und Fenster der Front als Öffnungen). Maße und Aufteilung: Wahl nach Vorschlag, 30.11., kippbar; Namen in eckigen Klammern sind Platzhalter. Spielmaße wie W22 (Türen 1,3–1,6 m, hinter jeder Tür 1,2 m frei). Vorlage 4 von 8 (architektur.md 5a). Gastraum mit Tresen, Kasse, Tischen und Automat; hinten Toiletten und Lager. Decke über dem Erdgeschoss (Geschoss − 0,3 m); obere Stockwerke bleiben zu und blenden von oben und isometrisch mit dem Schnitt aus.",
+ "hinweis": "AUSBAU-E Nachtarbeit N2 (Auftrag 2026-11-30-0126-ausbau-e-nacht, Bauzettel bauzettel-innen-ab.md Abschnitt 10): nahtloser Raum im Erdgeschoss eines Hauses der Karte (Auftrag 29.11.: „Bahnhof, Hallen und Kneipen nahtlos (Dach und obere Stockwerke blenden aus, Kamera bleibt)“). Rahmen: u längs der Front (von außen links → rechts, u = 0 an der linken Ecke), v ins Haus; Höhen über dem Boden. Hülle = der Hauskörper der Karte, ihre Wände in voller Höhe aus den Raumdaten (Tür und Fenster der Front als Öffnungen). Maße und Aufteilung: Wahl nach Vorschlag, 30.11., kippbar; Namen in eckigen Klammern sind Platzhalter. Spielmaße wie W22 (Türen 1,3–1,6 m, hinter jeder Tür 1,2 m frei). Vorlage 4 von 8 (architektur.md 5a). Links der Hauseingang mit Hausflur und Treppe (Kasten, nicht begehbar) für die vier Wohnungen darüber (haeuser.json), rechts der Gastraum mit Tresen, Kasse, drei Tischen, Automat, Plätzen für Gäste und Personal; hinten Toiletten (Grauraum: ein Raum) und Lager mit Tresorplatz (Laden: Geldwäsche, architektur.md 5a) und Hintertür zum Hof. Decke über dem Erdgeschoss (Geschoss − 0,3 m); obere Stockwerke bleiben zu und blenden von oben und isometrisch mit dem Schnitt aus. Tür der Karte 1,6 m (wie das Kesselhaus), Innentüren 1,3 m (W22).",
  "hoehe": "geschoss",
  "decke_dicke": 0.3,
  "wand_dicke": 0.4,
@@ -28,8 +28,8 @@
   {
    "name": "[Fenster]",
    "u": [
-    0.9,
-    3.2
+    2.6,
+    3.4
    ],
    "y": [
     0.9,
@@ -50,17 +50,26 @@
  ],
  "innenwaende": [
   {
+   "id": "w_hausflur",
+   "u": 2.3,
+   "v": [
+    0.4,
+    12.58
+   ],
+   "tueren": []
+  },
+  {
    "id": "w_hinten",
    "v": 8.6,
    "u": [
-    0.42,
+    2.36,
     8.36
    ],
    "tueren": [
     {
      "u": [
-      1.0,
-      2.3
+      2.7,
+      4.0
      ],
      "y": [
       0,
@@ -83,7 +92,7 @@
   },
   {
    "id": "w_wc_lager",
-   "u": 4.4,
+   "u": 5.0,
    "v": [
     8.6,
     12.58
@@ -93,14 +102,26 @@
  ],
  "zonen": [
   {
+   "id": "hausflur",
+   "name": "[Hausflur]",
+   "u": [
+    0,
+    2.3
+   ],
+   "v": [
+    0,
+    13.4
+   ]
+  },
+  {
    "id": "gastraum",
    "name": "[Gastraum]",
    "u": [
-    0.4,
-    8.41
+    2.3,
+    8.9
    ],
    "v": [
-    0.4,
+    0,
     8.6
    ]
   },
@@ -108,28 +129,43 @@
    "id": "toiletten",
    "name": "[Toiletten]",
    "u": [
-    0.4,
-    4.4
+    2.3,
+    5.0
    ],
    "v": [
     8.6,
-    12.6
+    13.4
    ]
   },
   {
    "id": "lager",
    "name": "[Lager]",
    "u": [
-    4.4,
-    8.41
+    5.0,
+    8.9
    ],
    "v": [
     8.6,
-    12.6
+    13.4
    ]
   }
  ],
  "moebel": [
+  {
+   "name": "[Treppe]",
+   "u": [
+    0.5,
+    2.15
+   ],
+   "v": [
+    7.0,
+    12.5
+   ],
+   "y": [
+    0,
+    3.4
+   ]
+  },
   {
    "name": "[Tresen]",
    "u": [
@@ -163,12 +199,12 @@
   {
    "name": "[Tisch]",
    "u": [
-    1.0,
-    2.0
+    2.8,
+    3.8
    ],
    "v": [
-    1.6,
-    2.6
+    1.8,
+    2.8
    ],
    "y": [
     0,
@@ -178,8 +214,8 @@
   {
    "name": "[Tisch]",
    "u": [
-    1.0,
-    2.0
+    2.8,
+    3.8
    ],
    "v": [
     4.2,
@@ -193,12 +229,12 @@
   {
    "name": "[Tisch]",
    "u": [
-    3.0,
-    4.0
+    4.2,
+    5.0
    ],
    "v": [
     6.0,
-    7.0
+    6.8
    ],
    "y": [
     0,
@@ -208,8 +244,8 @@
   {
    "name": "[Automat]",
    "u": [
-    0.45,
-    1.0
+    2.45,
+    3.0
    ],
    "v": [
     5.8,
@@ -223,8 +259,8 @@
   {
    "name": "[WC]",
    "u": [
-    0.6,
-    1.2
+    2.6,
+    3.2
    ],
    "v": [
     11.6,
@@ -236,6 +272,21 @@
    ]
   },
   {
+   "name": "[Waschbecken]",
+   "u": [
+    4.4,
+    4.9
+   ],
+   "v": [
+    10.0,
+    10.6
+   ],
+   "y": [
+    0,
+    0.9
+   ]
+  },
+  {
    "name": "[Regal]",
    "u": [
     7.8,
@@ -243,11 +294,26 @@
    ],
    "v": [
     9.6,
-    12.5
+    11.6
    ],
    "y": [
     0,
     2.0
+   ]
+  },
+  {
+   "name": "[Tresor]",
+   "u": [
+    5.2,
+    6.0
+   ],
+   "v": [
+    9.0,
+    9.7
+   ],
+   "y": [
+    0,
+    1.0
    ]
   }
  ],
@@ -306,7 +372,7 @@
    ],
    "v": [
     5.0,
-    6.0
+    5.8
    ],
    "name": "[Platz Gast]"
   },
@@ -315,12 +381,12 @@
    "zweck": "tisch",
    "zone": "gastraum",
    "u": [
-    1.0,
-    2.0
+    2.8,
+    3.8
    ],
    "v": [
-    1.6,
-    2.6
+    1.8,
+    2.8
    ],
    "name": "[Tisch]"
   },
@@ -329,8 +395,8 @@
    "zweck": "tisch",
    "zone": "gastraum",
    "u": [
-    1.0,
-    2.0
+    2.8,
+    3.8
    ],
    "v": [
     4.2,
@@ -343,12 +409,12 @@
    "zweck": "tisch",
    "zone": "gastraum",
    "u": [
-    3.0,
-    4.0
+    4.2,
+    5.0
    ],
    "v": [
     6.0,
-    7.0
+    6.8
    ],
    "name": "[Tisch]"
   },
@@ -357,8 +423,8 @@
    "zweck": "automat",
    "zone": "gastraum",
    "u": [
-    0.45,
-    1.0
+    2.45,
+    3.0
    ],
    "v": [
     5.8,
@@ -371,39 +437,79 @@
    "zweck": "lager",
    "zone": "lager",
    "u": [
-    4.9,
-    7.2
+    5.4,
+    7.4
    ],
    "v": [
-    10.0,
+    10.2,
     12.4
    ],
    "name": "[Lagerplatz]"
+  },
+  {
+   "id": "tresor",
+   "zweck": "tresor",
+   "zone": "lager",
+   "u": [
+    5.2,
+    6.0
+   ],
+   "v": [
+    9.0,
+    9.7
+   ],
+   "name": "[Tresor]"
   },
   {
    "id": "frei",
    "zweck": "frei",
    "zone": "gastraum",
    "u": [
-    2.5,
-    3.5
+    4.0,
+    4.7
    ],
    "v": [
-    2.4,
-    4.6
+    2.9,
+    4.2
    ],
    "name": "[freie Stellfläche]"
   }
  ],
  "sprung": {
-  "u": 3.0,
-  "v": 3.4
+  "u": 4.3,
+  "v": 3.0
  },
  "anwendung": [
   {
    "haus": "G2004",
    "laden": "L103",
    "grund": "Kneipe der Karte (laden_art kneipe) in einem Altstadthaus (Giebelhaus, 8,8 × 13,3 m, 4 Geschosse zu 3,75 m), ein Körper mit Tür, Gelände eben (Tür 5,90 m, höchster Punkt im Grundriss 5,91 m), Tür mittig; gemessen 30.11., 02:2x."
+  }
+ ],
+ "tueren_aussen": [
+  {
+   "name": "[Haustür]",
+   "u": [
+    0.75,
+    2.05
+   ],
+   "v": 0,
+   "y": [
+    0,
+    2.3
+   ]
+  },
+  {
+   "name": "[Hintertür]",
+   "u": [
+    6.13,
+    7.43
+   ],
+   "v": 13.1,
+   "y": [
+    0,
+    2.2
+   ]
   }
  ]
 }

@@ -97,7 +97,7 @@ const SOLL = { orte: 26, schnitt_ueber: 2.6, tuer_aussen_m: 1.6, dt: 1 / 30, r_f
   { const w = []; const bilder = [];
     for (const [ort, raum] of [['Test: Innen – Kesselhaus Halle unten', KH], ['Test: Innen – Kesselhaus Empore', KH], ['Test: Innen – Laden Verkaufsraum', LA], ['Test: Innen – Kesselhaus vor der Tür', null]]) {
       for (const m of [0, 1, 2, 4]) {
-        const r = await p.evaluate(([ort, m]) => { __t.hin(ort); sicht(m); kam.neig = m === 1 ? -.3 : kam.neig; schritt(0); zeichne(1 / 30); return Object.assign({ eye: eye.slice(), steht, bild: window.__innenBild }, __innen.zustand()); }, [ort, m]);
+        const r = await p.evaluate(([ort, m]) => { __t.hin(ort); sicht(m); kam.neig = m === 1 ? -.3 : kam.neig; schritt(0); zeichne(1 / 30); return Object.assign({ eye: eye.slice(), steht, bild: window.__innenBild, huellen: D.haus.filter(h => h.ix === 1).length }, __innen.zustand()); }, [ort, m]);   // draußen fehlen genau die Wände der Hüllen (seit N2: Kesselhaus 4, Kneipe 1, Lagerhalle 1)
         const name = ort.replace('Test: Innen – ', '') + ' Sicht ' + (m + 1);
         if (raum) {
           if (r.raum !== raum.id) { w.push(name + ': nicht drinnen'); continue; }
@@ -106,7 +106,7 @@ const SOLL = { orte: 26, schnitt_ueber: 2.6, tuer_aussen_m: 1.6, dt: 1 / 30, r_f
           if (soll !== null && Math.abs(r.bild.schnitt - soll) > 1e-6) w.push(name + ': Schnitt ' + r.bild.schnitt + ' statt ' + soll);
           if (soll === null && r.bild.schnitt !== null && isFinite(r.bild.schnitt)) w.push(name + ': schneidet in Sicht ' + (m + 1));
           if (raum.art === 'nahtlos' && (m === 0 || m === 4) && r.bild.weg <= 4) w.push(name + ': Dach nicht ausgeblendet');
-        } else if (r.raum !== null || isFinite(r.bild.schnitt) || r.bild.weg !== 4) w.push(name + ': draußen wird ausgeblendet (' + JSON.stringify(r.bild) + ')');
+        } else if (r.raum !== null || isFinite(r.bild.schnitt) || r.bild.weg !== r.huellen || r.bild.geschnitten) w.push(name + ': draußen wird ausgeblendet (' + JSON.stringify(r.bild) + ')');
         if (raum && raum.art === 'nahtlos' && (m === 0 || m === 4) && !(r.bild.geschnitten > 0)) w.push(name + ': Nachbarteile und Dach nicht mit Schnitt gezeichnet');
         if (m !== 2) { await p.evaluate(() => { document.getElementById('soll').style.display = 'none'; }); await p.waitForTimeout(1200); const fn = path.join(ROOT, 'art/karte3/innen', 'welt-' + (raum ? raum.id.split(':')[0] : 'draussen') + '-' + ort.split('– ')[1].split(' ')[1].replace(/[^a-zäöü]/gi, '') + '-sicht' + (m + 1) + '.png'); await p.screenshot({ path: fn }); bilder.push(path.basename(fn)); }
       } }

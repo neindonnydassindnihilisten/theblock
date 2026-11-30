@@ -4,7 +4,7 @@
  "art": "nahtlos",
  "vorlage": true,
  "zweck": "lager",
- "hinweis": "AUSBAU-E Nachtarbeit N2 (Auftrag 2026-11-30-0126-ausbau-e-nacht, Bauzettel bauzettel-innen-ab.md Abschnitt 10): nahtloser Raum im Erdgeschoss eines Hauses der Karte (Auftrag 29.11.: „Bahnhof, Hallen und Kneipen nahtlos (Dach und obere Stockwerke blenden aus, Kamera bleibt)“). Rahmen: u längs der Front (von außen links → rechts, u = 0 an der linken Ecke), v ins Haus; Höhen über dem Boden. Hülle = der Hauskörper der Karte, ihre Wände in voller Höhe aus den Raumdaten (Tür und Fenster der Front als Öffnungen). Maße und Aufteilung: Wahl nach Vorschlag, 30.11., kippbar; Namen in eckigen Klammern sind Platzhalter. Spielmaße wie W22 (Türen 1,3–1,6 m, hinter jeder Tür 1,2 m frei). Vorlage 6 von 8 (architektur.md 5a: Halle = Lager; erfahrungen.md 12: Lagerhallen von innen mit Wachen und Tresor). Eine Halle bis unters Dach (keine Zwischendecke; von oben und isometrisch Schnitt bei Fußhöhe + 2,6 m), Hochregale, Lagerflächen, Plätze für Wachen, Büro mit Tresorplatz. Kein Tor für Autos (Frage F11) – nur die Tür der Karte.",
+ "hinweis": "AUSBAU-E Nachtarbeit N2 (Auftrag 2026-11-30-0126-ausbau-e-nacht, Bauzettel bauzettel-innen-ab.md Abschnitt 10): nahtloser Raum im Erdgeschoss eines Hauses der Karte (Auftrag 29.11.: „Bahnhof, Hallen und Kneipen nahtlos (Dach und obere Stockwerke blenden aus, Kamera bleibt)“). Rahmen: u längs der Front (von außen links → rechts, u = 0 an der linken Ecke), v ins Haus; Höhen über dem Boden. Hülle = der Hauskörper der Karte, ihre Wände in voller Höhe aus den Raumdaten (Tür und Fenster der Front als Öffnungen). Maße und Aufteilung: Wahl nach Vorschlag, 30.11., kippbar; Namen in eckigen Klammern sind Platzhalter. Spielmaße wie W22 (Türen 1,3–1,6 m, hinter jeder Tür 1,2 m frei). Vorlage 6 von 8 (architektur.md 5a: Halle = Lager; erfahrungen.md 12: Lagerhallen von innen mit Wachen und Tresor). Eine Halle bis unters Dach (keine Zwischendecke; von oben und isometrisch Schnitt bei Fußhöhe + 2,6 m), Hochregale, Lagerflächen, Plätze für Wachen, Büro mit Tresorplatz. Kein Tor für Autos (Frage F11) – die Tür der Karte und ein Notausgang an der Seite (Fluchtweg, zweiter Prüfer N2). Fensterband in der Front (4,5–6,5 m); die Oberlichter der Karte sitzen auf dem Dach (Nachbarteile, mit Schnitt). Tragwerk (Stützen oder Binder über 39 m) nicht gebaut, nicht geprüft.",
  "hoehe": "halle",
  "decke_dicke": 0.0,
  "wand_dicke": 0.4,
@@ -37,7 +37,7 @@
    ]
   },
   {
-   "name": "[Oberlicht]",
+   "name": "[Fensterband]",
    "u": [
     10,
     20
@@ -48,7 +48,7 @@
    ]
   },
   {
-   "name": "[Oberlicht]",
+   "name": "[Fensterband]",
    "u": [
     30,
     40
@@ -59,7 +59,7 @@
    ]
   },
   {
-   "name": "[Oberlicht]",
+   "name": "[Fensterband]",
    "u": [
     70,
     80
@@ -113,30 +113,6 @@
  ],
  "zonen": [
   {
-   "id": "halle",
-   "name": "[Halle]",
-   "u": [
-    2.0,
-    44.0
-   ],
-   "v": [
-    0.4,
-    32.0
-   ]
-  },
-  {
-   "id": "halle_ost",
-   "name": "[Halle]",
-   "u": [
-    44.0,
-    88.0
-   ],
-   "v": [
-    6.0,
-    32.0
-   ]
-  },
-  {
    "id": "buero",
    "name": "[Büro]",
    "u": [
@@ -144,8 +120,20 @@
     64.0
    ],
    "v": [
-    0.4,
+    0.0,
     6.0
+   ]
+  },
+  {
+   "id": "halle",
+   "name": "[Halle]",
+   "u": [
+    -2.0,
+    96.0
+   ],
+   "v": [
+    0.0,
+    40.0
    ]
   }
  ],
@@ -269,6 +257,21 @@
     0,
     2.0
    ]
+  },
+  {
+   "name": "[Tresor]",
+   "u": [
+    56.6,
+    57.6
+   ],
+   "v": [
+    0.8,
+    1.8
+   ],
+   "y": [
+    0,
+    1.2
+   ]
   }
  ],
  "stellflaechen": [
@@ -303,7 +306,7 @@
   {
    "id": "lager_3",
    "zweck": "lager",
-   "zone": "halle_ost",
+   "zone": "halle",
    "u": [
     52,
     72
@@ -317,7 +320,7 @@
   {
    "id": "lager_4",
    "zweck": "lager",
-   "zone": "halle_ost",
+   "zone": "halle",
    "u": [
     52,
     72
@@ -389,7 +392,7 @@
   {
    "id": "wache_3",
    "zweck": "wache",
-   "zone": "halle_ost",
+   "zone": "halle",
    "u": [
     76.0,
     77.0
@@ -412,7 +415,7 @@
     0.8,
     1.8
    ],
-   "name": "[Tresorplatz]"
+   "name": "[Tresor]"
   },
   {
    "id": "tisch",
@@ -452,6 +455,20 @@
    "haus": "H1",
    "laden": "L333",
    "grund": "Halle der Karte in Hafen West (Laden L333, leer – eine Lagerhalle, die man nutzen kann), 93,7 × 39 m Trapez, ein Geschoss 9 m, Gelände eben (Tür 2,72 m, höchster Punkt 2,71 m); gemessen 30.11., 02:2x."
+  }
+ ],
+ "tueren_aussen": [
+  {
+   "name": "[Notausgang]",
+   "u": 92.6,
+   "v": [
+    18.0,
+    19.6
+   ],
+   "y": [
+    0,
+    2.3
+   ]
   }
  ]
 }

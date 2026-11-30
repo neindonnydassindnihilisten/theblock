@@ -301,7 +301,8 @@ function durchWand(W, r, eye, f, rechts, fov) {      // Ecken der Nahebene und S
             for (const k of r.koerper) if (ok && (k.art === 'wand' || k.art === 'treppe' || (k.art !== 'gelaender' && k.y1 - k.y0 >= 1.6)) && k.y0 < tp[1] + 1.5 && k.y1 > b.y - .1 && polyAbst(px, pz, k.p) < .75) ok = false; }
           if (!ok) continue; frei++; const ab = Math.hypot(c.eye[0] - tp[0], c.eye[2] - tp[2]);
           if (ab < SOLL.kamera_frei_k * SOLL.kamera_abst * Math.cos(.08) - .01) { f.push(r.id + ' Schulter (' + x.toFixed(1) + ' | ' + z.toFixed(1) + ' | ' + b.y.toFixed(1) + ') Gier ' + gier.toFixed(2) + ': Kamera ohne Grund nah am Kopf (' + ab.toFixed(2) + ' m)'); if (f.length > 40) break; } } } }
-      if (r.art === 'nahtlos' && frei < 50) f.push(r.id + ': zu wenig freie Kamerastellungen (' + frei + ')'); }
+      // Mindestzahl für den Beleg: 50 im Kesselhaus (Lauf 1); kleinere nahtlose Räume seit N2 (Kneipe 6 m breit) mindestens 10
+      if (r.art === 'nahtlos' && frei < (r.id === 'kesselhaus' ? 50 : 10)) f.push(r.id + ': zu wenig freie Kamerastellungen (' + frei + ')'); }
     // Decke im Umkreis: Auge 0,1 m unter der Unterseite der Empore, 0,3 m neben ihrer Kante – die Kamera muss mindestens kamera_decke_min darunter
     if (r.art === 'nahtlos' && r.boeden.some(q => q.ebene === 1 && q.name)) { const b = r.boeden.find(q => q.ebene === 1 && q.name), [mx, mz] = mitte(b.p);   // nur Räume mit Empore (Nachtarbeit N2: Kneipe und Halle haben keine)
       for (let i = 0; i < b.p.length; i++) { const p0 = b.p[i], p1 = b.p[(i + 1) % b.p.length], ex = (p0[0] + p1[0]) / 2, ez = (p0[1] + p1[1]) / 2, dx = ex - mx, dz = ez - mz, l = Math.hypot(dx, dz), x = ex + dx / l * .3, z = ez + dz / l * .3;
