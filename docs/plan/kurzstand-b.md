@@ -96,9 +96,11 @@ Fassung 13, 30.11.2026 (Lauf 15, Opus 5.5, ab 05:57, übernommen nach Limit; nac
 ## 8. Nächstes Paket
 **Keins** – die Liste der Spur (zuletzt B1h) ist abgearbeitet. Nächster Schritt: Zusammenführen, sobald alle vier Sperren „fertig“ stehen.
 
-## Schlussstand (30.11.2026, Lauf 13)
-**Spur B fertig** (30.11.2026, 01:45, Uhrzeit aus `date`). Die Liste der Spur ist abgearbeitet: B1–B9, B1f, B1g, B1h.
-- **Fertig und geprüft:** B1h (B1g ohne Rückschritt) – N5, V8 und `k3-gegenrichtung` zugleich grün, ohne eine Prüfung zu lockern; neue Prüfungen N15, G20, G21; Pflichtprüfungen wie vorher; B2–B9 und `k3-dynamik` (76/76) grün; Ladetests ok mit Gegenproben; Probe neu gebaut, Hauptspieldatei byte-gleich (3af4500c…). Dazu B1g (mit B1h), B1f, B1–B9 wie in Fassung 11.
-- **Offen:** Gegenproben `k3-nebenspur` 32/38 und `k3-gegenrichtung` 40/41 (Abschnitt 6, `b13-gegenproben-alle.txt`); die übrigen 98 Gegenproben von `k3-verkehr-b1` nicht neu gelaufen; Fragen des zweiten Prüfers B1h (Abschnitt 6); Abnahme mit den bekannten Roten.
-- **Angefangen:** nichts. **B1g ist an.**
-- **Ansehen:** Probe `dist/der-block-karte3-probe-b.html`, Gruppe „Neu zum Testen“, zuerst **Test: Verkehr B – Sattelzug wartet am Knick auf den Gegenverkehr (Wallring, StVO § 6)** (B1g/B1h), dann B1f, B6–B9.
+## Schlussstand (30.11.2026, Lauf 15)
+**Spur B fertig** (30.11.2026, Uhrzeit aus `date` in der Sperre). Die Liste der Spur ist abgearbeitet: B1–B9, B1f, B1g, B1h; nachts (Lauf 14, 15) offene Punkte aus Abschnitt 6.
+- **Kern unverändert seit `429665ea`** (B1h, **B1g an**); `src/`, `fahren.js`, Motor, Hauptspieldatei (3af4500c…), Spurnetz, `alt/` unverändert (`b15-unveraendert.txt`). Für Spur A gilt `429665ea` oder der letzte Stand (nur Prüfungen und Docs dazu).
+- **Fertig und geprüft (Lauf 15, nur Prüfungen):** Gegenproben am Kern B1h erstmals ganz – `k3-verkehr-b1` 104/105 (D27 gleichwertig), `k3-nebenspur` 33/39 (die sechs grünen verstanden, W76), autoklau 88/88, schaden 60/60, rennen 77/77, autohaendler 74/74, wagentypen jetzt alle rot, verkehrsleute 83/83, `k3-gesamt` Q13 rot. Behoben in den Prüfungen: 7 Gegenproben fanden ihre Stelle nicht (Wächter `k3-gegenproben-stellen` in `k3-pflicht-b.sh`); B1f maskierte G13 (V14 Fassung 8); seltene Heck-Lagen (V7 Fassung 8b); wagentypen W1 (Abbruch) und W3 (Tempo-Abstand). Zweiter Prüfer: 8 Befunde, behoben; seine Fehlervarianten sind Gegenproben C18–C21.
+- **Offen:** polizeiwagen-Gegenproben (siehe unten); D27 (Prüfnetz-Vorschlag, W77); k3-gegenrichtung M39 (seit Lauf 13); Fragen in Abschnitt 6/6a (W67–W77 kippbar); Abnahme mit den bekannten Roten (Entscheidungsliste „heute“, F25 11:30 aus der geplanten Aufgabe). Für den Zusammenführ-Lauf: `k3-gesamt` G10 braucht die Geschichte bis 31329a0 (flacher Klon → rot ohne Befund); Vorschlag W74 (eine Zeile `oepnv.js`).
+- **Angefangen:** nichts am Kern. **B1g ist an.**
+- **Ansehen:** Probe `dist/der-block-karte3-probe-b.html`, Gruppe „Neu zum Testen“, zuerst **Test: Verkehr B – Sattelzug wartet am Knick auf den Gegenverkehr (Wallring, StVO § 6)** (B1g/B1h), dann B1f, B6–B9 (Probe unverändert seit Lauf 13, Kern gleich).
+- polizeiwagen: POLIZEIWAGEN_ERGEBNIS
