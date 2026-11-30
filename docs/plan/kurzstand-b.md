@@ -64,6 +64,17 @@ Fassung 12, 30.11.2026 (Lauf 13, Opus 5.5, 29.11. 21:07 – 30.11.; Paket B1h na
 - **B9, B8, B7, B6, B5, B4, G7 Taxi:** Fragen unverändert wie in Fassung 11 (Rennen: Gegner-Tempo, Treffpunkt, Polizei; Händler: Tuning nur eigene, Nitro, Panzer, Wrack-Preis, Abschleppen; Schaden: Pay'n'Spray, Brand; Klauen: Wegfahrsperre, Besitzer; Polizei: Streife 29 km/h, Blaulicht-Platzhalter; Leute: Hupen; Taxi-Zentrale), Wahlen W1–W66 kippbar.
 - `fire_trigger` wird von der Freigabe-Prüfung abgelehnt; der stündliche Start bleibt Rückfall.
 
+## 6a. Für den Projektinhaber zum Kippen (Lauf 14, nach Vorschlag, 30.11., kippbar; Einzelheiten `wahlen-b.md`)
+- **W67 B1g/B1h:** Patts nach Regel 8 so lassen (Langläufe 0 Berührungen); Sattelzug starr (Motor gesperrt); an den ersten/letzten 7,5 m regelt die Kreuzung; Wohnstraßen ohne Messung, bis dort ein langer Wagen fährt; gemeinsames Belegen der Engstelle = eigenes Paket nach dem Zusammenführen.
+- **W68 B5:** Streife 29 km/h bleibt (Einsatz schneller); Verfolgung mit Rammen = eigenes Paket; Aussehen/Blaulicht offen (Design).
+- **W69 B6:** Wegfahrsperre, getypte Wagen klauen, Fahrer holt Auto zurück, Passanten klauen = nicht jetzt (fremde Kerne/Spur C).
+- **W70 B7:** Werkstatt und Lackierer getrennt; 750 DM × Schaden; Brand/Explosion bei Spur C.
+- **W71 B8:** Tuning an jedem Wagen; Nitro ab Werk nur Turbo GT; Wrack holen 15 %; Speichern der Garage bei Spur A (A11).
+- **W72 B9:** Treffpunkt auf der Fahrbahn; Polizei hält Rennen nicht eigens an; Ruf beim Sieg bei Spur A (Ereignis `rennen_ende`).
+- **W73 G7 Taxi:** bleibt beim Taxi-Kern.
+- **W74 Bus-Länge:** gemessen ohne Folge (7 von 401); eine Zeile in `oepnv.js` für den Zusammenführ-Lauf vorgeschlagen.
+- **W75 Zahlen:** 3,5 m/s² belegt (AASHTO 3,4), 2,5 m/s² begründet (IDM 1,67 … AASHTO), 12 m = Höchstlänge Kfz (§ 32 StVZO) – **Befund: ein echter Sattelzug ist 15,50 m lang**, unser „Sattelzug“ 12 m; Fahrerflucht 5 Spielminuten = unterer Rand der Rechtsprechung (10–15 min kippbar); Rest Spielwerte mit Herkunft.
+
 ## 7. Sprungpunkte der Spur (Probe `dist/der-block-karte3-probe-b.html`, Gruppe „Neu zum Testen“)
 - B1g/B1h: **Test: Verkehr B – Sattelzug wartet am Knick auf den Gegenverkehr (Wallring, StVO § 6)** (Text um B1h ergänzt: der Nachbar hält hinter der Nase; an der Kreuzung wartet keiner).
 - B1f: **Test: Verkehr B – Sattelzug neben der Nachbarspur am Knick (Wallring, behoben)**.
