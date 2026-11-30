@@ -25,14 +25,22 @@ Zweig `claude/ausbau-innen` ab `f9005ac`. Auftrag `2026-11-29-2319-ausbau-e`. Sp
 - **Bekannt für den Zusammenführ-Lauf:** `test/k3-gesamt.cjs` G10 vergleicht alle Kerne in `src/k3/` mit einem alten Stand – `innen.js` erscheint dort als „geändert“, bis er in `SOLL.stand` eingetragen ist (hier nicht geändert, fremder Test).
 
 ## Lehren (Kurzform)
-LE1 Kommentar am Zeilenende schluckt Code (F59 wieder) · LE2 Riesenfläche im Dunst (Kacheln, Bild jeder Sicht ansehen) · LE3 Vergleich nur mit Entferntem, nie mit Hinzugefügtem. Bewährt: Prüfung zuerst mit Ausgangswert, Gegenproben je Zahl, zweiter Prüfer findet Prüflücken (16 grüne Fehlervarianten, alle mit neuen Fällen gedeckt).
+LE1 Kommentar am Zeilenende schluckt Code (F59 wieder) · LE2 Riesenfläche im Dunst (Kacheln, Bild jeder Sicht ansehen) · LE3 Vergleich nur mit Entferntem, nie mit Hinzugefügtem · LE4 LE1 ein zweites Mal – nach jedem Textersatz sofort laden/prüfen. Bewährt: Prüfung zuerst mit Ausgangswert, Gegenproben je Zahl, zweiter Prüfer findet Prüflücken (Runde 1: 16 grüne Fehlervarianten, Runde 2: 2 – alle mit neuen Fällen gedeckt oder als gleichwertig belegt).
 
-## Offen / Fragen an den Projektinhaber (Vorschlag zuerst)
-1. Außentreppe zur Wohnung: (a) später begehbar machen und Tür auf der Empore (Vorschlag) · (b) weglassen.
-2. Fensterwand des Flügels unten: (a) große Fenster zur Hofseite, Podeste der Außentreppe davor in Kauf nehmen (Vorschlag) · (b) geschlossen lassen.
-3. Empore: (a) wie gebaut um den ganzen Raum (Vorschlag) · (b) nur um die Halle (14,5 × 13 m).
-4. Kamera direkt an einer Wand springt an den Kopf, die Figur füllt dann das Bild (wie draußen im Motor): (a) Kamera hebt sich über den Kopf und schaut herab (Vorschlag) · (b) so lassen.
-5. Laden-Raum 400 m über der Tür (eigene Welt) – passt das, oder soll er neben der Karte liegen?
+## Schlussstand
+**Fertig und geprüft:** E1 (nahtlos, Schnitt, Sichten 1/2/3 und 5 isometrisch, Kern mit Schnittstelle) und E2 (Kesselhaus, Laden mit Hinterzimmer, Vorlagen als Daten). Prüfung 8/8, Gegenproben 48 von 48 rot (eine weitere gleichwertig gestrichen, Grund im Kopf der Datei), Weltprüfung 7/7 im echten Motor, ohne Schalter byte-gleich. Zweiter Prüfer zwei Runden, Befunde behoben (Bauzettel Abschnitte 6 und 7).
+**Angefangen:** nichts.
+**Offen:** Gefallen und flüssiges Laufen (nur mit Grafikkarte prüfbar); Fragen unten. Abnahme: ein Haken der Daueranforderung „Uhrzeiten der Entscheidungsliste“ schlägt auf die Frist „11:30“ aus dem Auftragstext an, die im Bericht `abnahme-letzter.md` steht (keine Entscheidungszeit) – nicht umgangen, nur gemeldet. Für den Zusammenführ-Lauf: `k3-gesamt` G10 kennt `innen.js` noch nicht (siehe oben).
+
+**Fragen an den Projektinhaber (Auswahl, Vorschlag zuerst):**
+1. Außentreppe zur Wohnung (steht draußen vor der Fensterwand, noch nicht begehbar): (a) begehbar machen und Tür vom Podest (6 m) in den Wohnbereich (Vorschlag) · (b) weglassen.
+2. Fensterwand des Flügels: (a) zwei Fenster an der Empore wie gebaut, unten geschlossen (Vorschlag) · (b) hohe Fensterwand über beide Ebenen.
+3. Empore: (a) um den ganzen Raum wie gebaut (Vorschlag) · (b) nur um die Halle 14,5 × 13 m · (c) nur über Eck wie auf dem Foto.
+4. Kamera direkt an einer Wand springt an den Kopf (die Figur füllt dann das Bild, wie draußen): (a) Kamera hebt sich und schaut von oben auf die Figur (Vorschlag) · (b) so lassen.
+5. Raum mit Schnitt: (a) 400 m über der Tür wie gebaut (Vorschlag) · (b) neben der Karte.
+6. Isometrische Sicht: (a) auch draußen als Sicht 5 behalten (Vorschlag) · (b) nur drinnen.
 
 ## Sprungpunkte (Probe, H → „Neu zum Testen“)
 Test: Innen – Kesselhaus vor der Tür (nahtlos hinein) · Kesselhaus Halle unten · Kesselhaus Fuß der Treppe · Kesselhaus Empore, Wohnbereich · Kesselhaus isometrisch (Sicht 5) · Kesselhaus von oben (Sicht 1) · Laden vor der Tür (Schnitt hinein) · Laden Verkaufsraum · Laden Hinterzimmer · Laden isometrisch (Sicht 5).
+
+Spur E fertig – 30.11.2026, 01:13 (Lauf 1; Abnahme 8 erfüllt, 1 teilweise, ein gemeldeter Fehlalarm der Uhrzeit-Prüfung, siehe Schlussstand).

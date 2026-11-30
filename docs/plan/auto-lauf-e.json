@@ -1,10 +1,13 @@
 {
- "status": "läuft",
+ "status": "fertig",
  "start": "2026-11-29T23:14:38+01:00",
- "herzschlag": "2026-11-30T01:09:38+01:00",
+ "herzschlag": "2026-11-30T01:13:52+01:00",
  "auftrag": "2026-11-29-2319-ausbau-e",
- "paket": "E1+E2 (Abschluss)",
- "erledigt": [],
- "jetzt": "Lauf 1: Abnahme läuft erneut seit 01:09 (~5 min); danach Schlussstand, Sperre fertig.",
- "notiz": "Spur E Innenräume, Lauf 1 (erster Lauf)."
+ "paket": "keins (fertig)",
+ "erledigt": [
+  "E1",
+  "E2"
+ ],
+ "jetzt": "Spur E fertig (30.11.2026, 01:13): nichts läuft mehr; Zusammenführen startet, wenn alle Sperren A–E auf fertig stehen.",
+ "notiz": "Spur E fertig (Lauf 1): E1 und E2 gebaut und geprüft; Schlussstand in docs/plan/kurzstand-e.md. Prüfung 8/8, Gegenproben 48/48, Weltprüfung 7/7, byte-gleich ohne Schalter. Kein neues Paket."
 }

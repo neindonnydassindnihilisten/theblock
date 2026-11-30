@@ -2,7 +2,7 @@
 
 Auftrag im Wortlaut: „Lauf 1 der geplanten Aufgabe „THE BLOCK Ausbau E – Innenräume“ (Spur E der Ausbau-Läufe 29.–30.11.2026). Frage des Projektinhabers (29.11.2026, 22:55–23:0x): „Was ist mit Innenräumen?“ Fragerunde als Auswahl, Antworten: Wann „Jetzt als Spur E“; Erster Raum „Kesselhaus + ein Laden (Vorschlag)“ – „Kesselhaus wie entschieden als Unterkunft, dazu die Vorlage ‚Laden mit Hinterzimmer‘, weil Überfälle, Tresor, Kunden und stiller Alarm sie brauchen“; Übergang „Je nach Ort“ – „Bahnhof, Hallen und Kneipen nahtlos (Dach und obere Stockwerke blenden aus, Kamera bleibt), Wohnungen und kleine Läden mit kurzem Schnitt (Abblenden an der Tür, Raum darf größer sein als das Haus)“; Bilder „Erst Grauraum (Vorschlag)“ – „Wände, Böden, Möbel als Kästen mit Platzhalter-Namen; Bilder erst nach Abstimmung, vor jedem fal-Bild fragen“. Liste der Spur: E1 Betreten und Verlassen im Motor (nahtlos und Schnitt, alle drei Sichten, isometrisch soweit möglich, Kern src/k3/innen.js), E2 zwei Räume im Grauraum (Kesselhaus nahtlos, Vorlage Laden mit Hinterzimmer mit Schnitt an einem echten Laden, Vorlagen als Daten mit Stellflächen) – nichts darüber hinaus; längstens bis 30.11.2026, 11:30."
 
-**8 erfüllt · 1 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 2**
+**8 erfüllt · 1 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 1**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
@@ -27,8 +27,8 @@ Auftrag im Wortlaut: „Lauf 1 der geplanten Aufgabe „THE BLOCK Ausbau E – I
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 1 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✗ | FEHLER: Quellen-Check „innen“ nicht bestanden (Rückgabewert 1) |
-| Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✗ | FEHLER: abnahme-letzter.md: 11:30 liegt nach der letzten Änderung der Datei (01:04) (Rückgabewert 1) |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „innen“ um 2026-11-29 23:27, Quellen-Check bestanden |
+| Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✗ | FEHLER: abnahme-letzter.md: 11:30 liegt nach der letzten Änderung der Datei (01:08) (Rückgabewert 1) |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (17 SB-Regeln) |
 | Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 12 Docs gelesen und belegt |
@@ -38,5 +38,4 @@ Auftrag im Wortlaut: „Lauf 1 der geplanten Aufgabe „THE BLOCK Ausbau E – I
 | Okay-Sperre | ✔ | Okay belegt: „Erst Grauraum (Vorschlag)“ (29.11.2026, 23:0x) für 10 gesperrte Dateien |
 
 ## Fehler
-- Daueranforderung „Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check)" nicht bestanden – FEHLER: Quellen-Check „innen“ nicht bestanden (Rückgabewert 1)
-- Daueranforderung „Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25)" nicht bestanden – FEHLER: abnahme-letzter.md: 11:30 liegt nach der letzten Änderung der Datei (01:04) (Rückgabewert 1)
+- Daueranforderung „Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25)" nicht bestanden – FEHLER: abnahme-letzter.md: 11:30 liegt nach der letzten Änderung der Datei (01:08) (Rückgabewert 1)
