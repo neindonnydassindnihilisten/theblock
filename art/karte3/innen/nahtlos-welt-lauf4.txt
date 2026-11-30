@@ -1,0 +1,24 @@
+Datei: /home/claude/theblock/dist/der-block-karte3-probe-e.html 12.31 MB, geladen in 6 s
+OK   Y0 Ladetest (lädt ohne Fehler, Räume gleich den Daten, Hülle ohne Kollision des Motors, Sprungpunkte)
+       geladen, 2 nahtlose Räume gleich den Daten, Hülle je ein Körper mit k = 0, je vier Sprungpunkte
+OK   Y1 durch die Tür hinein (Motor, ohne Blende)
+       kneipe:L103: drinnen bei 5.94 m ohne Blende
+       lagerhalle:L333: drinnen bei 2.74 m ohne Blende
+OK   Y2 Wände halten (16 Richtungen, Motor)
+       kneipe:L103: 2880 Bilder in 16 Richtungen, hinaus nur durch die Tür, nie in einen Körper
+       lagerhalle:L333: 2880 Bilder in 16 Richtungen, hinaus nur durch die Tür, nie in einen Körper
+OK   Y3 durch die Tür wieder hinaus (Motor)
+       kneipe:L103: draußen 7.6 m vor der Tür
+       lagerhalle:L333: draußen 7.6 m vor der Tür
+OK   Y4 Sichten drinnen und draußen (Motor, zeichne)
+       drinnen: Schulter und Brust im Raum unter der Decke, von oben und isometrisch Schnitt bei Fußhöhe + 2.6 m mit Dach und oberen Teilen; draußen nichts geschnitten; Bilder: nahtlos-kneipe-sicht1.png, nahtlos-kneipe-sicht2.png, nahtlos-kneipe-sicht5.png, nahtlos-kneipe-draussen-sicht2.png, nahtlos-lagerhalle-sicht1.png, nahtlos-lagerhalle-sicht2.png, nahtlos-lagerhalle-sicht5.png, nahtlos-lagerhalle-draussen-sicht2.png
+OK   Y5 Lauf 3: Fensterblick am Fenster im Zettel (Motor)
+       kneipe:L103 fenster_1: Fenster: strasse in 0.6 m
+       kneipe:L103 fenster_2: Fenster: strasse in 0.6 m
+       lagerhalle:L333 fenster_1: Fenster: strasse in 6.6 m
+       lagerhalle:L333 fenster_2: Fenster: strasse in 6.6 m
+       lagerhalle:L333 fenster_3: Fenster: strasse in 6.6 m
+       lagerhalle:L333 fenster_4: Fenster: strasse in 6.6 m
+       kesselhaus fenster_wohnen_1: Fenster: frei in 80.0 m
+       kesselhaus fenster_wohnen_2: Fenster: frei in 80.0 m
+ERGEBNIS: 6 von 6 Weltprüfungen grün

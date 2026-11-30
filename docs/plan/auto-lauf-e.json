@@ -1,7 +1,7 @@
 {
  "status": "läuft",
  "start": "2026-11-30T09:48:11+01:00",
- "herzschlag": "2026-11-30T09:56:59+01:00",
+ "herzschlag": "2026-11-30T10:17:37+01:00",
  "auftrag": "2026-11-29-2319-ausbau-e",
  "paket": "Lauf 4: N6a Tür vom Podest auf 6 m",
  "erledigt": [
@@ -16,6 +16,6 @@
   "Behebung zweiter Prüfer Lauf 3 und Nachprüfer",
   "N7 Fensterblick nahtlos"
  ],
- "jetzt": "Lauf 4: N6a seit 09:55 – Daten und Kern gebaut, Prüfung 7/7 und alte Schnellprüfungen grün (09:56); als Nächstes Kamera/Wege, Probe, Weltprüfung, zweiter Prüfer; erwartetes Ende 10:50.",
+ "jetzt": "Lauf 4: N6a seit 09:55 – zweiter Prüfer gelaufen, Befunde 1, 4, 6a–d behoben (Prüfung 7/7, Gegenproben 25/25, byte-gleich; 10:17); laufen gerade die Weltprüfungen; danach Schlussstand, Sperre fertig ab 11:00.",
  "notiz": "Lauf 3 (05:48–09:29): Sperre frei vor 11:00 nach Auftrag; Selbststart mit fire_trigger abgelehnt; stündlicher Start um :47 bleibt."
 }

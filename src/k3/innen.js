@@ -75,8 +75,9 @@
       for (const r of this.raeume) {
         if (x < r.a || x > r.c || z < r.b || z > r.d || !imPoly(x, z, r.umriss)) {
           // AUSBAU-E Lauf 4 (N6a): draußen tragen nur die Böden „aussen“ (Podest), und nur, wer schon oben ist (wie die Platten drinnen)
+          // und nur bis 1,5 m darüber (zweiter Prüfer N6a, Befund 4: sonst fiele, wer auf dem oberen Podest stünde, auf dieses – der Boden der Welt kennt die Podeste nicht)
           if (ref === undefined || !r.aussen.length) continue; let ba = null;
-          for (const b of r.aussen) if (ref >= b.y - G && (ba === null || b.y > ba) && x >= b.a - E && x <= b.c + E && z >= b.b - E && z <= b.d + E && imPolyT(x, z, b.p, E)) ba = b.y;
+          for (const b of r.aussen) if (ref >= b.y - G && ref <= b.y + G && (ba === null || b.y > ba) && x >= b.a - E && x <= b.c + E && z >= b.b - E && z <= b.d + E && imPolyT(x, z, b.p, E)) ba = b.y;
           if (ba !== null) return ba; continue; }      // Umriss ohne Toleranz (sonst trüge die Türöffnung 1 cm ins Leere, V3)
         if (ref === undefined) { if (r.art === 'nahtlos') return r.y0; continue; }        // ohne Bezug (Autos, Flug): nur der Boden unten eines nahtlosen Raums
         let best = null;

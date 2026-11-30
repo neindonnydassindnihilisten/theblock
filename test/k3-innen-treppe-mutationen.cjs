@@ -24,9 +24,17 @@ const M = [
   ['T6', 'Sprungpunkt ohne Höhe des Podests', D => { D.orte.find(o => o.id === 'k_aussentreppe').ebene_y -= 6; }],
   ['T6', 'Sprungpunkt fehlt', D => { D.orte = D.orte.filter(o => o.id !== 'k_aussentreppe'); }],
   ['T7', 'Geländer reicht bis zum Boden', D => { for (const k of kh(D).koerper) if (k.name === '[Geländer der Außentreppe]') k.y0 = 3.6; }],
-  ['T2', 'Kern: Boden „aussen“ trägt ohne Bezug (auch vom Hof aus)', null, K => K.replace('if (ref >= b.y - G && (ba === null || b.y > ba)', 'if ((ba === null || b.y > ba)')],
+  ['T2', 'Kern: Boden „aussen“ trägt ohne Bezug (auch vom Hof aus)', null, K => K.replace('if (ref >= b.y - G && ref <= b.y + G && (ba === null || b.y > ba)', 'if (ref <= b.y + G && (ba === null || b.y > ba)')],
   ['T2', 'Kern: Boden „aussen“ trägt nicht (Zweig fehlt)', null, K => K.replace('if (ba !== null) return ba; continue; }', 'continue; }')],
   ['T4', 'Kern: Kollision prüft nur im Kasten des Umrisses', null, K => K.replace('if (x < q.ka - r - 1 || x > q.kc + r + 1 || z < q.kb - r - 1 || z > q.kd + r + 1) continue;', 'if (x < q.a - r - 1 || x > q.c + r + 1 || z < q.b - r - 1 || z > q.d + r + 1) continue;')],
+  // zweiter Prüfer N6a (Befunde 1, 4, 6a, 6b, 6d)
+  ['T1', 'Tür 1 m zurück auf den Umlauf (nicht in den Wohnbereich)', D => { const o = tuer(D), u = [(o.b[0] - o.a[0]) / 1.3, (o.b[1] - o.a[1]) / 1.3], k = kh(D).rahmen.a; o.a = [o.a[0] - k[0], o.a[1] - k[1]]; o.b = [o.b[0] - k[0], o.b[1] - k[1]]; }],
+  ['T4', 'Geländer nur 0,4 m hoch', D => { for (const k of kh(D).koerper) if (k.name === '[Geländer der Außentreppe]') k.y1 = k.y0 + .4; }],
+  ['T5', 'Blick draußen zur Tür statt von ihr weg', D => { const t = kh(D).tueren.find(t => t.id === 'tuer_treppe'); t.aussen.blick += Math.PI; }],
+  ['T5', 'Blick drinnen zur Tür statt in den Raum', D => { const t = kh(D).tueren.find(t => t.id === 'tuer_treppe'); t.innen.blick += Math.PI; }],
+  ['T6', 'Sprungpunkt schaut von der Tür weg', D => { D.orte.find(o => o.id === 'k_aussentreppe').blick += Math.PI; }],
+  ['T3', 'Schwelle an einer Seite 0,62 m kürzer (trägt nur bis 2 cm neben der Mitte – fällt nur beim Versatz auf)', D => { const b = kh(D).boeden.find(b => b.name === '[Schwelle]'), u = [b.p[1][0] - b.p[0][0], b.p[1][1] - b.p[0][1]], l = Math.hypot(...u); b.p[1] = [b.p[1][0] - u[0] / l * .62, b.p[1][1] - u[1] / l * .62]; b.p[2] = [b.p[2][0] - u[0] / l * .62, b.p[2][1] - u[1] / l * .62]; }],
+  ['T2', 'Kern: Boden „aussen“ ohne Obergrenze (trägt auch von oben)', null, K => K.replace('ref >= b.y - G && ref <= b.y + G && (ba === null', 'ref >= b.y - G && (ba === null')],
 ];
 let gut = 0; const zeilen = [];
 for (const [pr, name, fd, fk] of M) {

@@ -1,0 +1,26 @@
+Datei: /home/claude/theblock/dist/der-block-karte3-probe-e.html 12.31 MB, geladen in 7 s
+OK   X0 Ladetest (lädt ohne Fehler, Räume und Proben gleich den Daten, Sprungpunkte)
+       geladen, 4 Vorlagen-Räume gleich den Daten, je zwei Sprungpunkte
+OK   X1 Schnitt hinein an der Haustür (Motor)
+       altbauwohnung:G503: drinnen bei 404.99 m
+       plattenwohnung:L1758_3: drinnen bei 408.50 m
+       garage-werkstatt:L238: drinnen bei 405.22 m
+       keller:G2721: drinnen bei 405.00 m
+OK   X2 Wände halten (16 Richtungen je Raum, Motor)
+       altbauwohnung:G503: 2880 Bilder in 16 Richtungen, nie hinaus, nie in einen Körper
+       plattenwohnung:L1758_3: 2880 Bilder in 16 Richtungen, nie hinaus, nie in einen Körper
+       garage-werkstatt:L238: 2880 Bilder in 16 Richtungen, nie hinaus, nie in einen Körper
+       keller:G2721: 2880 Bilder in 16 Richtungen, nie hinaus, nie in einen Körper
+OK   X3 Schnitt hinaus vor die richtige Tür (Motor)
+       altbauwohnung:G503: 1.60 m vor der Haustür, Platz frei
+       plattenwohnung:L1758_3: 1.60 m vor der Haustür, Platz frei
+       garage-werkstatt:L238: 1.60 m vor der Haustür, Platz frei
+       keller:G2721: 1.60 m vor der Haustür, Platz frei
+OK   X4 Kamera und Ausblenden in Sicht 1, 2, 3, 5 (Motor, zeichne)
+       Schulter und Brust im Raum unter der Decke, von oben und isometrisch Schnitt bei Fußhöhe + 2.6 m; Bilder: vorlage-altbauwohnung-sicht1.png, vorlage-altbauwohnung-sicht2.png, vorlage-altbauwohnung-sicht5.png, vorlage-plattenwohnung-sicht1.png, vorlage-plattenwohnung-sicht2.png, vorlage-plattenwohnung-sicht5.png, vorlage-garage-werkstatt-sicht1.png, vorlage-garage-werkstatt-sicht2.png, vorlage-garage-werkstatt-sicht5.png, vorlage-keller-sicht1.png, vorlage-keller-sicht2.png, vorlage-keller-sicht5.png
+OK   X5 Kamera an der Wand hebt sich (Motor, N4a)
+       altbauwohnung:G503: gehoben auf 2.90 m
+       plattenwohnung:L1758_3: wie vorher (Raum 2.6 m hoch)
+       garage-werkstatt:L238: gehoben auf 2.90 m
+       keller:G2721: wie vorher (Raum 2.3 m hoch)
+ERGEBNIS: 6 von 6 Weltprüfungen grün

@@ -111,7 +111,7 @@
    "q": 15,
    "s": [
     44.0,
-    45.3
+    46.3
    ],
    "y": [
     6.9,
@@ -124,8 +124,8 @@
    "art": "fenster",
    "q": 15,
    "s": [
-    47.2,
-    49.2
+    48.2,
+    49.6
    ],
    "y": [
     6.9,
@@ -138,8 +138,8 @@
    "art": "tuer_empore",
    "q": 15,
    "s": [
-    45.6,
-    46.9
+    46.6,
+    47.9
    ],
    "y": [
     6.0,
@@ -648,6 +648,6 @@
   "gelaender_hoehe": 1.0,
   "podest": "[Podest der Außentreppe]",
   "gelaender": "[Geländer der Außentreppe]",
-  "hinweis": "AUSBAU-E Lauf 4 (N6a, W48–W50): zweiter Eingang vom Podest der Außentreppe auf 6 m (Sonderbau, Lage aus haeuser.json) in den Wohnbereich. Tür 1,3 × 2,2 m zwischen den beiden Fenstern (Fenster dafür schmaler bzw. 0,2 m verschoben), Küchenzeile von der Tür weg an die Rückwand (s 51,9–52,5). Podest = begehbares Außenstück (zählt nicht als drinnen) mit Geländer 1 m an den freien Kanten. Die Läufe zwischen den Podesten gehören zum Sonderbau (sonderbauten.py) – nicht hier."
+  "hinweis": "AUSBAU-E Lauf 4 (N6a, W48–W50): zweiter Eingang vom Podest der Außentreppe auf 6 m (Sonderbau, Lage aus haeuser.json) in den Wohnbereich. Tür 1,3 × 2,2 m zwischen den beiden Fenstern, ganz im Wohnbereich (s 46,6–47,9; Fenster 1 dafür 0,3 m länger, Fenster 2 1 m verschoben und 0,6 m schmaler – zweiter Prüfer N6a, Befund 1), Küchenzeile von der Tür weg an die Rückwand (s 51,9–52,5). Podest = begehbares Außenstück (zählt nicht als drinnen) mit Geländer 1 m an den freien Kanten. Die Läufe zwischen den Podesten gehören zum Sonderbau (sonderbauten.py) – nicht hier."
  }
 }
