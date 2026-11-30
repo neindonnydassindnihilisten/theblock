@@ -47,13 +47,16 @@ Der Landvergleich zählt die Dörfer mit. HGZ-3/93 hat dazu **Tabellen nach Krei
 Umgerechnet auf 81 830 Bewohner (Spiel ohne Handwerksläden):
 | Gruppe | Brandenburg a. d. H. | Cottbus | Frankfurt (O.) | Potsdam | Spiel |
 |---|---|---|---|---|---|
-| 52.1 Waren verschiedener Art (Lebensmittel) | 53 | 36 | 47 | 46 | 44 |
-| 52.2 Fach-Eh. Nahrungsmittel, Getränke, Tabak | 55 | 37 | 32 | 44 | 39 |
-| 52.3 Apotheken, med. Artikel, Drogerie | 25 | 23 | 20 | 24 | 27 |
+| 52.1 Waren verschiedener Art (auch Kauf-/Warenhäuser – im Spiel keine) | 53 | 36 | 47 | 46 | 44 |
+| 52.2 Fach-Eh. Nahrungsmittel, Getränke, Tabak – mit Kiosken | 55 | 37 | 32 | 44 | 39 |
+| 52.2 ohne Kioske | 55 | 37 | 32 | 44 | **6 (unter allen vier)** |
+| 52.3 Apotheken, med. Artikel, Drogerie | 25 | 23 | 20 | 24 | 27 (über allen vier) |
 | **52.4 sonstiger Facheinzelhandel** | 161 | 209 | 172 | 148 | **78 (unter allen vier)** |
-| 52.5 Gebrauchtwaren | 2 | 2 | 2 | 2 | 11 |
+| 52.5 Gebrauchtwaren | 2 | 2 | 2 | 2 | 11 (über allen vier) |
 | **Einzelhandel 52.1–52.5** | 295 | 308 | 274 | 264 | **199 (unter allen vier)** |
 | **55.1 Hotels** | 4 | 5 | 7 | 6 | **1 (unter allen vier)** |
-| 55.3 Restaurants, Cafés, Eis, Imbiss | 82 | 75 | 46 | 72 | 48 |
-| 55.4 Schankwirtschaften, Bars, Disko | 28 | 27 | 17 | 18 | 47 |
-**Folgerung:** Lebensmittel, Getränke/Tabak, Apotheken/Drogerien liegen bei den Städten – die Lücken des Landvergleichs bei Getränken und Lebensmitteln kamen von den Dörfern. Die echte Lücke ist der **sonstige Facheinzelhandel** (78 gegen 148–209: Möbel, Haushaltswaren, Eisenwaren, Farben, Heimtextil, Schreibwaren, Foto, Spielwaren, Sport, Fahrrad, Elektro, Uhren, Blumen …) und die **Hotels** (1 gegen 4–7). Gaststätten liegen im Rahmen (Frankfurt 46), Kneipen darüber (Meile – Spiel). Nichts gebaut (WD47): die meisten fehlenden Läden sind neue Arten (Design, Kaufkraft-Tabellen) → Frage (n).
+| 55.3 Restaurants, Cafés, Eis, Imbiss | 82 | 75 | 46 | 72 | 48 (davon 35 Imbiss, 12 Cafés, 1 Gaststätte) |
+| 55.4 Schankwirtschaften, Bars, Disko | 28 | 27 | 17 | 18 | 47 (über allen vier) |
+**Folgerung (nach dem zweiten Prüfer N5b):** Lebensmittel liegen bei den Städten. **Getränke/Fachnahrung sind offen:** die Gruppe 52.2 passt nur, wenn die 33 Kioske dazuzählen; ohne Kioske 6 gegen 32–55 – die Kreistabelle trennt Getränke (52.25) nicht ab, ob die Landlücke bei Getränken nur von den Dörfern kam, ist also nicht belegt. Apotheken/Drogerien leicht über allen vier (27 gegen 20–25), Gebrauchtwaren (11 gegen 2) und Kneipen (47 gegen 17–28) deutlich darüber (Spiel: Meile, Trödel). Gaststätten (55.3) liegen nur wegen Frankfurt (46) im Rahmen und sind fast nur Imbiss und Cafés – **Restaurants mit Bedienung: 1**. Die echte Lücke: **sonstiger Facheinzelhandel** (78 gegen 148–209) und **Hotels** (1 gegen 4–7). Nichts gebaut (WD47) → Frage (n).
+
+Zweiter Prüfer N5b (03:3x): 9 Befunde, „Baureif: nein“ – Folgerungen zu Getränken, Gaststätten, Apotheken berichtigt (1, 3, 4), Kiosk in beiden Vergleichen benannt (2), „über allen vier“ markiert (5), Bezeichnung 52.1 (6), Umfang 52.1–52.6/52.5 (7), Landeseinwohner vermerkt (8), Wache „jede Art zugeordnet oder ausgenommen“ mit Gegenprobe (9).

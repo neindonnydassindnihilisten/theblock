@@ -45,15 +45,16 @@ Wohlhabende: 255 Häuser, 4074 Bewohner, je Viertel {'Altstadt': 94, 'Nordvorsta
 
 Vergleich mit den kreisfreien Städten Brandenburgs 1993 (HGZ-3/93 Tab. 3.4/4.5, auf 81830 Bewohner umgerechnet; kein Soll):
   Gruppe                                               Brandenbur     Cottbus  Frankfurt      Potsdam  · Spiel
-  52.1 Waren verschiedener Art (Lebensmittel-Schwerpunkt)         53          36          47          46  ·   44
-  52.2 Fach-Eh. Nahrungsmittel, Getränke, Tabak                55          37          32          44  ·   39
-  52.3 Apotheken, med. Artikel, Drogerie                       25          23          20          24  ·   27
+  52.1 Waren verschiedener Art (auch Kauf-/Warenhäuser – im Spiel keine)         53          36          47          46  ·   44
+  52.2 Fach-Eh. Nahrungsmittel, Getränke, Tabak – mit Kiosken         55          37          32          44  ·   39
+  52.2 dieselbe Gruppe ohne Kioske (Kiosk ist Tabak, Zeitschriften, Getränke zugleich)         55          37          32          44  ·    6  (unter allen vier)
+  52.3 Apotheken, med. Artikel, Drogerie                       25          23          20          24  ·   27  (über allen vier)
   52.4 sonstiger Facheinzelhandel                             161         209         172         148  ·   78  (unter allen vier)
-  52.5 Antiquitäten, Gebrauchtwaren                             2           2           2           2  ·   11
+  52.5 Antiquitäten, Gebrauchtwaren                             2           2           2           2  ·   11  (über allen vier)
   52.1–52.5 Einzelhandel in Verkaufsräumen                    295         308         274         264  ·  199  (unter allen vier)
   55.1 Hotels, Gasthöfe, Pensionen                              4           5           7           6  ·    1  (unter allen vier)
   55.3 Restaurants, Cafés, Eisdielen, Imbiss                   82          75          46          72  ·   48
-  55.4 Schankwirtschaften, Bars, Diskotheken                   28          27          17          18  ·   47
+  55.4 Schankwirtschaften, Bars, Diskotheken                   28          27          17          18  ·   47  (über allen vier)
 
 Vergleich mit dem Land Brandenburg 1993 (HGZ-3/93, Arbeitsstätten nach eigenem Schwerpunkt; kein Soll – Land mit Dörfern, Stadt mit Umland):
   Einzelhandel gesamt (52; Spiel ohne Handwerk und Dienste) Land 1 je    190  →  431.7 erwartet  · Stadt  199  (46 %)
