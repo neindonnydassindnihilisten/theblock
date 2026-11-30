@@ -14,3 +14,81 @@
   ✔ D13 Vordermann im Nachbarbogen nur, wenn er vor einem ist – bei 19,7 m: Vordermann keiner, bei 5 m: die Bahn (Abstand -3.1 m)
   ✔ D14 Einsatzwagen an der Linie neben dem, der ihm Platz macht (B5, Lauf 7) – Wagen an der Linie macht Platz, Einsatzwagen neben ihm an der Linie 19.8 s, über die Kreuzung 27.6 s, keine Berührung
   ✔ D15 Einsatzwagen bei Rot höchstens 30 km/h in den Knoten, bei Grün nicht gebremst (B5, Lauf 7) – Rot: mit 30 km/h in den Knoten (vorher bis 57 km/h) | Grün: mit 43 km/h in den Knoten (vorher bis 57 km/h)
+Gegenproben (76), unveränderter Kern: ROT: „“ (leer – richtig)
+  ✔ V01 nie vorbeifahren (Stand vor B3a) – rot: D1,D2,D4
+  ✔ V02 Gegenverkehr nicht geprüft – rot: D2
+  ✔ V03 Anfahrt des Gegenverkehrs nicht gerechnet – rot: D10
+  ✔ V06 auch über die Kreuzung vorbei – rot: D3
+  ✔ V04 auch in der Schlange vorbei – rot: D3
+  ✔ V05 auch an der Haltelinie vorbei – rot: D3
+  ✔ V07 Standzeit des Stehenden egal – rot: D3
+  ✔ V08 schnell vorbei – rot: D1
+  ✔ V09 nur halb auf die Gegenspur – rot: D1
+  ✔ V10 zurück, bevor das Heck vorbei ist – rot: D1
+  ✔ V11 Gegenverkehr sieht den Vorbeifahrenden nicht – rot: D2
+  ✔ V12 Nachbarspur nicht genutzt – rot: D4
+  ✔ V13 Reihenfolge auf der Spur nicht nachgeführt – rot: D2
+  ✔ V14 der Stehende bleibt Vordermann – rot: D1
+  ✔ V15 Lücke egal – rot: D3
+  ✔ V16 Rest 0 s – rot: D10
+  ✔ V17 Gleiten 0,5 s – rot: D10
+  ✔ V18 Zuschlag 0 m – rot: D10
+  ✔ V19 zwei zugleich – rot: D10
+  ✔ V20 auch in Gasse, Kreisel, Bahn – rot: D10
+  ✔ V21 Einmündung nicht geprüft – rot: D10
+  ✔ V22 Wartende in der Einmündung nicht gesehen – rot: D10
+  ✔ V23 Gegenspur beliebig weit – rot: D10
+  ✔ V24 Entgegenkommende im Vorbeifahren egal – rot: D10
+  ✔ V25 Gegenverkehr sieht erst spät – rot: D10
+  ✔ V26 Linie 23,1 m – rot: D3
+  ✔ V27 Schlange nur bei 3 m – rot: D3
+  ✔ V28 Fenster ohne Länge des Entgegenkommenden – rot: D10
+  ✔ V29 Kurven egal – rot: D10
+  ✔ V30 Gegenverkehr am Bus schnell – rot: D10
+  ✔ V31 auch an Pannen langsam – rot: D10
+  ✔ V32 Gegenverkehr aus dem Bogen davor nicht gesehen – rot: D10
+  ✔ V33 kein Abbruch beim Ausscheren – rot: D10
+  ✔ V34 Überholer gilt als Vordermann (Auffahren) – rot: D1,D5,D10
+  ✔ Z01 niemand macht Platz – rot: D5
+  ✔ Z02 nur 0,5 m nach rechts – rot: D5
+  ✔ Z03 Einsatzwagen hält bei Rot wie alle – rot: D6
+  ✔ Z04 kein Vorrang am Knoten (G14 fehlt) – rot: D6
+  ✔ Z05 Fahrt bei Rot als normales Rot gezählt – rot: D6
+  ✔ Z06 Einsatzwagen sieht Stehende als Vordermann – rot: D5
+  ✔ Z09 links nur 0,4 m – rot: D5
+  ✔ Z10 erst 30 m danach zurück – rot: D5
+  ✔ Z11 Vorrang nur an der Ampel (G8 gilt) – rot: D11
+  ✔ Z12 Kreuzung frei gilt nicht für ihn – rot: D11
+  ✔ Z13 Platz rechts nicht geprüft – rot: D11
+  ✔ Z14 Geparkte nicht gesehen – rot: D11
+  ✔ Z15 Nachbarspur nicht gesehen – rot: D11
+  ✔ Z16 hält, auch wenn der Platz nicht reicht – rot: D11
+  ✔ Z17 Vorrang nur auf der letzten Linie – rot: D11
+  ✔ Z18 Ausweichende sind für die Nachbarspur unsichtbar – rot: D11
+  ✔ Z07 Einsatzwagen weicht nicht nach links aus – rot: D5
+  ✔ Z08 Reihenfolge auf der Spur des Einsatzwagens nicht nachgeführt – rot: D5
+  ✔ F01 Fahrstil ohne Wirkung – rot: D7
+  ✔ F02 Anteile für alle Klassen gleich – rot: D7
+  ✔ F03 Kern-Wagen mit Zufallsstil – rot: D7
+  ✔ F04 forsch mit langer Zeitlücke – rot: D7
+  ✔ F05 kein Pulk an der Ampel (Stand vor B3d) – rot: D8
+  ✔ F07 forsch erst ab 25 s ungeduldig – rot: D7
+  ✔ F08 vorsichtig schon ab 25 s ungeduldig – rot: D7
+  ✔ F09 Ungeduld für alle ab 25 s (Stand vor B3c) – rot: D7
+  ✔ F10 Ungeduld ohne Wirkung – rot: D7
+  ✔ F06 Pulk auch hinter Stehenden – rot: D8
+  ✔ F11 Anfahren vorsichtig 1,35 / forsch 1,45 – rot: D7
+  ✔ F12 forsch ab 15,9 s ungeduldig – rot: D7
+  ✔ F13 Pulk schon ab 0,31 m/s – rot: D12
+  ✔ F14 Pulk ohne Platz in der Ausfahrt – rot: D12
+  ✔ F15 Pulk aus jeder Spur – rot: D12
+  ✔ F16 Pulk-Platz ohne Bogen – rot: D12
+  ✔ B01 Nachbarbogen: auch wer hinter mir ist, gilt als Vordermann – rot: D13
+  ✔ G01 Freiraum: wer Platz macht, sperrt den Einsatzwagen doch – rot: D14
+  ✔ G02 Platz endet, sobald die Nase die Spur verlässt – rot: D14
+  ✔ G04 Heck des Einsatzwagens nicht versetzt – rot: D14
+  ✔ G08 Einsatzwagen neben dem Ersten fragt nicht – rot: D14
+  ✔ G05 Einsatzwagen bei Rot ungebremst in den Knoten – rot: D15
+  ✔ G06 Einsatzwagen bei Rot mit 50 statt 30 km/h – rot: D15
+  ✔ G07 Einsatzwagen bremst auch bei Grün – rot: D15
+ERGEBNIS: 15 von 15 Prüfungen, Gegenproben 76 von 76 rot

@@ -5,3 +5,5 @@ schaden rc=0 dauer=44s ERGEBNIS: 12 von 12 Prüfungen
 autohaendler rc=0 dauer=22s ERGEBNIS: 12 von 12 Prüfungen
 rennen rc=0 dauer=25s ERGEBNIS: 12 von 12 Prüfungen
 polizeiwagen rc=0 dauer=46s ERGEBNIS: 15 von 15 Prüfungen
+dynamik (mit Gegenproben) rc=0 dauer=282s ERGEBNIS: 15 von 15 Prüfungen, Gegenproben 76 von 76 rot
+ENDE

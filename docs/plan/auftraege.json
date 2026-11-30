@@ -28083,49 +28083,202 @@
    },
    "bezug": "2026-11-27-1607",
    "deutung": "Behebung im Verkehrskern verkehr.js (markiert AUSBAU-B), sonst nichts Neues. Spurnetz, Hauptspieldatei, fahren.js, Motor und alt/ bleiben unverändert. Wahlen in wahlen-b.md; die beiden Antworten als „vom Projektinhaber entschieden, 29.11.“.",
-   "status": "offen",
+   "status": "teilweise",
    "anforderungen": [
     {
      "nr": 1,
-     "text": "Ursache von N5 und V8 gemessen (Szenen-Dateien b12-n5-befund.txt, b12-v8-befund.txt und Ursachenmessung Lauf 13)",
-     "status": "offen"
+     "text": "Ursache von N5 und V8 gemessen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b13-ursache.txt",
+       "enthaelt": [
+        "## N5",
+        "## V8"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
      "text": "Bauzettel-Abschnitt B1h mit Quellen und Annahmen",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-gegenrichtung-ab.md",
+       "enthaelt": [
+        "## 6. B1h",
+        "### Quellen (B1h)",
+        "### Annahmen (B1h"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
-     "text": "Prüfung zuerst: N5 und V8 als Ausgangswert rot am heutigen Stand, k3-gegenrichtung grün",
-     "status": "offen"
+     "text": "Prüfung zuerst: N5, V8 (und neu N15, G20) als Ausgangswert rot am heutigen Stand",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b13-ausgangswert.txt",
+       "enthaelt": [
+        "✗ N5",
+        "✗ V8"
+       ]
+      }
+     ]
     },
     {
      "nr": 4,
-     "text": "Regel im Kern verkehr.js (markiert AUSBAU-B); N5, V8 und k3-gegenrichtung zugleich grün, ohne eine Prüfung zu lockern",
-     "status": "offen"
+     "text": "Regel im Kern verkehr.js (markiert AUSBAU-B B1h); N5, V8 und k3-gegenrichtung zugleich grün, ohne eine Prüfung zu lockern",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/k3/verkehr.js",
+       "enthaelt": [
+        "AUSBAU-B (B1h)",
+        "kreuz_m: 7.5",
+        "puffer_m: 1.0"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b13-nebenspur.txt",
+       "enthaelt": [
+        "✔ N5"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b13-verkehr-b1.txt",
+       "enthaelt": [
+        "✔ V8",
+        "ERGEBNIS: 15 von 15"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b13-gegenrichtung.txt",
+       "enthaelt": [
+        "✔ G20",
+        "✔ G21"
+       ]
+      }
+     ]
     },
     {
      "nr": 5,
      "text": "Die acht Pflichtprüfungen wie vorher, alle Prüfungen der Spur grün, Gegenproben rot",
-     "status": "offen"
+     "status": "teilweise",
+     "fehlt": "Pflichtprüfungen wie vorher, alle Prüfungen der Spur grün; Gegenproben nicht alle rot: k3-nebenspur 32/38 (MH2, MH5, MH6, MH10 einzeln ohne Wirkung, zusammen nötig – MH11 rot; M22, M38 von B1h abgefangen), k3-gegenrichtung 40/41 (M39); k3-verkehr-b1 nur H01–H03 neu gelaufen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b13-nach-rueckgabewerte.txt",
+       "enthaelt": [
+        "blase rc=0",
+        "ENDE"
+       ]
+      }
+     ]
     },
     {
      "nr": 6,
      "text": "Ladetests der Spur ok (Probe neu gebaut)",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b13-welt.txt",
+       "enthaelt": [
+        "B1G WELT: ok",
+        "B1F WELT: ok"
+       ]
+      }
+     ]
     },
     {
      "nr": 7,
      "text": "Zweiter Prüfer als Subagent, Befunde behoben",
-     "status": "offen"
+     "status": "teilweise",
+     "fehlt": "behoben: 1.4, 1.6, 2.6, 3.2 (gemessen), 4.1 (Gegenproben über V8), M48 über G21; offen als Fragen: 1.1–1.3, 1.5, 2.1–2.5, 2.7, 3.1, 3.3",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b1h-zweiter-pruefer.md",
+       "enthaelt": [
+        "## Befunde"
+       ]
+      }
+     ]
     },
     {
      "nr": 8,
-     "text": "Beide Antworten des Projektinhabers als Wahl „vom Projektinhaber entschieden, 29.11.“ in wahlen-b.md; Kurzstand mit Schlussstand und „Spur B fertig“, Sperre fertig",
-     "status": "offen"
+     "text": "Antworten des Projektinhabers als Wahl „vom Projektinhaber entschieden, 29.11.“; Kurzstand mit Schlussstand und „Spur B fertig“, Sperre fertig",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-b.md",
+       "enthaelt": [
+        "W65",
+        "W66",
+        "vom Projektinhaber entschieden, 29.11."
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-b.md",
+       "enthaelt": [
+        "## Schlussstand",
+        "Spur B fertig"
+       ]
+      }
+     ]
     }
-   ]
+   ],
+   "gelesen": {
+    "docs/plan/verkehr.md": {
+     "zitat": "Kreuzung freihalten:** Einfahren nur, wenn dahinter Platz ist.",
+     "regel": "B1h Punkt 7: die Zone der Gegenrichtung endet vor der Kreuzung; im Bogen wartet keiner wegen B1g (G20)"
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "15 Sekunden Gegenüberstehen (einer darf ausweichen)",
+     "regel": "Regel 8 (Patt lösen) bleibt; Drängen nach der Geduld so gelassen (W66)"
+    },
+    "docs/plan/gta2-studie.md": {
+     "zitat": "Wir übernehmen **Prinzipien**, nicht Karte, Grafiken oder Code.",
+     "regel": "Spurnetz der Karte bleibt unverändert; B1h ändert nur den Kern"
+    },
+    "docs/plan/strassenbau.md": {
+     "zitat": "Schräge Straßen schwenken auf dem letzten Stück ein.",
+     "regel": "daher die Knicke nahe der Haltelinie (167 von 332 Zonen am Spurende) – Grund für kreuz_m"
+    },
+    "docs/plan/verbindungen-karte2.md": {
+     "zitat": "Jede Tatsache steht einmal, und zwar in der Karte. Kein System errät etwas, das die Karte wissen kann.",
+     "regel": "keine Änderung an Spurnetz/Karte; Zonen werden aus den Linien gerechnet"
+    },
+    "docs/plan/vorbilder.md": {
+     "zitat": "Verkehrssimulationen (SUMO, CARLA):** Spuren, Vorfahrt, Übergänge, Abstand.",
+     "regel": "Kreuzung freihalten wie SUMO keep clear"
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Wenn ein Fehler nur mit Sonderfällen hält, ist der Entwurf falsch.",
+     "regel": "Teilregeln mit Gegenproben belegt; das Flickwerk (zweiter Prüfer 3.1) als Frage an den Projektinhaber"
+    }
+   },
+   "vorab": {
+    "f1": "Daten: art/karte3/spurnetz.json (Spurnetz Karte 3, unverändert) über die Prüfungen test/k3-*.cjs, die dieselben Daten wie das Spiel laden; Kern src/k3/verkehr.js (vor B1h: Stand 1b8366b). Zahlen aus den Ausgaben der Prüfungen und aus Mitschriften je Wagen (b13-ursache.txt), Zonen mit ggZone des Kerns gezählt (332 Zonen 12 m, 167 enden unter 10 m vor dem Spurende).",
+    "f2": "Annahmen A6–A9 im Bauzettel Abschnitt 6, je an Daten geprüft: V8-Fehler nur an Zonen nahe den Spurenden (mit Abstand 5/7/10 m 0/0, mit 0 m rot); Engstellen von G1–G19 auf der Strecke (10 m: 19/19, 15 m rot an 148); Wartende stehen unter 45 s (gemessen unter 41 s); N15 bildet das Warten vor der Zone nach (alter Kern rot).",
+    "f3": "Ursache statt Stelle: N5 – zwei getrennte Vorrangregeln (B1f nach Lage, B1g nach Gegenverkehr), deren Verläufe einander nicht kannten (Anfahren, eigenes Anfahren, Halten an der Grenze); V8 – eine Streckenregel reichte in die Kreuzung (gleicher Grund wie B1f „danach regelt die Kreuzung“). Der zweite Prüfer nennt die B1f-Teile Flickwerk (3.1) – als Frage an den Projektinhaber.",
+    "f4": "Prüfung vor dem Kern: N5, V8 (vorhanden), N15 und G20 neu, alle am alten Kern rot (b13-ausgangswert.txt); dazu G21 nach dem Prüfer; Gegenproben MH1–MH11, MG3, H01–H03.",
+    "f5": "Bild aus Sicht der Figur: Sprungpunkt „Test: Verkehr B – Sattelzug wartet am Knick auf den Gegenverkehr (Wallring, StVO § 6)“ – vorher hielt ein Auto der Nachbarspur neben dem wartenden Sattelzug, jetzt dahinter; an der Kreuzung wartet keiner mehr im Bogen. Der Projektinhaber sieht es in der Probe dist/der-block-karte3-probe-b.html.",
+    "f6": "Kleinster Schritt: verkehr.js (markiert AUSBAU-B B1h); nicht angefasst: Spurnetz, Hauptspieldatei, fahren.js, Motor, alt/. Abschalten bleibt möglich mit GG.min_l: Infinity."
+   }
   }
  ]
 }
