@@ -28428,7 +28428,7 @@
    "system": "wurfwaffen",
    "wortlaut": "Geplante Aufgabe C, Regel „Nachts weiterarbeiten“ (Projektinhaber 30.11.2026, 00:31: „Wir haben genug zu tun oder? Nachts bleibt nichts stehen?“; Auswahl „Offene Punkte abarbeiten (Vorschlag)“ – „Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen. … Zusammengeführt wird dann Montag um 12:00.“ und zu Fragen „Nach Vorschlag entscheiden“ – „Die Spur entscheidet selbst, markiert es als kippbar und baut weiter. Namen und Design bleiben trotzdem Platzhalter.“). Lauf 9 der Spur C: offene Punkte nach Wichtigkeit (Kampf, Crews, Szenen, Leben, Ausrüstung; nicht C7, keine Heists) – zuerst Kampf: Frage 2 „Wurf- und Sprengwaffen?“ nach Vorschlag als Paket C9 Wurfwaffen.",
    "okay": {
-    "wortlaut": "Offene Punkte abarbeiten (Vorschlag) – Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen.",
+    "wortlaut": "Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen.",
     "zeit": "30.11.2026, 00:31",
     "dazu": "Fragen: „Nach Vorschlag entscheiden“ – kippbar markieren, Namen und Design Platzhalter"
    },
@@ -28542,7 +28542,7 @@
    "system": "szenen",
    "wortlaut": "Geplante Aufgabe C, Regel „Nachts weiterarbeiten“ (Projektinhaber 30.11.2026, 00:31: „Wir haben genug zu tun oder? Nachts bleibt nichts stehen?“; Auswahl „Offene Punkte abarbeiten (Vorschlag)“ – „Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen. … Zusammengeführt wird dann Montag um 12:00.“ und zu Fragen „Nach Vorschlag entscheiden“ – „Die Spur entscheidet selbst, markiert es als kippbar und baut weiter. Namen und Design bleiben trotzdem Platzhalter.“). Lauf 10 der Spur C (Sperre übernommen nach Limit, Herzschlag 03:27): zuerst Szenen Fassung 5 aus Lauf 9 abschließen (Frage 12 nach Vorschlag: der Täter läuft sichtbar hin – Gegenproben neu gemessen, Probe, Ladetest, zweiter Prüfer), dann die nächsten offenen Punkte nach Wichtigkeit (Kampf, Crews, Szenen, Leben, Ausrüstung; nicht C7, keine Heists).",
    "okay": {
-    "wortlaut": "Offene Punkte abarbeiten (Vorschlag) – Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen.",
+    "wortlaut": "Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen.",
     "zeit": "30.11.2026, 00:31",
     "dazu": "Fragen: „Nach Vorschlag entscheiden“ – kippbar markieren, Namen und Design Platzhalter"
    },
@@ -28648,7 +28648,7 @@
    "system": "ermittlung",
    "wortlaut": "Geplante Aufgabe C, Regel „Nachts weiterarbeiten“ (Projektinhaber 30.11.2026, 00:31; Fragen „Nach Vorschlag entscheiden“). Lauf 10 der Spur C, nächster offener Punkt aus dem Schlussstand: Paket C10 „Ermittlung“ – die Stufe vor Fahndung Stufe 1 nach den Antworten des Projektinhabers vom 29.11., 21:3x–21:5x („Wir brauchen ein Leben vor Fahndung Stufe 1, sowas wie „Ermittlung“. Wer sturmhabe aufzieht, sich aber nicht verdächtig verhält sollte kein Problem bekommen, weißt?“; Fragerunde „Ermittlung“ in wahlen-c.md).",
    "okay": {
-    "wortlaut": "Offene Punkte abarbeiten (Vorschlag) – Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen.",
+    "wortlaut": "Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen.",
     "zeit": "30.11.2026, 00:31",
     "dazu": "Fragen: „Nach Vorschlag entscheiden“ – kippbar markieren, Namen und Design Platzhalter"
    },

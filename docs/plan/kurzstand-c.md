@@ -1,6 +1,6 @@
 # Kurzstand Spur C „Leben, Kampf, Crews“ (Fassung 6, 30.11.2026, Lauf 10 – Schlussstand)
 
-Zweig `claude/ausbau-kampf`. Plan: `docs/plan/ausbau-1127.md` (Abschnitt 2 Spur C, 3 Regeln, Nachträge 5–9). Anweisung: `docs/plan/ausbau-lauf-c.md` mit der geplanten Aufgabe C (Ende: ab 30.11., 11:00 kein neues Stück, bis 11:30 Schlussstand, Sperre „fertig“). Sperre: `docs/plan/auto-lauf-c.json` (Feld „jetzt“). Wahlen: `docs/plan/wahlen-c.md`. Lehren: `docs/plan/lehren-c.md` (LC1–LC21).
+Zweig `claude/ausbau-kampf`. Plan: `docs/plan/ausbau-1127.md` (Abschnitt 2 Spur C, 3 Regeln, Nachträge 5–9). Anweisung: `docs/plan/ausbau-lauf-c.md` mit der geplanten Aufgabe C (Ende: ab 30.11., 11:00 kein neues Stück, bis 11:30 Schlussstand, Sperre „fertig“). Sperre: `docs/plan/auto-lauf-c.json` (Feld „jetzt“). Wahlen: `docs/plan/wahlen-c.md`. Lehren: `docs/plan/lehren-c.md` (LC1–LC22).
 
 ## Schlussstand
 **Spur C fertig** – Zeile mit Uhrzeit unten (Abschnitt 9), gesetzt beim Schluss des Laufs 10.
@@ -20,7 +20,7 @@ Zweig `claude/ausbau-kampf`. Plan: `docs/plan/ausbau-1127.md` (Abschnitt 2 Spur 
 
 - **C6 Fassung 5/6:** der Täter rennt sichtbar zum Opfer (3,5 m/s) und reißt bis 2 m die Tasche weg; nach 15 s entwischt. Fassung 6 nach dem zweiten Prüfer: jede Reaktion ab Schwere 2 beendet den Anlauf, eine Reaktion je Anlauf in NPC I, nie auf der Fahrbahn (Täter dort: unterbrochen, Opfer dort: „über die Straße entwischt“), danach alte Richtung. Messung nachts unverändert im Ziel (0,78 / 0,22 / Raub 0,41; 0,81 vollendet je Anlauf, `art/karte3/c-langlauf.txt`).
 - **C10 Ermittlung:** verdächtiges Verhalten (vermummt 3 s vor einem offenen Laden stehen, Waffe – auch Molli, Granate – in der Hand) wird von Zeugen oder einer Streife gemeldet → Hinweis (0 Punkte), Akte 3 Spielstunden; eine Streife fährt hin, schaut 60 s; erkennt sie dich (Kleidung, vermummt), Kontrolle 10 s: Schusswaffe, Molli, Granate, Ware, große Beute → Festnahme; Werkzeug, Sturmhaube, Messer → Hinweis; weglaufen (> 15 m), wegfahren, hineingehen, Verdacht vor ihren Augen → Stufe 1; vorher gehen oder umziehen + Sturmhaube ab → nichts. Zwei zweite Prüfer (über F1: 14/14 Varianten grün; über F2: 12/12 grün und zwei Prüffälle im Kommentar – F59/LC20) → Fassung 3.
-- **Nebenbei gefunden und behoben (Lauf 10):** Probe Inventar ohne Polizei I und Schuss verknüpft (F58, LC18); Ladetest Leben seit C8 rot (LC21); Prüfung der REGELN von Polizei I in `test/k3-kampfreaktion.cjs` stand seit Lauf 8 im Kommentar (LC20) – jetzt aktiv, 7/7.
+- **Nebenbei gefunden und behoben (Lauf 10):** Probe Inventar ohne Polizei I und Schuss verknüpft (F58, LC18); Ladetest Leben seit C8 rot (LC21); Prüfung der REGELN von Polizei I in `test/k3-kampfreaktion.cjs` stand seit Lauf 8 im Kommentar (LC20) – jetzt aktiv, 7/7; **Ermittlung F3: die Pfandflasche hieß im Kern und in der Prüfung `pfandflasche` statt `flasche` (Kern Wurf)** – eine Bierflasche in der Tasche gab eine Festnahme; gefunden über grüne Gegenproben im Nachlauf, berichtigt, Probe neu, alle neun Ladetests ok (LC22).
 - **Angefangen, ruht:** C7a Heist Juwelier – **VORLÄUFIG** (Heists ruhen bis Banken, Karte, Innenräume und Ausrüstung da sind; Abschnitt 1).
 - **Abnahme** (`python3 tools/abnahme.py`): Ergebnis in Abschnitt 9.
 
@@ -69,6 +69,7 @@ Entwickler-Menü (H): „Leben“, „Nahkampf“, „Schusswaffen“, „Reakti
 3. Zweiter Prüfer findet jedes Mal Lücken – bei C10 zweimal hintereinander alle Varianten grün; ein zweiter Durchgang über die berichtigte Fassung lohnt (Lauf 10).
 4. Fremde Kerne nur in Blöcken AUSBAU-C; Vergleichsstände anderer Prüfungen danach nachziehen (LC12) und alle Ladetests laufen lassen (LC21).
 5. Prüfung gegen den unveränderten Kern einmal ganz laufen lassen, bevor Gegenproben starten; Sollwerte nur aus der eigenen Tabelle (F66).
+6. Kennungen fremder Kerne aus deren Tabelle abschreiben; jedes Geben, Wählen, Kaufen im Prüffall prüft sein `ok`; eine grüne Gegenprobe heißt zuerst „Fall nachsehen“ (LC22).
 
 ## 7. Für den Projektinhaber zum Kippen (nach Vorschlag, 30.11., kippbar – Einzelheiten in `wahlen-c.md`)
 1. **C6 Frage 12 Teil 3:** der Täter läuft sichtbar hin (3,5 m/s, Zugriff bis 2 m, nach 15 s entwischt; Opfer auf der Fahrbahn = über die Straße entwischt).
