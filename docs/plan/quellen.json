@@ -575,6 +575,19 @@
     "docs/plan/bauzettel-schusswaffen-ab.md": "00a0f0ac26dd"
    },
    "abgeglichen": "2026-11-30"
+  },
+  "ermittlung": {
+   "doc": "docs/plan/bauzettel-ermittlung-ab.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/ausbau-1127.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/pruefer-vorlage.md",
+    "docs/plan/bauzettel-polizei-gd.md",
+    "docs/plan/bauzettel-polizei2-gd.md",
+    "docs/plan/bauzettel-inventar-ab.md"
+   ],
+   "hinweis": "AUSBAU-C Anfang/Ende: angelegt 30.11.2026 (Ausbau-Lauf 10 der Spur C, Paket C10 Ermittlung, Nachtlauf). Eigene Wahlen stehen in docs/plan/wahlen-c.md."
   }
  },
  "eintraege": [
