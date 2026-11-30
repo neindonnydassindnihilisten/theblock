@@ -1,7 +1,7 @@
 {
  "status": "läuft",
  "start": "2026-11-30T05:57:24+01:00",
- "herzschlag": "2026-11-30T10:39:09+01:00",
+ "herzschlag": "2026-11-30T10:41:18+01:00",
  "auftrag": "2026-11-30-0557-ausbau-b",
  "paket": "Nachts weiterarbeiten: offene Punkte Kurzstand Abschnitt 6",
  "erledigt": [
@@ -20,5 +20,5 @@
  ],
  "notiz": "Lauf 15 (30.11., ab 05:57, Opus 5.5): übernommen nach Limit (Herzschlag 03:21 > 30 min). Vorheriger Lauf 14: Lauf 14 (30.11., ab 02:19, Opus 5.5): übernommen (Sperre fertig vor 11:00 = frei). Commit für Spur A: 429665ea. B1g an.",
  "naechstes_paket": "keins (Liste fertig); Zusammenführen, sobald alle vier Sperren fertig stehen",
- "jetzt": "polizeiwagen 58/58 rot (10:3x). Alle Gegenproben der Spur am Kern B1h gelaufen. Schlussstand fertig gefasst; Abnahme, dann ab 11:00 Sperre fertig (10:39)"
+ "jetzt": "Alles gelaufen und hochgeladen; Abnahme nur mit den bekannten Roten. Warte bis 11:00, dann Sperre fertig (kein neues Stück) (10:41)"
 }
