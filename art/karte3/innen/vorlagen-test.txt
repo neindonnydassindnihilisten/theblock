@@ -11,7 +11,7 @@ OK   V2 Boden: jeder Punkt trägt
        22392 Bodenproben in 6 Räumen, alle tragen
 OK   V3 Wände und Wege: alles Nötige erreichbar, nichts außerhalb
        laden-hinterzimmer:L119: 4343 erreichbare Rasterpunkte, 2 Zonen
-       altbauwohnung:G503: 3509 erreichbare Rasterpunkte, 7 Zonen
+       altbauwohnung:G503: 3454 erreichbare Rasterpunkte, 7 Zonen
        plattenwohnung:L1758_3: 2618 erreichbare Rasterpunkte, 9 Zonen
        garage-werkstatt:L238: 3595 erreichbare Rasterpunkte, 2 Zonen
        keller:G2721: 2148 erreichbare Rasterpunkte, 5 Zonen
@@ -19,7 +19,7 @@ OK   V3 Wände und Wege: alles Nötige erreichbar, nichts außerhalb
 OK   V4 Hin und zurück mit Schnitt (je 10×)
        5 Räume mit Schnitt je 10× hinein und hinaus, immer gleich
 OK   V5 Kamera bleibt im Raum
-       1896 Kamerastellungen der Schultersicht, alle im Raum und ≥ 0.45 m von Wänden
+       1888 Kamerastellungen der Schultersicht, alle im Raum und ≥ 0.45 m von Wänden
 OK   V6 Fensterblick auf die echte Fassade und Straße
        laden-hinterzimmer:L119 Fenster 0: strasse in 0.6 m, gegenüber G858 in 13.5 m, Auge 7.5 m
        laden-hinterzimmer:L119 Fenster 1: strasse in 0.6 m, gegenüber G857 in 13.5 m, Auge 7.5 m

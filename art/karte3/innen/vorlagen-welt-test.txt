@@ -1,4 +1,5 @@
-Datei: /home/claude/theblock/dist/der-block-karte3-probe-e.html 12.28 MB, geladen in 5 s
+# k3-innen-vorlagen-welt am Stand e3516b4 (Lauf 3, 30.11.2026, 08:5x–09:1x)
+Datei: /home/claude/theblock/dist/der-block-karte3-probe-e.html 12.30 MB, geladen in 5 s
 OK   X0 Ladetest (lädt ohne Fehler, Räume und Proben gleich den Daten, Sprungpunkte)
        geladen, 4 Vorlagen-Räume gleich den Daten, je zwei Sprungpunkte
 OK   X1 Schnitt hinein an der Haustür (Motor)
@@ -20,7 +21,7 @@ OK   X4 Kamera und Ausblenden in Sicht 1, 2, 3, 5 (Motor, zeichne)
        Schulter und Brust im Raum unter der Decke, von oben und isometrisch Schnitt bei Fußhöhe + 2.6 m; Bilder: vorlage-altbauwohnung-sicht1.png, vorlage-altbauwohnung-sicht2.png, vorlage-altbauwohnung-sicht5.png, vorlage-plattenwohnung-sicht1.png, vorlage-plattenwohnung-sicht2.png, vorlage-plattenwohnung-sicht5.png, vorlage-garage-werkstatt-sicht1.png, vorlage-garage-werkstatt-sicht2.png, vorlage-garage-werkstatt-sicht5.png, vorlage-keller-sicht1.png, vorlage-keller-sicht2.png, vorlage-keller-sicht5.png
 OK   X5 Kamera an der Wand hebt sich (Motor, N4a)
        altbauwohnung:G503: gehoben auf 2.90 m
-       plattenwohnung:L1758_3: gehoben auf 2.25 m
+       plattenwohnung:L1758_3: wie vorher (Raum 2.6 m hoch)
        garage-werkstatt:L238: gehoben auf 2.90 m
        keller:G2721: wie vorher (Raum 2.3 m hoch)
 ERGEBNIS: 6 von 6 Weltprüfungen grün
