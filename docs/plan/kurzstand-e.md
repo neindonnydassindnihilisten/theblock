@@ -71,5 +71,10 @@ Vom Projektinhaber entschieden (07:0x): Außentreppe begehbar mit Tür (W43, nic
 ## Sprungpunkte (Probe, H → „Neu zum Testen“, 28)
 Kesselhaus: vor der Tür · Halle unten · Fuß der Treppe · Empore, Wohnbereich · isometrisch · von oben · **Empore an der Naht zweier Platten (Lauf 3: kein Fall)** · **oben an der Treppe (Lauf 3: Kamera hebt sich, Sicht 2)**. Laden: vor der Tür · Verkaufsraum · Hinterzimmer · isometrisch. Je Vorlage mit Schnitt (Altbauwohnung, Plattenwohnung, Garage/Werkstatt, Keller): vor der Tür · drinnen. Je nahtlose Vorlage (Kneipe, Lagerhalle): vor der Tür · drinnen · von oben · isometrisch.
 
-## Schlussstand
-Wird am Ende des Laufs ergänzt.
+## Schlussstand (Lauf 3, 30.11.2026, 09:3x)
+**Fertig und geprüft:** E1, E2 (Lauf 1); N1 Vorlagen mit Schnitt und Fensterblick, N2/N2b nahtlose Räume (Lauf 2); N4a Kamera an der Wand und N5 Wege (Lauf 2, in Lauf 3 nach drei Prüfrunden neu gefasst: B1 Nähte, B2 Kamera, B3 Wege, B4 Empore ganz begehbar); N7 Fensterblick in nahtlosen Räumen (Lauf 3). Alle Prüfungen grün (Tabelle oben), Weltprüfungen 8/8, 6/6, 6/6 im echten Motor, ohne Schalter byte-gleich (Hauptspieldatei und Gamedesign-Probe = f9005ac). Gegenproben: Lauf 1 48/48, Vorlagen 36/36, nahtlos 29/29, Nähte 5/5, Fenster 12/12, Kamera 17/18, Wege 18/22.
+**Offen (mit Grund, nicht gestrichen):** Kamera-Gegenprobe „Zwischenstand hinter einer Wand“ und drei Wege-Gegenproben (Kante, Runden) bleiben grün – die Regeln sind Absicherungen, die in allen gemessenen Fällen von anderen verdeckt werden (Bauzettel 14.6, LE13); „ohne weg_rand und 5-cm-Schritte“ wird rot, aber in W2 statt W10. Zeitgrenzen der Wege (W4 100 ms, W6 400 ms, erste Anfrage 2 s) schlagen nur unter Last an – allein laufen lassen.
+**Nicht gebaut:** N6 Außentreppe (braucht Läufe im Sonderbau, Bauzettel 15) → Auftrag an Karten-Chat/Zusammenführ-Lauf. Bahnhofshalle (W35). Gefallen und flüssiges Laufen prüft nur der Projektinhaber mit Grafikkarte.
+**Angefangen:** nichts.
+**Abnahme:** siehe `abnahme-letzter.md` bzw. Ausgabe von `python3 tools/abnahme.py`; Nachtarbeit „teilweise“ wegen der grünen Gegenproben (Feld `fehlt`), Antworten-Auftrag „teilweise“ wegen N6.
+**Selbststart:** Ergebnis von fire_trigger steht in der Sperre (Feld notiz).

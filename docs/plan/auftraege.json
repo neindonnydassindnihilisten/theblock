@@ -26792,7 +26792,7 @@
    },
    "bezug": "2026-11-29-2319-ausbau-e",
    "deutung": "AUSBAU-E Nachtarbeit. Gleiche Grenzen wie Lauf 1 (nur INNEN=1, Probe dist/der-block-karte3-probe-e.html, Hauptspieldatei byte-gleich, welt_motor.html als Datei unverändert, fremde Kerne und Stadtdaten unverändert, Namen und Aussehen nur Platzhalter). Isometrische Sicht innen gibt es seit Lauf 1 (Sicht 5). Reihenfolge nach Wichtigkeit (Wahl W18): N1 Vorlagen-Baukasten für Räume mit Schnitt (Laden auf den Baukasten, dazu Altbauwohnung, Plattenwohnung, Garage/Werkstatt, Keller, Laube) mit Stellflächen je Zweck und Fensterblick als Daten; N2 nahtlose Räume in gewöhnlichen Häusern (Kneipe, Lagerhalle am Hafen); N3 Bahnhofshalle; N4 Kippfragen aus dem Schlussstand von Lauf 1.",
-   "status": "offen",
+   "status": "teilweise",
    "vorab": {
     "f1": "Daten: art/karte3/stadt-haeuser/haeuser.json (5101 Körper; Arten altbau 2087, platte 100, halle 43, schuppen 7; Läden u. a. kneipe 65, werkstatt 9, lager 7, boxkeller 3), gehwege.json (Türen, Kanten zum Gehweg), art/karte3/l3 (Höhe wie der Motor), die Vorlage laden-hinterzimmer.json aus Lauf 1. Je Vorlage wird ein echtes Haus passender Größe gewählt und gemessen (Bauzettel Abschnitt 8).",
     "f2": "Annahmen im Bauzettel Abschnitt 8 „Annahmen“, je an den Daten geprüft (Hausgröße, Tür mit Kante zum Gehweg, Geschosshöhe, Straße vor dem Fenster).",
@@ -26918,7 +26918,7 @@
        "art": "datei",
        "datei": "art/karte3/innen/vorlagen-welt-test.txt",
        "enthaelt": [
-        "ERGEBNIS: 5 von 5"
+        "ERGEBNIS: 6 von 6"
        ]
       }
      ]
@@ -26982,27 +26982,27 @@
     {
      "nr": 10,
      "text": "N2/N2b im echten Motor: hinein und hinaus, Wände, Sichten, Nachbarhäuser im Umkreis isometrisch geschnitten",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
        "datei": "art/karte3/innen/nahtlos-welt-test.txt",
        "enthaelt": [
-        "ERGEBNIS: 5 von 5"
+        "ERGEBNIS: 6 von 6"
        ]
       }
      ]
     },
     {
      "nr": 11,
-     "text": "N4a Kamera an der Wand hebt sich (Frage 4 aus Lauf 1 nach Vorschlag)",
+     "text": "N4a Kamera an der Wand hebt sich (Frage 4 aus Lauf 1 nach Vorschlag); Lauf 3: Scheitel, Übergang, Emporen, Sprung (K1–K6)",
      "status": "erfüllt",
      "pruefung": [
       {
        "art": "befehl",
        "befehl": "node test/k3-innen-kamera.cjs",
        "erwartet": [
-        "ERGEBNIS: 3 von 3"
+        "ERGEBNIS: 6 von 6"
        ]
       }
      ]
@@ -27010,27 +27010,28 @@
     {
      "nr": 12,
      "text": "N4a Gegenproben",
-     "status": "erfüllt",
+     "status": "teilweise",
      "pruefung": [
       {
        "art": "datei",
        "datei": "art/karte3/innen/kamera-gegenproben.txt",
        "enthaelt": [
-        "ERGEBNIS: 7 von 7"
+        "ERGEBNIS: 17 von 18"
        ]
       }
-     ]
+     ],
+     "fehlt": "17 von 18 Gegenproben rot. Grün bleibt „Zwischenstand hinter einer Wand nicht erkannt“ (kameraSieht als Absicherung; Neuanfang nach Sprung und kameraFern fangen jeden gemessenen Fall ab), begründet im Kopf der Gegenproben-Datei und im Bauzettel 14.6, nicht gestrichen"
     },
     {
      "nr": 13,
-     "text": "Weltprüfung Lauf 1 weiter grün (Kesselhaus, Laden)",
-     "status": "offen",
+     "text": "Weltprüfung Lauf 1 weiter grün (Kesselhaus, Laden); Lauf 3: W7 Naht der Empore, Kamera oben an der Treppe",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
        "datei": "art/karte3/innen/innen-welt-test.txt",
        "enthaelt": [
-        "ERGEBNIS: 7 von 7"
+        "ERGEBNIS: 8 von 8"
        ]
       }
      ]
@@ -27048,8 +27049,140 @@
        ]
       }
      ]
+    },
+    {
+     "nr": 15,
+     "text": "N5 Wege drinnen (Lauf 2), in Lauf 3 neu gebaut: Netz je Raum, starke Teile, Ende in der Fläche, Belegung, Start im Körper, Ziel ohne Höhe; eigener Gänger, eigener kürzester Weg, Prüfräume, Zufallswege (W1–W10)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-innen-wege.cjs",
+       "erwartet": [
+        "ERGEBNIS: 10 von 10"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 16,
+     "text": "N5 Gegenproben (Lauf 3 neu gefasst)",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/wege-gegenproben.txt",
+       "enthaelt": [
+        "ERGEBNIS: 18 von 22"
+       ]
+      }
+     ],
+     "fehlt": "18 von 22 Gegenproben rot. Grün bleiben „Kantenmitte nie geprüft“, „Kante nur in der Mitte“, „Ausgabe auf mm gerundet“ (die Zugabe weg_rand und die 1-cm-Schritte der geraden Stücke decken sie in allen echten Räumen und Prüfräumen) und „ohne weg_rand und 5-cm-Schritten“ (rot, aber in W2/W8/W1 statt W10); begründet im Bauzettel 14.6, nicht gestrichen"
+    },
+    {
+     "nr": 17,
+     "text": "Lauf 3: Nähte der Emporenböden tragen (B1–B3) und die Empore ist ganz begehbar (B4)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-innen-naehte.cjs",
+       "erwartet": [
+        "ERGEBNIS: 4 von 4"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 18,
+     "text": "Lauf 3: Gegenproben Nähte",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/naehte-gegenproben.txt",
+       "enthaelt": [
+        "ERGEBNIS: 5 von 5"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 19,
+     "text": "Lauf 3: Befunde der zweiten Prüfer N4a/N5 und Lauf 3 behoben (Bauzettel 14)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-innen-ab.md",
+       "enthaelt": [
+        "### 14.5 Zweiter Prüfer Lauf 3"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 20,
+     "text": "Lauf 3, N7: Fensterblick auch in nahtlosen Räumen (Kesselhaus, Kneipe, Lagerhalle), mit verdeckter Öffnung (F1–F5)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-innen-fenster.cjs",
+       "erwartet": [
+        "ERGEBNIS: 5 von 5"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 21,
+     "text": "Lauf 3, N7: Gegenproben Fensterblick",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/fenster-gegenproben.txt",
+       "enthaelt": [
+        "ERGEBNIS: 12 von 12"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 22,
+     "text": "Lauf 3, N7: Zettel am Fenster im echten Motor (Y5) und Weltprüfung nahtlos",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/nahtlos-welt-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 6 von 6"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 23,
+     "text": "Lauf 3: Gegenproben Lauf 1 (Kern) weiter rot",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/innen-gegenproben.txt",
+       "enthaelt": [
+        "GEGENPROBEN: 48 von 48 rot"
+       ]
+      }
+     ]
     }
-   ]
+   ],
+   "lauf3": {
+    "zeit": "30.11.2026, 05:48–",
+    "notiz": "Lauf 3 setzt die Nachtarbeit fort (Behebung der zweiten Prüfer N4a/N5 und Lauf 3, Bauzettel 14); gleiche Grenzen."
+   },
+   "fehlt": "Gegenproben Kamera 17/18 und Wege 18/22 (begründet, nicht gestrichen); alles andere erfüllt"
   },
   {
    "id": "2026-11-30-0814-ausbau-e-antworten",
@@ -27063,7 +27196,7 @@
    },
    "bezug": "2026-11-30-0126-ausbau-e-nacht",
    "deutung": "AUSBAU-E. Wahlen W43–W45 (vom Projektinhaber entschieden, 30.11.). Nächstes Stück: N6 Außentreppe begehbar mit Tür vom Podest auf 6 m in den Wohnbereich – gleiche Grenzen (nur INNEN=1, Hauptspieldatei byte-gleich, sonderbauten.py und Häuserformen unverändert, nur Platzhalter-Kästen). Ab 11:00 kein neues Stück; was bis dahin nicht fertig und geprüft ist, steht im Schlussstand als angefangen.",
-   "status": "offen",
+   "status": "teilweise",
    "vorab": {
     "f1": "Daten: art/karte3/stadt-haeuser/haeuser.json (5101 Körper; Arten altbau 2087, platte 100, halle 43, schuppen 7; Läden u. a. kneipe 65, werkstatt 9, lager 7, boxkeller 3), gehwege.json (Türen, Kanten zum Gehweg), art/karte3/l3 (Höhe wie der Motor), die Vorlage laden-hinterzimmer.json aus Lauf 1. Je Vorlage wird ein echtes Haus passender Größe gewählt und gemessen (Bauzettel Abschnitt 8).",
     "f2": "Annahmen im Bauzettel Abschnitt 8 „Annahmen“, je an den Daten geprüft (Hausgröße, Tür mit Kante zum Gehweg, Geschosshöhe, Straße vor dem Fenster).",
@@ -27144,15 +27277,17 @@
      "status": "offen",
      "pruefung": [
       {
-       "art": "befehl",
-       "befehl": "node test/k3-innen-aussentreppe.cjs",
-       "erwartet": [
-        "ERGEBNIS: "
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-innen-ab.md",
+       "enthaelt": [
+        "## 15. N6 Außentreppe"
        ]
       }
-     ]
+     ],
+     "notiz": "nicht gebaut: die Außentreppe draußen hat nur volle Podeste ohne Läufe (sonderbauten.py); begehbar braucht eine Änderung am Sonderbau, die nicht zu Spur E gehört (Bauzettel 15) – offen für den Zusammenführ-Lauf/Karten-Chat"
     }
-   ]
+   ],
+   "fehlt": "N6 Außentreppe nicht gebaut (braucht Änderung am Sonderbau, Bauzettel 15)"
   }
  ]
 }
