@@ -210,3 +210,39 @@ Frage 4 aus Lauf 1, entschieden nach Vorschlag (a), Wahl W34 (kippbar).
 1. `ziel=[eye[0]+r[0],…]}` steht genau einmal im Motor und kommt nach der Berechnung von `eye` (geprüft: einmal mit schließender Klammer, Zeile 428).
 2. `eye` ist im Motor eine Variable auf Skriptebene, die der Probe-Teil überschreiben kann (wie schon `__innenVP` in Lauf 1).
 3. Die Figur hält von harten Körpern 0,58 m (W7) – eine Kamera senkrecht über der Kopfmitte ist darum mindestens 0,46 m von Wänden entfernt (K1 misst es).
+
+## 13. Nachtarbeit N5 – Wege drinnen (30.11.2026, 03:0x; in Lauf 3 nachgetragen, Lauf 2 hatte den Abschnitt angekündigt, aber nicht geschrieben)
+- **Verbindungsplan:** Kern `weg(raum, von, nach, opt)` und `wegZu(raum, zweck, von)` (Punkte `[x, z, y]`) ← Leute, Personal, Kunden, Wachen, Polizei drinnen (Spur A/C, noch nicht angeschlossen; Verbindung im Kurzstand). Nie passieren darf: ein Weg durch eine Wand, einen Körper, über eine zu hohe Stufe oder neben der Treppe auf die Empore; ein Weg zu einem unmöglichen Ziel. Messung: `test/k3-innen-wege.cjs` W1–W6 (Ausgangswert 0 von 6 vor dem Kern, `wege-ausgangswert.txt`), Gegenproben `test/k3-innen-wege-mutationen.cjs`.
+- **Was:** A* auf einem Raster von 0,1 m mit acht Nachbarn und den Regeln des Gehens im Motor (Radius 0,38 m, an harten Körpern 0,58 m, Stufe hinauf 0,6 m, hinunter 1,5 m), Ebenen über die Höhe des Bodens; danach geglättet. **Nicht:** Leute, die die Wege gehen (Spur A/C), Türen öffnen, Belegung.
+- **Quellen:** Motor `tools/welt_motor.html` (`gang`: Radius 0,38, Stufe 0,6, Absturz 1,5 – gelesen 30.11., 03:0x); re3-studie.md R35 (Räume als eigene Welten, Wege der Leute drinnen) – Stand 14.11.
+- **Annahmen:** 1. Die Räume ändern sich zur Laufzeit nicht (Zwischenspeicher je Raum erlaubt) – geprüft: der Kern kopiert die Daten beim Erstellen. 2. Alle Stellflächen liegen auf einem Boden ihres Raums (V1 prüft es).
+
+## 14. Lauf 3 – Behebung des zweiten Prüfers N4a/N5 (30.11.2026, ab 05:48; Befunde `art/karte3/innen/pruefer2-n4a-n5.txt`)
+Jeder Befund gilt als Fehler. Reihenfolge nach Wichtigkeit: was die Figur fallen lässt zuerst, dann Kamera, dann Wege. Je Stück: Prüfung zuerst erweitert, Ausgangswert am hochgeladenen Stand, dann Behebung, Gegenproben.
+
+### 14.1 B1 – Risse an den Nähten der Emporenböden (Befund 14, zweiter Teil)
+- **Ursache:** die Platten der Empore sind auf Millimeter gerundet; zwei Platten mit gemeinsamer Kante lassen dazwischen einen Keil unter 1 mm, in dem `boden()` keine Platte fand und den Hallenboden 6 m tiefer lieferte – die Figur wäre an der Naht durch die Empore gefallen (der Motor nimmt `bodenY` = Kern). Die Raster der alten Prüfungen (0,25 m) trafen die Naht nie.
+- **Verbindung:** Kern `boden()` ← Motor `bodenY` (Figur, Kamera), Wege, Spielstand `laden`. Nie passieren darf: Fall an einer Naht; Boden, der in den Luftraum der Halle wächst; Boden außerhalb des Umrisses (Türöffnung).
+- **Behebung:** jede Bodenplatte und Treppe trägt bis `naht_toleranz` = 1 cm über ihren Rand; der Umriss des Raums bleibt ohne Toleranz (sonst trüge die Türöffnung eines Schnitt-Raums 1 cm ins Leere – V3 fand es sofort).
+- **Prüfung:** `test/k3-innen-naehte.cjs` – B1 jede Naht alle 2 cm, quer ±5 mm; B2 4000 Zufallspunkte je Platte, ein Viertel davon höchstens 8 mm vom Rand; B3 3 cm neben jeder freien Emporenkante kein Boden. Ausgangswert am Stand 7428f53: B1 rot (338 Punkte genau auf Nähten), B2 und B3 grün (`naehte-ausgangswert.txt`); danach 3 von 3. Gegenproben 4 von 4 rot (`naehte-gegenproben.txt`).
+
+### 14.2 B2 – Kamera an der Wand (Befunde 1, 2, 3, 6, 7, 15)
+- **Befund 1 (Platte 2,6 m: 0,25 m über dem Scheitel):** `nah_luft` gilt jetzt über dem Auge 0,7 m = Scheitel (Figur 2,0 m) + 0,3 m. In Räumen unter 2,65 m (Platte 2,6, Keller 2,3, Laube 2,4) bleibt die Kamera wie vorher (Wahl W36, kippbar).
+- **Befund 2 (Sprung an der Schwelle):** neue Kern-Funktion `kameraFolge(eye, ziel, kopf, r, dt)` – Übergang gehoben/ungehoben in 0,6 s (weich), die gehobene Stellung gleitet mit höchstens 4 m/s, Schwelle mit Rückweg (senkt sich erst ab 1,1 m); der Zwischenweg hält 0,34 m von harten Körpern und Emporen, sonst gleich ganz gehoben oder unverändert. `kameraNah` bleibt die reine Rechnung des Ziels.
+- **Befund 3 (oben an der Treppe am Kopf):** die Empore neben der Treppe galt als Decke (`kameraY` tastet 0,5 m im Kreis); jetzt sind Emporen Körper mit 3D-Abstand (0,46 m), und die Sicht von der Kamera zu Kopf und Mitte der Figur darf weder durch eine Wand noch durch eine Empore gehen. Decke sind nur die Decke des Raums und das Dach der Hülle.
+- **Befund 15 (Sprunghöhe):** der Motor-Teil übergibt den Kopf mit `sp.y × 0,85` wie der Motor selbst.
+- Selbst gefunden beim Bau: Gleitkomma am unteren Ende der Höhensuche gab eine Stellung im Türsturz zurück (Schleife endete knapp unter der Grenze, die Prüfung danach ließ 1e-9 zu) – jetzt mit eigenem Merker; Wände, die unter der Kamera enden, zählen mit 3D-Abstand.
+- **Prüfung:** `test/k3-innen-kamera.cjs` erweitert – K1 an allen Platten und Treppen (Befund 6: vorher nur der unterste Boden), Kamera ≥ 0,3 m über dem Scheitel, ≥ 0,6 m vom Kopf, ≥ 0,45 m von Emporen, Sicht nicht durch die Empore, zurück so weit wie frei (Befund 7); neu K4 Folge im Lauf (5052 Läufe rückwärts an Wände und die Treppen hinauf und hinunter, 30 Bilder je Sekunde: Sprünge über 0,3 m je Bild höchstens 10 % + 5 mehr als ohne Heben, gehoben nie näher als 0,3 m an Wand oder Empore, nach 1 s Stand am Ziel). Ausgangswert am Stand f02c066: 2 von 4 (K1 rot mit Platte und Treppe, K4 rot; `kamera-ausgangswert-lauf3.txt`); danach 4 von 4 (Sprünge 116 mit, 149 ohne Heben). Weltprüfung X5: 40 Bilder statt einem (Übergang), Grenze 2,65 m.
+
+### 14.3 B3 – Wege (Befunde 4, 8–13, 14 erster Teil, 15)
+Siehe unten (in Arbeit).
+
+### Quellen (Lauf 3)
+- Befunde des zweiten Prüfers N4a/N5 (`art/karte3/innen/pruefer2-n4a-n5.txt`) – 30.11., 03:1x.
+- Motor `tools/welt_motor.html` `zeichne` (Schulter: `tp` = Fuß + `kam.hoch` + `sp.y × 0,85`; Nahebene 0,3; `lauf`: dt höchstens 0,05 s) – gelesen 30.11., 06:0x.
+- Abschnitt 12 (N4a) und W34 – Stand 30.11., 02:5x.
+
+### Annahmen (Lauf 3)
+1. Figur 2,0 m hoch (wie `SOLL` der Kamera-Prüfung seit N4a); Auge der Schulterkamera 1,6 m über dem Fuß – geprüft am Motor (`kam.hoch` 1,6).
+2. `zeichne(dt)` bekommt dt in Sekunden (`lauf`: `dt = min(0,05, echt/1000)`; `__bild` 1/30) – geprüft, Zeilen 466 und 592.
+3. Die Platten einer Ebene stoßen nur aneinander und überlappen höchstens wenig – eine Toleranz von 1 cm ändert sonst nichts (B3 misst, dass sie nicht in den Luftraum wächst).

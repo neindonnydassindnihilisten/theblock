@@ -20,3 +20,6 @@ ROT  K4 Folge im Lauf: kein zusätzlicher Sprung, nie in Wand oder Platte, kommt
        Kern hat kameraFolge nicht
        zu wenig Läufe (0)
 ERGEBNIS: 2 von 4 Prüfungen grün
+
+# Nachtrag 06:4x: K5 (Prüfraum ohne Treppenwangen) nach den Gegenproben geschrieben (die Wangen nahmen der Empore jede Wirkung); erster Lauf am damaligen Kern rot:
+# ROT  K5 … Treppe s 6.6 quer -0.3 Gier 4: Empore zwischen Kamera und Figur (Sicht in 10 Schritten übersprang die 0,2 m dicke Empore) – behoben, danach 5 von 5.

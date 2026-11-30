@@ -10,7 +10,7 @@ const DATEN = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/karte3/innen/innen
 const SOLL = { abst: 2.4, hoch: 1.6, seite: .55, r_figur: .38, fov: 1.12, seiten: 16 / 9, nah_ab: .9, decke_abst: .3, wand_abst: .45, figur_oben: 1.9, figur_mitte: 1.0, min_faelle: 40, luft: 0.55, sturz_abst: 0.5, dt: 1 / 30,
   scheitel: 2.0, ueber_scheitel: 0.3, kopf_abst: 0.6, zurueck: 1.2, zurueck_frei: .5, sprung: .3, sprung_mehr: 1.1, sprung_plus: 5, nahebene: .3, ruhe: 1.0, min_empore: 15 };   // Lauf 3 (Befunde 1–3, 6, 7 des zweiten Prüfers N4a/N5): Scheitel 2,0 m, Kamera mindestens 0,3 m darüber und 0,6 m vom Kopf   // luft: Kopf bis Decke − 0,3 m; darunter darf die Kamera am Kopf bleiben (eigene Regel, etwas über nah_luft des Kerns)
 const PRUEF = ['K1 an der Wand: Kamera hebt sich, bleibt im Raum, unter der Decke, weg von Wänden, Figur im Bild', 'K2 sonst unverändert (frei, draußen, Schnitt-Raum gleich wie vorher)', 'K3 wiederholbar',
-  'K4 Folge im Lauf: kein zusätzlicher Sprung, nie in Wand oder Platte, kommt im Stand am Ziel an'];
+  'K4 Folge im Lauf: kein zusätzlicher Sprung, nie in Wand oder Platte, kommt im Stand am Ziel an', 'K5 Prüfraum ohne Treppenwangen: Kamera an der Treppe nie in der Empore, Sicht nie durch die Empore'];
 const ERG = []; const pruef = (n, ok, info) => { ERG.push(ok); if (!still) console.log((ok ? 'OK   ' : 'ROT  ') + n + (info && info.length ? '\n       ' + info.slice(0, 12).join('\n       ') : '')); if (!ok && still) console.log('ROT: ' + n); };
 const ende = () => { const n = ERG.filter(Boolean).length; console.log('ERGEBNIS: ' + n + ' von ' + ERG.length + ' Prüfungen grün'); process.exit(n === ERG.length ? 0 : 1); };
 process.on('uncaughtException', e => { console.log('ROT: Absturz der Prüfung (' + String(e && e.message).split('\n')[0] + ')'); process.exit(1); });
@@ -84,6 +84,8 @@ let faelle = 0, frei = 0, niedrig = 0, tuer = 0, empore = 0, empore_geh = 0;
   if (typeof W.kameraNah !== 'function') f.push('Kern hat kameraNah nicht');
   else { const t = R[0].tueren[0]; W.schritt(SOLL.dt, { x: t.aussen.x + t.n[0] * 3, z: t.aussen.z + t.n[1] * 3, y: t.aussen.y, blick: 0, auto: false });
     if (W.kameraNah([t.aussen.x + t.n[0] * 3.2, t.aussen.y + 1.6, t.aussen.z + t.n[1] * 3.2], [t.aussen.x + t.n[0] * 3, t.aussen.y + 1.6, t.aussen.z + t.n[1] * 3], [0, 0, 1])) f.push('draußen gehoben');
+    if (typeof W.kameraFolge !== 'function') f.push('Kern hat kameraFolge nicht');
+    else for (let i = 0; i < 20; i++) if (W.kameraFolge([t.aussen.x + t.n[0] * 3.2, t.aussen.y + 1.6, t.aussen.z + t.n[1] * 3.2], [0, 0, 0], [t.aussen.x + t.n[0] * 3, t.aussen.y + 1.6, t.aussen.z + t.n[1] * 3], [0, 0, 1], SOLL.dt)) { f.push('Folge draußen nicht unverändert'); break; }
     if (frei < 100) f.push('zu wenig freie Stellungen (' + frei + ')'); }
   pruef(PRUEF[1], !f.length, f.length ? f : ['draußen nie, frei nie gehoben (' + frei + ' freie Stellungen)']);
 }
@@ -120,6 +122,22 @@ let faelle = 0, frei = 0, niedrig = 0, tuer = 0, empore = 0, empore_geh = 0;
       if (n > 5) laeufe++; } }
   if (spr1 > spr0 * SOLL.sprung_mehr + SOLL.sprung_plus) f.push('Sprünge über ' + SOLL.sprung + ' m je Bild: ' + spr1 + ' mit, ' + spr0 + ' ohne Heben');
   if (laeufe < 100) f.push('zu wenig Läufe (' + laeufe + ')');
-  pruef(PRUEF[3], !f.length, f.length ? f : [laeufe + ' Läufe, ' + bilder + ' Bilder: Sprünge über ' + SOLL.sprung + ' m ' + spr1 + ' mit, ' + spr0 + ' ohne Heben; nie in Wand oder Empore; ' + ruhig + ' Läufe im Stand am Ziel']);
+  pruef(PRUEF[3], !f.length, f.length ? f : [laeufe + ' Läufe, ' + bilder + ' Bilder: Sprünge über ' + SOLL.sprung + ' m ' + spr1 + ' mit, ' + spr0 + ' ohne Heben; gehoben nie in Wand oder Empore (die Kamera des Motors ungehoben, wie vorher: ' + vorher + ' Bilder näher als ' + SOLL.nahebene + ' m); ' + ruhig + ' Läufe im Stand am Ziel']);
+}
+// ================= K5 (Lauf 3, Gegenproben fanden: die Treppenwangen nehmen der Empore jede Wirkung – darum ein Prüfraum ohne sie) =================
+// Kesselhaus ohne die Körper „treppe“ (Wangen und Unterseite): an der Treppe steht die Empore dann direkt neben und über der Kamera; der Kern muss sie selbst beachten.
+{
+  const f = []; let n = 0, geh = 0;
+  if (typeof neu().kameraNah !== 'function') f.push('Kern hat kameraNah nicht');
+  else { const D2 = JSON.parse(JSON.stringify(DATEN)), K = D2.raeume.find(r => r.id === 'kesselhaus'); K.koerper = K.koerper.filter(k => k.art !== 'treppe');
+    const W = IN.erstelle(D2), t = K.treppen[0];
+    for (let s = .4; s < t.l; s += .2) for (const quer of [-.3, 0, .3]) { const x = t.a[0] + t.d[0] * s + t.d[1] * quer, z = t.a[1] + t.d[1] * s - t.d[0] * quer, y = W.boden(x, z, t.y0 + (t.y1 - t.y0) * s / t.l); if (y === null) continue;
+      W.abbrechen(); W.schritt(SOLL.dt, { x, z, y, blick: 0, auto: false }); if (!W.zustand().drinnen) continue;
+      for (let gi = 0; gi < 16; gi++) { const g = gi * Math.PI / 8, r = [Math.sin(g), -.08, -Math.cos(g)], kopf = [x, y + SOLL.hoch, z], e0 = [x - r[0] * .3, y + SOLL.hoch, z - r[2] * .3], q = W.kameraNah(e0, kopf, r); n++; if (!q) continue; geh++;
+        const e = q.eye, nm = 'Treppe s ' + s.toFixed(1) + ' quer ' + quer + ' Gier ' + gi;
+        if (plattenAbst(K, e[0], e[2], e[1]) < SOLL.wand_abst - 1e-6) f.push(nm + ': Kamera ' + plattenAbst(K, e[0], e[2], e[1]).toFixed(2) + ' m an der Empore');
+        for (const hy of [SOLL.hoch, 1.3]) for (let u = .05; u < .95; u += .05) { const px = e[0] + (x - e[0]) * u, pz = e[2] + (z - e[2]) * u, py = e[1] + (y + hy - e[1]) * u; if (inPlatte(K, px, pz, py)) { f.push(nm + ': Empore zwischen Kamera und Figur'); u = 2; } }
+        if (f.length > 20) break; } } }
+  pruef(PRUEF[4], !f.length && geh >= 40, f.length ? f : [n + ' Stellungen auf und neben der Treppe ohne Wangen, ' + geh + ' gehoben: nie näher als ' + SOLL.wand_abst + ' m an der Empore, Sicht frei']);
 }
 ende();

@@ -17,7 +17,7 @@
   // ---------- Kollision und Boden: der Kern zusätzlich zum Motor; drinnen fragt die Kamera nur den Raum ----------
   const _blockiert = blockiert, _bodenY = bodenY, _einAus = einAus, _sprung = sprung, _schritt = schritt, _zeichne = zeichne;
   // Ohne Höhe fragt drinnen nur die Kamera (in zeichne) den Raum; andere Stellen ohne Höhe (z. B. gehwegBei der Passanten) sehen die Welt wie draußen
-  let inZeichne = false; zeichne = function (dt) { inZeichne = true; try { return _zeichne(dt); } finally { inZeichne = false; } };
+  let inZeichne = false, zdt = 1 / 30; zeichne = function (dt) { inZeichne = true; if (dt > 0 && dt < .5) zdt = dt; try { return _zeichne(dt); } finally { inZeichne = false; } };
   blockiert = function (x, z, r, y) { if (y === undefined && inZeichne && IN.spielerDrinnen()) return IN.blockiert(x, z, r, y); return _blockiert(x, z, r, y) || (y === undefined ? IN.huelle(x, z, r) : IN.blockiert(x, z, r, y)); };
   bodenY = function (x, z, ref) { const g = _bodenY(x, z, ref), b = IN.boden(x, z, ref); return b === null ? g : b; };
   einAus = function () { if (IN.spielerDrinnen() || IN.zustand().blende > 0) return; return _einAus.apply(this, arguments); };
@@ -29,8 +29,9 @@
   };
   window.__innenKamK = (tp, r, A, k) => IN.kameraK(tp, r, A, k);
   window.__innenKamY = (e, st) => IN.kameraY(e, st);
-  // N4a (Wahl W34): rückt die Schulterkamera drinnen an den Kopf, hebt sie sich und schaut von oben auf die Figur (Kern kameraNah); sonst bleibt alles
-  window.__innenZiel = (r, ziel) => { const n = IN.kameraNah(eye, [sp.x, (steht === undefined ? 0 : steht) + kam.hoch, sp.z], r); window.__innenNah = !!n; if (!n) return ziel; eye = n.eye; return n.ziel; };
+  // N4a (Wahl W34): rückt die Schulterkamera drinnen an den Kopf, hebt sie sich und schaut von oben auf die Figur; Lauf 3: mit Übergang in der Zeit (Kern kameraFolge)
+  // und Kopf mit Sprunghöhe wie der Motor (tp: Fuß + kam.hoch + sp.y × 0,85; Befund 15 des zweiten Prüfers); sonst bleibt alles
+  window.__innenZiel = (r, ziel) => { const n = IN.kameraFolge(eye, ziel, [sp.x, (steht === undefined ? 0 : steht) + kam.hoch + (sp.y || 0) * .85, sp.z], r, zdt); window.__innenNah = !!n; if (!n) return ziel; eye = n.eye; return n.ziel; };
   // ---------- Schritt: Kern nach dem Motor; Blende, Halten, Setzen ----------
   const blende = document.createElement('div'); blende.id = 'innenBlende'; blende.style.cssText = 'position:fixed;inset:0;background:#141210;opacity:0;pointer-events:none;z-index:30';
   document.body.appendChild(blende);

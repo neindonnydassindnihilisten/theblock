@@ -95,14 +95,15 @@ const SOLL = { vorlagen: ['altbauwohnung', 'plattenwohnung', 'garage-werkstatt',
     pr('X4 Kamera und Ausblenden in Sicht 1, 2, 3, 5 (Motor, zeichne)', w, ['Schulter und Brust im Raum unter der Decke, von oben und isometrisch Schnitt bei Fußhöhe + ' + SOLL.schnitt_ueber + ' m; Bilder: ' + bilder.join(', ')]);
   }
   // X5 (N4a): Rücken zur Eingangstür, 1,05 m dahinter (die Tür löst erst unter 0,9 m aus) – die Schulterkamera kommt nicht hinaus (Sturz), rückt an den Kopf und hebt sich
-  // (Räume ab 2,5 m Höhe; Keller 2,3 m bleibt wie vorher)
+  // (Lauf 3, Befund 1: Räume ab 2,65 m Höhe – Kamera mindestens 0,3 m über dem Scheitel 2,0 m und 0,35 m unter der Decke; Keller 2,3 m und Platte 2,6 m bleiben wie vorher.
+  // Lauf 3, Befund 2: der Übergang dauert 0,6 s – darum 40 Bilder zu 1/30 s, gemessen wird das letzte)
   { const w = [], info = [];
-    for (const r of RAEUME) { const T = r.tueren[0], hoch = r.dach - r.y0 >= 2.5;
-      const q = await p.evaluate(([n, x, z, y, g]) => { __t.hin(n); sp.x = x; sp.z = z; steht = y; __innen.abbrechen(); __innen.schritt(0, { x, z, y, blick: 0, auto: false }); sicht(1); kam.gier = g; kam.neig = -.08; zeichne(1 / 30); return { eye: eye.slice(), nah: !!window.__innenNah, steht }; },
+    for (const r of RAEUME) { const T = r.tueren[0], hoch = r.dach - r.y0 >= 2.65 + 1e-6;
+      const q = await p.evaluate(([n, x, z, y, g]) => { __t.hin(n); sp.x = x; sp.z = z; steht = y; __innen.abbrechen(); __innen.schritt(0, { x, z, y, blick: 0, auto: false }); sicht(1); kam.gier = g; kam.neig = -.08; for (let i = 0; i < 40; i++) zeichne(1 / 30); return { eye: eye.slice(), nah: !!window.__innenNah, steht }; },
         ['Test: Innen – ' + r.name.slice(1, -1) + ' drinnen', T.innen_tuer.x - T.n[0] * 1.05, T.innen_tuer.z - T.n[1] * 1.05, T.innen.y, Math.atan2(-T.n[0], T.n[1])]);
       if (hoch && !q.nah) w.push(r.id + ': Kamera an der Tür nicht gehoben');
       if (!hoch && q.nah) w.push(r.id + ': im niedrigen Raum gehoben');
-      if (q.nah && (!imPoly(q.eye[0], q.eye[2], r.umriss) || q.eye[1] > r.dach - .3 + 1e-6 || q.eye[1] < q.steht + 1.6 + .45)) w.push(r.id + ': gehobene Kamera falsch (' + q.eye.map(v => v.toFixed(2)).join(' | ') + ')');
+      if (q.nah && (!imPoly(q.eye[0], q.eye[2], r.umriss) || q.eye[1] > r.dach - .3 + 1e-6 || q.eye[1] < q.steht + 1.6 + .7 - 1e-6)) w.push(r.id + ': gehobene Kamera falsch (' + q.eye.map(v => v.toFixed(2)).join(' | ') + ')');
       info.push(r.id + ': ' + (q.nah ? 'gehoben auf ' + (q.eye[1] - q.steht).toFixed(2) + ' m' : 'wie vorher (Raum ' + (r.dach - r.y0).toFixed(1) + ' m hoch)')); }
     pr('X5 Kamera an der Wand hebt sich (Motor, N4a)', w, info);
   }

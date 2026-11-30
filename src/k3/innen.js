@@ -132,7 +132,8 @@
       const kw = R.kamera_wand - .04, platten = a.boeden.filter(b => b.ebene > 0), dk = a.empore_dicke || 0;
       const inPlatte = (px, pz, py) => platten.some(b => py >= b.y - dk - .02 && py <= b.y + .02 && px >= b.a && px <= b.c && pz >= b.b && pz <= b.d && imPoly(px, pz, b.p));
       const plattenFern = (px, pz, py) => platten.every(b => { const dy = py > b.y ? py - b.y : py < b.y - dk ? b.y - dk - py : 0; if (dy >= kw) return true; return !nahe(px, pz, b, Math.sqrt(kw * kw - dy * dy)); });
-      const sicht = (yy, ty) => { for (let q = .1; q < .95; q += .1) { const px = x + (kopf[0] - x) * q, pz = z + (kopf[2] - z) * q, py = yy + (ty - yy) * q; if (inPlatte(px, pz, py) || a.kw.some(k => py >= k.y0 && py <= k.y1 && px >= k.a && px <= k.c && pz >= k.b && pz <= k.d && imPoly(px, pz, k.p))) return false; } return true; };
+      // Sicht: Schritt höchstens 6 cm (die Empore ist 0,2 m dick; K5 fand, dass 10 Schritte sie überspringen)
+      const sicht = (yy, ty) => { const n = Math.max(10, Math.ceil(Math.hypot(kopf[0] - x, ty - yy, kopf[2] - z) / .06)); for (let i = 1; i < n; i++) { const q = i / n, px = x + (kopf[0] - x) * q, pz = z + (kopf[2] - z) * q, py = yy + (ty - yy) * q; if (inPlatte(px, pz, py) || a.kw.some(k => py >= k.y0 && py <= k.y1 && px >= k.a && px <= k.c && pz >= k.b && pz <= k.d && imPoly(px, pz, k.p))) return false; } return true; };
       // Abstand zu harten Körpern im Raum (Lauf 3: auch über einer Wand, die unter der Kamera endet – die Nahebene reicht nach unten)
       const koerperFern = (px, pz, py) => a.kw.every(k => { const dy = py > k.y1 ? py - k.y1 : py < k.y0 ? k.y0 - py : 0; if (dy >= kw) return true; return !nahe(px, pz, k, Math.sqrt(kw * kw - dy * dy)); });
       const frei = yy => koerperFern(x, z, yy) && plattenFern(x, z, yy) && sicht(yy, kopf[1]) && sicht(yy, fuss + 1.3);
@@ -228,48 +229,100 @@
       }
       return true;
     }
-    // ---------- AUSBAU-E Nachtarbeit N5: Wege drinnen (für Leute, Personal, Kunden, Wachen, Polizei – Spur A/C) ----------
-    // A* auf einem Raster von 0,25 m mit acht Nachbarn und den Regeln des Gehens im Motor (Radius 0,38, Stufe hinauf 0,6, hinunter 1,5); Ebenen und Treppen über die Höhe des Bodens.
-    // Ziel im Möbel oder an der Wand: der nächste erreichbare Punkt (höchstens 1,5 m daneben), sonst null. Danach geglättet (gerade Stücke, die der Gänger schafft).
+    // ---------- AUSBAU-E Nachtarbeit N5: Wege drinnen (für Leute, Personal, Kunden, Wachen, Polizei – Spur A/C); in Lauf 3 neu gebaut (Befunde 4, 12–15 des zweiten Prüfers) ----------
+    // Netz je Raum, beim ersten Weg einmal gebaut: Raster 0,1 m; je Zelle die Böden (Platten und Treppe wie boden(), höchstens 3 übereinander) und je Boden der Spielraum zur
+    // Kollision (Abstand zum nächsten Körper auf dieser Höhe minus Radius 0,38 bzw. 0,58 an harten Körpern; < 0 = gesperrt). Dazu Inseln (was zusammenhängt), damit ein
+    // unerreichbares Ziel sofort null gibt. Gegangen wird nach den Regeln des Motors (Stufe hinauf 0,6, hinunter 1,5); A* mit acht Nachbarn, danach geglättet.
+    _netz(r) {
+      this._netze = this._netze || {}; if (this._netze[r.id]) return this._netze[r.id];
+      const R = this.REGELN, h = .1, RF = .38, G = R.boden_greift, E = R.naht_toleranz, KM = 3, SPM = .25;
+      const x0 = r.a - .3, z0 = r.b - .3, nx = Math.ceil((r.c - r.a + .6) / h) + 1, nz = Math.ceil((r.d - r.b + .6) / h) + 1, N = nx * nz;
+      const anz = new Uint8Array(N), hy = new Float32Array(N * KM), sp = new Float32Array(N * KM).fill(SPM), umr = new Int8Array(N);   // umr: 0 unbekannt, 1 im Umriss, 2 draußen
+      const X = i => x0 + i * h, Z = j => z0 + j * h, imR = c => { if (!umr[c]) umr[c] = imPoly(X(Math.floor(c / nz)), Z(c % nz), r.umriss) ? 1 : 2; return umr[c] === 1; };
+      const traeger = [...r.boeden.map(b => ({ k: b, y: () => b.y })), ...r.treppen.map(t => ({ k: t, y: (x, z) => { const s = Math.max(0, Math.min(t.l, (x - t.a_[0]) * t.d_[0] + (z - t.a_[1]) * t.d_[1])); return t.y0 + (t.y1 - t.y0) * s / t.l; } }))];
+      for (const T of traeger) { const k = T.k;
+        for (let i = Math.max(0, Math.floor((k.a - E - x0) / h)); i <= Math.min(nx - 1, Math.ceil((k.c + E - x0) / h)); i++) for (let j = Math.max(0, Math.floor((k.b - E - z0) / h)); j <= Math.min(nz - 1, Math.ceil((k.d + E - z0) / h)); j++) {
+          const c = i * nz + j, x = X(i), z = Z(j); if (!imR(c) || !imPolyT(x, z, k.p, E)) continue; const y = T.y(x, z);
+          let dop = false; for (let q = 0; q < anz[c]; q++) if (Math.abs(hy[c * KM + q] - y) < .005) dop = true; if (dop || anz[c] >= KM) continue;
+          let q = anz[c]++; while (q > 0 && hy[c * KM + q - 1] > y) { hy[c * KM + q] = hy[c * KM + q - 1]; q--; } hy[c * KM + q] = y; } }      // aufsteigend
+      for (const k of r.k) { const rr = k.hart ? RF + R.wand_plus : RF, w = rr + SPM;
+        for (let i = Math.max(0, Math.floor((k.a - w - x0) / h)); i <= Math.min(nx - 1, Math.ceil((k.c + w - x0) / h)); i++) for (let j = Math.max(0, Math.floor((k.b - w - z0) / h)); j <= Math.min(nz - 1, Math.ceil((k.d + w - z0) / h)); j++) {
+          const c = i * nz + j; let d = null;
+          for (let q = 0; q < anz[c]; q++) { const y = hy[c * KM + q]; if (k.y1 < y + .35 || k.y0 > y + 2) continue;
+            if (d === null) { const x = X(i), z = Z(j); if (imPoly(x, z, k.p)) d = -rr; else { let m = 1e9; for (let n = 0; n < k.p.length; n++) m = Math.min(m, abst2(x, z, k.p[n], k.p[(n + 1) % k.p.length])); d = Math.sqrt(m) - rr; } }
+            if (d < sp[c * KM + q]) sp[c * KM + q] = d; } } }
+      const sperrt = (x, z, y) => { for (const k of r.k) { if (k.y1 < y + .35 || k.y0 > y + 2) continue; if (nahe(x, z, k, k.hart ? RF + R.wand_plus : RF)) return true; } return false; };
+      const idx = (c, ref) => { let k = -1; for (let q = 0; q < anz[c]; q++) if (hy[c * KM + q] <= ref + G) k = q; return k; };
+      // Schritt von Knoten u (Zelle c, Boden q) zur Nachbarzelle c2: Boden wie boden() von der Höhe aus, Stufe, Spielraum; Mitte der Kante nur prüfen, wenn der Spielraum knapp ist
+      const schritt = (c, q, c2, L) => { const y = hy[c * KM + q], q2 = idx(c2, y); if (q2 < 0) return -1; const y2 = hy[c2 * KM + q2]; if (y2 > y + .6 || y2 < y - 1.5 || sp[c2 * KM + q2] < 0) return -1;
+        if (Math.max(sp[c * KM + q], sp[c2 * KM + q2]) < L / 2 + 1e-6) { const i = Math.floor(c / nz), j = c % nz, i2 = Math.floor(c2 / nz), j2 = c2 % nz; if (sperrt((X(i) + X(i2)) / 2, (Z(j) + Z(j2)) / 2, y)) return -1; }
+        return q2; };
+      // Inseln: zusammenhängende Knoten (Kante, wenn eine Richtung geht)
+      const insel = new Int32Array(N * KM).fill(-1), D8 = [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]]; let ni = 0; const st = [];
+      for (let c = 0; c < N; c++) for (let q = 0; q < anz[c]; q++) { if (sp[c * KM + q] < 0 || insel[c * KM + q] >= 0) continue; insel[c * KM + q] = ni; st.push(c * KM + q);
+        while (st.length) { const u = st.pop(), cu = Math.floor(u / KM), qu = u % KM, i = Math.floor(cu / nz), j = cu % nz;
+          for (const [di, dj] of D8) { const a = i + di, b = j + dj; if (a < 0 || b < 0 || a >= nx || b >= nz) continue; const c2 = a * nz + b, L = di && dj ? h * Math.SQRT2 : h;
+            const q2 = schritt(cu, qu, c2, L); if (q2 >= 0 && insel[c2 * KM + q2] < 0) { insel[c2 * KM + q2] = ni; st.push(c2 * KM + q2); }
+            for (let q3 = 0; q3 < anz[c2]; q3++) if (insel[c2 * KM + q3] < 0 && sp[c2 * KM + q3] >= 0 && schritt(c2, q3, cu, L) === qu) { insel[c2 * KM + q3] = ni; st.push(c2 * KM + q3); } } }
+        ni++; }
+      return (this._netze[r.id] = { h, KM, x0, z0, nx, nz, N, anz, hy, sp, insel, X, Z, idx, schritt, sperrt, D8 });
+    }
+    // weg(raum, von [x, z, y], nach [x, z, y?], opt) → Punkte [x, z, y] oder null. opt.flaeche = Vieleck: Ziel ist ein Punkt darin (geht keiner, höchstens 0,7 m davor);
+    // opt.zugang = true: Ziel ist der Platz an diesem Vieleck (Möbel), höchstens 0,7 m daneben. Ohne Fläche: der Punkt selbst, sonst der nächste freie höchstens 1,5 m daneben.
+    // Ohne Höhe am Ziel: der Boden dort, von der Höhe des Starts aus. Start in einem Körper: der nächste freie Punkt höchstens 0,6 m daneben.
     weg(raumId, von, nach, opt) {
-      const r = this.raumNach(raumId); if (!r || !von || !nach) return null;
-      const flaeche = opt && opt.flaeche, nahZiel = (x, z) => flaeche ? (imPoly(x, z, flaeche) ? 0 : Math.min(...flaeche.map((p, i) => Math.sqrt(abst2(x, z, p, flaeche[(i + 1) % flaeche.length]))))) : Math.hypot(x - nach[0], z - nach[1]);
-      const h = .1, x0 = r.a - .5, z0 = r.b - .5, nx = Math.ceil((r.c - r.a + 1) / h), nz = Math.ceil((r.d - r.b + 1) / h), RF = .38, WP = this.REGELN.wand_plus;
-      // Kollision wie blockiert(), nur mit den Körpern dieses Raums (schneller; andere Räume liegen weit weg)
-      const sperrt = (x, z, y) => { for (const k of r.k) { if (k.y1 < y + .35 || k.y0 > y + 2) continue; if (nahe(x, z, k, k.hart ? RF + WP : RF)) return true; } return false; };
-      const geht = (ax, az, ay, bx, bz) => { if (sperrt(bx, bz, ay)) return null; const b = this.boden(bx, bz, ay); if (b === null || b > ay + .6 || b < ay - 1.5) return null; return b; };
-      this._wegC = this._wegC || {}; const GC = this._wegC[raumId] || (this._wegC[raumId] = new Map()), gehtR = (a, b, ay) => { const kk = (a * nz + b) * 4096 + Math.round((ay - r.y0 + 50) * 20); let v = GC.get(kk); if (v === undefined) { v = geht(0, 0, ay, x0 + a * h, z0 + b * h); GC.set(kk, v); } return v; };   // Zwischenspeicher je Raum, Rasterpunkt und Höhe (bleibt: die Räume ändern sich nicht)
-      const strecke = (A, B) => { let y = A[2]; const L = Math.hypot(B[0] - A[0], B[1] - A[1]), n = Math.max(1, Math.ceil(L / .05));
-        for (let k = 1; k <= n; k++) { const x = A[0] + (B[0] - A[0]) * k / n, z = A[1] + (B[1] - A[1]) * k / n, b = geht(0, 0, y, x, z); if (b === null) return null; y = b; } return y; };
-      const y0 = this.boden(von[0], von[1], von[2]); if (y0 === null || sperrt(von[0], von[1], y0)) return null;
-      const key = (i, j, y) => (i * nz + j) * 4096 + Math.max(0, Math.min(4095, Math.round((y - r.y0 + 50) * 20)));
-      const H = [], g = new Map(), vor = new Map(), pos = new Map(), push = (f, k) => { H.push([f, k]); let i = H.length - 1; while (i) { const p = (i - 1) >> 1; if (H[p][0] <= H[i][0]) break; [H[p], H[i]] = [H[i], H[p]]; i = p; } };
+      const r = this.raumNach(raumId); if (!r || !von || !nach || ![von[0], von[1], nach[0], nach[1]].every(Number.isFinite)) return null;
+      const N = this._netz(r), { h, KM, x0, z0, nx, nz, anz, hy, sp, insel, X, Z, idx, schritt, sperrt, D8 } = N, R = this.REGELN;
+      const fl = opt && opt.flaeche, zug = !!(opt && opt.zugang);
+      const y0 = this.boden(von[0], von[1], Number.isFinite(von[2]) ? von[2] : r.y0); if (y0 === null) return null;
+      const ny = Number.isFinite(nach[2]) ? nach[2] : (this.boden(nach[0], nach[1], y0) ?? y0);
+      const knoten = (x, z, y, rad) => { let best = -1, bd = 1e9; const i0 = Math.round((x - x0) / h), j0 = Math.round((z - z0) / h), n = Math.ceil(rad / h);
+        for (let i = Math.max(0, i0 - n); i <= Math.min(nx - 1, i0 + n); i++) for (let j = Math.max(0, j0 - n); j <= Math.min(nz - 1, j0 + n); j++) { const c = i * nz + j, d = Math.hypot(X(i) - x, Z(j) - z); if (d > rad + 1e-9 || d >= bd) continue;
+          const q = idx(c, y); if (q < 0 || sp[c * KM + q] < 0 || Math.abs(hy[c * KM + q] - y) > .3) continue; best = c * KM + q; bd = d; } return best; };
+      // Start
+      const strecke = (A, B) => { let y = A[2]; const L = Math.hypot(B[0] - A[0], B[1] - A[1]), n = Math.max(1, Math.ceil(L / .05));      // wie der Motor: Schritt 5 cm, Kollision auf der aktuellen Höhe
+        for (let k = 1; k <= n; k++) { const x = A[0] + (B[0] - A[0]) * k / n, z = A[1] + (B[1] - A[1]) * k / n; if (sperrt(x, z, y)) return null; const b = this.boden(x, z, y); if (b === null || b > y + .6 || b < y - 1.5) return null; y = b; } return y; };
+      let s0 = -1, vonDabei = false;
+      if (!sperrt(von[0], von[1], y0)) { s0 = knoten(von[0], von[1], y0, .15); if (s0 >= 0) { const c = Math.floor(s0 / KM), yy = strecke([von[0], von[1], y0], [X(Math.floor(c / nz)), Z(c % nz)]); vonDabei = yy !== null && Math.abs(yy - hy[s0]) < .02; } }
+      if (!vonDabei) s0 = knoten(von[0], von[1], y0, .6); if (s0 < 0) return null;
+      // Ziele (vorab: Zellen, die als Ziel gelten; keine → null)
+      const ziel = new Set(), I = insel[s0], dist = (x, z) => fl ? (imPoly(x, z, fl) ? 0 : Math.sqrt(Math.min(...fl.map((p, i) => abst2(x, z, p, fl[(i + 1) % fl.length]))))) : Math.hypot(x - nach[0], z - nach[1]);
+      { let xa = nach[0], xb = nach[0], za = nach[1], zb = nach[1]; if (fl) for (const p of fl) { xa = Math.min(xa, p[0]); xb = Math.max(xb, p[0]); za = Math.min(za, p[1]); zb = Math.max(zb, p[1]); }
+        const rand = fl ? .7 : 1.5, kand = [];
+        for (let i = Math.max(0, Math.floor((xa - rand - x0) / h)); i <= Math.min(nx - 1, Math.ceil((xb + rand - x0) / h)); i++) for (let j = Math.max(0, Math.floor((za - rand - z0) / h)); j <= Math.min(nz - 1, Math.ceil((zb + rand - z0) / h)); j++) {
+          const c = i * nz + j; for (let q = 0; q < anz[c]; q++) { const u = c * KM + q; if (sp[u] < 0 || insel[u] !== I || Math.abs(hy[u] - ny) >= .6) continue; const d = dist(X(i), Z(j)); if (d <= rand) kand.push([d, u]); } }
+        if (!kand.length) return null;
+        if (fl && !zug) { const drin = kand.filter(k => k[0] === 0); (drin.length ? drin : kand).forEach(k => ziel.add(k[1])); }      // Fläche: hinein, wenn es geht (Befund 4)
+        else if (fl) kand.forEach(k => ziel.add(k[1]));
+        else { const m = Math.min(...kand.map(k => k[0])), g = Math.max(m, h * .75); kand.filter(k => k[0] <= g + 1e-9).forEach(k => ziel.add(k[1])); } }   // Punkt: er selbst oder die nächsten freien
+      // A* (Kosten: Länge in 3D; Schätzung: gerader Abstand zum Rechteck um alle Zielpunkte – nie zu groß, also kürzester Weg auf dem Raster)
+      let ga = 1e9, gb = -1e9, gc = 1e9, gd = -1e9; for (const u of ziel) { const c = Math.floor(u / KM), x = X(Math.floor(c / nz)), z = Z(c % nz); ga = Math.min(ga, x); gb = Math.max(gb, x); gc = Math.min(gc, z); gd = Math.max(gd, z); }
+      const hz = u => { const c = Math.floor(u / KM), x = X(Math.floor(c / nz)), z = Z(c % nz); return Math.hypot(Math.max(0, ga - x, x - gb), Math.max(0, gc - z, z - gd)); };
+      const g = new Map(), vor = new Map(), zu = new Set(), H = [];
+      const push = (f, u) => { H.push([f, u]); let i = H.length - 1; while (i) { const p = (i - 1) >> 1; if (H[p][0] <= H[i][0]) break; [H[p], H[i]] = [H[i], H[p]]; i = p; } };
       const pop = () => { const top = H[0], l = H.pop(); if (H.length) { H[0] = l; let i = 0; for (;;) { const a = 2 * i + 1, b = a + 1; let m = i; if (a < H.length && H[a][0] < H[m][0]) m = a; if (b < H.length && H[b][0] < H[m][0]) m = b; if (m === i) break; [H[m], H[i]] = [H[i], H[m]]; i = m; } } return top; };
-      const hz = (x, z, y) => 1.2 * (Math.hypot(x - nach[0], z - nach[1]) + Math.abs(y - nach[2]) * 2);       // leicht gewichtet (schneller, Wege bleiben kurz – W3 misst)
-      const si = Math.round((von[0] - x0) / h), sj = Math.round((von[1] - z0) / h), sk = -1;
-      pos.set(sk, [von[0], von[1], y0, si, sj]); g.set(sk, 0); push(hz(von[0], von[1], y0), sk);
-      let best = sk, bestD = hz(von[0], von[1], y0), n = 0;
-      while (H.length && n++ < 400000) {
-        const [, k] = pop(), [x, z, y, i, j] = pos.get(k), gk = g.get(k), d = nahZiel(x, z);
-        if (d + Math.abs(y - nach[2]) * 2 < bestD) { bestD = d + Math.abs(y - nach[2]) * 2; best = k; }
-        if (d < (flaeche ? .6 : h * .75) && Math.abs(y - nach[2]) < .6) { best = k; break; }
-        for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) { if (!di && !dj) continue; const a = i + di, b = j + dj; if (a < 0 || b < 0 || a >= nx || b >= nz) continue;
-          const bx = x0 + a * h, bz = z0 + b * h; if (di && dj && (sperrt(x0 + a * h, z0 + j * h, y) || sperrt(x0 + i * h, z0 + b * h, y))) continue;
-          const yb = gehtR(a, b, y); if (yb === null) continue; const kb = key(a, b, yb), gb = gk + Math.hypot(bx - x, bz - z) + Math.abs(yb - y);
-          if (g.has(kb) && g.get(kb) <= gb) continue; g.set(kb, gb); vor.set(kb, k); pos.set(kb, [bx, bz, yb, a, b]); push(gb + hz(bx, bz, yb), kb); } }
-      const [bx_, bz_, by_] = pos.get(best); if (nahZiel(bx_, bz_) > (flaeche ? .7 : 1.5) || Math.abs(by_ - nach[2]) > .6) return null;
-      const roh = []; for (let k = best; k !== undefined; k = vor.get(k)) { const p = pos.get(k); roh.push([p[0], p[1], p[2]]); } roh.reverse();
-      // Ziel genau, wenn erreichbar
-      if (!flaeche && Math.hypot(roh[roh.length - 1][0] - nach[0], roh[roh.length - 1][1] - nach[1]) > 1e-6) { const yz = strecke(roh[roh.length - 1], nach); if (yz !== null && Math.abs(yz - nach[2]) < .6) roh.push([nach[0], nach[1], yz]); }
+      g.set(s0, 0); push(hz(s0), s0); let end = -1;
+      while (H.length) { const [, u] = pop(); if (zu.has(u)) continue; zu.add(u); if (ziel.has(u)) { end = u; break; }
+        const c = Math.floor(u / KM), q = u % KM, i = Math.floor(c / nz), j = c % nz, gu = g.get(u), y = hy[u];
+        for (const [di, dj] of D8) { const a = i + di, b = j + dj; if (a < 0 || b < 0 || a >= nx || b >= nz) continue; const c2 = a * nz + b, L = di && dj ? h * Math.SQRT2 : h, q2 = schritt(c, q, c2, L); if (q2 < 0) continue;
+          const v = c2 * KM + q2; if (zu.has(v)) continue; const gv = gu + Math.hypot(L, hy[v] - y); if (g.has(v) && g.get(v) <= gv) continue; g.set(v, gv); vor.set(v, u); push(gv + hz(v), v); } }
+      if (end < 0) return null;
+      const roh = []; for (let u = end; u !== undefined; u = vor.get(u)) { const c = Math.floor(u / KM); roh.push([X(Math.floor(c / nz)), Z(c % nz), hy[u]]); } roh.reverse();
+      if (vonDabei) roh.unshift([von[0], von[1], y0]);
+      // genau ans Ziel, wenn erreichbar (Punkt; bei einer Fläche ihre Mitte, wenn sie darin liegt)
+      const last = roh[roh.length - 1], zp = fl ? (zug ? null : nach) : nach;
+      if (zp && (!fl || imPoly(zp[0], zp[1], fl)) && Math.hypot(last[0] - zp[0], last[1] - zp[1]) > 1e-6) { const yz = strecke(last, [zp[0], zp[1]]); if (yz !== null && Math.abs(yz - ny) < .6 && !sperrt(zp[0], zp[1], yz)) roh.push([zp[0], zp[1], yz]); }
       const out = [roh[0]]; let i = 0;
       while (i < roh.length - 1) { let j = Math.min(roh.length - 1, i + 60); for (; j > i + 1; j--) { const yy = strecke(roh[i], roh[j]); if (yy !== null && Math.abs(yy - roh[j][2]) < .02) break; } out.push(roh[j]); i = j; }
       return out.map(p => [Math.round(p[0] * 1000) / 1000, Math.round(p[1] * 1000) / 1000, Math.round(p[2] * 1000) / 1000]);
     }
-    wegZu(raumId, zweck, von) {
-      const r = this.raumNach(raumId); if (!r) return null; let best = null;
-      for (const s of r.stellflaechen) { if (s.zweck !== zweck) continue; const m = s.p.reduce((q, p) => [q[0] + p[0] / s.p.length, q[1] + p[1] / s.p.length], [0, 0]), e = r.ebenen.find(q => q.n === s.ebene) || r.ebenen[0];
+    // wegZu(raum, zweck, von, opt) → { id, weg } zur nächsten Stellfläche dieses Zwecks (kürzester Weg); opt.belegt = Ids, die übersprungen werden (Befund 13)
+    wegZu(raumId, zweck, von, opt) {
+      const r = this.raumNach(raumId); if (!r) return null; let best = null; const belegt = new Set((opt && opt.belegt) || []);
+      for (const s of r.stellflaechen) { if (s.zweck !== zweck || belegt.has(s.id)) continue; const m = s.p.reduce((q, p) => [q[0] + p[0] / s.p.length, q[1] + p[1] / s.p.length], [0, 0]), e = r.ebenen.find(q => q.n === s.ebene) || r.ebenen[0];
         const mb = (s.auf || s.in || s.unter) ? r.koerper.find(k => k.art === 'moebel' && k.name === (s.auf || s.in || s.unter) && imPoly(m[0], m[1], k.p)) : null;     // Zugang: an das Möbel heran
-        const w = this.weg(raumId, von, [m[0], m[1], e.y], { flaeche: mb ? mb.p : s.p }); if (!w) continue; const L = w.reduce((a, p, i) => i ? a + Math.hypot(p[0] - w[i - 1][0], p[1] - w[i - 1][1]) : 0, 0); if (!best || L < best.L) best = { id: s.id, weg: w, L }; }
+        const w = this.weg(raumId, von, [m[0], m[1], e.y], mb ? { flaeche: mb.p, zugang: true } : { flaeche: s.p }); if (!w) continue;
+        const L = w.reduce((a, p, i) => i ? a + Math.hypot(p[0] - w[i - 1][0], p[1] - w[i - 1][1], p[2] - w[i - 1][2]) : 0, 0); if (!best || L < best.L - 1e-9) best = { id: s.id, weg: w, L }; }
       return best ? { id: best.id, weg: best.weg } : null;
     }
     pruefsumme() { return JSON.stringify([this.zust, this.zaehler, this.blende ? [this.blende.tuer, this.blende.wohin, +this.blende.t.toFixed(6)] : 0]); }
