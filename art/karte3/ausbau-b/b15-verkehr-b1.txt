@@ -103,3 +103,19 @@ VERGLEICH unveränderter Kern, alle Prüfungen, --mutation: ROT: „“ (leer �
   ✔ B15 Regel 18 am ganzen Wagen erst ab 7 m Länge – rot: V3,V4 [V1,V2,V3,V4,V6,V7,V11; 118 s, 08:00]
   ✔ B16 Erzeugen am ganzen Wagen nur über 150 m – rot: V4 [V1,V2,V3,V4,V6,V7,V11; 117 s, 08:00]
 # 08:00 FERTIG: Gegenproben 89 von 101 rot (NICHT rot: C07 Hintermann sieht das Heck im Nachlauf nicht (Stand vor B1b); C08 Hintermann sieht das Heck erst 5 m tief in der Spur; C09 Hintermann: Heck 6 m zu weit vorn gerechnet; C10 Heck beim Spurwechsel auch auf der Linie davor versetzt; C11 Heck beim Spurwechsel gar nicht versetzt; C12 vor der ältesten Linie nach vorn statt nach hinten; D03 G13 gibt 6 m zu früh frei; P01 G13: Nachlauf im Nachbarbogen sperrt nicht; P03 konflikt13: Gegenrichtung im Speicher nicht getauscht; D27 Parkverbot nur für Wohnstraßen; A09 Umriss ohne die hintere Hälfte; A10 Umriss ohne die vordere Hälfte)
+
+## Nachtrag 1 (08:02–08:28, node einzeln.cjs): die 12 nicht roten mit nachgeführten Stellen bzw. geschärften Prüfungen (V14 Fassung 8 ab 08:02; V7 lief in C10–C12 in der Zwischenfassung 8, die der zweite Prüfer beanstandete – Schlusslauf in Nachtrag 2)
+# 08:02 Start: 12 Läufe
+  C07 Hintermann sieht das Heck im Nachlauf nicht (Stand vor B1b) [k3-verkehr-b1.cjs V8,V9,V10,V14] → ROT: „V10“ [246 s, 08:06]
+  C08 Hintermann sieht das Heck erst 5 m tief in der Spur [k3-verkehr-b1.cjs V8,V9,V10,V14] → ROT: „V10“ [168 s, 08:09]
+  VERGLEICH unveränderter Kern (V14 Fassung 8) [k3-verkehr-b1.cjs alle] → ROT: „“ [533 s, 08:11]
+  C09 Hintermann: Heck 6 m zu weit vorn gerechnet [k3-verkehr-b1.cjs V8,V9,V10,V14] → ROT: „V10“ [142 s, 08:12]
+  A09 Umriss ohne die hintere Hälfte [k3-verkehr-b1.cjs V1,V2,V3,V4,V6,V7,V11] → ROT: „V1,V2,V3,V4,V6,V7“ [119 s, 08:13]
+  A10 Umriss ohne die vordere Hälfte [k3-verkehr-b1.cjs V1,V2,V3,V4,V6,V7,V11] → ROT: „V2,V3,V4,V6,V7“ [118 s, 08:14]
+  P01 G13: Nachlauf im Nachbarbogen sperrt nicht [k3-verkehr-b1.cjs V14] → ROT: „V14“ [3 s, 08:14]
+  P03 konflikt13: Gegenrichtung im Speicher nicht getauscht [k3-verkehr-b1.cjs V12,V14] → ROT: „V14“ [81 s, 08:15]
+  D03 G13 gibt 6 m zu früh frei [k3-verkehr-b1.cjs V8,V10,V12,V14] → ROT: „V14“ [231 s, 08:17]
+  C10 Heck beim Spurwechsel auch auf der Linie davor versetzt [k3-verkehr-b1.cjs alle] → ROT: „V7“ [457 s, 08:23]
+  C11 Heck beim Spurwechsel gar nicht versetzt [k3-verkehr-b1.cjs alle] → ROT: „V7“ [414 s, 08:24]
+  C12 vor der ältesten Linie nach vorn statt nach hinten [k3-verkehr-b1.cjs alle] → ROT: „V2,V7“ [332 s, 08:28]
+# 08:28 FERTIG
