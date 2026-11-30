@@ -165,7 +165,7 @@
       if (!n && this.blockiert(L.eye[0], L.eye[2], 0.22)) { F.w = 0; return null; }
       const s = F.w * F.w * (3 - 2 * F.w), mix = (A, B) => A.map((v, i) => v + (B[i] - v) * s), out = { eye: mix(eye, L.eye), ziel: mix(ziel, L.ziel) };
       // der Zwischenweg darf nicht an einer Stütze, Wand oder Empore vorbei schrammen und nicht aus dem Raum oder hinter eine Wand geraten: dann gleich ganz gehoben (wenn frei) oder unverändert
-      if (!this.kameraFern(out.eye) || !this.kameraSieht(out.eye, kopf)) { if (n && this.kameraFern(L.eye)) { F.w = 1; return L; } F.w = 0; return null; }
+      if (!this.kameraFern(out.eye) || !this.kameraSieht(out.eye, kopf)) { if (n && this.kameraFern(L.eye) && this.kameraSieht(L.eye, kopf)) { F.w = 1; return L; } F.w = 0; return null; }
       return out;
     }
     // Kamera im Umriss des Raums und keine Wand, kein harter Körper und keine Empore zwischen ihr und dem Kopf (Lauf 3, Befund 1)
@@ -281,17 +281,18 @@
       // Stark zusammenhängende Teile (Tarjan, ohne Rekursion) und wer wen erreicht (Lauf 3, Befund 5: vorher genügte eine Richtung – ein Absatz, den man nur hinunter kann,
       // verband zwei Teile, und ein Ziel oben wurde ganz durchsucht). Tarjan gibt die Teile so aus, dass jeder nach allen kommt, die er erreicht.
       const D8 = [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]], NN = N * KM;
-      const nach = u => { const c = Math.floor(u / KM), q = u % KM, i = Math.floor(c / nz), j = c % nz, o = [];
-        for (const [di, dj] of D8) { const a = i + di, b = j + dj; if (a < 0 || b < 0 || a >= nx || b >= nz) continue; const c2 = a * nz + b, q2 = schritt(c, q, c2, di && dj ? h * Math.SQRT2 : h); if (q2 >= 0) o.push(c2 * KM + q2); } return o; };
-      const ix = new Int32Array(NN).fill(-1), lo = new Int32Array(NN), auf = new Uint8Array(NN), teil = new Int32Array(NN).fill(-1), S = [], erreicht = []; let zaehl = 0, nt = 0;
+      // Nachbar in Richtung d (0..7) oder -1; der Stapel trägt nur Knoten und Richtung (Lauf 3, Nachprüfer: vorher je Rahmen ein Feld der Nachbarn – bis 134 MB in der Lagerhalle)
+      const nb = (u, d) => { const c = Math.floor(u / KM), q = u % KM, a = Math.floor(c / nz) + D8[d][0], b = c % nz + D8[d][1]; if (a < 0 || b < 0 || a >= nx || b >= nz) return -1;
+        const c2 = a * nz + b, q2 = schritt(c, q, c2, D8[d][0] && D8[d][1] ? h * Math.SQRT2 : h); return q2 >= 0 ? c2 * KM + q2 : -1; };
+      const ix = new Int32Array(NN).fill(-1), lo = new Int32Array(NN), auf = new Uint8Array(NN), teil = new Int32Array(NN).fill(-1), FU = new Int32Array(NN), FD = new Uint8Array(NN), S = new Int32Array(NN), erreicht = [];
+      let zaehl = 0, nt = 0, ns = 0;
       for (let u0 = 0; u0 < NN; u0++) { if (ix[u0] >= 0 || (u0 % KM) >= anz[Math.floor(u0 / KM)] || sp[u0] < 0) continue;
-        const F = [[u0, nach(u0), 0]]; ix[u0] = lo[u0] = zaehl++; S.push(u0); auf[u0] = 1;
-        while (F.length) { const f = F[F.length - 1], u = f[0];
-          if (f[2] < f[1].length) { const v = f[1][f[2]++]; if (ix[v] < 0) { ix[v] = lo[v] = zaehl++; S.push(v); auf[v] = 1; F.push([v, nach(v), 0]); } else if (auf[v] && ix[v] < lo[u]) lo[u] = ix[v]; continue; }
-          F.pop(); if (F.length) { const p = F[F.length - 1][0]; if (lo[u] < lo[p]) lo[p] = lo[u]; }
-          if (lo[u] === ix[u]) { const er = new Set([nt]); let w; do { w = S.pop(); auf[w] = 0; teil[w] = nt; } while (w !== u);
-            erreicht.push(er); nt++; } } }
-      for (let u = 0; u < NN; u++) { if (teil[u] < 0) continue; for (const v of nach(u)) if (teil[v] !== teil[u]) erreicht[teil[u]].add(teil[v]); }
+        let nf = 0; FU[nf] = u0; FD[nf++] = 0; ix[u0] = lo[u0] = zaehl++; S[ns++] = u0; auf[u0] = 1;
+        while (nf) { const u = FU[nf - 1];
+          if (FD[nf - 1] < 8) { const v = nb(u, FD[nf - 1]++); if (v < 0) continue; if (ix[v] < 0) { ix[v] = lo[v] = zaehl++; S[ns++] = v; auf[v] = 1; FU[nf] = v; FD[nf++] = 0; } else if (auf[v] && ix[v] < lo[u]) lo[u] = ix[v]; continue; }
+          nf--; if (nf) { const p = FU[nf - 1]; if (lo[u] < lo[p]) lo[p] = lo[u]; }
+          if (lo[u] === ix[u]) { let w; do { w = S[--ns]; auf[w] = 0; teil[w] = nt; } while (w !== u); erreicht.push(new Set([nt])); nt++; } } }
+      for (let u = 0; u < NN; u++) { if (teil[u] < 0) continue; for (let d = 0; d < 8; d++) { const v = nb(u, d); if (v >= 0 && teil[v] !== teil[u]) erreicht[teil[u]].add(teil[v]); } }
       for (let t = 0; t < nt; t++) for (const v of [...erreicht[t]]) if (v !== t) for (const w of erreicht[v]) erreicht[t].add(w);     // in Ausgabe-Reihenfolge: v < t ist fertig
       return (this._netze[r.id] = { h, KM, x0, z0, nx, nz, N, anz, hy, sp, teil, erreicht, X, Z, idx, schritt, sperrt, D8 });
     }

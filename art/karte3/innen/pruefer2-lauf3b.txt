@@ -1,0 +1,9 @@
+Nachprüfer Spur E, Behebung 14.5 (Lauf 3), 30.11.2026, 08:3x–08:4x; Stand af0a803; Subagent, Befunde sind Fehler. Gekürzt. Rechner unter Last (Lastmittel 3,7 auf 2 Kernen).
+1 Prüflücke Tarjan/erreicht: Schließung abgeschaltet – alle Prüfungen grün; es fehlt ein Prüfraum mit Kette A → B → C nur hinunter.
+2 Prüflücke Kanten: alte Regel (nur Mitte, nur wenn beide knapp) – W2, W10 grün.
+3 Prüflücke weg_rand 0 – W2, W10 grün.
+4 kameraSieht in kameraFolge ungeprüft; Ausweg F.w = 1 prüft L nur mit kameraFern. Fall nicht nachgewiesen.
+5 W4 und W6 unter Last rot (114–118 ms / 100, 464 ms / 400).
+6 Netz Lagerhalle erste Anfrage 1,66–1,97 s unter Last, Spitze 134 MB Heap durch Stapelrahmen mit Nachbarfeldern; nach() zweimal.
+In Ordnung: Tarjan iterativ richtig, Ausgabe umgekehrt topologisch, eigener BFS in allen 8 Räumen gleich erreicht[] (0 Fehler), Böden je Zelle, weg ungerundet, kameraFolge-Neuanfang wirkt (K6 rot ohne sprung).
+Behebung: docs/plan/bauzettel-innen-ab.md Abschnitt 14.6.

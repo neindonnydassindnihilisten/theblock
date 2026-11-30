@@ -165,6 +165,16 @@ pruef(PRUEF[2], !f3.length && !f1.length, f3.length ? f3 : ['jeder Weg endet in 
       if (P1 && P1[P1.length - 1][2] > L4.y0 + .5) f.push('Weg hinauf aufs Podest'); if (P2) f.push('Weg in die Fläche auf dem Podest'); if (Math.max(ms1, ms2) > SOLL.ms_unmoeglich) f.push('Podest: null nach ' + Math.max(ms1, ms2).toFixed(0) + ' ms (Grenze ' + SOLL.ms_unmoeglich + ')');
       const P3 = W4.weg(L4.id, [c4[0], c4[1], L4.y0 + 1], von); if (!P3) f.push('vom Podest hinunter kein Weg'); else { const g = geh(w4, P3); if (g) f.push('vom Podest hinunter: ' + g); }
       W9info += '; Podest: hinauf null in ' + Math.max(ms1, ms2).toFixed(1) + ' ms, hinunter ' + (P3 ? 'ein Weg' : 'keiner'); } }
+  // (c2) Kette nur hinunter (Nachprüfer Lauf 3, Befund 1): Podest 5 × 5 m auf +1,0 m, darauf mittig 2 × 2 m auf +2,0 m; vom oberen auf den Hallenboden geht es nur über das untere –
+  // der Hallenboden ist vom oberen Podest aus nur über einen Zwischenteil erreichbar (prüft die Erreichbarkeit über mehrere Teile)
+  { const D6 = JSON.parse(JSON.stringify(DATEN)), L6 = D6.raeume.find(r => r.id.startsWith('lagerhalle')); let c6 = null;
+    const [xa, xb, za, zb] = kast(L6.umriss); for (let x = xa + 6; x < xb - 6 && !c6; x += .5) for (let zz = za + 6; zz < zb - 6 && !c6; zz += .5) if (imPoly(x, zz, L6.umriss) && !L6.koerper.some(k => polyAbst(x, zz, k.p) < 5) && !L6.stellflaechen.some(q => polyAbst(x, zz, q.p) < 4)) c6 = [x, zz];
+    if (!c6) f.push('kein Platz für die Podeste'); else { const Q = (hb) => [[c6[0] - hb, c6[1] - hb], [c6[0] + hb, c6[1] - hb], [c6[0] + hb, c6[1] + hb], [c6[0] - hb, c6[1] + hb]];
+      L6.boeden.push({ ebene: 0, y: L6.y0 + 1.0, p: Q(2.5) }, { ebene: 0, y: L6.y0 + 2.0, p: Q(1.0) });
+      const W6 = IN.erstelle(D6), w6 = welt(L6), P = W6.weg(L6.id, [c6[0], c6[1], L6.y0 + 2.0], [c6[0] + 5, c6[1], L6.y0]);
+      if (!P) f.push('Kette hinunter: kein Weg vom oberen Podest auf den Hallenboden'); else { const g = geh(w6, P); if (g) f.push('Kette hinunter: ' + g); if (Math.abs(P[P.length - 1][2] - L6.y0) > .01) f.push('Kette hinunter endet auf ' + P[P.length - 1][2]); }
+      const P2 = W6.weg(L6.id, [c6[0] + 5, c6[1], L6.y0], [c6[0], c6[1], L6.y0 + 2.0]); if (P2 && P2[P2.length - 1][2] > L6.y0 + .5) f.push('Kette hinauf: Weg aufs Podest');
+      W9info += '; Kette hinunter über zwei Absätze: ' + (P ? 'Weg' : 'keiner') + ', hinauf ' + (P2 && P2[P2.length - 1][2] > L6.y0 + .5 ? 'Weg' : 'keiner'); } }
   // (d) vier Böden übereinander (Prüfraum aus dem Laden: drei Platten mehr über dem Verkaufsraum, je 3 m): auf der obersten von Ecke zu Ecke (Befund 8)
   { const D5 = JSON.parse(JSON.stringify(DATEN)), R5 = D5.raeume.find(r => r.id.startsWith('laden')), B0 = R5.boeden[0], [xa, xb, za, zb] = kast(B0.p), m5 = [(xa + xb) / 2, (za + zb) / 2];
     const Q = [[m5[0] - 1, m5[1] - 1], [m5[0] + 1, m5[1] - 1], [m5[0] + 1, m5[1] + 1], [m5[0] - 1, m5[1] + 1]]; for (const dy of [3, 6, 9]) R5.boeden.push({ ebene: 0, y: R5.y0 + dy, p: Q });

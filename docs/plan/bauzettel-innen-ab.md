@@ -257,6 +257,13 @@ Jeder Befund gilt als Fehler. Reihenfolge nach Wichtigkeit: was die Figur fallen
 - **Kneipe, zweite Insel 4,26 m² (nicht geprüft beim Prüfer):** ist der Hausflur mit eigener Haustür (`tuer_2`) – gewollt (W30).
 - Gegenproben: Wege, Kamera, Nähte um die neuen Fälle ergänzt (Ergebnisse im Schlussstand).
 
+### 14.6 Nachprüfer der Behebung 14.5 (30.11.2026, 08:4x; `art/karte3/innen/pruefer2-lauf3b.txt`)
+- **1 Erreichbarkeit über Zwischenteile ungeprüft:** neuer Prüfraum W9 (c2) – zwei Podeste übereinander in der Lagerhalle, vom oberen auf den Hallenboden nur über das untere. Am Kern ohne Schließung rot, am Kern grün; Gegenprobe ergänzt.
+- **2, 3 `weg_rand` und Abtasten der Kanten von keiner Prüfung verlangt:** gemessen – bei 1-cm-Schritten der geraden Stücke wirken beide in den echten Räumen und den Prüfräumen nie allein (Gegenproben bleiben grün). Sie bleiben als Absicherung im Kern; die Gegenproben bleiben in der Liste und werden als grün gemeldet (Schlussstand: offen), nicht gestrichen.
+- **4 Ausweg „gleich ganz gehoben“ ohne `kameraSieht`:** im Kern ergänzt (der Ausweg prüft jetzt auch die Sicht). Ein Fall, der das braucht, ist nicht nachgewiesen (Gegenprobe „Zwischenstand hinter einer Wand“ bleibt grün, offen).
+- **5 Zeiten unter Last:** W4 (100 ms) und W6 (400 ms) schlugen beim Nachprüfer unter Last an (Lastmittel 3,7 auf 2 Kernen); allein gemessen grün (Median 7,5 ms, langsamster 195 ms). Die Grenzen bleiben; im Zusammenführ-Lauf die Wege-Prüfung allein laufen lassen.
+- **6 Speicher des Netzes:** Tarjan trägt auf dem Stapel nur noch Knoten und Richtung (Felder statt je Rahmen ein Feld der Nachbarn); Ergebnis Teil für Teil gleich dem alten (verglichen in allen 8 Räumen), Lagerhalle 0,88 s statt 0,98 s für das Netz.
+
 ### Quellen (Lauf 3)
 - Befunde des zweiten Prüfers N4a/N5 (`art/karte3/innen/pruefer2-n4a-n5.txt`) – 30.11., 03:1x.
 - Motor `tools/welt_motor.html` `zeichne` (Schulter: `tp` = Fuß + `kam.hoch` + `sp.y × 0,85`; Nahebene 0,3; `lauf`: dt höchstens 0,05 s) – gelesen 30.11., 06:0x.

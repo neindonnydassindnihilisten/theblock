@@ -32,3 +32,7 @@ ROT  W10 Zufallswege zwischen erreichbaren Punkten aller Räume: immer ein Weg, 
        laden-hinterzimmer:L119 (1021.63 | 1693.88 | 405.99) → (1024.09 | 1698.78 | 405.99): gesperrt bei (1022.98 | 1695.22 | 405.99)
        altbauwohnung:G503 (1232.07 | 914.78 | 404.99) → (1232.29 | 911.90 | 404.99): gesperrt bei (1232.40 | 913.12 | 404.99)
 ERGEBNIS: 6 von 10 Prüfungen grün
+
+# Nachtrag 09:0x (Nachprüfer Lauf 3, Befund 1): W9 (c2) Kette nur hinunter – am Kern ohne Schließung der Erreichbarkeit rot, am Kern grün:
+ROT: W9 Prüfräume: Treppe ohne Wangen nur von unten betreten; abgeschlossener Bereich und Podest nur hinunter sofort null; vier Böden übereinander
+ERGEBNIS: 9 von 10 Prüfungen grün

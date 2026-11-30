@@ -23,6 +23,7 @@ const FAELLE = [   // Lauf 3: neu gefasst für das Netz (die Ersätze von N5 tre
   ['W10', 'Lauf 3: ohne Zugabe weg_rand und mit 5-cm-Schritten', k => k.replace('weg_rand: 0.005 ', 'weg_rand: 0.0 ').replace('n = Math.max(1, Math.ceil(L / .01));', 'n = Math.max(1, Math.ceil(L / .05));')],
   ['W9', 'Lauf 3, Befund 5: Teile nur schwach (jeder erreicht jeden)', k => k.replace('!I.has(teil[u])', 'false')],
   ['W9', 'Lauf 3, Befund 8: höchstens 3 Böden je Zelle', k => k.replace('let KM = 1; for (const L of liste.values()) KM = Math.max(KM, L.length);', 'let KM = 3;').replace('for (const [c, L] of liste) { L.sort((a, b) => a - b);', 'for (const [c, L] of liste) { L.splice(3); L.sort((a, b) => a - b);')],
+  ['W9', 'Lauf 3, Nachprüfer Befund 1: Erreichbarkeit ohne Schließung über Zwischenteile', k => k.replace('      for (let t = 0; t < nt; t++) for (const v of [...erreicht[t]]) if (v !== t) for (const w of erreicht[v]) erreicht[t].add(w);', '      void 0;')],
   ['W1', 'Suche bricht nach 50 Knoten ab', k => k.replace("while (H.length) { const [, u] = pop(); if (zu.has(u)) continue; zu.add(u);", "while (H.length && zu.size < 50) { const [, u] = pop(); if (zu.has(u)) continue; zu.add(u);")],
 ];
 let ok = 0; const aus = [];
