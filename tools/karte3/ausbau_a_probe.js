@@ -160,7 +160,7 @@
       if (X) { z.push('Wohnung ' + X.id + ' (' + X.viertel + ', ' + X.s + '): ' + (X.eigen ? 'gehört dir – Unterschlupf (Polizei II: „Unterschlupf: rein“)' : 'ZU VERKAUFEN für ' + dm(X.preis_pf) + ' (erst Schwarzgeld, dann sauberes Bargeld, dann Konto – A12b)'));
         if (X.eigen) { const F = gd.g.stand(im.fach(X.id)); // Lauf 18 (Befund 12): der Verkauf zahlt den Schwarz-Anteil des Kaufs schwarz zurück
         const vk = Math.round(X.gezahlt_pf * im.R.verkauf), vw = X.gezahlt_pf > 0 ? Math.round(vk * (X.schwarz_pf || 0) / X.gezahlt_pf) : 0;
-        z.push('Fach: ' + dm(F ? F.s : 0) + ' sauber, ' + dm(F ? F.w : 0) + ' schwarz · Verkauf bringt ' + dm(vk) + ' (' + dm(vw) + ' schwarz ins Bargeld, ' + dm(vk - vw) + ' sauber aufs Konto)'); } }
+        z.push('Fach: ' + dm(F ? F.s : 0) + ' sauber, ' + dm(F ? F.w : 0) + ' schwarz · Verkauf bringt ' + dm(vk) + ' (' + dm(vw) + ' schwarz ins Bargeld, ' + dm(vk - vw) + ' sauber aufs Konto – so viel der Topf der Bewohner hat)'); } }
       else if (!Hh && !eig.length && !m5) return null;
       if (eig.length) z.push('deine Wohnungen: ' + eig.map(w => w.id).join(', ')); if (m5) z.push(m5); return z.join('\n'); };
     const zeichne5 = () => { const t = text5(); zl.style.display = t ? 'block' : 'none'; if (t) zl.textContent = t; };
@@ -178,6 +178,8 @@
     G5.knopf('2 Mio. DM sauber aufs Konto (Entwickler)', () => { gd.g.schoepfe('sp:konto', 200000000, 's', 'entwickler'); m5 = '2 Mio. DM aufs Konto gebucht (Entwickler)'; zeichne5(); });
     // Lauf 18 (Befund 12): Schwarzgeld zum Probieren von Kauf und Verkauf
     G5.knopf('200 000 DM schwarz ins Bargeld (Entwickler)', () => { gd.g.schoepfe('sp:bar', 20000000, 'w', 'entwickler'); m5 = '200 000 DM schwarz ins Bargeld gebucht (Entwickler)'; zeichne5(); });
+    // zweiter Prüfer Lauf 18 (Befund 1): zum Vergleich sauber kaufen – das Schwarzgeld aus dem Bargeld nehmen (der Kauf nähme es sonst zuerst)
+    G5.knopf('Schwarzgeld aus dem Bargeld nehmen (Entwickler)', () => { const B = gd.g.stand('sp:bar'), w = B ? B.w : 0; if (w > 0) gd.g.vernichte('sp:bar', w, 'entwickler', { wie: 'nur_schwarz' }); m5 = dm(w) + ' Schwarzgeld aus dem Bargeld genommen (Entwickler)'; zeichne5(); });
     G5.knopf('200 000 DM sauber aufs Konto (Entwickler)', () => { gd.g.schoepfe('sp:konto', 20000000, 's', 'entwickler'); m5 = '200 000 DM aufs Konto gebucht (Entwickler)'; zeichne5(); });
     setInterval(zeichne5, 250); window.__ausbauA5Zeichne = zeichne5;
     A.pakete.push('A5');
