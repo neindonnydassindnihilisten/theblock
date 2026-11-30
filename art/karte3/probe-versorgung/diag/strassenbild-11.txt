@@ -1,7 +1,7 @@
 Altstadt                       936 m Haupt/Sammel,  79 offene Läden → 8.4 je 100 m; Straßen ab 150 m ohne offenen Laden: –
-Nordvorstadt                  3218 m Haupt/Sammel,  78 offene Läden → 2.4 je 100 m; Straßen ab 150 m ohne offenen Laden: –
+Nordvorstadt                  3218 m Haupt/Sammel,  80 offene Läden → 2.5 je 100 m; Straßen ab 150 m ohne offenen Laden: –
 Ostvorstadt                   2212 m Haupt/Sammel,  55 offene Läden → 2.5 je 100 m; Straßen ab 150 m ohne offenen Laden: [(270, 'Nordost-Chaussee')]
 Bahnhofsviertel               1264 m Haupt/Sammel,   7 offene Läden → 0.6 je 100 m; Straßen ab 150 m ohne offenen Laden: [(420, 'Wallring'), (375, 'Nordwest-Chaussee'), (278, 'Bahnhofstraße')]
-Hafenvorstadt mit der Meile   1257 m Haupt/Sammel,  35 offene Läden → 2.8 je 100 m; Straßen ab 150 m ohne offenen Laden: –
+Hafenvorstadt mit der Meile   1257 m Haupt/Sammel,  34 offene Läden → 2.7 je 100 m; Straßen ab 150 m ohne offenen Laden: –
 Platte West                   1609 m Haupt/Sammel,   0 offene Läden → 0.0 je 100 m; Straßen ab 150 m ohne offenen Laden: [(1454, 'Platte West, Ringstraße')]
 Platte Ost                    1860 m Haupt/Sammel,   0 offene Läden → 0.0 je 100 m; Straßen ab 150 m ohne offenen Laden: [(1705, 'Platte Ost, Ringstraße')]

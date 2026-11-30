@@ -59,8 +59,10 @@ for (x, y) in [(p_['tuer'] or [p_['x'], p_['y']]) for p_ in posten] + [(markt['x
     if i not in wahl:
         wahl.append(i)
         for j in nahe[i]: gewicht[j] *= 0.25
+# AUSBAU-D Lauf 6 (N11b, Polizei I P2 auf Fassung 11b): die Wache ist selbst Meldestelle – keine Zelle näher als 60 m an ihrer Tür (wie zwischen Zellen), sonst ist sie nie die nächste Meldestelle
+_ow = B['orte']['O:Wache']; _T = G['tueren']; _w1 = P[_T[min((h for h in _T), key=lambda h: (math.hypot(P[_T[h]][0] - _ow['x'], P[_T[h]][1] - _ow['y']), h))]]
 while len(wahl) < n_soll:
-    best = max(kand, key=lambda i: (sum(leute[j][2] * gewicht[j] for j in nahe[i]) if i not in wahl and all(math.hypot(P[i][0] - P[k][0], P[i][1] - P[k][1]) >= 60 for k in wahl) else -1, -i))
+    best = max(kand, key=lambda i: (sum(leute[j][2] * gewicht[j] for j in nahe[i]) if i not in wahl and all(math.hypot(P[i][0] - P[k][0], P[i][1] - P[k][1]) >= 60 for k in wahl) and math.hypot(P[i][0] - _w1[0], P[i][1] - _w1[1]) >= 60 else -1, -i))
     wahl.append(best)
     for j in nahe[best]: gewicht[j] *= 0.25
 # Wache: das Haus mit Tür, das dem Ort „Wache“ der Karte am nächsten liegt

@@ -1,4 +1,4 @@
-Bevölkerung Karte 3: 81854 Bewohner, 2456 Benannte, 11211 Orte
+Bevölkerung Karte 3: 81854 Bewohner, 2456 Benannte, 11213 Orte
 B1      0 
 B2      0 
 B3      0 
@@ -11,5 +11,5 @@ B9      0
 B10     0 
 B11     0 
 B12     0 
-Zahlen (Ist, Soll): {"alter 14–17": [4.2, 5.0], "alter 18–24": [10.5, 9.3], "alter 25–34": [22.5, 22.0], "alter 35–44": [19.0, 17.4], "alter 45–54": [15.6, 16.2], "alter 55–64": [13.1, 13.9], "alter 65–85": [15.1, 16.2], "lage arbeit": [52.9, 54], "lage rente": [18.6, 19], "lage schule": [7.6, 11], "lage ohne": [13.9, 10], "lage zuhause": [6.9, 6], "wege je person": 2.84, "mittel auto": 33.5, "mittel fuss": 40.6, "mittel tram": 22.2, "mittel rad": 3.7, "stosszeit morgens": 14.0, "stosszeit abends": 9.5, "autos je 1000 ab 18": 443, "samstag mittel": {"auto": 28.2, "tram": 0.9, "fuss": 64.4, "rad": 6.5}}
+Zahlen (Ist, Soll): {"alter 14–17": [4.4, 5.0], "alter 18–24": [9.7, 9.3], "alter 25–34": [24.1, 22.0], "alter 35–44": [18.6, 17.4], "alter 45–54": [15.8, 16.2], "alter 55–64": [13.3, 13.9], "alter 65–85": [14.1, 16.2], "lage arbeit": [53.6, 54], "lage rente": [17.6, 19], "lage schule": [7.8, 11], "lage ohne": [14.3, 10], "lage zuhause": [6.8, 6], "wege je person": 2.85, "mittel auto": 33.9, "mittel fuss": 40.6, "mittel tram": 22.1, "mittel rad": 3.3, "stosszeit morgens": 14.3, "stosszeit abends": 9.5, "autos je 1000 ab 18": 452, "samstag mittel": {"auto": 28.7, "tram": 0.8, "fuss": 64.6, "rad": 5.9}}
 Bevölkerung: in Ordnung

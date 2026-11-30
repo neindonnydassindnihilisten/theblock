@@ -30,9 +30,9 @@ gross 1 Eckhäuser in einem Körper über 450 m² (nur gemeldet): [('G948', 697)
      Bahnhofsviertel  {'wohnungen': 4506, 'bewohner': 8560, 'arbeitsplaetze': 132, 'stellplaetze': 0}
      Gewerbe am Güterbahnhof {'wohnungen': 0, 'bewohner': 0, 'arbeitsplaetze': 506, 'stellplaetze': 0}
      Hafen West       {'wohnungen': 0, 'bewohner': 0, 'arbeitsplaetze': 1032, 'stellplaetze': 0}
-     Hafenvorstadt mit der Meile {'wohnungen': 2976, 'bewohner': 5642, 'arbeitsplaetze': 270, 'stellplaetze': 0}
-     Nordvorstadt     {'wohnungen': 16362, 'bewohner': 31084, 'arbeitsplaetze': 956, 'stellplaetze': 110}
-     Ostvorstadt      {'wohnungen': 7569, 'bewohner': 14377, 'arbeitsplaetze': 502, 'stellplaetze': 0}
+     Hafenvorstadt mit der Meile {'wohnungen': 2976, 'bewohner': 5642, 'arbeitsplaetze': 269, 'stellplaetze': 0}
+     Nordvorstadt     {'wohnungen': 16358, 'bewohner': 31075, 'arbeitsplaetze': 965, 'stellplaetze': 110}
+     Ostvorstadt      {'wohnungen': 7573, 'bewohner': 14386, 'arbeitsplaetze': 496, 'stellplaetze': 0}
      Platte Ost       {'wohnungen': 2882, 'bewohner': 5479, 'arbeitsplaetze': 6, 'stellplaetze': 0}
      Platte West      {'wohnungen': 1846, 'bewohner': 3509, 'arbeitsplaetze': 4, 'stellplaetze': 0}
      Stadthafen       {'wohnungen': 0, 'bewohner': 0, 'arbeitsplaetze': 209, 'stellplaetze': 0}

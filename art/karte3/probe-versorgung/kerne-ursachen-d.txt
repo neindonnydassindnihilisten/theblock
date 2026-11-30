@@ -110,7 +110,7 @@ Bewohnerzahl tragen zu L10, L1, P5, P10 und B4 bei. Keine Prüfung gelockert, ke
 ----------------------------------------------------------------------------------------------------------------------------
 Nachtrag Fassung 10 (Lauf 6, N10: Märkte nur ab 500 m² Erdgeschoss, zweite Wache nach Fußweg; 30.11., 07:14–07:3x)
 Neue Daten verschieben die Fälle der Tests; nachverfolgt mit denselben Diagnose-Kopien:
-- Lieferwagen L10 jetzt grün (L392 der Fassung 9b – 328 m² – gibt es nicht mehr; der Markt von L400 im Haus G3136 besteht weiter als L395, zweiter Prüfer N10).
+- Lieferwagen L10 jetzt grün (L392 der Fassung 9b – 328 m² – gibt es nicht mehr; der Markt von L400 im Haus G3136 bestand in Fassung 10 weiter als L395, zweiter Prüfer N10; Kennungen gelten je Fassung, LD14).
 - Lieferwagen L4 „nie im Bild erscheinen“ neu rot – T: L127 (Bestand) erscheint in Runde 3 600 = 2 × 1 800; der Test dreht den Blick
   des Spielers nach W.schritt() in derselben Runde (r % 1800 = 0) und prüft danach – mit dem Blick vor der Drehung war der Wagen
   nicht sichtbar (diag-lieferwagen.cjs, „DIAG L4 … sichtbar mit Blick vor der Drehung false“). Für Spur B: Sichtprüfung vor der Drehung.
@@ -122,3 +122,32 @@ Neue Daten verschieben die Fälle der Tests; nachverfolgt mit denselben Diagnose
   Hälfte am nächsten Tag). Der Test trennt die Fälle nicht in eigene Welten (Anhang E 8); welche Benannten über Arbeit, Kneipe
   oder Wohnung befreundet sind, hängt an den Läden. Für Spur C: Fall „Freunde“ in eigener Welt.
 - Betriebe B4 (L019 Beute 3 032 statt 5 000 DM), B3 (4,1 %), NPC I N4, Polizei I P5/P10: wie oben.
+
+----------------------------------------------------------------------------------------------------------------------------
+Nachtrag Fassung 11 (Lauf 6, N11: Sparkassen mindestens 250 m auseinander; 30.11., 08:27–08:4x)
+- NPC II jetzt 10/10 (B2 grün – der Fall „Freunde“ trifft andere Benannte).
+- Lieferwagen L4 wie Fassung 10 (L127 erscheint in Runde 3 600, Blick danach gedreht – Test).
+- Lieferwagen L7 anders: L181 (Bestand, eigene Szene, Spieler 57 m daneben) fährt 17,5 min nach dem Ende des Entladens ab, Grund
+  „abgefahren“. Der Kern räumt einen Wagen nach abfahrt_warten_min (10 min) nur ab, wenn er nicht sichtbar ist (lieferwagen.js
+  Z. 106); in Sicht wartet er auf eine Lücke im Verkehr, so lange es dauert. Der Test erlaubt höchstens 11 min. K/T (Regel des
+  Kerns gegen Grenze des Tests, Spur B); vorher nie getroffen, weil der Verkehr an L181 anders lief.
+- Lieferwagen L10 wieder rot: 7 Runden, Lkw von L396 (neuer Markt) nach der Abfahrt im Bogen B994 gegen das fahrende Auto 32 auf
+  S747_0 („wie: welt“, beide fahren) – Zusammenstoß zweier fahrender Wagen an einer Kreuzung (Kern Verkehr/Lieferwagen, Spur B).
+- Lieferwagen L1 kein_start 6; Betriebe B4/B3, NPC I N4, Polizei I P5/P10 (161 Zellen bei 81 861 Bewohnern) wie oben.
+
+----------------------------------------------------------------------------------------------------------------------------
+Nachtrag Fassung 11b (Lauf 6, N11b: Märkte vor Banken gesetzt, Wache als Meldestelle beim Setzen der Zellen; 30.11., 08:58–09:1x)
+- Polizei I P2 „Melder geht zur Meldestelle“ war auf den Zellen von 11b (vor der Wachen-Regel) neu rot – D: die Auswahl der Zellen
+  der Reihe nach (hängt an den Bewohnern) setzte eine Zelle 10 m vor die Tür der Wache W1; damit war die Wache von keinem Gehweg
+  aus die nächste Meldestelle. Behoben in polizei_daten.py (keine Zelle unter 60 m an der Wache, wie zwischen Zellen); danach
+  nächste Zelle 77 m, P2 grün, Polizei I 8/10 (P5, P10 wie oben), Polizei II und Taxi 10/10; gegen die Zellen von 11b davor 16 von
+  160 an anderer Stelle, gegen Fassung 10c 69 von 160 (gleiche Bewohnerzahl 81 854 – die Auswahl der Reihe nach reagiert auf jeden
+  verschobenen Laden), in den Plattenhöfen 11 statt 13 (zweiter Prüfer N11b). Gesamt auf den neuen Zellen: siehe kerne-d.txt (unten).
+- Weg zur Bank (halb/90 %) 182/381 → 188/385 m, Automat 168/374 → 175/378 m gegen 10c (Banken nach den Märkten gesetzt).
+- Lieferwagen L4 wie Fassung 10/11 (L127, Runde 3 600 – Test). L7: L156 (Bestand) in Sicht (50 m) wartet 14,3 min auf eine Lücke
+  – wie Fassung 11 (Regel des Kerns gegen Grenze des Tests). L10: 8 Runden, Lkw von L355 (neuer Markt) nach der Abfahrt im Bogen
+  B3099 gegen das Auto auf Platz B6759 (Sammelstraße, 7 m vor der Kreuzung) – derselbe Ort wie bei L400 in Fassung 9b (Kern,
+  Spur B: Abbiegen nahe einem Parkplatz vor der Kreuzung). L1 kein_start 11.
+- NPC II B8 wieder rot – T: P2327 und P2191 erscheinen „unterwegs“ wenige Meter vor der Haustür und sind beim ersten Sehen des Tests
+  schon „zuhause“ (wie Fassung 9b, Punkt 4).
+- Betriebe B4 (L019 3 040 DM statt 5 000), B3, NPC I N4, Polizei I P5/P10: wie oben.

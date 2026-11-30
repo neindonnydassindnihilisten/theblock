@@ -131,9 +131,10 @@ BEWOHNER_D = 'art/karte3/versorgung-nachfrage.json'
 FLAECHE_D = 'art/karte3/versorgung-flaeche-d.json'
 MIN_EG_D = {'supermarkt': 500, 'discounter': 500}
 VERSORGUNG_D = [   # (Paket, Art, Gruppe gleicher Arten, Einwohner je Stelle, Anteil im Kern, Mindestabstand gleicher Art in m, Quelle)
+ # Lauf 6 (N11b, zweiter Prüfer N11 Befund 4): Märkte zuerst – sie brauchen die großen Häuser (ab 500 m², WD51); vorher verdrängte eine verschobene Sparkasse den einzigen passenden Markt (WD54)
+ ('D3', 'supermarkt', ('supermarkt', 'discounter', 'kaufhalle'), 3400, 0.0, 200, 'Rostock-Südstadt: 5 Kaufhallen für 17 000 EW = 1 je 3 400 (Magisterarbeit Südstadt 2002; Plattenbaugebiet – für die Gründerzeit übertragen, eigene Wahl); Hauptlage: Haupt-, Sammelstraße oder Eckhaus an der Einmündung (WD33, Fassung 7b) – die Adresse ist die Straße der Tür (Lauf 6, N7)'),
  ('D2', 'bank', ('bank',), 2455, 0.2, 50, 'Bankstellen neue Länder 2000: 2 455 EW je Bankstelle (Bundesbank, Bankstellenbericht 2000, S. 6; 1996 eher mehr); Kern 20 % (eigene Wahl, SB10)'),
  ('D2', 'post', ('post',), 6833, 0.0, 300, 'Planziel der Post Ende 1996: 12 000 Filialen = 1 je 6 833 EW (BT-Drs. 13/6556); die 17 000 von 1996 enthalten die vielen Landposten (Prüfer 7)'),
- ('D3', 'supermarkt', ('supermarkt', 'discounter', 'kaufhalle'), 3400, 0.0, 200, 'Rostock-Südstadt: 5 Kaufhallen für 17 000 EW = 1 je 3 400 (Magisterarbeit Südstadt 2002; Plattenbaugebiet – für die Gründerzeit übertragen, eigene Wahl); Hauptlage: Haupt-, Sammelstraße oder Eckhaus an der Einmündung (WD33, Fassung 7b) – die Adresse ist die Straße der Tür (Lauf 6, N7)'),
  # Fachhandel (Fassung 3 nach dem zweiten Prüfer D3–D5): Einwohner je Geschäft aus der Handels- und Gaststättenzählung 1993 ohne Umrechnung (die Zahl enthält Abfluss und Zufluss schon);
  # Bekleidung und Schuhe sind zentrenrelevant – alle neuen im Kern (Innenstadt um den Markt). Getränke (nur Westquelle) gestrichen.
  ('D3', 'schuhe', ('schuhe',), 7100, 0.8, 50, 'Schuhe und Lederwaren Brandenburg 1993: 357 = 1 je rund 7 100 EW (HGZ 93, Tab. 3.1); volle Dichte wie Bekleidung (Lauf 3, WD26); zentrenrelevant – wie Bekleidung (80 % im Kern, WD29); vor der Bekleidung gesetzt, damit die Fußgängerzone gemischt wird (Fassung 7b, WD37)'),
@@ -164,6 +165,7 @@ PAKETE_D = ('D2', 'D3', 'D6', 'D7', 'D8')  # welche Pakete der Spur D gebaut sin
 WOHNVIERTEL_D = ('Platte Ost', 'Platte West', 'Altstadt', 'Nordvorstadt', 'Ostvorstadt', 'Bahnhofsviertel', 'Hafenvorstadt mit der Meile')   # Platte zuerst (Dienstleistungszentrum), dann der Kern
 KERN_D = 'Altstadt'                  # Kern der Stadt (Markt mit Rathaus); SB10
 KERN_BANK_D = ('geschaeftsbank', 'geschaeftsbank', 'geschaeftsbank', 'genossenschaft', 'geschaeftsbank', 'geschaeftsbank')   # Großbanken und Hauptstelle der Genossenschaftsbank am Markt (WD13)
+KETTE_BANK_ABST_D = 250   # Lauf 6 (N11): Mindestabstand zweier Filialen der Sparkasse (eigene Wahl WD53; vorher 156 m an derselben Sammelstraße)
 VORSTADT_BANK_D = ('sparkasse', 'sparkasse', 'genossenschaft')   # in den Vorstädten 2 : 1 – Sparkasse mit dem dichtesten Netz (WD7; Lauf 4 an der Bankstellenstatistik 2000 der neuen Länder geprüft)
 POST_BANK_ABSTAND_D = 60             # Post nicht Wand an Wand mit einer Bank (Prüfer 3; eigene Wahl) – außer in der Platte: Dienstleistungszentrum mit Post und Sparkasse unter einem Dach
 ECKE_D = ()                          # Fassung 3: auch Lebensmittelmärkte nicht an Ecken von Wohnstraßen – dort passt kein Markt ab 400 m² ins Erdgeschoss (zweiter Prüfer D3 A1)
@@ -245,6 +247,7 @@ def versorgung_d(LL, ziel, frei_kand, setze, neu, G, GP, BP, D, e, wert, klasse,
             kern_frei = art in PL_KERN_FREI_D and viertel_d(gid) == KERN_D and markt.distance(q) <= PL_KERN_R_D    # Lauf 3 (c): Bekleidung/Schuhe im Kern ohne Mindestabstand
             if not kern_frei and any(math.dist((q.x, q.y), (s[0], s[1])) < abst for s in S_()): return False
             if name_ and any(s[2] == G[gid]['block'] and s[3] == name_ for s in S_()): return False                      # Kette nie doppelt im Block (L6)
+            if name_ == 'Schweinspart' and any(s[3] == name_ and math.dist((q.x, q.y), (s[0], s[1])) < KETTE_BANK_ABST_D for s in S_()): return False   # Lauf 6 (N11, Rundgang-Prüfer Befund 4): zwei Sparkassen nie näher als 250 m (WD53)
             if art == 'post' and any(math.dist((q.x, q.y), (l['x'], l['y'])) < POST_BANK_ABSTAND_D for l in LL if l['art'] == 'bank'): return False
             if art == 'eckladen' and any(math.dist((q.x, q.y), (l['x'], l['y'])) < PL_ECK_KIOSK_D for l in LL if l['art'] in ('kiosk', 'getraenke') and not l.get('leer')): return False   # Fassung 6b (Prüfer 5): 80 m zu Kiosk/Getränke
             if art != 'eckladen' and art in ECKLADEN_GRUPPE_D and any(math.dist((q.x, q.y), (l['x'], l['y'])) < ECKLADEN_ABST_D for l in LL if l['art'] == 'eckladen'): return False   # Lauf 5 (N1): später gesetzte Lebensmittel (Fleischer D7) halten den Abstand der Eckläden (L23, WD31) – Eckladen bleibt der einzige Lebensmittelladen bis 150 m
@@ -283,17 +286,20 @@ def versorgung_d(LL, ziel, frei_kand, setze, neu, G, GP, BP, D, e, wert, klasse,
                     neu(art, v, 'ladenzeile', gesetzt.x, gesetzt.y, block=bl_['id'], name=name_ or PLATZHALTER_D[art] % nr[art], marke=bool(name_), name_quelle=None if name_ else 'Platzhalter AUSBAU-D 29.11. (Name offen)',
                         bauform='Erdgeschoss eines Plattenbaus', gruppe=grp, ausbau='D', quelle_d=quelle)
                     continue
-                best = None; klein_ = [0]
-                for i in frei_kand(v):
-                    if art == 'eckladen':                                                    # Lauf 3 (f): nur Eckgrundstück an einer Wohnstraße, nicht an der Hauptlage
-                        if not (i in WG and G[i]['art'] == 'eck' and klasse(i) == 'wohn' and not haupt_lage(i)): continue
-                    elif art in PL_KERN_FREI_D and v == KERN_D and markt.distance(frontpunkt(i)) <= PL_KERN_R_D: continue   # Fassung 6: Vorstadt-Anteil nicht in den Kern
-                    elif not (GP[i].area >= MIN_HAUS.get(art, 0) and i in WG and (haupt_lage(i) or (art in ECKE_D and G[i]['art'] == 'eck'))): continue   # nie im Bahnhofsviertel (nutzung 34): dort teilt haeuser.py die Blöcke nach den Läden neu (LD8)
-                    elif not eg_ok(i): klein_[0] += frei(i, name_); continue       # Lauf 6 (N10): Markt nur mit Erdgeschoss ab 500 m² (WD51); gezählt, wenn nur die Größe fehlt (Grund unten)
-                    if not frei(i, name_): continue
-                    q = frontpunkt(i); dk = np.sqrt(((P - np.array([q.x, q.y])) ** 2).sum(1)); gewinn = float((W_ * (dj - np.minimum(dj, dk))).sum())
-                    key = (round(gewinn, 3), round(wert(i), 4), -i)
-                    if best is None or key > best[0]: best = (key, i)
+                for _versuch in range(2):                                     # Lauf 6 (N11): ohne Platz mit Sparkassen-Abstand → Genossenschaftsbank (wie in der Platte, L6)
+                    best = None; klein_ = [0]
+                    for i in frei_kand(v):
+                        if art == 'eckladen':                                                    # Lauf 3 (f): nur Eckgrundstück an einer Wohnstraße, nicht an der Hauptlage
+                            if not (i in WG and G[i]['art'] == 'eck' and klasse(i) == 'wohn' and not haupt_lage(i)): continue
+                        elif art in PL_KERN_FREI_D and v == KERN_D and markt.distance(frontpunkt(i)) <= PL_KERN_R_D: continue   # Fassung 6: Vorstadt-Anteil nicht in den Kern
+                        elif not (GP[i].area >= MIN_HAUS.get(art, 0) and i in WG and (haupt_lage(i) or (art in ECKE_D and G[i]['art'] == 'eck'))): continue   # nie im Bahnhofsviertel (nutzung 34): dort teilt haeuser.py die Blöcke nach den Läden neu (LD8)
+                        elif not eg_ok(i): klein_[0] += frei(i, name_); continue       # Lauf 6 (N10): Markt nur mit Erdgeschoss ab 500 m² (WD51); gezählt, wenn nur die Größe fehlt (Grund unten)
+                        if not frei(i, name_): continue
+                        q = frontpunkt(i); dk = np.sqrt(((P - np.array([q.x, q.y])) ** 2).sum(1)); gewinn = float((W_ * (dj - np.minimum(dj, dk))).sum())
+                        key = (round(gewinn, 3), round(wert(i), 4), -i)
+                        if best is None or key > best[0]: best = (key, i)
+                    if best is not None or not (art == 'bank' and name_): break
+                    name_, grp = None, 'genossenschaft'
                 if best is not None: setze_d(best[1], name_, grp)
                 else: nicht_gesetzt(v, 'kein Haus ab %d m² Erdgeschoss an Haupt-/Sammelstraße mit Abstand (freie Stellen nur in kleineren Häusern: %d)' % (MIN_EG_D[art], klein_[0]) if klein_[0] else ('keine freie Ecke an einer Wohnstraße mit Abstand' if art == 'eckladen' else 'kein Platz an Haupt-/Sammelstraße mit Abstand'))   # Lauf 6 (zweiter Prüfer N10, Befund 8)
 # AUSBAU-D Ende

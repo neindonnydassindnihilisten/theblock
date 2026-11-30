@@ -13,6 +13,7 @@ A = 'art/karte3/'
 
 # ---------- Sollwerte mit Quelle (Recherche 29.11.2026, Bauzettel Abschnitt „Quellen“) ----------
 # je: Einwohner je Stelle für die Untergrenze (min) und das Ziel; weg: (Anteil der Bewohner, Meter) – höchstens so weit; median: Meter
+SPARKASSE_ABST_M = 250   # AUSBAU-D Lauf 6 (N11): eigene Wahl WD53
 MARKT_EG_M2 = 500   # AUSBAU-D Lauf 6 (N10): Supermarkt ab 400 m² Verkaufsfläche (WD15), Verkaufsfläche rund 80 % des Grundrisses (eigene Wahl WD51)
 SOLL = {
  'bank':        dict(je_min=2455, je_ziel=1863, weg=[(0.9, 1000)], q='Bankstellen neue Länder 2000: 2 455 EW je Bankstelle (Bundesbank, Bankstellenbericht 2000, S. 6); Ziel Bundesgebiet Ende 1996 44 011 Zweigstellen ohne Postbank = 1 je 1 863 (Monatsbericht März 1998, S. 37); Weg: Nahversorgung 500–1 000 m (Thünen 2013) als eigene Wahl übertragen'),
@@ -357,6 +358,16 @@ def messe(D):
     mit_l = {k['haus'] for k in D['H'] if k.get('laeden') or k.get('laden')}
     wl = [w['id'] + ' ' + w['haus'] for w in D['PD']['wachen'] if w.get('haus') in mit_l]
     if wl: E['befunde'].append('wache: im Haus eines Ladens (%s)' % ', '.join(wl))
+    # Lauf 6 (N11, Rundgang-Prüfer Befund 4): zwei Filialen der Sparkasse nie näher als SPARKASSE_ABST_M (mindestens eine davon neu)
+    sk = [l for l in D['L'] if l['art'] == 'bank' and l.get('name') == 'Schweinspart' and not l.get('leer')]
+    eng = [(a_['id'], b_['id'], round(math.dist((a_['x'], a_['y']), (b_['x'], b_['y'])))) for i_, a_ in enumerate(sk) for b_ in sk[i_ + 1:]
+           if (a_.get('ausbau') == 'D' or b_.get('ausbau') == 'D') and math.dist((a_['x'], a_['y']), (b_['x'], b_['y'])) < SPARKASSE_ABST_M]
+    E['sparkasse_eng'] = eng
+    if eng: E['befunde'].append('bank: Sparkassen-Filialen unter %d m (%s)' % (SPARKASSE_ABST_M, ', '.join('%s–%s %d m' % e for e in eng)))
+    # Lauf 6 (N11b, zweiter Prüfer N11 Befund 11): neue Banken der Vorstädte Sparkasse : Genossenschaftsbank mindestens 3 : 2 (WD7 nennt 2 : 1; Rückfall auf die Genossenschaftsbank darf die Mischung nicht kippen)
+    nb = [l for l in D['L'] if l['art'] == 'bank' and l.get('ausbau') == 'D' and l.get('gruppe') in ('sparkasse', 'genossenschaft') and l['viertel'] != 'Altstadt']
+    n_sk = sum(1 for l in nb if l.get('gruppe') == 'sparkasse'); n_gb = len(nb) - n_sk; E['bank_mischung_vorstadt'] = [n_sk, n_gb]
+    if nb and n_sk < 1.5 * n_gb: E['befunde'].append('bank: Sparkasse : Genossenschaft in den Vorstädten %d : %d (Soll mindestens 3 : 2, WD7)' % (n_sk, n_gb))
     return E
 
 
@@ -512,6 +523,14 @@ def selbsttest(D):
         h_ = next(k['haus'] for k in d['H'] if k.get('laeden'))
         d['PD']['wachen'][-1] = dict(d['PD']['wachen'][-1], haus=h_)
     prob('Wache im Haus eines Ladens', wache_laden, 'wache: im Haus')
+    def sk_nah(d):                                      # Lauf 6 (N11): eine neue Sparkasse 20 m neben eine andere → Befund
+        sk = [l for l in d['L'] if l['art'] == 'bank' and l.get('name') == 'Schweinspart']
+        n_ = next(l for l in sk if l.get('ausbau') == 'D'); a_ = next(l for l in sk if l is not n_); n_['x'], n_['y'] = a_['x'] + 20, a_['y']
+    prob('Sparkassen nebeneinander', sk_nah, 'bank: Sparkassen-Filialen unter')
+    def sk_weg(d):                                      # Lauf 6 (N11b): Rückfall bei allen neuen Sparkassen → Mischung kippt → Befund
+        for l in d['L']:
+            if l['art'] == 'bank' and l.get('ausbau') == 'D' and l.get('gruppe') == 'sparkasse': l['gruppe'] = 'genossenschaft'; l['name'] = '[Bank]'
+    prob('Sparkassen alle zur Genossenschaft', sk_weg, 'bank: Sparkasse : Genossenschaft')
     return rot
 
 
