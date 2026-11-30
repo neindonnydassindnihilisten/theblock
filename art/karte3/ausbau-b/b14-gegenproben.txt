@@ -1,0 +1,16 @@
+# Lauf 14 (30.11.2026, ab 02:29): grüne Gegenproben von B1h verstehen (Kurzstand Abschnitt 6; Regel 1 Anhang E, LB31, LB38) – Kern unverändert (Stand 429665ea)
+
+## Zähler im Kern (Kopie mit Zählern, alle 15 Prüfungen von k3-nebenspur, --mutation, Prüfungen dabei grün: „ROT:“ leer)
+- vorn_gibt_nach (der Vordere gibt einem stehenden Hinteren nach, nach der MH5-Zeile, also mit echter Berührung ohne Zugabe): 727 Schritte
+- patt (beide stehen, a wartet über seine Geduld): 213 Schritte, davon patt_gleich (|wa − wx| ≤ 0,15 s): 206; r8_gg (Regel 8 gegen einen B1g-Wartenden): 0
+## M38 (warte_gleich_s 0 statt 0,15) – äquivalent für alles, was geprüft wird
+Mit 0 wie mit 0,15 löst die Bedingung jedes Patt: „wa > wx + g“ oder „|wa − wx| ≤ g und kleinere Nummer“ – für jedes g ≥ 0 fährt genau einer. Die Zahl entscheidet nur, *wer* fährt
+(innerhalb von 0,15 s die kleinere Nummer statt des um Bruchteile länger Wartenden). Lebendigkeit (N14) und Berührungen hängen nicht daran. Die Bemerkung im Kern („sonst gab keiner nach,
+gemessen 29.11., N14“) stammt aus einer Fassung, in der Gleichstand anders gezählt wurde. Nicht gestrichen; Gegenprobe bleibt grün, als „äquivalent“ vermerkt.
+## M22 (steht der Hintere, gibt der Vordere nicht nach) – Wirkung nur auf den Zeitpunkt
+Versuch einer eigenen Szene (N16-Entwurf, nicht eingecheckt): wie N14 stehen beide ohne Berührung nebeneinander, der lange Wagen vorn, der Nachbar zusätzlich durch ein Hindernis
+blockiert (3/6/10 s): 144 Fälle. Am Kern 171 Schritte mit Berührung (Kern 171), mit M22 117 – in jeder dieser Lagen ist das Stehen ein echtes Patt (der Vordere kann nicht fahren,
+ohne den Stehenden zu streifen; der Stehende kann nicht nach vorn, ohne den Vorderen zu streifen; Rückwärts gibt es nicht), es endet nach Regel 8 mit Berührung, ob der Vordere
+vorher wartet oder nicht. Das Hindernis ändert nichts (gleiche Zahlen für 3/6/10 s): der Nachbar wartet ohnehin nach B1f. Im Langlauf (N5) entsteht diese Lage nicht (B1h).
+Folge: die Regel „Vordere wartet auf einen stehenden Hinteren“ verschiebt nur den Zeitpunkt; die Frage dahinter ist (b)/(B1h 4) „Patts mit Berührung lösen“ (W67: so lassen).
+Der Entwurf N16 ist rot am Kern (genau diese Patts) und wurde deshalb nicht eingecheckt (der Zweig bleibt grün; die Prüfung würde eine Frage des Projektinhabers entscheiden).
