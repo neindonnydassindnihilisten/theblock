@@ -74,3 +74,21 @@ Ausgangswert der Fassung 1 (`art/karte3/geldleiter-ausgangswert.txt`) – Method
 **Abgestimmt (Wahl, kippbar):** `kleinkram.js` REGELN `zuhoerer_m` 12 → 25 – so weit hört man die Musik (`job_musik` 25 m im selben Kern, `npc.js` hören 25 m); Musik 2 → 31 DM je echte Stunde (mit Platzwechsel nach 20 Liedern), Prüfung `k3-kleinkram` 10/10.
 
 **Nicht abgestimmt, weil REGELN-Zahlen allein nur Unsinn ergäben** (Prüfer Befunde 24–26): Mietshaus (Amortisation = `haus_jahre` × 288 h → ≤ 0,05 Jahresmieten für 13 h); erster Laden (sauber höchstens 69–98 DM/h → Preis ≤ 400 DM für 4 h); Telefon (Risiko ist keine Zahl im Kern). **Gerechnete Varianten zur Entscheidung:** (a) Laden, Wohnung, Mietshaus auch mit Schwarzgeld: Laden 2 h, Wohnung 7,5 h, Labor 10,3 h, Mietshaus 37,8 h; (b) Waschen 2 ×: Wohnung 563 h; (c) Miete wöchentlich: Mietshaus-Amortisation 806 h.
+
+## 8. Lauf 18 (30.11.2026, Auftrag 2026-11-30-0108-ausbau-a): Entscheidung nach Vorschlag und Messung Fassung 4
+**Entscheidung E1 (nach Vorschlag, 30.11., kippbar; `wahlen-a.md` Lauf 18):** Variante (d) – so lassen, Immobilien als Langzeitziel, bis Heists (C7) und Jobs am Steuer (A7) in der Messung sind. Kein Sollwert, keine REGELN-Zahl geändert; GL3/GL4 bleiben rot. Begründung nach dem zweiten Prüfer (Lauf 18) berichtigt; weitere Wege (Kredit, Zeitmaß der Miete) für den Projektinhaber.
+
+**Fassung 4 der Messung:** Weg „ware_labor“ (Wohnung der Leiter – billigste arm/einfach, bei gleichem Preis die nächste zum Markt – und Labor vor dem Messen gekauft, Kosten als Startkapital; Tasche aus dem Labor ab 6 Stück, sonst beim Hehler); Leiter ab dem Labor mit dem besseren Weg; Teile GL1:ware_labor:labor (das Labor liefert) und GL1:ware_labor:wohnung (gleiche Wohnung wie die Leiter); gerechnete Varianten (b) „Preise × k nötig“ und (c) „Ertrag × 30“. Gegenproben 10 (neu: Labor stellt nichts her, Kauf mit Schwarzgeld verboten).
+
+| Größe | Lauf 17 | Lauf 18 (Fassung 4) |
+|---|---|---|
+| Ware (Hehler) | 5 724 DM/h | 5 724 DM/h |
+| Ware mit eigenem Labor | – | 6 153 DM/h (Startkapital 137 000 DM) |
+| Leiter Laden / Wohnung / Labor | 5,3 / 20,8 / 28,3 h | 5,3 / 20,8 / 28,3 h |
+| Leiter Mietshaus | 126,3 h | 119,8 h |
+| Amortisation Laden / Mietshaus | 170,9 / 3 456 h | 170,9 / 3 456 h |
+| (b) Preise nötig | – | × 0,159 (Laden 4 721, Wohnung 14 305, Labor 7 152, Mietshaus 91 321 DM) |
+| (c) Ertrag × 30 | – | Amortisation Laden 5,7 h, Mietshaus 115 h; Mietshaus nach 26,8 h |
+| Prüfungen | 3 von 5 | 3 von 5 (GL1, GL2, GL5) |
+
+Belege: `art/karte3/geldleiter-lauf18-voll.txt` (Fassung 4 a mit der Wohnung am Markt: `geldleiter-lauf18-fassung4a.txt`).

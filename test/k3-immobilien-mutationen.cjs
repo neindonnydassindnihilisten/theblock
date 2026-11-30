@@ -61,7 +61,7 @@ module.exports = [
   // Lauf 18 (30.11.2026, Auftrag 2026-11-30-0108-ausbau-a): Befund 12 A12b – Verkauf zahlt den Schwarz-Anteil des Kaufs schwarz zurück
   ["B12a Schwarz-Anteil nicht gemerkt", K, "X.gezahlt_pf = P; X.schwarz_pf = ausW;", "X.gezahlt_pf = P; X.schwarz_pf = 0;"],
   // Fassung 2 nach dem zweiten Prüfer (Lauf 18): Schwarz-Anteil aus jedem Geld des Topfs (buche_schwarz); seine Varianten m01, m02, m07, m08, m09, m13 als Gegenproben
-  ["B12b fehlendes Schwarzgeld sauber aufs Konto aufgefüllt", K, "bs = Math.min(soll - soll_w, P2 ? P2.s : 0)", "bs = Math.min(soll - bw, P2 ? P2.s : 0)"],
+  // B12b „fehlendes Schwarzgeld sauber aufs Konto aufgefüllt“ (soll − bw statt soll − soll_w) gestrichen: seit Fassung 2 gleichwertig – bw < soll_w heißt, der Topf ist ganz leer, dann ist auch bs 0 (gemessen 7 von 7, Lauf 18)
   ["B12g Schwarz-Anteil nur aus Schwarzgeld des Topfs (Befund 1)", K, "bw = Math.min(soll_w, P ? P.s + P.w : 0)", "bw = Math.min(soll_w, P ? P.w : 0)"],
   ["Prüfer m01 Schwarz-Anteil abgerundet", K, "Math.round(soll * (X.schwarz_pf || 0) / X.gezahlt_pf)", "Math.floor(soll * (X.schwarz_pf || 0) / X.gezahlt_pf)"],
   ["Prüfer m02 Schwarz-Anteil aufgerundet", K, "Math.round(soll * (X.schwarz_pf || 0) / X.gezahlt_pf)", "Math.ceil(soll * (X.schwarz_pf || 0) / X.gezahlt_pf)"],

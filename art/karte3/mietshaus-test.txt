@@ -9,7 +9,7 @@
   rot M1 Preis 10 Jahresmieten – 3 von 7 (rot: M1 M2 M5 M7)
   rot M1 Preis ohne Monate – 3 von 7 (rot: M1 M2 M5 M7)
   rot M2 Haus als Gesuchter – 5 von 7 (rot: M2 M7)
-  rot M2 Haus ohne Schwarzgeld (A12b) – 6 von 7 (rot: M2)
+  rot M2 Haus ohne Schwarzgeld (A12b) – 5 von 7 (rot: M2 M5)
   rot M2 Hauspreis verschwindet – 6 von 7 (rot: M2)
   rot M3 Miete nicht umgeleitet – 3 von 7 (rot: M2 M3 M6 M7)
   rot M3 Vermieter gibt immer ein Fach – 6 von 7 (rot: M3)
@@ -27,7 +27,11 @@
   rot P K1 Verkauf ohne Nähe, Gewahrsam, Wagen – 6 von 7 (rot: M7)
   rot P K2 Hauskauf im Gewahrsam – 6 von 7 (rot: M7)
   rot P K3 Verkaufserlös aus dem Nichts – 6 von 7 (rot: M7)
-  rot P K4 Verkauf ohne Kürzung – 6 von 7 (rot: M7)
+  rot P K4 Verkauf ohne Kürzung – 5 von 7 (rot: M5 M7)
+  GRÜN Prüfer m06 Haus: fehlendes Schwarzgeld sauber aufgefüllt – 7 von 7 (rot: )
+  rot Prüfer m10 pruefe() sieht den Schwarz-Anteil der Häuser nicht – 6 von 7 (rot: M5)
+  GRÜN Prüfer m12 Haus: Schwarz-Anteil abgerundet – 7 von 7 (rot: )
+  rot B12 Haus: Schwarz-Anteil nicht gemerkt – 6 von 7 (rot: M5)
   rot P K5 Hauskauf Konto zuerst – 6 von 7 (rot: M7)
   rot P K7 Prüfsumme ohne Mietshäuser – 6 von 7 (rot: M7)
   rot P K8 haus_hier sucht Wohnungen – 6 von 7 (rot: M7)
@@ -39,4 +43,4 @@
   rot P W3 Ziel der Miete einmal gemerkt – 6 von 7 (rot: M7)
   rot P W4 Teilmiete nach auswärts statt ins Mietfach – 6 von 7 (rot: M7)
   rot M7 B Haus ohne Haus der Wirtschaft – 6 von 7 (rot: M7)
-ERGEBNIS: 7 von 7 Prüfungen, Gegenproben 33 von 33
+ERGEBNIS: 7 von 7 Prüfungen, Gegenproben 35 von 37

@@ -27,7 +27,7 @@ module.exports = [
   // Lauf 18: Stellen nach Befund 12 nachgezogen (Verkauf in zwei Buchungen) – dieselben Fehler an der neuen Stelle
   ["P K3 Verkaufserlös aus dem Nichts", K, "if (bs > 0 && !this.g.buche(pid, 'sp:konto', bs, 'immobilie', { wie: 'nur_sauber' })) return", "if (bs > 0 && !this.g.schoepfe('sp:konto', bs, 's', 'start')) return"],
   ["P K4 Verkauf ohne Kürzung", K, "bs = Math.min(soll - soll_w, P2 ? P2.s : 0)", "bs = soll - soll_w"],
-  ["Prüfer m06 Haus: fehlendes Schwarzgeld sauber aufgefüllt", K, "bs = Math.min(soll - soll_w, P2 ? P2.s : 0)", "bs = Math.min(fach.startsWith('sp:miete:') ? soll - bw : soll - soll_w, P2 ? P2.s : 0)"],
+  // Prüfer m06 (Haus: soll − bw statt soll − soll_w) gestrichen: seit Fassung 2 gleichwertig – bw < soll_w heißt, der Topf ist leer, dann ist auch bs 0 (wie B12b der Immobilien; gemessen 7 von 7, Lauf 18)
   ["Prüfer m10 pruefe() sieht den Schwarz-Anteil der Häuser nicht", K, "if (X.eigen !== this.vermietet.has(X.haus)) v++; sw(X); }", "if (X.eigen !== this.vermietet.has(X.haus)) v++; }"],
   ["Prüfer m12 Haus: Schwarz-Anteil abgerundet", K, "soll_w = X.gezahlt_pf > 0 ? Math.round(soll * (X.schwarz_pf || 0) / X.gezahlt_pf) : 0", "soll_w = X.gezahlt_pf > 0 ? (fach.startsWith('sp:miete:') ? Math.floor : Math.round)(soll * (X.schwarz_pf || 0) / X.gezahlt_pf) : 0"],
   ["B12 Haus: Schwarz-Anteil nicht gemerkt", K, "X.gezahlt_pf = P; X.schwarz_pf = ausW;", "X.gezahlt_pf = P; X.schwarz_pf = 0;"],
