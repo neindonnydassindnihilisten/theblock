@@ -1,7 +1,7 @@
 {
  "status": "läuft",
  "start": "2026-11-30T05:28:21+01:00",
- "herzschlag": "2026-11-30T06:43:42+01:00",
+ "herzschlag": "2026-11-30T06:44:23+01:00",
  "auftrag": "2026-11-30-0124-ausbau-c",
  "paket": "C10 Ermittlung – Prüfung zuerst",
  "erledigt": [
@@ -20,6 +20,6 @@
   "C9 Wurfwaffen (Fassung 2, 151/151)"
  ],
  "notiz": "Lauf 10 übernimmt die Sperre nach Limit (Herzschlag 03:27, älter als 30 Minuten) – „übernommen nach Limit“.",
- "jetzt": "Gegenproben Szenen F6 voll (154 Zeilen, seit 06:29); C10 Ermittlung: Prüfung test/k3-ermittlung.cjs geschrieben, Ausgangswert 0 von 5 (Kern fehlt), jetzt Kern",
+ "jetzt": "Gegenproben Szenen F6 voll (154 Zeilen, seit 06:29); C10 Ermittlung: Prüfung test/k3-ermittlung.cjs geschrieben, Ausgangswert 0 von 5 (Kern fehlt), jetzt Kern (STAND 2 von 2, erkannt 2, 1 min, Herzschlag 06:44)",
  "naechstes_paket": "keins in Spur C – Zusammenführen, sobald alle vier Sperren auf „fertig“ stehen; danach als neues Paket die Stufe „Ermittlung“"
 }
