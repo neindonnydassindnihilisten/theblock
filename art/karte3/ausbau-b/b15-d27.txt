@@ -1,0 +1,8 @@
+# Lauf 15 (30.11.2026, 07:3x): Gegenprobe D27 „Parkverbot nur für Wohnstraßen“ von k3-verkehr-b1 bleibt grün (seit B1e bekannt, b1e-gegenproben-voll.txt) – verstanden
+Messung: Kopie von src/k3 mit D27 (Stand 429665ea), Netz = D.k3v.netz der Probe dist/der-block-karte3-probe-b.html, V.parkverbot() je Kern:
+- Plätze 6972; Parkverbot am Kern 123 Plätze, mit D27 123 Plätze; nur am Kern verboten: 0
+- Richtungen der Karte: haupt 246, sammel 237, schnell 8, wohn 706, gasse 168
+Lesart: Auf der Karte 3 berührt der Kasten eines Lkw auf einer Spur außerhalb der Wohnstraßen keinen Bordsteinplatz (was dort verboten ist, verbieten schon die Bögen) –
+D27 ist für diese Karte gleichwertig (wie M38 in k3-nebenspur), kein Fehler des Kerns und keine Lücke von V13 auf den Daten des Spiels.
+Offen (Vorschlag, nicht gebaut): ein Prüfnetz für V13 mit einer geknickten Hauptstraße und Bordsteinplätzen am Knick, damit die Regel auch bei einer geänderten Karte gemessen ist.
+Gestrichen wird die Gegenprobe nicht.
