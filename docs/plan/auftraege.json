@@ -28455,7 +28455,7 @@
    },
    "bezug": "2026-11-27-1607",
    "deutung": "Was Lauf 14 offen ließ, neu messen statt annehmen: (1) k3-nebenspur ganz mit allen 39 Gegenproben (mit MH12) am Kern 429665ea; (2) die 101 Gegenproben von k3-verkehr-b1 am Kern B1h, in Gruppen nach ihren Prüfungen, jede Gruppe hochgeladen; (3) was nicht rot wird: verstehen wie in Lauf 14, nie streichen, keine Prüfung lockern; (4) Abnahme, Schlussstand, Sperre fertig ab 11:00. verkehr.js nur, wenn eine Messung einen Fehler zeigt. Hauptspieldatei, fahren.js, Motor, alt/, Spurnetz, fremde Kerne unverändert.",
-   "status": "teilweise",
+   "status": "erfüllt",
    "anforderungen": [
     {
      "nr": 1,
@@ -28612,7 +28612,7 @@
     {
      "nr": 9,
      "text": "Schlussstand im Kurzstand, Sperre fertig ab 11:00 mit „Spur B fertig“",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
@@ -28622,8 +28622,7 @@
         "Lauf 15"
        ]
       }
-     ],
-     "fehlt": "erst am Ende des Laufs"
+     ]
     }
    ],
    "gelesen": {
@@ -28664,7 +28663,8 @@
     "f5": "Bild aus Sicht der Figur: Probe unverändert, solange der Kern unverändert bleibt.",
     "f6": "Kleinster Schritt: je Gruppe ein Commit mit Herzschlag. Nicht angefasst: Hauptspieldatei, fahren.js, Motor, alt/, Spurnetz, fremde Kerne."
    },
-   "pruefer": "art/karte3/ausbau-b/b15-zweiter-pruefer.md (8 Befunde, alle behoben; Fehlervarianten e1–e8)"
+   "pruefer": "art/karte3/ausbau-b/b15-zweiter-pruefer.md (8 Befunde, alle behoben; Fehlervarianten e1–e8)",
+   "ende": "2026-11-30 11:01"
   }
  ]
 }
