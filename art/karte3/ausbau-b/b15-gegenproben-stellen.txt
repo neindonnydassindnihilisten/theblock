@@ -2,5 +2,6 @@
 ## Ausgangswert (Listen vor Lauf 15, Kern 429665ea): node test/k3-gegenproben-stellen.cjs
 ERGEBNIS: rot (7): autoklau M76 (gesamt.js: 2-mal); gesamt Q13 (gesamt.js: 2-mal); verkehr-b1 A09, A10 (verkehr.js: 2-mal); verkehr-b1 C07, C08, C09 (verkehr.js: 0-mal)
 Ursachen: C07–C09 – B1g (Lauf 11, d0048fb) erweiterte die Nachlauf-Zeile um „&& basis + hk + x.l > 0.5“; A09/A10 – B1g schrieb die Abtastung „const t = -k.hl + 2 * k.hl * i / n;“ auch in ggZone; M76 – B9 schrieb dieselbe Fahrgast-Sperre in gesamt.js (Rennen); Q13 – B8 schrieb dieselbe Prüfung „offen“ in gesamt.js (Händler).
+Genauer (nachgelesen 07:0x): k3-verkehr-b1 und k3-autoklau verlangen die Stelle genau einmal (sonst „Stelle nicht gefunden“, zählt nicht) – C07–C09, A09/A10, M76 zählten also nicht. k3-gesamt ersetzt nur das erste Vorkommen (s.includes/replace): Q13 traf weiter die gemeinte Zeile (Betriebe, Zeile 76, vor der Zeile des Händlers) und zählte richtig; die Behebung macht die Stelle nur eindeutig (der Wächter verlangt „genau einmal“ für alle Listen).
 ## Nach der Behebung: ERGEBNIS: grün (802 Gegenproben in 12 Listen); Selbsttest (Stelle in einer Kopie verdoppelt): rot – richtig
-## Die betroffenen Gegenproben laufen danach einzeln neu (b15-verkehr-b1.txt Nachtrag, b15-autoklau-m76.txt, b15-gesamt-q13.txt).
+## Die betroffenen Gegenproben laufen danach einzeln neu (b15-verkehr-b1.txt Nachtrag, b15-autoklau-m76.txt, Q13 nicht neu nötig: gleiche Zeile wie vorher).
