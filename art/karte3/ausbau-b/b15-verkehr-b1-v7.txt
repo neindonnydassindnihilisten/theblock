@@ -1,0 +1,8 @@
+# Lauf 15 (30.11.2026, 08:0x–08:1x): Gegenproben C10, C11, C12 von k3-verkehr-b1 (seit B1e grün, b1e-gegenproben-voll.txt) – verstanden und Prüfung geschärft (Kern unverändert, 429665ea)
+## C11 (Heck beim Spurwechsel gar nicht versetzt): rot über V7 (alte V7, --nur V7) – die Liste der Gegenprobe nannte V7 nicht (nur V8,V9,V10,V14; LB31)
+## C10 und C12: Lage im Verkehr kaum vorhanden – Zähler in einer Kopie des Kerns (globale Zähler an den Stellen, Prüfungen dabei grün):
+- Heck vor der ersten Linie (Zweig von C12, hinten(): a.her erschöpft): V1 0, V4 (Langlauf, 38 × 10 min) 0, V7 0, V9 0, V14 0, V8 7 647 (alle lange Wagen – V8 setzt sie an den Spuranfang; das Heck liegt dort außerhalb des Netzes, kein anderer Wagen in seiner Nähe)
+- Spurwechsel mit dem Heck auf der Linie davor (Zweig von C10): V4 2 von 65 450 Spurwechsel-Schritten, V7 0 von 693
+## Schärfung: V7 Fassung 8 baut beide Lagen an Wagen der Prüfwelt (je 50: a.her leer bzw. a.quer 3 m seitlich halb gewechselt bei d < l, ohne Schritt, zurückgesetzt)
+- Kern: V7 grün (gebaut 50 + 50: außen 0,000, Ecke 0,000 m) · C10: ROT V7 · C11: ROT V7 · C12: ROT V7
+- Listen der Gegenproben C10–C12: V7 dazu (fünftes Feld „V7,V8,V9,V10,V14“)

@@ -15,6 +15,8 @@
 // Fassung 4 (Lauf 5, 28.11.2026, Auftrag 2026-11-28-1619-ausbau-b): nach dem zweiten Prüfer B1b–B1d (19 Befunde) vor dem Kern neu gefasst – V10 im Kurzmodus, V13 mit enger Grenze
 // „zu streng“, eigener Liste der stehenden Wagen, Taxi und Lieferwagen, Zähler am stehenden Taxi; V14 Prüfnetze (test/k3-pruefnetz.cjs); V15 Regel 18 nicht an Rot.
 // Ausgangswert: art/karte3/ausbau-b/b1e-ausgangswert.txt.
+// Fassung 8 (Lauf 15, 30.11.2026, Auftrag 2026-11-30-0557-ausbau-b): V7 baut zwei seltene Lagen (Heck vor der ersten Linie, Spurwechsel mit dem Heck davor; C10, C12), V14 misst die
+// Prüfnetze auch mit abgeschaltetem B1f (G13 allein; D03, P01) – Befunde b15-verkehr-b1-v7.txt, b15-verkehr-b1-v14.txt. Gegenprobenlisten nachgeführt (b15-gegenproben-stellen.txt).
 // Aufruf: node test/k3-verkehr-b1.cjs [--ohne-gegenproben] [--kurz] [--nur V1,V8]      intern: --kerne <ordner> --mutation
 'use strict';
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
@@ -383,8 +385,26 @@ if (will('V7')) {
   else for (let i = 0; i < SOLL.u_bei; i++) { const s = spuren[Z.ganz(spuren.length)], l = [2.1, 4.4, 7.5, 12, 18.1][i % 5], d = i % 3 === 0 ? Z.zwischen(0, l) : Z.zwischen(0, s.L.l); nb++;
     const v = vergleiche(T.V.umrissBei(s.id, d, l), kasten_t({ seg: s.id, d, quer: null }, l)); for (const k in sb) sb[k] = Math.max(sb[k], v[k]);
     if ((v.aus > SOLL.kern_genau || v.ecke > SOLL.kern_genau || v.luecke > SOLL.kern_raster + SOLL.kern_genau) && bsp.length < 6) bsp.push('umrissBei ' + s.id + ' d ' + d.toFixed(1) + ' l ' + l + ': außen ' + v.aus.toFixed(2) + ', Ecke ' + v.ecke.toFixed(2) + ', Lücke ' + v.luecke.toFixed(2) + ' m'); }
-  for (const [nm, s] of [['Wagen im Verkehr', schl], ['Wagen vor dem Entstehen', sb]]) { if (s.aus > SOLL.kern_genau) f.push(nm + ': Punkt des Kerns ' + s.aus.toFixed(2) + ' m außerhalb des eigenen Kastens'); if (s.ecke > SOLL.kern_genau) f.push(nm + ': eigene Ecke ' + (s.ecke === Infinity ? 'ohne' : s.ecke.toFixed(2) + ' m vom nächsten') + ' Punkt des Kerns'); if (s.luecke > SOLL.kern_raster + SOLL.kern_genau) f.push(nm + ': Lücke auf der Längsseite ' + (s.luecke === Infinity ? '∞' : s.luecke.toFixed(2)) + ' m (Soll höchstens ' + SOLL.kern_raster + ')'); }
-  const t = n.gerade + ' gerade, ' + n.quer + ' beim Spurwechsel, ' + n.bogen + ' im Bogen, ' + n.heck_davor + ' mit dem Heck auf der Linie davor: außen ' + schl.aus.toFixed(3) + ', Ecke ' + schl.ecke.toFixed(3) + ', Lücke ' + schl.luecke.toFixed(2) + ' m | vor dem Entstehen ' + nb + ': außen ' + sb.aus.toFixed(3) + ', Ecke ' + sb.ecke.toFixed(3) + ', Lücke ' + sb.luecke.toFixed(2) + ' m';
+  // Fassung 8 (Lauf 15, 30.11.2026): zwei Lagen, die im Verkehr kaum vorkommen, die der Kern aber rechnet (gezählt in Lauf 15: im Langlauf V4 Heck vor der ersten Linie 0-mal,
+  // Spurwechsel mit dem Heck auf der Linie davor 2 von 65 450 Schritten beim Spurwechsel; V8 setzt Wagen mit dem Heck vor der ersten Linie 7 647-mal). Die Gegenproben C10 und C12
+  // blieben deshalb grün (b15-verkehr-b1-v7.txt). Gebaut an Wagen des Verkehrs oben, kurz verändert und zurückgesetzt (ohne Schritt dazwischen):
+  //  (a) Heck vor der ersten Linie: a.her leer, Nase dicht hinter dem Anfang einer Spur – das Heck liegt gerade nach hinten (wie der Wagen vor dem Entstehen)
+  //  (b) Spurwechsel mit dem Heck auf der Linie davor: a.quer gesetzt (seitlich 3 m, halb gewechselt) bei einem Wagen mit d < l – die Nase gleitet, das Heck bleibt auf dem gefahrenen Weg
+  const sv = { aus: 0, ecke: 0, luecke: 0 }, ng = { her: 0, quer: 0 };
+  if (typeof T.V.teile === 'function') { const ss = [...T.V.seg.values()].filter(s_ => s_.art === 'spur' && s_.L.l > 30);
+    for (const s_ of ss) { if (ng.her >= SOLL.u_min.heck_davor && ng.quer >= SOLL.u_min.heck_davor) break;
+      for (const l of [4.4, 12]) { const d = 0.4 * l, X = setze(T, s_.id, d, { v: 0, klasse: l > 6 ? 'gross' : 'normal', laenge: l, weg: [] }); if (!X) continue;
+        const her0 = X.her, q0 = X.quer, z = { seg: X.seg, d: X.d, quer: null };
+        if (ng.her < SOLL.u_min.heck_davor) { X.her = []; const v = vergleiche(T.V.teile(X), kasten_t(z, l, [X.seg])); ng.her++; for (const k in sv) sv[k] = Math.max(sv[k], v[k]);
+          if ((v.aus > SOLL.kern_genau || v.ecke > SOLL.kern_genau) && bsp.length < 8) bsp.push('Heck vor der ersten Linie ' + X.seg + ' d ' + X.d.toFixed(1) + ' l ' + l + ': außen ' + v.aus.toFixed(2) + ', Ecke ' + v.ecke.toFixed(2) + ' m'); }
+        X.her = her0;
+        const P = linie_von(X.seg), n0 = punkt(P, X.d), n1 = punkt(P, X.d + 0.5), ln = Math.hypot(n1.x - n0.x, n1.y - n0.y) || 1, qz = { dx: -(n1.y - n0.y) / ln * 3, dy: (n1.x - n0.x) / ln * 3, t: 0.75 };
+        if (ng.quer < SOLL.u_min.heck_davor && X.d < l) { X.quer = qz; const v = vergleiche(T.V.teile(X), kasten_t({ seg: X.seg, d: X.d, quer: qz }, l, T.spur.von(X))); ng.quer++; for (const k in sv) sv[k] = Math.max(sv[k], v[k]);
+          if ((v.aus > SOLL.kern_genau || v.ecke > SOLL.kern_genau) && bsp.length < 8) bsp.push('Spurwechsel mit dem Heck davor ' + X.seg + ' d ' + X.d.toFixed(1) + ' l ' + l + ': außen ' + v.aus.toFixed(2) + ', Ecke ' + v.ecke.toFixed(2) + ' m'); }
+        X.quer = q0; T.V.entferne(X); } }
+    for (const k of ['her', 'quer']) if (ng[k] < SOLL.u_min.heck_davor) f.push('Fall leer: nur ' + ng[k] + ' gebaute Wagen „' + (k === 'her' ? 'Heck vor der ersten Linie' : 'Spurwechsel mit dem Heck davor') + '“ (Soll mindestens ' + SOLL.u_min.heck_davor + ')'); }
+  for (const [nm, s] of [['Wagen im Verkehr', schl], ['Wagen vor dem Entstehen', sb], ['Gebaute Wagen (Heck vor der ersten Linie, Spurwechsel mit dem Heck davor)', sv]]) { if (s.aus > SOLL.kern_genau) f.push(nm + ': Punkt des Kerns ' + s.aus.toFixed(2) + ' m außerhalb des eigenen Kastens'); if (s.ecke > SOLL.kern_genau) f.push(nm + ': eigene Ecke ' + (s.ecke === Infinity ? 'ohne' : s.ecke.toFixed(2) + ' m vom nächsten') + ' Punkt des Kerns'); if (s.luecke > SOLL.kern_raster + SOLL.kern_genau) f.push(nm + ': Lücke auf der Längsseite ' + (s.luecke === Infinity ? '∞' : s.luecke.toFixed(2)) + ' m (Soll höchstens ' + SOLL.kern_raster + ')'); }
+  const t = n.gerade + ' gerade, ' + n.quer + ' beim Spurwechsel, ' + n.bogen + ' im Bogen, ' + n.heck_davor + ' mit dem Heck auf der Linie davor: außen ' + schl.aus.toFixed(3) + ', Ecke ' + schl.ecke.toFixed(3) + ', Lücke ' + schl.luecke.toFixed(2) + ' m | vor dem Entstehen ' + nb + ': außen ' + sb.aus.toFixed(3) + ', Ecke ' + sb.ecke.toFixed(3) + ', Lücke ' + sb.luecke.toFixed(2) + ' m | gebaut ' + ng.her + ' Heck vor der ersten Linie, ' + ng.quer + ' Spurwechsel mit dem Heck davor: außen ' + sv.aus.toFixed(3) + ', Ecke ' + sv.ecke.toFixed(3) + ' m';
   pruef(P_('V7'), !f.length, f.length ? f.concat(bsp, [t]) : [t]);
 }
 
