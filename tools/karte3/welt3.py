@@ -821,14 +821,14 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU
     # Lauf 5 (Paket N2, Bauzettel docs/plan/bauzettel-fachaerzte-ab.md): Zahnarzt, Facharzt, Gesundheitszentrum – nur Daten (aerzte-d.json), kein Bau
     _AE = json.load(open('art/karte3/aerzte-d.json'))['praxen'] if os.path.exists('art/karte3/aerzte-d.json') else []
     for _art, _n, _was in (('zahnarzt', 'Zahnarztpraxis (nur Daten)', 'Zahnarztpraxis im 1. Obergeschoss (1 je 1 560 Bewohner, Brandenburg 2000, freie Praxis); die Figur sieht nur das Wohnhaus.'),
-                           ('facharzt', 'Facharztpraxis (nur Daten)', 'Facharztpraxis im 1. Obergeschoss (1 je 1 357 Bewohner, Brandenburg 2000); Fachrichtungen offen.')):
+                           ('facharzt', 'Facharztpraxis (nur Daten)', 'Facharztpraxis im 1. Obergeschoss (1 je 1 357 Bewohner, Brandenburg 2000; 30 % im Kern nächst dem Markt); Fachrichtungen offen.')):
         _c = [p_ for p_ in _AE if p_.get('art') == _art and p_.get('haus') in _GT]
         if not _c: continue
         _p = min(_c, key=lambda p_: (math.dist((p_['x'], p_['y']), START[:2]), p_['id'])); _x, _y, _b = _vor_tuer(dict(haus=_p['haus']))
         _dn.append(dict(n='Test: Stadt – ' + _n, x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_VS + 'Hier: ' + _p['id'] + ' (' + _p['viertel'] + ', Haus ' + _p['haus'] + ') – ' + _was, fehlt=_VF))
     for _p in [p_ for p_ in _AE if p_.get('art') == 'poliklinik'][:1]:
         _dn.append(dict(n='Test: Stadt – Gesundheitszentrum (ehemalige Poliklinik, nur Daten)', x=round(_p['x'], 1), z=round(_p['y'], 1), blick=0.0, fest=1, neu=1, k='Neu zum Testen',
-                        soll=_VS + 'Hier: ' + _p['id'] + ' am Rand des Krankenhausgeländes (Nordvorstadt) – Gesundheitszentrum mit 5 Fachärzten (Brandenburg 2001: 31 Zentren, 141 Ärzte). Ein eigenes Gebäude ist ein Auftrag für den Karten-Chat.', fehlt=_VF))
+                        soll=_VS + 'Hier: ' + _p['id'] + ' an der Zufahrt des Krankenhauses (Plattenstraße, Nordvorstadt) – Gesundheitszentrum (ehemalige Poliklinik) mit 5 angestellten Ärzten (Brandenburg 2001: 31 Zentren, 141 Ärzte). Ein eigenes Gebäude ist ein Auftrag für den Karten-Chat.', fehlt=_VF))
     _PDD = json.load(open('art/karte3/polizei-daten.json'))
     for _w in _PDD['wachen'][1:]:
         _x, _y, _b = _vor_tuer(dict(haus=_w['haus']))

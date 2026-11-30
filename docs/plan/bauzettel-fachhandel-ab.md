@@ -5,8 +5,9 @@ Auftrag `2026-11-30-0105-nacht-d` (Nachtauftrag des Projektinhabers 30.11., 00:3
 ## Was
 - **Fleischer nach Dichte:** neue Zeile `D7` am Ende von `VERSORGUNG_D` (`tools/karte3/laeden.py`): 1 je 3 700 Bewohner (82 592 eingefroren → 22 für die Stadt, heute 13), nach Bewohnern auf die Viertel (größte Reste), Platte höchstens eine (Deckel wie bisher), Bahnhofsviertel ohne neue Stellen (LD8, WD19), Lage nur an der Hauptlage (Haupt-, Sammel-, Schnellstraße, Eckhaus an der Einmündung, `haupt_lage`), mindestens 150 m zum nächsten Fleischer, gierig nach Weg (WD11). Platzhalter `[Fleischer n]`.
 - **Bäcker bleiben 13** (Goldene Kruste, „13 Filialen“ in `ladenliste-v1.md`, Monopol O7 – Entscheidung des Projektinhabers; Spur D ändert keine beschlossene Zahl).
-- **Optiker und Buchläden** bekommen eine Quelle und eine Messung in `pruef_versorgung.py`; gebaut wird nichts, weil die Stadt schon passt (Optiker 4 ≤ Obergrenze 6, Buchläden 4 ≥ 4).
-- **Prüfung zuerst:** `pruef_versorgung.py` misst `fleischer` (Untergrenze 1 je 5 570, Ziel 1 je 3 700), `buchladen` (1 je 22 100), `optiker` (neu: **Obergrenze** 1 je 14 700, Befund bei mehr); Selbsttest um „Fleischer halbiert“, „Optiker eins über der Obergrenze“ und „Optiker genau an der Obergrenze (kein Befund)“ erweitert (Grenzfall, LD17).
+- **Optiker und Buchläden** bekommen eine Quelle und eine Messung in `pruef_versorgung.py`; gebaut wird nichts: Buchläden 4 ≥ 4; Optiker werden nur gezählt (4) – die Sammelzeile mit Computerläden ist keine belegte Obergrenze (Fassung 8b, zweiter Prüfer Befund 14).
+- **Prüfung zuerst:** `pruef_versorgung.py` misst `fleischer` (Untergrenze 1 je 5 570 – nur Handel; Ziel 1 je 2 230 = Handel + Handwerk, obere Schätzung), `buchladen` (1 je 22 100), `optiker` (nur gezählt); Selbsttest um „Fleischer halbiert“ erweitert. Die Optiker-Obergrenze der Fassung 8 (mit Gegenprobe am Grenzfall) ist in Fassung 8b gestrichen, weil sie keine Quelle trägt.
+- **Fassung 8 (Bau 01:0x):** erster Lauf ergab 5 Befunde L23 (neue Fleischer unter 150 m an Eckläden) → `frei()` hält für später gesetzte Lebensmittel den Abstand der Eckläden (WD38); zweiter Lauf L1–L26 0.
 
 ## Was nicht
 Keine Bäckereien, keine neuen Arten, keine Namen, kein Bestand verschoben (342 bleiben), keine Häuser, Grundstücke, Netze; Kerne nicht geändert.
@@ -31,4 +32,8 @@ Keine Bäckereien, keine neuen Arten, keine Namen, kein Bestand verschoben (342 
 2. Die neue Zeile am Ende ändert keine Kennung früherer Stellen – Prüfung nach dem Bau: Kennung, Art, Lage aller Läden außer den neuen gleich (Vergleich gegen Fassung 7b).
 3. An der Hauptlage gibt es genug freie Wohnhäuser mit 150 m Abstand – sonst steht die Stelle in `nicht_gesetzt_d` (wird gemessen, nicht angenommen).
 4. Mehr Fleischer tragen sich in Wirtschaft I: D6b maß 1,2 Mio. DM Kaufkraft über Kapazität bei den Fleischern in 91 Tagen – nach dem Bau mit `mess_kaufkraft_d.cjs 91` „in Not“ der Fleischer messen; mehr als ein Viertel in Not → Zahl prüfen statt behalten.
-5. Die Bewohnerzahl der Messung (81 942) und des Plans (82 592) unterscheiden sich (WD4) – Soll der Prüfung 15, Plan 22; unkritisch.
+5. Die Bewohnerzahl der Messung (Fassung 8: 81 842; Fassung 7b 81 942) und des Plans (82 592) unterscheiden sich (WD4) – Soll der Prüfung 15, Plan 22; unkritisch.
+6. Die Zahlen der HGZ-3/93 stammen aus der Texterkennung gescannter Hefte; der Rechercheur nennt die Zeilenzuordnung bei 52.22 „nicht eindeutig geprüft“ – Vorbehalt steht auch in `pruef_versorgung.py` (Befund 15).
+
+## Zweiter Prüfer (N1 und N2 zusammen, 30.11., 01:2x, Fassung 8)
+17 Befunde, „Baureif: nein“ (Wortlaut im Auftrag, Feld `pruefer_n1n2`). N1: Befund 5 (Fleischer neben Bank/Supermarkt – Bündel an der Hauptlage) und 7 (keine Fleischer an Wohnstraßen-Ecken, 150 m zu Eckläden) bleiben mit Grund (Kurzstand); 8 (Bahnhofsviertel ohne Fleischer) bleibt nach WD19/LD8 – Karten-Chat; 9 (WD38–WD42 fehlten) behoben; 10 (Untergrenze und Ziel zählen getrennte Gruppen) behoben – Ziel jetzt die Summe; 14 (Optiker-Obergrenze unbelegt) gestrichen; 15 Vorbehalt Texterkennung ergänzt; 16 Bewohnerzahl berichtigt; 17 Planbild jetzt gegen Fassung 7b (`lauf5-fleischer-7b.png`). N2 siehe `bauzettel-fachaerzte-ab.md`.

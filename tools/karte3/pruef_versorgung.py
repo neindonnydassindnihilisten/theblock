@@ -31,12 +31,13 @@ SOLL = {
  'schuhe':      dict(je_min=7100, je_ziel=7100, weg=[], q='Schuhe und Lederwaren Brandenburg 1993: 357 = 1 je rund 7 100 EW (HGZ 93, Tab. 3.1); volle Dichte wie Bekleidung'),
  'reisebuero':  dict(je_min=6100, je_ziel=6100, weg=[], q='„In beiden Teilen Deutschlands kommen etwa 6100 Einwohner auf ein Reisebüro“ (Nationalatlas Bundesrepublik Deutschland Bd. 10, S. 124–127, IfL, um 1999/2000, Karten Stand 1998; keine amtliche Statistik)'),
  # AUSBAU-D Anfang (Lauf 5, 30.11.2026, Nachtauftrag 00:31; Bauzettel docs/plan/bauzettel-fachhandel-ab.md, -fachaerzte-ab.md): Fachhandel und Ärzte nach Dichte
- 'fleischer':   dict(je_min=5570, je_ziel=3700, weg=[], q='Untergrenze: Einzelhandel mit Fleisch, Fleischwaren Brandenburg 30.04.1993: 456 Arbeitsstätten = 1 je rund 5 570 EW (LDS Brandenburg, HGZ-3/93, Tab. 3.1, WZ 52.22; ohne Ladengeschäfte des Fleischerhandwerks – Nürnberg HGZ 1993 Kap. 2; Einwohner 2,54 Mio. angesetzt); Ziel: 22 100 Meisterbetriebe des Fleischerhandwerks 1996 = 1 je rund 3 700 (Bund, ohne Filialen; heimischelandwirtschaft.de ohne eigene Quellenangabe – schwache Quelle)'),
- 'buchladen':   dict(je_min=22100, je_ziel=22100, weg=[], q='Einzelhandel mit Büchern und Fachzeitschriften Brandenburg 1993: 115 Arbeitsstätten = 1 je rund 22 100 EW (LDS Brandenburg, HGZ-3/93, Tab. 3.1, WZ 52.47.2; Einwohner angesetzt)'),
- 'optiker':     dict(je_min=None, je_ziel=None, je_max=14700, weg=[], q='Obergrenze: Einzelhandel mit feinmechanischen und optischen Erzeugnissen, Computern u. ä. Brandenburg 1993: 173 Arbeitsstätten = 1 je rund 14 700 EW (LDS Brandenburg, HGZ-3/93, Tab. 3.1, WZ 52.48.4 – Optik und Computer zusammen, also höchstens so viele Optiker); Zahl der Augenoptiker 1996 nicht gefunden'),
- 'zahnarzt':    dict(je_min=1560, je_ziel=1370, weg=[(0.9, 1000)], q='Brandenburg: 1 854 berufstätige Zahnärzte 1996 = 1 je rund 1 370 EW (LDS Brandenburg, Statistischer Bericht A IV 1 – j/00, Tab. 4); in freier Praxis 1 667 (2000, ebd. Tab. 11) = 1 je rund 1 560 (Untergrenze); Weg wie Hausarzt (eigene Wahl WD23)'),
- 'facharzt':    dict(je_min=1357, je_ziel=1225, weg=[], q='Brandenburg 2000: 3 320 Ärzte in freier Praxis, davon 1 092 Allgemeinmedizin und 310 praktische Ärzte – Rest 1 918 = 1 je rund 1 357 EW (LDS Brandenburg, A IV 1 – j/00; Rest eigene Rechnung); Ziel Bund 31.12.1996: 112 660 niedergelassene, davon 45 687 Allgemein-/praktische Ärzte – Rest 66 973 = 1 je rund 1 225 (Dt. Ärzteblatt, Ärztestatistik 1996)'),
- 'poliklinik':  dict(je_min=84000, je_ziel=84000, weg=[], q='Brandenburg 2001: 31 Gesundheitszentren (Nachfolger der Polikliniken, § 311 SGB V) mit 141 angestellten Ärzten = 1 je rund 84 000 EW (Dt. Ärzteblatt 43/2001, „Gesundheitszentren: Vom Auslaufmodell zur Alternative“; Einwohner angesetzt); neue Länder 1993 noch 343 Einrichtungen (Ärzte Zeitung 02.10.2015)'),
+ # Fassung 8b (zweiter Prüfer N1/N2, Befunde 10–15): Zahlen aus der Texterkennung gescannter Hefte (Rechercheur 30.11.; Zeilenzuordnung nicht von Hand geprüft) – Vorbehalt in jeder Zeile.
+ 'fleischer':   dict(je_min=5570, je_ziel=2230, weg=[], q='Untergrenze: Einzelhandel mit Fleisch, Fleischwaren Brandenburg 30.04.1993: 456 Arbeitsstätten = 1 je rund 5 570 EW (LDS Brandenburg, HGZ-3/93, Tab. 3.1, WZ 52.22; Texterkennung, Zeile nicht von Hand geprüft; ohne Ladengeschäfte des Fleischerhandwerks – Nürnberg HGZ 1993 Kap. 2; Einwohner 2,54 Mio. angesetzt). Ziel = Handel + Handwerk: dazu 22 100 Meisterbetriebe 1996 = 1 je rund 3 700 (Bund, ohne Filialen, auf den Osten übertragen; heimischelandwirtschaft.de ohne eigene Quellenangabe – schwache Quelle) → zusammen 1 je rund 2 230 (obere Schätzung). Der Generator setzt 1 je 3 700 (WD38)'),
+ 'buchladen':   dict(je_min=22100, je_ziel=22100, weg=[], q='Einzelhandel mit Büchern und Fachzeitschriften Brandenburg 1993: 115 Arbeitsstätten = 1 je rund 22 100 EW (LDS Brandenburg, HGZ-3/93, Tab. 3.1, WZ 52.47.2; Texterkennung; Einwohner angesetzt)'),
+ 'optiker':     dict(je_min=None, je_ziel=None, weg=[], q='nur gezählt: Zahl der Augenoptiker 1996 nicht gefunden; die Sammelzeile WZ 52.48.4 (feinmech. und opt. Erzeugnisse, Computer u. ä., Brandenburg 1993: 173 = 1 je 14 700) ist keine Obergrenze, weil Optiker Handwerk sind und die Zählung Läden des Handwerks nicht sicher erfasst (zweiter Prüfer, Befund 14)'),
+ 'zahnarzt':    dict(je_min=1560, je_ziel=1560, weg=[(0.9, 1000)], q='Richtwert: 1 667 Zahnärzte in freier Praxis Brandenburg 2000 = 1 je rund 1 560 EW (LDS Brandenburg, Statistischer Bericht A IV 1 – j/00, Tab. 11; Texterkennung; Einwohner 2,60 Mio. angesetzt), für 1996 übernommen (WD39); Vergleich 1996: 1 854 berufstätige Zahnärzte einschließlich angestellter (ebd. Tab. 4) = 1 je 1 370; Weg wie Hausarzt (eigene Wahl WD23)'),
+ 'facharzt':    dict(je_min=1357, je_ziel=1357, weg=[], q='Richtwert: Brandenburg 2000: 3 320 Ärzte in freier Praxis, davon 1 092 Allgemeinmedizin und 310 praktische Ärzte – Rest 1 918 = 1 je rund 1 357 EW (LDS Brandenburg, A IV 1 – j/00; Texterkennung; Rest eigene Rechnung, enthält Ärzte ohne Gebiet), für 1996 übernommen (WD39); Vergleich Bund 31.12.1996: 66 973 = 1 je 1 225 (Dt. Ärzteblatt, Ärztestatistik 1996); ohne die angestellten Ärzte des Gesundheitszentrums'),
+ 'poliklinik':  dict(je_min=84000, je_ziel=84000, weg=[], q='Brandenburg 2001: 31 Gesundheitszentren (Nachfolger der Polikliniken, § 311 SGB V) mit 141 angestellten Ärzten = 1 je rund 84 000 EW (Dt. Ärzteblatt 43/2001, „Gesundheitszentren: Vom Auslaufmodell zur Alternative“; sinngemäß gelesen; Einwohner angesetzt); neue Länder 1993 noch 343 Einrichtungen (Ärzte Zeitung 02.10.2015)'),
  # AUSBAU-D Ende
 }
 # Lauf 2 (D6b): Grundausstattung eines Wohngebietszentrums in der Platte – je Plattenviertel mindestens eine Stelle jeder Art.
@@ -166,9 +167,6 @@ def messe(D):
         if soll['je_min']:
             r['soll_min'] = max(1, round(bew / soll['je_min'])); r['soll_ziel'] = max(1, round(bew / soll['je_ziel']))
             if n < r['soll_min']: E['befunde'].append('%s: %d Stellen, Soll mindestens %d (Ziel %d)' % (art, n, r['soll_min'], r['soll_ziel']))
-        if soll.get('je_max'):                                             # AUSBAU-D Lauf 5: Obergrenze aus einer Sammelzeile (Optiker)
-            r['soll_max'] = max(1, round(bew / soll['je_max']))
-            if n > r['soll_max']: E['befunde'].append('%s: %d Stellen, Obergrenze %d' % (art, n, r['soll_max']))
         je_v = collections.Counter(v for _, v, *_ in st if v)
         if any(v for _, v, *_ in st): r['je_viertel'] = {v: je_v.get(v, 0) for v in WOHNVIERTEL if bv.get(v)}
         if n and (soll['weg'] or soll.get('median')):
@@ -190,6 +188,12 @@ def messe(D):
         elif not n:
             r['weg_median'] = 'keine Stelle'
         E['arten'][art] = r
+    # AUSBAU-D Lauf 5 (Fassung 8b, Prüfer N1/N2 Befund 6): Fachärzte – Dichte fällt vom Zentrum (SB10): in der Altstadt mehr Fachärzte je Bewohner als in jedem anderen Viertel
+    fa = collections.Counter(v for _, v, *_ in S.get('facharzt', []) if v)
+    if fa:
+        dv = {v: fa.get(v, 0) / bv[v] for v in WOHNVIERTEL if bv.get(v)}; E['facharzt_je_1000'] = {v: round(1000 * x, 2) for v, x in dv.items()}
+        hoeher = [v for v in dv if v != 'Altstadt' and dv[v] >= dv.get('Altstadt', 0)]
+        if hoeher: E['befunde'].append('facharzt: Altstadt nicht am dichtesten (SB10) – %s gleich oder dichter' % ', '.join(hoeher))
     # Telefonzellen ohne Halteplatz bis 40 m
     HP = halteplaetze(D); zelle = collections.defaultdict(list)
     for p in HP: zelle[(int(p['x'] // 40), int(p['y'] // 40))].append(p)
@@ -319,27 +323,22 @@ def selbsttest(D):
         k = [l for l in d['W']['laeden'] if l['art'] == 'klamotten']; ids = {l['id'] for l in k[::2]}
         d['W']['laeden'] = [l for l in d['W']['laeden'] if l['id'] not in ids]
     prob('Bekleidung halbiert', kl_halb, 'klamotten:')
-    # AUSBAU-D Lauf 5: Fleischer, Optiker (Obergrenze genau am Grenzfall, LD17), Zahnärzte, Poliklinik
+    # AUSBAU-D Lauf 5: Fleischer, Zahnärzte, Poliklinik (Fassung 8b: Optiker nur gezählt – keine belegte Obergrenze, Prüfer N1/N2 Befund 14)
     def halb(art):
         def f(d):
             k = [l for l in d['W']['laeden'] if l['art'] == art]; ids = {l['id'] for l in k[::2]}
             d['W']['laeden'] = [l for l in d['W']['laeden'] if l['id'] not in ids]
         return f
     prob('Fleischer halbiert', halb('fleischer'), 'fleischer:')
-    bew_ = sum(h['bw'] for h in D['W']['haeuser']); omax = max(1, round(bew_ / SOLL['optiker']['je_max']))
-    def optiker(n):
-        def f(d):
-            o = [l for l in d['W']['laeden'] if l['art'] == 'optiker']; d['W']['laeden'] = [l for l in d['W']['laeden'] if l['art'] != 'optiker']
-            d['W']['laeden'] += [dict(o[k % len(o)], id='OPX%d' % k) for k in range(n)]
-        return f
-    prob('Optiker eins über der Obergrenze', optiker(omax + 1), 'optiker: %d Stellen, Obergrenze %d' % (omax + 1, omax))
-    D2 = __import__('copy').deepcopy(D); optiker(omax)(D2); E_ = messe(D2)
-    rot.append(('Optiker genau an der Obergrenze (kein Befund)', not any(b.startswith('optiker:') for b in E_['befunde']), [b for b in E_['befunde'] if b.startswith('optiker:')][:1]))
     def ohne(art):
         def f(d): d['AE']['praxen'] = [p_ for p_ in d['AE']['praxen'] if p_.get('art', 'arzt') != art]
         return f
     prob('Zahnärzte entfernt', ohne('zahnarzt'), 'zahnarzt: 0 Stellen')
     prob('Poliklinik entfernt', ohne('poliklinik'), 'poliklinik: 0 Stellen')
+    def fa_weg(d):                                       # Fachärzte der Altstadt in die Nordvorstadt → Altstadt nicht mehr am dichtesten
+        for p_ in d['AE']['praxen']:
+            if p_.get('art') == 'facharzt' and p_['viertel'] == 'Altstadt': p_['viertel'] = 'Nordvorstadt'
+    prob('Fachärzte der Altstadt verlegt', fa_weg, 'facharzt: Altstadt nicht am dichtesten')
     def zahn_weit(d):                                   # alle Zahnarztpraxen an einen Punkt → Weg-Befund
         z = [p_ for p_ in d['AE']['praxen'] if p_.get('art') == 'zahnarzt']
         for p_ in z: p_.update(haus=z[0]['haus'], x=z[0]['x'], y=z[0]['y']) if z else None

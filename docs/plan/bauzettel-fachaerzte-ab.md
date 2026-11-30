@@ -4,11 +4,12 @@ Auftrag `2026-11-30-0105-nacht-d`. System `stadtdesign`. Offener Punkt aus `kurz
 
 ## Was
 - `tools/karte3/aerzte_d.py` hängt an die 46 Hausarztpraxen (A01 …, unverändert) an:
-  - **Zahnarztpraxen** (`art: zahnarzt`, Z01 …): 1 je 1 560 Bewohner (wirtschaft.json, heute 81 942 → 53), nach Bewohnern auf die Viertel (größte Reste), im 1. Obergeschoss eines Wohnhauses mit Tür an Haupt- oder Sammelstraße (bis 20 m von der Spur, wie Hausärzte), gierig nach dem Gewinn an Nähe, mindestens 80 m zur nächsten Zahnarztpraxis; in der Platte im Ärztehaus an der Ladenzeile.
-  - **Facharztpraxen** (`art: facharzt`, F01 …): 1 je 1 357 Bewohner (→ 60), davon 5 im Gesundheitszentrum, der Rest wie Zahnärzte (80 m zur nächsten Facharztpraxis).
-  - **Gesundheitszentrum** (`art: poliklinik`, P01): eins für die Stadt, am Rand des Krankenhausgeländes (Nordvorstadt), ohne Wohnhaus (Feld `haus: null`), mit 5 Fachärzten (`zentrum: P01`).
+  - **Zahnarztpraxen** (`art: zahnarzt`, Z01 …): 1 je 1 560 Bewohner (wirtschaft.json, Fassung 8: 81 842 → 52), nach Bewohnern auf die Viertel (größte Reste), im 1. Obergeschoss eines Wohnhauses mit Tür an Haupt- oder Sammelstraße (bis 20 m von der Spur, wie Hausärzte), gierig nach dem Gewinn an Nähe, mindestens 80 m zur nächsten Zahnarztpraxis; in der Platte im Ärztehaus an der Ladenzeile.
+  - **Facharztpraxen** (`art: facharzt`, F01 …): 1 je 1 357 Bewohner (→ 60), 30 % im Kern (Altstadt bis 300 m um den Markt, jedes Wohnhaus, nächst dem Markt, 50 m Abstand; WD42), der Rest wie Zahnärzte (80 m zur nächsten Facharztpraxis; sind die Haupt-/Sammelstraßen voll, jedes Wohnhaus des Viertels).
+  - **Fassung 8b (zweiter Prüfer):** Praxen verschiedener Art mindestens 50 m auseinander, ein Haus eine Praxis, Platte höchstens 4 je Haus (WD41).
+  - **Gesundheitszentrum** (`art: poliklinik`, P01): eins für die Stadt, an der Zufahrt des Krankenhauses (Mitte der Nordseite an der Plattenstraße, `lage.json` „Hauptzufahrt Plattenstraße“), ohne Wohnhaus (Feld `haus: null`), mit 5 angestellten Ärzten zusätzlich zu den Praxen (Feld `aerzte`, Fachrichtungen offen; WD40).
   - Ein Haus trägt höchstens eine Praxis (außer dem Ärztehaus der Platte).
-- `pruef_versorgung.py` misst `zahnarzt` (Untergrenze 1 je 1 560, Ziel 1 je 1 370, 90 % höchstens 1 000 m), `facharzt` (1 je 1 357, Ziel 1 je 1 225, kein Weg – Fachärzte sucht man gezielt auf), `poliklinik` (1 je 84 000); Selbsttest „Zahnärzte entfernt“, „Zahnärzte an eine Stelle“, „Poliklinik entfernt“.
+- `pruef_versorgung.py` misst `zahnarzt` (Richtwert 1 je 1 560, 90 % höchstens 1 000 m), `facharzt` (Richtwert 1 je 1 357, kein Weg – Fachärzte sucht man gezielt auf; dazu „Altstadt am dichtesten“, SB10), `poliklinik` (1 je 84 000); Selbsttest „Zahnärzte entfernt“, „Zahnärzte an eine Stelle“, „Poliklinik entfernt“, „Fachärzte der Altstadt verlegt“.
 
 ## Was nicht
 Keine Läden, kein Umbau von Häusern (das Gesundheitszentrum als eigenes Gebäude ist ein Auftrag für den Karten-Chat), keine Fachrichtungen (keine Verteilung von 1996 gelesen), kein Kern liest die Datei, keine Namen.
@@ -29,6 +30,9 @@ Keine Läden, kein Umbau von Häusern (das Gesundheitszentrum als eigenes Gebäu
 ## Annahmen (vor dem Bau an den Daten geprüft)
 1. Kein Kern liest `aerzte-d.json` – geprüft mit `grep -rln "aerzte-d" src tools test` (nur `aerzte_d.py`, `pruef_versorgung.py`, `haeuser_probe.py`/Probe).
 2. Eine Praxis je Zahnarzt und je Facharzt (eigene Wahl wie WD22) – Gemeinschaftspraxen unberücksichtigt; die Zahl der Praxen ist damit eher zu hoch, die Zahl der Häuser mit Praxis passt grob.
-3. Brandenburg 2000 statt 1996 für Praxen in freier Praxis: 1996 lag die Zahl der Niedergelassenen im Osten eher etwas tiefer (Niederlassungswelle 1991–1993 abgeschlossen) – Untergrenze trägt.
-4. Gesundheitszentrum am Krankenhaus: viele Polikliniken waren Krankenhäusern angegliedert – **nicht belegt, eigene Wahl WD40**; die Lage am Krankenhausgelände der Nordvorstadt braucht kein Wohnhaus.
+3. Brandenburg 2000 statt 1996 für Praxen in freier Praxis: ob 1996 mehr oder weniger niedergelassen waren, ist nicht belegt (Fassung 8 nannte die Zahl irrtümlich eine Untergrenze – zweiter Prüfer Befund 11); sie gilt als Richtwert (WD39). Die 1 854 berufstätigen Zahnärzte 1996 schließen Angestellte ein und sind nur Vergleich (Befund 12).
+4. Gesundheitszentrum am Krankenhaus: viele Polikliniken waren Krankenhäusern angegliedert – **nicht belegt, eigene Wahl WD40**; die Lage an der Zufahrt braucht kein Wohnhaus. Fassung 8 nahm den Gehwegpunkt mit der kleinsten Nummer, weil 44 Punkte innerhalb des Geländes alle Abstand 0 hatten (Befund 4) – jetzt Mitte der Nordseite.
 5. Es gibt genug Wohnhäuser an Haupt- und Sammelstraßen ohne Praxis (46 belegt) – nach dem Bau gezählt (`nicht_gesetzt` in der Datei).
+
+## Zweiter Prüfer (N1 und N2 zusammen, 30.11., 01:2x, Fassung 8) und Behebung (Fassung 8b)
+17 Befunde, „Baureif: nein“ (Wortlaut im Auftrag, Feld `pruefer_n1n2`). N2: 1 (Dreiergruppen) → WD41, keine Praxis anderer Art unter 50 m (vorher Median 27 m); 2 (Perlenketten an den Grenzstraßen der Nordvorstadt) – Folge der Lage der Haupt- und Sammelstraßen; gemindert durch den Kernanteil und den Rückfall auf Wohnstraßen, sonst offen mit Grund im Kurzstand; 3 (11 Praxen in einem Haus der Platte) → höchstens 4 je Haus; 4 (Gesundheitszentrum zufällig) → Zufahrt Plattenstraße; 6 (SB10 fehlt) → WD42 und Prüfung; 9 → WD38–WD42 geschrieben; 11, 12 → Richtwert, Vergleichszahl; 13 → angestellte Ärzte zusätzlich; 16 → Bewohnerzahl berichtigt.

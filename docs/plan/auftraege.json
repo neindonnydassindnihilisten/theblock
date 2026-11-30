@@ -27349,7 +27349,8 @@
     "f4": "pruef_versorgung.py (neu: fleischer, buchladen, optiker mit Obergrenze, zahnarzt, facharzt, poliklinik; Selbsttest mit Grenzfall Optiker), pruef_laeden.py, pruef_d_gleich.py, mess_kaufkraft_d.cjs. Ausgangswert 01:0x: 6 Befunde (Grundschulen, Fleischer 13/15, Zahnärzte 0/52, Fachärzte 0/60, Poliklinik 0/1, Eckladen Ostvorstadt 3/4) – art/karte3/probe-versorgung/versorgung-lauf5-ausgangswert.txt.",
     "f5": "Sprungpunkte der Probe „Test: Stadt – Fleischer [Platzhalter] (neu)“, „Test: Stadt – Zahnarzt/Facharzt/Poliklinik (Daten)“; Planbild der Stellen.",
     "f6": "Kleinster Schritt: N1 (Fleischer) allein mit Kette und Kernen, dann N2 (nur aerzte_d.py). Nicht angefasst: Bäcker, Bestand, Formen, Netze, Grundstücke, Kerne, Immobilien (Spur A), Namen."
-   }
+   },
+   "pruefer_n1n2": "Zweiter Prüfer (Subagent, 30.11., 01:2x, über Fassung 8, N1 und N2 zusammen; Vorlage pruefer-vorlage.md): 17 Befunde, „Baureif: nein“. 1 Ärzte als Dreiergruppe (47/52 Zahnärzte < 100 m vom Hausarzt, Median 27 m); 2 Hälfte der Praxen der Nordvorstadt an den Grenzstraßen (32/59); 3 Haus T2812_3 mit 11 Praxen; 4 Gesundheitszentrum am Punkt mit kleinster Nummer statt Zufahrt; 5 neue Fleischer kleben an Bank/Supermarkt (L488–L491); 6 SB10 fehlt bei Fachärzten; 7 keine Fleischer an Ecken, 150-m-Verbot um Eckläden nur eigene Wahl; 8 Bahnhofsviertel ohne Fleischer; 9 WD38/WD40 fehlen in wahlen-d.md; 10 Untergrenze (Handel) und Ziel (Handwerk) zählen getrennte Gruppen; 11 Annahme 3 verdreht (2000 als Untergrenze); 12 Ziel 1 370 zählt Angestellte; 13 GZ-Ärzte angestellt, nicht von freier Praxis abziehen; 14 Optiker-Obergrenze unbelegt; 15 Vorbehalt Texterkennung fehlt in pruef_versorgung; 16 Bewohnerzahl 81 942 statt 81 842; 17 Planbild gegen f9005ac statt 7b. Behebung Fassung 8b: 1, 3, 4, 6, 9–17 behoben; 2, 5, 7, 8 offen mit Grund (Kurzstand)."
   }
  ]
 }
