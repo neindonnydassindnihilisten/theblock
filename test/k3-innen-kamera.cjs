@@ -118,6 +118,8 @@ let faelle = 0, frei = 0, niedrig = 0, tuer = 0, empore = 0, empore_geh = 0;
         prev0 = e0; prev1 = e1;
         const inW = e => wand.some(w => e[1] >= w.y0 && e[1] <= w.y1 && polyAbst(e[0], e[2], w.p) < SOLL.nahebene - 1e-6) || plattenAbst(r, e[0], e[2], e[1]) < SOLL.nahebene - 1e-6;
         if (inW(e0)) vorher++;      // die Kamera des Motors selbst (ohne Heben) – nur gezählt; Fehler ist nur, was das Heben verursacht
+        // Lauf 3 (zweiter Prüfer Befund 1): gehoben auch im Umriss und ohne Wand zwischen Kamera und Kopf (eigene Rechnung)
+        if (out && (!imPoly(e1[0], e1[2], r.umriss) || (() => { for (let u = .05; u < .95; u += .05) { const px = e1[0] + (x - e1[0]) * u, pz = e1[2] + (z - e1[2]) * u, py = e1[1] + (kopf[1] - e1[1]) * u; if (wand.some(w => w.art === 'wand' && py >= w.y0 && py <= w.y1 && imPoly(px, pz, w.p))) return true; } return false; })())) { if (f.length < 30) f.push(r.id + ': gehobene Kamera im Lauf außerhalb oder hinter einer Wand (' + e1.map(v => v.toFixed(2)).join(' | ') + ')'); }
         if (out && inW(e1)) { if (f.length < 30) f.push(r.id + ': gehobene Kamera im Lauf ' + (l.treppe ? 'Treppe' : 'rückwärts') + ' in Wand oder Empore bei (' + e1.map(v => v.toFixed(2)).join(' | ') + ')' + (inW(e0) ? ' (ungehoben auch)' : '')); }
         if (k === N + NR) { const zn = W.kameraNah(e0, kopf, sh.r), soll = zn ? zn.eye : e0; if (Math.hypot(e1[0] - soll[0], e1[1] - soll[1], e1[2] - soll[2]) > .01) f.push(r.id + ': nach ' + SOLL.ruhe + ' s Stand ' + Math.hypot(e1[0] - soll[0], e1[1] - soll[1], e1[2] - soll[2]).toFixed(2) + ' m neben dem Ziel'); else ruhig++; } }
       if (n > 5) laeufe++; } }
