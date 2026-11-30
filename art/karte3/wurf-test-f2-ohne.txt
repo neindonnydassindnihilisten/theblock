@@ -1,0 +1,3 @@
+=== Prüfung Wurfwaffen (test/k3-wurf.cjs) ===
+  ✔ W1 Waffen, Besitz, Stückzahl – drei Wurfwaffen mit allen Zahlen; 7 falsche Aufrufe ändern nichts; Stückzahl bis max; letztes Stück → aus Inventar und Hand; Festnahme und Tod: weg; Art ohne Stück nicht wählbar; ohne Inventar nichts
+  ✔ W2 Eine Hand – Wurf ↔ Schuss ↔ Nahkampf in beiden Richtungen, auch über waehle des Wurfs; Schlag und Schuss mit Wurfwaffe abgelehnt ohne Spur; Wurf zu Wurf

@@ -3,8 +3,8 @@
 // Jede Zahl aus REGELN hat eine Zeile (F70, F71); dazu jede Regel des Bauzettels als Verhaltensfehler. Als gleichwertig nicht aufgenommen: am Ende begründet (F72a).
 const K = 'src/k3/wurf.js';
 const Z = {
-  flasche: "flasche: { reich_m: 15, takt_s: 0.8, kg: 0.9, preis_dm: 1.5, max: 6, art: 'schlag', treffer: 15 }",
-  molli: "molli: { reich_m: 20, takt_s: 1.0, kg: 0.9, preis_dm: 5, max: 8, art: 'schuss', treffer: 25, feuer_m: 2.5, feuer_s: 8, brand: 10, brand_s: 1 }",
+  flasche: "flasche: { reich_m: 15, takt_s: 0.8, kg: 0.9, preis_dm: 1.5, max: 6, art: 'schlag', treffer: 20 }",
+  molli: "molli: { reich_m: 15, takt_s: 1.0, kg: 0.9, preis_dm: 5, max: 8, art: 'schuss', treffer: 25, feuer_m: 2.5, feuer_s: 8, brand: 10, brand_s: 1, koerper_s: 3 }",
   granate: "granate: { reich_m: 25, takt_s: 1.0, kg: 0.6, preis_dm: 150, max: 8, art: 'schuss', zuender_s: 3, voll_m: 3, aus_m: 8, schaden: 100 }",
   allg: "treffer_m: 1, flug_v: 15, streu: 0.05, ohne_ziel_m: 10, wand_schritt_m: 0.5, kegel_grad: 10, laden_m: 3,",
   ereig: "ereignis_m: 150, wurf_m: 30, ereignis_s: 60"
@@ -13,8 +13,8 @@ const zahl = (name, zeile, alt, neu) => ['W1 ' + name, K, Z[zeile], Z[zeile].rep
 module.exports = [
   // ---------- Zahlen aus REGELN (je eine Seite; W1 vergleicht alle mit der eigenen Tabelle, die Verhaltensfälle danach) ----------
   zahl('Flasche Reichweite 16', 'flasche', 'reich_m: 15', 'reich_m: 16'), zahl('Flasche Takt 0,7', 'flasche', 'takt_s: 0.8', 'takt_s: 0.7'), zahl('Flasche 1,0 kg', 'flasche', 'kg: 0.9', 'kg: 1.0'),
-  zahl('Flasche 1,60 DM', 'flasche', 'preis_dm: 1.5', 'preis_dm: 1.6'), zahl('Flasche max 7', 'flasche', 'max: 6', 'max: 7'), zahl('Flasche als Schuss', 'flasche', "art: 'schlag'", "art: 'schuss'"), zahl('Flasche 14 Punkte', 'flasche', 'treffer: 15', 'treffer: 14'),
-  zahl('Molli Reichweite 19', 'molli', 'reich_m: 20', 'reich_m: 19'), zahl('Molli Takt 1,1', 'molli', 'takt_s: 1.0', 'takt_s: 1.1'), zahl('Molli 0,8 kg', 'molli', 'kg: 0.9', 'kg: 0.8'), zahl('Molli 6 DM', 'molli', 'preis_dm: 5', 'preis_dm: 6'),
+  zahl('Flasche 1,60 DM', 'flasche', 'preis_dm: 1.5', 'preis_dm: 1.6'), zahl('Flasche max 7', 'flasche', 'max: 6', 'max: 7'), zahl('Flasche als Schuss', 'flasche', "art: 'schlag'", "art: 'schuss'"), zahl('Flasche 19 Punkte', 'flasche', 'treffer: 20', 'treffer: 19'),
+  zahl('Molli Reichweite 16', 'molli', 'reich_m: 15', 'reich_m: 16'), zahl('Weiterbrennen 2 s', 'molli', 'koerper_s: 3', 'koerper_s: 2'), zahl('Molli Takt 1,1', 'molli', 'takt_s: 1.0', 'takt_s: 1.1'), zahl('Molli 0,8 kg', 'molli', 'kg: 0.9', 'kg: 0.8'), zahl('Molli 6 DM', 'molli', 'preis_dm: 5', 'preis_dm: 6'),
   zahl('Molli max 9', 'molli', 'max: 8', 'max: 9'), zahl('Molli direkt 24', 'molli', 'treffer: 25', 'treffer: 24'), zahl('Feuer 2,4 m', 'molli', 'feuer_m: 2.5', 'feuer_m: 2.4'), zahl('Feuer 9 s', 'molli', 'feuer_s: 8', 'feuer_s: 9'),
   zahl('Brand 11', 'molli', 'brand: 10', 'brand: 11'), zahl('Brand-Takt 0,9', 'molli', 'brand_s: 1', 'brand_s: 0.9'),
   zahl('Granate Reichweite 26', 'granate', 'reich_m: 25', 'reich_m: 26'), zahl('Granate Takt 0,9', 'granate', 'takt_s: 1.0', 'takt_s: 0.9'), zahl('Granate 0,5 kg', 'granate', 'kg: 0.6', 'kg: 0.5'), zahl('Granate 140 DM', 'granate', 'preis_dm: 150', 'preis_dm: 140'),
@@ -58,9 +58,9 @@ module.exports = [
   ['W10 Zufall der Welt', K, "r = this.zufall.zahl() * this.R.streu * d0", "r = Math.random() * this.R.streu * d0"],
   ['W4 Flug doppelt so schnell', K, "bis: this.echt + d / this.R.flug_v,", "bis: this.echt + d / this.R.flug_v / 2,"],
   ['W4 Flug eine Runde später', K, "if (!f.gelandet && this.echt >= f.bis - 1e-9)", "if (!f.gelandet && this.echt >= f.bis + 0.02)"],
-  ['W4 Flasche weiter Radius', K, "this.um(f.x, f.y, this.R.treffer_m, ['steht', 'boden'])", "this.um(f.x, f.y, this.R.treffer_m + 0.1, ['steht', 'boden'])"],
-  ['W4 Flasche auch Liegende', K, "this.um(f.x, f.y, this.R.treffer_m, ['steht', 'boden'])", "this.um(f.x, f.y, this.R.treffer_m, null)"],
-  ['W4 Flasche der Erste statt der Nächste', K, "['steht', 'boden'])) if (!b || x.d < b.d - 1e-9) b = x;", "['steht', 'boden'])) if (!b) b = x;"],
+  ['W4 Flasche weiter Radius', K, "this.um(f.x, f.y, this.R.treffer_m, ['steht'])", "this.um(f.x, f.y, this.R.treffer_m + 0.1, ['steht'])"],
+  ['W4 Flasche auch Liegende', K, "this.um(f.x, f.y, this.R.treffer_m, ['steht'])", "this.um(f.x, f.y, this.R.treffer_m, null)"],
+  ['W4 Flasche der Erste statt der Nächste', K, "['steht'])) if (!b || x.d < b.d - 1e-9) b = x;", "['steht'])) if (!b) b = x;"],
   ['W4 Flasche Gegenschlag aus der Ferne', K, "const r = this.K.verletze(b.m, W.treffer, { art: W.art, waffe: f.w, d: 0 }); if (r && r.ok) this.z.treffer++; }\n        return;", "const r = this.K.verletze(b.m, W.treffer, { art: W.art, waffe: f.w, d: 15 }); if (r && r.ok) this.z.treffer++; }\n        return;"],
   ['W4 Flasche trifft nie', K, "if (b) { const r = this.K.verletze(b.m, W.treffer, { art: W.art, waffe: f.w, d: 0 }); if (r && r.ok) this.z.treffer++; }\n        return;", "return;"],
   ['W4 Flasche durch die Wand', K, "if (d > R + 1e-9 || !this.N.frei(x, y, q.x, q.y)) continue; L.push", "if (d > R + 1e-9) continue; L.push"],
@@ -68,23 +68,31 @@ module.exports = [
   ['W5 Molli direkt weiter', K, "for (const x of this.um(f.x, f.y, this.R.treffer_m)) if", "for (const x of this.um(f.x, f.y, this.R.treffer_m + 0.6)) if"],
   ['W5 Molli ohne direkten Treffer', K, "let k = 0; if (b) { const r = this.K.verletze(b.m, W.treffer,", "let k = 0; if (false) { const r = this.K.verletze(b.m, W.treffer,"],
   ['W5 Feuer eine Sekunde länger', K, "bis: this.echt + W.feuer_s, naechster", "bis: this.echt + W.feuer_s + 1, naechster"],
-  ['W5 erster Brand sofort', K, "naechster: this.echt + W.brand_s });", "naechster: this.echt });"],
+  ['W5 erster Brand sofort', K, "bis: this.echt + W.feuer_s, naechster: this.echt + W.brand_s });", "bis: this.echt + W.feuer_s, naechster: this.echt });"],
   ['W5 Brand weiter', K, "for (const x of this.um(F.x, F.y, W.feuer_m))", "for (const x of this.um(F.x, F.y, W.feuer_m + 0.1))"],
-  ['W5 Brand ohne Leute', K, "{ const r = this.K.verletze(x.m, W.brand, { art: W.art, waffe: 'molli', d: 0 }); if (r && r.ok) this.z.brand_treffer++; }", "{ }"],
-  ['W5 Brand ohne Spieler', K, "if (this.spieler_in(F.x, F.y, W.feuer_m) !== null) this.spieler_schaden(W.brand, 'molli');", ""],
+  ['W5 Brand ohne Leute', K, "const r = this.K.verletze(x.m, W.brand, { art: W.art, waffe: 'molli', d: 0 }); if (r && r.ok) this.z.brand_treffer++; }\n      if (this.spieler_in(F.x", "}\n      if (this.spieler_in(F.x"],
+  ['W5 Feuer doppelt an Brennenden', K, "const neu = !this.brennt.has(x.m.nr); this.entzuende(x.m); if (!neu) continue;", "this.entzuende(x.m);"],
+  ['W5 Weiterbrennen ohne Verlängerung', K, "if (B) { B.bis = Math.max(B.bis, this.echt + W.koerper_s); return false; }", "if (B) return false;"],
+  ['W5 kein Weiterbrennen am Körper', K, "      this.koerper();\n", ""],
+  ['W5 direkt getroffen fängt kein Feuer', K, "if (r && r.ok) { this.z.treffer++; k++; this.entzuende(b.m); } }", "if (r && r.ok) { this.z.treffer++; k++; } }"],
+  ['W5 Spieler brennt nicht weiter', K, "else { this.sp_brennt = { bis: this.echt + W.koerper_s, naechster: this.echt + W.brand_s }; this.spieler_schaden(W.brand, 'molli'); } }", "else { this.spieler_schaden(W.brand, 'molli'); } }"],
+  ['W5 Spieler im Auto brennt weiter', K, "if ((this.L && this.L.gesperrt()) || this.im_auto()) { this.sp_brennt = null; return; }", "if (this.L && this.L.gesperrt()) { this.sp_brennt = null; return; }"],
+  ['W5 Spieler-Feuer ohne Verlängerung', K, "if (this.sp_brennt) this.sp_brennt.bis = Math.max(this.sp_brennt.bis, this.echt + W.koerper_s);", "if (this.sp_brennt) { }"],
+  ['W5 Körper-Takt eine Runde früher', K, "while (B.naechster <= B.bis + 1e-9 && this.echt >= B.naechster - 1e-9)", "while (B.naechster <= B.bis + 1e-9 && this.echt >= B.naechster - 0.04)"],
+  ['W10 Zustand ohne Brennende', K, "a.push(this.brennt.size); for (const [nr, B] of this.brennt) a.push(nr, r3(B.bis), r3(B.naechster));", ""],
+  ['W5 Brand ohne Spieler', K, "if (this.spieler_in(F.x, F.y, W.feuer_m) !== null) {", "if (false) {"],
   ['W5 Feuer bleibt in der Liste', K, "if (F.naechster <= F.bis + 1e-9) F2.push(F); }", "F2.push(F); }"],
   ['W5 Spieler weiter', K, "return d <= R + 1e-9 && !this.im_auto()", "return d <= R + 0.1 && !this.im_auto()"],
   ['W4 Flug bleibt in der Liste', K, "if (f.gelandet && f.zuendet === null) continue;", ""],
   // ---------- Granate ----------
   ['W6 Zünder ab dem Aufschlag', K, "zuendet: W.zuender_s ? this.echt + W.zuender_s : null", "zuendet: W.zuender_s ? this.echt + W.zuender_s + d / this.R.flug_v : null"],
-  ['W6 voll nur unter 3 m', K, "d <= W.voll_m + 1e-9 ? W.schaden", "d < W.voll_m - 1e-9 ? W.schaden"],
   ['W6 Abfall falsch', K, "(W.aus_m - d) / (W.aus_m - W.voll_m)", "(W.aus_m - d) / W.aus_m"],
   ['W6 Abfall abgeschnitten', K, "Math.round(W.schaden * (W.aus_m - d) / (W.aus_m - W.voll_m))", "Math.floor(W.schaden * (W.aus_m - d) / (W.aus_m - W.voll_m))"],
   ['W6 explodiert jede Runde', K, "this.explodiere(f); continue; }", "this.explodiere(f); }"],
   ['W6 Granate ohne Spieler', K, "const ds = this.spieler_in(f.x, f.y, W.aus_m); if (ds !== null) this.spieler_schaden(n_(ds), 'granate');", ""],
   ['W6 Spieler im Auto getroffen', K, "d <= R + 1e-9 && !this.im_auto() && this.N.frei(x, y, s.x, s.y)", "d <= R + 1e-9 && this.N.frei(x, y, s.x, s.y)"],
   ['W6 Spieler durch die Wand', K, "d <= R + 1e-9 && !this.im_auto() && this.N.frei(x, y, s.x, s.y)", "d <= R + 1e-9 && !this.im_auto()"],
-  ['W6 Granate nur Stehende', K, "for (const x of this.um(f.x, f.y, W.aus_m)) {", "for (const x of this.um(f.x, f.y, W.aus_m, ['steht', 'boden'])) {"],
+  ['W6 Granate nur Stehende', K, "for (const x of this.um(f.x, f.y, W.aus_m)) {", "for (const x of this.um(f.x, f.y, W.aus_m, ['steht'])) {"],
   ['W6 Granate trifft als Schlag', K, "{ art: W.art, waffe: 'granate', d: 0 }", "{ art: 'schlag', waffe: 'granate', d: 0 }"],
   // ---------- Ereignisse ----------
   ['W7 Wurf-Ereignis am Aufschlag', K, "this.melde('wurf', s.x, s.y,", "this.melde('wurf', P.x, P.y,"],
@@ -120,10 +128,29 @@ module.exports = [
   ['W10 Zustand ohne Feuer-Takt', K, "a.push(r3(F.x), r3(F.y), r3(F.bis), r3(F.naechster));", "a.push(r3(F.x), r3(F.y), r3(F.bis));"],
   ['W10 Zustand ohne Hand', K, "const r3 = v => (Number.isFinite(v) ? Math.round(v * 1000) / 1000 : -1), z = this.z, a = [WAFFEN.indexOf(this.w), r3(this.echt)", "const r3 = v => (Number.isFinite(v) ? Math.round(v * 1000) / 1000 : -1), z = this.z, a = [r3(this.echt)"],
   ['W10 Zustand ohne Stückzahl', K, "for (const [w, k] of this.n) a.push(WAFFEN.indexOf(w), k);", ""],
+  ['W11 v1 Streuung immer nach Osten (Richtung fest)', K, "a = this.zufall.zahl() * 2 * Math.PI;", "a = this.zufall.zahl() * 0;"],
+  ['W11 v2 Streuung fest 0,5 m statt 5 % der Weite', K, "r = this.zufall.zahl() * this.R.streu * d0", "r = this.zufall.zahl() * this.R.streu * this.R.ohne_ziel_m"],
+  ['W11 v3 Kauf-Höchstwert der Flasche (6) für alle', K, "if (this.stueck(w) >= W.max) return this.nein('voll');", "if (this.stueck(w) >= this.R.waffen.flasche.max) return this.nein('voll');"],
+  ['W11 v4 Molli-Direkttreffer als Schlag', K, "let k = 0; if (b) { const r = this.K.verletze(b.m, W.treffer, { art: W.art,", "let k = 0; if (b) { const r = this.K.verletze(b.m, W.treffer, { art: 'schlag',"],
+  ['W11 v5 Molli direkt: der Erste (kleinste Nr.) statt der Nächste', K, "for (const x of this.um(f.x, f.y, this.R.treffer_m)) if (!b || x.d < b.d - 1e-9) b = x;", "for (const x of this.um(f.x, f.y, this.R.treffer_m)) if (!b) b = x;"],
+  ['W11 v7 Kein Ereignis waffe_gekauft beim Händler', K, "this.melde('waffe_gekauft', H.x, H.y,", "if (!H.unter_der_hand) this.melde('waffe_gekauft', H.x, H.y,"],
+  ['W11 v8 Feuer-Ereignis getroffen immer 0', K, "this.melde('feuer', f.x, f.y, { waffe: f.w, getroffen: k });", "this.melde('feuer', f.x, f.y, { waffe: f.w, getroffen: 0 });"],
+  ['W11 v9 Molli-schuss-Ereignis getroffen immer true', K, "{ waffe: f.w, ziel: 0, getroffen: k > 0 }", "{ waffe: f.w, ziel: 0, getroffen: true }"],
+  ['W11 v10 Gewichtsgrenze beim Kauf rechnet mit 0,6 kg (Granate) für jede Waffe', K, "this.I.gramm() + g(W.kg) > g(this.I.R.max_kg)", "this.I.gramm() + g(this.R.waffen.granate.kg) > g(this.I.R.max_kg)"],
+  ['W11 v11 Ohne Wirtschaft: Samstag zählt als Werktag', K, "return w < 5 ? 'werktag'", "return w < 6 ? 'werktag'"],
+  ['W11 v12 Wurfwaffe wechseln setzt den Takt zurück', K, "this.S.waehle('faust'); this.w = w;", "this.S.waehle('faust'); this.w = w; this.frei_ab = 0;"],
+  ['W11 v13 Molli-Aufschlag trifft auch den Spieler bis 1 m mit 25', K, "this.feuer.push({ x: f.x, y: f.y, bis: this.echt + W.feuer_s,", "{ const ds = this.spieler_in(f.x, f.y, this.R.treffer_m); if (ds !== null) this.spieler_schaden(W.treffer, 'molli'); }\n        this.feuer.push({ x: f.x, y: f.y, bis: this.echt + W.feuer_s,"],
+  ['W11 v14 Molli lenkt auf den Ort des Ziels beim Aufschlag (folgt dem Ziel)', K, "if (f.w === 'molli') {\n", "if (f.w === 'molli') {\n        if (f.ziel) { const zm = this.F.leute.find(x => x.nr === f.ziel); if (zm) { const zq = this.F.lage(zm); f.x = zq.x; f.y = zq.y; } }\n"],
+  ['W11 v15 Granate wandert mit dem Ziel bis zur Explosion', K, "const W = this.R.waffen.granate, n_ =", "if (f.ziel) { const zm = this.F.leute.find(x => x.nr === f.ziel); if (zm) { const zq = this.F.lage(zm); f.x = zq.x; f.y = zq.y; } }\n      const W = this.R.waffen.granate, n_ ="],
+  ['W11 v16 Wurf-Ereignis meldet nie das Ziel', K, "{ waffe: w, x: P.x, y: P.y, ziel: Z ? Z.m.nr : 0 }", "{ waffe: w, x: P.x, y: P.y, ziel: 0 }"],
+  ['W11 v17 Kauf zählt nur sauberes Bargeld', K, "if (!B || B.s + B.w < pf) return this.nein('kein_geld');", "if (!B || B.s < pf) return this.nein('kein_geld');"],
+  ['W11 v18 Kegel gilt erst ab 2 m (Läufer hinter dem Spieler wird Ziel)', K, "if (d > 1e-6) { let a = Math.atan2(dy, dx) - s.blick;", "if (d > 2) { let a = Math.atan2(dy, dx) - s.blick;"],
   ['W10 Zustand ohne Würfe', K, "return a.concat([z.wuerfe, z.treffer,", "return a.concat([z.treffer,"]
 ];
 // Gleichwertig, ohne Zeile (F72a): (1) weg() lässt this.w stehen – hand() fragt besitzt() und gibt dann null, schritt() räumt auf; kein Ablauf sieht den Unterschied.
 // (2) schritt() ohne „|| this.S.hand()“ – die Hülle um S.waehle räumt die Hand schon beim Wählen; ein anderer Weg, eine Schusswaffe in die Hand zu nehmen, gibt es nicht.
 // (3) Granate „0 bei aus_m“ mit „>“ statt „>=“ – an der Grenze ergibt die Formel ohnehin 0 Punkte, und unter 1 Punkt trifft nichts.
 // (4) um() ohne den Ausschluss der Toten – verletze() lehnt Tote ab (Grund „liegt“), es zählt kein Treffer.
+// (6) Granate voller Schaden „< voll_m“ statt „<= voll_m“ (Fassung 1, grün) – an der Grenze ergibt die Formel ebenfalls den vollen Schaden; die Kurve ist stetig.
+// (7) Variante v6 des zweiten Prüfers (Senke „entwickler“ statt „auswaerts“) – geld.js führt nur eine Summe, die Senke ist nicht messbar (wie C1 Befund 15, C3 v8).
 // (5) Selbstprüfung pruefe() – meldet nur Zustände, die der Kern selbst nicht erzeugt; eine Lücke dort bliebe nur bei einem zweiten Fehler sichtbar (Langlauf liest sie).

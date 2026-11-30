@@ -5,15 +5,17 @@
 // Eine Hand mit Nahkampf und Schuss: Hülle um K.hand_fern / K.lege_fern_weg und um S.waehle (in verknuepfe) – kein bestehender Kern wird geändert.
 // Vorbilder: GTA 3 bis V (Molotow, Granate; Explosion und Feuer als Ereignisse, verbindungen.md 1), Wunsch „Pfandflasche wird geworfen“ (erfahrungen.md 6), Ziel und Händler wie
 // schuss.js (C3). Altes Spiel nur als Erfahrung (Waffenliste, Stück je Packung). Kein Code aus alt/. Alle Zahlen: entschieden nach Vorschlag, 30.11., kippbar (Bauzettel Abschnitt 4).
+// Fassung 2 (30.11.2026, zweiter Prüfer, Bauzettel Abschnitt 6): Flasche 20 Punkte und nur an Stehenden; Molli bis 15 m wie die Flasche; wer Feuer fängt (direkt oder im Feuer),
+// brennt 3 s weiter – Läufer und Spieler, nicht doppelt mit dem Feuer am Boden (GTA 3 bis V: Getroffene brennen).
 (function (wurzel) {
   'use strict';
   const TAG = 86400;
   const REGELN = {
     // je Wurfwaffe: Reichweite (m), Takt (echte s), Gewicht (kg), Preis (DM je Stück), höchstens Stück, Art des Treffers, Treffer am Aufschlag (Punkte bis treffer_m);
-    // Molli: Feuer (Umkreis, Dauer, Punkte je Takt, Takt); Granate: Zünder ab dem Wurf, voller Schaden bis voll_m, linear auf 0 bei aus_m
+    // Molli: Feuer (Umkreis, Dauer, Punkte je Takt, Takt), wer Feuer fängt, brennt koerper_s weiter; Granate: Zünder ab dem Wurf, voller Schaden bis voll_m, linear auf 0 bei aus_m
     waffen: {
-      flasche: { reich_m: 15, takt_s: 0.8, kg: 0.9, preis_dm: 1.5, max: 6, art: 'schlag', treffer: 15 },
-      molli: { reich_m: 20, takt_s: 1.0, kg: 0.9, preis_dm: 5, max: 8, art: 'schuss', treffer: 25, feuer_m: 2.5, feuer_s: 8, brand: 10, brand_s: 1 },
+      flasche: { reich_m: 15, takt_s: 0.8, kg: 0.9, preis_dm: 1.5, max: 6, art: 'schlag', treffer: 20 },
+      molli: { reich_m: 15, takt_s: 1.0, kg: 0.9, preis_dm: 5, max: 8, art: 'schuss', treffer: 25, feuer_m: 2.5, feuer_s: 8, brand: 10, brand_s: 1, koerper_s: 3 },
       granate: { reich_m: 25, takt_s: 1.0, kg: 0.6, preis_dm: 150, max: 8, art: 'schuss', zuender_s: 3, voll_m: 3, aus_m: 8, schaden: 100 }
     },
     treffer_m: 1, flug_v: 15, streu: 0.05, ohne_ziel_m: 10, wand_schritt_m: 0.5, kegel_grad: 10, laden_m: 3,
@@ -32,6 +34,8 @@
       this.n = new Map();              // Wurfwaffe → Stück
       this.flug = [];                  // { w, x, y, bis, zuendet, ziel, gelandet }
       this.feuer = [];                 // { x, y, bis, naechster }
+      this.brennt = new Map();         // Läufer-Nummer → { bis, naechster } (brennt am Körper)
+      this.sp_brennt = null;           // der Spieler brennt: { bis, naechster }
       this.z = { wuerfe: 0, treffer: 0, explosionen: 0, feuer: 0, brand_treffer: 0, spieler_treffer: 0, gekauft: 0, abgewiesen: 0 };
     }
     verbinde(welt) { this.welt = welt; }
@@ -109,13 +113,13 @@
       const W = this.R.waffen[f.w];
       if (f.w === 'flasche') {
         // der nächste stehende Läufer bis treffer_m (bei gleichem Abstand die kleinere Nummer)
-        let b = null; for (const x of this.um(f.x, f.y, this.R.treffer_m, ['steht', 'boden'])) if (!b || x.d < b.d - 1e-9) b = x;
+        let b = null; for (const x of this.um(f.x, f.y, this.R.treffer_m, ['steht'])) if (!b || x.d < b.d - 1e-9) b = x;
         if (b) { const r = this.K.verletze(b.m, W.treffer, { art: W.art, waffe: f.w, d: 0 }); if (r && r.ok) this.z.treffer++; }
         return;
       }
       if (f.w === 'molli') {
         let b = null; for (const x of this.um(f.x, f.y, this.R.treffer_m)) if (!b || x.d < b.d - 1e-9) b = x;
-        let k = 0; if (b) { const r = this.K.verletze(b.m, W.treffer, { art: W.art, waffe: f.w, d: 0 }); if (r && r.ok) { this.z.treffer++; k++; } }
+        let k = 0; if (b) { const r = this.K.verletze(b.m, W.treffer, { art: W.art, waffe: f.w, d: 0 }); if (r && r.ok) { this.z.treffer++; k++; this.entzuende(b.m); } }
         this.feuer.push({ x: f.x, y: f.y, bis: this.echt + W.feuer_s, naechster: this.echt + W.brand_s }); this.z.feuer++;
         this.melde('schuss', f.x, f.y, { waffe: f.w, ziel: 0, getroffen: k > 0 }); this.melde('feuer', f.x, f.y, { waffe: f.w, getroffen: k });
       }
@@ -127,10 +131,26 @@
       this.z.explosionen++;
       this.melde('schuss', f.x, f.y, { waffe: 'granate', ziel: 0, getroffen: k > 0 }); this.melde('explosion', f.x, f.y, { waffe: 'granate', getroffen: k });
     }
+    // Feuer fangen: wer noch nicht brennt, nimmt jetzt einen Brand-Takt und brennt koerper_s weiter; wer schon brennt, brennt länger (kein zweiter Schaden in dieser Sekunde)
+    entzuende(m) { const W = this.R.waffen.molli, S = this.K.stand(m); if (S && S.lage === 'tot') return false; const B = this.brennt.get(m.nr);
+      if (B) { B.bis = Math.max(B.bis, this.echt + W.koerper_s); return false; } this.brennt.set(m.nr, { bis: this.echt + W.koerper_s, naechster: this.echt + W.brand_s }); return true; }
     brenne(F) {
       const W = this.R.waffen.molli;
-      for (const x of this.um(F.x, F.y, W.feuer_m)) { const r = this.K.verletze(x.m, W.brand, { art: W.art, waffe: 'molli', d: 0 }); if (r && r.ok) this.z.brand_treffer++; }
-      if (this.spieler_in(F.x, F.y, W.feuer_m) !== null) this.spieler_schaden(W.brand, 'molli');
+      for (const x of this.um(F.x, F.y, W.feuer_m)) { const neu = !this.brennt.has(x.m.nr); this.entzuende(x.m); if (!neu) continue;
+        const r = this.K.verletze(x.m, W.brand, { art: W.art, waffe: 'molli', d: 0 }); if (r && r.ok) this.z.brand_treffer++; }
+      if (this.spieler_in(F.x, F.y, W.feuer_m) !== null) { if (this.sp_brennt) this.sp_brennt.bis = Math.max(this.sp_brennt.bis, this.echt + W.koerper_s);
+        else { this.sp_brennt = { bis: this.echt + W.koerper_s, naechster: this.echt + W.brand_s }; this.spieler_schaden(W.brand, 'molli'); } }
+    }
+    // am Körper brennen: je Takt Brand-Schaden bis zum Ende; Tote und Verschwundene brennen nicht weiter; der Spieler nicht, solange Leben ihn sperrt oder er im Auto sitzt (LC3)
+    koerper() {
+      const W = this.R.waffen.molli, da = new Map(); for (const m of this.F.leute) da.set(m.nr, m);
+      for (const [nr, B] of [...this.brennt]) { const m = da.get(nr), S = m && this.K.stand(m); if (!m || (S && S.lage === 'tot')) { this.brennt.delete(nr); continue; }
+        while (B.naechster <= B.bis + 1e-9 && this.echt >= B.naechster - 1e-9) { const r = this.K.verletze(m, W.brand, { art: W.art, waffe: 'molli', d: 0 }); if (r && r.ok) this.z.brand_treffer++; B.naechster += W.brand_s; if (this.K.stand(m) && this.K.stand(m).lage === 'tot') break; }
+        if (B.naechster > B.bis + 1e-9 || (this.K.stand(m) && this.K.stand(m).lage === 'tot')) this.brennt.delete(nr); }
+      const P = this.sp_brennt; if (!P) return;
+      if ((this.L && this.L.gesperrt()) || this.im_auto()) { this.sp_brennt = null; return; }
+      while (P.naechster <= P.bis + 1e-9 && this.echt >= P.naechster - 1e-9) { this.spieler_schaden(W.brand, 'molli'); P.naechster += W.brand_s; if (this.L && this.L.gesperrt()) break; }
+      if (P.naechster > P.bis + 1e-9 || (this.L && this.L.gesperrt())) this.sp_brennt = null;
     }
     // ---------- Kauf ----------
     offen(H) {
@@ -180,6 +200,7 @@
       const F2 = [];
       for (const F of this.feuer) { while (F.naechster <= F.bis + 1e-9 && this.echt >= F.naechster - 1e-9) { this.brenne(F); F.naechster += this.R.waffen.molli.brand_s; } if (F.naechster <= F.bis + 1e-9) F2.push(F); }
       this.feuer = F2;
+      this.koerper();
     }
     // ---------- Auskunft ----------
     pruefe() {
@@ -188,6 +209,7 @@
       let leer = 0; if (I) for (const w of I.waffen) if (this.kennt(w) && !(this.n.get(w) > 0)) leer++;
       for (const f of this.flug) if ((f.zuendet !== null && this.echt > f.zuendet + 1) || (f.zuendet === null && this.echt > f.bis + 1)) alt++;
       for (const F of this.feuer) if (this.echt > F.bis + 1) alt++;
+      for (const B of this.brennt.values()) if (this.echt > B.bis + 1) alt++; if (this.sp_brennt && this.echt > this.sp_brennt.bis + 1) alt++;
       return { stueck_ausserhalb: aus, stueck_krumm: krumm, stueck_ohne_besitz: ohne, besitz_ohne_stueck: leer, hand_ohne_besitz: this.w && !this.besitzt(this.w) ? 1 : 0, wurf_ueberfaellig: alt };
     }
     zustand() {
@@ -195,6 +217,7 @@
       for (const [w, k] of this.n) a.push(WAFFEN.indexOf(w), k);
       for (const f of this.flug) a.push(WAFFEN.indexOf(f.w), r3(f.x), r3(f.y), r3(f.bis), f.zuendet === null ? -1 : r3(f.zuendet), f.ziel, f.gelandet ? 1 : 0);
       for (const F of this.feuer) a.push(r3(F.x), r3(F.y), r3(F.bis), r3(F.naechster));
+      a.push(this.brennt.size); for (const [nr, B] of this.brennt) a.push(nr, r3(B.bis), r3(B.naechster)); a.push(this.sp_brennt ? r3(this.sp_brennt.bis) : -1, this.sp_brennt ? r3(this.sp_brennt.naechster) : -1);
       return a.concat([z.wuerfe, z.treffer, z.explosionen, z.feuer, z.brand_treffer, z.spieler_treffer, z.gekauft]);
     }
   }

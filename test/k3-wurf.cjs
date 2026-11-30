@@ -13,12 +13,12 @@ const K3 = lade('fundament'), GM = lade('geld'), LM = lade('leben'), NK = lade('
 const A_ = process.argv, MUT = A_.includes('--mutation'), arg = n => (A_.includes(n) ? A_[A_.indexOf(n) + 1] : null);
 const KERN = arg('--kern') || path.join(ROOT, 'src/k3/wurf.js');
 const log = MUT ? () => {} : console.log;
-const PRUEF = ['W1 Waffen, Besitz, Stückzahl', 'W2 Eine Hand', 'W3 Werfen, Ziel, Sperren, Takt', 'W4 Flug und Pfandflasche', 'W5 Molli', 'W6 Granate', 'W7 Ereignisse', 'W8 Kauf', 'W9 Gewicht', 'W10 Zustände, Gleichlauf, Langlauf'];
+const PRUEF = ['W1 Waffen, Besitz, Stückzahl', 'W2 Eine Hand', 'W3 Werfen, Ziel, Sperren, Takt', 'W4 Flug und Pfandflasche', 'W5 Molli', 'W6 Granate', 'W7 Ereignisse', 'W8 Kauf', 'W9 Gewicht', 'W10 Zustände, Gleichlauf, Langlauf', 'W11 Befunde des zweiten Prüfers (Lauf 9)'];
 // ---------- Sollwerte aus dem Bauzettel, Abschnitt 4 (eigene Tabelle des Tests, F66) ----------
 const SOLL = {
   waffen: {
-    flasche: { reich: 15, takt: 0.8, kg: 0.9, preis: 1.5, max: 6, art: 'schlag', treffer: 15 },
-    molli: { reich: 20, takt: 1.0, kg: 0.9, preis: 5, max: 8, art: 'schuss', treffer: 25, feuer_m: 2.5, feuer_s: 8, brand: 10, brand_s: 1 },
+    flasche: { reich: 15, takt: 0.8, kg: 0.9, preis: 1.5, max: 6, art: 'schlag', treffer: 20 },
+    molli: { reich: 15, takt: 1.0, kg: 0.9, preis: 5, max: 8, art: 'schuss', treffer: 25, feuer_m: 2.5, feuer_s: 8, brand: 10, brand_s: 1, koerper_s: 3 },
     granate: { reich: 25, takt: 1.0, kg: 0.6, preis: 150, max: 8, art: 'schuss', zuender: 3, voll: 3, aus: 8, schaden: 100 }
   },
   treffer_m: 1, flug_v: 15, streu: 0.05, ohne_ziel: 10, kegel: 10, laden_m: 3,
@@ -81,6 +81,7 @@ function welt(o = {}) {
 }
 // festgehaltene Läufer: nach jeder Runde zurück an ihren Platz (sie fliehen sonst aus Feuer und Explosion – der Fall soll den Schaden genau messen)
 const schritte = (T, n) => { for (let i = 0; i < n; i++) { T.W.schritt(); for (const [m, p] of T.halt) { if (!T.F.leute.includes(m)) continue; T.N.r.delete(m.nr); m.v = 0; m.e = p.e; m.s = p.s; m.seite = p.seite; m.vor = p.vor; } } };
+const versetze = (T, m, ds) => { m.s += ds; const h = T.halt.find(x => x[0] === m); if (h) h[1].s = m.s; };
 const halte = (T, m) => T.halt.push([m, { e: m.e, s: m.s, seite: m.seite, vor: m.vor }]);
 const sp = T => T.W.spieler;
 const bar = T => { const B = T.G.stand('sp:bar'); return { s: B.s, w: B.w }; };
@@ -140,7 +141,7 @@ const geld = (T, s, w = 0) => { T.G.schoepfe('sp:bar', s, 's', 'entwickler'); if
 versuch(0, () => { (() => {
   const f = [], T = welt(), X = T.X;
   const namen = Object.keys(X.R.waffen).sort().join(','); if (namen !== WN.slice().sort().join(',')) f.push('Waffenliste ' + namen);
-  const feld = { reich: 'reich_m', takt: 'takt_s', kg: 'kg', preis: 'preis_dm', max: 'max', art: 'art', treffer: 'treffer', feuer_m: 'feuer_m', feuer_s: 'feuer_s', brand: 'brand', brand_s: 'brand_s', zuender: 'zuender_s', voll: 'voll_m', aus: 'aus_m', schaden: 'schaden' };
+  const feld = { reich: 'reich_m', takt: 'takt_s', kg: 'kg', preis: 'preis_dm', max: 'max', art: 'art', treffer: 'treffer', feuer_m: 'feuer_m', feuer_s: 'feuer_s', brand: 'brand', brand_s: 'brand_s', koerper_s: 'koerper_s', zuender: 'zuender_s', voll: 'voll_m', aus: 'aus_m', schaden: 'schaden' };
   for (const w of WN) for (const [k, v] of Object.entries(SOLL.waffen[w])) if (X.R.waffen[w][feld[k]] !== v) f.push(w + '.' + feld[k] + ' = ' + X.R.waffen[w][feld[k]] + ' statt ' + v);
   for (const [k, v] of [['treffer_m', SOLL.treffer_m], ['flug_v', SOLL.flug_v], ['streu', SOLL.streu], ['ohne_ziel_m', SOLL.ohne_ziel], ['kegel_grad', SOLL.kegel], ['laden_m', SOLL.laden_m]]) if (X.R[k] !== v) f.push(k + ' = ' + X.R[k] + ' statt ' + v);
   if (X.hand() !== null) f.push('Start mit Wurfwaffe in der Hand');
@@ -242,8 +243,11 @@ versuch(3, () => { (() => {
   // am Liegenden nichts; der stehende Zweite in Reichweite wird getroffen
   (() => { const T = welt({ genau: true }); gib(T, 'flasche', 2); const a = stell(T, { halt: true }); T.K.verletze(a, 100, { art: 'schlag' }); if (!st(T, a) || st(T, a).lage !== 'umgehauen') { f.push('Fall leer: nicht umgehauen'); return; }
     const qa = T.F.lage(a), r = lande(T, 'flasche', { x: qa.x, y: qa.y }), z0 = T.K.z.treffer; schritte(T, flug_r(r.d) + 1); if (T.K.z.treffer !== z0 || st(T, a).lage !== 'umgehauen') f.push('Flasche trifft den Liegenden'); })();
+  // umgestoßen am Boden (Lage „boden“): die Flasche trifft nur Stehende (Fassung 2)
+  (() => { const T = welt({ genau: true }); gib(T, 'flasche'); const a = stell(T, { halt: true }); T.K.verletze(a, 1, { art: 'schlag' }); const S = T.K.k.get(a.nr); S.lage = 'boden'; S.bis = T.K.echt + 30; const qa = T.F.lage(a), z0 = T.K.z.treffer;
+    const r = lande(T, 'flasche', { x: qa.x, y: qa.y }); schritte(T, flug_r(r.d) + 1); if (T.K.z.treffer !== z0) f.push('Flasche trifft den Umgestoßenen'); })();
   // zwei in Reichweite: der Nähere wird getroffen, nicht beide; liegt der Nähere, der stehende Zweite (0,8 m)
-  for (const liegt of [false, true]) { const T = welt({ genau: true }); gib(T, 'flasche'); const a = stell(T, { halt: true }), b = stell(T, { halt: true, kante: a.e, s: a.s + 0.8 }), qa = T.F.lage(a), qb = T.F.lage(b);
+  for (const liegt of [false, true]) { const T = welt({ genau: true }); gib(T, 'flasche'); const b = stell(T, { halt: true }), a = stell(T, { halt: true, kante: b.e, s: b.s - 0.8 }), qa = T.F.lage(a), qb = T.F.lage(b);
     if (!gleich(Math.hypot(qb.x - qa.x, qb.y - qa.y), 0.8, 0.01)) { f.push('Fall leer: b nicht 0,8 m'); continue; } if (liegt) T.K.verletze(a, 100, { art: 'schlag' });
     const kw = Math.atan2(qb.y - qa.y, qb.x - qa.x), r = lande(T, 'flasche', { x: qa.x, y: qa.y }, [kw, kw + Math.PI]); schritte(T, flug_r(r.d) + 1);
     const la = leben(T, a), lb = leben(T, b); if (liegt ? lb !== 100 - F.treffer : (la !== 100 - F.treffer || lb !== 100)) f.push('zwei in Reichweite (a liegt: ' + liegt + '): a ' + la + ', b ' + lb); }
@@ -263,22 +267,36 @@ versuch(3, () => { (() => {
 
 // ---------- W5 Molli ----------
 versuch(4, () => { (() => {
-  const f = [], M = SOLL.waffen.molli, ticks = M.feuer_s / M.brand_s;
-  // direkt 25 beim Aufschlag, dann jede Sekunde 10 bis 8 s (Läufer in 1,5 m festgehalten: kein direkter Treffer, 8 Brand-Takte)
-  (() => { const T = welt({ genau: true }); gib(T, 'molli'); const a = stell(T, { halt: true }), qa = T.F.lage(a), P = { x: qa.x, y: qa.y }; const b = stell(T, { halt: true, kante: a.e, s: a.s + 1.5 }), qb = T.F.lage(b);
+  const f = [], M = SOLL.waffen.molli, ticks_ges = (M.feuer_s + M.koerper_s) / M.brand_s;
+  // direkt 25 beim Aufschlag; im Feuer jede Sekunde 10, wer Feuer fängt, brennt 3 s weiter (Fassung 2): festgehalten in 1,5 m (kein direkter Treffer) 11 Takte – nach 10 tot
+  (() => { const T = welt({ genau: true }); gib(T, 'molli'); const b = stell(T, { halt: true }), qb = T.F.lage(b), a = stell(T, { halt: true, kante: b.e, s: b.s - 1.5 }), qa = T.F.lage(a), P = { x: qa.x, y: qa.y };
     if (!gleich(Math.hypot(qb.x - P.x, qb.y - P.y), 1.5, 0.01)) { f.push('Fall leer: b nicht 1,5 m'); return; }
-    const kw = Math.atan2(qb.y - qa.y, qb.x - qa.x), r = lande(T, 'molli', P, [kw, kw + Math.PI]), n = flug_r(r.d); schritte(T, n); if (leben(T, a) !== 100 - M.treffer || leben(T, b) !== 100) f.push('Aufschlag: a ' + leben(T, a) + ', b ' + leben(T, b));
-    const z = []; for (let k = 1; k <= ticks + 2; k++) { schritte(T, rd(M.brand_s) - 1); const v = leben(T, b); schritte(T, 1); z.push([v, leben(T, b)]); }
-    for (let k = 0; k < ticks; k++) { const soll = 100 - M.brand * k; if (z[k][0] !== soll || z[k][1] !== soll - M.brand) f.push('Brand-Takt ' + (k + 1) + ': ' + z[k] + ' statt ' + [soll, soll - M.brand]); }
-    if (z[ticks][1] !== 100 - M.brand * ticks || z[ticks + 1][1] !== 100 - M.brand * ticks) f.push('Feuer brennt nach ' + M.feuer_s + ' s weiter: ' + z.slice(ticks));
-    if (leben(T, a) > 0 && st(T, a).lage !== 'tot') { /* a liegt in der Mitte: 25 + 8 × 10 ≥ 100 → tot */ f.push('a in der Mitte lebt: ' + leben(T, a)); }
-    if (T.X.feuer.length) f.push('Feuer nach dem Ende noch in der Liste'); })();
-  // Radius 2,5 m genau, 2,55 m nicht – am Spieler (er steht still)
-  for (const [d, soll] of [[M.feuer_m, 100 - M.brand * ticks], [M.feuer_m + 0.05, 100]]) { const T = welt({ genau: true }); gib(T, 'molli'); const P = platz(T), r = lande(T, 'molli', P);
-    const Q = punkt(T, P, d); if (!Q) { f.push('Fall leer: Punkt'); continue; } const s = sp(T); s.x = Q.x; s.y = Q.y; schritte(T, flug_r(r.d) + rd(M.feuer_s) + 5); if (T.L.leben !== soll) f.push('Spieler ' + d + ' m vom Feuer: Leben ' + T.L.leben + ' statt ' + soll); }
-  // Radius 2,5 m genau, 2,55 m nicht – an einem festgehaltenen Läufer
-  for (const [d, soll] of [[M.feuer_m, 100 - M.brand * ticks], [M.feuer_m + 0.05, 100]]) { const T = welt({ genau: true }); gib(T, 'molli'); const m = stell(T, { halt: true }), q = T.F.lage(m), P = punkt(T, q, d);
-    if (!P) { f.push('Fall leer: Punkt ' + d); continue; } const r = lande(T, 'molli', P, [P.w, P.w + Math.PI]); schritte(T, flug_r(r.d) + rd(M.feuer_s) + 5); if (leben(T, m) !== soll) f.push('Läufer ' + d + ' m vom Feuer: Leben ' + leben(T, m) + ' statt ' + soll); }
+    const kw = Math.atan2(qb.y - qa.y, qb.x - qa.x), r = lande(T, 'molli', P, [kw, kw + Math.PI]), n = flug_r(r.d); schritte(T, n - 1); if (leben(T, a) !== 100) f.push('direkt vor dem Aufschlag');
+    schritte(T, 1); if (leben(T, a) !== 100 - M.treffer || leben(T, b) !== 100) f.push('Aufschlag: a ' + leben(T, a) + ', b ' + leben(T, b));
+    const z = []; for (let k = 1; k <= ticks_ges + 2; k++) { schritte(T, rd(M.brand_s) - 1); const v = leben(T, b); schritte(T, 1); z.push([v, leben(T, b)]); }
+    for (let k = 1; k <= ticks_ges + 2; k++) { const soll0 = Math.max(0, 100 - M.brand * Math.min(k - 1, ticks_ges)), soll1 = Math.max(0, 100 - M.brand * Math.min(k, ticks_ges)); if (z[k - 1][0] !== soll0 || z[k - 1][1] !== soll1) f.push('Sekunde ' + k + ': ' + z[k - 1] + ' statt ' + [soll0, soll1]); }
+    if (!st(T, b) || st(T, b).lage !== 'tot') f.push('b nach ' + ticks_ges + ' Takten nicht tot'); if (!st(T, a) || st(T, a).lage !== 'tot') f.push('a in der Mitte lebt: ' + leben(T, a));
+    if (T.X.feuer.length || T.X.brennt.size) f.push('Feuer nach dem Ende noch in der Liste: ' + T.X.feuer.length + '/' + T.X.brennt.size); })();
+  // direkt getroffen und sofort weg aus dem Feuer: 25, dann brennt er 3 s weiter (3 × 10), danach nichts
+  (() => { const T = welt({ genau: true }); gib(T, 'molli'); const a = stell(T, { lang: 40, halt: true }), qa = T.F.lage(a), r = lande(T, 'molli', { x: qa.x, y: qa.y }); schritte(T, flug_r(r.d)); versetze(T, a, 12);
+    const q1 = T.F.lage(a); if (!(Math.hypot(q1.x - qa.x, q1.y - qa.y) > M.feuer_m + 5)) { f.push('Fall leer: nicht weit genug weg'); return; } schritte(T, rd(M.koerper_s) - 1); const v = leben(T, a); schritte(T, 1); const v1 = leben(T, a); schritte(T, rd(4));
+    const soll = 100 - M.treffer - M.brand * M.koerper_s / M.brand_s; if (v !== soll + M.brand || v1 !== soll || leben(T, a) !== soll) f.push('direkt, dann weg: ' + [v, v1, leben(T, a)] + ' statt ' + [soll + M.brand, soll, soll]);
+    const e = T.ev.filter(x => x.art === 'schuss_treffer' && x.daten.waffe === 'molli'); if (!e.length || st(T, a).haltung !== 'flieht') f.push('direkter Treffer nicht als Schuss: ' + e.length + ' ' + JSON.stringify(st(T, a))); })();
+  // Radius 2,5 m genau, 2,55 m nicht – am Spieler: eine Sekunde im Feuer, dann weg: 10, dann 3 s weiter brennen (30) = 60
+  for (const [d, soll] of [[M.feuer_m, 100 - M.brand * (1 + M.koerper_s / M.brand_s)], [M.feuer_m + 0.05, 100]]) { const T = welt({ genau: true }); gib(T, 'molli'); const P = platz(T), r = lande(T, 'molli', P);
+    const Q = punkt(T, P, d); if (!Q) { f.push('Fall leer: Punkt'); continue; } const s = sp(T), s0 = { x: s.x, y: s.y }; s.x = Q.x; s.y = Q.y; schritte(T, flug_r(r.d) + rd(M.brand_s)); s.x = s0.x; s.y = s0.y; schritte(T, rd(M.feuer_s) + 5);
+    if (T.L.leben !== soll) f.push('Spieler ' + d + ' m vom Feuer, eine Sekunde: Leben ' + T.L.leben + ' statt ' + soll); if (T.X.sp_brennt) f.push('Spieler brennt nach dem Ende weiter'); }
+  // der Spieler am Aufschlag: kein direkter Treffer (nur Feuer), im Auto brennt er nicht weiter
+  (() => { const T = welt({ genau: true }); gib(T, 'molli'); const P = platz(T), r = lande(T, 'molli', P), s = sp(T); s.x = P.x; s.y = P.y; schritte(T, flug_r(r.d)); if (T.L.leben !== 100) f.push('Spieler am Aufschlag direkt getroffen: ' + T.L.leben);
+    schritte(T, rd(M.brand_s)); const v = T.L.leben; T.auto = { id: 'A1' }; schritte(T, rd(5)); if (v !== 100 - M.brand || T.L.leben !== v || T.X.sp_brennt) f.push('im Auto brennt er weiter: ' + v + ' → ' + T.L.leben); })();
+  // Radius 2,5 m genau, 2,55 m nicht – an einem festgehaltenen Läufer (2,5 m: tot nach 10 Takten; 2,55 m: nichts)
+  for (const [d, tot] of [[M.feuer_m, true], [M.feuer_m + 0.05, false]]) { const T = welt({ genau: true }); gib(T, 'molli'); const m = stell(T, { halt: true }), q = T.F.lage(m), P = punkt(T, q, d);
+    if (!P) { f.push('Fall leer: Punkt ' + d); continue; } const r = lande(T, 'molli', P, [P.w, P.w + Math.PI]); schritte(T, flug_r(r.d) + rd(M.feuer_s + M.koerper_s) + 5); if (!!(st(T, m) && st(T, m).lage === 'tot') !== tot || (!tot && leben(T, m) !== 100)) f.push('Läufer ' + d + ' m vom Feuer: ' + JSON.stringify(st(T, m))); }
+  // nur der Nächste bis 1 m wird direkt getroffen; 1,0 m ja, 1,05 m nicht (einzeln)
+  for (const [d, soll] of [[SOLL.treffer_m, 100 - M.treffer], [SOLL.treffer_m + 0.05, 100]]) { const T = welt({ genau: true }); gib(T, 'molli'); const m = stell(T, { halt: true }), q = T.F.lage(m), P = punkt(T, q, d);
+    if (!P) { f.push('Fall leer'); continue; } const r = lande(T, 'molli', P, [P.w, P.w + Math.PI]); schritte(T, flug_r(r.d)); if (leben(T, m) !== soll) f.push('direkt ' + d + ' m: ' + leben(T, m) + ' statt ' + soll); }
+  (() => { const T = welt({ genau: true }); gib(T, 'molli'); const b = stell(T, { halt: true }), a = stell(T, { halt: true, kante: b.e, s: b.s + 0.8 }), qa = T.F.lage(a), qb = T.F.lage(b), kw = Math.atan2(qb.y - qa.y, qb.x - qa.x);
+    const r = lande(T, 'molli', { x: qa.x, y: qa.y }, [kw, kw + Math.PI]); schritte(T, flug_r(r.d)); if (leben(T, a) !== 100 - M.treffer || leben(T, b) !== 100) f.push('zwei bis 1 m: a ' + leben(T, a) + ', b ' + leben(T, b)); })();
   // Liegende sterben im Feuer; durch eine Wand kein Brand
   (() => { const T = welt({ genau: true }); gib(T, 'molli'); const a = stell(T, { halt: true }); T.K.verletze(a, 100, { art: 'schlag' }); const qa = T.F.lage(a), P = punkt(T, qa, 2); if (!P) { f.push('Fall leer'); return; }
     const r = lande(T, 'molli', P, [P.w, P.w + Math.PI]); schritte(T, flug_r(r.d) + rd(M.brand_s) + 1); if (!st(T, a) || st(T, a).lage !== 'tot') f.push('Liegender im Feuer nicht tot: ' + JSON.stringify(st(T, a))); })();
@@ -286,7 +304,7 @@ versuch(4, () => { (() => {
     for (const g of T.F.gehwege) { if (fall || g.l < 10 || Math.hypot(g.x - 1100, g.y - 1700) > 600) continue; const p = T.F.lage({ e: g.i, vor: true, s: g.l / 2, seite: 0.5 });
       for (let k = 0; k < 16 && !fall; k++) { const w = k * Math.PI / 8, P = { x: p.x + 2 * Math.cos(w), y: p.y + 2 * Math.sin(w) }; if (!T.N.frei(P.x, P.y, p.x, p.y)) { for (let j = 0; j < 32; j++) { const a = j * Math.PI / 16, s = { x: P.x - 10 * Math.cos(a), y: P.y - 10 * Math.sin(a) }; if (T.N.frei(s.x, s.y, P.x, P.y)) { fall = { g, P }; break; } } } } }
     if (!fall) { f.push('Fall leer: kein Feuer hinter einer Wand'); return; } const m = stell(T, { kante: fall.g.i, halt: true }); const r = lande(T, 'molli', fall.P); schritte(T, flug_r(r.d) + rd(M.feuer_s) + 2); if (leben(T, m) !== 100) f.push('Brand durch die Wand: ' + leben(T, m)); })();
-  pruef(PRUEF[4], f, 'direkt 25 bis 1 m; 8 Brand-Takte zu 10 je genau auf die Runde, dann aus; Spieler 2,5 m genau 80, 2,55 m nichts; Liegende sterben; kein Brand durch die Wand');
+  pruef(PRUEF[4], f, 'direkt 25 bis 1 m (nur der Nächste, 1,05 m nicht); im Feuer je Sekunde 10, Feuer fangen und 3 s weiterbrennen (11 Takte, nach 10 tot); direkt getroffen und weg: 25 + 30; Spieler eine Sekunde im Feuer: 60, 2,55 m nichts; am Aufschlag kein direkter Treffer, im Auto aus; Läufer 2,5 m tot, 2,55 m nichts; Liegende sterben; kein Brand durch die Wand');
 })(); });
 
 // ---------- W6 Granate ----------
@@ -349,7 +367,7 @@ versuch(7, () => { (() => {
   for (const [id, tag, h, mi, s, ok] of [['L127', 0, 10, 0, 0, true], ['L127', 0, 9, 59, 59, false], ['L127', 0, 23, 59, 0, true], ['L127', 1, 0, 0, 0, false], ['L228', 6, 12, 0, 0, false], ['L228', 5, 13, 59, 0, true], ['L228', 5, 14, 0, 0, false], ['L007', 1, 0, 59, 0, true], ['L007', 1, 1, 0, 0, false]]) {
     const T = welt(); geld(T, 100000); am(T, id, 1); zeit(T, tag, h, mi, s); const w = id === 'L007' ? 'granate' : 'flasche', r = T.X.kaufe(w); if (!!(r && r.ok) !== ok || (!ok && r.grund !== 'zu')) f.push(id + ' Tag ' + tag + ' ' + h + ':' + mi + ':' + s + ' – ' + JSON.stringify(r)); }
   // ohne Wirtschaft: dieselbe Regel mit den Zeiten der Daten
-  for (const [id, tag, h, mi, s, ok] of [['L127', 0, 10, 0, 0, true], ['L127', 0, 9, 59, 59, false], ['L228', 6, 12, 0, 0, false], ['L007', 1, 0, 59, 0, true], ['L007', 1, 1, 0, 0, false]]) {
+  for (const [id, tag, h, mi, s, ok] of [['L127', 0, 10, 0, 0, true], ['L127', 0, 9, 59, 59, false], ['L228', 6, 12, 0, 0, false], ['L228', 5, 13, 59, 0, true], ['L228', 5, 14, 0, 0, false], ['L007', 1, 0, 59, 0, true], ['L007', 1, 1, 0, 0, false]]) {
     const T = welt({ ohneWi: true }); geld(T, 100000); am(T, id, 1); zeit(T, tag, h, mi, s); const w = id === 'L007' ? 'granate' : 'flasche', r = T.X.kaufe(w); if (!!(r && r.ok) !== ok || (!ok && r.grund !== 'zu')) f.push('ohne Wirtschaft ' + id + ' Tag ' + tag + ' ' + h + ':' + mi + ' – ' + JSON.stringify(r)); }
   // Granate unter der Hand: 150 DM bar, schwarz zuerst, nach auswärts (keine Kasse)
   (() => { const T = welt(); T.G.vernichte('sp:bar', T.G.stand('sp:bar').s, 'entwickler'); geld(T, 20000, 5000); zeit(T, 0, 12); am(T, 'L007', 1); const k0 = hat(T, 'kasse:L007'), r = T.X.kaufe('granate'), b = bar(T);
@@ -382,9 +400,9 @@ versuch(8, () => { (() => {
 versuch(9, () => { (() => {
   const f = [];
   const ablauf = () => { const T = welt({ saat: 77, leute: 1.2, dichte: 0.5 }); schritte(T, 300); for (const w of WN) gib(T, w, 6);
-    for (let s = 0; s < 40; s++) { const w = WN[s % 3]; if (!T.X.stueck(w)) gib(T, w, 6); T.X.waehle(w); if (s % 2) sp(T).blick = s * 0.7; else ziel_wurf(T, w); T.X.werfe(); schritte(T, 30); }
+    for (let s = 0; s < 40; s++) { const w = WN[s % 3]; if (!T.X.stueck(w)) gib(T, w, 6); T.X.waehle(w); if (s % 2) sp(T).blick = s * 0.7; else ziel_wurf(T, w); T.X.werfe(); schritte(T, 30); if (T.Q.gewahrsam || T.Q.drin) { T.Q.gewahrsam = null; T.Q.drin = null; } if (T.L.gesperrt()) { T.L.krankenhaus = null; T.L.leben = 100; } }
     return { summe: T.W.pruefsumme(), z: JSON.stringify(T.X.z) }; };
-  const A = ablauf(), B = ablauf(); if (A.summe !== B.summe || A.z !== B.z) f.push('Prüfsumme nicht gleich: ' + A.summe + ' / ' + B.summe); if (!(JSON.parse(A.z).wuerfe >= 30)) f.push('Fall leer: ' + A.z);
+  const A = ablauf(), B = ablauf(); if (A.summe !== B.summe || A.z !== B.z) f.push('Prüfsumme nicht gleich: ' + A.summe + ' / ' + B.summe); if (!(JSON.parse(A.z).wuerfe >= 15)) f.push('Fall leer: ' + A.z);   // Fassung 2: nur Fall-leer-Grenze (zweiter Prüfer, Befund 10: 30 von 40 war vom Zufall abhängig)
   // jedes Feld im Zustand
   (() => { const T = welt({ genau: true }), X = T.X; gib(T, 'granate', 3); gib(T, 'molli', 2); X.waehle('granate'); lande(T, 'granate', platz(T)); schritte(T, 1); X.waehle('molli'); schritte(T, 30); lande(T, 'molli', platz(T)); schritte(T, 25);
     if (!X.flug.length || !X.feuer.length) { f.push('Fall leer: Flug ' + X.flug.length + ', Feuer ' + X.feuer.length); return; }
@@ -406,6 +424,7 @@ versuch(9, () => { (() => {
       if (s % 10 === 0) for (const [k, v] of [...Object.entries(X.pruefe()), ...Object.entries(T.K.pruefe()), ...Object.entries(T.G.pruefe())]) if (v) { fehler++; if (f.length < 8) f.push('Langlauf Sekunde ' + s + ': ' + k + ' = ' + v); } }
     schritte(T, rd(15)); if (X.flug.length || X.feuer.length) f.push('nach dem Langlauf: Flug ' + X.flug.length + ', Feuer ' + X.feuer.length); if (fehler) f.push('Langlauf: ' + fehler + ' Fehler');
     if (X.z.wuerfe < 30 || X.z.explosionen < 3 || X.z.feuer < 3) f.push('Fall leer: ' + JSON.stringify(X.z));
+    const og = T.ev.filter(e => (e.art === 'schuss_treffer' || e.art === 'nahkampf_treffer') && e.daten.waffe === 'granate').length; MESS.push('Opfer je Granate am Markt: ' + (og / Math.max(1, X.z.explosionen)).toFixed(1) + ', Kosten je Opfer ' + (SOLL.waffen.granate.preis * X.z.explosionen / Math.max(1, og)).toFixed(0) + ' DM');
     MESS.push('Langlauf 3 echte Minuten: ' + X.z.wuerfe + ' Würfe, ' + X.z.explosionen + ' Explosionen, ' + X.z.feuer + ' Feuer, ' + T.K.z.tot + ' Tote, ' + T.K.z.treffer + ' Treffer'); })();
   // Messgrößen: Würfe bis tot (Flasche, festgehalten), Opfer einer Granate am Markt
   (() => { const T = welt({ genau: true }); gib(T, 'flasche', 6); const m = stell(T, { halt: true }); let n = 0; while (n < 12 && !(st(T, m) && st(T, m).lage !== 'steht' && st(T, m).lage !== 'boden')) { if (!T.X.stueck('flasche')) gib(T, 'flasche', 6); const q = T.F.lage(m); const r = lande(T, 'flasche', { x: q.x, y: q.y }); n++; schritte(T, Math.max(flug_r(r.d) + 1, takt_r('flasche'))); }
@@ -420,6 +439,56 @@ versuch(9, () => { (() => {
     if (!(p1.wuerfe >= 3) || !(p1.explosionen >= 1) || !(p1.feuer >= 1) || !(p1.treffer >= 1)) f.push('Fall leer: Probelauf ' + JSON.stringify(p1));
     if (!MUT && !arg('--kern')) fs.writeFileSync(path.join(ROOT, 'art/karte3/wurf-probelauf.json'), JSON.stringify(p1) + '\n'); MESS.push('Probelauf ' + p1.summe); })();
   pruef(PRUEF[9], f, 'Prüfsumme zweimal gleich; 12 Felder im Zustand; übrige Systeme ohne Wurf gleich; Langlauf 3 echte Minuten (Selbstprüfungen, Listen leer); Flaschen bis umgehauen; Kerne unverändert; Probelauf');
+})(); });
+
+// ---------- W11 Befunde des zweiten Prüfers (Lauf 9; Bauzettel Abschnitt 6) – je grün gebliebener Variante und je grüner Gegenprobe ein Fall ----------
+versuch(10, () => { (() => {
+  const f = [];
+  // v16: das Ereignis wurf nennt das Ziel; v14/v15: Molli und Granate gehen auf den Ort beim Wurf – wer danach weggeht, entgeht dem direkten Treffer bzw. dem vollen Schaden
+  (() => { const T = welt({ genau: true }); gib(T, 'molli'); gib(T, 'granate'); const m = stell(T, { lang: 40, halt: true }), q = T.F.lage(m); schritte(T, 1); const e0 = T.ev.length; const r = lande(T, 'molli', { x: q.x, y: q.y }); versetze(T, m, 3);
+    schritte(T, flug_r(r.d)); if (leben(T, m) !== 100) f.push('Molli folgt dem Ziel: ' + leben(T, m)); const w = evs(T, 'wurf', e0); if (!w.length || w[0].daten.ziel !== m.nr || r.ziel !== m.nr) f.push('wurf ohne Ziel: ' + JSON.stringify(w.map(x => x.daten)));
+    T.halt.length = 0; })();
+  (() => { const T = welt({ genau: true }); gib(T, 'granate'); const m = stell(T, { lang: 40, halt: true }), q = T.F.lage(m), r = lande(T, 'granate', { x: q.x, y: q.y }); versetze(T, m, 5.5); const q1 = T.F.lage(m);
+    const d = Math.hypot(q1.x - q.x, q1.y - q.y); if (!gleich(d, 5.5, 0.01) || !T.N.frei(q.x, q.y, q1.x, q1.y)) { f.push('Fall leer: nicht 5,5 m frei versetzt'); return; } schritte(T, rd(SOLL.waffen.granate.zuender) + 1);
+    if (100 - leben(T, m) !== granat_soll(d)) f.push('Granate folgt dem Ziel: Schaden ' + (100 - leben(T, m)) + ' statt ' + granat_soll(d)); })();
+  // v12: Takt gilt auch nach dem Wechsel der Wurfwaffe
+  (() => { const T = welt(); gib(T, 'flasche', 2); gib(T, 'granate', 2); T.X.waehle('flasche'); sp(T).x += 300; T.X.werfe(); T.X.waehle('granate'); const r = T.X.werfe(); if (!r || r.grund !== 'takt' || T.X.stueck('granate') !== 2) f.push('Takt nach Wechsel: ' + JSON.stringify(r)); })();
+  // v18: Kegel auch ganz nah – ein Läufer 1,5 m hinter dem Spieler ist kein Ziel
+  (() => { const T = welt(); gib(T, 'flasche'); T.X.waehle('flasche'); const m = frei_auf(T, 1.5, { grad: 180 }); const r = T.X.werfe(); if (!r || !r.ok || r.ziel === m.nr) f.push('Ziel hinter dem Spieler: ' + JSON.stringify(r)); })();
+  // Gegenproben „Ziel der Fernere“, „Tote als Ziel“: zwei im Kegel – der Nähere; ist er tot, der Fernere
+  (() => { const T = welt(); gib(T, 'flasche', 3); T.X.waehle('flasche'); const a = stell(T, { lang: 40, halt: true }), b = stell(T, { halt: true, kante: a.e, s: a.s + 3 }), qa = T.F.lage(a), qb = T.F.lage(b), s = sp(T);
+    const ux = (qb.x - qa.x) / 3, uy = (qb.y - qa.y) / 3; s.x = qa.x - 5 * ux; s.y = qa.y - 5 * uy; s.blick = Math.atan2(uy, ux); if (!T.N.frei(s.x, s.y, qb.x, qb.y)) { f.push('Fall leer: keine freie Linie'); return; }
+    let r = T.X.werfe(); if (!r || r.ziel !== a.nr) f.push('nicht der Nähere: ' + JSON.stringify(r)); schritte(T, takt_r('flasche')); T.K.verletze(a, 100, { art: 'schuss' }); if (!st(T, a) || st(T, a).lage !== 'tot') { f.push('Fall leer: a nicht tot'); return; }
+    r = T.X.werfe(); if (!r || r.ziel !== b.nr) f.push('Toter als Ziel: ' + JSON.stringify(r)); })();
+  // v1, v2: Streuung in alle Richtungen und nach der Weite (Ziel in 15 m: bis 0,75 m)
+  (() => { const T = welt({ saat: 3 }); const m = frei_auf(T, 15, { halt: true }), s = sp(T), q = T.F.lage(m), s0 = { x: s.x, y: s.y, b: s.blick }; let max = 0; const qu = new Set();
+    for (let k = 0; k < 40; k++) { if (!T.X.stueck('flasche')) gib(T, 'flasche', 6); T.X.waehle('flasche'); s.x = s0.x; s.y = s0.y; s.blick = s0.b; const S = T.K.k.get(m.nr); if (S) { S.leben = S.max; S.lage = 'steht'; }
+      const r = T.X.werfe(); if (!r || !r.ok || r.ziel !== m.nr) { f.push('Streuung 15 m: ' + JSON.stringify(r)); break; } const dx = r.x - q.x, dy = r.y - q.y; max = Math.max(max, Math.hypot(dx, dy)); qu.add((dx >= 0 ? 1 : 0) + (dy >= 0 ? 2 : 0)); schritte(T, takt_r('flasche')); }
+    if (max > SOLL.streu * 15 + 1e-6 || max < 0.55) f.push('Streuung auf 15 m: größte ' + max.toFixed(3) + ' m (soll bis ' + SOLL.streu * 15 + ' m, über 0,55)'); if (qu.size < 4) f.push('Streuung nur in ' + qu.size + ' Vierteln'); })();
+  // v3, v7, v17: Höchstwert auch bei Granaten; Kauf beim Händler meldet; Schwarzgeld allein reicht
+  (() => { const T = welt(); T.G.vernichte('sp:bar', T.G.stand('sp:bar').s, 'entwickler'); geld(T, 0, 200000); zeit(T, 0, 12); am(T, 'L008', 1); schritte(T, 1); const e0 = T.ev.length;
+    for (let k = 0; k < SOLL.waffen.granate.max; k++) { const r = T.X.kaufe('granate'); if (!r || !r.ok) { f.push('Granate ' + (k + 1) + ' mit Schwarzgeld: ' + JSON.stringify(r)); break; } }
+    const r9 = T.X.kaufe('granate'); if (!r9 || r9.grund !== 'voll' || T.X.stueck('granate') !== SOLL.waffen.granate.max) f.push('9. Granate: ' + JSON.stringify(r9));
+    schritte(T, 1); const e = evs(T, 'waffe_gekauft', e0); if (e.length !== SOLL.waffen.granate.max || e.some(x => x.daten.laden !== 'L008' || x.daten.betrag !== 15000 || x.reichweite !== 0)) f.push('Ereignisse beim Händler: ' + e.length); })();
+  // v10: Gewichtsgrenze je Art (1 Granate 0,6 kg, Grenze 1,4 kg: ein Molli 0,9 kg passt nicht mehr)
+  (() => { const T = welt(); geld(T, 100000); zeit(T, 0, 12); am(T, 'L007', 1); T.I.R = Object.assign({}, T.I.R, { max_kg: 1.4 }); const a = T.X.kaufe('granate'), b = T.X.kaufe('molli'), c = T.X.kaufe('granate');
+    if (!a.ok || !b || b.grund !== 'zu_schwer' || !c.ok) f.push('Grenze je Art: ' + JSON.stringify([a, b, c])); })();
+  // v8, v9: Daten von feuer und schuss beim Molli mit und ohne Treffer
+  (() => { const T = welt({ genau: true }); gib(T, 'molli', 2); const m = stell(T, { halt: true }), q = T.F.lage(m); schritte(T, 1); const e0 = T.ev.length, r = lande(T, 'molli', { x: q.x, y: q.y }); schritte(T, flug_r(r.d) + 1);
+    const fe = evs(T, 'feuer', e0), sx = evs(T, 'schuss', e0); if (fe.length !== 1 || fe[0].daten.getroffen !== 1 || sx.length !== 1 || sx[0].daten.getroffen !== true) f.push('Molli mit Treffer: ' + JSON.stringify([fe.map(x => x.daten), sx.map(x => x.daten)]));
+    const P = platz(T); schritte(T, 40); const e1 = T.ev.length; const r2 = lande(T, 'molli', P); schritte(T, flug_r(r2.d) + 1); const fe2 = evs(T, 'feuer', e1), sx2 = evs(T, 'schuss', e1);
+    if (fe2.length !== 1 || fe2[0].daten.getroffen !== 0 || sx2.length !== 1 || sx2[0].daten.getroffen !== false) f.push('Molli ohne Treffer: ' + JSON.stringify([fe2.map(x => x.daten), sx2.map(x => x.daten)])); })();
+  // Gegenproben „Stück ohne Inventar“, „Gewicht nach Festnahme“: schon in der Runde der Festnahme (vor dem nächsten Schritt) weg
+  (() => { const T = welt(); gib(T, 'granate', 3); T.X.waehle('granate'); const g0 = T.I.gewicht(); T.Q.festnahme(); if (T.X.stueck('granate') !== 0 || T.X.hand() !== null || !gleich(T.I.gewicht(), 0) || !(g0 > 1)) f.push('direkt nach der Festnahme: Stück ' + T.X.stueck('granate') + ', Hand ' + T.X.hand() + ', Gewicht ' + T.I.gewicht()); })();
+  // Gegenprobe „Wandschritt“: bis höchstens 0,5 m vor die Wand, an mehreren Wänden (Wand genau gesucht)
+  (() => { const T = welt({ genau: true }); let n = 0;
+    for (const g of T.F.gehwege) { if (n >= 8 || g.l < 10 || Math.hypot(g.x - 1100, g.y - 1700) > 900) continue; const p = T.F.lage({ e: g.i, vor: true, s: g.l / 2, seite: 0.5 });
+      for (let k = 0; k < 16 && n < 8; k++) { const a = k * Math.PI / 8 + 0.07 * n, E = { x: p.x + 9 * Math.cos(a), y: p.y + 9 * Math.sin(a) }; if (T.N.frei(p.x, p.y, E.x, E.y) || !T.N.frei(p.x, p.y, p.x + 2 * Math.cos(a), p.y + 2 * Math.sin(a))) continue;
+        let lo = 2, hi = 9; for (let j = 0; j < 30; j++) { const mi = (lo + hi) / 2; if (T.N.frei(p.x, p.y, p.x + mi * Math.cos(a), p.y + mi * Math.sin(a))) lo = mi; else hi = mi; }
+        gib(T, 'granate'); T.X.waehle('granate'); const s = sp(T); s.x = p.x; s.y = p.y; s.blick = a; T.X.frei_ab = 0; const r = T.X.werfe(); n++;
+        if (!r || !r.ok || !(lo - r.d <= 0.5 + 1e-6) || !(r.d <= lo + 1e-6)) f.push('vor der Wand in ' + lo.toFixed(2) + ' m: Wurf ' + (r && r.d)); break; } }
+    if (n < 4) f.push('Fall leer: nur ' + n + ' Wände'); T.X.flug.length = 0; })();
+  pruef(PRUEF[10], f, 'Ziel im Ereignis; Molli und Granate auf den Ort beim Wurf; Takt nach Wechsel; Kegel ganz nah; der Nähere, nicht der Tote; Streuung in alle Richtungen und nach der Weite; Höchstwert Granate, Ereignis beim Händler, Schwarzgeld; Grenze je Art; Daten von feuer und schuss; Festnahme in derselben Runde; bis 0,5 m vor die Wand');
 })(); });
 
 // ---------- Ergebnis und Gegenproben ----------
