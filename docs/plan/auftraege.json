@@ -28490,21 +28490,66 @@
     {
      "nr": 3,
      "text": "Gegenproben von k3-verkehr-b1 (101) am Kern B1h gelaufen, in Gruppen",
-     "status": "teilweise",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
        "datei": "art/karte3/ausbau-b/b15-verkehr-b1.txt",
        "enthaelt": [
         "FERTIG: Gegenproben 89 von 101 rot",
-        "VERGLEICH unveränderter Kern"
+        "104 von 105 Gegenproben rot",
+        "nicht rot nur D27"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b15-verkehr-b1-ganz.txt",
+       "enthaelt": [
+        "ERGEBNIS: 15 von 15 Prüfungen"
        ]
       }
      ],
-     "fehlt": "Nachtrag der 12 nicht roten (Einzelläufe seit 08:02)"
+     "ergebnis": "Am Kern B1h 104 von 105 rot (Prüfung Fassung 8b, Liste mit C18–C21); D27 grün, auf Karte 3 gleichwertig (b15-d27.txt). Prüfung 15/15."
     },
     {
      "nr": 4,
+     "text": "Gegenproben, die ihre Stelle nicht finden, nachgeführt; Wächter mit Ausgangswert und Selbsttest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b15-gegenproben-stellen.txt",
+       "enthaelt": [
+        "ERGEBNIS: rot (7)",
+        "ERGEBNIS: grün"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "test/k3-pflicht-b.sh",
+       "enthaelt": [
+        "k3-gegenproben-stellen.cjs --selbsttest"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Zweiter Prüfer zu den Prüfungsänderungen, Befunde behoben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ausbau-b/b15-zweiter-pruefer.md",
+       "enthaelt": [
+        "Behoben",
+        "e7"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
      "text": "Schlussstand im Kurzstand, Sperre fertig ab 11:00 mit „Spur B fertig“",
      "status": "offen",
      "pruefung": [
@@ -28557,7 +28602,8 @@
     "f4": "Messung: nur Prüfläufe; Ausgangswert b13-gegenproben-alle.txt (nebenspur 32/38), b13-gegenproben-v8.txt (H01–H03 rot).",
     "f5": "Bild aus Sicht der Figur: Probe unverändert, solange der Kern unverändert bleibt.",
     "f6": "Kleinster Schritt: je Gruppe ein Commit mit Herzschlag. Nicht angefasst: Hauptspieldatei, fahren.js, Motor, alt/, Spurnetz, fremde Kerne."
-   }
+   },
+   "pruefer": "art/karte3/ausbau-b/b15-zweiter-pruefer.md (8 Befunde, alle behoben; Fehlervarianten e1–e8)"
   }
  ]
 }

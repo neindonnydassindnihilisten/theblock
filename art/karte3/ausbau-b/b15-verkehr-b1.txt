@@ -119,3 +119,17 @@ VERGLEICH unveränderter Kern, alle Prüfungen, --mutation: ROT: „“ (leer �
   C11 Heck beim Spurwechsel gar nicht versetzt [k3-verkehr-b1.cjs alle] → ROT: „V7“ [414 s, 08:24]
   C12 vor der ältesten Linie nach vorn statt nach hinten [k3-verkehr-b1.cjs alle] → ROT: „V2,V7“ [332 s, 08:28]
 # 08:28 FERTIG
+
+## Nachtrag 2 (08:32–08:43): Schlusslauf mit der Prüfung Fassung 8b und der Liste mit C18–C21 (105 Gegenproben)
+# 08:32 Start: 8 Läufe
+  C10 Heck beim Spurwechsel auch auf der Linie davor versetzt [k3-verkehr-b1.cjs V7,V8,V9,V10,V14] → ROT: „V7“ [131 s, 08:34]
+  C11 Heck beim Spurwechsel gar nicht versetzt [k3-verkehr-b1.cjs V7,V8,V9,V10,V14] → ROT: „V7“ [135 s, 08:36]
+  VERGLEICH unveränderter Kern (Fassung 8b) [k3-verkehr-b1.cjs alle] → ROT: „“ [380 s, 08:38]
+  C12 vor der ältesten Linie nach vorn statt nach hinten [k3-verkehr-b1.cjs V7,V8,V9,V10,V14] → ROT: „V7“ [133 s, 08:38]
+  C18 Heck beim Spurwechsel schon 2 m vor der Wagenlänge versetzt (e1) [k3-verkehr-b1.cjs V7,V8,V9,V10,V14] → ROT: „V7“ [124 s, 08:40]
+  C19 Heck bis 1 m vor dem Spuranfang an den Anfang geklemmt (e2) [k3-verkehr-b1.cjs V7,V8,V9,V10,V14] → ROT: „V7“ [129 s, 08:41]
+  C20 vor der ältesten Linie nur 0,9 der Strecke nach hinten (e3) [k3-verkehr-b1.cjs V7,V8,V9,V10,V14] → ROT: „V7“ [133 s, 08:42]
+  C21 Heck beim Spurwechsel auch im Bogen davor versetzt, wenn Linien gemerkt sind (e7) [k3-verkehr-b1.cjs V7,V8,V9,V10,V14] → ROT: „V7“ [129 s, 08:43]
+# 08:43 FERTIG
+
+## Gesamtstand am Kern B1h (429665ea), Prüfung Fassung 8b: 104 von 105 Gegenproben rot – 89 aus der Runde ab 06:29, die 12 aus Nachtrag 1 (C10–C12 in Nachtrag 2 erneut), C18–C21 neu; nicht rot nur D27 (auf Karte 3 gleichwertig, b15-d27.txt). Die 89 liefen teils mit der älteren V7/V14; die Fassungen 8/8b fügen nur Fälle hinzu (erster Lauf und alte Fälle unverändert), eine rote Gegenprobe bleibt damit rot.
