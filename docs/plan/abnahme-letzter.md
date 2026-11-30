@@ -2,12 +2,12 @@
 
 Auftrag im Wortlaut: „Geplante Aufgabe C, Regel „Nachts weiterarbeiten“ (Projektinhaber 30.11.2026, 00:31; Fragen „Nach Vorschlag entscheiden“). Lauf 10 der Spur C, nächster offener Punkt aus dem Schlussstand: Paket C10 „Ermittlung“ – die Stufe vor Fahndung Stufe 1 nach den Antworten des Projektinhabers vom 29.11., 21:3x–21:5x („Wir brauchen ein Leben vor Fahndung Stufe 1, sowas wie „Ermittlung“. Wer sturmhabe aufzieht, sich aber nicht verdächtig verhält sollte kein Problem bekommen, weißt?“; Fragerunde „Ermittlung“ in wahlen-c.md)."
 
-**1 erfüllt · 0 teilweise · 1 offen · 0 nicht möglich · Fehler im Check: 1**
+**2 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
 | 1 | Bauzettel C10 mit Wortlaut, Verbindungsplan, Quellen, Annahmen | ✔ erfüllt | docs/plan/bauzettel-ermittlung-ab.md vorhanden und belegt |
-| 2 | Prüfung zuerst mit Ausgangswert, Kern, Gegenproben, Probe mit Ladetest, zweiter Prüfer | ○ offen | in Arbeit |
+| 2 | Prüfung zuerst mit Ausgangswert, Kern, Gegenproben, Probe mit Ladetest, zweiter Prüfer | ✔ erfüllt | art/karte3/ermittlung-ausgangswert.txt vorhanden und belegt; art/karte3/ermittlung-test-f3b.txt vorhanden und belegt; art/karte3/ermittlung-ausgangswert-f3b.txt vorhanden und belegt; art/karte3/ermittlung-gegenproben-f3.txt vorhanden und belegt; art/karte3/ermittlung-welt-test-f3b.txt vorhanden und belegt; docs/plan/bauzettel-ermittlung-ab.md vorhanden und belegt |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -28,7 +28,4 @@ Auftrag im Wortlaut: „Geplante Aufgabe C, Regel „Nachts weiterarbeiten“ (P
 | Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-30-0637-ausbau-c ohne neue Bauregel |
 | Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-30-0637-ausbau-c ist keine Lieferung |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
-| Okay-Sperre | ✗ | Okay-Sperre: der Okay-Wortlaut „Offene Punkte abarbeiten (Vorschlag) – Wer fertig ist, nimmt“ steht in keinem eingetragenen Auftrag (nur Worte des Projektinhabers zählen) |
-
-## Fehler
-- Okay-Sperre: der Okay-Wortlaut „Offene Punkte abarbeiten (Vorschlag) – Wer fertig ist, nimmt“ steht in keinem eingetragenen Auftrag (nur Worte des Projektinhabers zählen)
+| Okay-Sperre | ✔ | Okay belegt: „Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem“ (30.11.2026, 00:31) für 17 gesperrte Dateien |

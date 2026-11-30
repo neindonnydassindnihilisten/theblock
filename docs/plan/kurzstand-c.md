@@ -16,10 +16,10 @@ Zweig `claude/ausbau-kampf`. Plan: `docs/plan/ausbau-1127.md` (Abschnitt 2 Spur 
 | C6 Szenen am Straßenrand | 5/5 | F4: 108/108; F5: 126/130 (Lauf 10 neu gemessen); **F6: 154/154** | `bauzettel-szenen-ab.md` F6 (6c, 6d) |
 | C8 Inventar und Ausrüstung | 6/6 | F4: 246/246 | `bauzettel-inventar-ab.md` F4 |
 | C9 Wurfwaffen (Lauf 9, nach Vorschlag) | 11/11 | F2: 151/151 | `bauzettel-wurfwaffen-ab.md` F2 |
-| **C10 Ermittlung** (Lauf 10, Stufe vor Fahndung Stufe 1) | 5/5 | **F3: siehe Abschnitt 9** | `bauzettel-ermittlung-ab.md` F3 (6, 6a) |
+| **C10 Ermittlung** (Lauf 10, Stufe vor Fahndung Stufe 1) | 5/5 | **F3: 152/156** (4 gleichwertig begründet, F72a) | `bauzettel-ermittlung-ab.md` F3 (6, 6a) |
 
 - **C6 Fassung 5/6:** der Täter rennt sichtbar zum Opfer (3,5 m/s) und reißt bis 2 m die Tasche weg; nach 15 s entwischt. Fassung 6 nach dem zweiten Prüfer: jede Reaktion ab Schwere 2 beendet den Anlauf, eine Reaktion je Anlauf in NPC I, nie auf der Fahrbahn (Täter dort: unterbrochen, Opfer dort: „über die Straße entwischt“), danach alte Richtung. Messung nachts unverändert im Ziel (0,78 / 0,22 / Raub 0,41; 0,81 vollendet je Anlauf, `art/karte3/c-langlauf.txt`).
-- **C10 Ermittlung:** verdächtiges Verhalten (vermummt 3 s vor einem offenen Laden stehen, Waffe – auch Molli, Granate – in der Hand) wird von Zeugen oder einer Streife gemeldet → Hinweis (0 Punkte), Akte 3 Spielstunden; eine Streife fährt hin, schaut 60 s; erkennt sie dich (Kleidung, vermummt), Kontrolle 10 s: Schusswaffe, Molli, Granate, Ware, große Beute → Festnahme; Werkzeug, Sturmhaube, Messer → Hinweis; weglaufen (> 15 m), wegfahren, hineingehen, Verdacht vor ihren Augen → Stufe 1; vorher gehen oder umziehen + Sturmhaube ab → nichts. Zwei zweite Prüfer (über F1: 14/14 Varianten grün; über F2: 12/12 grün und zwei Prüffälle im Kommentar – F59/LC20) → Fassung 3.
+- **C10 Ermittlung:** verdächtiges Verhalten (vermummt 3 s vor einem offenen Laden stehen, Waffe – auch Molli, Granate – in der Hand) wird von Zeugen oder einer Streife gemeldet → Hinweis (0 Punkte), Akte 3 Spielstunden; eine Streife fährt hin, schaut 60 s; erkennt sie dich (Kleidung, vermummt), Kontrolle 10 s: Schusswaffe, Molli, Granate, Ware, große Beute → Festnahme; Werkzeug, Sturmhaube, Messer → Hinweis; weglaufen (> 15 m), wegfahren, hineingehen, Verdacht vor ihren Augen → Stufe 1; vorher gehen oder umziehen + Sturmhaube ab → nichts. Zwei zweite Prüfer (über F1: 14/14 Varianten grün; über F2: 12/12 grün und zwei Prüffälle im Kommentar – F59/LC20) → Fassung 3; Nachlauf der grünen Gegenproben: fünf neue Fälle und die Pfandflasche berichtigt (LC22).
 - **Nebenbei gefunden und behoben (Lauf 10):** Probe Inventar ohne Polizei I und Schuss verknüpft (F58, LC18); Ladetest Leben seit C8 rot (LC21); Prüfung der REGELN von Polizei I in `test/k3-kampfreaktion.cjs` stand seit Lauf 8 im Kommentar (LC20) – jetzt aktiv, 7/7; **Ermittlung F3: die Pfandflasche hieß im Kern und in der Prüfung `pfandflasche` statt `flasche` (Kern Wurf)** – eine Bierflasche in der Tasche gab eine Festnahme; gefunden über grüne Gegenproben im Nachlauf, berichtigt, Probe neu, alle neun Ladetests ok (LC22).
 - **Angefangen, ruht:** C7a Heist Juwelier – **VORLÄUFIG** (Heists ruhen bis Banken, Karte, Innenräume und Ausrüstung da sind; Abschnitt 1).
 - **Abnahme** (`python3 tools/abnahme.py`): Ergebnis in Abschnitt 9.
@@ -83,7 +83,13 @@ Entwickler-Menü (H): „Leben“, „Nahkampf“, „Schusswaffen“, „Reakti
 Punkt 7.4 (Sturmhaube allein ohne Meldung) als kleines Paket mit C4/C8-Prüfungen; Bestechen in der Kontrolle; Heists, sobald Banken, Innenräume und Ausrüstung da sind.
 
 ## 9. Schluss Lauf 10
-(wird beim Schluss gesetzt)
+- **C10 Ermittlung fertig:** Prüfung 5 von 5 (`art/karte3/ermittlung-test-f3b.txt`), Gegenproben **152 von 156** über den berichtigten Kern (`art/karte3/ermittlung-gegenproben-f3.txt`; grün und begründet: E1 drinnen, E1 Gewahrsam, E4 erkennt nach Kontrolle wieder, E5 Tod beendet nicht), Probe neu mit allen neun Ladetests der Spur ok (`art/karte3/ermittlung-welt-test-f3b.txt`).
+- **Hauptspieldatei, Fahren, Verkehr, Motor, alt/:** unverändert gegen f9005ac (`git diff --quiet`, 10:00 und beim Schluss).
+- **Abnahme:** `python3 tools/abnahme.py` um 10:58 ohne Fehler (Auftrag 2026-11-30-0637-ausbau-c: 2 erfüllt, 0 offen); der erste Lauf um 10:05 fand die Okay-Sperre (Wortlaut nicht wörtlich) – berichtigt, siehe nächste Zeile.
+- Aufträge 2026-11-30-0528-ausbau-c und 2026-11-30-0637-ausbau-c erfüllt; Okay-Feld beider Aufträge (und Lauf 9) auf den wörtlichen Satz des Projektinhabers berichtigt („Wer fertig ist, nimmt …“ – vorher mit dem Namen der Auswahl davor, den die Okay-Sperre zu Recht nicht fand).
+- Ab 11:00 kein neues Stück gebaut.
+
+**Spur C fertig um 10:57 (30.11.2026).**
 
 ## Grenzen der Spur
 Nicht ändern: `dist/der-block-karte3.html`, `src/k3/fahren.js`, `src/k3/verkehr.js`, `tools/welt_motor.html`, `alt/`, `arbeitsregeln.md`, `gamedesign-1125.md`, `uebergabe*.md`, `CLAUDE.md`. Gemeinsame Dateien nur an Stellen „AUSBAU-C Anfang/Ende“. Keine Namen, Sprüche, Slang, Designs (nur `[Platzhalter]`), keine fal-Bilder, nichts online, nichts ins claude.ai-Projekt, keine Prüfer lockern, Abnahme und Quellen-Check nicht umgehen.

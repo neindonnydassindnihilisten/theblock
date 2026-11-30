@@ -28548,8 +28548,7 @@
    },
    "bezug": "2026-11-27-1607",
    "deutung": "Nachtlauf bis 30.11., 11:00 (ab 11:00 kein neues Stück, bis 11:30 Schlussstand, dann Sperre „fertig“ mit „Spur C fertig“). Was Lauf 9 nicht hochgeladen hat (Gegenproben Szenen F5), wird neu gemessen statt angenommen.",
-   "status": "offen",
-   "fehlt": "in Arbeit (Lauf 10)",
+   "status": "erfüllt",
    "anforderungen": [
     {
      "nr": 1,
@@ -28595,15 +28594,46 @@
     },
     {
      "nr": 2,
-     "text": "Weitere offene Punkte nach Wichtigkeit, je mit voller Prüfkette, Wahlen nach Vorschlag (kippbar)",
-     "status": "offen",
-     "fehlt": "in Arbeit"
+     "text": "Weitere offene Punkte nach Wichtigkeit, je mit voller Prüfkette, Wahlen nach Vorschlag (kippbar) – in Lauf 10: C10 Ermittlung (Auftrag 2026-11-30-0637-ausbau-c)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ermittlung-gegenproben-f3.txt",
+       "enthaelt": [
+        "Gegenproben 152 von 156 erkannt"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-c.md",
+       "enthaelt": [
+        "C10 Ermittlung"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
      "text": "Schlussstand im Kurzstand (Abschnitt „Für den Projektinhaber zum Kippen“), Sperre ab 11:00 „fertig“ mit „Spur C fertig“",
-     "status": "offen",
-     "fehlt": "am Ende des Laufs"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-c.md",
+       "enthaelt": [
+        "## 7. Für den Projektinhaber zum Kippen",
+        "Spur C fertig um"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/auto-lauf-c.json",
+       "enthaelt": [
+        "\"status\": \"fertig\""
+       ]
+      }
+     ]
     }
    ],
    "vorab": {
@@ -28688,8 +28718,7 @@
      "regel": "Große Beute bei der Kontrolle ist dieselbe Grenze wie in C8 (gross_beute über beute_pf); Werkzeug und Sturmhaube sind nur ein Hinweis."
     }
    },
-   "status": "offen",
-   "fehlt": "in Arbeit (Lauf 10)",
+   "status": "erfüllt",
    "anforderungen": [
     {
      "nr": 1,
@@ -28711,8 +28740,54 @@
     {
      "nr": 2,
      "text": "Prüfung zuerst mit Ausgangswert, Kern, Gegenproben, Probe mit Ladetest, zweiter Prüfer",
-     "status": "offen",
-     "fehlt": "in Arbeit"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ermittlung-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ermittlung-test-f3b.txt",
+       "enthaelt": [
+        "ERGEBNIS: 5 von 5 Prüfungen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ermittlung-ausgangswert-f3b.txt",
+       "enthaelt": [
+        "ERGEBNIS: 3 von 5"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ermittlung-gegenproben-f3.txt",
+       "enthaelt": [
+        "Gegenproben 152 von 156 erkannt"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ermittlung-welt-test-f3b.txt",
+       "enthaelt": [
+        "ERMITTLUNG-WELT: ok",
+        "LEBEN-WELT: ok",
+        "WURF-WELT: ok"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-ermittlung-ab.md",
+       "enthaelt": [
+        "## 6a. Zweiter Prüfer über Fassung 2",
+        "152 von 156 erkannt"
+       ]
+      }
+     ]
     }
    ]
   }
