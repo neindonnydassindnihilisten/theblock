@@ -11,12 +11,15 @@
 // opfer_m (statt nur im Paar bis 3 m), und findet sich für die Prügelei kein Paar, wird es ein Raub, wenn ein Krimineller ein Opfer hat (Bauzettel Abschnitt 6b).
 // Fassung 5 (Lauf 9, 30.11.2026, Frage 12 nach Vorschlag, kippbar): der Täter läuft sichtbar hin – er rennt (NPC I „einmischen“ mit Renntempo) auf das Opfer zu und reißt
 // die Tasche erst bis greif_m weg; entwischt das Opfer anlauf_s lang, endet die Szene ohne Raub (Bauzettel Abschnitt 6c).
+// Fassung 6 (Lauf 10, 30.11.2026, nach dem zweiten Prüfer über Fassung 5; Bauzettel Abschnitt 6d): eine Anlauf-Reaktion mit Schwere 1 (jede Reaktion ab unterbricht_ab beendet
+// den Anlauf wie die Prügelei), eine Reaktion je Anlauf (neu ausgerichtet wird ihr Ziel, nicht neu gestartet), nicht auf dem Übergang (jede Runde: Täter dort – unterbrochen,
+// Opfer dort – entwischt), nach dem Abbruch alte Richtung.
 (function (wurzel) {
   'use strict';
   const REGELN = {
     takt_s: 120, anteil_raub: 0.5, ort_m: 100, paar_m: 3, opfer_m: 10,   // opfer_m: Fassung 4 (A: ein paar Schritte, die der Täter heranrennt)
     pruegelei: { dauer_s: 30, streit_s: 5 }, flucht_schwere: 2, unterbricht_ab: 2, gehtempo: 1.3,
-    raub: { greif_m: 2, anlauf_s: 15, renn_v: 3.5, neu_s: 1, hinter_m: 4 },   // Fassung 5: Anlauf des Täters (A)
+    raub: { greif_m: 2, anlauf_s: 15, renn_v: 3.5, neu_s: 1, hinter_m: 4, schwere: 1 },   // Fassung 5: Anlauf des Täters (A); schwere: Fassung 6 (unterbricht_ab − 1)
     ereignis: [0, 60]
   };
   const QUELLEN = ['nahkampf_treffer', 'schuss_treffer'];
@@ -25,7 +28,7 @@
     constructor(o = {}) {
       this.o = o; this.R = Object.assign({}, REGELN, o.regeln || {});
       this.F = o.fuss; this.N = o.npc; this.N2 = o.npc2 || null; this.K = o.nahkampf || null; this.C = o.crews || null;
-      this.welt = null; this.echt = 0; this.naechste = this.R.takt_s; this.warte = [];
+      this.welt = null; this.echt = 0; this.naechste = this.R.takt_s; this.warte = []; this.letzt = null;   // letzt: Grund des zuletzt beendeten Raubs (Rückgabe von starte)
       this.szene = null;   // { art: 'pruegelei', a, b (Nummern), seit, bis, streit (nächster Streit), v0: [a, b], x, y, ev (eigene Streit-Ereignisse), weg: [a, b] (Kante, Richtung, Stelle, Seite) }
       this.z = { pruegeleien: 0, raube: 0, gestoert: 0, unterbrochen: 0, abgebrochen: 0, ohne_paar: 0, ohne_taeter: 0, anlaeufe: 0, entwischt: 0 };
     }
@@ -46,6 +49,7 @@
       const K = this.F.K && this.F.K[m.e]; if (K && K[2] === 'uebergang') return false;
       return true;
     }
+    auf_uebergang(m) { const K = this.F.K && this.F.K[m.e]; return !!(K && K[2] === 'uebergang'); }
     krimi(m) { return this.N.profil(m).gruppe === 'Kriminelle'; }
     // alle Paare bis paar_m (Raub: bis opfer_m, einer von beiden aus der Gruppe Kriminelle) mit freier Sicht, beide bis ort_m vom Spieler; eines davon nach dem eigenen Zufall
     paare(art) {
@@ -79,7 +83,7 @@
         const ort = m => ({ e: m.e, vor: m.vor, s: m.s, seite: m.seite });
         this.szene = { art, a: a.nr, b: b.nr, t: t.nr, o: o.nr, seit: this.echt, bis: this.echt + this.R.raub.anlauf_s, streit: this.echt, v0: [t.v > 0 ? t.v : this.R.gehtempo, o.v > 0 ? o.v : this.R.gehtempo], x, y, ev: [], weg: [ort(t), ort(o)] };
         this.z.anlaeufe++; this.naechste = this.echt + this.R.takt_s;
-        if (!this.anlauf()) return { ok: true, art, taeter: t.nr, opfer: o.nr, anlauf: false };
+        if (!this.anlauf()) return { ok: true, art, taeter: t.nr, opfer: o.nr, anlauf: false, grund: this.letzt };
         return { ok: true, art, taeter: t.nr, opfer: o.nr, anlauf: true };
       }
       const P = this.R.pruegelei, ort = m => ({ e: m.e, vor: m.vor, s: m.s, seite: m.seite });
@@ -104,11 +108,14 @@
       const S = this.szene, R = this.R.raub, t = this.finde(S.t), o = this.finde(S.o);
       if (!t || !o) { this.beende('blase'); return false; }
       if (!this.darf(t) || !this.darf(o)) { this.beende('unterbrochen'); return false; }
-      const r = this.N.r.get(t.nr); if (r && !r.szene) { this.beende('unterbrochen'); return false; }
+      // Fassung 6: eine fremde Reaktion des Täters (auch das Ende der eigenen durch NPC I) beendet den Anlauf; nicht auf der Fahrbahn – in jeder Runde (LC3)
+      const r = this.N.r.get(t.nr); if (S.r ? r !== S.r : !!r) { this.beende('unterbrochen'); return false; }
+      if (this.auf_uebergang(t)) { this.beende('unterbrochen'); return false; }
+      if (this.auf_uebergang(o)) { this.beende('entwischt'); return false; }   // das Opfer ist über die Straße entwischt (A)
       const qt = this.F.lage(t), qo = this.F.lage(o), d = Math.hypot(qo.x - qt.x, qo.y - qt.y);
       if (d <= R.greif_m + 1e-9 && this.N.frei(qt.x, qt.y, qo.x, qo.y)) {
         if (r) this.N.ende(t, r);
-        this.szene = null;
+        this.szene = null; this.letzt = 'fertig';
         this.melde('panik', qo.x, qo.y, { nr: o.nr, taeter: t.nr, szene: 'raub' });
         this.N.starte(o, 'fliehen', this.R.flucht_schwere, [qt.x, qt.y], -1);
         this.N.starte(t, 'fliehen', this.R.flucht_schwere, [qo.x, qo.y], -1);
@@ -116,10 +123,10 @@
         this.z.raube++; return false;
       }
       if (this.echt >= S.bis - 1e-9) { this.beende('entwischt'); return false; }
-      if (!r || this.echt >= S.streit - 1e-9) {
-        const k = d > 0.01 ? R.hinter_m / d : 0; this.N.starte(t, 'einmischen', this.R.flucht_schwere, [qo.x + (qo.x - qt.x) * k, qo.y + (qo.y - qt.y) * k], -1, R.anlauf_s);
-        const r2 = this.N.r.get(t.nr); if (r2) { r2.szene = true; r2.v = R.renn_v; t.v = R.renn_v; } S.streit = this.echt + R.neu_s;
-      }
+      // Ziel: ein Punkt hinter_m hinter dem Opfer auf der Linie vom Täter (NPC I hält einmischen_nah_m vor dem Ziel an); eine Reaktion je Anlauf, länger als der Anlauf
+      const k = d > 0.01 ? R.hinter_m / d : 0, zx = qo.x + (qo.x - qt.x) * k, zy = qo.y + (qo.y - qt.y) * k;
+      if (!S.r) { this.N.starte(t, 'einmischen', R.schwere, [zx, zy], -1, R.anlauf_s + R.neu_s); S.r = this.N.r.get(t.nr) || null; if (S.r) S.r.v = R.renn_v; t.v = R.renn_v; S.streit = this.echt + R.neu_s; }
+      else if (this.echt >= S.streit - 1e-9) { S.r.x = zx; S.r.y = zy; S.r.da = false; S.streit = this.echt + R.neu_s; }
       return true;
     }
     // Ende: fertig (der Verlierer flieht vor dem Sieger, der Sieger geht weiter), gestört (beide reagieren wie alle Leute auf die Tat des Spielers), unterbrochen, Blase, test – alle anderen gehen weiter
@@ -127,7 +134,10 @@
       const S = this.szene; if (!S) return; this.szene = null;
       if (S.art === 'raub') {
         // Anlauf abgebrochen: der Täter hört auf zu rennen und geht mit seinem Tempo von vorher weiter (eine fremde Reaktion bleibt)
-        const t = this.finde(S.t), r = t && this.N.r.get(t.nr); if (r && r.szene) this.N.ende(t, r); if (t && !this.N.r.has(t.nr)) t.v = S.v0[0];
+        const t = this.finde(S.t), r = t && this.N.r.get(t.nr); if (r && r === S.r) this.N.ende(t, r); if (t && !this.N.r.has(t.nr)) t.v = S.v0[0];
+        // Fassung 6: in die alte Richtung, wenn er noch auf derselben Kante ist (ortsgleich umdrehen: s = Länge − s, Seite gespiegelt wie in NPC I); auf einer anderen Kante geht er weiter, wie er läuft
+        const w = S.weg[0], K = t && this.F.K && this.F.K[t.e]; if (t && K && t.e === w.e && t.vor !== w.vor && !this.N.r.has(t.nr)) { t.vor = w.vor; t.s = Math.max(0, K[3] - t.s); t.seite = -t.seite; }
+        this.letzt = grund;
         if (grund === 'gestoert') this.z.gestoert++; else if (grund === 'unterbrochen') this.z.unterbrochen++; else if (grund === 'blase') this.z.abgebrochen++; else if (grund === 'entwischt') this.z.entwischt++;
         this.melde('szene_ende', S.x, S.y, { art: S.art, a: S.a, b: S.b, grund }); return;
       }
@@ -153,11 +163,11 @@
       else if (S) { if (!this.finde(S.a) || !this.finde(S.b)) this.beende('blase'); else if (this.echt >= S.bis - 1e-9) this.beende('fertig'); else this.halte(); }
       if (!this.szene && this.echt >= this.naechste - 1e-9) { const r = this.starte(null, null, null); if (!r.ok) this.naechste = this.echt + this.R.takt_s; }
     }
-    pruefe() { const S = this.szene; return { szene_ohne_laeufer: S && (!this.finde(S.a) || !this.finde(S.b)) ? 1 : 0 }; }
+    pruefe() { const S = this.szene; return { szene_ohne_laeufer: S && (!this.finde(S.a) || !this.finde(S.b)) ? 1 : 0, szene_zu_lang: S && this.echt > S.bis + 1 ? 1 : 0 }; }   // zu lang: Fassung 6
     zustand() {
       const r3 = v => Number.isFinite(v) ? Math.round(v * 1000) / 1000 : -1, S = this.szene, z = this.z;
       const a = [r3(this.echt), r3(this.naechste), this.warte.length];
-      if (S) { a.push(S.art === 'raub' ? 2 : 1, S.a, S.b, r3(S.seit), r3(S.bis), r3(S.streit), r3(S.v0[0]), r3(S.v0[1]), r3(S.x), r3(S.y), S.ev.length); for (const w of S.weg) a.push(w.e, w.vor ? 1 : 0, r3(w.s), r3(w.seite)); } else a.push(0);
+      if (S) { a.push(S.art === 'raub' ? 2 : 1, S.a, S.b, r3(S.seit), r3(S.bis), r3(S.streit), r3(S.v0[0]), r3(S.v0[1]), r3(S.x), r3(S.y), S.ev.length); for (const w of S.weg) a.push(w.e, w.vor ? 1 : 0, r3(w.s), r3(w.seite)); if (S.art === 'raub') a.push(S.t, S.o, S.r ? 1 : 0); } else a.push(0);   // Täter, Opfer, Anlauf-Reaktion: Fassung 6
       for (const k of Object.keys(z)) a.push(z[k]);
       return a;
     }

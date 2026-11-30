@@ -1,4 +1,4 @@
-// THE BLOCK – Gegenproben der Prüfung Szenen am Straßenrand (F65), Fassung 2 (nach dem zweiten Prüfer, dessen 13 grüne Varianten als Zeilen dabei): echte Fehler im Kern src/k3/szenen.js.
+// THE BLOCK – Gegenproben der Prüfung Szenen am Straßenrand (F65), Fassung 2 (Zeilen der Kern-Fassungen 4, 5 und 6 angehängt) (nach dem zweiten Prüfer, dessen 13 grüne Varianten als Zeilen dabei): echte Fehler im Kern src/k3/szenen.js.
 // Jede Zeile: [Name, Datei, Stelle (genau einmal), Ersatz]. Jede Zahl hat Zeilen nach beiden Seiten, wo es zwei Seiten gibt (F70, F71). Als gleichwertig nicht aufgenommen: am Ende begründet (F72a).
 const K = 'src/k3/szenen.js';
 const R1 = 'takt_s: 120, anteil_raub: 0.5, ort_m: 100, paar_m: 3,', R2 = 'pruegelei: { dauer_s: 30, streit_s: 5 }, flucht_schwere: 2, unterbricht_ab: 2, gehtempo: 1.3,', R3 = 'ereignis: [0, 60]';
@@ -106,35 +106,60 @@ module.exports = [
   ['Z5 Zustand ohne eigene Streite', K, 'r3(S.y), S.ev.length);', 'r3(S.y));'],
   ['Z5 Zustand ohne alte Richtung', K, 'for (const w of S.weg) a.push(w.e, w.vor ? 1 : 0, r3(w.s), r3(w.seite));', ''],
   ['Z5 Zustand ohne Zähler', K, 'for (const k of Object.keys(z)) a.push(z[k]);', ''],
-  ['Z5 Selbstprüfung blind', K, 'return { szene_ohne_laeufer: S && (!this.finde(S.a) || !this.finde(S.b)) ? 1 : 0 };', 'return { szene_ohne_laeufer: 0 };'],
+  ['Z5 Selbstprüfung blind', K, 'return { szene_ohne_laeufer: S && (!this.finde(S.a) || !this.finde(S.b)) ? 1 : 0, szene_zu_lang', 'return { szene_ohne_laeufer: 0, szene_zu_lang'],
   // ---------- Fassung 5 (Lauf 9, 30.11.2026): Anlauf des Täters beim Handtaschenraub ----------
-  z("Z3 Greifen bis 2,2 m", "raub: { greif_m: 2, anlauf_s: 15, renn_v: 3.5, neu_s: 1, hinter_m: 4 }", "greif_m: 2,", "greif_m: 2.2,"),
-  z("Z3 Greifen bis 1,8 m", "raub: { greif_m: 2, anlauf_s: 15, renn_v: 3.5, neu_s: 1, hinter_m: 4 }", "greif_m: 2,", "greif_m: 1.8,"),
-  z("Z3 Anlauf 14 s", "raub: { greif_m: 2, anlauf_s: 15, renn_v: 3.5, neu_s: 1, hinter_m: 4 }", "anlauf_s: 15", "anlauf_s: 14"),
-  z("Z3 Anlauf 16 s", "raub: { greif_m: 2, anlauf_s: 15, renn_v: 3.5, neu_s: 1, hinter_m: 4 }", "anlauf_s: 15", "anlauf_s: 16"),
-  z("Z3 Renntempo 3", "raub: { greif_m: 2, anlauf_s: 15, renn_v: 3.5, neu_s: 1, hinter_m: 4 }", "renn_v: 3.5", "renn_v: 3"),
-  z("Z3 Neu alle 2 s", "raub: { greif_m: 2, anlauf_s: 15, renn_v: 3.5, neu_s: 1, hinter_m: 4 }", "neu_s: 1", "neu_s: 2"),
-  z("Z3 Ziel am Opfer statt dahinter", "raub: { greif_m: 2, anlauf_s: 15, renn_v: 3.5, neu_s: 1, hinter_m: 4 }", "hinter_m: 4", "hinter_m: 0"),
+  z("Z3 Greifen bis 2,2 m", "raub: { greif_m: 2, anlauf_s: 15, renn_v: 3.5, neu_s: 1, hinter_m: 4, schwere: 1 }", "greif_m: 2,", "greif_m: 2.2,"),
+  z("Z3 Greifen bis 1,8 m", "raub: { greif_m: 2, anlauf_s: 15, renn_v: 3.5, neu_s: 1, hinter_m: 4, schwere: 1 }", "greif_m: 2,", "greif_m: 1.8,"),
+  z("Z3 Anlauf 14 s", "raub: { greif_m: 2, anlauf_s: 15, renn_v: 3.5, neu_s: 1, hinter_m: 4, schwere: 1 }", "anlauf_s: 15", "anlauf_s: 14"),
+  z("Z3 Anlauf 16 s", "raub: { greif_m: 2, anlauf_s: 15, renn_v: 3.5, neu_s: 1, hinter_m: 4, schwere: 1 }", "anlauf_s: 15", "anlauf_s: 16"),
+  z("Z3 Renntempo 3", "raub: { greif_m: 2, anlauf_s: 15, renn_v: 3.5, neu_s: 1, hinter_m: 4, schwere: 1 }", "renn_v: 3.5", "renn_v: 3"),
+  z("Z3 Neu alle 2 s", "raub: { greif_m: 2, anlauf_s: 15, renn_v: 3.5, neu_s: 1, hinter_m: 4, schwere: 1 }", "neu_s: 1", "neu_s: 2"),
+  z("Z3 Ziel am Opfer statt dahinter", "raub: { greif_m: 2, anlauf_s: 15, renn_v: 3.5, neu_s: 1, hinter_m: 4, schwere: 1 }", "hinter_m: 4", "hinter_m: 0"),
   ["Z3 Raub sofort gezählt", K, "this.z.anlaeufe++; this.naechste", "this.z.anlaeufe++; this.z.raube++; this.naechste"],
   ["Z3 Anlauf ohne Zähler", K, "this.z.anlaeufe++; this.naechste", "this.naechste"],
   ["Z3 Greifen durch die Wand", K, "if (d <= R.greif_m + 1e-9 && this.N.frei(qt.x, qt.y, qo.x, qo.y)) {", "if (d <= R.greif_m + 1e-9) {"],
   ["Z3 nie entwischt", K, "if (this.echt >= S.bis - 1e-9) { this.beende('entwischt'); return false; }", ""],
-  ["Z3 fremde Reaktion unterbricht nicht", K, "const r = this.N.r.get(t.nr); if (r && !r.szene) { this.beende('unterbrochen'); return false; }", "const r = this.N.r.get(t.nr);"],
-  ["Z3 Täter rennt nicht", K, "if (r2) { r2.szene = true; r2.v = R.renn_v; t.v = R.renn_v; }", "if (r2) { r2.szene = true; }"],
-  ["Z3 Anlauf nicht neu ausgerichtet", K, "if (!r || this.echt >= S.streit - 1e-9) {", "if (!r) {"],
+  ["Z3 fremde Reaktion unterbricht nicht", K, "const r = this.N.r.get(t.nr); if (S.r ? r !== S.r : !!r) { this.beende('unterbrochen'); return false; }", "const r = this.N.r.get(t.nr);"],
+  ["Z3 Täter rennt nicht", K, "if (S.r) S.r.v = R.renn_v; t.v = R.renn_v;", ""],
+  ["Z3 Anlauf nicht neu ausgerichtet", K, "else if (this.echt >= S.streit - 1e-9) { S.r.x = zx; S.r.y = zy; S.r.da = false; S.streit = this.echt + R.neu_s; }", ""],
   ["Z3 Tempo nach Abbruch nicht zurück", K, "if (t && !this.N.r.has(t.nr)) t.v = S.v0[0];", ""],
-  ["Z3 Anlauf-Reaktion bleibt nach Abbruch", K, "if (r && r.szene) this.N.ende(t, r); if (t && !this.N.r.has(t.nr)) t.v = S.v0[0];", "if (t && !this.N.r.has(t.nr)) t.v = S.v0[0];"],
+  ["Z3 Anlauf-Reaktion bleibt nach Abbruch", K, "if (r && r === S.r) this.N.ende(t, r); if (t && !this.N.r.has(t.nr)) t.v = S.v0[0];", "if (t && !this.N.r.has(t.nr)) t.v = S.v0[0];"],
   ["Z3 entwischt ohne Zähler", K, "else if (grund === 'entwischt') this.z.entwischt++;", ""],
   ["Z3 Opfer flieht nicht", K, "this.N.starte(o, 'fliehen', this.R.flucht_schwere, [qt.x, qt.y], -1);\n        this.N.starte(t, 'fliehen', this.R.flucht_schwere, [qo.x, qo.y], -1);\n        this.melde('szene_ende', S.x, S.y,", "this.N.starte(t, 'fliehen', this.R.flucht_schwere, [qo.x, qo.y], -1);\n        this.melde('szene_ende', S.x, S.y,"],
   ["Z3 Raub ohne Panik", K, "this.melde('panik', qo.x, qo.y, { nr: o.nr, taeter: t.nr, szene: 'raub' });", ""],
-  ["Z3 Szene bleibt nach Zugriff", K, "        if (r) this.N.ende(t, r);\n        this.szene = null;\n", "        if (r) this.N.ende(t, r);\n"],
+  ["Z3 Szene bleibt nach Zugriff", K, "        if (r) this.N.ende(t, r);\n        this.szene = null; this.letzt = 'fertig';\n", "        if (r) this.N.ende(t, r);\n        this.letzt = 'fertig';\n"],
   ["Z4 Anlauf übersieht Liegende", K, "if (!this.darf(t) || !this.darf(o)) { this.beende('unterbrochen'); return false; }", ""],
   ["Z4 Anlauf ohne Blase", K, "if (!t || !o) { this.beende('blase'); return false; }", "if (!t || !o) { this.szene = null; return false; }"],
   ["Z5 Raub-Anlauf ohne Schritt", K, "      if (S && S.art === 'raub') this.anlauf();\n", "      if (S && S.art === 'raub') { }\n"],
+  // ---------- Fassung 6 (Lauf 10, 30.11.2026): nach dem zweiten Prüfer über Fassung 5 (seine Varianten v3–v14 und neue Regeln) ----------
+  z("Z3 Anlauf-Schwere 2", "raub: { greif_m: 2, anlauf_s: 15, renn_v: 3.5, neu_s: 1, hinter_m: 4, schwere: 1 }", "schwere: 1", "schwere: 2"), z("Z3 Anlauf-Schwere 0", "raub: { greif_m: 2, anlauf_s: 15, renn_v: 3.5, neu_s: 1, hinter_m: 4, schwere: 1 }", "schwere: 1", "schwere: 0"),
+  ["Z3 Ziel nicht auf 4 m normiert", K, "const k = d > 0.01 ? R.hinter_m / d : 0,", "const k = R.hinter_m,"],
+  ["Z3 nach der ersten Sekunde jede Runde neu", K, "S.r.da = false; S.streit = this.echt + R.neu_s; }", "S.r.da = false; S.streit = S.seit + R.neu_s; }"],
+  ["Z3 jede Sekunde eine neue Reaktion", K, "if (!S.r) { this.N.starte(t, 'einmischen'", "if (!S.r || this.echt >= S.streit - 1e-9) { this.N.starte(t, 'einmischen'"],
+  ["Z3 stehender Täter bleibt stehen", K, "v0: [t.v > 0 ? t.v : this.R.gehtempo, o.v > 0 ? o.v : this.R.gehtempo], x, y, ev: [], weg: [ort(t), ort(o)] }", "v0: [t.v, o.v > 0 ? o.v : this.R.gehtempo], x, y, ev: [], weg: [ort(t), ort(o)] }"],
+  ["Z3 Takt ab dem Zugriff", K, "this.z.raube++; return false;", "this.z.raube++; this.naechste = this.echt + this.R.takt_s; return false;"],
+  ["Z3 nur eine Flucht unterbricht", K, "if (S.r ? r !== S.r : !!r) {", "if (S.r ? r !== S.r && (!r || r.art === 'fliehen') : !!r) {"],
+  ["Z3 Schlag ans Opfer stört nicht", K, "(d.opfer === S.a || d.opfer === S.b)) this.beende('gestoert');", "(S.art === 'raub' ? d.opfer === S.t : (d.opfer === S.a || d.opfer === S.b))) this.beende('gestoert');"],
+  ["Z4 Raub-Blase als entwischt", K, "if (!t || !o) { this.beende('blase'); return false; }", "if (!t || !o) { this.beende('entwischt'); return false; }"],
+  ["Z3 Opfer im Anlauf nicht geprüft", K, "if (!this.darf(t) || !this.darf(o)) { this.beende('unterbrochen'); return false; }", "if (!this.darf(t)) { this.beende('unterbrochen'); return false; }"],
+  ["Z3 Reaktion ohne feste Dauer", K, "-1, R.anlauf_s + R.neu_s);", "-1);"], ["Z3 Reaktion nur anlauf_s lang", K, "-1, R.anlauf_s + R.neu_s);", "-1, R.anlauf_s);"],
+  ["Z3 altes Tempo auch über eine fremde Reaktion", K, "if (t && !this.N.r.has(t.nr)) t.v = S.v0[0];", "if (t) t.v = S.v0[0];"],
+  ["Z3 sofortiger Zugriff kein Anlauf", K, "if (!this.anlauf()) return { ok: true, art, taeter: t.nr, opfer: o.nr, anlauf: false, grund: this.letzt };", "if (!this.anlauf()) { this.z.anlaeufe--; return { ok: true, art, taeter: t.nr, opfer: o.nr, anlauf: false, grund: this.letzt }; }"],
+  ["Z3 Grund des Zugriffs fehlt", K, "this.szene = null; this.letzt = 'fertig';", "this.szene = null;"],
+  ["Z3 Täter auf dem Übergang nicht geprüft", K, "      if (this.auf_uebergang(t)) { this.beende('unterbrochen'); return false; }\n", ""],
+  ["Z3 Opfer auf dem Übergang nicht geprüft", K, "      if (this.auf_uebergang(o)) { this.beende('entwischt'); return false; }", ""],
+  ["Z3 Opfer auf dem Übergang unterbrochen", K, "if (this.auf_uebergang(o)) { this.beende('entwischt'); return false; }", "if (this.auf_uebergang(o)) { this.beende('unterbrochen'); return false; }"],
+  ["Z3 Täter auf dem Übergang entwischt", K, "if (this.auf_uebergang(t)) { this.beende('unterbrochen'); return false; }", "if (this.auf_uebergang(t)) { this.beende('entwischt'); return false; }"],
+  ["Z4 Täter ohne alte Richtung", K, "if (t && K && t.e === w.e && t.vor !== w.vor && !this.N.r.has(t.nr)) { t.vor = w.vor; t.s = Math.max(0, K[3] - t.s); t.seite = -t.seite; }", ""],
+  ["Z4 alte Richtung ohne Umrechnung der Stelle", K, "t.vor = w.vor; t.s = Math.max(0, K[3] - t.s); t.seite = -t.seite; }", "t.vor = w.vor; t.seite = -t.seite; }"],
+  ["Z5 Zustand ohne Täter, Opfer, Anlauf", K, " if (S.art === 'raub') a.push(S.t, S.o, S.r ? 1 : 0);", ""],
+  ["Z5 Selbstprüfung ohne zu lange Szene", K, ", szene_zu_lang: S && this.echt > S.bis + 1 ? 1 : 0 }", " }"],
 ];
 // Gleichwertig oder ohne zweite Seite, deshalb keine Zeile (F72a):
 //  – Fluchtschwere 1 oder 3 nach der Prügelei und beim Raub: NPC I flieht bei jeder Schwere gleich; nur eine stärkere Reaktion danach hängt daran.
 //  – „Zustand ohne Beginn der Szene“ (S.seit): Beginn und Ende hängen fest zusammen (bis = seit + Dauer); „ohne Streit-Zeit“ und „ohne Szene“ decken den Zustand.
 //  – Varianten des zweiten Prüfers v1, v3, v9, v10 betrafen Regeln der Fassung 1 (Streit am Spieler, „gestört: nur a flieht“, Flucht vom Szenenort) – in Fassung 2 als „Streit am Spieler“, „gestört: beide fliehen“, „Verlierer flieht vom eigenen Ort“.
+// Fassung 6: „Ziel nicht neu ausgerichtet: da bleibt gesetzt“ (S.r.da = false weg) ist gleichwertig: NPC I setzt da erst bis 5 m vor dem Ziel, das 4 m hinter dem Opfer liegt – auf der Linie
+// ist der Täter dann schon bis 1 m am Opfer und greift vorher zu (Befund 10 des zweiten Prüfers); keine Zeile (F72a).
 // Fassung 5: „Raub bleibt als Szene“ (Fassung 1–4: der Raub war sofort fertig) ist ersetzt durch „Z3 Szene bleibt nach Zugriff“.
 // Fassung 4: „Raub statt Prügelei ohne die Bedingung ‚ein Raub-Paar da‘“ ist gleichwertig: ohne Raub-Paar findet waehle_paar('raub') nichts – derselbe Ausgang „kein Paar“ (F72a).

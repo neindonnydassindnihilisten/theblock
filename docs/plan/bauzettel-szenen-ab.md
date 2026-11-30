@@ -1,6 +1,6 @@
-# Bauzettel Szenen am Straßenrand – Prügelei und Handtaschenraub unter Leuten (Ausbau-Lauf C 4, 29.11.2026) – Paket C6, Fassung 3
+# Bauzettel Szenen am Straßenrand – Prügelei und Handtaschenraub unter Leuten (Ausbau-Lauf C 4, 29.11.2026) – Paket C6, Fassung 6
 
-Fassung 2 (29.11.2026, nach dem zweiten Prüfer): Abschnitte 1, 3, 4 nachgezogen, Abschnitt 6 neu. **Fassung 3 (29.11.2026, Lauf 7, Abstimmung nach der Langlauf-Messung): Ort bis 100 m statt 80 m – Abschnitt 6a.** **Fassung 4 (29.11.2026, Lauf 8; Projektinhaber 29.11., 21:3x: „Krimineller sucht Opfer“): Raub mit Opfer bis 10 m, Raub statt „kein Paar“ – Abschnitt 6b.**
+Fassung 2 (29.11.2026, nach dem zweiten Prüfer): Abschnitte 1, 3, 4 nachgezogen, Abschnitt 6 neu. **Fassung 3 (29.11.2026, Lauf 7, Abstimmung nach der Langlauf-Messung): Ort bis 100 m statt 80 m – Abschnitt 6a.** **Fassung 4 (29.11.2026, Lauf 8; Projektinhaber 29.11., 21:3x: „Krimineller sucht Opfer“): Raub mit Opfer bis 10 m, Raub statt „kein Paar“ – Abschnitt 6b.** **Fassung 5 (30.11.2026, Lauf 9; Frage 12 nach Vorschlag): der Täter läuft sichtbar hin – Abschnitt 6c.** **Fassung 6 (30.11.2026, Lauf 10, nach dem zweiten Prüfer über Fassung 5): Anlauf wie die Prügelei unterbrechbar, eine Reaktion je Anlauf, nie auf der Fahrbahn, alte Richtung – Abschnitt 6d.**
 
 Auftrag 2026-11-29-1446-ausbau-c (bezug 2026-11-27-1607). Zweig `claude/ausbau-kampf`. Okay: Wortlaut vom 27.11., 16:07 und die Fragerunde in `ausbau-1127.md` („Aktivitäten: … Szenen am Straßenrand“; Paket „C6 Szenen am Straßenrand“). Maßstab: „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel“. Alle Wahlen: `wahlen-c.md` (entschieden nach Vorschlag, 27.–29.11., kippbar). **A** = Annahme ohne Quelle.
 
@@ -32,6 +32,8 @@ Unfall (Spur B, Paket B4 „Passanten reagieren auf Autos und Unfälle“), Deal
 | Ort | bis 100 m vom Spieler (Fassung 3, nach Messung; vorher 80 m), Paar höchstens 3 m, freie Sicht, nicht auf dem Übergang | **A**; 100 m = noch in der Blase der Läufer (Fassung 1: 80 m) (Erzeugen 35–110 m, `fuss.js`); 3 m: nah genug zum Zugreifen (**A**, Fassung 1: 8 m) |
 | Prügelei | 30 s stehen, `streit` alle 5 s; eine Reaktion ab Schwere 2 unterbricht; danach flieht der Ängstlichere (Flucht Schwere 2), der Sieger geht mit seinem Tempo (wer stand: 1,3 m/s) weiter | Art `streit` aus `npc.js` (25 m hören, 30 m sehen); Angst gegen Jähzorn `re3-studie.md` 7.2; 1,3 m/s `fuss.js`; Dauer, Schwere **A** |
 | Raub | Täter nur aus der Gruppe „Kriminelle“ (bei zweien der Jähzornigere, **A**); Opfer: `panik`, beide fliehen voreinander (Schwere 2) | Art `panik` aus `npc.js`; „Kriminelle … rauben jemanden aus“ (`re3-studie.md` 7.2) |
+| Raub-Opfer (Fassung 4) | Täter und Opfer bis 10 m (`opfer_m`); ohne Prügelei-Paar ein Raub, wenn ein Krimineller ein Opfer hat | Projektinhaber 29.11., 21:3x („Krimineller sucht Opfer“); 10 m **A** (Suchlauf Abschnitt 6b) |
+| Anlauf (Fassung 5/6) | Täter rennt 3,5 m/s (`renn_v`) auf einen Punkt 4 m hinter dem Opfer (`hinter_m`), neu ausgerichtet alle 1 s (`neu_s`); Zugriff bis 2,0 m (`greif_m`) mit freier Sicht; nach 15 s (`anlauf_s`) entwischt; Anlauf-Reaktion in NPC I „einmischen“ mit Schwere 1 (`schwere`), Dauer 16 s | 3,5 m/s = kleinste Flucht in NPC I (`fliehen_v` 3,5–5); 4 m: NPC I hält `einmischen_nah_m` 5 m vor dem Ziel, 4 > 5 − 2 (er kommt bis 2 m ans Opfer, bevor er anhält); 2,0 m = Faust-Reichweite 1,2 m (`nahkampf.js` `reich_m`) plus ein Schritt 0,8 m (**A**); 15 s **A** (unter dem Takt 120 s, ein paar Häuser weit); 1 s **A**; Schwere 1 = `unterbricht_ab` − 1 (wie die Prügelei: jede Reaktion ab Schwere 2 beendet ihn); Dauer 16 s = `anlauf_s` + `neu_s`, damit NPC I die Reaktion nicht vor dem Ende des Anlaufs schließt (**A**) |
 | Spieler stört | Treffer an einem Beteiligten beendet die Szene; beide reagieren wie alle Leute | **A** |
 | Ereignisse | `szene_start`, `szene_ende` (0 m, 60 s) | wie die übrigen Kerne |
 
@@ -114,6 +116,21 @@ Wunsch des Projektinhabers (29.11., 16:3x): „Bleibt Zeit: Kampf, Crews und Sze
 - **Zähler:** `anlaeufe` (jeder begonnene Raub, zählt als Szene), `raube` (vollendet), `entwischt`. Die Messung zählt Szenen als Prügeleien + Anläufe.
 - **Prüfung zuerst:** Z3 um sechs Fälle erweitert (Zahlen, 2,0 / 2,1 m, 8 m eingeholt, nach genau 15 s entwischt mit altem Tempo, unterbrochen, gestört); Z1 und der Langlauf zählen Anläufe. Ausgangswert am Kern Fassung 4: `art/karte3/szenen-ausgangswert-f5.txt`. Gegenproben: 23 neue Zeilen „Fassung 5“ in `test/k3-szenen-mutationen.cjs`.
 
+## 6d. Fassung 6 – nach dem zweiten Prüfer über Fassung 5 (Lauf 10, 30.11.2026; nach Vorschlag, kippbar)
+Zweiter Prüfer (eigener Agent, `pruefer-vorlage.md`): 11 Befunde, 14 eigene Fehlervarianten – **12 grün**, dazu eine Zeile der Fassung 5 grün („Tempo nach Abbruch nicht zurück“). Ergebnis und Varianten: `art/karte3/szenen-pruefer-f5/`. Gegenproben über Fassung 5 (neu gemessen in Lauf 10, 05:32–06:22; Lauf 9 endete am Limit): **126 von 130** (`art/karte3/szenen-gegenproben-f5.txt`; grün: „Greifen durch die Wand“, „Tempo nach Abbruch nicht zurück“, „Anlauf übersieht Liegende“, „Anlauf ohne Blase“ – je ein neuer Fall in Fassung 6: Wand, entwischt mit stehendem Täter, Opfer bei Leute II, Raub-Blase).
+| Nr. | Befund | Was daraus wurde |
+|---|---|---|
+| 1–4 | Schwere, Dauer, `hinter_m`, `neu_s`, `greif_m` ohne Herkunft; Abschnitt 4, Quellen, Annahmen ohne Fassung 5 | Herkunft in Abschnitt 4 (neue Zeilen „Raub-Opfer“, „Anlauf“), Quellen `npc.js`, `nahkampf.js`, Annahmen unten |
+| 5 | Eine fremde Reaktion unterbrach erst ab Schwere 3 (NPC I: „beschäftigt“, wenn die laufende Reaktion gleich schwer ist) – eine Körperverletzung neben dem Täter lief ins Leere | Anlauf-Reaktion mit **Schwere 1** (`raub.schwere`, = `unterbricht_ab` − 1): wie bei der Prügelei beendet jede Reaktion ab Schwere 2 den Anlauf („unterbrochen“) |
+| 6 | Kein Übergang-Prüfen im Anlauf (Verbindungsplan: „eine Szene auf der Fahrbahn“ darf nie passieren) | jede Runde: **Täter auf dem Übergang – unterbrochen, Opfer auf dem Übergang – entwischt** („über die Straße entwischt“, **A**). Gemessen: an der Meile erreicht ein schnelles Opfer oft nach 3 s einen Übergang |
+| 7 | Nach dem Abbruch nur das alte Tempo, nicht die alte Richtung | auf derselben Kante dreht der Täter ortsgleich zurück (Stelle umgerechnet, Seite gespiegelt wie in NPC I); auf einer anderen Kante geht er weiter, wie er läuft (**A**) |
+| 8 | `starte()` gab `anlauf: false` auch bei sofortigem Ende ohne Raub | Rückgabe mit `grund` (`fertig`, `unterbrochen`, `blase`, …) |
+| 9 | Jede Neu-Ausrichtung war ein neues `starte` – 15 Reaktionen je Anlauf in den Zählern von NPC I; eigene Felder (`szene`) in der Reaktion von NPC I | **eine** Reaktion je Anlauf; neu ausgerichtet wird ihr Ziel (`x`, `y`, `da`); erkannt wird sie am Verweis (`S.r`), nicht an einem eigenen Feld. Geschrieben werden nur `v` (Renntempo), `x`, `y`, `da` – Felder, die NPC I jede Runde liest (Annahmen) |
+| 10 | Hängen kann der Anlauf nicht (endet spätestens nach 15 s) | bestätigt; neu: Selbstprüfung `szene_zu_lang` (eine Szene über ihr Ende + 1 s) |
+| 11 | Zustand ohne Täter, Opfer, Anlauf-Reaktion | im Zustand (`S.t`, `S.o`, Anlauf da/nicht da); Z5 prüft sie beim Raub |
+| v3–v14, x1 | Ziel nicht normiert, Neu-Ausrichtung jede Runde, stehender Täter bleibt stehen, Takt ab dem Zugriff, nur Flucht unterbricht, Schlag ans Opfer, Blase als entwischt, Opfer nicht geprüft, Schwere 3, Dauer aus dem Zufall, Tempo über fremde Reaktion, sofortiger Zugriff ohne Anlauf, Tempo nach Abbruch | je ein Fall in Z3 bzw. Z4 und je eine Gegenprobe (Abschnitt „Fassung 6“ in `test/k3-szenen-mutationen.cjs`); „entwischt“ jetzt mit stehendem Opfer und langsamem Täter (nur `renn_v` 0,5 im Fall), weil an der Meile ein schnelles Opfer an einer Ecke umkehrt oder auf einen Übergang kommt (gemessen in 5 von 5 Stücken) |
+- **Prüfung zuerst:** Fassung-6-Prüfung gegen den Kern Fassung 5: **2 von 5** (`art/karte3/szenen-ausgangswert-f6.txt`; rot Z3, Z4, Z5), gegen Fassung 6: 5 von 5. Gegenproben: 154 Zeilen (24 neu; Vorlauf der neuen Zeilen und der letzten Zeile von Fassung 5: 25 von 25 rot).
+
 ## Quellen
 | Quelle | Stand | Was übernommen | Abweichung |
 |---|---|---|---|
@@ -122,6 +139,8 @@ Wunsch des Projektinhabers (29.11., 16:3x): „Bleibt Zeit: Kampf, Crews und Sze
 | `re3-studie.md` 7.2, 12 | Fassung 2, 11.11. | „Kriminelle … rauben jemanden aus“, „panische Person gesehen“ | ohne Polizei |
 | `verbindungen.md` 2, 3 | Fassung 3 | Ereignisse als ein Kanal | – |
 | `bauzettel-crews-ab.md`, `bauzettel-kampfreaktion-ab.md` | Fassung 2, 29.11. | wer angreift, Taten des Spielers | – |
+| `src/k3/npc.js` (NPC I) | Stand 2486a60 (außerhalb der Blöcke AUSBAU-C) | `fliehen_v` 3,5–5, `einmischen_nah_m` 5, Reaktion „einmischen“ (Ziel `x`, `y`, `da`, Tempo `v`), „beschäftigt“ bei gleich schwerer Reaktion, `streit` Schwere 1, Körperverletzung Schwere 2 | – |
+| `src/k3/nahkampf.js` | Fassung 2, 29.11. | Faust-Reichweite `reich_m` 1,2 m | `greif_m` 2,0 m = 1,2 m plus ein Schritt (**A**) |
 
 ## Annahmen (je Punkt vor dem Bau an den Daten geprüft)
 | Annahme | Geprüft an | Ergebnis |
@@ -130,3 +149,8 @@ Wunsch des Projektinhabers (29.11., 16:3x): „Bleibt Zeit: Kampf, Crews und Sze
 | Polizei I hört nur Arten der Klasse „verbrechen“ und `zeuge_will_melden` | `src/k3/polizei.js` `verbinde` | ja – `streit` und `panik` bringen keine Fahndung |
 | Kampfreaktion und Crews hören `streit` und `panik` nicht | `kampfreaktion.js` QUELLEN, `crews.js` QUELLEN | ja |
 | NPC I gibt Gruppe und Jähzorn je Läufer (`profil(m)`) | `src/k3/npc.js` `profil` | ja |
+| Fassung 5/6: NPC I setzt `m.v` jede Runde aus `r.v` der Reaktion (außer „einmischen“ mit `da`: steht) | `npc.js` `setze` (30.11., 06:3x) | ja – das Renntempo hält, solange die Reaktion läuft |
+| NPC I wählt am Knoten die Kante zum Ziel `r.x`, `r.y` und setzt `da` bis 5 m davor | `npc.js` `weg`, Schritt (Zeilen 236–238) | ja – neu ausrichten heißt `x`, `y` setzen und `da` löschen |
+| Eine Reaktion gleicher oder größerer Schwere macht NPC I „beschäftigt“ | `npc.js` `verarbeite` (`cur.schwere >= A.schwere`) | ja – deshalb Schwere 1 für den Anlauf (Befund 5) |
+| `starte` übernimmt `v0` einer laufenden Reaktion; `ende` setzt `m.v = r.v0` | `npc.js` `starte`, `ende` | ja – stand der Täter, setzt der Kern danach 1,3 m/s |
+| NPC I dreht beim Start auf Gehweg und Weg ortsgleich um (`s = Länge − s`, Seite gespiegelt) | `npc.js` `starte` | ja – dieselbe Umrechnung beim Zurückdrehen (Befund 7) |

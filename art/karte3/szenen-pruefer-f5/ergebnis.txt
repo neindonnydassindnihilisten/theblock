@@ -1,0 +1,18 @@
+v0 rc=0 ROT:  ERGEBNIS: 5 von 5 Prüfungen (49 s) – v0 unverändert (Grundlauf)
+v1 rc=1 ROT: Z3 ERGEBNIS: 2 von 5 Prüfungen (31 s) – v1 Greifen nur unter 2,0 m (Grenze ohne Zulage)
+v2 rc=1 ROT: Z3 ERGEBNIS: 2 von 5 Prüfungen (33 s) – v2 Ziel 4 m vor dem Opfer statt dahinter
+v3 rc=0 ROT:  ERGEBNIS: 5 von 5 Prüfungen (75 s) – v3 Punkt hinter dem Opfer nicht auf 4 m normiert
+v4 rc=0 ROT:  ERGEBNIS: 5 von 5 Prüfungen (54 s) – v4 Neu-Ausrichtung nach der ersten Sekunde jede Runde
+v5 rc=0 ROT:  ERGEBNIS: 5 von 5 Prüfungen (53 s) – v5 stehender Täter bleibt nach dem Anlauf stehen (kein Gehtempo 1,3)
+v6 rc=0 ROT:  ERGEBNIS: 5 von 5 Prüfungen (51 s) – v6 Takt ab dem Zugriff statt ab dem Beginn
+v7 rc=0 ROT:  ERGEBNIS: 5 von 5 Prüfungen (54 s) – v7 nur eine fremde Flucht unterbricht den Anlauf
+v8 rc=0 ROT:  ERGEBNIS: 5 von 5 Prüfungen (52 s) – v8 Schlag des Spielers ans Opfer stört den Raub nicht
+v9 rc=0 ROT:  ERGEBNIS: 5 von 5 Prüfungen (52 s) – v9 Blase beim Raub als entwischt gezählt
+v10 rc=0 ROT:  ERGEBNIS: 5 von 5 Prüfungen (52 s) – v10 Opfer im Anlauf nicht mehr geprüft (liegt, kämpft, Leute II)
+v11 rc=0 ROT:  ERGEBNIS: 5 von 5 Prüfungen (53 s) – v11 Anlauf-Reaktion mit Schwere 3 (schluckt mehr fremde Reaktionen)
+v12 rc=0 ROT:  ERGEBNIS: 5 von 5 Prüfungen (52 s) – v12 Anlauf-Reaktion ohne feste Dauer (zieht aus dem Zufall von NPC I)
+v13 rc=0 ROT:  ERGEBNIS: 5 von 5 Prüfungen (52 s) – v13 nach Abbruch altes Tempo auch über eine fremde Reaktion
+v14 rc=0 ROT:  ERGEBNIS: 5 von 5 Prüfungen (50 s) – v14 sofortiger Zugriff zählt nicht als Anlauf
+x1 rc=0 ROT:  ERGEBNIS: 5 von 5 Prüfungen (48 s) – x1 (Zeile der Datei) Z3 Tempo nach Abbruch nicht zurück
+Proben (Szenen-Kern unverändert, scratchpad probe.cjs): Probe1 Körperverletzung (Schwere 2) 3 m neben dem Täter im Anlauf: Szene läuft weiter, Täter bleibt in 'einmischen' (NPC I: beschäftigt) – bei der Prügelei: unterbrochen. Probe2: ein Anlauf zählt 15 Reaktionen in NPC I (z.reaktionen, z.je.einmischen). Probe3: 30 min nachts (Saat 9): 4 Anläufe, 3 Raube, 1 entwischt, kein Übergang beobachtet.
+FERTIG

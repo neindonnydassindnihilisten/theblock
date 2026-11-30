@@ -1,9 +1,9 @@
 {
  "status": "läuft",
  "start": "2026-11-30T05:28:21+01:00",
- "herzschlag": "2026-11-30T06:20:19+01:00",
+ "herzschlag": "2026-11-30T06:28:23+01:00",
  "auftrag": "2026-11-30-0124-ausbau-c",
- "paket": "Szenen Fassung 5 abschließen (Gegenproben neu, Probe, zweiter Prüfer)",
+ "paket": "Szenen Fassung 6 (zweiter Prüfer über F5 eingearbeitet) – voller Gegenproben-Lauf, Probe",
  "erledigt": [
   "C1 Leben, Verletzung, Tod, Krankenhaus",
   "C2 Nahkampf",
@@ -20,6 +20,6 @@
   "C9 Wurfwaffen (Fassung 2, 151/151)"
  ],
  "notiz": "Lauf 10 übernimmt die Sperre nach Limit (Herzschlag 03:27, älter als 30 Minuten) – „übernommen nach Limit“.",
- "jetzt": "Gegenproben Szenen F5 voll (130 Zeilen, seit 05:32, fast fertig); Szenen Fassung 6 im Arbeitsbaum (Kern, Prüfung 5/5, Ausgangswert 2/5), Vorlauf der 25 neuen Gegenproben (STAND 127 von 130, erkannt 125, 48 min, Herzschlag 06:20)",
+ "jetzt": "Szenen Fassung 6 übernommen; als Nächstes Vergleichsstände (Inventar, Heist, Wurf), dann voller Gegenproben-Lauf F6 (154 Zeilen, ~50 min)",
  "naechstes_paket": "keins in Spur C – Zusammenführen, sobald alle vier Sperren auf „fertig“ stehen; danach als neues Paket die Stufe „Ermittlung“"
 }
