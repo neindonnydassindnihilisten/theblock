@@ -192,8 +192,10 @@ Grundlage: die Antworten des Projektinhabers vom 29.11., 21:3x–21:5x (oben). W
 - **Waffe sichtbar in der Hand** = Schusswaffe oder Nahkampfwaffe (nicht die Faust) zu Fuß.
 - **Zeuge meldet „vermummt“ statt des Verhaltens** (gemessen: er sieht zuerst die Sturmhaube): zählt als Hinweis, wenn das Verhalten bis 60 echte s und 8 m davon gemeldet wurde; je Melder und Szene ein Hinweis.
 - **Eine Streife je Ermittlung, 60 s umschauen, höchstens 60 s anfahren**, 10 s ohne Sicht verloren (wie Polizei II); ein abgesuchter Ort bekommt erst mit einem neuen Hinweis wieder eine Streife.
-- **Kontrolle:** Beamte steigen aus (3 m/s, bis 30 m wie Polizei II), bis 8 m, 10 s; über 15 m weg, wegfahren (Auto ab 1 m/s), hineingehen oder einsteigen: Stufe 1; **verdächtiges Verhalten in der Kontrolle: Stufe 1** (Wortlaut „bei verdächtigem Verhalten … Stufe 1“).
+- **Kontrolle:** Beamte steigen aus (3 m/s, bis 30 m wie Polizei II), bis 8 m, 10 s; über 15 m weg, wegfahren (Auto ab 1 m/s), hineingehen oder als Fahrgast einsteigen: Stufe 1; **verdächtiges Verhalten in der Kontrolle: Stufe 1** (Wortlaut „bei verdächtigem Verhalten … Stufe 1“).
 - **Fund:** Schusswaffe, Ware, große Beute (wie C8) – Festnahme ohne Fahndung (Kaution Stufe 1); **Messer, Schläger** wie Werkzeug und Sturmhaube nur Hinweis (Wortlaut nennt nur die Schusswaffe).
 - **Sturmhaube hilft teilweise:** umgezogen und ohne Sturmhaube nicht erkannt; Statur gibt es im Spiel noch nicht.
 - **Anzeige:** Platzhalter `[E]` vor den Sternen im Zettel der Probe (Design vom Projektinhaber).
 - **Nicht gebaut:** Bestechen in der Kontrolle (braucht die Bestechung aus NPC II mit Risiko), Werkzeug an Türen, Polizisten zu Fuß als Figuren, Autos durchsuchen, Täterprofil (Spur A).
+- **Fassung 3 (nach dem zweiten Prüfer über Fassung 2):** Verdacht in der Kontrolle nur, wenn die Streife ihn sieht; vor dem Laden erst nach 3 s neuem Stehen in der Kontrolle (Zeit, die Sturmhaube abzusetzen), eine Waffe in der Hand sofort; Hinfahren höchstens 180 s; ohne Tempo der Figur gilt „stehen“; die letzte Beschreibung gilt. **A**, kippbar.
+- **Offen zum Kippen:** „Sturmhaube allein … keine Meldung“ – das Inventar (C8) lässt Zeugen „vermummt“ weiter melden (0 Punkte); Vorschlag für später: Klasse der Arten „vermummt“ und „verdaechtig“ in NPC I auf „auffällig“ (Leute schauen, niemand meldet).

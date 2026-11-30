@@ -6130,11 +6130,13 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
 // offenen Laden mit Kundschaft (ohne Lager, Spedition, Bootswerft); „hineingehen“ ist eine Schnittstelle (die Läden haben noch keine Innenräume); verdächtiges Verhalten in der
 // Kontrolle → Stufe 1; Fund „Schusswaffe“ nur Schusswaffen (Messer, Schläger: Hinweis); drinnen, als Fahrgast oder gesperrt keine Kontrolle (hineingehen oder wegfahren aus
 // der Kontrolle = entzogen); höchstens 60 s im Anfahren, dann schaut sie und gibt auf; Erkennen über Kleidung oder vermummt (verdächtiges Verhalten gibt es nur zu Fuß).
+// Fassung 3 (Lauf 10, nach dem zweiten Prüfer über Fassung 2, Bauzettel Abschnitt 6a): Verdacht in der Kontrolle nur, wenn die Streife ihn sieht, und vor dem Laden erst nach
+// 3 s neuem Stehen in der Kontrolle (Zeit zum Absetzen der Sturmhaube; eine Waffe in der Hand sofort); höchstens 180 s im Hinfahren; Zustand mit den Szenen.
 // Kein Code aus alt/.
 (function (wurzel) {
   'use strict';
   const REGELN = {
-    laden_m: 8, laden_s: 3, steht_fuss_v: 0.5, melde_s: 60, akte_s: 3 * 3600, neu_m: 30, suche_s: 5, schauen_s: 60, zu_s: 60,
+    laden_m: 8, laden_s: 3, steht_fuss_v: 0.5, melde_s: 60, akte_s: 3 * 3600, neu_m: 30, suche_s: 5, schauen_s: 60, zu_s: 60, hin_s: 180,
     kontrolle_m: 8, kontrolle_s: 10, weg_m: 15, steht_v: 1, fuss_v: 3, fuss_max: 30, verlieren_s: 10, gleich_s: 60, gleich_m: 8, ereignis: [0, 60]
   };
   const ART = 'verdaechtiges_verhalten', ENTZOGEN = 'kontrolle_entzogen', TAG = 86400;
@@ -6201,11 +6203,11 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
     // die nächste freie Streife zum Ort der Akte (Luftlinie, Gleichstand: kleinere Kennung); eine schon fahrende oder schauende fährt zum neuen Ort
     schicke() {
       const A = this.akte; if (!A) return; const zp = this.P.punkt_bei(A.ort.x, A.ort.y);
-      if (this.streife) { const u = this.einheit(), S = this.streife; if (!u) { this.streife = null; this.kontrolle = null; } else { if ((S.phase === 'hin' || S.phase === 'schaut') && this.P.plane(u, zp.r, zp.d, 'streife') !== null) { S.phase = 'hin'; S.bis = null; } return; } }
+      if (this.streife) { const u = this.einheit(), S = this.streife; if (!u) { this.streife = null; this.kontrolle = null; } else { if ((S.phase === 'hin' || S.phase === 'schaut') && this.P.plane(u, zp.r, zp.d, 'streife') !== null) { S.phase = 'hin'; S.bis = null; S.hin_bis = this.echt + this.R.hin_s; } return; } }
       let b = null, bd = Infinity;
       for (const u of this.P.einheiten) { if (u.art !== 'streife' || u.zustand !== 'streife' || u.r === null) continue; const q = this.P.lage(u), d = Math.hypot(q.x - A.ort.x, q.y - A.ort.y); if (d < bd - 1e-9 || (Math.abs(d - bd) <= 1e-9 && u.id < b.id)) { bd = d; b = u; } }
       if (!b || this.P.plane(b, zp.r, zp.d, 'streife') === null) { this.suche_bis = this.echt + this.R.suche_s; return; }
-      b.zustand = 'ermittelt'; this.streife = { id: b.id, phase: 'hin', bis: null, fuss: 0, sah: this.echt, ziel: null, zu_bis: null }; this.z.streifen++;
+      b.zustand = 'ermittelt'; this.streife = { id: b.id, phase: 'hin', bis: null, fuss: 0, sah: this.echt, ziel: null, zu_bis: null, hin_bis: this.echt + this.R.hin_s }; this.z.streifen++;
     }
     frei_geben(u) { if (u && u.zustand === 'ermittelt') { u.zustand = 'streife'; u.weg = []; u.zr = null; u.zd = null; u.ziel = null; } this.streife = null; this.kontrolle = null; }
     ende_akte(grund) {
@@ -6222,7 +6224,8 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
     bewege(dt) {
       const S = this.streife; if (!S) return; const u = this.einheit(); if (!u) { this.streife = null; this.kontrolle = null; return; }
       const s = this.welt.spieler, R = this.R;
-      if (S.phase === 'hin') { if (this.P.fahre(u, dt)) { S.phase = 'schaut'; S.bis = this.echt + R.schauen_s; u.zr = null; u.weg = []; } }
+      // hinfahren höchstens hin_s (kein Weg, Stau): dann schaut sie sich dort um, wo sie ist, und gibt auf (nichts hängt für immer)
+      if (S.phase === 'hin') { if (this.P.fahre(u, dt) || this.echt >= S.hin_bis - 1e-9) { S.phase = 'schaut'; S.bis = this.echt + R.schauen_s; u.zr = null; u.weg = []; } }
       else if (S.phase === 'schaut' && this.echt >= S.bis - 1e-9) { if (this.akte) this.akte.besucht = true; this.frei_geben(u); return; }   // der Ort ist abgesucht: keine zweite Streife dorthin, bis ein neuer Ort kommt
       if ((S.phase === 'hin' || S.phase === 'schaut') && this.erkennt(u)) { S.phase = 'zu'; S.sah = this.echt; S.zu_bis = this.echt + R.zu_s; S.fuss = 0; S.ziel = null; u.zr = null; u.weg = []; this.z.erkannt++; }
       // drinnen, als Fahrgast, gesperrt (Leben): außer Reichweite der Beamten – vor der Kontrolle verloren, in der Kontrolle entzogen
@@ -6238,13 +6241,14 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
           if (u.zr !== null && u.zr !== undefined && this.P.fahre(u, dt)) { u.zr = null; u.weg = []; }
         } else { u.zr = null; u.weg = []; S.ziel = null; S.fuss = Math.min(R.fuss_max, S.fuss + R.fuss_v * dt); }
         if (this.abstand(u, s.x, s.y) <= R.kontrolle_m + 1e-9 && (!this.im_auto() || this.Q.tempo() < R.steht_v)) {
-          S.phase = 'kontrolle'; this.kontrolle = { seit: this.echt, bis: this.echt + R.kontrolle_s }; this.z.kontrollen++; this.melde('kontrolle_start', { einheit: u.id }); }
+          S.phase = 'kontrolle'; this.kontrolle = { seit: this.echt, bis: this.echt + R.kontrolle_s }; this.z.kontrollen++; if (this.vor_seit !== null) this.vor_seit = this.echt;   // vor dem Laden zählt erst neues Stehen (Zeit, die Sturmhaube abzusetzen)
+          this.melde('kontrolle_start', { einheit: u.id }); }
         return;
       }
       if (S.phase === 'kontrolle') {
         // weglaufen (Beamte bleiben stehen), wegfahren, hineingehen, einsteigen: entzogen; verdächtiges Verhalten vor ihren Augen: Stufe 1
         if (weg || this.abstand(u, s.x, s.y) > R.weg_m + 1e-9 || (this.im_auto() && this.Q.tempo() >= R.steht_v - 1e-9)) { this.entzogen(u); return; }
-        const V = this.jetzt_verhalten(); if (V) { this.stufe1(u, VERDACHT, 'verdacht', V.was); return; }
+        const V = this.jetzt_verhalten(); if (V && this.Q.sieht(u, s.x, s.y) !== null) { this.stufe1(u, VERDACHT, 'verdacht', V.was); return; }   // „vor den Augen der Streife“
         if (this.echt >= this.kontrolle.bis - 1e-9) this.fund(u);
       }
     }
@@ -6300,7 +6304,8 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
     zustand() {
       const r3 = v => Number.isFinite(v) ? Math.round(v * 1000) / 1000 : -1, a = [r3(this.echt), r3(this.takt_bis), r3(this.vor_seit), this.vor_laden || '', r3(this.suche_bis), this.nr, this.warte.length, this.gemeldet ?? -1, this.spur.length];
       const A = this.akte; if (A) { a.push(1, r3(A.seit), r3(A.letzte), r3(A.ende), r3(A.ort.x), r3(A.ort.y), r3(A.ort.t), A.hinweise.length, A.kontrolliert ? 1 : 0, A.besucht ? 1 : 0, A.beschreibung ? [A.beschreibung.kleidung, A.beschreibung.auto, A.beschreibung.vermummt ? 1 : 0].join('|') : ''); } else a.push(0);
-      const S = this.streife; if (S) a.push(S.id, PHASEN.indexOf(S.phase), r3(S.bis), r3(S.fuss), r3(S.sah), r3(S.zu_bis), S.ziel ? S.ziel.r : -1); else a.push(0);
+      const S = this.streife; if (S) a.push(S.id, PHASEN.indexOf(S.phase), r3(S.bis), r3(S.fuss), r3(S.sah), r3(S.zu_bis), r3(S.hin_bis), S.ziel ? S.ziel.r : -1, S.ziel ? r3(S.ziel.d) : -1); else a.push(0);
+      for (const v of this.spur) a.push(r3(v.t), r3(v.x), r3(v.y), v.von.size);
       if (this.kontrolle) a.push(r3(this.kontrolle.seit), r3(this.kontrolle.bis)); else a.push(0);
       for (const k of Object.keys(this.z)) a.push(this.z[k]);
       return a;

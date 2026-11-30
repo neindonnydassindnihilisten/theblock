@@ -1,6 +1,6 @@
-# Bauzettel Ermittlung – die Stufe vor Fahndung Stufe 1 (Ausbau-Lauf C 10, 30.11.2026) – Paket C10, Fassung 2
+# Bauzettel Ermittlung – die Stufe vor Fahndung Stufe 1 (Ausbau-Lauf C 10, 30.11.2026) – Paket C10, Fassung 3
 
-**Fassung 2 (Lauf 10, nach dem zweiten Prüfer): Abschnitte 1 und 4 nachgezogen, Abschnitt 6 neu.**
+**Fassung 2 (Lauf 10, nach dem zweiten Prüfer): Abschnitte 1 und 4 nachgezogen, Abschnitt 6 neu. Fassung 3 (Lauf 10, nach dem zweiten Prüfer über Fassung 2): Abschnitt 6a.**
 
 Auftrag 2026-11-30-0528-ausbau-c (bezug 2026-11-27-1607; Regel „Nachts weiterarbeiten“, 30.11., 00:31). Zweig `claude/ausbau-kampf`. Grundlage: die Antworten des Projektinhabers vom 29.11., 21:3x–21:5x (Fragerunden „Sturmhaube / vor der Fahndung“ und „Ermittlung“, Wortlaut in `wahlen-c.md`). Was dort offen blieb, ist **nach Vorschlag, 30.11., kippbar** entschieden. **A** = Annahme ohne Quelle. Maßstab: „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel“.
 
@@ -44,7 +44,7 @@ Bestechen in der Kontrolle (Fassung 2 – braucht die Bestechung aus NPC II mit 
 ## 4. Regeln mit Zahlen
 | Zahl | Wert | Herkunft |
 |---|---|---|
-| Laden | bis 8 m vor der Tür, stehend (bis 0,5 m/s) 3 s lang vor demselben Laden; offen nach der Wirtschaft; nicht Lager, Spedition, Bootswerft (Fassung 2) | 8 m = `laden_m` in Polizei II und Leben; 3 s, 0,5 m/s, Ladenarten **A** |
+| Laden | bis 8 m vor der Tür, ohne Wand (wie der Kauf in C8), stehend (bis 0,5 m/s; ohne Tempo gilt stehen) 3 s lang vor demselben Laden; offen nach der Wirtschaft; nicht Lager, Spedition, Bootswerft (Fassung 2) | 8 m = `laden_m` in Polizei II und Leben; 3 s, 0,5 m/s, Ladenarten **A** |
 | Zeugen-Zuordnung | ein Zeuge meldet in derselben Szene nur „vermummt“ oder „verdächtig“ (Inventar): zählt, wenn das Verhalten bis 60 echte s (ein Meldetakt) und bis 8 m (vor demselben Laden) davon gemeldet wurde; je Melder und Szene ein Hinweis | **A** (Fassung 2; gemessen: der Zeuge sieht zuerst die Sturmhaube und meldet sie, das Verhalten 3 s später übergeht NPC I als „beschäftigt“) |
 | Kleinzahlen | neuer Versuch nach 5 s, wenn keine Streife frei ist; höchstens 50 eigene Meldungen und 50 Hinweise gemerkt | **A** |
 | Meldetakt | beim Beginn, dann alle 60 echte s | wie `verdacht_s` im Inventar (C8, Abschnitt 4: „beim Sichtbarwerden, dann alle 60 echte s“) |
@@ -85,6 +85,25 @@ Eigener Agent nach `pruefer-vorlage.md`: 20 Befunde, **14 eigene Fehlervarianten
 | v1–v14 | Zuordnung ohne Ort, ohne Zeit; ein Melder je Szene; drinnen erkennen; drinnen melden; Meldungen nach Länge; Sturmhaube und Bohrmaschine als Werkzeug; „kontrolliert“ nicht zurück; nach der Kontrolle wieder Streife; Auto; fremde Streife in der Selbstprüfung; Beschreibung beim Entziehen; neuer Hinweis ohne neuen Ort | je ein Fall in E2–E5 und je eine Zeile „Fassung 2“ in `test/k3-ermittlung-mutationen.cjs` (131 Zeilen) |
 - **Prüfung zuerst:** Fassung-2-Prüfung gegen den Kern Fassung 1: **2 von 5** (`art/karte3/ermittlung-ausgangswert-f2.txt`), gegen Fassung 2: 5 von 5 (`art/karte3/ermittlung-test-f2-ohne.txt`).
 - **Probe:** Ladetest `test/k3-ermittlung-welt.cjs` vor der Probe (Ausgangswert „ERMITTLUNG fehlt“), danach ERMITTLUNG-WELT ok (`art/karte3/ermittlung-welt-test.txt`). Dabei gefunden: die Probe Inventar war ohne Polizei I und Schuss verknüpft (anders als die Prüfung, F58) – „vermummt“ kam in der Probe nie in die Beschreibung; behoben (LC18), INVENTAR-WELT ok.
+
+## 6a. Zweiter Prüfer über Fassung 2 (Lauf 10, 30.11.2026) – Fassung 3 (nach Vorschlag, 30.11., kippbar)
+Eigener Agent: 17 Befunde, **12 eigene Varianten – alle grün** (`art/karte3/ermittlung-pruefer-f2/`). Dazu fand er, dass **zwei Prüffälle hinter einem Kommentar mitten in der Zeile standen** (F59; „nicht heran“ und „Zeuge, Quelle“) – der Gegenproben-Lauf über Fassung 2 war damit ab 07:53 ungültig (abgebrochen bei 83 von 131); dieselbe Art Fehler stand seit Lauf 8 in `test/k3-kampfreaktion.cjs` (Prüfung der REGELN von Polizei I) – berichtigt, 7 von 7 (LC20).
+| Nr. | Befund | Was daraus wurde |
+|---|---|---|
+| 1–3 | Prüfung kaputt (F59), Langlauf misst nichts von der Ermittlung | berichtigt; Langlauf bleibt Messgröße (gemessen: 10 Meldungen, 0 Hinweise – Zeugen am Kiosk werden vom Spieler „aufgehalten“, Polizei I); die Wege stehen in E2–E4 |
+| 5 | „ohne Wand“ beim Laden ohne Herkunft | wie der Kauf im Inventar (C8: „ohne Wand“) – in Abschnitt 4 |
+| 6 | Liste der Betriebe ohne Kundschaft unvollständig (Schrottplatz, Schlosserei, Werkstatt, Reifen, Autohändler) | bleibt **A** – zum Kippen im Kurzstand |
+| 7 | Beschreibung der Akte wird vom neuen Hinweis ersetzt | **A**: die letzte Beschreibung gilt (wie Polizei I bei der Fahndung) |
+| 8 | Verdacht in der Kontrolle ohne Sicht | nur, wenn die Streife ihn sieht (`Q.sieht`); Fall „ohne Sicht“ |
+| 9 | Lesart „Sturmhaube allein … keine Meldung“ – das Inventar (C8) lässt Zeugen „vermummt“ weiter melden (0 Punkte) | **offen, zum Kippen**: ein Umbau von C8 (Klasse der Arten „vermummt“, „verdaechtig“ in NPC I nicht mehr „verbrechen“) ändert Zeugen, Polizei I und die Prüfungen C4 und C8 – nicht mehr in diesem Lauf; die Ermittlung macht aus einer solchen Meldung nur mit einem Verhalten derselben Szene einen Hinweis |
+| 10 | „einsteigen“ gilt nur für Bus und Taxi | Wahl berichtigt: als Fahrgast einsteigen; ins eigene Auto steigen ist erst mit Wegfahren (ab 1 m/s) entzogen |
+| 12 | Tempo der Figur | ohne Tempo gilt „stehen“ (**A**, Fall „Tempo unbekannt“); die Probe setzt es in jedem Schritt |
+| 13 | Verdacht schon in der ersten Runde der Kontrolle (Zähler vom Warten davor) | vor dem Laden zählt in der Kontrolle erst neues Stehen (3 s Zeit, die Sturmhaube abzusetzen); eine Waffe in der Hand sofort (**A**); Fall „Sturmhaube in 2 s ab“ |
+| 14 | Zeugen-Zuordnung kann eine Sturmhaube allein zum Hinweis machen (bis 60 s um das Verhalten, 8 m) | bleibt **A**: derselbe Mensch stand in dieser Minute vermummt vor demselben Laden – zum Kippen im Kurzstand |
+| 16 | Hinfahren ohne Zeitgrenze | höchstens 180 s (**A**), dann schaut sie, wo sie ist, und gibt auf; Fall „kommt nicht an“ |
+| 17 | Zustand ohne Szenen und Ziel | im Zustand |
+| v1–v12 | Zuordnung nur nach vorn; Art „verdaechtig“; nur letzte Szene; Fahrgast; neuer Versuch; besucht; neuer Ort beim Schauen; Tempo fehlt; Selbstprüfung Kontrolle; vermummt ohne Beschreibung; Weg der freien Streife; Tod in der Kontrolle | je ein Fall (E1–E5) und je eine Zeile „F3 …“ in `test/k3-ermittlung-mutationen.cjs` (151 Zeilen) |
+- **Prüfung zuerst:** Fassung-3-Prüfung gegen den Kern Fassung 2: **3 von 5** (`art/karte3/ermittlung-ausgangswert-f3.txt`; rot: kommt nicht an, Sturmhaube in 2 s ab, Verdacht ohne Sicht), gegen Fassung 3: 5 von 5 (`art/karte3/ermittlung-test-f3-ohne.txt`). Probe neu: ERMITTLUNG-WELT, INVENTAR-WELT, SZENEN-WELT ok (`art/karte3/ermittlung-welt-test-f3.txt`).
 
 ## Quellen
 | Quelle | Stand | Was übernommen | Abweichung |
