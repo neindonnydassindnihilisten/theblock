@@ -28464,8 +28464,7 @@
      "regel": "Der Wurf wählt sein Ziel nach derselben Regel wie der Schuss (Kegel 10°, Wand, nicht tot), Händler und eine Hand wie C3; Treffer nur über K.verletze."
     }
    },
-   "status": "offen",
-   "fehlt": "in Arbeit (Lauf 9)",
+   "status": "erfüllt",
    "anforderungen": [
     {
      "nr": 1,
@@ -28487,8 +28486,37 @@
     {
      "nr": 2,
      "text": "Prüfung zuerst mit Ausgangswert, Kern, Gegenproben, Probe mit Ladetest, zweiter Prüfer",
-     "status": "offen",
-     "fehlt": "in Arbeit"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/wurf-gegenproben-f2-voll.txt",
+       "enthaelt": [
+        "ERGEBNIS: 11 von 11 Prüfungen, Gegenproben 151 von 151"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/wurf-ausgangswert-f2.txt",
+       "enthaelt": [
+        "6 von 11"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/wurf-welt-test-f2.txt",
+       "enthaelt": [
+        "WURF-WELT: ok"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-wurfwaffen-ab.md",
+       "enthaelt": [
+        "## 6. Zweiter Prüfer (Lauf 9, 30.11.2026)"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
@@ -28504,7 +28532,78 @@
       }
      ]
     }
-   ]
+   ],
+   "nachtrag": "Lauf 10 (30.11., 05:3x): C9 fertig in Lauf 9 (Commit 6501384); Szenen Fassung 5 aus Lauf 9 wird in Auftrag 2026-11-30-0528-ausbau-c abgeschlossen (Lauf 9 endete am Limit ohne Gegenproben-Ergebnis)."
+  },
+  {
+   "id": "2026-11-30-0528-ausbau-c",
+   "zeit": "2026-11-30 05:28",
+   "eingetragen": "30.11.2026, 05:3x (Lauf 10)",
+   "system": "szenen",
+   "wortlaut": "Geplante Aufgabe C, Regel „Nachts weiterarbeiten“ (Projektinhaber 30.11.2026, 00:31: „Wir haben genug zu tun oder? Nachts bleibt nichts stehen?“; Auswahl „Offene Punkte abarbeiten (Vorschlag)“ – „Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen. … Zusammengeführt wird dann Montag um 12:00.“ und zu Fragen „Nach Vorschlag entscheiden“ – „Die Spur entscheidet selbst, markiert es als kippbar und baut weiter. Namen und Design bleiben trotzdem Platzhalter.“). Lauf 10 der Spur C (Sperre übernommen nach Limit, Herzschlag 03:27): zuerst Szenen Fassung 5 aus Lauf 9 abschließen (Frage 12 nach Vorschlag: der Täter läuft sichtbar hin – Gegenproben neu gemessen, Probe, Ladetest, zweiter Prüfer), dann die nächsten offenen Punkte nach Wichtigkeit (Kampf, Crews, Szenen, Leben, Ausrüstung; nicht C7, keine Heists).",
+   "okay": {
+    "wortlaut": "Offene Punkte abarbeiten (Vorschlag) – Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen.",
+    "zeit": "30.11.2026, 00:31",
+    "dazu": "Fragen: „Nach Vorschlag entscheiden“ – kippbar markieren, Namen und Design Platzhalter"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Nachtlauf bis 30.11., 11:00 (ab 11:00 kein neues Stück, bis 11:30 Schlussstand, dann Sperre „fertig“ mit „Spur C fertig“). Was Lauf 9 nicht hochgeladen hat (Gegenproben Szenen F5), wird neu gemessen statt angenommen.",
+   "status": "offen",
+   "fehlt": "in Arbeit (Lauf 10)",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Szenen Fassung 5 fertig: Gegenproben ganz (130), Probe neu mit Ladetest, zweiter Prüfer, Befunde behoben",
+     "status": "offen",
+     "fehlt": "in Arbeit"
+    },
+    {
+     "nr": 2,
+     "text": "Weitere offene Punkte nach Wichtigkeit, je mit voller Prüfkette, Wahlen nach Vorschlag (kippbar)",
+     "status": "offen",
+     "fehlt": "in Arbeit"
+    },
+    {
+     "nr": 3,
+     "text": "Schlussstand im Kurzstand (Abschnitt „Für den Projektinhaber zum Kippen“), Sperre ab 11:00 „fertig“ mit „Spur C fertig“",
+     "status": "offen",
+     "fehlt": "am Ende des Laufs"
+    }
+   ],
+   "vorab": {
+    "f1": "Daten: Belegung und Läufer wie die Probe (gesamt.js baue mit Objekt D, art/karte3/npc-daten.json, Belegung San Andreas); Meile x 500, y 1615. Szenen F5 ändert nur den Raub-Ablauf in src/k3/szenen.js (Täter läuft über NPC I „einmischen“ hin).",
+    "f2": "Annahmen: NPC I hält beim Einmischen 5 m vor dem Ziel an (daher Ziel 4 m hinter dem Opfer); 3,5 m/s wie die langsamste Flucht in NPC I; Takt 120 s > Anlauf 15 s (keine Überlappung) – je im Kern und in npc.js nachgesehen (Lauf 9, Bauzettel 6c) und hier am Ausgangswert und an der Prüfung 5 von 5 neu gemessen.",
+    "f3": "Ursache statt Stelle: Frage 12 (der Kern ließ niemanden laufen). Gleicher Grund früher: LC3 (Zustand jede Runde durchsetzen) – der Anlauf wird jede Runde auf Sperren geprüft.",
+    "f4": "Gemessen mit test/k3-szenen.cjs (Z1–Z5, Ausgangswert am Kern F4: 3 von 5, art/karte3/szenen-ausgangswert-f5.txt), Gegenproben test/k3-szenen-mutationen.cjs (130 Zeilen, in Lauf 10 neu gemessen), Ladetest test/k3-szenen-welt.cjs.",
+    "f5": "Probe-Spieldatei dist/der-block-karte3-probe-c.html, Sprungpunkte „Test: Szenen – Markt …“ und „… – Meile …“: man sieht den Täter auf das Opfer zurennen. Der Projektinhaber sieht es beim Zusammenführen (30.11., 12:00).",
+    "f6": "Kleinster Schritt: Gegenproben-Ergebnis hochladen, dann Probe, dann zweiter Prüfer. Nicht angefasst: fahren.js, verkehr.js, Motor, Hauptspieldatei, bestehende fremde Kerne."
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Fragen an den Projektinhaber entscheidet die Spur nach Vorschlag: Wahl „nach Vorschlag, 30.11., kippbar“",
+     "regel": "Frage 12 (sichtbar hinlaufen) ist nach Vorschlag entschieden; Eintrag in wahlen-c.md und im Kurzstand unter „Für den Projektinhaber zum Kippen“."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**Szenen am Straßenrand:** Prügelei, Handtaschenraub, Unfall, Deal – passieren, ob man hinschaut oder nicht.",
+     "regel": "Der Raub läuft weiter, auch wenn der Spieler nicht hinschaut; nur die Blase (100 m) begrenzt ihn."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "Kriminelle klauen das teuerste stehende Auto im Umkreis oder rauben jemanden aus (alle 5 Sekunden eine Chance).",
+     "regel": "Der Täter ist ein Krimineller, der sich ein Opfer sucht und zu ihm hingeht; Panik danach wie bisher."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "**Nichts hängt für immer:** Jeder Wartezustand hat ein Ende (Zeitgrenze, Ausweichplan, zuletzt Entfernen außer Sicht).",
+     "regel": "Der Anlauf endet spätestens nach 15 s („entwischt“), bei Sperren („unterbrochen“, „gestört“) oder außerhalb der Blase."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Was davon gibt es in echt nicht? Nenne jede Form, Linie oder Zahl, die in keiner der Quellen vorkommt (mit Stelle im Probebild).",
+     "regel": "Der zweite Prüfer über Szenen F5 läuft als eigener Agent; jeder Befund ist ein Fehler und wird behoben oder offen benannt."
+    },
+    "docs/plan/bauzettel-crews-ab.md": {
+     "zitat": "Von den Läufern, die im Revier einer Crew zuerst gesehen werden, ist jeder zehnte (fest nach Nummer",
+     "regel": "Angreifer der Crews sind von Szenen ausgeschlossen (bleibt in F5, Zeile „Angreifer machen mit“)."
+    }
+   }
   }
  ]
 }
