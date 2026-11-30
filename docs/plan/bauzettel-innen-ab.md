@@ -80,3 +80,58 @@ Befunde im Wortlaut gekürzt: `art/karte3/innen/pruefer2-lauf1.txt`. Jeder Befun
 ## 7. Zweiter Prüfer, Runde 2 (30.11.2026) und Behebung
 - Befunde: Laden ragt am schrägen Haus noch bis 0,38 m über den Grundriss (W15 sagte „liegt darauf“); Stütze stand 3 cm in der Treppenwange; **Wohnbereich auf der falschen Seite** – die Quelle verlangt ihn an der Fensterwand mit der Außentreppe (rechts), der Garten links war nur geschlossen; Texte („darf größer sein“, „Umlauf 2,2 m“); Prüflücke „Treppenwangen nicht hart“ (gemessen: gleichwertig, jede Wange ist über 1,6 m hoch – die doppelte Bedingung ist gestrichen); Fenster im Seitenschiff ohne Quelle.
 - Behoben: Wohnbereich rechts hinten an der Fensterwand des Flügels, Fenster dort (nicht hinter dem Schornstein), Fenster im Seitenschiff gestrichen; Treppe hinten links; Stützen bei s 44 und 48; Texte; I1 misst den Überstand des Laden-Raums (Grenze 0,5 m, gemessen 0,38 m), I3 prüft, dass 0,45 m vor jeder Seite eines harten Körpers gesperrt ist; Gegenprobe „Hohe Körper ab 2,5 m“ neu.
+
+## 8. Nachtarbeit N1 – Vorlagen-Baukasten für Räume mit Schnitt (Auftrag 2026-11-30-0126-ausbau-e-nacht, 30.11.2026, 01:3x)
+Okay: Projektinhaber 30.11.2026, 00:31, „Offene Punkte abarbeiten (Vorschlag)“; Fragen nach Vorschlag (Wahlen W18 ff., kippbar). Reihenfolge der Nacht (W18): N1 Baukasten mit Schnitt-Vorlagen → N2 nahtlose Räume in gewöhnlichen Häusern (Kneipe, Lagerhalle am Hafen) → N3 Bahnhofshalle → N4 Kippfragen von Lauf 1. Isometrische Sicht innen gibt es seit Lauf 1 (Sicht 5).
+
+### 8.1 Ausgangslage (gemessen 30.11.2026, 01:2x am Stand 1a7cd10)
+- `laden()` in `innen_daten.py` ist an die eine Vorlage gebunden: Außenwände fest als Rechteck mit Tür vorn, Trennwände nur quer (v fest), Raum immer mittig zur Haustür, Schaufenster nur vorn. Für Wohnungen (Eingang vom Treppenhaus, Raum seitlich der Haustür, Fenster vorn und hinten) reicht das nicht.
+- Häuser (gemessen mit einem Spähskript): Platte `L1758_3` Riegel 28,1 × 12,0 m, 5 Geschosse zu 2,80 m; Altbau `G1511` 23,8 × 12,1 m, 5 Geschosse zu 3,72 m, Tür mittig; Altbau `G2721` 20,4 × 12,5 m, 4 Geschosse zu 3,75 m; Werkstätten sind Hofbauten mit unregelmäßigem Umriss (`W1373` 19,2 × 15 m, Rechteckanteil 0,54). Lauben gibt es in den Stadtdaten nicht (nur die Fläche „Kleingärten West/Ost“ in `lage.py`; Stadtdaten gehören Spur D).
+
+### 8.2 Verbindungsplan
+| Verbindung | Weg | Nie passieren darf | Messung |
+|---|---|---|---|
+| Vorlage (Daten) → Baukasten (`innen_daten.py`) | eine Funktion `schnitt_raum(V, an)` für alle Vorlagen mit Schnitt; der Laden läuft über denselben Weg | Laden ändert sich unbemerkt | V0: Laden-Raum aus dem Baukasten = Laden-Raum von Lauf 1 (Schlüssel für Schlüssel) |
+| Baukasten → Kern `innen.js` | dieselben Felder wie der Laden (Umriss, Körper, Böden, Tür mit `innen_tuer`, `aussen`, `innen`) | Kern braucht Änderung | Kern bleibt unverändert (`git diff`), I1–I8 bleiben grün |
+| Baukasten → Motor-Teil | Wände `waende_frei`, Decke, blinde Fenster wie beim Laden | Motor-Teil braucht Sonderwege | Weltprüfung je Raum hinein/hinaus im echten Motor |
+| Haus der Karte → Fensterblick | je Fenster: Punkt auf der echten Fassade, Höhe des Geschosses, Richtung nach außen, was davor liegt (Gehweg/Straße oder Hof) | Fenster liegt nicht auf der Fassade; Blick „Straße“ zeigt in einen Hof | V6 rechnet Fassade und Gehweg selbst nach |
+| Stellflächen → spätere Systeme (Unterschlupf, Labor, Garage, Growhaus) | `IN.stellflaechen(raum, zweck)` wie beim Laden | Labor oder Growhaus von der Straße einsehbar (immobilien.md 6) | V7: Sichtlinie Fenster → Stellfläche geht durch eine Wand |
+
+### 8.3 Was gebaut wird
+1. Baukasten `schnitt_raum` (ersetzt `laden()`): Rahmen u längs der Fassade, v ins Haus; `lage` (Versatz des Raums zur Haustür, Vorgabe: mittig wie der Laden), `etage` (Geschoss für den Fensterblick), Höhe aus dem Haus (`hoehe: "geschoss"` = Geschosshöhe − Decke) oder fest; Eingang an jeder Wand (`eingang.wand` vorn/hinten/links/rechts); Innenwände längs u oder v mit Tür; Fenster an jeder Außenwand (blind, wie beim Laden); Zonen mit u und v.
+2. Vorlagen als Daten (`daten/innen/*.json`): Altbauwohnung (auf `G1511`, 1. OG), Plattenwohnung (auf `L1758_3`, 2. Geschoss), Garage/Werkstatt (auf einer Werkstatt der Karte), Keller (unter `G2721`), Laube (nur Vorlage, keine Laube in den Stadtdaten – offen für Spur D). Stellflächen je Zweck (immobilien.md 5: Wohnung Unterschlupf mit Bett = speichern, Schrank, Garage; Keller Labor; Laube Growhaus; Werkstatt Auto, Werkbank, Lager).
+3. Fensterblick als Daten je Fenster (Feld `blick` am Fenster): Fassadenpunkt, Augenhöhe, Richtung, Ziel (`strasse` mit Gehwegpunkt und Abstand, `hof` mit Abstand zum nächsten Haus, oder `frei`).
+4. Sprungpunkte „Test: Innen – <Vorlage> vor der Tür“ und „… drinnen“ je angewendeter Vorlage.
+
+### 8.4 Was nicht dazugehört
+Aussehen, Viertel-Sätze, Möbelkatalog, Einrichten, Bilder im Fenster (nur Daten), Treppenhaus (der Schnitt geht von der Haustür direkt in die Wohnung), Lauben in die Stadt setzen (Spur D), nahtlose Räume (N2), Änderungen am Kern.
+
+### 8.5 Prüfungen (zuerst, Ausgangswert am Stand 1a7cd10: Vorlagen und Baukasten fehlen)
+`test/k3-innen-vorlagen.cjs` auf `art/karte3/innen/innen-daten.json`, Sollwerte in eigener Tabelle im Test (F66):
+- **V0 Laden unverändert:** Raum `laden-hinterzimmer:L119` gleich dem Stand von Lauf 1 (Datei `art/karte3/innen/laden-lauf1.json`, vor dem Umbau gesichert).
+- **V1 Daten:** alle sieben Vorlagen da (Kesselhaus ist Einzelstück); jede Anwendung auf einem echten Haus mit Tür und Gehwegkante; Pflicht-Zwecke je Vorlage (Tabelle im Test); jede Stellfläche im Raum, auf dem Boden, nicht in einem Möbel (außer auf/in/unter); Raumhöhe = Geschosshöhe des Hauses − Decke (vom Test selbst aus `haeuser.json` gerechnet); Überstand über den Hausgrundriss je Vorlage höchstens wie in der Tabelle.
+- **V2 Boden:** Raster 0,25 m, überall Boden in Raumhöhe, kein Fall.
+- **V3 Wände und Wege:** Raster 0,1 m mit Radius 0,38 m: von der Eingangsstelle ist jede Zone und jede Stellfläche zum Stehen (Bett-Zugang, Personal, Kunde, Auto-Zugang …) erreichbar, kein Punkt außerhalb des Umrisses.
+- **V4 Hin und zurück:** je Raum zehnmal: an der Haustür → Blende → drinnen hinter dem Eingang, Blick in den Raum; am Eingang innen → 1,6 m vor der richtigen Haustür, Blick nach draußen, Platz frei.
+- **V5 Kamera:** Schultersicht an 40 Punkten je Raum bleibt im Raum (Kern `kameraK`), Abstand zu Wänden ≥ 0,45 m.
+- **V6 Fensterblick:** jedes Fenster hat `blick`; der Fassadenpunkt liegt auf dem Umriss des Hauses (≤ 0,3 m); Augenhöhe = Hausboden + Etage × Geschosshöhe + 1,5 m; Richtung = Normale der Fassade nach außen; bei `strasse` liegt der Zielpunkt höchstens 1 m neben einer Gehwegkante und vor der Fassade; mindestens ein Fenster je Wohnung zeigt auf die Straße.
+- **V7 Nicht einsehbar:** Stellflächen `labor` und `growhaus`: jede Linie von einem Fenster zur Stellfläche schneidet eine Wand.
+- **V8 Getrennt:** keine zwei Räume überdecken sich; keine zwei Schnitt-Türen näher als 2 × 1,3 m; jede Tür gehört zu genau einem Raum.
+Gegenproben `test/k3-innen-vorlagen-mutationen.cjs`: Änderungen der erzeugten Daten im Speicher (Wand fehlt, Stellfläche verschoben, Fenster auf falscher Wand, Labor ans Fenster, Raum doppelt, Höhe falsch …) – jede muss rot werden und ändert nachweislich etwas (F72).
+Weltprüfung `test/k3-innen-vorlagen-welt.cjs` (Playwright, Probe): je Raum hinein und hinaus im echten Motor, Wände sperren, Bilder je Sicht.
+
+### Quellen (N1)
+- `docs/plan/architektur.md` 5a und `docs/plan/immobilien.md` 4–6 (Stand 11.11. bzw. 18.11.2026, gelesen 30.11., 01:2x): acht Vorlagen, Stellflächen je Art (Wohnung Unterschlupf, Laden Tresen und Hinterzimmer, Halle Lager, Keller Labor), Growhaus in Laube, Kellerraum, leerer Plattenwohnung; Unterschlupf wie San Andreas (speichern, Garage, Kleiderschrank); Möbel haben Funktion (Bett speichert, Schrank lagert); Fensterblick auf die echte Straße; Prüfregel „Labor und Growhaus haben einen Nebenraum, der von der Straße nicht einsehbar ist“; Maße der Vorlagen „offen“.
+- `docs/plan/erfahrungen.md` 11 (Labor im alten Spiel, nur in armen und einfachen Vierteln) – Stand 13.11.2026.
+- Stadtdaten `art/karte3/stadt-haeuser/haeuser.json` (Geschosshöhe = (oben − unten) / Geschosse: Platte 2,80 m, Altbau 3,72–3,75 m; Plattentiefe 12,0 m) – gemessen 30.11., 01:2x.
+- Bundeskleingartengesetz § 3 Abs. 2 (gesetze-im-internet.de/bkleingg/__3.html): Laube in einfacher Ausführung höchstens 24 m² Grundfläche einschließlich überdachtem Freisitz – darum Laube 4 × 6 m mit Freisitz.
+- WBS 70 (Wikipedia „WBS 70“, nicht frisch gelesen, aus dem Gedächtnis): Achsmaß 6,0 m, Gebäudetiefe 12 m, innenliegendes Bad – stimmt mit der gemessenen Tiefe der Platte (12,0 m) überein; Wohnung 6 × 12 m.
+- Gründerzeit-Vorderhaus (Wissen, nicht frisch belegt): zwei Wohnungen je Geschoss links und rechts vom Treppenhaus, Zimmer zur Straße, Küche zum Hof – Maße kommen aus dem Haus `G1511`.
+- `docs/plan/re3-studie.md` 18, R35 (Ein- und Ausgänge als Daten, eigene Welten) – wie Lauf 1.
+
+### Annahmen (N1, vor dem Bau an den Daten geprüft)
+1. Jedes gewählte Haus hat `tuer` und einen Eintrag in `gehwege.json` (`tueren`, Kante „tuer“ zum Gehweg): geprüft 01:2x für `G1511`, `G2721`, `L1758_3` (Spähskript: `gt` wahr).
+2. Die Haustür liegt auf der Frontkante (nächste Kante zur Tür) – wie beim Laden; der Baukasten bricht ab, wenn der Abstand > 0,3 m ist.
+3. Die Fassade an der Tür ist die Straßenseite: Normale zeigt zum Gehweg (Assertion wie beim Laden).
+4. Geschosshöhe = (oben − unten) / Geschosse ist für jedes Geschoss gleich (der Motor zeichnet die Geschosslinien genau so, `g = h.h / h.s` in `innen_motor.js`).
+5. Ein Raum 400 m über der Tür überdeckt keinen anderen Raum, solange die Türen weiter als die Raumgröße auseinander liegen – wird in V8 gemessen, nicht angenommen.
