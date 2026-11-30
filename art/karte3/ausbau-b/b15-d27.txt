@@ -6,3 +6,7 @@ Lesart: Auf der Karte 3 berührt der Kasten eines Lkw auf einer Spur außerhalb 
 D27 ist für diese Karte gleichwertig (wie M38 in k3-nebenspur), kein Fehler des Kerns und keine Lücke von V13 auf den Daten des Spiels.
 Offen (Vorschlag, nicht gebaut): ein Prüfnetz für V13 mit einer geknickten Hauptstraße und Bordsteinplätzen am Knick, damit die Regel auch bei einer geänderten Karte gemessen ist.
 Gestrichen wird die Gegenprobe nicht.
+## Warum gleichwertig (nachgelesen 09:2x, verkehr.js parkverbot()): D27 nimmt nur den 7,5-m-Kasten (LAENGE.gross) auf Spuren außerhalb der Wohnstraßen heraus. Auf den großen Straßen
+(LANG_KL: haupt, sammel, schnell) überstreicht derselbe Lauf zusätzlich den 12-m-Kasten (B2, breiter) – er deckt dort jeden Platz, den der 7,5-m-Kasten trifft. Übrig bliebe nur die Klasse
+„gasse“, und dort fahren Laster nicht hinein (Routen meiden Wohnstraßen und Gassen außer als Ziel, verkehr.js Zeile 151; die Blase setzt dort keine 7,5-m-Wagen, Zeile 1064).
+Ein Prüfnetz dafür müsste eine geknickte Gasse mit Bordsteinplätzen und einem Lkw mit Ziel in der Gasse bauen – nicht gebaut (die Lage ist im Spiel so gut wie ausgeschlossen); der Vorschlag bleibt in W77.
