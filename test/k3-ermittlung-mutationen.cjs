@@ -1,7 +1,7 @@
-// THE BLOCK – Gegenproben der Prüfung Ermittlung (F65), Fassung 2 (Lauf 10, 30.11.2026, nach dem zweiten Prüfer; Zeilen der Fassung 1 auf den Kern Fassung 2 umgestellt): echte Fehler im Kern src/k3/ermittlung.js.
+// THE BLOCK – Gegenproben der Prüfung Ermittlung (F65), Fassung 3 (Lauf 10, 30.11.2026, nach dem zweiten Prüfer über Fassung 1 und 2; Zeilen auf den Kern Fassung 3 umgestellt): echte Fehler im Kern src/k3/ermittlung.js.
 // Jede Zeile: [Name, Datei, Stelle (genau einmal), Ersatz]. Jede Zahl hat Zeilen nach beiden Seiten, wo es zwei Seiten gibt (F70, F71); jede Bedingung einmal weg. Gleichwertige am Ende (F72a).
 const K = 'src/k3/ermittlung.js';
-const R1 = 'laden_m: 8, laden_s: 3, steht_fuss_v: 0.5, melde_s: 60, akte_s: 3 * 3600, neu_m: 30, suche_s: 5, schauen_s: 60, zu_s: 60,';
+const R1 = 'laden_m: 8, laden_s: 3, steht_fuss_v: 0.5, melde_s: 60, akte_s: 3 * 3600, neu_m: 30, suche_s: 5, schauen_s: 60, zu_s: 60, hin_s: 180,';
 const R2 = 'kontrolle_m: 8, kontrolle_s: 10, weg_m: 15, steht_v: 1, fuss_v: 3, fuss_max: 30, verlieren_s: 10, gleich_s: 60, gleich_m: 8, ereignis: [0, 60]';
 const z = (name, alt, von, nach) => [name, K, alt, alt.replace(von, nach)];
 module.exports = [
@@ -72,11 +72,14 @@ module.exports = [
   ['E3 Ort ohne besucht', K, 'if (this.akte) this.akte.besucht = true; this.frei_geben(u); return; }', 'this.frei_geben(u); return; }'],
   ['E3 neuer Ort ohne Grenze', K, 'const neu = !!H.erst || Math.hypot(H.x - A.ort.x, H.y - A.ort.y) > this.R.neu_m + 1e-9;', 'const neu = true;'],
   ['E3 neuer Ort nie', K, 'const neu = !!H.erst || Math.hypot(H.x - A.ort.x, H.y - A.ort.y) > this.R.neu_m + 1e-9;', 'const neu = !!H.erst;'],
-  ['E3 neuer Ort schickt nicht', K, "if ((S.phase === 'hin' || S.phase === 'schaut') && this.P.plane(u, zp.r, zp.d, 'streife') !== null) { S.phase = 'hin'; S.bis = null; } return;", 'return;'],
+  ['E3 neuer Ort schickt nicht', K, "if ((S.phase === 'hin' || S.phase === 'schaut') && this.P.plane(u, zp.r, zp.d, 'streife') !== null) { S.phase = 'hin'; S.bis = null; S.hin_bis = this.echt + this.R.hin_s; } return;", 'return;'],
   ['E3 zweite Streife', K, "if (this.streife) { const u = this.einheit(), S = this.streife; if (!u) {", "if (false) { const u = this.einheit(), S = this.streife; if (!u) {"],
   ['E3 Fahndung gibt nicht frei', K, "      if (this.akte && this.P.fahndung.stufe) this.ende_akte('fahndung');\n", ''],
   ['E3 frei ohne Zustand', K, "if (u && u.zustand === 'ermittelt') { u.zustand = 'streife';", "if (u && u.zustand === 'ermittelt') { u.zustand = 'ermittelt';"],
-  ['E3 nie angekommen', K, "if (S.phase === 'hin') { if (this.P.fahre(u, dt)) {", "if (S.phase === 'hin') { if (this.P.fahre(u, dt) && false) {"],
+  ['E3 nie angekommen', K, "if (S.phase === 'hin') { if (this.P.fahre(u, dt) || this.echt >= S.hin_bis - 1e-9) {", "if (S.phase === 'hin') { if (false) {"],
+  ['E3 hinfahren ohne Ende', K, "if (this.P.fahre(u, dt) || this.echt >= S.hin_bis - 1e-9) {", "if (this.P.fahre(u, dt)) {"],
+  z('E3 hinfahren 182 s', "schauen_s: 60, zu_s: 60, hin_s: 180,", 'hin_s: 180,', 'hin_s: 182,'), z('E3 hinfahren 178 s', "schauen_s: 60, zu_s: 60, hin_s: 180,", 'hin_s: 180,', 'hin_s: 178,'),
+  ['E3 neuer Ort ohne neue Frist', K, "S.phase = 'hin'; S.bis = null; S.hin_bis = this.echt + this.R.hin_s; } return;", "S.phase = 'hin'; S.bis = null; } return;"],
   // ---- Kontrolle ----
   ['E4 erkennt ohne Sicht', K, 'if (this.Q.sieht(u, s.x, s.y) === null) return false;\n', '\n'],
   ['E4 erkennt nicht über Kleidung', K, '(B.kleidung && mk.kleidung && B.kleidung === mk.kleidung) || ', ''],
@@ -91,8 +94,10 @@ module.exports = [
   ['E4 hineingehen ohne Folge', K, 'if (weg || this.abstand(u, s.x, s.y) > R.weg_m + 1e-9', 'if (this.abstand(u, s.x, s.y) > R.weg_m + 1e-9'],
   ['E4 drinnen vor der Kontrolle weiter', K, "if (weg || this.echt - S.sah > R.verlieren_s + 1e-9 || this.echt >= S.zu_bis - 1e-9) {", "if (this.echt - S.sah > R.verlieren_s + 1e-9 || this.echt >= S.zu_bis - 1e-9) {"],
   ['E4 anfahren ohne Ende', K, " || this.echt >= S.zu_bis - 1e-9) { S.phase = 'schaut';", ") { S.phase = 'schaut';"],
-  ['E4 Verdacht in der Kontrolle ohne Folge', K, "const V = this.jetzt_verhalten(); if (V) { this.stufe1(u, VERDACHT, 'verdacht', V.was); return; }", ''],
-  ['E4 Verdacht nur als Hinweis', K, "if (V) { this.stufe1(u, VERDACHT, 'verdacht', V.was); return; }", "if (V) { this.fund(u); return; }"],
+  ['E4 Verdacht in der Kontrolle ohne Folge', K, "const V = this.jetzt_verhalten(); if (V && this.Q.sieht(u, s.x, s.y) !== null) { this.stufe1(u, VERDACHT, 'verdacht', V.was); return; }", ''],
+  ['E4 Verdacht nur als Hinweis', K, "{ this.stufe1(u, VERDACHT, 'verdacht', V.was); return; }", "{ this.fund(u); return; }"],
+  ['E4 Verdacht ohne Sicht', K, "if (V && this.Q.sieht(u, s.x, s.y) !== null) { this.stufe1", "if (V) { this.stufe1"],
+  ['E4 keine Zeit zum Absetzen', K, " if (this.vor_seit !== null) this.vor_seit = this.echt;   // vor dem Laden", "   // vor dem Laden"],
   ['E4 Beschreibung beim Entziehen fehlt', K, "this.P.meldung(T, 'polizei', true, u.id);\n      this.ende_akte('fahndung');", "this.P.meldung(T, 'polizei', false, u.id);\n      this.ende_akte('fahndung');"],
   ['E4 wegfahren ohne Folge', K, ' || (this.im_auto() && this.Q.tempo() >= R.steht_v - 1e-9)) { this.entzogen(u); return; }', ') { this.entzogen(u); return; }'],
   ['E4 entzogen ohne Meldung', K, "this.P.meldung(T, 'polizei', true, u.id);", ''],
@@ -120,13 +125,28 @@ module.exports = [
   ['E5 Krankenhaus und Gewahrsam beenden nicht', K, "      if (this.akte && ((this.L && this.L.gesperrt() === 'krankenhaus') || this.Q.gewahrsam)) this.ende_akte(this.Q.gewahrsam ? 'festnahme' : 'tod');\n", ''],
   ['E5 Ende gibt Streife nicht frei', K, 'this.frei_geben(u); this.akte = null;', 'this.akte = null; this.streife = null;'],
   ['E5 Zustand ohne Akte', K, "r3(A.ort.t), A.hinweise.length, A.kontrolliert ? 1 : 0, A.besucht ? 1 : 0,", "r3(A.ort.t), A.kontrolliert ? 1 : 0,"],
-  ['E5 Zustand ohne Streife', K, "a.push(S.id, PHASEN.indexOf(S.phase), r3(S.bis), r3(S.fuss), r3(S.sah), r3(S.zu_bis), S.ziel ? S.ziel.r : -1);", 'a.push(S.id);'],
-  ['E5 Zustand ohne Anfahren', K, "r3(S.sah), r3(S.zu_bis), S.ziel", "r3(S.sah), S.ziel"],
+  ['E5 Zustand ohne Streife', K, "a.push(S.id, PHASEN.indexOf(S.phase), r3(S.bis), r3(S.fuss), r3(S.sah), r3(S.zu_bis), r3(S.hin_bis), S.ziel ? S.ziel.r : -1, S.ziel ? r3(S.ziel.d) : -1);", 'a.push(S.id);'],
+  ['E5 Zustand ohne Anfahren', K, "r3(S.sah), r3(S.zu_bis), r3(S.hin_bis)", "r3(S.sah), r3(S.hin_bis)"],
+  ['E5 Zustand ohne Hinfahren', K, "r3(S.zu_bis), r3(S.hin_bis), S.ziel", "r3(S.zu_bis), S.ziel"],
+  ['E5 Zustand ohne Szenen', K, "      for (const v of this.spur) a.push(r3(v.t), r3(v.x), r3(v.y), v.von.size);\n", ''],
   ['E5 Zustand ohne Laden', K, "r3(this.vor_seit), this.vor_laden || '', r3(this.suche_bis)", "r3(this.vor_seit), r3(this.suche_bis)"],
   ['E5 Selbstprüfung ohne fremde Streife', K, "if (u.zustand === 'ermittelt' && (!this.streife || this.streife.id !== u.id)) fremd++;", 'if (false) fremd++;'],
   ['E5 Zustand ohne Takt', K, 'a = [r3(this.echt), r3(this.takt_bis), r3(this.vor_seit),', 'a = [r3(this.echt), r3(this.vor_seit),'],
   ['E5 Zustand ohne Ende der Akte', K, 'r3(A.seit), r3(A.letzte), r3(A.ende), r3(A.ort.x)', 'r3(A.seit), r3(A.letzte), r3(A.ort.x)'],
   ['E5 Selbstprüfung blind', K, "akte_abgelaufen: this.akte && t > this.akte.ende + 60 ? 1 : 0", 'akte_abgelaufen: 0'],
+  // ---- Fassung 3: Varianten v1–v12 des zweiten Prüfers über Fassung 2 (art/karte3/ermittlung-pruefer-f2/varianten.json) ----
+  ["F3 v1 Zeugen-Zuordnung nur nach vorn begrenzt (beliebig lange v", K, "Math.abs(v.t - T.t) <= this.R.gleich_s", "T.t - v.t <= this.R.gleich_s"],
+  ["F3 v2 Zeuge meldet „verdaechtig“ (Werkzeug) zählt nie", K, "(m.art === 'vermummt' || m.art === 'verdaechtig') && T", "m.art === 'vermummt' && T"],
+  ["F3 v3 nur die letzte Szene gemerkt", K, "if (this.spur.length > 50) this.spur.shift();", "if (this.spur.length > 1) this.spur.shift();"],
+  ["F3 v4 gesperrt (Fahrgast stehend, Leben) nicht weg", K, "const weg = !!(this.Q.drin || (this.L && this.L.gesperrt()) ||", "const weg = !!(this.Q.drin ||"],
+  ["F3 v5 keine Streife frei: nie neuer Versuch", K, "this.suche_bis = this.echt + this.R.suche_s; return;", "this.suche_bis = Infinity; return;"],
+  ["F3 v6 neuer Ort setzt besucht nicht zurück", K, "if (neu) { A.ort = { x: H.x, y: H.y, t }; A.besucht = false; }", "if (neu) { A.ort = { x: H.x, y: H.y, t }; }"],
+  ["F3 v7 schauende Streife fährt nicht zum neuen Ort", K, "if ((S.phase === 'hin' || S.phase === 'schaut') && this.P.plane(u, zp.r, zp.d, 'streife') !== null)", "if (S.phase === 'hin' && this.P.plane(u, zp.r, zp.d, 'streife') !== null)"],
+  ["F3 v8 Tempo fehlt = geht (nie stehend)", K, "(this.welt.spieler.tempo || 0) <= this.R.steht_fuss_v", "(this.welt.spieler.tempo ?? 99) <= this.R.steht_fuss_v"],
+  ["F3 v9 Selbstprüfung Kontrolle zu lang blind", K, "kontrolle_zu_lang: this.kontrolle && this.echt > this.kontrolle.bis + 1 ? 1 : 0", "kontrolle_zu_lang: 0"],
+  ["F3 v10 erkennt jeden Vermummten, auch ohne „vermummt“ in der Be", K, "(B.vermummt && mk.vermummt)", "(mk.vermummt)"],
+  ["F3 v11 frei_geben löscht den Weg nicht", K, "u.zustand = 'streife'; u.weg = []; u.zr = null; u.zd = null; u.ziel = null;", "u.zustand = 'streife';"],
+  ["F3 v12 Ende der Akte in der Kontrolle ohne kontrolle_ende", K, "if (this.kontrolle) this.melde('kontrolle_ende', { ergebnis: 'abgebrochen', grund });", ""],
 ];
 // Gleichwertig oder ohne zweite Seite, deshalb keine Zeile (F72a):
 //  – suche_s (5 s bis zum nächsten Versuch, wenn keine Streife frei ist): in den Fällen ist immer eine frei; Messgröße im Langlauf (A).

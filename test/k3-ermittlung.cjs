@@ -13,10 +13,11 @@ const KERN = arg('--kern') || path.join(ROOT, 'src/k3/ermittlung.js');
 const K3 = lade('fundament'), LM = lade('leben'), NK = lade('nahkampf'), SK = lade('schuss'), IM = lade('inventar');
 const log = MUT ? () => {} : console.log;
 // Fassung 2 (Lauf 10, nach dem zweiten Prüfer, Bauzettel Abschnitt 6): stehen statt Tür, Ladenarten, Stufe 1 bei Verdacht in der Kontrolle, nur Schusswaffen als Fund, drinnen und Fahrgast
+// Fassung 3 (Lauf 10, nach dem zweiten Prüfer über Fassung 2, Bauzettel Abschnitt 6a): Fälle zu seinen Varianten v1–v12 und Befunden 8, 12, 13, 16
 const PRUEF = ['E1 Verhalten', 'E2 Hinweis und Akte', 'E3 Streife', 'E4 Kontrolle', 'E5 Gleichlauf, Zustand, Langlauf'];
 // ---------- Sollwerte aus dem Bauzettel, Abschnitt 4 (eigene Tabelle des Tests, F66) ----------
 const SOLL = {
-  laden_m: 8, laden_s: 3, steht_fuss_v: 0.5, zu_s: 60, gleich_s: 60, gleich_m: 8, melde_s: 60, akte_s: 3 * 3600, neu_m: 30, schauen_s: 60, kontrolle_m: 8, kontrolle_s: 10, weg_m: 15, steht_v: 1, fuss_v: 3, fuss_max: 30,
+  laden_m: 8, laden_s: 3, steht_fuss_v: 0.5, zu_s: 60, hin_s: 180, suche_s: 5, gleich_s: 60, gleich_m: 8, melde_s: 60, akte_s: 3 * 3600, neu_m: 30, schauen_s: 60, kontrolle_m: 8, kontrolle_s: 10, weg_m: 15, steht_v: 1, fuss_v: 3, fuss_max: 30,
   art: 'verdaechtiges_verhalten', entzogen: 'kontrolle_entzogen', npc_sehen: 20, runden_je_s: 30, tag: 86400, meile: { x: 500, y: 1615 }, alt: 'ea71e96',
   unberuehrt: ['src/k3/fundament.js', 'src/k3/geld.js', 'src/k3/fuss.js', 'src/k3/leute.js', 'src/k3/npc.js', 'src/k3/npc2.js', 'src/k3/polizei.js', 'src/k3/polizei2.js', 'src/k3/leben.js',
     'src/k3/nahkampf.js', 'src/k3/schuss.js', 'src/k3/inventar.js', 'src/k3/wirtschaft.js', 'src/k3/gesamt.js', 'src/k3/fahren.js', 'src/k3/verkehr.js', 'tools/welt_motor.html', 'dist/der-block-karte3.html']
@@ -92,9 +93,9 @@ versuch(0, () => { (() => {
   const f = [];
   // vermummt vor einem offenen Laden: 8,0 m und 3 s → gemeldet; 8,1 m nicht; 2,9 s nicht; bis 3 m sofort (3,0 ja; 3,1 erst nach 3 s); geschlossen nicht; ohne Sturmhaube nicht; im Auto nicht
   for (const [name, d, s_, soll, an] of [['8,0 m, 3 s', SOLL.laden_m, SOLL.laden_s, true], ['8,1 m, 3 s', SOLL.laden_m + 0.1, SOLL.laden_s, false], ['8,0 m, 2,9 s', SOLL.laden_m, SOLL.laden_s - 0.1, false],
-    ['geht 0,5 m/s', 2, SOLL.laden_s, true, T => 'v0.5'], ['geht 0,6 m/s', 2, SOLL.laden_s, false, T => 'v0.6'], ['geht 1,3 m/s vorbei', 2, 5, false, T => 'v1.3'], ['geschlossen', 1, 5, false, T => 'zu'], ['ohne Sturmhaube', 1, 5, false, T => 'ohne'], ['im Auto', 1, 5, false, T => 'auto']]) (() => {
+    ['geht 0,5 m/s', 2, SOLL.laden_s, true, T => 'v0.5'], ['geht 0,6 m/s', 2, SOLL.laden_s, false, T => 'v0.6'], ['geht 1,3 m/s vorbei', 2, 5, false, T => 'v1.3'], ['Tempo unbekannt (gilt als stehen)', 2, SOLL.laden_s, true, T => 'vundef'], ['geschlossen', 1, 5, false, T => 'zu'], ['ohne Sturmhaube', 1, 5, false, T => 'ohne'], ['im Auto', 1, 5, false, T => 'auto']]) (() => {
     const T = welt(); schritte(T, 1); const H = laden(T, 'kiosk'); const extra = an ? an(T) : null; uhr(T, H, extra !== 'zu'); streifen(T, null); if (!vor(T, H, d)) { f.push(name + ': Fall leer'); return; }
-    const e0 = T.ev.length; if (extra !== 'ohne') vermummt(T); if (extra === 'auto') T.auto = { id: 'A1', farbe: 0, v: 0 }; if (extra && extra[0] === 'v') sp(T).tempo = +extra.slice(1); schritte(T, 1); schritte(T, Math.round(s_ * RD)); schritte(T, 1);
+    const e0 = T.ev.length; if (extra !== 'ohne') vermummt(T); if (extra === 'auto') T.auto = { id: 'A1', farbe: 0, v: 0 }; if (extra && extra[0] === 'v') { if (extra === 'vundef') delete sp(T).tempo; else sp(T).tempo = +extra.slice(1); } schritte(T, 1); schritte(T, Math.round(s_ * RD)); schritte(T, 1);
     const n = evs(T, SOLL.art, e0).length; if ((n > 0) !== soll) f.push(name + ': ' + n + ' Meldungen'); if (n > 1) f.push(name + ': ' + n + ' Meldungen statt einer');
     if (n) { const e = evs(T, SOLL.art, e0)[0]; if (e.von !== 'spieler' || Math.abs(e.x - sp(T).x) > 1e-6 || !e.daten || e.daten.was !== 'laden' || e.daten.laden !== H.L.id) f.push(name + ': Ereignis ' + JSON.stringify([e.von, e.daten])); } })();
   // Ladenarten (Fassung 2): vor einer Bank und der Post ja; vor einem Lager (Betrieb ohne Kundschaft) nein
@@ -138,19 +139,23 @@ versuch(1, () => { (() => {
     vermummt(T); bis_gemeldet(T, null); const k0 = T.Q.kleidung; T.Q.kleidung = 'k5'; T.I.setze_ab(); s.x += 60;   // nach dem Verhalten umgezogen und weg: die Beschreibung bleibt die vom Verhalten
     let k = 0; while (!T.E.akte && k < rd(240)) { schritte(T, 1); k++; } const A = T.E.akte;
     if (!A) { f.push('Zeuge: keine Akte in 240 s (' + T.N.z.melden + ' wollen melden, ' + T.P.z.melder + ' Melder, ' + T.P.meldungen.length + ' Meldungen)'); return; }
-    const M = T.P.meldungen.filter(m => m.art === SOLL.art || m.art === 'vermummt');   // der Zeuge meldet die Szene – oft als „vermummt“ (Inventar), dann zählt die gleichzeitige Meldung des Verhaltens if (!M.length || M[0].quelle !== 'zeuge') f.push('Zeuge: Quelle ' + JSON.stringify(M.map(m => m.quelle)));
+    // der Zeuge meldet die Szene – oft als „vermummt“ (Inventar), dann zählt die gleichzeitige Meldung des Verhaltens
+    const M = T.P.meldungen.filter(m => m.art === SOLL.art || m.art === 'vermummt'); if (!M.length || M[0].quelle !== 'zeuge') f.push('Zeuge: Quelle ' + JSON.stringify(M.map(m => m.quelle)));
     if (M.length && M[0].beschreibung && (!A.beschreibung || A.beschreibung.kleidung !== k0 || !A.beschreibung.vermummt)) f.push('Zeuge: Beschreibung ' + JSON.stringify(A.beschreibung) + ' statt ' + k0 + ' vermummt');
     MESS.push('Zeuge: Hinweis nach ' + (k / RD).toFixed(0) + ' echten s'); })();
   // Sturmhaube allein vor einer Streife (kein Laden bis 8 m): die Streife sieht „vermummt“ (Inventar), das ist kein Hinweis – keine Akte („sollte kein Problem bekommen“)
   (() => { const T = welt(); schritte(T, 1); const H = laden(T, 'kiosk'); uhr(T, H); if (!vor(T, H, 30)) { f.push('Sturmhaube allein: Fall leer'); return; } const s = sp(T); streifen(T, s.x, s.y); vermummt(T); schritte(T, rd(5));
     if (!T.P.meldungen.some(m => m.art === 'vermummt')) f.push('Sturmhaube allein: Fall leer (keine Meldung „vermummt“)'); if (T.E.akte || T.E.z.hinweise) f.push('Sturmhaube allein macht eine Akte'); })();
   // Fassung 2 (Varianten v1–v3, v6 des zweiten Prüfers): ein Zeuge meldet „vermummt“ – zählt nur bis 8 m und 60 echte s (ein Meldetakt) von der Szene; zwei Melder derselben Szene: zwei Hinweise; die Liste der Meldungen wird gekürzt
-  for (const [name, dx, dt, soll] of [['7,9 m', SOLL.gleich_m - 0.1, 0, true], ['8,1 m', SOLL.gleich_m + 0.1, 0, false], ['59 s vorher', 0, -(SOLL.gleich_s - 1), true], ['61 s danach', 0, SOLL.gleich_s + 1, false]]) (() => {
+  for (const [name, dx, dt, soll, art_] of [['7,9 m', SOLL.gleich_m - 0.1, 0, true], ['8,1 m', SOLL.gleich_m + 0.1, 0, false], ['59 s vorher', 0, -(SOLL.gleich_s - 1), true], ['61 s vorher', 0, -(SOLL.gleich_s + 1), false], ['59 s danach', 0, SOLL.gleich_s - 1, true], ['61 s danach', 0, SOLL.gleich_s + 1, false], ['Art verdaechtig', 0, 0, true, 'verdaechtig'], ['Art bedrohung', 0, 0, false, 'bedrohung']]) (() => {
     const { T } = verdacht({ streife: false }); schritte(T, 1); const V = T.E.spur[T.E.spur.length - 1]; if (!V || T.E.akte) { f.push('Zuordnung ' + name + ': Fall leer'); return; }
-    meldung(T, 'vermummt', V.x + dx, V.y, V.t + dt * T.W.uhr.tempo); schritte(T, 2); if (!!T.E.akte !== soll) f.push('Zuordnung ' + name + ': Akte ' + !!T.E.akte); })();
+    meldung(T, art_ || 'vermummt', V.x + dx, V.y, V.t + dt * T.W.uhr.tempo); schritte(T, 2); if (!!T.E.akte !== soll) f.push('Zuordnung ' + name + ': Akte ' + !!T.E.akte); })();
   (() => { const { T } = verdacht({ streife: false }); schritte(T, 1); const V = T.E.spur[T.E.spur.length - 1]; if (!V) { f.push('zwei Melder: Fall leer'); return; }
     meldung(T, 'vermummt', V.x, V.y, V.t, 4801); meldung(T, 'vermummt', V.x, V.y, V.t, 4802); meldung(T, 'vermummt', V.x, V.y, V.t, 4801); schritte(T, 2);
     const n = T.E.akte ? T.E.akte.hinweise.filter(h => h.art === 'verhalten').length : 0; if (n !== 2) f.push('zwei Melder derselben Szene (einer doppelt): ' + n + ' Hinweise statt 2'); })();
+  // v3: zwei Szenen (60 s auseinander) – ein Zeuge meldet die erste: Hinweis
+  (() => { const { T } = verdacht({ streife: false }); schritte(T, rd(SOLL.melde_s) + 2); if (T.E.spur.length < 2) { f.push('zwei Szenen: Fall leer (' + T.E.spur.length + ')'); return; } const V = T.E.spur[T.E.spur.length - 2];
+    meldung(T, 'vermummt', V.x, V.y, V.t - (SOLL.gleich_s - 5) * T.W.uhr.tempo); schritte(T, 2); if (!T.E.akte) f.push('zwei Szenen: Zeuge der ersten Szene zählt nicht'); })();
   (() => { const T = welt(); schritte(T, 1); for (let i = 0; i < 500; i++) T.P.meldungen.push({ t: 0, quelle: 'test', tat: 'alt' + i, art: 'bedrohung', nr: null, einheit: null, beschreibung: false }); schritte(T, 1);
     const H = laden(T, 'kiosk'); uhr(T, H); vor(T, H, 1); const s = sp(T), u = streifen(T, s.x, s.y); vermummt(T); bis_gemeldet(T, u); schritte(T, 2); if (!T.E.akte) f.push('volle Liste der Meldungen (500): kein Hinweis (' + T.P.meldungen.length + ')'); })();
   // ohne Zeugen und ohne Streife in Sicht: keine Akte (3 Spielstunden)
@@ -189,6 +194,20 @@ versuch(2, () => { (() => {
   (() => { const { T } = verdacht(); T.I.setze_ab(); T.Q.kleidung = 'k6'; sp(T).x += 300; let k = 0; schritte(T, 2); while (T.E.streife && k < rd(200)) { schritte(T, 1); k++; } const A = T.E.akte; if (!A || T.E.streife) { f.push('abgesucht: Fall leer'); return; }
     schritte(T, rd(10)); if (T.P.einheiten.some(u => u.zustand === 'ermittelt')) f.push('abgesucht: ohne neuen Hinweis wieder eine Streife');
     meldung(T, SOLL.art, A.ort.x, A.ort.y, T.W.uhr.t, 4901, 'zeuge'); schritte(T, 2); if (T.P.einheiten.filter(u => u.zustand === 'ermittelt').length !== 1) f.push('abgesucht: neuer Hinweis am selben Ort schickt keine Streife'); })();
+  // v5: alle Streifen belegt – nach 5 s ist eine frei: sie fährt hin; v11: eine freigegebene Streife hat keinen Weg und kein Ziel mehr
+  (() => { const { T } = verdacht(); for (const u of T.P.einheiten) u.zustand = 'halt'; T.I.setze_ab(); T.Q.kleidung = 'k6'; schritte(T, rd(3)); if (!T.E.akte || T.E.streife) { f.push('alle belegt: Fall leer'); return; }
+    T.P.einheiten[1].zustand = 'streife'; schritte(T, rd(SOLL.suche_s) + 3); const u = T.P.einheiten.find(x => x.zustand === 'ermittelt'); if (!u) { f.push('alle belegt: nach 5 s keine Streife'); return; }
+    let k = 0; while (T.E.streife && k < rd(300)) { schritte(T, 1); k++; } if (T.E.streife || u.zustand !== 'streife' || u.weg.length || (u.zr !== null && u.zr !== undefined)) f.push('frei: ' + JSON.stringify([u.zustand, u.weg.length, u.zr])); })();
+  // v7: neuer Ort (40 m), während sie schaut: sie fährt neu hin; v6: abgesucht, neuer Ort, keine frei, dann eine frei: sie fährt hin
+  (() => { const { T } = verdacht(); T.I.setze_ab(); T.Q.kleidung = 'k6'; sp(T).x += 300; let k = 0; while (!(T.E.streife && T.E.streife.phase === 'schaut') && k < rd(200)) { schritte(T, 1); k++; } const A = T.E.akte; if (!A || !T.E.streife) { f.push('neuer Ort beim Schauen: Fall leer'); return; }
+    meldung(T, SOLL.art, A.ort.x + 40, A.ort.y, T.W.uhr.t, 4903, 'zeuge'); schritte(T, 2); if (!T.E.streife || T.E.streife.phase !== 'hin') f.push('neuer Ort beim Schauen: Phase ' + (T.E.streife && T.E.streife.phase)); })();
+  (() => { const { T } = verdacht(); T.I.setze_ab(); T.Q.kleidung = 'k6'; sp(T).x += 300; let k = 0; schritte(T, 2); while (T.E.streife && k < rd(300)) { schritte(T, 1); k++; } const A = T.E.akte; if (!A || T.E.streife) { f.push('abgesucht, neuer Ort: Fall leer'); return; }
+    const z = T.P.einheiten.map(u => u.zustand); for (const u of T.P.einheiten) u.zustand = 'halt'; meldung(T, SOLL.art, A.ort.x + 40, A.ort.y, T.W.uhr.t, 4904, 'zeuge'); schritte(T, 2); T.P.einheiten.forEach((u, i) => { u.zustand = z[i]; });
+    schritte(T, rd(8)); if (!T.P.einheiten.some(u => u.zustand === 'ermittelt')) f.push('abgesucht, neuer Ort, danach eine frei: keine Streife'); })();
+  // Fassung 3 (Befund 16): kommt sie nicht an (fährt nie), schaut sie nach 180 s Hinfahren, wo sie ist (179,9 s noch hin)
+  (() => { const { T } = verdacht(); T.I.setze_ab(); T.Q.kleidung = 'k6'; sp(T).x += 300; T.P.fahre = () => false; schritte(T, 1); let k = 0; while (!(T.E.streife && T.E.streife.phase === 'hin') && k < 5) { schritte(T, 1); k++; } if (!T.E.streife || T.E.streife.phase !== 'hin') { f.push('kommt nicht an: Fall leer'); return; }
+    const t0 = T.E.echt; let n = 0; while (T.E.streife && T.E.streife.phase === 'hin' && n < rd(200)) { schritte(T, 1); n++; } const d = T.E.echt - t0;
+    if (!T.E.streife || T.E.streife.phase !== 'schaut' || d > SOLL.hin_s + 1.5 / RD || d < SOLL.hin_s - 1 - 1.5 / RD) f.push('kommt nicht an: ' + JSON.stringify([T.E.streife && T.E.streife.phase, d])); })();
   // eine Fahndung gibt die Streife frei (Zustand streife), die Akte endet mit Grund fahndung
   (() => { const { T } = verdacht(); schritte(T, 2); if (!T.E.streife) { f.push('Fahndung: Fall leer'); return; } const u = T.P.einheiten.find(x => x.zustand === 'ermittelt'); const s = sp(T);
     T.W.ereignisse.melde('ueberfall_laden', { x: s.x, y: s.y, reichweite: 40, dauer: 600, von: 'betriebe', daten: {} }); schritte(T, 4); if (!T.P.fahndung.stufe) { f.push('Fahndung: Fall leer (keine Stufe)'); return; }
@@ -219,7 +238,20 @@ versuch(3, () => { (() => {
   // Fassung 2: verdächtiges Verhalten vor den Augen der Streife in der Kontrolle (Pistole in der Hand, vermummt vor dem Laden stehen) → Stufe 1, Ergebnis verdacht
   for (const [name, an] of [['Pistole in der Hand', T => { T.I.setze_ab(); T.S.gib('pistole'); }], ['vermummt bleibt', T => {}]]) (() => { const { T } = verdacht(); an(T); let k = 0; while (!T.E.kontrolle && k < rd(60)) { schritte(T, 1); k++; }
     if (!T.E.kontrolle) { f.push('Verdacht ' + name + ': Fall leer'); return; } const e0 = T.ev.length; if (name === 'Pistole in der Hand') T.S.waehle('pistole'); schritte(T, rd(SOLL.laden_s) + 3); const E = evs(T, 'kontrolle_ende', e0);
-    if (T.P.fahndung.stufe !== 1 || E.length !== 1 || E[0].daten.ergebnis !== 'verdacht') f.push('Verdacht ' + name + ': Stufe ' + T.P.fahndung.stufe + ' ' + JSON.stringify(E.map(e => e.daten))); })();
+    if (!evs(T, 'fahndung_stufe', e0).length || E.length !== 1 || E[0].daten.ergebnis !== 'verdacht') f.push('Verdacht ' + name + ': Stufe ' + T.P.fahndung.stufe + ' ' + JSON.stringify(E.map(e => e.daten))); })();
+  // Fassung 3 (Befund 13): vermummt in die Kontrolle – setzt er die Sturmhaube in 2 s ab, nichts (Hinweis); (Befund 8) ohne Sicht der Streife kein Verdacht
+  (() => { const { T } = verdacht(); let k = 0; while (!T.E.kontrolle && k < rd(60)) { schritte(T, 1); k++; } if (!T.E.kontrolle) { f.push('Sturmhaube ab in der Kontrolle: Fall leer'); return; } const e0 = T.ev.length; schritte(T, rd(2)); T.I.setze_ab(); schritte(T, rd(SOLL.kontrolle_s));
+    if (T.E.z.verdacht || evs(T, 'fahndung_stufe', e0).length) f.push('Sturmhaube in 2 s ab: trotzdem Verdacht/Stufe 1 (' + T.E.z.verdacht + ')'); })();   // Ereignisse statt Stufe: Polizei II nimmt ihn in 3 s fest, dann ist die Stufe wieder 0
+  (() => { const { T } = verdacht(); T.I.setze_ab(); T.S.gib('pistole'); let k = 0; while (!T.E.kontrolle && k < rd(60)) { schritte(T, 1); k++; } if (!T.E.kontrolle) { f.push('Verdacht ohne Sicht: Fall leer'); return; }
+    const sieht = T.Q.sieht.bind(T.Q); T.Q.sieht = () => null; T.S.waehle('pistole'); schritte(T, 3); T.Q.sieht = sieht; if (T.P.fahndung.stufe) f.push('Verdacht ohne Sicht der Streife: Stufe ' + T.P.fahndung.stufe); })();
+  // v4: in der Kontrolle in einen stehenden Bus steigen (Fahrgast): entzogen, Stufe 1
+  (() => { const { T } = verdacht(); T.I.setze_ab(); let k = 0; while (!T.E.kontrolle && k < rd(60)) { schritte(T, 1); k++; } if (!T.E.kontrolle) { f.push('Bus: Fall leer'); return; } T.fahrgast.fahrt = { linie: 'test' }; schritte(T, 3); T.fahrgast.fahrt = null;
+    if (T.P.fahndung.stufe !== 1) f.push('in der Kontrolle in den Bus: Stufe ' + T.P.fahndung.stufe); })();
+  // v10: gesehen mit Waffe, ohne Sturmhaube; danach umgezogen und vermummt – nicht erkannt; v12: Tod in der Kontrolle – Ende „abgebrochen“
+  (() => { const T = welt(); schritte(T, 1); const H = laden(T, 'kiosk'); uhr(T, H); vor(T, H, 30); const s = sp(T), u = streifen(T, s.x, s.y); T.S.gib('pistole'); T.S.waehle('pistole'); schritte(T, 1); T.K.waehle('faust'); T.Q.kleidung = 'k9'; vermummt(T);
+    schritte(T, rd(20)); if (!T.E.akte) { f.push('Waffe, dann vermummt: Fall leer'); return; } if (T.E.akte.beschreibung && T.E.akte.beschreibung.vermummt) f.push('Waffe ohne Sturmhaube: Beschreibung vermummt'); if (T.E.z.kontrollen) f.push('Waffe ohne Sturmhaube gesehen, dann umgezogen und vermummt: erkannt'); void u; })();
+  (() => { const { T } = verdacht(); T.I.setze_ab(); let k = 0; while (!T.E.kontrolle && k < rd(60)) { schritte(T, 1); k++; } if (!T.E.kontrolle) { f.push('Tod in der Kontrolle: Fall leer'); return; } const e0 = T.ev.length; T.L.schaden(999, 'schlag', {}); schritte(T, 3);
+    const E = evs(T, 'kontrolle_ende', e0); if (E.length !== 1 || E[0].daten.ergebnis !== 'abgebrochen') f.push('Tod in der Kontrolle: ' + JSON.stringify(E.map(e => e.daten))); })();
   // Fassung 2 (v4): drinnen vor der Kontrolle – keine Kontrolle; in der Kontrolle hineingehen – entzogen (Stufe 1)
   (() => { const { T } = verdacht(); T.Q.drin = { art: 'unterschlupf', id: 'S1', x: sp(T).x, y: sp(T).y, verbrannt: false }; schritte(T, rd(30)); if (T.E.z.kontrollen) f.push('drinnen: Kontrolle'); })();
   (() => { const { T } = verdacht(); T.I.setze_ab(); let k = 0; while (!T.E.kontrolle && k < rd(60)) { schritte(T, 1); k++; } if (!T.E.kontrolle) { f.push('hineingehen: Fall leer'); return; }
@@ -227,7 +259,7 @@ versuch(3, () => { (() => {
   // Fassung 2 (Befund 3.2): kommt die Streife nicht heran (kein Weg, zu weit zum Laufen), schaut sie nach 60 s im Anfahren (59,9 noch) und gibt auf
   (() => { const { T } = verdacht(); T.I.setze_ab(); let k = 0; while (!(T.E.streife && T.E.streife.phase === 'zu') && k < rd(20)) { schritte(T, 1); k++; } if (!T.E.streife || T.E.streife.phase !== 'zu') { f.push('nicht heran: Fall leer'); return; } const t_zu = T.E.echt;
     const u = T.P.einheiten.find(x => x.zustand === 'ermittelt'), q = lage(T, u), s = sp(T); let ok = false; for (let w = 0; w < 64 && !ok; w++) { const a = w * Math.PI / 32, x = q.x + 39 * Math.cos(a), y = q.y + 39 * Math.sin(a); if (T.N.frei(q.x, q.y, x, y) && T.N.frei(x, y, q.x, q.y)) { s.x = x; s.y = y; ok = true; } }
-    if (!ok) { f.push('nicht heran: Fall leer (Ort)'); return; } T.P.plane = () => null; const t0 = t_zu + SOLL.zu_s; let n = 0;   // Soll aus der eigenen Tabelle (F66): erkannt + 60 s while (T.E.streife && T.E.streife.phase === 'zu' && n < rd(70)) { schritte(T, 1); n++; }
+    if (!ok) { f.push('nicht heran: Fall leer (Ort)'); return; } T.P.plane = () => null; const t0 = t_zu + SOLL.zu_s; let n = 0; /* Soll aus der eigenen Tabelle (F66): erkannt + 60 s */ while (T.E.streife && T.E.streife.phase === 'zu' && n < rd(70)) { schritte(T, 1); n++; }
     if (!T.E.streife || T.E.streife.phase !== 'schaut' || Math.abs(T.E.echt - t0) > 1.5 / RD || T.E.z.kontrollen) f.push('nicht heran: ' + JSON.stringify(T.E.streife && [T.E.streife.phase, T.E.echt - t0]) + ' Kontrollen ' + T.E.z.kontrollen); })();
   // erkannt über Kleidung, über vermummt (Kleidung gewechselt), nicht: Kleidung gewechselt und Sturmhaube ab
   for (const [name, an, soll] of [['Kleidung gleich, Sturmhaube ab', T => T.I.setze_ab(), true], ['Kleidung neu, Sturmhaube auf', T => { T.Q.kleidung = 'k9'; }, true], ['Kleidung neu, Sturmhaube ab', T => { T.Q.kleidung = 'k9'; T.I.setze_ab(); }, false]]) (() => {
@@ -258,10 +290,11 @@ versuch(4, () => { (() => {
     for (const [name, an] of [['Ende der Akte', () => { E.akte.ende += 1; return () => E.akte.ende -= 1; }], ['letzter Hinweis', () => { E.akte.letzte += 1; return () => E.akte.letzte -= 1; }], ['Ort', () => { E.akte.ort.x += 1; return () => E.akte.ort.x -= 1; }],
       ['Hinweise', () => { E.akte.hinweise.push({}); return () => E.akte.hinweise.pop(); }], ['kontrolliert', () => { E.akte.kontrolliert = !E.akte.kontrolliert; return () => E.akte.kontrolliert = !E.akte.kontrolliert; }], ['besucht', () => { E.akte.besucht = !E.akte.besucht; return () => E.akte.besucht = !E.akte.besucht; }],
       ['Phase', () => { const v = E.streife.phase; E.streife.phase = 'x'; return () => E.streife.phase = v; }], ['Streife bis', () => { E.streife.bis = (E.streife.bis || 0) + 1; return () => E.streife.bis -= 1; }], ['Beamte zu Fuß', () => { E.streife.fuss = (E.streife.fuss || 0) + 1; return () => E.streife.fuss -= 1; }],
-      ['Zähler', () => { E.z.hinweise++; return () => E.z.hinweise--; }], ['echte Zeit', () => { E.echt += 1; return () => E.echt -= 1; }], ['Takt', () => { E.takt_bis += 1; return () => E.takt_bis -= 1; }], ['Anfahren bis', () => { E.streife.zu_bis = (E.streife.zu_bis || 0) + 1; return () => E.streife.zu_bis -= 1; }], ['Laden', () => { const v = E.vor_laden; E.vor_laden = 'Lx'; return () => E.vor_laden = v; }]]) {
+      ['Zähler', () => { E.z.hinweise++; return () => E.z.hinweise--; }], ['echte Zeit', () => { E.echt += 1; return () => E.echt -= 1; }], ['Takt', () => { E.takt_bis += 1; return () => E.takt_bis -= 1; }], ['Anfahren bis', () => { E.streife.zu_bis = (E.streife.zu_bis || 0) + 1; return () => E.streife.zu_bis -= 1; }], ['Laden', () => { const v = E.vor_laden; E.vor_laden = 'Lx'; return () => E.vor_laden = v; }], ['Hinfahren bis', () => { E.streife.hin_bis = (E.streife.hin_bis || 0) + 1; return () => E.streife.hin_bis -= 1; }], ['Melder einer Szene', () => { E.spur[0].von.add('x'); return () => E.spur[0].von.delete('x'); }], ['Ort einer Szene', () => { E.spur[0].x += 1; return () => E.spur[0].x -= 1; }]]) {
       const zur = an(); if (JSON.stringify(E.zustand()) === z0) f.push('Zustand ohne ' + name); zur(); }
     const fremd = T.P.einheiten.find(u => u.zustand === 'streife'); if (fremd) { fremd.zustand = 'ermittelt'; if (!E.pruefe().streife_ohne_ermittlung) f.push('Selbstprüfung sieht fremde Streife im Zustand ermittelt nicht'); fremd.zustand = 'streife'; } else f.push('Selbstprüfung: Fall leer (keine freie Streife)');
-    E.akte.ende = T.W.uhr.t - 120; if (!E.pruefe().akte_abgelaufen) f.push('Selbstprüfung sieht abgelaufene Akte nicht'); })();
+    E.akte.ende = T.W.uhr.t - 120; if (!E.pruefe().akte_abgelaufen) f.push('Selbstprüfung sieht abgelaufene Akte nicht');
+    const K0 = E.kontrolle; E.kontrolle = { seit: E.echt - 20, bis: E.echt - 2 }; if (!E.pruefe().kontrolle_zu_lang) f.push('Selbstprüfung sieht zu lange Kontrolle nicht'); E.kontrolle = K0; })();
   // Tod und Festnahme beenden die Akte
   for (const [name, an] of [['Tod', T => T.L.schaden(999, 'schlag', {})], ['Festnahme', T => T.Q.festnahme()]]) (() => { const { T } = verdacht(); schritte(T, 2); if (!T.E.akte) { f.push(name + ': Fall leer'); return; } an(T); schritte(T, 3);
     if (T.E.akte || T.P.einheiten.some(u => u.zustand === 'ermittelt')) f.push(name + ': Akte bleibt ' + !!T.E.akte); })();

@@ -1,0 +1,74 @@
+[
+ [
+  "v1 Zeugen-Zuordnung nur nach vorn begrenzt (beliebig lange vorher zählt)",
+  "src/k3/ermittlung.js",
+  "Math.abs(v.t - T.t) <= this.R.gleich_s",
+  "T.t - v.t <= this.R.gleich_s"
+ ],
+ [
+  "v2 Zeuge meldet „verdaechtig“ (Werkzeug) zählt nie",
+  "src/k3/ermittlung.js",
+  "(m.art === 'vermummt' || m.art === 'verdaechtig') && T",
+  "m.art === 'vermummt' && T"
+ ],
+ [
+  "v3 nur die letzte Szene gemerkt",
+  "src/k3/ermittlung.js",
+  "if (this.spur.length > 50) this.spur.shift();",
+  "if (this.spur.length > 1) this.spur.shift();"
+ ],
+ [
+  "v4 gesperrt (Fahrgast stehend, Leben) nicht weg",
+  "src/k3/ermittlung.js",
+  "const weg = !!(this.Q.drin || (this.L && this.L.gesperrt()) ||",
+  "const weg = !!(this.Q.drin ||"
+ ],
+ [
+  "v5 keine Streife frei: nie neuer Versuch",
+  "src/k3/ermittlung.js",
+  "this.suche_bis = this.echt + this.R.suche_s; return;",
+  "this.suche_bis = Infinity; return;"
+ ],
+ [
+  "v6 neuer Ort setzt besucht nicht zurück",
+  "src/k3/ermittlung.js",
+  "if (neu) { A.ort = { x: H.x, y: H.y, t }; A.besucht = false; }",
+  "if (neu) { A.ort = { x: H.x, y: H.y, t }; }"
+ ],
+ [
+  "v7 schauende Streife fährt nicht zum neuen Ort",
+  "src/k3/ermittlung.js",
+  "if ((S.phase === 'hin' || S.phase === 'schaut') && this.P.plane(u, zp.r, zp.d, 'streife') !== null)",
+  "if (S.phase === 'hin' && this.P.plane(u, zp.r, zp.d, 'streife') !== null)"
+ ],
+ [
+  "v8 Tempo fehlt = geht (nie stehend)",
+  "src/k3/ermittlung.js",
+  "(this.welt.spieler.tempo || 0) <= this.R.steht_fuss_v",
+  "(this.welt.spieler.tempo ?? 99) <= this.R.steht_fuss_v"
+ ],
+ [
+  "v9 Selbstprüfung Kontrolle zu lang blind",
+  "src/k3/ermittlung.js",
+  "kontrolle_zu_lang: this.kontrolle && this.echt > this.kontrolle.bis + 1 ? 1 : 0",
+  "kontrolle_zu_lang: 0"
+ ],
+ [
+  "v10 erkennt jeden Vermummten, auch ohne „vermummt“ in der Beschreibung",
+  "src/k3/ermittlung.js",
+  "(B.vermummt && mk.vermummt)",
+  "(mk.vermummt)"
+ ],
+ [
+  "v11 frei_geben löscht den Weg nicht",
+  "src/k3/ermittlung.js",
+  "u.zustand = 'streife'; u.weg = []; u.zr = null; u.zd = null; u.ziel = null;",
+  "u.zustand = 'streife';"
+ ],
+ [
+  "v12 Ende der Akte in der Kontrolle ohne kontrolle_ende",
+  "src/k3/ermittlung.js",
+  "if (this.kontrolle) this.melde('kontrolle_ende', { ergebnis: 'abgebrochen', grund });",
+  ""
+ ]
+]
