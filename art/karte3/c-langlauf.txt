@@ -1,14 +1,15 @@
-Messung Langlauf Spur C (tools/karte3/mess_c_langlauf.cjs, 2026-11-29T22:39 UTC, 82 s Rechenzeit)
+Messung Langlauf Spur C (tools/karte3/mess_c_langlauf.cjs, 2026-11-30T07:24 UTC, 78 s Rechenzeit)
 Fall | Größe | Wert | Ziel | Urteil
 A ruhig 20 echte min | Szenen je Spielstunde | 1.00 | 0,7–1,0 (eine je Takt, ohne Paar fällt aus) | im Ziel
 A | Anteil ohne Paar | 0.00 | unter 0,3 | im Ziel
-A | Anteil Raub | 0.10 | Frage (mittags kaum Kriminelle in der Belegung; Ziel im Fall A2) | Frage
+A | Anteil Raub | 0.00 | Frage (mittags kaum Kriminelle in der Belegung; Ziel im Fall A2) | Frage
 A | Crew-Angriffe auf den Spieler | 0 | 0 (Respekt 0) | im Ziel
 A | Fahndungsstufe am Ende | 0 | 0 | im Ziel
 A | Fehler der Selbstprüfungen | 0 | 0 | im Ziel
 A2 nachts 23 Uhr 20 echte min, Saaten 7/11/13/17/19 | Szenen je Spielstunde | 0.78 | 0,7–1,0 | im Ziel
 A2 | Anteil ohne Paar | 0.22 | unter 0,3 | im Ziel
 A2 | Anteil Raub | 0.41 | 0,3–0,7 | im Ziel
+A2 | Raube vollendet je Anlauf | 0.81 | Frage (Fassung 5: Täter läuft hin, Opfer kann entwischen) | Frage
 A2 | Fehler der Selbstprüfungen | 0 | 0 | im Ziel
 B Crew feindlich (−30) | Mitglieder bis 25 m mit Sicht im eigenen Revier (höchstens) | 2 | über 0 (Fall nicht leer) | im Ziel
 B Crew feindlich (−30) | Leben weg in 5 echten Minuten | 100 | Frage (wie stark sollen Crews sein?) | Frage
