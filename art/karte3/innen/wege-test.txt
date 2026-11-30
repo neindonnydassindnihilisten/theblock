@@ -1,0 +1,13 @@
+OK   W1 von der Tür zu jeder Stellfläche ein Weg
+       73 Wege von der Tür zu allen Stellflächen in 8 Räumen
+OK   W2 jeder Weg ist begehbar (eigener Gänger: keine Wand, kein Körper, keine Stufe zu hoch)
+       alle Wege mit dem eigenen Gänger abgelaufen (Schritt 0.05 m): keine Wand, kein Körper, keine zu hohe Stufe
+OK   W3 kein unsinniger Umweg, Ziel erreicht
+       jeder Weg endet höchstens 0.7 m an der Stellfläche (oder ihrem Möbel), kein Umweg über 2.5 × Luftlinie + 6 m
+OK   W4 unmögliche Ziele: null
+       Ziele im Möbel, im Leeren, unbekannte Räume und Zwecke: kein Weg
+OK   W5 Empore nur über die Treppe (Kesselhaus)
+       Halle → Bett auf der Empore über die Treppe, 14 Punkte
+OK   W6 wiederholbar und schnell
+       zwei Welten gleich, im Mittel 199.4 ms je Weg (Grenze 250)
+ERGEBNIS: 6 von 6 Prüfungen grün
