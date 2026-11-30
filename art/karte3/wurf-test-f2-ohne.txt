@@ -1,3 +1,14 @@
 === Prüfung Wurfwaffen (test/k3-wurf.cjs) ===
   ✔ W1 Waffen, Besitz, Stückzahl – drei Wurfwaffen mit allen Zahlen; 7 falsche Aufrufe ändern nichts; Stückzahl bis max; letztes Stück → aus Inventar und Hand; Festnahme und Tod: weg; Art ohne Stück nicht wählbar; ohne Inventar nichts
   ✔ W2 Eine Hand – Wurf ↔ Schuss ↔ Nahkampf in beiden Richtungen, auch über waehle des Wurfs; Schlag und Schuss mit Wurfwaffe abgelehnt ohne Spur; Wurf zu Wurf
+  ✔ W3 Werfen, Ziel, Sperren, Takt – Reichweite je Wurfwaffe genau und 5 cm darüber; Kegel 10° beidseitig, 10,5° nicht; ohne Ziel genau 10 m; vor der Wand; kein Ziel durch die Wand; Takt auf die Runde; 6 Sperren für Wurf und Kauf ohne Spur
+  ✔ W4 Flug und Pfandflasche – Treffer genau in der Runde des Aufschlags (Weite ÷ 15 s), 15 Punkte als Schlag; Radius 1 m genau, 1,05 m nicht; ausgewichen 1,05 m nein, 0,95 m ja; nicht am Liegenden; Streuung bis 5 %; Spieler unberührt
+  ✔ W5 Molli – direkt 25 bis 1 m (nur der Nächste, 1,05 m nicht); im Feuer je Sekunde 10, Feuer fangen und 3 s weiterbrennen (11 Takte, nach 10 tot); direkt getroffen und weg: 25 + 30; Spieler eine Sekunde im Feuer: 60, 2,55 m nichts; am Aufschlag kein direkter Treffer, im Auto aus; Läufer 2,5 m tot, 2,55 m nichts; Liegende sterben; kein Brand durch die Wand
+  ✔ W6 Granate – Zünder genau 3 s; Schaden 2 / 3 / 3,05 / 5,5 / 7,95 / 8 m nach der Tabelle, genau einmal; Spieler 4 m: 80; nicht durch die Wand; Liegende sterben; mehrere Opfer; Zünder läuft nach der Festnahme
+  ✔ W7 Ereignisse – wurf am Spieler mit Ziel und Punkt; schuss und explosion am Aufschlag (150 m, 60 s); Tat „Schüsse“ in der Kampfreaktion; feuer beim Molli; Flasche ins Leere nur wurf; abgelehnt meldet nichts
+  ✔ W8 Kauf – zwölf Läden aus den Daten; Flasche 1,50 DM in die Kasse, 3 m genau, 3,05 nicht, Wand; 9 Öffnungsgrenzen; Granate schwarz zuerst nach auswärts, Molli 5 DM; höchstens 6 Flaschen; 149,99 DM nein, 150 DM ja
+  ✔ W9 Gewicht – Gewicht je Stück, nach dem Wurf weniger, nach der Festnahme 0; Kauf bis genau zur Grenze; Tempo nach dem Inventar
+  ✔ W10 Zustände, Gleichlauf, Langlauf – Prüfsumme zweimal gleich; 12 Felder im Zustand; übrige Systeme ohne Wurf gleich; Langlauf 3 echte Minuten (Selbstprüfungen, Listen leer); Flaschen bis umgehauen; Kerne unverändert; Probelauf
+  ✔ W11 Befunde des zweiten Prüfers (Lauf 9) – Ziel im Ereignis; Molli und Granate auf den Ort beim Wurf; Takt nach Wechsel; Kegel ganz nah; der Nähere, nicht der Tote; Streuung in alle Richtungen und nach der Weite; Höchstwert Granate, Ereignis beim Händler, Schwarzgeld; Grenze je Art; Daten von feuer und schuss; Festnahme in derselben Runde; bis 0,5 m vor die Wand
+Gemessen: Streuung auf 10 m: Mittel 0.26 m, größte 0.50 m · Opfer je Granate am Markt: 0.9, Kosten je Opfer 159 DM · Langlauf 3 echte Minuten: 59 Würfe, 17 Explosionen, 18 Feuer, 10 Tote, 77 Treffer · Flaschen bis umgehauen: 5 · 21 Dateien unverändert · Probelauf 1321509631
+ERGEBNIS: 11 von 11 Prüfungen
