@@ -1,84 +1,104 @@
-Ursachen der roten Prüfungen anderer Kerne auf den Daten der Spur D (Fassung 9b)
-Lauf 6, 30.11.2026, 05:5x–06:3x, Auftrag 2026-11-30-0600-kerne-ursachen-d. Nur gemessen: Tests und Kerne unverändert;
-Diagnose-Kopien der Tests in art/karte3/probe-versorgung/diag/ (je 3–4 Zeilen Ausgabe dazu, sonst gleich – `diff test/k3-<x>.cjs diag/diag-<x>.cjs`).
-Ausgangswert f9005ac: alle diese Prüfungen grün (kerne-f9005ac.txt). Klon vertieft (F78), f9005ac vorhanden.
+Ursachen der roten Prüfungen anderer Kerne auf den Daten der Spur D (Fassung 9b) – Fassung 2 nach dem zweiten Prüfer
+Lauf 6, 30.11.2026, 05:5x–06:5x, Auftrag 2026-11-30-0600-kerne-ursachen-d. Nur gemessen: Tests und Kerne unverändert
+(`git diff f9005ac --stat -- src/k3 test` leer). Diagnose-Kopien der Tests in art/karte3/probe-versorgung/diag/ (Kopie mit wenigen
+zusätzlichen Ausgabezeilen, `diff test/k3-<x>.cjs diag/diag-<x>.cjs`); Vergleich mit einem Abzug von f9005ac (git archive).
+Ausgangswert f9005ac: alle diese Prüfungen grün (kerne-f9005ac.txt); k3-gesamt G4 war dort schon rot (gleicher Text, nicht neu).
 
-Einordnung: T = Prüfung misst einen Fall, den sie nicht meint (Test); K = Schwäche des Kerns, die erst die neuen Daten zeigen;
-M = Modell des Kerns (Zahl); F = feste Zahl im Test (F18-Art); D = Fehler in den Daten der Spur D.
+Einordnung: T = Prüfung misst einen Fall, den sie nicht meint, oder liegt knapp an der Grenze; K = Schwäche des Kerns, die erst
+die neuen Daten zeigen; M = Modell des Kerns reagiert auf die neuen Daten (Zahl); F = feste Zahl im Test (F18-Art);
+D = Ursache in den Daten der Spur D. Mehrfach möglich. Fassung 1 schloss „kein D“ – das war falsch (zweiter Prüfer, 12 Befunde).
 
 1. Lieferwagen L7 „fährt wieder weg“ – T (neu seit Fassung 9b)
-   Befund: 3 Wagen „8,8–14,8 min vor der Zeit“ (L092 Fleischer Bestand, L409 Schuhe D, L422 Bekleidung D; alle Altstadt).
-   Gemessen (diag-lieferwagen.cjs): alle drei mit Grund „abgeraeumt“, alle in derselben Minute 6262,3, alle in der Szene
-   „Spieler kommt beim Entladen“ (Ziel L135, mm 6259): der Test stellt den Spieler bis mm + 3 = 6262,0 700 m östlich des Ziels
-   (1322, 1716) und springt ihn dann 150 m neben das Ziel (772, 1716). An der Warteposition standen 4 Wagen (L428 88 m,
-   L092 192 m, L409 130 m, L422 118 m) – nach dem Sprung 420–485 m weit und außer Sicht; der Kern räumt sie ab
-   (lieferwagen.js Z. 105: außer Sicht und weiter als weg_m = 260 m). Das ist die gewollte Regel der Blase.
-   Der Test (k3-lieferwagen.cjs Z. 124) nimmt „abgeraeumt“ nur bei zu spät aus, nicht bei zu früh, und zählt das Abräumen nach
-   dem Sprung als zu frühes Abfahren. Mit --kurz (ohne die Lkw-Szenen) grün. Neu, weil die Fußgängerzone der Altstadt jetzt
-   Läden (L409, L422, L428) nahe der Warteposition hat.
-   Für Spur B: in L7 ein Abräumen außer Sicht über weg_m (oder in der Minute eines Sprungs) nicht als „zu früh“ zählen –
-   eine Gegenprobe „Wagen fährt zu früh, Spieler nah“ muss rot bleiben (F56: nicht lockern, sondern den Fall trennen).
+   3 Wagen „8,8–14,8 min vor der Zeit“: L092 (Fleischer, Bestand), L409 (Schuhe, D, Fußgängerzone), L422 (Bekleidung, D,
+   Fußgängerzone). Alle mit Grund „abgeraeumt“ in Minute 6262,3, alle in der Szene „Spieler kommt beim Entladen“ (Ziel L135,
+   mm 6259): der Spieler steht bis mm + 3 = 6262,0 700 m östlich (1322/1716) und springt dann 150 m neben das Ziel (772/1716).
+   An der Warteposition standen 4 Wagen (L428 88 m – Bekleidung D, Osttorstraße; L092 192 m; L409 130 m; L422 118 m), nach dem
+   Sprung 420–485 m weit, außer Sicht; der Kern räumt sie ab (lieferwagen.js Z. 105, weg_m 260) – gewollt. Der Test zählt
+   „abgeraeumt“ nur bei zu spät nicht mit (k3-lieferwagen.cjs Z. 124). Neu, weil an der Warteposition jetzt Läden mit
+   Lieferungen liegen (3 neue der Spur D, 1 des Bestands). Vom Prüfer nachgemessen.
+   Für Spur B: Abräumen außer Sicht über weg_m nicht als „zu früh“ zählen; Gegenprobe „zu früh, Spieler nah“ bleibt rot (F56).
 
-2. Lieferwagen L10 „kein Zusammenstoß“ – K (seit Fassung 4)
-   Befund: 8 Zusammenstöße mit fahrendem Wagen. DIAG=1: 7 Runden (zeit 80,2–80,8) Lkw von L392 (Supermarkt D, Nordvorstadt,
-   Adresse „Nordvorstadt, Nebenstraße 66“) beim Abfahren auf Spur S1160_0 (s 13,3–16,1) gegen ein geparktes Auto (Nr. −1,
-   Bogen B5687, s 0); 1 Runde Lkw von L400 (Supermarkt D, Ostvorstadt, „Ostvorstadt, Nebenstraße 17“) auf B3099 gegen
-   geparktes Auto auf B6759. Art „geparkt“: der ausparkende 7,5-m-Lkw streift ein geparktes Auto. Die Lkw-Läden des Bestands
-   zeigten das nie; die neuen Märkte liegen als Eckhaus an der Einmündung (Hauptlage nach WD33) und haben die Plätze an der
-   Nebenstraße nahe der Kreuzung (Tür setzt haeuser.py, offener Punkt im Kurzstand).
-   Für Spur B: Ausparken eines Lkw über zwei Plätze nahe einem Bogen prüfen (Verkehr/Lieferwagen). Kein Datenfehler:
-   ein Markt an der Ecke mit Anlieferung in der Seitenstraße ist üblich.
+2. Lieferwagen L10 „kein Zusammenstoß“ – K + D (seit Fassung 4)
+   8 Runden Zusammenstoß. (a) 7 Runden: Lkw von L392 (Supermarkt D) beim Einparken auf seine Plätze B5689/B5688 an einer
+   Wohnstraße (Richtung 1160) – er streift das Auto auf dem Nachbarplatz B5687 (s 7,8). „B5687“ ist ein Parkplatz, nicht ein
+   Bogen; „Nr. −1, s 0“ sind Füllwerte von stoss() (verkehr.js Z. 368). Die Plätze an der Sammelstraße waren belegt.
+   (b) 1 Runde: Lkw von L400 (Supermarkt D) 9,6 min nach der Abfahrt beim Abbiegen im Bogen B3099 gegen das Auto auf Platz B6759
+   (Sammelstraße, 7 m vor der Kreuzung). Fassung 1 nannte beides „Ausparken“ – falsch (Prüfer Befund 1).
+   Teil D (Prüfer Befund 2, nachgemessen mit diag/mess-anlieferung.cjs über lieferwagen.js kandidaten()): von den 18 neuen
+   Supermärkten haben 5 ein Lkw-Platzpaar an einer Sammelstraße bis 60 m, 8 nur an Wohnstraßen, 5 gar keins (Bestand:
+   12 Lkw-Läden, davon 5 mit Sammelstraße, 4 Getränkeläden nur Wohnstraße, 3 Supermärkte der Altstadt keins;
+   anlieferung-f9005ac.txt / anlieferung-9b.txt). Hauptstraßen haben im Spurnetz keine Parkplätze; ein Markt an der Hauptlage
+   (SB10, WD33) bekommt seinen Lkw darum nur an der Nebenstraße oder gar nicht (dann „kein_platz“, ohne Wagen – gewollt).
+   Der Kern lässt die Wohnstraße als Ziel eines Lkw zu (verkehr.js Z. 76), sperrt sie aber für Start und Durchfahrt.
+   Teil K: Einparken eines 7,5-m-Lkw neben einem geparkten Auto und Abbiegen nahe einem Platz vor der Kreuzung (Spur B).
+   Nicht gebaut: eine Regel „Markt nur mit Lkw-Platz an der Sammelstraße“ schöbe die Märkte von der Hauptlage weg
+   (gegen SB10); richtig wäre eine Ladezone am Markt – das ist die offene Frage „Haltebuchten, Ladezonen“
+   (uebergabe-gamedesign.md 5.2) für Karten-Chat und Spur B.
+   Widerspruch in den Daten (Prüfer Befund 2): quelle_d der neuen Märkte sagt „nur an Haupt-/Sammelstraßen (Fassung 3)“, die
+   Adressen lauten „Nebenstraße …“ – seit WD33 zählt ein Eckhaus an der Einmündung als Hauptlage, die Adresse ist die der
+   Tür (haeuser.py). Text der quelle_d ist veraltet; Kurzstand.
 
-3. Lieferwagen L1 „jede nahe Lieferung bekommt einen Wagen oder einen Grund“ – K (seit Fassung 4)
-   Befund: kein_start 5 (Soll 0). Gemessen: L393@6149 (Supermarkt D, Szene L386), L209@6283 (Apotheke Bestand), L010@7653
-   (Kaufhalle Bestand, eigene Szene), L011@7690 (Discounter Bestand), L006@7745 (Fischhalle Bestand). 4 von 5 sind Läden des
-   Bestands; sie fallen nur in die Szenen, weil die Spur D 8 Lkw-Läden mehr hat (30 statt 22 Lkw-Szenen) und die Wirtschaft
-   andere Lieferzeiten bestellt. Der Kern findet für diese Lieferungen keinen Anfahrtsweg (kein_start, lieferwagen.js Z. 90).
-   Für Spur B: Anfahrt an Kaufhalle/Discounter der Platte und am Hafen (L010, L011, L006) prüfen.
+3. Lieferwagen L1 „jede nahe Lieferung bekommt einen Wagen oder einen Grund“ – K, nicht je Fall nachverfolgt (seit Fassung 4)
+   kein_start 5 (Soll 0): L393@6149 (Supermarkt D, nur Lkw-Plätze an Wohnstraßen, in Szene L386), L209@6283 (Apotheke Bestand),
+   L010@7653 (Kaufhalle Bestand, in ihrer eigenen Szene), L011@7690 (Discounter Bestand), L006@7745 (Fischhalle Bestand, in
+   Szene L401; in Szene L131 bekommt L006 einen Wagen). Lkw-Szenen: f9005ac 12, jetzt 30 (18 mehr = die neuen Supermärkte
+   L385–L402; Fassung 1 nannte falsch „22 → 30“, Prüfer Befund 3). L010 hatte die Szene schon an f9005ac – neu ist dort die
+   Bestellung um 7653 (die Wirtschaft bestellt auf den neuen Daten anders). kein_start heißt: aus 60 Zufallsproben eines Starts
+   im Ring 110–230 m fand anfahrt() (lieferwagen.js Z. 118–134) keinen Weg, der unter 300 m und nahe bleibt; ob es am
+   Zufall, an der Lage des Spielers oder an der Straße liegt, ist je Fall nicht gemessen (Prüfer Befund 4). Für L393 trägt D
+   dazu bei (Lkw nur an Wohnstraßen, Start dort gesperrt).
 
 4. NPC II B8 „Benannte sichtbar“ – T (neu seit Fassung 9b)
-   Befund: „P2176 erscheint, Plan: zuhause“. Gemessen (diag-npc2.cjs): der Kern ließ P2176 bei t = 143 212 erscheinen, laut Plan
-   „unterwegs zu Fuß“ nach Hause (H:G456, rund 10 m vor der Haustür) – richtig. Der Test sieht ihn erst bei t = 143 221
-   (zeige() läuft bei runde % 15 = 7, der Test schaut bei k % 15 = 0; 9 Spielsekunden später); da ist er laut Plan schon zuhause
-   (Plan bei t − 5 „unterwegs“, bei t − 1 „zuhause“). Der Test vergleicht den Plan beim ersten Sehen statt beim Erscheinen.
-   Neu, weil die neuen Läden die Wege der Benannten verschieben.
-   Für Spur C: in B8 den Plan zum Zeitpunkt des Erscheinens prüfen (Aufruf von erscheine), nicht beim ersten Sehen.
+   „P2176 erscheint, Plan: zuhause“: der Kern ließ P2176 bei t = 143 212 erscheinen, laut Plan „unterwegs zu Fuß“ nach Hause
+   (H:G456, rund 10 m vor der Tür) – richtig. Der Test sieht ihn erst bei t = 143 221 (zeige() bei runde % 15 = 7, Test bei
+   k % 15 = 0, 9 Spielsekunden später); da ist er schon zuhause (Plan bei t − 5 unterwegs, bei t − 1 zuhause). Der Test prüft den
+   Plan beim ersten Sehen statt beim Erscheinen. Neu, weil die neuen Läden die Wege der Benannten verschieben. Vom Prüfer
+   nachgemessen. Für Spur C: Plan zum Zeitpunkt von erscheine() prüfen.
 
 5. NPC I N4 „Bewegung“ – T (seit Fassung 4)
-   Befund: „im Langlauf durch eine Tür geflohen 2, davon in ein Haus ohne offenen Laden 1“ (Läufer 2, Tür 11878, Haus T2812_4,
-   159,5 m vom Ort). Gemessen (diag-npc.cjs, Verlauf der Kanten von Läufer 2): Reaktion „fliehen“ auf Gehweg 15864 endet, der
-   Läufer geht seinen Weg weiter in die Tür-Kante 15865 (vor = false, in sein Haus); erst dort beginnt eine neue Reaktion
-   „fliehen“, und er verschwindet im Haus. Der Kern wählt beim Fliehen nie eine verschlossene Tür (npc.js weg(), Z. 182–183:
-   Tür nur wenn offen; Knoten 11877 hat zwei Gehwege). Der Test zählt jeden Läufer, der mit „flieht“ auf einer Tür-Kante
-   verschwindet – auch den, der schon hineinging.
-   Für Spur C: in N4 nur Fluchten zählen, die auf einem Gehweg begannen.
+   „durch eine Tür geflohen 2, davon in ein Haus ohne offenen Laden 1“ (Läufer 2, Tür 11878, Haus T2812_4, 159,5 m vom Ort).
+   Verlauf der Kanten (diag-npc.cjs): Reaktion „fliehen“ auf Gehweg 15864 endet, der Läufer geht seinen Weg weiter in die
+   Tür-Kante 15865 (vor = false, ins Haus); dort beginnt eine neue Reaktion „fliehen“, und er verschwindet im Haus. weg() in
+   npc.js (Z. 182–183) wählt beim Fliehen eine Tür nur, wenn sie offen ist, und Knoten 11877 hat zwei Gehwege. Der Test zählt
+   jeden Läufer, der mit „flieht“ auf einer Tür-Kante verschwindet. Vom Prüfer nicht nachgemessen.
+   Für Spur C: nur Fluchten zählen, die auf einem Gehweg begannen.
 
-6. Betriebe B4 „Überfall“ – T (seit Fassung 4)
-   „Supermarkt mittags: Beute 251336 statt Obergrenze 500000“: der Fall nimmt den ersten Supermarkt der Liste (wahl(...)[0]) –
-   jetzt ein neuer, kleinerer Markt der Spur D. Für Spur A: Fall auf einen festen Laden legen oder Obergrenze je Größe.
+6. Betriebe B4 „Überfall“ – M, Folge der Daten der Spur D (seit Fassung 4)
+   „Supermarkt mittags: Beute 251 336 statt Obergrenze 500 000“ (Pfennig). Der Fall nimmt weiterhin L019 (Bestand) –
+   Fassung 1 behauptete falsch „ein neuer Markt der Spur D“ (Prüfer Befund 5). Gemessen (diag-betriebe.cjs): Tagesumsatz von
+   L019 f9005ac 9 733 DM → jetzt 4 777 DM, Tresen 5 000 → 2 486 DM. Die Kundschaft verteilt sich auf 24 statt 6 Lebensmittel-
+   märkte (D2, WD-Zahl 8–24 nach Quelle). Ein Tagesumsatz von rund 4 800 DM (rund 1,5 Mio. DM im Jahr) ist für einen
+   Supermarkt 1996 eher niedrig – das hängt an den Ausgaben je Kopf und am Anteil der Märkte im Modell (Spur A).
+   Für Spur A: Fall nicht an einer Obergrenze festmachen, die vom Umsatz abhängt, oder Umsatz der Märkte im Modell prüfen.
 
 7. Betriebe B3 „Neueröffnung“ – M (seit Fassung 7b)
    „Pleiten je Monat 4,0 %“ (Soll ≤ 3 %): Reisebüros (14 von 14 in Not, WD32) und Bekleidung/Schuhe ohne Umland-Zufluss im Kern
-   (Antwort d, Schnittstelle umland_d). Für den Zusammenführ-Lauf: nach dem Einbau von umland_d und der Prüfung der
-   Reisebüro-Nachfrage neu messen.
+   (Antwort d, umland_d). Nicht neu gemessen. Nach dem Einbau von umland_d und der Prüfung der Reisebüro-Nachfrage neu messen.
 
-8. Polizei I P10 „Gleichlauf und unberührt“ – F (seit Fassung 4)
-   „160 Zellen: 160 Telefonzellen“: der Test erwartet fest SOLL.telefone (162) und 82 592 Bewohner; polizei_daten.py rechnet die
-   Zellen aus den heutigen Bewohnern (81 830 → 160). Für Spur C: Zahl aus den Daten lesen.
+8. Polizei I P10 „Gleichlauf und unberührt“ – F + D (seit Fassung 4)
+   „160 Zellen: 160 Telefonzellen“: der Test erwartet fest 162 und 82 592 Bewohner; polizei_daten.py rechnet die Zellen aus den
+   heutigen Bewohnern (81 830 / 510 → 160). Die Bewohner sinken durch die Spur D selbst: neue Läden ersetzen Wohnungen im
+   Erdgeschoss (Wohnungen in Vorderhäusern 44 647 → 44 126, pruef_d_gleich), damit auch Benannte 2 478 → 2 455 und Autos je
+   1 000 Erwachsene 462 → 434, Wege mit dem Auto 36,0 → 33,1 %, zu Fuß 37,8 → 40,7 % (bevoelkerung-pruefung.txt
+   gegen f9005ac, Prüfer Befund 6; bevoelkerung3.py gibt Autos nach Schicht und Zufall, AUTO_JE_ERWACHSENEM – warum die Zahl
+   so weit sinkt, ist nicht nachverfolgt; mehr Wege zu Fuß passen zu näheren Läden). Gewollt (Läden im Erdgeschoss), aber jede Zahl, die
+   an den Bewohnern hängt, wandert mit. Für Spur C: Zahl aus den Daten lesen.
 
-9. Polizei I P5 „Punkte und Stufen“ – T (seit Fassung 4)
+9. Polizei I P5 „Punkte und Stufen“ – T + D (seit Fassung 4)
    Erster Fehler der Kette: „0 Punkte → Stufe 0 statt 2“ beim Raub bei 1300/2000 (diag-polizei.cjs). Vor dem Raub 9 Punkte,
-   Stufe 2 (t 143 528); der Zeuge geht los (Zustand „geht“), meldet aber in 2 339 Spielsekunden nicht – die Fahndung endet vorher
-   (ende_s Stufe 2 = 2 400 s). Der Zeuge kommt im Test 0,06 m je Runde voran (1 Runde = 1 Spielsekunde; gemessen 18 m je
-   300 Runden). Weg auf dem Gehwegnetz zur nächsten Zelle (Feld des Kerns, mit eigener Wegsuche nachgerechnet): f9005ac 132 m
-   (Zelle 11555, 100 m Luftlinie) → jetzt 165 m (Zelle 1639, 121 m). 132 m brauchen rund 2 200 Runden (unter 2 400),
-   165 m rund 2 750 (darüber). Der Fall lag schon am alten Stand knapp an der Grenze (8 % Luft); die Zellen von D4 (an den
-   Halteplatz verschoben, Kurzstand) machen den Weg 33 m länger. Übrige Orte der Kette (nächste Zelle, Luftlinie, f9005ac in
-   Klammern): L037 26 m (23), L047 21 (21), L058 5 (83), L069 30 (30), Punkt 1500/900 54 m (26). Keine Versorgungslücke
-   (alle Zellen ≤ 40 m am Halteplatz, Soll 1 je 510 Bewohner).
-   Für Spur C: Zeitbedarf des Falls aus dem Weg zur Zelle rechnen oder einen Ort mit Zelle nahe wählen – nicht die Grenze
-   verschieben (Anhang E 3).
+   Stufe 2 (t 143 528); der Zeuge geht los, meldet aber in 2 339 Spielsekunden nicht – die Fahndung endet vorher (ende_s Stufe 2
+   = 2 400 s). Er kommt 0,06 m je Runde voran (1 Runde = 1 Spielsekunde; 18 m je 300 Runden gemessen). Weg auf dem Gehwegnetz
+   zur nächsten Zelle (Feld des Kerns 165, eigene Wegsuche gleich): f9005ac 132 m (Zelle 11555) → jetzt 165 m (Zelle 1639):
+   rund 2 200 gegen 2 750 Runden. Teil T: der Fall lag schon an f9005ac knapp (8 % Luft). Teil D: D4 lässt nur Zellen mit einem
+   Bordsteinplatz bis 40 m zu und verschiebt die übrigen; um 1300/2000 lagen an f9005ac 5 Zellen bis 240 m Luftlinie (100–184 m),
+   jetzt die nächste bei 121 m (Prüfer Befund 7). Fassung 1 nannte das „keine Versorgungslücke“ mit einem Maß (Zelle–Platz), das
+   die Versorgung nicht misst – gestrichen; der Weg der Bewohner zur Zelle ist nicht gemessen (offen).
+   Die übrigen fünf Fehler der Kette („2 Punkte → Stufe 1 statt 3“, „vier Überfälle: 2 Punkte, Stufe 1“, „Stufe 3: streife 1,
+   sperre 0, sek 0“, „SEK nie da“, „Stufe 3 endet nach 32,4 min“): gemessen nur, dass die Punkte nach dem Raub bei 0 stehen und
+   die Bedrohung danach 2 Punkte bringt (Stufe 1); dass die übrigen allein daraus folgen, ist nicht gezeigt (Prüfer Befund 8).
+   Für Spur C: Zeitbedarf aus dem Weg zur Zelle rechnen oder Ort mit naher Zelle wählen – nicht die Grenze verschieben (Anhang E 3).
 
-Ergebnis: keine der neun roten Prüfungen hat ihre Ursache in einem Fehler der Daten der Spur D (kein D). Fünf sind Fälle,
-die der Test nicht meint oder knapp misst (L7, B8, N4, B4, P5 – T), zwei Schwächen der Kerne, die die neuen Läden erst zeigen (L1, L10 – K),
-eine Folge des Modells (B3 – M), eine feste Zahl (P10 – F). Keine Prüfung gelockert, kein Kern geändert.
+Ergebnis (Fassung 2): T allein: L7, B8, N4. K: L1 (je Fall offen), L10 (mit D). M: B3, B4 (B4 Folge der neuen Märkte).
+F: P10 (mit D: Bewohner sinken durch Läden). T + D: P5 (Zellen nach D4). Kein Datensatz der Spur D ist falsch erzeugt;
+aber die neuen Märkte ohne Lkw-Platz außerhalb der Wohnstraßen (13 von 18), die verschobenen Zellen und die kleinere
+Bewohnerzahl tragen zu L10, L1, P5, P10 und B4 bei. Keine Prüfung gelockert, kein Kern geändert.
