@@ -27650,6 +27650,100 @@
    "pruefer_rundgang5": "Zweiter Prüfer Rundgang über Lauf 5 (Subagent, 30.11., 02:3x, a857d3f..HEAD): 18 Befunde, „Zusammenführbar: nein“; Daten und Prüfer grün, nicht gelockert, Grenzen eingehalten. 1 Fach-/Zahnärzte einzeln statt in Ärztehäusern; 2 eine Praxis je Arzt; 3 Bestandslücken (Restaurants, Hotels, Getränke …); 4 Ringe ohne Gefälle; 5, 6 Änderungen an Bestand-Code ohne AUSBAU-D-Block; 7 Abnahme nach N4/N5 nicht im Zweig, Sperre läuft; 8–18 Kurzstand, WD38, Bauzettel, Entscheidungsliste nachziehen, Fleischer-Lage erklären, Hotels in Karten-Chat-Liste, NPC II B5 und Bestand-Code für den Zusammenführ-Lauf. Behebung: 5–18 behoben (Blöcke markiert, Docs, Sprungpunkt-Text, Probe neu, Abnahme und Sperre am Ende); 1–4 offen mit Grund im Kurzstand (1–2 keine Quelle gelesen, 3 neue Arten/Grundstücke, 4 Rundung je Viertel).",
    "pruefer_n6": "Zweiter Prüfer N6 (Subagent, 30.11., 02:5x, über Fassung 9): 14 Befunde, „Baureif: nein“. N6-1/6 Tür an der Nebenstraße bei 7 Eckgrundstücken; N6-2 Getränke in Altstadt-Gassen; N6-3 drei Elektro in 113 m; N6-4 Altbestand an Nebenstraßen zählt mit; N6-5 Elektro/Getränke in der Platte ohne Vorbild; N6-7 Soll aus dem Kern zurückgerechnet; N6-8 Elektro nach dem Bau nicht gemessen; N6-9 Getränke 11 > 10,74; N6-10 Kern 4 statt 30 %; N6-11 Abstände ohne Quelle; N6-12 WD17/WD18; N6-13 HGZ-1/HGZ-3; N6-14 Beschriftung. Behebung Fassung 9b: Elektro und Getränke zurückgenommen (N6-2 bis N6-11 entfallen), Drogerie bleibt; N6-12–14 behoben; N6-1/6 offen (Regel haupt_lage, Tür aus haeuser.py) im Kurzstand.",
    "pruefer_n5b": "Zweiter Prüfer N5b (Subagent, 30.11., 03:3x): 9 Befunde, „Baureif: nein“ – Getränke nur mit Kiosken im Rahmen (1, 2), Gaststätten fast nur Imbiss (3), Apotheken/Drogerien über allen vier (4), „über allen vier“ fehlte (5), Bezeichnung 52.1 (6), Umfang der Tabelle (7), zwei Landeseinwohner (8), keine Wache gegen nicht zugeordnete Arten (9). Alle behoben bzw. vermerkt."
+  },
+  {
+   "id": "2026-11-30-0600-kerne-ursachen-d",
+   "zeit": "2026-11-30 00:31",
+   "eingetragen": "30.11.2026, 06:00 (automatischer Lauf 6 der Spur D, Wortlaut aus der geplanten Aufgabe)",
+   "system": "stadtdesign",
+   "wortlaut": "Projektinhaber 30.11.2026, 00:31: „Wir haben genug zu tun oder? Nachts bleibt nichts stehen?“; Auswahl „Offene Punkte abarbeiten (Vorschlag)“ – „Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen. … Zusammengeführt wird dann Montag um 12:00.“ und zu Fragen „Nach Vorschlag entscheiden“ – „Die Spur entscheidet selbst, markiert es als kippbar und baut weiter. Namen und Design bleiben trotzdem Platzhalter.“",
+   "okay": {
+    "wortlaut": "Projektinhaber 30.11.2026, 00:31: „Wir haben genug zu tun oder? Nachts bleibt nichts stehen?“; Auswahl „Offene Punkte abarbeiten (Vorschlag)“ – „Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen. … Zusammengeführt wird dann Montag um 12:00.“ und zu Fragen „Nach Vorschlag entscheiden“ – „Die Spur entscheidet selbst, markiert es als kippbar und baut weiter. Namen und Design bleiben trotzdem Platzhalter.“",
+    "wer": "Projektinhaber",
+    "wann": "30.11.2026, 00:31 (in der geplanten Aufgabe)",
+    "zeit": "2026-11-30 00:31"
+   },
+   "bezug": "2026-11-30-0105-nacht-d, 2026-11-29-1537-stadtdesign",
+   "deutung": "AUSBAU-D, Grenzen wie 2026-11-29-1537-stadtdesign. Offener Punkt aus dem Kurzstand (Fassung 6): Ursachen der roten Prüfungen anderer Kerne auf Fassung 9b nachverfolgen (Lieferwagen L1, L7, L10; NPC I N4; NPC II B8; Betriebe B3, B4; Polizei I P5, P10) – nur lesen und messen (Diagnose-Kopien der Tests im Arbeitsordner, Tests und Kerne unverändert). Liegt die Ursache in den Daten der Spur D, wird sie dort behoben (eigenes Stück); liegt sie im Test oder Kern, steht sie mit Beleg im Kurzstand für den Zusammenführ-Lauf. Keine Prüfung gelockert (F56), kein Kern geändert.",
+   "status": "offen",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Ursache jeder roten Prüfung anderer Kerne auf Fassung 9b gemessen (L1, L7, L10, N4, B8, B3, B4, P5, P10), je mit Zeile in Kern oder Test; keine Prüfung gelockert, kein Kern geändert",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-versorgung/kerne-ursachen-d.txt",
+       "enthaelt": [
+        "1. Lieferwagen L7",
+        "4. NPC II B8",
+        "5. NPC I N4",
+        "9. Polizei I P5",
+        "kein D"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Ergebnis im Kurzstand für den Zusammenführ-Lauf (je Spur, die es angeht)",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-d.md",
+       "enthaelt": [
+        "kerne-ursachen-d.txt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Zweiter Prüfer über den Bericht, Befunde behoben",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/auftraege.json",
+       "enthaelt": [
+        "pruefer_kerne_ursachen"
+       ]
+      }
+     ]
+    }
+   ],
+   "vorab": {
+    "f1": "Daten: die Ausgaben der Prüfungen test/k3-lieferwagen, -npc, -npc2, -betriebe, -polizei auf Fassung 9b (art/karte3/*.json dieses Zweigs) und am Stand f9005ac (kerne-f9005ac.txt, Dateien per git show). Gemessen wird an den Fällen selbst (Laden, Zeit, Lage, Grund des Kerns), nicht an den Zählern.",
+    "f2": "Annahmen: (1) die Kerne sind unverändert gegen f9005ac – geprüft mit git diff f9005ac -- src/k3 (nur Spur-D-Dateien geändert); (2) eine Diagnose-Kopie misst dasselbe wie der Test – geprüft: diff zeigt nur zusätzliche Ausgabezeilen, Ergebnis der Kopie gleich dem Test (7/10, 9/10, 9/10, 8/10); (3) ein Fall des Tests ist kein Datenfehler, nur weil er im Test liegt – je Fall der Grund im Kern nachgesehen (Zeile genannt).",
+    "f3": "Ursache statt Stelle: je Befund der Weg bis zur Zeile in Kern oder Test; Vorbild F78/Anhang E 18 (eine rote Prüfung erst dem Kern zuschreiben, wenn die Ursache dort gefunden ist).",
+    "f4": "Werkzeug: Diagnose-Kopien der Tests (art/karte3/probe-versorgung/diag/), Ausgangswert kerne-f9005ac.txt (alle grün) und kerne-d.txt (Fassung 9b).",
+    "f5": "Kein Bild: nichts in der Welt ändert sich; die Probe-Spieldatei bleibt.",
+    "f6": "Kleinster Schritt: der Bericht kerne-ursachen-d.txt und der Abschnitt im Kurzstand; nichts gebaut, keine Prüfung, kein Kern, keine Daten geändert."
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Bestehende Kerne (Geld, Wirtschaft, Betriebe, Leute, Polizei, ÖPNV, Taxi, Bahn) werden über ihre Schnittstellen benutzt.",
+     "regel": "Kerne und Tests der anderen Spuren nicht ändern; Ursachen nur messen und im Kurzstand übergeben."
+    },
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "SB10 | **Dichte fällt vom Zentrum;** Läden an Hauptstraßen und Ecken, Industrie an Gleis und Wasser",
+     "regel": "Märkte als Eckhaus an der Einmündung sind nach SB10 richtig gelegen; der Zusammenstoß beim Ausparken dort ist kein Lagefehler."
+    },
+    "docs/plan/bauzettel-laeden-karte3.md": {
+     "zitat": "A26: Läden an Hauptstraßen und Ecken, Industrie an Gleis und Wasser.",
+     "regel": "Lage der neuen Märkte (Ecke) bleibt; Befund L10 geht an den Kern."
+    },
+    "docs/plan/uebergabe-gamedesign.md": {
+     "zitat": "wird eine Prüfung rot, zuerst die Fälle ausgeben und die Ursache im Kern suchen, nie die Grenze verschieben",
+     "regel": "Je rote Prüfung die Fälle ausgeben (Diagnose-Kopie) und die Ursache im Kern oder Test benennen; keine Grenze verschieben."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "Zweiter Prüfer über den Bericht; Befunde als Fehler beheben."
+    }
+   }
   }
  ]
 }
