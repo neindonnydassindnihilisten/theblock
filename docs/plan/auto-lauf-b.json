@@ -1,7 +1,7 @@
 {
  "status": "läuft",
  "start": "2026-11-30T05:57:24+01:00",
- "herzschlag": "2026-11-30T07:47:54+01:00",
+ "herzschlag": "2026-11-30T08:03:04+01:00",
  "auftrag": "2026-11-30-0557-ausbau-b",
  "paket": "Nachts weiterarbeiten: offene Punkte Kurzstand Abschnitt 6",
  "erledigt": [
@@ -20,5 +20,5 @@
  ],
  "notiz": "Lauf 15 (30.11., ab 05:57, Opus 5.5): übernommen nach Limit (Herzschlag 03:21 > 30 min). Vorheriger Lauf 14: Lauf 14 (30.11., ab 02:19, Opus 5.5): übernommen (Sperre fertig vor 11:00 = frei). Commit für Spur A: 429665ea. B1g an.",
  "naechstes_paket": "keins (Liste fertig); Zusammenführen, sobald alle vier Sperren fertig stehen",
- "jetzt": "Seit 06:29 Gegenproben k3-verkehr-b1 (101), Sicht-Gruppe läuft (Ende ~08:10); verstanden: C11 rot über V7 (die Liste nannte V7 nicht, LB31). Danach Einzelläufe (~40 min) (07:47)"
+ "jetzt": "Gegenproben k3-verkehr-b1 fertig (08:00): 89/101 rot, Vergleich leer; nicht rot: 5 ohne Stelle (behoben), C10–C12, D03/P01/P03, D27 (verstanden). Seit 08:02 Einzelläufe der 12 (Vergleich mit V14 Fassung 8, C10–C12 gegen alle Prüfungen), Ende ~08:25 (08:03)"
 }

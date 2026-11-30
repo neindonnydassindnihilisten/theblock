@@ -28490,17 +28490,18 @@
     {
      "nr": 3,
      "text": "Gegenproben von k3-verkehr-b1 (101) am Kern B1h gelaufen, in Gruppen",
-     "status": "offen",
+     "status": "teilweise",
      "pruefung": [
       {
        "art": "datei",
        "datei": "art/karte3/ausbau-b/b15-verkehr-b1.txt",
        "enthaelt": [
-        "Gegenproben"
+        "FERTIG: Gegenproben 89 von 101 rot",
+        "VERGLEICH unveränderter Kern"
        ]
       }
      ],
-     "fehlt": "nach k3-nebenspur"
+     "fehlt": "Nachtrag der 12 nicht roten (Einzelläufe seit 08:02)"
     },
     {
      "nr": 4,
