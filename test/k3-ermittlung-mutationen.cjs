@@ -160,3 +160,5 @@ module.exports = [
 //  – fuss_max ±: die Kontrolle beginnt in allen Fällen bis 8 m vom Wagen; „Beamte laufen ohne Grenze“ steht als Zeile.
 // Fassung 3, Nachlauf: „E1 drinnen“ und „E1 Gewahrsam“ (die Abfrage von Polizei II in darf() weg) sind in dieser Verknüpfung gleichwertig: Leben meldet drinnen und Gewahrsam
 // schon über gesperrt() (geschuetzt: Gewahrsam, drinnen, Fahrgast) – sie bleiben als Zeilen stehen, gezählt werden sie als begründet grün (F72a), solange Leben mit Polizei II verknüpft ist.
+// Fassung 3, Nachlauf: „E4 erkennt nach Kontrolle wieder“ (A.kontrolliert in erkennt() weg) ist gleichwertig: nach einer Kontrolle wird die Streife frei und keine neue geschickt,
+// solange „kontrolliert“ gilt; ein neuer Hinweis setzt es zurück – erkennt() sieht „kontrolliert“ deshalb nie wahr (F72a).
