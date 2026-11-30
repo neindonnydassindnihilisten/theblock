@@ -1,0 +1,10 @@
+# Lauf 15 (30.11.2026, 08:5x–09:1x): k3-gesamt mit der Gegenprobe Q13 an ihrer eindeutigen Stelle (Kern 429665ea)
+## GEGENPROBEN_NUR='^Q13 ' node test/k3-gesamt.cjs (Klon mit --depth=80):
+ERGEBNIS: 10 von 12 Prüfungen
+  Gegenprobe Q13 pleiter Laden gilt als offen: G12
+ERGEBNIS: 10 von 12 Prüfungen, Gegenproben 1 von 1 rot (Auswahl /^Q13 /, die übrigen nicht gelaufen)
+Rot im Vergleichslauf: G7 (Taxi, vorbestehend, W27) und G10 – G10 nur, weil der flache Klon die Vergleichsstände (31329a0 u. a.) nicht hatte („fatal: invalid object name“); der Mutationsmodus zeigte dieselben Roten (sonst Abbruch), Q13 rot über G12 – gefangen.
+## Nach git fetch --deepen=400: node test/k3-gesamt.cjs --ohne-gegenproben
+  ✗ G7 Warten (Bus, Bahn, Taxi) – Taxi (saat 52): 99 s | nach einem Sprung an den Halt (nur gemessen): T1-H01 108 s, davon 20 s mit einer Bahn fern (unsichtbar) am Halt; T1-H01 108 s, davon 20 s m
+ERGEBNIS: 11 von 12 Prüfungen
+= wie in den Pflichtprüfungen seit Lauf 1 (11/12, G7 vorbestehend). Hinweis für den Zusammenführ-Lauf: G10 braucht die Geschichte bis 31329a0 (flacher Klon → G10 rot ohne Befund).
