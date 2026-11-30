@@ -32,12 +32,12 @@ SOLL = {
  'reisebuero':  dict(je_min=6100, je_ziel=6100, weg=[], q='„In beiden Teilen Deutschlands kommen etwa 6100 Einwohner auf ein Reisebüro“ (Nationalatlas Bundesrepublik Deutschland Bd. 10, S. 124–127, IfL, um 1999/2000, Karten Stand 1998; keine amtliche Statistik)'),
  # AUSBAU-D Anfang (Lauf 5, 30.11.2026, Nachtauftrag 00:31; Bauzettel docs/plan/bauzettel-fachhandel-ab.md, -fachaerzte-ab.md): Fachhandel und Ärzte nach Dichte
  # Fassung 8b (zweiter Prüfer N1/N2, Befunde 10–15): Zahlen aus der Texterkennung gescannter Hefte (Rechercheur 30.11.; Zeilenzuordnung nicht von Hand geprüft) – Vorbehalt in jeder Zeile.
- 'fleischer':   dict(je_min=5570, je_ziel=2230, weg=[], q='Untergrenze: Einzelhandel mit Fleisch, Fleischwaren Brandenburg 30.04.1993: 456 Arbeitsstätten = 1 je rund 5 570 EW (LDS Brandenburg, HGZ-3/93, Tab. 3.1, WZ 52.22; Texterkennung, Zeile nicht von Hand geprüft; ohne Ladengeschäfte des Fleischerhandwerks – Nürnberg HGZ 1993 Kap. 2; Einwohner 2,54 Mio. angesetzt). Ziel = Handel + Handwerk: dazu 22 100 Meisterbetriebe 1996 = 1 je rund 3 700 (Bund, ohne Filialen, auf den Osten übertragen; heimischelandwirtschaft.de ohne eigene Quellenangabe – schwache Quelle) → zusammen 1 je rund 2 230 (obere Schätzung). Der Generator setzt 1 je 3 700 (WD38)'),
+ 'fleischer':   dict(je_min=5570, je_ziel=2230, weg=[], q='Untergrenze: Einzelhandel mit Fleisch, Fleischwaren Brandenburg 30.04.1993: 456 Arbeitsstätten = 1 je rund 5 570 EW (LDS Brandenburg, HGZ-3/93, Tab. 3.1, WZ 52.22; Texterkennung, Zeile nicht von Hand geprüft; ohne Ladengeschäfte des Fleischerhandwerks – Nürnberg HGZ 1993 Kap. 2; Einwohner 2,54 Mio. angesetzt). Ziel = Handel + Handwerk: dazu 22 100 Meisterbetriebe 1996 = 1 je rund 3 700 (Bund, ohne Filialen, auf den Osten übertragen; heimischelandwirtschaft.de ohne eigene Quellenangabe – schwache Quelle) → zusammen 1 je rund 2 230 (Summe beider Zählungen; Richtung der Abweichung unbelegt: ohne Filialen eher zu niedrig, Bundeszahl im Osten eher zu hoch). Der Generator setzt 1 je 3 700 (WD38)'),
  'buchladen':   dict(je_min=22100, je_ziel=22100, weg=[], q='Einzelhandel mit Büchern und Fachzeitschriften Brandenburg 1993: 115 Arbeitsstätten = 1 je rund 22 100 EW (LDS Brandenburg, HGZ-3/93, Tab. 3.1, WZ 52.47.2; Texterkennung; Einwohner angesetzt)'),
  'optiker':     dict(je_min=None, je_ziel=None, weg=[], q='nur gezählt: Zahl der Augenoptiker 1996 nicht gefunden; die Sammelzeile WZ 52.48.4 (feinmech. und opt. Erzeugnisse, Computer u. ä., Brandenburg 1993: 173 = 1 je 14 700) ist keine Obergrenze, weil Optiker Handwerk sind und die Zählung Läden des Handwerks nicht sicher erfasst (zweiter Prüfer, Befund 14)'),
  'zahnarzt':    dict(je_min=1560, je_ziel=1560, weg=[(0.9, 1000)], q='Richtwert: 1 667 Zahnärzte in freier Praxis Brandenburg 2000 = 1 je rund 1 560 EW (LDS Brandenburg, Statistischer Bericht A IV 1 – j/00, Tab. 11; Texterkennung; Einwohner 2,60 Mio. angesetzt), für 1996 übernommen (WD39); Vergleich 1996: 1 854 berufstätige Zahnärzte einschließlich angestellter (ebd. Tab. 4) = 1 je 1 370; Weg wie Hausarzt (eigene Wahl WD23)'),
  'facharzt':    dict(je_min=1357, je_ziel=1357, weg=[], q='Richtwert: Brandenburg 2000: 3 320 Ärzte in freier Praxis, davon 1 092 Allgemeinmedizin und 310 praktische Ärzte – Rest 1 918 = 1 je rund 1 357 EW (LDS Brandenburg, A IV 1 – j/00; Texterkennung; Rest eigene Rechnung, enthält Ärzte ohne Gebiet), für 1996 übernommen (WD39); Vergleich Bund 31.12.1996: 66 973 = 1 je 1 225 (Dt. Ärzteblatt, Ärztestatistik 1996); ohne die angestellten Ärzte des Gesundheitszentrums'),
- 'poliklinik':  dict(je_min=84000, je_ziel=84000, weg=[], q='Brandenburg 2001: 31 Gesundheitszentren (Nachfolger der Polikliniken, § 311 SGB V) mit 141 angestellten Ärzten = 1 je rund 84 000 EW (Dt. Ärzteblatt 43/2001, „Gesundheitszentren: Vom Auslaufmodell zur Alternative“; sinngemäß gelesen; Einwohner angesetzt); neue Länder 1993 noch 343 Einrichtungen (Ärzte Zeitung 02.10.2015)'),
+ 'poliklinik':  dict(je_min=84000, je_ziel=45000, weg=[], q='Brandenburg 2001: 31 Gesundheitszentren (Nachfolger der Polikliniken, § 311 SGB V) mit 141 angestellten Ärzten = 1 je rund 84 000 EW (Dt. Ärzteblatt 43/2001, „Gesundheitszentren: Vom Auslaufmodell zur Alternative“; sinngemäß gelesen; Einwohner angesetzt); Ziel: neue Länder 1993 noch 343 Einrichtungen (Ärzte Zeitung 02.10.2015) = 1 je rund 45 000 (Einwohner 15,5 Mio. angesetzt) – die Zahl fiel bis 2001, 1996 lag sie dazwischen'),
  # AUSBAU-D Ende
 }
 # Lauf 2 (D6b): Grundausstattung eines Wohngebietszentrums in der Platte – je Plattenviertel mindestens eine Stelle jeder Art.
@@ -194,6 +194,13 @@ def messe(D):
         dv = {v: fa.get(v, 0) / bv[v] for v in WOHNVIERTEL if bv.get(v)}; E['facharzt_je_1000'] = {v: round(1000 * x, 2) for v, x in dv.items()}
         hoeher = [v for v in dv if v != 'Altstadt' and dv[v] >= dv.get('Altstadt', 0)]
         if hoeher: E['befunde'].append('facharzt: Altstadt nicht am dichtesten (SB10) – %s gleich oder dichter' % ', '.join(hoeher))
+        # Fassung 8c (zweiter Prüfer Runde 2, Befund 13): auch in Ringen um den Markt – der innerste Ring (bis 500 m) ist der dichteste (nicht nur je Viertel)
+        mk = next(o for o in D['LG']['orte'] if o.get('n') == 'Markt mit Rathaus')['p']; rb = collections.Counter(); rf = collections.Counter()
+        for h in W['haeuser']: rb[int(math.dist((h['x'], h['y']), mk) // 500)] += h['bw']
+        for s_ in S.get('facharzt', []): rf[int(math.dist((s_[4], s_[5]), mk) // 500)] += 1
+        E['facharzt_ringe_je_1000'] = {'%d–%d m' % (500 * r, 500 * r + 500): round(1000 * rf[r] / rb[r], 2) for r in sorted(rb) if rb[r]}
+        dichter = [r for r in rb if r > 0 and rb[r] >= 1000 and rf[r] / rb[r] >= rf[0] / max(rb[0], 1)]
+        if dichter: E['befunde'].append('facharzt: Ring bis 500 m um den Markt nicht am dichtesten (SB10) – Ring %s gleich oder dichter' % ', '.join('%d–%d m' % (500 * r, 500 * r + 500) for r in sorted(dichter)))
     # Telefonzellen ohne Halteplatz bis 40 m
     HP = halteplaetze(D); zelle = collections.defaultdict(list)
     for p in HP: zelle[(int(p['x'] // 40), int(p['y'] // 40))].append(p)
@@ -339,6 +346,11 @@ def selbsttest(D):
         for p_ in d['AE']['praxen']:
             if p_.get('art') == 'facharzt' and p_['viertel'] == 'Altstadt': p_['viertel'] = 'Nordvorstadt'
     prob('Fachärzte der Altstadt verlegt', fa_weg, 'facharzt: Altstadt nicht am dichtesten')
+    def fa_ring(d):                                      # Fachärzte im Ring bis 500 m nach außen (1 200 m vom Markt) verlegt → Ring-Befund
+        mk = next(o for o in d['LG']['orte'] if o.get('n') == 'Markt mit Rathaus')['p']
+        for p_ in d['AE']['praxen']:
+            if p_.get('art') == 'facharzt' and math.dist((p_['x'], p_['y']), mk) < 500: p_.update(x=mk[0], y=mk[1] - 1200, haus=None)
+    prob('Fachärzte aus dem Zentrum verlegt (Ring)', fa_ring, 'facharzt: Ring bis 500 m')
     def zahn_weit(d):                                   # alle Zahnarztpraxen an einen Punkt → Weg-Befund
         z = [p_ for p_ in d['AE']['praxen'] if p_.get('art') == 'zahnarzt']
         for p_ in z: p_.update(haus=z[0]['haus'], x=z[0]['x'], y=z[0]['y']) if z else None
