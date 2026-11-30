@@ -1,4 +1,4 @@
-Ursachen der roten Prüfungen anderer Kerne auf den Daten der Spur D (Fassung 9b) – Fassung 2 nach dem zweiten Prüfer
+Ursachen der roten Prüfungen anderer Kerne auf den Daten der Spur D (Fassung 9b) – Fassung 2b nach dem zweiten Prüfer (zwei Runden)
 Lauf 6, 30.11.2026, 05:5x–06:5x, Auftrag 2026-11-30-0600-kerne-ursachen-d. Nur gemessen: Tests und Kerne unverändert
 (`git diff f9005ac --stat -- src/k3 test` leer). Diagnose-Kopien der Tests in art/karte3/probe-versorgung/diag/ (Kopie mit wenigen
 zusätzlichen Ausgabezeilen, `diff test/k3-<x>.cjs diag/diag-<x>.cjs`); Vergleich mit einem Abzug von f9005ac (git archive).
@@ -26,7 +26,7 @@ D = Ursache in den Daten der Spur D. Mehrfach möglich. Fassung 1 schloss „kei
    (Sammelstraße, 7 m vor der Kreuzung). Fassung 1 nannte beides „Ausparken“ – falsch (Prüfer Befund 1).
    Teil D (Prüfer Befund 2, nachgemessen mit diag/mess-anlieferung.cjs über lieferwagen.js kandidaten()): von den 18 neuen
    Supermärkten haben 5 ein Lkw-Platzpaar an einer Sammelstraße bis 60 m, 8 nur an Wohnstraßen, 5 gar keins (Bestand:
-   12 Lkw-Läden, davon 5 mit Sammelstraße, 4 Getränkeläden nur Wohnstraße, 3 Supermärkte der Altstadt keins;
+   12 Lkw-Läden, davon 5 mit Sammelstraße, 4 Getränkeläden nur Wohnstraße, 3 Supermärkte keins (L019 Brache, L031 Altstadt, L032 Ostvorstadt);
    anlieferung-f9005ac.txt / anlieferung-9b.txt). Hauptstraßen haben im Spurnetz keine Parkplätze; ein Markt an der Hauptlage
    (SB10, WD33) bekommt seinen Lkw darum nur an der Nebenstraße oder gar nicht (dann „kein_platz“, ohne Wagen – gewollt).
    Der Kern lässt die Wohnstraße als Ziel eines Lkw zu (verkehr.js Z. 76), sperrt sie aber für Start und Durchfahrt.
@@ -88,10 +88,11 @@ D = Ursache in den Daten der Spur D. Mehrfach möglich. Fassung 1 schloss „kei
    Erster Fehler der Kette: „0 Punkte → Stufe 0 statt 2“ beim Raub bei 1300/2000 (diag-polizei.cjs). Vor dem Raub 9 Punkte,
    Stufe 2 (t 143 528); der Zeuge geht los, meldet aber in 2 339 Spielsekunden nicht – die Fahndung endet vorher (ende_s Stufe 2
    = 2 400 s). Er kommt 0,06 m je Runde voran (1 Runde = 1 Spielsekunde; 18 m je 300 Runden gemessen). Weg auf dem Gehwegnetz
-   zur nächsten Zelle (Feld des Kerns 165, eigene Wegsuche gleich): f9005ac 132 m (Zelle 11555) → jetzt 165 m (Zelle 1639):
-   rund 2 200 gegen 2 750 Runden. Teil T: der Fall lag schon an f9005ac knapp (8 % Luft). Teil D: D4 lässt nur Zellen mit einem
-   Bordsteinplatz bis 40 m zu und verschiebt die übrigen; um 1300/2000 lagen an f9005ac 5 Zellen bis 240 m Luftlinie (100–184 m),
-   jetzt die nächste bei 121 m (Prüfer Befund 7). Fassung 1 nannte das „keine Versorgungslücke“ mit einem Maß (Zelle–Platz), das
+   zur nächsten Zelle (Feld des Kerns 165, eigene Wegsuche gleich): f9005ac 131 m (Feld des Kerns; Zelle 11555) → jetzt 165 m (Zelle 1639):
+   an f9005ac meldete der Zeuge nach 2 287 Runden (vom Prüfer gemessen), jetzt bräuchte er rund 2 750. Teil T: der Fall lag
+   schon an f9005ac knapp (rund 5 % Luft gegen 2 400 s). Teil D: D4 lässt nur Zellen mit einem
+   Bordsteinplatz bis 40 m zu und verschiebt die übrigen; um 1300/2000 lagen an f9005ac 7 Zellen bis 240 m Luftlinie (100, 112, 135, 164,
+   184, 238, 239 m), jetzt 6, die nächste bei 121 m (Prüfer Befund 7). Fassung 1 nannte das „keine Versorgungslücke“ mit einem Maß (Zelle–Platz), das
    die Versorgung nicht misst – gestrichen; der Weg der Bewohner zur Zelle ist nicht gemessen (offen).
    Die übrigen fünf Fehler der Kette („2 Punkte → Stufe 1 statt 3“, „vier Überfälle: 2 Punkte, Stufe 1“, „Stufe 3: streife 1,
    sperre 0, sek 0“, „SEK nie da“, „Stufe 3 endet nach 32,4 min“): gemessen nur, dass die Punkte nach dem Raub bei 0 stehen und
@@ -99,6 +100,6 @@ D = Ursache in den Daten der Spur D. Mehrfach möglich. Fassung 1 schloss „kei
    Für Spur C: Zeitbedarf aus dem Weg zur Zelle rechnen oder Ort mit naher Zelle wählen – nicht die Grenze verschieben (Anhang E 3).
 
 Ergebnis (Fassung 2): T allein: L7, B8, N4. K: L1 (je Fall offen), L10 (mit D). M: B3, B4 (B4 Folge der neuen Märkte).
-F: P10 (mit D: Bewohner sinken durch Läden). T + D: P5 (Zellen nach D4). Kein Datensatz der Spur D ist falsch erzeugt;
-aber die neuen Märkte ohne Lkw-Platz außerhalb der Wohnstraßen (13 von 18), die verschobenen Zellen und die kleinere
+F: P10 (mit D: Bewohner sinken durch Läden). T + D: P5 (Zellen nach D4). Ob ein Datensatz der Spur D falsch ist, bleibt offen: quelle_d der neuen Märkte ist veraltet (Punkt 2), und
+ob Märkte ohne Lkw-Platz außerhalb der Wohnstraßen so bleiben (Ladezonen), ist eine Frage an den Projektinhaber. Die neuen Märkte ohne Lkw-Platz außerhalb der Wohnstraßen (13 von 18), die verschobenen Zellen und die kleinere
 Bewohnerzahl tragen zu L10, L1, P5, P10 und B4 bei. Keine Prüfung gelockert, kein Kern geändert.
