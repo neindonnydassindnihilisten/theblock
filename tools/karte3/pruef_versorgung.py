@@ -27,13 +27,13 @@ SOLL = {
  'grundschule': dict(je_min=3760, je_ziel=3760, weg=[], q='Thüringen 1996/97 660 Grundschulen, rund 1 je 3 760 EW (Thüringer Landesamt für Statistik, Monatsheft 6/1997; Einwohnerzahl geschätzt)'),
  # Lauf 2 (D6b, Bauzettel docs/plan/bauzettel-wohngebiet-ab.md): Reisebüros – Weg ohne Quelle, nur Zahl
  # Lauf 3 (Antworten des Projektinhabers 29.11., 18:4x; Bauzettel docs/plan/bauzettel-antworten-ab.md): (d) volle Dichte Bekleidung/Schuhe mit Kaufkraft aus dem Umland
- 'klamotten':   dict(je_min=2130, je_ziel=2130, weg=[], q='Bekleidung Brandenburg 1993: 1 190 Arbeitsstätten = 1 je rund 2 130 EW (HGZ 93, Tab. 3.1); volle Dichte, weil die Kundschaft aus dem Umland mitkauft (Antwort d des Projektinhabers)'),
- 'schuhe':      dict(je_min=7100, je_ziel=7100, weg=[], q='Schuhe und Lederwaren Brandenburg 1993: 357 = 1 je rund 7 100 EW (HGZ 93, Tab. 3.1); volle Dichte wie Bekleidung'),
+ 'klamotten':   dict(je_min=2130, je_ziel=2130, weg=[], q='Bekleidung Brandenburg 1993: 1 190 Arbeitsstätten = 1 je rund 2 130 EW (HGZ-1/93 „Unternehmen“, Tab. 3.1, Spalte Arbeitsstätten nach dem Zweig des Unternehmens; HGZ-3/93 nach eigenem Schwerpunkt: 1 347, Landvergleich unten); volle Dichte, weil die Kundschaft aus dem Umland mitkauft (Antwort d des Projektinhabers)'),
+ 'schuhe':      dict(je_min=7100, je_ziel=7100, weg=[], q='Schuhe und Lederwaren Brandenburg 1993: 357 = 1 je rund 7 100 EW (HGZ-1/93, Tab. 3.1, Spalte Arbeitsstätten nach dem Zweig des Unternehmens; HGZ-3/93: 463); volle Dichte wie Bekleidung'),
  'reisebuero':  dict(je_min=6100, je_ziel=6100, weg=[], q='„In beiden Teilen Deutschlands kommen etwa 6100 Einwohner auf ein Reisebüro“ (Nationalatlas Bundesrepublik Deutschland Bd. 10, S. 124–127, IfL, um 1999/2000, Karten Stand 1998; keine amtliche Statistik)'),
  # AUSBAU-D Anfang (Lauf 5, 30.11.2026, Nachtauftrag 00:31; Bauzettel docs/plan/bauzettel-fachhandel-ab.md, -fachaerzte-ab.md): Fachhandel und Ärzte nach Dichte
  # Fassung 8b (zweiter Prüfer N1/N2, Befunde 10–15): Zahlen aus der Texterkennung gescannter Hefte (Rechercheur 30.11.; Zeilenzuordnung nicht von Hand geprüft) – Vorbehalt in jeder Zeile.
- 'fleischer':   dict(je_min=5570, je_ziel=2230, weg=[], q='Untergrenze: Einzelhandel mit Fleisch, Fleischwaren Brandenburg 30.04.1993: 456 Arbeitsstätten = 1 je rund 5 570 EW (LDS Brandenburg, HGZ-3/93, Tab. 3.1, WZ 52.22; Texterkennung, Zeile nicht von Hand geprüft; ohne Ladengeschäfte des Fleischerhandwerks – Nürnberg HGZ 1993 Kap. 2; Einwohner 2,54 Mio. angesetzt). Ziel = Handel + Handwerk: dazu 22 100 Meisterbetriebe 1996 = 1 je rund 3 700 (Bund, ohne Filialen, auf den Osten übertragen; heimischelandwirtschaft.de ohne eigene Quellenangabe – schwache Quelle) → zusammen 1 je rund 2 230 (Summe beider Zählungen; Richtung der Abweichung unbelegt: ohne Filialen eher zu niedrig, Bundeszahl im Osten eher zu hoch). Der Generator setzt 1 je 3 700 (WD38)'),
- 'buchladen':   dict(je_min=22100, je_ziel=22100, weg=[], q='Einzelhandel mit Büchern und Fachzeitschriften Brandenburg 1993: 115 Arbeitsstätten = 1 je rund 22 100 EW (LDS Brandenburg, HGZ-3/93, Tab. 3.1, WZ 52.47.2; Texterkennung; Einwohner angesetzt)'),
+ 'fleischer':   dict(je_min=5570, je_ziel=2230, weg=[], q='Untergrenze: Einzelhandel mit Fleisch, Fleischwaren Brandenburg 30.04.1993: 456 Arbeitsstätten = 1 je rund 5 570 EW (LDS Brandenburg, HGZ-3/93, Tab. 3.1, WZ 52.22; Texterkennung, von zwei Lesern gleich gelesen; ohne Ladengeschäfte des Fleischerhandwerks – Nürnberg HGZ 1993 Kap. 2; Einwohner 2,54 Mio. angesetzt). Ziel = Handel + Handwerk: dazu 22 100 Meisterbetriebe 1996 = 1 je rund 3 700 (Bund, ohne Filialen, auf den Osten übertragen; heimischelandwirtschaft.de ohne eigene Quellenangabe – schwache Quelle) → zusammen 1 je rund 2 230 (Summe beider Zählungen; Richtung der Abweichung unbelegt: ohne Filialen eher zu niedrig, Bundeszahl im Osten eher zu hoch). Der Generator setzt 1 je 3 700 (WD38)'),
+ 'buchladen':   dict(je_min=22100, je_ziel=22100, weg=[], q='Einzelhandel mit Büchern und Fachzeitschriften Brandenburg 1993: 115 Arbeitsstätten = 1 je rund 22 100 EW (LDS Brandenburg, HGZ-3/93, Tab. 3.1, WZ 52.47.2; Texterkennung, über die Summe 52.47 = 234 + 115 + 105 = 454 geprüft; Einwohner angesetzt)'),
  'optiker':     dict(je_min=None, je_ziel=None, weg=[], q='nur gezählt: Zahl der Augenoptiker 1996 nicht gefunden; die Sammelzeile WZ 52.48.4 (feinmech. und opt. Erzeugnisse, Computer u. ä., Brandenburg 1993: 173 = 1 je 14 700) ist keine Obergrenze, weil Optiker Handwerk sind und die Zählung Läden des Handwerks nicht sicher erfasst (zweiter Prüfer, Befund 14)'),
  'zahnarzt':    dict(je_min=1560, je_ziel=1560, weg=[(0.9, 1000)], q='Richtwert: 1 667 Zahnärzte in freier Praxis Brandenburg 2000 = 1 je rund 1 560 EW (LDS Brandenburg, Statistischer Bericht A IV 1 – j/00, Tab. 11; Texterkennung; Einwohner 2,60 Mio. angesetzt), für 1996 übernommen (WD39); Vergleich 1996: 1 854 berufstätige Zahnärzte einschließlich angestellter (ebd. Tab. 4) = 1 je 1 370; Weg wie Hausarzt (eigene Wahl WD23)'),
  'facharzt':    dict(je_min=1357, je_ziel=1357, weg=[], q='Richtwert: Brandenburg 2000: 3 320 Ärzte in freier Praxis, davon 1 092 Allgemeinmedizin und 310 praktische Ärzte – Rest 1 918 = 1 je rund 1 357 EW (LDS Brandenburg, A IV 1 – j/00; Texterkennung; Rest eigene Rechnung, enthält Ärzte ohne Gebiet), für 1996 übernommen (WD39); Vergleich Bund 31.12.1996: 66 973 = 1 je 1 225 (Dt. Ärzteblatt, Ärztestatistik 1996); ohne die angestellten Ärzte des Gesundheitszentrums'),
@@ -51,12 +51,12 @@ SOLL = {
 # Quelle: LDS Brandenburg, HGZ-3/93 (Arbeitsstätten nach eigenem Schwerpunkt, Stichtag 30.04.1993; Texterkennung, Zeilen über Summen geprüft vom Rechercheur 30.11.):
 # Tab. 3.1/3.5 Einzelhandel, Tab. 1.1 Tankstellen, Tab. 4.1 Gastgewerbe; Einwohner 2,54 Mio. angesetzt. Kein Soll: das Land zählt die Dörfer mit (Gasthof, Dorfladen,
 # Getränkestützpunkt), die Stadt kauft für das Umland mit (Fachhandel) – die Abweichung je Zeile zeigt nur, wo die Stadt weit vom Land liegt (LD9, LD11).
-EINZELHANDEL_D = ('supermarkt', 'discounter', 'kaufhalle', 'eckladen', 'spaeti', 'baeckerei', 'fleischer', 'fischhalle', 'getraenke', 'getraenkemarkt', 'kiosk', 'apotheke', 'drogerie',
-                  'klamotten', 'schuhe', 'elektro', 'buchladen', 'optiker', 'blumen', 'uhren', 'troedel', 'mixtape', 'sexshop', 'baumarkt')   # ohne Dienste, Gastgewerbe, Kfz
+EINZELHANDEL_D = ('supermarkt', 'discounter', 'kaufhalle', 'eckladen', 'spaeti', 'fischhalle', 'getraenke', 'getraenkemarkt', 'kiosk', 'apotheke', 'drogerie',
+                  'klamotten', 'schuhe', 'elektro', 'buchladen', 'blumen', 'uhren', 'troedel', 'mixtape', 'sexshop', 'baumarkt')   # ohne Dienste, Gastgewerbe, Kfz und ohne Handwerksläden (Bäckerei, Fleischer, Optiker), die die HGZ nicht zählt (Prüfer N4/N5 Befund 7)
 LAND_BB_1993 = [   # (Zeile, Arbeitsstätten im Land, Arten im Spiel)
- ('Einzelhandel gesamt (52; im Spiel: Läden mit Waren, mit Bäckerei/Fleischer)', 13400, EINZELHANDEL_D),
+ ('Einzelhandel gesamt (52; Spiel ohne Handwerk und Dienste)', 13400, EINZELHANDEL_D),   # 13 400 auch auf S. 12 (Eckdaten); ob 52.6/52.7 (ohne Laden, Reparatur) darin sind, nicht geprüft
  ('Lebensmittel mit Schwerpunkt (52.11)', 2015, ('supermarkt', 'discounter', 'kaufhalle', 'eckladen', 'spaeti')),
- ('Fleisch (52.22, ohne Handwerk)', 456, ('fleischer',)),
+ ('Fleisch (52.22, ohne Handwerk – Spiel mit Handwerk)', 456, ('fleischer',)),
  ('Getränke (52.25)', 1255, ('getraenke', 'getraenkemarkt')),
  ('Apotheken (52.31)', 321, ('apotheke',)),
  ('Drogerie (52.33.2)', 281, ('drogerie',)),
@@ -64,15 +64,15 @@ LAND_BB_1993 = [   # (Zeile, Arbeitsstätten im Land, Arten im Spiel)
  ('Schuhe und Lederwaren (52.43)', 463, ('schuhe',)),
  ('Elektro, Rundfunk, TV (52.45)', 642, ('elektro',)),
  ('Bücher (52.47.2)', 115, ('buchladen',)),
- ('Zeitschriften, Zeitungen (52.47.3)', 105, ('kiosk',)),
+ ('Tabak, Zeitschriften, Trinkhallen (52.26 + 52.47.3 + 55.40.4)', 79 + 105 + 45, ('kiosk',)),   # Kioske verkaufen dazu Getränke und Lebensmittel (Spätverkauf) – grobe Zuordnung
  ('Blumen, Pflanzen, Zoo (52.48.3)', 663, ('blumen',)),
  ('Uhren, Schmuck (52.48.5)', 236, ('uhren',)),
- ('Fahrräder, Sport (52.48.7)', 301, ()),
+ ('Fahrräder (52.48.7, laut Rechercheur mit Sportartikeln; WZ-Gliederung nicht geprüft)', 301, ()),
  ('Spielwaren (52.48.6)', 200, ()),
  ('Antiquitäten, Gebrauchtwaren (52.5)', 54, ('troedel',)),
- ('Tankstellen (50.5)', 159, ('tankstelle',)),
- ('Restaurants mit Bedienung (55.30.1)', 1985, ()),
- ('Schankwirtschaften (55.40.1)', 945, ('kneipe', 'hafenkneipe', 'gaststaette_schale')),
+ ('Tankstellen (50.5; nur Arbeitsstätten des Handels – Agenturtankstellen der Mineralölfirmen vermutlich nicht alle; Zahl unplausibel niedrig)', 159, ('tankstelle',)),
+ ('Restaurants mit Bedienung (55.30.1)', 1985, ('gaststaette_schale',)),
+ ('Schankwirtschaften (55.40.1)', 945, ('kneipe', 'hafenkneipe')),
  ('Cafés (55.30.3)', 224, ('cafe',)),
  ('Imbisshallen (55.30.5)', 992, ('imbiss', 'currywurst')),
  ('Diskotheken, Tanzlokale (55.40.3)', 83, ('club',)),

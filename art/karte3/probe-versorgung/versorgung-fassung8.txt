@@ -1,4 +1,4 @@
-Fassung 8e (Lauf 5, 30.11.2026; Läden Fassung 8, Ärzte N2+N3; mit Landvergleich N5) – PRÜFUNG VERSORGUNG (tools/karte3/pruef_versorgung.py) – Bewohner 81842
+Fassung 8e (Lauf 5, 30.11.2026; Läden Fassung 8, Ärzte N2+N3; mit Landvergleich N5 nach Prüfer) – PRÜFUNG VERSORGUNG (tools/karte3/pruef_versorgung.py) – Bewohner 81842
 Bewohner je Viertel: Nordvorstadt 31076, Ostvorstadt 14382, Altstadt 13198, Bahnhofsviertel 8560, Hafenvorstadt mit der Meile 5638, Platte Ost 5479, Platte West 3509
 
 Art             Zahl  Soll min Soll Ziel  Weg 50%  Weg 90%   Weg max  je Viertel
@@ -43,9 +43,9 @@ Stellen ohne Platz: 3 – supermarkt Altstadt (Karten-Chat: kein Grundstück an 
 Wohlhabende: 255 Häuser, 4074 Bewohner, je Viertel {'Altstadt': 94, 'Nordvorstadt': 77, 'Ostvorstadt': 84}, je Bausatz {'Giebelhaus': 87, '?': 15, 'Gründerzeit': 102, 'Siedlungshaus': 51}, Bewohner je Haus (Median) 11
 
 Vergleich mit dem Land Brandenburg 1993 (HGZ-3/93, Arbeitsstätten nach eigenem Schwerpunkt; kein Soll – Land mit Dörfern, Stadt mit Umland):
-  Einzelhandel gesamt (52; im Spiel: Läden mit Waren, mit Bäckerei/Fleischer) Land 1 je    190  →  431.8 erwartet  · Stadt  236  (55 %)
+  Einzelhandel gesamt (52; Spiel ohne Handwerk und Dienste) Land 1 je    190  →  431.8 erwartet  · Stadt  197  (46 %)
   Lebensmittel mit Schwerpunkt (52.11)   Land 1 je   1261  →   64.9 erwartet  · Stadt   44  (68 %)
-  Fleisch (52.22, ohne Handwerk)         Land 1 je   5570  →   14.7 erwartet  · Stadt   22  (150 %)
+  Fleisch (52.22, ohne Handwerk – Spiel mit Handwerk) Land 1 je   5570  →   14.7 erwartet  · Stadt   22  (150 %)
   Getränke (52.25)                       Land 1 je   2024  →   40.4 erwartet  · Stadt    5  (12 %)
   Apotheken (52.31)                      Land 1 je   7913  →   10.3 erwartet  · Stadt   18  (175 %)
   Drogerie (52.33.2)                     Land 1 je   9039  →    9.1 erwartet  · Stadt    7  (77 %)
@@ -53,15 +53,15 @@ Vergleich mit dem Land Brandenburg 1993 (HGZ-3/93, Arbeitsstätten nach eigenem 
   Schuhe und Lederwaren (52.43)          Land 1 je   5486  →   14.9 erwartet  · Stadt   12  (81 %)
   Elektro, Rundfunk, TV (52.45)          Land 1 je   3956  →   20.7 erwartet  · Stadt    6  (29 %)
   Bücher (52.47.2)                       Land 1 je  22087  →    3.7 erwartet  · Stadt    4  (108 %)
-  Zeitschriften, Zeitungen (52.47.3)     Land 1 je  24190  →    3.4 erwartet  · Stadt   33  (971 %)
+  Tabak, Zeitschriften, Trinkhallen (52.26 + 52.47.3 + 55.40.4) Land 1 je  11092  →    7.4 erwartet  · Stadt   33  (446 %)
   Blumen, Pflanzen, Zoo (52.48.3)        Land 1 je   3831  →   21.4 erwartet  · Stadt    9  (42 %)
   Uhren, Schmuck (52.48.5)               Land 1 je  10763  →    7.6 erwartet  · Stadt    2  (26 %)
-  Fahrräder, Sport (52.48.7)             Land 1 je   8439  →    9.7 erwartet  · Stadt    0  (0 %)
+  Fahrräder (52.48.7, laut Rechercheur mit Sportartikeln; WZ-Gliederung nicht geprüft) Land 1 je   8439  →    9.7 erwartet  · Stadt    0  (0 %)
   Spielwaren (52.48.6)                   Land 1 je  12700  →    6.4 erwartet  · Stadt    0  (0 %)
   Antiquitäten, Gebrauchtwaren (52.5)    Land 1 je  47037  →    1.7 erwartet  · Stadt   11  (647 %)
-  Tankstellen (50.5)                     Land 1 je  15975  →    5.1 erwartet  · Stadt    2  (39 %)
-  Restaurants mit Bedienung (55.30.1)    Land 1 je   1280  →   64.0 erwartet  · Stadt    0  (0 %)
-  Schankwirtschaften (55.40.1)           Land 1 je   2688  →   30.4 erwartet  · Stadt   47  (155 %)
+  Tankstellen (50.5; nur Arbeitsstätten des Handels – Agenturtankstellen der Mineralölfirmen vermutlich nicht alle; Zahl unplausibel niedrig) Land 1 je  15975  →    5.1 erwartet  · Stadt    2  (39 %)
+  Restaurants mit Bedienung (55.30.1)    Land 1 je   1280  →   64.0 erwartet  · Stadt    1  (2 %)
+  Schankwirtschaften (55.40.1)           Land 1 je   2688  →   30.4 erwartet  · Stadt   46  (151 %)
   Cafés (55.30.3)                        Land 1 je  11339  →    7.2 erwartet  · Stadt   12  (167 %)
   Imbisshallen (55.30.5)                 Land 1 je   2560  →   32.0 erwartet  · Stadt   35  (109 %)
   Diskotheken, Tanzlokale (55.40.3)      Land 1 je  30602  →    2.7 erwartet  · Stadt    1  (37 %)
@@ -79,11 +79,11 @@ Quellen der Sollwerte:
   haltestelle: Fahrgäste laufen ungern mehr als 800 m (Sonnleitner 2014, Uni Stuttgart, Literaturauswertung); VDV-Richtwerte nicht gefunden
   kirche: keine Zahl je Einwohner gefunden (nur gezählt)
   grundschule: Thüringen 1996/97 660 Grundschulen, rund 1 je 3 760 EW (Thüringer Landesamt für Statistik, Monatsheft 6/1997; Einwohnerzahl geschätzt)
-  klamotten: Bekleidung Brandenburg 1993: 1 190 Arbeitsstätten = 1 je rund 2 130 EW (HGZ 93, Tab. 3.1); volle Dichte, weil die Kundschaft aus dem Umland mitkauft (Antwort d des Projektinhabers)
-  schuhe: Schuhe und Lederwaren Brandenburg 1993: 357 = 1 je rund 7 100 EW (HGZ 93, Tab. 3.1); volle Dichte wie Bekleidung
+  klamotten: Bekleidung Brandenburg 1993: 1 190 Arbeitsstätten = 1 je rund 2 130 EW (HGZ-1/93 „Unternehmen“, Tab. 3.1, Spalte Arbeitsstätten nach dem Zweig des Unternehmens; HGZ-3/93 nach eigenem Schwerpunkt: 1 347, Landvergleich unten); volle Dichte, weil die Kundschaft aus dem Umland mitkauft (Antwort d des Projektinhabers)
+  schuhe: Schuhe und Lederwaren Brandenburg 1993: 357 = 1 je rund 7 100 EW (HGZ-1/93, Tab. 3.1, Spalte Arbeitsstätten nach dem Zweig des Unternehmens; HGZ-3/93: 463); volle Dichte wie Bekleidung
   reisebuero: „In beiden Teilen Deutschlands kommen etwa 6100 Einwohner auf ein Reisebüro“ (Nationalatlas Bundesrepublik Deutschland Bd. 10, S. 124–127, IfL, um 1999/2000, Karten Stand 1998; keine amtliche Statistik)
-  fleischer: Untergrenze: Einzelhandel mit Fleisch, Fleischwaren Brandenburg 30.04.1993: 456 Arbeitsstätten = 1 je rund 5 570 EW (LDS Brandenburg, HGZ-3/93, Tab. 3.1, WZ 52.22; Texterkennung, Zeile nicht von Hand geprüft; ohne Ladengeschäfte des Fleischerhandwerks – Nürnberg HGZ 1993 Kap. 2; Einwohner 2,54 Mio. angesetzt). Ziel = Handel + Handwerk: dazu 22 100 Meisterbetriebe 1996 = 1 je rund 3 700 (Bund, ohne Filialen, auf den Osten übertragen; heimischelandwirtschaft.de ohne eigene Quellenangabe – schwache Quelle) → zusammen 1 je rund 2 230 (Summe beider Zählungen; Richtung der Abweichung unbelegt: ohne Filialen eher zu niedrig, Bundeszahl im Osten eher zu hoch). Der Generator setzt 1 je 3 700 (WD38)
-  buchladen: Einzelhandel mit Büchern und Fachzeitschriften Brandenburg 1993: 115 Arbeitsstätten = 1 je rund 22 100 EW (LDS Brandenburg, HGZ-3/93, Tab. 3.1, WZ 52.47.2; Texterkennung; Einwohner angesetzt)
+  fleischer: Untergrenze: Einzelhandel mit Fleisch, Fleischwaren Brandenburg 30.04.1993: 456 Arbeitsstätten = 1 je rund 5 570 EW (LDS Brandenburg, HGZ-3/93, Tab. 3.1, WZ 52.22; Texterkennung, von zwei Lesern gleich gelesen; ohne Ladengeschäfte des Fleischerhandwerks – Nürnberg HGZ 1993 Kap. 2; Einwohner 2,54 Mio. angesetzt). Ziel = Handel + Handwerk: dazu 22 100 Meisterbetriebe 1996 = 1 je rund 3 700 (Bund, ohne Filialen, auf den Osten übertragen; heimischelandwirtschaft.de ohne eigene Quellenangabe – schwache Quelle) → zusammen 1 je rund 2 230 (Summe beider Zählungen; Richtung der Abweichung unbelegt: ohne Filialen eher zu niedrig, Bundeszahl im Osten eher zu hoch). Der Generator setzt 1 je 3 700 (WD38)
+  buchladen: Einzelhandel mit Büchern und Fachzeitschriften Brandenburg 1993: 115 Arbeitsstätten = 1 je rund 22 100 EW (LDS Brandenburg, HGZ-3/93, Tab. 3.1, WZ 52.47.2; Texterkennung, über die Summe 52.47 = 234 + 115 + 105 = 454 geprüft; Einwohner angesetzt)
   optiker: nur gezählt: Zahl der Augenoptiker 1996 nicht gefunden; die Sammelzeile WZ 52.48.4 (feinmech. und opt. Erzeugnisse, Computer u. ä., Brandenburg 1993: 173 = 1 je 14 700) ist keine Obergrenze, weil Optiker Handwerk sind und die Zählung Läden des Handwerks nicht sicher erfasst (zweiter Prüfer, Befund 14)
   zahnarzt: Richtwert: 1 667 Zahnärzte in freier Praxis Brandenburg 2000 = 1 je rund 1 560 EW (LDS Brandenburg, Statistischer Bericht A IV 1 – j/00, Tab. 11; Texterkennung; Einwohner 2,60 Mio. angesetzt), für 1996 übernommen (WD39); Vergleich 1996: 1 854 berufstätige Zahnärzte einschließlich angestellter (ebd. Tab. 4) = 1 je 1 370; Weg wie Hausarzt (eigene Wahl WD23)
   facharzt: Richtwert: Brandenburg 2000: 3 320 Ärzte in freier Praxis, davon 1 092 Allgemeinmedizin und 310 praktische Ärzte – Rest 1 918 = 1 je rund 1 357 EW (LDS Brandenburg, A IV 1 – j/00; Texterkennung; Rest eigene Rechnung, enthält Ärzte ohne Gebiet), für 1996 übernommen (WD39); Vergleich Bund 31.12.1996: 66 973 = 1 je 1 225 (Dt. Ärzteblatt, Ärztestatistik 1996); ohne die angestellten Ärzte des Gesundheitszentrums

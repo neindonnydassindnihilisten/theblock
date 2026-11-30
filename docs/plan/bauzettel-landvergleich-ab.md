@@ -6,21 +6,23 @@ Auftrag `2026-11-30-0105-nacht-d`. System `stadtdesign`. Anlass: beim Nachprüfe
 - `tools/karte3/pruef_versorgung.py`: Tabelle `LAND_BB_1993` (23 Zeilen) und Abschnitt im Bericht „Vergleich mit dem Land Brandenburg 1993“: je Zeile Land 1 je … Einwohner, erwartete Zahl für die Stadt (81 842 Bewohner), Zahl im Spiel, Anteil. Kein Befund, kein Soll. `EINZELHANDEL_D` = Arten mit Waren (ohne Dienste, Gastgewerbe, Kfz).
 - Ergebnis (Fassung 8): `art/karte3/probe-versorgung/versorgung-fassung8.txt`.
 
-## Ergebnis (Stadt gegen Landdichte)
-| weit darunter | Stadt / erwartet | weit darüber | Stadt / erwartet |
+## Ergebnis (Stadt gegen Landdichte, nach dem zweiten Prüfer)
+| weit darunter (unter 50 %) | Stadt / erwartet | darüber | Stadt / erwartet |
 |---|---|---|---|
-| Einzelhandel gesamt | 236 / 432 (55 %) | Zeitschriften (Kiosk) | 33 / 3 |
-| Getränke | 5 / 40 (12 %) | Trödel | 11 / 2 |
+| Einzelhandel gesamt (ohne Handwerk und Dienste) | 197 / 432 (46 %) | Tabak, Zeitschriften, Trinkhallen (Kioske) | 33 / 7 |
+| Getränke | 5 / 40 (12 %) | Trödel, Gebrauchtwaren | 11 / 2 |
 | Elektro, Rundfunk, TV | 6 / 21 (29 %) | Apotheken | 18 / 10 |
-| Uhren, Schmuck | 2 / 8 (26 %) | Schankwirtschaften (Kneipen) | 47 / 30 |
+| Uhren, Schmuck | 2 / 8 (26 %) | Schankwirtschaften (Kneipen) | 46 / 30 |
 | Blumen, Pflanzen, Zoo | 9 / 21 (42 %) | Cafés | 12 / 7 |
-| Fahrräder, Sport | 0 / 10 | Fleischer (ohne Handwerk) | 22 / 15 |
+| Fahrräder (mit Sport?) | 0 / 10 | | |
 | Spielwaren | 0 / 6 | | |
-| Restaurants mit Bedienung | 0 / 64 (Art fehlt) | | |
+| Restaurants mit Bedienung | 1 / 64 (nur die Gaststätte am Teich) | | |
 | Hotels, Gasthöfe, Pensionen | 1 / 11 | | |
-| Tankstellen | 2 / 5 | | |
-| Lebensmittel mit Schwerpunkt | 44 / 65 (68 %) | | |
-Kaufkraft im Kern Wirtschaft I (91 Tage, `kaufkraft-fassung8.txt`): Elektro 6 Läden mit 1,1 Mio. DM nicht gedeckter Nachfrage (je Laden und Monat 61 000 DM bei 41 000 DM Umsatz), Getränke 5 mit 1,6 Mio. DM (103 000 bei 90 000), Drogerie 7 mit 1,4 Mio. DM – dort trüge das Modell mehr Läden; Blumen 2 von 9 schon in Not.
+| Diskotheken, Tanzlokale | 1 / 3 | | |
+| Tankstellen (Landzahl unplausibel niedrig) | 2 / 5 | | |
+Nahe am Land (50–110 %): Lebensmittel 44/65, Drogerie 7/9, Bekleidung 40/43, Schuhe 12/15, Bücher 4/4, Imbiss 35/32. Fleischer 22 gegen 15 ist kein „darüber“: das Spiel zählt das Handwerk mit, die Landzeile nicht.
+Bekleidung und Schuhe: das Soll (WD16/WD26) nimmt HGZ-1 (1 190 / 357, Arbeitsstätten nach dem Zweig des Unternehmens), der Landvergleich HGZ-3 (1 347 / 463, nach eigenem Schwerpunkt) – beide Zahlen stimmen, sie zählen verschieden (Kurzstand, Quellenbefund).
+Kaufkraft im Kern Wirtschaft I (91 Tage, `kaufkraft-fassung8.txt`): nicht gedeckte Nachfrage je Laden und Monat gegen Umsatz je Laden – Elektro 61 442 / 40 764 DM (trägt grob 6 × 61 442 / 40 764 ≈ 9 weitere, zusammen ~15), Getränke 103 079 / 89 786 DM (≈ 6 weitere, ~11), Drogerie 66 942 / 41 639 DM (≈ 11 weitere); Blumen 2 von 9 schon in Not, Uhren ohne Überhang.
 
 ## Was nicht
 Keine Läden, keine neuen Arten (Restaurant, Fahrrad/Sport, Spielwaren wären neue Arten mit Kaufkraft-Tabelle und Namen – Design und Kerne), keine Hotels/Tankstellen (Grundstücke – Karten-Chat).
@@ -34,5 +36,8 @@ Nur Messung: liest `wirtschaft.json` (offene Läden mit Art), schreibt nichts. W
 - Regeln: LD11 (Quellzahl muss zum Modell passen – Kaufkraft je Art mitgemessen), F56.
 
 ## Annahmen
-1. Die Arten des Spiels lassen sich den Zeilen zuordnen (Liste in `LAND_BB_1993`) – Kiosk zu Zeitschriften ist grob (Kioske verkaufen auch Tabak und Getränke); Kneipe zu Schankwirtschaft, obwohl manche Kneipe des Spiels eine Gaststätte mit Küche ist.
+1. Die Arten des Spiels lassen sich den Zeilen zuordnen (Liste in `LAND_BB_1993`) – Kiosk zu Tabak + Zeitschriften + Trinkhallen ist grob (Kioske verkaufen auch Getränke und Lebensmittel); Kneipe zu Schankwirtschaft, die Gaststätte am Teich zu Restaurants (zweiter Prüfer Befunde 8, 9). „Einzelhandel gesamt“: ob die 13 400 auch Handel ohne Laden (52.6) und Reparatur (52.7) enthalten, ist nicht geprüft.
 2. Die Landzahlen sind Arbeitsstätten, nicht Ladengeschäfte – für die Ladenzweige gleich (Tab. 3.1 und 3.5 stimmen bei 52.11, 52.25, 52.26, 52.45 überein, Rechercheur).
+
+## Zweiter Prüfer (N4 und N5, 30.11., 02:2x)
+13 Befunde, „Baureif: nein“ (Feld `pruefer_n4n5`). N5: 5 (Bekleidung/Schuhe zwei Hefte) erklärt, Quellentexte genannt; 6 Fleischer markiert; 7 Handwerk aus „Einzelhandel gesamt“ genommen (55 → 46 %); 8 Gaststätte zu Restaurants; 9 Kiosk zu Tabak + Zeitschriften + Trinkhallen; 10 Tankstellen-Vorbehalt; 11 Fahrräder-Zeile als ungeprüft markiert; 12 Vorschlag (n) nach Kaufkraft statt Landdichte; 13 Docs abgeglichen.

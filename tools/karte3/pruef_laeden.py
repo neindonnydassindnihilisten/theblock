@@ -230,7 +230,7 @@ def pruefe(LD, D, K, L):
         q_ = ST.frontmitte(gp(gid))
         if q_ is None or math.dist((q_.x, q_.y), mk_) > KERN_R_D or viertel_von_(gid) != 'Altstadt': continue
         n_ = ST.von(gid, gp(gid))[0]
-        if je_s_[n_] >= obergrenze_d(n_, K) and not (n_ and ('Meile' in n_ or 'Markt' in n_)): continue
+        if je_s_[n_] >= obergrenze_d(n_, K) and not (n_ and frei_strasse(n_)): continue   # Lauf 5 (N4): wie Generator, ohne Teilwort
         for a_ in KERN_FREI_D:
             if gp(gid).area >= MIN_HAUS.get(a_, 0): frei_beste_[a_] = min(frei_beste_.get(a_, 9), stufe_(gid))
     E['L24'] = [(l['id'], l['art'], stufe_(l['grund']), frei_beste_[l['art']]) for l in LL if l['art'] in KERN_FREI_D and l.get('ausbau') == 'D' and im_kern_d(l, mk_)
@@ -318,8 +318,14 @@ def gegenprobe(LD, D, K, L):
     if hs_:
         lauf('L8', key='L8 Hauptstraße', f=lambda h: [l.update(strasse=hs_) for l in h['laeden'] if l['lage'] == 'haus' and not frei_strasse(l.get('strasse') or '')])
     # AUSBAU-D Lauf 5 (N4, Kurzstand „frei_kand nimmt ‚Meile‘ im Namen aus“): 13 Läden in eine Nebenstraße der Hafenvorstadt („… mit der Meile, Nebenstraße 2“) → L8 muss anschlagen
-    nb_ = [i for i, l in enumerate(LD['laeden']) if l['lage'] == 'haus' and not frei_strasse((l.get('strasse') or ''))][:13]
-    if len(nb_) == 13: lauf('L8', key='L8 Nebenstraße der Meile', f=lambda h: [h['laeden'][i].update(strasse='Hafenvorstadt mit der Meile, Nebenstraße 2') for i in nb_])
+    # Grenzfall (Prüfer N4/N5 Befund 3): genau 13 gezählte Läden (12 erlaubt) → Befund; genau 12 → kein Befund
+    NB_ = 'Hafenvorstadt mit der Meile, Nebenstraße 2'; GGn = {g['id']: g['nutzung'] for g in D['grundstuecke']}
+    zaehlt_ = lambda l: l['lage'] == 'haus' and GGn.get(l.get('grund')) not in (36, 37, 38)
+    da_ = sum(1 for l in LD['laeden'] if zaehlt_(l) and l.get('strasse') == NB_)
+    nb_ = [i for i, l in enumerate(LD['laeden']) if zaehlt_(l) and l.get('strasse') != NB_ and not frei_strasse(l.get('strasse') or '')]
+    lauf('L8', key='L8 Nebenstraße der Meile', f=lambda h: [h['laeden'][i].update(strasse=NB_) for i in nb_[:13 - da_]])
+    h12_ = copy.deepcopy(LD); [h12_['laeden'][i].update(strasse=NB_) for i in nb_[:12 - da_]]
+    erg['L8 Nebenstraße der Meile, genau 12 (kein Befund)'] = len(pruefe(h12_, D, K, L)['L8']) == len(basis['L8'])
     au_ = [i for i in ei if LD['laeden'][i]['viertel'] == 'Nordvorstadt']
     if len(au_) > 1: lauf('L14', key='L14 außerhalb Kern', f=lambda h: [h['laeden'][au_[k]].update(art='klamotten', x=h['laeden'][au_[0]]['x'] + 5 * k, y=h['laeden'][au_[0]]['y']) for k in (0, 1)])
     ek_ = [i for i, l in enumerate(LD['laeden']) if l['art'] == 'eckladen']

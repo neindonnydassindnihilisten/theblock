@@ -5,7 +5,9 @@ Auftrag `2026-11-30-0105-nacht-d`. System `stadtdesign`. Offener Punkt aus `kurz
 ## Was
 - `tools/karte3/pruef_laeden.py`: neue Hilfsfunktion `frei_strasse(name)` – ohne Obergrenze sind nur die Straßen „Meile“ und „Markt“ selbst (auch mit Zusatz in Klammern), nicht jede Straße, in deren Namen das Wort steht. Benutzt von L8 und den Gegenproben.
 - `tools/karte3/laeden.py`, `frei_kand`: dieselbe Funktion (`PL.frei_strasse`) statt des Teilworts – für den Bestand und die Stellen der Spur D.
-- **Prüfung zuerst:** neue Gegenprobe „L8 Nebenstraße der Meile“ (13 Läden in „Hafenvorstadt mit der Meile, Nebenstraße 2“). **Ausgangswert** (Stand Fassung 8, 02:1x, Teilwort): `False` – L8 schlug nicht an, der Fehler war in Prüfung und Generator gleich (LD17). Nach der Änderung: `True`.
+- **Prüfung zuerst:** neue Gegenprobe „L8 Nebenstraße der Meile“. **Ausgangswert** (Stand Fassung 8, 02:1x, Teilwort, erste Form mit 13 umgesetzten Läden): `False` – L8 schlug nicht an, der Fehler war in Prüfung und Generator gleich (LD17). Nach der Änderung: `True`. Seit dem zweiten Prüfer (Befund 3) **genau am Grenzfall**: so viele Läden in „Hafenvorstadt mit der Meile, Nebenstraße 2“, dass dort 13 gezählte Läden stehen (Grundstücke mit Nutzung 36–38 zählen nicht) → Befund; Gegenprobe „genau 12“ → kein Befund. Auch L24 nutzt `frei_strasse` (Befund 1).
+- **„Markt“** steht in `FREI_STRASSE`, greift aber nie: keine der 357 Straßen heißt „Markt“; die Läden am Markt liegen an der Fußgängerzone, die schon ohne Obergrenze ist (WD36) – Befund 2, vermerkt.
+- **Hof-Läden** (Werkstatt, Lager, Schlosserei im Hof, `laeden.py` Schritt 5) zählen weiter fest gegen 12, auch an Meile und Fußgängerzone – Regel des Bestands (342), nicht geändert, sonst änderte sich der Bestand (Befund 4, offen).
 
 ## Was nicht
 Keine Läden verschoben: heute hat keine Nebenstraße der Hafenvorstadt mehr als 3 Läden (gemessen: Nebenstraße 2: 3, 5/7/8: je 2, übrige 1); die Meile selbst 20. Keine Änderung an Formen, Netzen, Kernen.
