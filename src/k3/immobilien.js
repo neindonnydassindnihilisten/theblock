@@ -67,14 +67,16 @@
       return { ok: true, id: X.id, preis_pf: P, aus_bar_pf: ausBar, aus_schwarz_pf: ausW };
     }
     // 60 % des bezahlten Preises zurück, aus dem Topf der Bewohner; nur mit leerem Fach
-    // AUSBAU-A (Lauf 18, Befund 12 A12b, nach Vorschlag 30.11., kippbar): der Anteil, der beim Kauf schwarz bezahlt wurde, kommt schwarz ins Bargeld (so viel Schwarzgeld der Topf hat),
-    // der Rest sauber aufs Konto (so viel er sauber hat) – was fehlt, wird gekürzt, nie mit der anderen Sorte aufgefüllt (sonst wäscht Kaufen und Verkaufen ohne Grenze)
+    // AUSBAU-A (Lauf 18, Befund 12 A12b, nach Vorschlag 30.11., kippbar; Fassung 2 nach dem zweiten Prüfer): der Anteil, der beim Kauf schwarz bezahlt wurde, kommt schwarz ins Bargeld –
+    // aus jedem Geld des Topfs (buche_schwarz: Schwarzgeld zuerst, sonst sauberes, das schwarz ankommt; der Topf zahlt sein Schwarzgeld jeden Monat an die Haushalte aus, Befund 1),
+    // der Rest sauber aufs Konto (nur sauberes Geld des Topfs). Was fehlt, wird gekürzt; der saubere Teil wird nie mit Schwarzgeld aufgefüllt (sonst wüsche Kaufen und Verkaufen ohne Grenze)
     _verkauf(X, fach, was) {
       const F = this.g.stand(fach); if (F && F.s + F.w > 0) return this._nein('fach_nicht_leer');
       const pid = this.w.pool.id, soll = Math.round(X.gezahlt_pf * this.R.verkauf), soll_w = X.gezahlt_pf > 0 ? Math.round(soll * (X.schwarz_pf || 0) / X.gezahlt_pf) : 0, P = this.g.stand(pid);
-      const bw = Math.min(soll_w, P ? P.w : 0), bs = Math.min(soll - soll_w, P ? P.s : 0), b = bw + bs;
-      if (bw > 0 && !this.g.buche(pid, 'sp:bar', bw, 'immobilie', { wie: 'nur_schwarz' })) return this._nein('kein_geld');
-      if (bs > 0 && !this.g.buche(pid, 'sp:konto', bs, 'immobilie', { wie: 'nur_sauber' })) { if (bw > 0) this.g.buche('sp:bar', pid, bw, 'immobilie', { wie: 'nur_schwarz' }); return this._nein('kein_geld'); }
+      const bw = Math.min(soll_w, P ? P.s + P.w : 0);
+      if (bw > 0 && !this.g.buche_schwarz(pid, 'sp:bar', bw, 'immobilie')) return this._nein('kein_geld');
+      const P2 = this.g.stand(pid), bs = Math.min(soll - soll_w, P2 ? P2.s : 0), b = bw + bs;
+      if (bs > 0 && !this.g.buche(pid, 'sp:konto', bs, 'immobilie', { wie: 'nur_sauber' })) return this._nein('kein_geld');
       X.eigen = false; X.gezahlt_pf = 0; X.schwarz_pf = 0; this.z.verkauft++; this.z.verkauf_pf += b; this.z.gekuerzt_pf += soll - b;
       // AUSBAU-A (Paket A6b, Lauf 8): Verkaufs-Zähler je Wohnung – das Labor (labor.js) erkennt daran auch Verkauf und Rückkauf ohne Schritt dazwischen
       X.verkauft_n = (X.verkauft_n || 0) + 1;

@@ -215,8 +215,9 @@ function still() {
 // ---------- Lauf ----------
 const t_ms = Date.now();
 const klasse = { arbeit: 'sauber', tagelohn: 'schwarz', pfand: 'sauber', musik: 'sauber', fund: 'sauber', telefon: 'schwarz', ware: 'schwarz', ware_labor: 'schwarz', ueberfall: 'schwarz', schutzgeld: 'schwarz' };
-// Fassung 4 (Lauf 18): Wohnung für das Labor – die günstigste Lage zum Ticken: arm/einfach (labor.js schichten), nächste zum Markt (Daten, nicht Annahme)
-const WL = D0.k3im.wohnungen.filter(x => M.LA.REGELN.schichten.includes(x.s)).map(x => [x, Math.hypot(x.x - MARKT[0], x.y - MARKT[1])]).sort((a, b) => a[1] - b[1]).map(x => x[0])[0];
+// Fassung 4 (Lauf 18): Wohnung für das Labor – dieselbe, mit der die Leiter rechnet: die billigste arm/einfach (labor.js schichten), bei gleichem Preis die nächste zum Markt
+// (zweiter Prüfer Lauf 18, Befund 5: vorher die nächste zum Markt, 153 000 statt 90 000 DM – Preis und Lage passten nicht zusammen)
+const WL = D0.k3im.wohnungen.filter(x => M.LA.REGELN.schichten.includes(x.s)).map(x => [x, x.preis_dm, Math.hypot(x.x - MARKT[0], x.y - MARKT[1])]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(x => x[0])[0];
 const opt_wl = () => WL ? { start_dm: WL.preis_dm + M.LA.REGELN.kosten_pf / 100 + SOLL.ware_start_dm, start_art: 'w', vorher: (T, f) => { const X = T.Im.wohnungen.get(WL.id); if (!X) { f.push('Fall leer: Wohnung ' + WL.id + ' fehlt'); return; } an(T, X.x, X.y);
   const k = T.Im.kaufen(X.id); if (!ok(k)) { f.push('Kauf der Wohnung: ' + JSON.stringify(k)); return; } const e = T.La.einrichte(X.id, SOLL.ware_sorte); if (!ok(e)) { f.push('Labor: ' + JSON.stringify(e)); return; } T._wl = X; } } : {};
 
@@ -235,6 +236,8 @@ const ROT_TEILE = []; const teil = (f, id, gut, text) => { if (!gut) { ROT_TEILE
   for (const k of ['mietshaus', 'laden']) teil(f, 'GL1:' + k, ST[k] && ST[k].gekauft && ST[k].rate > 0, 'still ' + k + ': ' + JSON.stringify(ST[k]));
   // Fassung 4: das eigene Labor lieferte wirklich (sonst misst „ware_labor“ nur den Hehler)
   { const X = WEGE.find(W => W.name === 'ware_labor'); if (X) teil(f, 'GL1:ware_labor:labor', X.info && X.info.labor_stueck > 0, 'ware_labor: das Labor lieferte nichts (' + JSON.stringify(X.info) + ')'); }
+  // die Leiter rechnet mit dem Preis der Wohnung, in der „ware_labor“ gemessen wurde (zweiter Prüfer Lauf 18, Befund 5)
+  { const X = WEGE.find(W => W.name === 'ware_labor'); if (X) teil(f, 'GL1:ware_labor:wohnung', WL && WL.preis_dm === ST.wohnung_labor_dm, 'ware_labor misst Wohnung ' + (WL && WL.id) + ' (' + (WL && WL.preis_dm) + ' DM), die Leiter rechnet mit ' + ST.wohnung_labor_dm + ' DM'); }
   pruef(PRUEF[0], !f.length, f.length ? 'FEHLER ' + f.slice(0, 8).join(' · ') : WEGE.length + ' Wege und 2 stille, jeder bringt Geld in seiner Klasse'); }
 const saub = WEGE.filter(W => W.klasse === 'sauber'), schw = WEGE.filter(W => W.klasse === 'schwarz'), best = L => L.slice().sort((a, b) => b.rate - a.rate)[0];
 // ---------- GL2 sauber langsamer, aber sicherer ----------

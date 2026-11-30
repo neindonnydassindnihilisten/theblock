@@ -121,6 +121,15 @@ let m3 = '';
   { const T2 = welt(), g2 = T2.g, P2 = SOLL.jahre * 12 * miete(M1); an(T2.W, M1); g2.schoepfe('sp:bar', P2, 'w', 'entwickler'); const k = T2.k.kaufe_haus(M1.id), k0 = konto(g2), b0 = bar(g2), r2 = T2.k.verkaufe_haus(M1.id), b1 = bar(g2), soll = Math.round(P2 * SOLL.verkauf);
     if (!k || !k.ok || k.aus_schwarz_pf !== P2 || !r2 || !r2.ok || b1.w - b0.w !== soll || konto(g2) !== k0 || b1.s !== b0.s) f.push('Haus schwarz gekauft: ' + JSON.stringify([k, r2]) + ', bar schwarz +' + (b1.w - b0.w) + ' (soll ' + soll + '), Konto +' + (konto(g2) - k0));
     if (!nul(T2.k.pruefe()) || !nul(g2.pruefe())) f.push('Prüfung (schwarz) ' + JSON.stringify([T2.k.pruefe(), g2.pruefe()])); }
+  // Fassung 2 nach dem zweiten Prüfer (Lauf 18, m06, m10, m12): gemischt bezahlt mit Anteil, der nicht glatt aufgeht; Topf ohne sauberes Geld; pruefe() sieht den Schwarz-Anteil am Haus
+  { const P2 = SOLL.jahre * 12 * miete(M1), soll = Math.round(P2 * SOLL.verkauf); let w = Math.round(P2 / 3); for (let d = 0; d < 1000; d++) { const x = soll * (w + d) / P2; if (Math.abs(x - Math.floor(x) - 0.2) < 0.1) { w += d; break; } }
+    const hfall = (name, vorher) => { const T2 = welt(), g2 = T2.g, pid2 = T2.w.pool.id; an(T2.W, M1); { const kk = konto(g2); g2.vernichte('sp:konto', kk, 'entwickler', { wie: 'nur_sauber' }); } g2.schoepfe('sp:bar', w, 'w', 'entwickler'); g2.schoepfe('sp:bar', P2 - w, 's', 'entwickler');
+      const k = T2.k.kaufe_haus(M1.id); if (!k || !k.ok || k.aus_schwarz_pf !== w) { f.push(name + ': Kauf ' + JSON.stringify(k)); return; } if (vorher) vorher(g2, pid2);
+      const sw = Math.round(soll * w / P2), Q = { s: g2.stand(pid2).s, w: g2.stand(pid2).w }, gw = Math.min(sw, Q.s + Q.w), ts = gw - Math.min(gw, Q.w), gs = Math.min(soll - sw, Q.s - ts), b0 = bar(g2), k0 = konto(g2), r = T2.k.verkaufe_haus(M1.id), b1 = bar(g2);
+      if (!r || !r.ok || b1.w - b0.w !== gw || b1.s !== b0.s || konto(g2) - k0 !== gs || r.gekuerzt_pf !== soll - gw - gs) f.push(name + ': ' + JSON.stringify(r) + ', bar schwarz +' + (b1.w - b0.w) + ' (soll ' + gw + '), Konto +' + (konto(g2) - k0) + ' (soll ' + gs + ')');
+      if (!nul(T2.k.pruefe()) || !nul(g2.pruefe())) f.push(name + ': Prüfung ' + JSON.stringify([T2.k.pruefe(), g2.pruefe()])); };
+    hfall('Haus gemischt (Rundung)'); hfall('Haus gemischt, Topf ohne sauberes Geld', (g2, pid2) => { g2.vernichte(pid2, g2.stand(pid2).s, 'entwickler', { wie: 'nur_sauber' }); g2.schoepfe(pid2, P2, 'w', 'entwickler'); });
+    const T3 = welt(), g3 = T3.g; an(T3.W, M1); g3.schoepfe('sp:bar', P2, 'w', 'entwickler'); T3.k.kaufe_haus(M1.id); const X3 = T3.k.haeuser.get(M1.id); X3.schwarz_pf = P2 + 1; if (!T3.k.pruefe().schwarz_anteil_falsch) f.push('pruefe sieht den Schwarz-Anteil am Haus nicht'); X3.schwarz_pf = P2; }
   pruef(PRUEF[4], !f.length, 'Verkauf 60 % zurück (Schwarz-Anteil schwarz ins Bargeld, Rest aufs Konto), nur mit leerem Mietfach; danach Miete wieder nach auswärts' + fehlerAus(f));
 }
 

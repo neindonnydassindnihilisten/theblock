@@ -130,6 +130,10 @@ module.exports = [
   ['B12 Schwarz-Anteil des Hauses nicht geladen', K, 'X.schwarz_pf = x.schwarz_pf; Im.vermietet.set', 'Im.vermietet.set'],
   ['B12 Schwarz-Anteil über dem Preis erlaubt', K, 'const swok = x => ganz(x.schwarz_pf) && x.schwarz_pf <= x.gezahlt_pf;', 'const swok = x => ganz(x.schwarz_pf);'],
   ['B12 Schwarz-Anteil ungeprüft', K, 'const swok = x => ganz(x.schwarz_pf) && x.schwarz_pf <= x.gezahlt_pf;', 'const swok = x => true;'],
+  // zweiter Prüfer Lauf 18 (s01, s03, s04)
+  ['Prüfer s01 Schwarz-Anteil gleich dem Preis abgelehnt', K, 'x.schwarz_pf <= x.gezahlt_pf;', 'x.schwarz_pf < x.gezahlt_pf;'],
+  ['Prüfer s03 Haus speichert Schwarz-Anteil 0', K, "map(X => ({ id: X.id, gezahlt_pf: X.gezahlt_pf, schwarz_pf: X.schwarz_pf || 0 })).sort(nach_id) };", "map(X => ({ id: X.id, gezahlt_pf: X.gezahlt_pf, schwarz_pf: 0 })).sort(nach_id) };"],
+  ['Prüfer s04 Schwarz-Anteil beim Laden geklemmt', K, 'X.schwarz_pf = x.schwarz_pf; X.verkauft_n', 'X.schwarz_pf = Math.min(x.schwarz_pf, Math.round(x.gezahlt_pf / 2)); X.verkauft_n'],
   // ---- Gesamtwelt ----
   ['SP1 nicht angemeldet', G, "    if (M.SP && hat('spielstand')) T.Sp = new M.SP.Spielstand({ T, saat: o.saat ?? 1 });", "    if (false) T.Sp = new M.SP.Spielstand({ T, saat: o.saat ?? 1 });"],
   ['SP4 Saat fest 1', G, 'T.Sp = new M.SP.Spielstand({ T, saat: o.saat ?? 1 });', 'T.Sp = new M.SP.Spielstand({ T, saat: 1 });']

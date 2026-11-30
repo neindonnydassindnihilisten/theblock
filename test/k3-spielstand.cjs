@@ -70,7 +70,8 @@ function mitBesitz(o = {}) {
   if (!(T.Im.wohnungen.get(WO.id).schwarz_pf > 0)) f.push('Fall leer: Wohnung ohne Schwarz-Anteil');
   // eine zweite Wohnung kaufen und wieder verkaufen: ihr leeres Fach bleibt in der Welt stehen (zweiter Prüfer, Befund 1)
   an(T, WO2.x, WO2.y); if (!ok(T.Im.kaufen(WO2.id)) || !ok(T.Im.verkaufen(WO2.id))) f.push('zweite Wohnung');
-  an(T, HA.x, HA.y); if (!T.G.schoepfe('sp:bar', 10000000, 'w', 'entwickler') || !ok(T.Im.kaufe_haus(HA.id))) f.push('Mietshaus');
+  // das Haus ganz mit Schwarzgeld (zweiter Prüfer s01: Grenze „Schwarz-Anteil = Preis“ muss laden)
+  an(T, HA.x, HA.y); if (!T.G.schoepfe('sp:bar', T.Im.preis_haus(HA.id), 'w', 'entwickler') || !ok(T.Im.kaufe_haus(HA.id))) f.push('Mietshaus');
   if (!(T.Im.haeuser.get(HA.id).schwarz_pf > 0)) f.push('Fall leer: Mietshaus ohne Schwarz-Anteil');
   let BE = null; for (const l of D0.k3w.laeden.filter(l => l.tuer).sort((a, b) => (a.id < b.id ? -1 : 1))) { if (!T.Be.kaufbar(l.id)) continue; an(T, l.tuer[0], l.tuer[1]); if (ok(T.Be.kaufen(l.id))) { BE = l.id; break; } } if (!BE) f.push('Betrieb');
   an(T, WO.x, WO.y); if (!ok(T.La.einrichte(WO.id, 'w9'))) f.push('Labor');
@@ -119,6 +120,8 @@ let A0 = null;   // Welt A mit Besitz, gespeichert (für SP1, SP3, SP5, SP6)
         if (S2.t !== S.t || !gleich(S2.ort, S.ort)) f.push('Zeit/Ort: ' + JSON.stringify([S2.t, S.t, S2.ort, S.ort]));
         // direkt an den Kernen (nicht nur über lies): Besitz, Ruf, Taschen, Sucht
         const XA = T.Im.wohnungen.get(WO.id), XB = B.Im.wohnungen.get(WO.id); if (!XB || !XB.eigen || XB.gezahlt_pf !== XA.gezahlt_pf) f.push('Wohnung in B: ' + JSON.stringify(XB));
+        // Lauf 18 (zweiter Prüfer s03–s05): der Schwarz-Anteil direkt an den Kernen, nicht nur über lies (sonst vergleicht SP1 nur Stand mit Stand)
+        { const HAa = T.Im.haeuser.get(HA.id), HAb = B.Im.haeuser.get(HA.id); if (!XB || XB.schwarz_pf !== XA.schwarz_pf || !(XA.schwarz_pf > 0) || !HAb || HAb.schwarz_pf !== HAa.schwarz_pf || HAa.schwarz_pf !== HAa.gezahlt_pf) f.push('Schwarz-Anteil in B: Wohnung ' + (XB && XB.schwarz_pf) + ' statt ' + XA.schwarz_pf + ', Haus ' + (HAb && HAb.schwarz_pf) + ' statt ' + HAa.schwarz_pf + ' (ganz schwarz: ' + HAa.gezahlt_pf + ')'); }
         if (!B.Im.haus_eigen(HA.id) || B.Wi.vermieter({ id: B.Im.haeuser.get(HA.id).haus }) !== B.Im.mietfach(HA.id)) f.push('Mietshaus in B nicht vermietet');
         if (!B.Be.S.get(BE).eigen || !B.Be.eigene.some(s => s.id === BE) || !B.G.betriebe.has(BE)) f.push('Betrieb in B nicht eigen');
         if (!B.La.labor(WO.id) || B.La.labor(WO.id).sorte !== 'w9' || !(T.La.lager(WO.id) > 0) || B.La.lager(WO.id) !== T.La.lager(WO.id)) f.push('Labor in B: Lager ' + B.La.lager(WO.id) + ' statt ' + T.La.lager(WO.id));
@@ -320,7 +323,8 @@ let A0 = null;   // Welt A mit Besitz, gespeichert (für SP1, SP3, SP5, SP6)
 const gruen = erg.filter(e => e.ok).length;
 let mz = '';
 if (!MUT && !A_.includes('--ohne-gegenproben') && fs.existsSync(path.join(__dirname, 'k3-spielstand-mutationen.cjs'))) {
-  const MU = require('./k3-spielstand-mutationen.cjs'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'spielstand-mut-' + process.pid + '-'));
+  // Lauf 18: NUR=<Ausdruck> lässt nur die Gegenproben laufen, deren Name passt (Nachlauf neuer Fälle; der volle Lauf bleibt der Beleg), Ergebnis in spielstand-gegenproben-nur.txt
+  const MU = require('./k3-spielstand-mutationen.cjs').filter(x => !process.env.NUR || new RegExp(process.env.NUR).test(x[0])), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'spielstand-mut-' + process.pid + '-'));
   { const loch = MU.findIndex(x => !Array.isArray(x) || x.length !== 4 || x.some(y => typeof y !== 'string')); if (loch >= 0) { console.log('Gegenproben-Liste beschädigt: Eintrag ' + loch + ' (LA2)'); process.exit(1); } }
   if (gruen !== PRUEF.length) { console.log('Gegenproben nicht gelaufen: die Prüfung ist ohne Mutation nicht grün (F72)'); console.log('ERGEBNIS: ' + gruen + ' von ' + PRUEF.length + ' Prüfungen'); process.exit(1); }
   log('Gegenproben (Mutationen, test/k3-spielstand-mutationen.cjs):'); let rot = 0; const R = [];
@@ -338,7 +342,7 @@ if (!MUT && !A_.includes('--ohne-gegenproben') && fs.existsSync(path.join(__dirn
     for (const [name, erkannt, was] of R) { if (erkannt) rot++; log((erkannt ? '  ✔ ' : '  ✗ NICHT ERKANNT ') + name + ' – ' + was); }
     mz = ', Gegenproben ' + rot + ' von ' + MU.length;
     const zeile = 'ERGEBNIS: ' + gruen + ' von ' + PRUEF.length + ' Prüfungen' + mz; console.log(zeile);
-    fs.writeFileSync(path.join(ROOT, 'art/karte3/spielstand-test.txt'), erg.map(e => (e.ok ? '✔ ' : '✗ ') + e.name).join('\n') + '\n' + R.map(([n_, e, w]) => (e ? '  rot ' : '  GRÜN ') + n_ + ' – ' + w).join('\n') + '\n' + zeile + '\n');
+    fs.writeFileSync(path.join(ROOT, process.env.NUR ? 'art/karte3/spielstand-gegenproben-nur.txt' : 'art/karte3/spielstand-test.txt'), erg.map(e => (e.ok ? '✔ ' : '✗ ') + e.name).join('\n') + '\n' + R.map(([n_, e, w]) => (e ? '  rot ' : '  GRÜN ') + n_ + ' – ' + w).join('\n') + '\n' + zeile + '\n');
     process.exit(rot === MU.length && gruen === PRUEF.length ? 0 : 1);
   })();
 } else { if (MUT) console.log('ROT: ' + erg.filter(e => !e.ok).map(e => e.name.split(' ')[0]).join(' ')); console.log('ERGEBNIS: ' + gruen + ' von ' + PRUEF.length + ' Prüfungen' + mz); process.exit(gruen === PRUEF.length ? 0 : 1); }

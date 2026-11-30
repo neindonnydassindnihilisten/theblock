@@ -127,21 +127,38 @@ const W1 = ID.wohnungen.find(x => x.s === 'einfach'), WA = ID.wohnungen.find(x =
   // Topf der Bewohner mit wenig sauberem Geld: nur, was da ist
   { const s = g.stand(pid).s; g.vernichte(pid, s - pf(1000), 'entwickler', { wie: 'nur_sauber' }); const k1 = konto(g), r2 = T.k.verkaufen(W1.id); if (!r2 || !r2.ok || konto(g) - k1 !== pf(1000) || r2.gekuerzt_pf !== Math.round(P * SOLL.verkauf) - pf(1000)) f.push('Topf mit 1 000 DM: ' + JSON.stringify(r2) + ', Konto +' + (konto(g) - k1)); }
   if (!nul(g.pruefe())) f.push('geld.pruefe ' + JSON.stringify(g.pruefe()));
-  // Lauf 18 (30.11.2026, Befund 12 des zweiten Prüfers A12b; nach Vorschlag 30.11., kippbar): der Verkauf zahlt den Schwarz-Anteil des Kaufs schwarz aus (ins Bargeld),
-  // nur den sauberen Anteil aufs Konto – sonst wäscht Kaufen und Verkaufen Schwarzgeld ohne Grenze. Fehlt dem Topf das Schwarzgeld, wird gekürzt, nicht sauber aufgefüllt.
-  { const fall = (name, anteil_w, o = {}) => { const T2 = welt(), g2 = T2.g, pid2 = T2.w.pool.id, X = o.X || W2, P2 = pf(X.preis_dm), w = Math.round(P2 * anteil_w); leere(g2, 'sp:bar'); an(T2.W, X.x, X.y);
-      if (w) g2.schoepfe('sp:bar', w, 'w', 'entwickler'); if (P2 - w) g2.schoepfe('sp:bar', P2 - w, 's', 'entwickler'); const k = T2.k.kaufen(X.id); if (!k || !k.ok || k.aus_schwarz_pf !== w) { f.push(name + ': Kauf ' + JSON.stringify(k)); return; }
-      if (o.vorher) o.vorher(T2, g2, pid2);
-      const soll = Math.round(P2 * SOLL.verkauf), soll_w = Math.round(soll * w / P2), P_ = g2.stand(pid2), gw = Math.min(soll_w, P_.w), gs = Math.min(soll - soll_w, P_.s), b0 = bar(g2), k0 = konto(g2), r = T2.k.verkaufen(X.id), b1 = bar(g2);
-      if (!r || !r.ok || b1.w - b0.w !== gw || b1.s !== b0.s || konto(g2) - k0 !== gs || r.erloes_pf !== gw + gs || r.gekuerzt_pf !== soll - gw - gs) f.push(name + ': ' + JSON.stringify(r) + ', bar schwarz +' + (b1.w - b0.w) + ' (soll ' + gw + '), Konto +' + (konto(g2) - k0) + ' (soll ' + gs + ')');
+  // Lauf 18 (30.11.2026, Befund 12 des zweiten Prüfers A12b; nach Vorschlag 30.11., kippbar; Fassung 2 nach dem zweiten Prüfer Lauf 18): der Verkauf zahlt den Schwarz-Anteil des Kaufs
+  // schwarz ins Bargeld (aus jedem Geld des Topfs, Schwarzgeld zuerst – der Topf zahlt sein Schwarzgeld monatlich aus), den sauberen Anteil aufs Konto (nur sauberes Geld des Topfs).
+  // Fehlt dem Topf Geld, wird gekürzt; der saubere Teil wird nie mit Schwarzgeld aufgefüllt, das Bargeld bekommt nie sauberes Geld.
+  { const fall = (name, anteil_w, o = {}) => { const T2 = welt(), g2 = T2.g, pid2 = T2.w.pool.id, X = o.X || W2, P2 = pf(X.preis_dm), w = o.w !== undefined ? o.w : Math.round(P2 * anteil_w); leere(g2, 'sp:bar'); an(T2.W, X.x, X.y);
+      const vomKonto = o.konto || 0; if (w) g2.schoepfe('sp:bar', w, 'w', 'entwickler'); if (P2 - w - vomKonto) g2.schoepfe('sp:bar', P2 - w - vomKonto, 's', 'entwickler'); if (vomKonto) { const kk = konto(g2); if (kk) g2.vernichte('sp:konto', kk, 'entwickler', { wie: 'nur_sauber' }); g2.schoepfe('sp:konto', vomKonto, 's', 'entwickler'); }
+      const k = T2.k.kaufen(X.id); if (!k || !k.ok || k.aus_schwarz_pf !== w || T2.k.wohnungen.get(X.id).schwarz_pf !== w) { f.push(name + ': Kauf ' + JSON.stringify(k) + ', schwarz_pf ' + T2.k.wohnungen.get(X.id).schwarz_pf); return; }
+      if (o.vorher) o.vorher(T2, g2, pid2); an(T2.W, X.x, X.y);
+      const soll = Math.round(P2 * SOLL.verkauf), soll_w = Math.round(soll * w / P2), P_ = { s: g2.stand(pid2).s, w: g2.stand(pid2).w }, gw = Math.min(soll_w, P_.s + P_.w), ts = gw - Math.min(gw, P_.w), gs = Math.min(soll - soll_w, P_.s - ts);
+      const b0 = bar(g2), k0 = konto(g2), r = T2.k.verkaufen(X.id), b1 = bar(g2);
+      if (!r || !r.ok || b1.w - b0.w !== gw || b1.s !== b0.s || konto(g2) - k0 !== gs || r.erloes_pf !== gw + gs || r.gekuerzt_pf !== soll - gw - gs || r.schwarz_pf !== gw) f.push(name + ': ' + JSON.stringify(r) + ', bar schwarz +' + (b1.w - b0.w) + ' (soll ' + gw + '), bar sauber +' + (b1.s - b0.s) + ', Konto +' + (konto(g2) - k0) + ' (soll ' + gs + ')');
+      if (o.soll_w !== undefined && gw !== o.soll_w) f.push(name + ': Fall misst ' + gw + ' statt ' + o.soll_w + ' schwarz (Aufbau)');
       if (o.danach) o.danach(T2, g2, X, P2);
       if (!nul(g2.pruefe())) f.push(name + ': geld.pruefe ' + JSON.stringify(g2.pruefe())); if (!nul(T2.k.pruefe())) f.push(name + ': pruefe ' + JSON.stringify(T2.k.pruefe())); };
-    fall('ganz schwarz gekauft', 1); fall('ein Viertel schwarz', 0.25); fall('ganz sauber gekauft', 0); fall('arm, drei Viertel schwarz', 0.75, { X: WA });
-    // Topf der Bewohner hat nur 1 000 DM schwarz: nur die schwarz aus, der Rest des Schwarz-Anteils gekürzt (nicht sauber aufgefüllt)
-    fall('Topf mit 1 000 DM schwarz', 1, { vorher: (T2, g2, pid2) => { const q = g2.stand(pid2).w; g2.vernichte(pid2, q - pf(1000), 'entwickler', { wie: 'nur_schwarz' }); } });
+    const P2 = pf(W2.preis_dm), soll2 = Math.round(P2 * SOLL.verkauf);
+    fall('ganz schwarz gekauft', 1, { soll_w: soll2 }); fall('ein Viertel schwarz', 0.25); fall('ganz sauber gekauft', 0, { soll_w: 0 }); fall('arm, drei Viertel schwarz', 0.75, { X: WA });
+    // Rundung (zweiter Prüfer Lauf 18, m01/m02): ein Schwarz-Anteil, dessen 60 % auf ,2 und auf ,8 Pfennig fallen – round, nicht floor oder ceil
+    for (const [q, n] of [[0.2, 'Rundung ,2'], [0.8, 'Rundung ,8']]) { let w = Math.round(P2 / 3); for (let d = 0; d < 1000; d++) { const x = soll2 * (w + d) / P2, fr = x - Math.floor(x); if (Math.abs(fr - q) < 0.1) { w += d; break; } } fall(n, 0, { w }); }
+    // teils vom Konto (zweiter Prüfer m07/m08): Schwarzgeld bar, Rest vom Konto – der Schwarz-Anteil ist genau das Schwarzgeld
+    fall('schwarz bar und Rest vom Konto', 0, { w: Math.round(P2 / 2), konto: P2 - Math.round(P2 / 2) });
+    // ein Spielmonat dazwischen (zweiter Prüfer Lauf 18, Befund 1): der Topf hat sein Schwarzgeld ausgezahlt – der Schwarz-Anteil kommt trotzdem ganz (aus sauberem Geld, schwarz)
+    fall('nach einem Spielmonat', 1, { soll_w: soll2, vorher: (T2, g2, pid2) => { T2.W.laufe(31 * TAG); if (g2.stand(pid2).w >= soll2) f.push('nach einem Spielmonat: Topf hat noch ' + g2.stand(pid2).w + ' Pf schwarz (Fall prüft nichts)'); } });
+    // Topf der Bewohner hat nur noch 1 000 DM (sauber und schwarz zusammen): nur die schwarz aus, Rest gekürzt; Konto und sauberes Bargeld bleiben (nicht aufgefüllt)
+    fall('Topf mit 1 000 DM', 1, { soll_w: pf(1000), vorher: (T2, g2, pid2) => { const q = g2.stand(pid2); if (q.w) g2.vernichte(pid2, q.w, 'entwickler', { wie: 'nur_schwarz' }); g2.vernichte(pid2, g2.stand(pid2).s - pf(1000), 'entwickler', { wie: 'nur_sauber' }); } });
+    // gemischt bezahlt, Topf ohne sauberes Geld: der saubere Teil wird gekürzt, nicht mit Schwarzgeld aufgefüllt (m09)
+    fall('gemischt, Topf ohne sauberes Geld', 0.5, { vorher: (T2, g2, pid2) => { g2.vernichte(pid2, g2.stand(pid2).s, 'entwickler', { wie: 'nur_sauber' }); g2.schoepfe(pid2, P2, 'w', 'entwickler'); } });
     // nach dem Verkauf schwarz → wieder sauber gekauft → Verkauf ganz sauber (kein alter Schwarz-Anteil bleibt hängen); vorher das Bargeld leeren – der Kauf nähme das Schwarzgeld aus dem ersten Verkauf zuerst (wie LA27)
     fall('wieder sauber gekauft', 1, { danach: (T2, g2, X, P2) => { leere(g2, 'sp:bar'); g2.schoepfe('sp:bar', P2, 's', 'entwickler'); const k2 = T2.k.kaufen(X.id), k0 = konto(g2), b0 = bar(g2).w, r2 = T2.k.verkaufen(X.id);
-      if (!k2 || !k2.ok || !r2 || !r2.ok || konto(g2) - k0 !== Math.round(P2 * SOLL.verkauf) || bar(g2).w !== b0) f.push('wieder sauber gekauft: Konto +' + (konto(g2) - k0) + ', ' + JSON.stringify(r2)); } }); }
+      if (!k2 || !k2.ok || !r2 || !r2.ok || konto(g2) - k0 !== Math.round(P2 * SOLL.verkauf) || bar(g2).w !== b0) f.push('wieder sauber gekauft: Konto +' + (konto(g2) - k0) + ', ' + JSON.stringify(r2)); } });
+    // pruefe() und Prüfsumme sehen den Schwarz-Anteil (zweiter Prüfer m10, m13)
+    { const T2 = welt(), g2 = T2.g; an(T2.W, W2.x, W2.y); g2.schoepfe('sp:bar', P2, 'w', 'entwickler'); T2.k.kaufen(W2.id); const X = T2.k.wohnungen.get(W2.id), z0 = JSON.stringify(T2.k.zustand());
+      X.schwarz_pf = P2 + 1; if (!T2.k.pruefe().schwarz_anteil_falsch) f.push('pruefe sieht Schwarz-Anteil über dem Preis nicht'); X.schwarz_pf = P2 - 1; if (JSON.stringify(T2.k.zustand()) === z0) f.push('Prüfsumme sieht den Schwarz-Anteil nicht'); X.schwarz_pf = P2; }
+  }
   pruef(PRUEF[4], !f.length, 'Verkauf 60 % zurück, Schwarz-Anteil des Kaufs schwarz ins Bargeld, sauberer Anteil aufs Konto, nur mit leerem Fach, nicht von drinnen' + fehlerAus(f));
 }
 
