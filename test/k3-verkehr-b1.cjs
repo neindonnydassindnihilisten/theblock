@@ -844,6 +844,13 @@ function netz3() { const { gerade } = PN, Lb = SOLL.k3_bogen, x = SOLL.k3_punkt,
 
 if (will('V14')) {
   const f = [], t = [];
+  // Fassung 8 (Lauf 15, 30.11.2026, Auftrag 2026-11-30-0557-ausbau-b): die Prüfnetze laufen zweimal – wie im Spiel und mit abgeschalteter Nachbarspur-Regel B1f (NB.lang_m = Infinity,
+  // Abschalter des Kerns). Befund Lauf 15: seit B1f (die Regel gilt „auch schon im Bogen davor“) fängt sie im Doppel-Linksabbieger N1 auch, was G13 dort regelt; die Gegenproben
+  // D03 und P01 (G13 zu früh frei, Nachlauf sperrt nicht) blieben grün, mit abgeschaltetem B1f rot (b15-verkehr-b1-v14.txt). Eine Prüfung je Regel (LB35, LB38): G13 wird hier
+  // zusätzlich allein gemessen; der Lauf wie im Spiel bleibt unverändert.
+  for (const ohneNB of [false, true]) { const nb0 = V3.NB ? V3.NB.lang_m : undefined, f0 = f.length, t0 = t.length;
+  if (ohneNB) { if (!V3.NB) { f.push('Kern ohne NB – zweiter Lauf nicht möglich'); break; } V3.NB.lang_m = Infinity; }
+  try {
   // ---- N1: Doppel-Linksabbieger ----
   { const N = netz1(), G = geo(N), O = G.bahn(0), I = G.bahn(1);
     // wo berühren sich (eigene Kästen, ohne Zugabe)? Lange Nase sa auf O, kurze Nase sb auf I (sb < 0: wartet vor ihrer Linie)
@@ -953,6 +960,8 @@ if (will('V14')) {
       if (!gehalten) f.push('Fall leer: ' + wo + ' (der Lange hielt nicht an der Stelle)'); else fa++;
       if (stoss) f.push(wo + ': der Querverkehr fuhr in das Heck (eigene Kästen)'); if (!durch) f.push(wo + ': nach ' + SOLL.k3_szene_s + ' s nicht beide durch'); }
     t.push('N3 später Konfliktpunkt: ' + fa + ' Szenen'); }
+  } finally { if (ohneNB) { V3.NB.lang_m = nb0; for (let i = f0; i < f.length; i++) f[i] = 'ohne B1f: ' + f[i]; t.splice(t0, 0, '— ohne B1f (NB.lang_m = Infinity, G13 allein) —'); } }
+  }
   pruef(P_('V14'), !f.length, f.length ? f.concat([t.join(' | ')]) : [t.join(' | ')]);
 }
 
