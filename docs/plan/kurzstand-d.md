@@ -3,7 +3,7 @@
 Zweig `claude/ausbau-stadt` (abgezweigt von `f9005ac`). Aufträge `2026-11-29-1537-stadtdesign` (Lauf 1–2), `-1957-antworten-d` (Lauf 3), `-2105-rundgang-d` (Lauf 4), **`2026-11-30-0105-nacht-d` (Lauf 5, Nachtauftrag 00:31: offene Punkte, Fragen nach Vorschlag)**, **`2026-11-30-0600-kerne-ursachen-d` (Lauf 6)**, System `stadtdesign`. Sperre `auto-lauf-d.json`, Wahlen `wahlen-d.md` (WD1–WD48), Lehren `lehren-d.md` (LD1–LD21). Bauzettel: `-versorgung-ab.md` (Verbindungsplan), `-banken-`, `-lebensmittel-`, `-wachen-`, `-villen-`, `-aerzte-`, `-wohngebiet-`, `-antworten-`, `-rundgang-ab.md`, **Lauf 5: `-fachhandel-`, `-fachaerzte-`, `-hausaerzte-`, `-obergrenze-meile-`, `-landvergleich-`, `-fachhandel2-ab.md`**. Daten heute: **Fassung 9b**.
 
 ## Antwort auf die Frage des Projektinhabers („sinnvoll platziert?“)
-Vorher nein; jetzt (gemessen mit `pruef_versorgung.py`, Fußweg auf dem Gehwegnetz, **Fassung 10b**, `art/karte3/probe-versorgung/versorgung-fassung10.txt`):
+Vorher nein; jetzt (gemessen mit `pruef_versorgung.py`, Fußweg auf dem Gehwegnetz, **Fassung 10c**, `art/karte3/probe-versorgung/versorgung-fassung10.txt`):
 | Art | vorher (f9005ac) | jetzt | Soll (Quelle) |
 |---|---|---|---|
 | Banken | 3 | 34 (halber Weg 802 → 182 m) | ≥ 33 (Ost 2000: 1 je 2 455) |
@@ -21,13 +21,13 @@ Vorher nein; jetzt (gemessen mit `pruef_versorgung.py`, Fußweg auf dem Gehwegne
 | Wachen | 1 | 2 (zweite nur Daten, seit Lauf 6 genau nach Fußweg, nicht im Ladenhaus: G2288) | 2 |
 | Zellen ohne Halteplatz | 33 | 0; Weg zur Zelle 76/148/427 m (vorher 76/144/363) | 0 |
 | Grundschulen | 0 | 0 | 22 → Karten-Chat |
-Läden 327 → 474 offene (489 mit leeren und Betrieben). `pruef_versorgung`: **2 Befunde** (Grundschulen; Eckläden Ostvorstadt **2**/4 – Frage i, seit N10 eine weniger, LD18), Selbsttest 20/20. Vergleich mit den kreisfreien Städten 1993 (kein Soll): sonstiger Facheinzelhandel 78 gegen 148–209, Hotels 1 gegen 4–7, Restaurants 1 (Frage n).
+Läden 327 → 474 offene (489 mit leeren und Betrieben). `pruef_versorgung`: **2 Befunde** (Grundschulen; Eckläden Ostvorstadt **2**/4 – Frage i, seit N10 eine weniger, LD18), Selbsttest 21/21. Vergleich mit den kreisfreien Städten 1993 (kein Soll): sonstiger Facheinzelhandel 78 gegen 148–209, Hotels 1 gegen 4–7, Restaurants 1 (Frage n).
 
 ## Schlussstand Lauf 6 (05:38–08:xx, je mit zweitem Prüfer)
 - **N7 Ursachen der roten Prüfungen anderer Kerne** (`art/karte3/probe-versorgung/kerne-ursachen-d.txt` Fassung 2b + Nachtrag Fassung 10, Diagnose-Kopien `diag/`, zwei Prüfrunden): Fälle der Tests (L4, L7, B2, B8, N4), Schwächen der Kerne (L1, L10), Modell (B3, B4), feste Zahl (P10), Test knapp + Daten (P5). Kein Kern, kein Test geändert.
 - **N8** `quelle_d` der Märkte berichtigt (WD33); Weg zur Telefonzelle gemessen.
 - **N9** Messungen Stadtbild (`diag/mess-strassenbild.py` Fassung 2: Läden je 100 m Hauptstraße; Bahnhofsviertel 7 Läden auf 1,3 km, Bahnhofstraße nur 2 leere) und Tür an der Nebenstraße (`diag/mess-tuer-nebenstrasse.py`: 49 von 122 neuen Läden, Median 12 m von der Hauptstraße).
-- **Rundgang-Prüfer über die ganze Stadt** (9 Befunde, „nicht haltbar“) → **N10/N10b**: Märkte nur in Häusern mit Erdgeschoss ab 500 m² (vorher maß `MIN_HAUS` das Grundstück: 12 von 18 in 223–393 m²; jetzt 13 neue, 512–973 m², 229–456 m auseinander; 7 Märkte ohne Platz mit Grund „kein Haus ab 500 m²“), zweite Wache genau nach Fußweg und nicht im Haus eines Ladens; Prüfung „markt“ mit zwei Gegenproben. Zweiter Prüfer N10: 9 Befunde → behoben oder mit Grund (Bauzettel `bauzettel-maerkte-flaeche-ab.md`). Docs berichtigt: WD8 (Platte), WD21 (eigene Wahl), WD34 (Hafenvorstadt), WD45 (arm).
+- **Rundgang-Prüfer über die ganze Stadt** (9 Befunde, „nicht haltbar“) → **N10/N10b**: Märkte nur in Häusern mit Erdgeschoss ab 500 m² (vorher maß `MIN_HAUS` das Grundstück: 12 von 18 in 223–393 m²; jetzt 13 neue, 512–973 m², 229–456 m auseinander; 7 Märkte ohne Platz mit Grund „kein Haus ab 500 m²“), zweite Wache genau nach Fußweg und nicht im Haus eines Ladens (N10c: nach Kennung des Hauses, Prüfung „wache“ mit Gegenprobe); Prüfung „markt“ mit zwei Gegenproben. Zweiter Prüfer N10b: „haltbar: ja“, 2 Befunde → N10c (nur Texte in `laeden.json`, alle übrigen Daten byte-gleich mit 10b). Zweiter Prüfer N10: 9 Befunde → behoben oder mit Grund (Bauzettel `bauzettel-maerkte-flaeche-ab.md`). Docs berichtigt: WD8 (Platte), WD21 (eigene Wahl), WD34 (Hafenvorstadt), WD45 (arm).
 - Kaufkraft (91 Tage, `kaufkraft-fassung10.txt`): nach auswärts 49,9 (f9005ac) → 30,1 (9b) → **33,4 Mio. DM (10b)** – die 5 Märkte weniger (WD51) lassen 3,4 Mio. DM Lebensmittel-Nachfrage mehr abfließen (Märkte: über Kapazität 9,7 → 13,1 Mio. DM); in Not 52 von 474 (Bekleidung 19, Reisebüros 14, Kneipen 6, Schuhe 5, Kiosk 3, Imbiss 2, Blumen 2, Trödel 1) – Märkte 0. Teil der Frage (r).
 
 ## Schlussstand Lauf 5 (kurz)

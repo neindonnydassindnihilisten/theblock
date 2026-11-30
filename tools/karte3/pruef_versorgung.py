@@ -353,6 +353,10 @@ def messe(D):
         hb = [h for h in W['haeuser'] if h['v'] == v]; bw_ = sum(h['bw'] for h in hb) or 1
         rand[v] = dict(laeden=len(ls_), am_rand=sum(1 for l in ls_ if ex.distance(_QE(l['x'], l['y'])) <= 40), bewohner_rand_anteil=round(sum(h['bw'] for h in hb if ex.distance(_QE(h['x'], h['y'])) <= 40) / bw_, 3))
     E['laeden_rand'] = rand
+    # Lauf 6 (zweiter Prüfer N10, Befund 1): keine Wache im Haus eines Ladens (Haus nach Kennung, auch Plattenhäuser)
+    mit_l = {k['haus'] for k in D['H'] if k.get('laeden') or k.get('laden')}
+    wl = [w['id'] + ' ' + w['haus'] for w in D['PD']['wachen'] if w.get('haus') in mit_l]
+    if wl: E['befunde'].append('wache: im Haus eines Ladens (%s)' % ', '.join(wl))
     return E
 
 
@@ -504,6 +508,10 @@ def selbsttest(D):
             if lid in ls_ and k.get('teil') == 'vorder': k['laeden'] = [x for x in ls_ if x != lid]
             if k.get('laden') == lid and k.get('teil') == 'vorder': k['laden'] = None
     prob('Markt nicht im Vorderhaus', markt_hof, 'markt: ')
+    def wache_laden(d):                                 # Lauf 6: zweite Wache in das Haus eines Ladens → Befund
+        h_ = next(k['haus'] for k in d['H'] if k.get('laeden'))
+        d['PD']['wachen'][-1] = dict(d['PD']['wachen'][-1], haus=h_)
+    prob('Wache im Haus eines Ladens', wache_laden, 'wache: im Haus')
     return rot
 
 

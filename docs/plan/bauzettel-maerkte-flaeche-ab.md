@@ -37,3 +37,7 @@ Liest: `versorgung-flaeche-d.json` (neu, eingefroren), sonst wie D2/D3. Schreibt
 - Befund 3 (Altstadt nur ein Markt, L031): die Altstadt hat kein Haus ab 500 m² an der Hauptlage mit Abstand; Weg zu Lebensmitteln dort 339/543 m (Soll 90 % ≤ 1 000 m). Bleibt, Auftrag an den Karten-Chat (größere Häuser oder eine Kaufhalle am Rand der Altstadt) – Frage (r).
 - Befund 4 (Eckläden Ostvorstadt 3 → 2 von 4): Ursache N10 – die Märkte L393 und L394 stehen jetzt an Einmündungen von Wohnstraßen, ihre 150 m (L23) sperren die Ecken (LD18). Bleibt mit Grund (Frage i: Untergrenze bleibt, Prüfung nicht gelockert).
 - Befunde 5–9: Verbindungsplan, Quelle, Text der Probe, Grund der ungesetzten Märkte („kein Haus ab 500 m² Erdgeschoss …“, im Bericht „Karten-Chat: größere Häuser an der Hauptlage“), Prüfung „Markt im Vorderhaus“ – berichtigt bzw. gebaut (N10b).
+
+## Zweiter Prüfer N10b (07:5x, „N10b haltbar: ja“, 2 Befunde) → N10c
+- Befund 1: der Ausschluss „Wache nicht im Haus eines Ladens“ ging nach dem Grundstück (`'G' + grund`) und ließ 10 Plattenhäuser mit Laden durch (ohne Folge heute) – jetzt nach der Kennung des Hauses; neue Prüfung „wache: im Haus eines Ladens“ in `pruef_versorgung.py` mit Gegenprobe.
+- Befund 2: Grund der ungesetzten Eckläden hieß „kein Platz an Haupt-/Sammelstraße“ – jetzt „keine freie Ecke an einer Wohnstraße mit Abstand“; Zahl der kleinen Häuser grammatisch berichtigt.

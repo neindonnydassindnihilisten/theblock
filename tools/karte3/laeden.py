@@ -295,7 +295,7 @@ def versorgung_d(LL, ziel, frei_kand, setze, neu, G, GP, BP, D, e, wert, klasse,
                     key = (round(gewinn, 3), round(wert(i), 4), -i)
                     if best is None or key > best[0]: best = (key, i)
                 if best is not None: setze_d(best[1], name_, grp)
-                else: nicht_gesetzt(v, 'kein Haus ab %d m² Erdgeschoss an Haupt-/Sammelstraße mit Abstand (%d freie Stellen nur in kleineren Häusern)' % (MIN_EG_D[art], klein_[0]) if klein_[0] else 'kein Platz an Haupt-/Sammelstraße mit Abstand')   # Lauf 6 (zweiter Prüfer N10, Befund 8)
+                else: nicht_gesetzt(v, 'kein Haus ab %d m² Erdgeschoss an Haupt-/Sammelstraße mit Abstand (freie Stellen nur in kleineren Häusern: %d)' % (MIN_EG_D[art], klein_[0]) if klein_[0] else ('keine freie Ecke an einer Wohnstraße mit Abstand' if art == 'eckladen' else 'kein Platz an Haupt-/Sammelstraße mit Abstand'))   # Lauf 6 (zweiter Prüfer N10, Befund 8)
 # AUSBAU-D Ende
 
 

@@ -92,7 +92,7 @@ def wege(qs):
         for v_, l_ in NB.get(u, ()):
             if s_ + l_ < d.get(v_, 1e18): d[v_] = s_ + l_; heapq.heappush(h, (s_ + l_, v_))
     return d
-_mit_laden = {'G%d' % k['grund'] for k in H['koerper'] if k.get('grund') is not None and (k.get('laeden') or k.get('laden'))}   # Lauf 6 (zweiter Prüfer N10, Befund 1): keine Wache im Haus eines Ladens (W2 lag im Haus des Markts L032)
+_mit_laden = {k['haus'] for k in H['koerper'] if k.get('laeden') or k.get('laden')}   # Lauf 6 (zweiter Prüfer N10, Befund 1, Runde 2: nach Haus, nicht nach Grundstück – auch Plattenhäuser): keine Wache im Haus eines Ladens (W2 lag im Haus des Markts L032)
 wh = [h for h in W['haeuser'] if h['id'] in T and h['b'] > 0 and h['id'] not in _mit_laden]
 while len(wachen_d) < WACHEN_D:
     dj = wege([T[w_] for w_ in wachen_d]); dh = [(hh, dj.get(T.get(hh['id'], -1), 5000.0)) for hh in W['haeuser']]

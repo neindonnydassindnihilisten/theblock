@@ -19,47 +19,47 @@
 {
 "art": "supermarkt",
 "viertel": "Altstadt",
-"grund": "kein Haus ab 500 m² Erdgeschoss an Haupt-/Sammelstraße mit Abstand (1 freie Stellen nur in kleineren Häusern)"
+"grund": "kein Haus ab 500 m² Erdgeschoss an Haupt-/Sammelstraße mit Abstand (freie Stellen nur in kleineren Häusern: 1)"
 },
 {
 "art": "supermarkt",
 "viertel": "Altstadt",
-"grund": "kein Haus ab 500 m² Erdgeschoss an Haupt-/Sammelstraße mit Abstand (1 freie Stellen nur in kleineren Häusern)"
+"grund": "kein Haus ab 500 m² Erdgeschoss an Haupt-/Sammelstraße mit Abstand (freie Stellen nur in kleineren Häusern: 1)"
 },
 {
 "art": "supermarkt",
 "viertel": "Altstadt",
-"grund": "kein Haus ab 500 m² Erdgeschoss an Haupt-/Sammelstraße mit Abstand (1 freie Stellen nur in kleineren Häusern)"
+"grund": "kein Haus ab 500 m² Erdgeschoss an Haupt-/Sammelstraße mit Abstand (freie Stellen nur in kleineren Häusern: 1)"
 },
 {
 "art": "supermarkt",
 "viertel": "Nordvorstadt",
-"grund": "kein Haus ab 500 m² Erdgeschoss an Haupt-/Sammelstraße mit Abstand (7 freie Stellen nur in kleineren Häusern)"
+"grund": "kein Haus ab 500 m² Erdgeschoss an Haupt-/Sammelstraße mit Abstand (freie Stellen nur in kleineren Häusern: 7)"
 },
 {
 "art": "supermarkt",
 "viertel": "Nordvorstadt",
-"grund": "kein Haus ab 500 m² Erdgeschoss an Haupt-/Sammelstraße mit Abstand (7 freie Stellen nur in kleineren Häusern)"
+"grund": "kein Haus ab 500 m² Erdgeschoss an Haupt-/Sammelstraße mit Abstand (freie Stellen nur in kleineren Häusern: 7)"
 },
 {
 "art": "supermarkt",
 "viertel": "Nordvorstadt",
-"grund": "kein Haus ab 500 m² Erdgeschoss an Haupt-/Sammelstraße mit Abstand (7 freie Stellen nur in kleineren Häusern)"
+"grund": "kein Haus ab 500 m² Erdgeschoss an Haupt-/Sammelstraße mit Abstand (freie Stellen nur in kleineren Häusern: 7)"
 },
 {
 "art": "supermarkt",
 "viertel": "Hafenvorstadt mit der Meile",
-"grund": "kein Haus ab 500 m² Erdgeschoss an Haupt-/Sammelstraße mit Abstand (4 freie Stellen nur in kleineren Häusern)"
+"grund": "kein Haus ab 500 m² Erdgeschoss an Haupt-/Sammelstraße mit Abstand (freie Stellen nur in kleineren Häusern: 4)"
 },
 {
 "art": "eckladen",
 "viertel": "Ostvorstadt",
-"grund": "kein Platz an Haupt-/Sammelstraße mit Abstand"
+"grund": "keine freie Ecke an einer Wohnstraße mit Abstand"
 },
 {
 "art": "eckladen",
 "viertel": "Ostvorstadt",
-"grund": "kein Platz an Haupt-/Sammelstraße mit Abstand"
+"grund": "keine freie Ecke an einer Wohnstraße mit Abstand"
 }
 ],
 "ziel_rechnung": {
