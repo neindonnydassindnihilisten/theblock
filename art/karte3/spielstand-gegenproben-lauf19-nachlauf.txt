@@ -1,0 +1,2 @@
+Spielstand Fassung 4 (Lauf 19, 30.11.2026 09:05): voller Lauf 125 von 126 (art/karte3/spielstand-gegenproben-lauf19-voll.txt); nicht erkannt „SP4 Wohnung unbekannt“ – der Fall legte die fremde Wohnung ohne schwarz_pf an, seit Fassung 3 (Lauf 18) lehnte schon die Prüfung des Schwarz-Anteils ab. Fall berichtigt (schwarz_pf: 0), neuer Fall und Gegenprobe „Mietshaus unbekannt“; Nachlauf NUR: 2 von 2 rot (art/karte3/spielstand-gegenproben-nur.txt).
+Gegenproben 127 von 127.

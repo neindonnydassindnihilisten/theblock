@@ -1,0 +1,9 @@
+✔ SP1 Hin und zurück
+✔ SP2 Speichern nur, wo es geht
+✔ SP3 Uhr
+✔ SP4 Laden prüft
+✔ SP5 Weiter nach dem Laden
+✔ SP6 JSON und Geld
+  rot SP4 Wohnung unbekannt – 5 von 6 (rot: SP4)
+  rot SP4 Mietshaus unbekannt – 5 von 6 (rot: SP4)
+ERGEBNIS: 6 von 6 Prüfungen, Gegenproben 2 von 2
