@@ -1,7 +1,7 @@
 {
- "status": "fertig",
+ "status": "frei",
  "start": "2026-11-29T21:07:34+01:00",
- "herzschlag": "2026-11-30T01:51:07+01:00",
+ "herzschlag": "2026-11-30T02:19:07+01:00",
  "auftrag": "2026-11-29-2107-ausbau-b",
  "paket": "keins – Spur B fertig",
  "erledigt": [
@@ -18,7 +18,7 @@
   "B1g (Lauf 11, gebaut; mit B1h ohne Rückschritt)",
   "B1h (Lauf 13: N5, V8, k3-gegenrichtung zugleich grün; Gegenproben nebenspur 32/38, gegenrichtung 40/41 offen)"
  ],
- "notiz": "Lauf 13 (29.11., 21:07 – 30.11., 01:51, Opus 5.5): B1h gebaut und geprüft, B1g ist an. Offen: nicht rote Gegenproben (Kurzstand Abschnitt 6), Fragen des zweiten Prüfers B1h. ",
+ "notiz": "Lauf 14 (30.11., ab 02:19): B1h fertig und geprüft; Commit für Spur A (A7): 429665ea (B1g an). Sperre kurz frei, dann übernimmt Lauf 14 für die offenen Punkte (nachts weiterarbeiten).",
  "naechstes_paket": "keins (Liste fertig); Zusammenführen, sobald alle vier Sperren fertig stehen",
- "jetzt": "Seit 01:51 (date): nichts läuft. Spur B fertig (Kurzstand Schlussstand), Sperre fertig."
+ "jetzt": "Seit 02:19: Sperre frei für Spur A (Commit 429665ea); Lauf 14 übernimmt gleich wieder."
 }

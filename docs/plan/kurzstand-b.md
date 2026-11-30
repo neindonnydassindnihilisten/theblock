@@ -1,7 +1,7 @@
 # Kurzstand Spur B „Verkehr und Autos“ (Ausbau-Läufe 27.–30.11.2026)
 
 Fassung 12, 30.11.2026 (Lauf 13, Opus 5.5, 29.11. 21:07 – 30.11.; Paket B1h nach der Antwort des Projektinhabers 29.11., 21:0x; Fassung 11: Lauf 12). Zweig `claude/ausbau-verkehr`. Anweisung: `docs/plan/ausbau-lauf-b.md`, Plan `docs/plan/ausbau-1127.md`; Ende und Zusammenführen nach der geplanten Aufgabe (Projektinhaber 29.11., 20:09): bis die Liste fertig ist, längstens 30.11., 11:30; zusammengeführt wird, wenn alle vier Sperren auf „fertig“ stehen.
-**B1g ist AN** (`GG.min_l: 0`), mit B1h. Spur A kann den Zweig hereinholen.
+**B1g ist AN** (`GG.min_l: 0`), mit B1h. **Für Spur A (A7): Commit `429665ea` nehmen** (B1h fertig und geprüft); spätere Commits von Lauf 14 sind ebenfalls grün.
 
 ## 1. Stand
 - **B1 Befunde Verkehr** (B1a–B1e) ✔ – `test/k3-verkehr-b1.cjs` (V1–V15), zweiter Prüfer behandelt.
