@@ -1,13 +1,13 @@
 {
  "status": "läuft",
  "start": "2026-11-30T05:48:39+01:00",
- "herzschlag": "2026-11-30T08:00:50+01:00",
+ "herzschlag": "2026-11-30T08:08:58+01:00",
  "auftrag": "2026-11-29-2319-ausbau-e",
  "paket": "Behebung zweiter Prüfer N4a/N5: B1, B2, B3 gebaut, Gegenproben und Welt",
  "erledigt": [
   "E1",
   "E2"
  ],
- "jetzt": "Wege-Gegenproben neu gestartet um 08:0x (Stellen im neuen Netz nachgezogen), Lauf 1 und Kamera laufen; Ende gegen 08:35, danach Auftrag, Abnahme, Schlussstand.",
+ "jetzt": "Gegenproben Lauf 1 fast durch, Wege und Kamera laufen seit 08:0x; Ende gegen 08:40, danach Auftrag, Abnahme, Schlussstand.",
  "notiz": "Lauf 3 (Nachtarbeit nach Auftrag 30.11., 00:31): Sperre von Lauf 2 (läuft, Herzschlag 03:22) älter als 30 Minuten, übernommen."
 }

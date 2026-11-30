@@ -1,6 +1,6 @@
 // THE BLOCK – Gegenproben zu test/k3-innen-kamera.cjs (Spur E, Nachtarbeit N4a). AUSBAU-E. Jede ändert den Kern an genau einer Stelle (Textersatz, F72: muss treffen), K1 muss rot werden.
-// Gestrichen als gleichwertig (Lauf 3): „Zwischenstand hinter einer Wand nicht erkannt“ (kameraSieht aus) – blieb in K4 (5052 Läufe, jetzt mit Prüfung der Seite) und K6/K6b
-// (387 Sprünge) grün, weil der Neuanfang nach Sprung und Raumwechsel und kameraFern jeden gemessenen Fall schon abfangen; kameraSieht bleibt als Absicherung im Kern (Bauzettel 14.5).
+// Lauf 3: „Zwischenstand hinter einer Wand nicht erkannt“ (kameraSieht aus) bleibt bisher grün – K4 (5052 Läufe, mit Prüfung der Seite) und K6/K6b (387 Sprünge) finden keinen Fall,
+// den nicht schon der Neuanfang nach Sprung und Raumwechsel und kameraFern abfangen. Sie bleibt in der Liste und wird als grün gemeldet (Bauzettel 14.5, Schlussstand: offen).
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os'), { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..'), KERN = fs.readFileSync(path.join(ROOT, 'src/k3/innen.js'), 'utf8'), TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'innen-kam-'));
@@ -19,6 +19,7 @@ const FAELLE = [
   ['K2', 'Lauf 3: Folge draußen verändert', k => k.replace('      if (!this.zust.raum) return null;\n      const n = this.kameraNah(', '      if (!this.zust.raum) return { eye: eye.slice(), ziel: ziel.slice() };\n      const n = this.kameraNah(')],
   ['K5', 'Lauf 3: Sicht nur in 10 Schritten', k => k.replace('const n = Math.max(10, Math.ceil(Math.hypot(kopf[0] - x, ty - yy, kopf[2] - z) / .06));', 'const n = 10;')],
   ['K6', 'Lauf 3, zweiter Prüfer Befund 1: kein Neuanfang nach einem Sprung', k => k.replace('nah_sprung: 1.0,', 'nah_sprung: 1000,').replace('abbrechen() { this.blende = null; this.folge = null; }', 'abbrechen() { this.blende = null; }')],
+  ['K4', 'Lauf 3: Zwischenstand hinter einer Wand nicht erkannt', k => k.replace('if (!this.kameraFern(out.eye) || !this.kameraSieht(out.eye, kopf)) {', 'if (!this.kameraFern(out.eye)) {')],
   ['K4', 'Lauf 3, Befund 2: kein Übergang (Sprung)', k => k.replace('nah_zeit: 0.6,', 'nah_zeit: 0.001,')],
   ['K4', 'Lauf 3: Zwischenweg ungeprüft', k => k.replace('if (!this.kameraFern(out.eye) || !this.kameraSieht(out.eye, kopf)) {', 'if (!this.kameraSieht(out.eye, kopf)) {')],
   ['K4', 'Lauf 3: Übergang nie fertig', k => k.replace('const s = F.w * F.w * (3 - 2 * F.w),', 'const s = Math.min(.9, F.w * F.w * (3 - 2 * F.w)),')],
