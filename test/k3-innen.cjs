@@ -44,7 +44,8 @@ const AUSSEN_Y = r => r.tueren[0].aussen.y;
   const f = [];
   for (const r of R) {
     const rand = r.art === 'schnitt' ? Math.SQRT2 * 0.2 + 0.01 : 0.02;          // Schnitt-Raum: Wände (0,2 m) liegen außen um den Umriss, Ecke √2 · 0,2 m
-    for (const k of r.koerper) for (const p of k.p) if (polyAbst(p[0], p[1], r.umriss) > rand) { f.push(r.id + ': Körper ' + k.art + ' ' + (k.name || '') + ' außerhalb des Umrisses'); break; }
+    // Lauf 4 (N6a): Körper „aussen“ (Geländer der Außentreppe) müssen auf einem Boden „aussen“ stehen statt im Umriss – gleiche Toleranz
+    for (const k of r.koerper) for (const p of k.p) if (k.aussen ? !r.boeden.some(b => b.aussen && polyAbst(p[0], p[1], b.p) <= rand) : polyAbst(p[0], p[1], r.umriss) > rand) { f.push(r.id + ': Körper ' + k.art + ' ' + (k.name || '') + ' außerhalb des Umrisses'); break; }
     const moebel = r.koerper.filter(k => k.art === 'moebel');
     for (const s of r.stellflaechen) {
       const [cx, cz] = mitte(s.p);
@@ -94,6 +95,8 @@ const AUSSEN_Y = r => r.tueren[0].aussen.y;
     }
     if (b.ebene === 1) for (let k = 0; k < 200; k++) { const p = b.p[k % b.p.length], q = b.p[(k + 1) % b.p.length], t = (k % 7 + .5) / 7, x = p[0] + (q[0] - p[0]) * t, z = p[1] + (q[1] - p[1]) * t;
       const [mx, mz] = mitte(b.p), xx = x + (mx - x) * .02, zz = z + (mz - z) * .02; if (!imPoly(xx, zz, b.p)) continue; n++;
+      // Lauf 4 (N6a): unter einem Boden „aussen“ außerhalb des Umrisses liefert der Kern nichts (dort gilt der Boden der Welt)
+      if (b.aussen && !imPoly(xx, zz, r.umriss)) { const g = W.boden(xx, zz, r.ebenen[0].y); if (g !== null) f.push(r.id + ': unter dem Podest (' + xx.toFixed(2) + ' | ' + zz.toFixed(2) + ') liefert ' + g + ' statt nichts'); continue; }
       const unten = W.boden(xx, zz, r.ebenen[0].y); if (Math.abs(unten - r.ebenen[0].y) > 1e-6) f.push(r.id + ': unter der Empore (' + xx.toFixed(2) + ' | ' + zz.toFixed(2) + ') liefert ' + unten + ' statt unten'); }
   }
   // Treppe auf 1 mm: Fuß und Richtung stehen in den Daten auf 3 Nachkommastellen (der Kern projiziert auf die gerundete Richtung)
@@ -273,6 +276,7 @@ function durchWand(W, r, eye, f, rechts, fov) {      // Ecken der Nahebene und S
     for (const b of r.boeden) { const xs = b.p.map(p => p[0]), zs = b.p.map(p => p[1]);
       for (let x = Math.min(...xs) + .3; x < Math.max(...xs); x += 0.9) for (let z = Math.min(...zs) + .3; z < Math.max(...zs); z += 0.9) {
         if (!imPoly(x, z, b.p) || W.blockiert(x, z, SOLL.r_figur, b.y)) continue;
+        if (b.aussen && !imPoly(x, z, r.umriss)) continue;
         if (r.treppen.some(t => imPoly(x, z, t.p))) continue;
         if (r.tueren.some(t => t.innen_tuer && Math.hypot(x - t.innen_tuer.x, z - t.innen_tuer.z) < 1.0)) continue;   // dort beginnt der Schnitt hinaus (I5)                     // unter der Treppe kommt keiner hin (Wangen geschlossen); auf der Treppe: eigene Stellen unten
         W.schritt(SOLL.dt, { x, z, y: b.y, blick: 0, auto: false }); if (!W.zustand().drinnen) { f.push(r.id + ': (' + x.toFixed(1) + ' | ' + z.toFixed(1) + ') nicht drinnen'); continue; }

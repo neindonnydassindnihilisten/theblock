@@ -180,6 +180,29 @@ def kesselhaus(H, hoehe):
     aus = tm + tn * V['eingang']['aussen_abstand']
     TUER = dict(id=tuer['id'], art='nahtlos', name=tuer['name'], x=R2(tm[0]), z=R2(tm[1]), n=tuer['n'], breite=R2(math.dist(tuer['a'], tuer['b'])),
                 aussen=dict(x=R2(aus[0]), z=R2(aus[1]), y=R2(hoehe(*aus)), blick=R2(math.atan2(tn[0], -tn[1]))), schwelle_y=R2(max(hoehe(*(tm + tn * t_)) for t_ in (.05, .3, .6))), innen=dict(x=R2(tm[0] - tn[0] * 1.6), z=R2(tm[1] - tn[1] * 1.6), y=R2(y0), blick=R2(math.atan2(-tn[0], tn[1]))))
+    # AUSBAU-E Lauf 4 (N6a, Wahlen W48–W50): zweiter Eingang von der Außentreppe. Die Tür (Öffnung „tuer_empore“) liegt in der Fensterwand des Flügels auf Emporenhöhe;
+    # davor das Podest des Sonderbaus (Lage aus haeuser.json, nicht erfunden), das der Empore am nächsten liegt. Es wird ein Boden „aussen“ (begehbar, zählt nicht als drinnen),
+    # dazu die Schwelle in der Wanddicke und ein Geländer an den freien Kanten des Podests. Die Läufe zwischen den Podesten gehören zum Sonderbau (Bauzettel 15, 17).
+    TUEREN = [TUER]; AUSSEN = []; AT = V.get('aussentreppe')
+    if AT:
+        to = next(o for o in OEFF if o['id'] == AT['tuer']); tnn = np.array(to['n']); ta_, tb_ = np.array(to['a']), np.array(to['b']); tmm = (ta_ + tb_) / 2
+        assert abs(to['y0'] - y1) < .03, 'Tür zur Außentreppe nicht auf Emporenhöhe'
+        PO = [k for k in KH if k['rolle'] == 'treppe' and k.get('schwebend')]; po = min(PO, key=lambda k: abs(k['oben'] - y1))
+        assert abs(po['oben'] - y1) < .2, 'kein Podest der Außentreppe auf Emporenhöhe (%.2f gegen %.2f)' % (po['oben'], y1)
+        pp = Polygon(po['p']); assert pp.contains(Point(*(tmm + tnn * .3))), 'Tür zur Außentreppe führt nicht auf das Podest'
+        AUSSEN.append(dict(ebene=1, p=[[R2(x), R2(z)] for x, z in po['p']], y=R2(po['oben']), aussen=1, name=AT['podest']))
+        sw = [ta_, tb_, tb_ - tnn * (d + .01), ta_ - tnn * (d + .01)]
+        AUSSEN.append(dict(ebene=1, p=[[R2(x), R2(z)] for x, z in sw], y=R2(y1), aussen=1, name='[Schwelle]'))     # trägt auch knapp außerhalb des Umrisses (Rundung der Fassade)
+        for e in range(len(po['p'])):
+            A_, B_ = np.array(po['p'][e]), np.array(po['p'][(e + 1) % len(po['p'])])
+            if umriss.exterior.distance(Point(*((A_ + B_) / 2))) < .05: continue          # Kante an der Fassade: kein Geländer
+            ll = float(np.linalg.norm(B_ - A_)); ux, uz = (B_ - A_) / ll; ni = np.array([-uz, ux])
+            if not pp.contains(Point(*((A_ + B_) / 2 + ni * .1))): ni = -ni                  # nach innen: das Geländer (8 cm) steht auf dem Podest, nicht daneben
+            prisma(KOERPER, [A_, B_, B_ + ni * .08, A_ + ni * .08], po['oben'], po['oben'] + AT['gelaender_hoehe'], 'gelaender', AT['gelaender'], aussen=1)
+        ai, aa = tmm - tnn * AT['innen_abstand'], tmm + tnn * AT['aussen_abstand']
+        TUEREN.append(dict(id=to['id'], art='nahtlos', name=to['name'], x=R2(tmm[0]), z=R2(tmm[1]), n=to['n'], breite=R2(math.dist(to['a'], to['b'])),
+                           aussen=dict(x=R2(aa[0]), z=R2(aa[1]), y=R2(po['oben']), blick=R2(math.atan2(tnn[0], -tnn[1]))), schwelle_y=R2(y1),
+                           innen=dict(x=R2(ai[0]), z=R2(ai[1]), y=R2(y1), blick=R2(math.atan2(-tnn[0], tnn[1]))), podest=dict(p=[[R2(x), R2(z)] for x, z in po['p']], y=R2(po['oben']))))
     # Platte der Empore als Dreiecke (eingeschränkte Delaunay) und Ränder; Boden unten als Dreiecke
     def dreiecke(g):
         out = []
@@ -189,8 +212,8 @@ def kesselhaus(H, hoehe):
     BILD = dict(boden=dreiecke(umriss), empore=dreiecke(E), empore_rand=[[R2(v) for xy in g.coords for v in xy] for g in getattr(E.boundary, 'geoms', [E.boundary])])
     raum = dict(id=V['id'], name=V['name'], art='nahtlos', vorlage=V['vorlage'], umriss=[[R2(x), R2(z)] for x, z in umriss.exterior.coords[:-1]], y0=R2(y0), y_unten=R2(unten), dach=R2(max(h['k']['oben'] for h in HU)),
                 ebenen=[dict(n=e['n'], name=e['name'], y=R2(yE[e['n']])) for e in V['ebenen']],
-                boeden=[dict(ebene=0, p=[[R2(x), R2(z)] for x, z in umriss.exterior.coords[:-1]], y=R2(y0))] + [dict(ebene=1, p=[[R2(x), R2(z)] for x, z in f.exterior.coords[:-1]], y=R2(y1), **({'name': ff['name']} if ff.get('name') else {})) for f, ff in zip(eflaechen, EM['flaechen'])],
-                empore_dicke=EM['dicke'], treppen=[TREPPE], koerper=KOERPER, waende=W, oeffnungen=OEFF, stellflaechen=STELL, tueren=[TUER], bild=BILD,
+                boeden=[dict(ebene=0, p=[[R2(x), R2(z)] for x, z in umriss.exterior.coords[:-1]], y=R2(y0))] + [dict(ebene=1, p=[[R2(x), R2(z)] for x, z in f.exterior.coords[:-1]], y=R2(y1), **({'name': ff['name']} if ff.get('name') else {})) for f, ff in zip(eflaechen, EM['flaechen'])] + AUSSEN,
+                empore_dicke=EM['dicke'], treppen=[TREPPE], koerper=KOERPER, waende=W, oeffnungen=OEFF, stellflaechen=STELL, tueren=TUEREN, bild=BILD,
                 huelle=[dict(rolle=h['k']['rolle'], name=h['spec']['name'], p=h['k']['p'], unten=h['k']['unten'], oben=h['k']['oben']) for h in HU],
                 aufsatz=[dict(rolle=k['rolle'], p=k['p']) for k in AUF],
                 nachbarn=[dict(rolle=k['rolle'], p=k['p']) for k in KH if k['rolle'] in ('turm', 'schornstein', 'kopfbau', 'treppe', 'nebenbau', 'torbogen', 'werkstatt')],
@@ -501,6 +524,9 @@ def sprungpunkte(R):
     # Naht: Mitte der gemeinsamen Kante der Platten hinten links (dort fiel die Figur, 653,90 | 1257,02 liegt 0,27 m am Geländer und ist kein Standplatz); oben an der Treppe: 0,8 m hinter ihrem Kopf auf der Empore
     out.append(dict(id='k_naht', n='Test: Innen – Kesselhaus Empore an der Naht zweier Platten (Lauf 3: kein Fall)', x=653.783, z=1257.740, blick=bl(-0.163, 0.987), ebene_y=K_['ebenen'][1]['y']))
     s_ = t_['l'] + .8; out.append(dict(id='k_treppe_oben', n='Test: Innen – Kesselhaus oben an der Treppe (Lauf 3: Kamera hebt sich, Sicht 2)', x=t_['a'][0] + t_['d'][0] * s_, z=t_['a'][1] + t_['d'][1] * s_, blick=bl(*t_['d']), ebene_y=K_['ebenen'][1]['y'], sicht=1))
+    # AUSBAU-E Lauf 4 (N6a): auf dem Podest der Außentreppe vor der zweiten Tür (Blick auf die Tür)
+    for t2 in K_['tueren'][1:]:
+        out.append(dict(id='k_aussentreppe', n='Test: Innen – Kesselhaus Außentreppe oben (Podest 6 m, Tür in den Wohnbereich)', x=t2['aussen']['x'], z=t2['aussen']['z'], blick=bl(-t2['n'][0], -t2['n'][1]), ebene_y=t2['aussen']['y']))
     vor = (Tl['x'] + Tl['n'][0] * 3, Tl['z'] + Tl['n'][1] * 3)
     out.append(dict(id='l_tuer', n='Test: Innen – Laden vor der Tür (Schnitt hinein, %s)' % (L_['laden_name'] or L_['laden']), x=vor[0], z=vor[1], blick=bl(-Tl['n'][0], -Tl['n'][1])))
     ro = L_['rahmen']; W_ = lambda uu, vv: (ro['O'][0] + ro['u'][0] * uu + ro['v'][0] * vv, ro['O'][1] + ro['u'][1] * uu + ro['v'][1] * vv)

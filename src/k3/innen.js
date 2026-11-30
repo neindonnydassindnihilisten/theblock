@@ -52,7 +52,10 @@
       // hart: Wände und alles ab 1,6 m Höhe (auch jede Treppenwange: Stufe + 1 m ≥ 1,6 m) – Abstand wie an Wänden, sperrt die Kamera
       this.raeume = daten.raeume.map(r => {
         kasten(r); r.k = r.koerper.map(k => kasten(Object.assign({}, k))); r.w = r.k.filter(k => k.art === 'wand'); r.k.forEach(k => { k.hart = k.art === 'wand' || (k.art !== 'gelaender' && k.y1 - k.y0 >= 1.6); }); r.kw = r.k.filter(k => k.hart);
-        r.oben = r.dach; r.boeden.forEach(kasten); r.treppen.forEach(kasten); return r; });
+        r.oben = r.dach; r.boeden.forEach(kasten); r.treppen.forEach(kasten);
+        // AUSBAU-E Lauf 4 (N6a): Böden „aussen“ (Podest der Außentreppe) tragen auch außerhalb des Umrisses, ohne dass man drinnen ist; Kasten der Kollision über alle Körper
+        r.aussen = r.boeden.filter(b => b.aussen); r.ka = Math.min(r.a, ...r.k.map(k => k.a)); r.kb = Math.min(r.b, ...r.k.map(k => k.b)); r.kc = Math.max(r.c, ...r.k.map(k => k.c)); r.kd = Math.max(r.d, ...r.k.map(k => k.d));
+        return r; });
       this.tueren = [];
       for (const r of this.raeume) for (const t of r.tueren) if (t.art === 'schnitt') this.tueren.push({ t, r });
       this.scharf = {}; for (const d of this.tueren) this.scharf[d.t.id + '@' + d.r.id] = true;
@@ -70,7 +73,11 @@
     boden(x, z, ref) {
       const G = this.REGELN.boden_greift, E = this.REGELN.naht_toleranz;
       for (const r of this.raeume) {
-        if (x < r.a || x > r.c || z < r.b || z > r.d || !imPoly(x, z, r.umriss)) continue;      // Umriss ohne Toleranz (sonst trüge die Türöffnung 1 cm ins Leere, V3)
+        if (x < r.a || x > r.c || z < r.b || z > r.d || !imPoly(x, z, r.umriss)) {
+          // AUSBAU-E Lauf 4 (N6a): draußen tragen nur die Böden „aussen“ (Podest), und nur, wer schon oben ist (wie die Platten drinnen)
+          if (ref === undefined || !r.aussen.length) continue; let ba = null;
+          for (const b of r.aussen) if (ref >= b.y - G && (ba === null || b.y > ba) && x >= b.a - E && x <= b.c + E && z >= b.b - E && z <= b.d + E && imPolyT(x, z, b.p, E)) ba = b.y;
+          if (ba !== null) return ba; continue; }      // Umriss ohne Toleranz (sonst trüge die Türöffnung 1 cm ins Leere, V3)
         if (ref === undefined) { if (r.art === 'nahtlos') return r.y0; continue; }        // ohne Bezug (Autos, Flug): nur der Boden unten eines nahtlosen Raums
         let best = null;
         for (const b of r.boeden) if (ref >= b.y - G && (best === null || b.y > best) && x >= b.a - E && x <= b.c + E && z >= b.b - E && z <= b.d + E && imPolyT(x, z, b.p, E)) best = b.y;
@@ -100,7 +107,7 @@
         return this.huelle(x, z, r);
       }
       for (const q of this.raeume) {
-        if (x < q.a - r - 1 || x > q.c + r + 1 || z < q.b - r - 1 || z > q.d + r + 1) continue;
+        if (x < q.ka - r - 1 || x > q.kc + r + 1 || z < q.kb - r - 1 || z > q.kd + r + 1) continue;
         for (const k of q.k) { if (k.y1 < y + .35 || k.y0 > y + 2) continue; if (nahe(x, z, k, k.hart ? r + R.wand_plus : r)) return true; }
       }
       return false;
