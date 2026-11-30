@@ -28,7 +28,7 @@ const SOLL = {
   // Lauf 9 ändert keinen bestehenden Kern: alle Kerne wie im Stand vom Beginn des Laufs (f6ac255), Motor und Hauptspieldatei wie f9005ac
   unberuehrt: { f6ac255: ['src/k3/fundament.js', 'src/k3/geld.js', 'src/k3/fuss.js', 'src/k3/npc.js', 'src/k3/npc2.js', 'src/k3/polizei.js', 'src/k3/polizei2.js', 'src/k3/leben.js', 'src/k3/nahkampf.js',
     'src/k3/schuss.js', 'src/k3/kampfreaktion.js', 'src/k3/crews.js', 'src/k3/inventar.js', 'src/k3/heist.js', 'src/k3/wirtschaft.js', 'src/k3/gesamt.js'],
-    '32e3ade': ['src/k3/szenen.js'],   // Lauf 9: Szenen Fassung 5 (Täter läuft hin) – gegen diesen Stand gleich
+    '791edda': ['src/k3/szenen.js'],   // Lauf 10: Szenen Fassung 6 (vorher 32e3ade, Fassung 5) – gegen diesen Stand gleich
     f9005ac: ['src/k3/fahren.js', 'src/k3/verkehr.js', 'tools/welt_motor.html', 'dist/der-block-karte3.html'] }
 };
 const WN = Object.keys(SOLL.waffen), RD = SOLL.runden_je_s, rd = s => Math.round(s * RD), takt_r = w => Math.ceil(SOLL.waffen[w].takt * RD - 1e-6);
