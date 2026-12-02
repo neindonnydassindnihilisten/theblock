@@ -23,7 +23,7 @@ const SOLL = { pistole: { preis: 400, mag: 12, pack: 50, pack_dm: 45, lade: 1.5,
     else {
       await p.evaluate(() => {
         const X = window.__schuss(), S = X.S, K = X.K, F = X.F, G = X.G;
-        const knopf = t => { const k = [...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent.startsWith(t)); if (!k) throw new Error('Knopf fehlt: ' + t); k.click(); };
+        const knopf = t => { const k = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent.startsWith(t)); if (!k) throw new Error('Knopf fehlt: ' + t); k.click(); };
         window.__st = { knopf,
           frisch: () => { const Q = X.Q; Q.gewahrsam = null; Q.drin = null; if (typeof imAuto !== 'undefined') imAuto = null; if (X.L.krankenhaus) { X.W.uhr.t = X.L.krankenhaus.bis; __schritt(1 / 30, 4); } X.L.leben = 100; X.L.liegt_bis = 0;
             for (const m of [...F.leute]) F.entferne(m, 'test'); __schritt(1 / 30, 2); },
@@ -57,7 +57,7 @@ const SOLL = { pistole: { preis: 400, mag: 12, pack: 50, pack_dm: 45, lade: 1.5,
           N.frisch(); __schritt(1 / 30, 30); N.knopf('Läufer in 20 m vor dich stellen'); N.knopf('Schießen'); R.fern = N.lage();
           N.frisch(); N.knopf('Wählen: Pistole'); window.__sp.x += 200; __schritt(1 / 30, 30); let n = 0; for (let i = 0; i < SOLL.pistole.mag; i++) { N.knopf('Schießen'); n++; __schritt(1 / 30, Math.round(SOLL.pistole.takt * 30)); }
           R.leer = N.lage(); __schritt(1 / 30, Math.round(SOLL.pistole.lade * 30)); R.voll = N.lage();
-          N.knopf('Läufer in 5 m vor dich stellen'); const s0 = X.K.z.schlaege; [...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent === 'Zuschlagen').click(); R.faust = { meldung: window.__nahkampf().meldung(), schlaege: X.K.z.schlaege - s0 };
+          N.knopf('Läufer in 5 m vor dich stellen'); const s0 = X.K.z.schlaege; [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent === 'Zuschlagen').click(); R.faust = { meldung: window.__nahkampf().meldung(), schlaege: X.K.z.schlaege - s0 };
           N.knopf('Waffe weg (Faust)'); R.weg = N.lage(); return R; }, SOLL);
         console.log('Markt:', JSON.stringify({ schuss: m.schuss.meldung, stand: m.stand, liegt: m.liegt, abgeholt: m.abgeholt.da, fern: m.fern.meldung, leer: m.leer.mun, voll: m.voll.mun, faust: m.faust }));
         if (!m.stand || m.stand.lage !== 'tot' || !/tot/.test(m.schuss.meldung)) f.push('Schrotflinte in 5 m tötet nicht: ' + m.schuss.meldung);

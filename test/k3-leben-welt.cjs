@@ -24,7 +24,7 @@ const SOLL = { behandlung_pf: 12000, verband_pf: 1200, verband_plus: 25, essen_p
   try { await p.waitForFunction('window.__fertig||window.__fehler', null, { timeout: 150000 }) } catch (e) { f.push('lädt nicht in 150 s') }
   const fehler = await p.evaluate(() => window.__fehler || null); if (fehler) f.push('__fehler: ' + fehler);
   console.log('Datei:', datei, (fs.statSync(datei).size / 1e6).toFixed(2), 'MB');
-  const knopf = t => p.evaluate(t => { const k = [...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent === t); if (!k) return false; k.click(); return true; }, t);
+  const knopf = t => p.evaluate(t => { const k = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent === t); if (!k) return false; k.click(); return true; }, t);
   const druecke = async t => { if (!(await knopf(t))) f.push('Knopf fehlt: ' + t); };
   if (!f.length) {
     if (!(await p.evaluate(() => !!(window.__leben && window.__leben())))) f.push('LEBEN fehlt in der Seite (window.__leben)');
@@ -41,7 +41,7 @@ const SOLL = { behandlung_pf: 12000, verband_pf: 1200, verband_plus: 25, essen_p
           werktag: h => { const X = window.__leben(); X.W.uhr.stelle(h); while (Math.floor(X.W.uhr.t / 86400) % 7 >= 5) X.W.uhr.t += 86400; },
           heil: () => { const L = window.__leben().L; if (L.krankenhaus) { window.__leben().W.uhr.t = L.krankenhaus.bis; __schritt(1 / 30, 4); } L.leben = 100; L.liegt_bis = 0; L.satt_bis = 0; },
           // Knopf in der Seite drücken, ohne dass die Bildschleife dazwischen rechnet (für alles, was auf Runden genau gemessen wird)
-          knopf: t => { const k = [...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent === t); if (!k) throw new Error('Knopf fehlt: ' + t); k.click(); },
+          knopf: t => { const k = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent === t); if (!k) throw new Error('Knopf fehlt: ' + t); k.click(); },
           geld: pf => { const G = window.__leben().G, B = G.stand('sp:bar'); if (B.s + B.w) G.vernichte('sp:bar', B.s + B.w, 'auswaerts', {}); if (pf) G.schoepfe('sp:bar', pf, 's', 'entwickler'); }
         };
       });

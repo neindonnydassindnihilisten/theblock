@@ -12,7 +12,7 @@ async function pruefe(datei) {
   await p.goto('file://' + datei + '?uhr=12');
   try { await p.waitForFunction('window.__fertig||window.__fehler', null, { timeout: 180000 }); } catch (e) { f.push('lädt nicht in 180 s'); }
   const k = await p.evaluate(() => { const v = window.__verkehrsleute && window.__verkehrsleute(); return { probe: !!v, kern: !!(window.K3 && window.K3.Verkehrsleute3),
-    system: !!(v && v.W.systeme.some(e => e.name === 'verkehrsleute' && e.stufe === 'folgen')), knopf: [...document.querySelectorAll('#devknoepfe button')].map(x => x.textContent).filter(t => /Zusammenstoß hier|Hupen hier/.test(t)).length }; });
+    system: !!(v && v.W.systeme.some(e => e.name === 'verkehrsleute' && e.stufe === 'folgen')), knopf: [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].map(x => x.textContent).filter(t => /Zusammenstoß hier|Hupen hier/.test(t)).length }; });
   if (!k.kern) f.push('Kern Verkehr ↔ Leute fehlt'); if (!k.probe) f.push('Probe Leute und Autos fehlt'); if (!k.system) f.push('kein System „verkehrsleute“ in „folgen“'); if (k.knopf !== 2) f.push('Knöpfe fehlen (' + k.knopf + ' von 2)');
   const ort = async n => { const o = await p.evaluate(n => { const i = D.orte.findIndex(q => q.n === n); return i < 0 ? null : { i, k: D.orte[i].k, soll: (D.orte[i].soll || '').length, auto: !!D.orte[i].auto }; }, n);
     if (!o) f.push('Sprungpunkt fehlt: ' + n); else if (o.k !== SOLL.gruppe || o.soll < 100) { f.push('Sprungpunkt nicht in „' + SOLL.gruppe + '“ oder ohne Text: ' + n); return null; } return o; };
@@ -20,7 +20,7 @@ async function pruefe(datei) {
   if (k.probe && om) {
     const e = await p.evaluate(([o, S]) => { sprung(o.i); __kam.modus = 1; const { L, N } = __verkehrsleute(); for (let s = 0; s < S.vor_s * 30; s++) __schritt(1 / 30, 1);
       const vor = new Set([...N.r].filter(([, r]) => r.vl).map(([nr]) => nr)), z0 = L.z.reaktionen, u0 = L.z.unfall;
-      const btn = [...document.querySelectorAll('#devknoepfe button')].find(x => /Zusammenstoß hier/.test(x.textContent)); if (btn) btn.click();
+      const btn = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(x => /Zusammenstoß hier/.test(x.textContent)); if (btn) btn.click();
       for (let s = 0; s < S.nach_s * 30; s++) __schritt(1 / 30, 1);
       const neu = [...N.r].filter(([nr, r]) => r.vl && !vor.has(nr)).map(([, r]) => r.zeige), je = {}; for (const z of neu) je[z] = (je[z] || 0) + 1;
       return { knopf: !!btn, neu: neu.length, je, z: L.z.reaktionen - z0 }; }, [om, SOLL]);

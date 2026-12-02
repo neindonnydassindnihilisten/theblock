@@ -22,14 +22,14 @@ async function pruefe(datei) {
   const p = await b.newPage({ viewport: { width: 960, height: 600 } }); p.on('pageerror', e => f.push(e.message)); p.on('console', m => { if (m.type() === 'error') f.push('console: ' + m.text()); });
   await p.goto('file://' + datei + '?uhr=12');
   try { await p.waitForFunction('window.__fertig||window.__fehler', null, { timeout: 180000 }); } catch (e) { f.push('lädt nicht in 180 s'); }
-  const k = await p.evaluate(S => { const v = window.__schaden && window.__schaden(); const tx = [...document.querySelectorAll('#devknoepfe button')].map(x => x.textContent), A = window.K3 && window.K3.Npc3 && window.K3.Npc3.ARTEN;
+  const k = await p.evaluate(S => { const v = window.__schaden && window.__schaden(); const tx = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].map(x => x.textContent), A = window.K3 && window.K3.Npc3 && window.K3.Npc3.ARTEN;
     return { probe: !!v, kern: !!(window.K3 && window.K3.Schaden3), system: !!(v && v.W.systeme.some(e => e.name === 'schaden' && e.stufe === 'folgen')),
       arten: A ? Object.keys(S.arten).filter(a => A[a] && A[a].klasse === S.arten[a]).length : 0, knoepfe: S.knoepfe.filter(n => tx.some(t => t.startsWith(n))).length }; }, SOLL);
   if (!k.kern) f.push('Kern Schaden fehlt'); if (!k.probe) f.push('Probe Schaden fehlt'); if (!k.system) f.push('kein System „schaden“ in „folgen“');
   if (k.arten !== Object.keys(SOLL.arten).length) f.push('Arten in NPC I fehlen (' + k.arten + ')'); if (k.knoepfe !== SOLL.knoepfe.length) f.push('Knöpfe fehlen (' + k.knoepfe + ' von ' + SOLL.knoepfe.length + ')');
   const orte = []; for (const n of SOLL.orte) { const o = await p.evaluate(n => { const i = D.orte.findIndex(q => q.n === n); return i < 0 ? null : { i, k: D.orte[i].k, soll: (D.orte[i].soll || '').length }; }, n);
     if (!o) f.push('Sprungpunkt fehlt: ' + n); else if (o.k !== SOLL.gruppe || o.soll < 100) f.push('Sprungpunkt nicht in „' + SOLL.gruppe + '“ oder ohne Text: ' + n); else orte.push(o); }
-  const klick = n => p.evaluate(n => { const x = [...document.querySelectorAll('#devknoepfe button')].find(e => e.textContent.startsWith(n)); if (x) x.click(); return !!x; }, n);
+  const klick = n => p.evaluate(n => { const x = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(e => e.textContent.startsWith(n)); if (x) x.click(); return !!x; }, n);
   if (k.probe && orte.length === SOLL.orte.length) {
     // Werkstatt: der Wagen steht vor dir; einsteigen, Schaden, Reparieren
     await p.evaluate(o => { sprung(o.i); __kam.modus = 1; for (let s = 0; s < 15; s++) __schritt(1 / 30, 1); imAuto = karren[0]; for (let s = 0; s < 5; s++) __schritt(1 / 30, 1); const g = __geld().g; g.schoepfe('sp:bar', 100000, 'w', 'entwickler'); }, orte[1]);

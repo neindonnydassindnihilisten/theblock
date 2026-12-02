@@ -22,13 +22,13 @@ async function pruefe(datei) {
   const p = await b.newPage({ viewport: { width: 960, height: 600 } }); p.on('pageerror', e => f.push(e.message)); p.on('console', m => { if (m.type() === 'error') f.push('console: ' + m.text()); });
   await p.goto('file://' + datei + '?uhr=12');
   try { await p.waitForFunction('window.__fertig||window.__fehler', null, { timeout: 180000 }); } catch (e) { f.push('lädt nicht in 180 s'); }
-  const k = await p.evaluate(S => { const v = window.__polizeiwagen && window.__polizeiwagen(); const tx = [...document.querySelectorAll('#devknoepfe button')].map(x => x.textContent);
+  const k = await p.evaluate(S => { const v = window.__polizeiwagen && window.__polizeiwagen(); const tx = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].map(x => x.textContent);
     return { probe: !!v, kern: !!(window.K3 && window.K3.Polizeiwagen3), system: !!(v && v.W.systeme.some(e => e.name === 'polizeiwagen' && e.stufe === 'folgen')), knoepfe: S.knoepfe.filter(n => tx.some(t => t.startsWith(n))).length }; }, SOLL);
   if (!k.kern) f.push('Kern Polizeiwagen fehlt'); if (!k.probe) f.push('Probe Polizeiwagen fehlt'); if (!k.system) f.push('kein System „polizeiwagen“ in „folgen“'); if (k.knoepfe !== SOLL.knoepfe.length) f.push('Knöpfe fehlen (' + k.knoepfe + ' von ' + SOLL.knoepfe.length + ')');
   const ort = async n => { const o = await p.evaluate(n => { const i = D.orte.findIndex(q => q.n === n); return i < 0 ? null : { i, k: D.orte[i].k, soll: (D.orte[i].soll || '').length, x: D.orte[i].x, z: D.orte[i].z, blick: D.orte[i].blick }; }, n);
     if (!o) f.push('Sprungpunkt fehlt: ' + n); else if (o.k !== SOLL.gruppe || o.soll < 100) { f.push('Sprungpunkt nicht in „' + SOLL.gruppe + '“ oder ohne Text: ' + n); return null; } return o; };
   const ob = await ort(SOLL.bahnhof), om = await ort(SOLL.markt), of = await ort(SOLL.fest);
-  const klick = n => p.evaluate(n => { const x = [...document.querySelectorAll('#devknoepfe button')].find(e => e.textContent.startsWith(n)); if (x) x.click(); return !!x; }, n);
+  const klick = n => p.evaluate(n => { const x = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(e => e.textContent.startsWith(n)); if (x) x.click(); return !!x; }, n);
   if (k.probe && ob) {
     await p.evaluate(o => { sprung(o.i); __kam.modus = 1; for (let s = 0; s < 30; s++) __schritt(1 / 30, 1); }, ob);
     await klick('Streife 180 m hinter dich');

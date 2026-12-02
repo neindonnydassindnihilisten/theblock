@@ -1,0 +1,20 @@
+== k3-ui-welt auf der Gesamtprobe (nach dem Bau)
+1280×720: H-Menü passt true, Knopf-Blöcke 44/44 im Fenster, im H-Menü geblieben 3/3
+1280×720: Zettel sichtbar 7 (Motor 9, Probe 48), Überlappungen 0
+1280×720: Reiter 63, Probe-Zettel im Fenster 48 von 48, sichtbar im Fenster 1, Reiterwechsel true, Taste U {"breit0":382,"breit1":36,"breit2":382,"inhaltZu":0}, Zonen true (Lage true), im Fenster liegende Zonen [], Motor verdeckt []
+1280×720: Knopf {"da":true,"knopf":true,"imFenster":true,"meldung":"Schaden: jetzt 70 %"}
+1920×1080: H-Menü passt true, Knopf-Blöcke 44/44 im Fenster, im H-Menü geblieben 3/3
+1920×1080: Zettel sichtbar 7 (Motor 9, Probe 48), Überlappungen 0
+1920×1080: Reiter 63, Probe-Zettel im Fenster 48 von 48, sichtbar im Fenster 1, Reiterwechsel true, Taste U {"breit0":382,"breit1":36,"breit2":382,"inhaltZu":0}, Zonen true (Lage true), im Fenster liegende Zonen [], Motor verdeckt []
+1920×1080: Knopf {"da":true,"knopf":true,"imFenster":true,"meldung":"Schaden: jetzt 70 %"}
+UI-WELT: ok
+rc=0
+== Gegenprobe: Gesamtprobe ohne UI-System (vor dem Bau)
+1280×720: H-Menü passt false, Knopf-Blöcke 0/44 im Fenster, im H-Menü geblieben 3/3
+1280×720: Zettel sichtbar 35 (Motor 9, Probe 48), Überlappungen 53 – kopf × telzettel; ort × flohzettel; ort × akzettel; sicht × erzettel
+1280×720: Knopf {"da":true,"knopf":true,"imFenster":false,"meldung":"Schaden: jetzt 70 %"}
+1920×1080: H-Menü passt false, Knopf-Blöcke 0/44 im Fenster, im H-Menü geblieben 3/3
+1920×1080: Zettel sichtbar 35 (Motor 9, Probe 48), Überlappungen 35 – ort × akzettel; mess × dev; hilfe × pzettel; hilfe × kzettel
+1920×1080: Knopf {"da":true,"knopf":true,"imFenster":false,"meldung":"Schaden: jetzt 70 %"}
+UI-WELT: FEHLER ["U1 1280×720: 53 Überlappungen","U7 1280×720: H-Menü passt false, Blöcke 0/44, im H-Menü 3/3","U2 1280×720: kein Fenster #uiFenster","U4 1280×720: {\"da\":true,\"knopf\":true,\"imFenster\":false,\"meldung\":\"Schaden: jetzt 70 %\"}","U1 1920×1080: 35 Überlappungen","U7 1920×1080: H-Menü passt false, Blöcke 0/44, im H-Menü 3/3","U2 1920×1080: kein Fenster #uiFenster","U4 1920×1080: {\"da\":true,\"knopf\":true,\"imFenster\":false,\"meldung\":\"Schaden: jetzt 70 %\"}"]
+rc=1

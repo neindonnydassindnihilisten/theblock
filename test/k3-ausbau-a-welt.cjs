@@ -40,7 +40,7 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
       // Text „Wache“ nach dem Kern (F80): nennt, dass eine Fahndung nach dem Anziehen in Uniform beschreibt; behauptet nicht mehr das Gegenteil
       const w = t.find(x => x[1] === SOLL.wache);
       if (!w) f.push('Sprungpunkt fehlt: ' + SOLL.wache); else { if (/in Uniform erkennt dich die Streife nicht, bis sie 20 s bei dir ist/.test(w[3])) f.push('Wache: alter, falscher Text'); if (!/NACH dem Anziehen beschreibt dich in Uniform/.test(w[3]) || !/20 echte Sekunden/.test(w[3])) f.push('Wache: Text nennt den Kern nicht'); }
-      const knopf = tx => `[...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent === ${JSON.stringify(tx)}).click()`;
+      const knopf = tx => `[...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent === ${JSON.stringify(tx)}).click()`;
       // ---------- Bestechen bei vollen Benannten ----------
       const pb = t.find(x => x[1] === SOLL.punkte[0]);
       if (pb) {
@@ -94,7 +94,7 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
   // ================= Lauf 2 (27.11.2026): frische Seite – A1 „Laden in Not“ nur über den Knopf, den der Sprungpunkt-Text nennt (zweiter Prüfer), und Paket A2 Arbeit =================
   if (!f.length && datei.endsWith('probe-a.html')) {
     const neuLaden = async () => { await p.reload(); try { await p.waitForFunction('window.__fertig||window.__fehler', null, { timeout: 150000 }); } catch (e) { f.push('lädt nach dem Neuladen nicht in 150 s'); } };
-    const knopf = tx => `[...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent === ${JSON.stringify(tx)}).click()`;
+    const knopf = tx => `[...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent === ${JSON.stringify(tx)}).click()`;
     await neuLaden();
     const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k, o.soll || '']).filter(o => o[1].startsWith('Test: A')));
     // ---------- A1: der Weg des Textes – „1 Spielwoche vorspulen“, bis „in Not“ und „ZU VERMIETEN“ erscheinen; die Zahlen im Text sind die gemessenen ----------

@@ -23,13 +23,13 @@ async function pruefe(datei) {
   const p = await b.newPage({ viewport: { width: 960, height: 600 } }); p.on('pageerror', e => f.push(e.message)); p.on('console', m => { if (m.type() === 'error') f.push('console: ' + m.text()); });
   await p.goto('file://' + datei + '?uhr=12');
   try { await p.waitForFunction('window.__fertig||window.__fehler', null, { timeout: 180000 }); } catch (e) { f.push('lädt nicht in 180 s'); }
-  const k = await p.evaluate(S => { const v = window.__autohaendler && window.__autohaendler(); const tx = [...document.querySelectorAll('#devknoepfe button')].map(x => x.textContent);
+  const k = await p.evaluate(S => { const v = window.__autohaendler && window.__autohaendler(); const tx = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].map(x => x.textContent);
     return { probe: !!v, kern: !!(window.K3 && window.K3.Autohaendler3), system: !!(v && v.W.systeme.some(e => e.name === 'autohaendler' && e.stufe === 'folgen')), knoepfe: S.knoepfe.filter(n => tx.some(t => t.startsWith(n))).length }; }, SOLL);
   if (!k.kern) f.push('Kern Autohändler fehlt'); if (!k.probe) f.push('Probe Autohändler fehlt'); if (!k.system) f.push('kein System „autohaendler“ in „folgen“');
   if (k.knoepfe !== SOLL.knoepfe.length) f.push('Knöpfe fehlen (' + k.knoepfe + ' von ' + SOLL.knoepfe.length + ')');
   const orte = []; for (const n of SOLL.orte) { const o = await p.evaluate(n => { const i = D.orte.findIndex(q => q.n === n); return i < 0 ? null : { i, k: D.orte[i].k, soll: (D.orte[i].soll || '').length }; }, n);
     if (!o) f.push('Sprungpunkt fehlt: ' + n); else if (o.k !== SOLL.gruppe || o.soll < 100) f.push('Sprungpunkt nicht in „' + SOLL.gruppe + '“ oder ohne Text: ' + n); else orte.push(o); }
-  const klick = n => p.evaluate(n => { const x = [...document.querySelectorAll('#devknoepfe button')].find(e => e.textContent.startsWith(n)); if (x) x.click(); return !!x; }, n);
+  const klick = n => p.evaluate(n => { const x = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(e => e.textContent.startsWith(n)); if (x) x.click(); return !!x; }, n);
   if (k.probe && orte.length === SOLL.orte.length) {
     // Händler: Geld, kaufen
     await p.evaluate(o => { sprung(o.i); __kam.modus = 1; for (let s = 0; s < 15; s++) __schritt(1 / 30, 1); }, orte[0]);
@@ -47,7 +47,7 @@ async function pruefe(datei) {
       { const c = imAuto; c.x += 400; if (c.fz) FZ.setze(c.fz, c.x, c.z, c.b); for (let s = 0; s < 10; s++) __schritt(1 / 30, 1); }
       const x1 = imAuto.x, z1 = imAuto.z; imAuto = null; for (let s = 0; s < 30; s++) __schritt(1 / 30, 1);
       const weg = Math.hypot(e.w.x - x1, e.w.y - z1); sprung(o.i); for (let s = 0; s < 15; s++) __schritt(1 / 30, 1);
-      const btn = [...document.querySelectorAll('#devknoepfe button')].find(x => x.textContent.startsWith('Holen')); btn.click(); for (let s = 0; s < 10; s++) __schritt(1 / 30, 1);
+      const btn = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(x => x.textContent.startsWith('Holen')); btn.click(); for (let s = 0; s < 10; s++) __schritt(1 / 30, 1);
       const H = D.k3ah.haendler[0], c = e.w.k; return { ist, fuhr: Math.hypot(x1 - c.x, z1 - c.z), weg, m: v.meldung(), d: Math.hypot(c.x - H.x, c.z - H.y) }; }, orte[0]);
     if (!h) f.push('Holen: kein Eintrag'); else { r.push('eingestiegen (Eintrag = Auto des Spielers: ' + h.ist + '), Lage des Eintrags beim Aussteigen ' + h.weg.toFixed(2) + ' m neben dem Wagen; „Holen“: ' + h.m + ', jetzt ' + h.d.toFixed(1) + ' m vom Laden (' + h.fuhr.toFixed(1) + ' m vom Ort, an dem er stand)');
       if (!h.ist) f.push('im eigenen Wagen: spieler_auto ist nicht der Eintrag'); if (h.weg > 0.5) f.push('Eintrag folgt dem Wagen nicht (' + h.weg.toFixed(2) + ' m)'); if (h.d > SOLL.stell_m) f.push('nach dem Holen ' + h.d.toFixed(1) + ' m vom Händler'); if (h.fuhr < 1) f.push('Fall leer: der Wagen ist nicht gefahren'); }
@@ -55,7 +55,7 @@ async function pruefe(datei) {
     await p.evaluate(o => { sprung(o.i); for (let s = 0; s < 15; s++) __schritt(1 / 30, 1); }, orte[1]);
     await klick('Probe: ersten eigenen Wagen neben mich');
     const t = await p.evaluate(() => { const v = __autohaendler(), e = v.AH.besitz[0]; imAuto = e.w.k; for (let s = 0; s < 10; s++) __schritt(1 / 30, 1); const B = __geld().g.stand('sp:bar'), b1 = B.s + B.w;
-      const k1 = [...document.querySelectorAll('#devknoepfe button')]; k1.find(x => x.textContent === 'Tuning: motor').click(); const m1 = v.meldung(), B2 = Object.assign({}, __geld().g.stand('sp:bar'));
+      const k1 = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')]; k1.find(x => x.textContent === 'Tuning: motor').click(); const m1 = v.meldung(), B2 = Object.assign({}, __geld().g.stand('sp:bar'));
       k1.find(x => x.textContent === 'Tuning: panzer').click(); const m2 = v.meldung(), z0 = __schaden().SC.zustand_von(e.w); k1.find(x => x.textContent.startsWith('Schaden −30 %')).click(); for (let s = 0; s < 3; s++) __schritt(1 / 30, 1);
       return { m1, m2, dm: (b1 - B2.s - B2.w) / 100, motor: e.w.tuning.motor || 0, panzer: e.w.tuning.panzer || 0, z0, z: __schaden().SC.zustand_von(e.w), fw: e.w.fahrwerte }; });
     r.push('Tuner: „Tuning: motor“ → ' + t.m1 + ' (' + t.dm + ' DM), „Tuning: panzer“ → ' + t.m2 + '; „Schaden −30 %“ mit Panzer: ' + t.z0.toFixed(1) + ' → ' + t.z.toFixed(1) + ' %; Fahrwerte ' + JSON.stringify(t.fw));

@@ -23,7 +23,7 @@ const ROOT = path.join(__dirname, '..');
       if (rc.length === 2) {
         await p.evaluate(i => __sprung(i), rc[0][0]); await p.waitForTimeout(800);
         const a = await p.evaluate(() => { const Y = window.__wurf(), X = Y.X, W = Y.W, O = {};
-          const knopf = t => { const k = [...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent.startsWith(t)); if (!k) throw new Error('Knopf fehlt: ' + t); k.click(); return Y.meldung(); };
+          const knopf = t => { const k = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent.startsWith(t)); if (!k) throw new Error('Knopf fehlt: ' + t); k.click(); return Y.meldung(); };
           Y.Q.gewahrsam = null; Y.Q.drin = null; if (typeof imAuto !== 'undefined') imAuto = null;
           const tag = Math.floor(W.uhr.t / 86400); W.uhr.t = tag * 86400 + 12 * 3600;   // 12 Uhr: Späti und Händler offen
           O.zum = knopf('Zum nächsten Späti'); __schritt(1 / 30, 2); O.geld = knopf('200 DM bar dazu');
@@ -46,7 +46,7 @@ const ROOT = path.join(__dirname, '..');
         for (const [k, v] of Object.entries(a.pr)) if (v) f.push('Selbstprüfung Späti ' + k + ' = ' + v);
         await p.evaluate(i => __sprung(i), rc[1][0]); await p.waitForTimeout(800);
         const c = await p.evaluate(() => { const Y = window.__wurf(), X = Y.X, W = Y.W, O = {};
-          const knopf = t => { const k = [...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent.startsWith(t)); if (!k) throw new Error('Knopf fehlt: ' + t); k.click(); return Y.meldung(); };
+          const knopf = t => { const k = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent.startsWith(t)); if (!k) throw new Error('Knopf fehlt: ' + t); k.click(); return Y.meldung(); };
           Y.Q.gewahrsam = null; Y.Q.drin = null; const tag = Math.floor(W.uhr.t / 86400); W.uhr.t = tag * 86400 + 12 * 3600;
           O.zum = knopf('Zum nächsten Waffenhändler'); __schritt(1 / 30, 2); knopf('200 DM bar dazu'); O.kauf = knopf('Kaufen: Granate'); O.g0 = Y.I ? Y.I.gewicht() : null; O.ent = knopf('Entwickler: je 4 Stück'); O.g1 = Y.I ? Y.I.gewicht() : null;
           // Lauf 10: mit der Probe Ermittlung (C10) ist die Granate in der Hand verdächtig – Leute reagieren darauf; erst melden lassen, dann das Ziel stellen (es reagiert nicht mehr), damit der Treffer nach 3 s gemessen wird

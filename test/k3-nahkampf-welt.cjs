@@ -27,7 +27,7 @@ const SOLL = { faust: 8, baseball: 21, messer: 10, leben: 100, alt: 40, gegner: 
     else {
       await p.evaluate(SOLL => {
         const X = window.__nahkampf(), K = X.K, F = X.F, L = X.L, G = X.G;
-        const knopf = t => { const k = [...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent.startsWith(t)); if (!k) throw new Error('Knopf fehlt: ' + t); k.click(); };
+        const knopf = t => { const k = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent.startsWith(t)); if (!k) throw new Error('Knopf fehlt: ' + t); k.click(); };
         const takt = w => __schritt(1 / 30, Math.round(SOLL.takt[w] * 30) + 1);
         window.__nt = {
           knopf, takt,

@@ -36647,15 +36647,70 @@
     },
     {
      "nr": 3,
-     "text": "UI-System bauen und prüfen",
-     "status": "offen",
-     "fehlt": "wartet auf Okay"
+     "text": "UI-System bauen und prüfen (Fenster mit Reitern, Zettel und Knöpfe der Proben, Taste U, HUD-Zonen reserviert)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ui-welt.txt",
+       "enthaelt": [
+        "UI-WELT: ok",
+        "U1 1280×720: 53 Überlappungen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "dist/der-block-karte3-probe-ausbau.html",
+       "enthaelt": [
+        "uiFenster",
+        "data-ui-reiter"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "sha1sum dist/der-block-karte3.html",
+       "erwartet": [
+        "^3af4500c"
+       ]
+      }
+     ]
     }
    ],
    "bauzettel": "docs/plan/bauzettel-ui-system.md",
-   "status": "teilweise",
-   "fehlt": "Bau wartet auf Okay",
-   "deutung": "Vorrang vor dem Aufräumen (Auftrag 2026-12-02-1743-aufraeumen bleibt eingetragen, nicht gebaut)."
+   "status": "erfüllt",
+   "deutung": "Gebaut 18:53–19:51: tools/ui_system.js, Einbau in welt3.py (nur Proben); Überlappungen 53 → 0 und 35 → 0; 26 von 26 vorher grünen Welttests grün, Ladetest ok (130 neue Punkte); 29 Welttests suchen Knöpfe jetzt auch im Fenster (gleiche Bedingung).",
+   "okay": {
+    "wortlaut": "Okay, so bauen (Vorschlag)",
+    "zeit": "02.12.2026, 18:53",
+    "zu": "docs/plan/bauzettel-ui-system.md"
+   },
+   "system": "spielstand",
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Zusammenführen erst, wenn alle vier Sperren auf „fertig“ stehen (spätestens 30.11., 12:00).",
+     "regel": "Alle fünf Sperren stehen seit 30.11. auf „fertig“ – Zusammenführen ist frei; gemeinsame Dateien nur an den AUSBAU-x-Stellen, Hauptspieldatei byte-gleich, fahren.js und welt_motor.html gesperrt (unverändert lassen)."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "**Eine Wahrheit:** Jede Tatsache steht an genau einer Stelle (Karte, Plätze, Ereignisse). Gezeichnet und gerechnet wird aus derselben Quelle.",
+     "regel": "Nach dem Merge Daten von D als ganze Kette neu bauen, damit alle Kerne dieselben Läden und Orte lesen; nichts von Hand mischen."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**Messen statt glauben:** jede Engstelle durchfahren lassen, jedes Ziel anlaufen lassen, jede Nachtansicht an mehreren Stellen ansehen.",
+     "regel": "Jede Spur gilt erst als zusammengeführt, wenn ihre Tests auf dem gemeinsamen Stand laufen und die Probe im Ladetest lädt."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Das Zusammenführen bringt keine neue Bauregel; ein zweiter Prüfer ist dafür nicht vorgeschrieben (kein Feld neue_regel)."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: alle .zettel-Elemente der gemeinsamen Probe (Klasse, Kennung, Lage), Motor-Zettel mit 8 Kennungen; Bildschirmgrößen 1280×720 und 1920×1080.",
+    "f2": "Annahmen im Bauzettel (Taste U frei, Motor-Kennungen, Klasse zettel überall) – geprüft 02.12.",
+    "f3": "Ursache: jede Probe wählt feste Pixel-Lage für sich allein; keine gemeinsame Verwaltung (welt_motor.html Z. 6 nur position:fixed). Kein Fehler einzelner Proben.",
+    "f4": "test/k3-ui-welt.cjs vor dem Bau; Ausgangswert: Überlappungen der jetzigen Gesamtprobe; Gegenprobe: alte Probe ohne UI-System rot.",
+    "f5": "Bild: Gesamtprobe, rechts ein Fenster mit Reitern, sonst nur die Motor-Zettel.",
+    "f6": "Ein Commit für Prüfung, einer für das System; nicht angefasst: Kerne, Probe-Dateien, Motor, Hauptspieldatei."
+   }
   }
  ]
 }

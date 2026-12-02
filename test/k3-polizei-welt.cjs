@@ -32,7 +32,7 @@ const ROOT = path.join(__dirname, '..');
           return { meldungen: P.meldungen.slice(m0).map(m => m.quelle), stufe: P.fahndung.stufe, einsatz: P.einheiten.filter(u => u.zustand === 'einsatz').length, melder: P.melder.size, zettel: z && z.style.display === 'block' ? z.textContent.slice(0, 260) : null }; }, kiosk[0]);
         console.log('Kiosk:', JSON.stringify(r));
         if (!r.meldungen.includes('laden') || r.stufe < 1 || r.einsatz < 1 || !r.zettel || !/Stufe 1/.test(r.zettel)) f.push('Kiosk: ' + JSON.stringify(r));
-        await p.evaluate(() => [...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent === 'Streife hierher (hält 30 m vor dir)').click());
+        await p.evaluate(() => [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent === 'Streife hierher (hält 30 m vor dir)').click());
         await p.waitForTimeout(2500); const gz = await p.evaluate(() => [window.__polizei().gezeichnet(), window.__polizei().zellen(), window.__polizei().meldung()]); console.log('Marken gezeichnet:', JSON.stringify(gz)); if (!(gz[0] > 0) || !(gz[1] > 0)) f.push('Marken oder Zellen nicht gezeichnet ' + JSON.stringify(gz));
         await p.screenshot({ path: 'polizei_probe_kiosk.png' });
       }

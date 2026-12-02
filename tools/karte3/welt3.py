@@ -1631,6 +1631,12 @@ if GELD_PROBE:                                                          # Zeiche
 # AUSBAU-E Anfang: Kern und Motor-Haken der Innenräume (nur INNEN=1)
 if os.environ.get('INNEN') == '1': html = _IP.html(html)
 # AUSBAU-E Ende
+# AUSBAU-GESAMT Anfang: UI-System (Auftrag 2026-12-02-1746-ui, Bauzettel docs/plan/bauzettel-ui-system.md) – nur in Probe-Dateien (Probe-Code oder INNEN=1),
+# sammelt alle Zettel der Proben in ein Entwickler-Fenster mit Reitern; die Hauptspieldatei bleibt byte-gleich
+if GELD_PROBE or os.environ.get('INNEN') == '1':
+    assert html.count('</script></body></html>') >= 1, 'UI-System: Ende der Seite nicht gefunden'
+    _k = html.rindex('</script></body></html>'); html = html[:_k] + '</script><script>' + open('tools/ui_system.js').read() + html[_k:]
+# AUSBAU-GESAMT Ende
 html = html.replace('__MB__', '%.1f' % (len(html.encode()) / 1e6))
 AUS = os.environ.get('AUS') or 'dist/der-block-karte3.html'
 os.makedirs('dist', exist_ok=True); open(AUS, 'w').write(html)

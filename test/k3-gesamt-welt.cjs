@@ -33,7 +33,7 @@ const ROOT = path.join(__dirname, '..');
       if (pr.summe !== pn.summe || pr.runden !== pn.runden || pr.ereignisse !== pn.ereignisse) f.push('Probelauf Seite ≠ Node');
       const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k]).filter(o => o[1].startsWith('Test: Gesamt')));
       console.log('Sprungpunkte:', t.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (t.length !== 5 || t.some(x => x[2] !== 'Neu zum Testen')) f.push('Sprungpunkte „Test: Gesamt – …“ fehlen');
-      const knopf = (txt) => p.evaluate((txt) => { const e = [...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent.startsWith(txt)); if (!e) return 'Knopf fehlt: ' + txt; e.click(); return 'ok'; }, txt);
+      const knopf = (txt) => p.evaluate((txt) => { const e = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent.startsWith(txt)); if (!e) return 'Knopf fehlt: ' + txt; e.click(); return 'ok'; }, txt);
       for (const [i, name] of t) {
         await p.evaluate((i) => { __sprung(i); __k3().W.uhr.stelle(14, 0); __schritt(0.05, 6); }, i);
         if (/Markt \(alles/.test(name)) {

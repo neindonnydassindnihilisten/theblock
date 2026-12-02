@@ -28,7 +28,7 @@ const ROOT = path.join(__dirname, '..');
       if (pr.summe !== pn.summe || !pr.ein || !pr.vor || !pr.vor.ok) f.push('Probelauf Seite ' + pr.summe + ' ≠ Node ' + pn.summe + ' oder nicht eingestiegen/vorgespult');
       const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k]).filter(o => o[1].startsWith('Test: Straßenbahn')));
       console.log('Sprungpunkte:', t.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (t.length !== 3 || t.some(x => x[2] !== 'Neu zum Testen')) f.push('Sprungpunkte „Test: Straßenbahn – …“ fehlen');
-      const knopf = (txt) => p.evaluate((txt) => { const e = [...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent.startsWith(txt)); if (!e) return 'Knopf fehlt: ' + txt; e.click(); return window.__strassenbahn().meldung(); }, txt);
+      const knopf = (txt) => p.evaluate((txt) => { const e = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent.startsWith(txt)); if (!e) return 'Knopf fehlt: ' + txt; e.click(); return window.__strassenbahn().meldung(); }, txt);
       const GLEIS = new Set(TD.gleis.nord.concat(TD.gleis.sued).map(r => 'S' + r + '_0').concat(TD.linien[0].wege.flat().map(b => 'B' + b)));
       // bis eine Bahn an Halt id steht (vorher „hierher“)
       const warte = (id) => p.evaluate((id) => { const H = window.__strassenbahn(), S = H.S, h = S.halte.get(id); S.hierher(id);

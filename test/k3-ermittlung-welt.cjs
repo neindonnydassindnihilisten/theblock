@@ -24,7 +24,7 @@ const SOLL = { laden_s: 3, kontrolle_s: 10 };
       if (rc.length === 2) {
         await p.evaluate(i => __sprung(i), rc[0][0]); await p.waitForTimeout(800);
         const a = await p.evaluate(SOLL => { const X = window.__ermittlung(), E = X.E, W = X.W, O = {};
-          const knopf = t => { const k = [...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent.startsWith(t)); if (!k) throw new Error('Knopf fehlt: ' + t); k.click(); return X.meldung(); };
+          const knopf = t => { const k = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent.startsWith(t)); if (!k) throw new Error('Knopf fehlt: ' + t); k.click(); return X.meldung(); };
           X.Q.gewahrsam = null; X.Q.drin = null; if (typeof imAuto !== 'undefined') imAuto = null; __schritt(1 / 30, 2);
           O.zum = knopf('Entwickler: zum Kiosk'); __schritt(1 / 30, 2); O.s0 = [W.spieler.x, W.spieler.y];
           O.auf = knopf('Entwickler: Sturmhaube geben und aufsetzen'); O.vermummt = X.I.vermummt();

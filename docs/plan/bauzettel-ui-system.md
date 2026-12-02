@@ -22,6 +22,15 @@ Jede Probe-Datei der Spuren baut ihren eigenen Zettel und setzt ihn mit fester P
    - **rechts darunter:** das Entwickler-Fenster
    Die Zonen stehen als Tabelle in `ui_system.js` und hier. Später setzt sich jedes HUD-Element in seine Zone, statt eigene Pixel zu wählen.
 
+### Nachtrag beim Bau (02.12.2026, nach dem ersten Lauf der Prüfung)
+- Annahme 2 war unvollständig: Auch das H-Menü (`dev`) ist ein Motor-Zettel. Die Prüfung ist korrigiert.
+- **Zweiter Teil der Ursache, gemessen:** Die Proben hängen 44 Knopf-Blöcke (rund 400 Knöpfe, je mit Überschrift „… (Probe)“) ins H-Menü (`#devknoepfe`). Die bleiben auch zugeklappt sichtbar, dadurch ist das Menü rund 11 000 px hoch (die rechte Knopfspalte auf dem Bildschirmfoto).
+- **Lösung im selben System:** Jeder Reiter zeigt den Zettel **und** den Knopf-Block seines Systems, über die Überschrift zugeordnet. Ein Block ohne passenden Zettel bekommt einen eigenen Reiter. Im H-Menü bleiben Wagenwahl, „Auto hierher“, Vorführung und Sprungpunkte.
+- Dafür kam vor dem Umbau die Prüfung U7 dazu: Das H-Menü passt auf den Bildschirm, und alle Blöcke stecken im Fenster.
+
+- **Nach dem Umbau gemessen:** 30 Welttests suchten die Knöpfe ihrer Probe fest unter `#devknoepfe` (44 Stellen mit `button`, eine mit `select` bei Taxi). Kein einziger Probe-Code tut das. Der Suchort der Tests ist jetzt erweitert: `'#devknoepfe button, #uiFenster .ui-inhalt button'`. Gesucht werden dieselben Knöpfe mit derselben Bedingung, nur am neuen Ort. Das ist keine Lockerung (F56).
+- **Selbst gefunden, offen:** Die Reiter-Zuordnung über die Überschrift greift einmal daneben, „Straßenrennen (Probe)“ steht zweimal. 17 Zettel sind beim Laden leer und stehen in der Gruppe „Noch ohne Inhalt“.
+
 ## 2. Was nicht gebaut wird
 - Kein Spiel-HUD (Geld, Uhr, Leben, Fahndung, Minikarte). Das kommt später mit eigenen Design-Fragen.
 - Kein neues Aussehen: Die Zettel behalten ihre Schrift und Farbe. Namen und Texte bleiben Platzhalter.

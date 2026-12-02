@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 92, 02.12.2026, 16:14; Kopfteil Zusammenführen, Rest Fassung 90)
+# THE BLOCK – Übergabe (Fassung 93, 02.12.2026, 19:51; Kopfteil Zusammenführen und UI, Rest Fassung 90)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F64), `docs/plan/entscheidungen.md`.
 
@@ -14,6 +14,12 @@
   1b. Nach dem Klonen `git fetch --depth=50 origin claude/karte3` – im flachen Klon (nur ein Commit) zählt die Okay-Sperre der Abnahme alle Dateien als geändert (`tools/abnahme.py` Z. 49; Entscheidung 21:58).
   2. `python3 tools/abnahme.py` (muss ohne Fehler laufen)
   3. `python3 tools/regelcheck.py vollstaendig`
+
+## Zuerst (02.12.2026, 19:51): UI-System gebaut – Auftrag 2026-12-02-1746-ui (17:46, Okay 18:53)
+- Meldung des Projektinhabers: Zettel und Knöpfe aller Proben lagen übereinander. Jetzt steckt alles in **einem Entwickler-Fenster mit Reitern** rechts (`tools/ui_system.js`, eingebaut von `welt3.py`, nur in Proben): je System ein Reiter mit Zettel und Knöpfen, nach Spur geordnet, Taste U klappt zu und auf. Im H-Menü bleiben Wagenwahl, „Auto hierher“, Vorführung und Sprungpunkte. HUD-Zonen sind reserviert (`zonen()`), nichts davon gebaut.
+- Prüfung `test/k3-ui-welt.cjs` (U1–U7, Beleg `art/karte3/ui-welt.txt`): Überlappungen 53 → 0. Neue Probe-Zettel brauchen keine eigene Lage mehr, das Fenster sammelt sie ein. Neue Knöpfe gehören als Block mit Überschrift „… (Probe)“ ins H-Menü, auch sie sammelt das Fenster ein. Welttests suchen Knöpfe unter `#devknoepfe button, #uiFenster .ui-inhalt button`.
+- Danach (Auswahl des Projektinhabers): Aufräumen – Auftrag 2026-12-02-1743-aufraeumen (17:43): Knopf „Wagen heil“, Wächter auf den Gesamtstand, eine Zeile Innenräume, Testzahlen an die Daten von D. Eingetragen, noch nicht gebaut; der Bauzettel fehlt noch.
+- Offen am UI: „Straßenrennen (Probe)“ steht als Reiter doppelt; 17 Zettel sind beim Laden leer (Gruppe „Noch ohne Inhalt“).
 
 ## Zuerst (02.12.2026, 16:14): Ausbau-Spuren A–E zusammengeführt – Auftrag 2026-12-02-1335-gesamt (eingetragen 13:35, Okay 13:41)
 - Zweig `claude/ausbau-gesamt` enthält alle fünf Spuren; gemeinsame Probe `dist/der-block-karte3-probe-ausbau.html` (alle Systeme, Fahrdynamik Fassung 8, Ladetest ok). Hauptspieldatei byte-gleich.

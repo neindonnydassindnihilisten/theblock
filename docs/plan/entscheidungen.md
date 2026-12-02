@@ -1877,3 +1877,6 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 
 ## 02.12.2026, 16:14 – Ausbau-Spuren zusammengeführt (Auftrag 2026-12-02-1335-gesamt)
 - Fünf Spuren in `claude/ausbau-gesamt`, gemeinsame Probe `dist/der-block-karte3-probe-ausbau.html`; Wächter-Prüfungen der Spuren bleiben rot (nicht gelockert, F56) und stehen mit Ursache in `uebergabe-ausbau.md`; „Neu zum Testen“ der gemeinsamen Probe: alle Spuren, je Spur ein Kopfpunkt zuerst (Block AUSBAU-GESAMT in welt3.py, sonst byte-gleich).
+
+## 02.12.2026, 19:19 – UI-System: Entwickler-Fenster mit Reitern (Auftrag 2026-12-02-1746-ui, Okay 18:53)
+- Alle Zettel und Knopf-Blöcke der Proben in einem Fenster rechts, je System ein Reiter (Zettel und Knöpfe zusammen), nach Spur geordnet, Taste U; im H-Menü bleiben Wagenwahl, „Auto hierher“, Vorführung, Sprungpunkte. Zonen fürs HUD reserviert (`tools/ui_system.js`, `zonen()`), nichts davon gebaut. Nur in Proben, Hauptspieldatei byte-gleich. Messung: Überlappungen 53 → 0 (1280×720), 35 → 0 (1920×1080).

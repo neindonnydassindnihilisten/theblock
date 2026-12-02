@@ -14,7 +14,7 @@ const ROOT = path.join(__dirname, '..');
   try { await p.waitForFunction('window.__fertig||window.__fehler', null, { timeout: 150000 }) } catch (e) { f.push('lädt nicht in 150 s') }
   const fehler = await p.evaluate(() => window.__fehler || null); if (fehler) f.push('__fehler: ' + fehler);
   console.log('Datei:', datei, (fs.statSync(datei).size / 1e6).toFixed(2), 'MB');
-  const knopf = t => p.evaluate(t => { const k = [...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent === t); if (!k) return false; k.click(); return true; }, t);
+  const knopf = t => p.evaluate(t => { const k = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent === t); if (!k) return false; k.click(); return true; }, t);
   if (!f.length) {
     if (!(await p.evaluate(() => !!(window.__polizei2 && window.__polizei2())))) f.push('POLIZEI II fehlt in der Seite (window.__polizei2)');
     else {

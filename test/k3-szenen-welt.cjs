@@ -23,7 +23,7 @@ const SOLL = { dauer: 30 };
       if (rc.length === 2) {
         await p.evaluate(i => __sprung(i), rc[0][0]); await p.waitForTimeout(800);
         const a = await p.evaluate(SOLL => { const X = window.__szenen(), Z = X.Z, nk = window.__nahkampf(), F = nk.F, N = nk.N, O = {};
-          const knopf = t => { const k = [...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent.startsWith(t)); if (!k) throw new Error('Knopf fehlt: ' + t); k.click(); };
+          const knopf = t => { const k = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent.startsWith(t)); if (!k) throw new Error('Knopf fehlt: ' + t); k.click(); };
           nk.Q.gewahrsam = null; nk.Q.drin = null; if (typeof imAuto !== 'undefined') imAuto = null; for (const m of [...F.leute]) F.entferne(m, 'test'); __schritt(1 / 30, 2);
           const m1 = nk.stelle_hin(), m2 = F.neu(m1.e, Math.max(0, m1.s - 2), m1.vor); m2.v = m1.v; m2.seite = m1.seite; for (const m of [m1, m2]) m.npc = { gruppe: 'Normale', frau: false, alter: 'mittel', angst: 50, jaehzorn: 50, gesetz: 50 }; N.r.clear(); __schritt(1 / 30, 2);
           O.abstand = Math.hypot(F.lage(m1).x - F.lage(m2).x, F.lage(m1).y - F.lage(m2).y);

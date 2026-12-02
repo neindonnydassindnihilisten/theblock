@@ -24,7 +24,7 @@ const SOLL = { takt: 1.2, schaden: 3, schlag: -5, feind: 1 };   // schaden 3 sei
       if (rc.length === 2) {
         await p.evaluate(i => __sprung(i), rc[0][0]); await p.waitForTimeout(800);
         const a = await p.evaluate(SOLL => { const X = window.__crews(), C = X.C, nk = window.__nahkampf(), F = nk.F, Q = nk.Q, O = {};
-          const knopf = t => { const k = [...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent.startsWith(t)); if (!k) throw new Error('Knopf fehlt: ' + t); k.click(); };
+          const knopf = t => { const k = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent.startsWith(t)); if (!k) throw new Error('Knopf fehlt: ' + t); k.click(); };
           Q.gewahrsam = null; Q.drin = null; if (typeof imAuto !== 'undefined') imAuto = null; nk.L.leben = 100; for (const m of [...F.leute]) F.entferne(m, 'test'); __schritt(1 / 30, 2);
           nk.K.waehle('faust'); const m = nk.stelle_hin(); m.npc = { gruppe: 'Normale', frau: false, alter: 'mittel', angst: 50, jaehzorn: 50, gesetz: 50 }; m.v = 0; C.nimm_auf(m, 'meile', false); __schritt(1 / 30, 2);
           O.mitglied = !!C.mitglied(m);

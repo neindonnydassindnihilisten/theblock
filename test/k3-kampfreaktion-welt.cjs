@@ -24,7 +24,7 @@ const SOLL = { takt: 1.5, ab_stufe: 2 };
       if (rc.length === 2) {
         await p.evaluate(i => __sprung(i), rc[0][0]); await p.waitForTimeout(800);
         const a = await p.evaluate(SOLL => { const X = window.__kampfreaktion(), R = X.R, nk = window.__nahkampf(), sc = window.__schuss(), F = nk.F, Q = nk.Q, O = {};
-          const knopf = t => { const k = [...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent.startsWith(t)); if (!k) throw new Error('Knopf fehlt: ' + t); k.click(); };
+          const knopf = t => { const k = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent.startsWith(t)); if (!k) throw new Error('Knopf fehlt: ' + t); k.click(); };
           Q.gewahrsam = null; Q.drin = null; if (typeof imAuto !== 'undefined') imAuto = null; nk.L.leben = 100; for (const m of [...F.leute]) F.entferne(m, 'test'); __schritt(1 / 30, 2);
           O.arten = ['koerperverletzung', 'schuesse', 'toetung'].map(a => !!(window.K3.Npc3.ARTEN[a] && window.K3.Polizei3.REGELN.schwere[a]));
           const z0 = Object.assign({}, R.z); nk.K.waehle('faust'); const m = nk.stelle_hin(); m.npc = { gruppe: 'Normale', frau: false, alter: 'mittel', angst: 100, jaehzorn: 0, gesetz: 50 }; nk.tritt_an(m);

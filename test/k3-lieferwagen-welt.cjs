@@ -29,7 +29,7 @@ const ROOT = path.join(__dirname, '..');
         const r = await p.evaluate((i) => {
           __sprung(i); __schritt(0.05, 6); window.__wirtschaftZeichne();
           const H = window.__lieferwagen(), L = window.__wirtschaft().hier(); if (!L) return { fehler: 'kein Laden am Sprungpunkt' };
-          [...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent.startsWith('Lieferung hierher')).click();
+          [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent.startsWith('Lieferung hierher')).click();
           window.__lwTest = { L, z: [], g: null, erschienen: null };
           return { laden: L.id, art: L.art };
         }, i);

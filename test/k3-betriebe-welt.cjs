@@ -21,7 +21,7 @@ const ROOT = path.join(__dirname, '..');
       console.log('Probelauf Seite:', JSON.stringify(pr), '· Node:', PL.summe); if (pr.summe !== PL.summe || pr.fehler) f.push('Prüfsumme Seite ' + pr.summe + ' ≠ Node ' + PL.summe);
       const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k]).filter(o => o[1].startsWith('Test: Betriebe')));
       console.log('Sprungpunkte:', t.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (t.length !== 3 || t.some(x => x[2] !== 'Neu zum Testen')) f.push('Sprungpunkte „Test: Betriebe – …“ fehlen');
-      const knopf = t => `[...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent === ${JSON.stringify(t)}).click()`;
+      const knopf = t => `[...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent === ${JSON.stringify(t)}).click()`;
       for (const [i, name] of t) {
         const r = await p.evaluate(([i, kn]) => { __sprung(i); __schritt(0.05, 6); window.__wirtschaftZeichne(); window.__betriebeZeichne(); const H = window.__wirtschaft().hier(), z = document.getElementById('bzettel');
           return { laden: H && H.id, art: H && H.art, zettel: z && z.style.display === 'block' ? z.textContent.slice(0, 200) : null }; }, [i]);

@@ -22,7 +22,7 @@ const ROOT = path.join(__dirname, '..');
       if (rc.length === 2) {
         await p.evaluate(i => __sprung(i), rc[0][0]); await p.waitForTimeout(800);
         const a = await p.evaluate(() => { const X = window.__inventar(), I = X.I, W = X.W, O = {};
-          const knopf = t => { const k = [...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent.startsWith(t)); if (!k) throw new Error('Knopf fehlt: ' + t); k.click(); return X.meldung(); };
+          const knopf = t => { const k = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent.startsWith(t)); if (!k) throw new Error('Knopf fehlt: ' + t); k.click(); return X.meldung(); };
           X.Q.gewahrsam = null; X.Q.drin = null; if (typeof imAuto !== 'undefined') imAuto = null;
           const tag = Math.floor(W.uhr.t / 86400); W.uhr.t = tag * 86400 + 10 * 3600;   // Tag 0 ist ein Werktag: 10 Uhr, der Baumarkt hat offen
           knopf('zum Baumarkt-Eingang'); __schritt(1 / 30, 2);

@@ -20,13 +20,13 @@ async function pruefe(datei) {
   const p = await b.newPage({ viewport: { width: 960, height: 600 } }); p.on('pageerror', e => f.push(e.message)); p.on('console', m => { if (m.type() === 'error') f.push('console: ' + m.text()); });
   await p.goto('file://' + datei + '?uhr=12');
   try { await p.waitForFunction('window.__fertig||window.__fehler', null, { timeout: 180000 }); } catch (e) { f.push('lädt nicht in 180 s'); }
-  const k = await p.evaluate(S => { const v = window.__rennen && window.__rennen(); const tx = [...document.querySelectorAll('#devknoepfe button')].map(x => x.textContent);
+  const k = await p.evaluate(S => { const v = window.__rennen && window.__rennen(); const tx = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].map(x => x.textContent);
     return { probe: !!v, kern: !!(window.K3 && window.K3.Rennen3), system: !!(v && v.W.systeme.some(e => e.name === 'rennen' && e.stufe === 'folgen')), knoepfe: S.knoepfe.filter(n => tx.some(t => t.startsWith(n))).length }; }, SOLL);
   if (!k.kern) f.push('Kern Rennen fehlt'); if (!k.probe) f.push('Probe Rennen fehlt'); if (!k.system) f.push('kein System „rennen“ in „folgen“');
   if (k.knoepfe !== SOLL.knoepfe.length) f.push('Knöpfe fehlen (' + k.knoepfe + ' von ' + SOLL.knoepfe.length + ')');
   const o = await p.evaluate(n => { const i = D.orte.findIndex(q => q.n === n); return i < 0 ? null : { i, k: D.orte[i].k, soll: (D.orte[i].soll || '').length }; }, SOLL.ort);
   if (!o) f.push('Sprungpunkt fehlt: ' + SOLL.ort); else if (o.k !== SOLL.gruppe || o.soll < 100) f.push('Sprungpunkt nicht in „' + SOLL.gruppe + '“ oder ohne Text');
-  const klick = n => p.evaluate(n => { const x = [...document.querySelectorAll('#devknoepfe button')].find(e => e.textContent.startsWith(n)); if (x) x.click(); return !!x; }, n);
+  const klick = n => p.evaluate(n => { const x = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(e => e.textContent.startsWith(n)); if (x) x.click(); return !!x; }, n);
   if (k.probe && o) {
     await p.evaluate(o => { sprung(o.i); __kam.modus = 1; for (let s = 0; s < 15; s++) __schritt(1 / 30, 1); imAuto = karren[0]; if (imAuto.fz) FZ.schalte(imAuto.fz, 1); for (let s = 0; s < 5; s++) __schritt(1 / 30, 1); }, o);
     await klick('Probe: Uhr auf 23 Uhr'); await klick('Probe: +1 000 DM schwarz');

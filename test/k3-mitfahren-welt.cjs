@@ -27,7 +27,7 @@ const ROOT = path.join(__dirname, '..');
       if (pr.summe !== pn.summe || !pr.ein || !pr.vor || !pr.vor.ok) f.push('Probelauf Seite ' + pr.summe + ' ≠ Node ' + pn.summe + ' oder nicht eingestiegen/vorgespult');
       const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k]).filter(o => o[1].startsWith('Test: Mitfahren')));
       console.log('Sprungpunkte:', t.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (t.length !== 2 || t.some(x => x[2] !== 'Neu zum Testen')) f.push('Sprungpunkte „Test: Mitfahren – …“ fehlen');
-      const knopf = (txt) => p.evaluate((txt) => { const e = [...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent.startsWith(txt)); if (!e) return 'Knopf fehlt: ' + txt; e.click(); return window.__mitfahren().meldung(); }, txt);
+      const knopf = (txt) => p.evaluate((txt) => { const e = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent.startsWith(txt)); if (!e) return 'Knopf fehlt: ' + txt; e.click(); return window.__mitfahren().meldung(); }, txt);
       // bis ein Bus am Halt des Sprungpunkts steht (Bus vorher „hierher“ geholt)
       const warte_bus = () => p.evaluate(() => { const H = window.__mitfahren(), O = H.O, h = O.halt_bei(H.W.spieler.x, H.W.spieler.y, 12); if (!h) return { fehler: 'keine Haltestelle' };
         O.hierher(h.id); for (let k = 0; k < 30 * 200; k++) { __schritt(1 / 30, 1); const b = H.M.bus_am(h); if (b) return { halt: h.id, bus: b.id, t: H.W.uhr.t }; } return { fehler: 'kein Bus kam an ' + h.id }; });

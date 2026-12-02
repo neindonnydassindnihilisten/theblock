@@ -21,7 +21,7 @@ const ROOT = path.join(__dirname, '..');
       console.log('Probelauf Seite:', JSON.stringify(pr), '· Node:', PL.summe); if (pr.summe !== PL.summe) f.push('Prüfsumme Seite ' + pr.summe + ' ≠ Node ' + PL.summe);
       const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k]).filter(o => o[1].startsWith('Test: Leute II')));
       console.log('Sprungpunkte:', t.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (t.length !== 2 || t.some(x => x[2] !== 'Neu zum Testen')) f.push('Sprungpunkte „Test: Leute II – …“ fehlen (' + t.length + ')');
-      const knopf = t => `[...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent === ${JSON.stringify(t)}).click()`;
+      const knopf = t => `[...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent === ${JSON.stringify(t)}).click()`;
       const markt = t.find(x => x[1].includes('Markt')), gruen = t.find(x => x[1].includes('Grün'));
       if (markt) {
         const r = await p.evaluate(([i, k1, k2, k3]) => { __sprung(i); const X = window.__npc2(); __schritt(0.05, 60);

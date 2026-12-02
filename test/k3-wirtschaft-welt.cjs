@@ -29,13 +29,13 @@ const ROOT = path.join(__dirname, '..');
         console.log(name + ':', JSON.stringify(r)); if (!r.zettel || !name.toLowerCase().includes(r.art)) f.push(name + ': kein Laden-Zettel oder falscher Laden (' + r.art + ')');
       }
       const m = await p.evaluate(() => { const H = window.__wirtschaft(), L = H.hier(), x = L.ware[0], p0 = H.w.preis(L, 0);
-        [...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent === 'Lager dieses Ladens leeren').click(); const p1 = H.w.preis(L, 0);
-        [...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent === '1 Spieltag vorspulen').click(); for (let k = 0; k < 4; k++) __schritt(0.05, 2);
+        [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent === 'Lager dieses Ladens leeren').click(); const p1 = H.w.preis(L, 0);
+        [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent === '1 Spieltag vorspulen').click(); for (let k = 0; k < 4; k++) __schritt(0.05, 2);
         H.W.uhr.t += 86400; for (let k = 0; k < 4; k++) __schritt(0.05, 2);
         return { laden: L.id, p0, p1, bestand: x.bestand, soll: x.soll, geliefert: H.w.z.geliefert, pruefe: H.w.pruefe(), geld: H.g.pruefe() }; });
       console.log('Mangel und Lieferung:', JSON.stringify(m));
       if (m.p1 !== Math.round(m.p0 * 1.3) || !(m.bestand > 0) || Object.values(m.pruefe).some(x => x) || Object.values(m.geld).some(x => x)) f.push('Mangel/Lieferung falsch: ' + JSON.stringify(m));
-      await p.evaluate(() => { [...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent === 'Stadt-Kennzahlen').click(); window.__wirtschaftZeichne(); });
+      await p.evaluate(() => { [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent === 'Stadt-Kennzahlen').click(); window.__wirtschaftZeichne(); });
       await p.screenshot({ path: 'wirtschaft_probe.png' });
     }
   }

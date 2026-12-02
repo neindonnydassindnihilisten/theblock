@@ -39,7 +39,7 @@ const ROOT = path.join(__dirname, '..');
         const r = await p.evaluate((i) => {
           __sprung(i); __k3().W.uhr.stelle(14, 0); __schritt(0.05, 6); window.__oepnvZeichne();
           const H = window.__oepnv(), O = H.O, h = O.halt_bei(H.W.spieler.x, H.W.spieler.y, 12); if (!h) return { fehler: 'keine Haltestelle am Sprungpunkt' };
-          const knopf = t => [...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent.startsWith(t));
+          const knopf = t => [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent.startsWith(t));
           const s0 = O.scheine; knopf('Fahrschein kaufen').click(); const schein = O.scheine - s0;
           knopf('Nächster Bus hierher').click();
           window.__oeTest = { h, z: [], erschienen: null, an: null, ab: null };

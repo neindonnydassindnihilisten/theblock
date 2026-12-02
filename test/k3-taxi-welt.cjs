@@ -27,7 +27,7 @@ const ROOT = path.join(__dirname, '..');
       if (pr.summe !== pn.summe || !pr.ein || !pr.los || !pr.vor) f.push('Probelauf Seite ' + pr.summe + ' ≠ Node ' + pn.summe + ' oder nicht eingestiegen/losgefahren/vorgespult');
       const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k]).filter(o => o[1].startsWith('Test: Taxi')));
       console.log('Sprungpunkte:', t.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (t.length !== 3 || t.some(x => x[2] !== 'Neu zum Testen')) f.push('Sprungpunkte „Test: Taxi – …“ fehlen');
-      const knopf = (txt) => p.evaluate((txt) => { const e = [...document.querySelectorAll('#devknoepfe button')].find(b => b.textContent.startsWith(txt)); if (!e) return 'Knopf fehlt: ' + txt; e.click(); return window.__taxi().meldung(); }, txt);
+      const knopf = (txt) => p.evaluate((txt) => { const e = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent.startsWith(txt)); if (!e) return 'Knopf fehlt: ' + txt; e.click(); return window.__taxi().meldung(); }, txt);
       const sprung = name => p.evaluate((n) => { const i = D.orte.findIndex(o => o.n === n); __sprung(i); __k3().W.uhr.stelle(14, 0); __schritt(0.05, 6); return i; }, name);
       // ---- Stand am Bahnhof: einsteigen, echt mitfahren, vorspulen ----
       await sprung('Test: Taxi – Stand am Bahnhof');
@@ -37,7 +37,7 @@ const ROOT = path.join(__dirname, '..');
       const gz = await p.evaluate(() => window.__taxi().gezeichnet()); if (!gz) f.push('stehende Taxis nicht gezeichnet');
       const m1 = await knopf('Einsteigen (bis 5 m'); console.log('  einsteigen:', m1); if (!/eingestiegen/.test(m1)) f.push('Stand: nicht eingestiegen: ' + m1);
       else {
-        await p.evaluate(() => { const w = [...document.querySelectorAll('#devknoepfe select')].find(x => [...x.options].some(o => o.value === 'V7')); w.value = 'V7'; });
+        await p.evaluate(() => { const w = [...document.querySelectorAll('#devknoepfe select, #uiFenster .ui-inhalt select')].find(x => [...x.options].some(o => o.value === 'V7')); w.value = 'V7'; });
         const m2 = await knopf('Losfahren'); console.log('  losfahren:', m2); if (!/fährt nach/.test(m2)) f.push('Stand: nicht losgefahren: ' + m2);
         const r = await p.evaluate(() => { const H = window.__taxi(), T = H.T, a = T.fahrt && T.fahrt.taxi.a; if (!a) return null; let max_d = 0, weg = 0, alt = null;
           for (let k = 0; k < 30 * 25; k++) { __schritt(1 / 30, 1); if (!T.fahrt || !H.V.autos.includes(a)) break; const q = H.V.koerper(a); max_d = Math.max(max_d, Math.hypot(__sp.x - q.x, __sp.z - q.y)); if (alt) weg += Math.hypot(q.x - alt.x, q.y - alt.y); alt = q; }
