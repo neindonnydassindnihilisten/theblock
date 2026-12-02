@@ -7211,7 +7211,7 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
 // bauzettel-telefon-ab.md Annahme 4); schnell bis +50 % (altes Spiel: deliver und der Kommentar der Preistabelle „schnell bis +50 %“); höchstens 3 Runden je Spieltag für den Spieler (nicht je Kiosk);
 // die Auskunft zählt nichts (Prüfsumme hängt nicht an der Anzeige); Tagesstand im Spielstand (spielstand.js Teil „kurier“).
 // Am Kiosk eine Runde annehmen: 6 Päckchen an Haustüren von Wohnhäusern, der Reihe nach, jedes mit Frist. Übergabe zu Fuß bis 2 m an der Tür oder aus einem stehenden Auto bis 8 m
-// (das alte Spiel erlaubte „alles, was fährt“; 8 m ist der Abstand Bordstein–Tür des Fahrdiensts, telefon.js fahrgast_m). Lohn je Päckchen 12 DM, jedes weitere geschaffte 2 DM mehr
+// (das alte Spiel erlaubte „alles, was fährt“; 8 m ist der Abstand Bordstein–Tür des Fahrdiensts, telefon.js fahrgast_m). Lohn je Päckchen 5 DM, jedes weitere geschaffte 1 DM mehr (seit 02.12.2026, E6; vorher 12 DM und 2 DM)
 // (daten/preise.json „kurier“), sauber, im Augenblick der Übergabe aus dem Topf der Bewohner über die Kasse des Kiosks (die Empfänger zahlen die Zustellung; wie der Lohn in arbeit.js – LA6).
 // Die Runde endet: alle übergeben, Frist verpasst, aufgegeben, Gewahrsam, Festnahme (am Zähler, LA7), Kiosk pleite, andere Tätigkeit.
 // Regeln und Zahlen: entschieden nach Vorschlag, 30.11., kippbar (docs/plan/wahlen-a.md E3–E6). Alles Sichtbare ist Platzhalter. Kein Code aus alt/ (nur Zahlen und Logik).
@@ -7221,7 +7221,7 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
   const TAG = 86400;
   const REGELN = {
     n: 6,                    // Päckchen je Runde (erfahrungen.md 12)
-    je_pf: 1200, mehr_pf: 200,   // 12 DM, jedes weitere geschaffte 2 DM mehr (daten/preise.json „kurier“)
+    je_pf: 500, mehr_pf: 100,    // AUSBAU-GESAMT (Auftrag 2026-12-02-2104-kurier, Entscheidung des Projektinhabers 30.11., E6: „Etwa auf das Doppelte einer Anstellung (rund 200 DM je Stunde)“): 5 DM, jedes weitere 1 DM mehr (vorher 12 DM und 2 DM, gemessen 480 DM/h; daten/preise.json „kurier“)
     schnell: 0.5,            // schnell bis +50 % (altes Spiel: Lohn × (1 + 0,5 × Rest der Frist ÷ Frist))
     art: 'kiosk',            // Arbeitgeber (erfahrungen.md 12 „Kurier vom Kiosk“)
     nah_m: 8,                // so nah an Tür oder Mitte des Kiosks: annehmen (wie Arbeit und Kleinkram)

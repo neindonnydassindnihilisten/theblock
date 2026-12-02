@@ -10,7 +10,7 @@
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..'), DIR = path.join(ROOT, 'src/k3'), A_ = process.argv, MUT = A_.includes('--mutation'), arg = n => A_.includes(n) ? A_[A_.indexOf(n) + 1] : null;
 const KURZ = A_.includes('--kurz') || MUT, log = MUT ? () => {} : console.log;
-const PRUEF = ['GL1 Wege gemessen', 'GL2 sauber langsamer, aber sicherer', 'GL3 Leiter in vernünftiger Spielzeit', 'GL4 kein Weg macht alle anderen überflüssig', 'GL5 Geld aus dem Nichts 0'];
+const PRUEF = ['GL1 Wege gemessen', 'GL2 sauber langsamer, aber sicherer', 'GL3 Leiter in vernünftiger Spielzeit', 'GL4 kein Weg macht alle anderen überflüssig', 'GL5 Geld aus dem Nichts 0', 'GL6 Kurier 150–250 DM je echte Stunde (E6)'];   // GL6: AUSBAU-GESAMT, Auftrag 2026-12-02-2104-kurier (Entscheidung des Projektinhabers 30.11.: „Etwa auf das Doppelte einer Anstellung (rund 200 DM je Stunde)“)
 const H = 3600, TAG = 86400, ECHT_H = 30 * H;   // eine echte Stunde = 30 Spielstunden (fundament.js SPIELSEK_JE_SEK 30)
 const SOLL = {
   // Dauer je Weg in echten Stunden (--kurz: Gegenproben)
@@ -317,6 +317,10 @@ log('  · Varianten (nur gerechnet): ' + JSON.stringify(VARIANTEN));
     const fremd = Object.entries(W.neu).filter(([q]) => q !== 'entwickler' && !(W.name === 'telefon' && q === 'auswaerts')); teil(f, 'GL5:' + W.name + ':neu', !fremd.length, W.name + ': Geld neu für den Spieler ' + JSON.stringify(fremd)); }
   for (const k of ['mietshaus', 'laden']) teil(f, 'GL5:' + k, !(ST[k] && Object.values(ST[k].pruefe).some(v => v)), k + ': ' + JSON.stringify(ST[k] && ST[k].pruefe));
   pruef(PRUEF[4], !f.length, f.length ? 'FEHLER ' + f.join(' · ') : 'geld.pruefe in allen ' + (WEGE.length + 2) + ' Welten 0'); }
+// ---------- GL6 Kurier-Lohn (Auftrag 2026-12-02-2104-kurier, vor dem Bau geschrieben; Ausgangswert Lauf 19: 480 DM/h) ----------
+{ const f = [], K = WEGE.find(W => W.name === 'kurier'), A = WEGE.find(W => W.name === 'arbeit');
+  teil(f, 'GL6:kurier', !!K && K.rate_s >= 150 && K.rate_s <= 250, 'Kurier ' + (K ? K.rate_s.toFixed(0) + ' DM/h sauber' : 'nicht gemessen') + ' statt 150–250 (E6, 30.11.)');
+  pruef(PRUEF[5], !f.length, (f.length ? 'FEHLER ' + f.join(' · ') : 'Kurier ' + K.rate_s.toFixed(0) + ' DM/h sauber') + (A ? ' · Anstellung ' + A.rate_s.toFixed(0) + ' DM/h (Faktor ' + (K ? (K.rate_s / A.rate_s).toFixed(1) : '–') + ')' : '')); }
 
 const gruen = erg.filter(e => e.ok).length;
 const tab = ['| Weg | Klasse | DM je echte Stunde | sauber | schwarz | Ruf/h | Fahndungen/h | Festnahmen/h | Startkapital |', '|---|---|---|---|---|---|---|---|---|',

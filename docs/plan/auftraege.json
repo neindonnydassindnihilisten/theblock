@@ -36769,6 +36769,89 @@
    ],
    "status": "erfüllt",
    "deutung": "Gebaut 20:13–20:45; Hauptspieldatei byte-gleich. Kurier K3/K5 und Taxi T2 bleiben offen (keine festen Zahlen, Folgen der Daten von D)."
+  },
+  {
+   "id": "2026-12-02-2104-kurier",
+   "zeit": "2026-12-02 21:04",
+   "eingetragen": "02.12.2026, 21:04",
+   "wortlaut": "Projektinhaber, 02.12.2026, 21:02: „mach an der stelle weiter, an der es sinnvoll ist.“ – Nächster offener Punkt laut Übergabe des Kollegen: Kurier-Lohn nach der Entscheidung vom 30.11.2026 (07:0x, E6): „Weniger Lohn“ – „Etwa auf das Doppelte einer Anstellung (rund 200 DM je Stunde)“.",
+   "okay": {
+    "wortlaut": "Etwa auf das Doppelte einer Anstellung (rund 200 DM je Stunde)",
+    "zeit": "30.11.2026, 07:0x",
+    "zu": "docs/plan/bauzettel-kurier-lohn.md",
+    "dazu": "„mach an der stelle weiter, an der es sinnvoll ist.“ (02.12.2026, 21:02)"
+   },
+   "system": "spielstand",
+   "bezug": "2026-11-30-1110-ausbau-a",
+   "bauzettel": "docs/plan/bauzettel-kurier-lohn.md",
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Zusammenführen erst, wenn alle vier Sperren auf „fertig“ stehen (spätestens 30.11., 12:00).",
+     "regel": "Alle fünf Sperren stehen seit 30.11. auf „fertig“ – Zusammenführen ist frei; gemeinsame Dateien nur an den AUSBAU-x-Stellen, Hauptspieldatei byte-gleich, fahren.js und welt_motor.html gesperrt (unverändert lassen)."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "**Eine Wahrheit:** Jede Tatsache steht an genau einer Stelle (Karte, Plätze, Ereignisse). Gezeichnet und gerechnet wird aus derselben Quelle.",
+     "regel": "Nach dem Merge Daten von D als ganze Kette neu bauen, damit alle Kerne dieselben Läden und Orte lesen; nichts von Hand mischen."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**Messen statt glauben:** jede Engstelle durchfahren lassen, jedes Ziel anlaufen lassen, jede Nachtansicht an mehreren Stellen ansehen.",
+     "regel": "Jede Spur gilt erst als zusammengeführt, wenn ihre Tests auf dem gemeinsamen Stand laufen und die Probe im Ladetest lädt."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Das Zusammenführen bringt keine neue Bauregel; ein zweiter Prüfer ist dafür nicht vorgeschrieben (kein Feld neue_regel)."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: preise.json kurier {je 12, mehr 2}; REGELN in kurier.js; Geld-Leiter Weg kurier (480 DM/h, Arbeit 98 DM/h, Lauf 19).",
+    "f2": "Annahmen im Bauzettel.",
+    "f3": "Ursache: Lohn aus dem alten Spiel übernommen, mit 3 Runden je Spieltag ergibt das 480 DM/h – fünfmal eine Anstellung.",
+    "f4": "GL6 in test/k3-geldleiter.cjs mit --nur kurier, vor dem Bau rot (Ausgangswert ~480).",
+    "f5": "Im Spiel: Reiter „Ausbau A7a (Probe): Kurier vom Kiosk“, Lohn je Päckchen im Zettel.",
+    "f6": "Ein Commit Prüfung, einer Lohn; nicht angefasst: andere Kerne, Hauptspieldatei."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung GL6 Kurier 150–250 DM/h vor dem Bau (Ausgangswert rot)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/kurier-lohn-pruefung.txt",
+       "enthaelt": [
+        "Kurier 480 DM/h sauber statt 150–250"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Lohn 5 DM, +1 DM; gemessen rund 200 DM/h (das Doppelte einer Anstellung)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/kurier-lohn-pruefung.txt",
+       "enthaelt": [
+        "✔ GL6",
+        "Kurier 212 DM/h sauber",
+        "Gegenproben 76 von 76",
+        "Gegenproben 21 von 21"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "src/k3/kurier.js",
+       "enthaelt": [
+        "je_pf: 500, mehr_pf: 100"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "deutung": "Gebaut 21:04–22:06. Kurier 480 → 212 DM/h (Anstellung 98, Faktor 2,2); volle Geld-Leiter 4/6 (GL3/GL4 wie vorher rot, GL4 nennt den Kurier nicht mehr). Befund K3/K5 beantwortet (Einkauf eines Kunden während der Runde), nicht behoben."
   }
  ]
 }

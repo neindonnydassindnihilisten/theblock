@@ -5,8 +5,8 @@ const K = 'src/k3/kurier.js', N = 'src/k3/npc.js';
 module.exports = [
   // ---- Zahlen ----
   ['Z 5 Päckchen', K, 'n: 6,', 'n: 5,'],
-  ['Z 13 DM je Päckchen', K, 'je_pf: 1200,', 'je_pf: 1300,'],
-  ['Z kein Aufschlag', K, 'mehr_pf: 200,', 'mehr_pf: 0,'],
+  ['Z 6 DM je Päckchen', K, 'je_pf: 500,', 'je_pf: 600,'],
+  ['Z kein Aufschlag', K, 'mehr_pf: 100,', 'mehr_pf: 0,'],
   ['Z schnell nur +25 %', K, 'schnell: 0.5,', 'schnell: 0.25,'],
   ['Z Kiosk aus 9 m', K, 'nah_m: 8,', 'nah_m: 9,'],
   ['Z Schritt ab 20 m', K, 'schritt_min_m: 35,', 'schritt_min_m: 20,'],

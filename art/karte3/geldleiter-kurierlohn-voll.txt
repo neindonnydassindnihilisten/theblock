@@ -1,0 +1,40 @@
+=== Messung Geld-Leiter A12 (test/k3-geldleiter.cjs) ===
+  · arbeit                      98 DM/h (sauber 98, schwarz 0), Ruf 0.0/h, Fahndungen 0.00/h, Festnahmen 0.00/h, 5.60 h, 184 s {"laden":"L249","schichten":8}
+  · tagelohn                    29 DM/h (sauber 0, schwarz 29), Ruf 0.0/h, Fahndungen 0.00/h, Festnahmen 0.00/h, 5.61 h, 184 s {"betrieb":"L336","tage":5}
+  · pfand                       27 DM/h (sauber 27, schwarz 0), Ruf 0.0/h, Fahndungen 0.00/h, Festnahmen 0.00/h, 5.61 h, 249 s {"abgaben":33,"flaschen":610}
+  · musik                       32 DM/h (sauber 32, schwarz 0), Ruf 0.0/h, Fahndungen 0.00/h, Festnahmen 0.00/h, 5.60 h, 244 s {"lieder":2790,"muenzen":311,"wechsel":67}
+  · fund                        84 DM/h (sauber 84, schwarz 0), Ruf 0.0/h, Fahndungen 0.00/h, Festnahmen 0.00/h, 5.60 h, 236 s {"gewuehlt":1239,"verkauft":15}
+  · telefon                    966 DM/h (sauber 0, schwarz 966), Ruf 3.5/h, Fahndungen 0.53/h, Festnahmen 0.35/h, 5.69 h, 242 s {"abgenommen":185,"geschafft":9}
+  · ware                      5688 DM/h (sauber 0, schwarz 5688), Ruf 3.7/h, Fahndungen 3.57/h, Festnahmen 0.53/h, 5.61 h, 223 s {"verkauft":249,"stueck":496}
+  · ware_labor                5355 DM/h (sauber 0, schwarz 5355), Ruf 3.7/h, Fahndungen 2.62/h, Festnahmen 0.35/h, 5.72 h, 238 s {"verkauft":196,"stueck":379,"labor_stueck":132,"wohnung":"W29"}
+  · ueberfall                 1263 DM/h (sauber 0, schwarz 1263), Ruf 0.5/h, Fahndungen 10.32/h, Festnahmen 0.71/h, 5.62 h, 215 s {"ueberfaelle":58,"beute_dm":7103}
+  · kurier                     212 DM/h (sauber 212, schwarz 0), Ruf 0.0/h, Fahndungen 0.00/h, Festnahmen 0.00/h, 5.64 h, 187 s {"runden":21,"fertig":21,"pakete":126,"lohn_dm":1194.6}
+  · schutzgeld                 255 DM/h (sauber 0, schwarz 255), Ruf 0.3/h, Fahndungen 0.25/h, Festnahmen 0.00/h, 11.77 h, 445 s {"laeden":12,"kassiert_dm":3000}
+  · still: {"mietshaus":{"id":"M1","preis_dm":451440,"gekauft":true,"miete_dm":6270,"schwarz_dm":0,"rate":130.625,"amort_h":3456,"pruefe":{"negativ":0,"nicht_ganzzahl":0,"konto_schwarz":0,"schwarz_abweichung":0,"sauber_ohne_quelle":0}},"laden_preise_dm":[29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29700,29900,33100,33500,33800,34100,37100,39000,41200,41400,41900,41900,42400,42400,42800,44700,45200,46200,47100,48700,62700,63700,67400,80400,84500,85800,86500,86600,90900,91400,95800,96800,97200,98700,102000,109800,111200,111300,115800,122400,133300,133600,134100,141500,143500,145500,150200,150300,150300,154700,157500,158900,161400,172200,173700,178800,180000,180100,180300,181000,187700,193700,194100,194700,195200,195600,196000,198400,199300,203000,203500,205800,207300,208400,209000,212800,213200,215000,215000,215000,216000,216500,218800,221300,225300,225300,225500,225700,227700,230000,230100,231800,233400,233800,235000,240000,241100,241200,245500,249500,250700,256000,263900,265500,265600,267500,268000,268200,268300,269300,271100,272200,272200,276200,276900,278400,278500,278600,280100,284700,286900,292400,292900,297000,302300,304200,306900,308200,310400,316800,320500,320700,326000,330900,334900,351400,358100,358500,360000,363200,371700,380800,385800,389100,399700,400300,409000,410900,410900,410900,410900,410900,410900,410900,410900,412000,414000,416500,426300,434300,446000,447900,459900,479200,481900,494200,494300,507000,507500,508400,511000,515600,520000,523000,527000,528200,543800,565900,567400,568100,577900,579700,583700,586000,592700,659200,671200,703900,711400,858400,924400],"laden":{"id":"L063","art":"cafe","preis_dm":29700,"gekauft":true,"einnahmen_dm":8731.41,"rate":363.80875,"eigen_rate":173.79975,"wasch_rate":223.54,"steuer":0.15,"amort_h":170.8863217582304,"pruefe":{"negativ":0,"nicht_ganzzahl":0,"konto_schwarz":0,"schwarz_abweichung":0,"sauber_ohne_quelle":0}},"wohnung_dm":90000,"wohnung_labor_dm":90000}
+  ✔ GL1 Wege gemessen – 11 Wege und 2 stille, jeder bringt Geld in seiner Klasse
+  ✔ GL2 sauber langsamer, aber sicherer – bester sauberer Weg kurier 212 DM/h, bester schwarzer ware 5688 DM/h
+  ✗ GL3 Leiter in vernünftiger Spielzeit – FEHLER laden nach 5.3 h (Soll ≤ 4) · wohnung nach 20.8 h (Soll ≤ 8) · labor nach 28.5 h (Soll ≤ 9.5) · mietshaus nach 106.0 h (Soll ≤ 19) – Laden 5.3 h, Wohnung 20.8 h, Labor 28.5 h, Mietshaus 106.0 h (ohne Labor-Ertrag 106.0 h; schwarz 5688, mit Labor 5688 DM/h), 26 Läden (nur sauber bis zur Wohnung 425 h)
+  · Varianten (nur gerechnet): {"a_nur_sauber_kauft":{"laden":140.3,"wohnung":461.8,"labor":461.8,"mietshaus":509.5,"laeden":26},"b_waschen_2x":{"laden":5.3,"wohnung":74.3,"labor":80.5,"mietshaus":144,"laeden":13},"c_miete_woechentlich":{"mietshaus_amort_h":806.4},"c_gta_ertrag_je_spieltag":{"mietshaus_amort_h":115.2,"laden_amort_h":5.7,"wohnung":22.3,"labor":22.8,"mietshaus":25.8},"b_preise_noetig":{"faktor":0.1795,"laden_dm":5331,"wohnung_dm":16154.4,"labor_dm":8077.2,"mietshaus_dm":81030.5}}
+  ✗ GL4 kein Weg macht alle anderen überflüssig – FEHLER mietshaus amortisiert sich in 3456.0 h (Soll 2–13) · laden amortisiert sich in 170.9 h (Soll 2–13) – Rangfolge: ware 5688, ware_labor 5355, ueberfall 1263, telefon 966, schutzgeld 255, kurier 212, arbeit 98, fund 84, musik 32, tagelohn 29, pfand 27; Amortisation Mietshaus 3456.0 h, Laden 170.9 h
+  ✔ GL5 Geld aus dem Nichts 0 – geld.pruefe in allen 13 Welten 0
+  ✔ GL6 Kurier 150–250 DM je echte Stunde (E6) – Kurier 212 DM/h sauber · Anstellung 98 DM/h (Faktor 2.2)
+ERGEBNIS: 4 von 6 Prüfungen (2708 s)
+| Weg | Klasse | DM je echte Stunde | sauber | schwarz | Ruf/h | Fahndungen/h | Festnahmen/h | Startkapital |
+|---|---|---|---|---|---|---|---|---|
+| arbeit | sauber | 98 | 98 | 0 | 0.0 | 0.00 | 0.00 | 0 |
+| tagelohn | schwarz | 29 | 0 | 29 | 0.0 | 0.00 | 0.00 | 0 |
+| pfand | sauber | 27 | 27 | 0 | 0.0 | 0.00 | 0.00 | 0 |
+| musik | sauber | 32 | 32 | 0 | 0.0 | 0.00 | 0.00 | 30 |
+| fund | sauber | 84 | 84 | 0 | 0.0 | 0.00 | 0.00 | 0 |
+| telefon | schwarz | 966 | 0 | 966 | 3.5 | 0.53 | 0.35 | 0 |
+| ware | schwarz | 5688 | 0 | 5688 | 3.7 | 3.57 | 0.53 | 2000 |
+| ware_labor | schwarz | 5355 | 0 | 5355 | 3.7 | 2.62 | 0.35 | 137000 |
+| ueberfall | schwarz | 1263 | 0 | 1263 | 0.5 | 10.32 | 0.71 | 0 |
+| kurier | sauber | 212 | 212 | 0 | 0.0 | 0.00 | 0.00 | 0 |
+| schutzgeld | schwarz | 255 | 0 | 255 | 0.3 | 0.25 | 0.00 | 0 |
+| mietshaus (still) | sauber | 131 | | | | | | 451440 (Amortisation 3456.0 h) |
+| laden (still) | sauber | 364 | | | | | | 29700 (Amortisation 170.9 h) |
+
+Varianten (gerechnet): {"a_nur_sauber_kauft":{"laden":140.3,"wohnung":461.8,"labor":461.8,"mietshaus":509.5,"laeden":26},"b_waschen_2x":{"laden":5.3,"wohnung":74.3,"labor":80.5,"mietshaus":144,"laeden":13},"c_miete_woechentlich":{"mietshaus_amort_h":806.4},"c_gta_ertrag_je_spieltag":{"mietshaus_amort_h":115.2,"laden_amort_h":5.7,"wohnung":22.3,"labor":22.8,"mietshaus":25.8},"b_preise_noetig":{"faktor":0.1795,"laden_dm":5331,"wohnung_dm":16154.4,"labor_dm":8077.2,"mietshaus_dm":81030.5}}
+Leiter (echte Stunden): Laden 5.3, Wohnung 20.8, Labor 28.5, Mietshaus 106.0; nur sauber bis zur Wohnung 425 h
+rc=1

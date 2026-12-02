@@ -1,6 +1,6 @@
 {
  "hinweis": "Bezugsstand der Kerne am Gesamtstand (Zusammenführen A–E); neu schreiben nur nach gewollter Änderung an einem Kern",
- "commit": "c51ff1c3",
+ "commit": "8e97b826",
  "dateien": {
   "src/k3/arbeit.js": "e574a5443c436b3c969f5dde2b57db82807792e7",
   "src/k3/aufstieg.js": "3100e38b9522eb4ec3ae449d3ac61aca8a211a19",
@@ -23,7 +23,7 @@
   "src/k3/inventar.js": "e1d49ee670247648ec9f3b4bfb11b44fbe7c0130",
   "src/k3/kampfreaktion.js": "18e76b22d6e9f5a1fbef24af3d97810f36389da5",
   "src/k3/kleinkram.js": "be47dc4668fd3494b2927d854ac76e04be9c7deb",
-  "src/k3/kurier.js": "83c6f70d1ea3dfe095054bf913fb3304dce76797",
+  "src/k3/kurier.js": "b77cbf0264cc665a89bff866019d363ff281b3b0",
   "src/k3/labor.js": "5244dd20d03eeea1a6ab0d405f3c1e5bd32c4237",
   "src/k3/leben.js": "e380bc1b84ad5f04009d48b0b8f2608eed5c5730",
   "src/k3/leute.js": "be315da51dbbe11fc63334e0bc11f54e79779102",

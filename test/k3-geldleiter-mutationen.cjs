@@ -16,6 +16,6 @@ module.exports = [
   ['GL1 Labor stellt nichts her', 'src/k3/labor.js', 'takt_s: 3600,', 'takt_s: 3600000000,'],
   ['GL1 Labor-Kauf scheitert (Wohnung nicht mit Schwarzgeld)', 'src/k3/immobilien.js', 'schwarz_kauf: true', 'schwarz_kauf: false'],
   // Lauf 19 (30.11.2026, Auftrag 2026-11-30-0558-ausbau-a): Weg „kurier“ (A7a)
-  ['GL1 Kurier bringt nichts', 'src/k3/kurier.js', 'je_pf: 1200, mehr_pf: 200,', 'je_pf: 0, mehr_pf: 0,'],
+  ['GL1 Kurier bringt nichts', 'src/k3/kurier.js', 'je_pf: 500, mehr_pf: 100,', 'je_pf: 0, mehr_pf: 0,'],
   ['GL5 Kurier-Lohn aus dem Nichts', 'src/k3/kurier.js', "if (this.g.buche(L.kasse, 'sp:bar', b, 'kurier', { wie: 'nur_sauber' })) g = b;", "if (this.g.schoepfe('sp:bar', b, 's', 'auswaerts')) g = b;"]
 ];

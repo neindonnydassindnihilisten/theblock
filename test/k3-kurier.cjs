@@ -16,7 +16,7 @@ const log = MUT ? () => {} : console.log;
 const PRUEF = ['K1 Ziele und Angebot', 'K2 Sperren', 'K3 Übergabe und Lohn', 'K4 Frist, Gewahrsam, Festnahme', 'K5 Kiosk pleite, zu, Topf knapp', 'K6 Ereignis und Leute', 'K7 Unberührt und Gleichlauf'];
 // ---------- Sollwerte aus dem Bauzettel, Abschnitt 1 (eigene Tabelle des Tests, F66) ----------
 const TAG = 86400;
-const SOLL = { n: 6, schritt_min_m: 35, schritt_max_m: 110, abstand_m: 30, nah_m: 8, tuer_m: 2, auto_m: 8, steht_v: 1, umweg: 1.32, tempo_ms: 3.5, tempo_auto_ms: 6.0, plus_s: 24, je_pf: 1200, mehr_pf: 200, schnell: 0.5,
+const SOLL = { n: 6,   /* Lohn 5 DM, +1 DM: Auftrag 2026-12-02-2104-kurier (E6, 30.11.) */ schritt_min_m: 35, schritt_max_m: 110, abstand_m: 30, nah_m: 8, tuer_m: 2, auto_m: 8, steht_v: 1, umweg: 1.32, tempo_ms: 3.5, tempo_auto_ms: 6.0, plus_s: 24, je_pf: 500, mehr_pf: 100, schnell: 0.5,
   runden_tag: 3, gesucht_ab: 1, art: 'kiosk', ereignis: 'job_kurier', ereignis_m: 12, ereignis_s: 60, npc: { hoeren: 0, sehen: 12, klasse: 'job' }, abdeckung: 0.8 };
 const ZEIG = process.env.ALLE ? 99 : 8;
 const erg = [];

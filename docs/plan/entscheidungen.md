@@ -1883,3 +1883,6 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 
 ## 02.12.2026, 20:45 – Aufräumen nach dem Zusammenführen (Auftrag 2026-12-02-1743-aufraeumen)
 - Wächter der Spuren vergleichen zusätzlich mit dem Gesamtstand (byte-gleich, `test/k3-stand-gesamt.json`); Gegenprobe: eine Kommentarzeile in npc.js oder verkehr.js macht sie wieder rot. K9 und L8 zählen aus den Daten statt fester Zahlen von vor Spur D. Knopf „Wagen heil (Probe)“ nur in der Probe, die Totalschaden-Regel bleibt.
+
+## 02.12.2026, 22:06 – Kurier-Lohn gesenkt (Auftrag 2026-12-02-2104-kurier)
+- Entscheidung des Projektinhabers vom 30.11. (E6) gebaut: 5 DM je Päckchen, +1 DM je weiterem (vorher 12/+2 DM); gemessen 212 DM/h (vorher 480, Anstellung 98). Prüfung GL6 neu.

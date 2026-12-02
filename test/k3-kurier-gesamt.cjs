@@ -9,7 +9,7 @@ const path = require('path'), fs = require('fs'), os = require('os'), cp = requi
 const ROOT = path.join(__dirname, '..'), DIR = path.join(ROOT, 'src/k3'), A_ = process.argv, MUT = A_.includes('--mutation'), arg = n => A_.includes(n) ? A_[A_.indexOf(n) + 1] : null;
 const log = MUT ? () => {} : console.log;
 const PRUEF = ['GK1 Kurier in der Gesamtwelt', 'GK2 Festnahme, Gewahrsam, drinnen, Fahndung', 'GK3 eigenes Auto und Fahrgast', 'GK4 eine Tätigkeit zur Zeit', 'GK5 Spielstand, Gleichlauf, unberührt'];
-const SOLL = { spielsek: 30, lohn_pf: [1200, 1400, 1600, 1800, 2000, 2200], tuer_m: 2, auto_m: 8 };
+const SOLL = { spielsek: 30, lohn_pf: [500, 600, 700, 800, 900, 1000] /* Auftrag 2026-12-02-2104-kurier (E6, 30.11.): 5 DM, +1 DM; vorher 12 … 22 DM */, tuer_m: 2, auto_m: 8 };
 const lade = n => require(path.join(DIR, n + '.js'));
 let M, GS;
 try {
@@ -70,7 +70,7 @@ const fahndung_hier = T => { const s = T.W.spieler, Tt = T.P.tat({ nr: 'gk' + T.
       const kasse = T.Wi.laeden.get(q.L.id).kasse, k0 = T.G.stand(kasse).s + T.G.stand(kasse).w, b0 = bar(T), pid = T.Wi.pool.id, p0 = T.G.stand(pid).s + T.G.stand(pid).w, L = [];
       for (const z of q.Z) { const v = bar(T).s; an(T, z.x, z.y); spielmin(T, 0.1); L.push(bar(T).s - v); }
       const b1 = bar(T), k1 = T.G.stand(kasse).s + T.G.stand(kasse).w, p1 = T.G.stand(pid).s + T.G.stand(pid).w, summe = L.reduce((a, x) => a + x, 0);
-      // je Päckchen der Grundlohn 12, 14 … 22 DM mal 1,4–1,5 (gleich nach der vorigen Tür: schnell bis +50 %)
+      // je Päckchen der Grundlohn 5, 6 … 10 DM mal 1,4–1,5 (seit 02.12.2026; vorher 12, 14 … 22 DM) (gleich nach der vorigen Tür: schnell bis +50 %)
       if (L.length !== 6 || L.some((v, i) => v < SOLL.lohn_pf[i] * 1.4 || v > SOLL.lohn_pf[i] * 1.5) || b1.w !== b0.w) f.push('Lohn ' + JSON.stringify(L) + ', schwarz +' + (b1.w - b0.w));
       if (k1 !== k0) f.push('Kasse des Kiosks ' + (k1 - k0) + ' Pf anders');
       // der Topf der Bewohner zahlt den Lohn (und lebt weiter: Wirtschaft bucht in derselben Zeit eigene Dinge – darum nur „mindestens der Lohn weniger“ nicht prüfbar; Lohnbuchungen gezählt)
