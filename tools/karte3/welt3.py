@@ -766,6 +766,13 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1':
         _gs.append(dict(n='Test: Gesamt – Bus wechselt beim Einsetzen die Spur (behoben)', x=round(_m[0] - _dy / _ln * 9, 1), z=round(_m[1] + _dx / _ln * 9, 1), blick=round(math.atan2(-_dy, -_dx), 3), fest=1, neu=1, k='Neu zum Testen',
             soll=_GS + 'Hier: Stück der Linie 1 (Richtung %d im Spurnetz) – der Bus fährt laut Fahrplan auf Spur %d und biegt danach aus Spur %d ab; kommt er auf diesem Stück in den Verkehr, setzt ihn der Kern gleich in Spur %d. Lücke 3.9 (behoben in Lauf 17): Platz und Sicht galten für die eigene Spur – stand ein Auto hinter ihm in der Zielspur, fuhr er unsichtbar weiter; stand eins in der eigenen Spur, wartete er, obwohl die Zielspur frei war. In den Verkehr kommt ein Bus nur 110–255 m vom Spieler und außer Sicht: von hier rund 150 m weggehen, dem Stück den Rücken zukehren, 1–2 echte Minuten warten (Bus alle 2 echten Minuten), dann umdrehen und zurückgehen. Worauf achten: der Bus steht nie in einem Auto, fährt in der Spur, aus der er abbiegt, und ist nicht vor deinen Augen aufgetaucht. Nicht „Nächster Bus hierher“ nehmen (der Bus steht dann am Halt).' % (_sw[0], _sw[1], _sw[2], _sw[2]), fehlt=_GF))
     D['orte'][1:1] = _gs
+# AUSBAU-GESAMT Anfang (Zusammenführen 02.12.2026, Auftrag 2026-12-02-1335-gesamt): merkt nach jedem Spur-Block, welche Sprungpunkte „neu“ sind;
+# nur wenn mindestens zwei Spuren an sind, stehen am Ende alle wieder in „Neu zum Testen“ (je Spur ein Kopfpunkt zuerst). Mit einer Spur oder ohne bleibt die Ausgabe byte-gleich.
+_GES_AN = [k for k, v in (('A', os.environ.get('AUSBAU_A') == '1' and os.environ.get('GAMEDESIGN') == '1'), ('B', os.environ.get('AUSBAU_B') == '1'), ('C', os.environ.get('AUSBAU_C') == '1'), ('D', os.environ.get('AUSBAU_D') == '1'), ('E', os.environ.get('INNEN') == '1')) if v]
+_GES_NEU = {'vorher': [o['n'] for o in D['orte'] if o.get('k') == 'Neu zum Testen']}
+def _ges_merke(spur):
+    _alt = set(n for v in _GES_NEU.values() for n in v); _GES_NEU[spur] = [o['n'] for o in D['orte'] if o.get('k') == 'Neu zum Testen' and o['n'] not in _alt]
+# AUSBAU-GESAMT Ende
 # AUSBAU-A Anfang (Ausbau-Läufe 27.–28.11.2026, Spur A „Geld und Aufstieg“): nur mit AUSBAU_A=1 → Probe-Spieldatei der Spur dist/der-block-karte3-probe-a.html; nie die Hauptspieldatei
 if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU_A') == '1':
     KERN += '\n' + open('src/k3/arbeit.js').read()   # Paket A2: Kern Arbeit
@@ -969,6 +976,7 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU
 
     D['orte'][1:1] = _a7 + _a11 + _a10b + _a10 + _a9 + _a8b + _a8 + _a6b + _a6 + _a5 + _a4 + _a3 + _an
 # AUSBAU-A Ende
+_ges_merke('A')   # AUSBAU-GESAMT
 # AUSBAU-B Anfang (Spur B „Verkehr und Autos“, Ausbau-Läufe 27.–28.11.2026, Auftrag 2026-11-27-1655-ausbau-b): Sprungpunkte der Spur.
 # Nur mit AUSBAU_B=1 (Probe dist/der-block-karte3-probe-b.html) – ohne den Schalter bleiben Hauptspieldatei und Gamedesign-Probe, wie sie sind.
 if os.environ.get('AUSBAU_B') == '1' and 'k3v' in D:
@@ -1349,6 +1357,7 @@ if os.environ.get('AUSBAU_B') == '1' and 'k3v' in D:
                    fehlt=_RF)]
     D['orte'][1:1] = _ab + _ab_wt + _ab_dy + _ab_vl + _ab_pw + _ab_ak + _ab_sc + _ab_ah + _ab_rn
 # AUSBAU-B Ende
+_ges_merke('B')   # AUSBAU-GESAMT
 # AUSBAU-C Anfang (Ausbau-Läufe 27.–28.11.2026, Spur C „Leben, Kampf, Crews“, Plan docs/plan/ausbau-1127.md): wirkt nur mit AUSBAU_C=1 zusätzlich zu GAMEDESIGN=1,
 # also nur in der Probe-Spieldatei der Spur (dist/der-block-karte3-probe-c.html), nie in der Hauptspieldatei und nicht in der Gamedesign-Probe.
 if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU_C') == '1':
@@ -1504,6 +1513,7 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU
                 soll=_ES + 'Hier: vor der Bank %s (werktags 7–18:30 offen). Vermummt davor stehen, eine Streife kommt; in der Kontrolle über 15 m weggehen: Stufe 1 (Zettel „Polizei“). Oder vorher weggehen und umziehen: nichts passiert.' % _EB['id'], fehlt=_EF)]
     D['orte'][1:1] = _er
 # AUSBAU-C Ende
+_ges_merke('C')   # AUSBAU-GESAMT
 # AUSBAU-D Anfang (Spur D „Stadtdesign“, Auftrag 2026-11-29-1537-stadtdesign): nur mit AUSBAU_D=1 → Probe-Spieldatei dist/der-block-karte3-probe-d.html; nie die Hauptspieldatei.
 # Sprungpunkte „Test: Stadt – …“ an den neuen Stellen der Versorgung (Banken, Automaten, Post, Lebensmittel, Läden, Wachen, Telefonzellen, Wohlhabende); nur Lage und Zettel-Text, keine neuen Bauten.
 if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU_D') == '1':
@@ -1594,11 +1604,23 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU
                     soll=_VS + 'Hier: Ort des Falls „Raub“ der Prüfung Polizei I (P5). Nächste Telefonzelle 165 m Fußweg (vorher 131 m); der Zeuge kommt im Test nicht vor dem Ende der Fahndung an. Weg zur Zelle für die ganze Stadt: halber Weg 76 m, 90 % 145 m (wie vorher).', fehlt=_VF))
     D['orte'][1:1] = _dn
 # AUSBAU-D Ende
+_ges_merke('D')   # AUSBAU-GESAMT
 # AUSBAU-E Anfang: Innenräume (Auftrag 2026-11-29-2319-ausbau-e) – nur mit INNEN=1 (Probe-Spieldatei), sonst bleibt die Ausgabe byte-gleich
 if os.environ.get('INNEN') == '1':
     import innen_probe as _IP
     _IP.daten(D, K)
 # AUSBAU-E Ende
+_ges_merke('E')   # AUSBAU-GESAMT
+# AUSBAU-GESAMT Anfang: alle neuen Punkte der Spuren in „Neu zum Testen“, je Spur der erste Punkt oben (Reihenfolge A, B, C, D, E), danach die Spuren der Reihe nach
+if len(_GES_AN) >= 2:
+    _ges_spur = {n: s for s in 'ABCDE' if s in _GES_AN for n in _GES_NEU.get(s, [])}
+    _ges = [o for o in D['orte'] if o['n'] in _ges_spur]; _rest = [o for o in D['orte'][1:] if o['n'] not in _ges_spur]
+    for o in _ges: o['k'] = 'Neu zum Testen'; o['neu'] = 1
+    _kopf = [next(o for o in _ges if _ges_spur[o['n']] == s) for s in 'ABCDE' if any(_ges_spur[o['n']] == s for o in _ges)]
+    _folge = _kopf + [o for s in 'ABCDE' for o in _ges if _ges_spur[o['n']] == s and o not in _kopf]
+    D['orte'] = D['orte'][:1] + _folge + _rest
+    print('Gesamt-Probe: Neu zum Testen ' + ', '.join('%s %d' % (s, sum(1 for o in _ges if _ges_spur[o['n']] == s)) for s in 'ABCDE' if s in _GES_AN))
+# AUSBAU-GESAMT Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))
 if GELD_PROBE: html = html.replace('</script></body></html>', '</script><script>' + GELD_PROBE + '</script></body></html>')   # Probe Geld läuft nach dem Motor (liest window.__k3)
