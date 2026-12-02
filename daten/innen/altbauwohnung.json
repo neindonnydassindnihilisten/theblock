@@ -1,0 +1,600 @@
+{
+ "id": "altbauwohnung",
+ "name": "[Altbauwohnung]",
+ "art": "schnitt",
+ "vorlage": true,
+ "zweck": "unterschlupf",
+ "hinweis": "AUSBAU-E Nachtarbeit N1 (Auftrag 2026-11-30-0126-ausbau-e-nacht, Bauzettel bauzettel-innen-ab.md Abschnitt 8): Vorlage 1 von 8 aus architektur.md 5a, Grauraum. Rahmen wie laden-hinterzimmer.json: u entlang der Front (von außen gesehen links → rechts), v von der Front ins Haus, Höhen über dem Boden; Eingangstür in der Frontwand über der Haustür (Schnitt). Maße und Aufteilung: Wahl nach Vorschlag, 30.11., kippbar (wahlen-e.md). Namen in eckigen Klammern sind Platzhalter. Treppenhaus links als Podest mit Treppe (Kasten, 5,45 m lang, nicht begehbar; der Schnitt erspart das Steigen), Wohnung rechts als 1. Obergeschoss (Fensterblick): Wohn- und Schlafzimmer zur Straße, Küche, Bad (Fenster zum Hof) und Kammer ohne Fenster (Versteck, Lager). Unterschlupf nach immobilien.md 1: speichern = Bett, Kleiderschrank; eine Garage gehört nicht in die Wohnung (Frage F7). Spielmaße (Wahl W22, kippbar): Türen 1,3 m breit, hinter jeder Tür 1,2 m frei, Flure und Gänge mindestens 1,9 m – die Figur hält 0,58 m Abstand von Wänden (W7); echte Türen wären 0,6–0,9 m.",
+ "masse": {
+  "breite": 10.1,
+  "tiefe": 13.2
+ },
+ "hoehe": "geschoss",
+ "etage": 1,
+ "ebene_name": "[Wohnung, 1. Obergeschoss]",
+ "wand_dicke": 0.2,
+ "hoehe_ueber_tuer": 400.0,
+ "tuer": {
+  "id": "tuer_strasse",
+  "u": [
+   0.6,
+   1.9
+  ],
+  "y": [
+   0,
+   2.3
+  ],
+  "name": "[Haustür]",
+  "innen_abstand": 1.4,
+  "aussen_abstand": 1.6
+ },
+ "innenwaende": [
+  {
+   "id": "w_treppenhaus",
+   "u": 2.5,
+   "v": [
+    0,
+    13.2
+   ],
+   "tueren": [
+    {
+     "v": [
+      5.75,
+      7.05
+     ],
+     "y": [
+      0,
+      2.2
+     ],
+     "name": "[Wohnungstür]"
+    }
+   ]
+  },
+  {
+   "id": "w_vorn",
+   "v": 5.4,
+   "u": [
+    2.5,
+    10.1
+   ],
+   "tueren": [
+    {
+     "u": [
+      4.0,
+      5.3
+     ],
+     "y": [
+      0,
+      2.2
+     ],
+     "name": "[Tür Wohnzimmer]"
+    },
+    {
+     "u": [
+      7.0,
+      8.3
+     ],
+     "y": [
+      0,
+      2.2
+     ],
+     "name": "[Tür Schlafzimmer]"
+    }
+   ]
+  },
+  {
+   "id": "w_hinten",
+   "v": 7.4,
+   "u": [
+    2.5,
+    10.1
+   ],
+   "tueren": [
+    {
+     "u": [
+      3.4,
+      4.7
+     ],
+     "y": [
+      0,
+      2.2
+     ],
+     "name": "[Tür Küche]"
+    },
+    {
+     "u": [
+      6.35,
+      7.65
+     ],
+     "y": [
+      0,
+      2.2
+     ],
+     "name": "[Tür Bad]"
+    },
+    {
+     "u": [
+      8.4,
+      9.7
+     ],
+     "y": [
+      0,
+      2.2
+     ],
+     "name": "[Tür Kammer]"
+    }
+   ]
+  },
+  {
+   "id": "w_wohn_schlaf",
+   "u": 6.5,
+   "v": [
+    0,
+    5.4
+   ],
+   "tueren": []
+  },
+  {
+   "id": "w_kueche_bad",
+   "u": 6.0,
+   "v": [
+    7.4,
+    13.2
+   ],
+   "tueren": []
+  },
+  {
+   "id": "w_bad_kammer",
+   "u": 8.0,
+   "v": [
+    7.4,
+    13.2
+   ],
+   "tueren": []
+  }
+ ],
+ "zonen": [
+  {
+   "id": "treppenhaus",
+   "name": "[Treppenhaus]",
+   "u": [
+    0,
+    2.5
+   ],
+   "v": [
+    0,
+    13.2
+   ]
+  },
+  {
+   "id": "wohnzimmer",
+   "name": "[Wohnzimmer]",
+   "u": [
+    2.5,
+    6.5
+   ],
+   "v": [
+    0,
+    5.4
+   ]
+  },
+  {
+   "id": "schlafzimmer",
+   "name": "[Schlafzimmer]",
+   "u": [
+    6.5,
+    10.1
+   ],
+   "v": [
+    0,
+    5.4
+   ]
+  },
+  {
+   "id": "flur",
+   "name": "[Flur]",
+   "u": [
+    2.5,
+    10.1
+   ],
+   "v": [
+    5.4,
+    7.4
+   ]
+  },
+  {
+   "id": "kueche",
+   "name": "[Küche]",
+   "u": [
+    2.5,
+    6.0
+   ],
+   "v": [
+    7.4,
+    13.2
+   ]
+  },
+  {
+   "id": "bad",
+   "name": "[Bad]",
+   "u": [
+    6.0,
+    8.0
+   ],
+   "v": [
+    7.4,
+    13.2
+   ]
+  },
+  {
+   "id": "kammer",
+   "name": "[Kammer]",
+   "u": [
+    8.0,
+    10.1
+   ],
+   "v": [
+    7.4,
+    13.2
+   ]
+  }
+ ],
+ "blinde_fenster": [
+  {
+   "name": "[Fenster]",
+   "wand": "vorn",
+   "u": [
+    3.3,
+    4.5
+   ],
+   "y": [
+    0.7,
+    3.0
+   ]
+  },
+  {
+   "name": "[Fenster]",
+   "wand": "vorn",
+   "u": [
+    5.0,
+    6.2
+   ],
+   "y": [
+    0.7,
+    3.0
+   ]
+  },
+  {
+   "name": "[Fenster]",
+   "wand": "vorn",
+   "u": [
+    8.3,
+    9.5
+   ],
+   "y": [
+    0.7,
+    3.0
+   ]
+  },
+  {
+   "name": "[Fenster]",
+   "wand": "hinten",
+   "u": [
+    3.8,
+    5.0
+   ],
+   "y": [
+    0.7,
+    3.0
+   ]
+  },
+  {
+   "name": "[Fenster]",
+   "wand": "hinten",
+   "u": [
+    6.5,
+    7.5
+   ],
+   "y": [
+    1.2,
+    2.6
+   ]
+  }
+ ],
+ "moebel": [
+  {
+   "name": "[Treppe]",
+   "u": [
+    0.15,
+    2.3
+   ],
+   "v": [
+    7.6,
+    13.05
+   ],
+   "y": [
+    0,
+    3.0
+   ]
+  },
+  {
+   "name": "[Sofa]",
+   "u": [
+    5.6,
+    6.35
+   ],
+   "v": [
+    0.8,
+    3.2
+   ],
+   "y": [
+    0,
+    0.85
+   ]
+  },
+  {
+   "name": "[Couchtisch]",
+   "u": [
+    3.4,
+    4.6
+   ],
+   "v": [
+    2.0,
+    3.0
+   ],
+   "y": [
+    0,
+    0.45
+   ]
+  },
+  {
+   "name": "[Bett]",
+   "u": [
+    7.2,
+    9.0
+   ],
+   "v": [
+    0.6,
+    2.6
+   ],
+   "y": [
+    0,
+    0.55
+   ]
+  },
+  {
+   "name": "[Kleiderschrank]",
+   "u": [
+    9.45,
+    10.05
+   ],
+   "v": [
+    3.0,
+    5.0
+   ],
+   "y": [
+    0,
+    2.0
+   ]
+  },
+  {
+   "name": "[Küchenzeile]",
+   "u": [
+    2.65,
+    3.25
+   ],
+   "v": [
+    8.2,
+    13.0
+   ],
+   "y": [
+    0,
+    0.9
+   ]
+  },
+  {
+   "name": "[Tisch]",
+   "u": [
+    4.2,
+    5.4
+   ],
+   "v": [
+    10.0,
+    11.2
+   ],
+   "y": [
+    0,
+    0.75
+   ]
+  },
+  {
+   "name": "[Wanne]",
+   "u": [
+    6.12,
+    7.88
+   ],
+   "v": [
+    12.2,
+    13.08
+   ],
+   "y": [
+    0,
+    0.6
+   ]
+  },
+  {
+   "name": "[Waschbecken]",
+   "u": [
+    7.4,
+    7.88
+   ],
+   "v": [
+    9.4,
+    10.0
+   ],
+   "y": [
+    0,
+    0.9
+   ]
+  },
+  {
+   "name": "[Regal]",
+   "u": [
+    9.55,
+    10.0
+   ],
+   "v": [
+    9.4,
+    13.0
+   ],
+   "y": [
+    0,
+    2.0
+   ]
+  }
+ ],
+ "stellflaechen": [
+  {
+   "id": "bett",
+   "zweck": "bett",
+   "zone": "schlafzimmer",
+   "u": [
+    7.2,
+    9.0
+   ],
+   "v": [
+    0.6,
+    2.6
+   ],
+   "name": "[Bett]"
+  },
+  {
+   "id": "schrank",
+   "zweck": "schrank",
+   "zone": "schlafzimmer",
+   "u": [
+    9.45,
+    10.05
+   ],
+   "v": [
+    3.0,
+    5.0
+   ],
+   "name": "[Kleiderschrank]",
+   "y": 1.0,
+   "in": "[Kleiderschrank]"
+  },
+  {
+   "id": "sofa",
+   "zweck": "sitzen",
+   "zone": "wohnzimmer",
+   "u": [
+    5.6,
+    6.35
+   ],
+   "v": [
+    0.8,
+    3.2
+   ],
+   "name": "[Sofa]"
+  },
+  {
+   "id": "tisch",
+   "zweck": "tisch",
+   "zone": "kueche",
+   "u": [
+    4.2,
+    5.4
+   ],
+   "v": [
+    10.0,
+    11.2
+   ],
+   "name": "[Tisch]"
+  },
+  {
+   "id": "kueche",
+   "zweck": "kueche",
+   "zone": "kueche",
+   "u": [
+    2.65,
+    3.25
+   ],
+   "v": [
+    8.2,
+    13.0
+   ],
+   "name": "[Küchenzeile]",
+   "y": 0.9,
+   "auf": "[Küchenzeile]"
+  },
+  {
+   "id": "bad",
+   "zweck": "bad",
+   "zone": "bad",
+   "u": [
+    6.2,
+    7.2
+   ],
+   "v": [
+    9.0,
+    11.6
+   ],
+   "name": "[Platz Bad]"
+  },
+  {
+   "id": "versteck",
+   "zweck": "versteck",
+   "zone": "kammer",
+   "u": [
+    8.2,
+    9.2
+   ],
+   "v": [
+    12.2,
+    13.0
+   ],
+   "name": "[Versteck]"
+  },
+  {
+   "id": "lager",
+   "zweck": "lager",
+   "zone": "kammer",
+   "u": [
+    8.2,
+    9.4
+   ],
+   "v": [
+    9.6,
+    10.8
+   ],
+   "name": "[Lagerplatz]"
+  },
+  {
+   "id": "frei",
+   "zweck": "frei",
+   "zone": "wohnzimmer",
+   "u": [
+    2.7,
+    3.3
+   ],
+   "v": [
+    3.5,
+    5.0
+   ],
+   "name": "[freie Stellfläche]"
+  }
+ ],
+ "sprung": {
+  "u": 4.8,
+  "v": 4.2
+ },
+ "anwendung": [
+  {
+   "haus": "G503",
+   "teil": "vorder",
+   "grund": "Gründerzeit-Vorderhaus ohne Laden, kein Eckhaus, 17,8 × 13,3 m, 4 Geschosse zu 3,75 m, 11 Wohnungen (rund 2,8 je Geschoss), Tür mittig, Hof hinten frei (Blick rund 31 m bis zum nächsten Haus); die Wohnung rechts der Tür reicht bis an die Brandwand zum Nachbarn (gemessen 30.11., 02:1x). Vorher G1511: Eckhaus und Hoffenster auf der Brandwand zu G1512 (zweiter Prüfer N1)."
+  }
+ ],
+ "decke_dicke": 0.3
+}

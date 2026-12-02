@@ -1,0 +1,220 @@
+{
+ "id": "garage-werkstatt",
+ "name": "[Garage oder Werkstatt]",
+ "art": "schnitt",
+ "vorlage": true,
+ "zweck": "werkstatt",
+ "hinweis": "AUSBAU-E Nachtarbeit N1 (Auftrag 2026-11-30-0126-ausbau-e-nacht, Bauzettel bauzettel-innen-ab.md Abschnitt 8): Vorlage 5 von 8 aus architektur.md 5a, Grauraum. Rahmen wie laden-hinterzimmer.json: u entlang der Front (von außen gesehen links → rechts), v von der Front ins Haus, Höhen über dem Boden; Eingangstür in der Frontwand über der Haustür (Schnitt). Maße und Aufteilung: Wahl nach Vorschlag, 30.11., kippbar (wahlen-e.md). Namen in eckigen Klammern sind Platzhalter. Ein Raum mit Stellplatz für ein Auto, Werkbank, Werkzeugschrank, dahinter ein Lager. Tor für Autos fehlt: mit Schnitt fährt man nicht hinein (Frage F8: Garage nahtlos mit Tor oder Auto per Schnitt hineinsetzen). Spielmaße (Wahl W22, kippbar): Türen 1,3 m breit, hinter jeder Tür 1,2 m frei, Flure und Gänge mindestens 1,9 m – die Figur hält 0,58 m Abstand von Wänden (W7); echte Türen wären 0,6–0,9 m.",
+ "masse": {
+  "breite": 7.0,
+  "tiefe": 9.0
+ },
+ "hoehe": "geschoss",
+ "etage": 0,
+ "ebene_name": "[Werkstatt]",
+ "wand_dicke": 0.2,
+ "hoehe_ueber_tuer": 400.0,
+ "tuer": {
+  "id": "tuer_strasse",
+  "u": [
+   0.35,
+   1.65
+  ],
+  "y": [
+   0,
+   2.3
+  ],
+  "name": "[Tür]",
+  "innen_abstand": 1.4,
+  "aussen_abstand": 1.6
+ },
+ "innenwaende": [
+  {
+   "id": "w_lager",
+   "v": 6.5,
+   "u": [
+    0,
+    7.0
+   ],
+   "tueren": [
+    {
+     "u": [
+      5.2,
+      6.5
+     ],
+     "y": [
+      0,
+      2.2
+     ],
+     "name": "[Tür Lager]"
+    }
+   ]
+  }
+ ],
+ "zonen": [
+  {
+   "id": "werkstatt",
+   "name": "[Werkstatt]",
+   "v": [
+    0,
+    6.5
+   ]
+  },
+  {
+   "id": "lager",
+   "name": "[Lager]",
+   "v": [
+    6.5,
+    9.0
+   ]
+  }
+ ],
+ "blinde_fenster": [
+  {
+   "name": "[Fenster]",
+   "wand": "vorn",
+   "u": [
+    4.8,
+    6.2
+   ],
+   "y": [
+    1.4,
+    2.6
+   ]
+  }
+ ],
+ "moebel": [
+  {
+   "name": "[Werkbank]",
+   "u": [
+    0.1,
+    0.8
+   ],
+   "v": [
+    2.4,
+    5.0
+   ],
+   "y": [
+    0,
+    0.9
+   ]
+  },
+  {
+   "name": "[Werkzeugschrank]",
+   "u": [
+    0.1,
+    0.6
+   ],
+   "v": [
+    5.2,
+    6.3
+   ],
+   "y": [
+    0,
+    2.0
+   ]
+  },
+  {
+   "name": "[Regal]",
+   "u": [
+    0.1,
+    0.6
+   ],
+   "v": [
+    6.7,
+    8.9
+   ],
+   "y": [
+    0,
+    2.0
+   ]
+  }
+ ],
+ "stellflaechen": [
+  {
+   "id": "auto",
+   "zweck": "auto",
+   "zone": "werkstatt",
+   "u": [
+    2.4,
+    4.7
+   ],
+   "v": [
+    0.6,
+    5.6
+   ],
+   "name": "[Stellplatz Auto]"
+  },
+  {
+   "id": "werkbank",
+   "zweck": "werkbank",
+   "zone": "werkstatt",
+   "u": [
+    0.1,
+    0.8
+   ],
+   "v": [
+    2.4,
+    5.0
+   ],
+   "name": "[Werkbank]",
+   "y": 0.9,
+   "auf": "[Werkbank]"
+  },
+  {
+   "id": "werkzeug",
+   "zweck": "werkzeug",
+   "zone": "werkstatt",
+   "u": [
+    0.1,
+    0.6
+   ],
+   "v": [
+    5.2,
+    6.3
+   ],
+   "name": "[Werkzeugschrank]",
+   "y": 1.0,
+   "in": "[Werkzeugschrank]"
+  },
+  {
+   "id": "lager",
+   "zweck": "lager",
+   "zone": "lager",
+   "u": [
+    1.2,
+    3.4
+   ],
+   "v": [
+    7.0,
+    8.7
+   ],
+   "name": "[Lagerplatz]"
+  },
+  {
+   "id": "frei",
+   "zweck": "frei",
+   "zone": "werkstatt",
+   "u": [
+    5.4,
+    6.7
+   ],
+   "v": [
+    2.0,
+    4.0
+   ],
+   "name": "[freie Stellfläche]"
+  }
+ ],
+ "sprung": {
+  "u": 3.5,
+  "v": 4.5
+ },
+ "anwendung": [
+  {
+   "haus": "W1373",
+   "laden": "L238",
+   "grund": "Werkstatt L238 im Hofbau (Nordvorstadt), ein Geschoss zu 4,0 m; der Raum 7 × 9 m an der Tür liegt im Umriss (Überstand 0,0 m, gemessen 30.11., 01:4x). Hallen-Werkstätten bleiben für nahtlos (Auftrag: Hallen nahtlos)."
+  }
+ ]
+}

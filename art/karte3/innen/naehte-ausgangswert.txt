@@ -1,0 +1,22 @@
+# Ausgangswert test/k3-innen-naehte.cjs vor der Behebung (Stand 7428f53, 30.11.2026, 06:1x)
+ROT  B1 an jeder Naht zweier Bodenplatten (und Treppe–Platte) trägt der Boden
+       338 Stellen ohne Boden
+       kesselhaus: Naht Platte 1 9.699 / Platte 1 9.699 bei (666.045 | 1232.212): Boden -6.00 m
+       kesselhaus: Naht Platte 1 9.699 / Platte 1 9.699 bei (665.945 | 1232.824): Boden -6.00 m
+       kesselhaus: Naht Platte 1 9.699 / Platte 1 9.699 bei (665.861 | 1233.337): Boden -6.00 m
+       kesselhaus: Naht Platte 1 9.699 / Platte 1 9.699 bei (653.624 | 1258.717): Boden -6.00 m
+       kesselhaus: Naht Platte 1 9.699 / Platte 1 9.699 bei (653.627 | 1258.697): Boden -6.00 m
+       kesselhaus: Naht Platte 1 9.699 / Platte 1 9.699 bei (653.630 | 1258.678): Boden -6.00 m
+       kesselhaus: Naht Platte 1 9.699 / Platte 1 9.699 bei (653.633 | 1258.658): Boden -6.00 m
+       kesselhaus: Naht Platte 1 9.699 / Platte 1 9.699 bei (653.636 | 1258.638): Boden -6.00 m
+       kesselhaus: Naht Platte 1 9.699 / Platte 1 9.699 bei (653.640 | 1258.618): Boden -6.00 m
+       kesselhaus: Naht Platte 1 9.699 / Platte 1 9.699 bei (653.643 | 1258.599): Boden -6.00 m
+       kesselhaus: Naht Platte 1 9.699 / Platte 1 9.699 bei (653.646 | 1258.579): Boden -6.00 m
+OK   B2 jeder Punkt jeder Platte trägt (Zufall, auch dicht am Rand innen)
+       je Platte 4000 Zufallspunkte, ein Viertel davon höchstens 8 mm vom Rand: überall Boden
+OK   B3 außen an der Empore (zur Halle hin) trägt nichts mehr als 1 cm
+       außen an jeder Emporenkante 3 cm daneben: kein Boden auf Emporenhöhe
+ERGEBNIS: 2 von 3 Prüfungen grün
+
+# Nachtrag 07:0x: B4 (Empore ganz begehbar) vor der Behebung am Stand 36da8f1 + B1:
+ROT  B4 … kesselhaus: 31.2 m² Empore frei, aber von der Treppe nicht zu erreichen (Mitte 664.6 | 1244.4)

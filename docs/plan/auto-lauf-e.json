@@ -1,0 +1,25 @@
+{
+ "status": "fertig",
+ "start": "2026-11-30T09:48:11+01:00",
+ "herzschlag": "2026-11-30T11:00:10+01:00",
+ "auftrag": "2026-11-29-2319-ausbau-e",
+ "paket": "Lauf 4 beendet – Spur E fertig",
+ "erledigt": [
+  "E1",
+  "E2",
+  "N1",
+  "N2",
+  "N2b",
+  "N4a",
+  "N5",
+  "Behebung N4a/N5 (B1–B4)",
+  "Behebung zweiter Prüfer Lauf 3 und Nachprüfer",
+  "N7 Fensterblick nahtlos",
+  "N6a Tür vom Podest der Außentreppe in den Wohnbereich (Lauf 4)",
+  "Behebung zweiter Prüfer N6a",
+  "Kern-Körper mit fester Form (LE14)"
+ ],
+ "jetzt": "Spur E fertig (11:00): Schlussstand in kurzstand-e.md; alles geprüft und hochgeladen; offen nur die Läufe der Außentreppe (Sonderbau) und der Blick mit Grafikkarte.",
+ "notiz": "Lauf 4 (09:47–11:0x): N6a gebaut und geprüft, zweiter Prüfer behoben, Abnahme ohne Fehler. Sperre „fertig“ ab 11:00 nach Auftrag. Spur E fertig",
+ "ende": "2026-11-30T11:00:10+01:00"
+}

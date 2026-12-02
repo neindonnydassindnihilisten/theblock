@@ -1,0 +1,25 @@
+OK   F1 jedes Fenster jedes nahtlosen Raums hat genau einen Fensterblick
+       8 Fenster in 3 nahtlosen Räumen, je ein Fensterblick
+OK   F2 Punkt auf der Fassade in der Mitte der Öffnung, Richtung nach außen
+       alle auf der Fassade, in der Mitte der Öffnung, nach außen
+OK   F3 Augenhöhe: Boden der Ebene + 1,5 m, im Fenster
+       Augenhöhen wie gerechnet
+OK   F4 Ziel nachgerechnet (Straße mit Gegenfassade, Haus, frei); keine Brandwand, kein Fenster vor einer Wand
+       kesselhaus fenster_wohnen_1: frei in 80.0 m, Auge 11.199
+       kesselhaus fenster_wohnen_2: frei in 80.0 m, Auge 11.199
+       kneipe:L103 fenster_1: strasse in 0.6 m, gegenüber G2456 in 13.509 m, Auge 7.442
+       kneipe:L103 fenster_2: strasse in 0.6 m, gegenüber G2455 in 13.497 m, Auge 7.442
+       lagerhalle:L333 fenster_1: strasse in 6.6 m, gegenüber G683 in 26.006 m, Auge 4.24
+       lagerhalle:L333 fenster_2: strasse in 6.6 m, gegenüber G690 in 26.014 m, Auge 7.34
+       lagerhalle:L333 fenster_3: strasse in 6.6 m, gegenüber G689 in 26.007 m, Auge 7.34
+       lagerhalle:L333 fenster_4: strasse in 6.6 m, gegenüber G683 in 26.008 m, Auge 7.34
+OK   F5 was in der ganzen Öffnung bis 2 m davor steht (Anteil der Fensterhöhe, nächster Körper) – auch dünne Podeste (Lauf 3, zweiter Prüfer N7)
+       kesselhaus fenster_wohnen_1: 6 % der Fensterhöhe verdeckt (S-Kesselhaus treppe in 0.05 m)
+       kesselhaus fenster_wohnen_2: 6 % der Fensterhöhe verdeckt (S-Kesselhaus treppe in 0.05 m)
+       kneipe:L103 fenster_1: 0 % der Fensterhöhe verdeckt
+       kneipe:L103 fenster_2: 0 % der Fensterhöhe verdeckt
+       lagerhalle:L333 fenster_1: 0 % der Fensterhöhe verdeckt
+       lagerhalle:L333 fenster_2: 0 % der Fensterhöhe verdeckt
+       lagerhalle:L333 fenster_3: 0 % der Fensterhöhe verdeckt
+       lagerhalle:L333 fenster_4: 0 % der Fensterhöhe verdeckt
+ERGEBNIS: 5 von 5 Prüfungen grün

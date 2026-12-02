@@ -1,0 +1,20 @@
+Zweiter Prüfer Spur E, Nachtarbeit N1 (30.11.2026, 02:0x; Subagent nach docs/plan/pruefer-vorlage.md, Befunde sind Fehler). Stand: Vorlagen 9/9, Innen 8/8, Gegenproben 25/25.
+Wichtigste Befunde (Wortlaut gekürzt):
+1 Hoffenster Küche/Bad (Altbau G1511) und hinteres Kellerfenster (G2721) sitzen auf Brandwänden (G1512, G2706); Blick meldet freie Sicht, weil Baukasten und V6 das Nachbarhaus überspringen, in dem der Punkt vor dem Fenster liegt.
+2 Fensterblick „strasse“ = Gehweglinie 0,6 m vor der Fassade; Fahrbahn und Gegenfassade fehlen.
+3 V7 nur 2D (Sturz über der Tür zählt als Wand), nur von der Fenstermitte (Gegenprobe A grün).
+4 Unterschlupf ohne Garage (immobilien.md 1), auch nicht in der Pflichttabelle.
+5 Laube mit Außenwänden 23,3 m² + Freisitz 4,4 = 27,7 m² > 24; Freisitz nur eine Zahl.
+6 Augenhöhe Kellerfenster (unten + 0,3) passt nicht zur Formel der Obergeschosse (Erdgeschossboden = unten).
+7 Garage ohne Tor; W1373 ist in den Stadtdaten Laden L238 (Abschleppdienst), Anwendung setzt laden null.
+8 Plattenwohnung: zwei Räume zu 24–26 m² auf 6 × 12 m gibt es in der WBS 70 nicht (3-Raum); lichte Höhe eher 2,60 als 2,50.
+9 Altbauwohnung endet 2,15 m vor der Ecke des Eckhauses G1511; „zwei Wohnungen je Geschoss“ widerspricht 18 Wohnungen auf 5 Geschossen.
+10 Treppenkasten Altbau 3,85 m für 3,72 m Geschoss zu kurz (rund 5 m).
+11 Alle Türen 1,3 m (Spielmaß, so benennen).
+12 Hausflur/Treppenhaus widerspricht Bauzettel 8.4.
+13 Falsche Quellenangaben (Bauzettel 8.3 Werkstatt; Zwecktabelle des Tests).
+14 V3 prüft nur Außenwände (Trennwand entfernt: grün); feste Raumhöhen, Fensterhöhen, Stellflächengrößen ungeprüft (Keller 1,9 m, Fenster über der Decke, Stellplatz 1 × 1 m, Bett 0,3 × 0,3 m: grün).
+15 „400 m über der Tür“ und aussen.y nur gegen den Baukasten (1 m Spiel), Laubenfläche aus selbst gemeldetem Freisitz, Festwerte gleich im Baukasten; „strasse“ angenommen ohne Prüfung, ob der Treffer der nächste ist.
+16 Hauskörper: erster Körper mit Tür (476 Häuser mit mehreren); Fassadenpunkt fällt still zurück; Gehweg-Assertion lässt 89° durch.
+Weitere: Altbaufenster 1,7 m hoch (Gründerzeit 2,0–2,4); Keller: Gang 2,6 m breit, nur zwei Verschläge zu 22 m²; Growhaus in bewohnter Wohnung (Quelle: leere Wohnung); Labor nur arm/einfach (Nordvorstadt prüfen); Treppenhaus ohne Quelle; Decke 0,3, Auge 1,5/0,3 ohne Quelle; BKleingG ohne § 20a (DDR-Lauben, nicht geprüft); Hinweis Keller „linke Hälfte“ falsch (rechts der Tür).
+Behebung: docs/plan/bauzettel-innen-ab.md Abschnitt 9.

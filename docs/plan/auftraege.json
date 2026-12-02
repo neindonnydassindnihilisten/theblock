@@ -33625,6 +33625,220 @@
    "pruefer": "Zweiter Prüfer über C8 Fassung 3 (Agent, 29.11.2026, 21:33–21:55): 16 Befunde (Summe statt je Stück, kleine Beute ohne Gewichtsgrenze, Maske schützt ganz, Tresorbohrer 9 kg in der Tasche, Handschuhe gesehen bei Besitz, Beschreibung im Auto, Kleidung fehlt, zwei Beute-Wege, Bauzettel nicht nachgezogen, Lücken der Prüfung) und 17 eigene Varianten, 14 grün – alle eingearbeitet (Bauzettel Inventar Abschnitt 8, Zeilen in test/k3-inventar-mutationen.cjs)."
   },
   {
+   "id": "2026-11-29-2319-ausbau-e",
+   "zeit": "2026-11-29 23:19",
+   "eingetragen": "29.11.2026, 23:19",
+   "system": "innen",
+   "wortlaut": "Lauf 1 der geplanten Aufgabe „THE BLOCK Ausbau E – Innenräume“ (Spur E der Ausbau-Läufe 29.–30.11.2026). Frage des Projektinhabers (29.11.2026, 22:55–23:0x): „Was ist mit Innenräumen?“ Fragerunde als Auswahl, Antworten: Wann „Jetzt als Spur E“; Erster Raum „Kesselhaus + ein Laden (Vorschlag)“ – „Kesselhaus wie entschieden als Unterkunft, dazu die Vorlage ‚Laden mit Hinterzimmer‘, weil Überfälle, Tresor, Kunden und stiller Alarm sie brauchen“; Übergang „Je nach Ort“ – „Bahnhof, Hallen und Kneipen nahtlos (Dach und obere Stockwerke blenden aus, Kamera bleibt), Wohnungen und kleine Läden mit kurzem Schnitt (Abblenden an der Tür, Raum darf größer sein als das Haus)“; Bilder „Erst Grauraum (Vorschlag)“ – „Wände, Böden, Möbel als Kästen mit Platzhalter-Namen; Bilder erst nach Abstimmung, vor jedem fal-Bild fragen“. Liste der Spur: E1 Betreten und Verlassen im Motor (nahtlos und Schnitt, alle drei Sichten, isometrisch soweit möglich, Kern src/k3/innen.js), E2 zwei Räume im Grauraum (Kesselhaus nahtlos, Vorlage Laden mit Hinterzimmer mit Schnitt an einem echten Laden, Vorlagen als Daten mit Stellflächen) – nichts darüber hinaus; längstens bis 30.11.2026, 11:30.",
+   "okay": {
+    "wortlaut": "Erst Grauraum (Vorschlag)",
+    "zeit": "29.11.2026, 23:0x"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "AUSBAU-E. Neuer Zweig claude/ausbau-innen ab f9005ac. Bau nur hinter dem Schalter INNEN=1 in eine eigene Probe-Spieldatei dist/der-block-karte3-probe-e.html; Hauptspieldatei, welt_motor.html (Datei), fahren.js, verkehr.js, fremde Kerne, Stadtdaten unverändert. Namen und Aussehen nur Platzhalter in eckigen Klammern.",
+   "status": "teilweise",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "E1a nahtlos: Kesselhaus durch die Tür hinein und hinaus, Dach und obere Teile von oben und isometrisch über Fußhöhe + 2,6 m ausgeblendet, Kamera bleibt, Kollision mit Innenwänden, Empore über die Treppe",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-innen.cjs",
+       "erwartet": [
+        "ERGEBNIS: 8 von 8"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "E1b Schnitt: Blende an der Tür, Raum an eigenem Ort, hinaus vor der richtigen Tür mit Blick nach draußen (auch im echten Motor)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/innen-welt-test.txt",
+       "enthaelt": [
+        "OK   W4",
+        "ERGEBNIS: 7 von 7"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "E1 Sichten innen: oben, Schulter, Brust und isometrisch (Sicht 5) ohne Blick durch Wände",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/innen-welt-test.txt",
+       "enthaelt": [
+        "OK   W5"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "E1 Kern src/k3/innen.js mit Schnittstelle für Spielstand, Polizei/Leute, Überfall (Verbindung im Kurzstand)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-e.md",
+       "enthaelt": [
+        "Schnittstelle für den Zusammenführ-Lauf",
+        "IN.speichern()",
+        "IN.stellflaechen(raum, zweck)"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "E2 Kesselhaus nahtlos im Grauraum nach der Beschreibung; Laden mit Hinterzimmer als Vorlage mit Stellflächen auf L119; Vorlagen als Daten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "daten/innen/laden-hinterzimmer.json",
+       "enthaelt": [
+        "stiller_alarm",
+        "tresor",
+        "kasse"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "daten/innen/kesselhaus.json",
+       "enthaelt": [
+        "[Dampfmaschine]",
+        "[Schalttafel]",
+        "[Wohnbereich]"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Gegenproben als Mutationen des Kerns, jede rot",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/innen-gegenproben.txt",
+       "enthaelt": [
+        "RC=0"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Ohne Schalter byte-gleich (Hauptspieldatei und Gamedesign-Probe gegen f9005ac)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/innen_bytegleich.py",
+       "erwartet": [
+        "ERGEBNIS: byte-gleich"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Zweiter Prüfer (zwei Runden), Befunde behoben oder als Frage im Kurzstand",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-innen-ab.md",
+       "enthaelt": [
+        "## 6. Zweiter Prüfer",
+        "## 7. Zweiter Prüfer, Runde 2"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "Gefallen, flüssiges Laufen mit Grafikkarte, Fragen im Schlussstand",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "blick",
+       "was": "Probe-Spieldatei, Sprungpunkte „Test: Innen – …“"
+      }
+     ],
+     "fehlt": "braucht den Blick des Projektinhabers (Tests ohne Grafikkarte)"
+    }
+   ],
+   "fehlt": "Anforderung 9 braucht den Projektinhaber",
+   "vorab": {
+    "f1": "Daten: art/karte3/stadt-haeuser/haeuser.json (20 Körper des Kesselhauses, Rahmen aus Körper haupt), laeden.json und gehwege.json (Laden L119, Haus G1918, Tür mit Kante zum Gehweg), art/karte3/l3 (Höhe wie der Motor). Gemessen: Hülle unten 3,63 m, Halle 14,5 × 13 m, Flügel 7,75 m, Anbau links 7,75 m, Anbau vorn 6 m mit Tür P(34, 1,5); Erdgeschoss G1918 8,2 × 13,3 m.",
+    "f2": "Annahmen im Bauzettel Abschnitt „Annahmen“ (1–7), je mit Prüfung an den Daten oder am Motor-Text (bodenY, blockiert ohne Höhe für die Kamera, steht je Bild aus bodenY).",
+    "f3": "Kein Fehler, sondern Neubau. Gleicher Grund wie früher: Kamera und Kollision sind eine Wahrheit (Haus-Vieleck) – drinnen braucht es dieselbe eine Wahrheit (Raumdaten für Bild und Kollision).",
+    "f4": "Prüfung test/k3-innen.cjs (I1–I8) und test/k3-innen-welt.cjs vor dem Kern; Ausgangswert: Kern und Daten fehlen (0 von 8); Hauptspieldatei aus haeuser_probe.py neu gebaut ist byte-gleich (Ausgangswert für die Byte-Gleichheit).",
+    "f5": "Bilder je Sicht (oben, Schulter, Brust, isometrisch) im Kesselhaus unten und auf der Empore, im Laden; vorher: das Kesselhaus von außen massiv. Der Projektinhaber sieht sie über die Sprungpunkte „Test: Innen – …“ der Probe.",
+    "f6": "Kleinster Schritt: Probe-Spieldatei mit den zwei Räumen; nicht angefasst: Hauptspieldatei, welt_motor.html (Datei), fahren.js, verkehr.js, Kerne anderer Spuren, Stadtdaten und Generatoren, alt/."
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Neues kommt in neue Dateien. Eigene Dateien je Spur: Sperre `docs/plan/auto-lauf-<spur>.json`",
+     "regel": "Abschnitt 3 ganz: eigene Dateien je Spur, gemeinsame nur markiert, Verbote, Kurzstand, oft hochladen."
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "Umlaufende Empore mit Geländer**, an der Wand alte Schalttafeln. **Wohnung oben in einer Ecke der Empore** an der Fensterwand",
+     "regel": "Abschnitte 4, 5, 5a: Kesselhaus innen, acht Vorlagen, gleiche Stellflächen, Zweck je Art."
+    },
+    "docs/plan/entscheidungen.md": {
+     "zitat": "Halle mit **umlaufender Empore mit Geländer** („man kann oben laufen\")",
+     "regel": "11.11. 22:40–23:17 und 18.11. 19:52–20:05: Empore, Wohnbereich, Sichten innen alle drei und isometrisch."
+    },
+    "docs/plan/ideen.md": {
+     "zitat": "Draufsicht von schräg oben nach Norden ohne Fluchtpunkt (nur Inspiration für das Aussehen)",
+     "regel": "isometrische Sicht = gerade Projektion, fester Winkel; Vorbild Project Zomboid."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "Marker draußen, Ziel drinnen, Öffnungszeiten, Schalter (nur zu Fuß, Autos erlaubt, Gruppe darf mit, Einbruch möglich",
+     "regel": "Abschnitt 18, R35: Türen als Daten mit Ziel und Blick, Räume als eigene Welten (Schnitt-Raum an eigenem Ort)."
+    },
+    "docs/plan/gta2-studie.md": {
+     "zitat": "Ein Dach ist näher an der Kamera als der Boden, also wird es größer",
+     "regel": "Abschnitt 1: von oben verdeckt das Dach – drinnen ausblenden; Treppen als Rampen (Abschnitt 2)."
+    },
+    "docs/plan/vorbilder.md": {
+     "zitat": "Dazu Vorbild fürs **Einrichten gekaufter Immobilien** (Möbelkatalog, Wände, Böden",
+     "regel": "Stellflächen als Daten, damit später ein Katalog darauf passt."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**Wunsch [W]:** Innenräume sollen wie draußen von oben und in der Ego-Sicht gehen.",
+     "regel": "Abschnitt 12: alle Sichten innen; Juwelier mit Vitrinen (Stellflächen Auslage)."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Ziel ist eine **Simulation**, keine Kulisse.",
+     "regel": "Grundsätze fester Takt und Ereignisse; Verbindungsplan vor dem Bau (Bauzettel Abschnitt 1)."
+    },
+    "docs/plan/bauzettel-sonderbauten-k3.md": {
+     "zitat": "Maschinenhalle mit Fliesenboden, große Maschine mit Schwungrad und Generator, Empore über Eck auf Säulen mit Geländer",
+     "regel": "Innenraum nach dem Foto (Empore auf Säulen mit Geländer, Schalttafelwand an der Empore); Maße aus sonderbauten.py; „umlaufend“ nach der Festlegung des Projektinhabers 11.11. (W11)."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "zweiter Prüfer als Subagent nach der Probe, Befunde beheben."
+    },
+    "docs/plan/bauzettel-innen-ab.md": {
+     "zitat": "Kamera der Schultersicht prallt drinnen an den Raumwänden (Abstand 0,5 m)",
+     "regel": "eigener Bauzettel, Prüfungen I1–I8 vor dem Kern."
+    }
+   }
+  },
+  {
    "id": "2026-11-30-0105-nacht-d",
    "zeit": "2026-11-30 00:31",
    "eingetragen": "30.11.2026, 01:05 (automatischer Lauf 5 der Spur D, Wortlaut aus der geplanten Aufgabe)",
@@ -34199,6 +34413,410 @@
     }
    ],
    "nachtrag": "Lauf 10 (30.11., 05:3x): C9 fertig in Lauf 9 (Commit 6501384); Szenen Fassung 5 aus Lauf 9 wird in Auftrag 2026-11-30-0528-ausbau-c abgeschlossen (Lauf 9 endete am Limit ohne Gegenproben-Ergebnis)."
+  },
+  {
+   "id": "2026-11-30-0126-ausbau-e-nacht",
+   "zeit": "2026-11-30 01:26",
+   "eingetragen": "30.11.2026, 01:26",
+   "system": "innen",
+   "wortlaut": "Lauf 2 der geplanten Aufgabe „THE BLOCK Ausbau E – Innenräume“, Nachtarbeit. Projektinhaber 30.11.2026, 00:31: „Wir haben genug zu tun oder? Nachts bleibt nichts stehen?“; Auswahl „Offene Punkte abarbeiten (Vorschlag)“ – „Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen. … Zusammengeführt wird dann Montag um 12:00.“ und zu Fragen „Nach Vorschlag entscheiden“ – „Die Spur entscheidet selbst, markiert es als kippbar und baut weiter. Namen und Design bleiben trotzdem Platzhalter.“ Offene Punkte laut Auftrag: isometrische Sicht innen, weitere Grundriss-Vorlagen aus architektur.md 5a (Altbauwohnung, Plattenwohnung, Kneipe, Garage/Werkstatt, Lagerhalle, Keller, Laube), die nahtlosen Orte Bahnhofshalle und Lagerhallen am Hafen, Stellflächen und Fensterblick als Daten – jedes gründlich wie ein Paket, im Grauraum und hinter dem Schalter INNEN=1; ab 30.11., 11:00 kein neues Stück.",
+   "okay": {
+    "wortlaut": "Offene Punkte abarbeiten (Vorschlag)",
+    "zeit": "30.11.2026, 00:31"
+   },
+   "bezug": "2026-11-29-2319-ausbau-e",
+   "deutung": "AUSBAU-E Nachtarbeit. Gleiche Grenzen wie Lauf 1 (nur INNEN=1, Probe dist/der-block-karte3-probe-e.html, Hauptspieldatei byte-gleich, welt_motor.html als Datei unverändert, fremde Kerne und Stadtdaten unverändert, Namen und Aussehen nur Platzhalter). Isometrische Sicht innen gibt es seit Lauf 1 (Sicht 5). Reihenfolge nach Wichtigkeit (Wahl W18): N1 Vorlagen-Baukasten für Räume mit Schnitt (Laden auf den Baukasten, dazu Altbauwohnung, Plattenwohnung, Garage/Werkstatt, Keller, Laube) mit Stellflächen je Zweck und Fensterblick als Daten; N2 nahtlose Räume in gewöhnlichen Häusern (Kneipe, Lagerhalle am Hafen); N3 Bahnhofshalle; N4 Kippfragen aus dem Schlussstand von Lauf 1.",
+   "status": "teilweise",
+   "vorab": {
+    "f1": "Daten: art/karte3/stadt-haeuser/haeuser.json (5101 Körper; Arten altbau 2087, platte 100, halle 43, schuppen 7; Läden u. a. kneipe 65, werkstatt 9, lager 7, boxkeller 3), gehwege.json (Türen, Kanten zum Gehweg), art/karte3/l3 (Höhe wie der Motor), die Vorlage laden-hinterzimmer.json aus Lauf 1. Je Vorlage wird ein echtes Haus passender Größe gewählt und gemessen (Bauzettel Abschnitt 8).",
+    "f2": "Annahmen im Bauzettel Abschnitt 8 „Annahmen“, je an den Daten geprüft (Hausgröße, Tür mit Kante zum Gehweg, Geschosshöhe, Straße vor dem Fenster).",
+    "f3": "Kein Fehler, Neubau. Ursache für die Mühe: laden() in innen_daten.py ist an eine Vorlage gebunden (Wände fest als Rechteck, eine Trennwand längs u) – darum erst der allgemeine Baukasten, dann die Vorlagen als reine Daten (gehört in den Generator, U2).",
+    "f4": "Prüfung test/k3-innen-vorlagen.cjs (V1–V8) vor dem Baukasten; Ausgangswert am Stand 1a7cd10: Vorlagen fehlen. Gegenprobe: der Laden aus dem Baukasten muss genau die Raumdaten von Lauf 1 ergeben (Vergleich), Mutationen der Daten und des Baukastens.",
+    "f5": "Bilder je Sicht in jeder neuen Vorlage (art/karte3/innen/vorlage-*.png) aus der Weltprüfung; vorher: die Häuser sind Punkte mit Tür. Der Projektinhaber sieht sie über „Test: Innen – …“ in der Probe.",
+    "f6": "Kleinster Schritt: eine Vorlage nach der anderen auf dem Baukasten, jede mit Prüfung grün hochgeladen. Nicht angefasst: Hauptspieldatei, welt_motor.html (Datei), fahren.js, verkehr.js, fremde Kerne, Stadtdaten und Generatoren, alt/."
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Neues kommt in neue Dateien. Eigene Dateien je Spur: Sperre `docs/plan/auto-lauf-<spur>.json`",
+     "regel": "Abschnitt 3 ganz: eigene Dateien je Spur, gemeinsame nur markiert, Verbote, Kurzstand, oft hochladen."
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "Umlaufende Empore mit Geländer**, an der Wand alte Schalttafeln. **Wohnung oben in einer Ecke der Empore** an der Fensterwand",
+     "regel": "Abschnitte 4, 5, 5a: Kesselhaus innen, acht Vorlagen, gleiche Stellflächen, Zweck je Art."
+    },
+    "docs/plan/entscheidungen.md": {
+     "zitat": "Halle mit **umlaufender Empore mit Geländer** („man kann oben laufen\")",
+     "regel": "11.11. 22:40–23:17 und 18.11. 19:52–20:05: Empore, Wohnbereich, Sichten innen alle drei und isometrisch."
+    },
+    "docs/plan/ideen.md": {
+     "zitat": "Draufsicht von schräg oben nach Norden ohne Fluchtpunkt (nur Inspiration für das Aussehen)",
+     "regel": "isometrische Sicht = gerade Projektion, fester Winkel; Vorbild Project Zomboid."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "Marker draußen, Ziel drinnen, Öffnungszeiten, Schalter (nur zu Fuß, Autos erlaubt, Gruppe darf mit, Einbruch möglich",
+     "regel": "Abschnitt 18, R35: Türen als Daten mit Ziel und Blick, Räume als eigene Welten (Schnitt-Raum an eigenem Ort)."
+    },
+    "docs/plan/gta2-studie.md": {
+     "zitat": "Ein Dach ist näher an der Kamera als der Boden, also wird es größer",
+     "regel": "Abschnitt 1: von oben verdeckt das Dach – drinnen ausblenden; Treppen als Rampen (Abschnitt 2)."
+    },
+    "docs/plan/vorbilder.md": {
+     "zitat": "Dazu Vorbild fürs **Einrichten gekaufter Immobilien** (Möbelkatalog, Wände, Böden",
+     "regel": "Stellflächen als Daten, damit später ein Katalog darauf passt."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**Wunsch [W]:** Innenräume sollen wie draußen von oben und in der Ego-Sicht gehen.",
+     "regel": "Abschnitt 12: alle Sichten innen; Juwelier mit Vitrinen (Stellflächen Auslage)."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Ziel ist eine **Simulation**, keine Kulisse.",
+     "regel": "Grundsätze fester Takt und Ereignisse; Verbindungsplan vor dem Bau (Bauzettel Abschnitt 1)."
+    },
+    "docs/plan/bauzettel-sonderbauten-k3.md": {
+     "zitat": "Maschinenhalle mit Fliesenboden, große Maschine mit Schwungrad und Generator, Empore über Eck auf Säulen mit Geländer",
+     "regel": "Innenraum nach dem Foto (Empore auf Säulen mit Geländer, Schalttafelwand an der Empore); Maße aus sonderbauten.py; „umlaufend“ nach der Festlegung des Projektinhabers 11.11. (W11)."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "zweiter Prüfer als Subagent nach der Probe, Befunde beheben."
+    },
+    "docs/plan/bauzettel-innen-ab.md": {
+     "zitat": "Kamera der Schultersicht prallt drinnen an den Raumwänden (Abstand 0,5 m)",
+     "regel": "eigener Bauzettel, Prüfungen I1–I8 vor dem Kern."
+    }
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "N1 Baukasten für Vorlagen mit Schnitt; Laden unverändert; Vorlagen Altbauwohnung, Plattenwohnung, Garage/Werkstatt, Keller (auf Häusern der Karte) und Laube (Probe) als Daten mit Stellflächen je Zweck",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-innen-vorlagen.cjs",
+       "erwartet": [
+        "ERGEBNIS: 9 von 9"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "N1 Fensterblick als Daten (Fassade, Augenhöhe, Straße mit Gegenfassade, Brandwand verboten), Labor/Growhaus/Versteck nicht einsehbar (3D)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/vorlagen-test.txt",
+       "enthaelt": [
+        "OK   V6",
+        "OK   V7"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "N1 Gegenproben: jede Prüfregel wird rot, wenn die Daten an der Stelle falsch sind",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/vorlagen-gegenproben.txt",
+       "enthaelt": [
+        "ERGEBNIS: 36 von 36"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "N1 Innenräume aus Lauf 1 weiter grün (I1–I8 laufen jetzt auch über die neuen Räume)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-innen.cjs",
+       "erwartet": [
+        "ERGEBNIS: 8 von 8"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "N1 im echten Motor: hinein und hinaus mit Schnitt, Wände halten, Kamera in allen Sichten (Probe-Spieldatei)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/vorlagen-welt-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 6 von 6"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Ohne Schalter byte-gleich (Hauptspieldatei und Gamedesign-Probe)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/innen_bytegleich.py",
+       "erwartet": [
+        "ERGEBNIS: byte-gleich"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Zweiter Prüfer N1, Befunde behoben oder als Frage im Kurzstand",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-innen-ab.md",
+       "enthaelt": [
+        "## 9. Zweiter Prüfer N1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "N2 nahtlose Räume in gewöhnlichen Häusern: Kneipe (G2004, L103) und Lagerhalle am Hafen (H1, L333) – Hülle des Hauses, Decke, Ausblenden über Fußhöhe + 2,6 m, Fenster, Wege",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-innen-nahtlos.cjs",
+       "erwartet": [
+        "ERGEBNIS: 8 von 8"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "N2 Gegenproben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/nahtlos-gegenproben.txt",
+       "enthaelt": [
+        "ERGEBNIS: 29 von 29"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 10,
+     "text": "N2/N2b im echten Motor: hinein und hinaus, Wände, Sichten, Nachbarhäuser im Umkreis isometrisch geschnitten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/nahtlos-welt-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 6 von 6"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 11,
+     "text": "N4a Kamera an der Wand hebt sich (Frage 4 aus Lauf 1 nach Vorschlag); Lauf 3: Scheitel, Übergang, Emporen, Sprung (K1–K6)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-innen-kamera.cjs",
+       "erwartet": [
+        "ERGEBNIS: 6 von 6"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 12,
+     "text": "N4a Gegenproben",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/kamera-gegenproben.txt",
+       "enthaelt": [
+        "ERGEBNIS: 17 von 18"
+       ]
+      }
+     ],
+     "fehlt": "17 von 18 Gegenproben rot. Grün bleibt „Zwischenstand hinter einer Wand nicht erkannt“ (kameraSieht als Absicherung; Neuanfang nach Sprung und kameraFern fangen jeden gemessenen Fall ab), begründet im Kopf der Gegenproben-Datei und im Bauzettel 14.6, nicht gestrichen"
+    },
+    {
+     "nr": 13,
+     "text": "Weltprüfung Lauf 1 weiter grün (Kesselhaus, Laden); Lauf 3: W7 Naht der Empore, Kamera oben an der Treppe",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/innen-welt-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 8 von 8"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 14,
+     "text": "Zweiter Prüfer N2, Befunde behoben oder als Frage",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-innen-ab.md",
+       "enthaelt": [
+        "## 11. Zweiter Prüfer N2"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 15,
+     "text": "N5 Wege drinnen (Lauf 2), in Lauf 3 neu gebaut: Netz je Raum, starke Teile, Ende in der Fläche, Belegung, Start im Körper, Ziel ohne Höhe; eigener Gänger, eigener kürzester Weg, Prüfräume, Zufallswege (W1–W10)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-innen-wege.cjs",
+       "erwartet": [
+        "ERGEBNIS: 10 von 10"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 16,
+     "text": "N5 Gegenproben (Lauf 3 neu gefasst)",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/wege-gegenproben.txt",
+       "enthaelt": [
+        "ERGEBNIS: 18 von 22"
+       ]
+      }
+     ],
+     "fehlt": "18 von 22 Gegenproben rot. Grün bleiben „Kantenmitte nie geprüft“, „Kante nur in der Mitte“, „Ausgabe auf mm gerundet“ (die Zugabe weg_rand und die 1-cm-Schritte der geraden Stücke decken sie in allen echten Räumen und Prüfräumen) und „ohne weg_rand und 5-cm-Schritten“ (rot, aber in W2/W8/W1 statt W10); begründet im Bauzettel 14.6, nicht gestrichen"
+    },
+    {
+     "nr": 17,
+     "text": "Lauf 3: Nähte der Emporenböden tragen (B1–B3) und die Empore ist ganz begehbar (B4)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-innen-naehte.cjs",
+       "erwartet": [
+        "ERGEBNIS: 4 von 4"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 18,
+     "text": "Lauf 3: Gegenproben Nähte",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/naehte-gegenproben.txt",
+       "enthaelt": [
+        "ERGEBNIS: 5 von 5"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 19,
+     "text": "Lauf 3: Befunde der zweiten Prüfer N4a/N5 und Lauf 3 behoben (Bauzettel 14)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-innen-ab.md",
+       "enthaelt": [
+        "### 14.5 Zweiter Prüfer Lauf 3"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 20,
+     "text": "Lauf 3, N7: Fensterblick auch in nahtlosen Räumen (Kesselhaus, Kneipe, Lagerhalle), mit verdeckter Öffnung (F1–F5)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-innen-fenster.cjs",
+       "erwartet": [
+        "ERGEBNIS: 5 von 5"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 21,
+     "text": "Lauf 3, N7: Gegenproben Fensterblick",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/fenster-gegenproben.txt",
+       "enthaelt": [
+        "ERGEBNIS: 12 von 12"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 22,
+     "text": "Lauf 3, N7: Zettel am Fenster im echten Motor (Y5) und Weltprüfung nahtlos",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/nahtlos-welt-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 6 von 6"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 23,
+     "text": "Lauf 3: Gegenproben Lauf 1 (Kern) weiter rot",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/innen-gegenproben.txt",
+       "enthaelt": [
+        "GEGENPROBEN: 48 von 48 rot"
+       ]
+      }
+     ]
+    }
+   ],
+   "lauf3": {
+    "zeit": "30.11.2026, 05:48–",
+    "notiz": "Lauf 3 setzt die Nachtarbeit fort (Behebung der zweiten Prüfer N4a/N5 und Lauf 3, Bauzettel 14); gleiche Grenzen."
+   },
+   "fehlt": "Gegenproben Kamera 17/18 und Wege 18/22 (begründet, nicht gestrichen); alles andere erfüllt"
   },
   {
    "id": "2026-11-30-0219-ausbau-b",
@@ -35257,6 +35875,111 @@
    }
   },
   {
+   "id": "2026-11-30-0814-ausbau-e-antworten",
+   "zeit": "2026-11-30 08:14",
+   "eingetragen": "30.11.2026, 08:14",
+   "system": "innen",
+   "wortlaut": "Antworten des Projektinhabers auf die Fragen im Schlussstand von Spur E (30.11.2026, 07:0x, Auswahl im Chat; übermittelt in der geänderten geplanten Aufgabe „THE BLOCK Ausbau E – Innenräume“): (1) Außentreppe zur Wohnung: „Begehbar mit Tür (Vorschlag)“ – man kann sie hochgehen, oben auf 6 m geht vom Podest eine Tür in den Wohnbereich (zweiter Eingang) → als nächstes Stück bauen, gründlich mit Prüfung zuerst. (3) Empore: „Um den ganzen Raum (Vorschlag)“ – bleibt. (6) Isometrische Sicht: „Auch draußen (Vorschlag)“ – Sicht 5 bleibt überall wählbar. Fragen 2, 4, 5 bleiben nach Vorschlag (kippbar). Trag die Antworten als Auftrag in auftraege.json und als Wahlen „vom Projektinhaber entschieden, 30.11.“ ein.",
+   "okay": {
+    "wortlaut": "Begehbar mit Tür (Vorschlag)",
+    "zeit": "30.11.2026, 07:0x"
+   },
+   "bezug": "2026-11-30-0126-ausbau-e-nacht",
+   "deutung": "AUSBAU-E. Wahlen W43–W45 (vom Projektinhaber entschieden, 30.11.). Nächstes Stück: N6 Außentreppe begehbar mit Tür vom Podest auf 6 m in den Wohnbereich – gleiche Grenzen (nur INNEN=1, Hauptspieldatei byte-gleich, sonderbauten.py und Häuserformen unverändert, nur Platzhalter-Kästen). Ab 11:00 kein neues Stück; was bis dahin nicht fertig und geprüft ist, steht im Schlussstand als angefangen.",
+   "status": "teilweise",
+   "vorab": {
+    "f1": "Daten: art/karte3/stadt-haeuser/haeuser.json (5101 Körper; Arten altbau 2087, platte 100, halle 43, schuppen 7; Läden u. a. kneipe 65, werkstatt 9, lager 7, boxkeller 3), gehwege.json (Türen, Kanten zum Gehweg), art/karte3/l3 (Höhe wie der Motor), die Vorlage laden-hinterzimmer.json aus Lauf 1. Je Vorlage wird ein echtes Haus passender Größe gewählt und gemessen (Bauzettel Abschnitt 8).",
+    "f2": "Annahmen im Bauzettel Abschnitt 8 „Annahmen“, je an den Daten geprüft (Hausgröße, Tür mit Kante zum Gehweg, Geschosshöhe, Straße vor dem Fenster).",
+    "f3": "Kein Fehler, Neubau. Ursache für die Mühe: laden() in innen_daten.py ist an eine Vorlage gebunden (Wände fest als Rechteck, eine Trennwand längs u) – darum erst der allgemeine Baukasten, dann die Vorlagen als reine Daten (gehört in den Generator, U2).",
+    "f4": "Prüfung test/k3-innen-vorlagen.cjs (V1–V8) vor dem Baukasten; Ausgangswert am Stand 1a7cd10: Vorlagen fehlen. Gegenprobe: der Laden aus dem Baukasten muss genau die Raumdaten von Lauf 1 ergeben (Vergleich), Mutationen der Daten und des Baukastens.",
+    "f5": "Bilder je Sicht in jeder neuen Vorlage (art/karte3/innen/vorlage-*.png) aus der Weltprüfung; vorher: die Häuser sind Punkte mit Tür. Der Projektinhaber sieht sie über „Test: Innen – …“ in der Probe.",
+    "f6": "Kleinster Schritt: eine Vorlage nach der anderen auf dem Baukasten, jede mit Prüfung grün hochgeladen. Nicht angefasst: Hauptspieldatei, welt_motor.html (Datei), fahren.js, verkehr.js, fremde Kerne, Stadtdaten und Generatoren, alt/."
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Neues kommt in neue Dateien. Eigene Dateien je Spur: Sperre `docs/plan/auto-lauf-<spur>.json`",
+     "regel": "Abschnitt 3 ganz: eigene Dateien je Spur, gemeinsame nur markiert, Verbote, Kurzstand, oft hochladen."
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "Umlaufende Empore mit Geländer**, an der Wand alte Schalttafeln. **Wohnung oben in einer Ecke der Empore** an der Fensterwand",
+     "regel": "Abschnitte 4, 5, 5a: Kesselhaus innen, acht Vorlagen, gleiche Stellflächen, Zweck je Art."
+    },
+    "docs/plan/entscheidungen.md": {
+     "zitat": "Halle mit **umlaufender Empore mit Geländer** („man kann oben laufen\")",
+     "regel": "11.11. 22:40–23:17 und 18.11. 19:52–20:05: Empore, Wohnbereich, Sichten innen alle drei und isometrisch."
+    },
+    "docs/plan/ideen.md": {
+     "zitat": "Draufsicht von schräg oben nach Norden ohne Fluchtpunkt (nur Inspiration für das Aussehen)",
+     "regel": "isometrische Sicht = gerade Projektion, fester Winkel; Vorbild Project Zomboid."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "Marker draußen, Ziel drinnen, Öffnungszeiten, Schalter (nur zu Fuß, Autos erlaubt, Gruppe darf mit, Einbruch möglich",
+     "regel": "Abschnitt 18, R35: Türen als Daten mit Ziel und Blick, Räume als eigene Welten (Schnitt-Raum an eigenem Ort)."
+    },
+    "docs/plan/gta2-studie.md": {
+     "zitat": "Ein Dach ist näher an der Kamera als der Boden, also wird es größer",
+     "regel": "Abschnitt 1: von oben verdeckt das Dach – drinnen ausblenden; Treppen als Rampen (Abschnitt 2)."
+    },
+    "docs/plan/vorbilder.md": {
+     "zitat": "Dazu Vorbild fürs **Einrichten gekaufter Immobilien** (Möbelkatalog, Wände, Böden",
+     "regel": "Stellflächen als Daten, damit später ein Katalog darauf passt."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**Wunsch [W]:** Innenräume sollen wie draußen von oben und in der Ego-Sicht gehen.",
+     "regel": "Abschnitt 12: alle Sichten innen; Juwelier mit Vitrinen (Stellflächen Auslage)."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Ziel ist eine **Simulation**, keine Kulisse.",
+     "regel": "Grundsätze fester Takt und Ereignisse; Verbindungsplan vor dem Bau (Bauzettel Abschnitt 1)."
+    },
+    "docs/plan/bauzettel-sonderbauten-k3.md": {
+     "zitat": "Maschinenhalle mit Fliesenboden, große Maschine mit Schwungrad und Generator, Empore über Eck auf Säulen mit Geländer",
+     "regel": "Innenraum nach dem Foto (Empore auf Säulen mit Geländer, Schalttafelwand an der Empore); Maße aus sonderbauten.py; „umlaufend“ nach der Festlegung des Projektinhabers 11.11. (W11)."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "zweiter Prüfer als Subagent nach der Probe, Befunde beheben."
+    },
+    "docs/plan/bauzettel-innen-ab.md": {
+     "zitat": "Kamera der Schultersicht prallt drinnen an den Raumwänden (Abstand 0,5 m)",
+     "regel": "eigener Bauzettel, Prüfungen I1–I8 vor dem Kern."
+    }
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Antworten als Wahlen eingetragen (W43–W45, vom Projektinhaber entschieden, 30.11.)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-e.md",
+       "enthaelt": [
+        "W43",
+        "vom Projektinhaber entschieden, 30.11."
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "N6 Außentreppe begehbar (Boden auf Läufen und Podesten, Kollision), Tür vom Podest auf 6 m in den Wohnbereich; Prüfung zuerst mit Ausgangswert",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-innen-ab.md",
+       "enthaelt": [
+        "## 15. N6 Außentreppe"
+       ]
+      }
+     ],
+     "notiz": "nicht gebaut: die Außentreppe draußen hat nur volle Podeste ohne Läufe (sonderbauten.py); begehbar braucht eine Änderung am Sonderbau, die nicht zu Spur E gehört (Bauzettel 15) – offen für den Zusammenführ-Lauf/Karten-Chat · Lauf 4 (Auftrag 2026-11-30-0955-ausbau-e-n6): Tür vom Podest auf 6 m in den Wohnbereich, Podest begehbar, Geländer gebaut und geprüft; nur die Läufe fehlen."
+    }
+   ],
+   "fehlt": "Läufe der Außentreppe (Sonderbau, nicht E); Tür und Podest seit Lauf 4 gebaut (Bauzettel 17)"
+  },
+  {
    "id": "2026-11-30-0815-sparkasse-d",
    "zeit": "2026-11-30 00:31",
    "eingetragen": "30.11.2026, 08:1x (automatischer Lauf 6 der Spur D, Wortlaut aus der geplanten Aufgabe)",
@@ -35343,6 +36066,243 @@
     "runde1": "30.11., 08:4x, „N11 haltbar: nein“: 250 m halten; aber die verschobene Sparkasse L370 verdrängte den Markt aus G3136 (einziges Haus ab 500 m² dort); Rückfall auf Genossenschaftsbank ungeprüft; WD53-Begründung (Hälfte des Rasters) falsch; Sprungpunkt-Text 6/2; veralteter Satz im Nachtrag; Nebenwirkungen (Bewohner +7, 32 Zellen) nicht genannt. → N11b: Märkte zuerst (WD54), Prüfung der Mischung mit Gegenprobe, Texte berichtigt; dazu WD55 (Zelle nicht vor der Wache) nach Polizei I P2.",
     "runde2": "30.11., 09:1x, „N11b haltbar: ja“: Befunde 4, 11, 13, 14, 15 gelöst; offen Texte (WD53 Abstände 265–361 m, Zellen 69 von 160 gegen 10c, Weg zur Bank) und Gesamt auf den neuen Zellen – berichtigt, Gesamt nachgelaufen (11/12, G4 wie immer)."
    }
+  },
+  {
+   "id": "2026-11-30-0955-ausbau-e-n6",
+   "zeit": "2026-11-30 09:55",
+   "eingetragen": "30.11.2026, 09:55",
+   "system": "innen",
+   "wortlaut": "Antworten des Projektinhabers auf die Fragen im Schlussstand von Spur E (30.11.2026, 07:0x, Auswahl im Chat; übermittelt in der geänderten geplanten Aufgabe „THE BLOCK Ausbau E – Innenräume“): (1) Außentreppe zur Wohnung: „Begehbar mit Tür (Vorschlag)“ – man kann sie hochgehen, oben auf 6 m geht vom Podest eine Tür in den Wohnbereich (zweiter Eingang) → als nächstes Stück bauen, gründlich mit Prüfung zuerst. (3) Empore: „Um den ganzen Raum (Vorschlag)“ – bleibt. (6) Isometrische Sicht: „Auch draußen (Vorschlag)“ – Sicht 5 bleibt überall wählbar. Fragen 2, 4, 5 bleiben nach Vorschlag (kippbar). Trag die Antworten als Auftrag in auftraege.json und als Wahlen „vom Projektinhaber entschieden, 30.11.“ ein. – Lauf 4 der geplanten Aufgabe (30.11.2026, 09:47): „Nach der Außentreppe nimm die offenen Punkte … Die Sperre erst ab 30.11., 11:00 auf fertig.“",
+   "okay": {
+    "wortlaut": "Begehbar mit Tür (Vorschlag)",
+    "zeit": "30.11.2026, 07:0x"
+   },
+   "bezug": "2026-11-30-0814-ausbau-e-antworten",
+   "deutung": "AUSBAU-E Lauf 4. N6a: der Teil der Außentreppe, der zu Spur E gehört – Tür in der Flügelwand auf Emporenhöhe (6 m) in den Wohnbereich, das Podest auf 6 m als begehbares Außenstück im Kern (zählt nicht als drinnen), Geländer als Platzhalter-Kasten an den freien Kanten, Sprungpunkt. Die Läufe zwischen den Podesten bleiben beim Sonderbau (sonderbauten.py gehört nicht zu E, Bauzettel 15) – Auftrag an den Karten-Chat/Zusammenführ-Lauf. Gleiche Grenzen: nur INNEN=1, Hauptspieldatei byte-gleich. Ab 11:00 kein neues Stück.",
+   "status": "teilweise",
+   "vorab": {
+    "f1": "Daten: haeuser.json (Sonderbau Kesselhaus, Rolle treppe: 4 Stützen 3,63–12,63 m, drei Podeste 6,5 × 2,5 m auf 6,63/9,63/12,63 m), innen-daten.json (Empore 9,699 m, Fensterwand des Flügels q 15, Wohnbereich s 46,5–52,5).",
+    "f2": "Annahmen im Bauzettel 17 „Annahmen“ (Podest an der Wand, 7 cm Stufe, Stützen neben der Tür, 2,85 m Luft unter dem oberen Podest, Fenster frei), je gemessen.",
+    "f3": "Kein Fehler, Neubau. Ursache, warum nur ein Teil: die Läufe gehören zum Sonderbau (Bauzettel 15) – gehört in den Generator der Sonderbauten, nicht in E.",
+    "f4": "test/k3-innen-treppe.cjs vor dem Bau, Ausgangswert 1 von 7 (treppe-ausgangswert.txt); nach dem zweiten Prüfer 4 von 7 (treppe-ausgangswert-pruefer2.txt); Gegenproben 25 von 25; Welt Z0–Z4.",
+    "f5": "Bild aus Sicht der Figur: Sprungpunkt „Test: Innen – Kesselhaus Außentreppe oben“ (Podest, Blick auf die Tür) in der Probe; sieht der Projektinhaber mit Grafikkarte.",
+    "f6": "Kleinster Schritt: Tür + Podest ohne Läufe; nicht angefasst: sonderbauten.py, Häuser, Hauptspieldatei, Motor."
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Neues kommt in neue Dateien. Eigene Dateien je Spur: Sperre `docs/plan/auto-lauf-<spur>.json`",
+     "regel": "Abschnitt 3 ganz: eigene Dateien je Spur, gemeinsame nur markiert, Verbote, Kurzstand, oft hochladen."
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "Umlaufende Empore mit Geländer**, an der Wand alte Schalttafeln. **Wohnung oben in einer Ecke der Empore** an der Fensterwand",
+     "regel": "Abschnitte 4, 5, 5a: Kesselhaus innen, acht Vorlagen, gleiche Stellflächen, Zweck je Art."
+    },
+    "docs/plan/entscheidungen.md": {
+     "zitat": "Halle mit **umlaufender Empore mit Geländer** („man kann oben laufen\")",
+     "regel": "11.11. 22:40–23:17 und 18.11. 19:52–20:05: Empore, Wohnbereich, Sichten innen alle drei und isometrisch."
+    },
+    "docs/plan/ideen.md": {
+     "zitat": "Draufsicht von schräg oben nach Norden ohne Fluchtpunkt (nur Inspiration für das Aussehen)",
+     "regel": "isometrische Sicht = gerade Projektion, fester Winkel; Vorbild Project Zomboid."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "Marker draußen, Ziel drinnen, Öffnungszeiten, Schalter (nur zu Fuß, Autos erlaubt, Gruppe darf mit, Einbruch möglich",
+     "regel": "Abschnitt 18, R35: Türen als Daten mit Ziel und Blick, Räume als eigene Welten (Schnitt-Raum an eigenem Ort)."
+    },
+    "docs/plan/gta2-studie.md": {
+     "zitat": "Ein Dach ist näher an der Kamera als der Boden, also wird es größer",
+     "regel": "Abschnitt 1: von oben verdeckt das Dach – drinnen ausblenden; Treppen als Rampen (Abschnitt 2)."
+    },
+    "docs/plan/vorbilder.md": {
+     "zitat": "Dazu Vorbild fürs **Einrichten gekaufter Immobilien** (Möbelkatalog, Wände, Böden",
+     "regel": "Stellflächen als Daten, damit später ein Katalog darauf passt."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**Wunsch [W]:** Innenräume sollen wie draußen von oben und in der Ego-Sicht gehen.",
+     "regel": "Abschnitt 12: alle Sichten innen; Juwelier mit Vitrinen (Stellflächen Auslage)."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Ziel ist eine **Simulation**, keine Kulisse.",
+     "regel": "Grundsätze fester Takt und Ereignisse; Verbindungsplan vor dem Bau (Bauzettel Abschnitt 1)."
+    },
+    "docs/plan/bauzettel-sonderbauten-k3.md": {
+     "zitat": "Maschinenhalle mit Fliesenboden, große Maschine mit Schwungrad und Generator, Empore über Eck auf Säulen mit Geländer",
+     "regel": "Innenraum nach dem Foto (Empore auf Säulen mit Geländer, Schalttafelwand an der Empore); Maße aus sonderbauten.py; „umlaufend“ nach der Festlegung des Projektinhabers 11.11. (W11)."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "zweiter Prüfer als Subagent nach der Probe, Befunde beheben."
+    },
+    "docs/plan/bauzettel-innen-ab.md": {
+     "zitat": "Kamera der Schultersicht prallt drinnen an den Raumwänden (Abstand 0,5 m)",
+     "regel": "eigener Bauzettel, Prüfungen I1–I8 vor dem Kern."
+    }
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung test/k3-innen-treppe.cjs vor dem Bau mit Ausgangswert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/treppe-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 1 von 7"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Tür vom Podest auf 6 m in den Wohnbereich (1,3 × 2,2 m, kein Fenster in der Öffnung, ganz über dem Wohnbereich)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-innen-treppe.cjs",
+       "erwartet": [
+        "OK   T1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Podest begehbar als Außenstück: trägt, zählt nicht als drinnen, nicht von unten/oben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-innen-treppe.cjs",
+       "erwartet": [
+        "OK   T2"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Durch die Tür hinein und hinaus ohne Fall (Kern und echter Motor)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-innen-treppe.cjs",
+       "erwartet": [
+        "OK   T3"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/treppe-welt.txt",
+       "enthaelt": [
+        "ERGEBNIS: 5 von 5"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Geländer 1 m an den freien Kanten, vom Podest fällt keiner",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-innen-treppe.cjs",
+       "erwartet": [
+        "OK   T4"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Läufe der Außentreppe (hochgehen vom Hof)",
+     "status": "offen",
+     "fehlt": "gehört zum Sonderbau sonderbauten.py, nicht zu Spur E (Bauzettel 15, 17.1) – Auftrag an Karten-Chat/Zusammenführ-Lauf im Kurzstand",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-e.md",
+       "enthaelt": [
+        "Für den Karten-Chat / Zusammenführ-Lauf"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Gegenproben und zweiter Prüfer mit Behebung",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-innen-treppe-mutationen.cjs",
+       "erwartet": [
+        "ERGEBNIS: 25 von 25"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/pruefer2-n6a.txt",
+       "enthaelt": [
+        "Befunde"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Bestehende Prüfungen grün, Probe mit Sprungpunkt, ohne Schalter byte-gleich",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/k3-innen.cjs",
+       "erwartet": [
+        "ERGEBNIS: 8 von 8"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/innen/welt-lauf4.txt",
+       "enthaelt": [
+        "ERGEBNIS: 8 von 8"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "Ansehen mit Grafikkarte",
+     "status": "offen",
+     "fehlt": "braucht den Blick des Projektinhabers",
+     "pruefung": [
+      {
+       "art": "blick",
+       "was": "Podest und Tür (Sprungpunkt „Test: Innen – Kesselhaus Außentreppe oben“)"
+      }
+     ]
+    },
+    {
+     "nr": 10,
+     "text": "Schlussstand und Sperre „fertig“ ab 11:00",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-e.md",
+       "enthaelt": [
+        "Schlussstand (Lauf 4",
+        "Spur E fertig"
+       ]
+      }
+     ]
+    }
+   ],
+   "pruefer_vorab": "Zweiter Prüfer N6a (Subagent, 10:08–10:14): 6 Befunde, siehe art/karte3/innen/pruefer2-n6a.txt und Bauzettel 17.1 (1, 4, 6a, 6b, 6d behoben; 2, 3, 5 offen mit Grund; 6c bewusst).",
+   "fehlt": "Läufe der Außentreppe (hinauf vom Hof) – gehören zum Sonderbau sonderbauten.py, nicht zu Spur E (Bauzettel 15, 17.1 Befund 2); Gefallen und flüssiges Laufen prüft nur der Projektinhaber"
   },
   {
    "id": "2026-11-30-1110-ausbau-a",

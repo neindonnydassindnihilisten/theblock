@@ -1,0 +1,24 @@
+# Gegenproben test/k3-innen-wege.cjs
+ROT  ok W2 Körper sperren im Netz nicht (Spielraum fest) (auch W4, W5, W8, W9, W1)
+ROT  ok W2 harte Körper nur mit Radius 0,38 (W7 vergessen) (auch W5, W8, W9, W1)
+GRÜN!   W2 Kantenmitte nie geprüft (Lauf 3: Stelle im neuen Netz) (rot: )
+ROT  ok W2 Glätten ohne Prüfung (auch W5, W8, W9, W1)
+ROT  ok W9 Stufe beliebig hoch (seitlich auf die Treppe)
+ROT  ok W3 Fläche: davor statt darin (Befund 4)
+ROT  ok W3 Umweg (Schätzung zehnfach, gierig, ohne Glätten) (auch W9)
+ROT  ok W3 Möbel-Zugang 1,5 m weit
+ROT  ok W9 Ziele ohne Inseln (Lauf 3: Stelle im neuen Netz, Kandidaten aus allen Teilen)
+ROT  ok W6 Weg hängt von der Reihenfolge ab (Netz wird beim zweiten Mal anders) (auch W1, W2, W3, W4, W7, W8, W1)
+ROT  ok W6 langsam (Netz bei jeder Anfrage neu) (auch W4, W9)
+ROT  ok W7 wegZu nimmt die längste
+ROT  ok W7 Belegung nicht beachtet
+ROT  ok W8 Start im Körper: null (kein Ausweichen) (auch W4, W1)
+ROT  ok W8 Ziel ohne Höhe: falscher Boden (6 m höher)
+GRÜN!   W10 Lauf 3, zweiter Prüfer Befund 2: Kante nur in der Mitte und nur, wenn beide Enden knapp (rot: )
+GRÜN!   W10 Lauf 3, Befund 3: Ausgabe auf mm gerundet (rot: )
+GRÜN!   W10 Lauf 3: ohne Zugabe weg_rand und mit 5-cm-Schritten (rot: W2, W8, W1)
+ROT  ok W9 Lauf 3, Befund 5: Teile nur schwach (jeder erreicht jeden)
+ROT  ok W9 Lauf 3, Befund 8: höchstens 3 Böden je Zelle
+ROT  ok W9 Lauf 3, Nachprüfer Befund 1: Erreichbarkeit ohne Schließung über Zwischenteile
+ROT  ok W1 Suche bricht nach 50 Knoten ab (auch W2, W3, W5, W7, W8, W9)
+ERGEBNIS: 18 von 22 Gegenproben rot

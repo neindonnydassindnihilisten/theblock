@@ -1,0 +1,38 @@
+# Ausgangswert test/k3-innen-kamera.cjs (Lauf 3, erweitert um Empore, Treppe, Scheitel, Zurück, K4) am Stand f02c066, 30.11.2026, 06:4x
+ROT  K1 an der Wand: Kamera hebt sich, bleibt im Raum, unter der Decke, weg von Wänden, Figur im Bild
+       kesselhaus (655.0 | 1255.5) Gier 0: Kamera 0.20 m am Kopf, nicht gehoben
+       plattenwohnung:L1758_3 (870.8 | 316.3) Gier 1: Kamera nur 0.25 m über dem Scheitel
+       plattenwohnung:L1758_3 (870.8 | 316.3) Gier 2: Kamera nur 0.25 m über dem Scheitel
+       plattenwohnung:L1758_3 (870.8 | 316.3) Gier 3: Kamera nur 0.25 m über dem Scheitel
+       plattenwohnung:L1758_3 (870.8 | 316.3) Gier 4: Kamera nur 0.25 m über dem Scheitel
+       plattenwohnung:L1758_3 (870.8 | 316.3) Gier 5: Kamera nur 0.25 m über dem Scheitel
+       plattenwohnung:L1758_3 (870.8 | 316.9) Gier 1: Kamera nur 0.25 m über dem Scheitel
+       plattenwohnung:L1758_3 (870.8 | 316.9) Gier 2: Kamera nur 0.25 m über dem Scheitel
+       plattenwohnung:L1758_3 (870.8 | 316.9) Gier 3: Kamera nur 0.25 m über dem Scheitel
+       plattenwohnung:L1758_3 (870.8 | 316.9) Gier 4: Kamera nur 0.25 m über dem Scheitel
+       plattenwohnung:L1758_3 (870.8 | 316.9) Gier 5: Kamera nur 0.25 m über dem Scheitel
+       plattenwohnung:L1758_3 (870.8 | 317.5) Gier 1: Kamera nur 0.25 m über dem Scheitel
+OK   K2 sonst unverändert (frei, draußen, Schnitt-Raum gleich wie vorher)
+       draußen nie, frei nie gehoben (61272 freie Stellungen)
+OK   K3 wiederholbar
+       gleiche Eingabe, gleiche Kamera
+ROT  K4 Folge im Lauf: kein zusätzlicher Sprung, nie in Wand oder Platte, kommt im Stand am Ziel an
+       Kern hat kameraFolge nicht
+       zu wenig Läufe (0)
+ERGEBNIS: 2 von 4 Prüfungen grün
+
+# Nachtrag 06:4x: K5 (Prüfraum ohne Treppenwangen) nach den Gegenproben geschrieben (die Wangen nahmen der Empore jede Wirkung); erster Lauf am damaligen Kern rot:
+# ROT  K5 … Treppe s 6.6 quer -0.3 Gier 4: Empore zwischen Kamera und Figur (Sicht in 10 Schritten übersprang die 0,2 m dicke Empore) – behoben, danach 5 von 5.
+
+# Nachtrag 07:1x: K6 (Sprung im Raum) nach dem zweiten Prüfer Lauf 3, am Stand 20b3b6e + Wege-Behebung:
+ROT  K6 nach einem Sprung im Raum (mit und ohne abbrechen): Kamera im Raum, keine Wand zwischen Kamera und Kopf (Lauf 3, zweiter Prüfer Befund 1)
+       garage-werkstatt:L238: Kamera außerhalb des Raums (92.56 | 407.01 | 699.65) nach abbrechen
+       garage-werkstatt:L238: Kamera außerhalb des Raums (92.56 | 407.01 | 699.65) ohne abbrechen
+ERGEBNIS: 5 von 6 Prüfungen grün
+
+# Nachtrag 07:2x: K6b (Fall des zweiten Prüfers: Sprung ohne abbrechen, alter Versatz zeigt durch die Außenwand) am Kern 20b3b6e rot:
+ROT  K6 nach einem Sprung im Raum (mit und ohne abbrechen): Kamera im Raum, keine Wand zwischen Kamera und Kopf (Lauf 3, zweiter Prüfer Befund 1)
+       kesselhaus: nach dem Sprung (653.7 | 1251.0) Kamera hinter der Wand (653.67 | 6.59 | 1249.89)
+       kneipe:L103: nach dem Sprung (1152.4 | 1843.9) Kamera hinter der Wand (1153.65 | 8.83 | 1843.86)
+       kneipe:L103: nach dem Sprung (1152.4 | 1843.9) Kamera hinter der Wand (1153.65 | 8.83 | 1843.86)
+       lagerhalle:L333: nach dem Sprung (155.9 | 1733.7) Kamera hinter der Wand (157.15 | 5.63 | 1733.70)

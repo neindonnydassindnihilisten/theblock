@@ -1,0 +1,12 @@
+Zweiter Prüfer Spur E, Nachtarbeit N4a (kameraNah) und N5 (weg/wegZu), 30.11.2026, 03:1x; Stand bd956f0; Subagent nach docs/plan/pruefer-vorlage.md, Befunde sind Fehler.
+1 Plattenwohnung (2,6 m): Kamera hebt sich nur auf 2,25 m, 0,25 m über dem Scheitel; 135 von 245 gehobenen Stellungen < 0,6 m vom Kopf (am nächsten 0,35) – schlechter als vorher. nah_luft gegen den Kopfpunkt 1,6 m statt gegen den Scheitel.
+2 Sprung an der 0,9-m-Schwelle ohne Übergang (Sprünge > 0,3 m je Bild 182 → 514–523 beim Rückwärtsgehen an Wände).
+3 Oben an der Treppe im Kesselhaus bleibt die Kamera am Kopf (0,27–0,39 m).
+4 Wege enden 0,6 m vor Bodenflächen statt darin (29 von 29).
+6 K1 nur unterster Boden, Treppe ausgelassen (Kern ohne Wirkung auf Empore: grün). 7 K1 prüft Abstand zur Figur und Zurückgehen nicht (nah_hoch 0,7 und nah_zurueck 0: grün).
+8 „Eigener Gänger“ in W2 nutzt W.blockiert und W.boden (wand_plus 0: grün). 9 wegZu nur einmal geprüft (längster statt kürzester: grün). 10 W3 erlaubt 2,5 × + 6 m; Glättung ungeprüft. 11 W6 schwankt mit Last, nur Mittelwert (Original hier 373 ms, rot).
+12 Laufzeit: Lagerhalle Mittel 1,5 s, schlimmster Fall 4,5 s, unerreichbar 3,2–4,1 s; Kesselhaus Mittel 1 s, bis 3 s; Speicher bis 300 MB. Ursachen: Ziel im Möbel ohne Fläche läuft bis 400.000 Schritte, Abbruch unter 0,6 m bei harten Möbeln fast nie, veraltete Haufeneinträge, Eckprüfung ohne Zwischenspeicher.
+13 Start in einem Körper/auf einer Stellfläche → null (kein Ausweichen); [x, z, y] gegen [x, y, z] in kameraNah; ohne Höhe NaN; keine Belegung (alle Kunden zu kunde_1).
+14 Glättung übernimmt Rasterschritt ungeprüft; Rasterschritte prüfen nur den Endpunkt; Risse an den Nähten der Emporenböden (z. B. 653,90 | 1257,02: boden liefert 6 m tiefer).
+15 _wegC hängt von der Reihenfolge ab (nicht geprüft); Kommentar 0,25 statt 0,1; bestD mit/ohne Faktor 1,2; kameraNah ohne Sprunghöhe sp.y.
+Behebung: docs/plan/bauzettel-innen-ab.md Abschnitt 14.

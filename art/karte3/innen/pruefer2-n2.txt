@@ -1,0 +1,16 @@
+Zweiter Prüfer Spur E, Nachtarbeit N2/N2b (30.11.2026, 02:4x; Subagent nach docs/plan/pruefer-vorlage.md, Befunde sind Fehler). Stand: nahtlos 8/8, Gegenproben 19/19, Weltprüfung 5/5.
+1 Trennwände unsichtbar: bauRaum überspringt alle Körper der Art wand; nahtlos zeichnet nur r.waende (Kneipe w_hinten, w_wc_lager; Büro der Halle) – Bilder belegen es.
+2 Schlitz 15 cm zwischen Trennwand und schräger Außenwand der Kneipe (u 0,27–0,42), rechts rund 3 cm; drin() prüft nur „im Raum“.
+3 wache_1/2 in Zone halle, liegen in halle_ost; 24 % des Hallenbodens in keiner Zone.
+4 Haken 3 meldet jetzt jedes Haus – Schnitt der Nachbarn wirkt auch im Kesselhaus (Bilder welt-kesselhaus-* geändert); N2b nicht im Bauzettel.
+5 Schnitt der Nachbarn: Traufe statt First, Rechteck statt Grundriss, fester Umkreis 30 m trotz Zoom; hohle Schalen; nur „umgebung > 0“ geprüft.
+6 Vorlagen nur auf ein Haus (absolute u-Werte).
+7 Gezeichnete Wände ungeprüft (Wand gelöscht, auf 9,65 m gekappt, andere Kante, Dicke 0: grün).
+8 Fläche der Decke ungeprüft (Dreieck, y1 = y0: grün).
+9 Zone der Stellflächen in N1 ungeprüft.
+10 Prüfungen gegen eigene Werte (Decke gegen r.y0; Regel flaches Dach aus dem Baukasten übernommen, ohne „not r3“).
+11 Keine Gegenproben zu 1–3, 7–9, N2b.
+12 Kein Hauseingang für die 4 Wohnungen von G2004. 13 Toiletten ein Raum, kein Hinterausgang. 14 Halle nur ein Ausgang (Fluchtweg), Spannweite 39 m ohne Stützen (nicht geprüft). 15 „Oberlicht“-Band in der Wand statt Dachoberlichter.
+16 Lagerhalle: Tresor nur Stellfläche, Wachen nur Plätze, keine Deckung. 17 Kneipe ohne Tresor/Hinterzimmer (Geldwäsche). 18 Flugsicht ohne Schnitt.
+19 „Wahl W29“ im Code, nicht in wahlen-e.md. 20 Maße beider Räume ohne W-Nummer; Kneipentür 1,6 m gegen W22.
+Behebung: docs/plan/bauzettel-innen-ab.md Abschnitt 11.

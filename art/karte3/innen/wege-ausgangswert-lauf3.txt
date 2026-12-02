@@ -1,0 +1,60 @@
+# Ausgangswert test/k3-innen-wege.cjs (Lauf 3, erweitert: eigener Gänger, eigener kürzester Weg, Zeiten, Reihenfolge, Belegung, Start im Körper, Ziel ohne Höhe) am Stand ac37eee, 30.11.2026, 06:3x
+OK   W1 von der Tür zu jeder Stellfläche ein Weg
+       73 Wege von der Tür zu allen Stellflächen in 8 Räumen
+OK   W2 jeder Weg ist begehbar (eigener Gänger: keine Wand, kein Körper, keine Stufe zu hoch)
+       alle Wege mit dem eigenen Gänger abgelaufen (eigene Kollision und eigener Boden, Schritt 0.05 m)
+ROT  W3 kein Umweg gegen den eigenen kürzesten Weg, Ziel erreicht (in der Fläche)
+       kesselhaus → lager_1: endet 0.59 m vor der Fläche statt darin (Befund 4)
+       kesselhaus → lager_2: endet 0.55 m vor der Fläche statt darin (Befund 4)
+       kesselhaus → lager_3: endet 0.52 m vor der Fläche statt darin (Befund 4)
+       kesselhaus → lager_4: endet 0.53 m vor der Fläche statt darin (Befund 4)
+       kesselhaus → lager_5: endet 0.52 m vor der Fläche statt darin (Befund 4)
+       kesselhaus → lager_6: endet 0.58 m vor der Fläche statt darin (Befund 4)
+       kesselhaus → wohnen_frei: endet 0.54 m vor der Fläche statt darin (Befund 4)
+       laden-hinterzimmer:L119 → personal: endet 0.50 m vor der Fläche statt darin (Befund 4)
+       laden-hinterzimmer:L119 → kunde_1: endet 0.51 m vor der Fläche statt darin (Befund 4)
+       laden-hinterzimmer:L119 → kunde_2: endet 0.59 m vor der Fläche statt darin (Befund 4)
+       laden-hinterzimmer:L119 → kunde_3: endet 0.58 m vor der Fläche statt darin (Befund 4)
+       laden-hinterzimmer:L119 → tresor: endet 0.55 m vor der Fläche statt darin (Befund 4)
+ROT  W4 unmögliche Ziele: null, und schnell
+       kesselhaus: Ziel in [Dampfmaschine] braucht 1117 ms
+       kesselhaus: Ziel draußen braucht 665 ms
+       lagerhalle:L333: Ziel in [Hochregal] braucht 3674 ms
+       lagerhalle:L333: Ziel in [Hochregal] braucht 3789 ms
+       lagerhalle:L333: Ziel in [Hochregal] braucht 3370 ms
+       lagerhalle:L333: Ziel draußen braucht 2724 ms
+OK   W5 Empore nur über die Treppe (Kesselhaus)
+       Halle → Bett auf der Empore über die Treppe, 14 Punkte
+ROT  W6 wiederholbar, unabhängig von der Reihenfolge, schnell
+       langsamster Weg lagerhalle:L333 → wache_3 2402 ms (Grenze 400)
+ROT  W7 wegZu nimmt die nächste freie Stellfläche (Belegung)
+       kesselhaus lager: Belegung lager_1 nicht beachtet
+       kesselhaus lager: alle belegt und trotzdem ein Weg
+       laden-hinterzimmer:L119 kunde: Belegung kunde_1 nicht beachtet
+       laden-hinterzimmer:L119 kunde: alle belegt und trotzdem ein Weg
+       laden-hinterzimmer:L119 auslage: Belegung auslage_1 nicht beachtet
+       laden-hinterzimmer:L119 auslage: alle belegt und trotzdem ein Weg
+       plattenwohnung:L1758_3 bett: Belegung bett_2 nicht beachtet
+       plattenwohnung:L1758_3 bett: alle belegt und trotzdem ein Weg
+       keller:G2721 lager: Belegung lager_1 nicht beachtet
+       keller:G2721 lager: alle belegt und trotzdem ein Weg
+       kneipe:L103 gast: Belegung gast_1 nicht beachtet
+       kneipe:L103 gast: alle belegt und trotzdem ein Weg
+ROT  W8 Start im Körper, Ziel ohne Höhe
+       kesselhaus: Ziel ohne Höhe: kein Weg
+       laden-hinterzimmer:L119: Start an [Tresen] (im Körper): kein Weg
+       laden-hinterzimmer:L119: Ziel ohne Höhe: kein Weg
+       altbauwohnung:G503: Start an [Sofa] (im Körper): kein Weg
+       altbauwohnung:G503: Ziel ohne Höhe: kein Weg
+       plattenwohnung:L1758_3: Start an [Sofa] (im Körper): kein Weg
+       plattenwohnung:L1758_3: Ziel ohne Höhe: kein Weg
+       garage-werkstatt:L238: Start an [Werkbank] (im Körper): kein Weg
+       garage-werkstatt:L238: Ziel ohne Höhe: kein Weg
+       keller:G2721: Ziel ohne Höhe: kein Weg
+       kneipe:L103: Start an [Tresen] (im Körper): kein Weg
+       kneipe:L103: Ziel ohne Höhe: kein Weg
+ERGEBNIS: 3 von 8 Prüfungen grün
+
+real	2m48.381s
+user	2m44.175s
+sys	0m2.012s

@@ -1,0 +1,38 @@
+# Ausgangswert test/k3-innen-wege.cjs nach dem zweiten Prüfer Lauf 3 (Gänger 1 cm, W9 Podest/Treppe seitlich/vier Böden, W10 Zufallswege) am Stand 20b3b6e, 30.11.2026, 06:5x
+OK   W1 von der Tür zu jeder Stellfläche ein Weg
+       73 Wege von der Tür zu allen Stellflächen in 8 Räumen
+ROT  W2 jeder Weg ist begehbar (eigener Gänger: keine Wand, kein Körper, keine Stufe zu hoch)
+       lagerhalle:L333 → tresor: gesperrt bei (191.42 | 1723.12 | 2.74)
+OK   W3 kein Umweg gegen den eigenen kürzesten Weg, Ziel erreicht (in der Fläche)
+       jeder Weg endet in der Fläche (oder höchstens 0.7 m am Möbel), höchstens 1.05 × eigener kürzester Weg + 0.3 m
+OK   W4 unmögliche Ziele: null, und schnell
+       Ziele im Möbel, im Leeren, unbekannte Räume und Zwecke: kein Weg; langsamste unmögliche Anfrage 65.1 ms (Grenze 100)
+OK   W5 Empore nur über die Treppe (Kesselhaus)
+       Halle → Bett auf der Empore über die Treppe, 16 Punkte
+OK   W6 wiederholbar, unabhängig von der Reihenfolge, schnell
+       zwei Welten, umgekehrte Reihenfolge: gleiche Wege (24); Median 3.1 ms, langsamster 79 ms, erste Anfrage je Raum höchstens 254 ms
+OK   W7 wegZu nimmt die nächste freie Stellfläche (Belegung)
+       9 Zwecke mit mehreren Stellflächen: wegZu nimmt die nächste (höchstens 0.5 m länger), belegte werden übersprungen
+ROT  W8 Start im Körper, Ziel ohne Höhe
+       garage-werkstatt:L238: Weg vom Körper weg: gesperrt bei (92.86 | 696.11 | 405.22)
+ROT  W9 Prüfräume: Treppe ohne Wangen nur von unten betreten; abgeschlossener Bereich und Podest nur hinunter sofort null; vier Böden übereinander
+       Podest: null nach 776 ms (Grenze 100)
+       vierter Boden: kein Weg auf der obersten Platte
+ROT  W10 Zufallswege zwischen erreichbaren Punkten aller Räume: immer ein Weg, immer begehbar (Lauf 3, zweiter Prüfer Befund 4)
+       48 von 1482 Zufallswegen falsch
+       kesselhaus (666.58 | 1249.34 | 3.70) → (657.36 | 1244.28 | 3.70): gesperrt bei (666.34 | 1247.61 | 3.70)
+       kesselhaus (664.17 | 1248.79 | 9.70) → (659.94 | 1253.13 | 3.70): gesperrt bei (661.36 | 1253.48 | 3.70)
+       kesselhaus (668.80 | 1248.90 | 3.70) → (656.36 | 1256.21 | 3.70): gesperrt bei (666.27 | 1247.57 | 3.70)
+       kesselhaus (659.76 | 1257.75 | 3.70) → (663.58 | 1239.82 | 3.70): gesperrt bei (663.36 | 1245.90 | 3.70)
+       kesselhaus (662.95 | 1255.94 | 3.70) → (658.00 | 1244.37 | 3.70): gesperrt bei (662.82 | 1247.67 | 3.70)
+       kesselhaus (656.79 | 1234.84 | 3.70) → (667.16 | 1244.52 | 3.70): gesperrt bei (658.02 | 1235.98 | 3.70)
+       kesselhaus (664.38 | 1242.71 | 3.70) → (659.21 | 1233.54 | 9.70): gesperrt bei (656.71 | 1246.64 | 3.70)
+       kesselhaus (663.86 | 1254.30 | 3.70) → (661.04 | 1234.42 | 3.70): gesperrt bei (663.36 | 1245.90 | 3.70)
+       laden-hinterzimmer:L119 (1019.62 | 1690.83 | 405.99) → (1023.49 | 1699.89 | 405.99): gesperrt bei (1020.65 | 1691.73 | 405.99)
+       laden-hinterzimmer:L119 (1021.63 | 1693.88 | 405.99) → (1024.09 | 1698.78 | 405.99): gesperrt bei (1022.98 | 1695.22 | 405.99)
+       altbauwohnung:G503 (1232.07 | 914.78 | 404.99) → (1232.29 | 911.90 | 404.99): gesperrt bei (1232.40 | 913.12 | 404.99)
+ERGEBNIS: 6 von 10 Prüfungen grün
+
+# Nachtrag 09:0x (Nachprüfer Lauf 3, Befund 1): W9 (c2) Kette nur hinunter – am Kern ohne Schließung der Erreichbarkeit rot, am Kern grün:
+ROT: W9 Prüfräume: Treppe ohne Wangen nur von unten betreten; abgeschlossener Bereich und Podest nur hinunter sofort null; vier Böden übereinander
+ERGEBNIS: 9 von 10 Prüfungen grün

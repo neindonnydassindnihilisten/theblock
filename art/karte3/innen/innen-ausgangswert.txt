@@ -1,0 +1,18 @@
+Kern fehlt oder lädt nicht: /home/claude/theblock/src/k3/innen.js (Cannot find module '/home/claude/theblock/src/k3/innen.js')
+ROT  I1 Daten: Wände, Böden, Stellflächen im Raum; Vorlage passt zum Haus
+       Kern fehlt
+ROT  I2 Sturzkarte innen: jeder Boden trägt
+       Kern fehlt
+ROT  I3 Wände: kein Durchgang außer Tür
+       Kern fehlt
+ROT  I4 Empore nur über die Treppe
+       Kern fehlt
+ROT  I5 Hin und zurück (nahtlos und Schnitt)
+       Kern fehlt
+ROT  I6 Kamera: kein Blick durch Wände, Ausblenden nur über dem Spieler
+       Kern fehlt
+ROT  I7 Schnittstelle: Ereignisse, Speichern/Laden, Sichtlinie, Stellflächen
+       Kern fehlt
+ROT  I8 Gleichlauf: wiederholbar, unabhängig von der Schrittgröße
+       Kern fehlt
+ERGEBNIS: 0 von 8 Prüfungen grün

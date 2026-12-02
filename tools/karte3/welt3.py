@@ -1594,6 +1594,11 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU
                     soll=_VS + 'Hier: Ort des Falls „Raub“ der Prüfung Polizei I (P5). Nächste Telefonzelle 165 m Fußweg (vorher 131 m); der Zeuge kommt im Test nicht vor dem Ende der Fahndung an. Weg zur Zelle für die ganze Stadt: halber Weg 76 m, 90 % 145 m (wie vorher).', fehlt=_VF))
     D['orte'][1:1] = _dn
 # AUSBAU-D Ende
+# AUSBAU-E Anfang: Innenräume (Auftrag 2026-11-29-2319-ausbau-e) – nur mit INNEN=1 (Probe-Spieldatei), sonst bleibt die Ausgabe byte-gleich
+if os.environ.get('INNEN') == '1':
+    import innen_probe as _IP
+    _IP.daten(D, K)
+# AUSBAU-E Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))
 if GELD_PROBE: html = html.replace('</script></body></html>', '</script><script>' + GELD_PROBE + '</script></body></html>')   # Probe Geld läuft nach dem Motor (liest window.__k3)
@@ -1601,6 +1606,9 @@ if GELD_PROBE:                                                          # Zeiche
     _alt = "K3V.belegt.get(p.id)!=='fest')continue;kasten(p.x,bodenY(p.x,p.y),p.y,p.a+Math.PI/2,4.3,1.7,1.45,AFARBE[(p.richtung*7+Math.round(p.s))%AFARBE.length])}}"
     assert html.count(_alt) == 1, 'Zeichen-Haken: Stelle im Motor nicht genau einmal gefunden'
     html = html.replace(_alt, _alt[:-1] + 'if(window.__k3zeichne)window.__k3zeichne(kasten,bodenY,eye,AFARBE)}')
+# AUSBAU-E Anfang: Kern und Motor-Haken der Innenräume (nur INNEN=1)
+if os.environ.get('INNEN') == '1': html = _IP.html(html)
+# AUSBAU-E Ende
 html = html.replace('__MB__', '%.1f' % (len(html.encode()) / 1e6))
 AUS = os.environ.get('AUS') or 'dist/der-block-karte3.html'
 os.makedirs('dist', exist_ok=True); open(AUS, 'w').write(html)

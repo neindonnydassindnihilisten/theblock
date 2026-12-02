@@ -1,0 +1,56 @@
+=== Abnahme: 2026-11-30-0126-ausbau-e-nacht (2026-11-30 01:26) ===
+„Lauf 2 der geplanten Aufgabe „THE BLOCK Ausbau E – Innenräume“, Nachtarbeit. Projektinhaber 30.11.2026, 00:31: „Wir haben genug zu tun oder? Nachts bleibt nichts stehen?“; Auswahl „Offene Punkte abarbeiten (Vorschlag)“ – „Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, grü"
+
+✔ erfüllt       N1 Baukasten für Vorlagen mit Schnitt; Laden unverändert; Vorlagen Altbauwohnung, Plattenwohnung, Garage/Werkstatt, Keller (auf Häusern der Karte) und Laube (Probe) als Daten mit Stellflächen je Zweck
+      ERGEBNIS: 9 von 9 Prüfungen grün
+✔ erfüllt       N1 Fensterblick als Daten (Fassade, Augenhöhe, Straße mit Gegenfassade, Brandwand verboten), Labor/Growhaus/Versteck nicht einsehbar (3D)
+      art/karte3/innen/vorlagen-test.txt vorhanden und belegt
+✔ erfüllt       N1 Gegenproben: jede Prüfregel wird rot, wenn die Daten an der Stelle falsch sind
+      art/karte3/innen/vorlagen-gegenproben.txt vorhanden und belegt
+✔ erfüllt       N1 Innenräume aus Lauf 1 weiter grün (I1–I8 laufen jetzt auch über die neuen Räume)
+      ERGEBNIS: 8 von 8 Prüfungen grün
+✔ erfüllt       N1 im echten Motor: hinein und hinaus mit Schnitt, Wände halten, Kamera in allen Sichten (Probe-Spieldatei)
+      art/karte3/innen/vorlagen-welt-test.txt vorhanden und belegt
+✔ erfüllt       Ohne Schalter byte-gleich (Hauptspieldatei und Gamedesign-Probe)
+      ERGEBNIS: byte-gleich
+✔ erfüllt       Zweiter Prüfer N1, Befunde behoben oder als Frage im Kurzstand
+      docs/plan/bauzettel-innen-ab.md vorhanden und belegt
+✔ erfüllt       N2 nahtlose Räume in gewöhnlichen Häusern: Kneipe (G2004, L103) und Lagerhalle am Hafen (H1, L333) – Hülle des Hauses, Decke, Ausblenden über Fußhöhe + 2,6 m, Fenster, Wege
+      ERGEBNIS: 8 von 8 Prüfungen grün
+✔ erfüllt       N2 Gegenproben
+      art/karte3/innen/nahtlos-gegenproben.txt vorhanden und belegt
+✔ erfüllt       N2/N2b im echten Motor: hinein und hinaus, Wände, Sichten, Nachbarhäuser im Umkreis isometrisch geschnitten
+      art/karte3/innen/nahtlos-welt-test.txt vorhanden und belegt
+✔ erfüllt       N4a Kamera an der Wand hebt sich (Frage 4 aus Lauf 1 nach Vorschlag); Lauf 3: Scheitel, Übergang, Emporen, Sprung (K1–K6)
+      ERGEBNIS: 6 von 6 Prüfungen grün
+◐ teilweise     N4a Gegenproben
+      17 von 18 Gegenproben rot. Grün bleibt „Zwischenstand hinter einer Wand nicht erkannt“ (kameraSieht als Absicherung; Neuanfang nach Sprung und kameraFern fangen jeden gemessenen Fall ab), begründet im Kopf der Gegenproben-Datei und im Bauzettel 14.6, nicht gestrichen
+✔ erfüllt       Weltprüfung Lauf 1 weiter grün (Kesselhaus, Laden); Lauf 3: W7 Naht der Empore, Kamera oben an der Treppe
+      art/karte3/innen/innen-welt-test.txt vorhanden und belegt
+✔ erfüllt       Zweiter Prüfer N2, Befunde behoben oder als Frage
+      docs/plan/bauzettel-innen-ab.md vorhanden und belegt
+✔ erfüllt       N5 Wege drinnen (Lauf 2), in Lauf 3 neu gebaut: Netz je Raum, starke Teile, Ende in der Fläche, Belegung, Start im Körper, Ziel ohne Höhe; eigener Gänger, eigener kürzester Weg, Prüfräume, Zufallswege (W1–W10)
+      ERGEBNIS: 10 von 10 Prüfungen grün
+◐ teilweise     N5 Gegenproben (Lauf 3 neu gefasst)
+      18 von 22 Gegenproben rot. Grün bleiben „Kantenmitte nie geprüft“, „Kante nur in der Mitte“, „Ausgabe auf mm gerundet“ (die Zugabe weg_rand und die 1-cm-Schritte der geraden Stücke decken sie in allen echten Räumen und Prüfräumen) und „ohne weg_rand und 5-cm-Schritten“ (rot, aber in W2/W8/W1 statt W10); begründet im Bauzettel 14.6, nicht gestrichen
+✔ erfüllt       Lauf 3: Nähte der Emporenböden tragen (B1–B3) und die Empore ist ganz begehbar (B4)
+      ERGEBNIS: 4 von 4 Prüfungen grün
+✔ erfüllt       Lauf 3: Gegenproben Nähte
+      art/karte3/innen/naehte-gegenproben.txt vorhanden und belegt
+✔ erfüllt       Lauf 3: Befunde der zweiten Prüfer N4a/N5 und Lauf 3 behoben (Bauzettel 14)
+      docs/plan/bauzettel-innen-ab.md vorhanden und belegt
+✔ erfüllt       Lauf 3, N7: Fensterblick auch in nahtlosen Räumen (Kesselhaus, Kneipe, Lagerhalle), mit verdeckter Öffnung (F1–F5)
+      ERGEBNIS: 5 von 5 Prüfungen grün
+✔ erfüllt       Lauf 3, N7: Gegenproben Fensterblick
+      art/karte3/innen/fenster-gegenproben.txt vorhanden und belegt
+✔ erfüllt       Lauf 3, N7: Zettel am Fenster im echten Motor (Y5) und Weltprüfung nahtlos
+      art/karte3/innen/nahtlos-welt-test.txt vorhanden und belegt
+✔ erfüllt       Lauf 3: Gegenproben Lauf 1 (Kern) weiter rot
+      art/karte3/innen/innen-gegenproben.txt vorhanden und belegt
+
+Daueranforderungen:
+✔ Quellen-Check bestanden – Quellen-Check bestanden.
+✔ Kartenprüfer Karte 2 ohne Fehler – 48 Regeln geprüft · 0 passen nicht
+✔ Spurnetz-Prüfregeln ohne Fehler – S19  Hinweis      Spurverteilung: 55–65 % 1 + 1, 15–25 % 2 + 2, 15–25 % Einbahn (Hinweis): 1+1 58 % · 2+2 24 % · einbahn 18 %
+✔ Altes Spiel eingefroren (alt/ unverändert seit der Trennung) – alt unverändert
+✔ Neue Seite hängt nicht am alten Spiel – ENDE

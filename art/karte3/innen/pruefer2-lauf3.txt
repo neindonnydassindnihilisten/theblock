@@ -1,0 +1,12 @@
+Zweiter Prüfer Spur E, Lauf 3 (Behebung N4a/N5: B1 Nähte, B2 Kamera, B3 Wege, B4 Empore), 30.11.2026, 06:3x–06:4x; Stand 725107e; Subagent nach docs/plan/pruefer-vorlage.md, Befunde sind Fehler. Gekürzt.
+1 B2: kameraFolge behält Zustand über einen Sprung (abbrechen, Sprungpunkt, Laden, Sichtwechsel) – Kamera nach Sprung im selben Raum hinter der Außenwand (raumAn null), 3 von 19 Bildern. Prüflücke: K4 legt je Lauf einen neuen Kern an, springt nie; inW misst nur Abstand, nicht Seite.
+2 B3: Kantenmitte nur, wenn beide Enden knapp – Ecke einer Trennwand im Keller (1322,62 | 800,75) auf der Kante, Weg nicht begehbar; 12 von 1480 Zufallswegen.
+3 B3: Runden der Ausgabe auf mm macht geprüfte Stücke ungültig; 6 von 1480 Zufallswegen.
+4 Prüflücke W2: nur 73 Wege Tür → Stellfläche; eigener Gänger bildet strecke des Kerns nach (gleiche 5-cm-Punkte).
+5 B3: Inseln schwach zusammenhängend (eine Richtung genügt) – Podest +1,0 m nur hinunter: Ziel darauf null erst nach 1,4–1,5 s; Punkt-Ziel könnte unerreichbare nächste Kandidaten wählen.
+6 Behauptete Laufzeiten (unter 0,1 s, erste bis 0,4 s) gegen Sollwerte der Prüfung (400 ms, 2000 ms) und Messung (183 ms, 317/1030 ms).
+7 Prüflücke B1/B3: naht_toleranz 0,025 bleibt grün; B3 nur 3 cm, nur Emporenkanten, nicht Treppenseiten.
+8 B3: höchstens 3 Böden je Zelle, der vierte stumm weggelassen (nach Reihenfolge, nicht Höhe); keine Prüfung Netz gegen boden().
+9 K4 vergleicht den Stand mit kameraNah des Kerns und baut die Kamera des Motors mit Funktionen des Kerns.
+In Ordnung: B4 (nur die Treppenöffnung ohne Geländer, Säulen 35 → 32 neu verteilt, andere Räume gleich), Umriss ohne Toleranz, Grenzen der Kamera = W36/W37, Regeln der Wege = Motor, Netz Lagerhalle 237 ms / 14 MB, k_naht auf der Naht. Nicht geprüft: zweite Insel der Kneipe 4,26 m² bei (1156,14 | 1840,92).
+Behebung: docs/plan/bauzettel-innen-ab.md Abschnitt 14.5.

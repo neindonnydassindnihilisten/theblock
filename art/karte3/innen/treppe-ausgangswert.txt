@@ -1,0 +1,30 @@
+ROT  T1 Tür in der Fensterwand des Flügels auf Emporenhöhe zum Podest (Breite ≥ 1,3 m, Höhe ≥ 2,1 m, kein Fenster in der Öffnung)
+       Podest 9.63 (Empore 9.699), Türen auf Emporenhöhe: 0
+ROT  T2 Podest auf 6 m trägt überall (eigene Lage aus haeuser.json), zählt nicht als drinnen; vom Boden darunter aus trägt es nicht
+       400 Punkte auf dem Podest: 400 ohne Boden auf 9.63, 0 drinnen, 0 tragen vom Boden aus
+       (664.72 | 1228.66): Boden keiner statt 9.63
+       (662.38 | 1228.87): Boden keiner statt 9.63
+       (662.08 | 1228.22): Boden keiner statt 9.63
+       (660.35 | 1229.73): Boden keiner statt 9.63
+       (659.82 | 1228.56): Boden keiner statt 9.63
+ROT  T3 Durchgang: vom Wohnbereich durch die Tür aufs Podest und zurück in 1-cm-Schritten ohne Sperre, ohne Fall; drinnen/draußen und Ereignisse stimmen
+ROT  T4 Vom Podest fällt keiner: in 24 Richtungen bis zur Sperre trägt der Boden auf Podesthöhe (Geländer an den freien Kanten)
+       Richtung 0°: Fall bei (662.27 | 1228.98) auf den Boden der Welt
+       Richtung 15°: Fall bei (662.27 | 1228.99) auf den Boden der Welt
+       Richtung 30°: Fall bei (662.27 | 1228.99) auf den Boden der Welt
+       Richtung 45°: Fall bei (662.27 | 1228.99) auf den Boden der Welt
+       Richtung 60°: Fall bei (662.27 | 1228.99) auf den Boden der Welt
+       Richtung 75°: Fall bei (662.27 | 1228.99) auf den Boden der Welt
+       Richtung 90°: Fall bei (662.26 | 1228.99) auf den Boden der Welt
+       Richtung 105°: Fall bei (662.26 | 1228.99) auf den Boden der Welt
+       Richtung 120°: Fall bei (662.26 | 1228.99) auf den Boden der Welt
+       Richtung 135°: Fall bei (662.26 | 1228.99) auf den Boden der Welt
+       Richtung 150°: Fall bei (662.26 | 1228.99) auf den Boden der Welt
+       Richtung 165°: Fall bei (662.26 | 1228.99) auf den Boden der Welt
+ROT  T5 Zweiter Eingang als Daten: Tür „nahtlos“ mit Punkt draußen auf dem Podest und drinnen auf der Empore
+       keine nahtlose Tür mit der Id der Öffnung
+ROT  T6 Sprungpunkt „Test: Innen – Kesselhaus Außentreppe …“ auf dem Podest mit Höhe
+       0 Sprungpunkte
+OK   T7 Unter dem Podest bleibt alles wie vorher: am Boden sperrt der Kern dort nichts zusätzlich
+       25 Punkte unter dem Podest, 0 gesperrt
+ERGEBNIS: 1 von 7 Prüfungen grün

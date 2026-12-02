@@ -1,0 +1,9 @@
+Zweiter Prüfer N6a (Außentreppe, Lauf 4, 30.11.2026, 10:08–10:14; Subagent nach docs/plan/pruefer-vorlage.md, Commits e0fad17..6a37876; nichts geändert)
+Befunde (Kurzfassung, Wortlaut im Lauf):
+1. Tür führt nicht in den Wohnbereich, sondern auf den Umlauf daneben (Tür s 45,6–46,9, Wohnbereich ab s 46,5; 0,6 m hinter der Wand nur 31 % der Türbreite über „[Wohnbereich]“; Innenpunkt nicht im Wohnbereich).
+2. „man kann sie hochgehen“ (W43) nicht umgesetzt – Läufe fehlen; Auftrag muss „teilweise“ mit „fehlt“ heißen.
+3. Podest als volles Deck 6,5 × 2,5 m gibt es so in echt nicht (Läufe liegen in der Grundfläche); das Stück macht die Vereinfachung des Sonderbaus begehbar und schreibt sie in T2 fest.
+4. Boden „aussen“ ohne Obergrenze: boden(662.3, 1229.2, 12.63 oder 20) = 9.63 – wer auf dem 9-m-Podest stünde, fiele 3 m durch (heute unerreichbar, mit Läufen ja); kein Test.
+5. Geländer rundum geschlossen in den Innendaten – mit Läufen sperrt es das Lauf-Ende; keine Kopplung, kein Wächter.
+6a. Geländerhöhe 1 m nirgends gemessen (0,4 m bliebe grün). 6b. Blickrichtungen (aussen, innen, Sprungpunkt) ungeprüft. 6c. Art „tuer_empore“ fällt aus den allgemeinen Türprüfungen (filtern auf „tuer“). 6d. T3 geht nur auf der Mitte; frei ist der Durchgang nur ±0,06/0,07 m quer.
+Geprüft ohne Befund: Grenze (sonderbauten.py, Häuser unverändert), T 7/7, I 8/8, Gegenproben gelesen, eigene Flutung 20.877 Zellen ohne Fall, Höhen (vom Hof, 3-m-Podest, bis 8,0 trägt nichts), Sprung (0,59 m, nicht über das Geländer), unter dem Podest, Stützen, Schornstein, Fenster/Pfeiler, Küchenzeile erreichbar, Wege zur Hoftür, I1/I2/I6 keine Lockerung. Foto rueckseite2-eigen.png liegt nicht auf dem Rechner.

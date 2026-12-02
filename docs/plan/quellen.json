@@ -805,6 +805,39 @@
     "docs/plan/pruefer-vorlage.md": "f491d0581eee"
    },
    "abgeglichen": "2026-11-29"
+  },
+  "innen": {
+   "doc": "docs/plan/bauzettel-innen-ab.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/ausbau-1127.md",
+    "docs/plan/architektur.md",
+    "docs/plan/entscheidungen.md",
+    "docs/plan/ideen.md",
+    "docs/plan/re3-studie.md",
+    "docs/plan/gta2-studie.md",
+    "docs/plan/vorbilder.md",
+    "docs/plan/erfahrungen.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/bauzettel-sonderbauten-k3.md",
+    "docs/plan/pruefer-vorlage.md",
+    "docs/plan/bauzettel-innen-ab.md"
+   ],
+   "hinweis": "AUSBAU-E: angelegt 29.11.2026 (Ausbau-Lauf 1 der Spur E, Innenräume E1/E2).",
+   "stand": {
+    "docs/plan/ausbau-1127.md": "46c263838819",
+    "docs/plan/architektur.md": "69645ea3c327",
+    "docs/plan/entscheidungen.md": "9d2e32c94146",
+    "docs/plan/ideen.md": "2e5ce9b41a41",
+    "docs/plan/re3-studie.md": "558573ab09e1",
+    "docs/plan/gta2-studie.md": "0af3acdaee80",
+    "docs/plan/vorbilder.md": "4734ae08cf4d",
+    "docs/plan/erfahrungen.md": "451d269c5a7a",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/bauzettel-sonderbauten-k3.md": "791da273b07c",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee"
+   },
+   "abgeglichen": "2026-11-30"
   }
  },
  "eintraege": [
@@ -2211,6 +2244,17 @@
    ],
    "status": "offen",
    "grund": "C5 (29.11.): nur „Provokation klingt ab“ (Respekt zurück zur 0); Zonen-Stärke, Wellen, Gegenangriff später (ohne Sprühen, Bauzettel Abschnitt 2)"
+  },
+  {
+   "id": "R35",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Ein- und Ausgänge als Daten mit Schaltern; Innenräume als eigene Welten",
+   "wohin": "Gebäude, Immobilien, Einbruch",
+   "systeme": [
+    "wirtschaft",
+    "innen"
+   ],
+   "status": "offen"
   }
  ]
 }
