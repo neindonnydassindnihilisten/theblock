@@ -36804,7 +36804,7 @@
    },
    "vorab": {
     "f1": "Daten: preise.json kurier {je 12, mehr 2}; REGELN in kurier.js; Geld-Leiter Weg kurier (480 DM/h, Arbeit 98 DM/h, Lauf 19).",
-    "f2": "Annahmen im Bauzettel.",
+    "f2": "Annahmen: (1) der Lohn hängt nur an je_pf, mehr_pf und schnell (kurier.js Z. 37/42) – geprüft am Code; (2) die Geld-Leiter misst den Weg Kurier einzeln mit --wege kurier,arbeit – geprüft: 480 DM/h wie Lauf 19; (3) die Tests schreiben den alten Lohn als Soll fest (k3-kurier.cjs SOLL, k3-kurier-gesamt.cjs lohn_pf, Mutationen) – gefunden mit grep und nachgezogen; (4) Telefon-Auftrag „kurier“ hat einen eigenen Lohn (preise.auftrag.kurier 500) und bleibt – geprüft in preise.json.",
     "f3": "Ursache: Lohn aus dem alten Spiel übernommen, mit 3 Runden je Spieltag ergibt das 480 DM/h – fünfmal eine Anstellung.",
     "f4": "GL6 in test/k3-geldleiter.cjs mit --nur kurier, vor dem Bau rot (Ausgangswert ~480).",
     "f5": "Im Spiel: Reiter „Ausbau A7a (Probe): Kurier vom Kiosk“, Lohn je Päckchen im Zettel.",
