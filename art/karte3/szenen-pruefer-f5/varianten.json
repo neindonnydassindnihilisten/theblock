@@ -1,0 +1,16 @@
+[
+ ["v1 Greifen nur unter 2,0 m (Grenze ohne Zulage)", "src/k3/szenen.js", "if (d <= R.greif_m + 1e-9 && this.N.frei(", "if (d < R.greif_m - 1e-9 && this.N.frei("],
+ ["v2 Ziel 4 m vor dem Opfer statt dahinter", "src/k3/szenen.js", "[qo.x + (qo.x - qt.x) * k, qo.y + (qo.y - qt.y) * k]", "[qo.x - (qo.x - qt.x) * k, qo.y - (qo.y - qt.y) * k]"],
+ ["v3 Punkt hinter dem Opfer nicht auf 4 m normiert", "src/k3/szenen.js", "const k = d > 0.01 ? R.hinter_m / d : 0;", "const k = R.hinter_m;"],
+ ["v4 Neu-Ausrichtung nach der ersten Sekunde jede Runde", "src/k3/szenen.js", "S.streit = this.echt + R.neu_s;", "S.streit = S.seit + R.neu_s;"],
+ ["v5 stehender Täter bleibt nach dem Anlauf stehen (kein Gehtempo 1,3)", "src/k3/szenen.js", "v0: [t.v > 0 ? t.v : this.R.gehtempo, o.v > 0", "v0: [t.v, o.v > 0"],
+ ["v6 Takt ab dem Zugriff statt ab dem Beginn", "src/k3/szenen.js", "this.z.raube++; return false;", "this.z.raube++; this.naechste = this.echt + this.R.takt_s; return false;"],
+ ["v7 nur eine fremde Flucht unterbricht den Anlauf", "src/k3/szenen.js", "if (r && !r.szene) { this.beende('unterbrochen'); return false; }", "if (r && !r.szene && r.art === 'fliehen') { this.beende('unterbrochen'); return false; }"],
+ ["v8 Schlag des Spielers ans Opfer stört den Raub nicht", "src/k3/szenen.js", "if (S && e.von === 'spieler' && (d.opfer === S.a || d.opfer === S.b)) this.beende('gestoert');", "if (S && e.von === 'spieler' && (S.art === 'raub' ? d.opfer === S.t : (d.opfer === S.a || d.opfer === S.b))) this.beende('gestoert');"],
+ ["v9 Blase beim Raub als entwischt gezählt", "src/k3/szenen.js", "if (!t || !o) { this.beende('blase'); return false; }", "if (!t || !o) { this.beende('entwischt'); return false; }"],
+ ["v10 Opfer im Anlauf nicht mehr geprüft (liegt, kämpft, Leute II)", "src/k3/szenen.js", "if (!this.darf(t) || !this.darf(o)) { this.beende('unterbrochen'); return false; }", "if (!this.darf(t)) { this.beende('unterbrochen'); return false; }"],
+ ["v11 Anlauf-Reaktion mit Schwere 3 (schluckt mehr fremde Reaktionen)", "src/k3/szenen.js", "this.N.starte(t, 'einmischen', this.R.flucht_schwere,", "this.N.starte(t, 'einmischen', 3,"],
+ ["v12 Anlauf-Reaktion ohne feste Dauer (zieht aus dem Zufall von NPC I)", "src/k3/szenen.js", "qo.y + (qo.y - qt.y) * k], -1, R.anlauf_s);", "qo.y + (qo.y - qt.y) * k], -1);"],
+ ["v13 nach Abbruch altes Tempo auch über eine fremde Reaktion", "src/k3/szenen.js", "if (t && !this.N.r.has(t.nr)) t.v = S.v0[0];", "if (t) t.v = S.v0[0];"],
+ ["v14 sofortiger Zugriff zählt nicht als Anlauf", "src/k3/szenen.js", "if (!this.anlauf()) return { ok: true, art, taeter: t.nr, opfer: o.nr, anlauf: false };", "if (!this.anlauf()) { this.z.anlaeufe--; return { ok: true, art, taeter: t.nr, opfer: o.nr, anlauf: false }; }"]
+]

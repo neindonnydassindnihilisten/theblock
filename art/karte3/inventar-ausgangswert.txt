@@ -1,0 +1,8 @@
+Ausgangswert: src/k3/inventar.js fehlt (Cannot find module '/home/claude/theblock/src/k3/inventar.js')
+  ✗ I1 Plätze, Gewicht, Tempo – fehlt
+  ✗ I2 Kaufen – fehlt
+  ✗ I3 Ablegen und holen – fehlt
+  ✗ I4 Festnahme und Tod – fehlt
+  ✗ I5 Verdächtig – fehlt
+  ✗ I6 Gleichlauf, Zustand, Langlauf – fehlt
+ERGEBNIS: 0 von 6 Prüfungen – Kern fehlt

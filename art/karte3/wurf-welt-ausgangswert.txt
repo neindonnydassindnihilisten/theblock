@@ -1,0 +1,3 @@
+Datei: /home/claude/theblock/dist/der-block-karte3-probe-c.html 17.01 MB
+WURF-WELT: FEHLER
+  WURF fehlt in der Seite (window.__wurf)

@@ -1,0 +1,2 @@
+Datei: /home/claude/theblock/dist/der-block-karte3-probe-c.html 17.06 MB
+ERMITTLUNG-WELT: FEHLER ["ERMITTLUNG fehlt in der Seite (window.__ermittlung)"]

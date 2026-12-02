@@ -1,0 +1,19 @@
+v1 rc=1 ROT: W10 ERGEBNIS: 9 von 10 Prüfungen 
+v2 rc=1 ROT: W10 ERGEBNIS: 9 von 10 Prüfungen 
+v3 rc=0 ROT:  ERGEBNIS: 10 von 10 Prüfungen 
+v4 rc=0 ROT:  ERGEBNIS: 10 von 10 Prüfungen 
+v5 rc=0 ROT:  ERGEBNIS: 10 von 10 Prüfungen 
+v6 rc=0 ROT:  ERGEBNIS: 10 von 10 Prüfungen 
+v7 rc=0 ROT:  ERGEBNIS: 10 von 10 Prüfungen 
+v8 rc=0 ROT:  ERGEBNIS: 10 von 10 Prüfungen 
+v9 rc=0 ROT:  ERGEBNIS: 10 von 10 Prüfungen 
+v10 rc=0 ROT:  ERGEBNIS: 10 von 10 Prüfungen 
+v11 rc=0 ROT:  ERGEBNIS: 10 von 10 Prüfungen 
+v12 rc=0 ROT:  ERGEBNIS: 10 von 10 Prüfungen 
+v13 rc=1 ROT: W10 ERGEBNIS: 9 von 10 Prüfungen 
+v14 rc=0 ROT:  ERGEBNIS: 10 von 10 Prüfungen 
+v15 rc=1 ROT: W10 ERGEBNIS: 9 von 10 Prüfungen 
+v16 rc=0 ROT:  ERGEBNIS: 10 von 10 Prüfungen 
+v17 rc=0 ROT:  ERGEBNIS: 10 von 10 Prüfungen 
+v18 rc=0 ROT:  ERGEBNIS: 10 von 10 Prüfungen 
+FERTIG

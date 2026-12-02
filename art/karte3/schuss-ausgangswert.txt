@@ -1,0 +1,12 @@
+Ausgangswert: src/k3/schuss.js fehlt (Cannot find module '/home/claude/theblock/src/k3/schuss.js')
+  ✗ S1 Waffen, Hand, Besitz – fehlt
+  ✗ S2 Munition und Nachladen – fehlt
+  ✗ S3 Takt – fehlt
+  ✗ S4 Ziel und Sperren – fehlt
+  ✗ S5 Treffer und Schaden – fehlt
+  ✗ S6 Tot – fehlt
+  ✗ S7 Ereignisse – fehlt
+  ✗ S8 Händler – fehlt
+  ✗ S9 Nahkampf und eine Hand – fehlt
+  ✗ S10 Zustände, Gleichlauf, Langlauf – fehlt
+ERGEBNIS: 0 von 10 Prüfungen – Kern fehlt

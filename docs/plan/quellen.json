@@ -561,6 +561,230 @@
     "docs/plan/pruefer-vorlage.md": "f491d0581eee"
    },
    "abgeglichen": "2026-12-02"
+  },
+  "leben": {
+   "doc": "docs/plan/bauzettel-leben-ab.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/ausbau-1127.md",
+    "docs/plan/erfahrungen.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/re3-studie.md",
+    "docs/plan/gta2-studie.md",
+    "docs/plan/vorbilder.md",
+    "docs/plan/bewegung.md",
+    "docs/plan/pruefer-vorlage.md"
+   ],
+   "hinweis": "AUSBAU-C Anfang/Ende: angelegt 27.11.2026, 17:09 (Ausbau-Lauf 1 der Spur C, Paket C1 Leben). Eigene Wahlen stehen in docs/plan/wahlen-c.md (nicht auf der Leseliste, weil jeder Lauf dort anhängt).",
+   "stand": {
+    "docs/plan/ausbau-1127.md": "c704dc3e8634",
+    "docs/plan/erfahrungen.md": "451d269c5a7a",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/re3-studie.md": "558573ab09e1",
+    "docs/plan/gta2-studie.md": "0af3acdaee80",
+    "docs/plan/vorbilder.md": "4734ae08cf4d",
+    "docs/plan/bewegung.md": "295b8a0b7401",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee"
+   },
+   "abgeglichen": "2026-11-30"
+  },
+  "nahkampf": {
+   "doc": "docs/plan/bauzettel-nahkampf-ab.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/ausbau-1127.md",
+    "docs/plan/erfahrungen.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/re3-studie.md",
+    "docs/plan/vorbilder.md",
+    "docs/plan/pruefer-vorlage.md",
+    "docs/plan/bauzettel-leben-ab.md"
+   ],
+   "hinweis": "AUSBAU-C Anfang/Ende: angelegt 28.11.2026, 02:12 (Ausbau-Lauf 3 der Spur C, Paket C2 Nahkampf). Eigene Wahlen stehen in docs/plan/wahlen-c.md (nicht auf der Leseliste, weil jeder Lauf dort anhängt).",
+   "stand": {
+    "docs/plan/ausbau-1127.md": "c704dc3e8634",
+    "docs/plan/erfahrungen.md": "451d269c5a7a",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/re3-studie.md": "558573ab09e1",
+    "docs/plan/vorbilder.md": "4734ae08cf4d",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee",
+    "docs/plan/bauzettel-leben-ab.md": "479d08921b1d"
+   },
+   "abgeglichen": "2026-11-30"
+  },
+  "schusswaffen": {
+   "doc": "docs/plan/bauzettel-schusswaffen-ab.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/ausbau-1127.md",
+    "docs/plan/erfahrungen.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/pruefer-vorlage.md",
+    "docs/plan/bauzettel-nahkampf-ab.md"
+   ],
+   "hinweis": "AUSBAU-C Anfang/Ende: angelegt 29.11.2026 (Ausbau-Lauf 4 der Spur C, Paket C3 Schusswaffen und Waffenhandel). Eigene Wahlen stehen in docs/plan/wahlen-c.md.",
+   "stand": {
+    "docs/plan/ausbau-1127.md": "c704dc3e8634",
+    "docs/plan/erfahrungen.md": "451d269c5a7a",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee",
+    "docs/plan/bauzettel-nahkampf-ab.md": "90b18c641ab1"
+   },
+   "abgeglichen": "2026-11-30"
+  },
+  "kampfreaktion": {
+   "doc": "docs/plan/bauzettel-kampfreaktion-ab.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/ausbau-1127.md",
+    "docs/plan/erfahrungen.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/pruefer-vorlage.md",
+    "docs/plan/bauzettel-nahkampf-ab.md",
+    "docs/plan/bauzettel-schusswaffen-ab.md"
+   ],
+   "hinweis": "AUSBAU-C Anfang/Ende: angelegt 29.11.2026 (Ausbau-Lauf 4 der Spur C, Paket C4 Reaktionen auf Kampf). Eigene Wahlen stehen in docs/plan/wahlen-c.md.",
+   "stand": {
+    "docs/plan/ausbau-1127.md": "c704dc3e8634",
+    "docs/plan/erfahrungen.md": "451d269c5a7a",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee",
+    "docs/plan/bauzettel-nahkampf-ab.md": "90b18c641ab1",
+    "docs/plan/bauzettel-schusswaffen-ab.md": "00a0f0ac26dd"
+   },
+   "abgeglichen": "2026-11-30"
+  },
+  "crews": {
+   "doc": "docs/plan/bauzettel-crews-ab.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/ausbau-1127.md",
+    "docs/plan/erfahrungen.md",
+    "docs/plan/re3-studie.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/pruefer-vorlage.md",
+    "docs/plan/bauzettel-kampfreaktion-ab.md"
+   ],
+   "hinweis": "AUSBAU-C Anfang/Ende: angelegt 29.11.2026 (Ausbau-Lauf 4 der Spur C, Paket C5 Crews und Reviere). Eigene Wahlen stehen in docs/plan/wahlen-c.md.",
+   "stand": {
+    "docs/plan/ausbau-1127.md": "c704dc3e8634",
+    "docs/plan/erfahrungen.md": "451d269c5a7a",
+    "docs/plan/re3-studie.md": "558573ab09e1",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee",
+    "docs/plan/bauzettel-kampfreaktion-ab.md": "dbe53b4809d4"
+   },
+   "abgeglichen": "2026-11-30"
+  },
+  "szenen": {
+   "doc": "docs/plan/bauzettel-szenen-ab.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/ausbau-1127.md",
+    "docs/plan/erfahrungen.md",
+    "docs/plan/re3-studie.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/pruefer-vorlage.md",
+    "docs/plan/bauzettel-crews-ab.md"
+   ],
+   "hinweis": "Angelegt 29.11.2026 (Ausbau-Lauf 4 der Spur C, Paket C6 Szenen am Straßenrand). Eigene Wahlen stehen in docs/plan/wahlen-c.md.",
+   "stand": {
+    "docs/plan/ausbau-1127.md": "c704dc3e8634",
+    "docs/plan/erfahrungen.md": "451d269c5a7a",
+    "docs/plan/re3-studie.md": "558573ab09e1",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee",
+    "docs/plan/bauzettel-crews-ab.md": "9597eccb6935"
+   },
+   "abgeglichen": "2026-11-30"
+  },
+  "heist": {
+   "doc": "docs/plan/bauzettel-heist-juwelier-ab.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/ausbau-1127.md",
+    "docs/plan/erfahrungen.md",
+    "docs/plan/bauzettel-schusswaffen-ab.md",
+    "docs/plan/bauzettel-betriebe-gd.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/pruefer-vorlage.md"
+   ],
+   "hinweis": "Angelegt 29.11.2026 (Ausbau-Lauf 4 der Spur C, Paket C7a Heist Juwelier). Eigene Wahlen stehen in docs/plan/wahlen-c.md.",
+   "stand": {
+    "docs/plan/ausbau-1127.md": "c704dc3e8634",
+    "docs/plan/erfahrungen.md": "451d269c5a7a",
+    "docs/plan/bauzettel-schusswaffen-ab.md": "00a0f0ac26dd",
+    "docs/plan/bauzettel-betriebe-gd.md": "e8da7a595149",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee"
+   },
+   "abgeglichen": "2026-11-30"
+  },
+  "inventar": {
+   "doc": "docs/plan/bauzettel-inventar-ab.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/ausbau-1127.md",
+    "docs/plan/erfahrungen.md",
+    "docs/plan/bauzettel-schusswaffen-ab.md",
+    "docs/plan/bauzettel-heist-juwelier-ab.md",
+    "docs/plan/gamedesign-1125.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/pruefer-vorlage.md"
+   ],
+   "hinweis": "Angelegt 29.11.2026 (Ausbau-Lauf 6 der Spur C, Paket C8 Inventar und Ausrüstung). Eigene Wahlen stehen in docs/plan/wahlen-c.md.",
+   "stand": {
+    "docs/plan/ausbau-1127.md": "c704dc3e8634",
+    "docs/plan/erfahrungen.md": "451d269c5a7a",
+    "docs/plan/bauzettel-schusswaffen-ab.md": "00a0f0ac26dd",
+    "docs/plan/bauzettel-heist-juwelier-ab.md": "674f7fa4592a",
+    "docs/plan/gamedesign-1125.md": "0aa495b72bbc",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee"
+   },
+   "abgeglichen": "2026-11-30"
+  },
+  "wurfwaffen": {
+   "doc": "docs/plan/bauzettel-wurfwaffen-ab.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/ausbau-1127.md",
+    "docs/plan/erfahrungen.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/pruefer-vorlage.md",
+    "docs/plan/bauzettel-schusswaffen-ab.md"
+   ],
+   "hinweis": "AUSBAU-C Anfang/Ende: angelegt 30.11.2026 (Ausbau-Lauf 9 der Spur C, Paket C9 Wurfwaffen, Nachtlauf). Eigene Wahlen stehen in docs/plan/wahlen-c.md.",
+   "stand": {
+    "docs/plan/ausbau-1127.md": "c704dc3e8634",
+    "docs/plan/erfahrungen.md": "451d269c5a7a",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee",
+    "docs/plan/bauzettel-schusswaffen-ab.md": "00a0f0ac26dd"
+   },
+   "abgeglichen": "2026-11-30"
+  },
+  "ermittlung": {
+   "doc": "docs/plan/bauzettel-ermittlung-ab.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/ausbau-1127.md",
+    "docs/plan/verbindungen.md",
+    "docs/plan/pruefer-vorlage.md",
+    "docs/plan/bauzettel-polizei-gd.md",
+    "docs/plan/bauzettel-polizei2-gd.md",
+    "docs/plan/bauzettel-inventar-ab.md"
+   ],
+   "hinweis": "AUSBAU-C Anfang/Ende: angelegt 30.11.2026 (Ausbau-Lauf 10 der Spur C, Paket C10 Ermittlung, Nachtlauf). Eigene Wahlen stehen in docs/plan/wahlen-c.md.",
+   "stand": {
+    "docs/plan/ausbau-1127.md": "c704dc3e8634",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee",
+    "docs/plan/bauzettel-polizei-gd.md": "5eca41cc3373",
+    "docs/plan/bauzettel-polizei2-gd.md": "3acd6cf243dc",
+    "docs/plan/bauzettel-inventar-ab.md": "2cdfa54eb890"
+   },
+   "abgeglichen": "2026-11-30"
   }
  },
  "eintraege": [
@@ -1930,6 +2154,43 @@
     "bewegung"
    ],
    "status": "offen"
+  },
+  {
+   "id": "R24",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Banden als Daten (Wagen, Leute, Waffen)",
+   "wohin": "Crews",
+   "systeme": [
+    "crews"
+   ],
+   "status": "drin",
+   "wo": "docs/plan/bauzettel-crews-ab.md:Daten `art/karte3/crews-daten.json`",
+   "stichwort": "R24"
+  },
+  {
+   "id": "R30",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Gruppen mit eigener Intelligenz, die Aufgaben verteilt",
+   "wohin": "Crews, Polizei, Mitläufer",
+   "systeme": [
+    "crews",
+    "polizei"
+   ],
+   "status": "drin",
+   "grund": "Polizei I: Einheiten bekommen Aufträge vom Kern, kein Gruppenverhalten (Bauzettel Polizei, Quellen-Abgleich); Crews später; Crews (C5, 29.11.): nur Vergeltung als Gruppe, keine Aufgabenverteilung",
+   "wo": "docs/plan/bauzettel-crews-ab.md:**Vergeltung sofort:**",
+   "stichwort": "R30"
+  },
+  {
+   "id": "R32",
+   "quelle": "Studie GTA 3/VC/SA, Teil D",
+   "inhalt": "Revierkampf: Stärke je Zone, Provokation, drei Wellen, Gegenangriff, Schwierigkeit nach Besitz",
+   "wohin": "Crews (später)",
+   "systeme": [
+    "crews"
+   ],
+   "status": "offen",
+   "grund": "C5 (29.11.): nur „Provokation klingt ab“ (Respekt zurück zur 0); Zonen-Stärke, Wellen, Gegenangriff später (ohne Sprühen, Bauzettel Abschnitt 2)"
   }
  ]
 }

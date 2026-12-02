@@ -1,0 +1,16 @@
+Zweiter Prüfer über Ermittlung Fassung 2 (30.11.2026). Prüfung: Kopie von test/k3-ermittlung.cjs mit zwei Zeilenumbrüchen (Zeilen 141 und 230 standen im Kommentar), ROOT fest; sonst unverändert.
+v0 (Kern unverändert) mit test/k3-ermittlung.cjs wie im Repo: ROT: E4 ERGEBNIS: 3 von 5 (Fehler: nicht heran ["zu",-60] Kontrollen 0)
+v0 (Kern unverändert) mit der berichtigten Kopie: ROT: (leer) ERGEBNIS: 5 von 5
+v1 rc=0 ROT:  ERGEBNIS: 5 von 5 Prüfungen
+v2 rc=0 ROT:  ERGEBNIS: 5 von 5 Prüfungen
+v3 rc=0 ROT:  ERGEBNIS: 5 von 5 Prüfungen
+v4 rc=0 ROT:  ERGEBNIS: 5 von 5 Prüfungen
+v5 rc=0 ROT:  ERGEBNIS: 5 von 5 Prüfungen
+v6 rc=0 ROT:  ERGEBNIS: 5 von 5 Prüfungen
+v7 rc=0 ROT:  ERGEBNIS: 5 von 5 Prüfungen
+v8 rc=0 ROT:  ERGEBNIS: 5 von 5 Prüfungen
+v9 rc=0 ROT:  ERGEBNIS: 5 von 5 Prüfungen
+v10 rc=0 ROT:  ERGEBNIS: 5 von 5 Prüfungen
+v11 rc=0 ROT:  ERGEBNIS: 5 von 5 Prüfungen
+v12 rc=0 ROT:  ERGEBNIS: 5 von 5 Prüfungen
+FERTIG

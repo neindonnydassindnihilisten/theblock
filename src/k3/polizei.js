@@ -20,6 +20,15 @@
     erkennen_m: 40, nacht: 0.6, nacht_von: 21, nacht_bis: 6, sicht_takt: 15, neu_ziel_m: 30, punkt_m: 5,
     streife_ansprechen_m: 30, ziel_versuche: 8, kein_ziel_s: 30, zuordnen_s: 10, belegen_s: 60
   };
+  // AUSBAU-C Anfang (Paket C4, 29.11.2026, Auftrag 2026-11-29-1203-ausbau-c; Bauzettel docs/plan/bauzettel-kampfreaktion-ab.md): Punkte der Taten aus dem Kampf
+  Object.assign(REGELN.schwere, { koerperverletzung: 1, schuesse: 2, toetung: 3 });
+  // AUSBAU-C Ende
+  // AUSBAU-C Anfang (Paket C8, 29.11.2026, Auftrag 2026-11-29-1655-ausbau-c; Bauzettel docs/plan/bauzettel-inventar-ab.md): mit Werkzeug oder vermummt gesehen zählt nicht (Ort und Beschreibung nur bei laufender Fahndung; vermummt: Fassung 4, Projektinhaber 29.11., 21:4x)
+  Object.assign(REGELN.schwere, { verdaechtig: 0, vermummt: 0 });
+  // AUSBAU-C Ende
+  // AUSBAU-C Anfang (Paket C10, 30.11.2026, Auftrag 2026-11-30-0637-ausbau-c; Bauzettel docs/plan/bauzettel-ermittlung-ab.md): verdächtiges Verhalten ist nur ein Hinweis (Ermittlung, keine Punkte); aus der Kontrolle entzogen zählt wie eine Tat der Schwere 1
+  Object.assign(REGELN.schwere, { verdaechtiges_verhalten: 0, kontrolle_entzogen: 1 });
+  // AUSBAU-C Ende
   const ZG = 50;
   // ---------- kleiner Haufen für die Wegsuche ----------
   class Haufen {

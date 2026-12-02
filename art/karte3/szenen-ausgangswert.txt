@@ -1,0 +1,7 @@
+Ausgangswert: src/k3/szenen.js fehlt (Cannot find module '/home/claude/theblock/src/k3/szenen.js')
+  ✗ Z1 Takt und Auswahl – fehlt
+  ✗ Z2 Prügelei – fehlt
+  ✗ Z3 Handtaschenraub – fehlt
+  ✗ Z4 Der Spieler stört, Blase – fehlt
+  ✗ Z5 Gleichlauf, Zustand, Langlauf – fehlt
+ERGEBNIS: 0 von 5 Prüfungen – Kern fehlt

@@ -26652,6 +26652,161 @@
    }
   },
   {
+   "id": "2026-11-27-1709-ausbau-c",
+   "zeit": "2026-11-27 17:09",
+   "eingetragen": "27.11.2026, 17:09",
+   "system": "leben",
+   "wortlaut": "Automatischer Ausbau-Lauf 1 der Spur C „Leben, Kampf, Crews“ (Plan ausbau-1127.md, Anweisung ausbau-lauf-c.md): erster Lauf der Spur – gründlich lesen und Kurzstand schreiben, dann Paket C1 Leben, Verletzung, Tod, Krankenhaus mit Verbindungsplan, Bauzettel, Prüfung zuerst, Rechenkern, Probe-Spieldatei der Spur und zweitem Prüfer",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Spur C beginnt. Paket C1: ein Rechenkern Leben (src/k3/leben.js) – Leben als Zahl mit Anzeige in Stufen, Schaden nur über eine Schnittstelle (Sturz, angefahren, Schlag, Schuss, Stich), verletzt = langsamer, Heilen (Krankenhaus, Apotheke, Essen), Tod mit festem Ablauf (Bargeld weg über geld.js, Waffen und Ware weg, Fahndung endet, Krankenhaus, Entlassung). Nur Regeln und Zahlen; Namen, Sprüche, Aussehen, Steuerung bleiben Platzhalter. Sichtbar nur in der Probe-Spieldatei der Spur; Hauptspieldatei, fahren.js, verkehr.js, Motor und alt/ unverändert.",
+   "status": "teilweise",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Erster Lauf: Leseliste gelesen, Kurzstand der Spur geschrieben (höchstens 150 Zeilen)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-c.md",
+       "enthaelt": [
+        "Schnittstellen der benutzten Kerne",
+        "Regeln, die sich bewährt haben"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "test $(wc -l < docs/plan/kurzstand-c.md) -le 150 && echo kurz",
+       "erwartet": [
+        "kurz"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Verbindungsplan und Bauzettel Leben mit Quellen und Annahmen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-leben-ab.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Prüfung zuerst, Ausgangswert „Kern fehlt“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git show 2cae9b2:art/karte3/leben-ausgangswert.txt | head -5",
+       "erwartet": [
+        "Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Rechenkern src/k3/leben.js, Node-Prüfung grün auf denselben Daten wie die Probe, Langlauf",
+     "status": "offen",
+     "fehlt": "in Lauf 1 gebaut und grün; Nachweis im Folgeauftrag 2026-11-27-2107-ausbau-c (Lauf 2)"
+    },
+    {
+     "nr": 5,
+     "text": "Gegenproben (Mutationen des Kerns) alle rot",
+     "status": "offen",
+     "fehlt": "Lauf 1 endete bei 119 von 120 Gegenproben; weiter im Folgeauftrag 2026-11-27-2107-ausbau-c"
+    },
+    {
+     "nr": 6,
+     "text": "Probe-Spieldatei der Spur mit Sprungpunkten „Test: Leben – …“, Ladetest",
+     "status": "offen",
+     "fehlt": "Lauf 1 endete vorzeitig; weiter im Folgeauftrag 2026-11-27-2107-ausbau-c"
+    },
+    {
+     "nr": 7,
+     "text": "Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet f9005ac -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js tools/welt_motor.html alt && echo unveraendert",
+       "erwartet": [
+        "unveraendert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Zweiter Prüfer als eigener Agent, Befunde behoben",
+     "status": "offen",
+     "fehlt": "Lauf 1 endete vorzeitig; weiter im Folgeauftrag 2026-11-27-2107-ausbau-c"
+    },
+    {
+     "nr": 9,
+     "text": "Wahlen in wahlen-c.md, Lehren in lehren-c.md, Kurzstand neu gefasst",
+     "status": "offen",
+     "fehlt": "Lauf 1 endete vorzeitig; weiter im Folgeauftrag 2026-11-27-2107-ausbau-c"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "C1 Leben, Verletzung, Tod, Krankenhaus · C2 Nahkampf (Fäuste, Schlagwaffen, Umhauen, Portemonnaie fällt)",
+     "regel": "Ganz gelesen. Paket C1 zuerst; Kampf: „Regeln und Zahlen ganz“, Steuerung und Gefühl später mit dem Projektinhaber; nur eigener Zweig, Neues in neue Dateien, Wahlen nach wahlen-c.md."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**[K]** Leben in 6 Stufen; Jacke (Bomberjacke) als Schutz.",
+     "regel": "Ganz gelesen. Abschnitt 2 (Leben in 6 Stufen, Bank), 5 (Tod-Wort als Platzhalter), 9 (Klinik oder Praxis heilt), 10 (Verband nahe der Klinik) Punkt für Punkt im Bauzettel: bleibt, geändert, offen."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "**Eine Wahrheit:** Jede Tatsache steht an genau einer Stelle (Karte, Plätze, Ereignisse).",
+     "regel": "Ganz gelesen. Leben steht nur im Kern Leben; Schaden kommt nur über seine Schnittstelle; Geld nur über geld.js; Ereignisse wirken in der nächsten Runde; jeder Wartezustand (Krankenhaus, liegen) hat ein Ende (2.12)."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "**Tod:** Krankenhaus, 1.000 Geld weg, Waffen weg. **Festnahme:** Wache, Waffen weg, Strafe nach Stufe.",
+     "regel": "Ganz gelesen. R37: Tod als fester Ablauf mit Wiedereinstieg am Krankenhaus; Abschnitt 27/28: Schadenswerte auf einer Skala von 100 (Faust 8, Schläger 21, Pistole 25) – deshalb Leben 0–100."
+    },
+    "docs/plan/gta2-studie.md": {
+     "zitat": "**Wiedereinstieg** nach dem Tod (Krankenhaus) und nach der Festnahme (Wache).",
+     "regel": "Ganz gelesen. Der Wiedereinstieg ist ein Ort der Karte: Krankenhaus als Daten (leben-daten.json), wie die Wache bei Polizei II."
+    },
+    "docs/plan/vorbilder.md": {
+     "zitat": "**Aussehen des Spielers wirkt.** Wer verdreckt oder blutig ist, bekommt weniger Hilfe.",
+     "regel": "Ganz gelesen. Der Kern meldet „verletzt“ und „tot“ als Ereignisse, damit Leute später darauf reagieren können (Paket C4); in C1 keine Reaktion der Leute."
+    },
+    "docs/plan/bewegung.md": {
+     "zitat": "| 4 bis 10 m | Schaden, wachsend: bei 10 m etwa ein Fünftel des Lebens |",
+     "regel": "Ganz gelesen. Fallhöhen aus Abschnitt 3.4 (entschieden 14.11., 02:45 „Fallen: wie 3.4“) als Tabelle des Kerns; „Leben bleibt offen bis Kampf und Körper“ wird hier nach Vorschlag entschieden."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Ganz gelesen. Zweiter Prüfer als eigener Agent nach der Probe; jeder Befund wird behoben oder als Frage an den Projektinhaber gestellt."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: art/karte3/wirtschaft.json (327 Läden; 11 Apotheken, 27 Imbisse, 8 Currywurst, je mit Öffnungszeiten), npc-daten.json (Punkt vor der Ladentür), lage.json sonderflaechen (ein Krankenhaus, Ring [1409,560,1604,800], „Hauptzufahrt Plattenstraße“ – die Plattenstraße läuft bei y = 560 am Nordrand), gehwege.json (Gehweg am Krankenhaus y = 569,4 zwischen x = 1419 und 1593), daten/preise.json (verband 12, praxis 120, krankenhaus 300, jacke 139), daten/wirtschaft.json (Mahlzeit 5,00 DM, Currywurst 3,50 DM).",
+    "f2": "Annahmen im Bauzettel (Abschnitt „## Annahmen“), je vor dem Bau an den Daten geprüft: es gibt genau ein Krankenhaus mit Gehweg davor; jede Apotheke und jeder Imbiss der Daten hat einen Punkt vor der Tür; Geld.verliere_bar(„tod“) vernichtet das ganze Bargeld; Polizei I lässt sich über tat/melder/laden/ende sauber beenden (wie Festnahme); Zeitsprung beim Tod ist nicht belegt (Annahme A).",
+    "f3": "Neues System, kein Flick: Leben gab es im neuen Spiel noch nicht. Verwandter Grund in der Fehlerliste: F75 (Zustände des Spielers müssen mit allen Kernen geprüft werden, die ihn lesen) – deshalb Fälle Gewahrsam, drinnen, Fahrgast, Krankenhaus; F67 (Tag 0), F69 (Vorher-Werte als Zahl).",
+    "f4": "Prüfung test/k3-leben.cjs vor dem Kern, Ausgangswert art/karte3/leben-ausgangswert.txt („Kern fehlt“); Sollwerte in eigener Tabelle des Tests; Gegenproben als Mutationen in test/k3-leben-mutationen.cjs; Langlauf über 30 Spieltage mit Bilanz des Geldes; Ladetest test/k3-leben-welt.cjs.",
+    "f5": "Aus Sicht der Figur: Zettel „Leben (Probe)“ mit Leben, Stufe, Zustand; Sprungpunkte „Test: Leben – Krankenhaus“, „Test: Leben – Apotheke“, „Test: Leben – Imbiss“; nach dem Tod steht die Figur vor dem Krankenhaus. Der Projektinhaber sieht es nach dem Lauf in dist/der-block-karte3-probe-c.html.",
+    "f6": "Kleinster Schritt: ein neuer Kern, eine neue Datendatei, eine neue Probe-Datei, ein markierter Block in welt3.py (AUSBAU-C), der nur mit AUSBAU_C=1 wirkt. Nicht angefasst: Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/, bestehende Kerne."
+   },
+   "fehlt": "Lauf 1 endete vorzeitig (letzter Stand 17:29, Gegenproben 119 von 120); Probe-Spieldatei, zweiter Prüfer und Schluss im Folgeauftrag 2026-11-27-2107-ausbau-c"
+  },
+  {
    "id": "2026-11-27-2049-ausbau-b",
    "zeit": "2026-11-27 20:49",
    "eingetragen": "27.11.2026, 20:49",
@@ -26667,6 +26822,149 @@
    "anforderungen": [],
    "gelesen": {},
    "vorab": {}
+  },
+  {
+   "id": "2026-11-27-2107-ausbau-c",
+   "zeit": "2026-11-27 21:07",
+   "eingetragen": "27.11.2026, 21:07",
+   "system": "leben",
+   "wortlaut": "Automatischer Ausbau-Lauf 2 der Spur C „Leben, Kampf, Crews“ (Plan ausbau-1127.md, Anweisung ausbau-lauf-c.md): Lauf 1 endete vorzeitig; Paket C1 Leben, Verletzung, Tod, Krankenhaus dort weiterführen, wo es steht (Kern, Prüfung und Gegenproben sind da) – offene Gegenprobe, Probe-Spieldatei der Spur mit Sprungpunkten und Ladetest, zweiter Prüfer, Befunde beheben, Schluss",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Paket C1 fertig machen, nichts neu erfinden: die eine nicht erkannte Gegenprobe („Zustand ohne Zähler der Tode“) bekommt einen Fall, der sie zeigt; der Kern wird in der Probe-Spieldatei der Spur sichtbar (eigene Datei tools/karte3/leben_probe.js, markierter Block AUSBAU-C in welt3.py, nur mit AUSBAU_C=1), Ladetest im Browser am Tag 0, zweiter Prüfer als eigener Agent mit eigenen Fehlervarianten, Befunde beheben. Namen, Sprüche, Aussehen bleiben Platzhalter. Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert.",
+   "status": "teilweise",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Rechenkern src/k3/leben.js: Node-Prüfung 11 von 11 auf denselben Daten wie die Probe, Langlauf (gemessen in Lauf 3, 28.11.2026)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/leben-test.txt",
+       "erwartet": [
+        "11 von 11 Prüfungen, Gegenproben 170 von 170"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Gegenproben (Mutationen des Kerns) alle rot: 170 von 170, auch „Zustand ohne Zähler der Tode“ (gemessen in Lauf 3)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/leben-test.txt",
+       "erwartet": [
+        "11 von 11 Prüfungen, Gegenproben 170 von 170"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Probe-Spieldatei der Spur dist/der-block-karte3-probe-c.html mit Sprungpunkten „Test: Leben – …“ in „Neu zum Testen“, Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "grep -o '\"n\":\"Test: Leben[^\"]*\"' dist/der-block-karte3-probe-c.html | sort -u | wc -l",
+       "erwartet": [
+        "^3"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "grep -c \"LEBEN-WELT: ok\" art/karte3/leben-welt-test.txt",
+       "erwartet": [
+        "^1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet f9005ac -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js tools/welt_motor.html alt && echo unveraendert",
+       "erwartet": [
+        "unveraendert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Zweiter Prüfer als eigener Agent, Befunde behoben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-leben-ab.md",
+       "enthaelt": [
+        "## 6. Zweiter Prüfer",
+        "30 grün"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Wahlen in wahlen-c.md, Lehren in lehren-c.md, Kurzstand neu gefasst, Sperre frei",
+     "status": "offen",
+     "fehlt": "Wahlen und Lehren stehen (Lauf 2); Kurzstand und Sperre schließt der Folgeauftrag 2026-11-28-0212-ausbau-c (Lauf 3), weil Lauf 2 vorzeitig endete"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Jede Spur arbeitet ihre Liste von oben nach unten ab, ein Paket je Lauf, fertig und geprüft vor dem nächsten.",
+     "regel": "In Lauf 2 ganz gelesen. C1 wird erst fertig und geprüft (Probe, Ladetest, zweiter Prüfer), bevor C2 beginnt; nur eigener Zweig, Neues in neue Dateien, welt3.py nur im Block AUSBAU-C."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Höchststufe Räumpanzer. Tod heißt „GECROSST“, Festnahme „EINGEBUCHTET“ **[P]**.",
+     "regel": "In Lauf 2 gelesen: Abschnitte 2, 5, 6, 9 (nur was das Paket braucht). Das Tod-Wort ist ein Platzhalter des alten Spiels [P]: in der Probe steht nur „[Tod]“, kein Wort wird festgelegt."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "**Nichts hängt für immer:** Jeder Wartezustand hat ein Ende (Zeitgrenze, Ausweichplan, zuletzt Entfernen außer Sicht).",
+     "regel": "In Lauf 2 gelesen: Abschnitte 2 und 3. Krankenhaus und Liegen haben ein festes Ende; der Ladetest prüft, dass die Figur in der Bildschleife nach der Entlassung wieder laufen kann und im Krankenhaus festgehalten wird."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "**Tod:** Krankenhaus, 1.000 Geld weg, Waffen weg. **Festnahme:** Wache, Waffen weg, Strafe nach Stufe.",
+     "regel": "In Lauf 2 gelesen: Abschnitte 7, 8, 17, 27, 28, 36. Die Probe zeigt den Tod als festen Ablauf (Krankenhaus, Waffen weg); Schadenswerte der Knöpfe (Faust 8, Schläger 21, Pistole 25) sind die der Studie."
+    },
+    "docs/plan/gta2-studie.md": {
+     "zitat": "**Wiedereinstieg** nach dem Tod (Krankenhaus) und nach der Festnahme (Wache).",
+     "regel": "In Lauf 2 gelesen: Abschnitt 3. Der Wiedereinstieg ist ein Ort der Karte (leben-daten.json); der Sprungpunkt „Test: Leben – Krankenhaus“ steht an genau diesem Punkt."
+    },
+    "docs/plan/vorbilder.md": {
+     "zitat": "**Aussehen und Zustand des Spielers als Signal** (Waffe in der Hand, Blut, Rausch, Kleidung, Crew-Farben) im Ereignis-Kanal.",
+     "regel": "In Lauf 2 gelesen (bis Sleeping Dogs). Die Probe ändert nichts an den Ereignissen des Kerns (verletzt, tot, entlassen, geheilt); Reaktionen der Leute kommen erst in C4."
+    },
+    "docs/plan/bewegung.md": {
+     "zitat": "**Fallhöhen**, umgerechnet aus San Andreas und Vice City in Meter. In Metern bleiben sie gleich, egal welche Schwerkraft wir wählen:",
+     "regel": "In Lauf 2 gelesen: Abschnitt 3.4. Der Sturz-Knopf der Probe gibt Fallhöhen in Metern an den Kern; die Probe misst keine Fallhöhe selbst (der Motor wird nicht geändert)."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "In Lauf 2 ganz gelesen. Der zweite Prüfer läuft als eigener Agent nach der Probe, baut eigene Fehlervarianten; jeder Befund wird behoben oder als Frage an den Projektinhaber gestellt."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: art/karte3/leben-daten.json (ein Krankenhaus-Punkt 1506,3/569,4; 11 Apotheken, 27 Imbisse mit Punkt vor der Tür und Öffnungszeiten), geld-orte.json, Objekt D der Gamedesign-Probe (welt3.py). Stand der Prüfung beim Start des Laufs gemessen: 10 von 10, Gegenproben 119 von 120.",
+    "f2": "Annahmen: (a) Die Probe der Spur lässt sich wie die Gamedesign-Probe bauen und um einen Block AUSBAU-C erweitern – vor dem Bau am Bauweg welt3.py/haeuser_probe.py nachgelesen; (b) die Bildschleife überschreibt Ort und Tempo der Figur – deshalb hält die Probe die Figur fest wie polizei2_probe.js, der Ladetest misst es; (c) die Sprungpunkte liegen an echten Punkten der Daten (Krankenhaus, eine Apotheke, ein Imbiss) – im Ladetest angesprungen.",
+    "f3": "Kein Flick, sondern das Ende eines begonnenen Pakets. Verwandte Gründe in der Fehlerliste: F64/F80 (Sprungpunkte in der Spieldatei suchen, Texte gegen den Kern lesen), F67 (Ladetest am Tag 0), F72 (Gegenprobe, die nichts ändern kann – die offene Gegenprobe braucht eine Szene, in der sie wirkt), F58 (Probe und Test auf denselben Daten).",
+    "f4": "Vor dem Bau: Fall für die offene Gegenprobe in test/k3-leben.cjs; Ladetest test/k3-leben-welt.cjs wird vor der Probe-Datei geschrieben (Ausgangswert: Seite ohne __leben). Danach Gegenproben neu, Ladetest, zweiter Prüfer mit eigenen Fehlervarianten.",
+    "f5": "Aus Sicht der Figur: Entwickler-Menü „Leben (Probe)“ mit Knöpfen (Schaden je Art, Sturz, angefahren, Behandlung, Verband, Essen, Geld), Zettel mit Leben, Stufe, Zustand; Sprungpunkte „Test: Leben – Krankenhaus“, „Test: Leben – Apotheke“, „Test: Leben – Imbiss“; nach dem Tod steht die Figur vor dem Krankenhaus.",
+    "f6": "Kleinster Schritt: eine neue Datei tools/karte3/leben_probe.js, ein markierter Block AUSBAU-C in welt3.py (wirkt nur mit AUSBAU_C=1), ein neuer Ladetest, ein Fall mehr in der Prüfung. Nicht angefasst: Hauptspieldatei, Gamedesign-Probe, fahren.js, verkehr.js, Motor, alt/, bestehende Kerne."
+   },
+   "fehlt": "Lauf 2 endete vorzeitig vor Kurzstand und Sperre; alles Übrige ist in Lauf 3 nachgemessen (Auftrag 2026-11-28-0212-ausbau-c)"
   },
   {
    "id": "2026-11-27-2118-ausbau-a",
@@ -26729,6 +27027,157 @@
    "anforderungen": [],
    "gelesen": {},
    "vorab": {}
+  },
+  {
+   "id": "2026-11-28-0212-ausbau-c",
+   "zeit": "2026-11-28 02:12",
+   "eingetragen": "28.11.2026, 02:12",
+   "system": "nahkampf",
+   "wortlaut": "Automatischer Ausbau-Lauf 3 der Spur C „Leben, Kampf, Crews“ (Plan ausbau-1127.md, Anweisung ausbau-lauf-c.md): Lauf 2 endete vorzeitig beim letzten Gegenproben-Lauf von Paket C1 Leben – C1 abschließen (alle Gegenproben neu, Ladetest, Abnahme, Kurzstand); danach Paket C2 Nahkampf (Fäuste, Schlagwaffen, Umhauen, Portemonnaie fällt) mit Verbindungsplan, Bauzettel, Prüfung zuerst, Rechenkern, Probe-Spieldatei der Spur und zweitem Prüfer",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Erst C1 zu Ende messen (nichts Neues am Kern Leben, nur der Nachweis: Prüfung, alle 170 Gegenproben, Ladetest der Probe). Dann C2: ein Rechenkern Nahkampf (src/k3/nahkampf.js) – der Spieler schlägt Läufer mit der Faust oder einer Schlag- oder Stichwaffe (Schaden, Takt, Reichweite je Waffe), Leute haben Leben, gehen zu Boden (umgehauen), lassen manchmal ihre Geldbörse fallen (Betrag nach Schicht, Geld nur über geld.js), wehren sich oder fliehen; Treffer auf den Spieler gehen über den Kern Leben. Nur Regeln und Zahlen; Namen, Sprüche, Aussehen, Steuerung bleiben Platzhalter. Reaktionen Dritter und der Polizei gehören zu C4, Waffenhandel zu C3. Sichtbar nur in der Probe-Spieldatei der Spur; Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert.",
+   "status": "teilweise",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "C1 Leben abgeschlossen: Prüfung 11 von 11, alle Gegenproben rot (erkannt), Ladetest der Probe ohne Fehler",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "tail -1 art/karte3/leben-test.txt",
+       "erwartet": [
+        "11 von 11 Prüfungen, Gegenproben 170 von 170"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "grep -c \"LEBEN-WELT: ok\" art/karte3/leben-welt-test.txt",
+       "erwartet": [
+        "^1"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "grep -o '\"n\":\"Test: Leben[^\"]*\"' dist/der-block-karte3-probe-c.html | sort -u | wc -l",
+       "erwartet": [
+        "^3"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "C2: Verbindungsplan und Bauzettel Nahkampf mit Quellen und Annahmen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-nahkampf-ab.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "C2: Prüfung zuerst, Ausgangswert „Kern fehlt“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/nahkampf-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "C2: Rechenkern src/k3/nahkampf.js, Node-Prüfung grün auf denselben Daten wie die Probe, Langlauf, Gegenproben (Mutationen des Kerns) alle rot",
+     "status": "offen",
+     "fehlt": "im Folgeauftrag 2026-11-29-0959-ausbau-c"
+    },
+    {
+     "nr": 5,
+     "text": "C2: Probe-Spieldatei der Spur mit Sprungpunkten „Test: Nahkampf – …“ in „Neu zum Testen“, Ladetest",
+     "status": "offen",
+     "fehlt": "im Folgeauftrag 2026-11-29-0959-ausbau-c"
+    },
+    {
+     "nr": 6,
+     "text": "C2: zweiter Prüfer als eigener Agent, Befunde behoben",
+     "status": "offen",
+     "fehlt": "im Folgeauftrag 2026-11-29-0959-ausbau-c"
+    },
+    {
+     "nr": 7,
+     "text": "Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet f9005ac -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js tools/welt_motor.html alt && echo unveraendert",
+       "erwartet": [
+        "unveraendert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Wahlen in wahlen-c.md, Lehren in lehren-c.md, Kurzstand neu gefasst, Sperre frei",
+     "status": "offen",
+     "fehlt": "im Folgeauftrag 2026-11-29-0959-ausbau-c"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "**Kampf:** „Regeln und Zahlen ganz“ – Leben, Nahkampf, Schusswaffen, Waffenwerte in D-Mark, Reaktionen von Leuten und Polizei; Steuerung und Gefühl später mit dem Projektinhaber.",
+     "regel": "In Lauf 3 ganz gelesen. C2 baut nur Regeln und Zahlen des Nahkampfs; Tasten, Bewegungen und Gefühl bleiben offen (Knöpfe im Entwickler-Menü). Reaktionen Dritter sind C4, Waffenhandel C3."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**[W] Kein Geld fürs Töten.** Stattdessen lässt ein Umgehauener manchmal sein Portemonnaie fallen, Betrag nach Schicht.",
+     "regel": "In Lauf 3 gelesen: Abschnitt 6 und die Tabelle WEAPONS des alten Spiels. Ein Treffer bringt nie Geld; nur wer umgehauen ist, lässt manchmal seine Geldbörse fallen, der Betrag kommt aus der Schicht seines Haushalts und nur aus dessen Topf."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "**Eine Wahrheit:** Jede Tatsache steht an genau einer Stelle (Karte, Plätze, Ereignisse). Gezeichnet und gerechnet wird aus derselben Quelle.",
+     "regel": "In Lauf 3 gelesen: Abschnitte 2 und 3. Das Leben des Spielers bleibt im Kern Leben (Treffer nur über schaden()), Waffen im Inventar von Polizei II, „was einer bei sich hat“ in der Regel von NPC II; Liegen und Kampf haben ein festes Ende (2.12)."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "**Angegriffen:** Angst gegen Jähzorn des Angreifers entscheidet über Zurückschlagen oder Flucht; wer selbst nur Fäuste hat und einer Schusswaffe gegenübersteht, flieht.",
+     "regel": "In Lauf 3 gelesen: Abschnitte 7, 17, 26, 27, 28, 35. Ein Geschlagener wehrt sich oder flieht nach Angst und Jähzorn seines Profils; Schadenswerte Faust 8 und Schläger 21 aus Abschnitt 28, „steckt ein“ der Alten aus Abschnitt 26."
+    },
+    "docs/plan/vorbilder.md": {
+     "zitat": "Nahkampf mit Konter, Griff und Umgebung. Dazu vier Stile zum Lernen wie in San Andreas: Boxen (Boxkeller), Kickboxen (Kampfsportschule), Ringen (Verein), Straßenkampf (alter Türsteher).",
+     "regel": "In Lauf 3 gelesen: Abschnitt Sleeping Dogs. Konter, Griff, Umgebung und die vier Stile werden in C2 nicht gebaut (Maßstab „nicht so deep“); sie stehen im Bauzettel unter „nicht gebaut“ und als Frage im Kurzstand."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "In Lauf 3 ganz gelesen. Der zweite Prüfer läuft als eigener Agent nach der Probe, baut eigene Fehlervarianten des Kerns; jeder Befund wird behoben oder als Frage an den Projektinhaber gestellt."
+    },
+    "docs/plan/bauzettel-leben-ab.md": {
+     "zitat": "**Schaden kommt nur über `schaden(betrag, art)`.** Arten: `sturz`, `auto` (angefahren), `schlag`, `schuss`, `stich`, `entwickler`.",
+     "regel": "In Lauf 3 ganz gelesen. Treffer auf den Spieler gehen nur über schaden() mit Art schlag oder stich; solange der Kern Leben den Spieler sperrt (Krankenhaus, Gewahrsam, drinnen, Fahrgast) oder er liegt, schlägt er nicht und wird nicht getroffen."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Läufer aus fuss.js (Ort aus lage(), Kante, Tempo v), Profil je Läufer aus npc.js (Angst, Jähzorn, Gesetzestreue 0–100, Altersklasse jung/mittel/alt), Haushalt und Schicht aus npc2.js (Topf hh:<Haus> bzw. p:<id>; Tabelle beute_dm arm 5–40, einfach 20–120, wohlhabend 50–300 DM), Inventar {waffen: [], ware} von polizei2.js, Leben 0–100 des Spielers in leben.js. Stand C1 beim Start des Laufs gemessen: Prüfung 11 von 11 ohne Gegenproben.",
+    "f2": "Annahmen: (a) Ein Läufer lässt sich am Ort halten, indem sein Tempo v jede Runde 0 gesetzt wird (so tun es npc.js setze() und npc2.js halte()) – wird vor dem Bau in fuss.js schritt() nachgelesen und in der Prüfung gemessen; (b) npc.js starte(m, „fliehen“/„einmischen“) lässt einen Läufer weg vom bzw. hin zum Spieler gehen – nachgelesen, gemessen; (c) der Blick des Spielers ist ein Winkel atan2(dy, dx) (gesamt.js kegel0) – nachgelesen; (d) die Probe kann einen Läufer in Reichweite stellen – im Ladetest gemessen.",
+    "f3": "Kein Flick: C1 wird zu Ende gemessen, C2 ist ein neuer Kern in neuer Datei. Verwandte Gründe in der Fehlerliste: F65–F73 (Gegenproben als Mutationen, Sollwerte in eigener Tabelle, gleicher Modus), F69 (Fall leer, Vorher-Werte als Zahl), F70/F77 (Grenzen beidseitig, Zeit mit Ober- und Untergrenze), F75 (Zustände des Spielers mit allen Kernen), LC2 (jede Grenze genau treffen, abgelehnter Aufruf ändert nichts), LC3 (Ausschluss in jeder Runde).",
+    "f4": "Vor dem Kern: test/k3-nahkampf.cjs mit eigener Soll-Tabelle und Gegenproben in test/k3-nahkampf-mutationen.cjs; Ausgangswert art/karte3/nahkampf-ausgangswert.txt („Kern fehlt“). Danach Ladetest test/k3-nahkampf-welt.cjs vor der Probe-Datei, zweiter Prüfer mit eigenen Fehlervarianten.",
+    "f5": "Aus Sicht der Figur: Entwickler-Menü „Nahkampf (Probe)“ mit Knöpfen (Waffe wählen, zuschlagen, Geldbörse aufheben, Läufer herstellen), Zettel mit Waffe, nächstem Läufer, seinem Leben und Zustand; Sprungpunkte „Test: Nahkampf – …“ in „Neu zum Testen“. Der Projektinhaber sieht es in dist/der-block-karte3-probe-c.html.",
+    "f6": "Kleinster Schritt: ein neuer Kern, eine neue Probe-Datei, zwei bis drei Sprungpunkte im Block AUSBAU-C von welt3.py (wirkt nur mit AUSBAU_C=1). Nicht angefasst: Hauptspieldatei, Gamedesign-Probe, fahren.js, verkehr.js, Motor, alt/, bestehende Kerne (npc.js, npc2.js, fuss.js, leben.js, geld.js nur über ihre Schnittstellen)."
+   },
+   "fehlt": "Lauf 3 endete am 28.11. nach 02:43 vorzeitig (Gegenproben-Lauf, Ladetest, zweiter Prüfer, Wahlen, Kurzstand offen); weiter im Folgeauftrag 2026-11-29-0959-ausbau-c"
   },
   {
    "id": "2026-11-28-0256-ausbau-a",
@@ -29916,6 +30365,397 @@
    }
   },
   {
+   "id": "2026-11-29-0959-ausbau-c",
+   "zeit": "2026-11-29 09:59",
+   "eingetragen": "29.11.2026, 09:59",
+   "system": "nahkampf",
+   "wortlaut": "Automatischer Ausbau-Lauf 4 der Spur C „Leben, Kampf, Crews“ (Plan ausbau-1127.md mit Nachträgen 5 und 6, Anweisung ausbau-lauf-c.md), erster Lauf auf Opus 5.5 nach „Los“ des Projektinhabers (29.11.2026, 09:55): Paket C2 Nahkampf dort weiterführen, wo es steht (Kern, Prüfung 10/10, Probe da) – Gegenproben zu Ende, Ladetest, zweiter Prüfer, Befunde beheben, Wahlen; danach C3 Schusswaffen und Waffenhandel",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "C2 fertig machen, nichts neu erfinden: alle Gegenproben (Mutationen des Kerns) zu Ende laufen lassen und nicht erkannte mit Fällen schließen, Ladetest der Probe am Tag 0, zweiter Prüfer als eigener Agent mit eigenen Fehlervarianten, Befunde beheben (Kern und Prüfung), Wahlen in wahlen-c.md. Danach C3 nach demselben Ablauf. Namen, Sprüche, Aussehen, Steuerung bleiben Platzhalter. Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert.",
+   "status": "teilweise",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Nachträge 28./29.11. in ausbau-1127.md (Abschnitt 5 Byte für Byte aus Zweig A, Abschnitt 6 eigen), Stopp und Co-Authored-By in ausbau-lauf-c.md angepasst",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/ausbau-1127.md",
+       "enthaelt": [
+        "## 5. Nachtrag 28.11.2026, 13:3x",
+        "## 6. Nachtrag 29.11.2026, 09:55: Spur C läuft wieder",
+        "„Los“"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/ausbau-lauf-c.md",
+       "enthaelt": [
+        "nach dem 29.11.2026, 21:30",
+        "Co-Authored-By: Claude Opus 5.5"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "C2: Prüfung grün, alle Gegenproben (Mutationen des Kerns) rot",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/nahkampf-test.txt",
+       "enthaelt": [
+        "Gegenproben 225 von 225"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "C2: Ladetest der Probe-Spieldatei ohne Fehler, Sprungpunkte „Test: Nahkampf – …“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/nahkampf-welt-test.txt",
+       "enthaelt": [
+        "NAHKAMPF-WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "C2: zweiter Prüfer als eigener Agent, Befunde behoben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-nahkampf-ab.md",
+       "enthaelt": [
+        "## 6. Zweiter Prüfer"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet f9005ac -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js tools/welt_motor.html alt && echo unveraendert",
+       "erwartet": [
+        "unveraendert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Wahlen in wahlen-c.md, Lehren in lehren-c.md, Kurzstand neu gefasst, Sperre frei",
+     "status": "offen",
+     "fehlt": "am Ende des Laufs"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Spur C läuft wieder, auf Opus 5.5 (`claude-opus-5-5`), als zweiter Strang neben A",
+     "regel": "In Lauf 4 ganz gelesen (Abschnitte 1–6). Weiter bei C2, dann C3; Stopp 29.11., 21:30; Wahlen mit „27.–29.11., kippbar“; ohne Pausen, vor dem Ende Stand sichern und nächsten Lauf starten."
+    },
+    "docs/plan/ausbau-lauf-c.md": {
+     "zitat": "Lieber ein Paket fertig und geprüft als zwei halb.",
+     "regel": "In Lauf 4 ganz gelesen. C2 wird erst fertig (Gegenproben, Ladetest, zweiter Prüfer), dann C3."
+    },
+    "docs/plan/kurzstand-c.md": {
+     "zitat": "Gegenproben sind **Mutationen des Kerns** in eigener Datei, je Regel und je Zahl aus REGELN mindestens eine",
+     "regel": "In Lauf 4 ganz gelesen (Fassung 1). Schnittstellen und Regeln aus Anhang E gelten; Stand aus git log und den Dateien ergänzt."
+    },
+    "docs/plan/lehren-c.md": {
+     "zitat": "Ein Zustand, der etwas ausschließt („im Krankenhaus keine Fahndung“), wird **in jeder Runde des Zustands** durchgesetzt",
+     "regel": "In Lauf 4 ganz gelesen (LC1–LC4). Herzschlag nur über tools/ausbau_c_stand.py; Grenzen genau treffen; Ausschluss jede Runde; Ladetest misst in einem Aufruf."
+    },
+    "docs/plan/bauzettel-nahkampf-ab.md": {
+     "zitat": "Ein Treffer selbst bringt nie Geld („kein Geld fürs Töten“).",
+     "regel": "In Lauf 4 ganz gelesen. Der zweite Prüfer bekommt Bauzettel, Kern und Prüfung; Befunde sind Fehler."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "In Lauf 4 ganz gelesen. Der zweite Prüfer läuft als eigener Agent und baut eigene Fehlervarianten."
+    }
+   },
+   "vorab": {
+    "f1": "Daten wie Auftrag 2026-11-28-0212-ausbau-c (Läufer, Profile, Haushalte, Inventar, Leben). Stand beim Start des Laufs gemessen (29.11., 09:59): Prüfung 10 von 10 ohne Gegenproben, 16 s je Lauf.",
+    "f2": "Annahmen: (a) die 165 Gegenproben laufen in rund 25 min zu Ende (16 s je Lauf, zwei zugleich) – gemessen; (b) der Ladetest test/k3-nahkampf-welt.cjs ist vor der Probe geschrieben und läuft aus einem Arbeitsordner – wird gemessen.",
+    "f3": "Kein Flick: C2 wird zu Ende gemessen; Befunde des zweiten Prüfers werden im Kern und in der Prüfung behoben, nicht durch Lockern (F56).",
+    "f4": "Messen zuerst: Gegenproben-Lauf vor dem zweiten Prüfer gestartet; jede grün gebliebene Variante bekommt einen Fall.",
+    "f5": "Aus Sicht der Figur: Entwickler-Menü „Nahkampf (Probe)“ und Sprungpunkte „Test: Nahkampf – …“ in dist/der-block-karte3-probe-c.html.",
+    "f6": "Kleinster Schritt: nur Kern Nahkampf, seine Prüfung und seine Probe; bestehende Kerne nur über ihre Schnittstellen."
+   },
+   "fehlt": "Wahlen in wahlen-c.md, Lehren in lehren-c.md, Kurzstand neu gefasst, Sperre frei"
+  },
+  {
+   "id": "2026-11-29-1056-ausbau-c",
+   "zeit": "2026-11-29 10:56",
+   "eingetragen": "29.11.2026, 10:56",
+   "system": "schusswaffen",
+   "wortlaut": "Automatischer Ausbau-Lauf 4 der Spur C (Fortsetzung im selben Lauf): Paket C3 Schusswaffen und Waffenhandel (Werte, Preise in D-Mark) mit Verbindungsplan, Bauzettel, Prüfung zuerst, Rechenkern, Probe-Spieldatei der Spur und zweitem Prüfer",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Ein Rechenkern Schusswaffen (src/k3/schuss.js): sieben Schusswaffen mit Schaden, Takt, Reichweite, Magazin, Nachladen; Munition je Waffe; Ziel im Kegel ohne Wand; Treffer gehen über den Nahkampf (dort steht das Leben der Leute), Leben 0 durch Schuss = tot (abgeholt); drei Händler unter der Hand mit Preisen in D-Mark nach Recherche, Geld über geld.js. Nur Regeln und Zahlen; Namen, Aussehen, Steuerung Platzhalter. Reaktionen Dritter, Polizei und Fahndung für Schüsse: C4.",
+   "status": "erfüllt",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Verbindungsplan und Bauzettel Schusswaffen mit Quellen (Recherche der Preise) und Annahmen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-schusswaffen-ab.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst, Ausgangswert „Kern fehlt“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/schuss-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Rechenkern src/k3/schuss.js, Prüfung grün auf denselben Daten wie die Probe, Langlauf, Gegenproben alle rot",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/schuss-test.txt",
+       "enthaelt": [
+        "Gegenproben 253 von 253"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Probe-Spieldatei der Spur mit Sprungpunkten „Test: Schusswaffen – …“, Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/schuss-welt-test.txt",
+       "enthaelt": [
+        "SCHUSS-WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "zweiter Prüfer als eigener Agent, Befunde behoben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-schusswaffen-ab.md",
+       "enthaelt": [
+        "## 6. Zweiter Prüfer"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet f9005ac -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js tools/welt_motor.html alt && echo unveraendert",
+       "erwartet": [
+        "unveraendert"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "C3 Schusswaffen und Waffenhandel (Werte, Preise in D-Mark)",
+     "regel": "In Lauf 4 ganz gelesen. C3 baut Regeln und Zahlen; Reaktionen von Leuten und Polizei sind C4."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**[W] Kein Geld fürs Töten.** Stattdessen lässt ein Umgehauener manchmal sein Portemonnaie fallen, Betrag nach Schicht.",
+     "regel": "In Lauf 4 ganz gelesen. Sieben Schusswaffen aus der Liste (Kalaschnikow ausdrücklich gewünscht), Hehler als Ort für Waffen, echte Preise; Wurf- und Sprengwaffen offen."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "**Eine Wahrheit:** Jede Tatsache steht an genau einer Stelle (Karte, Plätze, Ereignisse).",
+     "regel": "In Lauf 4 ganz gelesen. Leben der Leute bleibt im Nahkampf, Besitz im Inventar; Schuss als Ereignis für spätere Reaktionen; nichts hängt für immer."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Zweiter Prüfer als eigener Agent mit eigenen Fehlervarianten."
+    },
+    "docs/plan/bauzettel-nahkampf-ab.md": {
+     "zitat": "Ein Treffer selbst bringt nie Geld („kein Geld fürs Töten“).",
+     "regel": "Ziel, Sperren, Börse und Abholen wie im Nahkampf; Leben der Leute über verletze()."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: art/karte3/wirtschaft.json (Hafenkneipen L007, L008 täglich 10:00–01:00; Pfandhaus L145 werktags 7:00–18:30), npc-daten.json (Punkt vor der Tür je Laden), daten/preise.json (muni, waffe), Recherche der Schwarzmarktpreise (Bauzettel Quellen).",
+    "f2": "Annahmen im Bauzettel (Abschnitt „## Annahmen“), je vor dem Bau an den Daten geprüft.",
+    "f3": "Kein Flick: neuer Kern in neuer Datei; das Leben der Leute bleibt im Nahkampf (verletze), keine zweite Stelle.",
+    "f4": "Prüfung test/k3-schuss.cjs vor dem Kern mit Ausgangswert art/karte3/schuss-ausgangswert.txt; Gegenproben in test/k3-schuss-mutationen.cjs.",
+    "f5": "Entwickler-Menü „Schusswaffen (Probe)“ und Sprungpunkte „Test: Schusswaffen – …“ in dist/der-block-karte3-probe-c.html.",
+    "f6": "Kleinster Schritt: ein neuer Kern, ein Daten-Werkzeug, eine Probe-Datei, Sprungpunkte im Block AUSBAU-C; nicht angefasst: Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/, bestehende Kerne außer der neuen Schnittstelle im Nahkampf."
+   }
+  },
+  {
+   "id": "2026-11-29-1203-ausbau-c",
+   "zeit": "2026-11-29 12:03",
+   "eingetragen": "29.11.2026, 12:03",
+   "system": "kampfreaktion",
+   "wortlaut": "Automatischer Ausbau-Lauf 4 der Spur C (Fortsetzung im selben Lauf): Paket C4 Reaktionen auf Kampf (Leute, Zeugen, Polizei schießt zurück, Stufen) mit Verbindungsplan, Bauzettel, Prüfung zuerst, Rechenkern, Probe-Spieldatei der Spur und zweitem Prüfer",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Ein Brückenkern (src/k3/kampfreaktion.js) macht aus den Ereignissen von Nahkampf und Schuss zusammengefasste Taten (Körperverletzung, Schüsse, Tötung), die NPC I und Polizei I schon verarbeiten – die drei Arten kommen in deren Tabellen (Blöcke AUSBAU-C in npc.js und polizei.js); ab Stufe 2 schießt die Polizei zurück (Schaden über leben.js). Nur Regeln und Zahlen; Aussehen, Ton, Polizisten zu Fuß Platzhalter.",
+   "status": "erfüllt",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Verbindungsplan und Bauzettel Reaktionen auf Kampf mit Quellen und Annahmen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-kampfreaktion-ab.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst, Ausgangswert „Kern fehlt“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/kampfreaktion-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Rechenkern, Blöcke in npc.js und polizei.js, Prüfung grün, Gegenproben alle rot, Prüfungen von NPC I und Polizei I neu gelaufen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/kampfreaktion-test.txt",
+       "enthaelt": [
+        "Gegenproben 152 von 152"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Probe mit Sprungpunkten „Test: Reaktionen – …“, Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/kampfreaktion-welt-test.txt",
+       "enthaelt": [
+        "KAMPFREAKTION-WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "zweiter Prüfer, Befunde behoben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-kampfreaktion-ab.md",
+       "enthaelt": [
+        "## 6. Zweiter Prüfer"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "C4 Reaktionen auf Kampf (Leute, Zeugen, Polizei schießt zurück, Stufen)",
+     "regel": "In Lauf 4 ganz gelesen. C4 nutzt NPC I und Polizei I über ihre Tabellen; gemeinsame Kerne nur an markierten Stellen."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Polizei nur mit Zeugen oder wenn ein Polizist es selbst sieht (`entscheidungen.md`).",
+     "regel": "In Lauf 4 ganz gelesen. Fahndung nur mit Meldung; Flucht vom Tatort muss möglich bleiben."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Ereignisse wirken erst in der nächsten Runde.",
+     "regel": "In Lauf 4 ganz gelesen. Taten als Ereignisse, Reaktionen nur auf Wahrgenommenes."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Zweiter Prüfer als eigener Agent."
+    },
+    "docs/plan/bauzettel-nahkampf-ab.md": {
+     "zitat": "Ein Treffer selbst bringt nie Geld („kein Geld fürs Töten“).",
+     "regel": "Ereignisse des Nahkampfs als Quelle der Taten."
+    },
+    "docs/plan/bauzettel-schusswaffen-ab.md": {
+     "zitat": "Reaktionen Dritter, Panik, Zeugen, Polizei, Fahndung für Schüsse und Tote (C4)",
+     "regel": "Ereignisse schuss und person_tot als Quelle der Taten."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Ereignisse nahkampf_treffer, schuss, person_tot (C2/C3); NPC I ARTEN (hören, sehen, Schwere, Klasse), Polizei I REGELN.schwere, Stufen [1, 6, 12], Einheiten mit Lage auf dem Spurnetz und Zuständen.",
+    "f2": "Annahmen im Bauzettel, je an npc.js, polizei.js, polizei2.js und am Zweig der Spur A geprüft.",
+    "f3": "Keine zweite Wahrnehmung oder Fahndung: nur Taten in die bestehenden Kerne. Lehre LC8: ein Entwurf des Kerns entstand in einer Wartezeit vor der Prüfung; die Prüfung wurde danach aus dem Bauzettel geschrieben und ohne Kern gemessen.",
+    "f4": "Prüfung test/k3-kampfreaktion.cjs, Ausgangswert „Kern fehlt“, Gegenproben in test/k3-kampfreaktion-mutationen.cjs.",
+    "f5": "Zettel „Reaktionen (Probe)“ und Sprungpunkte „Test: Reaktionen – …“ in dist/der-block-karte3-probe-c.html.",
+    "f6": "Kleinster Schritt: ein neuer Kern, zwei kleine Blöcke in Tabellen; nicht angefasst: Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/, Polizei II."
+   }
+  },
+  {
    "id": "2026-11-29-1248-ausbau-a",
    "zeit": "2026-11-29 12:48",
    "eingetragen": "29.11.2026, 12:48",
@@ -30177,6 +31017,264 @@
    }
   },
   {
+   "id": "2026-11-29-1315-ausbau-c",
+   "zeit": "2026-11-29 13:15",
+   "eingetragen": "29.11.2026, 14:32 (Arbeit ab 13:00, siehe vorab f3)",
+   "system": "crews",
+   "wortlaut": "Automatischer Ausbau-Lauf 4 der Spur C (Fortsetzung im selben Lauf): Paket C5 Crews und Reviere (zwei Crews: Meile und Hafenleute, Respekt je Crew; ohne Sprühen) mit Verbindungsplan, Bauzettel, Prüfung zuerst, Rechenkern, Probe-Spieldatei der Spur und zweitem Prüfer",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Ein Rechenkern (src/k3/crews.js): zwei Crews mit Platzhalter-Namen und Revieren aus ganzen Vierteln (Daten art/karte3/crews-daten.json), Mitglieder unter den Läufern im Revier, Respekt je Crew aus den Taten des Spielers (Nahkampf, Schuss, Kampfreaktion), Angriffe im eigenen Revier ab −20, Waffen ab −50, Vergeltung um ein angegriffenes Mitglied, höchstens vier zugleich, Flucht vor der Polizei; Schaden über leben.js, Crew-Schüsse als Gefahr für die Leute. Ohne Sprühen, Revierkämpfe, Bosse, Namen, Aussehen; bestehende Kerne unverändert.",
+   "status": "teilweise",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Verbindungsplan und Bauzettel Crews mit Quellen und Annahmen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-crews-ab.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst, Ausgangswert „Kern fehlt“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/crews-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Rechenkern, Prüfung grün, Gegenproben alle rot",
+     "status": "offen",
+     "fehlt": "läuft"
+    },
+    {
+     "nr": 4,
+     "text": "Probe mit Sprungpunkten „Test: Crews – …“, Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/crews-welt-test.txt",
+       "enthaelt": [
+        "CREWS-WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "zweiter Prüfer, Befunde behoben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-crews-ab.md",
+       "enthaelt": [
+        "## 6. Zweiter Prüfer"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet f9005ac -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js tools/welt_motor.html alt && echo unveraendert",
+       "erwartet": [
+        "unveraendert"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "C5 Crews und Reviere (zwei Crews: Meile und Hafenleute, Respekt je Crew; ohne Sprühen)",
+     "regel": "In Lauf 4 ganz gelesen. Nur das Paket C5, ohne Sprühen; Namen Platzhalter; bestehende Kerne über ihre Schnittstellen."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**Seit 11.11. entschieden:** zwei Crews von Anfang an (Kiezgrößen von der Meile, Hafenleute), ignorieren den Spieler zuerst.",
+     "regel": "Abschnitte 5–7 gelesen: Respekt 0 am Anfang, höchstens 4 greifen an, Gangmitglieder hauen ab, wenn Bullen kommen."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "Bandenmitglied: bei fast allem zuerst **„Gruppe informieren\"**; die Gruppe entscheidet dann gemeinsam.",
+     "regel": "Ganz gelesen (29.11., 13:0x). Vergeltung als Gruppe um das Opfer; Provokation klingt ab; Bandenprofil 20/65/10 aus Abschnitt 26."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Ereignisse wirken erst in der nächsten Runde.",
+     "regel": "In Lauf 4 ganz gelesen. Respekt nur aus Ereignissen mit Auslöser Spieler; Crew-Schüsse als Gefahr."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Zweiter Prüfer als eigener Agent mit eigenen Fehlervarianten."
+    },
+    "docs/plan/bauzettel-kampfreaktion-ab.md": {
+     "zitat": "Jeder Schuss meldet `polizei_schuss` am Ort der Einheit (Reichweite 150 m, für Leute eine Gefahr).",
+     "regel": "Muster für Takt, Zielen, zugleich; Tat schuesse als Quelle für Schüsse im Revier."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: art/karte3/lage.json (19 Viertel als Vielecke in Metern, Texte nennen die Reviere der Hafenleute und der Kiezgrößen; Orte Meile und Hafenkneipe), daraus art/karte3/crews-daten.json; Ereignisse nahkampf_treffer, schuss_treffer, person_tot (C2/C3) und schuesse (C4).",
+    "f2": "Annahmen im Bauzettel (Abschnitt „Annahmen“), je an lage.json, npc.js (einmischen, gefahr), nahkampf.js (liegt, stand), polizei.js und kampfreaktion.js geprüft.",
+    "f3": "Abweichung im Ablauf: Bauzettel und Prüfung entstanden ab 13:00 während der Gegenproben C3/C4, der Kern danach als Entwurf außerhalb des Projekts und erst nach dem Ausgangswert im Arbeitsbaum; der Startbefehl lief erst um 14:3x. Ursache: Wartezeit auf die Gegenproben genutzt; Lehre LC8 eingehalten (Prüfung vor dem Kern).",
+    "f4": "Prüfung test/k3-crews.cjs (C1–C6), Ausgangswert „Kern fehlt“ (art/karte3/crews-ausgangswert.txt), Gegenproben test/k3-crews-mutationen.cjs, Ladetest test/k3-crews-welt.cjs.",
+    "f5": "Zettel „Crews (Probe)“ und zwei Sprungpunkte „Test: Crews – …“ in dist/der-block-karte3-probe-c.html; Mitglieder sind im Bild nicht zu erkennen (Motor unverändert).",
+    "f6": "Kleinster Schritt: ein neuer Kern, eine Datendatei, ein Block in welt3.py; nicht angefasst: alle bestehenden Kerne, Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/."
+   },
+   "fehlt": "Rechenkern, Prüfung grün, Gegenproben alle rot"
+  },
+  {
+   "id": "2026-11-29-1446-ausbau-c",
+   "zeit": "2026-11-29 14:46",
+   "eingetragen": "29.11.2026, 14:46",
+   "system": "szenen",
+   "wortlaut": "Automatischer Ausbau-Lauf 4 der Spur C (Fortsetzung im selben Lauf): Paket C6 Szenen am Straßenrand mit Verbindungsplan, Bauzettel, Prüfung zuerst, Rechenkern, Probe-Spieldatei der Spur und zweitem Prüfer",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Ein kleiner Rechenkern (src/k3/szenen.js): unter den Läufern in der Blase entsteht von selbst eine Szene je Spielstunde – Prügelei (zwei stehen 30 s, Streit für NPC I, einer flieht) oder Handtaschenraub (Panik des Opfers, beide fliehen); der Spieler kann dazwischengehen. Ohne Geld, ohne Polizei, ohne Schaden unter Leuten; Unfall und Deal bei den Spuren B und A; bestehende Kerne unverändert.",
+   "status": "teilweise",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Verbindungsplan und Bauzettel Szenen mit Quellen und Annahmen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-szenen-ab.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst, Ausgangswert „Kern fehlt“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/szenen-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Rechenkern, Prüfung grün, Gegenproben alle rot",
+     "status": "offen",
+     "fehlt": "läuft"
+    },
+    {
+     "nr": 4,
+     "text": "Probe mit Sprungpunkten „Test: Szenen – …“, Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/szenen-welt-test.txt",
+       "enthaelt": [
+        "SZENEN-WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "zweiter Prüfer, Befunde behoben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-szenen-ab.md",
+       "enthaelt": [
+        "## 6. Zweiter Prüfer"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet f9005ac -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js tools/welt_motor.html alt && echo unveraendert",
+       "erwartet": [
+        "unveraendert"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "C5 Crews und Reviere (zwei Crews: Meile und Hafenleute, Respekt je Crew; ohne Sprühen) · C6 Szenen am Straßenrand",
+     "regel": "In Lauf 4 ganz gelesen. Nur Paket C6; Unfall gehört zu B4, Deal zu A6."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**Szenen am Straßenrand:** Prügelei, Handtaschenraub, Unfall, Deal – passieren, ob man hinschaut oder nicht.",
+     "regel": "Abschnitte 12 und 13 gelesen: Szenen ohne Zutun des Spielers; Leute gaffen."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "Kriminelle klauen das teuerste stehende Auto im Umkreis oder rauben jemanden aus (alle 5 Sekunden eine Chance).",
+     "regel": "Ganz gelesen (29.11.). Täter bevorzugt aus der Gruppe Kriminelle; „panische Person gesehen“ als Ereignis."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Ereignisse wirken erst in der nächsten Runde.",
+     "regel": "Szenen melden nur Arten, die NPC I kennt; keine Verbindung zur Polizei."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Zweiter Prüfer als eigener Agent mit eigenen Fehlervarianten."
+    },
+    "docs/plan/bauzettel-crews-ab.md": {
+     "zitat": "Nur Ereignisse mit Auslöser Spieler zählen.",
+     "regel": "Szenen werden von Crews und Kampfreaktion nicht als Taten des Spielers gezählt."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Läufer (fuss.js), Profile von NPC I (Gruppe, Jähzorn, Alter), Arten streit und panik (npc.js), Kanten des Gehwegnetzes (Übergang = Fahrbahn); keine neuen Datendateien.",
+    "f2": "Annahmen im Bauzettel (Abschnitt „Annahmen“), je an npc.js, polizei.js, kampfreaktion.js und crews.js geprüft.",
+    "f3": "Kein Fehler, sondern ein neues Paket; dieselben Fallen wie in C2–C5 (Ereignisse eine Runde später, Grenzen beidseitig, Fall mit stehendem Spieler, Lehren LC5–LC11).",
+    "f4": "Prüfung test/k3-szenen.cjs (Z1–Z5), Ausgangswert „Kern fehlt“, Gegenproben test/k3-szenen-mutationen.cjs, Ladetest test/k3-szenen-welt.cjs.",
+    "f5": "Zettel „Szenen (Probe)“ und zwei Sprungpunkte „Test: Szenen – …“ in dist/der-block-karte3-probe-c.html; die Läufer stehen bzw. fliehen sichtbar, Bewegungen eigens gibt es nicht.",
+    "f6": "Kleinster Schritt: ein neuer Kern und ein Block in welt3.py; nicht angefasst: alle bestehenden Kerne, Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/."
+   },
+   "fehlt": "Rechenkern, Prüfung grün, Gegenproben alle rot"
+  },
+  {
    "id": "2026-11-29-1522-ausbau-b",
    "zeit": "2026-11-29 15:22",
    "eingetragen": "29.11.2026, 15:22",
@@ -30306,6 +31404,370 @@
      "fehlt": "Wahl W61–W63, Kurzstand Fassung 11 und Sperre in Lauf 12 nachgeführt; offen bleibt die Entscheidung des Projektinhabers zu N5/V8"
     }
    ]
+  },
+  {
+   "id": "2026-11-29-1600-ausbau-c",
+   "zeit": "2026-11-29 16:00",
+   "eingetragen": "29.11.2026, 16:00",
+   "system": "heist",
+   "wortlaut": "Automatischer Ausbau-Lauf 4 der Spur C (Fortsetzung im selben Lauf): Paket C7 Heists, geteilt – C7a Juwelier mit Verbindungsplan, Bauzettel, Prüfung zuerst, Rechenkern, Probe-Spieldatei der Spur und zweitem Prüfer",
+   "okay": {
+    "wortlaut": "Nach dem Zwei-Tage Lauf würde ich bis morgen gerne mein Limit komplett ausnutzen und wieder automatisiert so effizient wie möglich auf Fable das Spiel weiter ausbauen lassen. Wie sollten wir vorgehen?",
+    "zeit": "27.11.2026, 16:07"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Ein kleiner Rechenkern (src/k3/heist.js) für den Juwelier L119: mit Baseballschläger oder Machete vor der Tür beginnen (Alarm als Tat ueberfall_laden), vier Vitrinen je 2 echte Sekunden einschlagen, Schmuck beim Hehler im Pfandhaus L145 für 40 % schwarz verkaufen; Festnahme und Tod nehmen den Schmuck; danach drei Spieltage zu heiß. Geldtransporter und Bank (C7b, C7c) später; bestehende Kerne unverändert.",
+   "status": "teilweise",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Verbindungsplan und Bauzettel Heist I (Juwelier) mit Quellen und Annahmen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-heist-juwelier-ab.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst, Ausgangswert „Kern fehlt“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/heist-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Rechenkern, Prüfung grün, Gegenproben alle rot",
+     "status": "offen",
+     "fehlt": "ruht (Projektinhaber 29.11., 16:3x)"
+    },
+    {
+     "nr": 4,
+     "text": "Probe mit Sprungpunkten „Test: Heist – …“, Ladetest",
+     "status": "offen",
+     "fehlt": "ruht (Projektinhaber 29.11., 16:3x)",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/heist-welt-test.txt",
+       "enthaelt": [
+        "HEIST-WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "zweiter Prüfer, Befunde behoben",
+     "status": "offen",
+     "fehlt": "ruht (Projektinhaber 29.11., 16:3x)",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-heist-juwelier-ab.md",
+       "enthaelt": [
+        "## 6. Zweiter Prüfer"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet f9005ac -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js tools/welt_motor.html alt && echo unveraendert",
+       "erwartet": [
+        "unveraendert"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Ein zu großes Paket darf der Lauf teilen (a, b, c) und vermerkt das im Kurzstand.",
+     "regel": "In Lauf 4 ganz gelesen. C7 Heists (Juwelier, Geldtransporter, Bank) geteilt: C7a Juwelier jetzt, C7b und C7c später; im Kurzstand vermerkt."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "*Juwelier:* Werkzeug holen, 4 Vitrinen einschlagen, bevor die Bullen kommen, Schmuck zum Hehler.",
+     "regel": "Abschnitte 9 und 12 gelesen: Hehler, „zu heiß“; Ruf als Voraussetzung (Spur A) und Ausrüstung kaufen nicht in C7a."
+    },
+    "docs/plan/bauzettel-schusswaffen-ab.md": {
+     "zitat": "drei Händler „unter der Hand“ an Orten aus den Daten",
+     "regel": "Hehler ist das Pfandhaus L145; 3 m vor der Tür, ohne Wand, Öffnungszeiten aus der Wirtschaft."
+    },
+    "docs/plan/bauzettel-betriebe-gd.md": {
+     "zitat": "Spieler bis 8 m vor einem offenen Laden",
+     "regel": "Den Kassenüberfall gibt es schon (betriebe.js); der Heist ist ein eigener Ablauf und lässt die Kasse unberührt."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Ereignisse wirken erst in der nächsten Runde.",
+     "regel": "Alarm als Tat ueberfall_laden; Tod und Festnahme als Ereignisse eine Runde später gelesen."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Zweiter Prüfer als eigener Agent mit eigenen Fehlervarianten."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Laden L119 und Pfandhaus L145 (wirtschaft.json: Öffnungszeiten; npc-daten.json: Türen), Waffen baseball und machete (nahkampf.js); neue Datei art/karte3/heist-daten.json aus diesen Daten (tools/karte3/heist_daten.py).",
+    "f2": "Annahmen im Bauzettel (Abschnitt „Annahmen“), je an wirtschaft.json, npc-daten.json, nahkampf.js, leben.js, polizei2.js, betriebe.js und geld.js geprüft.",
+    "f3": "Kein Fehler, sondern ein neues Paket; dieselben Fallen wie in C2–C6 (Ereignisse eine Runde später, Grenzen beidseitig, Öffnungszeit an der Minute, Lehren LC5–LC11).",
+    "f4": "Prüfung test/k3-heist.cjs (H1–H5), Ausgangswert „Kern fehlt“, Gegenproben test/k3-heist-mutationen.cjs, Ladetest test/k3-heist-welt.cjs.",
+    "f5": "Zettel „Heist (Probe)“ und zwei Sprungpunkte „Test: Heist – …“ in dist/der-block-karte3-probe-c.html; Vitrinen und Schmuck nur als Zahlen auf dem Zettel.",
+    "f6": "Kleinster Schritt: ein neuer Kern und ein Block in welt3.py; nicht angefasst: alle bestehenden Kerne, Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/."
+   },
+   "fehlt": "ruht auf Wunsch des Projektinhabers (29.11.2026, 16:3x: „Heists ruhen, bis Banken (Spur D), Karte, Innenräume und Ausrüstung da sind“): Gegenproben, Probe und zweiter Prüfer nicht gelaufen; vorläufig"
+  },
+  {
+   "id": "2026-11-29-1638-ausbau-c",
+   "zeit": "2026-11-29 16:38",
+   "eingetragen": "29.11.2026, 16:55",
+   "system": "inventar",
+   "wortlaut": "Änderung vom Projektinhaber (29.11., 16:3x): Heists ruhen, bis Banken (Spur D), Karte, Innenräume und Ausrüstung da sind. Bau C7 nicht weiter (kein Transporter, keine Bank). Lass laufende Gegenproben von C7a nur fertig laufen, wenn sie in wenigen Minuten durch sind. Markiere C7a in Bauzettel, Kurzstand und Probe als „vorläufig“ und schreib in den Kurzstand, was ein späterer Heist-Bau daraus weiterverwenden kann und was neu muss (Vorbereitung als kleine Missionen, auskundschaften, Ausrüstung kaufen oder klauen, leise oder laut, Fluchtauto, Tresor). Schließ dann C5 und C6 sauber ab. Danach das neue Paket C8 Inventar und Ausrüstung, gründlich wie jedes Paket: Inventar mit Plätzen und Gewicht (große Beute macht langsamer), Werkzeug wie Brecheisen, Bolzenschneider, Bohrmaschine, Sturmhaube, Handschuhe, Seil mit Preisen in D-Mark, kaufen nur in passenden Läden zu deren Öffnungszeiten (Baumarkt, Elektro, Hehler, Waffenhandel aus C3), ablegen im Versteck oder in der eigenen Wohnung (Schnittstelle für Spur A, deren Dateien nicht ändern), bei Festnahme über das Inventar von Polizei II eingezogen (markierte Stelle AUSBAU-C), verdächtig, wenn man mit Werkzeug oder Sturmhaube gesehen wird. Nur Platzhalter-Namen. Bleibt Zeit: Kampf, Crews und Szenen im Langlauf messen und abstimmen. Und: Lade ab jetzt mindestens alle 15 Minuten einen Herzschlag hoch, mit einem Feld „jetzt“ in der Sperre (was läuft, seit wann, wie weit, Ende). Ende bleibt 21:30.",
+   "okay": {
+    "wortlaut": "Schließ dann C5 und C6 sauber ab.",
+    "zeit": "29.11.2026, 16:3x"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Wunsch des Projektinhabers im Chat des Laufs 6 (dazu „Ja, übernimm jetzt“ auf die Frage nach der Sperre von Lauf 4): C7a vorläufig, C5 und C6 abschließen, neues Paket C8 (Auftrag 2026-11-29-1655-ausbau-c), Herzschlag alle 15 Minuten mit Feld „jetzt“. Nachgetragen in ausbau-1127.md Abschnitt 7.",
+   "status": "teilweise",
+   "fehlt": "C8 Gegenproben laufen; Langlauf-Messung Kampf, Crews, Szenen nur, wenn Zeit bleibt",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "C7a in Bauzettel und Kurzstand als vorläufig, mit Weiterverwendung und Neuem",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-heist-juwelier-ab.md",
+       "enthaelt": [
+        "VORLÄUFIG",
+        "## 7. Vorläufig"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-c.md",
+       "enthaelt": [
+        "VORLÄUFIG",
+        "Weiterverwenden",
+        "Neu muss"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "C5 und C6 Gegenproben geschlossen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/crews-gegenproben-nachlauf.txt",
+       "enthaelt": [
+        "185 rot"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/szenen-gegenproben-nachlauf.txt",
+       "enthaelt": [
+        "101 von 101"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Paket C8 Inventar und Ausrüstung (Auftrag 2026-11-29-1655-ausbau-c)",
+     "status": "offen",
+     "fehlt": "läuft"
+    },
+    {
+     "nr": 4,
+     "text": "Herzschlag alle 15 Minuten mit Feld „jetzt“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/auto-lauf-c.json",
+       "enthaelt": [
+        "\"jetzt\""
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-29-1655-ausbau-c",
+   "zeit": "2026-11-29 16:55",
+   "eingetragen": "29.11.2026, 16:55",
+   "system": "inventar",
+   "wortlaut": "Ausbau-Lauf 6 der Spur C: C7a vorläufig markieren, C5 und C6 abschließen, Paket C8 Inventar und Ausrüstung mit Verbindungsplan, Bauzettel, Prüfung zuerst, Rechenkern, Probe-Spieldatei der Spur und zweitem Prüfer",
+   "okay": {
+    "wortlaut": "Danach das neue Paket C8 Inventar und Ausrüstung, gründlich wie jedes Paket: Inventar mit Plätzen und Gewicht (große Beute macht langsamer), Werkzeug wie Brecheisen, Bolzenschneider, Bohrmaschine, Sturmhaube, Handschuhe, Seil mit Preisen in D-Mark, kaufen nur in passenden Läden zu deren Öffnungszeiten (Baumarkt, Elektro, Hehler, Waffenhandel aus C3), ablegen im Versteck oder in der eigenen Wohnung (Schnittstelle für Spur A, deren Dateien nicht ändern), bei Festnahme über das Inventar von Polizei II eingezogen (markierte Stelle AUSBAU-C), verdächtig, wenn man mit Werkzeug oder Sturmhaube gesehen wird. Nur Platzhalter-Namen.",
+    "zeit": "29.11.2026, 16:3x"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Ein Rechenkern src/k3/inventar.js: sieben Dinge (Platzhalter-Bezeichnungen) mit Preis, Gewicht und Größe, Plätze 4/8 (Tasche) und 30 kg, Tempo ab 10 kg langsamer, Waffen aus Polizei II zählen beim Gewicht; kaufen in Baumarkt, Elektro, beim Hehler und bei den Waffenhändlern aus C3 zu deren Öffnungszeiten; ablegen an den Unterschlüpfen von Polizei II und über den Haken wohnungen() (Spur A); Festnahme zieht über den Haken taschen in polizei2.js (AUSBAU-C) ein, Tod nimmt alles Getragene; Ereignis verdaechtig (Art in npc.js, AUSBAU-C), wenn Sturmhaube oder großes Werkzeug sichtbar sind.",
+   "status": "erfüllt",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Verbindungsplan und Bauzettel Inventar mit Quellen und Annahmen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-inventar-ab.md",
+       "enthaelt": [
+        "## 3. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst, Ausgangswert „Kern fehlt“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/inventar-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Rechenkern, Prüfung grün, Gegenproben alle rot",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/inventar-test.txt",
+       "enthaelt": [
+        "ERGEBNIS: 6 von 6 Prüfungen, Gegenproben 213 von 213"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Probe mit Sprungpunkten „Test: Inventar – …“, Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/inventar-welt-test.txt",
+       "enthaelt": [
+        "INVENTAR-WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "zweiter Prüfer, Befunde behoben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-inventar-ab.md",
+       "enthaelt": [
+        "## 6. Zweiter Prüfer"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet f9005ac -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js tools/welt_motor.html alt"
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "C7a als vorläufig markiert; C5 und C6 Gegenproben geschlossen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-heist-juwelier-ab.md",
+       "enthaelt": [
+        "VORLÄUFIG"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Gemeinsame Dateien (`welt3.py`, `gesamt.js`, `auftraege.json`, `quellen.json`, bestehende Kerne) nur an einer kleinen, klar markierten Stelle ändern",
+     "regel": "Ganz gelesen, Abschnitt 7 neu. Änderungen an npc.js und polizei2.js nur in Blöcken AUSBAU-C, danach deren Prüfungen neu."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**Große Heists [W]** beim Hehler, Ausrüstung vorher bezahlt, danach ist der Ort eine Weile „zu heiß“",
+     "regel": "Abschnitt 12 gelesen: Ausrüstung ist Voraussetzung späterer Heists; C8 liefert Dinge und Beute-Schnittstelle, keine Heists."
+    },
+    "docs/plan/bauzettel-schusswaffen-ab.md": {
+     "zitat": "drei Händler „unter der Hand“ an Orten aus den Daten (Hinterzimmer der beiden Hafenkneipen, Pfandhaus an der Meile)",
+     "regel": "Kopf und Abschnitte 1–3 gelesen: 3 m vor der Tür, ohne Wand, Öffnungszeiten über die Wirtschaft, Geld nach auswärts; Waffen bleiben in Polizei II."
+    },
+    "docs/plan/bauzettel-heist-juwelier-ab.md": {
+     "zitat": "Ausrüstung kaufen oder klauen: kommt aus C8 Inventar und Ausrüstung",
+     "regel": "Abschnitte 1, 2, 7 gelesen: Beute als Stand, Verlust bei Festnahme und Tod; C8 bietet packe_beute() für später."
+    },
+    "docs/plan/gamedesign-1125.md": {
+     "zitat": "Festnahme zieht „Waffen und Ware“ aus einem **Platzhalter-Inventar** ein",
+     "regel": "Zeilen 60 und 173 gelesen: Festnahme zieht Getragenes ein, Bargeld bleibt; C8 hängt sich an dieselbe Stelle (Haken taschen)."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "auf die Leute reagieren können, darunter Autounfall, Massenkarambolage",
+     "regel": "Abschnitt 1 gelesen: GTA V „sichtbare Waffe“ als Ereignis, auf das Leute reagieren – Vorbild für verdaechtig und vermummt; Ereignisse wirken eine Runde später."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Zweiter Prüfer als eigener Agent nach der Probe, mit eigenen Fehlervarianten; Befunde beheben."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: wirtschaft.json (Arten baumarkt, elektro, pfandhaus; Öffnungszeiten), npc-daten.json (Türpunkte; L001 ohne Tür), waffen-daten.json (Händler C3), polizei2-daten.json (Unterschlüpfe S1, S2), daten/preise.json (baumarkt); neue Datei art/karte3/inventar-daten.json aus tools/karte3/inventar_daten.py.",
+    "f2": "Annahmen im Bauzettel (Abschnitt „Annahmen“), je an wirtschaft.json, npc-daten.json, polizei2.js, polizei.js, leben_probe.js geprüft; Zahlen ohne Quelle sind als A markiert.",
+    "f3": "Kein Fehler, ein neues Paket; Fallen aus C1–C6 (Ereignisse eine Runde später, Grenzen beidseitig, Öffnungszeit an der Minute, abgelehnter Aufruf ändert nichts, LC2–LC11).",
+    "f4": "Prüfung test/k3-inventar.cjs (I1–I6) vor dem Kern, Ausgangswert „Kern fehlt“; Gegenproben test/k3-inventar-mutationen.cjs; Ladetest test/k3-inventar-welt.cjs vor der Probe.",
+    "f5": "Zettel „Inventar (Probe)“ und zwei Sprungpunkte „Test: Inventar – …“ in dist/der-block-karte3-probe-c.html: vor dem Baumarkt-Eingang kaufen, am Unterschlupf ablegen; Tempo mit 10-kg-Beute sichtbar langsamer.",
+    "f6": "Kleinster Schritt: ein neuer Kern, eine Datendatei, ein Block in welt3.py, je ein kleiner Block AUSBAU-C in npc.js (Art) und polizei2.js (Haken); nicht angefasst: schuss.js, alle übrigen Kerne, Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/."
+   }
   },
   {
    "id": "2026-11-29-1805-ausbau-a",
@@ -30612,6 +32074,201 @@
     "f5": "Kein neues Bild: Sprungpunkte „Test: Verkehr B – Sattelzug wartet am Knick auf den Gegenverkehr (Wallring, StVO § 6)“ und „… neben der Nachbarspur am Knick (Wallring, behoben)“ in der neu gebauten Probe; der Projektinhaber sieht sie nach dem Zusammenführen.",
     "f6": "Kleinster Schritt: Befunde aufschreiben und melden, ohne verkehr.js zu ändern; der Projektinhaber entscheidet vor dem Zusammenführen (B1g so lassen, abschalten oder später beheben). Nicht angefasst: verkehr.js, fahren.js, Motor, Hauptspieldatei, Spurnetz, alt/."
    }
+  },
+  {
+   "id": "2026-11-29-1954-ausbau-c",
+   "zeit": "2026-11-29 19:54",
+   "eingetragen": "29.11.2026, 19:58",
+   "system": "inventar",
+   "wortlaut": "Ausbau-Lauf 7 der Spur C (übernommen nach Limit, Wunsch des Projektinhabers 29.11., 19:29): voller Gegenproben-Lauf C8 Fassung 3 neu messen, Befunde beheben; danach Abstimmung der Szenen nach der Langlauf-Messung (nur REGELN-Zahlen, als Wahl); Schlussstand",
+   "okay": {
+    "wortlaut": "Bleibt Zeit: Kampf, Crews und Szenen im Langlauf messen und abstimmen.",
+    "zeit": "29.11.2026, 16:3x",
+    "dazu": "Gegenproben C8: „Schließ dann C5 und C6 sauber ab. Danach das neue Paket C8 Inventar und Ausrüstung, gründlich wie jedes Paket“ (derselbe Auftrag 2026-11-29-1638-ausbau-c)"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Lauf 6 hat den Gegenproben-Lauf von C8 Fassung 3 nicht hochgeladen (Stand 122 von 213 im Feld jetzt): neu messen statt annehmen. Grüne Gegenproben bekommen neue Fälle oder eine Begründung. Danach die vorbereitete Abstimmung der Szenen (neuer Versuch nach 30 s, art/karte3/c-langlauf-vorher.txt) mit Messung vorher/nachher und Gegenproben der Szenen.",
+   "status": "teilweise",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Gegenproben C8 Fassung 3 voll gelaufen, alle rot oder begründet",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/inventar-test.txt",
+       "enthaelt": [
+        "Gegenproben 213 von 213"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Abstimmung der Szenen nach Messung, als Wahl",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-szenen-ab.md",
+       "enthaelt": [
+        "## 6a. Fassung 3",
+        "Gewählt: Ort 100 m"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-c.md",
+       "enthaelt": [
+        "C6 Szenen Fassung 3"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/szenen-ausgangswert-f3.txt",
+       "enthaelt": [
+        "4 von 5"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/szenen-welt-test-f3.txt",
+       "enthaelt": [
+        "SZENEN-WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet f9005ac -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js tools/welt_motor.html alt"
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Gegenproben Szenen Fassung 3 ganz (Z1 30/30 gelaufen)",
+     "status": "teilweise",
+     "fehlt": "Z2–Z5 (71 Zeilen) – Rechenzeit reichte nicht bis zur Stopp-Zeit (LC14); nächster Lauf"
+    },
+    {
+     "nr": 5,
+     "text": "Kurzstand mit Schlussstand",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-c.md",
+       "enthaelt": [
+        "## Schlussstand"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Reihenfolge der Spur C ab jetzt: C7a vorläufig (ruht) · C5 und C6 abschließen · **C8 Inventar und Ausrüstung** · bleibt Zeit: Langlauf-Messung Kampf, Crews, Szenen und Abstimmen über gemessene Größen.",
+     "regel": "Abschnitte 5–7 gelesen (Lauf 7): erst C8 Fassung 3 abschließen, dann Abstimmen nur über gemessene Größen, jede Änderung als Wahl."
+    },
+    "docs/plan/bauzettel-szenen-ab.md": {
+     "zitat": "zwei Läufer bis 80 m vom Spieler, höchstens 3 m voneinander, mit freier Sicht zueinander",
+     "regel": "Abschnitte 1, 4, 6 gelesen: Paar 3 m ist ein Befund des zweiten Prüfers und bleibt; Ort 80 m ist Annahme A und darf nach Messung geändert werden."
+    },
+    "docs/plan/lehren-c.md": {
+     "zitat": "Vor einer Änderung an einem fremden Kern alle Prüfungen suchen, die ihn vergleichen",
+     "regel": "LC1–LC12 gelesen: szenen.js wird von test/k3-inventar.cjs und test/k3-heist.cjs als unverändert verglichen – Änderung erst nach dem Gegenproben-Lauf C8, im Arbeitsbaum vorbereitet."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Kein neues Paket in Lauf 7; die Abstimmung ist eine einzelne REGELN-Zahl mit Prüfung zuerst und Gegenproben der betroffenen Prüfung."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Mit Beute auf dem Rücken (Heist) läuft man langsamer.",
+     "regel": "Ganz gelesen (Lauf 7): Abschnitte 2, 9, 12 tragen C8 (große Beute macht langsamer, Baumarkt mit Brecheisen, Bolzenschneider, Maske, Tasche) und C6 („Szenen am Straßenrand … passieren, ob man hinschaut oder nicht“) – Abstimmung so, dass Szenen wirklich passieren."
+    },
+    "docs/plan/bauzettel-schusswaffen-ab.md": {
+     "zitat": "drei Händler „unter der Hand“ an Orten aus den Daten (Hinterzimmer der beiden Hafenkneipen, Pfandhaus an der Meile)",
+     "regel": "Ganz gelesen: Händler und Öffnungszeiten, an denen C8 verkauft, bleiben; die Gegenproben C8 prüfen die Läden L007, L145."
+    },
+    "docs/plan/bauzettel-heist-juwelier-ab.md": {
+     "zitat": "Ausrüstung kaufen oder klauen: kommt aus C8 Inventar und Ausrüstung",
+     "regel": "Ganz gelesen: C7a bleibt vorläufig; Kurzstand Abschnitt 1 nennt, was ein späterer Heist-Bau aus C7a und C8 weiterverwendet."
+    },
+    "docs/plan/gamedesign-1125.md": {
+     "zitat": "nur über Messgrößen in Langläufen (z. B. Geldmenge, Pleiten je Spielmonat, Zeit bis zur Meldung",
+     "regel": "Ganz gelesen: Abstimmung der Szenen nur über gemessene Größen (Langlauf an der Meile), jede Zahl als Wahl; Festnahme zieht das Platzhalter-Inventar ein (C8)."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Folgen (Schaden, neue Ereignisse) → Zeichnen. Ereignisse wirken erst in der nächsten Runde.",
+     "regel": "Ganz gelesen: Grundsatz 2 (Ereignisse eine Runde später, LC6) und 13 (erst messen, dann glauben) – Messung vor und nach der Abstimmung."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Messung art/karte3/c-langlauf-vorher.txt (Lauf 6); Belegung der Läufer an der Meile gezählt (mittags 0 von 785 Kriminelle, 23 Uhr 129 von 800); fuss.js Blase 35–110 m.",
+    "f2": "Annahmen: Ziele 0,7–1,0 Szenen je Spielstunde und unter 0,3 ohne Paar aus der Messung von Lauf 6 (A); Raub mittags – an den Daten widerlegt (LC13).",
+    "f3": "Ursache der seltenen Szenen: zu wenig Paare bis 3 m im Umkreis; Ursache für Raub 0: keine Kriminellen mittags (Daten), nicht der Kern.",
+    "f4": "Suchlauf mit regeln-Übergabe außerhalb des Projekts (Kern unverändert); Ausgangswert der Prüfung Szenen mit Soll 100 m: 4 von 5 (art/karte3/szenen-ausgangswert-f3.txt).",
+    "f5": "Probe: Sprungpunkte „Test: Szenen – …“, Zettel-Text mit 3 m und 100 m.",
+    "f6": "Kleinster Schritt: eine Zahl in REGELN von szenen.js; nicht angefasst: übrige Kerne, Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/."
+   }
+  },
+  {
+   "id": "2026-11-29-2009-ausbau-c",
+   "zeit": "2026-11-29 20:09",
+   "eingetragen": "29.11.2026, 23:5x (Lauf 8, aus der geplanten Aufgabe C und wahlen-c.md)",
+   "system": "inventar",
+   "wortlaut": "Änderung vom Projektinhaber (29.11., 20:09): „Der Stopp und das zusammenführen an den festgelegten Uhrzeiten ist kein Muss, vor allem wenn die Sachen noch nicht fertig sind“; Auswahl „Bis fertig, Merge danach (Vorschlag)“ – „Jede Spur arbeitet ihre Liste ab und meldet dann ‚Spur fertig‘. Zusammengeführt wird, sobald alle vier fertig sind, spätestens Montag 30.11. um 12:00. Die stündlichen Neustarts laufen weiter, auch über Nacht.“ und „Nur fertig machen (Vorschlag)“ – „Die offenen Pakete abschließen und prüfen, nichts Neues anfangen.“ Dazu die Antworten auf die Fragerunde (29.11., 21:3x–21:5x, im Chat von Lauf 7; Wortlaut in wahlen-c.md): Szenen „100 m lassen“; Raub „Krimineller sucht Opfer“; Crews „Etwas schwächer“; „Wir brauchen ein Leben vor Fahndung Stufe 1, sowas wie „Ermittlung“. Wer sturmhabe aufzieht, sich aber nicht verdächtig verhält sollte kein Problem bekommen, weißt?“",
+   "okay": {
+    "wortlaut": "Die offenen Pakete abschließen und prüfen, nichts Neues anfangen.",
+    "zeit": "29.11.2026, 20:09"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Kein Stopp um 21:30; die Liste der Spur C (C8 fertig mit zweitem Prüfer über Fassung 3, C5/C6 abschließen, C7a vorläufig, Abstimmung nach der Langlauf-Messung) wird in Lauf 8 (2026-11-29-2127-ausbau-c) abgearbeitet; die Antworten der Fragerunde fließen ein, soweit sie C8, Szenen und Crews-Stärke betreffen; die Stufe „Ermittlung“ ist ein neues Paket und bleibt offen. Nachgetragen in ausbau-1127.md Abschnitt 8.",
+   "status": "teilweise",
+   "fehlt": "Stufe „Ermittlung“ bewusst nicht gebaut (neues Paket, „nichts Neues anfangen“)",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Nachtrag in ausbau-1127.md",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/ausbau-1127.md",
+       "enthaelt": [
+        "## 8. Nachtrag 29.11.2026, 20:09"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Liste der Spur C abgearbeitet",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-c.md",
+       "enthaelt": [
+        "Spur C fertig"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Stufe „Ermittlung“ vor der Fahndung",
+     "status": "offen",
+     "fehlt": "neues Paket mit eigenem Bauzettel (nichts Neues anfangen)"
+    }
+   ]
   },
   {
    "id": "2026-11-29-2107-ausbau-b",
@@ -31032,6 +32689,204 @@
    "fehlt": "A12 GL3/GL4 (Entscheidung), A7 (Spur B, Konflikte)"
   },
   {
+   "id": "2026-11-29-2127-ausbau-c",
+   "zeit": "2026-11-29 21:27",
+   "eingetragen": "29.11.2026, 21:33",
+   "system": "inventar",
+   "wortlaut": "Ausbau-Lauf 8 der Spur C (geplante Aufgabe, neue Regel 29.11., 20:09: kein Stopp 21:30, bis die Liste fertig ist, längstens 30.11., 11:30): C8 fertig und geprüft (Fassung 3 mit vollem Gegenproben-Lauf und Nachlauf; zweiter Prüfer über Fassung 3), C5 und C6 abschließen (Gegenproben Szenen Fassung 3 ganz), C7a vorläufig, dann Abstimmung der Szenen nach der Langlauf-Messung; danach Schlussstand „Spur C fertig“",
+   "okay": {
+    "wortlaut": "Die offenen Pakete abschließen und prüfen, nichts Neues anfangen.",
+    "zeit": "29.11.2026, 20:09",
+    "dazu": "Antworten der Fragerunde 21:3x–21:5x (Auftrag 2026-11-29-2009-ausbau-c): „Krimineller sucht Opfer“, „Etwas schwächer“, Sturmhaube „sollte kein Problem bekommen“"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Kein neues Paket. Offen laut Kurzstand Fassung 4: Gegenproben Szenen Fassung 3 außerhalb Z1; der zweite Prüfer lief über C8 Fassung 2, nicht über die Änderungen der Fragerunde (Fassung 3) – also zweiter Prüfer über Fassung 3; Abstimmung nachts (Fall A2) nur über REGELN-Zahlen mit Gegenproben; Nachtrag der neuen Ende-Regel in ausbau-1127.md.",
+   "status": "erfüllt",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Zweiter Prüfer über C8 Fassung 3, Befunde behoben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-inventar-ab.md",
+       "enthaelt": [
+        "## 8. Zweiter Prüfer über Fassung 3",
+        "Ergebnis 246 von 246"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/inventar-gegenproben-f4.txt",
+       "enthaelt": [
+        "Gegenproben 246 von 246"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/inventar-ausgangswert-f4.txt",
+       "enthaelt": [
+        "ERGEBNIS: 1 von 6"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/inventar-welt-test-f4.txt",
+       "enthaelt": [
+        "INVENTAR-WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Gegenproben Szenen ganz: Fassung 3 (101) und Fassung 4 (108), alle rot oder begründet",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/szenen-gegenproben-f3-voll.txt",
+       "enthaelt": [
+        "Gegenproben 101 von 101"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/szenen-gegenproben-f4.txt",
+       "enthaelt": [
+        "Gegenproben 108 von 108"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Abstimmung nach der Langlauf-Messung (Szenen nachts, Crews-Stärke) als Wahl, mit Gegenproben und Messung nachher",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/c-langlauf.txt",
+       "enthaelt": [
+        "| 0.78 | 0,7–1,0 | im Ziel",
+        "| tot nach … echten Sekunden | 50 | 45–60 | im Ziel",
+        "| tot nach … echten Sekunden | 32 | 25–35 (rund 30) | im Ziel"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-c.md",
+       "enthaelt": [
+        "C6 – Szenen Fassung 4",
+        "C5 – Crews Fassung 3"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/crews-gegenproben-f3.txt",
+       "enthaelt": [
+        "Gegenproben 185 von 185"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/szenen-welt-test-f4.txt",
+       "enthaelt": [
+        "SZENEN-WELT: ok"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/crews-welt-test-f3.txt",
+       "enthaelt": [
+        "CREWS-WELT: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/ unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git diff --quiet f9005ac -- dist/der-block-karte3.html src/k3/fahren.js src/k3/verkehr.js tools/welt_motor.html alt"
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Nachtrag zur neuen Ende-Regel in ausbau-1127.md",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/ausbau-1127.md",
+       "enthaelt": [
+        "## 8. Nachtrag 29.11.2026, 20:09"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Kurzstand mit Schlussstand und Zeile „Spur C fertig“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-c.md",
+       "enthaelt": [
+        "## Schlussstand",
+        "Spur C fertig"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Reihenfolge der Spur C ab jetzt: C7a vorläufig (ruht) · C5 und C6 abschließen · **C8 Inventar und Ausrüstung** · bleibt Zeit: Langlauf-Messung Kampf, Crews, Szenen und Abstimmen über gemessene Größen.",
+     "regel": "Abschnitte 3–7 gelesen (Lauf 8); Nachtrag 8 zur Ende-Regel eingetragen; kein neues Paket, Abstimmen nur über gemessene Größen."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Szenen am Straßenrand:** Prügelei, Handtaschenraub, Unfall, Deal – passieren, ob man hinschaut oder nicht.",
+     "regel": "Abschnitte 7 und 12 gelesen: der Raub soll wirklich passieren (Krimineller sucht Opfer); Heists „Ausrüstung vorher bezahlt“ – C8 bleibt Grundlage, Heists ruhen."
+    },
+    "docs/plan/bauzettel-schusswaffen-ab.md": {
+     "zitat": "drei Händler „unter der Hand“ an Orten aus den Daten (Hinterzimmer der beiden Hafenkneipen, Pfandhaus an der Meile)",
+     "regel": "Abschnitt 1 gelesen: Waffenkauf bleibt in schuss.js (Mantel bis 30 kg in C8 unverändert)."
+    },
+    "docs/plan/bauzettel-heist-juwelier-ab.md": {
+     "zitat": "Werkzeug holen, 4 Vitrinen einschlagen, bevor die Bullen kommen, Schmuck zum Hehler.",
+     "regel": "Kopf und Abschnitt 1 gelesen: C7a bleibt VORLÄUFIG; vier Vitrinen zu je 2 500 DM zeigen, warum die 5 000-DM-Grenze für die Summe gelten muss (Befund 1 des Prüfers)."
+    },
+    "docs/plan/gamedesign-1125.md": {
+     "zitat": "nur über Messgrößen in Langläufen (z. B. Geldmenge, Pleiten je Spielmonat, Zeit bis zur Meldung, Fahndungsdauer, Wartezeit an der Haltestelle)",
+     "regel": "Abschnitte 1–2 gelesen: Crews und Szenen nur nach Langlauf-Messung abstimmen, mit Suchlauf außerhalb des Projekts."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "Ereignisse wirken erst in der nächsten Runde.",
+     "regel": "Abschnitt 2 gelesen: neue Fälle lesen Ereignisse eine Runde später (LC6); Szenen und Crews bleiben über ihre Schnittstellen verbunden."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Zweiter Prüfer über C8 Fassung 3 nach der Vorlage; alle 16 Befunde behoben oder begründet (Bauzettel Inventar Abschnitt 8)."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: inventar-daten.json, Belegung an der Meile (mittags 0 Kriminelle, nachts 129 von 800), Messung c-langlauf.txt (B/C Saat 11: 25 s / 20 s; A2: 0,60 / 0,40 / 0,17).",
+    "f2": "Annahmen: Summe statt je Stück (Wortlaut „ab etwa 5 000 DM“), 2 kg, 35 kg, Opfer 10 m, Faustschaden 3 – je mit Suchlauf oder Befund geprüft, als A in den Bauzetteln.",
+    "f3": "Ursache Raub nachts selten: Auswahl nur im 3-m-Paar (Logik), nicht die Zahlen – deshalb die Entscheidung des Projektinhabers; Ursache Maske „schützt ganz“: Beschreibung ersetzte die Kleidung.",
+    "f4": "Prüfung zuerst mit Ausgangswert: Inventar 1 von 6, Szenen 4 von 5, Crews 5 von 6 am alten Kern; Gegenproben voll; Langlauf-Messung nachher.",
+    "f5": "Probe: Sprungpunkte „Test: Inventar – …“, „Test: Szenen – …“, „Test: Crews – …“; Zettel-Texte nachgezogen.",
+    "f6": "Kleinster Schritt je Paket eine Zahl oder eine Bedingung; nicht angefasst: Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/, Ladendaten; Stufe „Ermittlung“ nicht gebaut."
+   },
+   "pruefer": "Zweiter Prüfer über C8 Fassung 3 (Agent, 29.11.2026, 21:33–21:55): 16 Befunde (Summe statt je Stück, kleine Beute ohne Gewichtsgrenze, Maske schützt ganz, Tresorbohrer 9 kg in der Tasche, Handschuhe gesehen bei Besitz, Beschreibung im Auto, Kleidung fehlt, zwei Beute-Wege, Bauzettel nicht nachgezogen, Lücken der Prüfung) und 17 eigene Varianten, 14 grün – alle eingearbeitet (Bauzettel Inventar Abschnitt 8, Zeilen in test/k3-inventar-mutationen.cjs)."
+  },
+  {
    "id": "2026-11-30-0108-ausbau-a",
    "zeit": "2026-11-30 01:08",
    "eingetragen": "30.11.2026, 01:08",
@@ -31145,6 +33000,120 @@
     }
    },
    "fehlt": "A7 (Konflikte mit Spur B, nach Anweisung im Zusammenführ-Lauf); volle Gegenproben Spielstand und Geld-Leiter, Probe und Ladetest laufen noch"
+  },
+  {
+   "id": "2026-11-30-0124-ausbau-c",
+   "zeit": "2026-11-30 01:24",
+   "eingetragen": "30.11.2026, 01:5x (Lauf 9)",
+   "system": "wurfwaffen",
+   "wortlaut": "Geplante Aufgabe C, Regel „Nachts weiterarbeiten“ (Projektinhaber 30.11.2026, 00:31: „Wir haben genug zu tun oder? Nachts bleibt nichts stehen?“; Auswahl „Offene Punkte abarbeiten (Vorschlag)“ – „Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen. … Zusammengeführt wird dann Montag um 12:00.“ und zu Fragen „Nach Vorschlag entscheiden“ – „Die Spur entscheidet selbst, markiert es als kippbar und baut weiter. Namen und Design bleiben trotzdem Platzhalter.“). Lauf 9 der Spur C: offene Punkte nach Wichtigkeit (Kampf, Crews, Szenen, Leben, Ausrüstung; nicht C7, keine Heists) – zuerst Kampf: Frage 2 „Wurf- und Sprengwaffen?“ nach Vorschlag als Paket C9 Wurfwaffen.",
+   "okay": {
+    "wortlaut": "Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen.",
+    "zeit": "30.11.2026, 00:31",
+    "dazu": "Fragen: „Nach Vorschlag entscheiden“ – kippbar markieren, Namen und Design Platzhalter"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Nachtlauf bis 30.11., 11:00 (ab 11:00 kein neues Stück, bis 11:30 Schlussstand, dann Sperre „fertig“). Erstes Stück: C9 Wurfwaffen (Pfandflasche, Molli, Granate) mit voller Prüfkette; die Wahl selbst nach Vorschlag, 30.11., kippbar (Bauzettel Abschnitt 0). Danach weitere offene Punkte nach Wichtigkeit.",
+   "vorab": {
+    "f1": "Daten: Läden aus art/karte3/wirtschaft.json (Späti L127/L128/L129/L155/L307, Getränke L228–L231, alle mit Tür in npc-daten.json; L003 ohne Tür nicht dabei), Händler aus waffen-daten.json (L007, L008, L145), Preise aus daten/wirtschaft.json (Flasche Bier 1,5) und preise.json (muni.granate 1200 je 8, muni.tinte 25). Welt wie die Probe (gesamt.js baue, Objekt D).",
+    "f2": "Annahmen im Bauzettel (Abschnitt Annahmen), je an Daten und Quelltext geprüft: verletze mit art schlag/schuss und d=0, Leben schaden 'schuss', Kampfreaktion macht aus 'schuss' die Tat Schüsse, Inventar rechnet über gramm(), Festnahme ersetzt das Inventar-Objekt. Zahlen ohne Beleg sind als A markiert.",
+    "f3": "Neue Wurfwaffen sind ein neues System, keine Stelle eines Fehlers. Gleicher Grund wie früher: Gegenschlag aus der Ferne (C2 Befund 1) – daher d=0 an verletze; Zustand, der etwas ausschließt, jede Runde durchsetzen (LC3) – Feuer am Spieler nur, wenn Leben nicht sperrt.",
+    "f4": "Gemessen mit test/k3-wurf.cjs (W1–W10) vor dem Kern, Ausgangswert art/karte3/wurf-ausgangswert.txt (Kern fehlt: 0 von 10), Gegenproben test/k3-wurf-mutationen.cjs, Langlauf im Test, Ladetest test/k3-wurf-welt.cjs.",
+    "f5": "Probe-Spieldatei dist/der-block-karte3-probe-c.html, Sprungpunkte „Test: Wurfwaffen – Späti …“ und „… – Hafenkneipe …“; Zettel zeigt Hand, Stück, Flug, Feuer, Granate, Leben des Ziels. Der Projektinhaber sieht es beim Zusammenführen (30.11., 12:00).",
+    "f6": "Kleinster Schritt: Bauzettel mit der Wahl (Abschnitt 0, kippbar); dann Prüfung, Kern, Probe einzeln hochgeladen. Nicht angefasst: fahren.js, verkehr.js, Motor, Hauptspieldatei, alle bestehenden Kerne (nur Hüllen in verknuepfe)."
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Fragen an den Projektinhaber entscheidet die Spur nach Vorschlag: Wahl „nach Vorschlag, 30.11., kippbar“",
+     "regel": "Die Wahl der Wurfwaffen (Frage 2) wird nach Vorschlag getroffen, in wahlen-c.md und im Kurzstand unter „Für den Projektinhaber zum Kippen“ eingetragen; Namen bleiben Platzhalter."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**[W] Pfandflasche wird geworfen:** fliegt im Bogen, zerschellt mit Scherben und Klirren, Glasreste bleiben am Boden; im Wasser nur ein Platscher.",
+     "regel": "Die Pfandflasche wird als Wurfwaffe gebaut (Wunsch); Bogen, Scherben, Klirren und Glasreste sind Aussehen und Ton und bleiben offen; Molli und Granate aus der alten Waffenliste."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "**Nichts hängt für immer:** Jeder Wartezustand hat ein Ende (Zeitgrenze, Ausweichplan, zuletzt Entfernen außer Sicht).",
+     "regel": "Jedes Feuer, jede Granate und jeder Flug hat ein festes Ende; der Langlauf misst, dass die Listen danach leer sind; Leben der Leute bleibt im Nahkampf (eine Wahrheit)."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "Nach der Probe läuft ein zweiter Prüfer als eigener Agent über Kern und Prüfung; jeder Befund wird behoben oder als offen benannt, bevor das Paket fertig ist."
+    },
+    "docs/plan/bauzettel-schusswaffen-ab.md": {
+     "zitat": "**Ziel** ist der nächste Läufer bis zur Reichweite, im Zielkegel (bis 10° neben der Blickrichtung) und ohne Wand dazwischen, der nicht tot ist",
+     "regel": "Der Wurf wählt sein Ziel nach derselben Regel wie der Schuss (Kegel 10°, Wand, nicht tot), Händler und eine Hand wie C3; Treffer nur über K.verletze."
+    }
+   },
+   "status": "erfüllt",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Bauzettel C9 mit Wahl, Verbindungsplan, Quellen, Annahmen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-wurfwaffen-ab.md",
+       "enthaelt": [
+        "## 0. Die Wahl",
+        "## 3. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst mit Ausgangswert, Kern, Gegenproben, Probe mit Ladetest, zweiter Prüfer",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/wurf-gegenproben-f2-voll.txt",
+       "enthaelt": [
+        "ERGEBNIS: 11 von 11 Prüfungen, Gegenproben 151 von 151"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/wurf-ausgangswert-f2.txt",
+       "enthaelt": [
+        "6 von 11"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/wurf-welt-test-f2.txt",
+       "enthaelt": [
+        "WURF-WELT: ok"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-wurfwaffen-ab.md",
+       "enthaelt": [
+        "## 6. Zweiter Prüfer (Lauf 9, 30.11.2026)"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Nachtrag „Nachts weiterarbeiten“ in ausbau-1127.md",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/ausbau-1127.md",
+       "enthaelt": [
+        "## 9. Nachtrag 30.11.2026, 00:31"
+       ]
+      }
+     ]
+    }
+   ],
+   "nachtrag": "Lauf 10 (30.11., 05:3x): C9 fertig in Lauf 9 (Commit 6501384); Szenen Fassung 5 aus Lauf 9 wird in Auftrag 2026-11-30-0528-ausbau-c abgeschlossen (Lauf 9 endete am Limit ohne Gegenproben-Ergebnis)."
   },
   {
    "id": "2026-11-30-0219-ausbau-b",
@@ -31307,6 +33276,142 @@
     "f4": "Messung zuerst: Gegenproben-Läufe am Stand 429665ea (b13-gegenproben-alle.txt, neu: b14-*); neue Szenen müssen am Kern grün und an der Gegenprobe rot sein (Ausgangswert = grün an der Gegenprobe heute).",
     "f5": "Bild aus Sicht der Figur: Probe dist/der-block-karte3-probe-b.html, Sprungpunkte B1f/B1g (unverändert, solange der Kern unverändert bleibt).",
     "f6": "Kleinster Schritt: je Stück ein Commit (Prüfung, Doc, Wahl); verkehr.js nur, wenn eine Messung es verlangt. Nicht angefasst: Hauptspieldatei, fahren.js, Motor, alt/, Spurnetz, fremde Kerne."
+   }
+  },
+  {
+   "id": "2026-11-30-0528-ausbau-c",
+   "zeit": "2026-11-30 05:28",
+   "eingetragen": "30.11.2026, 05:3x (Lauf 10)",
+   "system": "szenen",
+   "wortlaut": "Geplante Aufgabe C, Regel „Nachts weiterarbeiten“ (Projektinhaber 30.11.2026, 00:31: „Wir haben genug zu tun oder? Nachts bleibt nichts stehen?“; Auswahl „Offene Punkte abarbeiten (Vorschlag)“ – „Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen. … Zusammengeführt wird dann Montag um 12:00.“ und zu Fragen „Nach Vorschlag entscheiden“ – „Die Spur entscheidet selbst, markiert es als kippbar und baut weiter. Namen und Design bleiben trotzdem Platzhalter.“). Lauf 10 der Spur C (Sperre übernommen nach Limit, Herzschlag 03:27): zuerst Szenen Fassung 5 aus Lauf 9 abschließen (Frage 12 nach Vorschlag: der Täter läuft sichtbar hin – Gegenproben neu gemessen, Probe, Ladetest, zweiter Prüfer), dann die nächsten offenen Punkte nach Wichtigkeit (Kampf, Crews, Szenen, Leben, Ausrüstung; nicht C7, keine Heists).",
+   "okay": {
+    "wortlaut": "Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen.",
+    "zeit": "30.11.2026, 00:31",
+    "dazu": "Fragen: „Nach Vorschlag entscheiden“ – kippbar markieren, Namen und Design Platzhalter"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Nachtlauf bis 30.11., 11:00 (ab 11:00 kein neues Stück, bis 11:30 Schlussstand, dann Sperre „fertig“ mit „Spur C fertig“). Was Lauf 9 nicht hochgeladen hat (Gegenproben Szenen F5), wird neu gemessen statt angenommen.",
+   "status": "erfüllt",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Szenen Fassung 5 fertig: Gegenproben ganz (130), Probe neu mit Ladetest, zweiter Prüfer, Befunde behoben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/szenen-gegenproben-f6.txt",
+       "enthaelt": [
+        "Gegenproben 154 von 154 erkannt"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/szenen-gegenproben-f5.txt",
+       "enthaelt": [
+        "126 von 130 erkannt"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/szenen-ausgangswert-f6.txt",
+       "enthaelt": [
+        "ERGEBNIS: 2 von 5"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/szenen-welt-test-f6.txt",
+       "enthaelt": [
+        "SZENEN-WELT: ok"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-szenen-ab.md",
+       "enthaelt": [
+        "## 6d. Fassung 6"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Weitere offene Punkte nach Wichtigkeit, je mit voller Prüfkette, Wahlen nach Vorschlag (kippbar) – in Lauf 10: C10 Ermittlung (Auftrag 2026-11-30-0637-ausbau-c)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ermittlung-gegenproben-f3.txt",
+       "enthaelt": [
+        "Gegenproben 152 von 156 erkannt"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-c.md",
+       "enthaelt": [
+        "C10 Ermittlung"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Schlussstand im Kurzstand (Abschnitt „Für den Projektinhaber zum Kippen“), Sperre ab 11:00 „fertig“ mit „Spur C fertig“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-c.md",
+       "enthaelt": [
+        "## 7. Für den Projektinhaber zum Kippen",
+        "Spur C fertig um"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/auto-lauf-c.json",
+       "enthaelt": [
+        "\"status\": \"fertig\""
+       ]
+      }
+     ]
+    }
+   ],
+   "vorab": {
+    "f1": "Daten: Belegung und Läufer wie die Probe (gesamt.js baue mit Objekt D, art/karte3/npc-daten.json, Belegung San Andreas); Meile x 500, y 1615. Szenen F5 ändert nur den Raub-Ablauf in src/k3/szenen.js (Täter läuft über NPC I „einmischen“ hin).",
+    "f2": "Annahmen: NPC I hält beim Einmischen 5 m vor dem Ziel an (daher Ziel 4 m hinter dem Opfer); 3,5 m/s wie die langsamste Flucht in NPC I; Takt 120 s > Anlauf 15 s (keine Überlappung) – je im Kern und in npc.js nachgesehen (Lauf 9, Bauzettel 6c) und hier am Ausgangswert und an der Prüfung 5 von 5 neu gemessen.",
+    "f3": "Ursache statt Stelle: Frage 12 (der Kern ließ niemanden laufen). Gleicher Grund früher: LC3 (Zustand jede Runde durchsetzen) – der Anlauf wird jede Runde auf Sperren geprüft.",
+    "f4": "Gemessen mit test/k3-szenen.cjs (Z1–Z5, Ausgangswert am Kern F4: 3 von 5, art/karte3/szenen-ausgangswert-f5.txt), Gegenproben test/k3-szenen-mutationen.cjs (130 Zeilen, in Lauf 10 neu gemessen), Ladetest test/k3-szenen-welt.cjs.",
+    "f5": "Probe-Spieldatei dist/der-block-karte3-probe-c.html, Sprungpunkte „Test: Szenen – Markt …“ und „… – Meile …“: man sieht den Täter auf das Opfer zurennen. Der Projektinhaber sieht es beim Zusammenführen (30.11., 12:00).",
+    "f6": "Kleinster Schritt: Gegenproben-Ergebnis hochladen, dann Probe, dann zweiter Prüfer. Nicht angefasst: fahren.js, verkehr.js, Motor, Hauptspieldatei, bestehende fremde Kerne."
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Fragen an den Projektinhaber entscheidet die Spur nach Vorschlag: Wahl „nach Vorschlag, 30.11., kippbar“",
+     "regel": "Frage 12 (sichtbar hinlaufen) ist nach Vorschlag entschieden; Eintrag in wahlen-c.md und im Kurzstand unter „Für den Projektinhaber zum Kippen“."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**Szenen am Straßenrand:** Prügelei, Handtaschenraub, Unfall, Deal – passieren, ob man hinschaut oder nicht.",
+     "regel": "Der Raub läuft weiter, auch wenn der Spieler nicht hinschaut; nur die Blase (100 m) begrenzt ihn."
+    },
+    "docs/plan/re3-studie.md": {
+     "zitat": "Kriminelle klauen das teuerste stehende Auto im Umkreis oder rauben jemanden aus (alle 5 Sekunden eine Chance).",
+     "regel": "Der Täter ist ein Krimineller, der sich ein Opfer sucht und zu ihm hingeht; Panik danach wie bisher."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "**Nichts hängt für immer:** Jeder Wartezustand hat ein Ende (Zeitgrenze, Ausweichplan, zuletzt Entfernen außer Sicht).",
+     "regel": "Der Anlauf endet spätestens nach 15 s („entwischt“), bei Sperren („unterbrochen“, „gestört“) oder außerhalb der Blase."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Was davon gibt es in echt nicht? Nenne jede Form, Linie oder Zahl, die in keiner der Quellen vorkommt (mit Stelle im Probebild).",
+     "regel": "Der zweite Prüfer über Szenen F5 läuft als eigener Agent; jeder Befund ist ein Fehler und wird behoben oder offen benannt."
+    },
+    "docs/plan/bauzettel-crews-ab.md": {
+     "zitat": "Von den Läufern, die im Revier einer Crew zuerst gesehen werden, ist jeder zehnte (fest nach Nummer",
+     "regel": "Angreifer der Crews sind von Szenen ausgeschlossen (bleibt in F5, Zeile „Angreifer machen mit“)."
+    }
    }
   },
   {
@@ -31736,6 +33841,126 @@
     }
    },
    "fehlt": "A7b–d (Taxi fahren, Lieferfahrer, Bus/Bahn) brauchen den Verkehr von Spur B – Zusammenführ-Lauf; GL3/GL4 der Geld-Leiter bleiben rot (E1 nach Vorschlag, kippbar)"
+  },
+  {
+   "id": "2026-11-30-0637-ausbau-c",
+   "zeit": "2026-11-30 06:37",
+   "eingetragen": "30.11.2026, 06:3x (Lauf 10)",
+   "system": "ermittlung",
+   "wortlaut": "Geplante Aufgabe C, Regel „Nachts weiterarbeiten“ (Projektinhaber 30.11.2026, 00:31; Fragen „Nach Vorschlag entscheiden“). Lauf 10 der Spur C, nächster offener Punkt aus dem Schlussstand: Paket C10 „Ermittlung“ – die Stufe vor Fahndung Stufe 1 nach den Antworten des Projektinhabers vom 29.11., 21:3x–21:5x („Wir brauchen ein Leben vor Fahndung Stufe 1, sowas wie „Ermittlung“. Wer sturmhabe aufzieht, sich aber nicht verdächtig verhält sollte kein Problem bekommen, weißt?“; Fragerunde „Ermittlung“ in wahlen-c.md).",
+   "okay": {
+    "wortlaut": "Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen.",
+    "zeit": "30.11.2026, 00:31",
+    "dazu": "Fragen: „Nach Vorschlag entscheiden“ – kippbar markieren, Namen und Design Platzhalter"
+   },
+   "bezug": "2026-11-27-1607",
+   "deutung": "Eigener Kern src/k3/ermittlung.js mit voller Prüfkette; offene Punkte (Zahlen ohne Wortlaut, Bestechen später, Werkzeug an Türen als Schnittstelle) nach Vorschlag, 30.11., kippbar. Ab 11:00 kein neues Stück: was dann nicht fertig ist, steht im Kurzstand als angefangen.",
+   "vorab": {
+    "f1": "Daten: Läden mit Türen aus art/karte3/npc-daten.json (laeden, 327) und Öffnungszeiten aus der Wirtschaft (art/karte3/wirtschaft.json; Bank 3, Post 1); Polizei I und II wie die Probe (gesamt.js baue, Objekt D); Inventar C8 (inventar-daten.json).",
+    "f2": "Annahmen im Bauzettel (Abschnitt Annahmen), je am Quelltext geprüft: meldungen auch bei Schwere 0, Einheiten mit eigenem Zustand bleiben stehen, festnahme() ohne Fahndung, sieht() ohne Fahndung, vermummt in den Merkmalen.",
+    "f3": "Neues System, keine Stelle eines Fehlers. Gleicher Grund wie früher: LC3 (Zustand jede Runde durchsetzen – gesperrt, Gewahrsam, drinnen), LC15 (Bezugsgröße jeder Grenze festhalten: Abstand zur Tür, zur Streife), F75 (Kerne zusammen prüfen, nicht einzeln).",
+    "f4": "Gemessen mit test/k3-ermittlung.cjs (E1–E5) vor dem Kern, Ausgangswert art/karte3/ermittlung-ausgangswert.txt (Kern fehlt), Gegenproben test/k3-ermittlung-mutationen.cjs, Ladetest test/k3-ermittlung-welt.cjs.",
+    "f5": "Probe-Spieldatei dist/der-block-karte3-probe-c.html, Sprungpunkte „Test: Ermittlung – …“; Zettel mit Platzhalter-Zeichen [E], Akte, Streife, Kontrolle. Der Projektinhaber sieht es beim Zusammenführen (30.11., 12:00).",
+    "f6": "Kleinster Schritt: Bauzettel (hochgeladen), dann Prüfung mit Ausgangswert, dann Kern, Gegenproben, Probe, zweiter Prüfer – je einzeln hochgeladen. Nicht angefasst: fahren.js, verkehr.js, Motor, Hauptspieldatei; fremde Kerne nur in Blöcken AUSBAU-C (npc.js Art, polizei.js Schwere)."
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Fragen an den Projektinhaber entscheidet die Spur nach Vorschlag: Wahl „nach Vorschlag, 30.11., kippbar“",
+     "regel": "Was die Fragerunde „Ermittlung“ offen ließ (Zahlen, Bestechen, Werkzeug an Türen), wird nach Vorschlag entschieden und im Kurzstand zum Kippen aufgeführt."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "**Nichts hängt für immer:** Jeder Wartezustand hat ein Ende (Zeitgrenze, Ausweichplan, zuletzt Entfernen außer Sicht).",
+     "regel": "Akte (3 Spielstunden), Umschauen der Streife (60 s) und Kontrolle (10 s) haben je ein festes Ende; die Selbstprüfung misst es."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "Zweiter Prüfer über C10 als eigener Agent; jeder Befund wird behoben oder als offen benannt."
+    },
+    "docs/plan/bauzettel-polizei-gd.md": {
+     "zitat": "Nach einem Überfall auf einen Laden ruft das Personal vom Ladentelefon an (3 Spielminuten danach), nicht solange der Spieler bis 8 m vor dem Laden steht.",
+     "regel": "Ein Hinweis kommt nur über die Wege von Polizei I (Zeuge, Laden, Sicht einer Einheit); die Ermittlung liest die Meldungen, sie erfindet keine."
+    },
+    "docs/plan/bauzettel-polizei2-gd.md": {
+     "zitat": "**Erkannt** heißt: gesehen und die Beschreibung passt (oder Blickkontakt, siehe 7).",
+     "regel": "Die Streife der Ermittlung erkennt den Spieler nur, wenn sie ihn sieht (40 m, nachts × 0,6, keine Wand) und die Beschreibung des Hinweises passt (Kleidung, Auto, vermummt)."
+    },
+    "docs/plan/bauzettel-inventar-ab.md": {
+     "zitat": "Summe der getragenen Beute ab 500 000 Pf (5 000 DM) oder ein Stück über 2 kg",
+     "regel": "Große Beute bei der Kontrolle ist dieselbe Grenze wie in C8 (gross_beute über beute_pf); Werkzeug und Sturmhaube sind nur ein Hinweis."
+    }
+   },
+   "status": "erfüllt",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Bauzettel C10 mit Wortlaut, Verbindungsplan, Quellen, Annahmen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-ermittlung-ab.md",
+       "enthaelt": [
+        "## 0. Wortlaut und Lesart",
+        "## 3. Verbindungsplan",
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst mit Ausgangswert, Kern, Gegenproben, Probe mit Ladetest, zweiter Prüfer",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ermittlung-ausgangswert.txt",
+       "enthaelt": [
+        "Kern fehlt"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ermittlung-test-f3b.txt",
+       "enthaelt": [
+        "ERGEBNIS: 5 von 5 Prüfungen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ermittlung-ausgangswert-f3b.txt",
+       "enthaelt": [
+        "ERGEBNIS: 3 von 5"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ermittlung-gegenproben-f3.txt",
+       "enthaelt": [
+        "Gegenproben 152 von 156 erkannt"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ermittlung-welt-test-f3b.txt",
+       "enthaelt": [
+        "ERMITTLUNG-WELT: ok",
+        "LEBEN-WELT: ok",
+        "WURF-WELT: ok"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-ermittlung-ab.md",
+       "enthaelt": [
+        "## 6a. Zweiter Prüfer über Fassung 2",
+        "152 von 156 erkannt"
+       ]
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "2026-11-30-1110-ausbau-a",

@@ -1,0 +1,110 @@
+[
+ {
+  "n": 1,
+  "name": "Streuung immer nach Osten (Richtung fest)",
+  "alt": "a = this.zufall.zahl() * 2 * Math.PI;",
+  "neu": "a = this.zufall.zahl() * 0;"
+ },
+ {
+  "n": 2,
+  "name": "Streuung fest 0,5 m statt 5 % der Weite",
+  "alt": "r = this.zufall.zahl() * this.R.streu * d0",
+  "neu": "r = this.zufall.zahl() * this.R.streu * this.R.ohne_ziel_m"
+ },
+ {
+  "n": 3,
+  "name": "Kauf-Höchstwert der Flasche (6) für alle",
+  "alt": "if (this.stueck(w) >= W.max) return this.nein('voll');",
+  "neu": "if (this.stueck(w) >= this.R.waffen.flasche.max) return this.nein('voll');"
+ },
+ {
+  "n": 4,
+  "name": "Molli-Direkttreffer als Schlag",
+  "alt": "let k = 0; if (b) { const r = this.K.verletze(b.m, W.treffer, { art: W.art,",
+  "neu": "let k = 0; if (b) { const r = this.K.verletze(b.m, W.treffer, { art: 'schlag',"
+ },
+ {
+  "n": 5,
+  "name": "Molli direkt: der Erste (kleinste Nr.) statt der Nächste",
+  "alt": "for (const x of this.um(f.x, f.y, this.R.treffer_m)) if (!b || x.d < b.d - 1e-9) b = x;",
+  "neu": "for (const x of this.um(f.x, f.y, this.R.treffer_m)) if (!b) b = x;"
+ },
+ {
+  "n": 6,
+  "name": "Händlergeld nach 'entwickler' statt 'auswaerts'",
+  "alt": "ok = this.G.vernichte('sp:bar', pf, 'auswaerts',",
+  "neu": "ok = this.G.vernichte('sp:bar', pf, 'entwickler',"
+ },
+ {
+  "n": 7,
+  "name": "Kein Ereignis waffe_gekauft beim Händler",
+  "alt": "this.melde('waffe_gekauft', H.x, H.y,",
+  "neu": "if (!H.unter_der_hand) this.melde('waffe_gekauft', H.x, H.y,"
+ },
+ {
+  "n": 8,
+  "name": "Feuer-Ereignis getroffen immer 0",
+  "alt": "this.melde('feuer', f.x, f.y, { waffe: f.w, getroffen: k });",
+  "neu": "this.melde('feuer', f.x, f.y, { waffe: f.w, getroffen: 0 });"
+ },
+ {
+  "n": 9,
+  "name": "Molli-schuss-Ereignis getroffen immer true",
+  "alt": "{ waffe: f.w, ziel: 0, getroffen: k > 0 }",
+  "neu": "{ waffe: f.w, ziel: 0, getroffen: true }"
+ },
+ {
+  "n": 10,
+  "name": "Gewichtsgrenze beim Kauf rechnet mit 0,6 kg (Granate) für jede Waffe",
+  "alt": "this.I.gramm() + g(W.kg) > g(this.I.R.max_kg)",
+  "neu": "this.I.gramm() + g(this.R.waffen.granate.kg) > g(this.I.R.max_kg)"
+ },
+ {
+  "n": 11,
+  "name": "Ohne Wirtschaft: Samstag zählt als Werktag",
+  "alt": "return w < 5 ? 'werktag'",
+  "neu": "return w < 6 ? 'werktag'"
+ },
+ {
+  "n": 12,
+  "name": "Wurfwaffe wechseln setzt den Takt zurück",
+  "alt": "this.S.waehle('faust'); this.w = w;",
+  "neu": "this.S.waehle('faust'); this.w = w; this.frei_ab = 0;"
+ },
+ {
+  "n": 13,
+  "name": "Molli-Aufschlag trifft auch den Spieler bis 1 m mit 25",
+  "alt": "this.feuer.push({ x: f.x, y: f.y, bis: this.echt + W.feuer_s,",
+  "neu": "{ const ds = this.spieler_in(f.x, f.y, this.R.treffer_m); if (ds !== null) this.spieler_schaden(W.treffer, 'molli'); }\n        this.feuer.push({ x: f.x, y: f.y, bis: this.echt + W.feuer_s,"
+ },
+ {
+  "n": 14,
+  "name": "Molli lenkt auf den Ort des Ziels beim Aufschlag (folgt dem Ziel)",
+  "alt": "if (f.w === 'molli') {\n",
+  "neu": "if (f.w === 'molli') {\n        if (f.ziel) { const zm = this.F.leute.find(x => x.nr === f.ziel); if (zm) { const zq = this.F.lage(zm); f.x = zq.x; f.y = zq.y; } }\n"
+ },
+ {
+  "n": 15,
+  "name": "Granate wandert mit dem Ziel bis zur Explosion",
+  "alt": "const W = this.R.waffen.granate, n_ =",
+  "neu": "if (f.ziel) { const zm = this.F.leute.find(x => x.nr === f.ziel); if (zm) { const zq = this.F.lage(zm); f.x = zq.x; f.y = zq.y; } }\n      const W = this.R.waffen.granate, n_ ="
+ },
+ {
+  "n": 16,
+  "name": "Wurf-Ereignis meldet nie das Ziel",
+  "alt": "{ waffe: w, x: P.x, y: P.y, ziel: Z ? Z.m.nr : 0 }",
+  "neu": "{ waffe: w, x: P.x, y: P.y, ziel: 0 }"
+ },
+ {
+  "n": 17,
+  "name": "Kauf zählt nur sauberes Bargeld",
+  "alt": "if (!B || B.s + B.w < pf) return this.nein('kein_geld');",
+  "neu": "if (!B || B.s < pf) return this.nein('kein_geld');"
+ },
+ {
+  "n": 18,
+  "name": "Kegel gilt erst ab 2 m (Läufer hinter dem Spieler wird Ziel)",
+  "alt": "if (d > 1e-6) { let a = Math.atan2(dy, dx) - s.blick;",
+  "neu": "if (d > 2) { let a = Math.atan2(dy, dx) - s.blick;"
+ }
+]

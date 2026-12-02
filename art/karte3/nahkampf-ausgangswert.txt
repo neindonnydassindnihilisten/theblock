@@ -1,0 +1,12 @@
+Ausgangswert: src/k3/nahkampf.js fehlt (Cannot find module '/home/claude/theblock/src/k3/nahkampf.js')
+  ✗ K1 Waffen und Besitz – fehlt
+  ✗ K2 Ziel – fehlt
+  ✗ K3 Takt und Sperren – fehlt
+  ✗ K4 Treffer und Haltung – fehlt
+  ✗ K5 Umstoßen – fehlt
+  ✗ K6 Umgehauen – fehlt
+  ✗ K7 Gegner – fehlt
+  ✗ K8 Geldbörse – fehlt
+  ✗ K9 Aufheben und Zurück – fehlt
+  ✗ K10 Zustände, Gleichlauf, Langlauf – fehlt
+ERGEBNIS: 0 von 10 Prüfungen – Kern fehlt

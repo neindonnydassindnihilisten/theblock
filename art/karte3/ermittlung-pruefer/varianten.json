@@ -1,0 +1,16 @@
+[
+ ["v1 Zeugen-Zuordnung ohne Ort", "src/k3/ermittlung.js", " && Math.hypot(v.x - T.x, v.y - T.y) <= this.R.gleich_m + 1e-9) || null;", ") || null;"],
+ ["v2 Zeugen-Zuordnung ohne Zeit", "src/k3/ermittlung.js", "Sz = this.spur.find(v => Math.abs(v.t - T.t) <= this.R.gleich_s + 1e-9 && ", "Sz = this.spur.find(v => "],
+ ["v3 nur der erste Melder je Szene", "src/k3/ermittlung.js", "if (Sz) { if (Sz.von.has(wer)) continue; Sz.von.add(wer); }", "if (Sz) { if (Sz.von.size) continue; Sz.von.add(wer); }"],
+ ["v4 erkennt drinnen und in Gewahrsam", "src/k3/ermittlung.js", "if (!B || A.kontrolliert || this.Q.drin || this.Q.gewahrsam) return false;", "if (!B || A.kontrolliert) return false;"],
+ ["v5 Verhalten auch drinnen", "src/k3/ermittlung.js", "if (this.Q.drin) return 'drin'; ", ""],
+ ["v6 neue Meldungen nach Länge der Liste", "src/k3/ermittlung.js", "const g = this.P.z.gemeldet;", "const g = this.P.meldungen.length;"],
+ ["v7 Sturmhaube kein Fund-Hinweis", "src/k3/ermittlung.js", "'bohrmaschine', 'sturmhaube'];", "'bohrmaschine'];"],
+ ["v8 Bohrer falsch benannt", "src/k3/ermittlung.js", "'bolzenschneider', 'bohrmaschine',", "'bolzenschneider', 'bohrer',"],
+ ["v9 kontrolliert bleibt nach neuem Hinweis", "src/k3/ermittlung.js", "A.ende = t + this.R.akte_s; A.kontrolliert = false;", "A.ende = t + this.R.akte_s;"],
+ ["v10 nach der Kontrolle immer neue Streife", "src/k3/ermittlung.js", " && !this.akte.kontrolliert && !this.akte.besucht) this.schicke();", " && !this.akte.besucht) this.schicke();"],
+ ["v11 erkennt nicht über Auto", "src/k3/ermittlung.js", "(B.auto && mk.auto && mk.auto === B.auto) || ", ""],
+ ["v12 Selbstprüfung fremde Streife blind", "src/k3/ermittlung.js", "if (u.zustand === 'ermittelt' && (!this.streife || this.streife.id !== u.id)) fremd++;", ""],
+ ["v13 entzogen ohne Beschreibung", "src/k3/ermittlung.js", "this.P.meldung(T, 'polizei', true, u.id);", "this.P.meldung(T, 'polizei', false, u.id);"],
+ ["v14 gleicher Ort schickt keine Streife", "src/k3/ermittlung.js", "if (neu || !this.streife) this.schicke();", "if (neu) this.schicke();"]
+]

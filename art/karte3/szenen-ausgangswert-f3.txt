@@ -1,0 +1,7 @@
+Ausgangswert Fassung 3 der Prüfung Szenen (Lauf 7, 29.11.2026 20:10): Soll ort_m 100, Kern noch mit 80 m – erwartet rot in Z1
+  ✗ Z1 Takt und Auswahl – erste Szene genau nach 120 s (vorher keine), dann je Takt, nie zwei zugleich; Paar 3,0 ja / 3,1 nein; Spieler 100 ja / 100,5 nein; nicht Alte (Junge ja), Liegende, Reagierende, Kämpfende, Angreifer, Stehende von Leute II, nicht auf dem Übergang; Raub nur mit Kriminellem; Arten je rund zur Hälfte · FEHLER: Spieler 100 m: nicht gewählt null
+  ✔ Z2 Prügelei – beide stehen 30 s ohne eigene Reaktion, Streit alle 5 s am Ort (6 Ereignisse), Start und Ende; der Ängstlichere flieht vor dem Sieger, der Sieger geht in seine Richtung weiter; Zuschauer reagieren; Gefahr oder Angriff unterbricht; Gehtempo
+  ✔ Z3 Handtaschenraub – nur Kriminelle rauben (a oder b), bei zweien der Jähzornigere, bei Gleichstand die kleinere Nummer; Panik am Opfer mit dem Opfer als Auslöser; beide fliehen voreinander; Takt neu; keine Zeugen, Meldung, Fahndung, Tat des Spielers
+  ✔ Z4 Der Spieler stört, Blase – Faust an a oder b, Schuss an b: Szene endet („gestört“), der andere ist Zeuge deiner Tat; Beteiligter a oder b aus der Blase: Ende, der andere geht weiter; Treffer an einem Zuschauer stört nicht
+  ✔ Z5 Gleichlauf, Zustand, Langlauf – alle Systeme mit Szenen ohne Takt gleich wie ohne; Prüfsumme zweimal gleich; jedes Feld im Zustand; Selbstprüfung; Langlauf 12 echte Minuten; Kerne unverändert
+ERGEBNIS: 4 von 5 Prüfungen
