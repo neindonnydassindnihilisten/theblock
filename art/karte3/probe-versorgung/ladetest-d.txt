@@ -1,0 +1,32 @@
+Ladetest der Probe-Spieldatei Spur D, Fassung 11b (Lauf 6, 30.11.2026, 09:1x): node test/karte3-lade.cjs dist/der-block-karte3-probe-d.html (aus einem Arbeitsordner), RC=0
+Gehtest Brücke Teichgrabenbrücke Seite -1 durch [82,32]
+Gehtest Brücke Teichgrabenbrücke Seite 0 durch [82,32]
+Gehtest Brücke Teichgrabenbrücke Seite 1 durch [82,32]
+Sprungpunkt 1 Test: Stadt – Bank Schweinspart (neue Stelle, Nordvorstadt) {"y":4.744666544596354,"typ":2}
+Sprungpunkt 2 Test: Stadt – Bank [Platzhalter] (Genossenschaftsbank) {"y":5.334666776657105,"typ":2}
+Sprungpunkt 3 Test: Stadt – Großbank am Markt [Platzhalter] {"y":5.854666757583619,"typ":2}
+Sprungpunkt 4 Test: Stadt – Postamt [Platzhalter] {"y":4.752333386739095,"typ":2}
+Sprungpunkt 5 Test: Stadt – Bank in der Platte {"y":8.489999771118164,"typ":8}
+Sprungpunkt 6 Test: Stadt – Supermarkt [Platzhalter] (Nordvorstadt) {"y":4.744666544596354,"typ":2}
+Sprungpunkt 7 Test: Stadt – Bekleidung im Kern [Platzhalter] {"y":5,"typ":2}
+Sprungpunkt 8 Test: Stadt – Drogerie [Platzhalter] {"y":5.03000020980835,"typ":2}
+Sprungpunkt 9 Test: Stadt – Apotheke [Platzhalter] {"y":5.03000020980835,"typ":2}
+Sprungpunkt 10 Test: Stadt – Eckladen [Platzhalter] (Nordvorstadt) {"y":4.989999771118164,"typ":2}
+Sprungpunkt 11 Test: Stadt – Einkaufsstraße im Kern (Bekleidung nebeneinander) {"y":5.989999771118164,"typ":2}
+Sprungpunkt 12 Test: Stadt – Reisebüro [Platzhalter] (Nordvorstadt) {"y":5.171666701634725,"typ":2}
+Sprungpunkt 13 Test: Stadt – Gaststätte Platte Ost [Platzhalter] {"y":8.900999641418457,"typ":8}
+Sprungpunkt 14 Test: Stadt – Fußgängerzone (Bekleidung, Fassung 7) {"y":5.989999771118164,"typ":2}
+Sprungpunkt 15 Test: Stadt – Fleischer [Platzhalter] (neu, Lauf 5) {"y":4.840000152587891,"typ":2}
+Sprungpunkt 16 Test: Stadt – Zahnarztpraxis (nur Daten) {"y":4.8026668548583995,"typ":2}
+Sprungpunkt 17 Test: Stadt – Facharztpraxis (nur Daten) {"y":4.079999923706055,"typ":2}
+Sprungpunkt 18 Test: Stadt – Gesundheitszentrum (ehemalige Poliklinik, nur Daten) {"y":6.762000083923341,"typ":2}
+Sprungpunkt 19 Test: Stadt – zweite Wache (Polizeistation, nur Daten) {"y":3.740000009536743,"typ":2}
+Sprungpunkt 20 Test: Stadt – Telefonzelle mit Halteplatz {"y":4.130333439509074,"typ":2}
+Sprungpunkt 21 Test: Stadt – wohlhabendes Haus am Teich {"y":3.7370000123977656,"typ":2}
+Sprungpunkt 22 Test: Stadt – Anlieferung nur an der Wohnstraße (Supermarkt L343) {"y":5,"typ":2}
+Sprungpunkt 23 Test: Stadt – Markt ohne Lkw-Platz (L352) {"y":5.159999847412109,"typ":2}
+Sprungpunkt 24 Test: Stadt – Markt im großen Haus (ab 500 m², N10) {"y":5.856666628519695,"typ":2}
+Sprungpunkt 25 Test: Stadt – Bahnhofstraße (nur leere Läden) {"y":4.128333409627278,"typ":2}
+Sprungpunkt 26 Test: Stadt – Zeuge bei 1300/2000 (Polizei I P5) {"y":2.5036666631698608,"typ":2}
+Soll-Text: block|✕Test: Stadt – Bank Schweinspart (neue S
+LADETEST: ok

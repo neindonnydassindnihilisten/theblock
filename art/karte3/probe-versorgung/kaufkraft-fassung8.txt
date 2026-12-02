@@ -1,0 +1,21 @@
+KAUFKRAFT (91 Spieltage, Wirtschaft I unverändert): über Kapazität nach auswärts 30.3 Mio. DM, verpasst gesamt 0.0 Mio. DM, Läden in Not 52 von 478
+je Gruppe (verpasst DM, je Laden und Monat, Umsatz je Laden und Monat):
+  supermarkt     39 Läden · 9.734.822 DM · 82.289 DM/Monat · Umsatz 162.751 DM/Monat
+  klamotten      40 Läden · 3.089.972 DM · 25.467 DM/Monat · Umsatz 26.983 DM/Monat
+  getraenke      5 Läden · 1.563.360 DM · 103.079 DM/Monat · Umsatz 89.786 DM/Monat
+  tankstelle     2 Läden · 1.557.886 DM · 256.794 DM/Monat · Umsatz 123.529 DM/Monat
+  kneipe         44 Läden · 1.438.494 DM · 10.778 DM/Monat · Umsatz 23.976 DM/Monat
+  drogerie       7 Läden · 1.421.401 DM · 66.942 DM/Monat · Umsatz 41.639 DM/Monat
+  kiosk          33 Läden · 1.320.027 DM · 13.187 DM/Monat · Umsatz 61.391 DM/Monat
+  spaeti         5 Läden · 1.264.634 DM · 83.382 DM/Monat · Umsatz 67.615 DM/Monat
+  baeckerei      13 Läden · 1.257.982 DM · 31.901 DM/Monat · Umsatz 78.986 DM/Monat
+  apotheke       18 Läden · 1.145.102 DM · 20.973 DM/Monat · Umsatz 34.895 DM/Monat
+  elektro        6 Läden · 1.118.238 DM · 61.442 DM/Monat · Umsatz 40.764 DM/Monat
+  currywurst     8 Läden · 832.061 DM · 34.288 DM/Monat · Umsatz 29.616 DM/Monat
+  spielhalle     1 Läden · 550.128 DM · 181.361 DM/Monat · Umsatz 59.469 DM/Monat
+  cafe           12 Läden · 544.037 DM · 14.946 DM/Monat · Umsatz 24.498 DM/Monat
+  imbiss         27 Läden · 518.138 DM · 6.326 DM/Monat · Umsatz 22.914 DM/Monat
+  gaststaette_schale 1 Läden · 365.714 DM · 120.565 DM/Monat · Umsatz 30.977 DM/Monat
+in Not je Art: {"kiosk":3,"klamotten":19,"reisebuero":14,"kneipe":6,"troedel":1,"imbiss":2,"blumen":2,"schuhe":5}
+je Viertel (verpasst DM): Nordvorstadt 12.846.315 · Altstadt 6.419.453 · Ostvorstadt 5.086.276 · Hafenvorstadt mit der Meile 2.540.865 · Bahnhofsviertel 1.500.334 · Gewerbe am Güterbahnhof 702.878 · Platte Ost 413.300 · Wallanlagen 365.714 · Brache 147.120 · Stadthafen 141.176 · Hafen West 113.696 · Platte West 0 · Volkspark 0
+rc=0

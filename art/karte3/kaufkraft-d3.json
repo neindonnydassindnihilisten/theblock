@@ -1,0 +1,391 @@
+{
+ "tage": 91,
+ "gesamt": {
+  "ueber_kapazitaet_dm": 33072600,
+  "verpasst_dm": 0,
+  "abfluss_dm": 329703458,
+  "zufluss_dm": 419048965,
+  "in_not": 19,
+  "laeden": 416
+ },
+ "je_gruppe": {
+  "supermarkt": {
+   "n": 24,
+   "verpasst_dm": 11502430,
+   "je_laden_monat": 158000,
+   "umsatz_je_laden_monat": 242181
+  },
+  "klamotten": {
+   "n": 18,
+   "verpasst_dm": 3506244,
+   "je_laden_monat": 64217,
+   "umsatz_je_laden_monat": 52629
+  },
+  "tankstelle": {
+   "n": 2,
+   "verpasst_dm": 1564634,
+   "je_laden_monat": 257907,
+   "umsatz_je_laden_monat": 123531
+  },
+  "drogerie": {
+   "n": 6,
+   "verpasst_dm": 1537811,
+   "je_laden_monat": 84495,
+   "umsatz_je_laden_monat": 41467
+  },
+  "kneipe": {
+   "n": 43,
+   "verpasst_dm": 1504157,
+   "je_laden_monat": 11532,
+   "umsatz_je_laden_monat": 24291
+  },
+  "baeckerei": {
+   "n": 12,
+   "verpasst_dm": 1391212,
+   "je_laden_monat": 38220,
+   "umsatz_je_laden_monat": 81650
+  },
+  "apotheke": {
+   "n": 16,
+   "verpasst_dm": 1344104,
+   "je_laden_monat": 27694,
+   "umsatz_je_laden_monat": 35358
+  },
+  "kiosk": {
+   "n": 33,
+   "verpasst_dm": 1324022,
+   "je_laden_monat": 13227,
+   "umsatz_je_laden_monat": 61696
+  },
+  "spaeti": {
+   "n": 5,
+   "verpasst_dm": 1268863,
+   "je_laden_monat": 83661,
+   "umsatz_je_laden_monat": 67952
+  },
+  "fleischer": {
+   "n": 11,
+   "verpasst_dm": 1241268,
+   "je_laden_monat": 37201,
+   "umsatz_je_laden_monat": 76135
+  },
+  "elektro": {
+   "n": 6,
+   "verpasst_dm": 1123586,
+   "je_laden_monat": 61735,
+   "umsatz_je_laden_monat": 40748
+  },
+  "currywurst": {
+   "n": 8,
+   "verpasst_dm": 836276,
+   "je_laden_monat": 34462,
+   "umsatz_je_laden_monat": 29617
+  },
+  "spielhalle": {
+   "n": 1,
+   "verpasst_dm": 546615,
+   "je_laden_monat": 180203,
+   "umsatz_je_laden_monat": 59481
+  },
+  "cafe": {
+   "n": 12,
+   "verpasst_dm": 540563,
+   "je_laden_monat": 14851,
+   "umsatz_je_laden_monat": 24719
+  },
+  "imbiss": {
+   "n": 27,
+   "verpasst_dm": 524615,
+   "je_laden_monat": 6406,
+   "umsatz_je_laden_monat": 22941
+  },
+  "gaststaette_schale": {
+   "n": 1,
+   "verpasst_dm": 367043,
+   "je_laden_monat": 121003,
+   "umsatz_je_laden_monat": 30693
+  },
+  "club": {
+   "n": 1,
+   "verpasst_dm": 286513,
+   "je_laden_monat": 94455,
+   "umsatz_je_laden_monat": 118629
+  },
+  "getraenke": {
+   "n": 14,
+   "verpasst_dm": 281646,
+   "je_laden_monat": 6632,
+   "umsatz_je_laden_monat": 67881
+  },
+  "wettbuero": {
+   "n": 1,
+   "verpasst_dm": 279549,
+   "je_laden_monat": 92159,
+   "umsatz_je_laden_monat": 44590
+  },
+  "optiker": {
+   "n": 4,
+   "verpasst_dm": 262671,
+   "je_laden_monat": 21649,
+   "umsatz_je_laden_monat": 28306
+  },
+  "schuhe": {
+   "n": 6,
+   "verpasst_dm": 253177,
+   "je_laden_monat": 13911,
+   "umsatz_je_laden_monat": 56058
+  },
+  "videothek": {
+   "n": 7,
+   "verpasst_dm": 229740,
+   "je_laden_monat": 10820,
+   "umsatz_je_laden_monat": 41979
+  },
+  "hafenkneipe": {
+   "n": 2,
+   "verpasst_dm": 211628,
+   "je_laden_monat": 34884,
+   "umsatz_je_laden_monat": 30091
+  },
+  "buchladen": {
+   "n": 4,
+   "verpasst_dm": 195415,
+   "je_laden_monat": 16106,
+   "umsatz_je_laden_monat": 40721
+  },
+  "fitness": {
+   "n": 1,
+   "verpasst_dm": 128946,
+   "je_laden_monat": 42510,
+   "umsatz_je_laden_monat": 59269
+  },
+  "reifen": {
+   "n": 1,
+   "verpasst_dm": 127389,
+   "je_laden_monat": 41997,
+   "umsatz_je_laden_monat": 57857
+  },
+  "mixtape": {
+   "n": 2,
+   "verpasst_dm": 125931,
+   "je_laden_monat": 20758,
+   "umsatz_je_laden_monat": 44501
+  },
+  "schuhreparatur": {
+   "n": 2,
+   "verpasst_dm": 124233,
+   "je_laden_monat": 20478,
+   "umsatz_je_laden_monat": 49479
+  },
+  "werkstatt": {
+   "n": 9,
+   "verpasst_dm": 99379,
+   "je_laden_monat": 3640,
+   "umsatz_je_laden_monat": 49795
+  },
+  "baumarkt": {
+   "n": 1,
+   "verpasst_dm": 69058,
+   "je_laden_monat": 22766,
+   "umsatz_je_laden_monat": 399932
+  },
+  "reisebuero": {
+   "n": 4,
+   "verpasst_dm": 66459,
+   "je_laden_monat": 5477,
+   "umsatz_je_laden_monat": 36226
+  },
+  "boxkeller": {
+   "n": 1,
+   "verpasst_dm": 56573,
+   "je_laden_monat": 18651,
+   "umsatz_je_laden_monat": 29800
+  },
+  "sonnenstudio": {
+   "n": 6,
+   "verpasst_dm": 48947,
+   "je_laden_monat": 2689,
+   "umsatz_je_laden_monat": 30888
+  },
+  "waschsalon": {
+   "n": 5,
+   "verpasst_dm": 32691,
+   "je_laden_monat": 2155,
+   "umsatz_je_laden_monat": 43889
+  },
+  "blumen": {
+   "n": 9,
+   "verpasst_dm": 24262,
+   "je_laden_monat": 889,
+   "umsatz_je_laden_monat": 25877
+  },
+  "uhren": {
+   "n": 2,
+   "verpasst_dm": 24078,
+   "je_laden_monat": 3969,
+   "umsatz_je_laden_monat": 57165
+  },
+  "friseur": {
+   "n": 30,
+   "verpasst_dm": 20873,
+   "je_laden_monat": 229,
+   "umsatz_je_laden_monat": 23759
+  },
+  "autohaendler": {
+   "n": 1,
+   "verpasst_dm": 0,
+   "je_laden_monat": 0,
+   "umsatz_je_laden_monat": 0
+  },
+  "fischhalle": {
+   "n": 1,
+   "verpasst_dm": 0,
+   "je_laden_monat": 0,
+   "umsatz_je_laden_monat": 156169
+  },
+  "jugendtreff": {
+   "n": 1,
+   "verpasst_dm": 0,
+   "je_laden_monat": 0,
+   "umsatz_je_laden_monat": 0
+  },
+  "schrottplatz": {
+   "n": 1,
+   "verpasst_dm": 0,
+   "je_laden_monat": 0,
+   "umsatz_je_laden_monat": 0
+  },
+  "bank": {
+   "n": 33,
+   "verpasst_dm": 0,
+   "je_laden_monat": 0,
+   "umsatz_je_laden_monat": 0
+  },
+  "amt": {
+   "n": 1,
+   "verpasst_dm": 0,
+   "je_laden_monat": 0,
+   "umsatz_je_laden_monat": 0
+  },
+  "troedel": {
+   "n": 11,
+   "verpasst_dm": 0,
+   "je_laden_monat": 0,
+   "umsatz_je_laden_monat": 22387
+  },
+  "sexshop": {
+   "n": 2,
+   "verpasst_dm": 0,
+   "je_laden_monat": 0,
+   "umsatz_je_laden_monat": 34245
+  },
+  "tattoo": {
+   "n": 2,
+   "verpasst_dm": 0,
+   "je_laden_monat": 0,
+   "umsatz_je_laden_monat": 34637
+  },
+  "pfandhaus": {
+   "n": 1,
+   "verpasst_dm": 0,
+   "je_laden_monat": 0,
+   "umsatz_je_laden_monat": 0
+  },
+  "fahrschule": {
+   "n": 2,
+   "verpasst_dm": 0,
+   "je_laden_monat": 0,
+   "umsatz_je_laden_monat": 0
+  },
+  "hotel": {
+   "n": 1,
+   "verpasst_dm": 0,
+   "je_laden_monat": 0,
+   "umsatz_je_laden_monat": 0
+  },
+  "post": {
+   "n": 12,
+   "verpasst_dm": 0,
+   "je_laden_monat": 0,
+   "umsatz_je_laden_monat": 0
+  },
+  "lager": {
+   "n": 7,
+   "verpasst_dm": 0,
+   "je_laden_monat": 0,
+   "umsatz_je_laden_monat": 0
+  },
+  "spedition": {
+   "n": 1,
+   "verpasst_dm": 0,
+   "je_laden_monat": 0,
+   "umsatz_je_laden_monat": 0
+  },
+  "schlosserei": {
+   "n": 1,
+   "verpasst_dm": 0,
+   "je_laden_monat": 0,
+   "umsatz_je_laden_monat": 0
+  },
+  "bootswerft": {
+   "n": 1,
+   "verpasst_dm": 0,
+   "je_laden_monat": 0,
+   "umsatz_je_laden_monat": 0
+  }
+ },
+ "je_viertel": {
+  "Nordvorstadt": {
+   "n": 133,
+   "verpasst_dm": 12553158
+  },
+  "Altstadt": {
+   "n": 98,
+   "verpasst_dm": 7410214
+  },
+  "Ostvorstadt": {
+   "n": 62,
+   "verpasst_dm": 7033177
+  },
+  "Hafenvorstadt mit der Meile": {
+   "n": 46,
+   "verpasst_dm": 2171315
+  },
+  "Bahnhofsviertel": {
+   "n": 17,
+   "verpasst_dm": 1560512
+  },
+  "Platte Ost": {
+   "n": 15,
+   "verpasst_dm": 1145505
+  },
+  "Gewerbe am Güterbahnhof": {
+   "n": 12,
+   "verpasst_dm": 424434
+  },
+  "Wallanlagen": {
+   "n": 1,
+   "verpasst_dm": 367043
+  },
+  "Brache": {
+   "n": 4,
+   "verpasst_dm": 144872
+  },
+  "Stadthafen": {
+   "n": 8,
+   "verpasst_dm": 144501
+  },
+  "Hafen West": {
+   "n": 8,
+   "verpasst_dm": 110177
+  },
+  "Platte West": {
+   "n": 11,
+   "verpasst_dm": 7691
+  },
+  "Volkspark": {
+   "n": 1,
+   "verpasst_dm": 0
+  }
+ }
+}

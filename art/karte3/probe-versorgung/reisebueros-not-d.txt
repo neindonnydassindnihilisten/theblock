@@ -1,0 +1,8 @@
+REISEBÜROS IN NOT (Spur D, Lauf 4, 29.11.2026, 21:0x) – node tools/karte3/mess_kaufkraft_d.cjs 91, Kern Wirtschaft I unverändert
+Stand f9005ac (vor Spur D, Arbeitsbaum, gleiches Messskript): Läden in Not 18 von 327; in Not je Art {"kiosk":3,"reisebuero":4,"kneipe":6,"troedel":1,"imbiss":2,"blumen":2} – 4 von 4 Reisebüros in Not, Umsatz je Laden 36 268 DM/Monat
+Fassung 6b (dieser Zweig): Läden in Not 54 von 465; reisebuero 14 von 14, Umsatz je Laden 13 236 DM/Monat
+Rechnung aus daten/wirtschaft.json (Kern-Tabelle, nicht geändert): Nachfrage Reisebüro = freizeit 55 DM/Kopf/Monat x Anteil 0,06 x (1 - Abfluss 0,3) = 2,31 DM/Kopf/Monat
+  x 82 592 Bewohner = rund 191 000 DM/Monat für alle Reisebüros; Spanne 1 - ek 0,88 = 12 % -> rund 22 900 DM/Monat Rohertrag
+  Fixkosten je Reisebüro (L.fix_pf im Kern) 9 900 DM/Monat -> tragen sich im Modell höchstens 2 Reisebüros für die ganze Stadt.
+Ergebnis: Halbieren (Bauzettel D6b Annahme 3) hilft nicht – schon die 4 alten (1 je 20 600 Bewohner) sind alle in Not. Ursache im Modell, nicht in der Dichte.
+Entscheidung WD32: Dichte 1 je 6 100 bleibt (Quelle Nationalatlas Bd. 10); Aufgabe an den Zusammenführ-Lauf / Kern Wirtschaft I (Kurzstand).

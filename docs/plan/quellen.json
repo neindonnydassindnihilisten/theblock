@@ -785,6 +785,26 @@
     "docs/plan/bauzettel-inventar-ab.md": "2cdfa54eb890"
    },
    "abgeglichen": "2026-11-30"
+  },
+  "stadtdesign": {
+   "doc": "docs/plan/bauzettel-versorgung-ab.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/ausbau-1127.md",
+    "docs/plan/stadtbau-regeln.md",
+    "docs/plan/bauzettel-laeden-karte3.md",
+    "docs/plan/uebergabe-gamedesign.md",
+    "docs/plan/pruefer-vorlage.md"
+   ],
+   "hinweis": "AUSBAU-D: angelegt 29.11.2026, 16:02 (Ausbau-Lauf 1 der Spur D Stadtdesign). Gelesen: ausbau-1127 ganz; stadtbau-regeln Tabelle SB1–SB17 und Abschnitt Vorbildstädte (nicht die Auswertungen der Karten ab Zeile 69 – betreffen Formen, nicht Läden); bauzettel-laeden-karte3 ganz; uebergabe-gamedesign Abschnitte 5.2, Anhang D und E und die Gliederung; pruefer-vorlage ganz. Dazu für den Schritt laeden: viertel-karte3 ganz, ladenliste-v1 Abschnitt 0.",
+   "stand": {
+    "docs/plan/ausbau-1127.md": "46c263838819",
+    "docs/plan/stadtbau-regeln.md": "b5b462872e0f",
+    "docs/plan/bauzettel-laeden-karte3.md": "b9097cd0af5b",
+    "docs/plan/uebergabe-gamedesign.md": "47a0c0527534",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee"
+   },
+   "abgeglichen": "2026-11-29"
   }
  },
  "eintraege": [

@@ -1854,3 +1854,19 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - Szenen Fassung 4 „Krimineller sucht Opfer“ (vom Projektinhaber entschieden, 29.11.): Raub mit Opfer bis 10 m, Raub statt „kein Paar“; nachts 0,78 Szenen je Spielstunde, Raub 0,41 – im Ziel. Gegenproben Fassung 3: 101 von 101, Fassung 4: 108 von 108.
 - Crews Fassung 3 „etwas schwächer“ (vom Projektinhaber entschieden, 29.11.): Faustschaden 3 statt 8 – feindlich tot nach 50 s, Krieg 32 s. Gegenproben 185 von 185.
 - Nicht gebaut (neues Paket): Stufe „Ermittlung“ vor der Fahndung. Wahlen: `wahlen-c.md` (Lauf 8); Lehren LC15, LC16; Stand: `kurzstand-c.md` (Schlussstand, „Spur C fertig“).
+
+## 29.11.2026, 18:13 – Ausbau-Lauf 1 der Spur D „Stadtdesign“ (Auftrag 2026-11-29-1537-stadtdesign, automatisch, Zweig claude/ausbau-stadt)
+- Frage des Projektinhabers (29.11., 15:29): „Sind die ganzen Läden und Immobilien sowie Banken usw. auch sinnvoll platziert usw.?“ – gemessen mit `tools/karte3/pruef_versorgung.py` (Fußweg je Bewohner, Sollwerte aus Quellen 1993–2000): vorher 13 Befunde, jetzt 1 (Grundschulen – Karten-Chat).
+- Gebaut (Generator `laeden.py` AUSBAU-D, `polizei_daten.py`, `wirtschaft_daten.py`, `aerzte_d.py`; Formen und Netze unverändert): 33 Banken, 45 Automaten, 12 Postämter, 21 Lebensmittelmärkte, Bekleidung und Schuhe im Kern, Apotheken, Drogerien, Zellen mit Halteplatz, zweite Wache (Daten), Wohlhabende in besseren Lagen, 46 Arztpraxen (Daten). Neue Namen nur als Platzhalter in eckigen Klammern.
+- Eigene Wahlen: `wahlen-d.md` WD1–WD23 (entschieden nach Vorschlag, 29.11., kippbar); Lehren `lehren-d.md` LD1–LD11; Stand und offene Fragen: `kurzstand-d.md`.
+
+## 30.11.2026, 02:06 – Ausbau-Lauf 5 der Spur D „Stadtdesign“ (Nachtauftrag, Auftrag 2026-11-30-0105-nacht-d, automatisch, Zweig claude/ausbau-stadt)
+- Nachtauftrag des Projektinhabers (30.11., 00:31): offene Punkte aus dem Schlussstand, Fragen nach Vorschlag, Namen und Design Platzhalter.
+- Gebaut: Fleischer 13 → 22 (1 je 3 700; Bäcker bleiben 13, Goldene Kruste entschieden); Zahn- (52) und Facharztpraxen (60) und ein Gesundheitszentrum als Daten; Hausärzte nach derselben Regel (Zufall nach Bewohnern statt Ketten an Grenzstraßen). Optiker, Buchläden gemessen, nichts gebaut.
+- Dazu: Fehler im Ladengenerator behoben (Obergrenze je Straße galt nicht für die Nebenstraßen „Hafenvorstadt mit der Meile, …“; Daten byte-gleich, WD46); Vergleich aller Branchen mit dem Land Brandenburg 1993 als Messung (WD47; Einzelhandel 46 % der Landdichte, Restaurants und Hotels fast keine).
+- Eigene Wahlen: `wahlen-d.md` WD38–WD47 (entschieden nach Vorschlag, 30.11., kippbar), Fragen g–n im Kurzstand „Für den Projektinhaber zum Kippen“; Lehren LD18–LD20.
+
+## 30.11.2026, 09:24 – Ausbau-Lauf 6 der Spur D „Stadtdesign“ (Nachtauftrag, Aufträge 2026-11-30-0600-kerne-ursachen-d, -0710-maerkte-d, -0815-sparkasse-d, automatisch, Zweig claude/ausbau-stadt)
+- Ursachen aller roten Prüfungen anderer Kerne auf den Daten der Spur D gemessen (Bericht `art/karte3/probe-versorgung/kerne-ursachen-d.txt`, Diagnose-Kopien der Tests): meist Fälle, die die Tests nicht meinen (Sprung des Spielers, Blick nach dem Schritt gedreht, Fälle in einer Welt), dazu Schwächen der Kerne (Lkw an Kreuzungen, Start der Anfahrt) und das Modell (Umsatz, Pleiten); kein Kern, kein Test geändert.
+- Nach dem Rundgang des zweiten Prüfers über die ganze Stadt gebaut: neue Lebensmittelmärkte nur in Häusern ab 500 m² Erdgeschoss und vor den Banken gesetzt (vorher maß die Regel das Grundstück), Sparkassen mindestens 250 m auseinander, zweite Wache genau nach Fußweg und nicht im Haus eines Ladens, keine Telefonzelle unter 60 m an der Wache. Jeweils Prüfung zuerst mit Gegenprobe, Kerne neu, Probe, zweiter Prüfer.
+- Eigene Wahlen: `wahlen-d.md` WD49–WD55 (entschieden nach Vorschlag, 30.11., kippbar), Fragen (o)–(s) im Kurzstand; Lehren LD22–LD24.

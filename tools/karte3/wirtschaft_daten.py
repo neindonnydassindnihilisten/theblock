@@ -27,12 +27,32 @@ def main():
     gesamt = sum(o['bewohner'] for _, o in hs)
     schicht = {h: ('arm' if o['viertel'] in ARM else 'einfach') for h, o in hs}
     # Wohlhabende: je Viertel ein Anteil der 5 %, Häuser in fester Würfelreihenfolge, bis der Anteil erreicht ist (ganze Häuser)
-    for v, anteil in T['wohlhabend_viertel'].items():
-        ziel = gesamt * T['wohlhabend_anteil'] * anteil; n = 0
-        for h, o in sorted((x for x in hs if x[1]['viertel'] == v), key=lambda x: wuerfel('wohlhabend', x[0])):
+    # AUSBAU-D Anfang (Spur D, Paket D5, Bauzettel docs/plan/bauzettel-villen-ab.md): Wohlhabende nicht mehr zufällig im Viertel, sondern in den besseren Lagen –
+    # „am Teich die besseren Häuser“ (viertel-karte3.md, Ostvorstadt), sanierte Bürgerhäuser um Markt und Kirche (Altstadt), Häuser am Volkspark (Nordvorstadt).
+    # Umwidmung ganzer bestehender Häuser (keine neuen Grundstücke, keine neuen Formen); je Lage die nächsten Häuser zuerst („erste Reihe“). Anteil gesamt bleibt 5 %.
+    import shapely
+    from shapely.geometry import Polygon, Point
+    LG = json.load(open('art/karte3/lage.json')); OR = {o['n']: o['p'] for o in LG['orte']}
+    TEICH = Polygon(next(w['p'] for w in LG['wasser'] if w['n'] == 'Stadtteich'))
+    KIRCHE = next(sf['ring'] for sf in LG['sonderflaechen'] if sf['n'] == 'Kirche mit Kirchhof'); KIRCHE = Polygon([(KIRCHE[0], KIRCHE[1]), (KIRCHE[2], KIRCHE[1]), (KIRCHE[2], KIRCHE[3]), (KIRCHE[0], KIRCHE[3])])
+    MARKT = Point(OR['Markt mit Rathaus']).buffer(1).union(KIRCHE)
+    SIEDLUNG = Polygon(next(n_['p'] for n_ in LG['nutzungsbereiche'] if n_['n'] == 'Siedlung der 30er'))
+    # Fassung 2 (zweiter Prüfer D5 A7–A9): (Viertel, Ort, höchstens Meter vom Ort, Anteil der 5 %, Reihenfolge) – Siedlung der 30er (Einfamilienhäuser mit Garten) statt Volkspark;
+    # Altstadt nur 25 % und verstreut (1996 Haus für Haus saniert, nach geklärtem Eigentum) statt Ring um den Markt; am Teich zuerst die Häuser mit wenigen Bewohnern (große Wohnungen).
+    WV = T['wohlhabend_viertel']                                              # Anteile je Viertel aus daten/wirtschaft.json (AUSBAU-D: Ostvorstadt 0,5, Nordvorstadt 0,25, Altstadt 0,25 – geprüft von test/k3-wirtschaft.cjs W8)
+    LAGEN_D = (('Nordvorstadt', SIEDLUNG, 0, WV.get('Nordvorstadt', 0), 'wuerfel'), ('Altstadt', MARKT, 250, WV.get('Altstadt', 0), 'wuerfel'), ('Ostvorstadt', TEICH, 400, WV.get('Ostvorstadt', 0), 'nah_klein'))   # eigene Wahl WD14
+    rest_d = 0.0
+    for v, ort, r_, anteil, ordnung in LAGEN_D:
+        ziel = gesamt * T['wohlhabend_anteil'] * anteil + rest_d; n = 0
+        kand_ = [x for x in hs if x[1]['viertel'] == v and ort.distance(Point(x[1]['x'], x[1]['y'])) <= r_]
+        if ordnung == 'wuerfel': kand_.sort(key=lambda x: (wuerfel('wohlhabend-d', x[0]), x[0]))
+        else: kand_.sort(key=lambda x: (x[1]['bewohner'] > 30, round(ort.distance(Point(x[1]['x'], x[1]['y'])), 1), x[0]))
+        for h, o in kand_:
             if n + o['bewohner'] > ziel + 20: continue
             schicht[h] = 'wohlhabend'; n += o['bewohner']
             if n >= ziel - 20: break
+        rest_d = max(0.0, ziel - n)                                          # nicht gefüllter Anteil geht an die nächste Lage (zuletzt der Teich)
+    # AUSBAU-D Ende
     haeuser = [dict(id=h, x=o['x'], y=o['y'], v=o['viertel'], s=schicht[h], b=o['bewohner'] - benannte_je_haus.get('H:' + h, 0), bw=o['bewohner']) for h, o in hs]
     tuer = {}                                            # Ladentür aus haeuser.json (Körper mit diesem Laden) – für den Zettel vor dem Laden in der Probe
     for k in json.load(open('art/karte3/stadt-haeuser/haeuser.json'))['koerper']:

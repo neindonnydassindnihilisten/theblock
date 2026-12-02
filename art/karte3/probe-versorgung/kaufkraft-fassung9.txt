@@ -1,0 +1,20 @@
+Fassung 9b – KAUFKRAFT (91 Spieltage, Wirtschaft I unverändert): über Kapazität nach auswärts 30.1 Mio. DM, verpasst gesamt 0.0 Mio. DM, Läden in Not 52 von 480
+je Gruppe (über Kapazität = verpasst ohne Mangel, DM; je Laden und Monat; Umsatz je Laden und Monat):
+  supermarkt     39 Läden · 9.732.179 DM · 82.267 DM/Monat · Umsatz 162.710 DM/Monat
+  klamotten      40 Läden · 3.089.229 DM · 25.461 DM/Monat · Umsatz 26.979 DM/Monat
+  getraenke      5 Läden · 1.562.925 DM · 103.050 DM/Monat · Umsatz 89.316 DM/Monat
+  tankstelle     2 Läden · 1.557.598 DM · 256.747 DM/Monat · Umsatz 123.529 DM/Monat
+  kneipe         44 Läden · 1.438.354 DM · 10.777 DM/Monat · Umsatz 23.957 DM/Monat
+  kiosk          33 Läden · 1.317.422 DM · 13.161 DM/Monat · Umsatz 61.376 DM/Monat
+  spaeti         5 Läden · 1.264.397 DM · 83.367 DM/Monat · Umsatz 67.683 DM/Monat
+  baeckerei      13 Läden · 1.257.775 DM · 31.896 DM/Monat · Umsatz 78.961 DM/Monat
+  drogerie       9 Läden · 1.204.997 DM · 44.139 DM/Monat · Umsatz 41.096 DM/Monat
+  apotheke       18 Läden · 1.145.037 DM · 20.971 DM/Monat · Umsatz 34.888 DM/Monat
+  elektro        6 Läden · 1.118.054 DM · 61.432 DM/Monat · Umsatz 40.760 DM/Monat
+  currywurst     8 Läden · 831.877 DM · 34.281 DM/Monat · Umsatz 29.616 DM/Monat
+  spielhalle     1 Läden · 550.312 DM · 181.422 DM/Monat · Umsatz 59.469 DM/Monat
+  cafe           12 Läden · 543.962 DM · 14.944 DM/Monat · Umsatz 24.495 DM/Monat
+  imbiss         27 Läden · 517.748 DM · 6.322 DM/Monat · Umsatz 22.914 DM/Monat
+  gaststaette_schale 1 Läden · 365.575 DM · 120.519 DM/Monat · Umsatz 31.237 DM/Monat
+in Not je Art: {"kiosk":3,"klamotten":19,"reisebuero":14,"kneipe":6,"troedel":1,"imbiss":2,"blumen":2,"schuhe":5}
+je Viertel (über Kapazität, DM): Nordvorstadt 12.747.596 · Altstadt 6.345.433 · Ostvorstadt 5.106.223 · Hafenvorstadt mit der Meile 2.495.699 · Bahnhofsviertel 1.501.268 · Gewerbe am Güterbahnhof 701.095 · Platte Ost 387.127 · Wallanlagen 365.575 · Brache 147.242 · Stadthafen 141.146 · Hafen West 113.828 · Platte West 0 · Volkspark 0

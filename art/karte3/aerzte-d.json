@@ -1,0 +1,1605 @@
+{
+"stand": "29.11.2026, AUSBAU-D Paket D6 (Auftrag 2026-11-29-1537-stadtdesign); Lauf 5 (30.11.2026, Pakete N2 und N3, Fassung 8e): Zahn-, Fachärzte, Gesundheitszentrum, Hausärzte nach Zufall",
+"quelle": "tools/karte3/aerzte_d.py; wirtschaft.json, gehwege.json, laeden.json, lage.json, stadt-haeuser/haeuser.json",
+"je_ew": 1795,
+"soll": 46,
+"soll_n2": {
+"zahnarzt": 52,
+"facharzt": 60
+},
+"nicht_gesetzt": [],
+"praxen": [
+{
+"id": "A01",
+"art": "arzt",
+"haus": "T2812_3",
+"viertel": "Platte Ost",
+"x": 1324.8,
+"y": 331.8,
+"ort": "Ärztehaus an der Ladenzeile",
+"geschoss": 1
+},
+{
+"id": "A02",
+"art": "arzt",
+"haus": "T2812_3",
+"viertel": "Platte Ost",
+"x": 1324.8,
+"y": 331.8,
+"ort": "Ärztehaus an der Ladenzeile",
+"geschoss": 1
+},
+{
+"id": "A03",
+"art": "arzt",
+"haus": "T2812_3",
+"viertel": "Platte Ost",
+"x": 1324.8,
+"y": 331.8,
+"ort": "Ärztehaus an der Ladenzeile",
+"geschoss": 1
+},
+{
+"id": "A04",
+"art": "arzt",
+"haus": "L1758_4",
+"viertel": "Platte West",
+"x": 953.6,
+"y": 301.2,
+"ort": "Ärztehaus an der Ladenzeile",
+"geschoss": 1
+},
+{
+"id": "A05",
+"art": "arzt",
+"haus": "L1758_4",
+"viertel": "Platte West",
+"x": 953.6,
+"y": 301.2,
+"ort": "Ärztehaus an der Ladenzeile",
+"geschoss": 1
+},
+{
+"id": "A06",
+"art": "arzt",
+"haus": "G1991",
+"viertel": "Altstadt",
+"x": 1131.7,
+"y": 1974.0,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A07",
+"art": "arzt",
+"haus": "G2209",
+"viertel": "Altstadt",
+"x": 1489.1,
+"y": 1743.5,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A08",
+"art": "arzt",
+"haus": "G143",
+"viertel": "Altstadt",
+"x": 887.6,
+"y": 1945.8,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A09",
+"art": "arzt",
+"haus": "G2145",
+"viertel": "Altstadt",
+"x": 1465.5,
+"y": 1847.2,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A10",
+"art": "arzt",
+"haus": "G2379",
+"viertel": "Altstadt",
+"x": 1239.8,
+"y": 1736.5,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A11",
+"art": "arzt",
+"haus": "G1900",
+"viertel": "Altstadt",
+"x": 935.7,
+"y": 1709.0,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A12",
+"art": "arzt",
+"haus": "G2413",
+"viertel": "Altstadt",
+"x": 1297.3,
+"y": 1493.0,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A13",
+"art": "arzt",
+"haus": "G1718",
+"viertel": "Nordvorstadt",
+"x": 1140.0,
+"y": 705.6,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A14",
+"art": "arzt",
+"haus": "G1535",
+"viertel": "Nordvorstadt",
+"x": 179.4,
+"y": 888.2,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A15",
+"art": "arzt",
+"haus": "G1510",
+"viertel": "Nordvorstadt",
+"x": 353.1,
+"y": 719.4,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A16",
+"art": "arzt",
+"haus": "G2826",
+"viertel": "Nordvorstadt",
+"x": 1826.3,
+"y": 813.6,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A17",
+"art": "arzt",
+"haus": "G1609",
+"viertel": "Nordvorstadt",
+"x": 935.9,
+"y": 679.2,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A18",
+"art": "arzt",
+"haus": "G583",
+"viertel": "Nordvorstadt",
+"x": 1671.2,
+"y": 608.2,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A19",
+"art": "arzt",
+"haus": "G1468",
+"viertel": "Nordvorstadt",
+"x": 475.0,
+"y": 841.4,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A20",
+"art": "arzt",
+"haus": "G1284",
+"viertel": "Nordvorstadt",
+"x": 605.2,
+"y": 848.9,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A21",
+"art": "arzt",
+"haus": "G1270",
+"viertel": "Nordvorstadt",
+"x": 384.8,
+"y": 941.7,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A22",
+"art": "arzt",
+"haus": "G1661",
+"viertel": "Nordvorstadt",
+"x": 1100.0,
+"y": 824.0,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A23",
+"art": "arzt",
+"haus": "G2862",
+"viertel": "Nordvorstadt",
+"x": 1535.8,
+"y": 926.5,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A24",
+"art": "arzt",
+"haus": "G2837",
+"viertel": "Nordvorstadt",
+"x": 1663.5,
+"y": 827.2,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A25",
+"art": "arzt",
+"haus": "G1062",
+"viertel": "Nordvorstadt",
+"x": 572.3,
+"y": 592.8,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A26",
+"art": "arzt",
+"haus": "G2782",
+"viertel": "Nordvorstadt",
+"x": 1294.1,
+"y": 748.4,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A27",
+"art": "arzt",
+"haus": "G2848",
+"viertel": "Nordvorstadt",
+"x": 1637.2,
+"y": 905.3,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A28",
+"art": "arzt",
+"haus": "G1795",
+"viertel": "Nordvorstadt",
+"x": 982.5,
+"y": 976.7,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A29",
+"art": "arzt",
+"haus": "G484",
+"viertel": "Nordvorstadt",
+"x": 1187.0,
+"y": 1005.2,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A30",
+"art": "arzt",
+"haus": "G1029",
+"viertel": "Nordvorstadt",
+"x": 788.8,
+"y": 613.1,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A31",
+"art": "arzt",
+"haus": "G3186",
+"viertel": "Ostvorstadt",
+"x": 1974.2,
+"y": 1640.0,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A32",
+"art": "arzt",
+"haus": "G3152",
+"viertel": "Ostvorstadt",
+"x": 1817.2,
+"y": 1974.0,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A33",
+"art": "arzt",
+"haus": "G3181",
+"viertel": "Ostvorstadt",
+"x": 1956.8,
+"y": 1498.2,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A34",
+"art": "arzt",
+"haus": "G3144",
+"viertel": "Ostvorstadt",
+"x": 1779.7,
+"y": 1473.1,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A35",
+"art": "arzt",
+"haus": "G3246",
+"viertel": "Ostvorstadt",
+"x": 2054.5,
+"y": 1748.5,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A36",
+"art": "arzt",
+"haus": "G3057",
+"viertel": "Ostvorstadt",
+"x": 1857.6,
+"y": 1394.9,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A37",
+"art": "arzt",
+"haus": "G3278",
+"viertel": "Ostvorstadt",
+"x": 2126.2,
+"y": 1660.0,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A38",
+"art": "arzt",
+"haus": "G3081",
+"viertel": "Ostvorstadt",
+"x": 1850.1,
+"y": 1267.0,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A39",
+"art": "arzt",
+"haus": "G900061",
+"viertel": "Bahnhofsviertel",
+"x": 1529.1,
+"y": 1242.0,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A40",
+"art": "arzt",
+"haus": "G900079",
+"viertel": "Bahnhofsviertel",
+"x": 734.8,
+"y": 1469.7,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A41",
+"art": "arzt",
+"haus": "G900248",
+"viertel": "Bahnhofsviertel",
+"x": 1300.5,
+"y": 1276.8,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A42",
+"art": "arzt",
+"haus": "G900016",
+"viertel": "Bahnhofsviertel",
+"x": 1187.0,
+"y": 1259.2,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A43",
+"art": "arzt",
+"haus": "G900106",
+"viertel": "Bahnhofsviertel",
+"x": 887.3,
+"y": 1342.2,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A44",
+"art": "arzt",
+"haus": "G1204",
+"viertel": "Hafenvorstadt mit der Meile",
+"x": 446.0,
+"y": 1578.4,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A45",
+"art": "arzt",
+"haus": "G1155",
+"viertel": "Hafenvorstadt mit der Meile",
+"x": 197.8,
+"y": 1589.6,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "A46",
+"art": "arzt",
+"haus": "G1216",
+"viertel": "Hafenvorstadt mit der Meile",
+"x": 564.3,
+"y": 1507.9,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "P01",
+"art": "poliklinik",
+"haus": null,
+"viertel": "Nordvorstadt",
+"x": 1506.3,
+"y": 569.4,
+"ort": "Gesundheitszentrum (ehemalige Poliklinik) an der Zufahrt des Krankenhauses (Plattenstraße, Krankenhausseite)",
+"geschoss": 0,
+"aerzte": 5,
+"aerzte_art": "angestellt, Fachrichtungen offen (Potsdam 2001: 23 Ärzte aus elf Fachrichtungen)"
+},
+{
+"id": "Z01",
+"art": "zahnarzt",
+"haus": "T2812_3",
+"viertel": "Platte Ost",
+"x": 1324.8,
+"y": 331.8,
+"ort": "Ärztehaus an der Ladenzeile",
+"geschoss": 1
+},
+{
+"id": "Z02",
+"art": "zahnarzt",
+"haus": "T2812_4",
+"viertel": "Platte Ost",
+"x": 1324.8,
+"y": 374.8,
+"ort": "Ärztehaus an der Ladenzeile",
+"geschoss": 1
+},
+{
+"id": "Z03",
+"art": "zahnarzt",
+"haus": "T2812_4",
+"viertel": "Platte Ost",
+"x": 1324.8,
+"y": 374.8,
+"ort": "Ärztehaus an der Ladenzeile",
+"geschoss": 1
+},
+{
+"id": "Z04",
+"art": "zahnarzt",
+"haus": "T2812_4",
+"viertel": "Platte Ost",
+"x": 1324.8,
+"y": 374.8,
+"ort": "Ärztehaus an der Ladenzeile",
+"geschoss": 1
+},
+{
+"id": "Z05",
+"art": "zahnarzt",
+"haus": "L1758_4",
+"viertel": "Platte West",
+"x": 953.6,
+"y": 301.2,
+"ort": "Ärztehaus an der Ladenzeile",
+"geschoss": 1
+},
+{
+"id": "Z06",
+"art": "zahnarzt",
+"haus": "L1758_4",
+"viertel": "Platte West",
+"x": 953.6,
+"y": 301.2,
+"ort": "Ärztehaus an der Ladenzeile",
+"geschoss": 1
+},
+{
+"id": "Z07",
+"art": "zahnarzt",
+"haus": "G1886",
+"viertel": "Altstadt",
+"x": 889.9,
+"y": 1701.3,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z08",
+"art": "zahnarzt",
+"haus": "G2139",
+"viertel": "Altstadt",
+"x": 1428.5,
+"y": 1828.7,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z09",
+"art": "zahnarzt",
+"haus": "G2466",
+"viertel": "Altstadt",
+"x": 1162.7,
+"y": 1826.5,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z10",
+"art": "zahnarzt",
+"haus": "G2526",
+"viertel": "Altstadt",
+"x": 1398.0,
+"y": 1692.5,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z11",
+"art": "zahnarzt",
+"haus": "G425",
+"viertel": "Altstadt",
+"x": 1230.1,
+"y": 1506.5,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z12",
+"art": "zahnarzt",
+"haus": "G380",
+"viertel": "Altstadt",
+"x": 1174.8,
+"y": 1599.7,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z13",
+"art": "zahnarzt",
+"haus": "G1842",
+"viertel": "Altstadt",
+"x": 922.4,
+"y": 1561.3,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z14",
+"art": "zahnarzt",
+"haus": "G861",
+"viertel": "Altstadt",
+"x": 1033.6,
+"y": 1635.5,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z15",
+"art": "zahnarzt",
+"haus": "G571",
+"viertel": "Nordvorstadt",
+"x": 1609.5,
+"y": 647.6,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z16",
+"art": "zahnarzt",
+"haus": "G1616",
+"viertel": "Nordvorstadt",
+"x": 916.5,
+"y": 593.9,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z17",
+"art": "zahnarzt",
+"haus": "G1470",
+"viertel": "Nordvorstadt",
+"x": 465.9,
+"y": 876.0,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z18",
+"art": "zahnarzt",
+"haus": "G630",
+"viertel": "Nordvorstadt",
+"x": 1760.1,
+"y": 781.1,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z19",
+"art": "zahnarzt",
+"haus": "G1740",
+"viertel": "Nordvorstadt",
+"x": 966.6,
+"y": 660.2,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z20",
+"art": "zahnarzt",
+"haus": "G1344",
+"viertel": "Nordvorstadt",
+"x": 213.3,
+"y": 657.0,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z21",
+"art": "zahnarzt",
+"haus": "G1543",
+"viertel": "Nordvorstadt",
+"x": 268.4,
+"y": 916.2,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z22",
+"art": "zahnarzt",
+"haus": "G2865",
+"viertel": "Nordvorstadt",
+"x": 1454.9,
+"y": 901.6,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z23",
+"art": "zahnarzt",
+"haus": "G1664",
+"viertel": "Nordvorstadt",
+"x": 1061.3,
+"y": 875.8,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z24",
+"art": "zahnarzt",
+"haus": "G1629",
+"viertel": "Nordvorstadt",
+"x": 1163.0,
+"y": 1024.1,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z25",
+"art": "zahnarzt",
+"haus": "G1405",
+"viertel": "Nordvorstadt",
+"x": 96.7,
+"y": 797.5,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z26",
+"art": "zahnarzt",
+"haus": "G513",
+"viertel": "Nordvorstadt",
+"x": 1238.7,
+"y": 893.3,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z27",
+"art": "zahnarzt",
+"haus": "G552",
+"viertel": "Nordvorstadt",
+"x": 1285.4,
+"y": 665.8,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z28",
+"art": "zahnarzt",
+"haus": "G477",
+"viertel": "Nordvorstadt",
+"x": 1355.5,
+"y": 970.2,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z29",
+"art": "zahnarzt",
+"haus": "G1952",
+"viertel": "Nordvorstadt",
+"x": 1163.0,
+"y": 631.2,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z30",
+"art": "zahnarzt",
+"haus": "G639",
+"viertel": "Nordvorstadt",
+"x": 13.5,
+"y": 1028.5,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z31",
+"art": "zahnarzt",
+"haus": "G2774",
+"viertel": "Nordvorstadt",
+"x": 1362.8,
+"y": 765.6,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z32",
+"art": "zahnarzt",
+"haus": "G2750",
+"viertel": "Nordvorstadt",
+"x": 1676.3,
+"y": 811.0,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z33",
+"art": "zahnarzt",
+"haus": "G1037",
+"viertel": "Nordvorstadt",
+"x": 835.5,
+"y": 570.0,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z34",
+"art": "zahnarzt",
+"haus": "G1387",
+"viertel": "Nordvorstadt",
+"x": 266.0,
+"y": 737.7,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z35",
+"art": "zahnarzt",
+"haus": "G3171",
+"viertel": "Ostvorstadt",
+"x": 2054.5,
+"y": 1501.7,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z36",
+"art": "zahnarzt",
+"haus": "G3228",
+"viertel": "Ostvorstadt",
+"x": 1943.2,
+"y": 1746.7,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z37",
+"art": "zahnarzt",
+"haus": "G3069",
+"viertel": "Ostvorstadt",
+"x": 1846.8,
+"y": 1331.2,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z38",
+"art": "zahnarzt",
+"haus": "G3167",
+"viertel": "Ostvorstadt",
+"x": 1974.2,
+"y": 1529.2,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z39",
+"art": "zahnarzt",
+"haus": "G3277",
+"viertel": "Ostvorstadt",
+"x": 2142.4,
+"y": 1690.9,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z40",
+"art": "zahnarzt",
+"haus": "G2231",
+"viertel": "Ostvorstadt",
+"x": 1736.8,
+"y": 1974.0,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z41",
+"art": "zahnarzt",
+"haus": "G3023",
+"viertel": "Ostvorstadt",
+"x": 1845.3,
+"y": 1545.9,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z42",
+"art": "zahnarzt",
+"haus": "G2888",
+"viertel": "Ostvorstadt",
+"x": 1666.3,
+"y": 1310.8,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z43",
+"art": "zahnarzt",
+"haus": "G2913",
+"viertel": "Ostvorstadt",
+"x": 1974.2,
+"y": 1974.0,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z44",
+"art": "zahnarzt",
+"haus": "G900012",
+"viertel": "Bahnhofsviertel",
+"x": 1249.4,
+"y": 1295.7,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z45",
+"art": "zahnarzt",
+"haus": "G900080",
+"viertel": "Bahnhofsviertel",
+"x": 916.1,
+"y": 1345.1,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z46",
+"art": "zahnarzt",
+"haus": "G900122",
+"viertel": "Bahnhofsviertel",
+"x": 785.4,
+"y": 1284.2,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z47",
+"art": "zahnarzt",
+"haus": "G900211",
+"viertel": "Bahnhofsviertel",
+"x": 1424.4,
+"y": 1269.0,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z48",
+"art": "zahnarzt",
+"haus": "G900151",
+"viertel": "Bahnhofsviertel",
+"x": 867.6,
+"y": 1155.6,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z49",
+"art": "zahnarzt",
+"haus": "G1604",
+"viertel": "Hafenvorstadt mit der Meile",
+"x": 471.3,
+"y": 1671.3,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z50",
+"art": "zahnarzt",
+"haus": "G1550",
+"viertel": "Hafenvorstadt mit der Meile",
+"x": 23.4,
+"y": 1563.3,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z51",
+"art": "zahnarzt",
+"haus": "G686",
+"viertel": "Hafenvorstadt mit der Meile",
+"x": 260.1,
+"y": 1654.1,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "Z52",
+"art": "zahnarzt",
+"haus": "G1213",
+"viertel": "Hafenvorstadt mit der Meile",
+"x": 613.4,
+"y": 1502.7,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F01",
+"art": "facharzt",
+"haus": "T2812_4",
+"viertel": "Platte Ost",
+"x": 1324.8,
+"y": 374.8,
+"ort": "Ärztehaus an der Ladenzeile",
+"geschoss": 1
+},
+{
+"id": "F02",
+"art": "facharzt",
+"haus": "L2812_1",
+"viertel": "Platte Ost",
+"x": 1368.8,
+"y": 352.1,
+"ort": "Ärztehaus an der Ladenzeile",
+"geschoss": 1
+},
+{
+"id": "F03",
+"art": "facharzt",
+"haus": "L2812_1",
+"viertel": "Platte Ost",
+"x": 1368.8,
+"y": 352.1,
+"ort": "Ärztehaus an der Ladenzeile",
+"geschoss": 1
+},
+{
+"id": "F04",
+"art": "facharzt",
+"haus": "L1758_1",
+"viertel": "Platte West",
+"x": 922.9,
+"y": 340.6,
+"ort": "Ärztehaus an der Ladenzeile",
+"geschoss": 1
+},
+{
+"id": "F05",
+"art": "facharzt",
+"haus": "L1758_1",
+"viertel": "Platte West",
+"x": 922.9,
+"y": 340.6,
+"ort": "Ärztehaus an der Ladenzeile",
+"geschoss": 1
+},
+{
+"id": "F06",
+"art": "facharzt",
+"haus": "G2385",
+"viertel": "Altstadt",
+"x": 1291.5,
+"y": 1725.8,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F07",
+"art": "facharzt",
+"haus": "G377",
+"viertel": "Altstadt",
+"x": 1176.0,
+"y": 1573.9,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F08",
+"art": "facharzt",
+"haus": "G2089",
+"viertel": "Altstadt",
+"x": 1358.7,
+"y": 1944.3,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F09",
+"art": "facharzt",
+"haus": "G203",
+"viertel": "Altstadt",
+"x": 1071.5,
+"y": 1891.0,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F10",
+"art": "facharzt",
+"haus": "G169",
+"viertel": "Altstadt",
+"x": 956.0,
+"y": 1946.2,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F11",
+"art": "facharzt",
+"haus": "G2031",
+"viertel": "Altstadt",
+"x": 1191.5,
+"y": 1890.0,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F12",
+"art": "facharzt",
+"haus": "G2471",
+"viertel": "Altstadt",
+"x": 1191.5,
+"y": 1792.9,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F13",
+"art": "facharzt",
+"haus": "G2011",
+"viertel": "Altstadt",
+"x": 1153.3,
+"y": 1898.6,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F14",
+"art": "facharzt",
+"haus": "G2166",
+"viertel": "Altstadt",
+"x": 1469.7,
+"y": 1714.3,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F15",
+"art": "facharzt",
+"haus": "G2117",
+"viertel": "Altstadt",
+"x": 1459.0,
+"y": 1868.7,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F16",
+"art": "facharzt",
+"haus": "G137",
+"viertel": "Altstadt",
+"x": 890.4,
+"y": 1875.4,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F17",
+"art": "facharzt",
+"haus": "G1962",
+"viertel": "Altstadt",
+"x": 1098.3,
+"y": 1545.6,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F18",
+"art": "facharzt",
+"haus": "G2046",
+"viertel": "Altstadt",
+"x": 1227.1,
+"y": 1944.1,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F19",
+"art": "facharzt",
+"haus": "G846",
+"viertel": "Altstadt",
+"x": 1088.6,
+"y": 1628.0,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F20",
+"art": "facharzt",
+"haus": "G2565",
+"viertel": "Altstadt",
+"x": 1296.2,
+"y": 1638.4,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F21",
+"art": "facharzt",
+"haus": "G2005",
+"viertel": "Altstadt",
+"x": 1152.1,
+"y": 1851.3,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F22",
+"art": "facharzt",
+"haus": "G322",
+"viertel": "Altstadt",
+"x": 1228.3,
+"y": 1633.1,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F23",
+"art": "facharzt",
+"haus": "G866",
+"viertel": "Altstadt",
+"x": 992.0,
+"y": 1634.0,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F24",
+"art": "facharzt",
+"haus": "G2831",
+"viertel": "Nordvorstadt",
+"x": 1761.5,
+"y": 894.4,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F25",
+"art": "facharzt",
+"haus": "G1764",
+"viertel": "Nordvorstadt",
+"x": 932.8,
+"y": 932.3,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F26",
+"art": "facharzt",
+"haus": "G1434",
+"viertel": "Nordvorstadt",
+"x": 481.6,
+"y": 747.7,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F27",
+"art": "facharzt",
+"haus": "G671",
+"viertel": "Nordvorstadt",
+"x": 265.1,
+"y": 1038.2,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F28",
+"art": "facharzt",
+"haus": "G1527",
+"viertel": "Nordvorstadt",
+"x": 49.3,
+"y": 793.2,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F29",
+"art": "facharzt",
+"haus": "G1727",
+"viertel": "Nordvorstadt",
+"x": 1054.1,
+"y": 718.1,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F30",
+"art": "facharzt",
+"haus": "G2832",
+"viertel": "Nordvorstadt",
+"x": 1778.1,
+"y": 873.7,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F31",
+"art": "facharzt",
+"haus": "G1391",
+"viertel": "Nordvorstadt",
+"x": 195.5,
+"y": 711.6,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F32",
+"art": "facharzt",
+"haus": "G653",
+"viertel": "Nordvorstadt",
+"x": 160.4,
+"y": 978.7,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F33",
+"art": "facharzt",
+"haus": "G494",
+"viertel": "Nordvorstadt",
+"x": 1187.0,
+"y": 935.9,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F34",
+"art": "facharzt",
+"haus": "G2821",
+"viertel": "Nordvorstadt",
+"x": 1745.2,
+"y": 827.2,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F35",
+"art": "facharzt",
+"haus": "G1647",
+"viertel": "Nordvorstadt",
+"x": 1014.4,
+"y": 922.9,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F36",
+"art": "facharzt",
+"haus": "G1326",
+"viertel": "Nordvorstadt",
+"x": 290.5,
+"y": 914.8,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F37",
+"art": "facharzt",
+"haus": "G1358",
+"viertel": "Nordvorstadt",
+"x": 13.5,
+"y": 672.7,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F38",
+"art": "facharzt",
+"haus": "G517",
+"viertel": "Nordvorstadt",
+"x": 1290.8,
+"y": 805.4,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F39",
+"art": "facharzt",
+"haus": "G1059",
+"viertel": "Nordvorstadt",
+"x": 643.0,
+"y": 570.0,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F40",
+"art": "facharzt",
+"haus": "G1379",
+"viertel": "Nordvorstadt",
+"x": 248.4,
+"y": 769.4,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F41",
+"art": "facharzt",
+"haus": "G1646",
+"viertel": "Nordvorstadt",
+"x": 1023.1,
+"y": 899.5,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F42",
+"art": "facharzt",
+"haus": "G563",
+"viertel": "Nordvorstadt",
+"x": 1335.2,
+"y": 570.0,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F43",
+"art": "facharzt",
+"haus": "G3251",
+"viertel": "Ostvorstadt",
+"x": 2037.0,
+"y": 1660.0,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F44",
+"art": "facharzt",
+"haus": "G2890",
+"viertel": "Ostvorstadt",
+"x": 1680.2,
+"y": 1278.1,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F45",
+"art": "facharzt",
+"haus": "G2257",
+"viertel": "Ostvorstadt",
+"x": 1725.0,
+"y": 1686.4,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F46",
+"art": "facharzt",
+"haus": "G2942",
+"viertel": "Ostvorstadt",
+"x": 1931.8,
+"y": 1822.2,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F47",
+"art": "facharzt",
+"haus": "G3028",
+"viertel": "Ostvorstadt",
+"x": 1728.6,
+"y": 1429.2,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F48",
+"art": "facharzt",
+"haus": "G2934",
+"viertel": "Ostvorstadt",
+"x": 1908.8,
+"y": 1974.0,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F49",
+"art": "facharzt",
+"haus": "G2945",
+"viertel": "Ostvorstadt",
+"x": 1897.2,
+"y": 1872.1,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F50",
+"art": "facharzt",
+"haus": "G2957",
+"viertel": "Ostvorstadt",
+"x": 1886.2,
+"y": 1849.9,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F51",
+"art": "facharzt",
+"haus": "G3136",
+"viertel": "Ostvorstadt",
+"x": 1785.2,
+"y": 1206.8,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F52",
+"art": "facharzt",
+"haus": "G900036",
+"viertel": "Bahnhofsviertel",
+"x": 1326.6,
+"y": 1111.8,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F53",
+"art": "facharzt",
+"haus": "G900203",
+"viertel": "Bahnhofsviertel",
+"x": 1395.0,
+"y": 1352.7,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F54",
+"art": "facharzt",
+"haus": "G900190",
+"viertel": "Bahnhofsviertel",
+"x": 1075.5,
+"y": 1194.1,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F55",
+"art": "facharzt",
+"haus": "G900117",
+"viertel": "Bahnhofsviertel",
+"x": 814.8,
+"y": 1226.8,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F56",
+"art": "facharzt",
+"haus": "G900121",
+"viertel": "Bahnhofsviertel",
+"x": 796.4,
+"y": 1111.8,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F57",
+"art": "facharzt",
+"haus": "G1602",
+"viertel": "Hafenvorstadt mit der Meile",
+"x": 501.5,
+"y": 1708.6,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F58",
+"art": "facharzt",
+"haus": "G1546",
+"viertel": "Hafenvorstadt mit der Meile",
+"x": 38.9,
+"y": 1618.6,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F59",
+"art": "facharzt",
+"haus": "G709",
+"viertel": "Hafenvorstadt mit der Meile",
+"x": 345.3,
+"y": 1699.7,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+},
+{
+"id": "F60",
+"art": "facharzt",
+"haus": "G1575",
+"viertel": "Hafenvorstadt mit der Meile",
+"x": 344.6,
+"y": 1608.8,
+"ort": "Praxis im 1. Obergeschoss",
+"geschoss": 1
+}
+]
+}

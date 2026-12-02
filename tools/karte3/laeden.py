@@ -118,6 +118,193 @@ def namen_vergeben(LL):
         for n in VORSCHLAG.get(l['art'], []):
             if n not in vergeben: l.update(name=n, name_quelle='Vorschlag 17.11., 23:5x (Platzhalter)'); vergeben.add(n); break
 
+# AUSBAU-D Anfang (Spur D Stadtdesign, 29.11.2026; Fassung 2 nach dem zweiten Prüfer 16:4x): Versorgung nach Bewohnern, Zentrum und Wegen – Banken, Post (D2), Läden (D3)
+# Zahl: ganze Stadt = Bewohner ÷ Einwohner je Stelle (Quelle in der Tabelle), gerundet für die ganze Stadt (Prüfer 10); davon ein Anteil im Kern (Altstadt um den Markt,
+# SB10 „Dichte fällt vom Zentrum“), der Rest nach Bewohnern auf die Wohnviertel (größte Reste), in der Platte höchstens eine Stelle je Art (Dienstleistungszentrum).
+# Lage: Kern – nächst dem Markt; Viertel – nur an Haupt-, Sammel- oder Schnellstraße, um Markt und Meile oder im Bahnhofsviertel (SB10 „Läden an Hauptstraßen“, Prüfer 1),
+# darunter gierig die Stelle, die den mit Bewohnern gewichteten Luftlinien-Weg am stärksten verkürzt (eigene Wahl WD11); Abstände am gesetzten Punkt (Prüfer 4).
+# Nur Grundstücke mit Wohnhaus (wohnhaus_grund, eingefroren), damit kein leeres Grundstück ein Haus bekommt; Platte im Erdgeschoss bis 20 m an einem Riegel.
+# Namen: nur Ketten mit beschlossenem Namen, die an kein Viertel gebunden sind (Schweinspart), sonst Platzhalter in eckigen Klammern (CLAUDE.md 10).
+BEWOHNER_D = 'art/karte3/versorgung-nachfrage.json'
+# AUSBAU-D Lauf 6 (N10, Bauzettel docs/plan/bauzettel-maerkte-flaeche-ab.md; Rundgang-Prüfer Lauf 6, Befund 2): ein Lebensmittelmarkt braucht ein Erdgeschoss ab 500 m² brutto
+# (Supermarkt ab 400 m² Verkaufsfläche, WD15; rund 80 % des Grundrisses als Verkaufsfläche – eigene Wahl WD51). Gemessen am Vorderhaus des Grundstücks (eingefroren, flaeche_d.py).
+FLAECHE_D = 'art/karte3/versorgung-flaeche-d.json'
+MIN_EG_D = {'supermarkt': 500, 'discounter': 500}
+VERSORGUNG_D = [   # (Paket, Art, Gruppe gleicher Arten, Einwohner je Stelle, Anteil im Kern, Mindestabstand gleicher Art in m, Quelle)
+ # Lauf 6 (N11b, zweiter Prüfer N11 Befund 4): Märkte zuerst – sie brauchen die großen Häuser (ab 500 m², WD51); vorher verdrängte eine verschobene Sparkasse den einzigen passenden Markt (WD54)
+ ('D3', 'supermarkt', ('supermarkt', 'discounter', 'kaufhalle'), 3400, 0.0, 200, 'Rostock-Südstadt: 5 Kaufhallen für 17 000 EW = 1 je 3 400 (Magisterarbeit Südstadt 2002; Plattenbaugebiet – für die Gründerzeit übertragen, eigene Wahl); Hauptlage: Haupt-, Sammelstraße oder Eckhaus an der Einmündung (WD33, Fassung 7b) – die Adresse ist die Straße der Tür (Lauf 6, N7)'),
+ ('D2', 'bank', ('bank',), 2455, 0.2, 50, 'Bankstellen neue Länder 2000: 2 455 EW je Bankstelle (Bundesbank, Bankstellenbericht 2000, S. 6; 1996 eher mehr); Kern 20 % (eigene Wahl, SB10)'),
+ ('D2', 'post', ('post',), 6833, 0.0, 300, 'Planziel der Post Ende 1996: 12 000 Filialen = 1 je 6 833 EW (BT-Drs. 13/6556); die 17 000 von 1996 enthalten die vielen Landposten (Prüfer 7)'),
+ # Fachhandel (Fassung 3 nach dem zweiten Prüfer D3–D5): Einwohner je Geschäft aus der Handels- und Gaststättenzählung 1993 ohne Umrechnung (die Zahl enthält Abfluss und Zufluss schon);
+ # Bekleidung und Schuhe sind zentrenrelevant – alle neuen im Kern (Innenstadt um den Markt). Getränke (nur Westquelle) gestrichen.
+ ('D3', 'schuhe', ('schuhe',), 7100, 0.8, 50, 'Schuhe und Lederwaren Brandenburg 1993: 357 = 1 je rund 7 100 EW (HGZ 93, Tab. 3.1); volle Dichte wie Bekleidung (Lauf 3, WD26); zentrenrelevant – wie Bekleidung (80 % im Kern, WD29); vor der Bekleidung gesetzt, damit die Fußgängerzone gemischt wird (Fassung 7b, WD37)'),
+ ('D3', 'klamotten', ('klamotten',), 2130, 0.8, 50, 'Bekleidung Brandenburg 1993: 1 190 Arbeitsstätten = 1 je rund 2 130 EW (HGZ 93, Tab. 3.1); volle Dichte seit Lauf 3 – Kundschaft aus dem Umland (Antwort d des Projektinhabers, daten/wirtschaft.json umland_d, WD26); zentrenrelevant – 80 % im Kern, dort ohne Mindestabstand (Antwort c), erst Fußgängerzone und Markt, dann Haupt- und Sammelstraßen, Gassen zuletzt (Fassung 7, Rundgang Lauf 4, WD33); 20 % an die Hauptstraßen der Vorstädte (WD29)'),
+ ('D3', 'drogerie', ('drogerie',), 13000, 0.0, 150, 'Drogerieartikel Brandenburg 1993: 195 = 1 je rund 13 000 EW (HGZ-1/93 „Unternehmen“, Tab. 3.1, Spalte Arbeitsstätten nach dem Zweig des Unternehmens)'),
+ ('D3', 'apotheke', ('apotheke',), 5000, 0.0, 150, 'Rostock 1997: 0,2 Apotheken je 1 000 EW = 1 je 5 000 (Sozialatlas Rostock, Karte II.3.3)'),
+ # Lauf 2 (D6b, Bauzettel docs/plan/bauzettel-wohngebiet-ab.md) – angehängt, damit alle Stellen von D2/D3 und ihre Kennungen gleich bleiben.
+ ('D6', 'reisebuero', ('reisebuero',), 6100, 0.3, 150, 'Nationalatlas BRD Bd. 10, S. 124–127 (IfL, um 1999/2000): „etwa 6100 Einwohner auf ein Reisebüro“ in beiden Teilen Deutschlands; keine amtliche Statistik; 30 % im Kern, ein Reisebüro für beide Plattenviertel (WD30)'),
+ # Einwohner je Stelle None = nur Grundausstattung des Wohngebietszentrums: je Plattenviertel mindestens eine Stelle (WGZ_PLATTE_D), sonst keine neue.
+ ('D6', 'post', ('post',), None, 0.0, 300, 'Wohngebietszentrum der Platte: Wohnkomplex für etwa 6 000 Menschen mit „Kaufhalle oder sogenannte Dienstleistungswürfel“ (MieterEcho 2018); Post im Würfel eigene Wahl WD24'),
+ ('D6', 'baeckerei', ('baeckerei',), None, 0.0, 300, 'Wohngebietszentrum der Platte (MieterEcho 2018); Bäcker im Würfel eigene Wahl WD24'),
+ ('D6', 'fleischer', ('fleischer',), None, 0.0, 100, 'Wohngebietszentrum der Platte (MieterEcho 2018); Fleischer im Würfel eigene Wahl WD24'),
+ ('D6', 'kneipe', ('kneipe',), None, 0.0, 50, 'Wohngebietszentrum der Platte (MieterEcho 2018); Gaststätte im Würfel eigene Wahl WD24'),
+ # Lauf 3 (Antwort f des Projektinhabers, Bauzettel docs/plan/bauzettel-antworten-ab.md): Eckläden – kleine Lebensmittelläden an Ecken von Wohnstraßen, nur im Altbau.
+ # Abstand 150 m zu jedem Lebensmittelladen (Gruppe), Zahl 1 je 4 000 Bewohner der Altbau-Wohnviertel (eigene Wahl WD27).
+ ('D6', 'eckladen', ('eckladen', 'supermarkt', 'discounter', 'kaufhalle', 'spaeti', 'baeckerei', 'fleischer'), 4000, 0.0, 150, 'Vorbild Konsum/HO-Verkaufsstelle: DDR-Durchschnitt 70 m² (IWH, Wirtschaft im Wandel 4/1998, S. 8, Fn. 5); 1989 rund 52 000 HO- und Konsum-Verkaufseinrichtungen mit 13 500 Gaststätten (Stat. Bundesamt, Sonderreihe DDR, Heft 21, S. 7–8); 1 je 4 000 im Jahr 1996 eigene Wahl WD27'),
+ # AUSBAU-D Anfang (Lauf 5, 30.11.2026, Nachtauftrag 00:31; Bauzettel docs/plan/bauzettel-fachhandel-ab.md): Fleischer nach Dichte – angehängt, damit alle früheren Stellen und Kennungen gleich bleiben (LD14).
+ # Bäcker bleiben 13 (Goldene Kruste, 13 Filialen, Monopol – Ladenliste v1, Entscheidung des Projektinhabers); Optiker und Buchläden passen schon (pruef_versorgung).
+ ('D7', 'fleischer', ('fleischer',), 3700, 0.0, 150, '22 100 Meisterbetriebe des Fleischerhandwerks 1996 = 1 je rund 3 700 EW (Bund, ohne Filialen; heimischelandwirtschaft.de ohne eigene Quellenangabe – schwache Quelle); Untergrenze 1 je 5 570 (Einzelhandel mit Fleisch Brandenburg 1993, HGZ-3/93 Tab. 3.1, ohne Handwerk); Lage wie Fachhandel, 150 m gleicher Art (eigene Wahl WD38)'),
+ # Lauf 5, N6 (Bauzettel docs/plan/bauzettel-fachhandel2-ab.md, WD48, Fassung 9b nach dem zweiten Prüfer): nur die Drogerie nach der Landdichte (HGZ-3/93, eigener Schwerpunkt);
+ # Elektro und Getränke zurückgenommen – ihre Zahl hätte der Kern bestimmt (Rückrechnung wie WD9), Getränke landeten in Altstadt-Gassen
+ ('D8', 'drogerie', ('drogerie',), 9039, 0.0, 150, 'Drogerie nach eigenem Schwerpunkt Brandenburg 1993: 281 = 1 je 9 039 (HGZ-3/93 „Arbeitsstätten“, Tab. 3.1, WZ 52.33.2; die D3-Zeile nutzt HGZ-1/93 „Unternehmen“: 195 = 1 je 13 000); der Kern trüge rund 18 (nur Gegenprobe, WD48)'),
+ # AUSBAU-D Ende
+]
+STADT_DECKEL_D = {}   # Lauf 5 (N6): Deckel aus dem Kern – seit Fassung 9b leer (Rückrechnung, zweiter Prüfer N6-7); Mechanik bleibt für künftige Wahlen des Projektinhabers
+ECKLADEN_GRUPPE_D, ECKLADEN_ABST_D = next((g_, a_) for _p, a, g_, _j, _k, a_, _q in VERSORGUNG_D if a == 'eckladen')   # Lauf 5: Gruppe und Abstand der Eckläden (eine Stelle, L23)
+PAKETE_D = ('D2', 'D3', 'D6', 'D7', 'D8')  # welche Pakete der Spur D gebaut sind (D7: Lauf 5, Fleischer; D8: Lauf 5, N6)
+WOHNVIERTEL_D = ('Platte Ost', 'Platte West', 'Altstadt', 'Nordvorstadt', 'Ostvorstadt', 'Bahnhofsviertel', 'Hafenvorstadt mit der Meile')   # Platte zuerst (Dienstleistungszentrum), dann der Kern
+KERN_D = 'Altstadt'                  # Kern der Stadt (Markt mit Rathaus); SB10
+KERN_BANK_D = ('geschaeftsbank', 'geschaeftsbank', 'geschaeftsbank', 'genossenschaft', 'geschaeftsbank', 'geschaeftsbank')   # Großbanken und Hauptstelle der Genossenschaftsbank am Markt (WD13)
+KETTE_BANK_ABST_D = 250   # Lauf 6 (N11): Mindestabstand zweier Filialen der Sparkasse (eigene Wahl WD53; vorher 156 m an derselben Sammelstraße)
+VORSTADT_BANK_D = ('sparkasse', 'sparkasse', 'genossenschaft')   # in den Vorstädten 2 : 1 – Sparkasse mit dem dichtesten Netz (WD7; Lauf 4 an der Bankstellenstatistik 2000 der neuen Länder geprüft)
+POST_BANK_ABSTAND_D = 60             # Post nicht Wand an Wand mit einer Bank (Prüfer 3; eigene Wahl) – außer in der Platte: Dienstleistungszentrum mit Post und Sparkasse unter einem Dach
+ECKE_D = ()                          # Fassung 3: auch Lebensmittelmärkte nicht an Ecken von Wohnstraßen – dort passt kein Markt ab 400 m² ins Erdgeschoss (zweiter Prüfer D3 A1)
+NICHT_GESETZT_D = []                 # Stellen, für die kein Platz war (Ausgabe in laeden.json → nicht_gesetzt_d)
+PLATZHALTER_D = {'bank': '[Bank %d]', 'post': '[Postamt %d]', 'supermarkt': '[Supermarkt %d]', 'klamotten': '[Bekleidung %d]', 'schuhe': '[Schuhe %d]', 'drogerie': '[Drogerie %d]',
+                 'getraenke': '[Getränke %d]', 'apotheke': '[Apotheke %d]',
+                 'reisebuero': '[Reisebüro %d]', 'baeckerei': '[Bäckerei %d]', 'fleischer': '[Fleischer %d]', 'kneipe': '[Gaststätte %d]',   # Lauf 2 (D6b)
+                 'eckladen': '[Eckladen %d]',   # Lauf 3 (f)
+                 'elektro': '[Elektro %d]'}     # Lauf 5 (N6)
+# Lauf 3 (f): Altbau-Wohnviertel für Eckläden stehen in pruef_laeden.ECKLADEN_VIERTEL_D (eine Liste für Generator und Prüfung, Prüfer Lauf 3 Befund 13)
+DECKEL_D = {'klamotten': {'Platte Ost': 0, 'Platte West': 0, 'Bahnhofsviertel': 0}, 'schuhe': {'Platte Ost': 0, 'Platte West': 0, 'Bahnhofsviertel': 0},
+            'reisebuero': {'Platte Ost': 1, 'Platte West': 0}}   # Fassung 6: keine Bekleidung in Platte/Bahnhofsviertel; ein Reisebüro für beide Plattenviertel (WD29, WD30)
+
+
+def verteile_d(gesamt, gewicht, deckel):
+    """gesamt Stellen nach Gewicht auf die Schlüssel, höchstens deckel[k] je Schlüssel. Fassung 7b (zweiter Prüfer Fassung 7, Befund 5): erst die Schlüssel, deren Anteil
+    den Deckel erreicht, auf den Deckel setzen (wiederholt), dann den Rest einmal nach größten Resten verteilen (vorher zweimal gerundet: Ostvorstadt 7 statt 6 Banken)."""
+    n = {k: 0 for k in gewicht}; offen = dict(gewicht); rest = gesamt
+    while offen and sum(offen.values()) > 0:
+        s_ = sum(offen.values()); voll = [k for k in offen if rest * offen[k] / s_ >= deckel.get(k, 10 ** 6)]
+        if not voll: break
+        for k in voll: n[k] = deckel[k]; rest -= deckel[k]; offen.pop(k)
+    if offen and rest > 0 and sum(offen.values()) > 0:
+        s_ = sum(offen.values()); roh = {k: rest * w / s_ for k, w in offen.items()}
+        for k in offen: n[k] = int(roh[k])
+        for k in sorted(offen, key=lambda k: (-(roh[k] - int(roh[k])), k))[:rest - sum(int(roh[k]) for k in offen)]: n[k] += 1
+    return n
+
+
+def versorgung_d(LL, ziel, frei_kand, setze, neu, G, GP, BP, D, e, wert, klasse, frontpunkt, orte, ST):
+    import numpy as np
+    NF = json.load(open(BEWOHNER_D)); WG = set(NF['wohnhaus_grund'])
+    EG_ = {int(g): f for g, f in json.load(open(FLAECHE_D))['vorderhaus_m2'].items()}            # Lauf 6 (N10)
+    eg_ok = lambda i: EG_.get(i, 0.0) >= MIN_EG_D.get(art, 0)
+    nach = collections.defaultdict(list)
+    for x, y, b, v in NF['haeuser']: nach[v].append((x, y, b))
+    bew = {v: sum(b for _, _, b in nach[v]) for v in WOHNVIERTEL_D}; bew_ges = sum(b for _, _, b, _ in NF['haeuser'])
+    markt = orte['Markt mit Rathaus']; zentren = [markt, orte['Meile (Kneipen)']]
+    for l in LL:                                                               # Gruppe der Banken des Bestands (Prüfer 17)
+        if l['art'] == 'bank': l['gruppe'] = 'sparkasse' if l.get('name') == 'Schweinspart' else 'geschaeftsbank'
+    nr = collections.Counter(); nr['post'] = sum(1 for l in LL if l['art'] == 'post')   # Platzhalter fortlaufend je Art: [Bank 1] …, [Postamt 2] … (Postamt 1 = Hauptpost)
+    i_vor = [0]; i_kern = [0]
+    HAUPT = shapely.union_all([LineString([(q[0], q[1]) for q in s_['p']]).buffer(max(s_.get('w', 0), 3) / 2 + s_.get('sw', 0) + 4) for s_ in ST.S if s_['kl'] in ('haupt', 'sammel', 'schnell')]); shapely.prepare(HAUPT)
+    def haupt_lage(i):                                                          # an Haupt-/Sammel-/Schnellstraße: eigene Front oder Eckgrundstück an der Einmündung (Front an der Nebenstraße)
+        # Fassung 7 (Rundgang Lauf 4, Befund 3): ohne den Kreis von 150 m um Markt und Meile (er machte jede Gasse zur Hauptlage); dafür die Fußgängerzone (WD33).
+        # Fassung 7b (zweiter Prüfer Fassung 7, Befunde 1, 11): keine „Kante des Markts“ – jedes Haus mit Tür zum Markt liegt an der Fußgängerzone (gemessen an der Frontmitte)
+        return klasse(i) in PL_HAUPTLAGE_KL_D or (G[i]['art'] == 'eck' and HAUPT.intersects(GP[i])) or G[i]['nutzung'] == 34
+    for paket, art, gruppe, je_ew, kern_anteil, abst, quelle in VERSORGUNG_D:
+        if paket not in PAKETE_D: continue
+        if je_ew is None:                                                      # Lauf 2 (D6b): nur Grundausstattung des Wohngebietszentrums je Plattenviertel
+            gesamt = kern = 0; soll = {v: (1 if v.startswith('Platte') else 0) for v in WOHNVIERTEL_D}
+        else:
+            if art == 'eckladen':                                                # Lauf 3 (f): nur Altbau-Wohnviertel, Zahl nach deren Bewohnern
+                soll = {v: (round(bew[v] / je_ew) if v in PL_ECKLADEN_VIERTEL_D else 0) for v in WOHNVIERTEL_D}; kern = 0
+            else:
+              gesamt = min(round(bew_ges / je_ew), STADT_DECKEL_D.get((paket, art), 10 ** 6)); kern = round(gesamt * kern_anteil)   # Lauf 5 (N6): Deckel aus dem Kern (WD48)
+              if paket == 'D8': gesamt -= sum(1 for l in LL if l['art'] in gruppe and l['viertel'] not in WOHNVIERTEL_D); kern = round(gesamt * kern_anteil)   # Lauf 5 (N6): Stellen außerhalb der Wohnviertel zählen mit (Getränkemarkt im Gewerbe)
+              deck_ = dict(DECKEL_D.get(art) or {v: 1 for v in WOHNVIERTEL_D if v.startswith('Platte')})
+              n_bhf_ = sum(1 for l in LL if l['art'] in gruppe and l['viertel'] == 'Bahnhofsviertel')   # Fassung 7b: im Bahnhofsviertel keine neuen Stellen (LD8, WD19) – sein Anteil geht an die übrigen Viertel
+              deck_['Bahnhofsviertel'] = min(deck_.get('Bahnhofsviertel', 10 ** 6), n_bhf_)
+              soll = verteile_d(gesamt, {v: bew[v] for v in WOHNVIERTEL_D}, deck_)
+              if soll[KERN_D] < kern:                                              # Fassung 7 (Rundgang Befund 4): der Kernanteil deckt den Anteil der Altstadt, nicht zusätzlich (WD34)
+                  soll = verteile_d(gesamt - kern, {v: bew[v] for v in WOHNVIERTEL_D if v != KERN_D}, deck_); soll[KERN_D] = kern
+        S_ = lambda: [(l['x'], l['y'], l.get('block'), l.get('name'), l['art']) for l in LL if l['art'] in gruppe]
+        def name_gruppe(im_kern):
+            if art == 'baeckerei': return 'Goldene Kruste', None                  # Lauf 3: einzige Bäckerei ist die Kette (L13, O7), Filialen ≥ 300 m (L4)
+            if art != 'bank': return None, None
+            if im_kern: g_ = KERN_BANK_D[i_kern[0] % len(KERN_BANK_D)]; i_kern[0] += 1
+            else: g_ = VORSTADT_BANK_D[i_vor[0] % len(VORSTADT_BANK_D)]; i_vor[0] += 1
+            return ('Schweinspart' if g_ == 'sparkasse' else None), g_
+        def setze_d(gid, name_, grp):
+            if not name_: nr[art] += 1
+            setze(gid, art, name=name_ or PLATZHALTER_D[art] % nr[art], marke=bool(name_), name_quelle=None if name_ else 'Platzhalter AUSBAU-D 29.11. (Name offen)', gruppe=grp, ausbau='D', quelle_d=quelle,
+                  **({'flaeche_m2': int(min(200, max(80, round(GP[gid].area * 0.3))))} if art == 'eckladen' else {}))   # Fassung 6 (Prüfer Befund 12): Verkaufsfläche 80–200 m² (Antwort f), 30 % der Grundstücksfläche (eigene Wahl WD27)
+        def nicht_gesetzt(v, grund):                                       # Stelle ohne Platz: Ziel zurück, aufschreiben (pruef_versorgung misst gegen das Soll aus den Quellen)
+            ziel[v] -= 1; NICHT_GESETZT_D.append(dict(art=art, viertel=v, grund=grund))
+        def frei(gid, name_):
+            q = frontpunkt(gid)
+            kern_frei = art in PL_KERN_FREI_D and viertel_d(gid) == KERN_D and markt.distance(q) <= PL_KERN_R_D    # Lauf 3 (c): Bekleidung/Schuhe im Kern ohne Mindestabstand
+            if not kern_frei and any(math.dist((q.x, q.y), (s[0], s[1])) < abst for s in S_()): return False
+            if name_ and any(s[2] == G[gid]['block'] and s[3] == name_ for s in S_()): return False                      # Kette nie doppelt im Block (L6)
+            if name_ == 'Schweinspart' and any(s[3] == name_ and math.dist((q.x, q.y), (s[0], s[1])) < KETTE_BANK_ABST_D for s in S_()): return False   # Lauf 6 (N11, Rundgang-Prüfer Befund 4): zwei Sparkassen nie näher als 250 m (WD53)
+            if art == 'post' and any(math.dist((q.x, q.y), (l['x'], l['y'])) < POST_BANK_ABSTAND_D for l in LL if l['art'] == 'bank'): return False
+            if art == 'eckladen' and any(math.dist((q.x, q.y), (l['x'], l['y'])) < PL_ECK_KIOSK_D for l in LL if l['art'] in ('kiosk', 'getraenke') and not l.get('leer')): return False   # Fassung 6b (Prüfer 5): 80 m zu Kiosk/Getränke
+            if art != 'eckladen' and art in ECKLADEN_GRUPPE_D and any(math.dist((q.x, q.y), (l['x'], l['y'])) < ECKLADEN_ABST_D for l in LL if l['art'] == 'eckladen'): return False   # Lauf 5 (N1): später gesetzte Lebensmittel (Fleischer D7) halten den Abstand der Eckläden (L23, WD31) – Eckladen bleibt der einzige Lebensmittelladen bis 150 m
+            return True
+        for v in WOHNVIERTEL_D:
+            da = [l for l in LL if l['art'] in (('eckladen',) if art == 'eckladen' else gruppe) and l['viertel'] == v]   # Lauf 3 (f): Eckläden zählen nur sich
+            n_neu = max(0, soll[v] - len(da)); ziel[v] = ziel.get(v, 0) + n_neu       # Ziel vor dem Setzen (Prüfung L2 vergleicht mit dem Ergebnis)
+            n_kern = min(n_neu, max(0, kern - len(da))) if v == KERN_D else 0
+            for k in range(n_kern):                                               # Kern: nächst dem Markt (SB10)
+                name_, grp = name_gruppe(True)
+                kand_ = sorted((i for i in frei_kand(v) if GP[i].area >= MIN_HAUS.get(art, 0) and i in WG and haupt_lage(i) and eg_ok(i)), key=lambda i: (round(GP[i].distance(markt), 1), i))
+                if art in PL_KERN_FREI_D:                                            # Fassung 7 (Rundgang Befunde 1–2): erst Fußgängerzone und Markt, dann Haupt-/Sammelstraßen im Kern, Gassen zuletzt (WD33)
+                    kand_ = sorted((i for i in frei_kand(v) if GP[i].area >= MIN_HAUS.get(art, 0) and i in WG and markt.distance(frontpunkt(i)) <= PL_KERN_R_D),
+                                   key=lambda i: (PL_STUFE_D(klasse(i)), sum(1 for l in LL if l['art'] == art and math.dist((l['x'], l['y']), (frontpunkt(i).x, frontpunkt(i).y)) < PL_MISCH_R_D),
+                                                  round(GP[i].distance(markt), 1), i))   # Fassung 7b (Prüfer Befund 4): gleiche Art nicht nebeneinander, solange es in der Stufe anders geht (WD37)
+                g_ = next((i for i in kand_ if frei(i, name_)), None)
+                if g_ is not None: setze_d(g_, name_, grp)
+                else: nicht_gesetzt(v, 'kein Platz im Kern')
+            if not n_neu - n_kern: continue
+            P = np.array([(x, y) for x, y, _ in nach[v]]); W_ = np.array([b for _, _, b in nach[v]], float)
+            for k in range(n_neu - n_kern):
+                name_, grp = name_gruppe(False)
+                S0 = S_(); dj = np.sqrt(((P[:, None, :] - np.array([(s[0], s[1]) for s in S0])[None, :, :]) ** 2).sum(-1)).min(1) if S0 else np.full(len(P), 5000.0)
+                if v.startswith('Platte'):                                       # Erdgeschoss eines Riegels neben der Ladenzeile (wie laeden.py Schritt 5, Platte)
+                    bl_ = min((bb for bb in D['bloecke'] if bb['viertel'] == v and bb['nutzung'] == 35), key=lambda bb: BP[bb['id']].distance(e)); B = BP[bl_['id']]; c = B.centroid
+                    s0 = B.boundary.project(e); gesetzt = None
+                    if name_ and any(s[2] == bl_['id'] and s[3] == name_ for s in S0): name_, grp = None, 'genossenschaft'          # Kette nie doppelt im Block (L6)
+                    for off_ in [o for o_ in range(20, 600, 10) for o in (o_, -o_)]:
+                        q = B.boundary.interpolate(s0 + off_); d_ = math.dist((q.x, q.y), (c.x, c.y)); pz = Point(q.x + (c.x - q.x) / d_ * 10, q.y + (c.y - q.y) / d_ * 10)
+                        if any(Polygon(l['p']).buffer(2).contains(pz) for l in LL if l.get('p')) or any(pz.distance(Point(l['x'], l['y'])) < 8 for l in LL): continue
+                        if any(math.dist((pz.x, pz.y), (s[0], s[1])) < abst for s in S0): continue                                   # Abstand am gesetzten Punkt (Prüfer 4)
+                        if not any(Polygon(r_).distance(pz) <= 20 for r_ in NF['platte_riegel'].get(str(bl_['id']), [])): continue   # haeuser.py: bis 25 m im Riegel, sonst Pavillon (neue Form)
+                        gesetzt = pz; break
+                    if gesetzt is None: nicht_gesetzt(v, 'kein Platz am Riegel mit Abstand'); continue
+                    if not name_: nr[art] += 1
+                    neu(art, v, 'ladenzeile', gesetzt.x, gesetzt.y, block=bl_['id'], name=name_ or PLATZHALTER_D[art] % nr[art], marke=bool(name_), name_quelle=None if name_ else 'Platzhalter AUSBAU-D 29.11. (Name offen)',
+                        bauform='Erdgeschoss eines Plattenbaus', gruppe=grp, ausbau='D', quelle_d=quelle)
+                    continue
+                for _versuch in range(2):                                     # Lauf 6 (N11): ohne Platz mit Sparkassen-Abstand → Genossenschaftsbank (wie in der Platte, L6)
+                    best = None; klein_ = [0]
+                    for i in frei_kand(v):
+                        if art == 'eckladen':                                                    # Lauf 3 (f): nur Eckgrundstück an einer Wohnstraße, nicht an der Hauptlage
+                            if not (i in WG and G[i]['art'] == 'eck' and klasse(i) == 'wohn' and not haupt_lage(i)): continue
+                        elif art in PL_KERN_FREI_D and v == KERN_D and markt.distance(frontpunkt(i)) <= PL_KERN_R_D: continue   # Fassung 6: Vorstadt-Anteil nicht in den Kern
+                        elif not (GP[i].area >= MIN_HAUS.get(art, 0) and i in WG and (haupt_lage(i) or (art in ECKE_D and G[i]['art'] == 'eck'))): continue   # nie im Bahnhofsviertel (nutzung 34): dort teilt haeuser.py die Blöcke nach den Läden neu (LD8)
+                        elif not eg_ok(i): klein_[0] += frei(i, name_); continue       # Lauf 6 (N10): Markt nur mit Erdgeschoss ab 500 m² (WD51); gezählt, wenn nur die Größe fehlt (Grund unten)
+                        if not frei(i, name_): continue
+                        q = frontpunkt(i); dk = np.sqrt(((P - np.array([q.x, q.y])) ** 2).sum(1)); gewinn = float((W_ * (dj - np.minimum(dj, dk))).sum())
+                        key = (round(gewinn, 3), round(wert(i), 4), -i)
+                        if best is None or key > best[0]: best = (key, i)
+                    if best is not None or not (art == 'bank' and name_): break
+                    name_, grp = None, 'genossenschaft'
+                if best is not None: setze_d(best[1], name_, grp)
+                else: nicht_gesetzt(v, 'kein Haus ab %d m² Erdgeschoss an Haupt-/Sammelstraße mit Abstand (freie Stellen nur in kleineren Häusern: %d)' % (MIN_EG_D[art], klein_[0]) if klein_[0] else ('keine freie Ecke an einer Wohnstraße mit Abstand' if art == 'eckladen' else 'kein Platz an Haupt-/Sammelstraße mit Abstand'))   # Lauf 6 (zweiter Prüfer N10, Befund 8)
+# AUSBAU-D Ende
+
+
 def baue(D, K, L):
     SR = mp(D['strassenraum']); SRb = SR.buffer(0.3); shapely.prepare(SRb)
     RAND = shapely.union_all([LineString(r.coords) for q in flach(SR) if q.geom_type == 'Polygon' for r in [q.exterior, *q.interiors]])   # Grundstücksrand = Hinterkante des Gehwegs
@@ -267,9 +454,11 @@ def baue(D, K, L):
             c = P.centroid; d = q.distance(c); q = Point(q.x + (c.x - q.x) / d * 4, q.y + (c.y - q.y) / d * 4)
             if je_block[g['block']] < 2: belegt.discard(gid)
         return neu(art, viertel(gid), 'haus', q.x, q.y, grund=gid, block=g['block'], strasse=s, **kw)
-    def frei_kand(v, nutz=(30, 31, 32, 34)):
-        meile_markt = lambda s: s and ('Meile' in s or 'Markt' in s)
-        return sorted([i for i in kand[v] if i not in belegt and G[i]['nutzung'] in nutz and (G[i]['nutzung'] in (36, 37, 38) or je_str[strasse(i)] < 12 or meile_markt(strasse(i)))], key=lambda i: -wert(i))
+    def frei_kand(v, nutz=(30, 31, 32, 34), cap=None):                    # AUSBAU-D: cap = Obergrenze je Straße (Lauf 3, Antwort b); ohne cap wie vorher 12
+        # AUSBAU-D Anfang (Lauf 5, N4: Bestand-Generator frei_kand – Ausnahme nur für „Meile“/„Markt“ selbst; Wirkung heute byte-gleich, Bauzettel docs/plan/bauzettel-obergrenze-meile-ab.md)
+        meile_markt = lambda s: s and PL.frei_strasse(s)                     # AUSBAU-D Lauf 5 (N4): nur „Meile“/„Markt“ selbst, nicht die Nebenstraßen „Hafenvorstadt mit der Meile, …“ (vorher Teilwort)
+        # AUSBAU-D Ende
+        return sorted([i for i in kand[v] if i not in belegt and G[i]['nutzung'] in nutz and (G[i]['nutzung'] in (36, 37, 38) or je_str[strasse(i)] < (cap(strasse(i)) if cap else 12) or meile_markt(strasse(i)))], key=lambda i: -wert(i))
 
     # 3. Ketten und benannte Einzelläden: die besten Lagen
     for art, name, v in KETTEN:
@@ -341,8 +530,15 @@ def baue(D, K, L):
     im_haus = [l for l in LL if l['lage'] == 'haus']
     for l in sorted(einzel, key=lambda l: wuerfel(l['grund'], 'leer'))[:max(2, round(0.05 * len(im_haus)))]:
         l.update(leer=True, art_vorher=l['art'], art='leer')
+    # AUSBAU-D Anfang (Spur D Stadtdesign, Auftrag 2026-11-29-1537-stadtdesign; Bauzettel docs/plan/bauzettel-banken-ab.md, -lebensmittel-ab.md)
+    # Vorbild: SB10 (Läden an Hauptstraßen und Ecken; Dichte fällt vom Zentrum). Nach den bestehenden 342 Läden, damit deren Lage, Kennung und Leerstand gleich bleiben.
+    global viertel_d, PL_ECK_KIOSK_D, PL_KERN_FREI_D, PL_KERN_R_D, PL_ECKLADEN_VIERTEL_D; viertel_d = viertel; PL_KERN_FREI_D = PL.KERN_FREI_D; PL_KERN_R_D = PL.KERN_R_D   # Lauf 3 (c)
+    PL_ECKLADEN_VIERTEL_D = PL.ECKLADEN_VIERTEL_D; PL_ECK_KIOSK_D = PL.ECK_KIOSK_D                                                                                                         # Fassung 6
+    global PL_HAUPTLAGE_KL_D, PL_STUFE_D, PL_MISCH_R_D; PL_HAUPTLAGE_KL_D = PL.HAUPTLAGE_KL_D; PL_STUFE_D = PL.stufe_kern_d; PL_MISCH_R_D = PL.MISCH_R_D                               # Fassung 7/7b (Rundgang)
+    versorgung_d(LL, ziel, lambda v, **kw: frei_kand(v, cap=lambda s_: PL.obergrenze_d(s_, K), **kw), setze, neu, G, GP, BP, D, e, wert, klasse, frontpunkt, orte, ST)   # Lauf 3 (b): Obergrenze je 100 m an Hauptstraßen
+    # AUSBAU-D Ende
     namen_vergeben(LL)
-    return dict(stand='art/karte3/geo/stand-l2.json', ziel=ziel,
+    return dict(stand='art/karte3/geo/stand-l2.json', ziel=ziel, nicht_gesetzt_d=NICHT_GESETZT_D,   # AUSBAU-D
                 ziel_rechnung=dict(je_1000=JE_1000, faktor=FAKTOR, bewohner=BEWOHNER, betriebe=BETRIEBE), laeden=LL)
 
 if __name__ == '__main__':

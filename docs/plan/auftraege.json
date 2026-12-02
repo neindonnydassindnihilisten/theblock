@@ -31406,6 +31406,302 @@
    ]
   },
   {
+   "id": "2026-11-29-1529",
+   "zeit": "2026-11-29 15:29",
+   "eingetragen": "29.11.2026, 18:1x (vom automatischen Lauf der Spur D nachgetragen, Wortlaut aus der geplanten Aufgabe „THE BLOCK Ausbau D – Stadtdesign“)",
+   "wortlaut": "Sind die ganzen Läden und Immobilien sowie Banken usw. auch sinnvoll platziert usw.? · Antworten: „Banken und Läden heute noch ändern“, „Das ganze Stadt design sollte heute abend sinnvoll designed sein, das braucht einen komplett eigenen lauf oder?“; Wann: „Jetzt im eigenen Zweig (Vorschlag)“; Umfang: „Banken, Automaten, Post“, „Supermärkte und Läden“, „Wachen und Telefonzellen“, „Villen und Stadtbild prüfen“, „Alles andere was noch dazu gehört“",
+   "okay": {
+    "wortlaut": "Sind die ganzen Läden und Immobilien sowie Banken usw. auch sinnvoll platziert usw.? · Antworten: „Banken und Läden heute noch ändern“, „Das ganze Stadt design sollte heute abend sinnvoll designed sein, das braucht einen komplett eigenen lauf oder?“; Wann: „Jetzt im eigenen Zweig (Vorschlag)“; Umfang: „Banken, Automaten, Post“, „Supermärkte und Läden“, „Wachen und Telefonzellen“, „Villen und Stadtbild prüfen“, „Alles andere was noch dazu gehört“",
+    "zeit": "29.11.2026, 15:29–15:4x"
+   },
+   "deutung": "Fragerunde des Projektinhabers zu Läden, Banken, Stadtbild; Okay für Bau, Proben und Tests der Spur D im eigenen Zweig claude/ausbau-stadt. Ausgeführt als Auftrag 2026-11-29-1537-stadtdesign. Verteilung der Immobilien macht Spur A.",
+   "status": "erfüllt",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Lauf der Spur D eingetragen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-d.md",
+       "enthaelt": [
+        "Spur D"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-11-29-1537-stadtdesign",
+   "zeit": "2026-11-29 15:37",
+   "eingetragen": "29.11.2026, 15:55",
+   "system": "stadtdesign",
+   "wortlaut": "Automatischer Ausbau-Lauf 1 der Spur D „Stadtdesign“ (Zweig claude/ausbau-stadt, geplante Aufgabe „THE BLOCK Ausbau D – Stadtdesign“): D1 Bestandsaufnahme der Versorgung (Messwerkzeug tools/karte3/pruef_versorgung.py mit Sollwerten aus Quellen), dann D2 Banken/Automaten/Post, D3 Supermärkte und Läden, D4 Wachen und Telefonzellen, D5 Villen und Stadtbild, D6 weitere Punkte – je Verbindungsplan, Bauzettel, Prüfung zuerst, Generator, Daten, Prüfungen der Kerne, Probe, zweiter Prüfer.",
+   "okay": {
+    "wortlaut": "Sind die ganzen Läden und Immobilien sowie Banken usw. auch sinnvoll platziert usw.? · Antworten: „Banken und Läden heute noch ändern“, „Das ganze Stadt design sollte heute abend sinnvoll designed sein, das braucht einen komplett eigenen lauf oder?“; Wann: „Jetzt im eigenen Zweig (Vorschlag)“; Umfang: „Banken, Automaten, Post“, „Supermärkte und Läden“, „Wachen und Telefonzellen“, „Villen und Stadtbild prüfen“, „Alles andere was noch dazu gehört“",
+    "zeit": "29.11.2026, 15:29–15:4x"
+   },
+   "deutung": "AUSBAU-D. Ändern nur Generatoren und Daten der Läden, Betriebe, Banken, Automaten, Wachen, Telefonzellen und Schichten der Häuser (laeden.py, pruef_laeden.py, wirtschaft_daten.py, geld_orte.py, polizei_daten.py, polizei2_daten.py und ihre Daten in art/karte3/), markiert AUSBAU-D. Nicht: Straßen, Spurnetz, Gehwegnetz, Grundstücke, Häuserformen, Höhe, Wasser, fahren.js, verkehr.js, welt_motor.html, alt/, Hauptspieldatei (byte-gleich), Kerne anderer Spuren, Immobilien. Neue Ladennamen nur als Platzhalter [Bank 4]. Wahlen in wahlen-d.md, Lehren in lehren-d.md.",
+   "status": "teilweise",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "D1: Messwerkzeug Versorgung mit Sollwerten aus Quellen, Selbsttest, Ausgangswert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_versorgung.py --selbsttest",
+       "erwartet": [
+        "SELBSTTEST: 5 von 5"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/versorgung-ausgangswert.txt",
+       "enthaelt": [
+        "BEFUNDE: 13",
+        "bank: 3 Stellen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "D2–D6: Versorgung nach Bewohnern und Wegen – nur noch der Befund Grundschulen (Karten-Chat)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_versorgung.py",
+       "erwartet": [
+        "BEFUNDE: 1",
+        "grundschule: 0 Stellen"
+       ],
+       "code_egal": true
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Formen, Netze, Grundstücke und Hauptspieldatei unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_d_gleich.py",
+       "erwartet": [
+        "0 Befunde"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_d_gleich.py --selbsttest",
+       "erwartet": [
+        "SELBSTTEST: 5 von 5"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Läden L1–L22 ohne Befund, Bevölkerung in Ordnung",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/stadt-haeuser/pruefung-laeden.txt",
+       "enthaelt": [
+        "L16    0",
+        "L22    0",
+        "L2     0"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/bevoelkerung-pruefung.txt",
+       "enthaelt": [
+        "Bevölkerung: in Ordnung"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Probe-Spieldatei mit Sprungpunkten „Test: Stadt – …“, Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "dist/der-block-karte3-probe-d.html",
+       "enthaelt": [
+        "Test: Stadt – Bank in der Platte",
+        "Test: Stadt – wohlhabendes Haus am Teich",
+        "Test: Stadt – Telefonzelle mit Halteplatz"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-versorgung/ladetest-d.txt",
+       "enthaelt": [
+        "LADETEST: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Bauzettel mit Quellen und Annahmen, Wahlen, Lehren, Kurzstand",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-banken-ab.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-lebensmittel-ab.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-wachen-ab.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-villen-ab.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-aerzte-ab.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-d.md",
+       "enthaelt": [
+        "WD16",
+        "WD22"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-d.md",
+       "enthaelt": [
+        "Karten-Chat",
+        "Prüfungen anderer Kerne"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Prüfungen der Kerne auf den neuen Daten gelaufen, Abweichungen mit Ursache im Kurzstand",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-versorgung/kerne-d.txt",
+       "enthaelt": [
+        "KERNE FERTIG",
+        "k3-gesamt"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-d.md",
+       "enthaelt": [
+        "Prüfungen anderer Kerne, die durch die neuen Daten andere Zahlen messen",
+        "B4",
+        "N4",
+        "P5"
+       ]
+      }
+     ],
+     "fehlt": "Betriebe B4, Lieferwagen L1/L10, NPC I N4, Polizei I P5/P10 sind auf den Daten der Spur D rot (Ursachen im Kurzstand); die Kerne gehören anderen Spuren und werden hier nicht geändert, die Prüfungen nicht gelockert (F56)"
+    }
+   ],
+   "neue_regel": true,
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "**Dichte fällt vom Zentrum;** Läden an Hauptstraßen und Ecken, Industrie an Gleis und Wasser, Speicher am Kai.",
+     "regel": "SB10: neue Banken, Post und Lebensmittelmärkte nur an Ecke, Haupt-/Sammelstraße oder um Markt und Meile (Kandidaten wie laeden.py frei_kand); Zentren (Markt, Bahnhof) bekommen mehr Stellen als ihr Anteil an Bewohnern."
+    },
+    "docs/plan/viertel-karte3.md": {
+     "zitat": "am Teich die besseren Häuser: Erker, Eckturm; Kaserne als Einzelstück",
+     "regel": "D5: Wohlhabende zuerst in den besseren Häusern der Ostvorstadt am Teich (Umwidmung bestehender Häuser, keine neuen Grundstücke); Bausätze bleiben."
+    },
+    "docs/plan/bauzettel-laeden-karte3.md": {
+     "zitat": "**Ketten:** gleiches Schild überall (ladenliste-v1). Bäckerei-Filialen haben Abstand zueinander (Monopol, O7).",
+     "regel": "Ketten nur mit beschlossenem Namen und nur in ihrem beschlossenen Viertel (pruef_laeden L16: Alda, E'DICKER, SHNIDL, Deutsch & Blank fest); Schweinspart ist nicht an ein Viertel gebunden – neue Sparkassen-Stellen tragen dieses Schild, alle übrigen neuen Stellen Platzhalter in eckigen Klammern."
+    },
+    "docs/plan/ladenliste-v1.md": {
+     "zitat": "Ketten überall gleiches Schild; Einzelläden mit eigenem Namen; keine echten Marken, keine echten Personen.",
+     "regel": "Keine neuen Namen: neue Einzelstellen heißen [Bank n], [Postamt n], [Supermarkt n]; keine echten Marken (Sparkasse, Volksbank, Konsum nur als Gruppe in den Daten, nicht als Name)."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "Zweiter Prüfer nach der Probe und vor der ganzen Stadt; Antwort ins Feld pruefer_vorab; Befunde beheben."
+    },
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "**Zusammenführbar bleiben:** Neues kommt in neue Dateien. Eigene Dateien je Spur",
+     "regel": "Spur D: eigene Dateien (auto-lauf-d.json, kurzstand-d.md, wahlen-d.md, lehren-d.md, probe-d.html, neue Werkzeuge); gemeinsame Dateien (laeden.py, welt3.py, auftraege.json, quellen.json, daten/wirtschaft.json) nur an markierten Stellen AUSBAU-D."
+    },
+    "docs/plan/uebergabe-gamedesign.md": {
+     "zitat": "**Villen für die Wohlhabenden?** Heute wohnen die rund 5 % Wohlhabenden in bestehenden Häusern",
+     "regel": "D5: Wohlhabende nur durch Umwidmung bestehender Häuser (Schicht), keine Villen als neue Grundstücke; Mehr Banken/Automaten, mehr Läden, mehr Wachen, Halteplätze der Zellen aus 5.2 sind die Pakete D2–D4."
+    }
+   },
+   "vorab": {
+    "f1": "wirtschaft.json haeuser[].bw (82 592 Bewohner, 3 371 Häuser), laeden.json (342 Läden, 15 leer), gehwege.json (14 042 Punkte, Kanten in m), geld-orte.json (4 Automaten), polizei-daten.json (162 Zellen, 1 Wache), spurnetz parken (6 972 Plätze). Eine Bank ist ein Laden der Art bank mit Tür; ein Automat steht an der Tür (geld_orte.py).",
+    "f2": "Fußweg auf dem Gehwegnetz = Weg der Bewohner (geprüft: kein Haus ohne Weg); Halteplatz-Regel wie taxi.js (geprüft: 33/162 wie im Bericht); neue Läden in bestehenden Häusern ändern keine Form (wird mit pruef_d_gleich.py gemessen); laeden.py bleibt deterministisch (Nachfrage eingefroren, Ausgangsbau byte-gleich).",
+    "f3": "Ursache: laeden.py setzt Banken und Supermärkte nur als feste Ketten-Liste (KETTEN) und die Post nur im Bahnhofsviertel; es gibt keine Regel nach Bewohnern und Wegen. Die Regel gehört in den Generator (laeden.py), nicht in die Welt.",
+    "f4": "tools/karte3/pruef_versorgung.py (Selbsttest 5/5) vor dem Bau, Ausgangswert art/karte3/versorgung-ausgangswert.txt (13 Befunde); dazu pruef_laeden.py L1–L22 und pruef_d_gleich.py (Formen, Netze).",
+    "f5": "Planbild der Stellen vorher/nachher (art/karte3/probe-versorgung/), Sprungpunkte „Test: Stadt – …“ in dist/der-block-karte3-probe-d.html; der Projektinhaber sieht es nach dem Lauf.",
+    "f6": "Ein Paket je Art (D2 Banken/Automaten/Post, D3 Lebensmittel, D4 Wachen/Telefonzellen, D5 Villen); nicht angefasst: Straßen, Grundstücke, Formen, Netze, Kerne, Hauptspieldatei, Immobilien."
+   },
+   "pruefer_vorab": "Zweiter Prüfer 1 (D2, 29.11., 16:4x, Vorlage pruefer-vorlage.md): 19 Befunde – Banken an Wohnstraßen wie ein Raster, Post neben jeder Bank, zwei Banken Wand an Wand in der Platte, Kern nur als Gruppe, Post zu dicht, Automaten aus der Zielzahl, Gruppen des Bestands fehlten, Zahl in der Commit-Nachricht falsch. Behoben in Fassung 2 (bauzettel-banken-ab.md, WD5–WD13, LD5–LD7). Zweiter Prüfer 2 (D3–D5 und Rundgang, 29.11., 17:3x): 18 Befunde Teil A – Supermärkte an Wohnstraßen-Ecken, Bekleidung in Vorstädten, Teilung durch den Abfluss doppelt, Getränke aus Westquelle, Zellen in der Platte nur am Rand, zweite Wache nach Luftlinie, Wohlhabende als Ring/ganze Mietshäuser/am Volkspark, Doc und Code uneinheitlich; behoben in Fassung 3/4 (WD14–WD21, LD9–LD11); Bekleidung halbe Dichte nach Messung „in Not“ (WD16, Frage an den Projektinhaber). Teil B Rundgang (12 Befunde): Liste im Kurzstand (Karten-Chat und spätere Läufe).",
+   "bezug": "2026-11-29-1529",
+   "probe": {
+    "bild": "art/karte3/probe-versorgung/d2-banken-post.png",
+    "bilder": [
+     "art/karte3/probe-versorgung/d2-banken-post.png",
+     "art/karte3/probe-versorgung/d3-laeden.png",
+     "art/karte3/probe-versorgung/d4-telefon-wache.png"
+    ],
+    "stellen": [
+     "Test: Stadt – Bank Schweinspart (neue Stelle, Nordvorstadt)",
+     "Test: Stadt – Großbank am Markt [Platzhalter]",
+     "Test: Stadt – Bank in der Platte",
+     "Test: Stadt – Supermarkt [Platzhalter] (Nordvorstadt)",
+     "Test: Stadt – Telefonzelle mit Halteplatz",
+     "Test: Stadt – wohlhabendes Haus am Teich"
+    ],
+    "vorbild": "keine Kartenvorbilder für Banken und Läden in art/vorbilder/; Vorbild SB10 und die Quellen der Bauzettel"
+   },
+   "probe_okay": "„Das ist das Okay für Bau, Proben und Tests dieser Spur.“ (Projektinhaber in der geplanten Aufgabe, 29.11.2026) – kein eigenes Okay zur Probe: automatischer Lauf ohne Zuschauer; die Probe (Planbilder, Sprungpunkte) liegt zum Nachsehen bereit, jede Wahl ist kippbar."
+  },
+  {
    "id": "2026-11-29-1600-ausbau-c",
    "zeit": "2026-11-29 16:00",
    "eingetragen": "29.11.2026, 16:00",
@@ -32220,6 +32516,216 @@
    }
   },
   {
+   "id": "2026-11-29-1957-antworten-d",
+   "zeit": "2026-11-29 18:4x",
+   "eingetragen": "29.11.2026, 19:58 (automatischer Lauf 3 der Spur D, Wortlaut aus der geplanten Aufgabe)",
+   "system": "stadtdesign",
+   "wortlaut": "Antworten des Projektinhabers auf die Fragen aus kurzstand-d.md (29.11.2026, 18:4x): (b) „Hauptstraßen höher (Vorschlag)“ – an Haupt- und Geschäftsstraßen mehr Läden (je 100 m Straße, mit Quelle), an Wohnstraßen bleibt 12; (c) „Im Kern nicht (Vorschlag)“ – in der Innenstadt dürfen Bekleidung und Schuhe nebeneinander liegen, sonst bleiben 50 m; (e) „Beim Zusammenführen (Vorschlag)“ – D ändert die Polizei-Kerne nicht; (f) „Eckläden als eigene Art“ – kleine Lebensmittelläden an Ecken von Wohnstraßen (80–200 m², Vorbild Konsum/HO, mit Quelle); (d) „Kaufkraft aus dem Umland“ – Kundschaft von außerhalb (Größe mit Quelle), volle Bekleidungsdichte statt der halben (WD16), nur über wirtschaft_daten.py/daten/wirtschaft.json, Schnittstelle für den Kern in den Kurzstand. (a) Namen bleiben offen.",
+   "okay": {
+    "wortlaut": "Antworten des Projektinhabers auf die Fragen aus kurzstand-d.md (29.11.2026, 18:4x): (b) „Hauptstraßen höher (Vorschlag)“ – an Haupt- und Geschäftsstraßen mehr Läden (je 100 m Straße, mit Quelle), an Wohnstraßen bleibt 12; (c) „Im Kern nicht (Vorschlag)“ – in der Innenstadt dürfen Bekleidung und Schuhe nebeneinander liegen, sonst bleiben 50 m; (e) „Beim Zusammenführen (Vorschlag)“ – D ändert die Polizei-Kerne nicht; (f) „Eckläden als eigene Art“ – kleine Lebensmittelläden an Ecken von Wohnstraßen (80–200 m², Vorbild Konsum/HO, mit Quelle); (d) „Kaufkraft aus dem Umland“ – Kundschaft von außerhalb (Größe mit Quelle), volle Bekleidungsdichte statt der halben (WD16), nur über wirtschaft_daten.py/daten/wirtschaft.json, Schnittstelle für den Kern in den Kurzstand. (a) Namen bleiben offen.",
+    "zeit": "29.11.2026, 18:4x (vom Projektinhaber entschieden)"
+   },
+   "bezug": "2026-11-29-1537-stadtdesign",
+   "deutung": "AUSBAU-D, Grenzen wie 2026-11-29-1537-stadtdesign. Reihenfolge: b, c, f, d mit Prüfung zuerst und neuen Daten, dann D6b, dann Prüfungen der Kerne und zweiter Prüfer.",
+   "status": "teilweise",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst: Soll Bekleidung/Schuhe/Eckläden in pruef_versorgung (Selbsttest), Ausgangswert vor dem Bau",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_versorgung.py --selbsttest",
+       "erwartet": [
+        "SELBSTTEST: 9 von 9"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/versorgung-antworten-ausgangswert.txt",
+       "enthaelt": [
+        "BEFUNDE: 10",
+        "eckladen Nordvorstadt: 0 Stellen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "(b, c, f) Läden-Regeln L8 je 100 m, L14 Kern, L23 Eckläden, L24 Bekleidung je Straße – alle 0, Gegenproben alle",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_laeden.py art/karte3/stadt-haeuser/laeden.json",
+       "erwartet": [
+        "L23 +0",
+        "L24 +0"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "(b, c, d, f) und D6b: Versorgung nur noch der Befund Grundschulen (Karten-Chat)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_versorgung.py",
+       "erwartet": [
+        "BEFUNDE: 1",
+        "Eckläden \\(Zahl/Soll\\): Altstadt 3/3 · Nordvorstadt 8/8 · Ostvorstadt 4/4 · Hafenvorstadt 1/1"
+       ],
+       "code_egal": true
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Formen, Netze, Grundstücke und Hauptspieldatei unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_d_gleich.py",
+       "erwartet": [
+        "0 Befunde"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "(d) Schnittstelle umland_d in daten/wirtschaft.json; Kern liest sie noch nicht (Kurzstand)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "daten/wirtschaft.json",
+       "enthaelt": [
+        "umland_d",
+        "zufluss_anteil"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-d.md",
+       "enthaelt": [
+        "Schnittstelle für den Zusammenführ-Lauf"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Probe-Spieldatei mit Sprungpunkten Lauf 3, Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-versorgung/ladetest-d.txt",
+       "enthaelt": [
+        "LADETEST: ok"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "dist/der-block-karte3-probe-d.html",
+       "enthaelt": [
+        "Test: Stadt – Eckladen [Platzhalter] (Nordvorstadt)"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Reisebüros tragen sich im Modell (in Not höchstens die Hälfte) – Bauzettel D6b Annahme 3",
+     "status": "offen",
+     "fehlt": "Gemessen in Lauf 4 (art/karte3/probe-versorgung/reisebueros-not-d.txt): schon am Stand f9005ac 4 von 4 Reisebüros in Not; nach der Tabelle des Kerns tragen sich höchstens 2 für die ganze Stadt. Halbieren hilft nicht (WD32); Ursache im Kern Wirtschaft I (Nachfrage 2,31 DM/Kopf/Monat, Fixkosten 9 900 DM) – Spur D ändert keine Kerne: Aufgabe für den Zusammenführ-Lauf, Frage (h)."
+    },
+    {
+     "nr": 8,
+     "text": "Reisebüros in Not: Ursache gemessen (alter Stand gegen Fassung 6b), Entscheidung aufgeschrieben (WD32), Aufgabe für den Kern im Kurzstand",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-versorgung/reisebueros-not-d.txt",
+       "enthaelt": [
+        "4 von 4 Reisebüros in Not",
+        "WD32"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-d.md",
+       "enthaelt": [
+        "WD32"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "**Dichte fällt vom Zentrum;** Läden an Hauptstraßen und Ecken, Industrie an Gleis und Wasser, Speicher am Kai.",
+     "regel": "SB10: neue Banken, Post und Lebensmittelmärkte nur an Ecke, Haupt-/Sammelstraße oder um Markt und Meile (Kandidaten wie laeden.py frei_kand); Zentren (Markt, Bahnhof) bekommen mehr Stellen als ihr Anteil an Bewohnern. (gelesen in Lauf 1, 15:5x; Lauf 3 las Kurzstand, Lehren, Wahlen)"
+    },
+    "docs/plan/viertel-karte3.md": {
+     "zitat": "am Teich die besseren Häuser: Erker, Eckturm; Kaserne als Einzelstück",
+     "regel": "D5: Wohlhabende zuerst in den besseren Häusern der Ostvorstadt am Teich (Umwidmung bestehender Häuser, keine neuen Grundstücke); Bausätze bleiben. (gelesen in Lauf 1, 15:5x; Lauf 3 las Kurzstand, Lehren, Wahlen)"
+    },
+    "docs/plan/bauzettel-laeden-karte3.md": {
+     "zitat": "**Ketten:** gleiches Schild überall (ladenliste-v1). Bäckerei-Filialen haben Abstand zueinander (Monopol, O7).",
+     "regel": "Ketten nur mit beschlossenem Namen und nur in ihrem beschlossenen Viertel (pruef_laeden L16: Alda, E'DICKER, SHNIDL, Deutsch & Blank fest); Schweinspart ist nicht an ein Viertel gebunden – neue Sparkassen-Stellen tragen dieses Schild, alle übrigen neuen Stellen Platzhalter in eckigen Klammern. (gelesen in Lauf 1, 15:5x; Lauf 3 las Kurzstand, Lehren, Wahlen)"
+    },
+    "docs/plan/ladenliste-v1.md": {
+     "zitat": "Ketten überall gleiches Schild; Einzelläden mit eigenem Namen; keine echten Marken, keine echten Personen.",
+     "regel": "Keine neuen Namen: neue Einzelstellen heißen [Bank n], [Postamt n], [Supermarkt n]; keine echten Marken (Sparkasse, Volksbank, Konsum nur als Gruppe in den Daten, nicht als Name). (gelesen in Lauf 1, 15:5x; Lauf 3 las Kurzstand, Lehren, Wahlen)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "Zweiter Prüfer nach der Probe und vor der ganzen Stadt; Antwort ins Feld pruefer_vorab; Befunde beheben. (gelesen in Lauf 1, 15:5x; Lauf 3 las Kurzstand, Lehren, Wahlen)"
+    },
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "**Zusammenführbar bleiben:** Neues kommt in neue Dateien. Eigene Dateien je Spur",
+     "regel": "Spur D: eigene Dateien (auto-lauf-d.json, kurzstand-d.md, wahlen-d.md, lehren-d.md, probe-d.html, neue Werkzeuge); gemeinsame Dateien (laeden.py, welt3.py, auftraege.json, quellen.json, daten/wirtschaft.json) nur an markierten Stellen AUSBAU-D. (gelesen in Lauf 1, 15:5x; Lauf 3 las Kurzstand, Lehren, Wahlen)"
+    },
+    "docs/plan/uebergabe-gamedesign.md": {
+     "zitat": "**Villen für die Wohlhabenden?** Heute wohnen die rund 5 % Wohlhabenden in bestehenden Häusern",
+     "regel": "D5: Wohlhabende nur durch Umwidmung bestehender Häuser (Schicht), keine Villen als neue Grundstücke; Mehr Banken/Automaten, mehr Läden, mehr Wachen, Halteplätze der Zellen aus 5.2 sind die Pakete D2–D4. (gelesen in Lauf 1, 15:5x; Lauf 3 las Kurzstand, Lehren, Wahlen)"
+    }
+   },
+   "vorab": {
+    "f1": "laeden.json (Läden mit Grundstück, Straße, Art), stand-l2.json (Grundstücke: art eck/reihe, nutzung), karte.json (Straßen: Name, Klasse, Linie → Länge je Name gemessen: Kaistraße 1 559 m, Osttorstraße 467 m), versorgung-nachfrage.json (Bewohner je Haus, eingefroren), daten/wirtschaft.json (arten, Gruppen).",
+    "f2": "Bestand bleibt gleich (geprüft: 342 von 342 unverändert im Probelauf 20:07); Eckgrundstücke an Wohnstraßen in allen vier Altbauvierteln (geprüft: 16 gesetzt, keins fehlt); Kern lässt sich als 300 m um den Markt fassen (geprüft: alle D3-Kernstellen 39–126 m); Kern wirtschaft.js braucht jede Art in arten (gelesen: T.arten[l.art] ohne Rückfall).",
+    "f3": "Ursache: Obergrenze 12 und 50 m waren für Wohnstraßen gedacht und galten überall (Fragen b, c aus Lauf 1); Regel im Generator, nicht in der Welt.",
+    "f4": "pruef_laeden (L8 je 100 m, L14 Kern, L23; Gegenproben 25/25), pruef_versorgung (Selbsttest 9/9); Ausgangswert art/karte3/versorgung-antworten-ausgangswert.txt (10 Befunde) vor dem Bau.",
+    "f5": "Probe-Spieldatei: Sprungpunkte „Test: Stadt – Eckladen [Platzhalter] (Nordvorstadt)“, „Einkaufsstraße im Kern“, „Reisebüro [Platzhalter] (Nordvorstadt)“, „Gaststätte Platte Ost [Platzhalter]“; der Projektinhaber sieht sie nach dem Zusammenführen oder in der Probe.",
+    "f6": "Ein Datenlauf mit allen vier Antworten plus D6b; nicht angefasst: Häuser, Netze, Kerne, Hauptspieldatei, Namen."
+   },
+   "pruefer_vorab": "Zweiter Prüfer (Subagent, 29.11., 20:18–20:23, über Fassung 5, Vorlage pruefer-vorlage.md): 19 Befunde. 1 Bekleidung/Schuhe alle bis 96 m um den Markt (Ring); 2 24 von 40 an Gassen; 3 Kern bis 16 Läden je 100 m; 4 Vorstädte ohne Bekleidung; 5 Eckladen 40 m neben Kiosk, Kiosk/Getränke nicht in der Abstandsgruppe; 6 Reisebüros nicht im Kern, Platte West überversorgt; 7 14 statt 13 Reisebüros; 8 Obergrenze begünstigt kurze Nebenstraßen; 9 Kennungen der D-Läden verschoben; 10 Abstand der Eckläden ungeprüft; 11 L23 schwächer als Generator; 12 Fläche 80–200 m² fehlt; 13 Viertel-Liste doppelt; 14 Umland wirkt nicht; 15 WD25 Quelle ungeprüft/Altstadt; 16 Mindestwert 12 ohne Wahl; 17 WD26 vom Ergebnis gewählt; 18 WD28 Zirkelschluss; 19 WD24 Würfel je Viertel statt je 6 000. Behandlung: bauzettel-antworten-ab.md Abschnitt „Zweiter Prüfer“ (behoben 1–6, 10–13, 15–19; offen 7, 8, 9, 14 mit Grund).",
+   "neue_regel": true,
+   "probe": {
+    "bild": "art/karte3/probe-versorgung/lauf3-eck-bekleidung-reise.png",
+    "bilder": [
+     "art/karte3/probe-versorgung/lauf3-eck-bekleidung-reise.png",
+     "art/karte3/probe-versorgung/lauf3-fassung6.png"
+    ],
+    "stellen": [
+     "Test: Stadt – Eckladen [Platzhalter] (Nordvorstadt)",
+     "Test: Stadt – Einkaufsstraße im Kern (Bekleidung nebeneinander)",
+     "Test: Stadt – Reisebüro [Platzhalter] (Nordvorstadt)",
+     "Test: Stadt – Gaststätte Platte Ost [Platzhalter]"
+    ],
+    "vorbild": "keine Kartenvorbilder in art/vorbilder/; SB10 und die Quellen des Bauzettels bauzettel-antworten-ab.md"
+   },
+   "probe_okay": "„Das ist das Okay für Bau, Proben und Tests dieser Spur.“ und die Antworten b, c, d, f (Projektinhaber, 29.11.2026, 15:29 und 18:4x, in der geplanten Aufgabe) – kein eigenes Okay zur Probe; der zweite Prüfer lief über Fassung 5 als Probe vor Fassung 6.",
+   "fehlt": "Reisebüros in Not (Anforderung 7: Ursache im Kern Wirtschaft I, gemessen, WD32 – Aufgabe Zusammenführ-Lauf); Prüfungen anderer Kerne mit Befunden (Kurzstand); Grundschulen (Karten-Chat)"
+  },
+  {
    "id": "2026-11-29-2009-ausbau-c",
    "zeit": "2026-11-29 20:09",
    "eingetragen": "29.11.2026, 23:5x (Lauf 8, aus der geplanten Aufgabe C und wahlen-c.md)",
@@ -32269,6 +32775,238 @@
      "fehlt": "neues Paket mit eigenem Bauzettel (nichts Neues anfangen)"
     }
    ]
+  },
+  {
+   "id": "2026-11-29-2105-rundgang-d",
+   "zeit": "2026-11-29 20:09",
+   "eingetragen": "29.11.2026, 21:05 (automatischer Lauf 4 der Spur D, Wortlaut aus der geplanten Aufgabe)",
+   "system": "stadtdesign",
+   "wortlaut": "Projektinhaber 29.11.2026, 20:09: „Der Stopp und das zusammenführen an den festgelegten Uhrzeiten ist kein Muss, vor allem wenn die Sachen noch nicht fertig sind“; Auswahl „Bis fertig, Merge danach (Vorschlag)“ und „Nur fertig machen (Vorschlag)“ – „Die offenen Pakete abschließen und prüfen, nichts Neues anfangen.“ Liste der Spur D laut geplanter Aufgabe: Antworten b, c, f, d, D6b, danach die Prüfungen der Kerne auf den neuen Daten und der zweite Prüfer über die ganze Stadt (Rundgang über Fassung 4 und neuer) mit Behebung seiner Befunde – keine weiteren Punkte aus der D6-Liste.",
+   "okay": {
+    "wortlaut": "Projektinhaber 29.11.2026, 20:09: „Der Stopp und das zusammenführen an den festgelegten Uhrzeiten ist kein Muss, vor allem wenn die Sachen noch nicht fertig sind“; Auswahl „Bis fertig, Merge danach (Vorschlag)“ und „Nur fertig machen (Vorschlag)“ – „Die offenen Pakete abschließen und prüfen, nichts Neues anfangen.“ Liste der Spur D laut geplanter Aufgabe: Antworten b, c, f, d, D6b, danach die Prüfungen der Kerne auf den neuen Daten und der zweite Prüfer über die ganze Stadt (Rundgang über Fassung 4 und neuer) mit Behebung seiner Befunde – keine weiteren Punkte aus der D6-Liste.",
+    "wer": "Projektinhaber",
+    "wann": "29.11.2026, 20:09 (in der geplanten Aufgabe)",
+    "zeit": "2026-11-29 20:09"
+   },
+   "bezug": "2026-11-29-1537-stadtdesign, 2026-11-29-1957-antworten-d",
+   "deutung": "AUSBAU-D, Grenzen wie 2026-11-29-1537-stadtdesign. Zweiter Prüfer (Subagent, pruefer-vorlage.md) über alle Stellen der Spur D in der ganzen Stadt auf Fassung 6b; Befunde beheben, soweit sie in den Grenzen der Spur D liegen (Generatoren der Läden, Banken, Wachen, Zellen); sonst mit Grund in den Kurzstand. Keine neuen Arten, keine neuen D6-Punkte. Bei neuen Daten: Kette, Prüfungen der Kerne, Probe, Ladetest neu.",
+   "status": "teilweise",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Zweiter Prüfer über die ganze Stadt gelaufen, Befunde nummeriert im Auftrag (Feld pruefer_rundgang)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/auftraege.json",
+       "enthaelt": [
+        "Zweiter Prüfer (Subagent, 29.11., 21:08–21:13, über Fassung 6b"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Befunde behoben oder mit Grund offen (Kurzstand, Schlussstand)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-rundgang-ab.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "Fassung 7b"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-d.md",
+       "enthaelt": [
+        "## Schlussstand",
+        "Rundgang 7",
+        "Rundgang 12"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Formen, Netze, Grundstücke und Hauptspieldatei unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_d_gleich.py",
+       "erwartet": [
+        "0 Befunde"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Versorgung nur noch der Befund Grundschulen",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_versorgung.py",
+       "erwartet": [
+        "BEFUNDE: 2",
+        "grundschule: 0 Stellen",
+        "eckladen Ostvorstadt: 3 Stellen"
+       ],
+       "code_egal": true
+      }
+     ],
+     "fehlt": "2 Befunde: Grundschulen (Karten-Chat) und Eckladen Ostvorstadt 3 von 4 – jede freie Ecke an einer Wohnstraße liegt dort unter 150 m von Lebensmitteln (nächste 148 m), Frage (i) an den Projektinhaber; kein Lockern der Prüfung (F56)."
+    },
+    {
+     "nr": 5,
+     "text": "Läden L1–L26 ohne Befund, Gegenproben alle (neu L24 Stufe, L25 Hauptlage, L26 Mischung)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_laeden.py art/karte3/stadt-haeuser/laeden.json",
+       "erwartet": [
+        "L24 +0",
+        "L25 +0",
+        "L26 +0"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_laeden.py art/karte3/stadt-haeuser/laeden.json --gegenprobe",
+       "erwartet": [
+        "'L24 Gasse am Markt': True",
+        "'L26': True",
+        "'L25': True"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Probe-Spieldatei mit Sprungpunkt „Test: Stadt – Fußgängerzone (Bekleidung, Fassung 7)“, Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "dist/der-block-karte3-probe-d.html",
+       "enthaelt": [
+        "Test: Stadt – Fußgängerzone (Bekleidung, Fassung 7)"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-versorgung/ladetest-d.txt",
+       "enthaelt": [
+        "Fassung 7b",
+        "LADETEST: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Prüfungen der Kerne auf Fassung 7b gelaufen, Abweichungen mit Ursache im Kurzstand",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-versorgung/kerne-d.txt",
+       "enthaelt": [
+        "Fassung 7b",
+        "KERNE FERTIG",
+        "k3-gesamt"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-d.md",
+       "enthaelt": [
+        "Fassung 7b",
+        "Keine Prüfung wurde gelockert"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Zweiter Prüfer über die Behebung (Fassung 7) gelaufen, Befunde behoben oder mit Grund offen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/auftraege.json",
+       "enthaelt": [
+        "Zweiter Prüfer über Fassung 7 (Subagent"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-rundgang-ab.md",
+       "enthaelt": [
+        "Fassung 7b (zweiter Prüfer über Fassung 7"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Verbindungsplan → Bauzettel `docs/plan/bauzettel-<system>-ab.md` mit „## Quellen“ und „## Annahmen“ → Prüfung zuerst mit Ausgangswert",
+     "regel": "Abschnitt 3 (gelesen Lauf 4, 21:1x): Befunde des Prüfers beheben nur über Generatoren der Spur D; Kerne nicht ändern; uebergabe*.md nicht ändern; oft hochladen mit Herzschlag."
+    },
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "**Dichte fällt vom Zentrum;** Läden an Hauptstraßen und Ecken, Industrie an Gleis und Wasser, Speicher am Kai.",
+     "regel": "SB10 ist der Maßstab des Rundgangs (Lage der Läden); SB6 Altstadt-Parzellen 6–11 m (für WD25 nicht übertragbar), SB8 Platte."
+    },
+    "docs/plan/bauzettel-laeden-karte3.md": {
+     "zitat": "A26: Läden an Hauptstraßen und Ecken, Industrie an Gleis und Wasser.",
+     "regel": "Lageregeln des Bestands (A4, A26, O7) gelten auch für die neuen Stellen; Bestand (342) bleibt."
+    },
+    "docs/plan/uebergabe-gamedesign.md": {
+     "zitat": "wird eine Prüfung rot, zuerst die Fälle ausgeben und die Ursache im Kern suchen, nie die Grenze verschieben",
+     "regel": "Anhang E 3 und 18: rote Prüfungen der Kerne erst mit gefundener Ursache zuschreiben; Vergleichs-Commits im Klon prüfen (F78)."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "Prüfer als eigener Agent, ändert nichts; Antwort ins Feld pruefer_rundgang."
+    }
+   },
+   "vorab": {
+    "f1": "Daten Fassung 6b: art/karte3/stadt-haeuser/laeden.json (465 offene Läden), art/karte3/wirtschaft.json, polizei-daten.json (Wachen, 174 Zellen), geld-orte.json (Banken, Automaten), aerzte-d.json, versorgung-nachfrage.json (Bewohner je Haus, eingefroren).",
+    "f2": "Annahme: Fassung 6b ist der hochgeladene Stand (git 8c14160, geprüft: Sperre und Kurzstand nennen 6b, pruef_versorgung gibt BEFUNDE: 1). Annahme: Befunde des Rundgangs betreffen nur Generatoren der Spur D – je Befund geprüft, sonst Karten-Chat oder Kern.",
+    "f3": "Rundgang sucht Ursachen in den Regeln (versorgung_d in laeden.py), nicht Einzelstellen; Einzelstellen nur, wenn die Regel sie nicht erklären kann.",
+    "f4": "pruef_versorgung.py, pruef_laeden.py, pruef_d_gleich.py, mess_kaufkraft_d.cjs; Ausgangswert: Versorgung 1 Befund, Läden L1–L24 0, d_gleich 0, in Not 54/465.",
+    "f5": "Planbilder lauf4-*.png (vorher/nachher je Art); Sprungpunkte der Probe-Spieldatei.",
+    "f6": "Kleinster Schritt: Befundliste im Kurzstand; Behebung je Regel mit neuer Kette; nicht angefasst: Formen, Netze, Grundstücke, Kerne, Immobilien (Spur A)."
+   },
+   "pruefer_rundgang": "Zweiter Prüfer (Subagent, 29.11., 21:08–21:13, über Fassung 6b, Vorlage pruefer-vorlage.md, ganze Stadt): 13 Befunde. Gesamtbild: Läden je 1 000 Bewohner nach Abstand vom Markt 11,5 → 4,3 → 5,5 → 4,6 → 1,6, ohne Bahnhofsviertel fallend – SB10 hält im Großen. 1 Fußgängerzone halb leer (34 Grundstücke, 20 mit Wohnhaus, 8 mit Laden), 8 von 12 Schuhläden in Gassen 64–79 m vom Markt (L431–L438), keiner an der Fußgängerzone – Ursache bekl_grenze_d je Straßenname (Stücke 16–90 m → je 2); 2 4 je 100 m im Kern, obwohl WD25 die Quelle für die Altstadt (Parzellen 6–11 m) ausschließt; 3 Radius 150 m um Markt und Meile macht Gassen zur Hauptlage (laeden.py haupt_lage): 26 von 111 neuen Läden > 20 m von Haupt-/Sammel-/Schnellstraße, L384 Supermarkt 81 m in einer Gasse (gegen WD15), L349 Bank, L374 Post, L372 Bank, L459 Reisebüro; 150 m ohne Quelle und nicht in den Wahlen; 4 Altstadt doppelt gezählt: 11 Banken (1 je 1 199), 5 Reisebüros (1 je 2 637) – soll[KERN] += kern zusätzlich zum Anteil nach Bewohnern; dieselbe Bankgruppe 3-mal in 313 m; 5 Post: WD8 sagt 400 m, WD12 und Code 300 m; 9 von 13 Postämtern 311–366 m vom nächsten; 6 Mischung der Banken (9 Genossenschaft, 17 Sparkasse, 6 Geschäftsbank) ohne Ost-Quelle; 7 nur Hausärzte, keine Zahn-/Fachärzte, Polikliniken nur in der Platte; 8 kaum Leerstand (15 von 480, 3 %), keine Zahl in den Docs; 9 nichts am Stadtrand (grüne Wiese fehlt, auch als offener Punkt); 10 Zahlen von 1993 als 1996 ohne eigene Wahl (Drogerie, Bekleidung, Schuhe); 11 Bäcker und Fleischer je 13 (1 je 6 300) als Lücke im Stadtbild nicht genannt; 12 weitere Apotheken-Paare des Bestands unter 150 m (L083/L126 106 m, L208/L210 135 m); 13 zwei Bevölkerungszahlen (Generator 82 592, pruef_versorgung 81 942). Unauffällig: Supermärkte ≥ 210 m, Eckläden Soll = Ist, Wohngebietszentren, Zellen, Post-Wege ≤ 807 m.",
+   "pruefer_fassung7": "Zweiter Prüfer über Fassung 7 (Subagent, 29.11., 22:0x, nach dem Bau der Behebung): Befunde 1, 3, 4, 5, 10, 13 des Rundgangs behoben (Fußgängerzone 38 → 50 Läden bis 12 m, Läden abseits der Hauptlage 27 → 18, davon 16 Eckläden; Banken Altstadt 11 → 7). 12 neue Befunde: 1 „Kante des Markts“ am ganzen Grundstück gemessen – 6 Gassen-Grundstücke (Nebenstraße 81, 41, 38; Tür 20–86 m vom Markt) als Stufe 0, dort L404, L405, L408, L410, Bank L346; 2 L24/L25 rechnen denselben Fehler mit, Gegenprobe schließt den Fall aus; 3 Hafentorstraße (Fußgängerzone) mit 12 von 12 voll, 6 freie Wohnhäuser, 8 Schuhläden an Sammelstraßen – Obergrenze 12 an der Fußgängerzone ohne Wahl; 4 Fußgängerzone 61 % Bekleidung, 1 Schuhladen, 5 Schuhläden in einer Reihe an der Osttorstraße; 5 verteile_d rundet zweimal – Ostvorstadt 7 statt 6 Banken, Kern kaum dichter; 6 Lebensmittel Altstadt und Bahnhofsviertel ohne Platz, pruef_versorgung meldet es nicht; 7 Banken am Markt 59–71 m auseinander, alle Geschäftsbanken am Markt; 8 WD7 nennt 17 : 9 : 6, gemessen 18 : 9 : 6, Kommentar im Code veraltet; 9 150-m-Kreis steckt noch in ok_lage und wert (Bestand); 10 WD29 unverändert, bekl_grenze_d-Docstring veraltet; 11 12 m Markt-Kante ohne Grund; 12 L24 prüft keine Mischung, L25 nimmt Bekleidung im Kern ganz aus.",
+   "fehlt": "Eckladen Ostvorstadt 3 von 4 (Frage i), Grundschulen (Karten-Chat); Rundgang 7, 8, 9, 11, 12 offen mit Grund (Kurzstand, Schlussstand) – nichts Neues anfangen (20:09).",
+   "neue_regel": true,
+   "pruefer_vorab": "Zweiter Prüfer (Subagent, 29.11., 21:08–21:13, über Fassung 6b, Vorlage pruefer-vorlage.md, ganze Stadt): 13 Befunde. Gesamtbild: Läden je 1 000 Bewohner nach Abstand vom Markt 11,5 → 4,3 → 5,5 → 4,6 → 1,6, ohne Bahnhofsviertel fallend – SB10 hält im Großen. 1 Fußgängerzone halb leer (34 Grundstücke … (vollständig im Feld pruefer_rundgang); nach dem Bau zweiter Prüfer über Fassung 7 (Feld pruefer_fassung7).",
+   "probe": {
+    "bild": "art/karte3/probe-versorgung/lauf4-fassung7-bekleidung.png",
+    "bilder": [
+     "art/karte3/probe-versorgung/lauf4-banken-post.png",
+     "art/karte3/probe-versorgung/lauf4-fassung7-bekleidung.png",
+     "art/karte3/probe-versorgung/lauf4-fassung7-banken-post.png"
+    ],
+    "stellen": [
+     "Test: Stadt – Fußgängerzone (Bekleidung, Fassung 7)",
+     "Test: Stadt – Großbank am Markt [Platzhalter]",
+     "Test: Stadt – Einkaufsstraße im Kern (Bekleidung nebeneinander)",
+     "Test: Stadt – Bank Schweinspart (neue Stelle, Nordvorstadt)"
+    ],
+    "vorbild": "keine Kartenvorbilder in art/vorbilder/; SB10, SB6, A26"
+   },
+   "probe_okay": "„Das ist das Okay für Bau, Proben und Tests dieser Spur.“ (Projektinhaber 29.11.2026, 15:29) und „Nur fertig machen (Vorschlag)“ – Liste mit zweitem Prüfer über die ganze Stadt und Behebung seiner Befunde (20:09); kein eigenes Okay zur Probe, die Probe ist der Probelauf von laeden.py vor jeder Kette (Fassung 7 und 7b)."
   },
   {
    "id": "2026-11-29-2107-ausbau-b",
@@ -32885,6 +33623,353 @@
     "f6": "Kleinster Schritt je Paket eine Zahl oder eine Bedingung; nicht angefasst: Hauptspieldatei, fahren.js, verkehr.js, Motor, alt/, Ladendaten; Stufe „Ermittlung“ nicht gebaut."
    },
    "pruefer": "Zweiter Prüfer über C8 Fassung 3 (Agent, 29.11.2026, 21:33–21:55): 16 Befunde (Summe statt je Stück, kleine Beute ohne Gewichtsgrenze, Maske schützt ganz, Tresorbohrer 9 kg in der Tasche, Handschuhe gesehen bei Besitz, Beschreibung im Auto, Kleidung fehlt, zwei Beute-Wege, Bauzettel nicht nachgezogen, Lücken der Prüfung) und 17 eigene Varianten, 14 grün – alle eingearbeitet (Bauzettel Inventar Abschnitt 8, Zeilen in test/k3-inventar-mutationen.cjs)."
+  },
+  {
+   "id": "2026-11-30-0105-nacht-d",
+   "zeit": "2026-11-30 00:31",
+   "eingetragen": "30.11.2026, 01:05 (automatischer Lauf 5 der Spur D, Wortlaut aus der geplanten Aufgabe)",
+   "system": "stadtdesign",
+   "wortlaut": "Projektinhaber 30.11.2026, 00:31: „Wir haben genug zu tun oder? Nachts bleibt nichts stehen?“; Auswahl „Offene Punkte abarbeiten (Vorschlag)“ – „Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen. … Zusammengeführt wird dann Montag um 12:00.“ und zu Fragen „Nach Vorschlag entscheiden“ – „Die Spur entscheidet selbst, markiert es als kippbar und baut weiter. Namen und Design bleiben trotzdem Platzhalter.“",
+   "okay": {
+    "wortlaut": "Projektinhaber 30.11.2026, 00:31: „Wir haben genug zu tun oder? Nachts bleibt nichts stehen?“; Auswahl „Offene Punkte abarbeiten (Vorschlag)“ – „Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen. … Zusammengeführt wird dann Montag um 12:00.“ und zu Fragen „Nach Vorschlag entscheiden“ – „Die Spur entscheidet selbst, markiert es als kippbar und baut weiter. Namen und Design bleiben trotzdem Platzhalter.“",
+    "wer": "Projektinhaber",
+    "wann": "30.11.2026, 00:31 (in der geplanten Aufgabe)",
+    "zeit": "2026-11-30 00:31"
+   },
+   "bezug": "2026-11-29-1537-stadtdesign, 2026-11-29-1957-antworten-d, 2026-11-29-2105-rundgang-d",
+   "deutung": "AUSBAU-D, Grenzen wie 2026-11-29-1537-stadtdesign. Offene Punkte aus dem Schlussstand (kurzstand-d.md Fassung 4) nach Wichtigkeit, je gründlich wie ein Paket: N1 Fleischer nach Dichte (Bäcker bleiben 13 – Goldene Kruste, Entscheidung des Projektinhabers), Optiker und Buchläden mit Quelle gemessen; N2 Zahn- und Fachärzte, Poliklinik als Daten zur Probe; Fragen g–m nach Vorschlag (Wahl „nach Vorschlag, 30.11., kippbar“, Kurzstand „Für den Projektinhaber zum Kippen“). Keine Namen, kein Design, keine fal-Bilder, keine Aufträge des Karten-Chats. Ab 30.11., 11:00 kein neues Stück; bis 11:30 Schlussstand, Sperre „fertig“. Dazu N3: Hausärzte nach der Regel der Zahn-/Fachärzte (Befund 2 des zweiten Prüfers N1/N2, WD44). N4: Teilwort-Fehler „Meile“ in frei_kand und L8 (byte-gleich). N5: Vergleich mit dem Land Brandenburg 1993 (HGZ-3), nur Messung. N6: Drogerie nach Landdichte (Frage n, WD48); Elektro/Getränke gebaut und zurückgenommen.",
+   "status": "teilweise",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "N1 Fleischer nach Dichte (22, Bäcker bleiben 13), Optiker und Buchläden mit Quelle gemessen; Bauzettel mit Quellen und Annahmen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-fachhandel-ab.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "Zweiter Prüfer"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_versorgung.py",
+       "erwartet": [
+        "fleischer +22 ",
+        "buchladen +4 ",
+        "optiker +4 "
+       ],
+       "code_egal": true
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "N2 Zahn-, Fachärzte, Gesundheitszentrum als Daten zur Probe (Soll erreicht, SB10, keine Paare/Ketten), Prüfung mit Gegenproben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-fachaerzte-ab.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "Runde 3"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_versorgung.py",
+       "erwartet": [
+        "zahnarzt +52 ",
+        "facharzt +60 ",
+        "poliklinik +1 "
+       ],
+       "code_egal": true
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_versorgung.py --selbsttest",
+       "erwartet": [
+        "SELBSTTEST: 17 von 17"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "N3 Hausärzte nach derselben Regel (Kette an Grenzstraßen behoben)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-hausaerzte-ab.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "4/41"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Läden L1–L26 ohne Befund, Gegenproben alle; Formen, Netze, Hauptspieldatei unverändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_laeden.py art/karte3/stadt-haeuser/laeden.json",
+       "erwartet": [
+        "L23 +0",
+        "L25 +0"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_d_gleich.py",
+       "erwartet": [
+        "0 Befunde"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Versorgung nur noch die alten Befunde (Grundschulen, Eckladen Ostvorstadt)",
+     "status": "teilweise",
+     "fehlt": "2 Befunde: Grundschulen (Karten-Chat) und Eckladen Ostvorstadt 3 von 4 – Frage (i) nach Vorschlag: Untergrenze bleibt, Prüfung nicht gelockert (F56).",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_versorgung.py",
+       "erwartet": [
+        "BEFUNDE: 2",
+        "grundschule: 0 Stellen",
+        "eckladen Ostvorstadt: 3 Stellen"
+       ],
+       "code_egal": true
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Probe-Spieldatei mit Sprungpunkten Lauf 5, Ladetest",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "dist/der-block-karte3-probe-d.html",
+       "enthaelt": [
+        "Test: Stadt – Fleischer [Platzhalter] (neu, Lauf 5)",
+        "Test: Stadt – Gesundheitszentrum (ehemalige Poliklinik, nur Daten)"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-versorgung/ladetest-d.txt",
+       "enthaelt": [
+        "Fassung 9b",
+        "LADETEST: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Prüfungen der Kerne auf Fassung 9b, Abweichungen mit Ursache im Kurzstand; Kaufkraft gemessen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-versorgung/kerne-d.txt",
+       "enthaelt": [
+        "Fassung 9b",
+        "KERNE FERTIG",
+        "k3-gesamt"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-versorgung/kaufkraft-fassung9.txt",
+       "enthaelt": [
+        "Fassung 9b",
+        "in Not je Art"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-d.md",
+       "enthaelt": [
+        "Fassung 9b",
+        "Keine Prüfung wurde gelockert",
+        "NPC II"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 8,
+     "text": "Fragen g–m nach Vorschlag entschieden, kippbar, im Kurzstand",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-d.md",
+       "enthaelt": [
+        "## Für den Projektinhaber zum Kippen",
+        "(g) Obergrenze",
+        "(m) Mischung"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-d.md",
+       "enthaelt": [
+        "WD43",
+        "WD44",
+        "WD45"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 9,
+     "text": "Zweiter Prüfer je Paket, Befunde behoben oder mit Grund offen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/auftraege.json",
+       "enthaelt": [
+        "Zweiter Prüfer Runde 3",
+        "Zweiter Prüfer N3"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 10,
+     "text": "N4 Obergrenze auch an den Nebenstraßen der Meile (Generator und L8), Daten byte-gleich",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-obergrenze-meile-ab.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "byte-gleich"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_laeden.py art/karte3/stadt-haeuser/laeden.json --gegenprobe",
+       "erwartet": [
+        "'L8 Nebenstraße der Meile': True"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_laeden.py art/karte3/stadt-haeuser/laeden.json --gegenprobe",
+       "erwartet": [
+        "'L8 Nebenstraße der Meile, genau 12 \\(kein Befund\\)': True"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 11,
+     "text": "N5 Vergleich mit dem Land Brandenburg 1993 als Messung (kein Soll), Vorschlag zum Kippen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-landvergleich-ab.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "Tab. 4.1"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_versorgung.py",
+       "erwartet": [
+        "Vergleich mit dem Land Brandenburg 1993",
+        "Vergleich mit den kreisfreien Städten Brandenburgs 1993",
+        "sonstiger Facheinzelhandel"
+       ],
+       "code_egal": true
+      }
+     ]
+    },
+    {
+     "nr": 12,
+     "text": "N6 Drogerie nach Landdichte (9); Elektro/Getränke zurückgenommen nach zweitem Prüfer",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-fachhandel2-ab.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "Fassung 9b"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_versorgung.py",
+       "erwartet": [
+        "drogerie9 +9 "
+       ],
+       "code_egal": true
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Verbindungsplan → Bauzettel `docs/plan/bauzettel-<system>-ab.md` mit „## Quellen“ und „## Annahmen“ → Prüfung zuerst mit Ausgangswert",
+     "regel": "Abschnitt 3 (gelesen Lauf 5, 00:4x): je Punkt Bauzettel, Prüfung zuerst, Kette, Kerne, Probe, zweiter Prüfer; Kerne und uebergabe*.md nicht ändern; oft hochladen mit Herzschlag."
+    },
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "**Dichte fällt vom Zentrum;** Läden an Hauptstraßen und Ecken, Industrie an Gleis und Wasser, Speicher am Kai.",
+     "regel": "SB10: neue Fleischer an der Hauptlage (Haupt-/Sammelstraße, Einmündung); Praxen an Haupt-/Sammelstraßen, Fachärzte zum Zentrum hin."
+    },
+    "docs/plan/bauzettel-laeden-karte3.md": {
+     "zitat": "A26: Läden an Hauptstraßen und Ecken, Industrie an Gleis und Wasser.",
+     "regel": "Lageregeln des Bestands gelten für die neuen Fleischer; Bestand (342) und Goldene Kruste (13 Filialen, O7) bleiben."
+    },
+    "docs/plan/uebergabe-gamedesign.md": {
+     "zitat": "wird eine Prüfung rot, zuerst die Fälle ausgeben und die Ursache im Kern suchen, nie die Grenze verschieben",
+     "regel": "Anhang E 3: rote Kern-Prüfungen nach den neuen Daten mit Ursache in den Kurzstand, nicht lockern (F56)."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "Zweiter Prüfer als eigener Agent je Paket, ändert nichts; Antwort ins Feld pruefer_n1 bzw. pruefer_n2."
+    }
+   },
+   "vorab": {
+    "f1": "Daten Fassung 7b (git a857d3f, hochgeladen): laeden.json 469 offene Läden, davon 13 Fleischer, 4 Optiker, 4 Buchläden, 13 Bäckereien (alle Goldene Kruste); aerzte-d.json 46 Hausarztpraxen (art 'arzt'); wirtschaft.json 81 888 Bewohner; versorgung-nachfrage.json 82 592 (eingefroren, WD4).",
+    "f2": "Annahmen: (1) HGZ-3/93 Tab. 3.1 zählt Arbeitsstätten ohne Handwerk – Wortlaut Nürnberg HGZ 1993 Kap. 2 („Ladengeschäfte des Lebensmittelhandwerks (Bäckereien, Metzgereien)“ nicht erfasst), also Untergrenze; (2) Bäcker-Zahl ist Entscheidung (ladenliste-v1: Goldene Kruste 13 Filialen) – nicht anfassen; (3) neue Zeile am Ende von VERSORGUNG_D lässt alle früheren Kennungen gleich (LD14) – nach dem Bau mit pruef_d_gleich und Vergleich der Kennungen geprüft; (4) Wirtschaft I trägt mehr Fleischer (D6b: Kaufkraft über Kapazität 1,2 Mio. DM / 91 Tage) – mit mess_kaufkraft_d gemessen.",
+    "f3": "Ursache der Lücke ist die Tabelle des Bestands (13 Fleischer) ohne Dichte-Zeile; Regel in den Generator (VERSORGUNG_D), nicht Einzelstellen.",
+    "f4": "pruef_versorgung.py (neu: fleischer, buchladen, optiker mit Obergrenze, zahnarzt, facharzt, poliklinik; Selbsttest mit Grenzfall Optiker), pruef_laeden.py, pruef_d_gleich.py, mess_kaufkraft_d.cjs. Ausgangswert 01:0x: 6 Befunde (Grundschulen, Fleischer 13/15, Zahnärzte 0/52, Fachärzte 0/60, Poliklinik 0/1, Eckladen Ostvorstadt 3/4) – art/karte3/probe-versorgung/versorgung-lauf5-ausgangswert.txt.",
+    "f5": "Sprungpunkte der Probe „Test: Stadt – Fleischer [Platzhalter] (neu)“, „Test: Stadt – Zahnarzt/Facharzt/Poliklinik (Daten)“; Planbild der Stellen.",
+    "f6": "Kleinster Schritt: N1 (Fleischer) allein mit Kette und Kernen, dann N2 (nur aerzte_d.py). Nicht angefasst: Bäcker, Bestand, Formen, Netze, Grundstücke, Kerne, Immobilien (Spur A), Namen."
+   },
+   "pruefer_n1n2": "Zweiter Prüfer (Subagent, 30.11., 01:2x, über Fassung 8, N1 und N2 zusammen; Vorlage pruefer-vorlage.md): 17 Befunde, „Baureif: nein“. 1 Ärzte als Dreiergruppe (47/52 Zahnärzte < 100 m vom Hausarzt, Median 27 m); 2 Hälfte der Praxen der Nordvorstadt an den Grenzstraßen (32/59); 3 Haus T2812_3 mit 11 Praxen; 4 Gesundheitszentrum am Punkt mit kleinster Nummer statt Zufahrt; 5 neue Fleischer kleben an Bank/Supermarkt (L488–L491); 6 SB10 fehlt bei Fachärzten; 7 keine Fleischer an Ecken, 150-m-Verbot um Eckläden nur eigene Wahl; 8 Bahnhofsviertel ohne Fleischer; 9 WD38/WD40 fehlen in wahlen-d.md; 10 Untergrenze (Handel) und Ziel (Handwerk) zählen getrennte Gruppen; 11 Annahme 3 verdreht (2000 als Untergrenze); 12 Ziel 1 370 zählt Angestellte; 13 GZ-Ärzte angestellt, nicht von freier Praxis abziehen; 14 Optiker-Obergrenze unbelegt; 15 Vorbehalt Texterkennung fehlt in pruef_versorgung; 16 Bewohnerzahl 81 942 statt 81 842; 17 Planbild gegen f9005ac statt 7b. Behebung Fassung 8b: 1, 3, 4, 6, 9–17 behoben; 2, 5, 7, 8 offen mit Grund (Kurzstand).",
+   "pruefer_n1n2_r2": "Zweiter Prüfer Runde 2 (Subagent, 30.11., 01:3x, über Fassung 8b): 18 Befunde, „Baureif: nein“. 1 Häufung genau an 50 m, Dreiergruppen nur verschoben (44/46 Zahnärzte < 100 m vom Hausarzt); 2 Fachärzte im Kern als 50-m-Gitter, 17/18 an Gassen; 3 Perlenkette Plattenstraße (26/57 Praxen der Nordvorstadt ≤ 30 m vom Rand); 4 P01 auf der Gegenseite der Plattenstraße; 5 Platte nur auf Nachbarhäuser verteilt, 4 ohne Quelle; 6 Rückfall F36–F42 an Wohnstraßen; 7 Fleischer an Bank/Supermarkt; 8 Häufung an 150 m zu Eckläden; 9 Bahnhofsviertel ohne Fleischer; 10 Kurzstand nicht nachgezogen; 11 Fassung 7b hatte 81 888, nicht 81 942; 12 Gesundheitszentrum 1993 1 je 45 000 – 2001er Zahl ist Untergrenze; 13 SB10 nur je Viertel gemessen; 14 eigene Zahlen ohne Quelle; 15 Bauzettel gegen Code (Wohnstraße); 16 Optiker-Text widersprüchlich; 17 „obere Schätzung“ unbelegt; 18 Planbilder (Titel, Eckläden gleich gezeichnet). Behebung Fassung 8c: 1–4, 6, 11–13, 15–18 behoben (Praxen ohne Hauptstraßen-Pflicht nach Weg, Ringprüfung, P01 Krankenhausseite, Soll 1–2, Texte); 5, 7–9, 14 offen mit Grund im Kurzstand; 10 Kurzstand Fassung 5.",
+   "pruefer_n2_r3": "Zweiter Prüfer Runde 3 (Subagent, 30.11., 01:4x, über Fassung 8c, nur N2): 12 Befunde, „Baureif: nein“. B1 Paare Facharzt–Zahnarzt (Median 32 m, 15/55 unter 20 m; Zufall 2,6); B2 Raster 85–99 m der Fachärzte in der Altstadt; B3 Stufe an der Altstadt, kein Gefälle; B4 SB10 nur halb (Ring 0 dichtest, Zahn-/Hausärzte steigen nach außen); B5/B6 „Praxen an Hauptstraßen“ steht nicht in SB10; B7 „nach Weg“ ist Luftlinie; B8 Annahme 5 veraltet; B9 Median 92 statt 94 m; B10 doppelte Zeile; B11 Zufahrt ungenau; B12 keine Prüfung auf Obergeschoss. Behebung Fassung 8d: Zufall nach Bewohnern (eigener Strang), Fachärzte ohne Mindestabstand, mindestens 2 Geschosse, Zufahrt auf der Gehwegkante, Paar-Prüfung mit Gegenprobe (jetzt 1/46 und 3/55), Texte berichtigt; B3/B4 für Haus-/Zahnärzte mit Grund offen (folgen den Bewohnern), Steigen im zweiten Ring offen, kippbar.",
+   "pruefer_n3": "Zweiter Prüfer N3 (Subagent, 30.11., 01:5x, über Fassung 8e erster Bau): 9 Befunde, „Baureif: nein“. 1 Zufall je Viertel neu gesät (gleiche Ränge in jedem Viertel); 2 Ausreißer am Stadtrand (Z25, Z30 in der westlichsten Reihe); 3 Paar-Prüfung ohne Hausärzte und ohne gleiche Art; 4 Hausarzt fällt still weg ohne nicht_gesetzt; 5 „ein Haus, eine Praxis“ und Kopfsatz ohne Quelle; 6 veraltete Kommentare, toter Code, stand/quelle; 7 Kurzstand widerspricht N3; 8 ältere Docs ohne Hinweis auf N3; 9 Zahnärzte je Bewohner nach außen dichter (Rundung). Behebung: 1, 3, 4, 6–8 behoben; 2 nach Fix 2/159 in den westlichsten 70 m (Bewohner 1,8 %); 5 als eigene Wahl benannt; 9 Text berichtigt.",
+   "pruefer_n4n5": "Zweiter Prüfer (Subagent, 30.11., 02:2x, N4 und N5): 13 Befunde, „Baureif: nein“. N4: 1 L24 noch Teilwort; 2 „Markt“ greift nie; 3 Gegenprobe nicht am Grenzfall (14 statt 13); 4 Hof-Läden fest gegen 12. N5: 5 Bekleidung/Schuhe zwei Zahlen aus „demselben Heft“; 6 Fleischer mit Handwerk gegen Zeile ohne; 7 Einzelhandel gesamt mit Handwerk; 8 Gaststätte als Kneipe; 9 Kiosk-Zuordnung; 10 Tankstellen-Zahl unplausibel; 11 Fahrrad/Sport-Zeile; 12 Vorschlag (n) nach Landdichte; 13 Docs uneinig. Behebung: 1, 3, 5–13 behoben (Gegenprobe 13/12, HGZ-1/HGZ-3 benannt, Zuordnungen, Vorschlag nach Kaufkraft); 2 vermerkt; 4 offen (Bestand).",
+   "pruefer_rundgang5": "Zweiter Prüfer Rundgang über Lauf 5 (Subagent, 30.11., 02:3x, a857d3f..HEAD): 18 Befunde, „Zusammenführbar: nein“; Daten und Prüfer grün, nicht gelockert, Grenzen eingehalten. 1 Fach-/Zahnärzte einzeln statt in Ärztehäusern; 2 eine Praxis je Arzt; 3 Bestandslücken (Restaurants, Hotels, Getränke …); 4 Ringe ohne Gefälle; 5, 6 Änderungen an Bestand-Code ohne AUSBAU-D-Block; 7 Abnahme nach N4/N5 nicht im Zweig, Sperre läuft; 8–18 Kurzstand, WD38, Bauzettel, Entscheidungsliste nachziehen, Fleischer-Lage erklären, Hotels in Karten-Chat-Liste, NPC II B5 und Bestand-Code für den Zusammenführ-Lauf. Behebung: 5–18 behoben (Blöcke markiert, Docs, Sprungpunkt-Text, Probe neu, Abnahme und Sperre am Ende); 1–4 offen mit Grund im Kurzstand (1–2 keine Quelle gelesen, 3 neue Arten/Grundstücke, 4 Rundung je Viertel).",
+   "pruefer_n6": "Zweiter Prüfer N6 (Subagent, 30.11., 02:5x, über Fassung 9): 14 Befunde, „Baureif: nein“. N6-1/6 Tür an der Nebenstraße bei 7 Eckgrundstücken; N6-2 Getränke in Altstadt-Gassen; N6-3 drei Elektro in 113 m; N6-4 Altbestand an Nebenstraßen zählt mit; N6-5 Elektro/Getränke in der Platte ohne Vorbild; N6-7 Soll aus dem Kern zurückgerechnet; N6-8 Elektro nach dem Bau nicht gemessen; N6-9 Getränke 11 > 10,74; N6-10 Kern 4 statt 30 %; N6-11 Abstände ohne Quelle; N6-12 WD17/WD18; N6-13 HGZ-1/HGZ-3; N6-14 Beschriftung. Behebung Fassung 9b: Elektro und Getränke zurückgenommen (N6-2 bis N6-11 entfallen), Drogerie bleibt; N6-12–14 behoben; N6-1/6 offen (Regel haupt_lage, Tür aus haeuser.py) im Kurzstand.",
+   "pruefer_n5b": "Zweiter Prüfer N5b (Subagent, 30.11., 03:3x): 9 Befunde, „Baureif: nein“ – Getränke nur mit Kiosken im Rahmen (1, 2), Gaststätten fast nur Imbiss (3), Apotheken/Drogerien über allen vier (4), „über allen vier“ fehlte (5), Bezeichnung 52.1 (6), Umfang der Tabelle (7), zwei Landeseinwohner (8), keine Wache gegen nicht zugeordnete Arten (9). Alle behoben bzw. vermerkt."
   },
   {
    "id": "2026-11-30-0108-ausbau-a",
@@ -33843,6 +34928,104 @@
    "fehlt": "A7b–d (Taxi fahren, Lieferfahrer, Bus/Bahn) brauchen den Verkehr von Spur B – Zusammenführ-Lauf; GL3/GL4 der Geld-Leiter bleiben rot (E1 nach Vorschlag, kippbar)"
   },
   {
+   "id": "2026-11-30-0600-kerne-ursachen-d",
+   "zeit": "2026-11-30 00:31",
+   "eingetragen": "30.11.2026, 06:00 (automatischer Lauf 6 der Spur D, Wortlaut aus der geplanten Aufgabe)",
+   "system": "stadtdesign",
+   "wortlaut": "Projektinhaber 30.11.2026, 00:31: „Wir haben genug zu tun oder? Nachts bleibt nichts stehen?“; Auswahl „Offene Punkte abarbeiten (Vorschlag)“ – „Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen. … Zusammengeführt wird dann Montag um 12:00.“ und zu Fragen „Nach Vorschlag entscheiden“ – „Die Spur entscheidet selbst, markiert es als kippbar und baut weiter. Namen und Design bleiben trotzdem Platzhalter.“",
+   "okay": {
+    "wortlaut": "Projektinhaber 30.11.2026, 00:31: „Wir haben genug zu tun oder? Nachts bleibt nichts stehen?“; Auswahl „Offene Punkte abarbeiten (Vorschlag)“ – „Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen. … Zusammengeführt wird dann Montag um 12:00.“ und zu Fragen „Nach Vorschlag entscheiden“ – „Die Spur entscheidet selbst, markiert es als kippbar und baut weiter. Namen und Design bleiben trotzdem Platzhalter.“",
+    "wer": "Projektinhaber",
+    "wann": "30.11.2026, 00:31 (in der geplanten Aufgabe)",
+    "zeit": "2026-11-30 00:31"
+   },
+   "bezug": "2026-11-30-0105-nacht-d, 2026-11-29-1537-stadtdesign",
+   "deutung": "AUSBAU-D, Grenzen wie 2026-11-29-1537-stadtdesign. Offener Punkt aus dem Kurzstand (Fassung 6): Ursachen der roten Prüfungen anderer Kerne auf Fassung 9b nachverfolgen (Lieferwagen L1, L7, L10; NPC I N4; NPC II B8; Betriebe B3, B4; Polizei I P5, P10) – nur lesen und messen (Diagnose-Kopien der Tests im Arbeitsordner, Tests und Kerne unverändert). Liegt die Ursache in den Daten der Spur D, wird sie dort behoben (eigenes Stück); liegt sie im Test oder Kern, steht sie mit Beleg im Kurzstand für den Zusammenführ-Lauf. Keine Prüfung gelockert (F56), kein Kern geändert.",
+   "status": "erfüllt",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Ursache jeder roten Prüfung anderer Kerne auf Fassung 9b gemessen (L1, L7, L10, N4, B8, B3, B4, P5, P10), je mit Zeile in Kern oder Test; keine Prüfung gelockert, kein Kern geändert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/probe-versorgung/kerne-ursachen-d.txt",
+       "enthaelt": [
+        "1. Lieferwagen L7",
+        "4. NPC II B8",
+        "5. NPC I N4",
+        "9. Polizei I P5",
+        "Fassung 2b"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Ergebnis im Kurzstand für den Zusammenführ-Lauf (je Spur, die es angeht)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-d.md",
+       "enthaelt": [
+        "kerne-ursachen-d.txt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Zweiter Prüfer über den Bericht, Befunde behoben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/auftraege.json",
+       "enthaelt": [
+        "pruefer_kerne_ursachen"
+       ]
+      }
+     ]
+    }
+   ],
+   "vorab": {
+    "f1": "Daten: die Ausgaben der Prüfungen test/k3-lieferwagen, -npc, -npc2, -betriebe, -polizei auf Fassung 9b (art/karte3/*.json dieses Zweigs) und am Stand f9005ac (kerne-f9005ac.txt, Dateien per git show). Gemessen wird an den Fällen selbst (Laden, Zeit, Lage, Grund des Kerns), nicht an den Zählern.",
+    "f2": "Annahmen: (1) die Kerne sind unverändert gegen f9005ac – geprüft mit git diff f9005ac -- src/k3 (nur Spur-D-Dateien geändert); (2) eine Diagnose-Kopie misst dasselbe wie der Test – geprüft: diff zeigt nur zusätzliche Ausgabezeilen, Ergebnis der Kopie gleich dem Test (7/10, 9/10, 9/10, 8/10); (3) ein Fall des Tests ist kein Datenfehler, nur weil er im Test liegt – je Fall der Grund im Kern nachgesehen (Zeile genannt).",
+    "f3": "Ursache statt Stelle: je Befund der Weg bis zur Zeile in Kern oder Test; Vorbild F78/Anhang E 18 (eine rote Prüfung erst dem Kern zuschreiben, wenn die Ursache dort gefunden ist).",
+    "f4": "Werkzeug: Diagnose-Kopien der Tests (art/karte3/probe-versorgung/diag/), Ausgangswert kerne-f9005ac.txt (alle grün) und kerne-d.txt (Fassung 9b).",
+    "f5": "Kein Bild: nichts in der Welt ändert sich; die Probe-Spieldatei bleibt.",
+    "f6": "Kleinster Schritt: der Bericht kerne-ursachen-d.txt und der Abschnitt im Kurzstand; nichts gebaut, keine Prüfung, kein Kern, keine Daten geändert."
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "werden über ihre Schnittstellen benutzt. Braucht ein Paket dort eine Änderung",
+     "regel": "Kerne und Tests der anderen Spuren nicht ändern; Ursachen nur messen und im Kurzstand übergeben."
+    },
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "SB10 | **Dichte fällt vom Zentrum;** Läden an Hauptstraßen und Ecken, Industrie an Gleis und Wasser",
+     "regel": "Märkte als Eckhaus an der Einmündung sind nach SB10 richtig gelegen; der Zusammenstoß beim Ausparken dort ist kein Lagefehler."
+    },
+    "docs/plan/bauzettel-laeden-karte3.md": {
+     "zitat": "A26: Läden an Hauptstraßen und Ecken, Industrie an Gleis und Wasser.",
+     "regel": "Lage der neuen Märkte (Ecke) bleibt; Befund L10 geht an den Kern."
+    },
+    "docs/plan/uebergabe-gamedesign.md": {
+     "zitat": "wird eine Prüfung rot, zuerst die Fälle ausgeben und die Ursache im Kern suchen, nie die Grenze verschieben",
+     "regel": "Je rote Prüfung die Fälle ausgeben (Diagnose-Kopie) und die Ursache im Kern oder Test benennen; keine Grenze verschieben."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "Zweiter Prüfer über den Bericht; Befunde als Fehler beheben."
+    }
+   },
+   "pruefer_kerne_ursachen": {
+    "runde1": "30.11., 06:0x–06:1x, 12 Befunde, „Bericht haltbar: nein“: L10 Ablauf falsch (Einparken/Abbiegen, B5687 ist ein Parkplatz), L10 Teil D (Lkw-Plätze der neuen Märkte an Wohnstraßen, quelle_d veraltet), L1 Zahl falsch (12 → 30 Lkw-Szenen), L1 Zuordnung nicht gemessen, B4 falsch (L019 Bestand, nicht D), P10 Ursache in D verschwiegen, P5 Einordnung T nicht haltbar (D4), P5 Folgefehler nicht gezeigt, L7 Nebenaussage (L428 nicht Fußgängerzone), B8 bestätigt, N4/B3 nicht geprüft, G4 fehlt. Alle eingearbeitet (Fassung 2).",
+    "runde2": "30.11., 06:2x, „Bericht haltbar: ja, mit Korrekturen“: 3 Zahlenfehler (Altstadt-Märkte, P5 an f9005ac 131 m und 2 287 Runden = 5 % Luft, 7 statt 5 Zellen bis 240 m) und „kein Datensatz falsch“ als offene Frage statt Befund – alle berichtigt (Fassung 2b)."
+   }
+  },
+  {
    "id": "2026-11-30-0637-ausbau-c",
    "zeit": "2026-11-30 06:37",
    "eingetragen": "30.11.2026, 06:3x (Lauf 10)",
@@ -33961,6 +35144,205 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-11-30-0710-maerkte-d",
+   "zeit": "2026-11-30 00:31",
+   "eingetragen": "30.11.2026, 07:0x (automatischer Lauf 6 der Spur D, Wortlaut aus der geplanten Aufgabe)",
+   "system": "stadtdesign",
+   "wortlaut": "Projektinhaber 30.11.2026, 00:31: „Wir haben genug zu tun oder? Nachts bleibt nichts stehen?“; Auswahl „Offene Punkte abarbeiten (Vorschlag)“ – „Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen. … Zusammengeführt wird dann Montag um 12:00.“ und zu Fragen „Nach Vorschlag entscheiden“ – „Die Spur entscheidet selbst, markiert es als kippbar und baut weiter. Namen und Design bleiben trotzdem Platzhalter.“",
+   "okay": {
+    "wortlaut": "Projektinhaber 30.11.2026, 00:31: „Wir haben genug zu tun oder? Nachts bleibt nichts stehen?“; Auswahl „Offene Punkte abarbeiten (Vorschlag)“ – „Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen. … Zusammengeführt wird dann Montag um 12:00.“ und zu Fragen „Nach Vorschlag entscheiden“ – „Die Spur entscheidet selbst, markiert es als kippbar und baut weiter. Namen und Design bleiben trotzdem Platzhalter.“",
+    "wer": "Projektinhaber",
+    "wann": "30.11.2026, 00:31 (in der geplanten Aufgabe)",
+    "zeit": "2026-11-30 00:31"
+   },
+   "bezug": "2026-11-30-0600-kerne-ursachen-d, 2026-11-30-0105-nacht-d",
+   "deutung": "AUSBAU-D, Grenzen wie 2026-11-29-1537-stadtdesign. Befunde des Rundgang-Prüfers Lauf 6 (9 Befunde): N10 baut (2) Lebensmittelmärkte nur in Häusern mit Erdgeschoss ab 500 m² (WD15 richtig gemessen, WD51) und (3) zweite Wache genau nach Fußweg; (1, 4–9) gemessen bzw. Doc berichtigt, Fragen (p), (q) nach Vorschlag. Keine neue Bauregel im Sinne der Abnahme: WD15 bestand, sie wird am Haus statt am Grundstück gemessen; die Wache nutzt ihre bestehende Regel mit allen Kandidaten.",
+   "status": "erfüllt",
+   "vorab": {
+    "f1": "Daten: haeuser.json (Körper mit teil = vorder, grund, laeden) am Stand f9005ac, eingefroren in versorgung-flaeche-d.json; laeden.json; polizei-daten.json; gehwege.json.",
+    "f2": "Annahmen: Häuserformen gleich seit f9005ac (geprüft: 0 von 3 163 abweichend); Markt sitzt im Vorderhaus (geprüft: Feld laeden der Körper); W2 liest kein Kern (Kurzstand).",
+    "f3": "Ursache: MIN_HAUS maß das Grundstück statt des Hauses (Stelle im Generator, nicht in der Welt); Wache: Vorauswahl mit gemischtem Maß. Derselbe Grund wie LD17 (am falschen Ding gemessen).",
+    "f4": "Werkzeug vor dem Bau: pruef_versorgung.py Befund „markt“ mit Gegenprobe; Ausgangswert versorgung-n10-ausgangswert.txt (12 Märkte unter 500 m²; Rand Nordvorstadt 27/50).",
+    "f5": "Bild: Sprungpunkt „Test: Stadt – Markt ab 500 m²“ in der Probe; vorher/nachher als Liste der Märkte mit Grundfläche.",
+    "f6": "Kleinster Schritt: nur Märkte und W2; Banken, Post, übrige Läden unverändert in der Regel (Kennungen rücken, LD14)."
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "werden über ihre Schnittstellen benutzt. Braucht ein Paket dort eine Änderung",
+     "regel": "Kerne und Tests der anderen Spuren nicht ändern; Ursachen nur messen und im Kurzstand übergeben."
+    },
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "SB10 | **Dichte fällt vom Zentrum;** Läden an Hauptstraßen und Ecken, Industrie an Gleis und Wasser",
+     "regel": "Märkte als Eckhaus an der Einmündung sind nach SB10 richtig gelegen; der Zusammenstoß beim Ausparken dort ist kein Lagefehler."
+    },
+    "docs/plan/bauzettel-laeden-karte3.md": {
+     "zitat": "A26: Läden an Hauptstraßen und Ecken, Industrie an Gleis und Wasser.",
+     "regel": "Lage der neuen Märkte (Ecke) bleibt; Befund L10 geht an den Kern."
+    },
+    "docs/plan/uebergabe-gamedesign.md": {
+     "zitat": "wird eine Prüfung rot, zuerst die Fälle ausgeben und die Ursache im Kern suchen, nie die Grenze verschieben",
+     "regel": "Je rote Prüfung die Fälle ausgeben (Diagnose-Kopie) und die Ursache im Kern oder Test benennen; keine Grenze verschieben."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "Zweiter Prüfer über den Bericht; Befunde als Fehler beheben."
+    }
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "N10 Märkte nur ab 500 m² Erdgeschoss, Prüfung mit Gegenprobe; Bauzettel mit Quellen und Annahmen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-maerkte-flaeche-ab.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_versorgung.py --selbsttest",
+       "erwartet": [
+        "Markt in einem kleinen Haus",
+        "Markt nicht im Vorderhaus",
+        "Wache im Haus eines Ladens"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Zweite Wache genau nach Fußweg",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/karte3/polizei_daten.py",
+       "enthaelt": [
+        "alle Kandidaten genau nach Fußweg"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/karte3/polizei_daten.py",
+       "enthaelt": [
+        "k['haus'] for k in H['koerper']"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Prüfungen der Kerne auf den neuen Daten, Probe, zweiter Prüfer",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/auftraege.json",
+       "enthaelt": [
+        "pruefer_n10"
+       ]
+      }
+     ]
+    }
+   ],
+   "pruefer_n10": {
+    "runde1": "30.11., 07:3x, 9 Befunde, „N10 haltbar: nein“: W2 im Haus des Markts L032; alle neuen Märkte mit Tür an der Nebenstraße (12 von 13); Altstadt nur ein Markt; Eckläden Ostvorstadt 3 → 2 (LD18); Verbindungsplan unvollständig (17 weitere Läden, 12 Zellen); Quelle EHI/HDE nicht nachgewiesen; Zahl im Sprungpunkt falsch; Grund der ungesetzten Märkte falsch; Prüfung prüft nicht, ob der Markt im Vorderhaus sitzt. → N10b: 1, 5–9 behoben, 2–4 mit Grund (WD51, Fragen o, r, i).",
+    "runde2": "30.11., 07:5x, „N10b haltbar: ja“, 2 Befunde: Wachen-Ausschluss nach Grundstück statt Haus (Plattenhäuser), keine Prüfung dafür; Grund der ungesetzten Eckläden – beide behoben in N10c (Prüfung mit Gegenprobe)."
+   }
+  },
+  {
+   "id": "2026-11-30-0815-sparkasse-d",
+   "zeit": "2026-11-30 00:31",
+   "eingetragen": "30.11.2026, 08:1x (automatischer Lauf 6 der Spur D, Wortlaut aus der geplanten Aufgabe)",
+   "system": "stadtdesign",
+   "wortlaut": "Projektinhaber 30.11.2026, 00:31: „Wir haben genug zu tun oder? Nachts bleibt nichts stehen?“; Auswahl „Offene Punkte abarbeiten (Vorschlag)“ – „Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen. … Zusammengeführt wird dann Montag um 12:00.“ und zu Fragen „Nach Vorschlag entscheiden“ – „Die Spur entscheidet selbst, markiert es als kippbar und baut weiter. Namen und Design bleiben trotzdem Platzhalter.“",
+   "okay": {
+    "wortlaut": "Projektinhaber 30.11.2026, 00:31: „Wir haben genug zu tun oder? Nachts bleibt nichts stehen?“; Auswahl „Offene Punkte abarbeiten (Vorschlag)“ – „Wer fertig ist, nimmt die nächsten offenen Punkte aus seinem Schlussstand, gründlich wie immer, nur nichts mit Design oder Namen. … Zusammengeführt wird dann Montag um 12:00.“ und zu Fragen „Nach Vorschlag entscheiden“ – „Die Spur entscheidet selbst, markiert es als kippbar und baut weiter. Namen und Design bleiben trotzdem Platzhalter.“",
+    "wer": "Projektinhaber",
+    "wann": "30.11.2026, 00:31 (in der geplanten Aufgabe)",
+    "zeit": "2026-11-30 00:31"
+   },
+   "bezug": "2026-11-30-0710-maerkte-d",
+   "deutung": "AUSBAU-D, Grenzen wie 2026-11-29-1537-stadtdesign. Rundgang-Prüfer Lauf 6, Befund 4: zwei Sparkassen-Filialen nie näher als 250 m (WD53, eigene Wahl), sonst Genossenschaftsbank. Keine neue Bauregel im Sinne der Abnahme: Ergänzung der bestehenden Ketten-Regel L6.",
+   "status": "erfüllt",
+   "vorab": {
+    "f1": "Daten: laeden.json (Banken mit name/gruppe), Bestand L034/L035 Schweinspart.",
+    "f2": "Annahmen: nur Sparkassen tragen Kettennamen (geprüft); Lage weiter nach Gewinn an Weg.",
+    "f3": "Ursache: Ketten-Regel kannte nur den Block (L6), keinen Abstand – Regel im Generator.",
+    "f4": "Prüfung vor dem Bau: pruef_versorgung „bank: Sparkassen-Filialen unter 250 m“ mit Gegenprobe; Ausgangswert 3 Paare.",
+    "f5": "Bild: keiner nötig (Lage einzelner Banken); Liste der Abstände.",
+    "f6": "Kleinster Schritt: nur Sparkassen der Vorstädte."
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "werden über ihre Schnittstellen benutzt. Braucht ein Paket dort eine Änderung",
+     "regel": "Kerne und Tests der anderen Spuren nicht ändern; Ursachen nur messen und im Kurzstand übergeben."
+    },
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "SB10 | **Dichte fällt vom Zentrum;** Läden an Hauptstraßen und Ecken, Industrie an Gleis und Wasser",
+     "regel": "Märkte als Eckhaus an der Einmündung sind nach SB10 richtig gelegen; der Zusammenstoß beim Ausparken dort ist kein Lagefehler."
+    },
+    "docs/plan/bauzettel-laeden-karte3.md": {
+     "zitat": "A26: Läden an Hauptstraßen und Ecken, Industrie an Gleis und Wasser.",
+     "regel": "Lage der neuen Märkte (Ecke) bleibt; Befund L10 geht an den Kern."
+    },
+    "docs/plan/uebergabe-gamedesign.md": {
+     "zitat": "wird eine Prüfung rot, zuerst die Fälle ausgeben und die Ursache im Kern suchen, nie die Grenze verschieben",
+     "regel": "Je rote Prüfung die Fälle ausgeben (Diagnose-Kopie) und die Ursache im Kern oder Test benennen; keine Grenze verschieben."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "Zweiter Prüfer über den Bericht; Befunde als Fehler beheben."
+    }
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Sparkassen mindestens 250 m auseinander, Prüfung mit Gegenprobe; Bauzettel mit Quellen und Annahmen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-sparkasse-ab.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_versorgung.py --selbsttest",
+       "erwartet": [
+        "Sparkassen nebeneinander"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Kerne, Probe, zweiter Prüfer",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/auftraege.json",
+       "enthaelt": [
+        "pruefer_n11"
+       ]
+      }
+     ]
+    }
+   ],
+   "pruefer_n11": {
+    "runde1": "30.11., 08:4x, „N11 haltbar: nein“: 250 m halten; aber die verschobene Sparkasse L370 verdrängte den Markt aus G3136 (einziges Haus ab 500 m² dort); Rückfall auf Genossenschaftsbank ungeprüft; WD53-Begründung (Hälfte des Rasters) falsch; Sprungpunkt-Text 6/2; veralteter Satz im Nachtrag; Nebenwirkungen (Bewohner +7, 32 Zellen) nicht genannt. → N11b: Märkte zuerst (WD54), Prüfung der Mischung mit Gegenprobe, Texte berichtigt; dazu WD55 (Zelle nicht vor der Wache) nach Polizei I P2.",
+    "runde2": "30.11., 09:1x, „N11b haltbar: ja“: Befunde 4, 11, 13, 14, 15 gelöst; offen Texte (WD53 Abstände 265–361 m, Zellen 69 von 160 gegen 10c, Weg zur Bank) und Gesamt auf den neuen Zellen – berichtigt, Gesamt nachgelaufen (11/12, G4 wie immer)."
+   }
   },
   {
    "id": "2026-11-30-1110-ausbau-a",

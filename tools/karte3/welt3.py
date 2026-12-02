@@ -1504,6 +1504,96 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU
                 soll=_ES + 'Hier: vor der Bank %s (werktags 7–18:30 offen). Vermummt davor stehen, eine Streife kommt; in der Kontrolle über 15 m weggehen: Stufe 1 (Zettel „Polizei“). Oder vorher weggehen und umziehen: nichts passiert.' % _EB['id'], fehlt=_EF)]
     D['orte'][1:1] = _er
 # AUSBAU-C Ende
+# AUSBAU-D Anfang (Spur D „Stadtdesign“, Auftrag 2026-11-29-1537-stadtdesign): nur mit AUSBAU_D=1 → Probe-Spieldatei dist/der-block-karte3-probe-d.html; nie die Hauptspieldatei.
+# Sprungpunkte „Test: Stadt – …“ an den neuen Stellen der Versorgung (Banken, Automaten, Post, Lebensmittel, Läden, Wachen, Telefonzellen, Wohlhabende); nur Lage und Zettel-Text, keine neuen Bauten.
+if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU_D') == '1':
+    for _o in D['orte']:                                               # „Neu zum Testen“ zeigt in dieser Probe nur die Punkte der Spur D
+        if _o.get('k') == 'Neu zum Testen': _o['k'] = 'Getestet (Gamedesign-Läufe)'; _o['neu'] = 0
+    _LD = {l['id']: l for l in json.load(open('art/karte3/stadt-haeuser/laeden.json'))['laeden']}
+    _VS = ('Stadtdesign (Spur D, Probe): Versorgung nach Bewohnern und Fußwegen (Messung tools/karte3/pruef_versorgung.py, Bauzettel docs/plan/bauzettel-versorgung-ab.md). '
+           'Neue Stellen liegen im Erdgeschoss bestehender Häuser an Ecke, Haupt- oder Sammelstraße (SB10); Namen in eckigen Klammern sind Platzhalter (Name fehlt). Im Rohbau ist ein Laden nur als Tür zu sehen; '
+           'Geldautomaten sind unsichtbar (Zettel „Geld“ bis 3 m davor). ')
+    _VF = 'Schilder, Fronten, Innenräume, Namen: später (Namen fragt der Projektinhaber); Ärzte, Schulen, Kirchen fehlen der Karte (Auftrag an den Karten-Chat).'
+    _dn = []
+    def _vor_laden(lid):
+        h = _LH.get(lid)
+        if not h or h not in _GT: return None
+        return _vor_tuer(dict(haus=h))
+    def _erste(f):
+        c = [l for l in _LD.values() if f(l) and _vor_laden(l['id'])]
+        return min(c, key=lambda l: math.dist((l['x'], l['y']), START[:2])) if c else None
+    for _n, _f, _was in (
+            ('Bank Schweinspart (neue Stelle, Nordvorstadt)', lambda l: l.get('ausbau') == 'D' and l['art'] == 'bank' and l.get('name') == 'Schweinspart' and l['viertel'] == 'Nordvorstadt',
+             'neue Sparkassen-Stelle mit dem Schild der beschlossenen Kette; Automat an der Tür, Konto des Spielers (gebührenfrei), Schalter.'),
+            ('Bank [Platzhalter] (Genossenschaftsbank)', lambda l: l.get('ausbau') == 'D' and l['art'] == 'bank' and l.get('gruppe') == 'genossenschaft',
+             'neue Bank ohne Namen (Platzhalter); fremder Automat (4 DM Gebühr).'),
+            ('Großbank am Markt [Platzhalter]', lambda l: l.get('ausbau') == 'D' and l['art'] == 'bank' and l.get('gruppe') == 'geschaeftsbank',
+             'eine der Banken im Kern um den Markt (Großbank, Platzhalter); Automat an der Tür (fremde Bank).'),
+            ('Postamt [Platzhalter]', lambda l: l.get('ausbau') == 'D' and l['art'] == 'post', 'neues Postamt (Platzhalter, ohne Automat); 1 je 6 833 Bewohner (Planziel der Post 1996, WD8), Fußweg höchstens 2 000 m.'),
+            ('Bank in der Platte', lambda l: l.get('ausbau') == 'D' and l['art'] == 'bank' and l['viertel'].startswith('Platte'), 'Bank im Erdgeschoss eines Riegels neben der Ladenzeile.'),
+            ('Supermarkt [Platzhalter] (Nordvorstadt)', lambda l: l.get('ausbau') == 'D' and l['art'] == 'supermarkt' and l['viertel'] == 'Nordvorstadt',
+             'neuer Lebensmittelmarkt im Erdgeschoss (Platzhalter); vorher hatte die Nordvorstadt (31 457 Bewohner) keinen.'),
+            ('Bekleidung im Kern [Platzhalter]', lambda l: l.get('ausbau') == 'D' and l['art'] in ('klamotten', 'schuhe'),
+             'neues Bekleidungs- oder Schuhgeschäft in der Innenstadt um den Markt (zentrenrelevant; 1 je 2 130 bzw. 7 100 Bewohner, Brandenburg 1993).'),
+            ('Drogerie [Platzhalter]', lambda l: l.get('ausbau') == 'D' and l['art'] == 'drogerie', 'neue Drogerie (1 je 13 000 Bewohner, Brandenburg 1993).'),
+            ('Apotheke [Platzhalter]', lambda l: l.get('ausbau') == 'D' and l['art'] == 'apotheke', 'neue Apotheke (1 je 5 000 Bewohner, Rostock 1997).'),
+            # Lauf 3 (Antworten b, c, f, d und D6b; Bauzettel docs/plan/bauzettel-antworten-ab.md, -wohngebiet-ab.md)
+            ('Eckladen [Platzhalter] (Nordvorstadt)', lambda l: l['art'] == 'eckladen' and l['viertel'] == 'Nordvorstadt',
+             'kleiner Lebensmittelladen im Eckhaus an einer Wohnstraße (80–200 m², Vorbild Konsum/HO; neue Art, Antwort f); 1 je 4 000 Bewohner im Altbau, 150 m zum nächsten Lebensmittelladen.'),
+            ('Einkaufsstraße im Kern (Bekleidung nebeneinander)', lambda l: l.get('ausbau') == 'D' and l['art'] == 'klamotten' and any(m['art'] in ('klamotten', 'schuhe') and m['id'] != l['id'] and math.dist((m['x'], m['y']), (l['x'], l['y'])) < 50 for m in _LD.values()),
+             'Bekleidung und Schuhe dürfen im Kern nebeneinander liegen (Antwort c); volle Dichte 1 je 2 130 mit Kundschaft aus dem Umland (Antwort d).'),
+            ('Reisebüro [Platzhalter] (Nordvorstadt)', lambda l: l.get('ausbau') == 'D' and l['art'] == 'reisebuero' and l['viertel'] == 'Nordvorstadt',
+             'neues Reisebüro (1 je 6 100 Bewohner, Nationalatlas Bd. 10); vorher hatte die Nordvorstadt keines.'),
+            ('Gaststätte Platte Ost [Platzhalter]', lambda l: l.get('ausbau') == 'D' and l['art'] == 'kneipe' and l['viertel'] == 'Platte Ost',
+             'Wohngebietszentrum der Platte: Gaststätte, Fleischer, Bäcker (Goldene Kruste), Post im Erdgeschoss der Riegel an der Ladenzeile (WD24).'),
+            # Lauf 4 (Rundgang über die ganze Stadt, Bauzettel docs/plan/bauzettel-rundgang-ab.md)
+            ('Fußgängerzone (Bekleidung, Fassung 7)', lambda l: l.get('ausbau') == 'D' and l['art'] in ('klamotten', 'schuhe') and '(Fußgängerzone)' in (l.get('strasse') or ''),
+             'Bekleidung und Schuhe zuerst an der Fußgängerzone und am Markt, dann an Haupt- und Sammelstraßen, Gassen erst zuletzt (WD33); vorher lagen 8 von 12 Schuhläden in Gassen.'),
+            # Lauf 5 (Nachtauftrag 30.11., Paket N1, Bauzettel docs/plan/bauzettel-fachhandel-ab.md)
+            ('Fleischer [Platzhalter] (neu, Lauf 5)', lambda l: l.get('ausbau') == 'D' and l['art'] == 'fleischer' and '22 100' in (l.get('quelle_d') or ''),
+             'neuer Fleischer an Haupt- oder Sammelstraße oder im Eckhaus an der Einmündung einer Nebenstraße (1 je 3 700 Bewohner – Meisterbetriebe 1996, schwache Quelle; vorher 13 für die Stadt, 1 je 6 300); Bäcker bleiben 13 (Goldene Kruste, entschieden).')):
+        _l = _erste(_f)
+        if not _l: continue
+        _x, _y, _b = _vor_laden(_l['id'])
+        _dn.append(dict(n='Test: Stadt – ' + _n, x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_VS + 'Hier: ' + (_l.get('name') or _l['art']) + ' (' + _l['id'] + ', ' + _l['viertel'] + ') – ' + _was, fehlt=_VF))
+    # Lauf 5 (Paket N2, Bauzettel docs/plan/bauzettel-fachaerzte-ab.md): Zahnarzt, Facharzt, Gesundheitszentrum – nur Daten (aerzte-d.json), kein Bau
+    _AE = json.load(open('art/karte3/aerzte-d.json'))['praxen'] if os.path.exists('art/karte3/aerzte-d.json') else []
+    for _art, _n, _was in (('zahnarzt', 'Zahnarztpraxis (nur Daten)', 'Zahnarztpraxis im 1. Obergeschoss (1 je 1 560 Bewohner, Brandenburg 2000, freie Praxis); die Figur sieht nur das Wohnhaus.'),
+                           ('facharzt', 'Facharztpraxis (nur Daten)', 'Facharztpraxis im 1. Obergeschoss (1 je 1 357 Bewohner, Brandenburg 2000; 30 % im Kern nächst dem Markt); Fachrichtungen offen.')):
+        _c = [p_ for p_ in _AE if p_.get('art') == _art and p_.get('haus') in _GT]
+        if not _c: continue
+        _p = min(_c, key=lambda p_: (math.dist((p_['x'], p_['y']), START[:2]), p_['id'])); _x, _y, _b = _vor_tuer(dict(haus=_p['haus']))
+        _dn.append(dict(n='Test: Stadt – ' + _n, x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_VS + 'Hier: ' + _p['id'] + ' (' + _p['viertel'] + ', Haus ' + _p['haus'] + ') – ' + _was, fehlt=_VF))
+    for _p in [p_ for p_ in _AE if p_.get('art') == 'poliklinik'][:1]:
+        _dn.append(dict(n='Test: Stadt – Gesundheitszentrum (ehemalige Poliklinik, nur Daten)', x=round(_p['x'], 1), z=round(_p['y'], 1), blick=0.0, fest=1, neu=1, k='Neu zum Testen',
+                        soll=_VS + 'Hier: ' + _p['id'] + ' an der Zufahrt des Krankenhauses (Plattenstraße, Nordvorstadt) – Gesundheitszentrum (ehemalige Poliklinik) mit 5 angestellten Ärzten (Brandenburg 2001: 31 Zentren, 141 Ärzte). Ein eigenes Gebäude ist ein Auftrag für den Karten-Chat.', fehlt=_VF))
+    _PDD = json.load(open('art/karte3/polizei-daten.json'))
+    for _w in _PDD['wachen'][1:]:
+        _x, _y, _b = _vor_tuer(dict(haus=_w['haus']))
+        _dn.append(dict(n='Test: Stadt – zweite Wache (Polizeistation, nur Daten)', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen',
+                        soll=_VS + 'Hier: Haus ' + _w['haus'] + ' – zweite Wache in den Daten (1 Revier oder Station je rund 52 000 Bewohner). Die Kerne Polizei I/II benutzen bisher nur die erste Wache am Bahnhof (Frage an den Projektinhaber).', fehlt=_VF))
+    _tz = sorted(_PDD['telefone'], key=lambda t: math.dist((t[1], t[2]), START[:2]))[:1]
+    for _t in _tz:
+        _dn.append(dict(n='Test: Stadt – Telefonzelle mit Halteplatz', x=round(_t[1] + 1.5, 1), z=round(_t[2], 1), blick=0.0, fest=1, neu=1, k='Neu zum Testen',
+                        soll=_VS + 'Hier: Telefonzelle nahe dem Start – jede Zelle hat jetzt einen Bordsteinplatz bis 40 m (außer der Pflicht-Zelle am Markt, Fußgängerzone); „Taxi rufen“ (Taxi-Probe) holt ein Taxi hierher.', fehlt=_VF))
+    _wh = [h for h in D['k3w']['haeuser'] if h['s'] == 'wohlhabend' and h['v'] == 'Ostvorstadt' and h['id'] in _GT]
+    if _wh:
+        _h = min(_wh, key=lambda h: (math.dist((h['x'], h['y']), (1627, 1705)), h['id'])); _x, _y, _b = _vor_tuer(dict(haus=_h['id']))
+        _dn.append(dict(n='Test: Stadt – wohlhabendes Haus am Teich', x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen',
+                        soll=_VS + 'Hier: Haus ' + _h['id'] + ' (Ostvorstadt, am Stadtteich) – wohlhabende Bewohner (Schicht in den Daten der Wirtschaft): die 5 % Wohlhabenden wohnen jetzt am Teich (50 %, zuerst Häuser mit großen Wohnungen), in der Siedlung der 30er (25 %) und verstreut um Markt und Kirche (25 %) statt zufällig über Altstadt und Nordvorstadt. Villen als eigene Bauform fehlen (Karten-Chat).', fehlt=_VF))
+    # Lauf 6 (30.11., N7, Bericht art/karte3/probe-versorgung/kerne-ursachen-d.txt): Stellen, an denen Prüfungen anderer Kerne rot sind – nur Lage, nichts gebaut
+    for _lid, _n, _was in (('L343', 'Anlieferung nur an der Wohnstraße (Supermarkt L343)', 'die Lkw-Plätze dieses Markts liegen nur an Wohnstraßen (dort darf ein Lkw parken, aber nicht starten; auf Fassung 9b streifte ein Lkw an einer Wohnstraße beim Einparken ein Auto – Lieferwagen L10). 11 der 15 neuen Märkte haben kein Lkw-Platzpaar an einer Sammelstraße – Frage (o), Ladezonen.'),
+                           ('L352', 'Markt ohne Lkw-Platz (L352)', 'kein Platzpaar für einen Lkw bis 60 m: hier erscheint nie ein Lieferwagen („kein_platz“, gewollt). Ladezone wäre ein Auftrag an Karten-Chat und Spur B.'),
+                           ('L349', 'Markt im großen Haus (ab 500 m², N10)', 'neue Lebensmittelmärkte nur noch in Häusern mit Erdgeschoss ab 500 m² brutto (rund 400 m² Verkaufsfläche, WD15/WD51); vorher standen 12 von 18 in Häusern mit 223–393 m². Jetzt 15 neue Märkte (seit N11b vor den Banken gesetzt); 5 Märkte ohne Platz, alle ohne Haus ab 500 m² an der Hauptlage mit Abstand (3 in der Altstadt).'),
+                           ('L297', 'Bahnhofstraße (nur leere Läden)', 'die Bahnhofstraße hat an Haupt-/Sammelstraßen des Bahnhofsviertels nur zwei leere Läden (L297, L298); neue Läden dort teilen die Häuser (LD8) – Auftrag an den Karten-Chat.')):
+        _l = _LD.get(_lid)
+        if not _l or not _vor_laden(_lid): continue
+        _x, _y, _b = _vor_laden(_lid)
+        _dn.append(dict(n='Test: Stadt – ' + _n, x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_VS + 'Hier: ' + (_l.get('name') or _l['art']) + ' (' + _l['id'] + ', ' + _l['viertel'] + ') – ' + _was, fehlt=_VF))
+    _dn.append(dict(n='Test: Stadt – Zeuge bei 1300/2000 (Polizei I P5)', x=1306.5, z=1995.4, blick=0.0, fest=1, neu=1, k='Neu zum Testen',
+                    soll=_VS + 'Hier: Ort des Falls „Raub“ der Prüfung Polizei I (P5). Nächste Telefonzelle 165 m Fußweg (vorher 131 m); der Zeuge kommt im Test nicht vor dem Ende der Fahndung an. Weg zur Zelle für die ganze Stadt: halber Weg 76 m, 90 % 145 m (wie vorher).', fehlt=_VF))
+    D['orte'][1:1] = _dn
+# AUSBAU-D Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))
 if GELD_PROBE: html = html.replace('</script></body></html>', '</script><script>' + GELD_PROBE + '</script></body></html>')   # Probe Geld läuft nach dem Motor (liest window.__k3)
