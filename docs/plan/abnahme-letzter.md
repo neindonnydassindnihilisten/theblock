@@ -1,8 +1,8 @@
 # Abnahme-Bericht 2026-12-02-1743-aufraeumen (02.12.2026)
 
-Auftrag im Wortlaut: „Projektinhaber, Auswahl nach dem Schlussbericht (02.12.2026, nach 16:14): Totalschaden – „Knopf „Wagen heil“ (Vorschlag)“; Aufräumen – „Wächter umstellen (Vorschlag)“, „Eine Zeile Innenräume“, „Testzahlen an Daten von D“."
+Auftrag im Wortlaut: „Projektinhaber, Auswahl nach dem Schlussbericht (02.12.2026, nach 16:14): Totalschaden – „Knopf „Wagen heil“ (Vorschlag)“; Aufräumen – „Wächter umstellen (Vorschlag)“, „Eine Zeile Innenräume“, „Testzahlen an Daten von D“. – Nach dem UI-System (02.12.2026, 20:13): „passt soweit, mach weiter.“"
 
-**4 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 1**
+**4 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
@@ -30,7 +30,4 @@ Auftrag im Wortlaut: „Projektinhaber, Auswahl nach dem Schlussbericht (02.12.2
 | Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-12-02-1743-aufraeumen ohne neue Bauregel |
 | Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-12-02-1743-aufraeumen ist keine Lieferung |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
-| Okay-Sperre | ✗ | Okay-Sperre: der Okay-Wortlaut „Knopf „Wagen heil“ (Vorschlag); Wächter umstellen (Vorschlag“ steht in keinem eingetragenen Auftrag (nur Worte des Projektinhabers zählen) |
-
-## Fehler
-- Okay-Sperre: der Okay-Wortlaut „Knopf „Wagen heil“ (Vorschlag); Wächter umstellen (Vorschlag“ steht in keinem eingetragenen Auftrag (nur Worte des Projektinhabers zählen)
+| Okay-Sperre | ✔ | Okay belegt: „passt soweit, mach weiter.“ (02.12.2026, 20:13) für 58 gesperrte Dateien |

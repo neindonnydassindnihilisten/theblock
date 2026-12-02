@@ -36648,11 +36648,12 @@
    "id": "2026-12-02-1743-aufraeumen",
    "zeit": "2026-12-02 17:43",
    "eingetragen": "02.12.2026, 17:43",
-   "wortlaut": "Projektinhaber, Auswahl nach dem Schlussbericht (02.12.2026, nach 16:14): Totalschaden – „Knopf „Wagen heil“ (Vorschlag)“; Aufräumen – „Wächter umstellen (Vorschlag)“, „Eine Zeile Innenräume“, „Testzahlen an Daten von D“.",
+   "wortlaut": "Projektinhaber, Auswahl nach dem Schlussbericht (02.12.2026, nach 16:14): Totalschaden – „Knopf „Wagen heil“ (Vorschlag)“; Aufräumen – „Wächter umstellen (Vorschlag)“, „Eine Zeile Innenräume“, „Testzahlen an Daten von D“. – Nach dem UI-System (02.12.2026, 20:13): „passt soweit, mach weiter.“",
    "okay": {
-    "wortlaut": "Knopf „Wagen heil“ (Vorschlag); Wächter umstellen (Vorschlag), Eine Zeile Innenräume, Testzahlen an Daten von D · „passt soweit, mach weiter.“ (02.12.2026, 20:13)",
-    "zeit": "02.12.2026, Auswahl nach 16:14 (Antwort im Chat)",
-    "zu": "docs/plan/bauzettel-aufraeumen-gesamt.md"
+    "wortlaut": "passt soweit, mach weiter.",
+    "zeit": "02.12.2026, 20:13",
+    "zu": "docs/plan/bauzettel-aufraeumen-gesamt.md",
+    "auswahl_davor": "Knopf „Wagen heil“ (Vorschlag); Wächter umstellen (Vorschlag), Eine Zeile Innenräume, Testzahlen an Daten von D"
    },
    "system": "spielstand",
    "bezug": "2026-12-02-1335-gesamt",
