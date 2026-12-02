@@ -388,6 +388,7 @@ function fern(mitSpieler) {
   for (const d of fs.readdirSync(path.join(ROOT, 'src/k3')).filter(x => x.endsWith('.js') && x !== 'gesamt.js').map(x => 'src/k3/' + x).concat(['tools/welt_motor.html'])) {
     let alt = ''; try { alt = STAND_B[d] ? STAND_B[d].sha1 : cp.execSync('git -C ' + ROOT + ' show ' + (SOLL.stand[d] || '31329a0') + ':' + d + ' | sha1sum', { encoding: 'utf8' }).split(' ')[0]; } catch (e) { alt = '?'; }
     if (alt !== sha(d)) f.push(d + ' geändert'); }
+  require('./k3-stand-gesamt.cjs').filtere(f, ROOT);   // AUSBAU-GESAMT (Auftrag 2026-12-02-1743-aufraeumen): Kerne byte-gleich mit dem Gesamtstand (test/k3-stand-gesamt.json) gelten als unberührt
   const ms = ALLE.ms[0]; if (!ms || ms[0] > SOLL.ms_runde) f.push('Rechenzeit ' + (ms ? ms[0].toFixed(2) : '–') + ' ms je Runde (Überfall-Szene)');
   pruef(PRUEF[9], !f.length, f.length ? f : ['Prüfsummen zweimal gleich, mit und ohne Messen gleich; übrige Kerne und Motor unverändert seit 31329a0 (' + Object.entries(SOLL.stand).map(([d, h]) => d + ' seit ' + h).join(', ') + '); Rechenzeit ' + ALLE.ms.map(x => x[0].toFixed(2)).join('/') + ' ms je Runde']);
 }

@@ -459,6 +459,7 @@ function sichtFall(o) {
     if (fs.readFileSync(tmp, 'utf8') !== fs.readFileSync(path.join(ROOT, 'art/karte3/polizei-daten.json'), 'utf8')) f.push('polizei-daten.json nicht frisch'); }
   // AUSBAU-C Anfang (Paket C4, 29.11.2026): npc.js und npc2.js tragen zusätzlich je einen Block AUSBAU-C (Taten aus dem Kampf in ARTEN bzw. als Taten des Spielers) – ohne ihn muss die Datei dem Stand oben gleichen
   for (const d of ['src/k3/npc.js', 'src/k3/npc2.js']) { const i = f.indexOf(d + ' geändert'); if (i >= 0 && fs.readFileSync(path.join(ROOT, d), 'utf8').replace(/\n[^\n]*AUSBAU-C Anfang[\s\S]*?AUSBAU-C Ende[^\n]*/g, '') === SOLL.sha1[d]) f.splice(i, 1); }
+  require('./k3-stand-gesamt.cjs').filtere(f, ROOT);   // AUSBAU-GESAMT (Auftrag 2026-12-02-1743-aufraeumen): Kerne byte-gleich mit dem Gesamtstand (test/k3-stand-gesamt.json) gelten als unberührt
   // AUSBAU-C Ende
   if (PD.telefone.length !== SOLL.telefone || Math.abs(PD.telefone.length - 82592 * SOLL.je_einwohner) > 1) f.push(PD.telefone.length + ' Telefonzellen');
   pruef(PRUEF[9], !f.length, 'Prüfsumme ' + s1 + ' zweimal; Probelauf ' + pl1.summe + ' zweimal (' + pl1.meldungen + ' Meldungen, Stufe ' + pl1.stufe + '); Läufer ohne Melder wie ohne Kern; fuss/leute/npc/npc2 wie 7382d66 (npc2.js wie 0ce007d); ' + PD.telefone.length + ' Zellen' + (f.length ? ': ' + kurz(f) : ''));

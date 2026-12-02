@@ -1,0 +1,31 @@
+Aufräumen nach dem Zusammenführen – Belege (Auftrag 2026-12-02-1743-aufraeumen), 02.12.2026, 20:45
+== Wächter-Tests und K9/L8 (--ohne-gegenproben, nach dem Umbau)
+rc=0 autohaendler | ERGEBNIS: 12 von 12 Prüfungen | rot: 
+rc=0 autoklau | ERGEBNIS: 16 von 16 Prüfungen | rot: 
+rc=0 crews | ERGEBNIS: 6 von 6 Prüfungen | rot: 
+rc=0 ermittlung | ERGEBNIS: 5 von 5 Prüfungen | rot: 
+rc=0 heist | ERGEBNIS: 5 von 5 Prüfungen | rot: 
+rc=0 inventar | ERGEBNIS: 6 von 6 Prüfungen | rot: 
+rc=0 kleinkram | ERGEBNIS: 10 von 10 Prüfungen | rot: 
+rc=0 leben | ERGEBNIS: 11 von 11 Prüfungen | rot: 
+rc=0 nahkampf | ERGEBNIS: 11 von 11 Prüfungen | rot: 
+rc=0 polizei2 | ERGEBNIS: 10 von 10 Prüfungen | rot: 
+rc=0 polizeiwagen | ERGEBNIS: 15 von 15 Prüfungen | rot: 
+rc=0 rennen | ERGEBNIS: 12 von 12 Prüfungen | rot: 
+rc=0 schaden | ERGEBNIS: 12 von 12 Prüfungen | rot: 
+rc=0 schuss | ERGEBNIS: 11 von 11 Prüfungen | rot: 
+rc=0 szenen | ERGEBNIS: 5 von 5 Prüfungen | rot: 
+rc=0 verkehrsleute | ERGEBNIS: 15 von 15 Prüfungen | rot: 
+rc=0 wurf | ERGEBNIS: 11 von 11 Prüfungen | rot: 
+rc=1 gesamt | ERGEBNIS: 11 von 12 Prüfungen | rot: ✗ G7 
+rc=1 kampfreaktion | ERGEBNIS: 6 von 7 Prüfungen | rot: ✗ R6 
+rc=1 polizei | ERGEBNIS: 8 von 10 Prüfungen | rot: ✗ P5 ✗ P10 
+kampfreaktion (nach Korrektur der Meldung): ERGEBNIS: 7 von 7 Prüfungen
+== Gegenprobe: je eine Kommentarzeile an src/k3/npc.js und src/k3/verkehr.js
+autoklau ✗ K16 · crews ✗ C6 · polizei2 ✗ Q10 · kampfreaktion ✗ R6 (alle rot, Kerne danach zurückgesetzt)
+== Vorher rot geblieben (nicht Teil des Auftrags): gesamt G7 (W27, vorbestehend); polizei P5, P10 (Daten D, kerne-ursachen-d.txt)
+== Welttests auf der Gesamtprobe
+WAGEN-HEIL: ok (vor dem Bau: H2 Knopf fehlt)
+INVENTAR-WELT: ok (vor dem Bau: kein Mantel in der Kette)
+UI-WELT: ok · B7 WELT: ok · ZEITLUPE: ok
+LADETEST: ok (130 neue Punkte)

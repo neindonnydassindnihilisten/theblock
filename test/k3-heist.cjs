@@ -223,6 +223,7 @@ versuch(4, () => { (() => {
     H.lauf.vitrinen = 1; H.schmuck_pf = SOLL.vitrine_pf; if (Object.values(H.pruefe()).some(v => v)) f.push('Selbstprüfung meldet ohne Fehler: ' + JSON.stringify(H.pruefe())); })();
   (() => { let n = 0; for (const d of SOLL.unberuehrt) { n++; let alt = null; try { alt = cp.execSync('git show ' + ((SOLL.alt_je || {})[d] || SOLL.alt) + ':' + d, { cwd: ROOT, maxBuffer: 1 << 28 }); } catch (e) { f.push(d + ': nicht im Stand ' + SOLL.alt); continue; } const ohneB = x => x.toString().replace(/\n[^\n]*AUSBAU-C Anfang[\s\S]*?AUSBAU-C Ende[^\n]*/g, '');   // npc.js, polizei.js und polizei2.js: Blöcke AUSBAU-C des Pakets C8 (Lauf 6, 29.11.) – außerhalb der Blöcke gleich
     if (['src/k3/npc.js', 'src/k3/polizei.js', 'src/k3/polizei2.js'].includes(d) ? ohneB(fs.readFileSync(path.join(ROOT, d))) !== ohneB(alt) : !fs.readFileSync(path.join(ROOT, d)).equals(alt)) f.push(d + ': geändert'); } MESS.push(n + ' Dateien unverändert'); })();
+  require('./k3-stand-gesamt.cjs').filtere(f, ROOT);   // AUSBAU-GESAMT (Auftrag 2026-12-02-1743-aufraeumen): Kerne byte-gleich mit dem Gesamtstand (test/k3-stand-gesamt.json) gelten als unberührt
   pruef(PRUEF[4], f, 'alle Systeme mit unbenutztem Heist gleich wie ohne; Prüfsumme zweimal gleich; jedes Feld im Zustand; Selbstprüfung (negativ, krumm, Vitrinen); Kerne unverändert');
 })(); });
 

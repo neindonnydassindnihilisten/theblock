@@ -365,6 +365,7 @@ versuch(9, () => { (() => {
       for (const d of L) { const alt = cp.execSync('git show ' + c + ':' + d, { cwd: ROOT, maxBuffer: 1 << 28 }), neu = fs.readFileSync(path.join(ROOT, d)); n++; if (crypto.createHash('sha1').update(alt).digest('hex') !== crypto.createHash('sha1').update(neu).digest('hex')) f.push(d + ' geändert seit ' + c); } }
     for (const d of SOLL.nur_block) { n++; const alt = cp.execSync('git show f9005ac:' + d, { cwd: ROOT, maxBuffer: 1 << 28 }).toString(), neu = fs.readFileSync(path.join(ROOT, d), 'utf8').replace(/\n[^\n]*AUSBAU-C Anfang[\s\S]*?AUSBAU-C Ende[^\n]*/g, ''); if (neu !== alt) f.push(d + ': mehr geändert als der Block AUSBAU-C'); }
     MESS.push(n + ' Dateien unverändert (davon ' + SOLL.nur_block.length + ' bis auf den Block AUSBAU-C)'); })();
+  require('./k3-stand-gesamt.cjs').filtere(f, ROOT);   // AUSBAU-GESAMT (Auftrag 2026-12-02-1743-aufraeumen): Kerne byte-gleich mit dem Gesamtstand (test/k3-stand-gesamt.json) gelten als unberührt
   // Probelauf: derselbe kurze Ablauf in Node und im Browser; zweimal gleich
   (() => { const p1 = SK.probelauf(K3, GM, NK, JSON.parse(JSON.stringify(GO))), p2 = SK.probelauf(K3, GM, NK, JSON.parse(JSON.stringify(GO))); if (JSON.stringify(p1) !== JSON.stringify(p2)) f.push('Probelauf nicht gleich');
     if (!(p1.schuesse >= 10) || !(p1.tot >= 1) || !(p1.gekauft >= 1)) f.push('Fall leer: Probelauf ' + JSON.stringify(p1));

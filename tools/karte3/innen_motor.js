@@ -49,6 +49,7 @@
     blende.style.opacity = z.blende.toFixed(3);
     zt += dt; if (zt > .25) { zt = 0; zettelZeigen(z); }
   };
+  schritt.innen = _schritt;   // AUSBAU-GESAMT (Auftrag 2026-12-02-1743-aufraeumen): die Hülle darunter bleibt in der Kette erreichbar (Ladetest Inventar sucht den Mantel tempo_faktor)
   function zettelZeigen(z) {
     if (!z.drinnen) { zettel.innerHTML = '<b>Innen (Probe)</b> · draußen'; return; }
     const r = RAEUME[RID.indexOf(z.raum)], e = r.ebenen.find(q => q.n === z.ebene), yv = steht === undefined ? bodenY(sp.x, sp.z) : steht, n = [];

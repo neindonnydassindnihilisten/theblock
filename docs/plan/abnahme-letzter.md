@@ -1,14 +1,15 @@
-# Abnahme-Bericht 2026-12-02-1746-ui (02.12.2026)
+# Abnahme-Bericht 2026-12-02-1743-aufraeumen (02.12.2026)
 
-Auftrag im Wortlaut: „Projektinhaber, 02.12.2026, 17:43 (mit Bildschirmfoto der Gesamtprobe): „ui ist komplett unbrauchbar, wir brauchen ein system für das ui. im moment überlagert sich alles.“ – Auswahl: Zettel „Ein Fenster mit Reitern“; Spiel-HUD „Mitplanen, später bauen (Vorschlag)“; Reihenfolge „UI zuerst (Vorschlag)“."
+Auftrag im Wortlaut: „Projektinhaber, Auswahl nach dem Schlussbericht (02.12.2026, nach 16:14): Totalschaden – „Knopf „Wagen heil“ (Vorschlag)“; Aufräumen – „Wächter umstellen (Vorschlag)“, „Eine Zeile Innenräume“, „Testzahlen an Daten von D“."
 
-**3 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+**4 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 1**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Ursache bis zur Codezeile nennen (Meldung wird beantwortet) | ✔ erfüllt | docs/plan/bauzettel-ui-system.md vorhanden und belegt |
-| 2 | Bauzettel UI-System (Fenster mit Reitern, HUD-Zonen geplant) zum Okay | ✔ erfüllt | docs/plan/bauzettel-ui-system.md vorhanden und belegt |
-| 3 | UI-System bauen und prüfen (Fenster mit Reitern, Zettel und Knöpfe der Proben, Taste U, HUD-Zonen reserviert) | ✔ erfüllt | art/karte3/ui-welt.txt vorhanden und belegt; dist/der-block-karte3-probe-ausbau.html vorhanden und belegt; 3af4500c4261e9753c756bf5ac7b8eb63ca74f24  dist/der-block-karte3.html |
+| 1 | Knopf „Wagen heil (Probe)“ im Entwickler-Fenster der Probe (Regel im Spiel bleibt) | ✔ erfüllt | art/karte3/aufraeumen-pruefung.txt vorhanden und belegt; dist/der-block-karte3-probe-ausbau.html vorhanden und belegt |
+| 2 | Wächter „Kerne unverändert“ auf den Gesamtstand (gleich streng) | ✔ erfüllt | art/karte3/aufraeumen-pruefung.txt vorhanden und belegt; test/k3-stand-gesamt.json vorhanden und belegt |
+| 3 | Eine Zeile Innenräume: schritt.innen = _schritt | ✔ erfüllt | art/karte3/aufraeumen-pruefung.txt vorhanden und belegt; tools/karte3/innen_motor.js vorhanden und belegt |
+| 4 | Testzahlen an die Daten von D (K9 Pfand-Läden, L8 Apotheken aus den Daten) | ✔ erfüllt | art/karte3/aufraeumen-pruefung.txt vorhanden und belegt |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -20,13 +21,16 @@ Auftrag im Wortlaut: „Projektinhaber, 02.12.2026, 17:43 (mit Bildschirmfoto de
 | Neue Seite hängt nicht am alten Spiel | ✔ | ENDE |
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
-| Entscheidungsliste nachgezogen (heute) | ✔ | 3 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „spielstand“ um 2026-12-02 18:54, Quellen-Check bestanden |
+| Entscheidungsliste nachgezogen (heute) | ✔ | 4 |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „spielstand“ um 2026-12-02 20:14, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (17 SB-Regeln) |
 | Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 4 Docs gelesen und belegt |
-| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-12-02-1746-ui ohne neue Bauregel |
-| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-12-02-1746-ui ist keine Lieferung |
+| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-12-02-1743-aufraeumen ohne neue Bauregel |
+| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-12-02-1743-aufraeumen ist keine Lieferung |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
-| Okay-Sperre | ✔ | Okay belegt: „Okay, so bauen (Vorschlag)“ (02.12.2026, 18:53) für 33 gesperrte Dateien |
+| Okay-Sperre | ✗ | Okay-Sperre: der Okay-Wortlaut „Knopf „Wagen heil“ (Vorschlag); Wächter umstellen (Vorschlag“ steht in keinem eingetragenen Auftrag (nur Worte des Projektinhabers zählen) |
+
+## Fehler
+- Okay-Sperre: der Okay-Wortlaut „Knopf „Wagen heil“ (Vorschlag); Wächter umstellen (Vorschlag“ steht in keinem eingetragenen Auftrag (nur Worte des Projektinhabers zählen)

@@ -577,6 +577,7 @@ if (will('R7')) {
     'src/k3/fahren.js': '9cdb3bd8afc8222ec7219df72c096a4c6b0b4c96', 'src/k3/npc2.js': 'd409eedc0629fca1dc7b73dcdbe4fbb2d05b82e0', 'tools/welt_motor.html': 'a933aeda99ab156f896248957b1170853621c544' };
   for (const [d, h] of Object.entries(SHA)) if (sha(d) !== h) f.push(d + ' geändert');
   if (!STAND_B['src/k3/verkehr.js'] || STAND_B['src/k3/verkehr.js'].sha1 !== sha('src/k3/verkehr.js')) f.push('src/k3/verkehr.js nicht im Stand der Spur');
+  require('./k3-stand-gesamt.cjs').filtere(f, ROOT);   // AUSBAU-GESAMT (Auftrag 2026-12-02-1743-aufraeumen): Kerne byte-gleich mit dem Gesamtstand (test/k3-stand-gesamt.json) gelten als unberührt
   pruef(P_('R7'), !f.length, f.length ? f : ['npc.js, fuss.js, polizei.js, npc2.js, fahren.js, Motor wie 2aed1bf; verkehr.js wie test/k3-stand-b.json']);
 }
 

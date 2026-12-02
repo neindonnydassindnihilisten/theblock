@@ -396,6 +396,7 @@ function festnehmen(stufe, o = {}) { const [px, py] = quer(R0, D0, 4); const T =
   for (const d of SOLL.unberuehrt) { const alt = cp.execSync('git show ' + (STAND_A[d] || SOLL.sha1_von) + ':' + d, { cwd: ROOT }).toString(); if (fs.readFileSync(path.join(ROOT, d), 'utf8') !== alt) f.push(d + ' geändert'); }
   // AUSBAU-C Anfang (Paket C4, 29.11.2026): npc.js, polizei.js und npc2.js tragen zusätzlich je einen Block AUSBAU-C (Taten aus dem Kampf) – ohne ihn müssen sie dem Stand oben gleichen – Zusammenführen 02.12.: verglichen wird mit dem Stand von Spur A (STAND_A), wo es einen gibt
   for (const d of ['src/k3/npc.js', 'src/k3/polizei.js', 'src/k3/npc2.js']) { const i = f.indexOf(d + ' geändert'); if (i >= 0 && fs.readFileSync(path.join(ROOT, d), 'utf8').replace(/\n[^\n]*AUSBAU-C Anfang[\s\S]*?AUSBAU-C Ende[^\n]*/g, '') === cp.execSync('git show ' + (STAND_A[d] || SOLL.sha1_von) + ':' + d, { cwd: ROOT }).toString()) f.splice(i, 1); }
+  require('./k3-stand-gesamt.cjs').filtere(f, ROOT);   // AUSBAU-GESAMT (Auftrag 2026-12-02-1743-aufraeumen): Kerne byte-gleich mit dem Gesamtstand (test/k3-stand-gesamt.json) gelten als unberührt
   // AUSBAU-C Ende
   if (!MUT) { const tmp = path.join(os.tmpdir(), 'polizei2-daten-frisch.json'); cp.execSync('python3 tools/karte3/polizei2_daten.py ' + tmp, { cwd: ROOT, stdio: 'ignore' });
     if (fs.readFileSync(tmp, 'utf8') !== fs.readFileSync(path.join(ROOT, 'art/karte3/polizei2-daten.json'), 'utf8')) f.push('polizei2-daten.json nicht frisch'); }

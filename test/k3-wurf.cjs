@@ -440,6 +440,7 @@ versuch(9, () => { (() => {
       if (!da) { f.push('Vergleichs-Commit ' + c + ' fehlt im Klon'); continue; }
       for (const d of L) { const alt = cp.execSync('git show ' + c + ':' + d, { cwd: ROOT, maxBuffer: 1 << 28 }), neu = fs.readFileSync(path.join(ROOT, d)); n++; if (crypto.createHash('sha1').update(alt).digest('hex') !== crypto.createHash('sha1').update(neu).digest('hex')) f.push(d + ' geändert seit ' + c); } }
     MESS.push(n + ' Dateien unverändert'); })();
+  require('./k3-stand-gesamt.cjs').filtere(f, ROOT);   // AUSBAU-GESAMT (Auftrag 2026-12-02-1743-aufraeumen): Kerne byte-gleich mit dem Gesamtstand (test/k3-stand-gesamt.json) gelten als unberührt
   // Probelauf: derselbe kurze Ablauf in Node und im Browser; zweimal gleich
   (() => { const p1 = WK.probelauf(K3, GM, NK, SK, JSON.parse(JSON.stringify(GO))), p2 = WK.probelauf(K3, GM, NK, SK, JSON.parse(JSON.stringify(GO))); if (JSON.stringify(p1) !== JSON.stringify(p2)) f.push('Probelauf nicht gleich');
     if (!(p1.wuerfe >= 3) || !(p1.explosionen >= 1) || !(p1.feuer >= 1) || !(p1.treffer >= 1)) f.push('Fall leer: Probelauf ' + JSON.stringify(p1));

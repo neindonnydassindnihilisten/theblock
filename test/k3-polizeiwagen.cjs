@@ -388,6 +388,7 @@ if (will('P13')) {
     'src/k3/polizei2.js': '355ffa61b8546734affdc08a336c404b5dc07f8a' };
   for (const [d, h] of Object.entries(SHA)) if (sha(d) !== h) f.push(d + ' geändert');
   if (!STAND_B['src/k3/verkehr.js'] || STAND_B['src/k3/verkehr.js'].sha1 !== sha('src/k3/verkehr.js')) f.push('src/k3/verkehr.js nicht im Stand der Spur');
+  require('./k3-stand-gesamt.cjs').filtere(f, ROOT);   // AUSBAU-GESAMT (Auftrag 2026-12-02-1743-aufraeumen): Kerne byte-gleich mit dem Gesamtstand (test/k3-stand-gesamt.json) gelten als unberührt
   pruef(P_('P13'), !f.length, f.length ? f : ['polizei.js, polizei2.js, npc.js, npc2.js, fuss.js, fahren.js, Motor unverändert; verkehr.js wie test/k3-stand-b.json']);
 }
 

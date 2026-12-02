@@ -427,6 +427,7 @@ versuch(5, () => { (() => {
     for (const d of SOLL.markiert) { n++; let alt = null; try { alt = cp.execSync('git show ' + SOLL.alt + ':' + d, { cwd: ROOT, maxBuffer: 1 << 28 }).toString(); } catch (e) { f.push(d + ': nicht im Stand ' + SOLL.alt); continue; } const neu = fs.readFileSync(path.join(ROOT, d), 'utf8');
       if (ohne(neu) !== alt) f.push(d + ': außerhalb des Blocks AUSBAU-C (Paket C8) geändert'); if (neu === alt) f.push(d + ': Block AUSBAU-C (Paket C8) fehlt'); }
     MESS.push(n + ' Dateien geprüft (' + SOLL.markiert.length + ' nur im Block C8 geändert)'); })();
+  require('./k3-stand-gesamt.cjs').filtere(f, ROOT);   // AUSBAU-GESAMT (Auftrag 2026-12-02-1743-aufraeumen): Kerne byte-gleich mit dem Gesamtstand (test/k3-stand-gesamt.json) gelten als unberührt
   pruef(PRUEF[5], f, 'alle Systeme mit Inventar (ohne Sichtbares) gleich wie ohne; Prüfsumme zweimal gleich; jedes Feld im Zustand; Selbstprüfung sieht sechs kaputte Stände; Langlauf 6 echte Minuten; Kerne unverändert, npc.js und polizei2.js nur im Block C8');
 })(); });
 

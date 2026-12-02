@@ -72,6 +72,7 @@ Auftrag 2026-12-02-1335-gesamt, Okay 13:41 („Okay, so bauen (Vorschlag)“), B
 - **Innenräume (E):** Alle 8 Testdateien von E sind grün. In der gemeinsamen Probe laufen die Hüllen von C unter der Hülle von E weiter (gemessen).
 
 ## 6. Zum Kippen (Fragen an den Projektinhaber, Vorschlag zuerst)
+**Stand 02.12.2026, 20:45:** Erledigt sind Punkt 1 (Knopf), Punkt 2 (Zeile Innenräume), Punkt 3 (Wächter auf den Gesamtstand) und Punkt 6 für K9 und L8. Die Einzelheiten stehen in `bauzettel-aufraeumen-gesamt.md`, die Belege in `art/karte3/aufraeumen-pruefung.txt`. Dazu kam das UI-System (`bauzettel-ui-system.md`). Weiter offen sind Punkt 4, Punkt 5, Kurier K3/K5 und Taxi T2.
 1. **Totalschaden in der Probe:** Wer viel driftet, steht schnell mit „Motor aus“ da, repariert wird nur in einer Werkstatt bis 30 m. Vorschlag: ein Knopf „Wagen heil (Probe)“ im Entwickler-Menü der Probe. Die Regel im Spiel bleibt.
 2. **Eine Zeile in `innen_motor.js`:** `schritt.innen = _schritt`. Damit findet der Inventar-Test die Kette wieder. Am Verhalten ändert das nichts.
 3. **Wächter-Prüfungen auf den Gesamtstand umstellen:** Jede vergleicht mit „Kern ohne die Blöcke der anderen Spuren“ statt „Kern wie am Stand der Spur“. Das ist keine Lockerung, weil die Bedingung genauso streng bleibt.

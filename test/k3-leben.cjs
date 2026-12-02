@@ -349,7 +349,7 @@ versuch(7, () => {
   { const q = fall({}); runden(q.T, 2); const e = evs(q.T, 'spieler_geheilt'); if (e.length !== 1 || e[0].d.wie !== 'verband' || e[0].d.um !== SOLL.verband_plus || e[0].d.laden !== A.id) f.push('Ereignis: ' + JSON.stringify(e)); if (q.T.L.z.verbaende !== 1) f.push('Zähler verbaende'); }
   // vier Verbände von 1 auf 100, jeder an einer anderen Apotheke der Daten (alle 11 gehen)
   let n = 0; for (const X of LD0.apotheken) { const T = welt({ tag: 1, stunde: 10 }); setze(T, 50); gib(T, 100); an(T, X); const r = T.L.kaufe_verband(); if (r && r.ok && topf(T, 'kasse:' + X.id) === SOLL.verband_pf) n++; else f.push('Apotheke ' + X.id + ': ' + JSON.stringify(r)); }
-  if (n !== 11) f.push(n + ' von 11 Apotheken');
+  if (n < 1 || n !== LD0.apotheken.length) f.push(n + ' von ' + LD0.apotheken.length + ' Apotheken');   // AUSBAU-GESAMT (Auftrag 2026-12-02-1743-aufraeumen): alle Apotheken der Daten statt fest 11 (Stand vor Spur D)
   pruef(PRUEF[7], f, SOLL.verband_pf / 100 + ' DM in die Kasse, +' + SOLL.verband_plus + ' bis höchstens 100, Öffnungszeiten beidseitig (werktags, samstags, sonntags), 8 m, Pleite, 11,99 DM, ' + n + ' Apotheken');
 });
 
@@ -483,6 +483,7 @@ versuch(9, () => {
   // Paket C4 (29.11.2026): npc.js, polizei.js und npc2.js tragen je einen Block AUSBAU-C (Taten aus dem Kampf) – ohne ihn müssen sie dem Stand oben gleichen
   for (const d of ['src/k3/npc.js', 'src/k3/polizei.js', 'src/k3/npc2.js', 'src/k3/polizei2.js']) { const i = f.indexOf(d + ' geändert');   // polizei2.js: Paket C8 (Lauf 6, 29.11.)
   if (i >= 0 && fs.readFileSync(path.join(ROOT, d), 'utf8').replace(/\n[^\n]*AUSBAU-C Anfang[\s\S]*?AUSBAU-C Ende[^\n]*/g, '') === cp.execSync('git show ' + SOLL.sha1_von + ':' + d, { cwd: ROOT }).toString()) f.splice(i, 1); }
+  require('./k3-stand-gesamt.cjs').filtere(f, ROOT);   // AUSBAU-GESAMT (Auftrag 2026-12-02-1743-aufraeumen): Kerne byte-gleich mit dem Gesamtstand (test/k3-stand-gesamt.json) gelten als unberührt
   if (!MUT) { const tmp = path.join(os.tmpdir(), 'leben-daten-frisch.json'); cp.execSync('python3 tools/karte3/leben_daten.py ' + tmp, { cwd: ROOT, stdio: 'ignore' }); if (fs.readFileSync(tmp, 'utf8') !== fs.readFileSync(path.join(ROOT, 'art/karte3/leben-daten.json'), 'utf8')) f.push('leben-daten.json nicht frisch'); }
   let p = null; if (LM.probelauf) { p = [LM.probelauf(K3, GM, neueLD(), JSON.parse(JSON.stringify(GO))), LM.probelauf(K3, GM, neueLD(), JSON.parse(JSON.stringify(GO)))];
     if (JSON.stringify(p[0]) !== JSON.stringify(p[1])) f.push('Probelauf nicht gleich'); if (p[0].tode !== 1 || p[0].entlassen !== 1 || p[0].geheilt !== 3 || p[0].leben !== SOLL.leben_max || p[0].waffen !== 0 || p[0].bar !== 0 || p[0].x !== KH.x) f.push('Probelauf: ' + JSON.stringify(p[0]));

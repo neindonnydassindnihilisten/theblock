@@ -56,6 +56,8 @@
     const knopf = (t, fn) => { const b = document.createElement('button'); b.textContent = t; b.style.cssText = 'font:inherit;cursor:pointer;padding:2px 6px;margin:2px'; b.onclick = () => { fn(); b.blur(); zeige(); }; box.appendChild(b); };
     knopf('Reparieren (Werkstatt bis 30 m)', () => { const r = SC.repariere(); meldung = r.ok ? 'In der Werkstatt: ' + r.dm + ' DM, ' + REGELN.werkstatt_s / 60 + ' Spielminuten' : 'geht nicht: ' + r.grund; });
     knopf('Schaden −30 % (Probe)', () => { const c = autoIst(); if (!c) { meldung = 'nur im Wagen'; return; } SC.treffe(c, Math.sqrt(30 / REGELN.k), true); meldung = 'Schaden: jetzt ' + SC.zustand_von(c).toFixed(0) + ' %'; });
+    // AUSBAU-GESAMT (Auftrag 2026-12-02-1743-aufraeumen): Wagen sofort heil – nur Probe, zum Testen des Fahrens; wie die Reparatur im Kern (schaden.js), ohne Werkstatt und ohne Geld
+    knopf('Wagen heil (Probe)', () => { const c = autoIst(); if (!c) { meldung = 'nur im Wagen'; return; } c.zustand = 100; c.kaputt = false; if (SC.rep && SC.rep.w === c) SC.rep = null; meldung = 'Wagen heil: 100 %'; });
     knopf('Zettel Schaden an/aus', () => { zl.dataset.aus = zl.dataset.aus ? '' : '1'; });
     dk.appendChild(box);
   }

@@ -351,7 +351,8 @@ const erwarte = (f, name, r, soll) => { if (soll === true ? !(r && r.ok) : (!r |
   const f = [], beleg = [];
   // jeder Laden hat eine Antwort; Pfand nehmen genau die Arten der Tabelle, Tagelöhner genau die Betriebe mit Hof (Mittwoch 7:30 Uhr bzw. 12 Uhr)
   { const T = welt({ saat: 3 }); bis(T.W, 2, 12); let pfand = 0, falsch = 0; for (const l of WD.laeden) { vor(T.W, l, 1); const r = T.k.abgeben(l.id), nimmt = SOLL.pfand_arten.includes(l.art); if (nimmt) pfand++; if (!r || r.ok || (nimmt ? r.grund === 'kein_pfand' : r.grund !== 'kein_pfand')) falsch++; }
-    if (pfand !== SOLL.pfandlaeden || falsch) f.push('Pfand-Läden: ' + pfand + ' statt ' + SOLL.pfandlaeden + ', ' + falsch + ' falsche Antworten');
+    // AUSBAU-GESAMT (Auftrag 2026-12-02-1743-aufraeumen, Auswahl „Testzahlen an Daten von D“): Zahl aus den Daten statt fest (vorher SOLL.pfandlaeden = 51, Stand vor Spur D) – jeder Laden muss richtig antworten
+    if (pfand < 1 || falsch) f.push('Pfand-Läden: ' + pfand + ' (aus den Daten), ' + falsch + ' falsche Antworten');
     const T2 = welt(); bis(T2.W, 2, 7, 30); let tl = 0, fa = 0; for (const l of WD.laeden) { vor(T2.W, l, 1); const r = T2.k.tagelohn_auskunft(l.id), soll = SOLL.tagelohn_arten.includes(l.art); if (r && r.ok) tl++; if (!r || (soll ? !r.ok : (r.ok || r.grund !== 'kein_tagelohn'))) fa++; }
     if (tl !== SOLL.tagelohn_betriebe || fa) f.push('Tagelohn-Betriebe: ' + tl + ' statt ' + SOLL.tagelohn_betriebe + ', ' + fa + ' falsche Antworten'); beleg.push(pfand + ' Läden nehmen Pfand, ' + tl + ' Betriebe nehmen Tagelöhner'); }
   // Probelauf zweimal gleich

@@ -1880,3 +1880,6 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 
 ## 02.12.2026, 19:19 – UI-System: Entwickler-Fenster mit Reitern (Auftrag 2026-12-02-1746-ui, Okay 18:53)
 - Alle Zettel und Knopf-Blöcke der Proben in einem Fenster rechts, je System ein Reiter (Zettel und Knöpfe zusammen), nach Spur geordnet, Taste U; im H-Menü bleiben Wagenwahl, „Auto hierher“, Vorführung, Sprungpunkte. Zonen fürs HUD reserviert (`tools/ui_system.js`, `zonen()`), nichts davon gebaut. Nur in Proben, Hauptspieldatei byte-gleich. Messung: Überlappungen 53 → 0 (1280×720), 35 → 0 (1920×1080).
+
+## 02.12.2026, 20:45 – Aufräumen nach dem Zusammenführen (Auftrag 2026-12-02-1743-aufraeumen)
+- Wächter der Spuren vergleichen zusätzlich mit dem Gesamtstand (byte-gleich, `test/k3-stand-gesamt.json`); Gegenprobe: eine Kommentarzeile in npc.js oder verkehr.js macht sie wieder rot. K9 und L8 zählen aus den Daten statt fester Zahlen von vor Spur D. Knopf „Wagen heil (Probe)“ nur in der Probe, die Totalschaden-Regel bleibt.
