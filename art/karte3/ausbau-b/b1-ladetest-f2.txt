@@ -1,0 +1,10 @@
+Ladetest Fassung 2 (28.11.2026, 13:43, Auftrag 2026-11-28-1335-ausbau-b), Probe neu gebaut mit Kern B1a F2–B1d und vier Sprungpunkten:
+Datei: der-block-karte3-probe-b.html
+Am Sprungpunkt 240 s gerechnet (Runde 7215, Uhr 10:00): 76 Wagen der Blase erzeugt, 59 entfernt, im Blick erschienen 0, verschwunden 0, Zusammenstöße 0, Autos jetzt 21
+  Bus biegt ab, Gegenverkehr wartet aufs Heck (behoben): {"durch":1,"raus":0,"stoss":0,"verbot":false,"belegtDa":0,"nachbarn":0,"fremd":0,"uhr":"10:58"}
+  Bus an der Ampel neben dem Nachbarbogen (behoben): {"durch":1,"raus":0,"stoss":0,"verbot":false,"belegtDa":0,"nachbarn":0,"fremd":0,"uhr":"11:17"}
+  Parkverbot am Knick, Lkw streift nicht (behoben): {"durch":0,"raus":0,"stoss":0,"verbot":true,"belegtDa":0,"nachbarn":1,"fremd":0,"uhr":"11:47"}
+B1 WELT: ok
+rc=0
+
+Gegenprobe an der Probe vor diesem Lauf (Kern B1a Fassung 1, ein Sprungpunkt): rot – richtig: alter Verkehrskern in der Datei (imBlick/imBlickBei/imBlickKasten fehlen) · Kern in der Datei ohne B1b–B1d (heckIm/konflikt13/parkverbot fehlen) · Sprungpunkt fehlt: Test: Verkehr B – Bus biegt ab, Gegenverkehr wartet aufs Heck (behoben)

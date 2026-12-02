@@ -1,0 +1,18 @@
+Datei: der-block-karte3-probe-b.html
+  „Rennen starten“: Runde über 1519 m – Einsatz 500 DM · Phase count → fahrt · nach 8 s Gegner bei 44.1 / 39.3 / 34.5 m · 28 Tore, 100 Fans · Einsatz 500 DM
+  abgefahren: Runde über 1519 m – Einsatz 500 DM · {"gewonnen":true,"platz":1,"grund":"ziel","t":43.13333333333345,"dm":1000} · Bargeld +1000 DM · Sperre danach 0
+  Probelauf: Seite 1609686386 (1519 m, Gegner 72.8/68.9/64.9), Node 1609686386 (1519 m, Gegner 72.8/68.9/64.9)
+B9 WELT: ok
+--- Gegenprobe
+Datei: der-block-karte3-probe-gamedesign.html
+Gegenprobe (ohne B9): rot – richtig: Kern Rennen fehlt · Probe Rennen fehlt · kein System „rennen“ in „folgen“
+--- Alle Ladetests der Spur (LB17), 29.11., 09:05, Probe nach B9 Fassung 2
+  k3-verkehr-b1-welt: B1 WELT: FEHLER ["Test: Verkehr B – Bus an der Ampel neben dem Nachbarbogen (behoben): 7 Zusammenstöße"]
+  k3-wagentypen-welt: B2 WELT: ok
+  k3-dynamik-welt: B3 WELT: ok
+  k3-verkehrsleute-welt: B4 WELT: ok
+  k3-polizeiwagen-welt: B5 WELT: ok
+  k3-autoklau-welt: B6 WELT: ok
+  k3-schaden-welt: B7 WELT: ok
+  k3-autohaendler-welt: B8 WELT: ok
+  Hinweis: k3-verkehr-b1-welt war im ersten Lauf (direkt nach den anderen Ladetests) rot – „Bus an der Ampel neben dem Nachbarbogen: 7 Zusammenstöße“, Uhr 12:09 –, danach 7-mal grün (3 × mit der Probe nach B8, 4 × nach B9, Uhr 12:09, 0 Zusammenstöße). Nicht nachgestellt; der Ladetest ist nicht ganz gleichlaufend (Frage, Kurzstand).

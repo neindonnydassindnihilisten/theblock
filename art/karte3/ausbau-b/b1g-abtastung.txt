@@ -1,0 +1,39 @@
+Kanten mit zwei Richtungen: 596; Abstand der nächsten Gegenspuren in der Mitte der Spur: min 2.52, 5 % 2.53, Median 2.53, max 4.76 m
+12 m (Richtung a) gegen 4.4 m (Gegenrichtung b): 93 Spurpaare, 77 Straßen; wer ragt über die Mitte (bis 0,24 m davor): nur a 93, nur b 0, beide 0, keiner 0
+   R97_0/R96_0 Wallring (haupt, 3 Pkt) Nase 74.0/32.4 ragt a 1.64 b -1.24
+   R101_0/R100_0 Wallring (haupt, 3 Pkt) Nase 32.0/39.4 ragt a 1.73 b -1.25
+   R117_0/R116_0 Wallring (haupt, 3 Pkt) Nase 96.5/25.9 ragt a 2.20 b -1.23
+   R148_0/R149_0 Nordwest-Chaussee (haupt, 3 Pkt) Nase 32.0/16.4 ragt a 1.86 b -1.25
+   R231_0/R230_0 Bahnparallele (sammel, 3 Pkt) Nase 40.0/128.9 ragt a 2.52 b -1.71
+   R422_0/R421_0 Gartenstraße (wohn, 12 Pkt) Nase 147.5/60.4 ragt a 1.09 b -0.78
+12 m (Richtung a) gegen 12 m (Gegenrichtung b): 290 Spurpaare, 111 Straßen; wer ragt über die Mitte (bis 0,24 m davor): nur a 5, nur b 6, beide 279, keiner 0
+   R96_0/R97_0 Wallring (haupt, 3 Pkt) Nase 25.0/78.0 ragt a -0.59 b 2.64
+   R97_0/R96_0 Wallring (haupt, 3 Pkt) Nase 73.0/40.0 ragt a 0.97 b -0.60
+   R100_0/R101_0 Wallring (haupt, 3 Pkt) Nase 32.0/36.5 ragt a -0.60 b 2.22
+   R101_0/R100_0 Wallring (haupt, 3 Pkt) Nase 31.0/47.0 ragt a 1.13 b -0.60
+   R108_0/R109_0 Wallring (haupt, 3 Pkt) Nase 12.5/74.5 ragt a -0.60 b 1.02
+   R109_0/R108_0 Wallring (haupt, 3 Pkt) Nase 74.0/24.5 ragt a 0.98 b -0.60
+7.5 m (Richtung a) gegen 4.4 m (Gegenrichtung b): 1 Spurpaare, 1 Straßen; wer ragt über die Mitte (bis 0,24 m davor): nur a 1, nur b 0, beide 0, keiner 0
+   R117_0/R116_0 Wallring (haupt, 3 Pkt) Nase 97.0/29.9 ragt a 2.02 b -1.25
+5.2 m (Richtung a) gegen 5.2 m (Gegenrichtung b): 0 Spurpaare, 0 Straßen; wer ragt über die Mitte (bis 0,24 m davor): nur a 0, nur b 0, beide 0, keiner 0
+   
+4.8 m (Richtung a) gegen 4.8 m (Gegenrichtung b): 0 Spurpaare, 0 Straßen; wer ragt über die Mitte (bis 0,24 m davor): nur a 0, nur b 0, beide 0, keiner 0
+   
+12 m (Richtung a) gegen 2.1 m (Gegenrichtung b): 4 Spurpaare, 3 Straßen; wer ragt über die Mitte (bis 0,24 m davor): nur a 4, nur b 0, beide 0, keiner 0
+   R97_0/R96_0 Wallring (haupt, 3 Pkt) Nase 76.0/28.1 ragt a 2.51 b -2.19
+   R117_0/R116_0 Wallring (haupt, 3 Pkt) Nase 97.0/25.6 ragt a 2.78 b -2.19
+   R148_0/R149_0 Nordwest-Chaussee (haupt, 3 Pkt) Nase 34.0/18.6 ragt a 2.53 b -2.20
+   R231_0/R230_0 Bahnparallele (sammel, 3 Pkt) Nase 41.0/124.6 ragt a 3.46 b -2.66
+8.5 m (Richtung a) gegen 4.4 m (Gegenrichtung b): 3 Spurpaare, 2 Straßen; wer ragt über die Mitte (bis 0,24 m davor): nur a 3, nur b 0, beide 0, keiner 0
+   R97_0/R96_0 Wallring (haupt, 3 Pkt) Nase 75.0/32.4 ragt a 1.58 b -1.24
+   R117_0/R116_0 Wallring (haupt, 3 Pkt) Nase 96.5/29.9 ragt a 1.79 b -1.25
+   R148_0/R149_0 Nordwest-Chaussee (haupt, 3 Pkt) Nase 33.5/16.4 ragt a 1.65 b -1.25
+6.2 m (Richtung a) gegen 4.4 m (Gegenrichtung b): 0 Spurpaare, 0 Straßen; wer ragt über die Mitte (bis 0,24 m davor): nur a 0, nur b 0, beide 0, keiner 0
+   
+18.1 m (Richtung a) gegen 4.4 m (Gegenrichtung b): 150 Spurpaare, 103 Straßen; wer ragt über die Mitte (bis 0,24 m davor): nur a 150, nur b 0, beide 0, keiner 0
+   R97_0/R96_0 Wallring (haupt, 3 Pkt) Nase 73.6/32.4 ragt a 1.63 b -1.24
+   R101_0/R100_0 Wallring (haupt, 3 Pkt) Nase 31.6/39.4 ragt a 1.71 b -1.25
+   R105_0/R104_0 Wallring (haupt, 3 Pkt) Nase 70.1/84.4 ragt a 1.58 b -1.26
+   R109_0/R108_0 Wallring (haupt, 3 Pkt) Nase 75.1/12.9 ragt a 1.62 b -1.25
+   R117_0/R116_0 Wallring (haupt, 3 Pkt) Nase 96.1/26.4 ragt a 1.92 b -1.18
+   R148_0/R149_0 Nordwest-Chaussee (haupt, 3 Pkt) Nase 31.6/16.4 ragt a 1.83 b -1.25

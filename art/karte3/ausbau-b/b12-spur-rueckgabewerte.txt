@@ -1,0 +1,11 @@
+autoklau rc=0 dauer=208s ERGEBNIS: 16 von 16 Prüfungen
+dynamik rc=0 dauer=321s ERGEBNIS: 15 von 15 Prüfungen, Gegenproben 76 von 76 rot
+wagentypen rc=0 dauer=164s ERGEBNIS: 6 von 6 Prüfungen
+verkehrsleute rc=0 dauer=99s ERGEBNIS: 15 von 15 Prüfungen
+schaden rc=0 dauer=73s ERGEBNIS: 12 von 12 Prüfungen
+autohaendler rc=0 dauer=33s ERGEBNIS: 12 von 12 Prüfungen
+rennen rc=0 dauer=40s ERGEBNIS: 12 von 12 Prüfungen
+polizeiwagen rc=0 dauer=78s ERGEBNIS: 15 von 15 Prüfungen
+nebenspur rc=1 dauer=161s ERGEBNIS: 13 von 14 Prüfungen
+verkehr-b1 rc=1 dauer=542s ERGEBNIS: 14 von 15 Prüfungen
+ENDE

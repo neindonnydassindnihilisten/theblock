@@ -1,0 +1,10 @@
+# Lauf 15 (30.11.2026, 08:53): Nachweis, was unverändert blieb (Stand vor dem Schlussstand)
+verkehr.js unverändert seit 429665ea (git diff leer)
+fahren.js unverändert seit 429665ea (git diff leer)
+welt_motor.html unverändert seit 429665ea (git diff leer)
+der-block-karte3.html unverändert seit 429665ea (git diff leer)
+spurnetz.json unverändert seit 429665ea (git diff leer)
+sha1 dist/der-block-karte3.html: 3af4500c4261e9753c756bf5ac7b8eb63ca74f24 (Soll 3af4500c…)
+git diff --stat 429665ea -- src/ alt/: (leer = nichts)
+Geändert in Lauf 15 nur Prüfcode und Docs: test/k3-autoklau-mutationen.cjs test/k3-gegenproben-stellen.cjs test/k3-gesamt-mutationen.cjs test/k3-nebenspur-mutationen.cjs test/k3-pflicht-b.sh test/k3-verkehr-b1-mutationen.cjs test/k3-verkehr-b1.cjs 
+Prüfungen: nur Fälle hinzugefügt (V7 Fassung 8b, V14 Fassung 8); Gegenproben nur hinzugefügt (C18–C21) oder Stellen nachgeführt (Bedeutung gleich, zweiter Prüfer: nicht beanstandet); keine gestrichen.

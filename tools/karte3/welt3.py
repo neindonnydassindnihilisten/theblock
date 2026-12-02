@@ -969,6 +969,386 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU
 
     D['orte'][1:1] = _a7 + _a11 + _a10b + _a10 + _a9 + _a8b + _a8 + _a6b + _a6 + _a5 + _a4 + _a3 + _an
 # AUSBAU-A Ende
+# AUSBAU-B Anfang (Spur B „Verkehr und Autos“, Ausbau-Läufe 27.–28.11.2026, Auftrag 2026-11-27-1655-ausbau-b): Sprungpunkte der Spur.
+# Nur mit AUSBAU_B=1 (Probe dist/der-block-karte3-probe-b.html) – ohne den Schalter bleiben Hauptspieldatei und Gamedesign-Probe, wie sie sind.
+if os.environ.get('AUSBAU_B') == '1' and 'k3v' in D:
+    for _o in D['orte']:                                               # „Neu zum Testen“ zeigt in dieser Probe nur die Punkte der Spur B
+        if _o.get('k') == 'Neu zum Testen': _o['k'] = 'Getestet (Gamedesign 25.–27.11.)'; _o['neu'] = 0
+    _ab = []
+    # B1a: Blase und Regel 18 fragen die Sicht am ganzen Wagen. Stelle: der Ampel-Übergang am Bahnhof (Punkt auf dem Gehweg, viel Verkehr, lange Sichtlinien)
+    _ob = next(o for o in D['orte'] if o['n'] == 'Test: Fußgänger – Ampel-Übergang')
+    _ab.append(dict(n='Test: Verkehr B – Autos erscheinen ganz außer Sicht (behoben)', x=_ob['x'], z=_ob['z'], blick=_ob['blick'], fest=1, neu=1, k='Neu zum Testen',
+        soll='Verkehr, Spur B, Paket B1a (behoben): Die Stadt erzeugt und entfernt Autos der Blase nur, wenn der ganze Wagen (der Umriss seines Kastens) außer Sicht ist; '
+             'vorher galt das nur für die Nase – gemessen erschienen dadurch rund 5 Autos je Stunde mit Mitte oder Heck im Blick, rund 3 verschwanden so (38 Läufe zu 10 Minuten: 30 und 19; jetzt 0 und 0). '
+             'Auch wer ausparkt, entsteht nur, wenn er und der geparkte Wagen am Bordstein außer Sicht sind. '
+             'Hier: am Übergang stehen bleiben, Schulter- oder Ego-Sicht, geradeaus die Straße hinunter schauen. Worauf achten: bis rund 240 m taucht in der Mitte des Bilds kein Auto auf und keines verschwindet – '
+             'der alte Fehler war vor allem dort zu sehen, am Ende der Sichtweite geradeaus (die Seitenränder des Bilds liegen innerhalb des Blickkegels von ±60°, dort entsteht ohnehin nichts). '
+             'Danach ein Stück die Straße hinuntergehen und dasselbe prüfen.',
+        fehlt='Gemessen ist der Blickkegel, mit dem der Motor rechnet (60 m rundum, ±60° bis 240 m), nicht der Bildschirm: der Motor zeichnet Autos bis 700 m – geradeaus weiter als 260 m '
+              'verschwinden Autos weiterhin mitten im Bild (Sache des Motors, offene Frage). Häuser verdecken für diese Regel nichts. Draufsicht: der Blick ist ein Kreis von max(70 m, Kamerahöhe × 1,1). '
+              'Ruf-Taxi und Lieferwagen setzen ihre Wagen über ihre eigenen Kerne in den Verkehr (Stand im Kurzstand der Spur B).'))
+    # B1b–B1d (Lauf 4, 28.11.2026, Auftrag 2026-11-28-1335-ausbau-b): Stellen aus den Daten selbst – ändert sich Karte oder Linie, fehlt der Punkt, und der Ladetest wird rot
+    _N3 = D['k3v']['netz']; _KN3 = {k['id']: k for k in _N3['knoten']}
+    def _bogen_blick(_b, _ab_m=14.0):
+        # Spieler 14 m vor der Mitte des Bogens, auf der Seite weg von der Mitte des Knotens, Blick auf den Bogen
+        _pp = [q for x in _N3['boegen'] if x['knoten'] == _b['knoten'] for q in x['p']]; _cx = sum(q[0] for q in _pp) / len(_pp); _cy = sum(q[1] for q in _pp) / len(_pp)
+        _m = _b['p'][len(_b['p']) // 2]; _dx, _dy = _m[0] - _cx, _m[1] - _cy; _ln = math.hypot(_dx, _dy) or 1
+        _x, _y = _m[0] + _dx / _ln * _ab_m, _m[1] + _dy / _ln * _ab_m
+        return round(_x, 1), round(_y, 1), round(math.atan2(_m[1] - _y, _m[0] - _x), 3)
+    _wege = lambda _li: {b for w in _li.get('wege', []) for b in w}
+    _L1 = next((l for l in D.get('k3oe', {}).get('linien', []) if l['name'].startswith('Linie 1')), None)
+    _b1b = next((_N3['boegen'][b] for w in (_L1 or {}).get('wege', []) for b in w if _N3['boegen'][b]['art'] == 'links' and _KN3[_N3['boegen'][b]['knoten']]['regel'] == 'ampel' and _N3['boegen'][b].get('feinde')), None)
+    if _b1b:
+        _x, _y, _bl = _bogen_blick(_b1b)
+        _ab.append(dict(n='Test: Verkehr B – Bus biegt ab, Gegenverkehr wartet aufs Heck (behoben)', x=_x, z=_y, blick=_bl, fest=1, neu=1, k='Neu zum Testen',
+            soll='Verkehr, Spur B, Paket B1b (behoben): Das Heck eines langen Wagens (Bus 12 m, Lkw 7,5 m) liegt nach dem Abbiegen auf dem Weg, den er gefahren ist – vorher lag es gerade nach hinten, '
+                 'bis 15,6 m daneben, quer über der Kreuzung. Wer kreuzt oder hinterherfährt, wartet, bis auch das Heck aus seinem Weg ist (vorher sah die Freigabe nur Wagen, die mit der Nase im Bogen waren: '
+                 'gemessen 12 Zusammenstöße in gebauten Szenen, dazu 347 nicht gezählte; jetzt 0 in 3 802). '
+                 'Hier: Ampelkreuzung, an der Linie 1 links abbiegt (Bogen %d, Knoten %d). Stehen bleiben und auf den Bus warten (alle 2 echten Minuten). Worauf achten: Der Bus schwenkt mit dem Heck auf seiner Bahn, '
+                 'nicht quer; kein Auto fährt in das Heck, solange es noch im Weg steht; der Wagen hinter dem Bus fährt erst nach.' % (_b1b['id'], _b1b['knoten']),
+            fehlt='Die Wagen bleiben starre Kästen (Sehne vom Heck zur Nase): im engen Bogen schneidet die Mitte des Busses die Kurve etwas. Nicht geprüft auf deinem Rechner: ob das Bild des Busses dem Kasten folgt (Motor).'))
+    _L2 = next((l for l in D.get('k3oe', {}).get('linien', []) if l['name'].startswith('Linie 2')), None)
+    _b1c = _N3['boegen'][221] if len(_N3['boegen']) > 221 and _L2 and 221 in _wege(_L2) and _N3['boegen'][221]['art'] == 'links' and _KN3[_N3['boegen'][221]['knoten']]['regel'] == 'ampel' else None
+    if _b1c:
+        _x, _y, _bl = _bogen_blick(_b1c)
+        _ab.append(dict(n='Test: Verkehr B – Bus an der Ampel neben dem Nachbarbogen (behoben)', x=_x, z=_y, blick=_bl, fest=1, neu=1, k='Neu zum Testen',
+            soll='Verkehr, Spur B, Paket B1c (behoben): Lange Wagen sperrten sich an Ampeln mit Wagen im Nachbarbogen, die sie nie berühren konnten (Freigabe pauschal bei weniger als 3,6 m Abstand der Linien). '
+                 'Gemessen in der Prüfung ÖPNV (O9 rot): der Bus der Linie 2 hatte hier 40 s Wartezeit beisammen (Schlange und Rot), dann hielt ihn ein Rechtsabbieger im Nachbarbogen auf, der ihn nie berühren kann, '
+                 'bis ihn nach 45 s die Regel „letzter Ausweg“ aus dem Spiel nahm. Jetzt sperrt nur, wer sich mit seinem Kasten auf seinem Weg wirklich mit dem anderen berührt – an diesem Bogen keiner. '
+                 'Hier: Ampel-Einmündung (Knoten %d), Linie 2 biegt links ab (Bogen %d). Auf den Bus warten (alle 2 echten Minuten). Worauf achten: Der Bus fährt bei Grün los, auch wenn daneben Autos rechts abbiegen, '
+                 'und kein Auto streift ihn. Den Fall „berührt sich wirklich“ zeigt der nächste Punkt.' % (_b1c['knoten'], _b1c['id']),
+            fehlt='Gerechnet wird mit Schritten von 0,5 m und 12 cm Zugabe; ob der gezeichnete Bus einem Rechtsabbieger sichtbar nahe kommt, zeigt nur dein Rechner.'))
+    # B1e (Lauf 5, Auftrag 2026-11-28-1619-ausbau-b; Befund 17): eine Stelle, an der sich Bus und Rechtsabbieger wirklich berühren können (konflikt13 am Spielnetz, 28.11.: 5 solche Paare
+    # auf den Buslinien) – Linie 1, Linksbogen 198 neben dem Rechtsbogen 193 an Knoten 29. Der Ladetest prüft, dass der Kern dort wirklich einen Konflikt rechnet.
+    _b1c2 = _N3['boegen'][198] if len(_N3['boegen']) > 198 and _L1 and 198 in _wege(_L1) and _N3['boegen'][198]['art'] == 'links' else None
+    if _b1c2:
+        _x, _y, _bl = _bogen_blick(_b1c2)
+        _ab.append(dict(n='Test: Verkehr B – Bus und Rechtsabbieger nebeneinander, wer länger wartet, fährt (behoben)', x=_x, z=_y, blick=_bl, fest=1, neu=1, k='Neu zum Testen',
+            soll='Verkehr, Spur B, Paket B1c (behoben): An diesem Knoten (%d, rechts vor links) berührt der Bus der Linie 1 beim Linksabbiegen (Bogen %d) mit seinem Kasten einen Wagen, der daneben rechts abbiegt (Bogen %d). '
+                 'Dann darf nur einer von beiden in die Kreuzung, und es fährt, wer länger wartet: der Bus verhungert nicht hinter einem Strom von Rechtsabbiegern (in gebauten Szenen an solchen Paaren kamen vorher bis 7 Wagen vor ihm, '
+                 'jetzt in 53 Szenen keiner; Prüfung V12). Hier: auf den Bus warten (alle 2 echten Minuten). Worauf achten: Kommen Rechtsabbieger und Bus zugleich, fährt einer nach dem anderen, '
+                 'nie beide nebeneinander durch den engen Teil; der Bus wartet höchstens auf die ersten ein, zwei Wagen.' % (_b1c2['knoten'], _b1c2['id'], 193),
+            fehlt='Ob gerade Rechtsabbieger kommen, wenn der Bus da ist, hängt vom Verkehr ab; es kann mehrere Busse dauern.'))
+    # B1f (Lauf 10, 29.11.2026, Auftrag 2026-11-29-0918-ausbau-b, Bauzettel docs/plan/bauzettel-nebenspur-ab.md): der Knick des Wallrings (Richtung 101), an dem ein 12-m-Wagen der Blase
+    # einen Wagen auf der Nachbarspur streifte (Ladetest B1 2-mal rot in 50 Läufen). Spieler 6 m neben der äußeren Spur am Knick, Blick auf den Knick; der Ladetest setzt dort ein Paar ein.
+    _r101 = next((r for r in _N3['richtungen'] if r['id'] == 101 and len(r['spuren']) == 2), None)
+    if _r101:
+        _s0 = next(q for q in _r101['spuren'] if q['i'] == 0)['p'][1]; _s1 = next(q for q in _r101['spuren'] if q['i'] == 1)['p'][1]
+        _dx, _dy = _s1[0] - _s0[0], _s1[1] - _s0[1]; _ln = math.hypot(_dx, _dy) or 1
+        _x, _y = _s1[0] + _dx / _ln * 6.0, _s1[1] + _dy / _ln * 6.0
+        _ab.append(dict(n='Test: Verkehr B – Sattelzug neben der Nachbarspur am Knick (Wallring, behoben)', x=round(_x, 1), z=round(_y, 1), blick=round(math.atan2(_s0[1] - _y, _s0[0] - _x), 3), fest=1, neu=1, k='Neu zum Testen',
+            soll='Verkehr, Spur B, Befund aus dem Prüflauf (B1f, behoben): Am Knick einer Spur liegt der Kasten eines langen Wagens (Sattelzug 12 m, Bus, Lkw 7,5 m) als gerade Linie von Heck zu Nase innen über der Spur '
+                 'und reicht in die Nachbarspur. Fuhr dort ein Auto daneben, berührten sich beide (Ladetest B1 in 50 Läufen 2-mal rot: 7 Zusammenstöße hier am Wallring). Jetzt gibt nach, wer mit der Nase hinten liegt: '
+                 'er bremst so wenig, wie es reicht (bei 40 m Vorlauf höchstens 3,5 m/s²), und fällt hinter den langen Wagen zurück; steht der Hintere, wartet der Vordere. '
+                 'Hier: am Knick des Wallrings stehen bleiben und auf lange Wagen warten (Sattelzüge kommen nur ab und zu). Worauf achten: kein Auto fährt am Knick neben einem langen Wagen, '
+                 'das hintere Auto lässt sich zurückfallen, ohne hart zu bremsen; auf geraden Stücken fahren sie weiter nebeneinander.',
+            fehlt='Die Gegenrichtung am Knick regelt B1g (eigener Sprungpunkt). '
+                  'Ob das Bild des Sattelzugs dem Kasten folgt, zeigt nur dein Rechner (Motor).'))
+    # AUSBAU-B Anfang (B1g, Lauf 11, 29.11.2026, Auftrag 2026-11-29-1522-ausbau-b, Bauzettel docs/plan/bauzettel-gegenrichtung-ab.md): der Knick des Wallrings (Richtung 97 gegen 96),
+    # an dem der Kasten eines langen Wagens über die Mitte in die Gegenrichtung ragt. Spieler 8 m neben der Gegenspur am Knick, Blick auf den Knick; der Ladetest setzt dort Paare ein.
+    _r97 = next((r for r in _N3['richtungen'] if r['id'] == 97), None); _r96 = next((r for r in _N3['richtungen'] if r['id'] == 96), None)
+    if _r97 and _r96 and len(_r97['spuren'][0]['p']) == 3 and len(_r96['spuren'][0]['p']) == 3:
+        _s0 = _r97['spuren'][0]['p'][1]; _s1 = _r96['spuren'][0]['p'][1]
+        _dx, _dy = _s1[0] - _s0[0], _s1[1] - _s0[1]; _ln = math.hypot(_dx, _dy) or 1
+        _x, _y = _s1[0] + _dx / _ln * 8.0, _s1[1] + _dy / _ln * 8.0
+        _ab.append(dict(n='Test: Verkehr B – Sattelzug wartet am Knick auf den Gegenverkehr (Wallring, StVO § 6)', x=round(_x, 1), z=round(_y, 1), blick=round(math.atan2(_s0[1] - _y, _s0[0] - _x), 3), fest=1, neu=1, k='Neu zum Testen',
+            soll='Verkehr, Spur B, Paket B1g (Antwort des Projektinhabers 29.11.: „Verkehr gibt nach“): Am Knick einer Spur liegt der Kasten eines langen Wagens (Sattelzug, Bus, Lkw) als gerade Linie von Heck zu Nase '
+                 'innen über der Spur; in einer Linkskurve reicht er über die Mitte in die Gegenrichtung (an 93 Spurpaaren der Stadt, auf Haupt- und Sammelstraßen an 25). Jetzt wartet der lange Wagen 1 m vor dem Knick, '
+                 'solange Gegenverkehr dort ist oder kommt (StVO § 6: „muß entgegenkommende Fahrzeuge durchfahren lassen“); er bremst dafür höchstens etwa 2,5 m/s². Der Gegenverkehr fährt weiter wie sonst – '
+                 'nur wenn der lange Wagen schon im Knick ist oder nicht mehr halten kann, wartet der Gegenverkehr. Nach 15–35 s Warten (Fahrstil) fährt der lange Wagen, wenn der Gegenverkehr dafür nur sanft bremsen muss. '
+                 'Hier: am Knick des Wallrings stehen bleiben und auf lange Wagen warten. Worauf achten: kein langer Wagen schneidet im Knick ein entgegenkommendes Auto; er hält vor dem Knick, '
+                 'nicht in der Kreuzung; der Gegenverkehr bremst nicht für ihn. Seit B1h (Lauf 13): ein Auto auf der Nachbarspur hält hinter der Nase des wartenden langen Wagens, nicht neben ihm '
+                 '(beim Anfahren schwenkte der sonst in es); an den ersten und letzten 7,5 m einer Spur, also an der Kreuzung, wartet keiner mehr wegen der Gegenrichtung.',
+            fehlt='Offen (Befund, im Kurzstand): im dichten Verkehr mit vielen langen Wagen kommt es beim Lösen nach langem Warten selten noch zu einer Berührung (Langlauf: etwa einmal in 20 Spielminuten). '
+                  'Seit B1h (Lauf 13) im Langlauf der Prüfung 0 Berührungen; an der Kreuzung darf der lange Wagen auf den ersten und letzten 7,5 m über die Mitte ragen (Frage an den Projektinhaber). '
+                  'Ob das Bild des Sattelzugs dem Kasten folgt, zeigt nur dein Rechner (Motor).'))
+    # AUSBAU-B Ende
+    # B1d: ein Platz am Knick, den der Kasten eines Lkw überstreicht (Parkverbot im Kern, 72 von 6 972 Plätzen) – der Ladetest prüft, dass der Kern ihn wirklich sperrt.
+    # B1e (Befund 18): an einer Sammelstraße (dort fahren Lkw), vorher B6326 in einer Wohnstraße, ein Taxi-Platz
+    _pk = next((p for p in _N3['parken'] if p['id'] == 'B416'), None)
+    if _pk and _N3['richtungen'][_pk['richtung']]['kl'] == 'sammel':
+        _x, _y = _pk['x'] - math.cos(_pk['a']) * 14, _pk['y'] - math.sin(_pk['a']) * 14
+        _ab.append(dict(n='Test: Verkehr B – Parkverbot am Knick, Lkw streift nicht (behoben)', x=round(_x, 1), z=round(_y, 1), blick=round(_pk['a'], 3), fest=1, neu=1, k='Neu zum Testen',
+            soll='Verkehr, Spur B, Paket B1d (behoben): Ein Lkw (7,5 m) schwenkte an Knicken der Straße mit dem Kasten über geparkte Wagen am Bordstein (gemessen 46 von 6 972 Plätzen, Streifer in 76 von 582 Szenen). '
+                 'Jetzt nimmt der Verkehr an jedem Platz, den ein Lkw-Kasten (7,5 m, überall) oder das längste Modell der Stadt (12 m, auf Haupt-, Sammel- und Schnellstraßen) überstreicht, keinen geparkten Wagen an (123 Plätze, 1,8 %%), kein Auto wählt dort ein Parkziel, und auch Taxi und Lieferwagen halten dort nicht. '
+                 'Hier: Platz %s am Knick einer Sammelstraße (Richtung %d), 14 m vor dir. Worauf achten: Auf diesem Platz steht nie ein Wagen; die Plätze davor und danach werden belegt wie sonst.' % (_pk['id'], _pk['richtung']),
+            fehlt='Lkw sind selten (Klasse „groß“, rund 3 % der Wagen der Blase, nur auf Haupt-, Sammel- und Schnellstraßen); einen vorbeifahren zu sehen, kann dauern. Gerechnet wird für 7,5 m überall und 12 m auf den großen Straßen; ein Bus außerhalb seiner Linie kann weitere Plätze berühren.'))
+    # B2 Wagentypen (Lauf 5, 28.11.2026, Auftrag 2026-11-28-1619-ausbau-b): Katalog als D.k3typ, Kern und Probe; Zuordnung der Zonen zu den Vierteln: Wahl W15 (wahlen-b.md) (B7, Lauf 9: dazu masse_kg für den Schaden)
+    _kat = json.load(open('daten/fahrzeuge.json'))
+    D['k3typ'] = dict(fahrzeuge=[{k: f[k] for k in ('id', 'name', 'klasse', 'fraktion', 'haeufigkeit', 'laenge_m', 'vmax_kmh', 'zonen', 'zeit', 'masse_kg')} for f in _kat['fahrzeuge']],
+                      reise_kmh=_kat['reise_kmh'], besonders_anteil=_kat['besonders_anteil'],
+                      zonen={'industrie': ['Stadthafen', 'Hafen West', 'Werk', 'Gewerbe am Güterbahnhof', 'Bahngelände'], 'hafen': ['Stadthafen', 'Hafen West'], 'werk': ['Werk'],
+                             'bahnhof': ['Bahnhofsviertel'], 'meile': ['Hafenvorstadt mit der Meile'], 'platte': ['Platte West', 'Platte Ost']})
+    KERN += '\n' + open('src/k3/wagentypen.js').read()
+    GELD_PROBE += '\n;' + open('tools/karte3/wagentypen_probe.js').read()
+    _WT = ('Verkehr, Spur B, Paket B2: Jedes Auto der Stadt (nicht Bus, Bahn, Ruf-Taxi und Lieferwagen – die führen eigene Kerne) ist jetzt ein Modell aus dem Katalog (55 Modelle, Namen sind Platzhalter) – '
+           'nach Häufigkeit, nur in seinen Gegenden und zu seiner Tageszeit; Länge und Höchsttempo aus dem Katalog; Fahrstil nach Klasse: Chef-Wagen rund 15 % schneller als normale, gehobene 7 %, '
+           'Arbeiter 4 % langsamer, besondere 9 %, Laster 12 %, arme 13 %. Lange Wagen (über 6 m) nur auf Haupt-, Sammel- und Schnellstraßen. '
+           'Entwickler-Menü (H) → „Wagentypen (Probe)“ → „Modelle in der Nähe zeigen“: Zettel mit den Modellen bis 240 m. ')
+    _WF = ('Der Motor zeichnet die Länge jedes Modells, Breite und Höhe aber weiter nach der Länge (über 6 m: 2,4 × 2,9 m, unter 2,5 m: 0,8 × 1,2 m, sonst 1,75 × 1,45 m) – ein Kastenwagen sieht flach aus (Motor, Frage). '
+           'Farben je Modell und Bilder: später.')
+    def _innen(P, x, y):
+        c = False; j_ = len(P) - 1
+        for i_ in range(len(P)):
+            a, b = P[i_], P[j_]
+            if (a[1] > y) != (b[1] > y) and x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]: c = not c
+            j_ = i_
+        return c
+    _zon = D['k3typ']['zonen']; _kat_z = [f for f in D['k3typ']['fahrzeuge'] if f['haeufigkeit'] > 0 and not f['fraktion'] and f['klasse'] not in ('einsatz', 'crew') and f['id'] not in ('linienbus', 'gabelstapler')]
+    def _modelle(zone, zeit):
+        return [f for f in _kat_z if zone in f['zonen'] and (not f['zeit'] or f['zeit'] == zeit)]
+    # Spuren, auf denen die Blase Wagen erzeugt (länger als 40 m, kein Kreisel), mit ihrer Mitte
+    _bl = [(((_sp['p'][0][0] + _sp['p'][-1][0]) / 2, (_sp['p'][0][1] + _sp['p'][-1][1]) / 2)) for _r in _N3['richtungen'] if not _r['kreisel'] for _sp in _r['spuren'] if _sp['l'] > 40]
+    _ab_wt = []
+    for _vn, _zone, _uhr in (('Stadthafen', 'hafen', 'tag'), ('Hafenvorstadt mit der Meile', 'meile', 'nacht')):
+        _v = next((v for v in D['k3v']['viertel'] if v['n'] == _vn), None)
+        if not _v: continue
+        _zv = [v for v in D['k3v']['viertel'] if v['n'] in _zon[_zone]]
+        # Punkt: Mitte einer Haupt- oder Sammelstraße im Viertel, an der im Ring der Blase (110–230 m) die meisten Spuren der Zone liegen (Befunde 22, 24 des zweiten Prüfers B1e/B2)
+        _best = None
+        for _r in _N3['richtungen']:
+            if _r['kl'] not in ('haupt', 'sammel'): continue
+            _sp = _r['spuren'][0]['p']; _a, _c = _sp[0], _sp[-1]; _m = ((_a[0] + _c[0]) / 2, (_a[1] + _c[1]) / 2)
+            if not _innen(_v['p'], _m[0], _m[1]): continue
+            _n = sum(1 for q in _bl if 110 <= math.dist(q, _m) <= 230 and any(_innen(z['p'], q[0], q[1]) for z in _zv))
+            if _best is None or _n > _best[0]: _best = (_n, _m, _a, _c)
+        if not _best: continue
+        _n, _m, _a, _c = _best; _dx, _dy = _c[0] - _a[0], _c[1] - _a[1]; _ln = math.hypot(_dx, _dy) or 1
+        _mz = _modelle(_zone, _uhr); _nur = [f for f in _mz if f['zeit'] == _uhr]
+        _was = ('Modelle, die nur in bestimmten Zonen fahren, darunter „%s“: %s' % (_zone, ', '.join('%s (%s m)' % (f['name'], str(f['laenge_m']).replace('.', ',')) for f in _mz))) + \
+               (('; davon nur %s: %s' % ('tags' if _uhr == 'tag' else 'nachts', ', '.join(f['name'] for f in _nur))) if _nur else '') + \
+               ('. Im Ring, in dem neue Wagen entstehen (110–230 m), liegen hier %d Spuren dieser Zone – die übrigen Wagen sind Modelle ohne Zone.' % _n)
+        _ab_wt.append(dict(n='Test: Verkehr B – Wagentypen ' + ('Hafen (Tag)' if _uhr == 'tag' else 'Meile (Nacht)'), x=round(_m[0] - _dy / _ln * 9, 1), z=round(_m[1] + _dx / _ln * 9, 1), blick=round(math.atan2(_dy, _dx), 3), fest=1, neu=1, k='Neu zum Testen',
+            soll=_WT + 'Hier: ' + _vn + '. ' + _was + (' Entwickler-Menü → „Wagentypen (Probe)“ → „Uhr auf 22:00 (Nacht)“, dann eine Minute warten.' if _uhr == 'nacht' else ' Entwickler-Menü → „Wagentypen (Probe)“ → „Uhr auf 12:00 (Tag)“, dann eine Minute warten.') +
+                 ' Worauf achten: verschieden lange Wagen; Laster nur auf den großen Straßen; kein Wagen erscheint im Bild.',
+            fehlt=_WF))
+    # B3 Verkehrsdynamik (Lauf 5, 28.11.2026, Auftrag 2026-11-28-1619-ausbau-b; Bauzettel docs/plan/bauzettel-dynamik-ab.md): Knöpfe „Panne“ und „Einsatzwagen“ (dynamik_probe.js)
+    GELD_PROBE += '\n;' + open('tools/karte3/dynamik_probe.js').read()
+    _ab_dy = []
+    _kanten = {}
+    for _r in _N3['richtungen']: _kanten.setdefault(_r['kante'], []).append(_r['id'])
+    # ein Halt auf einer Richtung mit einer Spur und Gegenrichtung, weit genug vor der Kreuzung (Regeln des Kerns: VB.linie_m 25 m, fertig 15 m vor der Kreuzung), Linie 2 zuerst
+    _halt = None
+    for _li in sorted(D.get('k3oe', {}).get('linien', []), key=lambda l: not l['name'].startswith('Linie 2')):
+        for _h in _li['halte']:
+            _r = _N3['richtungen'][_h['r']]
+            if _h.get('ende') or len(_r['spuren']) != 1 or _r['einspurig'] or _r['kreisel'] or _r['tram'] or len(_kanten[_r['kante']]) != 2: continue
+            _Ls = _r['spuren'][0]['l']
+            if _Ls - _h['d'] >= 25 and _h['d'] + 4.4 + 3 <= _Ls - 15: _halt = (_li, _h, _r); break
+        if _halt: break
+    _DY = ('Verkehr, Spur B, Paket B3: Wer hinter einem stehenden Wagen wartet, der nicht in einer Schlange steht (Bus am Halt, Panne), fährt vorbei – über die zweite Spur seiner Richtung oder über die Gegenspur, '
+           'wenn sie frei ist, höchstens 20 km/h (StVO § 20: „nur vorsichtig vorbeifahren“); nie in einer Schlange, an der Haltelinie oder bis 15 m vor der Kreuzung. Gemessen in gebauten Straßen, nicht an der Karte '
+           '(art/karte3/ausbau-b/b3-test.txt, D1–D4). Entwickler-Menü (H) → „Verkehrsdynamik (Probe)“: „Panne: Auto vor dir hält 40 s“ und „Einsatzwagen: Auto hinter dir“ – vor einem Einsatzwagen fahren die Autos rechts ran, wenn rechts Platz ist (sonst fahren sie weiter, und er folgt), '
+           'er fährt links vorbei und an der Kreuzung auch bei Rot, wenn frei (StVO § 38: „sofort freie Bahn zu schaffen“; D5, D6). Jedes Auto hat einen Fahrstil: vorsichtig, normal oder forsch (Abstand, Anfahren, Geduld; D7). ')
+    _DF = ('Blaulicht und Horn zeichnet und spielt der Motor nicht (gesperrt): wo der Einsatzwagen ist, zeigt nur der Zettel. Polizeiwagen im Einsatz gibt es seit Paket B5 (Sprungpunkte „Test: Verkehr B – Streife …“, „… Polizei kommt zum Unfall …“); der Knopf hier macht ein beliebiges Auto zum Einsatzwagen. '
+           'Beim Vorbeifahren über die Gegenspur liegt der Wagen um einen festen Versatz neben seiner Spur – in Kurven nicht genau auf der Gegenspur (Bauzettel, Grenzen).')
+    if _halt:
+        _li, _h, _r = _halt; _sp = _r['spuren'][0]['p']; _a, _c = _sp[0], _sp[-1]; _dx, _dy = _c[0] - _a[0], _c[1] - _a[1]; _ln = math.hypot(_dx, _dy) or 1
+        _ab_dy.append(dict(n='Test: Verkehr B – Autos fahren am haltenden Bus vorbei', x=round(_h['sx'] - _dx / _ln * 25, 1), z=round(_h['sy'] - _dy / _ln * 25, 1), blick=round(math.atan2(_dy, _dx), 3), fest=1, neu=1, k='Neu zum Testen',
+            soll=_DY + 'Hier: Halt %s der %s (%s), eine Spur je Richtung; du stehst 25 m davor auf dem Gehweg und schaust in Fahrtrichtung. Auf den Bus warten (alle 2 echten Minuten) oder mit „Panne“ ein Auto anhalten. '
+                 'Worauf achten: Steht der Bus 3 s, schert wer dahinter wartet aus, wenn die Gegenspur frei ist, fährt langsam vorbei und schert vor dem Bus wieder ein; der Gegenverkehr fährt am haltenden Bus langsam; kommt Gegenverkehr, wartet er; '
+                 'keiner fährt in einen Entgegenkommenden.' % (_h['id'], _li['name'].split(' (')[0], _h.get('strasse', '')),
+            fehlt=_DF))
+    _ab_dy.append(dict(n='Test: Verkehr B – Stau an der Ampel löst sich, Einsatzwagen', x=_ob['x'], z=_ob['z'], blick=_ob['blick'], fest=1, neu=1, k='Neu zum Testen',
+        soll=_DY + 'Dazu (B3d): Bei Grün fahren die Wagen einer Schlange dicht nacheinander an (im Pulk) – vorher wartete jeder an der Linie, bis der vorige 11 m hinter der Kreuzung war '
+             '(in einer gebauten Ampel 6 statt 4 Wagen in 20 s Grün, D8). Hier: am Ampel-Übergang am Bahnhof stehen bleiben und eine Grünphase ansehen; dann „Einsatzwagen: Auto hinter dir“ drücken. '
+             'Worauf achten: die Schlange rollt zügig ab, keiner fährt in die Kreuzung, wenn dahinter kein Platz ist; vor dem Einsatzwagen fahren die Autos zur Seite, an der Kreuzung bekommt der Querverkehr keine neue Freigabe, solange er kommt.',
+        fehlt=_DF + ' Ob gerade ein Auto hinter dir fährt, hängt vom Verkehr ab (der Knopf nimmt das nächste bis 120 m).'))
+    # B4 Passanten reagieren auf Autos und Unfälle (Lauf 6, 28.11.2026, Auftrag 2026-11-28-2325-ausbau-b; Bauzettel docs/plan/bauzettel-verkehrsleute-ab.md): Kern verkehrsleute.js, Probe verkehrsleute_probe.js
+    KERN += '\n' + open('src/k3/verkehrsleute.js').read()
+    GELD_PROBE += '\n;' + open('tools/karte3/verkehrsleute_probe.js').read()
+    _VS = ('Verkehr und Leute, Spur B, Paket B4: Passanten reagieren auf Autos und Unfälle. Anlässe: Autos hupen (stehen 6 s vor einem Läufer auf der Fahrbahn oder 4 s vor dir – nicht, wenn sie selbst an Rot warten –, '
+           'oder sind ungeduldig hinter einem Stehenden: so lange, wie ihr Fahrstil erlaubt, ohne die Zeit an Rot), Sirene eines Einsatzwagens (wer auf der Fahrbahn ist, eilt weg), '
+           'du fährst zu schnell an Leuten vorbei (über 1,2 × Tempo der Straße, abseits der Straße über 29 km/h), Beinahe-Unfall (dein Auto kommt einem Läufer bis 1 m nahe ab 18 km/h, oder einem Wagen bis 0,6 m bei mindestens 14 km/h Unterschied – der hupt dann), '
+           'Zusammenstoß (ab 14 km/h Unterschied; darunter ein Rempler, auf den kaum einer achtet) und angefahren (ab 7 km/h, auch quer rutschend). Wer es sieht oder hört (wie bei den Leuten: Blickfeld, Wände, nachts weniger weit), reagiert nach seiner Art: '
+           'schimpft, schaut, gafft, flieht, hilft (geht hin) oder ruft die Polizei (geht zur nächsten Telefonzelle und telefoniert dort); das Opfer liegt 20 s (Platzhalter). Wem gehupt wurde oder wer ausweichen musste, schimpft eher, je jähzorniger er ist. '
+           'Zahlen: Wahlen W29–W33 (docs/plan/wahlen-b.md), gemessen in art/karte3/ausbau-b/b4-test.txt. Oberes Kästchen über dem Kopf: lila schimpft, grün hilft, weiß liegt, gelb schaut/gafft, blau ruft Polizei oder telefoniert, rot flieht; '
+           'Zettel „Leute und Autos (Probe)“ links. Taste G im Auto: hupen. ')
+    _VF = ('Ruft jemand die Polizei, kommt seit Paket B5 eine Streife (Sprungpunkt „Test: Verkehr B – Polizei kommt zum Unfall (Markt)“); Polizeiwagen im Einsatz fahren mit Blaulicht. Autos nehmen seit B7 Schaden (Sprungpunkt „Test: Verkehr B – Unfall und Schaden (Bahnhof)“), Fahrer steigen nicht aus, Verletzungen gibt es nicht (Spur C); Sätze und Töne sind Platzhalter. '
+           'Die Kästchen zeichnet der Motor als Kästen (keine Figuren-Bewegung wie Fäusteschütteln).')
+    _ab_vl = []
+    _oa = next((o for o in D['orte'] if o['n'] == 'Test: Leute – Auto auf Leute zu'), None)
+    if _oa:
+        _ab_vl.append(dict(n='Test: Verkehr B – Leute reagieren auf dein Auto (Markt)', x=_oa['x'], z=_oa['z'], blick=_oa['blick'], auto=_oa['auto'], fest=1, neu=1, k='Neu zum Testen',
+            soll=_VS + 'Hier: Straße am Markt, der Wagen steht vor dir (F einsteigen). Fahr langsam an Leuten vorbei, dann schneller als 54 km/h, dann knapp an jemandem vorbei (oder hup mit G). '
+                 'Worauf achten: wer ausweicht, schimpft danach (lila) oder schaut; bei Raserei schauen die Leute; wen du triffst, der liegt (weiß), Umstehende gaffen, helfen (grün, gehen hin) oder rufen die Polizei (blau, gehen zur Telefonzelle).',
+            fehlt=_VF))
+    _om = next((o for o in D['orte'] if o['n'] == 'Test: Leute – Markt (Streit, Gefahr)'), None)
+    if _om:
+        _ab_vl.append(dict(n='Test: Verkehr B – Unfall am Markt (Knopf)', x=_om['x'], z=_om['z'], blick=_om['blick'], fest=1, neu=1, k='Neu zum Testen',
+            soll=_VS + 'Hier: Markt. Entwickler-Menü (H) → „Leute und Autos (Probe)“ → „Zusammenstoß hier“ oder „Hupen hier“ (der Anlass liegt dort, wo du stehst). '
+                 'Worauf achten: beim Zusammenstoß gaffen viele, einige gehen hin (helfen), einige gehen zur Telefonzelle (Polizei rufen), Ängstliche gehen weg; beim Hupen schauen nur wenige; wer hinter einer Wand ist, hört es nur halb so weit.',
+            fehlt=_VF + ' Der Knopf meldet den Anlass nur (kein Auto dazu).'))
+    _ab_vl.append(dict(n='Test: Verkehr B – Hupen an der Ampel (Bahnhof)', x=_ob['x'], z=_ob['z'], blick=_ob['blick'], fest=1, neu=1, k='Neu zum Testen',
+        soll=_VS + 'Hier: Ampel-Übergang am Bahnhof. Bleib auf der Fahrbahn stehen, wenn die Autos Grün haben: nach 4 s hupt der erste Wagen (dann alle 10 s). '
+             'Worauf achten: an Rot hupt keiner, auch nicht im ersten Grün; die Wagen dahinter werden nach ihrem Fahrstil ungeduldig und hupen auch; Leute in der Nähe schauen kurz. Im Langlauf am Bahnhof um 8 Uhr (2,5 Minuten auf der Fahrbahn) hupten 6 Wagen 45-mal (art/karte3/ausbau-b/b4-test.txt, L8).',
+        fehlt=_VF))
+    # B5 Polizei als Autos im Verkehr (Lauf 7, 29.11.2026, Auftrag 2026-11-29-0112-ausbau-b; Bauzettel docs/plan/bauzettel-polizeiwagen-ab.md): Kern polizeiwagen.js, Probe polizeiwagen_probe.js
+    KERN += '\n' + open('src/k3/polizeiwagen.js').read()
+    GELD_PROBE += '\n;' + open('tools/karte3/polizeiwagen_probe.js').read()
+    _PS = ('Polizei, Spur B, Paket B5: Die Streifen (und Sperren, SEK) von Polizei I sind in deiner Nähe Autos im Verkehr statt Marken auf der Fahrbahn: bis 245 m und außer Sicht bekommt eine Einheit ihren Wagen '
+           '(4,8 m, Platz für den ganzen Wagen; ist keiner frei, wartet sie dort bis 60 s), ab 255 m und außer Sicht (auf einer Spur, nicht wartend an Rot) wird sie wieder zur Marke und fährt von der Stelle weiter. Der Wagen fährt ihren Weg wie jedes Auto: Ampeln, Vorfahrt, Vordermänner, '
+           'auf Streife höchstens 29 km/h (wie die Einheit von Polizei I); im Einsatz nach dem Ausrücken (1 Spielminute) mit Blaulicht (1,2 × Tempo der Straße, höchstens 61 km/h): die Autos vor ihm fahren rechts ran, an der Kreuzung hat er Vorrang, bei Rot fährt er höchstens 30 km/h hinein, Leute auf der Fahrbahn eilen weg (B3, B4). '
+           'Steht die Einheit (Zugriff am Ziel, Sperre, SEK), bremst ihr Wagen gleichmäßig und steht; erscheint sie stehend, steht ihr Wagen gleich. Ist ihre Einheit fort (Ende der Fahndung), bremst der Wagen, steht ohne Blaulicht und ist fort, sobald du wegsiehst. Erkennt dich eine Streife, fährt sie heran, die Beamten steigen aus (Polizei II); liegt das Ziel bis 30 m hinter dem Wagen, steigen sie gleich aus, sonst fährt er um den Block. '
+           'Nach einem Unfall, zu dem jemand die Polizei ruft (B4), fährt die nach Fahrzeit nächste freie Streife nach dem Ausrücken mit Blaulicht hin und steht dort 20 Spielminuten (auch wenn derweil eine Fahndung endet). Gemessen: art/karte3/ausbau-b/b5-test.txt (P1–P15). '
+           'Zettel „Polizeiwagen (Probe)“ rechts unten; Balken auf dem Dach (Platzhalter): dunkel = Streife, blau blinkend = Blaulicht. ')
+    _PF = ('Aussehen (Lackierung, Blaulicht, Martinshorn) ist Platzhalter: der Motor zeichnet den Wagen wie jedes Auto (Farbe nach Nummer) und spielt kein Horn. Keine Verfolgungsjagd mit Rammen und Blockieren, '
+           'keine Polizisten als Figuren, kein Abschleppwagen (B7: ein Wrack ist fort, wenn keiner hinsieht). Die Sperre steht als Wagen auf der Spur, nicht quer.')
+    _ab_pw = []
+    _ab_pw.append(dict(n='Test: Verkehr B – Streife im Verkehr (Bahnhof)', x=_ob['x'], z=_ob['z'], blick=_ob['blick'], fest=1, neu=1, k='Neu zum Testen',
+        soll=_PS + 'Hier: Ampel am Bahnhof. Entwickler-Menü (H) → „Polizeiwagen (Probe)“ → „Streife 180 m hinter dich“, dann umdrehen und warten. '
+             'Worauf achten: der Wagen fährt mit dem Verkehr (hält an Rot, folgt dem Vordermann), kein Polizeiwagen taucht im Blick auf oder verschwindet dort; dreh dich weg und geh weiter – außer Sicht wird er wieder zur Marke.',
+        fehlt=_PF))
+    if _om:
+        _ab_pw.append(dict(n='Test: Verkehr B – Polizei kommt zum Unfall (Markt)', x=_om['x'], z=_om['z'], blick=_om['blick'], fest=1, neu=1, k='Neu zum Testen',
+            soll=_PS + 'Hier: Markt. „Polizeiwagen (Probe)“ → „Unfall hier melden“ (oder „Leute und Autos (Probe)“ → „Zusammenstoß hier“ und warten, bis jemand telefoniert hat). '
+                 'Worauf achten: im Zettel wechselt eine Streife auf „zum Unfall“; sie kommt mit Blaulicht (fern als Marke, nah als Wagen), die Autos vor ihr machen Platz; am Unfall steht sie 20 Spielminuten und fährt dann wieder Streife.',
+            fehlt=_PF + ' Am Markt selbst fahren keine Autos (Gassen der Altstadt): der Wagen hält auf der nächsten Fahrbahn.'))
+    _of = next((o for o in D['orte'] if o['n'] == 'Test: Polizei II – Festnahme (Streife kommt)'), None)
+    if _of:
+        _ab_pw.append(dict(n='Test: Verkehr B – Festnahme mit Streifenwagen', x=_of['x'], z=_of['z'], blick=_of['blick'], fest=1, neu=1, k='Neu zum Testen',
+            soll=_PS + 'Hier: wie „Polizei II – Festnahme“. „Polizeiwagen (Probe)“ → „Fahndung hier“ und stehen bleiben. '
+                 'Worauf achten: eine Streife kommt mit Blaulicht als Wagen durch den Verkehr (langsamer als früher die Marke – sie hält an Vordermännern), erkennt dich, fährt heran und hält; die Beamten steigen aus (Polizei II) und nehmen dich fest. '
+                 'In der Prüfung (P10) wurde mit Wagen in 2 von 3 Läufen festgenommen (100 s und 78 s), ohne Wagen in 1 von 3 (38 s).',
+            fehlt=_PF))
+    # B6 Autos klauen (Lauf 8, 29.11.2026, Auftrag 2026-11-29-0349-ausbau-b; Bauzettel docs/plan/bauzettel-autoklau-ab.md): Kern autoklau.js, Probe autoklau_probe.js;
+    # die Ereignisarten des Kerns kommen vor allen Probe-Dateien in die Tabelle von NPC I (sonst hören NPC I und Polizei I sie nicht – sie melden sich in npc_probe.js/polizei_probe.js an)
+    KERN += '\n' + open('src/k3/autoklau.js').read()
+    GELD_PROBE = ';if (window.K3 && window.K3.Autoklau3 && window.K3.Npc3) window.K3.Autoklau3.eintragen(window.K3.Npc3.ARTEN);\n' + GELD_PROBE
+    GELD_PROBE += '\n;' + open('tools/karte3/autoklau_probe.js').read()
+    _AS = ('Autos, Spur B, Paket B6: Autos klauen. Zu Fuß bis 1,5 m an einem Auto die Taste F (steht ein Wagen des Motors bis 3,4 m, steigst du wie bisher dort ein). '
+           'Geparkt (am Bordstein): 3 echte Sekunden aufbrechen und kurzschließen – bleib dabei bis 2,5 m am Wagen, sonst ist es abgebrochen; rund jedes siebte geparkte Auto hat eine Alarmanlage: 30 s lang alle 5 s bis 40 m zu hören (Leute schauen hin oder gehen nachsehen, melden aber nichts); eine Streife bis 20 m bemerkt sie auch ohne Sicht – dann gilt der Aufbruch als von der Polizei gesehen. '
+           'Im Verkehr: ein Wagen, der steht oder höchstens 1 m/s fährt (an der Ampel, im Stau) – 1,5 s den Fahrer herausziehen; er steht dann am Gehweg und ruft nach seiner Gesetzestreue die Polizei (geht zur Telefonzelle) oder flieht – dann zeigt er es später an. Nicht: Bus, Bahn, Taxi, Lieferwagen, Polizei, Einsatzwagen, Zweiräder, Lkw. '
+           'Wer es sieht oder hört, wird Zeuge und ruft vielleicht an – sah er dich einsteigen, kennt seine Meldung auch das Auto; eine Streife, die es sieht, fahndet sofort (nach deiner Kleidung; im Auto ergänzt sie das Auto, wenn sie dich darin sieht). '
+           'Der Besitzer eines geparkten Autos zeigt es nach 30–240 Spielminuten an; ab dann ist es gesucht: erkennt dich eine Streife darin (bis 40 m, nachts 24 m, ohne Wand), beginnt eine Fahndung. Lackieren (Polizei II) macht es unkenntlich. '
+           'Stehengelassene Autos bleiben stehen: gerade auf einer Spur (bis 1 m neben ihrer Mitte) werden sie nach 1 s ein stehender Wagen im Verkehr – die anderen warten und fahren dann vorbei, wenn frei (wie an einer Panne) –, sonst halten die anderen davor; Bordsteinplätze darunter bleiben frei von anderen. F neben ihm: wieder einsteigen. Ab 250 m außer Sicht sind sie fort, höchstens 4. Gemessen: art/karte3/ausbau-b/b6-test.txt (K1–K16). '
+           'Zettel „Autos klauen (Probe)“ links; beim Aufbrechen ein Kästchen über dem Wagen (gelb, mit Alarm rot blinkend). ')
+    _AF = ('Platzhalter: keine Animation (Scheibe, Kurzschließen, Herausziehen), kein Ton (Alarm, Schreien); der Fahrer erscheint am nächsten Gehweg (bis 8 m), statt auszusteigen; er wehrt sich nicht (Kampf: Spur C) und holt sich das Auto nicht zurück. '
+           'Der geklaute Wagen fährt mit dem Fahrwerk, das oben gewählt ist (fahren.js gesperrt), Länge und Farbe bleiben. Keine Wegfahrsperre, keine Schlüssel, kein Hehler. Fortgenommene Wagen legt die Probe weit weg.')
+    _ab_ak = []
+    _ab_ak.append(dict(n='Test: Verkehr B – Auto aufbrechen (Bahnhof)', x=_ob['x'], z=_ob['z'], blick=_ob['blick'], fest=1, neu=1, k='Neu zum Testen',
+        soll=_AS + 'Hier: Bahnhof. Geh an ein geparktes Auto am Bordstein (rund die Hälfte der Plätze ist belegt) und drück F. '
+             'Worauf achten: 3 s lang das gelbe Kästchen (rot blinkend mit Alarm), dann sitzt du im Wagen, an genau seiner Stelle; geh vorher weg – dann ist es abgebrochen; Leute in der Nähe schauen, manche gehen telefonieren. '
+             'Fahr weg: der Platz wird frei. Entwickler-Menü (H) → „Autos klauen (Probe)“ → „Anzeige jetzt“ und „Streife 25 m neben dich“: die Streife erkennt den gesuchten Wagen, Fahndung Stufe 1.',
+        fehlt=_AF))
+    _ab_ak.append(dict(n='Test: Verkehr B – Fahrer herausziehen (Ampel Bahnhof)', x=_ob['x'], z=_ob['z'], blick=_ob['blick'], fest=1, neu=1, k='Neu zum Testen',
+        soll=_AS + 'Hier: Ampel am Bahnhof. Warte, bis die Autos an Rot stehen, geh an die Seite des ersten Wagens (bis 1,5 m) und drück F. '
+             'Worauf achten: der Wagen bleibt 1,5 s stehen (auch wenn es grün wird), dann sitzt du darin; der Fahrer steht am Gehweg und geht zügig zur nächsten Telefonzelle (Zettel der Polizei: Melder); '
+             'die Wagen dahinter warten oder fahren vorbei, keiner fährt in ihn. Steig aus und lass ihn auf der Fahrbahn stehen: nach 1 s ist er ein stehender Wagen im Verkehr, die anderen warten und fahren dann vorbei; F neben ihm: wieder drin.',
+        fehlt=_AF))
+    _ab_ak.append(dict(n='Test: Verkehr B – gesuchtes Auto (Sachfahndung)', x=_ob['x'], z=_ob['z'], blick=_ob['blick'], fest=1, neu=1, k='Neu zum Testen',
+        soll=_AS + 'Hier: Bahnhof, ohne Zeugen am besten nachts oder abseits. Brich ein geparktes Auto auf, fahr ein Stück, dann „Anzeige jetzt“; der Zettel zeigt GESUCHT. „Streife 25 m neben dich“: Fahndung Stufe 1 mit dem Auto in der Beschreibung. '
+             'Worauf achten: vor der Anzeige erkennt dich keine Streife; nach dem Lackieren (Werkstatt, Polizei II) auch nicht mehr; zu Fuß neben dem Auto nicht (gesucht ist das Auto).',
+        fehlt=_AF + ' Ob in der Nähe gerade eine Streife fährt, hängt von Polizei I ab – der Knopf stellt eine hin.'))
+    # B7 Schaden, Unfälle, Werkstatt (Lauf 9, 29.11.2026, Auftrag 2026-11-29-0533-ausbau-b; Bauzettel docs/plan/bauzettel-schaden-ab.md): Kern schaden.js, Probe schaden_probe.js
+    KERN += '\n' + open('src/k3/schaden.js').read()
+    GELD_PROBE = ';if (window.K3 && window.K3.Schaden3 && window.K3.Npc3) window.K3.Schaden3.eintragen(window.K3.Npc3.ARTEN);\n' + GELD_PROBE
+    GELD_PROBE += '\n;' + open('tools/karte3/schaden_probe.js').read()
+    _SS = ('Autos, Spur B, Paket B7: Schaden, Unfälle, Werkstatt. Jeder Wagen hat einen Zustand (100 % neu, 0 % kaputt). Ein Stoß ab 2 m/s Unterschied kostet 0,15 % × Δv² (m/s): 25 km/h rund 7 %, 50 km/h rund 29 %, 72 km/h rund 60 % – '
+           'mit Wagen des Verkehrs, geparkten Wagen und Wänden; der leichtere Wagen nimmt mehr (Faktor 2 × Masse des anderen / beide Massen, Wand wie gleich schwer); Busse, Taxis, Polizei- und Lieferwagen nehmen keinen Schaden (Platzhalter). Unter 60 % beschädigt, unter 25 % raucht, bei 0 % ist der Motor aus (der Wagen fährt nicht mehr). '
+           'Triffst du einen Wagen mit 14 km/h Unterschied oder mehr, bleibt er stehen (Unfallaufnahme): mindestens 35 Spielminuten, länger, solange die Polizei gerufen ist und kommt (B5b), höchstens 120; die anderen fahren vorbei. Ein Wrack (0 %) ist fort, sobald du wegsiehst (abgeschleppt). '
+           'Fährst du jemanden an, ist das eine Tat (Zeugen, Streife bis 40 m). Nach einem Unfall musst du warten: bist du in den ersten 5 Spielminuten mehr als 40 m weg, ist das Fahrerflucht (StGB § 142) – wer am Unfallort steht, sieht es, und der andere Fahrer meldet es. Ein Wagen, den du geklaut und stehen gelassen hast (B6), behält seinen Schaden; ein Wrack lässt sich nicht klauen. '
+           'Werkstatt (offen werktags 7–18, samstags 7–13 Uhr): bis 30 m, stehend im Wagen – „Reparieren“ kostet 750 DM × Schaden (auf 10 DM), dauert 10 Spielminuten. Gemessen: art/karte3/ausbau-b/b7-test.txt (S1–S12). '
+           'Kästchen über deinem Wagen: grün heil, gelb beschädigt, orange raucht, schwarz kaputt, blau in der Werkstatt; orange blinkend über einem Unfallwagen. Zettel „Schaden (Probe)“ rechts oben. ')
+    _SF = ('Platzhalter: keine Beulen, kein Rauch, kein Feuer, keine Explosion (Spur C); kein Abschleppwagen als Fahrzeug (das Wrack ist fort, wenn keiner hinsieht); Fahrer steigen nicht aus. Der Motor kennt den Verkehr nicht als Körper: Stöße mit dem Verkehr erkennt B4 aus der Überlappung.')
+    _ab_sc = []
+    _ab_sc.append(dict(n='Test: Verkehr B – Unfall und Schaden (Bahnhof)', x=_ob['x'], z=_ob['z'], blick=_ob['blick'], fest=1, neu=1, k='Neu zum Testen',
+        soll=_SS + 'Hier: Ampel am Bahnhof. Steig in einen Wagen (F) und fahr einem Wagen hinten auf, erst langsam, dann schneller. '
+             'Worauf achten: der Zettel zeigt den Zustand; nach einem richtigen Unfall bleibt der andere Wagen stehen (orange blinkend), Leute gaffen und rufen die Polizei; fahr sofort weg – nach 40 m ist es Fahrerflucht; bleib stehen – dann nicht. Fahr gegen eine Wand: auch Schaden.',
+        fehlt=_SF))
+    _wk = None
+    for _w in D.get('k3p2', {}).get('werkstaetten', []):
+        _best = None
+        for _r in D['k3v']['netz']['richtungen']:
+            for _sp in _r['spuren'][:1]:
+                for _i in range(1, len(_sp['p'])):
+                    _a, _b = _sp['p'][_i - 1], _sp['p'][_i]; _dx, _dy = _b[0] - _a[0], _b[1] - _a[1]; _L = _dx * _dx + _dy * _dy or 1
+                    _u = max(0, min(1, ((_w['x'] - _a[0]) * _dx + (_w['y'] - _a[1]) * _dy) / _L)); _qx, _qy = _a[0] + _u * _dx, _a[1] + _u * _dy; _d = math.hypot(_w['x'] - _qx, _w['y'] - _qy)
+                    if _best is None or _d < _best[0]: _best = (_d, _qx, _qy, math.atan2(_dy, _dx))
+        if _best and _best[0] <= 12 and (_wk is None or _best[0] < _wk[1][0]): _wk = (_w, _best)
+    if _wk:
+        _w, (_d, _qx, _qy, _h) = _wk
+        _ab_sc.append(dict(n='Test: Verkehr B – Werkstatt (Reparatur)', x=round(_qx - math.sin(_h) * 3, 1), z=round(_qy + math.cos(_h) * 3, 1), blick=round(_h, 3), auto=[round(_qx, 1), round(_qy, 1), round(_h + math.pi / 2, 3)], fest=1, neu=1, k='Neu zum Testen',
+            soll=_SS + 'Hier: vor der Werkstatt %s (%.0f m neben der Fahrbahn), der Wagen steht vor dir (F einsteigen). Entwickler-Menü (H) → „Schaden (Probe)“ → „Schaden −30 %%“, dann „Reparieren“ (werktags 7–18 Uhr). '
+                 'Worauf achten: es kostet 750 DM × Schaden (bei 30 %% rund 230 DM, vom Bargeld), der Wagen steht 10 Spielminuten (blaues Kästchen), danach 100 %%; geschlossen oder weiter als 30 m: geht nicht.' % (_w['id'], _d),
+            fehlt=_SF + ' Die Uhr läuft 30 Spielsekunden je echter Sekunde: 10 Spielminuten sind 20 echte Sekunden.'))
+    # B8 Autohändler, Garage, Tuning (Lauf 9, 29.11.2026, Auftrag 2026-11-29-0647-ausbau-b; Bauzettel docs/plan/bauzettel-autohaendler-ab.md): Daten D.k3ah für den Kern autohaendler.js
+    # Angebot: Pkw mit Preis in preise.json (über im_spiel in fahrzeuge.json); Händler und Tuner aus wirtschaft.json (Tuner: Werkstatt mit „Tuning“ im Platzhalter-Namen) – Wahl W51
+    _pr = json.load(open('daten/preise.json'))['preise']; _fz = json.load(open('daten/fahrzeuge.json'))['fahrzeuge']
+    _ang = [dict(modell=f['id'], name=f['name'], preis_dm=_pr['auto'][f['im_spiel']], laenge_m=f['laenge_m'], breite_m=f['breite_m'], masse_kg=f['masse_kg']) for f in _fz
+            if f.get('im_spiel') in _pr['auto'] and f['klasse'] in ('arm', 'normal', 'gehoben', 'chef', 'arbeiter')]
+    _lw = D['k3w']['laeden']
+    # Nitro ab Werk: die Wagen mit nitro:true im alten Spiel (altes Spiel, Fahrzeugtabelle: sport, kuli, leucht, crew), über im_spiel (erfahrungen.md 3, Befund 3 des zweiten Prüfers)
+    D['k3ah'] = dict(angebot=sorted(_ang, key=lambda a: a['preis_dm']), tuning=_pr['tuning'], reparatur=_pr['reparatur'], nitro_ab_werk=sorted(f['id'] for f in _fz if f.get('im_spiel') in ('sport', 'kuli', 'leucht', 'crew')),
+                     haendler=[dict(id=l['id'], x=l['x'], y=l['y'], auf=l['auf']) for l in _lw if l['art'] == 'autohaendler'],
+                     tuner=[dict(id=l['id'], x=l['x'], y=l['y'], auf=l['auf']) for l in _lw if l['art'] == 'werkstatt' and 'Tuning' in (l.get('name') or '')])
+    KERN += '\n' + open('src/k3/autohaendler.js').read()
+    GELD_PROBE += '\n;' + open('tools/karte3/autohaendler_probe.js').read()
+    _AS = ('Autos, Spur B, Paket B8: Autohändler, Garage, Tuning. Kaufen beim Händler (%s, werktags 7–18, samstags 7–13 Uhr) zu Fuß bis 40 m, nur mit sauberem Bargeld: %s. '
+           'Bis 12 eigene Wagen; ein gekaufter Wagen steht auf dem nächsten freien Bordsteinplatz beim Händler, gehört dir (kein Klauen, keine Fahndung) und bleibt, wo du ihn lässt. '
+           '„Holen“ am Händler stellt einen eigenen Wagen dorthin (wo er stand, ist er fort); ein Wrack (0 %%) wird abgeschleppt, sobald keiner hinsieht, und kostet beim Holen 15 %% des Preises (repariert). '
+           'Tuning beim Tuner (%s, im eigenen Wagen, stehend, bis 30 m): Motor 3 Stufen (380, 2 900, 7 800 DM), Bremsen 2 (640, 1 500), Reifen 2 (900, 1 700), Panzer 2 (1 300, 3 600), Nitro (2 400) – Preise aus preise.json; '
+           'Panzer: −22 %% Schaden je Stufe (B7). Gemessen: art/karte3/ausbau-b/b8-test.txt (H1–H12). Violettes Kästchen über eigenen Wagen, Zettel „Autohändler (Probe)“ links. '
+           % (D['k3ah']['haendler'][0]['id'], ', '.join('%s %s DM' % (a['name'], format(a['preis_dm'], ',').replace(',', ' ')) for a in D['k3ah']['angebot']), D['k3ah']['tuner'][0]['id']))
+    _AF = ('Platzhalter: Modell- und Ladennamen aus den Daten, keine Lacke, Muster, Felgen (Design: Frage), kein Verkaufen/Schrottpresse, kein Radar (Motor gesperrt), kein Händler als Figur. '
+           'Motor, Bremsen, Reifen und Nitro stehen nur als Werte am Wagen – die Fahrphysik (fahren.js) ist gesperrt und liest sie nicht. „Versenkt“ gibt es nicht (kein Wasser für Autos).')
+    _ab_ah = []
+    def _naechster_platz(x, y):
+        return min(D['k3v']['netz']['parken'], key=lambda q: math.hypot(q['x'] - x, q['y'] - y))
+    _H = D['k3ah']['haendler'][0]; _q = _naechster_platz(_H['x'], _H['y']); _dx, _dy = _H['x'] - _q['x'], _H['y'] - _q['y']; _dd = math.hypot(_dx, _dy) or 1
+    _ab_ah.append(dict(n='Test: Verkehr B – Autohändler (Kaufen und Holen)', x=round(_q['x'] + _dx / _dd * 2.5, 1), z=round(_q['y'] + _dy / _dd * 2.5, 1), blick=round(math.atan2(_dy, _dx), 3), fest=1, neu=1, k='Neu zum Testen',
+        soll=_AS + 'Hier: am Gehweg vor dem Händler (%.0f m bis zum Laden). Entwickler-Menü (H) → „Autohändler (Probe)“: „Probe: +10 000 DM sauber“, dann „Kaufen: …“. ' % (_dd - 2.5)
+             + 'Worauf achten: der Wagen steht auf einem freien Platz am Bordstein (violettes Kästchen), F steigt ein; fahr ihn weg, lass ihn stehen, komm zurück und „Holen“ – er steht wieder hier; mit Schwarzgeld geht Kaufen nicht.',
+        fehlt=_AF))
+    _T = D['k3ah']['tuner'][0]; _q2 = _naechster_platz(_T['x'], _T['y']); _dx, _dy = _T['x'] - _q2['x'], _T['y'] - _q2['y']; _dd = math.hypot(_dx, _dy) or 1
+    _ab_ah.append(dict(n='Test: Verkehr B – Tuning (Werkstatt)', x=round(_q2['x'] + _dx / _dd * 2.5, 1), z=round(_q2['y'] + _dy / _dd * 2.5, 1), blick=round(math.atan2(_dy, _dx), 3), fest=1, neu=1, k='Neu zum Testen',
+        soll=_AS + 'Hier: vor dem Tuner %s (%.0f m). Erst einen Wagen kaufen (Sprungpunkt „Test: Verkehr B – Autohändler (Kaufen und Holen)“), dann hier „Probe: ersten eigenen Wagen neben mich“ (nur in der Probe), einsteigen (F), stehen bleiben, „Tuning: motor“ … ' % (_T['id'], _dd - 2.5)
+             + 'Worauf achten: Stufen der Reihe nach, Preise wie oben, Bargeld (Schwarzgeld zuerst); im fremden Wagen, fahrend, weiter als 30 m oder sonntags geht es nicht; mit Panzer weniger Schaden („Schaden −30 %“ zeigt dann −23 %).',
+        fehlt=_AF))
+    # B9 Straßenrennen bei Nacht (Lauf 9, 29.11.2026, Auftrag 2026-11-29-0754-ausbau-b; Bauzettel docs/plan/bauzettel-rennen-ab.md): Daten D.k3rn für den Kern rennen.js
+    # Treffpunkte: drei Hauptstraßen-Punkte (Mitte einer Spur ab 80 m Länge, mit mindestens 3 Bordsteinplätzen bis 40 m), der erste nahe der Kartenmitte, dann je der weiteste (Wahl W55)
+    def _treffs():
+        _N = D['k3v']['netz']; _pk = _N['parken']; _K = []
+        for _r in _N['richtungen']:
+            if _r.get('kl') not in ('haupt', 'schnell'): continue
+            _P = _r['spuren'][0]['p']; _L = [0.0]
+            for _i in range(1, len(_P)): _L.append(_L[-1] + math.dist(_P[_i - 1], _P[_i]))
+            if _L[-1] < 80: continue
+            # an 7 Stellen der Spur (20 … 80 %, nicht direkt an der Kreuzung – Befund 15; bei 30 … 70 % blieben nur 5 Kandidaten mit Plätzen, die drei Punkte lagen 249 m auseinander) die mit den meisten Bordsteinplätzen bis 40 m (Hauptstraßen haben selbst keine – die Plätze liegen in den Nebenstraßen daneben)
+            _best = None
+            for _k in range(2, 9):
+                _h = _L[-1] * _k / 10; _j = next(_i for _i in range(1, len(_P)) if _L[_i] >= _h); _u = (_h - _L[_j - 1]) / ((_L[_j] - _L[_j - 1]) or 1)
+                _x, _y = _P[_j - 1][0] + _u * (_P[_j][0] - _P[_j - 1][0]), _P[_j - 1][1] + _u * (_P[_j][1] - _P[_j - 1][1])
+                _n = sum(1 for _q in _pk if abs(_q['x'] - _x) <= 40 and abs(_q['y'] - _y) <= 40 and math.hypot(_q['x'] - _x, _q['y'] - _y) <= 40)
+                if _best is None or (_n, -abs(_k - 5)) > (_best[0], -abs(_best[1] - 5)): _best = (_n, _k, _h, _x, _y)
+            if _best[0] < 3: continue
+            _K.append(dict(r=_r['id'], i=0, d=round(_best[2], 2), x=round(_best[3], 2), y=round(_best[4], 2)))
+        _m = 768 * 3 / 2; _W = [min(_K, key=lambda k: (math.hypot(k['x'] - _m, k['y'] - _m), k['r']))]
+        while len(_W) < 3: _W.append(max(_K, key=lambda k: (min(math.hypot(k['x'] - w['x'], k['y'] - w['y']) for w in _W), -k['r'])))
+        return [dict(id='T%d' % (_n + 1), name='[Treffpunkt %d]' % (_n + 1), **_w) for _n, _w in enumerate(_W)]
+    # Gegner wie im alten Spiel (Sport, Kings, Bomber – Platzhalter-Modelle), mit ihrer Spitze aus dem Katalog (Befund 3)
+    _vk = {f['id']: f['vmax_kmh'] for f in _fz}
+    D['k3rn'] = dict(treffs=_treffs(), einsatz=_pr['rennen'], gegner=[dict(modell=_m, vmax_kmh=_vk[_m]) for _m in ('turbo_gt', 'kings_coupe', 'bomber_buggy')])
+    KERN += '\n' + open('src/k3/rennen.js').read()
+    GELD_PROBE += '\n;' + open('tools/karte3/rennen_probe.js').read()
+    _RS = ('Autos, Spur B, Paket B9: Straßenrennen bei Nacht. Drei Treffpunkte an Hauptstraßen (Platzhalter), nur nachts 21–6 Uhr (gelbes Kästchen); dort nachts ohne Rennen ein Tuningtreffen (bunte Wagen auf freien Bordsteinplätzen bis 40 m, kommt und geht nur, wenn du nicht hinsiehst). '
+           'Im Wagen am Treffpunkt (bis 15 m, stehend, ohne Fahndung): „Rennen starten“ kostet %d DM Einsatz (Bargeld, Schwarzgeld zuerst); die drei Gegner bringen ihren Einsatz von außerhalb mit. '
+           'Die Strecke ist jedes Mal neu und folgt dem Spurnetz: eine Runde (510–1 620 m, zurück bis 40 m an den Start), sonst ein Sprint; letzter Start vor 5 Uhr; Tore alle 54 m (gelbes hohes Kästchen, bis 12 m). '
+           'Countdown 3 s (wer rollt: Fehlstart), dann fahren die Gegner (rote Kästchen, aufgestellt 7–17 m hinter der Linie) mit der Spitze ihres Wagens × 0,9 / 0,955 / 1,01, in Kurven höchstens √(7 · Kraft · Radius). Sind alle Gegner im Ziel, ist das Rennen aus. Im Ziel als Erster: %d DM Schwarzgeld; sonst ist der Einsatz weg. '
+           'Mehr als 270 m vom nächsten Tor (verfahren), aussteigen oder Wagen kaputt: verloren. Während des Rennens setzt der Verkehr keine neuen Wagen auf die Strecke; Fans (grau) und Absperrautos (dunkel) stehen 7 m daneben. '
+           'Das Rennen ist keine Tat (1996 eine Ordnungswidrigkeit nach § 29 StVO, Bußgeld und Fahrverbot; die Polizei hält es hier noch nicht an – Frage). Gemessen: art/karte3/ausbau-b/b9-test.txt (R1–R12). Zettel „Straßenrennen (Probe)“ rechts. ' % (D['k3rn']['einsatz'], 2 * D['k3rn']['einsatz']))
+    _RF = ('Platzhalter: Treffpunkt-Namen, keine Fans als Figuren, keine Stimmen, Gegner ohne Körper (kein Rammen, sie fahren durch alles), Kreuzungsverkehr hält nicht an, keine Wetten, keine Razzia; '
+           'die Fahrwerte des Tunings (B8) wirken nicht (fahren.js gesperrt). Die Uhr läuft 30 Spielsekunden je echter Sekunde.')
+    _T1 = D['k3rn']['treffs'][0]; _sp1 = next(x for x in D['k3v']['netz']['richtungen'][_T1['r']]['spuren'] if x['i'] == _T1['i'])['p']
+    _hb = min(range(1, len(_sp1)), key=lambda k: math.hypot((_sp1[k - 1][0] + _sp1[k][0]) / 2 - _T1['x'], (_sp1[k - 1][1] + _sp1[k][1]) / 2 - _T1['y']))
+    _h1 = math.atan2(_sp1[_hb][1] - _sp1[_hb - 1][1], _sp1[_hb][0] - _sp1[_hb - 1][0])
+    _ab_rn = [dict(n='Test: Verkehr B – Straßenrennen (Treffpunkt, nachts)', x=round(_T1['x'] - math.sin(_h1) * 4, 1), z=round(_T1['y'] + math.cos(_h1) * 4, 1), blick=round(_h1, 3),
+                   auto=[_T1['x'], _T1['y'], round(_h1 + math.pi / 2, 3)], fest=1, neu=1, k='Neu zum Testen',
+                   soll=_RS + 'Hier: %s, der Wagen steht vor dir auf der Spur (F einsteigen). Entwickler-Menü (H) → „Straßenrennen (Probe)“: „Probe: Uhr auf 23 Uhr“, „Probe: +1 000 DM schwarz“, dann „Rennen starten“. ' % _T1['name']
+                        + 'Worauf achten: Countdown, dann fahren die roten Kästchen los; folge dem gelben Tor; der Zettel zeigt Platz, Tor und Zeit; Abbiegen weg von der Strecke: nach 270 m verloren.',
+                   fehlt=_RF)]
+    D['orte'][1:1] = _ab + _ab_wt + _ab_dy + _ab_vl + _ab_pw + _ab_ak + _ab_sc + _ab_ah + _ab_rn
+# AUSBAU-B Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))
 if GELD_PROBE: html = html.replace('</script></body></html>', '</script><script>' + GELD_PROBE + '</script></body></html>')   # Probe Geld läuft nach dem Motor (liest window.__k3)

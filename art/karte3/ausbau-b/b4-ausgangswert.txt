@@ -1,0 +1,17 @@
+Ausgangswert: src/k3/verkehrsleute.js fehlt
+  ✗ L1 Hupen vor einem Läufer auf der Fahrbahn – Kern fehlt
+  ✗ L2 Hupen vor dem Spieler – Kern fehlt
+  ✗ L3 Hupen aus Ungeduld, nie in der Schlange an Rot – Kern fehlt
+  ✗ L4 Sirene des Einsatzwagens – Kern fehlt
+  ✗ L5 Spieler-Auto: Raser, Beinahe-Unfall, angefahren, Zusammenstoß, zu Fuß, Sprung – Kern fehlt
+  ✗ L6 Zusammenstoß im Verkehr – Kern fehlt
+  ✗ L7 Unfall ohne Fahndung, Meldung als eigenes Ereignis – Kern fehlt
+  ✗ L8 Langlauf in der Stadt: jeder Anlass begründet, keine Flut – Kern fehlt
+  ✗ R1 Wahrnehmung wie NPC I – Kern fehlt
+  ✗ R2 Anteile der Reaktionen nach Profil – Kern fehlt
+  ✗ R3 Helfen geht hin, Polizei rufen geht weg, Opfer liegt – Kern fehlt
+  ✗ R4 Schimpfen nach dem Ausweichen – Kern fehlt
+  ✗ R5 Rang und Melder – Kern fehlt
+  ✗ R6 Gleichlauf: liest nur, wiederholbar – Kern fehlt
+  ✗ R7 Unberührt: npc.js, fuss.js, verkehr.js, polizei.js, fahren.js, Motor – Kern fehlt
+ERGEBNIS: 0 von 15 Prüfungen – Kern fehlt

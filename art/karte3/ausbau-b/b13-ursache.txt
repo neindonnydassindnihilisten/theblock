@@ -1,0 +1,29 @@
+# Ursachen von N5 und V8 (Lauf 13, 29.11.2026, 21:10–22:05; Versuche an Kopien des Kerns, src/k3 unverändert bis zur Regel)
+# Werkzeuge (Arbeitsordner, nicht im Projekt): Nachstellung des Langlaufs N5 mit den Richtungen 96,97,100,101,116,117 und Mitschrift je Wagen (Lage, Tempo, ggHalt, ggWarte, ggDraengt, ggFrei,
+# nbWarte, nbFrei, nbAcc); Kopie von test/k3-verkehr-b1.cjs mit Auswahl eines Paars und Mitschrift alle 0,5 s.
+
+## N5 (derselben Richtung mit B1g 13 / 0 / 40) – jede Berührung entsteht, wenn Regel 8 von B1f ein Patt löst
+- saat 303, t 38–62 s, Richtung 116: #336 (12 m, Spur 0) wartet vor seiner Zone (ggHalt, 23,1 m), fährt nach 42 s langsam an (1,2 m/s²). #376 (4,4 m, Spur 1) kommt mit 9,7 m/s;
+  B1f sieht bis 44,07 s nichts (der Vordere „gleich schnell“ 2,75 m/s – #376 überholt in der Vorausschau) und braucht dann 9 m/s². Beide stehen nebeneinander, Regel 8 gibt #376 frei → Berührung.
+- saat 303 (Richtung 116): #64 (4,4 m) hält mit der kleinsten Bremsung genau an der Grenze: Lage 19,08 m ohne, 19,09 m mit Berührung gegen das Anfahren von #60 (12 m); das IDM schiebt ihn 1 cm hinein,
+  #60 kriecht danach bis 28,6 m und steht (der Hintere steht – der Vordere gibt nach). Patt, Regel 8 → Berührung.
+- saat 301 (Richtung 97): #3802 (12 m, Spur 0) wartet bei 71,0 m vor seiner Zone (Gegenverkehr). #4089 (12 m, Spur 1) bremst sanft bis 73,3 m – mit der Nase vor #3802; jetzt ist er „der Vordere“,
+  #3802 „der Hintere“; #3802 kann nicht anfahren, ohne in #4089 zu schwenken. Patt (beide nbWarte), Regel 8 gibt #3802 frei → Berührung. Ebenso #686/#704 (7,5 m) mit einem Halt vorn.
+- Versuch „eigenes Kriechen“ (N15, Richtung 96, 12/7,5 m): wer langsam ist, sieht in 4 s nur 2 m Weg und kriecht Schritt für Schritt neben den stehenden langen Wagen.
+- saat 303 (Richtung 97, nach den ersten Behebungen): #534 (7,5 m) wartet 25 s neben #526 (7,5 m), der auf den Gegenverkehr wartet (ggWarte 33 s); Regel 8 von B1f gibt #534 frei → Berührung.
+
+## V8 (3 Zusammenstöße, 37 Hänger) – alle an Kreuzungen
+- Bogen 1689 gegen 1687 (12 m, Anfahrt 20 m): der lange Wagen X hält im Bogen (B1687 14,4 m, ggHalt) wegen des Pkw A, der an seiner Haltelinie (Ende der Gegenspur S946_0) auf das Heck von X wartet.
+  Zone von X: [0, 9] m am Anfang seiner Ausfahrt. Ohne B1g fährt X durch und schwenkt über den Wartenden (in V8 „schwenkt“, B1d, nicht gewertet).
+- Bogen 960 gegen 968 (12 m): Zone von X [67, 91] m auf einer 79-m-Spur – die Verlängerung „bis das Heck heraus ist“; X hält im Bogen (B968 0,1 m), A hält gleich nach der Kreuzung (S804_0 4,4 m)
+  und gibt X nach, X gibt dem stehenden A nach; erst Regel 8 nach 25 s löst es → nach 45 s nicht durch.
+- Bogen 2074 gegen 2077 und 1878 gegen 1881 (18,1 m): der Linksabbieger A hält wegen der Gegenrichtung im Bogen bzw. mit dem Heck in der Kreuzung (S993_0 1,1 m); X bekommt die Freigabe,
+  schwenkt beim Rechtsabbiegen in sein Heck.
+- Zählung: 167 von 332 Zonen (12 m) enden weniger als 10 m vor dem Spurende, 37 beginnen weniger als 10 m nach dem Anfang (Schwenk der Linien zur Haltelinie, Straßenbau S3).
+
+## Versuche (an Kopien) und Ergebnis
+- Wagen im Bogen warten nicht (K1) und gelten für den Gegenverkehr als „drin“: V8 10 Zusammenstöße, 24 Hänger (schlechter). Nur nicht warten und im Bogen nicht gesehen: 48 / 56 (schlechter).
+  Dazu nicht warten, solange das Heck im Bogen ist: 10 / 77 und 9 Zusammenstöße, die der Kern nicht zählt (schlechter).
+- Zone nur auf der Strecke (Abstand k von beiden Enden, ganzer Kasten auf der Spur): V8 bei k = 5, 7, 10, 15 m je 0 / 0; k3-gegenrichtung bei 10 m 19/19, bei 15 m 13/19 (Richtung 148).
+- B1f mit Anfahren des Vorderen (10 s), Puffer 1 m, hinter der Nase bleiben, eigenes Anfahren, echte Berührung, Regel 8 nicht gegen B1g-Wartende: N5 0 / 0 / 0, längstes Stehen 37,8 / 39,3 / 38,4 s
+  (vorher 44,9 s); N15 0 Berührungen, 0 Hänger.

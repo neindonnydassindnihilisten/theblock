@@ -30,7 +30,11 @@
       for (const s of V.seg.values()) if (s.art === 'spur') { (this.jeR.get(s.r) || this.jeR.set(s.r, []).get(s.r)).push(s); if (s.L.l > 40 && !V.N.richtungen[s.r].kreisel) { const m = this.lage_auf(s.L, s.L.l / 2); this.spuren.push({ s, x: m.x, y: m.y }); } }
       this.kurz = r => Math.min(...(this.jeR.get(r) || []).map(s => s.L.l));
       // Bordsteinplätze, an denen ein Taxi halten darf: nicht in den ersten und letzten 10 m einer Straße (Kreuzung)
-      this.plaetze = V.N.parken.filter(p => p.s >= this.R.ende_m && p.s <= this.kurz(p.richtung) - this.R.ende_m);
+      // AUSBAU-B Anfang (Spur B, B1e, Auftrag 2026-11-28-1619-ausbau-b): und nicht im Parkverbot des Verkehrs (dort überstreicht der Kasten eines Lkw den Platz; verkehr.js parkverbot();
+      // vorher standen Taxis auch dort – 30 dieser Plätze lagen in der Liste, Befund 8 des zweiten Prüfers B1b–B1d)
+      const verbot = V.parkverbot ? V.parkverbot() : new Set();
+      this.plaetze = V.N.parken.filter(p => p.s >= this.R.ende_m && p.s <= this.kurz(p.richtung) - this.R.ende_m && !verbot.has(p.id));
+      // AUSBAU-B Ende
       this.pid = new Map(V.N.parken.map(p => [p.id, p]));
       // Ziele: je Viertel der Platz nächst der Mitte (im Viertel, sonst nächster), dazu die Stände
       this.zielliste = [];

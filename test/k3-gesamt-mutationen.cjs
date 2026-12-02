@@ -27,7 +27,9 @@ module.exports = [
   ['A01 gesamt fragt nur die Akte (alter Stand): Bestochener ohne Akte meldet', 'gesamt.js', 'schweigt: m => !!(T.N2 && T.N2.schweigt_laeufer(m))', 'schweigt: m => !!(T.N2 && T.N2.schweigt(m.benannt || T.N2.id_von(m.nr)))'],
   ['A02 Bestochener ohne Akte schweigt nicht (alter Stand npc2.js)', 'npc2.js', 'this.z.bestochen++; this.stumm(m.nr, r, this.R.schweigt_tage.bestochen);', 'this.z.bestochen++; if (!r.temp) this.stumm(m.nr, r, this.R.schweigt_tage.bestochen);'],
   ['A03 Polizei fragt außer Sicht mit der Nummer – Zahl wird nur für Läufer gefunden', 'npc2.js', 'const id = m.benannt || this.id_von(m.nr); if (id) return this.schweigt(id, t);', 'const id = m.benannt || this.id_von(m.nr); if (id) return this.schweigt(id, t); if (m.e === undefined) return false;'],
-  ['Q13 pleiter Laden gilt als offen', 'gesamt.js', "offen: id => { const s = T.Be && T.Be.S && T.Be.S.get(id); return !s || s.stand === 'offen'; }", 'offen: id => true'],
+  // AUSBAU-B Anfang (Lauf 15, 30.11.): Q13 mit dem Rest der Zeile – seit B8 (Autohändler) steht dieselbe Prüfung „offen“ zweimal in gesamt.js, Q13 fand seine Stelle nicht mehr; Bedeutung unverändert
+  ['Q13 pleiter Laden gilt als offen', 'gesamt.js', "offen: id => { const s = T.Be && T.Be.S && T.Be.S.get(id); return !s || s.stand === 'offen'; }, regeln: { farben }", 'offen: id => true, regeln: { farben }'],
+  // AUSBAU-B Ende
   ['Q14 Taxistand rückt im Blick nach', 'taxi.js', '(b === undefined || b === \'fest\' || b === STAND) && !this.sichtbar(p))', '(b === undefined || b === \'fest\' || b === STAND))'],
   // zweiter Prüfer Lauf 15 (grüne Varianten, am Code durchgedacht) und die Berichtigung in zurueck()
   ['Q15 Puffer nach dem Abräumen am Endhalt doppelt', 'oepnv.js', "        if (K.halte[b.halt].ende) { b.puffer = (b.halt === 0 ? b.runde - K.plan.U : b.runde) + ':' + b.halt; b.puffer_d = 0; } }", '        }'],

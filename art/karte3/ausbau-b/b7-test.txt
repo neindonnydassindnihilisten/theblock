@@ -1,0 +1,76 @@
+=== Prüfung Schaden B7 (test/k3-schaden.cjs) ===
+  ✔ S1 Schaden je Stoß – Δv 3 m/s: −1.3 % (Wagen −1.3 %) · Δv 7 m/s: −7.1 % (Wagen −7.1 %) · Δv 14 m/s: −29.0 % (Wagen −29.0 %) · Δv 1.5 m/s: −0.0 % (Wagen −0.0 %) · 780 kg gegen 1 300 kg: −12.0 / −7.2 % · Unfall des Verkehrs: kein Schaden am Spieler-Auto · Wand 14 m/s: −29.4 %, dann 0 %
+  ✔ S2 Stufen – 59 % beschädigt, 24 % raucht, 0 % kaputt – je einmal gemeldet
+  ✔ S3 Zustand bleibt am Wagen – Wagen A 85.0 % bleibt, B eigener Zustand, geklauter Wagen 100 % · geklauter Unfallwagen behält 85.0 % · Wrack: nicht_klaubar · B6-Wagen gerammt: 85.0 %, keine Fahrerflucht
+  ✔ S4 Unfallwagen bleibt stehen und fährt weiter – (a) steht 35.8 Spielminuten, fährt dann weiter · (b) mit Meldung: steht 120.7 Spielminuten · (c) Rempler: fährt weiter · (d) Folgewagen fährt vorbei · (e) Bus: kein Schaden, fährt weiter
+  ✔ S5 Wrack – Wrack: steht im Blick 125 Spielminuten, außer Sicht (100 m) fort
+  ✔ S6 Angefahren ist eine Tat – saat 251: Tat, 1 Zeugen · saat 252: Tat, 0 Zeugen · saat 253: Tat, 0 Zeugen · Streife 38.0 m → Stufe 1 (4 P.) · Streife 42.0 m → Stufe 0
+  ✔ S7 Fahrerflucht – 45 m weg: Fahrerflucht am Unfallort · 35 m weg: keine · 6 Spielminuten gewartet: keine · Rempler: keine · Streife 30 m: Fahndung mit Auto · Fahrerflucht gesehen: 2 Punkte · Fahrer meldet die Fahrerflucht mit dem Auto · zwei Unfälle an einem Ort (20 m): eine Fahrerflucht · Sprung: keine Fahrerflucht · nach der Festnahme: keine Fahrerflucht · Anfahren und weg: Fahrerflucht
+  ✔ S8 Werkstatt – 40 % → 450 DM, 10 Spielminuten, 100 % · kaputt → 750 DM, danach heil · Samstag 10 Uhr: offen · Samstag 14 Uhr: zu · 35 m weg → zu_weit · geschlossen (19 Uhr) → geschlossen · fährt 2 m/s → faehrt · zu Fuß → zu_fuss · zu wenig Geld → zu_wenig · heil → heil
+  ✔ S9 Gleichlauf – Streife im Verkehr (Bahnhof): 1479776533 = 1479776533 · Markt (alles zusammen, Messwerte): 1745486157 = 1745486157 · mit Unfall gleich, Zustand in der Prüfsumme
+  ✔ S10 Langlauf – 30 Unfälle, keine Überlappung, keiner steht über 120 Spielminuten
+  ✔ S11 Spielstart – Stoß in der ersten Runde zählt (85.0 %)
+  ✔ S12 Unberührt – npc.js, npc2.js, polizei.js, polizei2.js, fuss.js, fahren.js, Motor unverändert; verkehr.js, verkehrsleute.js, polizeiwagen.js, autoklau.js wie test/k3-stand-b.json
+ERGEBNIS: 12 von 12 Prüfungen
+Gegenproben (60), unveränderter Kern: ROT: „“ (leer – richtig)
+  ✔ M01 Faktor 0,25 statt 0,15 – rot: S1
+  ✔ M02 Schaden linear statt quadratisch – rot: S1
+  ✔ M03 Schwelle 1 statt 2 m/s – rot: S1
+  ✔ M04 unter 0 – rot: S1
+  ✔ M05 getroffener Wagen ohne Schaden – rot: S1,S5
+  ✔ M06 Wand ohne Schaden – rot: S1,S2,S11
+  ✔ M07 Spieler-Auto ohne Schaden durch den Verkehr – rot: S1
+  ✔ M08 beschädigt ab 50 statt 60 % – rot: S2
+  ✔ M09 raucht ab 30 statt 25 % – rot: S2
+  ✔ M10 kaputt nie gesetzt – rot: S2
+  ✔ M11 Stufe jedes Mal gemeldet – rot: S2
+  ✔ M12 Zustand am Kern statt am Wagen (ein Wert für alle Wagen) – rot: S3
+  ✔ M13 Unfallwagen hält nicht – rot: S4
+  ✔ M14 Unfallwagen 5 statt 10 Spielminuten – rot: S4
+  ✔ M15 offene Meldung zählt nicht – rot: S4
+  ✔ M16 höchstens 90 statt 60 Spielminuten – rot: S4
+  ✔ M17 Unfallwagen fährt nie weiter – rot: S4,S10
+  ✔ M18 Unfallwagen nicht geschützt (Blase, Regel 18) – rot: S4
+  ✔ M19 auch Rempler halten – rot: S4,S7
+  ✔ M20 Wrack auch im Blick fort – rot: S5
+  ✔ M21 Wrack nie fort – rot: S5
+  ✔ M22 Wrack fährt weiter – rot: S5
+  ✔ M23 Anfahren keine Tat – rot: S6
+  ✔ M24 Anfahren zählt 1 statt 2 Punkte – rot: S6
+  ✔ M25 Anfahren sichtbar bis 50 statt 40 m – rot: S6
+  ✔ M26 Arten nicht eingetragen (gesamt.js) – rot: S6,S7
+  ✔ M27 Fahrerflucht ab 30 statt 40 m – rot: S7
+  ✔ M28 Fahrerflucht auch nach 10 Spielminuten – rot: S7
+  ✔ M29 Fahrerflucht nie – rot: S7
+  ✔ M30 Fahrerflucht am Ort des Spielers statt am Unfallort – rot: S7
+  ✔ M31 Polizei-Punkte nicht an der Instanz – rot: S6
+  ✔ M32 Werkstatt bis 50 statt 30 m – rot: S8
+  ✔ M33 Werkstatt 1 000 statt 750 DM – rot: S8
+  ✔ M34 auch geschlossen – rot: S8
+  ✔ M35 auch fahrend – rot: S8
+  ✔ M36 ohne Geld – rot: S8
+  ✔ M37 Reparatur sofort – rot: S8
+  ✔ M38 kaputt bleibt kaputt – rot: S8
+  ✔ M39 nicht auf 10 DM gerundet – rot: S8
+  ✔ M40 kein Mindestpreis – rot: S8
+  ✔ M41 Zustand fehlt in der Prüfsumme – rot: S9
+  ✔ M42 Zustand auch ohne Stoß – rot: S9
+  ✔ M43 Gesamtwelt ohne Schaden – rot: S1,S2
+  ✔ M44 Wagen der Kerne nehmen Schaden – rot: S4
+  ✔ M45 ohne Masse – rot: S1
+  ✔ M46 Schaden am stehenden B6-Wagen statt am Besitzer – rot: S3
+  ✔ M47 Wartepflicht auch am eigenen Wagen – rot: S3
+  ✔ M48 jeder Stoß eine eigene Wartepflicht – rot: S7
+  ✔ M49 Sprung leert die Wartepflicht nicht – rot: S7
+  ✔ M50 Festnahme leert die Wartepflicht nicht – rot: S7
+  ✔ M51 Fahrer meldet die Fahrerflucht nicht – rot: S7
+  ✔ M52 Anfahren ohne Wartepflicht – rot: S7
+  ✔ M53 Fahrerflucht auch gehört (40 m) – rot: S7
+  ✔ M54 Fahrerflucht 3 statt 1 Punkt – rot: S7
+  ✔ M55 samstags Werktagszeiten – rot: S8
+  ✔ M56 aufgerundet – rot: S8
+  ✔ M57 Stufen-Ereignisse auch für Wagen des Verkehrs – rot: S5
+  ✔ M58 auch Ereignisse des Verkehrs (wer) – rot: S1
+  ✔ M59 Unfallwagen geklaut ohne Schaden (autoklau.js) – rot: S3
+  ✔ M60 Wrack klaubar (autoklau.js) – rot: S3
+ERGEBNIS: 12 von 12 Prüfungen, Gegenproben 60 von 60 rot

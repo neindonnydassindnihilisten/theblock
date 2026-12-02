@@ -1,0 +1,2 @@
+# Lauf 15 (30.11.2026, 07:3x): Gegenprobe M76 von k3-autoklau (fand ihre Stelle seit B9 nicht mehr, b15-gegenproben-stellen.txt) mit nachgeführter Stelle
+node test/k3-autoklau.cjs --kerne <kopie> --mutation --nur K13 (Kern 429665ea): unveränderter Kern ROT: „“ (leer – richtig) · M76 ROT: K13 – gefangen

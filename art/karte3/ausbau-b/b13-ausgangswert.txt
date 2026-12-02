@@ -1,0 +1,21 @@
+# Ausgangswert B1h (Lauf 13, 29.11.2026, 21:17): N5 und V8 am heutigen Stand (verkehr.js wie bb1cd21, B1g an)
+
+## node test/k3-nebenspur.cjs --ohne-gegenproben --nur N5
+=== Prüfung B1f Nachbarspur (test/k3-nebenspur.cjs) – Teil-Lauf N5 ===
+  ✗ N5 Langlauf Wallring (Zufallsverkehr, ein Drittel lange Wagen) – 6 Richtungen des Wallrings, 10 Spielminuten je Saat, Nachbarn mit langem Wagen nah 45776-mal · saat 301: längstes Stehen 44.9 s (ohne Regel 37.8), 13 Berührungen (ohne Regel 41), Kern derselben Richtung 13 (ohne Regel 41; Gegenrichtung 0, sonst 0 – nicht Teil von B1f, Befund B1g), durch 817 / 829 (99 %) · saat 302: längstes Stehen 44.9 s (ohne Regel 40.9), 0 Berührungen (ohne Regel 36), Kern derselben Richtung 0 (ohne Regel 36; Gegenrichtung 7, sonst 0 – nicht Teil von B1f, Befund B1g), durch 842 / 863 (98 %) · saat 303: längstes Stehen 44.9 s (ohne Regel 37.5), 41 Berührungen (ohne Regel 64), Kern derselben Richtung 40 (ohne Regel 64; Gegenrichtung 9, sonst 0 – nicht Teil von B1f, Befund B1g), durch 801 / 851 (94 %)
+ERGEBNIS: 0 von 1 Prüfungen (Teil-Lauf, ohne Gegenproben)
+RC 1
+
+## node test/k3-verkehr-b1.cjs --ohne-gegenproben --nur V8
+=== Prüfung Befunde Verkehr B1 (test/k3-verkehr-b1.cjs) – Teil-Lauf V8 ===
+  ✗ V8 Linksabbieger und Heck langer Wagen – 3 von 3802 Szenen mit Zusammenstoß (eigene Kästen): 18.1 m normal 1/395, 18.1 m langsam 1/395, 18.1 m weg 1/395 – z. B. 18.1 m normal, Bogen 2074 gegen 2077 (rechts, Knoten 319 rvl), Anfahrt 0.5 m; 18.1 m langsam, Bogen 2074 gegen 2077 (rechts, Knoten 319 rvl), Anfahrt 20 m; 18.1 m weg, Bogen 2074 gegen 2077 (rechts, Knoten 319 rvl), Anfahrt 0.5 m | 37 Szenen, in denen ein Wagen nach 45 s nicht durch ist: 12 m normal, Bogen 960 gegen 968, Anfahrt 0.5 m: X nach 45 s nicht durch; 12 m normal, Bogen 1689 gegen 1687, Anfahrt 20 m: AX nach 45 s nicht durch; 12 m langsam, Bogen 1689 gegen 1687, Anfahrt 20 m: AX nach 45 s nicht durch; 12 m halt, Bogen 1689 gegen 1687, Anfahrt 20 m: AX nach 45 s nicht durch | 3802 Szenen an 94 von 3732 Paaren, in 1784 kam der Linksabbieger, als das Heck noch vor dem Konfliktpunkt lag: Zusammenstöße 3, vom Kern falsch gezählt 0, nicht gezählt 0, hängt 37 | nicht gewertet: schwenkt über den Wartenden 442 (B1d), gegenseitige Sperre an der Gasse 61 (B3)
+ERGEBNIS: 0 von 1 Prüfungen (Teil-Lauf, ohne Gegenproben)
+RC 1
+
+## Nachtrag (Lauf 13, 22:2x): neue Prüfungen am alten Kern (Kopie von src/k3 vor B1h)
+### k3-nebenspur --nur N15
+=== Prüfung B1f Nachbarspur (test/k3-nebenspur.cjs) – Teil-Lauf N15 ===
+  ✗ N15 Langer Wagen wartet vor dem Knick und fährt an: der Nachbar hält nicht in seinem Weg (B1h) – 633 Fälle (mindestens 60): 292 Berührungen, Kern 292, 201 kommen nicht 10 m weiter · ohne Regel 171 Fälle mit Berührung · hängt: Richtung 96 12/4.4 m, vor 0 m, los nach 3 s; hängt: Richtung 96 12/4.4 m, vor 0 m, los nach 6 s; hängt: Richtung 96 12/4.4 m, vor 0 m, los nach 10 s; häng
+### k3-gegenrichtung --nur G20 (Fassung mit Startbogen)
+=== Prüfung B1g Gegenrichtung (test/k3-gegenrichtung.cjs) – Teil-Lauf G20 ===
+  ✗ G20 Kreuzung frei: keiner wartet wegen der Gegenrichtung in einem Bogen (B1h) – 4160 Szenen (mindestens 300): 2-mal steht der lange Wagen mindestens 1 s wegen der Regel im Bogen, 0-mal ist er nach 20 s noch im Bogen · Bogen 551 (Ausfahrt 377), Pkw kommt: steht 1.6 s im Bogen; Bogen 3201 (Ausfahrt 171), Pkw kommt: steht 3.2 s im Bogen

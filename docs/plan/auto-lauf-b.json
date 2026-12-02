@@ -1,0 +1,25 @@
+{
+ "status": "fertig",
+ "start": "2026-11-30T05:57:24+01:00",
+ "herzschlag": "2026-11-30T11:01:06+01:00",
+ "auftrag": "2026-11-30-0557-ausbau-b",
+ "paket": "Nachts weiterarbeiten: offene Punkte Kurzstand Abschnitt 6",
+ "erledigt": [
+  "B1",
+  "B2",
+  "B3 (G7 Taxi vorbestehend, W27)",
+  "B4",
+  "B5",
+  "B6",
+  "B7",
+  "B8",
+  "B9",
+  "B1f (Lauf 10, Befund aus dem Prüflauf)",
+  "B1g (Lauf 11, gebaut; mit B1h ohne Rückschritt)",
+  "B1h (Lauf 13: N5, V8, k3-gegenrichtung zugleich grün; Gegenproben nebenspur 32/38, gegenrichtung 40/41 offen)",
+  "Lauf 15 (nachts weiterarbeiten): Gegenproben am Kern B1h ganz – k3-verkehr-b1 104/105, k3-nebenspur 33/39 (verstanden), B2–B9 alle rot; Prüfungen geschärft (V7, V14, W1, W3), Wächter k3-gegenproben-stellen; Kern unverändert"
+ ],
+ "notiz": "Spur B fertig (11:01). Lauf 15 (30.11., 05:57–11:01, Opus 5.5, übernommen nach Limit): nur Prüfungen und Docs, Kern unverändert seit 429665ea. Für Spur A: 429665ea oder der letzte Stand. B1g an.",
+ "naechstes_paket": "keins (Liste fertig); Zusammenführen, sobald alle Sperren fertig stehen",
+ "jetzt": "Spur B fertig – Schlussstand in kurzstand-b.md, Lauf beendet (11:01)"
+}

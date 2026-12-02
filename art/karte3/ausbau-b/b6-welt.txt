@@ -1,0 +1,17 @@
+Datei: der-block-karte3-probe-b.html
+  geparkt (B341, 20 m vom Sprungpunkt): im neuen Wagen 0.00 m vom Platz, Aufbrüche 1
+  Verkehr (Wagen 26): im Wagen (verkehr), noch im Verkehr: false, Fahrer: fern, Melder der Polizei 0
+  Sachfahndung: gesucht 2, erkannt 1, Stufe 1, Beschreibung K2/6 (du: K2/6)
+  Probelauf: Seite 1487089114 (geklaut 1, B0), Node 1487089114 (geklaut 1)
+B6 WELT: ok
+rc=0
+--- Gegenprobe
+Datei: der-block-karte3-probe-gamedesign.html
+Gegenprobe (ohne B6): rot – richtig: Kern Autoklau fehlt · Probe Autoklau fehlt · kein System „autoklau“ in „folgen“
+rc=0
+--- alle Ladetests der Spur (LB17), 29.11., nach B6 Fassung 2
+k3-polizeiwagen-welt: B5 WELT: ok (rc=0)
+k3-verkehrsleute-welt: B4 WELT: ok (rc=0)
+k3-dynamik-welt: B3 WELT: ok (rc=0)
+k3-wagentypen-welt: B2 WELT: ok (rc=0)
+k3-verkehr-b1-welt: B1 WELT: ok (rc=0)

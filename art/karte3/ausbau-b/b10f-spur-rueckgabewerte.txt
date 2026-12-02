@@ -1,0 +1,10 @@
+dynamik rc=0 dauer=13s ERGEBNIS: 15 von 15 Prüfungen
+verkehr-b1 rc=0 dauer=213s ERGEBNIS: 15 von 15 Prüfungen
+wagentypen rc=0 dauer=104s ERGEBNIS: 6 von 6 Prüfungen
+verkehrsleute rc=0 dauer=53s ERGEBNIS: 15 von 15 Prüfungen
+autoklau rc=0 dauer=73s ERGEBNIS: 16 von 16 Prüfungen
+schaden rc=0 dauer=28s ERGEBNIS: 12 von 12 Prüfungen
+autohaendler rc=0 dauer=12s ERGEBNIS: 12 von 12 Prüfungen
+rennen rc=0 dauer=18s ERGEBNIS: 12 von 12 Prüfungen
+polizeiwagen rc=0 dauer=28s ERGEBNIS: 15 von 15 Prüfungen
+ENDE

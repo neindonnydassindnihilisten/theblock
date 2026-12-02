@@ -1,0 +1,12 @@
+Lauf 10, 29.11.2026: Ladetest B1 (k3-verkehr-b1-welt) wiederholt – 50 vollständige Läufe (teils unter Last: 2–3 Ladetests zugleich, dazu eine Rechenschleife), 2 rot, 48 grün.
+Rot jedes Mal: „Bus an der Ampel neben dem Nachbarbogen: 7 Zusammenstöße“, Uhr 12:09. Mitschrift des Kerns (V.stoesse, Prüfkopie des Ladetests außerhalb des Projekts) im roten Lauf:
+   {'zeit': 457.1, 'wie': 'welt', 'a': [198, 'S101_1', 34.9, 9.2], 'b': [199, 'S101_0', 27.7, 9.2]}
+   {'zeit': 457.2, 'wie': 'welt', 'a': [198, 'S101_1', 35.8, 9.1], 'b': [199, 'S101_0', 28.6, 9.2]}
+   {'zeit': 457.3, 'wie': 'welt', 'a': [198, 'S101_1', 36.7, 9.1], 'b': [199, 'S101_0', 29.5, 9.2]}
+   {'zeit': 474.5, 'wie': 'welt', 'a': [198, 'S97_1', 77.2, 9], 'b': [199, 'S97_0', 69.6, 9.6]}
+   {'zeit': 474.6, 'wie': 'welt', 'a': [198, 'S97_1', 78.1, 9], 'b': [199, 'S97_0', 70.5, 9.5]}
+   {'zeit': 474.7, 'wie': 'welt', 'a': [198, 'S97_1', 79, 9.1], 'b': [199, 'S97_0', 71.5, 9.4]}
+   {'zeit': 474.8, 'wie': 'welt', 'a': [198, 'S97_1', 79.9, 9.2], 'b': [199, 'S97_0', 72.4, 9.3]}
+Ursache: kein Wagen am Sprungpunkt – zwei Wagen der Blase auf den beiden Spuren des Wallrings (S101_1 / S101_0, dann S97_1 / S97_0) nebeneinander, 7,2 m versetzt, gleich schnell; nachgestellt in Node (Prüfkopie repro.cjs): ein 12-m-Wagen auf S101_1 neben einem 4,4-m-Wagen auf S101_0 bei Versatz −8 … 0 m berührt sich 1–6 Rechenschritte lang (die Sehne des langen Kastens schneidet am Knick der Spur in die Nachbarspur).
+Abtasten aller Spurpaare gleicher Richtung (Kästen des Kerns, kastenBei, Schritt 0,5 m): 12/4,4 m: 8 Paare (8 Richtungen, alle haupt: Wallring 96, 97, 100, 101, 116, 117, Nordwest-Chaussee 148, 149) · 12/7,5: 20 · 12/12: 24 · 7,5/7,5: 16 · 7,5/5,2: 2 · 12/2,1: 6 · 18,1/4,4: 21 · 5,2/5,2, 4,9/4,4, 7,5/2,1: 0 – nur Paare mit einem Wagen über 6 m.
+Der Ladetest ist nicht gleichlaufend, weil die Spielschleife der Seite zwischen den Aufrufen in echter Zeit weiterläuft (je nach Last andere Wagen der Blase).

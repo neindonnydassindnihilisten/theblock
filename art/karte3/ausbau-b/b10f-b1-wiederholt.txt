@@ -1,0 +1,4 @@
+Lauf 10, 29.11.2026, 13:2x–14:5x: Ladetest B1 (k3-verkehr-b1-welt) an der Probe nach B1f Fassung 3, wiederholt unter Last (2 Ladetests zugleich und eine Rechenschleife je Runde, 30 Runden).
+Vollständig: 54 Läufe, davon grün: 54; „Bus an der Ampel neben dem Nachbarbogen“ mit 0 Zusammenstößen: 54.
+Abgebrochen ohne Ergebnis: 6 (Browser unter Last abgestürzt: „Target crashed“ beziehungsweise „Unable to capture screenshot“ – Umgebung, kein Befund am Kern).
+Vorher (Kern vor B1f, b10-b1-flackern.txt): 2 rot in 50. Mit 0 in 54 ist eine Rate wie vorher (4 %) nicht ausgeschlossen (0,96^54 ≈ 11 %) – der Ladetest allein beweist die Behebung nicht; die Ursache ist in test/k3-nebenspur.cjs N1 nachgestellt und behoben.

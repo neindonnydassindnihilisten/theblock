@@ -1,0 +1,16 @@
+=== Prüfung Lieferwagen (test/k3-lieferwagen.cjs) ===
+Ziele: 10 + 12 Lkw-Läden Szenen an den Spieltagen 4+5 (Läden mit Lieferung: Lkw 3, Transporter 120)
+Kern zählt (nur zur Auskunft): {"erschienen":80,"direkt":4,"angekommen":70,"zu_spaet":5,"kein_platz":25,"kein_start":1,"im_blick":0,"mitgenommen":41,"verloren":1,"abgefahren":74,"abgeraeumt":0}
+Fahrzeit vom Erscheinen bis zum Parken (Spielminuten): Median 23.7, 90 % 32.6, größte 36.3 (n = 70)
+Szenen 25, nahe Lieferungen 89, Wagen 80 (fahrend 76, schon stehend 4), kein Platz 10, kein Start 0, Abfahrten 74, Dauer 38 s
+  ✔ L1 jede nahe Lieferung bekommt einen Wagen oder einen Grund – nahe 89, ohne Eintrag 0 (–), kein Start 0, kein Platz 10, mitgenommen 28, Platz im Blick 0; Spieler kommt beim Entladen: L130: wagen; L314: kein_platz; L166: wagen (mindestens ein Wagen steht schon da)
+  ✔ L2 Wagen zur Lieferzeit da – pünktlich 70 von 76 fahrenden (mindestens 90 %); unterwegs verschwunden 0 (–); nach der Grenze noch unterwegs 0 (–); spät angekommen: –
+  ✔ L3 nichts hängt – hängt 0 (–), Belegung falsch 0, „liefer“ am Ende übrig 0, aufgegeben und hält noch einen Platz 0
+  ✔ L4 nie im Bild erscheinen – im Bild erschienen 0 (–), im Bild abgeräumt 0, erschienen außerhalb 110–230 m 0 (–)
+  ✔ L5 parkt vor dem Laden – Lkw-Wagen 8 (mindestens einer), Maße falsch 0 (–), Platz über 60 m: 0 (–), Lkw/Transporter falsch 0 (–)
+  ✔ L6 fern keine Szene – Wagen für ferne Läden 0 (–)
+  ✔ L7 fährt wieder weg – Abfahrten 74 (mit Ziel 74, mindestens 90 %) von 74 Ende des Entladens, außerhalb [bis − 1, bis + 11] min: 0 (–), auf eine Lücke gewartet (> 1 min, höchstens 20 %): 4 (L045 4.3 min; L111 1.4 min; L181 2.5 min; L172 2.3 min), ohne Auto danach 0; Standzeiten (min) 15; 15; 15; 15 …
+  ✔ L8 Wirtschaft unberührt – 2202674617 = 2202674617 (Wagen 2), 4271214271 = 4271214271 (Wagen 3)
+  ✔ L9 Gleichlauf – 2376015333 = 2376015333 (Wagen 2)
+  ✔ L10 kein Zusammenstoß – Überlappung mit stehendem Wagen 0 Runden, Zusammenstöße mit fahrendem Wagen 0
+ERGEBNIS: 10 von 10 Prüfungen, Gegenproben 0 von 0 (Datei src/k3/lieferwagen.js)

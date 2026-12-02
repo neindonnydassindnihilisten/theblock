@@ -38,7 +38,10 @@
     if (hat('verkehr') && D.k3v) {
       const { Verkehr, Blase } = M.V3;
       T.V = new Verkehr(D.k3v.netz, { sichtbar: sicht, neuesZiel: a => { a.weg = []; a.ziel = null; } });
-      T.B = new Blase(T.V, { beleg: D.k3v.beleg, viertel: D.k3v.viertel, sichtbar, faktor: o.dichte ?? 1 });
+      // AUSBAU-B Anfang (Spur B, B2 Wagentypen, Auftrag 2026-11-28-1619-ausbau-b): wie die Probe der Spur B – mit Katalog (D.k3typ) und Kern (M.WT) bekommt die Blase die Wagentypen
+      const typen = M.WT && D.k3typ ? new M.WT.Wagentypen(D.k3typ, { viertel: D.k3v.viertel }) : null;
+      T.B = new Blase(T.V, { beleg: D.k3v.beleg, viertel: D.k3v.viertel, sichtbar, faktor: o.dichte ?? 1, typen });
+      // AUSBAU-B Ende
       W.melde_an('blase', 'stadt', T.B); W.melde_an('verkehr', 'verkehr', T.V); T.V.zufall = W.zufall.strang('wunsch');
       for (const p of D.k3v.netz.parken) if (K3.wuerfel(p.id, W.uhr.tag) < 0.5) T.V.belegt.set(p.id, 'fest');
       if (D.k3f && hat('fuss')) { T.F = new M.FU.Fuss(D.k3f, T.V, { zufall: W.zufall.strang('fuss'), sichtbar, kegel, blase: T.B, faktor: o.leute ?? 1 }); W.melde_an('fuss', 'leute', T.F); }
@@ -57,6 +60,11 @@
       // AUSBAU-A Ende
       W.melde_an('betriebe', 'folgen', T.Be); T.Be.verbinde(W); }
     // npc_probe.js, npc2_probe.js
+    // AUSBAU-B Anfang (Spur B, B6 Autos klauen, Auftrag 2026-11-29-0349-ausbau-b): die Ereignisarten des Kerns in die Tabelle von NPC I, bevor NPC I und Polizei I sich anmelden (npc.js bleibt unverändert)
+    if (M.AK && M.N3 && hat('autoklau')) M.AK.eintragen(M.N3.ARTEN);
+    // B7 (Auftrag 2026-11-29-0533-ausbau-b): ebenso die Taten des Kerns Schaden (unfall_person, fahrerflucht)
+    if (M.SC && M.N3 && hat('schaden')) M.SC.eintragen(M.N3.ARTEN);
+    // AUSBAU-B Ende
     if (F && hat('npc') && D.k3n) { T.N = new M.N3.Npc(F, { daten: D.k3n, beleg: D.k3v.beleg, gegend: (x, y) => T.B.gegend(x, y), wuerfel: K3.wuerfel, im_auto: () => !!T.auto }); W.melde_an('npc', 'leute', T.N); T.N.verbinde(W); }
     if (T.N && hat('npc2') && D.k3n2) { T.N2 = new M.M2.Npc2(F, T.N, { daten: D.k3n2, geld: G, wuerfel: K3.wuerfel, Leute: M.L3.Leute }); W.melde_an('npc2', 'leute', T.N2); T.N2.verbinde(W); }
     // polizei_probe.js, polizei2_probe.js
@@ -201,6 +209,45 @@
     // Paket A11a (29.11.2026, Auftrag 2026-11-29-0943-ausbau-a): Speichern und Laden – liest und schreibt die Teile des Spielers dieser Welt; läuft nicht im Spielschritt
     if (M.SP && hat('spielstand')) T.Sp = new M.SP.Spielstand({ T, saat: o.saat ?? 1 });
     // AUSBAU-A Ende
+    // AUSBAU-B Anfang (Spur B, B4 Passanten reagieren auf Autos und Unfälle, Auftrag 2026-11-28-2325-ausbau-b): wie verkehrsleute_probe.js – nur mit dem Kern (M.VL); Spieler-Auto = T.auto mit Lage
+    if (V && F && T.N && hat('verkehrsleute') && M.VL) { T.VL = new M.VL.Verkehrsleute({ verkehr: V, fuss: F, npc: T.N, stil: M.V3.STIL, spieler_auto: () => (T.auto && T.auto.x !== undefined ? T.auto : null),
+      ist_melder: nr => !!(T.P && T.P.melder.has(nr)), stumm: !!o.vl_stumm, telefon: T.P ? { feld: T.P.feld, ziele: new Set([...T.P.tel, T.P.wache.tuer]), erlaubt: i => T.P.erlaubt(i) } : null }); W.melde_an('verkehrsleute', 'folgen', T.VL); T.VL.verbinde(W); }
+    // AUSBAU-B Ende
+    // AUSBAU-B Anfang (Spur B, B5 Polizei als Autos im Verkehr, Auftrag 2026-11-29-0112-ausbau-b): wie polizeiwagen_probe.js – nur mit dem Kern (M.PW); nach Polizei II und Verkehr ↔ Leute
+    if (V && T.P && hat('polizeiwagen') && M.PW) { T.PW = new M.PW.Polizeiwagen({ polizei: T.P, verkehr: V, v3: M.V3, sichtbar: sicht, typen: D.k3typ }); W.melde_an('polizeiwagen', 'folgen', T.PW); T.PW.verbinde(W); }
+    // AUSBAU-B Ende
+    // AUSBAU-B Anfang (Spur B, B6 Autos klauen, Auftrag 2026-11-29-0349-ausbau-b): wie autoklau_probe.js – nur mit dem Kern (M.AK); das geklaute Auto wird T.auto (wie das Probe-Auto)
+    if (V && F && hat('autoklau') && M.AK) {
+      T.AK = new M.AK.Autoklau({ verkehr: V, fuss: F, npc: T.N || null, polizei: T.P || null, v3: M.V3, sichtbar: sicht, wuerfel: K3.wuerfel, farben: o.farben ?? REGELN.farben,
+        spieler_auto: () => T.auto, einsteigen: w => { T.auto = w; },
+        frei: () => (T.Q && T.Q.gewahrsam ? 'gewahrsam' : T.Q && T.Q.drin ? 'drin' : (T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt) || (T.TX && T.TX.fahrt) ? 'fahrgast' : null) });
+      W.melde_an('autoklau', 'folgen', T.AK); W.melde_an('autoklau_vor', 'stadt', T.AK.vor_system()); T.AK.verbinde(W);
+    }
+    // AUSBAU-B Ende
+    // AUSBAU-B Anfang (Spur B, B7 Schaden, Unfälle, Werkstatt, Auftrag 2026-11-29-0533-ausbau-b): wie schaden_probe.js – nur mit dem Kern (M.SC); Zustand am Auto des Spielers (T.auto)
+    if (V && hat('schaden') && M.SC) {
+      const kat = new Map(((D.k3typ && D.k3typ.fahrzeuge) || []).map(f => [f.id, f.masse_kg]));
+      T.SC = new M.SC.Schaden({ verkehr: V, polizei: T.P || null, polizeiwagen: T.PW || null, geld: G, werkstaetten: (D.k3p2 && D.k3p2.werkstaetten) || [], spieler_auto: () => T.auto, sichtbar: sicht,
+        besitzer: a => (T.AK ? T.AK.wagen.find(w => w.geist === a) || null : null), masse: w => (w && w.modell ? kat.get(w.modell) : null) || null });
+      W.melde_an('schaden', 'folgen', T.SC); T.SC.verbinde(W);
+    }
+    // AUSBAU-B Ende
+    // AUSBAU-B Anfang (Spur B, B8 Autohändler, Garage, Tuning, Auftrag 2026-11-29-0647-ausbau-b): wie autohaendler_probe.js – nur mit dem Kern (M.AH), Autoklau (T.AK) und den Daten D.k3ah
+    // ohne Daten (D.k3ah fehlt, z. B. Gamedesign-Probe) ein Händler ohne Angebot – die Reihe der Systeme bleibt wie in der Probe (k3-gesamt G1)
+    if (V && T.AK && hat('autohaendler') && M.AH) {
+      T.AH = new M.AH.Autohaendler({ autoklau: T.AK, verkehr: V, geld: G, daten: D.k3ah || {}, parken: (D.k3v && D.k3v.netz && D.k3v.netz.parken) || [], spieler_auto: () => T.auto, farben: o.farben ?? REGELN.farben,
+        frei: () => T.AK.frei(), offen: id => { const s = T.Be && T.Be.S && T.Be.S.get(id); return !s || s.stand === 'offen'; } });
+      W.melde_an('autohaendler', 'folgen', T.AH); T.AH.verbinde(W);
+    }
+    // AUSBAU-B Ende
+    // AUSBAU-B Anfang (Spur B, B9 Straßenrennen bei Nacht, Auftrag 2026-11-29-0754-ausbau-b): wie rennen_probe.js – nur mit dem Kern (M.RN) und den Daten D.k3rn
+    if (V && hat('rennen') && M.RN) {
+      T.RN = new M.RN.Rennen({ verkehr: V, geld: G, polizei: T.P || null, daten: D.k3rn || { treffs: [] }, parken: (D.k3v && D.k3v.netz && D.k3v.netz.parken) || [], v3: M.V3, sichtbar: sicht,
+        spieler_auto: () => T.auto, an_start: (w, x, y, a) => { w.x = x; w.y = y; w.a = a; w.v = 0; W.spieler.x = x; W.spieler.y = y; },
+        frei: () => (T.Q && T.Q.gewahrsam ? 'gewahrsam' : T.Q && T.Q.drin ? 'drin' : (T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt) || (T.TX && T.TX.fahrt) ? 'fahrgast' : null) });
+      W.melde_an('rennen', 'folgen', T.RN); T.RN.verbinde(W);
+    }
+    // AUSBAU-B Ende
     if (o.messen !== false) { T.mess = new Messen(T); W.melde_an('messen', 'folgen', T.mess); }
     return T;
   }
@@ -249,7 +296,10 @@
         // Geister: Wagen, die ein Kern führt, die nicht mehr im Verkehr sind
         const da = new Set(V.autos), st = new Map(), ref = (k, a) => { if (a && !da.has(a)) { const n = (this.stale.get(k) || 0) + 1; st.set(k, n); if (n === this.R.geist_runden + 1) this.geister++; } };
         if (T.O) for (const b of T.O.busse) ref('b' + b.id, b.a); if (T.S) for (const b of T.S.busse) ref('s' + b.id, b.a);
-        if (T.TX) for (const x of T.TX.taxis) if (x.zustand !== 'weg') ref('t' + x.id, x.a); if (T.Lw) for (const g of T.Lw.wagen) ref('l' + g.nr, g.a); this.stale = st; }
+        if (T.TX) for (const x of T.TX.taxis) if (x.zustand !== 'weg') ref('t' + x.id, x.a); if (T.Lw) for (const g of T.Lw.wagen) ref('l' + g.nr, g.a);
+        // AUSBAU-B (B5): auch die Wagen der Polizeiwagen
+        if (T.PW) for (const x of T.PW.wagen.values()) ref('p' + x.u.id, x.a);
+        this.stale = st; }
       // Geldmenge je Spielstunde und je Spielmonat
       const t = W.uhr.t, h = Math.floor(t / 3600), mo = Math.floor(t / this.R.monat_s);
       if (T.G && h !== this.stunde) { this.stunde = h; const g = this.geld(); this.geld_h.push({ h, summe: g.summe }); if (this.geld_h.length > this.R.geld_stunden) this.geld_h.shift();

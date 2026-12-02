@@ -393,10 +393,13 @@ try {
   const c = (() => { const S = szene('L1-H03', 86400 + 12 * 3600, 92, { ohne: true }); for (let k = 0; k < 30 * 60; k++) S.W.schritt(); return hashZ(S.O.zustand()); })();
   const d = (() => { const S = szene('L1-H03', 86400 + 12 * 3600, 92); for (let k = 0; k < 30 * 60; k++) S.W.schritt(); return hashZ(S.O.zustand()); })();
   if (c !== d) f.push('ÖPNV I mit Mitfahren (ohne Fahrt) anders: ' + c + ' ≠ ' + d);
+  // AUSBAU-B Anfang: verkehr.js darf Spur B ändern („verkehr.js ja“, 27.11.); ihr geprüfter Stand steht als Prüfsumme in test/k3-stand-b.json (Wahl W4)
+  const STAND_B = JSON.parse(fs.readFileSync(path.join(ROOT, 'test/k3-stand-b.json'), 'utf8'));
+  // AUSBAU-B Ende
   const sha = x => crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, x))).digest('hex');
   // oepnv.js: seit Lauf 17 (b0d6ad6, Platz und Sicht der Zielspur beim Spurwechsel; vorher Lauf 15, 091c419, Puffer am Endhalt beim Einsetzen und nach dem Abräumen; vorher Lauf 14, 2ec33e4, Befund G-3; Lauf 13, 6e985d7) gegen diesen Stand
   for (const x of ['src/k3/oepnv.js', 'src/k3/verkehr.js', 'src/k3/geld.js', 'src/k3/fahren.js', 'src/k3/fuss.js', 'src/k3/fundament.js', 'tools/welt_motor.html']) {
-    let alt = ''; try { alt = cp.execSync('git -C ' + ROOT + ' show ' + (x === 'src/k3/oepnv.js' ? 'b0d6ad6' : 'a993412') + ':' + x + ' | sha1sum', { encoding: 'utf8' }).split(' ')[0]; } catch (e) { alt = '?'; }
+    let alt = ''; try { alt = STAND_B[x] ? STAND_B[x].sha1 : cp.execSync('git -C ' + ROOT + ' show ' + (x === 'src/k3/oepnv.js' ? 'b0d6ad6' : 'a993412') + ':' + x + ' | sha1sum', { encoding: 'utf8' }).split(' ')[0]; } catch (e) { alt = '?'; }
     if (alt !== sha(x)) f.push(x + ' geändert');
   }
   pruef(PRUEF[9], !f.length, f.length ? f : ['Prüfsumme zweimal ' + (a && a.summe) + ' (mit Fahrt); ÖPNV I ohne Fahrt gleich; oepnv.js, verkehr.js, geld.js, fahren.js, fuss.js, fundament.js, welt_motor.html unverändert (a993412)']);

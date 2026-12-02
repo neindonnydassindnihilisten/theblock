@@ -1,0 +1,41 @@
+=== Prüfung Wagentypen im Verkehr B2 (test/k3-wagentypen.cjs) ===
+  ✔ W1 Auswahl des Modells (Klasse, Zone, Tageszeit, Häufigkeit, Ausschluss, Länge) – Punkte auf Spuren: 1500, Zone falsch 0, Modell falsch 0 | 4536 Fälle (18 Viertel × 24 Uhrzeiten × 9 Klassen, Längengrenzen um 3 und 13 Uhr), 3240000 Würfe: nicht erlaubt 0, Anteil daneben 0, nie gewürfelt 0, Ersatz „normal“ in 72 Fällen; 55 von 55 Modellen gesehen
+  ✔ W2 Langlauf: Modelle in der Stadt – 20 Läufe zu 5 min: 1929 Wagen, 51 Modelle; Klassen normal 38 %, chef 20 %, arm 11 %, arbeiter 9 %, taxi 8 %, zweirad 5 %, besonders 4 %, gehoben 3 %, gross 2 %; besonders 3.9 %; außerhalb Zone/Zeit 0, im Blick 0, Zusammenstöße 0
+  ✔ W3 Lange Modelle, Ausparken, Platz beim Erzeugen – 49 lange Wagen (alle auf großen Straßen, Ziele groß, auch unterwegs), 273 ausgeparkt (alle bis 5 m), Platz beim Erzeugen frei, Heck auf der Spur; 189 ohne Ziel, in kleine 0
+  ✔ W4 Tempo: Höchsttempo und Fahrstil – arm 0.838 (Soll 0.848), normal 0.981 (Soll 0.975), gehoben 1.033 (Soll 1.039), chef 1.115 (Soll 1.123), arbeiter 0.936 (Soll 0.933), gross 0.857 (Soll 0.855), taxi 0.981 (Soll 0.975), zweirad 0.981 (Soll 0.982), besonders 0.894 (Soll 0.890); langsame Modelle fahren ihr Höchsttempo, keiner schneller
+  ✔ W5 Parkverbot deckt das längste Modell – eigene Rechnung: 86 Plätze überstrichen (7.5 m überall, 12 m auf großen Straßen; mit Zugabe 153), Kern sperrt 123 (fehlt 0, zu streng 0)
+  ✔ W6 Gleichlauf und Daten der Probe – zwei Läufe gleich (14 Autos), Probe trägt die Daten der Wagentypen
+Gegenproben (31), unveränderter Kern im selben Modus: ROT: „“ (leer – richtig)
+  ✔ T01 Häufigkeit egal (alle Modelle gleich oft) – rot: W1
+  ✔ T02 Zonen egal – rot: W1,W2
+  ✔ T03 Tageszeit egal – rot: W1,W2
+  ✔ T04 Tag-Modelle nicht am frühen Morgen – rot: W1
+  ✔ T05 Nacht erst ab 22 Uhr – rot: W1
+  ✔ T06 Länge nicht begrenzt – rot: W1,W3
+  ✔ T07 kein Ersatz aus „normal“ – rot: W1
+  ✗ T08 Linienbus nicht ausgeschlossen – lädt nicht
+  ✔ T10 Länge 1 m zu lang – rot: W1,W2
+  ✔ T11 Höchsttempo in km/h statt m/s – rot: W1,W4
+  ✔ T12 Fahrstil ungedämpft – rot: W4
+  ✔ T13 Fahrstil kommt nicht an – rot: W4
+  ✔ T14 Höchsttempo nicht beim Fahren – rot: W4
+  ✔ T15 Anteil „besonders“ fehlt – rot: W2
+  ✔ T16 Anteil „besonders“ doppelt – rot: W2
+  ✔ T17 lange Modelle auch auf kleinen Straßen – rot: W3
+  ✔ T18 Ausparken ohne Längengrenze – rot: W3
+  ✔ T19 Sicht und Platz mit der Länge der Klasse – rot: W2,W3
+  ✗ T20 Platz beim Erzeugen für 4,5 m – bleibt grün
+  ✔ T22 Parkverbot ohne das längste Modell – rot: W5
+  ✔ T23 Parkverbot des längsten Modells ohne Bögen – rot: W5
+  ✔ T24 längstes Modell 8,5 m gerechnet – rot: W5
+  ✔ T25 Zone vom ersten Viertel statt vom Ort – rot: W1
+  ✔ T27 Modell nicht im Wagen – rot: W2
+  ✔ T28 Parkverbot des längsten Modells auch auf kleinen Straßen – rot: W5
+  ✔ T29 Fahrstil mit Dämpfung 0,4 (Fehlervariante m01 des zweiten Prüfers B1e/B2) – rot: W4
+  ✔ T30 Nacht nur bis 5 Uhr (m02) – rot: W1
+  ✔ T31 Zone aus einem 200-m-Raster (m04) – rot: W1,W2
+  ✔ T32 lange Wagen ohne Ziel in jede Ausfahrt (Befund 7) – rot: W3
+  ✔ T33 lange Wagen parken ein (Befund 9) – rot: W3
+  ✔ T34 Heck beim Entstehen im Knoten erlaubt (Befund 10) – rot: W3
+ERGEBNIS: 5 von 6 Prüfungen, Gegenproben 29 von 31 rot (NICHT rot: T08 Linienbus nicht ausgeschlossen; T20 Platz beim Erzeugen für 4,5 m)
+ENDE rc=1

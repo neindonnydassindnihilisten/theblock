@@ -1,0 +1,14 @@
+Ausgangswert: src/k3/rennen.js fehlt
+  ✗ R1 Treffpunkte – Kern fehlt
+  ✗ R2 Start – Kern fehlt
+  ✗ R3 Strecke – Kern fehlt
+  ✗ R4 Gegner – Kern fehlt
+  ✗ R5 Tore – Kern fehlt
+  ✗ R6 Sieg und Niederlage – Kern fehlt
+  ✗ R7 Abbruch – Kern fehlt
+  ✗ R8 Verkehr – Kern fehlt
+  ✗ R9 Szene – Kern fehlt
+  ✗ R10 Gleichlauf – Kern fehlt
+  ✗ R11 Langlauf – Kern fehlt
+  ✗ R12 Unberührt – Kern fehlt
+ERGEBNIS: 0 von 12 Prüfungen – Kern fehlt

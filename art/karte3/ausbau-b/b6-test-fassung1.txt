@@ -1,0 +1,83 @@
+=== Prüfung Autoklau B6 (test/k3-autoklau.cjs) ===
+  ✔ K1 Aufbrechen eines geparkten Autos – saat 31: Platz B341 – im Wagen nach 3.00 s · saat 32: Platz B342 – im Wagen nach 3.00 s · saat 33: Platz B339 – im Wagen nach 3.00 s
+  ✔ K2 Abbruch beim Aufbrechen – Abbruch bei 2.8 m, kein Abbruch bei 2.1 m, Platz bleibt fest, Tat bleibt, zweiter Versuch geht
+  ✔ K3 Fahrer herausziehen – saat 51: Wagen 9 (4.4 m) nach 1.50 s, rollt 0.00 m, Fahrer 6.2 m · saat 52: Wagen 11 (4.4 m) nach 1.50 s, rollt 0.00 m, Fahrer 6.1 m · saat 53: Wagen 8 (4.4 m) nach 1.50 s, rollt 0.00 m, Fahrer 6.1 m
+  ✔ K4 Nicht klaubar – Bus → nicht_klaubar · Taxi → nicht_klaubar · Lieferwagen → nicht_klaubar · Polizei → nicht_klaubar · Einsatz → nicht_klaubar · Zweirad → nicht_klaubar · gross → nicht_klaubar · 6,2 m → nicht_klaubar · fährt 1,3 m/s → zu_schnell · 0,9 m/s geht
+  ✔ K5 Reichweite – 1.4 m: geparkt geht, Verkehr geht · 1.7 m: geparkt nichts, Verkehr nichts
+  ✔ K6 Zeugen und Polizei sehen es – saat 81: 2 Zeugen · saat 82: 1 Zeugen · saat 83: 0 Zeugen · park Streife 17 m: Stufe 1 · park Streife 45 m: Stufe 0 · raub Streife 23 m: Stufe 1 · raub Streife 40 m: Stufe 0
+  ✔ K7 Beschreibung mit dem Auto – saat 93: Meldung mit auto G1/1, Kleidung k0 · danach gesucht: erkannt · saat 96: Meldung mit auto G1/6, Kleidung k0 · danach gesucht: erkannt
+  ✔ K8 Besitzer zeigt an, Sachfahndung – 12 Anzeigen nach 41, 152, 141, 206, 171, 171, 164, 219, 55, 117, 170, 187 Spielminuten · vor der Anzeige: 20 m, nicht erkannt · 26.4 m → Stufe 1 · Lücke 60 s eingehalten · lackiert: nicht erkannt · 36.8 m → Stufe 1 · 45.2 m → Stufe 0 · nachts 30.0 m → Stufe 0 · nachts 21.6 m → Stufe 1 · 26.4 m hinter einer Wand (Prüfnetz) → Stufe 0 · in Gewahrsam: nicht erkannt
+  ✔ K9 Alarmanlage – Anteil 14.6 % über 20916 Platz-Tage, 1731 Plätze wechseln von Tag zu Tag
+  ✔ K10 Stehengelassener Wagen ist Hindernis – saat 121: Folgewagen steht 3.3 m dahinter · saat 122: Folgewagen steht 3.3 m dahinter · saat 125: halb auf der Spur – Folgewagen hält, kein Entstehen darauf · saat 126: halb auf der Spur – Folgewagen hält, kein Entstehen darauf · am Bordstein: Folgewagen fährt vorbei (52 m in 8 s) · gefahrener Wagen: kein Hindernis
+  ✔ K11 Aufräumen stehengelassener Wagen – fort bei 260 m außer Sicht, nicht bei 240 m und nicht im Blick bei 400 m · fünf Wagen: im Blick 5, außer Sicht 4 (der älteste ging)
+  ✔ K12 Gleichlauf ohne Versuch – Streife im Verkehr (Bahnhof): 3832511915 = 3832511915 · Markt (alles zusammen, Messwerte): 2706345980 = 2706345980
+  ✔ K13 Gesperrt – im Auto → im_auto · Gewahrsam → gewahrsam · drinnen → drin · während eines Vorgangs → laeuft · nichts in Reichweite → nichts
+  ✔ K14 Spielstart und Langlauf – Spielstart: geht · 47 Versuche, 47 geklaut, Stöße 0, Überlappen 0
+  ✔ K15 Opfer – saat 181: Fahrer geht 5.4 m in 3 s, kein Zeuge seiner selbst · saat 182: Fahrer geht 5.4 m in 3 s, kein Zeuge seiner selbst · saat 183: Fahrer geht 5.4 m in 3 s, kein Zeuge seiner selbst
+  ✔ K16 Unberührt – npc.js, npc2.js, polizei.js, polizei2.js, fuss.js, fahren.js, Motor unverändert; verkehr.js, polizeiwagen.js, verkehrsleute.js wie test/k3-stand-b.json
+ERGEBNIS: 16 von 16 Prüfungen
+Gegenproben (62), unveränderter Kern: ROT: „“ (leer – richtig)
+  ✔ M01 Reichweite 2,5 statt 1,5 m – rot: K5
+  ✔ M02 Abbruch erst ab 4 statt 2,5 m – rot: K2
+  ✔ M03 Aufbrechen 2 statt 3 s – rot: K1
+  ✔ M04 Herausziehen 1 statt 1,5 s – rot: K3
+  ✔ M05 kein Abbruch beim Weggehen – rot: K2
+  ✔ M06 Umriss des geparkten Autos 2,5 statt 1,7 m breit – rot: K5
+  ✔ M07 bis 2 statt 1 m/s – rot: K4
+  ✔ M08 bis 7 statt 6 m – rot: K4
+  ✔ M09 Zweirad und Lkw klaubar – rot: K4
+  ✔ M10 Wagen der Kerne (typ) klaubar – rot: K4
+  ✔ M11 Einsatzwagen klaubar – rot: K4
+  ✔ M12 Platz nach dem Aufbrechen nicht gesperrt – rot: K1
+  ✔ M13 Platz nach dem Wegfahren nie frei – rot: K1
+  ✔ M14 Platz erst 10 statt 3 m weg frei – rot: K1
+  ✔ M15 Aufbruch ohne Ereignis – rot: K1,K6
+  ✔ M16 Aufbruch sichtbar bis 50 statt 25 m – rot: K6
+  ✔ M17 Raub sichtbar bis 50 statt 30 m – rot: K6
+  ✔ M18 Raub zählt 1 statt 2 Punkte – rot: K6
+  ✔ M19 Punkte der Polizei nicht an der Instanz – rot: K6
+  ✔ M20 Arten nicht eingetragen (gesamt.js) – rot: K6
+  ✔ M21 Wagen beim Herausziehen nicht gehalten – rot: K3
+  ✔ M22 Halt 6 statt 0,6 m vor der Nase – rot: K3
+  ✔ M23 Fahrer ist nicht das Opfer – rot: K3,K15
+  ✔ M24 Fahrer meldet nicht – rot: K3
+  ✔ M25 Fahrer nur bis 2 m (sonst fern) – rot: K3
+  ✔ M27 Länge 4,0 statt der des Wagens – rot: K3
+  ✔ M28 Farbe nicht nach Nummer – rot: K3
+  ✔ M29 eigener Wagen an der Nase statt an der Mitte – rot: K3
+  ✔ M30 Alarm 50 statt 15 % – rot: K9
+  ✔ M31 Alarm nicht je Tag – rot: K9
+  ✔ M32 kein Alarm-Ereignis – rot: K9
+  ✔ M33 Alarm 60 statt 30 s – rot: K9
+  ✔ M34 Anzeige immer nach 30 Spielminuten – rot: K8
+  ✔ M35 Anzeige ab 10 statt 30 Spielminuten – rot: K8
+  ✔ M36 keine Anzeige – rot: K8
+  ✔ M37 gesucht auch ohne Anzeige – rot: K8
+  ✔ M38 erkennt bis 50 statt 40 m – rot: K8
+  ✔ M39 nachts nicht kürzer – rot: K8
+  ✔ M40 sieht durch Wände – rot: K8
+  ✔ M41 Lücke 10 statt 60 s – rot: K8
+  ✔ M42 lackiert weiter gesucht – rot: K8
+  ✔ M43 erkannt, aber nicht gemeldet – rot: K8
+  ✔ M44 in Gewahrsam erkannt – rot: K8
+  ✔ M45 Meldung eines Zeugen macht den Wagen nicht gesucht – rot: K7
+  ✔ M46 Tat kennt das Auto nicht – rot: K7
+  ✔ M47 Nummer/Farbe nie gemerkt – rot: K7,K8
+  ✔ M48 stehengelassene Wagen kein Hindernis – rot: K10,K14
+  ✔ M49 auch der gefahrene Wagen ist ein Hindernis – rot: K10
+  ✔ M50 Kreise r 2,5 statt 0,7 m – rot: K10
+  ✗ M51 Kreise r 0,3 statt 0,7 m – bleibt grün
+  ✔ M52 Verkehr: Hindernisse nirgends geprüft (verkehr.js) – rot: K10,K14
+  ✔ M53 Verkehr: Spurwechsel neben ein Hindernis (verkehr.js) – rot: K14
+  ✔ M54 Verkehr: Entstehen auf einem Hindernis (verkehr.js) – rot: K10
+  ✔ M55 fort auch im Blick – rot: K11
+  ✔ M56 fort ab 150 statt 250 m – rot: K11
+  ✔ M57 höchstens 8 statt 4 – rot: K11
+  ✔ M58 der jüngste statt des ältesten geht – rot: K11
+  ✔ M59 Platz beim Fortnehmen nicht frei – rot: K11
+  ✔ M60 aus dem Auto heraus – rot: K13
+  ✔ M61 gesperrt (Gewahrsam, drinnen) ignoriert – rot: K13
+  ✔ M62 zwei Vorgänge zugleich – rot: K13
+  ✔ M63 Gesamtwelt ohne Autoklau – rot: K1,K3
+ERGEBNIS: 16 von 16 Prüfungen, Gegenproben 61 von 62 rot (NICHT rot: M51 Kreise r 0,3 statt 0,7 m)
+RC=1

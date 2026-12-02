@@ -1,0 +1,12 @@
+=== Prüfung Taxi (test/k3-taxi.cjs) ===
+  ✔ T1 Winken – frei in Sicht 80 m kommt ({"m":82,"s":12.4}), hält am Platz bis 40 m; besetzt nein; 118 m ja / 122 m nein; außer Sicht nein; im Auto nein; Anteil frei {"taxis":600,"frei":0.602}; nächster freier Platz; zweimal winken/anrufen nein; 50 km/h ohne harte Bremsung; vorbei (Runde 1493 m) nach 400-m-Grenze
+  ✔ T2 Anruf – 3,1 m nein / 2,9 m ja; {"erschien_m":207,"anfahrt_m":394,"ankunft_s":80.8} außer Sicht, Platz bis 40 m an der Zelle; am Rand: 60.5; 30 Zellen: {"n":18,"max_m":428}
+  ✔ T3 Stand – 4 Taxis an 2 Ständen (je 2 Plätze nebeneinander, bis 70 m am Halt, nie im Halteverbot, leer für andere gesperrt); Losfahren nur mit Lücke; 5,1 m nein / 4,9 m ja; nachgerückt nach 10 echten s (nach Vorspulen 0.5 s), im Blick nie
+  ✔ T4 Echt mitfahren – Spieler in der Mitte des Taxis, kein Sprung über 3 m, Ziel {"id":"V0","platz":"B1514","eigen_m":1073} im Viertel, raus auf der Gehwegseite; alle 19 Viertel: Platz im Viertel, nicht an der Kreuzung; unerreichbares Ziel: Taxi bleibt am Stand
+  ✔ T5 Preis – Preis {"m":1070,"soll":500,"ist":500,"s":175} = 3 DM + 1,93 DM/km am eigenen Weg; schwarz zuerst; Kasse = Preis; Geld gleich; 21:59/22:00 und 5:59/6:00 beidseitig
+  ✔ T6 Vorspulen – Uhr = eigener Weg ÷ (0,7 × Tempo) ±2 Spielsekunden, Preis nach eigenem Weg, Verkehr geräumt, raus am Ziel: [["V7",902,"64 Spielmin",4.7],["V14",1451,"97 Spielmin",5.7],["T2",824,"57 Spielmin",4.5]]; unterwegs gefahren + Rest; Fahndung 1 nein
+  ✔ T7 Aussteigen unterwegs – schnell nein; langsam ja, zahlt den Zähler {"m":799,"pf":450,"abgelehnt_bei":2.85}; neben dem Taxi; Taxi frei, Zielplatz frei
+  ✔ T8 Fahndung und Sperren – Stufe 2: kein Einsteigen, Winken, Anruf (Grund „fahndung“; ohne Fahndung gehen sie); Stufe 1: einsteigen ja, vorspulen nein; aus Bus/Auto nein; zweimal nein; unter 3,00 DM kein Losfahren
+  ✔ T9 Geld, Plätze, Warten – zu wenig Geld: nichts abgebucht, offen + Ereignis; verloren: Zähler bezahlt; gewunken wartet 60.1 s, am Ziel 20 s; Marken = stehende Taxis
+  ✔ T10 Gleichlauf, unberührt – Probelauf zweimal 547151997; Verkehr ohne Handlung gleich; oepnv.js, mitfahren.js, verkehr.js, geld.js, fahren.js, fuss.js, fundament.js, welt_motor.html unverändert (3f05514)
+ERGEBNIS: 10 von 10 Prüfungen

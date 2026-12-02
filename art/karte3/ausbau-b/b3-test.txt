@@ -1,0 +1,86 @@
+=== Prüfung Verkehrsdynamik B3 (test/k3-dynamik.cjs) ===
+  ✔ D1 Vorbeifahren am stehenden Bus über die Gegenspur – hielt bei 11.2 s, vorbei bei 19.6 s, neben dem Bus 3.00 m seitlich und höchstens 19 km/h, keine Berührung
+  ✔ D2 Vorbeifahren mit Gegenverkehr – dicht (alle 5 s): ausgeschert nie, vorbei nie, Berührungen 0, harte Bremsungen 0 | locker (alle 22 s): ausgeschert 65.6 s, vorbei 71.9 s, Berührungen 0, harte Bremsungen 0 | (c) Gegenverkehr taucht während des Vorbeifahrens auf: Berührungen 0
+  ✔ D3 Kein Vorbeifahren in der Schlange, an der Haltelinie, vor der Kreuzung – schlange: ausgeschert nie | linie: ausgeschert nie | kreuzung: ausgeschert nie | schlange_mitte: ausgeschert nie | halt24: ausgeschert nie | kurz: ausgeschert nie | lkw: ausgeschert nie | schlange10: ausgeschert nie | luecke: ausgeschert nie
+  ✔ D4 Vorbeifahren über die Nachbarspur derselben Richtung – über die Nachbarspur vorbei bei 17.5 s, keine Berührung
+  ✔ D5 Einsatzwagen: Wagen vor ihm fahren rechts ran, er fährt vorbei – alle 4 Wagen fuhren rechts ran (neben ihm höchstens 1.2 m/s), überholt nach 34.0 s, Einsatzwagen höchstens 0.80 m links, keine Berührung
+  ✔ D6 Einsatzwagen an der Kreuzung: Vorrang auch bei Rot, Querverkehr wartet – an der Linie 16.7 s, über die Kreuzung 23.4 s, Querverkehr 30 Wagen (Freigaben ohne Einsatzwagen 14, während er kam 0), keine Berührung, einsatz_rot 1
+  ✔ D7 Fahrstile: Anteile, Abstand, Anfahren, Ungeduld – normal 21/58/21 % | chef 9/49/42 % | arm 29/62/10 % | gross 41/59/0 % | vorsichtig: Abstand 20.28 m (Soll 20.28), auf 8 m/s in 6.9 s | normal: Abstand 16.77 m (Soll 16.77), auf 8 m/s in 5.9 s | forsch: Abstand 13.26 m (Soll 13.26), auf 8 m/s in 4.6 s | Ungeduld vorsichtig (ab 35 s): fährt ab 59.75 m Abstand, danach ab 52.75 m | Ungeduld normal (ab 25 s): fährt ab 59.75 m Abstand, danach ab 52.75 m | Ungeduld forsch (ab 15 s): fährt ab 59.75 m Abstand, danach ab 52.75 m | nach 20 s {"vorsichtig":59.75,"normal":59.75,"forsch":52.75}, nach 30 s {"vorsichtig":59.75,"normal":52.75,"forsch":52.75}
+  ✔ D8 Stau an der Ampel bildet sich und löst sich – Abfluss 6 Wagen in 20 s Grün | Zufluss 20 Wagen: Schlange bis 4, alle durch 78 s nach dem letzten | Kreuzung frei hinter einem Stehenden: im Bogen gestanden 0 Schritte
+  ✔ D9 Dichte nach Uhrzeit (San Andreas popcycle) – Ist/Soll: Bahnhof 3 Uhr 14.5/15.0, Bahnhof 8 Uhr 17.5/18.2, Bahnhof 13 Uhr 15.6/16.2, Bahnhof 17 Uhr 17.0/17.4, Bahnhof 22 Uhr 14.5/15.0, Markt 3 Uhr 10.5/11.0, Markt 8 Uhr 12.7/13.4, Markt 13 Uhr 11.1/11.8, Markt 17 Uhr 12.3/12.8, Markt 22 Uhr 10.4/11.0 (Soll aus popcycle; nachts kaum weniger Autos – so die Daten von San Andreas)
+  ✔ D10 Vorbeifahren: Sonderfälle (zwei hintereinander, Gasse/Kreisel/Bahn, getrennte Fahrbahn, Kurve, Gegenverkehr am Bus, Einmündung, Fenster, Zeitbedarf) – (a) zwei hinter dem Bus: vorbei 2, zugleich 0, Auffahren 0 | (b) einspurig: nie vorbei | (b) kreisel: nie vorbei | (b) tram: nie vorbei | (c) Gegenspur 8 m: nie vorbei | (d) Bus in der Kurve: nie vorbei | (e) Gegenverkehr am Bus höchstens 21 km/h | (e) Gegenverkehr an der Panne höchstens 48 km/h | (f1) nicht vorbei | (f2) nicht vorbei | (g) Bus der Gegenrichtung daneben: wartet, vorbei: aus | (h) Gegenverkehr 13 m/s: ausgeschert ab 132 m (Soll 131.99) | (i) Gegenverkehr beim Ausscheren: Berührungen 0 | (j) einer nach dem anderen: wartet | (k) zwei auf einer Spur: wartet | (l) Gegenverkehr vor der Kreuzung: nah wartet, fern aus
+  ✔ D11 Einsatzwagen: Platz rechts, Vorfahrtstraße, Kreuzung frei, Vorrang über zwei Linien – (a) zwei Spuren: Platz machten 1, Berührungen 0 | (a2) rechts frei, von hinten einer: Berührungen 0 | (b) Geparkte rechts: Platz rechts höchstens 0.35 m, gestreift 0 | (c) Vorfahrtstraße: über die Kreuzung 3.8 s nach dem Ankommen, Berührungen 0 | (c2) Vorfahrt genommen: ja | (d) Kreuzung frei: im Bogen 0 Schritte | (e) zwei Linien vor der Kreuzung: neue Freigaben während er kam 0 (ohne ihn 14)
+  ✔ D12 Pulk: Tempo, Platz in der Ausfahrt, nur aus derselben Spur – (a) Vordermann kriecht: Folger fährt ein bei Heck 10.4 m | (b) Bus im Pulk, Ausfahrt voll: Pkw im Bogen 0 Schritte | (c) Vordermann aus der Nachbarspur: Folger fährt ein bei Heck 12.9 m | (d) Pulk: aus derselben Spur ja, aus der Nachbarspur G4 | (e) zwei im Pulk hinter dem Bus: zweiter im Bogen 0 Schritte
+  ✔ D13 Vordermann im Nachbarbogen nur, wenn er vor einem ist – bei 19,7 m: Vordermann keiner, bei 5 m: die Bahn (Abstand -3.1 m)
+Gegenproben (69), unveränderter Kern: ROT: „“ (leer – richtig)
+  ✔ V01 nie vorbeifahren (Stand vor B3a) – rot: D1,D2,D4
+  ✔ V02 Gegenverkehr nicht geprüft – rot: D2
+  ✔ V03 Anfahrt des Gegenverkehrs nicht gerechnet – rot: D10
+  ✔ V06 auch über die Kreuzung vorbei – rot: D3
+  ✔ V04 auch in der Schlange vorbei – rot: D3
+  ✔ V05 auch an der Haltelinie vorbei – rot: D3
+  ✔ V07 Standzeit des Stehenden egal – rot: D3
+  ✔ V08 schnell vorbei – rot: D1
+  ✔ V09 nur halb auf die Gegenspur – rot: D1
+  ✔ V10 zurück, bevor das Heck vorbei ist – rot: D1
+  ✔ V11 Gegenverkehr sieht den Vorbeifahrenden nicht – rot: D2
+  ✔ V12 Nachbarspur nicht genutzt – rot: D4
+  ✔ V13 Reihenfolge auf der Spur nicht nachgeführt – rot: D2
+  ✔ V14 der Stehende bleibt Vordermann – rot: D1
+  ✔ V15 Lücke egal – rot: D3
+  ✔ V16 Rest 0 s – rot: D10
+  ✔ V17 Gleiten 0,5 s – rot: D10
+  ✔ V18 Zuschlag 0 m – rot: D10
+  ✔ V19 zwei zugleich – rot: D10
+  ✔ V20 auch in Gasse, Kreisel, Bahn – rot: D10
+  ✔ V21 Einmündung nicht geprüft – rot: D10
+  ✔ V22 Wartende in der Einmündung nicht gesehen – rot: D10
+  ✔ V23 Gegenspur beliebig weit – rot: D10
+  ✔ V24 Entgegenkommende im Vorbeifahren egal – rot: D10
+  ✔ V25 Gegenverkehr sieht erst spät – rot: D10
+  ✔ V26 Linie 23,1 m – rot: D3
+  ✔ V27 Schlange nur bei 3 m – rot: D3
+  ✔ V28 Fenster ohne Länge des Entgegenkommenden – rot: D10
+  ✔ V29 Kurven egal – rot: D10
+  ✔ V30 Gegenverkehr am Bus schnell – rot: D10
+  ✔ V31 auch an Pannen langsam – rot: D10
+  ✔ V32 Gegenverkehr aus dem Bogen davor nicht gesehen – rot: D10
+  ✔ V33 kein Abbruch beim Ausscheren – rot: D10
+  ✔ V34 Überholer gilt als Vordermann (Auffahren) – rot: D1,D5,D10
+  ✔ Z01 niemand macht Platz – rot: D5
+  ✔ Z02 nur 0,5 m nach rechts – rot: D5
+  ✔ Z03 Einsatzwagen hält bei Rot wie alle – rot: D6
+  ✔ Z04 kein Vorrang am Knoten (G14 fehlt) – rot: D6
+  ✔ Z05 Fahrt bei Rot als normales Rot gezählt – rot: D6
+  ✔ Z06 Einsatzwagen sieht Stehende als Vordermann – rot: D5
+  ✔ Z09 links nur 0,4 m – rot: D5
+  ✔ Z10 erst 30 m danach zurück – rot: D5
+  ✔ Z11 Vorrang nur an der Ampel (G8 gilt) – rot: D11
+  ✔ Z12 Kreuzung frei gilt nicht für ihn – rot: D11
+  ✔ Z13 Platz rechts nicht geprüft – rot: D11
+  ✔ Z14 Geparkte nicht gesehen – rot: D11
+  ✔ Z15 Nachbarspur nicht gesehen – rot: D11
+  ✔ Z16 hält, auch wenn der Platz nicht reicht – rot: D11
+  ✔ Z17 Vorrang nur auf der letzten Linie – rot: D11
+  ✔ Z18 Ausweichende sind für die Nachbarspur unsichtbar – rot: D11
+  ✔ Z07 Einsatzwagen weicht nicht nach links aus – rot: D5
+  ✔ Z08 Reihenfolge auf der Spur des Einsatzwagens nicht nachgeführt – rot: D5
+  ✔ F01 Fahrstil ohne Wirkung – rot: D7
+  ✔ F02 Anteile für alle Klassen gleich – rot: D7
+  ✔ F03 Kern-Wagen mit Zufallsstil – rot: D7
+  ✔ F04 forsch mit langer Zeitlücke – rot: D7
+  ✔ F05 kein Pulk an der Ampel (Stand vor B3d) – rot: D8
+  ✔ F07 forsch erst ab 25 s ungeduldig – rot: D7
+  ✔ F08 vorsichtig schon ab 25 s ungeduldig – rot: D7
+  ✔ F09 Ungeduld für alle ab 25 s (Stand vor B3c) – rot: D7
+  ✔ F10 Ungeduld ohne Wirkung – rot: D7
+  ✔ F06 Pulk auch hinter Stehenden – rot: D8
+  ✔ F11 Anfahren vorsichtig 1,35 / forsch 1,45 – rot: D7
+  ✔ F12 forsch ab 15,9 s ungeduldig – rot: D7
+  ✔ F13 Pulk schon ab 0,31 m/s – rot: D12
+  ✔ F14 Pulk ohne Platz in der Ausfahrt – rot: D12
+  ✔ F15 Pulk aus jeder Spur – rot: D12
+  ✔ F16 Pulk-Platz ohne Bogen – rot: D12
+  ✔ B01 Nachbarbogen: auch wer hinter mir ist, gilt als Vordermann – rot: D13
+ERGEBNIS: 13 von 13 Prüfungen, Gegenproben 69 von 69 rot
+rc=0

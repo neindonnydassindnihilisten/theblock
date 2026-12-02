@@ -1,0 +1,8 @@
+=== Prüfung Wagentypen im Verkehr B2 (test/k3-wagentypen.cjs) ===
+  ✗ W1 Auswahl des Modells (Klasse, Zone, Tageszeit, Häufigkeit, Ausschluss, Länge) – Kern fehlt oder lädt nicht (Cannot find module '/home/claude/theblock/src/k3/wagentypen.js')
+  ✗ W2 Langlauf: Modelle in der Stadt – Kern fehlt oder lädt nicht (Cannot find module '/home/claude/theblock/src/k3/wagentypen.js')
+  ✗ W3 Lange Modelle, Ausparken, Platz beim Erzeugen – Kern fehlt oder lädt nicht (Cannot find module '/home/claude/theblock/src/k3/wagentypen.js')
+  ✗ W4 Tempo: Höchsttempo und Fahrstil – Kern fehlt oder lädt nicht (Cannot find module '/home/claude/theblock/src/k3/wagentypen.js')
+  ✗ W5 Parkverbot deckt das längste Modell – Kern fehlt oder lädt nicht (Cannot find module '/home/claude/theblock/src/k3/wagentypen.js')
+  ✗ W6 Gleichlauf und Daten der Probe – Kern fehlt oder lädt nicht (Cannot find module '/home/claude/theblock/src/k3/wagentypen.js')
+ERGEBNIS: 0 von 6 Prüfungen – Kern fehlt

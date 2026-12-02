@@ -1,0 +1,53 @@
+{
+ "hinweis": "Spur B (Ausbau-Läufe 27.–28.11.2026) darf src/k3/verkehr.js ändern (Antwort des Projektinhabers: „verkehr.js ja, fahren.js nein“). Die Prüfungen ÖPNV, Straßenbahn, Taxi, Mitfahren und Gesamt vergleichen die Dateien hier mit der Prüfsumme hier statt mit ihrem alten Commit; jede Änderung an ihnen muss hier bewusst eingetragen werden (Wahl W4, docs/plan/wahlen-b.md). Als Prüfsumme, nicht als Commit: flache Klone haben alte Commits nicht (F78).",
+ "src/k3/verkehr.js": {
+  "sha1": "8f4fe4a2a9618b0c434815ab71fffc2000ff0e84",
+  "seit": "Lauf 13, B1h (B1g ohne Rückschritt: B1f rechnet mit dem Anfahren des Vorderen und dem eigenen, Puffer gegen Stehende, hinter der Nase bleiben; B1g-Zonen nur auf der Strecke) – test/k3-nebenspur.cjs N15, test/k3-gegenrichtung.cjs G20, G21",
+  "paket": "B1a Fassung 2, B1b, B1c, B1d; dazu B1e (Linien hinter dem Wagen nach Länge statt fest vier, Vortritt nur bei G13, Regel 18 nicht an Rot, stehendes Taxi zählt beim Streifen); Vortritt bei G12 nur, wenn der Sperrende im Nachbarbogen ist; B2 Wagentypen (Modell, Länge, Höchsttempo, Fahrstil in neu(); platzFrei mit Länge; Parkverbot auch für das längste Modell auf großen Straßen; Blase fragt die Wagentypen); Behebung zweiter Prüfer B1e/B2 (lange Wagen ohne Ziel nur in große Straßen, kein Parkziel über 5 m, Heck beim Entstehen auf der Spur); B3 Verkehrsdynamik: Vorbeifahren an Stehenden (Nachbarspur oder Gegenspur), Einsatzfahrten mit Vorrang (rechts ran, G14, einsatz_rot), Fahrstile je Wagen (Zeitlücke, Anfahren, Ungeduld), Abfluss im Pulk an der Ampel (G4/G5/G12 für Folger); Heck beim Entstehen genau auf der Spur (ohne 2 m Zugabe); Behebung zweiter Prüfer B3 (rechts ran nur mit Platz, Pulk nur mit Platz in der Ausfahrt, kein falsches Auffahren beim Überholen, G14 über zwei Linien, Kurven, Einmündung, Gegenverkehr jenseits der Kreuzung, § 20 Gegenverkehr am Bus langsam, Abbruch beim Ausscheren); Vordermann im Nachbarbogen nur, wenn er mit der Nase vor einem ist (Ladetest B3); B5 (Lauf 7): wer dem Einsatzwagen Platz macht und nicht vor ihm ist, sperrt ihm den Freiraum des Knotens (G12) nicht; Platz machen endet erst, wenn sein Heck vorbei ist; der Einsatzwagen bleibt links versetzt, solange er neben einem ist, der ihm Platz macht – auch mit der Nase im Bogen; sein Heck ist mit versetzt; nach dem zweiten Prüfer B5: der Einsatzwagen fährt bei Rot höchstens 30 km/h in den Knoten (StVO § 35 Abs. 8, D15); macht der Erste der Spur ihm Platz, fragt der Einsatzwagen neben ihm um die Freigabe (D14); B6 (Lauf 8): platzFrei und der Spurwechsel prüfen die Hindernisse (stehengelassene Autos, Spieler) auf der Spur (hindernisAuf); B9 (Lauf 9): die Blase setzt auf gesperrten Richtungen (V.gesperrt, Strecke eines Rennens) keine neuen Wagen; B1f (Lauf 10): lange Wagen (über 6 m) neben der Nachbarspur an Knicken – der Hintere bremst so wenig, wie es reicht, damit sich die Kästen bis 4 s nicht berühren (steht er, der Vordere); B1g: Gegenrichtung am Knick (GG, ggLage, ggZone, gegenspur; B3a fährt nicht an einem Wartenden vorbei)"
+ },
+ "src/k3/taxi.js": {
+  "sha1": "a242d57fbe54ac8483e04b6a5e48b37189afaff7",
+  "seit": "Lauf 5, B1e",
+  "paket": "B1e: Taxi wählt keinen Platz im Parkverbot des Verkehrs (eine markierte Stelle, AUSBAU-B)"
+ },
+ "src/k3/lieferwagen.js": {
+  "sha1": "4de88dca3b1ab6b9f614f9fe434c6ae4edef0cb7",
+  "seit": "Lauf 5, B1e",
+  "paket": "B1e: Lieferwagen wählt keinen Platz im Parkverbot des Verkehrs (eine markierte Stelle, AUSBAU-B)"
+ },
+ "src/k3/wagentypen.js": {
+  "sha1": "b608be232fef51e01e44a16601829b904fd5d928",
+  "seit": "Lauf 5, B2",
+  "paket": "B2: neuer Kern Wagentypen (Modell nach Klasse, Zone, Tageszeit, Häufigkeit)"
+ },
+ "src/k3/verkehrsleute.js": {
+  "sha1": "7b926423c1cf7f7d3c7f3540df17b126202d50c6",
+  "seit": "Lauf 6, B4 nach dem zweiten Prüfer",
+  "paket": "B4: neuer Kern Verkehr ↔ Leute (Erkennen: hupen, sirene, raser, beinahe, unfall, angefahren; Reagieren über die Schnittstelle von NPC I, npc.js unverändert)"
+ },
+ "src/k3/polizeiwagen.js": {
+  "sha1": "c4f7f67dcc2ef58ec537631fbe1482e14566663e",
+  "seit": "Lauf 7, B5 Fassung 2 (nach dem zweiten Prüfer)",
+  "paket": "B5: neuer Kern Polizeiwagen (Einheiten von Polizei I nah als Wagen im Verkehr, B5b Unfall-Meldung); polizei.js und polizei2.js unverändert"
+ },
+ "src/k3/autoklau.js": {
+  "sha1": "d919de6642a6e4cbacba747dda28a81ceff06bf5",
+  "seit": "Lauf 9, B8",
+  "paket": "B6: neuer Kern Autos klauen (aufbrechen, Fahrer herausziehen, Besitzer, Zeugen, Sachfahndung; Arten über eintragen() in die Tabelle von NPC I); B8 (Lauf 9): aufnehmen() für eigene Wagen, aufraeumen() nimmt eigene nie fort und zählt sie bei max_wagen nicht"
+ },
+ "src/k3/schaden.js": {
+  "sha1": "cad3b48344b07a210440d3d82a2eb973621f5fdb",
+  "seit": "Lauf 9, B8",
+  "paket": "B7: neuer Kern Schaden, Unfälle, Werkstatt (Zustand je Wagen, Unfallwagen, Wrack, Taten unfall_person und fahrerflucht, Reparatur); B8 (Lauf 9): Panzer (Tuning) am eigenen Wagen – Schaden × (1 − 0,22 je Stufe), Masse × (1 + 0,12 je Stufe) (Fassung 2: ab Stufe 2 hält der Panzer 35 % je weitere Stufe mehr aus)"
+ },
+ "src/k3/autohaendler.js": {
+  "sha1": "0c7505ff52d471be46d6d22afb2e3182ec7be827",
+  "seit": "Lauf 9, B8",
+  "paket": "B8 Autohändler, Garage, Tuning (Kern der Spur, Fassung 2)"
+ },
+ "src/k3/rennen.js": {
+  "sha1": "acd5bc0ebe67cfd4479024e4f23cdcb802ed8fb6",
+  "seit": "Lauf 9, B9",
+  "paket": "B9 Straßenrennen bei Nacht (Kern der Spur)"
+ }
+}

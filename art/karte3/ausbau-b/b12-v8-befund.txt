@@ -1,0 +1,13 @@
+# Befund Lauf 12 (29.11.2026, 20:26–20:30): B1g macht k3-verkehr-b1 V8 (Linksabbieger und Heck langer Wagen) rot
+# Stand: verkehr.js wie bb1cd21 (B1g Fassung 2). In Lauf 10 (b10g-verkehr-b1.txt, vor B1g) 15/15; Lauf 11 hat k3-verkehr-b1 nach B1g nicht zu Ende laufen lassen (b11-verkehr-b1.txt nur Kopfzeile).
+
+## Mit B1g (aktueller Kern, node test/k3-verkehr-b1.cjs --ohne-gegenproben, 542 s)
+  ✗ V8 Linksabbieger und Heck langer Wagen – 3 von 3802 Szenen mit Zusammenstoß (eigene Kästen): 18.1 m normal 1/395, 18.1 m langsam 1/395, 18.1 m weg 1/395 – z. B. 18.1 m normal, Bogen 2074 gegen 2077 (rechts, Knoten 319 rvl), Anfahrt 0.5 m; 18.1 m langsam, Bogen 2074 gegen 2077 (rechts, Knoten 319 rvl), Anfahrt 20 m; 18.1 m weg, Bogen 2074 gegen 2077 (rechts, Knoten 319 rvl), Anfahrt 0.5 m | 37 Szenen, in denen ein Wagen nach 45 s nicht durch ist: 12 m normal, Bogen 960 gegen 968, Anfahrt 0.5 m: X nach 45 s nicht durch; 12 m normal, Bogen 1689 gegen 1687, Anfahrt 20 m: AX nach 45 s nicht durch; 12 m langsam, Bogen 1689 gegen 1687, Anfahrt 20 m: AX nach 45 s nicht durch; 12 m halt, Bogen 1689 gegen 1687, Anfahrt 20 m: AX nach 45 s nicht durch | 3802 Szenen an 94 von 3732 Paaren, in 1784 kam der Linksabbieger, als das Heck noch vor dem Konfliktpunkt lag: Zusammenstöße 3, vom Kern falsch gezählt 0, nicht gezählt 0, hängt 37 | nicht gewertet: schwenkt über den Wartenden 442 (B1d), gegenseitige Sperre an der Gasse 61 (B3)
+
+## Ohne B1g (Kopie des Kerns mit GG.min_l = Infinity, --nur V8)
+  ✔ V8 Linksabbieger und Heck langer Wagen – 3802 Szenen an 94 von 3732 Paaren, in 1784 kam der Linksabbieger, als das Heck noch vor dem Konfliktpunkt lag: Zusammenstöße 0, vom Kern falsch gezählt 0, nicht gezählt 0, hängt 0 | nicht gewertet: schwenkt über den Wartenden 572 (B1d), gegenseitige Sperre an der Gasse 41 (B3)
+
+## Lesart
+- Zusammenstöße: mit B1g 3 (alle Bogen 2074 gegen 2077, Knoten 319, 18,1-m-Wagen), ohne B1g 0.
+- Szenen, in denen ein Wagen nach 45 s nicht durch ist: mit B1g 37 (12-m-Wagen, u. a. Bogen 960/968 und 1689/1687), ohne B1g 0 – die Forderung „nichts darf für immer hängen“ ist in diesen Szenen nicht erfüllt.
+- Nicht behoben in Lauf 12 (W64).

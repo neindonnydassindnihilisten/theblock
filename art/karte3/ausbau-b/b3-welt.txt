@@ -1,0 +1,8 @@
+Datei: der-block-karte3-probe-b.html
+  Bus-Halt: 6 Pannen, vorbeigefahren (Kern) 5, eigene Sicht 1, Zusammenstöße 0
+  Ampel: 2 Einsatzwagen, rechts ran 1 Wagen, Einsatz bei Rot 1, Zusammenstöße 0
+B3 WELT: ok
+rc=0
+Datei: der-block-karte3-probe-gamedesign.html
+Gegenprobe (ohne B3): rot – richtig: Probe Verkehrsdynamik (Knöpfe) fehlt · der Verkehr des Motors hat kein Vorbeifahren (Kern B3 fehlt) · Sprungpunkt fehlt: Test: Verkehr B – Autos fahren am haltenden Bus vorbei
+rc=0

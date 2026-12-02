@@ -1,0 +1,106 @@
+// THE BLOCK – Gegenproben der Prüfung Autoklau (B6): je Zeile eine verfälschte Stelle im Kern; [Name, Datei, von, nach, Prüfungen, die rot werden müssen].
+// Eine Regel oder Zahl je Zeile (Anhang E, Regel 1); „von“ muss genau einmal in der Datei stehen. Der Vergleichslauf mit dem unveränderten Kern läuft im selben Modus (F73).
+module.exports = [
+  // Reichweite, Dauer, Abbruch
+  ['M01 Reichweite 2,5 statt 1,5 m', 'autoklau.js', 'griff_m: 1.5,', 'griff_m: 2.5,', 'K5'],
+  ['M02 Abbruch erst ab 4 statt 2,5 m', 'autoklau.js', 'bleib_m: 2.5,', 'bleib_m: 4,', 'K2'],
+  ['M03 Aufbrechen 2 statt 3 s', 'autoklau.js', 'aufbruch_s: 3,', 'aufbruch_s: 2,', 'K1'],
+  ['M04 Herausziehen 1 statt 1,5 s', 'autoklau.js', 'raus_s: 1.5,', 'raus_s: 1,', 'K3'],
+  ['M05 kein Abbruch beim Weggehen', 'autoklau.js', 'if (d > R.bleib_m || drin ||', 'if (drin ||', 'K2'],
+  ['M06 Umriss des geparkten Autos 2,5 statt 1,7 m breit', 'autoklau.js', 'park_L: 4.3, park_B: 1.7,', 'park_L: 4.3, park_B: 2.5,', 'K5'],
+  // was klaubar ist
+  ['M07 bis 2 statt 1 m/s', 'autoklau.js', 'v_max: 1.0,', 'v_max: 2.0,', 'K4'],
+  ['M08 bis 7 statt 6 m', 'autoklau.js', 'laenge_max: 6.0,', 'laenge_max: 7.0,', 'K4'],
+  ['M09 Zweirad und Lkw klaubar', 'autoklau.js', "klassen: ['arm', 'normal', 'gehoben', 'chef', 'arbeiter']", "klassen: ['arm', 'normal', 'gehoben', 'chef', 'arbeiter', 'zweirad', 'gross']", 'K4'],
+  ['M10 Wagen der Kerne (typ) klaubar', 'autoklau.js', 'klaubar(a) { return !a.typ && !a.einsatz &&', 'klaubar(a) { return !a.einsatz &&', 'K4'],
+  ['M11 Einsatzwagen klaubar', 'autoklau.js', 'klaubar(a) { return !a.typ && !a.einsatz &&', 'klaubar(a) { return !a.typ &&', 'K4'],
+  // Platz
+  ['M12 Platz nach dem Aufbrechen nicht gesperrt', 'autoklau.js', 'V.belegt.set(p.id, MARKE);', '', 'K1'],
+  ['M13 Platz nach dem Wegfahren nie frei', 'autoklau.js', '{ if (V.belegt.get(id) === MARKE) V.belegt.delete(id); this.sperre.delete(id); } }', '{ this.sperre.delete(id); } }', 'K1,K10'],
+  ['M14 Platz erst 10 statt 3 m weg frei', 'autoklau.js', 'frei_m: 3,', 'frei_m: 10,', 'K1'],
+  // Taten und Zeugen
+  ['M15 Aufbruch ohne Ereignis', 'autoklau.js', "taten = [this.melde('auto_aufbruch', p.x, p.y, ARTEN.auto_aufbruch.hoeren, 10, { platz: p.id })];", 'taten = [-1];', 'K1,K6'],
+  ['M16 Aufbruch sichtbar bis 50 statt 25 m', 'autoklau.js', 'auto_aufbruch: { hoeren: 8, sehen: 25,', 'auto_aufbruch: { hoeren: 8, sehen: 50,', 'K6'],
+  ['M17 Raub sichtbar bis 50 statt 30 m', 'autoklau.js', 'auto_raub: { hoeren: 15, sehen: 30,', 'auto_raub: { hoeren: 15, sehen: 50,', 'K6'],
+  ['M18 Raub zählt 1 statt 2 Punkte', 'autoklau.js', 'auto_raub: 2, auto_gesucht: 1', 'auto_raub: 1, auto_gesucht: 1', 'K6'],
+  ['M19 Punkte der Polizei nicht an der Instanz', 'autoklau.js', 'if (this.P) this.P.R = Object.assign({}, this.P.R, { schwere: Object.assign({}, this.P.R.schwere, SCHWERE) });', '', 'K6'],
+  ['M20 Arten nicht eingetragen (gesamt.js)', 'gesamt.js', "if (M.AK && M.N3 && hat('autoklau')) M.AK.eintragen(M.N3.ARTEN);", '', 'K6'],
+  // Fahrer
+  ['M21 Wagen beim Herausziehen nicht gehalten', 'autoklau.js', "if (G && G.art === 'verkehr' && V.autos.includes(G.a))", 'if (false)', 'K3'],
+  ['M22 Halt 6 statt 0,6 m vor der Nase', 'autoklau.js', 'halt_vor_m: 0.6,', 'halt_vor_m: 6,', 'K3'],
+  ['M23 Fahrer meldet immer (ohne Gesetzestreue)', 'autoklau.js', 'if (!schweigt && this.zufall.zahl() < pr.gesetz / 100) {', 'if (true) {', 'K15'],
+  ['M23b Fahrer meldet nie', 'autoklau.js', 'if (!schweigt && this.zufall.zahl() < pr.gesetz / 100) {', 'if (false) {', 'K15'],
+  ['M23c Geflohener zeigt nicht an', 'autoklau.js', "this.N.starte(m, 'fliehen', 2, [k.x, k.y], 0); w.anzeige_t = this.anzeige(t); } }", "this.N.starte(m, 'fliehen', 2, [k.x, k.y], 0); } }", 'K15'],
+  ['M24 Fahrer meldet nicht bei der Polizei', 'autoklau.js', "this.melde('zeuge_will_melden', q.x, q.y, 0, 60, { ereignis: G.taten[0], art: 'auto_raub', nr: m.nr, beschreibung: true });", '', 'K3,K15'],
+  ['M25 Fahrer nur bis 2 m (sonst fern)', 'autoklau.js', 'fahrer_m: 8,', 'fahrer_m: 2,', 'K3'],
+  // M26 gestrichen (Fassung 1, LB14): ohne N.starte(… 'melden') geht der Fahrer trotzdem mit 1,8 m/s – Polizei I führt jeden Melder zur Zelle; die Zeile bleibt, damit NPC I ihn nicht anders reagieren lässt
+  // eigener Wagen
+  ['M27 Länge 4,0 statt der des Wagens', 'autoklau.js', 'l: a.l, b: breite(a.l), farbe: a.nr % this.farben', 'l: 4.0, b: breite(a.l), farbe: a.nr % this.farben', 'K3'],
+  ['M28 Farbe nicht nach Nummer', 'autoklau.js', 'farbe: a.nr % this.farben, herkunft', 'farbe: (a.nr + 1) % this.farben, herkunft', 'K3'],
+  ['M29 eigener Wagen an der Nase statt an der Mitte', 'autoklau.js', 'const a = G.a, k = V.koerper(a);', 'const a = G.a, k0 = V.koerper(a), k = Object.assign({}, k0, { x: k0.x + Math.cos(k0.a) * a.l / 2, y: k0.y + Math.sin(k0.a) * a.l / 2 });', 'K3'],
+  // Alarm
+  ['M30 Alarm 50 statt 15 %', 'autoklau.js', 'alarm: 0.15,', 'alarm: 0.5,', 'K9'],
+  ['M31 Alarm nicht je Tag', 'autoklau.js', "return this.wuerfel('alarm', p.id, tag) < this.R.alarm;", "return this.wuerfel('alarm', p.id) < this.R.alarm;", 'K9'],
+  ['M32 kein Alarm', 'autoklau.js', 'const al = this.alarm(p, this.welt.uhr.tag);', 'const al = false;', 'K9'],
+  ['M32b Alarm nur einmal zu hören', 'autoklau.js', 'alarm_takt_s: 5,', 'alarm_takt_s: 50,', 'K9'],
+  ['M32c Polizei bemerkt den Alarm bis 30 statt 20 m', 'autoklau.js', 'alarm_polizei_m: 20,', 'alarm_polizei_m: 30,', 'K9'],
+  ['M32d Polizei bemerkt den Alarm nie', 'autoklau.js', 'if (Math.hypot(q.x - A.x, q.y - A.y) <= R.alarm_polizei_m) {', 'if (false) {', 'K9'],
+  ['M32e Alarm ist ein Verbrechen (Zeugen)', 'autoklau.js', "auto_alarm: { hoeren: 40, sehen: 25, schwere: 1, klasse: 'laerm' }", "auto_alarm: { hoeren: 40, sehen: 25, schwere: 1, klasse: 'verbrechen' }", 'K9'],
+  ['M32f Alarm hörbar 4 statt 40 m', 'autoklau.js', "auto_alarm: { hoeren: 40,", "auto_alarm: { hoeren: 4,", 'K9'],
+  ['M32g Alarm als zweite Tat', 'autoklau.js', 'if (al) { this.alarme.push({ x: p.x, y: p.y, tat: taten[0],', "if (al) { taten.push(this.melde('auto_aufbruch', p.x, p.y, 8, 10, {})); this.alarme.push({ x: p.x, y: p.y, tat: taten[0],", 'K9'],
+  ['M33 Alarm 60 statt 30 s', 'autoklau.js', 'alarm_s: 30,', 'alarm_s: 60,', 'K9'],
+  // Besitzer, Sachfahndung
+  ['M34 Anzeige immer nach 30 Spielminuten', 'autoklau.js', 'this.R.anzeige_min[0] + this.zufall.zahl() * (this.R.anzeige_min[1] - this.R.anzeige_min[0])', 'this.R.anzeige_min[0]', 'K8'],
+  ['M35 Anzeige ab 10 statt 30 Spielminuten', 'autoklau.js', 'anzeige_min: [30, 240],', 'anzeige_min: [10, 240],', 'K8'],
+  ['M36 keine Anzeige', 'autoklau.js', 'if (w.anzeige_t !== null && t >= w.anzeige_t)', 'if (false)', 'K8'],
+  ['M37 gesucht auch ohne Anzeige', 'autoklau.js', 'if (!w || !this.wagen.includes(w) || !w.gesucht ||', 'if (!w || !this.wagen.includes(w) ||', 'K8'],
+  ['M38 erkennt 4 m weiter als Polizei I', 'autoklau.js', 'weite = P.R.erkennen_m * (', 'weite = (P.R.erkennen_m + 4) * (', 'K8'],
+  ['M39 nachts 0,75 statt 0,6', 'autoklau.js', '? P.R.nacht : 1);', '? 0.75 : 1);', 'K8'],
+  ['M39b laufende Fahndung mit dem Auto: zweite Tat', 'autoklau.js', 'if (Fa.stufe && Fa.beschreibung && Fa.beschreibung.auto === w.merkmal) return;', '', 'K8'],
+  ['M39c Lücke nie gemerkt', 'autoklau.js', 'w.erkannt = this.runde; this.z.erkannt++;', 'this.z.erkannt++;', 'K8'],
+  ['M39d Raub-Wagen sofort gesucht', 'autoklau.js', "herkunft: 'verkehr', modell: a.modell || null,\n          t, taten: G.taten, merkmal: null, gesucht: false,", "herkunft: 'verkehr', modell: a.modell || null,\n          t, taten: G.taten, merkmal: null, gesucht: true,", 'K8'],
+  ['M39e Sachfahndung gibt 3 Punkte', 'autoklau.js', 'auto_raub: 2, auto_gesucht: 1', 'auto_raub: 2, auto_gesucht: 3', 'K8'],
+  ['M40 sieht durch Wände', 'autoklau.js', '|| !P.frei(q.x, q.y, sp.x, sp.y)) continue;', ') continue;', 'K8'],
+  ['M41 Lücke 10 statt 60 s', 'autoklau.js', 'luecke_s: 60,', 'luecke_s: 10,', 'K8'],
+  ['M42 lackiert weiter gesucht', 'autoklau.js', 'const mk = P.merkmale(); if (mk.auto !== w.merkmal) return;', 'const mk = P.merkmale();', 'K8'],
+  ['M43 erkannt, aber nicht gemeldet', 'autoklau.js', "if (!T.gemeldet) P.meldung(T, 'polizei', true, u.id);", '', 'K8'],
+  ['M44 in Gewahrsam erkannt', 'autoklau.js', 'w.merkmal === null || this.frei()) return;', 'w.merkmal === null) return;', 'K8'],
+  ['M45 Meldung eines Zeugen macht den Wagen nicht gesucht', 'autoklau.js', 'for (const w of this.wagen) if (w.taten.includes(d.tat)) w.gesucht = true;', '', 'K7'],
+  ['M46 Tat kennt das Auto nicht', 'autoklau.js', 'if (T && !T.gemeldet && this.sieht_einsteigen(k)) T.merkmale = Object.assign({}, T.merkmale, { auto: w.merkmal });', '', 'K7'],
+  ['M46b Tat kennt das Auto, auch wenn keiner das Einsteigen sah', 'autoklau.js', 'if (T && !T.gemeldet && this.sieht_einsteigen(k))', 'if (T && !T.gemeldet)', 'K7'],
+  ['M47 Nummer/Farbe nie gemerkt', 'autoklau.js', 'if (w.merkmal === null) { w.merkmal = this.P ? this.P.merkmale().auto : w.id;', 'if (false) { w.merkmal = this.P ? this.P.merkmale().auto : w.id;', 'K7,K8'],
+  // Hindernisse
+  ['M48 stehengelassene Wagen kein Hindernis', 'autoklau.js', 'for (const w of this.wagen) { if (w === drin || w.geist) continue; const c = Math.cos(w.a)', 'for (const w of []) { if (w === drin || w.geist) continue; const c = Math.cos(w.a)', 'K10'],
+  ['M49 auch der gefahrene Wagen ist ein Hindernis', 'autoklau.js', 'for (const w of this.wagen) { if (w === drin || w.geist) continue; const c = Math.cos(w.a)', 'for (const w of this.wagen) { if (w.geist) continue; const c = Math.cos(w.a)', 'K10'],
+  ['M50 Kreise r 2,5 statt 0,7 m', 'autoklau.js', 'hind_r: 0.7,', 'hind_r: 2.5,', 'K10'],
+  ['M51 Kreise r 0,3 statt 0,7 m', 'autoklau.js', 'hind_r: 0.7,', 'hind_r: 0.3,', 'K10'],
+  ['M52 Verkehr: Hindernisse nirgends geprüft (verkehr.js)', 'verkehr.js', 'const H = this.hindernisse; if (!H || !H.length) return false;', 'return false;', 'K10,K14'],
+  ['M53 Verkehr: Spurwechsel neben ein Hindernis (verkehr.js)', 'verkehr.js', '!this.hindernisAuf(t, dm - a.l - 2, dm + 4 + a.v) && ', '', 'K10,K14'],
+  // Fassung 2: stehengelassen auf der Spur = stehender Wagen im Verkehr
+  ['M64 nie auf die Spur gesetzt', 'autoklau.js', 'if (w.ruhe >= R.geist_s * R.sp_runden) this.geist_setzen(w);', '', 'K10'],
+  ['M65 stehender Wagen nicht geschützt', 'autoklau.js', 'a.v = 0; a.d = a.gd; a.steht = 0; a.warten = 0; a.haengt = 0;', '', 'K10'],
+  ['M66 auf die Spur bis 3 statt 1 m daneben', 'autoklau.js', 'geist_m: 1.0,', 'geist_m: 3.0,', 'K10'],
+  ['M67 springt im Blick bis 2 statt 0,3 m', 'autoklau.js', 'geist_ruhig_m: 0.3,', 'geist_ruhig_m: 2.0,', 'K10'],
+  ['M68 Farbe des stehenden Wagens falsch', 'autoklau.js', '(++this.gnr) * 10 + (w.farbe % 10);', '(++this.gnr) * 10 + ((w.farbe + 1) % 10);', 'K10'],
+  ['M69 beim Einsteigen bleibt er im Verkehr', 'autoklau.js', 'if (w.geist) this.geist_weg(w, \'eigen\');', '', 'K10'],
+  ['M70 Bordsteinplatz unter dem Wagen nicht gesperrt', 'autoklau.js', 'for (const w of this.wagen) if (w !== jetzt_drin && !w.geist) for (const p of this.nahePlaetze(w.x, w.y)) if (Math.hypot(w.x - p.x, w.y - p.y) < R.sperre_m) this.sperre_platz(p.id, w);', '', 'K10'],
+  ['M71 Wahl: der nächste Wagen sperrt (Taxi vor dem geparkten)', 'autoklau.js', "if (!this.klaubar(a)) { if (!sonst || d < sonst.d) sonst = { d, grund: 'nicht_klaubar' }; continue; }", "if (!this.klaubar(a)) return this.nein('nicht_klaubar');", 'K4'],
+  ['M72 Abbruch, wenn der Platz belegt wird, fehlt', 'autoklau.js', " || (G.art === 'park' && V.belegt.get(G.p.id) !== 'fest')", '', 'K2'],
+  ['M73 Zustand fehlt in der Prüfsumme', 'autoklau.js', ['const z = [this.wagen.length, this.vorgang ? this.vorgang.bis : -1, this.alarme.length, this.sperre.size];', 'for (const w of this.wagen) z.push(w.x, w.y, w.anzeige_t === null ? -1 : w.anzeige_t, w.gesucht ? 1 : 0, w.geist ? 1 : 0, w.erkannt === -Infinity ? -1 : w.erkannt);'], ['const z = [];', ''], 'K12'],
+  ['M74 Zustand auch ohne Wagen', 'autoklau.js', 'if (!this.wagen.length && !this.vorgang && !this.alarme.length) return [];', '', 'K12'],
+  ['M75 Anzeige mit Math.random', 'autoklau.js', 'this.zufall.zahl() * (this.R.anzeige_min[1] - this.R.anzeige_min[0])', 'Math.random() * (this.R.anzeige_min[1] - this.R.anzeige_min[0])', 'K12'],
+  ['M76 Fahrgast nicht gesperrt (gesamt.js)', 'gesamt.js', "einsteigen: w => { T.auto = w; },\n        frei: () => (T.Q && T.Q.gewahrsam ? 'gewahrsam' : T.Q && T.Q.drin ? 'drin' : (T.MB && T.MB.fahrt) || (T.MT && T.MT.fahrt) || (T.TX && T.TX.fahrt) ? 'fahrgast'", "einsteigen: w => { T.auto = w; },\n        frei: () => (T.Q && T.Q.gewahrsam ? 'gewahrsam' : T.Q && T.Q.drin ? 'drin' : false ? 'fahrgast'", 'K13'],   // Lauf 15: mit der Zeile davor – seit B9 steht dieselbe Sperre auch bei Rennen, M76 fand seine Stelle nicht mehr
+  ['M77 Blick nur an der Mitte', 'autoklau.js', 'imBlick(w) { const c = Math.cos(w.a), s = Math.sin(w.a), n = Math.max(1, Math.ceil(w.l));', 'imBlick(w) { if (true) return this.sichtbar({ x: w.x, y: w.y }); const c = Math.cos(w.a), s = Math.sin(w.a), n = Math.max(1, Math.ceil(w.l));', 'K11'],
+  ['M54 Verkehr: Entstehen auf einem Hindernis (verkehr.js)', 'verkehr.js', '      if (this.hindernisAuf(s, d - l - 2, d + 8)) return false;\n', '', 'K10'],
+  // Aufräumen
+  ['M55 fort auch im Blick', 'autoklau.js', 'if (w !== drin && !w.besitz && Math.hypot(w.x - sp.x, w.y - sp.y) > R.weg_m && !this.imBlick(w)) this.nimm(w);', 'if (w !== drin && !w.besitz && Math.hypot(w.x - sp.x, w.y - sp.y) > R.weg_m) this.nimm(w);', 'K11'],
+  ['M56 fort ab 150 statt 250 m', 'autoklau.js', 'weg_m: 250,', 'weg_m: 150,', 'K11'],
+  ['M57 höchstens 8 statt 4', 'autoklau.js', 'max_wagen: 4,', 'max_wagen: 8,', 'K11'],
+  ['M58 der jüngste statt des ältesten geht', 'autoklau.js', 'const w = this.wagen.find(x => x !== drin && !x.besitz && !this.imBlick(x));', 'const w = [...this.wagen].reverse().find(x => x !== drin && !x.besitz && !this.imBlick(x));', 'K11'],
+  // M59 gestrichen (Fassung 2, LB14): beim Fortnehmen gibt auch die Freigabe-Schleife in schritt() den Platz frei (der Wagen ist nicht mehr in der Liste) – zwei gleichwertige Stellen
+  // gesperrt
+  ['M60 aus dem Auto heraus', 'autoklau.js', "if (this.spieler_auto()) return this.nein('im_auto');", '', 'K13'],
+  ['M61 gesperrt (Gewahrsam, drinnen) ignoriert', 'autoklau.js', 'const g = this.frei(); if (g) return this.nein(g);', '', 'K13'],
+  ['M62 zwei Vorgänge zugleich', 'autoklau.js', "if (this.vorgang) return this.nein('laeuft');", '', 'K13'],
+  ['M63 Gesamtwelt ohne Autoklau', 'gesamt.js', "if (V && F && hat('autoklau') && M.AK) {", 'if (false) {', 'K1,K3']
+];

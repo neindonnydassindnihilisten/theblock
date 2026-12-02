@@ -1,0 +1,5 @@
+rennen rc=0 dauer=48s
+autohaendler rc=0 dauer=42s
+schaden rc=0 dauer=53s
+autoklau rc=0 dauer=103s
+dynamik rc=0 dauer=53s

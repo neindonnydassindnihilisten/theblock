@@ -25,6 +25,19 @@ try {
     P3: lade('polizei'), P2: lade('polizei2'), OE: lade('oepnv'), MF: lade('mitfahren'), TX: lade('taxi'), SB: lade('strassenbahn') };
   // AUSBAU-A (Lauf 5, 28.11.2026): Arbeit und Kleinkram wie in der Probe der Spur (G1 liest ausbau_a_probe.js mit melde_an('arbeit') und melde_an('kleinkram'); war seit Paket A2 rot)
   M.AR = lade('arbeit'); M.KK = lade('kleinkram'); M.AU = lade('aufstieg'); M.IM = lade('immobilien'); M.WA = lade('ware'); M.LA = lade('labor'); M.FD = lade('fund'); M.FM = lade('flohmarkt'); M.TF = lade('telefon'); M.SU = lade('sucht'); M.RA = lade('rausch'); M.SP = lade('spielstand'); M.KU = lade('kurier');   // AUSBAU-A Lauf 18: Kurier vom Kiosk (A7a); Lauf 6: Ware (A6a); Lauf 8: Labor (A6b); Lauf 9: Fund (A8a); Lauf 10: Flohmarkt (A8b); Lauf 11: Telefon (A9)
+  // AUSBAU-B Anfang (B4, Auftrag 2026-11-28-2325-ausbau-b): Kern Verkehr ↔ Leute, wenn es ihn gibt – die Probe-Dateien der Spur B melden ihn an (G1 liest alle Probe-Dateien aus welt3.py)
+  if (fs.existsSync(path.join(DIR, 'verkehrsleute.js'))) M.VL = lade('verkehrsleute');
+  // B5 (Auftrag 2026-11-29-0112-ausbau-b): Polizeiwagen ebenso (Probe-Datei polizeiwagen_probe.js)
+  if (fs.existsSync(path.join(DIR, 'polizeiwagen.js'))) M.PW = lade('polizeiwagen');
+  // B6 (Auftrag 2026-11-29-0349-ausbau-b): Autoklau ebenso (Probe-Datei autoklau_probe.js)
+  if (fs.existsSync(path.join(DIR, 'autoklau.js'))) M.AK = lade('autoklau');
+  // B7 (Auftrag 2026-11-29-0533-ausbau-b): Schaden ebenso (Probe-Datei schaden_probe.js)
+  if (fs.existsSync(path.join(DIR, 'schaden.js'))) M.SC = lade('schaden');
+  // B8 (Auftrag 2026-11-29-0647-ausbau-b): Autohändler ebenso (Probe-Datei autohaendler_probe.js)
+  if (fs.existsSync(path.join(DIR, 'autohaendler.js'))) M.AH = lade('autohaendler');
+  // B9 (Auftrag 2026-11-29-0754-ausbau-b): Rennen ebenso (Probe-Datei rennen_probe.js)
+  if (fs.existsSync(path.join(DIR, 'rennen.js'))) M.RN = lade('rennen');
+  // AUSBAU-B Ende
   GS = lade('gesamt');
 } catch (e) { console.log('ROT: LÄDT NICHT ' + e.message); console.log('ERGEBNIS: 0 von ' + PRUEF.length + ' Prüfungen – Kern lädt nicht'); process.exit(1); }
 
@@ -367,10 +380,13 @@ function fern(mitSpieler) {
   const kurz = (o) => { const T = welt(71, 86400 + 12 * 3600, o), oo = ORT('Test: Bus – Bahnhof (Linien 2 und 3)'); Object.assign(T.W.spieler, oo); const s = []; for (let i = 0; i < 6; i++) { for (let k = 0; k < 300; k++) T.W.schritt(); s.push(T.W.pruefsumme()); } return s.join(','); };
   const a = kurz({}), b = kurz({}), c = kurz({ messen: false });
   if (a !== b) f.push('nicht wiederholbar'); if (a !== c) f.push('Messen ändert den Lauf (mit ≠ ohne)');
+  // AUSBAU-B Anfang: verkehr.js darf Spur B ändern („verkehr.js ja“, 27.11.); ihr geprüfter Stand steht als Prüfsumme in test/k3-stand-b.json (Wahl W4)
+  const STAND_B = JSON.parse(fs.readFileSync(path.join(ROOT, 'test/k3-stand-b.json'), 'utf8'));
+  // AUSBAU-B Ende
   const sha = d => crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, d))).digest('hex');
   // übrige Kerne gegen den Stand vor diesem Lauf (31329a0); was die Gesamtprüfung als Befund behoben hat, gegen den Stand nach dem Befund (SOLL.stand)
   for (const d of fs.readdirSync(path.join(ROOT, 'src/k3')).filter(x => x.endsWith('.js') && x !== 'gesamt.js').map(x => 'src/k3/' + x).concat(['tools/welt_motor.html'])) {
-    let alt = ''; try { alt = cp.execSync('git -C ' + ROOT + ' show ' + (SOLL.stand[d] || '31329a0') + ':' + d + ' | sha1sum', { encoding: 'utf8' }).split(' ')[0]; } catch (e) { alt = '?'; }
+    let alt = ''; try { alt = STAND_B[d] ? STAND_B[d].sha1 : cp.execSync('git -C ' + ROOT + ' show ' + (SOLL.stand[d] || '31329a0') + ':' + d + ' | sha1sum', { encoding: 'utf8' }).split(' ')[0]; } catch (e) { alt = '?'; }
     if (alt !== sha(d)) f.push(d + ' geändert'); }
   const ms = ALLE.ms[0]; if (!ms || ms[0] > SOLL.ms_runde) f.push('Rechenzeit ' + (ms ? ms[0].toFixed(2) : '–') + ' ms je Runde (Überfall-Szene)');
   pruef(PRUEF[9], !f.length, f.length ? f : ['Prüfsummen zweimal gleich, mit und ohne Messen gleich; übrige Kerne und Motor unverändert seit 31329a0 (' + Object.entries(SOLL.stand).map(([d, h]) => d + ' seit ' + h).join(', ') + '); Rechenzeit ' + ALLE.ms.map(x => x[0].toFixed(2)).join('/') + ' ms je Runde']);

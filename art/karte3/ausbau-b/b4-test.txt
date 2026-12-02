@@ -1,0 +1,103 @@
+=== Prüfung Verkehr ↔ Leute B4 (test/k3-verkehrsleute.cjs) ===
+  ✔ L1 Hupen und starkes Bremsen vor einem Läufer auf der Fahrbahn – bleibt: 4× gehupt, zuerst 5.9 s nach dem Halt · geht nach 4 s: 0× gehupt · Läufer hinter dem Hindernis: 0 · an Rot vor einem querenden Läufer: 0 · Läufer 9 m vor dem Wagen: Bremsen bis 9.0 m/s², Beinahe 1 · Läufer 40 m vor dem Wagen: Bremsen bis 4.5 m/s², Beinahe 0 · Bremsen vor einem Hindernis bis 9.0 m/s², Läufer 25 m vorn: Beinahe 0
+  ✔ L2 Hupen vor dem Spieler – bleibt: 3× gehupt · geht nach 3 s: 0× gehupt · hinter dem Spieler an Rot: 0 · Spieler 25 m vorn: 0 · Spieler hupt: 3 in 3 s, Ziel 21; zu Fuß nicht
+  ✔ L3 Hupen aus Ungeduld, nie in der Schlange an Rot – vorsichtig: ab 35 s Warten, 4× · normal: ab 25 s Warten, 4× · forsch: ab 15 s Warten, 4× · Panne allein 40 s: 0× gehupt · Schlange 128 s an Rot und 10 s Grün: 0× gehupt
+  ✔ L4 Sirene des Einsatzwagens – 5 Sirenen in 20 s, alle 4 s am Einsatzwagen; danach keine; Ziel nur der Läufer auf der Fahrbahn bis 30 m
+  ✔ L5 Spieler-Auto: Raser, Beinahe-Unfall, angefahren, Zusammenstoß, zu Fuß, Sprung – Raser 1/0/0 (20 m/s, 14 m/s, zu Fuß; Grenze 1,2 × 50 km/h = 16,7 m/s) · ohne Spur 1/0 (9/7 m/s), Läufer dahinter 0 · Beinahe 1 (Ziel 3) · angefahren 1; langsam 0; 0,2 m daneben 1; vor und zurück 1 · Zusammenstoß 2 (hinein, stehen, zurück, hinein nach 12 s, nach 5 s) · Rempler 3 m/s: 1 · fahrend gleich schnell 0, entgegen 1 (17.6 m/s) · quer rutschend angefahren 1 · knapp vorbei: beinahe 1, gehupt 1 · geparkt 1 · Sprung und zu Fuß: nichts
+  ✔ L6 Zusammenstoß im Verkehr – 3 Unfälle in 25 s, am Ort, mit beiden Wagen · zwei Paare: 6 · Wagen fährt Läufer an: 1 · streift Geparkten: 1
+  ✔ L7 Unfall ohne Fahndung, Meldung als eigenes Ereignis – keine Meldung an die Polizei, keine Fahndung, keine Panik aus 1400 Ereignissen; Meldungen nur als unfall_meldung
+  ✔ L8 Langlauf in der Stadt: jeder Anlass begründet, keine Flut – Leute – Markt (Streit, Gefahr) 17 Uhr, 5 echte Minuten (ab 2:30 du auf der Fahrbahn), 1 Wagen hupten: hupen/verkehr 10, Läufer 16, Wagen 18 · Bus – Bahnhof (Linien 2 und 3) 8 Uhr, 5 echte Minuten (ab 2:30 du auf der Fahrbahn), 6 Wagen hupten: hupen/verkehr 45, Läufer 24, Wagen 13
+  ✔ R1 Wahrnehmung wie NPC I – 1400 Ereignisse, 14552× wahrgenommen (400 als Ziel), keine Reaktion ohne Wahrnehmung, keine bei laufender Reaktion oder Meldung
+  ✔ R2 Anteile der Reaktionen nach Profil – beobachtet/erwartet: angefahren/hoerte:gafft 99/85, angefahren/hoerte:keine 183/196, angefahren/hoerte:schaut 261/262, angefahren/sah:flieht 43/37, angefahren/sah:gafft 86/98, angefahren/sah:hilft 87/92, angefahren/sah:keine 22/21, angefahren/sah:ruft Polizei 136/126, angefahren/sah:schaut 82/82, beinahe/hoerte:keine 392/391, beinahe/hoerte:schaut 166/167, beinahe/sah:gafft 53/46, beinahe/sah:keine 96/110, beinahe/sah:schaut 225/220, beinahe/sah:schimpft 44/41, beinahe/ziel:flieht 50/47, beinahe/ziel:keine 10/11, beinahe/ziel:schaut 68/68, beinahe/ziel:schimpft 72/73, einzel:angefahren/hoerte:gafft 126/117, einzel:angefahren/hoerte:keine 265/289, einzel:angefahren/hoerte:schaut 399/385, einzel:angefahren/sah:flieht 94/90, einzel:angefahren/sah:gafft 252/267, einzel:angefahren/sah:hilft 268/253, einzel:angefahren/sah:keine 43/52, einzel:angefahren/sah:ruft Polizei 338/338, einzel:angefahren/sah:schaut 215/209, einzel:beinahe/ziel:flieht 76/78, einzel:beinahe/ziel:keine 11/17, einzel:beinahe/ziel:schaut 92/99, einzel:beinahe/ziel:schimpft 121/106, einzel:hupen/ziel:keine 44/43, einzel:hupen/ziel:schaut 131/128, einzel:hupen/ziel:schimpft 125/129, einzel:raser/hoerte:keine 42/40, einzel:raser/hoerte:schaut 8/10, einzel:raser/sah:keine 103/109, einzel:raser/sah:schaut 116/109, einzel:raser/sah:schimpft 31/32, einzel:rempler/hoerte:keine 42/40, einzel:rempler/hoerte:schaut 8/10, einzel:rempler/sah:gafft 16/13, einzel:rempler/sah:keine 83/91, einzel:rempler/sah:schaut 128/122, einzel:rempler/sah:schimpft 23/24, einzel:sirene/hoerte:keine 18/17, einzel:sirene/hoerte:schaut 11/12, einzel:sirene/sah:keine 113/108, einzel:sirene/sah:schaut 158/163, einzel:unfall/hoerte:gafft 45/43, einzel:unfall/hoerte:keine 116/107, einzel:unfall/hoerte:schaut 132/143, einzel:unfall/sah:flieht 41/47, einzel:unfall/sah:gafft 126/142, einzel:unfall/sah:hilft 78/71, einzel:unfall/sah:keine 24/28, einzel:unfall/sah:ruft Polizei 121/109, einzel:unfall/sah:schaut 117/110, hupen/hoerte:keine 774/766, hupen/hoerte:schaut 127/135, hupen/sah:keine 228/222, hupen/sah:schaut 68/74, hupen/ziel:keine 24/29, hupen/ziel:schaut 98/86, hupen/ziel:schimpft 78/85, raser/hoerte:keine 366/366, raser/hoerte:schaut 91/91, raser/sah:keine 211/198, raser/sah:schaut 192/198, raser/sah:schimpft 49/56, rempler/hoerte:keine 361/367, rempler/hoerte:schaut 98/92, rempler/sah:gafft 32/30, rempler/sah:keine 214/209, rempler/sah:schaut 268/279, rempler/sah:schimpft 57/53, sirene/hoerte:keine 3722/3714, sirene/hoerte:schaut 2468/2476, sirene/sah:keine 262/257, sirene/sah:schaut 381/386, unfall/hoerte:gafft 219/238, unfall/hoerte:keine 579/547, unfall/hoerte:schaut 716/729, unfall/sah:flieht 60/68, unfall/sah:gafft 214/193, unfall/sah:hilft 88/94, unfall/sah:keine 41/39, unfall/sah:ruft Polizei 150/144, unfall/sah:schaut 141/156
+  ✔ R3 Helfen geht hin, Polizei rufen geht weg, Opfer liegt, Dauer der Reaktionen – Dauer schimpft 3.1–5.7 s (26), schaut 2.2–4.0 s (17), flieht 8.1–13.5 s (15), gafft 18.7–36.7 s (5), liegt 20.0–20.0 s (10); 161 von 174 Helfern nach 10 s am Ort oder 2 m näher, 284 von 285 Meldern auf dem Weg zur Zelle oder am Telefon; 4 Meldungen zu 4 Unfällen (je höchstens eine, an einer Zelle); 200 Opfer liegen; Verhalten wie angezeigt: stehend 6929 (ohne Ausnahme), gehend 700 von 713; an der Zelle telefonierten je Unfall 4, Meldungen 1; Opfer auf dem Übergang 0.04 m bewegt, danach 1.3 m/s
+  ✔ R4 Schimpfen nach dem Ausweichen – 300 Ausweichende: danach reagierten 284 (erwartet 283.6), schon währenddessen 0; 14 Läufer wichen dem Spieler aus (Beinahe-Unfall), danach reagierten 13 (erwartet 13.2), keiner schon während des Ausweichens
+  ✔ R5 Rang und Melder – Fliehender (Schwere 3) und Melder der Polizei reagieren nicht auf Hupen, Beinahe, Unfall; 15 Angehupte nehmen eine Bedrohung neben sich als Zeugen wahr (nicht beschäftigt)
+  ✔ R6 Gleichlauf: liest nur, wiederholbar – ohne Kern = Kern stumm (Verkehr, NPC I, Läufer gleich nach 300 s am Bahnhof, du auf der Fahrbahn); mit Kern zweimal gleich (3344227812)
+  ✔ R7 Unberührt: npc.js, fuss.js, verkehr.js, polizei.js, fahren.js, Motor – npc.js, fuss.js, polizei.js, npc2.js, fahren.js, Motor wie 2aed1bf; verkehr.js wie test/k3-stand-b.json
+ERGEBNIS: 15 von 15 Prüfungen
+Gegenproben (83), unveränderter Kern: ROT: „“ (leer – richtig)
+  ✔ E01 nie vor einem Läufer hupen – rot: L1
+  ✔ E02 vor dem Läufer schon nach 3 s – rot: L1
+  ✔ E03 Läufer bis 30 m vor dem Wagen – rot: L1
+  ✔ E04 alle 5 s wieder – rot: L1,L2,L3
+  ✔ E05 vor dem Spieler schon nach 2 s – rot: L2
+  ✔ E06 Spieler hupt ohne Grenze – rot: L2
+  ✔ E07 Ziel beim Hupen ohne Kegel – rot: L2
+  ✔ E08 Ungeduld ohne Fahrstil (alle 25 s) – rot: L3
+  ✔ E09 Ungeduld zählt auch an Rot – rot: L3
+  ✔ E37 Ungeduld mit dem Warten des Verkehrs (mit Rotzeit) – rot: L3
+  ✔ E38 an Rot vor einem Läufer hupen – rot: L1
+  ✔ E39 an Rot vor dem Spieler hupen – rot: L2
+  ✔ E40 vor dem Spieler bis 30 m – rot: L2
+  ✔ E41 Ziel des Spieler-Hupens bis 40 m – rot: L2
+  ✔ E10 Ungeduld ohne stehenden Vordermann – rot: L3
+  ✔ E11 nie vor dem Spieler hupen – rot: L2
+  ✔ E12 Stehen ab 2 m/s – rot: L1,L2
+  ✔ E13 Sirene alle 2 s – rot: L4
+  ✔ E14 Sirene an jedem Wagen – rot: L4
+  ✔ E49 Sirene ohne Ziele – rot: L4
+  ✔ E50 Ziele der Sirene bis 200 m – rot: L4
+  ✔ E51 Ziele der Sirene auch auf dem Gehweg – rot: L4
+  ✔ E15 Raser schon ab dem Tempo der Straße – rot: L5
+  ✔ E42 ohne Spur erst ab 10 m/s – rot: L5
+  ✔ E43 Läufer hinter dem Wagen zählen als Raser – rot: L5
+  ✔ E44 Beinahe je Läufer ohne Sperre – rot: L5
+  ✔ E45 Rempler wie Zusammenstoß – rot: L5
+  ✔ E46 Tempo nur längs des Wagens – rot: L5
+  ✔ E47 Zusammenstoß nach eigenem Tempo statt Unterschied – rot: L5
+  ✔ E48 stehendes Taxi kein Wagen – rot: L5
+  ✔ E16 Raser bis 10 m neben der Bahn – rot: L5
+  ✔ E17 Raser jede Runde – rot: L5
+  ✔ E18 Beinahe ab 3 m/s – rot: L5
+  ✔ E19 Beinahe bis 1,5 m – rot: L5
+  ✔ E20 Beinahe schon beim Herankommen – rot: L5
+  ✔ E21 Beinahe gleich nach dem Treffer – rot: L5
+  ✔ E22 Körper ohne Breite – rot: L5
+  ✔ E23 angefahren auch im Schritttempo – rot: L5
+  ✔ E24 angefahren bei jedem neuen Kontakt – rot: L5
+  ✔ E25 Zusammenstoß alle 3 s – rot: L5,L6
+  ✔ E27 knapp vorbei bis 1,2 m – rot: L5
+  ✔ E28 knapp vorbei erst ab 9 m/s Unterschied – rot: L5
+  ✔ E29 der andere hupt nicht – rot: L5
+  ✔ E30 geparkte Wagen nicht gesehen – rot: L5
+  ✔ E31 auch freie Plätze – rot: L5
+  ✔ E32 Sprung zählt als Fahrt – rot: L5
+  ✔ E52 Wagen des Verkehrs fährt Läufer an, ohne Ereignis – rot: L6
+  ✔ E53 Wagen streift Geparkten, ohne Ereignis – rot: L6
+  ✔ E33 Stöße im Verkehr nicht gemeldet – rot: L6
+  ✔ E34 starkes Bremsen schon ab 2 m/s² – rot: L1
+  ✔ E35 starkes Bremsen nie erkannt – rot: L1
+  ✔ E36 starkes Bremsen auch bei einem Läufer 40 m vorn – rot: L1
+  ✔ R01 Wahrnehmung ohne Wände – rot: R1,R2
+  ✔ R02 Blickfeld rundum – rot: R1,R2
+  ✔ R03 nachts sieht man so weit wie tags – rot: R1,R2
+  ✔ R04 Hören ohne Wand-Dämpfung – rot: R1
+  ✔ R05 Rang egal – rot: R1,R5
+  ✔ R06 Melder nicht ausgelassen – rot: R5
+  ✔ R07 Ziel wie alle anderen – rot: R2
+  ✔ R08 Gehörtes wie Gesehenes – rot: R2
+  ✔ R26 beim Unfall doppelt fliehen – rot: R2
+  ✔ R27 Alte helfen auch – rot: R2
+  ✔ R28 angehupt halb so oft schimpfen – rot: R2
+  ✔ R29 danach wie gesehen statt wie Ziel – rot: R4
+  ✔ R09 Schimpfen ohne Jähzorn – rot: R2
+  ✔ R10 beim Angefahrenen nicht mehr Hilfe – rot: R2
+  ✔ R11 beim Unfall keiner ruft die Polizei – rot: R2,R3
+  ✔ R12 Gaffen ohne Angst – rot: R2
+  ✔ R13 Opfer liegt nicht – rot: R1,R3
+  ✔ R14 jede Polizei-Rufende meldet – rot: R3
+  ✔ R30 Polizei rufen ohne Telefon (Meldung am Unfallort) – rot: R3
+  ✔ R31 Weg zur Zelle falsch herum – rot: R3
+  ✔ R32 Opfer auf dem Übergang geht weiter – rot: R3
+  ✔ R33 Schwere der Verkehrs-Anlässe wie Verbrechen (hupen 1) – rot: R5
+  ✔ R15 keine Meldung – rot: R3
+  ✔ R16 Helfen bleibt stehen – rot: R3
+  ✔ R17 Polizei rufen als Zeuge eines Verbrechens – rot: L7
+  ✔ R18 nach dem Ausweichen nichts – rot: R4
+  ✔ R19 schimpft schon beim Ausweichen – rot: R4
+  ✔ R20 Erkennen bremst die Wagen – rot: R6
+  ✔ R21 stumm meldet trotzdem – rot: R6
+  ✔ R22 Dauer: Schimpfen 15–40 s – rot: R3
+  ✔ R23 Opfer liegt 60 s – rot: R3
+ERGEBNIS: 15 von 15 Prüfungen, Gegenproben 83 von 83 rot
+Rückgabewert 0

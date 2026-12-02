@@ -1,0 +1,7 @@
+=== Prüfung B1f Nachbarspur (test/k3-nebenspur.cjs) – Teil-Lauf N5 ===
+  ✔ N5 Langlauf Wallring (Zufallsverkehr, ein Drittel lange Wagen) – 6 Richtungen des Wallrings, 10 Spielminuten je Saat, Nachbarn mit langem Wagen nah 16352-mal · saat 301: längstes Stehen 0.0 s (ohne Regel 0.0), 0 Berührungen (ohne Regel 24), Kern derselben Richtung 0 (ohne Regel 24; Gegenrichtung 18, sonst 0 – nicht Teil von B1f, Befund B1g), durch 912 / 917 (99 %) · saat 302: längstes Stehen 0.0 s (ohne Regel 0.0), 0 Berührungen (ohne Regel 33), Kern derselben Richtung 0 (ohne Regel 33; Gegenrichtung 39, sonst 0 – nicht Teil von B1f, Befund B1g), durch 922 / 926 (100 %) · saat 303: längstes Stehen 0.0 s (ohne Regel 0.0), 0 Berührungen (ohne Regel 38), Kern derselben Richtung 0 (ohne Regel 38; Gegenrichtung 30, sonst 0 – nicht Teil von B1f, Befund B1g), durch 906 / 901 (101 %)
+ERGEBNIS: 1 von 1 Prüfungen (Teil-Lauf, ohne Gegenproben)
+
+real	0m11.103s
+user	0m11.900s
+sys	0m0.161s

@@ -1,0 +1,17 @@
+Ausgangswert: src/k3/polizeiwagen.js fehlt
+  ✗ P1 Erscheinen nur außer Sicht, und wenn möglich – Kern fehlt
+  ✗ P2 Lage der Einheit = Wagen – Kern fehlt
+  ✗ P3 Tempo wie die Einheit – Kern fehlt
+  ✗ P4 Blaulicht genau im Einsatz, Streife hält bei Rot – Kern fehlt
+  ✗ P5 Weg der Einheit, Einsatzfahrt kommt an – Kern fehlt
+  ✗ P6 Übergabe fern ohne Sprung – Kern fehlt
+  ✗ P7 Verschwinden nur außer Sicht – Kern fehlt
+  ✗ P8 Ein Wagen je Einheit, keine Waisen – Kern fehlt
+  ✗ P9 Stehen und wieder fahren, Versetzen – Kern fehlt
+  ✗ P10 Zugriff und Festnahme mit Wagen – Kern fehlt
+  ✗ P11 Unfall-Meldung: Streife fährt hin (B5b) – Kern fehlt
+  ✗ P12 Gleichlauf ohne Wagen, wiederholbar – Kern fehlt
+  ✗ P13 Unberührt: polizei.js, polizei2.js, npc.js, fuss.js, fahren.js, Motor; verkehr.js im Stand – Kern fehlt
+  ✗ P14 Langlauf: keine Stöße, keine Fahrt ohne Freigabe, keine Einheit ohne Spur – Kern fehlt
+  ✗ P15 Spielstart – Kern fehlt
+ERGEBNIS: 0 von 15 Prüfungen – Kern fehlt

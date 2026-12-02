@@ -1,0 +1,10 @@
+== polizeiwagen
+B5 WELT: ok
+== verkehrsleute
+B4 WELT: ok
+== dynamik
+B3 WELT: ok
+== wagentypen
+B2 WELT: ok
+== verkehr-b1
+B1 WELT: ok

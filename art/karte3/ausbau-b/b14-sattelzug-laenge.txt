@@ -1,0 +1,7 @@
+# Lauf 14 (30.11.2026, 03:1x): Was hieße ein echter Sattelzug (15,50 m, § 32 Abs. 4 StVZO) für B1g? – nur gemessen, nichts geändert
+Katalog daten/fahrzeuge.json: längster Wagen „sattelzug“ 12,0 m (danach Reisebus 11,5, Linienbus 11,0, Tanklaster 8,5 m). § 32 StVZO: Kraftfahrzeug 12,00 m, Sattelkraftfahrzeug 15,50 m (16,50 m unter Bedingungen), Bus zwei Achsen 13,50 m, Gelenkbus 18,75 m.
+Zonen der Gegenrichtung (verkehr.js ggZone am Kern 429665ea, Spuren auf haupt/sammel/schnell, 745 Spuren):
+- 12 m:   36 Zonen, zusammen 422 m; 61 Spuren kürzer als Länge + 2 × kreuz_m (7,5 m) – dort keine Zone, die Kreuzung regelt
+- 15,5 m: 46 Zonen, zusammen 587 m (+39 %); 117 Spuren zu kurz
+- 16,5 m: 47 Zonen, zusammen 626 m; 139 Spuren zu kurz
+Folge, falls der Projektinhaber den Sattelzug auf 15,5 m setzt (Katalog, tools/fahrzeuge.py): mehr Warten am Knick, fast doppelt so viele Spuren ohne Zone; alle Prüfungen von B1f/B1g/B2 (SOLL.lang 12) wären neu zu fassen und zu messen. Frage im Kurzstand.

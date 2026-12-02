@@ -1,0 +1,8 @@
+=== Prüfung Wagentypen im Verkehr B2 (test/k3-wagentypen.cjs) ===
+  ✔ W1 Auswahl des Modells (Klasse, Zone, Tageszeit, Häufigkeit, Ausschluss, Länge) – Punkte auf Spuren: 1500, Zone falsch 0, Modell falsch 0 | 4536 Fälle (18 Viertel × 24 Uhrzeiten × 9 Klassen, Längengrenzen um 3 und 13 Uhr), 3240000 Würfe: nicht erlaubt 0, Anteil daneben 0, nie gewürfelt 0, Ersatz „normal“ in 72 Fällen; 55 von 55 Modellen gesehen
+  ✔ W2 Langlauf: Modelle in der Stadt – 20 Läufe zu 5 min: 1943 Wagen, 51 Modelle; Klassen normal 38 %, chef 20 %, arm 11 %, arbeiter 9 %, taxi 9 %, zweirad 4 %, besonders 4 %, gehoben 3 %, gross 1 %; besonders 3.9 %; außerhalb Zone/Zeit 0, im Blick 0, Zusammenstöße 0
+  ✔ W3 Lange Modelle, Ausparken, Platz beim Erzeugen – 42 lange Wagen (alle auf großen Straßen, Ziele groß, auch unterwegs), 254 ausgeparkt (alle bis 5 m), Platz beim Erzeugen frei, Heck auf der Spur; 189 ohne Ziel, in kleine 0
+  ✔ W4 Tempo: Höchsttempo und Fahrstil – arm 0.838 (Soll 0.848), normal 0.981 (Soll 0.975), gehoben 1.033 (Soll 1.039), chef 1.115 (Soll 1.123), arbeiter 0.936 (Soll 0.933), gross 0.856 (Soll 0.855), taxi 0.981 (Soll 0.975), zweirad 0.981 (Soll 0.982), besonders 0.894 (Soll 0.890); langsame Modelle fahren ihr Höchsttempo, keiner schneller
+  ✔ W5 Parkverbot deckt das längste Modell – eigene Rechnung: 86 Plätze überstrichen (7.5 m überall, 12 m auf großen Straßen; mit Zugabe 153), Kern sperrt 123 (fehlt 0, zu streng 0)
+  ✔ W6 Gleichlauf und Daten der Probe – zwei Läufe gleich (15 Autos), Probe trägt die Daten der Wagentypen
+ERGEBNIS: 6 von 6 Prüfungen

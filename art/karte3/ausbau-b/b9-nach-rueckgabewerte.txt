@@ -1,0 +1,10 @@
+verkehr rc=1 dauer=37s
+blase rc=0 dauer=56s
+fuss rc=0 dauer=32s
+gesamt rc=1 dauer=120s
+oepnv rc=0 dauer=15s
+taxi rc=0 dauer=16s
+lieferwagen rc=0 dauer=34s
+strassenbahn rc=0 dauer=14s
+ENDE
+gesamt (nach B9 Fassung 2) rc=1: 11/12, G7 Taxi wie vorher (W27)

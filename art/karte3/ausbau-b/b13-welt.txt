@@ -1,0 +1,14 @@
+k3-verkehr-b1-welt rc=0 dauer=54s: B1 WELT: ok
+k3-wagentypen-welt rc=0 dauer=29s: B2 WELT: ok
+k3-dynamik-welt rc=0 dauer=28s: B3 WELT: ok
+k3-verkehrsleute-welt rc=0 dauer=25s: B4 WELT: ok
+k3-polizeiwagen-welt rc=0 dauer=32s: B5 WELT: ok
+k3-autoklau-welt rc=0 dauer=30s: B6 WELT: ok
+k3-schaden-welt rc=0 dauer=24s: B7 WELT: ok
+k3-autohaendler-welt rc=0 dauer=21s: B8 WELT: ok
+k3-rennen-welt rc=0 dauer=21s: B9 WELT: ok
+k3-nebenspur-welt rc=0 dauer=19s: B1F WELT: ok
+k3-gegenrichtung-welt rc=0 dauer=26s: B1G WELT: ok
+k3-nebenspur-welt Gegenprobe (Probe gamedesign, Kern ohne B1f/B1g): Gegenprobe (ohne B1f): rot – richtig: Verkehrskern ohne B1f (NB oder nebenspur fehlt) · Sprungpunkt fehlt: Test: Verkehr B – Sattelzug neben der Nachbarspur am Knick (Wallring, behoben)
+k3-gegenrichtung-welt Gegenprobe (Probe gamedesign, Kern ohne B1f/B1g): Gegenprobe (ohne B1g): rot – richtig: Verkehrskern ohne B1g (GG oder gegenspur fehlt) · Sprungpunkt fehlt: Test: Verkehr B – Sattelzug wartet am Knick auf den Gegenverkehr (Wallring, StVO § 6)
+ENDE

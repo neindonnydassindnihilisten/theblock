@@ -1,0 +1,14 @@
+Ausgangswert: src/k3/schaden.js fehlt
+  ✗ S1 Schaden je Stoß – Kern fehlt
+  ✗ S2 Stufen – Kern fehlt
+  ✗ S3 Zustand bleibt am Wagen – Kern fehlt
+  ✗ S4 Unfallwagen bleibt stehen und fährt weiter – Kern fehlt
+  ✗ S5 Wrack – Kern fehlt
+  ✗ S6 Angefahren ist eine Tat – Kern fehlt
+  ✗ S7 Fahrerflucht – Kern fehlt
+  ✗ S8 Werkstatt – Kern fehlt
+  ✗ S9 Gleichlauf – Kern fehlt
+  ✗ S10 Langlauf – Kern fehlt
+  ✗ S11 Spielstart – Kern fehlt
+  ✗ S12 Unberührt – Kern fehlt
+ERGEBNIS: 0 von 12 Prüfungen – Kern fehlt

@@ -1,0 +1,9 @@
+# Lauf 15 (30.11.2026, 07:2x–07:3x): neu grüne Gegenproben D03 und P01 von k3-verkehr-b1 (früher rot über V14; b1e-gegenproben-kurz.txt) – Ursache und Schärfung (Kern unverändert, 429665ea)
+## Ursache: B1f maskiert G13 in den Prüfnetzen (V14 N1 Doppel-Linksabbieger: zwei Bögen in Nachbarspuren derselben Richtung; B1f gilt „auch schon im Bogen davor“)
+Kopien von src/k3, je node test/k3-verkehr-b1.cjs --kerne <kopie> --mutation --nur V14 (alte V14):
+- D03 allein: ROT „“ · D03 + B1f aus (NB.lang_m Infinity): ROT V14 · D03 + B1g aus (GG.min_l Infinity): ROT „“ · D03 + beide aus: ROT V14
+- P01 allein: ROT „“ · P01 + B1f aus: ROT V14 · P01 + beide aus: ROT V14
+- unveränderter Kern + B1f aus: ROT „“ · + beide aus: ROT „“ (G13 allein hält die Szenen frei)
+## Schärfung (Prüfung, nicht Kern): V14 Fassung 8 läuft die Prüfnetze zweimal – wie im Spiel und mit B1f aus (G13 allein); der erste Lauf unverändert
+- Kern: V14 grün (beide Läufe, ~5 s) · D03: ROT V14 (ohne B1f: N1 7,5 m 2 Szenen mit Zusammenstoß, 2 nicht durch; N1 12 m 1 mit Zusammenstoß) · P01: ROT V14
+Hinweis: die Gegenprobenrunde b15-verkehr-b1.txt lief ab 07:3x mit der neuen V14 weiter (nur V14-Listen betroffen; Vergleichslauf V14 neu im Nachtrag).
