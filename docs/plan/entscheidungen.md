@@ -1840,9 +1840,10 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - Befund G-3 behoben: Bus und Bahn warten fern hinter Autos (höchstens halber Takt), Platz für den ganzen Wagen (Heck), fahrende Wagen vor dem Aufräumen der Blase geschützt (`src/k3/oepnv.js`, `src/k3/strassenbahn.js`); Prüfung G11 in `test/k3-gesamt.cjs` (Gegenproben 41 von 41), Bauzettel `bauzettel-feinabstimmung-gd.md`. Pleiten 12 Monate gemessen (18–19 % im Jahr), nicht verstellt – Frage.
 - Eigene Wahlen: `gamedesign-1125.md` Abschnitt 3, „Wahlen Lauf 14“ (entschieden nach Vorschlag, 25.–27.11., kippbar). Fehler F76.
 
-## 02.12.2026, 13:35 – Zusammenführen der Ausbau-Spuren und shapely (Auftrag 2026-12-02-1335-gesamt)
-- Projektinhaber (Auswahl 13:0x): „sorge dafür, dass shapely funktioniert, es muss kompatibel sein.“ → shapely 2.2.0 auf GEOS 3.14.1 aus dem Quellcode gebaut (pip in der Cloud gesperrt). Kompatibel heißt byte-gleich: Hauptspieldatei (Basis `f9005ac`), Probe B und die ganze Stadtkette gleich; shapely 2.1.1/GEOS 3.13.1 verworfen (Bodendreiecke anders).
-- Das Zusammenführen läuft auf `claude/ausbau-gesamt` (Auswahl 13:3x „Bauzettel schreiben“). Bauzettel `bauzettel-zusammenfuehren-gesamt.md`, Bau erst nach Okay. Spur-Probe B ging vorab als Anspielfassung an den Projektinhaber.
+## 29.11.2026, 18:13 – Ausbau-Lauf 1 der Spur D „Stadtdesign“ (Auftrag 2026-11-29-1537-stadtdesign, automatisch, Zweig claude/ausbau-stadt)
+- Frage des Projektinhabers (29.11., 15:29): „Sind die ganzen Läden und Immobilien sowie Banken usw. auch sinnvoll platziert usw.?“ – gemessen mit `tools/karte3/pruef_versorgung.py` (Fußweg je Bewohner, Sollwerte aus Quellen 1993–2000): vorher 13 Befunde, jetzt 1 (Grundschulen – Karten-Chat).
+- Gebaut (Generator `laeden.py` AUSBAU-D, `polizei_daten.py`, `wirtschaft_daten.py`, `aerzte_d.py`; Formen und Netze unverändert): 33 Banken, 45 Automaten, 12 Postämter, 21 Lebensmittelmärkte, Bekleidung und Schuhe im Kern, Apotheken, Drogerien, Zellen mit Halteplatz, zweite Wache (Daten), Wohlhabende in besseren Lagen, 46 Arztpraxen (Daten). Neue Namen nur als Platzhalter in eckigen Klammern.
+- Eigene Wahlen: `wahlen-d.md` WD1–WD23 (entschieden nach Vorschlag, 29.11., kippbar); Lehren `lehren-d.md` LD1–LD11; Stand und offene Fragen: `kurzstand-d.md`.
 
 ## 29.11.2026, 21:06 – Ausbau-Lauf C 7: C8 Inventar Gegenproben geschlossen, Szenen Fassung 3 (Auftrag 2026-11-29-1954-ausbau-c, automatisch nach Plan ausbau-lauf-c.md)
 - C8 Inventar und Ausrüstung Fassung 3: Gegenproben 213 von 213 (eine grüne Zeile mit neuem Fall in I6), Prüfung 6/6.
@@ -1855,10 +1856,9 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - Crews Fassung 3 „etwas schwächer“ (vom Projektinhaber entschieden, 29.11.): Faustschaden 3 statt 8 – feindlich tot nach 50 s, Krieg 32 s. Gegenproben 185 von 185.
 - Nicht gebaut (neues Paket): Stufe „Ermittlung“ vor der Fahndung. Wahlen: `wahlen-c.md` (Lauf 8); Lehren LC15, LC16; Stand: `kurzstand-c.md` (Schlussstand, „Spur C fertig“).
 
-## 29.11.2026, 18:13 – Ausbau-Lauf 1 der Spur D „Stadtdesign“ (Auftrag 2026-11-29-1537-stadtdesign, automatisch, Zweig claude/ausbau-stadt)
-- Frage des Projektinhabers (29.11., 15:29): „Sind die ganzen Läden und Immobilien sowie Banken usw. auch sinnvoll platziert usw.?“ – gemessen mit `tools/karte3/pruef_versorgung.py` (Fußweg je Bewohner, Sollwerte aus Quellen 1993–2000): vorher 13 Befunde, jetzt 1 (Grundschulen – Karten-Chat).
-- Gebaut (Generator `laeden.py` AUSBAU-D, `polizei_daten.py`, `wirtschaft_daten.py`, `aerzte_d.py`; Formen und Netze unverändert): 33 Banken, 45 Automaten, 12 Postämter, 21 Lebensmittelmärkte, Bekleidung und Schuhe im Kern, Apotheken, Drogerien, Zellen mit Halteplatz, zweite Wache (Daten), Wohlhabende in besseren Lagen, 46 Arztpraxen (Daten). Neue Namen nur als Platzhalter in eckigen Klammern.
-- Eigene Wahlen: `wahlen-d.md` WD1–WD23 (entschieden nach Vorschlag, 29.11., kippbar); Lehren `lehren-d.md` LD1–LD11; Stand und offene Fragen: `kurzstand-d.md`.
+## 30.11.2026, 01:06 – Ausbau Spur E, Lauf 1: Innenräume E1 und E2 (Auftrag 2026-11-29-2319-ausbau-e, automatisch, Okay aus der Fragerunde 29.11., 22:55–23:0x)
+- Gebaut (nur Probe `dist/der-block-karte3-probe-e.html`, Schalter `INNEN=1`): Kesselhaus nahtlos und Vorlage „Laden mit Hinterzimmer“ mit Schnitt auf L119, Kern `src/k3/innen.js`, Sicht 5 isometrisch; Hauptspieldatei byte-gleich. Stand und Fragen: `kurzstand-e.md`.
+- Eigene Wahlen W1–W17: `wahlen-e.md` (entschieden nach Vorschlag, 29.–30.11., kippbar), u. a. Wohnbereich an der Fensterwand des Flügels, Raum des Ladens 400 m über der Tür, Schnitt bei Fußhöhe + 2,6 m. Lehren LE1–LE4: `lehren-e.md`.
 
 ## 30.11.2026, 02:06 – Ausbau-Lauf 5 der Spur D „Stadtdesign“ (Nachtauftrag, Auftrag 2026-11-30-0105-nacht-d, automatisch, Zweig claude/ausbau-stadt)
 - Nachtauftrag des Projektinhabers (30.11., 00:31): offene Punkte aus dem Schlussstand, Fragen nach Vorschlag, Namen und Design Platzhalter.
@@ -1871,6 +1871,9 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - Nach dem Rundgang des zweiten Prüfers über die ganze Stadt gebaut: neue Lebensmittelmärkte nur in Häusern ab 500 m² Erdgeschoss und vor den Banken gesetzt (vorher maß die Regel das Grundstück), Sparkassen mindestens 250 m auseinander, zweite Wache genau nach Fußweg und nicht im Haus eines Ladens, keine Telefonzelle unter 60 m an der Wache. Jeweils Prüfung zuerst mit Gegenprobe, Kerne neu, Probe, zweiter Prüfer.
 - Eigene Wahlen: `wahlen-d.md` WD49–WD55 (entschieden nach Vorschlag, 30.11., kippbar), Fragen (o)–(s) im Kurzstand; Lehren LD22–LD24.
 
-## 30.11.2026, 01:06 – Ausbau Spur E, Lauf 1: Innenräume E1 und E2 (Auftrag 2026-11-29-2319-ausbau-e, automatisch, Okay aus der Fragerunde 29.11., 22:55–23:0x)
-- Gebaut (nur Probe `dist/der-block-karte3-probe-e.html`, Schalter `INNEN=1`): Kesselhaus nahtlos und Vorlage „Laden mit Hinterzimmer“ mit Schnitt auf L119, Kern `src/k3/innen.js`, Sicht 5 isometrisch; Hauptspieldatei byte-gleich. Stand und Fragen: `kurzstand-e.md`.
-- Eigene Wahlen W1–W17: `wahlen-e.md` (entschieden nach Vorschlag, 29.–30.11., kippbar), u. a. Wohnbereich an der Fensterwand des Flügels, Raum des Ladens 400 m über der Tür, Schnitt bei Fußhöhe + 2,6 m. Lehren LE1–LE4: `lehren-e.md`.
+## 02.12.2026, 13:35 – Zusammenführen der Ausbau-Spuren und shapely (Auftrag 2026-12-02-1335-gesamt)
+- Projektinhaber (Auswahl 13:0x): „sorge dafür, dass shapely funktioniert, es muss kompatibel sein.“ → shapely 2.2.0 auf GEOS 3.14.1 aus dem Quellcode gebaut (pip in der Cloud gesperrt). Kompatibel heißt byte-gleich: Hauptspieldatei (Basis `f9005ac`), Probe B und die ganze Stadtkette gleich; shapely 2.1.1/GEOS 3.13.1 verworfen (Bodendreiecke anders).
+- Das Zusammenführen läuft auf `claude/ausbau-gesamt` (Auswahl 13:3x „Bauzettel schreiben“). Bauzettel `bauzettel-zusammenfuehren-gesamt.md`, Bau erst nach Okay. Spur-Probe B ging vorab als Anspielfassung an den Projektinhaber.
+
+## 02.12.2026, 16:14 – Ausbau-Spuren zusammengeführt (Auftrag 2026-12-02-1335-gesamt)
+- Fünf Spuren in `claude/ausbau-gesamt`, gemeinsame Probe `dist/der-block-karte3-probe-ausbau.html`; Wächter-Prüfungen der Spuren bleiben rot (nicht gelockert, F56) und stehen mit Ursache in `uebergabe-ausbau.md`; „Neu zum Testen“ der gemeinsamen Probe: alle Spuren, je Spur ein Kopfpunkt zuerst (Block AUSBAU-GESAMT in welt3.py, sonst byte-gleich).

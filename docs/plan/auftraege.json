@@ -36454,20 +36454,58 @@
     {
      "nr": 4,
      "text": "Fünf Spuren zu claude/ausbau-gesamt zusammenführen, Daten von D neu, alle Tests",
-     "status": "offen",
-     "fehlt": "Bau läuft seit Okay 02.12.2026, 13:41"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "for b in geld verkehr kampf stadt innen; do git merge-base --is-ancestor origin/claude/ausbau-$b HEAD && echo drin-$b; done",
+       "erwartet": [
+        "drin-geld",
+        "drin-verkehr",
+        "drin-kampf",
+        "drin-stadt",
+        "drin-innen"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe-ausbau.md",
+       "enthaelt": [
+        "## 4. Messwerte und jede rote Prüfung mit Ursache"
+       ]
+      }
+     ]
     },
     {
      "nr": 5,
      "text": "Gemeinsame spielbare Probe dist/der-block-karte3-probe-ausbau.html mit Fahrdynamik Fassung 8",
-     "status": "offen",
-     "fehlt": "Bau läuft seit Okay 02.12.2026, 13:41"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "dist/der-block-karte3-probe-ausbau.html",
+       "enthaelt": [
+        "driftSchritt",
+        "id=\"zeitlupe\"",
+        "class Kurier",
+        "class Autohaendler",
+        "class Nahkampf",
+        "class Innen"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "sha1sum dist/der-block-karte3.html",
+       "erwartet": [
+        "^3af4500c"
+       ]
+      }
+     ]
     }
    ],
    "bauzettel": "docs/plan/bauzettel-zusammenfuehren-gesamt.md",
-   "status": "teilweise",
-   "deutung": "Bauzettel geschrieben, wartet auf Okay. Gemessen vorab (ohne Änderung): Probe-Merge 02.12. mit denselben Konflikten wie in der Übergabe; shapely 2.2.0/GEOS 3.14.1 aus dem Quellcode → Hauptspieldatei (Basis f9005ac), Probe B und ganze Stadtkette stadt.py byte-gleich.",
-   "fehlt": "Bau läuft (Anforderungen 4 und 5)",
+   "status": "erfüllt",
+   "deutung": "Bauzettel geschrieben, wartet auf Okay. Gemessen vorab (ohne Änderung): Probe-Merge 02.12. mit denselben Konflikten wie in der Übergabe; shapely 2.2.0/GEOS 3.14.1 aus dem Quellcode → Hauptspieldatei (Basis f9005ac), Probe B und ganze Stadtkette stadt.py byte-gleich. Gebaut 13:41–16:14: fünf Merges, Daten von D neu (byte-gleich), Messdateien neu, gemeinsame Probe mit Ladetest ok; 86 Rechen- und 46 Browser-Tests, jede Rote mit Ursache in uebergabe-ausbau.md; Hauptspieldatei byte-gleich.",
    "okay": {
     "wortlaut": "Okay, so bauen (Vorschlag)",
     "zeit": "02.12.2026, 13:41",
@@ -36480,15 +36518,15 @@
      "regel": "Alle fünf Sperren stehen seit 30.11. auf „fertig“ – Zusammenführen ist frei; gemeinsame Dateien nur an den AUSBAU-x-Stellen, Hauptspieldatei byte-gleich, fahren.js und welt_motor.html gesperrt (unverändert lassen)."
     },
     "docs/plan/verbindungen.md": {
-     "zitat": "Eine Wahrheit: Jede Tatsache steht an genau einer Stelle (Karte, Plätze, Ereignisse). Gezeichnet und gerechnet wird aus derselben Quelle.",
+     "zitat": "**Eine Wahrheit:** Jede Tatsache steht an genau einer Stelle (Karte, Plätze, Ereignisse). Gezeichnet und gerechnet wird aus derselben Quelle.",
      "regel": "Nach dem Merge Daten von D als ganze Kette neu bauen, damit alle Kerne dieselben Läden und Orte lesen; nichts von Hand mischen."
     },
     "docs/plan/erfahrungen.md": {
-     "zitat": "Messen statt glauben: jede Engstelle durchfahren lassen, jedes Ziel anlaufen lassen, jede Nachtansicht an mehreren Stellen ansehen.",
+     "zitat": "**Messen statt glauben:** jede Engstelle durchfahren lassen, jedes Ziel anlaufen lassen, jede Nachtansicht an mehreren Stellen ansehen.",
      "regel": "Jede Spur gilt erst als zusammengeführt, wenn ihre Tests auf dem gemeinsamen Stand laufen und die Probe im Ladetest lädt."
     },
     "docs/plan/pruefer-vorlage.md": {
-     "zitat": "Läuft, bevor eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
      "regel": "Das Zusammenführen bringt keine neue Bauregel; ein zweiter Prüfer ist dafür nicht vorgeschrieben (kein Feld neue_regel)."
     }
    },

@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 91, 02.12.2026, 13:35; Kopfteil zum Zusammenführen, Rest Fassung 90)
+# THE BLOCK – Übergabe (Fassung 92, 02.12.2026, 16:14; Kopfteil Zusammenführen, Rest Fassung 90)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F64), `docs/plan/entscheidungen.md`.
 
@@ -15,10 +15,11 @@
   2. `python3 tools/abnahme.py` (muss ohne Fehler laufen)
   3. `python3 tools/regelcheck.py vollstaendig`
 
-## Zuerst (02.12.2026, 13:35): Zusammenführen der Ausbau-Spuren A–E – Auftrag 2026-12-02-1335-gesamt
-- Die fünf Spuren (Zweige `claude/ausbau-geld`, `-verkehr`, `-kampf`, `-stadt`, `-innen`) sind fertig, aber nie zusammengeführt. Das Zusammenführen übernimmt dieser Zweig `claude/ausbau-gesamt`. Wer ihn sieht: nicht zweimal anlegen.
-- Bauzettel `docs/plan/bauzettel-zusammenfuehren-gesamt.md` (13:35) **wartet auf Okay**. Gebaut ist noch nichts.
-- shapely: In der Cloud-Umgebung ist pip gesperrt. shapely 2.2.0 und GEOS 3.14.1 wurden aus dem Quellcode von GitHub gebaut (dazu Cython, meson, meson-python, flit_core, ladybug-geometry, polyskel). Damit waren die Hauptspieldatei, Probe B und die ganze Stadtkette byte-gleich. shapely 2.1.1/GEOS 3.13.1 ist **nicht** byte-gleich (Bodendreiecke).
+## Zuerst (02.12.2026, 16:14): Ausbau-Spuren A–E zusammengeführt – Auftrag 2026-12-02-1335-gesamt (eingetragen 13:35, Okay 13:41)
+- Zweig `claude/ausbau-gesamt` enthält alle fünf Spuren; gemeinsame Probe `dist/der-block-karte3-probe-ausbau.html` (alle Systeme, Fahrdynamik Fassung 8, Ladetest ok). Hauptspieldatei byte-gleich.
+- Schlussbericht mit jeder roten Prüfung und ihrer Ursache: `docs/plan/uebergabe-ausbau.md` (kein Befund aus dem Zusammenführen; Wächter „Kerne unverändert“, Folgen der Läden von D, Gruppen-Erwartung „Neu zum Testen“, Totalschaden B7, vorbestehende Rote).
+- Offen zum Kippen (Bericht Abschnitt 6): Knopf „Wagen heil (Probe)“, eine Zeile `schritt.innen` in `innen_motor.js`, Wächter und Testzahlen auf den Gesamtstand umstellen. Danach A7b–d, Kurier-Lohn, C7.
+- shapely: pip ist in der Cloud gesperrt; shapely 2.2.0 auf GEOS 3.14.1 aus dem Quellcode von GitHub bauen (Bericht Abschnitt 3, Punkt 5) – nur diese Fassung ist byte-gleich.
 
 ## Die fünf wichtigsten Regeln für den nächsten Schritt
 1. **Auftrag zuerst eintragen (F46).** Der erste Befehl jedes Auftrags ist sein Eintrag in `docs/plan/auftraege.json`, mit Wortlaut und Anforderungen. Erst danach wird gearbeitet. Uhrzeiten kommen nur aus `date`, im selben Befehl, der den Text schreibt (F25).
