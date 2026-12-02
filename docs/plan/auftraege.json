@@ -36538,6 +36538,124 @@
     "f5": "Bild aus Sicht der Figur: die gemeinsame Probe mit den Sprungpunkten aller Spuren (Gruppe „Neu zum Testen“); vorher nur je Spur eine Probe. Der Projektinhaber sieht es, wenn die Probe geschickt ist.",
     "f6": "Kleinster Schritt: nach jedem einzelnen Merge (A+B, +C, +D, +E) Commit und Hochladen auf claude/ausbau-gesamt. Nicht angefasst: main, claude/karte3, claude/gamedesign, die fünf Spur-Zweige, dist/der-block-karte3.html, fahren.js, welt_motor.html."
    }
+  },
+  {
+   "id": "2026-12-02-1743-aufraeumen",
+   "zeit": "2026-12-02 17:43",
+   "eingetragen": "02.12.2026, 17:43",
+   "wortlaut": "Projektinhaber, Auswahl nach dem Schlussbericht (02.12.2026, nach 16:14): Totalschaden – „Knopf „Wagen heil“ (Vorschlag)“; Aufräumen – „Wächter umstellen (Vorschlag)“, „Eine Zeile Innenräume“, „Testzahlen an Daten von D“.",
+   "okay": {
+    "wortlaut": "Knopf „Wagen heil“ (Vorschlag); Wächter umstellen (Vorschlag), Eine Zeile Innenräume, Testzahlen an Daten von D",
+    "zeit": "02.12.2026, Auswahl nach 16:14 (Antwort im Chat)",
+    "zu": "docs/plan/bauzettel-aufraeumen-gesamt.md"
+   },
+   "system": "spielstand",
+   "bezug": "2026-12-02-1335-gesamt",
+   "bauzettel": "docs/plan/bauzettel-aufraeumen-gesamt.md",
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Zusammenführen erst, wenn alle vier Sperren auf „fertig“ stehen (spätestens 30.11., 12:00).",
+     "regel": "Alle fünf Sperren stehen seit 30.11. auf „fertig“ – Zusammenführen ist frei; gemeinsame Dateien nur an den AUSBAU-x-Stellen, Hauptspieldatei byte-gleich, fahren.js und welt_motor.html gesperrt (unverändert lassen)."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "**Eine Wahrheit:** Jede Tatsache steht an genau einer Stelle (Karte, Plätze, Ereignisse). Gezeichnet und gerechnet wird aus derselben Quelle.",
+     "regel": "Nach dem Merge Daten von D als ganze Kette neu bauen, damit alle Kerne dieselben Läden und Orte lesen; nichts von Hand mischen."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**Messen statt glauben:** jede Engstelle durchfahren lassen, jedes Ziel anlaufen lassen, jede Nachtansicht an mehreren Stellen ansehen.",
+     "regel": "Jede Spur gilt erst als zusammengeführt, wenn ihre Tests auf dem gemeinsamen Stand laufen und die Probe im Ladetest lädt."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Das Zusammenführen bringt keine neue Bauregel; ein zweiter Prüfer ist dafür nicht vorgeschrieben (kein Feld neue_regel)."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Prüfsummen aller src/k3/*.js am Gesamtstand (e06dbc44); wirtschaft.json (Pfand-Arten), leben-daten (Apotheken 18); schaden_probe.js Knöpfe; innen_motor.js Hülle um schritt.",
+    "f2": "Annahmen siehe Bauzettel „## Annahmen“ (alle vorab an Code und Daten geprüft).",
+    "f3": "Ursache: Wächter vergleichen mit dem Stand ihrer Spur, Gesamtstand ist neu (kein Fehler im Kern); K9/L8 haben Zahlen aus der Zeit vor D fest eingetragen; E-Hülle ohne .innen.",
+    "f4": "Prüfung zuerst: test/k3-wagen-heil-welt.cjs (rot vor dem Bau); Wächter vorher rot (19 Tests), nachher grün; Gegenprobe: eine Zeile in npc.js ändern → Wächter wieder rot; Hauptspieldatei sha1 3af4500c.",
+    "f5": "Bild: in der gemeinsamen Probe Entwickler-Menü (H) → Schaden-Zettel → Knopf „Wagen heil (Probe)“.",
+    "f6": "Kleinster Schritt je Teil ein Commit; nicht angefasst: Kerne src/k3/*.js, Motor, Hauptspieldatei, Spur-Zweige."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Knopf „Wagen heil (Probe)“ im Entwickler-Menü der Probe (Regel im Spiel bleibt)",
+     "status": "offen",
+     "fehlt": "Bau läuft"
+    },
+    {
+     "nr": 2,
+     "text": "Wächter „Kerne unverändert“ auf den Gesamtstand umstellen (gleich streng)",
+     "status": "offen",
+     "fehlt": "Bau läuft"
+    },
+    {
+     "nr": 3,
+     "text": "Eine Zeile Innenräume: schritt.innen = _schritt",
+     "status": "offen",
+     "fehlt": "Bau läuft"
+    },
+    {
+     "nr": 4,
+     "text": "Testzahlen an die Daten von D (feste Zahlen aus den Daten)",
+     "status": "offen",
+     "fehlt": "Bau läuft"
+    }
+   ],
+   "status": "teilweise",
+   "fehlt": "zurückgestellt: UI zuerst (Auswahl 02.12., 17:4x)"
+  },
+  {
+   "id": "2026-12-02-1746-ui",
+   "zeit": "2026-12-02 17:46",
+   "eingetragen": "02.12.2026, 17:46",
+   "wortlaut": "Projektinhaber, 02.12.2026, 17:43 (mit Bildschirmfoto der Gesamtprobe): „ui ist komplett unbrauchbar, wir brauchen ein system für das ui. im moment überlagert sich alles.“ – Auswahl: Zettel „Ein Fenster mit Reitern“; Spiel-HUD „Mitplanen, später bauen (Vorschlag)“; Reihenfolge „UI zuerst (Vorschlag)“.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Ursache bis zur Codezeile nennen (Meldung wird beantwortet)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-ui-system.md",
+       "enthaelt": [
+        "## Ursache (nachgewiesen)",
+        "welt_motor.html",
+        "Zeile 6"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Bauzettel UI-System (Fenster mit Reitern, HUD-Zonen geplant) zum Okay",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-ui-system.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "## 5. Woran fertig"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "UI-System bauen und prüfen",
+     "status": "offen",
+     "fehlt": "wartet auf Okay"
+    }
+   ],
+   "bauzettel": "docs/plan/bauzettel-ui-system.md",
+   "status": "teilweise",
+   "fehlt": "Bau wartet auf Okay",
+   "deutung": "Vorrang vor dem Aufräumen (Auftrag 2026-12-02-1743-aufraeumen bleibt eingetragen, nicht gebaut)."
   }
  ]
 }
