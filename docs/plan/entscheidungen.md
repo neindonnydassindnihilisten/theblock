@@ -1839,3 +1839,7 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 ## 27.11.2026, 02:30 – Gamedesign-Lauf 14: Paket 10b Feinabstimmung, Teil 1 (Auftrag 2026-11-27-0025-gamedesign, automatisch nach Plan gamedesign-1125.md)
 - Befund G-3 behoben: Bus und Bahn warten fern hinter Autos (höchstens halber Takt), Platz für den ganzen Wagen (Heck), fahrende Wagen vor dem Aufräumen der Blase geschützt (`src/k3/oepnv.js`, `src/k3/strassenbahn.js`); Prüfung G11 in `test/k3-gesamt.cjs` (Gegenproben 41 von 41), Bauzettel `bauzettel-feinabstimmung-gd.md`. Pleiten 12 Monate gemessen (18–19 % im Jahr), nicht verstellt – Frage.
 - Eigene Wahlen: `gamedesign-1125.md` Abschnitt 3, „Wahlen Lauf 14“ (entschieden nach Vorschlag, 25.–27.11., kippbar). Fehler F76.
+
+## 02.12.2026, 13:35 – Zusammenführen der Ausbau-Spuren und shapely (Auftrag 2026-12-02-1335-gesamt)
+- Projektinhaber (Auswahl 13:0x): „sorge dafür, dass shapely funktioniert, es muss kompatibel sein.“ → shapely 2.2.0 auf GEOS 3.14.1 aus dem Quellcode gebaut (pip in der Cloud gesperrt). Kompatibel heißt byte-gleich: Hauptspieldatei (Basis `f9005ac`), Probe B und die ganze Stadtkette gleich; shapely 2.1.1/GEOS 3.13.1 verworfen (Bodendreiecke anders).
+- Das Zusammenführen läuft auf `claude/ausbau-gesamt` (Auswahl 13:3x „Bauzettel schreiben“). Bauzettel `bauzettel-zusammenfuehren-gesamt.md`, Bau erst nach Okay. Spur-Probe B ging vorab als Anspielfassung an den Projektinhaber.

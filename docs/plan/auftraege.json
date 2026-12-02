@@ -29732,6 +29732,75 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-12-02-1335-gesamt",
+   "zeit": "2026-12-02 13:35",
+   "eingetragen": "02.12.2026, 13:35",
+   "wortlaut": "Projektinhaber, 02.12.2026, 13:00 (mit der Übergabe des Kollegen „the-block-uebergabe-kollege.md“): „hier das update. check das mal aus und hol dich auf den neusten stand. das steht jetzt alles drin. kannst du aus dem was da drin ist und der neuen fahrdynamik mal eine spielbare version rausholen?“ – Auswahl 13:0x: „sorge dafür, dass shapely funktioniert, es muss kompatibel sein.“, Probe „B Verkehr“ (geschickt); Auswahl 13:3x: „Bauzettel schreiben (Vorschlag)“.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Bauzettel fürs Zusammenführen der fünf Ausbau-Spuren (Auswahl 13:3x „Bauzettel schreiben“)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-zusammenfuehren-gesamt.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "## 5. Woran fertig"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "shapely kompatibel („sorge dafür, dass shapely funktioniert, es muss kompatibel sein“): shapely 2.2.0/GEOS 3.14.1 aus dem Quellcode, drei Neubauten byte-gleich",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-zusammenfuehren-gesamt.md",
+       "enthaelt": [
+        "shapely 2.2.0 auf GEOS 3.14.1",
+        "byte-gleich"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Spur-Probe B Verkehr mit neuer Fahrdynamik zum Anspielen geschickt (Auswahl „B Verkehr“)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git show origin/claude/ausbau-verkehr:dist/der-block-karte3-probe-b.html | grep -c -e driftSchritt -e 'id=\"zeitlupe\"'",
+       "erwartet": [
+        "^[1-9]"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Fünf Spuren zu claude/ausbau-gesamt zusammenführen, Daten von D neu, alle Tests",
+     "status": "offen",
+     "fehlt": "wartet auf Okay zum Bauzettel"
+    },
+    {
+     "nr": 5,
+     "text": "Gemeinsame spielbare Probe dist/der-block-karte3-probe-ausbau.html mit Fahrdynamik Fassung 8",
+     "status": "offen",
+     "fehlt": "wartet auf Okay zum Bauzettel"
+    }
+   ],
+   "bauzettel": "docs/plan/bauzettel-zusammenfuehren-gesamt.md",
+   "status": "teilweise",
+   "deutung": "Bauzettel geschrieben, wartet auf Okay. Gemessen vorab (ohne Änderung): Probe-Merge 02.12. mit denselben Konflikten wie in der Übergabe; shapely 2.2.0/GEOS 3.14.1 aus dem Quellcode → Hauptspieldatei (Basis f9005ac), Probe B und ganze Stadtkette stadt.py byte-gleich.",
+   "fehlt": "Bau (Anforderungen 4 und 5) wartet auf Okay"
   }
  ]
 }

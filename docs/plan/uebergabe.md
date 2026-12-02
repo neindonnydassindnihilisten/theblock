@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 90, 19.11.2026, 06:31)
+# THE BLOCK – Übergabe (Fassung 91, 02.12.2026, 13:35; Kopfteil zum Zusammenführen, Rest Fassung 90)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F64), `docs/plan/entscheidungen.md`.
 
@@ -14,6 +14,11 @@
   1b. Nach dem Klonen `git fetch --depth=50 origin claude/karte3` – im flachen Klon (nur ein Commit) zählt die Okay-Sperre der Abnahme alle Dateien als geändert (`tools/abnahme.py` Z. 49; Entscheidung 21:58).
   2. `python3 tools/abnahme.py` (muss ohne Fehler laufen)
   3. `python3 tools/regelcheck.py vollstaendig`
+
+## Zuerst (02.12.2026, 13:35): Zusammenführen der Ausbau-Spuren A–E – Auftrag 2026-12-02-1335-gesamt
+- Die fünf Spuren (Zweige `claude/ausbau-geld`, `-verkehr`, `-kampf`, `-stadt`, `-innen`) sind fertig, aber nie zusammengeführt. Das Zusammenführen übernimmt dieser Zweig `claude/ausbau-gesamt`. Wer ihn sieht: nicht zweimal anlegen.
+- Bauzettel `docs/plan/bauzettel-zusammenfuehren-gesamt.md` (13:35) **wartet auf Okay**. Gebaut ist noch nichts.
+- shapely: In der Cloud-Umgebung ist pip gesperrt. shapely 2.2.0 und GEOS 3.14.1 wurden aus dem Quellcode von GitHub gebaut (dazu Cython, meson, meson-python, flit_core, ladybug-geometry, polyskel). Damit waren die Hauptspieldatei, Probe B und die ganze Stadtkette byte-gleich. shapely 2.1.1/GEOS 3.13.1 ist **nicht** byte-gleich (Bodendreiecke).
 
 ## Die fünf wichtigsten Regeln für den nächsten Schritt
 1. **Auftrag zuerst eintragen (F46).** Der erste Befehl jedes Auftrags ist sein Eintrag in `docs/plan/auftraege.json`, mit Wortlaut und Anforderungen. Erst danach wird gearbeitet. Uhrzeiten kommen nur aus `date`, im selben Befehl, der den Text schreibt (F25).

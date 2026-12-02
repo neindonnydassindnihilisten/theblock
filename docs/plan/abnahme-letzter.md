@@ -1,18 +1,16 @@
-# Abnahme-Bericht 2026-11-30-1110-ausbau-a (30.11.2026)
+# Abnahme-Bericht 2026-12-02-1335-gesamt (02.12.2026)
 
-Auftrag im Wortlaut: „Antworten des Projektinhabers zum Kippen (30.11.2026, 07:0x, Auswahl im Chat zu kurzstand-a.md Abschnitt 8): (1) Kurier vom Kiosk (E6, ~500 DM je echte Stunde, bester sauberer Weg, 5 × Anstellung): „Weniger Lohn“ – „Etwa auf das Doppelte einer Anstellung (rund 200 DM je Stunde)“ → als nächstes Stück mit Prüfung zuerst: Lohn des Kuriers so senken, dass er gemessen bei etwa 200 DM je echte Stunde liegt (Runden 3 je Spieltag bleiben), Gegenproben, Geld-Leiter nachmessen, Wahl „vom Projektinhaber entschieden, 30.11.“. (2) Waschen über Immobilien (E2): „So lassen (Vorschlag)“ – als „vom Projektinhaber bestätigt, 30.11.“ in die Wahlen. Trag beides als Auftrag in auftraege.json ein. Laufende Gegenproben fertig laufen lassen, dann (1)."
+Auftrag im Wortlaut: „Projektinhaber, 02.12.2026, 13:00 (mit der Übergabe des Kollegen „the-block-uebergabe-kollege.md“): „hier das update. check das mal aus und hol dich auf den neusten stand. das steht jetzt alles drin. kannst du aus dem was da drin ist und der neuen fahrdynamik mal eine spielbare version rausholen?“ – Auswahl 13:0x: „sorge dafür, dass shapely funktioniert, es muss kompatibel sein.“, Probe „B Verkehr“ (geschickt); Auswahl 13:3x: „Bauzettel schreiben (Vorschlag)“."
 
-**4 erfüllt · 0 teilweise · 3 offen · 0 nicht möglich · Fehler im Check: 2**
+**3 erfüllt · 0 teilweise · 2 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Beides als Auftrag in auftraege.json eingetragen | ✔ erfüllt | docs/plan/auftraege.json vorhanden und belegt |
-| 2 | (2) E2 Waschen über Immobilien als „vom Projektinhaber bestätigt, 30.11.“ in die Wahlen | ✔ erfüllt | docs/plan/wahlen-a.md vorhanden und belegt; docs/plan/kurzstand-a.md vorhanden und belegt |
-| 3 | Laufende Gegenproben fertig laufen lassen (Lauf 19: Geld-Leiter mit dem Kurier, Gegenproben 12/12) | ✔ erfüllt | docs/plan/kurzstand-a.md vorhanden und belegt |
-| 4 | (1) Prüfung zuerst: Messung Kurier etwa 200 DM je echte Stunde (Ausgangswert ~480) | ○ offen | nicht gebaut – Antwort kam nach Bauende (Lauf 19 endete 11:05, ab 11:00 kein neues Stück); als erster Punkt in kurzstand-a.md Abschnitt 9 Punkt 0 |
-| 5 | (1) Lohn des Kuriers senken, Runden 3 je Spieltag bleiben | ○ offen | nicht gebaut (wie Nr. 4) |
-| 6 | (1) Gegenproben Kurier und Kurier-Gesamt, Geld-Leiter nachmessen | ○ offen | nicht gebaut (wie Nr. 4) |
-| 7 | (1) Wahl „vom Projektinhaber entschieden, 30.11.“ in die Wahlen | ✔ erfüllt | docs/plan/wahlen-a.md vorhanden und belegt |
+| 1 | Bauzettel fürs Zusammenführen der fünf Ausbau-Spuren (Auswahl 13:3x „Bauzettel schreiben“) | ✔ erfüllt | docs/plan/bauzettel-zusammenfuehren-gesamt.md vorhanden und belegt |
+| 2 | shapely kompatibel („sorge dafür, dass shapely funktioniert, es muss kompatibel sein“): shapely 2.2.0/GEOS 3.14.1 aus dem Quellcode, drei Neubauten byte-gleich | ✔ erfüllt | docs/plan/bauzettel-zusammenfuehren-gesamt.md vorhanden und belegt |
+| 3 | Spur-Probe B Verkehr mit neuer Fahrdynamik zum Anspielen geschickt (Auswahl „B Verkehr“) | ✔ erfüllt | 4 |
+| 4 | Fünf Spuren zu claude/ausbau-gesamt zusammenführen, Daten von D neu, alle Tests | ○ offen | wartet auf Okay zum Bauzettel |
+| 5 | Gemeinsame spielbare Probe dist/der-block-karte3-probe-ausbau.html mit Fahrdynamik Fassung 8 | ○ offen | wartet auf Okay zum Bauzettel |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -24,17 +22,13 @@ Auftrag im Wortlaut: „Antworten des Projektinhabers zum Kippen (30.11.2026, 07
 | Neue Seite hängt nicht am alten Spiel | ✔ | ENDE |
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
-| Entscheidungsliste nachgezogen (heute) | ✗ | 0 (Rückgabewert 1) |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – letzter Auftrag 2026-11-30-1110-ausbau-a ohne System (Frage oder Doku) |
-| Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✗ | FEHLER: ausbau-1127.md: 11:30 liegt nach der letzten Änderung der Datei (11:08) (Rückgabewert 1) |
+| Entscheidungsliste nachgezogen (heute) | ✔ | 1 |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – letzter Auftrag 2026-12-02-1335-gesamt ohne System (Frage oder Doku) |
+| Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (17 SB-Regeln) |
-| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – Auftrag 2026-11-30-1110-ausbau-a braucht keinen Lesenachweis |
-| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-11-30-1110-ausbau-a ohne neue Bauregel |
-| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-11-30-1110-ausbau-a ist keine Lieferung |
+| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – Auftrag 2026-12-02-1335-gesamt braucht keinen Lesenachweis |
+| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-12-02-1335-gesamt ohne neue Bauregel |
+| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-12-02-1335-gesamt ist keine Lieferung |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
 | Okay-Sperre | ✔ | keine Änderung an Code, Spieldatei, Kartendaten oder CLAUDE.md |
-
-## Fehler
-- Daueranforderung „Entscheidungsliste nachgezogen (heute)" nicht bestanden – 0 (Rückgabewert 1)
-- Daueranforderung „Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25)" nicht bestanden – FEHLER: ausbau-1127.md: 11:30 liegt nach der letzten Änderung der Datei (11:08) (Rückgabewert 1)
