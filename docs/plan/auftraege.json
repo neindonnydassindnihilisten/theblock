@@ -37535,6 +37535,91 @@
     "wortlaut": "Ja, so auf die Stadt (Vorschlag)",
     "zeit": "03.12.2026, 20:55"
    }
+  },
+  {
+   "id": "2026-12-03-2135-boden-zugaenge",
+   "zeit": "2026-12-03 21:35",
+   "eingetragen": "03.12.2026, 21:36",
+   "wortlaut": "Kollege, 03.12.2026, 21:35: „folgendes: ich weiß nicht ob du schon boden eingefügt hast, jedefalls sieht man den nicht. vielleicht liegt er ein bisschen zu tief, weil man sieht einfach nur eine platzhalterfarbe als boden. grasflächen und so wären mal gut. lass das zusammen durchegehen. außerdem kann ich keine läden betreten bzw. den kiosk zb nicht aufrufen, gibt es dafür schon eine tastenbelegung? überoüf die mal und sorge dafür, dass das UI besser wird, das wird wirklich langsam wichtig. man irrt so bisschen umher, aber die zugänge zu den jewieligen sachen sollten klar erkennbar sein.“ — Auswahl 21:47: Boden „Mit Himmel zusammen“; Zugänge „Marke am Eingang (Vorschlag), Echte Tür auf die Fassade, die taste l ist doch shcon belegt, damit öffnet mal das menp, nimm eine andere nicht belgete taste“; Betreten „Drinnen-Ansicht als Bild (Vorschlag)“. Bauzettel: „Okay, so bauen (Vorschlag)“.",
+   "system": "spielstand",
+   "bezug": "2026-12-03-2003-bilder-einbauen",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Befund Boden und Läden mit Ursache bis zur Codezeile beantwortet, Vorschlag, Rückfrage."
+    },
+    {
+     "nr": 2,
+     "text": "A Böden aus „Generierte Visuals/art/boden“ auf den flachen Flächen je Code – erst Probe an 6 Stellen, zweiter Prüfer, Okay, dann Stadt."
+    },
+    {
+     "nr": 3,
+     "text": "B Himmel Tag/Abend/Nacht nach Uhrzeit."
+    },
+    {
+     "nr": 4,
+     "text": "C Marke am Eingang (Kreis mit Symbol, ab 60 m, nicht durch Häuser), Hinweis „O – reingehen“."
+    },
+    {
+     "nr": 5,
+     "text": "D Türbild an der echten Ladentür."
+    },
+    {
+     "nr": 6,
+     "text": "E Taste O: Drinnen-Ansicht mit Ladenbild und Einträgen des Ladens; Esc/O hinaus; L bleibt."
+    }
+   ],
+   "status": "in Arbeit",
+   "deutung": "Gemeldete Fehler: erst beantworten (Stelle, Ursache, Vorschlag, Okay?), nicht beheben; Boden und UI zusammen durchgehen.",
+   "okay": {
+    "wortlaut": "Okay, so bauen (Vorschlag)",
+    "zeit": "03.12.2026, 21:49 (Bauzettel docs/plan/bauzettel-boden-zugaenge.md)"
+   },
+   "neue_regel": true,
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "**Bestehende Kerne** (Geld, Wirtschaft, Betriebe, Leute, Polizei, ÖPNV, Taxi, Bahn) werden über ihre Schnittstellen benutzt.",
+     "regel": "Reingehen (O) und Marken lesen Läden und Türen aus D.k3w und wi.hier; kein Kern wird geändert, welt_motor.html nur über Einsätze beim Bauen der Spielfassung."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "**Eine Wahrheit:** Jede Tatsache steht an genau einer Stelle (Karte, Plätze, Ereignisse). Gezeichnet und gerechnet wird aus derselben Quelle.",
+     "regel": "Marke, Türbild und Drinnen-Ansicht hängen am selben Türpunkt (wirtschaft.json tuer) wie wi.hier; Bodenbilder hängen am Code der Fläche, die Spiellogik liest weiter die Bodenart."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "- **Lehre:** Jeder Laden braucht eine Hauswand oder ein eigenes Häuschen; Deko nie vor den Eingang.",
+     "regel": "Die Marke liegt vor der Tür am Boden und verdeckt nichts; Drinnen-Ansicht nach „Richtige Stores“ (Verkäufer hinter der Theke); Abschnitt 9 ist noch nicht durchgegangen, der Wunsch vom 03.12. gilt."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Böden und Türbilder sind neue Regeln für die ganze Stadt: Probe an 6 Stellen, zweiter Prüfer, Okay, dann Stadt."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: D.formen 373 ha flache Flächen (Code 3 Grün 162 ha; 30–39 Grundstücke 199 ha; 20 Parkplatz 1 ha; 21 Pflaster 0,5 ha), Shader P_FORM Zeile 115; art/karte3/wirtschaft.json 476 Läden, 444 mit Türpunkt, 40 Ladenarten; Ladenbilder für 9 Arten; Bilder im Ordner art/boden (Rasen, Rasen arm, Hof, Kopfstein, Klinker, Granit, Platten, Asphalt einfach, Hafen, Himmel Tag/Abend/Nacht).",
+    "f2": "Annahmen: (1) P_FORM kann über einen Einsatz Bilder lesen – Zeile einmal vorhanden, Bindung beim Bau zuerst gemessen; (2) Böden kachelbar – nicht geprüft, Probe zeigt es; (3) Türpunkt liegt an der Hauswand – wi.hier misst Tür bis 12 m, Türbild-Abstand misst C4; (4) Taste O frei – in der Spieldatei gesucht, keine Bindung; (5) Himmel hinter der Stadt – Löschfarbe fest, wird zuerst gemessen.",
+    "f3": "Ursache Boden: die flache Planfarben-Schicht der Karte-3-Flächen (Flächenplan 15./16.11.) deckt das Bild; nicht Höhe. Ursache Zugänge: echter Eingang unsichtbar (Raster-Türen, kleiner Name ab 30 m), kein Innenraum. Gleicher Grund schon einmal: zweiter Prüfer Befund 2 und 11 (Türen im Raster). Gehört in die Spielfassung (Darstellung), nicht in den Generator.",
+    "f4": "Gemessen mit test/k3-zugang-welt.cjs (vor dem Bau): C1 Boden streut, C2 Himmel, C3 Marken, C4 Türbilder, C5 Taste O; Gegenprobe ohne Böden (C1 rot). Ausgangswerte: 373 ha flach, Spielfassung 29 063 070 Byte, 60/60 Türen nennen den Laden, Hauptdatei sha1 c2f47f8405d7.",
+    "f5": "Bilder: 6 Stellen von oben und Schulter vorher/nachher (Boden), Tag und Nacht (Himmel), vor einem Kiosk mit Marke und Tür, Drinnen-Ansicht nach O; an den Kollegen vor der Stadt.",
+    "f6": "Kleinster Schritt: Probe Boden an 6 Stellen plus Marke/Tür/O an einem Kiosk; dann Okay. Nicht angefasst: welt_motor.html, Hauptspieldatei, src/k3, Taste L, alt/."
+   },
+   "probe": {
+    "bild": "art/karte3/boden-probe.jpg",
+    "zugang": "art/karte3/zugang-probe.jpg",
+    "stellen": [
+     "Altstadt",
+     "Gründerzeit Nord",
+     "Ostvorstadt",
+     "Meile",
+     "Platte Ost",
+     "Hafen West"
+    ],
+    "vorbild": [
+     "art/stil/final/01_viertel_von_oben.png",
+     "art/stil/final/06_ost_collage.png",
+     "art/stil/final/04_kiosk_spielhalle_nacht.png"
+    ],
+    "datei": "dist/der-block-spiel-boden-probe.html"
+   }
   }
  ]
 }

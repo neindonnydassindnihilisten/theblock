@@ -119,6 +119,10 @@ color:#2b2620;border:2px solid #3a332b;border-radius:5px 9px 6px 10px;box-shadow
 #spielMenue{left:50%;transform:translateX(-50%) rotate(-.4deg);bottom:150px;width:460px;max-height:52vh;overflow:auto;display:none;padding:6px 0}
 #spielMenue .kopf{padding:2px 12px 4px;font:700 18px ${HAND};border-bottom:1.5px solid #3a332b}#spielMenue .gr{padding:5px 12px 0;font:13px ${HAND};color:#5a5248}
 #spielMenue .e{padding:3px 12px;cursor:pointer}#spielMenue .e.an{background:#3a332b;color:#f4efe3}#spielMenue .fuss{padding:4px 12px 0;font-size:11px;color:#5a5248;border-top:1px solid #b9ae9a;margin-top:4px}
+#spielMenue.drinnen{left:0;top:0;bottom:auto;width:100vw;height:100vh;max-height:none;transform:none;border:0;border-radius:0;box-shadow:none;padding:0;background-size:cover;background-position:center;overflow:hidden}
+#spielMenue.drinnen .dr-liste{position:absolute;right:4vw;bottom:6vh;width:420px;max-height:60vh;overflow:auto;background:#f4efe3;border:2px solid #3a332b;border-radius:5px 9px 6px 10px;box-shadow:3px 4px 0 rgba(43,38,32,.35);padding:6px 0;transform:rotate(-.6deg)}
+#spielMenue.drinnen .dr-blatt{position:absolute;left:10vw;top:30vh;font:700 46px "Bradley Hand","Segoe Print",cursive;color:#3a332b;transform:rotate(-2deg)}#spielMenue .leer{padding:3px 12px;color:#5a5248}
+body.sp-drinnen #spielEingang,body.sp-drinnen #spielMarken,body.sp-drinnen #spielMini,body.sp-drinnen #spielHandy,body.sp-drinnen #spielWaffe,body.sp-drinnen #spielZiel,body.sp-drinnen #spielHand,body.sp-drinnen #spielTuerNamen{display:none!important}
 #spielMeldung{left:50%;transform:translateX(-50%) rotate(.5deg);top:68px;max-width:600px;display:none;text-align:center;background-color:#f6e7a1;font:16px ${HAND}}
 body:not(.sp-hilfe-an) #hilfe{display:none!important}body.sp-hilfe-an #hilfe{left:50%!important;top:70px!important;bottom:auto!important;transform:translateX(-50%);z-index:35}`;
   document.head.appendChild(css);
@@ -163,12 +167,22 @@ body:not(.sp-hilfe-an) #hilfe{display:none!important}body.sp-hilfe-an #hilfe{lef
     menue.eintraege = E; menue.sel = 0; menue.titel = 'Ort suchen'; menue.ortArt = null; zeichneMenue(); }
   function menueAuf() { if (window.__taste) for (const k in window.__taste) window.__taste[k] = 0;
     const h = hierEintraege(); menue.eintraege = h.E; menue.titel = h.titel; menue.ortArt = h.ortArt; menue.sel = h.E.sel0 || 0; menue.offen = true; MENUE.style.display = 'block'; zeichneMenue(); }
-  function menueZu() { menue.offen = false; MENUE.style.display = 'none'; }
+  function menueZu() { menue.offen = false; MENUE.style.display = 'none'; if (menue.drinnen) { menue.drinnen = null; MENUE.classList.remove('drinnen'); document.body.classList.remove('sp-drinnen'); MENUE.style.backgroundImage = ''; delete MENUE.dataset.laden; delete MENUE.dataset.bild; } }
+  // Drinnen-Ansicht (Auftrag 2026-12-03-2135-boden-zugaenge, Taste O in spiel_zugang.js): dieselben „Hier“-Einträge wie das Menü L – sie wirken auf den Laden, den wi.hier nennt;
+  // spiel_zugang.js öffnet erst, wenn wi.hier genau diesen Laden nennt (F82: Menü und Knopf meinen denselben Laden)
+  function drinnenAuf(L, art, name, bild) { if (window.__taste) for (const k in window.__taste) window.__taste[k] = 0;
+    const h = hierEintraege(), o = ORTE.find(q => q.L === L), gr = 'Hier: ' + (o ? o.name : name); menue.eintraege = h.E.filter(e => e.gruppe === gr); menue.titel = name; menue.ortArt = null; menue.sel = 0; menue.offen = true;   // nur die Einträge dieses Ladens (nicht Telefon oder Haltestelle daneben)
+    menue.drinnen = { L, bild, name }; MENUE.classList.add('drinnen'); document.body.classList.add('sp-drinnen'); MENUE.dataset.laden = L; MENUE.dataset.bild = bild;
+    const B = typeof D !== 'undefined' && D.spielBild ? D.spielBild[bild] : null; MENUE.style.backgroundImage = B ? 'url(' + B + ')' : 'linear-gradient(rgba(110,130,160,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(110,130,160,.16) 1px,transparent 1px)';
+    MENUE.style.backgroundColor = '#efe6d2'; if (!B) MENUE.style.backgroundSize = '13px 13px'; else MENUE.style.backgroundSize = '';
+    MENUE.style.display = 'block'; zeichneMenue(); }
   // Bilder (Auftrag 2026-12-03-2003-bilder-einbauen): Ladenbild unter dem Kopf und kleine Bilder an Einträgen kommen aus spiel_bilder.js, wenn gebaut
   function zeichneMenue() { let g = null, h = '<div class="kopf">' + esc(menue.titel) + '</div>' + (window.__spielBildKopf && menue.ortArt ? window.__spielBildKopf(menue.ortArt) : '');
     const bildE = e => (window.__spielBildEintrag && !e.tue ? window.__spielBildEintrag(e) : '');
     menue.eintraege.forEach((e, i) => { if (e.gruppe !== g) { g = e.gruppe; h += '<div class="gr">' + esc(g) + '</div>'; } h += '<div class="e' + (i === menue.sel ? ' an' : '') + '" data-i="' + i + '">' + bildE(e) + (i < 9 ? (i + 1) + ' · ' : '') + esc(e.t) + '</div>'; });
-    h += '<div class="fuss">W/S wählen · L oder Enter ausführen · Esc zu</div>'; MENUE.innerHTML = h;
+    if (menue.drinnen) { if (!menue.eintraege.length) h += '<div class="leer">Hier gibt es gerade nichts zu tun.</div>';
+      h += '<div class="fuss">W/S wählen · Enter ausführen · Esc oder O: raus</div>'; MENUE.innerHTML = (MENUE.dataset.bild === 'blatt' ? '<div class="dr-blatt">' + esc(menue.drinnen.name) + '</div>' : '') + '<div class="dr-liste">' + h + '</div>'; }
+    else { h += '<div class="fuss">W/S wählen · L oder Enter ausführen · Esc zu</div>'; MENUE.innerHTML = h; }
     const an = MENUE.querySelector('.e.an'); if (an) an.scrollIntoView({ block: 'nearest' }); }
   const esc = t => String(t).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
   MENUE.addEventListener('click', ev => { const e = ev.target.closest('.e'); if (e) { menue.sel = +e.dataset.i; waehle(); } });
@@ -183,7 +197,7 @@ body:not(.sp-hilfe-an) #hilfe{display:none!important}body.sp-hilfe-an #hilfe{lef
       else if (e.code === 'KeyS' || e.code === 'ArrowDown') { menue.sel = (menue.sel + 1) % n; zeichneMenue(); }
       else if (!e.repeat && (e.code === 'KeyL' || e.code === 'Enter' || e.code === 'Space')) waehle();
       else if (!e.repeat && /^Digit[1-9]$/.test(e.code)) { const i = +e.code.slice(5) - 1; if (i < n) { menue.sel = i; waehle(); } }
-      else if (e.code === 'Escape' || e.code === 'Backspace') menueZu();
+      else if (e.code === 'Escape' || e.code === 'Backspace' || (e.code === 'KeyO' && menue.drinnen)) menueZu();
       return; }
     if (e.code === 'KeyL' && !e.repeat) { e.stopImmediatePropagation(); e.preventDefault(); menueAuf(); }
   }, true);
@@ -250,6 +264,6 @@ body:not(.sp-hilfe-an) #hilfe{display:none!important}body.sp-hilfe-an #hilfe{lef
   const arten = () => { const c = {}; for (const a of ['kiosk', 'werkstatt', 'autohaendler', 'waffen', 'krankenhaus', 'apotheke', 'telefon', 'haltestelle', 'bahnhalt', 'innen', 'laden', 'treff']) c[a] = ORTE.filter(o => passt(o, a)).length; return c; };
   function hinTest(o, auto) { D.orte.push({ n: 'Test: Spielfassung – ' + o.name, x: o.x, z: o.y, blick: 0 }); window.__sprung(D.orte.length - 1); D.orte.pop(); if (auto && window.__autoHer) window.__autoHer(); }
   function tueTest(t) { menueAuf(); const i = menue.eintraege.findIndex(e => e.t.startsWith(t)); if (i < 0) { const alle = menue.eintraege.map(e => e.t); menueZu(); return { ok: false, text: 'kein Eintrag ' + t, alle }; } menue.sel = i; return waehle(); }
-  const S = { ORTE, AN, UNTERWEGS, pruefeTabelle, arten, naechster, hinTest, tueTest, menueAuf, menueZu, runde, rundeStand: () => ({ an: rundeAn, i: schritt, fertig }), devZeigen, zeichne, zielSetzen, aktuellesZiel, devAn: () => devAn, melde, ART_NAME };
+  const S = { ORTE, AN, UNTERWEGS, pruefeTabelle, arten, naechster, hinTest, tueTest, menueAuf, menueZu, runde, rundeStand: () => ({ an: rundeAn, i: schritt, fertig }), devZeigen, zeichne, zielSetzen, aktuellesZiel, devAn: () => devAn, melde, ART_NAME, drinnenAuf };
   window.__spiel = () => S;
 })();

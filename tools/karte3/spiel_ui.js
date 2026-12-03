@@ -175,7 +175,7 @@
   // Umhüllung: der Motor ruft namenZeigen(VP, eye) in jedem Bild – erst seine Straßennamen, dann die Türnamen
   if (typeof namenZeigen === 'function') { const alt = namenZeigen; namenZeigen = function (VP, eye) { alt(VP, eye); try { if (!K.offen) tuerNamen(VP, eye); } catch (e) {} }; }   // eslint-disable-line no-global-assign
 
-  window.__spielUI = () => ({ route, karteAuf, karteZu, karteOffen: () => K.offen, weltZuBild, bildZuWelt,
+  window.__spielUI = () => ({ SYM, route, karteAuf, karteZu, karteOffen: () => K.offen, weltZuBild, bildZuWelt,
     symbole: () => SYMB.map(y => ({ art: y.a, name: y.o.name, x: y.o.x, y: y.o.y, bx: y.bx, by: y.by })),
     ziel: () => { const z = SP.aktuellesZiel(); return z ? { x: z.x, y: z.y, name: z.name } : null; }, zielSetzen: SP.zielSetzen,
     tuerNamen: () => tnSicht, miniZiel: () => miniZiel, knotenBei, zeichneMini, bildMasse: () => [bild.width, bild.height, bildOk] });

@@ -3,6 +3,7 @@
 # Höhe je Feld, Bruchkanten, Wasserspiegel, Felder und Körper kommen fertig aus dem Generator (tools/karte3/gen.py). Hier wird nichts geformt, angepasst oder hinterfüllt.
 # Motor, Figur und Kameras sind dieselben wie in Karte 2 (tools/welt_motor.html); der Figur-Teil ist aus tools/welt_bau.py übernommen (Karte 2 bleibt unberührt).
 # Aufruf: python3 tools/karte3/welt3.py   → dist/der-block-karte3.html
+import subprocess
 import math, os, sys, json, base64, io, math, heapq
 import numpy as np
 from PIL import Image
@@ -1731,7 +1732,7 @@ if _SB and os.environ.get('SPIEL_KIT') == '1':
         if _f.startswith('f2_'): D['kit'][_f] = _url('art/spiel/fassade/' + _f[3:] + '.webp')
         elif _f.startswith('d2_'): D['kit'][_f] = _url('art/spiel/dach/' + _f[3:] + '.webp')
     # Menü L und Hände (spiel_bilder.js): Ladenbild je Ladenart, Bild je Automodell (Auswahl des Kollegen „Vorschlag so“), Waren je Menütext, Hände je Waffe
-    _LADEN = dict(kiosk='laden_bude', spaeti='laden_bude', autohaendler='laden_autos', werkstatt='laden_tuner', waffen='laden_waffen', apotheke='laden_klinik', krankenhaus='laden_klinik', baumarkt='laden_baumarkt')
+    _LADEN = dict(kiosk='laden_bude', spaeti='laden_bude', autohaendler='laden_autos', werkstatt='laden_tuner', waffen='laden_waffen', apotheke='laden_klinik', krankenhaus='laden_klinik', baumarkt='laden_baumarkt', mixtape='laden_kopier')
     _AUTO = dict(rostlaube='auto_klammer', kiste='auto_kiste', boombox_van='auto_van', schlitten='auto_limo', turbo_gt='auto_sport')
     _WARE = [['Verband', 'ware_verband'], ['Kleidung', 'ware_jacke'], ['Lackieren', 'ware_farbe'], ['Tuning: motor', 'ware_motor'], ['Tuning: bremsen', 'ware_bremse'],
              ['Tuning: reifen', 'ware_reifen'], ['Tuning: panzer', 'ware_panzerplatte'], ['Tuning: nitro', 'ware_nitro'], ['Sturmhaube', 'ware_sturmhaube'], ['Kurier', 'ware_tasche']]
@@ -1742,6 +1743,68 @@ if _SB and os.environ.get('SPIEL_KIT') == '1':
     for _r, _k in _WARE: D['spielBild'][_k] = _url('art/spiel/ware/' + _k[5:] + '.webp')
     for _k in _HAENDE: D['spielBild']['hand_' + _k] = _url('art/spiel/hand/' + _k + '.webp')
     D['spielBildRegeln'] = dict(FASSADEN=_SB_FAS, LADEN=_LADEN, AUTO=_AUTO, WARE=_WARE)
+# SPIELFASSUNG Ende
+# SPIELFASSUNG Anfang: Böden, Himmel, Zugänge (Auftrag 2026-12-03-2135-boden-zugaenge, Bauzettel docs/plan/bauzettel-boden-zugaenge.md) – nur mit SPIEL_KIT=1 und
+# SPIEL_BODEN=probe (Flächen und Türbilder bis 120 m um die 6 Probestellen, Regel 18) oder SPIEL_BODEN=stadt. Himmel, Marken und Taste O gelten überall (Bedienung, keine Bauregel).
+_SBo = os.environ.get('SPIEL_BODEN')
+if _SBo and os.environ.get('SPIEL_KIT') == '1' and os.environ.get('SPIEL_BILDER'):
+    import base64 as _b64
+    from shapely.geometry import Point as _Pt, LineString as _LS
+    from shapely.strtree import STRtree as _STR
+    from scipy.spatial import cKDTree as _KD
+    _url = lambda pf: 'data:image/webp;base64,' + _b64.b64encode(open(pf, 'rb').read()).decode()
+    _BO_ORTE = [(1262, 1644), (1062, 642), (1615, 1491), (500, 1615), (1386, 401), (600, 1780)]; _BO_R = 120
+    _im = (lambda x, y: any(math.hypot(x - a, y - b) <= _BO_R for a, b in _BO_ORTE)) if _SBo == 'probe' else (lambda x, y: True)
+    # Bild-Codes der Flächen (≥ 100); Maßstab in m je Bild und Abtönung (Palette: mattes Grün, nicht kräftig)
+    _BB = {101: ('g_rasen', 'rasen', 6.0, [.84, .88, .74]), 102: ('g_rasen_arm', 'rasen_arm', 6.0, [.95, .95, .9]), 103: ('g_hof', 'hof', 6.0, [.95, .95, .95]),
+           104: ('g_kopf', 'kopf', 3.5, [.95, .95, .95]), 105: ('g_klinker', 'klinker', 3.0, [.92, .9, .9]), 106: ('g_granit', 'granit', 5.0, [.95, .95, .95]),
+           107: ('g_platten', 'platten', 3.0, [.95, .95, .95]), 108: ('g_asphalt', 'asphalt_einfach', 8.0, [.95, .95, .95]), 109: ('g_hafen', 'hafen', 5.0, [.92, .92, .92]),
+           110: ('g_rasen', 'rasen', 6.0, [.84, .88, .74])}          # 110: Rasen mit Plattenwegen (Wohnhof der 50er, Platte)
+    _HV = [(sum(q[0] for q in _k['p']) / len(_k['p']), sum(q[1] for q in _k['p']) / len(_k['p']), _k.get('viertel') or '') for _k in json.load(open('art/karte3/stadt-haeuser/haeuser.json'))['koerper']]
+    _kd = _KD([(a, b) for a, b, _ in _HV])
+    _markt = [_pl for _pl in K.get('plaetze', []) if 'markt' in _pl['n'].lower()]
+    from shapely.geometry import Polygon as _Pg
+    _markt = [_Pg(_pl['p']) for _pl in _markt if len(_pl['p']) >= 3]
+    def _bild(t, x, y):
+        if os.environ.get('SPIEL_BODEN_GEGENPROBE') == 'flach': return t
+        if t == 3: _d, _i = _kd.query((x, y)); return 102 if _d < 150 and _HV[_i][2].startswith('Platte') else 101
+        if t == 21: return 106 if any(m.contains(_Pt(x, y)) for m in _markt) else 105
+        return {30: 104, 31: 103, 32: 103, 33: 101, 34: 110, 35: 110, 36: 108, 37: 109, 38: 109, 39: 107, 20: 108}.get(t, t)
+    _nb = 0
+    for _f in D.get('formen') or []:
+        _T = _f[2]; _a = 0; _mx = _mz = 0
+        for _k in range(0, len(_T), 6):
+            _aa = abs((_T[_k + 2] - _T[_k]) * (_T[_k + 5] - _T[_k + 1]) - (_T[_k + 4] - _T[_k]) * (_T[_k + 3] - _T[_k + 1])) / 2; _a += _aa
+            _mx += (_T[_k] + _T[_k + 2] + _T[_k + 4]) / 3 * _aa; _mz += (_T[_k + 1] + _T[_k + 3] + _T[_k + 5]) / 3 * _aa
+        if not _a or not _im(_mx / _a, _mz / _a): continue
+        _n = _bild(_f[0], _mx / _a, _mz / _a)
+        if _n != _f[0]: _f[0] = _n; _nb += 1
+    for _c, (_k, _d, _m, _t) in _BB.items(): D['kit'][_k] = _url('art/spiel/boden/' + _d + '.webp')
+    print('Böden: %d Flächen mit Bild (%s)' % (_nb, _SBo))
+    # Türbild an der echten Ladentür: flacher Körper 1,6 × 0,12 m, 2,6 m hoch, mittig auf der nächsten Hauswand (Bild art/spiel/fassade/tuer.webp, nur Erdgeschoss-Hälfte)
+    _segs = []; _segh = []
+    for _hh in HAUS:
+        if _hh.get('k', 1) != 1: continue
+        _P = _hh['p']
+        for _i in range(len(_P)): _segs.append(_LS([_P[_i], _P[(_i + 1) % len(_P)]])); _segh.append(_hh)
+    _tree = _STR(_segs); D['arten'].append('ladentuer'); _ia = len(D['arten']) - 1; D['fas'].append(['f2_tuer', [1, 1, 1], 1.6]); D['kit']['f2_tuer'] = _url('art/spiel/fassade/tuer.webp')
+    _nt = 0; D['tueren'] = []
+    for _l in D['k3w']['laeden']:
+        if not _l.get('tuer') or not _im(*_l['tuer']): continue
+        _pt = _Pt(_l['tuer']); _j = _tree.nearest(_pt); _sg = _segs[_j]
+        if _sg.distance(_pt) > 1.5: continue                                         # Tür nicht an einer Wand (Daten) – kein Türbild
+        (_x0, _y0), (_x1, _y1) = _sg.coords; _L = math.hypot(_x1 - _x0, _y1 - _y0) or 1; _tx, _ty = (_x1 - _x0) / _L, (_y1 - _y0) / _L
+        _pp = _sg.interpolate(_sg.project(_pt)); _nx, _ny = -_ty, _tx
+        if (_l['tuer'][0] - _l['x']) * _nx + (_l['tuer'][1] - _l['y']) * _ny < 0: _nx, _ny = -_nx, -_ny     # Normale nach außen (weg von der Ladenmitte)
+        _cx, _cy = _pp.x + _nx * .03, _pp.y + _ny * .03; _hw, _hd = .8, .06
+        _poly = [[_cx - _tx * _hw - _nx * _hd, _cy - _ty * _hw - _ny * _hd], [_cx + _tx * _hw - _nx * _hd, _cy + _ty * _hw - _ny * _hd], [_cx + _tx * _hw + _nx * _hd, _cy + _ty * _hw + _ny * _hd], [_cx - _tx * _hw + _nx * _hd, _cy - _ty * _hw + _ny * _hd]]
+        _z = _segh[_j]['z']; HAUS.append(dict(p=[[round(a, 3), round(b, 3)] for a, b in _poly], z=_z, h=2.6, u=_z, s=1, a=_ia, d=0, nr=990001 + _nt, k=1)); _nt += 1
+        D['tueren'].append([round(_cx, 2), round(_cy, 2), _l['id']])
+    print('Türbilder: %d' % _nt)
+    for _k in ('tag', 'abend', 'nacht'): D['spielBild']['himmel_' + _k] = _url('art/spiel/himmel/' + _k + '.webp')
+    D['spielBild']['laden_kopier'] = _url('art/spiel/laden/kopier.webp')
+    D['spielZugangRegeln'] = dict(BODEN={str(c): [k, m, t] for c, (k, d, m, t) in _BB.items()}, bereich=(dict(orte=_BO_ORTE, r=_BO_R) if _SBo == 'probe' else None),
+                                  HIMMEL_RAND={k: v for k, v in ((k, [round(c / 255, 3) for c in Image.open('art/spiel/himmel/' + k + '.webp').convert('RGB').crop((0, 470, 2048, 512)).resize((1, 1), Image.BOX).getpixel((0, 0))]) for k in ('tag', 'abend', 'nacht'))})
 # SPIELFASSUNG Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))
@@ -1763,6 +1826,8 @@ if GELD_PROBE or os.environ.get('INNEN') == '1':
 # Spiel-Schicht über den Kernen (Leiste, Aktionsmenü auf L, geführte Runde, Entwickler-Fenster hinter U); ohne SPIEL=1 bleibt jede Ausgabe byte-gleich
 if os.environ.get('SPIEL') == '1':
     assert GELD_PROBE and os.environ.get('INNEN') == '1', 'SPIEL=1 braucht die gemeinsame Probe (GAMEDESIGN=1, AUSBAU_A–D=1, INNEN=1)'
+    _pk = subprocess.run([sys.executable, 'tools/pruef_kommentar.py', 'tools/karte3/spiel.js', 'tools/karte3/spiel_ui.js', 'tools/karte3/spiel_bilder.js', 'tools/karte3/spiel_zugang.js'], capture_output=True, text=True)
+    assert _pk.returncode == 0, 'Code im Zeilenkommentar (F84/F86) – erst beheben:\n' + _pk.stdout   # Sperre beim Bauen statt Erinnerung (viertes Mal: F86)
     _k = html.rindex('</script></body></html>'); html = html[:_k] + '</script><script>' + open('tools/karte3/spiel.js').read() + html[_k:]
     _k = html.rindex('</script></body></html>'); html = html[:_k] + '</script><script>' + open('tools/karte3/spiel_ui.js').read() + html[_k:]   # Spiel-UI (Auftrag 2026-12-03-1618-spiel-ui)
     if os.environ.get('SPIEL_BILDER') and os.environ.get('SPIEL_KIT') == '1':          # Bilder (Auftrag 2026-12-03-2003-bilder-einbauen): Motor-Einsätze nur in der Spielfassung
@@ -1774,6 +1839,29 @@ if os.environ.get('SPIEL') == '1':
             assert html.count(_alt) == 1, 'Bilder: Stelle im Motor nicht genau einmal gefunden: ' + _alt
             html = html.replace(_alt, _neu)
         _k = html.rindex('</script></body></html>'); html = html[:_k] + '</script><script>' + open('tools/karte3/spiel_bilder.js').read() + html[_k:]
+    if D.get('spielZugangRegeln'):                                                     # Böden, Himmel, Zugänge (Auftrag 2026-12-03-2135-boden-zugaenge): Motor-Einsätze nur in der Spielfassung
+        _BR = D['spielZugangRegeln']['BODEN']; _keys = sorted({v[0] for v in _BR.values()})
+        _glsl = 'uniform sampler2D ' + ','.join('S%d' % i for i in range(len(_keys))) + ';'
+        _zw = []
+        for _c, (_k, _m, _t) in sorted(_BR.items(), key=lambda q: int(q[0])):
+            _zw.append('t==%d.?texture(S%d,q/%.1f).rgb*vec3(%.2f,%.2f,%.2f)' % (int(_c), _keys.index(_k), _m, *_t))
+        _ip = _keys.index('g_platten')
+        _neu = ("void main(){float t=floor(vuv.x+.5);vec2 q=vp.xz;vec3 c=t>99.?(" + ':'.join(_zw) + ":vec3(1,0,1)):farbe(t);"
+                "if(t==110.){vec2 g=abs(fract(q/14.)-.5)*14.;c=mix(c,texture(S%d,q/3.).rgb*.95,step(min(g.x,g.y),.8));}" % _ip +
+                "o=vec4(dunst(raster(c*vc,vp.xz,vd),vd),1.);}`):null;")
+        _bind = "if(formB&&P_FORM){setz(P_FORM);kr(P_FORM);" + "[" + ",".join("['S%d','k_%s']" % (i, k) for i, k in enumerate(_keys)) + "].forEach(([u,t],i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tex[t]);gl.uniform1i(gl.getUniformLocation(P_FORM,u),i)});gl.activeTexture(gl.TEXTURE0);"
+        for _alt, _n in (("void main(){vec3 c=farbe(floor(vuv.x+.5));o=vec4(dunst(raster(c*vc,vp.xz,vd),vd),1.);}`):null;", _neu),
+                         ("precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}${KARO}out vec4 o;${FARBE}\nvoid main(){vec3 c=farbe(floor", None),
+                         ("if(formB&&P_FORM){setz(P_FORM);kr(P_FORM);", _bind),
+                         ("gl.clearColor(.937,.914,.863,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);", "gl.clearColor(.937,.914,.863,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);if(window.__himmel)window.__himmel(gl,eye,ziel,w,h,fov,kam.modus);"),
+                         ("gl.uniform3f(gl.getUniformLocation(p,'nebelf'),.937,.914,.863)", "gl.uniform3fv(gl.getUniformLocation(p,'nebelf'),window.__nebelF||[.937,.914,.863])")):
+            if _n is None: continue
+            assert html.count(_alt) == 1, 'Zugänge: Stelle im Motor nicht genau einmal gefunden: ' + _alt[:60]
+            html = html.replace(_alt, _n)
+        _alt = "out vec4 o;${FARBE}\nvoid main(){float t=floor(vuv.x+.5);vec2 q=vp.xz;"           # Sampler-Deklaration vor main (der Shader steht als Vorlage im Motor)
+        assert html.count(_alt) == 1, 'Zugänge: Shader-Kopf der Flächen nicht gefunden'
+        html = html.replace(_alt, "out vec4 o;${FARBE}" + _glsl + "\nvoid main(){float t=floor(vuv.x+.5);vec2 q=vp.xz;")
+        _k = html.rindex('</script></body></html>'); html = html[:_k] + '</script><script>' + open('tools/karte3/spiel_zugang.js').read() + html[_k:]
 # SPIELFASSUNG Ende
 html = html.replace('__MB__', '%.1f' % (len(html.encode()) / 1e6))
 AUS = os.environ.get('AUS') or 'dist/der-block-karte3.html'
