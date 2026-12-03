@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 95, 02.12.2026, 22:06; Kopfteil Zusammenführen, UI, Aufräumen, Kurier-Lohn; Rest Fassung 90)
+# THE BLOCK – Übergabe (Fassung 96, 03.12.2026, 01:10; Kopfteil Zusammenführen bis Kurier; Rest Fassung 90)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F64), `docs/plan/entscheidungen.md`.
 
@@ -14,6 +14,10 @@
   1b. Nach dem Klonen `git fetch --depth=50 origin claude/karte3` – im flachen Klon (nur ein Commit) zählt die Okay-Sperre der Abnahme alle Dateien als geändert (`tools/abnahme.py` Z. 49; Entscheidung 21:58).
   2. `python3 tools/abnahme.py` (muss ohne Fehler laufen)
   3. `python3 tools/regelcheck.py vollstaendig`
+
+## Zuerst (03.12.2026, 01:10): Kurier K3/K5, Auftrag an den Karten-Chat – Auftrag 2026-12-03-0045-kurier-k3 (00:45)
+- K3/K5 zählen nur noch die Kurier-Buchungen auf der Kasse (Auswahl des Projektinhabers): 7/7, Gegenproben 76/76 auf den Daten von D. Dabei eigener Fehler **F81** (Messung über ein lebendes Objekt), gefunden durch die Gegenproben.
+- **Jobs am Steuer:** Taxi zuerst, 45 % des Fahrpreises + Trinkgeld (Quelle in `bauzettel-steuer-ab.md`); Arbeitgeber „Neue Betriebe“ → **Auftrag an den Karten-Chat** `auftrag-karten-betriebe-taxi-oepnv.md` (auch im Projekt). Der Taxi-Job wartet, bis Taxizentrale und Verkehrsbetrieb in `wirtschaft.json` stehen.
 
 ## Zuerst (02.12.2026, 22:06): Kurier-Lohn gesenkt – Auftrag 2026-12-02-2104-kurier (21:04)
 - Entscheidung des Projektinhabers 30.11. (E6) gebaut: 5 DM je Päckchen, jedes weitere 1 DM mehr (vorher 12/2 DM). Gemessen 212 DM/h statt 480 (Anstellung 98). Prüfung GL6 in `test/k3-geldleiter.cjs` (`--wege kurier,arbeit` misst nur diese Wege, rund 7 min). Belege `art/karte3/kurier-lohn-pruefung.txt`.

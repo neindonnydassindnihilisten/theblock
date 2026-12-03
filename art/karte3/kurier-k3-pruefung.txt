@@ -1,0 +1,5 @@
+Kurier K3/K5 nur über Kurier-Buchungen (Auftrag 2026-12-03-0045-kurier-k3)
+== vorher auf den Daten von D: K3/K5 rot (Einkauf p:P1546 5 DM am Kiosk L026 während der Runde), Gegenproben ausgesetzt (F72)
+== Gegenprobe V17 von Hand nach der Korrektur (F81): ✗ K5 – erkannt
+== nachher, mit Gegenproben:
+ERGEBNIS: 7 von 7 Prüfungen, Gegenproben 76 von 76

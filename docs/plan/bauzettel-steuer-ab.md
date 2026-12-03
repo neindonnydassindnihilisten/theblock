@@ -43,3 +43,13 @@ Fahren selbst (`fahren.js` gesperrt – der Kern liest nur „sitzt im Wagen X m
 - **Der Kurier ist fertig und braucht `steuer.js` nicht** (Punkt 2 oben entfällt dort). Taxi fahren, Lieferfahrer, Bus und Bahn bleiben für den Zusammenführ-Lauf.
 - **Lehren, die für die anderen drei gelten (aus dem zweiten Prüfer Lauf 19, LA32):** (1) vor dem Bauzettel das alte Spiel lesen (`alt/src/66-jobs.js`: Taxi-Job mit Wartezeit des Fahrgasts, Ziel, Frist `limit+20`, Abholen < 3,2 Felder und < 1,6 Felder/s, Trinkgeld nach Tempo); (2) „wie X“ nur nach Lesen der Stelle in X; (3) eine Tätigkeit zur Zeit in beiden Richtungen (`beschaeftigt` mit Schicht, Tagelohn, Musik, Telefon-Auftrag, eigenem Stand, Überfall, Kurier-Runde); (4) Tagesgrenze je Spieler, nicht je Arbeitgeber; (5) Tagesstand in den Spielstand (`spielstand.js` Teil je Kern, Fassung erhöhen); (6) was die Anzeige jedes Bild fragt, zählt nichts; (7) Zeilen in `gesamt.js` nie wörtlich aus einer anderen Stelle kopieren (`k3-stellen-einmal`).
 - **Kurier in `beschaeftigt` der neuen Jobs:** `T.Ku && T.Ku.runde ? 'kurier' : …` – und umgekehrt die neuen Jobs in `beschaeftigt` des Kuriers (`gesamt.js`, Block A7a) und in `spielstand.kann`.
+
+## Entscheidungen des Projektinhabers (03.12.2026, Auswahl im Chat; Auftrag 2026-12-03-0045-kurier-k3)
+- **Reihenfolge:** „Taxi zuerst (Vorschlag)“. Danach kommen Lieferfahrer und Bus/Bahn, jeder Job mit eigenem Bauzettel.
+- **Arbeitgeber:** „Neue Betriebe“, also Taxizentrale und Verkehrsbetrieb mit Gebäude. Der Auftrag an den Karten-Chat steht in `auftrag-karten-betriebe-taxi-oepnv.md`. Der Taxi-Job wird erst gebaut, wenn die Betriebe in den Daten sind.
+- **Taxi-Lohn:** „45 % + Trinkgeld (Vorschlag)“. Der Fahrer bekommt 45 % des Fahrpreises nach Tarif (3 DM + 1,93 DM/km, nachts 2,10 DM/km), dazu Trinkgeld nach Tempo, keins bei Schaden.
+- **Quelle für die 45 %** (gesucht am 03.12.):
+  - Ein Gericht hat eine Vergütung von 45 % der Bareinnahme inklusive 7 % MwSt. für angemessen gehalten (iww.de, „Taxifahrer-Lohn: 45 Prozent der Bareinnahme sind angemessen“).
+  - Berichte aus Berlin nennen eine Umsatzprovision von etwa 45 % (jungle.world).
+  - In Österreich liegt die Umsatzbeteiligung bei 30–40 % (derstandard.at).
+  - 45 % liegt damit am oberen Rand des Üblichen.

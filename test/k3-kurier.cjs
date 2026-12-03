@@ -140,12 +140,17 @@ const schritte = (T, n = 2) => { for (let i = 0; i < n; i++) T.W.schritt(); };
   pruef(PRUEF[1], !f.length, 'nicht gesucht, im Gewahrsam, als Fahrgast, drinnen, bei Schicht, Tagelohn, Musik, Telefon-Auftrag, eigenem Stand, Überfall; eine Runde zur Zeit; höchstens 3 je Spieltag (auch über Mitternacht); beginnt eine andere Tätigkeit, endet die Runde' + fehlerAus(f));
 }
 
+// AUSBAU-GESAMT (Auftrag 2026-12-03-0045-kurier-k3, Auswahl „Nur Kurier-Buchungen (Vorschlag)“): Wirkung der Kurier-Buchungen auf eine Kasse, sauber und schwarz getrennt –
+// nur die Arten des Kuriers (lohn_ausgleich hin und zurück, kurier); Einkäufe der Wirtschaft in derselben Zeit zählen nicht mit
+function kurierKasse(T, kasse) { const d = { s: 0, w: 0, n: 0 }, b0 = T.g.buche.bind(T.g);
+  T.g.buche = (von, nach, b, art, o) => { const mit = (von === kasse || nach === kasse) && (art === 'lohn_ausgleich' || art === 'kurier'), v = mit ? { s: T.g.stand(kasse).s, w: T.g.stand(kasse).w } : null, r = b0(von, nach, b, art, o);   // Werte kopieren: stand() gibt das lebende Objekt
+    if (mit) { const n = { s: T.g.stand(kasse).s, w: T.g.stand(kasse).w }; d.s += n.s - v.s; d.w += n.w - v.w; d.n++; } return r; }; return d; }
 // ---------- K3 Übergabe und Lohn ----------
 {
   const f = []; let summe = 0, basis = 0;
   try {
     const T = welt(), { L, r, R } = starte(T); if (!ok(r) || !R) throw new Error('Runde beginnt nicht: ' + JSON.stringify(r));
-    const kasse = T.w.laeden.get(L.id).kasse, ks0 = { s: T.g.stand(kasse).s, w: T.g.stand(kasse).w };
+    const kasse = T.w.laeden.get(L.id).kasse, KK = kurierKasse(T, kasse);
     for (let i = 0; i < SOLL.n; i++) {
       const z = R.ziele[i];
       // falsche Tür (das übernächste Ziel) und 2,1 m: nichts
@@ -160,7 +165,7 @@ const schritte = (T, n = 2) => { for (let i = 0; i < n; i++) T.W.schritt(); };
     // Zähler: fertig ist kein Abbruch
     if (T.k.z.fertig !== 1 || T.k.z.abgebrochen !== 0 || T.k.z.uebergeben !== SOLL.n || T.k.z.lohn_pf !== summe) f.push('Zähler ' + JSON.stringify(T.k.z));
     // Kasse des Kiosks gleich – sauber und schwarz einzeln (kein Tausch Sauber gegen Schwarz über die Kasse)
-    const ks1 = { s: T.g.stand(kasse).s, w: T.g.stand(kasse).w }; if (ks1.s !== ks0.s || ks1.w !== ks0.w) f.push('Kasse des Kiosks ' + JSON.stringify([ks0, ks1]));
+    if (KK.s !== 0 || KK.w !== 0 || KK.n < 2 * SOLL.n) f.push('Kasse des Kiosks durch den Kurier ' + JSON.stringify(KK));   // je Päckchen mindestens zwei Kurier-Buchungen über die Kasse
     if (!nul(T.g.pruefe()) || !nul(T.k.pruefe())) f.push('Prüfung ' + JSON.stringify([T.g.pruefe(), T.k.pruefe()]));
     // schnell bis +50 %: gleich nach der vorigen Tür fast 1,5-fach, nach der halben Frist 1,25-fach, kurz vor Schluss fast der Grundlohn
     { const T2 = welt(), q = starte(T2); if (!ok(q.r)) throw new Error('Runde (schnell)'); const z = q.R.ziele[0], X = q.R, ganz = X.bis_t - X.seit;
@@ -239,10 +244,10 @@ const schritte = (T, n = 2) => { for (let i = 0; i < n; i++) T.W.schritt(); };
       if (n >= 2000) f.push('Fall leer: Kiosk schließt nicht'); else { T.k.runde.bis_t = T.W.uhr.t + 3600; T.k.runde.seit = T.W.uhr.t; const z = q.R.ziele[0]; an(T.W, [z.x, z.y]); const v0 = bar(T.g).s; schritte(T); if (bar(T.g).s - v0 < SOLL.je_pf) f.push('nach Ladenschluss nicht bezahlt'); } }
     // Topf der Bewohner hat nur 5 DM sauber (und viel Schwarzgeld): 5 DM, Rest gekürzt (gezählt), nie Schwarzgeld; die Kasse bleibt sauber wie schwarz gleich
     { const T = welt(), q = starte(T), pid = T.w.pool.id, P = T.g.stand(pid); T.g.vernichte(pid, P.s - 500, 'entwickler', { wie: 'nur_sauber' }); T.g.schoepfe(pid, 100000, 'w', 'entwickler');
-      const kasse = T.w.laeden.get(q.L.id).kasse, k0 = [T.g.stand(kasse).s, T.g.stand(kasse).w];
+      const kasse = T.w.laeden.get(q.L.id).kasse, KK = kurierKasse(T, kasse);
       const z = q.R.ziele[0]; an(T.W, [z.x, z.y]); const v0 = bar(T.g); const X = kopie(T.k.runde); schritte(T); const v1 = bar(T.g), soll = lohnSoll(0, X.bis_t - T.W.uhr.t, X.bis_t - X.seit);
       if (v1.s - v0.s !== 500 || v1.w !== v0.w || !T.k.z || T.k.z.gekuerzt_pf !== soll - 500) f.push('Topf knapp: +' + (v1.s - v0.s) + ' sauber, +' + (v1.w - v0.w) + ' schwarz, gekürzt ' + (T.k.z && T.k.z.gekuerzt_pf) + ' statt ' + (soll - 500));
-      if (T.g.stand(kasse).s !== k0[0] || T.g.stand(kasse).w !== k0[1]) f.push('Kasse (knapp) ' + JSON.stringify([k0, [T.g.stand(kasse).s, T.g.stand(kasse).w]]));
+      if (KK.s !== 0 || KK.w !== 0 || KK.n < 2) f.push('Kasse (knapp) durch den Kurier ' + JSON.stringify(KK));
       if (!nul(T.g.pruefe())) f.push('geld.pruefe (knapp) ' + JSON.stringify(T.g.pruefe())); }
   } catch (e) { f.push('ABSTURZ ' + String(e && e.message || e).split('\n')[0]); }
   pruef(PRUEF[4], !f.length, 'Pleite beendet die Runde und sperrt den Kiosk, Ladenschluss nicht; knapper Topf kürzt den Lohn (sauber, nie schwarz aufgefüllt, Kasse sauber und schwarz gleich)' + fehlerAus(f));

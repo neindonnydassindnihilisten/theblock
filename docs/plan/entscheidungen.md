@@ -1886,3 +1886,6 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 
 ## 02.12.2026, 22:06 – Kurier-Lohn gesenkt (Auftrag 2026-12-02-2104-kurier)
 - Entscheidung des Projektinhabers vom 30.11. (E6) gebaut: 5 DM je Päckchen, +1 DM je weiterem (vorher 12/+2 DM); gemessen 212 DM/h (vorher 480, Anstellung 98). Prüfung GL6 neu.
+
+## 03.12.2026, 01:10 – Jobs am Steuer: Taxi zuerst, neue Betriebe, 45 % + Trinkgeld; Kurier K3/K5 (Auftrag 2026-12-03-0045-kurier-k3)
+- Auswahl des Projektinhabers: Reihenfolge „Taxi zuerst“, Arbeitgeber „Neue Betriebe“ (Taxizentrale, Verkehrsbetrieb – Auftrag an den Karten-Chat), Taxi-Lohn „45 % + Trinkgeld“ (Quelle: 45 % der Bareinnahme gerichtlich als angemessen bewertet, iww.de). Kurier K3/K5: „Nur Kurier-Buchungen“.

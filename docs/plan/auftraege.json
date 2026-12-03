@@ -36852,6 +36852,97 @@
    ],
    "status": "erfüllt",
    "deutung": "Gebaut 21:04–22:06. Kurier 480 → 212 DM/h (Anstellung 98, Faktor 2,2); volle Geld-Leiter 4/6 (GL3/GL4 wie vorher rot, GL4 nennt den Kurier nicht mehr). Befund K3/K5 beantwortet (Einkauf eines Kunden während der Runde), nicht behoben."
+  },
+  {
+   "id": "2026-12-03-0045-kurier-k3",
+   "zeit": "2026-12-03 00:45",
+   "eingetragen": "03.12.2026, 00:45",
+   "wortlaut": "Projektinhaber, Auswahl 02.12.2026 (nach 22:06, beantwortet 03.12. nachts): Kurier K3 – „Nur Kurier-Buchungen (Vorschlag)“ („Die Prüfung zählt nur die Buchungen des Kuriers (Lohnausgleich rein, Lohn raus) und verlangt, dass sie auf 0 aufgehen – gleich streng, Einkäufe zählen nicht.“); Jobs – „Taxi zuerst (Vorschlag)“; Arbeitgeber – „Neue Betriebe“; Taxi-Lohn – „45 % + Trinkgeld (Vorschlag)“.",
+   "okay": {
+    "wortlaut": "Nur Kurier-Buchungen (Vorschlag)",
+    "zeit": "03.12.2026 (Antwort im Chat)",
+    "zu": "test/k3-kurier.cjs K3/K5"
+   },
+   "system": "spielstand",
+   "bezug": "2026-12-02-2104-kurier",
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Zusammenführen erst, wenn alle vier Sperren auf „fertig“ stehen (spätestens 30.11., 12:00).",
+     "regel": "Alle fünf Sperren stehen seit 30.11. auf „fertig“ – Zusammenführen ist frei; gemeinsame Dateien nur an den AUSBAU-x-Stellen, Hauptspieldatei byte-gleich, fahren.js und welt_motor.html gesperrt (unverändert lassen)."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "**Eine Wahrheit:** Jede Tatsache steht an genau einer Stelle (Karte, Plätze, Ereignisse). Gezeichnet und gerechnet wird aus derselben Quelle.",
+     "regel": "Nach dem Merge Daten von D als ganze Kette neu bauen, damit alle Kerne dieselben Läden und Orte lesen; nichts von Hand mischen."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**Messen statt glauben:** jede Engstelle durchfahren lassen, jedes Ziel anlaufen lassen, jede Nachtansicht an mehreren Stellen ansehen.",
+     "regel": "Jede Spur gilt erst als zusammengeführt, wenn ihre Tests auf dem gemeinsamen Stand laufen und die Probe im Ladetest lädt."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Das Zusammenführen bringt keine neue Bauregel; ein zweiter Prüfer ist dafür nicht vorgeschrieben (kein Feld neue_regel)."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Buchungen auf kasse:<Kiosk> während einer Kurier-Runde (gemessen: p:P1546 → kasse:L026 500 Pf, art wirtschaft; lohn_ausgleich/kurier je Päckchen gleich).",
+    "f2": "Annahmen: (1) der Kurier bucht die Kasse nur mit den Arten lohn_ausgleich (hin und zurück) und kurier – geprüft mit grep in kurier.js; (2) andere Kassenbewegungen in der Runde sind Einkäufe der Wirtschaft – gemessen mit Buchungsprotokoll (5 DM, p:P1546).",
+    "f3": "Ursache: Prüfung K3/K5 setzt eine ruhende Kasse voraus; mit den Bewohnern aus Spur D kauft jemand während der Runde ein (Test-Annahme, kein Kernfehler).",
+    "f4": "Vorher: K3/K5 rot (Daten D), Gegenproben ausgesetzt (F72); nachher grün und Gegenproben auf den Daten von D, insbesondere jede Mutation, die die Kasse über den Kurier verändert.",
+    "f5": "kein Bild; nur Prüfung.",
+    "f6": "Ein Commit; nicht angefasst: kurier.js, Daten."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "K3/K5 messen nur die Wirkung der Kurier-Buchungen auf die Kasse (sauber und schwarz je 0)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/kurier-k3-pruefung.txt",
+       "enthaelt": [
+        "7 von 7 Prüfungen, Gegenproben 76 von 76",
+        "V17",
+        "erkannt"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Auftrag an den Karten-Chat: Taxizentrale und Verkehrsbetrieb (Auswahl „Neue Betriebe“)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/auftrag-karten-betriebe-taxi-oepnv.md",
+       "enthaelt": [
+        "Taxizentrale",
+        "Verkehrsbetrieb",
+        "Neue Betriebe"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Entscheidungen Taxi zuerst, 45 % + Trinkgeld mit Quelle im Entwurf festgehalten",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-steuer-ab.md",
+       "enthaelt": [
+        "Taxi zuerst",
+        "45 % + Trinkgeld",
+        "iww.de"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "deutung": "Gebaut 00:45–01:10. Eigener Fehler beim Umbau (F81) durch die Gegenproben gefunden und behoben. Taxi-Job wartet auf die Betriebe aus dem Karten-Chat."
   }
  ]
 }
