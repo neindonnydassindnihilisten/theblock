@@ -2,7 +2,7 @@
 
 Auftrag im Wortlaut: „Projektinhaber, Auswahl 02.12.2026 (nach 22:06, beantwortet 03.12. nachts): Kurier K3 – „Nur Kurier-Buchungen (Vorschlag)“ („Die Prüfung zählt nur die Buchungen des Kuriers (Lohnausgleich rein, Lohn raus) und verlangt, dass sie auf 0 aufgehen – gleich streng, Einkäufe zählen nicht.“); Jobs – „Taxi zuerst (Vorschlag)“; Arbeitgeber – „Neue Betriebe“; Taxi-Lohn – „45 % + Trinkgeld (Vorschlag)“."
 
-**3 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 1**
+**3 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
@@ -21,7 +21,7 @@ Auftrag im Wortlaut: „Projektinhaber, Auswahl 02.12.2026 (nach 22:06, beantwor
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 1 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✗ | FEHLER: Auftrag 2026-12-03-0045-kurier-k3 – Pflichtfragen nicht (ausreichend) beantwortet: f5 (Rückgabewert 1) |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „spielstand“ um 2026-12-03 01:12, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (17 SB-Regeln) |
@@ -30,6 +30,3 @@ Auftrag im Wortlaut: „Projektinhaber, Auswahl 02.12.2026 (nach 22:06, beantwor
 | Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-12-03-0045-kurier-k3 ist keine Lieferung |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
 | Okay-Sperre | ✔ | Okay belegt: „Nur Kurier-Buchungen (Vorschlag)“ (03.12.2026 (Antwort im Chat)) für 1 gesperrte Dateien |
-
-## Fehler
-- Daueranforderung „Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check)" nicht bestanden – FEHLER: Auftrag 2026-12-03-0045-kurier-k3 – Pflichtfragen nicht (ausreichend) beantwortet: f5 (Rückgabewert 1)

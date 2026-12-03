@@ -36888,7 +36888,7 @@
     "f2": "Annahmen: (1) der Kurier bucht die Kasse nur mit den Arten lohn_ausgleich (hin und zurück) und kurier – geprüft mit grep in kurier.js; (2) andere Kassenbewegungen in der Runde sind Einkäufe der Wirtschaft – gemessen mit Buchungsprotokoll (5 DM, p:P1546).",
     "f3": "Ursache: Prüfung K3/K5 setzt eine ruhende Kasse voraus; mit den Bewohnern aus Spur D kauft jemand während der Runde ein (Test-Annahme, kein Kernfehler).",
     "f4": "Vorher: K3/K5 rot (Daten D), Gegenproben ausgesetzt (F72); nachher grün und Gegenproben auf den Daten von D, insbesondere jede Mutation, die die Kasse über den Kurier verändert.",
-    "f5": "kein Bild; nur Prüfung.",
+    "f5": "Kein neues Bild im Spiel: der Auftrag ändert nur eine Prüfung und Docs. Sichtbar wird es für den Projektinhaber im Prüfbericht (art/karte3/kurier-k3-pruefung.txt: K3/K5 grün, Gegenproben 76/76) und im Auftrag an den Karten-Chat; die Gesamtprobe bleibt unverändert.",
     "f6": "Ein Commit; nicht angefasst: kurier.js, Daten."
    },
    "anforderungen": [
