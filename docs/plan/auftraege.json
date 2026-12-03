@@ -37398,7 +37398,7 @@
    "id": "2026-12-03-2003-bilder-einbauen",
    "zeit": "2026-12-03 20:03",
    "eingetragen": "03.12.2026, 20:03",
-   "wortlaut": "Kollege, 03.12.2026, 20:03: „ok, dann baue mal alle bilder die in diesem ordner sonst noch drin sind mal in die spielbare version ein. ich will dass langsam mal ein feling entsteht. geh das zusammen mit mir durch.“ — Auswahl: Welt „Fassaden-Vielfalt + Fachwerk (Vorschlag), Dächer ruhiger (Vorschlag), Böden + Himmel“; Spiel „Hände in der Ich-Sicht, Autobilder beim Händler, Ladenbild + Waren im Menü L (Vorschlag), Figuren als Leute“; zum Bauzettel „Okay, so bauen (Vorschlag)“; Autobilder „Vorschlag so“.",
+   "wortlaut": "Kollege, 03.12.2026, 20:03: „ok, dann baue mal alle bilder die in diesem ordner sonst noch drin sind mal in die spielbare version ein. ich will dass langsam mal ein feling entsteht. geh das zusammen mit mir durch.“ — Auswahl: Welt „Fassaden-Vielfalt + Fachwerk (Vorschlag), Dächer ruhiger (Vorschlag), Böden + Himmel“; Spiel „Hände in der Ich-Sicht, Autobilder beim Händler, Ladenbild + Waren im Menü L (Vorschlag), Figuren als Leute“; zum Bauzettel „Okay, so bauen (Vorschlag)“; Autobilder „Vorschlag so“. — Zur Probe (20:55): „Ja, so auf die Stadt (Vorschlag)“; Dreck „Mehr Dreck, rund die Hälfte (Vorschlag)“; Speicher „Zweites Bild per fal (1 Bild)“.",
    "system": "weltkit",
    "bezug": "2026-12-03-1353-spielfassung",
    "anforderungen": [
@@ -37487,7 +37487,11 @@
      "art/stil/final/06_ost_collage.png"
     ],
     "spiel": "art/karte3/bilder-probe-spiel.jpg",
-    "datei": "dist/der-block-spiel-bilder-probe.html"
+    "datei": "dist/der-block-spiel-bilder-probe.html",
+    "okay": {
+     "wortlaut": "Ja, so auf die Stadt (Vorschlag)",
+     "zeit": "03.12.2026, 20:55"
+    }
    },
    "pruefer_vorab": {
     "zeit": "03.12.2026, 20:38, nach der ersten Probe",
@@ -37526,6 +37530,10 @@
     ],
     "behoben": "1, 2, 3, 4, 7, 8, 9 (Achse fest 3 m), 18, 19 (Siedlung behält Kit) – zweite Probe art/karte3/bilder-probe.jpg 20:50",
     "offen_an_kollegen": "5, 6, 10, 11–17, 20–28: brauchen neue Bilder oder einen Motor-Umbau (Tür-Feld, Ladenfront, Geschosshöhe) oder eine Entscheidung (Dreckanteil, _e-Fassungen) – Frage an den Kollegen vor der Stadt"
+   },
+   "probe_okay": {
+    "wortlaut": "Ja, so auf die Stadt (Vorschlag)",
+    "zeit": "03.12.2026, 20:55"
    }
   }
  ]

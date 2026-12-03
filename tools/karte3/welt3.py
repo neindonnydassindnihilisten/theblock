@@ -1670,7 +1670,7 @@ if _SB and os.environ.get('SPIEL_KIT') == '1':
                    mitte=['f2_altbau_ocker_e', 'f2_altbau_rot_e', 'f2_altbau_mint_e', 'f2_kiez_backstein', 'f2_kiez_ocker'],
                    einfach=['f_einfach', 'f2_kiez_ocker', 'f2_kiez_backstein'], platte=['f2_platte', 'f2_platte_e'],
                    halle=['f2_halle', 'f2_halle_e'], hinterhaus=['f2_kiez_backstein'], schuppen=['f2_halle_e'])      # nach dem zweiten Prüfer: keine Container als Hauswand, kein Glas, Speicher nur Backstein
-    _DRECK = {'Nordvorstadt': .25, 'Ostvorstadt': .45, 'Altstadt': .25, 'Hafenvorstadt mit der Meile': .5}     # Anteil der verdreckten Fassung (_e) je Gebiet (Vorschlag)
+    _DRECK = {}                                                                         # Anteil der verdreckten Fassung (_e): überall rund die Hälfte (Kollege 03.12., 20:55: „Mehr Dreck, rund die Hälfte“)
     _SB_ORTE = [(1262, 1644), (1062, 642), (1615, 1491), (500, 1615), (1386, 401), (600, 1780)]               # Probe: Altstadt, Gründerzeit Nord, Ostvorstadt, Meile, Platte Ost, Hafen West
     import hashlib as _hl
     _HJ = {}                                                                            # je Haus und Bauart des Körpers (ein Haus kann Oberlichter, Geländer u. a. tragen)
@@ -1682,14 +1682,14 @@ if _SB and os.environ.get('SPIEL_KIT') == '1':
     def _dreh(liste, z): i = int(z * len(liste)); return liste[i:] + liste[:i]
     def _wahl(hid, h):
         """Fassaden in Reihenfolge der Vorliebe: zuerst die feste Wahl des Hauses, dann die übrigen derselben Art (für den Nachbar-Ausgleich)."""
-        a, v = h['art'], h['viertel']; e = '_e' if _zz(hid, 1) < _DRECK.get(v, .3) else ''; z = _zz(hid, 2)
+        a, v = h['art'], h['viertel']; e = '_e' if _zz(hid, 1) < _DRECK.get(v, .5) else ''; z = _zz(hid, 2)
         if a == 'altbau': return ['f2_' + x + e for x in _dreh(_ALT, z)]
         if a == 'kern':
             if h['fw'] and os.environ.get('SPIEL_BILDER_GEGENPROBE') != 'fachwerk': return ['f2_fachwerk' + e, 'f2_fachwerk' + ('' if e else '_e')]
             return _dreh(['f2_kiez_backstein', 'f2_kiez_ocker', 'f2_altbau_bogen' + e, 'f2_altbau_rot' + e], z)
         if a == 'mitte': return _dreh(['f2_altbau_ocker_e', 'f2_altbau_rot_e', 'f2_altbau_mint_e', 'f2_kiez_backstein', 'f2_kiez_ocker'], z)
         if a == 'einfach': return _dreh(['f_einfach', 'f2_kiez_ocker', 'f2_kiez_backstein'], z) if v == 'Bahnhofsviertel' else []   # Siedlungshäuser behalten das Kit (keine Ladenfront)
-        if a == 'platte': return ['f2_platte_e', 'f2_platte'] if _zz(hid, 1) < .3 else ['f2_platte', 'f2_platte_e']
+        if a == 'platte': return ['f2_platte_e', 'f2_platte'] if _zz(hid, 1) < .5 else ['f2_platte', 'f2_platte_e']
         if a == 'halle': return ['f2_halle'] if v == 'Gewerbe am Güterbahnhof' else _dreh(['f2_halle', 'f2_halle_e'], z)   # Gewerbe: Neubau nach 1990 (viertel-karte3)
         if a == 'hinterhaus': return ['f2_kiez_backstein']
         if a == 'schuppen': return ['f2_halle_e']

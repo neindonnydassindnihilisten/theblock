@@ -1,0 +1,10 @@
+Bilder in der Spielfassung – Prüfung (Auftrag 2026-12-03-2003-bilder-einbauen), 03.12.2026
+Datei: dist/der-block-spiel.html (Stadt, SPIEL_BILDER=stadt), 29 063 070 Byte (vorher 22 155 407)
+Hauptspieldatei dist/der-block-karte3.html unverändert: sha1 c2f47f8405d7
+test/k3-bilder-welt.cjs:
+  B1 Häuser mit eigener Fassade: 6885 · Nachbarn gleich: 302 von 6700 (5 %)
+  B1 ROT  hinterhaus: nur eine Fassade für 60 Häuser (Speicher; zweites Bild per fal erzeugt, wartet auf das Original)
+  B2 ok · B3 ok (71 Bilder) · B4 ok · B5 ok · Seite ok
+  Gegenprobe (B2 muss rot sein, SPIEL_BILDER_GEGENPROBE=fachwerk): ok, rot (60 Fachwerk-Körper ohne Fachwerk)
+k3-spielfassung-welt SF0–SF8 ok · k3-spiel-ui-welt UI0–UI7 ok · k3-aussteigen-welt A0–A4 ok · karte3-lade LADETEST: ok
+Probe: art/karte3/bilder-probe.jpg, art/karte3/bilder-probe-spiel.jpg; zweiter Prüfer: auftraege.json, Feld pruefer_vorab

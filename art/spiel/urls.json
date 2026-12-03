@@ -1,0 +1,12 @@
+{
+ "modell": "openai/gpt-image-2.6/flare/edit",
+ "zeit": "03.12.2026, 21:10–21:20 (Auftrag 2026-12-03-2003-bilder-einbauen, Auswahl „Zweites Bild per fal (1 Bild)“, Beschreibung „So erzeugen (Vorschlag)“)",
+ "vorlagen": ["p7_topdown (Referenzbild 1)", "p2_kleinstadt"],
+ "bilder": {
+  "speicher": "https://v3b.fal.media/files/b/0ab4fb09/n8PXgD_JUMy1C-sMkAgth_16HByhtV.png"
+ },
+ "verworfen": {
+  "speicher_versuch1": "https://v3b.fal.media/files/b/0ab4fadb/g73NTJFvoHRFbPbu0apZt_secLpumW.png (zu hell und orange, kaum Bleistift)"
+ },
+ "prompts": "Versuch 2: Wortlaut im fal-Verlauf (Request 01a23d8e-2383-72e0-8775-5e7cb26f47fc); Grundlage art/welt/kit/prompts.json f_altbau, 4 Achsen, Speicher aus dunklem Backstein"
+}
