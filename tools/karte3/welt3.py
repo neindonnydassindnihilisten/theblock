@@ -1754,11 +1754,12 @@ if _SBo and os.environ.get('SPIEL_KIT') == '1' and os.environ.get('SPIEL_BILDER'
     from scipy.spatial import cKDTree as _KD
     _url = lambda pf: 'data:image/webp;base64,' + _b64.b64encode(open(pf, 'rb').read()).decode()
     _BO_ORTE = [(1262, 1644), (1062, 642), (1615, 1491), (500, 1615), (1386, 401), (600, 1780)]; _BO_R = 120
+    _BO_ORTE += [(1149, 1700), (850, 834), (1117, 1258), (1067, 1128), (1845, 1170), (1556, 2008), (2148, 1532)]   # zweiter Prüfer, Befund 18: auch Pflaster/Markt, Siedlung, Wohnhof 50er, Parkplatz, Gewerbe, Speicher, Sonderfläche
     _im = (lambda x, y: any(math.hypot(x - a, y - b) <= _BO_R for a, b in _BO_ORTE)) if _SBo == 'probe' else (lambda x, y: True)
     # Bild-Codes der Flächen (≥ 100); Maßstab in m je Bild und Abtönung (Palette: mattes Grün, nicht kräftig)
     _BB = {101: ('g_rasen', 'rasen', 6.0, [.84, .88, .74]), 102: ('g_rasen_arm', 'rasen_arm', 6.0, [.95, .95, .9]), 103: ('g_hof', 'hof', 6.0, [.95, .95, .95]),
-           104: ('g_kopf', 'kopf', 3.5, [.95, .95, .95]), 105: ('g_klinker', 'klinker', 3.0, [.92, .9, .9]), 106: ('g_granit', 'granit', 5.0, [.95, .95, .95]),
-           107: ('g_platten', 'platten', 3.0, [.95, .95, .95]), 108: ('g_asphalt', 'asphalt_einfach', 8.0, [.95, .95, .95]), 109: ('g_hafen', 'hafen', 5.0, [.92, .92, .92]),
+           104: ('g_kopf', 'kopf', 1.4, [.95, .95, .95]), 105: ('g_klinker', 'klinker', 1.5, [.92, .9, .9]), 106: ('g_granit', 'granit', 1.0, [.95, .95, .95]),
+           107: ('g_platten', 'platten', 1.0, [.95, .95, .95]), 108: ('g_asphalt', 'asphalt_einfach', 8.0, [.95, .95, .95]), 109: ('g_hafen', 'hafen', 5.0, [.92, .92, .92]),   # Maßstab nach Steingröße (zweiter Prüfer 1–3): Großpflaster ~0,2 m, Klinker ~0,22 m, Platten 0,5 m
            110: ('g_rasen', 'rasen', 6.0, [.84, .88, .74])}          # 110: Rasen mit Plattenwegen (Wohnhof der 50er, Platte)
     _HV = [(sum(q[0] for q in _k['p']) / len(_k['p']), sum(q[1] for q in _k['p']) / len(_k['p']), _k.get('viertel') or '') for _k in json.load(open('art/karte3/stadt-haeuser/haeuser.json'))['koerper']]
     _kd = _KD([(a, b) for a, b, _ in _HV])
@@ -1769,7 +1770,7 @@ if _SBo and os.environ.get('SPIEL_KIT') == '1' and os.environ.get('SPIEL_BILDER'
         if os.environ.get('SPIEL_BODEN_GEGENPROBE') == 'flach': return t
         if t == 3: _d, _i = _kd.query((x, y)); return 102 if _d < 150 and _HV[_i][2].startswith('Platte') else 101
         if t == 21: return 106 if any(m.contains(_Pt(x, y)) for m in _markt) else 105
-        return {30: 104, 31: 103, 32: 103, 33: 101, 34: 110, 35: 110, 36: 108, 37: 109, 38: 109, 39: 107, 20: 108}.get(t, t)
+        return {30: 103, 31: 103, 32: 103, 33: 101, 34: 103, 35: 110, 36: 108, 37: 109, 38: 109, 39: 107, 20: 108}.get(t, t)   # 30 Hof wie im Bauzettel, 34 Blockrand: Hof (Prüfer 15)
     _nb = 0
     for _f in D.get('formen') or []:
         _T = _f[2]; _a = 0; _mx = _mz = 0
@@ -1787,20 +1788,22 @@ if _SBo and os.environ.get('SPIEL_KIT') == '1' and os.environ.get('SPIEL_BILDER'
         if _hh.get('k', 1) != 1: continue
         _P = _hh['p']
         for _i in range(len(_P)): _segs.append(_LS([_P[_i], _P[(_i + 1) % len(_P)]])); _segh.append(_hh)
-    _tree = _STR(_segs); D['arten'].append('ladentuer'); _ia = len(D['arten']) - 1; D['fas'].append(['f2_tuer', [1, 1, 1], 1.6]); D['kit']['f2_tuer'] = _url('art/spiel/fassade/tuer.webp')
-    _nt = 0; D['tueren'] = []
+    _tree = _STR(_segs); D['arten'].append('ladentuer'); _ia = len(D['arten']) - 1; D['fas'].append(['f2_tuer', [1, 1, 1], 1.2]); D['kit']['f2_tuer'] = _url('art/spiel/fassade/tuer.webp')
+    _nt = 0; D['tueren'] = []; D['tuerNormal'] = {}; _ohne = 0
     for _l in D['k3w']['laeden']:
-        if not _l.get('tuer') or not _im(*_l['tuer']): continue
+        if not _l.get('tuer'): continue
         _pt = _Pt(_l['tuer']); _j = _tree.nearest(_pt); _sg = _segs[_j]
-        if _sg.distance(_pt) > 1.5: continue                                         # Tür nicht an einer Wand (Daten) – kein Türbild
+        if _sg.distance(_pt) > 1.5: _ohne += 1; continue                            # Tür nicht an einer Wand (Daten) – kein Türbild, gezählt
         (_x0, _y0), (_x1, _y1) = _sg.coords; _L = math.hypot(_x1 - _x0, _y1 - _y0) or 1; _tx, _ty = (_x1 - _x0) / _L, (_y1 - _y0) / _L
         _pp = _sg.interpolate(_sg.project(_pt)); _nx, _ny = -_ty, _tx
         if (_l['tuer'][0] - _l['x']) * _nx + (_l['tuer'][1] - _l['y']) * _ny < 0: _nx, _ny = -_nx, -_ny     # Normale nach außen (weg von der Ladenmitte)
-        _cx, _cy = _pp.x + _nx * .03, _pp.y + _ny * .03; _hw, _hd = .8, .06
+        D['tuerNormal'][_l['id']] = [round(_nx, 3), round(_ny, 3)]
+        if not _im(*_l['tuer']): continue
+        _cx, _cy = _pp.x + _nx * .03, _pp.y + _ny * .03; _hw, _hd = .6, .06                       # Tür 1,2 × 2,4 m (architektur.md 1)
         _poly = [[_cx - _tx * _hw - _nx * _hd, _cy - _ty * _hw - _ny * _hd], [_cx + _tx * _hw - _nx * _hd, _cy + _ty * _hw - _ny * _hd], [_cx + _tx * _hw + _nx * _hd, _cy + _ty * _hw + _ny * _hd], [_cx - _tx * _hw + _nx * _hd, _cy - _ty * _hw + _ny * _hd]]
-        _z = _segh[_j]['z']; HAUS.append(dict(p=[[round(a, 3), round(b, 3)] for a, b in _poly], z=_z, h=2.6, u=_z, s=1, a=_ia, d=0, nr=990001 + _nt, k=1)); _nt += 1
+        _z = _segh[_j]['z']; HAUS.append(dict(p=[[round(a, 3), round(b, 3)] for a, b in _poly], z=_z, h=2.4, u=_z, s=1, a=_ia, d=0, nr=990001 + _nt, k=1)); _nt += 1
         D['tueren'].append([round(_cx, 2), round(_cy, 2), _l['id']])
-    print('Türbilder: %d' % _nt)
+    print('Türbilder: %d (Türen ohne Wand bis 1,5 m: %d)' % (_nt, _ohne)); D['tuerOhneWand'] = _ohne
     for _k in ('tag', 'abend', 'nacht'): D['spielBild']['himmel_' + _k] = _url('art/spiel/himmel/' + _k + '.webp')
     D['spielBild']['laden_kopier'] = _url('art/spiel/laden/kopier.webp')
     D['spielZugangRegeln'] = dict(BODEN={str(c): [k, m, t] for c, (k, d, m, t) in _BB.items()}, bereich=(dict(orte=_BO_ORTE, r=_BO_R) if _SBo == 'probe' else None),
@@ -1847,7 +1850,8 @@ if os.environ.get('SPIEL') == '1':
             _zw.append('t==%d.?texture(S%d,q/%.1f).rgb*vec3(%.2f,%.2f,%.2f)' % (int(_c), _keys.index(_k), _m, *_t))
         _ip = _keys.index('g_platten')
         _neu = ("void main(){float t=floor(vuv.x+.5);vec2 q=vp.xz;vec3 c=t>99.?(" + ':'.join(_zw) + ":vec3(1,0,1)):farbe(t);"
-                "if(t==110.){vec2 g=abs(fract(q/14.)-.5)*14.;c=mix(c,texture(S%d,q/3.).rgb*.95,step(min(g.x,g.y),.8));}" % _ip +
+                "if(t==101.||t==102.||t==110.)c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,.6);"            # Rasen entsättigt (zweiter Prüfer 6)
+                "if(t==110.){vec2 g=abs(fract(q/14.)-.5)*14.;c=mix(c,texture(S%d,q/1.).rgb*.95,step(min(g.x,g.y),.8));}" % _ip +
                 "o=vec4(dunst(raster(c*vc,vp.xz,vd),vd),1.);}`):null;")
         _bind = "if(formB&&P_FORM){setz(P_FORM);kr(P_FORM);" + "[" + ",".join("['S%d','k_%s']" % (i, k) for i, k in enumerate(_keys)) + "].forEach(([u,t],i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tex[t]);gl.uniform1i(gl.getUniformLocation(P_FORM,u),i)});gl.activeTexture(gl.TEXTURE0);"
         for _alt, _n in (("void main(){vec3 c=farbe(floor(vuv.x+.5));o=vec4(dunst(raster(c*vc,vp.xz,vd),vd),1.);}`):null;", _neu),

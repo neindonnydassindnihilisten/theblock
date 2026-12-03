@@ -52,15 +52,25 @@ void main(){vec3 d=normalize(f+s.x*th*asp*r+s.y*th*u);float az=atan(d.x,-d.z)/6.
   const MARKEN = [];
   for (const l of (DD.k3w && DD.k3w.laeden) || []) {
     let x, y, nx = 0, ny = 0;
-    if (l.tuer) { const dx = l.tuer[0] - l.x, dy = l.tuer[1] - l.y, d = Math.hypot(dx, dy); if (d > .3) { nx = dx / d; ny = dy / d; } x = l.tuer[0] + nx * 1.5; y = l.tuer[1] + ny * 1.5; }
+    if (l.tuer) { const N = DD.tuerNormal && DD.tuerNormal[l.id]; if (N) { nx = N[0]; ny = N[1]; } else { const dx = l.tuer[0] - l.x, dy = l.tuer[1] - l.y, d = Math.hypot(dx, dy); if (d > .3) { nx = dx / d; ny = dy / d; } }   // senkrecht vor der Wand (Prüfer 24)
+      x = l.tuer[0] + nx * 1.5; y = l.tuer[1] + ny * 1.5; }
     else { let b = null, bd = Infinity; for (const q of DD.k3f.punkte) { const d = Math.hypot(q[0] - l.x, q[1] - l.y); if (d < bd) { bd = d; b = q; } } if (!b) continue;   // ohne Tür: Richtung nächster Gehweg, höchstens 9 m von der Mitte (wi.hier misst bis 12 m)
-      const f = Math.min(1, 9 / Math.max(bd, 1e-6)); x = l.x + (b[0] - l.x) * f; y = l.y + (b[1] - l.y) * f; }
+      x = null; for (let dd = Math.min(bd, 11); dd >= 0; dd -= .5) { const f = dd / Math.max(bd, 1e-6), qx = l.x + (b[0] - l.x) * f, qy = l.y + (b[1] - l.y) * f; if (!window.__blockiert || !window.__blockiert(qx, qy, .3)) { x = qx; y = qy; break; } }   // erste freie Stelle vom Gehweg her, höchstens 11 m von der Mitte (wi.hier misst bis 12 m), nicht im Haus (Prüfer 19)
+      if (x === null) continue; }
     MARKEN.push({ L: l.id, art: l.art, name: l.name || l.art, x, y, tuer: !!l.tuer });
   }
   const C = document.createElement('canvas'); C.id = 'spielMarken'; C.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:4'; document.body.appendChild(C);
   const HIN = document.createElement('div'); HIN.id = 'spielEingang'; HIN.className = 'sp-kasten';
   HIN.style.cssText = 'left:50%;bottom:96px;transform:translateX(-50%) rotate(-.4deg);display:none;font:18px "Bradley Hand","Segoe Print","Comic Sans MS",cursive;padding:6px 14px';
   document.body.appendChild(HIN);
+  // Verdeckung in 3D (Prüfer 10): Gitter der Körper (D.haus) mit Grundriss-Box und Oberkante; ein Punkt der Sichtlinie verdeckt, wenn er in einem Körper unter dessen Oberkante liegt
+  const GZ = 8, GRID = new Map();
+  for (const h of DD.haus) { let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const q of h.p) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); z0 = Math.min(z0, q[1]); z1 = Math.max(z1, q[1]); }
+    for (let i = Math.floor(x0 / GZ); i <= Math.floor(x1 / GZ); i++) for (let j = Math.floor(z0 / GZ); j <= Math.floor(z1 / GZ); j++) { const k = i + ',' + j; if (!GRID.has(k)) GRID.set(k, []); GRID.get(k).push(h); } }
+  const innen = (P, x, z) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
+  const oben = (x, z) => { let t = -1e9; for (const h of GRID.get(Math.floor(x / GZ) + ',' + Math.floor(z / GZ)) || []) if (h.z + h.h > t && innen(h.p, x, z)) t = h.z + h.h; return t; };
+  const verdeckt3 = (E, ax, ay, ah) => { const L = Math.hypot(ax - E[0], ay - E[2]), n = Math.max(2, Math.ceil(L / 1)); for (let i = 1; i < n; i++) { const t = i / n, x = E[0] + (ax - E[0]) * t, z = E[2] + (ay - E[2]) * t, y = E[1] + (ah - E[1]) * t;
+      if (Math.hypot(x - ax, z - ay) < 1.3) continue; if (y < oben(x, z)) return true; } return false; };
   const verdeckt = (ex, ez, ax, ay) => { if (!window.__blockiert) return false; const L = Math.hypot(ax - ex, ay - ez), n = Math.max(2, Math.ceil(L / 1.2));
     for (let i = 1; i < n; i++) { const t = i / n, x = ex + (ax - ex) * t, z = ez + (ay - ez) * t; if (Math.hypot(x - ex, z - ez) < 1 || Math.hypot(x - ax, z - ay) < 2.2) continue; if (window.__blockiert(x, z, 0.05)) return true; } return false; };
   let sicht = [], VPz = null, EYEz = null;
@@ -73,8 +83,8 @@ void main(){vec3 d=normalize(f+s.x*th*asp*r+s.y*th*u);float az=atan(d.x,-d.z)/6.
     const proj = (x, y, z) => { const ww = VP[3] * x + VP[7] * y + VP[11] * z + VP[15]; if (ww < .2) return null; return [((VP[0] * x + VP[4] * y + VP[8] * z + VP[12]) / ww + 1) / 2 * w, (1 - (VP[1] * x + VP[5] * y + VP[9] * z + VP[13]) / ww) / 2 * h]; };
     const liste = MARKEN.map(m => [Math.hypot(m.x - s.x, m.y - s.y), m]).filter(q => q[0] <= 60).sort((a, b) => a[0] - b[0]).slice(0, 24);
     for (const [d, m] of liste) {
-      if (modus !== 0 && modus !== 3 && verdeckt(eye[0], eye[2], m.x, m.y)) continue;
       const y0 = (window.__boden ? window.__boden(m.x, m.y) : 0) + .06, pts = [];
+      if (verdeckt3(eye, m.x, m.y, y0 + .3)) continue;
       for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2, q = proj(m.x + Math.cos(a) * 1.1, y0, m.y + Math.sin(a) * 1.1); if (!q) { pts.length = 0; break; } pts.push(q); }
       if (pts.length < 28) continue;
       const mx = pts.reduce((a, q) => a + q[0], 0) / 28, my = pts.reduce((a, q) => a + q[1], 0) / 28;
@@ -89,7 +99,8 @@ void main(){vec3 d=normalize(f+s.x*th*asp*r+s.y*th*u);float az=atan(d.x,-d.z)/6.
     const z = zugang(); if (z) { HIN.innerHTML = '<b>O</b> – reingehen: ' + esc(z.name); HIN.style.display = 'block'; } else HIN.style.display = 'none';
   }
   const esc = t => String(t).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
-  function zugang() { const s = spieler(); let b = null, bd = 3; for (const m of MARKEN) { const d = Math.hypot(m.x - s.x, m.y - s.y); if (d <= bd) { bd = d; b = m; } } return b; }
+  // Zugang: im Kreis (1,1 m) plus Rand (Prüfer 19)
+  function zugang() { const s = spieler(); let b = null, bd = 1.6; for (const m of MARKEN) { const d = Math.hypot(m.x - s.x, m.y - s.y); if (d <= bd) { bd = d; b = m; } } return b; }
   if (typeof namenZeigen === 'function') { const alt = namenZeigen; namenZeigen = function (VP, eye) { alt(VP, eye); try { zeichne(VP, eye); } catch (e) {} }; }   // eslint-disable-line no-global-assign
 
   // ---------- Taste O: reingehen ----------

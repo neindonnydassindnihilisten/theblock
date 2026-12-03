@@ -37611,7 +37611,14 @@
      "Ostvorstadt",
      "Meile",
      "Platte Ost",
-     "Hafen West"
+     "Hafen West",
+     "Markt (Pflaster)",
+     "Siedlung",
+     "Wohnhof 50er",
+     "Parkplatz",
+     "Gewerbe",
+     "Speicher",
+     "Sonderfläche"
     ],
     "vorbild": [
      "art/stil/final/01_viertel_von_oben.png",
@@ -37619,6 +37626,32 @@
      "art/stil/final/04_kiosk_spielhalle_nacht.png"
     ],
     "datei": "dist/der-block-spiel-boden-probe.html"
+   },
+   "pruefer_vorab": {
+    "zeit": "03.12.2026, 22:2x, nach der ersten Probe",
+    "probebild": "art/karte3/boden-probe.jpg, art/karte3/zugang-probe.jpg",
+    "ergebnis": "Erst beheben",
+    "befunde": [
+     "1–3 Kopfstein, Klinker, Granit, Platten zu groß",
+     "4 Muster aus der Kachel (Schachtdeckel, Ölflecken, Trampelpfad)",
+     "5 Plattenweg-Gitter alle 14 m ohne Bezug zu Eingängen",
+     "6 Rasen zu kräftig grün",
+     "7 Trümmerhof direkt vor dem Haus (Code 31 deckt das ganze Grundstück)",
+     "8 Türbild ist Haustür ohne Schaufenster und Schild; Rastertüren bleiben",
+     "9 Himmel zu bunt, Nacht mit taghellem Licht, Morgen = Abendbild",
+     "10 Marke über der Figur, in der Draufsicht auf Dächern",
+     "11 Hinweis bleibt drinnen stehen, Name vom Telefon verdeckt",
+     "12 Ladenbilder: englische NEWS, Apotheke als Arztzimmer, modernes Auto in der Werkstatt",
+     "13–14 Eingang nicht im festen Feld; Tür 1,6 statt 1,2 m",
+     "15 Böden je Code gegen Quellen (Siedlung Gärten, 30 Hof, 34 Blockrand Hof)",
+     "16 kein Zustand je Viertel",
+     "17 kein Licht abends/nachts",
+     "18 Probe zeigt nicht alle Codes",
+     "19 Abweichungen vom Bauzettel (30, Maßstab, Tür, Marke ohne Tür, Radius)",
+     "20–26 erfundene Zahlen (Gitter, Rasen arm 150 m, Abtönung, Uhrzeiten, Markenmaße, Tür ohne Wand fällt weg, Ladenbild-Zuordnung)"
+    ],
+    "behoben": "1–3 (Maßstab nach Steingröße), 6 (Rasen entsättigt), 10 (Verdeckung in 3D in allen Sichten; Kreis liegt weiter über der Figur), 11 (HUD drinnen aus, Name frei), 14 (Tür 1,2 × 2,4 m), 15 teilweise (30 und 34 → Hof), 18 (7 weitere Stellen: Markt, Siedlung, Wohnhof, Parkplatz, Gewerbe, Speicher, Sonderfläche), 19 (Marke senkrecht vor der Wand, ohne Tür erste freie Stelle zum Gehweg, Zugang nur im Kreis 1,6 m), 25 gezählt (D.tuerOhneWand)",
+    "offen_an_kollegen": "4, 5, 7, 8, 9, 12, 13, 16, 17 und die erfundenen Zahlen – neue Bilder oder Entscheidung"
    }
   }
  ]
