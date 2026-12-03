@@ -6,7 +6,7 @@
 ✔ K6 Ereignis und Leute
 ✔ K7 Unberührt und Gleichlauf
   rot Z 5 Päckchen – 5 von 7 (rot: K1 K3)
-  rot Z 13 DM je Päckchen – 3 von 7 (rot: K1 K3 K4 K5)
+  rot Z 6 DM je Päckchen – 3 von 7 (rot: K1 K3 K4 K5)
   rot Z kein Aufschlag – 5 von 7 (rot: K1 K3)
   rot Z schnell nur +25 % – 5 von 7 (rot: K3 K5)
   rot Z Kiosk aus 9 m – 6 von 7 (rot: K1)
@@ -42,7 +42,7 @@
   rot G auch Häuser ohne Bewohner – 6 von 7 (rot: K1)
   rot G Kette ab der Mitte statt ab der Tür – 6 von 7 (rot: K1)
   rot G alle Schritte ab dem Kiosk (keine Kette) – 6 von 7 (rot: K1)
-  GRÜN P V5 weniger als 6 Ziele – 7 von 7 (rot: )
+  rot P V5 weniger als 6 Ziele – 6 von 7 (rot: K1)
   rot R Frist erst 60 s später – 6 von 7 (rot: K4)
   rot P V12 Fristgrenze 0,9 s zu früh – 6 von 7 (rot: K4)
   rot R Frist immer ab dem Kiosk – 5 von 7 (rot: K3 K4)
@@ -63,7 +63,7 @@
   rot R zu Fuß 8 m – 5 von 7 (rot: K3 K6)
   rot R aufgeben ohne Ende – 5 von 7 (rot: K2 K3)
   rot P V8 fertig zählt als abgebrochen – 6 von 7 (rot: K3)
-  rot L Lohn aus dem Nichts – 6 von 7 (rot: K3)
+  rot L Lohn aus dem Nichts – 5 von 7 (rot: K3 K5)
   rot P V17 Topf zahlt auch schwarz in die Kasse (Tausch) – 6 von 7 (rot: K5)
   rot L Lohn schwarz – 4 von 7 (rot: K3 K4 K5)
   rot L Lohn ohne Kürzung – 6 von 7 (rot: K5)
@@ -81,4 +81,4 @@
   rot Zu Frist nicht im Stand – 6 von 7 (rot: K7)
   rot P V1 Selbstprüfung blind (Runde) – 6 von 7 (rot: K7)
   rot P Selbstprüfung blind (Tagesgrenze) – 6 von 7 (rot: K7)
-ERGEBNIS: 7 von 7 Prüfungen, Gegenproben 75 von 76
+ERGEBNIS: 7 von 7 Prüfungen, Gegenproben 76 von 76

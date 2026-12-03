@@ -21,7 +21,7 @@ Auftrag im Wortlaut: „Projektinhaber, Auswahl 02.12.2026 (nach 22:06, beantwor
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 1 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✗ | FEHLER: kein Start für System „spielstand“ nach 2026-12-03 00:45 (letzter Start: spielstand 2026-12-02 21:04) (Rückgabewert 1) |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✗ | FEHLER: Auftrag 2026-12-03-0045-kurier-k3 – Pflichtfragen nicht (ausreichend) beantwortet: f5 (Rückgabewert 1) |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (17 SB-Regeln) |
@@ -32,4 +32,4 @@ Auftrag im Wortlaut: „Projektinhaber, Auswahl 02.12.2026 (nach 22:06, beantwor
 | Okay-Sperre | ✔ | Okay belegt: „Nur Kurier-Buchungen (Vorschlag)“ (03.12.2026 (Antwort im Chat)) für 1 gesperrte Dateien |
 
 ## Fehler
-- Daueranforderung „Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check)" nicht bestanden – FEHLER: kein Start für System „spielstand“ nach 2026-12-03 00:45 (letzter Start: spielstand 2026-12-02 21:04) (Rückgabewert 1)
+- Daueranforderung „Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check)" nicht bestanden – FEHLER: Auftrag 2026-12-03-0045-kurier-k3 – Pflichtfragen nicht (ausreichend) beantwortet: f5 (Rückgabewert 1)

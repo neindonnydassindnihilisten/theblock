@@ -36942,7 +36942,7 @@
     }
    ],
    "status": "erfüllt",
-   "deutung": "Gebaut 00:45–01:10. Eigener Fehler beim Umbau (F81) durch die Gegenproben gefunden und behoben. Taxi-Job wartet auf die Betriebe aus dem Karten-Chat."
+   "deutung": "Gebaut 00:45–01:10. Eigener Fehler beim Umbau (F81) durch die Gegenproben gefunden und behoben. Taxi-Job wartet auf die Betriebe aus dem Karten-Chat. Startbefehl (tools/start.py) vor dem Umbau vergessen, um 01:1x nachgeholt – Leseliste war aus dem Auftrag davor gelesen (gleiches System)."
   }
  ]
 }
