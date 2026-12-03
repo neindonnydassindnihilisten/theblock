@@ -42,7 +42,7 @@ if (!datei) { console.log('Aufruf: node k3-spielfassung-welt.cjs <datei> [--gege
   ok('SF3', s3.fehlt.length === 0, 'ohne Knopf: ' + s3.fehlt.join(' | '));
   for (const a of ['kiosk', 'werkstatt', 'autohaendler', 'waffen', 'krankenhaus', 'apotheke', 'telefon', 'haltestelle', 'innen', 'laden']) ok('SF4', (s3.arten[a] || 0) > 0, 'keine Orte der Art ' + a);
   // SF5 – je Fall: an den nächsten Ort der Art, Menü, Eintrag, Zustand vorher/nachher
-  const hin = (art, auto) => p.evaluate(([art, auto]) => { const S = window.__spiel(), o = S.naechster(art, { offen: true, automat: art === 'haltestelle' }); if (!o) return null; S.hinTest(o, auto); return { n: o.name, x: o.x, y: o.y }; }, [art, !!auto]);
+  const hin = (art, auto) => p.evaluate(([art, auto]) => { const S = window.__spiel(), o = S.naechster(art, { offen: true, automat: art === 'haltestelle', eindeutig: true }); if (!o) return null; S.hinTest(o, auto); return { n: o.name, x: o.x, y: o.y }; }, [art, !!auto]);
   const tue = (t) => p.evaluate(t => window.__spiel().tueTest(t), t);
   const bar = () => p.evaluate(() => { const T = window.__geld().g.stand('sp:bar'); return T.s + T.w; });
   const fall = async (name, art, eintrag, vorher, pruef, auto, vorbereiten) => {

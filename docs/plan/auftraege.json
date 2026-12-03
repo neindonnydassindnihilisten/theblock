@@ -36948,35 +36948,83 @@
    "id": "2026-12-03-1353-spielfassung",
    "zeit": "2026-12-03 13:55",
    "eingetragen": "03.12.2026, 13:55",
-   "wortlaut": "Kollege des Projektinhabers, 03.12.2026, 13:53: „Hey Mann, ich habe das Gefühl, wir haben uns jetzt ein bisschen verrannt und du machst gerade irgendwie Sachen, die man auch gerne später machen kann, auf denen nichts Wichtiges aufbaut. Was müssten wir jetzt tun, damit wir einfach mal das Spiel testen können, schon im Stil von einem abgespeckten GTA, so dass wir mal wirklich ins Game Design reingehen können? Weil du hast jetzt sehr, sehr viel gebaut über die letzten Wochen, aber wir können das alles nicht testen, wir haben da keinen Einblick und so und es bringt jetzt nichts, wenn man irgendwie den Taxilohn macht, während man auch nicht mal irgendwie mal 10 Minuten das Spiel gespielt hat. Ich würde gerne, dass wir jetzt eine Version vom Spiel bauen, in der man alle neuen Mechaniken, die in den letzten 2 Wochen entstanden sind, testen kann, auch spieldynamisch. Und dann würde ich gerne, dass wir gleich mit FIL oder mit den Sachen, die wir bereits generiert haben, schon mal relativ ressourcensparend die Stadt visuell gestalten, so dass man sich da ein bisschen was vorstellen kann. Weil sonst ist es super schwierig, das Spiel weiter zu designen. Greift dabei aber trotzdem auf schon erstellte Bilder und Dateien von FAL oder anderen Sachen zu, falls es sinnvoll ist. Und lass uns am besten nochmal, damit der Stil passt, nochmal unsere artistische Orientierung überprüfen und so weiter. Weißt du Bescheid? Hast du verstanden, was ich gesagt habe?“ — Auswahl danach: „Beides“, „Beides in einer Lieferung“, „Bis zu 15, vorher fragen“; zum Bauzettel: „Okay, so bauen (Vorschlag)“.",
+   "wortlaut": "Kollege des Projektinhabers, 03.12.2026, 13:53: „Hey Mann, ich habe das Gefühl, wir haben uns jetzt ein bisschen verrannt und du machst gerade irgendwie Sachen, die man auch gerne später machen kann, auf denen nichts Wichtiges aufbaut. Was müssten wir jetzt tun, damit wir einfach mal das Spiel testen können, schon im Stil von einem abgespeckten GTA, so dass wir mal wirklich ins Game Design reingehen können? Weil du hast jetzt sehr, sehr viel gebaut über die letzten Wochen, aber wir können das alles nicht testen, wir haben da keinen Einblick und so und es bringt jetzt nichts, wenn man irgendwie den Taxilohn macht, während man auch nicht mal irgendwie mal 10 Minuten das Spiel gespielt hat. Ich würde gerne, dass wir jetzt eine Version vom Spiel bauen, in der man alle neuen Mechaniken, die in den letzten 2 Wochen entstanden sind, testen kann, auch spieldynamisch. Und dann würde ich gerne, dass wir gleich mit FIL oder mit den Sachen, die wir bereits generiert haben, schon mal relativ ressourcensparend die Stadt visuell gestalten, so dass man sich da ein bisschen was vorstellen kann. Weil sonst ist es super schwierig, das Spiel weiter zu designen. Greift dabei aber trotzdem auf schon erstellte Bilder und Dateien von FAL oder anderen Sachen zu, falls es sinnvoll ist. Und lass uns am besten nochmal, damit der Stil passt, nochmal unsere artistische Orientierung überprüfen und so weiter. Weißt du Bescheid? Hast du verstanden, was ich gesagt habe?“ — Auswahl danach: „Beides“, „Beides in einer Lieferung“, „Bis zu 15, vorher fragen“; zum Bauzettel: „Okay, so bauen (Vorschlag)“. — Auswahl nach dem Okay (Bedienung): „L überall (Vorschlag)“, „Bahnhof, 50 DM (Vorschlag)“, „Kürzer, 5 Schritte“, „Leiste + Pfeil zum Ziel (Vorschlag)“.",
    "system": "spielstand",
    "anforderungen": [
     {
      "nr": 1,
-     "text": "Eine spielbare Fassung im Stil eines abgespeckten GTA, in der alle Mechaniken der letzten zwei Wochen im Spiel (nicht über Prüfknöpfe) erreichbar und spielbar sind."
+     "text": "Eine spielbare Fassung im Stil eines abgespeckten GTA, in der alle Mechaniken der letzten zwei Wochen im Spiel (nicht über Prüfknöpfe) erreichbar und spielbar sind.",
+     "status": "erfüllt",
+     "beleg": "erfüllt (SF0–SF8)",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/spielfassung-pruefung.txt",
+       "enthaelt": [
+        "SF5 ok",
+        "SF7 ok",
+        "SF8 ok",
+        "Gegenprobe (SF5 muss rot sein): ok, rot",
+        "LADETEST: ok"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
-     "text": "Danach die Stadt ressourcensparend visuell gestalten, zuerst mit vorhandenen fal-Bildern und Dateien, fal nur für Lücken (vorher fragen, mit Anzahl)."
+     "text": "Danach die Stadt ressourcensparend visuell gestalten, zuerst mit vorhandenen fal-Bildern und Dateien, fal nur für Lücken (vorher fragen, mit Anzahl).",
+     "status": "teilweise",
+     "beleg": "teilweise: vorhandene Kit-Bilder als Vorschau, fal noch nicht",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/spielfassung-textur-probe.jpg"
+      }
+     ],
+     "fehlt": "Befunde des zweiten Prüfers (12) und neue fal-Bilder; vorher Bildarchitektur"
     },
     {
      "nr": 3,
-     "text": "Vorher die künstlerische Orientierung prüfen (stil.md, Bible Teil I, neun Referenzbilder)."
+     "text": "Vorher die künstlerische Orientierung prüfen (stil.md, Bible Teil I, neun Referenzbilder).",
+     "status": "erfüllt",
+     "beleg": "erfüllt: stil-check-1203.md, zweiter Prüfer",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/stil-check-1203.md",
+       "enthaelt": [
+        "Stil-Check",
+        "Was die Textur-Probe zeigt"
+       ]
+      }
+     ]
     },
     {
      "nr": 4,
-     "text": "Taxilohn und ähnliche Feinarbeit zurückstellen."
+     "text": "Taxilohn und ähnliche Feinarbeit zurückstellen.",
+     "status": "erfüllt",
+     "beleg": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/spielfassung-pruefung.txt",
+       "enthaelt": [
+        "Taxi zurückgestellt",
+        "0 Zeilen geändert"
+       ]
+      }
+     ]
     }
    ],
-   "status": "in Arbeit",
-   "deutung": "13:55: nur Plan und Fragen, nichts gebaut. Bauzettel folgt nach den Antworten; Bau erst nach Okay (Regel 3).",
+   "status": "teilweise",
+   "deutung": "13:55: nur Plan und Fragen, nichts gebaut. Bauzettel folgt nach den Antworten; Bau erst nach Okay (Regel 3). 15:35: Spiel-Schicht gebaut und geprüft (SF0–SF8 grün, Gegenprobe rot, Ladetest ok, Hauptdatei byte-gleich). Texturen auf Wunsch des Kollegen („Mit Texturen als Vorschau (Vorschlag)“) als Vorschau ausgeliefert; Befunde in pruefer_vorab. Kollege fragte danach: „ist die architektur für maßgeschneiderte bilder schon vorbereitet?“",
    "okay": {
     "wortlaut": "Okay, so bauen (Vorschlag)",
     "zeit": "03.12.2026, nach 14:05 (Auswahlfenster zum Bauzettel docs/plan/bauzettel-spielfassung.md)"
    },
    "gelesen": {
     "docs/plan/ausbau-1127.md": {
-     "zitat": "Bestehende Kerne (Geld, Wirtschaft, Betriebe, Leute, Polizei, ÖPNV, Taxi, Bahn) werden über ihre Schnittstellen benutzt.",
+     "zitat": "**Bestehende Kerne** (Geld, Wirtschaft, Betriebe, Leute, Polizei, ÖPNV, Taxi, Bahn) werden über ihre Schnittstellen benutzt.",
      "regel": "Die Spiel-Schicht ruft die Kerne nur über ihre Schnittstellen auf (wie die Probe-Knöpfe), ändert keinen Kern; fahren.js und welt_motor.html bleiben gesperrt; Namen und Sprüche nur als Platzhalter in eckigen Klammern."
     },
     "docs/plan/verbindungen.md": {
@@ -37000,7 +37048,47 @@
     "f5": "Bilder aus Sicht der Figur: vorher die Probe (Knöpfe, graue Häuser), nachher die Spielfassung am Startort mit Anzeige und Hinweis an einem Ort; für die Texturen 5 Stellen vorher/nachher mit Referenzbild 1 daneben. Der Kollege sieht sie als Zwischenstand, bevor die Texturen auf die ganze Stadt gehen, und spielt dann die Datei selbst.",
     "f6": "Kleinster Schritt zum Einschreiten: der erste Zwischenstand der Spiel-Schicht (Start, Anzeige, zwei Orte mit Aktion) und die Textur-Probe an 5 Stellen vor der Stadt. Nicht angefasst: Kerne in src/k3, fahren.js, welt_motor.html (nur wenn unvermeidbar und dann gefragt), Hauptspieldatei, Probe-Dateien, alt/."
    },
-   "neue_regel": true
+   "neue_regel": true,
+   "pruefer_vorab": {
+    "zeit": "03.12.2026, nach der Textur-Probe",
+    "probebild": "art/karte3/spielfassung-textur-probe.jpg",
+    "ergebnis": "Erst beheben",
+    "befunde": [
+     "1 Wiederholung: eine Fassade je Bauart (Altbau 2 087, Altstadt 1 379 Körper), nur ±4 % Farbton",
+     "2 Türen im Raster der Textur statt an den echten Eingängen (Feld tuer unbenutzt)",
+     "3 Ladenzone f_mitte überall in der Hafenvorstadt, Altbauten mit Laden ohne Ladenfront",
+     "4 Kiosk/Bude und Imbiss zeigen Wohnhaus-Fassaden",
+     "5 Altstadt: Fachwerk-Feld übergangen",
+     "6 Bauart passt nicht zum Gebiet (Bahnhofsviertel 50er, Hafenvorstadt Gründerzeit einfach, Bahnhof)",
+     "7 Oberlichter (stationsdach) und Geländer als Sichtbeton",
+     "8 Werk: Schornstein mit Fenstern, Blech als Ziegelhalle, Gelbklinker als Putz, Container mit Ziegel",
+     "9 acht Platzhalter mit Bauart kesselhaus als Sichtbeton",
+     "10 Boden nur zum Teil gezeichnet (Plätze, Grundstücke, Kästen flach)",
+     "11 Ziegeldach zu kräftig (Bible: verstaubtes Rot)",
+     "12 keine Bleistiftkontur an Kanten; nah vor der Wand weich"
+    ]
+   },
+   "fehlt": "Texturen nur als Vorschau mit 12 Befunden des zweiten Prüfers; Bildarchitektur für maßgeschneiderte Bilder und neue fal-Bilder (Frage des Kollegen offen); Kampf-Taste",
+   "probe": {
+    "bild": "art/karte3/spielfassung-textur-probe.jpg",
+    "stellen": [
+     "Bahnhofsvorplatz (Start)",
+     "Kiosk Kiezblick",
+     "Werkstatt Tief & Breit Tuning",
+     "Haus mit Innenraum (Altbauwohnung)",
+     "Bushaltestelle mit Automat"
+    ],
+    "vorbild": [
+     "art/stil/final/01_viertel_von_oben.png",
+     "art/stil/final/04_kiosk_spielhalle_nacht.png"
+    ]
+   },
+   "probe_okay": {
+    "wortlaut": "Mit Texturen als Vorschau (Vorschlag)",
+    "zeit": "03.12.2026, nach 15:05 (Auswahlfenster)",
+    "umfang": "nur Vorschau in der Spielfassung; die 12 Befunde des zweiten Prüfers bleiben offen, kein Okay für die Hauptspieldatei"
+   },
+   "lieferung": true
   }
  ]
 }

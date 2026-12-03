@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 96, 03.12.2026, 01:10; Kopfteil Zusammenführen bis Kurier; Rest Fassung 90)
+# THE BLOCK – Übergabe (Fassung 97, 03.12.2026, 15:35; Kopfteil Zusammenführen bis Spielfassung; Rest Fassung 90)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F64), `docs/plan/entscheidungen.md`.
 
@@ -14,6 +14,13 @@
   1b. Nach dem Klonen `git fetch --depth=50 origin claude/karte3` – im flachen Klon (nur ein Commit) zählt die Okay-Sperre der Abnahme alle Dateien als geändert (`tools/abnahme.py` Z. 49; Entscheidung 21:58).
   2. `python3 tools/abnahme.py` (muss ohne Fehler laufen)
   3. `python3 tools/regelcheck.py vollstaendig`
+
+## Zuerst (03.12.2026, 15:35): Spielfassung „abgespecktes GTA“ – Auftrag 2026-12-03-1353-spielfassung (Wortlaut 13:53, eingetragen 13:55, Okay nach 14:05)
+- Anlass (Kollege): „verrannt“ – viel gebaut, nichts spielbar. **Neue Spieldatei `dist/der-block-spiel.html`** (22,1 MB): gemeinsame Probe + Spiel-Schicht `tools/karte3/spiel.js` (welt3.py mit `SPIEL=1`, Texturen mit `SPIEL_KIT=1`). Start am Bahnhof mit 50 DM; Leiste oben rechts; **L** = Aktionsmenü am Ort (drückt die vorhandenen Probe-Knöpfe, keine neue Regel); geführte Runde mit 5 Schritten (Kurier, Auto klauen, Werkstatt, Überfall mit Flucht, Innenraum) mit Pfeil und Metern; **U** = Entwickler-Fenster. Texte sind Platzhalter.
+- Prüfung `test/k3-spielfassung-welt.cjs` SF0–SF8 grün, Gegenprobe (`--gegenprobe`) rot wie gewollt; Ladetest ok; Hauptspieldatei byte-gleich (3af4500c…). Sprungpunkte „Test: Spiel – …“ (10) sind die einzigen in „Neu zum Testen“.
+- **Texturen nur als Vorschau:** die 15 Kit-Bilder (art/welt/kit) auf Häuser und Böden; Probe `art/karte3/spielfassung-textur-probe.jpg`; der zweite Prüfer fand 12 Fehler (`auftraege.json`, Feld `pruefer_vorab`): eine Fassade je Bauart, Türen im Raster statt an den echten Türen, Kiosk wie Wohnhaus, kein Fachwerk, Dach zu knallig, Plätze grau u. a. Stil-Check: `stil-check-1203.md`.
+- **Offen:** Frage des Kollegen „ist die Architektur für maßgeschneiderte Bilder schon vorbereitet?“ – Antwort: Daten ja (je Körper `tuer`, `laden`, `laden_art`, `fachwerk`, `front`, `stock`, `viertel`), Zeichnen nein (ein Bild je Bauart, gekachelt). Nächster Schritt: Bauzettel „Bildarchitektur“ (Varianten je Haus, Erdgeschoss mit Ladenfront und Tür an den echten Stellen, Einzelbilder für Sonderbauten, Bodenarten, festes Bildformat für fal), erst danach fal-Bilder (höchstens 15, je Bild fragen). Eine Kampf-Taste fehlt noch (Kampf heute über das Menü).
+- Neue Lehre **F82** (Menü und Knopf meinten verschiedene Orte).
 
 ## Zuerst (03.12.2026, 01:10): Kurier K3/K5, Auftrag an den Karten-Chat – Auftrag 2026-12-03-0045-kurier-k3 (00:45)
 - K3/K5 zählen nur noch die Kurier-Buchungen auf der Kasse (Auswahl des Projektinhabers): 7/7, Gegenproben 76/76 auf den Daten von D. Dabei eigener Fehler **F81** (Messung über ein lebendes Objekt), gefunden durch die Gegenproben.

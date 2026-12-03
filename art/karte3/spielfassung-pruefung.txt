@@ -1,0 +1,20 @@
+Spielfassung – Prüfbeleg (Auftrag 2026-12-03-1353-spielfassung), 03.12.2026 15:37
+Datei: dist/der-block-spiel.html, 22 MB, sha1 d95eb54e3508
+Hauptspieldatei dist/der-block-karte3.html sha1 3af4500c4261 (vorher 3af4500c4261)
+== test/k3-spielfassung-welt.cjs (Datei mit Texturen)
+SF0 ok
+SF1 ok
+SF2 ok
+SF3 ok
+SF4 ok
+SF5 ok
+SF6 ok
+SF7 ok
+SF8 ok
+== Gegenprobe (--gegenprobe)
+SF5 ROT  Kurier annehmen bei Kiosk Kiezblick: {"ok":true,"text":"","knopf":"Kurier-Runde annehmen (Kiosk hier)"} vorher false nachher false · Verband kaufen be
+Gegenprobe (SF5 muss rot sein): ok, rot
+== Ladetest test/karte3-lade.cjs
+LADETEST: ok
+== Taxi zurückgestellt (Anforderung 4): Änderungen an Taxi-Dateien seit f6b63097:
+0 Zeilen geändert

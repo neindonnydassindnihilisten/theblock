@@ -36,7 +36,8 @@
   const uhrMin = () => Math.floor(W.uhr.t / 60);
   const offen = o => { if (!o.L || !wi) return true; const L = wi.w.laeden.get(o.L), m = uhrMin(); return !!(L && wi.w.offen(L, Math.floor(m / 1440), m % 1440)); };
   const abst = o => Math.hypot(o.x - W.spieler.x, o.y - W.spieler.y);
-  function naechster(art, opt = {}) { let b = null, bd = Infinity; for (const o of ORTE) { if (!passt(o, art) || (opt.offen && !offen(o)) || (opt.automat && !o.automat)) continue; const d = abst(o); if (d < bd) { bd = d; b = o; } } return b; }
+  const eindeutig = o => !o.L || !ORTE.some(q => q !== o && q.L && Math.hypot(q.x - o.x, q.y - o.y) < 14);   // kein zweiter Laden an derselben Tür (sonst nennt wi.hier vielleicht den Nachbarn)
+  function naechster(art, opt = {}) { let b = null, bd = Infinity; for (const o of ORTE) { if (!passt(o, art) || (opt.offen && !offen(o)) || (opt.automat && !o.automat) || (opt.eindeutig && !eindeutig(o))) continue; const d = abst(o); if (d < bd) { bd = d; b = o; } } return b; }
 
   // ---------- Aktionen: Ortsart → vorhandene Knöpfe ----------
   // k: genauer Text des Knopfs oder { pre, block } für Knöpfe mit wechselndem Text; t: kurzer Text im Menü (sonst der Knopftext)
@@ -123,7 +124,9 @@
   // ---------- Menü ----------
   const menue = { offen: false, eintraege: [], sel: 0, art: 'hier' };
   function hierEintraege() {
-    const E = [], gesehen = new Set(), naehe = ORTE.filter(o => abst(o) <= o.r).sort((a, b) => abst(a) - abst(b));
+    // Laden-Knöpfe der Proben wirken auf den Laden, den die Wirtschaft „hier“ nennt (wi.hier, bis 12 m) – nur dieser Laden steht im Menü (eine Wahrheit)
+    const H = wi && wi.hier ? wi.hier() : null;
+    const E = [], gesehen = new Set(), naehe = ORTE.filter(o => abst(o) <= o.r && (!o.L || (H && o.L === H.id) || o.art === 'werkstatt')).sort((a, b) => abst(a) - abst(b));
     const dazu = (a, gruppe) => { for (const b of knoepfe(a.k)) { if (gesehen.has(b)) continue; gesehen.add(b); E.push({ t: (typeof a.k === 'string' ? (a.t || a.k) : b.textContent), knopf: b, gruppe }); } };
     const titel = [];
     for (const o of naehe) { const liste = [...(AN[o.art] || []), ...(o.waffen ? AN.waffen : []), ...(ueberfallbar(o) ? AN.laden : [])]; if (!liste.length) continue;
@@ -173,7 +176,7 @@
     { t: '[Platzhalter] Klau dir ein Auto: an einen parkenden Wagen gehen und F drücken.', ziel: () => null, fertig: z => z.geklaut > basis.geklaut },
     { t: '[Platzhalter] Bring den Wagen in die Werkstatt und lass ihn richten (L).', ziel: () => naechster('werkstatt', { offen: true }),
       fertig: z => z.rep > basis.rep || (() => { const c = imAutoJetzt(), o = naechster('werkstatt'); return !!(c && o && abst(o) <= 30 && (c.zustand === undefined || c.zustand >= 100)); })() },
-    { t: '[Platzhalter] Überfall auf einen Laden (L, 7 s dableiben), dann der Polizei entkommen.', ziel: () => (basis.ueberfallDa ? null : naechster('kiosk', { offen: true })),
+    { t: '[Platzhalter] Überfall auf einen Laden (L, 7 s dableiben), dann der Polizei entkommen.', ziel: () => (basis.ueberfallDa ? null : naechster('laden', { offen: true, eindeutig: true })),
       fertig: z => { if (z.ueberfall > basis.ueberfall && !basis.ueberfallDa) { basis.ueberfallDa = performance.now(); basis.gesucht = false; }
         if (!basis.ueberfallDa) return false; if (fahndung() > 0) basis.gesucht = true; return fahndung() === 0 && (basis.gesucht || performance.now() - basis.ueberfallDa > 60000); } },
     { t: '[Platzhalter] Geh in ein Haus mit Innenraum.', ziel: () => naechster('innen'), fertig: () => !!(IN && IN.spielerDrinnen && IN.spielerDrinnen()) },
@@ -195,7 +198,7 @@
     const tag = W.uhr.wochentag !== undefined ? TAGE[W.uhr.wochentag] : '';
     let h = '<div class="z"><span class="geld">' + dm(T ? T.s + T.w : 0) + '</span><span>' + tag + ' ' + uhr() + '</span></div>';
     h += '<div class="z"><span>Fahndung <span class="stern">' + (f ? '★'.repeat(f) : '–') + '</span></span><span>Leben ' + (leben === null ? '–' : leben + ' %') + '</span></div>';
-    if (c) h += '<div class="z"><span>Wagen ' + (c.zustand !== undefined ? Math.round(c.zustand) + ' %' : '') + (c.kaputt ? ' (Motor aus)' : '') + '</span><span>' + Math.round(Math.abs(c.v || 0) * 3.6) + ' km/h</span></div>';
+    if (c) h += '<div class="z"><span>Wagen ' + Math.round(c.zustand !== undefined ? c.zustand : 100) + ' %' + (c.kaputt ? ' (Motor aus)' : '') + '</span><span>' + Math.round(Math.abs(c.v || 0) * 3.6) + ' km/h</span></div>';
     if (K && K.s) h += '<div class="klein">Konto ' + dm(K.s) + '</div>';
     const ku = A && A.a7a && A.a7a.ku.runde; if (ku) h += '<div class="klein">Kurier: Päckchen ' + (ku.i + 1) + ' von ' + ku.ziele.length + '</div>';
     if (be && be.b.lauf) h += '<div class="klein">Überfall läuft – dableiben!</div>';
