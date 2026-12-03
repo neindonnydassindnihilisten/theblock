@@ -1621,6 +1621,39 @@ if len(_GES_AN) >= 2:
     D['orte'] = D['orte'][:1] + _folge + _rest
     print('Gesamt-Probe: Neu zum Testen ' + ', '.join('%s %d' % (s, sum(1 for o in _ges if _ges_spur[o['n']] == s)) for s in 'ABCDE' if s in _GES_AN))
 # AUSBAU-GESAMT Ende
+# SPIELFASSUNG Anfang: Sprungpunkte der Spielfassung (Regel 16) – je Ortsart der Spiel-Schicht der nächste Ort zum Start; nur sie stehen in „Neu zum Testen“
+if os.environ.get('SPIEL') == '1':
+    _st = D['orte'][0]; _sx, _sy = _st['x'], _st['z']
+    for _o in D['orte']:
+        if _o.get('k') == 'Neu zum Testen': _o['k'] = 'Proben (vor der Spielfassung)'
+        _o['neu'] = 0
+    def _naechst(liste): return min(liste, key=lambda q: math.hypot(q[0] - _sx, q[1] - _sy)) if liste else None
+    _L = D['k3w']['laeden']; _tuer = lambda l: (l['tuer'] or [l['x'], l['y']]) if l.get('tuer') else [l['x'], l['y']]
+    def _vor(l):                                                       # 3 m vor der Tür, Blick zur Tür (sonst steht die Kamera in der Wand)
+        tx, ty = _tuer(l); dx, dy = tx - l['x'], ty - l['y']; d = math.hypot(dx, dy) or 1; return (tx + 3 * dx / d, ty + 3 * dy / d, tx, ty, l.get('name') or l['art'])
+    def _laden(art=None, ids=None): return _naechst([_vor(l) for l in _L if (art is None or l['art'] == art) and (ids is None or l['id'] in ids)])
+    _halte = [(h['sx'], h['sy'], h['sx'], h['sy'] - 1, 'Bushaltestelle mit Automat') for _li in D['k3oe']['linien'] for h in (_li.get('halte') or []) if h.get('automat') and 'sx' in h]
+    _spo = [('Kiosk (Kurier, Arbeit, Überfall)', _laden('kiosk')), ('Werkstatt (Reparieren, Lackieren)', _laden('werkstatt')), ('Autohändler', _laden('autohaendler')),
+            ('Waffenhändler', _laden(ids={h['id'] for h in D['k3sw']['haendler']})), ('Apotheke (Verband)', _laden('apotheke')), ('Imbiss (Essen)', _laden('imbiss')),
+            ('Krankenhaus', (D['k3lb']['krankenhaus']['x'], D['k3lb']['krankenhaus']['y'], D['k3lb']['krankenhaus']['x'], D['k3lb']['krankenhaus']['y'] - 1, 'Krankenhaus')),
+            ('Bushaltestelle mit Automat', _naechst(_halte)), ('Telefonzelle', _naechst([(z['x'], z['y'], z['x'], z['y'] - 1, 'Telefonzelle') for z in D['k3tf']['zellen']])),
+            ('Haus mit Innenraum', _naechst([(o['x'], o['z'], o['x'] + math.sin(o['blick']), o['z'] - math.cos(o['blick']), o['n']) for o in D['innen']['orte'] if 'vor der Tür' in o['n']]))]
+    _SPS = 'Spielfassung (Auftrag 2026-12-03-1353-spielfassung): hier mit L das Aktionsmenü öffnen. '
+    D['orte'][1:1] = [dict(n='Test: Spiel – ' + _t, x=round(_q[0], 1), z=round(_q[1], 1), blick=round(math.atan2(_q[2] - _q[0], -(_q[3] - _q[1])), 2), fest=1, neu=1, k='Neu zum Testen',
+                           soll=_SPS + 'Ort: ' + str(_q[4])) for _t, _q in _spo if _q]
+# SPIELFASSUNG Ende
+# SPIELFASSUNG Anfang: Texturen aus dem Welt-Kit (art/welt/kit, fal 13./14.11.) – nur mit SPIEL_KIT=1 (Probe, Regel 18: erst 5 Stellen, dann Stadt).
+# Der Motor kann sie seit Karte 2 (D.kit, D.fas: je Bauart Fassade und Abtönung); Zuordnung wie tools/welt_bau.py (_FAS, _TON), dazu die Bauarten, die es nur in Karte 3 gibt
+if os.environ.get('SPIEL_KIT') == '1':
+    import base64 as _b64
+    _FAS3 = dict(altbau='f_altbau', hinterhaus='f_altbau', kern='f_kern', mitte='f_mitte', einfach='f_einfach', bude='f_einfach', imbiss='f_einfach', platte='f_platte',
+                 halle='f_halle', schuppen='f_halle', kesselhaus='w_beton', damm='b_wiese', bruecke='w_beton', bahnbruecke='w_beton', stuetze='w_beton', mauer='w_beton',
+                 gelaender='w_beton', stuetzmauer='w_beton', stationsdach='w_beton', bahnhof='f_kern', backstein='f_halle', blech='f_halle', beton='w_beton', gelbklinker='f_mitte')
+    _TON3 = dict(hinterhaus=[.86, .84, .82], schuppen=[.8, .74, .7], bude=[.95, .9, .78], imbiss=[1.0, .92, .76], kesselhaus=[1.12, 1.1, 1.06], damm=[.9, .94, .84], bahnbruecke=[.74, .7, .68],
+                 mauer=[.92, .8, .72], stationsdach=[.62, .66, .64], gelaender=[.45, .47, .5], stuetzmauer=[.95, .93, .9], blech=[.78, .8, .84], gelbklinker=[1.08, 1.0, .8])
+    D['kit'] = {f[:-5]: 'data:image/webp;base64,' + _b64.b64encode(open('art/welt/kit/' + f, 'rb').read()).decode() for f in sorted(os.listdir('art/welt/kit')) if f.endswith('.webp')}
+    D['fas'] = [[_FAS3.get(a, 'f_mitte'), _TON3.get(a, [1, 1, 1])] for a in D['arten']]
+# SPIELFASSUNG Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))
 if GELD_PROBE: html = html.replace('</script></body></html>', '</script><script>' + GELD_PROBE + '</script></body></html>')   # Probe Geld läuft nach dem Motor (liest window.__k3)
@@ -1637,6 +1670,12 @@ if GELD_PROBE or os.environ.get('INNEN') == '1':
     assert html.count('</script></body></html>') >= 1, 'UI-System: Ende der Seite nicht gefunden'
     _k = html.rindex('</script></body></html>'); html = html[:_k] + '</script><script>' + open('tools/ui_system.js').read() + html[_k:]
 # AUSBAU-GESAMT Ende
+# SPIELFASSUNG Anfang (Auftrag 2026-12-03-1353-spielfassung, Bauzettel docs/plan/bauzettel-spielfassung.md): nur mit SPIEL=1 → dist/der-block-spiel.html;
+# Spiel-Schicht über den Kernen (Leiste, Aktionsmenü auf L, geführte Runde, Entwickler-Fenster hinter U); ohne SPIEL=1 bleibt jede Ausgabe byte-gleich
+if os.environ.get('SPIEL') == '1':
+    assert GELD_PROBE and os.environ.get('INNEN') == '1', 'SPIEL=1 braucht die gemeinsame Probe (GAMEDESIGN=1, AUSBAU_A–D=1, INNEN=1)'
+    _k = html.rindex('</script></body></html>'); html = html[:_k] + '</script><script>' + open('tools/karte3/spiel.js').read() + html[_k:]
+# SPIELFASSUNG Ende
 html = html.replace('__MB__', '%.1f' % (len(html.encode()) / 1e6))
 AUS = os.environ.get('AUS') or 'dist/der-block-karte3.html'
 os.makedirs('dist', exist_ok=True); open(AUS, 'w').write(html)
