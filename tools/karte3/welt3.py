@@ -1657,6 +1657,92 @@ if os.environ.get('SPIEL_KIT') == '1':
     D['kit'] = {f[:-5]: 'data:image/webp;base64,' + _b64.b64encode(open('art/welt/kit/' + f, 'rb').read()).decode() for f in sorted(os.listdir('art/welt/kit')) if f.endswith('.webp')}
     D['fas'] = [[_FAS3.get(a, 'f_mitte'), _TON3.get(a, [1, 1, 1])] for a in D['arten']]
 # SPIELFASSUNG Ende
+# SPIELFASSUNG Anfang: Bilder aus „Generierte Visuals“ (Auftrag 2026-12-03-2003-bilder-einbauen, Bauzettel docs/plan/bauzettel-bilder-einbauen.md) – nur mit SPIEL_KIT=1 und
+# SPIEL_BILDER=probe (Häuser bis 70 m um 6 Probestellen, Regel 18) oder SPIEL_BILDER=stadt. Bilder liegen in art/spiel/ (Herkunft: art/spiel/HERKUNFT.md).
+# Fassade je Haus fest aus der Haus-Kennung (Flügel eines Hauses gleich), Auswahl nach Bauart und Gebiet; Fachwerk nur, wo die Karte fachwerk trägt.
+_SB = os.environ.get('SPIEL_BILDER')
+if _SB and os.environ.get('SPIEL_KIT') == '1':
+    import base64 as _b64
+    _url = lambda pf: 'data:image/webp;base64,' + _b64.b64encode(open(pf, 'rb').read()).decode()
+    _ALT = ['altbau_ocker', 'altbau_rot', 'altbau_mint', 'altbau_bogen']
+    _SB_FAS = dict(altbau=['f2_' + a for a in _ALT] + ['f2_' + a + '_e' for a in _ALT],
+                   kern=['f2_fachwerk', 'f2_fachwerk_e', 'f2_kiez_backstein', 'f2_kiez_ocker', 'f2_altbau_bogen', 'f2_altbau_bogen_e', 'f2_altbau_rot', 'f2_altbau_rot_e'],
+                   mitte=['f2_altbau_ocker_e', 'f2_altbau_rot_e', 'f2_altbau_mint_e', 'f2_kiez_backstein', 'f2_kiez_ocker'],
+                   einfach=['f_einfach', 'f2_kiez_ocker', 'f2_kiez_backstein'], platte=['f2_platte', 'f2_platte_e'],
+                   halle=['f2_halle', 'f2_halle_e'], hinterhaus=['f2_kiez_backstein'], schuppen=['f2_halle_e'])      # nach dem zweiten Prüfer: keine Container als Hauswand, kein Glas, Speicher nur Backstein
+    _DRECK = {'Nordvorstadt': .25, 'Ostvorstadt': .45, 'Altstadt': .25, 'Hafenvorstadt mit der Meile': .5}     # Anteil der verdreckten Fassung (_e) je Gebiet (Vorschlag)
+    _SB_ORTE = [(1262, 1644), (1062, 642), (1615, 1491), (500, 1615), (1386, 401), (600, 1780)]               # Probe: Altstadt, Gründerzeit Nord, Ostvorstadt, Meile, Platte Ost, Hafen West
+    import hashlib as _hl
+    _HJ = {}                                                                            # je Haus und Bauart des Körpers (ein Haus kann Oberlichter, Geländer u. a. tragen)
+    for _k in json.load(open('art/karte3/stadt-haeuser/haeuser.json'))['koerper']:
+        _h = _HJ.setdefault((_k['haus'], _k['art']), dict(art=_k['art'], viertel=_k.get('viertel'), fw=False, bank=False, m=[]))
+        _h['fw'] = _h['fw'] or bool(_k.get('fachwerk')); _h['bank'] = _h['bank'] or _k.get('laden_art') == 'bank'
+        _h['m'].append((sum(q[0] for q in _k['p']) / len(_k['p']), sum(q[1] for q in _k['p']) / len(_k['p'])))
+    _zz = lambda t, n: int(_hl.md5((t + '#' + str(n)).encode()).hexdigest()[:8], 16) / 2 ** 32   # fester Zufall je Haus (gleiche Karte = gleiche Stadt)
+    def _dreh(liste, z): i = int(z * len(liste)); return liste[i:] + liste[:i]
+    def _wahl(hid, h):
+        """Fassaden in Reihenfolge der Vorliebe: zuerst die feste Wahl des Hauses, dann die übrigen derselben Art (für den Nachbar-Ausgleich)."""
+        a, v = h['art'], h['viertel']; e = '_e' if _zz(hid, 1) < _DRECK.get(v, .3) else ''; z = _zz(hid, 2)
+        if a == 'altbau': return ['f2_' + x + e for x in _dreh(_ALT, z)]
+        if a == 'kern':
+            if h['fw'] and os.environ.get('SPIEL_BILDER_GEGENPROBE') != 'fachwerk': return ['f2_fachwerk' + e, 'f2_fachwerk' + ('' if e else '_e')]
+            return _dreh(['f2_kiez_backstein', 'f2_kiez_ocker', 'f2_altbau_bogen' + e, 'f2_altbau_rot' + e], z)
+        if a == 'mitte': return _dreh(['f2_altbau_ocker_e', 'f2_altbau_rot_e', 'f2_altbau_mint_e', 'f2_kiez_backstein', 'f2_kiez_ocker'], z)
+        if a == 'einfach': return _dreh(['f_einfach', 'f2_kiez_ocker', 'f2_kiez_backstein'], z) if v == 'Bahnhofsviertel' else []   # Siedlungshäuser behalten das Kit (keine Ladenfront)
+        if a == 'platte': return ['f2_platte_e', 'f2_platte'] if _zz(hid, 1) < .3 else ['f2_platte', 'f2_platte_e']
+        if a == 'halle': return ['f2_halle'] if v == 'Gewerbe am Güterbahnhof' else _dreh(['f2_halle', 'f2_halle_e'], z)   # Gewerbe: Neubau nach 1990 (viertel-karte3)
+        if a == 'hinterhaus': return ['f2_kiez_backstein']
+        if a == 'schuppen': return ['f2_halle_e']
+        return []
+    def _dach(hid, h, dach):                                                            # ruhigere Dächer (Prüfer-Befund 11): Biberschwanz, Schiefer, Blech, Beton
+        if h['art'] in ('halle', 'schuppen'): return 'd2_blech'                          # Hallen immer Blech (zweiter Prüfer: vorher Schiefer auf 39 von 43 Hallen)
+        if dach == 'grau': return 'd2_schiefer'
+        if dach in ('braun', 'rot'): return 'd2_ziegel' if dach == 'rot' and _zz(hid, 3) < .25 else 'd2_alt'
+        return None                                                                     # Flachdach (auch Platte) behält das Kit-Flachdach
+        return None
+    # Nachbar-Ausgleich (weltaufbau.md 8.2 „Nachbarn sehen nicht gleich aus“): in fester Reihenfolge je Haus die erste Fassade, die kein schon belegtes Haus bis 25 m trägt
+    _GZ = {}; _FW = {}
+    for _key in sorted(_HJ, key=lambda k: _zz(k[0] + k[1], 4)):
+        _h = _HJ[_key]; _opt = _wahl(_key[0], _h)
+        if not _opt: continue
+        _nb = set()
+        for mx, my in _h['m']:
+            for gi in (-1, 0, 1):
+                for gj in (-1, 0, 1):
+                    for (ox, oy, of) in _GZ.get((int(mx // 25) + gi, int(my // 25) + gj), []):
+                        if math.hypot(ox - mx, oy - my) <= 25: _nb.add(of)
+        _f = next((x for x in _opt if x not in _nb), _opt[0]); _FW[_key] = _f
+        for mx, my in _h['m']: _GZ.setdefault((int(mx // 25), int(my // 25)), []).append((mx, my, _f))
+    _DT = dict(d2_ziegel=[.82, .8, .78], d2_alt=[.92, .9, .88], d2_schiefer=[.95, .95, .97], d2_blech=[.95, .95, .95], d2_flach=[.92, .92, .92])
+    _probe = lambda h: any(math.hypot(mx - x, my - y) <= 70 for mx, my in h['m'] for x, y in _SB_ORTE)
+    _VN = sorted({h['viertel'] or '?' for h in _HJ.values()}); D['viertelN'] = _VN
+    D['fasH'] = []; _FI = {}; _gebraucht = set()
+    for _i, _hh in enumerate(HAUS):
+        _b = K['koerper'][_hh['nr'] - 100001]; _hid = _b.get('haus'); _h = _HJ.get((_hid, _b['art'])) if _hid else None
+        if not _h or (_SB == 'probe' and not _probe(_h)): continue
+        _f = _FW.get((_hid, _b['art']))
+        if not _f: continue
+        if _f not in _FI: _FI[_f] = len(D['fasH']); D['fasH'].append([_f, [1, 1, 1] if _f == 'f2_glas' else [.93, .92, .9], 9.6 if _f.startswith('f_') else 12.0])
+        _hh['fz'] = _FI[_f]; _hh['hid'] = _hid; _hh['hv'] = _VN.index(_h['viertel'] or '?'); _gebraucht.add(_f)
+        if _h['fw']: _hh['hfw'] = 1
+        _d = _dach(_hid, _h, _b.get('dach', 'flach'))
+        if _d: _hh['dk'] = _d; _hh['dt'] = _DT[_d]; _gebraucht.add(_d)
+    for _f in sorted(_gebraucht):
+        if _f.startswith('f2_'): D['kit'][_f] = _url('art/spiel/fassade/' + _f[3:] + '.webp')
+        elif _f.startswith('d2_'): D['kit'][_f] = _url('art/spiel/dach/' + _f[3:] + '.webp')
+    # Menü L und Hände (spiel_bilder.js): Ladenbild je Ladenart, Bild je Automodell (Auswahl des Kollegen „Vorschlag so“), Waren je Menütext, Hände je Waffe
+    _LADEN = dict(kiosk='laden_bude', spaeti='laden_bude', autohaendler='laden_autos', werkstatt='laden_tuner', waffen='laden_waffen', apotheke='laden_klinik', krankenhaus='laden_klinik', baumarkt='laden_baumarkt')
+    _AUTO = dict(rostlaube='auto_klammer', kiste='auto_kiste', boombox_van='auto_van', schlitten='auto_limo', turbo_gt='auto_sport')
+    _WARE = [['Verband', 'ware_verband'], ['Kleidung', 'ware_jacke'], ['Lackieren', 'ware_farbe'], ['Tuning: motor', 'ware_motor'], ['Tuning: bremsen', 'ware_bremse'],
+             ['Tuning: reifen', 'ware_reifen'], ['Tuning: panzer', 'ware_panzerplatte'], ['Tuning: nitro', 'ware_nitro'], ['Sturmhaube', 'ware_sturmhaube'], ['Kurier', 'ware_tasche']]
+    _HAENDE = ['faust', 'baseball', 'messer', 'machete', 'schlagring', 'pistole', 'revolver', 'mp', 'flinte', 'abgesaegt', 'kalasch', 'sniper', 'granate', 'flasche', 'lenkrad', 'kippe']
+    D['spielBild'] = {}
+    for _k in set(_LADEN.values()): D['spielBild'][_k] = _url('art/spiel/laden/' + _k[6:] + '.webp')
+    for _k in _AUTO.values(): D['spielBild'][_k] = _url('art/spiel/auto/' + _k[5:] + '.webp')
+    for _r, _k in _WARE: D['spielBild'][_k] = _url('art/spiel/ware/' + _k[5:] + '.webp')
+    for _k in _HAENDE: D['spielBild']['hand_' + _k] = _url('art/spiel/hand/' + _k + '.webp')
+    D['spielBildRegeln'] = dict(FASSADEN=_SB_FAS, LADEN=_LADEN, AUTO=_AUTO, WARE=_WARE)
+# SPIELFASSUNG Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))
 if GELD_PROBE: html = html.replace('</script></body></html>', '</script><script>' + GELD_PROBE + '</script></body></html>')   # Probe Geld läuft nach dem Motor (liest window.__k3)
@@ -1679,6 +1765,15 @@ if os.environ.get('SPIEL') == '1':
     assert GELD_PROBE and os.environ.get('INNEN') == '1', 'SPIEL=1 braucht die gemeinsame Probe (GAMEDESIGN=1, AUSBAU_A–D=1, INNEN=1)'
     _k = html.rindex('</script></body></html>'); html = html[:_k] + '</script><script>' + open('tools/karte3/spiel.js').read() + html[_k:]
     _k = html.rindex('</script></body></html>'); html = html[:_k] + '</script><script>' + open('tools/karte3/spiel_ui.js').read() + html[_k:]   # Spiel-UI (Auftrag 2026-12-03-1618-spiel-ui)
+    if os.environ.get('SPIEL_BILDER') and os.environ.get('SPIEL_KIT') == '1':          # Bilder (Auftrag 2026-12-03-2003-bilder-einbauen): Motor-Einsätze nur in der Spielfassung
+        for _alt, _neu in (("const F=KIT?D.fas[h.a]:null", "const F=KIT?(h.fz!=null?D.fasH[h.fz]:D.fas[h.a]):null"),
+                           ("const n=Math.max(1,Math.round(l/9.6));u0=l<6.2?.34:0;u1=l<6.2?.66:n", "const n=F[2]?l/F[2]:Math.max(1,Math.round(l/9.6));u0=l<6.2&&!F[2]?.34:0;u1=l<6.2&&!F[2]?.66:n"),   # eigene Fassaden: Achse fest 3 m (Bild läuft in Feldern weiter, nicht auf ganze Bilder gedehnt)
+                           ("(dn==='flach'||dn==='karo')?'d_flach':'d_ziegel'", "h.dk||((dn==='flach'||dn==='karo')?'d_flach':'d_ziegel')"),
+                           ("dtv=(DT[dn]||DT.flach).map(c=>c*ton)", "dtv=(h.dt||DT[dn]||DT.flach).map(c=>c*ton)"),
+                           ("const KSKALA={w_beton:5,", "const KSKALA={d2_alt:2,d2_ziegel:2,d2_schiefer:3,d2_blech:5,w_beton:5,")):
+            assert html.count(_alt) == 1, 'Bilder: Stelle im Motor nicht genau einmal gefunden: ' + _alt
+            html = html.replace(_alt, _neu)
+        _k = html.rindex('</script></body></html>'); html = html[:_k] + '</script><script>' + open('tools/karte3/spiel_bilder.js').read() + html[_k:]
 # SPIELFASSUNG Ende
 html = html.replace('__MB__', '%.1f' % (len(html.encode()) / 1e6))
 AUS = os.environ.get('AUS') or 'dist/der-block-karte3.html'

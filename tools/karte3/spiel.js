@@ -143,8 +143,9 @@ body:not(.sp-hilfe-an) #hilfe{display:none!important}body.sp-hilfe-an #hilfe{lef
     const H = wi && wi.hier ? wi.hier() : null;
     const E = [], gesehen = new Set(), naehe = ORTE.filter(o => o.L ? ((H && o.L === H.id) || (o.art === 'werkstatt' && abst(o) <= o.r)) : abst(o) <= o.r).sort((a, b) => abst(a) - abst(b));   // Laden: genau der, den wi.hier nennt (Tür oder Mitte bis 12 m)
     const dazu = (a, gruppe) => { for (const b of knoepfe(a.k)) { if (gesehen.has(b)) continue; gesehen.add(b); E.push({ t: (typeof a.k === 'string' ? (a.t || a.k) : b.textContent), knopf: b, gruppe }); } };
-    const titel = [];
+    const titel = []; let ortArt = null;
     for (const o of naehe) { const liste = [...(AN[o.art] || []), ...(o.waffen ? AN.waffen : []), ...(ueberfallbar(o) ? AN.laden : [])]; if (!liste.length) continue;
+      if (!ortArt) ortArt = o.waffen ? 'waffen' : o.art;   // Ladenart für das Ladenbild (Bilder-Schicht)
       if (titel.length < 2) titel.push(o.name + (o.L && !offen(o) ? ' (zu)' : '')); for (const a of liste) dazu(a, 'Hier: ' + o.name); }
     for (const a of UNTERWEGS) if (!a.wenn || a.wenn()) dazu(a, 'Unterwegs');
     E.push({ t: rundeAn ? 'Geführte Runde beenden' : 'Geführte Runde starten', tue: () => runde(!rundeAn), gruppe: 'Spiel' });
@@ -155,16 +156,18 @@ body:not(.sp-hilfe-an) #hilfe{display:none!important}body.sp-hilfe-an #hilfe{lef
     const sw = SW.map(([a, o]) => ({ t: ART_NAME[a] + ': ' + o.name + ' · ' + Math.round(abst(o)) + ' m', tue: () => zielSetzen(o), gruppe: 'Ziel setzen (nächster Ort)' }));
     const hier = E.filter(e => /^Hier/.test(e.gruppe)).length; E.splice(0, 0, ...sw); E.sel0 = hier ? sw.length : 0;
     if (ziel) E.push({ t: 'Ziel löschen', tue: () => { ziel = null; }, gruppe: 'Spiel' });
-    return { E, titel: titel.length ? titel.join(' · ') : 'Nichts in der Nähe' };
+    return { E, titel: titel.length ? titel.join(' · ') : 'Nichts in der Nähe', ortArt };
   }
   function suchMenue() { const E = ['kiosk', 'werkstatt', 'autohaendler', 'waffen', 'krankenhaus', 'apotheke', 'imbiss', 'klamotten', 'troedel', 'bank', 'telefon', 'haltestelle', 'bahnhalt', 'treff', 'innen']
     .map(a => ({ t: ART_NAME[a], tue: () => { const o = naechster(a); ziel = o ? { o, art: a } : null; melde(o ? 'Ziel: ' + ART_NAME[a] + ' – ' + o.name : 'Kein Ort gefunden'); }, gruppe: 'Nächsten Ort zeigen' }));
-    menue.eintraege = E; menue.sel = 0; menue.titel = 'Ort suchen'; zeichneMenue(); }
+    menue.eintraege = E; menue.sel = 0; menue.titel = 'Ort suchen'; menue.ortArt = null; zeichneMenue(); }
   function menueAuf() { if (window.__taste) for (const k in window.__taste) window.__taste[k] = 0;
-    const h = hierEintraege(); menue.eintraege = h.E; menue.titel = h.titel; menue.sel = h.E.sel0 || 0; menue.offen = true; MENUE.style.display = 'block'; zeichneMenue(); }
+    const h = hierEintraege(); menue.eintraege = h.E; menue.titel = h.titel; menue.ortArt = h.ortArt; menue.sel = h.E.sel0 || 0; menue.offen = true; MENUE.style.display = 'block'; zeichneMenue(); }
   function menueZu() { menue.offen = false; MENUE.style.display = 'none'; }
-  function zeichneMenue() { let g = null, h = '<div class="kopf">' + esc(menue.titel) + '</div>';
-    menue.eintraege.forEach((e, i) => { if (e.gruppe !== g) { g = e.gruppe; h += '<div class="gr">' + esc(g) + '</div>'; } h += '<div class="e' + (i === menue.sel ? ' an' : '') + '" data-i="' + i + '">' + (i < 9 ? (i + 1) + ' · ' : '') + esc(e.t) + '</div>'; });
+  // Bilder (Auftrag 2026-12-03-2003-bilder-einbauen): Ladenbild unter dem Kopf und kleine Bilder an Einträgen kommen aus spiel_bilder.js, wenn gebaut
+  function zeichneMenue() { let g = null, h = '<div class="kopf">' + esc(menue.titel) + '</div>' + (window.__spielBildKopf && menue.ortArt ? window.__spielBildKopf(menue.ortArt) : '');
+    const bildE = e => (window.__spielBildEintrag && !e.tue ? window.__spielBildEintrag(e) : '');
+    menue.eintraege.forEach((e, i) => { if (e.gruppe !== g) { g = e.gruppe; h += '<div class="gr">' + esc(g) + '</div>'; } h += '<div class="e' + (i === menue.sel ? ' an' : '') + '" data-i="' + i + '">' + bildE(e) + (i < 9 ? (i + 1) + ' · ' : '') + esc(e.t) + '</div>'; });
     h += '<div class="fuss">W/S wählen · L oder Enter ausführen · Esc zu</div>'; MENUE.innerHTML = h;
     const an = MENUE.querySelector('.e.an'); if (an) an.scrollIntoView({ block: 'nearest' }); }
   const esc = t => String(t).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);

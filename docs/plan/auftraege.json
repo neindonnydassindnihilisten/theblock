@@ -37393,6 +37393,140 @@
    },
    "fehlt": "Fall „Verkehr untereinander“ nicht nachgestellt",
    "lieferung": true
+  },
+  {
+   "id": "2026-12-03-2003-bilder-einbauen",
+   "zeit": "2026-12-03 20:03",
+   "eingetragen": "03.12.2026, 20:03",
+   "wortlaut": "Kollege, 03.12.2026, 20:03: „ok, dann baue mal alle bilder die in diesem ordner sonst noch drin sind mal in die spielbare version ein. ich will dass langsam mal ein feling entsteht. geh das zusammen mit mir durch.“ — Auswahl: Welt „Fassaden-Vielfalt + Fachwerk (Vorschlag), Dächer ruhiger (Vorschlag), Böden + Himmel“; Spiel „Hände in der Ich-Sicht, Autobilder beim Händler, Ladenbild + Waren im Menü L (Vorschlag), Figuren als Leute“; zum Bauzettel „Okay, so bauen (Vorschlag)“; Autobilder „Vorschlag so“.",
+   "system": "weltkit",
+   "bezug": "2026-12-03-1353-spielfassung",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Bestand des Ordners „Generierte Visuals“ sichten und mit dem Kollegen durchgehen, was wohin in die Spielfassung kommt (Fragen, Vorschlag zuerst)."
+    },
+    {
+     "nr": 2,
+     "text": "Bauzettel; Einbau erst nach Okay."
+    },
+    {
+     "nr": 3,
+     "text": "Stufe 1a: Fassaden je Haus (mit Fachwerk) und ruhigere Dächer – erst Probe an 4–6 Stellen mit Referenzbild und zweitem Prüfer, nach Okay die Stadt."
+    },
+    {
+     "nr": 4,
+     "text": "Stufe 1b: Ladenbild und Waren im Menü L, Autobilder beim Händler, Hände in der Ich-Sicht."
+    },
+    {
+     "nr": 5,
+     "text": "Stufe 2: Böden und Himmel."
+    },
+    {
+     "nr": 6,
+     "text": "Stufe 3: Figuren als Leute, erst als Probe an einer Straße."
+    }
+   ],
+   "status": "in Arbeit",
+   "deutung": "Drei Stufen nach dem Bauzettel; jede einzeln geliefert. Fassaden-Regel erst als Probe (Regel 18).",
+   "okay": {
+    "wortlaut": "Okay, so bauen (Vorschlag)",
+    "zeit": "03.12.2026, 20:09 (Auswahlfenster zum Bauzettel docs/plan/bauzettel-bilder-einbauen.md)"
+   },
+   "gelesen": {
+    "docs/plan/stil.md": {
+     "zitat": "erdige Braun- und Grautöne; mattes Oliv; staubiges Rot, gedämpftes Blau",
+     "regel": "Dächer ruhiger: altes Biberschwanz-Rot und Schiefer statt des kräftigen Ziegels; kräftig bleiben nur Schilder und Reklame."
+    },
+    "docs/plan/art-direction/WORLD_CREATION_BIBLE.md": {
+     "zitat": "Dachaufbauten erhalten. Ziel sind mehrere eigenständige Gebäude, ohne jedes",
+     "regel": "Je Bauart mehrere Fassaden und eine verdreckte Fassung, je Haus fest gewählt – Vielfalt aus Varianten, nicht ein Bild je Haus."
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "Verteilung als Ziel: gut zwei Drittel der Häuser rein aus dem Bausatz, ein Fünftel mit Sonderteilen",
+     "regel": "Fassaden kommen aus einem Satz je Bauart; Fachwerk nur, wo die Karte fachwerk trägt (Altstadt, 611 Körper), nicht frei verteilt."
+    },
+    "docs/plan/marken.md": {
+     "zitat": "Marken tauchen in der Welt auf: Tüten, Plakate, Lieferwagen, Müll, Werbung an der Hochbahn, Kleidung der Leute.",
+     "regel": "Übernommene Bilder (Läden, Waren, Autos) werden auf echte Marken und Logos geprüft; Treffer kommen nicht ins Spiel."
+    },
+    "docs/plan/viertel.md": {
+     "zitat": "Für Karte 3 gilt `viertel-karte3.md` (19 Gebiete aus `art/karte3/lage.json`)",
+     "regel": "Zuordnung nach den Gebieten von Karte 3 (Feld viertel in haeuser.json), nicht nach den Vierteln von Karte 2."
+    },
+    "docs/plan/weltaufbau.md": {
+     "zitat": "2. Jedes Haus steht mit Fassaden seiner Bauart; Nachbarn sehen nicht gleich aus.",
+     "regel": "Test B1 zählt, wie oft Nachbarhäuser dieselbe Fassade tragen; jede Fassade passt zur Bauart des Hauses."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**[W]** Ego-Sicht mit gezeichneten Händen: je Waffe ein Bild in Ruhe und eins in Aktion; Hautton und Ärmelfarbe der eigenen Figur; nachts abgedunkelt.",
+     "regel": "Hände in der Ich-Sicht je Waffe aus art/fp; Abschnitt 16 ist noch nicht durchgegangen, der Wunsch vom 03.12. gilt; Hautton und Ärmel als Grundform, Wahl später."
+    }
+   },
+   "neue_regel": true,
+   "vorab": {
+    "f1": "Daten: haeuser.json 5 101 Körper in 3 485 Häusern; art altbau 2 087 (Nordvorstadt 1 387, Ostvorstadt 700), kern 1 379 (Altstadt, davon 611 mit fachwerk), einfach 444, mitte 332 (Meile), platte 100, halle 43, hinterhaus 31; dach braun 1 884, rot 1 750, flach 1 003, grau 462. D.haus ist eins zu eins K.koerper (nr−100001). Bilder: 17 Fassaden + 2 Kiez-Fassaden je 1376×768 (oben Obergeschoss, unten Erdgeschoss, 4 Achsen), 6 Dächer 1024².",
+    "f2": "Annahmen: (1) die alten Fassaden haben dieselbe Teilung wie das Kit (EG unten, OG oben) – im Bild geprüft, ja; (2) 4 Achsen = 12 m Bildbreite statt 9,6 m – Feld 3 m (architektur.md 1), Motor-Stelle Math.round(l/9.6) genau einmal; (3) eine Fassade je Haus-Nummer, Flügel gleich – haus-Kennung gemeinsam, geprüft; (4) fachwerk nur bei kern – gezählt, 2 Häuser gemischt; (5) die Dachfarbe DT tönt die neuen Dächer nicht doppelt – deshalb eigener Ton je Haus (h.dt), im Test geprüft.",
+    "f3": "Ursache: die Spielfassung hat eine Fassade je Bauart (Befund 1 des zweiten Prüfers) und einen knalligen Ziegel (Befund 11). Gehört in die Zuordnung beim Bauen (welt3.py, Spiel-Block), nicht in den Generator der Häuser, weil die Häuser schon Bauart, Viertel und fachwerk tragen. Gleicher Grund schon einmal: ja, Welt-Kit Karte 2 („Wiederholung aus der Nähe sichtbar“, bauzettel-nacht.md 3).",
+    "f4": "Gemessen mit test/k3-bilder-welt.cjs (vor dem Bau geschrieben): B1 Zuordnung und Nachbarn, B2 Fachwerk, B3 alle Bilder laden, B4 Laden- und Autobild, B5 Hände; Gegenprobe Bau mit SPIEL_BILDER_GEGENPROBE=fachwerk muss B2 rot machen. Ausgangswerte: Spielfassung 22 155 407 Byte, sha1 383f8d33ab41; Hauptdatei sha1 c2f47f8405d7 (bleibt).",
+    "f5": "Bilder aus Sicht der Figur: 6 Stellen (Altstadt, Gründerzeit Nord, Ostvorstadt, Meile, Platte, Hafen) je Schulter und oben, vorher/nachher, mit Referenzbild 1 daneben → art/karte3/bilder-probe.jpg; der Kollege sieht es vor der Stadt.",
+    "f6": "Kleinster Schritt: die Probe an 6 Stellen (nur Häuser im Umkreis von 70 m) mit Bild und zweitem Prüfer, dann Okay, dann Stadt. Nicht angefasst: welt_motor.html, Hauptspieldatei, Kerne in src/k3, alt/, Haus-Generator."
+   },
+   "probe": {
+    "bild": "art/karte3/bilder-probe.jpg",
+    "stellen": [
+     "Altstadt",
+     "Gründerzeit Nord",
+     "Ostvorstadt",
+     "Meile",
+     "Platte Ost",
+     "Hafen West"
+    ],
+    "vorbild": [
+     "art/stil/final/01_viertel_von_oben.png",
+     "art/stil/final/06_ost_collage.png"
+    ],
+    "spiel": "art/karte3/bilder-probe-spiel.jpg",
+    "datei": "dist/der-block-spiel-bilder-probe.html"
+   },
+   "pruefer_vorab": {
+    "zeit": "03.12.2026, 20:38, nach der ersten Probe",
+    "probebild": "art/karte3/bilder-probe.jpg",
+    "ergebnis": "Erst beheben",
+    "befunde": [
+     "1 Container als Hallenwand",
+     "2 Glas auf Gründerzeitkörper (Banken Meile)",
+     "3 Schiefer auf 39 von 43 Hallen",
+     "4 Betonplatten als Dach der Platte",
+     "5 Tür und Schaufenster im Raster an jedem Haus",
+     "6 zu viele saubere, bunte Altbauten (75 % Nordvorstadt)",
+     "7 Stuck auf Speichern",
+     "8 Biberschwanz doppelt zu groß",
+     "9 Achsen 1,55–4,5 m (ganze Bilder gedehnt)",
+     "10 Hallenbild auf 6 m Geschoss gestreckt",
+     "11 Eingang nicht im Tür-Feld",
+     "12 Läden ohne Ladenfront",
+     "13 Bude/Kiosk/Imbiss wie Wohnhaus",
+     "14 _e-Fassung = zweite Stufe (stil.md 6)",
+     "15 Altstadt ohne Giebelhaus",
+     "16 Fachwerkbild auf 6–11 m gequetscht",
+     "17 Platte ohne Brüstung/Loggia, Probestelle ohne Platte",
+     "18 Gewerbe: alte Hallen statt Neubau",
+     "19 Siedlung mit Ladenfront, Bahnhofsviertel ohne Kacheln",
+     "20 Gründerzeit ohne Grau",
+     "21 Fachwerk, Platte, Halle nur 2 Varianten",
+     "22 keine Bleistiftkontur",
+     "23 Oberlichter/Geländer als Sichtbeton",
+     "24 Geschosshöhen je Bauart nicht umgesetzt",
+     "25 Dreckanteile ohne Abnahme",
+     "26 25-m-Radius ohne Quelle",
+     "27 Ziegelanteil und Abtönung ohne Quelle",
+     "28 Dachzuordnung ohne Quelle",
+     "29 Glas, Container, Speicher-Zuordnung ohne Quelle"
+    ],
+    "behoben": "1, 2, 3, 4, 7, 8, 9 (Achse fest 3 m), 18, 19 (Siedlung behält Kit) – zweite Probe art/karte3/bilder-probe.jpg 20:50",
+    "offen_an_kollegen": "5, 6, 10, 11–17, 20–28: brauchen neue Bilder oder einen Motor-Umbau (Tür-Feld, Ladenfront, Geschosshöhe) oder eine Entscheidung (Dreckanteil, _e-Fassungen) – Frage an den Kollegen vor der Stadt"
+   }
   }
  ]
 }

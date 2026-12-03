@@ -58,3 +58,18 @@ Die Regel „nichts bauen ohne Rückfrage“ war für diese Nacht ausdrücklich 
 - F23: Einen Testlauf im Hintergrund als bestanden gelesen, obwohl er an der Zeitgrenze abgebrochen war (die sichtbaren Zeilen stammten vom Lauf davor). Lehre: Ergebnis erst lesen, wenn der Lauf sein Ende gemeldet hat; jede Ausgabezeile nennt, welche Datei sie geprüft hat.
 - F21: Im Test sah das Fahren kaputt aus (1 m in 8 s). Ursache war nicht das Auto, sondern der Test: ohne Grafikkarte 2 Bilder/s, der Motor deckelt den Zeitschritt. Lehre: Bewegung im Test über feste Rechenschritte prüfen (`__schritt`), nicht über Wartezeit.
 - F22: Das eigene Auto stand zuerst auf einer Fahrspur; ein Auto des Verkehrs hielt davor, beide blockierten sich. Lehre: Dinge, die der Verkehr nicht kennt, nie auf eine Spur stellen.
+
+## 9. Quellen-Abgleich Weltkit (03.12.2026, Auftrag 2026-12-03-2003-bilder-einbauen)
+Erster Abgleich des Systems „weltkit“ (Register `quellen.json`). Anlass: Bilder aus „Generierte Visuals“ kommen in die Spielfassung (`bauzettel-bilder-einbauen.md`). Alle sieben Quellen ganz gelesen.
+
+| Quelle | Was daraus für die Bilder gilt | Stand |
+|---|---|---|
+| `stil.md` (Fassung 2) | Bleistift und Buntstift, gedämpfte Palette, kräftig nur an Schildern, Kleidung, Graffiti; Abschnitt 5: in Spielbildern eigene Marken, Referenz ist Ziel-Look, nicht Herstellungsweg | Selbstprüfung je übernommenem Bild: keine echten Logos, nichts Modernes (Abschnitt 4) |
+| World Creation Bible, Teil I und IV | Abschnitt 7: klare Silhouette, lesbar; Abschnitt 28: ein Grundmodul, verschiedene Fassaden | Fassade je Haus statt je Bauart (Stufe 1); Lesbarkeit prüft der zweite Prüfer an der Probe |
+| `architektur.md` | Feld 3 m, Bausatz je Viertel, „Nachbarn sehen nicht gleich aus“ (Prüfregel 7); Fachwerk ruhte seit 11.11. „erst mit späteren Altstadt-Bezirken“ | Fachwerk jetzt auf Wunsch vom 03.12. – nur für Körper mit `fachwerk` aus der Karte, nicht frei verteilt |
+| `marken.md` | Namen sind Arbeitstitel; keine echten Marken in Spielbildern | Ladenbilder und Waren werden auf echte Marken geprüft; Treffer bleiben draußen |
+| `viertel.md` | Karte 2, nur Erfahrung; Viertel unterscheidbar (Bible 13) | Zuordnung der Fassaden je Viertel aus `haeuser.json` (Feld `viertel`) |
+| `weltaufbau.md` | Abnahme 8.2: jedes Haus mit Fassaden seiner Bauart, Nachbarn verschieden; 8.8: kein Bild aus einer Vorschau | Bilder kommen aus dem Ordner des Projektinhabers (Originale), Test B1 zählt die Verteilung |
+| `erfahrungen.md` | 16: Ego-Sicht mit gezeichneten Händen, je Waffe ein Bild; 9: Laden mit Verkäufer hinter der Theke; 14: Fensterlicht nie nach Raster (E-W2); 20.1: was man sieht, ist da | Hände und Ladenbild nach dieser Idee (Abschnitte 9 und 16 noch nicht durchgegangen – der Wunsch vom 03.12. gilt); Fensterlicht wird nicht angefasst |
+
+Offen im Register: E-W1 (der Ort entscheidet, wo Dinge stehen) und E-W2 (Fensterlicht) – beide berührt dieser Auftrag nicht.
