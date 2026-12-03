@@ -36,7 +36,7 @@ if (!datei) { console.log('Aufruf: node k3-spielfassung-welt.cjs <datei> [--gege
   // SF2
   const s2 = await p.evaluate(() => { const T = window.__geld().g.stand('sp:bar'); return { bar: T.s + T.w, text: document.getElementById('spielLeiste').innerText }; });
   ok('SF2', s2.bar === 5000, 'Bargeld beim Start ' + s2.bar + ' Pf statt 5000');
-  ok('SF2', /50,00\s*DM/.test(s2.text), 'Leiste zeigt 50,00 DM nicht: ' + s2.text.slice(0, 80));
+  ok('SF2', /DM\s*50(?![\d.])/.test(s2.text), 'Leiste zeigt DM 50 nicht: ' + s2.text.slice(0, 80));   // Schreibweise seit der Spiel-UI (Auftrag 2026-12-03-1618-spiel-ui) wie im Entwurf: „DM 50“
   // SF3, SF4
   const s3 = await p.evaluate(() => { const S = window.__spiel(); return { fehlt: S.pruefeTabelle(), arten: S.arten() }; });
   ok('SF3', s3.fehlt.length === 0, 'ohne Knopf: ' + s3.fehlt.join(' | '));
@@ -81,7 +81,7 @@ if (!datei) { console.log('Aufruf: node k3-spielfassung-welt.cjs <datei> [--gege
   await p.evaluate(() => { const S = window.__spiel(); S.runde(true); S.menueAuf(); });
   await p.waitForTimeout(600);
   const s8 = await p.evaluate(() => { const sicht = el => { for (let e = el; e && e !== document.body; e = e.parentElement) { const s = getComputedStyle(e); if (s.display === 'none' || s.visibility === 'hidden') return false; } const b = el.getBoundingClientRect(); return b.width > 2 && b.height > 2; };
-    const K = ['spielLeiste', 'spielZiel', 'spielMenue', 'spielMeldung', 'radio', 'kopf', 'ort', 'sicht', 'mess', 'hilfe', 'zeitlupe', 'soll', 'dev'].map(id => document.getElementById(id)).filter(el => el && sicht(el)).map(el => ({ n: el.id, b: el.getBoundingClientRect() }));
+    const K = ['spielLeiste', 'spielZiel', 'spielMenue', 'spielMeldung', 'spielHandy', 'spielMini', 'spielWaffe', 'radio', 'kopf', 'ort', 'sicht', 'mess', 'hilfe', 'zeitlupe', 'soll', 'dev'].map(id => document.getElementById(id)).filter(el => el && sicht(el)).map(el => ({ n: el.id, b: el.getBoundingClientRect() }));
     const u = []; for (let i = 0; i < K.length; i++) for (let j = i + 1; j < K.length; j++) { const a = K[i].b, c = K[j].b, w = Math.min(a.right, c.right) - Math.max(a.left, c.left), h = Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top); if (w > 2 && h > 2) u.push(K[i].n + ' × ' + K[j].n); }
     window.__spiel().menueZu(); window.__spiel().runde(false); return { u, n: K.map(k => k.n) }; });
   ok('SF8', s8.u.length === 0, 'überlappt: ' + s8.u.join(', ') + ' (sichtbar: ' + s8.n.join(', ') + ')');

@@ -1630,7 +1630,10 @@ if os.environ.get('SPIEL') == '1':
     def _naechst(liste): return min(liste, key=lambda q: math.hypot(q[0] - _sx, q[1] - _sy)) if liste else None
     _L = D['k3w']['laeden']; _tuer = lambda l: (l['tuer'] or [l['x'], l['y']]) if l.get('tuer') else [l['x'], l['y']]
     def _vor(l):                                                       # 3 m vor der Tür, Blick zur Tür (sonst steht die Kamera in der Wand)
-        tx, ty = _tuer(l); dx, dy = tx - l['x'], ty - l['y']; d = math.hypot(dx, dy) or 1; return (tx + 3 * dx / d, ty + 3 * dy / d, tx, ty, l.get('name') or l['art'])
+        tx, ty = _tuer(l); dx, dy = tx - l['x'], ty - l['y']; d = math.hypot(dx, dy)
+        if d < 0.5:                                                    # ohne Tür in den Daten: der nächste Gehwegpunkt, Blick zum Laden
+            gx, gy = min(D['k3f']['punkte'], key=lambda q: math.hypot(q[0] - l['x'], q[1] - l['y'])); return (gx, gy, l['x'], l['y'], l.get('name') or l['art'])
+        return (tx + 3 * dx / d, ty + 3 * dy / d, tx, ty, l.get('name') or l['art'])
     def _laden(art=None, ids=None): return _naechst([_vor(l) for l in _L if (art is None or l['art'] == art) and (ids is None or l['id'] in ids)])
     _halte = [(h['sx'], h['sy'], h['sx'], h['sy'] - 1, 'Bushaltestelle mit Automat') for _li in D['k3oe']['linien'] for h in (_li.get('halte') or []) if h.get('automat') and 'sx' in h]
     _spo = [('Kiosk (Kurier, Arbeit, Überfall)', _laden('kiosk')), ('Werkstatt (Reparieren, Lackieren)', _laden('werkstatt')), ('Autohändler', _laden('autohaendler')),
@@ -1675,6 +1678,7 @@ if GELD_PROBE or os.environ.get('INNEN') == '1':
 if os.environ.get('SPIEL') == '1':
     assert GELD_PROBE and os.environ.get('INNEN') == '1', 'SPIEL=1 braucht die gemeinsame Probe (GAMEDESIGN=1, AUSBAU_A–D=1, INNEN=1)'
     _k = html.rindex('</script></body></html>'); html = html[:_k] + '</script><script>' + open('tools/karte3/spiel.js').read() + html[_k:]
+    _k = html.rindex('</script></body></html>'); html = html[:_k] + '</script><script>' + open('tools/karte3/spiel_ui.js').read() + html[_k:]   # Spiel-UI (Auftrag 2026-12-03-1618-spiel-ui)
 # SPIELFASSUNG Ende
 html = html.replace('__MB__', '%.1f' % (len(html.encode()) / 1e6))
 AUS = os.environ.get('AUS') or 'dist/der-block-karte3.html'

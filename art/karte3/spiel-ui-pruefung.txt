@@ -1,0 +1,30 @@
+Spiel-UI – Prüfbeleg (Auftrag 2026-12-03-1618-spiel-ui), 03.12.2026 17:18
+Datei: dist/der-block-spiel.html, sha1 0713930d2bb5 (Neubau nach Kommentar-Änderung; UI0–UI7 und SF0–SF8 darauf erneut grün)
+Hauptspieldatei sha1 3af4500c4261 (vorher 3af4500c4261)
+== test/k3-spiel-ui-welt.cjs
+UI0 ok
+UI1 ok
+UI2 ok
+UI3 ok
+UI4 ok
+UI5 ok
+UI5b ok
+UI6 ok
+UI7 ok
+== test/k3-spielfassung-welt.cjs
+SF0 ok
+SF1 ok
+SF2 ok
+SF3 ok
+SF4 ok
+SF5 ok
+SF6 ok
+SF7 ok
+SF8 ok
+== Gegenproben
+Gegenprobe luftlinie (UI1 muss rot sein): ok, rot
+Gegenprobe durchsicht (UI5b muss rot sein): ok, rot
+Gegenprobe (SF5 muss rot sein): ok, rot
+== Ladetest
+LADETEST: ok
+== Bilder: art/karte3/spiel-ui-bilder.jpg

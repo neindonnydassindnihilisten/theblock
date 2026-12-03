@@ -37032,8 +37032,8 @@
      "regel": "Orte für Aktionen (Arbeit, Händler, Werkstatt, Läden, Türen) kommen aus denselben Daten wie die Kerne (Plätze, Läden von D), nicht aus einer eigenen Liste der Spiel-Schicht."
     },
     "docs/plan/erfahrungen.md": {
-     "zitat": "**Werkzeug zum Entwickeln, das sich bewährt hat [W]:** ein Menü, das jede Aktivität sofort startet und alles Nötige mitbringt (Geld, Waffe, Ort), „Zum Ziel springen“, „Alles abbrechen“, Uhrzeit setzen.",
-     "regel": "Das Entwickler-Fenster bleibt (hinter U), die Spielfassung kommt dazu; Abschnitt 15 (Anzeigen) ist noch nicht durchgegangen, deshalb ist die Anzeige Platzhalter."
+     "zitat": "**[K]** Uhr als 90er-Handy mit grünem Display; **[W]** Speichern als abgerissene Seite, am Rand bleiben die Reste aller Speicherungen stehen.",
+     "regel": "Handy-Uhr im HUD als Platzhalter nach dem Entwurf; Abschnitt 15 ist noch nicht durchgegangen, also alles Platzhalter, Karte mit Hinweisfeld unter dem Zeiger und Filter je Symbolart."
     },
     "docs/plan/pruefer-vorlage.md": {
      "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
@@ -37087,6 +37087,161 @@
     "wortlaut": "Mit Texturen als Vorschau (Vorschlag)",
     "zeit": "03.12.2026, nach 15:05 (Auswahlfenster)",
     "umfang": "nur Vorschau in der Spielfassung; die 12 Befunde des zweiten Prüfers bleiben offen, kein Okay für die Hauptspieldatei"
+   },
+   "lieferung": true
+  },
+  {
+   "id": "2026-12-03-1618-spiel-ui",
+   "zeit": "2026-12-03 16:18",
+   "eingetragen": "03.12.2026, 16:18",
+   "wortlaut": "Kollege, 03.12.2026, 16:18: „ich finde keinen kiosk. wir brauchen eine interaktive karte mit beschriftungen. als spieler ist im moment nicht ganz klar, wo cih hinmuss und wie ich meinen zielort finde. geh mit mir durch, wie man das ohne viel aufwand klarer gestalten könnte. also im prinzip: lass an dem UI arbeiten, sodass man das spiel auch spielen kann. gehj das mit mir durch.“ — Auswahl 16:2x: Karte „Symbole je Ortsart (Vorschlag), Viertelnamen, Straßennamen, Zoomen und Verschieben“ und dazu: „für das ui haben wir schon ziemlich viel schon gezeichnete art, hast du darauf zugriff? orientiere dich an dem schon erstellten artwork. benutzte was da ist, solange es sinnvoll ist.“; Klick „Ziel setzen (Vorschlag)“; Führung „Pfeil + Meter oben (Vorschlag), Minikarte unten links“ und dazu: „Bei der navigation wärs gut, wenn es eine linie auf der minimap bzw. auf der großen map zu sehen ist, damit man weiß wo man hinmuss. also eine geführte linie bis zur gesetzten markierung, die immer entlang der straßen verläuft. mach die linie auf der minimap auffällig.“; Schilder „Name über der Tür, nur nah (Vorschlag)“. — Zum Bauzettel: „achte beim platzieren des Names über den türen, dass man sieht auch sieht, wenn der name in der hausfassade verschindet sieht man ihn ja nicht.“; danach: „Okay, so bauen (Vorschlag)“.",
+   "system": "spielstand",
+   "bezug": "2026-12-03-1353-spielfassung",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Mit dem Kollegen durchgehen, wie Karte, Beschriftungen und Zielführung klarer werden; Bauzettel mit Okay",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-spiel-ui.md",
+       "enthaelt": [
+        "Entscheidungen des Kollegen",
+        "Okay"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Interaktive Karte M mit Symbolen je Ortsart, Viertel- und Straßennamen, Zoom; Klick setzt das Ziel",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/spiel-ui-pruefung.txt",
+       "enthaelt": [
+        "UI3 ok",
+        "UI4 ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Geführte Linie bis zum Ziel entlang der Straßen (Gehwegnetz), auf großer Karte und Minikarte",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/spiel-ui-pruefung.txt",
+       "enthaelt": [
+        "UI1 ok",
+        "UI2 ok",
+        "Gegenprobe luftlinie (UI1 muss rot sein): ok, rot"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Minikarte unten links, Linie auffällig, Ziel vor der Figur oben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/spiel-ui-pruefung.txt",
+       "enthaelt": [
+        "UI6 ok",
+        "UI7 ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Namen über Türen, nur nah, nie in der Fassade verschwunden, verdeckte ausgeblendet",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/spiel-ui-pruefung.txt",
+       "enthaelt": [
+        "UI5 ok",
+        "UI5b ok",
+        "Gegenprobe durchsicht (UI5b muss rot sein): ok, rot"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "HUD und Menü L im Look des Entwurfs „Buntstift wie die Welt“, an vorhandener Art orientiert",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/spiel-ui-bilder.jpg"
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/spiel-ui-pruefung.txt",
+       "enthaelt": [
+        "SF8 ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 7,
+     "text": "Nichts Altes kaputt: Spieltest, Ladetest, Hauptspieldatei byte-gleich",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/spiel-ui-pruefung.txt",
+       "enthaelt": [
+        "SF5 ok",
+        "SF7 ok",
+        "LADETEST: ok",
+        "3af4500c4261 (vorher 3af4500c4261)"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "deutung": "Erst durchgegangen (Auswahlfenster), dann Bauzettel, Okay 16:39, gebaut bis 17:18. UI-Art: im Ordner „Generierte Visuals“ des Projektinhabers und im Repository nur die 4 Bildschirm-Entwürfe (alt/art/ui/vorschau), keine Einzelteile; Look nach „Buntstift wie die Welt“ in Code nachgebaut. Fehler beim Bau: F83 (Kommentar schluckte die Minikarte; Prüfung maß nur die Rechnung) – UI7 neu. Teständerungen: SF2 liest „DM 50“ (neue Schreibweise), SF8 kennt die neuen Kästen, Ladetest prüft in der Spielfassung den Stadtplan statt der Entwicklerkarte (dieselbe Bedingung), UI5b sucht einen Laden mit Tür abseits der Mitte.",
+   "okay": {
+    "wortlaut": "Okay, so bauen (Vorschlag)",
+    "zeit": "03.12.2026, 16:39 (Auswahlfenster zum Bauzettel docs/plan/bauzettel-spiel-ui.md)"
+   },
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "**Bestehende Kerne** (Geld, Wirtschaft, Betriebe, Leute, Polizei, ÖPNV, Taxi, Bahn) werden über ihre Schnittstellen benutzt.",
+     "regel": "Die Spiel-Schicht ruft die Kerne nur über ihre Schnittstellen auf (wie die Probe-Knöpfe), ändert keinen Kern; fahren.js und welt_motor.html bleiben gesperrt; Namen und Sprüche nur als Platzhalter in eckigen Klammern."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "**Eine Wahrheit:** Jede Tatsache steht an genau einer Stelle (Karte, Plätze, Ereignisse). Gezeichnet und gerechnet wird aus derselben Quelle.",
+     "regel": "Orte für Aktionen (Arbeit, Händler, Werkstatt, Läden, Türen) kommen aus denselben Daten wie die Kerne (Plätze, Läden von D), nicht aus einer eigenen Liste der Spiel-Schicht."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**[K]** Uhr als 90er-Handy mit grünem Display; **[W]** Speichern als abgerissene Seite, am Rand bleiben die Reste aller Speicherungen stehen.",
+     "regel": "Handy-Uhr im HUD als Platzhalter nach dem Entwurf; Abschnitt 15 ist noch nicht durchgegangen, also alles Platzhalter, Karte mit Hinweisfeld unter dem Zeiger und Filter je Symbolart."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Für die Textur-Zuordnung (Regel für die ganze Stadt) läuft nach der Probe an 5 Stellen ein zweiter Prüfer, bevor sie auf die Stadt geht."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: D.karte (1 536 px Kartenbild für 2 304 m), D.namen (19 Viertel, 357 Straßen), D.k3f Gehwegnetz (14 042 Punkte, 19 022 Kanten), Orte der Spiel-Schicht (Läden mit Tür, Halte, Zellen …).",
+    "f2": "Annahmen: Gehwegnetz zusammenhängend (nicht geprüft, UI2 zählt); Kartenbild linear zur Welt (Motor Z. 316, UI3/UI4 messen); namenZeigen global umhüllbar (erster Bauschritt prüft); Namen in D.namen (geprüft).",
+    "f3": "Ursache: Die Spiel-Schicht hatte keine Orientierung außerhalb der geführten Runde; die Entwicklerkarte ist für Tests gebaut. Neu bauen in der Spiel-Schicht, nicht die Entwicklerkarte flicken.",
+    "f4": "Test test/k3-spiel-ui-welt.cjs (UI1–UI6, UI5b) vor dem Bau, Ausgangswert auf der jetzigen Spieldatei (rot); Gegenprobe Route als Luftlinie; SF0–SF8, Ladetest, sha1 Hauptdatei.",
+    "f5": "Bilder aus Sicht der Figur: vorher Entwicklerkarte und graues HUD; nachher Karte mit Symbolen und Route, Minikarte mit Linie, Türname vor dem Kiosk, HUD im Buntstift-Look – an den Kollegen vor der Lieferung der Datei.",
+    "f6": "Kleinster Schritt: Route + Minikarte zuerst, Bild an den Kollegen; danach Karte, Türnamen, HUD-Look. Nicht angefasst: welt_motor.html, Kerne, Hauptspieldatei, alt/."
    },
    "lieferung": true
   }

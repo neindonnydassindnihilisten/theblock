@@ -36,7 +36,8 @@
   const uhrMin = () => Math.floor(W.uhr.t / 60);
   const offen = o => { if (!o.L || !wi) return true; const L = wi.w.laeden.get(o.L), m = uhrMin(); return !!(L && wi.w.offen(L, Math.floor(m / 1440), m % 1440)); };
   const abst = o => Math.hypot(o.x - W.spieler.x, o.y - W.spieler.y);
-  const eindeutig = o => !o.L || !ORTE.some(q => q !== o && q.L && Math.hypot(q.x - o.x, q.y - o.y) < 14);   // kein zweiter Laden an derselben Tür (sonst nennt wi.hier vielleicht den Nachbarn)
+  // eindeutig: an der Tür nennt wi.hier genau diesen Laden – kein anderer Laden hat Tür oder Mitte näher als 14 m (wi.hier misst bis 12 m beides)
+  const eindeutig = o => !o.L || !((D.k3w && D.k3w.laeden) || []).some(l => l.id !== o.L && Math.min(Math.hypot(l.x - o.x, l.y - o.y), l.tuer ? Math.hypot(l.tuer[0] - o.x, l.tuer[1] - o.y) : Infinity) < 14);
   function naechster(art, opt = {}) { let b = null, bd = Infinity; for (const o of ORTE) { if (!passt(o, art) || (opt.offen && !offen(o)) || (opt.automat && !o.automat) || (opt.eindeutig && !eindeutig(o))) continue; const d = abst(o); if (d < bd) { bd = d; b = o; } } return b; }
 
   // ---------- Aktionen: Ortsart → vorhandene Knöpfe ----------
@@ -99,17 +100,31 @@
 
   // ---------- Oberfläche ----------
   const css = document.createElement('style');
-  css.textContent = `.sp-kasten{position:fixed;z-index:30;background:rgba(239,233,220,.94);color:#2b2620;border:1.5px solid #2b2620;border-radius:3px;box-shadow:2px 3px 0 rgba(43,38,32,.35);font:13px/1.35 system-ui,sans-serif;padding:6px 9px}
-#spielLeiste{top:12px;right:12px;width:300px}#spielLeiste .z{display:flex;justify-content:space-between;gap:8px}#spielLeiste .geld{font-size:20px;font-weight:700;letter-spacing:.02em}
-#spielLeiste .stern{color:#b3261e;letter-spacing:.1em}#spielLeiste .klein{font-size:11px;color:#5a5248}
-#spielZiel{top:12px;left:12px;max-width:340px;display:none}#spielZiel .pfeil{display:inline-block;font-weight:700;font-size:18px;width:20px;text-align:center}
-#spielMenue{left:50%;transform:translateX(-50%);bottom:150px;width:440px;max-height:52vh;overflow:auto;display:none;padding:6px 0}
-#spielMenue .kopf{padding:2px 10px 4px;font-weight:700;border-bottom:1px solid #b9ae9a}#spielMenue .gr{padding:4px 10px 0;font-size:11px;color:#5a5248;text-transform:uppercase;letter-spacing:.06em}
-#spielMenue .e{padding:3px 10px;cursor:pointer}#spielMenue .e.an{background:#2b2620;color:#efe9dc}#spielMenue .fuss{padding:4px 10px 0;font-size:11px;color:#5a5248;border-top:1px solid #b9ae9a;margin-top:4px}
-#spielMeldung{left:50%;transform:translateX(-50%);top:68px;max-width:600px;display:none;text-align:center}`;
+  // Look nach dem UI-Entwurf „Buntstift wie die Welt“ (UI-Entwurf 3 im Ordner „Generierte Visuals/art/ui“ des Projektinhabers; Auswahl des Kollegen 03.12.): Karopapier, Bleistiftrand, Handschrift – Platzhalter in Code, keine Bilder
+  const HAND = '"Bradley Hand","Segoe Print","Chalkboard SE","Comic Sans MS",cursive';
+  css.textContent = `.sp-kasten{position:fixed;z-index:30;background-color:#f4efe3;background-image:linear-gradient(rgba(110,130,160,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(110,130,160,.16) 1px,transparent 1px);background-size:13px 13px;
+color:#2b2620;border:2px solid #3a332b;border-radius:5px 9px 6px 10px;box-shadow:2px 3px 0 rgba(43,38,32,.3);font:13px/1.35 system-ui,sans-serif;padding:6px 10px}
+.sp-hand{font-family:${HAND}}
+#spielLeiste{top:12px;right:12px;width:270px;transform:rotate(.6deg)}#spielLeiste .z{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#spielLeiste .geld{font:700 30px/1.1 ${HAND};letter-spacing:.02em}#spielLeiste .buendel{display:inline-block;width:34px;height:18px;margin-left:6px;vertical-align:middle;background:#a9b58a;border:1.5px solid #3a332b;border-radius:2px;box-shadow:2px -2px 0 #c4cca6,4px -4px 0 #a9b58a}
+#spielLeiste .blau{display:inline-block;width:16px;height:14px;margin:0 2px;border:1.5px solid #3a332b;border-radius:8px 8px 2px 2px;background:#cfc9bc}#spielLeiste .blau.an{background:#d33b2c;animation:spBlink .6s infinite alternate}#spielLeiste .blau.an:nth-child(even){background:#2f6fd0}
+@keyframes spBlink{from{opacity:1}to{opacity:.45}}
+#spielLeiste .balken{height:9px;border:1.5px solid #3a332b;border-radius:2px;background:#e8e1d2;flex:1}#spielLeiste .balken i{display:block;height:100%;background:#c0392b}#spielLeiste .balken.w i{background:#6f8aa8}
+#spielLeiste .klein{font-size:11px;color:#5a5248;margin-top:2px}#spielLeiste .lab{font:15px ${HAND};min-width:52px}
+#spielHandy{top:12px;left:12px;width:92px;height:150px;padding:0;background:#4b4f52;background-image:none;border-radius:16px 16px 12px 12px;transform:rotate(-2deg)}
+#spielHandy .lcd{margin:22px 10px 0;height:46px;background:#a9c08a;border:2px solid #2b2620;border-radius:4px;text-align:center;font:700 20px/1.2 ${HAND};color:#1f2a1a;padding-top:2px}#spielHandy .lcd small{display:block;font-size:12px;font-weight:400;line-height:1}
+#spielHandy .tasten{margin:8px 14px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}#spielHandy .tasten i{height:9px;background:#7b8084;border-radius:3px}
+#spielZiel{top:172px;left:12px;max-width:330px;display:none;transform:rotate(-.5deg)}#spielZiel .pfeil{display:inline-block;font-weight:700;font-size:26px;width:28px;text-align:center;color:#c0392b;vertical-align:middle}#spielZiel .weit{font:700 18px ${HAND}}
+#spielWaffe{right:12px;bottom:12px;width:190px;transform:rotate(-.8deg)}#spielWaffe .n{font:700 20px ${HAND}}#spielWaffe .m{font:15px ${HAND};color:#5a5248}
+#spielMenue{left:50%;transform:translateX(-50%) rotate(-.4deg);bottom:150px;width:460px;max-height:52vh;overflow:auto;display:none;padding:6px 0}
+#spielMenue .kopf{padding:2px 12px 4px;font:700 18px ${HAND};border-bottom:1.5px solid #3a332b}#spielMenue .gr{padding:5px 12px 0;font:13px ${HAND};color:#5a5248}
+#spielMenue .e{padding:3px 12px;cursor:pointer}#spielMenue .e.an{background:#3a332b;color:#f4efe3}#spielMenue .fuss{padding:4px 12px 0;font-size:11px;color:#5a5248;border-top:1px solid #b9ae9a;margin-top:4px}
+#spielMeldung{left:50%;transform:translateX(-50%) rotate(.5deg);top:68px;max-width:600px;display:none;text-align:center;background-color:#f6e7a1;font:16px ${HAND}}
+body:not(.sp-hilfe-an) #hilfe{display:none!important}body.sp-hilfe-an #hilfe{left:50%!important;top:70px!important;bottom:auto!important;transform:translateX(-50%);z-index:35}`;
   document.head.appendChild(css);
   const box = (id) => { const d = document.createElement('div'); d.id = id; d.className = 'sp-kasten'; document.body.appendChild(d); return d; };
-  const LEISTE = box('spielLeiste'), ZIEL = box('spielZiel'), MENUE = box('spielMenue'), MELD = box('spielMeldung');
+  const LEISTE = box('spielLeiste'), ZIEL = box('spielZiel'), MENUE = box('spielMenue'), MELD = box('spielMeldung'), HANDY = box('spielHandy'), WAFFE = box('spielWaffe');
+  HANDY.innerHTML = '<div class="lcd"></div><div class="tasten">' + '<i></i>'.repeat(9) + '</div>';
   let meldBis = 0;
   function melde(t, s = 5) { MELD.textContent = t; MELD.style.display = 'block'; meldBis = performance.now() + s * 1000; }
 
@@ -118,7 +133,7 @@
   let devAn = false;
   const devCss = document.createElement('style'); devCss.textContent = 'body.sp-dev-aus ' + DEV_IDS.map(id => '#' + id).join(',body.sp-dev-aus ') + '{display:none!important}'; document.head.appendChild(devCss);   // gegen spätere Inline-Stile des Motors (z. B. Soll-Text nach einem Sprung)
   function devZeigen(an) { devAn = an; document.body.classList.toggle('sp-dev-aus', !an);
-    const F = document.getElementById('uiFenster'); if (an && F) F.classList.remove('zu'); ZIEL.style.top = an ? '128px' : '12px'; }
+    const F = document.getElementById('uiFenster'); if (an && F) F.classList.remove('zu'); ZIEL.style.top = an ? '240px' : '172px'; }
   devZeigen(false);
 
   // ---------- Menü ----------
@@ -126,7 +141,7 @@
   function hierEintraege() {
     // Laden-Knöpfe der Proben wirken auf den Laden, den die Wirtschaft „hier“ nennt (wi.hier, bis 12 m) – nur dieser Laden steht im Menü (eine Wahrheit)
     const H = wi && wi.hier ? wi.hier() : null;
-    const E = [], gesehen = new Set(), naehe = ORTE.filter(o => abst(o) <= o.r && (!o.L || (H && o.L === H.id) || o.art === 'werkstatt')).sort((a, b) => abst(a) - abst(b));
+    const E = [], gesehen = new Set(), naehe = ORTE.filter(o => o.L ? ((H && o.L === H.id) || (o.art === 'werkstatt' && abst(o) <= o.r)) : abst(o) <= o.r).sort((a, b) => abst(a) - abst(b));   // Laden: genau der, den wi.hier nennt (Tür oder Mitte bis 12 m)
     const dazu = (a, gruppe) => { for (const b of knoepfe(a.k)) { if (gesehen.has(b)) continue; gesehen.add(b); E.push({ t: (typeof a.k === 'string' ? (a.t || a.k) : b.textContent), knopf: b, gruppe }); } };
     const titel = [];
     for (const o of naehe) { const liste = [...(AN[o.art] || []), ...(o.waffen ? AN.waffen : []), ...(ueberfallbar(o) ? AN.laden : [])]; if (!liste.length) continue;
@@ -134,14 +149,19 @@
     for (const a of UNTERWEGS) if (!a.wenn || a.wenn()) dazu(a, 'Unterwegs');
     E.push({ t: rundeAn ? 'Geführte Runde beenden' : 'Geführte Runde starten', tue: () => runde(!rundeAn), gruppe: 'Spiel' });
     E.push({ t: 'Ort suchen …', tue: () => suchMenue(), bleibt: true, gruppe: 'Spiel' });
-    if (ziel && !rundeAn) E.push({ t: 'Ziel löschen', tue: () => { ziel = null; }, gruppe: 'Spiel' });
+    E.push({ t: document.body.classList.contains('sp-hilfe-an') ? 'Steuerung verbergen' : 'Steuerung zeigen', tue: () => { document.body.classList.toggle('sp-hilfe-an'); }, gruppe: 'Spiel' });
+    // Schnellwahl (Bauzettel Spiel-UI, Punkt 7): die nächsten Orte je Art mit Metern – Wählen setzt das Ziel
+    const SW = ['kiosk', 'werkstatt', 'waffen', 'apotheke', 'krankenhaus', 'haltestelle', 'autohaendler', 'telefon'].map(a => [a, naechster(a)]).filter(q => q[1]).sort((x, y) => abst(x[1]) - abst(y[1]));
+    const sw = SW.map(([a, o]) => ({ t: ART_NAME[a] + ': ' + o.name + ' · ' + Math.round(abst(o)) + ' m', tue: () => zielSetzen(o), gruppe: 'Ziel setzen (nächster Ort)' }));
+    const hier = E.filter(e => /^Hier/.test(e.gruppe)).length; E.splice(0, 0, ...sw); E.sel0 = hier ? sw.length : 0;
+    if (ziel) E.push({ t: 'Ziel löschen', tue: () => { ziel = null; }, gruppe: 'Spiel' });
     return { E, titel: titel.length ? titel.join(' · ') : 'Nichts in der Nähe' };
   }
   function suchMenue() { const E = ['kiosk', 'werkstatt', 'autohaendler', 'waffen', 'krankenhaus', 'apotheke', 'imbiss', 'klamotten', 'troedel', 'bank', 'telefon', 'haltestelle', 'bahnhalt', 'treff', 'innen']
     .map(a => ({ t: ART_NAME[a], tue: () => { const o = naechster(a); ziel = o ? { o, art: a } : null; melde(o ? 'Ziel: ' + ART_NAME[a] + ' – ' + o.name : 'Kein Ort gefunden'); }, gruppe: 'Nächsten Ort zeigen' }));
     menue.eintraege = E; menue.sel = 0; menue.titel = 'Ort suchen'; zeichneMenue(); }
   function menueAuf() { if (window.__taste) for (const k in window.__taste) window.__taste[k] = 0;
-    const h = hierEintraege(); menue.eintraege = h.E; menue.titel = h.titel; menue.sel = 0; menue.offen = true; MENUE.style.display = 'block'; zeichneMenue(); }
+    const h = hierEintraege(); menue.eintraege = h.E; menue.titel = h.titel; menue.sel = h.E.sel0 || 0; menue.offen = true; MENUE.style.display = 'block'; zeichneMenue(); }
   function menueZu() { menue.offen = false; MENUE.style.display = 'none'; }
   function zeichneMenue() { let g = null, h = '<div class="kopf">' + esc(menue.titel) + '</div>';
     menue.eintraege.forEach((e, i) => { if (e.gruppe !== g) { g = e.gruppe; h += '<div class="gr">' + esc(g) + '</div>'; } h += '<div class="e' + (i === menue.sel ? ' an' : '') + '" data-i="' + i + '">' + (i < 9 ? (i + 1) + ' · ' : '') + esc(e.t) + '</div>'; });
@@ -168,6 +188,8 @@
 
   // ---------- Geführte Runde (5 Schritte, Texte Platzhalter) ----------
   let rundeAn = false, schritt = 0, basis = null, fertig = false, ziel = null;
+  function zielSetzen(o) { ziel = o ? { o, art: o.art } : null; if (o) melde('Ziel: ' + o.name); }
+  function aktuellesZiel() { if (ziel) return ziel.o; const S = rundeAn && !fertig ? SCHRITTE[schritt] : null; return S ? S.ziel() : null; }
   const zaehler = () => ({ kurier: A && A.a7a ? A.a7a.ku.z.fertig : 0, geklaut: ak ? ak.AK.z.geklaut : 0, rep: sc ? sc.SC.z.reparaturen : 0, ueberfall: be ? be.b.z.ueberfaelle : 0 });
   const fahndung = () => (pz && pz.P && pz.P.fahndung ? pz.P.fahndung.stufe || 0 : 0);
   const imAutoJetzt = () => (window.__auto ? window.__auto() : null);
@@ -196,20 +218,25 @@
     const T = ge && ge.g.stand('sp:bar'), K = ge && ge.g.stand('sp:konto'), f = fahndung(), L = le && le.L;
     const leben = L ? Math.round(100 * L.leben / ((L.R && L.R.leben_max) || 100)) : null, c = imAutoJetzt();
     const tag = W.uhr.wochentag !== undefined ? TAGE[W.uhr.wochentag] : '';
-    let h = '<div class="z"><span class="geld">' + dm(T ? T.s + T.w : 0) + '</span><span>' + tag + ' ' + uhr() + '</span></div>';
-    h += '<div class="z"><span>Fahndung <span class="stern">' + (f ? '★'.repeat(f) : '–') + '</span></span><span>Leben ' + (leben === null ? '–' : leben + ' %') + '</span></div>';
-    if (c) h += '<div class="z"><span>Wagen ' + Math.round(c.zustand !== undefined ? c.zustand : 100) + ' %' + (c.kaputt ? ' (Motor aus)' : '') + '</span><span>' + Math.round(Math.abs(c.v || 0) * 3.6) + ' km/h</span></div>';
+    HANDY.querySelector('.lcd').innerHTML = uhr() + '<small>' + tag + '</small>';
+    const blau = n => '<i class="blau' + (n <= f ? ' an' : '') + '"></i>';
+    let h = '<div class="z"><span class="geld">DM ' + (T ? Math.floor((T.s + T.w) / 100).toLocaleString('de-DE') : 0) + '<span class="buendel"></span></span></div>';
+    h += '<div class="z"><span class="lab">Fahndung</span><span>' + [1, 2, 3].map(blau).join('') + '</span></div>';
+    h += '<div class="z"><span class="lab">Leben</span><span class="balken"><i style="width:' + (leben === null ? 0 : leben) + '%"></i></span></div>';
+    if (c) h += '<div class="z"><span class="lab">Wagen</span><span class="balken w"><i style="width:' + Math.round(Math.max(0, c.zustand !== undefined ? c.zustand : 100)) + '%"></i></span><span>' + Math.round(Math.abs(c.v || 0) * 3.6) + ' km/h</span></div>' + (c.kaputt ? '<div class="klein">Motor aus</div>' : '');
     if (K && K.s) h += '<div class="klein">Konto ' + dm(K.s) + '</div>';
     const ku = A && A.a7a && A.a7a.ku.runde; if (ku) h += '<div class="klein">Kurier: Päckchen ' + (ku.i + 1) + ' von ' + ku.ziele.length + '</div>';
     if (be && be.b.lauf) h += '<div class="klein">Überfall läuft – dableiben!</div>';
     const n = ORTE.filter(o => abst(o) <= o.r).sort((a, b) => abst(a) - abst(b))[0];
-    h += '<div class="klein">' + (n ? '<b>L</b> – ' + esc(n.name) : '<b>L</b> Aktion · <b>U</b> Entwickler') + '</div>';
+    h += '<div class="klein">' + (n ? '<b>L</b> – ' + esc(n.name) : '<b>L</b> Aktion · <b>M</b> Karte · <b>U</b> Entwickler') + '</div>';
+    const sw = teil('schuss'), wf = sw && sw.S && sw.S.hand ? sw.S.hand() : null, mu = wf ? sw.S.munition(wf) : null;
+    WAFFE.innerHTML = '<div class="n">' + esc(wf ? (wf.charAt(0).toUpperCase() + wf.slice(1)) : 'Fäuste') + '</div><div class="m">' + (mu ? mu.mag + ' / ' + mu.vorrat : '–') + '</div>';
     LEISTE.innerHTML = h;
     rundeSchritt();
-    const S = rundeAn && !fertig ? SCHRITTE[schritt] : null, o = S ? S.ziel() : (ziel ? ziel.o : null);
+    const S = rundeAn && !fertig ? SCHRITTE[schritt] : null, o = aktuellesZiel();
     if (S || o) { let z = S ? '<b>Runde ' + (schritt + 1) + '/' + SCHRITTE.length + '</b> ' + esc(S.t) : '';
       if (o) { const dx = o.x - W.spieler.x, dz = o.y - W.spieler.y, b = Math.atan2(dx, -dz), kam = window.__kam, rel = b - (kam ? kam.gier : 0);
-        z += (z ? '<br>' : '') + 'Ziel: ' + esc(o.name) + ' · ' + Math.round(Math.hypot(dx, dz)) + ' m <span class="pfeil" style="transform:rotate(' + rel.toFixed(3) + 'rad)">↑</span>'; }
+        z += (z ? '<br>' : '') + 'Ziel: ' + esc(o.name) + ' · <span class="weit">' + Math.round(Math.hypot(dx, dz)) + ' m</span> <span class="pfeil" style="transform:rotate(' + rel.toFixed(3) + 'rad)">↑</span>'; }
       ZIEL.innerHTML = z; ZIEL.style.display = 'block'; } else ZIEL.style.display = 'none';
     if (MELD.style.display === 'block' && performance.now() > meldBis) MELD.style.display = 'none';
   }
@@ -220,6 +247,6 @@
   const arten = () => { const c = {}; for (const a of ['kiosk', 'werkstatt', 'autohaendler', 'waffen', 'krankenhaus', 'apotheke', 'telefon', 'haltestelle', 'bahnhalt', 'innen', 'laden', 'treff']) c[a] = ORTE.filter(o => passt(o, a)).length; return c; };
   function hinTest(o, auto) { D.orte.push({ n: 'Test: Spielfassung – ' + o.name, x: o.x, z: o.y, blick: 0 }); window.__sprung(D.orte.length - 1); D.orte.pop(); if (auto && window.__autoHer) window.__autoHer(); }
   function tueTest(t) { menueAuf(); const i = menue.eintraege.findIndex(e => e.t.startsWith(t)); if (i < 0) { const alle = menue.eintraege.map(e => e.t); menueZu(); return { ok: false, text: 'kein Eintrag ' + t, alle }; } menue.sel = i; return waehle(); }
-  const S = { ORTE, AN, UNTERWEGS, pruefeTabelle, arten, naechster, hinTest, tueTest, menueAuf, menueZu, runde, rundeStand: () => ({ an: rundeAn, i: schritt, fertig }), devZeigen, zeichne };
+  const S = { ORTE, AN, UNTERWEGS, pruefeTabelle, arten, naechster, hinTest, tueTest, menueAuf, menueZu, runde, rundeStand: () => ({ an: rundeAn, i: schritt, fertig }), devZeigen, zeichne, zielSetzen, aktuellesZiel, devAn: () => devAn, melde, ART_NAME };
   window.__spiel = () => S;
 })();

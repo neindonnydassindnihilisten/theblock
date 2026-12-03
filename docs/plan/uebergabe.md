@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 97, 03.12.2026, 15:35; Kopfteil Zusammenführen bis Spielfassung; Rest Fassung 90)
+# THE BLOCK – Übergabe (Fassung 98, 03.12.2026, 17:24; Kopfteil Zusammenführen bis Spiel-UI; Rest Fassung 90)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F64), `docs/plan/entscheidungen.md`.
 
@@ -14,6 +14,12 @@
   1b. Nach dem Klonen `git fetch --depth=50 origin claude/karte3` – im flachen Klon (nur ein Commit) zählt die Okay-Sperre der Abnahme alle Dateien als geändert (`tools/abnahme.py` Z. 49; Entscheidung 21:58).
   2. `python3 tools/abnahme.py` (muss ohne Fehler laufen)
   3. `python3 tools/regelcheck.py vollstaendig`
+
+## Zuerst (03.12.2026, 17:24): Spiel-UI – Auftrag 2026-12-03-1618-spiel-ui (eingetragen 16:18, Okay 16:39)
+- Anlass (Kollege): „ich finde keinen kiosk“. Neu in `tools/karte3/spiel_ui.js` (nur Spielfassung): **Stadtplan auf M** (Symbole je Ortsart mit Filter, Viertel- und Straßennamen aus `D.namen`, Zoom/Ziehen, Klick setzt das Ziel), **Route entlang des Gehwegnetzes** (`D.k3f`, Dijkstra) kräftig orange auf der **Minikarte unten links** und auf dem Stadtplan, **Namen über Türen** bis 30 m (1,5 m vor der Tür, 3 m hoch; Läden ohne Tür über dem Dach; durch Häuser verdeckte aus). HUD und Menü im Look des Entwurfs „Buntstift wie die Welt“ (Handy-Uhr, DM, Blaulichter, Leben, Waffe; Menü L mit „Ziel setzen (nächster Ort)“). Alles Platzhalter in Code, keine Bilder.
+- Prüfung `test/k3-spiel-ui-welt.cjs` UI0–UI7 grün, Gegenproben `--gegenprobe` (Luftlinie) und `--gegenprobe=durchsicht` rot; SF0–SF8 grün; Ladetest ok (prüft in der Spielfassung den Stadtplan); Hauptspieldatei byte-gleich. Bilder `art/karte3/spiel-ui-bilder.jpg`, Beleg `art/karte3/spiel-ui-pruefung.txt`.
+- UI-Art: weder im Repository noch in „Generierte Visuals“ gibt es Einzelteile, nur die 4 Bildschirm-Entwürfe. Neue Lehre **F83**.
+- Offen: Kampf-Taste; Bildarchitektur und fal-Bilder (Texturen); Symbolblatt im Buntstiftstil (1 fal-Bild, fragen).
 
 ## Zuerst (03.12.2026, 15:35): Spielfassung „abgespecktes GTA“ – Auftrag 2026-12-03-1353-spielfassung (Wortlaut 13:53, eingetragen 13:55, Okay nach 14:05)
 - Anlass (Kollege): „verrannt“ – viel gebaut, nichts spielbar. **Neue Spieldatei `dist/der-block-spiel.html`** (22,1 MB): gemeinsame Probe + Spiel-Schicht `tools/karte3/spiel.js` (welt3.py mit `SPIEL=1`, Texturen mit `SPIEL_KIT=1`). Start am Bahnhof mit 50 DM; Leiste oben rechts; **L** = Aktionsmenü am Ort (drückt die vorhandenen Probe-Knöpfe, keine neue Regel); geführte Runde mit 5 Schritten (Kurier, Auto klauen, Werkstatt, Überfall mit Flucht, Innenraum) mit Pfeil und Metern; **U** = Entwickler-Fenster. Texte sind Platzhalter.
