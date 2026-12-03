@@ -1,14 +1,15 @@
-# Abnahme-Bericht 2026-12-03-0045-kurier-k3 (03.12.2026)
+# Abnahme-Bericht 2026-12-03-1353-spielfassung (03.12.2026)
 
-Auftrag im Wortlaut: „Projektinhaber, Auswahl 02.12.2026 (nach 22:06, beantwortet 03.12. nachts): Kurier K3 – „Nur Kurier-Buchungen (Vorschlag)“ („Die Prüfung zählt nur die Buchungen des Kuriers (Lohnausgleich rein, Lohn raus) und verlangt, dass sie auf 0 aufgehen – gleich streng, Einkäufe zählen nicht.“); Jobs – „Taxi zuerst (Vorschlag)“; Arbeitgeber – „Neue Betriebe“; Taxi-Lohn – „45 % + Trinkgeld (Vorschlag)“."
+Auftrag im Wortlaut: „Kollege des Projektinhabers, 03.12.2026, 13:53: „Hey Mann, ich habe das Gefühl, wir haben uns jetzt ein bisschen verrannt und du machst gerade irgendwie Sachen, die man auch gerne später machen kann, auf denen nichts Wichtiges aufbaut. Was müssten wir jetzt tun, damit wir einfach mal das Spiel testen können, schon im Stil von einem abgespeckten GTA, so dass wir mal wirklich ins Game Design reingehen können? Weil du hast jetzt sehr, sehr viel gebaut über die letzten Wochen, aber wir können das alles nicht testen, wir haben da keinen Einblick und so und es bringt jetzt nichts, wenn man irgendwie den Taxilohn macht, während man auch nicht mal irgendwie mal 10 Minuten das Spiel gespielt hat. Ich würde gerne, dass wir jetzt eine Version vom Spiel bauen, in der man alle neuen Mechaniken, die in den letzten 2 Wochen entstanden sind, testen kann, auch spieldynamisch. Und dann würde ich gerne, dass wir gleich mit FIL oder mit den Sachen, die wir bereits generiert haben, schon mal relativ ressourcensparend die Stadt visuell gestalten, so dass man sich da ein bisschen was vorstellen kann. Weil sonst ist es super schwierig, das Spiel weiter zu designen. Greift dabei aber trotzdem auf schon erstellte Bilder und Dateien von FAL oder anderen Sachen zu, falls es sinnvoll ist. Und lass uns am besten nochmal, damit der Stil passt, nochmal unsere artistische Orientierung überprüfen und so weiter. Weißt du Bescheid? Hast du verstanden, was ich gesagt habe?“ — Auswahl danach: „Beides“, „Beides in einer Lieferung“, „Bis zu 15, vorher fragen“; zum Bauzettel: „Okay, so bauen (Vorschlag)“. — Auswahl nach dem Okay (Bedienung): „L überall (Vorschlag)“, „Bahnhof, 50 DM (Vorschlag)“, „Kürzer, 5 Schritte“, „Leiste + Pfeil zum Ziel (Vorschlag)“."
 
-**3 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
+**3 erfüllt · 1 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 0**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | K3/K5 messen nur die Wirkung der Kurier-Buchungen auf die Kasse (sauber und schwarz je 0) | ✔ erfüllt | art/karte3/kurier-k3-pruefung.txt vorhanden und belegt |
-| 2 | Auftrag an den Karten-Chat: Taxizentrale und Verkehrsbetrieb (Auswahl „Neue Betriebe“) | ✔ erfüllt | docs/plan/auftrag-karten-betriebe-taxi-oepnv.md vorhanden und belegt |
-| 3 | Entscheidungen Taxi zuerst, 45 % + Trinkgeld mit Quelle im Entwurf festgehalten | ✔ erfüllt | docs/plan/bauzettel-steuer-ab.md vorhanden und belegt |
+| 1 | Eine spielbare Fassung im Stil eines abgespeckten GTA, in der alle Mechaniken der letzten zwei Wochen im Spiel (nicht über Prüfknöpfe) erreichbar und spielbar sind. | ✔ erfüllt | art/karte3/spielfassung-pruefung.txt vorhanden und belegt |
+| 2 | Danach die Stadt ressourcensparend visuell gestalten, zuerst mit vorhandenen fal-Bildern und Dateien, fal nur für Lücken (vorher fragen, mit Anzahl). | ◐ teilweise | Befunde des zweiten Prüfers (12) und neue fal-Bilder; vorher Bildarchitektur |
+| 3 | Vorher die künstlerische Orientierung prüfen (stil.md, Bible Teil I, neun Referenzbilder). | ✔ erfüllt | docs/plan/stil-check-1203.md vorhanden und belegt |
+| 4 | Taxilohn und ähnliche Feinarbeit zurückstellen. | ✔ erfüllt | art/karte3/spielfassung-pruefung.txt vorhanden und belegt |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -21,12 +22,12 @@ Auftrag im Wortlaut: „Projektinhaber, Auswahl 02.12.2026 (nach 22:06, beantwor
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 1 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „spielstand“ um 2026-12-03 01:12, Quellen-Check bestanden |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „spielstand“ um 2026-12-03 14:07, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (17 SB-Regeln) |
 | Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 4 Docs gelesen und belegt |
-| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-12-03-0045-kurier-k3 ohne neue Bauregel |
-| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-12-03-0045-kurier-k3 ist keine Lieferung |
+| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Probe, Prüfer und Okay vor dem Bau |
+| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Übergabe neu gefasst |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✔ | ok – Übergabe vollständig |
-| Okay-Sperre | ✔ | Okay belegt: „Nur Kurier-Buchungen (Vorschlag)“ (03.12.2026 (Antwort im Chat)) für 1 gesperrte Dateien |
+| Okay-Sperre | ✔ | Okay belegt: „Okay, so bauen (Vorschlag)“ (03.12.2026, nach 14:05 (Auswahlfenster zum Bauzettel docs/plan/bauzettel-spielfassung.md)) für 4 gesperrte Dateien |
