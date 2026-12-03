@@ -37244,6 +37244,155 @@
     "f6": "Kleinster Schritt: Route + Minikarte zuerst, Bild an den Kollegen; danach Karte, Türnamen, HUD-Look. Nicht angefasst: welt_motor.html, Kerne, Hauptspieldatei, alt/."
    },
    "lieferung": true
+  },
+  {
+   "id": "2026-12-03-1741-autos-haengen",
+   "zeit": "2026-12-03 17:41",
+   "eingetragen": "03.12.2026, 17:41",
+   "wortlaut": "Kollege, 03.12.2026, 17:41: „hier nochmal der ordner, nutze ihn. außerdem wichtig: die autos bleiben immer hängen, wenn sie miteinander kollidieren, man kann zwar aussteigen, aber sich nicht mehr bewegen.“ — Auswahl: „Echtes Auto-Rechteck, im Motor (Vorschlag)“ und zu den Fällen „Weiß nicht genau“.",
+   "system": "fahren",
+   "bezug": "2026-12-03-1618-spiel-ui",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Ordner „Generierte Visuals“ nutzen: nachsehen, was für die UI brauchbar ist",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe.md",
+       "enthaelt": [
+        "Generierte Visuals"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Gemeldeten Fehler erst beantworten: Stelle und Ursache bis zur Codezeile nachgewiesen, Vorschlag, Frage",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-aussteigen.md",
+       "enthaelt": [
+        "Z. 593",
+        "Z. 521",
+        "1,65 m"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Nach dem Okay: Figur kommt nach dem Aussteigen weg (Rechteck statt Kreis)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/aussteigen-pruefung.txt",
+       "enthaelt": [
+        "A1 ok",
+        "A2 ok",
+        "Gegenprobe (A1 muss rot sein): ok, rot"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Autos verkeilen sich nicht mehr miteinander (Heranfahren ohne 2-m-Wand, danach rückwärts)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/aussteigen-pruefung.txt",
+       "enthaelt": [
+        "A3 ok",
+        "A4 ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Fahren und alles andere bleibt heil: Fahrtests, Spiel- und UI-Tests, Ladetest beider Dateien",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/aussteigen-pruefung.txt",
+       "enthaelt": [
+        "FAHREN WELT: ok",
+        "Hänger 0",
+        "UI7 ok",
+        "LADETEST: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
+     "text": "Weitere Fälle nachstellen (Kollege: „Weiß nicht genau“): eigenes Auto gegen Verkehr",
+     "status": "teilweise",
+     "fehlt": "nur ein Fall nachgestellt (Rammen eines stehenden Verkehrsautos: Unfall gezählt, eigenes Auto kommt rückwärts weg, das Verkehrsauto steht weiter); Verkehr untereinander nicht nachgestellt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-aussteigen.md",
+       "enthaelt": [
+        "Nachgestellt"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "teilweise",
+   "deutung": "Befund 17:4x nachgewiesen (Kreis 2,23 m vs. Aussteigen 1,65 m), Okay „Echtes Auto-Rechteck, im Motor (Vorschlag)“, gebaut bis 18:30. Hauptspieldatei: nur der Motor-Block ersetzt, weil stadt.py heute eine andere Datei baut (Kerne von Spur B seit dem letzten Hauptbau geändert; Rücktausch des Blocks ergibt wieder 3af4500c). Eigener Fehler F84 (Kommentar schluckte Messung) → Prüfer tools/pruef_kommentar.py. A4-Test anfangs falsch bedient (S statt Gang R) – korrigiert auf die Spielsteuerung.",
+   "befund": {
+    "nachgewiesen": "Nach jedem Aussteigen steht die Figur fest (Spielfassung und Hauptspieldatei gleich; /tmp-Messung: vorher 0,69 m in 2 s, nach dem Aussteigen 0 m in allen vier Richtungen). Ursache: welt_motor.html Z. 593 einAus setzt die Figur k.B/2+0,75 = 1,65 m neben die Wagenmitte; Z. 80 gang(x,z,.38) prüft wegen r>.3 autoImWeg ohne Ausnahme; Z. 521 autoImWeg sperrt einen Kreis k.L*.42+r = 2,23 m um jede Wagenmitte. 1,65 < 2,23 – jeder Schritt (Z. 351) liegt im Kreis.",
+    "nicht_nachgewiesen": "Dass Autos beim Zusammenstoß hängen bleiben: Wagen gegen zweiten Motor-Wagen hält 2 m vor ihm (unsichtbarer Kreis), rückwärts geht; mit dem Verkehr nicht nachgestellt."
+   },
+   "okay": {
+    "wortlaut": "Echtes Auto-Rechteck, im Motor (Vorschlag)",
+    "zeit": "03.12.2026, 17:49 (Auswahlfenster nach dem Befund)"
+   },
+   "gelesen": {
+    "docs/plan/re3-studie.md": {
+     "zitat": "Kollision: bis zu sechs Durchgänge je Schritt; wer danach noch feststeckt, wird als „steckt fest\" markiert und gebremst.",
+     "regel": "Autos des Motors werden als Rechteck (Länge × Breite in Fahrtrichtung) geprüft, wie die bewegten Rechtecke in Abschnitt 5.4, nicht als Kreis um die Mitte; danach darf nichts feststecken (Test A1)."
+    },
+    "docs/plan/gta2-studie.md": {
+     "zitat": "Wir übernehmen **Prinzipien**, nicht Karte, Grafiken oder Code.",
+     "regel": "Kein Code aus Vorbildern; nur das Prinzip „Kasten statt Kreis“."
+    },
+    "docs/plan/verkehr.md": {
+     "zitat": "**Messen statt glauben:** `node test/verkehr-diag.cjs` zählt Gehweg, Gegenspur, Zusammenstöße, Stillstand, Auftauchen – vor und nach jeder Änderung.",
+     "regel": "Test vor und nach dem Fix (A1–A4), Fahrtests des Motors danach erneut."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "**Nichts hängt für immer:** Jeder Wartezustand hat ein Ende (Zeitgrenze, Ausweichplan, zuletzt Entfernen außer Sicht).",
+     "regel": "Die Figur darf nach dem Aussteigen nie festhängen; Test A1 prüft alle vier Richtungen."
+    },
+    "docs/plan/vorbilder.md": {
+     "zitat": "Das Spiel soll so komplex und gut werden wie geplant. Messlatte: **GTA 2, GTA 3, San Andreas, die modernen GTA, Red Dead Redemption, Fable, Weed Firm, Sleeping Dogs.** PC zuerst.",
+     "regel": "Aussteigen und Herumgehen am Auto wie in GTA: direkt neben dem Wagen frei beweglich."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**Messen statt glauben:** jede Engstelle durchfahren lassen, jedes Ziel anlaufen lassen, jede Nachtansicht an mehreren Stellen ansehen.",
+     "regel": "Aussteigen und Gehen wird gemessen, nicht angenommen."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: karren (Wagen des Motors) mit x, z, b (Richtung), L (Länge), B (Breite); gemessen: „Auto hierher“ 4,4 × 1,8 m; Aussteigen 1,65 m neben der Mitte; Sperrkreis 2,23 m.",
+    "f2": "Annahmen: k.b ist die Richtung wie in autoFrei (geprüft am Code); L/B in Metern (geprüft); stadt.py baut die Hauptdatei byte-gleich (wird gemessen, Neubau mit altem Motor läuft).",
+    "f3": "Ursache, nicht Stelle: Kreis statt Rechteck in autoImWeg (Z. 521) – dieselbe Funktion sperrt Gehen (gang, Z. 80) und Fahren (autoFrei); einmal im Motor ändern behebt beides. Gleicher Grund vorher: nein.",
+    "f4": "test/k3-aussteigen-welt.cjs (A1–A4) vor dem Bau geschrieben; Ausgangswert auf der heutigen Datei (A1 rot); Gegenprobe ?autoKreis=1; danach k3-fahren-welt.cjs, SF, UI, Ladetest.",
+    "f5": "Bild aus Sicht der Figur: neben dem Auto nach dem Aussteigen, vorher steht sie, nachher geht sie weg; dazu Lücke beim Heranfahren an ein zweites Auto (vorher etwa 2,4 m).",
+    "f6": "Kleinster Schritt: nur autoImWeg im Motor; nicht angefasst: fahren.js, Verkehr, Schaden, Spiel-Schicht."
+   },
+   "fehlt": "Fall „Verkehr untereinander“ nicht nachgestellt",
+   "lieferung": true
   }
  ]
 }

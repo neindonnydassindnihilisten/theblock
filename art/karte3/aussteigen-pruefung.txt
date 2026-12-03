@@ -1,0 +1,38 @@
+Autos als Rechteck – Prüfbeleg (Auftrag 2026-12-03-1741-autos-haengen), 03.12.2026 18:29
+Hauptspieldatei: vorher 3af4500c4261, jetzt c2f47f8405d7 – nur der Block autoImWeg des Motors ersetzt (Rücktausch ergibt 3af4500c4261)
+Spieldatei: 383f8d33ab41
+== Ausgangswert (alter Kreis, Spieldatei): a1 [0,0,0,0], a3 -0.35, a4 0 – A1, A3, A4 rot
+== test/k3-aussteigen-welt.cjs auf der Hauptspieldatei
+Messwerte: {"draussen":true,"a1":[0.69,0.36,0.57,0.57],"a2":0.38,"drin":true,"a3":0.26,"a4":0.79}
+A0 ok
+A1 ok
+A2 ok
+A3 ok
+A4 ok
+== Gegenprobe ?autoKreis=1: Gegenprobe (A1 muss rot sein): ok, rot
+== test/k3-fahren-welt.cjs (Hauptspieldatei)
+Kein Durchfahren: 299 Starts zu 4 s, Wagenmitte in Haus oder Wasser: 0
+Fahrt ohne Hänger: 10.5 km gefahren, Hänger 0, Stöße unterwegs 521
+FAHREN WELT: ok
+== Ladetest Hauptspieldatei: LADETEST: ok
+== Ladetest Spieldatei: LADETEST: ok
+== Spieldatei: SF0–SF8 und UI0–UI7
+SF0 ok
+SF1 ok
+SF2 ok
+SF3 ok
+SF4 ok
+SF6 ok
+SF7 ok
+SF8 ok
+SF5 ok (Wiederholung ohne Last; im ersten Lauf parallel zum Neubau rot: kein Eintrag am Kiosk – Zeitverhalten unter Last, nicht untersucht)
+UI0 ok
+UI1 ok
+UI2 ok
+UI3 ok
+UI4 ok
+UI5 ok
+UI5b ok
+UI6 ok
+UI7 ok
+== Prüfer pruef_kommentar.py: Gegenprobe mit den drei echten Fehlzeilen erkannt (2 Verdacht(e) in der Testdatei)

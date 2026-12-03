@@ -11734,7 +11734,9 @@ function autoHer(){const k=karren[0];if(!k)return false;if(kam.modus===3)sicht(1
  const nah=K.slice(0,24),spur=K.slice(24).sort((u,v)=>u[3]-v[3]);for(const[x,z,b]of[...nah,...spur]){if(Math.abs(bodenY(x,z)-steht)>1.2)continue;if(autoFrei(k,x,z,b)&&!autoImWeg(x,z,1.2,k)){autoSetzen(k,x,z,b);sp.x=x;sp.z=z;imAuto=k;AL=null;sp.luft=false;if(FZ&&k.fz)FZ.schalte(k.fz,1);return true}}
  return false}
 function autoSetzen(k,x,z,b){k.x=x;k.z=z;k.b=b;k.v=0;if(k.fz){FZ.setze(k.fz,x,z,b);k.lenker.vorher={x,y:z,b};k.lenker.rest=0}}   // Sprungpunkte „Test: Fahren“ stellen den Wagen hin
-function autoImWeg(x,z,r,ausser){for(const k of karren){if(k===ausser)continue;const d=k.L*.42+r;if((x-k.x)**2+(z-k.z)**2<d*d)return true}
+const AUTO_KREIS=/[?&]autoKreis=1/.test(location.search);   /* Gegenprobe (test/k3-aussteigen-welt.cjs): alte Prüfung als Kreis */
+/* Autos des Motors als Rechteck in Fahrtrichtung (Länge × Breite) plus Rand r – wie die bewegten Rechtecke der Studie (re3-studie 5.4); vorher ein Kreis 0,42 × Länge um die Mitte: die Figur stieg darin aus und kam nicht mehr weg, Autos hielten 2 m voreinander oder verkeilten sich (Auftrag 2026-12-03-1741-autos-haengen) */
+function autoImWeg(x,z,r,ausser){for(const k of karren){if(k===ausser)continue;if(AUTO_KREIS){const d=k.L*.42+r;if((x-k.x)**2+(z-k.z)**2<d*d)return true;continue}const fx=Math.sin(k.b),fz=-Math.cos(k.b),dx=x-k.x,dz=z-k.z;if(Math.abs(dx*fx+dz*fz)<k.L/2+r&&Math.abs(-dx*fz+dz*fx)<k.B/2+r)return true}
  if(VK)for(const c of VK.sim.autos){if(c.dist>12)continue;const q=VK.sim.lage(c),d=1.7+r;if((x-q.x*FM)**2+(z-q.y*FM)**2<d*d)return true}
  if(K3V){for(const c of K3V.autos){const q=K3V.lage(c),d=1.6+r;if(Math.abs(x-q.x)<9&&Math.abs(z-q.y)<9){const k=K3V.koerper(c);if((x-k.x)**2+(z-k.y)**2<d*d)return true}}}
  return false}

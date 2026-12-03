@@ -226,3 +226,11 @@ Quelle: GTA 3 hat 27 % Einbahn (Z-G3-EINBAHN), unser Soll ist 15–25 % (Straße
 ## Offen (Fragen)
 - Welche Dichte soll sich „normal" anfühlen? Vorschlag: 8 Autos je Spur-Kilometer am Tag, weniger in der Nacht, mehr auf der Meile am Abend.
 - Erledigt: Einbahnstraßen liegen im alten Kern und im Altbau-Raster.
+
+## Quellen-Abgleich Fahren (03.12.2026, 17:50, Auftrag 2026-12-03-1741-autos-haengen)
+Erster Abgleich für das System „fahren“. Gelesen wurden die Quellen der Leseliste, jeweils ganz:
+- `docs/plan/re3-studie.md`, Abschnitt 3: Kollision mit bis zu sechs Durchgängen je Schritt; wer danach noch feststeckt, wird als „steckt fest“ markiert und gebremst. Abschnitt 5.4: Hindernisse werden als **bewegte Rechtecke** geprüft. → Der Motor prüfte Autos als Kreis um die Mitte (0,42 × Länge). Das ist die Ursache dafür, dass die Figur nach dem Aussteigen feststeckt. Neu: Rechteck des Wagens plus Rand.
+- `docs/plan/gta2-studie.md`: zur Kollision von Autos nichts. Gilt weiter: echte Höhe, Kamera von oben.
+- `docs/plan/verbindungen.md`, Abschnitt 9.2: „Fahren ↔ Welt: eigene Kollision des Autos gegen Häuser und Gelände“. Die Kollision mit anderen Autos des Motors hatte bisher keine Prüfung.
+- `docs/plan/vorbilder.md`: GTA 3 und San Andreas sind das Maß fürs Fahren. Auto gegen Auto blockiert dort nicht auf Abstand.
+- `docs/plan/erfahrungen.md` Abschnitt 3 (Autos und Fahren): noch nicht durchgegangen (Abschnitt 23). Der Eintrag E-V3 im Register bleibt „offen“.

@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 98, 03.12.2026, 17:24; Kopfteil Zusammenführen bis Spiel-UI; Rest Fassung 90)
+# THE BLOCK – Übergabe (Fassung 99, 03.12.2026, 18:30; Kopfteil Zusammenführen bis Autos als Rechteck; Rest Fassung 90)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F64), `docs/plan/entscheidungen.md`.
 
@@ -14,6 +14,15 @@
   1b. Nach dem Klonen `git fetch --depth=50 origin claude/karte3` – im flachen Klon (nur ein Commit) zählt die Okay-Sperre der Abnahme alle Dateien als geändert (`tools/abnahme.py` Z. 49; Entscheidung 21:58).
   2. `python3 tools/abnahme.py` (muss ohne Fehler laufen)
   3. `python3 tools/regelcheck.py vollstaendig`
+
+## Zuerst (03.12.2026, 18:30): Autos als Rechteck – Auftrag 2026-12-03-1741-autos-haengen (eingetragen 17:41)
+- **Meldung des Kollegen:** Autos bleiben nach Zusammenstößen hängen, nach dem Aussteigen kann man sich nicht bewegen.
+- **Ursache, nachgewiesen:** `autoImWeg` sperrte einen Kreis von 0,42 × Länge um jeden Wagen des Motors (2,23 m), die Figur steigt aber 1,65 m neben der Mitte aus.
+- **Behoben im Motor:** Jetzt wird das Rechteck geprüft (`?autoKreis=1` schaltet zum Vergleich den alten Kreis ein). Die **Hauptspieldatei ist dadurch neu: sha1 c2f47f8405d7.** Nur dieser Block ist ersetzt; `stadt.py` baut wegen der Kerne von Spur B heute nicht mehr byte-gleich.
+- **Prüfungen:** `test/k3-aussteigen-welt.cjs` A1–A4 grün, Gegenprobe rot. Fahrtest der Welt ok, Ladetest beider Dateien ok, Spiel- und UI-Tests grün.
+- **Ordner „Generierte Visuals“** ist verbunden: nur 4 UI-Entwürfe, keine Einzelteile (Stand 03.12.).
+- **Neue Lehre F84** mit Prüfer `tools/pruef_kommentar.py`. Er läuft nach jedem Einfügen per Skript.
+- **Offen:** Verkehr untereinander nicht nachgestellt; der erste SF5-Lauf unter Last war einmal rot (Kiosk ohne Eintrag), die Wiederholung grün.
 
 ## Zuerst (03.12.2026, 17:24): Spiel-UI – Auftrag 2026-12-03-1618-spiel-ui (eingetragen 16:18, Okay 16:39)
 - Anlass (Kollege): „ich finde keinen kiosk“. Neu in `tools/karte3/spiel_ui.js` (nur Spielfassung): **Stadtplan auf M** (Symbole je Ortsart mit Filter, Viertel- und Straßennamen aus `D.namen`, Zoom/Ziehen, Klick setzt das Ziel), **Route entlang des Gehwegnetzes** (`D.k3f`, Dijkstra) kräftig orange auf der **Minikarte unten links** und auf dem Stadtplan, **Namen über Türen** bis 30 m (1,5 m vor der Tür, 3 m hoch; Läden ohne Tür über dem Dach; durch Häuser verdeckte aus). HUD und Menü im Look des Entwurfs „Buntstift wie die Welt“ (Handy-Uhr, DM, Blaulichter, Leben, Waffe; Menü L mit „Ziel setzen (nächster Ort)“). Alles Platzhalter in Code, keine Bilder.

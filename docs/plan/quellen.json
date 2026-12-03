@@ -114,7 +114,15 @@
     "docs/plan/vorbilder.md",
     "docs/plan/erfahrungen.md"
    ],
-   "hinweis": "angelegt 13.11.; noch nie abgeglichen. Der Check schlägt mit Absicht fehl, bis die Leseliste gelesen, das Register nachgezogen und der Abschnitt im Doc geschrieben ist. Fahren läuft bisher nur als Grundform (bauzettel-nacht.md 4)."
+   "hinweis": "angelegt 13.11.; noch nie abgeglichen. Der Check schlägt mit Absicht fehl, bis die Leseliste gelesen, das Register nachgezogen und der Abschnitt im Doc geschrieben ist. Fahren läuft bisher nur als Grundform (bauzettel-nacht.md 4).",
+   "stand": {
+    "docs/plan/re3-studie.md": "558573ab09e1",
+    "docs/plan/gta2-studie.md": "0af3acdaee80",
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/vorbilder.md": "4734ae08cf4d",
+    "docs/plan/erfahrungen.md": "451d269c5a7a"
+   },
+   "abgeglichen": "2026-12-03"
   },
   "bevoelkerung": {
    "doc": "docs/plan/bevoelkerung.md",
