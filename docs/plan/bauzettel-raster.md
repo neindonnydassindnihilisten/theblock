@@ -1,4 +1,4 @@
-# Bauzettel: Fassaden-Raster mit Lücken (Schritt 2 der Optik, 06.12.2026, wartet auf Okay)
+# Bauzettel: Fassaden-Raster mit Lücken (Schritt 2 der Optik, 06.12.2026; Okay 16:38, Probe gebaut, wartet auf Probe-Okay)
 
 **Auftrag:** Am 06.12., 16:3x wählte der Projektinhaber „Bauzettel Raster (Vorschlag)“. Grundlage sind die Reihenfolge aus `claude/the-block-optik-plan.md` (Stilprobe → Raster → Grundteile → Läden → Auflagen und Dächer) und die Stilprobe, Versuch 2, mit dem Urteil „Viel besser“ (`claude/the-block-stilprobe-ergebnis.md`).
 **Karo:** Es kommt später als eigene Schicht über das ganze Bild und wird nicht in die Bilder gezeichnet (Antwort 16:3x). Dieser Bauzettel enthält kein Karo.
@@ -6,19 +6,24 @@
 ## 1. Was gebaut wird
 Bisher bekommt jedes Haus **ein** Fassadenbild, das alle 12 m wiederholt wird. Türen und Schaufenster liegen deshalb im Raster des Bildes, nicht dort, wo sie wirklich sind. Neu:
 1. **Raster je Hauswand:**
-   - Die Front wird in **Achsen** geteilt: Anzahl = Frontbreite ÷ 3 m, gerundet, mindestens 1; die Achsen sind gleich breit.
+   - Die Front wird in **Achsen** geteilt: Anzahl = Frontbreite ÷ 3 m, gerundet, mindestens 1; weniger, wenn eine Achse sonst unter 2,4 m fiele.
+   - Hat die Wand eine Tür, liegt das Raster so, dass die erste Tür (Laden, sonst Haustür) **mittig** in ihrer Achse sitzt; Reste unter 1 m schluckt die Nachbarachse, Reste von 1–2,4 m an der Hausecke werden ein glattes **Mauerstück** (Rolle B, auch neben Durchfahrten).
+   - Wände unter 2,4 m: eine Achse B.
+   - Raster bekommen die Straßenwände der Bauarten altbau, kern, mitte, einfach, platte, hinterhaus, halle, schuppen (keine Geländer, Buden, Sonderbauten).
    - Die Höhe wird in **Geschosse** geteilt, nach `stock` und der Höhe (`unten`, `oben`) des Hauskörpers.
 2. **Erdgeschoss nach Daten.** Jede Achse im Erdgeschoss bekommt eine Rolle:
-   - **Haustür:** die Achse, die dem Türpunkt `tuer` des Körpers am nächsten liegt (bei Körpern ohne Laden)
+   - **Haustür:** die Achse am Türpunkt `tuer`; liegt die Haustür an einer Ladentür (≤ 0,5 m), ist die Ladentür der Eingang (keine eigene Achse)
    - **Ladenfront:** bei Körpern mit Laden die Achse am Türpunkt des Ladens, dazu eine Nachbarachse als Schaufenster
-   - **Durchfahrt**, wo die Karte eine hat
+   - **Durchfahrt**, wo die Karte eine hat; ist der Körper um die Lücke geteilt (teil `eg`/`og`), ist die Lücke selbst die Durchfahrt
    - **sonst:** Fenster
 3. **Obergeschosse:** Fensterachsen, je Geschoss wiederholt.
 4. **Zeichnen mit Platzhaltern:** Jede Rolle bekommt eine eigene, gedämpfte Platzhalterfarbe mit dünnem Rahmen. Damit sieht man in der Welt, ob jede Tür und jede Ladenfront an der richtigen Stelle sitzt.
 5. **Nur an den Probestellen** kommen die zwei abgenommenen Bilder aus der Stilprobe, Versuch 2, dazu:
    - Bild 1 als Obergeschoss-Feld je Achse
-   - Bild 2 als Erdgeschoss: links Haustür, rechts Kiosk
-   - Das gilt nur für Altbau-Körper; alle anderen Bauarten bleiben bei Platzhaltern.
+   - Bild 2 als Erdgeschoss: links Haustür, rechts Kiosk (Kiosk nur bei Läden der Art `kiosk` mit Schaufenster links daneben)
+   - Mauerstücke: Putzstreifen aus Bild 1
+   - Das gilt nur für Körper der Bauarten altbau und mitte (Gründerzeit); alle anderen Bauarten bleiben bei Platzhaltern.
+   - Probestelle = Haus mit einem Körper höchstens 45 m vom Probepunkt (ganzes Haus, nicht einzelne Körper).
 6. **Probe an 5 Stellen, mit Vorbild daneben** (Regel 18):
    - ein Kiosk im Altbau (Nordvorstadt)
    - eine Ecke mit Laden
@@ -41,20 +46,20 @@ Bisher bekommt jedes Haus **ein** Fassadenbild, das alle 12 m wiederholt wird. T
 **0 neue Bilder.** Verwendet werden die zwei Originale aus Versuch 2 (1536 × 1024). Sie liegen bei fal. Von hier aus kann ich sie nicht laden, nur als verkleinertes Bildschirmbild (1296 × 864). Deshalb: Lädst du sie in „Generierte Visuals“, hole ich sie mir von dort, nur lesend. Ohne das nehme ich für die Probe die verkleinerten Fassungen und sage es dazu.
 
 ## 4. Grenzen und Risiken
-- **Hochladen ins Repo ist von hier gesperrt.** Ich baue in einer lokalen Kopie des Zweigs `claude/ausbau-gesamt` und liefere dir die Probe-Spieldatei als Datei. Ins Repo kommt der Stand nur über den Kollegen oder eine Sitzung mit Schreibrecht. Das betrifft auch `auftraege.json` und die Abnahme: Ich lasse sie lokal laufen, kann sie aber nicht hochladen.
+- **Hochladen geht** (Irrtum korrigiert am 06.12.): Arbeitszweig `claude/optik-raster` auf Basis `claude/ausbau-gesamt`.
 - **Häuser mit schiefer oder gebogener Front:** Das Raster geht von gerader Front aus; bei Vielecken nehme ich je Wandstück eigene Achsen. Was dabei schiefgehen kann, misst R4 (siehe Abschnitt 5).
-- **Leistung:** Mehr Felder bedeuten mehr Rechenarbeit im Shader. Ohne Grafikkarte kann ich das nicht beurteilen. Gemessen wird auf deinem Mac über den eingebauten Browser der Desktop-App (`claude/the-block-gpu-tests.md`). Ist der Mac nicht erreichbar, teste ich in der Cloud und sage das dazu.
+- **Leistung:** Mehr Felder bedeuten mehr Rechenarbeit im Shader. Ohne Grafikkarte kann ich das nicht beurteilen. Gemessen werden sollte auf deinem Mac über den eingebauten Browser der Desktop-App (`claude/the-block-gpu-tests.md`). Bei der Probe ging das nicht: Die Spielfassung hat 30 MB (Grenze einer Artifact-Seite 16 MiB), und die Test-Brücke im Motor fehlt noch. Die Probe ist deshalb in der Cloud (SwiftShader) geprüft.
 - **Wiederholung:** Mit einem einzigen Obergeschoss-Bild sieht die Probe eintönig aus. Das ist gewollt; die Vielfalt kommt in Schritt 3.
 
 ## 5. Woran man sieht, dass es fertig ist (Prüfungen werden vor dem Bau geschrieben)
 | Nr. | Was unbemerkt falsch sein kann | Messung | Ausgangswert heute |
 |---|---|---|---|
-| R1 | Ladenfront nicht am Laden | Jeder Körper mit Laden hat eine Ladenfront-Achse; ihre Mitte liegt höchstens 1,5 m vom Türpunkt des Ladens | 0 von 645 (heute gibt es keine Ladenfront-Achsen) |
-| R2 | Haustür an falscher Stelle | Jeder Körper mit `tuer` hat genau eine Tür-Achse, höchstens 1,5 m vom Türpunkt | wird vor dem Bau gemessen |
+| R1 | Ladenfront nicht am Laden | Jeder Laden an der Wand hat eine Ladenfront-Achse; der Türpunkt liegt in ihr (Abstand zur Achsmitte ≤ halbe Achsbreite + 0,1 m) | 0 von 645 (heute gibt es keine Ladenfront-Achsen) |
+| R2 | Haustür an falscher Stelle | Jeder Körper mit eigener Haustür hat genau eine Tür-Achse, der Türpunkt liegt in ihr | erster Lauf: 20 Befunde (Tür bis 1,5 m neben der Achsmitte) → Tür mittig |
 | R3 | Ladenfront ohne Laden | keine Ladenfront an Körpern ohne Laden | – |
-| R4 | Achsen zu schmal oder zu breit | Achsbreite 2,5–3,6 m; Wände unter 2,5 m haben eine Achse ohne Tür | – |
-| R5 | Geschosse falsch | Anzahl der Fensterreihen = `stock`; die Erdgeschoss-Höhe passt zur Tür (≥ 2,2 m) | – |
-| R6 | Bild am falschen Haus | Bilder der Stilprobe nur an Altbau-Körpern der Probestellen | – |
+| R4 | Achsen zu schmal oder zu breit | Achsbreite 2,4–5,0 m; Mauerstück an der Ecke 1–2,4 m (Rolle B); Wände unter 2,4 m eine Achse B | zweiter Lauf: 38 Endachsen 1,24–1,54 m → Mauerstück |
+| R5 | Geschosse falsch | Anzahl der Fensterreihen = `stock`; Erdgeschoss ≥ 2,6 m, Obergeschoss ≥ 2,4 m | – |
+| R6 | Bild am falschen Haus | Bilder der Stilprobe nur an altbau/mitte in den Probehäusern; im Probebetrieb kein Raster außerhalb | – |
 | R7 | Hauptspieldatei verändert | sha1 von `dist/der-block-karte3.html` unverändert (heute `c2f47f8405d7`) | gleich |
 | R8 | Spiel bricht | Ladetest, Spielfassung SF0–SF8, Oberfläche UI0–UI7 grün | grün (geprüft 06.12.) |
 
@@ -82,3 +87,10 @@ Jede Prüfung bekommt eine Gegenprobe: Mit absichtlich verschobenen Türen müss
 - Körper haben `front` (Frontbreite in m), `fr` (Richtung der Front) und `stock`. Ein Gründerzeithaus in der Nordvorstadt hat zum Beispiel 9,7 m Front und 5 Geschosse, also 3 Achsen.
 - Es gibt 14 Körper der Art `bude` (eigene Kioskbauten). Sie bekommen kein Raster.
 - Ob jeder Ladentürpunkt wirklich auf der Front seines Körpers liegt, ist **noch nicht geprüft**. Das ist die erste Messung vor dem Bau (Ausgangswert R1/R2).
+
+## Stand der Probe (06.12.2026, abends)
+- Spieldatei: Spielfassung mit `SPIEL_RASTER=probe` (30,4 MB), 56 Körper an 5 Stellen, 18 Läden, 22 Haustüren.
+- Test `test/k3-raster-welt.cjs`: R0–R7 grün; größter Abstand Tür–Achsmitte Laden 0,05 m, Haustür 0,02 m; Achsen 2,42–4,75 m. Gegenprobe (Türen 4 m verschoben): R1 und R2 rot, wie gewollt.
+- R8: Ladetest ok, Spiel-UI UI0–UI7 ok, Spielfassung SF0–SF8 ok (im Paralleldurchlauf einmal SF5 „Überfall“ rot, allein grün; auch an der Fassung ohne Raster allein grün).
+- Bilder der 5 Stellen mit Vorbild 01 und 04 daneben: Probe-Blatt (Cloud, SwiftShader).
+- Behoben in der Probe: Durchfahrt bekam dunkle Platzhalter neben der echten Lücke (jetzt keine D-Achse an geteilten Körpern); Mauerstücke an Bildhäusern waren grau (jetzt Putz aus Bild 1, auch in den Obergeschossen statt gestauchter Fenster).

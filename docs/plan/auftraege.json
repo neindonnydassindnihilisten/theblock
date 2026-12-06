@@ -37665,22 +37665,42 @@
    "anforderungen": [
     {
      "nr": 1,
-     "text": "Fassaden in Achsen (Front ÷ 3 m) und Geschosse teilen; Erdgeschoss-Rollen aus den Daten: Haustür am Türpunkt, Ladenfront am Laden, Durchfahrt, sonst Fenster."
+     "text": "Fassaden in Achsen (Front ÷ 3 m) und Geschosse teilen; Erdgeschoss-Rollen aus den Daten: Haustür am Türpunkt, Ladenfront am Laden, Durchfahrt, sonst Fenster.",
+     "status": "teilweise",
+     "fehlt": "Raster gebaut und an 5 Stellen geprüft; Erdgeschoss nutzt gestreckte OG-Zellen (Brüstung zu tief), Haustüren fehlen an Ladenhäusern (Befund zweiter Prüfer)."
     },
     {
      "nr": 2,
-     "text": "Erst Platzhalterfarben je Rolle; an 5 Probestellen die zwei abgenommenen Bilder der Stilprobe (Versuch 2) auf Altbau-Körpern."
+     "text": "Erst Platzhalterfarben je Rolle; an 5 Probestellen die zwei abgenommenen Bilder der Stilprobe (Versuch 2) auf Altbau-Körpern.",
+     "status": "teilweise",
+     "fehlt": "Platzhalter und Bilder an den Probestellen da; Stadt nicht gebaut."
     },
     {
      "nr": 3,
-     "text": "Prüfung R1–R8 mit Gegenprobe vor dem Bau; Hauptspieldatei byte-gleich; nur Spielfassung (SPIEL=1)."
+     "text": "Prüfung R1–R8 mit Gegenprobe vor dem Bau; Hauptspieldatei byte-gleich; nur Spielfassung (SPIEL=1).",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/spiel/raster/probe/pruefung.txt",
+       "enthaelt": [
+        "R4 ok",
+        "R7 ok",
+        "GEGENPROBE: R1 und R2 schlagen an",
+        "LADETEST: ok"
+       ]
+      }
+     ],
+     "beleg": "R0–R7 grün, Gegenprobe rot wie gewollt, Hauptspieldatei sha1 c2f47f8405d7 unverändert; R8 Ladetest, UI, SF grün (SF5 im Paralleldurchlauf einmal rot, allein grün)."
     },
     {
      "nr": 4,
-     "text": "Probe mit Vorbild daneben, zweiter Prüfer, Okay des Projektinhabers – erst dann Stadt (Regel 18)."
+     "text": "Probe mit Vorbild daneben, zweiter Prüfer, Okay des Projektinhabers – erst dann Stadt (Regel 18).",
+     "status": "teilweise",
+     "fehlt": "Probe-Blatt mit Vorbild 01/04 und zweiter Prüfer da; Befunde offen, Probe-Okay fehlt."
     }
    ],
-   "status": "in Arbeit",
+   "status": "teilweise",
    "deutung": "Neue Bauregel für die Spielfassung; erst Probe an 5 Stellen. Bauzettel docs/plan/bauzettel-raster.md.",
    "okay": {
     "wortlaut": "Das hochladen sollte nicht gesperrt sein eigentlich, ansonsten lets go",
@@ -37716,7 +37736,20 @@
     "f4": "Gemessen wird mit test/k3-raster-welt.cjs (R1–R8, vor dem Bau geschrieben, mit Gegenprobe) und einer Datenmessung der Türpunkte gegen die Fronten; Ausgangswert R1 = 0 von 645 Läden mit Ladenfront-Achse.",
     "f5": "Bilder aus Schulter- und Draufsicht an 5 Probestellen vorher (heutige Spielfassung) und nachher, je mit Referenzbild 4/1 daneben; der Projektinhaber sieht sie nach der Probe, vor der Stadt.",
     "f6": "Kleinster Schritt: Probe an 5 Stellen in eigener Probedatei, nur Spielfassung. Nicht angefasst: Kerne, Kartendaten, Hauptspieldatei, Dächer, Böden, Autos, Leute, Sonderbauten, Karo."
-   }
+   },
+   "probe": {
+    "bild": "art/spiel/raster/probe/raster-probe-blatt.jpg",
+    "stellen": [
+     "Kiosk im Altbau (Nordvorstadt) 1163/892",
+     "Ecke mit Laden (Nordvorstadt) 1585/1015",
+     "Wohnstraße Gründerzeit Nord 1062/642",
+     "Haus mit Durchfahrt (Nordvorstadt) 1187/752",
+     "Ladenzeile an der Meile 500/1615"
+    ],
+    "vorbild": "art/stil/final/01_viertel_von_oben.png, art/stil/final/04_kiosk_spielhalle_nacht.png"
+   },
+   "pruefer_vorab": "Zweiter Prüfer, 06.12.2026, Frage „Was davon gibt es in echt nicht?“: Befunde an allen 5 Stellen. Erdgeschoss sieht aus wie die Obergeschosse (Fensterzellen der OG gestreckt, Brüstung rund 0,4–0,6 m, kein Sockel); Geschosse gleich, Gesimse laufen über Hausgrenzen, gerade Nähte an Zellkanten; kaum Haustüren (Ursache gemessen: 18 von 40 Haustürpunkten sind zugleich Ladentür, lange Körper bis 13 Achsen haben nur einen Türpunkt); Eckladen nicht an der Ecke (B-Stück erzwungen); Durchfahrt ohne Decke und Tor, Hofbild innen; Meile kaum Läden, Bude vor Kiosk-Ladenfront; Stelle 3 vom Wagen verdeckt; Regel ohne SB-Vorbild, Achsen bis 5,0 m und B-Stücke nicht im Bauzettel. Offen, Entscheidung beim Projektinhaber.",
+   "fehlt": "Befunde des zweiten Prüfers offen (Erdgeschoss, Haustüren, Eckladen, Durchfahrt, Vorbild); Probe-Okay des Projektinhabers fehlt; Stadt nicht gebaut."
   }
  ]
 }

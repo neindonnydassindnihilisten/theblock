@@ -15,6 +15,11 @@
   2. `python3 tools/abnahme.py` (muss ohne Fehler laufen)
   3. `python3 tools/regelcheck.py vollstaendig`
 
+## Zuerst (06.12.2026, 17:16): Fassaden-Raster, Probe – Auftrag 2026-12-06-1638-raster (Okay 16:38)
+- Zweig `claude/optik-raster` (Basis `claude/ausbau-gesamt`). Bauzettel `docs/plan/bauzettel-raster.md`, Test `test/k3-raster-welt.cjs` (R0–R7, `--gegenprobe`), Bilder `art/spiel/raster/`, Probe-Blatt `art/spiel/raster/probe/`, Probe-Datei `dist/der-block-spiel-raster-probe.html` (Bau mit `SPIEL_RASTER=probe`).
+- Stand: R0–R7 grün; zweiter Prüfer mit vielen Befunden (Erdgeschoss = gestreckte OG-Zellen, Haustüren an Ladenhäusern fehlen, Eckladen, Durchfahrt ohne Decke). Wartet auf Entscheidung und Probe-Okay des Projektinhabers.
+- Fehlerliste bis F87 gelesen (Kommentar schluckt Code, pipefail); `tools/pruef_kommentar.py` nach jedem Einsatz.
+
 ## Zuerst (03.12.2026, 18:30): Autos als Rechteck – Auftrag 2026-12-03-1741-autos-haengen (eingetragen 17:41)
 - **Meldung des Kollegen:** Autos bleiben nach Zusammenstößen hängen, nach dem Aussteigen kann man sich nicht bewegen.
 - **Ursache, nachgewiesen:** `autoImWeg` sperrte einen Kreis von 0,42 × Länge um jeden Wagen des Motors (2,23 m), die Figur steigt aber 1,65 m neben der Mitte aus.

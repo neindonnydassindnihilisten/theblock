@@ -1744,6 +1744,154 @@ if _SB and os.environ.get('SPIEL_KIT') == '1':
     for _k in _HAENDE: D['spielBild']['hand_' + _k] = _url('art/spiel/hand/' + _k + '.webp')
     D['spielBildRegeln'] = dict(FASSADEN=_SB_FAS, LADEN=_LADEN, AUTO=_AUTO, WARE=_WARE)
 # SPIELFASSUNG Ende
+# SPIELFASSUNG Anfang: Fassaden-Raster (Auftrag 2026-12-06-1638-raster, Bauzettel docs/plan/bauzettel-raster.md) – nur mit SPIEL_KIT=1 und
+# SPIEL_RASTER=probe (Körper bis 45 m um 5 Probestellen, Regel 18; Bilder der Stilprobe nur an Altbau/Mitte) oder SPIEL_RASTER=stadt (überall, nur Platzhalter).
+# Vorbild: architektur.md Abschnitt 1 (Achse 3 m, Erdgeschoss Altbau 4,2 m, Nachkrieg 3,3 m, Platte 2,8 m) und Abschnitt 4 (Eingang in dem Feld, in dem die Karte ihn hat).
+# Straßenseite einer Wand: 1 m vor der Wandmitte liegt Straßenraum (stand-l2.json, SB15). Türen und Läden werden der nächsten Wand des eigenen Hauses zugeordnet (Messung 06.12.:
+# alle 127 Ladentüren und 471 Haustüren, die nicht an „ihrem“ Körper liegen, liegen höchstens 0,5 m von einem anderen Körper desselben Hauses).
+_SR = os.environ.get('SPIEL_RASTER')
+if _SR and os.environ.get('SPIEL_KIT') == '1':
+    import base64 as _rb64
+    from shapely.geometry import Point as _RPt, Polygon as _RPo, MultiPolygon as _RMP
+    from shapely.prepared import prep as _rprep
+    import shapely.ops as _rops
+    _RORTE = [('Kiosk im Altbau (Nordvorstadt)', 1163, 892), ('Ecke mit Laden (Nordvorstadt)', 1585, 1015), ('Wohnstraße Gründerzeit Nord', 1062, 642),
+              ('Haus mit Durchfahrt (Nordvorstadt)', 1187, 752), ('Ladenzeile an der Meile', 500, 1615)]
+    _RRAD = 45.0
+    _RAKS = {'altbau': 4.2, 'mitte': 4.2, 'kern': 4.2, 'einfach': 3.3, 'platte': 2.8}       # Erdgeschoss je Bauart (architektur.md 1); übrige 4,2 m (Laden)
+    _RBILD = ('altbau', 'mitte')                                                    # Stilprobe zeigt einen Gründerzeit-Altbau
+    _RARTEN = ('altbau', 'kern', 'mitte', 'einfach', 'platte', 'hinterhaus', 'halle', 'schuppen')   # Häuser; ohne Geländer, Mauern, Stationsdächer, Buden, Sonderbauten
+    _RKEYS = ['rp_og', 'rp_fenster', 'rp_tuer', 'rp_laden', 'rp_schau', 'rp_durch', 'rp_blind', 'rp_sockel'] + ['ri_og%d' % _q for _q in range(8)] + ['ri_tuer', 'ri_kiosk_l', 'ri_kiosk_r', 'ri_wand']
+    _rurl = lambda pf: ('data:image/webp;base64,' if pf.endswith('.webp') else 'data:image/png;base64,') + _rb64.b64encode(open(pf, 'rb').read()).decode()
+    _RHK = {}
+    for _k in json.load(open('art/karte3/stadt-haeuser/haeuser.json'))['koerper']: _RHK[(_k.get('haus'), json.dumps(_k['p']))] = _k
+    _RWL = {_l['id']: _l for _l in json.load(open('art/karte3/wirtschaft.json'))['laeden']}
+    _RSTR = _rprep(_RMP([_RPo(_r[0], _r[1:]) for _r in json.load(open('art/karte3/geo/stand-l2.json'))['strassenraum']]).buffer(0))
+    def _rnah(pt, a, b):
+        dx, dy = b[0] - a[0], b[1] - a[1]; l2 = dx * dx + dy * dy or 1; t = max(0.0, min(1.0, ((pt[0] - a[0]) * dx + (pt[1] - a[1]) * dy) / l2))
+        return math.hypot(pt[0] - a[0] - t * dx, pt[1] - a[1] - t * dy), t
+    _RH = {}                                                                         # Haus → [(HAUS-Index, Körper aus haeuser.json)]
+    for _i, _hh in enumerate(HAUS):
+        if _hh['nr'] >= 990001: continue
+        _b = K['koerper'][_hh['nr'] - 100001]; _k = _RHK.get((_b.get('haus'), json.dumps(_b['p'])))
+        if _k and _k.get('haus') and _k['art'] in _RARTEN: _RH.setdefault(_k['haus'], []).append((_i, _k))
+    _rprobe = lambda P: any(math.hypot(sum(q[0] for q in P) / len(P) - x, sum(q[1] for q in P) / len(P) - y) <= _RRAD for _n, x, y in _RORTE)
+    D['rasterPruef'] = {}; _rz = dict(koerper=0, waende=0, achsen=0, laeden=0, tueren=0, frei=0)
+    for _haus, _L in _RH.items():
+        _hp = any(_rprobe(HAUS[_i]['p']) for _i, _k in _L)                         # Probe gilt je Haus: ein Körper bis 45 m
+        if _SR == 'probe' and not _hp: continue
+        _W = {}                                                                      # (HAUS-Index, Wand) → Wand-Daten
+        def _wand(_i, _j):
+            if (_i, _j) in _W: return _W[(_i, _j)]
+            P = HAUS[_i]['p']; A, B = P[_j], P[(_j + 1) % len(P)]; dx, dy = B[0] - A[0], B[1] - A[1]; l = math.hypot(dx, dy) or 1
+            mx, my = (A[0] + B[0]) / 2, (A[1] + B[1]) / 2; nx, ny = dy / l, -dx / l
+            if _RPo(P).contains(_RPt(mx + nx * 0.3, my + ny * 0.3)): nx, ny = -nx, -ny     # Außennormale
+            rx, ry = ny, -nx; flip = 1 if (dx * rx + dy * ry) < 0 else 0                       # rechts aus Sicht von draußen
+            w = dict(l=l, flip=flip, strasse=_RSTR.contains(_RPt(mx + nx, my + ny)), zentriert=False); _raster(w, None)
+            _W[(_i, _j)] = w; return w
+        def _raster(w, tz):                                                          # Achsen zu rund 3 m; mit Tür: die Tür sitzt mitten in ihrer Achse, Reste unter 1,2 m schlucken die Endachsen
+            l = w['l']
+            if l < 2.4: w['cuts'] = [0.0, l]; w['n'] = 1; w['rol'] = ['B']; return
+            n = max(1, int(l / 3.0 + 0.5)); n = n - 1 if n > 1 and l / n < 2.4 else n; ww = l / n
+            if tz is None or n == 1: c = [ww * k for k in range(n)] + [l]
+            else:
+                st = min(max(0.0, tz - ww / 2), l - ww); o = st % ww                       # Türachse ganz in der Wand
+                c = [0.0] + [o + k * ww for k in range(n + 2) if 1e-6 < o + k * ww < l - 1e-6] + [l]
+                while len(c) > 2 and c[1] - c[0] < 1.0: del c[1]                       # Reste unter 1 m schluckt die Nachbarachse
+                while len(c) > 2 and c[-1] - c[-2] < 1.0: del c[-2]
+            w['cuts'] = [round(q, 3) for q in c]; w['n'] = len(c) - 1
+            w['rol'] = ['B' if (a in (0, w['n'] - 1) and w['n'] > 1 and c[a + 1] - c[a] < 2.4) else 'F' for a in range(w['n'])]   # Mauerstück 1–2,4 m an der Hausecke
+        def _achse(w, tz): return next((a for a in range(w['n']) if w['cuts'][a] - 1e-6 <= tz <= w['cuts'][a + 1] + 1e-6), w['n'] - 1)
+        def _zentriere(w, tz):
+            if not w['zentriert'] and all(r in ('F', 'B') for r in w['rol']): _raster(w, tz); w['zentriert'] = True
+        def _naechste(pt):
+            best = None
+            for _i, _k in _L:
+                P = HAUS[_i]['p']
+                for _j in range(len(P)):
+                    d, t = _rnah(pt, P[_j], P[(_j + 1) % len(P)])
+                    if best is None or d < best[0]: best = (d, _i, _j, t)
+            return best
+        _tuer = {}; _laeden = {}
+        for _i, _k in _L:
+            if _k.get('tuer'): _tuer.setdefault(tuple(_k['tuer']), None)
+            for _lid in (_k.get('laeden') or ([_k['laden']] if _k.get('laden') else [])):
+                if _RWL.get(_lid, {}).get('tuer'): _laeden.setdefault(_lid, tuple(_RWL[_lid]['tuer']))
+        _rpk = {}
+        def _pk(_i):
+            _k = dict(_L)[_i]
+            return _rpk.setdefault(_i, dict(nr=HAUS[_i]['nr'], art=_k['art'], stock=HAUS[_i]['s'], probe=_hp, tuer=None, laeden=[]))
+        def _setze(_w, a, rolle):
+            if _w['rol'][a] == 'F' or (_w['rol'][a] == 'B' and _w['n'] == 1): _w['rol'][a] = rolle; return a
+            for d in range(1, _w['n']):                                              # nächste freie Achse derselben Wand
+                for a2 in (a - d, a + d):
+                    if 0 <= a2 < _w['n'] and _w['rol'][a2] == 'F': _w['rol'][a2] = rolle; return a2
+            return None
+        for _lid, pt in _laeden.items():                                            # Läden zuerst (L), Schaufenster danach
+            d, _i, _j, t = _naechste(pt)
+            if d > 1.5: continue
+            _w = _wand(_i, _j); _zentriere(_w, t * _w['l']); a = _setze(_w, _achse(_w, t * _w['l']), 'L')
+            if a is None: continue
+            _w.setdefault('L', []).append((a, _lid)); _pk(_i)['laeden'].append(dict(id=_lid, tuer=list(pt))); _rz['laeden'] += 1
+        for _i, _k in _L:                                                            # Durchfahrten; ist der Körper schon um die Lücke geteilt (teil eg/og), ist die Lücke selbst die Durchfahrt
+            if _k.get('teil') in ('eg', 'og'): continue
+            for q in (_k.get('durchfahrt') or []):
+                d, _i2, _j, t = _naechste(q)
+                if d <= 1.5: _w = _wand(_i2, _j); _setze(_w, _achse(_w, t * _w['l']), 'D')
+        for pt in _tuer:                                                             # Haustür (T); liegt sie an einer Ladentür, ist der Eingang die Ladentür (keine eigene Achse)
+            if any(math.dist(pt, q) <= 0.5 for q in _laeden.values()): _rz['tuer_ist_laden'] = _rz.get('tuer_ist_laden', 0) + 1; continue
+            d, _i, _j, t = _naechste(pt)
+            if d > 1.5: _rz['tuer_fern'] = _rz.get('tuer_fern', 0) + 1; continue
+            _w = _wand(_i, _j); _zentriere(_w, t * _w['l']); a = _setze(_w, _achse(_w, t * _w['l']), 'T')
+            if a is not None: _pk(_i)['tuer'] = list(pt); _rz['tueren'] += 1
+            else: _rz['tuer_kein_platz'] = _rz.get('tuer_kein_platz', 0) + 1
+        for (_i, _j), _w in list(_W.items()):                                       # Schaufenster neben der Ladentür, zuerst links aus Sicht von draußen
+            for a, _lid in _w.get('L', []):
+                links = a - 1 if not _w['flip'] else a + 1; rechts = a + 1 if not _w['flip'] else a - 1
+                for a2 in (links, rechts):
+                    if 0 <= a2 < _w['n'] and _w['rol'][a2] == 'F': _w['rol'][a2] = 'S'; _w.setdefault('S', {})[a] = a2; break
+        for _i, _k in _L:                                                            # Straßenwände ohne Tür bekommen das Raster auch
+            P = HAUS[_i]['p']
+            for _j in range(len(P)):
+                if (_i, _j) not in _W: _w = _wand(_i, _j); (_W.pop((_i, _j)) if not _w['strasse'] else None)
+        for (_i, _j), _w in _W.items():
+            _k = dict(_L)[_i]; _hh = HAUS[_i]; s = _hh['s']; bild = _SR == 'probe' and _k['art'] in _RBILD and _hp
+            eg = _hh['h'] if s <= 1 else _RAKS.get(_k['art'], 4.2)
+            if s > 1 and (_hh['h'] - eg) / (s - 1) < 2.4: eg = max(2.6, _hh['h'] - 2.4 * (s - 1))
+            if s > 1 and (eg < 2.6 or (_hh['h'] - eg) / (s - 1) < 2.4): eg = _hh['h'] / s
+            _hh['eg'] = round(eg, 3); egk = []; ogk = []
+            kiosk = {a: _RWL.get(_lid, {}).get('art') == 'kiosk' for a, _lid in _w.get('L', [])}
+            for a, r in enumerate(_w['rol']):
+                if r == 'L': key = 'ri_kiosk_r' if bild and kiosk.get(a) and _w.get('S', {}).get(a) == (a - 1 if not _w['flip'] else a + 1) else 'rp_laden'
+                elif r == 'S':
+                    la = next((x for x, y in _w.get('S', {}).items() if y == a), None)
+                    key = 'ri_kiosk_l' if bild and la is not None and kiosk.get(la) and a == (la - 1 if not _w['flip'] else la + 1) else 'rp_schau'
+                elif r == 'T': key = 'ri_tuer' if bild else 'rp_tuer'
+                elif r == 'D': key = 'rp_durch'
+                elif r == 'B': key = 'ri_wand' if bild else 'rp_blind'                     # Mauerstück: glatter Putz aus dem Stilprobe-Bild
+                else: key = 'ri_og%d' % (4 + a % 4) if bild else 'rp_fenster'
+                egk.append(_RKEYS.index(key))
+                ogk.append([_RKEYS.index(('ri_wand' if r == 'B' else 'ri_og%d' % ((a % 4) + 4 * (f % 2))) if bild else ('rp_blind' if r == 'B' else 'rp_og')) for f in range(1, s)])
+            _hh.setdefault('rs', {})[str(_j)] = [_w['flip'], ''.join(_w['rol']), egk, ogk, _w['cuts']]
+            _rz['waende'] += 1; _rz['achsen'] += _w['n']
+            _pk(_i)
+        for _i, v in _rpk.items(): D['rasterPruef'][str(v['nr'])] = v; _rz['koerper'] += 1
+    D['rasterKeys'] = _RKEYS; D['rasterModus'] = _SR
+    for _q in _RKEYS:
+        D['kit'][_q] = _rurl('art/spiel/raster/' + (('p_' + _q[3:] + '.png') if _q.startswith('rp_') else (_q[3:] + '.webp')))
+    if _SR == 'probe':                                                               # Sprungpunkte „Test: Raster – …“ (Neu zum Testen); die Spiel-Orte rücken in eine eigene Gruppe
+        for _o in D['orte']:
+            if _o.get('k') == 'Neu zum Testen': _o['k'] = 'Spielfassung (Orte)'; _o['neu'] = 0
+        _SRx = _RMP([_RPo(_r[0], _r[1:]) for _r in json.load(open('art/karte3/geo/stand-l2.json'))['strassenraum']]).buffer(-2.5)   # wie haeuser_probe.py: Punkt mitten auf Gehweg oder Fahrbahn
+        _neu = []
+        for _n, x, y in _RORTE:
+            q = _rops.nearest_points(_SRx, _RPt(x, y))[0]
+            _neu.append(dict(n='Test: Raster – ' + _n, x=round(q.x, 1), z=round(q.y, 1), blick=round(math.atan2(x - q.x, -(y - q.y)), 2), fest=1, neu=1, k='Neu zum Testen',
+                             soll='Fassaden-Raster (Auftrag 2026-12-06-1638-raster): Felder zu rund 3 m; Haustür, Ladenfront und Schaufenster an der Stelle aus der Karte; '
+                                  'Altbau mit den Bildern der Stilprobe, sonst Platzhalterfarben (Obergeschoss grau, Fenster hell, Tür braun, Laden rot, Schaufenster orange, Durchfahrt dunkel).'))
+        D['orte'][1:1] = _neu
+    D["rasterStat"] = dict(_rz); print('Raster (%s): %d Körper, %d Wände, %d Achsen, %d Läden, %d Haustüren; Haustür = Ladentür %d, Haustür über 1,5 m von der Wand %d, Haustür ohne freie Achse %d' % (_SR, _rz['koerper'], _rz['waende'], _rz['achsen'], _rz['laeden'], _rz['tueren'], _rz.get('tuer_ist_laden', 0), _rz.get('tuer_fern', 0), _rz.get('tuer_kein_platz', 0)))
+# SPIELFASSUNG Ende
 # SPIELFASSUNG Anfang: Böden, Himmel, Zugänge (Auftrag 2026-12-03-2135-boden-zugaenge, Bauzettel docs/plan/bauzettel-boden-zugaenge.md) – nur mit SPIEL_KIT=1 und
 # SPIEL_BODEN=probe (Flächen und Türbilder bis 120 m um die 6 Probestellen, Regel 18) oder SPIEL_BODEN=stadt. Himmel, Marken und Taste O gelten überall (Bedienung, keine Bauregel).
 _SBo = os.environ.get('SPIEL_BODEN')
@@ -1842,6 +1990,21 @@ if os.environ.get('SPIEL') == '1':
             assert html.count(_alt) == 1, 'Bilder: Stelle im Motor nicht genau einmal gefunden: ' + _alt
             html = html.replace(_alt, _neu)
         _k = html.rindex('</script></body></html>'); html = html[:_k] + '</script><script>' + open('tools/karte3/spiel_bilder.js').read() + html[_k:]
+    if D.get('rasterKeys'):                                                          # Fassaden-Raster (Auftrag 2026-12-06-1638-raster): Wände mit Raster zeichnet RW, nur in der Spielfassung
+        _RWJS = ("const RW=(h,i,A,B,l,f,hue,F)=>{const e=h.rs&&h.rs[i];if(!e)return false;const flip=e[0],rol=e[1],egk=e[2],ogk=e[3],cu=e[4],n=rol.length,RK=D.rasterKeys,"
+                 "eg=h.eg,s=h.s,og=s>1?(h.h-eg)/(s-1):0,base=h.z,dx=(B[0]-A[0])/l,dz=(B[1]-A[1])/l,c=(F?F[1]:[1,1,1]).map((q,j)=>q*f*hue[j]*1.05),S6=6;"
+                 "const R=window.__raster||(window.__raster={modus:D.rasterModus,koerper:[],m:{}}),P=(D.rasterPruef||{})[h.nr];"
+                 "let K=R.m[h.nr];if(!K&&P){K=R.m[h.nr]=Object.assign({},P,{eg:eg,og:og,geschosse:s,waende:[]});R.koerper.push(K)}"
+                 "const W=K?{i:i,laenge:l,achsen:[],og:[]}:null;if(K){K.waende=K.waende.filter(q=>q.i!==i);K.waende.push(W)}"
+                 "const quad=(key,x0,z0,x1,z1,y0,y1)=>{const ua=flip?S6:0,ub=flip?0:S6;gv(key,x0,y0,z0,ua,S6,c);gv(key,x1,y0,z1,ub,S6,c);gv(key,x1,y1,z1,ub,0,c);gv(key,x0,y0,z0,ua,S6,c);gv(key,x1,y1,z1,ub,0,c);gv(key,x0,y1,z0,ua,0,c)};"
+                 "for(let a=0;a<n;a++){const x0=A[0]+dx*cu[a],z0=A[1]+dz*cu[a],x1=A[0]+dx*cu[a+1],z1=A[1]+dz*cu[a+1];if(h.u<base-.01)quad('rp_sockel',x0,z0,x1,z1,h.u,base);"
+                 "quad(RK[egk[a]],x0,z0,x1,z1,base,base+eg);for(let j=1;j<s;j++){const y0=base+eg+(j-1)*og;quad(RK[ogk[a][j-1]],x0,z0,x1,z1,y0,y0+og);if(W)W.og.push(RK[ogk[a][j-1]])}"
+                 "if(W)W.achsen.push({c:[(x0+x1)/2,(z0+z1)/2],b:cu[a+1]-cu[a],r:rol[a],key:RK[egk[a]]})}return true};")
+        _RA = "let SH=null;const sy=(x,y,z)=>{if(!SH)return y;const dx=SH[2]-SH[0],dz=SH[3]-SH[1],t=((x-SH[0])*dx+(z-SH[1])*dz)/(dx*dx+dz*dz||1);return y+(Math.min(1,Math.max(0,t))-.5)*SH[4]};"
+        for _alt, _neu in ((_RA, _RA + _RWJS),
+                           ("if(KIT){const c=F[1].map((q,j)=>q*f*hue[j]*1.08);let u0=0", "if(KIT&&h.rs&&RW(h,i,A,B,l,f,hue,F)){lauf+=l;continue}if(KIT){const c=F[1].map((q,j)=>q*f*hue[j]*1.08);let u0=0")):
+            assert html.count(_alt) == 1, 'Raster: Stelle im Motor nicht genau einmal gefunden: ' + _alt[:60]
+            html = html.replace(_alt, _neu)
     if D.get('spielZugangRegeln'):                                                     # Böden, Himmel, Zugänge (Auftrag 2026-12-03-2135-boden-zugaenge): Motor-Einsätze nur in der Spielfassung
         _BR = D['spielZugangRegeln']['BODEN']; _keys = sorted({v[0] for v in _BR.values()})
         _glsl = 'uniform sampler2D ' + ','.join('S%d' % i for i in range(len(_keys))) + ';'

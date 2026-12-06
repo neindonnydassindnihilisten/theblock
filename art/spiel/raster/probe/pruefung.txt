@@ -1,0 +1,20 @@
+Raster-Probe, 06.12.2026 – Ausgaben der Prüfungen
+Raster: 56 Körper (probe), 18 Läden, 22 Haustüren geprüft; größter Abstand Tür–Achsmitte: Laden 0.05 m, Haustür 0.02 m; Achsen 2.42–4.75 m
+R0 ok
+R1 ok
+R2 ok
+R3 ok
+R4 ok
+R5 ok
+R6 ok
+R7 ok
+rc=0
+GEGENPROBE: R1 und R2 schlagen an (gewollt)
+gegen rc=0
+--- Spielfassung: SF0–SF8 allein grün (06.12.); im Paralleldurchlauf mit Ladetest und UI einmal SF5 „Überfall“ rot
+--- Spiel-UI
+UI7 ok
+ui rc=0
+--- Ladetest
+LADETEST: ok
+lade rc=0

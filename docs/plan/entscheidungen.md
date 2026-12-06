@@ -1889,3 +1889,8 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 
 ## 03.12.2026, 01:10 – Jobs am Steuer: Taxi zuerst, neue Betriebe, 45 % + Trinkgeld; Kurier K3/K5 (Auftrag 2026-12-03-0045-kurier-k3)
 - Auswahl des Projektinhabers: Reihenfolge „Taxi zuerst“, Arbeitgeber „Neue Betriebe“ (Taxizentrale, Verkehrsbetrieb – Auftrag an den Karten-Chat), Taxi-Lohn „45 % + Trinkgeld“ (Quelle: 45 % der Bareinnahme gerichtlich als angemessen bewertet, iww.de). Kurier K3/K5: „Nur Kurier-Buchungen“.
+
+## 06.12.2026 – Okays, Optik, Raster
+- Nur der Projektinhaber gibt Okays; der Kollege darf Aufträge stellen und Fragen beantworten. Die zwei halb fertigen Aufträge des Kollegen (Bilder einbauen, Böden/Zugänge) ruhen.
+- Optik neu geplant (Reihenfolge: Stilprobe → Raster → Grundteile → Läden → Auflagen und Dächer). Stilprobe Versuch 2 abgenommen („Viel besser“). Karo kommt später als eigene Schicht.
+- Fassaden-Raster als Probe gebaut (Okay 16:38); Befunde des zweiten Prüfers offen.
