@@ -1,7 +1,7 @@
 {
- "system": "spielstand",
- "schritt": null,
- "zeit": "2026-12-03 21:49",
- "auftrag": "2026-12-03-2135-boden-zugaenge",
+ "system": "weltkit",
+ "schritt": "haeuser",
+ "zeit": "2026-12-06 16:39",
+ "auftrag": "2026-12-06-1638-raster",
  "quellen_ok": true
 }

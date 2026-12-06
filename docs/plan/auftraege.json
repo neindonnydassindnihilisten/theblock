@@ -37653,6 +37653,70 @@
     "behoben": "1–3 (Maßstab nach Steingröße), 6 (Rasen entsättigt), 10 (Verdeckung in 3D in allen Sichten; Kreis liegt weiter über der Figur), 11 (HUD drinnen aus, Name frei), 14 (Tür 1,2 × 2,4 m), 15 teilweise (30 und 34 → Hof), 18 (7 weitere Stellen: Markt, Siedlung, Wohnhof, Parkplatz, Gewerbe, Speicher, Sonderfläche), 19 (Marke senkrecht vor der Wand, ohne Tür erste freie Stelle zum Gehweg, Zugang nur im Kreis 1,6 m), 25 gezählt (D.tuerOhneWand)",
     "offen_an_kollegen": "4, 5, 7, 8, 9, 12, 13, 16, 17 und die erfundenen Zahlen – neue Bilder oder Entscheidung"
    }
+  },
+  {
+   "id": "2026-12-06-1638-raster",
+   "zeit": "2026-12-06 16:38",
+   "eingetragen": "06.12.2026, 16:4x",
+   "wortlaut": "Projektinhaber, 06.12.2026: Auswahl „Bauzettel Raster (Vorschlag)“ (16:3x) zur Frage „Was ist der nächste Schritt?“; zum Bauzettel 16:38: „Das hochladen sollte nicht gesperrt sein eigentlich, ansonsten lets go“",
+   "system": "weltkit",
+   "schritt": "haeuser",
+   "bezug": "Optik-Plan 06.12. (claude/the-block-optik-plan.md), Stilprobe 06.12. (claude/the-block-stilprobe-ergebnis.md)",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Fassaden in Achsen (Front ÷ 3 m) und Geschosse teilen; Erdgeschoss-Rollen aus den Daten: Haustür am Türpunkt, Ladenfront am Laden, Durchfahrt, sonst Fenster."
+    },
+    {
+     "nr": 2,
+     "text": "Erst Platzhalterfarben je Rolle; an 5 Probestellen die zwei abgenommenen Bilder der Stilprobe (Versuch 2) auf Altbau-Körpern."
+    },
+    {
+     "nr": 3,
+     "text": "Prüfung R1–R8 mit Gegenprobe vor dem Bau; Hauptspieldatei byte-gleich; nur Spielfassung (SPIEL=1)."
+    },
+    {
+     "nr": 4,
+     "text": "Probe mit Vorbild daneben, zweiter Prüfer, Okay des Projektinhabers – erst dann Stadt (Regel 18)."
+    }
+   ],
+   "status": "in Arbeit",
+   "deutung": "Neue Bauregel für die Spielfassung; erst Probe an 5 Stellen. Bauzettel docs/plan/bauzettel-raster.md.",
+   "okay": {
+    "wortlaut": "Das hochladen sollte nicht gesperrt sein eigentlich, ansonsten lets go",
+    "zeit": "06.12.2026, 16:38 (zum Bauzettel claude/the-block-bauzettel-raster.md)"
+   },
+   "neue_regel": true,
+   "gelesen": {
+    "docs/plan/stadtbau-regeln.md": {
+     "zitat": "Vorbildbilder gehören nach `art/vorbilder/` und neben jedes Probebild („Sieht das in echt so aus?“ als Vergleich, nicht als Eindruck).",
+     "regel": "Jedes Probebild des Rasters steht neben einem Vorbild (Referenzbild 4 Kiosk, Referenzbild 1 Viertel von oben); Urteil am Vergleich, nicht am Eindruck."
+    },
+    "docs/plan/viertel-karte3.md": {
+     "zitat": "**Weiter gültig aus `architektur.md`:** Grundmaße (Abschnitt 1: Geschosshöhen, Türen, Durchfahrt 3 × 3,6 m, Sockel), Aufbau eines Hauses (Abschnitt 2: Baukörper, Haut, Aufkleber), Prüfregeln (Abschnitt 7).",
+     "regel": "Das Raster nimmt Achse 3 m, Geschosshöhen und Türmaße aus architektur.md Abschnitt 1; Bild ist Haut, Schild und Dreck kommen später als Aufkleber-Ebene."
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "Eingang im Bild liegt immer in einem festen Feld (das Feld, in dem die Karte den Eingang hat).",
+     "regel": "Die Ladenfront- und Haustür-Achse ist die Achse am Türpunkt der Karte (tuer des Körpers bzw. des Ladens); Prüfung R1/R2 misst höchstens 1,5 m Abstand."
+    },
+    "docs/plan/bauzettel-haeuser-b.md": {
+     "zitat": "**Tür:** an der Front, Fußboden höchstens 0,15 m über dem Gehweg, sonst Stufe (F39).",
+     "regel": "Der Türpunkt liegt an der Front des Körpers; das Raster legt die Tür-Achse dorthin und ändert weder Körper noch Türpunkt (Kartendaten bleiben unverändert)."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Das Raster geht erst nach Probe an 5 Stellen, Bericht des zweiten Prüfers (Feld pruefer_vorab) und Okay des Projektinhabers in die ganze Stadt."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: art/karte3/stadt-haeuser/haeuser.json 5 101 Körper (Zweig ausbau-gesamt), 4 131 mit Türpunkt tuer, 645 mit Laden; Felder front (m), fr (Frontrichtung), stock, unten/oben, durchfahrt; wirtschaft.json 476 Läden mit Art und Türpunkt. Spielfassung zeichnet heute ein Bild je Haus, 12 m je Bild (welt3.py, SPIEL_BILDER).",
+    "f2": "Annahmen: (1) Türpunkt liegt auf der Front des Körpers – noch nicht geprüft, erste Messung; (2) Front gerade – bei Vielecken je Wandstück; (3) Shader-Einsatz für Felder möglich wie beim Kollegen (P_FORM) – beim Bau zuerst gemessen; (4) Bilder der Stilprobe nur als Bildschirmfassung 1296 × 864 verfügbar.",
+    "f3": "Ursache des Befunds „Türen im Raster statt an echten Türen“ (zweiter Prüfer 03.12., Befund 5): Fassade ist ein gekacheltes Bild ohne Bezug zu tuer. Das Raster setzt an dieser Ursache an (Daten statt Bild), nicht an einzelnen Stellen.",
+    "f4": "Gemessen wird mit test/k3-raster-welt.cjs (R1–R8, vor dem Bau geschrieben, mit Gegenprobe) und einer Datenmessung der Türpunkte gegen die Fronten; Ausgangswert R1 = 0 von 645 Läden mit Ladenfront-Achse.",
+    "f5": "Bilder aus Schulter- und Draufsicht an 5 Probestellen vorher (heutige Spielfassung) und nachher, je mit Referenzbild 4/1 daneben; der Projektinhaber sieht sie nach der Probe, vor der Stadt.",
+    "f6": "Kleinster Schritt: Probe an 5 Stellen in eigener Probedatei, nur Spielfassung. Nicht angefasst: Kerne, Kartendaten, Hauptspieldatei, Dächer, Böden, Autos, Leute, Sonderbauten, Karo."
+   }
   }
  ]
 }
