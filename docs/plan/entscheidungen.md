@@ -1894,3 +1894,8 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - Nur der Projektinhaber gibt Okays; der Kollege darf Aufträge stellen und Fragen beantworten. Die zwei halb fertigen Aufträge des Kollegen (Bilder einbauen, Böden/Zugänge) ruhen.
 - Optik neu geplant (Reihenfolge: Stilprobe → Raster → Grundteile → Läden → Auflagen und Dächer). Stilprobe Versuch 2 abgenommen („Viel besser“). Karo kommt später als eigene Schicht.
 - Fassaden-Raster als Probe gebaut (Okay 16:38); Befunde des zweiten Prüfers offen.
+
+## 06.12.2026, 17:48 – Raster Probe 2: System statt Flicken
+- Fragerunde: Sockel jetzt; Achsen 2,5–3,6 m, Tür mittig, Achsen ungleich breit; Rest = Fensterachse plus Mauerstück; eigene Haustür; Laden bis an die Ecke; Durchfahrt mit in die Probe; Ladenname später.
+- Wunsch des Projektinhabers (17:46): nicht flicken, Systeme bauen, die zueinander passen. Deshalb: Erdgeschoss-Zonen als Felder (Platzhalter statt zurechtgeschnittener Bilder), Haustür nur vorgemerkt (echte Tür über die Hausdaten, eigener Bauzettel), Wandart je Wand bestimmt das Bild, Unterseite für jeden schwebenden Körper.
+- Formfragen künftig am Bild: Varianten als Platzhalter in der Probe, nebeneinander gezeigt und umschaltbar.

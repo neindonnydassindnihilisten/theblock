@@ -37667,7 +37667,7 @@
      "nr": 1,
      "text": "Fassaden in Achsen (Front ÷ 3 m) und Geschosse teilen; Erdgeschoss-Rollen aus den Daten: Haustür am Türpunkt, Ladenfront am Laden, Durchfahrt, sonst Fenster.",
      "status": "teilweise",
-     "fehlt": "Raster gebaut und an 5 Stellen geprüft; Erdgeschoss nutzt gestreckte OG-Zellen (Brüstung zu tief), Haustüren fehlen an Ladenhäusern (Befund zweiter Prüfer)."
+     "fehlt": "Raster in Probe 2 neu gefasst (Zonen, Wandart); echte Haustüren fehlen (Hausdaten, eigener Bauzettel); Stadt nicht gebaut."
     },
     {
      "nr": 2,
@@ -37682,7 +37682,7 @@
      "pruefung": [
       {
        "art": "datei",
-       "datei": "art/spiel/raster/probe/pruefung.txt",
+       "datei": "art/spiel/raster/probe/pruefung-probe2.txt",
        "enthaelt": [
         "R4 ok",
         "R7 ok",
@@ -37697,7 +37697,29 @@
      "nr": 4,
      "text": "Probe mit Vorbild daneben, zweiter Prüfer, Okay des Projektinhabers – erst dann Stadt (Regel 18).",
      "status": "teilweise",
-     "fehlt": "Probe-Blatt mit Vorbild 01/04 und zweiter Prüfer da; Befunde offen, Probe-Okay fehlt."
+     "fehlt": "Probe 2 mit Vergleichsblatt und zweitem Prüfer da; Probe-Okay des Projektinhabers fehlt."
+    },
+    {
+     "nr": 5,
+     "text": "Probe 2: Wandart je Wand, Achsen 2,5–3,6 m mit mittiger Tür, Erdgeschoss-Zonen (Sockel, Öffnung, Gesims), vorgemerkte Haustür, Laden bis an die Ecke, Durchfahrt mit Decke und glatten Wänden; Prüfungen R4 neu, R9–R12 mit Gegenprobe.",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/spiel/raster/probe/pruefung-probe2.txt",
+       "enthaelt": [
+        "R9 ok",
+        "R10 ok",
+        "R11 ok",
+        "R12 ok",
+        "R7 ok",
+        "GEGENPROBE Zonen: R9 schlägt an",
+        "LADETEST: ok",
+        "SF8 ok",
+        "UI7 ok"
+       ]
+      }
+     ]
     }
    ],
    "status": "teilweise",
@@ -37738,18 +37760,24 @@
     "f6": "Kleinster Schritt: Probe an 5 Stellen in eigener Probedatei, nur Spielfassung. Nicht angefasst: Kerne, Kartendaten, Hauptspieldatei, Dächer, Böden, Autos, Leute, Sonderbauten, Karo."
    },
    "probe": {
-    "bild": "art/spiel/raster/probe/raster-probe-blatt.jpg",
+    "bild": "art/spiel/raster/probe/raster-probe2-blatt.jpg",
     "stellen": [
      "Kiosk im Altbau (Nordvorstadt) 1163/892",
      "Ecke mit Laden (Nordvorstadt) 1585/1015",
-     "Wohnstraße Gründerzeit Nord 1062/642",
+     "Wohnstraße Gründerzeit Nord 1062/630",
      "Haus mit Durchfahrt (Nordvorstadt) 1187/752",
      "Ladenzeile an der Meile 500/1615"
     ],
     "vorbild": "art/stil/final/01_viertel_von_oben.png, art/stil/final/04_kiosk_spielhalle_nacht.png"
    },
-   "pruefer_vorab": "Zweiter Prüfer, 06.12.2026, Frage „Was davon gibt es in echt nicht?“: Befunde an allen 5 Stellen. Erdgeschoss sieht aus wie die Obergeschosse (Fensterzellen der OG gestreckt, Brüstung rund 0,4–0,6 m, kein Sockel); Geschosse gleich, Gesimse laufen über Hausgrenzen, gerade Nähte an Zellkanten; kaum Haustüren (Ursache gemessen: 18 von 40 Haustürpunkten sind zugleich Ladentür, lange Körper bis 13 Achsen haben nur einen Türpunkt); Eckladen nicht an der Ecke (B-Stück erzwungen); Durchfahrt ohne Decke und Tor, Hofbild innen; Meile kaum Läden, Bude vor Kiosk-Ladenfront; Stelle 3 vom Wagen verdeckt; Regel ohne SB-Vorbild, Achsen bis 5,0 m und B-Stücke nicht im Bauzettel. Offen, Entscheidung beim Projektinhaber.",
-   "fehlt": "Befunde des zweiten Prüfers offen (Erdgeschoss, Haustüren, Eckladen, Durchfahrt, Vorbild); Probe-Okay des Projektinhabers fehlt; Stadt nicht gebaut."
+   "pruefer_vorab": "Zweiter Prüfer zu Probe 2, 06.12.2026, Frage „Was davon gibt es in echt nicht?“: klar besser als Probe 1 (Erdgeschoss gegliedert, Durchfahrt mit Tiefe). Fehler der Regel: Eckladen ohne Eckpfeiler, Tür fern der Ecke, Schaufensterfront zu lang (12 m); Durchfahrt ohne Sturz oder Bogen, Öffnung achsbreit; Türfeld achsbreit statt türbreit; Sockel rund 1 m zu niedrig und stadtweit gleich, kein Schildband für Läden; ungleiche Achsen statt symmetrischer Fassade, Rest einseitig als Mauerstück. Fehler der Umsetzung: Sockel bricht am Türbild mit Fallrohr ab, Fensterbild gestaucht, Kiosk-Bild überschreibt die Zonen, Boden der Durchfahrt ohne Pflaster, kein Pfeiler zwischen Laden und Haustür. Variante C am ehesten echt, wenn das Erdgeschoss höher wird; sonst B. Wandart an den Probestellen nicht prüfbar. Befunde offen, Entscheidung beim Projektinhaber.",
+   "fehlt": "Probe-Okay des Projektinhabers fehlt; echte Haustüren (Hausdaten) offen; Stadt nicht gebaut.",
+   "okay_probe2": {
+    "wortlaut": "okay! […] wir sollten jetzt nicht mit \"flicken\" anfangen, sondern direkt Systeme bauen die in die anderen reinpassen und mit ihnen harmonieren. – danach: passt",
+    "zeit": "06.12.2026, 17:46 und 17:48",
+    "zu": "Bauzettel Probe 2 (Antwort 17:40) mit geändertem Umfang (Antwort 17:47)"
+   },
+   "pruefer_vorab_probe1": "Zweiter Prüfer, 06.12.2026, Frage „Was davon gibt es in echt nicht?“: Befunde an allen 5 Stellen. Erdgeschoss sieht aus wie die Obergeschosse (Fensterzellen der OG gestreckt, Brüstung rund 0,4–0,6 m, kein Sockel); Geschosse gleich, Gesimse laufen über Hausgrenzen, gerade Nähte an Zellkanten; kaum Haustüren (Ursache gemessen: 18 von 40 Haustürpunkten sind zugleich Ladentür, lange Körper bis 13 Achsen haben nur einen Türpunkt); Eckladen nicht an der Ecke (B-Stück erzwungen); Durchfahrt ohne Decke und Tor, Hofbild innen; Meile kaum Läden, Bude vor Kiosk-Ladenfront; Stelle 3 vom Wagen verdeckt; Regel ohne SB-Vorbild, Achsen bis 5,0 m und B-Stücke nicht im Bauzettel. Offen, Entscheidung beim Projektinhaber."
   }
  ]
 }

@@ -1,4 +1,4 @@
-# Bauzettel: Fassaden-Raster mit Lücken (Schritt 2 der Optik, 06.12.2026; Okay 16:38, Probe gebaut, wartet auf Probe-Okay)
+# Bauzettel: Fassaden-Raster mit Lücken (Schritt 2 der Optik, 06.12.2026; Okay 16:38; Probe 2 nach Okay 17:46 und 17:48 gebaut, wartet auf Probe-Okay)
 
 **Auftrag:** Am 06.12., 16:3x wählte der Projektinhaber „Bauzettel Raster (Vorschlag)“. Grundlage sind die Reihenfolge aus `claude/the-block-optik-plan.md` (Stilprobe → Raster → Grundteile → Läden → Auflagen und Dächer) und die Stilprobe, Versuch 2, mit dem Urteil „Viel besser“ (`claude/the-block-stilprobe-ergebnis.md`).
 **Karo:** Es kommt später als eigene Schicht über das ganze Bild und wird nicht in die Bilder gezeichnet (Antwort 16:3x). Dieser Bauzettel enthält kein Karo.
@@ -94,3 +94,31 @@ Jede Prüfung bekommt eine Gegenprobe: Mit absichtlich verschobenen Türen müss
 - R8: Ladetest ok, Spiel-UI UI0–UI7 ok, Spielfassung SF0–SF8 ok (im Paralleldurchlauf einmal SF5 „Überfall“ rot, allein grün; auch an der Fassung ohne Raster allein grün).
 - Bilder der 5 Stellen mit Vorbild 01 und 04 daneben: Probe-Blatt (Cloud, SwiftShader).
 - Behoben in der Probe: Durchfahrt bekam dunkle Platzhalter neben der echten Lücke (jetzt keine D-Achse an geteilten Körpern); Mauerstücke an Bildhäusern waren grau (jetzt Putz aus Bild 1, auch in den Obergeschossen statt gestauchter Fenster).
+
+## Probe 2 (06.12.2026, Okay 17:46 „okay!“, geänderter Umfang 17:48 „passt“)
+**Anlass:** Befunde des zweiten Prüfers zu Probe 1 (Erdgeschoss wie Obergeschoss, Fenster 0,4–0,6 m über dem Gehweg, kaum Haustüren, Eckladen nicht an der Ecke, Durchfahrt ohne Decke) und der Wunsch des Projektinhabers (17:46): nicht flicken, sondern Systeme bauen, die zueinander passen.
+**Entscheidungen der Fragerunde (17:26–17:40):** Sockel jetzt; Achsen zurück auf 2,5–3,6 m; Tür mittig, Achsen dürfen ungleich breit sein; nicht teilbarer Rest = Fensterachse plus Mauerstück; eigene Haustür; Laden bis an die Ecke; Durchfahrt jetzt mit in die Probe; Ladenname „Spätkauf Rund um die Uhr“ später bei den Läden.
+
+**Was gebaut ist (System statt Flicken):**
+1. **Wandart je Wand** (`strasse`, `hof`, `durchfahrt`, `brand`) – die Art bestimmt das Bild (Tabelle `_RWART`): Straße → Raster, Durchfahrt → glatte Wand, Hof und Brandwand → vorerst das bisherige Bild der Bauart.
+2. **Achsen 2,5–3,6 m:** Türachse mittig auf dem Türpunkt (halbe Breite 1,25–1,8 m, so gewählt, dass die Stücke daneben teilbar sind); übrige Stücke gleichmäßig geteilt; nicht teilbarer Rest wird Mauerstück (B).
+3. **Erdgeschoss-Zonen** als eigene Felder: Sockel, Öffnung, Gesims; Höhen je Rolle in `D.rasterZonen` (Varianten O = ohne, A 0,9/0,3 m, B 1,1/0,4 m, C 1,4/0,5 m; Voreinstellung B; in der Probe unten in der Mitte umschaltbar, `?rv=`). Sockel und Gesims sind Platzhalter; die Bilder der Grundteile kommen in diese Felder.
+4. **Vorgemerkte Haustür (H):** Wo die Haustür auf der Ladentür liegt, wo eine Straßenwand über 25 m ohne Haustür ist oder ein Haus an der Straße gar keine hat, markiert das Raster die Stelle (braun-violett gestreift). Keine echte Tür – die kommt über die Hausdaten (eigener Bauzettel, offen).
+5. **Laden an der Straßenecke:** Liegt die Mitte der Ladenachse bis 12 m von der Ecke, werden die Achsen bis zur Ecke Schaufenster. Die 12 m sind meine Setzung (gemessen: Ladentüren der Eckhäuser der Probe liegen 10–11 m von der Ecke, der Kiosk 17 m) – **zur Abnahme am Bild**.
+6. **Unterseite:** Körper, die mindestens 2 m über dem tiefsten Körper ihres Hauses beginnen, bekommen eine Unterseite (Decke der Durchfahrt; gilt für jeden solchen Körper).
+7. Stelle 3 (Wohnstraße) verlegt auf 1062/630 (vorher stand ein Wagen im Bild).
+
+**Prüfungen (vor dem Bau geschrieben, `test/k3-raster-welt.cjs`):** R4 neu, R9 (Fensterachse: Sockel ≥ 0,9 m, Gesims da), R10 (Haustür T/H je Haus an der Straße; kein Stück über 25 m), R11 (Ecke mit Laden), R12 (Decke und Innenwände der Durchfahrt, unabhängig nachgerechnet). Gegenproben: Türen verschoben → R1/R2 rot; `--gegenprobe=zonen` (Variante O) → R9 rot.
+**Ergebnis:** R0–R12 grün (R8: Ladetest, SF0–SF8, UI0–UI7 grün, nacheinander gelaufen); 54 Körper, 18 Läden, 20 Haustüren, 18 vorgemerkte Haustüren, 6 Wände mit Laden bis zur Ecke, 2 Durchfahrten mit Decke und 4 Innenwänden; Achsen 2,51–3,59 m; Hauptspieldatei unverändert. Ausgabe: `art/spiel/raster/probe/pruefung-probe2.txt`.
+**Fehler in der Prüfung gefunden:** R6 suchte Bildschlüssel mit `^r_`, die Schlüssel heißen `ri_…` – R6 hat in Probe 1 nie ein Bild gesehen. Behoben (`^ri_`).
+
+**Grenzen:**
+- Viele Mauerstücke (35 in 97 Wänden): Folge von „Tür mittig“ plus „2,5–3,6 m“. Echte Fassaden verteilen den Rest auf breitere Pfeiler zwischen den Fenstern; das wäre die abgelehnte „breite Achse“. Am Bild entscheiden.
+- Wand an der Durchfahrt wird ganz glatt, auch wenn die Durchfahrt nur an einem Teil der Wand liegt (Nachbarhaus).
+- Fensterbilder im Erdgeschoss sind in der Höhe gestaucht (Feld 2,7 m statt 4 m) – verschwindet mit eigenen Erdgeschoss-Bildern.
+- Getestet in der Cloud (SwiftShader), nicht auf dem Mac (Datei 30 MB, Grenze 16 MiB; Test-Brücke fehlt).
+
+**Zweiter Prüfer zu Probe 2 (06.12., abends) – Befunde offen:**
+- Regel: Eckladen (kein Eckpfeiler, Tür fern der Ecke, 12 m zu lang; echt 1–2 Achsen je Seite, Tür an der Ecke); Durchfahrt ohne Sturz/Bogen und achsbreit; Türfeld achsbreit statt türbreit; Sockel zu niedrig und überall gleich (echt Hochparterre 1,4–2 m, je Haus verschieden), kein Schildband über Läden; Achsen ungleich statt symmetrisch, Rest gehört als breitere Pfeiler an beide Hausränder.
+- Umsetzung: Sockel bricht an Türbild/Fallrohr ab; Fensterbild gestaucht; Kiosk-Bild überschreibt die Zonen; Boden der Durchfahrt ohne Pflaster; kein Pfeiler zwischen Laden und Haustür.
+- Variante: C am ehesten echt, wenn das Erdgeschoss höher wird (3,8–4,5 m); sonst B.

@@ -17,7 +17,8 @@
 
 ## Zuerst (06.12.2026, 17:16): Fassaden-Raster, Probe – Auftrag 2026-12-06-1638-raster (Okay 16:38)
 - Zweig `claude/optik-raster` (Basis `claude/ausbau-gesamt`). Bauzettel `docs/plan/bauzettel-raster.md`, Test `test/k3-raster-welt.cjs` (R0–R7, `--gegenprobe`), Bilder `art/spiel/raster/`, Probe-Blatt `art/spiel/raster/probe/`, Probe-Datei `dist/der-block-spiel-raster-probe.html` (Bau mit `SPIEL_RASTER=probe`).
-- Stand: R0–R7 grün; zweiter Prüfer mit vielen Befunden (Erdgeschoss = gestreckte OG-Zellen, Haustüren an Ladenhäusern fehlen, Eckladen, Durchfahrt ohne Decke). Wartet auf Entscheidung und Probe-Okay des Projektinhabers.
+- Probe 2 (Okay 17:46/17:48): Wandart, Achsen 2,5–3,6 m, Erdgeschoss-Zonen (Varianten O/A/B/C per `?rv=`), vorgemerkte Haustür, Laden bis zur Ecke, Decke der Durchfahrt; R0–R12 grün. Offen: Probe-Okay, Variante, echte Haustüren über die Hausdaten.
+- Stand Probe 1: R0–R7 grün; zweiter Prüfer mit vielen Befunden (Erdgeschoss = gestreckte OG-Zellen, Haustüren an Ladenhäusern fehlen, Eckladen, Durchfahrt ohne Decke). Wartet auf Entscheidung und Probe-Okay des Projektinhabers.
 - Fehlerliste bis F87 gelesen (Kommentar schluckt Code, pipefail); `tools/pruef_kommentar.py` nach jedem Einsatz.
 
 ## Zuerst (03.12.2026, 18:30): Autos als Rechteck – Auftrag 2026-12-03-1741-autos-haengen (eingetragen 17:41)
