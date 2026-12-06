@@ -1899,3 +1899,6 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - Fragerunde: Sockel jetzt; Achsen 2,5–3,6 m, Tür mittig, Achsen ungleich breit; Rest = Fensterachse plus Mauerstück; eigene Haustür; Laden bis an die Ecke; Durchfahrt mit in die Probe; Ladenname später.
 - Wunsch des Projektinhabers (17:46): nicht flicken, Systeme bauen, die zueinander passen. Deshalb: Erdgeschoss-Zonen als Felder (Platzhalter statt zurechtgeschnittener Bilder), Haustür nur vorgemerkt (echte Tür über die Hausdaten, eigener Bauzettel), Wandart je Wand bestimmt das Bild, Unterseite für jeden schwebenden Körper.
 - Formfragen künftig am Bild: Varianten als Platzhalter in der Probe, nebeneinander gezeigt und umschaltbar.
+
+## 06.12.2026, 18:36 – Raster Probe 3
+- Erdgeschoss-Variante A (Sockel 0,9 m, Gesims 0,3 m). Ecken normal: Eckpfeiler 0,5 m, keine verlängerte Ladenfront. Mauerstücke bleiben. Tür und Durchfahrt als Feld in der Achse mit Mauer und Sturz.

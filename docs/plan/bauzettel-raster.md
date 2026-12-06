@@ -122,3 +122,11 @@ Jede Prüfung bekommt eine Gegenprobe: Mit absichtlich verschobenen Türen müss
 - Regel: Eckladen (kein Eckpfeiler, Tür fern der Ecke, 12 m zu lang; echt 1–2 Achsen je Seite, Tür an der Ecke); Durchfahrt ohne Sturz/Bogen und achsbreit; Türfeld achsbreit statt türbreit; Sockel zu niedrig und überall gleich (echt Hochparterre 1,4–2 m, je Haus verschieden), kein Schildband über Läden; Achsen ungleich statt symmetrisch, Rest gehört als breitere Pfeiler an beide Hausränder.
 - Umsetzung: Sockel bricht an Türbild/Fallrohr ab; Fensterbild gestaucht; Kiosk-Bild überschreibt die Zonen; Boden der Durchfahrt ohne Pflaster; kein Pfeiler zwischen Laden und Haustür.
 - Variante: C am ehesten echt, wenn das Erdgeschoss höher wird (3,8–4,5 m); sonst B.
+
+## Probe 3 (06.12.2026, Antwort 18:36: „1. A 2. Ecken sollen einfach normal sein, wie in echt. schaufenster endet halben meter vor der eckkante oder so 3. Nein 4. Ja“)
+- **Variante A** ist Voreinstellung (Sockel 0,9 m, Gesims 0,3 m).
+- **Ecken normal:** Die Sonderregel „Laden bis an die Ecke“ (12 m) ist entfernt. An jeder Straßenecke steht ein Eckpfeiler von 0,5 m (Rolle E); Laden und Schaufenster bleiben dort, wo die Karte sie hat, und enden vor dem Pfeiler.
+- **Mauerstücke** bleiben (stören nicht).
+- **Tür und Durchfahrt als Feld in der Achse:** Haustür (vorgemerkt und ohne Bild) 1,6 m breit und höchstens 2,7 m hoch, Mauer links und rechts mit Sockel, Sturz darüber; Durchfahrt-Achse entsprechend (2,2–3,3 m breit, höchstens 3,2 m hoch). Die echte Durchfahrt (Lücke) bekommt vorn und hinten einen Sturz von der lichten Höhe der Hausdaten bis zur Decke (an der Probestelle 3,6 m licht bei 4,2 m Erdgeschoss).
+- **Prüfungen:** R11 neu (Eckpfeiler 0,5 m an jeder Straßenecke, 31 Ecken), R13 (Tür-/Durchfahrtfeld mit Mauer und Sturz, 18 Felder; Sturz an der echten Durchfahrt). R0–R13 grün, Gegenproben schlagen an, Ladetest/SF/UI grün; Ausgabe `art/spiel/raster/probe/pruefung-probe3.txt`. Blatt: `art/spiel/raster/probe/raster-probe3-blatt.jpg`.
+- **Offen:** zweiter Prüfer zu Probe 3 (läuft vor dem Stadtbau), Probe-Okay; Befunde aus Probe 2, die bleiben: Kiosk-Bild überschreibt die Zonen, Fensterbild gestaucht, Boden der Durchfahrt, Symmetrie der Fassade, Sockelhöhe je Haus, Schildband über Läden, echte Haustüren (Hausdaten).

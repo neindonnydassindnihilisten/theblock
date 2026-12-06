@@ -1,0 +1,25 @@
+Raster-Probe 3, 06.12.2026 – Ausgaben der Prüfungen
+Probe 2: 259 Fensterachsen, 18 Mauerstücke, 31 Straßenecken, 18 Tür-/Durchfahrtfelder, 38 Häuser, 2 Durchfahrten (4 Innenwände)
+Raster: 54 Körper (probe), 18 Läden, 20 Haustüren geprüft; größter Abstand Tür–Achsmitte: Laden 0.05 m, Haustür 0.02 m; Achsen 2.50–3.59 m
+R0 ok
+R1 ok
+R2 ok
+R3 ok
+R4 ok
+R5 ok
+R6 ok
+R7 ok
+R9 ok
+R10 ok
+R11 ok
+R12 ok
+R13 ok
+rc=0
+GEGENPROBE: R1 und R2 schlagen an (gewollt)
+GEGENPROBE Zonen: R9 schlägt an (gewollt)
+--- Spielfassung
+SF0 ok SF1 ok SF2 ok SF3 ok SF4 ok SF5 ok SF6 ok SF7 ok SF8 ok rc=0
+--- Spiel-UI
+UI0 ok UI1 ok UI2 ok UI3 ok UI4 ok UI5 ok UI5b ok UI6 ok UI7 ok rc=0
+--- Ladetest
+LADETEST: ok

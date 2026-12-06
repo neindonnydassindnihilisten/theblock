@@ -37720,6 +37720,25 @@
        ]
       }
      ]
+    },
+    {
+     "nr": 6,
+     "text": "Probe 3: Variante A; Ecken normal mit Eckpfeiler 0,5 m; Tür und Durchfahrt als Feld mit Mauer und Sturz.",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/spiel/raster/probe/pruefung-probe3.txt",
+       "enthaelt": [
+        "R11 ok",
+        "R13 ok",
+        "R7 ok",
+        "LADETEST: ok",
+        "SF8 ok",
+        "UI7 ok"
+       ]
+      }
+     ]
     }
    ],
    "status": "teilweise",
@@ -37760,7 +37779,7 @@
     "f6": "Kleinster Schritt: Probe an 5 Stellen in eigener Probedatei, nur Spielfassung. Nicht angefasst: Kerne, Kartendaten, Hauptspieldatei, Dächer, Böden, Autos, Leute, Sonderbauten, Karo."
    },
    "probe": {
-    "bild": "art/spiel/raster/probe/raster-probe2-blatt.jpg",
+    "bild": "art/spiel/raster/probe/raster-probe3-blatt.jpg",
     "stellen": [
      "Kiosk im Altbau (Nordvorstadt) 1163/892",
      "Ecke mit Laden (Nordvorstadt) 1585/1015",
@@ -37777,7 +37796,11 @@
     "zeit": "06.12.2026, 17:46 und 17:48",
     "zu": "Bauzettel Probe 2 (Antwort 17:40) mit geändertem Umfang (Antwort 17:47)"
    },
-   "pruefer_vorab_probe1": "Zweiter Prüfer, 06.12.2026, Frage „Was davon gibt es in echt nicht?“: Befunde an allen 5 Stellen. Erdgeschoss sieht aus wie die Obergeschosse (Fensterzellen der OG gestreckt, Brüstung rund 0,4–0,6 m, kein Sockel); Geschosse gleich, Gesimse laufen über Hausgrenzen, gerade Nähte an Zellkanten; kaum Haustüren (Ursache gemessen: 18 von 40 Haustürpunkten sind zugleich Ladentür, lange Körper bis 13 Achsen haben nur einen Türpunkt); Eckladen nicht an der Ecke (B-Stück erzwungen); Durchfahrt ohne Decke und Tor, Hofbild innen; Meile kaum Läden, Bude vor Kiosk-Ladenfront; Stelle 3 vom Wagen verdeckt; Regel ohne SB-Vorbild, Achsen bis 5,0 m und B-Stücke nicht im Bauzettel. Offen, Entscheidung beim Projektinhaber."
+   "pruefer_vorab_probe1": "Zweiter Prüfer, 06.12.2026, Frage „Was davon gibt es in echt nicht?“: Befunde an allen 5 Stellen. Erdgeschoss sieht aus wie die Obergeschosse (Fensterzellen der OG gestreckt, Brüstung rund 0,4–0,6 m, kein Sockel); Geschosse gleich, Gesimse laufen über Hausgrenzen, gerade Nähte an Zellkanten; kaum Haustüren (Ursache gemessen: 18 von 40 Haustürpunkten sind zugleich Ladentür, lange Körper bis 13 Achsen haben nur einen Türpunkt); Eckladen nicht an der Ecke (B-Stück erzwungen); Durchfahrt ohne Decke und Tor, Hofbild innen; Meile kaum Läden, Bude vor Kiosk-Ladenfront; Stelle 3 vom Wagen verdeckt; Regel ohne SB-Vorbild, Achsen bis 5,0 m und B-Stücke nicht im Bauzettel. Offen, Entscheidung beim Projektinhaber.",
+   "okay_probe3": {
+    "wortlaut": "1. A 2. Ecken sollen einfach normal sein, wie in echt. schaufenster endet halben meter vor der eckkante oder so 3. Nein 4. Ja",
+    "zeit": "06.12.2026, 18:36"
+   }
   }
  ]
 }
