@@ -425,6 +425,8 @@
    "blumen": 2,
    "getraenke": 2,
    "spaeti": 2,
+   "supermarkt": 2,
+   "discounter": 2,
    "kneipe": 4,
    "hafenkneipe": 4,
    "klamotten": 5,
@@ -446,14 +448,11 @@
    "fleischer": 8,
    "apotheke": 9,
    "drogerie": 9,
-   "supermarkt": 10,
-   "discounter": 10,
    "cafe": 11
   },
   "allg": [
    2,
-   5,
-   10
+   5
   ]
  }
 }

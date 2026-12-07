@@ -37945,7 +37945,8 @@
     "f4": "Gemessen mit k3-raster-welt.cjs (R0–R13), k3-tueren.py (U1–U6), k3-autos-bild.cjs (AB1–AB4), k3-zugang-welt.cjs (C1–C5), SF/UI/Ladetest, Verkehr-Motor; je mit Gegenprobe; Ausgangswerte im Trockenlauf.",
     "f5": "Bilder: art/spiel/nacht/nacht-blatt.jpg, bilder-der-nacht.jpg, Raster-Stadt-Blätter; der Projektinhaber sieht sie morgen ab 11 Uhr.",
     "f6": "Kleinster Schritt je Strang einzeln abschaltbar (SPIEL_RASTER, SPIEL_GRUNDTEILE=0, SPIEL_BODEN, ?autobild=0, SPIEL_BRUECKE=0); Hauptspieldatei, Kerne und Kartendaten unverändert; Sicherung claude/sicherung-2026-12-07."
-   }
+   },
+   "pruefer_nacht": "Zweiter Prüfer 03:20: Fassaden und Kopfstein weitgehend im Stil, zu sauber; Läden ohne Spuren von 1996, Kaufhalle im Altbau falsch (behoben); Autos ost/west zu nah an VW Jetta I und Audi 80 B2, Ost-Autos sind West-Formen, ohne Kennzeichen; Einbau: gespiegelter Asphalt sichtbar, Wohnstraßen Asphalt statt Kopfstein, Nahsicht verschmiert, Dächer ohne Schornsteine. Offen beim Projektinhaber."
   }
  ]
 }

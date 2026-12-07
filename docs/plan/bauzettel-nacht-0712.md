@@ -48,3 +48,10 @@
 - 3 189 Häuser haben eine Straßenwand; 435 Haustüren lagen auf einer Ladentür (gemessen im Trockenlauf, `rasterStat.tuer_ist_laden`).
 - Die Spielfassung bekommt Bilder als data:-Adressen im Kit; Kit-Texturen werden auf 1024 × 1024 gezogen (Motor Zeile 156).
 - `D.autos` ist im Motor schon belegt (Liste der Autos) – die Autobilder heißen deshalb `D.autobild` (Fehler beim ersten Bau, behoben).
+
+## Zweiter Prüfer zur Nacht (03:20) – Befunde offen
+- **Autos:** „ost“ und „liefer“ sind West-Formen, keine Ost-Wagen; „ost“ erinnert deutlich an VW Jetta I, „west“ an Audi 80 B2 (zu nah), „liefer“ an Escort-/Kadett-Kasten (mittel); alle ohne Kennzeichen, alle gleich verrostet. **Vorschlag: vor einer Abnahme neu zeichnen lassen (erfundene Ost-Formen), fal-Bilder nur nach Rückfrage.** Bis dahin abschaltbar mit `?autobild=0`.
+- **Läden:** zu sauber und warm, ohne Spuren von 1996 (Plakate, Graffiti, Werbung); Bank 1996 eher saniert; „Kaufhalle“ im Altbau gibt es nicht → behoben 03:25: Supermärkte bekommen die Lebensmittel-Front, die Kaufhalle ist aus den neutralen Fronten genommen. Gleiche Front an zwei Kneipen nebeneinander (Wiederholung).
+- **Einbau:** gespiegelter Asphalt als Muster sichtbar; Wohnstraßen im Gründerzeitviertel mit Asphalt und Mittelstrich statt Kopfstein (Straßenbelag ist eigenes System, nicht Teil der Nacht); Nahsicht verschmiert (Kachelauflösung); Fallrohr im Nachkriegsbild wiederholt sich; Dächer in der Schrägsicht ohne Schornsteine, alte Kit-Texturen neben neuen Zeichnungen.
+- **Stil:** Fassaden und Kopfstein weitgehend im Stil, aber sauberer als die Referenzen; Asphalt und Gehwegplatten wirken im Spiel fotografisch.
+- Wichtigste Entscheidung laut Prüfer: Grundteile-Weg (Stil Versuch 2) zusammen mit dem Raster-Okay abnehmen oder verwerfen; danach Dächer, Schrägsicht, Böden.

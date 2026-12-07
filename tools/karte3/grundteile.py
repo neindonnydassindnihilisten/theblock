@@ -55,10 +55,10 @@ SAETZE = {
     'einfach': dict(arten=['einfach', 'hinterhaus'], og=[['e_og%d' % i for i in range(8)]], og_wand=['e_wand']),
     'platte': dict(arten=['platte'], og=[['p_og%d' % i for i in range(8)]], og_wand=['p_wand']),
 }
-_ALLG = [2, 5, 10]                                                                # neutrale Fronten für Arten ohne eigenes Bild (Gemüse, Bekleidung, Kaufhalle)
-ART = {a: n for n, arten in {0: 'baeckerei', 1: 'friseur sonnenstudio', 2: 'eckladen blumen getraenke spaeti', 4: 'kneipe hafenkneipe',
+_ALLG = [2, 5]                                                                    # neutrale Fronten für Arten ohne eigenes Bild (Gemüse, Bekleidung); die Kaufhalle (10) nicht im Altbau (zweiter Prüfer 07.12., Befund 5)
+ART = {a: n for n, arten in {0: 'baeckerei', 1: 'friseur sonnenstudio', 2: 'eckladen blumen getraenke spaeti supermarkt discounter', 4: 'kneipe hafenkneipe',
        5: 'klamotten schuhe troedel uhren optiker buchladen elektro videothek mixtape schuhreparatur', 6: 'bank post reisebuero fahrschule',
-       7: 'imbiss currywurst', 8: 'fleischer', 9: 'apotheke drogerie', 10: 'supermarkt discounter', 11: 'cafe'}.items() for a in arten.split()}
+       7: 'imbiss currywurst', 8: 'fleischer', 9: 'apotheke drogerie', 11: 'cafe'}.items() for a in arten.split()}
 LAEDEN = dict(S=['l_schau%d' % i for i in range(len(LADEN))], L=['l_tuer%d' % i for i in range(len(LADEN))], S_leer=['l_schau3'], L_leer=['l_tuer3'], art=ART, allg=_ALLG)
 json.dump(dict(felder=F, saetze=SAETZE, laeden=LAEDEN), open(A + 'grundteile.json', 'w'), ensure_ascii=False, indent=1)
 print('Grundteile: %d Felder → %sgrundteile.json' % (len(F), A))

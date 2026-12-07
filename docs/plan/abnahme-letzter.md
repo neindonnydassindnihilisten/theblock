@@ -7,7 +7,7 @@ Auftrag im Wortlaut: „„Ich hatte keine Zeit mir alles richtig anzuschauen, m
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
 | 1 | Raster in der ganzen Stadt (Trockenlauf): bauen, R0–R13 stadtweit | ✔ erfüllt | art/spiel/nacht/pruefung.txt vorhanden und belegt |
-| 2 | Türen als System: echte Haustüren aus Regeln statt Merker | ◐ teilweise | tueren.py baut 3 237 Haustüren (U2–U5 grün); U1: 3 schmale Ladenhäuser ohne Haustür, U6: 1 Tür der Karte nicht übernommen – nicht geflickt, Entscheidung offen |
+| 2 | Türen als System: echte Haustüren aus Regeln statt Merker | ◐ teilweise | tueren.py baut 3 239 Haustüren (U2–U6 grün); U1: ein Eckhaus (G343, 2,8 m Front zwischen zwei Ecken) ohne Platz für eine Haustür – Entscheidung offen |
 | 3 | Grundteile: neue Bilder (≤12) im Stil von Versuch 2, eingebaut | ✔ erfüllt | art/spiel/nacht/pruefung.txt vorhanden und belegt |
 | 4 | Böden passend zu den Kartendaten; Licht und Himmel | ✔ erfüllt | art/spiel/nacht/pruefung.txt vorhanden und belegt |
 | 5 | Leben: Autos und Leute in der Spielfassung sichtbar | ◐ teilweise | Autos als Bild (AB1–AB4 grün); Fußgänger bleiben die abgetönte Spielfigur; Verkehr-Motor-Test: eine Stelle mit 2 statt 3 Autos (Befund von vorher) |
