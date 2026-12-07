@@ -2023,6 +2023,15 @@ if _SR and os.environ.get('SPIEL_KIT') == '1':
     D['rasterLaeden'] = sorted({_l['id'] for _v in D['rasterPruef'].values() for _l in _v.get('laeden', [])})
     D['rasterStat'] = dict(_rz); print('Raster (%s): ' % _SR + json.dumps(_rz, ensure_ascii=False) + ' Wandarten ' + json.dumps(_rart))
 # SPIELFASSUNG Ende
+# SPIELFASSUNG Anfang: Autos als Bild (Auftrag 2026-12-07-0040-nacht, Freigabe 00:40; Optik-Plan Schritt 2 „Autos und Leute“: Wagen statt Kästen, 1996 Ost neben West,
+# stumpfer Lack und Rost wie Referenz 3). Drei Ansichtsblätter (fal, art/spiel/autos/HERKUNFT.md) als Atlas: Seite, Draufsicht, Front, Heck; Rand transparent.
+# Gilt im Verkehr Karte 3 und für geparkte Wagen; Laster (über 6,5 m) und Zweiräder (unter 2,5 m) bleiben Kästen. ?autobild=0 schaltet ab (Vergleich, Gegenprobe).
+if os.environ.get('SPIEL_KIT') == '1' and os.path.exists('art/spiel/autos/autos.json') and os.environ.get('SPIEL_GRUNDTEILE', '1') == '1':
+    import base64 as _ab64
+    _AJ = json.load(open('art/spiel/autos/autos.json'))
+    D['autobild'] = {_k: dict(kab=_v['kabine'], haube=_v['haube'], heck=_v['heckh'], vs=_v['vorn_seite'], vo=_v['vorn_oben'], S=_v['seite_px'], O=_v['oben_px'], F=[0, 684, 512, 1024], R=[512, 684, 1024, 1024]) for _k, _v in _AJ.items()}
+    for _k in _AJ: D['kit']['a_' + _k] = 'data:image/webp;base64,' + _ab64.b64encode(open('art/spiel/autos/%s.webp' % _k, 'rb').read()).decode()
+# SPIELFASSUNG Ende
 # SPIELFASSUNG Anfang: Böden, Himmel, Zugänge (Auftrag 2026-12-03-2135-boden-zugaenge, Bauzettel docs/plan/bauzettel-boden-zugaenge.md) – nur mit SPIEL_KIT=1 und
 # SPIEL_BODEN=probe (Flächen und Türbilder bis 120 m um die 6 Probestellen, Regel 18) oder SPIEL_BODEN=stadt. Himmel, Marken und Taste O gelten überall (Bedienung, keine Bauregel).
 _SBo = os.environ.get('SPIEL_BODEN')
@@ -2152,6 +2161,32 @@ if os.environ.get('SPIEL') == '1':
                            ("if(KIT){const c=F[1].map((q,j)=>q*f*hue[j]*1.08);let u0=0", "if(KIT&&h.rs&&RW(h,i,A,B,l,f,hue,F)){lauf+=l;continue}if(KIT){const c=F[1].map((q,j)=>q*f*hue[j]*1.08);let u0=0")):
             assert html.count(_alt) == 1, 'Raster: Stelle im Motor nicht genau einmal gefunden: ' + _alt[:60]
             html = html.replace(_alt, _neu)
+    if D.get('autobild'):                                                             # Autos als Bild: Programm mit Durchsicht (Alpha), Wagen je Modell in eigenem Puffer, nur im Block des Verkehrs
+        _AJS = ("let KB_AN=0,ABV={},ABB={};const AB_AUS=(()=>{try{return new URLSearchParams(location.search).get('autobild')==='0'}catch(e){return false}})();window.__autoBild={n:0,kasten:0,lang:0,kurz:0};"
+                "function autoBild(x,y,z,b,L,B,H,f){if(AB_AUS)return false;if(L>6.5){window.__autoBild.lang++;return false}if(L<2.5){window.__autoBild.kurz++;return false}const ix=Math.max(0,AFARBE.indexOf(f)),key=L>=4.6?'liefer':(ix%10<6?'ost':'west'),m=D.autobild[key];if(!m)return false;"
+                "const fx=Math.sin(b),fz=-Math.cos(b),rx=-fz,rz=fx,P=(l,q,yy)=>[x+fx*l+rx*q,yy,z+fz*l+rz*q],w=B/2,A=ABV[key]||(ABV[key]=[]),t=f.map(v=>.78+.3*v),"
+                "U=(R,u)=>(R[0]+(R[2]-R[0])*u)/1024,V=(R,v)=>(R[1]+(R[3]-R[1])*v)/1024,"
+                "fq=(a,b2,c2,d,h)=>{for(const q of[a,b2,c2,a,c2,d])A.push(q[0][0],q[0][1],q[0][2],q[1],q[2],t[0]*h,t[1]*h,t[2]*h)},"
+                "lv=fr=>L/2-fr*L,su=fr=>m.vs==='L'?fr:1-fr,ou=fr=>m.vo==='L'?fr:1-fr,"
+                "seite=(qs,h)=>fq([P(L/2,qs,y),U(m.S,su(0)),V(m.S,1)],[P(-L/2,qs,y),U(m.S,su(1)),V(m.S,1)],[P(-L/2,qs,y+H),U(m.S,su(1)),V(m.S,0)],[P(L/2,qs,y+H),U(m.S,su(0)),V(m.S,0)],h),"
+                "dach=(f0,f1,yy)=>fq([P(lv(f0),-w,yy),U(m.O,ou(f0)),V(m.O,0)],[P(lv(f1),-w,yy),U(m.O,ou(f1)),V(m.O,0)],[P(lv(f1),w,yy),U(m.O,ou(f1)),V(m.O,1)],[P(lv(f0),w,yy),U(m.O,ou(f0)),V(m.O,1)],1.05),"
+                "quer=(R,l,y0,y1,h)=>fq([P(l,-w,y+y0),U(R,0),V(R,1-y0/H)],[P(l,w,y+y0),U(R,1),V(R,1-y0/H)],[P(l,w,y+y1),U(R,1),V(R,1-y1/H)],[P(l,-w,y+y1),U(R,0),V(R,1-y1/H)],h);"
+                "const hh=m.haube*H,hk=m.heck*H;seite(-w,.86);seite(w,.92);dach(0,m.kab[0],y+hh);dach(m.kab[0],m.kab[1],y+H);dach(m.kab[1],1,y+hk);"
+                "quer(m.F,L/2,0,hh,.95);quer(m.F,lv(m.kab[0]),hh,H,.95);quer(m.R,-L/2,0,hk,.8);quer(m.R,lv(m.kab[1]),hk,H,.8);window.__autoBild.n++;return true}")
+        _APROG = ("const P_AUTO=prog(VS,`#version 300 es\nprecision highp float;in vec2 vuv;in vec3 vc;in float vd;uniform sampler2D T;${NEBEL}out vec4 o;\n"
+                  "void main(){vec4 t=texture(T,vuv);if(t.a<.5)discard;o=vec4(dunst(t.rgb*vc,vd),1.);}`);\n")
+        _ADRAW = ("KB_AN=0;for(const key in ABV){const a=ABV[key];if(!a.length||!tex['k_a_'+key])continue;const f=new Float32Array(a);if(!ABB[key])ABB[key]=puffer(new Float32Array(8*6),true);"
+                  "setz(P_AUTO);gl.uniform1i(gl.getUniformLocation(P_AUTO,'T'),0);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex['k_a_'+key]);gl.bindVertexArray(ABB[key].vao);"
+                  "gl.bindBuffer(gl.ARRAY_BUFFER,ABB[key].b);gl.bufferData(gl.ARRAY_BUFFER,f,gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,f.length/8);rufe++}")
+        for _alt, _neu in (("let autoB=null,autoV=[];", "let autoB=null,autoV=[];" + _AJS),
+                           ("const P_GRUND=prog(VS,", _APROG + "const P_GRUND=prog(VS,"),
+                           ("function kasten(x,y,z,b,L,B,H,f){", "function kasten(x,y,z,b,L,B,H,f){if(KB_AN&&autoBild(x,y,z,b,L,B,H,f))return;if(KB_AN)window.__autoBild.kasten++;"),
+                           ("autoV=[];for(const k of karren){", "autoV=[];ABV={};window.__autoBild.n=0;window.__autoBild.kasten=0;window.__autoBild.lang=0;window.__autoBild.kurz=0;for(const k of karren){"),
+                           ("if(K3V){for(const c of K3V.autos){const q=K3V.koerper(c);", "if(K3V){KB_AN=1;for(const c of K3V.autos){const q=K3V.koerper(c);"),
+                           (" if(autoV.length){if(!autoB)autoB=puffer(", " KB_AN=0;if(autoV.length){if(!autoB)autoB=puffer(")):
+            assert html.count(_alt) == 1, 'Autos: Stelle im Motor nicht genau einmal gefunden: ' + _alt[:60]
+            html = html.replace(_alt, _neu)
+        _k = html.index(" rufe+=spurenZeichnen(setz);"); html = html[:_k] + " " + _ADRAW + "\n" + html[_k:]
     if D.get('rasterKeys') and D.get('rasterModus') == 'probe':                      # Probe: Erdgeschoss-Variante umschalten (lädt die Seite mit ?rv= neu)
         _k = html.rindex('</script></body></html>')
         html = html[:_k] + ("</script><script>(()=>{const v=(new URLSearchParams(location.search).get('rv'))||D.rasterVariante,b=document.createElement('div');"
