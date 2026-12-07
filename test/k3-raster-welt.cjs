@@ -2,10 +2,10 @@
 // Aufruf aus einem Arbeitsordner: node /home/claude/theblock/test/k3-raster-welt.cjs <spieldatei> [--haupt <hauptspieldatei> <sha1-12>] [--gegenprobe]
 //  R0 Raster-Schicht vorhanden (window.__raster, mindestens ein Haus mit Raster)
 //  R1 jeder Laden mit Türpunkt an einem Körper mit Raster hat eine Ladenfront-Achse (Rolle L), in der seine Tür liegt (Abstand zur Achsmitte ≤ halbe Achsbreite + 0,1 m)
-//  R2 jeder Körper mit eigener Haustür hat genau eine Tür-Achse (Rolle T), in der der Türpunkt liegt (wie R1)
+//  R2 jeder Türpunkt eines Körpers (k.tueren, aus tools/karte3/tueren.py oder der Karte) liegt in einer eigenen Tür-Achse (Rolle T); so viele T-Achsen wie Türpunkte
 //  R3 keine Ladenfront (L) und kein Schaufenster (S) an Körpern ohne Laden
 //  R4 (Probe 2, Okay 17:46/17:48) Achsbreite 2,5–3,6 m; Mauerstück (B) nur, wo ein Rest nicht teilbar ist (neben B liegt keine weitere B-Achse, B unter 2,5 m);
-//     Wände unter 2,5 m: eine Achse B; Schaufenster an der Straßenecke darf schmaler sein (Laden bis an die Ecke)
+//     Wände unter 2,5 m: eine Achse B; vorgemerkte Haustür (H) an schmalen Ladenhäusern auch auf einem Mauerstück ab 2,2 m (Türfeld 1,6 m + Mauer 2 × 0,3 m)
 //  R5 Geschosse: 1 Erdgeschoss + (stock − 1) Obergeschosse; Erdgeschoss mindestens 2,6 m (Tür 2,4 m), Obergeschoss mindestens 2,4 m
 //  R6 Bilder (Schlüssel r_*) nur an Körpern der Bauart altbau/mitte innerhalb der Probestellen; außerhalb der Probe kein Raster (Probe-Modus)
 //  R7 Hauptspieldatei unverändert (sha1, wenn --haupt angegeben)
@@ -41,20 +41,23 @@ if (!datei) { console.log('Aufruf: node k3-raster-welt.cjs <spieldatei> [--haupt
         const La = ach.filter(a => a.r === 'L'), drin = La.filter(a => d(a.c, t) <= a.b / 2 + 0.1), best = Math.min(...La.map(a => d(a.c, t)), Infinity); mx.L = Math.max(mx.L, drin.length ? Math.min(...drin.map(a => d(a.c, t))) : 0);
         ok('R1', drin.length > 0, k.nr + ' Laden ' + L.id + ': Ladenfront ' + (best === Infinity ? 'fehlt' : best.toFixed(1) + ' m von der Tür, nicht in ihrer Achse'));
       }
-      if (k.tuer) {                                                                // R2
-        nT++; const t = [k.tuer[0] + schub, k.tuer[1]], T = ach.filter(a => a.r === 'T');
-        ok('R2', T.length === 1 && d(T[0].c, t) <= T[0].b / 2 + 0.1, k.nr + ': ' + T.length + ' Tür-Achsen' + (T.length ? ', Abstand ' + d(T[0].c, t).toFixed(1) + ' m bei Achse ' + T[0].b.toFixed(1) + ' m' : '')); if (T.length) mx.T = Math.max(mx.T, d(T[0].c, t));
+      const TT = k.tueren || (k.tuer ? [k.tuer] : []);                           // R2: jeder Türpunkt liegt in einer eigenen Tür-Achse; so viele Tür-Achsen wie Türpunkte
+      if (TT.length) {
+        const T = ach.filter(a => a.r === 'T'); ok('R2', T.length === TT.length, k.nr + ': ' + T.length + ' Tür-Achsen für ' + TT.length + ' Türpunkte');
+        for (const p of TT) { nT++; const t = [p[0] + schub, p[1]], dd = T.map(a => d(a.c, t)), j = dd.indexOf(Math.min(...dd, Infinity));
+          ok('R2', j >= 0 && dd[j] <= T[j].b / 2 + 0.1, k.nr + ': Haustür ' + (j < 0 ? 'ohne Tür-Achse' : dd[j].toFixed(1) + ' m neben der Achsmitte bei Achse ' + T[j].b.toFixed(1) + ' m')); if (j >= 0) mx.T = Math.max(mx.T, dd[j]); }
       }
       if (!k.laeden.length) ok('R3', !ach.some(a => a.r === 'L' || a.r === 'S'), k.nr + ': Ladenfront ohne Laden');   // R3
       for (const w of k.waende) {                                                  // R4
         if (w.art === 'durchfahrt') continue;
         if (w.laenge < 2.5) { ok('R4', w.achsen.length === 1 && w.achsen[0].r === 'B', k.nr + ' Wand ' + w.i + ': ' + w.laenge.toFixed(1) + ' m ohne blinde Achse'); continue; }
         w.achsen.forEach((a, j) => {
-          if (a.r === 'B') { ok('R4', a.b < 2.5 + 1e-6, k.nr + ' Wand ' + w.i + ': Mauerstück ' + a.b.toFixed(2) + ' m (teilbar)'); ok('R4', !(w.achsen[j + 1] && w.achsen[j + 1].r === 'B'), k.nr + ' Wand ' + w.i + ': zwei Mauerstücke nebeneinander'); nB++; }
+          if (a.r === 'H' && a.b < 2.5 - 1e-6) ok('R4', a.b >= 2.2 - 1e-3, k.nr + ' Wand ' + w.i + ': Türachse ' + a.b.toFixed(2) + ' m (unter 2,2 m)');
+          else if (a.r === 'B') { ok('R4', a.b < 2.5 + 1e-6, k.nr + ' Wand ' + w.i + ': Mauerstück ' + a.b.toFixed(2) + ' m (teilbar)'); ok('R4', !(w.achsen[j + 1] && w.achsen[j + 1].r === 'B'), k.nr + ' Wand ' + w.i + ': zwei Mauerstücke nebeneinander'); nB++; }
           else if (a.r !== 'E') { ok('R4', a.b >= 2.5 - 1e-3 && a.b <= 3.6 + 1e-3, k.nr + ' Wand ' + w.i + ': Achse ' + a.b.toFixed(2) + ' m (' + a.r + ')'); mx.bmin = Math.min(mx.bmin, a.b); mx.bmax = Math.max(mx.bmax, a.b); }
-          if (a.r === 'F') { nF++; ok('R9', a.so >= 0.9 - 1e-6 && a.ge > 0.05, k.nr + ' Wand ' + w.i + ': Fensterachse Sockel ' + (a.so || 0).toFixed(2) + ' m, Gesims ' + (a.ge || 0).toFixed(2) + ' m'); }
+          if (a.r === 'F' && k.teil !== 'og') { nF++; ok('R9', a.so >= 0.9 - 1e-6 && a.ge > 0.05, k.nr + ' Wand ' + w.i + ': Fensterachse Sockel ' + (a.so || 0).toFixed(2) + ' m, Gesims ' + (a.ge || 0).toFixed(2) + ' m'); }
         });
-        if (w.art === 'strasse' && w.laenge > 25) {                                // R10 Stücke
+        if (w.art === 'strasse' && w.laenge > 25 && k.teil !== 'og') {                                // R10 Stücke
           let l0 = 0, lauf = 0; for (const a of w.achsen) { if (a.r === 'T' || a.r === 'H') { ok('R10', lauf + a.b / 2 - l0 <= 25 + 1e-6, k.nr + ' Wand ' + w.i + ': ' + (lauf + a.b / 2 - l0).toFixed(1) + ' m ohne Haustür'); l0 = lauf + a.b / 2; } lauf += a.b; }
           ok('R10', lauf - l0 <= 25 + 1e-6, k.nr + ' Wand ' + w.i + ': ' + (lauf - l0).toFixed(1) + ' m ohne Haustür (Ende)');
         }
@@ -69,7 +72,9 @@ if (!datei) { console.log('Aufruf: node k3-raster-welt.cjs <spieldatei> [--haupt
         }
       }
       if (k.haus) { const H = hs[k.haus] = hs[k.haus] || { str: 0, tuer: 0 }; for (const w of k.waende) { if (w.art === 'strasse') H.str++; if (w.achsen.some(a => a.r === 'T' || a.r === 'H')) H.tuer++; } }
-      ok('R5', k.geschosse === k.stock && k.eg >= 2.6 - 1e-6 && (k.stock < 2 || k.og >= 2.4 - 1e-6), k.nr + ': Geschosse ' + k.geschosse + '/' + k.stock + ', EG ' + k.eg.toFixed(2) + ', OG ' + (k.og || 0).toFixed(2));
+      const nurDf = k.waende.length && k.waende.every(w => w.art === 'durchfahrt');
+      if (nurDf) {} else if (k.teil === 'og') { ok('R5', k.geschosse === k.stock - 1 && k.eg >= 2.4 - 1e-6 && k.waende.every(w => w.achsen.every(a => a.r === 'F' || a.r === 'B' || a.r === 'E')), k.nr + ': über der Durchfahrt ' + k.geschosse + '/' + (k.stock - 1) + ' Geschosse, Rollen ' + k.waende.map(w => w.achsen.map(a => a.r).join('')).join('|')); }
+      else ok('R5', k.geschosse === k.stock && k.eg >= 2.6 - 1e-6 && (k.stock < 2 || k.og >= 2.4 - 1e-6), k.nr + ': Geschosse ' + k.geschosse + '/' + k.stock + ', EG ' + k.eg.toFixed(2) + ', OG ' + (k.og || 0).toFixed(2));
       const bild = ach.some(a => /^ri_/.test(a.key)) || k.waende.some(w => w.og.some(q => /^ri_/.test(q)));
       ok('R6', !bild || (/^(altbau|mitte)$/.test(k.art) && k.probe), k.nr + ': Bild an ' + k.art + (k.probe ? '' : ' außerhalb der Probe'));
       if (R.modus === 'probe') ok('R6', k.probe, k.nr + ': Raster außerhalb der Probestellen');
@@ -94,7 +99,7 @@ if (!datei) { console.log('Aufruf: node k3-raster-welt.cjs <spieldatei> [--haupt
   let rot = 0;
   for (const n of ['R0', 'R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R9', 'R10', 'R11', 'R12', 'R13']) {
     if (!E[n]) { console.log(n, '–  (nicht geprüft)'); continue; }
-    if (E[n].length) { rot++; console.log(n, 'ROT  ' + E[n].length + ' Befunde: ' + E[n].slice(0, 4).join(' · ')); } else console.log(n, 'ok');
+    if (E[n].length) { rot++; console.log(n, 'ROT  ' + E[n].length + ' Befunde: ' + E[n].slice(0, process.env.ALLE ? 1e9 : 4).join(' · ')); } else console.log(n, 'ok');
   }
   if (GZ) { const gut = E.R9 && E.R9.length; console.log('GEGENPROBE Zonen: ' + (gut ? 'R9 schlägt an (gewollt)' : 'R9 schlägt NICHT an – Prüfung taugt nicht')); process.exit(gut ? 0 : 1); }
   if (GEGEN) { const gut = E.R1 && E.R1.length && E.R2 && E.R2.length; console.log('GEGENPROBE: ' + (gut ? 'R1 und R2 schlagen an (gewollt)' : 'R1/R2 schlagen NICHT an – Prüfung taugt nicht')); process.exit(gut ? 0 : 1); }

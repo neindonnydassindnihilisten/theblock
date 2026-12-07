@@ -496,6 +496,10 @@ if os.environ.get('GAMEDESIGN') == '1' and 'k3v' in D:                 # Gamedes
     # Wirtschaft I (Auftrag 2026-11-25-1221-gamedesign): Kern, Daten (dieselben wie test/k3-wirtschaft.cjs) und Laden-Zettel; drei Sprungpunkte vor Läden nahe dem Start
     KERN += '\n' + open('src/k3/wirtschaft.js').read()
     D['k3w'] = json.load(open('art/karte3/wirtschaft.json')); D['k3wt'] = json.load(open('daten/wirtschaft.json'))
+    if os.environ.get('SPIEL') == '1' and os.environ.get('SPIEL_RASTER'):          # Haustüren als System (tools/karte3/tueren.py, Auftrag 2026-12-07-0040-nacht): verschobene Ladentüren gelten überall in der Spielfassung (Menü, Marken, Raster)
+        _TU = json.load(open('art/karte3/stadt-haeuser/tueren-spiel.json'))
+        for _l in D['k3w']['laeden']:
+            if _l['id'] in _TU['laeden']: _l['tuer'] = _TU['laeden'][_l['id']]
     GELD_PROBE += '\n;' + open('tools/karte3/wirtschaft_probe.js').read()
     _LH = {}
     for _k in json.load(open('art/karte3/stadt-haeuser/haeuser.json'))['koerper']:
@@ -1766,7 +1770,8 @@ if _SR and os.environ.get('SPIEL_KIT') == '1':
     _RHK = {}
     _RHJ = json.load(open('art/karte3/stadt-haeuser/haeuser.json'))
     for _k in _RHJ['koerper']: _RHK[(_k.get('haus'), json.dumps(_k['p']))] = _k
-    _RWL = {_l['id']: _l for _l in json.load(open('art/karte3/wirtschaft.json'))['laeden']}
+    _RWL = {_l['id']: _l for _l in D['k3w']['laeden']} if D.get('k3w') else {_l['id']: _l for _l in json.load(open('art/karte3/wirtschaft.json'))['laeden']}
+    _RTU = json.load(open('art/karte3/stadt-haeuser/tueren-spiel.json'))['haeuser'] if os.path.exists('art/karte3/stadt-haeuser/tueren-spiel.json') else {}
     _RSTR = _rprep(_RMP([_RPo(_r[0], _r[1:]) for _r in json.load(open('art/karte3/geo/stand-l2.json'))['strassenraum']]).buffer(0))
     def _rnah(pt, a, b):
         dx, dy = b[0] - a[0], b[1] - a[1]; l2 = dx * dx + dy * dy or 1; t = max(0.0, min(1.0, ((pt[0] - a[0]) * dx + (pt[1] - a[1]) * dy) / l2))
@@ -1845,18 +1850,19 @@ if _SR and os.environ.get('SPIEL_KIT') == '1':
         def _naechste(pt):
             best = None
             for (_i, _j), w in _W.items():
-                if w['art'] == 'durchfahrt': continue
+                if w['art'] == 'durchfahrt' or _LD[_i].get('teil') == 'og': continue      # Obergeschoss über der Durchfahrt hat keine Tür am Boden
                 d, t = _rnah(pt, w['A'], w['B'])
                 if best is None or d < best[0]: best = (d, _i, _j, t)
             return best
         _tuer = {}; _laeden = {}
+        for _pt in _RTU.get(_haus, []): _tuer.setdefault(tuple(_pt), None)            # Haustüren aus tueren.py; ohne Eintrag die Türpunkte der Karte
         for _i, _k in _L:
-            if _k.get('tuer'): _tuer.setdefault(tuple(_k['tuer']), None)
+            if _k.get('tuer') and _haus not in _RTU: _tuer.setdefault(tuple(_k['tuer']), None)
             for _lid in (_k.get('laeden') or ([_k['laden']] if _k.get('laden') else [])):
                 if _RWL.get(_lid, {}).get('tuer'): _laeden.setdefault(_lid, tuple(_RWL[_lid]['tuer']))
         _rpk = {}
         def _pk(_i):
-            return _rpk.setdefault(_i, dict(nr=HAUS[_i]['nr'], art=_LD[_i]['art'], stock=HAUS[_i]['s'], probe=_hp, tuer=None, laeden=[], haus=_haus))
+            return _rpk.setdefault(_i, dict(nr=HAUS[_i]['nr'], art=_LD[_i]['art'], stock=HAUS[_i]['s'], probe=_hp, tuer=None, laeden=[], haus=_haus, teil=_LD[_i].get('teil')))
         _hl = []                                                                     # Läden, deren Tür zugleich Haustür ist
         for _lid, pt in _laeden.items():
             d, _i, _j, t = _naechste(pt)
@@ -1905,7 +1911,7 @@ if _SR and os.environ.get('SPIEL_KIT') == '1':
             w['cuts'] = [round(a[0], 3) for a in w['ax']] + [round(w['l'], 3)]; w['rol'] = [a[2] for a in w['ax']]; w['n'] = len(w['rol']); w['L'] = []; w['S'] = {}
             for a, q in enumerate(w['ax']):
                 if q[2] == 'L': w['L'].append((a, q[3][0])); _pk(_i)['laeden'].append(dict(id=q[3][0], tuer=list(q[3][1]))); _rz['laeden'] += 1
-                elif q[2] == 'T': _pk(_i)['tuer'] = list(q[3][1]); _rz['tueren'] += 1
+                elif q[2] == 'T': _pk(_i)['tuer'] = list(q[3][1]); _pk(_i).setdefault('tueren', []).append(list(q[3][1])); _rz['tueren'] += 1
             for a, _lid in w['L']:
                 links = a - 1 if not w['flip'] else a + 1; rechts = a + 1 if not w['flip'] else a - 1
                 for a2 in (links, rechts):
@@ -1915,6 +1921,10 @@ if _SR and os.environ.get('SPIEL_KIT') == '1':
         def _merke(w, ziel, von=0.0, bis=None):                                      # vorgemerkte Haustür (H): freie Fensterachse, die dem Ziel am nächsten liegt
             bis = w['l'] if bis is None else bis
             kand = [a for a in range(w['n']) if w['rol'][a] == 'F' and von <= _mitte(w, a) <= bis]
+            if not kand:                                                             # schmales Ladenhaus ohne Fensterachse: die Haustür nimmt das Schaufenster (Haustür vor zweitem Schaufenster)
+                kand = [a for a in range(w['n']) if w['rol'][a] == 'S' and von <= _mitte(w, a) <= bis and 2.5 - 1e-3 <= w['cuts'][a + 1] - w['cuts'][a]]
+            if not kand:                                                             # noch schmaler: Mauerstück, das Türfeld 1,6 m plus Mauer 2 × 0,3 m trägt (2,2 m)
+                kand = [a for a in range(w['n']) if w['rol'][a] == 'B' and von <= _mitte(w, a) <= bis and w['cuts'][a + 1] - w['cuts'][a] >= 2.2 - 1e-3]
             if not kand: return False
             w['rol'][min(kand, key=lambda a: abs(_mitte(w, a) - ziel))] = 'H'; _rz['vorgemerkt'] += 1; return True
         for _lid in _hl:                                                             # Haustür = Ladentür: Haustür neben dem Laden vormerken
@@ -1936,6 +1946,7 @@ if _SR and os.environ.get('SPIEL_KIT') == '1':
         for (_i, _j), w in _W.items():
             if 'ax' not in w: continue
             _k = _LD[_i]; _hh = HAUS[_i]; s = _hh['s']; bild = _SR == 'probe' and _k['art'] in _RBILD and _hp
+            oben_ = _k.get('teil') == 'og'                                           # Körper über der Durchfahrt: das Erdgeschoss ist die Durchfahrt darunter; hier nur stock−1 Obergeschosse, ohne Erdgeschoss-Zonen
             eg = _hh['h'] if s <= 1 else _RAKS.get(_k['art'], 4.2)
             if s > 1 and (_hh['h'] - eg) / (s - 1) < 2.4: eg = max(2.6, _hh['h'] - 2.4 * (s - 1))
             if s > 1 and (eg < 2.6 or (_hh['h'] - eg) / (s - 1) < 2.4): eg = _hh['h'] / s
@@ -1953,7 +1964,10 @@ if _SR and os.environ.get('SPIEL_KIT') == '1':
                 else: key = 'ri_og%d' % (4 + a % 4) if bild else 'rp_fenster'
                 egk.append(_RKEYS.index(key))
                 ogk.append([_RKEYS.index(('ri_wand' if r in ('B', 'E') else 'ri_og%d' % ((a % 4) + 4 * (f % 2))) if bild else ('rp_blind' if r in ('B', 'E') else 'rp_og')) for f in range(1, s)])
-            _hh.setdefault('rs', {})[str(_j)] = [w['flip'], ''.join(w['rol']), egk, ogk, w['cuts'], w['art'], w['ecken'], w['eckladen'], _RKEYS.index('ri_wand' if bild else 'rp_blind')]
+            if oben_:
+                ns = max(1, s - 1); egk = [o[0] if o else e_ for o, e_ in zip(ogk, egk)]; ogk = [(o + o[-1:])[1:ns] if o else [] for o in ogk]
+                w['rol'] = [r if r in ('B', 'E') else 'F' for r in w['rol']]
+            _hh.setdefault('rs', {})[str(_j)] = [w['flip'], ''.join(w['rol']), egk, ogk, w['cuts'], w['art'], w['ecken'], w['eckladen'], _RKEYS.index('ri_wand' if bild else 'rp_blind')] + ([1, max(1, s - 1)] if oben_ else [])
             _rz['waende'] += 1; _rz['achsen'] += w['n']
             _pk(_i)
         for _i, v in _rpk.items(): D['rasterPruef'][str(v['nr'])] = v; _rz['koerper'] += 1
@@ -2090,7 +2104,7 @@ if os.environ.get('SPIEL') == '1':
         _RWJS = ("const RV=(()=>{try{return new URLSearchParams(location.search).get('rv')}catch(e){return null}})()||D.rasterVariante,RZ=(D.rasterZonen||{})[RV]||{};"
                  "const RR=()=>window.__raster||(window.__raster={modus:D.rasterModus,variante:RV,koerper:[],m:{},decken:[],sturz:[]});"
                  "const RW=(h,i,A,B,l,f,hue,F)=>{const e=h.rs&&h.rs[i];if(!e)return false;const flip=e[0],rol=e[1],egk=e[2],ogk=e[3],cu=e[4],n=rol.length,RK=D.rasterKeys,"
-                 "eg=h.eg||h.h,s=h.s,og=s>1?(h.h-eg)/(s-1):0,base=h.z,dx=(B[0]-A[0])/l,dz=(B[1]-A[1])/l,c=(F?F[1]:[1,1,1]).map((q,j)=>q*f*hue[j]*1.05),S6=6;"
+                 "oben=!!e[9],s=oben?e[10]:h.s,eg=oben?h.h/s:(h.eg||h.h),og=s>1?(h.h-eg)/(s-1):0,base=h.z,dx=(B[0]-A[0])/l,dz=(B[1]-A[1])/l,c=(F?F[1]:[1,1,1]).map((q,j)=>q*f*hue[j]*1.05),S6=6;"
                  "const R=RR(),P=(D.rasterPruef||{})[h.nr];"
                  "let K=R.m[h.nr];if(!K&&P){K=R.m[h.nr]=Object.assign({},P,{eg:eg,og:og,geschosse:s,waende:[]});R.koerper.push(K)}"
                  "const W=K?{i:i,laenge:l,art:e[5],ecken:e[6],eckladen:e[7],achsen:[],og:[]}:null;if(K){K.waende=K.waende.filter(q=>q.i!==i);K.waende.push(W)}"
@@ -2098,7 +2112,7 @@ if os.environ.get('SPIEL') == '1':
                  "for(let a=0;a<n;a++){const x0=A[0]+dx*cu[a],z0=A[1]+dz*cu[a],x1=A[0]+dx*cu[a+1],z1=A[1]+dz*cu[a+1],r=rol[a],key=RK[egk[a]];"
                  "if(r==='W'){quad(key,x0,z0,x1,z1,Math.min(h.u,base),base+h.h);if(W)W.achsen.push({c:[(x0+x1)/2,(z0+z1)/2],b:cu[a+1]-cu[a],r:r,key:key,so:0,ge:0});continue}"
                  "if(h.u<base-.01)quad('rp_sockel',x0,z0,x1,z1,h.u,base);"
-                 "const voll=key.slice(0,5)==='ri_ki'||key==='ri_tuer',z=RZ[r]||[0,0],ge=voll?0:Math.min(z[1],eg*.2),so=voll?0:(z[0]>=.9?Math.max(.9,Math.min(z[0],eg-ge-1.6)):z[0]);"
+                 "const voll=oben||key.slice(0,5)==='ri_ki'||key==='ri_tuer',z=RZ[r]||[0,0],ge=voll?0:Math.min(z[1],eg*.2),so=voll?0:(z[0]>=.9?Math.max(.9,Math.min(z[0],eg-ge-1.6)):z[0]);"
                  "let tb=0,st=0;if((r==='T'||r==='H'||r==='D')&&!voll){const b=cu[a+1]-cu[a],wk=RK[e[8]],sf=(RZ.F||[0])[0]||0;tb=r==='D'?Math.min(3.3,Math.max(2.2,b-.6)):1.6;const th=Math.min(r==='D'?3.2:2.7,eg-ge-.3),m=(b-tb)/2,"
                  "xa=x0+dx*m,za=z0+dz*m,xb=x1-dx*m,zb=z1-dz*m,top=base+eg-ge;st=top-base-th;"
                  "if(sf>0){quad('rp_sockel',x0,z0,xa,za,base,base+sf);quad('rp_sockel',xb,zb,x1,z1,base,base+sf)}quad(wk,x0,z0,xa,za,base+sf,top);quad(wk,xb,zb,x1,z1,base+sf,top);quad(key,xa,za,xb,zb,base,base+th);quad(wk,xa,za,xb,zb,base+th,top)}"
