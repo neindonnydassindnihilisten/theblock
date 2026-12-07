@@ -1,5 +1,5 @@
-Raster Stadt (Trockenlauf) mit Haustüren, 07.12.2026
-Probe 2: 21444 Fensterachsen, 2058 Mauerstücke, 1982 Straßenecken, 3493 Tür-/Durchfahrtfelder, 3446 Häuser, 124 Durchfahrten (267 Innenwände)
+Raster Stadt mit Haustüren und Grundteilen, 07.12.2026
+Probe 2: 21444 Fensterachsen, 2058 Mauerstücke, 1982 Straßenecken, 561 Tür-/Durchfahrtfelder, 3446 Häuser, 124 Durchfahrten (267 Innenwände)
 Raster: 4103 Körper (stadt), 416 Läden, 3464 Haustüren geprüft; größter Abstand Tür–Achsmitte: Laden 1.29 m, Haustür 1.25 m; Achsen 2.50–3.60 m
 R0 ok
 R1 ok

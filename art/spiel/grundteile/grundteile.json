@@ -1,0 +1,291 @@
+{
+ "felder": {
+  "g_eg_f0": {
+   "datei": "g_eg_f0.webp",
+   "voll": [
+    0.3287037037037037,
+    0.11574074074074074
+   ]
+  },
+  "g_eg_f1": {
+   "datei": "g_eg_f1.webp",
+   "voll": [
+    0.3287037037037037,
+    0.11574074074074074
+   ]
+  },
+  "g_eg_t": {
+   "datei": "g_eg_t.webp",
+   "voll": [
+    0.0,
+    0.11574074074074074
+   ]
+  },
+  "g_eg_b": {
+   "datei": "g_eg_b.webp",
+   "voll": [
+    0.2013888888888889,
+    0.11574074074074074
+   ]
+  },
+  "k_og0": {
+   "datei": "k_og0.webp"
+  },
+  "k_og1": {
+   "datei": "k_og1.webp"
+  },
+  "k_og2": {
+   "datei": "k_og2.webp"
+  },
+  "k_og3": {
+   "datei": "k_og3.webp"
+  },
+  "k_og4": {
+   "datei": "k_og4.webp"
+  },
+  "k_og5": {
+   "datei": "k_og5.webp"
+  },
+  "k_og6": {
+   "datei": "k_og6.webp"
+  },
+  "k_og7": {
+   "datei": "k_og7.webp"
+  },
+  "p_og0": {
+   "datei": "p_og0.webp"
+  },
+  "p_og1": {
+   "datei": "p_og1.webp"
+  },
+  "p_og2": {
+   "datei": "p_og2.webp"
+  },
+  "p_og3": {
+   "datei": "p_og3.webp"
+  },
+  "p_og4": {
+   "datei": "p_og4.webp"
+  },
+  "p_og5": {
+   "datei": "p_og5.webp"
+  },
+  "p_og6": {
+   "datei": "p_og6.webp"
+  },
+  "p_og7": {
+   "datei": "p_og7.webp"
+  },
+  "e_og0": {
+   "datei": "e_og0.webp"
+  },
+  "e_og1": {
+   "datei": "e_og1.webp"
+  },
+  "e_og2": {
+   "datei": "e_og2.webp"
+  },
+  "e_og3": {
+   "datei": "e_og3.webp"
+  },
+  "e_og4": {
+   "datei": "e_og4.webp"
+  },
+  "e_og5": {
+   "datei": "e_og5.webp"
+  },
+  "e_og6": {
+   "datei": "e_og6.webp"
+  },
+  "e_og7": {
+   "datei": "e_og7.webp"
+  },
+  "k_wand": {
+   "datei": "k_wand.webp"
+  },
+  "p_wand": {
+   "datei": "p_wand.webp"
+  },
+  "e_wand": {
+   "datei": "e_wand.webp"
+  },
+  "l_schau0": {
+   "datei": "l_schau0.webp",
+   "voll": [
+    0.19807692307692307,
+    0.057692307692307696
+   ]
+  },
+  "l_tuer0": {
+   "datei": "l_tuer0.webp",
+   "voll": [
+    0.0,
+    0.057692307692307696
+   ]
+  },
+  "l_schau1": {
+   "datei": "l_schau1.webp",
+   "voll": [
+    0.19807692307692307,
+    0.057692307692307696
+   ]
+  },
+  "l_tuer1": {
+   "datei": "l_tuer1.webp",
+   "voll": [
+    0.0,
+    0.057692307692307696
+   ]
+  },
+  "l_schau2": {
+   "datei": "l_schau2.webp",
+   "voll": [
+    0.19807692307692307,
+    0.057692307692307696
+   ]
+  },
+  "l_tuer2": {
+   "datei": "l_tuer2.webp",
+   "voll": [
+    0.0,
+    0.057692307692307696
+   ]
+  },
+  "l_schau3": {
+   "datei": "l_schau3.webp",
+   "voll": [
+    0.19807692307692307,
+    0.057692307692307696
+   ]
+  },
+  "l_tuer3": {
+   "datei": "l_tuer3.webp",
+   "voll": [
+    0.0,
+    0.057692307692307696
+   ]
+  },
+  "b_kopfstein": {
+   "datei": "b_kopfstein.webp"
+  },
+  "b_gehweg": {
+   "datei": "b_gehweg.webp"
+  },
+  "b_asphalt": {
+   "datei": "b_asphalt.webp"
+  },
+  "b_hof": {
+   "datei": "b_hof.webp"
+  }
+ },
+ "saetze": {
+  "gruender": {
+   "arten": [
+    "altbau",
+    "mitte",
+    "kern"
+   ],
+   "F": [
+    "g_eg_f0",
+    "g_eg_f1"
+   ],
+   "T": [
+    "g_eg_t"
+   ],
+   "H": [
+    "g_eg_t"
+   ],
+   "B": [
+    "g_eg_b"
+   ],
+   "E": [
+    "g_eg_b"
+   ],
+   "og": [
+    [
+     "ri_og0",
+     "ri_og1",
+     "ri_og2",
+     "ri_og3",
+     "ri_og4",
+     "ri_og5",
+     "ri_og6",
+     "ri_og7"
+    ],
+    [
+     "k_og0",
+     "k_og1",
+     "k_og2",
+     "k_og3",
+     "k_og4",
+     "k_og5",
+     "k_og6",
+     "k_og7"
+    ]
+   ],
+   "og_wand": [
+    "ri_wand",
+    "k_wand"
+   ]
+  },
+  "einfach": {
+   "arten": [
+    "einfach",
+    "hinterhaus"
+   ],
+   "og": [
+    [
+     "e_og0",
+     "e_og1",
+     "e_og2",
+     "e_og3",
+     "e_og4",
+     "e_og5",
+     "e_og6",
+     "e_og7"
+    ]
+   ],
+   "og_wand": [
+    "e_wand"
+   ]
+  },
+  "platte": {
+   "arten": [
+    "platte"
+   ],
+   "og": [
+    [
+     "p_og0",
+     "p_og1",
+     "p_og2",
+     "p_og3",
+     "p_og4",
+     "p_og5",
+     "p_og6",
+     "p_og7"
+    ]
+   ],
+   "og_wand": [
+    "p_wand"
+   ]
+  }
+ },
+ "laeden": {
+  "S": [
+   "l_schau0",
+   "l_schau1",
+   "l_schau2"
+  ],
+  "L": [
+   "l_tuer0",
+   "l_tuer1",
+   "l_tuer2"
+  ],
+  "S_leer": [
+   "l_schau3"
+  ],
+  "L_leer": [
+   "l_tuer3"
+  ]
+ }
+}

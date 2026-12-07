@@ -7,6 +7,7 @@
 //  R4 (Probe 2, Okay 17:46/17:48) Achsbreite 2,5–3,6 m; Mauerstück (B) nur, wo ein Rest nicht teilbar ist (neben B liegt keine weitere B-Achse, B unter 2,5 m);
 //     Wände unter 2,5 m: eine Achse B; vorgemerkte Haustür (H) an schmalen Ladenhäusern auch auf einem Mauerstück ab 2,2 m (Türfeld 1,6 m + Mauer 2 × 0,3 m)
 //  R5 Geschosse: 1 Erdgeschoss + (stock − 1) Obergeschosse; Erdgeschoss mindestens 2,6 m (Tür 2,4 m), Obergeschoss mindestens 2,4 m
+//  R6 (ab 07.12.: Grundteile) jedes Bild gehört zum Satz der Bauart (D.rasterErlaubt aus art/spiel/grundteile/grundteile.json); ohne Tabelle wie bisher:
 //  R6 Bilder (Schlüssel r_*) nur an Körpern der Bauart altbau/mitte innerhalb der Probestellen; außerhalb der Probe kein Raster (Probe-Modus)
 //  R7 Hauptspieldatei unverändert (sha1, wenn --haupt angegeben)
 //  R9  Erdgeschoss-Zonen: Fensterachsen (F) haben einen Sockel von mindestens 0,9 m unter der Öffnung und ein Gesims darüber
@@ -29,7 +30,7 @@ if (!datei) { console.log('Aufruf: node k3-raster-welt.cjs <spieldatei> [--haupt
   const ok = (n, b, t) => { E[n] = E[n] || []; if (!b) E[n].push(t); };
   await p.goto('file://' + datei + '?uhr=11' + (GZ ? '&rv=O' : ''));
   await p.waitForFunction('window.__fertig||window.__fehler', null, { timeout: 240000 });
-  const R = await p.evaluate(() => window.__raster ? { k: window.__raster.koerper, modus: window.__raster.modus, n: window.__raster.koerper.length } : null);
+  const R = await p.evaluate(() => window.__raster ? { k: window.__raster.koerper, modus: window.__raster.modus, n: window.__raster.koerper.length, erl: (typeof D !== 'undefined' && D.rasterErlaubt) || null } : null);
   ok('R0', !!R && R.n > 0, 'keine Raster-Schicht (window.__raster fehlt oder leer)');
   if (R && R.n) {
     const schub = GEGEN ? 4 : 0, d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
@@ -66,7 +67,7 @@ if (!datei) { console.log('Aufruf: node k3-raster-welt.cjs <spieldatei> [--haupt
           ok('R11', a.r === 'E' && Math.abs(a.b - 0.5) < 0.01, k.nr + ' Wand ' + w.i + ': an der Ecke ' + a.r + ' ' + a.b.toFixed(2) + ' m statt Eckpfeiler 0,5 m');
         }
         for (const a of w.achsen) {                                                // R13
-          if (!((a.r === 'T' && !/^ri_/.test(a.key)) || a.r === 'H' || a.r === 'D')) continue; nTf++;
+          if (!(((a.r === 'T' || a.r === 'H') && /^rp_/.test(a.key)) || a.r === 'D')) continue; nTf++;
           const lo = a.r === 'D' ? 2.2 : 1.4, hi = a.r === 'D' ? 3.3 : 1.8;
           ok('R13', a.tb >= lo - 1e-6 && a.tb <= hi + 1e-6 && (a.b - a.tb) / 2 >= 0.3 - 1e-6 && a.st > 0.05, k.nr + ' Wand ' + w.i + ': ' + a.r + '-Feld ' + (a.tb || 0).toFixed(2) + ' m in Achse ' + a.b.toFixed(2) + ' m, Sturz ' + (a.st || 0).toFixed(2) + ' m');
         }
@@ -75,8 +76,9 @@ if (!datei) { console.log('Aufruf: node k3-raster-welt.cjs <spieldatei> [--haupt
       const nurDf = k.waende.length && k.waende.every(w => w.art === 'durchfahrt');
       if (nurDf) {} else if (k.teil === 'og') { ok('R5', k.geschosse === k.stock - 1 && k.eg >= 2.4 - 1e-6 && k.waende.every(w => w.achsen.every(a => a.r === 'F' || a.r === 'B' || a.r === 'E')), k.nr + ': über der Durchfahrt ' + k.geschosse + '/' + (k.stock - 1) + ' Geschosse, Rollen ' + k.waende.map(w => w.achsen.map(a => a.r).join('')).join('|')); }
       else ok('R5', k.geschosse === k.stock && k.eg >= 2.6 - 1e-6 && (k.stock < 2 || k.og >= 2.4 - 1e-6), k.nr + ': Geschosse ' + k.geschosse + '/' + k.stock + ', EG ' + k.eg.toFixed(2) + ', OG ' + (k.og || 0).toFixed(2));
-      const bild = ach.some(a => /^ri_/.test(a.key)) || k.waende.some(w => w.og.some(q => /^ri_/.test(q)));
-      ok('R6', !bild || (/^(altbau|mitte)$/.test(k.art) && k.probe), k.nr + ': Bild an ' + k.art + (k.probe ? '' : ' außerhalb der Probe'));
+      const bilder = [...new Set(ach.map(a => a.key).concat(...k.waende.map(w => w.og)).filter(q => q && !/^rp_/.test(q)))];
+      if (R.erl) { const er = new Set((R.erl[k.art] || []).concat(R.erl['*'] || [])); for (const q of bilder) ok('R6', er.has(q), k.nr + ': Bild ' + q + ' an Bauart ' + k.art); }
+      else ok('R6', !bilder.length || (/^(altbau|mitte)$/.test(k.art) && k.probe), k.nr + ': Bild an ' + k.art + (k.probe ? '' : ' außerhalb der Probe'));
       if (R.modus === 'probe') ok('R6', k.probe, k.nr + ': Raster außerhalb der Probestellen');
     }
     for (const [n, H] of Object.entries(hs)) if (H.str) ok('R10', H.tuer > 0, 'Haus ' + n + ': Straßenwand, aber keine Haustür (T/H)');

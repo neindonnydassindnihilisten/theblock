@@ -1767,9 +1767,14 @@ if _SR and os.environ.get('SPIEL_KIT') == '1':
     _RARTEN = ('altbau', 'kern', 'mitte', 'einfach', 'platte', 'hinterhaus', 'halle', 'schuppen')   # Häuser; ohne Geländer, Mauern, Stationsdächer, Buden, Sonderbauten
     _RKEYS = ['rp_og', 'rp_fenster', 'rp_tuer', 'rp_laden', 'rp_schau', 'rp_durch', 'rp_blind', 'rp_sockel'] + ['ri_og%d' % _q for _q in range(8)] + ['ri_tuer', 'ri_kiosk_l', 'ri_kiosk_r', 'ri_wand', 'rp_gesims', 'rp_dfwand', 'rp_decke', 'rp_haus']
     _rurl = lambda pf: ('data:image/webp;base64,' if pf.endswith('.webp') else 'data:image/png;base64,') + _rb64.b64encode(open(pf, 'rb').read()).decode()
+    _GTJ = json.load(open('art/spiel/grundteile/grundteile.json')) if os.path.exists('art/spiel/grundteile/grundteile.json') and os.environ.get('SPIEL_GRUNDTEILE', '1') == '1' else None   # Grundteile (tools/karte3/grundteile.py, Nacht 07.12.)
+    if _GTJ: _RKEYS += [_q for _q in _GTJ['felder'] if not _q.startswith('b_')]
+    _GSATZ = {_a: _GTJ['saetze'][_n] for _n in (_GTJ['saetze'] if _GTJ else {}) for _a in _GTJ['saetze'][_n]['arten']}
+    import zlib as _rz32
     _RHK = {}
     _RHJ = json.load(open('art/karte3/stadt-haeuser/haeuser.json'))
     for _k in _RHJ['koerper']: _RHK[(_k.get('haus'), json.dumps(_k['p']))] = _k
+    _RHKL = {_l: True for _k in _RHJ['koerper'] if _k.get('laden_leer') for _l in (_k.get('laeden') or [_k.get('laden')]) if _l}   # leerstehende Läden (Hausdaten)
     _RWL = {_l['id']: _l for _l in D['k3w']['laeden']} if D.get('k3w') else {_l['id']: _l for _l in json.load(open('art/karte3/wirtschaft.json'))['laeden']}
     _RTU = json.load(open('art/karte3/stadt-haeuser/tueren-spiel.json'))['haeuser'] if os.path.exists('art/karte3/stadt-haeuser/tueren-spiel.json') else {}
     _RSTR = _rprep(_RMP([_RPo(_r[0], _r[1:]) for _r in json.load(open('art/karte3/geo/stand-l2.json'))['strassenraum']]).buffer(0))
@@ -1952,22 +1957,32 @@ if _SR and os.environ.get('SPIEL_KIT') == '1':
             if s > 1 and (eg < 2.6 or (_hh['h'] - eg) / (s - 1) < 2.4): eg = _hh['h'] / s
             _hh['eg'] = round(eg, 3); egk = []; ogk = []
             kiosk = {a: _RWL.get(_lid, {}).get('art') == 'kiosk' for a, _lid in w['L']}
+            GS = _GSATZ.get(_k['art']) if (_GTJ and (_SR != 'probe' or _hp)) else None    # Grundteile je Bauart-Satz; ohne Satz Platzhalter (Hallen, Schuppen)
+            if bild and not GS: GS = dict(F=['ri_og4', 'ri_og5', 'ri_og6', 'ri_og7'], T=['ri_tuer'], B=['ri_wand'], E=['ri_wand'], og=[['ri_og%d' % q for q in range(8)]], og_wand=['ri_wand'])
+            hv = _rz32.crc32(str(_haus).encode()); og_n = hv % len(GS['og']) if GS else 0
+            def _ladennr(lid): return _rz32.crc32(str(lid).encode()) % 3
             for a, r in enumerate(w['rol']):
-                if r == 'L': key = 'ri_kiosk_r' if bild and kiosk.get(a) and w['S'].get(a) == (a - 1 if not w['flip'] else a + 1) else 'rp_laden'
+                lid = next((l_ for x, l_ in w['L'] if x == a), None)
+                if r == 'L':
+                    if kiosk.get(a) and (bild or GS) and w['S'].get(a) == (a - 1 if not w['flip'] else a + 1): key = 'ri_kiosk_r'
+                    elif _GTJ and (bild or GS or _SR == 'stadt'): key = (_GTJ['laeden']['L_leer'][0] if _RWL.get(lid, {}).get('leer') or _RHKL.get(lid) else _GTJ['laeden']['L'][_ladennr(lid)])
+                    else: key = 'rp_laden'
                 elif r == 'S':
-                    la = next((x for x, y in w['S'].items() if y == a), None)
-                    key = 'ri_kiosk_l' if bild and la is not None and kiosk.get(la) and a == (la - 1 if not w['flip'] else la + 1) else 'rp_schau'
-                elif r == 'T': key = 'ri_tuer' if bild else 'rp_tuer'
+                    la = next((x for x, y in w['S'].items() if y == a), None); llid = next((l_ for x, l_ in w['L'] if x == la), None)
+                    if (bild or GS) and la is not None and kiosk.get(la) and a == (la - 1 if not w['flip'] else la + 1): key = 'ri_kiosk_l'
+                    elif _GTJ and llid is not None and (bild or GS or _SR == 'stadt'): key = (_GTJ['laeden']['S_leer'][0] if _RWL.get(llid, {}).get('leer') or _RHKL.get(llid) else _GTJ['laeden']['S'][_ladennr(llid)])
+                    else: key = 'rp_schau'
+                elif r == 'T': key = GS['T'][0] if GS and GS.get('T') else 'rp_tuer'
                 elif r == 'H': key = 'rp_haus'
                 elif r == 'D': key = 'rp_durch'
-                elif r in ('B', 'E'): key = 'ri_wand' if bild else 'rp_blind'
-                else: key = 'ri_og%d' % (4 + a % 4) if bild else 'rp_fenster'
+                elif r in ('B', 'E'): key = (GS['B'][0] if GS.get('B') else GS['og_wand'][og_n % len(GS['og_wand'])]) if GS else 'rp_blind'
+                else: key = (GS['F'][a % len(GS['F'])] if GS.get('F') else GS['og'][og_n][4 + a % 4]) if GS else 'rp_fenster'
                 egk.append(_RKEYS.index(key))
-                ogk.append([_RKEYS.index(('ri_wand' if r in ('B', 'E') else 'ri_og%d' % ((a % 4) + 4 * (f % 2))) if bild else ('rp_blind' if r in ('B', 'E') else 'rp_og')) for f in range(1, s)])
+                ogk.append([_RKEYS.index((GS['og_wand'][og_n % len(GS['og_wand'])] if r in ('B', 'E') else GS['og'][og_n][(a % 4) + 4 * (f % 2)]) if GS else ('rp_blind' if r in ('B', 'E') else 'rp_og')) for f in range(1, s)])
             if oben_:
                 ns = max(1, s - 1); egk = [o[0] if o else e_ for o, e_ in zip(ogk, egk)]; ogk = [(o + o[-1:])[1:ns] if o else [] for o in ogk]
                 w['rol'] = [r if r in ('B', 'E') else 'F' for r in w['rol']]
-            _hh.setdefault('rs', {})[str(_j)] = [w['flip'], ''.join(w['rol']), egk, ogk, w['cuts'], w['art'], w['ecken'], w['eckladen'], _RKEYS.index('ri_wand' if bild else 'rp_blind')] + ([1, max(1, s - 1)] if oben_ else [])
+            _hh.setdefault('rs', {})[str(_j)] = [w['flip'], ''.join(w['rol']), egk, ogk, w['cuts'], w['art'], w['ecken'], w['eckladen'], _RKEYS.index((GS['og_wand'][og_n % len(GS['og_wand'])]) if GS else 'rp_blind')] + ([1, max(1, s - 1)] if oben_ else [])
             _rz['waende'] += 1; _rz['achsen'] += w['n']
             _pk(_i)
         for _i, v in _rpk.items(): D['rasterPruef'][str(v['nr'])] = v; _rz['koerper'] += 1
@@ -1986,8 +2001,13 @@ if _SR and os.environ.get('SPIEL_KIT') == '1':
         _q['sturz'] = 1
     D['rasterZonen'] = _RZON; D['rasterVariante'] = 'A'; D['rasterWandart'] = _rart
     D['rasterKeys'] = _RKEYS; D['rasterModus'] = _SR
+    if _GTJ:
+        D['rasterVoll'] = {_q: _v['voll'] for _q, _v in _GTJ['felder'].items() if _v.get('voll')}
+        _ri = ['ri_kiosk_l', 'ri_kiosk_r'] + _GTJ['laeden']['L'] + _GTJ['laeden']['S'] + _GTJ['laeden']['L_leer'] + _GTJ['laeden']['S_leer']
+        D['rasterErlaubt'] = {_a: sorted(set(_ri + [_q for _r in ('F', 'T', 'H', 'B', 'E') for _q in _GSATZ[_a].get(_r, [])] + [_q for _l in _GSATZ[_a]['og'] for _q in _l] + _GSATZ[_a]['og_wand'])) for _a in _GSATZ}
+        D['rasterErlaubt']['*'] = _ri
     for _q in _RKEYS:
-        D['kit'][_q] = _rurl('art/spiel/raster/' + (('p_' + _q[3:] + '.png') if _q.startswith('rp_') else (_q[3:] + '.webp')))
+        D['kit'][_q] = _rurl(('art/spiel/raster/' + (('p_' + _q[3:] + '.png') if _q.startswith('rp_') else (_q[3:] + '.webp'))) if _q[:3] in ('rp_', 'ri_') else 'art/spiel/grundteile/' + _GTJ['felder'][_q]['datei'])
     if _SR == 'probe':                                                               # Sprungpunkte „Test: Raster – …“ (Neu zum Testen); die Spiel-Orte rücken in eine eigene Gruppe
         for _o in D['orte']:
             if _o.get('k') == 'Neu zum Testen': _o['k'] = 'Spielfassung (Orte)'; _o['neu'] = 0
@@ -2112,11 +2132,11 @@ if os.environ.get('SPIEL') == '1':
                  "for(let a=0;a<n;a++){const x0=A[0]+dx*cu[a],z0=A[1]+dz*cu[a],x1=A[0]+dx*cu[a+1],z1=A[1]+dz*cu[a+1],r=rol[a],key=RK[egk[a]];"
                  "if(r==='W'){quad(key,x0,z0,x1,z1,Math.min(h.u,base),base+h.h);if(W)W.achsen.push({c:[(x0+x1)/2,(z0+z1)/2],b:cu[a+1]-cu[a],r:r,key:key,so:0,ge:0});continue}"
                  "if(h.u<base-.01)quad('rp_sockel',x0,z0,x1,z1,h.u,base);"
-                 "const voll=oben||key.slice(0,5)==='ri_ki'||key==='ri_tuer',z=RZ[r]||[0,0],ge=voll?0:Math.min(z[1],eg*.2),so=voll?0:(z[0]>=.9?Math.max(.9,Math.min(z[0],eg-ge-1.6)):z[0]);"
+                 "const vb=(D.rasterVoll||{})[key],voll=oben||!!vb||key.slice(0,5)==='ri_ki'||key==='ri_tuer',z=RZ[r]||[0,0],ge=vb&&!oben?vb[1]*eg:(voll?0:Math.min(z[1],eg*.2)),so=vb&&!oben?vb[0]*eg:(voll?0:(z[0]>=.9?Math.max(.9,Math.min(z[0],eg-ge-1.6)):z[0]));"
                  "let tb=0,st=0;if((r==='T'||r==='H'||r==='D')&&!voll){const b=cu[a+1]-cu[a],wk=RK[e[8]],sf=(RZ.F||[0])[0]||0;tb=r==='D'?Math.min(3.3,Math.max(2.2,b-.6)):1.6;const th=Math.min(r==='D'?3.2:2.7,eg-ge-.3),m=(b-tb)/2,"
                  "xa=x0+dx*m,za=z0+dz*m,xb=x1-dx*m,zb=z1-dz*m,top=base+eg-ge;st=top-base-th;"
                  "if(sf>0){quad('rp_sockel',x0,z0,xa,za,base,base+sf);quad('rp_sockel',xb,zb,x1,z1,base,base+sf)}quad(wk,x0,z0,xa,za,base+sf,top);quad(wk,xb,zb,x1,z1,base+sf,top);quad(key,xa,za,xb,zb,base,base+th);quad(wk,xa,za,xb,zb,base+th,top)}"
-                 "else{if(so>0)quad('rp_sockel',x0,z0,x1,z1,base,base+so);quad(key,x0,z0,x1,z1,base+so,base+eg-ge)}if(ge>0)quad('rp_gesims',x0,z0,x1,z1,base+eg-ge,base+eg);"
+                 "else if(vb&&!oben)quad(key,x0,z0,x1,z1,base,base+eg);else{if(so>0)quad('rp_sockel',x0,z0,x1,z1,base,base+so);quad(key,x0,z0,x1,z1,base+so,base+eg-ge)}if(ge>0&&!(vb&&!oben))quad('rp_gesims',x0,z0,x1,z1,base+eg-ge,base+eg);"
                  "for(let j=1;j<s;j++){const y0=base+eg+(j-1)*og;quad(RK[ogk[a][j-1]],x0,z0,x1,z1,y0,y0+og);if(W)W.og.push(RK[ogk[a][j-1]])}"
                  "if(W)W.achsen.push({c:[(x0+x1)/2,(z0+z1)/2],b:cu[a+1]-cu[a],r:r,key:key,so:so,ge:ge,tb:tb,st:st})}return true};")
         _RUS = "if(KIT&&h.us){const cu_=[.8*ton,.8*ton,.8*ton];for(const q of d)gv('rp_decke',q[0],h.u,q[1],q[0],q[1],cu_);RR().decken.push({nr:h.nr,y:h.u});for(const q of (h.st||[])){const k_=D.rasterKeys[q[6]];gv(k_,q[0],q[4],q[1],0,6,cu_);gv(k_,q[2],q[4],q[3],6,6,cu_);gv(k_,q[2],q[5],q[3],6,0,cu_);gv(k_,q[0],q[4],q[1],0,6,cu_);gv(k_,q[2],q[5],q[3],6,0,cu_);gv(k_,q[0],q[5],q[1],0,0,cu_);RR().sturz.push({nr:h.nr})}}"
