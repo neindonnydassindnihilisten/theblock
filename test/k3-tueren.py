@@ -65,7 +65,8 @@ for haus, KK in H.items():
         if any(math.dist(p, LT[l]) <= 0.5 for l in LT if l in lt or math.dist(p, LT[l]) <= 0.5): continue
         dw = min(((TU._nah(p, w['A'], w['B']), w) for w in W), key=lambda z: z[0][0])
         if dw[0][0] > 1.5 or dw[1]['l'] - dw[1]['e0'] - dw[1]['e1'] < 2 * TU.HT: continue
-        ok('U6', any(math.dist(p, q) <= TU.ECK + TU.HT + 0.05 for q in T), haus + ': Haustür der Karte %s fehlt (auch nicht bis 1,6 m daneben)' % (p,))
+        w_ = dw[1]; tm = dw[0][1] * w_['l']                                          # entlang der Wand messen (die Tür der Karte liegt bis 1,5 m neben der Wand)
+        ok('U6', any(TU._nah(q, w_['A'], w_['B'])[0] <= 0.05 and abs(TU._nah(q, w_['A'], w_['B'])[1] * w_['l'] - tm) <= TU.ECK + TU.HT + 0.05 for q in T), haus + ': Haustür der Karte %s fehlt (auch nicht bis 1,6 m daneben auf ihrer Wand)' % (p,))
 print('Haustüren: %d Häuser an der Straße, %d Haustüren, %d Ladentüren verschoben, %d Wände voller Läden (U4 ausgenommen)' % (n_str, n_t, len(R['laeden']), n_lang))
 rot = 0
 for n, e in E.items():

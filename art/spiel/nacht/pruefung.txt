@@ -53,3 +53,5 @@ VERKEHR MOTOR: FEHLER ["Test: Verkehr B – Festnahme mit Streifenwagen: kaum Au
 --- Ladetest
 LADETEST: ok
 --- SF5 Gegencheck (03:40): an der gesicherten Spielfassung von gestern (dist/der-block-spiel.html, ohne die Arbeit dieser Nacht) zweimal gelaufen: einmal SF5 ROT, einmal ok; an der neuen Datei zweimal ok – SF5 schwankt schon vorher (Zeitverhalten des Tests, F85)
+
+--- Nachtrag 03:20 – Haustüren T1b/T4 (tueren.py): U1 nur noch G343 (Straßenwand 2,8 m zwischen zwei Ecken, kein Platz für 2,2 m Türachse), U6 ok (Messung jetzt entlang der Wand); Raster R0–R13 ok, Ladetest ok, Zugänge ok nach Neubau

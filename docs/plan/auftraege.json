@@ -37859,7 +37859,7 @@
      "nr": 2,
      "text": "Türen als System: echte Haustüren aus Regeln statt Merker",
      "status": "teilweise",
-     "fehlt": "tueren.py baut 3 237 Haustüren (U2–U5 grün); U1: 3 schmale Ladenhäuser ohne Haustür, U6: 1 Tür der Karte nicht übernommen – nicht geflickt, Entscheidung offen"
+     "fehlt": "tueren.py baut 3 239 Haustüren (U2–U6 grün); U1: ein Eckhaus (G343, 2,8 m Front zwischen zwei Ecken) ohne Platz für eine Haustür – Entscheidung offen"
     },
     {
      "nr": 3,

@@ -14,7 +14,8 @@
 #   T2 Liegt die Haustür auf einer Ladentür (oder fehlt sie), kommt die Haustür neben den Laden: Türachse 2,2 m (Feld 1,6 m + Mauer 2 × 0,3 m)
 #      neben der Ladenachse 3,0 m, beide frei von Eckpfeilern (0,5 m) und anderen Türen. Passt das nicht, rückt die Ladentür bis 1,5 m zur Seite.
 #   T3 An einer Straßenwand über 25 m liegt kein Stück über 25 m ohne Haustür.
-#   T4 Ein Haus an der Straße ohne Laden und ohne Haustür bekommt eine in der Mitte seiner längsten Straßenwand.
+#   T1b Stößt eine Tür der Karte an einen Laden, rückt sie auf die nächste freie Stelle bis 1,6 m daneben.
+#   T4 Ein Haus an der Straße ohne Haustür bekommt eine in der Mitte seiner längsten Straßenwand, die eine Tür trägt (Eckhaus: auch die Seitenstraße).
 # Aufruf: python3 tools/karte3/tueren.py [--aus <datei>]
 import json, math, sys, os
 from shapely.geometry import Point, Polygon, MultiPolygon
@@ -87,8 +88,13 @@ def plane(koerper, laeden, strasse):
             if lo > hi: continue                                                        # Wand zu kurz für Eckpfeiler und Türachse: Tür kommt nach T2/T4
             t = min(max(r[2], lo), hi)                                                  # Tür an der Hausecke rückt hinter den Eckpfeiler (höchstens 1,6 m)
             if t != r[2]: st['geklemmt'] = st.get('geklemmt', 0) + 1
-            if not any(abs(t - q) < 0.05 for q in r[1]['T']) and _frei(t, HT, [(q - HT, q + HT) for q in r[1]['T']] + [(q - HL, q + HL) for q, _ in r[1]['L']], r[1]):
-                r[1]['T'].append(t); eigene = True; st['behalten'] += 1
+            bel = [(q - HT, q + HT) for q in r[1]['T']] + [(q - HL, q + HL) for q, _ in r[1]['L']]
+            if any(abs(t - q) < 0.05 for q in r[1]['T']): continue
+            if not _frei(t, HT, bel, r[1]):                                             # Tür stößt an einen Laden: nächste freie Stelle bis 1,6 m daneben (T1b)
+                t = next((t + d for d in sorted([x * 0.05 for x in range(-32, 33)], key=abs) if lo <= t + d <= hi and _frei(t + d, HT, bel, r[1])), None)
+                if t is None: continue
+                st['daneben'] = st.get('daneben', 0) + 1
+            r[1]['T'].append(t); eigene = True; st['behalten'] += 1
         def belegt(w, ohne=None):
             return [(t - HL, t + HL) for t, lid in w['L'] if lid != ohne] + [(t - HT, t + HT) for t in w['T']]
         if not eigene and sl:                                                           # T2
@@ -120,10 +126,11 @@ def plane(koerper, laeden, strasse):
                 t = next((t for t in kand if lang[1] < t < lang[2] and t - lang[1] <= ABST and _frei(t, HT, belegt(w), w)), None)
                 if t is None: break
                 w['T'].append(t); st['lang'] += 1; eigene = True
-        if not eigene and not any(w['T'] for w in W):                                   # T4
-            w = max(W, key=lambda w: w['l']); m = w['l'] / 2
-            t = next((t for t in sorted([m + x * 0.25 for x in range(-40, 41)], key=lambda t: abs(t - m)) if _frei(t, HT, belegt(w), w)), None)
-            if t is not None: w['T'].append(t); st['mitte'] += 1
+        if not eigene and not any(w['T'] for w in W):                                   # T4: Mitte der längsten Straßenwand, die eine Tür trägt (Eckhaus: auch die Seitenstraße)
+            for w in sorted(W, key=lambda w: -w['l']):
+                m = w['l'] / 2
+                t = next((t for t in sorted([m + x * 0.05 for x in range(-200, 201)], key=lambda t: abs(t - m)) if _frei(t, HT, belegt(w), w)), None)
+                if t is not None: w['T'].append(t); st['mitte'] += 1; break
         pts = []
         for w in W:
             for t in w['T']:

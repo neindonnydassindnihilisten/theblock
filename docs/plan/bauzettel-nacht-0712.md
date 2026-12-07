@@ -10,7 +10,7 @@
 | Strang | Was | Prüfung | Abschalten |
 |---|---|---|---|
 | Raster in der ganzen Stadt | 4 103 Körper, 31 490 Achsen, 2,50–3,60 m; Obergeschoss über der Durchfahrt ohne eigenes Erdgeschoss (Befund des Trockenlaufs: 37 Körper hatten 2,4 m hohe Geschosse) | `test/k3-raster-welt.cjs` R0–R13 grün, Gegenproben rot | `SPIEL_RASTER` weglassen |
-| Haustüren als System | `tools/karte3/tueren.py` → `art/karte3/stadt-haeuser/tueren-spiel.json`: Regeln T1–T4 (Tür der Karte bleibt; Haustür neben dem Laden, Ladentür rückt dafür bis 1,5 m; Straßenwand über 25 m bekommt weitere Türen; Haus ohne Tür bekommt eine in der Mitte). 3 237 Haustüren an 3 189 Häusern, 45 Ladentüren verschoben (gelten in der Spielfassung auch für Menü, Marken und Taste O) | `test/k3-tueren.py` U1–U6; **offen: U1 3 Häuser ohne Tür (Straßenwände 2,7–5,2 m, kein Platz für Laden und Tür), U6 1 Tür** – nicht geflickt | `tueren-spiel.json` löschen |
+| Haustüren als System | `tools/karte3/tueren.py` → `art/karte3/stadt-haeuser/tueren-spiel.json`: Regeln T1–T4 (Tür der Karte bleibt; Haustür neben dem Laden, Ladentür rückt dafür bis 1,5 m; Straßenwand über 25 m bekommt weitere Türen; Haus ohne Tür bekommt eine in der Mitte). 3 239 Haustüren an 3 189 Häusern, 45 Ladentüren verschoben (gelten in der Spielfassung auch für Menü, Marken und Taste O) | `test/k3-tueren.py` U1–U6; Nachtrag 03:20: Regel T1b (Tür, die an einen Laden stößt, rückt bis 1,6 m) und T4 auch über die Seitenstraße eines Eckhauses; **offen nur noch U1 bei G343** (Straßenwand 2,8 m zwischen zwei Ecken, keine 2,2 m frei) | `tueren-spiel.json` löschen |
 | Grundteile | 6 fal-Bilder im Stil von Versuch 2 (Erdgeschoss Gründerzeit mit Sockel und Hochparterre, Obergeschosse Klinker, Platte, Nachkrieg, Ladenreihe, Böden) + 2 weitere Ladenreihen; `tools/karte3/grundteile.py` schneidet sie zu Feldern; Bausätze je Bauart (Gründerzeit: altbau/mitte/kern, einfach/hinterhaus, platte); Erdgeschoss-Bilder bringen ihre Zonen selbst mit (`voll`) | R6 prüft jedes Bild gegen den Bausatz der Bauart | `SPIEL_GRUNDTEILE=0` |
 | Läden erkennbar | 12 Ladenfronten (Bäcker, Friseur, Gemüse/Eckladen, leer, Kneipe, Bekleidung, Bank/Post, Imbiss, Fleischer, Apotheke/Drogerie, Kaufhalle, Café) nach Ladenart; leerstehende Läden mit zugeklebter Scheibe; Schildbänder leer (Namen sind Design – Frage) | R1/R3 (Ladenachse an der Tür), C4 | mit Grundteilen |
 | Böden | Kopfstein, Gehwegplatten, Asphalt, Hofpflaster aus dem Bodenbild (gespiegelt zu Kacheln), Maßstab nach Steingröße; Flächenarten aus den Kartendaten wie im Auftrag des Kollegen (Bild-Codes 101–110) | `test/k3-zugang-welt.cjs` C1–C5 | `SPIEL_BODEN` weglassen |
@@ -34,7 +34,7 @@
 2. Bilder ansehen: Grundteile, 12 Ladenfronten, Autos, Himmel – passt der Stil? Ost/West-Autos zu nah an echten Modellen?
 3. Ladennamen auf die leeren Schildbänder (Design, Sprüche, Namen: immer fragen).
 4. Haustür nur als Bild im Raster oder auch begehbar (Hausdaten, `tueren-spiel.json` als Quelle)?
-5. Drei schmale Ladenhäuser ohne Haustür (U1): Laden kleiner machen oder so lassen?
+5. Ein schmales Eckhaus ohne Haustür (G343, 2,8 m Front zwischen zwei Ecken): Eckpfeiler dort weglassen oder so lassen?
 6. Die fal-Originale (11 Bilder, Adressen in `art/spiel/grundteile/HERKUNFT.md` und `art/spiel/autos/HERKUNFT.md`) in „Generierte Visuals“ sichern; hier liegt nur die Bildschirmfassung.
 
 ## Quellen
