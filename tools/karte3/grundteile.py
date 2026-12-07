@@ -36,6 +36,13 @@ LADEN = [((15, 230), (230, 322)), ((355, 548), (548, 636)), ((662, 868), (868, 9
 for i, ((s0, s1), (t0, t1)) in enumerate(LADEN):
     schnitt('laden_fronten.png', (s0, 255, s1, 775), 'l_schau%d' % i, voll=[(775 - 672) / 520, 30 / 520])
     schnitt('laden_fronten.png', (t0, 255, t1, 775), 'l_tuer%d' % i, voll=[0.0, 30 / 520])
+# weitere Ladenfronten (Nacht 07.12., Bild 10 und 11; Bildschirmfassung 1040 × 693): je Laden Schaufenster (S) und Tür (L), Erdgeschoss vom Schildband bis zur Sockelunterkante
+for q, (y0, y1, bank), FR in (('laden_fronten2.png', (220, 628, 530), [((20, 180), (180, 258)), ((285, 447), (447, 510)), ((538, 690), (690, 765)), ((862, 1028), (795, 862))]),
+                              ('laden_fronten3.png', (228, 655, 558), [((15, 185), (185, 255)), ((275, 445), (445, 512)), ((530, 700), (700, 768)), ((785, 955), (955, 1030))])):
+    for (s0, s1), (t0, t1) in FR:
+        i = len(LADEN); LADEN.append(None)
+        schnitt(q, (s0, y0, s1, y1), 'l_schau%d' % i, voll=[(y1 - bank) / (y1 - y0), 0.04])
+        schnitt(q, (t0, y0, t1, y1), 'l_tuer%d' % i, voll=[0.0, 0.04])
 # Böden: vier Felder, gespiegelt zu nahtlosen Kacheln (Kante an Kante gleich)
 BOX = {'kopfstein': (12, 12, 422, 422), 'gehweg': (440, 12, 850, 422), 'asphalt': (12, 440, 422, 850), 'hof': (440, 440, 850, 850)}
 for n, b in BOX.items():
@@ -48,6 +55,10 @@ SAETZE = {
     'einfach': dict(arten=['einfach', 'hinterhaus'], og=[['e_og%d' % i for i in range(8)]], og_wand=['e_wand']),
     'platte': dict(arten=['platte'], og=[['p_og%d' % i for i in range(8)]], og_wand=['p_wand']),
 }
-LAEDEN = dict(S=['l_schau%d' % i for i in range(3)], L=['l_tuer%d' % i for i in range(3)], S_leer=['l_schau3'], L_leer=['l_tuer3'])
+_ALLG = [2, 5, 10]                                                                # neutrale Fronten für Arten ohne eigenes Bild (Gemüse, Bekleidung, Kaufhalle)
+ART = {a: n for n, arten in {0: 'baeckerei', 1: 'friseur sonnenstudio', 2: 'eckladen blumen getraenke spaeti', 4: 'kneipe hafenkneipe',
+       5: 'klamotten schuhe troedel uhren optiker buchladen elektro videothek mixtape schuhreparatur', 6: 'bank post reisebuero fahrschule',
+       7: 'imbiss currywurst', 8: 'fleischer', 9: 'apotheke drogerie', 10: 'supermarkt discounter', 11: 'cafe'}.items() for a in arten.split()}
+LAEDEN = dict(S=['l_schau%d' % i for i in range(len(LADEN))], L=['l_tuer%d' % i for i in range(len(LADEN))], S_leer=['l_schau3'], L_leer=['l_tuer3'], art=ART, allg=_ALLG)
 json.dump(dict(felder=F, saetze=SAETZE, laeden=LAEDEN), open(A + 'grundteile.json', 'w'), ensure_ascii=False, indent=1)
 print('Grundteile: %d Felder → %sgrundteile.json' % (len(F), A))

@@ -37806,8 +37806,11 @@
    "id": "2026-12-07-0040-nacht",
    "zeit": "2026-12-07 00:40",
    "eingetragen": "2026-12-07 00:47",
-   "wortlaut": "„Ich hatte keine Zeit mir alles richtig anzuschauen, mache das morgen. Würde solange aber weiter die stränge laufen lassen bis morgen um 11. Woran könnte weiter gearbeitet werden?“ – Auswahl: Bauzettel Türen, Trockenlauf Stadt, Bauzettel Mac-Tests, Bauzettel Leben; dazu (00:41) „Nicht nur das, was ist in der Planung als nächstes festgelegt?“ – Auswahl: Grundteile, Läden erkennbar, Licht und Himmel, „Noch anderes, die ganzen Böden usw. passend zu den Kartendaten“; fal: „Bis 12 Bilder (Vorschlag)“.",
-   "okay": "„Alles. Nicht nur geplant sondern gebaut und getestet. Du darfst frei das Spiel ändern, sofern ein Backup bzw. Backups vom Spiel und den letzten Fassungen existieren. So kannst du so effektiv und effizient die Nacht durcharbeiten und am meisten Ergebnisse erzielen.“ (07.12.2026, 00:40)",
+   "wortlaut": "„Ich hatte keine Zeit mir alles richtig anzuschauen, mache das morgen. Würde solange aber weiter die stränge laufen lassen bis morgen um 11. Woran könnte weiter gearbeitet werden?“ – Auswahl: Bauzettel Türen, Trockenlauf Stadt, Bauzettel Mac-Tests, Bauzettel Leben; dazu (00:41) „Nicht nur das, was ist in der Planung als nächstes festgelegt?“ – Auswahl: Grundteile, Läden erkennbar, Licht und Himmel, „Noch anderes, die ganzen Böden usw. passend zu den Kartendaten“; fal: „Bis 12 Bilder (Vorschlag)“. – Freigabe 00:40 (Auswahl „Darf ich gleich bauen?“, eigene Antwort): „Alles. Nicht nur geplant sondern gebaut und getestet. Du darfst frei das Spiel ändern, sofern ein Backup bzw. Backups vom Spiel und den letzten Fassungen existieren. So kannst du so effektiv und effizient die Nacht durcharbeiten und am meisten Ergebnisse erzielen.“",
+   "okay": {
+    "wortlaut": "Alles. Nicht nur geplant sondern gebaut und getestet. Du darfst frei das Spiel ändern, sofern ein Backup bzw. Backups vom Spiel und den letzten Fassungen existieren. So kannst du so effektiv und effizient die Nacht durcharbeiten und am meisten Ergebnisse erzielen.",
+    "zeit": "2026-12-07 00:40"
+   },
    "system": "weltkit",
    "schritt": "haeuser",
    "gelesen": {
@@ -37837,45 +37840,112 @@
     {
      "nr": 1,
      "text": "Raster in der ganzen Stadt (Trockenlauf): bauen, R0–R13 stadtweit",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/spiel/nacht/pruefung.txt",
+       "enthaelt": [
+        "R4 ok",
+        "R12 ok",
+        "R13 ok",
+        "R7 ok",
+        "GEGENPROBE: R1 und R2 schlagen an"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
      "text": "Türen als System: echte Haustüren aus Regeln statt Merker",
-     "status": "offen"
+     "status": "teilweise",
+     "fehlt": "tueren.py baut 3 237 Haustüren (U2–U5 grün); U1: 3 schmale Ladenhäuser ohne Haustür, U6: 1 Tür der Karte nicht übernommen – nicht geflickt, Entscheidung offen"
     },
     {
      "nr": 3,
      "text": "Grundteile: neue Bilder (≤12) im Stil von Versuch 2, eingebaut",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/spiel/nacht/pruefung.txt",
+       "enthaelt": [
+        "R6 ok",
+        "LADETEST: ok"
+       ]
+      }
+     ]
     },
     {
      "nr": 4,
      "text": "Böden passend zu den Kartendaten; Licht und Himmel",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/spiel/nacht/pruefung.txt",
+       "enthaelt": [
+        "C1 ok",
+        "C2 ok",
+        "C4 ok"
+       ]
+      }
+     ]
     },
     {
      "nr": 5,
      "text": "Leben: Autos und Leute in der Spielfassung sichtbar",
-     "status": "offen"
+     "status": "teilweise",
+     "fehlt": "Autos als Bild (AB1–AB4 grün); Fußgänger bleiben die abgetönte Spielfigur; Verkehr-Motor-Test: eine Stelle mit 2 statt 3 Autos (Befund von vorher)"
     },
     {
      "nr": 6,
      "text": "Mac-Tests: Dateigröße und Test-Brücke",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-nacht-0712.md",
+       "enthaelt": [
+        "Apple M5",
+        "Test-Brücke"
+       ]
+      }
+     ]
     },
     {
      "nr": 7,
      "text": "Läden erkennbar",
-     "status": "offen"
+     "status": "teilweise",
+     "fehlt": "12 Ladenfronten nach Ladenart; Schildbänder ohne Namen (Design-Frage); Stil nicht abgenommen"
     },
     {
      "nr": 8,
      "text": "Übersicht für 11 Uhr mit Rückweg",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-nacht-0712.md",
+       "enthaelt": [
+        "Was offen ist",
+        "claude/sicherung-2026-12-07"
+       ]
+      }
+     ]
     }
    ],
-   "status": "in Arbeit"
+   "status": "teilweise",
+   "fehlt": "Probe-Okay zum Raster und Abnahme der Bilder durch den Projektinhaber; U1/U6 Haustüren; Ladennamen",
+   "lieferung": true,
+   "vorab": {
+    "f1": "Daten: haeuser.json (Körper mit tuer, laeden, teil), wirtschaft.json (Läden mit tuer, art), stand-l2.json (Straßenraum); Spielfassung baut mit welt3.py SPIEL_*; Raster aus Probe 3 (Auftrag 2026-12-06-1638-raster).",
+    "f2": "Annahmen je Strang im Bericht (Abschnitt Annahmen), an den Daten geprüft: 3 189 Häuser mit Straßenwand, 435 Haustüren auf Ladentüren, D.autos im Motor belegt.",
+    "f3": "Ursachen statt Stellen: Haustüren fehlten wegen Tür = Ladentür in den Daten → Regelwerk tueren.py; Erdgeschoss-Bilder bringen eigene Zonen mit (Feld voll); Autos als Atlas statt Farbe.",
+    "f4": "Gemessen mit k3-raster-welt.cjs (R0–R13), k3-tueren.py (U1–U6), k3-autos-bild.cjs (AB1–AB4), k3-zugang-welt.cjs (C1–C5), SF/UI/Ladetest, Verkehr-Motor; je mit Gegenprobe; Ausgangswerte im Trockenlauf.",
+    "f5": "Bilder: art/spiel/nacht/nacht-blatt.jpg, bilder-der-nacht.jpg, Raster-Stadt-Blätter; der Projektinhaber sieht sie morgen ab 11 Uhr.",
+    "f6": "Kleinster Schritt je Strang einzeln abschaltbar (SPIEL_RASTER, SPIEL_GRUNDTEILE=0, SPIEL_BODEN, ?autobild=0, SPIEL_BRUECKE=0); Hauptspieldatei, Kerne und Kartendaten unverändert; Sicherung claude/sicherung-2026-12-07."
+   }
   }
  ]
 }

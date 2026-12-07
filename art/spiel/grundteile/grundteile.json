@@ -165,6 +165,118 @@
     0.057692307692307696
    ]
   },
+  "l_schau4": {
+   "datei": "l_schau4.webp",
+   "voll": [
+    0.24019607843137256,
+    0.04
+   ]
+  },
+  "l_tuer4": {
+   "datei": "l_tuer4.webp",
+   "voll": [
+    0.0,
+    0.04
+   ]
+  },
+  "l_schau5": {
+   "datei": "l_schau5.webp",
+   "voll": [
+    0.24019607843137256,
+    0.04
+   ]
+  },
+  "l_tuer5": {
+   "datei": "l_tuer5.webp",
+   "voll": [
+    0.0,
+    0.04
+   ]
+  },
+  "l_schau6": {
+   "datei": "l_schau6.webp",
+   "voll": [
+    0.24019607843137256,
+    0.04
+   ]
+  },
+  "l_tuer6": {
+   "datei": "l_tuer6.webp",
+   "voll": [
+    0.0,
+    0.04
+   ]
+  },
+  "l_schau7": {
+   "datei": "l_schau7.webp",
+   "voll": [
+    0.24019607843137256,
+    0.04
+   ]
+  },
+  "l_tuer7": {
+   "datei": "l_tuer7.webp",
+   "voll": [
+    0.0,
+    0.04
+   ]
+  },
+  "l_schau8": {
+   "datei": "l_schau8.webp",
+   "voll": [
+    0.22716627634660422,
+    0.04
+   ]
+  },
+  "l_tuer8": {
+   "datei": "l_tuer8.webp",
+   "voll": [
+    0.0,
+    0.04
+   ]
+  },
+  "l_schau9": {
+   "datei": "l_schau9.webp",
+   "voll": [
+    0.22716627634660422,
+    0.04
+   ]
+  },
+  "l_tuer9": {
+   "datei": "l_tuer9.webp",
+   "voll": [
+    0.0,
+    0.04
+   ]
+  },
+  "l_schau10": {
+   "datei": "l_schau10.webp",
+   "voll": [
+    0.22716627634660422,
+    0.04
+   ]
+  },
+  "l_tuer10": {
+   "datei": "l_tuer10.webp",
+   "voll": [
+    0.0,
+    0.04
+   ]
+  },
+  "l_schau11": {
+   "datei": "l_schau11.webp",
+   "voll": [
+    0.22716627634660422,
+    0.04
+   ]
+  },
+  "l_tuer11": {
+   "datei": "l_tuer11.webp",
+   "voll": [
+    0.0,
+    0.04
+   ]
+  },
   "b_kopfstein": {
    "datei": "b_kopfstein.webp"
   },
@@ -274,18 +386,74 @@
   "S": [
    "l_schau0",
    "l_schau1",
-   "l_schau2"
+   "l_schau2",
+   "l_schau3",
+   "l_schau4",
+   "l_schau5",
+   "l_schau6",
+   "l_schau7",
+   "l_schau8",
+   "l_schau9",
+   "l_schau10",
+   "l_schau11"
   ],
   "L": [
    "l_tuer0",
    "l_tuer1",
-   "l_tuer2"
+   "l_tuer2",
+   "l_tuer3",
+   "l_tuer4",
+   "l_tuer5",
+   "l_tuer6",
+   "l_tuer7",
+   "l_tuer8",
+   "l_tuer9",
+   "l_tuer10",
+   "l_tuer11"
   ],
   "S_leer": [
    "l_schau3"
   ],
   "L_leer": [
    "l_tuer3"
+  ],
+  "art": {
+   "baeckerei": 0,
+   "friseur": 1,
+   "sonnenstudio": 1,
+   "eckladen": 2,
+   "blumen": 2,
+   "getraenke": 2,
+   "spaeti": 2,
+   "kneipe": 4,
+   "hafenkneipe": 4,
+   "klamotten": 5,
+   "schuhe": 5,
+   "troedel": 5,
+   "uhren": 5,
+   "optiker": 5,
+   "buchladen": 5,
+   "elektro": 5,
+   "videothek": 5,
+   "mixtape": 5,
+   "schuhreparatur": 5,
+   "bank": 6,
+   "post": 6,
+   "reisebuero": 6,
+   "fahrschule": 6,
+   "imbiss": 7,
+   "currywurst": 7,
+   "fleischer": 8,
+   "apotheke": 9,
+   "drogerie": 9,
+   "supermarkt": 10,
+   "discounter": 10,
+   "cafe": 11
+  },
+  "allg": [
+   2,
+   5,
+   10
   ]
  }
 }

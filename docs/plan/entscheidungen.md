@@ -1902,3 +1902,8 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 
 ## 06.12.2026, 18:36 – Raster Probe 3
 - Erdgeschoss-Variante A (Sockel 0,9 m, Gesims 0,3 m). Ecken normal: Eckpfeiler 0,5 m, keine verlängerte Ladenfront. Mauerstücke bleiben. Tür und Durchfahrt als Feld in der Achse mit Mauer und Sturz.
+
+## 07.12.2026, 02:57 – Nacht-Lauf (Auftrag 2026-12-07-0040-nacht)
+- 00:40 Freigabe: „Alles. Nicht nur geplant sondern gebaut und getestet. Du darfst frei das Spiel ändern, sofern ein Backup bzw. Backups vom Spiel und den letzten Fassungen existieren.“ Dazu fal „Bis 12 Bilder“ (11 verbraucht).
+- Sicherung `claude/sicherung-2026-12-07` vor dem Bau. Gebaut: Raster in der Stadt, Haustüren als Regel (tueren.py), Grundteile und 12 Ladenfronten, Böden, gedeckter Himmel, Autos als Bild, Test-Brücke; Mac-Messung mit der Spielfassung (M5). Nichts davon ist abgenommen; Bericht `docs/plan/bauzettel-nacht-0712.md`.
+- Nicht geflickt (Regel „System statt Flicken“, 06.12., 17:46): drei schmale Ladenhäuser ohne Haustür, SF5 schwankt schon vorher, eine Verkehrsstelle mit zu wenig Autos.

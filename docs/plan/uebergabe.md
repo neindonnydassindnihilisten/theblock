@@ -15,6 +15,11 @@
   2. `python3 tools/abnahme.py` (muss ohne Fehler laufen)
   3. `python3 tools/regelcheck.py vollstaendig`
 
+## Zuerst (07.12.2026, 02:57): Nacht-Lauf – Auftrag 2026-12-07-0040-nacht (Freigabe 00:40)
+- Bericht, Schalter und offene Entscheidungen: `docs/plan/bauzettel-nacht-0712.md`. Spieldatei zum Ansehen: `dist/der-block-spiel-raster-stadt.html` (nicht abgenommen; Probe-Okay zum Raster fehlt).
+- Sicherung vor dem Bau: Zweig `claude/sicherung-2026-12-07`. Gebaut: Raster in der ganzen Stadt, Haustüren (`tools/karte3/tueren.py`), Grundteile und 12 Ladenfronten (`tools/karte3/grundteile.py`), Böden, gedeckter Himmel, Autos als Bild, Test-Brücke und Mac-Teilung (`tools/karte3/mac_teilen.py`). 11 von 12 freigegebenen fal-Bildern verbraucht.
+- Bau der Spielfassung: `env SPIEL=1 SPIEL_KIT=1 SPIEL_BILDER=stadt SPIEL_RASTER=stadt SPIEL_BODEN=stadt GAMEDESIGN=1 AUSBAU_A=1 AUSBAU_B=1 AUSBAU_C=1 AUSBAU_D=1 INNEN=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json <ordner> --aus <datei>` (rund 4 Minuten).
+
 ## Zuerst (06.12.2026, 17:16): Fassaden-Raster, Probe – Auftrag 2026-12-06-1638-raster (Okay 16:38)
 - Zweig `claude/optik-raster` (Basis `claude/ausbau-gesamt`). Bauzettel `docs/plan/bauzettel-raster.md`, Test `test/k3-raster-welt.cjs` (R0–R7, `--gegenprobe`), Bilder `art/spiel/raster/`, Probe-Blatt `art/spiel/raster/probe/`, Probe-Datei `dist/der-block-spiel-raster-probe.html` (Bau mit `SPIEL_RASTER=probe`).
 - Probe 2 (Okay 17:46/17:48): Wandart, Achsen 2,5–3,6 m, Erdgeschoss-Zonen (Varianten O/A/B/C per `?rv=`), vorgemerkte Haustür, Laden bis zur Ecke, Decke der Durchfahrt; R0–R12 grün. Offen: Probe-Okay, Variante, echte Haustüren über die Hausdaten.

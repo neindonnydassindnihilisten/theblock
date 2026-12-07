@@ -1960,7 +1960,9 @@ if _SR and os.environ.get('SPIEL_KIT') == '1':
             GS = _GSATZ.get(_k['art']) if (_GTJ and (_SR != 'probe' or _hp)) else None    # Grundteile je Bauart-Satz; ohne Satz Platzhalter (Hallen, Schuppen)
             if bild and not GS: GS = dict(F=['ri_og4', 'ri_og5', 'ri_og6', 'ri_og7'], T=['ri_tuer'], B=['ri_wand'], E=['ri_wand'], og=[['ri_og%d' % q for q in range(8)]], og_wand=['ri_wand'])
             hv = _rz32.crc32(str(_haus).encode()); og_n = hv % len(GS['og']) if GS else 0
-            def _ladennr(lid): return _rz32.crc32(str(lid).encode()) % 3
+            def _ladennr(lid):                                                       # Ladenfront nach Art (grundteile.json „art“), sonst eine der neutralen
+                L_ = _GTJ['laeden']; a_ = _RWL.get(lid, {}).get('art')
+                return L_['art'][a_] if a_ in L_.get('art', {}) else L_.get('allg', [0, 1, 2])[_rz32.crc32(str(lid).encode()) % len(L_.get('allg', [0, 1, 2]))]
             for a, r in enumerate(w['rol']):
                 lid = next((l_ for x, l_ in w['L'] if x == a), None)
                 if r == 'L':
@@ -2187,6 +2189,21 @@ if os.environ.get('SPIEL') == '1':
             assert html.count(_alt) == 1, 'Autos: Stelle im Motor nicht genau einmal gefunden: ' + _alt[:60]
             html = html.replace(_alt, _neu)
         _k = html.index(" rufe+=spurenZeichnen(setz);"); html = html[:_k] + " " + _ADRAW + "\n" + html[_k:]
+    if os.environ.get('SPIEL_BRUECKE', '1') == '1':                                   # Test-Brücke (Auftrag 2026-12-07-0040-nacht; claude/the-block-gpu-tests.md): feste Befehle per postMessage, kein eval;
+        _BR = ("window.__schritt=(dt,n)=>{for(let i=0;i<n;i++)schritt(dt)}")              # Antwort an e.source. Zeichnet selbst (rAF läuft im verdeckten Fenster nicht verlässlich).
+        _BRJS = (";window.addEventListener('message',e=>{const m=e.data;if(!m||m.theblock!==1)return;const an=r=>{try{e.source.postMessage({theblock:1,id:m.id,r},'*')}catch(x){}};try{"
+                 "if(m.cmd==='fertig')return an({fertig:!!window.__fertig,fehler:String(window.__fehler||'')});"
+                 "if(m.cmd==='stand'){const K=window.__k3?__k3():null;return an({stand:window.__stand||null,autos:K?K.V.autos.length:null,leute:K&&K.F?K.F.leute.length:null,autoBild:window.__autoBild||null,gl:(()=>{const d=gl.getExtension('WEBGL_debug_renderer_info');return d?gl.getParameter(d.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)})()})}"
+                 "if(m.cmd==='orte')return an([...document.querySelectorAll('#devliste button')].map(b=>b.title));"
+                 "if(m.cmd==='sprung'){const b=[...document.querySelectorAll('#devliste button')].find(x=>x.title===m.name);if(!b)return an({ok:false});b.click();return an({ok:true})}"
+                 "if(m.cmd==='kamera'){kam.modus=+m.modus;return an({ok:true,modus:kam.modus})}"
+                 "if(m.cmd==='schritt'){const n=Math.min(3600,+m.n||1),dt=+m.dt||1/30;for(let i=0;i<n;i++)schritt(dt);return an({ok:true})}"
+                 "if(m.cmd==='messe'){const n=Math.min(600,+m.n||60),t=[];for(let i=0;i<n;i++){schritt(1/60);const a=performance.now();zeichne(1/60);gl.finish();t.push(performance.now()-a)}t.sort((x,y)=>x-y);"
+                 "return an({n,mittel:t.reduce((x,y)=>x+y,0)/n,median:t[n>>1],p95:t[Math.floor(n*.95)],max:t[n-1]})}"
+                 "if(m.cmd==='bild'){zeichne(0);return an({url:document.querySelector('canvas').toDataURL('image/jpeg',.8)})}"
+                 "an({fehler:'unbekannter Befehl'})}catch(x){an({fehler:String(x)})}});")
+        assert html.count(_BR) == 1, 'Test-Brücke: Stelle im Motor nicht genau einmal gefunden'
+        html = html.replace(_BR, _BR + _BRJS)
     if D.get('rasterKeys') and D.get('rasterModus') == 'probe':                      # Probe: Erdgeschoss-Variante umschalten (lädt die Seite mit ?rv= neu)
         _k = html.rindex('</script></body></html>')
         html = html[:_k] + ("</script><script>(()=>{const v=(new URLSearchParams(location.search).get('rv'))||D.rasterVariante,b=document.createElement('div');"
