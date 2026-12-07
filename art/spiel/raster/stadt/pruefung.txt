@@ -1,4 +1,4 @@
-Raster Stadt mit Haustüren und Grundteilen, 07.12.2026
+Spielfassung Nacht 07.12.: Raster Stadt, Haustüren, Grundteile, Böden, gedeckter Himmel
 Probe 2: 21444 Fensterachsen, 2058 Mauerstücke, 1982 Straßenecken, 561 Tür-/Durchfahrtfelder, 3446 Häuser, 124 Durchfahrten (267 Innenwände)
 Raster: 4103 Körper (stadt), 416 Läden, 3464 Haustüren geprüft; größter Abstand Tür–Achsmitte: Laden 1.29 m, Haustür 1.25 m; Achsen 2.50–3.60 m
 R0 ok
@@ -16,19 +16,18 @@ R12 ok
 R13 ok
 rc=0
 GEGENPROBE: R1 und R2 schlagen an (gewollt)
-GEGENPROBE Zonen: R9 schlägt an (gewollt)
---- Haustüren
-Haustüren: 3189 Häuser an der Straße, 3237 Haustüren, 45 Ladentüren verschoben, 0 Wände voller Läden (U4 ausgenommen)
-U1 ROT  3 Befunde: G339: keine Haustür · G2006: keine Haustür · G343: keine Haustür
-U2 ok
-U3 ok
-U4 ok
-U5 ok
-U6 ROT  1 Befunde: G2843: Haustür der Karte (1672.98, 823.82) fehlt (auch nicht bis 1,6 m daneben)
-rc=1
-GEGENPROBE: U1 schlägt an (gewollt)
+--- Böden/Zugänge
+C4 Ladentüren im Bereich: 444, Türbilder: 28
+C5 Türen geprüft: 20 von 20
+C1 ok
+C2 ok
+C3 ok
+C4 ok
+C5 ok
+Seite ok
+rc=0
 --- Spielfassung
-SF0 ok SF1 ok SF2 ok SF3 ok SF4 ok SF5 ok SF6 ok SF7 ok SF8 ok rc=0
+SF0 ok SF1 ok SF2 ok SF3 ok SF4 ok SF5 ROT  Überfall bei Tattoo Stichfest: {"ok":false,"text":"kein Eintrag Überfall","alle":["Waffenhändler: Pfandhaus Gold & Gier · 28 m","Kiosk: Tabak-Eck · 34 m","Telefonzelle: Telefonzelle · 58 m"," vorher false nachher false SF6 ok SF7 ok SF8 ok rc=0
 --- Spiel-UI
 UI0 ok UI1 ok UI2 ok UI3 ok UI4 ok UI5 ok UI5b ok UI6 ok UI7 ok rc=0
 --- Ladetest

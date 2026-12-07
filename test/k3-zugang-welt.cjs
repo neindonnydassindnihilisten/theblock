@@ -3,7 +3,7 @@
 //  C1 Boden: jede flache Fläche im Bereich der Bilder trägt einen Bild-Code (≥ 100) mit vorhandenem Bild; auf einer Rasenfläche streuen die Bildpunkte von oben (Standardabweichung der Helligkeit > 6)
 //  C2 Himmel: in der Schultersicht ist der obere Bildrand nicht die Löschfarbe; Tag und Nacht unterscheiden sich deutlich
 //  C3 Marken: jeder Laden mit Tür hat eine Marke ≤ 1,6 m vor der Tür; gezeichnete Marken sind ≤ 60 m entfernt; vor dem Kiosk ist seine Marke zu sehen, 150 m weiter nicht
-//  C4 Türbild: zu jeder Ladentür im Bereich der Bilder gibt es ein Türbild (Körper der Art „ladentuer“) ≤ 0,5 m vom Türpunkt
+//  C4 Türbild: zu jeder Ladentür im Bereich der Bilder gibt es ein Türbild (Körper der Art „ladentuer“) ≤ 0,5 m vom Türpunkt; mit Fassaden-Raster (D.rasterKeys) statt dessen eine Ladenachse (Rolle L), in der die Tür liegt
 //  C5 Taste O: an 20 Türen öffnet O die Drinnen-Ansicht genau dieses Ladens (Laden, Bild, Einträge wie „Hier: <Laden>“ im Menü L); Esc schließt; 40 m weg öffnet O nichts und meldet „kein Eingang“
 // Zeit: auf Bedingungen warten, nicht auf feste Zeiten (F85); wi.hier zieht in eigenem Takt nach.
 // --gegenprobe: Datei mit SPIEL_BODEN_GEGENPROBE=flach gebaut (Flächen ohne Bild) – C1 muss rot werden; Rückgabewert 0, wenn C1 rot ist
@@ -80,7 +80,9 @@ im=Image.open(sys.argv[1]).convert('RGB').crop(tuple(int(v) for v in sys.argv[2]
     const r = await p.evaluate(() => { const Z = window.__spielZugang(), im = Z.tuerBereich, ia = D.arten.indexOf('ladentuer'), T = D.haus.filter(h => h.a === ia); let n = 0; const fehlt = [];
       const mitte = h => [h.p.reduce((s, q) => s + q[0], 0) / h.p.length, h.p.reduce((s, q) => s + q[1], 0) / h.p.length];
       const M = T.map(mitte);
-      for (const l of D.k3w.laeden) { if (!l.tuer || !im(l.tuer[0], l.tuer[1])) continue; n++; if (!M.some(m => Math.hypot(m[0] - l.tuer[0], m[1] - l.tuer[1]) <= 0.5)) fehlt.push(l.id); }
+      const RL = D.rasterKeys && window.__raster ? window.__raster.koerper.flatMap(k => k.waende.flatMap(w => w.achsen.filter(a => a.r === 'L'))) : null;   // mit Fassaden-Raster: Ladentür sitzt in einer Ladenachse (Rolle L) statt in einem Türkörper
+      for (const l of D.k3w.laeden) { if (!l.tuer || !im(l.tuer[0], l.tuer[1])) continue; n++;
+        const da = (RL && RL.some(a => Math.hypot(a.c[0] - l.tuer[0], a.c[1] - l.tuer[1]) <= a.b / 2 + 0.1)) || M.some(m => Math.hypot(m[0] - l.tuer[0], m[1] - l.tuer[1]) <= 0.5); if (!da) fehlt.push(l.id); }
       return { n, tueren: T.length, fehlt: fehlt.length, bsp: fehlt.slice(0, 5) }; });
     ok('C4', r.n > 0, 'keine Ladentür im Bereich'); ok('C4', !r.fehlt, r.fehlt + ' von ' + r.n + ' Ladentüren ohne Türbild: ' + r.bsp.join(', '));
     info.push('C4 Ladentüren im Bereich: ' + r.n + ', Türbilder: ' + r.tueren);

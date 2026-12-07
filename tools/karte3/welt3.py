@@ -2020,6 +2020,7 @@ if _SR and os.environ.get('SPIEL_KIT') == '1':
                                   'Altbau mit den Bildern der Stilprobe, sonst Platzhalterfarben (Obergeschoss grau, Fenster hell, Tür braun, Laden rot, Schaufenster orange, Sockel dunkelgrau, Gesims graubraun, vorgemerkte Haustür braun-violett gestreift, Wand der Durchfahrt hell). '
                                   'Probe 2: Erdgeschoss mit Sockel und Gesims (unten in der Mitte umschaltbar: ohne, A, B, C), Achsen 2,5–3,6 m, Eckpfeiler 0,5 m an der Straßenecke, Tür und Durchfahrt als Feld mit Mauer und Sturz, Durchfahrt mit Decke.'))
         D['orte'][1:1] = _neu
+    D['rasterLaeden'] = sorted({_l['id'] for _v in D['rasterPruef'].values() for _l in _v.get('laeden', [])})
     D['rasterStat'] = dict(_rz); print('Raster (%s): ' % _SR + json.dumps(_rz, ensure_ascii=False) + ' Wandarten ' + json.dumps(_rart))
 # SPIELFASSUNG Ende
 # SPIELFASSUNG Anfang: Böden, Himmel, Zugänge (Auftrag 2026-12-03-2135-boden-zugaenge, Bauzettel docs/plan/bauzettel-boden-zugaenge.md) – nur mit SPIEL_KIT=1 und
@@ -2039,6 +2040,9 @@ if _SBo and os.environ.get('SPIEL_KIT') == '1' and os.environ.get('SPIEL_BILDER'
            104: ('g_kopf', 'kopf', 1.4, [.95, .95, .95]), 105: ('g_klinker', 'klinker', 1.5, [.92, .9, .9]), 106: ('g_granit', 'granit', 1.0, [.95, .95, .95]),
            107: ('g_platten', 'platten', 1.0, [.95, .95, .95]), 108: ('g_asphalt', 'asphalt_einfach', 8.0, [.95, .95, .95]), 109: ('g_hafen', 'hafen', 5.0, [.92, .92, .92]),   # Maßstab nach Steingröße (zweiter Prüfer 1–3): Großpflaster ~0,2 m, Klinker ~0,22 m, Platten 0,5 m
            110: ('g_rasen', 'rasen', 6.0, [.84, .88, .74])}          # 110: Rasen mit Plattenwegen (Wohnhof der 50er, Platte)
+    if os.path.exists('art/spiel/grundteile/b_kopfstein.webp') and os.environ.get('SPIEL_GRUNDTEILE', '1') == '1':   # Grundteile (Nacht 07.12.): Böden im Stil der Stilprobe; Maßstab nach Steinen je Kachel (Kopfstein ~26 × 0,18 m, Platten 6 × 0,4 m, Hofpflaster ~28 × 0,1 m)
+        _BB.update({103: ('g_hof', '../grundteile/b_hof', 2.8, [1, 1, 1]), 104: ('g_kopf', '../grundteile/b_kopfstein', 4.7, [1, 1, 1]),
+                    107: ('g_platten', '../grundteile/b_gehweg', 2.4, [1, 1, 1]), 108: ('g_asphalt', '../grundteile/b_asphalt', 8.0, [1, 1, 1])})
     _HV = [(sum(q[0] for q in _k['p']) / len(_k['p']), sum(q[1] for q in _k['p']) / len(_k['p']), _k.get('viertel') or '') for _k in json.load(open('art/karte3/stadt-haeuser/haeuser.json'))['koerper']]
     _kd = _KD([(a, b) for a, b, _ in _HV])
     _markt = [_pl for _pl in K.get('plaetze', []) if 'markt' in _pl['n'].lower()]
@@ -2079,13 +2083,15 @@ if _SBo and os.environ.get('SPIEL_KIT') == '1' and os.environ.get('SPIEL_BILDER'
         if not _im(*_l['tuer']): continue
         _cx, _cy = _pp.x + _nx * .03, _pp.y + _ny * .03; _hw, _hd = .6, .06                       # Tür 1,2 × 2,4 m (architektur.md 1)
         _poly = [[_cx - _tx * _hw - _nx * _hd, _cy - _ty * _hw - _ny * _hd], [_cx + _tx * _hw - _nx * _hd, _cy + _ty * _hw - _ny * _hd], [_cx + _tx * _hw + _nx * _hd, _cy + _ty * _hw + _ny * _hd], [_cx - _tx * _hw + _nx * _hd, _cy - _ty * _hw + _ny * _hd]]
+        if _l['id'] in D.get('rasterLaeden', ()): D['tueren'].append([round(_cx, 2), round(_cy, 2), _l['id']]); continue   # mit Raster sitzt die Ladentür im Fassadenbild (Rolle L); Türkörper nur, wo das Raster den Laden nicht setzen konnte
         _z = _segh[_j]['z']; HAUS.append(dict(p=[[round(a, 3), round(b, 3)] for a, b in _poly], z=_z, h=2.4, u=_z, s=1, a=_ia, d=0, nr=990001 + _nt, k=1)); _nt += 1
         D['tueren'].append([round(_cx, 2), round(_cy, 2), _l['id']])
     print('Türbilder: %d (Türen ohne Wand bis 1,5 m: %d)' % (_nt, _ohne)); D['tuerOhneWand'] = _ohne
-    for _k in ('tag', 'abend', 'nacht'): D['spielBild']['himmel_' + _k] = _url('art/spiel/himmel/' + _k + '.webp')
+    _HS = '_gedeckt' if os.path.exists('art/spiel/himmel/tag_gedeckt.webp') and os.environ.get('SPIEL_GRUNDTEILE', '1') == '1' else ''   # gedeckter Himmel nach Referenz 6 (tools/karte3/himmel_angleich.py)
+    for _k in ('tag', 'abend', 'nacht'): D['spielBild']['himmel_' + _k] = _url('art/spiel/himmel/' + _k + _HS + '.webp')
     D['spielBild']['laden_kopier'] = _url('art/spiel/laden/kopier.webp')
     D['spielZugangRegeln'] = dict(BODEN={str(c): [k, m, t] for c, (k, d, m, t) in _BB.items()}, bereich=(dict(orte=_BO_ORTE, r=_BO_R) if _SBo == 'probe' else None),
-                                  HIMMEL_RAND={k: v for k, v in ((k, [round(c / 255, 3) for c in Image.open('art/spiel/himmel/' + k + '.webp').convert('RGB').crop((0, 470, 2048, 512)).resize((1, 1), Image.BOX).getpixel((0, 0))]) for k in ('tag', 'abend', 'nacht'))})
+                                  HIMMEL_RAND={k: v for k, v in ((k, [round(c / 255, 3) for c in Image.open('art/spiel/himmel/' + k + _HS + '.webp').convert('RGB').crop((0, 470, 2048, 512)).resize((1, 1), Image.BOX).getpixel((0, 0))]) for k in ('tag', 'abend', 'nacht'))})
 # SPIELFASSUNG Ende
 html = open('tools/welt_motor.html').read().replace('__VERKEHRKERN__', KERN).replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 html = html.replace('<b>THE BLOCK · Rohbau</b><small>Karte 2 · ganze Stadt · ohne Bilder · Lieferung 1a + 1b</small>', '<b>THE BLOCK · Karte 3</b><small>%s</small>' % ('L3 · Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Schritt 4/5 · Flächen und Grundstücke'))
