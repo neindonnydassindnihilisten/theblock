@@ -1919,3 +1919,6 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - „Pleitenquote passt“: 3–6 % der Läden im Jahr.
 - „Es wäre krass wenn so viele Gebäude betretbar und innen ausgebaut sind. Dann sind Szenen wie Shootouts mit Polizei möglich …“: Innenräume nahtlos an der echten Stelle, Fenster als Öffnungen aus dem Raster, Wände als Deckung; Kampf (M8) rückt vor. Plan: `mechaniken-plan.md` Strang H.
 - Klarstellung 00:13: „Was ich genannt habe war ja nur ein Beispiel.“ Keine Sonderstellung der Schießerei; Häuser allgemein nahtlos mit Fenstern und Deckung als Grundlage; Strang M in alter Reihenfolge, Kampf in der Reserve.
+
+## 09.12.2026, 00:19 – UI und Hauptmenü vorrangig, Kesselhaus als Basis, fal frei (5 je Bereich)
+- „Kesselhaus als Basis wie geplant auch drin? Ganz wichtig: UI und ein Hauptmenü. Benutz ruhig fal für Bilder für alles was du brauchst. Höchstens 5 Bilder pro Bereich.“ → Strang M: M0, M1, U (UI und Hauptmenü), K (Kesselhaus als Basis), dann M2 …; fal nach `mechaniken-plan.md` 4a.
