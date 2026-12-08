@@ -68,6 +68,26 @@ Jeden Abend (bis 20 Uhr) liegt in `0-spielversionen/` eine Abendfassung mit alle
 ### Reihenfolge
 M0 zuerst (ein Lauf), dann M und H nebeneinander. H braucht von M nur die Aktionsschicht (M1) für Einkauf und Überfall drinnen (H2/H4) – bis dahin baut H Räume und Wege.
 
+### Reserve (wenn ein Strang fertig ist oder an einer Stelle hängt)
+| # | Paket | Quelle |
+|---|---|---|
+| M7 | Jobs am Steuer, Taxi zuerst (45 % + Trinkgeld): Arbeitgeber Taxizentrale und Verkehrsbetrieb als **Daten-Ergänzung** an einem vorhandenen Betrieb bzw. Ort (eigene Datei, keine Karten-/Generatoränderung) | Entscheidung 03.12., `bauzettel-steuer-ab.md` |
+| M8 | Kampf ins Spiel: Nahkampf C2 fertig, Schuss/Wurf als Handlung mit Reaktionen (Regeln und Zahlen nach Fragerunde 27.11.; Steuerung nur als einfache Taste, Gefühl später) | Ausbau-Fragerunde 27.11. „Kampf“ |
+| M9 | Heist C7 (ruht) als Ablauf über Aktionsschicht und Innenräume | Ausbau-Plan C7 |
+| H6 | weitere Grundriss-Vorlagen (Hinterhaus, Eckhaus, Kneipe klein, Werkstatt) | `architektur.md` 5a, Spur E |
+| H7 | Bahnhofshalle in den Platzhalter-Kasten (W35) | `wahlen-e.md` W35 |
+Reihenfolge der Reserve: M7, M8, H6, M9, H7. Ein Lauf nimmt Reserve nur, wenn sein Strang fertig ist oder das nächste Paket nachweislich auf etwas wartet (im Kurzstand vermerkt).
+
+## 4b. Vorgaben statt Warten (gesetzt 09.12., 00:0x, alle kippbar)
+Kein Lauf wartet auf eine Antwort. Wo eine Entscheidung fehlt, gilt bis zur Antwort:
+- **Pleiten:** Arbeitswert 3–6 % der Läden im Jahr (Schalter in einer Datei, eine Zahl änderbar).
+- **Innenräume:** mit Schnitt (Raum außerhalb, kurze Blende) für alle gewöhnlichen Häuser; nahtlos nur Sonderbauten wie bisher.
+- **Offene Punkte 5.1 des Gamedesign-Berichts:** Vorschlag des Berichts gilt (Zeitmaß Polizei, Takte, Festnahme als Fahrgast nur im stehenden Wagen, Spurwechsel so lassen).
+- **Namen, Sprüche, Aussehen:** Platzhalter `[…]`, Stelle in `namen-stellen.json`; Möbel und Leute als Kästen bzw. abgetönte Figur.
+- **Fehlt einem Paket ein Ort in der Karte** (z. B. Taxizentrale): Daten-Ergänzung an einem vorhandenen Haus, als Wahl notiert.
+- **Rote Prüfung ohne gefundene Ursache nach einem Lauf:** im Kurzstand vermerken, das nächste Paket nehmen, nicht flicken.
+Fragen dazu sammeln die Läufe in `kurzstand-<m|h>.md` unter „Fragen“; die Abendliste nennt sie.
+
 ## 5. Was die Stränge nicht tun
 Keine Karten- oder Generatoränderung, keine Bilder (fal), keine Namen, Sprüche, Slang (nur `[Platzhalter]`, gesammelt für das Namens-Sheet), nichts online, `fahren.js` nicht ändern, nichts aus `alt/`.
 
