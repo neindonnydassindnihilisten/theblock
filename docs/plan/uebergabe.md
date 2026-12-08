@@ -15,6 +15,10 @@
   2. `python3 tools/abnahme.py` (muss ohne Fehler laufen)
   3. `python3 tools/regelcheck.py vollstaendig`
 
+## Zuerst (08.12.2026, 23:58): Raster-Stadt ist Hauptfassung – Auftrag 2026-12-08-2352-mechaniken
+- **Hauptfassung** ist jetzt `dist/der-block-spiel-raster-stadt.html` (sha1 bc77197243d4, im Projekt `0-spielversionen/AKTUELL_2026-12-07_hauptspiel-raster-stadt.html`). Sicherung: `dist/der-block-karte3.html` (c2f47f8405d7) bleibt unverändert; Zweige `claude/optik-raster`, `claude/sicherung-2026-12-07` unberührt. Gearbeitet wird in `claude/project-thread-u7fbq2`.
+- Schwerpunkt: Spielmechaniken, die zusammenspielen, und begehbare Häuser. Keine Kartenpolitur, keine Bilder, keine Namen (Sheet später). Bestandsaufnahme und Stränge M (Mechaniken) und H (Häuser): `docs/plan/mechaniken-plan.md`. Gebaut wird erst nach Okay zum Plan.
+
 ## Zuerst (07.12.2026, 02:57): Nacht-Lauf – Auftrag 2026-12-07-0040-nacht (Freigabe 00:40)
 - Bericht, Schalter und offene Entscheidungen: `docs/plan/bauzettel-nacht-0712.md`. Spieldatei zum Ansehen: `dist/der-block-spiel-raster-stadt.html` (nicht abgenommen; Probe-Okay zum Raster fehlt).
 - Sicherung vor dem Bau: Zweig `claude/sicherung-2026-12-07`. Gebaut: Raster in der ganzen Stadt, Haustüren (`tools/karte3/tueren.py`), Grundteile und 12 Ladenfronten (`tools/karte3/grundteile.py`), Böden, gedeckter Himmel, Autos als Bild, Test-Brücke und Mac-Teilung (`tools/karte3/mac_teilen.py`). 11 von 12 freigegebenen fal-Bildern verbraucht.

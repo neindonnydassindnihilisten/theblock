@@ -1907,3 +1907,10 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - 00:40 Freigabe: „Alles. Nicht nur geplant sondern gebaut und getestet. Du darfst frei das Spiel ändern, sofern ein Backup bzw. Backups vom Spiel und den letzten Fassungen existieren.“ Dazu fal „Bis 12 Bilder“ (11 verbraucht).
 - Sicherung `claude/sicherung-2026-12-07` vor dem Bau. Gebaut: Raster in der Stadt, Haustüren als Regel (tueren.py), Grundteile und 12 Ladenfronten, Böden, gedeckter Himmel, Autos als Bild, Test-Brücke; Mac-Messung mit der Spielfassung (M5). Nichts davon ist abgenommen; Bericht `docs/plan/bauzettel-nacht-0712.md`.
 - Nicht geflickt (Regel „System statt Flicken“, 06.12., 17:46): drei schmale Ladenhäuser ohne Haustür, SF5 schwankt schon vorher, eine Verkehrsstelle mit zu wenig Autos.
+
+## 08.12.2026, 23:52 – Raster-Stadt wird Hauptfassung, Schwerpunkt Mechaniken (Auftrag 2026-12-08-2352-mechaniken)
+- Raster übernommen („Die Raster sollten schon drin sein“): Hauptfassung ist `dist/der-block-spiel-raster-stadt.html` (sha1 bc77197243d4). Sicherung: `dist/der-block-karte3.html` (c2f47f8405d7) bleibt, Zweige `claude/optik-raster` und `claude/sicherung-2026-12-07` unverändert. Arbeitszweig `claude/project-thread-u7fbq2`.
+- Bilder der Nacht (Grundteile, Läden, Autos, Himmel): „Erstmal egal“ – nicht anfassen.
+- Namen: später ein Sheet für alle Namen; bis dahin Platzhalter, Stellen werden gesammelt.
+- So viele Häuser wie möglich begehbar und designt.
+- Keine Kartenpolitur (G343 u. a. später, notfalls Karte neu generieren). Schwerpunkt: Mechaniken ausarbeiten, die miteinander funktionieren. Plan: `mechaniken-plan.md`.

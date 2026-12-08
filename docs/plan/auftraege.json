@@ -37947,6 +37947,83 @@
     "f6": "Kleinster Schritt je Strang einzeln abschaltbar (SPIEL_RASTER, SPIEL_GRUNDTEILE=0, SPIEL_BODEN, ?autobild=0, SPIEL_BRUECKE=0); Hauptspieldatei, Kerne und Kartendaten unverändert; Sicherung claude/sicherung-2026-12-07."
    },
    "pruefer_nacht": "Zweiter Prüfer 03:20: Fassaden und Kopfstein weitgehend im Stil, zu sauber; Läden ohne Spuren von 1996, Kaufhalle im Altbau falsch (behoben); Autos ost/west zu nah an VW Jetta I und Audi 80 B2, Ost-Autos sind West-Formen, ohne Kennzeichen; Einbau: gespiegelter Asphalt sichtbar, Wohnstraßen Asphalt statt Kopfstein, Nahsicht verschmiert, Dächer ohne Schornsteine. Offen beim Projektinhaber."
+  },
+  {
+   "id": "2026-12-08-2352-mechaniken",
+   "zeit": "2026-12-08 23:52",
+   "eingetragen": "2026-12-08 23:58",
+   "wortlaut": "„1. Die Raster sollten schon drin sein, für die Dynamik des Häuserbaus, oder? 2. Erstmal egal 3. Wir müssen später ein sheet mit den ganzen Namen machen sodass wir uns für alles etwas ausdenken und eintragen können. 4. Wenns geht, wäre es cool wenn so viele Häuser wie möglich begehbar und designed wären. 5. Das kann man später ändern.  Zur not kann immer eine neue Map generiert bzw gemacht werden sobald die Spielmechaniken alle stehen. Wir machen schon sehr lange an der Map rum. Sobald wie gesagt die Mechaniken ausgearbeitet sind und miteinander funktionieren kann man kleinigkeiten in der map ausbessern oder zur not nochmal generieren“",
+   "system": "spiel",
+   "deutung": "Antworten auf die offenen Punkte der Nacht zum 07.12. Raster-Stadt wird Hauptfassung (Sicherung: alte Hauptspieldatei und Zweige bleiben). Schwerpunkt Spielmechaniken, die zusammenspielen, und begehbare Häuser; keine Kartenpolitur, keine Namen jetzt. Dieser Schritt: nur Doku und Plan (kein Code); gebaut wird erst nach Okay zum Plan docs/plan/mechaniken-plan.md.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Raster-Stadt als Hauptfassung festhalten, mit Sicherung",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe.md",
+       "enthaelt": [
+        "Hauptfassung",
+        "bc77197243d4",
+        "c2f47f8405d7"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Namen: später ein Sheet, jetzt keine Namen; Platzhalter-Stellen sammeln",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/mechaniken-plan.md",
+       "enthaelt": [
+        "namen-stellen.json",
+        "Kein Name wird erfunden"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "So viele Häuser wie möglich begehbar und designt: Plan",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/mechaniken-plan.md",
+       "enthaelt": [
+        "Strang H",
+        "Raum-Erzeuger"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Keine Kartenpolitur; Mechaniken ausarbeiten und zusammenspielen lassen: Bestandsaufnahme und Stränge",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/mechaniken-plan.md",
+       "enthaelt": [
+        "Strang M",
+        "Keine Karten- oder Generatoränderung"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Bau der Stränge",
+     "status": "offen",
+     "fehlt": "wartet auf Okay des Projektinhabers zum Plan"
+    }
+   ]
   }
  ]
 }
