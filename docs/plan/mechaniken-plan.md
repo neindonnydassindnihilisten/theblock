@@ -51,6 +51,11 @@ Jeder Strang arbeitet ein Paket je Lauf ab, fertig und geprüft vor dem nächste
 | M4 | **Fehlende Kerne ins Spiel**: Speichern/Laden, Ruf, Immobilien, Ware, Crews, Leute ansprechen/bedrohen/bestechen, Szenen | je Kern mindestens eine Aktion in der Welt, Sprungpunkt, Test |
 | M5 | **Spielschleife und Spieler-Bot**: ein Node-Bot spielt die Schleife (Ankommen → Geld → Ruf → Wohnung → Betrieb) über die Aktionsschicht und misst Zeiten | Zeiten je Stufe als Messgröße; GL3/GL4 geklärt |
 | M6 | **Leben sichtbar**: Reaktionen als Platzhalter in der Welt (Zeichen über dem Kopf, Fluchtlauf, Gaffer stehen, Melder läuft zur Zelle), Polizei als Wagen wo `polizeiwagen.js` es schon kann | Bildrunde an 5 Stellen; Test zählt sichtbare Reaktionen |
+| M7 | **Aufträge-Motor (Missionen)**: Aufträge als Daten (Auftraggeber, Ziele in Folge, Bedingungen, Scheitern, Belohnung in Geld und Ruf, Folgen in der Welt), angeboten über Telefonzelle, Treffpunkt und Benannte; 5 Beispielaufträge nur aus vorhandenen Mechaniken (Ware ausliefern, Wagen klauen und abliefern, Schutzgeld eintreiben, jemanden einschüchtern, Zeugen abfangen); Story und Figuren nur Platzhalter | 5 Aufträge im Spiel lösbar und scheiterbar, Test je Auftrag |
+| M8 | **Kampf und Ausrüstung**: Nahkampf C2 fertig, Schuss/Wurf als Handlung, Waffen kaufen und tragen (Inventar), Polizei und Leute reagieren, Treffer über Strahlen gegen Welt und Innenräume (H5), Deckung an Wänden und Wagen; Zahlen nach Fragerunde 27.11., Steuerung einfach | Treffer- und Deckungstest, Reaktionen |
+| M9 | **Bewegung zu Fuß**: Rennen mit Ausdauer, Springen, über niedrige Mauern und Zäune klettern, Fallen – nach `bewegung.md` Entwurf 1 (14.11.) und `kletter-studie.md` | Sturzkarte grün, Kletterstellen-Test |
+| M10 | **Atmosphäre**: Licht nach Uhrzeit (Laternen, Fenster nachts hell), Wetter (klar, bedeckt, Regen, Nebel nach Klimawerten einer Ostseestadt im Jahreslauf; Leute bei Regen seltener draußen), Geräuschkulisse aus Klangerzeugung (Stadt, Hafen, Verkehr, Schritte), **Radio im Auto** als System mit Platzhalter-Sendern (Rauschen und Platzhalter-Ansagen; keine echte Musik) | Messung Lichtwechsel und Wetterverteilung; Ladetest |
+| M11 | **Bedienung und Einstieg**: feste Tasten für alle Handlungen (statt Menü L als einziger Weg), Spielstart ohne Entwickler-Fenster, Ablauf bei Tod (Krankenhaus) und Festnahme (Wache) bis zum Weiterspielen, Stadtplan mit Zielen aus Aufträgen | Spieler-Bot (M5) spielt ohne Entwickler-Fenster |
 
 ### Strang H – Häuser begehbar, nahtlos (Entscheidung 09.12., 00:10)
 **Wortlaut:** „Es wäre krass wenn so viele Gebäude betretbar und innen ausgebaut sind. Dann sind Szenen wie Shootouts mit Polizei möglich und so, weil man dann in Gebäude rein und aus dem Fenster schießen, sich an Wänden verstecken kann und so“.
@@ -71,15 +76,34 @@ Folge: **nahtlos statt Blende** – der Innenraum liegt im Haus selbst, an der e
 ### Reihenfolge
 M0 zuerst (ein Lauf), dann M und H nebeneinander. H braucht von M nur die Aktionsschicht (M1) für Einkauf und Überfall drinnen (H2/H4) – bis dahin baut H Räume und Wege.
 
+### Abgleich mit den Säulen des Genres (09.12., 00:2x; Anlass: „wasserfest … nach einem GTA ähnlichen Spiel“)
+Eigenes Spiel, nichts übernommen; geprüft wurde nur, ob jede Säule eines Open-World-Crime-Spiels vorkommt.
+| Säule | Stand vorher | im Plan |
+|---|---|---|
+| Freie Bewegung zu Fuß | Gehen; Klettern, Springen, Rennen nur Entwurf (`bewegung.md`) | **neu M9** |
+| Fahrzeuge stehlen und fahren | Fahren, Autoklau, Schaden, Werkstatt, Händler, Wagentypen da | M1/M4 (Handlungen in der Welt) |
+| Fahndung und Polizei | Zeuge meldet, Stufen, Streifen, Polizeiwagen, Festnahme da | M2, M6 |
+| Kampf und Deckung | Kerne da (Nahkampf angefangen), nicht im Spiel | **M8 jetzt in der Hauptreihe**, H5 |
+| Missionen und Story | nur Telefon-Aufträge; kein Auftrags-Motor, keine Story | **neu M7** (Motor + Beispielaufträge; Story ist Design → Frage) |
+| Nebenjobs | Anstellung, Kurier, Kleinkram; Jobs am Steuer offen | M4, Reserve R1 |
+| Wirtschaft, Besitz, Läden | da, Querverbindungen dünn | M3, M4, H4 |
+| Lebendige Stadt mit Tagesablauf | Benannte mit Tagesplan, Verkehr, ÖPNV; Wetter fehlt, Nacht kaum sichtbar | M6, **neu M10** |
+| Reaktionen der Leute | gerechnet, unsichtbar | M6 |
+| Betretbare Orte | 8 Räume | Strang H (nahtlos) |
+| Waffen und Ausrüstung | Händler, Inventar, Kleidung da | M8 |
+| Fortschritt und Aufstieg | Ruf-Kern da, nicht im Spiel | M4, M5 |
+| Radio und Atmosphäre | fehlte ganz (nur Motorklang im Cockpit) | **neu M10** |
+| Speichern | Kern da, nicht im Spiel | M4 |
+| Bedienung, Einstieg, Tod/Festnahme-Ablauf | Menü L, Entwickler-Fenster | **neu M11** |
+
 ### Reserve (wenn ein Strang fertig ist oder an einer Stelle hängt)
 | # | Paket | Quelle |
 |---|---|---|
-| M7 | Jobs am Steuer, Taxi zuerst (45 % + Trinkgeld): Arbeitgeber Taxizentrale und Verkehrsbetrieb als **Daten-Ergänzung** an einem vorhandenen Betrieb bzw. Ort (eigene Datei, keine Karten-/Generatoränderung) | Entscheidung 03.12., `bauzettel-steuer-ab.md` |
-| M8 | Kampf ins Spiel: Nahkampf C2 fertig, Schuss/Wurf als Handlung, Polizei schießt zurück, Treffer über Strahlen gegen Welt und Innenräume (Schnittstelle H5); Regeln und Zahlen nach Fragerunde 27.11., Steuerung einfach, Gefühl später | Ausbau-Fragerunde 27.11. „Kampf“ |
-| M9 | Heist C7 (ruht) als Ablauf über Aktionsschicht und Innenräume | Ausbau-Plan C7 |
+| R1 | Jobs am Steuer, Taxi zuerst (45 % + Trinkgeld): Arbeitgeber Taxizentrale und Verkehrsbetrieb als **Daten-Ergänzung** an einem vorhandenen Betrieb bzw. Ort (eigene Datei, keine Karten-/Generatoränderung) | Entscheidung 03.12., `bauzettel-steuer-ab.md` |
+| R2 | Heist C7 (ruht) als Ablauf über Aktionsschicht und Innenräume | Ausbau-Plan C7 |
 | H7 | weitere Grundriss-Vorlagen (Hinterhaus, Eckhaus, Kneipe klein, Werkstatt) | `architektur.md` 5a, Spur E |
 | H8 | Bahnhofshalle in den Platzhalter-Kasten (W35) | `wahlen-e.md` W35 |
-Reihenfolge der Reserve: M7, M8, H7, M9, H8. Ein Lauf nimmt Reserve nur, wenn sein Strang fertig ist oder das nächste Paket nachweislich auf etwas wartet (im Kurzstand vermerkt).
+Reihenfolge der Reserve: R1 Jobs am Steuer, H7, R2 Heist, H8. Ein Lauf nimmt Reserve nur, wenn sein Strang fertig ist oder das nächste Paket nachweislich auf etwas wartet (im Kurzstand vermerkt).
 
 ## 4b. Vorgaben statt Warten (gesetzt 09.12., 00:0x, alle kippbar)
 Kein Lauf wartet auf eine Antwort. Wo eine Entscheidung fehlt, gilt bis zur Antwort:
@@ -89,12 +113,19 @@ Kein Lauf wartet auf eine Antwort. Wo eine Entscheidung fehlt, gilt bis zur Antw
 - **Namen, Sprüche, Aussehen:** Platzhalter `[…]`, Stelle in `namen-stellen.json`; Möbel und Leute als Kästen bzw. abgetönte Figur.
 - **Fehlt einem Paket ein Ort in der Karte** (z. B. Taxizentrale): Daten-Ergänzung an einem vorhandenen Haus, als Wahl notiert.
 - **Rote Prüfung ohne gefundene Ursache nach einem Lauf:** im Kurzstand vermerken, das nächste Paket nehmen, nicht flicken.
+- **Aufträge und Story:** Motor und 5 Beispielaufträge aus vorhandenen Mechaniken; Auftraggeber `[Auftraggeber 1…]`, keine Handlung, keine Figuren.
+- **Radio:** Platzhalter-Sender mit Rauschen und `[Ansage]`; keine echte Musik, keine echten Sender.
+- **Wetter:** Verteilung nach Klimawerten einer Ostseestadt (Quelle im Bauzettel); Fahrgefühl bei Regen nicht (fahren.js gesperrt) – als Frage.
+- **Bewegung:** `bewegung.md` Entwurf 1 gilt als Vorgabe.
 Fragen dazu sammeln die Läufe in `kurzstand-<m|h>.md` unter „Fragen“; die Abendliste nennt sie.
 
 ## 5. Was die Stränge nicht tun
 Keine Karten- oder Generatoränderung, keine Bilder (fal), keine Namen, Sprüche, Slang (nur `[Platzhalter]`, gesammelt für das Namens-Sheet), nichts online, `fahren.js` nicht ändern, nichts aus `alt/`.
 
 ## 6. Fragen an den Projektinhaber (gesammelt, nicht blockierend)
+- Story: Hauptfigur, Auftraggeber, roter Faden (bis dahin Platzhalter-Aufträge).
+- Radio: Sender, Musikrichtungen, Moderation (bis dahin Platzhalter).
+- Wetter: soll Regen das Fahren rutschiger machen (braucht eine Änderung an fahren.js)?
 - (beantwortet 09.12., 00:10: Pleiten 3–6 %, Innenräume nahtlos)
 
 ## Quellen
