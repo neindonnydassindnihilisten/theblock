@@ -4,7 +4,7 @@
 
 **Gelesen:** `entscheidungen.md` (ganz), `erfahrungen.md`, `gesamtplan.md`, `leitfaden.md`, `geschichte.md`, `ideen.md`, `bausystem.md`, `immobilien.md`, `npc-system.md`, `mehrspieler.md`, `typen.md`, `zaeune-durchgaenge.md`, `weltaufbau.md`, `sichten-animationen.md`, `charaktereditor.md`. Dazu ein Abgleich mit den 50 Dateien in `src/k3/`. Die alten Chats habe ich nicht gebraucht, weil die Docs die Punkte mit Datum festhalten.
 
-**Warum es fehlte:** Der Mechaniken-Plan vom 08.12. wurde nur aus den Berichten (Gamedesign, Ausbau, Bestandsaufnahme) gebaut. Die frühen Entscheidungen vom 11. und 12.11. und die System-Entwürfe stehen dort nicht drin. `bausystem.md` trägt seit 17.11. den Kopf „Entwurf aus Karte 2“, und der Ideen-Durchgang (`erfahrungen.md` Abschnitt 23) ist für die Abschnitte 3 bis 18 nie gemacht worden. Was also nur in einer frühen Entscheidung stand, fiel durch.
+**Warum es fehlte:** Der Mechaniken-Plan vom 08.12. wurde nur aus den Berichten (Gamedesign, Ausbau, Bestandsaufnahme) gebaut. Die frühen Entscheidungen vom 11. und 12.11. und die System-Entwürfe stehen dort nicht drin. `bausystem.md` trägt seit 17.11. den Kopf „Entwurf aus Karte 2“, und in der Tabelle des Ideen-Durchgangs (`erfahrungen.md` 23) stehen die Abschnitte 3 bis 18 noch auf „offen“. **Berichtigung (09.12., 00:4x):** Ganz offen sind sie nicht. Am 25.11. hast du Taxi/Bus/Bahn, Polizei, Geld, Wirtschaft und Leute in der Fragerunde beantwortet (Abschnitte 4, 5, 8, 13). Am 27.11. hast du für die Abschnitte 3, 6, 7, 8, 10, 11 und 12 gesagt: „Ja, Claude entscheidet“, und die Wahlen stehen kippbar in `wahlen-a.md` bis `wahlen-c.md`. Mit dir noch nicht durchgegangen sind 9 Läden, 14 Welt, 15 Anzeigen und Bedienung, 16 Sichten, 17 Mehrspieler und 18 Eigene Figur. Die Tabelle in Abschnitt 23 wurde nie nachgeführt. Was also nur in einer frühen Entscheidung stand, fiel durch.
 
 **Spalten:** *Art* zeigt, wie fest ein Punkt ist. **E** ist eine Entscheidung des Projektinhabers, **I** eine Idee oder ein Wunsch, der noch nicht beschlossen ist. *Kern* zeigt, ob es in `src/k3/` einen Rechenkern gibt. *Neu im Plan* zeigt, wo der Punkt jetzt steht.
 
@@ -100,7 +100,7 @@
 | Story-Kampagne mit Telefon-Aufträgen in Phasen | I, `ideen.md` | Story ist Design: Frage |
 
 ## 9. Was ich nicht entscheiden darf (gesammelte Fragen)
-1. **Ideen-Durchgang:** Die Abschnitte 3 bis 18 in `erfahrungen.md` sind nie mit dir durchgegangen worden. Die Pakete M12 bis M16 und K2 bis K4 bauen nach den Entscheidungen oben und setzen für den Rest Platzhalter, die du später kippen kannst. Ist das okay, oder willst du den Durchgang vorher machen?
+1. **Ideen-Durchgang:** Die Abschnitte 9, 14, 15, 16, 17 und 18 in `erfahrungen.md` sind noch nicht mit dir durchgegangen (Fragerunde läuft seit 09.12.). Die Pakete M12 bis M16 und K2 bis K4 bauen nach den Entscheidungen oben und setzen für den Rest Platzhalter, die du später kippen kannst. Ist das okay, oder willst du den Durchgang vorher machen?
 2. Sucht und Nüchternheit: zwei gleich starke Wege, oder Gut und Schlecht? Namen der Wege?
 3. Glücksspiel: Schulden und Geldeintreiber mit dabei?
 4. Wofür sind Kassetten, Platten und CDs gut?
