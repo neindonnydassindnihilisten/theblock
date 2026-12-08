@@ -9,7 +9,7 @@ Auftrag 2026-12-08-2352-mechaniken. Zweig `claude/project-thread-u7fbq2` (Basis 
 | Punkt der Nacht | Antwort | Folge |
 |---|---|---|
 | 1 Raster abnehmen | ja | **Raster-Stadt ist die Hauptfassung** (`dist/der-block-spiel-raster-stadt.html`, sha1 bc77197243d4). Sicherung: alte Hauptspieldatei bleibt (`dist/der-block-karte3.html`, c2f47f8405d7; im Projekt `0-spielversionen/2026-12-03_hauptspiel-karte3_bis-08-12-hauptfassung.html`), Zweige `claude/optik-raster`, `claude/sicherung-2026-12-07` unverändert. |
-| 2 Bilder (Grundteile, Läden, Autos, Himmel) | erstmal egal | nicht anfassen; Autos bleiben abschaltbar (`?autobild=0`). Kein fal in den Strängen. |
+| 2 Bilder (Grundteile, Läden, Autos, Himmel) | erstmal egal | nicht anfassen; Autos bleiben abschaltbar (`?autobild=0`). |
 | 3 Ladennamen | später ein Sheet für alle Namen | **nicht jetzt.** Die Stränge sammeln nebenbei jede Platzhalter-Stelle (`[…]`) in einer Liste `docs/plan/namen-stellen.json` (wo, was für ein Name, wie viele) – daraus wird später das Sheet. Kein Name wird erfunden. |
 | 4 Haustüren begehbar? | so viele Häuser wie möglich begehbar und designt | **Strang H** (Abschnitt 4). |
 | 5 G343 und Kleinkram der Karte | später, notfalls neu generieren | **keine Kartenpolitur.** Die Stränge ändern Karte und Generator nicht; Befunde der Karte nur in eine Liste. Neue Mechaniken lesen die Karte über Daten, damit eine neu generierte Karte sie nicht bricht. |
@@ -46,6 +46,8 @@ Jeder Strang arbeitet ein Paket je Lauf ab, fertig und geprüft vor dem nächste
 |---|---|---|
 | M0 | Grüner Ausgangsstand: alle Node- und Welttests auf der Hauptfassung laufen, jede rote Prüfung mit Ursache; Gruppen-Erwartung und Totalschaden im Fahrtest wie in `uebergabe-ausbau.md` 6.4/6.5 vorgeschlagen | Liste aller Prüfungen mit Ergebnis; nichts gelockert |
 | M1 | **Aktionsschicht aus dem Gamedesign**: zuerst eine Liste aller Handlungen, die die Entscheidungen 25.11./27.11. vorsehen (je Zeile: Entscheidung mit Quelle, wo, Bedingung, welcher Kern, Ereignis, sichtbare Folge); dann `src/k3/aktionen.js`, das genau diese Handlungen in der Welt anbietet und die Kerne direkt aufruft | jede Handlung der Liste ist in der Welt ausführbar und prüfbar; fehlt einem Kern etwas dafür, steht es als Lücke in der Liste (nicht als Knopf) |
+| **U** | **UI und Hauptmenü (hohe Priorität, Wunsch 09.12., 00:19: „Ganz wichtig: UI und ein Hauptmenü“)**: Hauptmenü (Neues Spiel, Weiterspielen, Laden, Einstellungen, Beenden), Pause mit Einstellungen (Grafik, Ton, Tasten, Sicht), HUD (Geld nur bei Änderung + Portemonnaie, Uhr, Fahndung, Leben, Waffe – nach Entscheidung 25.11.), Stadtplan und Minikarte, Telefon/Telefonzelle, Inventar, Meldungen, Aktionsanzeige der Aktionsschicht; ersetzt das Entwickler-Fenster als Bedienung (das bleibt auf U für Tests). Teilen in U1 Hauptmenü und Pause, U2 HUD und Meldungen, U3 Karte, Telefon, Inventar | Spiel startet im Hauptmenü; jede Ansicht ohne Entwickler-Fenster erreichbar; Test je Ansicht |
+| **K** | **Kesselhaus als Basis** (Entscheidungen 11.11., `entscheidungen.md` „Kesselhaus“): erste Basis aus dem Spielanfang (Ablauf Anfang als Platzhalter: entlassen → Anwalt → Schlüssel zum Kesselhaus), Unterschlupf und Speicherort, Bett/Schlafen (Zeit vorspulen), Lager für Ware und Waffen, Anfänge des Anbaus (Kern `labor.js`/`ware.js`), Garten, Einrichten mit Dingen aus dem Baumarkt (Immobilien-Kern), Fahrzeug abstellen; nutzt den Innenraum Kesselhaus von Spur E | Start im Spiel endet am Kesselhaus; Speichern, Schlafen, Lager, Anbau dort spielbar; Test je Handlung |
 | M2 | **Ein Ereignisweg**: jede Tat (Überfall, Kampf, Schuss, Autoklau, Einbruch, Ware) erzeugt ein Ereignis mit Nummer, das Leute, Zeugen, Polizei, Gerücht, Ruf und Crews lesen | Prüfung: jede Tat-Art erreicht alle Leser; Meldezeit für jede Tat |
 | M3 | **Querverbindungen**: Gerücht wirkt auf Kundschaft und Preise; Überfall/Schutzgeld wirkt auf Pleite; Ruf aus allen Taten; Crews und Reviere wirken auf Läden und Leute; Pleiten neu messen | Langlauf 12 Spielmonate, Messgrößen wie 27.11.; Pleiten im Bereich, den der Projektinhaber festlegt (Frage, Vorschlag 3–6 % im Jahr) |
 | M4 | **Fehlende Kerne ins Spiel**: Speichern/Laden, Ruf, Immobilien, Ware, Crews, Leute ansprechen/bedrohen/bestechen, Szenen | je Kern mindestens eine Aktion in der Welt, Sprungpunkt, Test |
@@ -74,7 +76,7 @@ Folge: **nahtlos statt Blende** – der Innenraum liegt im Haus selbst, an der e
 **Klarstellung 09.12., 00:13:** Die Schießerei war nur ein Beispiel. Die Häuser sind allgemein nahtlos begehbar, mit Fenstern und Deckung als Grundlage für viele Spielszenen; die Reihenfolge von Strang M bleibt (M0 … M6), Kampf (M8) bleibt in der Reserve.
 
 ### Reihenfolge
-M0 zuerst (ein Lauf), dann M und H nebeneinander. H braucht von M nur die Aktionsschicht (M1) für Einkauf und Überfall drinnen (H2/H4) – bis dahin baut H Räume und Wege.
+M0 zuerst (ein Lauf), dann M und H nebeneinander. **Strang M in dieser Reihenfolge: M0, M1, U (U1–U3), K, M2 … M11.** H braucht von M nur die Aktionsschicht (M1) für Einkauf und Überfall drinnen (H2/H4) – bis dahin baut H Räume und Wege.
 
 ### Abgleich mit den Säulen des Genres (09.12., 00:2x; Anlass: „wasserfest … nach einem GTA ähnlichen Spiel“)
 Eigenes Spiel, nichts übernommen; geprüft wurde nur, ob jede Säule eines Open-World-Crime-Spiels vorkommt.
@@ -105,6 +107,12 @@ Eigenes Spiel, nichts übernommen; geprüft wurde nur, ob jede Säule eines Open
 | H8 | Bahnhofshalle in den Platzhalter-Kasten (W35) | `wahlen-e.md` W35 |
 Reihenfolge der Reserve: R1 Jobs am Steuer, H7, R2 Heist, H8. Ein Lauf nimmt Reserve nur, wenn sein Strang fertig ist oder das nächste Paket nachweislich auf etwas wartet (im Kurzstand vermerkt).
 
+## 4a. Bilder mit fal (Freigabe 09.12., 00:19: „Benutz ruhig fal für Bilder für alles was du brauchst. Höchstens 5 Bilder pro Bereich.“)
+- Ein Bereich = ein Paket (z. B. U1, U2, U3, K, H3, M10). Höchstens 5 Bilder je Bereich, Fehlversuche mitgezählt; die Zahl je Bereich steht im Kurzstand.
+- Stil: die Referenzen in `art/stil/final/` und der UI-Entwurf „Buntstift wie die Welt“ (03.12.) als Vorgabe; nur eigene Marken (`marken.md`), keine echten Logos, keine echten Personen, keine fremden Spielbilder als Vorlage.
+- Vor dem Einbau Selbstprüfung (passt zum Stil? Text im Bild unleserlich oder Platzhalter? keine echte Marke?), Herkunft in `art/spiel/<bereich>/HERKUNFT.md`, Originale in `tools/originale.py`/`docs/plan/originale.json`. Kein Text, Name oder Spruch im Bild (Namen sind Design).
+- Alles Aussehen bleibt kippbar; die Abendliste zeigt die neuen Bilder.
+
 ## 4b. Vorgaben statt Warten (gesetzt 09.12., 00:0x, alle kippbar)
 Kein Lauf wartet auf eine Antwort. Wo eine Entscheidung fehlt, gilt bis zur Antwort:
 - **Pleiten:** 3–6 % der Läden im Jahr – **entschieden vom Projektinhaber 09.12., 00:10 („Pleitenquote passt“)**; als eine Zahl in einer Datei.
@@ -120,7 +128,7 @@ Kein Lauf wartet auf eine Antwort. Wo eine Entscheidung fehlt, gilt bis zur Antw
 Fragen dazu sammeln die Läufe in `kurzstand-<m|h>.md` unter „Fragen“; die Abendliste nennt sie.
 
 ## 5. Was die Stränge nicht tun
-Keine Karten- oder Generatoränderung, keine Bilder (fal), keine Namen, Sprüche, Slang (nur `[Platzhalter]`, gesammelt für das Namens-Sheet), nichts online, `fahren.js` nicht ändern, nichts aus `alt/`.
+Keine Karten- oder Generatoränderung, keine Namen, Sprüche, Slang (nur `[Platzhalter]`, gesammelt für das Namens-Sheet), nichts online, `fahren.js` nicht ändern, nichts aus `alt/`.
 
 ## 6. Fragen an den Projektinhaber (gesammelt, nicht blockierend)
 - Story: Hauptfigur, Auftraggeber, roter Faden (bis dahin Platzhalter-Aufträge).
