@@ -1,10 +1,10 @@
 {
- "status": "frei",
- "start": "2026-12-09 00:18",
- "herzschlag": "2026-12-09 00:18",
- "strang": "M",
+ "status": "läuft",
+ "start": "2026-12-09 00:48",
+ "herzschlag": "2026-12-09 00:48",
+ "strang": "H",
  "auftrag": "",
- "paket": "M0 (angefangen)",
+ "paket": "M0 (H-Lauf, M0 noch nicht fertig)",
  "erledigt_m": [],
  "erledigt_h": [],
  "notiz": "Freigegeben 09.12., 00:45 nach Abgleich und Fragerunde („Ja, starten“). Neue Reihenfolge: strang-lauf.md 6b."
