@@ -137,3 +137,5 @@ Geprüft gegen die Säulen des Genres (`mechaniken-plan.md` Abgleich), `geschich
 4. Beziehungen wie die Freundinnen in San Andreas – ja oder nein?
 5. Radio: Sender, Musikrichtungen, Moderation; Regen macht das Fahren rutschiger (ändert `fahren.js`)?
 6. Namen für alles (Sheet, später).
+
+**Antworten 09.12., 00:50:** 3. Notdienst-Jobs: „Ja, definitiv. Sehr wichtig für den Bau jetzt auch.“ → neues Paket M17 direkt nach M2. 4. Beziehungen: nein. 5. Radio: Sender, Songs, Moderationen und Interviews nehmen Kollegen auf und liefern später → M10 baut das System zum Einspielen mit Anleitung, bis dahin Platzhalter. Offen: Story und Ende, Regen beim Fahren, Namen.

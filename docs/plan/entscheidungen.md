@@ -1946,3 +1946,9 @@ Offen waren `erfahrungen.md` 9, 14, 15, 16, 17, 18 (3, 6, 7, 8, 10, 11, 12 hatte
 - 09.12. 00:44 Sucht/Nüchternheit: zwei gleich starke Wege ([Drauf]/[Clean] als Platzhalter), Entzug als spielbare Durststrecke mit Rückfällen
 - 09.12. 00:44 Glücksspiel: Schulden ja, Kredit im Hinterzimmer ab einer Stufe, wer nicht zahlt wird von Eintreibern gesucht
 - 09.12. 00:44 Tonträger: Tauschen im Mixtape-Laden (gegen Sender, Lacke, Kleidung), gefundene Musik läuft im Auto und im Kesselhaus (Plattenspieler im Growhaus)
+
+## 09.12.2026, 00:50 – Notdienste, keine Beziehungen, Radio von Kollegen
+- Wortlaut: „3. Ja, definitiv. Sehr wichtig für den Bau jetzt auch. 4. Nein. 5. Radiosender werden von anderen Kollegen gemacht und später eingebaut. Das muss auch vorbereitet werden. Die Idee ist, dass Kollegen Songs und Radiomoderationen und Interviews und alles was dazugehört aufnehmen, sodass es später unique Radiosender passend zur Zeit und Thema gibt.“
+- **Notdienst-Jobs** (Krankenwagen, Feuerwehr, Polizei-Einsätze) als Paket M17 in der Hauptreihe direkt nach M2.
+- **Keine Beziehungen/Dates** wie in San Andreas.
+- **Radio:** M10 baut das System zum Einspielen (Senderformat, Ordner, Mischregel, Zeit- und Themenbezug, Anleitung `docs/radio-anleitung.md` für die Kollegen); bis zur Lieferung Platzhalter.
