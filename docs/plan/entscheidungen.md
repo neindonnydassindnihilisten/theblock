@@ -1922,3 +1922,8 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 
 ## 09.12.2026, 00:19 – UI und Hauptmenü vorrangig, Kesselhaus als Basis, fal frei (5 je Bereich)
 - „Kesselhaus als Basis wie geplant auch drin? Ganz wichtig: UI und ein Hauptmenü. Benutz ruhig fal für Bilder für alles was du brauchst. Höchstens 5 Bilder pro Bereich.“ → Strang M: M0, M1, U (UI und Hauptmenü), K (Kesselhaus als Basis), dann M2 …; fal nach `mechaniken-plan.md` 4a.
+
+## 09.12.2026, 00:21–00:3x – Stopp; Abgleich „geplant, aber nicht im Plan“
+- Wortlaut (00:21): „Dann fehlt dir was. Kesselhaus war definitiv als ausbaubare Basis geplant, mit upgradable Parkplätzen und so. Stoppe alles bis wir rausgefunden haben warum du diese Info nicht hast“; danach: „Ja, wir hatten viel geplant. Check mal durch.“
+- **Ursache:** Der Mechaniken-Plan vom 08.12. stützte sich nur auf die Berichte ab 25.11.; frühe Entscheidungen (11.–18.11.) und System-Entwürfe (`bausystem.md`, `immobilien.md`, `npc-system.md`) wurden nicht gelesen; `bausystem.md` war als Karte-2-Entwurf gekennzeichnet, der Ideen-Durchgang Abschnitte 3–18 nie gemacht.
+- **Ergebnis:** `geplant-nicht-im-plan.md` (rund 60 Punkte mit Quelle und Stand). Eingearbeitet in `mechaniken-plan.md`: K1–K4 (Anfang/Unterschlupf, Growhaus, Bausystem mit Stellplätzen, Einrichten), M3/M4/M8/M9/M11/U erweitert, neu M12 Körper, M13 Glücksspiel, M14 Freizeit, M15 Sichten, M16 Leute unterwegs, Reserve R3–R6; neue Reihenfolge. **Wartet auf Freigabe; Läufe bleiben angehalten.**

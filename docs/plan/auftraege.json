@@ -38060,6 +38060,22 @@
      "fehlt": "laufen in den geplanten Aufgaben bis 11.12."
     }
    ]
+  },
+  {
+   "id": "2026-12-09-0032-abgleich",
+   "zeit": "2026-12-09 00:32",
+   "eingetragen": "2026-12-09 00:32",
+   "wortlaut": "„Dann fehlt dir was. Kesselhaus war definitiv als ausbaubare Basis geplant, mit upgradable Parkplätzen und so. Stoppe alles bis wir rausgefunden haben warum du diese Info nicht hast“ – „Ja, wir hatten viel geplant. Check mal durch.“",
+   "anforderungen": [
+    "Entscheidungen und System-Docs ganz lesen",
+    "Liste ‚geplant, aber nicht im Plan‘ lesbar in /mnt/project-files",
+    "in den Plan einarbeiten",
+    "keine Läufe neu starten bis zur Freigabe"
+   ],
+   "deutung": "Nur Doku: docs/plan/geplant-nicht-im-plan.md, mechaniken-plan.md (K1–K4, M12–M16, Reserve R3–R6, Reihenfolge), strang-lauf.md. Kein Code, keine Spieldatei.",
+   "bezug": "2026-12-09-0000-straenge",
+   "status": "teilweise",
+   "fehlt": "Freigabe des Projektinhabers für Liste und Reihenfolge; Läufe bleiben angehalten"
   }
  ]
 }
