@@ -118,3 +118,22 @@
 - 09.12. 00:44 Tonträger: Tauschen im Mixtape-Laden (gegen Sender, Lacke, Kleidung), gefundene Musik läuft im Auto und im Kesselhaus (Plattenspieler im Growhaus)
 
 Eingetragen in `entscheidungen.md` und `mechaniken-plan.md`. Offen bleibt nur Coolness (später).
+
+## 10. Gegencheck Game- und Worldbuilding (09.12., 00:5x)
+Geprüft gegen die Säulen des Genres (`mechaniken-plan.md` Abgleich), `geschichte.md`, `leitfaden.md`, `viertel-karte3.md`, `gesamtplan.md` und die Entscheidungen.
+
+**Lücken, die ich mit Platzhaltern planen kann (jetzt im Plan):**
+| Lücke | Wohin |
+|---|---|
+| Geführter Einstieg: die erste Spielstunde (Kesselhaus, erstes Geld, erster Einkauf, erstes Auto) mit kurzen Hinweisen statt eines Tutorials; „Der Anfang ist zugleich die Einführung“ (`geschichte.md`) | K1 und M11 |
+| Statistik und Fortschritt (Ruf, Besitz, Sammelsachen, Taten) als Seite im Pausenmenü, für Langzeitmotivation | U3 |
+| Was die Mächte tun, wenn ihre Aufmerksamkeit steigt (Angebot, Warnung, Angriff auf Betriebe oder Kesselhaus) | M3 |
+| Rolle jedes der 19 Gebiete von Karte 3 im Spiel (wer herrscht, was man dort verdient, welche Gefahr) – `viertel.md` gilt nur für Karte 2 | M3 (als Daten-Tabelle, kippbar) |
+
+**Nur du kannst entscheiden:**
+1. Story: wer der „anonyme Wohltäter“ ist und was er will, roter Faden, Hauptfiguren.
+2. Gibt es ein Ende (Abspann nach der Hauptgeschichte, danach frei weiter) oder bleibt es endlos?
+3. Notdienst-Nebenjobs wie in GTA (Krankenwagen, Feuerwehr, Bürgerwehr) – ja oder nein?
+4. Beziehungen wie die Freundinnen in San Andreas – ja oder nein?
+5. Radio: Sender, Musikrichtungen, Moderation; Regen macht das Fahren rutschiger (ändert `fahren.js`)?
+6. Namen für alles (Sheet, später).
