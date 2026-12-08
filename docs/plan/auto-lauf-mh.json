@@ -1,11 +1,11 @@
 {
- "status": "läuft",
+ "status": "angehalten",
  "start": "2026-12-09 00:18",
  "herzschlag": "2026-12-09 00:18",
  "strang": "M",
  "auftrag": "",
- "paket": "M0",
+ "paket": "M0 (angefangen)",
  "erledigt_m": [],
  "erledigt_h": [],
- "notiz": "angelegt 09.12.2026, 00:03"
+ "notiz": "Stopp durch Projektinhaber 09.12., 00:21"
 }
