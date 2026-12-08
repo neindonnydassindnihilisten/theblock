@@ -50,7 +50,6 @@ Jeder Strang arbeitet ein Paket je Lauf ab, fertig und geprüft vor dem nächste
 | M3 | **Querverbindungen**: Gerücht wirkt auf Kundschaft und Preise; Überfall/Schutzgeld wirkt auf Pleite; Ruf aus allen Taten; Crews und Reviere wirken auf Läden und Leute; Pleiten neu messen | Langlauf 12 Spielmonate, Messgrößen wie 27.11.; Pleiten im Bereich, den der Projektinhaber festlegt (Frage, Vorschlag 3–6 % im Jahr) |
 | M4 | **Fehlende Kerne ins Spiel**: Speichern/Laden, Ruf, Immobilien, Ware, Crews, Leute ansprechen/bedrohen/bestechen, Szenen | je Kern mindestens eine Aktion in der Welt, Sprungpunkt, Test |
 | M5 | **Spielschleife und Spieler-Bot**: ein Node-Bot spielt die Schleife (Ankommen → Geld → Ruf → Wohnung → Betrieb) über die Aktionsschicht und misst Zeiten | Zeiten je Stufe als Messgröße; GL3/GL4 geklärt |
-| M8 | **Kampf ins Spiel** (nach M2): Nahkampf C2 fertig, Schuss/Wurf als Handlung, Polizei schießt zurück (Stufen), Treffer über Strahlen gegen die Körper der Welt und der Innenräume; Regeln und Zahlen nach Fragerunde 27.11., Steuerung einfach, Gefühl später | Treffer- und Deckungstest; Reaktionen von Leuten und Polizei |
 | M6 | **Leben sichtbar**: Reaktionen als Platzhalter in der Welt (Zeichen über dem Kopf, Fluchtlauf, Gaffer stehen, Melder läuft zur Zelle), Polizei als Wagen wo `polizeiwagen.js` es schon kann | Bildrunde an 5 Stellen; Test zählt sichtbare Reaktionen |
 
 ### Strang H – Häuser begehbar, nahtlos (Entscheidung 09.12., 00:10)
@@ -64,10 +63,10 @@ Folge: **nahtlos statt Blende** – der Innenraum liegt im Haus selbst, an der e
 | H2 | **Ladenräume je Ladenart**, nahtlos (Schaufenster als große Öffnung, Tresen, Lager, Hinterzimmer) | alle Läden mit Tür begehbar |
 | H3 | **Einrichtung als Platzhalter-Körper** nach Zweck, mit Angabe „Deckung“ (halb/ganz) je Möbel | Bildrunde „Sieht das in echt so aus?“ an 10 Häusern |
 | H4 | **Einbindung**: Benannte zu Hause; Einbruch; Wohnung mieten/kaufen und Unterschlupf; Polizei und Leute sehen nur durch Öffnungen | je Verbindung eine Prüfung |
-| H5 | **Schießerei im Haus** (mit M8 Kampf): Deckung an Wänden und Möbeln, aus dem Fenster schießen, Polizei umstellt das Haus, nimmt Stellung hinter Wagen und Ecken, stürmt (SEK nach Stufe 3); Schuss-Strahlen gegen Wände/Fenster aus derselben Körperliste wie H0 | Szene „Schießerei im Haus“ als Sprungpunkt; Test: Treffer nur durch Öffnungen, Deckung hält |
+| H5 | **Innenräume als Grundlage für alle Kerne** (keine einzelne Szene): gemeinsame Schnittstelle Sicht- und Schuss-Strahl, Deckung, Fenster, Wege drinnen; die vorhandenen Kerne nutzen sie (Leute und Zeugen sehen durch Fenster, Polizei sucht und umstellt Häuser, Überfall und Einbruch drinnen, Unterschlupf, Kampf); Schießereien sind damit eine mögliche Szene unter vielen | je Kern eine Prüfung, dass er die Innenräume richtig sieht |
 | H6 | Leistung und Größe: Bilder je Sekunde mit vielen Häusern im Umkreis (Mac misst der Projektinhaber), Dateigröße wächst um wenige MB | Messung hier; Mac-Messung über die Test-Brücke, wenn verbunden |
 
-**Damit rückt Kampf vor:** M8 (Kampf ins Spiel) wird regulär nach M2 gebaut (Strang M: M0, M1, M2, M8, M3 …), weil H5 ihn braucht.
+**Klarstellung 09.12., 00:13:** Die Schießerei war nur ein Beispiel. Die Häuser sind allgemein nahtlos begehbar, mit Fenstern und Deckung als Grundlage für viele Spielszenen; die Reihenfolge von Strang M bleibt (M0 … M6), Kampf (M8) bleibt in der Reserve.
 
 ### Reihenfolge
 M0 zuerst (ein Lauf), dann M und H nebeneinander. H braucht von M nur die Aktionsschicht (M1) für Einkauf und Überfall drinnen (H2/H4) – bis dahin baut H Räume und Wege.
@@ -76,10 +75,11 @@ M0 zuerst (ein Lauf), dann M und H nebeneinander. H braucht von M nur die Aktion
 | # | Paket | Quelle |
 |---|---|---|
 | M7 | Jobs am Steuer, Taxi zuerst (45 % + Trinkgeld): Arbeitgeber Taxizentrale und Verkehrsbetrieb als **Daten-Ergänzung** an einem vorhandenen Betrieb bzw. Ort (eigene Datei, keine Karten-/Generatoränderung) | Entscheidung 03.12., `bauzettel-steuer-ab.md` |
+| M8 | Kampf ins Spiel: Nahkampf C2 fertig, Schuss/Wurf als Handlung, Polizei schießt zurück, Treffer über Strahlen gegen Welt und Innenräume (Schnittstelle H5); Regeln und Zahlen nach Fragerunde 27.11., Steuerung einfach, Gefühl später | Ausbau-Fragerunde 27.11. „Kampf“ |
 | M9 | Heist C7 (ruht) als Ablauf über Aktionsschicht und Innenräume | Ausbau-Plan C7 |
 | H7 | weitere Grundriss-Vorlagen (Hinterhaus, Eckhaus, Kneipe klein, Werkstatt) | `architektur.md` 5a, Spur E |
 | H8 | Bahnhofshalle in den Platzhalter-Kasten (W35) | `wahlen-e.md` W35 |
-Reihenfolge der Reserve: M7, H7, M9, H8. Ein Lauf nimmt Reserve nur, wenn sein Strang fertig ist oder das nächste Paket nachweislich auf etwas wartet (im Kurzstand vermerkt).
+Reihenfolge der Reserve: M7, M8, H7, M9, H8. Ein Lauf nimmt Reserve nur, wenn sein Strang fertig ist oder das nächste Paket nachweislich auf etwas wartet (im Kurzstand vermerkt).
 
 ## 4b. Vorgaben statt Warten (gesetzt 09.12., 00:0x, alle kippbar)
 Kein Lauf wartet auf eine Antwort. Wo eine Entscheidung fehlt, gilt bis zur Antwort:

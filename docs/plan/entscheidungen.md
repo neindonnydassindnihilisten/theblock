@@ -1918,3 +1918,4 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 ## 09.12.2026, 00:10 – Pleiten 3–6 %, Häuser nahtlos begehbar für Schießereien
 - „Pleitenquote passt“: 3–6 % der Läden im Jahr.
 - „Es wäre krass wenn so viele Gebäude betretbar und innen ausgebaut sind. Dann sind Szenen wie Shootouts mit Polizei möglich …“: Innenräume nahtlos an der echten Stelle, Fenster als Öffnungen aus dem Raster, Wände als Deckung; Kampf (M8) rückt vor. Plan: `mechaniken-plan.md` Strang H.
+- Klarstellung 00:13: „Was ich genannt habe war ja nur ein Beispiel.“ Keine Sonderstellung der Schießerei; Häuser allgemein nahtlos mit Fenstern und Deckung als Grundlage; Strang M in alter Reihenfolge, Kampf in der Reserve.
