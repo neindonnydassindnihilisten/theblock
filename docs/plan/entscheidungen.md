@@ -1927,3 +1927,22 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - Wortlaut (00:21): „Dann fehlt dir was. Kesselhaus war definitiv als ausbaubare Basis geplant, mit upgradable Parkplätzen und so. Stoppe alles bis wir rausgefunden haben warum du diese Info nicht hast“; danach: „Ja, wir hatten viel geplant. Check mal durch.“
 - **Ursache:** Der Mechaniken-Plan vom 08.12. stützte sich nur auf die Berichte ab 25.11.; frühe Entscheidungen (11.–18.11.) und System-Entwürfe (`bausystem.md`, `immobilien.md`, `npc-system.md`) wurden nicht gelesen; `bausystem.md` war als Karte-2-Entwurf gekennzeichnet, der Ideen-Durchgang Abschnitte 3–18 nie gemacht.
 - **Ergebnis:** `geplant-nicht-im-plan.md` (rund 60 Punkte mit Quelle und Stand). Eingearbeitet in `mechaniken-plan.md`: K1–K4 (Anfang/Unterschlupf, Growhaus, Bausystem mit Stellplätzen, Einrichten), M3/M4/M8/M9/M11/U erweitert, neu M12 Körper, M13 Glücksspiel, M14 Freizeit, M15 Sichten, M16 Leute unterwegs, Reserve R3–R6; neue Reihenfolge. **Wartet auf Freigabe; Läufe bleiben angehalten.**
+
+## 09.12.2026, 00:35–00:44 – Fragerunde zum Ideen-Durchgang (Auswahl zum Anklicken)
+Offen waren `erfahrungen.md` 9, 14, 15, 16, 17, 18 (3, 6, 7, 8, 10, 11, 12 hatte der Projektinhaber am 27.11. an Claude gegeben; 4, 5, 8, 13 in der Fragerunde 25.11.), dazu die Fragen aus `geplant-nicht-im-plan.md` 9.
+- 09.12. 00:35 Uhr: Armbanduhr der Figur (Blick aufs Handgelenk, keine Daueranzeige) [Empfehlung war Handy]
+- 09.12. 00:36 Speichern: abgerissene Seite, Reste aller Speicherungen bleiben am Rand
+- 09.12. 00:36 Stadtplan: wie früher (Hinweis unter dem Zeiger, Position blinkt, Filter, Läden als Emailleschilder), aber Straßen und Viertel fest beschriftet (Straßennamen = Platzhalter für das Namens-Sheet)
+- 09.12. 00:37 Ping: nur auf Karte und Radar, nicht in der Welt
+- 09.12. 00:37 Ego-Hände: ja, je Waffe Ruhe- und Aktionsbild, Hautton und Ärmelfarbe der Figur, nachts dunkler
+- 09.12. 00:39 Isometrische Sicht: Lauf darf die Kamera im Motor ändern, mit Bauzettel vorher; Bau in einer Kopie des Motors, Prüfung, dass die anderen Sichten gleich bleiben
+- 09.12. 00:39 Charaktereditor: vorerst nur Kleidung wechseln (Kleiderschrank, Kleidung als Daten); Editor kommt später
+- 09.12. 00:40 Coolness: später ausdenken, nicht bauen
+- 09.12. 00:42 Läden: richtige Stores wie früher (Verkäufer hinter der Theke, Waren an der Wand, mit der Hand zeigen, Zettel mit Bild, Werten, Kaufen)
+- 09.12. 00:43 Sonderläden: alle übernehmen (Hehler, Lackierer, Schrottpresse, Mixtape-Laden mit Speichern und Tauschbörse, Praxis, Bastler mit Autobombe, Baumarkt, Tuner); Orte als Daten an vorhandenen Läden
+- 09.12. 00:43 Schichten: vier Schichten je Viertel steuern Polizei-Tempo, Müll, Boden, Passanten, Autos, Beute, Preise (Zahlen aus erfahrung-altes-spiel.json KLASSE/VK)
+- 09.12. 00:43 Tageslänge: 48 Minuten bleiben (1 Spielminute = 2 s)
+- 09.12. 00:43 Mehrspieler: jedes neue System hält jetzt die 10 Regeln aus mehrspieler.md ein; gebaut wird Mehrspieler später
+- 09.12. 00:44 Sucht/Nüchternheit: zwei gleich starke Wege ([Drauf]/[Clean] als Platzhalter), Entzug als spielbare Durststrecke mit Rückfällen
+- 09.12. 00:44 Glücksspiel: Schulden ja, Kredit im Hinterzimmer ab einer Stufe, wer nicht zahlt wird von Eintreibern gesucht
+- 09.12. 00:44 Tonträger: Tauschen im Mixtape-Laden (gegen Sender, Lacke, Kleidung), gefundene Musik läuft im Auto und im Kesselhaus (Plattenspieler im Growhaus)

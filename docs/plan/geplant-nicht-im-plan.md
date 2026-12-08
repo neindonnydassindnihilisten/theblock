@@ -99,9 +99,22 @@
 | Coolness-Faktor (Hose hängt tiefer) | I, `ideen.md` | wodurch man cool wird, ist offen |
 | Story-Kampagne mit Telefon-Aufträgen in Phasen | I, `ideen.md` | Story ist Design: Frage |
 
-## 9. Was ich nicht entscheiden darf (gesammelte Fragen)
-1. **Ideen-Durchgang:** Die Abschnitte 9, 14, 15, 16, 17 und 18 in `erfahrungen.md` sind noch nicht mit dir durchgegangen (Fragerunde läuft seit 09.12.). Die Pakete M12 bis M16 und K2 bis K4 bauen nach den Entscheidungen oben und setzen für den Rest Platzhalter, die du später kippen kannst. Ist das okay, oder willst du den Durchgang vorher machen?
-2. Sucht und Nüchternheit: zwei gleich starke Wege, oder Gut und Schlecht? Namen der Wege?
-3. Glücksspiel: Schulden und Geldeintreiber mit dabei?
-4. Wofür sind Kassetten, Platten und CDs gut?
-5. Isometrische Sicht: darf ein Lauf dafür die Kamera im Motor anfassen (Bauzettel vorher)?
+## 9. Fragerunde 09.12., 00:35–00:44 (beantwortet)
+- 09.12. 00:35 Uhr: Armbanduhr der Figur (Blick aufs Handgelenk, keine Daueranzeige) [Empfehlung war Handy]
+- 09.12. 00:36 Speichern: abgerissene Seite, Reste aller Speicherungen bleiben am Rand
+- 09.12. 00:36 Stadtplan: wie früher (Hinweis unter dem Zeiger, Position blinkt, Filter, Läden als Emailleschilder), aber Straßen und Viertel fest beschriftet (Straßennamen = Platzhalter für das Namens-Sheet)
+- 09.12. 00:37 Ping: nur auf Karte und Radar, nicht in der Welt
+- 09.12. 00:37 Ego-Hände: ja, je Waffe Ruhe- und Aktionsbild, Hautton und Ärmelfarbe der Figur, nachts dunkler
+- 09.12. 00:39 Isometrische Sicht: Lauf darf die Kamera im Motor ändern, mit Bauzettel vorher; Bau in einer Kopie des Motors, Prüfung, dass die anderen Sichten gleich bleiben
+- 09.12. 00:39 Charaktereditor: vorerst nur Kleidung wechseln (Kleiderschrank, Kleidung als Daten); Editor kommt später
+- 09.12. 00:40 Coolness: später ausdenken, nicht bauen
+- 09.12. 00:42 Läden: richtige Stores wie früher (Verkäufer hinter der Theke, Waren an der Wand, mit der Hand zeigen, Zettel mit Bild, Werten, Kaufen)
+- 09.12. 00:43 Sonderläden: alle übernehmen (Hehler, Lackierer, Schrottpresse, Mixtape-Laden mit Speichern und Tauschbörse, Praxis, Bastler mit Autobombe, Baumarkt, Tuner); Orte als Daten an vorhandenen Läden
+- 09.12. 00:43 Schichten: vier Schichten je Viertel steuern Polizei-Tempo, Müll, Boden, Passanten, Autos, Beute, Preise (Zahlen aus erfahrung-altes-spiel.json KLASSE/VK)
+- 09.12. 00:43 Tageslänge: 48 Minuten bleiben (1 Spielminute = 2 s)
+- 09.12. 00:43 Mehrspieler: jedes neue System hält jetzt die 10 Regeln aus mehrspieler.md ein; gebaut wird Mehrspieler später
+- 09.12. 00:44 Sucht/Nüchternheit: zwei gleich starke Wege ([Drauf]/[Clean] als Platzhalter), Entzug als spielbare Durststrecke mit Rückfällen
+- 09.12. 00:44 Glücksspiel: Schulden ja, Kredit im Hinterzimmer ab einer Stufe, wer nicht zahlt wird von Eintreibern gesucht
+- 09.12. 00:44 Tonträger: Tauschen im Mixtape-Laden (gegen Sender, Lacke, Kleidung), gefundene Musik läuft im Auto und im Kesselhaus (Plattenspieler im Growhaus)
+
+Eingetragen in `entscheidungen.md` und `mechaniken-plan.md`. Offen bleibt nur Coolness (später).

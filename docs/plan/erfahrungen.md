@@ -243,21 +243,21 @@ Stand je Abschnitt. „offen“ heißt: noch nicht miteinander durchgegangen. Na
 |---|---|---|
 | 1 Leitideen | **13.11., 12:14 – erledigt**, Ergebnis `leitfaden.md` | allem Weiteren – am besten zuerst |
 | 2 Körper und Fortbewegung | **14.11., 02:45 – erledigt**, Ergebnis `bewegung.md` 8 und 10 (Leben offen bis Kampf und Körper) | Fundament des Motors |
-| 3 Autos und Fahren | offen | Fahren fertig bauen |
-| 4 Verkehr, Taxi, Bus, Bahn | offen | Verkehr nahe Stufe, Aufträge je Auto |
-| 5 Polizei und Fahndung | offen | Wahrnehmung, Zeugen, Polizei |
-| 6 Kampf und Waffen | offen | Kampf |
-| 7 Crews, Reviere, Sprühen | offen | Crews und Revier |
-| 8 Geld und Aufstieg | offen | Datenschicht, Geld und Besitz |
-| 9 Läden | offen | Eingänge und Läden (schon beim Einkleiden) |
-| 10 Straße: Ware, Rauchen, Finden | offen | Aktivitäten; Objekte in der Welt |
-| 11 Immobilien | offen | Geld und Besitz |
-| 12 Aufträge und Aktivitäten | offen | Aktivitäten |
-| 13 Leute | offen | Bevölkerung |
-| 14 Welt | offen | Regeln für Objekte und Grün, Uhrzeit und Licht |
-| 15 Anzeigen und Bedienung | offen | erste Anzeigen im neuen Spiel |
-| 16 Sichten | offen | Figur und Ego-Sicht weiterbauen |
-| 17 Mehrspieler | offen | Mehrspieler |
-| 18 Eigene Figur | offen | Charaktereditor weiterbauen |
+| 3 Autos und Fahren | **27.11. an Claude gegeben** („Ja, Claude entscheidet“), Wahlen kippbar in `wahlen-a.md`–`wahlen-c.md` | Fahren fertig bauen |
+| 4 Verkehr, Taxi, Bus, Bahn | **25.11. Fragerunde – erledigt** (`the-block-gamedesign-entscheidungen.md` 3) | Verkehr nahe Stufe, Aufträge je Auto |
+| 5 Polizei und Fahndung | **25.11. Fragerunde – erledigt** (`the-block-gamedesign-entscheidungen.md` 3) | Wahrnehmung, Zeugen, Polizei |
+| 6 Kampf und Waffen | **27.11. an Claude gegeben** („Ja, Claude entscheidet“), Wahlen kippbar in `wahlen-a.md`–`wahlen-c.md` | Kampf |
+| 7 Crews, Reviere, Sprühen | **27.11. an Claude gegeben** („Ja, Claude entscheidet“), Wahlen kippbar in `wahlen-a.md`–`wahlen-c.md` | Crews und Revier |
+| 8 Geld und Aufstieg | **25.11. Fragerunde – erledigt** (`the-block-gamedesign-entscheidungen.md` 3) | Datenschicht, Geld und Besitz |
+| 9 Läden | **09.12., 00:35–00:44 – erledigt**, Ergebnis `entscheidungen.md` | Eingänge und Läden (schon beim Einkleiden) |
+| 10 Straße: Ware, Rauchen, Finden | **27.11. an Claude gegeben** („Ja, Claude entscheidet“), Wahlen kippbar in `wahlen-a.md`–`wahlen-c.md` | Aktivitäten; Objekte in der Welt |
+| 11 Immobilien | **27.11. an Claude gegeben** („Ja, Claude entscheidet“), Wahlen kippbar in `wahlen-a.md`–`wahlen-c.md` | Geld und Besitz |
+| 12 Aufträge und Aktivitäten | **27.11. an Claude gegeben** („Ja, Claude entscheidet“), Wahlen kippbar in `wahlen-a.md`–`wahlen-c.md` | Aktivitäten |
+| 13 Leute | **25.11. Fragerunde – erledigt** (`the-block-gamedesign-entscheidungen.md` 3) | Bevölkerung |
+| 14 Welt | **09.12., 00:35–00:44 – erledigt**, Ergebnis `entscheidungen.md` | Regeln für Objekte und Grün, Uhrzeit und Licht |
+| 15 Anzeigen und Bedienung | **09.12., 00:35–00:44 – erledigt**, Ergebnis `entscheidungen.md` | erste Anzeigen im neuen Spiel |
+| 16 Sichten | **09.12., 00:35–00:44 – erledigt**, Ergebnis `entscheidungen.md` | Figur und Ego-Sicht weiterbauen |
+| 17 Mehrspieler | **09.12., 00:35–00:44 – erledigt**, Ergebnis `entscheidungen.md` | Mehrspieler |
+| 18 Eigene Figur | **09.12., 00:35–00:44 – erledigt**, Ergebnis `entscheidungen.md` | Charaktereditor weiterbauen |
 | 19 Bewusst herausgenommen | **13.11., 12:14 – erledigt**, Ergebnis `leitfaden.md` | zusammen mit 1 |
 | 21 Offene Wünsche | **13.11., 12:14 – erledigt**, Ergebnis `leitfaden.md` | zusammen mit 1 |
