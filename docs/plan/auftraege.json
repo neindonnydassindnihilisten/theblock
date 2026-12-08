@@ -38024,6 +38024,42 @@
      "fehlt": "wartet auf Okay des Projektinhabers zum Plan"
     }
    ]
+  },
+  {
+   "id": "2026-12-09-0000-straenge",
+   "zeit": "2026-12-09 00:00",
+   "eingetragen": "2026-12-09 00:03",
+   "wortlaut": "Auswahl auf der Karte „Stränge M (Mechaniken) und H (begehbare Häuser) jetzt so bauen lassen?“: „Ja, beide Stränge, 3 Tage“ – „M0 grüner Prüfstand zuerst, dann M und H stündlich im Wechsel bis Freitag; vor jedem Bau Sicherung, Fragen nur zu Design und Namen.“",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-08-2352-mechaniken",
+   "deutung": "Okay zum Plan docs/plan/mechaniken-plan.md. Stränge M und H laufen als geplante Aufgaben im Wechsel (alle 2 Stunden je Strang) bis Freitag 11.12.2026, 23:00 (Berlin), Anleitung docs/plan/strang-lauf.md, Sperre docs/plan/auto-lauf-mh.json. Jeder Lauf trägt einen eigenen Auftrag mit diesem Okay und bezug 2026-12-09-0000-straenge ein.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Anleitung und Sperre für die Stränge",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/strang-lauf.md",
+       "enthaelt": [
+        "Strang M",
+        "Strang H",
+        "auto-lauf-mh.json"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Pakete M0–M6 und H0–H5 bauen",
+     "status": "offen",
+     "fehlt": "laufen in den geplanten Aufgaben bis 11.12."
+    }
+   ]
   }
  ]
 }
