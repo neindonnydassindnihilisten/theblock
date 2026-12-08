@@ -1,5 +1,5 @@
 {
- "status": "angehalten",
+ "status": "frei",
  "start": "2026-12-09 00:18",
  "herzschlag": "2026-12-09 00:18",
  "strang": "M",
@@ -7,5 +7,5 @@
  "paket": "M0 (angefangen)",
  "erledigt_m": [],
  "erledigt_h": [],
- "notiz": "Stopp durch Projektinhaber 09.12., 00:21"
+ "notiz": "Freigegeben 09.12., 00:45 nach Abgleich und Fragerunde („Ja, starten“). Neue Reihenfolge: strang-lauf.md 6b."
 }

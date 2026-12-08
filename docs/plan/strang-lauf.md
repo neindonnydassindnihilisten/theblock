@@ -1,6 +1,6 @@
 # Anleitung für die Läufe der Stränge M und H (09.–11.12.2026)
 
-**Angehalten seit 09.12., 00:21 (Stopp durch den Projektinhaber).** Läufe starten erst wieder, wenn er den Abgleich `geplant-nicht-im-plan.md` und die neue Reihenfolge freigegeben hat.
+**Wieder freigegeben 09.12., 00:45** („Läufe mit dem ergänzten Plan jetzt wieder starten?“ – „Ja, starten“), nach Stopp um 00:21, Abgleich `geplant-nicht-im-plan.md` und Fragerunde (Entscheidungen 09.12., 00:35–00:44). Es gilt die neue Reihenfolge in Punkt 6b; die Fragerunde-Antworten stehen in den Paketen von `mechaniken-plan.md`. Die isometrische Sicht (M15) darf die Kamera im Motor ändern – nur mit Bauzettel vorher und in einer Kopie des Motors.
 
 Okay: Auftrag 2026-12-09-0000-straenge („Ja, beide Stränge, 3 Tage“, 09.12., 00:00). Plan: `docs/plan/mechaniken-plan.md` (Pakete M0–M6, H0–H5, Grenzen Abschnitt 5). Du arbeitest automatisch: nichts fragen außer Design, Namen, Sprüche (die werden nur als Frage notiert, nie festgelegt); nach Vorschlag entscheiden, jede Wahl aufschreiben (`docs/plan/wahlen-m.md` bzw. `wahlen-h.md`, Vermerk „entschieden nach Vorschlag, 09.–11.12., kippbar“). Deutsch.
 

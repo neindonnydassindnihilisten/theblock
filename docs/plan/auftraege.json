@@ -38074,8 +38074,12 @@
    ],
    "deutung": "Nur Doku: docs/plan/geplant-nicht-im-plan.md, mechaniken-plan.md (K1–K4, M12–M16, Reserve R3–R6, Reihenfolge), strang-lauf.md. Kein Code, keine Spieldatei.",
    "bezug": "2026-12-09-0000-straenge",
-   "status": "teilweise",
-   "fehlt": "Freigabe des Projektinhabers für Liste und Reihenfolge; Läufe bleiben angehalten"
+   "status": "erledigt",
+   "freigabe": {
+    "wortlaut": "Ja, starten",
+    "zeit": "2026-12-09 00:45",
+    "frage": "Läufe mit dem ergänzten Plan jetzt wieder starten?"
+   }
   }
  ]
 }
