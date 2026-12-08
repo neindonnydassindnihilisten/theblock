@@ -1914,3 +1914,7 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 - Namen: später ein Sheet für alle Namen; bis dahin Platzhalter, Stellen werden gesammelt.
 - So viele Häuser wie möglich begehbar und designt.
 - Keine Kartenpolitur (G343 u. a. später, notfalls Karte neu generieren). Schwerpunkt: Mechaniken ausarbeiten, die miteinander funktionieren. Plan: `mechaniken-plan.md`.
+
+## 09.12.2026, 00:10 – Pleiten 3–6 %, Häuser nahtlos begehbar für Schießereien
+- „Pleitenquote passt“: 3–6 % der Läden im Jahr.
+- „Es wäre krass wenn so viele Gebäude betretbar und innen ausgebaut sind. Dann sind Szenen wie Shootouts mit Polizei möglich …“: Innenräume nahtlos an der echten Stelle, Fenster als Öffnungen aus dem Raster, Wände als Deckung; Kampf (M8) rückt vor. Plan: `mechaniken-plan.md` Strang H.

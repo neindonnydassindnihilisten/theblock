@@ -50,20 +50,24 @@ Jeder Strang arbeitet ein Paket je Lauf ab, fertig und geprüft vor dem nächste
 | M3 | **Querverbindungen**: Gerücht wirkt auf Kundschaft und Preise; Überfall/Schutzgeld wirkt auf Pleite; Ruf aus allen Taten; Crews und Reviere wirken auf Läden und Leute; Pleiten neu messen | Langlauf 12 Spielmonate, Messgrößen wie 27.11.; Pleiten im Bereich, den der Projektinhaber festlegt (Frage, Vorschlag 3–6 % im Jahr) |
 | M4 | **Fehlende Kerne ins Spiel**: Speichern/Laden, Ruf, Immobilien, Ware, Crews, Leute ansprechen/bedrohen/bestechen, Szenen | je Kern mindestens eine Aktion in der Welt, Sprungpunkt, Test |
 | M5 | **Spielschleife und Spieler-Bot**: ein Node-Bot spielt die Schleife (Ankommen → Geld → Ruf → Wohnung → Betrieb) über die Aktionsschicht und misst Zeiten | Zeiten je Stufe als Messgröße; GL3/GL4 geklärt |
+| M8 | **Kampf ins Spiel** (nach M2): Nahkampf C2 fertig, Schuss/Wurf als Handlung, Polizei schießt zurück (Stufen), Treffer über Strahlen gegen die Körper der Welt und der Innenräume; Regeln und Zahlen nach Fragerunde 27.11., Steuerung einfach, Gefühl später | Treffer- und Deckungstest; Reaktionen von Leuten und Polizei |
 | M6 | **Leben sichtbar**: Reaktionen als Platzhalter in der Welt (Zeichen über dem Kopf, Fluchtlauf, Gaffer stehen, Melder läuft zur Zelle), Polizei als Wagen wo `polizeiwagen.js` es schon kann | Bildrunde an 5 Stellen; Test zählt sichtbare Reaktionen |
 
-### Strang H – Häuser begehbar
+### Strang H – Häuser begehbar, nahtlos (Entscheidung 09.12., 00:10)
+**Wortlaut:** „Es wäre krass wenn so viele Gebäude betretbar und innen ausgebaut sind. Dann sind Szenen wie Shootouts mit Polizei möglich und so, weil man dann in Gebäude rein und aus dem Fenster schießen, sich an Wänden verstecken kann und so“.
+Folge: **nahtlos statt Blende** – der Innenraum liegt im Haus selbst, an der echten Stelle; Fenster sind echte Öffnungen an den Achsen des Rasters (gleiche Lage außen wie innen); Wände sind Körper, die Deckung geben und Schüsse und Sicht aufhalten. Damit das in 3 200 Häusern trägt: Innenräume werden nur im Umkreis der Figur (Vorschlag 60 m, eine Zahl) aus den Hausdaten erzeugt und wieder abgebaut, fest aus der Haus-ID; in der Sicht von oben werden obere Geschosse und Dach des Hauses, in dem man steht, geschnitten (wie Spur E N2).
 | # | Paket | Woran fertig |
 |---|---|---|
-| H0 | Bauzettel und **Prüfung zuerst**: jede Tür aus `tueren-spiel.json` und jede Ladentür führt in einen Raum; kein Fall, Wege von der Tür zu jedem Raumteil, Fensterblick passt zur Wand | Prüfung mit Ausgangswert (heute 8 von rund 3 500) und Gegenproben |
-| H1 | **Raum-Erzeuger aus den Hausdaten** (`src/k3/innen_gen.js`): Treppenhaus hinter der Haustür, Geschosse aus der Hausform, Wohnungen je Geschoss (Zahl und Größe aus Bauart und Grundfläche: Gründerzeit, Platte, Nachkrieg, Hinterhaus), fest aus der Haus-ID (gleiche Karte = gleiche Wohnung), erst beim Betreten gebaut | alle Wohnhäuser mit Tür begehbar; Treppenhaus, Flur, Zimmer; Prüfung H0 grün |
-| H2 | **Ladenräume je Ladenart** (12 Fronten der Nacht + Ladenarten der Karte): Verkaufsraum, Tresen, Kasse, Lager, Hinterzimmer; Einkauf, Arbeit, Überfall finden drinnen statt | alle Läden mit Tür begehbar |
-| H3 | **Einrichtung als Platzhalter-Körper** nach Zweck (Bett, Tisch, Herd, Regal, Tresen …) aus `architektur.md` 5a und den Vorlagen von Spur E; „designt“ heißt hier: glaubwürdiger Grundriss und Möbel als Kästen; Aussehen und Bilder später mit dem Projektinhaber | Bildrunde „Sieht das in echt so aus?“ an 10 Häusern |
-| H4 | **Einbindung**: Benannte sind zu Hause in ihrer Wohnung; Einbruch; Wohnung mieten/kaufen (Immobilien) und Unterschlupf (Polizei II) nutzen dieselben Räume; Polizei sieht nicht durch Wände | je Verbindung eine Prüfung; Spielstand speichert die Lage drinnen |
-| H5 | Leistung und Größe: Spieldatei wächst höchstens um wenige MB (Räume werden erzeugt, nicht gespeichert) | Messung der Dateigröße und Erzeugungszeit je Haus |
+| H0 | Bauzettel und **Prüfung zuerst**: jede Haus- und Ladentür führt in einen Raum; jedes Fenster des Rasters ist innen eine Öffnung an derselben Stelle (±5 cm); kein Fall, Wege von der Tür in jeden Raum und jedes Geschoss; Sicht- und Schussstrahl geht durch Fenster und Türen, nicht durch Wände | Prüfung mit Ausgangswert (heute 8 Räume, 0 Fenster als Öffnung) und Gegenproben |
+| H1 | **Raum-Erzeuger nahtlos** (`src/k3/innen_gen.js`): Treppenhaus hinter der Haustür, Geschosse aus der Hausform, Wohnungen je Geschoss nach Bauart und Grundfläche, Innenwände, Treppen; erzeugt im Umkreis, abgebaut außerhalb | Wohnhäuser begehbar, H0 grün für sie; Zeit je Haus gemessen |
+| H1b | **Fenster als Öffnungen**: die Fassade aus dem Raster bekommt im Umkreis echte Öffnungen (Glas durchsichtig, zerbrechlich als Zustand), innen Laibung und Brüstung (rund 0,9 m) | Fenster außen = innen; Blick hinaus und hinein |
+| H2 | **Ladenräume je Ladenart**, nahtlos (Schaufenster als große Öffnung, Tresen, Lager, Hinterzimmer) | alle Läden mit Tür begehbar |
+| H3 | **Einrichtung als Platzhalter-Körper** nach Zweck, mit Angabe „Deckung“ (halb/ganz) je Möbel | Bildrunde „Sieht das in echt so aus?“ an 10 Häusern |
+| H4 | **Einbindung**: Benannte zu Hause; Einbruch; Wohnung mieten/kaufen und Unterschlupf; Polizei und Leute sehen nur durch Öffnungen | je Verbindung eine Prüfung |
+| H5 | **Schießerei im Haus** (mit M8 Kampf): Deckung an Wänden und Möbeln, aus dem Fenster schießen, Polizei umstellt das Haus, nimmt Stellung hinter Wagen und Ecken, stürmt (SEK nach Stufe 3); Schuss-Strahlen gegen Wände/Fenster aus derselben Körperliste wie H0 | Szene „Schießerei im Haus“ als Sprungpunkt; Test: Treffer nur durch Öffnungen, Deckung hält |
+| H6 | Leistung und Größe: Bilder je Sekunde mit vielen Häusern im Umkreis (Mac misst der Projektinhaber), Dateigröße wächst um wenige MB | Messung hier; Mac-Messung über die Test-Brücke, wenn verbunden |
 
-### Jeden Abend testbar (Wunsch 09.12., 00:02)
-Jeden Abend (bis 20 Uhr) liegt in `0-spielversionen/` eine Abendfassung mit allem, was an dem Tag fertig und geprüft wurde, und `NEU_<datum>_zum-testen.md` mit je System: was es tut, Sprungpunkt, was ausprobieren, worauf achten. Ist nichts fertig, steht das dort. Anleitung: `strang-lauf.md` Punkt 10.
+**Damit rückt Kampf vor:** M8 (Kampf ins Spiel) wird regulär nach M2 gebaut (Strang M: M0, M1, M2, M8, M3 …), weil H5 ihn braucht.
 
 ### Reihenfolge
 M0 zuerst (ein Lauf), dann M und H nebeneinander. H braucht von M nur die Aktionsschicht (M1) für Einkauf und Überfall drinnen (H2/H4) – bis dahin baut H Räume und Wege.
@@ -72,16 +76,15 @@ M0 zuerst (ein Lauf), dann M und H nebeneinander. H braucht von M nur die Aktion
 | # | Paket | Quelle |
 |---|---|---|
 | M7 | Jobs am Steuer, Taxi zuerst (45 % + Trinkgeld): Arbeitgeber Taxizentrale und Verkehrsbetrieb als **Daten-Ergänzung** an einem vorhandenen Betrieb bzw. Ort (eigene Datei, keine Karten-/Generatoränderung) | Entscheidung 03.12., `bauzettel-steuer-ab.md` |
-| M8 | Kampf ins Spiel: Nahkampf C2 fertig, Schuss/Wurf als Handlung mit Reaktionen (Regeln und Zahlen nach Fragerunde 27.11.; Steuerung nur als einfache Taste, Gefühl später) | Ausbau-Fragerunde 27.11. „Kampf“ |
 | M9 | Heist C7 (ruht) als Ablauf über Aktionsschicht und Innenräume | Ausbau-Plan C7 |
-| H6 | weitere Grundriss-Vorlagen (Hinterhaus, Eckhaus, Kneipe klein, Werkstatt) | `architektur.md` 5a, Spur E |
-| H7 | Bahnhofshalle in den Platzhalter-Kasten (W35) | `wahlen-e.md` W35 |
-Reihenfolge der Reserve: M7, M8, H6, M9, H7. Ein Lauf nimmt Reserve nur, wenn sein Strang fertig ist oder das nächste Paket nachweislich auf etwas wartet (im Kurzstand vermerkt).
+| H7 | weitere Grundriss-Vorlagen (Hinterhaus, Eckhaus, Kneipe klein, Werkstatt) | `architektur.md` 5a, Spur E |
+| H8 | Bahnhofshalle in den Platzhalter-Kasten (W35) | `wahlen-e.md` W35 |
+Reihenfolge der Reserve: M7, H7, M9, H8. Ein Lauf nimmt Reserve nur, wenn sein Strang fertig ist oder das nächste Paket nachweislich auf etwas wartet (im Kurzstand vermerkt).
 
 ## 4b. Vorgaben statt Warten (gesetzt 09.12., 00:0x, alle kippbar)
 Kein Lauf wartet auf eine Antwort. Wo eine Entscheidung fehlt, gilt bis zur Antwort:
-- **Pleiten:** Arbeitswert 3–6 % der Läden im Jahr (Schalter in einer Datei, eine Zahl änderbar).
-- **Innenräume:** mit Schnitt (Raum außerhalb, kurze Blende) für alle gewöhnlichen Häuser; nahtlos nur Sonderbauten wie bisher.
+- **Pleiten:** 3–6 % der Läden im Jahr – **entschieden vom Projektinhaber 09.12., 00:10 („Pleitenquote passt“)**; als eine Zahl in einer Datei.
+- **Innenräume:** nahtlos (entschieden 09.12., 00:10, Strang H). Umkreis 60 m als Vorgabe, eine Zahl.
 - **Offene Punkte 5.1 des Gamedesign-Berichts:** Vorschlag des Berichts gilt (Zeitmaß Polizei, Takte, Festnahme als Fahrgast nur im stehenden Wagen, Spurwechsel so lassen).
 - **Namen, Sprüche, Aussehen:** Platzhalter `[…]`, Stelle in `namen-stellen.json`; Möbel und Leute als Kästen bzw. abgetönte Figur.
 - **Fehlt einem Paket ein Ort in der Karte** (z. B. Taxizentrale): Daten-Ergänzung an einem vorhandenen Haus, als Wahl notiert.
@@ -92,8 +95,7 @@ Fragen dazu sammeln die Läufe in `kurzstand-<m|h>.md` unter „Fragen“; die A
 Keine Karten- oder Generatoränderung, keine Bilder (fal), keine Namen, Sprüche, Slang (nur `[Platzhalter]`, gesammelt für das Namens-Sheet), nichts online, `fahren.js` nicht ändern, nichts aus `alt/`.
 
 ## 6. Fragen an den Projektinhaber (gesammelt, nicht blockierend)
-- Pleiten im Jahr: Vorschlag 3–6 % (sichtbarer Wandel, aber nicht jede fünfte Laden-Tür). Bis zur Antwort misst M3 nur.
-- Innenräume mit Schnitt (Raum außerhalb der Stadt, kurze Blende) für die vielen Häuser, nahtlos nur für Sonderbauten wie bisher – Vorschlag, weil nahtlose Räume in 3 200 Häusern die Welt schwer machen.
+- (beantwortet 09.12., 00:10: Pleiten 3–6 %, Innenräume nahtlos)
 
 ## Quellen
 - `/mnt/project-files/2-stand-und-berichte/the-block-nacht-0712.md` (07.12.), `the-block-bestandsaufnahme-1206.md` (06.12.)
