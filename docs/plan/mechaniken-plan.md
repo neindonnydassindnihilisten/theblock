@@ -62,6 +62,9 @@ Jeder Strang arbeitet ein Paket je Lauf ab, fertig und geprüft vor dem nächste
 | H4 | **Einbindung**: Benannte sind zu Hause in ihrer Wohnung; Einbruch; Wohnung mieten/kaufen (Immobilien) und Unterschlupf (Polizei II) nutzen dieselben Räume; Polizei sieht nicht durch Wände | je Verbindung eine Prüfung; Spielstand speichert die Lage drinnen |
 | H5 | Leistung und Größe: Spieldatei wächst höchstens um wenige MB (Räume werden erzeugt, nicht gespeichert) | Messung der Dateigröße und Erzeugungszeit je Haus |
 
+### Jeden Abend testbar (Wunsch 09.12., 00:02)
+Jeden Abend (bis 20 Uhr) liegt in `0-spielversionen/` eine Abendfassung mit allem, was an dem Tag fertig und geprüft wurde, und `NEU_<datum>_zum-testen.md` mit je System: was es tut, Sprungpunkt, was ausprobieren, worauf achten. Ist nichts fertig, steht das dort. Anleitung: `strang-lauf.md` Punkt 10.
+
 ### Reihenfolge
 M0 zuerst (ein Lauf), dann M und H nebeneinander. H braucht von M nur die Aktionsschicht (M1) für Einkauf und Überfall drinnen (H2/H4) – bis dahin baut H Räume und Wege.
 
