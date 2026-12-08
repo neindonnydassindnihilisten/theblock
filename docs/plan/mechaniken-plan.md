@@ -14,15 +14,18 @@ Auftrag 2026-12-08-2352-mechaniken. Zweig `claude/project-thread-u7fbq2` (Basis 
 | 4 Haustüren begehbar? | so viele Häuser wie möglich begehbar und designt | **Strang H** (Abschnitt 4). |
 | 5 G343 und Kleinkram der Karte | später, notfalls neu generieren | **keine Kartenpolitur.** Die Stränge ändern Karte und Generator nicht; Befunde der Karte nur in eine Liste. Neue Mechaniken lesen die Karte über Daten, damit eine neu generierte Karte sie nicht bricht. |
 
+## 1b. Maßstab (Klarstellung des Projektinhabers, 09.12., 00:01)
+„Die Entwicklerknöpfe sind eigentlich nicht relevant erstmal“. **Die Mechaniken werden aus dem Gamedesign abgeleitet, nicht aus dem, was die Entwickler-Knöpfe heute bedienen.** Maßgeblich sind: Gamedesign-Entscheidungen 25.11. (Abschnitt 3 und Nachtrag 11:21), Ausbau-Fragerunde 27.11. (Abschnitt 1, Design von Jobs, Aufstieg, Kampf), Gamedesign-Bericht 27.11. Abschnitt 5 und `erfahrungen.md`/`leitfaden.md` („klarkommen und aufsteigen in einer lebendigen Stadt“). Jedes Paket beginnt mit der Liste der Design-Entscheidungen, die es umsetzt, und prüft gegen diese – nicht gegen Knöpfe. Die Knöpfe und das Entwickler-Fenster bleiben nur Werkzeug zum Testen; die Zahl der Knöpfe ist keine Messgröße.
+
 ## 2. Was es gibt (gemessen bzw. nachgelesen am 08.12.)
 - **42 Rechenkerne** in `src/k3/` (Geld, Wirtschaft, Betriebe, Leute I/II, Polizei I/II, Polizeiwagen, ÖPNV, Taxi, Straßenbahn, Mitfahren, Arbeit, Kurier, Kleinkram, Aufstieg, Immobilien, Ware, Labor, Fund, Flohmarkt, Telefon, Sucht, Rausch, Leben, Nahkampf, Schuss, Wurf, Kampfreaktion, Crews, Szenen, Heist, Ermittlung, Inventar, Spielstand, Autoklau, Schaden, Autohändler, Rennen, Wagentypen, Verkehrsleute, Innen …), fast alle mit Node-Test und Gegenproben (Berichte: `uebergabe-gamedesign.md`, `uebergabe-ausbau.md`).
-- **Spielschicht** `tools/karte3/spiel.js` (269 Zeilen): Leiste, Ziel, Menü L. Sie **drückt die Knöpfe des Entwickler-Fensters** (eine Wahrheit, aber keine Spielbedienung).
+- **Spielschicht** `tools/karte3/spiel.js` (269 Zeilen): Leiste, Ziel, Menü L. Sie drückt heute die Knöpfe des Entwickler-Fensters – das ist ein Notbehelf, kein Maßstab (Abschnitt 1b).
 - **Innenräume:** Kern `innen.js` mit 8 Räumen (Kesselhaus, Laden mit Hinterzimmer L119, Altbauwohnung G503, Plattenwohnung L1758_3, Garage L238, Keller G2721, Kneipe L103, Lagerhalle L333). Dazu seit 07.12. **3 239 Haustüren** an 3 189 Häusern und Ladentüren aus `tueren-spiel.json` – sie führen heute nirgends hin.
 
 ## 3. Was fehlt oder nicht zusammenspielt
 Abgleich der Kerne mit der Spielschicht (`grep` auf den Kernnamen in `spiel.js`, 08.12.) und der Bestandsaufnahme vom 06.12.:
 
-1. **Bedienung statt Knöpfe.** 314 Knöpfe, davon zeigen 26 (8 %) etwas in der Welt (06.12.). Viele Knöpfe wirken nur am richtigen Ort, ohne Weg dorthin. Das Spiel braucht eine **Aktionsschicht**: Aktionen als Aufrufe der Kerne (nicht über Knöpfe), angeboten dort, wo man steht (Tür, Person, Auto, Tresen), mit einer Taste.
+1. **Mechaniken im Spiel statt im Entwickler-Fenster.** Was die Entscheidungen vom 25.11. und 27.11. beschreiben (Zeuge geht melden, Taxi winken, Schwarzfahren, Bargeld verlieren, Schutzgeld, Leute merken sich dich …), muss als Handlung in der Welt passieren: dort, wo man steht (Tür, Person, Auto, Tresen), mit einer Taste und sichtbarer Folge. Das ist die **Aktionsschicht** – abgeleitet aus dem Gamedesign, je Entscheidung eine Handlung.
 2. **Kerne ohne Weg ins Spiel** (kein Bezug in `spiel.js`): Aufstieg (Ruf), Crews, Immobilien, Ware und Labor, Rausch, Szenen, Ermittlung, Heist (ruht), Leute ansprechen/bedrohen/bestechen (npc2), **Speichern und Laden** (spielstand). Arbeit läuft nur über Laden-Knöpfe.
 3. **Querverbindungen fehlen** (aus den Berichten):
    - Überfall schadet Läden kaum; das Gerücht im Viertel wirkt nicht auf Kundschaft und Preise (5.1 b).
@@ -42,7 +45,7 @@ Jeder Strang arbeitet ein Paket je Lauf ab, fertig und geprüft vor dem nächste
 | # | Paket | Woran fertig |
 |---|---|---|
 | M0 | Grüner Ausgangsstand: alle Node- und Welttests auf der Hauptfassung laufen, jede rote Prüfung mit Ursache; Gruppen-Erwartung und Totalschaden im Fahrtest wie in `uebergabe-ausbau.md` 6.4/6.5 vorgeschlagen | Liste aller Prüfungen mit Ergebnis; nichts gelockert |
-| M1 | **Aktionsschicht**: `src/k3/aktionen.js` – jede Aktion als Eintrag (wo möglich, Bedingung, Aufruf des Kerns, Ereignis, Rückmeldung); Menü L und geführte Runde laufen darüber statt über Knöpfe | jede bisherige Menü-Aktion geht ohne Knopf; Test vergleicht Wirkung Knopf vs. Aktion |
+| M1 | **Aktionsschicht aus dem Gamedesign**: zuerst eine Liste aller Handlungen, die die Entscheidungen 25.11./27.11. vorsehen (je Zeile: Entscheidung mit Quelle, wo, Bedingung, welcher Kern, Ereignis, sichtbare Folge); dann `src/k3/aktionen.js`, das genau diese Handlungen in der Welt anbietet und die Kerne direkt aufruft | jede Handlung der Liste ist in der Welt ausführbar und prüfbar; fehlt einem Kern etwas dafür, steht es als Lücke in der Liste (nicht als Knopf) |
 | M2 | **Ein Ereignisweg**: jede Tat (Überfall, Kampf, Schuss, Autoklau, Einbruch, Ware) erzeugt ein Ereignis mit Nummer, das Leute, Zeugen, Polizei, Gerücht, Ruf und Crews lesen | Prüfung: jede Tat-Art erreicht alle Leser; Meldezeit für jede Tat |
 | M3 | **Querverbindungen**: Gerücht wirkt auf Kundschaft und Preise; Überfall/Schutzgeld wirkt auf Pleite; Ruf aus allen Taten; Crews und Reviere wirken auf Läden und Leute; Pleiten neu messen | Langlauf 12 Spielmonate, Messgrößen wie 27.11.; Pleiten im Bereich, den der Projektinhaber festlegt (Frage, Vorschlag 3–6 % im Jahr) |
 | M4 | **Fehlende Kerne ins Spiel**: Speichern/Laden, Ruf, Immobilien, Ware, Crews, Leute ansprechen/bedrohen/bestechen, Szenen | je Kern mindestens eine Aktion in der Welt, Sprungpunkt, Test |
