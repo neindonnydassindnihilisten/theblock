@@ -856,6 +856,24 @@
     "docs/plan/pruefer-vorlage.md": "f491d0581eee"
    },
    "abgeglichen": "2026-11-30"
+  },
+  "pruefstand": {
+   "doc": "docs/plan/bauzettel-pruefstand-mh.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/mechaniken-plan.md",
+    "docs/plan/uebergabe-ausbau.md",
+    "docs/plan/strang-lauf.md",
+    "docs/plan/pruefer-vorlage.md"
+   ],
+   "hinweis": "STRANG-MH: angelegt 09.12.2026, 00:5x (Lauf H, Paket M0 Prüfstand). Gelesen: mechaniken-plan ganz, uebergabe-ausbau ganz, strang-lauf ganz, pruefer-vorlage ganz.",
+   "stand": {
+    "docs/plan/mechaniken-plan.md": "e263ee7b7db8",
+    "docs/plan/uebergabe-ausbau.md": "8f929f28c4c4",
+    "docs/plan/strang-lauf.md": "5e51bfea42c1",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee"
+   },
+   "abgeglichen": "2026-12-08"
   }
  },
  "eintraege": [

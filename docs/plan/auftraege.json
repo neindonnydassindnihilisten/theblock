@@ -38080,6 +38080,68 @@
     "zeit": "2026-12-09 00:45",
     "frage": "Läufe mit dem ergänzten Plan jetzt wieder starten?"
    }
+  },
+  {
+   "id": "2026-12-09-0048-m0",
+   "zeit": "2026-12-09 00:48",
+   "eingetragen": "2026-12-09 00:55",
+   "wortlaut": "Geplanter Lauf Strang H (macht M0 weiter, solange M0 nicht fertig ist; strang-lauf.md 6b).",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "pruefstand",
+   "deutung": "Paket M0 laut docs/plan/bauzettel-pruefstand-mh.md: alle Prüfungen auf der Hauptfassung laufen lassen, Liste mit Ergebnis und Ursache je Rot (docs/plan/pruefstand-m0.md).",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfstand-Werkzeug",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/pruefstand_mh.py",
+       "enthaelt": [
+        "def lauf",
+        "ergebnis.json"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Liste aller Prüfungen mit Ergebnis und Ursache",
+     "status": "offen",
+     "fehlt": "Läufe noch nicht durch"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "Grüner Ausgangsstand: alle Node- und Welttests auf der Hauptfassung laufen, jede rote Prüfung mit Ursache",
+     "regel": "Jede Prüfung läuft auf der Hauptfassung; jede rote bekommt eine nachgewiesene Ursache; nichts gelockert."
+    },
+    "docs/plan/uebergabe-ausbau.md": {
+     "zitat": "Fahrtests: Den Wagen zwischen den Teilen reparieren, damit Teil 3 und 4 die Fahrphysik messen und nicht den Totalschaden.",
+     "regel": "6.5 als Vorschlag umsetzen; bekannte Ursachen aus Abschnitt 4 als Ausgangswert vergleichen."
+    },
+    "docs/plan/strang-lauf.md": {
+     "zitat": "Rote Prüfung ohne gefundene Ursache nach einem Lauf",
+     "regel": "Prüfung zuerst mit Gegenproben; Sperre mit Herzschlag alle 30 min; ohne Ursache im Kurzstand vermerken, nicht flicken."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Zweiter Prüfer als Subagent vor Abschluss; seine Befunde gelten als Fehler."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: test/k3-*.cjs (87 Rechentests, 57 Gegenproben-Läufe, 51 Welttests + karte3-lade) und die Hauptfassung dist/der-block-spiel-raster-stadt.html (40,4 MB).",
+    "f2": "Annahmen siehe Bauzettel ## Annahmen (Argument der Welttests, Ladetest grün, Pfad /home/claude/theblock als Verweis, Knopf Wagen heil).",
+    "f3": "Die roten Prüfungen werden bis zur Stelle zurückverfolgt; Vergleich mit den bekannten Ursachen aus uebergabe-ausbau.md Abschnitt 4.",
+    "f4": "Werkzeug tools/pruefstand_mh.py steht vor jeder Änderung; Ausgangswert = erster Lauf ohne Änderung (ergebnis.json).",
+    "f5": "Kein Bild: M0 ändert nichts am Spiel; der Ladetest zeigt die Datei unverändert.",
+    "f6": "Kleinster Schritt: Liste mit Ergebnis (pruefstand-m0.md). Nicht angefasst: Kerne, Karte, fahren.js, welt_motor.html, Hauptspieldatei."
+   }
   }
  ]
 }
