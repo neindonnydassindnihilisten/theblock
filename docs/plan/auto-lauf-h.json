@@ -1,9 +1,9 @@
 {
- "status": "läuft",
+ "status": "frei",
  "start": "2026-12-09 22:49",
  "herzschlag": "2026-12-09 23:23",
  "strang": "H",
  "auftrag": "2026-12-09-2250-h2b",
- "paket": "H2b1 fertig, Schluss des Laufs (Sucht-Mutationen laufen)",
- "notiz": "Lauf H 15 (2026-12-09 20:49–22:08): Fragen 12 und 11 nach Vorschlag (WH70–WH73), zweiter Prüfer 7 Befunde (Befund 1: 27 eingesperrte Körper, behoben, HZ1), HL1–HL16 grün außer HL7 102292 (Frage 13), Zeit grün, Welt HLW1–HLW6 grün auf der Probe; nicht in der Hauptfassung"
+ "paket": "H2b1 fertig (Kern und Prüfung, Lauf 16); nächstes: H2b2 Welt-Schicht auf der Probe (MH_H2), Frage 13 und 14 offen",
+ "notiz": "Lauf H 16 (2026-12-09 22:50–23:23): H2b1 „richtige Stores“ – Kern src/k3/laden_theke.js, Prüfung test/k3-laden-theke.cjs HT0–HT8 grün (249 Läden, 443 Haken), Gegenproben 8/8, zweiter Prüfer 17 Befunde behandelt; sucht.js Haken im_laden (WH81); nicht in der Hauptfassung"
 }
