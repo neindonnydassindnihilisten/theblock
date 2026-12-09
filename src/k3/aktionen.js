@@ -68,7 +68,7 @@
   h('auftauchen', 'Polizei', 'Unterschlupf verlassen', Q_POL, { wo: 'drin', kern: 'polizei2.js', aufruf: 'Q.raus()', ev: [], folge: 'Figur steht vor der Tür', tue: T => T.Q.raus() });
   h('umziehen', 'Polizei', 'Im Unterschlupf umziehen', Q_POL, { wo: 'drin', kern: 'polizei2.js', aufruf: 'Q.umziehen()', ev: [], folge: 'andere Kleidung ohne Kauf', tue: T => T.Q.umziehen() });
   h('lackieren', 'Polizei', 'Wagen umlackieren lassen', Q_POL, { wo: 'laden', filter: (o, T) => !!(T.Q && T.Q.D && T.Q.D.werkstaetten.some(k => k.id === o.id)), r: R('Q', 'werkstatt_m', 15), kern: 'polizei2.js', aufruf: 'Q.lackieren()', ev: [], ev_spaeter: ['lackiert'], folge: 'Wagen 30 Spielminuten in der Werkstatt, danach andere Farbe', tue: T => T.Q.lackieren() });
-  h('uniform', 'Polizei', 'Uniform nehmen', Q_POL, { wo: 'wache', r: R('Q', 'laden_m', 8), kern: 'polizei2.js', aufruf: 'Q.uniform()', ev: [], folge: 'Figur in Uniform; Polizei erkennt sie nicht als Gesuchte', tue: T => T.Q.uniform() });
+  h('uniform', 'Polizei', 'Uniform nehmen', Q_POL, { tat: true, wo: 'wache', r: R('Q', 'laden_m', 8), kern: 'polizei2.js', aufruf: 'Q.uniform()', ev: [], folge: 'Figur in Uniform; Polizei erkennt sie nicht als Gesuchte', tue: T => T.Q.uniform() });
   h('kaution', 'Polizei', 'Kaution zahlen', Q_POL, { wo: 'gewahrsam', kern: 'polizei2.js', aufruf: 'Q.kaution()', ev: ['freigelassen'], folge: 'Figur frei vor der Wache, Bargeld weniger', tue: T => T.Q.kaution() });
   h('sitzen', 'Polizei', 'Bis morgen sitzen', Q_POL, { typ: 'automatisch', wo: 'gewahrsam', kern: 'polizei2.js', aufruf: 'Q.frei(\'gesessen\') im Schritt', ev: ['freigelassen'], folge: 'frei um 8 Uhr; keine Handlung nötig (Warten)' });
 
@@ -91,7 +91,7 @@
   h('schutzgeld_abholen', 'Wirtschaft', 'Schutzgeld abholen', Q_WI, { wo: 'laden', filter: schutzLaden, r: R('Be', 'nah_m', 8), kern: 'betriebe.js', aufruf: 'Be.schutzgeld_abholen(laden)', ev: ['schutzgeld_abgeholt'], folge: 'Bargeld (schwarz) mehr', tue: (T, z) => T.Be.schutzgeld_abholen(z) });
   h('betrieb_kaufen', 'Wirtschaft', 'Betrieb kaufen', Q_WI, { wo: 'laden', filter: offenerLaden, r: R('Be', 'nah_m', 8), kern: 'betriebe.js', aufruf: 'Be.kaufen(laden)', ev: ['betrieb_gekauft'], folge: 'Betrieb gehört der Figur, Einnahmen sammeln sich', tue: (T, z) => T.Be.kaufen(z) });
   h('einnahmen_abholen', 'Wirtschaft', 'Einnahmen abholen', Q_WI, { wo: 'laden', filter: eigenerLaden, r: R('Be', 'nah_m', 8), kern: 'betriebe.js', aufruf: 'Be.abholen(laden)', ev: [], folge: 'Bargeld (sauber) mehr', tue: (T, z) => T.Be.abholen(z) });
-  h('waschen', 'Wirtschaft', 'Schwarzgeld zum Waschen einlegen', Q_WI, { wo: 'laden', filter: eigenerLaden, r: R('Be', 'nah_m', 8), kern: 'betriebe.js', aufruf: 'Be.einlegen(laden, pf)', ev: [], folge: 'Schwarzgeld weniger; kommt über die Kasse sauber zurück (Obergrenze)', tue: (T, z, a) => T.Be.einlegen(z, a) });
+  h('waschen', 'Wirtschaft', 'Schwarzgeld zum Waschen einlegen', Q_WI, { tat: true, wo: 'laden', filter: eigenerLaden, r: R('Be', 'nah_m', 8), kern: 'betriebe.js', aufruf: 'Be.einlegen(laden, pf)', ev: [], folge: 'Schwarzgeld weniger; kommt über die Kasse sauber zurück (Obergrenze)', tue: (T, z, a) => T.Be.einlegen(z, a) });
   h('lieferung', 'Wirtschaft', 'Ware liefern (Lieferfahrer)', Q_WI, { wo: 'laden', kern: '–', paket: 'R1', luecke: 'Lieferfahrer (A7c) nie gebaut; der Lieferwagen-Kern fährt nur selbst' });
 
   // Leute (Entscheidungen 25.11.)
@@ -99,7 +99,7 @@
   h('ansprechen', 'Leute', 'Ansprechen', Q_LEUTE, { wo: 'person', kern: 'npc2.js', aufruf: 'N2.ansprechen(person)', ev: [], folge: 'Antwort [freundlich]/[knapp]/[abweisend], Person bleibt stehen, merkt sich die Figur', tue: (T, z) => T.N2.ansprechen(z) });
   h('bedrohen', 'Leute', 'Bedrohen (auch Zeugen einschüchtern)', Q_LEUTE, { wo: 'person', kern: 'npc2.js', aufruf: 'N2.bedrohen(person)', ev: ['bedrohung'], folge: 'Person gibt nach (schweigt 7 Tage), flieht, wehrt sich oder geht melden', tue: (T, z) => T.N2.bedrohen(z) });
   h('berauben', 'Leute', 'Geld abnehmen', Q_LEUTE, { wo: 'person', kern: 'npc2.js', aufruf: 'N2.berauben(person)', ev: ['raub_passant'], folge: 'Beute aus dem Haushalt (schwarz), wenn die Person nachgibt', tue: (T, z) => T.N2.berauben(z) });
-  h('bestechen', 'Leute', 'Bestechen', Q_LEUTE, { wo: 'person', kern: 'npc2.js', aufruf: 'N2.bestechen(person, dm)', ev: [], folge: 'Person nimmt (schweigt 14 Tage) oder lehnt ab', tue: (T, z, a) => T.N2.bestechen(z, a) });
+  h('bestechen', 'Leute', 'Bestechen', Q_LEUTE, { tat: true, wo: 'person', kern: 'npc2.js', aufruf: 'N2.bestechen(person, dm)', ev: [], folge: 'Person nimmt (schweigt 14 Tage) oder lehnt ab', tue: (T, z, a) => T.N2.bestechen(z, a) });
   h('beziehungen', 'Leute', 'Leute reagieren aufeinander, Freunde', Q_LEUTE, { typ: 'automatisch', wo: 'person', kern: 'npc2.js', aufruf: 'im Schritt (Freunde, Gerücht)', folge: 'keine Handlung des Spielers' });
 
   // Jobs (Ausbau-Fragerunde 27.11.)
@@ -128,10 +128,10 @@
   h('haus_kaufen', 'Unterwelt', 'Mietshaus kaufen', Q_UW, { wo: 'mietshaus', r: R('Im', 'nah_m', 5), kern: 'immobilien.js', aufruf: 'Im.kaufe_haus(haus)', ev: [], folge: 'Miete sammelt sich im Mietfach', tue: (T, z) => T.Im.kaufe_haus(z) });
   h('haus_verkaufen', 'Unterwelt', 'Mietshaus verkaufen', Q_UW, { wo: 'mietshaus', r: R('Im', 'nah_m', 5), kern: 'immobilien.js', aufruf: 'Im.verkaufe_haus(haus)', ev: [], folge: 'Geld zurück', tue: (T, z) => T.Im.verkaufe_haus(z) });
   h('miete_abholen', 'Unterwelt', 'Miete abholen', Q_UW, { wo: 'mietshaus', r: R('Im', 'nah_m', 5), kern: 'immobilien.js', aufruf: 'Im.miete_abholen(haus)', ev: [], folge: 'Bargeld (sauber) mehr', tue: (T, z) => T.Im.miete_abholen(z) });
-  h('hehler_kaufen', 'Unterwelt', 'Ware beim Hehler kaufen', Q_UW, { wo: 'hehler', r: R('Wa', 'nah_m', 8), kern: 'ware.js', aufruf: 'Wa.kaufe(hehler, sorte, n)', ev: [], folge: 'Ware in der Tasche, Bargeld weniger', tue: (T, z, a) => T.Wa.kaufe(z, a && a.sorte, a && a.n) });
+  h('hehler_kaufen', 'Unterwelt', 'Ware beim Hehler kaufen', Q_UW, { tat: true, wo: 'hehler', r: R('Wa', 'nah_m', 8), kern: 'ware.js', aufruf: 'Wa.kaufe(hehler, sorte, n)', ev: [], folge: 'Ware in der Tasche, Bargeld weniger', tue: (T, z, a) => T.Wa.kaufe(z, a && a.sorte, a && a.n) });
   h('ticken', 'Unterwelt', 'Ware an einen Kunden verkaufen', Q_UW, { wo: 'person', kern: 'ware.js', aufruf: 'Wa.ticke(person, sorte)', ev: ['ticken'], folge: 'Bargeld (schwarz) mehr; Zeugen möglich', tue: (T, z, a) => T.Wa.ticke(z.nr, a) });
-  h('labor_einrichten', 'Unterwelt', 'Labor in der eigenen Wohnung einrichten', Q_UW, { wo: 'wohnung', r: R('Im', 'nah_m', 5), kern: 'labor.js', aufruf: 'La.einrichte(wohnung, sorte)', ev: [], folge: 'Wohnung stellt Ware her', tue: (T, z, a) => T.La.einrichte(z, a) });
-  h('labor_abholen', 'Unterwelt', 'Ware aus dem Labor holen', Q_UW, { wo: 'wohnung', r: R('Im', 'nah_m', 5), kern: 'labor.js', aufruf: 'La.abhole(wohnung)', ev: [], folge: 'Ware in der Tasche', tue: (T, z) => T.La.abhole(z) });
+  h('labor_einrichten', 'Unterwelt', 'Labor in der eigenen Wohnung einrichten', Q_UW, { tat: true, wo: 'wohnung', r: R('Im', 'nah_m', 5), kern: 'labor.js', aufruf: 'La.einrichte(wohnung, sorte)', ev: [], folge: 'Wohnung stellt Ware her', tue: (T, z, a) => T.La.einrichte(z, a) });
+  h('labor_abholen', 'Unterwelt', 'Ware aus dem Labor holen', Q_UW, { tat: true, wo: 'wohnung', r: R('Im', 'nah_m', 5), kern: 'labor.js', aufruf: 'La.abhole(wohnung)', ev: [], folge: 'Ware in der Tasche', tue: (T, z) => T.La.abhole(z) });
   h('crews', 'Unterwelt', 'Crews und Reviere (Respekt, Angriff)', Q_UW, { wo: 'person', kern: 'crews.js', paket: 'M1b', luecke: 'Kern hängt über verknuepfe, nicht in der Gesamtwelt – M1b' });
   h('heist', 'Unterwelt', 'Heist', 'Ausbau 29.11., 16:3x: „Heists ruhen“', { wo: 'ort', kern: 'heist.js', paket: 'R2', luecke: 'ruht (Entscheidung 29.11.)' });
 
@@ -255,7 +255,7 @@
     let g = null;
     for (const x of HANDLUNGEN) {
       if (x.gruppe !== g) { g = x.gruppe; z.push('## ' + g, '', '| Handlung | Entscheidung (Quelle) | Wo | Kern, Aufruf | Ereignis | Sichtbare Folge | Paket |', '|---|---|---|---|---|---|---|'); }
-      const ev = x.luecke ? '–' : (x.ev.length ? x.ev.join(', ') : 'keins' + (x.typ ? '' : ' (Lücke für M2, wenn es eine Tat ist)')) + (x.ev_spaeter ? '; später: ' + x.ev_spaeter.join(', ') : '');
+      const ev = x.luecke ? '–' : (x.ev.length ? x.ev.join(', ') : (x.tat ? '**keins – Tat ohne Ereignis, Lücke für M2**' : 'keins')) + (x.ev_spaeter ? '; später: ' + x.ev_spaeter.join(', ') : '');
       z.push('| ' + [x.text + ' (`' + x.id + '`)' + (x.typ ? ' – ' + x.typ : ''), x.quelle, x.wo, x.kern + (x.aufruf ? ', `' + x.aufruf + '`' : ''), ev, x.luecke ? '**Lücke:** ' + x.luecke : x.folge, x.paket].map(s => String(s).replace(/\|/g, '/')).join(' | ') + ' |');
       const n = HANDLUNGEN.indexOf(x); if (!HANDLUNGEN[n + 1] || HANDLUNGEN[n + 1].gruppe !== g) z.push('');
     }

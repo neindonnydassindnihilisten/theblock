@@ -114,7 +114,8 @@ const tage = (w, n) => { const t0 = w.W.uhr.tag; for (let d = 1; d <= n; d++) { 
 const FALL = {};
 // Taxi
 FALL.taxi_rufen = { vor: w => { const z = w.D.k3p.telefone.find(t => w.T.TX.platz_bei(t[1], t[2]).length); setz(w.W, z[1], z[2]); geld(w.T, 50); return {}; }, s: 1, folge: w => !!w.T.TX.ruf || w.T.TX.taxis.some(t => t.kunde) || 'kein Taxi unterwegs' };
-FALL.taxi_winken = { nochmal: 'kein_taxi', vor: w => { const h = ort(w, 'halt_bus'); an(w, h); geld(w.T, 50); w.W.laufe_echt(20); return {}; }, s: 1, folge: w => w.T.TX.taxis.some(t => t.kunde) || 'kein Taxi gewunken', weich: 'kein_taxi' };
+// Winken: neben ein freies Taxi im Verkehr stellen (Lage wie im Kern: V.lage), bis 60 s warten, bis eines kommt
+FALL.taxi_winken = { nochmal: 'kein_taxi', vor: w => { geld(w.T, 50); for (const h of w.A.orte('halt_bus').slice(0, 12)) { an(w, h); for (let i = 0; i < 30; i++) { for (const a of w.T.V.autos.filter(a => w.T.TX.frei(a))) { const q = w.T.V.lage(a); for (const p of w.T.TX.platz_bei(q.x, q.y)) { const g = w.T.TX.weg_fuer(a, p); if (g && w.T.TX.weg_laenge(a.seg, a.d, g, p, a.l) < 300) { setz(w.W, p.x, p.y); return {}; } } } w.W.laufe_echt(1); } } return 'kein freies Taxi im Verkehr'; }, s: 1, folge: w => w.T.TX.taxis.some(t => t.kunde) || 'kein Taxi gewunken' };
 const imTaxi = w => { const z = w.D.k3p.telefone.find(t => w.T.TX.platz_bei(t[1], t[2]).length); setz(w.W, z[1], z[2]); geld(w.T, 200); w.A.tue('taxi_rufen');
   for (let i = 0; i < 400 && !w.T.TX.taxis.some(t => t.kunde && t.zustand === 'steht'); i++) w.W.laufe_echt(1);
   const t = w.T.TX.taxis.find(t => t.kunde && t.zustand === 'steht'); if (!t) return 'Taxi kam nicht'; const p = w.T.TX.pid.get(t.platz); setz(w.W, p.x, p.y); return {}; };
@@ -131,7 +132,7 @@ for (const [k, K, Mk, art] of [['bus', 'O', 'MB', 'halt_bus'], ['tram', 'S', 'MT
   FALL[k + '_schwarz'] = { vor: w => { w.W.uhr.stelle(9); return amBus(w); }, s: 0.2, folge: w => (w.T[Mk].fahrt && w.T[Mk].fahrt.wie === 'keiner') || 'keine Schwarzfahrt' };
   const drin = w => { w.W.uhr.stelle(9); const r = amBus(w); if (typeof r === 'string') return r; const e = w.A.tue(k + '_einsteigen'); return e.ok ? {} : 'einsteigen: ' + e.grund; };
   FALL[k + '_vorspulen'] = { vor: w => { const r = drin(w); if (typeof r === 'string') return r; const z = w.T[Mk].ziele(); return z.length ? { arg: z[0].id ?? z[0] } : 'keine Ziele'; }, s: 0.5, folge: w => !w.T[Mk].fahrt || 'noch drin' };
-  FALL[k + '_aussteigen'] = { vor: w => { const r = drin(w); if (typeof r === 'string') return r; for (let i = 0; i < 400 && !(w.T[Mk].fahrt && w.T[Mk].fahrt.bus && w.T[Mk].fahrt.bus.steht !== false && w.A.ziele(w.A.je.get(k + '_aussteigen')).length && w.T[Mk].raus_an ? false : false); i++) break; return {}; }, s: 0.2, weich: 'kein_halt', folge: w => !w.T[Mk].fahrt || 'noch drin' };
+  FALL[k + '_aussteigen'] = { vor: w => { const r = drin(w); if (typeof r === 'string') return r; for (let i = 0; i < 400 && !(w.T[Mk].fahrt && w.T[Mk].fahrt.bus && w.T[Mk].fahrt.bus.steht !== false && w.A.ziele(w.A.je.get(k + '_aussteigen')).length && w.T[Mk].raus_an ? false : false); i++) break; return {}; }, s: 0.2, folge: w => !w.T[Mk].fahrt || 'noch drin' };
 }
 // Polizei
 FALL.kleidung_kaufen = { vor: w => { const k = w.T.Q.D.klamotten.find(k => offen(w, { id: k.id })); const o = ort(w, 'laden', o => o.id === k.id); an(w, o); geld(w.T, 200); return { k: w.T.Q.kleidung }; }, folge: (w, v) => w.T.Q.kleidung !== v.k || 'Kleidung gleich' };
@@ -194,7 +195,7 @@ FALL.haus_verkaufen = { vor: eigenH, folge: (w, v) => !w.T.Im.haus_eigen(v.ziel)
 FALL.miete_abholen = { vor: w => { const r = eigenH(w); if (typeof r === 'string') return r; w.W.uhr.t = (w.T.Wi.T.monat_tage + 1) * 86400 + 10 * 3600; w.W.laufe(60); an(w, ort(w, 'mietshaus', o => o.id === r.ziel)); return Object.assign(r, { b: bar(w.T) }); }, folge: (w, v) => bar(w.T) > v.b || 'keine Miete' };
 const sorte0 = w => Object.keys(w.T.Wa.R.sorten)[0];
 FALL.hehler_kaufen = { vor: w => { w.W.uhr.stelle(20); const o = ort(w, 'hehler'); an(w, o); geld(w.T, 2000); return { ziel: o.id, arg: { sorte: sorte0(w), n: 1 } }; }, folge: w => w.T.Wa.in_tasche() > 0 || 'Tasche leer' };
-FALL.ticken = { vor: w => { w.W.uhr.stelle(20); const o = ort(w, 'hehler'); an(w, o); geld(w.T, 2000); const e = w.A.tue('hehler_kaufen', o.id, { sorte: sorte0(w), n: 5 }); if (!e.ok) return 'hehler: ' + e.grund; const r = neben(w); return typeof r === 'string' ? r : { arg: sorte0(w), b: bar(w.T) }; }, s: 0.5, folge: (w, v) => bar(w.T) > v.b || 'nichts verkauft', weich: 'will_nicht' };
+FALL.ticken = { vor: w => { w.W.uhr.stelle(20); const o = ort(w, 'hehler'); an(w, o); geld(w.T, 2000); const e = w.A.tue('hehler_kaufen', o.id, { sorte: sorte0(w), n: 5 }); if (!e.ok) return 'hehler: ' + e.grund; const r = neben(w); return typeof r === 'string' ? r : { arg: sorte0(w), b: bar(w.T) }; }, s: 0.5, folge: (w, v) => bar(w.T) > v.b || 'nichts verkauft' };
 const labW = w => { const r = eigeneW(w); return r; };
 FALL.labor_einrichten = { vor: w => { const r = labW(w); return typeof r === 'string' ? r : Object.assign(r, { arg: sorte0(w) }); }, folge: (w, v) => !!w.T.La.labor(v.ziel) || 'kein Labor' };
 FALL.labor_abholen = { vor: w => { const r = labW(w); if (typeof r === 'string') return r; const e = w.A.tue('labor_einrichten', r.ziel, sorte0(w)); if (!e.ok) return 'einrichten: ' + e.grund; w.W.uhr.t += 3 * 86400; w.W.laufe_echt(1); an(w, ort(w, 'wohnung', o => o.id === r.ziel)); return Object.assign(r, { n: w.T.Wa.in_tasche() }); }, folge: (w, v) => w.T.Wa.in_tasche() > v.n || 'nichts geholt' };
@@ -204,31 +205,31 @@ FALL.telefon_abnehmen = { vor: w => { w.W.uhr.stelle(10); return klingelt(w); },
 const abgenommen = w => { w.W.uhr.stelle(10); const r = klingelt(w); if (typeof r === 'string') return r; const e = w.A.tue('telefon_abnehmen', r.ziel); return e.ok ? r : 'abnehmen: ' + e.grund; };
 FALL.auftrag_annehmen = { vor: w => { const r = abgenommen(w); return typeof r === 'string' ? r : {}; }, folge: w => !!w.T.Tf.auftrag || 'kein Auftrag' };
 FALL.auftrag_aufgeben = { vor: w => { const r = abgenommen(w); if (typeof r === 'string') return r; const e = w.A.tue('auftrag_annehmen'); return e.ok ? {} : 'annehmen: ' + e.grund; }, folge: w => !w.T.Tf.auftrag || 'Auftrag läuft' };
-FALL.wuehlen = { vor: w => { const o = ort(w, 'fund', o => o.daten.art === 'tonne'); an(w, o); return { ziel: o.id, n: w.T.Fd.z.gewuehlt }; }, folge: (w, v) => w.T.Fd.z.gewuehlt === v.n + 1 || 'nicht gewühlt', weich: 'leer' };
+FALL.wuehlen = { vor: w => { const o = ort(w, 'fund', o => o.daten.art === 'tonne'); an(w, o); return { ziel: o.id, n: w.T.Fd.z.gewuehlt }; }, folge: (w, v) => w.T.Fd.z.gewuehlt === v.n + 1 || 'nicht gewühlt' };
 FALL.fund_verkaufen = { vor: w => { for (const o of w.A.orte('fund').filter(o => o.daten.art === 'tonne').slice(0, 40)) { an(w, o); w.A.tue('wuehlen', o.id); if (w.T.Fd.tasche.length) break; } if (!w.T.Fd.tasche.length) return 'nichts gefunden'; const t = ladenArt(w, [w.T.Fd.R.troedel_art], o => offen(w, o)); an(w, t); return { ziel: t.id, b: bar(w.T) }; }, folge: (w, v) => bar(w.T) > v.b || 'nichts verkauft' };
 const markt = w => { for (let d = 0; d < 8; d++) { w.W.uhr.t = (w.W.uhr.tag + 1) * 86400 + 10 * 3600; w.T.Fm.staende(); const s = w.T.Fm.staende().find(s => s.auf); if (s) { setz(w.W, s.x, s.y); geld(w.T, 500); return { ziel: s.id }; } } return 'kein Markttag'; };
 FALL.floh_kaufen = { vor: w => { const r = markt(w); return typeof r === 'string' ? r : Object.assign(r, { arg: 0, b: bar(w.T) }); }, folge: (w, v) => bar(w.T) < v.b || 'nichts gekauft' };
 FALL.floh_feilschen = { vor: w => { const r = markt(w); if (typeof r === 'string') return r; const a = w.T.Fm.angebot(r.ziel); const d = a && (a.dinge || a.liste || a)[0]; return Object.assign(r, { arg: { i: 0, pf: d && d.pf ? Math.round(d.pf * 0.8) : pf(5) } }); }, folge: w => true };
 const flohplatz = w => { const r = markt(w); if (typeof r === 'string') return r; for (const o of w.A.orte('fund').filter(o => o.daten.art === 'tonne').slice(0, 60)) { an(w, o); w.A.tue('wuehlen', o.id); if (w.T.Fd.tasche.length >= 3) break; } if (!w.T.Fd.tasche.length) return 'nichts gefunden'; const o = ort(w, 'flohplatz'); if (!o) return 'kein eigener Platz'; an(w, o); return { ziel: o.id }; };
-FALL.floh_stand_auf = { vor: w => { const r = flohplatz(w); return typeof r === 'string' ? r : Object.assign(r, { arg: 1 }); }, folge: w => !!w.T.Fm.eigen || 'kein Stand', weich: 'nichts_zu_verkaufen' };
+FALL.floh_stand_auf = { vor: w => { const r = flohplatz(w); return typeof r === 'string' ? r : Object.assign(r, { arg: 1 }); }, folge: w => !!w.T.Fm.eigen || 'kein Stand' };
 FALL.floh_stand_zu = { vor: w => { const r = flohplatz(w); if (typeof r === 'string') return r; const e = w.A.tue('floh_stand_auf', r.ziel, 1); return e.ok ? {} : 'stand_auf: ' + e.grund; }, folge: w => !w.T.Fm.eigen || 'Stand steht' };
 // Autos
-FALL.auto_klauen = { vor: w => { for (const p of w.D.k3v.netz.parken) { if (w.T.V.belegt.get(p.id) === 'fest') { setz(w.W, p.x, p.y); w.W.laufe_echt(1); return {}; } } return 'kein geparktes Auto'; }, s: 8, folge: w => !!w.T.auto || 'nicht im Wagen', weich: 'kein_auto' };
+FALL.auto_klauen = { vor: w => { for (const p of w.D.k3v.netz.parken) { if (w.T.V.belegt.get(p.id) === 'fest') { setz(w.W, p.x, p.y); w.W.laufe_echt(1); return {}; } } return 'kein geparktes Auto'; }, s: 8, folge: w => !!w.T.auto || 'nicht im Wagen' };
 const haendler = w => { const o = ort(w, 'laden', o => w.D.k3ah.haendler.some(k => k.id === o.id)); an(w, o); geld(w.T, 20000); return { ziel: o.id, arg: w.D.k3ah.angebot[0].modell }; };
 FALL.auto_kaufen = { vor: haendler, folge: w => w.T.AH.besitz.length > 0 || 'kein Besitz' };
-FALL.auto_holen = { vor: w => { const r = haendler(w); const e = w.A.tue('auto_kaufen', r.ziel, r.arg); return e.ok ? { ziel: r.ziel, arg: w.T.AH.besitz[0].id } : 'kaufen: ' + e.grund; }, folge: w => true, weich: 'steht_schon' };
+FALL.auto_holen = { vor: w => { const r = haendler(w); const e = w.A.tue('auto_kaufen', r.ziel, r.arg); return e.ok ? { ziel: r.ziel, arg: w.T.AH.besitz[0].id } : 'kaufen: ' + e.grund; }, folge: w => true };
 // Technik
 FALL.speichern = { vor: w => { const r = eigeneW(w); return typeof r === 'string' ? r : r; }, folge: w => w.T.Sp.z.gespeichert === 1 || 'nicht gespeichert' };
 FALL.kippen_kaufen = { vor: w => { const x = w.A.je.get('kippen_kaufen'); const o = ort(w, 'laden', o => x.filter(o, w.T) && offen(w, o) && o.pk.length > 1); an(w, o); geld(w.T, 20); return { ziel: o.id, b: bar(w.T) }; }, folge: (w, v) => bar(w.T) < v.b || 'nichts bezahlt' };
-FALL.rauchen = { vor: w => { const x = w.A.je.get('kippen_kaufen'); const o = ort(w, 'laden', o => x.filter(o, w.T) && offen(w, o) && o.pk.length > 1); an(w, o); geld(w.T, 20); w.A.tue('kippen_kaufen', o.id); return { n: w.T.Su.kippen }; }, s: 0.5, folge: (w, v) => w.T.Su.kippen === v.n - 1 || 'keine Kippe weniger' };
+FALL.rauchen = { gegen: g => { g.T.Su.kippen = 0; }, vor: w => { const x = w.A.je.get('kippen_kaufen'); const o = ort(w, 'laden', o => x.filter(o, w.T) && offen(w, o) && o.pk.length > 1); an(w, o); geld(w.T, 20); w.A.tue('kippen_kaufen', o.id); return { n: w.T.Su.kippen }; }, s: 0.5, folge: (w, v) => w.T.Su.kippen === v.n - 1 || 'keine Kippe weniger' };
 FALL.ware_nehmen = { vor: w => { w.W.uhr.stelle(20); const o = ort(w, 'hehler'); an(w, o); geld(w.T, 2000); const e = w.A.tue('hehler_kaufen', o.id, { sorte: sorte0(w), n: 2 }); return e.ok ? { arg: sorte0(w), n: w.T.Wa.in_tasche() } : 'hehler: ' + e.grund; }, s: 0.5, folge: (w, v) => w.T.Wa.in_tasche() === v.n - 1 || 'nichts genommen' };
 // Fälle mit Wagen (Lackieren, Reparieren, Tunen, Rennen): der eigene Wagen vom Händler, Figur sitzt drin
 const imWagen = w => { const r = haendler(w); const e = w.A.tue('auto_kaufen', r.ziel, r.arg); if (!e.ok) return 'kaufen: ' + e.grund; const b = w.T.AH.besitz[0]; if (!w.T.AH.einsteigen && !b.w) return 'Wagen ohne Lage'; w.T.auto = b.w; return { w: b.w }; };
 const zuWerkstatt = w => { const r = imWagen(w); if (typeof r === 'string') return r; const o = ort(w, 'laden', o => w.T.Q.D.werkstaetten.some(k => k.id === o.id) && offen(w, o)); an(w, o); r.w.x = w.W.spieler.x; r.w.y = w.W.spieler.y; r.w.v = 0; return Object.assign(r, { ziel: o.id }); };
 FALL.lackieren = { vor: w => { const r = zuWerkstatt(w); if (typeof r === 'string') return r; geld(w.T, 3000); return Object.assign(r, { f: r.w.farbe }); }, s: 0.5, folge: w => (w.T.Q.drin && w.T.Q.drin.art === 'lackierer') || 'nicht beim Lackierer' };
-FALL.reparieren = { vor: w => { const r = zuWerkstatt(w); if (typeof r === 'string') return r; r.w.zustand = 0.5; geld(w.T, 3000); return r; }, folge: w => true, weich: 'heil' };
-FALL.tunen = { vor: w => { const r = imWagen(w); if (typeof r === 'string') return r; const o = ort(w, 'laden', o => w.D.k3ah.tuner.some(k => k.id === o.id)); an(w, o); r.w.x = w.W.spieler.x; r.w.y = w.W.spieler.y; geld(w.T, 20000); return { ziel: o.id, arg: 'motor' }; }, folge: w => true, weich: 'unbekannt' };
-FALL.rennen_starten = { vor: w => { const r = imWagen(w); if (typeof r === 'string') return r; w.W.uhr.stelle(23); const t = ort(w, 'treff'); an(w, t); r.w.x = t.pk[0][0]; r.w.y = t.pk[0][1]; r.w.v = 0; geld(w.T, 2000); return { ziel: t.id }; }, folge: w => !!w.T.RN.phase || 'kein Rennen', weich: 'tag' };
+FALL.reparieren = { vor: w => { const r = zuWerkstatt(w); if (typeof r === 'string') return r; r.w.zustand = 0.5; geld(w.T, 3000); return r; }, folge: w => true };
+FALL.tunen = { vor: w => { const r = imWagen(w); if (typeof r === 'string') return r; const o = ort(w, 'laden', o => w.D.k3ah.tuner.some(k => k.id === o.id)); an(w, o); r.w.x = w.W.spieler.x; r.w.y = w.W.spieler.y; geld(w.T, 20000); return { ziel: o.id, arg: 'motor' }; }, folge: w => true };
+FALL.rennen_starten = { vor: w => { const r = imWagen(w); if (typeof r === 'string') return r; w.W.uhr.stelle(23); const t = ort(w, 'treff'); an(w, t); r.w.x = t.pk[0][0]; r.w.y = t.pk[0][1]; r.w.v = 0; geld(w.T, 2000); return { ziel: t.id }; }, folge: w => !!w.T.RN.phase || 'kein Rennen' };
 
 // ---------- A2 / A3 ----------
 const A2 = 'A2 Jede Handlung wirkt', A3 = 'A3 Ereignis kommt an';
@@ -260,7 +261,7 @@ if (lauf('A2') || lauf('A3')) {
     }
     // Gegenlage: weit weg von jedem Ort (Ort-Handlungen) bzw. ohne Bedingung → darf nicht gelingen
     if (x.wo === 'ueberall' && !F.frei) {
-      const g = welt(); weit(g); const r = g.A.tue(x.id, null, v.arg); pruef(A2, !r.ok, x.id + ': Gegenlage frische Welt ohne Vorbereitung → ' + (r.ok ? 'GELUNGEN (falsch)' : r.grund));
+      const g = welt(); weit(g); if (F.gegen) F.gegen(g); const r = g.A.tue(x.id, null, v.arg); pruef(A2, !r.ok, x.id + ': Gegenlage frische Welt ohne Vorbereitung → ' + (r.ok ? 'GELUNGEN (falsch)' : r.grund));
     }
     if (!['ueberall', 'fahrt_taxi', 'fahrt_bus', 'fahrt_tram', 'drin', 'gewahrsam'].includes(x.wo)) {
       const g = welt(); weit(g); const r = g.A.tue(x.id, v.ziel, v.arg); pruef(A2, !r.ok, x.id + ': Gegenlage weit weg → ' + (r.ok ? 'GELUNGEN (falsch)' : r.grund));
