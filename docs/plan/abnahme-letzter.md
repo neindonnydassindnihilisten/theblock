@@ -1,14 +1,14 @@
-# Abnahme-Bericht 2026-12-09-1819-k1b (09.12.2026)
+# Abnahme-Bericht 2026-12-09-1949-h2a (09.12.2026)
 
-Auftrag im Wortlaut: „Geplanter Lauf Strang M (strang-lauf.md 6b): Paket K1b – Kesselhaus in der Welt (Fortsetzung von K1, mechaniken-plan.md Abschnitt 4; woran fertig: „Start endet am Kesselhaus; Speichern, Schlafen, Lager spielbar; Test je Handlung“)."
+Auftrag im Wortlaut: „Geplanter Lauf Strang H (strang-lauf.md 6b): H2a Rest Teil 4 – Kurzstand H „Nächstes Paket“: HL3 104889 (Bank-Schalter), HL12 101342/105998 (Ersatzlage), HL7 102292/107397; dann H2a fertig → Hauptfassung mit MH_H2=1, Welttest, zweiter Prüfer."
 
-**3 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 2**
+**1 erfüllt · 2 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 2**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Prüfung zuerst: Welttest test/k3-basis-welt.cjs mit Ausgangswert auf der Hauptfassung vor K1b und Gegenproben | ✔ erfüllt | art/karte3/basis-welt-ausgangswert.txt vorhanden und belegt; art/karte3/basis-welt-gegenproben.txt vorhanden und belegt |
-| 2 | Kesselhaus in der Spieldatei: Neues Spiel endet am Kesselhaus, Bett (Schlafen, Speichern), Schrank, Lager spielbar; Welttest grün; Node-Prüfung weiter grün | ✔ erfüllt | art/karte3/basis-welt.txt vorhanden und belegt; art/karte3/basis-lauf.txt vorhanden und belegt |
-| 3 | Kurzstand, Wahlen, Lehren, Sperre frei | ✔ erfüllt | docs/plan/kurzstand-m.md vorhanden und belegt |
+| 1 | HL3, HL7, HL12 grün (Prüfgrenzen unverändert) | ◐ teilweise | HL7 102292: jeder Raum ist ein Durchgang (Wohnkörper ohne eigene Tür laufen durch den Laden, WH7) – Frage 12, nach Vorgabe 4b in einem späteren Lauf |
+| 2 | Andere Häuser unverändert, Gegenproben HL weiter rot (auch neue), Zeit alt und neu im selben Container | ◐ teilweise | Zeit rot am alten und am neuen Stand (185 / 168 ms, Hafenhallen, Frage 11) – nicht durch Teil 4 |
+| 3 | Kurzstand H, Wahlen, Lehren, Bauzettel nachgezogen; Sperre frei | ✔ erfüllt | docs/plan/kurzstand-h.md vorhanden und belegt; docs/plan/wahlen-h.md vorhanden und belegt; docs/plan/lehren-h.md vorhanden und belegt; docs/plan/bauzettel-haeuser-innen-mh.md vorhanden und belegt |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -21,15 +21,15 @@ Auftrag im Wortlaut: „Geplanter Lauf Strang M (strang-lauf.md 6b): Paket K1b �
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 6 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „haeuser-innen“ um 2026-12-09 19:20, Quellen-Check bestanden |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „haeuser-innen“ um 2026-12-09 20:15, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (17 SB-Regeln) |
 | Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 6 Docs gelesen und belegt |
-| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-12-09-1849-h2a ohne neue Bauregel |
-| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-12-09-1849-h2a ist keine Lieferung |
+| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-12-09-1949-h2a ohne neue Bauregel |
+| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-12-09-1949-h2a ist keine Lieferung |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✗ | FEHLER: Pfad fehlt: 0-spielversionen/AKTUELL_2026-12-07_hauptspiel-raster-stadt.html · Pfad fehlt: 0-spielversionen/AKTUELL_2026-12-09_hauptspiel-raster-stadt.html (Rückgabewert 1) |
-| Okay-Sperre | ✔ | Okay belegt: „Ja, beide Stränge, 3 Tage“ (2026-12-09 00:00) für 16 gesperrte Dateien |
+| Okay-Sperre | ✔ | Okay belegt: „Ja, beide Stränge, 3 Tage“ (2026-12-09 00:00) für 3 gesperrte Dateien |
 
 ## Fehler
 - Daueranforderung „Quellen-Check bestanden" nicht bestanden – FEHLER (1): (Rückgabewert 1)

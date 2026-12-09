@@ -41481,22 +41481,132 @@
     {
      "nr": 1,
      "text": "HL3, HL7, HL12 grün (Prüfgrenzen unverändert)",
-     "status": "offen",
-     "pruefung": []
+     "status": "teilweise",
+     "fehlt": "HL7 102292: jeder Raum ist ein Durchgang (Wohnkörper ohne eigene Tür laufen durch den Laden, WH7) – Frage 12, nach Vorgabe 4b in einem späteren Lauf",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl-vorher-lauf14.txt",
+       "enthaelt": [
+        "HL3 ROT 1",
+        "HL7 ROT 2",
+        "HL12 ROT 2"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl-lauf14.txt",
+       "enthaelt": [
+        "HL3 grün",
+        "HL12 grün",
+        "HL7 ROT 1",
+        "102292"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
-     "text": "Andere Häuser unverändert, Zeit der Läden weiter grün, Gegenproben HL weiter rot",
-     "status": "offen",
-     "pruefung": []
+     "text": "Andere Häuser unverändert, Gegenproben HL weiter rot (auch neue), Zeit alt und neu im selben Container",
+     "status": "teilweise",
+     "fehlt": "Zeit rot am alten und am neuen Stand (185 / 168 ms, Hafenhallen, Frage 11) – nicht durch Teil 4",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/h2a-gleich-lauf14.txt",
+       "enthaelt": [
+        "gleich 4099 von 4103 anders 4 101342,104889,105998,107397"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl-gegenprobe-lauf14.txt",
+       "enthaelt": [
+        "Gegenproben 15 von 15 rot"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl-alt-lauf14.txt",
+       "enthaelt": [
+        "höchstens 185 ms ROT"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
      "text": "Kurzstand H, Wahlen, Lehren, Bauzettel nachgezogen; Sperre frei",
-     "status": "offen",
-     "pruefung": []
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-h.md",
+       "enthaelt": [
+        "Lauf 14",
+        "12. **(H2a, neu Lauf 14)"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-h.md",
+       "enthaelt": [
+        "WH68",
+        "WH69"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/lehren-h.md",
+       "enthaelt": [
+        "LH35"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-haeuser-innen-mh.md",
+       "enthaelt": [
+        "H2a Rest, Teil 4"
+       ]
+      }
+     ]
     }
-   ]
+   ],
+   "gelesen": {
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "Kein Lauf wartet auf eine Antwort. Wo eine Entscheidung fehlt, gilt bis zur Antwort:",
+     "regel": "102292 und die Hallen als Frage mit Vorschlag; ein späterer Lauf baut den Vorschlag mit Prüfung zuerst"
+    },
+    "docs/plan/strang-lauf.md": {
+     "zitat": "Lieber eins fertig und geprüft als zwei halb; zu groß → teilen (a, b, c)",
+     "regel": "Teil 4 nur HL3/HL12/HL7; keine Hauptfassung, solange H2a rot ist"
+    },
+    "docs/plan/bauzettel-innen-ab.md": {
+     "zitat": "`I.stellflaechen(raum, zweck)` (Kasse, Tresor, stiller Alarm, Kunden, Personal, Auslage)",
+     "regel": "Kunde/Verkäufer bleiben die Stellflächen; nur ihre Seite wird getauscht"
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "- **Ein Innenraum je Marke oder Ladenart**, den sich alle Filialen teilen (Studie R35).",
+     "regel": "Vorlage schalter bleibt; nur die Lage wird gesucht"
+    },
+    "docs/plan/bauzettel-raster.md": {
+     "zitat": "bei Körpern mit Laden die Achse am Türpunkt des Ladens, dazu eine Nachbarachse als Schaufenster",
+     "regel": "Fenster und Schaufenster unverändert (HL8, HL14 grün)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "zweiter Prüfer erst mit dem Einbau MH_H2, wenn H2a ganz grün ist"
+    }
+   },
+   "vorab": {
+    "f1": "soll.json und wirtschaft.json (Ladenarten wie D.k3w); 448 Läden in 439 Körpern; die drei Schalter haben die Ladentür in einem Seitengang (gezeichnet).",
+    "f2": "Annahmen im Bauzettel H2 Teil 4 (4 Punkte, vor dem Bau an Flutung, Suchzeilen und Grundrissen geprüft).",
+    "f3": "Ursache HL3/HL12: die Suche kannte nur „Kunde zur Tür hin“; Ursache 107397: 0,5-m-Regel der offenen Stiege galt auch für ummauerte Treppenhäuser; 102292: WH7 führt Wohnkörper durch den Laden (Ursache im Zugang, nicht im Laden).",
+    "f4": "Ausgangswert hl-vorher-lauf14.txt vor der Änderung; k3-innen-gleich (alle Körper) und Gegenproben ohneflip/ohnezone2.",
+    "f5": "Im Spiel erst mit MH_H2 sichtbar (Schalter der Bank 104889 quer im Eckraum, Post 105998 mit Kunde zur Halle); Hauptfassung nicht neu gebaut.",
+    "f6": "Kleinster Schritt: nur Schalter ohne vollen Platz und Läden ohne Lager ändern sich (4 Körper); nicht angefasst: Prüfregeln, Karte, Generator, welt_motor.html, fahren.js, Hauptfassung, Bilder."
+   },
+   "ergebnis": "H2a weiter teilweise: HL3 und HL12 grün (WH68), 107397 grün (WH69); offen HL7 102292 (Frage 12) und Zeit (alt und neu rot, Hallen, Frage 11)."
   }
  ]
 }

@@ -237,3 +237,22 @@ Ausgangswert `art/karte3/h-innen/hl-vorher.txt`: HL1 rot (448 Läden ohne Eintra
 2. Die Möbel einer Flutung sperren nur Punkte, die vorher frei waren (`flut([])` ist die Obermenge): gelesen in `innen_laden.js` (frei3 = basis und keine Möbel; basis enthält schon die Möbel anderer Läden).
 3. `flutOk` braucht nur ja/nein (Aufrufer lesen keinen Rückgabewert außer dem Wahrheitswert): an allen drei Aufrufstellen nachgesehen.
 4. Die Ergebnisse des Erzeugers hängen an Abständen nur über Vergleiche und `r3`: durch den Vergleich aller 4 103 Körper gemessen, nicht nur angenommen.
+
+### H2a Rest, Teil 4 (Lauf H 14, 09.12.2026, 19:49–; Auftrag 2026-12-09-1949-h2a; Wahlen WH68, WH69)
+**Was:** die letzten roten Läden HL3 104889, HL12 101342/105998, HL7 102292/107397. **Was nicht:** keine Prüfregel geändert oder gelockert, keine Karte, kein Generator, keine Hauptfassung (H2a erst fertig, wenn alles grün ist).
+**Nachgesehen vor dem Bau (Grundrisse gezeichnet, nur zum Ansehen in /tmp):** HL3 und HL12 – der Erzeuger irrte, nicht die Regel: bei allen drei Schaltern führt die Ladentür in einen Seitengang neben dem Treppenhaus; der Kunde kommt von hinten in den Raum. Der Erzeuger stellte den Kunden immer auf die Seite zur Fassade der Tür (101342, 105998: Verkäufer näher an der Tür) bzw. stellte den Schalter in den Flur hinter dem Treppenhaus, wo er nicht über die Breite reichen kann, ohne den einzigen Weg zum Kundenraum zu sperren (104889). HL7 107397: der einzige Raum hinten grenzt an die Wand des Treppenhauses und fiel unter die 0,5-m-Regel, die für die offene Stiege im Laden gedacht ist. HL7 102292: jeder Raum ist ein Durchgang – Ladentür, Haustür mit Stiege im Laden, zwei Durchgänge zu den Nachbarkörpern 102293 und 106844 (Wohnkörper ohne eigene Tür, WH7); dort passt kein Lager ohne Wand mitten im Raum → Frage 12.
+**Was unbemerkt falsch sein kann:** die neue Suche ändert auch Läden, die heute grün sind; eine getauschte Seite stellt den Verkäufer ans Fenster oder vor eine Tür. **Gemessen mit:** `test/k3-innen-gleich.cjs` (alle 4 103 Körper alt gegen neu), `test/k3-haeuser-innen.cjs --nr` auf den geänderten Körpern alt gegen neu, `test/k3-laeden-innen.cjs` (alle Läden, Gegenproben Fassung 5: `ohneflip`, `ohnezone2`). Ausgangswert `hl-vorher-lauf14.txt` (HL3 1, HL7 2, HL12 2, Zeit höchstens 159 ms rot).
+**Gebaut:** WH68 (Schalter mit getauschten Seiten, nur wenn kein voller Schalter ohne Tausch passt), WH69 (Lager an ummauertem Treppenhaus im zweiten Durchgang, erst gerechnet, wenn der erste nichts fand).
+**Ergebnis:** siehe Kurzstand H, Lauf 14.
+
+## Quellen
+- `docs/plan/kurzstand-h.md` „Nächstes Paket“ (Stand Lauf H 13, 09.12.2026, 19:2x): HL3 104889, HL12, HL7 102292/107397; „erst nachsehen, ob die Regel oder der Erzeuger irrt; Prüfer nicht lockern“.
+- `test/k3-laeden-innen.cjs` Kopf HL3 (Fassung 2, LH20: „Schalter ≥ 60 % der Breite“), HL7, HL12 (Fassung 3, Befund 19).
+- `docs/plan/wahlen-h.md` WH7 (Körper ohne eigene Tür, Stand 09.12.2026), WH59 (Ersatzlage), WH66 (Lager mit neuer Wand).
+- `docs/plan/strang-lauf.md` Punkt 8 (Stand 09.12.2026): Prüfer nicht lockern; `lehren-h.md` LH24 (Ersatz einer Grenze nur aus der Sache).
+
+## Annahmen (vor dem Bau an den Daten geprüft, 09.12., 19:5x)
+1. Der Kunde der drei Schalter kommt von hinten: geprüft mit einer Flutung von der Ladentür (wegDiff −36 bis −59 Rasterpunkte für die Lagen der alten Suche) und an den gezeichneten Grundrissen.
+2. Ein Schalter über 60 % der Breite in 104889 an der alten Stelle sperrt den Weg: geprüft – an der Stelle ist der Flur über dem Treppenhaus der einzige Weg von der Tür zu den großen Räumen (Zeilen der Tresen-Suche: freie Breite 9,8 m nur in 6,7–7,9 m Tiefe, darunter die Wand des Treppenhauses).
+3. Die Zone, die 107397-G0-20 ausschloss, ist ein ummauertes Treppenhaus (in `zonen`, nicht `stiegeZ`): nachgesehen (Debug-Ausgabe `zone true, stiege false`).
+4. 102292 hat keinen Raum ohne Durchgang: nachgesehen – Raum 1 Stiege, 2 und 3 Durchgang Z zu 102293/106844 (Wohnkörper ohne eigene Tür), 0 Ladentür.

@@ -1,9 +1,9 @@
 {
- "status": "läuft",
+ "status": "frei",
  "start": "2026-12-09 19:49",
- "herzschlag": "2026-12-09 20:08",
+ "herzschlag": "2026-12-09 20:17",
  "strang": "H",
  "auftrag": "2026-12-09-1949-h2a",
- "paket": "H2a Rest Teil 4 (HL3, HL12, HL7), dann Einbau MH_H2",
- "notiz": "Lauf H 13 (2026-12-09 18:49–19:22): H2a Rest Teil 3 – Zeit der Läden grün (Mittel 33,1 → 11,4 ms, höchstens 416 → 147 ms) bei Byte-gleichen Häusern (alle 4103 Körper, test/k3-innen-gleich.cjs); HL3/HL7/HL12 offen; nicht in der Hauptfassung"
+ "paket": "H2a Rest Teil 4 teilweise (Lauf 14); nächstes: H2a Rest Teil 5 – Frage 12 (102292, Wohnkörper nicht durch Läden) und Frage 11 (Hallen) nach Vorgabe 4b mit Prüfung zuerst, dann Einbau MH_H2, Welttest, zweiter Prüfer; dann H2b",
+ "notiz": "Lauf H 14 (2026-12-09 19:49–20:17): H2a Rest Teil 4 – Schalter mit getauschten Seiten (WH68), Lager am ummauerten Treppenhaus (WH69): HL3, HL12, 107397 grün; nur 4 Körper anders (Vergleich aller 4103); offen HL7 102292 (Frage 12) und Zeit (alt und neu rot im selben Container, Hafenhallen); nicht in der Hauptfassung"
 }
