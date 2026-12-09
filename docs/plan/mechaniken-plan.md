@@ -38,7 +38,7 @@ Abgleich der Kerne mit der Spielschicht (`grep` auf den Kernnamen in `spiel.js`,
 6. **Häuser nicht begehbar.** 8 Räume für rund 3 200 Häuser und 305 Läden.
 7. **Prüfstand durcheinander.** Nach dem Zusammenführen sind viele Welttests rot aus bekannten Gründen (Gruppen-Erwartung, Totalschaden beim Fahrtest, Wächter); ein gemeinsamer grüner Ausgangsstand fehlt.
 
-## 4. Die Stränge (höchstens zwei gleichzeitig, Regel 28.11.)
+## 4. Die Stränge (M und H bauen gleichzeitig, je eigene Sperre, bis Samstag 12.12., 23:00 – Wunsch 09.12., 01:30)
 Jeder Strang arbeitet ein Paket je Lauf ab, fertig und geprüft vor dem nächsten. Ablauf wie in den Ausbau-Läufen (`ausbau-1127.md` Abschnitt 3): Sperre, Bauzettel mit „## Quellen“ und „## Annahmen“, Prüfung zuerst mit Ausgangswert und Gegenprobe, Kern, Spieldatei mit Sprungpunkten „Test: …“, zweiter Prüfer, Kurzstand. **Vor jedem Bau eine Sicherung** (Commit-Marke im Kurzstand; die Hauptspieldatei wird nur neu gebaut, wenn der Ladetest grün ist, die vorige bleibt als `dist/der-block-spiel-raster-stadt-vorher.html`).
 
 ### Strang M – Mechaniken, die zusammenspielen

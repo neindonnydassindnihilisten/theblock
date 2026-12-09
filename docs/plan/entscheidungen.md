@@ -1982,3 +1982,7 @@ Offen waren `erfahrungen.md` 9, 14, 15, 16, 17, 18 (3, 6, 7, 8, 10, 11, 12 hatte
 ## 09.12.2026, 01:25 – Autos und alles so authentisch wie möglich
 - Wortlaut: „Es sollten so nah wie möglich an echte Modelle angelehnt sein. Alles soll so authentisch und immersiv wie möglich gestaltet sein.“
 - Formen nah an echten Vorbildern der Zeit, ohne echte Markennamen, Logos und Schriftzüge, eigene Spielnamen ins Namens-Sheet (wie im Genre üblich; bestätigt die Regel „nach echten Modellen der Zeit, ohne Logos“ aus `weltaufbau.md` 1). `fahrzeugliste.md` mit Vorbildern; Proben Trabant, Benz, Barkas nach Entfernen der Embleme wieder brauchbar. Stilprüfung gilt weiter.
+
+## 09.12.2026, 01:30 – Zwei Läufe gleichzeitig, bis Samstag
+- Wortlaut: „Es können ruhig zwei gleichzeitig bauen bis morgen. Wir müssen bis Samstag Abend das Limit verbrauchen.“
+- M und H bauen gleichzeitig mit eigener Sperre (`auto-lauf-m.json`, `auto-lauf-h.json`), Regeln gegen Überschreiben in `strang-lauf.md` 3b; Ende Samstag 12.12.2026, 23:00 (Berlin). Geplante Aufgaben neu angelegt.
