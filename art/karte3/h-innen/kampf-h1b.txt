@@ -1,0 +1,16 @@
+W1 {"aktiv":true,"n":3,"arten":"schlaeger,blocker,schuetze","flaeche":true}
+W4 {"kisten":[[true,true],[true,true],[true,true]],"auto":true}
+W8 {"halt":0.06,"wackel":0.9,"blitz":true,"klaenge":1} Klänge vorher 0
+W3 {"kv":[2.4,0.55,1.6],"ziel":{"abst":1.2500025072844183,"zielt":true,"waffe":"pistole","punkt":{"x":1041.62,"y":-1159.521428960343,"h":0.013714683278646111},"e0":0},"sch":{"s":1,"e":1,"letzter":[1041.7747697535826,4.18869125355228,1159.2142511185668,0.961851526540326],"n":1},"kn":[2.4,0.55,1.6],"ab":0.3439649736561972}
+W5 Sicht 0 Bildabweichung 0.029
+W5 Sicht 1 Bildabweichung 0.024
+W5 Sicht 2 Bildabweichung 0.000
+W1 ok
+W2 ok
+W3 ok
+W4 ok
+W5 ok
+W6 ok
+W7 ok
+W8 ok
+rc=0

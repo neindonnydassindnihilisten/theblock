@@ -58,4 +58,4 @@
 - **WH36** Haustüren (T, H) werden mit ausgeschnitten (offene Tür ohne Blatt), Ladentüren (L) und Durchfahrten nicht (H2).
 - **WH37** Glas 30 % deckend, graublau, 6 cm innen hinter der Fassade; zerbricht nur über `fenster.zerbrich` (Schuss erst mit H5).
 - **WH38** Laibung 0,2 m tief (Wanddicke), Fensterbrett 6 cm über die Laibung; innere Wandfläche je Wand und Geschoss 0,2 m innen mit denselben Löchern (verdeckt die gespiegelte Fassade).
-- **WH39** Isometrisch wird der Grauraum seit H1b gezeichnet (man sieht durch die Fenster hinein); von oben weiter nicht (Befund 27).
+- **WH39** Isometrisch wird der Grauraum seit H1b gezeichnet (man sieht durch die Fenster hinein). Von oben (Sicht 1) bleiben die Fassaden zu wie vor H1b: beim Wechsel in die Sicht kommen die Felder zurück, beim Verlassen werden sie wieder ausgeblendet (Befund 6; die Kampf-Prüfung W5 vergleicht genau diese Sicht und wurde rot, als dort Löcher je nach Erzeugungsstand zu sehen waren).
