@@ -39553,6 +39553,39 @@
     "f5": "Bild: hw8-innen.png aus der Schultersicht im EG hinter der Haustür; der Projektinhaber sieht es am Sprungpunkt „Test: Haus begehbar“ in der nächsten AKTUELL-Fassung.",
     "f6": "Kleinster Schritt: Schicht nur mit MH_H=1 und ?hausinnen=0 abschaltbar; Fassade, Motor, fahren.js, Karte unverändert."
    }
+  },
+  {
+   "id": "2026-12-09-1019-u1b",
+   "zeit": "2026-12-09 10:19",
+   "eingetragen": "2026-12-09 10:19",
+   "wortlaut": "Geplanter Lauf Strang M (strang-lauf.md 6b): Paket U1b – statt fester Beträge am Geldautomaten ein einfaches Menü zum Anpassen des Betrags (sinngemäß Einzahlen, Fach, Versteck). Wunsch des Projektinhabers 09.12., 09:41: „simples Menü zum anpassen wäre gut“.",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "aktionen",
+   "deutung": "Die sechs Geld-Handlungen (abheben, einzahlen, ins/aus Versteck, Fach einlegen/leeren) bekommen im Menü L je einen Eintrag „Betrag wählen …“; er öffnet im selben Menü eine Betragszeile (W/S bzw. Pfeile ±Schritt, A/D ±100 DM, Q höchstens, Enter ausführen, Esc zurück zur Liste). Schritt beim Abheben aus dem Kern (geld.js stueckelung), Höchstwert nur als Hilfe aus den Töpfen; ob es geht, sagt weiter der Kern. Keine Änderung an Kernen; aktionen_schicht.js und ein markierter Abschnitt MH-M U1b in spiel.js.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst: Welttest Betragsmenü mit Ausgangswert rot und Gegenproben",
+     "status": "offen",
+     "pruefung": []
+    },
+    {
+     "nr": 2,
+     "text": "Betragsmenü in der Hauptfassung (MH_M=1) für die sechs Geld-Handlungen; Buchung = gewählter Betrag; Ladetest grün; Sprungpunkt „Test: Aktion – Betrag am Geldautomaten“",
+     "status": "offen",
+     "pruefung": []
+    },
+    {
+     "nr": 3,
+     "text": "Zweiter Prüfer, Befunde behoben",
+     "status": "offen",
+     "pruefung": []
+    }
+   ]
   }
  ]
 }
