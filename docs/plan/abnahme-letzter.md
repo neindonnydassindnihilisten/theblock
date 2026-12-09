@@ -1,14 +1,14 @@
-# Abnahme-Bericht 2026-12-09-1418-u3b (09.12.2026)
+# Abnahme-Bericht 2026-12-09-1348-licht (09.12.2026)
 
-Auftrag im Wortlaut: „Geplanter Lauf Strang M (strang-lauf.md 6b): Paket U3, Teil b – Inventar/Beutel und Telefon (mechaniken-plan.md, Paket U: „Telefon/Telefonzelle, Inventar, Meldungen, Aktionsanzeige der Aktionsschicht; ersetzt das Entwickler-Fenster als Bedienung“; erfahrungen.md 15: „Beutel in Reitern (Waffen, Währung, Sammlung, Stand), Klick rüstet aus“). U3 geteilt: U3a Karte (fertig), U3b Beutel und Telefon, U3c Statistikseite."
+Auftrag im Wortlaut: „Was mir auffällt, es gibt keine Beleuchtung generell. Deswegen wirkt alles etwas dull, obwohl es schon Texturen gibt."
 
-**3 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 2**
+**2 erfüllt · 1 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 3**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Prüfung zuerst: Node-Prüfung des Beutel-Kerns (Ausgangswert ohne Kern) mit Gegenproben; Welttest Beutel und Telefon mit Ausgangswert auf der Hauptfassung vor U3b | ✔ erfüllt | art/karte3/beutel-ausgangswert.txt vorhanden und belegt; art/karte3/beutel-gegenproben.txt vorhanden und belegt; art/karte3/beutel-welt-ausgangswert.txt vorhanden und belegt; art/karte3/beutel-welt-gegenproben.txt vorhanden und belegt |
-| 2 | Kern src/k3/beutel.js und Schicht in der Hauptfassung (MH_M=1): vier Reiter, Klick rüstet aus (über die Aktionsschicht), Hörer mit Angebot und Auftrag, Ziel auf Karte; Node- und Welttest grün, Ladetest grün, Sprungpunkt „Test: Beutel – …“ und „Test: Telefon – …“ | ✔ erfüllt | art/karte3/beutel-lauf.txt vorhanden und belegt; art/karte3/beutel-welt.txt vorhanden und belegt; art/karte3/beutel-ladetest.txt vorhanden und belegt; tools/karte3/welt3.py vorhanden und belegt |
-| 3 | Zweiter Prüfer, Befunde behoben | ✔ erfüllt | docs/plan/bauzettel-beutel-mh.md vorhanden und belegt; docs/plan/lehren-m.md vorhanden und belegt |
+| 1 | Befund und Ausgangswert, Bauzettel docs/plan/bauzettel-licht.md mit Quellen und Annahmen | ✔ erfüllt | docs/plan/bauzettel-licht.md vorhanden und belegt |
+| 2 | Bau nach Okay (Stufen 1–3), Prüfung LI1–LI8 mit Gegenproben, zweiter Prüfer, Sprungpunkte | ✔ erfüllt | art/karte3/licht/pruefung.txt vorhanden und belegt; docs/plan/bauzettel-licht.md vorhanden und belegt |
+| 3 | Hauptfassung mit LICHT=1 als AKTUELL in 0-spielversionen, README, Stränge informiert (kurzstand-h/-m, entscheidungen.md) | ◐ teilweise | Zusammenführen in claude/project-thread-u7fbq2 wartet auf das Okay des Projektinhabers (hier nur Push auf claude/project-thread-fbtpil erlaubt); LI2/LI3 nach der Tabelle des Bauzettels noch nicht geschrieben (F88). |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -21,16 +21,17 @@ Auftrag im Wortlaut: „Geplanter Lauf Strang M (strang-lauf.md 6b): Paket U3, T
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 6 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „menue“ um 2026-12-09 15:13, Quellen-Check bestanden |
-| Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „licht“ um 2026-12-09 14:53, Quellen-Check bestanden |
+| Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✗ | FEHLER: befund-dinge-tueren.md: 13:39 liegt nach der letzten Änderung der Datei (12:44) · befund-dinge-tueren.md: 13:43 liegt nach der letzten Änderung der Datei (12:44) · bauzettel-karte-mh.md: 13:20 |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (17 SB-Regeln) |
-| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 7 Docs gelesen und belegt |
-| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-12-09-1418-u3b ohne neue Bauregel |
-| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-12-09-1418-u3b ist keine Lieferung |
-| Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✗ | FEHLER: Pfad fehlt: 0-spielversionen/AKTUELL_2026-12-07_hauptspiel-raster-stadt.html (Rückgabewert 1) |
-| Okay-Sperre | ✔ | Okay belegt: „Ja, beide Stränge, 3 Tage“ (2026-12-09 00:00) für 18 gesperrte Dateien |
+| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 4 Docs gelesen und belegt |
+| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-12-09-1348-licht ohne neue Bauregel |
+| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-12-09-1348-licht ist keine Lieferung |
+| Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✗ | FEHLER: Pfad fehlt: 0-spielversionen/AKTUELL_2026-12-07_hauptspiel-raster-stadt.html · Pfad fehlt: 0-spielversionen/AKTUELL_2026-12-09_hauptspiel-raster-stadt.html · Auftrag 2026-12-09-1358-licht-okay |
+| Okay-Sperre | ✔ | Okay belegt: „Okay, Schatten als Schraffur“ (2026-12-09 13:58) für 16 gesperrte Dateien |
 
 ## Fehler
 - Daueranforderung „Quellen-Check bestanden" nicht bestanden – FEHLER (1): (Rückgabewert 1)
-- Daueranforderung „Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute)" nicht bestanden – FEHLER: Pfad fehlt: 0-spielversionen/AKTUELL_2026-12-07_hauptspiel-raster-stadt.html (Rückgabewert 1)
+- Daueranforderung „Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25)" nicht bestanden – FEHLER: befund-dinge-tueren.md: 13:39 liegt nach der letzten Änderung der Datei (12:44) · befund-dinge-tueren.md: 13:43 liegt nach der letzten Änderung der Datei (12:44) · bauzettel-karte-mh.md: 13:20
+- Daueranforderung „Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute)" nicht bestanden – FEHLER: Pfad fehlt: 0-spielversionen/AKTUELL_2026-12-07_hauptspiel-raster-stadt.html · Pfad fehlt: 0-spielversionen/AKTUELL_2026-12-09_hauptspiel-raster-stadt.html · Auftrag 2026-12-09-1358-licht-okay

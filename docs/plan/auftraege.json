@@ -40601,6 +40601,29 @@
    "pruefer": "Zweiter Prüfer 09.12., 14:4x: 12 Befunde (Bauzettel), eingearbeitet; offen: Pointer-Lock nicht messbar ohne Grafikkarte, Schließen bei Festnahme nicht im Welttest, A/D/W/S nach Umbelegung im offenen Beutel."
   },
   {
+   "id": "2026-12-09-1358-licht-okay",
+   "zeit": "2026-12-09 13:58",
+   "eingetragen": "2026-12-09 15:58",
+   "wortlaut": "Okay, Schatten als Schraffur",
+   "deutung": "Antwort des Projektinhabers auf der Entscheidungskarte „Lichtprobe nach Bauzettel bauen, und wie sollen Schatten aussehen?“: Bau nach bauzettel-licht.md, Schatten als Graphit-Schraffur. Gehört zu Auftrag 2026-12-09-1348-licht.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Okay im Auftrag 2026-12-09-1348-licht eingetragen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-licht.md",
+       "enthaelt": [
+        "Okay, Schatten als Schraffur"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "2026-12-09-1348-licht",
    "zeit": "2026-12-09 13:43",
    "eingetragen": "2026-12-09 13:49",
@@ -40610,7 +40633,7 @@
     {
      "nr": 1,
      "text": "Befund und Ausgangswert, Bauzettel docs/plan/bauzettel-licht.md mit Quellen und Annahmen",
-     "status": "erledigt",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
@@ -40625,8 +40648,48 @@
     },
     {
      "nr": 2,
-     "text": "Bau nach Okay (Stufen 1–3), Prüfung LI1–LI8",
-     "status": "offen"
+     "text": "Bau nach Okay (Stufen 1–3), Prüfung LI1–LI8 mit Gegenproben, zweiter Prüfer, Sprungpunkte",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/licht/pruefung.txt",
+       "enthaelt": [
+        "LI8 grün",
+        "0 von 6 grün (Parameter licht=0)",
+        "LADETEST: ok"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-licht.md",
+       "enthaelt": [
+        "## 9. Ergebnis"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Hauptfassung mit LICHT=1 als AKTUELL in 0-spielversionen, README, Stränge informiert (kurzstand-h/-m, entscheidungen.md)",
+     "status": "teilweise",
+     "fehlt": "Zusammenführen in claude/project-thread-u7fbq2 wartet auf das Okay des Projektinhabers (hier nur Push auf claude/project-thread-fbtpil erlaubt); LI2/LI3 nach der Tabelle des Bauzettels noch nicht geschrieben (F88).",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-m.md",
+       "enthaelt": [
+        "LICHT=1"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/entscheidungen.md",
+       "enthaelt": [
+        "Hauptfassung wird ab jetzt mit `LICHT=1` gebaut"
+       ]
+      }
+     ]
     }
    ],
    "okay": {
@@ -40636,7 +40699,7 @@
    "system": "licht",
    "gelesen": {
     "docs/plan/stil.md": {
-     "zitat": "Graphit-, Kreuz- und Parallelschraffur.",
+     "zitat": "selbstbewusste Bleistiftkontur, wechselnde Stärke, kontrollierte Mehrfachlinien, präzise Silhouetten; Graphit-, Kreuz- und Parallelschraffur.",
      "regel": "Schatten als Graphit-Schraffur an der Welt, keine glatten Verläufe; Licht gedämpft, Papierton."
     },
     "docs/plan/art-direction/WORLD_CREATION_BIBLE.md": {
@@ -40659,7 +40722,8 @@
     "f4": "test/k3-licht-welt.cjs vor dem Bau, Ausgangswert auf der unveränderten Hauptfassung.",
     "f5": "Bildrunde 6 Stellen × 5 Uhrzeiten, vorher/nachher.",
     "f6": "Probe-Datei mit Schalter; Hauptfassung erst nach Okay zur Probe. Nicht angefasst: Kerne, Karte, Bilder, welt_motor.html."
-   }
+   },
+   "pruefer": "Zweiter Prüfer 09.12. (Subagent, pruefer-vorlage.md): 35 Befunde; behoben bzw. als Abweichung im Bauzettel Abschnitt 9; F88."
   }
  ]
 }
