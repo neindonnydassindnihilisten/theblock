@@ -74,7 +74,9 @@
           if (a.r === 'T' || a.r === 'H' || a.r === 'L') {
             const b = mut === 'tuerzu' ? 0.5 : a.r === 'L' ? Math.max(0.9, Math.min(a.b - 0.4, 2.0)) : Math.max(0.9, Math.min(a.tb > 0 ? a.tb : 1.2, a.b - 0.3));
             const y1 = h.z + Math.max(2.1, Math.min(2.7, h.eg - (a.ge || 0) - 0.3));
-            const o = { art: 'tuer', c: a.c, b: r3(b), y0: h.z, y1: r3(y1), d: wa.d, n: wa.n, i: W.i, r: a.r }; O.push(o); tueren.push(o); }
+            const o = { art: 'tuer', c: a.c, b: r3(b), y0: h.z, y1: r3(y1), d: wa.d, n: wa.n, i: W.i, r: a.r };
+            if (a.r === 'L') { let bl = null, bd = a.b / 2 + 0.6; for (const l of h.laeden || []) { if (!l.tuer) continue; const dd = Math.hypot(l.tuer[0] - a.c[0], l.tuer[1] - a.c[1]); if (dd < bd) { bd = dd; bl = l.id; } } if (bl) o.laden = bl; }   /* H2a: welcher Laden */
+            O.push(o); tueren.push(o); }
           if (a.r === 'F' || a.r === 'S') { const y0 = h.z + a.so, y1 = h.z + h.eg - a.ge, rand = Math.max(0, Math.min(0.2, (y1 - y0 - 0.6) / 2));
             const b = a.r === 'S' ? Math.max(0.6, a.b - 0.4) : Math.max(0.6, Math.min(1.2, a.b - 0.4));
             O.push({ art: 'fenster', c: a.c, b: r3(b), y0: r3(a.r === 'F' ? Math.max(y0 + rand, h.z + 0.9) : y0 + rand), y1: r3(y1 - rand), d: wa.d, n: wa.n, i: W.i, r: a.r }); }
@@ -95,7 +97,7 @@
                 if (Math.abs(u - uP) <= b / 2 + 0.45 && (!best || Math.abs(u - uP) < best.d)) { best = { d: Math.abs(u - uP), u, b }; break; } } }
             if (best) { cc = [r3(A[0] + wa.d[0] * best.u), r3(A[1] + wa.d[1] * best.u)]; bb = best.b; } } }
         if (lk >= 1.4 && !O.some(o => o.art === 'tuer' && o.i === i && Math.abs((cc[0] - o.c[0]) * wa.d[0] + (cc[1] - o.c[1]) * wa.d[1]) <= o.b / 2 + 0.5)) {   // mit der gerückten Lage (Befund 4)
-          const o = { art: 'tuer', c: cc, b: bb, y0: h.z, y1: r3(h.z + 2.4), d: wa.d, n: wa.n, i, r: 'K' }; O.push(o); tueren.push(o); } }
+          const o = { art: 'tuer', c: cc, b: bb, y0: h.z, y1: r3(h.z + 2.4), d: wa.d, n: wa.n, i, r: 'K', laden: t[2] || null }; O.push(o); tueren.push(o); } }
       // Zugang ohne eigene Tür: Durchgang zum Nachbarkörper (beide Seiten), sonst Hoftür auf einer Wand ohne Raster (WH7)
       for (const z of zugaenge(h.haus)) if (z.a === h.nr || z.b === h.nr) { const i = kanteBei(z.c), wa = wandRicht(P, i, z.c);
         const o = { art: 'durchgang', c: z.c, b: 1.2, y0: z.a === h.nr ? h.z : r3(Y.reduce((b, y) => Math.abs(y - idx[z.a].z) < Math.abs(b - idx[z.a].z) ? y : b, Y[0])), d: wa.d, n: wa.n, i, r: 'Z' };
@@ -113,6 +115,7 @@
         const kMax = Math.ceil(dyMax / 2 / STEIG), L = r3(kMax * M.auftritt);
         for (const t of haupt) {
           if (treppenhaeuser.length && !(t.r === 'T' || t.r === 'H')) break;   // weitere Treppenhäuser nur hinter weiteren Haustüren
+          if ((t.r === 'L' || t.r === 'K') && mut !== 'ladenimth') continue;   // H2a: kein Treppenhaus hinter einer Ladentür (WH45); ohne andere Tür: Stiege im Laden
           let fund = null;
           for (const lauf of [M.lauf, M.laufSchmal]) { const Wi = 2 * lauf + M.auge, D = M.vor + L + M.podest;
             // Lage längs der Wand: die Haustür bleibt im Vorplatz; bevorzugt so, dass neben dem Treppenhaus links und rechts Platz für eine Wohnungstür ist
@@ -122,6 +125,7 @@
               const F = rahmen([t.c[0] + t.d[0] * du, t.c[1] + t.d[1] * du], t.d, t.n);
               if (!passt(F, -Wi / 2 - M.wand, Wi / 2 + M.wand, 0, D + M.wand)) continue;
               if (treppenhaeuser.some(q => Math.hypot(q.F.o[0] - F.o[0], q.F.o[1] - F.o[1]) < Wi + 4)) continue;
+              if (mut !== 'ladenimth' && tueren.some(t2 => t2 !== t && (t2.r === 'L' || t2.r === 'K') && Math.abs(F.l(t2.c[0], t2.c[1])[1]) < 0.3 && Math.abs(F.l(t2.c[0], t2.c[1])[0]) <= Wi / 2 + M.wand + t2.b / 2 + 0.3)) continue;   /* H2a: Ladentür nicht im Vorplatz des Treppenhauses (WH45) */
               const gut = sd => { for (const v of [1.3, D * 0.6]) { const q = F.w(sd * (Wi / 2 + M.wand + 1.2), v); if (!drin(P, q[0], q[1]) || randAbst(P, q[0], q[1]) < 1.0) return false; } return true; };   // daneben ein Streifen von mindestens rund 2,4 m (Befund 2)
               const wert = (gut(-1) ? 1 : 0) + (gut(1) ? 1 : 0);
               if (wert > bestW) { bestW = wert; fund = { F, Wi, lauf, D, L, tuer: t, gutL: gut(-1), gutR: gut(1) }; if (wert === 2) break; } }
@@ -264,7 +268,17 @@
           for (const tv of tuerV || []) { const s0 = (tv - M.tuerI / 2) / len - t0, s1 = (tv + M.tuerI / 2) / len - t0; if (s1 * len / ll > 0 && s0 * len / ll < 1 && s0 * len >= -0.01 && (t1 - t0) * len - s1 * len >= -0.01) tu.push([Math.max(0, s0 * len / ll), Math.min(1, s1 * len / ll)]); }
           wl.push({ A: a, B: b, g, tueren: tu, gel: !!gel, trenn: !!trenn }); } };
       // Entscheidung je Grenze zweier Zellen: keine Wand, Wand mit Tür, Wand ohne Tür (trenn: zwischen zwei Wohnungen)
+      // H2a (WH43): Laden-EG ist ein Verkaufsraum ohne Zimmerwände; Lager = hinteres Band (bei Teilung in der Tiefe), sonst der Streifen am weitesten von der Ladentür
+      const ladenOwn = new Set([...ladenSeite].map(e => 'L:' + e)); if (!TH.length && tueren.some(t => t.r === 'L' || t.r === 'K')) ladenOwn.add('R0');
+      const lagerQ = new Map();
+      if (vm === null) for (const lo of ladenOwn) { const qs = streifen.filter(q => !q.th && (lo === 'R0' || 'L:' + q.eig === lo)); if (qs.length < 2) continue;
+        const lt = tueren.find(t => (t.r === 'L' || t.r === 'K') && (lo === 'R0' || qs.some(q => { const u = F.l(t.c[0], t.c[1])[0]; return u >= q.a - 0.01 && u <= q.b + 0.01; }))); if (!lt) continue;
+        const ut = F.l(lt.c[0], lt.c[1])[0], breit = Math.max(...qs.map(q => q.b)) - Math.min(...qs.map(q => q.a)); if (breit < 7) continue;
+        const fern = qs.slice().sort((x, y) => Math.abs((y.a + y.b) / 2 - ut) - Math.abs((x.a + x.b) / 2 - ut))[0];
+        if (fern.b - fern.a >= 2.0 && !tueren.some(t => { const u = F.l(t.c[0], t.c[1])[0]; return u >= fern.a - 0.6 && u <= fern.b + 0.6; })) lagerQ.set(lo, fern); }
       const grenze = (A, B, g, flurTuer) => { const a = ownG(A, g), b = ownG(B, g);
+        if (g === 0 && a === b && ladenOwn.has(a) && mut !== 'ladenzimmer') { if (vm !== null) { const ha = A.v0 >= vm - 1e-6, hb = B.v0 >= vm - 1e-6; return ha !== hb ? { tuer: true } : { keine: true }; }
+          const lq = lagerQ.get(a); return lq && (A.q === lq) !== (B.q === lq) ? { tuer: true } : { keine: true }; }
         if (A.halb && A.halb === B.halb && a === b && !istWohnung(a)) return { keine: true };   // geteilte Wohnzelle im Laden-EG: ein Raum (WH23)
         if (a === b && (a === 'FLUR' || A.schmal || B.schmal)) return { keine: true };
         if (a === b) return { tuer: true };
@@ -383,12 +397,16 @@
           for (const r of raeume) if (r.geschoss === g && r.wohnung === w) r.wohnung = zu; W[zu] += W[w]; W[w] = 0; } }
       const bodenLoch = mut === 'bodenloch' && zellen.length ? (() => { const z = zellen.find(q => !q.th) || zellen[0], c = z.pl.reduce((s, q) => [s[0] + q[0] / z.pl.length, s[1] + q[1] / z.pl.length], [0, 0]), m = F.w(c[0], c[1]); return [[m[0] - 0.4, m[1] - 0.4], [m[0] + 0.4, m[1] - 0.4], [m[0] + 0.4, m[1] + 0.4], [m[0] - 0.4, m[1] + 0.4]]; })() : null;
 
-      const aus = { nr: h.nr, raeume, oeffnungen: O.map(o => ({ art: o.art, c: o.c, b: o.b, y0: o.y0, y1: o.y1, i: o.i, r: o.r }))   /* i, r: Wand und Rolle für H1b (Fenster als Öffnungen) */, treppen: treppenPoly.map(poly => ({ poly })),
+      // 6. H2a Ladenräume je Ladenart (Lauf H 9, Bauzettel Abschnitt H2): Verkaufsraum, Tresen, Lager – eigenes Modul innen_laden.js
+      const LA = (typeof module !== 'undefined' && module.exports) ? (() => { try { return require('./innen_laden.js').InnenLaden; } catch (e) { return null; } })() : (wurzel.K3 && wurzel.K3.InnenLaden);
+      const laeden = [], moebel = [];
+      if (LA && mut !== 'ohneladen') LA.einrichten({ h, P, Y, O, zellen, F, raeume, jeG, zonen: loecherZ, stiegeZ: stiege ? stiege.zone : null, ownG, art: S.ladenArt || {}, lt: LT[h.nr] || [], mut, laeden, moebel, geo: { drin, abst, randAbst, schnitt, flaeche, rahmen, r3 } });
+      const aus = { nr: h.nr, raeume, laeden, moebel, oeffnungen: O.map(o => ({ art: o.art, c: o.c, b: o.b, y0: o.y0, y1: o.y1, i: o.i, r: o.r }))   /* i, r: Wand und Rolle für H1b (Fenster als Öffnungen) */, treppen: treppenPoly.map(poly => ({ poly })),
         waende: stuecke.filter(q => !q.gel).map(q => ({ a: q.A.map(r3), b: q.B.map(r3), y0: r3(Y[q.g]), y1: r3(Y[q.g] + hoeheG(q.g)) })),
         gelaender: stuecke.filter(q => q.gel).map(q => ({ a: q.A.map(r3), b: q.B.map(r3), y: r3(Y[q.g]) })),
         laeufe: laeufe.map(q => ({ art: q.art, poly: [q.T.F.w(q.u0, q.v0), q.T.F.w(q.u1, q.v0), q.T.F.w(q.u1, q.v1), q.T.F.w(q.u0, q.v1)], y0: r3(q.y(q.v0 + 1e-6)), y1: r3(q.y(q.v1 - 1e-6)) })) };
       const oJe = {}; for (const o of O) (oJe[o.i] = oJe[o.i] || []).push(o);
-      return { h, P, Y, s, O, oJe, laeufe, TH, jeG, ebeneVon, hoeheG, bodenLoch, aus, zonen: loecherZ };
+      return { h, P, Y, s, O, oJe, laeufe, TH, jeG, ebeneVon, hoeheG, bodenLoch, aus, zonen: loecherZ, moebel };
     }
     const hol = nr => cache[nr] !== undefined ? cache[nr] : (cache[nr] = idx[nr] ? bau(idx[nr]) : null);
 
@@ -399,7 +417,9 @@
       if (imLoch) for (const q of b.laeufe) { const l = q.T.F.l(x, z); if (l[0] >= q.u0 - 0.005 && l[0] <= q.u1 + 0.005 && l[1] >= q.v0 - 0.005 && l[1] <= q.v1 + 0.005) nimm(q.y(Math.min(Math.max(l[1], q.v0 + 1e-6), q.v1 - 1e-6))); }
       return best === null ? null : r3(best); }
     function frei(nr, x, z, y, r) { const b = hol(nr); if (!b || !drin(b.P, x, z) || randAbst(b.P, x, z) < r) return false;
-      const g = b.ebeneVon(y); for (const q of b.jeG[g].st) if (abst(x, z, q.A, q.B) < r + M.wand / 2) return false; return true; }
+      const g = b.ebeneVon(y); for (const q of b.jeG[g].st) if (abst(x, z, q.A, q.B) < r + M.wand / 2) return false;
+      if (mut !== 'moebelweg') for (const m of b.moebel) if (m.y1 > y + 0.05 && m.y0 < y + 1.8 && (drin(m.poly, x, z) || randAbst(m.poly, x, z) < r)) return false;   /* H2a: Möbel sperren */
+      return true; }
     function strahl(nr, a, c) { const b = hol(nr); if (!b) return true; const P = b.P, p = [a[0], a[2]], q = [c[0], c[2]], h = b.h;
       for (let i = 0; i < P.length; i++) { if (mut === 'wandloch' && i === 0) continue; const A = P[i], B = P[(i + 1) % P.length], t = schnitt(p, q, A, B); if (t === null) continue;
         const x = p[0] + (q[0] - p[0]) * t, z = p[1] + (q[1] - p[1]) * t, yy = a[1] + (c[1] - a[1]) * t; if (yy < h.z - 0.01 || yy > h.z + h.hoehe) continue;
@@ -410,6 +430,8 @@
       for (let g = 0; g < b.s; g++) { const y0 = b.Y[g], y1 = y0 + b.hoeheG(g);
         for (const w of b.jeG[g].st) { if (w.gel) continue; const t = schnitt(p, q, w.A, w.B); if (t === null) continue; const yy = a[1] + (c[1] - a[1]) * t; if (yy >= y0 && yy < y1) return false; }
         for (const w of b.jeG[g].sz) { const t = schnitt(p, q, w.A, w.B); if (t === null) continue; const yy = a[1] + (c[1] - a[1]) * t; if (yy >= y0 + M.tuerIH && yy < y1) return false; } }
+      // H2a: Möbel halten den Strahl zwischen y0 und y1 (Tresen: halbe Deckung)
+      for (const m of b.moebel) { const Q = m.poly; for (let i = 0; i < Q.length; i++) { const t = schnitt(p, q, Q[i], Q[(i + 1) % Q.length]); if (t === null) continue; const yy = a[1] + (c[1] - a[1]) * t; if (yy >= m.y0 && yy <= m.y1) return false; } }
       // Decken und Dach (Treppenloch offen)
       const ys = b.Y.slice(1).concat([h.z + h.hoehe]);
       for (const yd of ys) { if ((a[1] - yd) * (c[1] - yd) >= 0) continue; const t = (yd - a[1]) / (c[1] - a[1]), x = a[0] + (c[0] - a[0]) * t, z = a[2] + (c[2] - a[2]) * t;

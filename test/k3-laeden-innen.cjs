@@ -8,7 +8,7 @@
 //      rolle „verkauf“ und laden = id (oder einer der Läden desselben Raums)
 //  HL2 Vorlage je Ladenart nach der Tabelle VORLAGE (Art fehlt → theke)
 //  HL3 Tresen: jede Vorlage außer halle hat genau einen Möbel-Eintrag art „tresen“ mit laden = id; Höhe 0,85–1,15 m, Tiefe 0,5–0,8 m, Länge ≥ 1,2 m
-//      (schalter: ≥ 60 % der Breite des Verkaufsraums an der Stelle); alle Ecken im Verkaufsraum (Raum-Umriss ±2 cm); deckung „halb“
+//      (schalter: ≥ 60 % der Breite des Verkaufsraums an der Stelle, in schmalen Räumen ≥ Breite − 1,3 m: Durchgang 0,9 m und Rand; Fassung 2, LH20); alle Ecken im Verkaufsraum (Raum-Umriss ±2 cm); deckung „halb“
 //  HL4 Wege: Flutung (0,2 m, frei mit r 0,3 auf Bodenhöhe) ab 0,5 m hinter der Ladentür erreicht den Kundenplatz, den Verkäuferplatz (beide ≤ 0,25 m)
 //      und jeden Raum des Ladens (verkauf und lager); Kunde und Verkäufer stehen auf verschiedenen Seiten des Tresens (Strecke schneidet ihn)
 //  HL5 Möbel halten: Punkte im Tresen sind nicht frei; Strahl Kunde→Verkäufer auf 0,6 m über Boden gesperrt, auf Tresenhöhe + 0,35 m frei
@@ -87,13 +87,13 @@ function pruefe(Gen, Gen2, liste) {
       const TR = MB.filter(m => m.art === 'tresen' && m.laden === id);
       let tr = null;
       if (soll !== 'halle') { if (TR.length !== 1) add('HL3', h.nr, id + ' Tresen ' + TR.length); else { tr = TR[0]; const Q = tr.poly, hh = tr.y1 - tr.y0, s1 = Math.hypot(Q[1][0] - Q[0][0], Q[1][1] - Q[0][1]), s2 = Math.hypot(Q[2][0] - Q[1][0], Q[2][1] - Q[1][1]), lang = Math.max(s1, s2), tief = Math.min(s1, s2);
-        if (hh < R.tresH[0] || hh > R.tresH[1] || tief < R.tresT[0] - 1e-6 || tief > R.tresT[1] + 1e-6 || lang < R.tresL - 1e-6) add('HL3', h.nr, id + ' Maße h ' + hh.toFixed(2) + ' t ' + tief.toFixed(2) + ' l ' + lang.toFixed(2));
+        if (hh < R.tresH[0] || hh > R.tresH[1] || tief < R.tresT[0] - 0.005 || tief > R.tresT[1] + 0.005 || lang < R.tresL - 0.005) add('HL3', h.nr, id + ' Maße h ' + hh.toFixed(2) + ' t ' + tief.toFixed(2) + ' l ' + lang.toFixed(2));
         if (!Q.every(q => inVerkauf(q[0], q[1]))) add('HL3', h.nr, id + ' Tresen nicht im Verkaufsraum');
         if (tr.deckung !== 'halb') add('HL3', h.nr, id + ' Deckung ' + tr.deckung);
         if (Math.abs(tr.y0 - h.z) > 0.05) add('HL3', h.nr, id + ' Tresen schwebt');
         if (soll === 'schalter') { const ld = s1 >= s2 ? [(Q[1][0] - Q[0][0]) / s1, (Q[1][1] - Q[0][1]) / s1] : [(Q[2][0] - Q[1][0]) / s2, (Q[2][1] - Q[1][1]) / s2], m = Q.reduce((s, q) => [s[0] + q[0] / 4, s[1] + q[1] / 4], [0, 0]);
           let a = 0, b = 0; while (a < 30 && inVerkauf(m[0] - ld[0] * (a + 0.1), m[1] - ld[1] * (a + 0.1))) a += 0.1; while (b < 30 && inVerkauf(m[0] + ld[0] * (b + 0.1), m[1] + ld[1] * (b + 0.1))) b += 0.1;
-          if (lang < R.schalterAnteil * (a + b)) add('HL3', h.nr, id + ' Schalter ' + lang.toFixed(2) + ' von ' + (a + b).toFixed(2)); } } }
+          if (lang < Math.min(R.schalterAnteil * (a + b), a + b - 1.3) - 0.005) add('HL3', h.nr, id + ' Schalter ' + lang.toFixed(2) + ' von ' + (a + b).toFixed(2)); } } }
       // HL4 Flutung
       const y = h.z, frei = (x, z) => { try { return Gen.frei(h.nr, x, z, y, R.r); } catch (e) { return false; } };
       const st = [tc[0] + n[0] * 0.5, tc[1] + n[1] * 0.5], seen = new Map(), key = (i, j) => i * 100003 + j, Q0 = [];

@@ -146,3 +146,40 @@ Offen mit Grund: **8** Glas vor Autos/Passanten gezeichnet (Haken sitzt vor den 
 3. Obergeschoss-Feld ist ein Fenster, wenn sein Schlüssel nicht auf `_wand` endet: geprüft an `grundteile.json` (`og_wand` = `ri_wand`, `k_wand`, `e_wand`, `p_wand`), alle übrigen `*_og0…7` und `rp_og` zeigen Fenster.
 4. Erdgeschoss-Band einer Fensterachse: `z + so` bis `z + eg − ge` (so, ge aus `RW`); Obergeschoss j: `z + eg + (j−1)·og` bis `+ og` – gelesen in `RW`.
 5. Rollen: T Haustür, H Haustür in Ladenzeile, L Ladenfront (Tür), S Schaufenster, F Fenster, B Mauerstück, E Eckpfeiler, W glatte Wand an der Durchfahrt, D Durchfahrt (kein Raum, sondern Weg in den Hof) – `bauzettel-raster.md` 1 und 128.
+
+## H2 Ladenräume je Ladenart (Lauf H 9, Auftrag 2026-12-09-1149-h2; entschieden nach Vorschlag, 09.–11.12., kippbar)
+**Teilung (strang-lauf.md 6b „zu groß → teilen“):** H2a (dieser Lauf) Räume, Tresen, Lager, Vorlagen je Ladenart im Erzeuger und in der Schicht; H2b (nächster Lauf) „richtige Stores“ mit der Aktionsschicht M1: Verkäufer hinter der Theke, Waren an der Wand, mit der Hand zeigen, Zettel mit Bild und Werten, Kaufen.
+
+### Verbindungsplan
+| Verbindung | Weg | Nie passieren darf | Messung |
+|---|---|---|---|
+| Erzeuger → Ladenmodul `src/k3/innen_laden.js` | `einrichten()` je Körper nach Räumen und Wänden; ändert nur EG-Räume des Ladens (art, laden, rolle) und legt `moebel`, `laeden` an | Wohnungen, Treppenhaus, Obergeschosse ändern sich | voller Lauf `k3-haeuser-innen.cjs --alle` alt gegen neu im selben Lauf (LH13) |
+| Ladenart → Vorlage | `S.ladenArt` aus `art/karte3/wirtschaft.json` (Spiel: `D.k3w.laeden`, dieselbe Datei, F58) | Vorlage aus dem Namen geraten | HL2 gegen eigene Tabelle im Test |
+| Möbel → Kollision, Sicht, Schuss | `frei()` sperrt Möbel (Figur r), `strahl()` hält zwischen y0 und y1; Boden unverändert | Tresen begehbar; Tresen sperrt Sicht über Kopfhöhe; Möbel vor Türen | HL5, HL6 |
+| Plätze → H2b (Verkäufer, Kunde, Kasse), H4/H5 (Überfall, Deckung) | `haus(nr).laeden[]`: `kunde`, `verkaeufer`, `kasse`, `verkauf`, `lager`, `innentueren` | Platz unerreichbar oder auf derselben Seite des Tresens | HL4 |
+| Schicht → Bild | Möbel als Grauraum-Kästen (wie H1c); Ladentüren L im Umkreis ausgeschnitten wie Haustüren (H1b) | Möbel im Bild anders als in der Kollision | Weltprüfung HL-W (gleiche Liste aus `haus(nr)`) |
+
+### Was gebaut wird
+1. `innen_laden.js`: je Ladentür (Achse L oder Ladentür der Karte) der Raum dahinter; Verkaufsraum = alle EG-Räume desselben Eigentümers, die ab der Tür ohne Wand und ohne Tür erreichbar sind; Lager = übrige Räume desselben Eigentümers (Tür dazwischen). Vorlage je Ladenart (WH40): theke, gast, schalter, bedienen, halle.
+2. Tresen quer zur Tür (Rahmen der Ladentür), so tief im Raum wie möglich, 1,0 m hoch, 0,6 m tief, dahinter 0,9 m Verkäufergang, an einem Ende 0,9 m Durchgang; theke: Regal 0,4 m an der Wand hinter dem Gang (Waren an der Wand, H2b füllt es); gast: bis 4 Tische; bedienen: bis 3 Bedienplätze; schalter: Tresen über die ganze Breite bis auf den Durchgang; halle: ohne Tresen.
+3. Kollision und Strahl im Erzeuger; Einbau in `haus_innen_schicht.js` (Grauraum-Kästen, Ladentür offen).
+
+### Was nicht dazugehört
+Verkäufer, Waren, Zettel, Kaufen (H2b); Einrichtung der Wohnungen (H3); neue Wände für ein Lager, wo der Grundriss keines hat (Befund für H3, wird gezählt); Bilder (0 von 5 fal); Namen; Karte und Generator.
+
+### Prüfung (zuerst, `test/k3-laeden-innen.cjs`, HL0–HL9; Kopf der Datei)
+Ausgangswert `art/karte3/h-innen/hl-vorher.txt`: HL1 rot (448 Läden ohne Eintrag), HL8 rot (Fassung 1 verlangte Schaufenster ab 0,75 m – widerspricht dem gemalten Sockel, auf das Soll umgestellt, LH7), Zeit rot. Gegenproben `--gegenprobe`: moebelweg → HL5, tresenzu → HL4, keinlager → HL7, tresentuer → HL6, vorlagegleich → HL2, ohneladen → HL1.
+
+## Quellen
+- `docs/plan/mechaniken-plan.md` Strang H, Paket H2 (Stand 09.12.2026): „Ladenräume je Ladenart, nahtlos (Schaufenster als große Öffnung, Tresen, Lager, Hinterzimmer); richtige Stores … Verkäufer hinter der Theke, Waren an der Wand“; woran fertig: „alle Läden mit Tür begehbar“.
+- `docs/plan/geplant-nicht-im-plan.md` 09.12., 00:42 („richtige Stores wie früher“) und 00:43 (Sonderläden als Daten an vorhandenen Läden) – Stand 09.12.2026.
+- `docs/plan/architektur.md` 4 („Ein Innenraum je Marke oder Ladenart, den sich alle Filialen teilen (Studie R35)“) und 5a (Vorlagen „Laden mit Hinterzimmer, Kneipe“; Laden: Tresen und Hinterzimmer) – Stand 18.11.2026.
+- `docs/plan/bauzettel-innen-ab.md` Abschnitt 1 und 10 (Stellflächen Kasse, Kunden, Personal; Kneipe mit Tresen, Tischen, Lager) – Stand 30.11.2026.
+- `docs/plan/bauzettel-raster.md` 2 (Ladenfront: Achse am Türpunkt, Nachbarachse Schaufenster) – Stand 06.12.2026.
+- Maße Tresen 0,9–1,1 m hoch, 0,6 m tief, Gang dahinter 0,9 m: übliche Ladenbau-Maße (Wissen, nicht frisch belegt; eigene Wahl WH41).
+
+## Annahmen (vor dem Bau an den Daten geprüft, 09.12., 11:5x)
+1. Die Ladenart steht in `art/karte3/wirtschaft.json` (`laeden[].art`, 476 Läden) und das Spiel liest dieselbe Datei als `D.k3w` (welt3.py Zeile 498): geprüft.
+2. Alle 443 Ladentüren der Karte liegen an einem Körper mit Raster (HL0: 0 ohne Körper); 416 Raster-Achsen L tragen einen Laden aus `laeden` des Körpers; zusammen 448 Läden in 439 Körpern: gemessen.
+3. Läden ohne Treppenhaus haben EG-Räume der Art „raum“ (Eigentümer R0), mit Treppenhaus „laden“ (L:Seite): gelesen in `innen_gen.js` (ownG).
+4. Schaufenster S sind schon Öffnungen (H1); ihre Unterkante folgt dem gemalten Sockel (so 0,9–2,4 m): gemessen im Ausgangswert.
