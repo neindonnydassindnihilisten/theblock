@@ -1,0 +1,17 @@
+$ node /home/user/theblock/test/k3-leben-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-leben-welt
+Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB
+Probelauf Seite: {"summe":682953327,"leben":100,"tode":1,"entlassen":1,"geheilt":3,"bar":0,"waffen":0,"x":1506.3,"y":569.4} · Node: {"summe":682953327,"leben":100,"tode":1,"entlassen":1,"geheilt":3,"bar":0,"waffen":0,"x":1506.3,"y":569.4}
+Sprungpunkte: Test: Leben – Krankenhaus (Behandlung, Wiedereinstieg) [Proben (vor der Spielfassung)] · Test: Leben – Apotheke (Verband) [Proben (vor der Spielfassung)] · Test: Leben – Imbiss (Essen) [Proben (vor der Spielfassung)]
+Krankenhaus: {"vor":46,"nach":100,"bar_vor":50000,"bar_nach":38000,"meldung":"behandelt: +54 Leben für 120,00 DM"}
+Tempo: {"gesund":4.599999999997609,"leben34":34,"bei34":4.599999999997609,"leben33":33,"bei33":3.449999999999901} · Liegen: {"leben":74,"liegt18":0,"dann5":0.22999999999988044,"danach":2.2999999999988043}
+Tod: {"leben":0,"kh":true,"bar":0,"waffen":0,"ware":0,"am_kh":"0.00","weg":0,"meldung":"[Tod] (Sturz) – Bargeld weg: 300,00 DM; 1 Waffen und 2 Ware weg; Krankenhaus bis Tag 0, 18:00"}
+Entlassung (Knopf): {"kh":false,"leben":100,"entlassen":1,"sprung_genau":true,"weg":"2.30","meldung":"entlassen: volles Leben, du stehst vor dem Krankenhaus"}
+Entlassung (von selbst): {"nach_1_5_s_im_kh":true,"entlassen_nach_schritten":61,"leben":100,"uhr_ueber_bis_s":1,"weg":"2.30"}
+Tod im Auto: {"vor":true,"auto":false,"kh":true,"am_kh":"0.00"}
+Apotheke L445: {"vor":50,"nach":75,"bar":1200,"kasse":1200,"meldung":"Verband angelegt: +25 Leben für 12,00 DM (Laden L445)"}
+Imbiss: {"vor":50,"nach":60,"bar":500,"zweites":"geht nicht: du bist noch satt"}
+Gewahrsam: {"vor":100,"drin":100,"meldung":"geht nicht: du sitzt in Gewahrsam","danach":75}
+übrige Knöpfe: {"stich":90,"sturz6":93,"anf30":80,"anf50":25,"geld":20000,"um1":true,"um2":true,"aus":"none","an":"block","vorspulen_gesund":"geht nicht: du liegst nicht im Krankenhaus"}
+Verknüpfung der Seite: {"auto":"im_auto","drin":"drin","bus":"fahrgast","bahn":"fahrgast","taxi":"fahrgast","leer":"kein_offener_laden","wirtschaft":"kein_offener_laden","wirtschaft_zurueck":true,"danach":75}
+LEBEN-WELT: ok

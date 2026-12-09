@@ -1,0 +1,19 @@
+$ node /home/user/theblock/test/k3-autos-bild.cjs
+# Ordner /tmp/pruefstand-mh/node/k3-autos-bild
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.goto: net::ERR_INVALID_URL at file://undefined/?uhr=11
+Call log:
+[2m  - navigating to "file://undefined/?uhr=11", waiting until "load"[22m
+
+    at oeffne (/home/user/theblock/test/k3-autos-bild.cjs:15:13)
+    at async /home/user/theblock/test/k3-autos-bild.cjs:16:13 {
+  log: [
+    '  - navigating to "file://undefined/?uhr=11", waiting until "load"'
+  ],
+  name: 'Error'
+}
+
+Node.js v22.23.5

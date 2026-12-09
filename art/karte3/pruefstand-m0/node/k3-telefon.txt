@@ -1,0 +1,13 @@
+$ node /home/user/theblock/test/k3-telefon.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-telefon
+=== Prüfung Telefon-Aufträge (test/k3-telefon.cjs) ===
+  ✔ T2 Zellen und Klingeln – 160 Zellen = Telefone von Polizei I, je Fenster 7 klingelnde (eine je Viertel), 48 Proben über 2 Spieltage
+  ✔ T3 Kurier – abnehmen bis 3,0 m, Übergaben bis 2,0 m, nur am Ziel; Frist und Abholfrist auf der Grenze (Stufe 0–2); Frist Stufe 0 für 958.6 m: 297.9 s
+  ✔ T4 Fahrdienst – einsteigen nur im eigenen Auto bis 8,0 m unter 1 m/s, aussteigen am Ziel ebenso, Fahrgast weg beim Aussteigen und Autowechsel, Frist auf der Grenze, Zeitsprung; Frist Stufe 0 für 1221.9 m (129.1 s ohne Verkehr): 278.2 s
+  ✔ T5 Lohn und Ruf – Lohn schwarz bar kurier 500/750/1000 DM, fahrdienst 300/450/600 DM, Ruf +3 nur beim Erfolg, Scheitern (Frist, Aufgeben, Festnahme) ohne Geld und Ruf
+  ✔ T6 Stufe nach Ruf – Ruf 11/12 → Stufe 0/1, 34/35 → 1/2; Stufe fest ab dem Abnehmen
+  ✔ T7 Sperren – Gewahrsam, drinnen, unterwegs, im Auto, Fahndung 2 (1 geht) bei Abnehmen, Annehmen, Abholung; Festnahme am Zähler auch im Sprung; ein Auftrag zugleich; Angebot verfällt
+  ✔ T8 Ereignisse und Gleichlauf – je Auftrag 1 angenommen, 2 Übergaben (10 m, 60 s), 1 Ende; Prüfsumme gleich in gleichen Welten und sieht Phase, Stufe, Fristen
+  ✔ T9 Kontrolle am Ziel – 80 Aufträge, 12 mit Kontrolle (Soll-Wurf), Soll-Anteil 14.9 %; Kontrolle sichtbar ab dem Abholen (30 m am Ziel), Abgabe dort gesehen, Lohn und Ruf bleiben, Aufgeben entkommt
+  ✔ T1 Geld stimmt – 3 Tage mit und ohne Aufträge (12 Aufträge): jeder der 8794 Töpfe außer Bargeld an jedem Tag gleich, Bargeld genau + Löhne, alles schwarz; Langlauf 3 Spieltage (2.40 echte Stunden, je Fenster höchstens ein Auftrag, Ruf nur aus Aufträgen von 0 bis 36; Stufe 0/1/2: 4/8/0): 12 Aufträge, 12 geschafft, 6500 DM schwarz, 2705 DM je echte Stunde (Tagelohn 8 DM je Spielstunde = 240 DM je echte Stunde)
+ERGEBNIS: 9 von 9 Prüfungen

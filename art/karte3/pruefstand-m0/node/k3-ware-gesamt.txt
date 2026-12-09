@@ -1,0 +1,10 @@
+$ node /home/user/theblock/test/k3-ware-gesamt.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-ware-gesamt
+=== Prüfung Ware und Ticken in der Gesamtwelt (test/k3-ware-gesamt.cjs) ===
+  ✔ GW1 Ware in der Gesamtwelt – 5 Hehler; L007: 30 × [Ware 2]; Markt: 40 Läufer gefragt {"ok":14,"lehnt_ab":9,"keine_ware":17}, 365.00 DM schwarz aus den Haushalten
+  ✔ GW2 Leute und Polizei sehen das Ticken – 14 Verkäufe: 14 Ereignisse, 14 Taten bei der Polizei (Schwere 1), 10 Wahrnehmungen, 9 Zeugen (kein Kunde); vor einer haltenden Streife: gemeldet, Fahndung Stufe 1
+  ✔ GW3 Festnahme und Gewahrsam – Festnahme: 12 Stück beschlagnahmt, im Gewahrsam weder Hehler noch Ticken
+  ✔ GW4 im eigenen Auto – im Auto und als Fahrgast (Bus, Bahn, Taxi): kein Hehler, kein Ticken; zu Fuß: Kauf
+  ✔ GW5 Ruf – 4 Verkäufe am Tag: Ruf +3
+  ✔ GW6 Gleichlauf – zweimal 2156291845
+ERGEBNIS: 6 von 6 Prüfungen

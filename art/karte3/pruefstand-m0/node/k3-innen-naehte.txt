@@ -1,0 +1,12 @@
+$ node /home/user/theblock/test/k3-innen-naehte.cjs
+# Ordner /tmp/pruefstand-mh/node/k3-innen-naehte
+OK   B1 an jeder Naht zweier Bodenplatten (und Treppe–Platte) trägt der Boden
+       17 Nähte abgetastet (alle 2 cm, quer ±5 mm), überall Boden
+       kesselhaus: 17 Nähte
+OK   B2 jeder Punkt jeder Platte trägt (Zufall, auch dicht am Rand innen)
+       je Platte 4000 Zufallspunkte, ein Viertel davon höchstens 8 mm vom Rand: überall Boden
+OK   B3 außen an Empore und Treppe trägt nichts mehr als 1 cm (1,5 cm daneben kein Boden)
+       1779 Stellen 1.5 cm neben freien Rändern von Empore und Treppe: kein Boden auf ihrer Höhe
+OK   B4 die Empore ist ganz begehbar: jeder freie Punkt oben ist von der Treppe aus zu erreichen (eigene Kollision; Lauf 3, selbst gefunden)
+       7898 freie Punkte auf der Empore, 7898 von der Treppe aus erreicht, keine größere Insel
+ERGEBNIS: 4 von 4 Prüfungen grün

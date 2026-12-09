@@ -1,0 +1,7 @@
+$ node /home/user/theblock/test/k3-rennen-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-rennen-welt
+Datei: der-block-spiel-raster-stadt.html
+  „Rennen starten“: Runde über 1519 m – Einsatz 500 DM · Phase count → fahrt · nach 8 s Gegner bei 44.1 / 39.3 / 34.5 m · 28 Tore, 100 Fans · Einsatz 500 DM
+  abgefahren: Runde über 1519 m – Einsatz 500 DM · {"gewonnen":true,"platz":1,"grund":"ziel","t":43.13333333333345,"dm":1000} · Bargeld +1000 DM · Sperre danach 0
+  Probelauf: Seite 4116489922 (1519 m, Gegner 72.8/68.9/64.9), Node 4116489922 (1519 m, Gegner 72.8/68.9/64.9)
+B9 WELT: ok

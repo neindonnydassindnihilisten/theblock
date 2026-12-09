@@ -1,0 +1,10 @@
+$ node /home/user/theblock/test/k3-spielstand.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-spielstand
+=== Prüfung Speichern und Laden A11a (test/k3-spielstand.cjs) ===
+  ✔ SP1 Hin und zurück – 16 Teile gleich nach dem Laden (Wohnung W1 mit Fach, Mietshaus M1, Betrieb L007, Labor, Ruf 4, Ware, Fund, Kleinkram, Anstellung L098, Sucht, Rausch); 9 Töpfe des Spielers je sauber und schwarz gleich; alle pruefe() 0
+  ✔ SP2 Speichern nur, wo es geht – Gewahrsam, Auto, Fahrgast (Bus, Bahn, Taxi), gesucht, Schicht, Tagelohn, Musik, Telefon-Auftrag, eigener Stand: nein (auch Entwickler), Uhr bleibt; 5,1 m und fremde Wohnung nein, 5,0 m und drinnen ja; Entwickler ohne Wohnung ja
+  ✔ SP3 Uhr – Speichern rückt die Uhr genau 6 Spielstunden vor, der Spielstand trägt die neue Zeit; Laden stellt die Uhr; Sucht und Rausch danach gleich
+  ✔ SP4 Laden prüft – andere Fassung, andere Saat, Welt mit Besitz, je fehlender Teil, kaputte Werte (Wohnung, Tasche, Pfennig, negativ, Konto schwarz, Fund, Labor, Betrieb), kein Spielstand: nein, Welt unverändert
+  ✔ SP5 Weiter nach dem Laden – nach dem Laden: Labor stellt her, Polizei II kennt den Unterschlupf, Miete kommt ins Mietfach, Anstellung mit Ausgangswert der neuen Welt
+  ✔ SP6 JSON und Geld – JSON hin und zurück gleich; zwei Ladungen gleiche Prüfsumme; Bargeld genau wie gespeichert (Startgeld weg), auch ohne Startgeld; geld.pruefe 0
+ERGEBNIS: 6 von 6 Prüfungen

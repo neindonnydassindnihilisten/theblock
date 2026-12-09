@@ -1,0 +1,5 @@
+$ node /home/user/theblock/test/k3-flug.cjs
+# Ordner /tmp/pruefstand-mh/node/k3-flug
+Start {"m":3,"x":1076.0076073841965,"y":8.041795265526014,"z":1142.2384016474784,"sx":1075,"sz":1140,"gier":-0.197,"neig":-0.2} 
+nach E 131.0 nach W 120.5 m, mit Shift 476.3 m
+FLUG: ok

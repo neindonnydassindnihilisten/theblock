@@ -1,0 +1,29 @@
+$ node /home/user/theblock/test/k3-crews.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-crews
+=== Prüfung Crews und Reviere (test/k3-crews.cjs) ===
+  ✔ C1 Reviere und Mitglieder – jedes Viertel wie im Soll (4 Reviere, 15 ohne Crew); Mitglieder genau nach Würfel (10 %), nur im Revier zuerst gesehen, keine Alten, Bandenprofil 20/65/10; Waffe nach Würfel (50 %); fest nach Nummer
+  ✔ C2 Respekt – Schlag −5 / +1, dasselbe Opfer genau nach 20 s; vier Opfer je Crew; angeschossen −10 / +2, tot −15 / +3, Schüsse im Revier −2, außerhalb 0; Grenzen −100 / +100; zurück zur 0 mit 2 je Spielstunde; fremde Taten nicht
+  ✔ C3 Haltung und Sicht – Stufen −19,99 / −20 / −49,99 / −50 / +19,99 / +20 genau; im Angriff −20 ja, −19,99 nein; feindlich nur im eigenen Revier, bis 25 m (24,9 und 25,0 ja, 25,1 nein), nicht hinter der Wand, nicht die andere Crew; Waffen erst im Krieg (−50 ja, −49,99 nein); Revier des Mitglieds zählt, nicht das des Spielers
+  ✔ C4 Angriff – höchstens 4 zugleich, die nächsten; Faust erst nach 1,2 s, dann im Takt, 3 Punkte (Fassung 3), bis 1,5 m; Pistole im Krieg: Takt 1,5 s, Trefferanteil 0,3, 15 Punkte, bis 30 m; Crew-Schüsse als Gefahr: keine Tat, keine Fahndung, Leute fliehen; gesperrt, Auto, liegend, fliehend nicht
+  ✔ C5 Vergeltung und Bullen – ein Schlag an einem Mitglied: dieselbe Crew bis 20 m greift an (auch außerhalb und bei Respekt 0), 20,6 m und andere Crew nicht; Ende genau nach 60 s; ebenso nach einem Schuss; Bullen: Stufe 1 und 39,9 m flieht, 40,1 m, Stufe 0, Einheit aus nicht
+fatal: invalid object name '88ab635'.
+fatal: invalid object name '88ab635'.
+fatal: invalid object name '88ab635'.
+fatal: invalid object name '88ab635'.
+fatal: invalid object name '88ab635'.
+fatal: invalid object name '88ab635'.
+fatal: invalid object name '88ab635'.
+fatal: invalid object name '88ab635'.
+fatal: invalid object name '88ab635'.
+fatal: invalid object name '88ab635'.
+fatal: invalid object name '88ab635'.
+fatal: invalid object name '88ab635'.
+fatal: invalid object name '88ab635'.
+fatal: invalid object name '88ab635'.
+fatal: invalid object name '88ab635'.
+fatal: invalid object name '88ab635'.
+fatal: invalid object name '88ab635'.
+fatal: invalid object name '88ab635'.
+  ✗ C6 Langlauf, Gleichlauf, Zustand – Langlauf 4 echte Minuten (Selbstprüfungen, höchstens 4 Angreifer); Anteil 0 ändert nichts; ohne Kampf keine Crew-Ereignisse; Prüfsumme zweimal gleich; jedes Feld im Zustand; Kerne unverändert · FEHLER: tools/welt_motor.html: nicht im Stand 88ab635 | dist/der-block-karte3.html: nicht im Stand 88ab635
+Gemessen: Meile: 80 Läufer im Revier zuerst gesehen, 7 Mitglieder (3 bewaffnet) · Hafen: 60 Läufer im Revier zuerst gesehen, 3 Mitglieder (2 bewaffnet) · gestellt: 912 im Revier, 301 außerhalb, 91 Benannte → 70 Mitglieder, 39 bewaffnet · Crew-Pistole: 33 % Treffer (Soll 30 %, 999 Schüsse) · vor dem Spieler angehalten: 0 Runden · Langlauf 4 echte Minuten an der Meile: Respekt Meile -99.0, Hafen 13.0, Angriffe 1, Crew-Schläge 3, Crew-Schüsse 0 (Treffer 0), Runden mit Angreifern 120, Tode 1 · 18 Dateien unverändert
+ERGEBNIS: 5 von 6 Prüfungen

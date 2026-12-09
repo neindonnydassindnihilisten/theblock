@@ -1,0 +1,2 @@
+$ node /home/user/theblock/test/k3-pruefnetz.cjs
+# Ordner /tmp/pruefstand-mh/node/k3-pruefnetz

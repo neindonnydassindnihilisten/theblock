@@ -1,0 +1,10 @@
+$ node /home/user/theblock/test/k3-aufstieg-gesamt.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-aufstieg-gesamt
+=== Prüfung Aufstieg in der Gesamtwelt (test/k3-aufstieg-gesamt.cjs) ===
+  ✔ GR1 Ruf in der Gesamtwelt – angemeldet, Ruf 0
+  ✔ GR2 Ladenüberfall – L099 überfallen (1420.81 DM): Ruf 2
+  ✔ GR3 Raub an einem Läufer – 1 Raub mit Beute (+1), 1 ohne (0)
+  ✔ GR4 Gleichlauf – zweimal 3088053687
+  ✔ GR5 Stiller Alarm an die Polizei – L099: erster Überfall ohne Sofortmeldung, zweiter stiller Alarm → Meldung des Ladens 1, Fahndung Stufe 1
+  ✔ GR6 Festnahme kostet Ruf – Ruf 41 → 31 nach einer Festnahme der Polizei II
+ERGEBNIS: 6 von 6 Prüfungen

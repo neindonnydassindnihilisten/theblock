@@ -1,0 +1,9 @@
+$ node /home/user/theblock/test/k3-verkehr-b1-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-verkehr-b1-welt
+Datei: der-block-spiel-raster-stadt.html
+Am Sprungpunkt 240 s gerechnet (Runde 7215, Uhr 10:00): 75 Wagen der Blase erzeugt, 60 entfernt, im Blick erschienen 0, verschwunden 0, Zusammenstöße 0, Autos jetzt 20
+  Bus biegt ab, Gegenverkehr wartet aufs Heck (behoben): {"paar":null,"durch":1,"raus":0,"stoss":0,"verbot":false,"belegtDa":0,"nachbarn":0,"fremd":0,"uhr":"10:59"}
+  Bus an der Ampel neben dem Nachbarbogen (behoben): {"paar":null,"durch":1,"raus":0,"stoss":0,"verbot":false,"belegtDa":0,"nachbarn":0,"fremd":0,"uhr":"12:09"}
+  Bus und Rechtsabbieger nebeneinander, wer länger wartet, fährt (behoben): {"paar":true,"durch":1,"raus":0,"stoss":0,"verbot":false,"belegtDa":0,"nachbarn":0,"fremd":0,"uhr":"12:29"}
+  Parkverbot am Knick, Lkw streift nicht (behoben): {"paar":null,"durch":0,"raus":0,"stoss":0,"verbot":true,"belegtDa":0,"nachbarn":9,"fremd":0,"uhr":"12:59"}
+B1 WELT: ok

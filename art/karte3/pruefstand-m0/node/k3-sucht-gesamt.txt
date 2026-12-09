@@ -1,0 +1,8 @@
+$ node /home/user/theblock/test/k3-sucht-gesamt.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-sucht-gesamt
+=== Prüfung Sucht A10a in der Gesamtwelt (test/k3-sucht-gesamt.cjs) ===
+  ✔ GS1 Sucht in der Gesamtwelt – Schachtel am Kiosk L098: Preis der Wirtschaft vom Bargeld in dessen Kasse, 19 Kippen; nach der Pleite eines Kiosks dort zu
+  ✔ GS2 Gewahrsam der Polizei II – im Gewahrsam der Polizei II weder Rauchen noch Kaufen
+  ✔ GS3 im eigenen Auto und als Fahrgast – im eigenen Auto rauchen, aber nicht kaufen; drinnen nicht kaufen; als Fahrgast in Bus, Bahn, Taxi nicht rauchen
+  ✔ GS4 Gleichlauf und unberührt – zweimal 2872941114; ohne Handlung alle Töpfe wie ohne Kern
+ERGEBNIS: 4 von 4 Prüfungen

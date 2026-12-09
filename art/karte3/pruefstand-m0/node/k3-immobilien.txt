@@ -1,0 +1,11 @@
+$ node /home/user/theblock/test/k3-immobilien.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-immobilien
+=== Prüfung Immobilien A5a: Wohnung (test/k3-immobilien.cjs) ===
+  ✔ I1 Daten – 31 Wohnungen, je Viertel nach Bewohnern (4/3/3/10/5/3/3); Preise arm 90000 DM, einfach 153000 DM, wohlhabend 369000 DM
+  ✔ I2 Kaufen – W1 für 153000 DM: erst Schwarzgeld, dann sauberes Bargeld, Rest vom Konto (A12b); zu wenig: kein_geld
+  ✔ I3 Unterschlupf – Unterschlüpfe = eigene Wohnungen (Polizei II selbst: Gesamtwelt)
+  ✔ I4 Fach – einlegen und herausnehmen, schwarz bleibt schwarz, nur eigene, nur bis 5 m
+  ✔ I5 Verkaufen – Verkauf 60 % zurück, Schwarz-Anteil des Kaufs schwarz ins Bargeld, sauberer Anteil aufs Konto, nur mit leerem Fach, nicht von drinnen
+  ✔ I6 Unberührt und Gleichlauf – 35 Spieltage ohne Handlung wie ohne Kern; Prüfsumme sieht Besitz und Fach
+  ✔ I7 Lücken nach dem zweiten Prüfer – Ablehnungen buchen nichts (gesucht, Fach mit Schwarzgeld, drinnen dreimal, Gewahrsam, Wagen, 300 m); reiner Barkauf, Kürzung gezählt; wie wirkt
+ERGEBNIS: 7 von 7 Prüfungen

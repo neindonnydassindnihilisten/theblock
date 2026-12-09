@@ -1,0 +1,11 @@
+$ node /home/user/theblock/test/k3-sucht.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-sucht
+=== Prüfung Sucht und Nüchternheit A10a (test/k3-sucht.cjs) ===
+  ✔ S4 Stufen nach Zeit – Grenzen 2 h, 4 h, 8 h, 24 h, 3, 10, 21 Tage nach der letzten Kippe: davor, darauf, danach; Start vor 1 Stunde geraucht
+  ✔ S2 Läden – kiosk, spaeti, tankstelle verkaufen (Ware der Wirtschaft); Mangelpreis, leeres Lager; andere Arten nicht; 8,0 m an Tür und Mitte (auch schräg); 40 höchstens; Schwarzgeld zuerst; zu, Pleite, Gewahrsam, Fahrgast, Auto, drinnen, eigener Laden
+  ✔ S3 Rauchen – Start 5 Kippen; eine Kippe 5 Spielminuten; nicht zwei zugleich; Gewahrsam und Fahrgast gesperrt; danach ruhig
+  ✔ S5 Rückfall und Zeitsprung – 30 Tage über die Uhr und über Schritte gleich (Nichtraucher); 1., 2. Kippe bleibt Nichtraucher, 3. in 7 Tagen → Raucher; in der Entwöhnung jede Kippe → Raucher
+  ✔ S6 Wirkung – Ruhe 1 / 0,9 / 0,8 / 0,6, Puste Raucher 0,9, Entwöhnung 0,95, Nichtraucher 1,15
+  ✔ S7 Ereignisse und Gleichlauf – je Kippe ein Ereignis rauchen (5 m, 300 s); Prüfsumme gleich und sieht Kippen und letzte Kippe; Selbstprüfung
+  ✔ S1 Geld stimmt – 8 Tage mit und ohne Kauf: jeder der 8794 Töpfe außer Bargeld, Kassen der Kioske und Markt (verpasste Kaufkraft) gleich; je Kauf der Preis der Wirtschaft vom Bargeld in die Kasse; Langlauf 30 Spieltage (2 000 DM Startgeld, Kauf an der nächsten offenen Stelle mit Lager): Raucher 11.4 Kippen je Tag, 18 Schachteln (3.07 DM je Spieltag), 70-mal keine Kippe zu bekommen; wer ab Tag 2 nicht mehr raucht, ist an Tag 21 Nichtraucher
+ERGEBNIS: 7 von 7 Prüfungen

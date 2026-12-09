@@ -1,0 +1,11 @@
+$ node /home/user/theblock/test/k3-rausch.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-rausch
+=== Prüfung Ware nehmen A10b (test/k3-rausch.cjs) ===
+  ✔ R1 Tasche und Geld – je Sorte genau ein Stück dieser Sorte weniger; ohne Stück und unbekannt nichts; kein Topf ändert sich; geld.pruefe und ware.pruefe 0
+  ✔ R2 Sperren – Gewahrsam und am Steuer gesperrt (Tasche bleibt, kein Rausch, kein Ereignis); danach zu Fuß ja
+  ✔ R3 Rausch und Absturz nach Zeit – je Sorte Rausch-Ende und Absturz-Ende davor, darauf, danach (reine Funktion und Welt, Uhr und Schritte); [Ware 6] ohne Absturz; Nachlegen neu; zwei Sorten; Uhr zurück
+  ✔ R4 Wirkung – je Sorte Rausch und Absturz aus der Tabelle, danach alles 1; drei Sorten multipliziert, heilung addiert
+  ✔ R5 Gewöhnung – 3 gezählte Stücke (je 20 h Abstand, genau) in 7 × 24 h (genau); nur [Ware 1] (Verlangen) und [Ware 7] (Verlangen, Entzug); Grenzen je Sorte; frei genau bei 21 Tagen; zwei Sorten; Zeitsprung; Uhr zurück (mit, ohne Schritt, am selben Tag); Langlauf 30 Spieltage: [Ware 7] täglich bis Tag 10 – abhängig ab Tag 2, 252 Spielstunden Entzug, frei 21 Tage nach dem letzten Stück; jede Woche [Ware 1] in 60 Tagen: 0 Tage abhängig
+  ✔ R6 Nüchternheit mit Sucht – Nichtraucher ohne Ware 1,15, mit Ware in 21 Tagen 1,0 (Grenze genau); Raucher 0,9 × Rausch; Ruhe die kleinere; Sucht unverändert
+  ✔ R7 Ereignisse und Gleichlauf – ein Ereignis je Stück am Spieler (5 m, 60 s, Sorte), keines bei Ablehnung; Prüfsumme gleich und sieht Stück, Zeit, Abhängigkeit
+ERGEBNIS: 7 von 7 Prüfungen

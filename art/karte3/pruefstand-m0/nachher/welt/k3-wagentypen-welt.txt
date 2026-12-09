@@ -1,0 +1,8 @@
+$ node /home/user/theblock/test/k3-wagentypen-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-wagentypen-welt
+Datei: der-block-spiel-raster-stadt.html
+  Wagentypen Hafen (Tag) (13:30): 36 neue Wagen, 18 Modelle, 1 über 6 m: 7× boombox_van, 4× handwerker_kombi, 3× schlitten, 3× kombi, 2× stufenheck_alt, 2× sportcoupe, 2× mofa, 2× kastenwagen, 2× coupe_alt, 1× familienvan, 1× moped, 1× eiswagen, 1× turbo_gt, 1× oberklasse, 1× abschleppwagen, 1× grossraumtaxi, 1× pickup, 1× taxi
+    am Punkt (Zonen industrie/hafen): 300 Würfe „groß“, davon Modelle der Zone „hafen“ 219, außerhalb ihrer Zone 0
+  Wagentypen Meile (Nacht) (23:30): 77 neue Wagen, 19 Modelle, 0 über 6 m: 16× schlitten, 13× turbo_gt, 8× rostlaube, 8× sportcoupe, 5× kleinwagen_alt, 5× oberklasse, 3× kastenwagen, 3× kiste, 2× leichenwagen, 2× boombox_van, 2× taxi, 2× wohnmobil, 2× zweitakter, 1× wurstwagen, 1× pickup, 1× moped, 1× roller, 1× pritsche, 1× grossraumtaxi
+    am Punkt (Zonen meile): 300 Würfe „Chef“, davon Modelle der Zone „meile“ 17, außerhalb ihrer Zone 0
+B2 WELT: ok

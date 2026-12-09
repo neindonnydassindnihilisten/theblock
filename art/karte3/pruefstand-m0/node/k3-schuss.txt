@@ -1,0 +1,17 @@
+$ node /home/user/theblock/test/k3-schuss.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-schuss
+=== Prüfung Schusswaffen (test/k3-schuss.cjs) ===
+  ✔ S1 Waffen, Hand, Besitz – sieben Waffen mit acht Zahlen je Waffe; 6 falsche Aufrufe ändern nichts; gib und wählen je Waffe; eine Hand mit dem Nahkampf (beide Richtungen); nach Festnahme und Tod Hand leer und Munition weg, neue Waffe nicht von selbst in der Hand; ohne Inventar nichts
+  ✔ S2 Munition und Nachladen – je Waffe: Packung geladen, Magazin leer schießen, Nachladen auf die Runde genau (eine Runde vorher „lädt“); von Hand nachladen, voll abgelehnt; ohne Munition abgelehnt ohne Spur; Wechsel bricht Nachladen ab
+  ✔ S3 Takt – je Waffe auf die Runde genau (9, 18, 3, 27, 18, 3, 42 Runden), auch ins Leere
+  ✔ S4 Ziel und Sperren – Reichweite je Waffe genau und 5 cm darüber; Kegel 10° beidseitig, 10,5° nicht; Wand; der Nähere (beide Reihenfolgen); Umgehauene ja, Tote nicht; 6 Sperren für Schuss, Nachladen und Kauf ohne Spur
+  ✔ S5 Treffer und Schaden – Schaden je Waffe nah; Schrot an den Grenzen (5 / 5,5 / 10 / 12,5 / 15 m, 3 / 4 / 8 m); Trefferanteil nah 1, an der Reichweite 0,5, bei zwei Dritteln 0,75; angeschossen flieht, auch ein Gegner
+  ✔ S6 Tot – Scharfschütze tötet; Ereignis person_tot; liegt genau 60 s am Ort, dann abgeholt; auf Tote kein Ziel; toter Benannter nie mehr unterwegs; Börse bei rund der Hälfte, nie Geld fürs Töten
+  ✔ S7 Ereignisse – schuss (Ort des Spielers, 150 m, Waffe, Ziel, getroffen), schuss_treffer (Opfer, Waffe, Schaden, Leben), kein Nahkampf-Ereignis, ins Leere nur ein Ereignis, abgelehnt nichts, waffe_gekauft (Händler, Waffe, Betrag, Reichweite 0)
+  ✔ S8 Händler – Daten gleich wirtschaft.json; drei Händler: 3 m genau, 3,05 m nicht; Preis, schwarz zuerst; Waffe mit Packung; zweimal abgelehnt; Munition nur mit Waffe; vier Nahkampfwaffen; sieben Preise; ein Pfennig zu wenig ohne Spur (Konto zählt nicht); 10 Öffnungszeiten; Regel gleich der Wirtschaft
+  ✔ S9 Nahkampf und eine Hand – Schlag mit Schusswaffe abgelehnt ohne Spur, Aufheben geht; Faust nach dem Weglegen; alle anderen Systeme mit und ohne Schuss gleich; verletze lehnt falsche Aufrufe ab
+fatal: invalid object name 'f9005ac'.
+  ✗ S10 Zustände, Gleichlauf, Langlauf – abgebrochen · FEHLER: ABBRUCH Error: Command failed: git show f9005ac:src/k3/npc.js fatal: invalid object name 'f9005ac'. 
+  ✔ S11 Befunde des zweiten Prüfers (Lauf 4) – Liegende erschießbar, Tote nicht, Umgestoßene getroffen; Schaden gedeckelt; Tote erzählen nichts; Nachladen nach Wechsel, nach Munitionskauf, ohne Vorrat, beim Nachladen; Takt beim Wechsel; eine Hand beidseitig; kein Kauf durch die Wand; abgelehnte Käufe kosten nichts; Munitionskauf mit Abstand, Sperren, Ereignis; Fenster des Vortags; Trefferchance genau; Kegel nah; Zähler, Zustand, Selbstprüfung; Toter aus der Blase
+Gemessen: pistole auf 10 m: 100 % getroffen (Soll 100 %) · pistole auf 30 m: 52 % getroffen (Soll 50 %) · pistole auf 20 m: 78 % getroffen (Soll 75 %) · kalasch auf 75 m: 52 % getroffen (Soll 50 %) · Börsen: 27 von 60 Toten · Langlauf 4 echte Minuten: 117 Schüsse, 91 Treffer, 33 Tote, 21 abgeholt · Schüsse bis tot (2 m): pistole 4, revolver 3, mp 7, flinte 1, abgesaegt 1, kalasch 4, sniper 1
+ERGEBNIS: 10 von 11 Prüfungen

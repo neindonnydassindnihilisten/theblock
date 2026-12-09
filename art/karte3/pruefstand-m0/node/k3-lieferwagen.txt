@@ -1,0 +1,18 @@
+$ node /home/user/theblock/test/k3-lieferwagen.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-lieferwagen
+=== Prüfung Lieferwagen (test/k3-lieferwagen.cjs) ===
+Ziele: 10 + 27 Lkw-Läden Szenen an den Spieltagen 4+5 (Läden mit Lieferung: Lkw 16, Transporter 157)
+Kern zählt (nur zur Auskunft): {"erschienen":103,"direkt":3,"angekommen":94,"zu_spaet":3,"kein_platz":43,"kein_start":20,"im_blick":0,"mitgenommen":61,"verloren":3,"abgefahren":96,"abgeraeumt":1}
+Fahrzeit vom Erscheinen bis zum Parken (Spielminuten): Median 22.9, 90 % 30.9, größte 38.4 (n = 94)
+Szenen 40, nahe Lieferungen 154, Wagen 103 (fahrend 100, schon stehend 3), kein Platz 18, kein Start 9, Abfahrten 96, Dauer 66 s
+  ✗ L1 jede nahe Lieferung bekommt einen Wagen oder einen Grund – nahe 154, ohne Eintrag 0 (–), kein Start 9, kein Platz 18, mitgenommen 53, Platz im Blick 0; Spieler kommt beim Entladen: L040: wagen; L140: wagen; L106: kein_platz (mindestens ein Wagen steht schon da)
+  ✔ L2 Wagen zur Lieferzeit da – pünktlich 94 von 100 fahrenden (mindestens 90 %); unterwegs verschwunden 0 (–); nach der Grenze noch unterwegs 0 (–); spät angekommen: –
+  ✔ L3 nichts hängt – hängt 0 (–), Belegung falsch 0, „liefer“ am Ende übrig 0, aufgegeben und hält noch einen Platz 0
+  ✔ L4 nie im Bild erscheinen – im Bild erschienen 0 (–), im Bild abgeräumt 0, erschienen außerhalb 110–230 m 0 (–)
+  ✔ L5 parkt vor dem Laden – Lkw-Wagen 15 (mindestens einer), Maße falsch 0 (–), Platz über 60 m: 0 (–), Lkw/Transporter falsch 0 (–)
+  ✔ L6 fern keine Szene – Wagen für ferne Läden 0 (–)
+  ✔ L7 fährt wieder weg – Abfahrten 96 (mit Ziel 96, mindestens 90 %) von 97 Ende des Entladens, außerhalb [bis − 1, bis + 11] min: 0 (–), auf eine Lücke gewartet (> 1 min, höchstens 20 %): 11 (L012 2.4 min; L091 4.3 min; L065 1.3 min; L140 1.1 min …), ohne Auto danach 0; Standzeiten (min) 34; 15; 25; 17 …
+  ✔ L8 Wirtschaft unberührt – 3304072619 = 3304072619 (Wagen 1), 2340294253 = 2340294253 (Wagen 3)
+  ✔ L9 Gleichlauf – 1010741767 = 1010741767 (Wagen 1)
+  ✔ L10 kein Zusammenstoß – Überlappung mit stehendem Wagen 0 Runden, Zusammenstöße mit fahrendem Wagen 0
+ERGEBNIS: 9 von 10 Prüfungen, Gegenproben 0 von 0 (Datei src/k3/lieferwagen.js)

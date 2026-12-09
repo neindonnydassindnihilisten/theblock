@@ -1,0 +1,56 @@
+$ node /home/user/theblock/test/k3-polizei.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-polizei
+=== Prüfung Polizei I (test/k3-polizei.cjs) ===
+  ✔ P1 Meldung nur mit Quelle – 5 Fälle (Raub ohne Zeugen an 3 Stellen und Uhrzeiten, Tag 0 dabei; Schutzgeld; Überfall ohne Läufer)
+  ✔ P2 Melder geht zur Meldestelle – 8 Melder, 7 an einer Zelle, 1 an der Wache; Weg im Mittel 74 m
+  ✔ P3 Verhindern und Aufhalten – 11 Fälle (schweigt unterwegs, am Telefon und außer Sicht; 10 / 14 / 16 / 2 × 10 Spielminuten aufgehalten, 4 m, am Telefon; flieht an der Zelle; gibt für heute auf; Laden bei 5 m und 9 m)
+  ✔ P4 Außerhalb der Blase – 5 Melder außerhalb der Blase (3 unterwegs, 1 von Anfang an, 1 auf einer Ecke)
+  ✗ P5 Punkte und Stufen – 8 Fälle (Überfall mit 3 Zeugen und Laden; 1/3/5/6/11/12 Punkte; Sperren und SEK mit Zeit, Ring, Straße; Ende Stufe 2 und 3; NPC II Opfer + Zeuge; Polizei sieht es; Sichtung nach Lücke): 0 Punkte → Stufe 0 statt 2; 2 Punkte → Stufe 1 statt 3; vier Überfälle: 2 Punkte, Stufe 1; Stufe 3: {"streife":1,"sperre":0,"sek":0}; SEK nie da; Stufe 3 endet nach 32.4 Spielminuten
+  ✔ P6 Streifen auf dem Spurnetz – 40 Einsätze (Tag 0 dabei, 3/9/14/20 Uhr), Eintreffzeit Median 22.8 Spielminuten (10 % 12.0, 90 % 37.9), 21452 Lagen auf der Fahrbahn geprüft
+     Eintreffzeiten (Spielminuten): 1 9 10 12 12 13 13 13 16 16 17 17 18 18 18 19 21 21 22 23 23 25 25 25 26 27 28 28 29 29 29 29 29 32 33 37 38 40 53 56
+  ✔ P7 Suche am letzten Ort – 12 Fahndungen bis zum Ende verfolgt (Spieler fern, letzter Ort fest, Umkreis wächst, Ende 20 Spielminuten nach der letzten Meldung bzw. der Ankunft der ersten Einheit)
+  ✔ P8 Sicht der Polizei – 31 Fälle (39/41 m am Tag, 23/25 m um 21 und 23 Uhr, 39 m um 20 Uhr, höchstens 16 Runden, andere Kleidung, Wand bei haltender und fahrender Einheit, Raub bei 25/33 m am Tag, 17/19 m nachts, hinter der Wand)
+  ✔ P9 Beschreibung – 6 Fälle (ohne Beschreibung, Kleidung gewechselt, gleich, gleiches Auto, anderes Auto, zu Fuß nach dem Auto)
+fatal: invalid object name '7382d66'.
+node:child_process:991
+    throw err;
+    ^
+
+Error: Command failed: git show 7382d66:src/k3/fuss.js
+fatal: invalid object name '7382d66'.
+
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at Object.execSync (node:child_process:988:15)
+    at Object.<anonymous> (/home/user/theblock/test/k3-polizei.cjs:457:63)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19) {
+  status: 128,
+  signal: null,
+  output: [
+    null,
+    Buffer(0) [Uint8Array] [],
+    Buffer(38) [Uint8Array] [
+      102, 97, 116,  97, 108,  58,  32, 105, 110,
+      118, 97, 108, 105, 100,  32, 111,  98, 106,
+      101, 99, 116,  32, 110,  97, 109, 101,  32,
+       39, 55,  51,  56,  50, 100,  54,  54,  39,
+       46, 10
+    ]
+  ],
+  pid: 2381,
+  stdout: Buffer(0) [Uint8Array] [],
+  stderr: Buffer(38) [Uint8Array] [
+    102, 97, 116,  97, 108,  58,  32, 105, 110,
+    118, 97, 108, 105, 100,  32, 111,  98, 106,
+    101, 99, 116,  32, 110,  97, 109, 101,  32,
+     39, 55,  51,  56,  50, 100,  54,  54,  39,
+     46, 10
+  ]
+}
+
+Node.js v22.23.5

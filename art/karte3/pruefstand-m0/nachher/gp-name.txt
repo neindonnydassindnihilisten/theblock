@@ -1,0 +1,4 @@
+Datei: /tmp/m0gp/der-block-spiel-raster-stadt-gegenprobe-name.html 40.36 MB
+Sprungpunkte: 
+CREWS-WELT: FEHLER ["Sprungpunkte „Test: Crews – …“: 0 statt 2 in „Neu zum Testen“","Sprungpunkte nicht im Revier: "]
+rc=1

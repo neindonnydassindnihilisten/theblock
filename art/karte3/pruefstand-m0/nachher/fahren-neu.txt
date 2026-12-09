@@ -1,0 +1,8 @@
+Sprungpunkte Fahren: enge Ecke rechts, enge Ecke links, Kreisel, Drift Ecke, Gerade, Gasse, Kreuzung
+Knopf „Auto hierher“: an 308 von 308 Sprungpunkten im Wagen
+Kein Durchfahren: 299 Starts zu 4 s, Wagenmitte in Haus oder Wasser: 0
+Stoß: 8 Wände, frontal 6 (schlecht 0), schräg 6 (schlecht 0) – frontal 15%; schräg 89%, in die Wand 0.34→0.07 nach 0,5 s; frontal 15%; schräg 94%, in die Wand 0.34→0.09 nach 0,5 s; frontal 15%; schräg 92%, in die Wand 0.34→0.08 nach 0,5 s; frontal 15%; schräg 92%, in die Wand 0.34→0.08 nach 0,5 s; frontal 15%; schräg 92%, in die Wand 0.34→0.08 nach 0,5 s; frontal 12%; schräg 97%, in die Wand 0.34→0.15 nach 0,5 s
+Fahrt ohne Hänger: 3.9 km gefahren, Hänger 5 bei [[1700,511,"kaputt"],[1631,1399,"kaputt"],[226,775,"kaputt"],[1342,1688,"kaputt"],[1144,1944,"kaputt"]], Stöße unterwegs 128
+Wagen heil (Probe): 321-mal zurückgesetzt, danach nicht heil: 0
+FAHREN WELT: 1 Befunde
+Hänger 5

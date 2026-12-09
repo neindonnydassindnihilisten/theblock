@@ -1,0 +1,25 @@
+$ node /home/user/theblock/test/k3-bilder-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-bilder-welt
+B1 Häuser mit eigener Fassade: 6885 · Nachbarn gleich: 302 von 6700 (5 %)
+  Hafen West: halle_e 13, halle 6
+  Stadthafen: kiez_backstein 59
+  Hafenvorstadt mit der Meile: kiez_backstein 114, altbau_rot_e 108, kiez_ocker 106, altbau_mint_e 101, altbau_ocker_e 89
+  Altstadt: fachwerk_e 529, fachwerk 522, kiez_ocker 286, kiez_backstein 284, altbau_bogen 203, altbau_bogen_e 194, altbau_rot 182, altbau_rot_e 171
+  Gewerbe am Güterbahnhof: halle 23, halle_e 1
+  Nordvorstadt: altbau_bogen_e 295, altbau_ocker 280, altbau_ocker_e 278, altbau_mint_e 268, altbau_rot_e 263, altbau_mint 263, altbau_rot 258, altbau_bogen 217, halle_e 4
+  Platte West: platte 21, platte_e 19
+  Ostvorstadt: altbau_rot_e 183, altbau_ocker_e 155, altbau_rot 142, altbau_bogen_e 142, altbau_mint_e 142, altbau_mint 140, altbau_ocker 135, altbau_bogen 101
+  Platte Ost: platte_e 37, platte 23, halle_e 1
+  Bahnhofsviertel: kiez_backstein 180, f_einfach 173, kiez_ocker 172
+  Brache: halle 1, halle_e 1
+B2 Fachwerk-Körper in der Datei: 0 falsch, 0 fremd
+B3 Bilder geladen: 167 von 167
+B4 Kiosk: Art kiosk, Bild laden_bude
+B4 Autohändler: 5 Kauf-Einträge geprüft
+B5 zuletzt: {"da":true,"bild":"hand_lenkrad"}
+B1 ROT  hinterhaus: nur eine Fassade für 60 Häuser
+B2 ok
+B3 ok
+B4 ok
+B5 ok
+Seite ok

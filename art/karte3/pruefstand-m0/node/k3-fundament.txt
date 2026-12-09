@@ -1,0 +1,28 @@
+$ node /home/user/theblock/test/k3-fundament.cjs
+# Ordner /tmp/pruefstand-mh/node/k3-fundament
+ok     F1 gleiche Saat, gleiche Prüfsumme nach 1 Spielstunde (1229996081)
+ok     F1 Gegenprobe: andere Saat, andere Prüfsumme
+ok     F2 120 s echte Zeit = 3600 Runden bei 60 und 20 Bildern/s (3600, 3600)
+ok     F2 Prüfsumme hängt nur an der Zahl der Runden, nicht an der Bildrate
+ok     F2 unregelmäßige Bilder (4–90 ms): 3599 Runden
+ok     F3 langes Bild: 6 Runden (höchstens 6)
+ok     F3 kein Nachholen danach (7 Runden)
+ok     F4 48 echte Minuten = 1 Spieltag (Tag 0 → 1, 08:00)
+ok     F4 Uhr stellen: 17:30, Zeitfenster 8
+ok     F4 Tag 5 ist Samstag, kein Werktag
+ok     F4 Start: Montag 08:00 (0, 08:00)
+ok     F5 in Runde 5 gemeldet, in Runde 6 verteilt
+ok     F5 Reichweite 80 m: nah ja, fern nein
+ok     F5 nach Ablauf der Dauer verschwunden
+ok     F5 Obergrenze 10 je Spielminute: 10 angenommen, 40 verworfen
+ok     F6 zweiter auf demselben Platz abgewiesen
+ok     F6 Platz für zwei: dritter abgewiesen
+ok     F6 nicht angekommen → verfallen, angekommen bleibt
+ok     F6 doppelt belegt: 0
+ok     F6 nächster freier Platz
+ok     F7 drei Fehler gefunden: haus[1]: Feld wohnungen ist kein zahl; haus[2]: Feld wohnungen fehlt; haus: id G1 doppelt
+ok     F7 Gegenprobe: saubere Tabelle, 0 Fehler
+ok     F8 Reihenfolge Stufen → Leute → Verkehr → Folgen (SLVF)
+ok     F9 ein Spieltag (86400 Runden) in 0.1 s gerechnet
+
+Fundament: alle Prüfungen bestanden

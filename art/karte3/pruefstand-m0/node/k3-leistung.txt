@@ -1,0 +1,11 @@
+$ node /home/user/theblock/test/k3-leistung.cjs
+# Ordner /tmp/pruefstand-mh/node/k3-leistung
+Bahnhof 8 Uhr      Autos im Mittel  19  Schritt 0.235 ms, 99 % 2.389 ms, höchstens 15.3 ms  ok
+Bahnhof 17 Uhr     Autos im Mittel  17  Schritt 0.160 ms, 99 % 1.784 ms, höchstens 10.1 ms  ok
+Markt 8 Uhr        Autos im Mittel  14  Schritt 0.077 ms, 99 % 0.581 ms, höchstens 7.1 ms  ok
+Markt 17 Uhr       Autos im Mittel  13  Schritt 0.071 ms, 99 % 0.587 ms, höchstens 8.2 ms  ok
+Meile 8 Uhr        Autos im Mittel  22  Schritt 0.248 ms, 99 % 2.345 ms, höchstens 15.3 ms  ok
+Meile 17 Uhr       Autos im Mittel  21  Schritt 0.160 ms, 99 % 1.528 ms, höchstens 9.2 ms  ok
+Endstelle 8 Uhr    Autos im Mittel   5  Schritt 0.136 ms, 99 % 1.063 ms, höchstens 19.2 ms  ok
+Endstelle 17 Uhr   Autos im Mittel   5  Schritt 0.060 ms, 99 % 0.468 ms, höchstens 16.5 ms  ok
+LEISTUNG: ok

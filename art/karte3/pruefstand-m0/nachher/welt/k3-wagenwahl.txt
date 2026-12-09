@@ -1,0 +1,22 @@
+$ node /home/user/theblock/test/k3-wagenwahl.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-wagenwahl
+Start: sport · Wagen im Menü: 17
+  klammer | Rostlaube | 3.6 | true | 39
+  kritz | Kiste | 4.3 | true | 48
+  limo | Dicker Schlitten | 5.3 | true | 52
+  sport | Turbo GT | 4.4 | true | 71
+  van | Boombox Van | 4.9 | true | 42
+  taxi | Nachttaxi | 4.6 | true | 55
+  bus | Linie 9 | 11.5 | true | 27
+  truck | Betonlaster | 9 | true | 27
+  moped | Mofa | 1.8 | true | 54
+  eis | Eiswagen | 5 | true | 38
+  sani | Krankenwagen | 5.4 | true | 48
+  cop | Streifenwagen | 4.6 | true | 48
+  panzer | Räumpanzer | 6.5 | true | 23
+  kuli | Kings Coupé | 4.7 | true | 57
+  filz | Yard Pickup | 5 | true | 45
+  leucht | Bomber Buggy | 4 | true | 61
+  crew | Crew-Schlitten | 4.9 | true | 57
+Seitenfehler: keine
+WAGENWAHL: ok

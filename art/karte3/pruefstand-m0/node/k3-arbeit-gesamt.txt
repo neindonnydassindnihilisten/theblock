@@ -1,0 +1,9 @@
+$ node /home/user/theblock/test/k3-arbeit-gesamt.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-arbeit-gesamt
+=== Prüfung Arbeit in der Gesamtwelt (test/k3-arbeit-gesamt.cjs) ===
+  ✔ GA1 Schicht in der Gesamtwelt – L099: 120 min, Lohn 19.2 DM sauber, 2× Schicht, 4× Kundschaft am Sichtpunkt, 3 Wahrnehmungen der Leute insgesamt, 0 Zeugen
+  ✔ GA2 Fahndung der echten Polizei – Tat mit Zeugenmeldung → Stufe 1, laufende Schicht läuft weiter; gesucht: Auskunft „gesucht“
+  ✔ GA3 Festnahme, Gewahrsam, Freilassung – Festnahme in der Schicht: Lohn 9.6 DM bis dahin, im Gewahrsam keine Schicht, frei um 8 Uhr, danach (Stufe 0) Schicht beginnt
+  ✔ GA4 im eigenen Auto – im Auto vor der Tür: keine Stelle, keine Schicht; einsteigen beendet die Schicht (bezahlt bis dahin, „Laden unbesetzt“)
+  ✔ GA5 Gleichlauf – zweimal 250030124
+ERGEBNIS: 5 von 5 Prüfungen

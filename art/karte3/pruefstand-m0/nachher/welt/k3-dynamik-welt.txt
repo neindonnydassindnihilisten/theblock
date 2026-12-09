@@ -1,0 +1,6 @@
+$ node /home/user/theblock/test/k3-dynamik-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-dynamik-welt
+Datei: der-block-spiel-raster-stadt.html
+  Bus-Halt (S275_0): 2 Pannen, vorbeigefahren (Kern) 1, eigene Sicht 1, neben der Panne seitlich mindestens 3.40 m, höchstens 17 km/h; an einem Bus vorbei 0; Zusammenstöße 0, gestreift 0, Auffahren 0
+  Ampel: 3 Einsatzwagen, rechts ran 1 Wagen, Einsatz bei Rot 5, neue Freigaben gegen ihn 0, Folger im Pulk 43; Zusammenstöße 0, gestreift 0, Auffahren 0
+B3 WELT: ok

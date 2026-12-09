@@ -1,0 +1,9 @@
+$ node /home/user/theblock/test/k3-kurier-gesamt.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-kurier-gesamt
+=== Prüfung Kurier vom Kiosk in der Gesamtwelt (test/k3-kurier-gesamt.cjs) ===
+  ✔ GK1 Kurier in der Gesamtwelt – Runde am Kiosk L026: 7.5/9/10.5/12/13.5/15 DM sauber, Kasse gleich, Topf der Bewohner -67.50 DM in der Zeit; Haustüren wie die Probe der Spur
+  ✔ GK2 Festnahme, Gewahrsam, drinnen, Fahndung – Festnahme der Polizei II beendet die Runde (gewahrsam), im Gewahrsam kein Annehmen; Festnahme am Zähler, drinnen und Stufe 1 sperren
+  ✔ GK3 eigenes Auto und Fahrgast – T.auto: fahrend nicht, stehend 7 m ja; zu Fuß 3 m nicht; Bus, Bahn, Taxi: weder annehmen noch übergeben
+  ✔ GK4 eine Tätigkeit zur Zeit – schicht, tagelohn, musik, auftrag, stand, ueberfall, Pleite (kiosk_weg): sperren den Beginn und beenden eine laufende Runde
+  ✔ GK5 Spielstand, Gleichlauf, unberührt – Speichern gesperrt (laeuft_kurier), nach dem Aufgeben frei; zweimal 481713711; ohne Handlung alle Töpfe wie ohne Kern
+ERGEBNIS: 5 von 5 Prüfungen

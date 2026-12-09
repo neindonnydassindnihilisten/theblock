@@ -1,0 +1,8 @@
+$ node /home/user/theblock/test/k3-rausch-gesamt.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-rausch-gesamt
+=== Prüfung Ware nehmen A10b in der Gesamtwelt (test/k3-rausch-gesamt.cjs) ===
+  ✔ GR1 Rausch in der Gesamtwelt – [Ware 5] aus der Tasche der Welt (2→1), Bargeld gleich; Wirkung tempo 1.32, puste 2.7 (mal Raucher 0,9); nach 24 h die Puste der Entwöhnung
+  ✔ GR2 Gewahrsam und Festnahme der Polizei II – Festnahme leert die Tasche (Ware), der Rausch läuft weiter; im Gewahrsam kein Nehmen
+  ✔ GR3 am Steuer, als Fahrgast, drinnen – am Steuer nicht; als Fahrgast in Bus, Bahn, Taxi und im Unterschlupf ja
+  ✔ GR4 Gleichlauf und unberührt – zweimal 319070998, anders mit einem Stück; ohne Handlung alle Töpfe wie ohne Kern
+ERGEBNIS: 4 von 4 Prüfungen

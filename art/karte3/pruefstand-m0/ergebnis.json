@@ -1,0 +1,1746 @@
+{
+ "node:k3-arbeit": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 79,
+  "befehl": "test/k3-arbeit.cjs --ohne-gegenproben",
+  "ende": [
+   "=== Prüfung Arbeit: Anstellung bei Läden und Betrieben (test/k3-arbeit.cjs) ===",
+   "  ✔ A2 Stelle annehmen – 29 Fälle (L099 Kiosk): 1 Minute vor dem Öffnen, annehmen vor dem Öffnen, beim Öffnen (Tag 0), 8,1 m vor der Tür, 7,9 m vor der Tür, Bank (Ausbildung nötig) …",
+   "  ✔ A3 Schicht und Lohn – 2 h 19.20; 44 min 4.80; 45 min 7.20; 59 min 7.20; 8 h 76.8; bis Ladenschluss 120 min; Zeitsprung 7 Tage 480 min; Kneipe 22–1 Uhr 180 min; Monat 1650 DM in 22 Tagen; 20–1 Uhr, am neuen Tag noch 420 min; hotel über Mitternacht 480 min; Monat über zwei Kneipen 1650 DM, voll ab Tag 52, Stelle bleibt",
+   "  ✔ A4 Laden zahlt nicht mehr – 62 Tage, 2 Läden (Kiosk, Kneipe mit einem freien Platz): Lohn 2418 DM, jeder der 8794 Töpfe außer Bargeld und Topf der Bewohner an jedem Tag gleich; Ausgleich Topf → Kasse 2418 DM; Geldmenge +2419.35 DM (Zufluss von auswärts +2419.35 DM); Topf leer: 5 DM, 0 DM, danach wieder 9.6 DM je Stunde",
+   "  ✔ A5 Schicht endet – verlassen nach 75 min, Festnahme, Pleite, Fahndung, weg und vorgespult: 60 min bezahlt, Sprung über Pleite, Laden gekauft → Stelle weg; beginnen nur mit Stelle, nah, offen, einmal",
+   "  ✔ A6 Zuverlässigkeit – Mo angenommen, Do 60 min → bleibt; Fr, Mo, Di (59 min) → weg am Mi 0 Uhr, 14 Tage gesperrt; 15 Schichten in 3 Wochen, gekündigt ohne Sperre; Vorspulen 1 Woche → weg",
+   "  ✔ A7 Ereignisse und Leute – 3 h 50 min: 2 Schicht-Ereignisse, 7× Kundschaft an der Tür; mit Leuten an 16 Läden: 88 nahmen die Kundschaft wahr, 26 gingen hin (30 %), 17 schauten; Schichtbeginn: 13 von 86 schauten; unbesetzt: 118 von 159 blieben stehen oder schauten; 8 Läden mit verdecktem Türpunkt, davon 0 ohne Wahrnehmung; 0 Zeugen, 0 Meldungen",
+   "  ✔ A8 Daten des Spiels – 476 Läden am Mittwoch 12 Uhr: 308 mit Stelle zu 9.60 DM je Stunde, sonst {\"keine_ausbildung\":164,\"zu\":1,\"kein_platz\":3}",
+   "  ✔ A9 Gleichlauf – Probelauf zweimal 1099303511 (33 Schichten, 1848.00 DM Lohn); mit Kern ohne Job = ohne Kern (8794 Geldtöpfe nach 40 Tagen gleich)",
+   "    Langlauf 240 Spieltage, jeden Arbeitstag 8 h in L140 (kneipe): 172 Schichten, Lohn 13011.60 DM; Tage in Not mit Job 10, ohne 10; Pleiten des Ladens 0 / 0, der Stadt 95 / 95; Töpfe ungleich (außer Bargeld und Topf der Bewohner) 0 von 8794; Geldmenge mit Job +11364.15 DM, Zufluss von auswärts +11364.15 DM; Topf der Bewohner vor Schichtbeginn nie unter 5.82 Mio. DM sauber",
+   "  ✔ A1 Geld stimmt – geld.pruefe(), wirtschaft.pruefe() und arbeit.pruefe() nach jedem Fall und jedem Tag des Langlaufs 0",
+   "ERGEBNIS: 9 von 9 Prüfungen"
+  ],
+  "zeit": "2026-12-08 23:50"
+ },
+ "node:k3-arbeit-gesamt": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 11,
+  "befehl": "test/k3-arbeit-gesamt.cjs --ohne-gegenproben",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-arbeit-gesamt.cjs --ohne-gegenproben",
+   "# Ordner /tmp/pruefstand-mh/node/k3-arbeit-gesamt",
+   "=== Prüfung Arbeit in der Gesamtwelt (test/k3-arbeit-gesamt.cjs) ===",
+   "  ✔ GA1 Schicht in der Gesamtwelt – L099: 120 min, Lohn 19.2 DM sauber, 2× Schicht, 4× Kundschaft am Sichtpunkt, 3 Wahrnehmungen der Leute insgesamt, 0 Zeugen",
+   "  ✔ GA2 Fahndung der echten Polizei – Tat mit Zeugenmeldung → Stufe 1, laufende Schicht läuft weiter; gesucht: Auskunft „gesucht“",
+   "  ✔ GA3 Festnahme, Gewahrsam, Freilassung – Festnahme in der Schicht: Lohn 9.6 DM bis dahin, im Gewahrsam keine Schicht, frei um 8 Uhr, danach (Stufe 0) Schicht beginnt",
+   "  ✔ GA4 im eigenen Auto – im Auto vor der Tür: keine Stelle, keine Schicht; einsteigen beendet die Schicht (bezahlt bis dahin, „Laden unbesetzt“)",
+   "  ✔ GA5 Gleichlauf – zweimal 250030124",
+   "ERGEBNIS: 5 von 5 Prüfungen"
+  ],
+  "zeit": "2026-12-08 23:49"
+ },
+ "node:k3-aufstieg": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 19,
+  "befehl": "test/k3-aufstieg.cjs --ohne-gegenproben",
+  "ende": [
+   "=== Prüfung Aufstieg: Ruf als Leiter (test/k3-aufstieg.cjs) ===",
+   "  ✔ R1 Grundlagen – Ruf 0 am Start, Prüfsumme sieht jede Quelle",
+   "  ✔ R2 Ladenüberfall – L013 überfallen: +2, noch einmal: 0, L040: +2; derselbe Laden: nach 6,9 Tagen nichts, nach 7,1 Tagen +2 (direkt nach einem Sprung); Ereignisse ohne Tat: nichts",
+   "  ✔ R3 Schutzgeld – fordern 0, Betrag 0 nichts, erstes Kassieren +2, zweites 0, anderer Laden +2",
+   "  ✔ R4 Raub an Passanten – Raub mit Beute +1, höchstens 3 am Tag, neuer Tag wieder",
+   "  ✔ R5 Ruf aus späteren Paketen – taxi_fahrt +1, kurier +1, ticken +1, auftrag +3; Heist nur über geschafft, unbekannte Quellen abgelehnt",
+   "  ✔ R6 Größere Dinger – juwelier ab 12, transporter ab 35 nach juwelier, bank ab 70 nach transporter; geschafft +10",
+   "  ✔ R7 Unberührt – 34 Spieltage (über einen Monatswechsel): 8794 Töpfe, Wirtschaft und Betriebe gleich",
+   "  ✔ R9 Befunde des zweiten Prüfers – ✔ B1 Schutzgeld vor dem Anmelden bringt nichts · ✔ B2 Namen aus dem Prototyp sind keine Dinger · ✔ B4 zwei Überfälle in derselben Spielminute · ✔ B5 zuletzt zeigt den Kern, nicht die Angaben des Aufrufers · ✔ L Tagesgrenze um Mitternacht · ✔ L Kleinstbeträge (50 Pf) · ✔ L Sperre genau 7 Tage · ✔ L Überfall ohne Beute sperrt nicht · ✔ L Prüfsumme sieht Schutzgeld-Läden, geschaffte Dinger, Raub des Tages · ✔ L zuletzt und naechstes · ✔ L ohne Leute II und ohne Betriebe",
+   "  ✔ R10 Entscheidungen 29.11. (Festnahme, Gleiches, Vielfalt) – Überfälle 2/1/1/0, nach 8 Tagen +2; Raub 1/1/0, Ticken ohne Abnahme; Vielfalt: Juwelier ab 2 Arten, Bank erst mit der 4. Art; Festnahme 15 → 12, zweimal 7; Festnahme lässt 2 Arten; nach 4 Tagen +1; Kante 7 Tage: Heist 5 / 10; Schutzgeld 2/1",
+   "  ✔ R8 Langlauf – 40 Spieltage, 35 Überfälle reihum und 35 Raube: Ruf 105; erreicht juwelier (12) an Tag 4, transporter (35) an Tag 14, bank (70) an Tag 28",
+   "ERGEBNIS: 10 von 10 Prüfungen"
+  ],
+  "zeit": "2026-12-08 23:49"
+ },
+ "node:k3-aufstieg-gesamt": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 6,
+  "befehl": "test/k3-aufstieg-gesamt.cjs --ohne-gegenproben",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-aufstieg-gesamt.cjs --ohne-gegenproben",
+   "# Ordner /tmp/pruefstand-mh/node/k3-aufstieg-gesamt",
+   "=== Prüfung Aufstieg in der Gesamtwelt (test/k3-aufstieg-gesamt.cjs) ===",
+   "  ✔ GR1 Ruf in der Gesamtwelt – angemeldet, Ruf 0",
+   "  ✔ GR2 Ladenüberfall – L099 überfallen (1420.81 DM): Ruf 2",
+   "  ✔ GR3 Raub an einem Läufer – 1 Raub mit Beute (+1), 1 ohne (0)",
+   "  ✔ GR4 Gleichlauf – zweimal 3088053687",
+   "  ✔ GR5 Stiller Alarm an die Polizei – L099: erster Überfall ohne Sofortmeldung, zweiter stiller Alarm → Meldung des Ladens 1, Fahndung Stufe 1",
+   "  ✔ GR6 Festnahme kostet Ruf – Ruf 41 → 31 nach einer Festnahme der Polizei II",
+   "ERGEBNIS: 6 von 6 Prüfungen"
+  ],
+  "zeit": "2026-12-08 23:49"
+ },
+ "node:k3-autohaendler": {
+  "art": "node",
+  "rc": 1,
+  "dauer": 24,
+  "befehl": "test/k3-autohaendler.cjs --ohne-gegenproben",
+  "ende": [
+   "  ✔ H2 Kaufen – 39 m: gekauft, 900 DM sauber vom Bargeld in die Kasse L002 · 41 m: zu_weit · im Wagen: im_auto · Sonntag 14 Uhr: geschlossen · Samstag 14 Uhr: geschlossen · Montag 6:54: geschlossen · Montag 18:06: geschlossen · nur Schwarzgeld: zu_wenig · zu wenig sauber: zu_wenig · unbekanntes Modell: unbekannt · im Gewahrsam (frei() wie B6, Befund 7): gewahrsam · Händler pleite (Betriebe, Befund 10): geschlossen · Samstag 12 Uhr: offen · 12 Wagen, der 13.: voll",
+   "  ✔ H3 Stellplatz – B6769 (31.2 m), B6768 (31.2 m), gesperrt · alle belegt bis auf einen (59.9 m): dort · kein Platz frei: kein_platz, nichts bezahlt · Parkverbot am nächsten: der übernächste (B6768)",
+   "  ✔ H4 Einsteigen – F: eigen, eingestiegen ohne Dauer · keine Tat, kein Alarm",
+   "  ✔ H5 Bleibt – B6: höchstens 4 fremde, die 5 eigenen zählen nicht · 400 m weg, 10 Spielminuten: alle 5 eigenen da · nie gesucht",
+   "  ✔ H6 Holen – steht am Händler: bleibt stehen · 300 m weg gelassen, geholt: am Stellplatz, 0 DM, Zustand 70 % und Tuning bleiben · drin: nein · 42 m: zu_weit · im Gewahrsam: nein · anderswo im Blick: im_blick · kein Platz frei: kein_platz · auf der Spur gelassen (stehender Wagen im Verkehr), geholt: dort fort · Sonntag: geschlossen",
+   "  ✔ H7 Wrack – Wrack im Blick bleibt (5 s) · 70 m weg, außer Sicht: abgeschleppt, in der Garage kaputt · beschädigt (50 %) außer Sicht: bleibt · 130 DM: zu_wenig · repariert und geholt: 140 DM (15 % von 900, auf 10 DM), Schwarzgeld zuerst, 100 %, Tuning bleibt · Wrack im Blick am Händler: 140 DM, repariert · Turbo GT: 18750 DM",
+   "  ✔ H8 Farbe – Farbe 3 → 6 (Lackierer) bleibt nach dem Holen · auch nach der Reparatur",
+   "  ✔ H9 Tuning – Stufen der Reihe nach, Preise aus preise.json, schwarz zuerst, Kasse L237; Fahrwerte Spitze 1.21, Zug 1.42, Bremse 1.36, Nitro · Panzer an der Wand: Schaden 11.70 / 6.22 (ohne 15.0) · gegen 1 300 kg: 12.57 / 6.37 · Masse 1120 / 1240 kg · fremder Wagen: tunbar, Panzer wirkt · Turbo GT: Nitro ab Werk, Tuner: voll · geklauter Turbo GT: Nitro ab Werk · zu Fuß: zu_fuss · fährt 3 m/s: faehrt · 32 m: zu_weit · Sonntag: geschlossen · 600 DM für 640: zu_wenig",
+   "  ✔ H10 Gleichlauf – ohne eigenen Wagen: 3028031120 = ohne Kern · mit Kauf gleich, Besitz in der Prüfsumme",
+   "  ✔ H11 Langlauf – saat 201: 3 Wagen gefahren, geholt, 30 Spielminuten am Stellplatz, alle da · saat 202: 3 Wagen gefahren, geholt, 30 Spielminuten am Stellplatz, alle da · saat 203: 3 Wagen gefahren, geholt, 30 Spielminuten am Stellplatz, alle da",
+   "  ✗ H12 Unberührt – tools/welt_motor.html geändert",
+   "ERGEBNIS: 11 von 12 Prüfungen"
+  ],
+  "zeit": "2026-12-08 23:49"
+ },
+ "node:k3-autoklau": {
+  "art": "node",
+  "rc": 1,
+  "dauer": 100,
+  "befehl": "test/k3-autoklau.cjs --ohne-gegenproben",
+  "ende": [
+   "  ✔ K6 Zeugen und Polizei sehen es – saat 81: 2 Zeugen · saat 82: 1 Zeugen · saat 83: 0 Zeugen · 1 Zeugen bei Raubversuchen nahe dem Markt, alle in Reichweite · park Streife 23.5 m: Stufe 1 · park Streife 26.6 m: Stufe 0 · raub Streife 28.3 m: Stufe 1 · raub Streife 31.7 m: Stufe 0",
+   "  ✔ K7 Beschreibung mit dem Auto – saat 93: Meldung mit auto G1/1, Kleidung k0 · danach gesucht: erkannt · saat 96: Meldung mit auto G1/6, Kleidung k0 · danach gesucht: erkannt · Einsteigen nicht gesehen: Beschreibung nur Kleidung",
+   "  ✔ K8 Besitzer zeigt an, Sachfahndung – 12 Anzeigen nach 41, 152, 141, 206, 171, 171, 164, 219, 55, 117, 170, 187 Spielminuten · vor der Anzeige: 20 m, nicht erkannt · 25.0 m → Stufe 1 (2 Punkte) · Lücke 60 s eingehalten · lackiert: nicht erkannt · 38.4 m → Stufe 1 (2 Punkte) · 41.5 m → Stufe 0 · nachts 25.4 m → Stufe 0 · nachts 22.5 m → Stufe 1 (2 Punkte) · laufende Fahndung mit dem Auto: einmal erkannt in 70 s · Raub-Wagen vor der Meldung: nicht gesucht · 25.0 m hinter einer Wand (Prüfnetz) → Stufe 0 · in Gewahrsam: nicht erkannt",
+   "  ✔ K9 Alarmanlage – Anteil 14.6 % über 20916 Platz-Tage, 1731 Plätze wechseln von Tag zu Tag · 1 Leute reagieren auf den Alarm, keine Zeugen · Polizei: 15 m ohne Sicht Stufe 1 (2 P.), 22 m 0, nach 12 s 1, nach 32 s 0, mit Sicht 18 m 2 Punkte",
+   "  ✔ K10 Stehengelassener Wagen ist Hindernis – saat 121: stehender Wagen im Verkehr; Folgewagen fährt vorbei · außer Sicht 50 s: bleibt · saat 122: stehender Wagen im Verkehr; Folgewagen fährt vorbei · saat 127: stehender Wagen im Verkehr; Folgewagen fährt vorbei · saat 128: stehender Wagen im Verkehr; Folgewagen fährt vorbei · saat 125: halb auf der Spur – Folgewagen hält, kein Entstehen darauf · saat 126: halb auf der Spur – Folgewagen hält, kein Entstehen darauf · 0,8 m daneben: im Blick bleibt er, außer Sicht auf die Spur · Spurwechsel nicht neben das Hindernis (wechselt davor oder dahinter) · Platz unter dem Wagen gesperrt · am Bordstein: Folgewagen fährt vorbei (52 m in 8 s) · gefahrener Wagen: kein Hindernis",
+   "  ✔ K11 Aufräumen stehengelassener Wagen – fort bei 260 m außer Sicht, nicht bei 240 m und nicht im Blick bei 400 m · fünf Wagen: im Blick 5, außer Sicht 4 (der älteste ging) · nur die Ecke im Blick: bleibt",
+   "  ✔ K12 Gleichlauf ohne Versuch – Streife im Verkehr (Bahnhof): 3832511915 = 3832511915 · Markt (alles zusammen, Messwerte): 2706345980 = 2706345980 · mit Diebstahl: 122301810 = 122301810",
+   "  ✔ K13 Gesperrt – im Auto → im_auto · Gewahrsam → gewahrsam · drinnen → drin · während eines Vorgangs → laeuft · nichts in Reichweite → nichts · Fahrgast → fahrgast",
+   "  ✔ K14 Spielstart und Langlauf – Spielstart: geht · 42 Versuche, 35 geklaut, Stöße 0, Überlappen 0",
+   "  ✔ K15 Opfer – 40 Raube: 32 melden (erwartet 28.8 ± 8.4), 8 fliehen, davon 4 zeigen im Band an; keiner ist Zeuge seiner selbst",
+   "  ✗ K16 Unberührt – tools/welt_motor.html geändert",
+   "ERGEBNIS: 15 von 16 Prüfungen"
+  ],
+  "zeit": "2026-12-08 23:50"
+ },
+ "node:k3-automatik": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 0,
+  "befehl": "test/k3-automatik.cjs",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-automatik.cjs",
+   "# Ordner /tmp/pruefstand-mh/node/k3-automatik",
+   "A1 S halten aus 30 km/h: steht nach 0.93 s, vorher rückwärts bis 0.1 km/h (Soll 0,0–1), Gang R 0.25 s nach dem Stand (Soll ≤ 0,6), danach rückwärts 35 km/h (Soll 10–40)",
+   "A2 dann W: vorwärts über 5 km/h nach 1.72 s (Soll ≤ 2), rückwärts erst schneller geworden: false (Soll false), Gang 1",
+   "A3 ohne Automatik, S im Stand 2 s: 0.000 m bewegt (Soll 0), Gang 1 (Soll 1)",
+   "A4 Automatik, S kurz antippen im Stand: Gang 1 (Soll nicht R)",
+   "AUTOMATIK: ok"
+  ],
+  "zeit": "2026-12-08 23:49"
+ },
+ "node:k3-autos-bild": {
+  "art": "node",
+  "rc": 1,
+  "dauer": 1,
+  "befehl": "test/k3-autos-bild.cjs",
+  "ende": [
+   "Call log:",
+   "\u001b[2m  - navigating to \"file://undefined/?uhr=11\", waiting until \"load\"\u001b[22m",
+   "",
+   "    at oeffne (/home/user/theblock/test/k3-autos-bild.cjs:15:13)",
+   "    at async /home/user/theblock/test/k3-autos-bild.cjs:16:13 {",
+   "  log: [",
+   "    '  - navigating to \"file://undefined/?uhr=11\", waiting until \"load\"'",
+   "  ],",
+   "  name: 'Error'",
+   "}",
+   "",
+   "Node.js v22.23.5"
+  ],
+  "zeit": "2026-12-08 23:49"
+ },
+ "node:k3-betriebe": {
+  "art": "node",
+  "rc": 1,
+  "dauer": 33,
+  "befehl": "test/k3-betriebe.cjs --ohne-gegenproben",
+  "ende": [
+   "  ✔ B6 Eigener Betrieb – Preis nach Formel; Kette, zu weit, ohne Geld abgewiesen; Kaufpreis an die Bewohner; Kasse auf Rücklage, Gewinn im Fach, keine Entnahme; Abholen sauber",
+   "    Waschen: 4500.70 DM in 40 Tagen sauber geworden",
+   "  ✔ B7 Waschen – nur im eigenen Betrieb, nur Schwarzgeld; je Tag höchstens 50 % des Vortagsumsatzes (±10 % Messrahmen), sonst voll",
+   "  ✔ B2 Pleite – L006 (fischhalle, 2 Benannte angestellt): Kasse täglich unter die Not gedrückt → Pleite am Tag 50 (30. Prüfung); 29 + Erholung + 29 → bleibt offen; geschlossen ohne Umsatz und Buchungen, Angestellte ohne Stelle, Schutzgeld weg; Kasse 1 Pf unter der Schwelle → Pleite nach 30 Prüfungen, genau an der Schwelle → keine; eigener Betrieb → 30; Leerstand je Pleite 14, 28, 56 Tage",
+   "    Langlauf 180 Spieltage ohne Spieler: 50 Pleiten (2.03 % je Monat im Schnitt von 411 Läden; je Monat 0 0 0 33 14 3), 50 Neueröffnungen, 0 Läden mehrfach pleite",
+   "  ✔ B3 Neueröffnung – nach 14 Tagen (je weitere Pleite doppelt) gleiche Art, ein Platz weniger, Kasse 2 Monate Fixkosten, Lager voll, alte Angestellte; Langlauf 180 Tage ≤ 3 % je Monat im Schnitt",
+   "  ✔ B11 Tresor, Viertel, Alarm – fischhalle mit Tresor 1137 DM (ohne Tresor wären es 3789); Viertel Altstadt: zweiter Laden 516 DM statt 1029 (× 0.50), anderes Viertel × 1, nach 7 Tagen Vorsicht 1.00; stiller Alarm beim zweiten Überfall von L026 (Haken nach 3 Versuchen), aufgerüstet 30 Tage; stiller Alarm auch ohne Beute (L006); ohne Viertel: zweiter Laden 1029 DM (× 1)",
+   "fatal: bad revision '4e9020a'",
+   "  ✗ B8 Wirtschaft unberührt – 30 Spieltage ohne Handlungen: Zustand von Wirtschaft und Geld mit Betrieben = ohne: true; src/k3/wirtschaft.js unverändert seit Lauf 3: false",
+   "  ✔ B9 Gleichlauf – Probelauf zweimal: Prüfsumme 1084492211 = 1084492211, 7 Handlungen, Geldfehler 0",
+   "  ✔ B1 Geld stimmt – geld.pruefe() und wirtschaft.pruefe() nach jeder Handlung und jedem Tag 0",
+   "ERGEBNIS: 10 von 11 Prüfungen"
+  ],
+  "zeit": "2026-12-08 23:50"
+ },
+ "node:k3-blase": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 82,
+  "befehl": "test/k3-blase.cjs",
+  "ende": [
+   "Gewerbe                22 Uhr Saat 2: Soll 12.0 Ist 11.3 Autos, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 45 s entfernt 0, über 2 min 0, längste Wartezeit 19 s",
+   "Fahrt Nordwest-Chaussee → Kaistraße, Saat 1: Soll 8.3 Ist 7.1, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 2 min 0",
+   "Fahrt Nordwest-Chaussee → Kaistraße, Saat 2: Soll 8.3 Ist 7.1, Zusammenstöße 0/0, im Bild erzeugt 0, verschwunden 0, eingeparkt 0, Rot 0, harte Bremsung 0, über 2 min 0",
+   "",
+   "38 Läufe zu 10 min in 82 s. Summe: {\"zusammenstoss\":0,\"streift_geparkt\":0,\"im_bild_erzeugt\":0,\"im_bild_weg\":0,\"im_bild_eingeparkt\":0,\"lang\":0,\"laeufe\":38,\"rot_gefahren\":0,\"harte_bremsung\":0,\"ueber45\":3}",
+   "ok     Zusammenstöße 0 (Rechtecke in der Welt)",
+   "ok     kein fahrendes Auto streift ein geparktes",
+   "ok     im Bild erzeugt 0 (selbst gemessen)",
+   "ok     im Bild verschwunden 0",
+   "ok     kein Auto wartet über 2 min",
+   "ok     bei Rot in die Kreuzung 0",
+   "ok     unmögliche Bremsung (über 9,5 m/s²) 0"
+  ],
+  "zeit": "2026-12-08 23:51"
+ },
+ "node:k3-cockpit": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 1,
+  "befehl": "test/k3-cockpit.cjs",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-cockpit.cjs",
+   "# Ordner /tmp/pruefstand-mh/node/k3-cockpit",
+   "Ego am Steuer 1280×720 mit Innenraum: 24512 Zeichenbefehle in 6 s, alle gleich dem alten cockpit() (Schalthand 63×, Lenkrad mit einer Hand 63×, Finger am Radio 24×)",
+   "Ego am Steuer 800×1000 mit Innenraum: 10167 Zeichenbefehle in 6 s, alle gleich dem alten cockpit() (Schalthand 63×, Lenkrad mit einer Hand 63×, Finger am Radio 24×)",
+   "Ego am Steuer 1280×720 nur Armaturenbrett: 72087 Zeichenbefehle in 6 s, alle gleich dem alten cockpit() (Schalthand 63×, Lenkrad mit einer Hand 63×, Finger am Radio 24×)",
+   "Armaturen am Rand: 38100 Zeichenbefehle in 5 s (1 → 2 → 3 → R → 1), alle gleich Dash.frame(); Knüppel zuletzt bei 70, 268 (alt 70, 268)",
+   "Antippen der Kulisse: 1296 von 1296 Stellen wählen denselben Gang wie im alten Spiel",
+   "Ton am Steuer: 288 Lagen (Gang × Tempo × Gas × Querschlupf), Drehzahl, Gas, Tonhöhe und Quietschen höchstens 0.0e+0 neben Game.audio; Motor bei Drehzahl ½, Vollgas, Gang 1: 97.0 Hz, Filter 1150 Hz, Lautstärke 0.135 (alt 97.01 / 1150 / 0.135)",
+   "Sender: Boom Bap FM gleich, Rave 94 gleich, Yard Riddim gleich, Electro 83 gleich (64 Schritte je Sender)",
+   "COCKPIT: ok"
+  ],
+  "zeit": "2026-12-08 23:50"
+ },
+ "node:k3-crews": {
+  "art": "node",
+  "rc": 1,
+  "dauer": 52,
+  "befehl": "test/k3-crews.cjs --ohne-gegenproben",
+  "ende": [
+   "fatal: invalid object name '88ab635'.",
+   "fatal: invalid object name '88ab635'.",
+   "fatal: invalid object name '88ab635'.",
+   "fatal: invalid object name '88ab635'.",
+   "fatal: invalid object name '88ab635'.",
+   "fatal: invalid object name '88ab635'.",
+   "fatal: invalid object name '88ab635'.",
+   "fatal: invalid object name '88ab635'.",
+   "fatal: invalid object name '88ab635'.",
+   "  ✗ C6 Langlauf, Gleichlauf, Zustand – Langlauf 4 echte Minuten (Selbstprüfungen, höchstens 4 Angreifer); Anteil 0 ändert nichts; ohne Kampf keine Crew-Ereignisse; Prüfsumme zweimal gleich; jedes Feld im Zustand; Kerne unverändert · FEHLER: tools/welt_motor.html: nicht im Stand 88ab635 | dist/der-block-karte3.html: nicht im Stand 88ab635",
+   "Gemessen: Meile: 80 Läufer im Revier zuerst gesehen, 7 Mitglieder (3 bewaffnet) · Hafen: 60 Läufer im Revier zuerst gesehen, 3 Mitglieder (2 bewaffnet) · gestellt: 912 im Revier, 301 außerhalb, 91 Benannte → 70 Mitglieder, 39 bewaffnet · Crew-Pistole: 33 % Treffer (Soll 30 %, 999 Schüsse) · vor dem Spieler angehalten: 0 Runden · Langlauf 4 echte Minuten an der Meile: Respekt Meile -99.0, Hafen 13.0, Angriffe 1, Crew-Schläge 3, Crew-Schüsse 0 (Treffer 0), Runden mit Angreifern 120, Tode 1 · 18 Dateien unverändert",
+   "ERGEBNIS: 5 von 6 Prüfungen"
+  ],
+  "zeit": "2026-12-08 23:51"
+ },
+ "node:k3-drift": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 0,
+  "befehl": "test/k3-drift.cjs",
+  "ende": [
+   "D6 Handbremse 0,5 s: bei 20 km/h 21° (Soll < 25), bei 50 km/h 27° (Soll > 25)",
+   "D7 Einschlag einlenken 30/80/150 km/h: 35.0° / 31.7° / 27.0° (Soll 33–35 / 30–34 / 24–29); gegenlenken im Drift 30° bei 80 km/h: 35.0° (Soll > 30)",
+   "E1 enger Drift: Radius bei 45 km/h 4.3 m (Soll 4–5), bei 75 km/h 6.1 m (Soll ≤ 12)",
+   "E2 Tempo 2 s nach dem Einleiten aus 45 km/h: 41 km/h = 92 % (Soll ≥ 85 %)",
+   "E3 Grip-Kurve 50 km/h voll eingelenkt: Radius 9.8 m (Soll 8–10,5), Schwimmwinkel bis 7° (Soll < 15), Tempo 33 km/h",
+   "E4 Lenkung: 90 % Einschlag nach 83 ms (Soll ≤ 100)",
+   "E7 Ansprechen: 63 % der Drehrate nach 0.18 s (Soll ≤ 0,25)",
+   "R1 Abfangen aus 66° (Gas voll): unter 10° nach 0.58 s (Soll ≤ 1), Pendeln zur anderen Seite bis 0° (Soll ≤ 15)",
+   "R1 Abfangen aus 66° (Gas weg): unter 10° nach 0.43 s (Soll ≤ 1), Pendeln zur anderen Seite bis 3° (Soll ≤ 15)",
+   "E6 90°-Ecke: Nase überschießt bis 24° (Soll ≤ 25), danach 1° neben der Richtung (Soll < 10), Platz voraus 8.8 m (Soll ≤ 12)",
+   "D8 Wagen: 17 von 17 in der Tabelle; Rangfolge der Spitze verletzt: 0; Befunde: keine",
+   "DRIFT: ok"
+  ],
+  "zeit": "2026-12-08 23:51"
+ },
+ "node:k3-dynamik": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 28,
+  "befehl": "test/k3-dynamik.cjs --ohne-gegenproben",
+  "ende": [
+   "  ✔ D5 Einsatzwagen: Wagen vor ihm fahren rechts ran, er fährt vorbei – alle 4 Wagen fuhren rechts ran (neben ihm höchstens 1.2 m/s), überholt nach 34.0 s, Einsatzwagen höchstens 0.80 m links, keine Berührung",
+   "  ✔ D6 Einsatzwagen an der Kreuzung: Vorrang auch bei Rot, Querverkehr wartet – an der Linie 16.7 s, über die Kreuzung 23.4 s, Querverkehr 30 Wagen (Freigaben ohne Einsatzwagen 14, während er kam 0), keine Berührung, einsatz_rot 1",
+   "  ✔ D7 Fahrstile: Anteile, Abstand, Anfahren, Ungeduld – normal 21/58/21 % | chef 9/49/42 % | arm 29/62/10 % | gross 41/59/0 % | vorsichtig: Abstand 20.28 m (Soll 20.28), auf 8 m/s in 6.9 s | normal: Abstand 16.77 m (Soll 16.77), auf 8 m/s in 5.9 s | forsch: Abstand 13.26 m (Soll 13.26), auf 8 m/s in 4.6 s | Ungeduld vorsichtig (ab 35 s): fährt ab 59.75 m Abstand, danach ab 52.75 m | Ungeduld normal (ab 25 s): fährt ab 59.75 m Abstand, danach ab 52.75 m | Ungeduld forsch (ab 15 s): fährt ab 59.75 m Abstand, danach ab 52.75 m | nach 20 s {\"vorsichtig\":59.75,\"normal\":59.75,\"forsch\":52.75}, nach 30 s {\"vorsichtig\":59.75,\"normal\":52.75,\"forsch\":52.75}",
+   "  ✔ D8 Stau an der Ampel bildet sich und löst sich – Abfluss 6 Wagen in 20 s Grün | Zufluss 20 Wagen: Schlange bis 4, alle durch 78 s nach dem letzten | Kreuzung frei hinter einem Stehenden: im Bogen gestanden 0 Schritte",
+   "  ✔ D9 Dichte nach Uhrzeit (San Andreas popcycle) – Ist/Soll: Bahnhof 3 Uhr 14.5/15.0, Bahnhof 8 Uhr 17.5/18.2, Bahnhof 13 Uhr 15.6/16.2, Bahnhof 17 Uhr 17.0/17.4, Bahnhof 22 Uhr 14.5/15.0, Markt 3 Uhr 10.5/11.0, Markt 8 Uhr 12.7/13.4, Markt 13 Uhr 11.1/11.8, Markt 17 Uhr 12.3/12.8, Markt 22 Uhr 10.4/11.0 (Soll aus popcycle; nachts kaum weniger Autos – so die Daten von San Andreas)",
+   "  ✔ D10 Vorbeifahren: Sonderfälle (zwei hintereinander, Gasse/Kreisel/Bahn, getrennte Fahrbahn, Kurve, Gegenverkehr am Bus, Einmündung, Fenster, Zeitbedarf) – (a) zwei hinter dem Bus: vorbei 2, zugleich 0, Auffahren 0 | (b) einspurig: nie vorbei | (b) kreisel: nie vorbei | (b) tram: nie vorbei | (c) Gegenspur 8 m: nie vorbei | (d) Bus in der Kurve: nie vorbei | (e) Gegenverkehr am Bus höchstens 21 km/h | (e) Gegenverkehr an der Panne höchstens 48 km/h | (f1) nicht vorbei | (f2) nicht vorbei | (g) Bus der Gegenrichtung daneben: wartet, vorbei: aus | (h) Gegenverkehr 13 m/s: ausgeschert ab 132 m (Soll 131.99) | (i) Gegenverkehr beim Ausscheren: Berührungen 0 | (j) einer nach dem anderen: wartet | (k) zwei auf einer Spur: wartet | (l) Gegenverkehr vor der Kreuzung: nah wartet, fern aus",
+   "  ✔ D11 Einsatzwagen: Platz rechts, Vorfahrtstraße, Kreuzung frei, Vorrang über zwei Linien – (a) zwei Spuren: Platz machten 1, Berührungen 0 | (a2) rechts frei, von hinten einer: Berührungen 0 | (b) Geparkte rechts: Platz rechts höchstens 0.35 m, gestreift 0 | (c) Vorfahrtstraße: über die Kreuzung 3.8 s nach dem Ankommen, Berührungen 0 | (c2) Vorfahrt genommen: ja | (d) Kreuzung frei: im Bogen 0 Schritte | (e) zwei Linien vor der Kreuzung: neue Freigaben während er kam 0 (ohne ihn 14)",
+   "  ✔ D12 Pulk: Tempo, Platz in der Ausfahrt, nur aus derselben Spur – (a) Vordermann kriecht: Folger fährt ein bei Heck 10.4 m | (b) Bus im Pulk, Ausfahrt voll: Pkw im Bogen 0 Schritte | (c) Vordermann aus der Nachbarspur: Folger fährt ein bei Heck 12.9 m | (d) Pulk: aus derselben Spur ja, aus der Nachbarspur G4 | (e) zwei im Pulk hinter dem Bus: zweiter im Bogen 0 Schritte",
+   "  ✔ D13 Vordermann im Nachbarbogen nur, wenn er vor einem ist – bei 19,7 m: Vordermann keiner, bei 5 m: die Bahn (Abstand -3.1 m)",
+   "  ✔ D14 Einsatzwagen an der Linie neben dem, der ihm Platz macht (B5, Lauf 7) – Wagen an der Linie macht Platz, Einsatzwagen neben ihm an der Linie 19.8 s, über die Kreuzung 27.6 s, keine Berührung",
+   "  ✔ D15 Einsatzwagen bei Rot höchstens 30 km/h in den Knoten, bei Grün nicht gebremst (B5, Lauf 7) – Rot: mit 30 km/h in den Knoten (vorher bis 57 km/h) | Grün: mit 43 km/h in den Knoten (vorher bis 57 km/h)",
+   "ERGEBNIS: 15 von 15 Prüfungen"
+  ],
+  "zeit": "2026-12-08 23:51"
+ },
+ "node:k3-ermittlung": {
+  "art": "node",
+  "rc": 1,
+  "dauer": 69,
+  "befehl": "test/k3-ermittlung.cjs --ohne-gegenproben",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-ermittlung.cjs --ohne-gegenproben",
+   "# Ordner /tmp/pruefstand-mh/node/k3-ermittlung",
+   "=== Prüfung Ermittlung (test/k3-ermittlung.cjs) ===",
+   "  ✔ E1 Verhalten – vermummt vor offenem Laden 8,0 m/3 s ja, 8,1 m nein, 2,9 s nein; geschlossen, ohne Sturmhaube, im Auto nein; Takt 60 s; Pistole und Messer in der Hand ja, Faust nein; Sturmhaube allein nein; Werkzeug sofort; gesperrt, drinnen nein; Fassung 2: stehen bis 0,5 m/s, vorbeigehen nein, Bank und Post ja, Lager nein",
+   "  ✔ E2 Hinweis und Akte – gesehenes Verhalten → Akte mit Ort, Beschreibung (Kleidung, vermummt), 0 Punkte; ohne Quelle keine; Verfall genau 3 Spielstunden nach dem letzten Hinweis, neuer Hinweis verlängert; andere Art kein Hinweis",
+   "  ✔ E3 Streife – die nächste Streife fährt hin und schaut 60 s, danach Streife; nur eine; neuer Ort ab 30,1 m; abgesucht: nur mit neuem Hinweis wieder; Fahndung gibt sie frei",
+   "  ✔ E4 Kontrolle – erkannt (Kleidung, vermummt) → Kontrolle bis 8 m, 10 s; ohne Fund nichts, Pistole, Ware, große Beute: Festnahme, kleine Beute nichts, Werkzeug: Hinweis; umgezogen und ohne Sturmhaube nicht erkannt; 15,1 m weg: Stufe 1, 14,9 m nicht; wegfahren 1,1 m/s Stufe 1, 0,9 nicht; vorher gehen: nichts; Fassung 2: Messer und je Werkzeug Hinweis, Verdacht in der Kontrolle Stufe 1, drinnen keine Kontrolle, hineingehen entzogen, nach der Kontrolle nur mit neuem Hinweis wieder",
+   "  ✗ E5 Gleichlauf, Zustand, Langlauf – alle Systeme ohne Ermittlung gleich, solange nichts gemeldet wird; Prüfsumme zweimal gleich; jedes Feld im Zustand; Selbstprüfung; Tod und Festnahme beenden; Langlauf 10 echte Minuten; Kerne unverändert außerhalb der Blöcke · FEHLER: tools/welt_motor.html: geändert | dist/der-block-karte3.html: geändert",
+   "Gemessen: Zeuge: Hinweis nach 20 echten s · ohne Fund: Kontrolle nach 0.5 s · Pistole: Kontrolle nach 0.5 s · Ware: Kontrolle nach 0.5 s · große Beute: Kontrolle nach 0.5 s · kleine Beute: Kontrolle nach 0.5 s · Granate in der Tasche: Kontrolle nach 0.5 s · Pfandflasche in der Tasche: Kontrolle nach 0.5 s · Messer in der Tasche: Kontrolle nach 0.5 s · nur sturmhaube: Kontrolle nach 0.5 s · nur brecheisen: Kontrolle nach 0.5 s · nur bolzenschneider: Kontrolle nach 0.5 s · nur bohrmaschine: Kontrolle nach 0.5 s · Werkzeug: Kontrolle nach 0.5 s · Langlauf 10 echte Minuten vermummt am Kiosk: 10 Meldungen des Verhaltens, 1 Hinweise, 1 Ermittlungen, 1 Kontrollen, 0 Festnahmen; Stufe 0 · 18 Dateien unverändert",
+   "ERGEBNIS: 4 von 5 Prüfungen"
+  ],
+  "zeit": "2026-12-08 23:52"
+ },
+ "node:k3-fahren": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 0,
+  "befehl": "test/k3-fahren.cjs",
+  "ende": [
+   "2 Gänge von Hand: Spitze je Gang 1: 43, 2: 70, 3: 96, 4: 116 km/h (Soll steigend), mit Hochschalten 116 km/h (Soll 110–130)",
+   "  S im Stand 0.000 m/s (Soll 0), R-Gang mit Gas -38 km/h (Soll rückwärts, höchstens 40)",
+   "3 0–50 km/h von Hand 4.1 s (Soll 3,5–4,5), mit Automatik 4.1 s, schaltet bis Gang 4 (Soll 3,5–5, bis 4)",
+   "4 Bremsweg aus 50 km/h: 11.1 m (Soll 10–13)",
+   "5 Kurve bei 60 km/h, Vollausschlag: bis 1.18 g quer (Soll 0,7–2,5), Schwimmwinkel bis 6° (Soll < 30)",
+   "6 Drift aus 50 km/h: Drehung in 1,5 s 63° (Soll > 60), wieder geradeaus nach 1.2 s (Soll ≤ 4,6), insgesamt 48° (Soll < 180)",
+   "7 Handbremse aus 70 km/h: Querschlupf bis 13.4 m/s (Soll > 2)",
+   "8 Verzögerung: Lenken sichtbar nach 1 Bild(ern) (Soll ≤ 1); Auskunft: 0,05 rad Drehung nach 167 ms (altes Spiel 100 ms)",
+   "10 Federung: Bremsen nickt bis -1.23 (Soll < −0,5), danach schwingt es über bis 0.19 (Soll > 0,02), Kurve rollt bis 1.66 (Soll > 0,3)",
+   "11 Spuren: ruhig geradeaus kein Rutschen, Handbremse in der Kurve rutscht",
+   "9 Werte: Masse 850 kg, Lenkeinschlag 35° (Soll 30–35), Spitze 120 km/h",
+   "FAHREN: ok"
+  ],
+  "zeit": "2026-12-08 23:51"
+ },
+ "node:k3-flohmarkt": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 26,
+  "befehl": "test/k3-flohmarkt.cjs --ohne-gegenproben",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-flohmarkt.cjs --ohne-gegenproben",
+   "# Ordner /tmp/pruefstand-mh/node/k3-flohmarkt",
+   "=== Prüfung Flohmarkt (test/k3-flohmarkt.cjs) ===",
+   "  ✔ M2 Stände und Zeiten – 25 Plätze, kleinster Abstand 6.38 m; 21 Tage: Grenzen der Zeiten genau, werktags 15 verschiedene Mengen zu 4",
+   "  ✔ M3 Angebot – 87187 Stücke an 19400 Ständen über 2000 Tage: Tonträger 29.8 %, Kram 2–36 DM, Mittel 10.39 DM",
+   "  ✔ M4 Kaufen – Kauf zum angesagten Preis (Topf der Bewohner +, nur sauberes Geld), alle 12 Ablehnungsgründe, Tonträger in der Sammlung, am nächsten Markttag neues Angebot",
+   "  ✔ M5 Feilschen – Untergrenze 950 Pf angenommen, 900 abgelehnt (Gegengebot 1100), unter der Hälfte kein Entgegenkommen, Gebot über dem Preis zahlt den Preis, verärgert beim 3., ungültige Gebote (auch nicht in 50 Pf) zählen nicht",
+   "  ✔ M6 Eigener Stand – Kaufchance: 24 Samstage/Sonntage 1144 Verkäufe (erwartet 1185), 40 Werktage 402 (erwartet 395); Sprung von 8 auf 12 Uhr: 8 Verkäufe wie Schritt für Schritt; genau nachgerechnet: Aufmachen 8:00:30, ganzer Samstag bis 15:59 mit Sprung über 16 Uhr, Sprung Freitag → Samstag, zwei Treffer in einer Minute",
+   "  ✔ M7 Kein Kreislauf – 2529 Stücke an 60 Tagen: Untergrenze immer ≥ 0,7 × Wert; Kauf von 8 Stück zur Untergrenze (8650 Pf), am eigenen Stand 2 verkauft für 750 Pf ohne Gebühr",
+   "  ✔ M8 Gleichlauf und Ereignisse – Prüfsumme fest; ohne Handlung jeder Topf gleich; Prüfsumme sieht Gegengebot, Ablehnungen, eigenen Stand; ein Ereignis je Handel",
+   "  ✔ M1 Geld stimmt – pruefe() aller Kerne nach jedem Fall 0; 34 Tage mit und ohne Flohmarkt: jeder der 8794 Töpfe außer Bargeld und Topf der Bewohner an jedem Tag gleich; werktags 40 Tonnen und ein Kauf, am Wochenende eigener Stand zu 0,5: 5 Markttage mit Stand, Gebühren 100.00 DM, Verkauf 218.50 DM (beim Trödler ein Drittel: 145.67 DM), Käufe 22.00 DM; je Markttag mit Stand (8 Spielstunden) nach Gebühr 23.70 DM, je Spielstunde 2.96 DM (Tagelohn 8 DM)",
+   "ERGEBNIS: 8 von 8 Prüfungen"
+  ],
+  "zeit": "2026-12-08 23:51"
+ },
+ "node:k3-flohmarkt-gesamt": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 9,
+  "befehl": "test/k3-flohmarkt-gesamt.cjs --ohne-gegenproben",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-flohmarkt-gesamt.cjs --ohne-gegenproben",
+   "# Ordner /tmp/pruefstand-mh/node/k3-flohmarkt-gesamt",
+   "=== Prüfung Flohmarkt in der Gesamtwelt (test/k3-flohmarkt-gesamt.cjs) ===",
+   "  ✔ GM1 Flohmarkt in der Gesamtwelt – 24 Stände am Samstag; Stück für 2.00 DM in die Tasche des Funds der Welt, Geld in den Topf der Bewohner",
+   "  ✔ GM2 Festnahme, Gewahrsam und drinnen – Festnahme schließt den eigenen Stand; im Gewahrsam und drinnen weder Kaufen, Bieten noch Stand",
+   "  ✔ GM3 im eigenen Auto und als Fahrgast – im Auto und als Fahrgast (Bus, Bahn, Taxi): weder Kaufen, Bieten noch Stand; Einsteigen schließt den Stand",
+   "  ✔ GM4 echte Wirtschaft: eigener Stand und Trödler – 6 Stücke gekauft, 5 am eigenen Stand für 2.50 DM (sauber aus dem Topf der Bewohner), Rest beim Trödler",
+   "  ✔ GM5 Gleichlauf und unberührt – zweimal 2306550359; ohne Handlung alle Töpfe wie ohne Kern",
+   "ERGEBNIS: 5 von 5 Prüfungen"
+  ],
+  "zeit": "2026-12-08 23:51"
+ },
+ "node:k3-flug": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 17,
+  "befehl": "test/k3-flug.cjs",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-flug.cjs",
+   "# Ordner /tmp/pruefstand-mh/node/k3-flug",
+   "Start {\"m\":3,\"x\":1076.0076073841965,\"y\":8.041795265526014,\"z\":1142.2384016474784,\"sx\":1075,\"sz\":1140,\"gier\":-0.197,\"neig\":-0.2} ",
+   "nach E 131.0 nach W 120.5 m, mit Shift 476.3 m",
+   "FLUG: ok"
+  ],
+  "zeit": "2026-12-08 23:52"
+ },
+ "node:k3-fund": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 40,
+  "befehl": "test/k3-fund.cjs --ohne-gegenproben",
+  "ende": [
+   "# Ordner /tmp/pruefstand-mh/node/k3-fund",
+   "=== Prüfung Fundsachen (test/k3-fund.cjs) ===",
+   "  ✔ F2 Orte und Inhalt – 3277 Tonnen, 33 Container, 0 Sperrmüll am Spielstart; 3277 Tonnenplätze für 3369 Häuser (8 Müllplätze im Plattenbau); Kram an Plätzen bis 8 Bewohner 3.0 %, ab 40 15.1 %; arm Kram im Mittel 6.72 DM (4289); einfach Kram im Mittel 10.36 DM (80960); wohlhabend Kram im Mittel 16.13 DM (5337); Tonnen 400 Tage: Kram 6.63 % (Soll 6.65), Kleingeld 2.22 %; Container 12.1 % Kram; Sperrmüll am Termin 7.95 % der Plätze des Viertels; Stücke 6563/4521/1948; Tonträger 23.9 %; Sperrmüll in der Welt vom Vorabend 16 Uhr bis 9 Uhr (Spielstart, anderer Starttag)",
+   "  ✔ F3 Durchwühlen – Kram 21 DM aus TG1005 (1,4 m ja, 1,6 m nein); Kleingeld 3.3 DM bar, sauber, aus dem Topf der Bewohner; Topf ohne sauberes Geld zahlt nichts (2.2 DM entfallen); Tasche 8, die neunte Tonne bleibt voll bis nach dem Verkauf; Sperrmüll SG110_33 mit 3 Stücken, Griff für Griff; danach die Tonne derselben Tür",
+   "  ✔ F4 Leer und neu – TG1961: leer 24 Spielstunden (auch über Mitternacht), danach der Inhalt des Tags; nach einem Sprung über 6 Tage der Inhalt des Tags; SG1016_45 am Vorabend durchwühlt, bis 9 Uhr leer, danach weg; CL332 leer bis zum nächsten Tag",
+   "  ✔ F5 Verkaufen – 5 Stücke (Wert 35.00 DM) → 11.50 DM, Kasse gleich, Topf zahlt; „nur Kram“ lässt den Tonträger in der Tasche",
+   "  ✔ F6 Sammlung – 240 Tonträger gefunden, 200 doppelt, Sammlung 40 von 40",
+   "  ✔ F7 Gleichlauf – Probelauf zweimal 500794793 (24 Stücke, 41.00 DM verkauft, 18.80 DM Kleingeld)",
+   "  ✔ F8 Ereignisse – nach dem Sprung über 8 Tage: Kleingeld 2.8 DM angekommen; 2 Ereignisse „fund_wuehlen“, Reichweite 0",
+   "  ✔ F9 Befunde des zweiten Prüfers – ✔ V1 Tonträger zum Drittel · ✔ V2 Schwarzgeld in der Kasse des Trödlers · ✔ V3 V4 V16 Wagen, Gewahrsam, drinnen auch mit Kennung und „nur Kram“ · ✔ V5 Ereignis 60 Sekunden · ✔ V8 Kleingeld bei leerem Topf ist weg, die Tonne leer · ✔ V9 V10 genau auf der Grenze (8,0 m, 1,5 m) · ✔ V11 Prüfsumme sieht Nummer und Sorte in der Tasche · ✔ V13 Sammlung zählt nur, was in die Tasche kommt · ✔ V15 Verkauf überspringt, was der Topf nicht zahlen kann · ✔ V14 das nächste Ding, nicht der Sperrmüll zuerst · ✔ V18 ohne Welt kein Absturz",
+   "  ✔ F1 Geld stimmt – geld.pruefe(), wirtschaft.pruefe() und fund.pruefe() nach jedem Fall 0; 34 Tage mit und ohne Fund: jeder der 8794 Töpfe außer Bargeld und Topf der Bewohner an jedem Tag gleich; je Tag im Mittel 41.9 Dinge durchwühlt, 2.5 Stücke (23 Tonträger in 34 Tagen), Kleingeld 1.93 DM, Verkauf 6.74 DM",
+   "ERGEBNIS: 9 von 9 Prüfungen"
+  ],
+  "zeit": "2026-12-08 23:52"
+ },
+ "node:k3-fund-gesamt": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 9,
+  "befehl": "test/k3-fund-gesamt.cjs --ohne-gegenproben",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-fund-gesamt.cjs --ohne-gegenproben",
+   "# Ordner /tmp/pruefstand-mh/node/k3-fund-gesamt",
+   "=== Prüfung Fundsachen in der Gesamtwelt (test/k3-fund-gesamt.cjs) ===",
+   "  ✔ GF1 Fund in der Gesamtwelt – 3310 Dinge an Tag 1; Kram 2 DM in die Tasche; Kleingeld 3.6 DM aus dem Topf der Bewohner",
+   "  ✔ GF2 Festnahme, Gewahrsam und drinnen – Festnahme: im Gewahrsam weder Durchwühlen noch Verkaufen, Tasche bleibt (1)",
+   "  ✔ GF3 im eigenen Auto und als Fahrgast – im Auto und als Fahrgast (Bus, Bahn, Taxi): weder Durchwühlen noch Verkaufen; zu Fuß beides",
+   "  ✔ GF4 Trödler der echten Wirtschaft – 4 Stücke → 11.20 DM, Kasse L095 gleich; L097 nach der Pleite zu",
+   "  ✔ GF5 Gleichlauf und unberührt – zweimal 1428070789; ohne Handlung alle Töpfe wie ohne Kern",
+   "ERGEBNIS: 5 von 5 Prüfungen"
+  ],
+  "zeit": "2026-12-08 23:52"
+ },
+ "node:k3-fundament": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 0,
+  "befehl": "test/k3-fundament.cjs",
+  "ende": [
+   "ok     F5 Obergrenze 10 je Spielminute: 10 angenommen, 40 verworfen",
+   "ok     F6 zweiter auf demselben Platz abgewiesen",
+   "ok     F6 Platz für zwei: dritter abgewiesen",
+   "ok     F6 nicht angekommen → verfallen, angekommen bleibt",
+   "ok     F6 doppelt belegt: 0",
+   "ok     F6 nächster freier Platz",
+   "ok     F7 drei Fehler gefunden: haus[1]: Feld wohnungen ist kein zahl; haus[2]: Feld wohnungen fehlt; haus: id G1 doppelt",
+   "ok     F7 Gegenprobe: saubere Tabelle, 0 Fehler",
+   "ok     F8 Reihenfolge Stufen → Leute → Verkehr → Folgen (SLVF)",
+   "ok     F9 ein Spieltag (86400 Runden) in 0.1 s gerechnet",
+   "",
+   "Fundament: alle Prüfungen bestanden"
+  ],
+  "zeit": "2026-12-08 23:52"
+ },
+ "node:k3-fuss": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 49,
+  "befehl": "test/k3-fuss.cjs",
+  "ende": [
+   "Platte Ost, Endstelle 23 Uhr Läufer im Mittel   8  ins Haus   0  angefahren 0  bei Rot 0  im Bild erzeugt 0  im Bild weg 0  auf der Fahrbahn 0  längstes Warten 40 s  Autos: Stöße 0, harte Bremsung 0, über 45 s 0 (ohne Läufer 0)",
+   "Meile 8 Uhr                  Läufer im Mittel  22  ins Haus   9  angefahren 0  bei Rot 0  im Bild erzeugt 0  im Bild weg 0  auf der Fahrbahn 0  längstes Warten 2 s  Autos: Stöße 0, harte Bremsung 0, über 45 s 0 (ohne Läufer 0)",
+   "Meile 17 Uhr                 Läufer im Mittel  30  ins Haus   9  angefahren 0  bei Rot 0  im Bild erzeugt 0  im Bild weg 0  auf der Fahrbahn 0  längstes Warten 2 s  Autos: Stöße 0, harte Bremsung 0, über 45 s 0 (ohne Läufer 0)",
+   "Meile 23 Uhr                 Läufer im Mittel  40  ins Haus  21  angefahren 0  bei Rot 0  im Bild erzeugt 0  im Bild weg 0  auf der Fahrbahn 0  längstes Warten 1 s  Autos: Stöße 0, harte Bremsung 0, über 45 s 0 (ohne Läufer 0)",
+   "Nordvorstadt 8 Uhr           Läufer im Mittel  21  ins Haus   4  angefahren 0  bei Rot 0  im Bild erzeugt 0  im Bild weg 0  auf der Fahrbahn 0  längstes Warten 9 s  Autos: Stöße 0, harte Bremsung 0, über 45 s 0 (ohne Läufer 0)",
+   "Nordvorstadt 17 Uhr          Läufer im Mittel  34  ins Haus   8  angefahren 0  bei Rot 0  im Bild erzeugt 0  im Bild weg 0  auf der Fahrbahn 0  längstes Warten 10 s  Autos: Stöße 0, harte Bremsung 0, über 45 s 0 (ohne Läufer 0)",
+   "Nordvorstadt 23 Uhr          Läufer im Mittel  16  ins Haus   4  angefahren 0  bei Rot 0  im Bild erzeugt 0  im Bild weg 0  auf der Fahrbahn 0  längstes Warten 0 s  Autos: Stöße 0, harte Bremsung 0, über 45 s 0 (ohne Läufer 0)",
+   "Gewerbe 8 Uhr                Läufer im Mittel  39  ins Haus  12  angefahren 0  bei Rot 0  im Bild erzeugt 0  im Bild weg 0  auf der Fahrbahn 0  längstes Warten 2 s  Autos: Stöße 0, harte Bremsung 0, über 45 s 0 (ohne Läufer 0)",
+   "Gewerbe 17 Uhr               Läufer im Mittel  36  ins Haus   8  angefahren 0  bei Rot 0  im Bild erzeugt 0  im Bild weg 0  auf der Fahrbahn 0  längstes Warten 1 s  Autos: Stöße 0, harte Bremsung 0, über 45 s 0 (ohne Läufer 0)",
+   "Gewerbe 23 Uhr               Läufer im Mittel  18  ins Haus   2  angefahren 0  bei Rot 0  im Bild erzeugt 0  im Bild weg 0  auf der Fahrbahn 0  längstes Warten 0 s  Autos: Stöße 0, harte Bremsung 0, über 45 s 0 (ohne Läufer 0)",
+   "Summe {\"angefahren\":0,\"ampel_rot\":0,\"im_bild_erzeugt\":0,\"im_bild_weg\":0,\"neben\":0,\"zusammenstoss\":0,\"harte_bremsung\":0,\"ueber45_mit\":0,\"ueber45_ohne\":0,\"laeufe\":18} (48 s)",
+   "FUSS: ok"
+  ],
+  "zeit": "2026-12-08 23:53"
+ },
+ "node:k3-gegenproben-stellen": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 4,
+  "befehl": "test/k3-gegenproben-stellen.cjs",
+  "ende": [
+   "ROT  ok F1 ein Fenster doppelt, eines fehlt (auch F2, F3, F4, F5)",
+   "ROT  ok F2 Punkt 0,5 m längs der Fassade verschoben (auch F4)",
+   "ROT  ok F2 Richtung nach innen (auch F4)",
+   "ROT  ok F3 Auge 1 m zu hoch (Kesselhaus)",
+   "ROT  ok F3 Auge am Boden (Fensterband der Halle)",
+   "ROT  ok F4 Straße als frei",
+   "ROT  ok F4 Straße 2 m weiter",
+   "ROT  ok F4 gegenüber falsches Haus",
+   "ROT  ok F5 Lauf 3: Podest vor dem Fenster übersehen",
+   "ROT  ok F5 Lauf 3: Kneipe halb verdeckt",
+   "ROT  ok F4 Kesselhaus sieht eine Straße",
+   "ERGEBNIS: 12 von 12 Gegenproben rot"
+  ],
+  "zeit": "2026-12-08 23:52"
+ },
+ "node:k3-gegenrichtung": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 352,
+  "befehl": "test/k3-gegenrichtung.cjs --ohne-gegenproben",
+  "ende": [
+   "  ✔ G11 Gegenverkehr steht am Knick, fährt dann – 39 Fälle (alle drei Fahrstile; Gegenverkehr steht 40 s an der Engstelle): 0 Berührungen, Kern 0, 0-mal hängt einer (der lange spätestens 15 s nach dem Losfahren 30 m weiter)",
+   "  ✔ G12 Zwei lange Wagen: höchstens einer wartet – 60 Fälle 12/12 m: 0 Berührungen, Kern 0, 0-mal warten beide, 0-mal bremst einer bei 60 m Vorlauf über 3.5 m/s² (und über ohne Regel), 0-mal hängt einer · ohne Regel 34 mit Berührung",
+   "  ✔ G13 Bus (Kern-Wagen) statt Sattelzug – 27 Fälle wie G1, der lange Wagen mit typ „bus“: 0 Berührungen, Kern 0 · ohne Regel 10 mit Berührung",
+   "  ✔ G14 Beide stehen in der Engstelle: einer fährt (Regel 8) – 78 Fälle (beide stehen ohne Berührung, 60 s): 0-mal kommt einer nicht 10 m weiter · 11-mal warten beide aufeinander, davon 0-mal fährt einer vor 24.5 s (Regel 8: nach der Geduld) · Schritte mit Berührung 111 (ohne Regel 254, höchstens so viele)",
+   "  ✔ G15 Langlauf Wallring: derselben Richtung weiter ohne Berührung (B1f) – Zusammenstöße derselben Richtung im Langlauf G5: 0 (ohne Regel 0; Soll 0 wie in k3-nebenspur N5)",
+   "  ✔ G16 Gegenverkehr fährt gerade an – 130 Fälle (Gegenverkehr 15/20/25/30/35 m vor der Berührung mit 1/3 m/s): 0 Berührungen, Kern 0, der Gegenverkehr 0-mal später oder stärker gebremst als ohne Regel · ohne Regel 32 mit Berührung",
+   "  ✔ G17 Wer drin ist, fährt nicht in einen Stehenden – 39 Fälle (der lange Wagen drin mit 1/2/3 m/s, der Gegenverkehr steht an der Engstelle): 0 Berührungen, Kern 0 · ohne Regel 36 mit Berührung",
+   "  ✔ G18 Keiner fährt an einem Wartenden vorbei (B3a) – 11 Fälle auf Richtungen mit Nachbarspur (der lange Wagen wartet vor der Zone, ein Pkw 3 m dahinter): 11-mal wartet der lange Wagen mindestens 4 s (mindestens 2: Fall nicht leer), 0-mal fährt der Pkw über die Nachbarspur vorbei, 0 Berührungen",
+   "  ✔ G19 Nach der Geduld drängt der lange Wagen, der Gegenverkehr bremst sanft – 58 Fälle (der lange Wagen hat schon 30 s gewartet, Gegenverkehr 30/45/60/80/100 m davor): 4-mal drängt der lange Wagen vor, und der Gegenverkehr gibt nach (mindestens 3), 0-mal bremst der Gegenverkehr dabei über 4 m/s²; 0 Zusammenstöße; 0-mal gilt er nach seiner Zone weiter als drängend, 0-mal klingt sein Warten nicht ab",
+   "  ✔ G20 Kreuzung frei: keiner wartet wegen der Gegenrichtung in einem Bogen (B1h) – 4160 Szenen (mindestens 300): 0-mal steht der lange Wagen mindestens 1 s wegen der Regel im Bogen, 0-mal ist er nach 20 s noch im Bogen",
+   "  ✔ G21 Wer vor der Zone zu halten anfängt, hält durch (kein Nachfassen) – 25 Engstellen wie G8: 22-mal bremst ein Wagen mit mindestens 2 m/s² (Fall nicht leer), 0-mal fasst er nach (wieder anfahren, wieder bremsen)",
+   "ERGEBNIS: 21 von 21 Prüfungen"
+  ],
+  "zeit": "2026-12-08 23:58"
+ },
+ "node:k3-geld": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 6,
+  "befehl": "test/k3-geld.cjs",
+  "ende": [
+   "  ✔ Gegenprobe Mutation „Stückelung aus“ – rot: G7 Automat",
+   "  ✔ Gegenprobe Mutation „Quelle „toeten““ – rot: G5 Quellen und Senken benannt",
+   "  ✔ Gegenprobe Mutation „Tod nimmt auch Verstecke“ – rot: G6 Verlust, G12 Langlauf",
+   "  ✔ Gegenprobe Mutation „Überfall nimmt auch das Konto“ – rot: G6 Verlust",
+   "  ✔ Gegenprobe Mutation „Ereignis auch bei 0 DM“ – rot: G6 Verlust",
+   "  ✔ Gegenprobe Mutation „Meldung je Buchung statt je Handlung“ – rot: G9 Anzeige",
+   "  ✔ Gegenprobe Mutation „Monat 25 Tage“ – rot: G8 Monatstakt, G8b Rückstand",
+   "  ✔ Gegenprobe Mutation „Kontoführung 5 DM“ – rot: G8 Monatstakt, G8b Rückstand, G8c Einzahlung tilgt, G9 Anzeige",
+   "  ✔ Gegenprobe Mutation „normaler Kauf sauber zuerst“ – rot: G4b normaler Kauf: schwarz zuerst",
+   "  ✔ Gegenprobe Mutation „nur sauber beim Kauf aus“ – rot: G4 nur sauber, wo verlangt, G12 Langlauf",
+   "  ✔ Gegenprobe Mutation „Nähe 5 m“ – rot: G7 Automat, G7b Schalter",
+   "ERGEBNIS: 17 von 17 Prüfungen, Gegenproben 37 von 37"
+  ],
+  "zeit": "2026-12-08 23:52"
+ },
+ "node:k3-geldleiter": {
+  "art": "node",
+  "rc": 1,
+  "dauer": 2676,
+  "befehl": "test/k3-geldleiter.cjs",
+  "ende": [
+   "| fund | sauber | 84 | 84 | 0 | 0.0 | 0.00 | 0.00 | 0 |",
+   "| telefon | schwarz | 966 | 0 | 966 | 3.5 | 0.53 | 0.35 | 0 |",
+   "| ware | schwarz | 5688 | 0 | 5688 | 3.7 | 3.57 | 0.53 | 2000 |",
+   "| ware_labor | schwarz | 5355 | 0 | 5355 | 3.7 | 2.62 | 0.35 | 137000 |",
+   "| ueberfall | schwarz | 1263 | 0 | 1263 | 0.5 | 10.32 | 0.71 | 0 |",
+   "| kurier | sauber | 212 | 212 | 0 | 0.0 | 0.00 | 0.00 | 0 |",
+   "| schutzgeld | schwarz | 255 | 0 | 255 | 0.3 | 0.25 | 0.00 | 0 |",
+   "| mietshaus (still) | sauber | 131 | | | | | | 451440 (Amortisation 3456.0 h) |",
+   "| laden (still) | sauber | 364 | | | | | | 29700 (Amortisation 170.9 h) |",
+   "",
+   "Varianten (gerechnet): {\"a_nur_sauber_kauft\":{\"laden\":140.3,\"wohnung\":461.8,\"labor\":461.8,\"mietshaus\":509.5,\"laeden\":26},\"b_waschen_2x\":{\"laden\":5.3,\"wohnung\":74.3,\"labor\":80.5,\"mietshaus\":144,\"laeden\":13},\"c_miete_woechentlich\":{\"mietshaus_amort_h\":806.4},\"c_gta_ertrag_je_spieltag\":{\"mietshaus_amort_h\":115.2,\"laden_amort_h\":5.7,\"wohnung\":22.3,\"labor\":22.8,\"mietshaus\":25.8},\"b_preise_noetig\":{\"faktor\":0.1795,\"laden_dm\":5331,\"wohnung_dm\":16154.4,\"labor_dm\":8077.2,\"mietshaus_dm\":81030.5}}",
+   "Leiter (echte Stunden): Laden 5.3, Wohnung 20.8, Labor 28.5, Mietshaus 106.0; nur sauber bis zur Wohnung 425 h"
+  ],
+  "zeit": "2026-12-09 00:37"
+ },
+ "node:k3-gesamt": {
+  "art": "node",
+  "rc": 1,
+  "dauer": 168,
+  "befehl": "test/k3-gesamt.cjs --ohne-gegenproben",
+  "ende": [
+   "  ✔ G2 Geld über alles – Bilanz in allen Szenen je echte Sekunde 0 (Summe aller Töpfe = geschöpft − vernichtet), kein Topf negativ; Bus beim Fahrer +320 Pf an kasse:oepnv; Taxi: bezahlt = Kasse; Überfälle mit Beute",
+   "  ✔ G3 nie im Bild, nie doppelt, keine Geister – 62640 Runden in 11 Szenen: kein Bus, keine Bahn, kein Taxi, kein Lieferwagen im Bild erschienen oder verschwunden (eigene Sicht), keine Geister, alle Zähler der Kerne 0 (Plätze, Benannte, Fahrten, Einheiten …)",
+   "  ✔ G4 Verkehr des Hauptspiels (Befunde) – 0 Zusammenstöße in 62640 Runden; Autos der Blase im Bild erschienen 0, verschwunden 0",
+   "  ✔ G5 Ereignisse und Messen – 357 Ereignisse, keines verworfen, höchstens 7 in einer Spielminute; Messen misst Warten, Taxi, Geld je Spielstunde und Ereignisse je Spielminute wie der Test",
+   "  ✔ G6 Tat, Meldung, Fahndung, Ende – saat 11 (160 m mit 2 m/s, am Ende 180 m vom Tatort): Beute 1924 DM, Meldungen laden 3.0, zeuge 30.2 Spielminuten, Fahndung 3.0–51.9 (Ende 21.6 nach dem letzten Neuen) | saat 12 (500 m mit 5 m/s, am Ende 586 m vom Tatort): Beute 3095 DM, Meldungen laden 3.0, zeuge 23.6 Spielminuten, Fahndung 3.0–50.6 (Ende 27.1 nach dem letzten Neuen)",
+   "  ✗ G7 Warten (Bus, Bahn, Taxi) – Taxi (saat 52): 99 s | nach einem Sprung an den Halt (nur gemessen): T1-H01 108 s, davon 20 s mit einer Bahn fern (unsichtbar) am Halt; T1-H01 108 s, davon 20 s mit einer Bahn fern (unsichtbar) am Halt",
+   "  ✔ G8 Fahrten zusammen – im Taxi Bus und Bahn gesperrt, in der Bahn Bus und Taxi gesperrt; vorspulen Bahn und Taxi ohne Fahndung ok; mit Fahndung im Bus und Streife daneben: Festnahme fahrend 0, stehend 1",
+   "  ✔ G9 Monate fern – mit Spieler (120 Überfälle, Schutzgeld an 4 Läden, eigener Betrieb L101): Geld/Pleiten je Monat 48.25 Mio./0 → 46.48 Mio./0 → 46.23 Mio./0 → 47.71 Mio./4; ohne: 47.85 Mio./0 → 46.48 Mio./0 → 46.22 Mio./0 → 47.68 Mio./4 (305 Läden; 10 s)",
+   "  ✗ G10 Gleichlauf, unberührt – tools/welt_motor.html geändert",
+   "  ✔ G11 Hinter Autos (Befund G-3) – H9 Bus im Stau (L1#4 stand 13 s im Stau, 181 m vom Spieler, blieb im Verkehr) | H10 Bahn im Stau (T1#2 stand 14 s im Stau, 135 m vom Spieler, blieb im Verkehr) | H1 Bahn am Nordtor (T1#4 125 m: Verspätung +19.9 s in 20 s, Lage ±1.04 m, im Verkehr nach 0.07 s, am Halt nach 17 s) | H2 Bahn, Platz lange besetzt (T1#2 125 m: Verspätung +60.0 s in 75 s, Lage ±1.3 m, läuft nach 30.2 s, im Verkehr nach 34.97 s) | H2b Bus, Platz lange besetzt (L1#3 125 m: Verspätung +73.8 s in 75 s, Lage ±1.46 m, läuft nach 60.2 s, im Verkehr nach 0.07 s) | H11 Bahn, Sprung der Uhr (T1#6 125 m: Verspätung +0.0 s in 8 s, Lage ±1.04 m, läuft nach 5.0 s, im Verkehr nach 13.97 s) | H3 Bahn im Blick (T1#2 125 m: Verspätung +0.0 s in 3 s, Lage ±1.3 m, läuft nach 0.2 s) | H4 Bus am Markt (L1#2 125 m: Verspätung +19.9 s in 20 s, Lage ±1.16 m, im Verkehr nach 0.07 s, am Halt nach 29 s) | H5 Bahn am Halt (T1#4 188 m: Verspätung +19.9 s in 20 s, Lage ±0 m, im Verkehr nach 0.07 s) | H6 Bahn im Gleiswechsel (T1#3 139 m: Verspätung +0.0 s in 2 s, Lage ±0 m, im Verkehr nach 2.07 s) | H8 Bahn, Spieler schaut hin (T1#6 125 m: Verspätung +19.9 s in 20 s, Lage ±1.04 m, im Verkehr nach 0.07 s, am Halt nach 21 s) | H7 Bahn, Auto am Heck (T1#4 121 m: Verspätung +19.9 s in 20 s, Lage ±1.04 m, im Verkehr nach 0.07 s) | Langlauf (hingehen, warten): bahn 39 s, bahn 23 s, bahn 13 s, bahn 5 s, bahn 41 s, bahn 38 s, bahn 18 s, bahn 5 s, bus 19 s, bus 3 s, bus 3 s, bus 106 s; Zusammenstöße 0",
+   "  ✔ G12 Prüflücken (Lauf 13/14) – P1 Messen: Meldung → ihre Tat: 6 Meldungen [zeuge/1@51363 laden/7@51632 laden/1@51722 zeuge/1@51722 zeuge/67@55873 zeuge/n67@55993] Überfälle [1@51211 7@51451] (4 zu der früheren Tat nach dem zweiten Überfall) – Messen rechnet jede ab ihrer Tat | P2 Puffer am Endhalt: (a) L1#4 40 s verspätet an L1-H06, stehend eingesetzt: steht 8.0 s; (b) L1#4 40 s verspätet an L1-H06, stehend eingesetzt 3.5 s nach der Ankunft: steht 4.5 s; (c Endhalt 1) L1#7 40 s verspätet an L1-H01, stehend eingesetzt: steht 7.9 s; (d fern) L1#4 40 s verspätet an L1-H06, fern: steht 8.0 s; (e nah abgeräumt) L1#4 nah angekommen, nach 2 s abgeräumt, fern ab 8.0 s nach der Ankunft; (f nächster Halt) L1#4 nach dem Endhalt L1-H06 (Puffer) an L1-H07 3.5 s nach der Ankunft eingesetzt: steht 4.5 s | P3 Warten endet außerhalb des Bands: L1#3 wartete 5 s (+4.9 s), Spieler 528 m weg: Lage 43 m in 5 s, Verspätung +0.1 s | P4 Platz für den ganzen Wagen: S433_0: Auto steht 7 m hinter dem Heck → nein, Auto steht 9.5 m hinter dem Heck → ja, Auto 10 m/s schneller 28 m hinter dem Heck → nein, Auto 10 m/s schneller 35 m hinter dem Heck → ja, Heck 30 m am Spuranfang, Auto im Bogen davor → nein, Heck 41 m am Spuranfang, Auto im Bogen davor → ja, Kasten 0.5 m neben dem Wagen → nein, Kasten 1.3 m neben dem Wagen → ja, Kasten überlappt den Wagen → nein, frei → ja, Wagen 8 m/s, Auto 10 m/s 28 m hinter dem Heck → ja, Wagen 8 m/s, Auto 10 m/s 12 m hinter dem Heck → nein, Heck 30 m am Spuranfang, Auto im letzten Bogen davor (B328) → nein, Kasten 0.5 m hinter dem Heck → nein, Kasten 1.3 m hinter dem Heck → ja | P5 Festhängen trotz Schutz: L1#4 stand 45 s hinter einem Auto, 181 m vom Spieler, abgeräumt nach 46.8 s, danach fern 0.3 m daneben | P6 Eigenes Auto, Lackierer: gesehen als A1/3, lackiert bei L236 → Farbe 9, Beschreibung bleibt A1/3 | P7 Bestochener Melder: Melder 15 nahm 1000 DM und meldete nicht (andere Zeugen: 0 Meldungen) | P11 Bestochener Melder, Benannte voll: Melder 15 nahm 1000 DM und meldete nicht (andere Zeugen: 0 Meldungen; befördert 0, voll 2) | P8 Pleiter Kleidungsladen: L013: vorher gekauft, nach der Pleite abgelehnt (kein_offener_laden) | P9 Taxistand: T1 Platz B897: 5 s außer Sicht leer (vor 5 Spielminuten), 30 s im Blick leer, danach außer Sicht nach 0.2 s nachgerückt | P10 Spurwechsel beim Einsetzen: (a Zielspur frei) L1/1 S62_1→S62_0: eingesetzt in S62_0, wartet 0.0 s; (b Auto 3 m hinter dem Heck in der Zielspur) L1/1 S62_1→S62_0: nicht eingesetzt, wartet 2.9 s; (c Auto 12 m vor der Nase in der Zielspur) L1/1 S62_1→S62_0: nicht eingesetzt, wartet 2.9 s; (d Auto 3 m hinter dem Heck in der eigenen Spur, Zielspur frei) L1/1 S62_1→S62_0: eingesetzt in S62_0, wartet 0.0 s; (e Zielspur im Blick, eigene außer Sicht) L1/1 S62_1→S62_0: nicht eingesetzt, wartet 0.0 s; (f Zielspur im Blick und besetzt (Auto 3 m hinter dem Heck)) L1/1 S62_1→S62_0: nicht eingesetzt, wartet 0.0 s",
+   "ERGEBNIS: 10 von 12 Prüfungen"
+  ],
+  "zeit": "2026-12-08 23:55"
+ },
+ "node:k3-heist": {
+  "art": "node",
+  "rc": 1,
+  "dauer": 26,
+  "befehl": "test/k3-heist.cjs --ohne-gegenproben",
+  "ende": [
+   "fatal: invalid object name '273af8b'.",
+   "fatal: invalid object name '791edda'.",
+   "fatal: invalid object name '1a6f0bf'.",
+   "fatal: invalid object name '1a6f0bf'.",
+   "fatal: invalid object name '1a6f0bf'.",
+   "fatal: invalid object name '1a6f0bf'.",
+   "fatal: invalid object name '1a6f0bf'.",
+   "fatal: invalid object name '1a6f0bf'.",
+   "fatal: invalid object name '1a6f0bf'.",
+   "  ✗ H5 Gleichlauf, Zustand – alle Systeme mit unbenutztem Heist gleich wie ohne; Prüfsumme zweimal gleich; jedes Feld im Zustand; Selbstprüfung (negativ, krumm, Vitrinen); Kerne unverändert · FEHLER: tools/welt_motor.html: nicht im Stand 1a6f0bf | dist/der-block-karte3.html: nicht im Stand 1a6f0bf",
+   "Gemessen: 21 Dateien unverändert",
+   "ERGEBNIS: 4 von 5 Prüfungen"
+  ],
+  "zeit": "2026-12-08 23:56"
+ },
+ "node:k3-immobilien": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 13,
+  "befehl": "test/k3-immobilien.cjs --ohne-gegenproben",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-immobilien.cjs --ohne-gegenproben",
+   "# Ordner /tmp/pruefstand-mh/node/k3-immobilien",
+   "=== Prüfung Immobilien A5a: Wohnung (test/k3-immobilien.cjs) ===",
+   "  ✔ I1 Daten – 31 Wohnungen, je Viertel nach Bewohnern (4/3/3/10/5/3/3); Preise arm 90000 DM, einfach 153000 DM, wohlhabend 369000 DM",
+   "  ✔ I2 Kaufen – W1 für 153000 DM: erst Schwarzgeld, dann sauberes Bargeld, Rest vom Konto (A12b); zu wenig: kein_geld",
+   "  ✔ I3 Unterschlupf – Unterschlüpfe = eigene Wohnungen (Polizei II selbst: Gesamtwelt)",
+   "  ✔ I4 Fach – einlegen und herausnehmen, schwarz bleibt schwarz, nur eigene, nur bis 5 m",
+   "  ✔ I5 Verkaufen – Verkauf 60 % zurück, Schwarz-Anteil des Kaufs schwarz ins Bargeld, sauberer Anteil aufs Konto, nur mit leerem Fach, nicht von drinnen",
+   "  ✔ I6 Unberührt und Gleichlauf – 35 Spieltage ohne Handlung wie ohne Kern; Prüfsumme sieht Besitz und Fach",
+   "  ✔ I7 Lücken nach dem zweiten Prüfer – Ablehnungen buchen nichts (gesucht, Fach mit Schwarzgeld, drinnen dreimal, Gewahrsam, Wagen, 300 m); reiner Barkauf, Kürzung gezählt; wie wirkt",
+   "ERGEBNIS: 7 von 7 Prüfungen"
+  ],
+  "zeit": "2026-12-08 23:56"
+ },
+ "node:k3-immobilien-gesamt": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 6,
+  "befehl": "test/k3-immobilien-gesamt.cjs --ohne-gegenproben",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-immobilien-gesamt.cjs --ohne-gegenproben",
+   "# Ordner /tmp/pruefstand-mh/node/k3-immobilien-gesamt",
+   "=== Prüfung Immobilien in der Gesamtwelt (test/k3-immobilien-gesamt.cjs) ===",
+   "  ✔ GI1 Immobilien in der Gesamtwelt – angemeldet, 31 Wohnungen",
+   "  ✔ GI2 Fahndung der echten Polizei – gesucht: kein Kauf",
+   "  ✔ GI3 Wohnung als Unterschlupf – W1: gekauft, rein (Polizei II), umziehen, raus, verkauft (91800 DM), danach kein Unterschlupf; fremde Wohnung: keine Tür",
+   "  ✔ GI4 Gleichlauf – zweimal 3954115024",
+   "  ✔ GI5 Mietshaus: Miete der echten Wirtschaft – M2 gekauft (656640 DM), Miete 4560 DM im Monat aus der Wirtschaft ins Mietfach, abgeholt",
+   "ERGEBNIS: 5 von 5 Prüfungen"
+  ],
+  "zeit": "2026-12-08 23:56"
+ },
+ "node:k3-innen": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 20,
+  "befehl": "test/k3-innen.cjs",
+  "ende": [
+   "       654 Stellen an allen Wänden je beide Richtungen gesperrt, 33 Türen begehbar, Fenster gesperrt; Möbel, Säulen, Wangen: 211 Wege hinein gesperrt",
+   "OK   I4 Empore nur über die Treppe",
+   "       Treppe hinauf und hinunter; 81000 Zufallsschritte, 17 Ebenenwechsel – alle auf der Treppe; Sprung an der Kante bleibt unten",
+   "OK   I5 Hin und zurück (nahtlos und Schnitt)",
+   "       Kesselhaus nahtlos hinein und hinaus, Laden mit Blende (setzt nach 0.3 s), drinnen hinter der Tür mit Blick in den Raum, draußen 1.6 m vor der richtigen Tür mit Blick nach draußen; je 10× gleich; Ereignisse je einmal; im Auto kein Schnitt",
+   "OK   I6 Kamera: kein Blick durch Wände, Ausblenden nur über dem Spieler",
+   "       97626 Kamerastellungen (Schulter und Brust, 8 Richtungen × 3 Neigungen auf allen Böden) ohne Blick durch Wand, Decke oder Boden; von oben und isometrisch Schnitt bei Spielerhöhe + 2.6 m nur drinnen",
+   "OK   I7 Schnittstelle: Ereignisse, Speichern/Laden, Sichtlinie, Stellflächen",
+   "       Speichern/Laden drinnen gleich, kaputter Stand vor der Tür, unbekannter Raum abgewiesen; Sicht durch Tür frei, durch Wand und in den Schnitt-Raum gesperrt; Stellflächen Kasse, Tresor, stiller Alarm, Kunde; Ereignis in der nächsten Runde",
+   "OK   I8 Gleichlauf: wiederholbar, unabhängig von der Schrittgröße",
+   "       zweimal gleich, 1/30 s wie 1/60 s, Prüfsumme gleich",
+   "ERGEBNIS: 8 von 8 Prüfungen grün"
+  ],
+  "zeit": "2026-12-08 23:56"
+ },
+ "node:k3-innen-fenster": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 0,
+  "befehl": "test/k3-innen-fenster.cjs",
+  "ende": [
+   "       lagerhalle:L333 fenster_3: strasse in 6.6 m, gegenüber G689 in 26.007 m, Auge 7.34",
+   "       lagerhalle:L333 fenster_4: strasse in 6.6 m, gegenüber G683 in 26.008 m, Auge 7.34",
+   "OK   F5 was in der ganzen Öffnung bis 2 m davor steht (Anteil der Fensterhöhe, nächster Körper) – auch dünne Podeste (Lauf 3, zweiter Prüfer N7)",
+   "       kesselhaus fenster_wohnen_1: 6 % der Fensterhöhe verdeckt (S-Kesselhaus treppe in 0.05 m)",
+   "       kesselhaus fenster_wohnen_2: 6 % der Fensterhöhe verdeckt (S-Kesselhaus treppe in 0.05 m)",
+   "       kneipe:L103 fenster_1: 0 % der Fensterhöhe verdeckt",
+   "       kneipe:L103 fenster_2: 0 % der Fensterhöhe verdeckt",
+   "       lagerhalle:L333 fenster_1: 0 % der Fensterhöhe verdeckt",
+   "       lagerhalle:L333 fenster_2: 0 % der Fensterhöhe verdeckt",
+   "       lagerhalle:L333 fenster_3: 0 % der Fensterhöhe verdeckt",
+   "       lagerhalle:L333 fenster_4: 0 % der Fensterhöhe verdeckt",
+   "ERGEBNIS: 5 von 5 Prüfungen grün"
+  ],
+  "zeit": "2026-12-08 23:56"
+ },
+ "node:k3-innen-kamera": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 35,
+  "befehl": "test/k3-innen-kamera.cjs",
+  "ende": [
+   "       6417 Stellungen an Wänden: Kamera gehoben, im Raum, unter der Decke, Figur im Bild (davon 483 in zu niedrigen Räumen und 90 unter Türstürzen wie vorher am Kopf; 623 auf Empore und Treppe); 67399 freie Stellungen unverändert",
+   "OK   K2 sonst unverändert (frei, draußen, Schnitt-Raum gleich wie vorher)",
+   "       draußen nie, frei nie gehoben (67399 freie Stellungen)",
+   "OK   K3 wiederholbar",
+   "       gleiche Eingabe, gleiche Kamera",
+   "OK   K4 Folge im Lauf: kein zusätzlicher Sprung, nie in Wand oder Platte, kommt im Stand am Ziel an",
+   "       5057 Läufe, 366735 Bilder: Sprünge über 0.3 m 112 mit, 146 ohne Heben; gehoben nie in Wand oder Empore (die Kamera des Motors ungehoben, wie vorher: 0 Bilder näher als 0.3 m); 3950 Läufe im Stand am Ziel",
+   "OK   K5 Prüfraum ohne Treppenwangen: Kamera an der Treppe nie in der Empore, Sicht nie durch die Empore",
+   "       2304 Stellungen auf und neben der Treppe ohne Wangen, 2263 gehoben: nie näher als 0.45 m an der Empore, Sicht frei",
+   "OK   K6 nach einem Sprung im Raum (mit und ohne abbrechen): Kamera im Raum, keine Wand zwischen Kamera und Kopf (Lauf 3, zweiter Prüfer Befund 1)",
+   "       387 Sprünge aus gehobener Kamera, 22689 Bilder: Kamera immer im Raum, keine Wand vor dem Kopf",
+   "ERGEBNIS: 6 von 6 Prüfungen grün"
+  ],
+  "zeit": "2026-12-08 23:57"
+ },
+ "node:k3-innen-naehte": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 1,
+  "befehl": "test/k3-innen-naehte.cjs",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-innen-naehte.cjs",
+   "# Ordner /tmp/pruefstand-mh/node/k3-innen-naehte",
+   "OK   B1 an jeder Naht zweier Bodenplatten (und Treppe–Platte) trägt der Boden",
+   "       17 Nähte abgetastet (alle 2 cm, quer ±5 mm), überall Boden",
+   "       kesselhaus: 17 Nähte",
+   "OK   B2 jeder Punkt jeder Platte trägt (Zufall, auch dicht am Rand innen)",
+   "       je Platte 4000 Zufallspunkte, ein Viertel davon höchstens 8 mm vom Rand: überall Boden",
+   "OK   B3 außen an Empore und Treppe trägt nichts mehr als 1 cm (1,5 cm daneben kein Boden)",
+   "       1779 Stellen 1.5 cm neben freien Rändern von Empore und Treppe: kein Boden auf ihrer Höhe",
+   "OK   B4 die Empore ist ganz begehbar: jeder freie Punkt oben ist von der Treppe aus zu erreichen (eigene Kollision; Lauf 3, selbst gefunden)",
+   "       7898 freie Punkte auf der Empore, 7898 von der Treppe aus erreicht, keine größere Insel",
+   "ERGEBNIS: 4 von 4 Prüfungen grün"
+  ],
+  "zeit": "2026-12-08 23:57"
+ },
+ "node:k3-innen-nahtlos": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 1,
+  "befehl": "test/k3-innen-nahtlos.cjs",
+  "ende": [
+   "       kneipe:L103: 10× durch die Tür hinein und hinaus, ohne Blende, Ereignisse je einmal",
+   "       lagerhalle:L333: 10× durch die Tür hinein und hinaus, ohne Blende, Ereignisse je einmal",
+   "OK   N5 Kamera drinnen im Raum und unter der Decke",
+   "       2928 Kamerastellungen (Schulter, 8 Richtungen × 3 Neigungen) im Raum und mindestens 0.3 m unter Decke oder Dach",
+   "OK   N6 Ausblenden nur drinnen über Fußhöhe + 2,6 m, Decke und obere Stockwerke darüber",
+   "       drinnen von oben und isometrisch Schnitt bei Fußhöhe + 2.6 m (Decke und obere Stockwerke liegen darüber), Schulter und Brust ohne Schnitt, draußen nichts",
+   "OK   N7 Fenster: Blick hinaus frei, kein Durchgang",
+   "       6 Fenster: Blick hinaus frei, darüber Wand, kein Durchgang",
+   "OK   N8 Wege: alles erreichbar, Zonen nur durch Türen",
+   "       kneipe:L103: 3253 erreichbare Rasterpunkte, 4 Zonen, 11 Stellflächen erreichbar",
+   "       lagerhalle:L333: 276738 erreichbare Rasterpunkte, 2 Zonen, 12 Stellflächen erreichbar",
+   "ERGEBNIS: 8 von 8 Prüfungen grün"
+  ],
+  "zeit": "2026-12-08 23:57"
+ },
+ "node:k3-innen-treppe": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 0,
+  "befehl": "test/k3-innen-treppe.cjs",
+  "ende": [
+   "       21 Startpunkte frei, 504 Strahlen, 0 Fälle",
+   "       3 Geländerstücke, Höhe richtig",
+   "OK   T5 Zweiter Eingang als Daten: Tür „nahtlos“ mit Punkt draußen auf dem Podest und drinnen auf der Empore",
+   "       aussen (661.828 | 1228.556, 9.63) Boden 9.63; innen (661.313 | 1231.714, 9.699) Boden 9.699",
+   "       Blick draußen · n = 1.00, drinnen · n = -1.00",
+   "OK   T6 Sprungpunkt „Test: Innen – Kesselhaus Außentreppe …“ auf dem Podest mit Höhe",
+   "       1 Sprungpunkte",
+   "       Test: Innen – Kesselhaus Außentreppe oben (Podest 6 m, Tür in den Wohnbereich): (661.83 | 1228.56) auf dem Podest, Höhe 9.63",
+   "       Blick zur Tür 1.00",
+   "OK   T7 Unter dem Podest bleibt alles wie vorher: am Boden sperrt der Kern dort nichts zusätzlich",
+   "       142 Punkte unter dem Podest, 0 gesperrt",
+   "ERGEBNIS: 7 von 7 Prüfungen grün"
+  ],
+  "zeit": "2026-12-08 23:57"
+ },
+ "node:k3-innen-vorlagen": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 0,
+  "befehl": "test/k3-innen-vorlagen.cjs",
+  "ende": [
+   "       altbauwohnung:G503 Fenster 4: haus in 31.9 m, Auge 10.2 m",
+   "       plattenwohnung:L1758_3 Fenster 0: strasse in 7.8 m, gegenüber L1761_8 in 20.7 m, Auge 12.8 m",
+   "       plattenwohnung:L1758_3 Fenster 1: strasse in 7.7 m, gegenüber L1761_8 in 20.6 m, Auge 12.8 m",
+   "       plattenwohnung:L1758_3 Fenster 2: haus in 73.0 m, Auge 12.8 m",
+   "       plattenwohnung:L1758_3 Fenster 3: haus in 73.0 m, Auge 12.8 m",
+   "       garage-werkstatt:L238 Fenster 0: haus in 7.2 m, Auge 6.7 m",
+   "       keller:G2721 Fenster 0: strasse in 0.6 m, gegenüber G2771 in 11.0 m, Auge 5.3 m",
+   "OK   V7 Labor, Growhaus, Versteck von der Straße nicht einsehbar",
+   "       1230 Sichtlinien (3D) von Fenstern und Eingangstür zu verborgenen Stellflächen, alle durch eine Wand",
+   "OK   V8 Räume und Türen getrennt",
+   "       8 Räume ohne Überdeckung, 9 Türen mindestens 2.6 m auseinander, je Haus höchstens ein Raum mit Schnitt",
+   "ERGEBNIS: 9 von 9 Prüfungen grün"
+  ],
+  "zeit": "2026-12-08 23:57"
+ },
+ "node:k3-innen-wege": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 45,
+  "befehl": "test/k3-innen-wege.cjs",
+  "ende": [
+   "       Halle → Bett auf der Empore über die Treppe, 18 Punkte",
+   "OK   W6 wiederholbar, unabhängig von der Reihenfolge, schnell",
+   "       zwei Welten, umgekehrte Reihenfolge: gleiche Wege (24); Median 7.3 ms, langsamster 154 ms, erste Anfrage je Raum höchstens 575 ms",
+   "OK   W7 wegZu nimmt die nächste freie Stellfläche (Belegung)",
+   "       9 Zwecke mit mehreren Stellflächen: wegZu nimmt die nächste (höchstens 0.5 m länger), belegte werden übersprungen",
+   "OK   W8 Start im Körper, Ziel ohne Höhe",
+   "       14 Fälle: Start im Körper weicht höchstens 0.7 m aus, Ziel ohne Höhe nimmt den Boden darunter",
+   "OK   W9 Prüfräume: Treppe ohne Wangen nur von unten betreten; abgeschlossener Bereich und Podest nur hinunter sofort null; vier Böden übereinander",
+   "       ohne Wangen zum Bett nur von unten über die Treppe; Kasten bei (214.0 | 1723.3): null in 0.0 ms; seitlich zur Treppe: 5 Punkte; Podest: hinauf null in 0.0 ms, hinunter ein Weg; Kette hinunter über zwei Absätze: Weg, hinauf keiner; vier Böden übereinander: Weg oben",
+   "OK   W10 Zufallswege zwischen erreichbaren Punkten aller Räume: immer ein Weg, immer begehbar (Lauf 3, zweiter Prüfer Befund 4)",
+   "       1485 Zufallswege (eigener Gänger in 1-cm-Schritten): alle gefunden und begehbar",
+   "ERGEBNIS: 10 von 10 Prüfungen grün"
+  ],
+  "zeit": "2026-12-08 23:58"
+ },
+ "node:k3-inventar": {
+  "art": "node",
+  "rc": 1,
+  "dauer": 49,
+  "befehl": "test/k3-inventar.cjs --ohne-gegenproben",
+  "ende": [
+   "fatal: invalid object name '5c7009a'.",
+   "fatal: invalid object name '5c7009a'.",
+   "fatal: invalid object name '5c7009a'.",
+   "fatal: invalid object name '5c7009a'.",
+   "fatal: invalid object name '5c7009a'.",
+   "fatal: invalid object name '5c7009a'.",
+   "fatal: invalid object name '5c7009a'.",
+   "fatal: invalid object name '5c7009a'.",
+   "fatal: invalid object name '5c7009a'.",
+   "  ✗ I6 Gleichlauf, Zustand, Langlauf – alle Systeme mit Inventar (ohne Sichtbares) gleich wie ohne; Prüfsumme zweimal gleich; jedes Feld im Zustand; Selbstprüfung sieht sechs kaputte Stände; Langlauf 6 echte Minuten; Kerne unverändert, npc.js und polizei2.js nur im Block C8 · FEHLER: tools/welt_motor.html: nicht im Stand 5c7009a | dist/der-block-karte3.html: nicht im Stand 5c7009a",
+   "Gemessen: Beute 12 kg ab 5 000 DM: Tempo 0.914 · alle elf Waffen: 23.7 kg · Sturmhaube vor einem Läufer: Reaktion gaffen, Taten 1 · Streife 8 m, Sturmhaube: 0 Punkte, Stufe 0 · Streife 8 m, Brecheisen: 0 Punkte, Stufe 0 · Langlauf 6 echte Minuten an der Meile mit Sturmhaube und Brecheisen: 6 Ereignisse verdächtig, 0 gemeldet, Fahndungspunkte 0 → 0, Stufe 0 · 20 Dateien geprüft (3 nur im Block C8 geändert)",
+   "ERGEBNIS: 5 von 6 Prüfungen"
+  ],
+  "zeit": "2026-12-08 23:59"
+ },
+ "node:k3-kampfreaktion": {
+  "art": "node",
+  "rc": 1,
+  "dauer": 36,
+  "befehl": "test/k3-kampfreaktion.cjs --ohne-gegenproben",
+  "ende": [
+   "# Ordner /tmp/pruefstand-mh/node/k3-kampfreaktion",
+   "=== Prüfung Reaktionen auf Kampf (test/k3-kampfreaktion.cjs) ===",
+   "  ✔ R1 Taten aus dem Kampf – drei Schläge = eine Körperverletzung (Ort, Felder), dasselbe Opfer wieder genau nach 20 s; zwei Opfer zwei Taten; Schüsse je Salve, wieder genau nach 10 s; Tötung je Toten; ohne Kampf nichts",
+   "  ✔ R2 Leute und Zeugen – Zeuge in 10 m sieht es, Opfer kein Zeuge; hinter der Wand nur gehört; Schüsse 149 m gehört, 151 m nicht; über viele Zeugen fliehen und melden",
+   "  ✔ R3 Polizei und Stufen – ohne Meldung keine Fahndung; vor einer Einheit: Körperverletzung 2, Schüsse 4 Punkte (gesehen doppelt), Stufe danach",
+   "  ✔ R4 Polizei schießt – nicht unter Stufe 2; 30 m genau, 30,05 m nicht; Wand; Zustände (einsatz, sucht, steht, zugriff ja, streife nein); Takt genau (Streife, SEK); Trefferanteil 0,4 / 0,6 und Schaden 15 / 25; Ereignis; gesperrt, Auto, tot nicht; neu zielen",
+   "  ✔ R5 Langlauf – Kampf am Markt 4 echte Minuten: Taten, Zeugen, Fahndung; keine Polizeischüsse unter Stufe 2; Selbstprüfungen und Geld ohne Fehler",
+   "fatal: invalid object name 'f9005ac'.",
+   "  ✗ R6 Gleichlauf, Zustand, Tabellen – abgebrochen · FEHLER: ABBRUCH Error: Command failed: git show f9005ac:src/k3/npc.js fatal: invalid object name 'f9005ac'. ",
+   "  ✔ R7 Befunde des zweiten Prüfers (Lauf 4) – Ziel der Schüsse kein Zeuge; Liegende melden nicht; zu Schüssen geht keiner hin; Polizeischüsse sind Gefahr; Dauerfeuer und Prügelei alle 20 s neu, Ortswechsel 30 m; Tötungen je Toten; zwei Waffen ein Opfer; erkannt 60/61 s; ferner Ort; zwei Einheiten zugleich; Takt je Einheit; Sperre; SEK 30 m und Wand; Wand nah; diagonal; Trefferchance auf 29 m; Ereignisse zum Schaden; neu zielen; Strang von Polizei I; Grenze der Meldungen",
+   "Gemessen: Körperverletzung vor 29 Zeugen (Angst 60, Gesetz 80): 13 fliehen, 7 melden · Polizei streife: 41 % Treffer (Soll 40 %) · Polizei sek: 51 % Treffer (Soll 50 %) · Langlauf 4 echte Minuten am Markt: Körperverletzungen 6, Schüsse 3, Tötungen 2, Zeugen 64, höchste Stufe 2, am Ende Stufe 0 (0 Punkte), Polizeischüsse 1 (Treffer 0), Tode 0",
+   "ERGEBNIS: 6 von 7 Prüfungen"
+  ],
+  "zeit": "2026-12-08 23:58"
+ },
+ "node:k3-kleinkram": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 40,
+  "befehl": "test/k3-kleinkram.cjs --ohne-gegenproben",
+  "ende": [
+   "=== Prüfung Kleinkram: Pfand, Straßenmusik, Tagelohn (test/k3-kleinkram.cjs) ===",
+   "  ✔ K2 Flaschen entstehen – 155 Stellen (36 Schilder, 119 Läden); neu je Tag 50.6 / 34.5 / 14.8 %; Tag 0: 155 Stellen nach festem Zufall; nach 10 Tagen 155 Stellen voll (3)",
+   "  ✔ K3 Aufheben – H1057_1099: 2,6 m nichts, 2,4 m 3 Flaschen; Beutel voll bei 20",
+   "  ✔ K4 Abgeben – 9 Flaschen → 2.25 DM sauber, Kasse gleich; an der Ladenmitte von L173 abgegeben; Schwarzgeld der Kasse bleibt",
+   "  ✔ K5 Gitarre – L095: 80 DM, Kasse +80 DM, einmal",
+   "  ✔ K6 Straßenmusik – 2232 Lieder mit 10 Passanten: 2350 Münzen (60 / 30 / 10 %), 16.82 DM je Stunde; Geld nur 8–22 Uhr; 20 Lieder je Stelle und Tag",
+   "  ✔ K7 Tagelohn – L326: 4 h → 32 DM schwarz; gegangen (26 m, Wagen, Festnahme): nichts; Vorspulen am Platz zahlt, weg nicht; eigener Betrieb L006 (fischhalle), leerer L001 (baumarkt): kein Tagelohn; Pleite (auch mit Neueröffnung im Sprung): nichts; danach zahlt L001 wieder",
+   "  ✔ K8 Ereignisse und Leute – Musik an 6 Orten: 235 nahmen sie wahr, 49 blieben stehen (21 %), 53 schauten; im Mittel 14.8 Zuhörer je Lied, 15.00 DM; 0 Zeugen",
+   "  ✔ K9 Daten und Gleichlauf – 66 Läden nehmen Pfand, 12 Betriebe nehmen Tagelöhner; Probelauf zweimal 125186273 (210 Flaschen, Pfand 52.00 DM, Musik 72.00 DM, Tagelohn 384.00 DM)",
+   "  ✔ K10 Befunde des zweiten Prüfers – ✔ B1 Schicht im Zeitsprung beendet den Tagelohn · ✔ B2 Schicht im Zeitsprung beendet die Musik · ✔ B3 Tagelohn und Musik nicht zugleich · ✔ B4 Betrieb im Tagelohn gekauft · ✔ B5 Lied vom Vortag zählt nicht für den neuen Tag",
+   "  ✔ K1 Geld stimmt – geld.pruefe(), wirtschaft.pruefe() und kleinkram.pruefe() nach jedem Fall 0; 34 Tage mit und ohne Kleinkram: jeder der 8794 Töpfe außer Bargeld und Topf der Bewohner an jedem Tag gleich; je Tag im Mittel Pfand 4.29 DM (17.2 Flaschen an 12 Stellen), Musik 5.09 DM (10 Lieder, 6 Passanten), Tagelohn 32.00 DM an 30 Tagen",
+   "ERGEBNIS: 10 von 10 Prüfungen"
+  ],
+  "zeit": "2026-12-08 23:59"
+ },
+ "node:k3-kleinkram-gesamt": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 10,
+  "befehl": "test/k3-kleinkram-gesamt.cjs --ohne-gegenproben",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-kleinkram-gesamt.cjs --ohne-gegenproben",
+   "# Ordner /tmp/pruefstand-mh/node/k3-kleinkram-gesamt",
+   "=== Prüfung Kleinkram in der Gesamtwelt (test/k3-kleinkram-gesamt.cjs) ===",
+   "  ✔ GK1 Kleinkram in der Gesamtwelt – 154 Stellen; Tagelohn L326 32 DM schwarz, 2× job_tagelohn am Sichtpunkt; Markt: 10 Lieder, 9 Zuhörer, 0.00 DM, 6 Wahrnehmungen ({\"schauen\":2}), 0 Zeugen",
+   "  ✔ GK2 Fahndung der echten Polizei – gesucht (Stufe 1): „gesucht“; laufender Tagelohn läuft in der Fahndung weiter",
+   "  ✔ GK3 Festnahme und Gewahrsam – Festnahme im Tagelohn: verloren, im Gewahrsam keine Musik; Festnahme beim Spielen: Musik endet",
+   "  ✔ GK4 im eigenen Auto – im Auto: kein Tagelohn, keine Musik, keine Flaschen; einsteigen beendet Tagelohn (verloren) und Musik",
+   "  ✔ GK5 Schicht der Anstellung – in der Schicht kein Tagelohn, keine Musik; Schichtbeginn beendet den Tagelohn ohne Geld",
+   "  ✔ GK6 Gleichlauf – zweimal 3567180182",
+   "ERGEBNIS: 6 von 6 Prüfungen"
+  ],
+  "zeit": "2026-12-08 23:59"
+ },
+ "node:k3-kurier": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 16,
+  "befehl": "test/k3-kurier.cjs --ohne-gegenproben",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-kurier.cjs --ohne-gegenproben",
+   "# Ordner /tmp/pruefstand-mh/node/k3-kurier",
+   "=== Prüfung Kurier vom Kiosk A7a (test/k3-kurier.cjs) ===",
+   "  ✔ K1 Ziele und Angebot – 31 von 33 Kiosken mit 6 Zielen als Kette (Schritte 37–110 m, mindestens 30 m auseinander); fest je Tag, anderer Tag andere Ziele; Auskunft zählt nichts; Lohn 12–22 DM",
+   "  ✔ K2 Sperren – nicht gesucht, im Gewahrsam, als Fahrgast, drinnen, bei Schicht, Tagelohn, Musik, Telefon-Auftrag, eigenem Stand, Überfall; eine Runde zur Zeit; höchstens 3 je Spieltag (auch über Mitternacht); beginnt eine andere Tätigkeit, endet die Runde",
+   "  ✔ K3 Übergabe und Lohn – 6 Päckchen der Reihe nach an der Haustür (zu Fuß 2 m, im stehenden Auto 8 m): 67.5 DM sauber (Grundlohn 45 DM, schnell bis +50 %) aus dem Topf der Bewohner über die Kasse des Kiosks; aufgeben",
+   "  ✔ K4 Frist, Gewahrsam, Festnahme – Frist je Päckchen nach dem Weg ab der Kiosktür (3,5 m/s, im Auto 6,0; 0,4 s davor geschafft, 0,4 s danach verpasst, bei Tempo 30 und 60, auch im Zeitsprung), Gewahrsam und Festnahme beenden die Runde",
+   "  ✔ K5 Kiosk pleite, zu, Topf knapp – Pleite beendet die Runde und sperrt den Kiosk, Ladenschluss nicht; knapper Topf kürzt den Lohn (sauber, nie schwarz aufgefüllt, Kasse sauber und schwarz gleich)",
+   "  ✔ K6 Ereignis und Leute – job_kurier an der Haustür nach jeder Übergabe (12 m, 60 s, mit Haus und Nummer), nie ohne; Leute I kennt die Art (sehen 12 m)",
+   "  ✔ K7 Unberührt und Gleichlauf – 3 Spieltage ohne Handlung wie ohne Kern; Prüfsumme fest und sieht Runde, Kiosk, Zeit und Tagesstand; Selbstprüfung sieht kaputte Runden",
+   "ERGEBNIS: 7 von 7 Prüfungen"
+  ],
+  "zeit": "2026-12-08 23:59"
+ },
+ "node:k3-kurier-gesamt": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 13,
+  "befehl": "test/k3-kurier-gesamt.cjs --ohne-gegenproben",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-kurier-gesamt.cjs --ohne-gegenproben",
+   "# Ordner /tmp/pruefstand-mh/node/k3-kurier-gesamt",
+   "=== Prüfung Kurier vom Kiosk in der Gesamtwelt (test/k3-kurier-gesamt.cjs) ===",
+   "  ✔ GK1 Kurier in der Gesamtwelt – Runde am Kiosk L026: 7.5/9/10.5/12/13.5/15 DM sauber, Kasse gleich, Topf der Bewohner -67.50 DM in der Zeit; Haustüren wie die Probe der Spur",
+   "  ✔ GK2 Festnahme, Gewahrsam, drinnen, Fahndung – Festnahme der Polizei II beendet die Runde (gewahrsam), im Gewahrsam kein Annehmen; Festnahme am Zähler, drinnen und Stufe 1 sperren",
+   "  ✔ GK3 eigenes Auto und Fahrgast – T.auto: fahrend nicht, stehend 7 m ja; zu Fuß 3 m nicht; Bus, Bahn, Taxi: weder annehmen noch übergeben",
+   "  ✔ GK4 eine Tätigkeit zur Zeit – schicht, tagelohn, musik, auftrag, stand, ueberfall, Pleite (kiosk_weg): sperren den Beginn und beenden eine laufende Runde",
+   "  ✔ GK5 Spielstand, Gleichlauf, unberührt – Speichern gesperrt (laeuft_kurier), nach dem Aufgeben frei; zweimal 481713711; ohne Handlung alle Töpfe wie ohne Kern",
+   "ERGEBNIS: 5 von 5 Prüfungen"
+  ],
+  "zeit": "2026-12-08 23:59"
+ },
+ "node:k3-labor": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 10,
+  "befehl": "test/k3-labor.cjs --ohne-gegenproben",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-labor.cjs --ohne-gegenproben",
+   "# Ordner /tmp/pruefstand-mh/node/k3-labor",
+   "=== Prüfung Labor (test/k3-labor.cjs) ===",
+   "  ✔ LB1 Grundlagen – kein Labor am Start, Regeln wie Bauzettel und Quellen (45 000 DM, 12, 1 h, arm und einfach), Prüfsumme sieht Lager, Uhr, Sorte, Wohnung, Verkauf, Zähler, Zahl; pruefe sieht 13, 1,5, verkauft",
+   "  ✔ LB2 Einrichten – arm und einfach: ja; 45 000 DM, Schwarzgeld zuerst, nach auswärts; je eigene Wohnung ein Labor, beide stellen her; Abstand und Fahndung wie die Immobilien; fremd, wohlhabend, zweites in derselben Wohnung, falsche Sorte, 5,1 m, gesucht, Gewahrsam, unterwegs, 1 Pf zu wenig: abgewiesen, nichts geändert",
+   "  ✔ LB3 Herstellen – 59:59 → 0, 1:00:00 → 1, 4 h → 4, voll bei 12; volles Lager wartet (auch lange und ohne Schritt): nach dem Abholen erst nach 1 h das nächste",
+   "  ✔ LB4 Abholen – 4 Stück in die Tasche, kein Geld, das angefangene Stück läuft weiter; Tasche 25: 5 abgeholt, 7 bleiben; voll: nichts; leer: „leer“; gesucht abholen geht; Sprung ohne Schritt: abholen rechnet bis jetzt",
+   "  ✔ LB5 Verkauf und Festnahme – Festnahme: Labor bleibt und stellt weiter her; Verkauf: Labor weg (auch ohne Schritt), wieder gekauft: neu einrichten; Verkauf und Rückkauf ohne Schritt: Labor weg; zwei Labore: nur das verkaufte ist weg",
+   "  ✔ LB6 Unberührt – 34 Spieltage: 8794 Töpfe und Wirtschaft gleich",
+   "  ✔ LB7 Langlauf – 30 Tage täglich abgeholt: 360 Stück [Ware 9] (Straßenwert in der Mitte der Spanne rund 57600 DM, Labor 45000 DM; das Lager ist nach 12 Spielstunden voll)",
+   "ERGEBNIS: 7 von 7 Prüfungen"
+  ],
+  "zeit": "2026-12-08 23:59"
+ },
+ "node:k3-labor-gesamt": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 8,
+  "befehl": "test/k3-labor-gesamt.cjs --ohne-gegenproben",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-labor-gesamt.cjs --ohne-gegenproben",
+   "# Ordner /tmp/pruefstand-mh/node/k3-labor-gesamt",
+   "=== Prüfung Labor in der Gesamtwelt (test/k3-labor-gesamt.cjs) ===",
+   "  ✔ GL1 Labor in der Gesamtwelt – Wohnung W1 gekauft, Labor 45 000 DM (Schwarzgeld, nach auswärts), 3 Spielstunden → 3 Stück, abgeholt in die Tasche",
+   "  ✔ GL2 Festnahme und Gewahrsam – Festnahme: 2 abgeholte Stück eingezogen, Labor bleibt und stellt weiter her; im Gewahrsam weder Abholen noch Einrichten",
+   "  ✔ GL3 Fahndung der echten Polizei – Stufe 1: Einrichten abgewiesen, nichts abgebucht; gesucht abholen: 1 Stück",
+   "  ✔ GL4 im eigenen Auto und als Fahrgast – im Auto und als Fahrgast (Bus, Bahn, Taxi): weder Einrichten noch Abholen; zu Fuß beides",
+   "  ✔ GL5 Verkauf und Unterschlupf – drinnen 2 Stück abgeholt (Verkauf von drinnen gesperrt); verkauft mit 1 Stück im Lager: Labor weg",
+   "  ✔ GL6 Gleichlauf und unberührt – zweimal 3574181972; ohne eingerichtetes Labor alle Töpfe wie ohne Kern",
+   "ERGEBNIS: 6 von 6 Prüfungen"
+  ],
+  "zeit": "2026-12-08 23:59"
+ },
+ "node:k3-leben": {
+  "art": "node",
+  "rc": 1,
+  "dauer": 7,
+  "befehl": "test/k3-leben.cjs --ohne-gegenproben",
+  "ende": [
+   "  ✔ L2 Sturz – 22 Fallhöhen (Knicke, dazwischen, knapp daneben, über 40 m tödlich), Liegen über 10 m genau 0,7 s (bei genau 10 m nicht)",
+   "  ✔ L3 Angefahren – 18 Tempi in m/s (Knicke 10, 30, 50, 65 km/h, dazwischen, darüber)",
+   "  ✔ L4 Verletzt – 7 Lebenswerte: Tempo 0.75 bis Leben 33, sonst 1; nach dem Heilen wieder 1",
+   "  ✔ L5 Tod – Bargeld 50 + 300 DM an die Senke, Konto und Versteck bleiben, 2 Waffen und 3 Ware weg, Krankenhaus 1506.3/569.4, Ereignis; mit Polizei: Stufe 1 → 0, Laden ruft nicht mehr an (ohne Tod Stufe 1)",
+   "  ✔ L6 Krankenhaus und Entlassung – im Krankenhaus kein Schaden, kein Heilen, Tempo 0; Entlassung nach 6 Spielstunden (gewartet und mit Uhrsprung, über Mitternacht), Leben 100, Ereignis, zweiter Tod",
+   "  ✔ L7 Behandlung – 120 DM nach auswärts, schwarz zuerst, 8 m beidseitig, 119,99 DM reicht nicht, gesund und im Auto abgewiesen, rund um die Uhr, Ereignis",
+   "  ✔ L8 Verband – 12 DM in die Kasse, +25 bis höchstens 100, Öffnungszeiten beidseitig (werktags, samstags, sonntags), 8 m, Pleite, 11,99 DM, 18 Apotheken",
+   "  ✔ L9 Essen – 5 DM in die Kasse, +10, satt 2 Spielstunden beidseitig, täglich 10–22 Uhr beidseitig, 8 m, 27 Imbisse",
+   "  ✗ L10 Zustände, Gleichlauf, Langlauf – geschützt in Gewahrsam, drinnen, als Fahrgast (auch über die Verknüpfung der Probe); Prüfsumme 2457457991 zweimal; Polizei I/II mit und ohne Leben gleich; Langlauf 30 Spieltage; 12 Dateien wie f9005ac; Probelauf 682953327 · FEHLER: Vergleichsstand f9005ac fehlt im Klon (F78): src/k3/fundament.js | Vergleichsstand f9005ac fehlt im Klon (F78): src/k3/geld.js | Vergleichsstand f9005ac fehlt im Klon (F78): src/k3/polizei.js | Vergleichsstand f9005ac fehlt im Klon (F78): src/k3/polizei2.js | Vergleichsstand f9005ac fehlt im Klon (F78): src/k3/npc.js | Vergleichsstand f9005ac fehlt im Klon (F78): src/k3/npc2.js … (12)",
+   "  ✔ L11 Befunde des zweiten Prüfers – 25 Fälle: Liegen und Tod, Ereignisdaten, im Krankenhaus festgehalten, genau 8 m, Rückgaben, abgelehnter Kauf ändert nichts, Schwarzgeld, Öffnungszeiten wie wirtschaft.js (auf die Sekunde, über Mitternacht), zwei Läden, Zähler, Verknüpfung (Betriebe, Wirtschaft, Regeln), satt auf die Sekunde, krummes Tempo, im Liegen kein Heilen, kein Start ohne Krankenhaus, Uhr zurück, Tod ohne Fahndung und Tat in der Runde des Todes",
+   "Gemessen: Stürze aus 10 m bis zum Tod 5 · angefahren mit 50 km/h: 75 Punkte, zweimal ist tödlich · Langlauf 30 Spieltage: 83 Tode, 83 Entlassungen, Behandlungen 81, Verbände 66, Mahlzeiten 43, abgelehnt 3579, Geld aus dem Nichts 0 · Faust 8: 13 Treffer bis zum Tod · Schläger 21: 5 Treffer bis zum Tod · Pistole 25: 4 Treffer bis zum Tod · von Leben 10 auf 100: Krankenhaus 120 DM sofort · 4 Verbände 48 DM · 9 Mahlzeiten 45 DM in 28 Spielstunden (Imbiss nachts zu) · Apotheken offen 38 % der Woche, Imbisse 50 %; nächste Apotheke zum Krankenhaus 315 m",
+   "ERGEBNIS: 10 von 11 Prüfungen"
+  ],
+  "zeit": "2026-12-08 23:59"
+ },
+ "node:k3-leistung": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 11,
+  "befehl": "test/k3-leistung.cjs",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-leistung.cjs",
+   "# Ordner /tmp/pruefstand-mh/node/k3-leistung",
+   "Bahnhof 8 Uhr      Autos im Mittel  19  Schritt 0.235 ms, 99 % 2.389 ms, höchstens 15.3 ms  ok",
+   "Bahnhof 17 Uhr     Autos im Mittel  17  Schritt 0.160 ms, 99 % 1.784 ms, höchstens 10.1 ms  ok",
+   "Markt 8 Uhr        Autos im Mittel  14  Schritt 0.077 ms, 99 % 0.581 ms, höchstens 7.1 ms  ok",
+   "Markt 17 Uhr       Autos im Mittel  13  Schritt 0.071 ms, 99 % 0.587 ms, höchstens 8.2 ms  ok",
+   "Meile 8 Uhr        Autos im Mittel  22  Schritt 0.248 ms, 99 % 2.345 ms, höchstens 15.3 ms  ok",
+   "Meile 17 Uhr       Autos im Mittel  21  Schritt 0.160 ms, 99 % 1.528 ms, höchstens 9.2 ms  ok",
+   "Endstelle 8 Uhr    Autos im Mittel   5  Schritt 0.136 ms, 99 % 1.063 ms, höchstens 19.2 ms  ok",
+   "Endstelle 17 Uhr   Autos im Mittel   5  Schritt 0.060 ms, 99 % 0.468 ms, höchstens 16.5 ms  ok",
+   "LEISTUNG: ok"
+  ],
+  "zeit": "2026-12-09 00:00"
+ },
+ "node:k3-leute": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 1,
+  "befehl": "test/k3-leute.cjs",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-leute.cjs",
+   "# Ordner /tmp/pruefstand-mh/node/k3-leute",
+   "ok     jede Person zu jeder Zeit an einer Stelle (nirgends: 0 in 1008 Zeitpunkten)",
+   "ok     niemand in einem Laden, der zu ist (0)",
+   "ok     Stoßzeit: unterwegs 7 Uhr 240 gegen 3 Uhr 0",
+   "ok     Kneipen abends voller: 20 Uhr 148.3, 10 Uhr 2.2",
+   "ok     Kiezgrößen nachts auf der Meile: 22 Uhr 35.5, 10 Uhr 0.0",
+   "ok     Gegenprobe: Ort, den es nicht gibt, hat keine Lage",
+   "Woche gerechnet in 1.1 s; Werktag je Stunde unterwegs: 0:1 1:5 2:0 3:0 4:0 5:109 6:197 7:240 8:83 9:38 10:45 11:18 12:3 13:42 14:193 15:198 16:159 17:53 18:8 19:9 20:2 21:6 22:3 23:0"
+  ],
+  "zeit": "2026-12-08 23:59"
+ },
+ "node:k3-lieferwagen": {
+  "art": "node",
+  "rc": 1,
+  "dauer": 66,
+  "befehl": "test/k3-lieferwagen.cjs --ohne-gegenproben",
+  "ende": [
+   "Szenen 40, nahe Lieferungen 154, Wagen 103 (fahrend 100, schon stehend 3), kein Platz 18, kein Start 9, Abfahrten 96, Dauer 66 s",
+   "  ✗ L1 jede nahe Lieferung bekommt einen Wagen oder einen Grund – nahe 154, ohne Eintrag 0 (–), kein Start 9, kein Platz 18, mitgenommen 53, Platz im Blick 0; Spieler kommt beim Entladen: L040: wagen; L140: wagen; L106: kein_platz (mindestens ein Wagen steht schon da)",
+   "  ✔ L2 Wagen zur Lieferzeit da – pünktlich 94 von 100 fahrenden (mindestens 90 %); unterwegs verschwunden 0 (–); nach der Grenze noch unterwegs 0 (–); spät angekommen: –",
+   "  ✔ L3 nichts hängt – hängt 0 (–), Belegung falsch 0, „liefer“ am Ende übrig 0, aufgegeben und hält noch einen Platz 0",
+   "  ✔ L4 nie im Bild erscheinen – im Bild erschienen 0 (–), im Bild abgeräumt 0, erschienen außerhalb 110–230 m 0 (–)",
+   "  ✔ L5 parkt vor dem Laden – Lkw-Wagen 15 (mindestens einer), Maße falsch 0 (–), Platz über 60 m: 0 (–), Lkw/Transporter falsch 0 (–)",
+   "  ✔ L6 fern keine Szene – Wagen für ferne Läden 0 (–)",
+   "  ✔ L7 fährt wieder weg – Abfahrten 96 (mit Ziel 96, mindestens 90 %) von 97 Ende des Entladens, außerhalb [bis − 1, bis + 11] min: 0 (–), auf eine Lücke gewartet (> 1 min, höchstens 20 %): 11 (L012 2.4 min; L091 4.3 min; L065 1.3 min; L140 1.1 min …), ohne Auto danach 0; Standzeiten (min) 34; 15; 25; 17 …",
+   "  ✔ L8 Wirtschaft unberührt – 3304072619 = 3304072619 (Wagen 1), 2340294253 = 2340294253 (Wagen 3)",
+   "  ✔ L9 Gleichlauf – 1010741767 = 1010741767 (Wagen 1)",
+   "  ✔ L10 kein Zusammenstoß – Überlappung mit stehendem Wagen 0 Runden, Zusammenstöße mit fahrendem Wagen 0",
+   "ERGEBNIS: 9 von 10 Prüfungen, Gegenproben 0 von 0 (Datei src/k3/lieferwagen.js)"
+  ],
+  "zeit": "2026-12-09 00:00"
+ },
+ "node:k3-mietshaus": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 17,
+  "befehl": "test/k3-mietshaus.cjs --ohne-gegenproben",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-mietshaus.cjs --ohne-gegenproben",
+   "# Ordner /tmp/pruefstand-mh/node/k3-mietshaus",
+   "=== Prüfung Immobilien A5b: Mietshaus (test/k3-mietshaus.cjs) ===",
+   "  ✔ M1 Daten – 22 Mietshäuser; M2 (10 Bewohner): Miete 2850 DM im Monat, Preis 410400 DM",
+   "  ✔ M2 Kaufen – M2 für 410400 DM, auch mit Schwarzgeld (A12b)",
+   "  ✔ M3 Miete – 65 Tage: jeder Topf außer Spieler, Topf der Bewohner und Mietfach an jedem Tag gleich; Mietfach 5700 DM (2 Monatsmieten), Abfluss nach auswärts um ebenso viel kleiner",
+   "  ✔ M4 Abholen – Mietfach ganz in die Tasche, wie es liegt; nur am eigenen Haus, bis 5 m, zu Fuß",
+   "  ✔ M5 Verkaufen – Verkauf 60 % zurück (Schwarz-Anteil schwarz ins Bargeld, Rest aufs Konto), nur mit leerem Mietfach; danach Miete wieder nach auswärts",
+   "  ✔ M6 Langlauf – 3 Monate: M1 15048 DM Miete; M2 (Haushalt ohne Geld im ersten Monat) 0 DM",
+   "  ✔ M7 Lücken nach dem zweiten Prüfer – Ablehnungen buchen nichts, Erlös aus dem Topf der Bewohner, Kürzung; knappe Haushalte zahlen, was sie haben, Miete zuerst",
+   "ERGEBNIS: 7 von 7 Prüfungen"
+  ],
+  "zeit": "2026-12-09 00:00"
+ },
+ "node:k3-mitfahren": {
+  "art": "node",
+  "rc": 1,
+  "dauer": 21,
+  "befehl": "test/k3-mitfahren.cjs --ohne-gegenproben",
+  "ende": [
+   "fatal: invalid object name 'a993412'.",
+   "  ✔ M1 Einsteigen – 3,9 m ja / 4,1 m nein, im Auto nein, anderer Halt nein, zweimal nein, fahrender Bus nein (Szene {\"t_an\":137254.25834772852,\"plan\":136981.25834772852})",
+   "  ✔ M2 Fahrschein – Schein entwertet ohne Geld; beim Fahrer 320 Pf; 3,19 DM nein; schwarz zuerst 200 + 120; schwarz nichts; Geld-Prüfung 0",
+   "  ✔ M3 Mitfahren – Fahrt {\"halte\":[\"L1-H04\",\"L1-H05\"],\"fuhr\":4545,\"max_d\":0,\"ende\":{\"fahrt\":1,\"grund\":\"endhalt\",\"halt\":\"L1-H06\",\"bus\":\"L1#4\"},\"schritte\":5908}; Tag 0 Bahnhof ok",
+   "  ✔ M4 Aussteigen – nur stehend; 1,5 m neben dem Schild auf der Gehwegseite; ohne Fahrt nein",
+   "  ✔ M5 Endstation, Feierabend – Endhalt L1-H06 (nicht vorher); Feierabend {\"fahrt\":1,\"grund\":\"feierabend\",\"halt\":\"L1-H03\",\"bus\":\"L1#5\"}; steht um 23 Uhr {\"seit\":\"23.0008\",\"fahrt\":1,\"grund\":\"feierabend\",\"halt\":\"L1-H04\",\"bus\":\"L1#3\"}; Einsteigen 22:58 mit Abfahrt danach und 23:00 nein; nie im Bus außer Dienst",
+   "  ✔ M6 Vorspulen – Ziele bis Endhalt; rückwärts/hinter Endhalt/andere Linie/Fahndung nein; Uhr = eigener Plan (stehend ±2 Spielsekunden, fahrend ±3 echte s) [{\"soll\":126306.01773070484,\"ist\":126307.01773070483,\"andere\":0,\"vorher\":null},{\"soll\":133156.79586228565,\"ist\":133207.6724553214}]; Betriebsschluss 91×, nie zu Unrecht",
+   "  ✔ M7 Kontrolle – Langlauf {\"fahrten\":459,\"n_ab\":2203,\"n_k\":91,\"rate\":0.0413,\"betriebsschluss\":91,\"schwarz_fahrten\":183,\"mehrfach\":3}; mit Schein nie Geld; schwarz einmal 60 DM; ohne Geld Personalien, raus am nächsten Halt (echt und beim Vorspulen)",
+   "  ✔ M8 Schwarzfahren lohnt nicht – Erwartung über 3 Abschnitte 7.13 DM > 3,20 DM",
+   "  ✔ M9 Bus weg – Sprung räumt den Bus → Fahrt endet „verloren“, keine Fahrt ohne Bus; Langlauf ohne verlorene Fahrt",
+   "  ✗ M10 Gleichlauf, unberührt – src/k3/oepnv.js geändert | src/k3/geld.js geändert | src/k3/fahren.js geändert | src/k3/fuss.js geändert | src/k3/fundament.js geändert | tools/welt_motor.html geändert",
+   "ERGEBNIS: 9 von 10 Prüfungen"
+  ],
+  "zeit": "2026-12-09 00:00"
+ },
+ "node:k3-nahkampf": {
+  "art": "node",
+  "rc": 1,
+  "dauer": 30,
+  "befehl": "test/k3-nahkampf.cjs --ohne-gegenproben",
+  "ende": [
+   "  ✔ K3 Takt und Sperren – Takt je Waffe auf die Runde genau (9, 9, 18, 6, 15 Runden), auch nach Luftschlag; 6 Sperren (Krankenhaus, Gewahrsam, drinnen, Fahrgast, im Auto, im Liegen): Schlag und Aufheben abgelehnt, nichts geändert, danach Treffer",
+   "  ✔ K4 Treffer und Haltung – Schaden je Waffe an Leben 100 und 40 (10 Fälle), nie unter 0; Beförderung und Erinnerung −60 genau einmal; Haltung nach Profil (12 + 12 + 12 feste, 300 gemischte), Alte nie; Flucht weg vom Spieler, Gegner bleibt stehen",
+   "  ✔ K5 Umstoßen – nur der Baseballschläger stößt um; genau 60 Runden Tempo 0 am Ort, kein Gegenschlag aus dem Liegen, danach sofort; zweiter Treffer am Boden zählt und verlängert; danach Flucht",
+   "  ✔ K6 Umgehauen – Faust: umgehauen genau am 13. Treffer; Schlagwaffe: genau 600 Runden am Ort, dann Leben 30 und Flucht, geht wieder; Stichwaffe: schwer verletzt, bleibt liegen bis aus der Blase; Schlag auf Umgehauene ist ein Luftschlag; Ereignis Feld für Feld",
+   "  ✔ K7 Gegner – Gegenschlag 8 Punkte nach genau 1 s und jede weitere Sekunde (Ober- und Untergrenze); 1,5 m genau und beidseitig; Wand; lässt ab nach genau 20 s ab dem letzten Treffer und geht weiter; flieht bei Leben 30, bei 31 nicht; Gewahrsam, drinnen, Fahrgast, Auto; Tod des Spielers",
+   "  ✔ K8 Geldbörse – 280 Umgehauene an drei Orten: Anteil Börsen 0,5; Betrag in den Grenzen von arm, einfach, wohlhabend; Haushalt −, Börse +; höchstens der Topf; leer bis Tagesende (auch nach Raub), am nächsten Tag wieder; ohne NPC II oder Geld keine",
+   "  ✔ K9 Aufheben und Zurück – Aufheben bis genau 2 m (2,05 m nicht), wird Schwarzgeld, Ereignis; nicht aufgehoben: beim Aufstehen (auf die Runde) und beim Verschwinden zurück in den Haushalt; von zwei Börsen die nähere; Bilanz 0",
+   "fatal: invalid object name 'f9005ac'.",
+   "  ✗ K10 Zustände, Gleichlauf, Langlauf – abgebrochen · FEHLER: ABBRUCH Error: Command failed: git show f9005ac:src/k3/npc.js fatal: invalid object name 'f9005ac'.",
+   "  ✔ K11 Befunde des zweiten Prüfers (Lauf 4) – Gegner rückt bis zur Entfernung des Treffers nach (1,58/1,63 m, danach 1,5 m); lässt ab über 10 m; auf der Fahrbahn Flucht (Schwere 2); schwer Verletzte nach genau 60 s abgeholt, 3 Spieltage nicht unterwegs; Liegende reden nicht (4 Aufrufe, nichts geändert); Plausch endet; keine Börse durch die Wand; Liegende und Kämpfende bleiben am Ort (4 Lagen); 25 Felder im Zustand; Hand nach Festnahme; eigene Töpfe; leer bis an Tag 2; Schwarzgeld-Haushalt; leerer Haushalt; Sperre vor Takt; Haltung einmal, Grund, Freunde; Benannte aus den Daten; Felder der Ereignisse; ohne Inventar; Angst zählt; Halt nach dem Kampf",
+   "Gemessen: Jähzorn 60 / Angst 40: 61 % wehren sich (Soll 60 %) · Börsen: 139 von 280 Umgehauenen; mittlerer Betrag arm 21 DM (23), einfach 72 DM (104), wohlhabend 151 DM (12) · Langlauf 6 echte Minuten am Markt: 108 Treffer, 0 Luftschläge, umgehauen 10, schwer verletzt 8, Börsen 6 (aufgehoben 6, zurück 0), wehrt sich 4 / flieht 13, Gegenschläge 26, Tode des Spielers 2, Geld aus dem Nichts 0 · bis umgehauen: faust 13 Treffer / 3,6 s (Alte 5), schlagring 10 Treffer / 2,7 s (Alte 4), baseball 5 Treffer / 2,4 s (Alte 2), messer 10 Treffer / 2,7 s (Alte 4), machete 4 Treffer / 1,5 s (Alte 2) · Faustkampf gegen einen, der sich wehrt: kostet den Spieler 16 Punkte (der Gegner flieht ab Leben 30) · Jähzorn 30 / Angst 30: 44 % wehren sich (Soll 50 %)",
+   "ERGEBNIS: 10 von 11 Prüfungen"
+  ],
+  "zeit": "2026-12-09 00:01"
+ },
+ "node:k3-nebenspur": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 263,
+  "befehl": "test/k3-nebenspur.cjs --ohne-gegenproben",
+  "ende": [
+   "  ✔ N5 Langlauf Wallring (Zufallsverkehr, ein Drittel lange Wagen) – 6 Richtungen des Wallrings, 10 Spielminuten je Saat, Nachbarn mit langem Wagen nah 36663-mal · saat 301: längstes Stehen 36.5 s (ohne Regel 37.8), 0 Berührungen (ohne Regel 41), Kern derselben Richtung 0 (ohne Regel 41; Gegenrichtung 0, sonst 0 – nicht Teil von B1f, Befund B1g), durch 847 / 829 (102 %) · saat 302: längstes Stehen 40.0 s (ohne Regel 40.9), 0 Berührungen (ohne Regel 36), Kern derselben Richtung 0 (ohne Regel 36; Gegenrichtung 7, sonst 0 – nicht Teil von B1f, Befund B1g), durch 829 / 863 (96 %) · saat 303: längstes Stehen 38.4 s (ohne Regel 37.5), 0 Berührungen (ohne Regel 64), Kern derselben Richtung 0 (ohne Regel 64; Gegenrichtung 9, sonst 0 – nicht Teil von B1f, Befund B1g), durch 810 / 851 (95 %)",
+   "  ✔ N6 Stand der Dateien – verkehr.js markiert (AUSBAU-B B1f, NB); fahren.js, Motor, Hauptspieldatei unverändert",
+   "  ✔ N7 Spät gesehen: Start 15 m vor der Engstelle – 71 von 74 Engstellen, Start 15 m davor: 0 Berührungen, Kern 0, 0-mal steht einer im Bogen davor",
+   "  ✔ N8 Sanft: wer nachgibt, bremst komfortabel – 61 Engstellen, Start 40 m davor: stärkste Verzögerung 3.25 m/s²; am nächsten an der Grenze (höchstens 3.5 oder der andere + 0.5): Richtung 149 12/2.1 m, Wagen 2: 3.25 m/s², der andere 2.06 · 58-mal bremst einer stärker als ohne Regel (Fall nicht leer)",
+   "  ✔ N9 Anfahren aus dem Stand neben einem langen Wagen – 97 Fälle (langer Wagen mit 3 m/s, 12 m vor der Engstelle; der andere steht 1/3/5 m hinter dessen Nase): 0 Berührungen, Kern 0 · ohne Regel 14 Fälle mit Berührung",
+   "  ✔ N10 Gleiche Lage: genau einer gibt nach – 9 Fälle gleicher Lage (5 m vor der Engstelle, gleich lang), 3 mit Nr. 1 0.5 m hinten: 0-mal nicht genau der Zweite",
+   "  ✔ N11 Langer Wagen steht in der Engstelle – 65 Fälle: 0 Berührungen, Kern 0 · ohne Regel 62 Fälle mit Berührung",
+   "  ✔ N12 Spurwechsel neben einen langen Wagen – 36 Fälle, 36-mal hat der kurze Wagen die Spur gewechselt (mindestens die Hälfte): 0 Berührungen, Kern 0 · ohne Regel 0 Fälle mit Berührung",
+   "  ✔ N13 Bus (Kern-Wagen) statt Sattelzug – 18 Fälle wie N1, der lange Wagen mit typ „bus“: 0 Berührungen, Kern 0 · ohne Regel 12 mit Berührung",
+   "  ✔ N14 Beide stehen nebeneinander: einer fährt (Regel 8) – 48 Fälle (12/4,4 m, beide stehen ohne Berührung, 60 s): 0-mal kommt einer nicht 10 m weiter · Schritte mit Berührung 57 (ohne Regel 346, höchstens so viele)",
+   "  ✔ N15 Langer Wagen wartet vor dem Knick und fährt an: der Nachbar hält nicht in seinem Weg (B1h) – 633 Fälle (mindestens 60): 0 Berührungen, Kern 0, 0 kommen nicht 10 m weiter · ohne Regel 171 Fälle mit Berührung",
+   "ERGEBNIS: 15 von 15 Prüfungen"
+  ],
+  "zeit": "2026-12-09 00:05"
+ },
+ "node:k3-npc": {
+  "art": "node",
+  "rc": 1,
+  "dauer": 28,
+  "befehl": "test/k3-npc.cjs --ohne-gegenproben",
+  "ende": [
+   "    Langlauf: 5 Stellen × 3 Uhrzeiten, 334 Ereignisse ausgewertet (61 Fälle auf einer Grenze übersprungen); Reaktionen: {\"ueberfall_laden:melden\":30,\"ueberfall_laden:fliehen\":50,\"streit:gaffen\":27,\"streit:einmischen\":32,\"streit:fliehen\":17,\"gefahr:schauen\":97,\"gefahr:ignorieren\":21,\"gefahr:fliehen\":92,\"gefahr:beschaeftigt\":6,\"gefahr:gaffen\":20,\"panik:beschaeftigt\":159,\"geld_ueberfall_spieler:beschaeftigt\":7,\"streit:schauen\":31,\"ueberfall_laden:ignorieren\":5,\"panik:schauen\":10,\"streit:beschaeftigt\":19,\"geld_ueberfall_spieler:einmischen\":3,\"geld_ueberfall_spieler:ignorieren\":7,\"ueberfall_laden:schauen\":18,\"streit:ignorieren\":59,\"geld_ueberfall_spieler:fliehen\":12,\"geld_ueberfall_spieler:melden\":8,\"ueberfall_laden:gaffen\":12,\"panik:fliehen\":12,\"geld_ueberfall_spieler:schauen\":9,\"schutzgeld_gefordert:ignorieren\":2,\"panik:ignorieren\":4,\"geld_ueberfall_spieler:gaffen\":4,\"panik:gaffen\":2,\"schutzgeld_abgeholt:ignorieren\":1,\"schutzgeld_gefordert:gaffen\":1,\"schutzgeld_abgeholt:beschaeftigt\":2,\"schutzgeld_gefordert:melden\":1,\"ueberfall_laden:einmischen\":1,\"schutzgeld_abgeholt:gaffen\":1}",
+   "  ✔ N1 nur wer wahrnehmen kann – 334 Ereignisse, je Läufer nachgerechnet (Abstand, Blickfeld ±100°, Wand, Nacht): reagiert ohne wahrnehmen zu können 0, konnte wahrnehmen, fehlt beim Kern 0; davon gleich nach der ersten Füllung 15 Stellen",
+   "  ✔ N2 Wände – 60 Häuser: hinter dem Haus nie gesehen, gehört nur bis zur halben Weite; freie Sicht 12 m gesehen, hinter sich nicht, nachts × 0.6",
+   "  ✔ N3 Reaktion je Typ – ängstlich/gesetzestreu beim Überfall: fliehen 58, melden 23, ignorieren 3, schauen 13, gaffen 3, einmischen 0 · jähzornig/mutig: melden 25, gaffen 17, schauen 21, einmischen 8, fliehen 24, ignorieren 5 · alt beim Streit: gaffen 45, schauen 22, ignorieren 28, fliehen 4 · Streit (Langlauf, ≥ 3 Sehende): mindestens einer mischt sich ein in 89 % von 453, im Mittel 4.3 Sehende (Philpot 2019: 91 %)",
+   "  ✗ N4 Bewegung – fliehen schnell genug 100 % von 15010, weiter weg nach 4 s 98 % von 175 · gaffen/schauen steht 100 % von 63761, Blick zum Ort 100 % von 63761 · Polizei rufen weiter weg nach 10 s 95 % von 39 · einmischen kommt heran 83 % von 30 · Flucht an einer offenen Tür (Laden) hinein 37 % von 150, an einer verschlossenen 0 von 150, am Ort selbst 0 von 60 · im Langlauf durch eine Tür geflohen 1, davon in ein Haus ohne offenen Laden oder näher als 10 m am Ort 1 · Sprünge beim Umdrehen 0",
+   "  ✔ N5 Rückkehr – 60 s nach dem letzten Ereignis noch in einer Reaktion oder mit fremdem Tempo: 0 · länger als 45 s gestanden: 0 · Dauer je Reaktion wie im Bauzettel (421 von selbst beendet): Abweichungen 0",
+   "  ✔ N6 Zeugen – Ort der Ladenereignisse vor der Tür: Fehler 0 · Zeugenliste = Wahrnehmende: Abweichungen 0 · Beschreibung nur gesehen und ≤ 25 m: Fehler 0 · „zeuge_will_melden“ je „Polizei rufen“: Fehler 0 · Zeugen bei Streit/Gefahr/Panik 0",
+   "  ✔ N7 Panik endet – Panik aus Ereignissen unter Schwere 2: 0 · Panik doppelt je Fliehendem 0, aus Panik 0, Reaktionen in den letzten 60 s ohne Ereignis 0 · Rang (nur ein stärkeres Ereignis unterbricht): Fehler 0",
+   "  ✔ N8 Auto – 50.4 km/h auf ihn zu: weicht bei 14.5 m aus (ausweichen, seitlich 0.60 → 2.12 m von der Bahn) · von hinten (nur gehört): bei 11.2 m · Gaffer weicht aus: ja · vorbei in 4 m, 2 m/s, zu Fuß, wegfahrend, Sprung 28 m, Sprung 3 m (12 → 9 m vor ihm): nichts, nichts, nichts, nichts, nichts, nichts",
+   "  ✔ N9 Läufer unberührt – 120 s ohne Ereignis: 49 Läufer mit Kern = ohne: true; src/k3/fuss.js unverändert: true; auf einem Übergang stillgestanden (Langlauf): 0",
+   "  ✔ N10 Gleichlauf und Daten – Probelauf zweimal: 3892611183 = 3892611183 (44 Reaktionen, 5 Zeugen) · Gruppen je Gegend wie die Belegung, größte Abweichung 1.6 pp · alt: Angst +15.1, Parkleute (Mann) 40.2 · npc-daten.json frisch",
+   "ERGEBNIS: 9 von 10 Prüfungen"
+  ],
+  "zeit": "2026-12-09 00:01"
+ },
+ "node:k3-npc2": {
+  "art": "node",
+  "rc": 1,
+  "dauer": 17,
+  "befehl": "test/k3-npc2.cjs --ohne-gegenproben",
+  "ende": [
+   "  ✔ B1 Beförderung – 3 Zeugen → 3 Beförderte, ohne Kontakt keiner (105 Läufer), 4 geprüft (Wohnung bis 300 m, Vorbild aus dem Viertel, Plan lückenlos, ab morgen, Profil gleich); Obergrenze 3 von 5, Tag 0 ab Tag 1",
+   "  ✔ B2 Erinnerung – 3 Zeugen des Überfalls (erkennt −30, sonst 0), nach 7 Tagen halb (-40 → -20.0), Spieler als Opfer: 4 Zeugen ohne Änderung; bedroht −40, beraubt −60, Grenze −100, freundlich +5 einmal am Tag, bestochen +10, abgelehnt −10; Freunde halb (7), deren Freunde 0 (28)",
+   "  ✔ B3 Gerüchte – Überfall mit 3 Sehenden → 18 in Altstadt, sonst 0; Streit und Spieler als Opfer: 0; am nächsten Tag in 2 Viertel weitergetragen (3 Träger), 7 Tage später 0.50 des Werts; höchstens 8.2",
+   "  ✔ B4 Ansprechen – bis 3 m (3,5 m und 5 m: zu_weit); mag +50: freundlich 72 %, knapp 28 %; mag −60 ängstlich: abweisend 56 %, ausweichen 24 %, knapp 20 %; steht 4.00 s, Blick ±0°, danach altes Tempo",
+   "  ✔ B5 Bedrohen und Berauben – ängstlich: nachgeben 62 %, fliehen 23 %, melden 12 %, wehren 2 %; mutig, jähzornig (Geld her): wehren 61 %, nachgeben 28 %, fliehen 5 %, melden 6 %; alt wehrt sich 0×; eingeschüchtert schweigt 7 Tage ({\"a\":\"nachgeben\",\"s6\":true,\"s8\":false,\"wm\":0,\"vorher\":false}); wehren/fliehen/melden → NPC I, Meldung; Raub: 3 Zeugen, Opfer nicht darunter",
+   "  ✔ B6 Geld – 327 Raube (je Schicht des Hauses {\"einfach\":224,\"wohlhabend\":11,\"arm\":92}; leeres Haus mit 3 DM), Beute im Rahmen und genau vom Haus der Wohnung als Schwarzgeld; Bestechen 218× genommen, 82× abgelehnt – genau nach der Schwelle, Geld nur bei „nimmt“; ohne Geld nichts (1); Geld-Prüfung 0",
+   "  ✔ B7 Plaudern – 2 × 300 s am Markt: im Mittel 3.0 % der Läufer plaudern (Ziel 2–6 %), 148 Starts (je Läufer gezählt), Dauer 8.0–19.5 s, danach altes Tempo; „Gefahr“ beendet es, keiner bleibt stehen; nie auf einem Übergang",
+   "  ✗ B8 Benannte sichtbar – 240 s am Grün G:38, 15 Uhr: 15 Auftritte Benannter, höchstens 5 zugleich; jeder laut Plan zu Fuß/draußen und nah am Ort des Plans, ungesehen erschienen, nach Ende des Abschnitts ab; nie doppelt; Profil beim zweiten Auftritt gleich · FEHLER P2327 erscheint, Plan: zuhause · P2191 erscheint, Plan: zuhause",
+   "  ✔ B9 Freunde – 300 Benannte: im Mittel 5.6, höchstens 9 Freunde, beidseitig, nur gleiche Arbeit/Kneipe/Wohnung; Freund in 12.6 m mischt sich ein, ein alter oder 40 m entfernter nicht",
+   "  ✔ B10 Gleichlauf und unberührt – Probelauf zweimal 3221303586 = 3221303586 (17 befördert, 4× geplaudert); ohne Plaudern/Benannte und ohne Kontakt: 49 Läufer wie ohne Kern; fuss.js, leute.js unverändert; npc2-daten.json frisch",
+   "  ✔ B11 Benannte voll: Schweigen als Zahl – Tag 0: 8 gaben nicht nach, 1 gab nach, 1 nahm 100 DM, 1 lehnte 5 DM ab; Tag 9: 8 gaben nicht nach, 1 gab nach, 1 nahm 100 DM, 1 lehnte 5 DM ab; schweigen 7 bzw. 14 Spieltage (je 0,1 Tag davor ja, danach nein), gefragt über den Haken von NPC I und über die Nummer; Grenze 1 Platz: Benannter und Namenloser schweigen; ohne Akte: Schwelle nach Schwere (Überfall 128–192, Raub 88–132, Bedrohung 48–72 DM bei Gesetz 100), Zahl nur an dieser Nummer (über 400 fremde geprüft), keine Akte, genau bis zum Ablauf, Eintrag über Tageswechsel 10 und 23 gehalten und am 24. gelöscht, längere Frist gilt, nach Beförderung in der Akte",
+   "ERGEBNIS: 10 von 11 Prüfungen"
+  ],
+  "zeit": "2026-12-09 00:01"
+ },
+ "node:k3-oepnv": {
+  "art": "node",
+  "rc": 1,
+  "dauer": 19,
+  "befehl": "test/k3-oepnv.cjs --ohne-gegenproben",
+  "ende": [
+   "fatal: invalid object name 'fe30aff'.",
+   "  ✔ O1 Daten (Halte, Wege) – 3 Linien, 26 Halte, 26 Abschnitte – Wege = Wegsuche (Richtungen, Art der Bögen), lückenlos, ohne Wohnstraßen",
+   "  ✔ O2 Fahrplan im Takt – L1: Umlauf 420 Spielmin (7 Busse), Fahrzeit roh 765 echte s · L2: Umlauf 300 Spielmin (5 Busse), Fahrzeit roh 562 echte s · L3: Umlauf 420 Spielmin (7 Busse), Fahrzeit roh 774 echte s",
+   "  ✔ O3 fern auf dem Weg – 18240 Lagen auf dem Weg, vorwärts; 2152 am Halt; Verspätung nur am Endhalt kleiner, um den Puffer (4-mal nachgerechnet; noch spät: 2)",
+   "  ✔ O4 nie im Blick erscheinen – erschienen 49, im Blick 0 , unter 110 m 0 , im Blick verschwunden 0 ; Tag 0 8 Uhr 19 im Dienst (2 nah); 3 Uhr 0/0; fern im Verkehr 0",
+   "  ✔ O5 hält an jedem Halt – Halte 27, übersprungen 0 , zu kurz 0 , vor Plan 0  (eigener Plan 24-mal), falsche Spur 0  (Szene L1-H03: Spur 1, rollt 0.04 m), bus_haelt 26 (ohne Bus 0), bus_faehrt 27 (nicht am Halt 0), abseits der Linie 0 ",
+   "  ✔ O6 Verspätung – zurück in den Fahrplan: 36 Busse, Verspätung Median 2 / 90 % 23 echte s; fern weit vom Wagen 0 ",
+   "  ✔ O7 aufräumen – Feierabend im Blick: fährt leer weiter nach 8 s; Reste 0  (Plätze an Ecken und Halten geprüft 1232), doppelt 0, Kern nah ohne Wagen 0 , Kern fern mit Wagen 0, nachts im Dienst 0",
+   "  ✔ O8 Fahrschein – 2,9 m ja / 3,1 m nein, ohne Automat nein, 3,19 DM nein, 3,20 DM ja, schwarz zuerst (2,00 + 1,20), genau 320 Pf an kasse:oepnv, Geld-Prüfung 0",
+   "  ✔ O9 Verkehr – Zusammenstöße mit Bus 0 (alle 0, mit Lkw des Verkehrs 0) , auf Wohnstraße/Gasse 0 , festgefahren entfernt 0 , längstes Warten außerhalb der Halte 64 s",
+   "  ✗ O10 Gleichlauf, unberührt – src/k3/fahren.js geändert | src/k3/fuss.js geändert | src/k3/geld.js geändert | src/k3/fundament.js geändert | tools/welt_motor.html geändert",
+   "ERGEBNIS: 9 von 10 Prüfungen"
+  ],
+  "zeit": "2026-12-09 00:02"
+ },
+ "node:k3-pleiten-messung": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 58,
+  "befehl": "test/k3-pleiten-messung.cjs",
+  "ende": [
+   "ohne Spieler: Läden mit Pleite (Laden × Zahl): L030×2 L063×1 L077×2 L130×2 L133×2 L135×1 L136×2 L137×2 L138×2 L140×1 L147×2 L150×2 L152×1 L153×1 L156×3 L172×1 L173×1 L179×1 L196×1 L214×1 L257×2 L265×2 L266×1 L267×1 L288×3 L289×1 L294×2 L301×1 L308×2 L312×2 L316×3 L318×1 L335×2 L342×1",
+   "ohne Spieler: nach Art (Läden mit Pleite / Läden der Art): kiosk 9/33, kneipe 8/43, imbiss 5/27, blumen 4/9, reisebuero 4/4, troedel 2/11, cafe 1/12, optiker 1/4",
+   "",
+   "Not-Tage bis zur Pleite: 30   (31 s)",
+   "mit Spieler : Pleiten je Monat 0 0 0 4 7 4 6 3 5 9 6 3 · Neueröffnungen 0 0 0 3 8 4 6 1 7 6 6 5 · leer am Monatsende 0 0 0 1 0 0 0 2 0 3 3 1",
+   "mit Spieler : 47 Pleiten auf 305 Läden in 12 Monaten = 15.4 %; Läden mit Pleite 32, davon mehrfach 12; höchstens 25 Läden zugleich in Not; Geldmenge 48.2 → 51.0 Mio. DM; Geldfehler 0; Überfälle 360, Opfer-Läden pleite 0 von 10, eigener Betrieb L101 nicht pleite",
+   "mit Spieler : Läden mit Pleite (Laden × Zahl): L030×2 L063×1 L077×1 L130×1 L133×2 L135×1 L136×2 L137×2 L138×1 L140×1 L147×1 L150×1 L152×1 L153×1 L156×3 L172×1 L173×1 L179×1 L196×1 L214×1 L257×2 L265×2 L266×1 L267×1 L288×3 L294×2 L308×1 L312×2 L316×3 L318×1 L335×2 L342×1",
+   "mit Spieler : nach Art (Läden mit Pleite / Läden der Art): kiosk 8/33, kneipe 8/43, imbiss 5/27, blumen 4/9, reisebuero 4/4, troedel 2/11, cafe 1/12",
+   "ohne Spieler: Pleiten je Monat 0 0 0 4 7 4 6 3 5 9 6 3 · Neueröffnungen 0 0 0 3 8 4 6 1 7 6 6 5 · leer am Monatsende 0 0 0 1 0 0 0 2 0 3 3 1",
+   "ohne Spieler: 47 Pleiten auf 305 Läden in 12 Monaten = 15.4 %; Läden mit Pleite 32, davon mehrfach 12; höchstens 23 Läden zugleich in Not; Geldmenge 47.9 → 50.8 Mio. DM; Geldfehler 0",
+   "ohne Spieler: Läden mit Pleite (Laden × Zahl): L030×2 L063×1 L077×1 L130×1 L133×2 L135×1 L136×2 L137×2 L138×1 L140×1 L147×1 L150×1 L152×1 L153×1 L156×3 L172×1 L173×1 L179×1 L196×1 L214×1 L257×2 L265×2 L266×1 L267×1 L288×3 L294×2 L308×1 L312×2 L316×3 L318×1 L335×2 L342×1",
+   "ohne Spieler: nach Art (Läden mit Pleite / Läden der Art): kiosk 8/33, kneipe 8/43, imbiss 5/27, blumen 4/9, reisebuero 4/4, troedel 2/11, cafe 1/12"
+  ],
+  "zeit": "2026-12-09 00:03"
+ },
+ "node:k3-polizei": {
+  "art": "node",
+  "rc": 1,
+  "dauer": 7,
+  "befehl": "test/k3-polizei.cjs --ohne-gegenproben",
+  "ende": [
+   "  pid: 2381,",
+   "  stdout: Buffer(0) [Uint8Array] [],",
+   "  stderr: Buffer(38) [Uint8Array] [",
+   "    102, 97, 116,  97, 108,  58,  32, 105, 110,",
+   "    118, 97, 108, 105, 100,  32, 111,  98, 106,",
+   "    101, 99, 116,  32, 110,  97, 109, 101,  32,",
+   "     39, 55,  51,  56,  50, 100,  54,  54,  39,",
+   "     46, 10",
+   "  ]",
+   "}",
+   "",
+   "Node.js v22.23.5"
+  ],
+  "zeit": "2026-12-09 00:03"
+ },
+ "node:k3-polizei2": {
+  "art": "node",
+  "rc": 1,
+  "dauer": 4,
+  "befehl": "test/k3-polizei2.cjs --ohne-gegenproben",
+  "ende": [
+   "  pid: 2390,",
+   "  stdout: Buffer(0) [Uint8Array] [],",
+   "  stderr: Buffer(38) [Uint8Array] [",
+   "    102, 97, 116,  97, 108, 58,  32, 105, 110,",
+   "    118, 97, 108, 105, 100, 32, 111,  98, 106,",
+   "    101, 99, 116,  32, 110, 97, 109, 101,  32,",
+   "     39, 49,  52,  56, 100, 52,  52,  55,  39,",
+   "     46, 10",
+   "  ]",
+   "}",
+   "",
+   "Node.js v22.23.5"
+  ],
+  "zeit": "2026-12-09 00:03"
+ },
+ "node:k3-polizeiwagen": {
+  "art": "node",
+  "rc": 1,
+  "dauer": 42,
+  "befehl": "test/k3-polizeiwagen.cjs --ohne-gegenproben",
+  "ende": [
+   "  ✔ P5 Weg der Einheit, Einsatzfahrt kommt an – Wagen folgt dem Weg der Einheit; Ankünfte mit Wagen 1 · Wagen auf einen anderen Bogen gelegt (nach 527): die Einheit plant von dort, Weg stimmig",
+   "  ✔ P6 Übergabe fern ohne Sprung – Übergaben fern 3, Sprung ≤ 5 m, fahren weiter",
+   "  ✔ P7 Verschwinden nur außer Sicht – entfernt 3, alle außer Sicht",
+   "  ✔ P8 Ein Wagen je Einheit, keine Waisen – nie zwei Wagen je Einheit, keine Waise außer Sicht · Waise im Blick: hält aus 8.7 m/s nach 15.4 m, ohne Blaulicht, bleibt im Blick, fort nach dem Wegschauen",
+   "  ✔ P9 Stehen und wieder fahren, Versetzen – Verkehr B – Hupen an der Ampel (Bahnhof): versetzt 150 m hinter dich → Wagen, hält aus 4.0 m/s nach 3.5 m (Soll ≤ 8.3, höchstens 2.5 m/s²), steht 60 s, fährt wieder, versetzt mit Wagen, Wagen ohne Einheit fort · Gesamt – Markt (alles zusammen, Messwerte): versetzt 150 m hinter dich → Wagen, hält aus 4.1 m/s nach 3.5 m (Soll ≤ 8.3, höchstens 2.5 m/s²), steht 60 s, fährt wieder, versetzt mit Wagen, Wagen ohne Einheit fort",
+   "  ✔ P10 Zugriff und Festnahme mit Wagen – saat 41: mit Kern 100 s (mit Wagen), ohne Kern nein · saat 42: mit Kern 78 s (mit Wagen), ohne Kern 38 s · saat 43: mit Kern nein (mit Wagen), ohne Kern nein · Ziel hinter dem Wagen (1-mal gewählt): festgenommen, rückwärts 0",
+   "  ✔ P11 Unfall-Meldung: Streife fährt hin (B5b) – Gesamt – Markt (alles zusammen, Messwerte): S1 (nächste nach Fahrzeit) kommt an nach 31.6 Spielminuten, mit Blaulicht 61 s, steht 19.7 Spielminuten · Verkehr B – Hupen an der Ampel (Bahnhof): S2 (nächste nach Fahrzeit) kommt an nach 32.3 Spielminuten, mit Blaulicht 56 s, steht 19.7 Spielminuten · in der Fahndung: S2 (frei) fährt zum Unfall, Einsatz: S1, S3, S4; Ende der Fahndung: unfall · ohne freie Streife wartet die Meldung und wird bedient, sobald eine frei ist; nach 30 Spielminuten verfällt sie",
+   "  ✔ P12 Gleichlauf ohne Wagen, wiederholbar – Ort Teilung – Von Hand: Block 255, nächste Streife 1032 m · 3600 Runden gleich wie ohne Kern · alles im Blick: 3600 Runden mit Fahndung gleich wie ohne Kern (Zugriff 1 Runden, Festnahmen 0) · zwei Läufe mit Fahndung gleich (Prüfsumme 1511669464, Polizeiwagen jetzt 1)",
+   "  ✗ P13 Unberührt: polizei.js, polizei2.js, npc.js, fuss.js, fahren.js, Motor; verkehr.js im Stand – tools/welt_motor.html geändert",
+   "  ✔ P14 Langlauf: keine Stöße, keine Fahrt ohne Freigabe, keine Einheit ohne Spur – keine Stöße mit Polizeiwagen, keine Fahrt ohne Freigabe, keine Einheit ohne Spur (6 Läufe)",
+   "  ✔ P15 Spielstart – saat 71: S4 hat einen Wagen (162 m) · saat 72: S1 hat einen Wagen (151 m) · saat 73: S2 hat einen Wagen (150 m) · Platz besetzt: Einheit wartet 59 s an der Stelle und fährt danach fern weiter · nach dem Freiwerden kommt der Wagen",
+   "ERGEBNIS: 14 von 15 Prüfungen"
+  ],
+  "zeit": "2026-12-09 00:04"
+ },
+ "node:k3-pruefnetz": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 0,
+  "befehl": "test/k3-pruefnetz.cjs",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-pruefnetz.cjs",
+   "# Ordner /tmp/pruefstand-mh/node/k3-pruefnetz"
+  ],
+  "zeit": "2026-12-09 00:04"
+ },
+ "node:k3-rausch": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 31,
+  "befehl": "test/k3-rausch.cjs --ohne-gegenproben",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-rausch.cjs --ohne-gegenproben",
+   "# Ordner /tmp/pruefstand-mh/node/k3-rausch",
+   "=== Prüfung Ware nehmen A10b (test/k3-rausch.cjs) ===",
+   "  ✔ R1 Tasche und Geld – je Sorte genau ein Stück dieser Sorte weniger; ohne Stück und unbekannt nichts; kein Topf ändert sich; geld.pruefe und ware.pruefe 0",
+   "  ✔ R2 Sperren – Gewahrsam und am Steuer gesperrt (Tasche bleibt, kein Rausch, kein Ereignis); danach zu Fuß ja",
+   "  ✔ R3 Rausch und Absturz nach Zeit – je Sorte Rausch-Ende und Absturz-Ende davor, darauf, danach (reine Funktion und Welt, Uhr und Schritte); [Ware 6] ohne Absturz; Nachlegen neu; zwei Sorten; Uhr zurück",
+   "  ✔ R4 Wirkung – je Sorte Rausch und Absturz aus der Tabelle, danach alles 1; drei Sorten multipliziert, heilung addiert",
+   "  ✔ R5 Gewöhnung – 3 gezählte Stücke (je 20 h Abstand, genau) in 7 × 24 h (genau); nur [Ware 1] (Verlangen) und [Ware 7] (Verlangen, Entzug); Grenzen je Sorte; frei genau bei 21 Tagen; zwei Sorten; Zeitsprung; Uhr zurück (mit, ohne Schritt, am selben Tag); Langlauf 30 Spieltage: [Ware 7] täglich bis Tag 10 – abhängig ab Tag 2, 252 Spielstunden Entzug, frei 21 Tage nach dem letzten Stück; jede Woche [Ware 1] in 60 Tagen: 0 Tage abhängig",
+   "  ✔ R6 Nüchternheit mit Sucht – Nichtraucher ohne Ware 1,15, mit Ware in 21 Tagen 1,0 (Grenze genau); Raucher 0,9 × Rausch; Ruhe die kleinere; Sucht unverändert",
+   "  ✔ R7 Ereignisse und Gleichlauf – ein Ereignis je Stück am Spieler (5 m, 60 s, Sorte), keines bei Ablehnung; Prüfsumme gleich und sieht Stück, Zeit, Abhängigkeit",
+   "ERGEBNIS: 7 von 7 Prüfungen"
+  ],
+  "zeit": "2026-12-09 00:04"
+ },
+ "node:k3-rausch-gesamt": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 7,
+  "befehl": "test/k3-rausch-gesamt.cjs --ohne-gegenproben",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-rausch-gesamt.cjs --ohne-gegenproben",
+   "# Ordner /tmp/pruefstand-mh/node/k3-rausch-gesamt",
+   "=== Prüfung Ware nehmen A10b in der Gesamtwelt (test/k3-rausch-gesamt.cjs) ===",
+   "  ✔ GR1 Rausch in der Gesamtwelt – [Ware 5] aus der Tasche der Welt (2→1), Bargeld gleich; Wirkung tempo 1.32, puste 2.7 (mal Raucher 0,9); nach 24 h die Puste der Entwöhnung",
+   "  ✔ GR2 Gewahrsam und Festnahme der Polizei II – Festnahme leert die Tasche (Ware), der Rausch läuft weiter; im Gewahrsam kein Nehmen",
+   "  ✔ GR3 am Steuer, als Fahrgast, drinnen – am Steuer nicht; als Fahrgast in Bus, Bahn, Taxi und im Unterschlupf ja",
+   "  ✔ GR4 Gleichlauf und unberührt – zweimal 319070998, anders mit einem Stück; ohne Handlung alle Töpfe wie ohne Kern",
+   "ERGEBNIS: 4 von 4 Prüfungen"
+  ],
+  "zeit": "2026-12-09 00:04"
+ },
+ "node:k3-rennen": {
+  "art": "node",
+  "rc": 1,
+  "dauer": 23,
+  "befehl": "test/k3-rennen.cjs --ohne-gegenproben",
+  "ende": [
+   "  ✔ R2 Start – 500 DM schwarz zuerst an die Szene (dazu 3 × 500 der Gegner von außerhalb), Countdown 3 s, zweiter Start: laeuft · 14 Uhr: tag · zu Fuß: zu_fuss · fährt 3 m/s: faehrt · 16 m: zu_weit · Fahndung: fahndung · Gewahrsam: gewahrsam · beim Lackierer: drin · Wagen kaputt: kaputt · 5:30 Uhr (letzter Start vor 5): zu_spaet · 499 DM: zu_wenig · abgelehnter Start würfelt nichts · 14 m: gestartet",
+   "  ✔ R3 Strecke – T1: Runde 1456 m, 27 Tore, 41 Stücke · T2: Runde 766 m, 14 Tore, 19 Stücke · T3: Runde 1046 m, 19 Tore, 15 Stücke · 12 Strecken 842–1580 m, ohne vermeidbare Gasse · Sprint 1600 m, Sperre bis zum Ziel · 27 Sprints mit 560–1 600 m: Sperre bis zum Ziel · gleiche Saat: gleiche Strecke",
+   "  ✔ R4 Gegner – 3 Gegner, Spitze 60.0/55.7/47.7 m/s, Kurven ≤ √(7 · Kraft · r), Radius im Kreis richtig, im Ziel nach 86/85/84 s (1456 m)",
+   "  ✔ R5 Tore – Tor 2 vor Tor 1: zählt nicht · Tor bis 12 m · drei Tore der Reihe nach",
+   "  ✔ R6 Sieg und Niederlage – vor den Gegnern im Ziel: Platz 1, +1 000 DM Schwarzgeld · alle Gegner vor ihm im Ziel: aus, Platz 4, nichts · knapp hinter dem ersten Gegner: Platz 2, verloren; im Rennen hinten: Platz 4",
+   "  ✔ R7 Abbruch – 280 m vom nächsten Tor: verfahren · ausgestiegen: ausgestiegen · Wagen kaputt: kaputt · im Countdown gerollt: fehlstart · stehen geblieben: aus, wenn alle Gegner im Ziel sind · 250 m: läuft weiter",
+   "  ✔ R8 Verkehr – Start: 3 ungesehene Wagen fort (von 7 auf der Strecke), Typ-Wagen bleiben (1); 60 s: 0 neu auf der Strecke, 15 daneben · nach dem Rennen keine Sperre",
+   "  ✔ R9 Szene – nachts: 2 Wagen am Treffpunkt (2 freie Plätze bis 40 m) · 50 Fans 7 m neben der Strecke, 20 mit Absperrauto · nachts im Blick: nicht aufgebaut · tags: keins · 6 Uhr im Blick: bleibt · weg: Szene abgebaut, Plätze frei",
+   "  ✔ R10 Gleichlauf – ohne Rennen (Bahnhof, nachts): 1808270649 = ohne Kern · mit Rennen gleich, Gegner und Tor in der Prüfsumme",
+   "  ✔ R11 Langlauf – saat 201: im Ziel, Platz 1, 48 s · saat 202: im Ziel, Platz 1, 51 s · saat 203: im Ziel, Platz 1, 74 s",
+   "  ✗ R12 Unberührt – tools/welt_motor.html geändert",
+   "ERGEBNIS: 11 von 12 Prüfungen"
+  ],
+  "zeit": "2026-12-09 00:05"
+ },
+ "node:k3-schaden": {
+  "art": "node",
+  "rc": 1,
+  "dauer": 42,
+  "befehl": "test/k3-schaden.cjs --ohne-gegenproben",
+  "ende": [
+   "  ✔ S2 Stufen – 59 % beschädigt, 24 % raucht, 0 % kaputt – je einmal gemeldet",
+   "  ✔ S3 Zustand bleibt am Wagen – Wagen A 85.0 % bleibt, B eigener Zustand, geklauter Wagen 100 % · geklauter Unfallwagen behält 85.0 % · Wrack: nicht_klaubar · B6-Wagen gerammt: 85.0 %, keine Fahrerflucht",
+   "  ✔ S4 Unfallwagen bleibt stehen und fährt weiter – (a) steht 35.8 Spielminuten, fährt dann weiter · (b) mit Meldung: steht 120.7 Spielminuten · (c) Rempler: fährt weiter · (d) Folgewagen fährt vorbei · (e) Bus: kein Schaden, fährt weiter",
+   "  ✔ S5 Wrack – Wrack: steht im Blick 125 Spielminuten, außer Sicht (100 m) fort",
+   "  ✔ S6 Angefahren ist eine Tat – saat 251: Tat, 1 Zeugen · saat 252: Tat, 0 Zeugen · saat 253: Tat, 0 Zeugen · Streife 38.0 m → Stufe 1 (4 P.) · Streife 42.0 m → Stufe 0",
+   "  ✔ S7 Fahrerflucht – 45 m weg: Fahrerflucht am Unfallort · 35 m weg: keine · 6 Spielminuten gewartet: keine · Rempler: keine · Streife 30 m: Fahndung mit Auto · Fahrerflucht gesehen: 2 Punkte · Fahrer meldet die Fahrerflucht mit dem Auto · zwei Unfälle an einem Ort (20 m): eine Fahrerflucht · Sprung: keine Fahrerflucht · nach der Festnahme: keine Fahrerflucht · Anfahren und weg: Fahrerflucht",
+   "  ✔ S8 Werkstatt – 40 % → 450 DM, 10 Spielminuten, 100 % · kaputt → 750 DM, danach heil · Samstag 10 Uhr: offen · Samstag 14 Uhr: zu · 35 m weg → zu_weit · geschlossen (19 Uhr) → geschlossen · fährt 2 m/s → faehrt · zu Fuß → zu_fuss · zu wenig Geld → zu_wenig · heil → heil",
+   "  ✔ S9 Gleichlauf – Streife im Verkehr (Bahnhof): 1479776533 = 1479776533 · Markt (alles zusammen, Messwerte): 1745486157 = 1745486157 · mit Unfall gleich, Zustand in der Prüfsumme",
+   "  ✔ S10 Langlauf – 30 Unfälle, keine Überlappung, keiner steht über 120 Spielminuten",
+   "  ✔ S11 Spielstart – Stoß in der ersten Runde zählt (85.0 %)",
+   "  ✗ S12 Unberührt – tools/welt_motor.html geändert",
+   "ERGEBNIS: 11 von 12 Prüfungen"
+  ],
+  "zeit": "2026-12-09 00:05"
+ },
+ "node:k3-schuss": {
+  "art": "node",
+  "rc": 1,
+  "dauer": 60,
+  "befehl": "test/k3-schuss.cjs --ohne-gegenproben",
+  "ende": [
+   "  ✔ S3 Takt – je Waffe auf die Runde genau (9, 18, 3, 27, 18, 3, 42 Runden), auch ins Leere",
+   "  ✔ S4 Ziel und Sperren – Reichweite je Waffe genau und 5 cm darüber; Kegel 10° beidseitig, 10,5° nicht; Wand; der Nähere (beide Reihenfolgen); Umgehauene ja, Tote nicht; 6 Sperren für Schuss, Nachladen und Kauf ohne Spur",
+   "  ✔ S5 Treffer und Schaden – Schaden je Waffe nah; Schrot an den Grenzen (5 / 5,5 / 10 / 12,5 / 15 m, 3 / 4 / 8 m); Trefferanteil nah 1, an der Reichweite 0,5, bei zwei Dritteln 0,75; angeschossen flieht, auch ein Gegner",
+   "  ✔ S6 Tot – Scharfschütze tötet; Ereignis person_tot; liegt genau 60 s am Ort, dann abgeholt; auf Tote kein Ziel; toter Benannter nie mehr unterwegs; Börse bei rund der Hälfte, nie Geld fürs Töten",
+   "  ✔ S7 Ereignisse – schuss (Ort des Spielers, 150 m, Waffe, Ziel, getroffen), schuss_treffer (Opfer, Waffe, Schaden, Leben), kein Nahkampf-Ereignis, ins Leere nur ein Ereignis, abgelehnt nichts, waffe_gekauft (Händler, Waffe, Betrag, Reichweite 0)",
+   "  ✔ S8 Händler – Daten gleich wirtschaft.json; drei Händler: 3 m genau, 3,05 m nicht; Preis, schwarz zuerst; Waffe mit Packung; zweimal abgelehnt; Munition nur mit Waffe; vier Nahkampfwaffen; sieben Preise; ein Pfennig zu wenig ohne Spur (Konto zählt nicht); 10 Öffnungszeiten; Regel gleich der Wirtschaft",
+   "  ✔ S9 Nahkampf und eine Hand – Schlag mit Schusswaffe abgelehnt ohne Spur, Aufheben geht; Faust nach dem Weglegen; alle anderen Systeme mit und ohne Schuss gleich; verletze lehnt falsche Aufrufe ab",
+   "fatal: invalid object name 'f9005ac'.",
+   "  ✗ S10 Zustände, Gleichlauf, Langlauf – abgebrochen · FEHLER: ABBRUCH Error: Command failed: git show f9005ac:src/k3/npc.js fatal: invalid object name 'f9005ac'. ",
+   "  ✔ S11 Befunde des zweiten Prüfers (Lauf 4) – Liegende erschießbar, Tote nicht, Umgestoßene getroffen; Schaden gedeckelt; Tote erzählen nichts; Nachladen nach Wechsel, nach Munitionskauf, ohne Vorrat, beim Nachladen; Takt beim Wechsel; eine Hand beidseitig; kein Kauf durch die Wand; abgelehnte Käufe kosten nichts; Munitionskauf mit Abstand, Sperren, Ereignis; Fenster des Vortags; Trefferchance genau; Kegel nah; Zähler, Zustand, Selbstprüfung; Toter aus der Blase",
+   "Gemessen: pistole auf 10 m: 100 % getroffen (Soll 100 %) · pistole auf 30 m: 52 % getroffen (Soll 50 %) · pistole auf 20 m: 78 % getroffen (Soll 75 %) · kalasch auf 75 m: 52 % getroffen (Soll 50 %) · Börsen: 27 von 60 Toten · Langlauf 4 echte Minuten: 117 Schüsse, 91 Treffer, 33 Tote, 21 abgeholt · Schüsse bis tot (2 m): pistole 4, revolver 3, mp 7, flinte 1, abgesaegt 1, kalasch 4, sniper 1",
+   "ERGEBNIS: 10 von 11 Prüfungen"
+  ],
+  "zeit": "2026-12-09 00:06"
+ },
+ "node:k3-spielstand": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 74,
+  "befehl": "test/k3-spielstand.cjs --ohne-gegenproben",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-spielstand.cjs --ohne-gegenproben",
+   "# Ordner /tmp/pruefstand-mh/node/k3-spielstand",
+   "=== Prüfung Speichern und Laden A11a (test/k3-spielstand.cjs) ===",
+   "  ✔ SP1 Hin und zurück – 16 Teile gleich nach dem Laden (Wohnung W1 mit Fach, Mietshaus M1, Betrieb L007, Labor, Ruf 4, Ware, Fund, Kleinkram, Anstellung L098, Sucht, Rausch); 9 Töpfe des Spielers je sauber und schwarz gleich; alle pruefe() 0",
+   "  ✔ SP2 Speichern nur, wo es geht – Gewahrsam, Auto, Fahrgast (Bus, Bahn, Taxi), gesucht, Schicht, Tagelohn, Musik, Telefon-Auftrag, eigener Stand: nein (auch Entwickler), Uhr bleibt; 5,1 m und fremde Wohnung nein, 5,0 m und drinnen ja; Entwickler ohne Wohnung ja",
+   "  ✔ SP3 Uhr – Speichern rückt die Uhr genau 6 Spielstunden vor, der Spielstand trägt die neue Zeit; Laden stellt die Uhr; Sucht und Rausch danach gleich",
+   "  ✔ SP4 Laden prüft – andere Fassung, andere Saat, Welt mit Besitz, je fehlender Teil, kaputte Werte (Wohnung, Tasche, Pfennig, negativ, Konto schwarz, Fund, Labor, Betrieb), kein Spielstand: nein, Welt unverändert",
+   "  ✔ SP5 Weiter nach dem Laden – nach dem Laden: Labor stellt her, Polizei II kennt den Unterschlupf, Miete kommt ins Mietfach, Anstellung mit Ausgangswert der neuen Welt",
+   "  ✔ SP6 JSON und Geld – JSON hin und zurück gleich; zwei Ladungen gleiche Prüfsumme; Bargeld genau wie gespeichert (Startgeld weg), auch ohne Startgeld; geld.pruefe 0",
+   "ERGEBNIS: 6 von 6 Prüfungen"
+  ],
+  "zeit": "2026-12-09 00:07"
+ },
+ "node:k3-stadtstand": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 135,
+  "befehl": "test/k3-stadtstand.cjs --ohne-gegenproben",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-stadtstand.cjs --ohne-gegenproben",
+   "# Ordner /tmp/pruefstand-mh/node/k3-stadtstand",
+   "=== Prüfung Speichern: Stadt-Zahlen A11b (test/k3-stadtstand.cjs) ===",
+   "  ✔ ST1 Hin und zurück (Gesamtwelt) – Stadt gleich: 8662 Töpfe, 327 Läden (Pleite L007, Überfall L008), 3371 Häuser, 2478 Benannte, 15 Lieferungen, 9 Personen, Gerücht, 1 Tonnen, Flaschen, 1 Händler; Geld der Welt gleich (81384516.30 DM)",
+   "  ✔ ST2 Gleichlauf (Welt ohne Zufall) – A und B 40 Spieltage gleich (8660 Töpfe, Pleite L007 wieder offen, Überfall L008; 63 s)",
+   "  ✔ ST3 Laden prüft die Stadt – 107 verfälschte Stände abgelehnt, Welt jedes Mal unverändert (Spieler-Teil nicht geschrieben)",
+   "  ✔ ST4 Alte Stände und Siegel – Stand ohne Stadt lädt (Stadt frisch, Spieler wie gespeichert); geänderte Stadt → Siegel; kaputter Spieler-Teil → Stadt nicht geschrieben; Siegel deckt die Stadt",
+   "  ✔ ST5 Geld – jeder Topf der Welt (Stadt und Spieler) sauber und schwarz wie in A; Summe gleich; geld.pruefe 0; nichts gewaschen; zwei Ladungen gleiche Prüfsumme",
+   "ERGEBNIS: 5 von 5 Prüfungen"
+  ],
+  "zeit": "2026-12-09 00:08"
+ },
+ "node:k3-strassenbahn": {
+  "art": "node",
+  "rc": 1,
+  "dauer": 22,
+  "befehl": "test/k3-strassenbahn.cjs --ohne-gegenproben",
+  "ende": [
+   "fatal: invalid object name 'eb4998a'.",
+   "  ✔ S1 Daten (Gleis, Halte) – 10 Halte (Ankunft T1-H05,T1-H10), Linie 968/968 m, Haltabstand 190–351 m, Wege nur über das Gleis der Karte (42 Stücke), innere Spur, Ankunft = Spiegel der Abfahrt (4,76 m), Schilder auf dem Gehweg rechts der Fahrtrichtung, Automaten Nordtor/Bahnhof/Endstelle",
+   "  ✔ S2 Fahrplan im Takt – Umlauf 180 Spielmin (6 Wagen), Takt 30 Spielmin an Abfahrten Nordtor/Bahnhof/Endstelle, Gleiswechsel 4 s, Wende 20 s, 5–23 Uhr; Plan nachgerechnet",
+   "  ✔ S3 nur auf dem Gleis – 36714 Lagen im Verkehr, neben dem Gleis 0 ; fern 4320 (Lage = eigener Fahrplan ±1 m: 4320), neben dem Plan 0 ",
+   "  ✔ S4 nie im Blick erscheinen – erschienen 45, im Blick 0 , unter 110 m 0, im Blick verschwunden 0 ; 3 Uhr 0, fern im Verkehr 0",
+   "  ✔ S5 hält an jedem Halt – Halte 72, Reihenfolge falsch 0 , zu kurz 0 , vor Plan 0  (eigener Plan 70-mal)",
+   "  ✔ S6 Gleiswechsel an der Endstelle – Endstelle Nord und Süd: Ankunft → Gegengleis nach 8.0 / 8.0 echten s, ein Wagen, Abfahrt nicht vor Plan; Gegengleis besetzt → wartet 90 s; Autos dahinter → Wechsel nach 8.0 s",
+   "  ✔ S7 Verkehr – Zusammenstöße mit Bahn 0  (Vorfälle 0; zum Vergleich alle Vorfälle im Verkehr 0, davon mit Lkw/Bus 0), nach 45 s Warten herausgenommen 0 , längstes Warten außerhalb der Halte 34 s, doppelt 0, nachts im Dienst 0",
+   "  ✔ S8 Mitfahren – Nordtor → Bahnhof echt mitgefahren (Figur in der Mitte), 1,5 m neben dem Schild ausgestiegen; am Ankunfts-Halt kein Einsteigen; vorgespult bis zur Endstelle (Uhr = eigener Plan ±3 s), dort raus",
+   "  ✔ S9 Fahrschein gemeinsam – Schein vom Bus-Automaten gilt in der Bahn (ein Zähler), Automat der Bahn 2,9 ja / 3,1 nein, ohne Automat nein, 320 Pf an kasse:oepnv, Geld-Prüfung 0",
+   "  ✗ S10 Gleichlauf, unberührt – src/k3/oepnv.js geändert | src/k3/mitfahren.js geändert | src/k3/fahren.js geändert | src/k3/fuss.js geändert | src/k3/geld.js geändert | src/k3/fundament.js geändert | tools/welt_motor.html geändert",
+   "ERGEBNIS: 9 von 10 Prüfungen"
+  ],
+  "zeit": "2026-12-09 00:07"
+ },
+ "node:k3-sucht": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 22,
+  "befehl": "test/k3-sucht.cjs --ohne-gegenproben",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-sucht.cjs --ohne-gegenproben",
+   "# Ordner /tmp/pruefstand-mh/node/k3-sucht",
+   "=== Prüfung Sucht und Nüchternheit A10a (test/k3-sucht.cjs) ===",
+   "  ✔ S4 Stufen nach Zeit – Grenzen 2 h, 4 h, 8 h, 24 h, 3, 10, 21 Tage nach der letzten Kippe: davor, darauf, danach; Start vor 1 Stunde geraucht",
+   "  ✔ S2 Läden – kiosk, spaeti, tankstelle verkaufen (Ware der Wirtschaft); Mangelpreis, leeres Lager; andere Arten nicht; 8,0 m an Tür und Mitte (auch schräg); 40 höchstens; Schwarzgeld zuerst; zu, Pleite, Gewahrsam, Fahrgast, Auto, drinnen, eigener Laden",
+   "  ✔ S3 Rauchen – Start 5 Kippen; eine Kippe 5 Spielminuten; nicht zwei zugleich; Gewahrsam und Fahrgast gesperrt; danach ruhig",
+   "  ✔ S5 Rückfall und Zeitsprung – 30 Tage über die Uhr und über Schritte gleich (Nichtraucher); 1., 2. Kippe bleibt Nichtraucher, 3. in 7 Tagen → Raucher; in der Entwöhnung jede Kippe → Raucher",
+   "  ✔ S6 Wirkung – Ruhe 1 / 0,9 / 0,8 / 0,6, Puste Raucher 0,9, Entwöhnung 0,95, Nichtraucher 1,15",
+   "  ✔ S7 Ereignisse und Gleichlauf – je Kippe ein Ereignis rauchen (5 m, 300 s); Prüfsumme gleich und sieht Kippen und letzte Kippe; Selbstprüfung",
+   "  ✔ S1 Geld stimmt – 8 Tage mit und ohne Kauf: jeder der 8794 Töpfe außer Bargeld, Kassen der Kioske und Markt (verpasste Kaufkraft) gleich; je Kauf der Preis der Wirtschaft vom Bargeld in die Kasse; Langlauf 30 Spieltage (2 000 DM Startgeld, Kauf an der nächsten offenen Stelle mit Lager): Raucher 11.4 Kippen je Tag, 18 Schachteln (3.07 DM je Spieltag), 70-mal keine Kippe zu bekommen; wer ab Tag 2 nicht mehr raucht, ist an Tag 21 Nichtraucher",
+   "ERGEBNIS: 7 von 7 Prüfungen"
+  ],
+  "zeit": "2026-12-09 00:07"
+ },
+ "node:k3-sucht-gesamt": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 6,
+  "befehl": "test/k3-sucht-gesamt.cjs --ohne-gegenproben",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-sucht-gesamt.cjs --ohne-gegenproben",
+   "# Ordner /tmp/pruefstand-mh/node/k3-sucht-gesamt",
+   "=== Prüfung Sucht A10a in der Gesamtwelt (test/k3-sucht-gesamt.cjs) ===",
+   "  ✔ GS1 Sucht in der Gesamtwelt – Schachtel am Kiosk L098: Preis der Wirtschaft vom Bargeld in dessen Kasse, 19 Kippen; nach der Pleite eines Kiosks dort zu",
+   "  ✔ GS2 Gewahrsam der Polizei II – im Gewahrsam der Polizei II weder Rauchen noch Kaufen",
+   "  ✔ GS3 im eigenen Auto und als Fahrgast – im eigenen Auto rauchen, aber nicht kaufen; drinnen nicht kaufen; als Fahrgast in Bus, Bahn, Taxi nicht rauchen",
+   "  ✔ GS4 Gleichlauf und unberührt – zweimal 2872941114; ohne Handlung alle Töpfe wie ohne Kern",
+   "ERGEBNIS: 4 von 4 Prüfungen"
+  ],
+  "zeit": "2026-12-09 00:07"
+ },
+ "node:k3-szenen": {
+  "art": "node",
+  "rc": 1,
+  "dauer": 55,
+  "befehl": "test/k3-szenen.cjs --ohne-gegenproben",
+  "ende": [
+   "fatal: invalid object name '2486a60'.",
+   "fatal: invalid object name '2486a60'.",
+   "fatal: invalid object name '2486a60'.",
+   "fatal: invalid object name '2486a60'.",
+   "fatal: invalid object name '2486a60'.",
+   "fatal: invalid object name '2486a60'.",
+   "fatal: invalid object name '2486a60'.",
+   "fatal: invalid object name '2486a60'.",
+   "fatal: invalid object name '2486a60'.",
+   "  ✗ Z5 Gleichlauf, Zustand, Langlauf – alle Systeme mit Szenen ohne Takt gleich wie ohne; Prüfsumme zweimal gleich; jedes Feld im Zustand; Selbstprüfung; Langlauf 12 echte Minuten; Kerne unverändert · FEHLER: tools/welt_motor.html: nicht im Stand 2486a60 | dist/der-block-karte3.html: nicht im Stand 2486a60",
+   "Gemessen: Arten: 1007 Raube von 2000 Szenen · drei Paare in 300 Wahlen: 90/104/106 · Anlauf 8 m: Zugriff nach 2.7 s · Körperverletzung neben dem Täter: 6-mal unterbrochen, 0-mal weiter · gestört, Schwere des anderen: 2 = 2 · Langlauf 12 echte Minuten: 4 Prügeleien, 2 Raub-Anläufe (1 vollendet, 1 entwischt), 0 ohne Paar · 18 Dateien unverändert",
+   "ERGEBNIS: 4 von 5 Prüfungen"
+  ],
+  "zeit": "2026-12-09 00:08"
+ },
+ "node:k3-taxi": {
+  "art": "node",
+  "rc": 1,
+  "dauer": 20,
+  "befehl": "test/k3-taxi.cjs --ohne-gegenproben",
+  "ende": [
+   "fatal: invalid object name '3f05514'.",
+   "  ✔ T1 Winken – frei in Sicht 80 m kommt ({\"m\":82,\"s\":12.4}), hält am Platz bis 40 m; besetzt nein; 118 m ja / 122 m nein; außer Sicht nein; im Auto nein; Anteil frei {\"taxis\":600,\"frei\":0.602}; nächster freier Platz; zweimal winken/anrufen nein; 50 km/h ohne harte Bremsung; vorbei (Runde 1493 m) nach 400-m-Grenze",
+   "  ✗ T2 Anruf – Platz B5645 nicht der nächste freie an der Zelle (B5644)",
+   "  ✔ T3 Stand – 4 Taxis an 2 Ständen (je 2 Plätze nebeneinander, bis 70 m am Halt, nie im Halteverbot, leer für andere gesperrt); Losfahren nur mit Lücke; 5,1 m nein / 4,9 m ja; nachgerückt nach 10 echten s (nach Vorspulen 0.5 s), im Blick nie",
+   "  ✔ T4 Echt mitfahren – Spieler in der Mitte des Taxis, kein Sprung über 3 m, Ziel {\"id\":\"V0\",\"platz\":\"B1514\",\"eigen_m\":1073} im Viertel, raus auf der Gehwegseite; alle 19 Viertel: Platz im Viertel, nicht an der Kreuzung; unerreichbares Ziel: Taxi bleibt am Stand",
+   "  ✔ T5 Preis – Preis {\"m\":1070,\"soll\":500,\"ist\":500,\"s\":175} = 3 DM + 1,93 DM/km am eigenen Weg; schwarz zuerst; Kasse = Preis; Geld gleich; 21:59/22:00 und 5:59/6:00 beidseitig",
+   "  ✔ T6 Vorspulen – Uhr = eigener Weg ÷ (0,7 × Tempo) ±2 Spielsekunden, Preis nach eigenem Weg, Verkehr geräumt, raus am Ziel: [[\"V7\",902,\"64 Spielmin\",4.7],[\"V14\",1451,\"97 Spielmin\",5.7],[\"T2\",824,\"57 Spielmin\",4.5]]; unterwegs gefahren + Rest; Fahndung 1 nein",
+   "  ✔ T7 Aussteigen unterwegs – schnell nein; langsam ja, zahlt den Zähler {\"m\":799,\"pf\":450,\"abgelehnt_bei\":2.85}; neben dem Taxi; Taxi frei, Zielplatz frei",
+   "  ✔ T8 Fahndung und Sperren – Stufe 2: kein Einsteigen, Winken, Anruf (Grund „fahndung“; ohne Fahndung gehen sie); Stufe 1: einsteigen ja, vorspulen nein; aus Bus/Auto nein; zweimal nein; unter 3,00 DM kein Losfahren",
+   "  ✔ T9 Geld, Plätze, Warten – zu wenig Geld: nichts abgebucht, offen + Ereignis; verloren: Zähler bezahlt; gewunken wartet 60.1 s, am Ziel 20 s; Marken = stehende Taxis",
+   "  ✗ T10 Gleichlauf, unberührt – src/k3/oepnv.js geändert | src/k3/mitfahren.js geändert | src/k3/geld.js geändert | src/k3/fahren.js geändert | src/k3/fuss.js geändert | src/k3/fundament.js geändert | tools/welt_motor.html geändert",
+   "ERGEBNIS: 8 von 10 Prüfungen"
+  ],
+  "zeit": "2026-12-09 00:08"
+ },
+ "node:k3-telefon": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 2,
+  "befehl": "test/k3-telefon.cjs --ohne-gegenproben",
+  "ende": [
+   "# Ordner /tmp/pruefstand-mh/node/k3-telefon",
+   "=== Prüfung Telefon-Aufträge (test/k3-telefon.cjs) ===",
+   "  ✔ T2 Zellen und Klingeln – 160 Zellen = Telefone von Polizei I, je Fenster 7 klingelnde (eine je Viertel), 48 Proben über 2 Spieltage",
+   "  ✔ T3 Kurier – abnehmen bis 3,0 m, Übergaben bis 2,0 m, nur am Ziel; Frist und Abholfrist auf der Grenze (Stufe 0–2); Frist Stufe 0 für 958.6 m: 297.9 s",
+   "  ✔ T4 Fahrdienst – einsteigen nur im eigenen Auto bis 8,0 m unter 1 m/s, aussteigen am Ziel ebenso, Fahrgast weg beim Aussteigen und Autowechsel, Frist auf der Grenze, Zeitsprung; Frist Stufe 0 für 1221.9 m (129.1 s ohne Verkehr): 278.2 s",
+   "  ✔ T5 Lohn und Ruf – Lohn schwarz bar kurier 500/750/1000 DM, fahrdienst 300/450/600 DM, Ruf +3 nur beim Erfolg, Scheitern (Frist, Aufgeben, Festnahme) ohne Geld und Ruf",
+   "  ✔ T6 Stufe nach Ruf – Ruf 11/12 → Stufe 0/1, 34/35 → 1/2; Stufe fest ab dem Abnehmen",
+   "  ✔ T7 Sperren – Gewahrsam, drinnen, unterwegs, im Auto, Fahndung 2 (1 geht) bei Abnehmen, Annehmen, Abholung; Festnahme am Zähler auch im Sprung; ein Auftrag zugleich; Angebot verfällt",
+   "  ✔ T8 Ereignisse und Gleichlauf – je Auftrag 1 angenommen, 2 Übergaben (10 m, 60 s), 1 Ende; Prüfsumme gleich in gleichen Welten und sieht Phase, Stufe, Fristen",
+   "  ✔ T9 Kontrolle am Ziel – 80 Aufträge, 12 mit Kontrolle (Soll-Wurf), Soll-Anteil 14.9 %; Kontrolle sichtbar ab dem Abholen (30 m am Ziel), Abgabe dort gesehen, Lohn und Ruf bleiben, Aufgeben entkommt",
+   "  ✔ T1 Geld stimmt – 3 Tage mit und ohne Aufträge (12 Aufträge): jeder der 8794 Töpfe außer Bargeld an jedem Tag gleich, Bargeld genau + Löhne, alles schwarz; Langlauf 3 Spieltage (2.40 echte Stunden, je Fenster höchstens ein Auftrag, Ruf nur aus Aufträgen von 0 bis 36; Stufe 0/1/2: 4/8/0): 12 Aufträge, 12 geschafft, 6500 DM schwarz, 2705 DM je echte Stunde (Tagelohn 8 DM je Spielstunde = 240 DM je echte Stunde)",
+   "ERGEBNIS: 9 von 9 Prüfungen"
+  ],
+  "zeit": "2026-12-09 00:08"
+ },
+ "node:k3-telefon-gesamt": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 23,
+  "befehl": "test/k3-telefon-gesamt.cjs --ohne-gegenproben",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-telefon-gesamt.cjs --ohne-gegenproben",
+   "# Ordner /tmp/pruefstand-mh/node/k3-telefon-gesamt",
+   "=== Prüfung Telefon-Aufträge in der Gesamtwelt (test/k3-telefon-gesamt.cjs) ===",
+   "  ✔ GT1 Telefon in der Gesamtwelt – 7 klingelnde Zellen an der Lage von Polizei I; Kurier G2726 → G998: +500 DM schwarz, Ruf +3",
+   "  ✔ GT2 Festnahme, Gewahrsam und drinnen – Festnahme der Polizei II beendet den Kurier (festnahme), im Gewahrsam und drinnen kein Abnehmen",
+   "  ✔ GT3 im eigenen Auto und als Fahrgast – im Auto und als Fahrgast (Bus, Bahn, Taxi) kein Abnehmen; Fahrdienst mit T.auto: +300 DM",
+   "  ✔ GT4 Fahndung der Polizei I – Stufe der Polizei I der Welt: 2 sperrt, 1 nicht",
+   "  ✔ GT5 Gleichlauf und unberührt – zweimal 280199956; ohne Handlung alle Töpfe wie ohne Kern",
+   "  ✔ GT6 Kontrolle am Ziel meldet der Polizei – Kurier unter Kontrolle: Meldung polizei, Fahndung Stufe 1 am Ziel, Lohn 500 DM; ohne Kontrolle keine Meldung",
+   "ERGEBNIS: 6 von 6 Prüfungen"
+  ],
+  "zeit": "2026-12-09 00:09"
+ },
+ "node:k3-verkehr": {
+  "art": "node",
+  "rc": 1,
+  "dauer": 63,
+  "befehl": "test/k3-verkehr.cjs",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-verkehr.cjs",
+   "# Ordner /tmp/pruefstand-mh/node/k3-verkehr",
+   "Verkehr Karte 3: 600 Autos, 10 min Spielzeit (echt), Saat 1, gerechnet in 61.5 s",
+   "Zähler: {\"zusammenstoss\":0,\"rot_gefahren\":0,\"ohne_freigabe\":0,\"harte_bremsung\":0,\"entfernt_haengt\":156,\"angekommen\":544,\"erzeugt\":1160,\"im_bild_erzeugt\":0,\"im_bild_entfernt\":0,\"auffahren\":0,\"ohne_weg\":16,\"max_warten\":111.19999999999796,\"freigabe_zurueck\":257,\"umgeplant\":169}",
+   "steht im Mittel 32 %, Tempo im Mittel 15.3 km/h, warten jetzt über 45 s: 22, über 2 min: 0",
+   "Knoten mit langen Wartezeiten (Knoten: Zahl): [[8,\"ampel\",64],[458,\"ampel\",55],[63,\"ampel\",46],[7,\"ampel\",44],[457,\"ampel\",38],[455,\"ampel\",20],[461,\"ampel\",19],[21,\"frei\",3]]",
+   "ok     zusammenstoss",
+   "ok     streift_geparkt",
+   "ok     rot_gefahren",
+   "ok     harte_bremsung",
+   "FEHLER wartet über 2 min (entfernt + jetzt)",
+   "FEHLER angekommen"
+  ],
+  "zeit": "2026-12-09 00:09"
+ },
+ "node:k3-verkehr-b1": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 427,
+  "befehl": "test/k3-verkehr-b1.cjs --ohne-gegenproben",
+  "ende": [
+   "  ✔ V5 Gleichlauf – Prüfsummen zweimal gleich (2912068370, 35 Autos erzeugt)",
+   "  ✔ V6 Draufsicht: Kreis statt Kegel – S351_0, Kreis 330 m: Heck im Kreis bleibt 6 s, ganz draußen weg nach 0.0 s, fahrend weg nach 2.0 s (0.2 s nach dem Verlassen), Kreis 330.0 m: 0 erzeugt, 0 im Kreis, Kreis 180.4 m: 64 erzeugt, 0 im Kreis",
+   "  ✔ V7 Umriss des Wagens (Kern gegen eigene Rechnung) – 15748 gerade, 144 beim Spurwechsel, 3032 im Bogen, 2001 mit dem Heck auf der Linie davor: außen 0.000, Ecke 0.000, Lücke 0.98 m | vor dem Entstehen 300: außen 0.000, Ecke 0.000, Lücke 1.00 m | gebaut 200 Heck vor der ersten Linie (100 mit d ≥ l − 2), 200 Spurwechsel mit dem Heck auf der Linie davor (84 mit d ≥ l − 2): außen 0.000, Ecke 0.000 m",
+   "  ✔ V8 Linksabbieger und Heck langer Wagen – 3802 Szenen an 94 von 3732 Paaren, in 1784 kam der Linksabbieger, als das Heck noch vor dem Konfliktpunkt lag: Zusammenstöße 0, vom Kern falsch gezählt 0, nicht gezählt 0, hängt 0 | nicht gewertet: schwenkt über den Wartenden 547 (B1d), gegenseitige Sperre an der Gasse 41 (B3)",
+   "  ✔ V9 Heck folgt dem gefahrenen Weg – Ort des Hecks im verlassenen Bogen 5908 Schritte (112 mit der Nase zwei Linien weiter), Abweichung 0.000 m | 95 Bögen × 3 Längen: 7917 Schritte mit der Nase im Bogen (größte Abweichung 0.000 m), 5796 dahinter (0.000 m)",
+   "  ✔ V10 Hintermann und Heck langer Wagen – 341 Szenen (18.1 m gleich 172, trifft zu 168; 18.1 m anders 165, trifft zu 160; 12 m gleich 4, trifft zu 4): Zusammenstöße 0, vom Kern falsch gezählt 0, nicht gezählt 0, hängt 0",
+   "  ✔ V11 Zähler des Kerns und geparkte Wagen – getäuscht: 18 im Blick erzeugt, gezählt 18/18, Trichter zählt 1,0,1,0,0 (Soll 1,0,1,0,0), ohne Fahrt: 23 Versuche auszuparken, 0 geparkte Wagen verschwunden",
+   "  ✔ V12 Lange Wagen neben dem Nachbarbogen (Vortritt, genaue Freigabe) – 1222 Szenen an 7476 Paaren (3076 nah; 7.5 m: frei 206 (nah 183), eng 0, knapp 1, mit Lkw daneben 335; 12 m: frei 164 (nah 81), eng 53, knapp 2, mit Lkw daneben 252; 18.1 m: frei 89 (nah 0), eng 0, knapp 0, mit Lkw daneben 120): frei aufgehalten 0 (größte Verzögerung 0.1 s), eng verhungert 0 (höchstens 0 Wagen des Stroms davor), Zusammenstöße 0, vom Kern falsch gezählt 0, nicht gezählt 0, hängt 0; überstreicht Wartende im Spiel: 0 Paare (in der Stichprobe übersprungen 0)",
+   "  ✔ V13 Lkw und geparkte Wagen (Parkverbot an Knicken) – eigene Rechnung: 86 von 6972 Plätzen überstrichen (1.2 %; 7 davon erst im Bogen, 79 an Knicken der Spur; mit 0.05 m Zugabe 153), gesperrt 123 (fehlt 0, zu streng 0); 622 Szenen mit Lkw (86 gezielt): Streifer in 0, vom Kern nicht gezählt 0, falsch gezählt 0, hängt 0; Einparken 130 Fahrten: Ziel überstrichen 0, trotz Verbot 0, ohne Ziel 0; geändertes Netz: Platz auf der Spur gesperrt, Platz 3 m weiter außen angenommen; Kerne: Taxi 6143 Plätze zur Wahl (überstrichen 0), Lieferwagen 2572 (0); Lauf an 4 Orten zu 120 s: 3856 Marken, 1503 Parkziele, auf überstrichenen Plätzen 0; Taxi am Platz: 8 Szenen mit Taxi auf überstrichenem Platz, vom Kern gezählt 8",
+   "  ✔ V14 Prüfnetze: Nachbarbögen, Kette kurzer Linien, später Konfliktpunkt – N1: 7.5 m berührt mit der Nase bei 5.0–14.5 m; 12 m berührt mit der Nase bei 4.0–20.0 m (Bogen außen 11.9 m) | N1 7.5 m: 4 Szenen, Zusammenstöße 0, hängt 0, höchstens 0 Wagen des Stroms vor dem Langen | N1 7.5 m (a2 → a3): 3 Szenen, Zusammenstöße 0, hängt 0, höchstens 0 Wagen des Stroms vor dem Langen | N1 12 m: 4 Szenen, Zusammenstöße 0, hängt 0, höchstens 0 Wagen des Stroms vor dem Langen | N1 12 m (a2 → a3): 3 Szenen, Zusammenstöße 0, hängt 0, höchstens 0 Wagen des Stroms vor dem Langen | N1 Grenzen 7.5 m: Kern 16.5/20.5, eigen 14.50/19.75 bis 18.25/20.75 | N1 Grenzen 12 m: Kern 21/20.5, eigen 20.00/20.25 bis 22.75/20.75 | N1 a4 7.5 m: Strom in 40 s 5 (ohne den Langen 5), wartet auf G12 40.0 s, Zusammenstoß nein | N1 a4 12 m: Strom in 40 s 5 (ohne den Langen 5), wartet auf G12 40.0 s, Zusammenstoß nein | N1 a5 4.4 m: Strom in 40 s 0 (ohne den Langen 0), wartet auf G12 40.0 s, Zusammenstoß nein | N2 Kette (47 Linien zu 2.5 m): 1954 Schritte, größte Abweichung 0.000 m | N3 später Konfliktpunkt: 4 Szenen | — ohne B1f (NB.lang_m = Infinity, G13 allein) — | N1: 7.5 m berührt mit der Nase bei 5.0–14.5 m; 12 m berührt mit der Nase bei 4.0–20.0 m (Bogen außen 11.9 m) | N1 7.5 m: 4 Szenen, Zusammenstöße 0, hängt 0, höchstens 0 Wagen des Stroms vor dem Langen | N1 7.5 m (a2 → a3): 3 Szenen, Zusammenstöße 0, hängt 0, höchstens 0 Wagen des Stroms vor dem Langen | N1 12 m: 4 Szenen, Zusammenstöße 0, hängt 0, höchstens 0 Wagen des Stroms vor dem Langen | N1 12 m (a2 → a3): 3 Szenen, Zusammenstöße 0, hängt 0, höchstens 0 Wagen des Stroms vor dem Langen | N1 Grenzen 7.5 m: Kern 16.5/20.5, eigen 14.50/19.75 bis 18.25/20.75 | N1 Grenzen 12 m: Kern 21/20.5, eigen 20.00/20.25 bis 22.75/20.75 | N1 a4 7.5 m: Strom in 40 s 5 (ohne den Langen 5), wartet auf G12 40.0 s, Zusammenstoß nein | N1 a4 12 m: Strom in 40 s 5 (ohne den Langen 5), wartet auf G12 40.0 s, Zusammenstoß nein | N1 a5 4.4 m: Strom in 40 s 0 (ohne den Langen 0), wartet auf G12 40.0 s, Zusammenstoß nein | N2 Kette (47 Linien zu 2.5 m): 1954 Schritte, größte Abweichung 0.000 m | N3 später Konfliktpunkt: 4 Szenen",
+   "  ✔ V15 Letzter Ausweg nicht an der roten Ampel – Schlange von 4 Wagen bis 80 s an Rot: herausgenommen 0, alle durch ja; festgefahren ohne Rot weg nach 44.9 s, bei Grün 44.9 s, 60 m vor Rot 44.9 s (rot), steht–rollt–steht 65.9 s (Soll 66.0)",
+   "ERGEBNIS: 15 von 15 Prüfungen"
+  ],
+  "zeit": "2026-12-09 00:16"
+ },
+ "node:k3-verkehr-motor": {
+  "art": "node",
+  "rc": 1,
+  "dauer": 4,
+  "befehl": "test/k3-verkehr-motor.cjs",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-verkehr-motor.cjs",
+   "# Ordner /tmp/pruefstand-mh/node/k3-verkehr-motor",
+   "Ampel-Platzhalter {\"zahl\":66,\"knoten\":19}",
+   "Netz in der Datei {\"gegen\":1218,\"einspurig\":26,\"nahLang\":1412,\"segmente\":4907,\"parken\":6972} voll {\"gegen\":1218,\"einspurig\":26,\"nahLang\":2105,\"segmente\":4907,\"parken\":6972}",
+   "VERKEHR MOTOR: FEHLER [\"Netz in der Datei weicht vom Spurnetz ab: {\\\"gegen\\\":1218,\\\"einspurig\\\":26,\\\"nahLang\\\":1412,\\\"segmente\\\":4907,\\\"parken\\\":6972} statt {\\\"gegen\\\":1218,\\\"einspurig\\\":26,\\\"nahLang\\\":2105,\\\"segmente\\\":4907,\\\"parken\\\":6972}\"]"
+  ],
+  "zeit": "2026-12-09 00:10"
+ },
+ "node:k3-verkehrsleute": {
+  "art": "node",
+  "rc": 1,
+  "dauer": 76,
+  "befehl": "test/k3-verkehrsleute.cjs --ohne-gegenproben",
+  "ende": [
+   "  ✔ L5 Spieler-Auto: Raser, Beinahe-Unfall, angefahren, Zusammenstoß, zu Fuß, Sprung – Raser 1/0/0 (20 m/s, 14 m/s, zu Fuß; Grenze 1,2 × 50 km/h = 16,7 m/s) · ohne Spur 1/0 (9/7 m/s), Läufer dahinter 0 · Beinahe 1 (Ziel 3) · angefahren 1; langsam 0; 0,2 m daneben 1; vor und zurück 1 · Zusammenstoß 2 (hinein, stehen, zurück, hinein nach 12 s, nach 5 s) · Rempler 3 m/s: 1 · fahrend gleich schnell 0, entgegen 1 (17.6 m/s) · quer rutschend angefahren 1 · knapp vorbei: beinahe 1, gehupt 1 · geparkt 1 · Sprung und zu Fuß: nichts",
+   "  ✔ L6 Zusammenstoß im Verkehr – 3 Unfälle in 25 s, am Ort, mit beiden Wagen · zwei Paare: 6 · Wagen fährt Läufer an: 1 · streift Geparkten: 1",
+   "  ✔ L7 Unfall ohne Fahndung, Meldung als eigenes Ereignis – keine Meldung an die Polizei, keine Fahndung, keine Panik aus 1400 Ereignissen; Meldungen nur als unfall_meldung",
+   "  ✔ L8 Langlauf in der Stadt: jeder Anlass begründet, keine Flut – Leute – Markt (Streit, Gefahr) 17 Uhr, 5 echte Minuten (ab 2:30 du auf der Fahrbahn), 1 Wagen hupten: hupen/verkehr 10, Läufer 16, Wagen 18 · Bus – Bahnhof (Linien 2 und 3) 8 Uhr, 5 echte Minuten (ab 2:30 du auf der Fahrbahn), 6 Wagen hupten: hupen/verkehr 45, Läufer 24, Wagen 13",
+   "  ✔ R1 Wahrnehmung wie NPC I – 1400 Ereignisse, 14552× wahrgenommen (400 als Ziel), keine Reaktion ohne Wahrnehmung, keine bei laufender Reaktion oder Meldung",
+   "  ✔ R2 Anteile der Reaktionen nach Profil – beobachtet/erwartet: angefahren/hoerte:gafft 99/85, angefahren/hoerte:keine 183/196, angefahren/hoerte:schaut 261/262, angefahren/sah:flieht 43/37, angefahren/sah:gafft 86/98, angefahren/sah:hilft 87/92, angefahren/sah:keine 22/21, angefahren/sah:ruft Polizei 136/126, angefahren/sah:schaut 82/82, beinahe/hoerte:keine 392/391, beinahe/hoerte:schaut 166/167, beinahe/sah:gafft 53/46, beinahe/sah:keine 96/110, beinahe/sah:schaut 225/220, beinahe/sah:schimpft 44/41, beinahe/ziel:flieht 50/47, beinahe/ziel:keine 10/11, beinahe/ziel:schaut 68/68, beinahe/ziel:schimpft 72/73, einzel:angefahren/hoerte:gafft 126/117, einzel:angefahren/hoerte:keine 265/289, einzel:angefahren/hoerte:schaut 399/385, einzel:angefahren/sah:flieht 94/90, einzel:angefahren/sah:gafft 252/267, einzel:angefahren/sah:hilft 268/253, einzel:angefahren/sah:keine 43/52, einzel:angefahren/sah:ruft Polizei 338/338, einzel:angefahren/sah:schaut 215/209, einzel:beinahe/ziel:flieht 76/78, einzel:beinahe/ziel:keine 11/17, einzel:beinahe/ziel:schaut 92/99, einzel:beinahe/ziel:schimpft 121/106, einzel:hupen/ziel:keine 44/43, einzel:hupen/ziel:schaut 131/128, einzel:hupen/ziel:schimpft 125/129, einzel:raser/hoerte:keine 42/40, einzel:raser/hoerte:schaut 8/10, einzel:raser/sah:keine 103/109, einzel:raser/sah:schaut 116/109, einzel:raser/sah:schimpft 31/32, einzel:rempler/hoerte:keine 42/40, einzel:rempler/hoerte:schaut 8/10, einzel:rempler/sah:gafft 16/13, einzel:rempler/sah:keine 83/91, einzel:rempler/sah:schaut 128/122, einzel:rempler/sah:schimpft 23/24, einzel:sirene/hoerte:keine 18/17, einzel:sirene/hoerte:schaut 11/12, einzel:sirene/sah:keine 113/108, einzel:sirene/sah:schaut 158/163, einzel:unfall/hoerte:gafft 45/43, einzel:unfall/hoerte:keine 116/107, einzel:unfall/hoerte:schaut 132/143, einzel:unfall/sah:flieht 41/47, einzel:unfall/sah:gafft 126/142, einzel:unfall/sah:hilft 78/71, einzel:unfall/sah:keine 24/28, einzel:unfall/sah:ruft Polizei 121/109, einzel:unfall/sah:schaut 117/110, hupen/hoerte:keine 774/766, hupen/hoerte:schaut 127/135, hupen/sah:keine 228/222, hupen/sah:schaut 68/74, hupen/ziel:keine 24/29, hupen/ziel:schaut 98/86, hupen/ziel:schimpft 78/85, raser/hoerte:keine 366/366, raser/hoerte:schaut 91/91, raser/sah:keine 211/198, raser/sah:schaut 192/198, raser/sah:schimpft 49/56, rempler/hoerte:keine 361/367, rempler/hoerte:schaut 98/92, rempler/sah:gafft 32/30, rempler/sah:keine 214/209, rempler/sah:schaut 268/279, rempler/sah:schimpft 57/53, sirene/hoerte:keine 3722/3714, sirene/hoerte:schaut 2468/2476, sirene/sah:keine 262/257, sirene/sah:schaut 381/386, unfall/hoerte:gafft 219/238, unfall/hoerte:keine 579/547, unfall/hoerte:schaut 716/729, unfall/sah:flieht 60/68, unfall/sah:gafft 214/193, unfall/sah:hilft 88/94, unfall/sah:keine 41/39, unfall/sah:ruft Polizei 150/144, unfall/sah:schaut 141/156",
+   "  ✔ R3 Helfen geht hin, Polizei rufen geht weg, Opfer liegt, Dauer der Reaktionen – Dauer schimpft 3.1–5.7 s (26), schaut 2.2–4.0 s (17), flieht 8.1–13.5 s (15), gafft 18.7–36.7 s (5), liegt 20.0–20.0 s (10); 161 von 174 Helfern nach 10 s am Ort oder 2 m näher, 284 von 285 Meldern auf dem Weg zur Zelle oder am Telefon; 4 Meldungen zu 4 Unfällen (je höchstens eine, an einer Zelle); 200 Opfer liegen; Verhalten wie angezeigt: stehend 6929 (ohne Ausnahme), gehend 700 von 713; an der Zelle telefonierten je Unfall 4, Meldungen 1; Opfer auf dem Übergang 0.04 m bewegt, danach 1.3 m/s",
+   "  ✔ R4 Schimpfen nach dem Ausweichen – 300 Ausweichende: danach reagierten 284 (erwartet 283.6), schon währenddessen 0; 14 Läufer wichen dem Spieler aus (Beinahe-Unfall), danach reagierten 13 (erwartet 13.2), keiner schon während des Ausweichens",
+   "  ✔ R5 Rang und Melder – Fliehender (Schwere 3) und Melder der Polizei reagieren nicht auf Hupen, Beinahe, Unfall; 15 Angehupte nehmen eine Bedrohung neben sich als Zeugen wahr (nicht beschäftigt)",
+   "  ✔ R6 Gleichlauf: liest nur, wiederholbar – ohne Kern = Kern stumm (Verkehr, NPC I, Läufer gleich nach 300 s am Bahnhof, du auf der Fahrbahn); mit Kern zweimal gleich (3344227812)",
+   "  ✗ R7 Unberührt: npc.js, fuss.js, verkehr.js, polizei.js, fahren.js, Motor – tools/welt_motor.html geändert",
+   "ERGEBNIS: 14 von 15 Prüfungen"
+  ],
+  "zeit": "2026-12-09 00:11"
+ },
+ "node:k3-wagentypen": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 172,
+  "befehl": "test/k3-wagentypen.cjs --ohne-gegenproben",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-wagentypen.cjs --ohne-gegenproben",
+   "# Ordner /tmp/pruefstand-mh/node/k3-wagentypen",
+   "=== Prüfung Wagentypen im Verkehr B2 (test/k3-wagentypen.cjs) ===",
+   "  ✔ W1 Auswahl des Modells (Klasse, Zone, Tageszeit, Häufigkeit, Ausschluss, Länge) – Punkte auf Spuren: 1500, Zone falsch 0, Modell falsch 0 | 4536 Fälle (18 Viertel × 24 Uhrzeiten × 9 Klassen, Längengrenzen um 3 und 13 Uhr), 3240000 Würfe: nicht erlaubt 0, Anteil daneben 0, nie gewürfelt 0, Ersatz „normal“ in 72 Fällen; 55 von 55 Modellen gesehen",
+   "  ✔ W2 Langlauf: Modelle in der Stadt – 20 Läufe zu 5 min: 1943 Wagen, 51 Modelle; Klassen normal 38 %, chef 20 %, arm 11 %, arbeiter 9 %, taxi 9 %, zweirad 4 %, besonders 4 %, gehoben 3 %, gross 1 %; besonders 3.9 %; außerhalb Zone/Zeit 0, im Blick 0, Zusammenstöße 0",
+   "  ✔ W3 Lange Modelle, Ausparken, Platz beim Erzeugen – 42 lange Wagen (alle auf großen Straßen, Ziele groß, auch unterwegs), 254 ausgeparkt (alle bis 5 m), Platz beim Erzeugen frei, Heck auf der Spur; 189 ohne Ziel, in kleine 0",
+   "  ✔ W4 Tempo: Höchsttempo und Fahrstil – arm 0.838 (Soll 0.848), normal 0.981 (Soll 0.975), gehoben 1.033 (Soll 1.039), chef 1.115 (Soll 1.123), arbeiter 0.936 (Soll 0.933), gross 0.856 (Soll 0.855), taxi 0.981 (Soll 0.975), zweirad 0.981 (Soll 0.982), besonders 0.894 (Soll 0.890); langsame Modelle fahren ihr Höchsttempo, keiner schneller",
+   "  ✔ W5 Parkverbot deckt das längste Modell – eigene Rechnung: 86 Plätze überstrichen (7.5 m überall, 12 m auf großen Straßen; mit Zugabe 153), Kern sperrt 123 (fehlt 0, zu streng 0)",
+   "  ✔ W6 Gleichlauf und Daten der Probe – zwei Läufe gleich (15 Autos), Probe trägt die Daten der Wagentypen",
+   "ERGEBNIS: 6 von 6 Prüfungen"
+  ],
+  "zeit": "2026-12-09 00:14"
+ },
+ "node:k3-wagenwahl": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 7,
+  "befehl": "test/k3-wagenwahl.cjs",
+  "ende": [
+   "  truck | Betonlaster | 9 | true | 27",
+   "  moped | Mofa | 1.8 | true | 54",
+   "  eis | Eiswagen | 5 | true | 38",
+   "  sani | Krankenwagen | 5.4 | true | 48",
+   "  cop | Streifenwagen | 4.6 | true | 48",
+   "  panzer | Räumpanzer | 6.5 | true | 23",
+   "  kuli | Kings Coupé | 4.7 | true | 57",
+   "  filz | Yard Pickup | 5 | true | 45",
+   "  leucht | Bomber Buggy | 4 | true | 61",
+   "  crew | Crew-Schlitten | 4.9 | true | 57",
+   "Seitenfehler: keine",
+   "WAGENWAHL: ok"
+  ],
+  "zeit": "2026-12-09 00:14"
+ },
+ "node:k3-ware": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 35,
+  "befehl": "test/k3-ware.cjs --ohne-gegenproben",
+  "ende": [
+   "  ✔ W1 Grundlagen – 9 Sorten wie preise.json als Platzhalter, Tasche leer, Prüfsumme sieht Tasche, Gefragte, Ruf des Tages",
+   "  ✔ W2 Hehler – 2 × [Ware 1] für 125 DM, Schwarzgeld zuerst, Geldmenge −125 DM, Kasse gleich; L007 0:30 ja, 1:30 zu; 7,9 m ja / 8,1 m nein; zu, pleite, Kiosk, falsche Sorte und Menge, kein Geld, Tasche voll, Gewahrsam, unterwegs: abgewiesen, nichts geändert",
+   "  ✔ W3 Ticken – arm 26 Verkäufe; einfach 26 Verkäufe; wohlhabend 19 Verkäufe; derselbe Läufer: am Tag einmal, über Mitternacht und nach einem Sprung wieder",
+   "  ✔ W4 Schichten – arm: Nein 14.1 %, 8.06 DM je Stück [Ware 2]; einfach: Nein 20.8 %, 10.92 DM je Stück [Ware 2]; wohlhabend: Nein 34.7 %, 17.01 DM je Stück [Ware 2]",
+   "  ✔ W5 Kunde ohne Geld – leerer Haushalt „kein_geld“, Geld für ein Stück: 1 Stück",
+   "  ✔ W6 Ruf – je Verkauf +1, höchstens 3 am Tag, Ablehnung 0, nächster Tag wieder",
+   "  ✔ W7 Ereignis – ein Verkauf meldet „ticken“ am Kunden (opfer = Kunde, 10 m), Ablehnung und Hehler nichts",
+   "  ✔ W8 Festnahme, Gewahrsam, unterwegs – Festnahme: Tasche leer (auch im Zeitsprung), Grundstand bleibt; Gewahrsam und unterwegs: kein Ticken, zählt nicht als gefragt",
+   "  ✔ W9 Unberührt – 34 Spieltage (über einen Monatswechsel): 8794 Töpfe, Wirtschaft und Betriebe gleich",
+   "  ✔ W11 Befunde des zweiten Prüfers – ✔ B1 einfach: Ablehnung 0,22 und Faktor 0,95 aus KLASSE · ✔ B2 Kunde ohne Haushalt: kein_kunde, nicht gefragt · ✔ L unbekannte Schicht wie einfach (Regel schicht_sonst) · ✔ B4 Festnahmen-Zähler sinkt (anderer Spielstand): keine Festnahme · ✔ B5 Sperre je Person: ein Benannter mit neuer Läufernummer · ✔ B6 nach einem Raub leer bis morgen · ✔ B7 nicht im Unterschlupf · ✔ B8 Kunde aus Leute II wie beim Raub (kunde_aus_npc2) · ✔ L Ruf-Deckel über Mitternacht und nach einem Zeitsprung · ✔ L Ruf nur für Verkäufe (kein Geld, Ablehnung) · ✔ L kein Geld zählt als gefragt · ✔ L Hehler über die Mitte (Tür weit weg) · ✔ L Öffnungszeit des Hehlers auf beiden Grenzen · ✔ L der Kern misst den Abstand selbst · ✔ L einmal am Tag über alle Sorten · ✔ L Zufall hängt an Saat und Tag · ✔ L Prüfsumme sieht Ruf-Tag, Grundstand, Zähler · ✔ L Selbstprüfung: Ruf über dem Deckel, halbe Stück · ✔ L Aufräumen der Gefragten (größter Fall) behält heute · ✔ L Ruf-Deckel am Abend (18–24 Uhr ein Tag) · ✔ L Ablehnung hängt an der Saat",
+   "  ✔ W10 Langlauf – 30 Spieltage: 189 Verkäufe, 23098.00 DM eingenommen, 12204.00 DM beim Hehler; Gewinn je Tag 363.13 DM; je Sorte w2 335, w4 717, w5 646, w9 5439, w1 3759 DM",
+   "ERGEBNIS: 11 von 11 Prüfungen"
+  ],
+  "zeit": "2026-12-09 00:14"
+ },
+ "node:k3-ware-gesamt": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 16,
+  "befehl": "test/k3-ware-gesamt.cjs --ohne-gegenproben",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-ware-gesamt.cjs --ohne-gegenproben",
+   "# Ordner /tmp/pruefstand-mh/node/k3-ware-gesamt",
+   "=== Prüfung Ware und Ticken in der Gesamtwelt (test/k3-ware-gesamt.cjs) ===",
+   "  ✔ GW1 Ware in der Gesamtwelt – 5 Hehler; L007: 30 × [Ware 2]; Markt: 40 Läufer gefragt {\"ok\":14,\"lehnt_ab\":9,\"keine_ware\":17}, 365.00 DM schwarz aus den Haushalten",
+   "  ✔ GW2 Leute und Polizei sehen das Ticken – 14 Verkäufe: 14 Ereignisse, 14 Taten bei der Polizei (Schwere 1), 10 Wahrnehmungen, 9 Zeugen (kein Kunde); vor einer haltenden Streife: gemeldet, Fahndung Stufe 1",
+   "  ✔ GW3 Festnahme und Gewahrsam – Festnahme: 12 Stück beschlagnahmt, im Gewahrsam weder Hehler noch Ticken",
+   "  ✔ GW4 im eigenen Auto – im Auto und als Fahrgast (Bus, Bahn, Taxi): kein Hehler, kein Ticken; zu Fuß: Kauf",
+   "  ✔ GW5 Ruf – 4 Verkäufe am Tag: Ruf +3",
+   "  ✔ GW6 Gleichlauf – zweimal 2156291845",
+   "ERGEBNIS: 6 von 6 Prüfungen"
+  ],
+  "zeit": "2026-12-09 00:15"
+ },
+ "node:k3-wirtschaft": {
+  "art": "node",
+  "rc": 0,
+  "dauer": 538,
+  "befehl": "test/k3-wirtschaft.cjs",
+  "ende": [
+   "  ✔ Gegenprobe Mutation „Bankgebühren bleiben liegen“ – rot: W11 Monatsrechnung je Art",
+   "  ✔ Gegenprobe Mutation „Lieferung nachts“ – rot: W3 Lager und Lieferung",
+   "  ✔ Gegenprobe Mutation „Käufe der Benannten nicht im Absatz“ – rot: W12 Öffnungszeiten und Kauf",
+   "  ✔ Gegenprobe Mutation „Schüler zahlt Miete“ – rot: W11 Monatsrechnung je Art",
+   "  ✔ Gegenprobe Mutation „Benannter mit Arbeit zahlt vor dem Lohn“ – rot: W11 Monatsrechnung je Art",
+   "  ✔ Gegenprobe Mutation „Zeitsprung abgeschnitten“ – rot: W18 Zeitsprung",
+   "  ✔ Gegenprobe Daten „ein Laden fehlt“ – rot: W10 Daten des Spiels, W6 Benannte kaufen",
+   "  ✔ Gegenprobe Daten „Bewohner eines Hauses +1“ – rot: W10 Daten des Spiels",
+   "  ✔ Gegenprobe Daten „ein Besuch fehlt“ – rot: W10 Daten des Spiels, W6 Benannte kaufen",
+   "  ✔ Gegenprobe Daten „wohlhabendes Haus in der Platte“ – rot: W8 Wohlhabende",
+   "  ✔ Gegenprobe Daten „doppelt so viele Wohlhabende“ – rot: W8 Wohlhabende",
+   "ERGEBNIS: 17 von 17 Prüfungen, Gegenproben 53 von 53"
+  ],
+  "zeit": "2026-12-09 00:24"
+ },
+ "node:k3-wurf": {
+  "art": "node",
+  "rc": 1,
+  "dauer": 85,
+  "befehl": "test/k3-wurf.cjs --ohne-gegenproben",
+  "ende": [
+   "  ✔ W2 Eine Hand – Wurf ↔ Schuss ↔ Nahkampf in beiden Richtungen, auch über waehle des Wurfs; Schlag und Schuss mit Wurfwaffe abgelehnt ohne Spur; Wurf zu Wurf",
+   "  ✔ W3 Werfen, Ziel, Sperren, Takt – Reichweite je Wurfwaffe genau und 5 cm darüber; Kegel 10° beidseitig, 10,5° nicht; ohne Ziel genau 10 m; vor der Wand; kein Ziel durch die Wand; Takt auf die Runde; 6 Sperren für Wurf und Kauf ohne Spur",
+   "  ✔ W4 Flug und Pfandflasche – Treffer genau in der Runde des Aufschlags (Weite ÷ 15 s), 15 Punkte als Schlag; Radius 1 m genau, 1,05 m nicht; ausgewichen 1,05 m nein, 0,95 m ja; nicht am Liegenden; Streuung bis 5 %; Spieler unberührt",
+   "  ✔ W5 Molli – direkt 25 bis 1 m (nur der Nächste, 1,05 m nicht); im Feuer je Sekunde 10, Feuer fangen und 3 s weiterbrennen (11 Takte, nach 10 tot); direkt getroffen und weg: 25 + 30; Spieler eine Sekunde im Feuer: 60, 2,55 m nichts; am Aufschlag kein direkter Treffer, im Auto aus; Läufer 2,5 m tot, 2,55 m nichts; Liegende sterben; kein Brand durch die Wand",
+   "  ✔ W6 Granate – Zünder genau 3 s; Schaden 2 / 3 / 3,05 / 5,5 / 7,95 / 8 m nach der Tabelle, genau einmal; Spieler 4 m: 80; nicht durch die Wand; Liegende sterben; mehrere Opfer; Zünder läuft nach der Festnahme",
+   "  ✔ W7 Ereignisse – wurf am Spieler mit Ziel und Punkt; schuss und explosion am Aufschlag (150 m, 60 s); Tat „Schüsse“ in der Kampfreaktion; feuer beim Molli; Flasche ins Leere nur wurf; abgelehnt meldet nichts",
+   "  ✔ W8 Kauf – zwölf Läden aus den Daten; Flasche 1,50 DM in die Kasse, 3 m genau, 3,05 nicht, Wand; 9 Öffnungsgrenzen; Granate schwarz zuerst nach auswärts, Molli 5 DM; höchstens 6 Flaschen; 149,99 DM nein, 150 DM ja",
+   "  ✔ W9 Gewicht – Gewicht je Stück, nach dem Wurf weniger, nach der Festnahme 0; Kauf bis genau zur Grenze; Tempo nach dem Inventar",
+   "  ✗ W10 Zustände, Gleichlauf, Langlauf – Prüfsumme zweimal gleich; 12 Felder im Zustand; übrige Systeme ohne Wurf gleich; Langlauf 3 echte Minuten (Selbstprüfungen, Listen leer); Flaschen bis umgehauen; Kerne unverändert; Probelauf · FEHLER: Vergleichs-Commit f6ac255 fehlt im Klon | Vergleichs-Commit 791edda fehlt im Klon | Vergleichs-Commit f9005ac fehlt im Klon",
+   "  ✔ W11 Befunde des zweiten Prüfers (Lauf 9) – Ziel im Ereignis; Molli und Granate auf den Ort beim Wurf; Takt nach Wechsel; Kegel ganz nah; der Nähere, nicht der Tote; Streuung in alle Richtungen und nach der Weite; Höchstwert Granate, Ereignis beim Händler, Schwarzgeld; Grenze je Art; Daten von feuer und schuss; Festnahme in derselben Runde; bis 0,5 m vor die Wand",
+   "Gemessen: Streuung auf 10 m: Mittel 0.26 m, größte 0.50 m · Opfer je Granate am Markt: 0.9, Kosten je Opfer 159 DM · Langlauf 3 echte Minuten: 59 Würfe, 17 Explosionen, 18 Feuer, 10 Tote, 77 Treffer · Flaschen bis umgehauen: 5 · 2 Dateien unverändert · Probelauf 488525135",
+   "ERGEBNIS: 10 von 11 Prüfungen"
+  ],
+  "zeit": "2026-12-09 00:17"
+ }
+}

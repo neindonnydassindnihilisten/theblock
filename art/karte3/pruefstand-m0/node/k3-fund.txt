@@ -1,0 +1,13 @@
+$ node /home/user/theblock/test/k3-fund.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-fund
+=== Prüfung Fundsachen (test/k3-fund.cjs) ===
+  ✔ F2 Orte und Inhalt – 3277 Tonnen, 33 Container, 0 Sperrmüll am Spielstart; 3277 Tonnenplätze für 3369 Häuser (8 Müllplätze im Plattenbau); Kram an Plätzen bis 8 Bewohner 3.0 %, ab 40 15.1 %; arm Kram im Mittel 6.72 DM (4289); einfach Kram im Mittel 10.36 DM (80960); wohlhabend Kram im Mittel 16.13 DM (5337); Tonnen 400 Tage: Kram 6.63 % (Soll 6.65), Kleingeld 2.22 %; Container 12.1 % Kram; Sperrmüll am Termin 7.95 % der Plätze des Viertels; Stücke 6563/4521/1948; Tonträger 23.9 %; Sperrmüll in der Welt vom Vorabend 16 Uhr bis 9 Uhr (Spielstart, anderer Starttag)
+  ✔ F3 Durchwühlen – Kram 21 DM aus TG1005 (1,4 m ja, 1,6 m nein); Kleingeld 3.3 DM bar, sauber, aus dem Topf der Bewohner; Topf ohne sauberes Geld zahlt nichts (2.2 DM entfallen); Tasche 8, die neunte Tonne bleibt voll bis nach dem Verkauf; Sperrmüll SG110_33 mit 3 Stücken, Griff für Griff; danach die Tonne derselben Tür
+  ✔ F4 Leer und neu – TG1961: leer 24 Spielstunden (auch über Mitternacht), danach der Inhalt des Tags; nach einem Sprung über 6 Tage der Inhalt des Tags; SG1016_45 am Vorabend durchwühlt, bis 9 Uhr leer, danach weg; CL332 leer bis zum nächsten Tag
+  ✔ F5 Verkaufen – 5 Stücke (Wert 35.00 DM) → 11.50 DM, Kasse gleich, Topf zahlt; „nur Kram“ lässt den Tonträger in der Tasche
+  ✔ F6 Sammlung – 240 Tonträger gefunden, 200 doppelt, Sammlung 40 von 40
+  ✔ F7 Gleichlauf – Probelauf zweimal 500794793 (24 Stücke, 41.00 DM verkauft, 18.80 DM Kleingeld)
+  ✔ F8 Ereignisse – nach dem Sprung über 8 Tage: Kleingeld 2.8 DM angekommen; 2 Ereignisse „fund_wuehlen“, Reichweite 0
+  ✔ F9 Befunde des zweiten Prüfers – ✔ V1 Tonträger zum Drittel · ✔ V2 Schwarzgeld in der Kasse des Trödlers · ✔ V3 V4 V16 Wagen, Gewahrsam, drinnen auch mit Kennung und „nur Kram“ · ✔ V5 Ereignis 60 Sekunden · ✔ V8 Kleingeld bei leerem Topf ist weg, die Tonne leer · ✔ V9 V10 genau auf der Grenze (8,0 m, 1,5 m) · ✔ V11 Prüfsumme sieht Nummer und Sorte in der Tasche · ✔ V13 Sammlung zählt nur, was in die Tasche kommt · ✔ V15 Verkauf überspringt, was der Topf nicht zahlen kann · ✔ V14 das nächste Ding, nicht der Sperrmüll zuerst · ✔ V18 ohne Welt kein Absturz
+  ✔ F1 Geld stimmt – geld.pruefe(), wirtschaft.pruefe() und fund.pruefe() nach jedem Fall 0; 34 Tage mit und ohne Fund: jeder der 8794 Töpfe außer Bargeld und Topf der Bewohner an jedem Tag gleich; je Tag im Mittel 41.9 Dinge durchwühlt, 2.5 Stücke (23 Tonträger in 34 Tagen), Kleingeld 1.93 DM, Verkauf 6.74 DM
+ERGEBNIS: 9 von 9 Prüfungen

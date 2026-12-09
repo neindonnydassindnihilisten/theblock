@@ -1,0 +1,19 @@
+$ node /home/user/theblock/test/k3-nebenspur.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-nebenspur
+=== Prüfung B1f Nachbarspur (test/k3-nebenspur.cjs) ===
+  ✔ N1 Fall aus dem Ladetest (Wallring, 12 m neben 4,4 m) – 18 Fälle: 0 Berührungen (eigene Rechnung), Kern zählt 0 · ohne Regel 13 Fälle mit Berührung (mindestens 3)
+  ✔ N2 Alle Engstellen der Stadt (eigene Abtastung) – 74 Engstellen (mindestens 8, davon 3 nicht aufstellbar, höchstens ein Viertel; 12/4.4, 12/7.5, 7.5/7.5, 12/12, 12/2.1 m): 0 Berührungen, Kern 0, 0 kommen nicht weiter, 0-mal steht einer im Bogen davor
+  ✔ N3 Der Hintere gibt nach, der Vordere fährt wie allein – 16 Fälle: der Vordere 0-mal anders als allein (Grenze 0.05 m/s); der Hintere in 8 Fällen mit Berührung ohne Regel langsamer
+  ✔ N4 Unberührt: gerade Stücke und kurze Wagen – 54 Fälle (6 Richtungen ohne Engstelle, dazu zwei 4,4-m-Wagen an den Engstellen): 0 fahren anders als ohne Regel · 28 Fälle mit Weg über die Kreuzung
+  ✔ N5 Langlauf Wallring (Zufallsverkehr, ein Drittel lange Wagen) – 6 Richtungen des Wallrings, 10 Spielminuten je Saat, Nachbarn mit langem Wagen nah 36663-mal · saat 301: längstes Stehen 36.5 s (ohne Regel 37.8), 0 Berührungen (ohne Regel 41), Kern derselben Richtung 0 (ohne Regel 41; Gegenrichtung 0, sonst 0 – nicht Teil von B1f, Befund B1g), durch 847 / 829 (102 %) · saat 302: längstes Stehen 40.0 s (ohne Regel 40.9), 0 Berührungen (ohne Regel 36), Kern derselben Richtung 0 (ohne Regel 36; Gegenrichtung 7, sonst 0 – nicht Teil von B1f, Befund B1g), durch 829 / 863 (96 %) · saat 303: längstes Stehen 38.4 s (ohne Regel 37.5), 0 Berührungen (ohne Regel 64), Kern derselben Richtung 0 (ohne Regel 64; Gegenrichtung 9, sonst 0 – nicht Teil von B1f, Befund B1g), durch 810 / 851 (95 %)
+  ✔ N6 Stand der Dateien – verkehr.js markiert (AUSBAU-B B1f, NB); fahren.js, Motor, Hauptspieldatei unverändert
+  ✔ N7 Spät gesehen: Start 15 m vor der Engstelle – 71 von 74 Engstellen, Start 15 m davor: 0 Berührungen, Kern 0, 0-mal steht einer im Bogen davor
+  ✔ N8 Sanft: wer nachgibt, bremst komfortabel – 61 Engstellen, Start 40 m davor: stärkste Verzögerung 3.25 m/s²; am nächsten an der Grenze (höchstens 3.5 oder der andere + 0.5): Richtung 149 12/2.1 m, Wagen 2: 3.25 m/s², der andere 2.06 · 58-mal bremst einer stärker als ohne Regel (Fall nicht leer)
+  ✔ N9 Anfahren aus dem Stand neben einem langen Wagen – 97 Fälle (langer Wagen mit 3 m/s, 12 m vor der Engstelle; der andere steht 1/3/5 m hinter dessen Nase): 0 Berührungen, Kern 0 · ohne Regel 14 Fälle mit Berührung
+  ✔ N10 Gleiche Lage: genau einer gibt nach – 9 Fälle gleicher Lage (5 m vor der Engstelle, gleich lang), 3 mit Nr. 1 0.5 m hinten: 0-mal nicht genau der Zweite
+  ✔ N11 Langer Wagen steht in der Engstelle – 65 Fälle: 0 Berührungen, Kern 0 · ohne Regel 62 Fälle mit Berührung
+  ✔ N12 Spurwechsel neben einen langen Wagen – 36 Fälle, 36-mal hat der kurze Wagen die Spur gewechselt (mindestens die Hälfte): 0 Berührungen, Kern 0 · ohne Regel 0 Fälle mit Berührung
+  ✔ N13 Bus (Kern-Wagen) statt Sattelzug – 18 Fälle wie N1, der lange Wagen mit typ „bus“: 0 Berührungen, Kern 0 · ohne Regel 12 mit Berührung
+  ✔ N14 Beide stehen nebeneinander: einer fährt (Regel 8) – 48 Fälle (12/4,4 m, beide stehen ohne Berührung, 60 s): 0-mal kommt einer nicht 10 m weiter · Schritte mit Berührung 57 (ohne Regel 346, höchstens so viele)
+  ✔ N15 Langer Wagen wartet vor dem Knick und fährt an: der Nachbar hält nicht in seinem Weg (B1h) – 633 Fälle (mindestens 60): 0 Berührungen, Kern 0, 0 kommen nicht 10 m weiter · ohne Regel 171 Fälle mit Berührung
+ERGEBNIS: 15 von 15 Prüfungen

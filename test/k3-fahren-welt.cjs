@@ -93,7 +93,7 @@ const GEGEN = process.argv.includes('--gegenprobe'), datei = process.argv.slice(
         const v = tempo(), vz = Math.abs(dw) > 0.5 ? 4 : Math.abs(dw) > 0.2 ? 7 : 11;
         los(); T.KeyD = dw > 0.03 ? 1 : 0; T.KeyA = dw < -0.03 ? 1 : 0; if (v < vz) T.KeyW = 1; else if (v > vz + 2) T.KeyS = 1;
         const vorX = K.fz.x, vorY = K.fz.y; ohneVerkehr(); __schritt(1 / 30, 1); meter += Math.hypot(K.fz.x - vorX, K.fz.y - vorY);
-        if (T.KeyW && v < 0.5) still += 1 / 30; else still = 0; if (still > 2) { haenger++; haengerOrt.push([Math.round(K.fz.x), Math.round(K.fz.y)]); break; }
+        if (T.KeyW && v < 0.5) still += 1 / 30; else still = 0; if (still > 2) { haenger++; const S_ = window.__schaden && window.__schaden(); haengerOrt.push([Math.round(K.fz.x), Math.round(K.fz.y)].concat(S_ ? [S_.SC.stufe(__auto() || K)] : [])); break; }   // M0: Zustand des Wagens beim Hänger (nur Angabe)
       }
       stossN += K.fz.stoesse - n0; los(); __schritt(1 / 30, 1);
     }

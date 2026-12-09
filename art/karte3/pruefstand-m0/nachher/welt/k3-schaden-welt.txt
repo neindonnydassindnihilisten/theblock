@@ -1,0 +1,8 @@
+$ node /home/user/theblock/test/k3-schaden-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-schaden-welt
+Datei: der-block-spiel-raster-stadt.html
+  Werkstatt: nach „Schaden −30 %“ 70 %, „Reparieren“: In der Werkstatt: 230 DM, 10 Spielminuten, danach 100 %, bezahlt 230 DM
+  Wand 14 m/s: 70.6 %, stoss danach 0
+  kaputt: true, fährt mit Gas 0.00 m
+  Probelauf: Seite 3947061847 (63.4 %), Node 3947061847 (63.4 %)
+B7 WELT: ok

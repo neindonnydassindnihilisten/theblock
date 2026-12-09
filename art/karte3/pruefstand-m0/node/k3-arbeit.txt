@@ -1,0 +1,14 @@
+$ node /home/user/theblock/test/k3-arbeit.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-arbeit
+=== Prüfung Arbeit: Anstellung bei Läden und Betrieben (test/k3-arbeit.cjs) ===
+  ✔ A2 Stelle annehmen – 29 Fälle (L099 Kiosk): 1 Minute vor dem Öffnen, annehmen vor dem Öffnen, beim Öffnen (Tag 0), 8,1 m vor der Tür, 7,9 m vor der Tür, Bank (Ausbildung nötig) …
+  ✔ A3 Schicht und Lohn – 2 h 19.20; 44 min 4.80; 45 min 7.20; 59 min 7.20; 8 h 76.8; bis Ladenschluss 120 min; Zeitsprung 7 Tage 480 min; Kneipe 22–1 Uhr 180 min; Monat 1650 DM in 22 Tagen; 20–1 Uhr, am neuen Tag noch 420 min; hotel über Mitternacht 480 min; Monat über zwei Kneipen 1650 DM, voll ab Tag 52, Stelle bleibt
+  ✔ A4 Laden zahlt nicht mehr – 62 Tage, 2 Läden (Kiosk, Kneipe mit einem freien Platz): Lohn 2418 DM, jeder der 8794 Töpfe außer Bargeld und Topf der Bewohner an jedem Tag gleich; Ausgleich Topf → Kasse 2418 DM; Geldmenge +2419.35 DM (Zufluss von auswärts +2419.35 DM); Topf leer: 5 DM, 0 DM, danach wieder 9.6 DM je Stunde
+  ✔ A5 Schicht endet – verlassen nach 75 min, Festnahme, Pleite, Fahndung, weg und vorgespult: 60 min bezahlt, Sprung über Pleite, Laden gekauft → Stelle weg; beginnen nur mit Stelle, nah, offen, einmal
+  ✔ A6 Zuverlässigkeit – Mo angenommen, Do 60 min → bleibt; Fr, Mo, Di (59 min) → weg am Mi 0 Uhr, 14 Tage gesperrt; 15 Schichten in 3 Wochen, gekündigt ohne Sperre; Vorspulen 1 Woche → weg
+  ✔ A7 Ereignisse und Leute – 3 h 50 min: 2 Schicht-Ereignisse, 7× Kundschaft an der Tür; mit Leuten an 16 Läden: 88 nahmen die Kundschaft wahr, 26 gingen hin (30 %), 17 schauten; Schichtbeginn: 13 von 86 schauten; unbesetzt: 118 von 159 blieben stehen oder schauten; 8 Läden mit verdecktem Türpunkt, davon 0 ohne Wahrnehmung; 0 Zeugen, 0 Meldungen
+  ✔ A8 Daten des Spiels – 476 Läden am Mittwoch 12 Uhr: 308 mit Stelle zu 9.60 DM je Stunde, sonst {"keine_ausbildung":164,"zu":1,"kein_platz":3}
+  ✔ A9 Gleichlauf – Probelauf zweimal 1099303511 (33 Schichten, 1848.00 DM Lohn); mit Kern ohne Job = ohne Kern (8794 Geldtöpfe nach 40 Tagen gleich)
+    Langlauf 240 Spieltage, jeden Arbeitstag 8 h in L140 (kneipe): 172 Schichten, Lohn 13011.60 DM; Tage in Not mit Job 10, ohne 10; Pleiten des Ladens 0 / 0, der Stadt 95 / 95; Töpfe ungleich (außer Bargeld und Topf der Bewohner) 0 von 8794; Geldmenge mit Job +11364.15 DM, Zufluss von auswärts +11364.15 DM; Topf der Bewohner vor Schichtbeginn nie unter 5.82 Mio. DM sauber
+  ✔ A1 Geld stimmt – geld.pruefe(), wirtschaft.pruefe() und arbeit.pruefe() nach jedem Fall und jedem Tag des Langlaufs 0
+ERGEBNIS: 9 von 9 Prüfungen

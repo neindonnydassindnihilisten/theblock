@@ -1,0 +1,14 @@
+$ node /home/user/theblock/test/k3-mitfahren.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-mitfahren
+=== Prüfung Mitfahren (test/k3-mitfahren.cjs) ===
+  ✔ M1 Einsteigen – 3,9 m ja / 4,1 m nein, im Auto nein, anderer Halt nein, zweimal nein, fahrender Bus nein (Szene {"t_an":137254.25834772852,"plan":136981.25834772852})
+  ✔ M2 Fahrschein – Schein entwertet ohne Geld; beim Fahrer 320 Pf; 3,19 DM nein; schwarz zuerst 200 + 120; schwarz nichts; Geld-Prüfung 0
+  ✔ M3 Mitfahren – Fahrt {"halte":["L1-H04","L1-H05"],"fuhr":4545,"max_d":0,"ende":{"fahrt":1,"grund":"endhalt","halt":"L1-H06","bus":"L1#4"},"schritte":5908}; Tag 0 Bahnhof ok
+  ✔ M4 Aussteigen – nur stehend; 1,5 m neben dem Schild auf der Gehwegseite; ohne Fahrt nein
+  ✔ M5 Endstation, Feierabend – Endhalt L1-H06 (nicht vorher); Feierabend {"fahrt":1,"grund":"feierabend","halt":"L1-H03","bus":"L1#5"}; steht um 23 Uhr {"seit":"23.0008","fahrt":1,"grund":"feierabend","halt":"L1-H04","bus":"L1#3"}; Einsteigen 22:58 mit Abfahrt danach und 23:00 nein; nie im Bus außer Dienst
+  ✔ M6 Vorspulen – Ziele bis Endhalt; rückwärts/hinter Endhalt/andere Linie/Fahndung nein; Uhr = eigener Plan (stehend ±2 Spielsekunden, fahrend ±3 echte s) [{"soll":126306.01773070484,"ist":126307.01773070483,"andere":0,"vorher":null},{"soll":133156.79586228565,"ist":133207.6724553214}]; Betriebsschluss 91×, nie zu Unrecht
+  ✔ M7 Kontrolle – Langlauf {"fahrten":459,"n_ab":2203,"n_k":91,"rate":0.0413,"betriebsschluss":91,"schwarz_fahrten":183,"mehrfach":3}; mit Schein nie Geld; schwarz einmal 60 DM; ohne Geld Personalien, raus am nächsten Halt (echt und beim Vorspulen)
+  ✔ M8 Schwarzfahren lohnt nicht – Erwartung über 3 Abschnitte 7.13 DM > 3,20 DM
+  ✔ M9 Bus weg – Sprung räumt den Bus → Fahrt endet „verloren“, keine Fahrt ohne Bus; Langlauf ohne verlorene Fahrt
+  ✗ M10 Gleichlauf, unberührt – tools/welt_motor.html geändert
+ERGEBNIS: 9 von 10 Prüfungen

@@ -1,0 +1,10 @@
+$ node /home/user/theblock/test/k3-cockpit.cjs
+# Ordner /tmp/pruefstand-mh/node/k3-cockpit
+Ego am Steuer 1280×720 mit Innenraum: 24512 Zeichenbefehle in 6 s, alle gleich dem alten cockpit() (Schalthand 63×, Lenkrad mit einer Hand 63×, Finger am Radio 24×)
+Ego am Steuer 800×1000 mit Innenraum: 10167 Zeichenbefehle in 6 s, alle gleich dem alten cockpit() (Schalthand 63×, Lenkrad mit einer Hand 63×, Finger am Radio 24×)
+Ego am Steuer 1280×720 nur Armaturenbrett: 72087 Zeichenbefehle in 6 s, alle gleich dem alten cockpit() (Schalthand 63×, Lenkrad mit einer Hand 63×, Finger am Radio 24×)
+Armaturen am Rand: 38100 Zeichenbefehle in 5 s (1 → 2 → 3 → R → 1), alle gleich Dash.frame(); Knüppel zuletzt bei 70, 268 (alt 70, 268)
+Antippen der Kulisse: 1296 von 1296 Stellen wählen denselben Gang wie im alten Spiel
+Ton am Steuer: 288 Lagen (Gang × Tempo × Gas × Querschlupf), Drehzahl, Gas, Tonhöhe und Quietschen höchstens 0.0e+0 neben Game.audio; Motor bei Drehzahl ½, Vollgas, Gang 1: 97.0 Hz, Filter 1150 Hz, Lautstärke 0.135 (alt 97.01 / 1150 / 0.135)
+Sender: Boom Bap FM gleich, Rave 94 gleich, Yard Riddim gleich, Electro 83 gleich (64 Schritte je Sender)
+COCKPIT: ok

@@ -1,0 +1,7 @@
+$ node /home/user/theblock/test/k3-verkehrsleute-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-verkehrsleute-welt
+Datei: der-block-spiel-raster-stadt.html
+  Markt, Knopf Zusammenstoß: 2 Läufer reagieren (1 flieht, 1 schaut), Kästchen gezeichnet 2
+  im Auto true, bis 78 km/h, Kasten 0.9 m von der Figur; Taste G: 1× gehupt, als Ereignis des Spielers 1
+  Sprungpunkt Ampel am Bahnhof vorhanden
+B4 WELT: ok

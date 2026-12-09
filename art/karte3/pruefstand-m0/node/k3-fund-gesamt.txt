@@ -1,0 +1,9 @@
+$ node /home/user/theblock/test/k3-fund-gesamt.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-fund-gesamt
+=== Prüfung Fundsachen in der Gesamtwelt (test/k3-fund-gesamt.cjs) ===
+  ✔ GF1 Fund in der Gesamtwelt – 3310 Dinge an Tag 1; Kram 2 DM in die Tasche; Kleingeld 3.6 DM aus dem Topf der Bewohner
+  ✔ GF2 Festnahme, Gewahrsam und drinnen – Festnahme: im Gewahrsam weder Durchwühlen noch Verkaufen, Tasche bleibt (1)
+  ✔ GF3 im eigenen Auto und als Fahrgast – im Auto und als Fahrgast (Bus, Bahn, Taxi): weder Durchwühlen noch Verkaufen; zu Fuß beides
+  ✔ GF4 Trödler der echten Wirtschaft – 4 Stücke → 11.20 DM, Kasse L095 gleich; L097 nach der Pleite zu
+  ✔ GF5 Gleichlauf und unberührt – zweimal 1428070789; ohne Handlung alle Töpfe wie ohne Kern
+ERGEBNIS: 5 von 5 Prüfungen

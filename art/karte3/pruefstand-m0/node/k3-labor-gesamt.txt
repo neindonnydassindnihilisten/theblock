@@ -1,0 +1,10 @@
+$ node /home/user/theblock/test/k3-labor-gesamt.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-labor-gesamt
+=== Prüfung Labor in der Gesamtwelt (test/k3-labor-gesamt.cjs) ===
+  ✔ GL1 Labor in der Gesamtwelt – Wohnung W1 gekauft, Labor 45 000 DM (Schwarzgeld, nach auswärts), 3 Spielstunden → 3 Stück, abgeholt in die Tasche
+  ✔ GL2 Festnahme und Gewahrsam – Festnahme: 2 abgeholte Stück eingezogen, Labor bleibt und stellt weiter her; im Gewahrsam weder Abholen noch Einrichten
+  ✔ GL3 Fahndung der echten Polizei – Stufe 1: Einrichten abgewiesen, nichts abgebucht; gesucht abholen: 1 Stück
+  ✔ GL4 im eigenen Auto und als Fahrgast – im Auto und als Fahrgast (Bus, Bahn, Taxi): weder Einrichten noch Abholen; zu Fuß beides
+  ✔ GL5 Verkauf und Unterschlupf – drinnen 2 Stück abgeholt (Verkauf von drinnen gesperrt); verkauft mit 1 Stück im Lager: Labor weg
+  ✔ GL6 Gleichlauf und unberührt – zweimal 3574181972; ohne eingerichtetes Labor alle Töpfe wie ohne Kern
+ERGEBNIS: 6 von 6 Prüfungen

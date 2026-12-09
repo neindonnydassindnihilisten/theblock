@@ -1,0 +1,28 @@
+$ node /home/user/theblock/test/k3-szenen.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-szenen
+=== Prüfung Szenen am Straßenrand (test/k3-szenen.cjs) ===
+  ✔ Z1 Takt und Auswahl – erste Szene genau nach 120 s (vorher keine), dann je Takt, nie zwei zugleich; Paar 3,0 ja / 3,1 nein; Raub: Krimineller und Opfer 10,0 ja / 10,1 nein (Prügelei weiter 3 m), ohne Prügelei-Paar ein Raub statt „kein Paar“; Spieler 100 ja / 100,5 nein; nicht Alte (Junge ja), Liegende, Reagierende, Kämpfende, Angreifer, Stehende von Leute II, nicht auf dem Übergang; Raub nur mit Kriminellem; Arten je rund zur Hälfte
+  ✔ Z2 Prügelei – beide stehen 30 s ohne eigene Reaktion, Streit alle 5 s am Ort (6 Ereignisse), Start und Ende; der Ängstlichere flieht vor dem Sieger, der Sieger geht in seine Richtung weiter; Zuschauer reagieren; Gefahr oder Angriff unterbricht; Gehtempo
+  ✔ Z3 Handtaschenraub – nur Kriminelle rauben (a oder b), bei zweien der Jähzornigere, bei Gleichstand die kleinere Nummer; Panik am Opfer mit dem Opfer als Auslöser; beide fliehen voreinander; Takt neu; keine Zeugen, Meldung, Fahndung, Tat des Spielers; Fassung 5: bis 2,0 m sofort, ab 2,1 m Anlauf mit Renntempo, 8 m eingeholt, nach 15 s entwischt, unterbrochen, gestört; Fassung 6: Schwere 1, eine Reaktion, Ziel 4 m hinter dem Opfer, neu alle 1 s, jede fremde Reaktion unterbricht, Opfer bei Leute II, Übergang (Opfer entwischt, Täter unterbrochen), Schlag ans Opfer
+  ✔ Z4 Der Spieler stört, Blase – Faust an a oder b, Schuss an b: Szene endet („gestört“), der andere ist Zeuge deiner Tat; Beteiligter a oder b aus der Blase: Ende, der andere geht weiter; Treffer an einem Zuschauer stört nicht; Fassung 6: Raub-Blase (Täter, Opfer), Täter in alter Richtung
+fatal: invalid object name '2486a60'.
+fatal: invalid object name '2486a60'.
+fatal: invalid object name '2486a60'.
+fatal: invalid object name '2486a60'.
+fatal: invalid object name '2486a60'.
+fatal: invalid object name '2486a60'.
+fatal: invalid object name '2486a60'.
+fatal: invalid object name '2486a60'.
+fatal: invalid object name '2486a60'.
+fatal: invalid object name '2486a60'.
+fatal: invalid object name '2486a60'.
+fatal: invalid object name '2486a60'.
+fatal: invalid object name '2486a60'.
+fatal: invalid object name '2486a60'.
+fatal: invalid object name '2486a60'.
+fatal: invalid object name '2486a60'.
+fatal: invalid object name '2486a60'.
+fatal: invalid object name '2486a60'.
+  ✗ Z5 Gleichlauf, Zustand, Langlauf – alle Systeme mit Szenen ohne Takt gleich wie ohne; Prüfsumme zweimal gleich; jedes Feld im Zustand; Selbstprüfung; Langlauf 12 echte Minuten; Kerne unverändert · FEHLER: tools/welt_motor.html: nicht im Stand 2486a60 | dist/der-block-karte3.html: nicht im Stand 2486a60
+Gemessen: Arten: 1007 Raube von 2000 Szenen · drei Paare in 300 Wahlen: 90/104/106 · Anlauf 8 m: Zugriff nach 2.7 s · Körperverletzung neben dem Täter: 6-mal unterbrochen, 0-mal weiter · gestört, Schwere des anderen: 2 = 2 · Langlauf 12 echte Minuten: 4 Prügeleien, 2 Raub-Anläufe (1 vollendet, 1 entwischt), 0 ohne Paar · 18 Dateien unverändert
+ERGEBNIS: 4 von 5 Prüfungen

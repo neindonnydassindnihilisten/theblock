@@ -1,0 +1,37 @@
+$ node /home/user/theblock/test/k3-verkehr-motor.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-verkehr-motor
+Ampel-Platzhalter {"zahl":66,"knoten":19}
+Netz in der Datei {"gegen":1218,"einspurig":26,"nahLang":2105,"segmente":4907,"parken":6972} voll {"gegen":1218,"einspurig":26,"nahLang":2105,"segmente":4907,"parken":6972}
+Test: Verkehr B – Autos erscheinen ganz außer Sicht (behoben) {"autos":20,"nah":15,"zus":0,"ohne":0,"imBild":0,"runde":1816,"uhr":"08:30","haengt":0,"leute":41,"gezeichnet":40,"angefahren":0,"beiRot":0}
+Test: Verkehr B – Bus biegt ab, Gegenverkehr wartet aufs Heck (behoben) {"autos":17,"nah":7,"zus":0,"ohne":0,"imBild":0,"runde":3628,"uhr":"09:00","haengt":0,"leute":16,"gezeichnet":14,"angefahren":0,"beiRot":0}
+Test: Verkehr B – Bus an der Ampel neben dem Nachbarbogen (behoben) {"autos":15,"nah":6,"zus":0,"ohne":0,"imBild":0,"runde":5439,"uhr":"09:30","haengt":0,"leute":16,"gezeichnet":14,"angefahren":0,"beiRot":0}
+Test: Verkehr B – Bus und Rechtsabbieger nebeneinander, wer länger wartet, fährt (behoben) {"autos":14,"nah":8,"zus":0,"ohne":0,"imBild":0,"runde":7249,"uhr":"10:00","haengt":0,"leute":24,"gezeichnet":24,"angefahren":0,"beiRot":0}
+Test: Verkehr B – Sattelzug neben der Nachbarspur am Knick (Wallring, behoben) {"autos":14,"nah":5,"zus":0,"ohne":0,"imBild":0,"runde":9060,"uhr":"10:31","haengt":0,"leute":24,"gezeichnet":23,"angefahren":0,"beiRot":0}
+Test: Verkehr B – Sattelzug wartet am Knick auf den Gegenverkehr (Wallring, StVO § 6) {"autos":17,"nah":7,"zus":0,"ohne":0,"imBild":0,"runde":10870,"uhr":"11:01","haengt":0,"leute":16,"gezeichnet":14,"angefahren":0,"beiRot":0}
+Test: Verkehr B – Parkverbot am Knick, Lkw streift nicht (behoben) {"autos":11,"nah":4,"zus":0,"ohne":0,"imBild":0,"runde":12681,"uhr":"11:31","haengt":0,"leute":30,"gezeichnet":29,"angefahren":0,"beiRot":0}
+Test: Verkehr B – Wagentypen Hafen (Tag) {"autos":10,"nah":5,"zus":0,"ohne":0,"imBild":0,"runde":14491,"uhr":"12:01","haengt":0,"leute":30,"gezeichnet":29,"angefahren":0,"beiRot":0}
+Test: Verkehr B – Wagentypen Meile (Nacht) {"autos":23,"nah":13,"zus":0,"ohne":0,"imBild":0,"runde":16302,"uhr":"12:31","haengt":0,"leute":40,"gezeichnet":38,"angefahren":0,"beiRot":0}
+Test: Verkehr B – Autos fahren am haltenden Bus vorbei {"autos":23,"nah":18,"zus":0,"ohne":0,"imBild":0,"runde":18112,"uhr":"13:01","haengt":0,"leute":30,"gezeichnet":27,"angefahren":0,"beiRot":0}
+Test: Verkehr B – Stau an der Ampel löst sich, Einsatzwagen {"autos":19,"nah":14,"zus":0,"ohne":0,"imBild":0,"runde":19923,"uhr":"13:32","haengt":0,"leute":30,"gezeichnet":27,"angefahren":0,"beiRot":0}
+Test: Verkehr B – Leute reagieren auf dein Auto (Markt) {"autos":14,"nah":13,"zus":0,"ohne":0,"imBild":0,"runde":21733,"uhr":"14:02","haengt":0,"leute":36,"gezeichnet":35,"angefahren":0,"beiRot":0}
+Test: Verkehr B – Unfall am Markt (Knopf) {"autos":11,"nah":4,"zus":0,"ohne":0,"imBild":0,"runde":23544,"uhr":"14:32","haengt":0,"leute":36,"gezeichnet":35,"angefahren":0,"beiRot":0}
+Test: Verkehr B – Hupen an der Ampel (Bahnhof) {"autos":18,"nah":6,"zus":0,"ohne":0,"imBild":0,"runde":25354,"uhr":"15:02","haengt":0,"leute":30,"gezeichnet":28,"angefahren":0,"beiRot":0}
+Test: Verkehr B – Streife im Verkehr (Bahnhof) {"autos":16,"nah":12,"zus":0,"ohne":0,"imBild":0,"runde":27165,"uhr":"15:32","haengt":0,"leute":30,"gezeichnet":27,"angefahren":0,"beiRot":0}
+Test: Verkehr B – Polizei kommt zum Unfall (Markt) {"autos":11,"nah":5,"zus":0,"ohne":0,"imBild":0,"runde":28975,"uhr":"16:02","haengt":0,"leute":37,"gezeichnet":35,"angefahren":0,"beiRot":0}
+Test: Verkehr B – Festnahme mit Streifenwagen {"autos":10,"nah":2,"zus":0,"ohne":0,"imBild":0,"runde":30786,"uhr":"16:33","haengt":0,"leute":36,"gezeichnet":34,"angefahren":0,"beiRot":0}
+Test: Verkehr B – Auto aufbrechen (Bahnhof) {"autos":18,"nah":10,"zus":0,"ohne":0,"imBild":0,"runde":32596,"uhr":"17:03","haengt":0,"leute":31,"gezeichnet":29,"angefahren":0,"beiRot":0}
+Test: Verkehr B – Fahrer herausziehen (Ampel Bahnhof) {"autos":17,"nah":10,"zus":0,"ohne":0,"imBild":0,"runde":34407,"uhr":"17:33","haengt":0,"leute":30,"gezeichnet":27,"angefahren":0,"beiRot":0}
+Test: Verkehr B – gesuchtes Auto (Sachfahndung) {"autos":21,"nah":12,"zus":0,"ohne":0,"imBild":0,"runde":36217,"uhr":"18:03","haengt":0,"leute":40,"gezeichnet":37,"angefahren":0,"beiRot":0}
+Test: Verkehr B – Unfall und Schaden (Bahnhof) {"autos":21,"nah":16,"zus":0,"ohne":0,"imBild":0,"runde":38028,"uhr":"18:33","haengt":0,"leute":40,"gezeichnet":34,"angefahren":0,"beiRot":0}
+Test: Verkehr B – Werkstatt (Reparatur) {"autos":18,"nah":7,"zus":0,"ohne":0,"imBild":0,"runde":39838,"uhr":"19:03","haengt":0,"leute":40,"gezeichnet":38,"angefahren":0,"beiRot":0}
+Test: Verkehr B – Autohändler (Kaufen und Holen) {"autos":14,"nah":3,"zus":0,"ohne":0,"imBild":0,"runde":41649,"uhr":"19:34","haengt":0,"leute":33,"gezeichnet":31,"angefahren":0,"beiRot":0}
+Test: Verkehr B – Tuning (Werkstatt) {"autos":16,"nah":4,"zus":0,"ohne":0,"imBild":0,"runde":43459,"uhr":"20:04","haengt":0,"leute":36,"gezeichnet":32,"angefahren":0,"beiRot":0}
+Test: Verkehr B – Straßenrennen (Treffpunkt, nachts) {"autos":15,"nah":10,"zus":0,"ohne":0,"imBild":0,"runde":45270,"uhr":"20:34","haengt":0,"leute":36,"gezeichnet":30,"angefahren":0,"beiRot":0}
+Test: Verkehr – Ampel {"autos":18,"nah":12,"zus":0,"ohne":0,"imBild":0,"runde":47080,"uhr":"21:04","haengt":0,"leute":12,"gezeichnet":12,"angefahren":0,"beiRot":0}
+Test: Verkehr – Vorfahrt {"autos":14,"nah":11,"zus":0,"ohne":0,"imBild":0,"runde":48891,"uhr":"21:34","haengt":0,"leute":36,"gezeichnet":36,"angefahren":0,"beiRot":0}
+Test: Verkehr – Kreisel {"autos":15,"nah":10,"zus":0,"ohne":0,"imBild":0,"runde":50701,"uhr":"22:05","haengt":0,"leute":34,"gezeichnet":31,"angefahren":0,"beiRot":0}
+Test: Verkehr – rechts vor links {"autos":11,"nah":6,"zus":0,"ohne":0,"imBild":0,"runde":52512,"uhr":"22:35","haengt":0,"leute":20,"gezeichnet":20,"angefahren":0,"beiRot":0}
+Test: Fußgänger – Übergang ohne Ampel {"autos":14,"nah":8,"zus":0,"ohne":0,"imBild":0,"runde":54322,"uhr":"23:05","haengt":0,"leute":16,"gezeichnet":14,"angefahren":0,"beiRot":0}
+Test: Fußgänger – Ampel-Übergang {"autos":17,"nah":9,"zus":0,"ohne":0,"imBild":0,"runde":56133,"uhr":"23:35","haengt":0,"leute":20,"gezeichnet":17,"angefahren":0,"beiRot":0}
+Test: Fußgänger – Fußweg über die Straße {"autos":18,"nah":8,"zus":0,"ohne":0,"imBild":0,"runde":57943,"uhr":"00:05","haengt":0,"leute":8,"gezeichnet":8,"angefahren":0,"beiRot":0}
+VERKEHR MOTOR: FEHLER ["Test: Verkehr B – Festnahme mit Streifenwagen: kaum Autos in der Nähe (2)"]

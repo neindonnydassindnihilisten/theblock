@@ -1,0 +1,16 @@
+$ node /home/user/theblock/test/k3-rennen.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-rennen
+=== Prüfung Straßenrennen B9 (test/k3-rennen.cjs) ===
+  ✔ R1 Treffpunkte – T1 (1365, 1405), T2 (832, 559), T3 (1979, 1987); Hauptstraße, auf der Spur, ≥ 400 m; aktiv 21–6 Uhr
+  ✔ R2 Start – 500 DM schwarz zuerst an die Szene (dazu 3 × 500 der Gegner von außerhalb), Countdown 3 s, zweiter Start: laeuft · 14 Uhr: tag · zu Fuß: zu_fuss · fährt 3 m/s: faehrt · 16 m: zu_weit · Fahndung: fahndung · Gewahrsam: gewahrsam · beim Lackierer: drin · Wagen kaputt: kaputt · 5:30 Uhr (letzter Start vor 5): zu_spaet · 499 DM: zu_wenig · abgelehnter Start würfelt nichts · 14 m: gestartet
+  ✔ R3 Strecke – T1: Runde 1456 m, 27 Tore, 41 Stücke · T2: Runde 766 m, 14 Tore, 19 Stücke · T3: Runde 1046 m, 19 Tore, 15 Stücke · 12 Strecken 842–1580 m, ohne vermeidbare Gasse · Sprint 1600 m, Sperre bis zum Ziel · 27 Sprints mit 560–1 600 m: Sperre bis zum Ziel · gleiche Saat: gleiche Strecke
+  ✔ R4 Gegner – 3 Gegner, Spitze 60.0/55.7/47.7 m/s, Kurven ≤ √(7 · Kraft · r), Radius im Kreis richtig, im Ziel nach 86/85/84 s (1456 m)
+  ✔ R5 Tore – Tor 2 vor Tor 1: zählt nicht · Tor bis 12 m · drei Tore der Reihe nach
+  ✔ R6 Sieg und Niederlage – vor den Gegnern im Ziel: Platz 1, +1 000 DM Schwarzgeld · alle Gegner vor ihm im Ziel: aus, Platz 4, nichts · knapp hinter dem ersten Gegner: Platz 2, verloren; im Rennen hinten: Platz 4
+  ✔ R7 Abbruch – 280 m vom nächsten Tor: verfahren · ausgestiegen: ausgestiegen · Wagen kaputt: kaputt · im Countdown gerollt: fehlstart · stehen geblieben: aus, wenn alle Gegner im Ziel sind · 250 m: läuft weiter
+  ✔ R8 Verkehr – Start: 3 ungesehene Wagen fort (von 7 auf der Strecke), Typ-Wagen bleiben (1); 60 s: 0 neu auf der Strecke, 15 daneben · nach dem Rennen keine Sperre
+  ✔ R9 Szene – nachts: 2 Wagen am Treffpunkt (2 freie Plätze bis 40 m) · 50 Fans 7 m neben der Strecke, 20 mit Absperrauto · nachts im Blick: nicht aufgebaut · tags: keins · 6 Uhr im Blick: bleibt · weg: Szene abgebaut, Plätze frei
+  ✔ R10 Gleichlauf – ohne Rennen (Bahnhof, nachts): 1808270649 = ohne Kern · mit Rennen gleich, Gegner und Tor in der Prüfsumme
+  ✔ R11 Langlauf – saat 201: im Ziel, Platz 1, 48 s · saat 202: im Ziel, Platz 1, 51 s · saat 203: im Ziel, Platz 1, 74 s
+  ✗ R12 Unberührt – tools/welt_motor.html geändert
+ERGEBNIS: 11 von 12 Prüfungen

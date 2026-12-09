@@ -1,0 +1,9 @@
+$ node /home/user/theblock/test/k3-flohmarkt-gesamt.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-flohmarkt-gesamt
+=== Prüfung Flohmarkt in der Gesamtwelt (test/k3-flohmarkt-gesamt.cjs) ===
+  ✔ GM1 Flohmarkt in der Gesamtwelt – 24 Stände am Samstag; Stück für 2.00 DM in die Tasche des Funds der Welt, Geld in den Topf der Bewohner
+  ✔ GM2 Festnahme, Gewahrsam und drinnen – Festnahme schließt den eigenen Stand; im Gewahrsam und drinnen weder Kaufen, Bieten noch Stand
+  ✔ GM3 im eigenen Auto und als Fahrgast – im Auto und als Fahrgast (Bus, Bahn, Taxi): weder Kaufen, Bieten noch Stand; Einsteigen schließt den Stand
+  ✔ GM4 echte Wirtschaft: eigener Stand und Trödler – 6 Stücke gekauft, 5 am eigenen Stand für 2.50 DM (sauber aus dem Topf der Bewohner), Rest beim Trödler
+  ✔ GM5 Gleichlauf und unberührt – zweimal 2306550359; ohne Handlung alle Töpfe wie ohne Kern
+ERGEBNIS: 5 von 5 Prüfungen

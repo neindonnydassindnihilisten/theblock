@@ -1,0 +1,12 @@
+$ node /home/user/theblock/test/k3-flohmarkt.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-flohmarkt
+=== Prüfung Flohmarkt (test/k3-flohmarkt.cjs) ===
+  ✔ M2 Stände und Zeiten – 25 Plätze, kleinster Abstand 6.38 m; 21 Tage: Grenzen der Zeiten genau, werktags 15 verschiedene Mengen zu 4
+  ✔ M3 Angebot – 87187 Stücke an 19400 Ständen über 2000 Tage: Tonträger 29.8 %, Kram 2–36 DM, Mittel 10.39 DM
+  ✔ M4 Kaufen – Kauf zum angesagten Preis (Topf der Bewohner +, nur sauberes Geld), alle 12 Ablehnungsgründe, Tonträger in der Sammlung, am nächsten Markttag neues Angebot
+  ✔ M5 Feilschen – Untergrenze 950 Pf angenommen, 900 abgelehnt (Gegengebot 1100), unter der Hälfte kein Entgegenkommen, Gebot über dem Preis zahlt den Preis, verärgert beim 3., ungültige Gebote (auch nicht in 50 Pf) zählen nicht
+  ✔ M6 Eigener Stand – Kaufchance: 24 Samstage/Sonntage 1144 Verkäufe (erwartet 1185), 40 Werktage 402 (erwartet 395); Sprung von 8 auf 12 Uhr: 8 Verkäufe wie Schritt für Schritt; genau nachgerechnet: Aufmachen 8:00:30, ganzer Samstag bis 15:59 mit Sprung über 16 Uhr, Sprung Freitag → Samstag, zwei Treffer in einer Minute
+  ✔ M7 Kein Kreislauf – 2529 Stücke an 60 Tagen: Untergrenze immer ≥ 0,7 × Wert; Kauf von 8 Stück zur Untergrenze (8650 Pf), am eigenen Stand 2 verkauft für 750 Pf ohne Gebühr
+  ✔ M8 Gleichlauf und Ereignisse – Prüfsumme fest; ohne Handlung jeder Topf gleich; Prüfsumme sieht Gegengebot, Ablehnungen, eigenen Stand; ein Ereignis je Handel
+  ✔ M1 Geld stimmt – pruefe() aller Kerne nach jedem Fall 0; 34 Tage mit und ohne Flohmarkt: jeder der 8794 Töpfe außer Bargeld und Topf der Bewohner an jedem Tag gleich; werktags 40 Tonnen und ein Kauf, am Wochenende eigener Stand zu 0,5: 5 Markttage mit Stand, Gebühren 100.00 DM, Verkauf 218.50 DM (beim Trödler ein Drittel: 145.67 DM), Käufe 22.00 DM; je Markttag mit Stand (8 Spielstunden) nach Gebühr 23.70 DM, je Spielstunde 2.96 DM (Tagelohn 8 DM)
+ERGEBNIS: 8 von 8 Prüfungen

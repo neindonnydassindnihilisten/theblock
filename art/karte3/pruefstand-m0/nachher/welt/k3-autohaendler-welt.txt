@@ -1,0 +1,8 @@
+$ node /home/user/theblock/test/k3-autohaendler-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-autohaendler-welt
+Datei: der-block-spiel-raster-stadt.html
+  Händler: „Kaufen: Rostlaube“ → Gekauft: rostlaube für 900 DM – steht am Händler; Wagen des Motors da, 31.2 m vom Laden, bezahlt 900 DM sauber
+  eingestiegen (Eintrag = Auto des Spielers: true), Lage des Eintrags beim Aussteigen 0.00 m neben dem Wagen; „Holen“: Geholt: E1 – steht am Händler, jetzt 31.2 m vom Laden (466.6 m vom Ort, an dem er stand)
+  Tuner: „Tuning: motor“ → motor Stufe 1 (380 DM) (380 DM), „Tuning: panzer“ → panzer Stufe 1 (1300 DM); „Schaden −30 %“ mit Panzer: 55.4 → 32.0 %; Fahrwerte {"spitze":1.07,"zug":1.1400000000000001,"bremse":1,"haftung":1,"lenkung":1,"nitro":false}
+  Probelauf: Seite 1359716762 (1852.30,1092.40), Node 1359716762 (1852.30,1092.40)
+B8 WELT: ok

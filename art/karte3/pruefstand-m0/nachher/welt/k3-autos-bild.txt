@@ -1,0 +1,10 @@
+$ node /home/user/theblock/test/k3-autos-bild.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-autos-bild
+Test: Verkehr – Ampel {"n":62,"kasten":31,"lang":0,"kurz":31}
+Test: Verkehr – Vorfahrt {"n":139,"kasten":12,"lang":2,"kurz":10}
+Test: Verkehr B – Wagentypen Hafen (Tag) {"n":47,"kasten":6,"lang":0,"kurz":6}
+AB3 Abweichung 46.6 Wagen bei [749.8267000516391,1980.6341106045202]
+AB1 ok
+AB2 ok
+AB3 ok
+AB4 ok

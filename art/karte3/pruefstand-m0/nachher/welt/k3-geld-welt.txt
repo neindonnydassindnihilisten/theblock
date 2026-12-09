@@ -1,0 +1,12 @@
+$ node /home/user/theblock/test/k3-geld-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-geld-welt
+Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB
+Probelauf Seite: {"summe":426740927,"handlungen":2999,"fehler":0} · Node: 426740927
+Orte gleich wie geld-orte.json: 47 Automaten, 2 Verstecke
+Sprungpunkte: Test: Geld – Geldautomat Schweinspart (eigene Bank) [Getestet (Gamedesign 25.–27.11.)] · Test: Geld – Geldautomat Deutsch & Blank (fremde Bank) [Getestet (Gamedesign 25.–27.11.)] · Test: Geld – Versteck [Getestet (Gamedesign 25.–27.11.)]
+Am eigenen Automaten: {"zettel":"Geldautomat Schweinspart (Platzhalter, unsichtbar)eigene Bank, ohne Gebühr · heute abgehoben 0,00 DM von 1.000,00 DMKont","spieler":[1535,1348]}
+Abheben eigene Bank: {"leer":true,"bar":15000,"konto":40000,"anzeige":"Konto −100,00 DM · +100,00 DM → 150,00 DM"}
+Am fremden Automaten: {"zettel":"Geldautomat Deutsch & Blank (Platzhalter, unsichtbar)fremde Bank: 4,00 DM Gebühr bis 400 DM, darüber 1 % · heute abgehob","spieler":[1411,1413]} {"konto":34600,"bar":20000}
+Versteck: {"zettel":"Versteck 1 (Platzhalter)darin 0,00 DM (schwarz 0,00 DM)alles hineinalles heraus","spieler":[1134,1428]} {"vor":20000,"nach":20000,"bar":0,"pruefe":{"negativ":0,"nicht_ganzzahl":0,"konto_schwarz":0,"schwarz_abweichung":0,"sauber_ohne_quelle":0}}
+Portemonnaie (P): true
+GELD-WELT: ok

@@ -1,0 +1,16 @@
+$ node /home/user/theblock/test/k3-leben.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-leben
+=== Prüfung Leben (test/k3-leben.cjs) ===
+  ✔ L1 Schaden und Stufen – Schaden genau und gerundet, 8 falsche Aufrufe abgewiesen, 6 Arten, 12 Stufen-Grenzen, nie unter 0, 3 Ereignisse, Tag 0
+  ✔ L2 Sturz – 22 Fallhöhen (Knicke, dazwischen, knapp daneben, über 40 m tödlich), Liegen über 10 m genau 0,7 s (bei genau 10 m nicht)
+  ✔ L3 Angefahren – 18 Tempi in m/s (Knicke 10, 30, 50, 65 km/h, dazwischen, darüber)
+  ✔ L4 Verletzt – 7 Lebenswerte: Tempo 0.75 bis Leben 33, sonst 1; nach dem Heilen wieder 1
+  ✔ L5 Tod – Bargeld 50 + 300 DM an die Senke, Konto und Versteck bleiben, 2 Waffen und 3 Ware weg, Krankenhaus 1506.3/569.4, Ereignis; mit Polizei: Stufe 1 → 0, Laden ruft nicht mehr an (ohne Tod Stufe 1)
+  ✔ L6 Krankenhaus und Entlassung – im Krankenhaus kein Schaden, kein Heilen, Tempo 0; Entlassung nach 6 Spielstunden (gewartet und mit Uhrsprung, über Mitternacht), Leben 100, Ereignis, zweiter Tod
+  ✔ L7 Behandlung – 120 DM nach auswärts, schwarz zuerst, 8 m beidseitig, 119,99 DM reicht nicht, gesund und im Auto abgewiesen, rund um die Uhr, Ereignis
+  ✔ L8 Verband – 12 DM in die Kasse, +25 bis höchstens 100, Öffnungszeiten beidseitig (werktags, samstags, sonntags), 8 m, Pleite, 11,99 DM, 18 Apotheken
+  ✔ L9 Essen – 5 DM in die Kasse, +10, satt 2 Spielstunden beidseitig, täglich 10–22 Uhr beidseitig, 8 m, 27 Imbisse
+  ✗ L10 Zustände, Gleichlauf, Langlauf – geschützt in Gewahrsam, drinnen, als Fahrgast (auch über die Verknüpfung der Probe); Prüfsumme 2457457991 zweimal; Polizei I/II mit und ohne Leben gleich; Langlauf 30 Spieltage; 12 Dateien wie f9005ac; Probelauf 682953327 · FEHLER: Vergleichsstand f9005ac fehlt im Klon (F78): src/k3/fundament.js | Vergleichsstand f9005ac fehlt im Klon (F78): src/k3/geld.js | Vergleichsstand f9005ac fehlt im Klon (F78): src/k3/polizei.js | Vergleichsstand f9005ac fehlt im Klon (F78): src/k3/polizei2.js | Vergleichsstand f9005ac fehlt im Klon (F78): src/k3/npc.js | Vergleichsstand f9005ac fehlt im Klon (F78): src/k3/npc2.js … (12)
+  ✔ L11 Befunde des zweiten Prüfers – 25 Fälle: Liegen und Tod, Ereignisdaten, im Krankenhaus festgehalten, genau 8 m, Rückgaben, abgelehnter Kauf ändert nichts, Schwarzgeld, Öffnungszeiten wie wirtschaft.js (auf die Sekunde, über Mitternacht), zwei Läden, Zähler, Verknüpfung (Betriebe, Wirtschaft, Regeln), satt auf die Sekunde, krummes Tempo, im Liegen kein Heilen, kein Start ohne Krankenhaus, Uhr zurück, Tod ohne Fahndung und Tat in der Runde des Todes
+Gemessen: Stürze aus 10 m bis zum Tod 5 · angefahren mit 50 km/h: 75 Punkte, zweimal ist tödlich · Langlauf 30 Spieltage: 83 Tode, 83 Entlassungen, Behandlungen 81, Verbände 66, Mahlzeiten 43, abgelehnt 3579, Geld aus dem Nichts 0 · Faust 8: 13 Treffer bis zum Tod · Schläger 21: 5 Treffer bis zum Tod · Pistole 25: 4 Treffer bis zum Tod · von Leben 10 auf 100: Krankenhaus 120 DM sofort · 4 Verbände 48 DM · 9 Mahlzeiten 45 DM in 28 Spielstunden (Imbiss nachts zu) · Apotheken offen 38 % der Woche, Imbisse 50 %; nächste Apotheke zum Krankenhaus 315 m
+ERGEBNIS: 10 von 11 Prüfungen

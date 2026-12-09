@@ -1,0 +1,16 @@
+$ node /home/user/theblock/test/k3-schaden.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-schaden
+=== Prüfung Schaden B7 (test/k3-schaden.cjs) ===
+  ✔ S1 Schaden je Stoß – Δv 3 m/s: −1.3 % (Wagen −1.3 %) · Δv 7 m/s: −7.1 % (Wagen −7.1 %) · Δv 14 m/s: −29.0 % (Wagen −29.0 %) · Δv 1.5 m/s: −0.0 % (Wagen −0.0 %) · 780 kg gegen 1 300 kg: −12.0 / −7.2 % · Unfall des Verkehrs: kein Schaden am Spieler-Auto · Wand 14 m/s: −29.4 %, dann 0 %
+  ✔ S2 Stufen – 59 % beschädigt, 24 % raucht, 0 % kaputt – je einmal gemeldet
+  ✔ S3 Zustand bleibt am Wagen – Wagen A 85.0 % bleibt, B eigener Zustand, geklauter Wagen 100 % · geklauter Unfallwagen behält 85.0 % · Wrack: nicht_klaubar · B6-Wagen gerammt: 85.0 %, keine Fahrerflucht
+  ✔ S4 Unfallwagen bleibt stehen und fährt weiter – (a) steht 35.8 Spielminuten, fährt dann weiter · (b) mit Meldung: steht 120.7 Spielminuten · (c) Rempler: fährt weiter · (d) Folgewagen fährt vorbei · (e) Bus: kein Schaden, fährt weiter
+  ✔ S5 Wrack – Wrack: steht im Blick 125 Spielminuten, außer Sicht (100 m) fort
+  ✔ S6 Angefahren ist eine Tat – saat 251: Tat, 1 Zeugen · saat 252: Tat, 0 Zeugen · saat 253: Tat, 0 Zeugen · Streife 38.0 m → Stufe 1 (4 P.) · Streife 42.0 m → Stufe 0
+  ✔ S7 Fahrerflucht – 45 m weg: Fahrerflucht am Unfallort · 35 m weg: keine · 6 Spielminuten gewartet: keine · Rempler: keine · Streife 30 m: Fahndung mit Auto · Fahrerflucht gesehen: 2 Punkte · Fahrer meldet die Fahrerflucht mit dem Auto · zwei Unfälle an einem Ort (20 m): eine Fahrerflucht · Sprung: keine Fahrerflucht · nach der Festnahme: keine Fahrerflucht · Anfahren und weg: Fahrerflucht
+  ✔ S8 Werkstatt – 40 % → 450 DM, 10 Spielminuten, 100 % · kaputt → 750 DM, danach heil · Samstag 10 Uhr: offen · Samstag 14 Uhr: zu · 35 m weg → zu_weit · geschlossen (19 Uhr) → geschlossen · fährt 2 m/s → faehrt · zu Fuß → zu_fuss · zu wenig Geld → zu_wenig · heil → heil
+  ✔ S9 Gleichlauf – Streife im Verkehr (Bahnhof): 1479776533 = 1479776533 · Markt (alles zusammen, Messwerte): 1745486157 = 1745486157 · mit Unfall gleich, Zustand in der Prüfsumme
+  ✔ S10 Langlauf – 30 Unfälle, keine Überlappung, keiner steht über 120 Spielminuten
+  ✔ S11 Spielstart – Stoß in der ersten Runde zählt (85.0 %)
+  ✗ S12 Unberührt – tools/welt_motor.html geändert
+ERGEBNIS: 11 von 12 Prüfungen

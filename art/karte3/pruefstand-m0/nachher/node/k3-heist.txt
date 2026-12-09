@@ -1,0 +1,10 @@
+$ node /home/user/theblock/test/k3-heist.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-heist
+=== Prüfung Heist I: Juwelier (test/k3-heist.cjs) ===
+  ✔ H1 Beginnen – bis 3,0 m vor der Tür ja, 3,1 m und hinter der Wand nein; nur mit Baseballschläger oder Machete in der Hand (Faust, Messer, Schlagring nicht); nur offen (18:29 ja, 18:30 nein, 6:59 nein, 7:00 ja, sonntags nein); Fahrgast und Auto nein; Alarm ueberfall_laden genau einmal an der Tür, Polizei I nimmt die Tat auf (Schwere 3)
+  ✔ H2 Vitrinen – je 2 s (eine Runde vorher nicht), 4 Stück zu je 2 500 DM, danach vorbei; doppeltes schlage() zählt nicht; über 15 m (15,1) bricht ab, 15,0 nicht, Schmuck bleibt; Einschlagen bis 3,0 m; im Auto, als Fahrgast, mit der Faust, ohne Waffe kein Einschlagen, auch nicht mitten in der Vitrine
+  ✔ H3 Hehler – 1 und 4 Vitrinen: genau 40 % als Schwarzgeld ins Bargeld, Bilanz und Selbstprüfung des Geldes stimmen, Ereignis am Hehler; nur am Hehler bis 3,0 m (3,1 m, Juwelier, Wand nein), nur offen (18:29 ja, 18:30 nein); ohne Schmuck, im Auto, als Fahrgast nichts; zweimal nicht; ohne Verkauf kein Geld
+  ✔ H4 Folgen – Festnahme und Tod nehmen den Schmuck und beenden den Heist, eine Verletzung nicht; auch nach dem Heist; zu heiß 3 Spieltage ab dem Beginn (eine Spielminute davor noch, danach nicht mehr); ein abgelehnter Beginn macht nicht heiß
+  ✗ H5 Gleichlauf, Zustand – alle Systeme mit unbenutztem Heist gleich wie ohne; Prüfsumme zweimal gleich; jedes Feld im Zustand; Selbstprüfung (negativ, krumm, Vitrinen); Kerne unverändert · FEHLER: tools/welt_motor.html: geändert | dist/der-block-karte3.html: geändert
+Gemessen: 21 Dateien unverändert
+ERGEBNIS: 4 von 5 Prüfungen

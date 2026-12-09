@@ -1,0 +1,60 @@
+$ node /home/user/theblock/test/k3-geld.cjs
+# Ordner /tmp/pruefstand-mh/node/k3-geld
+=== Prüfung Geld (test/k3-geld.cjs, Fassung 2) ===
+Daten: art/karte3/geld-orte.json – 47 Automaten, 2 Verstecke
+  ✔ G1 Summe – Bilanz Test = Töpfe {"s":24000,"w":50000}, pruefe {"negativ":0,"nicht_ganzzahl":0,"konto_schwarz":0,"schwarz_abweichung":0,"sauber_ohne_quelle":0}
+  ✔ G2 nie negativ – ungedeckt, negativ, Bruchteil abgewiesen: 4, negative Töpfe 0
+  ✔ G3 schwarz nur über Waschen sauber – ohne Betrieb, fremde Kasse, über den Bestand, „umwidmen“, Schwarzgeld aufs Konto (buche nur_schwarz/Standard, schoepfe) abgewiesen; gemischt → nur sauber aufs Konto; 100 DM gewaschen; pruefe {"negativ":0,"nicht_ganzzahl":0,"konto_schwarz":0,"schwarz_abweichung":0,"sauber_ohne_quelle":0}
+  ✔ G5 Quellen und Senken benannt – unbekannt abgewiesen: 3 (Quellen: start, entwickler, auswaerts · Senken: tod, entwickler, auswaerts)
+  ✔ Gegenprobe pruefe: Schwarzgeld am Kern vorbei – {"negativ":0,"nicht_ganzzahl":0,"konto_schwarz":0,"schwarz_abweichung":100,"sauber_ohne_quelle":0}
+  ✔ Gegenprobe pruefe: Topf auf −1 Pf – negativ 1
+  ✔ Gegenprobe pruefe: schwarz → sauber am Kern vorbei – {"negativ":0,"nicht_ganzzahl":0,"konto_schwarz":0,"schwarz_abweichung":-100,"sauber_ohne_quelle":100}
+  ✔ Gegenprobe pruefe: Schwarzgeld auf dem Konto – {"negativ":0,"nicht_ganzzahl":0,"konto_schwarz":1,"schwarz_abweichung":1,"sauber_ohne_quelle":-1}
+  ✔ G4 nur sauber, wo verlangt – Auto mit Schwarzgeld abgewiesen, schwarzes Bargeld nicht einzahlbar (kein_sauberes), Konto {"s":0,"w":0}
+  ✔ G4b normaler Kauf: schwarz zuerst – bar {"s":4500,"w":0}, Kasse {"s":500,"w":1000}
+  ✔ G6 Verlust – Räuber bekam {"s":100000,"w":150000} = Bargeld vorher; Konto {"s":100000,"w":0} und Versteck {"s":0,"w":150000} unverändert; Ereignisse Welt {"geld_verloren":2,"geld_ueberfall_spieler":1} = Kern {"geld_verloren":2,"geld_ueberfall_spieler":1,"geld_einzahlung_ausweis":0} (bei 0 DM keins)
+  ✔ G7 Automat – 3,5 m zu weit, 2,9 m geht; 15 DM, über 1 000 DM am Tag abgewiesen; eigene Bank frei (−990), fremd 100 + 4 DM (−104), 500 + 5 DM (−505); 100 DM bei 100 DM Konto am fremden Automaten: ungedeckt
+  ✔ G7b Schalter – 13 Uhrzeiten (Sa/So, 8:29/8:30, Mittag, 16:00, Do 18:00) richtig; Schalter und Versteck aus 3,5 m abgewiesen; fremde Bank ohne Schalter; Ausweis: 19 990 → 0, 20 000 → 1, 15 000 + 5 000 + 5 000 → 1
+  ✔ G8 Monatstakt – 90 Tage: 3 Abbuchungen (−18 DM, 2160 Runden); 360 Tage: 12, Konto 0 DM, Rückstand 22 DM
+  ✔ G8b Rückstand – Gutschrift 10 DM → Rückstand 12, Konto 0; 500 DM → Rückstand 0, Konto 488; nächster Monat −6 → 482
+  ✔ G8c Einzahlung tilgt – Rückstand 12 DM, 5 DM eingezahlt → Rückstand 7 DM
+  ✔ G9 Anzeige – fremder Topf 0 Meldungen, Geld dazu 1, Abheben mit Gebühr genau 2 (sp:konto -104, sp:bar 100), Kontoführung 1
+  ✔ G12 Langlauf – 20000 Handlungen über 12 Spielmonate, Fehler 0, Kontoführungen 12, abgewiesen 8146, 47 ms
+  ✔ G10 Gleichlauf – Saat 7: 3106844583 / 3106844583 · Saat 8: 109578891 (der Kern selbst braucht keinen Zufall)
+  ✔ Gegenprobe Prüfsumme sieht den Geldstand – 1 Pf mehr auf dem Konto ändert die Prüfsumme
+  ✔ G10b Probelauf (Node gegen Browser, siehe test/k3-geld-welt.cjs) – Prüfsumme 426740927, 2999 Handlungen
+  Kennzahlen Langlauf: {"sp:bar":580,"sp:konto":20,"sp:versteck:V1":200,"sp:versteck:V2":1000,"bank:Schweinspart":72,"bank:Deutsch & Blank":0,"bank:Postamt":8,"bank:[Bank 1]":0,"bank:[Bank 2]":8,"bank:[Bank 3]":12,"bank:[Bank 4]":4,"bank:[Bank 5]":4,"bank:[Bank 6]":12,"bank:[Bank 7]":4,"bank:[Bank 8]":12,"bank:[Bank 9]":12,"bank:[Bank 10]":24,"bank:[Bank 11]":8,"bank:[Bank 12]":8,"bank:[Bank 13]":8,"bank:[Bank 14]":4,"bank:[Postamt 2]":0,"bank:[Postamt 3]":0,"bank:[Postamt 4]":12,"bank:[Postamt 5]":8,"bank:[Postamt 6]":24,"bank:[Postamt 7]":16,"bank:[Postamt 8]":8,"bank:[Postamt 9]":16,"bank:[Postamt 10]":4,"bank:[Postamt 11]":8,"bank:[Postamt 12]":28,"bank:[Postamt 13]":16,"npc:raeuber":65270,"kasse:kiosk":405980} · Meldungen 7103 · Ereignisse {"geld_verloren":89,"geld_ueberfall_spieler":99}
+  ✔ G11 Daten des Spiels – 47 Automaten, je ≤ 3 m von der Tür ihres Ladens (haeuser.json), Bank/eigene/Schalter stimmig; 47 Plätze „geldautomat“
+  ✔ Gegenprobe G11 (verfälschte Orte durch dieselbe Prüfung) – 20 m neben der Tür: GA-L033: 20.0 m von der Ladentür · Automat doppelt: GA-L033: Laden doppelt · eigene vertauscht: GA-L033: Bank/eigene/Schalter passen nicht
+  ✔ Gegenprobe Mutation „Schalter am Wochenende offen“ – rot: G7b Schalter
+  ✔ Gegenprobe Mutation „Schalter ab 6 Uhr“ – rot: G7b Schalter
+  ✔ Gegenprobe Mutation „keine Mittagspause“ – rot: G7b Schalter
+  ✔ Gegenprobe Mutation „Do nicht länger“ – rot: G7b Schalter
+  ✔ Gegenprobe Mutation „Versteck ohne Nähe“ – rot: G7b Schalter
+  ✔ Gegenprobe Mutation „Einzahlen ohne Nähe“ – rot: G7b Schalter
+  ✔ Gegenprobe Mutation „Waschen ohne Deckung“ – rot: G3 schwarz nur über Waschen sauber, G5 Quellen und Senken benannt
+  ✔ Gegenprobe Mutation „Waschen ohne Betrieb“ – rot: G3 schwarz nur über Waschen sauber, G5 Quellen und Senken benannt
+  ✔ Gegenprobe Mutation „Schwarzgeld per buche aufs Konto“ – rot: G3 schwarz nur über Waschen sauber
+  ✔ Gegenprobe Mutation „Schwarzgeld per buche aufs Konto (nur_schwarz)“ – rot: G3 schwarz nur über Waschen sauber
+  ✔ Gegenprobe Mutation „Schwarzgeld per schoepfe aufs Konto“ – rot: G3 schwarz nur über Waschen sauber, G5 Quellen und Senken benannt
+  ✔ Gegenprobe Mutation „Ausweis schon ab 1 000 DM“ – rot: G7b Schalter
+  ✔ Gegenprobe Mutation „Ausweis „mehr als“ statt „oder mehr““ – rot: G7b Schalter
+  ✔ Gegenprobe Mutation „Ausweis ohne Stückelung“ – rot: G7b Schalter
+  ✔ Gegenprobe Mutation „Rückstand nicht bei Gutschrift getilgt“ – rot: G8b Rückstand, G8c Einzahlung tilgt
+  ✔ Gegenprobe Mutation „Rückstand nur ganz getilgt“ – rot: G8 Monatstakt, G8b Rückstand, G8c Einzahlung tilgt
+  ✔ Gegenprobe Mutation „Abheben ohne Deckung“ – rot: G7 Automat, G12 Langlauf
+  ✔ Gegenprobe Mutation „Gebühr auch an der eigenen Bank“ – rot: G7 Automat
+  ✔ Gegenprobe Mutation „Gebühr über 400 DM pauschal“ – rot: G7 Automat
+  ✔ Gegenprobe Mutation „Tagesgrenze aus“ – rot: G7 Automat
+  ✔ Gegenprobe Mutation „Stückelung aus“ – rot: G7 Automat
+  ✔ Gegenprobe Mutation „Quelle „toeten““ – rot: G5 Quellen und Senken benannt
+  ✔ Gegenprobe Mutation „Tod nimmt auch Verstecke“ – rot: G6 Verlust, G12 Langlauf
+  ✔ Gegenprobe Mutation „Überfall nimmt auch das Konto“ – rot: G6 Verlust
+  ✔ Gegenprobe Mutation „Ereignis auch bei 0 DM“ – rot: G6 Verlust
+  ✔ Gegenprobe Mutation „Meldung je Buchung statt je Handlung“ – rot: G9 Anzeige
+  ✔ Gegenprobe Mutation „Monat 25 Tage“ – rot: G8 Monatstakt, G8b Rückstand
+  ✔ Gegenprobe Mutation „Kontoführung 5 DM“ – rot: G8 Monatstakt, G8b Rückstand, G8c Einzahlung tilgt, G9 Anzeige
+  ✔ Gegenprobe Mutation „normaler Kauf sauber zuerst“ – rot: G4b normaler Kauf: schwarz zuerst
+  ✔ Gegenprobe Mutation „nur sauber beim Kauf aus“ – rot: G4 nur sauber, wo verlangt, G12 Langlauf
+  ✔ Gegenprobe Mutation „Nähe 5 m“ – rot: G7 Automat, G7b Schalter
+ERGEBNIS: 17 von 17 Prüfungen, Gegenproben 37 von 37

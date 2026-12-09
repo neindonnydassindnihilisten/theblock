@@ -1,0 +1,78 @@
+$ node /home/user/theblock/test/k3-wirtschaft.cjs
+# Ordner /tmp/pruefstand-mh/node/k3-wirtschaft
+=== Prüfung Wirtschaft I (test/k3-wirtschaft.cjs) ===
+  ✔ W10 Daten des Spiels – 476 Läden, 3371 Häuser (81854 Bewohner), 7452 Besuche = Pläne; Anteile je Kategorie = 1 (Gruppen einmal); jeder Besuch bei einem Laden der richtigen Art; Preise wie preise.json
+  ✔ W8 Wohlhabende – 5.00 % der Bewohner in 256 ganzen Häusern, nur Altstadt, Nordvorstadt, Ostvorstadt; Benannte tragen die Schicht ihres Hauses
+  ✔ W1 Geldbilanz – 91 Spieltage: Summe aller Töpfe = Bilanz jeden Tag; Zufluss 418093160 DM und Abfluss 328044942 DM der Wirtschaft = Bilanz des Geld-Kerns (true/true); Geld.pruefe und Wirtschaft.pruefe 0 (5714 ms, 63 ms je Spieltag)
+  ✔ W2 nichts negativ – kein Topf, kein Lager unter 0, Lager ganzzahlig
+  ✔ W3 Lager und Lieferung – 10973 Lieferungen; Lager = Anfang + geliefert − verkauft je Laden und Ware; Kosten = Menge × Einkaufspreis und vom Geld-Kern wirklich abgebucht; bestellt nur unter halbem Soll bis Soll; keine Lieferung ohne Bestellung, am Sonntag, außerhalb 6–10 Uhr oder über 3 Tage
+  ✔ W14 Verkauf nur an Öffnungstagen – kein Laden verkauft oder setzt um an einem Tag, an dem er laut Öffnungszeiten zu hat
+  ✔ W4 Preise bei Mangel – baumarkt L001 „Baumarktware“: Soll → 1, halbes Soll → 1, Viertel → 1.150, leer → 1.3 (Preis 15 → 19.5 DM); Brötchen 35 Pf → leer 46 Pf (gerundet)
+  ✔ W5 stabil – Geldmenge je Monat 54.18 Mio. → 52.52 Mio. → 52.48 Mio. (größte Änderung 3.1 %); Läden über 3 Tage mit leerem Fach: 0 von 332; in Not: 52 von 476
+  Kennzahlen: {"umsatz_pf":6085363174,"in_not":52,"laeden_mit_leerem_fach":0,"haeuser_ohne_geld":2,"pool_dm":6273901,"verpasst_dm":0,"zufluss_dm":418093160,"abfluss_dm":328044942,"lohn_unbezahlt_dm":39201,"kosten_unbezahlt_dm":2592,"ueber_kapazitaet_dm":32397673,"umsatz_je_laden_monat":{"baumarkt":399927,"autohaendler":0,"getraenkemarkt":123173,"tankstelle":123529,"fischhalle":156860,"hafenkneipe":30264,"club":118623,"kaufhalle":139942,"discounter":191862,"klamotten":26999,"drogerie":41082,"jugendtreff":0,"gaststaette_schale":32139,"fitness":59263,"schrottplatz":0,"supermarkt":221523,"currywurst":29616,"kiosk":61375,"bank":0,"spielhalle":59468,"wettbuero":44583,"amt":0,"videothek":41940,"baeckerei":78868,"cafe":24478,"friseur":23646,"buchladen":40694,"uhren":57112,"reisebuero":13216,"mixtape":44472,"optiker":28299,"elektro":40763,"sonnenstudio":30813,"apotheke":34906,"schuhe":30170,"blumen":25821,"fleischer":58251,"troedel":22317,"kneipe":23977,"imbiss":22897,"spaeti":67680,"sexshop":33888,"tattoo":34276,"pfandhaus":0,"waschsalon":43943,"boxkeller":29765,"getraenke":80904,"werkstatt":49580,"schuhreparatur":49584,"fahrschule":0,"hotel":0,"post":0,"lager":0,"spedition":0,"schlosserei":0,"reifen":57590,"bootswerft":0,"eckladen":74829}}
+  ✔ W6 Benannte kaufen – Besuche 215956 = Plan 215956; Kauf 195114, kein Geld 20842, zu 0, leer 0
+  ✔ W7 Monatstakt und Tagesrunde – jedes Haus und jeder Laden 91× am Tag gerechnet; Lohn, Miete, Einkommen 3× (Monatswechsel) je Haus, Laden, Benannten
+  ✔ W9 Gleichlauf – Probelauf (7 Spieltage) Prüfsumme 2259499317 zweimal gleich
+  ✔ W11 Monatsrechnung je Art – Haus (einfach, wohlhabend mit Puffer), Benannte (Rente, ohne Arbeit, Schüler ohne Miete, Arbeit im Laden: Lohn vor den Kosten), Kiosk, Supermarkt (Kette), Spedition (Gewerbe), Gebühren an Bank und Post: wie in den Tabellen
+  ✔ W12 Öffnungszeiten und Kauf – kneipe L101 [660,1500]: vor/ab Öffnung, nach Mitternacht offen bis 60 min; baumarkt L001 sonntags zu, ab Schluss zu; Benannter kauft vor Öffnung nichts (zählt „zu“), bei leerem Lager und ohne Geld nichts, sonst Bon ÷ Preis Stück
+    arm (132 Köpfe): 11311.36 DM in der Woche, Soll 11311.30
+    einfach (10 Köpfe): 1318.90 DM in der Woche, Soll 1318.33
+    wohlhabend (34 Köpfe): 8965.38 DM in der Woche, Soll 8964.67
+  ✔ W13 Wochenausgaben je Schicht – arm, einfach, wohlhabend: Ausgaben einer Woche = Köpfe × Faktor × 7/30 × Ausgaben je Kopf (±0,5 %)
+  ✔ W16 Tagesabrechnung eines Ladens – Kiosk: kein Verkauf am geschlossenen Tag, Verkauf je Ware nach Anteil, Rundungsrest bleibt als Nachfrage, Absatz und Soll mit den Käufen der Benannten, Kapazität 2500 DM am Tag; Friseur und Reisebüro zahlen den Wareneinsatz
+  ✔ W17 Verteilung der Kaufkraft – 4 Häuser: Ziele (je Gruppe die 3 nächsten Läden bis 1200 m, Gewicht 1/Entfernung) und Abfluss wie unabhängig nachgerechnet
+  ✔ W18 Zeitsprung – 1 + 40 Tage vorgespult = 41 Tage Schritt für Schritt (Zustand, Tage und Monate je Haus, Geldmenge 76.33 Mio. DM)
+  ✔ Gegenprobe Mutation „Mangel-Preis aus“ – rot: W4 Preise bei Mangel, W12 Öffnungszeiten und Kauf
+  ✔ Gegenprobe Mutation „Mangel schon unter vollem Soll“ – rot: W12 Öffnungszeiten und Kauf
+  ✔ Gegenprobe Mutation „Lieferung ohne Bezahlung“ – rot: W3 Lager und Lieferung, W5 stabil
+  ✔ Gegenprobe Mutation „Lieferung am Sonntag“ – rot: W3 Lager und Lieferung
+  ✔ Gegenprobe Mutation „Lieferung nach 4 Tagen“ – rot: W3 Lager und Lieferung
+  ✔ Gegenprobe Mutation „Nachbestellung schon unter vollem Soll“ – rot: W3 Lager und Lieferung
+  ✔ Gegenprobe Mutation „Haus zahlt die Kaufkraft nicht“ – rot: W1 Geldbilanz, W5 stabil, W9 Gleichlauf, W13 Wochenausgaben je Schicht
+  ✔ Gegenprobe Mutation „nicht verkaufte Nachfrage bleibt liegen“ – rot: W16 Tagesabrechnung eines Ladens
+  ✔ Gegenprobe Mutation „Laden-Monat jeden Tag“ – rot: W5 stabil, W7 Monatstakt und Tagesrunde
+  ✔ Gegenprobe Mutation „Haus-Monat jeden Tag“ – rot: W7 Monatstakt und Tagesrunde
+  ✔ Gegenprobe Mutation „Monat 31 Tage“ – rot: W7 Monatstakt und Tagesrunde
+  ✔ Gegenprobe Mutation „Haus zahlt keine Miete“ – rot: W11 Monatsrechnung je Art
+  ✔ Gegenprobe Mutation „Benannter zahlt keine Miete“ – rot: W11 Monatsrechnung je Art
+  ✔ Gegenprobe Mutation „Kette lässt den Gewinn in der Stadt“ – rot: W11 Monatsrechnung je Art
+  ✔ Gegenprobe Mutation „Lohn doppelt (Laden und auswärts)“ – rot: W11 Monatsrechnung je Art
+  ✔ Gegenprobe Mutation „Gewerbe ohne Umsatz von auswärts“ – rot: W11 Monatsrechnung je Art
+  ✔ Gegenprobe Mutation „Abgaben fehlen“ – rot: W11 Monatsrechnung je Art
+  ✔ Gegenprobe Mutation „Gewerbemiete fehlt“ – rot: W11 Monatsrechnung je Art
+  ✔ Gegenprobe Mutation „Kauf im geschlossenen Laden“ – rot: W12 Öffnungszeiten und Kauf
+  ✔ Gegenprobe Mutation „über Mitternacht zu“ – rot: W12 Öffnungszeiten und Kauf
+  ✔ Gegenprobe Mutation „kein Abfluss nach auswärts beim Einkauf“ – rot: W13 Wochenausgaben je Schicht, W17 Verteilung der Kaufkraft
+  ✔ Gegenprobe Mutation „Schicht ohne Wirkung auf Ausgaben“ – rot: W13 Wochenausgaben je Schicht
+  ✔ Gegenprobe Mutation „Öffnungstage nicht ausgeglichen“ – rot: W13 Wochenausgaben je Schicht
+  ✔ Gegenprobe Mutation „Lohnanteil aus der Stadt fehlt“ – rot: W5 stabil, W11 Monatsrechnung je Art
+  ✔ Gegenprobe Mutation „Sparpuffer fehlt“ – rot: W11 Monatsrechnung je Art
+  ✔ Gegenprobe Mutation „Erspartes der Benannten ohne Grenze“ – rot: W11 Monatsrechnung je Art
+  ✔ Gegenprobe Mutation „Kauf bei leerem Lager“ – rot: W12 Öffnungszeiten und Kauf
+  ✔ Gegenprobe Mutation „Kauf ohne Geld“ – rot: W12 Öffnungszeiten und Kauf
+  ✔ Gegenprobe Mutation „Verkauf an geschlossenen Tagen“ – rot: W14 Verkauf nur an Öffnungstagen
+  ✔ Gegenprobe Mutation „keine Kapazitätsgrenze“ – rot: W16 Tagesabrechnung eines Ladens
+  ✔ Gegenprobe Mutation „Dienstleister ohne Wareneinsatz“ – rot: W16 Tagesabrechnung eines Ladens
+  ✔ Gegenprobe Mutation „Dienst-Bon ohne Wareneinsatz“ – rot: W16 Tagesabrechnung eines Ladens
+  ✔ Gegenprobe Mutation „Rundungsrest verfällt“ – rot: W1 Geldbilanz, W9 Gleichlauf, W16 Tagesabrechnung eines Ladens
+  ✔ Gegenprobe Mutation „Preis abgerundet“ – rot: W4 Preise bei Mangel
+  ✔ Gegenprobe Mutation „Reichweite ohne Grenze“ – rot: W17 Verteilung der Kaufkraft
+  ✔ Gegenprobe Mutation „nur ein Laden je Gruppe“ – rot: W17 Verteilung der Kaufkraft
+  ✔ Gegenprobe Mutation „Gewicht ohne Entfernung“ – rot: W17 Verteilung der Kaufkraft
+  ✔ Gegenprobe Mutation „Gruppen ignoriert“ – rot: W5 stabil, W17 Verteilung der Kaufkraft
+  ✔ Gegenprobe Mutation „Bargeld der Benannten nicht gespart“ – rot: W11 Monatsrechnung je Art
+  ✔ Gegenprobe Mutation „Benannter zahlt nie den Mangel-Preis“ – rot: W12 Öffnungszeiten und Kauf
+  ✔ Gegenprobe Mutation „Warenanteile gleich verteilt“ – rot: W1 Geldbilanz, W9 Gleichlauf, W16 Tagesabrechnung eines Ladens
+  ✔ Gegenprobe Mutation „Soll bleibt starr“ – rot: W16 Tagesabrechnung eines Ladens
+  ✔ Gegenprobe Mutation „Bankgebühren bleiben liegen“ – rot: W11 Monatsrechnung je Art
+  ✔ Gegenprobe Mutation „Lieferung nachts“ – rot: W3 Lager und Lieferung
+  ✔ Gegenprobe Mutation „Käufe der Benannten nicht im Absatz“ – rot: W12 Öffnungszeiten und Kauf
+  ✔ Gegenprobe Mutation „Schüler zahlt Miete“ – rot: W11 Monatsrechnung je Art
+  ✔ Gegenprobe Mutation „Benannter mit Arbeit zahlt vor dem Lohn“ – rot: W11 Monatsrechnung je Art
+  ✔ Gegenprobe Mutation „Zeitsprung abgeschnitten“ – rot: W18 Zeitsprung
+  ✔ Gegenprobe Daten „ein Laden fehlt“ – rot: W10 Daten des Spiels, W6 Benannte kaufen
+  ✔ Gegenprobe Daten „Bewohner eines Hauses +1“ – rot: W10 Daten des Spiels
+  ✔ Gegenprobe Daten „ein Besuch fehlt“ – rot: W10 Daten des Spiels, W6 Benannte kaufen
+  ✔ Gegenprobe Daten „wohlhabendes Haus in der Platte“ – rot: W8 Wohlhabende
+  ✔ Gegenprobe Daten „doppelt so viele Wohlhabende“ – rot: W8 Wohlhabende
+ERGEBNIS: 17 von 17 Prüfungen, Gegenproben 53 von 53

@@ -1,0 +1,40 @@
+$ node /home/user/theblock/test/k3-vorfuehrung-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-vorfuehrung-welt
+Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB
+Stationen: 31 geld_anzeige geld_fremd geld_versteck wirtschaft lieferung ueberfall schutzgeld betrieb pleite streit gefahr ausweichen leute2 benannte melden aufhalten streife kleidung unterschlupf lackierer uniform festnahme bus vorspulen taxi_stand taxi_ruf taxi_wink bahn gleiswechsel messwerte spurwechsel
+  ✔ geld_anzeige (23 s Welt, 25 s) – {"bar_w":50000,"bar_s":60000,"konto":40000} · 100 DM abheben / Portemonnaie öffnen (Taste P) / Portemonnaie schließen
+  ✔ geld_fremd (13 s Welt, 13 s) – {"konto":39600,"bar_s":10000} · +500 DM aufs Konto / 100 DM abheben / Kontostand
+  ✔ geld_versteck (13 s Welt, 11 s) – {"versteck":175000,"bar_nach":0} · alles hinein / +500 DM sauber / Überfall auf mich
+  ✔ wirtschaft (20 s Welt, 10 s) – {"Wi.bestellt":219,"laden_beliefert":1} · Stadt-Kennzahlen an / Lager dieses Ladens leeren / 1 Spieltag vorspulen
+  ✗ lieferung (36 s Welt, 16 s) – Fehler: Sprungpunkt fehlt: Test: Lieferung – Lkw (getraenke), nicht am Ort der Station · Lieferung hierher (in 30 Spielminuten) / Lieferwagen erschienen / Lieferwagen angekommen
+  ✔ ueberfall (11 s Welt, 9 s) – {"Be.ueberfaelle":1,"bar_w":57352} · Überfall: ok
+  ✔ schutzgeld (12 s Welt, 10 s) – {"Be.schutz_pf":25000} · Schutzgeld fordern: ok / 1 Woche vorgespult / Schutzgeld abholen: ok (250,00 DM)
+  ✗ betrieb (15 s Welt, 13 s) – Be.gekauft = 0 statt ≥ 1, Be.gewaschen_pf = 0 statt ≥ 1 · Einlegen: hier nicht möglich / 1 Woche vorgespult / Einnahmen abholen: hier nicht möglich
+  ✔ pleite (16 s Welt, 7 s) – {"Be.pleiten":1} · vorher: Fahndung beendet / Überfall: ok / Pleite: ok
+  ✔ streit (19 s Welt, 9 s) – {"N.reaktionen":6,"N.je_arten":3} · Streit hier (laut) / wieder zu den meisten Leuten / Streit hier (laut)
+  ✔ gefahr (14 s Welt, 7 s) – {"N.panik":5} · dorthin, wo gerade die meisten Leute sind / mindestens 3 Leute bis 25 m / Gefahr hier (Platzhalter für Schuss/Explosion)
+  ○ ausweichen (5 s Welt, 6 s) – nicht gemessen (selbst ansehen) · einsteigen (wie Taste F)
+  ✔ leute2 (15 s Welt, 13 s) – {"N2.angesprochen":1,"N2.bedroht":1,"N2.bestochen+abgelehnt":1} · Bedrohen: stellt sich (ohne Kampf) · jetzt Benannter N0006 / neben den nächsten Läufer / Bestechen 50 DM: lehnt ab · Schwelle 50,91 DM · jetzt Benannter N0007
+  ✗ benannte (30 s Welt, 15 s) – N2.erschienen = 0 statt ≥ 1 · vorher: 1 Melder noch unterwegs – ihre Meldung kann später eine Fahndung auslösen / Uhr auf 15:00 gestellt / 1 Spieltag vorgespult
+  ✔ melden (79 s Welt, 35 s) – {"P.melder":2} · Überfall: ok / weggehen / ein Zeuge geht melden
+  ✗ aufhalten (140 s Welt, 69 s) – Fall leer: nicht eingetreten: ein Melder geht los, P.aufgegeben = 0 statt ≥ 1 · weggehen / beim Melder geblieben / Bedrohen: niemand bis 3 m vor dir
+  ✔ streife (8 s Welt, 4 s) – {"P.fahndungen":1,"einsatz":1} · Fahndung Stufe 1 mit deiner jetzigen Beschreibung / 90 m weggehen / Streife rückt aus
+  ✔ kleidung (9 s Welt, 7 s) – {"Q.kleidung":1,"passt_nach":0} · +500 DM sauber / Fahndung hier (Platzhalter: Raub gemeldet) / neue Kleidung k1
+  ✗ unterschlupf (100 s Welt, 66 s) – Fall leer: nicht eingetreten: Streife ist am letzten Ort angekommen und sucht, stufe_nach = 1 statt 0 · 30 Spielminuten vorgespult / 30 Spielminuten warten (vorspulen) / draußen
+  ✔ lackierer (12 s Welt, 12 s) – {"Q.lackiert":1,"passt_nach":0} · Fahndung Stufe 1 mit deiner jetzigen Beschreibung / beim Lackierer bis Tag 38, 11:33 / 30 Spielminuten vorgespult
+  ✔ uniform (31 s Welt, 14 s) – {"Q.uniform":1,"Q.enttarnt":1,"P.fahndungen":1,"Q.festnahmen":0} · S1 hält 31 m von dir / bei der Streife geblieben, bis es auffiel / schnell 60 m weg (sonst folgt die Festnahme)
+  ✔ festnahme (15 s Welt, 7 s) – {"Q.festnahmen":1,"Q.kautionen":1,"waffen":0} · S1 hält 28 m von dir / Festnahme / Kaution 500 DM bezahlt
+  ✔ bus (113 s Welt, 39 s) – {"MB.fahrten":1,"MB.abschnitte":1,"im_bus":0} · eingestiegen in L1#4 – Schein entwertet / Bus am nächsten Halt / ausgestiegen an L1-H05
+  ✔ vorspulen (89 s Welt, 31 s) – {"MB.vorgespult":1,"MB.strafen":1} · eingestiegen in L3#2 – schwarz / vorgespult bis L3-H01, 15:41 / Kontrolleure: wieder normal (4 %)
+  ✔ taxi_stand (18 s Welt, 7 s) – {"TX.fahrten":1,"TX.vorgespult":1} · Ziel wählen / fährt nach Altstadt / vorgespult bis 13:27 – 5,00 DM
+  ✔ taxi_ruf (45 s Welt, 18 s) – {"TX.gekommen":1} · Zentrale angerufen von Zelle 4506 – ein Taxi wird geschickt / Taxi gekommen
+  ✔ taxi_wink (29 s Welt, 20 s) – {"TX.gewunken":1} · Taxi winken (freies Taxi in Sicht, bis 120 m) / Taxi winken (freies Taxi in Sicht, bis 120 m) / gewunken – Taxi hält am Platz B876 (134 m Weg)
+  ✔ bahn (71 s Welt, 26 s) – {"MT.vorgespult":1} · Bahn steht am Halt / eingestiegen in T1#2 – Schein entwertet / vorgespult bis T1-H05, 11:53
+  ✔ gleiswechsel (85 s Welt, 28 s) – {"S.wechsel":2} · T1#2 kommt – erscheint außer Sicht und fährt auf dem Gleis her / Bahn wechselt das Gleis
+  ✔ messwerte (12 s Welt, 5 s) – {"messen_an":1} · Messwerte zeigen
+  ○ spurwechsel (3 s Welt, 2 s) – nicht gemessen (selbst ansehen)
+Gegenprobe (falscher Knopf, falscher Sprungpunkt): GRÜN – Prüfung zu schwach {"v1":2,"v2":2,"fehler":["Knopf fehlt: Gibt es nicht (Gegenprobe)"]}
+Gegenprobe (Station ohne ihre Handlung): rot – richtig (Überfälle +0)
+Gegenprobe Hauptspieldatei: Vorführung fehlt – richtig
+ERGEBNIS: 24 von 29 gemessenen Stationen (dazu nicht gemessen: ausweichen, spurwechsel)
+VORFUEHRUNG: fehlende Verweise: lieferung: Sprungpunkt Test: Lieferung – Lkw (getraenke) | lieferung: Fehler: Sprungpunkt fehlt: Test: Lieferung – Lkw (getraenke), nicht am Ort der Station | betrieb: Be.gekauft = 0 statt ≥ 1, Be.gewaschen_pf = 0 statt ≥ 1 | benannte: N2.erschienen = 0 statt ≥ 1 | aufhalten: Fall leer: nicht eingetreten: ein Melder geht los, P.aufgegeben = 0 statt ≥ 1 | unterschlupf: Fall leer: nicht eingetreten: Streife ist am letzten Ort angekommen und sucht, stufe_nach = 1 statt 0 | Gegenprobe blieb grün

@@ -1,0 +1,15 @@
+$ node /home/user/theblock/test/k3-ware.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-ware
+=== Prüfung Ware und Ticken (test/k3-ware.cjs) ===
+  ✔ W1 Grundlagen – 9 Sorten wie preise.json als Platzhalter, Tasche leer, Prüfsumme sieht Tasche, Gefragte, Ruf des Tages
+  ✔ W2 Hehler – 2 × [Ware 1] für 125 DM, Schwarzgeld zuerst, Geldmenge −125 DM, Kasse gleich; L007 0:30 ja, 1:30 zu; 7,9 m ja / 8,1 m nein; zu, pleite, Kiosk, falsche Sorte und Menge, kein Geld, Tasche voll, Gewahrsam, unterwegs: abgewiesen, nichts geändert
+  ✔ W3 Ticken – arm 26 Verkäufe; einfach 26 Verkäufe; wohlhabend 19 Verkäufe; derselbe Läufer: am Tag einmal, über Mitternacht und nach einem Sprung wieder
+  ✔ W4 Schichten – arm: Nein 14.1 %, 8.06 DM je Stück [Ware 2]; einfach: Nein 20.8 %, 10.92 DM je Stück [Ware 2]; wohlhabend: Nein 34.7 %, 17.01 DM je Stück [Ware 2]
+  ✔ W5 Kunde ohne Geld – leerer Haushalt „kein_geld“, Geld für ein Stück: 1 Stück
+  ✔ W6 Ruf – je Verkauf +1, höchstens 3 am Tag, Ablehnung 0, nächster Tag wieder
+  ✔ W7 Ereignis – ein Verkauf meldet „ticken“ am Kunden (opfer = Kunde, 10 m), Ablehnung und Hehler nichts
+  ✔ W8 Festnahme, Gewahrsam, unterwegs – Festnahme: Tasche leer (auch im Zeitsprung), Grundstand bleibt; Gewahrsam und unterwegs: kein Ticken, zählt nicht als gefragt
+  ✔ W9 Unberührt – 34 Spieltage (über einen Monatswechsel): 8794 Töpfe, Wirtschaft und Betriebe gleich
+  ✔ W11 Befunde des zweiten Prüfers – ✔ B1 einfach: Ablehnung 0,22 und Faktor 0,95 aus KLASSE · ✔ B2 Kunde ohne Haushalt: kein_kunde, nicht gefragt · ✔ L unbekannte Schicht wie einfach (Regel schicht_sonst) · ✔ B4 Festnahmen-Zähler sinkt (anderer Spielstand): keine Festnahme · ✔ B5 Sperre je Person: ein Benannter mit neuer Läufernummer · ✔ B6 nach einem Raub leer bis morgen · ✔ B7 nicht im Unterschlupf · ✔ B8 Kunde aus Leute II wie beim Raub (kunde_aus_npc2) · ✔ L Ruf-Deckel über Mitternacht und nach einem Zeitsprung · ✔ L Ruf nur für Verkäufe (kein Geld, Ablehnung) · ✔ L kein Geld zählt als gefragt · ✔ L Hehler über die Mitte (Tür weit weg) · ✔ L Öffnungszeit des Hehlers auf beiden Grenzen · ✔ L der Kern misst den Abstand selbst · ✔ L einmal am Tag über alle Sorten · ✔ L Zufall hängt an Saat und Tag · ✔ L Prüfsumme sieht Ruf-Tag, Grundstand, Zähler · ✔ L Selbstprüfung: Ruf über dem Deckel, halbe Stück · ✔ L Aufräumen der Gefragten (größter Fall) behält heute · ✔ L Ruf-Deckel am Abend (18–24 Uhr ein Tag) · ✔ L Ablehnung hängt an der Saat
+  ✔ W10 Langlauf – 30 Spieltage: 189 Verkäufe, 23098.00 DM eingenommen, 12204.00 DM beim Hehler; Gewinn je Tag 363.13 DM; je Sorte w2 335, w4 717, w5 646, w9 5439, w1 3759 DM
+ERGEBNIS: 11 von 11 Prüfungen

@@ -1,0 +1,10 @@
+$ node /home/user/theblock/test/k3-telefon-gesamt.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-telefon-gesamt
+=== Prüfung Telefon-Aufträge in der Gesamtwelt (test/k3-telefon-gesamt.cjs) ===
+  ✔ GT1 Telefon in der Gesamtwelt – 7 klingelnde Zellen an der Lage von Polizei I; Kurier G2726 → G998: +500 DM schwarz, Ruf +3
+  ✔ GT2 Festnahme, Gewahrsam und drinnen – Festnahme der Polizei II beendet den Kurier (festnahme), im Gewahrsam und drinnen kein Abnehmen
+  ✔ GT3 im eigenen Auto und als Fahrgast – im Auto und als Fahrgast (Bus, Bahn, Taxi) kein Abnehmen; Fahrdienst mit T.auto: +300 DM
+  ✔ GT4 Fahndung der Polizei I – Stufe der Polizei I der Welt: 2 sperrt, 1 nicht
+  ✔ GT5 Gleichlauf und unberührt – zweimal 280199956; ohne Handlung alle Töpfe wie ohne Kern
+  ✔ GT6 Kontrolle am Ziel meldet der Polizei – Kurier unter Kontrolle: Meldung polizei, Fahndung Stufe 1 am Ziel, Lohn 500 DM; ohne Kontrolle keine Meldung
+ERGEBNIS: 6 von 6 Prüfungen

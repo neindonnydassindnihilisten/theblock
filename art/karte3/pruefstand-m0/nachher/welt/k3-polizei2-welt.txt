@@ -1,0 +1,10 @@
+$ node /home/user/theblock/test/k3-polizei2-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-polizei2-welt
+Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB
+Probelauf Seite: {"summe":3197425063,"festnahme":1,"kaution":50000,"stufe_danach":0,"eingezogen":3} · Node: {"summe":3197425063,"festnahme":1,"kaution":50000,"stufe_danach":0,"eingezogen":3}
+Sprungpunkte: Test: Polizei II – Kleidungsladen [Getestet (Gamedesign 25.–27.11.)] · Test: Polizei II – Lackierer [Getestet (Gamedesign 25.–27.11.)] · Test: Polizei II – Unterschlupf (Markt) [Getestet (Gamedesign 25.–27.11.)] · Test: Polizei II – Wache (Uniform, Gewahrsam) [Getestet (Gamedesign 25.–27.11.)] · Test: Polizei II – Festnahme (Streife kommt) [Getestet (Gamedesign 25.–27.11.)]
+Festnahme: {"zugriff":true,"gewahrsam":true,"eingezogen":{"waffen":1,"liste":["platzhalter"],"ware":0,"uniform":false,"ausruestung":{"getragen":[],"tasche":false}},"an_wache":0,"stufe":0,"zettel":"Polizei II (Probe) (Platzhalter)Du: zu Fuß, Kleidung k0In Gewahrsam an der Wache · Kaution 500 DM · sonst frei Tag 1, 08:00Inventar (Platzhalter): 0 Waffen, 0 Ware · Kleidungsladen bis 8 m, Lackierer "}
+Sitzen: {"frei":true,"uhr":"08:00","meldung":"frei (gesessen)"}
+Unterschlupf: {"a":{"ok":true,"id":"S1","verbrannt":false},"drin":true,"raus":true}
+Lackierer: {"a":{"ok":true,"werkstatt":"L341","bis":124206,"verbrannt":false},"f0":1,"f1":6,"drin":false}
+POLIZEI2-WELT: FEHLER ["Festnahme: {\"zugriff\":true,\"gewahrsam\":true,\"eingezogen\":{\"waffen\":1,\"liste\":[\"platzhalter\"],\"ware\":0,\"uniform\":false,\"ausruestung\":{\"getragen\":[],\"tasche\":false}},\"an_wache\":0,\"stufe\":0,\"zettel\":\"Polizei II (Probe) (Platzhalter)Du: zu Fuß, Kleidung k0In Gewahrsam an der Wache · Kaution 500 DM · sonst frei Tag 1, 08:00Inventar (Platzhalter): 0 Waffen, 0 Ware · Kleidungsladen bis 8 m, Lackierer \"}"]

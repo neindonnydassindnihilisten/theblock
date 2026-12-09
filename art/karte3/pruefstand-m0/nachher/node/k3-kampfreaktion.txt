@@ -1,0 +1,12 @@
+$ node /home/user/theblock/test/k3-kampfreaktion.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-kampfreaktion
+=== Prüfung Reaktionen auf Kampf (test/k3-kampfreaktion.cjs) ===
+  ✔ R1 Taten aus dem Kampf – drei Schläge = eine Körperverletzung (Ort, Felder), dasselbe Opfer wieder genau nach 20 s; zwei Opfer zwei Taten; Schüsse je Salve, wieder genau nach 10 s; Tötung je Toten; ohne Kampf nichts
+  ✔ R2 Leute und Zeugen – Zeuge in 10 m sieht es, Opfer kein Zeuge; hinter der Wand nur gehört; Schüsse 149 m gehört, 151 m nicht; über viele Zeugen fliehen und melden
+  ✔ R3 Polizei und Stufen – ohne Meldung keine Fahndung; vor einer Einheit: Körperverletzung 2, Schüsse 4 Punkte (gesehen doppelt), Stufe danach
+  ✔ R4 Polizei schießt – nicht unter Stufe 2; 30 m genau, 30,05 m nicht; Wand; Zustände (einsatz, sucht, steht, zugriff ja, streife nein); Takt genau (Streife, SEK); Trefferanteil 0,4 / 0,6 und Schaden 15 / 25; Ereignis; gesperrt, Auto, tot nicht; neu zielen
+  ✔ R5 Langlauf – Kampf am Markt 4 echte Minuten: Taten, Zeugen, Fahndung; keine Polizeischüsse unter Stufe 2; Selbstprüfungen und Geld ohne Fehler
+  ✗ R6 Gleichlauf, Zustand, Tabellen – alle Systeme ohne Kampf gleich; Prüfsumme zweimal gleich; 7 Felder im Zustand; Tabellen in NPC I und Polizei I; Kerne unverändert, npc.js, polizei.js und npc2.js nur mit Block AUSBAU-C · FEHLER: tools/welt_motor.html geändert | dist/der-block-karte3.html geändert
+  ✔ R7 Befunde des zweiten Prüfers (Lauf 4) – Ziel der Schüsse kein Zeuge; Liegende melden nicht; zu Schüssen geht keiner hin; Polizeischüsse sind Gefahr; Dauerfeuer und Prügelei alle 20 s neu, Ortswechsel 30 m; Tötungen je Toten; zwei Waffen ein Opfer; erkannt 60/61 s; ferner Ort; zwei Einheiten zugleich; Takt je Einheit; Sperre; SEK 30 m und Wand; Wand nah; diagonal; Trefferchance auf 29 m; Ereignisse zum Schaden; neu zielen; Strang von Polizei I; Grenze der Meldungen
+Gemessen: Körperverletzung vor 29 Zeugen (Angst 60, Gesetz 80): 13 fliehen, 7 melden · Polizei streife: 41 % Treffer (Soll 40 %) · Polizei sek: 51 % Treffer (Soll 50 %) · Langlauf 4 echte Minuten am Markt: Körperverletzungen 6, Schüsse 3, Tötungen 2, Zeugen 64, höchste Stufe 2, am Ende Stufe 0 (0 Punkte), Polizeischüsse 1 (Treffer 0), Tode 0 · 14 Dateien geprüft (davon 4 nur mit Block AUSBAU-C)
+ERGEBNIS: 6 von 7 Prüfungen

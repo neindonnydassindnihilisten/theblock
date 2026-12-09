@@ -1,0 +1,9 @@
+$ node /home/user/theblock/test/k3-polizeiwagen-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-polizeiwagen-welt
+Datei: der-block-spiel-raster-stadt.html
+  Bahnhof, „Streife 180 m hinter dich“: S1 hat einen Wagen (193 m, außer Sicht)
+  gezeichnet: Balken 1, Marken 3 von 4 Einheiten
+  Markt, „Unfall hier melden“: Meldungen 1, zum Unfall: S4
+  „Fahndung hier“: Stufe 1, im Einsatz 1
+  Probelauf: Seite 3272146706 (Wagen 1, Stufe 1), Node 3272146706 (Wagen 1)
+B5 WELT: ok

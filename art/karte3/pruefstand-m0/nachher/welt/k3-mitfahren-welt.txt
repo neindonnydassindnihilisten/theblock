@@ -1,0 +1,13 @@
+$ node /home/user/theblock/test/k3-mitfahren-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-mitfahren-welt
+Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB
+Probelauf Seite: {"summe":3024551231,"ein":true,"vor":{"ok":true,"halt":"L1-H06","t":143349.84714574285,"abschnitte":2},"z":{"fahrten":1,"kontrollen":0,"abschnitte":3,"strafen":0,"personalien":0,"vorgespult":1,"verloren":0}} · Node (Daten der Seite): 3024551231 {"ok":true,"halt":"L1-H06","t":143349.84714574285,"abschnitte":2}
+Sprungpunkte: Test: Mitfahren – Halt am Markt (Linie 1) [Getestet (Gamedesign 25.–27.11.)] · Test: Mitfahren – Bahnhof (Linie 3, Endstation) [Getestet (Gamedesign 25.–27.11.)]
+Test: Mitfahren – Halt am Markt (Linie 1) – Bus: {"halt":"L1-H04","bus":"L1#6","t":52716}
+  einsteigen: eingestiegen in L1#6 – Schein gekauft
+  Fahrt: {"max_d":0,"weg":363.0475961615508,"an":"L1-H05","drin":true}
+  aussteigen: ausgestiegen an L1-H05 {"halt":"L1-H05","d":1.5000000000000018,"drin":false} nach 1 s 1.5000000000000018
+Test: Mitfahren – Bahnhof (Linie 3, Endstation) – Bus: {"halt":"L3-H06","bus":"L3#5","t":52418}
+  einsteigen: eingestiegen in L3#5 – Schein gekauft
+  vorspulen: vorgespult bis L3-H01, 18:32 {"t":66807.25831692811,"halt":"L3-H01","d":1.5,"drin":false,"autos":4,"rest":0} Uhr +240 Spielmin
+MITFAHREN-WELT: ok

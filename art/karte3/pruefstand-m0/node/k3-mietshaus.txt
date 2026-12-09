@@ -1,0 +1,11 @@
+$ node /home/user/theblock/test/k3-mietshaus.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-mietshaus
+=== Prüfung Immobilien A5b: Mietshaus (test/k3-mietshaus.cjs) ===
+  ✔ M1 Daten – 22 Mietshäuser; M2 (10 Bewohner): Miete 2850 DM im Monat, Preis 410400 DM
+  ✔ M2 Kaufen – M2 für 410400 DM, auch mit Schwarzgeld (A12b)
+  ✔ M3 Miete – 65 Tage: jeder Topf außer Spieler, Topf der Bewohner und Mietfach an jedem Tag gleich; Mietfach 5700 DM (2 Monatsmieten), Abfluss nach auswärts um ebenso viel kleiner
+  ✔ M4 Abholen – Mietfach ganz in die Tasche, wie es liegt; nur am eigenen Haus, bis 5 m, zu Fuß
+  ✔ M5 Verkaufen – Verkauf 60 % zurück (Schwarz-Anteil schwarz ins Bargeld, Rest aufs Konto), nur mit leerem Mietfach; danach Miete wieder nach auswärts
+  ✔ M6 Langlauf – 3 Monate: M1 15048 DM Miete; M2 (Haushalt ohne Geld im ersten Monat) 0 DM
+  ✔ M7 Lücken nach dem zweiten Prüfer – Ablehnungen buchen nichts, Erlös aus dem Topf der Bewohner, Kürzung; knappe Haushalte zahlen, was sie haben, Miete zuerst
+ERGEBNIS: 7 von 7 Prüfungen

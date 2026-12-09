@@ -1,0 +1,8 @@
+$ node /home/user/theblock/test/k3-autoklau-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-autoklau-welt
+Datei: der-block-spiel-raster-stadt.html
+  geparkt (B341, 20 m vom Sprungpunkt): im neuen Wagen 0.00 m vom Platz, Aufbrüche 1
+  Verkehr (Wagen 26): im Wagen (verkehr), noch im Verkehr: false, Fahrer: fern, Melder der Polizei 0
+  Sachfahndung: gesucht 2, erkannt 1, Stufe 1, Beschreibung K2/6 (du: K2/6)
+  Probelauf: Seite 3518769370 (geklaut 1, B0), Node 3518769370 (geklaut 1)
+B6 WELT: ok

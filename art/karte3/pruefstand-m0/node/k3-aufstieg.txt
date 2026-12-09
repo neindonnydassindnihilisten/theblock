@@ -1,0 +1,14 @@
+$ node /home/user/theblock/test/k3-aufstieg.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-aufstieg
+=== Prüfung Aufstieg: Ruf als Leiter (test/k3-aufstieg.cjs) ===
+  ✔ R1 Grundlagen – Ruf 0 am Start, Prüfsumme sieht jede Quelle
+  ✔ R2 Ladenüberfall – L013 überfallen: +2, noch einmal: 0, L040: +2; derselbe Laden: nach 6,9 Tagen nichts, nach 7,1 Tagen +2 (direkt nach einem Sprung); Ereignisse ohne Tat: nichts
+  ✔ R3 Schutzgeld – fordern 0, Betrag 0 nichts, erstes Kassieren +2, zweites 0, anderer Laden +2
+  ✔ R4 Raub an Passanten – Raub mit Beute +1, höchstens 3 am Tag, neuer Tag wieder
+  ✔ R5 Ruf aus späteren Paketen – taxi_fahrt +1, kurier +1, ticken +1, auftrag +3; Heist nur über geschafft, unbekannte Quellen abgelehnt
+  ✔ R6 Größere Dinger – juwelier ab 12, transporter ab 35 nach juwelier, bank ab 70 nach transporter; geschafft +10
+  ✔ R7 Unberührt – 34 Spieltage (über einen Monatswechsel): 8794 Töpfe, Wirtschaft und Betriebe gleich
+  ✔ R9 Befunde des zweiten Prüfers – ✔ B1 Schutzgeld vor dem Anmelden bringt nichts · ✔ B2 Namen aus dem Prototyp sind keine Dinger · ✔ B4 zwei Überfälle in derselben Spielminute · ✔ B5 zuletzt zeigt den Kern, nicht die Angaben des Aufrufers · ✔ L Tagesgrenze um Mitternacht · ✔ L Kleinstbeträge (50 Pf) · ✔ L Sperre genau 7 Tage · ✔ L Überfall ohne Beute sperrt nicht · ✔ L Prüfsumme sieht Schutzgeld-Läden, geschaffte Dinger, Raub des Tages · ✔ L zuletzt und naechstes · ✔ L ohne Leute II und ohne Betriebe
+  ✔ R10 Entscheidungen 29.11. (Festnahme, Gleiches, Vielfalt) – Überfälle 2/1/1/0, nach 8 Tagen +2; Raub 1/1/0, Ticken ohne Abnahme; Vielfalt: Juwelier ab 2 Arten, Bank erst mit der 4. Art; Festnahme 15 → 12, zweimal 7; Festnahme lässt 2 Arten; nach 4 Tagen +1; Kante 7 Tage: Heist 5 / 10; Schutzgeld 2/1
+  ✔ R8 Langlauf – 40 Spieltage, 35 Überfälle reihum und 35 Raube: Ruf 105; erreicht juwelier (12) an Tag 4, transporter (35) an Tag 14, bank (70) an Tag 28
+ERGEBNIS: 10 von 10 Prüfungen

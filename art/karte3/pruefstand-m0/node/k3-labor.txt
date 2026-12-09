@@ -1,0 +1,11 @@
+$ node /home/user/theblock/test/k3-labor.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-labor
+=== Prüfung Labor (test/k3-labor.cjs) ===
+  ✔ LB1 Grundlagen – kein Labor am Start, Regeln wie Bauzettel und Quellen (45 000 DM, 12, 1 h, arm und einfach), Prüfsumme sieht Lager, Uhr, Sorte, Wohnung, Verkauf, Zähler, Zahl; pruefe sieht 13, 1,5, verkauft
+  ✔ LB2 Einrichten – arm und einfach: ja; 45 000 DM, Schwarzgeld zuerst, nach auswärts; je eigene Wohnung ein Labor, beide stellen her; Abstand und Fahndung wie die Immobilien; fremd, wohlhabend, zweites in derselben Wohnung, falsche Sorte, 5,1 m, gesucht, Gewahrsam, unterwegs, 1 Pf zu wenig: abgewiesen, nichts geändert
+  ✔ LB3 Herstellen – 59:59 → 0, 1:00:00 → 1, 4 h → 4, voll bei 12; volles Lager wartet (auch lange und ohne Schritt): nach dem Abholen erst nach 1 h das nächste
+  ✔ LB4 Abholen – 4 Stück in die Tasche, kein Geld, das angefangene Stück läuft weiter; Tasche 25: 5 abgeholt, 7 bleiben; voll: nichts; leer: „leer“; gesucht abholen geht; Sprung ohne Schritt: abholen rechnet bis jetzt
+  ✔ LB5 Verkauf und Festnahme – Festnahme: Labor bleibt und stellt weiter her; Verkauf: Labor weg (auch ohne Schritt), wieder gekauft: neu einrichten; Verkauf und Rückkauf ohne Schritt: Labor weg; zwei Labore: nur das verkaufte ist weg
+  ✔ LB6 Unberührt – 34 Spieltage: 8794 Töpfe und Wirtschaft gleich
+  ✔ LB7 Langlauf – 30 Tage täglich abgeholt: 360 Stück [Ware 9] (Straßenwert in der Mitte der Spanne rund 57600 DM, Labor 45000 DM; das Lager ist nach 12 Spielstunden voll)
+ERGEBNIS: 7 von 7 Prüfungen

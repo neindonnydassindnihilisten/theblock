@@ -1,0 +1,29 @@
+$ node /home/user/theblock/test/k3-innen-nahtlos-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-innen-nahtlos-welt
+Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB, geladen in 12 s
+OK   Y0 Ladetest (lädt ohne Fehler, Räume gleich den Daten, Hülle ohne Kollision des Motors, Sprungpunkte)
+       geladen, 2 nahtlose Räume gleich den Daten, Hülle je ein Körper mit k = 0, je vier Sprungpunkte
+OK   Y1 durch die Tür hinein (Motor, ohne Blende)
+       kneipe:L103: drinnen bei 5.94 m ohne Blende
+       lagerhalle:L333: drinnen bei 2.74 m ohne Blende
+OK   Y2 Wände halten (16 Richtungen, Motor)
+       kneipe:L103: 2880 Bilder in 16 Richtungen, hinaus nur durch die Tür, nie in einen Körper
+       lagerhalle:L333: 2880 Bilder in 16 Richtungen, hinaus nur durch die Tür, nie in einen Körper
+OK   Y3 durch die Tür wieder hinaus (Motor)
+       kneipe:L103: draußen 7.6 m vor der Tür
+       lagerhalle:L333: draußen 7.6 m vor der Tür
+ROT  Y4 Sichten drinnen und draußen (Motor, zeichne)
+       kneipe:L103 drinnen Sicht 1: Nachbarhäuser im Umkreis nicht geschnitten (verdecken isometrisch den Raum)
+       kneipe:L103 drinnen Sicht 1: 0 Nachbarkörper geschnitten, im Umkreis 30 m liegen 34
+       kneipe:L103 drinnen Sicht 5: Nachbarhäuser im Umkreis nicht geschnitten (verdecken isometrisch den Raum)
+       kneipe:L103 drinnen Sicht 5: 0 Nachbarkörper geschnitten, im Umkreis 30 m liegen 34
+OK   Y5 Lauf 3: Fensterblick am Fenster im Zettel (Motor)
+       kneipe:L103 fenster_1: Fenster: strasse in 0.6 m
+       kneipe:L103 fenster_2: Fenster: strasse in 0.6 m
+       lagerhalle:L333 fenster_1: Fenster: strasse in 6.6 m
+       lagerhalle:L333 fenster_2: Fenster: strasse in 6.6 m
+       lagerhalle:L333 fenster_3: Fenster: strasse in 6.6 m
+       lagerhalle:L333 fenster_4: Fenster: strasse in 6.6 m
+       kesselhaus fenster_wohnen_1: Fenster: frei in 80.0 m
+       kesselhaus fenster_wohnen_2: Fenster: frei in 80.0 m
+ERGEBNIS: 5 von 6 Weltprüfungen grün

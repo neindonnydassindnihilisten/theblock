@@ -1,0 +1,16 @@
+$ node /home/user/theblock/test/k3-autohaendler.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-autohaendler
+=== Prüfung Autohändler B8 (test/k3-autohaendler.cjs) ===
+  ✔ H1 Angebot – rostlaube 900, kiste 6500, boombox_van 14000, schlitten 48000, turbo_gt 125000 · Länge, Breite (Katalog), Modell, Preis am Wagen
+  ✔ H2 Kaufen – 39 m: gekauft, 900 DM sauber vom Bargeld in die Kasse L002 · 41 m: zu_weit · im Wagen: im_auto · Sonntag 14 Uhr: geschlossen · Samstag 14 Uhr: geschlossen · Montag 6:54: geschlossen · Montag 18:06: geschlossen · nur Schwarzgeld: zu_wenig · zu wenig sauber: zu_wenig · unbekanntes Modell: unbekannt · im Gewahrsam (frei() wie B6, Befund 7): gewahrsam · Händler pleite (Betriebe, Befund 10): geschlossen · Samstag 12 Uhr: offen · 12 Wagen, der 13.: voll
+  ✔ H3 Stellplatz – B6769 (31.2 m), B6768 (31.2 m), gesperrt · alle belegt bis auf einen (59.9 m): dort · kein Platz frei: kein_platz, nichts bezahlt · Parkverbot am nächsten: der übernächste (B6768)
+  ✔ H4 Einsteigen – F: eigen, eingestiegen ohne Dauer · keine Tat, kein Alarm
+  ✔ H5 Bleibt – B6: höchstens 4 fremde, die 5 eigenen zählen nicht · 400 m weg, 10 Spielminuten: alle 5 eigenen da · nie gesucht
+  ✔ H6 Holen – steht am Händler: bleibt stehen · 300 m weg gelassen, geholt: am Stellplatz, 0 DM, Zustand 70 % und Tuning bleiben · drin: nein · 42 m: zu_weit · im Gewahrsam: nein · anderswo im Blick: im_blick · kein Platz frei: kein_platz · auf der Spur gelassen (stehender Wagen im Verkehr), geholt: dort fort · Sonntag: geschlossen
+  ✔ H7 Wrack – Wrack im Blick bleibt (5 s) · 70 m weg, außer Sicht: abgeschleppt, in der Garage kaputt · beschädigt (50 %) außer Sicht: bleibt · 130 DM: zu_wenig · repariert und geholt: 140 DM (15 % von 900, auf 10 DM), Schwarzgeld zuerst, 100 %, Tuning bleibt · Wrack im Blick am Händler: 140 DM, repariert · Turbo GT: 18750 DM
+  ✔ H8 Farbe – Farbe 3 → 6 (Lackierer) bleibt nach dem Holen · auch nach der Reparatur
+  ✔ H9 Tuning – Stufen der Reihe nach, Preise aus preise.json, schwarz zuerst, Kasse L237; Fahrwerte Spitze 1.21, Zug 1.42, Bremse 1.36, Nitro · Panzer an der Wand: Schaden 11.70 / 6.22 (ohne 15.0) · gegen 1 300 kg: 12.57 / 6.37 · Masse 1120 / 1240 kg · fremder Wagen: tunbar, Panzer wirkt · Turbo GT: Nitro ab Werk, Tuner: voll · geklauter Turbo GT: Nitro ab Werk · zu Fuß: zu_fuss · fährt 3 m/s: faehrt · 32 m: zu_weit · Sonntag: geschlossen · 600 DM für 640: zu_wenig
+  ✔ H10 Gleichlauf – ohne eigenen Wagen: 3028031120 = ohne Kern · mit Kauf gleich, Besitz in der Prüfsumme
+  ✔ H11 Langlauf – saat 201: 3 Wagen gefahren, geholt, 30 Spielminuten am Stellplatz, alle da · saat 202: 3 Wagen gefahren, geholt, 30 Spielminuten am Stellplatz, alle da · saat 203: 3 Wagen gefahren, geholt, 30 Spielminuten am Stellplatz, alle da
+  ✗ H12 Unberührt – tools/welt_motor.html geändert
+ERGEBNIS: 11 von 12 Prüfungen

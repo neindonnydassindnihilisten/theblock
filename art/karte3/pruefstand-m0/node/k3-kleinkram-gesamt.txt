@@ -1,0 +1,10 @@
+$ node /home/user/theblock/test/k3-kleinkram-gesamt.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-kleinkram-gesamt
+=== Prüfung Kleinkram in der Gesamtwelt (test/k3-kleinkram-gesamt.cjs) ===
+  ✔ GK1 Kleinkram in der Gesamtwelt – 154 Stellen; Tagelohn L326 32 DM schwarz, 2× job_tagelohn am Sichtpunkt; Markt: 10 Lieder, 9 Zuhörer, 0.00 DM, 6 Wahrnehmungen ({"schauen":2}), 0 Zeugen
+  ✔ GK2 Fahndung der echten Polizei – gesucht (Stufe 1): „gesucht“; laufender Tagelohn läuft in der Fahndung weiter
+  ✔ GK3 Festnahme und Gewahrsam – Festnahme im Tagelohn: verloren, im Gewahrsam keine Musik; Festnahme beim Spielen: Musik endet
+  ✔ GK4 im eigenen Auto – im Auto: kein Tagelohn, keine Musik, keine Flaschen; einsteigen beendet Tagelohn (verloren) und Musik
+  ✔ GK5 Schicht der Anstellung – in der Schicht kein Tagelohn, keine Musik; Schichtbeginn beendet den Tagelohn ohne Geld
+  ✔ GK6 Gleichlauf – zweimal 3567180182
+ERGEBNIS: 6 von 6 Prüfungen

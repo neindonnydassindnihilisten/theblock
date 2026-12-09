@@ -1,0 +1,5 @@
+$ node /home/user/theblock/test/k3-verkehr-motor.cjs
+# Ordner /tmp/pruefstand-mh/node/k3-verkehr-motor
+Ampel-Platzhalter {"zahl":66,"knoten":19}
+Netz in der Datei {"gegen":1218,"einspurig":26,"nahLang":1412,"segmente":4907,"parken":6972} voll {"gegen":1218,"einspurig":26,"nahLang":2105,"segmente":4907,"parken":6972}
+VERKEHR MOTOR: FEHLER ["Netz in der Datei weicht vom Spurnetz ab: {\"gegen\":1218,\"einspurig\":26,\"nahLang\":1412,\"segmente\":4907,\"parken\":6972} statt {\"gegen\":1218,\"einspurig\":26,\"nahLang\":2105,\"segmente\":4907,\"parken\":6972}"]

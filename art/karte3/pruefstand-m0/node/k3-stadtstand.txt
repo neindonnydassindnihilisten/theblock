@@ -1,0 +1,9 @@
+$ node /home/user/theblock/test/k3-stadtstand.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-stadtstand
+=== Prüfung Speichern: Stadt-Zahlen A11b (test/k3-stadtstand.cjs) ===
+  ✔ ST1 Hin und zurück (Gesamtwelt) – Stadt gleich: 8662 Töpfe, 327 Läden (Pleite L007, Überfall L008), 3371 Häuser, 2478 Benannte, 15 Lieferungen, 9 Personen, Gerücht, 1 Tonnen, Flaschen, 1 Händler; Geld der Welt gleich (81384516.30 DM)
+  ✔ ST2 Gleichlauf (Welt ohne Zufall) – A und B 40 Spieltage gleich (8660 Töpfe, Pleite L007 wieder offen, Überfall L008; 63 s)
+  ✔ ST3 Laden prüft die Stadt – 107 verfälschte Stände abgelehnt, Welt jedes Mal unverändert (Spieler-Teil nicht geschrieben)
+  ✔ ST4 Alte Stände und Siegel – Stand ohne Stadt lädt (Stadt frisch, Spieler wie gespeichert); geänderte Stadt → Siegel; kaputter Spieler-Teil → Stadt nicht geschrieben; Siegel deckt die Stadt
+  ✔ ST5 Geld – jeder Topf der Welt (Stadt und Spieler) sauber und schwarz wie in A; Summe gleich; geld.pruefe 0; nichts gewaschen; zwei Ladungen gleiche Prüfsumme
+ERGEBNIS: 5 von 5 Prüfungen

@@ -1,0 +1,11 @@
+$ node /home/user/theblock/test/k3-ui-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-ui-welt
+1280×720: H-Menü passt true, Knopf-Blöcke 44/44 im Fenster, im H-Menü geblieben 3/3
+1280×720: Zettel sichtbar 1 (Motor 9, Probe 48), Überlappungen 0
+1280×720: Reiter 63, Probe-Zettel im Fenster 48 von 48, sichtbar im Fenster 0, Reiterwechsel true, Taste U {"breit0":0,"breit1":36,"breit2":0,"inhaltZu":1}, Zonen true (Lage true), im Fenster liegende Zonen [], Motor verdeckt []
+1280×720: Knopf {"da":true,"knopf":true,"imFenster":true,"meldung":"Schaden: jetzt 70 %"}
+1920×1080: H-Menü passt true, Knopf-Blöcke 44/44 im Fenster, im H-Menü geblieben 3/3
+1920×1080: Zettel sichtbar 1 (Motor 9, Probe 48), Überlappungen 0
+1920×1080: Reiter 63, Probe-Zettel im Fenster 48 von 48, sichtbar im Fenster 0, Reiterwechsel true, Taste U {"breit0":0,"breit1":36,"breit2":0,"inhaltZu":1}, Zonen true (Lage true), im Fenster liegende Zonen [], Motor verdeckt []
+1920×1080: Knopf {"da":true,"knopf":true,"imFenster":true,"meldung":"Schaden: jetzt 70 %"}
+UI-WELT: FEHLER ["U3 1280×720: sichtbar 0, Wechsel true","U6 1280×720: {\"breit0\":0,\"breit1\":36,\"breit2\":0,\"inhaltZu\":1}","U3 1920×1080: sichtbar 0, Wechsel true","U6 1920×1080: {\"breit0\":0,\"breit1\":36,\"breit2\":0,\"inhaltZu\":1}"]

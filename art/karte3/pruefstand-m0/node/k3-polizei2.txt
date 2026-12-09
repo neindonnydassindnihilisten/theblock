@@ -1,0 +1,55 @@
+$ node /home/user/theblock/test/k3-polizei2.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-polizei2
+=== Prüfung Polizei II (test/k3-polizei2.cjs) ===
+  ✔ Q1 Kleidung – 15 Fälle (Mo 7:00/6:59/18:29/18:30, So, Sa 13/15 Uhr, 7,9/8,1 m, zu wenig Geld, im Auto, unbeobachtet/beobachtet/gesehen-nicht-erkannt umgezogen, ohne Fahndung, pleite)
+  ✔ Q2 Auto und Lackierer – 16 Fälle (anderes/gleiches Auto, 14,9/15,1 m, zu Fuß, 3/0,9 m/s, Sonntag, 29/31 Spielminuten, aussteigen beobachtet/unbeobachtet, drin, beobachtet)
+  ✔ Q3 Untertauchen – 10 Fälle (4,9/5,1 m, im Auto, drin 19/21 Spielminuten, umziehen drin/draußen, verbrannt, Streife fährt vorbei, verbrannt ohne Streife, gesehen-nicht-erkannt, ohne Fahndung, umgezogen raus)
+  ✔ Q4 Uniform – 16 Fälle (Wache ohne/mit Fahndung, 7,9/8,1 m, Sonntag, 6 und 23 Uhr, im Auto, nicht erkannt, enttarnt 21/19 s, 10,1 m, Wand, nicht am Stück, im Auto, 2 Punkte, beobachtet genommen 2 Punkte)
+  ✔ Q5 Zugriff – 10 Fälle (heranfahren auf der Spur, Streife 20/35 m vor ihm wendet, Sicht verloren 9,4/10,8 s, andere Kleidung, Nacht 30 m, neu planen 6/20 m, drin ohne Sicht, Stufe 1 eine Streife)
+  ✔ Q6 Festnahme – 17 Fälle (7,9 m 3,25/2,9 s, 8,1 m, Wand, Kleidung, ohne Fahndung, fahrendes/stehendes Auto, SEK 14,9/15,1 m, Sperre, am Stück, Tür SEK 12 m, Tür hinter der Wand, Beamte laufen 12/22/39 m)
+  ✔ Q7 Folgen der Festnahme – Inventar 1 Waffe + 3 Ware und Uniform eingezogen, Bargeld 420 DM und Konto gleich, Fahndung 0, Einheiten zurück, Melder weg, alte Tat ohne neue Fahndung, Gewahrsam an der Wache
+  ✔ Q8 Kaution – 7 Fälle (Stufe 1/2/3, schwarz zuerst, nur Bargeld, genau 500 DM, 499,99 DM mit vollem Konto, ohne Festnahme)
+  ✔ Q9 Bis morgen sitzen – 6 Festnahmen (14, 3, 1, 23, 5:50, 6:10 Uhr): frei um 8 Uhr, frühestens 2 Spielstunden, eine Spielminute vorher nicht
+fatal: invalid object name '148d447'.
+node:child_process:991
+    throw err;
+    ^
+
+Error: Command failed: git show 148d447:src/k3/polizei.js
+fatal: invalid object name '148d447'.
+
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at Object.execSync (node:child_process:988:15)
+    at Object.<anonymous> (/home/user/theblock/test/k3-polizei2.cjs:396:53)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19) {
+  status: 128,
+  signal: null,
+  output: [
+    null,
+    Buffer(0) [Uint8Array] [],
+    Buffer(38) [Uint8Array] [
+      102, 97, 116,  97, 108, 58,  32, 105, 110,
+      118, 97, 108, 105, 100, 32, 111,  98, 106,
+      101, 99, 116,  32, 110, 97, 109, 101,  32,
+       39, 49,  52,  56, 100, 52,  52,  55,  39,
+       46, 10
+    ]
+  ],
+  pid: 2390,
+  stdout: Buffer(0) [Uint8Array] [],
+  stderr: Buffer(38) [Uint8Array] [
+    102, 97, 116,  97, 108, 58,  32, 105, 110,
+    118, 97, 108, 105, 100, 32, 111,  98, 106,
+    101, 99, 116,  32, 110, 97, 109, 101,  32,
+     39, 49,  52,  56, 100, 52,  52,  55,  39,
+     46, 10
+  ]
+}
+
+Node.js v22.23.5

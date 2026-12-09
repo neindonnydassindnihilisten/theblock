@@ -1,0 +1,24 @@
+$ node /home/user/theblock/test/k3-betriebe.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-betriebe
+=== Prüfung Betriebe / Wirtschaft II (test/k3-betriebe.cjs) ===
+  ✔ B10 Daten des Spiels – 476 Läden im Kern; Schutzgeld je Woche nach Größe (Grenzen 4/15 Plätze), kaufbar = Einzelladen (nicht Kette, nicht Gewerbe); Testläden L026 kiosk, L101 kneipe, L004 tankstelle, L033 bank, L006 fischhalle
+    Überfall Kiosk L026 um 12:04: Beute 847.09 DM (Soll 847.09)
+    zweiter Überfall 13:15: 21.05 DM (Soll 21.05)
+    Supermarkt L019 um 13 Uhr: 911.9 DM (mit Tresor; Obergrenze 5000)
+    Tankstelle L004 um 13 Uhr: 525 DM (Berliner Zeitung 1995: rund 2 300 DM je Überfall)
+    Spielstart 14 Uhr: Beute 1134.51 DM
+  ✔ B4 Überfall – nur nah und offen, kein Gewerbe; 7 s dabeibleiben; Beute nach Formel; zweiter am selben Tag seit dem ersten × ¼; nach 8 Tagen wieder voll
+    Schutzgeld: Kiosk L027 250 DM/Woche, L006 (fischhalle, 8 Plätze) 500 DM/Woche; abgeholt 1000 DM
+  ✔ B5 Schutzgeld – nur Einzelläden, nah; montags fällig, nach Größe, höchstens 4 Wochen; Abholen zahlt min(offen, Kasse) schwarz, Rest bleibt
+    Kneipe L101: Preis 271900 DM; nach 40 Tagen 22121.06 DM abgeholt (sauber); an die Bewohner 9900 DM (Lohn)
+  ✔ B6 Eigener Betrieb – Preis nach Formel; Kette, zu weit, ohne Geld abgewiesen; Kaufpreis an die Bewohner; Kasse auf Rücklage, Gewinn im Fach, keine Entnahme; Abholen sauber
+    Waschen: 4500.70 DM in 40 Tagen sauber geworden
+  ✔ B7 Waschen – nur im eigenen Betrieb, nur Schwarzgeld; je Tag höchstens 50 % des Vortagsumsatzes (±10 % Messrahmen), sonst voll
+  ✔ B2 Pleite – L006 (fischhalle, 2 Benannte angestellt): Kasse täglich unter die Not gedrückt → Pleite am Tag 50 (30. Prüfung); 29 + Erholung + 29 → bleibt offen; geschlossen ohne Umsatz und Buchungen, Angestellte ohne Stelle, Schutzgeld weg; Kasse 1 Pf unter der Schwelle → Pleite nach 30 Prüfungen, genau an der Schwelle → keine; eigener Betrieb → 30; Leerstand je Pleite 14, 28, 56 Tage
+    Langlauf 180 Spieltage ohne Spieler: 50 Pleiten (2.03 % je Monat im Schnitt von 411 Läden; je Monat 0 0 0 33 14 3), 50 Neueröffnungen, 0 Läden mehrfach pleite
+  ✔ B3 Neueröffnung – nach 14 Tagen (je weitere Pleite doppelt) gleiche Art, ein Platz weniger, Kasse 2 Monate Fixkosten, Lager voll, alte Angestellte; Langlauf 180 Tage ≤ 3 % je Monat im Schnitt
+  ✔ B11 Tresor, Viertel, Alarm – fischhalle mit Tresor 1137 DM (ohne Tresor wären es 3789); Viertel Altstadt: zweiter Laden 516 DM statt 1029 (× 0.50), anderes Viertel × 1, nach 7 Tagen Vorsicht 1.00; stiller Alarm beim zweiten Überfall von L026 (Haken nach 3 Versuchen), aufgerüstet 30 Tage; stiller Alarm auch ohne Beute (L006); ohne Viertel: zweiter Laden 1029 DM (× 1)
+  ✔ B8 Wirtschaft unberührt – 30 Spieltage ohne Handlungen: Zustand von Wirtschaft und Geld mit Betrieben = ohne: true; src/k3/wirtschaft.js unverändert seit Lauf 3: true
+  ✔ B9 Gleichlauf – Probelauf zweimal: Prüfsumme 1084492211 = 1084492211, 7 Handlungen, Geldfehler 0
+  ✔ B1 Geld stimmt – geld.pruefe() und wirtschaft.pruefe() nach jeder Handlung und jedem Tag 0
+ERGEBNIS: 11 von 11 Prüfungen

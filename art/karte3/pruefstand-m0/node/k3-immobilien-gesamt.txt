@@ -1,0 +1,9 @@
+$ node /home/user/theblock/test/k3-immobilien-gesamt.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-immobilien-gesamt
+=== Prüfung Immobilien in der Gesamtwelt (test/k3-immobilien-gesamt.cjs) ===
+  ✔ GI1 Immobilien in der Gesamtwelt – angemeldet, 31 Wohnungen
+  ✔ GI2 Fahndung der echten Polizei – gesucht: kein Kauf
+  ✔ GI3 Wohnung als Unterschlupf – W1: gekauft, rein (Polizei II), umziehen, raus, verkauft (91800 DM), danach kein Unterschlupf; fremde Wohnung: keine Tür
+  ✔ GI4 Gleichlauf – zweimal 3954115024
+  ✔ GI5 Mietshaus: Miete der echten Wirtschaft – M2 gekauft (656640 DM), Miete 4560 DM im Monat aus der Wirtschaft ins Mietfach, abgeholt
+ERGEBNIS: 5 von 5 Prüfungen

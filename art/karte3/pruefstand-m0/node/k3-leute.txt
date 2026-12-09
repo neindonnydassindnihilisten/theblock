@@ -1,0 +1,9 @@
+$ node /home/user/theblock/test/k3-leute.cjs
+# Ordner /tmp/pruefstand-mh/node/k3-leute
+ok     jede Person zu jeder Zeit an einer Stelle (nirgends: 0 in 1008 Zeitpunkten)
+ok     niemand in einem Laden, der zu ist (0)
+ok     Stoßzeit: unterwegs 7 Uhr 240 gegen 3 Uhr 0
+ok     Kneipen abends voller: 20 Uhr 148.3, 10 Uhr 2.2
+ok     Kiezgrößen nachts auf der Meile: 22 Uhr 35.5, 10 Uhr 0.0
+ok     Gegenprobe: Ort, den es nicht gibt, hat keine Lage
+Woche gerechnet in 1.1 s; Werktag je Stunde unterwegs: 0:1 1:5 2:0 3:0 4:0 5:109 6:197 7:240 8:83 9:38 10:45 11:18 12:3 13:42 14:193 15:198 16:159 17:53 18:8 19:9 20:2 21:6 22:3 23:0

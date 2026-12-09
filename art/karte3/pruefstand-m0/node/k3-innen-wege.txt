@@ -1,0 +1,23 @@
+$ node /home/user/theblock/test/k3-innen-wege.cjs
+# Ordner /tmp/pruefstand-mh/node/k3-innen-wege
+OK   W1 von der Tür zu jeder Stellfläche ein Weg
+       73 Wege von der Tür zu allen Stellflächen in 8 Räumen
+OK   W2 jeder Weg ist begehbar (eigener Gänger: keine Wand, kein Körper, keine Stufe zu hoch)
+       alle Wege mit dem eigenen Gänger abgelaufen (eigene Kollision und eigener Boden, Schritt 0.01 m)
+OK   W3 kein Umweg gegen den eigenen kürzesten Weg, Ziel erreicht (in der Fläche)
+       jeder Weg endet in der Fläche (oder höchstens 0.7 m am Möbel), höchstens 1.05 × eigener kürzester Weg + 0.3 m
+OK   W4 unmögliche Ziele: null, und schnell
+       Ziele im Möbel, im Leeren, unbekannte Räume und Zwecke: kein Weg; langsamste unmögliche Anfrage 58.3 ms (Grenze 100)
+OK   W5 Empore nur über die Treppe (Kesselhaus)
+       Halle → Bett auf der Empore über die Treppe, 18 Punkte
+OK   W6 wiederholbar, unabhängig von der Reihenfolge, schnell
+       zwei Welten, umgekehrte Reihenfolge: gleiche Wege (24); Median 7.3 ms, langsamster 154 ms, erste Anfrage je Raum höchstens 575 ms
+OK   W7 wegZu nimmt die nächste freie Stellfläche (Belegung)
+       9 Zwecke mit mehreren Stellflächen: wegZu nimmt die nächste (höchstens 0.5 m länger), belegte werden übersprungen
+OK   W8 Start im Körper, Ziel ohne Höhe
+       14 Fälle: Start im Körper weicht höchstens 0.7 m aus, Ziel ohne Höhe nimmt den Boden darunter
+OK   W9 Prüfräume: Treppe ohne Wangen nur von unten betreten; abgeschlossener Bereich und Podest nur hinunter sofort null; vier Böden übereinander
+       ohne Wangen zum Bett nur von unten über die Treppe; Kasten bei (214.0 | 1723.3): null in 0.0 ms; seitlich zur Treppe: 5 Punkte; Podest: hinauf null in 0.0 ms, hinunter ein Weg; Kette hinunter über zwei Absätze: Weg, hinauf keiner; vier Böden übereinander: Weg oben
+OK   W10 Zufallswege zwischen erreichbaren Punkten aller Räume: immer ein Weg, immer begehbar (Lauf 3, zweiter Prüfer Befund 4)
+       1485 Zufallswege (eigener Gänger in 1-cm-Schritten): alle gefunden und begehbar
+ERGEBNIS: 10 von 10 Prüfungen grün

@@ -1,0 +1,14 @@
+$ node /home/user/theblock/test/k3-kleinkram.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-kleinkram
+=== Prüfung Kleinkram: Pfand, Straßenmusik, Tagelohn (test/k3-kleinkram.cjs) ===
+  ✔ K2 Flaschen entstehen – 155 Stellen (36 Schilder, 119 Läden); neu je Tag 50.6 / 34.5 / 14.8 %; Tag 0: 155 Stellen nach festem Zufall; nach 10 Tagen 155 Stellen voll (3)
+  ✔ K3 Aufheben – H1057_1099: 2,6 m nichts, 2,4 m 3 Flaschen; Beutel voll bei 20
+  ✔ K4 Abgeben – 9 Flaschen → 2.25 DM sauber, Kasse gleich; an der Ladenmitte von L173 abgegeben; Schwarzgeld der Kasse bleibt
+  ✔ K5 Gitarre – L095: 80 DM, Kasse +80 DM, einmal
+  ✔ K6 Straßenmusik – 2232 Lieder mit 10 Passanten: 2350 Münzen (60 / 30 / 10 %), 16.82 DM je Stunde; Geld nur 8–22 Uhr; 20 Lieder je Stelle und Tag
+  ✔ K7 Tagelohn – L326: 4 h → 32 DM schwarz; gegangen (26 m, Wagen, Festnahme): nichts; Vorspulen am Platz zahlt, weg nicht; eigener Betrieb L006 (fischhalle), leerer L001 (baumarkt): kein Tagelohn; Pleite (auch mit Neueröffnung im Sprung): nichts; danach zahlt L001 wieder
+  ✔ K8 Ereignisse und Leute – Musik an 6 Orten: 235 nahmen sie wahr, 49 blieben stehen (21 %), 53 schauten; im Mittel 14.8 Zuhörer je Lied, 15.00 DM; 0 Zeugen
+  ✔ K9 Daten und Gleichlauf – 66 Läden nehmen Pfand, 12 Betriebe nehmen Tagelöhner; Probelauf zweimal 125186273 (210 Flaschen, Pfand 52.00 DM, Musik 72.00 DM, Tagelohn 384.00 DM)
+  ✔ K10 Befunde des zweiten Prüfers – ✔ B1 Schicht im Zeitsprung beendet den Tagelohn · ✔ B2 Schicht im Zeitsprung beendet die Musik · ✔ B3 Tagelohn und Musik nicht zugleich · ✔ B4 Betrieb im Tagelohn gekauft · ✔ B5 Lied vom Vortag zählt nicht für den neuen Tag
+  ✔ K1 Geld stimmt – geld.pruefe(), wirtschaft.pruefe() und kleinkram.pruefe() nach jedem Fall 0; 34 Tage mit und ohne Kleinkram: jeder der 8794 Töpfe außer Bargeld und Topf der Bewohner an jedem Tag gleich; je Tag im Mittel Pfand 4.29 DM (17.2 Flaschen an 12 Stellen), Musik 5.09 DM (10 Lieder, 6 Passanten), Tagelohn 32.00 DM an 30 Tagen
+ERGEBNIS: 10 von 10 Prüfungen

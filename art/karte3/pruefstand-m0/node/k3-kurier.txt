@@ -1,0 +1,11 @@
+$ node /home/user/theblock/test/k3-kurier.cjs --ohne-gegenproben
+# Ordner /tmp/pruefstand-mh/node/k3-kurier
+=== Prüfung Kurier vom Kiosk A7a (test/k3-kurier.cjs) ===
+  ✔ K1 Ziele und Angebot – 31 von 33 Kiosken mit 6 Zielen als Kette (Schritte 37–110 m, mindestens 30 m auseinander); fest je Tag, anderer Tag andere Ziele; Auskunft zählt nichts; Lohn 12–22 DM
+  ✔ K2 Sperren – nicht gesucht, im Gewahrsam, als Fahrgast, drinnen, bei Schicht, Tagelohn, Musik, Telefon-Auftrag, eigenem Stand, Überfall; eine Runde zur Zeit; höchstens 3 je Spieltag (auch über Mitternacht); beginnt eine andere Tätigkeit, endet die Runde
+  ✔ K3 Übergabe und Lohn – 6 Päckchen der Reihe nach an der Haustür (zu Fuß 2 m, im stehenden Auto 8 m): 67.5 DM sauber (Grundlohn 45 DM, schnell bis +50 %) aus dem Topf der Bewohner über die Kasse des Kiosks; aufgeben
+  ✔ K4 Frist, Gewahrsam, Festnahme – Frist je Päckchen nach dem Weg ab der Kiosktür (3,5 m/s, im Auto 6,0; 0,4 s davor geschafft, 0,4 s danach verpasst, bei Tempo 30 und 60, auch im Zeitsprung), Gewahrsam und Festnahme beenden die Runde
+  ✔ K5 Kiosk pleite, zu, Topf knapp – Pleite beendet die Runde und sperrt den Kiosk, Ladenschluss nicht; knapper Topf kürzt den Lohn (sauber, nie schwarz aufgefüllt, Kasse sauber und schwarz gleich)
+  ✔ K6 Ereignis und Leute – job_kurier an der Haustür nach jeder Übergabe (12 m, 60 s, mit Haus und Nummer), nie ohne; Leute I kennt die Art (sehen 12 m)
+  ✔ K7 Unberührt und Gleichlauf – 3 Spieltage ohne Handlung wie ohne Kern; Prüfsumme fest und sieht Runde, Kiosk, Zeit und Tagesstand; Selbstprüfung sieht kaputte Runden
+ERGEBNIS: 7 von 7 Prüfungen
