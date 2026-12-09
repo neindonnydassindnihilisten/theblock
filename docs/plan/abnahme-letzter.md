@@ -6,7 +6,7 @@ Auftrag im Wortlaut: „Geplanter Lauf Strang M (strang-lauf.md 6b): Paket U1b �
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Prüfung zuerst: Welttest Betragsmenü mit Ausgangswert rot und Gegenproben | ✔ erfüllt | art/karte3/betrag-welt-ausgangswert.txt vorhanden und belegt; art/karte3/betrag-welt-gegenproben.txt fehlt |
+| 1 | Prüfung zuerst: Welttest Betragsmenü mit Ausgangswert rot und Gegenproben | ✔ erfüllt | art/karte3/betrag-welt-ausgangswert.txt vorhanden und belegt; art/karte3/betrag-welt-gegenproben.txt vorhanden und belegt |
 | 2 | Betragsmenü in der Hauptfassung (MH_M=1) für die sechs Geld-Handlungen; Buchung = gewählter Betrag; Ladetest grün; Sprungpunkt „Test: Aktion – Betrag am Geldautomaten“ | ✔ erfüllt | art/karte3/betrag-welt.txt vorhanden und belegt; art/karte3/betrag-ladetest.txt vorhanden und belegt; tools/karte3/betrag_schicht.js vorhanden und belegt; tools/karte3/welt3.py vorhanden und belegt |
 | 3 | Zweiter Prüfer, Befunde behoben | ✔ erfüllt | docs/plan/bauzettel-betrag-mh.md vorhanden und belegt; docs/plan/lehren-m.md vorhanden und belegt |
 
@@ -21,18 +21,18 @@ Auftrag im Wortlaut: „Geplanter Lauf Strang M (strang-lauf.md 6b): Paket U1b �
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 7 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✗ | FEHLER: kein Start für System „aktionen“ nach 2026-12-09 10:19 (letzter Start: haeuser-innen 2026-12-09 08:55) (Rückgabewert 1) |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✗ | FEHLER: kein Start für System „haeuser-innen“ nach 2026-12-09 10:48 (letzter Start: aktionen 2026-12-09 11:12) (Rückgabewert 1) |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (17 SB-Regeln) |
-| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 6 Docs gelesen und belegt |
-| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-12-09-1019-u1b ohne neue Bauregel |
-| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-12-09-1019-u1b ist keine Lieferung |
+| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✗ | FEHLER: Lesenachweis – docs/plan/mechaniken-plan.md ohne Nachweis · docs/plan/strang-lauf.md ohne Nachweis · docs/plan/bauzettel-innen-ab.md ohne Nachweis · docs/plan/architektur.md ohne Nachweis · do |
+| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-12-09-1048-h1b ohne neue Bauregel |
+| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-12-09-1048-h1b ist keine Lieferung |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✗ | FEHLER: Pfad fehlt: 0-spielversionen/AKTUELL_2026-12-07_hauptspiel-raster-stadt.html (Rückgabewert 1) |
-| Okay-Sperre | ✔ | Okay belegt: „Ja, beide Stränge, 3 Tage“ (2026-12-09 00:00) für 8 gesperrte Dateien |
+| Okay-Sperre | ✔ | Okay belegt: „Ja, beide Stränge, 3 Tage“ (2026-12-09 00:00) für 11 gesperrte Dateien |
 
 ## Fehler
-- Anforderung 1 („Prüfung zuerst: Welttest Betragsmenü mit Ausgangsw"): Prüfung nicht bestanden – art/karte3/betrag-welt-gegenproben.txt fehlt
 - Daueranforderung „Quellen-Check bestanden" nicht bestanden – FEHLER (1): (Rückgabewert 1)
-- Daueranforderung „Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check)" nicht bestanden – FEHLER: kein Start für System „aktionen“ nach 2026-12-09 10:19 (letzter Start: haeuser-innen 2026-12-09 08:55) (Rückgabewert 1)
+- Daueranforderung „Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check)" nicht bestanden – FEHLER: kein Start für System „haeuser-innen“ nach 2026-12-09 10:48 (letzter Start: aktionen 2026-12-09 11:12) (Rückgabewert 1)
+- Daueranforderung „Lesenachweis: Zitat und Regel je Doc der Leseliste" nicht bestanden – FEHLER: Lesenachweis – docs/plan/mechaniken-plan.md ohne Nachweis · docs/plan/strang-lauf.md ohne Nachweis · docs/plan/bauzettel-innen-ab.md ohne Nachweis · docs/plan/architektur.md ohne Nachweis · do
 - Daueranforderung „Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute)" nicht bestanden – FEHLER: Pfad fehlt: 0-spielversionen/AKTUELL_2026-12-07_hauptspiel-raster-stadt.html (Rückgabewert 1)

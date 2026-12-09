@@ -216,7 +216,8 @@ const ortAngebote = A => { const r = []; for (const x of A.handlungen) { if (!x.
   log('AW7 Varianten je Handlung mit Argument: ' + Object.entries(v.je).map(([k, n]) => k + ' ' + n).join(', '));
   ok('AW7', !v.ohne.length, 'ohne Varianten: ' + v.ohne.join(' '));
   // leer sein dürfen nur Listen, die von der Lage abhängen (eigene Liste mit Grund; alle anderen kommen aus festen Daten der Kerne)
-  const LEER_OK = { bus_vorspulen: 'nur im Bus', tram_vorspulen: 'nur in der Bahn', floh_kaufen: 'nur am Stand', floh_feilschen: 'nur am Stand', auto_holen: 'nur mit eigenem Wagen', ablegen: 'nur mit Sachen dabei', holen: 'nur an einer Ablage mit Sachen', fach_heraus: 'nur an eigener Wohnung' };
+  const LEER_OK = { bus_vorspulen: 'nur im Bus', tram_vorspulen: 'nur in der Bahn', floh_kaufen: 'nur am Stand', floh_feilschen: 'nur am Stand', auto_holen: 'nur mit eigenem Wagen', ablegen: 'nur mit Sachen dabei', holen: 'nur an einer Ablage mit Sachen', fach_heraus: 'nur an eigener Wohnung',
+    /* U1b (09.12.): Betragsvariante nur mit Ziel am Ort – geprüft am Ort in test/k3-betrag-welt.cjs BW6 (alle sechs, mit Buchung) */ abheben: 'nur am Automaten', einzahlen: 'nur am Schalter', ins_versteck: 'nur am Versteck', aus_versteck: 'nur am Versteck', fach_einlegen: 'nur an eigener Wohnung' };
   const leerV = Object.entries(v.je).filter(([h, n]) => !n && !(h in LEER_OK)).map(([h]) => h);
   ok('AW7', !leerV.length, 'leere Varianten ohne Grund: ' + leerV.join(' '));
   // Feilschen: jedes Gebot in Schritten des Kerns (flohmarkt.js prüft b % schritt_pf) – über alle Waren aller Stände
