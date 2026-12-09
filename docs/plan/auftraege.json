@@ -40616,22 +40616,127 @@
     {
      "nr": 1,
      "text": "Prüfung zuerst: Node-Prüfung des Statistik-Kerns (Ausgangswert ohne Kern) mit Gegenproben; Welttest der Seite mit Ausgangswert auf der Hauptfassung vor U3c",
-     "status": "offen",
-     "pruefung": []
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/statistik-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 0 von 7"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/statistik-gegenproben.txt",
+       "enthaelt": [
+        "GEGENPROBEN: 21 von 21 wie erwartet"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/statistik-welt-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 0 von 7"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/statistik-welt-gegenproben.txt",
+       "enthaelt": [
+        "WELT-GEGENPROBEN: 3 von 3 wie erwartet"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
      "text": "Kern src/k3/statistik.js, Eintrag „Fortschritt“ im Pausenmenü (MH_M=1): Ruf, Besitz, Sammelsachen, Taten aus den Kernen, Taten über Speichern/Laden fortgeschrieben; Node- und Welttest grün, Ladetest grün, Sprungpunkt „Test: Fortschritt – …“",
-     "status": "offen",
-     "pruefung": []
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/statistik-lauf.txt",
+       "enthaelt": [
+        "ERGEBNIS: 7 von 7 Prüfungen grün"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/statistik-welt.txt",
+       "enthaelt": [
+        "ERGEBNIS: 7 von 7 Prüfungen grün",
+        "EXIT 0"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/statistik-ladetest.txt",
+       "enthaelt": [
+        "LADETEST: ok"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/karte3/welt3.py",
+       "enthaelt": [
+        "Test: Fortschritt – Seite im Pausenmenü"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
      "text": "Zweiter Prüfer, Befunde behoben",
-     "status": "offen",
-     "pruefung": []
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-statistik-mh.md",
+       "enthaelt": [
+        "## Zweiter Prüfer (09.12., 15:4x): 12 Befunde"
+       ]
+      }
+     ]
     }
-   ]
+   ],
+   "gelesen": {
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "Fortschrittsseite** im Pausenmenü (Ruf, Besitz, Sammelsachen, Taten; Gegencheck 09.12.)",
+     "regel": "Eine Seite im Pausenmenü mit genau diesen vier Abschnitten (ST7, SW1)."
+    },
+    "docs/plan/geplant-nicht-im-plan.md": {
+     "zitat": "Statistik und Fortschritt (Ruf, Besitz, Sammelsachen, Taten) als Seite im Pausenmenü, für Langzeitmotivation",
+     "regel": "Langzeit: Taten zählen über Speichern und Laden weiter (Grundstock, ST5, SW4)."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Speichern als abgerissene Seite, am Rand bleiben die Reste aller Speicherungen stehen.",
+     "regel": "Der Grundstock der Taten reist in dieser Seite (seite.stat), nicht im Spielstand."
+    },
+    "docs/plan/bauzettel-spielstand-ab.md": {
+     "zitat": "Gespeichert wird wenig: Stadt-Zahlen je Ort, Erinnerung je Viertel, benannte Personen, Besitz.",
+     "regel": "Zähler (z) gehören nicht zum Spielstand – darum Grundstock in der Seite; Ruf, Besitz, Fund kommen über den Spielstand."
+    },
+    "docs/plan/mehrspieler.md": {
+     "zitat": "**Simulation und Darstellung trennen.** Die Simulation bekommt Befehle und liefert Zustand.",
+     "regel": "statistik.js ohne Seite, ohne Rechneruhr und Zufall, liest nur (ST6)."
+    },
+    "docs/plan/strang-lauf.md": {
+     "zitat": "Neue Kerne in eigenen Dateien; eine gemeinsame Datei (`welt3.py`, `spiel.js`, `haeuser_probe.py`) nur in kleinen, markierten Abschnitten",
+     "regel": "statistik.js eigene Datei; menue.js, menue_schicht.js, menue_frueh.js, welt3.py nur mit MH-M U3c markiert."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "12 Befunde des zweiten Prüfers im Bauzettel, behoben oder als offen/Frage vermerkt."
+    }
+   },
+   "vorab": {
+    "f1": "Kerne der Welt T (gesamt.js + gesamt_c.js auf D der Hauptfassung 3130685ef4ab): Au.ruf/naechstes/geschafft_/arten, G.toepfe (besitzer spieler: sp:bar, sp:konto, sp:versteck:V1/V2, später fach/wfach), Im.wohnungen (31)/haeuser (22), Be.eigene, La.labore, AH.besitz, Fd.sammlung (ton_nr 40), Zähler z von 19 Kernen (alle 0 in der frischen Welt).",
+    "f2": "Annahmen 1–6 im Bauzettel, je an Code oder Daten geprüft; Annahme 4 (nur Taten der Figur) vom zweiten Prüfer an zwei Stellen eingeschränkt (Molli/Granate als Schuss, Raubversuche) → Beschriftung geändert.",
+    "f3": "Ursache für den Grundstock: spielstand.js liest keine Zähler – darum eine Basis in der Seite des Menüs statt neuer Zähler in fremden Kernen.",
+    "f4": "test/k3-statistik.cjs (Ausgangswert ohne Kern 0/7) und test/k3-statistik-welt.cjs (Ausgangswert auf 3130685ef4ab) vor dem Kern; Gegenproben 21 (Node) und 3 (Welt).",
+    "f5": "Bild art/karte3/statistik-welt.jpg (Seite Fortschritt); Projektinhaber am Sprungpunkt „Test: Fortschritt – Seite im Pausenmenü“ in der Abendfassung.",
+    "f6": "Keine Erfolge/Prozent, keine neuen Zähler in fremden Kernen, spielstand.js unverändert, keine Bilder/Namen; Motor, fahren.js, Karte unverändert."
+   }
   }
  ]
 }

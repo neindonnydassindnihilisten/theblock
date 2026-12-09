@@ -53,3 +53,10 @@
 - **W-U3b-6 (U3b), kippbar:** Restzeit eines Auftrags in echten Sekunden (wie der Kern die Frist setzt).
 - **W-U3b-7 (U3b), kippbar:** Das Ziel des Auftrags (abholen → Abholort, danach Ziel) steht über die vorhandene Ziel-Anzeige auf Stadtplan und Minikarte – nur, wenn kein eigenes Ziel des Spielers gesetzt ist; beim Ende wird nur das Auftrags-Ziel gelöscht.
 - **W-U3b-8 (U3b), kippbar:** Die Sprungpunkte „Test: Beutel – Waffen und Ausrüstung“ (legt Pistole, Messer, 3 Flaschen, Sturmhaube hinein) und „Test: Telefon – klingelnde Zelle“ (stellt an die nächste klingelnde Zelle) bringen mit, was man zum Ansehen braucht (Werkzeug-Regel erfahrungen.md 15 [W]).
+- **W-U3c-1 (U3c), kippbar:** „Fortschritt“ in der Pause nach „Laden“; eine Seite, zweispaltig: Tage in der Stadt, Ruf, Besitz, Sammelsachen, Taten; „Zurück“ oben; das Spiel bleibt angehalten. Entschieden nach Vorschlag, 09.–11.12., kippbar.
+- **W-U3c-2 (U3c), kippbar:** 18 Taten aus Zählern der Kerne (Überfälle, Beute, Raubversuche, Autos geklaut, niedergestreckt, getötet, Schüsse, Treffer mit Schusswaffen, Festnahmen, Krankenhaus, Telefon-Aufträge, Kurierrunden, Rennen gewonnen, Schichten, Lieder, Ware verkauft, Tonnen durchwühlt, Ruf durch Festnahmen verloren). Entschieden nach Vorschlag, 09.–11.12., kippbar.
+- **W-U3c-3 (U3c), kippbar:** Taten mit 0 stehen da. Entschieden nach Vorschlag, 09.–11.12., kippbar.
+- **W-U3c-4 (U3c), kippbar:** Die Taten zählen über Speichern und Laden weiter (Grundstock in der Seite des Menüs, nicht im Spielstand); Seiten vor U3c beginnen bei 0. Entschieden nach Vorschlag, 09.–11.12., kippbar.
+- **W-U3c-5 (U3c), kippbar:** Besitz = alle Geld-Töpfe des Spielers (Bargeld, Konto, Verstecke, Fächer der Betriebe; davon schwarz), Wohnungen, Mietshäuser, Betriebe, Labore, Autos. Entschieden nach Vorschlag, 09.–11.12., kippbar.
+- **W-U3c-6 (U3c), kippbar:** Waffen, Munition, Ware nicht unter Besitz (stehen im Beutel). Entschieden nach Vorschlag, 09.–11.12., kippbar.
+- **W-U3c-7 (U3c), kippbar:** Bei offenem Menü gehen Mausrad und Mausbewegung nicht an die Kamera (wie beim Beutel). Entschieden nach Vorschlag, 09.–11.12., kippbar.

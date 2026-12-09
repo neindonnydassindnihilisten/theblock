@@ -1,18 +1,22 @@
-=== Welttest Fortschritt (test/k3-statistik-welt.cjs) · alt.html · sha1 3130685ef4ab · 2026-12-09T14:26:50.639Z ===
+=== Welttest Fortschritt (test/k3-statistik-welt.cjs) · alt.html · sha1 3130685ef4ab · 2026-12-09T14:39:21.063Z ===
 SW0 {"kern":false,"menue":true,"akt":true} · Zustand spiel · Fehler 0
-SW1 Pause ["weiter","speichern","laden","einst","haupt","beenden"] → pause · Abschnitte null · Runde 6→6
-SW2 Schuss {"a":false,"r":false,"z":0} · Soll {"ruf":4,"bar":5000,"ton":2,"schuesse":0,"autos":3}
+SW1 Pause ["weiter","speichern","laden","einst","haupt","beenden"] → pause · Abschnitte null · Runde 4→4
+SW6 Hörer bei offener Seite 3, im Spiel 5
+SW2 Schuss {"a":true,"r":true,"z":1} · Soll {"ruf":4,"bar":5000,"ton":2,"schuesse":1,"autos":3}
 SW2 Seite null
 SW3 Esc → spiel · Zurück → spiel · Esc → pause
 SW4 gespeichert null
-SW4 nach dem Laden: Zähler Schüsse 0, Autos 3 · Seite Schüsse undefined, Autos undefined, Tonträger null
+SW4 nach dem Laden: Zähler Schüsse 1, Autos 3 · Seite Schüsse undefined, Autos undefined, Tonträger null
+SW4b Sp.lade an der Seite vorbei: {"ok":false,"grund":"kein Stand"}
+SW4c Hauptmenü → Laden ohne Neuladen (Navigationen 0): Schüsse undefined, Autos undefined
 SW5 Sprungpunkt []
   ✗ SW0 – Kern K3.Statistik3 fehlt
   ✗ SW1 – Pause ohne „Fortschritt“ nach „Laden“: {"zustand":"pause","E":["weiter","speichern","laden","einst","haupt","beenden"],"pause":true} · Klick öffnet die Seite nicht: pause · Abschnitte ≠ ["Ruf","Besitz","Sammelsachen","Taten"]: null
-  ✗ SW2 – kein echter Schuss im Kern (Vorbereitung): {"a":false,"r":false,"z":0} · Ruf null Soll 4 · Bargeld null Soll 50,00 DM · Tonträger null Soll 2 von 40 · Tat „Ladenüberfälle“: null Soll 0 · Tat „Leute beraubt“: null Soll 0
+  ✗ SW2 – Ruf null Soll 4 · Bargeld null Soll 50,00 DM · Tonträger null Soll 2 von 40 · Tat „Ladenüberfälle“: null Soll 0 · Tat „Raubversuche an Passanten“: null Soll 0 · Tat „Autos geklaut“: null Soll 3
   ✗ SW3 – Esc auf der Seite → spiel statt Pause · Zurück → spiel · Esc in der Pause → pause
-  ✗ SW4 – Seite ohne Grundstock der Taten: null Soll Schüsse 0, Autos 3 · Neuladen: TimeoutError: page.waitForEvent: Timeout 600000ms exceeded while waiting for event "load"
-========== · Schüsse nach dem Laden undefined statt 0 · Autos nach dem Laden undefined statt 3 · Tonträger nach dem Laden (Spielstand Fund): null
+  ✗ SW4 – Seite ohne Grundstock der Taten: null Soll Schüsse 1, Autos 3 · Neuladen: TimeoutError: page.waitForEvent: Timeout 600000ms exceeded while waiting for event "load"
+========== · Schüsse nach dem Laden undefined statt 1 · Autos nach dem Laden undefined statt 3 · Tonträger nach dem Laden (Spielstand Fund): null · Laden an der Seite vorbei: {"ok":false,"grund":"kein Stand"} Soll Schüsse 1, Autos 3
   ✗ SW5 – Sprungpunkt fehlt oder nicht in „Neu zum Testen“: []
-ERGEBNIS: 0 von 6 Prüfungen grün
+  ✗ SW6 – Rad/Maus erreichen bei offener Seite späte Hörer: 3
+ERGEBNIS: 0 von 7 Prüfungen grün
 EXIT 1

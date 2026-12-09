@@ -1,0 +1,5 @@
+GEGENPROBE stat_seite: SW4 rot – wie erwartet
+GEGENPROBE stat_laden: SW4 rot – wie erwartet
+GEGENPROBE rad: SW6 rot – wie erwartet
+Datei: /tmp/bau-m/der-block-spiel-raster-stadt.html (sha1 81ca9eeb3384)
+WELT-GEGENPROBEN: 3 von 3 wie erwartet

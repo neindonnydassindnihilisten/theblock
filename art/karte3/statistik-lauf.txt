@@ -1,7 +1,8 @@
 ST1 Ruf 13, nächstes {"ding":"transporter","ab":35,"ok":false,"grund":"ruf","fehlt":22}, Arten 2
-ST2 Besitz {"bar_pf":21800,"konto_pf":16800,"versteck_pf":33600,"schwarz_pf":18000,"wohnungen":1,"haeuser":1,"betriebe":0,"labore":1,"autos":1}
+ST2 Besitz {"bar_pf":21800,"konto_pf":16800,"versteck_pf":33600,"fach_pf":50000,"schwarz_pf":48000,"wohnungen":1,"haeuser":1,"betriebe":0,"labore":1,"autos":1}
 ST3 Sammlung {"tontraeger":3,"von":40}
 ST4 Taten ueberfaelle=101 beute_pf=202 beraubt=303 autos=404 niedergeschlagen=505 getoetet=606 schuesse=707 treffer=808 festnahmen=909 krankenhaus=1010 telefon=1111 kurier=1212 rennen=1313 schichten=1414 lieder=1515 ware=1616 gewuehlt=1717 ruf_verloren=1818 · Tage 1
+ST5b echte Runde: gespeichert {"ueberfaelle":3,"beute_pf":6,"beraubt":9,"autos":12,"niedergeschlagen":15,"getoetet":18,"schuesse":21,"treffer":24,"fes → geladen gleich; Ruf 9
 ST5 Grundstock {"ueberfaelle":2,"beute_pf":4,"beraubt":6,"autos":13,"niedergeschlagen":10,"getoetet":12,"schuesse":14,"treffer":16,"festnahmen":18,"krankenhaus":20,"telefon":2 → nach Laden gleich; zweites Laden gleich
 ST6 Prüfsumme gleich 1291720701
 ST7 Pause ["weiter","speichern","laden","fortschritt","einst","haupt","beenden"]
@@ -12,4 +13,5 @@ ST4 ok
 ST5 ok
 ST6 ok
 ST7 ok
+ROT: 
 ERGEBNIS: 7 von 7 Prüfungen grün

@@ -123,6 +123,13 @@
    "art": "Platzhalter",
    "anzahl": 2,
    "paket": "U3b"
+  },
+  {
+   "datei": "tools/karte3/menue_schicht.js",
+   "wo": "fortschritt(): Kennungen der großen Dinger „[juwelier]“, „[transporter]“, „[bank]“",
+   "art": "Platzhalter",
+   "anzahl": 3,
+   "paket": "U3c"
   }
  ]
 }

@@ -1,9 +1,9 @@
 {
- "status": "läuft",
+ "status": "frei",
  "start": "2026-12-09 15:18",
- "herzschlag": "2026-12-09 15:43",
+ "herzschlag": "2026-12-09 16:00",
  "strang": "M",
  "auftrag": "2026-12-09-1519-u3c",
- "paket": "U3c Statistikseite im Pausenmenü (läuft)",
+ "paket": "U3c fertig (Hauptfassung des Zweigs 81ca9eeb3384; AKTUELL im Projekt bleibt die Licht-Fassung); nächstes K1",
  "notiz": "Eigene Sperre seit 09.12., 01:30 (gleichzeitig bauen) · Hinweis Lauf H (2026-12-09 01:36): M0 macht der H-Lauf seit 00:48 (Auftrag 2026-12-09-0048-m0); steht M0 noch nicht in erledigt_m, nicht doppelt anfangen – mit M1 beginnen."
 }
