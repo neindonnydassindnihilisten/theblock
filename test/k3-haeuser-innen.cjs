@@ -17,7 +17,9 @@
 //  HI7 (H1, Wohnhäuser: nicht halle/schuppen, mit Haustür T/H, ≥ 2 Geschosse, Stehfläche): hinter einer Haustür (0,9 m) ein Raum art „treppenhaus“ im EG,
 //      eine Treppe beginnt in ihm; je Obergeschoss ≥ 1 Wohnung (Räume mit Feld wohnung); jede Wohnung ≥ 20 m²; ab 45 m² ≥ 2 Räume, und mindestens
 //      ein Paar ihrer Räume ist durch eine Wand getrennt (Strahl gesperrt); Wohnungen eines Geschosses sind nur über das Treppenhaus verbunden
-//      (Flutung im 1. OG ohne Treppenhaus erreicht keine fremde Wohnung). Zeit je Haus (erster Aufruf) wird gemessen.
+//      (Flutung je Geschoss ohne Treppenhaus erreicht keine fremde Wohnung); Fassung 2 nach dem zweiten Prüfer: Wohnung ≤ 160 m², jeder Wohnraum ≥ 3 m² und
+//      mindestens 1,6 m breit. Zeit je Haus (erster Aufruf): Mittel ≤ 15 ms, jedes Haus ≤ 50 ms.
+//  HI8 Treppen: entlang jedes Laufs (Lage aus haus().laeufe, Höhen nur aus boden) keine Stufe über 0,21 m
 // --gegenprobe: am Muster-Erzeuger (test/lib/h0-muster.cjs) – Körper, an denen das Muster grün ist; jede Mutation muss ihre Regel rot machen.
 const fs = require('fs'), path = require('path'), G = require('./lib/h0-geo.cjs');
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
@@ -26,7 +28,7 @@ const SOLLD = process.argv[2] && !process.argv[2].startsWith('--') ? process.arg
 const S = JSON.parse(fs.readFileSync(SOLLD, 'utf8'));
 // feste Tabelle der Prüfung (LH6: nie aus dem Prüfling); Herkunft je Zahl in wahlen-h.md WH9
 const REGELN = { tol: 0.05, minHoehe: 0.6, tuerB: 0.9, tuerH: 2.0, tuerTief: 0.9, tuerHoehe: 0.3, raster: 0.25, rand: 0.3, stufe: 0.45, bodenTol: 0.02, r: 0.3,
-  bruestung: 0.6, pfeiler: 0.2, minB: 0.6, wandSchritt: 0.5, hofSchritt: 1.0, ladenTol: 0.5, wohnMin: 20, wohnTeilen: 45, zeitJeHaus: 15 };
+  bruestung: 0.6, pfeiler: 0.2, minB: 0.6, wandSchritt: 0.5, hofSchritt: 1.0, ladenTol: 0.5, wohnMin: 20, wohnMax: 160, wohnTeilen: 45, raumHalb: 0.8, raumMin: 3, zeitJeHaus: 15, zeitMax: 50, stufeMax: 0.21 };
 const TUER = new Set(['T', 'H', 'L']), FENSTER_EG = new Set(['F', 'S']);
 const GESCHW = {}; for (const h of S.haeuser) (GESCHW[h.haus] = GESCHW[h.haus] || []).push(h);   // Körper desselben Hauses
 const ebene = (h, g) => g === 0 ? h.z : h.z + h.eg + (g - 1) * h.og;
@@ -68,7 +70,7 @@ function soll(h) {
 
 // ---- Prüfung eines Erzeugers an einer Liste von Körpern ----
 function pruefe(Gen, HS, Gen2) {
-  const E = { HI0: [], HI1: [], HI2: [], HI3: [], HI4: [], HI5: [], HI6: [], HI7: [] }, Z = { wohnhaeuser: 0, wohnungen: 0, tueren: 0, laeden: 0, fenster: 0, wandproben: 0, raeume: 0, fensterOffen: 0, zugangEigen: 0, zuKlein: 0 }, gruen = [];
+  const E = { HI0: [], HI1: [], HI2: [], HI3: [], HI4: [], HI5: [], HI6: [], HI7: [], HI8: [] }, Z = { wohnhaeuser: 0, wohnungen: 0, tueren: 0, laeden: 0, fenster: 0, wandproben: 0, raeume: 0, fensterOffen: 0, zugangEigen: 0, zuKlein: 0 }, gruen = [];
   const ok = (n, b, t) => { if (!b) E[n].push(t); return b; };
   for (const h of HS) {
     const nr = h.nr, so = soll(h), vorher = {}; for (const k in E) vorher[k] = E[k].length;
@@ -178,6 +180,8 @@ function pruefe(Gen, HS, Gen2) {
           if (!G.drin(r.poly, x, z) || T.some(t => G.drin(t.poly, x, z))) continue; const d = G.randAbst(r.poly, x, z); if (d > bd) { bd = d; best = [x, z]; } } return bd >= 0.4 ? best : null; };
       for (const [w, L] of Object.entries(W)) { Z.wohnungen++; const fl = L.reduce((s, r) => s + Math.abs(G.flaeche(r.poly)), 0);
         ok('HI7', fl >= REGELN.wohnMin, nr + ' Wohnung ' + w + ': ' + fl.toFixed(1) + ' m² (< ' + REGELN.wohnMin + ')');
+        ok('HI7', fl <= REGELN.wohnMax, nr + ' Wohnung ' + w + ': ' + fl.toFixed(0) + ' m² (> ' + REGELN.wohnMax + ')');
+        for (const r of L) { const a = Math.abs(G.flaeche(r.poly)), q = innen(r); ok('HI7', a >= REGELN.raumMin && q && G.randAbst(r.poly, q[0], q[1]) >= REGELN.raumHalb, nr + ' Raum ' + r.id + ': ' + a.toFixed(1) + ' m², schmaler als ' + (2 * REGELN.raumHalb) + ' m'); }
         if (fl >= REGELN.wohnTeilen && ok('HI7', L.length >= 2, nr + ' Wohnung ' + w + ': ' + fl.toFixed(0) + ' m² in einem Raum (keine Innenwände)')) {
           // je Raum bis zu 5 Punkte (0,4 m vom Rand, über den Raum verteilt); eine Wand trennt, wenn ein Strahl zwischen Punkten zweier Räume gesperrt ist
           const punkte = r => { const xs = r.poly.map(q => q[0]), zs = r.poly.map(q => q[1]), L2 = [];
@@ -187,14 +191,20 @@ function pruefe(Gen, HS, Gen2) {
           for (let i = 0; i < P.length && !wand; i++) for (let j = i + 1; j < P.length && !wand; j++) for (const a of P[i]) { for (const b of P[j]) if (!Gen.strahl(nr, [a[0], L[0].y + 1.5, a[1]], [b[0], L[0].y + 1.5, b[1]])) { wand = true; break; } if (wand) break; }
           ok('HI7', wand, nr + ' Wohnung ' + w + ': kein Raumpaar durch eine Wand getrennt'); } }
       // Trennung im 1. OG: Flutung ab einem Raum jeder Wohnung, ohne Treppenhaus, erreicht keine fremde Wohnung
-      if (h.geschosse > 1) { const y1 = ebene(h, 1), WG = Object.entries(W).filter(([, L]) => L[0].geschoss === 1);
+      for (let gT = 0; gT < h.geschosse; gT++) { const y1 = ebene(h, gT), WG = Object.entries(W).filter(([, L]) => L[0].geschoss === gT);
         if (WG.length > 1) for (const [w, L] of WG) { const st = innen(L[0]); if (!st) continue;
           const seen = new Set(), Q = [[st[0], st[1]]], fremd = new Set(); seen.add(st.join(',')); let it = 0;
           while (Q.length && it++ < 60000) { const [x, z] = Q.pop(), rm = raumBei(x, z, y1); if (rm && rm.wohnung && rm.wohnung !== w) fremd.add(rm.wohnung);
             for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const X = +(x + dx * REGELN.raster).toFixed(3), Zz = +(z + dz * REGELN.raster).toFixed(3), k = X + ',' + Zz; if (seen.has(k)) continue; seen.add(k);
-              const b = B(X, Zz, y1); if (b === null || Math.abs(b - y1) > REGELN.bodenTol || !Gen.frei(nr, X, Zz, b, REGELN.r)) continue; const r2 = raumBei(X, Zz, y1); if (!r2 || r2.art === 'treppenhaus') continue; Q.push([X, Zz]); } }
+              const b = B(X, Zz, y1); if (b === null || Math.abs(b - y1) > REGELN.bodenTol || !Gen.frei(nr, X, Zz, b, REGELN.r)) continue; const r2 = raumBei(X, Zz, y1); if (!r2 || r2.art === 'treppenhaus' || r2.art === 'flur') continue; /* Treppenhaus und Hausflur sind gemeinsame Wege (WH19) */ Q.push([X, Zz]); } }
           ok('HI7', fremd.size === 0, nr + ' Wohnung ' + w + ': ohne Treppenhaus erreichbar sind ' + [...fremd].join(', ')); } }
     }
+    // HI8 Treppen: Stufen nur aus boden gemessen, in 5-cm-Schritten entlang der Laufachse
+    if (MIT_HI7) for (const l of H.laeufe || []) { const p = l.poly; if (!p || p.length < 4) continue;
+      let a = [(p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2], b = [(p[2][0] + p[3][0]) / 2, (p[2][1] + p[3][1]) / 2]; if (l.y0 > l.y1) [a, b] = [b, a]; const len = Math.hypot(b[0] - a[0], b[1] - a[1]); if (len < 0.3) continue;
+      let y = B(a[0], a[1], Math.min(l.y0, l.y1) + 0.01), maxS = 0; if (y === null) { E.HI8.push(nr + ': Lauf ohne Boden am Antritt'); continue; }
+      for (let t = 0.05; t <= len - 0.02; t += 0.05) { const x = a[0] + (b[0] - a[0]) * t / len, z = a[1] + (b[1] - a[1]) * t / len, yn = B(x, z, y); if (yn === null) break; maxS = Math.max(maxS, Math.abs(yn - y)); y = yn; }
+      ok('HI8', maxS <= REGELN.stufeMax + 1e-6, nr + ': Stufe ' + maxS.toFixed(2) + ' m (> ' + REGELN.stufeMax + ')'); }
     if (Object.keys(E).every(k => E[k].length === vorher[k])) gruen.push(nr);
   }
   return { E, Z, gruen };
@@ -211,7 +221,8 @@ function bericht(titel, r, n) {
 const rueck = (gen, L) => { for (const h of L.slice().reverse()) try { gen.haus(h.nr); } catch (e) { } return gen; };
 const zieh = (L, n) => { if (!n || n >= L.length) return L; const out = [], st = L.length / n; for (let i = 0; i < n; i++) out.push(L[Math.floor(i * st)]); return out; };   // feste Stichprobe, gleichmäßig über die Liste
 const NUR = arg('--nur', '');   // --nur wohn: nur Wohnhäuser (Ziel von H1)
-const HS = zieh(S.haeuser.filter(h => NUR !== 'wohn' || wohnhaus(h)), +arg('--stichprobe', 0));
+const NRN = arg('--nr', '') ? new Set(arg('--nr', '').split(',').map(Number)) : null;   // --nr a,b,c: nur diese Körper
+const HS = zieh(S.haeuser.filter(h => (NUR !== 'wohn' || wohnhaus(h)) && (!NRN || NRN.has(h.nr))), +arg('--stichprobe', 0));
 const MIT_HI7 = !process.argv.includes('--gegenprobe');   // Muster des H0 kennt kein Treppenhaus; HI7 hat eigene Gegenproben (--gegenprobe-h1)
 
 if (process.argv.includes('--gegenprobe')) {
@@ -243,8 +254,9 @@ if (!Gen) {
 }
 rueck(Gen2, HS);   // Reihenfolge-Gegenlauf: zweiter Erzeuger bekommt die Körper rückwärts zuerst
 if (process.argv.includes('--gegenprobe-h1')) {   // H1: Mutationen des echten Erzeugers (erstelle(S, mut)), je Regel rot
-  const MUT7 = { keinewand: 'HI7', wohnungoffen: 'HI7', ohnetreppenhaus: 'HI7', eineWohnung: 'HI7', keinegeschosse: 'HI5', treppeloch: 'HI4', wandloch: 'HI3', fensterzu: 'HI2', tuerzu: 'HI1' };
-  const m = require(path.resolve(modul)), K = m.InnenGen || (m.K3 && m.K3.InnenGen) || m, GH = zieh(HS, 40);
+  const MUT7 = { eineWohnung: 'HI7', steil: 'HI8', keinewand: 'HI7', wohnungoffen: 'HI7', ohnetreppenhaus: 'HI7', jederaum: 'HI7', keinegeschosse: 'HI5', treppeloch: 'HI5', bodenloch: 'HI4', wandloch: 'HI3', fensterzu: 'HI2', tuerzu: 'HI1' };
+  const m = require(path.resolve(modul)), K = m.InnenGen || (m.K3 && m.K3.InnenGen) || m, r0 = pruefe(K.erstelle(S, ''), HS, rueck(K.erstelle(S, ''), HS)), GH = zieh(HS.filter(h => r0.gruen.includes(h.nr)), 40);
+  console.log('Stichprobe ' + HS.length + ' Körper, davon grün ' + r0.gruen.length + '; Gegenproben an ' + GH.length + ' grünen');
   const rk = pruefe(K.erstelle(S, ''), GH, rueck(K.erstelle(S, ''), GH)), kon = Object.values(rk.E).every(L => !L.length); let rot = 0;
   console.log('Kontrolle (' + GH.length + ' Körper, ohne Mutation): ' + (kon ? 'grün' : 'ROT ' + Object.entries(rk.E).filter(([, L]) => L.length).map(([k, L]) => k + ' ' + L.length + ': ' + L[0]).join(' | ')));
   for (const [mu, regel] of Object.entries(MUT7)) { const r2 = pruefe(K.erstelle(S, mu), GH, rueck(K.erstelle(S, mu), GH)), sl = r2.E[regel].length > 0; if (sl) rot++;
@@ -253,9 +265,10 @@ if (process.argv.includes('--gegenprobe-h1')) {   // H1: Mutationen des echten E
   process.exit(rot === Object.keys(MUT7).length && kon ? 0 : 1);
 }
 { const K3g = require(path.resolve(modul)), Kg = K3g.InnenGen || (K3g.K3 && K3g.K3.InnenGen) || K3g, G3 = Kg.erstelle(S, ''), t0 = process.hrtime.bigint();   // Zeit je Haus, erster Aufruf
-  for (const h of HS) G3.haus(h.nr); const ms = Number(process.hrtime.bigint() - t0) / 1e6 / Math.max(1, HS.length);
-  console.log('Zeit je Haus (erster Aufruf, ' + HS.length + ' Körper): ' + ms.toFixed(2) + ' ms – Grenze ' + REGELN.zeitJeHaus + ' ms ' + (ms <= REGELN.zeitJeHaus ? 'grün' : 'ROT'));
-  if (ms > REGELN.zeitJeHaus) process.exitCode = 1; }
+  let mx = 0, mxNr = 0; for (const h of HS) { const t1 = process.hrtime.bigint(); G3.haus(h.nr); const d = Number(process.hrtime.bigint() - t1) / 1e6; if (d > mx) { mx = d; mxNr = h.nr; } }
+  const ms = Number(process.hrtime.bigint() - t0) / 1e6 / Math.max(1, HS.length);
+  console.log('Zeit je Haus (erster Aufruf, ' + HS.length + ' Körper): Mittel ' + ms.toFixed(2) + ' ms (Grenze ' + REGELN.zeitJeHaus + '), höchstens ' + mx.toFixed(1) + ' ms bei ' + mxNr + ' (Grenze ' + REGELN.zeitMax + ') ' + (ms <= REGELN.zeitJeHaus && mx <= REGELN.zeitMax ? 'grün' : 'ROT'));
+  if (ms > REGELN.zeitJeHaus || mx > REGELN.zeitMax) process.exitCode = 1; }
 const t = Date.now(), r = pruefe(Gen, HS, Gen2), alle = bericht('Erzeuger ' + path.basename(modul), r, HS.length);
 console.log('Zeit ' + ((Date.now() - t) / 1000).toFixed(1) + ' s');
 process.exit(alle && !process.exitCode ? 0 : 1);
