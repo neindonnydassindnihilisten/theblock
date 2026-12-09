@@ -41464,6 +41464,39 @@
     "f6": "Kleinster Schritt: jeder Umbau einzeln gegen den Vergleich; nicht angefasst: Regeln, Prüfgrenzen, Karte, Generator, welt_motor.html, fahren.js, Hauptfassung, Bilder."
    },
    "ergebnis": "H2a weiter teilweise: Zeit grün (Mittel 33,1 → 11,4 ms, höchstens 416 → 147 ms) bei Byte-gleichen Häusern (4103 Körper); offen HL3 1, HL7 2, HL12 2; Frage 11 (Hallen)."
+  },
+  {
+   "id": "2026-12-09-1949-h2a",
+   "zeit": "2026-12-09 19:49",
+   "eingetragen": "2026-12-09 19:5x",
+   "wortlaut": "Geplanter Lauf Strang H (strang-lauf.md 6b): H2a Rest Teil 4 – Kurzstand H „Nächstes Paket“: HL3 104889 (Bank-Schalter), HL12 101342/105998 (Ersatzlage), HL7 102292/107397; dann H2a fertig → Hauptfassung mit MH_H2=1, Welttest, zweiter Prüfer.",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "haeuser-innen",
+   "deutung": "Fortsetzung von 2026-12-09-1849-h2a. Erst nachsehen, ob Regel oder Erzeuger irrt (Prüfer nicht lockern), dann die Einzelfälle; Häuser außerhalb der betroffenen Körper Byte-gleich (k3-innen-gleich), Zeit neu messen. Keine Karten-/Generatoränderung, keine Namen, keine fal-Bilder.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "HL3, HL7, HL12 grün (Prüfgrenzen unverändert)",
+     "status": "offen",
+     "pruefung": []
+    },
+    {
+     "nr": 2,
+     "text": "Andere Häuser unverändert, Zeit der Läden weiter grün, Gegenproben HL weiter rot",
+     "status": "offen",
+     "pruefung": []
+    },
+    {
+     "nr": 3,
+     "text": "Kurzstand H, Wahlen, Lehren, Bauzettel nachgezogen; Sperre frei",
+     "status": "offen",
+     "pruefung": []
+    }
+   ]
   }
  ]
 }

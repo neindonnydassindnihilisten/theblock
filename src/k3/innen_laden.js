@@ -67,13 +67,16 @@
           for (let t = 0; t < ziele.length; t++) { const r = ziele[t]; if (gef.has(r)) continue; if (zi2[t] >= 0 ? inR(zi2[t], x, q) : drin(r.poly, x, q)) { gef.add(r); offen2--; } } }
         return new Set(ziele.filter(r => gef.has(r))); };
       const tz = zonen.concat(E.stiegeZ ? [E.stiegeZ] : []);
-      const kand = verkauf.filter(r => r !== r0 && flaeche(r.poly) >= 4 && flaeche(r.poly) <= 0.4 * flE
-        && !tz.some(Z => Z.some(q => drin(r.poly, q[0], q[1]) || randAbst(r.poly, q[0], q[1]) < 0.5) || r.poly.some(q => drin(Z, q[0], q[1])))
+      /* Lauf H 14 (WH69): zweiter Durchgang, nur wenn der erste nichts fand – an ein ummauertes Treppenhaus (zonen, nicht die offene Stiege im Laden) darf das Lager
+         grenzen (107397: der einzige Raum hinten lag hinter der Wand des Treppenhauses); es darf es nur nicht überdecken */
+      const kandF = streng => verkauf.filter(r => r !== r0 && flaeche(r.poly) >= 4 && flaeche(r.poly) <= 0.4 * flE
+        && !tz.some(Z => (streng || Z === E.stiegeZ ? Z.some(q => drin(r.poly, q[0], q[1]) || randAbst(r.poly, q[0], q[1]) < 0.5) : Z.some(q => drin(r.poly, q[0], q[1]) && randAbst(r.poly, q[0], q[1]) > 0.05)) || r.poly.some(q => drin(Z, q[0], q[1]) && randAbst(Z, q[0], q[1]) > (streng || Z === E.stiegeZ ? -1 : 0.05)))
         && !O.some(t => (t.art === 'tuer' || t.art === 'durchgang') && Math.abs(t.y0 - z) < 0.3 && randAbst(r.poly, t.c[0], t.c[1]) < 0.6))
         .sort((p2, q2) => { const a2 = mitteR(p2), b2 = mitteR(q2); return Math.hypot(b2[0] - o.c[0], b2[1] - o.c[1]) - Math.hypot(a2[0] - o.c[0], a2[1] - o.c[1]); });
+      const kand1 = kandF(true), kand2 = mut === 'ohnezone2' ? [] : kandF(false).filter(r => !kand1.includes(r));
       if (lager0.length) { const er = probe(verkauf.concat(lager0), true, lager0, true); if (!er || er.size) return null; }   // es gibt schon ein erreichbares Lager (sonst sind die Räume Nebenräume ohne Weg, 107008)
       const vorT = probe(verkauf, true, verkauf), vorO = probe(verkauf, false, verkauf);   // vor jeder Wand: mit Tür (fest) bzw. ohne (Sturz sperrt)
-      for (const C of kand) {
+      for (const C of kand1.concat(kand2)) {   /* erst alle aus dem ersten Durchgang (wie vorher), dann die neuen */
         // die übrigen Räume bleiben ohne C verbunden (Raumgraph über gemeinsame Kanten)
         const rest = verkauf.filter(r => r !== C), nb = new Map(rest.map(r => [r, new Set(gemeinsam(r, rest).map(g2 => g2.B))]));
         const seen2 = new Set([r0]), L2 = [r0]; while (L2.length) { const r = L2.pop(); for (const q of nb.get(r) || []) if (!seen2.has(q)) { seen2.add(q); L2.push(q); } }
@@ -226,13 +229,22 @@
         if (Math.abs(ul) <= w.b / 2 + 0.05 && vt2 >= -0.05 && vt2 <= 0.65) m = Math.min(m, w.y0 - z); } return m; };
       const tuerWege = tuerenEG.map(t => [[t.c[0] + t.n[0] * 0.1, t.c[1] + t.n[1] * 0.1], [t.c[0] + t.n[0] * MASS.tuerFrei, t.c[1] + t.n[1] * MASS.tuerFrei]]);
       const flV = verkauf.reduce((a2, r) => a2 + flaeche(r.poly), 0), T = MASS.tresT, B = MASS.gang, lmax = MASS.lmax[vorlage], S = flV > 150 ? 0.2 : MASS.schritt;   // große Läden: Raster 0,2 m (Zeit)
-      let wahl = null, versuche = 0, ersatz = null;
+      let wahl = null, versuche = 0, ersatz = null, halb = null;
+      /* Lauf H 14 (WH68): Schalter breit genug – Länge ≥ 60 % der Breite der Verkaufsräume längs des Tresens durch seine Mitte, in schmalen Räumen ≥ Breite − 1,3 m
+         (Vorgabe WH41/LH20 „Schalter über die Breite“; dieselbe Sache, die HL3 misst, hier aus den eigenen Räumen) */
+      const schalterVoll = (m) => { const Q = m.poly, s1 = Math.hypot(Q[1][0] - Q[0][0], Q[1][1] - Q[0][1]), s2 = Math.hypot(Q[2][0] - Q[1][0], Q[2][1] - Q[1][1]), lang = Math.max(s1, s2);
+        const ld = s1 >= s2 ? [(Q[1][0] - Q[0][0]) / s1, (Q[1][1] - Q[0][1]) / s1] : [(Q[2][0] - Q[1][0]) / s2, (Q[2][1] - Q[1][1]) / s2], mc = Q.reduce((a2, q) => [a2[0] + q[0] / 4, a2[1] + q[1] / 4], [0, 0]);
+        const inV = (x, q) => verkauf.some(r => drin(r.poly, x, q) || randAbst(r.poly, x, q) <= 0.02);
+        let a = 0, b = 0; while (a < 30 && inV(mc[0] - ld[0] * (a + 0.1), mc[1] - ld[1] * (a + 0.1))) a += 0.1; while (b < 30 && inV(mc[0] + ld[0] * (b + 0.1), mc[1] + ld[1] * (b + 0.1))) b += 0.1;
+        return lang >= Math.min(0.6 * (a + b), a + b - 1.3) - 0.005; };
       // Rahmen: quer zur Tür (u längs der Wand, v ins Haus), sonst längs an einer Seite (u ins Haus, v zur Seite) – WH42
       const rahmenListe = [{ Fd: rahmen(o.c, o.d, o.n), vmin: MASS.tuerFrei + MASS.kunde, quer: true }, { Fd: rahmen(o.c, o.n, o.d), vmin: 1.5 }, { Fd: rahmen(o.c, o.n, [-o.d[0], -o.d[1]]), vmin: 1.5 }];
-      for (const RF of rahmenListe) { if (wahl) break; const Fd = RF.Fd;
+      /* Lauf H 14 (WH68): Suche je Rahmen als Funktion – RF.flip (nur schalter): Kunde auf der Seite von der Tür weg (v größer), Verkäufergang zur Tür hin;
+         ohne flip genau wie vorher */
+      const rahmenSuche = (RF) => { const Fd = RF.Fd;
         const VL = []; for (const r of verkauf) for (const q of r.poly) VL.push(Fd.l(q[0], q[1]));
         const iu0 = Math.floor(Math.min(...VL.map(q => q[0])) / S), u1 = Math.max(...VL.map(q => q[0])), v1 = Math.max(...VL.map(q => q[1]));
-        if (v1 < RF.vmin + T + B) continue;
+        if (v1 < RF.vmin + T + B) return;
         const NU = Math.round(u1 / S) - iu0 + 2, NV = Math.round(v1 / S) + 1;
         // ok: Punkt im Verkaufsraum, 5 cm von Rand, 10 cm von Wänden und Geländern, 1,3 m von Treppenlöchern, 0,35 m von jedem Weg hinter einer Außentür, 0,6 m von Innentüren (WH44)
         const ok = new Uint8Array(NU * NV), ok2 = new Uint8Array(NU * NV), fu = new Float32Array(NU * NV).fill(99);   // fu: Unterkante des Fensters, hinter dem der Punkt liegt (WH63)   // ok2: ohne Abstand zu Innentüren (Verkäufergang im schmalen Laden)
@@ -245,26 +257,27 @@
         const fuOk = (ia, ib, ja, jb, hh) => { for (let i = Math.max(0, ia); i <= Math.min(NU - 1, ib); i++) for (let j = Math.max(0, ja); j <= Math.min(NV - 1, jb); j++) if (fu[i * NV + j] < hh + MASS.fensterRand) return false; return true; };   // WH63
         const kasten = (ua, ub, va, vb, art2, y1, deckung) => ({ art: art2, poly: [Fd.w(ua, va), Fd.w(ub, va), Fd.w(ub, vb), Fd.w(ua, vb)], y0: r3(z), y1: r3(z + y1), deckung, laden: W.id });
         const nT = Math.round(T / S), nB = Math.round(B / S), nD = Math.round(MASS.durch / S), nR = Math.round(MASS.regalT / S), nMin = Math.round(1.2 / S), nMax = Math.round(lmax / S);
-        if (mut === 'tresentuer' && RF.quer) { wahl = { M2: [kasten(-1.0, 1.0, 0.3, 0.3 + T, 'tresen', MASS.tresH, 'halb')], kunde: Fd.w(0, 1.5), verk: Fd.w(0, 0.1), Fd, vt: 0.3, u0: iu0 * S, u1 }; break; }
+        if (mut === 'tresentuer' && RF.quer) { wahl = { M2: [kasten(-1.0, 1.0, 0.3, 0.3 + T, 'tresen', MASS.tresH, 'halb')], kunde: Fd.w(0, 1.5), verk: Fd.w(0, 0.1), Fd, vt: 0.3, u0: iu0 * S, u1 }; return; }
         // Kandidaten: je Tiefe (von hinten nach vorn) die Läufe in u, in denen Tresen und Verkäufergang ganz frei sind
         const i0 = -iu0, kand = [];   // i0: u = 0 (Achse der Tür im Querrahmen)
-        for (let jt = Math.floor((v1 - T - B - 0.05) / S); jt * S >= RF.vmin - 1e-6; jt -= 1) {
+        const fB = RF.flip ? nB : 0;   /* Lauf H 14 (WH68): mit flip liegt der Gang vor dem Tresen (Zeilen jt − nB … jt − 1) */
+        for (let jt = Math.floor((v1 - T - (RF.flip ? 0 : B) - 0.05) / S); (jt - fB) * S >= RF.vmin - 1e-6; jt -= 1) {
           const runs = []; let a = null;
-          for (let i = 0; i <= NU; i++) { let f = i < NU; for (let j = jt; j <= jt + nT + nB && f; j++) if (!okI(i, j) || (j <= jt + nT && fu[i * NV + j] < MASS.tresH + MASS.fensterRand)) f = false; if (f && a === null) a = i; if (!f && a !== null) { runs.push([a, i - 1]); a = null; } }
+          for (let i = 0; i <= NU; i++) { let f = i < NU; for (let j = jt - fB; j <= jt + nT + nB - fB && f; j++) if (!okI(i, j) || (j >= jt && j <= jt + nT && fu[i * NV + j] < MASS.tresH + MASS.fensterRand)) f = false; if (f && a === null) a = i; if (!f && a !== null) { runs.push([a, i - 1]); a = null; } }
           for (const [ra, rb] of runs) if (rb - ra >= nMin + nD) kand.push({ jt, ra, rb, nah: (ra <= i0 && rb >= i0) ? 0 : Math.min(Math.abs(ra - i0), Math.abs(rb - i0)) }); }
         // schalter: längster Lauf zuerst; sonst die tiefste Lage, nah an der Türachse, breit
         if (vorlage === 'theke') for (const k of kand) k.regal = rechteckOkI(k.ra, k.rb, k.jt + nT + nB, k.jt + nT + nB + nR) && fuOk(k.ra, k.rb, k.jt + nT + nB, k.jt + nT + nB + nR, MASS.regalH) ? 0 : 1;   // Waren an der Wand: Lage mit Platz für das Regal zuerst (WH42)
         if (vorlage === 'schalter') kand.sort((p, q) => (q.rb - q.ra) - (p.rb - p.ra) || q.jt - p.jt); else kand.sort((p, q) => (p.regal || 0) - (q.regal || 0) || q.jt - p.jt || p.nah - q.nah || (q.rb - q.ra) - (p.rb - p.ra));
         // schmaler Laden (kein Lauf für Tresen + Durchgang): Tresen über die ganze Breite, der Verkäufer kommt durch das Lager (WH47)
-        if (!kand.length && !RF.quer) continue;
+        if (!kand.length && (!RF.quer || RF.flip)) return;
         const ohneDurch = !kand.length; if (ohneDurch) for (let jt = Math.floor((v1 - T - B - 0.05) / S); jt * S >= RF.vmin - 1e-6; jt -= 1) {
           let a = null; for (let i = 0; i <= NU; i++) { let f = i < NU; for (let j = jt; j <= jt + nT + nB && f; j++) if (j <= jt + nT ? (!okI(i, j) || fu[i * NV + j] < MASS.tresH + MASS.fensterRand) : !(ok2[i * NV + j] === 1)) f = false; if (f && a === null) a = i; if (!f && a !== null) { if (i - 1 - a >= nMin) kand.push({ jt, ra: a, rb: i - 1 }); a = null; } } }
         for (const { jt, ra, rb } of kand) { if (wahl || versuche >= 40) break; const breit = rb - ra;
           const L = mut === 'tresenzu' || ohneDurch ? breit : Math.min(breit - nD, nMax);
           for (const seite of [1, -1]) { const ia = seite > 0 ? ra : rb - L, ib = ia + L, um = (ia + ib) / 2 * S + iu0 * S, ua = (iu0 + ia) * S, ub = (iu0 + ib) * S, vt = jt * S;
-            if (!okI(Math.round(um / S) - iu0, jt - Math.round(0.6 / S))) continue;
+            if (!okI(Math.round(um / S) - iu0, RF.flip ? jt + nT + Math.round(0.6 / S) : jt - Math.round(0.6 / S))) continue;
             const M2 = [kasten(ua, ub, vt, vt + T, 'tresen', MASS.tresH, 'halb')];
-            const kunde = Fd.w(um, vt - 0.55), verk = Fd.w(um, vt + T + B / 2);
+            const kunde = RF.flip ? Fd.w(um, vt + T + 0.55) : Fd.w(um, vt - 0.55), verk = RF.flip ? Fd.w(um, vt - B / 2) : Fd.w(um, vt + T + B / 2);
             if (vorlage === 'theke' && rechteckOkI(ra, rb, jt + nT + nB, jt + nT + nB + nR) && fuOk(ra, rb, jt + nT + nB, jt + nT + nB + nR, MASS.regalH)) M2.push(kasten((iu0 + ra) * S, (iu0 + rb) * S, vt + T + B, vt + T + B + MASS.regalT, 'regal', MASS.regalH, 'ganz'));
             // Kunde und Verkäufer stehen frei (r 0,3 + 5 cm von Wänden, Geländern, Türstürzen) und zwischen ihnen liegt nur der Tresen (Lauf H 11, WH61)
             if (mut !== 'tresenzu' && (geschlossen(kunde[0], kunde[1]) < MASS.r + 0.05 || geschlossen(verk[0], verk[1]) < MASS.r + 0.05)) continue;
@@ -273,7 +286,21 @@
             if (mut !== 'tresenzu' && !flutOk(M2, [kunde, verk])) { if (M2.length > 1) { M2.pop(); versuche++; if (!flutOk(M2, [kunde, verk])) continue; } else continue; }
             if (mut !== 'tresenzu' && !(wegDiff(M2, kunde, verk) > 0)) { if (!ersatz) ersatz = { M2, kunde, verk, vt, Fd, okI, iu0, NU, NV, tu: [ua, ub], u0: iu0 * S, u1, quer: RF.quer, kasten, rechteckOkI, fuOk }; if (versuche >= 24) break; continue; }   // sonst die erste gültige Lage (Ersatz)
             if (mut === 'regalgang') M2.push(kasten(ua, ub, vt + T + 0.3, vt + T + 0.7, 'regal', MASS.regalH, 'ganz'));   /* Gegenprobe: Regal im Gang */
-            wahl = { M2, kunde, verk, vt, Fd, okI, iu0, NU, NV, tu: [ua, ub], u0: iu0 * S, u1, quer: RF.quer, kasten, rechteckOkI, fuOk }; break; } } }
+            const w2 = { M2, kunde, verk, vt, Fd, okI, iu0, NU, NV, tu: [ua, ub], u0: iu0 * S, u1, quer: RF.quer, kasten, rechteckOkI, fuOk };
+            /* Lauf H 14 (WH68): ein Schalter, der nicht über die Breite reicht, ist nur Rückfall – weitersuchen (Schalter, die gleich passen, finden wie vorher den ersten) */
+            if (vorlage === 'schalter' && mut !== 'tresentuer' && mut !== 'ohneflip' && !schalterVoll(M2[0])) { if (!halb) halb = w2; break; }
+            wahl = w2; break; } } };
+      for (const RF of rahmenListe) { if (wahl) break; rahmenSuche(RF); }
+      const halb0 = halb; halb = null;
+      // Schalter (Bank, Post …) von der anderen Seite (Lauf H 14, WH68): kommt der Kunde von hinten (Laden mit der Tür in einem Seitengang: 101342, 105998) oder
+      // reicht der Schalter nicht über die Breite des Raums an seiner Stelle (≥ 60 %, in schmalen Räumen bis 1,3 m Rest; 104889: der Tresen stand im Flur),
+      // wird dieselbe Suche mit vertauschten Seiten versucht; sie gilt nur, wenn sie besser ist (Kunde näher und Schalter breit genug). Sonst bleibt alles wie vorher.
+      if (vorlage === 'schalter' && mut !== 'tresenzu' && mut !== 'ohneflip' && !wahl) {   /* nach der ersten Suche ist wahl nur ein voller Schalter */
+        const w0 = wahl, e0 = ersatz; wahl = null; ersatz = null; versuche = 0;
+        for (const RF of rahmenListe) { if (wahl) break; rahmenSuche(Object.assign({}, RF, { flip: true })); }
+        // Reihenfolge: voller Schalter (erst ohne, dann mit Tausch); sonst der erste Rückfall ohne Tausch, dann mit Tausch; sonst der Ersatz ohne Tausch
+        if (!wahl) wahl = w0 || halb0 || halb; if (wahl && wahl !== w0 && wahl !== halb0) eintrag.seite = 'getauscht'; ersatz = e0; }
+      else if (!wahl && halb0) wahl = halb0;
       if (!wahl && ersatz) { wahl = ersatz; eintrag.ersatz = 'Verkäufer näher an der Tür'; }
       if (!wahl) { eintrag.grund = 'kein Platz für den Tresen'; continue; }
       // Tische (gast) bzw. Bedienplätze (bedienen) in der Kundenzone, je bis 4 bzw. 3, 0,3 m frei rundum, 0,6 m vom Tresen, nicht vor der Tür
