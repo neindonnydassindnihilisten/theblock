@@ -217,3 +217,23 @@ Ausgangswert `art/karte3/h-innen/hl-vorher.txt`: HL1 rot (448 Läden ohne Eintra
 2. Die drei Plattenbauten tragen je vier Läden am selben Kartenpunkt (≤ 0,1 m): geprüft mit `ladenTueren` im Test (103443, 105342, 105343).
 3. Die 27 Läden ohne Lager haben entweder kein Lager-Stück (Hinterwohnung) oder eine Lücke in der Wand wegen der Stiege, oder ihre Nebenräume sind ohne Weg (107008): an 101014, 101608, 107008 nachgesehen.
 4. Fensteröffnungen des EG tragen im Erzeuger `d` und `n` (innen): gelesen in `innen_gen.js` Zeile 85.
+
+### H2a Rest, Teil 3 – Zeit (Lauf H 13, 09.12.2026, 18:49–; Auftrag 2026-12-09-1849-h2a; Wahl WH67)
+**Was:** nur die Rechenzeit des Ladenmoduls (und `abst` im Erzeuger), **kein anderes Ergebnis**. **Was nicht:** keine Regel, kein Grundriss, keine Prüfgrenze geändert; HL3/HL7/HL12 bleiben offen (nächster Lauf).
+**Was unbemerkt falsch sein kann:** eine schnellere Rechnung gibt in Randfällen ein anderes Haus. **Gemessen mit:** `test/k3-innen-gleich.cjs` (neu): alter Erzeuger (Stand Lauf 12) gegen neuen, Körper für Körper das ganze Haus als JSON, mit den Ladenarten wie im Spiel – Ausgangswert: Zeit `hl-vorher-lauf13.txt` (Mittel 33,1 ms, höchstens 416 ms, rot); Gegenprobe: ein falscher Kurzweg (Zusammenhang nicht geprüft) macht 68 von 416 Ladenkörpern anders (`h2a-gleich-gegenprobe-lauf13.txt`).
+**Wo die Zeit lag (Profil, größter Körper 103168: Hafenkneipe L008 in einer Halle 43 × 139 m, 3 200 m² Verkauf):** Weg-Probe der Lagerwand, Raster der Tresen-Lagen (82 000 Punkte), Flutungen je Tresen- und Tischversuch über die ganze Halle, `Math.hypot` (in V8 langsam).
+**Gebaut:** Räume, Fenster und Wandstücke in Fächern (Antwort wie die Suche der Reihe nach bzw. Minimum); Möbel einmal je Flutung ins Raster; Nachbarn ohne neue Felder; Weg-Probe hält bei „irgendein Lager erreicht?“ beim ersten Treffer; `flutOk` flutet nicht mehr die ganze Halle: R = von der Tür ohne die neuen Möbel erreichbar, B = von ihnen gesperrt – jede Teilfläche von R ohne B grenzt an B, liegen alle Nachbarn von B in einer Teilfläche, ist R ohne B zusammenhängend (sonst volle Flutung wie vorher); Innentür-Abstand als Quadrat; `abst` mit `Math.sqrt` statt `Math.hypot`.
+**Ergebnis:** `hl-lauf13.txt` Zeit **Mittel 11,4 ms, höchstens 147 ms – grün** (Grenze 150: knapp, ein langsamerer Rechner kann es wieder rot machen); alle **4 103 Körper Byte-gleich** zum Stand Lauf 12 (`h2a-gleich-lauf13.txt`, zweimal: nach den Fächern und nach dem letzten Schritt); Gegenproben HL 13 von 13 rot (`hl-gegenprobe-lauf13.txt`); HL3 1, HL7 2, HL12 2 unverändert rot. Weil jedes Haus gleich bleibt, gilt der volle Lauf aus Lauf 12 (3 909 von 4 103 ganz grün) weiter – er wurde nicht wiederholt.
+**Hinweis für den Projektinhaber (Frage 11):** die langsamsten Körper sind riesige Hallen am Hafen, in denen ein einziger kleiner Laden (Hafenkneipe, Imbiss) die ganze Halle bekommt – 3 200 m² Kneipe mit 2 600 m² Lager, Tresen 22 m hinter der Tür.
+
+## Quellen
+- `docs/plan/kurzstand-h.md` „Nächstes Paket“ (Stand Lauf H 12, 09.12.2026, 18:4x): Zeit Mittel ≤ 25 ms, höchstens 150 ms.
+- `test/k3-laeden-innen.cjs` Kopf (Fassung 4, Stand 09.12.2026): Zeit = Zusatz der Läden je Körper beim ersten Aufruf.
+- `docs/plan/lehren-h.md` LH9, LH13 (Stand 09.12.2026): Mittel und Höchstwert; alt gegen neu im selben Lauf.
+- `docs/plan/strang-lauf.md` Punkt 8 (Stand 09.12.2026): Prüfer nicht lockern – die Grenze 150 ms bleibt.
+
+## Annahmen (vor dem Bau an den Daten geprüft, 09.12., 18:5x)
+1. Der Höchstwert kommt von wenigen großen Körpern, nicht von allen: geprüft mit einem Zeitprofil je Körper (103168 365 ms, 100485 270 ms, Rest ≤ 130 ms).
+2. Die Möbel einer Flutung sperren nur Punkte, die vorher frei waren (`flut([])` ist die Obermenge): gelesen in `innen_laden.js` (frei3 = basis und keine Möbel; basis enthält schon die Möbel anderer Läden).
+3. `flutOk` braucht nur ja/nein (Aufrufer lesen keinen Rückgabewert außer dem Wahrheitswert): an allen drei Aufrufstellen nachgesehen.
+4. Die Ergebnisse des Erzeugers hängen an Abständen nur über Vergleiche und `r3`: durch den Vergleich aller 4 103 Körper gemessen, nicht nur angenommen.

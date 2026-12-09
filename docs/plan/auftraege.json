@@ -41332,7 +41332,138 @@
    "bezug": "2026-12-09-0000-straenge",
    "system": "haeuser-innen",
    "deutung": "Fortsetzung von 2026-12-09-1748-h2a. Erst die Zeit (größte Körper messen, Weg-Proben sparen), dann die Einzelfälle HL3/HL12/HL7; voller Lauf alt gegen neu (LH13). Keine Karten-/Generatoränderung, keine Namen, keine fal-Bilder.",
-   "anforderungen": []
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Zeit der Läden: Ausgangswert vor dem Umbau, danach Mittel ≤ 25 ms und höchstens 150 ms (Prüfgrenze unverändert)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl-vorher-lauf13.txt",
+       "enthaelt": [
+        "Mittel 33.1 ms",
+        "ROT"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl-lauf13.txt",
+       "enthaelt": [
+        "höchstens 147 ms grün"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Kein Haus anders als vorher: alle 4103 Körper alt gegen neu Byte-gleich, mit Gegenprobe eines falschen Kurzwegs; Gegenproben HL weiter rot",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/h2a-gleich-lauf13.txt",
+       "enthaelt": [
+        "gleich 4103 von 4103 anders 0"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/h2a-gleich-gegenprobe-lauf13.txt",
+       "enthaelt": [
+        "anders 68"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl-gegenprobe-lauf13.txt",
+       "enthaelt": [
+        "Gegenproben 13 von 13 rot"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "HL3, HL7, HL12 grün",
+     "status": "offen",
+     "fehlt": "nicht angefasst in Lauf 13 (Zeit ging vor); HL3 1, HL7 2, HL12 2 weiter rot – nächster Lauf (Kurzstand H, Teil 4)",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl-lauf13.txt",
+       "enthaelt": [
+        "HL3 ROT 1",
+        "HL7 ROT 2",
+        "HL12 ROT 2"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Kurzstand H, Wahlen, Lehren, Bauzettel nachgezogen; Sperre frei",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-h.md",
+       "enthaelt": [
+        "Lauf 13"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-h.md",
+       "enthaelt": [
+        "WH67"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/lehren-h.md",
+       "enthaelt": [
+        "LH32"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "nahtlos (Schaufenster als große Öffnung, Tresen, Lager, Hinterzimmer); **„richtige Stores“**",
+     "regel": "H2a bleibt Räume, Tresen, Lager; Zeit darf kein anderes Haus ergeben"
+    },
+    "docs/plan/strang-lauf.md": {
+     "zitat": "Lieber eins fertig und geprüft als zwei halb; zu groß → teilen (a, b, c)",
+     "regel": "Teil 3 nur Zeit, Teil 4 HL3/HL7/HL12; keine Hauptfassung ohne fertiges H2a"
+    },
+    "docs/plan/bauzettel-innen-ab.md": {
+     "zitat": "`I.stellflaechen(raum, zweck)` (Kasse, Tresor, stiller Alarm, Kunden, Personal, Auslage)",
+     "regel": "Stellflächen unverändert (Häuser Byte-gleich)"
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "- **Ein Innenraum je Marke oder Ladenart**, den sich alle Filialen teilen (Studie R35).",
+     "regel": "Vorlagen je Ladenart unverändert"
+    },
+    "docs/plan/bauzettel-raster.md": {
+     "zitat": "bei Körpern mit Laden die Achse am Türpunkt des Ladens, dazu eine Nachbarachse als Schaufenster",
+     "regel": "Schaufenster und Fensterzonen unverändert (HL8, HL14 grün)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "zweiter Prüfer erst, wenn H2a fertig ist (mit Einbau MH_H2)"
+    }
+   },
+   "vorab": {
+    "f1": "soll.json und wirtschaft.json (Ladenarten wie D.k3w im Spiel); 416 Ladenkörper, 4103 Körper insgesamt; Zeit = Zusatz der Läden je Körper beim ersten Aufruf (Kopf von k3-laeden-innen.cjs).",
+    "f2": "Annahmen im Bauzettel H2 Teil 3 (4 Punkte, an Profil und Code geprüft); die Gleichheit der Häuser ist gemessen, nicht angenommen.",
+    "f3": "Ursache der Ausreißer: wenige riesige Hallen mit einem Laden (103168, 100485) – das ist eine Frage der Aufteilung (Frage 11), die Zeit selbst lag an Rasterschleifen und Math.hypot.",
+    "f4": "Ausgangswert hl-vorher-lauf13.txt; Werkzeug test/k3-innen-gleich.cjs vor dem ersten Umbau geschrieben (alter Stand in /tmp gesichert), mit Gegenprobe.",
+    "f5": "Im Spiel nichts sichtbar anders (gleiche Häuser); Hauptfassung nicht neu gebaut.",
+    "f6": "Kleinster Schritt: jeder Umbau einzeln gegen den Vergleich; nicht angefasst: Regeln, Prüfgrenzen, Karte, Generator, welt_motor.html, fahren.js, Hauptfassung, Bilder."
+   },
+   "ergebnis": "H2a weiter teilweise: Zeit grün (Mittel 33,1 → 11,4 ms, höchstens 416 → 147 ms) bei Byte-gleichen Häusern (4103 Körper); offen HL3 1, HL7 2, HL12 2; Frage 11 (Hallen)."
   }
  ]
 }

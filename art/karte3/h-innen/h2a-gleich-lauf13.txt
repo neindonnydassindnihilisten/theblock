@@ -1,0 +1,2 @@
+# Lauf H 13: Erzeuger Stand Lauf 12 (alt) gegen Stand Lauf 13 (neu, nur Zeit), alle Körper, ganzes Haus als JSON (tools: /tmp-Skript, Inhalt im Bauzettel H2 Teil 3)
+gleich 4103 von 4103 anders 0 
