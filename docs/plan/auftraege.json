@@ -39344,7 +39344,7 @@
      "regel": "Speichern im Pausenmenü nur über Sp.kann/Sp.speichere; keine neue Speicherregel, Grund grau anzeigen."
     },
     "docs/plan/mehrspieler.md": {
-     "zitat": "Simulation und Darstellung trennen. Die Simulation bekommt Befehle und liefert Zustand. Zeichnen, Ton und Eingabe hängen außen dran.",
+     "zitat": "Die Simulation bekommt Befehle und liefert Zustand. Zeichnen, Ton und Eingabe hängen außen dran.",
      "regel": "Kern menue.js ohne Seite: liefert Einträge und Befehle, die Schicht zeichnet und führt aus; Pause hält die Welt nur als Einstellung (Regel 7)."
     },
     "docs/plan/strang-lauf.md": {

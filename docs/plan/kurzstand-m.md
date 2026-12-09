@@ -1,20 +1,21 @@
-# Kurzstand Strang M (Stand 09.12.2026, 07:57 – M1c fertig)
+# Kurzstand Strang M (Stand 09.12.2026, 09:2x – U1 fertig)
 
 ## Stand
-- **M0 fertig** (Lauf H 09.12., 00:48–02:22; Ergebnis `docs/plan/pruefstand-m0.md`). **M0b offen:** Gegenproben-Läufe aller 57 Kerne (`python3 tools/pruefstand_mh.py mut --jobs 2`), nebenher in späteren Läufen (W-M0-2).
-- **M1a fertig** (Lauf M 09.12., 02:18–04:59, Auftrag 2026-12-09-0218-m1): Aktionsschicht für die Kerne der Gesamtwelt.
-  - Liste aller Handlungen aus den Entscheidungen 25.11./27.11.: `docs/plan/aktionen-liste.md` (107 Zeilen; je Quelle, Ort, Radius aus dem Kern, Kern-Aufruf, Ereignis, Folge; 34 Lücken als Lücke mit Paket). Erzeugt aus dem Kern: `node tools/aktionen_liste.cjs` (`--pruef` vergleicht).
-  - Kern `src/k3/aktionen.js` (`K3.Aktionen3`): liest Orte aus D (Läden mit Tür, Telefone, Automaten, Verstecke, Wachen, Werkstätten, Händler, Tuner, Wohnungen, Halte, Treffs, Hehler, Fundstellen, Flohmarkt), bietet im Radius des Kerns an, ruft den Kern direkt auf (keine Knöpfe, keine eigenen Buchungen). Bauzettel `bauzettel-aktionen-mh.md`.
-  - Spiel unverändert: Hauptfassung, Motor, Kerne, Karte nicht angefasst.
-- **M1b fertig** (Lauf M 09.12., 05:18–06:53, Auftrag 2026-12-09-0519-m1b): Kampf, Leben, Inventar in der Aktionsschicht.
-  - `src/k3/gesamt_c.js` (`K3.GesamtC3.haenge_an`) hängt die neun Kerne der Spur C wie die Probe-Dateien der Seite an (L, K, Sw, KR, C, Z, I, Wf, E); Unterschied Ermittlung-Tempo (W-M1-6).
-  - 17 neue Handlungen: Essen, Krankenhaus, Verband, Schlagen, Schießen, Nachladen, Werfen, Waffe wählen, Waffe/Munition/Wurfwaffe kaufen, Geldbörse aufheben, Ausrüstung kaufen, Sturmhaube auf/ab, im Versteck ablegen/holen. Crews und Szenen „automatisch“ (wirken über Schlag/Schuss, W-M1-7). Wo der Kern seinen Ort selbst sucht, fragt die Schicht ihn (`frage`, W-M1-8). Liste jetzt 117 Zeilen, 96 gebaut.
-- **M1c fertig** (Lauf M 09.12., 07:18–, Auftrag 2026-12-09-0718-m1c): Aktionsschicht in der Hauptfassung (`MH_M=1`).
-  - `tools/karte3/aktionen_schicht.js`: T aus den Teilen der Seite (alle 30 Teile = Objekte der Probe-Dateien), Hinweis „[E] …“ unten Mitte, Taste E (W-M1-9: direkt nur bei genau einem Angebot ohne Auswahl, sonst Menü L; nie im Kampfgelände, in der Flugsicht, bei offenem Menü), Varianten für 28 Handlungen mit Argument (W-M1-10), Meldung mit Bargeld.
-  - `spiel.js` (MH-M M1c): Menü L zeigt die Angebote der Schicht statt der Entwickler-Knöpfe (Gruppen [Unterwegs/Lage], [Hier], [Person], [Überall]); drinnen nur die Angebote am Laden.
-  - `welt3.py` (MH-M M1c): 6 Sprungpunkte „Test: Aktion – Kiosk / Geldautomat / Telefonzelle / Bushalt / Waffenhändler / Imbiss“ in „Neu zum Testen“, Einbau der Skripte.
-  - Hauptfassung neu gebaut mit `MH_M=1 MH_H=1` (Befehl unten), Ladetest ok. Bau ist nicht byte-gleich wiederholbar (Reihenfolge der Ladenbilder im Wörterbuch wechselt – nicht von M1c).
-- **M1 damit fertig** (M1a–c); in `erledigt_m` eingetragen.
+- **M0 fertig** (Lauf H 09.12., 00:48–02:22; `docs/plan/pruefstand-m0.md`). **M0b offen:** Gegenproben-Läufe aller 57 Kerne (`python3 tools/pruefstand_mh.py mut --jobs 2`), nebenher (W-M0-2).
+- **M1 fertig** (M1a Aktionsschicht-Kern, M1b Kampf/Leben/Inventar, M1c Einbau mit Taste E und Menü L; Einzelheiten unten und in `bauzettel-aktionen-mh.md`).
+- **U1 fertig** (Lauf M 09.12., 08:18–09:2x, Auftrag 2026-12-09-0818-u1, Bauzettel `bauzettel-menue-mh.md`): Hauptmenü und Pause.
+  - Kern `src/k3/menue.js` (`K3.Menue3`, ohne Seite): Menü-Automat (haupt, spiel, pause, einst, laden, seite, frage, beendet, warte_taste), Einstellungen (Auflösung 100/75/50 %, Lautstärke, stumm, Startsicht, Tasten mit Tausch; Esc/1–4 fest, Tasten anderer Schichten gesperrt), Seitenbuch (jede Speicherung eine Seite, alle Reste bleiben, die jüngsten 4 voll).
+  - Schicht `tools/karte3/menue_frueh.js` (erstes Skript nach `<body>`: Tasten- und Mauswächter, Ton-Regler, `window.__pause`) und `menue_schicht.js` (Blatt, abgerissene Seite mit Resten, Befehle; Hülle um `Sp.speichere`, auch Handlung „Speichern“ und Probe A11 werden Seiten). `welt3.py` MH-M U1: Haken `if(!window.__pause)schritt(dt)` und Auflösungsfaktor im Motor beim Bau, 2 Sprungpunkte.
+  - Datei startet im Hauptmenü (Welt steht); Esc = Pause; Speichern nur nach den Regeln von A11 (eigene Wohnung); Laden in der frischen Welt direkt, sonst Neuladen (`#menue-laden=<nr>`, `#menue-neu`).
+  - Unter Automatisierung ist das Menü aus, außer `?menue=1` (W-U1-1) – die alten Welttests laufen unverändert.
+  - Hauptfassung neu gebaut mit `MH_M=1 MH_H=1` (sha1 0593f6da03b0), Ladetest ok.
+
+## Gemessen (U1)
+- Node `node --max-old-space-size=6000 test/k3-menue.cjs` (MN1–MN7, ~5 s; mit echter Welt aus D der Hauptfassung): Ausgangswert 0 von 7 (`art/karte3/menue-ausgangswert.txt`), jetzt **7 von 7**; Gegenproben `test/k3-menue-mutationen.cjs` **21 von 21** (eine gleichwertige ersetzt, LM13).
+- Welttest `test/k3-menue-welt.cjs` (MW0–MW7, ~3,5 min, aus `/tmp/arb-m`): Ausgangswert auf der alten Hauptfassung 0 von 7; jetzt **8 von 8** auf Probe und Hauptfassung (`art/karte3/menue-welt.txt`); Gegenproben start, pause, tasten, seite, aufl (`art/karte3/menue-welt-gegenproben.txt`).
+- Ein Spielstand ≈ 0,58 MB (Wirtschaft 320 KB, Geld 179 KB) → 4 volle Seiten.
+- Zweiter Prüfer: 25 Befunde, behoben (Bauzettel Abschnitt „Zweiter Prüfer“; LM17–LM19). Ungeprüft: Esc bei gefangener Maus (Pointer-Lock) und Esc in der Drinnen-Ansicht.
+- fal-Bilder U1: 0 von 5.
 
 ## Gemessen (M1c)
 - Welttest `test/k3-aktionen-welt.cjs` (Playwright, AW0–AW7, rund 4 min; aus `/tmp/arb-m`): Ausgangswert auf der alten Hauptfassung 0 von 8 (`art/karte3/aktionen-welt-ausgangswert.txt`); jetzt **8 von 8** (`art/karte3/aktionen-welt.txt`). AW2: an allen 6 Sprungpunkten Ort-Angebote der Seite = Node (gesamt.js + gesamt_c.js auf D derselben Datei).
@@ -43,27 +44,21 @@
 - `start.py` mit `TZ=Europe/Berlin` aufrufen (sonst Stempel in UTC, Abnahme sieht keinen Start nach dem Auftrag).
 - Tests schreiben Ausgaben ins Projekt (`art/karte3/*probelauf*.json`, Bilder in `art/karte3/innen/`): vor dem Commit `git checkout -- art/karte3/` für alles, was nicht zum Paket gehört.
 
-## Abnahme
-- `TZ=Europe/Berlin python3 tools/abnahme.py 2026-12-09-0718-m1c` (07:57): Anforderungen 1–4 erfüllt. Rot nur die zwei bekannten fremden Daueranforderungen (Quellen-Check „verkehr“, Übergabe-Pfad AKTUELL_2026-12-07). Ohne `TZ=Europe/Berlin` meldet die Uhrzeiten-Prüfung Einträge als „nach der letzten Änderung“ (Dateizeit in UTC).
-- Hauptfassung sha1 0079360141d9, im Projekt als AKTUELL_2026-12-09 (P-Stand umbenannt in `2026-12-09-0450_hauptspiel-raster-stadt-p.html`), README nachgezogen.
-- `python3 tools/abnahme.py 2026-12-09-0519-m1b` (09.12., 06:52): Anforderungen 1–4 erfüllt, 5 offen (M1c). Rot nur fremde Daueranforderungen: Quellen-Check „verkehr“, Übergabe-Pfad, Startbefehl und Lesenachweis des laufenden H-Auftrags 2026-12-09-0548-h1.
-- Früher: `python3 tools/abnahme.py 2026-12-09-0218-m1` (09.12., 05:00): Anforderungen 1–3 erfüllt, 4 offen (M1c). Rot bleiben nur fremde Daueranforderungen: Quellen-Check „verkehr“ (unten), Übergabe-Pfad (unten), Startbefehl und Lesenachweis des laufenden H-Auftrags „haeuser-innen“ (04:48, Lauf H läuft noch).
-
-### Fremde Fehler (seit M0)
-- Quellen-Check „verkehr“: `erfahrungen.md` seit Abgleich geändert (Fragerunde 09.12.).
-- Entscheidungsliste Zeilen 1950/1957: Uhrzeiten nach der letzten Änderung (Einträge 00:50/01:00 aus dem Projekt-Chat).
-- Übergabe: Pfad `0-spielversionen/AKTUELL_2026-12-07_hauptspiel-raster-stadt.html` fehlt in der Übergabe.
-
 ## Fragen an den Projektinhaber
+000. (U1) Start im Hauptmenü, Esc = Pause, Speichern nur in der eigenen Wohnung (bis das Kesselhaus kommt), 4 ladbare Seiten, alle Reste am Rand (W-U1-1…9) – so lassen? Aussehen nur als Platzhalter (Papier, keine Bilder) – sollen Bilder kommen (fal, bis 5)?
 00. (M1c) Taste E: direkt nur bei genau einem Angebot, sonst Menü (W-M1-9) – so lassen? Beträge am Automaten 50/100/500 DM, Einzahlen „alles“ (W-M1-10)?
-0. (M1) Taste für Handlungen: E für die oberste, 1–9 für die Liste (W-M1-5)? Kippbar bis M1c.
 1. Wächter: `welt_motor.html` und alte Hauptspieldatei in den Bezugsstand `test/k3-stand-gesamt.json` aufnehmen (gleich streng, neuer Bezug)?
 2. Fahrtest Teil 4: Schaden der Probe für diesen Teil abschalten (Regel im Spiel bleibt)?
 3. Testzahlen an die Daten von D aus den Daten zählen (Vorschlag 6.6)?
 
 ## Sprungpunkte
-- „Test: Aktion – Kiosk“, „– Geldautomat“, „– Telefonzelle“, „– Bushalt“, „– Waffenhändler“, „– Imbiss“ (Neu zum Testen).
+- U1: „Test: Menü – Pause und Einstellungen“, „Test: Menü – Speichern als Seite“ (Neu zum Testen). Das Hauptmenü erscheint beim Öffnen der Datei.
+- M1c: „Test: Aktion – Kiosk / Geldautomat / Telefonzelle / Bushalt / Waffenhändler / Imbiss“.
+
+## Abnahme
+- `TZ=Europe/Berlin python3 tools/abnahme.py 2026-12-09-0818-u1` (09:19): Anforderungen 1–4 erfüllt. Rot nur die zwei bekannten fremden Daueranforderungen (Quellen-Check „verkehr“: `erfahrungen.md` seit Abgleich geändert; Übergabe-Pfad AKTUELL_2026-12-07).
+- Hauptfassung sha1 0593f6da03b0 im Projekt als AKTUELL_2026-12-09 (M1-Stand umbenannt in `2026-12-09-0757_hauptspiel-raster-stadt-m1.html`), README nachgezogen.
 
 ## Nächstes Paket
-- **U** (U1 Hauptmenü und Pause, U2 HUD und Meldungen, U3 Karte, Telefon, Inventar), dann K1–K4. Offen aus M1c: Drinnen-Ansicht (Taste O) mit der Schicht nicht im Welttest; Auto klauen überall angeboten (W-M1-4).
-- Bau der Hauptfassung (rund 40 s): `env MH_M=1 MH_H=1 SPIEL=1 SPIEL_KIT=1 SPIEL_BILDER=stadt SPIEL_RASTER=stadt SPIEL_BODEN=stadt GAMEDESIGN=1 AUSBAU_A=1 AUSBAU_B=1 AUSBAU_C=1 AUSBAU_D=1 INNEN=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json <ordner> --aus <datei>`.
+- **U2** (HUD und Meldungen: Geld nur bei Änderung + Portemonnaie, Armbanduhr der Figur statt Daueranzeige, Fahndung, Leben, Waffe; Meldungen; Aktionsanzeige), dann **U3** (Stadtplan mit festen Straßen-/Viertelnamen als Platzhalter, Minikarte, Ping nur Karte/Radar, Telefon, Inventar, Statistikseite im Pausenmenü), dann K1–K4.
+- Bau der Hauptfassung (rund 45 s): `env MH_M=1 MH_H=1 SPIEL=1 SPIEL_KIT=1 SPIEL_BILDER=stadt SPIEL_RASTER=stadt SPIEL_BODEN=stadt GAMEDESIGN=1 AUSBAU_A=1 AUSBAU_B=1 AUSBAU_C=1 AUSBAU_D=1 INNEN=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json <ordner> --aus <datei>`.
