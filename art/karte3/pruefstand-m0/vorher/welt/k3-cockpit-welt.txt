@@ -1,0 +1,13 @@
+$ node /home/user/theblock/test/k3-cockpit-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-cockpit-welt
+Ego im Auto: Bilder geladen, 3 Bilder gezeichnet, unteres Drittel zu 96 % gedeckt (Soll ≥ 30), Auge -0.30 m quer zur Wagenmitte (Soll links, −0,30), 0.88 m über dem Boden (Soll 0,8–1,0)
+Lenken nach rechts: Lenkrad im Ego-Bild 0.55 rad (Soll > 0,3)
+Umschauen: Maus 200 Punkte → Blick 0.64 rad neben der Fahrtrichtung (Kamera 0.64), nach 5 s 0.003 (Soll < 0,05)
+Armaturen am Rand: sichtbar oben true, hinter der Figur true, Ego false; Antippen R → Gang R (Knüppel bei 192,418), Antippen 4 → Gang 4, Antippen 1 → Gang 1; Lenkrad dort 1.89 rad
+Kamera von oben bei 90 km/h: Zoom bis 0.50 (Höhe × 1.98; Soll < 0,8), schaut bis 7.3 m voraus; Fahrtwind-Striche bis 5 gleichzeitig
+Bremsen: Karosserie nickt bis -1.20 (Soll < −0,2)
+Handbremse in der Kurve: 32 Spurstücke dazu (Soll > 10), Karosserie rollt bis 0.95 (Soll > 0,2)
+Automatik: Taste T an, schaltet in 8 s bis Gang 3, wieder aus true; Kamera hinter dem Auto 5.90 m an der Schnur (Soll Diagonale + 2 m = 5.90), 1° neben der Fahrtrichtung nach der Kurve (Soll < 12)
+Ton: angelegt true, Sender beim Einsteigen 1 („♪ Rave 94: Bässe bis die Boxen brechen“), B → 2; Motor 48 Hz im Stand → 113 Hz nach 2 s Gas
+Aufprall frontal aus 50 km/h (3 Wände): Kamera rüttelt bis 0.20 (Soll > 0,1)
+COCKPIT WELT: ok

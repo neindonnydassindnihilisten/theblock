@@ -1,0 +1,4 @@
+$ node /home/user/theblock/test/k3-autohaendler-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-autohaendler-welt
+Datei: der-block-spiel-raster-stadt.html
+B8 WELT: FEHLER ["Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Autohändler (Kaufen und Holen)","Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Tuning (Werkstatt)"]

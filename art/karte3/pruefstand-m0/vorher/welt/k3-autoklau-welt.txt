@@ -1,0 +1,4 @@
+$ node /home/user/theblock/test/k3-autoklau-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-autoklau-welt
+Datei: der-block-spiel-raster-stadt.html
+B6 WELT: FEHLER ["Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Auto aufbrechen (Bahnhof)","Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Fahrer herausziehen (Ampel Bahnhof)","Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – gesuchtes Auto (Sachfahndung)"]

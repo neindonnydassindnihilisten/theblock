@@ -17,12 +17,17 @@ const GEGEN = process.argv.includes('--gegenprobe'), datei = process.argv.slice(
     if (GEGEN) for (const d of Object.values(FZ.WAGEN)) Object.assign(d, { handbremse_quer: 1, drift_r: 1e6, drift_zug: 0, drift_zurueck: 0, lenk_grad: 4, lenk_schnell: 4, grip_lenk: 0 });   /* seit Fassung 8: ein Wagen, der kaum lenkt und nicht driftet, muss scheitern (mit der engen Grip-Kurve von Fassung 8 kommt man auch ohne Drift durch die Ecken) */
     const orte = D.orte;   /* D: Daten der Spieldatei (globale Konstante des Motors) */
     const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
+    // M0 (Bauzettel bauzettel-pruefstand-mh.md Punkt 4, Vorschlag uebergabe-ausbau.md 6.5): zwischen den Versuchen den Wagen über den Knopf „Wagen heil (Probe)“ zurücksetzen,
+    // damit die Fahrphysik gemessen wird und nicht der Totalschaden; danach muss der Schaden 0 sein (eigener Punkt). Ohne Schaden-Probe in der Datei: nichts zu tun.
+    const HEIL = { n: 0, fehl: 0 }; const heil = () => { const S = window.__schaden && window.__schaden(); if (!S) return; const b = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(x => x.textContent.startsWith('Wagen heil'));
+      if (!b) { HEIL.fehl++; return; } b.click(); HEIL.n++; const ak = window.__autoklau && window.__autoklau(), a = __auto(), e = (ak && ak.AK && ak.AK.wagen.find(w => w.k === a)) || a; if (!e || S.SC.zustand_von(e) < 100 || e.kaputt) HEIL.fehl++; };
     const ecken = orte.filter(o => o.n.startsWith('Test: Fahren – enge Ecke'));
     for (const o of ecken) for (const wid of ['sport', 'klammer']) {
       const E = o.ecke, bi = o.auto[2], bo = E.aus[2], dir = Math.sign(wrap(bo - bi)), ziel = [], grund = []; let ok = 0;
       for (let t = 2; t <= 20; t += 1) {
         __wagen(wid); if (__auto()) __einAus(); __sprung(orte.indexOf(o)); __schritt(1 / 60, 1); __stehtAuf(K.x, K.z); __sp.x = K.x + Math.cos(bi) * (K.B / 2 + 1.4); __sp.z = K.z + Math.sin(bi) * (K.B / 2 + 1.4); __einAus();
         if (__auto() !== K) { aus.push([o.n, wid, 'nicht eingestiegen']); break; }
+        heil();
         FZ.schalte(K.fz, 2); FZ.setzeTempo(K.fz, Math.sin(bi) * 12.5, -Math.cos(bi) * 12.5); K.lenker.rest = 0;
         const st0 = K.fz.stoesse; let phase = 0, th = 0, aufBahn = true, tz = 0;
         for (let i = 0; i < 600; i++) {   // 10 s Bildzeit: rund 4–5 s Anlauf, Ecke mit Zeitlupe (die Handbremse löst sie seit Auftrag 2026-11-18-2243-fahren aus: 3 s Bildzeit = 1,5 s Spielzeit)
@@ -49,11 +54,12 @@ const GEGEN = process.argv.includes('--gegenprobe'), datei = process.argv.slice(
       aus.push([o.n, FZ.WAGEN[wid].name, ok, ziel.join(', '), grund]);
     }
     for (const k in T) T[k] = 0; if (__auto()) __einAus();
-    return { n: ecken.length, aus };
+    return { n: ecken.length, aus, heil: window.__schaden && window.__schaden() ? HEIL : null };
   }, GEGEN);
   console.log('Ecken: ' + r.n); for (const a of r.aus) { console.log('  ' + a[0] + ' · ' + a[1] + ': ' + a[2] + ' von 19 Einlenkpunkten' + (a[3] ? ' – ' + a[3] : '')); if (process.env.GRUND) for (const g of a[4] || []) console.log('      ' + g); }
   console.log('Seitenfehler: ' + (fe.length ? fe.join('; ') : 'keine'));
-  const alle = r.n >= 2 && r.aus.length === r.n * 2 && r.aus.every(a => a[2] >= 1) && !fe.length, keine = r.aus.every(a => a[2] === 0);
+  if (r.heil) console.log('Wagen heil (Probe): ' + r.heil.n + '-mal zurückgesetzt, danach nicht heil: ' + r.heil.fehl);
+  const alle = r.n >= 2 && r.aus.length === r.n * 2 && r.aus.every(a => a[2] >= 1) && !fe.length && !(r.heil && r.heil.fehl), keine = r.aus.every(a => a[2] === 0);
   if (GEGEN) { console.log(keine ? 'GEGENPROBE: schlägt an' : 'GEGENPROBE: schlägt NICHT an'); process.exitCode = keine ? 0 : 1; }
   else { console.log(alle ? 'ECKE WELT: ok' : 'ECKE WELT: FEHLER'); process.exitCode = alle ? 0 : 1; }
   await b.close();

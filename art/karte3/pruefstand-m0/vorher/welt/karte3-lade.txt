@@ -1,0 +1,17 @@
+$ node /home/user/theblock/test/karte3-lade.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/karte3-lade
+Gehtest Brücke Teichgrabenbrücke Seite -1 durch [82,32]
+Gehtest Brücke Teichgrabenbrücke Seite 0 durch [78,32]
+Gehtest Brücke Teichgrabenbrücke Seite 1 durch [82,32]
+Sprungpunkt 1 Test: Spiel – Kiosk (Kurier, Arbeit, Überfall) {"y":4.349999904632568,"typ":2}
+Sprungpunkt 2 Test: Spiel – Werkstatt (Reparieren, Lackieren) {"y":5,"typ":8}
+Sprungpunkt 3 Test: Spiel – Autohändler {"y":4.490333112080892,"typ":2}
+Sprungpunkt 4 Test: Spiel – Waffenhändler {"y":3.049999952316284,"typ":2}
+Sprungpunkt 5 Test: Spiel – Apotheke (Verband) {"y":5.010000228881836,"typ":2}
+Sprungpunkt 6 Test: Spiel – Imbiss (Essen) {"y":4.246666590372722,"typ":2}
+Sprungpunkt 7 Test: Spiel – Krankenhaus {"y":6.762000083923341,"typ":2}
+Sprungpunkt 8 Test: Spiel – Bushaltestelle mit Automat {"y":4.444666719436646,"typ":2}
+Sprungpunkt 9 Test: Spiel – Telefonzelle {"y":4.130333439509074,"typ":2}
+Sprungpunkt 10 Test: Spiel – Haus mit Innenraum {"y":4.989999771118164,"typ":1}
+Soll-Text: block|✕Test: Spiel – Kiosk (Kurier, Arbeit, Üb
+LADETEST: ok

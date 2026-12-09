@@ -5,6 +5,7 @@
 // Gegenprobe: gegen die Hauptspieldatei meldet er „Lieferwagen fehlt“.
 // Aufruf aus einem Arbeitsordner: node /home/claude/theblock/test/k3-lieferwagen-welt.cjs [datei]
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
+const GR = require('./k3-gruppe.cjs').art(process.argv.slice(2).find(a => a.endsWith('.html')) || '');   // M0: Gruppen-Erwartung (Probe der Spur oder Hauptfassung), test/k3-gruppe.cjs
 const ROOT = path.join(__dirname, '..');
 (async () => {
   const datei = process.argv[2] || path.join(ROOT, 'dist/der-block-karte3-probe-gamedesign.html');
@@ -23,7 +24,7 @@ const ROOT = path.join(__dirname, '..');
       const n = await p.evaluate(() => [__k3().V.N.parken.length, D.k3w.laeden.length]);
       if (n.join() !== [N.parken.length, WD.laeden.length].join()) f.push('Daten in der Seite ≠ spurnetz.json / wirtschaft.json: ' + n.join()); else console.log('Daten gleich (Plätze / Läden):', n.join(' / '));
       const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k]).filter(o => o[1].startsWith('Test: Lieferung')));
-      console.log('Sprungpunkte:', t.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (t.length !== 2 || t.some(x => x[2] !== 'Neu zum Testen')) f.push('Sprungpunkte „Test: Lieferung – …“ fehlen');
+      console.log('Sprungpunkte:', t.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (t.length !== 2 || t.some(x => !GR.gruppeOk(x[2]))) f.push('Sprungpunkte „Test: Lieferung – …“ fehlen');
       for (const [i, name] of t) {
         // 1. hinspringen, bestellen, laufen lassen bis der Wagen steht (die Seite zeichnet während evaluate nicht – deshalb in Abschnitten)
         const r = await p.evaluate((i) => {

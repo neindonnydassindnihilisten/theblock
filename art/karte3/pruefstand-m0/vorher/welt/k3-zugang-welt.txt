@@ -1,0 +1,14 @@
+$ node /home/user/theblock/test/k3-zugang-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-zugang-welt
+C1 Rasen bei 1849,132: Streuung 19.1
+C1 Flächen mit Bild im Bereich: 9657, ohne: 0
+C2 Himmel oben Tag 150.9,153.3,157.1 · Nacht 34.9,36,44.9
+C3 Läden mit Tür: 444 · vor dem Kiosk sichtbar: 1 Marken
+C4 Ladentüren im Bereich: 444, Türbilder: 28
+C5 Türen geprüft: 20 von 20
+C1 ok
+C2 ok
+C3 ok
+C4 ok
+C5 ok
+Seite ok

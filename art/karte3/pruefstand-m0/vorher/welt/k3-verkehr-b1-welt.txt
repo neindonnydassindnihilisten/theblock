@@ -1,0 +1,5 @@
+$ node /home/user/theblock/test/k3-verkehr-b1-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-verkehr-b1-welt
+Datei: der-block-spiel-raster-stadt.html
+Am Sprungpunkt 240 s gerechnet (Runde 7215, Uhr 10:00): 75 Wagen der Blase erzeugt, 60 entfernt, im Blick erschienen 0, verschwunden 0, Zusammenstöße 0, Autos jetzt 20
+B1 WELT: FEHLER ["Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text","Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Bus biegt ab, Gegenverkehr wartet aufs Heck (behoben)","Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Bus an der Ampel neben dem Nachbarbogen (behoben)","Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Bus und Rechtsabbieger nebeneinander, wer länger wartet, fährt (behoben)","Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Parkverbot am Knick, Lkw streift nicht (behoben)"]

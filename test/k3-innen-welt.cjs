@@ -6,6 +6,7 @@
 // Nachtarbeit (30.11.2026): Sprungpunkte „Test: Innen – …“ jetzt 26 (10 aus Lauf 1, je zwei für Altbauwohnung, Plattenwohnung, Garage/Werkstatt, Keller – N1 –, je vier für Kneipe und Lagerhalle – N2); die neuen Räume prüfen test/k3-innen-vorlagen-welt.cjs und test/k3-innen-nahtlos-welt.cjs.
 'use strict';
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
+const GR = require('./k3-gruppe.cjs').art(process.argv.slice(2).find(a => a.endsWith('.html')) || '');   // M0: Gruppen-Erwartung (Probe der Spur oder Hauptfassung), test/k3-gruppe.cjs
 const ROOT = path.join(__dirname, '..');
 // Lauf 3: zwei Sprungpunkte mehr (Naht der Empore, oben an der Treppe) – 28
 // Lauf 4 (N6a): ein Sprungpunkt mehr (Außentreppe oben) – 29
@@ -27,7 +28,7 @@ const SOLL = { orte: 29, schnitt_ueber: 2.6, tuer_aussen_m: 1.6, dt: 1 / 30, r_f
     if (!s.innen) w.push('Innenräume fehlen in der Seite');
     else { const a = JSON.parse(DATEN), c = JSON.parse(s.daten); for (const r of c.raeume) for (const x of r.waende || []) delete x.h; if (JSON.stringify(a) !== JSON.stringify(c)) w.push('Daten der Seite ≠ art/karte3/innen/innen-daten.json'); }
     const neu = s.orte.filter(o => o[1] === 'Neu zum Testen'), innen = s.orte.filter(o => o[0].startsWith('Test: Innen – '));
-    if (innen.length !== SOLL.orte || innen.some(o => o[1] !== 'Neu zum Testen') || neu.length !== innen.length) w.push('Sprungpunkte: ' + innen.length + ' „Test: Innen – …“, ' + neu.length + ' in „Neu zum Testen“');
+    if (innen.length !== SOLL.orte || innen.some(o => !GR.gruppeOk(o[1])) || (GR.probe && neu.length !== innen.length)) w.push('Sprungpunkte: ' + innen.length + ' „Test: Innen – …“, ' + neu.length + ' in „Neu zum Testen“');
     pr('W0 Ladetest (lädt ohne Fehler, Kern und Daten gleich, Sprungpunkte)', w, ['geladen, Kern = src/k3/innen.js, Daten gleich, ' + innen.length + ' Sprungpunkte in „Neu zum Testen“']);
     if (w.length) { await b.close(); console.log('ERGEBNIS: 0 von 8 – Abbruch nach W0'); process.exit(1); }
   }

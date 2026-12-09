@@ -1,0 +1,8 @@
+$ node /home/user/theblock/test/k3-lieferwagen-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-lieferwagen-welt
+Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB
+Daten gleich (Plätze / Läden): 6972 / 476
+Sprungpunkte: Test: Lieferung – Lkw (supermarkt) [Getestet (Gamedesign 25.–27.11.)] · Test: Lieferung – Transporter (kiosk) [Getestet (Gamedesign 25.–27.11.)]
+Test: Lieferung – Lkw (supermarkt): {"laden":"L350","art":"supermarkt","zustaende":[],"grund":null,"erschienen":null,"rest":0,"pruefe":{"liefer_belegung":0},"gezeichnet":0,"zettel":"Lieferwagen (Lkw 7,5 m · Platzhalter)kein freier Bordsteinplatz bis 60 m – heute ohne Wagen"}
+Test: Lieferung – Transporter (kiosk): {"laden":"L310","art":"kiosk","zustaende":["faehrt","steht","fertig"],"grund":"abgefahren","erschienen":{"zustand":"faehrt","sichtbar":false,"m":141},"rest":0,"pruefe":{"liefer_belegung":0},"gezeichnet":1,"zettel":"Lieferwagen (Transporter 5,2 m · Platzhalter)steht vor dem Laden bis 12:11 (entlädt)"}
+LIEFERWAGEN-WELT: FEHLER ["Sprungpunkte „Test: Lieferung – …“ fehlen","Test: Lieferung – Lkw (supermarkt): Ablauf  / null statt faehrt → steht → fertig / abgefahren","Test: Lieferung – Lkw (supermarkt): im Blick erschienen null","Test: Lieferung – Lkw (supermarkt): stehender Wagen nie gezeichnet (Zeichen-Haken)","Test: Lieferung – Lkw (supermarkt): Zettel zeigt nicht „steht vor dem Laden“: Lieferwagen (Lkw 7,5 m · Platzhalter)kein freier Bordsteinplatz bis 60 m – heute ohne Wagen"]

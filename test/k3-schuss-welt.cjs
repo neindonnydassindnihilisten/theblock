@@ -6,6 +6,7 @@
 // mit Schusswaffe kein Faustschlag (Knopf des Nahkampfs); Sperren (Gewahrsam, Auto); jeder Knopf einmal mit seiner Wirkung (F80). Runden genau in einem Aufruf (LC4).
 // Aufruf aus einem Arbeitsordner: node /home/claude/theblock/test/k3-schuss-welt.cjs [datei]
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
+const GR = require('./k3-gruppe.cjs').art(process.argv.slice(2).find(a => a.endsWith('.html')) || '');   // M0: Gruppen-Erwartung (Probe der Spur oder Hauptfassung), test/k3-gruppe.cjs
 const ROOT = path.join(__dirname, '..');
 // Sollwerte aus dem Bauzettel, Abschnitt 4 (eigene Tabelle des Tests, F66)
 const SOLL = { pistole: { preis: 400, mag: 12, pack: 50, pack_dm: 45, lade: 1.5, takt: 0.3 }, flinte: { schaden: 100, reich: 15 }, abholen_s: 60, haendler: 'L007' };
@@ -35,7 +36,7 @@ const SOLL = { pistole: { preis: 400, mag: 12, pack: 50, pack_dm: 45, lade: 1.5,
       const pr = await p.evaluate(() => window.__schuss().probe()); console.log('Probelauf Seite:', JSON.stringify(pr), '· Node:', JSON.stringify(PL)); if (JSON.stringify(pr) !== JSON.stringify(PL)) f.push('Probelauf Seite ≠ Node');
       // (2) Sprungpunkte
       const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k, o.x, o.z])), sc = t.filter(o => o[1].startsWith('Test: Schusswaffen – '));
-      console.log('Sprungpunkte:', sc.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (sc.length !== 2 || sc.some(x => x[2] !== 'Neu zum Testen')) f.push('Sprungpunkte „Test: Schusswaffen – …“: ' + sc.length + ' statt 2 in „Neu zum Testen“');
+      console.log('Sprungpunkte:', sc.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (sc.length !== 2 || sc.some(x => !GR.gruppeOk(x[2]))) f.push('Sprungpunkte „Test: Schusswaffen – …“: ' + sc.length + ' statt 2 in „Neu zum Testen“');
       if (sc.length === 2) {
         // (3) Hafenkneipe: um 9:59 zu, um 12 Uhr kaufen; Munition
         await p.evaluate(i => __sprung(i), sc.find(o => o[1].includes('Hafenkneipe'))[0]); await p.waitForTimeout(800);

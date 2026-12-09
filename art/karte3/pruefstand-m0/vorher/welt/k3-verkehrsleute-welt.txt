@@ -1,0 +1,4 @@
+$ node /home/user/theblock/test/k3-verkehrsleute-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-verkehrsleute-welt
+Datei: der-block-spiel-raster-stadt.html
+B4 WELT: FEHLER ["Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Leute reagieren auf dein Auto (Markt)","Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Unfall am Markt (Knopf)","Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Hupen an der Ampel (Bahnhof)"]

@@ -1,0 +1,13 @@
+$ node /home/user/theblock/test/k3-gesamt-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-gesamt-welt
+Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB
+Probelauf Seite: {"summe":3521382768,"runden":1800,"ereignisse":6,"warten":0,"geld":8937585526} · Node (Daten der Seite): {"summe":3521382768,"runden":1800,"ereignisse":6,"warten":0,"geld":8937585526}
+Sprungpunkte: Test: Gesamt – Markt (alles zusammen, Messwerte) [Getestet (Gamedesign 25.–27.11.)] · Test: Gesamt – Nordtor (Bahn hinter Autos, behoben) [Getestet (Gamedesign 25.–27.11.)] · Test: Gesamt – Bus mit Fahndung (keine Festnahme während der Fahrt) [Getestet (Gamedesign 25.–27.11.)] · Test: Gesamt – Endhalt Linie 1 (verspäteter Bus steht 8 s) [Getestet (Gamedesign 25.–27.11.)] · Test: Gesamt – Bus wechselt beim Einsetzen die Spur (behoben) [Getestet (Gamedesign 25.–27.11.)]
+Test: Gesamt – Markt (alles zusammen, Messwerte): {"runden":1843,"verworfen":0,"ev":8,"ms":0.586,"warten":[],"geld":8937585526,"zettel":true}
+Test: Gesamt – Nordtor (Bahn hinter Autos, behoben): {"halt":"T1-H01"}
+Test: Gesamt – Bus mit Fahndung (keine Festnahme während der Fahrt): {"stufe":0,"neben":1134,"fest":1,"fahrend":0}
+Test: Gesamt – Endhalt Linie 1 (verspäteter Bus steht 8 s): {"halt":"L1-H06","ende":true,"linie":"L1","bus":"L1#5"}
+Test: Gesamt – Bus wechselt beim Einsetzen die Spur (behoben): {"hilfe":true,"naechstes":{"d":8.04213973773347,"seg":"S62_1","ziel":"S62_0"}}
+GESAMT-WELT: FEHLER
+  Messen nicht zuletzt (leben)
+  Sprungpunkte „Test: Gesamt – …“ fehlen

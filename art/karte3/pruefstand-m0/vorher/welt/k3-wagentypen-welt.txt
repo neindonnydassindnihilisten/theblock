@@ -1,0 +1,4 @@
+$ node /home/user/theblock/test/k3-wagentypen-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-wagentypen-welt
+Datei: der-block-spiel-raster-stadt.html
+B2 WELT: FEHLER ["Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Wagentypen Hafen (Tag)","Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Wagentypen Meile (Nacht)"]

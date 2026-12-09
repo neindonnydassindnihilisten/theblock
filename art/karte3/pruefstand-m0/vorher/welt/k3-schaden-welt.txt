@@ -1,0 +1,4 @@
+$ node /home/user/theblock/test/k3-schaden-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-schaden-welt
+Datei: der-block-spiel-raster-stadt.html
+B7 WELT: FEHLER ["Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Unfall und Schaden (Bahnhof)","Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Werkstatt (Reparatur)"]

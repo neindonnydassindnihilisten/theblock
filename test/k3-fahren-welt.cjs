@@ -19,8 +19,12 @@ const GEGEN = process.argv.includes('--gegenprobe'), datei = process.argv.slice(
     if (!K || !K.fz) return { f: ['kein Wagen mit neuer Fahrphysik in der Datei'], z };
     const ohneVerkehr = () => { const { V } = __k3(); for (const a of [...V.autos]) V.entferne(a); };
     const los = () => { for (const k in T) T[k] = 0; };
-    const einsteigen = () => { __sp.x = K.x + Math.cos(K.b) * 2.2; __sp.z = K.z + Math.sin(K.b) * 2.2; if (__auto() !== K) __einAus(); return __auto() === K; };
+    const einsteigen = () => { __sp.x = K.x + Math.cos(K.b) * 2.2; __sp.z = K.z + Math.sin(K.b) * 2.2; if (__auto() !== K) __einAus(); if (__auto() === K) heil(); return __auto() === K; };
     const tempo = () => Math.hypot(K.fz.vx, K.fz.vy);
+    // M0 (Bauzettel bauzettel-pruefstand-mh.md Punkt 4, Vorschlag uebergabe-ausbau.md 6.5): zwischen den Versuchen den Wagen über den Knopf „Wagen heil (Probe)“ zurücksetzen,
+    // damit die Fahrphysik gemessen wird und nicht der Totalschaden; danach muss der Schaden 0 sein (eigener Punkt). Ohne Schaden-Probe in der Datei: nichts zu tun.
+    const HEIL = { n: 0, fehl: 0 }; const heil = () => { const S = window.__schaden && window.__schaden(); if (!S) return; const b = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(x => x.textContent.startsWith('Wagen heil'));
+      if (!b) { HEIL.fehl++; return; } b.click(); HEIL.n++; const ak = window.__autoklau && window.__autoklau(), a = __auto(), e = (ak && ak.AK && ak.AK.wagen.find(w => w.k === a)) || a; if (!e || S.SC.zustand_von(e) < 100 || e.kaputt) HEIL.fehl++; };
     // 1 Startwagen und Sprungpunkte
     if (!__autoFrei(K, K.x, K.z, K.b)) f.push('Startwagen steht nicht frei bei ' + K.x.toFixed(0) + ',' + K.z.toFixed(0));
     const orte = D.orte.map((o, i) => [o, i]).filter(([o]) => o.n.startsWith('Test: Fahren'));
@@ -95,6 +99,7 @@ const GEGEN = process.argv.includes('--gegenprobe'), datei = process.argv.slice(
     }
     z.push(`Fahrt ohne Hänger: ${(meter / 1000).toFixed(1)} km gefahren, Hänger ${haenger}${haengerOrt.length ? ' bei ' + JSON.stringify(haengerOrt) : ''}, Stöße unterwegs ${stossN}`);
     if (meter < 2000) f.push('Fahrt zu kurz (' + meter.toFixed(0) + ' m)'); if (haenger) f.push('Hänger ' + haenger);
+    if (window.__schaden && window.__schaden()) { z.push(`Wagen heil (Probe): ${HEIL.n}-mal zurückgesetzt, danach nicht heil: ${HEIL.fehl}`); if (HEIL.fehl) f.push('Wagen heil: ' + HEIL.fehl + '-mal nicht heil'); }
     if (__auto()) __einAus(); return { f, z };
   });
   if (fehler.length) r.f.push('Fehler in der Seite: ' + fehler.slice(0, 3).join(' | '));

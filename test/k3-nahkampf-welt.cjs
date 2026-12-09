@@ -10,6 +10,7 @@
 // Alles, was auf Runden genau gemessen wird, läuft in einem Aufruf in der Seite (LC4).
 // Aufruf aus einem Arbeitsordner: node /home/claude/theblock/test/k3-nahkampf-welt.cjs [datei]
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
+const GR = require('./k3-gruppe.cjs').art(process.argv.slice(2).find(a => a.endsWith('.html')) || '');   // M0: Gruppen-Erwartung (Probe der Spur oder Hauptfassung), test/k3-gruppe.cjs
 const ROOT = path.join(__dirname, '..');
 // Sollwerte aus dem Bauzettel, Abschnitt 4 (eigene Tabelle des Tests, F66)
 const SOLL = { faust: 8, baseball: 21, messer: 10, leben: 100, alt: 40, gegner: 8, gegner_takt_s: 1, boden_s: 2, ko_s: 20, auf_leben: 30, aufheben_m: 2, takt: { faust: 0.3, baseball: 0.6, messer: 0.3 }, abholen_s: 60 };
@@ -50,7 +51,7 @@ const SOLL = { faust: 8, baseball: 21, messer: 10, leben: 100, alt: 40, gegner: 
       const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k, o.x, o.z]));
       const nk = t.filter(o => o[1].startsWith('Test: Nahkampf – '));
       console.log('Sprungpunkte:', nk.map(x => x[1] + ' [' + x[2] + ']').join(' · '));
-      if (nk.length !== 2 || nk.some(x => x[2] !== 'Neu zum Testen')) f.push('Sprungpunkte „Test: Nahkampf – …“: ' + nk.length + ' statt 2 in „Neu zum Testen“');
+      if (nk.length !== 2 || nk.some(x => !GR.gruppeOk(x[2]))) f.push('Sprungpunkte „Test: Nahkampf – …“: ' + nk.length + ' statt 2 in „Neu zum Testen“');
       for (const o of nk) { const d = await p.evaluate(o => { const F = window.__nahkampf().F; let b = 1e9; for (const g of F.gehwege) b = Math.min(b, Math.hypot(g.x - o[3], g.y - o[4])); return b; }, o); if (!(d < 15)) f.push(o[1] + ': nächster Gehweg ' + d.toFixed(0) + ' m'); }
       if (nk.length === 2) {
         // (3) Markt: herantreten und Faustschlag in der Bildschleife der Seite; der Gegner schlägt zurück

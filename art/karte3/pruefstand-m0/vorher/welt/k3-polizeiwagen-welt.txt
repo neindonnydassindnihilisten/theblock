@@ -1,0 +1,4 @@
+$ node /home/user/theblock/test/k3-polizeiwagen-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-polizeiwagen-welt
+Datei: der-block-spiel-raster-stadt.html
+B5 WELT: FEHLER ["Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Streife im Verkehr (Bahnhof)","Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Polizei kommt zum Unfall (Markt)","Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Festnahme mit Streifenwagen"]

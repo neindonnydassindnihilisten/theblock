@@ -1,0 +1,9 @@
+$ node /home/user/theblock/test/k3-npc2-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-npc2-welt
+Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB
+Probelauf Seite: {"summe":3221303586,"befoerdert":17,"plaudern":4} · Node: 3221303586
+Sprungpunkte: Test: Leute II – Markt (ansprechen, bedrohen, bestechen) [Getestet (Gamedesign 25.–27.11.)] · Test: Leute II – Benannte im Grün (15 Uhr) [Getestet (Gamedesign 25.–27.11.)]
+Markt: {"aus":["Ansprechen: [abweisend] · jetzt Benannter N0001","Bedrohen: gibt nach · jetzt Benannter N0002","Bestechen 20 DM: lehnt ab · Schwelle 32,29 DM · jetzt Benannter N0003"],"befoerdert":3,"zettel":"Leute II (Probe) (Platzhalter; weißes Kästchen = Benannter, hellblau = plaudert oder steht bei dir)Gerücht hier (Altstadt): 0.0 von 1003 befördert · 4 Benannte sichtbar · 0 plaudern · 1 Auftritte bishernächster (1 m): N0003 (befördert: bestochen, Vorbild P0778, Plan ab Tag 1) · mag dich -10, kennt d"}
+Grün: {"uhr":"15:15","sicht":1,"erschienen":1,"benannte":1,"zettel":"Leute II (Probe) (Platzhalter; weißes Kästchen = Benannter, hellblau = plaudert oder steht bei dir)Gerücht hier (Bahnhofsviertel): 0.0 von 1003 befördert · 1 Benannte sichtbar · 2 plaudern · 2 Auftrit"}
+weiße Kästchen gezeichnet: 3
+NPC2-WELT: FEHLER ["Sprungpunkte „Test: Leute II – …“ fehlen (2)"]

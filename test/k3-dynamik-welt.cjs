@@ -4,6 +4,7 @@
 // keine Fehler der Seite. Gegenprobe: die Gamedesign-Probe (ohne B3) muss rot sein.
 // Aufruf (aus einem Arbeitsordner): node /home/claude/theblock/test/k3-dynamik-welt.cjs [datei] [--gegenprobe]   → „B3 WELT: ok“ oder „B3 WELT: FEHLER …“
 const { chromium } = require('playwright');
+const GR = require('./k3-gruppe.cjs').art(process.argv.slice(2).find(a => a.endsWith('.html')) || '');   // M0: Gruppen-Erwartung (Probe der Spur oder Hauptfassung), test/k3-gruppe.cjs
 const SOLL = { halt: 'Test: Verkehr B – Autos fahren am haltenden Bus vorbei', stau: 'Test: Verkehr B – Stau an der Ampel löst sich, Einsatzwagen', gruppe: 'Neu zum Testen',
   versuche: 8, panne_s: 40, einsatz_s: 45, quer_min: 2.0, v_max: 20 / 3.6 + 0.3 };
 async function pruefe(datei) {
@@ -14,7 +15,7 @@ async function pruefe(datei) {
   const k = await p.evaluate(() => ({ probe: !!(window.__dynamik && window.__dynamik()), kern: !!(window.__k3 && __k3().V && typeof __k3().V.vorbeiSchritt === 'function') }));
   if (!k.probe) f.push('Probe Verkehrsdynamik (Knöpfe) fehlt'); if (!k.kern) f.push('der Verkehr des Motors hat kein Vorbeifahren (Kern B3 fehlt)');
   const ort = async n => { const o = await p.evaluate(n => { const i = D.orte.findIndex(q => q.n === n); return i < 0 ? null : { i, k: D.orte[i].k, soll: (D.orte[i].soll || '').length }; }, n);
-    if (!o) f.push('Sprungpunkt fehlt: ' + n); else if (o.k !== SOLL.gruppe || o.soll < 100) { f.push('Sprungpunkt nicht in „' + SOLL.gruppe + '“ oder ohne Text: ' + n); return null; } return o; };
+    if (!o) f.push('Sprungpunkt fehlt: ' + n); else if (!GR.gruppeOk(o.k) || o.soll < 100) { f.push('Sprungpunkt nicht in ' + GR.name + ' oder ohne Text: ' + n); return null; } return o; };
   const oh = await ort(SOLL.halt), os_ = await ort(SOLL.stau);
   if (k.probe && k.kern && oh) {
     // Fassung 2 (Befund 20 des zweiten Prüfers B3): die Panne steht auf der Spur des Halts (aus dem Text des Sprungpunkts), wer vorbeifährt, liegt dabei mindestens 2 m seitlich und fährt höchstens 20 km/h;

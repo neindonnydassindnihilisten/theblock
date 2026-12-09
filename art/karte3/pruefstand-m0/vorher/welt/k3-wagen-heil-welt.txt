@@ -1,0 +1,6 @@
+$ node /home/user/theblock/test/k3-wagen-heil-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-wagen-heil-welt
+H1: Schaden: jetzt 0 %, fährt 0.00 m
+H2: Wagen heil: 100 %, fährt 7.99 m
+H3: Schaden: jetzt 0 %, fährt 0.00 m
+WAGEN-HEIL: ok

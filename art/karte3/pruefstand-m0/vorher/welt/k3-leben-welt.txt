@@ -1,0 +1,6 @@
+$ node /home/user/theblock/test/k3-leben-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-leben-welt
+Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB
+Probelauf Seite: {"summe":682953327,"leben":100,"tode":1,"entlassen":1,"geheilt":3,"bar":0,"waffen":0,"x":1506.3,"y":569.4} · Node: {"summe":682953327,"leben":100,"tode":1,"entlassen":1,"geheilt":3,"bar":0,"waffen":0,"x":1506.3,"y":569.4}
+Sprungpunkte: Test: Leben – Krankenhaus (Behandlung, Wiedereinstieg) [Proben (vor der Spielfassung)] · Test: Leben – Apotheke (Verband) [Proben (vor der Spielfassung)] · Test: Leben – Imbiss (Essen) [Proben (vor der Spielfassung)]
+LEBEN-WELT: FEHLER ["Sprungpunkte „Test: Leben – …“: 3 statt 3 in „Neu zum Testen“","in „Neu zum Testen“ steht Fremdes: Test: Spiel – Kiosk (Kurier, Arbeit, Überfall) · Test: Spiel – Werkstatt (Reparieren, Lackieren) · Test: Spiel – Autohändler"]

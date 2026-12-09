@@ -1,0 +1,17 @@
+$ node /home/user/theblock/test/k3-raster-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-raster-welt
+Probe 2: 21444 Fensterachsen, 2062 Mauerstücke, 1982 Straßenecken, 559 Tür-/Durchfahrtfelder, 3446 Häuser, 124 Durchfahrten (267 Innenwände)
+Raster: 4103 Körper (stadt), 416 Läden, 3466 Haustüren geprüft; größter Abstand Tür–Achsmitte: Laden 1.29 m, Haustür 1.25 m; Achsen 2.50–3.60 m
+R0 ok
+R1 ok
+R2 ok
+R3 ok
+R4 ok
+R5 ok
+R6 ok
+R7 –  (nicht geprüft)
+R9 ok
+R10 ok
+R11 ok
+R12 ok
+R13 ok

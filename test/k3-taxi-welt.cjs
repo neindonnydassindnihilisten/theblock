@@ -5,6 +5,7 @@
 // Winken antwortet. Gegenprobe: gegen die Hauptspieldatei „Taxi fehlt“.
 // Aufruf aus einem Arbeitsordner: node /home/claude/theblock/test/k3-taxi-welt.cjs [datei]
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
+const GR = require('./k3-gruppe.cjs').art(process.argv.slice(2).find(a => a.endsWith('.html')) || '');   // M0: Gruppen-Erwartung (Probe der Spur oder Hauptfassung), test/k3-gruppe.cjs
 const ROOT = path.join(__dirname, '..');
 (async () => {
   const datei = process.argv[2] || path.join(ROOT, 'dist/der-block-karte3-probe-gamedesign.html');
@@ -26,7 +27,7 @@ const ROOT = path.join(__dirname, '..');
       console.log('Probelauf Seite:', JSON.stringify(pr), '· Node (Daten der Seite):', pn.summe, pn.pf);
       if (pr.summe !== pn.summe || !pr.ein || !pr.los || !pr.vor) f.push('Probelauf Seite ' + pr.summe + ' ≠ Node ' + pn.summe + ' oder nicht eingestiegen/losgefahren/vorgespult');
       const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k]).filter(o => o[1].startsWith('Test: Taxi')));
-      console.log('Sprungpunkte:', t.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (t.length !== 3 || t.some(x => x[2] !== 'Neu zum Testen')) f.push('Sprungpunkte „Test: Taxi – …“ fehlen');
+      console.log('Sprungpunkte:', t.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (t.length !== 3 || t.some(x => !GR.gruppeOk(x[2]))) f.push('Sprungpunkte „Test: Taxi – …“ fehlen');
       const knopf = (txt) => p.evaluate((txt) => { const e = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent.startsWith(txt)); if (!e) return 'Knopf fehlt: ' + txt; e.click(); return window.__taxi().meldung(); }, txt);
       const sprung = name => p.evaluate((n) => { const i = D.orte.findIndex(o => o.n === n); __sprung(i); __k3().W.uhr.stelle(14, 0); __schritt(0.05, 6); return i; }, name);
       // ---- Stand am Bahnhof: einsteigen, echt mitfahren, vorspulen ----

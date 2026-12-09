@@ -1,0 +1,1029 @@
+{
+ "welt:karte3-lade": {
+  "art": "welt",
+  "rc": 0,
+  "dauer": 114,
+  "befehl": "test/karte3-lade.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "Sprungpunkt 1 Test: Spiel – Kiosk (Kurier, Arbeit, Überfall) {\"y\":4.349999904632568,\"typ\":2}",
+   "Sprungpunkt 2 Test: Spiel – Werkstatt (Reparieren, Lackieren) {\"y\":5,\"typ\":8}",
+   "Sprungpunkt 3 Test: Spiel – Autohändler {\"y\":4.490333112080892,\"typ\":2}",
+   "Sprungpunkt 4 Test: Spiel – Waffenhändler {\"y\":3.049999952316284,\"typ\":2}",
+   "Sprungpunkt 5 Test: Spiel – Apotheke (Verband) {\"y\":5.010000228881836,\"typ\":2}",
+   "Sprungpunkt 6 Test: Spiel – Imbiss (Essen) {\"y\":4.246666590372722,\"typ\":2}",
+   "Sprungpunkt 7 Test: Spiel – Krankenhaus {\"y\":6.762000083923341,\"typ\":2}",
+   "Sprungpunkt 8 Test: Spiel – Bushaltestelle mit Automat {\"y\":4.444666719436646,\"typ\":2}",
+   "Sprungpunkt 9 Test: Spiel – Telefonzelle {\"y\":4.130333439509074,\"typ\":2}",
+   "Sprungpunkt 10 Test: Spiel – Haus mit Innenraum {\"y\":4.989999771118164,\"typ\":1}",
+   "Soll-Text: block|✕Test: Spiel – Kiosk (Kurier, Arbeit, Üb",
+   "LADETEST: ok"
+  ],
+  "zeit": "2026-12-09 00:14",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-ausbau-a-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 32,
+  "befehl": "test/k3-ausbau-a-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-ausbau-a-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-ausbau-a-welt",
+   "Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB",
+   "Daten D gegen die Probe Gamedesign: 76 Schlüssel, ungleich (ohne orte): haus, arten, formen, k3g, k3w, k3wt, k3n, k3n2, k3p, k3p2, k3typ, k3ah, k3rn, k3lb, k3sw, k3cr, k3iv, k3wf, innen, kit, fas, viertelN, fasH, spielBild, spielBildRegeln, rasterDf, rasterPruef, rasterZonen, rasterVariante, rasterWandart, rasterKeys, rasterModus, rasterVoll, rasterErlaubt, rasterLaeden, rasterStat, autobild, tueren, tuerNormal, tuerOhneWand, spielZugangRegeln",
+   "Sprungpunkte: Test: A11 – Speichern in der eigenen Wohnung, Laden [Proben (vor der Spielfassung)] · Test: A11b – Stadt speichern: Pleite bleibt nach dem Laden [Proben (vor der Spielfassung)] · Test: A10b – Ware nehmen: Rausch, Absturz, Gewöhnung [Proben (vor der Spielfassung)] · Test: A10 – Rauchen: Kippen am Kiosk, Entzug, Nüchternheit [Proben (vor der Spielfassung)] · Test: A12c – Wohnung mit Schwarzgeld kaufen und verkaufen (Schwarz-Anteil zurück) [Proben (vor der Spielfassung)] · Test: A12b – Überfall: Tresor, Viertel vorsichtig, stiller Alarm [Proben (vor der Spielfassung)] · Test: A1 – Bestechen, wenn die Benannten voll sind (er schweigt) [Proben (vor der Spielfassung)] · Test: A1 – Laden in Not (Pleite erst nach 30 Tagen) [Proben (vor der Spielfassung)] · Test: Polizei II – Wache (Uniform, Gewahrsam) [Getestet (Gamedesign 25.–27.11.)]",
+   "Benannte voll: {\"aus\":[\"Bestechen 100 DM: nimmt das Geld (schweigt 14 Tage) · Schwelle 43,24 DM · Benannte voll: bleibt namenlos (ohne Akte)\"],\"versuche\":1,\"bef0\":0,\"bef1\":0,\"voll\":1,\"zahl\":1,\"jetzt\":{\"npc1\":true,\"polizei\":true,\"nummer\":true},\"fremd\":{\"npc1\":false,\"polizei\":false,\"nummer\":false},\"vor\":{\"npc1\":true,\"polizei\":true,\"nummer\":true},\"nach\":{\"npc1\":false,\"polizei\":false,\"nummer\":false},\"zettel\":\"Leute II (Probe) (Platzhalter; weißes Kästchen = Benannter, hellblau = plaudert oder steht bei dir)Gerücht hier (Altstadt): 0.0 von 1000 befördert · 1 Benannte sichtbar · 0 plaudern · 1 Auftritte bishernächster (1 m): namenlos, schweigt (ohne Akte, bis Spieltag 14)Bestechen 100 DM: nimmt das Geld (schweigt 14 Tage) · Schwelle 43,24 DM · Benannte voll: bleibt namenlos (ohne Akte)Obergrenze der Bena\"}",
+   "Laden in Not: {\"hier\":\"L136\",\"art\":\"kneipe\",\"text\":true,\"tag0\":0,\"regel\":30,\"not29\":29,\"stand29\":\"offen\",\"zettel29\":\"Betrieb (Platzhalter-Zettel)in Not seit 29 Tagen (Pleite nach 30)am Tresen jetzt 11,61 DMSchutzgeld wäre 250,00 DM/Woche · Kaufpreis 29.700,00 DM\",\"standN\":\"leer\",\"zettelN\":\"Betrieb (Platzhalter-Zettel)ZU VERMIETEN (Platzhalter-Schild) · leer seit Tag 31, neuer Laden nach 14 Tagen\",\"pleiten\":1}",
+   "Wache: {\"uniform\":true,\"kleidung\":\"uniform\",\"beschreibung\":{\"kleidung\":\"uniform\",\"auto\":null},\"passt\":true,\"stufe\":1}",
+   "AUSBAU-A-WELT: FEHLER [\"Sprungpunkt fehlt: Test: A1 – Bestechen, wenn die Benannten voll sind (er schweigt)\",\"Sprungpunkt fehlt: Test: A1 – Laden in Not (Pleite erst nach 30 Tagen)\"]"
+  ],
+  "zeit": "2026-12-09 00:13",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-aussteigen-welt": {
+  "art": "welt",
+  "rc": 0,
+  "dauer": 136,
+  "befehl": "test/k3-aussteigen-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-aussteigen-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-aussteigen-welt",
+   "Messwerte: {\"draussen\":true,\"a1\":[0.8,0.37,0.8,0.8],\"a2\":0.38,\"drin\":true,\"a3\":0.22,\"a4\":1.14}",
+   "A0 ok",
+   "A1 ok",
+   "A2 ok",
+   "A3 ok",
+   "A4 ok"
+  ],
+  "zeit": "2026-12-09 00:15",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-autohaendler-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 17,
+  "befehl": "test/k3-autohaendler-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-autohaendler-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-autohaendler-welt",
+   "Datei: der-block-spiel-raster-stadt.html",
+   "B8 WELT: FEHLER [\"Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Autohändler (Kaufen und Holen)\",\"Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Tuning (Werkstatt)\"]"
+  ],
+  "zeit": "2026-12-09 00:14",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-autoklau-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 16,
+  "befehl": "test/k3-autoklau-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-autoklau-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-autoklau-welt",
+   "Datei: der-block-spiel-raster-stadt.html",
+   "B6 WELT: FEHLER [\"Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Auto aufbrechen (Bahnhof)\",\"Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Fahrer herausziehen (Ampel Bahnhof)\",\"Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – gesuchtes Auto (Sachfahndung)\"]"
+  ],
+  "zeit": "2026-12-09 00:14",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-betriebe-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 27,
+  "befehl": "test/k3-betriebe-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-betriebe-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-betriebe-welt",
+   "Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB",
+   "Probelauf Seite: {\"summe\":1084492211,\"tage\":40,\"handlungen\":7,\"fehler\":0} · Node: 1084492211",
+   "Sprungpunkte: Test: Betriebe – Kiosk [Getestet (Gamedesign 25.–27.11.)] · Test: Betriebe – Kneipe [Getestet (Gamedesign 25.–27.11.)] · Test: Betriebe – Supermarkt (Kette) [Getestet (Gamedesign 25.–27.11.)]",
+   "Test: Betriebe – Kiosk: {\"laden\":\"L310\",\"art\":\"kiosk\",\"zettel\":\"Betrieb (Platzhalter-Zettel)am Tresen jetzt 1.033,80 DMSchutzgeld wäre 250,00 DM/Woche · Kaufpreis 29.700,00 DM\"}",
+   "  Überfall: {\"meldung\":\"Überfall: Beute 1.040,27 DM (Schwarzgeld)\",\"schwarz\":104027,\"ueberfaelle\":1,\"geld\":{\"negativ\":0,\"nicht_ganzzahl\":0,\"konto_schwarz\":0,\"schwarz_abweichung\":0,\"sauber_ohne_quelle\":0}}",
+   "Test: Betriebe – Kneipe: {\"laden\":\"L302\",\"art\":\"kneipe\",\"zettel\":\"Betrieb (Platzhalter-Zettel)am Tresen jetzt 40,50 DMSchutzgeld wäre 250,00 DM/Woche · Kaufpreis 374.200,00 DMÜberfall: Beute 1.040,27 DM (Schwarzgeld)\"}",
+   "  Kauf: {\"eigen\":true,\"meldung\":\"Betrieb kaufen: ok (374.200,00 DM)\",\"zettel\":\"Betrieb (Platzhalter-Zettel)dein Betrieb · Einnahmen-Fach 0,00 DM · Wasch-Fach 0,00 DM (je Tag höchstens die Hälfte des Vortagsumsatzes, davon 15 % Steuer)Betrieb kaufen: ok (374.200,00 DM)\"}",
+   "Test: Betriebe – Supermarkt (Kette): {\"laden\":\"L350\",\"art\":\"supermarkt\",\"zettel\":\"Betrieb (Platzhalter-Zettel)am Tresen jetzt 2.775,08 DMKette oder Gewerbe: nicht kaufbar, kein SchutzgeldBetrieb kaufen: ok (374.200,00 DM)\"}",
+   "  Pleite: {\"stand\":\"leer\",\"zettel\":\"Betrieb (Platzhalter-Zettel)ZU VERMIETEN (Platzhalter-Schild) · leer seit Tag 1, neuer Laden nach 14 TagenPleite: ok\"}",
+   "BETRIEBE-WELT: FEHLER [\"Sprungpunkte „Test: Betriebe – …“ fehlen\"]"
+  ],
+  "zeit": "2026-12-09 00:15",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-bilder-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 45,
+  "befehl": "test/k3-bilder-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "  Brache: halle 1, halle_e 1",
+   "B2 Fachwerk-Körper in der Datei: 0 falsch, 0 fremd",
+   "B3 Bilder geladen: 167 von 167",
+   "B4 Kiosk: Art kiosk, Bild laden_bude",
+   "B4 Autohändler: 5 Kauf-Einträge geprüft",
+   "B5 zuletzt: {\"da\":true,\"bild\":\"hand_lenkrad\"}",
+   "B1 ROT  hinterhaus: nur eine Fassade für 60 Häuser",
+   "B2 ok",
+   "B3 ok",
+   "B4 ok",
+   "B5 ok",
+   "Seite ok"
+  ],
+  "zeit": "2026-12-09 00:16",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-cockpit-welt": {
+  "art": "welt",
+  "rc": 0,
+  "dauer": 38,
+  "befehl": "test/k3-cockpit-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "# Ordner /tmp/pruefstand-mh/welt/k3-cockpit-welt",
+   "Ego im Auto: Bilder geladen, 3 Bilder gezeichnet, unteres Drittel zu 96 % gedeckt (Soll ≥ 30), Auge -0.30 m quer zur Wagenmitte (Soll links, −0,30), 0.88 m über dem Boden (Soll 0,8–1,0)",
+   "Lenken nach rechts: Lenkrad im Ego-Bild 0.55 rad (Soll > 0,3)",
+   "Umschauen: Maus 200 Punkte → Blick 0.64 rad neben der Fahrtrichtung (Kamera 0.64), nach 5 s 0.003 (Soll < 0,05)",
+   "Armaturen am Rand: sichtbar oben true, hinter der Figur true, Ego false; Antippen R → Gang R (Knüppel bei 192,418), Antippen 4 → Gang 4, Antippen 1 → Gang 1; Lenkrad dort 1.89 rad",
+   "Kamera von oben bei 90 km/h: Zoom bis 0.50 (Höhe × 1.98; Soll < 0,8), schaut bis 7.3 m voraus; Fahrtwind-Striche bis 5 gleichzeitig",
+   "Bremsen: Karosserie nickt bis -1.20 (Soll < −0,2)",
+   "Handbremse in der Kurve: 32 Spurstücke dazu (Soll > 10), Karosserie rollt bis 0.95 (Soll > 0,2)",
+   "Automatik: Taste T an, schaltet in 8 s bis Gang 3, wieder aus true; Kamera hinter dem Auto 5.90 m an der Schnur (Soll Diagonale + 2 m = 5.90), 1° neben der Fahrtrichtung nach der Kurve (Soll < 12)",
+   "Ton: angelegt true, Sender beim Einsteigen 1 („♪ Rave 94: Bässe bis die Boxen brechen“), B → 2; Motor 48 Hz im Stand → 113 Hz nach 2 s Gas",
+   "Aufprall frontal aus 50 km/h (3 Wände): Kamera rüttelt bis 0.20 (Soll > 0,1)",
+   "COCKPIT WELT: ok"
+  ],
+  "zeit": "2026-12-09 00:16",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-crews-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 21,
+  "befehl": "test/k3-crews-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-crews-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-crews-welt",
+   "Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB",
+   "Sprungpunkte: Test: Crews – Meile (Revier der [Crew Meile]) [Proben (vor der Spielfassung)] · Test: Crews – Hafenkneipe (Revier der [Crew Hafen]) [Proben (vor der Spielfassung)]",
+   "Meile: {\"mitglied\":true,\"r1\":-60,\"m1\":\"[Crew Meile]: Respekt −60 – Krieg (Bewaffnete schießen)\",\"m2\":\"Mitglied 32 von [Crew Meile] steht 8 m vor dir\",\"angreifer\":true,\"dl\":3,\"r0\":0,\"dr\":-5,\"dh\":1,\"zettel\":\"Crews (Probe) (Platzhalter)Hier: Revier von [Crew Meile][Crew Meile]: Respekt -5,0 – lässt dich[Crew Hafen]: Respekt 1,0 – lässt dichMitglieder bis 60 m: 1 – 32 (Crew Meile, 1 m)Angreifer: 0 · Schläge 1 · Schüsse 0 (Treffer 0) · vor der Polizei geflohen 0[Crew Meile]: Respekt 0 – lässt dich\",\"aus\":\"none\",\"an\":\"block\",\"auto\":0,\"auto_angreifer\":0,\"pr\":{\"mitglied_ohne_laeufer\":0,\"angreifer_ohne_mitglied\":0,\"zu_viele_angreifer\":0,\"mitglied_alt\":0,\"respekt_aus_bereich\":0,\"boerse_ohne_opfer\":0,\"liegt_bewegt\":0,\"leben_ausserhalb\":0}}",
+   "CREWS-WELT: FEHLER [\"Sprungpunkte „Test: Crews – …“: 2 statt 2 in „Neu zum Testen“\"]"
+  ],
+  "zeit": "2026-12-09 00:16",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-dynamik-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 15,
+  "befehl": "test/k3-dynamik-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-dynamik-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-dynamik-welt",
+   "Datei: der-block-spiel-raster-stadt.html",
+   "B3 WELT: FEHLER [\"Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Autos fahren am haltenden Bus vorbei\",\"Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Stau an der Ampel löst sich, Einsatzwagen\"]"
+  ],
+  "zeit": "2026-12-09 00:16",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-ecke-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 29,
+  "befehl": "test/k3-ecke-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-ecke-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-ecke-welt",
+   "Ecken: 2",
+   "  Test: Fahren – enge Ecke rechts · Turbo GT: 2 von 19 Einlenkpunkten – 2 m (45 km/h), 3 m (45 km/h)",
+   "  Test: Fahren – enge Ecke rechts · Rostlaube: 0 von 19 Einlenkpunkten",
+   "  Test: Fahren – enge Ecke links · Turbo GT: 0 von 19 Einlenkpunkten",
+   "  Test: Fahren – enge Ecke links · Rostlaube: 0 von 19 Einlenkpunkten",
+   "Seitenfehler: keine",
+   "ECKE WELT: FEHLER"
+  ],
+  "zeit": "2026-12-09 00:16",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-ermittlung-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 20,
+  "befehl": "test/k3-ermittlung-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-ermittlung-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-ermittlung-welt",
+   "Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB",
+   "Sprungpunkte: Test: Ermittlung – Kiosk an der Meile (vermummt warten, Kontrolle) [Proben (vor der Spielfassung)] · Test: Ermittlung – Bank (vermummt davor, weglaufen) [Proben (vor der Spielfassung)]",
+   "Kiosk: {\"zum\":\"vor dem Kiosk L157 (1 m vor der Tür)\",\"s0\":[486.6,1608.3],\"auf\":\"Sturmhaube auf – vor einem offenen Laden 3 s stehen ist verdächtig\",\"vermummt\":true,\"gehen\":0,\"tempo\":0.7999999999992724,\"streife\":\"Streife S4 neben dir – sie sieht, was du tust\",\"gemeldet\":1,\"akte\":true,\"zettel\":\"Ermittlung (Probe) (Platzhalter) [E] Akte: 1 Hinweise, 0 Funde · Ort 1 m von dir · endet in 180 SpielminutenBeschreibung: Kleidung k0, vermummtStreife S4: hat dich erkannt, kommt, 9 mBisher: 1-mal verdächtig, 1 Hinweise, 0 Kontrollen, 0 FestnahmenErmittlung: ein Hinweis ist bei der Polizei – eine Streife kommt und schaut sich um\",\"ab\":\"Sturmhaube ab (sie bleibt in der Tasche)\",\"kontrolle\":true,\"kontrolle_s\":0.26666666666666666,\"nach\":\"Kontrolle: Werkzeug oder Sturmhaube gefunden – Hinweis in der Akte\",\"kontrolliert\":true,\"u\":\"streife\",\"pistole\":\"Pistole in der Hand – sichtbar, verdächtig\",\"hand\":\"pistole\",\"pistole_meldung\":2,\"weg\":\"Akte geschlossen (Entwickler)\",\"akte_weg\":true,\"aus\":\"none\",\"an\":\"block\",\"wurf\":true,\"pr\":{\"streife_ohne_ermittlung\":0,\"kontrolle_ohne_streife\":0,\"zu_zu_lang\":0,\"akte_abgelaufen\":0,\"kontrolle_zu_lang\":0,\"zugriff_ohne_fahndung\":0,\"gewahrsam_mit_fahndung\":0}}",
+   "ERMITTLUNG-WELT: FEHLER [\"Sprungpunkte „Test: Ermittlung – …“: 2 statt 2 in „Neu zum Testen“\"]"
+  ],
+  "zeit": "2026-12-09 00:16",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-fahren-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 26,
+  "befehl": "test/k3-fahren-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-fahren-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-fahren-welt",
+   "Sprungpunkte Fahren: enge Ecke rechts, enge Ecke links, Kreisel, Drift Ecke, Gerade, Gasse, Kreuzung",
+   "Knopf „Auto hierher“: an 308 von 308 Sprungpunkten im Wagen",
+   "Kein Durchfahren: 299 Starts zu 4 s, Wagenmitte in Haus oder Wasser: 0",
+   "Stoß: 8 Wände, frontal 0 (schlecht 0), schräg 0 (schlecht 0) – ",
+   "Fahrt ohne Hänger: 0.0 km gefahren, Hänger 6 bei [[145,1687],[1606,549],[1416,1166],[388,910],[1425,1860],[1049,1565]], Stöße unterwegs 0",
+   "FAHREN WELT: 3 Befunde",
+   "zu wenige Stoß-Versuche",
+   "Fahrt zu kurz (0 m)",
+   "Hänger 6"
+  ],
+  "zeit": "2026-12-09 00:17",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-gegenrichtung-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 41,
+  "befehl": "test/k3-gegenrichtung-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-gegenrichtung-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-gegenrichtung-welt",
+   "Datei: der-block-spiel-raster-stadt.html",
+   "Wallring-Knicke 97/96, 101/100, 117/116, 27 Paare 12/4,4 m (Gegenrichtung): Zusammenstöße mit Regel 0, ohne Regel 14 (5 Fälle) · je Versatz mit/ohne: 97/-20: 0/0, 97/-15: 0/2, 97/-10: 0/2, 97/-5: 0/0, 97/0: 0/0, 97/5: 0/4, 97/10: 0/0, 97/15: 0/0, 97/20: 0/0, 101/-20: 0/0, 101/-15: 0/0, 101/-10: 0/0, 101/-5: 0/3, 101/0: 0/3, 101/5: 0/0, 101/10: 0/0, 101/15: 0/0, 101/20: 0/0, 117/-20: 0/0, 117/-15: 0/0, 117/-10: 0/0, 117/-5: 0/0, 117/0: 0/0, 117/5: 0/0, 117/10: 0/0, 117/15: 0/0, 117/20: 0/0",
+   "B1G WELT: FEHLER [\"Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text\"]"
+  ],
+  "zeit": "2026-12-09 00:17",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-geld-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 26,
+  "befehl": "test/k3-geld-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-geld-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-geld-welt",
+   "Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB",
+   "Probelauf Seite: {\"summe\":426740927,\"handlungen\":2999,\"fehler\":0} · Node: 426740927",
+   "Orte gleich wie geld-orte.json: 47 Automaten, 2 Verstecke",
+   "Sprungpunkte: Test: Geld – Geldautomat Schweinspart (eigene Bank) [Getestet (Gamedesign 25.–27.11.)] · Test: Geld – Geldautomat Deutsch & Blank (fremde Bank) [Getestet (Gamedesign 25.–27.11.)] · Test: Geld – Versteck [Getestet (Gamedesign 25.–27.11.)]",
+   "Am eigenen Automaten: {\"zettel\":\"Geldautomat Schweinspart (Platzhalter, unsichtbar)eigene Bank, ohne Gebühr · heute abgehoben 0,00 DM von 1.000,00 DMKont\",\"spieler\":[1535,1348]}",
+   "Abheben eigene Bank: {\"leer\":true,\"bar\":15000,\"konto\":40000,\"anzeige\":\"Konto −100,00 DM · +100,00 DM → 150,00 DM\"}",
+   "Am fremden Automaten: {\"zettel\":\"Geldautomat Deutsch & Blank (Platzhalter, unsichtbar)fremde Bank: 4,00 DM Gebühr bis 400 DM, darüber 1 % · heute abgehob\",\"spieler\":[1411,1413]} {\"konto\":34600,\"bar\":20000}",
+   "Versteck: {\"zettel\":\"Versteck 1 (Platzhalter)darin 0,00 DM (schwarz 0,00 DM)alles hineinalles heraus\",\"spieler\":[1134,1428]} {\"vor\":20000,\"nach\":20000,\"bar\":0,\"pruefe\":{\"negativ\":0,\"nicht_ganzzahl\":0,\"konto_schwarz\":0,\"schwarz_abweichung\":0,\"sauber_ohne_quelle\":0}}",
+   "Portemonnaie (P): true",
+   "GELD-WELT: FEHLER [\"Sprungpunkte „Test: Geld – …“ fehlen oder nicht in „Neu zum Testen“\",\"10 andere Punkte in „Neu zum Testen“\"]"
+  ],
+  "zeit": "2026-12-09 00:17",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-gesamt-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 42,
+  "befehl": "test/k3-gesamt-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "# Ordner /tmp/pruefstand-mh/welt/k3-gesamt-welt",
+   "Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB",
+   "Probelauf Seite: {\"summe\":3521382768,\"runden\":1800,\"ereignisse\":6,\"warten\":0,\"geld\":8937585526} · Node (Daten der Seite): {\"summe\":3521382768,\"runden\":1800,\"ereignisse\":6,\"warten\":0,\"geld\":8937585526}",
+   "Sprungpunkte: Test: Gesamt – Markt (alles zusammen, Messwerte) [Getestet (Gamedesign 25.–27.11.)] · Test: Gesamt – Nordtor (Bahn hinter Autos, behoben) [Getestet (Gamedesign 25.–27.11.)] · Test: Gesamt – Bus mit Fahndung (keine Festnahme während der Fahrt) [Getestet (Gamedesign 25.–27.11.)] · Test: Gesamt – Endhalt Linie 1 (verspäteter Bus steht 8 s) [Getestet (Gamedesign 25.–27.11.)] · Test: Gesamt – Bus wechselt beim Einsetzen die Spur (behoben) [Getestet (Gamedesign 25.–27.11.)]",
+   "Test: Gesamt – Markt (alles zusammen, Messwerte): {\"runden\":1843,\"verworfen\":0,\"ev\":8,\"ms\":0.586,\"warten\":[],\"geld\":8937585526,\"zettel\":true}",
+   "Test: Gesamt – Nordtor (Bahn hinter Autos, behoben): {\"halt\":\"T1-H01\"}",
+   "Test: Gesamt – Bus mit Fahndung (keine Festnahme während der Fahrt): {\"stufe\":0,\"neben\":1134,\"fest\":1,\"fahrend\":0}",
+   "Test: Gesamt – Endhalt Linie 1 (verspäteter Bus steht 8 s): {\"halt\":\"L1-H06\",\"ende\":true,\"linie\":\"L1\",\"bus\":\"L1#5\"}",
+   "Test: Gesamt – Bus wechselt beim Einsetzen die Spur (behoben): {\"hilfe\":true,\"naechstes\":{\"d\":8.04213973773347,\"seg\":\"S62_1\",\"ziel\":\"S62_0\"}}",
+   "GESAMT-WELT: FEHLER",
+   "  Messen nicht zuletzt (leben)",
+   "  Sprungpunkte „Test: Gesamt – …“ fehlen"
+  ],
+  "zeit": "2026-12-09 00:18",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-innen-nahtlos-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 19,
+  "befehl": "test/k3-innen-nahtlos-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "# Ordner /tmp/pruefstand-mh/welt/k3-innen-nahtlos-welt",
+   "Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB, geladen in 13 s",
+   "ROT  Y0 Ladetest (lädt ohne Fehler, Räume gleich den Daten, Hülle ohne Kollision des Motors, Sprungpunkte)",
+   "       Sprungpunkt Kneipe vor der Tür fehlt",
+   "       Sprungpunkt Kneipe drinnen fehlt",
+   "       Sprungpunkt Kneipe von oben fehlt",
+   "       Sprungpunkt Kneipe isometrisch fehlt",
+   "       Sprungpunkt Lagerhalle vor der Tür fehlt",
+   "       Sprungpunkt Lagerhalle drinnen fehlt",
+   "       Sprungpunkt Lagerhalle von oben fehlt",
+   "       Sprungpunkt Lagerhalle isometrisch fehlt",
+   "ERGEBNIS: 0 von 6 – Abbruch nach Y0"
+  ],
+  "zeit": "2026-12-09 00:17",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-innen-treppe-welt": {
+  "art": "welt",
+  "rc": 0,
+  "dauer": 45,
+  "befehl": "test/k3-innen-treppe-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB, geladen in 12 s",
+   "OK   Z0 Ladetest (ohne Fehler, Sprungpunkt Außentreppe)",
+   "       geladen, Sprungpunkt 120",
+   "OK   Z1 auf dem Podest stehen: Höhe bleibt 9.63, draußen",
+   "       Höhe 9.630 nach 2 s, draußen",
+   "OK   Z2 durch die Tür hinein (Wohnbereich, Ebene 1) und hinaus (Podest)",
+   "       drinnen kesselhaus Ebene 1 Höhe 9.70, draußen auf dem Podest 9.63",
+   "OK   Z3 vom Podest in 12 Richtungen je 4 s: keiner fällt (nur hinein auf die Empore)",
+   "       12 Richtungen, Höhe nie unter 9.63",
+   "OK   Z4 Ausblenden: draußen auf dem Podest nicht, drinnen an der Tür ab Fußhöhe + 2,6 m (Sicht 1 und 5)",
+   "       draußen false,false, drinnen true,true,12.30",
+   "ERGEBNIS: 5 von 5 Prüfungen grün"
+  ],
+  "zeit": "2026-12-09 00:18",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-innen-vorlagen-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 13,
+  "befehl": "test/k3-innen-vorlagen-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "# Ordner /tmp/pruefstand-mh/welt/k3-innen-vorlagen-welt",
+   "Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB, geladen in 12 s",
+   "ROT  X0 Ladetest (lädt ohne Fehler, Räume und Proben gleich den Daten, Sprungpunkte)",
+   "       Sprungpunkt [Altbauwohnung] vor der Tür fehlt in „Neu zum Testen“",
+   "       Sprungpunkt [Altbauwohnung] drinnen fehlt in „Neu zum Testen“",
+   "       Sprungpunkt [Plattenwohnung] vor der Tür fehlt in „Neu zum Testen“",
+   "       Sprungpunkt [Plattenwohnung] drinnen fehlt in „Neu zum Testen“",
+   "       Sprungpunkt [Garage oder Werkstatt] vor der Tür fehlt in „Neu zum Testen“",
+   "       Sprungpunkt [Garage oder Werkstatt] drinnen fehlt in „Neu zum Testen“",
+   "       Sprungpunkt [Keller] vor der Tür fehlt in „Neu zum Testen“",
+   "       Sprungpunkt [Keller] drinnen fehlt in „Neu zum Testen“",
+   "ERGEBNIS: 0 von 5 – Abbruch nach X0"
+  ],
+  "zeit": "2026-12-09 00:18",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-innen-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 13,
+  "befehl": "test/k3-innen-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-innen-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-innen-welt",
+   "Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB, geladen in 12 s",
+   "ROT  W0 Ladetest (lädt ohne Fehler, Kern und Daten gleich, Sprungpunkte)",
+   "       Sprungpunkte: 29 „Test: Innen – …“, 10 in „Neu zum Testen“",
+   "ERGEBNIS: 0 von 8 – Abbruch nach W0"
+  ],
+  "zeit": "2026-12-09 00:18",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-inventar-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 18,
+  "befehl": "test/k3-inventar-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-inventar-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-inventar-welt",
+   "Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB",
+   "Sprungpunkte: Test: Inventar – Baumarkt (kaufen, Plätze, Gewicht) [Proben (vor der Spielfassung)] · Test: Inventar – Versteck am Markt (ablegen, Sturmhaube, verdächtig) [Proben (vor der Spielfassung)]",
+   "Ablauf: {\"geld\":\"500 DM dazu\",\"k1\":\"Brecheisen gekauft für 28,00 DM bei L001\",\"sicht1\":[\"brecheisen\"],\"k2\":\"Sturmhaube gekauft für 12,00 DM bei L001\",\"k3\":\"Tasche gekauft für 35,00 DM bei L001\",\"sicht2\":[],\"plaetze\":8,\"t0\":1,\"b1\":\"[Beute] 10 kg eingepackt – du gehst langsamer\",\"b2\":\"[Beute] 10 kg eingepackt – du gehst langsamer\",\"t1\":0.746,\"kg\":22.7,\"mantel\":true,\"ab\":\"4 Stück abgelegt\",\"lager\":4,\"belegt0\":0,\"hol\":\"4 Stück geholt\",\"belegt1\":4,\"auf\":\"Sturmhaube auf – jetzt bist du verdächtig\",\"verd\":\"vermummt gesehen (Sturmhaube) – Leute bis 20 m können es melden, Polizei: nur bei laufender Fahndung (Fassung 4: auch die Sturmhaube allein bringt keine Fahndung; die Beschreibung behält deine Kleidung)\",\"abs\":\"Sturmhaube ab\",\"fest\":\"Festnahme: eingezogen Brecheisen, Sturmhaube, [Beute], [Beute], Tasche\",\"nach\":0,\"zettel\":\"Inventar (Probe) (Platzhalter)Plätze 0 von 4 · Gewicht 0,0 von 30 kg · Tempo 100 %Dabei: nichtsSichtbar: nichtsVersteck S1: leerBargeld 475,00 DMFestnahme: eingezogen Brecheisen, Sturmhaube, [Beute], [Beute], Tasche\",\"aus\":\"none\",\"an\":\"block\",\"pr\":{\"zu_viele_stueck\":0,\"zu_schwer\":0,\"fremdes_ding\":0,\"auf_ohne_sturmhaube\":0,\"ablage_zu_voll\":0}}",
+   "INVENTAR-WELT: FEHLER [\"Sprungpunkte „Test: Inventar – …“: 2 statt 2 in „Neu zum Testen“\"]"
+  ],
+  "zeit": "2026-12-09 00:18",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-kampfreaktion-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 17,
+  "befehl": "test/k3-kampfreaktion-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-kampfreaktion-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-kampfreaktion-welt",
+   "Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB",
+   "Sprungpunkte: Test: Reaktionen – Markt (Zeugen, Panik, Meldung) [Proben (vor der Spielfassung)] · Test: Reaktionen – Kiosk (Polizei schießt ab Stufe 2) [Proben (vor der Spielfassung)]",
+   "Markt: {\"arten\":[true,true,true],\"kv\":1,\"sch\":1,\"stufe\":2,\"m1\":\"Fahndung: Stufe 2 (6 Punkte)\",\"m2\":\"Einheit S4 steht 16 m entfernt (Zustand „steht“)\",\"schuesse\":1,\"dl\":15,\"ziel\":1,\"auto\":0,\"zettel\":\"Reaktionen (Probe) (Platzhalter)Taten: Körperverletzung 1 · Schüsse 1 · Tötung 0Zeugen (letzte 10 Spielminuten): 5 – melden wollen 0Fahndung: Stufe 2 (6 Punkte) · Melder unterwegs 0Polizei hat dich im Visier: 0 · Schüsse 1, Treffer 1Einheit S4 steht 16 m entfernt (Zustand „steht“)\",\"aus\":\"none\",\"an\":\"block\",\"ende\":0,\"pr\":{\"ziel_ohne_einheit\":0,\"boerse_ohne_opfer\":0,\"liegt_bewegt\":0,\"leben_ausserhalb\":0}}",
+   "KAMPFREAKTION-WELT: FEHLER [\"Sprungpunkte „Test: Reaktionen – …“: 2 statt 2 in „Neu zum Testen“\"]"
+  ],
+  "zeit": "2026-12-09 00:18",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-leben-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 16,
+  "befehl": "test/k3-leben-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-leben-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-leben-welt",
+   "Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB",
+   "Probelauf Seite: {\"summe\":682953327,\"leben\":100,\"tode\":1,\"entlassen\":1,\"geheilt\":3,\"bar\":0,\"waffen\":0,\"x\":1506.3,\"y\":569.4} · Node: {\"summe\":682953327,\"leben\":100,\"tode\":1,\"entlassen\":1,\"geheilt\":3,\"bar\":0,\"waffen\":0,\"x\":1506.3,\"y\":569.4}",
+   "Sprungpunkte: Test: Leben – Krankenhaus (Behandlung, Wiedereinstieg) [Proben (vor der Spielfassung)] · Test: Leben – Apotheke (Verband) [Proben (vor der Spielfassung)] · Test: Leben – Imbiss (Essen) [Proben (vor der Spielfassung)]",
+   "LEBEN-WELT: FEHLER [\"Sprungpunkte „Test: Leben – …“: 3 statt 3 in „Neu zum Testen“\",\"in „Neu zum Testen“ steht Fremdes: Test: Spiel – Kiosk (Kurier, Arbeit, Überfall) · Test: Spiel – Werkstatt (Reparieren, Lackieren) · Test: Spiel – Autohändler\"]"
+  ],
+  "zeit": "2026-12-09 00:19",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-lieferwagen-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 76,
+  "befehl": "test/k3-lieferwagen-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-lieferwagen-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-lieferwagen-welt",
+   "Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB",
+   "Daten gleich (Plätze / Läden): 6972 / 476",
+   "Sprungpunkte: Test: Lieferung – Lkw (supermarkt) [Getestet (Gamedesign 25.–27.11.)] · Test: Lieferung – Transporter (kiosk) [Getestet (Gamedesign 25.–27.11.)]",
+   "Test: Lieferung – Lkw (supermarkt): {\"laden\":\"L350\",\"art\":\"supermarkt\",\"zustaende\":[],\"grund\":null,\"erschienen\":null,\"rest\":0,\"pruefe\":{\"liefer_belegung\":0},\"gezeichnet\":0,\"zettel\":\"Lieferwagen (Lkw 7,5 m · Platzhalter)kein freier Bordsteinplatz bis 60 m – heute ohne Wagen\"}",
+   "Test: Lieferung – Transporter (kiosk): {\"laden\":\"L310\",\"art\":\"kiosk\",\"zustaende\":[\"faehrt\",\"steht\",\"fertig\"],\"grund\":\"abgefahren\",\"erschienen\":{\"zustand\":\"faehrt\",\"sichtbar\":false,\"m\":141},\"rest\":0,\"pruefe\":{\"liefer_belegung\":0},\"gezeichnet\":1,\"zettel\":\"Lieferwagen (Transporter 5,2 m · Platzhalter)steht vor dem Laden bis 12:11 (entlädt)\"}",
+   "LIEFERWAGEN-WELT: FEHLER [\"Sprungpunkte „Test: Lieferung – …“ fehlen\",\"Test: Lieferung – Lkw (supermarkt): Ablauf  / null statt faehrt → steht → fertig / abgefahren\",\"Test: Lieferung – Lkw (supermarkt): im Blick erschienen null\",\"Test: Lieferung – Lkw (supermarkt): stehender Wagen nie gezeichnet (Zeichen-Haken)\",\"Test: Lieferung – Lkw (supermarkt): Zettel zeigt nicht „steht vor dem Laden“: Lieferwagen (Lkw 7,5 m · Platzhalter)kein freier Bordsteinplatz bis 60 m – heute ohne Wagen\"]"
+  ],
+  "zeit": "2026-12-09 00:20",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-mitfahren-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 44,
+  "befehl": "test/k3-mitfahren-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "# Ordner /tmp/pruefstand-mh/welt/k3-mitfahren-welt",
+   "Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB",
+   "Probelauf Seite: {\"summe\":3024551231,\"ein\":true,\"vor\":{\"ok\":true,\"halt\":\"L1-H06\",\"t\":143349.84714574285,\"abschnitte\":2},\"z\":{\"fahrten\":1,\"kontrollen\":0,\"abschnitte\":3,\"strafen\":0,\"personalien\":0,\"vorgespult\":1,\"verloren\":0}} · Node (Daten der Seite): 3024551231 {\"ok\":true,\"halt\":\"L1-H06\",\"t\":143349.84714574285,\"abschnitte\":2}",
+   "Sprungpunkte: Test: Mitfahren – Halt am Markt (Linie 1) [Getestet (Gamedesign 25.–27.11.)] · Test: Mitfahren – Bahnhof (Linie 3, Endstation) [Getestet (Gamedesign 25.–27.11.)]",
+   "Test: Mitfahren – Halt am Markt (Linie 1) – Bus: {\"halt\":\"L1-H04\",\"bus\":\"L1#6\",\"t\":52725}",
+   "  einsteigen: eingestiegen in L1#6 – Schein gekauft",
+   "  Fahrt: {\"max_d\":0,\"weg\":363.02825098821415,\"an\":\"L1-H05\",\"drin\":true}",
+   "  aussteigen: ausgestiegen an L1-H05 {\"halt\":\"L1-H05\",\"d\":1.5000000000000018,\"drin\":false} nach 1 s 1.5000000000000018",
+   "Test: Mitfahren – Bahnhof (Linie 3, Endstation) – Bus: {\"halt\":\"L3-H06\",\"bus\":\"L3#5\",\"t\":52326}",
+   "  einsteigen: eingestiegen in L3#5 – Schein gekauft",
+   "  vorspulen: vorgespult bis L3-H01, 18:30 {\"t\":66715.25831692811,\"halt\":\"L3-H01\",\"d\":1.5,\"drin\":false,\"autos\":4,\"rest\":0} Uhr +240 Spielmin",
+   "MITFAHREN-WELT: FEHLER [\"Sprungpunkte „Test: Mitfahren – …“ fehlen\"]"
+  ],
+  "zeit": "2026-12-09 00:19",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-nahkampf-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 28,
+  "befehl": "test/k3-nahkampf-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-nahkampf-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-nahkampf-welt",
+   "Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB",
+   "Probelauf Seite: {\"summe\":1883396089,\"treffer\":35,\"umgehauen\":6,\"schwer\":2,\"boersen\":4,\"genommen\":4,\"zurueck\":0,\"bar_s\":5000,\"bar_w\":28200,\"haushalt\":471800,\"waffen\":4} · Node: {\"summe\":1883396089,\"treffer\":35,\"umgehauen\":6,\"schwer\":2,\"boersen\":4,\"genommen\":4,\"zurueck\":0,\"bar_s\":5000,\"bar_w\":28200,\"haushalt\":471800,\"waffen\":4}",
+   "Sprungpunkte: Test: Nahkampf – Markt (Faust: wehren oder fliehen) [Proben (vor der Spielfassung)] · Test: Nahkampf – Kiosk (Schläger und Messer: umstoßen, umhauen, Geldbörse) [Proben (vor der Spielfassung)]",
+   "Markt, Faust: {\"d\":\"1.00\",\"luft\":1,\"treffer\":{\"nr\":68,\"id\":\"N0001\",\"leben\":92,\"max\":100,\"lage\":\"steht\",\"haltung\":\"wehrt\",\"kaempft\":true,\"reich_m\":1.5,\"boerse_pf\":0},\"spieler\":[100,92,84],\"meldung\":\"Faust trifft Läufer 68: 8 Punkte, Leben 92 – wehrt sich\"}",
+   "flieht: {\"haltung\":\"flieht\",\"d0\":\"1.0\",\"d1\":\"10.5\",\"leben_sp\":100}",
+   "Kiosk, Schläger: {\"versuche\":1,\"hand\":\"baseball\",\"inv\":[\"baseball\"],\"t1\":{\"nr\":158,\"id\":\"N0004\",\"leben\":19,\"max\":40,\"lage\":\"boden\",\"haltung\":\"flieht\",\"kaempft\":false,\"reich_m\":1.5,\"boerse_pf\":0},\"t2\":{\"nr\":158,\"id\":\"N0004\",\"leben\":0,\"max\":40,\"lage\":\"umgehauen\",\"haltung\":\"flieht\",\"kaempft\":false,\"reich_m\":1.5,\"boerse_pf\":9100},\"boerse\":[9100],\"auf\":[9100,\"Geldbörse aufgehoben: 91,00 DM (schwarz)\"],\"danach\":{\"nr\":158,\"id\":\"N0004\",\"leben\":30,\"max\":40,\"lage\":\"steht\",\"haltung\":\"flieht\",\"kaempft\":false,\"reich_m\":1.5,\"boerse_pf\":0}}",
+   "Messer: {\"stand\":{\"nr\":198,\"id\":\"N0005\",\"leben\":0,\"max\":100,\"lage\":\"schwer\",\"haltung\":\"flieht\",\"kaempft\":false,\"reich_m\":1.5,\"boerse_pf\":0},\"meldung\":\"10 Treffer · Messer trifft Läufer 198: 10 Punkte, Leben 0 – schwer verletzt, wird nach 60 s abgeholt · keine Geldbörse\",\"nach\":{\"nr\":198,\"id\":\"N0005\",\"leben\":0,\"max\":100,\"lage\":\"schwer\",\"haltung\":\"flieht\",\"kaempft\":false,\"reich_m\":1.5,\"boerse_pf\":0},\"treffer\":14}",
+   "Sperren, Inventar: {\"gew\":\"geht nicht: du sitzt in Gewahrsam\",\"auto\":\"geht nicht: nur zu Fuß\",\"hand\":[\"machete\",\"schlagring\",\"faust\"],\"heran\":\"1.00\",\"tot\":[\"faust\",[],\"geht nicht: du liegst im Krankenhaus\"]}",
+   "Zähler: {\"boerse_ohne_opfer\":0,\"liegt_bewegt\":0,\"leben_ausserhalb\":0} {\"negativ\":0,\"nicht_ganzzahl\":0,\"konto_schwarz\":0,\"schwarz_abweichung\":0,\"sauber_ohne_quelle\":0}",
+   "NAHKAMPF-WELT: FEHLER [\"Sprungpunkte „Test: Nahkampf – …“: 2 statt 2 in „Neu zum Testen“\"]"
+  ],
+  "zeit": "2026-12-09 00:20",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-nebenspur-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 25,
+  "befehl": "test/k3-nebenspur-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-nebenspur-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-nebenspur-welt",
+   "Datei: der-block-spiel-raster-stadt.html",
+   "Wallring-Knick, 9 Paare 12/4,4 m: Zusammenstöße mit Regel 0, ohne Regel 13 (5 Fälle) · je Versatz mit/ohne: -8: 0/0, -6: 0/2, -4: 0/2, -2: 0/3, 0: 0/3, 2: 0/3, 4: 0/0, 6: 0/0, 8: 0/0",
+   "B1F WELT: FEHLER [\"Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text\"]"
+  ],
+  "zeit": "2026-12-09 00:20",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-npc-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 28,
+  "befehl": "test/k3-npc-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-npc-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-npc-welt",
+   "Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB",
+   "Probelauf Seite: {\"summe\":3892611183,\"reaktionen\":44,\"zeugen\":5} · Node: 3892611183",
+   "Sprungpunkte: Test: Leute – Markt (Streit, Gefahr) [Getestet (Gamedesign 25.–27.11.)] · Test: Leute – Überfall mit Zeugen (Kiosk) [Getestet (Gamedesign 25.–27.11.)] · Test: Leute – Auto auf Leute zu [Getestet (Gamedesign 25.–27.11.)]",
+   "Markt: {\"streit\":{\"nah0\":11.2,\"ereignisse\":1,\"reaktionen\":2,\"wahr\":2,\"laeufer\":36,\"je\":{\"einmischen\":2}},\"flieh\":8,\"aktiv\":15,\"zettel\":\"Leute (Probe) (Platzhalter-Zettel; Kästchen: rot flieht/weicht aus, gelb gafft/schaut, blau ruft Polizei, orange mischt sich ein)gerade: 8 flieht, 6 schaut, 1 gafft · Läufer 36bisher: 10 Ereignisse, 22× wahrgenommen, 17 Reaktionen, 0× vor deinem Auto ausgewich\"}",
+   "Kästchen gezeichnet: 15",
+   "Kiosk: {\"m0\":\"Überfall: ok\",\"laden\":\"L099\",\"uhr\":\"14:39\",\"ueberfaelle\":1,\"zeugen\":3,\"art\":\"ueberfall_laden\",\"sahen\":3,\"melden\":1,\"zettel\":\"Leute (Probe) (Platzhalter-Zettel; Kästchen: rot flieht/weicht aus, gelb gafft/schaut, blau ruft Polizei, orange mischt sich ein)gerade: 2 flieht, 1 schaut, 1 ruft Polizei (will melden), 2 gafft · Läufer 36bisher: 16 Ereignisse, 37× wahrgenommen, 30 Reaktionen, 0× vor deinem Auto ausgewichen, 9 Panikletztes Verbrechen (ueberfall_laden): 3 Zeugen, 3 sahen es, 3 können dich beschreiben, 1 wollen mel\"}",
+   "NPC-WELT: FEHLER [\"Sprungpunkte „Test: Leute – …“ fehlen (3)\"]"
+  ],
+  "zeit": "2026-12-09 00:20",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-npc2-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 25,
+  "befehl": "test/k3-npc2-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-npc2-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-npc2-welt",
+   "Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB",
+   "Probelauf Seite: {\"summe\":3221303586,\"befoerdert\":17,\"plaudern\":4} · Node: 3221303586",
+   "Sprungpunkte: Test: Leute II – Markt (ansprechen, bedrohen, bestechen) [Getestet (Gamedesign 25.–27.11.)] · Test: Leute II – Benannte im Grün (15 Uhr) [Getestet (Gamedesign 25.–27.11.)]",
+   "Markt: {\"aus\":[\"Ansprechen: [abweisend] · jetzt Benannter N0001\",\"Bedrohen: gibt nach · jetzt Benannter N0002\",\"Bestechen 20 DM: lehnt ab · Schwelle 32,29 DM · jetzt Benannter N0003\"],\"befoerdert\":3,\"zettel\":\"Leute II (Probe) (Platzhalter; weißes Kästchen = Benannter, hellblau = plaudert oder steht bei dir)Gerücht hier (Altstadt): 0.0 von 1003 befördert · 4 Benannte sichtbar · 0 plaudern · 1 Auftritte bishernächster (1 m): N0003 (befördert: bestochen, Vorbild P0778, Plan ab Tag 1) · mag dich -10, kennt d\"}",
+   "Grün: {\"uhr\":\"15:15\",\"sicht\":1,\"erschienen\":1,\"benannte\":1,\"zettel\":\"Leute II (Probe) (Platzhalter; weißes Kästchen = Benannter, hellblau = plaudert oder steht bei dir)Gerücht hier (Bahnhofsviertel): 0.0 von 1003 befördert · 1 Benannte sichtbar · 2 plaudern · 2 Auftrit\"}",
+   "weiße Kästchen gezeichnet: 3",
+   "NPC2-WELT: FEHLER [\"Sprungpunkte „Test: Leute II – …“ fehlen (2)\"]"
+  ],
+  "zeit": "2026-12-09 00:21",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-oepnv-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 52,
+  "befehl": "test/k3-oepnv-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "Fahrplan L1: Seite U 25200 n 7 · Node (Daten der Seite) U 25200 n 7, größte Abweichung 0.000 · Node (volles Spurnetz) U 25200 n 7, Abweichung 1.05 Spielsekunden",
+   "Fahrplan L2: Seite U 18000 n 5 · Node (Daten der Seite) U 18000 n 5, größte Abweichung 0.000 · Node (volles Spurnetz) U 18000 n 5, Abweichung 0.43 Spielsekunden",
+   "Fahrplan L3: Seite U 25200 n 7 · Node (Daten der Seite) U 25200 n 7, größte Abweichung 0.000 · Node (volles Spurnetz) U 25200 n 7, Abweichung 0.69 Spielsekunden",
+   "Probelauf Seite: {\"summe\":3493183124,\"z\":{\"erschienen\":7,\"am_halt\":0,\"angekommen\":1,\"abgefahren\":1,\"verloren\":0,\"entfernt\":4,\"depot\":0,\"kein_platz\":0,\"scheine\":0,\"gehalten\":0,\"gehalten_s\":0}} · Node (Daten der Seite): 3493183124",
+   "Sprungpunkte: Test: Bus – Haltestelle am Markt (Linie 1) [Getestet (Gamedesign 25.–27.11.)] · Test: Bus – Bahnhof (Linien 2 und 3) [Getestet (Gamedesign 25.–27.11.)] · Test: Bus – Endhalt Platte West (Linie 2) [Getestet (Gamedesign 25.–27.11.)]",
+   "Test: Bus – Haltestelle am Markt (Linie 1): {\"halt\":\"L1-H04\",\"schein\":0,\"meldung\":\"L1#6 kommt – erscheint außer Sicht und fährt im Verkehr her\",\"zettel\":\"Haltestelle L1-H04 (Platzhalter; Linie 1 (Platzhalter), Richtung Ostvorstadt)Abfahrt laut Plan: 14:39 (in 80 s) · 15:39 (in 200 s) · 16:39 (in 320 s)Automat: ja\"}",
+   "Test: Bus – Haltestelle am Markt (Linie 1) – Bus: {\"erschienen\":{\"bus\":\"L1#6\",\"sichtbar\":false,\"m\":255},\"an\":52727,\"ab\":52967,\"gestanden_s\":8,\"gezeichnet\":1,\"zettel\":\"Haltestelle L1-H04 (Platzhalter; Linie 1 (Platzhalter), Richtung Ostvorstadt)Abfahrt laut Plan: 14:39 (in 2 s) · 15:39 (in 122 s) · 16:39 (in 242 s)L1#4: fährt, 21 m von hier, 11 s spätL1#6: steht an L1-H04, fährt 14:42,\"}",
+   "Test: Bus – Bahnhof (Linien 2 und 3): {\"halt\":\"L2-H03\",\"schein\":0,\"meldung\":\"L2#3 kommt – erscheint außer Sicht und fährt im Verkehr her\",\"zettel\":\"Haltestelle L2-H03 (Platzhalter; Linie 2 (Platzhalter), Richtung Tor des Werks)Abfahrt laut Plan: 14:22 (in 45 s) · 15:22 (in 165 s) · 16:22 (in 285 s)L2#4: fäh\"}",
+   "Test: Bus – Bahnhof (Linien 2 und 3) – Bus: {\"erschienen\":{\"bus\":\"L2#4\",\"sichtbar\":false,\"m\":235},\"an\":51714,\"ab\":51954,\"gestanden_s\":8,\"gezeichnet\":1,\"zettel\":\"Haltestelle L2-H03 (Platzhalter; Linie 2 (Platzhalter), Richtung Tor des Werks)Abfahrt laut Plan: 14:22 (in 1 s) · 15:22 (in 121 s) · 16:22 (in 241 s)L2#1: steht an L2-H06, fährt 14:25L2#3: fährt, 133 m von hier, 148 s s\"}",
+   "Test: Bus – Endhalt Platte West (Linie 2): {\"halt\":\"L2-H01\",\"schein\":0,\"meldung\":\"L2#4 kommt – erscheint außer Sicht und fährt im Verkehr her\",\"zettel\":\"Haltestelle L2-H01 (Platzhalter; Linie 2 (Platzhalter), Richtung Tor des Werks)Abfahrt laut Plan: 14:20 (in 40 s) · 15:20 (in 160 s) · 16:20 (in 280 s)Automat: \"}",
+   "Test: Bus – Endhalt Platte West (Linie 2) – Bus: {\"erschienen\":{\"bus\":\"L2#4\",\"sichtbar\":false,\"m\":231},\"an\":52128,\"ab\":52368,\"gestanden_s\":8,\"gezeichnet\":1,\"zettel\":\"Haltestelle L2-H01 (Platzhalter; Linie 2 (Platzhalter), Richtung Tor des Werks)Abfahrt laut Plan: 15:20 (in 102 s) · 16:20 (in 222 s) · 17:20 (in 342 s)L2#4: steht an L2-H01, fährt 14:32, 160 s spätAutomat: ja · Fahrsche\"}",
+   "OEPNV-WELT: FEHLER [\"Sprungpunkte „Test: Bus – …“ fehlen\",\"Test: Bus – Haltestelle am Markt (Linie 1): Fahrschein nicht gekauft: L1#6 kommt – erscheint außer Sicht und fährt im Verkehr her\",\"Test: Bus – Bahnhof (Linien 2 und 3): Fahrschein nicht gekauft: L2#3 kommt – erscheint außer Sicht und fährt im Verkehr her\",\"Test: Bus – Endhalt Platte West (Linie 2): Fahrschein nicht gekauft: L2#4 kommt – erscheint außer Sicht und fährt im Verkehr her\"]"
+  ],
+  "zeit": "2026-12-09 00:21",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-polizei-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 27,
+  "befehl": "test/k3-polizei-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-polizei-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-polizei-welt",
+   "Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB",
+   "Probelauf Seite: {\"summe\":1928996978,\"meldungen\":1,\"stufe\":1,\"melder\":0} · Node: {\"summe\":1928996978,\"meldungen\":1,\"stufe\":1,\"melder\":0}",
+   "Sprungpunkte: Test: Polizei – Überfall am Kiosk (Zeugen melden) [Getestet (Gamedesign 25.–27.11.)] · Test: Polizei – Telefonzelle am Markt [Getestet (Gamedesign 25.–27.11.)] · Test: Polizei – Wache [Getestet (Gamedesign 25.–27.11.)]",
+   "Kiosk: {\"meldungen\":[\"laden\"],\"stufe\":1,\"einsatz\":1,\"melder\":0,\"zettel\":\"Polizei (Probe) (Platzhalter; Marken auf der Fahrbahn: blau Streife, rot Sperre, schwarz SEK; türkis über dem Kopf: Melder; graue Säulen: Telefonzellen)Fahndung Stufe 1 (3 Punkte) · letzter bekannter Ort 85 m von dir (14:00) · Beschreibung: k0 (passt auf dich)\"}",
+   "Marken gezeichnet: [1,3,\"S1 hält 6 m von dir\"]",
+   "Zelle: {\"war\":true,\"meldung\":[\"zeuge\"],\"uhr\":\"14:42\"}",
+   "POLIZEI-WELT: FEHLER [\"Sprungpunkte „Test: Polizei – …“ fehlen (3)\"]"
+  ],
+  "zeit": "2026-12-09 00:21",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-polizei2-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 25,
+  "befehl": "test/k3-polizei2-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-polizei2-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-polizei2-welt",
+   "Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB",
+   "Probelauf Seite: {\"summe\":3197425063,\"festnahme\":1,\"kaution\":50000,\"stufe_danach\":0,\"eingezogen\":3} · Node: {\"summe\":3197425063,\"festnahme\":1,\"kaution\":50000,\"stufe_danach\":0,\"eingezogen\":3}",
+   "Sprungpunkte: Test: Polizei II – Kleidungsladen [Getestet (Gamedesign 25.–27.11.)] · Test: Polizei II – Lackierer [Getestet (Gamedesign 25.–27.11.)] · Test: Polizei II – Unterschlupf (Markt) [Getestet (Gamedesign 25.–27.11.)] · Test: Polizei II – Wache (Uniform, Gewahrsam) [Getestet (Gamedesign 25.–27.11.)] · Test: Polizei II – Festnahme (Streife kommt) [Getestet (Gamedesign 25.–27.11.)]",
+   "Festnahme: {\"zugriff\":true,\"gewahrsam\":true,\"eingezogen\":{\"waffen\":1,\"liste\":[\"platzhalter\"],\"ware\":0,\"uniform\":false,\"ausruestung\":{\"getragen\":[],\"tasche\":false}},\"an_wache\":0,\"stufe\":0,\"zettel\":\"Polizei II (Probe) (Platzhalter)Du: zu Fuß, Kleidung k0In Gewahrsam an der Wache · Kaution 500 DM · sonst frei Tag 1, 08:00Inventar (Platzhalter): 0 Waffen, 0 Ware · Kleidungsladen bis 8 m, Lackierer \"}",
+   "Sitzen: {\"frei\":true,\"uhr\":\"08:00\",\"meldung\":\"frei (gesessen)\"}",
+   "Unterschlupf: {\"a\":{\"ok\":true,\"id\":\"S1\",\"verbrannt\":false},\"drin\":true,\"raus\":true}",
+   "Lackierer: {\"a\":{\"ok\":true,\"werkstatt\":\"L341\",\"bis\":124206,\"verbrannt\":false},\"f0\":1,\"f1\":6,\"drin\":false}",
+   "POLIZEI2-WELT: FEHLER [\"Sprungpunkte „Test: Polizei II – …“: 5 statt 5\",\"Festnahme: {\\\"zugriff\\\":true,\\\"gewahrsam\\\":true,\\\"eingezogen\\\":{\\\"waffen\\\":1,\\\"liste\\\":[\\\"platzhalter\\\"],\\\"ware\\\":0,\\\"uniform\\\":false,\\\"ausruestung\\\":{\\\"getragen\\\":[],\\\"tasche\\\":false}},\\\"an_wache\\\":0,\\\"stufe\\\":0,\\\"zettel\\\":\\\"Polizei II (Probe) (Platzhalter)Du: zu Fuß, Kleidung k0In Gewahrsam an der Wache · Kaution 500 DM · sonst frei Tag 1, 08:00Inventar (Platzhalter): 0 Waffen, 0 Ware · Kleidungsladen bis 8 m, Lackierer \\\"}\"]"
+  ],
+  "zeit": "2026-12-09 00:21",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-polizeiwagen-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 13,
+  "befehl": "test/k3-polizeiwagen-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-polizeiwagen-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-polizeiwagen-welt",
+   "Datei: der-block-spiel-raster-stadt.html",
+   "B5 WELT: FEHLER [\"Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Streife im Verkehr (Bahnhof)\",\"Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Polizei kommt zum Unfall (Markt)\",\"Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Festnahme mit Streifenwagen\"]"
+  ],
+  "zeit": "2026-12-09 00:21",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-raster-welt": {
+  "art": "welt",
+  "rc": 0,
+  "dauer": 18,
+  "befehl": "test/k3-raster-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "R1 ok",
+   "R2 ok",
+   "R3 ok",
+   "R4 ok",
+   "R5 ok",
+   "R6 ok",
+   "R7 –  (nicht geprüft)",
+   "R9 ok",
+   "R10 ok",
+   "R11 ok",
+   "R12 ok",
+   "R13 ok"
+  ],
+  "zeit": "2026-12-09 00:22",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-rennen-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 26,
+  "befehl": "test/k3-rennen-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-rennen-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-rennen-welt",
+   "Datei: der-block-spiel-raster-stadt.html",
+   "  „Rennen starten“: Runde über 1519 m – Einsatz 500 DM · Phase count → fahrt · nach 8 s Gegner bei 44.1 / 39.3 / 34.5 m · 28 Tore, 100 Fans · Einsatz 500 DM",
+   "  abgefahren: Runde über 1519 m – Einsatz 500 DM · {\"gewonnen\":true,\"platz\":1,\"grund\":\"ziel\",\"t\":43.13333333333345,\"dm\":1000} · Bargeld +1000 DM · Sperre danach 0",
+   "  Probelauf: Seite 4116489922 (1519 m, Gegner 72.8/68.9/64.9), Node 4116489922 (1519 m, Gegner 72.8/68.9/64.9)",
+   "B9 WELT: FEHLER [\"Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text\"]"
+  ],
+  "zeit": "2026-12-09 00:22",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-schaden-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 14,
+  "befehl": "test/k3-schaden-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-schaden-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-schaden-welt",
+   "Datei: der-block-spiel-raster-stadt.html",
+   "B7 WELT: FEHLER [\"Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Unfall und Schaden (Bahnhof)\",\"Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Werkstatt (Reparatur)\"]"
+  ],
+  "zeit": "2026-12-09 00:22",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-schuss-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 23,
+  "befehl": "test/k3-schuss-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-schuss-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-schuss-welt",
+   "Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB",
+   "Probelauf Seite: {\"summe\":4024017353,\"schuesse\":17,\"treffer\":17,\"tot\":7,\"abgeholt\":7,\"gekauft\":7,\"bar\":410000,\"boersen\":3,\"leute\":0} · Node: {\"summe\":4024017353,\"schuesse\":17,\"treffer\":17,\"tot\":7,\"abgeholt\":7,\"gekauft\":7,\"bar\":410000,\"boersen\":3,\"leute\":0}",
+   "Sprungpunkte: Test: Schusswaffen – Hafenkneipe (kaufen, Munition) [Proben (vor der Spielfassung)] · Test: Schusswaffen – Markt (schießen, Schrot nach Abstand, tot) [Proben (vor der Spielfassung)]",
+   "Hafenkneipe: {\"zu\":\"geht nicht: der Laden hat zu\",\"kauf\":\"Pistole gekauft für 400,00 DM bei L007, mit einer Packung (50 Schuss)\",\"bar\":[105000,65000,60500],\"mun\":[{\"mag\":12,\"vorrat\":38},{\"mag\":12,\"vorrat\":88}]}",
+   "Markt: {\"schuss\":\"Schrotflinte trifft Läufer 32 (5,0 m): 100 Punkte, Leben 0 – tot, wird nach 60 s abgeholt · Geldbörse fällt: 45,00 DM · Magazin 5, Vorrat 44\",\"stand\":{\"nr\":32,\"id\":\"N0001\",\"leben\":0,\"max\":100,\"lage\":\"tot\",\"haltung\":\"flieht\",\"kaempft\":false,\"reich_m\":5,\"boerse_pf\":4500},\"liegt\":{\"da\":true,\"lage\":\"tot\",\"weg\":0},\"abgeholt\":false,\"fern\":\"Schrotflinte: Schuss ins Leere (niemand bis 15 m im Zielkegel ohne Wand) · Magazin 4, Vorrat 44\",\"leer\":{\"mag\":0,\"vorrat\":188},\"voll\":{\"mag\":12,\"vorrat\":176},\"faust\":{\"meldung\":\"geht nicht: Schusswaffe in der Hand – erst „Waffe weg (Faust)“\",\"schlaege\":0}}",
+   "Sperren: {\"gew\":\"geht nicht: du sitzt in Gewahrsam\",\"auto\":\"geht nicht: nur zu Fuß\"}",
+   "Zähler: {\"s\":{\"magazin_ausserhalb\":0,\"munition_ohne_waffe\":0,\"munition_krumm\":0,\"hand_ohne_waffe\":0},\"k\":{\"boerse_ohne_opfer\":0,\"liegt_bewegt\":0,\"leben_ausserhalb\":0},\"g\":{\"negativ\":0,\"nicht_ganzzahl\":0,\"konto_schwarz\":0,\"schwarz_abweichung\":0,\"sauber_ohne_quelle\":0}}",
+   "SCHUSS-WELT: FEHLER [\"Sprungpunkte „Test: Schusswaffen – …“: 2 statt 2 in „Neu zum Testen“\"]"
+  ],
+  "zeit": "2026-12-09 00:22",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-spiel-ui-welt": {
+  "art": "welt",
+  "rc": 0,
+  "dauer": 40,
+  "befehl": "test/k3-spiel-ui-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-spiel-ui-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-spiel-ui-welt",
+   "UI0 ok",
+   "UI1 ok",
+   "UI2 ok",
+   "UI3 ok",
+   "UI4 ok",
+   "UI5 ok",
+   "UI5b ok",
+   "UI6 ok",
+   "UI7 ok"
+  ],
+  "zeit": "2026-12-09 00:23",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-spielfassung-welt": {
+  "art": "welt",
+  "rc": 0,
+  "dauer": 92,
+  "befehl": "test/k3-spielfassung-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-spielfassung-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-spielfassung-welt",
+   "SF0 ok",
+   "SF1 ok",
+   "SF2 ok",
+   "SF3 ok",
+   "SF4 ok",
+   "SF5 ok",
+   "SF6 ok",
+   "SF7 ok",
+   "SF8 ok"
+  ],
+  "zeit": "2026-12-09 00:24",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-strassenbahn-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 46,
+  "befehl": "test/k3-strassenbahn-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "Probelauf Seite: {\"summe\":3415945230,\"ein\":true,\"vor\":{\"ok\":true,\"halt\":\"T1-H05\",\"t\":143041,\"abschnitte\":3}} · Node (Daten der Seite): 3415945230 {\"ok\":true,\"halt\":\"T1-H05\",\"t\":143041,\"abschnitte\":3}",
+   "Sprungpunkte: Test: Straßenbahn – Nordtor (Endstelle Süd) [Getestet (Gamedesign 25.–27.11.)] · Test: Straßenbahn – Bahnhof [Getestet (Gamedesign 25.–27.11.)] · Test: Straßenbahn – Endstelle Nord (Gleiswechsel) [Getestet (Gamedesign 25.–27.11.)]",
+   "Test: Straßenbahn – Nordtor (Endstelle Süd) – Bahn: {\"halt\":\"T1-H01\",\"bus\":\"T1#6\",\"t\":51554,\"gez\":1}",
+   "  einsteigen: eingestiegen in T1#6 – Schein gekauft",
+   "  Fahrt: {\"max_d\":0,\"weg\":192.61401599492478,\"an\":\"T1-H02\",\"neben\":0,\"gez\":2}",
+   "  aussteigen: ausgestiegen an T1-H02 {\"d\":1.5,\"drin\":false}",
+   "Test: Straßenbahn – Bahnhof – Bahn: {\"halt\":\"T1-H02\",\"bus\":\"T1#5\",\"t\":51055,\"gez\":1}",
+   "  einsteigen: eingestiegen in T1#5 – Schein gekauft",
+   "  vorspulen: vorgespult bis T1-H05, 15:14 {\"t\":54904,\"d\":1.5,\"drin\":false,\"rest\":0,\"autos\":2} Uhr +64 Spielmin",
+   "Test: Straßenbahn – Endstelle Nord (Gleiswechsel) – Bahn an der Ankunft: {\"halt\":\"T1-H05\",\"bus\":\"T1#1\",\"t\":51434,\"gez\":1}",
+   "  Gleiswechsel: {\"auf\":{\"t\":51674,\"seg\":\"S143_0\",\"d\":38.1},\"mehr\":0,\"t\":51674} nach 8.0 s",
+   "STRASSENBAHN-WELT: FEHLER [\"Sprungpunkte „Test: Straßenbahn – …“ fehlen\"]"
+  ],
+  "zeit": "2026-12-09 00:23",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-szenen-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 18,
+  "befehl": "test/k3-szenen-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-szenen-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-szenen-welt",
+   "Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB",
+   "Sprungpunkte: Test: Szenen – Markt (Prügelei und Raub unter Leuten) [Proben (vor der Spielfassung)] · Test: Szenen – Meile (dazwischengehen) [Proben (vor der Spielfassung)]",
+   "Markt: {\"abstand\":1.9995041461678391,\"m1\":\"Prügelei beginnt zwischen Läufer 38 und 39\",\"laeuft\":true,\"stehen\":true,\"ende\":true,\"flieht\":1,\"m2\":\"Handtaschenraub beginnt: Läufer 38 reißt Läufer 39 die Tasche weg\",\"raub_flieht\":2,\"abstand6\":5.998512438503291,\"m3\":\"Handtaschenraub beginnt: Läufer 38 rennt auf Läufer 39 zu (reißt bis 2 m die Tasche weg, nach 15 s entwischt)\",\"renn\":3.5,\"anlauf_s\":1.0666666666666667,\"anlauf_ende\":\"raub\",\"zettel\":\"Szenen (Probe) (Platzhalter)Gerade keine Szene · nächste in 119 sBisher: 1 Prügeleien, 2 Raub-Anläufe (2 vollendet, 0 entwischt), gestört 0, ohne Paar 0Handtaschenraub beginnt: Läufer 38 rennt auf Läufer 39 zu (reißt bis 2 m die Tasche weg, nach 15 s entwischt)\",\"aus\":\"none\",\"an\":\"block\",\"pr\":{\"szene_ohne_laeufer\":0,\"szene_zu_lang\":0,\"boerse_ohne_opfer\":0,\"liegt_bewegt\":0,\"leben_ausserhalb\":0}}",
+   "SZENEN-WELT: FEHLER [\"Sprungpunkte „Test: Szenen – …“: 2 statt 2 in „Neu zum Testen“\"]"
+  ],
+  "zeit": "2026-12-09 00:24",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-taxi-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 41,
+  "befehl": "test/k3-taxi-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "Probelauf Seite: {\"summe\":2040554957,\"ein\":true,\"los\":true,\"vor\":true,\"pf\":560} · Node (Daten der Seite): 2040554957 560",
+   "Sprungpunkte: Test: Taxi – Stand am Bahnhof [Getestet (Gamedesign 25.–27.11.)] · Test: Taxi – Telefonzelle (Taxi rufen) [Getestet (Gamedesign 25.–27.11.)] · Test: Taxi – Straßenrand (winken) [Getestet (Gamedesign 25.–27.11.)]",
+   "Stand: {\"n\":4,\"d\":2}",
+   "  einsteigen: eingestiegen in T1 – Ziel wählen",
+   "  losfahren: fährt nach Bahnhofsviertel",
+   "  Fahrt 25 s: {\"max_d\":0,\"weg\":222.60597130834617,\"drin\":true,\"zaehler\":222.61996590656054}",
+   "  vorspulen: vorgespult bis 15:04 – 4,70 DM {\"t\":54315,\"drin\":false,\"bar\":4530,\"taxi_m\":2.0000000000000866,\"offen\":0,\"pz\":{\"marke_falsch\":0,\"fahrt_ohne_taxi\":0}} Uhr +52 Spielmin, bezahlt 4.7 DM",
+   "  rufen: Zentrale angerufen von Zelle 4506 – ein Taxi wird geschickt",
+   "  gerufenes Taxi: {\"s\":72.4,\"d\":15.505160431288736,\"x\":1143.3,\"y\":908.2}",
+   "   eingestiegen in T6 – Ziel wählen / ausgestiegen – nichts",
+   "  winken: geht nicht: kein_taxi · freie Taxis mit Schild: 1",
+   "TAXI-WELT: FEHLER [\"Sprungpunkte „Test: Taxi – …“ fehlen\"]"
+  ],
+  "zeit": "2026-12-09 00:24",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-ui-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 33,
+  "befehl": "test/k3-ui-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-ui-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-ui-welt",
+   "1280×720: H-Menü passt true, Knopf-Blöcke 44/44 im Fenster, im H-Menü geblieben 3/3",
+   "1280×720: Zettel sichtbar 1 (Motor 9, Probe 48), Überlappungen 0",
+   "1280×720: Reiter 63, Probe-Zettel im Fenster 48 von 48, sichtbar im Fenster 0, Reiterwechsel true, Taste U {\"breit0\":0,\"breit1\":36,\"breit2\":0,\"inhaltZu\":1}, Zonen true (Lage true), im Fenster liegende Zonen [], Motor verdeckt []",
+   "1280×720: Knopf {\"da\":true,\"knopf\":true,\"imFenster\":true,\"meldung\":\"Schaden: jetzt 70 %\"}",
+   "1920×1080: H-Menü passt true, Knopf-Blöcke 44/44 im Fenster, im H-Menü geblieben 3/3",
+   "1920×1080: Zettel sichtbar 1 (Motor 9, Probe 48), Überlappungen 0",
+   "1920×1080: Reiter 63, Probe-Zettel im Fenster 48 von 48, sichtbar im Fenster 0, Reiterwechsel true, Taste U {\"breit0\":0,\"breit1\":36,\"breit2\":0,\"inhaltZu\":1}, Zonen true (Lage true), im Fenster liegende Zonen [], Motor verdeckt []",
+   "1920×1080: Knopf {\"da\":true,\"knopf\":true,\"imFenster\":true,\"meldung\":\"Schaden: jetzt 70 %\"}",
+   "UI-WELT: FEHLER [\"U3 1280×720: sichtbar 0, Wechsel true\",\"U6 1280×720: {\\\"breit0\\\":0,\\\"breit1\\\":36,\\\"breit2\\\":0,\\\"inhaltZu\\\":1}\",\"U3 1920×1080: sichtbar 0, Wechsel true\",\"U6 1920×1080: {\\\"breit0\\\":0,\\\"breit1\\\":36,\\\"breit2\\\":0,\\\"inhaltZu\\\":1}\"]"
+  ],
+  "zeit": "2026-12-09 00:24",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-verkehr-b1-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 26,
+  "befehl": "test/k3-verkehr-b1-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-verkehr-b1-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-verkehr-b1-welt",
+   "Datei: der-block-spiel-raster-stadt.html",
+   "Am Sprungpunkt 240 s gerechnet (Runde 7215, Uhr 10:00): 75 Wagen der Blase erzeugt, 60 entfernt, im Blick erschienen 0, verschwunden 0, Zusammenstöße 0, Autos jetzt 20",
+   "B1 WELT: FEHLER [\"Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text\",\"Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Bus biegt ab, Gegenverkehr wartet aufs Heck (behoben)\",\"Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Bus an der Ampel neben dem Nachbarbogen (behoben)\",\"Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Bus und Rechtsabbieger nebeneinander, wer länger wartet, fährt (behoben)\",\"Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Parkverbot am Knick, Lkw streift nicht (behoben)\"]"
+  ],
+  "zeit": "2026-12-09 00:25",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-verkehrsleute-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 13,
+  "befehl": "test/k3-verkehrsleute-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-verkehrsleute-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-verkehrsleute-welt",
+   "Datei: der-block-spiel-raster-stadt.html",
+   "B4 WELT: FEHLER [\"Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Leute reagieren auf dein Auto (Markt)\",\"Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Unfall am Markt (Knopf)\",\"Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Hupen an der Ampel (Bahnhof)\"]"
+  ],
+  "zeit": "2026-12-09 00:25",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-vorfuehrung-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 555,
+  "befehl": "test/k3-vorfuehrung-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "  ✔ taxi_stand (19 s Welt, 8 s) – {\"TX.fahrten\":1,\"TX.vorgespult\":1} · Ziel wählen / fährt nach Altstadt / vorgespult bis 13:28 – 5,00 DM",
+   "  ✔ taxi_ruf (49 s Welt, 18 s) – {\"TX.gekommen\":1} · Zentrale angerufen von Zelle 4506 – ein Taxi wird geschickt / Taxi gekommen",
+   "  ✔ taxi_wink (83 s Welt, 52 s) – {\"TX.gewunken\":1} · Taxi winken (freies Taxi in Sicht, bis 120 m) / Taxi winken (freies Taxi in Sicht, bis 120 m) / gewunken – Taxi hält am Platz B888 (160 m Weg)",
+   "  ✔ bahn (31 s Welt, 11 s) – {\"MT.vorgespult\":1} · Bahn steht am Halt / eingestiegen in T1#2 – Schein entwertet / vorgespult bis T1-H05, 11:32",
+   "  ✔ gleiswechsel (84 s Welt, 24 s) – {\"S.wechsel\":2} · T1#3 kommt – erscheint außer Sicht und fährt auf dem Gleis her / Bahn wechselt das Gleis",
+   "  ✔ messwerte (13 s Welt, 5 s) – {\"messen_an\":1} · Messwerte zeigen",
+   "  ○ spurwechsel (3 s Welt, 2 s) – nicht gemessen (selbst ansehen)",
+   "Gegenprobe (falscher Knopf, falscher Sprungpunkt): GRÜN – Prüfung zu schwach {\"v1\":2,\"v2\":2,\"fehler\":[\"Knopf fehlt: Gibt es nicht (Gegenprobe)\"]}",
+   "Gegenprobe (Station ohne ihre Handlung): rot – richtig (Überfälle +0)",
+   "Gegenprobe Hauptspieldatei: Vorführung fehlt – richtig",
+   "ERGEBNIS: 27 von 29 gemessenen Stationen (dazu nicht gemessen: ausweichen, spurwechsel)",
+   "VORFUEHRUNG: fehlende Verweise: lieferung: Sprungpunkt Test: Lieferung – Lkw (getraenke) | lieferung: Fehler: Sprungpunkt fehlt: Test: Lieferung – Lkw (getraenke), nicht am Ort der Station | unterschlupf: Fall leer: nicht eingetreten: Streife ist am letzten Ort angekommen und sucht, stufe_nach = 1 statt 0 | Gegenprobe blieb grün"
+  ],
+  "zeit": "2026-12-09 00:34",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-wagen-heil-welt": {
+  "art": "welt",
+  "rc": 0,
+  "dauer": 14,
+  "befehl": "test/k3-wagen-heil-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-wagen-heil-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-wagen-heil-welt",
+   "H1: Schaden: jetzt 0 %, fährt 0.00 m",
+   "H2: Wagen heil: 100 %, fährt 7.99 m",
+   "H3: Schaden: jetzt 0 %, fährt 0.00 m",
+   "WAGEN-HEIL: ok"
+  ],
+  "zeit": "2026-12-09 00:25",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-wagentypen-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 14,
+  "befehl": "test/k3-wagentypen-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-wagentypen-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-wagentypen-welt",
+   "Datei: der-block-spiel-raster-stadt.html",
+   "B2 WELT: FEHLER [\"Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Wagentypen Hafen (Tag)\",\"Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Wagentypen Meile (Nacht)\"]"
+  ],
+  "zeit": "2026-12-09 00:25",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-wirtschaft-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 25,
+  "befehl": "test/k3-wirtschaft-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-wirtschaft-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-wirtschaft-welt",
+   "Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB",
+   "Probelauf Seite: {\"summe\":2259499317,\"tage\":7,\"fehler\":0} · Node: 2259499317",
+   "Daten gleich wie wirtschaft.json: 476 / 3371 / 2456 / 81854",
+   "Sprungpunkte: Test: Wirtschaft – Kiosk [Getestet (Gamedesign 25.–27.11.)] · Test: Wirtschaft – Supermarkt [Getestet (Gamedesign 25.–27.11.)] · Test: Wirtschaft – Kneipe [Getestet (Gamedesign 25.–27.11.)]",
+   "Test: Wirtschaft – Kiosk: {\"laden\":\"L310\",\"art\":\"kiosk\",\"zettel\":\"Kiosk Halbe Stunde (kiosk · Platzhalter-Zettel)offen · Kasse 19.800,00 DM · Umsatz bisher 0,00 DMSchachtel Zigaretten: 5,00 DM · Lager 1737 / Soll 1737Zeitung: \"}",
+   "Test: Wirtschaft – Supermarkt: {\"laden\":\"L350\",\"art\":\"supermarkt\",\"zettel\":\"[Supermarkt 8] (supermarkt, Kette · Platzhalter-Zettel)offen · Kasse 65.000,00 DM · Umsatz bisher 0,00 DMWarenkorb (Platzhalter-Einheit): 10,00 DM · Lager 9011 \"}",
+   "Test: Wirtschaft – Kneipe: {\"laden\":\"L302\",\"art\":\"kneipe\",\"zettel\":\"Bierquelle Ost (kneipe · Platzhalter-Zettel)offen · Kasse 19.800,00 DM · Umsatz bisher 0,00 DMBier 0,5 l: 3,80 DM · Lager 1703 / Soll 1703Korn 2 cl: 2,00 DM · L\"}",
+   "Mangel und Lieferung: {\"laden\":\"L302\",\"p0\":380,\"p1\":494,\"bestand\":1248,\"soll\":1449,\"geliefert\":2,\"pruefe\":{\"markt_abweichung\":0,\"lager_negativ\":0},\"geld\":{\"negativ\":0,\"nicht_ganzzahl\":0,\"konto_schwarz\":0,\"schwarz_abweichung\":0,\"sauber_ohne_quelle\":0}}",
+   "WIRTSCHAFT-WELT: FEHLER [\"Sprungpunkte „Test: Wirtschaft – …“ fehlen\"]"
+  ],
+  "zeit": "2026-12-09 00:26",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-wurf-welt": {
+  "art": "welt",
+  "rc": 1,
+  "dauer": 20,
+  "befehl": "test/k3-wurf-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-wurf-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-wurf-welt",
+   "Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB",
+   "Sprungpunkte: Test: Wurfwaffen – Späti an der Meile (Pfandflaschen kaufen und werfen) [Proben (vor der Spielfassung)] · Test: Wurfwaffen – Hafenkneipe (Molli und Granate) [Proben (vor der Spielfassung)]",
+   "Späti: {\"zum\":\"du stehst vor L127 (spaeti, Hafenvorstadt mit der Meile)\",\"geld\":\"du stehst vor L127 (spaeti, Hafenvorstadt mit der Meile)\",\"kauf\":\"Pfandflasche gekauft für 1,50 DM bei L127 – jetzt 1 Stück\",\"kasse\":[[\"kasse:L127\",150]],\"stueck\":1,\"wahl\":\"Pfandflasche in der Hand\",\"schlag\":{\"ok\":false,\"grund\":\"schusswaffe\"},\"hin\":\"Läufer 42 steht 10 m vor dir\",\"ziel\":42,\"leben0\":100,\"wurf\":\"Pfandflasche geworfen auf Läufer 42 – landet in 9,5 m nach 0,6 s · noch 0 Stück\",\"leben1\":80,\"zettel\":\"Wurfwaffen (Probe) (Platzhalter)Dabei: Pfandflasche 0 · Molli 0 · Granate 0Keine Wurfwaffe in der HandNächster Laden L127 (spaeti): 2 m · offenBargeld 248,50 DM · Würfe 1 · Treffer 1 · Explosionen 0 · Feuer 0 · Gewicht 0 kgPfandflasche geworfen auf Läufer 42 – landet in 9,5 m nach 0,6 s · noch 0 Stück\",\"aus\":\"none\",\"an\":\"block\",\"faust\":\"Faust\",\"hand\":null,\"pr\":{\"stueck_ausserhalb\":0,\"stueck_krumm\":0,\"stueck_o",
+   "Hafenkneipe: {\"zum\":\"du stehst vor L007 (hafenkneipe, Stadthafen)\",\"kauf\":\"Granate gekauft für 150,00 DM bei L007 – jetzt 1 Stück\",\"g0\":0.6,\"ent\":\"je 4 Pfandflaschen, Mollis, Granaten im Inventar (Entwickler, ohne Geld)\",\"g1\":10.2,\"wahl\":\"Granate in der Hand\",\"hin\":\"Läufer 43 steht 10 m vor dir\",\"ziel\":43,\"wurf\":\"Granate geworfen auf Läufer 43 – landet in 10 m nach 0,7 s, zündet 3 s nach dem Wurf · noch 4 Stück\",\"vor\":100,\"ex0\":0,\"nach\":\"tot\",\"ex1\":1,\"ev\":[\"wurf\",\"schuss_treffer\",\"person_tot\",\"geldboerse_faellt\",\"schuss\",\"explosion\",\"toetung\",\"schuesse\"],\"wm\":\"Molli in der Hand\",\"w2\":\"Molli geworfen ohne Ziel – landet in 9,5 m nach 0,6 s · noch 3 Stück\",\"feuer\":1,\"feuer2\":0,\"probe\":\"{\\\"summe\\\":488525135,\\\"wuerfe\\\":4,\\\"treffer\\\":10,\\\"explosionen\\\":1,\\\"feuer\\\":1,\\\"tot\\\":1,\\\"gekauft\\\":6,\\\"bar\\\":73700,\\\"flug\\\":0}\",\"pr\":{\"stueck_ausserhalb\":0,\"stueck_krumm\":0,\"stueck_ohne_besitz\":0,\"besitz_ohne_stueck\":0,",
+   "WURF-WELT: FEHLER",
+   "  Sprungpunkte „Test: Wurfwaffen – …“: 2 statt 2 in „Neu zum Testen“"
+  ],
+  "zeit": "2026-12-09 00:26",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-zeitlupe-welt": {
+  "art": "welt",
+  "rc": 0,
+  "dauer": 13,
+  "befehl": "test/k3-zeitlupe-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "$ node /home/user/theblock/test/k3-zeitlupe-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html",
+   "# Ordner /tmp/pruefstand-mh/welt/k3-zeitlupe-welt",
+   "Z1 Zeitfaktor nach 0,25 s 50 %, Spielzeit Mitte 50 % (Soll 47–53)",
+   "Z2 nach 3,25 s 100 % (Soll ≥ 98), größter Sprung je Bild 0.08 (Soll ≤ 0,2)",
+   "Z3 Anzeige während true, danach aus",
+   "Z4 Druck 1 s nach dem Ende: Spielzeit bis 100 % (Soll 100, Pause); 3,6 s nach dem Ende: bis 50 % (Soll Zeitlupe)",
+   "Z5 Druck bei 20 km/h: Spielzeit bis 100 % (Soll 100); zu Fuß: Faktor bis 100 % (Soll 100)",
+   "Seitenfehler: keine",
+   "ZEITLUPE: ok"
+  ],
+  "zeit": "2026-12-09 00:26",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ },
+ "welt:k3-zugang-welt": {
+  "art": "welt",
+  "rc": 0,
+  "dauer": 193,
+  "befehl": "test/k3-zugang-welt.cjs dist/der-block-spiel-raster-stadt.html",
+  "ende": [
+   "C1 Rasen bei 1849,132: Streuung 19.1",
+   "C1 Flächen mit Bild im Bereich: 9657, ohne: 0",
+   "C2 Himmel oben Tag 150.9,153.3,157.1 · Nacht 34.9,36,44.9",
+   "C3 Läden mit Tür: 444 · vor dem Kiosk sichtbar: 1 Marken",
+   "C4 Ladentüren im Bereich: 444, Türbilder: 28",
+   "C5 Türen geprüft: 20 von 20",
+   "C1 ok",
+   "C2 ok",
+   "C3 ok",
+   "C4 ok",
+   "C5 ok",
+   "Seite ok"
+  ],
+  "zeit": "2026-12-09 00:29",
+  "datei": "dist/der-block-spiel-raster-stadt.html",
+  "sha1": "bc77197243d4"
+ }
+}

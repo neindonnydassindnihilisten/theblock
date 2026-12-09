@@ -10,6 +10,7 @@
 // Jede Station misst die Wirkung ihrer Handlung und einen Gegenwert; „nicht eingetreten“ ist rot (F80).
 // Aufruf aus einem Arbeitsordner: node /home/claude/theblock/test/k3-leben-welt.cjs [datei]
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
+const GR = require('./k3-gruppe.cjs').art(process.argv.slice(2).find(a => a.endsWith('.html')) || '');   // M0: Gruppen-Erwartung (Probe der Spur oder Hauptfassung), test/k3-gruppe.cjs
 const ROOT = path.join(__dirname, '..');
 // Sollwerte aus dem Bauzettel, Abschnitt 4 (eigene Tabelle des Tests, F66)
 const SOLL = { behandlung_pf: 12000, verband_pf: 1200, verband_plus: 25, essen_plus: 10, tempo_verletzt: 0.75, liegen_s: 0.7, krankenhaus_s: 6 * 3600, laden_m: 8,
@@ -53,12 +54,12 @@ const SOLL = { behandlung_pf: 12000, verband_pf: 1200, verband_plus: 25, essen_p
       const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k, o.x, o.z]));
       const neu = t.filter(o => o[2] === 'Neu zum Testen'), lb = t.filter(o => o[1].startsWith('Test: Leben – '));
       console.log('Sprungpunkte:', lb.map(x => x[1] + ' [' + x[2] + ']').join(' · '));
-      if (lb.length !== 3 || lb.some(x => x[2] !== 'Neu zum Testen')) f.push('Sprungpunkte „Test: Leben – …“: ' + lb.length + ' statt 3 in „Neu zum Testen“');
+      if (lb.length !== 3 || lb.some(x => !GR.gruppeOk(x[2]))) f.push('Sprungpunkte „Test: Leben – …“: ' + lb.length + ' statt 3 in „Neu zum Testen“');
       // seit Lauf 3 (28.11.2026, Paket C2) stehen dort auch die Sprungpunkte der weiteren Pakete der Spur C (dieselbe Probe-Spieldatei); sonst nichts
       // dazu seit Lauf 4 (29.11.2026) Schusswaffen (C3), Reaktionen (C4), Crews (C5), Szenen (C6)
       // dazu seit Lauf 6–10 (29./30.11.2026) Inventar (C8), Wurfwaffen (C9), Ermittlung (C10) – nachgetragen in Lauf 10 (der Ladetest war seit C8 rot, unbemerkt)
       const SPUR_C = ['Test: Leben – ', 'Test: Nahkampf – ', 'Test: Schusswaffen – ', 'Test: Reaktionen – ', 'Test: Crews – ', 'Test: Szenen – ', 'Test: Inventar – ', 'Test: Wurfwaffen – ', 'Test: Ermittlung – '], fremd = neu.filter(o => !SPUR_C.some(v => o[1].startsWith(v)));
-      if (fremd.length) f.push('in „Neu zum Testen“ steht Fremdes: ' + fremd.map(o => o[1]).slice(0, 3).join(' · '));
+      if (fremd.length && GR.probe) f.push('in „Neu zum Testen“ steht Fremdes: ' + fremd.map(o => o[1]).slice(0, 3).join(' · '));
       const such = s => lb.find(x => x[1].includes(s));
       const kh = such('Krankenhaus'), ap = such('Apotheke'), im = such('Imbiss'), K = LD.krankenhaus;
       const nah = (o, liste) => liste.some(L => Math.hypot(L.x - o[3], L.y - o[4]) <= SOLL.laden_m);

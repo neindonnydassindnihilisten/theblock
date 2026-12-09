@@ -4,6 +4,7 @@
 // am Kiosk bringt der Überfall (Knopf der Betriebe) eine Zeugenliste. Gegenprobe: gegen die Hauptspieldatei meldet er „NPC fehlt“.
 // Aufruf aus einem Arbeitsordner: node /home/claude/theblock/test/k3-npc-welt.cjs [datei]
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
+const GR = require('./k3-gruppe.cjs').art(process.argv.slice(2).find(a => a.endsWith('.html')) || '');   // M0: Gruppen-Erwartung (Probe der Spur oder Hauptfassung), test/k3-gruppe.cjs
 const ROOT = path.join(__dirname, '..');
 (async () => {
   const datei = process.argv[2] || path.join(ROOT, 'dist/der-block-karte3-probe-gamedesign.html');
@@ -20,7 +21,7 @@ const ROOT = path.join(__dirname, '..');
       const pr = await p.evaluate(() => window.__npc().probe());
       console.log('Probelauf Seite:', JSON.stringify(pr), '· Node:', PL.summe); if (pr.summe !== PL.summe) f.push('Prüfsumme Seite ' + pr.summe + ' ≠ Node ' + PL.summe);
       const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k]).filter(o => o[1].startsWith('Test: Leute – ')));   // nicht „Test: Leute II – …“ (Lauf 6)
-      console.log('Sprungpunkte:', t.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (t.length !== 3 || t.some(x => x[2] !== 'Neu zum Testen')) f.push('Sprungpunkte „Test: Leute – …“ fehlen (' + t.length + ')');
+      console.log('Sprungpunkte:', t.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (t.length !== 3 || t.some(x => !GR.gruppeOk(x[2]))) f.push('Sprungpunkte „Test: Leute – …“ fehlen (' + t.length + ')');
       const knopf = t => `[...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent === ${JSON.stringify(t)}).click()`;
       const markt = t.find(x => x[1].includes('Markt')), kiosk = t.find(x => x[1].includes('Kiosk'));
       if (markt) {

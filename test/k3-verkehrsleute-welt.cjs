@@ -4,6 +4,7 @@
 // angekommen (Lage, Tempo), das Hupen wird als Ereignis des Spielers gemeldet. Keine Fehler der Seite. Gegenprobe: die Gamedesign-Probe (ohne B4) muss rot sein.
 // Aufruf (aus einem Arbeitsordner): node /home/claude/theblock/test/k3-verkehrsleute-welt.cjs [datei] [--gegenprobe]   → „B4 WELT: ok“ oder „B4 WELT: FEHLER …“
 const { chromium } = require('playwright');
+const GR = require('./k3-gruppe.cjs').art(process.argv.slice(2).find(a => a.endsWith('.html')) || '');   // M0: Gruppen-Erwartung (Probe der Spur oder Hauptfassung), test/k3-gruppe.cjs
 const SOLL = { auto: 'Test: Verkehr B – Leute reagieren auf dein Auto (Markt)', markt: 'Test: Verkehr B – Unfall am Markt (Knopf)', ampel: 'Test: Verkehr B – Hupen an der Ampel (Bahnhof)', gruppe: 'Neu zum Testen',
   vor_s: 10, nach_s: 3, fahren_s: 4, v_min: 2 };
 async function pruefe(datei) {
@@ -15,7 +16,7 @@ async function pruefe(datei) {
     system: !!(v && v.W.systeme.some(e => e.name === 'verkehrsleute' && e.stufe === 'folgen')), knopf: [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].map(x => x.textContent).filter(t => /Zusammenstoß hier|Hupen hier/.test(t)).length }; });
   if (!k.kern) f.push('Kern Verkehr ↔ Leute fehlt'); if (!k.probe) f.push('Probe Leute und Autos fehlt'); if (!k.system) f.push('kein System „verkehrsleute“ in „folgen“'); if (k.knopf !== 2) f.push('Knöpfe fehlen (' + k.knopf + ' von 2)');
   const ort = async n => { const o = await p.evaluate(n => { const i = D.orte.findIndex(q => q.n === n); return i < 0 ? null : { i, k: D.orte[i].k, soll: (D.orte[i].soll || '').length, auto: !!D.orte[i].auto }; }, n);
-    if (!o) f.push('Sprungpunkt fehlt: ' + n); else if (o.k !== SOLL.gruppe || o.soll < 100) { f.push('Sprungpunkt nicht in „' + SOLL.gruppe + '“ oder ohne Text: ' + n); return null; } return o; };
+    if (!o) f.push('Sprungpunkt fehlt: ' + n); else if (!GR.gruppeOk(o.k) || o.soll < 100) { f.push('Sprungpunkt nicht in ' + GR.name + ' oder ohne Text: ' + n); return null; } return o; };
   const oa = await ort(SOLL.auto), om = await ort(SOLL.markt), ob = await ort(SOLL.ampel);
   if (k.probe && om) {
     const e = await p.evaluate(([o, S]) => { sprung(o.i); __kam.modus = 1; const { L, N } = __verkehrsleute(); for (let s = 0; s < S.vor_s * 30; s++) __schritt(1 / 30, 1);

@@ -5,6 +5,7 @@
 // Aufruf aus einem Arbeitsordner: node /home/claude/theblock/test/k3-innen-nahtlos-welt.cjs [datei]
 'use strict';
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
+const GR = require('./k3-gruppe.cjs').art(process.argv.slice(2).find(a => a.endsWith('.html')) || '');   // M0: Gruppen-Erwartung (Probe der Spur oder Hauptfassung), test/k3-gruppe.cjs
 const ROOT = path.join(__dirname, '..');
 const SOLL = { vorlagen: ['kneipe', 'lagerhalle'], schnitt_ueber: 2.6, kamera_decke: 0.3 };
 (async () => {
@@ -34,7 +35,7 @@ const SOLL = { vorlagen: ['kneipe', 'lagerhalle'], schnitt_ueber: 2.6, kamera_de
       const h = s.huelle[i]; if (h.length !== 1 || h[0][0] !== 0 || h[0][1] !== JSON.stringify(r.huelle[0].p)) w.push(r.id + ': Hülle im Motor nicht genau ein Körper ohne Kollision (' + JSON.stringify(h.map(x => x[0])) + ')');
       // jeder Körper der Seite, der den Grundriss des Raums berührt, ist Hülle (ix 1) oder Nachbarteil mit Schnitt (ix 3) – aus den Daten der Seite, nicht aus dem Baukasten (LE6)
       const fremd = s.ueber[i]; if (fremd.length) w.push(r.id + ': ' + fremd.length + ' Körper über dem Grundriss ohne Schnitt');
-      for (const n of ['vor der Tür', 'drinnen', 'von oben', 'isometrisch']) if (!s.orte.some(o => o[0].startsWith('Test: Innen – ' + NAME(r) + ' ' + n) && o[1] === 'Neu zum Testen')) w.push('Sprungpunkt ' + NAME(r) + ' ' + n + ' fehlt'); });
+      for (const n of ['vor der Tür', 'drinnen', 'von oben', 'isometrisch']) if (!s.orte.some(o => o[0].startsWith('Test: Innen – ' + NAME(r) + ' ' + n) && GR.gruppeOk(o[1]))) w.push('Sprungpunkt ' + NAME(r) + ' ' + n + ' fehlt'); });
     pr('Y0 Ladetest (lädt ohne Fehler, Räume gleich den Daten, Hülle ohne Kollision des Motors, Sprungpunkte)', w, ['geladen, ' + RAEUME.length + ' nahtlose Räume gleich den Daten, Hülle je ein Körper mit k = 0, je vier Sprungpunkte']);
     if (w.length) { await b.close(); console.log('ERGEBNIS: 0 von 6 – Abbruch nach Y0'); process.exit(1); }
   }

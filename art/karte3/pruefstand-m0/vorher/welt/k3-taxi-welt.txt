@@ -1,0 +1,15 @@
+$ node /home/user/theblock/test/k3-taxi-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-taxi-welt
+Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB
+Probelauf Seite: {"summe":2040554957,"ein":true,"los":true,"vor":true,"pf":560} · Node (Daten der Seite): 2040554957 560
+Sprungpunkte: Test: Taxi – Stand am Bahnhof [Getestet (Gamedesign 25.–27.11.)] · Test: Taxi – Telefonzelle (Taxi rufen) [Getestet (Gamedesign 25.–27.11.)] · Test: Taxi – Straßenrand (winken) [Getestet (Gamedesign 25.–27.11.)]
+Stand: {"n":4,"d":2}
+  einsteigen: eingestiegen in T1 – Ziel wählen
+  losfahren: fährt nach Bahnhofsviertel
+  Fahrt 25 s: {"max_d":0,"weg":222.60597130834617,"drin":true,"zaehler":222.61996590656054}
+  vorspulen: vorgespult bis 15:04 – 4,70 DM {"t":54315,"drin":false,"bar":4530,"taxi_m":2.0000000000000866,"offen":0,"pz":{"marke_falsch":0,"fahrt_ohne_taxi":0}} Uhr +52 Spielmin, bezahlt 4.7 DM
+  rufen: Zentrale angerufen von Zelle 4506 – ein Taxi wird geschickt
+  gerufenes Taxi: {"s":72.4,"d":15.505160431288736,"x":1143.3,"y":908.2}
+   eingestiegen in T6 – Ziel wählen / ausgestiegen – nichts
+  winken: geht nicht: kein_taxi · freie Taxis mit Schild: 1
+TAXI-WELT: FEHLER ["Sprungpunkte „Test: Taxi – …“ fehlen"]

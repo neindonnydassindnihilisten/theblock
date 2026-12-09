@@ -4,6 +4,7 @@
 // Preis um 30 %; nach „1 Spieltag vorspulen“ ist geliefert. Gegenprobe: gegen die Hauptspieldatei meldet er „Wirtschaft fehlt“.
 // Aufruf aus einem Arbeitsordner: node /home/claude/theblock/test/k3-wirtschaft-welt.cjs [datei]
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
+const GR = require('./k3-gruppe.cjs').art(process.argv.slice(2).find(a => a.endsWith('.html')) || '');   // M0: Gruppen-Erwartung (Probe der Spur oder Hauptfassung), test/k3-gruppe.cjs
 const ROOT = path.join(__dirname, '..');
 (async () => {
   const datei = process.argv[2] || path.join(ROOT, 'dist/der-block-karte3-probe-gamedesign.html');
@@ -22,7 +23,7 @@ const ROOT = path.join(__dirname, '..');
       const n = await p.evaluate(() => [D.k3w.laeden.length, D.k3w.haeuser.length, D.k3w.benannte.length, D.k3w.bewohner]);
       if (n.join() !== [WD.laeden.length, WD.haeuser.length, WD.benannte.length, WD.bewohner].join()) f.push('Daten in der Seite ≠ wirtschaft.json'); else console.log('Daten gleich wie wirtschaft.json:', n.join(' / '));
       const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k]).filter(o => o[1].startsWith('Test: Wirtschaft')));
-      console.log('Sprungpunkte:', t.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (t.length !== 3 || t.some(x => x[2] !== 'Neu zum Testen')) f.push('Sprungpunkte „Test: Wirtschaft – …“ fehlen');
+      console.log('Sprungpunkte:', t.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (t.length !== 3 || t.some(x => !GR.gruppeOk(x[2]))) f.push('Sprungpunkte „Test: Wirtschaft – …“ fehlen');
       for (const [i, name] of t) {
         const r = await p.evaluate((i) => { __sprung(i); __schritt(0.05, 6); window.__wirtschaftZeichne(); const h = window.__wirtschaft().hier(); const z0 = document.getElementById('wzettel'), z = z0 && z0.style.display === 'block' ? z0 : null;
           return { laden: h && h.id, art: h && h.art, zettel: z ? z.textContent.slice(0, 160) : null }; }, i);

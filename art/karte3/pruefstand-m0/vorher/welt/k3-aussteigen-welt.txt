@@ -1,0 +1,8 @@
+$ node /home/user/theblock/test/k3-aussteigen-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-aussteigen-welt
+Messwerte: {"draussen":true,"a1":[0.8,0.37,0.8,0.8],"a2":0.38,"drin":true,"a3":0.22,"a4":1.14}
+A0 ok
+A1 ok
+A2 ok
+A3 ok
+A4 ok

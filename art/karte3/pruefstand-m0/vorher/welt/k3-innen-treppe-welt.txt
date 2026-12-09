@@ -1,0 +1,14 @@
+$ node /home/user/theblock/test/k3-innen-treppe-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-innen-treppe-welt
+Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB, geladen in 12 s
+OK   Z0 Ladetest (ohne Fehler, Sprungpunkt Außentreppe)
+       geladen, Sprungpunkt 120
+OK   Z1 auf dem Podest stehen: Höhe bleibt 9.63, draußen
+       Höhe 9.630 nach 2 s, draußen
+OK   Z2 durch die Tür hinein (Wohnbereich, Ebene 1) und hinaus (Podest)
+       drinnen kesselhaus Ebene 1 Höhe 9.70, draußen auf dem Podest 9.63
+OK   Z3 vom Podest in 12 Richtungen je 4 s: keiner fällt (nur hinein auf die Empore)
+       12 Richtungen, Höhe nie unter 9.63
+OK   Z4 Ausblenden: draußen auf dem Podest nicht, drinnen an der Tür ab Fußhöhe + 2,6 m (Sicht 1 und 5)
+       draußen false,false, drinnen true,true,12.30
+ERGEBNIS: 5 von 5 Prüfungen grün

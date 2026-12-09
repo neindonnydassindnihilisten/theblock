@@ -4,6 +4,7 @@
 // an der Zelle am Markt: ein Melder geht hin und meldet. Gegenprobe: gegen die Hauptspieldatei meldet er „POLIZEI fehlt“.
 // Aufruf aus einem Arbeitsordner: node /home/claude/theblock/test/k3-polizei-welt.cjs [datei]
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
+const GR = require('./k3-gruppe.cjs').art(process.argv.slice(2).find(a => a.endsWith('.html')) || '');   // M0: Gruppen-Erwartung (Probe der Spur oder Hauptfassung), test/k3-gruppe.cjs
 const ROOT = path.join(__dirname, '..');
 (async () => {
   const datei = process.argv[2] || path.join(ROOT, 'dist/der-block-karte3-probe-gamedesign.html');
@@ -20,7 +21,7 @@ const ROOT = path.join(__dirname, '..');
       const pr = await p.evaluate(() => window.__polizei().probe());
       console.log('Probelauf Seite:', JSON.stringify(pr), '· Node:', JSON.stringify(PL)); if (pr.summe !== PL.summe) f.push('Prüfsumme Seite ' + pr.summe + ' ≠ Node ' + PL.summe);
       const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k]).filter(o => o[1].startsWith('Test: Polizei –')));
-      console.log('Sprungpunkte:', t.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (t.length !== 3 || t.some(x => x[2] !== 'Neu zum Testen')) f.push('Sprungpunkte „Test: Polizei – …“ fehlen (' + t.length + ')');
+      console.log('Sprungpunkte:', t.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (t.length !== 3 || t.some(x => !GR.gruppeOk(x[2]))) f.push('Sprungpunkte „Test: Polizei – …“ fehlen (' + t.length + ')');
       const kiosk = t.find(x => x[1].includes('Kiosk')), zelle = t.find(x => x[1].includes('Telefonzelle'));
       if (kiosk) {
         const r = await p.evaluate(i => { __sprung(i); const X = window.__polizei(), P = X.P; __schritt(0.05, 20);

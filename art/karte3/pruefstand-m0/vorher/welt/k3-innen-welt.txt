@@ -1,0 +1,6 @@
+$ node /home/user/theblock/test/k3-innen-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-innen-welt
+Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB, geladen in 12 s
+ROT  W0 Ladetest (lädt ohne Fehler, Kern und Daten gleich, Sprungpunkte)
+       Sprungpunkte: 29 „Test: Innen – …“, 10 in „Neu zum Testen“
+ERGEBNIS: 0 von 8 – Abbruch nach W0

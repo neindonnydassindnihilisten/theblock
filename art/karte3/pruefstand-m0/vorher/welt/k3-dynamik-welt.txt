@@ -1,0 +1,4 @@
+$ node /home/user/theblock/test/k3-dynamik-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-dynamik-welt
+Datei: der-block-spiel-raster-stadt.html
+B3 WELT: FEHLER ["Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Autos fahren am haltenden Bus vorbei","Sprungpunkt nicht in „Neu zum Testen“ oder ohne Text: Test: Verkehr B – Stau an der Ampel löst sich, Einsatzwagen"]

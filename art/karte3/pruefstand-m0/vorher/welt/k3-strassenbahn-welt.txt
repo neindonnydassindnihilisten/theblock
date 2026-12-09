@@ -1,0 +1,15 @@
+$ node /home/user/theblock/test/k3-strassenbahn-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-strassenbahn-welt
+Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB
+Probelauf Seite: {"summe":3415945230,"ein":true,"vor":{"ok":true,"halt":"T1-H05","t":143041,"abschnitte":3}} · Node (Daten der Seite): 3415945230 {"ok":true,"halt":"T1-H05","t":143041,"abschnitte":3}
+Sprungpunkte: Test: Straßenbahn – Nordtor (Endstelle Süd) [Getestet (Gamedesign 25.–27.11.)] · Test: Straßenbahn – Bahnhof [Getestet (Gamedesign 25.–27.11.)] · Test: Straßenbahn – Endstelle Nord (Gleiswechsel) [Getestet (Gamedesign 25.–27.11.)]
+Test: Straßenbahn – Nordtor (Endstelle Süd) – Bahn: {"halt":"T1-H01","bus":"T1#6","t":51554,"gez":1}
+  einsteigen: eingestiegen in T1#6 – Schein gekauft
+  Fahrt: {"max_d":0,"weg":192.61401599492478,"an":"T1-H02","neben":0,"gez":2}
+  aussteigen: ausgestiegen an T1-H02 {"d":1.5,"drin":false}
+Test: Straßenbahn – Bahnhof – Bahn: {"halt":"T1-H02","bus":"T1#5","t":51055,"gez":1}
+  einsteigen: eingestiegen in T1#5 – Schein gekauft
+  vorspulen: vorgespult bis T1-H05, 15:14 {"t":54904,"d":1.5,"drin":false,"rest":0,"autos":2} Uhr +64 Spielmin
+Test: Straßenbahn – Endstelle Nord (Gleiswechsel) – Bahn an der Ankunft: {"halt":"T1-H05","bus":"T1#1","t":51434,"gez":1}
+  Gleiswechsel: {"auf":{"t":51674,"seg":"S143_0","d":38.1},"mehr":0,"t":51674} nach 8.0 s
+STRASSENBAHN-WELT: FEHLER ["Sprungpunkte „Test: Straßenbahn – …“ fehlen"]

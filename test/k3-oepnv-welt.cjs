@@ -5,6 +5,7 @@
 // am Halt steht (außer Sicht erschienen, gezeichnet, Zettel), dann bis er wieder fährt (mindestens 8 echte s gestanden). Gegenprobe: gegen die Hauptspieldatei „ÖPNV fehlt“.
 // Aufruf aus einem Arbeitsordner: node /home/claude/theblock/test/k3-oepnv-welt.cjs [datei]
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
+const GR = require('./k3-gruppe.cjs').art(process.argv.slice(2).find(a => a.endsWith('.html')) || '');   // M0: Gruppen-Erwartung (Probe der Spur oder Hauptfassung), test/k3-gruppe.cjs
 const ROOT = path.join(__dirname, '..');
 (async () => {
   const datei = process.argv[2] || path.join(ROOT, 'dist/der-block-karte3-probe-gamedesign.html');
@@ -34,7 +35,7 @@ const ROOT = path.join(__dirname, '..');
       const pn = OM.probelauf(K3, V3, OM, G3, JSON.parse(s.netz), JSON.parse(s.od), GO);
       console.log('Probelauf Seite:', JSON.stringify(pr), '· Node (Daten der Seite):', pn.summe); if (pr.summe !== pn.summe || !pr.z.erschienen) f.push('Probelauf Seite ' + pr.summe + ' ≠ Node ' + pn.summe + ' oder kein Bus erschienen');
       const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k]).filter(o => o[1].startsWith('Test: Bus')));
-      console.log('Sprungpunkte:', t.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (t.length !== 3 || t.some(x => x[2] !== 'Neu zum Testen')) f.push('Sprungpunkte „Test: Bus – …“ fehlen');
+      console.log('Sprungpunkte:', t.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (t.length !== 3 || t.some(x => !GR.gruppeOk(x[2]))) f.push('Sprungpunkte „Test: Bus – …“ fehlen');
       for (const markt of t) {
         const r = await p.evaluate((i) => {
           __sprung(i); __k3().W.uhr.stelle(14, 0); __schritt(0.05, 6); window.__oepnvZeichne();

@@ -9,6 +9,7 @@
 // Fassung 3 (Lauf 5, 28.11.2026, Auftrag 2026-11-28-1619-ausbau-b): zweiter B1c-Punkt (Paar 198/193 mit echtem Konflikt), B1d an der Sammelstraße (B416), keine Kern-Marken im Parkverbot.
 // Aufruf (aus einem Arbeitsordner): node /home/claude/theblock/test/k3-verkehr-b1-welt.cjs [datei] [--gegenprobe]   → „B1 WELT: ok“ oder „B1 WELT: FEHLER …“
 const { chromium } = require('playwright');
+const GR = require('./k3-gruppe.cjs').art(process.argv.slice(2).find(a => a.endsWith('.html')) || '');   // M0: Gruppen-Erwartung (Probe der Spur oder Hauptfassung), test/k3-gruppe.cjs
 const SOLL = { sicht_nah: 60, sicht_fern: 240, kegel: 1.05, laenge: { arm: 4.1, normal: 4.4, gehoben: 4.7, chef: 4.9, arbeiter: 5.2, gross: 7.5, taxi: 4.6, zweirad: 2.1 }, lmax: 7.5,
   punkt: 'Test: Verkehr B – Autos erscheinen ganz außer Sicht (behoben)', gruppe: 'Neu zum Testen', sekunden: 240, erzeugt_min: 20,
   // Fassung 2: Namen der neuen Sprungpunkte (welt3.py, AUSBAU-B), Bogen der Stelle aus dem Text des Punkts, Platz am Knick; Bus alle 2 echten Minuten → höchstens 6 Minuten warten
@@ -31,7 +32,7 @@ async function pruefe(datei) {
     if (!kern.imBlick || !kern.teileBei) f.push('alter Verkehrskern in der Datei (imBlick/imBlickBei/imBlickKasten fehlen)');
     if (kern.lmax !== SOLL.lmax) f.push('größte Wagenlänge im Kern ' + kern.lmax + ' statt ' + SOLL.lmax);
     const ort = await p.evaluate(n => { const o = D.orte.find(q => q.n === n); return o ? { x: o.x, z: o.z, blick: o.blick, k: o.k, soll: (o.soll || '').length } : null; }, SOLL.punkt);
-    if (!ort) f.push('Sprungpunkt fehlt: ' + SOLL.punkt); else if (ort.k !== SOLL.gruppe || ort.soll < 100) f.push('Sprungpunkt nicht in „' + SOLL.gruppe + '“ oder ohne Text');
+    if (!ort) f.push('Sprungpunkt fehlt: ' + SOLL.punkt); else if (!GR.gruppeOk(ort.k) || ort.soll < 100) f.push('Sprungpunkt nicht in ' + GR.name + ' oder ohne Text');
     if (ort) {
       await p.addStyleTag({ content: '#hilfe,#dev{display:none}' });
       r = await p.evaluate(([o, S]) => {
@@ -74,7 +75,7 @@ async function pruefe(datei) {
       for (const [nm, art] of [[SOLL.b1b, 'bus'], [SOLL.b1c, 'bus'], [SOLL.b1c2, 'bus'], [SOLL.b1d, 'park']]) {
         const o2 = await p.evaluate(n => { const i = D.orte.findIndex(q => q.n === n); return i < 0 ? null : { i, n, k: D.orte[i].k, soll: D.orte[i].soll || '' }; }, nm);
         if (!o2) { f.push('Sprungpunkt fehlt: ' + nm); continue; }
-        if (o2.k !== SOLL.gruppe || o2.soll.length < 100) { f.push('Sprungpunkt nicht in „' + SOLL.gruppe + '“ oder ohne Text: ' + nm); continue; }
+        if (!GR.gruppeOk(o2.k) || o2.soll.length < 100) { f.push('Sprungpunkt nicht in ' + GR.name + ' oder ohne Text: ' + nm); continue; }
         if (!k2.sprung || !k2.k13) continue;
         const bogen = art === 'bus' ? +((/Bogen (\d+)/.exec(o2.soll) || [])[1]) : null;
         if (art === 'bus' && !(bogen >= 0)) { f.push('Text ohne Bogen: ' + nm); continue; }

@@ -18,6 +18,7 @@ AUSNAHMEN = {
     'k3-taxi-anfahrt-saaten': 'Werkzeug, braucht Saaten als Argument',
     'k3-stand-gesamt': 'Hilfsmodul der Wächter (wird von den Tests geladen), kein eigener Test',
     'k3-stellen-einmal': 'Hilfsmodul der Gegenproben-Stellen, läuft über k3-gegenproben-stellen',
+    'k3-gruppe': 'Hilfsmodul der Welttests (Gruppen-Erwartung, M0), geprüft von k3-gruppe-pruef',
 }
 LANG = {'k3-geldleiter': 3600, 'k3-pleiten-messung': 3600, 'k3-leistung': 900}   # Langläufe: eigene Zeitgrenze
 

@@ -1,0 +1,11 @@
+$ node /home/user/theblock/test/k3-spiel-ui-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-spiel-ui-welt
+UI0 ok
+UI1 ok
+UI2 ok
+UI3 ok
+UI4 ok
+UI5 ok
+UI5b ok
+UI6 ok
+UI7 ok

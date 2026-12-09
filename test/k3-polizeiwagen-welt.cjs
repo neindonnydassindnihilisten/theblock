@@ -4,6 +4,7 @@
 // Probelauf der Seite = Node auf denselben Daten (Prüfsumme). Keine Fehler der Seite. Gegenprobe: die Probe ohne B5 (Stand vor Lauf 7) bzw. die Gamedesign-Probe muss rot sein.
 // Aufruf (aus einem Arbeitsordner): node /home/claude/theblock/test/k3-polizeiwagen-welt.cjs [datei] [--gegenprobe]   → „B5 WELT: ok“ oder „B5 WELT: FEHLER …“
 const { chromium } = require('playwright');
+const GR = require('./k3-gruppe.cjs').art(process.argv.slice(2).find(a => a.endsWith('.html')) || '');   // M0: Gruppen-Erwartung (Probe der Spur oder Hauptfassung), test/k3-gruppe.cjs
 const path = require('path'), fs = require('fs');
 const ROOT = path.join(__dirname, '..');
 const SOLL = { bahnhof: 'Test: Verkehr B – Streife im Verkehr (Bahnhof)', markt: 'Test: Verkehr B – Polizei kommt zum Unfall (Markt)', fest: 'Test: Verkehr B – Festnahme mit Streifenwagen', gruppe: 'Neu zum Testen',
@@ -26,7 +27,7 @@ async function pruefe(datei) {
     return { probe: !!v, kern: !!(window.K3 && window.K3.Polizeiwagen3), system: !!(v && v.W.systeme.some(e => e.name === 'polizeiwagen' && e.stufe === 'folgen')), knoepfe: S.knoepfe.filter(n => tx.some(t => t.startsWith(n))).length }; }, SOLL);
   if (!k.kern) f.push('Kern Polizeiwagen fehlt'); if (!k.probe) f.push('Probe Polizeiwagen fehlt'); if (!k.system) f.push('kein System „polizeiwagen“ in „folgen“'); if (k.knoepfe !== SOLL.knoepfe.length) f.push('Knöpfe fehlen (' + k.knoepfe + ' von ' + SOLL.knoepfe.length + ')');
   const ort = async n => { const o = await p.evaluate(n => { const i = D.orte.findIndex(q => q.n === n); return i < 0 ? null : { i, k: D.orte[i].k, soll: (D.orte[i].soll || '').length, x: D.orte[i].x, z: D.orte[i].z, blick: D.orte[i].blick }; }, n);
-    if (!o) f.push('Sprungpunkt fehlt: ' + n); else if (o.k !== SOLL.gruppe || o.soll < 100) { f.push('Sprungpunkt nicht in „' + SOLL.gruppe + '“ oder ohne Text: ' + n); return null; } return o; };
+    if (!o) f.push('Sprungpunkt fehlt: ' + n); else if (!GR.gruppeOk(o.k) || o.soll < 100) { f.push('Sprungpunkt nicht in ' + GR.name + ' oder ohne Text: ' + n); return null; } return o; };
   const ob = await ort(SOLL.bahnhof), om = await ort(SOLL.markt), of = await ort(SOLL.fest);
   const klick = n => p.evaluate(n => { const x = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(e => e.textContent.startsWith(n)); if (x) x.click(); return !!x; }, n);
   if (k.probe && ob) {

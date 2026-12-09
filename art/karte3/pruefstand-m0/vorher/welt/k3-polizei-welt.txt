@@ -1,0 +1,9 @@
+$ node /home/user/theblock/test/k3-polizei-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-polizei-welt
+Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB
+Probelauf Seite: {"summe":1928996978,"meldungen":1,"stufe":1,"melder":0} · Node: {"summe":1928996978,"meldungen":1,"stufe":1,"melder":0}
+Sprungpunkte: Test: Polizei – Überfall am Kiosk (Zeugen melden) [Getestet (Gamedesign 25.–27.11.)] · Test: Polizei – Telefonzelle am Markt [Getestet (Gamedesign 25.–27.11.)] · Test: Polizei – Wache [Getestet (Gamedesign 25.–27.11.)]
+Kiosk: {"meldungen":["laden"],"stufe":1,"einsatz":1,"melder":0,"zettel":"Polizei (Probe) (Platzhalter; Marken auf der Fahrbahn: blau Streife, rot Sperre, schwarz SEK; türkis über dem Kopf: Melder; graue Säulen: Telefonzellen)Fahndung Stufe 1 (3 Punkte) · letzter bekannter Ort 85 m von dir (14:00) · Beschreibung: k0 (passt auf dich)"}
+Marken gezeichnet: [1,3,"S1 hält 6 m von dir"]
+Zelle: {"war":true,"meldung":["zeuge"],"uhr":"14:42"}
+POLIZEI-WELT: FEHLER ["Sprungpunkte „Test: Polizei – …“ fehlen (3)"]

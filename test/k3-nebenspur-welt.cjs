@@ -5,6 +5,7 @@
 // Gegenprobe: dieselbe Prüfung an der Gamedesign-Probe (Kern ohne B1f) muss rot sein.
 // Aufruf (aus einem Arbeitsordner): node /home/claude/theblock/test/k3-nebenspur-welt.cjs [datei] [--gegenprobe]   → „B1F WELT: ok“ oder „B1F WELT: FEHLER …“
 const { chromium } = require('playwright');
+const GR = require('./k3-gruppe.cjs').art(process.argv.slice(2).find(a => a.endsWith('.html')) || '');   // M0: Gruppen-Erwartung (Probe der Spur oder Hauptfassung), test/k3-gruppe.cjs
 const SOLL = { punkt: 'Test: Verkehr B – Sattelzug neben der Nachbarspur am Knick (Wallring, behoben)', gruppe: 'Neu zum Testen', r: 101, versatz: [-8, -6, -4, -2, 0, 2, 4, 6, 8], vor: 30, sek: 12, leer_min: 3,
   // Lage des Knicks der äußeren Spur (Mitte der drei Stützpunkte) – die Engstelle beginnt dort für 12/4,4 m mit der Nase rund 33 m nach dem Anfang (b10-b1-flackern.txt)
   eng_d: 33 };
@@ -20,7 +21,7 @@ async function pruefe(datei) {
     const kern = await p.evaluate(() => { const { V } = __k3(), V3 = (window.K3 || {}).Verkehr3 || {}; return { nb: !!V3.NB, fn: typeof V.nebenspur === 'function' }; });
     if (!kern.nb || !kern.fn) f.push('Verkehrskern ohne B1f (NB oder nebenspur fehlt)');
     const ort = await p.evaluate(n => { const i = D.orte.findIndex(q => q.n === n); return i < 0 ? null : { i, k: D.orte[i].k, soll: (D.orte[i].soll || '').length }; }, SOLL.punkt);
-    if (!ort) f.push('Sprungpunkt fehlt: ' + SOLL.punkt); else if (ort.k !== SOLL.gruppe || ort.soll < 100) f.push('Sprungpunkt nicht in „' + SOLL.gruppe + '“ oder ohne Text');
+    if (!ort) f.push('Sprungpunkt fehlt: ' + SOLL.punkt); else if (!GR.gruppeOk(ort.k) || ort.soll < 100) f.push('Sprungpunkt nicht in ' + GR.name + ' oder ohne Text');
     if (ort && kern.nb) {
       await p.addStyleTag({ content: '#hilfe,#dev{display:none}' });
       r = await p.evaluate(([o, S]) => {

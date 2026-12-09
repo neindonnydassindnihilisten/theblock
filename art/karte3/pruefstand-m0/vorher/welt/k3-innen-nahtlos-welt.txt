@@ -1,0 +1,13 @@
+$ node /home/user/theblock/test/k3-innen-nahtlos-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-innen-nahtlos-welt
+Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB, geladen in 13 s
+ROT  Y0 Ladetest (lädt ohne Fehler, Räume gleich den Daten, Hülle ohne Kollision des Motors, Sprungpunkte)
+       Sprungpunkt Kneipe vor der Tür fehlt
+       Sprungpunkt Kneipe drinnen fehlt
+       Sprungpunkt Kneipe von oben fehlt
+       Sprungpunkt Kneipe isometrisch fehlt
+       Sprungpunkt Lagerhalle vor der Tür fehlt
+       Sprungpunkt Lagerhalle drinnen fehlt
+       Sprungpunkt Lagerhalle von oben fehlt
+       Sprungpunkt Lagerhalle isometrisch fehlt
+ERGEBNIS: 0 von 6 – Abbruch nach Y0

@@ -6,6 +6,7 @@
 // Gegenprobe: gegen die Probe-Spieldatei Gamedesign meldet er „Ausbau A fehlt“.
 // Aufruf aus einem Arbeitsordner: node /home/claude/theblock/test/k3-ausbau-a-welt.cjs [datei]
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), crypto = require('crypto');
+const GR = require('./k3-gruppe.cjs').art(process.argv.slice(2).find(a => a.endsWith('.html')) || '');   // M0: Gruppen-Erwartung (Probe der Spur oder Hauptfassung), test/k3-gruppe.cjs
 const ROOT = path.join(__dirname, '..');
 const SOLL_A2 = { stunde_pf: 960, punkte: ['Test: A2 – Kiosk: Stelle annehmen, Schicht arbeiten, Lohn', 'Test: A2 – Kneipe: Schicht bis nach Mitternacht', 'Test: A2 – Bank: keine Stelle ohne Ausbildung', 'Test: A2 – Hotel: rund um die Uhr (Schicht über Mitternacht)', 'Test: A2 – Laden mit Tür in der Hauswand (Passanten sehen die Kundschaft)'] };
 const SOLL = { not_tage: 30, schweigt_tage: 14, punkte: ['Test: A1 – Bestechen, wenn die Benannten voll sind (er schweigt)', 'Test: A1 – Laden in Not (Pleite erst nach 30 Tagen)'], wache: 'Test: Polizei II – Wache (Uniform, Gewahrsam)' };
@@ -36,7 +37,7 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
     else {
       const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k, o.soll || '']).filter(o => o[1].startsWith('Test: A1') || o[1].startsWith('Test: Polizei II – Wache')));
       console.log('Sprungpunkte:', t.map(x => x[1] + ' [' + x[2] + ']').join(' · '));
-      for (const n of SOLL.punkte) if (!t.some(x => x[1] === n && x[2] === 'Neu zum Testen')) f.push('Sprungpunkt fehlt: ' + n);
+      for (const n of SOLL.punkte) if (!t.some(x => x[1] === n && GR.gruppeOk(x[2]))) f.push('Sprungpunkt fehlt: ' + n);
       // Text „Wache“ nach dem Kern (F80): nennt, dass eine Fahndung nach dem Anziehen in Uniform beschreibt; behauptet nicht mehr das Gegenteil
       const w = t.find(x => x[1] === SOLL.wache);
       if (!w) f.push('Sprungpunkt fehlt: ' + SOLL.wache); else { if (/in Uniform erkennt dich die Streife nicht, bis sie 20 s bei dir ist/.test(w[3])) f.push('Wache: alter, falscher Text'); if (!/NACH dem Anziehen beschreibt dich in Uniform/.test(w[3]) || !/20 echte Sekunden/.test(w[3])) f.push('Wache: Text nennt den Kern nicht'); }
@@ -117,7 +118,7 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
     const da = await p.evaluate(() => { const A = window.__ausbauA && window.__ausbauA(); return A ? A.pakete : null; });
     if (!da || !da.includes('A2')) f.push('Ausbau A2 fehlt in der Seite (window.__ausbauA, Paket A2)');
     else {
-      for (const n of SOLL_A2.punkte) if (!t.some(x => x[1] === n && x[2] === 'Neu zum Testen')) f.push('Sprungpunkt fehlt: ' + n);
+      for (const n of SOLL_A2.punkte) if (!t.some(x => x[1] === n && GR.gruppeOk(x[2]))) f.push('Sprungpunkt fehlt: ' + n);
       const pk = t.find(x => x[1] === SOLL_A2.punkte[0]), pb = t.find(x => x[1] === SOLL_A2.punkte[2]), pn = t.find(x => x[1] === SOLL_A2.punkte[1]);
       if (pk) {
         const r = await p.evaluate(([i, kAn, kBeg, kEnd, kVor, kKue]) => { __sprung(i); __schritt(0.05, 30); window.__wirtschaftZeichne(); const A = window.__ausbauA().a2, ar = A.ar, W = A.W, g = window.__geld().g, L = window.__wirtschaft().hier(); if (!L) return { hier: null };
@@ -187,7 +188,7 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
     if (!da3 || !da3.includes('A3')) f.push('Ausbau A3 fehlt in der Seite (window.__ausbauA, Paket A3)');
     else {
       const P3 = ['Test: A3 – Pfand: Flaschen aufheben und am Kiosk abgeben', 'Test: A3 – Gitarre beim Trödel kaufen', 'Test: A3 – Straßenmusik am Markt', 'Test: A3 – Tagelohn am Betrieb (morgens)'];
-      for (const n of P3) if (!t.some(x => x[1] === n && x[2] === 'Neu zum Testen')) f.push('Sprungpunkt fehlt: ' + n);
+      for (const n of P3) if (!t.some(x => x[1] === n && GR.gruppeOk(x[2]))) f.push('Sprungpunkt fehlt: ' + n);
       const [pp, pg, pm, ptl] = P3.map(n => t.find(x => x[1] === n));
       // werktags 12 Uhr (Tag der Seite oder der nächste Werktag): die Läden sind offen
       const mittag = `(() => { const W = window.__ausbauA().a3.W; let d = Math.floor(W.uhr.t / 86400) + 1; while (((d % 7) + 7) % 7 > 4) d++; return d; })()`;
@@ -239,7 +240,7 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
     const da4 = await p.evaluate(() => { const A = window.__ausbauA && window.__ausbauA(); return A ? A.pakete : null; });
     if (!da4 || !da4.includes('A4')) f.push('Ausbau A4 fehlt in der Seite (window.__ausbauA, Paket A4)');
     else { const t4 = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k, o.soll || '']).filter(o => o[1].startsWith('Test: A4'))), pa = t4.find(x => x[1] === 'Test: A4 – Ruf durch einen Ladenüberfall');
-      if (!pa || pa[2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: Test: A4 – Ruf durch einen Ladenüberfall');
+      if (!pa || !GR.gruppeOk(pa[2])) f.push('Sprungpunkt fehlt: Test: A4 – Ruf durch einen Ladenüberfall');
       else { const r = await p.evaluate(([i, kU, kD]) => { const A = window.__ausbauA().a4, au = A.au, W = A.W; let d = Math.floor(W.uhr.t / 86400) + 1; while (((d % 7) + 7) % 7 > 4) d++;
           __sprung(i); W.uhr.t = d * 86400 + 12 * 3600; __schritt(0.05, 6); window.__wirtschaftZeichne(); window.__betriebeZeichne(); const L = window.__wirtschaft().hier(), B = window.__betriebe(), b0 = B.b.z.beute_pf, r0 = au.ruf;
           eval(kU); for (let k = 0; k < 170; k++) __schritt(0.05, 1); __schritt(0.05, 3); window.__ausbauA4Zeichne(); const z1 = document.getElementById('rzettel').textContent;
@@ -254,7 +255,7 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
     const da5 = await p.evaluate(() => { const A = window.__ausbauA && window.__ausbauA(); return A ? A.pakete : null; });
     if (!da5 || !da5.includes('A5')) f.push('Ausbau A5 fehlt in der Seite (window.__ausbauA, Paket A5)');
     else { const t5 = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k, o.soll || '']).filter(o => o[1].startsWith('Test: A5'))), pw = t5.find(x => x[1] === 'Test: A5 – Wohnung kaufen (Unterschlupf und Fach)');
-      if (!pw || pw[2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: Test: A5 – Wohnung kaufen (Unterschlupf und Fach)');
+      if (!pw || !GR.gruppeOk(pw[2])) f.push('Sprungpunkt fehlt: Test: A5 – Wohnung kaufen (Unterschlupf und Fach)');
       else { const r = await p.evaluate(([i, kGeld, kKauf, kRein, kFach, kLeer, kRaus, kVerk]) => { const A = window.__ausbauA().a5, im = A.im, g = window.__geld().g, Q = window.__polizei2().Q;
           __sprung(i); __schritt(0.05, 6); const X = im.hier(), aus = { hier: X && X.id, text: !!X && D.orte[i].soll.includes('Wohnung ' + X.id + ' ') };
           if (!X) return aus; window.__k3zeichne && window.__k3zeichne(() => {}, () => 0, [X.x, 0, X.y], []); aus.schild = A.gezeichnet();
@@ -269,7 +270,7 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
         await p.screenshot({ path: 'ausbau_a5.png' }); }
       // A5b Mietshaus: kaufen, bis zum nächsten Spielmonat vorspulen (2. Tag, 0 Uhr), Miete abholen – über die Knöpfe des Textes
       const pm = t5.find(x => x[1] === 'Test: A5 – Mietshaus kaufen, Miete abholen');
-      if (!pm || pm[2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: Test: A5 – Mietshaus kaufen, Miete abholen');
+      if (!pm || !GR.gruppeOk(pm[2])) f.push('Sprungpunkt fehlt: Test: A5 – Mietshaus kaufen, Miete abholen');
       else { await neuLaden(); const r = await p.evaluate(([i, kGeld, kKauf, kVor, kAb]) => { const A = window.__ausbauA().a5, im = A.im, g = window.__geld().g, W = A.W; __sprung(i); __schritt(0.05, 6); const X = im.haus_hier(); if (!X) return { hier: null };
           const aus = { hier: X.id, text: D.orte[i].soll.includes('Mietshaus ' + X.id + ' '), miete: im.miete(X.id), text_miete: D.orte[i].soll.includes('(' + Math.round(im.miete(X.id) / 100) + ' DM)') };
           eval(kGeld); eval(kKauf); aus.kauf = A.meldung(); aus.eigen = im.haus_eigen(X.id); eval(kVor); __schritt(0.05, 8); const F = g.stand(im.mietfach(X.id)); aus.fach = F ? F.s + F.w : 0;
@@ -282,9 +283,9 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
     // dazu (F64): die Sprungpunkte A5c und A12b stehen in „Neu zum Testen“ (bis Lauf 17 nur im Bau nachgesehen)
     await neuLaden();
     { const tt = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k, o.soll || ''])), such = n => tt.find(x => x[1] === n);
-      for (const n of ['Test: A5c – Wohnung in wohlhabendem Haus (Verteilung nach Bewohnern)', 'Test: A12b – Überfall: Tresor, Viertel vorsichtig, stiller Alarm']) { const q = such(n); if (!q || q[2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: ' + n); }
+      for (const n of ['Test: A5c – Wohnung in wohlhabendem Haus (Verteilung nach Bewohnern)', 'Test: A12b – Überfall: Tresor, Viertel vorsichtig, stiller Alarm']) { const q = such(n); if (!q || !GR.gruppeOk(q[2])) f.push('Sprungpunkt fehlt: ' + n); }
       const pc = such('Test: A12c – Wohnung mit Schwarzgeld kaufen und verkaufen (Schwarz-Anteil zurück)');
-      if (!pc || pc[2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: Test: A12c – Wohnung mit Schwarzgeld kaufen und verkaufen (Schwarz-Anteil zurück)');
+      if (!pc || !GR.gruppeOk(pc[2])) f.push('Sprungpunkt fehlt: Test: A12c – Wohnung mit Schwarzgeld kaufen und verkaufen (Schwarz-Anteil zurück)');
       else { const r = await p.evaluate(([i, kSchwarz, kKauf, kVerk, kWeg, kKonto]) => { const A = window.__ausbauA().a5, im = A.im, g = window.__geld().g; __sprung(i); __schritt(0.05, 6); const X = im.hier(); if (!X) return { hier: null };
           const aus = { hier: X.id, s: X.s, text: D.orte[i].soll.includes('Wohnung ' + X.id + ' '), preis: X.preis_pf, text_vk: D.orte[i].soll.includes(Math.round(X.preis_pf * im.R.verkauf / 100) + ' DM') };
           eval(kSchwarz); const b0 = { s: g.stand('sp:bar').s, w: g.stand('sp:bar').w }, k0 = g.stand('sp:konto').s; eval(kKauf); aus.kauf = A.meldung(); aus.schwarz_bezahlt = b0.w - g.stand('sp:bar').w;
@@ -302,7 +303,7 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
     { const tt = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k, o.soll || ''])), pk = tt.find(x => x[1] === 'Test: A7a – Kurier vom Kiosk: 6 Päckchen an Haustüren');
       const da7 = await p.evaluate(() => { const A = window.__ausbauA && window.__ausbauA(); return A ? A.pakete : null; });
       if (!da7 || !da7.includes('A7a')) f.push('Ausbau A7a fehlt in der Seite (window.__ausbauA, Paket A7a)');
-      else if (!pk || pk[2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: Test: A7a – Kurier vom Kiosk: 6 Päckchen an Haustüren');
+      else if (!pk || !GR.gruppeOk(pk[2])) f.push('Sprungpunkt fehlt: Test: A7a – Kurier vom Kiosk: 6 Päckchen an Haustüren');
       else { const r = await p.evaluate(([i, kAn, kSpr]) => { const A = window.__ausbauA().a7a, ku = A.ku, g = window.__geld().g; __sprung(i); __schritt(0.05, 6);
           const aus = { text: false, lohn: [] }; eval(kAn); aus.an = A.meldung(); const X = ku.runde; if (!X) return aus; aus.kiosk = X.kiosk; aus.text = D.orte[i].soll.includes('(' + X.kiosk + ', Kiosk)');
           for (let n = 0; n < 6; n++) { const b0 = g.stand('sp:bar').s; eval(kSpr); __schritt(0.05, 4); aus.lohn.push(g.stand('sp:bar').s - b0); }
@@ -317,7 +318,7 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
     const da6 = await p.evaluate(() => { const A = window.__ausbauA && window.__ausbauA(); return A ? A.pakete : null; });
     if (!da6 || !da6.includes('A6')) f.push('Ausbau A6 fehlt in der Seite (window.__ausbauA, Paket A6)');
     else { const t6 = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k, o.soll || '']).filter(o => o[1].startsWith('Test: A6'))), ph = t6.find(x => x[1] === 'Test: A6 – Beim Hehler kaufen'), pm = t6.find(x => x[1] === 'Test: A6 – Ticken am Markt');
-      if (!ph || ph[2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: Test: A6 – Beim Hehler kaufen'); if (!pm || pm[2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: Test: A6 – Ticken am Markt');
+      if (!ph || !GR.gruppeOk(ph[2])) f.push('Sprungpunkt fehlt: Test: A6 – Beim Hehler kaufen'); if (!pm || !GR.gruppeOk(pm[2])) f.push('Sprungpunkt fehlt: Test: A6 – Ticken am Markt');
       if (ph && pm) { const r = await p.evaluate(([ih, im_, kGeld, kKauf, kTick]) => { const A = window.__ausbauA().a6, wa = A.wa, g = window.__geld().g, W = A.W, aus = {};
           // Spieltag 0 beginnt vor 10 Uhr: erst bis 12 Uhr vorspulen (die Hafenkneipe öffnet um 10)
           if (W.uhr.t % 86400 < 12 * 3600) W.uhr.t = Math.floor(W.uhr.t / 86400) * 86400 + 12 * 3600;
@@ -347,7 +348,7 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
     const da6b = await p.evaluate(() => { const A = window.__ausbauA && window.__ausbauA(); return A ? A.pakete : null; });
     if (!da6b || !da6b.includes('A6b')) f.push('Ausbau A6b fehlt in der Seite (window.__ausbauA, Paket A6b)');
     else { const pl = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k, o.soll || '']).find(o => o[1] === 'Test: A6b – Labor in der eigenen Wohnung'));
-      if (!pl || pl[2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: Test: A6b – Labor in der eigenen Wohnung');
+      if (!pl || !GR.gruppeOk(pl[2])) f.push('Sprungpunkt fehlt: Test: A6b – Labor in der eigenen Wohnung');
       else { const r = await p.evaluate(([i, kKonto, kKauf, kBar, kEin, kVor, kAb, kVerk]) => { const A = window.__ausbauA(), la = A.a6b.la, im = A.a5.im, wa = A.a6.wa, g = window.__geld().g, aus = {};
           __sprung(i); __schritt(0.05, 6); const X = im.hier(); aus.hier = X && X.id; aus.schicht = X && X.s; aus.text = !!X && D.orte[i].soll.includes('Wohnung ' + X.id + ' ');
           if (!X) return aus;
@@ -366,7 +367,7 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
     const da8 = await p.evaluate(() => { const A = window.__ausbauA && window.__ausbauA(); return A ? A.pakete : null; });
     if (!da8 || !da8.includes('A8a')) f.push('Ausbau A8a fehlt in der Seite (window.__ausbauA, Paket A8a)');
     else { const P8 = ['Test: A8 – Tonnen durchwühlen und beim Trödler verkaufen', 'Test: A8 – Container am Lager'], pl = await p.evaluate(P => P.map(n => D.orte.map((o, i) => [i, o.n, o.k, o.soll || '']).find(o => o[1] === n) || null), P8);
-      for (let k = 0; k < 2; k++) if (!pl[k] || pl[k][2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: ' + P8[k]);
+      for (let k = 0; k < 2; k++) if (!pl[k] || !GR.gruppeOk(pl[k][2])) f.push('Sprungpunkt fehlt: ' + P8[k]);
       if (pl[0] && pl[1]) { const r = await p.evaluate(([i, j, kVoll, kW, kVerk, kVor]) => { const A = window.__ausbauA(), fd = A.a8.fd, wi = window.__wirtschaft(), g = window.__geld().g, aus = { meld: [] };
           __sprung(i); __schritt(0.05, 6); window.__wirtschaftZeichne(); let L = wi.hier(); aus.laden = L && L.id; aus.art = L && L.art; aus.text = !!L && D.orte[i].soll.includes('(' + L.id + ', Trödel');
           if (!L || L.art !== 'troedel') return aus;
@@ -397,7 +398,7 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
     const da8b = await p.evaluate(() => { const A = window.__ausbauA && window.__ausbauA(); return A ? A.pakete : null; });
     if (!da8b || !da8b.includes('A8b')) f.push('Ausbau A8b fehlt in der Seite (window.__ausbauA, Paket A8b)');
     else { const P8b = ['Test: A8b – Flohmarkt: am Stand feilschen', 'Test: A8b – Flohmarkt: eigener Stand'], pl = await p.evaluate(P => P.map(n => D.orte.map((o, i) => [i, o.n, o.k, o.soll || '']).find(o => o[1] === n) || null), P8b);
-      for (let k = 0; k < 2; k++) if (!pl[k] || pl[k][2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: ' + P8b[k]);
+      for (let k = 0; k < 2; k++) if (!pl[k] || !GR.gruppeOk(pl[k][2])) f.push('Sprungpunkt fehlt: ' + P8b[k]);
       if (pl[0] && pl[1]) { const r = await p.evaluate(([i, j, kSa, kDrittel, kHalb, kKauf, kFuell, kAuf, kStd, kZu]) => { const A = window.__ausbauA(), fm = A.a8b.fm, fd = A.a8.fd, g = window.__geld().g, aus = {};
           const bar = () => g.stand('sp:bar').s + g.stand('sp:bar').w; g.schoepfe('sp:bar', 20000, 's', 'entwickler'); fd.tasche.length = 0;
           __sprung(i); __schritt(0.05, 6); eval(kSa); __schritt(0.05, 4); aus.sa = A.a8b.meldung(); __sprung(i); __schritt(0.05, 6);
@@ -428,7 +429,7 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
     const da9 = await p.evaluate(() => { const A = window.__ausbauA && window.__ausbauA(); return A ? A.pakete : null; });
     if (!da9 || !da9.includes('A9')) f.push('Ausbau A9 fehlt in der Seite (window.__ausbauA, Paket A9)');
     else { const P9 = ['Test: A9 – Telefon-Auftrag: Kurier', 'Test: A9 – Telefon-Auftrag: Fahrdienst'], pl = await p.evaluate(P => P.map(n => D.orte.map((o, i) => [i, o.n, o.k, o.soll || '']).find(o => o[1] === n) || null), P9);
-      for (let k = 0; k < 2; k++) if (!pl[k] || pl[k][2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: ' + P9[k]);
+      for (let k = 0; k < 2; k++) if (!pl[k] || !GR.gruppeOk(pl[k][2])) f.push('Sprungpunkt fehlt: ' + P9[k]);
       if (pl[0] && pl[1]) { const r = await p.evaluate(([i, j, kK, kF, kAb, kAn, kZiel, kVor]) => { const A = window.__ausbauA(), tf = A.a9.tf, g = window.__geld().g, au = A.a4 ? A.a4.au : null, aus = {};
           const w = () => g.stand('sp:bar').w;
           __sprung(i); __schritt(0.05, 6); aus.fenster0 = tf.klingelnde().length; eval(kK); __schritt(0.05, 4); aus.zelle = A.a9.meldung();
@@ -463,7 +464,7 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
     const da10 = await p.evaluate(() => { const A = window.__ausbauA && window.__ausbauA(); return A ? A.pakete : null; });
     if (!da10 || !da10.includes('A10a')) f.push('Ausbau A10a fehlt in der Seite (window.__ausbauA, Paket A10a)');
     else { const n10 = 'Test: A10 – Rauchen: Kippen am Kiosk, Entzug, Nüchternheit', pl = await p.evaluate(n => D.orte.map((o, i) => [i, o.n, o.k, o.soll || '']).find(o => o[1] === n) || null, n10);
-      if (!pl || pl[2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: ' + n10);
+      if (!pl || !GR.gruppeOk(pl[2])) f.push('Sprungpunkt fehlt: ' + n10);
       else { const r = await p.evaluate(([i, kKauf, kRauch, k4, k22]) => { const A = window.__ausbauA(), su = A.a10.su, W = A.a10.W, g = window.__geld().g, aus = {};
           __sprung(i); __schritt(0.05, 30); window.__wirtschaftZeichne(); const L = window.__wirtschaft().hier(); aus.hier = L && L.id; aus.text = !!L && D.orte[i].soll.includes('(' + L.id + ', Kiosk');
           if (!L) return aus; const d0 = Math.floor(W.uhr.t / 86400) + 1; let d = d0; while (d % 7 >= 5) d++; W.uhr.t = d * 86400 + 11 * 3600; __schritt(0.05, 4); window.__wirtschaftZeichne();
@@ -485,7 +486,7 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
     const da10b = await p.evaluate(() => { const A = window.__ausbauA && window.__ausbauA(); return A ? A.pakete : null; });
     if (!da10b || !da10b.includes('A10b')) f.push('Ausbau A10b fehlt in der Seite (window.__ausbauA, Paket A10b)');
     else { const n10b = 'Test: A10b – Ware nehmen: Rausch, Absturz, Gewöhnung', pl = await p.evaluate(n => D.orte.map((o, i) => [i, o.n, o.k, o.soll || '']).find(o => o[1] === n) || null, n10b);
-      if (!pl || pl[2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: ' + n10b);
+      if (!pl || !GR.gruppeOk(pl[2])) f.push('Sprungpunkt fehlt: ' + n10b);
       else { const r = await p.evaluate(([i, kFuell, kNimm, kTag, k21]) => { const A = window.__ausbauA(), ra = A.a10b.ra, wa = A.a6.wa, W = A.a10b.W, g = window.__geld().g, aus = {};
           __sprung(i); __schritt(0.05, 30); const h = wa.hehler_hier(); aus.hier = h && h.id; aus.text = !!h && D.orte[i].soll.includes('(' + h.id + ', ');
           // Einrichten: Tasche leer (die Abschnitte davor haben gekauft), dann über den Knopf je Sorte ein Stück
@@ -508,12 +509,12 @@ const dAus = datei => { const s = fs.readFileSync(datei, 'utf8'), i = s.indexOf(
     else { const n11 = 'Test: A11 – Speichern in der eigenen Wohnung, Laden', pl = await p.evaluate(n => D.orte.map((o, i) => [i, o.n, o.k, o.soll || '']).find(o => o[1] === n) || null, n11);
       // Lauf 15, Paket A11b: am Kiosk des Sprungpunkts „Pleite erzwingen“ (Knopf der Betriebe, Laden vor dir); er muss nach dem Laden weiter leer sein
       const n11b = 'Test: A11b – Stadt speichern: Pleite bleibt nach dem Laden', pb = await p.evaluate(n => D.orte.map((o, i) => [i, o.n, o.k, o.soll || '']).find(o => o[1] === n) || null, n11b);
-      let r11b = null; if (!da11.includes('A11b') || !pb || pb[2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: ' + n11b);
+      let r11b = null; if (!da11.includes('A11b') || !pb || !GR.gruppeOk(pb[2])) f.push('Sprungpunkt fehlt: ' + n11b);
       else { r11b = await p.evaluate(([i, kPleite]) => { const b = window.__betriebe().b, aus = {}; __sprung(i); __schritt(0.05, 30); window.__wirtschaftZeichne(); const m = /\((L\d+), Kiosk\)/.exec(D.orte[i].soll); aus.id = m ? m[1] : null; const H_ = window.__wirtschaft().hier(); aus.hier = H_ && H_.id;
           const s = aus.id && b.S.get(aus.id); aus.vor = s ? s.stand : null; if (!s) return aus; eval(kPleite); __schritt(0.05, 5); aus.nach = s.stand; aus.ben = s.L.benannte.length; aus.orig = s.orig ? s.orig.benannte.length : -1; return aus; }, [pb[0], knopf('Pleite erzwingen')]);
         console.log('A11b vor dem Speichern:', JSON.stringify(r11b));
         if (!r11b.id || r11b.hier !== r11b.id || r11b.vor !== 'offen' || r11b.nach !== 'leer' || r11b.ben !== 0) { f.push('A11b Pleite am Kiosk des Sprungpunkts: ' + JSON.stringify(r11b)); r11b = null; } }
-      if (!pl || pl[2] !== 'Neu zum Testen') f.push('Sprungpunkt fehlt: ' + n11);
+      if (!pl || !GR.gruppeOk(pl[2])) f.push('Sprungpunkt fehlt: ' + n11);
       else { const r = await p.evaluate(([i, kKonto, kKauf, kSpeichern]) => { const A = window.__ausbauA(), sp = A.a11.sp, im = A.a5.im, wa = A.a6.wa, W = A.a11.W, g = window.__geld().g, aus = {};
           __sprung(i); __schritt(0.05, 30); const X = im.hier(); aus.hier = X && X.id; aus.text = !!X && D.orte[i].soll.includes('Wohnung ' + X.id + ' (');
           // Lauf 16 (A12b): eine Fahndung aus den Abschnitten davor (Kontrolle am Ziel der Telefon-Aufträge, stiller Alarm) beenden – sonst sperrt sie Kauf und Speichern; gemeldet in fahndung_vorher

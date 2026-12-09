@@ -1,0 +1,13 @@
+$ node /home/user/theblock/test/k3-innen-vorlagen-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-innen-vorlagen-welt
+Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB, geladen in 12 s
+ROT  X0 Ladetest (lädt ohne Fehler, Räume und Proben gleich den Daten, Sprungpunkte)
+       Sprungpunkt [Altbauwohnung] vor der Tür fehlt in „Neu zum Testen“
+       Sprungpunkt [Altbauwohnung] drinnen fehlt in „Neu zum Testen“
+       Sprungpunkt [Plattenwohnung] vor der Tür fehlt in „Neu zum Testen“
+       Sprungpunkt [Plattenwohnung] drinnen fehlt in „Neu zum Testen“
+       Sprungpunkt [Garage oder Werkstatt] vor der Tür fehlt in „Neu zum Testen“
+       Sprungpunkt [Garage oder Werkstatt] drinnen fehlt in „Neu zum Testen“
+       Sprungpunkt [Keller] vor der Tür fehlt in „Neu zum Testen“
+       Sprungpunkt [Keller] drinnen fehlt in „Neu zum Testen“
+ERGEBNIS: 0 von 5 – Abbruch nach X0

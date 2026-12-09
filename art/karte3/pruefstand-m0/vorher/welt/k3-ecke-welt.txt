@@ -1,0 +1,9 @@
+$ node /home/user/theblock/test/k3-ecke-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-ecke-welt
+Ecken: 2
+  Test: Fahren – enge Ecke rechts · Turbo GT: 2 von 19 Einlenkpunkten – 2 m (45 km/h), 3 m (45 km/h)
+  Test: Fahren – enge Ecke rechts · Rostlaube: 0 von 19 Einlenkpunkten
+  Test: Fahren – enge Ecke links · Turbo GT: 0 von 19 Einlenkpunkten
+  Test: Fahren – enge Ecke links · Rostlaube: 0 von 19 Einlenkpunkten
+Seitenfehler: keine
+ECKE WELT: FEHLER

@@ -4,6 +4,7 @@
 // → Fahndung. Probelauf der Seite = Node auf denselben Daten (Prüfsumme). Keine Fehler der Seite. Gegenprobe: eine Probe ohne B6 (Gamedesign-Probe) muss rot sein.
 // Aufruf (aus einem Arbeitsordner): node /home/claude/theblock/test/k3-autoklau-welt.cjs [datei] [--gegenprobe]   → „B6 WELT: ok“ oder „B6 WELT: FEHLER …“
 const { chromium } = require('playwright');
+const GR = require('./k3-gruppe.cjs').art(process.argv.slice(2).find(a => a.endsWith('.html')) || '');   // M0: Gruppen-Erwartung (Probe der Spur oder Hauptfassung), test/k3-gruppe.cjs
 const path = require('path'), fs = require('fs');
 const ROOT = path.join(__dirname, '..');
 const SOLL = { orte: ['Test: Verkehr B – Auto aufbrechen (Bahnhof)', 'Test: Verkehr B – Fahrer herausziehen (Ampel Bahnhof)', 'Test: Verkehr B – gesuchtes Auto (Sachfahndung)'], gruppe: 'Neu zum Testen',
@@ -28,7 +29,7 @@ async function pruefe(datei) {
   if (!k.kern) f.push('Kern Autoklau fehlt'); if (!k.probe) f.push('Probe Autoklau fehlt'); if (!k.system) f.push('kein System „autoklau“ in „folgen“'); if (!k.vor) f.push('kein Helfer „autoklau_vor“ in „stadt“');
   if (k.arten !== Object.keys(SOLL.arten).length) f.push('Arten in NPC I fehlen oder falsche Klasse (' + k.arten + ' von ' + Object.keys(SOLL.arten).length + ')'); if (k.knoepfe !== SOLL.knoepfe.length) f.push('Knöpfe fehlen (' + k.knoepfe + ' von ' + SOLL.knoepfe.length + ')');
   const orte = []; for (const n of SOLL.orte) { const o = await p.evaluate(n => { const i = D.orte.findIndex(q => q.n === n); return i < 0 ? null : { i, k: D.orte[i].k, soll: (D.orte[i].soll || '').length }; }, n);
-    if (!o) f.push('Sprungpunkt fehlt: ' + n); else if (o.k !== SOLL.gruppe || o.soll < 100) f.push('Sprungpunkt nicht in „' + SOLL.gruppe + '“ oder ohne Text: ' + n); else orte.push(o); }
+    if (!o) f.push('Sprungpunkt fehlt: ' + n); else if (!GR.gruppeOk(o.k) || o.soll < 100) f.push('Sprungpunkt nicht in ' + GR.name + ' oder ohne Text: ' + n); else orte.push(o); }
   const taste = () => p.evaluate(() => { dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyF', key: 'f' })); dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyF', key: 'f' })); });
   const klick = n => p.evaluate(n => { const x = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(e => e.textContent.startsWith(n)); if (x) x.click(); return !!x; }, n);
   if (k.probe && orte.length === SOLL.orte.length) {

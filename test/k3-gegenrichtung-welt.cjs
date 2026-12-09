@@ -5,6 +5,7 @@
 // berühren sie sich in mindestens 3 Fällen. Gegenprobe: dieselbe Prüfung an der Probe vor B1g muss rot sein.
 // Aufruf (aus einem Arbeitsordner): node /home/claude/theblock/test/k3-gegenrichtung-welt.cjs [datei] [--gegenprobe]   → „B1G WELT: ok“ oder „B1G WELT: FEHLER …“
 const { chromium } = require('playwright');
+const GR = require('./k3-gruppe.cjs').art(process.argv.slice(2).find(a => a.endsWith('.html')) || '');   // M0: Gruppen-Erwartung (Probe der Spur oder Hauptfassung), test/k3-gruppe.cjs
 const SOLL = { punkt: 'Test: Verkehr B – Sattelzug wartet am Knick auf den Gegenverkehr (Wallring, StVO § 6)', gruppe: 'Neu zum Testen', versatz: [-20, -15, -10, -5, 0, 5, 10, 15, 20], vor: 40, sek: 20, leer_min: 3,
   // die drei Engstellen 12/4,4 m am Wallring: Richtung, Gegenrichtung, Lage der Nasen bei der ersten Berührung (eigene Abtastung art/karte3/ausbau-b/b1g-abtastung.txt)
   stellen: [[97, 96, 74.0, 32.4], [101, 100, 32.0, 39.4], [117, 116, 96.5, 25.9]] };
@@ -20,7 +21,7 @@ async function pruefe(datei) {
     const kern = await p.evaluate(() => { const { V } = __k3(), V3 = (window.K3 || {}).Verkehr3 || {}; return { nb: !!V3.GG, fn: typeof V.gegenspur === 'function' }; });
     if (!kern.nb || !kern.fn) f.push('Verkehrskern ohne B1g (GG oder gegenspur fehlt)');
     const ort = await p.evaluate(n => { const i = D.orte.findIndex(q => q.n === n); return i < 0 ? null : { i, k: D.orte[i].k, soll: (D.orte[i].soll || '').length }; }, SOLL.punkt);
-    if (!ort) f.push('Sprungpunkt fehlt: ' + SOLL.punkt); else if (ort.k !== SOLL.gruppe || ort.soll < 100) f.push('Sprungpunkt nicht in „' + SOLL.gruppe + '“ oder ohne Text');
+    if (!ort) f.push('Sprungpunkt fehlt: ' + SOLL.punkt); else if (!GR.gruppeOk(ort.k) || ort.soll < 100) f.push('Sprungpunkt nicht in ' + GR.name + ' oder ohne Text');
     if (ort && kern.nb) {
       await p.addStyleTag({ content: '#hilfe,#dev{display:none}' });
       r = await p.evaluate(([o, S]) => {

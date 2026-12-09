@@ -1,0 +1,9 @@
+$ node /home/user/theblock/test/k3-npc-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-npc-welt
+Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB
+Probelauf Seite: {"summe":3892611183,"reaktionen":44,"zeugen":5} · Node: 3892611183
+Sprungpunkte: Test: Leute – Markt (Streit, Gefahr) [Getestet (Gamedesign 25.–27.11.)] · Test: Leute – Überfall mit Zeugen (Kiosk) [Getestet (Gamedesign 25.–27.11.)] · Test: Leute – Auto auf Leute zu [Getestet (Gamedesign 25.–27.11.)]
+Markt: {"streit":{"nah0":11.2,"ereignisse":1,"reaktionen":2,"wahr":2,"laeufer":36,"je":{"einmischen":2}},"flieh":8,"aktiv":15,"zettel":"Leute (Probe) (Platzhalter-Zettel; Kästchen: rot flieht/weicht aus, gelb gafft/schaut, blau ruft Polizei, orange mischt sich ein)gerade: 8 flieht, 6 schaut, 1 gafft · Läufer 36bisher: 10 Ereignisse, 22× wahrgenommen, 17 Reaktionen, 0× vor deinem Auto ausgewich"}
+Kästchen gezeichnet: 15
+Kiosk: {"m0":"Überfall: ok","laden":"L099","uhr":"14:39","ueberfaelle":1,"zeugen":3,"art":"ueberfall_laden","sahen":3,"melden":1,"zettel":"Leute (Probe) (Platzhalter-Zettel; Kästchen: rot flieht/weicht aus, gelb gafft/schaut, blau ruft Polizei, orange mischt sich ein)gerade: 2 flieht, 1 schaut, 1 ruft Polizei (will melden), 2 gafft · Läufer 36bisher: 16 Ereignisse, 37× wahrgenommen, 30 Reaktionen, 0× vor deinem Auto ausgewichen, 9 Panikletztes Verbrechen (ueberfall_laden): 3 Zeugen, 3 sahen es, 3 können dich beschreiben, 1 wollen mel"}
+NPC-WELT: FEHLER ["Sprungpunkte „Test: Leute – …“ fehlen (3)"]

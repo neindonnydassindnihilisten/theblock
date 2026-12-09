@@ -1,0 +1,12 @@
+$ node /home/user/theblock/test/k3-betriebe-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-betriebe-welt
+Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB
+Probelauf Seite: {"summe":1084492211,"tage":40,"handlungen":7,"fehler":0} · Node: 1084492211
+Sprungpunkte: Test: Betriebe – Kiosk [Getestet (Gamedesign 25.–27.11.)] · Test: Betriebe – Kneipe [Getestet (Gamedesign 25.–27.11.)] · Test: Betriebe – Supermarkt (Kette) [Getestet (Gamedesign 25.–27.11.)]
+Test: Betriebe – Kiosk: {"laden":"L310","art":"kiosk","zettel":"Betrieb (Platzhalter-Zettel)am Tresen jetzt 1.033,80 DMSchutzgeld wäre 250,00 DM/Woche · Kaufpreis 29.700,00 DM"}
+  Überfall: {"meldung":"Überfall: Beute 1.040,27 DM (Schwarzgeld)","schwarz":104027,"ueberfaelle":1,"geld":{"negativ":0,"nicht_ganzzahl":0,"konto_schwarz":0,"schwarz_abweichung":0,"sauber_ohne_quelle":0}}
+Test: Betriebe – Kneipe: {"laden":"L302","art":"kneipe","zettel":"Betrieb (Platzhalter-Zettel)am Tresen jetzt 40,50 DMSchutzgeld wäre 250,00 DM/Woche · Kaufpreis 374.200,00 DMÜberfall: Beute 1.040,27 DM (Schwarzgeld)"}
+  Kauf: {"eigen":true,"meldung":"Betrieb kaufen: ok (374.200,00 DM)","zettel":"Betrieb (Platzhalter-Zettel)dein Betrieb · Einnahmen-Fach 0,00 DM · Wasch-Fach 0,00 DM (je Tag höchstens die Hälfte des Vortagsumsatzes, davon 15 % Steuer)Betrieb kaufen: ok (374.200,00 DM)"}
+Test: Betriebe – Supermarkt (Kette): {"laden":"L350","art":"supermarkt","zettel":"Betrieb (Platzhalter-Zettel)am Tresen jetzt 2.775,08 DMKette oder Gewerbe: nicht kaufbar, kein SchutzgeldBetrieb kaufen: ok (374.200,00 DM)"}
+  Pleite: {"stand":"leer","zettel":"Betrieb (Platzhalter-Zettel)ZU VERMIETEN (Platzhalter-Schild) · leer seit Tag 1, neuer Laden nach 14 TagenPleite: ok"}
+BETRIEBE-WELT: FEHLER ["Sprungpunkte „Test: Betriebe – …“ fehlen"]

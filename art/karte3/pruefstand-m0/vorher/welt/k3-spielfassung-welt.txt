@@ -1,0 +1,11 @@
+$ node /home/user/theblock/test/k3-spielfassung-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-spielfassung-welt
+SF0 ok
+SF1 ok
+SF2 ok
+SF3 ok
+SF4 ok
+SF5 ok
+SF6 ok
+SF7 ok
+SF8 ok

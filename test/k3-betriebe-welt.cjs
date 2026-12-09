@@ -4,6 +4,7 @@
 // Betrieb kaufen über den Knopf; „Pleite erzwingen“ zeigt „ZU VERMIETEN“. Gegenprobe: gegen die Hauptspieldatei meldet er „Betriebe fehlt“.
 // Aufruf aus einem Arbeitsordner: node /home/claude/theblock/test/k3-betriebe-welt.cjs [datei]
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
+const GR = require('./k3-gruppe.cjs').art(process.argv.slice(2).find(a => a.endsWith('.html')) || '');   // M0: Gruppen-Erwartung (Probe der Spur oder Hauptfassung), test/k3-gruppe.cjs
 const ROOT = path.join(__dirname, '..');
 (async () => {
   const datei = process.argv[2] || path.join(ROOT, 'dist/der-block-karte3-probe-gamedesign.html');
@@ -20,7 +21,7 @@ const ROOT = path.join(__dirname, '..');
       const pr = await p.evaluate(() => window.__betriebe().probe());
       console.log('Probelauf Seite:', JSON.stringify(pr), '· Node:', PL.summe); if (pr.summe !== PL.summe || pr.fehler) f.push('Prüfsumme Seite ' + pr.summe + ' ≠ Node ' + PL.summe);
       const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k]).filter(o => o[1].startsWith('Test: Betriebe')));
-      console.log('Sprungpunkte:', t.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (t.length !== 3 || t.some(x => x[2] !== 'Neu zum Testen')) f.push('Sprungpunkte „Test: Betriebe – …“ fehlen');
+      console.log('Sprungpunkte:', t.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (t.length !== 3 || t.some(x => !GR.gruppeOk(x[2]))) f.push('Sprungpunkte „Test: Betriebe – …“ fehlen');
       const knopf = t => `[...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent === ${JSON.stringify(t)}).click()`;
       for (const [i, name] of t) {
         const r = await p.evaluate(([i, kn]) => { __sprung(i); __schritt(0.05, 6); window.__wirtschaftZeichne(); window.__betriebeZeichne(); const H = window.__wirtschaft().hier(), z = document.getElementById('bzettel');

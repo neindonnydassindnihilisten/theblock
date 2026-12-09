@@ -4,6 +4,7 @@
 // „Handtaschenraub hier“ – Panik, beide fliehen; jeder Knopf mit Wirkung (F80); Selbstprüfungen. Runden genau in einem Aufruf (LC4).
 // Aufruf aus einem Arbeitsordner: node /home/claude/theblock/test/k3-szenen-welt.cjs [datei]
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
+const GR = require('./k3-gruppe.cjs').art(process.argv.slice(2).find(a => a.endsWith('.html')) || '');   // M0: Gruppen-Erwartung (Probe der Spur oder Hauptfassung), test/k3-gruppe.cjs
 const ROOT = path.join(__dirname, '..');
 const SOLL = { dauer: 30 };
 (async () => {
@@ -19,7 +20,7 @@ const SOLL = { dauer: 30 };
     else {
       const tag0 = await p.evaluate(() => Math.floor(window.__szenen().W.uhr.t / 86400)); if (tag0 !== 0) f.push('Start nicht am Tag 0: Tag ' + tag0);
       const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k])), rc = t.filter(o => o[1].startsWith('Test: Szenen – '));
-      console.log('Sprungpunkte:', rc.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (rc.length !== 2 || rc.some(x => x[2] !== 'Neu zum Testen')) f.push('Sprungpunkte „Test: Szenen – …“: ' + rc.length + ' statt 2 in „Neu zum Testen“');
+      console.log('Sprungpunkte:', rc.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (rc.length !== 2 || rc.some(x => !GR.gruppeOk(x[2]))) f.push('Sprungpunkte „Test: Szenen – …“: ' + rc.length + ' statt 2 in „Neu zum Testen“');
       if (rc.length === 2) {
         await p.evaluate(i => __sprung(i), rc[0][0]); await p.waitForTimeout(800);
         const a = await p.evaluate(SOLL => { const X = window.__szenen(), Z = X.Z, nk = window.__nahkampf(), F = nk.F, N = nk.N, O = {};

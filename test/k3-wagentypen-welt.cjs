@@ -4,6 +4,7 @@
 // (eigene Rechnung aus D.k3typ und den Vierteln), es fahren verschiedene Modelle, am Hafen auch lange; keine Zusammenstöße. Gegenprobe: Gamedesign-Probe (ohne Typen) muss rot sein.
 // Aufruf (aus einem Arbeitsordner): node /home/claude/theblock/test/k3-wagentypen-welt.cjs [datei] [--gegenprobe]   → „B2 WELT: ok“ oder „B2 WELT: FEHLER …“
 const { chromium } = require('playwright');
+const GR = require('./k3-gruppe.cjs').art(process.argv.slice(2).find(a => a.endsWith('.html')) || '');   // M0: Gruppen-Erwartung (Probe der Spur oder Hauptfassung), test/k3-gruppe.cjs
 const SOLL = { punkte: [['Test: Verkehr B – Wagentypen Hafen (Tag)', 12, true], ['Test: Verkehr B – Wagentypen Meile (Nacht)', 22, false]], gruppe: 'Neu zum Testen', sekunden: 180, modelle_min: 5, erzeugt_min: 15 };
 async function pruefe(datei) {
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); const f = [], r = [];
@@ -14,7 +15,7 @@ async function pruefe(datei) {
   if (!k.kern) f.push('Kern Wagentypen fehlt in der Datei'); if (!k.daten) f.push('D.k3typ fehlt'); if (!k.probe || !k.blase) f.push('die Blase des Motors hat keine Wagentypen');
   if (k.kern && k.blase) for (const [nm, uhr, lang] of SOLL.punkte) {
     const o = await p.evaluate(n => { const i = D.orte.findIndex(q => q.n === n); return i < 0 ? null : { i, k: D.orte[i].k, soll: (D.orte[i].soll || '').length }; }, nm);
-    if (!o) { f.push('Sprungpunkt fehlt: ' + nm); continue; } if (o.k !== SOLL.gruppe || o.soll < 100) { f.push('Sprungpunkt nicht in „' + SOLL.gruppe + '“ oder ohne Text: ' + nm); continue; }
+    if (!o) { f.push('Sprungpunkt fehlt: ' + nm); continue; } if (!GR.gruppeOk(o.k) || o.soll < 100) { f.push('Sprungpunkt nicht in ' + GR.name + ' oder ohne Text: ' + nm); continue; }
     const e = await p.evaluate(([o, S, uhr]) => {
       sprung(o.i); __kam.modus = 1; const { V, W } = __k3(); W.uhr.stelle(uhr);
       const T = D.k3typ, KAT = new Map(T.fahrzeuge.map(f => [f.id, f])), innen = (P, x, y) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };

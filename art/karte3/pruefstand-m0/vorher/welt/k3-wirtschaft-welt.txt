@@ -1,0 +1,11 @@
+$ node /home/user/theblock/test/k3-wirtschaft-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html
+# Ordner /tmp/pruefstand-mh/welt/k3-wirtschaft-welt
+Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.36 MB
+Probelauf Seite: {"summe":2259499317,"tage":7,"fehler":0} · Node: 2259499317
+Daten gleich wie wirtschaft.json: 476 / 3371 / 2456 / 81854
+Sprungpunkte: Test: Wirtschaft – Kiosk [Getestet (Gamedesign 25.–27.11.)] · Test: Wirtschaft – Supermarkt [Getestet (Gamedesign 25.–27.11.)] · Test: Wirtschaft – Kneipe [Getestet (Gamedesign 25.–27.11.)]
+Test: Wirtschaft – Kiosk: {"laden":"L310","art":"kiosk","zettel":"Kiosk Halbe Stunde (kiosk · Platzhalter-Zettel)offen · Kasse 19.800,00 DM · Umsatz bisher 0,00 DMSchachtel Zigaretten: 5,00 DM · Lager 1737 / Soll 1737Zeitung: "}
+Test: Wirtschaft – Supermarkt: {"laden":"L350","art":"supermarkt","zettel":"[Supermarkt 8] (supermarkt, Kette · Platzhalter-Zettel)offen · Kasse 65.000,00 DM · Umsatz bisher 0,00 DMWarenkorb (Platzhalter-Einheit): 10,00 DM · Lager 9011 "}
+Test: Wirtschaft – Kneipe: {"laden":"L302","art":"kneipe","zettel":"Bierquelle Ost (kneipe · Platzhalter-Zettel)offen · Kasse 19.800,00 DM · Umsatz bisher 0,00 DMBier 0,5 l: 3,80 DM · Lager 1703 / Soll 1703Korn 2 cl: 2,00 DM · L"}
+Mangel und Lieferung: {"laden":"L302","p0":380,"p1":494,"bestand":1248,"soll":1449,"geliefert":2,"pruefe":{"markt_abweichung":0,"lager_negativ":0},"geld":{"negativ":0,"nicht_ganzzahl":0,"konto_schwarz":0,"schwarz_abweichung":0,"sauber_ohne_quelle":0}}
+WIRTSCHAFT-WELT: FEHLER ["Sprungpunkte „Test: Wirtschaft – …“ fehlen"]

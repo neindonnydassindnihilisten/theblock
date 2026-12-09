@@ -5,6 +5,7 @@
 // vorspulen bis zur Endstelle. Gegenprobe: gegen die Hauptspieldatei „Straßenbahn fehlt“.
 // Aufruf aus einem Arbeitsordner: node /home/claude/theblock/test/k3-strassenbahn-welt.cjs [datei]
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
+const GR = require('./k3-gruppe.cjs').art(process.argv.slice(2).find(a => a.endsWith('.html')) || '');   // M0: Gruppen-Erwartung (Probe der Spur oder Hauptfassung), test/k3-gruppe.cjs
 const ROOT = path.join(__dirname, '..');
 (async () => {
   const datei = process.argv[2] || path.join(ROOT, 'dist/der-block-karte3-probe-gamedesign.html');
@@ -27,7 +28,7 @@ const ROOT = path.join(__dirname, '..');
       console.log('Probelauf Seite:', JSON.stringify(pr), '· Node (Daten der Seite):', pn.summe, JSON.stringify(pn.vor));
       if (pr.summe !== pn.summe || !pr.ein || !pr.vor || !pr.vor.ok) f.push('Probelauf Seite ' + pr.summe + ' ≠ Node ' + pn.summe + ' oder nicht eingestiegen/vorgespult');
       const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k]).filter(o => o[1].startsWith('Test: Straßenbahn')));
-      console.log('Sprungpunkte:', t.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (t.length !== 3 || t.some(x => x[2] !== 'Neu zum Testen')) f.push('Sprungpunkte „Test: Straßenbahn – …“ fehlen');
+      console.log('Sprungpunkte:', t.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (t.length !== 3 || t.some(x => !GR.gruppeOk(x[2]))) f.push('Sprungpunkte „Test: Straßenbahn – …“ fehlen');
       const knopf = (txt) => p.evaluate((txt) => { const e = [...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent.startsWith(txt)); if (!e) return 'Knopf fehlt: ' + txt; e.click(); return window.__strassenbahn().meldung(); }, txt);
       const GLEIS = new Set(TD.gleis.nord.concat(TD.gleis.sued).map(r => 'S' + r + '_0').concat(TD.linien[0].wege.flat().map(b => 'B' + b)));
       // bis eine Bahn an Halt id steht (vorher „hierher“)

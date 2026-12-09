@@ -4,6 +4,7 @@
 // am Grün erscheinen um 15 Uhr Benannte (weiße Kästchen). Gegenprobe: gegen die Hauptspieldatei meldet er „NPC2 fehlt“.
 // Aufruf aus einem Arbeitsordner: node /home/claude/theblock/test/k3-npc2-welt.cjs [datei]
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
+const GR = require('./k3-gruppe.cjs').art(process.argv.slice(2).find(a => a.endsWith('.html')) || '');   // M0: Gruppen-Erwartung (Probe der Spur oder Hauptfassung), test/k3-gruppe.cjs
 const ROOT = path.join(__dirname, '..');
 (async () => {
   const datei = process.argv[2] || path.join(ROOT, 'dist/der-block-karte3-probe-gamedesign.html');
@@ -20,7 +21,7 @@ const ROOT = path.join(__dirname, '..');
       const pr = await p.evaluate(() => window.__npc2().probe());
       console.log('Probelauf Seite:', JSON.stringify(pr), '· Node:', PL.summe); if (pr.summe !== PL.summe) f.push('Prüfsumme Seite ' + pr.summe + ' ≠ Node ' + PL.summe);
       const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k]).filter(o => o[1].startsWith('Test: Leute II')));
-      console.log('Sprungpunkte:', t.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (t.length !== 2 || t.some(x => x[2] !== 'Neu zum Testen')) f.push('Sprungpunkte „Test: Leute II – …“ fehlen (' + t.length + ')');
+      console.log('Sprungpunkte:', t.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (t.length !== 2 || t.some(x => !GR.gruppeOk(x[2]))) f.push('Sprungpunkte „Test: Leute II – …“ fehlen (' + t.length + ')');
       const knopf = t => `[...document.querySelectorAll('#devknoepfe button, #uiFenster .ui-inhalt button')].find(b => b.textContent === ${JSON.stringify(t)}).click()`;
       const markt = t.find(x => x[1].includes('Markt')), gruen = t.find(x => x[1].includes('Grün'));
       if (markt) {
