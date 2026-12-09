@@ -40281,6 +40281,37 @@
      "status": "offen"
     }
    ]
+  },
+  {
+   "id": "2026-12-09-1346-zusammenfuehren",
+   "zeit": "2026-12-09 13:46",
+   "eingetragen": "09.12.2026, 13:48",
+   "wortlaut": "Projektinhaber, 09.12.2026, 13:46: „weiter und bitte mal eine zusammenfassung was passiert ist und was mein kolleg neu gemachtr hat (schau auf github) er hat auch weitergearbeitet und wir sollten jetzt alles vorbereiten um die versionen zusammenzuführen. kann sein, dass er auch schon sachen von github übernommen hat (minimap). geh das mit mir durch.“ — Auswahl 13:5x: Hauptzweig „Seiner (Vorschlag)“; Zeitpunkt „Jetzt sofort“; Spieldatei „Seine Raster-Stadt (Vorschlag)“; Wünsche „Hier weiter bauen“.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Offene Lieferung abschließen (Abnahme, Commit)."
+    },
+    {
+     "nr": 2,
+     "text": "Zusammenfassung: was seit dem 03.12. hier passiert ist."
+    },
+    {
+     "nr": 3,
+     "text": "Auf GitHub nachsehen, was der Kollege neu gemacht hat (auch ob er schon Teile von hier übernommen hat, z. B. Minimap)."
+    },
+    {
+     "nr": 4,
+     "text": "Zusammenführen vorbereiten und mit dem Projektinhaber durchgehen (Fragen, kein Zusammenführen ohne Okay)."
+    }
+   ],
+   "status": "in Arbeit",
+   "deutung": "Erst lesen und vergleichen, nichts zusammenführen; Plan mit Rückfragen.",
+   "okay": {
+    "wortlaut": "Seiner (Vorschlag)",
+    "zeit": "09.12.2026, 13:5x (Zusammenführen in claude/project-thread-u7fbq2, jetzt; Raster-Stadt Hauptfassung)"
+   },
+   "system": "spielstand"
   }
  ]
 }

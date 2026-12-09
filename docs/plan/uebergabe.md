@@ -1,4 +1,4 @@
-# THE BLOCK – Übergabe (Fassung 99, 03.12.2026, 18:30; Kopfteil Zusammenführen bis Autos als Rechteck; Rest Fassung 90)
+# THE BLOCK – Übergabe (Fassung 101, 09.12.2026, 14:00; Zusammenführen der Linien ausbau-gesamt und project-thread-u7fbq2; Kopfteil bis Autos als Rechteck; Rest Fassung 90)
 
 **Lies zuerst nur diese Seite, ganz.** Sie geht `CLAUDE.md` vor, wo beide sich widersprechen. Danach bei Bedarf: `docs/plan/stadtbau-regeln.md` (alle Formregeln mit Vorbild), Fehlerliste in `docs/plan/arbeitsregeln.md` (Abschnitt 8 und Nachträge, F1–F64), `docs/plan/entscheidungen.md`.
 
@@ -15,6 +15,12 @@
   2. `python3 tools/abnahme.py` (muss ohne Fehler laufen)
   3. `python3 tools/regelcheck.py vollstaendig`
 
+## Zuerst (09.12.2026, 14:00): Zusammengeführt – Auftrag 2026-12-09-1346-zusammenfuehren
+- Die Linie `claude/ausbau-gesamt` (Bilder, Böden, Himmel, Zugänge, Taste O, Minikarte und Stadtplan) ist in `claude/project-thread-u7fbq2` zusammengeführt (Auswahl 13:5x: „Seiner (Vorschlag)“, „Jetzt sofort“). **Gearbeitet wird gemeinsam in `claude/project-thread-u7fbq2`.** `claude/ausbau-gesamt` bleibt als Stand stehen.
+- Der Kollegen-Zweig fing am 06.12. auf 899a9654 an; neu kamen nur drei kleine Korrekturen dazu: Werkstatt und Apotheke ohne Ladenbild (leeres Blatt), Türbild auch an Wänden ohne Kollision (L103), SF5 wartet auf `wi.hier`. Code ohne Konflikt; zusammengelegt wurden nur Aufträge, Entscheidungen, Übergabe und Abnahme-Bericht.
+- **Hauptfassung bleibt die Raster-Stadt** (`dist/der-block-spiel-raster-stadt.html`, Auswahl „Seine Raster-Stadt (Vorschlag)“); `dist/der-block-spiel.html` ist Sicherung der Linie ausbau-gesamt.
+- **Wünsche aus der Linie ausbau-gesamt bleiben hier zu bauen** (Auswahl „Hier weiter bauen“; je mit Bauzettel und Rückfrage, abgestimmt mit dem Licht-Bauzettel und den Ladenfronten der Raster-Stadt): Ladentür mit Schaufenster, Himmel mit Morgen, Nacht dunkler mit Laternen.
+
 ## Zuerst (08.12.2026, 23:58): Raster-Stadt ist Hauptfassung – Auftrag 2026-12-08-2352-mechaniken
 - **Hauptfassung** ist jetzt `dist/der-block-spiel-raster-stadt.html` (sha1 bc77197243d4, im Projekt `0-spielversionen/AKTUELL_2026-12-07_hauptspiel-raster-stadt.html`). Sicherung: `dist/der-block-karte3.html` (c2f47f8405d7) bleibt unverändert; Zweige `claude/optik-raster`, `claude/sicherung-2026-12-07` unberührt. Gearbeitet wird in `claude/project-thread-u7fbq2`.
 - Schwerpunkt: Spielmechaniken, die zusammenspielen, und begehbare Häuser. Keine Kartenpolitur, keine Bilder, keine Namen (Sheet später). Bestandsaufnahme und Stränge M (Mechaniken) und H (Häuser): `docs/plan/mechaniken-plan.md`. Gebaut wird erst nach Okay zum Plan.
@@ -29,6 +35,14 @@
 - Probe 2 (Okay 17:46/17:48): Wandart, Achsen 2,5–3,6 m, Erdgeschoss-Zonen (Varianten O/A/B/C per `?rv=`), vorgemerkte Haustür, Laden bis zur Ecke, Decke der Durchfahrt; R0–R12 grün. Offen: Probe-Okay, Variante, echte Haustüren über die Hausdaten.
 - Stand Probe 1: R0–R7 grün; zweiter Prüfer mit vielen Befunden (Erdgeschoss = gestreckte OG-Zellen, Haustüren an Ladenhäusern fehlen, Eckladen, Durchfahrt ohne Decke). Wartet auf Entscheidung und Probe-Okay des Projektinhabers.
 - Fehlerliste bis F87 gelesen (Kommentar schluckt Code, pipefail); `tools/pruef_kommentar.py` nach jedem Einsatz.
+
+## Zuerst (04.12.2026, 00:05): Bilder, Böden, Himmel, Zugänge – Aufträge 2026-12-03-2003-bilder-einbauen und 2026-12-03-2135-boden-zugaenge
+- **Spielfassung** `dist/der-block-spiel.html` (32,2 MB): Fassade je Haus aus „Generierte Visuals“ (Fachwerk wo die Karte es trägt, Dreck rund die Hälfte, Nachbarn zu 5 % gleich), ruhigere Dächer, Ladenbild und Waren im Menü L, Autobilder beim Händler, Hände in der Ich-Sicht (V im Auto), gezeichnete Böden auf allen 373 ha Flächen (Ursache vorher: flache Planfarben-Schicht `welt_motor.html` Z. 115/200, nicht zu tief), Himmel nach Uhrzeit, Kreis mit Kartensymbol vor jeder Ladentür, Türbild an jeder echten Ladentür (444), **Taste O = reingehen** (Drinnen-Ansicht mit Ladenbild bzw. leerem Blatt; L bleibt das Menü). Alles als Einsätze beim Bau in `welt3.py` (SPIEL_BILDER, SPIEL_BODEN), Motor-Datei und Hauptspieldatei (sha1 c2f47f8405d7) unverändert. Bilder: `art/spiel/` (Herkunft `art/spiel/HERKUNFT.md`, Vorbereitung `tools/karte3/spiel_bilder_vorbereiten.py`).
+- **Bau:** `env GAMEDESIGN=1 AUSBAU_A=1 AUSBAU_B=1 AUSBAU_C=1 AUSBAU_D=1 INNEN=1 SPIEL=1 SPIEL_KIT=1 SPIEL_BILDER=stadt SPIEL_BODEN=stadt VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json /tmp/arb-p --aus dist/der-block-spiel.html` mit `set -o pipefail` (F87); der Bau prüft die Spiel-JS selbst auf Code im Kommentar (F86).
+- **Prüfungen:** `test/k3-bilder-welt.cjs` B1–B5 (Gegenprobe `SPIEL_BILDER_GEGENPROBE=fachwerk`), `test/k3-zugang-welt.cjs` C1–C5 (Gegenprobe `SPIEL_BODEN_GEGENPROBE=flach`); Belege `art/karte3/bilder-pruefung.txt`, `zugang-pruefung.txt`. **B1 rot nur für die Speicher:** zweites Bild per fal erzeugt (`art/spiel/urls.json`), das Original muss der Projektinhaber mit `Originale laden.command` holen, dann das Bild als speicher.webp neben die übrigen Fassaden in `art/spiel/fassade/` legen und `hinterhaus` in `_wahl` ergänzen.
+- **Stand nach dem Zusammenführen (09.12.):** Hauptfassung ist die Raster-Stadt; dort ersetzen Raster-Ladenachsen die Türbilder, der gedeckte Himmel die drei Himmel. `dist/der-block-spiel.html` bleibt als Sicherung.
+- **Offen (zweiter Prüfer, Entscheidung des Kollegen „als Nächstes“):** Ladentür mit Schaufenster (fal), Himmel gedeckter + Morgen (fal), Nacht dunkler mit Laternen (Umbau), Rastertüren in den Fassaden, sich wiederholende Kacheln (Schachtdeckel, Ölflecken), Zustand je Viertel; Stufe 3 Figuren als Leute.
+- **Neue Lehren F85–F87:** auf Bedingungen warten statt Zeit; Bau-Riegel gegen Code im Kommentar; nur ganze Zeilen per Skript ersetzen, Bau mit Rückgabewert.
 
 ## Zuerst (03.12.2026, 18:30): Autos als Rechteck – Auftrag 2026-12-03-1741-autos-haengen (eingetragen 17:41)
 - **Meldung des Kollegen:** Autos bleiben nach Zusammenstößen hängen, nach dem Aussteigen kann man sich nicht bewegen.
