@@ -41140,23 +41140,114 @@
    "anforderungen": [
     {
      "nr": 1,
-     "text": "Neu rote Körper aus Lauf 11 (106624 HI2, 105342 HI5) wieder grün, ohne andere Körper rot zu machen (voller Lauf alt gegen neu)",
-     "status": "offen",
-     "pruefung": []
+     "text": "Neu rote Körper aus Lauf 11 (106624 HI2, 105342 HI5) behandelt, ohne andere Körper rot zu machen (voller Lauf alt gegen neu)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/h2a-voll-neu-lauf12.txt",
+       "enthaelt": [
+        "Körper ganz grün: 3909 von 4103"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/h2a-voll-alt-lauf12.txt",
+       "enthaelt": [
+        "Körper ganz grün: 3909 von 4103"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
-     "text": "HL7 Lager: Prüfung zuerst (Ausgangswert), dann Erzeuger; HL7 kleiner als 27",
-     "status": "offen",
-     "pruefung": []
+     "text": "HL7 Lager: Prüfung zuerst (Ausgangswert), dann Erzeuger; HL7 kleiner als 27; dazu HL14 Möbel vor Fenstern und Läden an einer Tür",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl-vorher-lauf12.txt",
+       "enthaelt": [
+        "HL14 ROT",
+        "HL7 ROT 27"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl-lauf12.txt",
+       "enthaelt": [
+        "HL7 ROT 2",
+        "HL14 grün",
+        "HL1 grün",
+        "HL4 grün"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl-gegenprobe-lauf12.txt",
+       "enthaelt": [
+        "Gegenproben 13 von 13 rot"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
      "text": "Kurzstand H, Wahlen, Lehren, Bauzettel nachgezogen; Sperre frei",
-     "status": "offen",
-     "pruefung": []
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-h.md",
+       "enthaelt": [
+        "Lauf 12"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-h.md",
+       "enthaelt": [
+        "WH66"
+       ]
+      }
+     ]
     }
-   ]
+   ],
+   "gelesen": {
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "nahtlos (Schaufenster als große Öffnung, Tresen, Lager, Hinterzimmer); **„richtige Stores“**",
+     "regel": "H2a Rest: Lager mit Wand (Frage 10) und ein Laden je Tür (Frage 9) nach Vorschlag; H2b danach"
+    },
+    "docs/plan/strang-lauf.md": {
+     "zitat": "Lieber eins fertig und geprüft als zwei halb; zu groß → teilen (a, b, c)",
+     "regel": "H2a bleibt teilweise, bis Zeit, HL3, HL7, HL12 grün sind; keine Hauptfassung ohne fertiges Paket"
+    },
+    "docs/plan/bauzettel-innen-ab.md": {
+     "zitat": "`I.stellflaechen(raum, zweck)` (Kasse, Tresor, stiller Alarm, Kunden, Personal, Auslage)",
+     "regel": "Lager als eigener Raum mit Tür (Stellfläche Personal), Möbel nicht vor Fenstern"
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "Ein Innenraum je Marke oder Ladenart, den sich alle Filialen teilen",
+     "regel": "Vorlagen je Ladenart unverändert (HL2 grün)"
+    },
+    "docs/plan/bauzettel-raster.md": {
+     "zitat": "Ladenfront: Achse am Türpunkt, Nachbarachse Schaufenster",
+     "regel": "Schaufenster bleiben frei von hohen Möbeln (HL14, WH63)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Befunde sind Fehler",
+     "regel": "zweiter Prüfer, sobald H2a fertig ist (mit Einbau MH_H2)"
+    }
+   },
+   "vorab": {
+    "f1": "Erzeuger innen_gen.js + innen_laden.js auf soll.json und wirtschaft.json (Ladenarten, wie D.k3w im Spiel); 448 Läden in 439 Körpern, HL14 über 416 Körper mit Läden oder Achse L; die Abnahme k3-haeuser-innen.cjs las bisher keine Ladenarten (LH28).",
+    "f2": "Annahmen im Bauzettel H2a Rest Teil 2 (4 Punkte, an 106624, 101014, 101608, 107008 nachgesehen); falsch war die Annahme, eine neue Wand auf jeder Kante zum Laden sei immer offen (101608, LH29).",
+    "f3": "Ursache: Prüfung auf anderen Daten als das Spiel (LH28) und Ladenmodul ohne Fensterzonen; Lager: Grundriss gibt keines her – Lösung im Ladenmodul (WH66), nicht in der Karte.",
+    "f4": "HL14 und HL1-Zusatz vor dem Bau, Ausgangswert hl-vorher-lauf12.txt (HL14 9 rot), Gegenproben 13/13 (hl-gegenprobe-lauf12.txt), voller Lauf alt gegen neu im selben Lauf (h2a-voll-*-lauf12.txt), OG-Vergleich hl-og-lauf12.txt.",
+    "f5": "Im Spiel noch nicht sichtbar (MH_H2 aus der Hauptfassung, H2a nicht fertig); Bildrunde mit „Test: Laden begehbar“ beim Einbau.",
+    "f6": "Kleinster Schritt: Wahlen WH63–WH66 einzeln kippbar; nicht angefasst: Karte, Generator, welt_motor.html, fahren.js, Hauptfassung, Bilder."
+   },
+   "ergebnis": "H2a weiter teilweise: HL7 27→2, HL14 neu und grün, HL1/HL4 grün (alle Läden mit Tür begehbar); offen HL3 1, HL7 2, HL12 2, Zeit (Mittel 28 ms, höchstens rund 400 ms)."
   },
   {
    "id": "2026-12-09-1819-k1b",

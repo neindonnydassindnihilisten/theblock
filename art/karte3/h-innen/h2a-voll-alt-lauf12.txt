@@ -1,0 +1,35 @@
+Zeit je Haus (erster Aufruf, 4103 Körper): Mittel 9.06 ms (Grenze 15), höchstens 320.2 ms bei 103168 (Grenze 50) ROT
+== Erzeuger innen_gen.js (4103 Körper) – Türen 3909, Ladentüren aus der Karte 443, Fenster 105416 (als Öffnung frei: 105179), Wandproben 2338341, Räume 190903, Zugang über eigene Öffnung des Erzeugers 706, ohne Stehfläche 21
+HI0 grün
+HI1 ROT (2)
+   105425 Tür T Wand 3: dahinter kein Raum im EG (Boden null)
+   106944 Tür T Wand 1: dahinter kein Raum im EG (Boden null)
+HI2 ROT (237)
+   100963 Fenster F G0: Strahl durch die Mitte gesperrt
+   100963 Fenster OG G1: Strahl durch die Mitte gesperrt
+   100963 Fenster OG G2: Strahl durch die Mitte gesperrt
+   100963 Fenster OG G3: Strahl durch die Mitte gesperrt
+HI3 ROT (96)
+   101342 Wand 2 bei 13.3 m, G0, Höhe 0.30: Strahl geht durch
+   101342 Wand 2 bei 13.3 m, G0, Höhe 2.10: Strahl geht durch
+   101342 Wand 2 bei 13.8 m, G0, Höhe 0.30: Strahl geht durch
+   101342 Wand 2 bei 13.8 m, G0, Höhe 2.10: Strahl geht durch
+HI4 ROT (5)
+   100492 Raum 100492-G0-14: keine Fläche
+   106998 Raum 106998-G0-3: keine Fläche
+   107450 Raum 107450-G1-86: keine Fläche
+   107450 Raum 107450-G2-86: keine Fläche
+HI5 ROT (284)
+   100563: 3 von 7 Räumen ohne Weg von einer Tür (100563-G1-0, 100563-G1-2, 100563-G1-4)
+   101018: kein Raum im Geschoss 0 auf 5.99 m
+   101018: keine Tür, kein Zugang
+   101018: keine Räume
+HI6 grün
+HI7 ROT (57)
+   100563 Wohnung 100563-G1-W0: 6.3 m² (< 20)
+   101014: hinter keiner Haustür (0,9 m) ein Treppenhaus im EG
+   101015: hinter keiner Haustür (0,9 m) ein Treppenhaus im EG
+   101608: hinter keiner Haustür (0,9 m) ein Treppenhaus im EG
+HI8 grün
+Körper ganz grün: 3909 von 4103
+Zeit 1410.9 s
