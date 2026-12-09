@@ -1034,6 +1034,24 @@
     "docs/plan/pruefer-vorlage.md": "f491d0581eee"
    },
    "abgeglichen": "2026-12-09"
+  },
+  "bauen": {
+   "doc": "docs/plan/bauzettel-bauen-mh.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/bausystem.md",
+    "docs/plan/strang-lauf.md",
+    "docs/plan/mehrspieler.md",
+    "docs/plan/pruefer-vorlage.md"
+   ],
+   "hinweis": "STRANG-MH: angelegt 09.12.2026 (Lauf M 23:19, Paket K3 Bausystem). Leseliste nur mit Docs, die im Lauf ganz gelesen wurden (LM36); entscheidungen.md als Abschnitte 12.11., 1:17 und 2:23 im Bauzettel; mechaniken-plan.md Zeile K3 und 4b im Bauzettel.",
+   "stand": {
+    "docs/plan/bausystem.md": "7d05d1e24f68",
+    "docs/plan/strang-lauf.md": "98fa8de11103",
+    "docs/plan/mehrspieler.md": "75f5a1f4c0d0",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee"
+   },
+   "abgeglichen": "2026-12-09"
   }
  },
  "eintraege": [

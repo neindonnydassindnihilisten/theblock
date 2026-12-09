@@ -1,0 +1,67 @@
+# Bauzettel K3 – Bausystem am Kesselhaus (Strang M, Fassung 1, 09.12.2026, 23:22)
+
+Auftrag 2026-12-09-2319-k3 (Lauf M 23:19), Okay „Ja, beide Stränge, 3 Tage“ (Auftrag 2026-12-09-0000-straenge, `strang-lauf.md`). Plan: `mechaniken-plan.md` Abschnitt 4, Zeile K3 – woran fertig: „jedes Bauteil in jeder Stufe baubar; Amt-Besuch und Schmieren als Ablauf; Test je Stufe“.
+
+**K3 geteilt wie K1 und K2:** K3a Kern, Bauplätze und Handlungen (Node, dieser Lauf), K3b in der Welt (Seite, sichtbare Zwischenstände als Platzhalter-Körper, Sprungpunkte, Welttest, Hauptfassung; nächster Lauf).
+
+## 1. Was gebaut wird (K3a)
+- **Bauplätze als Daten-Ergänzung** (keine Karten- oder Generatoränderung): `tools/karte3/bauplaetze_daten.py` liest die Körper des Kesselhauses aus `haeuser.json`, bestimmt den Rahmen am Tor wie `sonderbauten.py` und schreibt `art/karte3/bauplaetze.json` (Grundstück G1 mit Umriss, 2 Stellplätze, Hof, Tor; 7 Bauplätze). Prüfung im Werkzeug: P1 im Grundstück, P2 frei von Körpern, P3 eben (≤ 1 m, Regel G1), P4 Zufahrt und Tür frei, P5 ≥ 2 freie Plätze.
+- **Kern `src/k3/bauen.js`** (`K3.Bauen3`, Klasse `Bauen`, Kurzname `Bau`, Stufe `folgen`, ohne Seite, Geld nur über `geld.js`, fester Zufall über `K3.wuerfel`):
+  - **Katalog** je Bauplatz: erlaubte Bauteile, nächste Stufe, Material, Arbeitsstunden (Ablauf 1 in `bausystem.md` 4).
+  - **Material** (eine Einheit „Baustoff“ für alles): im Baumarkt kaufen und **liefern lassen** (Aufpreis, kommt nach einem Spieltag auf den Hof), kaufen und **selbst holen** im eigenen Transporter (Ladung, dann auf dem Grundstück abladen) oder **klauen** am Baumarkt, wenn er zu ist (verdächtiges Verhalten als Ereignis für Zeugen und Polizei, je Nacht einmal).
+  - **Bauen selbst**: anfangen (Material wird verbraucht, Baugrube), arbeiten (je Handlung 2 Spielstunden, Uhr springt wie beim Schlafen), Zwischenstände Baugrube → Rohbau → fertig. Die Crew baut später (nur vorbereitet, keine Handlung).
+  - **Schwarzbau und Amt**: jede fertige Stufe ist Schwarzbau; mit festem Zufall kommt ein Brief vom Amt, der Besuch 2 Spieltage später. Beim Besuch: geschmiert → nichts; sonst Strafe aus dem Bargeld; reicht das Bargeld nicht → Abriss der jüngsten Stufe (Material weg). **Schmieren** am Amt (offen, Abstand), Geld an eine Person, wirkt 30 Spieltage: angesetzte Besuche fallen weg, neue Stufen ziehen keinen Brief.
+  - **Nutzen** als Werte für andere Kerne (`nutzen()`: Stellplätze, versteckt, sicher, Werkstatt-Stufe, Lagerplatz, Ertrag, Schutz, Sichtschutz, Hund, Treff, Training) – K3 liest sie nirgends selbst aus; M3/M4/M12 und K3b lesen sie.
+  - Zustand als JSON (`zustand_lies`/`zustand_schreibe`, kaputt = nichts geändert), feste Kennungen (Bauplätze B1–B7 aus den Daten).
+- **Aktionsschicht** `aktionen.js` (MH-M K3): Handlungen am Bauplatz (Katalog, anfangen, arbeiten), am Hof (abladen), am Baumarkt (liefern lassen, abholen, klauen), am Amt (schmieren); Lücke „bauen“ entfernt. `gesamt_c.js` (MH-M K3): Bauen nach dem Growhaus als letztes System, nur mit `D.bau`.
+
+## 2. Was nicht gebaut wird
+Keine Welt (K3b), keine Bilder (fal-Bereich K: 0 von 5), keine weiteren Grundstücke G2–G6 (Reserve R3), kein freies Raster, kein Kaputtgehen/Wegnehmen (bausystem.md 3: erst wenn Crews und Polizei stehen – nur der Zustand trägt die Stufe), keine Crew als Bauende (vorbereitet: `R.crew = false`), keine Wirkung der Nutzen in anderen Kernen (Stellplätze für Autos, Werkstatt umlackieren, Lager größer – M3/M4), keine Namen (nur `[Bauteil n]`, `[Stufe]`), keine Genehmigung (Schwarzbau immer, Entscheidung 2:23).
+
+## 3. Verbindungsplan
+| Womit | Wie | Was nie passieren darf |
+|---|---|---|
+| `art/karte3/bauplaetze.json` (D.bau) | Bauplätze, Grundstück, Hof | Bauplatz außerhalb, in der Zufahrt, nicht eben (Werkzeug P1–P5) |
+| geld.js | Kauf `bezahle` in die Kasse des Baumarkts; Strafe in die Kasse des Amts; Schmieren `buche` an eine Person (`person:amt`) | Geld entsteht oder verschwindet ohne Buchung |
+| wirtschaft.js | Baumarkt und Amt: Art, Öffnung (`offen`) | Kauf/Schmieren bei geschlossenem Laden; Klau bei offenem |
+| Spieler, T.auto | Abstand, im Auto, Modell des Wagens (Transporter) | Abholen ohne Transporter; Abladen außerhalb des Grundstücks; Ladung in einem anderen Wagen |
+| Uhr, T.sprung | arbeiten = +2 h wie Schlafen; Lieferung und Amt aus der Spieluhr (zeitsprungfest) | Lieferung vor der Zeit; Arbeit ohne Zeit |
+| Ereignisse | `verdaechtiges_verhalten` (Klau; npc.js-Art, Polizei: Hinweis ohne Punkte), `bau_lieferung`, `bau_fertig`, `amt_brief`, `amt_besuch` | – |
+| K3.wuerfel (fundament.js) | Amt-Brief je fertiger Stufe (fest aus Saat, Platz, Stufe, Nummer) | Math.random |
+
+## 4. Prüfung zuerst (`test/k3-bauen.cjs`, Ausgangswert ohne Kern)
+BU1 Bauplätze (aus den Daten, belegt B4/B5, Katalog je Platz) · BU2 Material liefern lassen (Kasse, Aufpreis, offen, Abstand, kommt nach 24 h, nicht früher) · BU3 selbst holen (nur Transporter, Ladung höchstens 40, Abladen nur auf dem Grundstück und nur aus diesem Wagen) · BU4 klauen (nur zu, je Nacht einmal, Ereignis, kein Geld) · BU5 **jedes Bauteil in jeder Stufe** (alle 8 Bauteile, alle Stufen, über die Aktionsschicht: anfangen, arbeiten bis fertig; Material und Uhr) · BU6 Zwischenstände (Baugrube, Rohbau, fertig) · BU7 Amt: Brief aus festem Zufall, Besuch nach 48 h, Strafe; ohne Geld Abriss · BU8 Schmieren (Amt offen, Abstand, Geld an Person, Besuch fällt weg, keine neuen Briefe, nach 30 Tagen wieder) · BU9 Nutzen je Stufe · BU10 Zustand (JSON hin und zurück mit Wirkung, kaputt = nichts geändert) · BU11 Ränder (falsches Bauteil, Platz belegt durch Baustelle, höchste Stufe, im Auto, Gewahrsam, ohne Material). Soll aus Daten, anderen Kernen und Abschnitt 5 – nie aus dem Kern (LM14, LM28). Gegenproben `test/k3-bauen-mutationen.cjs`: jede verfälschte Regel muss rot werden, Vergleichslauf leer (LM25).
+
+## 5. Wahlen (entschieden nach Vorschlag, 09.–11.12., kippbar; `wahlen-m.md` W-K3-1…9)
+1. **Bauplätze:** B1 Hof rechts neben dem Stellplatz (Stellplatz), B2 Hof links hinter den Stellplätzen (Stellplatz, Lager, Werkstatt), B3 Garten (Anbau, Sitzplatz, Zwinger, Sportecke), B4 Beete (Anbau, Stufe 1 steht), B5 Werkstatt-Haus (Werkstatt, Stufe 1 Werkbank steht), B6 zweiter Gartenplatz (Sitzplatz, Zwinger, Sportecke), B7 Gartenrand (Einfriedung). Die Werksmauer steht schon; die Einfriedung gilt dem Garten.
+2. **Bauteile und Stufen** (bausystem.md 3; Material in Einheiten / Arbeit in Spielstunden): Stellplatz 6/4 → Carport 15/10 → Garage 40/30; Werkstatt Werkbank 4/3 → Werkstatt 20/16 → mit Grube 35/30; Lager Schuppen 10/8 → Lager 25/20 → gesichert 35/24; Anbau Beete 3/2 → Gewächshaus 20/16 → mit Licht 15/8; Einfriedung Zaun 8/6 → Mauer 40/40 → mit Tor 15/10; Zwinger Hütte 4/3 → Zwinger 12/10; Sitzplatz Sitzecke 3/2 → Grillplatz 8/6; Sportecke Korb 3/2 → Korb und Hantelbank 6/3.
+3. **Material:** 10 DM je Einheit im Baumarkt; liefern +25 DM je Lieferung, kommt nach 24 Spielstunden auf den Hof; selbst holen ohne Aufpreis, höchstens 40 Einheiten je Fahrt; Hof fasst 200 Einheiten. Transporter = Modelle der Klasse „arbeiter“ in `fahrzeuge.json` und `bulli_alt`, `kipper`.
+4. **Klauen** am Baumarkt nur, wenn er zu ist: 10 Einheiten, je Laden einmal in 24 Spielstunden, Ereignis `verdaechtiges_verhalten` (Zeugen und Ermittlung, keine Punkte); man trägt sie zu Fuß (in die Ladung des Hofs, wie Material auf dem Rücken: landet beim Betreten des Grundstücks auf dem Hof).
+5. **Selbst bauen:** anfangen braucht das ganze Material der Stufe auf dem Hof; arbeiten = 2 Spielstunden je Handlung (wie Schlafen ein Sprung); Zwischenstand Baugrube bis 1/3, Rohbau bis fertig. Je Platz ein Bauteil; eine höhere Stufe nur auf demselben Bauteil.
+6. **Amt:** je fertiger Stufe kommt mit 30 % ein Brief (fester Zufall); Besuch 48 Spielstunden danach; Strafe 500 DM (`preise.json` „strafe“) aus dem Bargeld an die Kasse des Amts; reicht das Bargeld nicht, wird die jüngste Stufe abgerissen. Ein Besuch prüft nur die Stufe, die den Brief zog.
+7. **Schmieren:** 300 DM am Amt (offen, 8 m), schwarz zuerst, an eine Person (`person:amt`); wirkt 30 Spieltage.
+8. **Nutzen** (nur Werte, gelesen von späteren Paketen): Stellplatz +1 Auto je Bauplatz mit Stellplatz-Bauteil, Carport versteckt, Garage sicher; Werkstatt 1 reparieren, 2 umlackieren und Kennzeichen, 3 Umbauten; Lager 50/150/300 Stück, Stufe 3 schützt bei Razzia; Anbau Ertrag 1/2/3; Einfriedung Schutz 1/2/3, Sichtschutz ab Mauer; Zwinger Stufe 2 Hund; Sitzplatz Treff 1/2; Sportecke Training 1/2.
+9. **Crew** baut später: `R.crew = false`, keine Handlung (bausystem.md 3 „am Anfang man selbst“).
+
+## Quellen
+- `docs/plan/bausystem.md` Entwurf 2 (12.11., 2:23; Stand 17.11.) – ganz gelesen 09.12., 23:2x: Bauplätze G1 (B1–B5), Bauteile und Stufen, Ablauf, Entscheidungen der acht Fragen.
+- `docs/plan/entscheidungen.md` Abschnitte „12.11., 1:07“ (Grundstück als Parkplatz), „12.11., 1:17“ (Stellplatz 2, erweiterbar; Bausystem eingeplant), „12.11., 2:23“ (Bausystem beantwortet) – Stand 09.12.
+- `docs/plan/mechaniken-plan.md` Zeile K3, Abschnitte 4b (Vorgaben statt Warten) und 5 (Mehrspieler-Regeln) – Stand 09.12.
+- `docs/plan/geplant-nicht-im-plan.md` Zeilen 18–20 (Stellplatz, Bausystem, Bauplätze G1 → K3) – Stand 09.12.
+- `docs/plan/mehrspieler.md` Fassung 2 (zehn Regeln) – ganz gelesen; `docs/plan/strang-lauf.md` (09.12.) – ganz gelesen; `docs/plan/pruefer-vorlage.md` – ganz gelesen.
+- `tools/karte3/sonderbauten.py` `kesselhaus()` (Rahmen am Tor, Hof, Stellplätze, Werkstatt, Mauerreste) – Stand 09.12.; `daten/preise.json` (strafe 500).
+
+## Annahmen (vor dem Bau an den Daten geprüft, 09.12., 23:3x)
+- Karte 3 hat keine Bauplätze (`art/karte3/karte.json` `grundstuecke` sind 3 582 Flurstücke ohne Bauplätze) → Daten-Ergänzung nötig. Geprüft.
+- Das Grundstück des Kesselhauses ist `haeuser.json` `sonder_gelaende.Kesselhaus` (Umriss 24 Punkte, rund 150 × 225 m); Rahmen am Tor aus den Torpfeilern und `fr` der Körper: der Stellplatz bei (s 27–32, q −11,5…−9) ergibt (677,3 | 1259,6), Daten (677,3 | 1259,55). Geprüft.
+- Alle 7 Plätze eben (≤ 0,03 m), frei, im Grundstück: Werkzeug ohne Fehler; drei Gegenproben (Platz in der Zufahrt, im Hallenkörper, vor dem Tor) rot (`art/karte3/bauplaetze-pruefung.txt`). Geprüft.
+- Baumarkt: genau einer (`L001`, Art `baumarkt`, ohne Tür in den Daten), Amt: genau einer (Art `amt`) in `D.k3w.laeden`. Geprüft (Node, 09.12., 23:3x).
+- `npc.js` kennt `verdaechtiges_verhalten` als Art (Klasse verbrechen, sehen 20 m), `polizei.js` zählt sie mit 0 Punkten (Hinweis). Geprüft.
+- `T.auto` trägt im Spiel `modell` (autohaendler.js, autoklau.js); Wagen ohne Modell sind kein Transporter. Geprüft im Code, in der Welt K3b.
+- `K3.wuerfel` (fundament.js) ist fester Zufall aus Teilen (FNV) – Node und Seite gleich. Geprüft.
+
+## 6. Was unbemerkt falsch sein kann, und womit gemessen
+- Ein Bauteil hat eine Stufe, die nie erreichbar ist (Material über Hofgrenze, Reihenfolge) → BU5 baut jede Stufe jedes Bauteils über die Aktionsschicht.
+- Amt würfelt mit `Math.random` oder je Lauf anders → BU7 rechnet den Würfel aus fundament.js nach und spielt zwei Welten gleich.
+- Lieferung kommt bei Zeitsprung doppelt oder nie → BU2 mit Sprung über die Frist.
+- Geld entsteht → Summe aller Töpfe vor und nach jedem Ablauf.

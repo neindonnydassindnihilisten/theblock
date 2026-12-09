@@ -42013,6 +42013,63 @@
      "status": "offen"
     }
    ]
+  },
+  {
+   "id": "2026-12-09-2319-k3",
+   "zeit": "2026-12-09 23:19",
+   "eingetragen": "2026-12-09 23:40",
+   "wortlaut": "Geplanter Lauf Strang M (strang-lauf.md 6b): Paket K3 – Bausystem am Kesselhaus (mechaniken-plan.md Abschnitt 4, Zeile K3; woran fertig: „jedes Bauteil in jeder Stufe baubar; Amt-Besuch und Schmieren als Ablauf; Test je Stufe“).",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "bauen",
+   "deutung": "K3 geteilt wie K1/K2: K3a Kern bauen.js und Handlungen (Node), K3b in der Welt (nächster Lauf). Bauplätze als Daten-Ergänzung am Grundstück des Kesselhauses (keine Kartenänderung), acht Bauteile aus bausystem.md in 2–3 Stufen, Material kaufen und liefern lassen / selbst mit dem Transporter holen / klauen, selbst bauen mit sichtbaren Zwischenständen, Schwarzbau mit Amt-Besuch, Strafe, Abriss und Schmieren.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst: test/k3-bauen.cjs mit Ausgangswert ohne Kern und Gegenproben",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/bauen-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 0 von"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Kern bauen.js: jedes Bauteil in jeder Stufe baubar, Amt und Schmieren als Ablauf, Node-Prüfung ganz grün",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/bauen-lauf.txt",
+       "enthaelt": [
+        "Prüfungen grün"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Kurzstand, Wahlen, Lehren, Sperre frei",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-m.md",
+       "enthaelt": [
+        "K3a"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

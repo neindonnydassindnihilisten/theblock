@@ -1,0 +1,18 @@
+Prüfung Bauplätze (tools/karte3/bauplaetze_daten.py --pruefen), 09.12.2026 23:24
+Bauplätze: 7, frei 5, Fehler 0
+  B1 678.38 1240.47 eben 0.02 ['stellplatz'] frei
+  B2 675.34 1263.79 eben 0.03 ['stellplatz', 'lager', 'werkstatt'] frei
+  B3 613.37 1288.14 eben 0.02 ['anbau', 'sitzplatz', 'zwinger', 'sportecke'] frei
+  B4 629.11 1278.55 eben 0.02 ['anbau'] belegt
+  B5 634.65 1263.24 eben 0.02 ['werkstatt'] belegt
+  B6 614.63 1274.16 eben 0.01 ['sitzplatz', 'zwinger', 'sportecke'] frei
+  B7 608.27 1300.74 eben 0.02 ['einfriedung'] frei
+
+Gegenproben (je ein falscher Platz X: in der Zufahrt, im Hallenkörper, vor dem Tor) – müssen rot sein:
+FEHLER P2 X schneidet Körper boden
+FEHLER P4 X in Zufahrt oder vor der Tür
+Rückgabe 1
+FEHLER P2 X schneidet Körper haupt
+Rückgabe 1
+FEHLER P1 X nicht ganz im Grundstück
+Rückgabe 1
