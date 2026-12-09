@@ -130,7 +130,10 @@ if (BAU) {
     bis(T, L, false); an_laden(T, L); ok('BU2', T.Bau.bestelle(L.id, 1).grund === 'zu', 'bei geschlossenem Laden: ' + J(T.Bau.bestelle(L.id, 1)));
     bis(T, L, true); an(T, (L.tuer ? L.tuer[0] : L.x) + SOLL.laden_m + 2, L.tuer ? L.tuer[1] : L.y); ok('BU2', T.Bau.bestelle(L.id, 1).grund === 'zu_weit', 'zu weit bestellt');
     an_laden(T, L); ok('BU2', T.Bau.bestelle(L.id, SOLL.hof - T.Bau.material + 1).grund === 'hof_voll', 'über den Hof hinaus bestellt');
-    const K = w.D.k3w.laeden.find(l => l.art === 'kiosk'); an_laden(T, K); ok('BU2', !T.Bau.bestelle(K.id, 1).ok, 'am Kiosk bestellt');
+    const K = w.D.k3w.laeden.find(l => l.art === 'kiosk'); an_laden(T, K); ok('BU2', T.Bau.bestelle(K.id, 1).grund === 'falscher_laden', 'am Kiosk bestellt: ' + J(T.Bau.bestelle(K.id, 1)));
+    // Angebote (Befund 17): offen → bestellen, nicht klauen; zu → umgekehrt
+    bis(T, L, true); an_laden(T, L); let ang = w.A.angebote().map(a => a.h); ok('BU2', ang.includes('bau_bestellen') && !ang.includes('bau_klauen') && !ang.includes('bau_abholen'), 'Angebot offen zu Fuß: ' + J(ang.filter(h => h.startsWith('bau_'))));
+    bis(T, L, false); an_laden(T, L); ang = w.A.angebote().map(a => a.h); ok('BU2', !ang.includes('bau_bestellen') && ang.includes('bau_klauen'), 'Angebot zu: ' + J(ang.filter(h => h.startsWith('bau_'))));
   });
 
   // ---------- BU3 selbst holen ----------
@@ -138,13 +141,18 @@ if (BAU) {
     const w = welt(), T = w.T, L = baumarkt(w); gib(T, 100000); bis(T, L, true); an_laden(T, L);
     ok('BU3', T.Bau.hole_ab(L.id, 5).grund === 'kein_transporter', 'zu Fuß abgeholt: ' + J(T.Bau.hole_ab(L.id, 5)));
     T.auto = { id: 'X1', modell: 'kompakt', x: T.W.spieler.x, y: T.W.spieler.y }; ok('BU3', T.Bau.hole_ab(L.id, 5).grund === 'kein_transporter', 'im Kompaktwagen abgeholt');
-    T.auto = { id: 'X2', x: T.W.spieler.x, y: T.W.spieler.y }; ok('BU3', !T.Bau.hole_ab(L.id, 5).ok, 'im Wagen ohne Modell abgeholt');
+    T.auto = { id: 'X2', x: T.W.spieler.x, y: T.W.spieler.y }; ok('BU3', T.Bau.hole_ab(L.id, 5).grund === 'kein_transporter', 'im Wagen ohne Modell abgeholt');
     let alle = true; for (const m of TRANSPORTER) { T.auto = { id: 'T-' + m, modell: m, x: T.W.spieler.x, y: T.W.spieler.y }; const r = T.Bau.hole_ab(L.id, 1); if (!r.ok) { alle = false; ok('BU3', false, 'Transporter ' + m + ': ' + J(r)); } T.Bau.ladung = null; }
     ok('BU3', alle, 'nicht jeder Transporter');
     T.auto = { id: 'V1', modell: 'kastenwagen', x: T.W.spieler.x, y: T.W.spieler.y };
     const b0 = bar(T), r = w.A.tue('bau_abholen', L.id, 30); ok('BU3', r.ok && b0 - bar(T) === 30 * SOLL.mat_pf, 'abholen über die Aktionsschicht (ohne Aufpreis): ' + J(r.roh || r) + ' bar −' + (b0 - bar(T)));
     ok('BU3', T.Bau.hole_ab(L.id, SOLL.ladung - 30 + 1).grund === 'zu_viel', 'über 40 geladen');
     ok('BU3', T.Bau.hole_ab(L.id, SOLL.ladung - 30).ok, 'bis 40 nicht geladen');
+    // gemessen vom Wagen (Aktionsschicht von): Figur 30 m weg, Wagen am Laden → geht; Wagen 30 m weg, Figur am Laden → nicht
+    { const lx = L.tuer ? L.tuer[0] : L.x, ly = L.tuer ? L.tuer[1] : L.y, l0 = T.Bau.ladung.n; T.Bau.ladung.n = 30;
+      an(T, lx + 30, ly); T.auto.x = lx; T.auto.y = ly; const a1 = w.A.tue('bau_abholen', L.id, 1); ok('BU3', a1.ok, 'Wagen am Laden, Figur weg: ' + J(a1.roh || a1));
+      an(T, lx, ly); T.auto.x = lx + 30; T.auto.y = ly; const a2 = w.A.tue('bau_abholen', L.id, 1); ok('BU3', !a2.ok, 'Wagen 30 m weg abgeholt');
+      T.auto.x = lx; T.auto.y = ly; T.Bau.ladung.n = l0; }
     const m0 = T.Bau.material;
     ok('BU3', !T.Bau.lade_ab().ok, 'am Baumarkt abgeladen');
     am_hof(T); T.auto.x = T.W.spieler.x; T.auto.y = T.W.spieler.y;
@@ -153,6 +161,12 @@ if (BAU) {
     const a = w.A.tue('bau_abladen', null); ok('BU3', a.ok && T.Bau.material === m0 + SOLL.ladung && !T.Bau.ladung, 'abladen auf dem Hof: ' + J(a.roh || a) + ' Material ' + (T.Bau.material - m0));
     // Abladen am Tor draußen (5 m vor der Mauer) nicht
     T.Bau.ladung = { auto: 'V1', n: 3 }; const tx = BP.grundstueck.tor[0] + 6, ty = BP.grundstueck.tor[1]; an(T, tx, ty); T.auto.x = tx; T.auto.y = ty; ok('BU3', !T.Bau.lade_ab().ok, 'vor dem Tor abgeladen');
+    // Hofgrenze beim Abladen: Rest bleibt im Wagen
+    am_hof(T); T.auto.x = T.W.spieler.x; T.auto.y = T.W.spieler.y; T.Bau.ladung = { auto: 'V1', n: 40 }; T.Bau.material = SOLL.hof - 5;
+    const h = T.Bau.lade_ab(); ok('BU3', h.ok && T.Bau.material === SOLL.hof && T.Bau.ladung && T.Bau.ladung.n === 35, 'Hof voll: ' + J(h) + ' Ladung ' + J(T.Bau.ladung));
+    // Ladung in einem anderen Wagen gilt als verloren, wenn man neu abholt (W-K3-10)
+    T.Bau.material = 0; bis(T, L, true); an_laden(T, L); T.auto = { id: 'V3', modell: 'pritsche', x: T.W.spieler.x, y: T.W.spieler.y };
+    const v0 = T.Bau.z.verloren, h2 = T.Bau.hole_ab(L.id, 2); ok('BU3', h2.ok && T.Bau.ladung.auto === 'V3' && T.Bau.ladung.n === 2 && T.Bau.z.verloren - v0 === 35, 'neuer Transporter: ' + J(h2) + ' ' + J(T.Bau.ladung));
     T.auto = null;
   });
 
@@ -168,6 +182,11 @@ if (BAU) {
     const m0 = T.Bau.material; am_hof(T); T.W.schritt(); ok('BU4', T.Bau.material === m0 + SOLL.klau_n && T.Bau.traegt === 0, 'auf dem Grundstück nicht abgelegt: ' + (T.Bau.material - m0));
     an_laden(T, L); const zu = offen(T, L) === false; ok('BU4', zu && T.Bau.klaue(L.id).grund === 'gesperrt', 'in derselben Nacht wieder geklaut');
     vor(T, SOLL.klau_h + 0.1); bis(T, L, false); an_laden(T, L); ok('BU4', T.Bau.klaue(L.id).ok, 'nach 24 h nicht wieder');
+    // im Auto aufs Grundstück: nicht abgelegt; zu Fuß dann schon
+    am_hof(T); T.auto = { id: 'K', modell: 'kompakt', x: T.W.spieler.x, y: T.W.spieler.y }; const m1 = T.Bau.material; T.W.schritt(); ok('BU4', T.Bau.material === m1 && T.Bau.traegt === SOLL.klau_n, 'im Auto abgelegt');
+    T.auto = null; T.W.schritt(); ok('BU4', T.Bau.material === m1 + SOLL.klau_n, 'zu Fuß nicht abgelegt');
+    // Hof voll: nicht klauen (sonst bliebe der Rest für immer getragen)
+    T.Bau.material = SOLL.hof - 5; vor(T, SOLL.klau_h + 0.1); bis(T, L, false); an_laden(T, L); ok('BU4', T.Bau.klaue(L.id).grund === 'hof_voll', 'bei vollem Hof geklaut: ' + J(T.Bau.klaue(L.id)));
   });
 
   // ---------- BU5 jedes Bauteil in jeder Stufe; BU6 Zwischenstände ----------
@@ -195,7 +214,7 @@ if (BAU) {
 
   // ---------- BU6 Zwischenstände genau ----------
   versuch('BU6', () => {
-    const w = welt(), T = w.T; T.Bau.schmier_bis = Infinity; material(w, 40); an_platz(T, 'B1');
+    const w = welt(), T = w.T, ev_f = ereignisse(T, 'bau_fertig'); T.Bau.schmier_bis = Infinity; material(w, 40); an_platz(T, 'B1');
     const r = T.Bau.beginne('B1', 'stellplatz'); ok('BU6', r.ok && stand(T, 'B1').baustelle.stand === 'baugrube' && stand(T, 'B1').stufe === 0, 'Anfang: ' + J(stand(T, 'B1')));
     T.Bau.arbeite('B1'); ok('BU6', stand(T, 'B1').baustelle.stand === 'rohbau' && Math.abs(stand(T, 'B1').baustelle.anteil - 0.5) < 1e-9, 'nach 2 von 4 h: ' + J(stand(T, 'B1').baustelle));
     T.Bau.arbeite('B1'); ok('BU6', !stand(T, 'B1').baustelle && stand(T, 'B1').stufe === 1, 'nach 4 h: ' + J(stand(T, 'B1')));
@@ -203,6 +222,9 @@ if (BAU) {
     T.Bau.beginne('B1', 'stellplatz'); T.Bau.arbeite('B1'); ok('BU6', stand(T, 'B1').baustelle.stand === 'baugrube', 'Carport 2/10: ' + J(stand(T, 'B1').baustelle));
     T.Bau.arbeite('B1'); ok('BU6', stand(T, 'B1').baustelle.stand === 'rohbau', 'Carport 4/10: ' + J(stand(T, 'B1').baustelle));
     ok('BU6', stand(T, 'B1').stufe === 1, 'Stufe steigt vor dem Ende');
+    minute(T); ok('BU6', ev_f.length === 1 && ev_f[0].daten && ev_f[0].daten.platz === 'B1' && ev_f[0].daten.stufe === 1, 'Ereignis bau_fertig: ' + J(ev_f.map(e => e.daten)));
+    // angeboten: anfangen nur ohne Baustelle, arbeiten nur mit (Befund 17)
+    an_platz(T, 'B1'); const ang = w.A.angebote().map(a => a.h); ok('BU6', ang.includes('bau_arbeiten') && !ang.includes('bau_anfangen'), 'Angebote mit Baustelle: ' + J(ang.filter(h => h.startsWith('bau_'))));
   });
 
   // ---------- BU7 Amt ----------
@@ -245,6 +267,11 @@ if (BAU) {
       abriss = true; break;
     }
     ok('BU7', abriss, 'kein Brief in den weiteren Stufen (Abriss nicht geprüft)');
+    // Abriss bei höherer Stufe mit Baustelle: nur die jüngste Stufe weg, Material der Baustelle zurück (W-K3-6)
+    { const w3 = welt(), T3 = w3.T; baue(w3, 'B1', 'stellplatz'); baue(w3, 'B1', 'stellplatz'); material(w3, 40); an_platz(T3, 'B1'); T3.Bau.beginne('B1', 'stellplatz');
+      const m3 = T3.Bau.material; T3.Bau.schmier_bis = null; T3.Bau.amt.push({ nr: 1, platz: 'B1', bauteil: 'stellplatz', stufe: 1, brief_t: T3.W.uhr.t, besuch_t: T3.W.uhr.t + 10, erledigt: null }); T3.Bau.amt_nr = 1; leer(T3);
+      T3.W.uhr.t += 20; T3.W.schritt(); const S3 = stand(T3, 'B1');
+      ok('BU7', S3.stufe === 1 && S3.bauteil === 'stellplatz' && !S3.baustelle && T3.Bau.material === m3 + STUFEN.stellplatz[2][0], 'Abriss oben mit Baustelle: ' + J(S3) + ' Material ' + (T3.Bau.material - m3)); }
     // zwei Welten gleich (fester Zufall)
     const w2 = welt(); for (const [id, teil] of plan.slice(0, 6)) { gib(w2.T, 10000000); baue(w2, id, teil, 0, false); }
     const a1 = T.Bau.amt.filter(a => ['B1', 'B2'].includes(a.platz)).map(a => [a.platz, a.stufe]), a2 = w2.T.Bau.amt.map(a => [a.platz, a.stufe]);
@@ -254,10 +281,11 @@ if (BAU) {
   // ---------- BU8 Schmieren ----------
   versuch('BU8', () => {
     const w = welt(), T = w.T, Am = amt(w); leer(T);
+    if (bis(T, Am, false)) { an_laden(T, Am); gib(T, 50000); ok('BU8', T.Bau.schmiere(Am.id).grund === 'zu', 'bei geschlossenem Amt geschmiert: ' + J(T.Bau.schmiere(Am.id))); leer(T); } else ok('BU8', false, 'Amt nie zu (Prüfung zahnlos)');
     bis(T, Am, true); an_laden(T, Am); ok('BU8', T.Bau.schmiere(Am.id).grund === 'kein_geld', 'ohne Geld geschmiert: ' + J(T.Bau.schmiere(Am.id)));
-    gib(T, 50000); const g0 = alles_geld(T), b0 = bar(T);
+    gib(T, 50000);
     an(T, (Am.tuer ? Am.tuer[0] : Am.x) + SOLL.laden_m + 2, Am.tuer ? Am.tuer[1] : Am.y); ok('BU8', T.Bau.schmiere(Am.id).grund === 'zu_weit', 'zu weit geschmiert');
-    an_laden(T, Am); const L = baumarkt(w); an_laden(T, L); ok('BU8', !T.Bau.schmiere(L.id).ok, 'im Baumarkt geschmiert');
+    an_laden(T, Am); const L = baumarkt(w); an_laden(T, L); ok('BU8', T.Bau.schmiere(L.id).grund === 'falscher_laden', 'im Baumarkt geschmiert');
     // einen Brief erzwingen: Stufen bauen, bis einer kommt (fester Zufall) – vorher nicht schmieren
     let brief = null; const plan = [['B1', 'stellplatz'], ['B1', 'stellplatz'], ['B1', 'stellplatz'], ['B2', 'lager'], ['B2', 'lager'], ['B2', 'lager'], ['B7', 'einfriedung'], ['B7', 'einfriedung'], ['B7', 'einfriedung']];
     for (const [id, teil] of plan) { gib(T, 10000000); baue(w, id, teil, 0, false); brief = T.Bau.amt.find(a => !a.erledigt); if (brief) break; }
@@ -273,8 +301,12 @@ if (BAU) {
       const n0 = T.Bau.amt.length; for (const [id, teil] of [['B6', 'zwinger'], ['B6', 'zwinger'], ['B3', 'sitzplatz'], ['B3', 'sitzplatz']]) { gib(T, 10000000); baue(w, id, teil, 0, false); }
       ok('BU8', T.Bau.amt.length === n0, 'Briefe trotz Schmieren: ' + (T.Bau.amt.length - n0));
       ok('BU8', Math.abs(T.Bau.schmier_bis - (r.roh.t + SOLL.schmier_tage * TAG)) < 1e-6, 'Schmieren wirkt nicht 30 Tage: ' + (T.Bau.schmier_bis - r.roh.t) / TAG);
+      // nach 30 Tagen wieder: ein Besuch kurz vor dem Ende wird abgewendet, einer danach nicht
+      const t1 = r.roh.t + SOLL.schmier_tage * TAG; gib(T, 1000000);
+      T.Bau.amt.push({ nr: T.Bau.amt_nr + 1, platz: 'B1', bauteil: 'stellplatz', stufe: 1, brief_t: t1 - 3 * TAG, besuch_t: t1 - 60, erledigt: null }, { nr: T.Bau.amt_nr + 2, platz: 'B1', bauteil: 'stellplatz', stufe: 1, brief_t: t1 - 2 * TAG, besuch_t: t1 + 60, erledigt: null }); T.Bau.amt_nr += 2;
+      const a = T.Bau.amt.slice(-2); T.W.uhr.t = Math.max(T.W.uhr.t, t1 + 120); T.W.schritt();
+      ok('BU8', a[0].erledigt === 'abgewendet' && a[1].erledigt === 'strafe', 'Grenze 30 Tage: ' + J(a.map(x => x.erledigt)));
     }
-    void g0; void b0;
   });
 
   // ---------- BU9 Nutzen ----------
@@ -298,7 +330,7 @@ if (BAU) {
   versuch('BU10', () => {
     const w = welt(), T = w.T; baue(w, 'B1', 'stellplatz'); material(w, 20); an_platz(T, 'B2'); T.Bau.beginne('B2', 'lager'); T.Bau.arbeite('B2');
     const L = baumarkt(w); gib(T, 100000); bis(T, L, true); an_laden(T, L); T.Bau.bestelle(L.id, 7);
-    T.Bau.schmier_bis = T.W.uhr.t + 5 * TAG; T.Bau.amt.push({ nr: 99, platz: 'B1', bauteil: 'stellplatz', stufe: 1, brief_t: T.W.uhr.t, besuch_t: T.W.uhr.t + 2 * TAG, erledigt: null });
+    T.Bau.schmier_bis = T.W.uhr.t + 5 * TAG; T.Bau.amt.push({ nr: 99, platz: 'B1', bauteil: 'stellplatz', stufe: 1, brief_t: T.W.uhr.t, besuch_t: T.W.uhr.t + 2 * TAG, erledigt: null }); T.Bau.amt_nr = 99;
     const Z = JSON.parse(JSON.stringify(T.Bau.zustand_lies()));
     const w2 = welt(T.W.uhr.t), T2 = w2.T; T2.W.uhr.t = T.W.uhr.t;
     const r = T2.Bau.zustand_schreibe(JSON.parse(JSON.stringify(Z))); ok('BU10', r && r.ok, 'schreiben: ' + J(r));
@@ -311,8 +343,15 @@ if (BAU) {
     T2.W.uhr.t += 2 * TAG; T2.W.schritt(); const a = T2.Bau.amt.find(x => x.nr === 99); ok('BU10', a && a.erledigt === 'abgewendet', 'Amt nach dem Laden: ' + J(a));
     // kaputt: nichts geändert
     const vor_ = J(T2.Bau.zustand_lies());
-    for (const kaputt of [null, 7, {}, Object.assign({}, Z, { plaetze: { B1: { bauteil: 'garage', stufe: 1 } } }), Object.assign({}, Z, { material: -1 }), Object.assign({}, Z, { plaetze: Object.assign({}, Z.plaetze, { B1: { bauteil: 'stellplatz', stufe: 4, baustelle: null } }) }),
-      Object.assign({}, Z, { plaetze: Object.assign({}, Z.plaetze, { B9: { bauteil: null, stufe: 0, baustelle: null } }) }), Object.assign({}, Z, { plaetze: Object.assign({}, Z.plaetze, { B7: { bauteil: 'stellplatz', stufe: 1, baustelle: null } }) })]) {
+    const Z2 = JSON.parse(vor_), mit = f => { const x = JSON.parse(vor_); f(x); return x; };
+    const faelle = [null, 7, {}, mit(x => { x.plaetze.B1 = { bauteil: 'garage', stufe: 1, baustelle: null }; }), mit(x => { x.material = -1; }), mit(x => { x.plaetze.B1 = { bauteil: 'stellplatz', stufe: 4, baustelle: null }; }),
+      mit(x => { x.plaetze.B9 = { bauteil: null, stufe: 0, baustelle: null }; }), mit(x => { x.plaetze.B7 = { bauteil: 'stellplatz', stufe: 1, baustelle: null }; }),
+      mit(x => { x.lieferungen = [{ t: 1, n: -3 }]; }), mit(x => { x.lieferungen = [{ t: 1, n: SOLL.hof }]; x.material = 1; }), mit(x => { x.amt = [{ nr: 1, platz: 'B1', bauteil: 'stellplatz', stufe: 1, brief_t: 0, besuch_t: 1, erledigt: null }, { nr: 1, platz: 'B1', bauteil: 'stellplatz', stufe: 1, brief_t: 0, besuch_t: 1, erledigt: null }]; x.amt_nr = 1; }),
+      mit(x => { x.amt = [{ nr: 5, platz: 'B1', bauteil: 'stellplatz', stufe: 1, brief_t: 0, besuch_t: 1, erledigt: null }]; x.amt_nr = 2; }), mit(x => { x.amt = [{ nr: 1, platz: 'B1', bauteil: 'stellplatz', stufe: 1, brief_t: 0, besuch_t: 1, erledigt: 'vielleicht' }]; x.amt_nr = 1; }),
+      mit(x => { x.ladung = { auto: 'A', n: SOLL.ladung + 1 }; }), mit(x => { x.klau_bis = { L999: 5 }; }), mit(x => { delete x.z.stufen; }), mit(x => { x.nr = -1; }), mit(x => { x.aus = [{ art: 5 }]; }),
+      (() => { const x = JSON.parse(J(Z)); x.plaetze.B2.baustelle.getan_s = x.plaetze.B2.baustelle.soll_s; return x; })(), mit(x => { x.schmier_bis = 'morgen'; }), mit(x => { x.traegt = SOLL.klau_n + 1; })];
+    ok('BU10', T2.Bau.zustand_schreibe(Z2).ok, 'eigener Zustand abgelehnt (Fälle zahnlos)'); T2.Bau.zustand_schreibe(JSON.parse(vor_));
+    for (const kaputt of faelle) {
       const rr = T2.Bau.zustand_schreibe(kaputt); ok('BU10', rr && rr.ok === false && J(T2.Bau.zustand_lies()) === vor_, 'kaputt angenommen: ' + J(kaputt).slice(0, 120));
     }
   });
@@ -336,6 +375,7 @@ if (BAU) {
     const t0 = w3.T.W.uhr.t, m0 = w3.T.Bau.material; w3.T.Bau.beginne('B1', 'stellplatz'); an(w3.T, 0, 0); ok('BU11', w3.T.Bau.arbeite('B1').grund === 'zu_weit' && w3.T.W.uhr.t === t0, 'weit weg gearbeitet');
     ok('BU11', w3.T.Bau.material === m0 - 6, 'Material beim Anfang nicht verbraucht');
     ok('BU11', w3.T.Bau.R.crew === false, 'Crew baut schon (K3: vorbereitet, aus)');
+    { const Wa = w3.T.Wa, u = Wa.unterwegs; Wa.unterwegs = () => true; an_platz(w3.T, 'B1'); ok('BU11', w3.T.Bau.arbeite('B1').grund === 'unterwegs', 'unterwegs gearbeitet'); Wa.unterwegs = u; }
   });
 }
 

@@ -17,7 +17,7 @@
     arbeit_s: 2 * H,                                           // W-K3-5
     amt_p: 0.3, besuch_s: 48 * H, strafe_pf: 50000,            // W-K3-6 (preise.json strafe 500)
     schmier_pf: 30000, schmier_s: 30 * TAG,                    // W-K3-7
-    laden_m: 8, platz_m: 2, such_m: 40, hof_m: 150,
+    laden_m: 8, platz_m: 2, such_m: 40, hof_m: 150,            // W-K3-11: Abstand zum Rand des Bauplatzes, Suchkreis der Aktionsschicht, Hof-Kreis (größer als das Grundstück; entscheidet auf_grund)
     baumarkt_arten: ['baumarkt'], amt_arten: ['amt'],
     crew: false                                                // W-K3-9: die Crew baut später
   };
@@ -51,11 +51,11 @@
       const B = D.bau; if (!B || !Array.isArray(B.bauplaetze) || !B.grundstueck) throw new Error('Bauen: keine Bauplätze in D.bau');
       this.grund = B.grundstueck; this.daten = B.bauplaetze.map(b => ({ id: b.id, n: b.n, p: b.p, x: b.x, y: b.y, erlaubt: b.erlaubt.slice(), belegt: b.belegt || null }));
       this.laeden = new Map(((D.k3w && D.k3w.laeden) || []).map(l => [l.id, l]));
-      this.wuerfel = o.wuerfel || WUERFEL();
+      this.wuerfel = o.wuerfel || WUERFEL(); if (typeof this.wuerfel !== 'function') throw new Error('Bauen: kein fester Zufall (K3.wuerfel)');   // zweiter Prüfer K3a, Befund 3
       this.S = {}; for (const b of this.daten) this.S[b.id] = { bauteil: b.belegt ? b.belegt.bauteil : null, stufe: b.belegt ? b.belegt.stufe : 0, baustelle: null };
       this.material = 0; this.ladung = null; this.traegt = 0; this.lieferungen = []; this.amt = []; this.schmier_bis = null; this.klau_bis = {};
       this.nr = 0; this.amt_nr = 0; this.welt = null; this.aus = [];
-      this.z = { bestellt: 0, abgeholt: 0, geklaut: 0, stufen: 0, briefe: 0, strafen: 0, abrisse: 0, abgewendet: 0, geschmiert: 0 };
+      this.z = { bestellt: 0, abgeholt: 0, geklaut: 0, stufen: 0, briefe: 0, strafen: 0, abrisse: 0, abgewendet: 0, geschmiert: 0, verloren: 0 };
     }
     verbinde(welt) { this.welt = welt; }
     W() { return this.welt || this.T.W; }
@@ -78,6 +78,21 @@
     }
     platz_hier() { const s = this.sp(); let b = null, bd = Infinity; for (const q of this.daten) { const d = ab_vieleck(q.p, s.x, s.y); if (d <= this.R.platz_m + 1e-9 && d < bd) { bd = d; b = q; } } return b ? b.id : null; }
     hof_hier() { return this.T.auto && this.auf_grund(this._auto_lage()) ? this.grund.id : null; }
+    // Angebote der Aktionsschicht (zweiter Prüfer K3a, Befund 17): nur, was der Kern jetzt annehmen würde (Art, Öffnung, Transporter, Baustelle)
+    angebot(was) {
+      const T = this.T, out = new Set(), frei = !this._frei(), laeden = arten => [...this.laeden.values()].filter(l => arten.includes(l.art));
+      if (was === 'bestellen' && frei) for (const L of laeden(this.R.baumarkt_arten)) if (this._offen(L)) out.add(L.id);
+      if (was === 'klauen' && frei && !this.traegt) for (const L of laeden(this.R.baumarkt_arten)) if (!this._offen(L)) out.add(L.id);
+      if (was === 'abholen' && this._transporter() && !(T.Q && T.Q.gewahrsam)) for (const L of laeden(this.R.baumarkt_arten)) if (this._offen(L)) out.add(L.id);
+      if (was === 'schmieren' && frei) for (const L of laeden(this.R.amt_arten)) if (this._offen(L)) out.add(L.id);
+      return out;
+    }
+    platz_fuer(was) {
+      const id = this.platz_hier(); if (!id) return null; const S = this.S[id];
+      if (was === 'anfangen') return !S.baustelle && this.katalog(id).length ? id : null;
+      if (was === 'arbeiten') return S.baustelle ? id : null;
+      return id;
+    }
     _am(id) { const q = this.daten.find(b => b.id === id), s = this.sp(); return !!q && ab_vieleck(q.p, s.x, s.y) <= this.R.platz_m + 1e-9; }
     // ---------- Plätze und Katalog ----------
     _stand(B) { const a = B.getan_s / B.soll_s; return a < 1 / 3 ? 'baugrube' : 'rohbau'; }
@@ -125,7 +140,8 @@
       const T = this.T; if (T.Q && T.Q.gewahrsam) return this.nein('gewahrsam'); if (!this._transporter()) return this.nein('kein_transporter');
       const gl = this._laden(id, this.R.baumarkt_arten, this._auto_lage()); if (gl) return this.nein(gl); if (!this._offen(this.laeden.get(id))) return this.nein('zu');
       if (!(Number.isInteger(n) && n >= 1)) return this.nein('menge');
-      if (this.ladung && this.ladung.auto !== T.auto.id) return this.nein('ladung_anderswo');
+      // W-K3-10 (zweiter Prüfer K3a, Befund 4): Ladung in einem anderen Wagen gilt als verloren, wenn man in einem neuen Transporter abholt (der alte Wagen kann weg sein)
+      if (this.ladung && this.ladung.auto !== T.auto.id) { this.z.verloren += this.ladung.n; this.ladung = null; }
       const da = this.ladung ? this.ladung.n : 0; if (da + n > this.R.ladung_max) return this.nein('zu_viel');
       const pf = n * this.R.mat_pf; if (!this._zahle(this._kasse(id), pf, 'bau_material')) return this.nein('kein_geld');
       this.ladung = { auto: T.auto.id, n: da + n }; this.z.abgeholt += n;
@@ -143,6 +159,7 @@
       const gl = this._laden(id, this.R.baumarkt_arten); if (gl) return this.nein(gl);
       if (this._offen(this.laeden.get(id))) return this.nein('offen');
       if (this.traegt > 0) return this.nein('traegt_schon');
+      if (this.material + this._unterwegs() + this.R.klau_n > this.R.hof_max) return this.nein('hof_voll');   // Befund 19
       const t = this.jetzt(); if (zahl(this.klau_bis[id]) && this.klau_bis[id] > t) return this.nein('gesperrt');
       this.traegt = this.R.klau_n; this.klau_bis[id] = t + this.R.klau_s; this.z.geklaut += this.R.klau_n;
       const s = this.sp(); this._melde('verdaechtiges_verhalten', s.x, s.y, { art: 'bau_klau', laden: id });
@@ -178,7 +195,7 @@
       const b = this.daten.find(q => q.id === id); this._melde('bau_fertig', b.x, b.y, { platz: id, bauteil: B.bauteil, stufe: B.stufe });
       // Schwarzbau: Brief vom Amt mit festem Zufall – nicht, solange geschmiert
       if (this._geschmiert(t)) return;
-      const w = this.wuerfel ? this.wuerfel(this.W().saat, 'bau-amt', id, B.stufe, this.nr) : 1;
+      const w = this.wuerfel(this.W().saat, 'bau-amt', id, B.stufe, this.nr);
       if (w < this.R.amt_p) {
         const A = { nr: ++this.amt_nr, platz: id, bauteil: B.bauteil, stufe: B.stufe, brief_t: t, besuch_t: t + this.R.besuch_s, erledigt: null };
         this.amt.push(A); this.z.briefe++; this._melde('amt_brief', b.x, b.y, { nr: A.nr, platz: id, stufe: B.stufe, besuch: A.besuch_t });
@@ -201,7 +218,11 @@
         if (Am && this._bar() >= this.R.strafe_pf && this._zahle(this._kasse(Am.id), this.R.strafe_pf, 'amt_strafe')) { A.erledigt = 'strafe'; this.z.strafen++; }
         else {
           A.erledigt = 'abriss'; this.z.abrisse++;
-          if (S.bauteil === A.bauteil && S.stufe >= A.stufe) { S.stufe = A.stufe - 1; if (S.stufe === 0) S.bauteil = null; S.baustelle = null; }
+          // W-K3-6 (zweiter Prüfer K3a, Befunde 1/18): abgerissen wird nur die jüngste Stufe; eine Baustelle darauf endet, ihr Material liegt wieder auf dem Hof
+          if (S.bauteil === A.bauteil && S.stufe >= A.stufe) {
+            if (S.baustelle) { const m = STUFEN[S.baustelle.bauteil][S.baustelle.stufe - 1].mat; this.material = Math.min(this.R.hof_max, this.material + m); S.baustelle = null; }
+            S.stufe -= 1; if (S.stufe === 0) S.bauteil = null;
+          }
         }
       }
       this._melde('amt_besuch', this.grund.tor[0], this.grund.tor[1], { nr: A.nr, platz: A.platz, stufe: A.stufe, ausgang: A.erledigt });
@@ -239,7 +260,7 @@
       const P = {}; for (const id of Object.keys(this.S)) { const S = this.S[id]; P[id] = { bauteil: S.bauteil, stufe: S.stufe, baustelle: S.baustelle ? Object.assign({}, S.baustelle) : null }; }
       return { plaetze: P, material: this.material, ladung: this.ladung ? Object.assign({}, this.ladung) : null, traegt: this.traegt, lieferungen: this.lieferungen.map(l => ({ t: l.t, n: l.n })),
         amt: this.amt.map(A => ({ nr: A.nr, platz: A.platz, bauteil: A.bauteil, stufe: A.stufe, brief_t: A.brief_t, besuch_t: A.besuch_t, erledigt: A.erledigt })),
-        schmier_bis: zahl(this.schmier_bis) ? this.schmier_bis : null, klau_bis: Object.assign({}, this.klau_bis), nr: this.nr, amt_nr: this.amt_nr, z: Object.assign({}, this.z) };
+        schmier_bis: zahl(this.schmier_bis) ? this.schmier_bis : null, klau_bis: Object.assign({}, this.klau_bis), nr: this.nr, amt_nr: this.amt_nr, aus: JSON.parse(JSON.stringify(this.aus)), z: Object.assign({}, this.z) };
     }
     zustand_schreibe(d) {
       const ids = this.daten.map(b => b.id);
@@ -257,12 +278,15 @@
         }
         if (!ganz0(d.material) || d.material > this.R.hof_max || !ganz0(d.traegt) || d.traegt > this.R.klau_n) return false;
         if (!(d.ladung === null || (obj(d.ladung) && typeof d.ladung.auto === 'string' && Number.isInteger(d.ladung.n) && d.ladung.n >= 1 && d.ladung.n <= this.R.ladung_max))) return false;
-        if (!Array.isArray(d.lieferungen) || !d.lieferungen.every(l => obj(l) && zahl(l.t) && Number.isInteger(l.n) && l.n >= 1)) return false;
+        if (!Array.isArray(d.lieferungen) || !d.lieferungen.every(l => obj(l) && zahl(l.t) && Number.isInteger(l.n) && l.n >= 1 && l.n <= this.R.hof_max)) return false;
+        if (d.material + d.lieferungen.reduce((a, l) => a + l.n, 0) > this.R.hof_max) return false;   // Befund 5
         if (!Array.isArray(d.amt) || !d.amt.every(A => obj(A) && ganz0(A.nr) && ids.includes(A.platz) && hat(STUFEN, A.bauteil) && Number.isInteger(A.stufe) && A.stufe >= 1 && A.stufe <= STUFEN[A.bauteil].length
           && zahl(A.brief_t) && zahl(A.besuch_t) && [null, 'strafe', 'abriss', 'abgewendet'].includes(A.erledigt))) return false;
         if (!(d.schmier_bis === null || zahl(d.schmier_bis))) return false;
         if (!obj(d.klau_bis) || !Object.entries(d.klau_bis).every(([k, v]) => this.laeden.has(k) && zahl(v))) return false;
         if (!ganz0(d.nr) || !ganz0(d.amt_nr)) return false;
+        const nrn = d.amt.map(A => A.nr); if (new Set(nrn).size !== nrn.length || nrn.some(n => n < 1 || n > d.amt_nr)) return false;   // Befund 5: feste Nummern
+        if (!Array.isArray(d.aus) || !d.aus.every(a => obj(a) && typeof a.art === 'string' && obj(a.e))) return false;   // Befund 7
         if (!obj(d.z) || !Object.keys(this.z).every(k => ganz0(d.z[k]))) return false;
         return true;
       })();
@@ -271,13 +295,19 @@
       this.material = d.material; this.ladung = d.ladung ? { auto: d.ladung.auto, n: d.ladung.n } : null; this.traegt = d.traegt;
       this.lieferungen = d.lieferungen.map(l => ({ t: l.t, n: l.n }));
       this.amt = d.amt.map(A => ({ nr: A.nr, platz: A.platz, bauteil: A.bauteil, stufe: A.stufe, brief_t: A.brief_t, besuch_t: A.besuch_t, erledigt: A.erledigt }));
-      this.schmier_bis = d.schmier_bis; this.klau_bis = Object.assign({}, d.klau_bis); this.nr = d.nr; this.amt_nr = d.amt_nr;
+      this.schmier_bis = d.schmier_bis; this.klau_bis = Object.assign({}, d.klau_bis); this.nr = d.nr; this.amt_nr = d.amt_nr; this.aus = JSON.parse(JSON.stringify(d.aus));
       for (const k of Object.keys(this.z)) this.z[k] = d.z[k];
       return { ok: true };
     }
     zustand() {
       const z = Object.values(this.z); z.push(this.material, this.traegt, this.ladung ? this.ladung.n : 0, this.lieferungen.length, this.amt.length, this.nr);
       for (const id of Object.keys(this.S)) { const S = this.S[id]; z.push(S.bauteil ? Object.keys(STUFEN).indexOf(S.bauteil) + 1 : 0, S.stufe, S.baustelle ? S.baustelle.getan_s : -1); }
+      // Befund 6: auch Schmieren, Klau-Sperren, Lieferzeiten, Amt-Fälle, Wagen der Ladung, Ausgang
+      const code = x => { let h = 0; for (const c of String(x)) h = (h * 31 + c.charCodeAt(0)) % 1000003; return h; };
+      z.push(zahl(this.schmier_bis) ? this.schmier_bis : -1, this.ladung ? code(this.ladung.auto) : -1, this.aus.length);
+      for (const k of Object.keys(this.klau_bis).sort()) z.push(code(k), this.klau_bis[k]);
+      for (const l of this.lieferungen) z.push(l.t, l.n);
+      for (const A of this.amt) z.push(A.nr, A.besuch_t, ['', 'strafe', 'abriss', 'abgewendet'].indexOf(A.erledigt || ''));
       return z;
     }
     pruefe() { return { material: this.material < 0 || this.material > this.R.hof_max ? 1 : 0, stufe: Object.values(this.S).filter(S => S.bauteil && (S.stufe < 1 || S.stufe > STUFEN[S.bauteil].length)).length }; }
