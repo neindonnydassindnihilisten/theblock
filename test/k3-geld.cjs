@@ -228,7 +228,13 @@ function pruefOrte(O) {
     if (a.bank !== l.name || a.eigene !== (l.name === O.eigene_bank) || a.schalter !== (l.art === 'bank' && l.name === O.eigene_bank)) fehl.push(a.id + ': Bank/eigene/Schalter passen nicht');
     const k = HAEUSER.filter(x => x.tuer && ((x.laeden || []).includes(a.laden) || x.laden === a.laden));
     if (!k.length) { fehl.push(a.id + ': kein Körper mit Tür für ' + a.laden); continue; }
-    const d = Math.min(...k.map(x => Math.hypot(x.tuer[0] - a.x, x.tuer[1] - a.y))); if (d > 3) fehl.push(a.id + ': ' + d.toFixed(1) + ' m von der Ladentür');
+    // Paket H1d (Lauf H 10, 09.12.2026, Okay „Okay, H1d vor H2a Rest“, Meldung „Die bankautomaten auch“): der Automat steht nicht mehr in der Tür (vorher ≤ 3 m = auf dem Türpunkt),
+    // sondern neben der Ladentür an der Wand, frei von Tür- und Fensterzonen (test/k3-dinge-frei.cjs D1–D5): mindestens 1,5 m von der Tür und an einer Wand seines eigenen Ladens (Zugehörigkeit statt Abstandsgrenze, zweiter Prüfer Befund 10).
+    // Ersatz nach dem zweiten Prüfer H1d (Befund 10): statt einer aus dem Ergebnis abgelesenen Grenze die Zugehörigkeit – der Automat steht an einer Wand (≤ 0,7 m) eines Körpers SEINES Ladens
+    const d = Math.min(...k.map(x => Math.hypot(x.tuer[0] - a.x, x.tuer[1] - a.y))); if (d < 1.5) fehl.push(a.id + ': ' + d.toFixed(1) + ' m – in der Ladentür (H1d)');
+    const ds = (q, A, B) => { const dx = B[0] - A[0], dy = B[1] - A[1], L = dx * dx + dy * dy || 1e-9, t = Math.max(0, Math.min(1, ((q[0] - A[0]) * dx + (q[1] - A[1]) * dy) / L)); return Math.hypot(q[0] - A[0] - t * dx, q[1] - A[1] - t * dy); };
+    const anWand = HAEUSER.filter(x => x.p && ((x.laeden || []).includes(a.laden) || x.laden === a.laden)).some(x => x.p.some((p, i) => ds([a.x, a.y], p, x.p[(i + 1) % x.p.length]) <= 0.7));
+    if (!anWand) fehl.push(a.id + ': nicht an der Wand seines Ladens ' + a.laden + ' (' + d.toFixed(1) + ' m von der Tür)');
   }
   const soll = LAEDEN.filter(l => ['bank', 'post'].includes(l.art) && !l.leer).length; if (soll !== O.automaten.length) fehl.push(O.automaten.length + ' Automaten für ' + soll + ' Banken/Post');
   if (O.verstecke.length !== 2) fehl.push(O.verstecke.length + ' Verstecke');
@@ -237,7 +243,7 @@ function pruefOrte(O) {
 {
   const fehl = pruefOrte(ORTE);
   const { W } = welt(); const pl = [...W.plaetze.p.values()].filter(q => q.art === 'geldautomat'); const naechst = W.plaetze.naechste('geldautomat', eigen.x, eigen.y)[0];
-  pruef('G11 Daten des Spiels', !fehl.length && pl.length === ORTE.automaten.length && naechst && naechst[1] === eigen.id, ORTE.automaten.length + ' Automaten, je ≤ 3 m von der Tür ihres Ladens (haeuser.json), Bank/eigene/Schalter stimmig; ' + pl.length + ' Plätze „geldautomat“' + (fehl.length ? '; FEHLER ' + fehl.join(' · ') : ''));
+  pruef('G11 Daten des Spiels', !fehl.length && pl.length === ORTE.automaten.length && naechst && naechst[1] === eigen.id, ORTE.automaten.length + ' Automaten, je an der Wand ihres Ladens und nicht in der Tür (haeuser.json, H1d), Bank/eigene/Schalter stimmig; ' + pl.length + ' Plätze „geldautomat“' + (fehl.length ? '; FEHLER ' + fehl.join(' · ') : ''));
   if (!MUT) {
     const f1 = JSON.parse(JSON.stringify(ORTE)); f1.automaten[0].x += 20; const f2 = JSON.parse(JSON.stringify(ORTE)); f2.automaten.push(f2.automaten[0]); f2.automaten.pop(); f2.automaten[1] = Object.assign({}, f2.automaten[0]);
     const f3 = JSON.parse(JSON.stringify(ORTE)); f3.automaten.forEach(a => { a.eigene = !a.eigene; });

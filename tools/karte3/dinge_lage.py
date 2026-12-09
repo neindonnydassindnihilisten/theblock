@@ -8,11 +8,13 @@
 # Öffnungen und Körper aus art/karte3/h-innen/soll.json (aus der Hauptfassung gezogen – dieselben Achsen, die das Spiel öffnet),
 # Fahrbahnen aus art/karte3/karte.json (Mittellinie ± w/2, Gehweg bis w/2 + sw). Die Prüfung test/k3-dinge-frei.cjs rechnet unabhängig davon in JS.
 import json, math
-REGEL = dict(tuer_rand=0.5, tuer_tief=1.5, fenster_tief=1.0, fenster_bis=0.3, gehweg_frei=1.2, tuer_b=1.2,
+REGEL = dict(tuer_rand=0.5, tuer_tief=1.5, fenster_tief=1.0, fenster_bis=0.3, gehweg_frei=1.2, gehweg_frei_gasse=1.0, gasse_sw=2.0, tuer_b=1.2,   # WH54: auf Gehwegen unter 2 m (Gassen, sw 1,5) reichen 1,0 m – sonst hätte die Tonne dort nirgends Platz
+            
              rand=0.25,        # Rand zu Tür- und Fensterzone und zu anderen Dingen (A, entschieden nach Vorschlag, kippbar)
              ruecken=0.1,      # Rücken des Dings vor der Fassade (A)
              abstand=1.6,      # Mitte zu Mitte zwischen Dingen verschiedener Häuser: mehr als die Griffweite 1,5 m (fund.js wuehl_m), sonst greift man das Ding des Nachbarn
-             schritt=0.25, weit=12.0, nachbar=45.0)   # nachbar: Hofseite und Nachbarwände bis 45 m, wenn an der eigenen Wand kein Platz ist (schmaler Gehweg)
+             schritt=0.25, weit=12.0, nachbar=45.0, fremd=15.0)   # fremd: Wände fremder Häuser ohne Laden höchstens 15 m von der Tür (fester Radius, Befund 6)   # nachbar: Hofseite und Nachbarwände bis 45 m, wenn an der eigenen Wand kein Platz ist (schmaler Gehweg)
+KEIN_BODEN = ('og', 'oberlicht')
 MASS = dict(tonne=(0.35, 0.35), sperrmuell=(0.35, 0.35), container=(0.9, 0.6), automat=(0.5, 0.5))   # L entlang der Wand, B quer – wie gezeichnet (ausbau_a_probe.js A8a)
 Z = 10.0
 
@@ -55,10 +57,15 @@ class Lage:
         S = json.load(open(soll)); K = json.load(open(karte)); R = REGEL
         self.K, self.Z, self.STR, self.belegt = {}, {}, {}, {}
         self.koerper = []
+        # Körper mit Kollision aus haeuser.json (zweiter Prüfer H1d, Befund 1: soll.json hat nur die 4 103 Raster-Körper, 983 weitere fehlten – Schuppen, Buden, Mauern, Geländer);
+        # ohne Obergeschoss-Körper (og) und Stationsdächer (oberlicht), die nicht auf dem Boden stehen
+        for k_ in json.load(open('art/karte3/stadt-haeuser/haeuser.json'))['koerper']:
+            P = [tuple(p) for p in k_.get('p') or []]
+            if len(P) < 3 or not k_.get('k') or k_.get('teil') in KEIN_BODEN: continue
+            k = dict(P=P, haus=k_.get('haus'), laeden=set(k_.get('laeden') or ([k_['laden']] if k_.get('laden') else []))); self.koerper.append(k); self._leg(self.K, P, k)
         for H in S['haeuser']:
             P = [tuple(p) for p in H.get('p') or []]
             if len(P) < 3: continue
-            k = dict(P=P, nr=H['nr']); self.koerper.append(k); self._leg(self.K, P, k)
             for w in H['waende']:
                 W = _wand(P, w['i'])
                 for a in w['achsen']:
@@ -104,6 +111,13 @@ class Lage:
             i, d = self.naechste_wand(k['P'], q)
             if d <= rmax and (best is None or d < best[2]): best = (k, i, d)
         return best
+    def vor_frei(self, v):
+        """D9: Standpunkt der Figur vor dem Ding nicht in einem Körper und nicht auf der Fahrbahn."""
+        for k in self._nahe(self.K, v[0], v[1], 1):
+            if _innen(v, k['P']): return False
+        for s in self._nahe(self.STR, v[0], v[1], 1):
+            if _dseg(v, s['a'], s['b']) < s['w'] + 0.05: return False
+        return True
     def frei(self, F, gruppe=None):
         """Gibt die erste verletzte Regel zurück (D1–D5, 'belegt') oder None."""
         R = REGEL; cx = sum(p[0] for p in F) / 4; cy = sum(p[1] for p in F) / 4; G = _vergroessere(F, R['rand'])
@@ -114,40 +128,48 @@ class Lage:
         for s in self._nahe(self.STR, cx, cy, 1):
             ds = [_dseg(p, s['a'], s['b']) for p in F]; dmin = min(ds + [_dseg((cx, cy), s['a'], s['b'])])
             if dmin < s['w'] + 0.05: return 'D4'
-            if dmin < s['w'] + s['sw'] and max(dmin - s['w'], s['w'] + s['sw'] - max(ds)) < R['gehweg_frei'] + 0.05: return 'D5'
+            if dmin < s['w'] + s['sw'] and max(dmin - s['w'], s['w'] + s['sw'] - max(ds)) < (R['gehweg_frei'] if s['sw'] >= R['gasse_sw'] else R['gehweg_frei_gasse']) + 0.05: return 'D5'
         for o in self._nahe(self.belegt, cx, cy, 2):
             if _schnitt(G, o['F']): return 'belegt'
             if gruppe is None or o['gruppe'] != gruppe:
                 if math.hypot(o['c'][0] - cx, o['c'][1] - cy) < R['abstand']: return 'belegt'
         return None
     def belege(self, F, wer, gruppe=None): self._leg(self.belegt, F, dict(F=F, wer=wer, gruppe=gruppe or wer, c=(sum(p[0] for p in F) / 4, sum(p[1] for p in F) / 4)))
-    def stelle(self, tuer, art, wer, nicht_naeher=0.0, gruppe=None, hoechstens=None):
-        """Platz für ein Ding der Art neben der Tür: (x, y, r, vor, wand_abstand_zur_tuer) oder None. vor = Standpunkt der Figur davor."""
-        R = REGEL; L, B = MASS[art]; q = (tuer[0], tuer[1])
-        st = self.wand_an(q, 3.0) or self.wand_an(q, 60.0)   # Punkt ohne Wand (Mitte eines Grundstücks, Container der Märkte und Höfe): nächste Wand bis 60 m
+    def stelle(self, tuer, art, wer, gruppe=None, hoechstens=None, eigen=None, fremd=None):
+        """Platz für ein Ding neben der Tür: dict(x, y, r, vor, F, d, wo) oder None. eigen(k) → Körper gehört zum eigenen Haus/Laden.
+        Reihenfolge (nach dem zweiten Prüfer H1d, Befunde 6–9): dieselbe Wand der Tür (≤ weit entlang), dann übrige Wände der eigenen Körper (≤ nachbar Luftlinie),
+        zuletzt fremde Körper OHNE Laden bis fremd m – nie an einem fremden Laden. vor = Standpunkt der Figur, muss frei sein (D9)."""
+        R = REGEL; L, B = MASS[art]; q = (tuer[0], tuer[1]); eigen = eigen or (lambda k: False); FR = fremd or R['fremd']
+        mein = [k for k in self._nahe(self.K, q[0], q[1], 60) if eigen(k)]
+        st = None
+        for k in mein:
+            i, d = self.naechste_wand(k['P'], q)
+            if d <= 60 and (st is None or d < st[2]): st = (k, i, d)
+        if st is None: st = self.wand_an(q, 3.0) or self.wand_an(q, 60.0)
         if not st: return None
-        k0 = st[0]; kand = []
-        def wand_kandidaten(k, i, s0):
-            W = _wand(k['P'], i); r = math.atan2(W['u'][0], -W['u'][1])
-            s = L / 2 + 0.05
+        k0 = st[0]
+        def wand_kandidaten(k, i, s0, wo, out):
+            W = _wand(k['P'], i); r = math.atan2(W['u'][0], -W['u'][1]); s = L / 2 + 0.05
             while s <= W['L'] - L / 2 - 0.05:
-                d = abs(s - s0) if s0 is not None else None
                 x = W['a'][0] + W['u'][0] * s + W['n'][0] * (R['ruecken'] + B / 2); y = W['a'][1] + W['u'][1] * s + W['n'][1] * (R['ruecken'] + B / 2)
-                kand.append((d, x, y, r, W))
-                s += R['schritt']
-        # dieselbe Wand zuerst (Abstand entlang der Wand), dann die übrigen Wände des Körpers und der Nachbarn nach Luftlinie
+                out.append((abs(s - s0) if s0 is not None else math.hypot(x - q[0], y - q[1]), x, y, r, W, wo)); s += R['schritt']
         W0 = _wand(k0['P'], st[1]); s0 = (q[0] - W0['a'][0]) * W0['u'][0] + (q[1] - W0['a'][1]) * W0['u'][1]
-        wand_kandidaten(k0, st[1], s0)
-        eigene = [c for c in kand if c[0] is not None and c[0] >= nicht_naeher and c[0] <= R['weit'] + st[2]]; eigene.sort(key=lambda c: c[0]); kand.clear()
-        for k in self._nahe(self.K, q[0], q[1], R['nachbar'] + st[2]):
+        a = []; wand_kandidaten(k0, st[1], s0, 'tuerwand', a); a = sorted((c for c in a if c[0] <= R['weit']), key=lambda c: c[0])
+        b = []; 
+        for k in (mein or [k0]):
             for i in range(len(k['P'])):
-                if k is k0 and i == st[1]: continue
-                wand_kandidaten(k, i, None)
-        andere = [c for c in kand if math.hypot(c[1] - q[0], c[2] - q[1]) <= R['nachbar'] + st[2]]; andere.sort(key=lambda c: math.hypot(c[1] - q[0], c[2] - q[1]))
-        for c in eigene + andere:
+                if not (k is k0 and i == st[1]): wand_kandidaten(k, i, None, 'eigen', b)
+        b = sorted((c for c in b if c[0] <= R['nachbar']), key=lambda c: c[0])
+        c_ = []
+        for k in self._nahe(self.K, q[0], q[1], FR):
+            if k in mein or k is k0 or k['laeden']: continue
+            for i in range(len(k['P'])): wand_kandidaten(k, i, None, 'fremd', c_)
+        c_ = sorted((c for c in c_ if c[0] <= FR), key=lambda c: c[0])
+        for c in a + b + c_:
             if hoechstens is not None and math.hypot(c[1] - q[0], c[2] - q[1]) > hoechstens: continue
             F = rechteck(c[1], c[2], L, B, c[3])
             if self.frei(F, gruppe) is None:
-                W = c[4]; vx, vy = c[1] + W['n'][0] * (B / 2 + 0.6), c[2] + W['n'][1] * (B / 2 + 0.6)
-                return dict(x=round(c[1], 2), y=round(c[2], 2), r=round(c[3], 4), vor=[round(vx, 2), round(vy, 2)], F=F, d=c[0])
+                W = c[4]; v = (c[1] + W['n'][0] * (B / 2 + 0.6), c[2] + W['n'][1] * (B / 2 + 0.6))
+                if not self.vor_frei(v): continue
+                return dict(x=round(c[1], 2), y=round(c[2], 2), r=round(c[3], 4), vor=[round(v[0], 2), round(v[1], 2)], F=F, d=c[0], wo=c[5])
         return None

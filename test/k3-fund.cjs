@@ -90,6 +90,12 @@ const ankauf = w => Math.floor(w * SOLL.ankauf / SOLL.ankauf_rund_pf) * SOLL.ank
   // Paket H1d (Lauf H 10, 09.12.2026, Auftrag 2026-12-09-1348-h1d, Okay „Okay, H1d vor H2a Rest“): die Tonne steht nicht mehr IN der Haustür, sondern daneben an der Wand
   // (Regeln D1–D6 in test/k3-dinge-frei.cjs). Hier: t.tuer ist die Haustür des Hauses (wie vorher x/y), die Tonne höchstens 35 m davon (Hofseite bei schmalem Gehweg) und nicht auf dem Türpunkt.
   { let ab = 0, weit = 0, drauf = 0; for (const t of FD.tonnen) { const i = GW.tueren[t.haus], p = i == null ? null : GW.punkte[i]; const q = t.tuer || [t.x, t.y]; if (!p || Math.hypot(p[0] - q[0], p[1] - q[1]) > 0.11) ab++; else { const d = Math.hypot(p[0] - t.x, p[1] - t.y); if (d > 35) weit++; if (d < 0.5) drauf++; } }
+    // Zugehörigkeit (zweiter Prüfer H1d, Befund 11): die Tonne steht an einer Wand (≤ 0,7 m) eines Körpers ihres Hauses, sonst höchstens an einem fremden Haus ohne Laden (höchstens 2 %; Einzelheiten test/k3-dinge-frei.cjs D7)
+    { const HK = lies('art/karte3/stadt-haeuser/haeuser.json').koerper.filter(k => k.p && k.k && k.teil !== 'og' && k.teil !== 'oberlicht'), ds = (q, A, B) => { const dx = B[0] - A[0], dy = B[1] - A[1], L = dx * dx + dy * dy || 1e-9, u = Math.max(0, Math.min(1, ((q[0] - A[0]) * dx + (q[1] - A[1]) * dy) / L)); return Math.hypot(q[0] - A[0] - u * dx, q[1] - A[1] - u * dy); };
+      const anW = (t, ks) => ks.some(k => k.p.some((p, i) => ds([t.x, t.y], p, k.p[(i + 1) % k.p.length]) <= 0.7)); let fremd = 0, laden = 0;
+      for (const t of FD.tonnen) { const hs = new Set(t.haeuser || [t.haus]); const nah = HK.filter(k => k.p.some(p => Math.abs(p[0] - t.x) < 60 && Math.abs(p[1] - t.y) < 60));
+        if (!anW(t, nah.filter(k => hs.has(k.haus)))) { fremd++; if (anW(t, nah.filter(k => (k.laeden || []).length || k.laden))) laden++; } }
+      if (laden) f.push(laden + ' Tonnen an einem fremden Laden'); if (fremd > FD.tonnen.length * 0.02) f.push(fremd + ' Tonnen nicht am eigenen Haus (> 2 %)'); }
     if (ab) f.push(ab + ' Tonnen ohne die Haustür ihres Hauses'); if (weit) f.push(weit + ' Tonnen weiter als 35 m von der Haustür'); if (drauf) f.push(drauf + ' Tonnen auf dem Türpunkt (H1d)'); }
   { const A = ton.concat(con); let n = 0; for (const a of A) for (const b of A) if (a !== b && Math.hypot(a.x - b.x, a.y - b.y) < 0.05) n++; if (n) f.push(n + ' Dinge am selben Punkt'); }
   // Inhalt: fest, hängt an Saat und Tag – an einem Ding, das etwas enthält (Befund 17: der alte Fall prüfte eine leere Tonne)

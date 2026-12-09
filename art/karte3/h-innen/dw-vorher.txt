@@ -1,0 +1,11 @@
+Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 40.69 MB
+DW3 Sperrmüll am Abend: {"n":91,"falsch":91,"bsp":["SG146_3","SG157_3","SG158_3"]}
+DW4 Dinge bis 80 m: 1 · gezeichnet an Lage und Drehung: 0 · kasten-Aufrufe gesamt: 9
+DW6 Geld-Sprungpunkte: [["Test: Geld – Geldautomat Schweinspart (eigene Bank)",0.6324555320335321],["Test: Geld – Geldautomat Deutsch & Blank (fremde Bank)",0.6324555320338197]]
+DW1 grün
+DW2 ROT – Lage in der Seite ≠ fund-daten.json/geld-orte.json
+DW3 ROT – 91 Sperrmüll nicht an sp: SG146_3, SG157_3, SG158_3
+DW4 ROT – 1 von 1 Dingen nicht an ihrer Lage/Drehung gezeichnet
+DW5 ROT – Sprungpunkt „Test: Dinge an der Tür“ fehlt
+DW6 grün
+DINGE-WELT: NICHT GRÜN (4 von 6 rot)
