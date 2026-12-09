@@ -1,4 +1,4 @@
-# Kurzstand Strang M (Stand 09.12.2026, 03:50)
+# Kurzstand Strang M (Stand 09.12.2026, 03:44)
 
 ## Stand
 - **M0 fertig** (Lauf H 09.12., 00:48–02:22; Ergebnis `docs/plan/pruefstand-m0.md`). **M0b offen:** Gegenproben-Läufe aller 57 Kerne (`python3 tools/pruefstand_mh.py mut --jobs 2`), nebenher in späteren Läufen (W-M0-2).
