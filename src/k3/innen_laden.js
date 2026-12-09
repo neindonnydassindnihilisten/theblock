@@ -82,6 +82,12 @@
       const lager = lager0.filter(erreichbar), neben = lager0.filter(r => !lager.includes(r)).concat(verkauf.filter(r => r !== r0 && !erreichbar(r)));
       for (const r of neben) { const i2 = verkauf.indexOf(r); if (i2 >= 0) verkauf.splice(i2, 1); }   // offen zum Laden, aber für die Figur zu eng: Nebenraum
       if (!geteilt) for (const r of neben) { r.art = 'raum'; }
+      // Schmaler Gang hinter der Ladentür (Laden auf beiden Seiten des Treppenhauses; Lauf H 11, WH60): ist der Raum ohne Wand ab der Tür kleiner als 15 m²,
+      // aber das Lager größer, wird der Laden umgedreht: Verkauf sind alle erreichbaren Räume außer dem von der Tür entferntesten (≥ 4 m²), der Lager bleibt.
+      if (!geteilt && mut !== 'ohnegang') { const flV0 = verkauf.reduce((a2, r) => a2 + flaeche(r.poly), 0), flL = lager.reduce((a2, r) => a2 + flaeche(r.poly), 0);
+        if (flV0 < 15 && flL > flV0 && lager.length >= 2) { const mitte = r => r.poly.reduce((a2, q) => [a2[0] + q[0] / r.poly.length, a2[1] + q[1] / r.poly.length], [0, 0]);
+          const fern = lager.filter(r => flaeche(r.poly) >= 4).sort((p2, q2) => { const a2 = mitte(p2), b2 = mitte(q2); return Math.hypot(b2[0] - o.c[0], b2[1] - o.c[1]) - Math.hypot(a2[0] - o.c[0], a2[1] - o.c[1]); })[0];
+          if (fern) { for (const r of lager.filter(r => r !== fern)) verkauf.push(r); lager.length = 0; lager.push(fern); eintrag.umgedreht = true; } } }
       const pruefR = verkauf.concat(lager).map(r => raumK[alleR.indexOf(r)]);
       if (mut === 'keinlager') { verkauf.push(...lager); lager.length = 0; }
       if (geteilt) { eintrag.geteilt = geteilt.id; for (const r of verkauf.concat(lager)) if (r.laden) r.laeden = (r.laeden || [r.laden]).concat([W.id]); }
@@ -95,11 +101,17 @@
         for (const p of punkte) { const c = kIdx(p); if (!c) return false; let gut = false; for (let a = c[0] - 1; a <= c[0] + 1 && !gut; a++) for (let b = c[1] - 1; b <= c[1] + 1; b++) { if (a < 0 || b < 0 || a >= fnx || b >= fnz) continue; if (vis[a * fnz + b] === 1 && Math.hypot(fx0 + a * gs - p[0], fz0 + b * gs - p[1]) <= 0.2 + 1e-9) { gut = true; break; } } if (!gut) return false; }
         for (const K of pruefR) if (!K.some(k => vis[k] === 1)) return false;
         return true; };
+      // Weglänge ab der Ladentür (Breitensuche auf demselben Raster wie flut): der Kunde steht näher an der Tür als der Verkäufer (HL12, Lauf H 11, WH59)
+      const wegDiff = (M2, kunde, verk) => { const vis = flut(M2), D = new Int32Array(fnx * fnz).fill(-1), s0 = kIdx([o.c[0] + o.n[0] * 0.5, o.c[1] + o.n[1] * 0.5]); if (!s0) return 0;
+        const k0 = s0[0] * fnz + s0[1]; if (vis[k0] !== 1) return 0; D[k0] = 0; const L = [k0];
+        for (let qi = 0; qi < L.length; qi++) { const k = L[qi], i = Math.floor(k / fnz), j = k % fnz; for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a2 = i + di, b2 = j + dj; if (a2 < 0 || b2 < 0 || a2 >= fnx || b2 >= fnz) continue; const k2 = a2 * fnz + b2; if (vis[k2] !== 1 || D[k2] >= 0) continue; D[k2] = D[k] + 1; L.push(k2); } }
+        const bei = p => { const c = kIdx(p); if (!c) return Infinity; let m = Infinity; for (let a2 = c[0] - 1; a2 <= c[0] + 1; a2++) for (let b2 = c[1] - 1; b2 <= c[1] + 1; b2++) { if (a2 < 0 || b2 < 0 || a2 >= fnx || b2 >= fnz) continue; const d = D[a2 * fnz + b2]; if (d >= 0) m = Math.min(m, d); } return m; };
+        return bei(verk) - bei(kunde); };
       const inVerkauf = (x, q) => { const i = raumIdx(x, q); return i >= 0 && verkauf.includes(einheit[i]); };
       const moebelBB = moebel.map(m => { const a2 = m.poly.map(q => q[0]), b2 = m.poly.map(q => q[1]); return [Math.min(...a2) - 0.6, Math.max(...a2) + 0.6, Math.min(...b2) - 0.6, Math.max(...b2) + 0.6, m.poly]; });   // Möbel anderer Läden im selben Raum
       const tuerWege = tuerenEG.map(t => [[t.c[0] + t.n[0] * 0.1, t.c[1] + t.n[1] * 0.1], [t.c[0] + t.n[0] * MASS.tuerFrei, t.c[1] + t.n[1] * MASS.tuerFrei]]);
       const flV = verkauf.reduce((a2, r) => a2 + flaeche(r.poly), 0), T = MASS.tresT, B = MASS.gang, lmax = MASS.lmax[vorlage], S = flV > 150 ? 0.2 : MASS.schritt;   // große Läden: Raster 0,2 m (Zeit)
-      let wahl = null, versuche = 0;
+      let wahl = null, versuche = 0, ersatz = null;
       // Rahmen: quer zur Tür (u längs der Wand, v ins Haus), sonst längs an einer Seite (u ins Haus, v zur Seite) – WH42
       const rahmenListe = [{ Fd: rahmen(o.c, o.d, o.n), vmin: MASS.tuerFrei + MASS.kunde, quer: true }, { Fd: rahmen(o.c, o.n, o.d), vmin: 1.5 }, { Fd: rahmen(o.c, o.n, [-o.d[0], -o.d[1]]), vmin: 1.5 }];
       for (const RF of rahmenListe) { if (wahl) break; const Fd = RF.Fd;
@@ -137,10 +149,15 @@
             const M2 = [kasten(ua, ub, vt, vt + T, 'tresen', MASS.tresH, 'halb')];
             const kunde = Fd.w(um, vt - 0.55), verk = Fd.w(um, vt + T + B / 2);
             if (vorlage === 'theke' && rechteckOkI(ra, rb, jt + nT + nB, jt + nT + nB + nR)) M2.push(kasten((iu0 + ra) * S, (iu0 + rb) * S, vt + T + B, vt + T + B + MASS.regalT, 'regal', MASS.regalH, 'ganz'));
+            // Kunde und Verkäufer stehen frei (r 0,3 + 5 cm von Wänden, Geländern, Türstürzen) und zwischen ihnen liegt nur der Tresen (Lauf H 11, WH61)
+            if (mut !== 'tresenzu' && (geschlossen(kunde[0], kunde[1]) < MASS.r + 0.05 || geschlossen(verk[0], verk[1]) < MASS.r + 0.05)) continue;
+            if (mut !== 'tresenzu') { let quer2 = false; for (let t2 = 0; t2 <= 1.0001; t2 += 0.1) { const x = kunde[0] + (verk[0] - kunde[0]) * t2, q = kunde[1] + (verk[1] - kunde[1]) * t2; if (geschlossen(x, q) < 0.05) { quer2 = true; break; } } if (quer2) continue; }
             versuche++;
             if (mut !== 'tresenzu' && !flutOk(M2, [kunde, verk])) { if (M2.length > 1) { M2.pop(); versuche++; if (!flutOk(M2, [kunde, verk])) continue; } else continue; }
+            if (mut !== 'tresenzu' && !(wegDiff(M2, kunde, verk) > 0)) { if (!ersatz) ersatz = { M2, kunde, verk, vt, Fd, okI, iu0, NU, NV, tu: [ua, ub], u0: iu0 * S, u1, quer: RF.quer, kasten, rechteckOkI }; if (versuche >= 24) break; continue; }   // sonst die erste gültige Lage (Ersatz)
             if (mut === 'regalgang') M2.push(kasten(ua, ub, vt + T + 0.3, vt + T + 0.7, 'regal', MASS.regalH, 'ganz'));   /* Gegenprobe: Regal im Gang */
             wahl = { M2, kunde, verk, vt, Fd, okI, iu0, NU, NV, tu: [ua, ub], u0: iu0 * S, u1, quer: RF.quer, kasten, rechteckOkI }; break; } } }
+      if (!wahl && ersatz) { wahl = ersatz; eintrag.ersatz = 'Verkäufer näher an der Tür'; }
       if (!wahl) { eintrag.grund = 'kein Platz für den Tresen'; continue; }
       // Tische (gast) bzw. Bedienplätze (bedienen) in der Kundenzone, je bis 4 bzw. 3, 0,3 m frei rundum, 0,6 m vom Tresen, nicht vor der Tür
       if (wahl.okI && mut !== 'ohnetische' && (vorlage === 'gast' || vorlage === 'bedienen')) { const Fd = wahl.Fd, g = vorlage === 'gast' ? MASS.tisch : MASS.platz, hh = vorlage === 'gast' ? MASS.tischH : MASS.platzH, max = vorlage === 'gast' ? 4 : 3, ng = Math.round(g / S), gesetzt = []; let n = 0, tv = 0;   // höchstens 8 Flutungen für Tische (Zeit)
