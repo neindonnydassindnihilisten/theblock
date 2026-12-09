@@ -5,6 +5,7 @@ LTW4 ROT 2: L183: nicht geprüft (Einrichtung fehlt) | L175: nicht geprüft (Ein
 LTW5 ROT 2: L183: nicht geprüft (Einrichtung fehlt) | L175: nicht geprüft (Einrichtung fehlt)
 LTW6 ROT 2: L183: nicht geprüft (Einrichtung fehlt) | L175: nicht geprüft (Einrichtung fehlt)
 LTW7 ROT 2: L183: nicht geprüft (Einrichtung fehlt) | L175: nicht geprüft (Einrichtung fehlt)
-LTW8 grün
-ERGEBNIS ROT (7 Regeln)
+LTW8 ROT 1: Fehler der Schicht: keine Schicht
+LTW9 ROT 2: L183: nicht geprüft (Einrichtung fehlt) | L175: nicht geprüft (Einrichtung fehlt)
+ERGEBNIS ROT (9 Regeln)
 RC 1

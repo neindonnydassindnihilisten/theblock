@@ -1,0 +1,43 @@
+0 → LTW1 rot
+  ERGEBNIS ROT (8 Regeln)
+unsichtbar → LTW2 rot
+  ERGEBNIS ROT (2 Regeln)
+ohnee → LTW4 rot
+  ERGEBNIS ROT (2 Regeln)
+ohneboden → LTW6 rot
+  ERGEBNIS ROT (2 Regeln)
+ohnesucht → LTW1 rot
+  ERGEBNIS ROT (3 Regeln)
+starr → LTW7 rot
+  ERGEBNIS ROT (1 Regeln)
+Gegenproben 6 von 6 rot
+===== 0
+LTW1 ROT 6: L183: Schicht fehlt | L183: nach dem Hineingehen nicht im Laden: null | L183: Sucht fragt die Schicht nicht: {"hat":false,"ja":false,"nein":false} | L175: Schicht fehlt
+LTW2 ROT 12: L183: Bild ohne Unterschied (Pixel mit Abstand > 20: null) | L183: Verkäufer null | L183: Kärtchen null | L183 Schachtel Zigaretten: Arm/Rahmen null
+LTW3 ROT 6: L183 Schachtel Zigaretten: Zettel null (Preis 5,00, Grundpreis 5,00, Abstand 2.1) | L183 Zeitung: Zettel null (Preis 1,50, Grundpreis 1,50, Abstand 2.0) | L183 Flachmann: Zettel null (Preis 4,50, Grundpreis 4,50, Abstand 2.1) | L175 Schachtel Zigaretten: Zettel null (Preis 5,00, Grundpre
+LTW4 ROT 20: L183 Schachtel Zigaretten: E lief bei offenem Zettel weiter an die Aktionsschicht | L183 Schachtel Zigaretten: die Schicht hat nicht genau einmal gekauft (null → null) | L183 Schachtel Zigaretten: {"vor":{"preis":500,"bar":5000,"kasse":1980500,"lager":2668,"kippen":0,"zettel":null,"gr
+LTW5 ROT 2: L183: Kauf ohne Zettel [null,null] | L175: Kauf ohne Zettel [null,null]
+LTW7 ROT 14: L183: Verkäufer blickt nicht zur Figur null soll 1.5707963267948966 | L183 Schachtel Zigaretten: Verkäufer blickt nicht zum Haken null | L183 Schachtel Zigaretten: Verkäufer reicht nicht null | L183 Zeitung: Verkäufer blickt nicht zum Haken null
+LTW8 ROT 1: Fehler der Schicht: keine Schicht
+LTW9 ROT 4: L183: Laden zu {"zu":{"zettel":null,"v":null,"k":null},"wz":1} | L183: von oben {"ob":{"zettel":null,"k":null},"wo":1} | L175: Laden zu {"zu":{"zettel":null,"v":null,"k":null},"wz":1} | L175: von oben {"ob":{"zettel":null,"k":null},"wo":1}
+ERGEBNIS ROT (8 Regeln)
+===== unsichtbar
+LTW2 ROT 12: L183: Bild ohne Unterschied (Pixel mit Abstand > 20: 0) | L183: Verkäufer [] | L183: Kärtchen [] | L183 Schachtel Zigaretten: Arm/Rahmen {"arm":false,"rahmen":[]}
+LTW7 ROT 14: L183: Verkäufer blickt nicht zur Figur null soll 1.5707963267948966 | L183 Schachtel Zigaretten: Verkäufer blickt nicht zum Haken undefined | L183 Schachtel Zigaretten: Verkäufer reicht nicht undefined | L183 Zeitung: Verkäufer blickt nicht zum Haken undefined
+ERGEBNIS ROT (2 Regeln)
+===== ohnee
+LTW4 ROT 20: L183 Schachtel Zigaretten: E lief bei offenem Zettel weiter an die Aktionsschicht | L183 Schachtel Zigaretten: die Schicht hat nicht genau einmal gekauft (0 → 0) | L183 Schachtel Zigaretten: {"vor":{"preis":500,"bar":5000,"kasse":1980500,"lager":2668,"kippen":0,"zettel":"[Bild]ware:ki
+LTW7 ROT 6: L183 Schachtel Zigaretten: Verkäufer reicht nicht {"x":1151.14,"z":780.9,"blick":-0.6868176497587432,"zustand":"zeigt"} | L183 Zeitung: Verkäufer reicht nicht {"x":1151.14,"z":780.9,"blick":-1.5707963267948966,"zustand":"zeigt"} | L183 Flachmann: Verkäufer reicht nicht {"x":1151.14,"z
+ERGEBNIS ROT (2 Regeln)
+===== ohneboden
+LTW2 ROT 6: L183 Schachtel Zigaretten: Arm/Rahmen {"arm":false,"rahmen":["Schachtel Zigaretten"]} | L183 Zeitung: Arm/Rahmen {"arm":false,"rahmen":["Zeitung"]} | L183 Flachmann: Arm/Rahmen {"arm":false,"rahmen":["Flachmann"]} | L175 Schachtel Zigaretten: Arm/Rahmen {"arm":false,"rahmen":["Schachtel 
+LTW6 ROT 2: L183: ein Geschoss höher noch im Laden {"laden":"L183","sucht":true,"steht":9.21} | L175: ein Geschoss höher noch im Laden {"laden":"L175","sucht":true,"steht":9.2}
+ERGEBNIS ROT (2 Regeln)
+===== ohnesucht
+LTW1 ROT 2: L183: Sucht fragt die Schicht nicht: {"hat":false,"ja":false,"nein":false} | L175: Sucht fragt die Schicht nicht: {"hat":false,"ja":false,"nein":false}
+LTW4 ROT 6: L183 Schachtel Zigaretten: die Schicht hat nicht genau einmal gekauft (0 → 0) | L183 Schachtel Zigaretten: {"vor":{"preis":500,"bar":5000,"kasse":1980500,"lager":2668,"kippen":0,"zettel":"[Bild]ware:kiosk:0Schachtel ZigarettenPreis: 5,00 DMGrundpreis 1996: 5,00 DM · Lager: da[E] Kaufe
+LTW7 ROT 2: L183 Schachtel Zigaretten: Verkäufer reicht nicht {"x":1151.14,"z":780.9,"blick":-0.6868176497587432,"zustand":"zeigt"} | L175 Schachtel Zigaretten: Verkäufer reicht nicht {"x":1151.14,"z":880.1,"blick":-1.1407181917390847,"zustand":"zeigt"}
+ERGEBNIS ROT (3 Regeln)
+===== starr
+LTW7 ROT 8: L183: Verkäufer blickt nicht zur Figur {"x":1151.14,"z":780.9,"blick":0,"zustand":"wartet"} soll 1.5707963267948966 | L183 Schachtel Zigaretten: Verkäufer blickt nicht zum Haken {"x":1151.14,"z":780.9,"blick":0,"zustand":"zeigt"} | L183 Zeitung: Verkäufer blickt nicht zum Haken {"x":1
+ERGEBNIS ROT (1 Regeln)
