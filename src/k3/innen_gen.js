@@ -75,14 +75,19 @@
     function zugaenge(haus) {
       if (zugCache[haus]) return zugCache[haus];
       const verboten = new Set(); let out = zugaengeRoh(haus, verboten);
-      const weg = () => { for (const k of gesch[haus] || []) delete vorbau[k.nr]; };
-      if (LADEN && mut !== 'zugladen') for (let runde = 0; runde < 4; runde++) { zugCache[haus] = out; let neu = 0; weg();
+      // Lauf H 15 (Zeit): der Nachbar wird zuerst ohne die Durchgänge zu ihm gebaut; mündet jeder davon in einen Ladenraum, ist dieser Bau schon der endgültige
+      // (bau hängt nur von den Zugängen ab, die den Körper berühren). Bleibt einer, wird mit ihm nachgebaut und dort noch einmal geprüft (beides muss frei sein).
+      const sig = (L, nr) => JSON.stringify(L.filter(z => z.a === nr || z.b === nr)), probe = {};
+      const imLaden = (b, z) => { let bi = 0, bm = 1e9; for (let i = 0; i < b.P.length; i++) { const e = abst(z.c[0], z.c[1], b.P[i], b.P[(i + 1) % b.P.length]); if (e < bm) { bm = e; bi = i; } }
+        const n = wandRicht(b.P, bi, z.c).n, q = [z.c[0] + n[0] * 0.4, z.c[1] + n[1] * 0.4]; return b.aus.raeume.some(r => r.geschoss === 0 && r.art === 'laden' && drin(r.poly, q[0], q[1])); };
+      if (LADEN && mut !== 'zugladen') for (let runde = 0; runde < 4; runde++) { let neu = 0;
         const ziele = [...new Set(out.map(z => z.b))].filter(nr => (LT[nr] || []).length || idx[nr].waende.some(W => W.achsen.some(a => a.r === 'L')));
-        for (const nr of ziele) { const b = bau(idx[nr]); if (!b) continue; vorbau[nr] = b; const RG = b.aus.raeume.filter(r => r.geschoss === 0 && r.art === 'laden');
-          for (const z of out) { if (z.b !== nr || verboten.has(z.a + '>' + z.b)) continue; const o = b.aus.oeffnungen.find(o => o.art === 'durchgang' && Math.abs(o.c[0] - z.c[0]) < 1e-3 && Math.abs(o.c[1] - z.c[1]) < 1e-3);
-            if (!o || Math.abs(o.y0 - idx[nr].z) > 0.3) continue; const n = wandRicht(b.P, o.i, o.c).n, q = [o.c[0] + n[0] * 0.4, o.c[1] + n[1] * 0.4];
-            if (RG.some(r => drin(r.poly, q[0], q[1]))) { verboten.add(z.a + '>' + z.b); neu++; } } }
-        delete zugCache[haus]; if (!neu) break; weg(); if (runde === 3) break; out = zugaengeRoh(haus, verboten); }
+        for (const nr of ziele) { const zu = out.filter(z => z.b === nr && Math.abs(ebenen(idx[nr]).reduce((b2, y) => Math.abs(y - idx[z.a].z) < Math.abs(b2 - idx[z.a].z) ? y : b2, 99999) - idx[nr].z) <= 0.3); if (!zu.length) continue;
+          const ohne = out.filter(z => z.b !== nr); zugCache[haus] = ohne; const b0 = bau(idx[nr]); delete zugCache[haus]; if (!b0) continue; probe[nr] = { s: sig(ohne, nr), b: b0 };
+          const bleibt = []; for (const z of zu) { if (imLaden(b0, z)) { verboten.add(z.a + '>' + z.b); neu++; } else bleibt.push(z); }
+          if (bleibt.length && bleibt.length === zu.length) { zugCache[haus] = out; const b1 = bau(idx[nr]); delete zugCache[haus]; if (b1) { probe[nr] = { s: sig(out, nr), b: b1 }; for (const z of bleibt) if (imLaden(b1, z)) { verboten.add(z.a + '>' + z.b); neu++; } } } }
+        if (!neu) break; out = zugaengeRoh(haus, verboten); }
+      for (const nr in probe) if (probe[nr].s === sig(out, +nr)) vorbau[nr] = probe[nr].b;   // nur, was mit dem endgültigen Zugang gebaut ist
       return (zugCache[haus] = out); }
 
     function bau(h) {

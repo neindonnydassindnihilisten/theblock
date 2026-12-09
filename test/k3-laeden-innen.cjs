@@ -35,6 +35,10 @@
 //       art „laden“ (Punkt 0,4 m hinter der Mitte, Richtung aus dem Umriss) – sonst laufen Bewohner durch Verkaufsraum oder Lager (102292)
 //  Fassung 5 (Lauf H 14, 09.12.2026, 20:0x): keine neue Regel; Gegenproben ohneflip (Schalter nie mit getauschten Seiten, WH68 → HL12) und ohnezone2
 //       (Lager nie an einem ummauerten Treppenhaus, WH69 → HL7) über die Schalter-Läden bzw. Läden mit neuer Lagerwand
+//  Fassung 7 (Lauf H 15, 09.12.2026, 21:1x, vor dem Bau; Frage 11; Gegenprobe ganzehalle → HL16):
+//  HL16 Kleiner Laden in einer Halle (Körper art „halle“ im Soll; Ladenart mit Vorlage außer halle, dazu reifen – die drei Fälle der Frage 11): Verkauf + Lager
+//       ≤ 250 m² (rund 150 m² Laden und ein Lager), der Rest des EG bleibt Halle (Räume ohne art „laden“, zusammen > 0), und jeder Raum des Rests ist von einer
+//       Außentür des EG aus erreichbar (Flutung 0,3 m mit frei(), r 0,3; über das Tor des Ladens zählt)
 //  Zeit je Ladenkörper (erster Aufruf): Zusatz der Läden = Zeit mit Läden − Zeit desselben Körpers ohne Läden (--mut ohneladen, eigener Erzeuger): Mittel ≤ 25 ms,
 //      höchstens 150 ms (Fassung 2: der Raum-Erzeuger allein braucht für große Körper bis 300 ms, WH16 – das misst k3-haeuser-innen.cjs)
 // --gegenprobe: Mutationen des Erzeugers (moebelweg, tresenzu, keinlager, tresentuer, vorlagegleich, ohneladen) – jede muss ihre Regel rot machen.
@@ -56,7 +60,7 @@ const VA = {}; for (const v in VORLAGE) for (const a of VORLAGE[v]) VA[a] = v;
 const R = { fensterTief: 0.6, fensterHalb: 0.3, tuerTol: 1.5, achsTol: 0.1, hinter: 0.9, tresH: [0.85, 1.15], tresT: [0.5, 0.8], tresL: 1.2, schalterAnteil: 0.6, raster: 0.2, r: 0.3, punktTol: 0.25,
   tuerWeg: [0.1, 1.3], tuerAbst: 0.3, innenTuer: 0.5, lagerAb: 40, lagerMin: 4, schauB: 0.45, schauY: 0.21, zeitMittel: 25, zeitMax: 150, polyTol: 0.02,
   erlaubt: { theke: ['tresen', 'regal'], gast: ['tresen', 'tisch'], schalter: ['tresen'], bedienen: ['tresen', 'platz'], halle: [] }, tischAb: { gast: 30, bedienen: 20 },
-  tischTresen: 0.9, tischTisch: 0.6, gang: 0.8, tuerTresen: 1.3, treppe: 0.6 };
+  halleLaden: 250, tischTresen: 0.9, tischTisch: 0.6, gang: 0.8, tuerTresen: 1.3, treppe: 0.6 };
 
 // Körper je Ladentür der Karte (wie das Spiel: nächster Rand ≤ 0,6 m)
 const kante = (h, x, z) => { let bi = 0, bm = 1e9; for (let i = 0; i < h.p.length; i++) { const e = G.abst(x, z, h.p[i], h.p[(i + 1) % h.p.length]); if (e < bm) { bm = e; bi = i; } } return { i: bi, e: bm }; };
@@ -82,7 +86,7 @@ function pruefe(Gen, Gen2, liste) {
   const zeiten = [];
   for (const h of liste) {
     let t0 = process.hrtime.bigint(); try { GenOhne.haus(h.nr); } catch (e) { /* nur Zeit */ } const tOhne = Number(process.hrtime.bigint() - t0) / 1e6; t0 = process.hrtime.bigint(); let H; try { H = Gen.haus(h.nr); } catch (e) { add('HL1', h.nr, 'Fehler ' + String(e).slice(0, 120)); continue; }
-    zeiten.push(Number(process.hrtime.bigint() - t0) / 1e6 - tOhne);
+    zeiten.push(Number(process.hrtime.bigint() - t0) / 1e6 - tOhne); zeiten.nr = zeiten.nr || []; zeiten.nr.push(h.nr);
     if (!H) { add('HL1', h.nr, 'kein Haus'); continue; }
     const LD = H.laeden || [], MB = H.moebel || [], RG = H.raeume.filter(r => r.geschoss === 0);
     const raumBei = (x, z) => RG.find(r => G.drin(r.poly, x, z));
@@ -184,6 +188,16 @@ function pruefe(Gen, Gen2, liste) {
         if (!an || !inVerkauf(an[0], an[1]) && !lager.some(r => G.drin(r.poly, an[0], an[1]))) continue;
         if (!erreicht(an, R.punktTol)) add('HL13', h.nr, id + ' Antritt der Treppe nicht erreicht ' + an.map(v => v.toFixed(1)));
         for (const m of ML) if (polyAbst(m.poly, an[0], an[1]) < R.treppe - 0.005) add('HL13', h.nr, id + ' ' + m.art + ' ' + polyAbst(m.poly, an[0], an[1]).toFixed(2) + ' m vor dem Antritt'); }
+      // HL16 (Fassung 7): kleiner Laden in einer Halle
+      if (h.art === 'halle' && (soll !== 'halle' || S.ladenArt[id] === 'reifen')) { const flL = verkauf.concat(lager).reduce((s4, r) => s4 + Math.abs(G.flaeche(r.poly)), 0), rest = RG.filter(r => r.art !== 'laden');
+        if (flL > R.halleLaden) add('HL16', h.nr, id + ' ' + S.ladenArt[id] + ' in der Halle ' + flL.toFixed(0) + ' m²');
+        if (!rest.length) add('HL16', h.nr, id + ' keine Halle neben dem Laden');
+        else { const gs = 0.3, sn = new Set(), Lq = [], k2 = (i, j) => i + ',' + j;
+          for (const o2 of H.oeffnungen) { if (!(o2.art === 'tuer' || o2.art === 'durchgang') || Math.abs(o2.y0 - h.z) > 0.3) continue; const kk = kante(h, o2.c[0], o2.c[1]), n2 = innenN(h, kk.i, o2.c), p2 = [Math.round((o2.c[0] + n2[0] * 0.5) / gs), Math.round((o2.c[1] + n2[1] * 0.5) / gs)];
+            if (!sn.has(k2(p2[0], p2[1])) && frei(p2[0] * gs, p2[1] * gs)) { sn.add(k2(p2[0], p2[1])); Lq.push(p2); } }
+          const offen = new Set(rest); while (Lq.length && offen.size) { const [i, j] = Lq.pop(); for (const r of offen) if (G.drin(r.poly, i * gs, j * gs)) { offen.delete(r); break; }
+            for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a2 = i + di, b2 = j + dj, kk = k2(a2, b2); if (sn.has(kk)) continue; sn.add(kk); if (frei(a2 * gs, b2 * gs)) Lq.push([a2, b2]); } }
+          if (offen.size) add('HL16', h.nr, id + ' ' + offen.size + ' Räume der Halle ohne Weg'); } }
       // HL7
       if (soll !== 'halle') { const fl = verkauf.concat(lager).reduce((s, r) => s + Math.abs(G.flaeche(r.poly)), 0);
         if (fl >= R.lagerAb) { const ok = lager.filter(r => Math.abs(G.flaeche(r.poly)) >= R.lagerMin && !LD.some(l2 => l2.tuer && G.drin(r.poly, l2.tuer.c[0] + 0, l2.tuer.c[1] + 0)));
@@ -198,9 +212,9 @@ const ladeGen = mut => { const m = require(path.resolve(modul)), K = m.InnenGen 
 let liste = HS14; if (arg('--nr')) { const w = new Set(arg('--nr').split(',').map(Number)); liste = HS14.filter(h => w.has(h.nr)); }
 const nLaeden = HS.reduce((s, h) => s + ladenTueren[h.nr].length, 0);
 console.log('HL0 Ladentüren der Karte ' + S.tueren.length + ', ohne Körper mit Raster ' + ohneKoerper + '; Läden an Körpern mit Raster ' + nLaeden + ' in ' + HS.length + ' Körpern');
-const regeln = ['HL1', 'HL2', 'HL3', 'HL4', 'HL5', 'HL6', 'HL7', 'HL8', 'HL9', 'HL10', 'HL11', 'HL12', 'HL13', 'HL14', 'HL15'];
+const regeln = ['HL1', 'HL2', 'HL3', 'HL4', 'HL5', 'HL6', 'HL7', 'HL8', 'HL9', 'HL10', 'HL11', 'HL12', 'HL13', 'HL14', 'HL15', 'HL16'];
 if (process.argv.includes('--gegenprobe')) {
-  const SOLLROT = { moebelweg: 'HL5', tresenzu: 'HL4', keinlager: 'HL7', tresentuer: 'HL6', vorlagegleich: 'HL2', ohneladen: 'HL1', ohnetische: 'HL10', regalgang: 'HL11', platztausch: 'HL12', treppennah: 'HL13', fenstervoll: 'HL14', tuerteilen: 'HL1', lagertuerzu: 'HL7', ohneflip: 'HL12', ohnezone2: 'HL7', zugladen: 'HL15', ohnelagerflut: 'HL7' };
+  const SOLLROT = { moebelweg: 'HL5', tresenzu: 'HL4', keinlager: 'HL7', tresentuer: 'HL6', vorlagegleich: 'HL2', ohneladen: 'HL1', ohnetische: 'HL10', regalgang: 'HL11', platztausch: 'HL12', treppennah: 'HL13', fenstervoll: 'HL14', tuerteilen: 'HL1', lagertuerzu: 'HL7', ohneflip: 'HL12', ohnezone2: 'HL7', zugladen: 'HL15', ohnelagerflut: 'HL7', ganzehalle: 'HL16' };
   const stich = HS.filter((_, i) => i % 8 === 0); const basis = pruefe(ladeGen(''), ladeGen(''), stich); const roteBasis = new Set(Object.values(basis.rot).flat().map(s => s.split(':')[0]));
   const gruen = stich.filter(h => !roteBasis.has(String(h.nr))); console.log('Gegenproben auf ' + gruen.length + ' grünen Körpern (Stichprobe ' + stich.length + ')');
   // treppennah: Läden mit einer Treppe im Laden sind selten (Stichprobe trifft sie kaum) – diese Gegenprobe läuft über alle grünen Körper mit einem Lauf im EG
@@ -218,7 +232,8 @@ if (process.argv.includes('--gegenprobe')) {
   // zugladen / ohnelagerflut (Lauf H 15, Fassung 6): Läden, in die vor WH70 ein Durchgang mündete (alt, Liste aus dem Ausgangswert hl-vorher-lauf15.txt), bzw. mit neuer Lagerwand
   const vorher15 = (() => { try { return new Set((fs.readFileSync(path.join(ROOT, 'art/karte3/h-innen/hl-vorher-lauf15.txt'), 'utf8').match(/^   (\d+): Durchgang/gm) || []).map(z => +z.trim().split(':')[0])); } catch (e) { return new Set(); } })();
   const mitZugang = gruenVon(HS14.filter(h => vorher15.has(h.nr))); console.log('zugladen auf ' + mitZugang.length + ' grünen Körpern (vor WH70 mit Durchgang in den Laden)');
-  const listeFuer = { treppennah: mitTreppeGruen, tuerteilen: mitGruppe, lagertuerzu: mitLagerWand, ohneflip: mitSchalter, ohnezone2: mitLagerWand, zugladen: mitZugang, ohnelagerflut: mitLagerWand };
+  const mitHalle = gruenVon(HS.filter(h => h.art === 'halle' && ladenTueren[h.nr].some(q => VA[S.ladenArt[q.id]] !== 'halle' || S.ladenArt[q.id] === 'reifen'))); console.log('ganzehalle auf ' + mitHalle.length + ' grünen Hallen mit kleinem Laden');
+  const listeFuer = { treppennah: mitTreppeGruen, tuerteilen: mitGruppe, lagertuerzu: mitLagerWand, ohneflip: mitSchalter, ohnezone2: mitLagerWand, zugladen: mitZugang, ohnelagerflut: mitLagerWand, ganzehalle: mitHalle };
   let ok = 0; for (const [mut, r] of Object.entries(SOLLROT)) { const e = pruefe(ladeGen(mut), ladeGen(mut), listeFuer[mut] || gruen); const n = (e.rot[r] || []).length; console.log('GEGENPROBE ' + mut + ': ' + r + (n ? ' schlägt an (' + n + ')' : ' BLEIBT GRÜN') + ' – ' + ((e.rot[r] || [])[0] || '')); if (n) ok++; }
   console.log('Gegenproben ' + ok + ' von ' + Object.keys(SOLLROT).length + ' rot'); process.exit(ok === Object.keys(SOLLROT).length ? 0 : 1);
 }
@@ -228,5 +243,5 @@ for (const k of regeln) { const L = e.rot[k] || []; if (L.length) alle = false; 
   console.log(k + (L.length ? ' ROT ' + L.length + ' Befunde an ' + koerper + ' Körpern' : ' grün')); for (const s of L.slice(0, process.argv.includes('--alle') ? 1e9 : 6)) console.log('   ' + s); }
 const z = e.zeiten, mit = z.reduce((s, v) => s + v, 0) / (z.length || 1), mx = Math.max(0, ...z);
 const zeitOk = mit <= R.zeitMittel && mx <= R.zeitMax; if (!zeitOk) alle = false;
-console.log('Zeit der Läden je Körper (Zusatz): Mittel ' + mit.toFixed(1) + ' ms, höchstens ' + mx.toFixed(0) + ' ms ' + (zeitOk ? 'grün' : 'ROT'));
+console.log('Zeit der Läden je Körper (Zusatz): Mittel ' + mit.toFixed(1) + ' ms, höchstens ' + mx.toFixed(0) + ' ms ' + (zeitOk ? 'grün' : 'ROT') + ' (höchstens bei ' + ((z.nr || [])[z.indexOf(mx)] || '-') + '; die fünf größten ' + z.map((v, i) => [v, (z.nr || [])[i]]).sort((a, b) => b[0] - a[0]).slice(0, 5).map(q => q[1] + ' ' + q[0].toFixed(0)).join(', ') + ')');
 console.log(alle ? 'ALLES GRÜN' : 'NICHT GRÜN'); process.exit(alle ? 0 : 1);

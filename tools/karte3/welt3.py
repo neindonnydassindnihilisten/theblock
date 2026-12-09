@@ -2111,7 +2111,12 @@ if os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1' and D.get('r
     # MH-H H2 (Lauf H 9, Auftrag 2026-12-09-1149-h2; eigener Schalter MH_H2=1, bis H2a fertig und geprüft ist): Ladenräume – je ein Sprungpunkt 2,5 m vor der Ladentür eines Fleischers (Vorlage theke) und einer Kneipe (Vorlage gast)
     for _nr, _tp, _name, _soll in () if os.environ.get('MH_H2') != '1' else ((107237, (1163.0, 1024.1), 'Test: Laden begehbar', 'Ladenräume (Strang H, Paket H2a): vor dir die Ladentür eines Fleischers. Geh mit W hinein: ein Verkaufsraum über die ganze Ladenfläche, '
                                      'hinten quer der Tresen (halbe Deckung), dahinter der Gang für den Verkäufer und an der Wand ein Regal für die Waren; durch eine Tür hinten das Lager. Der Durchgang am Ende des Tresens führt hinter die Theke.'),
-                                    (106965, (1187.01, 1005.2), 'Test: Kneipe innen', 'Ladenräume (Strang H, Paket H2a): vor dir die Tür einer Kneipe (Vorlage „Gaststätte“). Drinnen der Tresen quer im Raum, davor Tische, hinten das Lager.')):
+                                    (106965, (1187.01, 1005.2), 'Test: Kneipe innen', 'Ladenräume (Strang H, Paket H2a): vor dir die Tür einer Kneipe (Vorlage „Gaststätte“). Drinnen der Tresen quer im Raum, davor Tische, hinten das Lager.'),
+                                    # MH-H H2a Rest Teil 5 (Lauf H 15, WH70, WH72): Hafenkneipe nur vorn in der Halle; kleiner Schuhladen ohne Durchgang der Nachbarhäuser
+                                    (103168, (627.25, 1808.6), 'Test: Kneipe in der Halle', 'Ladenräume (Strang H, Paket H2a, Frage 11 nach Vorschlag): vor dir die Tür einer Hafenkneipe in einer großen Hafenhalle. '
+                                     'Die Kneipe hat nur den vorderen Teil (rund 100 m², ein Lager daneben hinter einer neuen Wand mit Tür); der Rest der Halle (rund 5 700 m²) bleibt leer, mit eigener Haustür daneben.'),
+                                    (102292, (578.38, 809.72), 'Test: Laden ohne Durchgang', 'Ladenräume (Strang H, Paket H2a, Frage 12 nach Vorschlag): vor dir ein kleiner Schuhladen im Eckhaus. '
+                                     'Vorher liefen die Bewohner der zwei Nachbarhäuser ohne eigene Tür durch den Laden; jetzt hat eines eine Hoftür, das andere einen Durchgang zu einem Haus mit eigener Tür, und der hintere Raum ist das Lager.')):
         _hk = next((h for h in HAUS if h.get('nr') == _nr), None); assert _hk, 'H2a: Ladenhaus %d fehlt' % _nr
         _P = _hk['p']; _i = min(range(len(_P)), key=lambda i: _ab(_P[i], _P[(i + 1) % len(_P)], _tp))
         _A, _B = _P[_i], _P[(_i + 1) % len(_P)]; _L = math.hypot(_B[0] - _A[0], _B[1] - _A[1]); _n = ((_B[1] - _A[1]) / _L, -(_B[0] - _A[0]) / _L)
@@ -2121,7 +2126,7 @@ if os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1' and D.get('r
             soll=_soll + ' Jeder Laden mit Tür im Umkreis von 60 m ist so eingerichtet (fünf Vorlagen nach Ladenart: Theke, Gaststätte, Schalter, Bedienen, Halle). '
                  'Achte auf: kommst du am Tresen vorbei hinter die Theke, stehst du nirgends fest, sperrt ein Möbel eine Tür, passt die Vorlage zur Ladenart.',
             fehlt='Grauraum-Kästen ohne Bilder; noch kein Verkäufer, keine Waren, kein Kaufen drinnen (kommt mit H2b über die Aktionsschicht). '
-                  'Läden ohne zweiten Raum oder mit Stiege im Laden haben teils kein Lager; sehr schmale Läden neben dem Treppenhaus haben keinen Tresen (Abendliste).'))
+                  'Läden unter 40 m² haben kein eigenes Lager; an drei Plattenbauten teilen sich vier Läden eine Tür (nur einer hat den Raum, Frage 9); Vorlagen je Ladenart nach Vorschlag (Frage 0).'))
     # MH-H H1d (Lauf H 10, Auftrag 2026-12-09-1348-h1d; Meldung 09.12., 13:39): Dinge neben der Tür statt im Eingang – Sprungpunkt 4 m vor der Tür des Containers nächst dem Start, der vorher in der Tür stand
     _cs = [c for c in D.get('k3fd', {}).get('container', []) if c.get('vor') and c.get('tuer') and math.dist(c['tuer'], (c['x'], c['y'])) > 0.5]
     if _cs:

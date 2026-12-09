@@ -16,7 +16,7 @@
   const VA = {}; for (const v in VORLAGE) for (const a of VORLAGE[v]) VA[a] = v;
   // Maße (WH41): Tresen 1,0 m hoch, 0,6 m tief; Verkäufergang 0,9 m; Durchgang am Ende 0,9 m; Regal 0,4 m tief, 2,0 m hoch; Kundenzone ab 1,3 m hinter der Tür
   const MASS = { tresH: 1.0, tresT: 0.6, gang: 0.9, durch: 0.9, regalT: 0.4, regalH: 2.0, tuerFrei: 1.3, kunde: 1.0, tisch: 0.8, tischH: 0.75, platz: 0.6, platzH: 0.5,
-    lmax: { theke: 3.2, gast: 4.0, schalter: 99, bedienen: 1.6 }, schritt: 0.1, flut: 0.2, r: 0.3, fensterRand: 0.3 };   // fensterRand: Öffnung beginnt bis rund 0,2 m über der gemalten Brüstung (WH63)
+    lmax: { theke: 3.2, gast: 4.0, schalter: 99, bedienen: 1.6 }, schritt: 0.1, flut: 0.2, r: 0.3, fensterRand: 0.3, halleTeil: 150, halleLaden: 250 };   // fensterRand: Öffnung beginnt bis rund 0,2 m über der gemalten Brüstung (WH63)
 
   const NB_I = [1, -1, 0, 0], NB_J = [0, 0, 1, -1];   /* Lauf H 13 (Zeit): Nachbarn ohne neue Felder je Punkt, gleiche Reihenfolge */
   function einrichten(E) {
@@ -132,6 +132,39 @@
           const x = x0 + a * SV, q = z0 + b * SV; if (!inEinheit(x, q) || wandAbst(x, q) <= SV * 0.6) continue; seen[k2] = 1; Q.push(k2); } }
       const erR = new Set(); for (let k = 0; k < seen.length; k++) if (seen[k] === 1) erR.add(raumIdx(x0 + Math.floor(k / nz) * SV, z0 + (k % nz) * SV)); const erreicht = r => erR.has(einheit.indexOf(r));
       const verkauf = einheit.filter(r => r === r0 || erreicht(r)), lager0 = einheit.filter(r => !verkauf.includes(r));
+      // Lauf H 15 (WH72, Frage 11 nach Vorschlag): ein kleiner Laden in einer Halle (Körper art „halle“; Ladenart mit Vorlage außer halle, dazu reifen) bekommt nur
+      // den vorderen Teil: der Raum hinter der Tür und offene Nachbarn bis 150 m², dazu ein Lager hinter einer vorhandenen Tür; der Rest bleibt Halle. Zwischen Laden
+      // und Halle werden die offenen Stücke zu Wand; hat ein Teil der Halle danach keine eigene Außentür, bekommt er ein Tor (2,0 m) zum Laden.
+      if (!geteilt && h.art === 'halle' && mut !== 'ganzehalle' && ((VA[art[W.id]] || 'theke') !== 'halle' || art[W.id] === 'reifen')) {
+        const teil = [r0]; let flT = flaeche(r0.poly); for (let i = 0; i < teil.length; i++) for (const g2 of gemeinsam(teil[i], verkauf)) { const B = g2.B; if (teil.includes(B) || flT + flaeche(B.poly) > MASS.halleTeil) continue; teil.push(B); flT += flaeche(B.poly); }
+        const tuerZw = (A, B) => sz0.some(w => { const m = [(w.A[0] + w.B[0]) / 2, (w.A[1] + w.B[1]) / 2]; return randAbst(A.poly, m[0], m[1]) < 0.05 && randAbst(B.poly, m[0], m[1]) < 0.05; });
+        const aussen = r => tuerenEG.some(t => { const q = [t.c[0] + t.n[0] * 0.5, t.c[1] + t.n[1] * 0.5]; return drin(r.poly, q[0], q[1]); });
+        const at = (g2, t) => [r3(g2.a[0] + (g2.b[0] - g2.a[0]) * t), r3(g2.a[1] + (g2.b[1] - g2.a[1]) * t)], lang = g2 => Math.hypot(g2.b[0] - g2.a[0], g2.b[1] - g2.a[1]) * (g2.t1 - g2.t0);
+        // Stücke schließen; mit breite > 0 bleibt im längsten (≥ breite + 0,6 m) eine Öffnung mit Sturz; liefert die Mitte der Öffnung oder null
+        const zu = (G2, breite) => { const tk = breite ? G2.filter(g2 => lang(g2) >= breite + 0.6).sort((p2, q2) => lang(q2) - lang(p2))[0] : null; let mitte = null;
+          for (const g2 of G2) { if (g2 !== tk) { const w = { A: at(g2, g2.t0), B: at(g2, g2.t1), g: 0, gel: false }; jeG[0].st.push(w); st0.push(w); E.stuecke.push(w); continue; }
+            const l = Math.hypot(g2.b[0] - g2.a[0], g2.b[1] - g2.a[1]), tm = (g2.t0 + g2.t1) / 2, dt = breite / 2 / l;
+            for (const w of [{ A: at(g2, g2.t0), B: at(g2, tm - dt), g: 0, gel: false }, { A: at(g2, tm + dt), B: at(g2, g2.t1), g: 0, gel: false }]) { jeG[0].st.push(w); st0.push(w); E.stuecke.push(w); }
+            const sw = { A: at(g2, tm - dt), B: at(g2, tm + dt), g: 0 }; jeG[0].sz.push(sw); E.stuerze.push(sw);
+            mitte = at(g2, tm); const dd = [(g2.b[0] - g2.a[0]) / l, (g2.b[1] - g2.a[1]) / l]; lagerWege.push([[mitte[0] - dd[1] * (breite / 2 + 0.5), mitte[1] + dd[0] * (breite / 2 + 0.5)], [mitte[0] + dd[1] * (breite / 2 + 0.5), mitte[1] - dd[0] * (breite / 2 + 0.5)]]); }
+          return mitte; };
+        // Lager: ein Raum hinter einer vorhandenen Tür des Ladens; sonst der kleinste offene Nachbar ohne Außentür, abgetrennt mit Wand und Tür (1,0 m)
+        let lagT = lager0.concat(verkauf).filter(r => !teil.includes(r) && flaeche(r.poly) >= 4 && teil.some(A => tuerZw(A, r))).sort((p2, q2) => flaeche(p2.poly) - flaeche(q2.poly))[0];
+        if (!lagT && flT + 4 <= MASS.halleLaden) { const offenN = []; for (const A of teil) for (const g2 of gemeinsam(A, verkauf)) if (!teil.includes(g2.B) && !offenN.includes(g2.B) && !aussen(g2.B) && flT + flaeche(g2.B.poly) <= MASS.halleLaden) offenN.push(g2.B);
+          lagT = offenN.sort((p2, q2) => flaeche(p2.poly) - flaeche(q2.poly))[0] || null;
+          if (lagT) { const G2 = []; for (const A of teil) for (const g2 of gemeinsam(A, [lagT])) G2.push(g2); zu(G2, 1.0); neuFach(); } }
+        const laden = teil.concat(lagT ? [lagT] : []), rest = einheit.filter(r => !laden.includes(r));
+        // offene Stücke zwischen Laden und Halle schließen; Teile der Halle (verbunden über offene Stücke oder Türen) ohne eigene Außentür bekommen ein Tor (2,0 m)
+        const nb = new Map(rest.map(r => [r, new Set(gemeinsam(r, rest).map(g2 => g2.B).concat(rest.filter(q => q !== r && tuerZw(r, q))))]));
+        const offenZu = []; for (const A of laden) for (const g2 of gemeinsam(A, rest)) offenZu.push(g2);
+        const gesehen = new Set(), torFuer = new Set();
+        for (const r1 of rest) { if (gesehen.has(r1)) continue; const komp = [r1]; gesehen.add(r1); for (let i = 0; i < komp.length; i++) for (const q of nb.get(komp[i])) if (!gesehen.has(q)) { gesehen.add(q); komp.push(q); }
+          if (komp.some(aussen) || komp.some(r => laden.some(A => tuerZw(A, r)))) continue;
+          const G2 = offenZu.filter(g2 => komp.includes(g2.B)); if (!G2.length) continue; for (const g2 of G2) torFuer.add(g2); const m = zu(G2, 2.0); if (m) eintrag.tor = m; }
+        zu(offenZu.filter(g2 => !torFuer.has(g2)), 0);
+        neuFach();
+        verkauf.length = 0; verkauf.push(...teil); lager0.length = 0; if (lagT) lager0.push(lagT); eintrag.halle = true;
+      }
       // Lager mit neuer Wand (Lauf H 12, WH66; Frage 10 nach Vorschlag „neue Wand“): hat der Laden ab 40 m² keinen abgetrennten Raum, wird der von der Tür
       // entfernteste Raum (4 m² bis 40 % der Fläche, ohne Treppe, ohne Außentür, ein Ende im Raumgraph) mit einer Wand und einer Tür (1,0 m) abgetrennt
       if (!geteilt && flE >= 40 && mut !== 'keinewand2' && (VA[art[W.id]] || 'theke') !== 'halle' && E.stuecke) {

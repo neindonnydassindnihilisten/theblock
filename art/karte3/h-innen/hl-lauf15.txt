@@ -14,5 +14,6 @@ HL12 grün
 HL13 grün
 HL14 grün
 HL15 grün
-Zeit der Läden je Körper (Zusatz): Mittel 16.7 ms, höchstens 150 ms grün
+HL16 grün
+Zeit der Läden je Körper (Zusatz): Mittel 12.7 ms, höchstens 70 ms grün (höchstens bei 107385; die fünf größten 107385 70, 103168 65, 101342 62, 107508 62, 106960 60)
 ALLES GRÜN

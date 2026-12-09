@@ -1,0 +1,13 @@
+Zeit je Haus (erster Aufruf, 3 Körper): Mittel 123.21 ms (Grenze 15), höchstens 147.7 ms bei 103168 (Grenze 50) ROT
+== Erzeuger innen_gen.js (3 Körper) – Türen 6, Ladentüren aus der Karte 3, Fenster 127 (als Öffnung frei: 127), Wandproben 2706, Räume 194, Zugang über eigene Öffnung des Erzeugers 0, ohne Stehfläche 0
+HI0 grün
+HI1 grün
+HI2 grün
+HI3 grün
+HI4 grün
+HI5 grün
+HI6 grün
+HI7 grün
+HI8 grün
+Körper ganz grün: 3 von 3
+Zeit 2.6 s

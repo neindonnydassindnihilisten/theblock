@@ -1,0 +1,25 @@
+HL0 Ladentüren der Karte 443, ohne Körper mit Raster 0; Läden an Körpern mit Raster 448 in 439 Körpern
+HL1 grün
+HL2 grün
+HL3 grün
+HL4 grün
+HL5 grün
+HL6 grün
+HL7 grün
+HL8 grün
+HL9 grün
+HL10 grün
+HL11 grün
+HL12 grün
+HL13 grün
+HL14 grün
+HL15 grün
+HL16 ROT 6 Befunde an 3 Körpern
+   100485: L335 imbiss in der Halle 4274 m²
+   100485: L335 keine Halle neben dem Laden
+   103168: L008 hafenkneipe in der Halle 5806 m²
+   103168: L008 keine Halle neben dem Laden
+   106014: L330 reifen in der Halle 6201 m²
+   106014: L330 keine Halle neben dem Laden
+Zeit der Läden je Körper (Zusatz): Mittel 128.4 ms, höchstens 182 ms ROT
+NICHT GRÜN
