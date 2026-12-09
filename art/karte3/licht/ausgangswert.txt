@@ -1,0 +1,16 @@
+LI1 ROT  Nacht/Mittag 100 % (Soll 18–55 %)
+LI2 ROT  Fassade 9/15 Uhr nur 0.0 % verschieden (Soll ≥ 12 %)
+LI3 ROT  nur 0.0 % der Bildpunkte ändern sich (Soll ≥ 4 %)
+LI4 ROT  keine Laternen (window.__licht fehlt)
+LI5 ROT  im Bild leuchten nur 0.00 % der Fassade (Soll ≥ 1 %); 21 Uhr Anteil null; 3 Uhr Anteil null; 12 Uhr Anteil null
+LI6 ROT  kein Kiosk-Blick (window.__licht fehlt)
+LI7 grün
+LI8 ROT  Schattendurchgänge in 20 s: null
+  · LI1 unten 12 Uhr 140.3 · 23 Uhr 140.1
+  · LI2 Fassade 9 Uhr 150.5 · 15 Uhr 150.4
+  · LI3 geändert 0.0 %
+  · LI5 Bild 21 Uhr heller: 0.00 %
+  · LI5 Anteil 21/3/12 Uhr:  /  / 
+  · LI8 Bilder 20 s mit/ohne: 40/38, Schattendurchgänge null
+ERGEBNIS: 1 von 8 grün
+EXIT 1

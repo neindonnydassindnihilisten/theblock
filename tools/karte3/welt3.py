@@ -2441,6 +2441,50 @@ if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
     _k = html.rindex('</script></body></html>')
     html = html[:_k] + '</script><script>' + open('src/k3/anzeige.js').read() + '\n;' + open('tools/karte3/anzeige_schicht.js').read() + html[_k:]
 # MH-M U2 Ende
+# MH-L Licht Anfang (Auftrag 2026-12-09-1348-licht, Bauzettel docs/plan/bauzettel-licht.md, Okay 09.12., 13:58 „Okay, Schatten als Schraffur“; nur mit LICHT=1 und SPIEL=1).
+# Der Motor bleibt unverändert: Einsätze an genau einer Stelle je Fundort (sonst bricht der Bau ab). Ohne LICHT=1 ist die Datei byte-gleich wie vorher.
+#  1. Vertex-Shader gibt die Weltlage zusätzlich als vw aus; 2. NEBEL bekommt das Licht: dunst() rechnet zuerst lLicht() (Sonne, Schatten, Schraffur, Laternen, Fenster);
+#  3. prog() legt die Bildeinheiten der Schatten- (15) und Lichtkarte (14) fest; 4. eingebrannte Wandhelligkeit hell() wird gleichmäßig (die Sonne übernimmt);
+#  5. Haken vor dem Bild (__lichtVor), in setz (__lichtU), je Fassadenbild (__lichtKey), vor den Figuren (__lichtFlach), Laternen (__lichtZeichne);
+#  6. Glas in den Fassadenbildern als Alpha (licht_glas.py), damit der Shader Fenster erkennt.
+if os.environ.get('LICHT') == '1' and os.environ.get('SPIEL') == '1':
+    _pk = subprocess.run([sys.executable, 'tools/pruef_kommentar.py', 'tools/karte3/licht_schicht.js', 'src/k3/licht.js'], capture_output=True, text=True)
+    assert _pk.returncode == 0, 'Licht: Code im Zeilenkommentar (F86): ' + _pk.stdout
+    _LGLSL = open('tools/karte3/licht.glsl').read().replace('`', '').replace('${', '')
+    _ers = [
+        ("out vec3 vp;\nvoid main(){vuv=uv;vc=c;vp=p;", "out vec3 vp;out vec3 vw;\nvoid main(){vuv=uv;vc=c;vp=p;vw=p;"),
+        ("const NEBEL=`uniform vec3 nebelf;uniform float nebel;vec3 dunst(vec3 c,float d){",
+         "const NEBEL=`uniform vec3 nebelf;uniform float nebel;" + _LGLSL + "vec3 dunst(vec3 c,float d){c=lLicht(c,d);"),
+        ("gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));return p}",
+         "gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));{gl.useProgram(p);const a_=gl.getUniformLocation(p,'lSM'),b_=gl.getUniformLocation(p,'lLM');if(a_)gl.uniform1i(a_,15);if(b_)gl.uniform1i(b_,14)}return p}"),
+        ("hell=(nx,nz)=>.78+.22*Math.max(0,-nx*.5+nz*.86)", "hell=(nx,nz)=>window.__lichtAn?.9:.78+.22*Math.max(0,-nx*.5+nz*.86)"),
+        ("gl.uniform1f(gl.getUniformLocation(p,'nebel'),nebel)};", "gl.uniform1f(gl.getUniformLocation(p,'nebel'),nebel);window.__lichtU&&__lichtU(p)};"),
+        ("gl.clearColor(.937,.914,.863,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);", "if(window.__lichtVor)__lichtVor(gl,eye,ziel,w,h);gl.clearColor(.937,.914,.863,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);"),
+        ("for(const key in kitG){gl.uniform1f(gl.getUniformLocation(P_KIT,'modus'),", "for(const key in kitG){window.__lichtKey&&__lichtKey(P_KIT,key);gl.uniform1f(gl.getUniformLocation(P_KIT,'modus'),"),
+        ("else t=texture(T,vuv/skala).rgb;o=vec4(dunst(t*vc,vd),1.);}", "else{vec4 t4=texture(T,vuv/skala);t=t4.rgb;lGlas=t4.a<.9?1.:0.;lUV=vuv/skala;}o=vec4(dunst(t*vc,vd),1.);}"),
+        ("textureGrad(T,vec2(vuv.x,v),dFdx(q),dFdy(q)).rgb;}", "textureGrad(T,vec2(vuv.x,v),dFdx(q),dFdy(q)).rgb;if(g>=0.){float a4=textureGrad(T,vec2(vuv.x,v),dFdx(q),dFdy(q)).a;lGlas=a4<.9?1.:0.;lFm=1.;lFid=vec3(floor(vuv.x*4.)+vc.x*131.,floor(g)+vc.y*71.,vc.z*53.);}}"),
+        ("setz(P_TEX);gl.uniform1i(gl.getUniformLocation(P_TEX,'T'),0);let dynD=0;", "setz(P_TEX);gl.uniform1i(gl.getUniformLocation(P_TEX,'T'),0);window.__lichtFlach&&__lichtFlach(P_TEX,1);let dynD=0;"),
+        ("if(autoV.length){if(!autoB)autoB=puffer(", "if(window.__lichtZeichne)rufe+=__lichtZeichne(setz,kr);if(autoV.length){if(!autoB)autoB=puffer("),
+    ]
+    if os.environ.get('MH_H') == '1':   # Glas der geöffneten Fenster (H1b, haus_innen_schicht.js): nachts leuchtet ein Teil warm wie die Fenster der Fassade
+        _ers.append(("for (const S2 of A.stuecke || []) { gl.uniform1f(ORT_KM,", "for (const S2 of A.stuecke || []) { window.__lichtKey && __lichtKey(P_KIT, S2.key); gl.uniform1f(ORT_KM,"))   # Fassaden der Häuser nahe der Figur (H1b) zeichnet die Schicht selbst: auch dort Glasart je Bild
+        _ers.append(("void main(){o=vec4(dunst(vc,vd),.3);}", "void main(){vec3 c=dunst(vc,vd);float a=.3;if(lAn>.5&&lNacht>0.){vec3 z=floor(vw/vec3(2.6,2.9,2.6))+.5;if(lH(z)<lFen){c=mix(c,vec3(1.,.74,.42),lNacht*.9);a=mix(.3,.92,lNacht);}}o=vec4(c,a);}"))
+    for _alt, _neu in _ers:
+        assert html.count(_alt) == 1, 'Licht: Stelle im Motor nicht genau einmal gefunden (%d): %s' % (html.count(_alt), _alt[:70])
+        html = html.replace(_alt, _neu)
+    html = html.replace('<body>', '<body><script>window.__lichtAn=(new URLSearchParams(location.search).get("licht")||"2")!=="0";</script>', 1)
+    # Glas der Fassadenbilder als Alpha (Wand 255, Glas 200): im selben Bau gerechnet, Masken-Blatt zur Sichtprüfung in art/karte3/licht/glas-blatt.jpg
+    sys.path.insert(0, 'tools/karte3'); import licht_glas as _lg
+    _n = 0
+    for _k, _u in list(D.get('kit', {}).items()):
+        if not _lg.glas_art(_k) or not _u.startswith('data:image/'): continue
+        _neu = _lg.mit_glas(_k, _u)
+        if _neu and html.count(_u): html = html.replace(_u, _neu); _n += 1
+    _lg.blatt('art/karte3/licht/glas-blatt.jpg')
+    print('Licht: %d Fassadenbilder mit Glas-Maske' % _n)
+    _k = html.rindex('</script></body></html>')
+    html = html[:_k] + '</script><script>' + open('src/k3/licht.js').read() + '\n;' + open('tools/karte3/licht_schicht.js').read() + html[_k:]
+# MH-L Licht Ende
 html = html.replace('__MB__', '%.1f' % (len(html.encode()) / 1e6))
 AUS = os.environ.get('AUS') or 'dist/der-block-karte3.html'
 os.makedirs('dist', exist_ok=True); open(AUS, 'w').write(html)

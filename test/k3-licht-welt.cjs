@@ -4,9 +4,11 @@
 //  LI1 Nacht dunkler: Mittel der unteren Bildhälfte (Schultersicht, Start) um 23 Uhr ≤ 55 % und ≥ 18 % von 12 Uhr
 //  LI2 Sonne wandert: Fassade vor dem Start (Schultersicht) um 9 und um 15 Uhr um ≥ 12 % verschieden hell
 //  LI3 Schatten wandern: von oben (70 m) um 9 und um 15 Uhr ändern ≥ 4 % der Bildpunkte ihre Helligkeit um ≥ 25 %
-//  LI4 Laternen: von oben über einer Laterne um 23 Uhr ist der Ring um die Mitte ≥ 1,8 × heller als derselbe Ring 14 m weiter (zwischen zwei Laternen); um 12 Uhr ≤ 1,15
+//  LI4 Laternen: von oben (ein Bild) ist um 23 Uhr die Bodenscheibe (r 1,5 m) unter einer Laterne ≥ 1,8 × heller als die in der Mitte zur nächsten Laterne; um 12 Uhr ≤ 1,15
+//      (Fassung 2, 09.12.: der Ring um die Bildmitte traf die Laterne nicht – die Kamera von oben läuft der Figur voraus; Schwellen unverändert)
 //  LI5 Fenster: Anteil leuchtender Fenster (Schicht) 21 Uhr 30–70 %, 3 Uhr ≤ 15 %, 12 Uhr 0; im Bild um 21 Uhr ≥ 1 % der Fassadenpunkte heller als mit ?fenster=0
-//  LI6 Kiosk: um 2 Uhr ist das Schaufenster des Kiosks ≥ 1,3 × heller als mit ?fenster=0; ein gewöhnlicher Laden ist um 2 Uhr laut Schicht zu
+//  LI6 Kiosk: um 2 Uhr ist das Schaufenster des Kiosks (Scheibe r 1,5 m um die Tür in 1,3 m Höhe) ≥ 1,3 × heller als mit ?fenster=0; ein gewöhnlicher Laden ist um 2 Uhr laut Schicht zu
+//      (Fassung 2, 09.12.: das feste Feld war zur Hälfte Himmel und Hände; Schwelle unverändert)
 //  LI7 keine Seitenfehler in allen Läufen
 //  LI8 Leistung: 60 s Gehen erzeugen ≤ 8 Schattendurchgänge; Bilder je 20 s mit Licht ≥ 1/1,6 von ?licht=0 (SwiftShader)
 // Ausgangswert auf der Hauptfassung ohne Licht: LI1–LI6 rot. Gegenprobe: --param=licht=0 auf der Probe muss LI1–LI6 rot machen.
@@ -23,6 +25,10 @@ const ring = (png) => +py(`import sys;from PIL import Image
 import numpy as np
 a=np.asarray(Image.open(sys.argv[1]).convert('L'),dtype=float);h,w=a.shape;y,x=np.mgrid[0:h,0:w];r=np.hypot(x-w/2,y-h/2)
 print(a[(r>40)&(r<110)].mean())`, png);
+const scheibe = (png, x, y, r) => +py(`import sys;from PIL import Image
+import numpy as np
+a=np.asarray(Image.open(sys.argv[1]).convert('L'),dtype=float);h,w=a.shape;X,Y,R=(float(v) for v in sys.argv[2:5]);y,x=np.mgrid[0:h,0:w]
+m=np.hypot(x-X,y-Y)<max(R,3);print(a[m].mean() if m.any() else -1)`, png, String(x), String(y), String(r));
 const geaendert = (a, b, box) => +py(`import sys;from PIL import Image
 import numpy as np
 bx=tuple(int(v) for v in sys.argv[3].split(','))
@@ -61,10 +67,15 @@ const FASSADE = [500, 215, 940, 320], BODEN = [0, 330, 960, 600], UNTEN = [0, 30
   if (soll('LI4')) {
     for (const u of [23, 12]) {
       const p = await oeffne(u); const l = await L(p);
-      if (!l || !l.laternenNah) { ok('LI4', false, 'keine Laternen (window.__licht fehlt)'); await p.close(); break; }
+      if (!l || !l.laternen) { ok('LI4', false, 'keine Laternen (window.__licht fehlt oder 0)'); await p.close(); break; }
       const ln = await p.evaluate(() => window.__licht().laternenNah(8));   // [{x,z,nx,nz}] nächste Laternen mit Nachbarn
       if (!ln || !ln.length) { ok('LI4', false, 'keine Laterne in der Nähe'); await p.close(); break; }
-      const q = ln[0], an = ring(await oben(p, 'licht-l' + u + 'a.png', q.x, q.z)), ab = ring(await oben(p, 'licht-l' + u + 'b.png', (q.x + q.nx) / 2, (q.z + q.nz) / 2)), r = an / ab;
+      // Figur 7 m neben der Laterne zur Mitte hin: im selben Bild von oben die Bodenscheibe (r 1,5 m) unter der Laterne und in der Mitte zur nächsten (14 m weiter)
+      const q = ln[0], dx = q.nx - q.x, dz = q.nz - q.z, dl = Math.hypot(dx, dz) || 1, mx = (q.x + q.nx) / 2, mz = (q.z + q.nz) / 2;
+      const bild = await oben(p, 'licht-l' + u + '.png', q.x + dx / dl * 7, q.z + dz / dl * 7);
+      const pa = await p.evaluate(([x, z]) => window.__licht().bildpunkt(x, z), [q.x, q.z]), pb = await p.evaluate(([x, z]) => window.__licht().bildpunkt(x, z), [mx, mz]);
+      if (!pa || !pb) { ok('LI4', false, 'kein Bildpunkt (Sicht von oben?)'); await p.close(); break; }
+      const an = scheibe(bild, ...pa), ab = scheibe(bild, ...pb), r = an / Math.max(ab, 1);
       if (u === 23) ok('LI4', r >= 1.8, '23 Uhr unter der Laterne nur ' + r.toFixed(2) + ' × heller (Soll ≥ 1,8)'); else ok('LI4', r <= 1.15, '12 Uhr ' + r.toFixed(2) + ' × (Soll ≤ 1,15)');
       info.push('LI4 ' + u + ' Uhr Laterne ' + q.x.toFixed(0) + '/' + q.z.toFixed(0) + ': ' + an.toFixed(1) + ' gegen ' + ab.toFixed(1)); await p.close(); }
   }
@@ -81,10 +92,10 @@ const FASSADE = [500, 215, 940, 320], BODEN = [0, 330, 960, 600], UNTEN = [0, 30
   if (soll('LI6')) {
     const zumKiosk = async p => { await p.evaluate(() => { const S = window.__spiel && window.__spiel(); const o = S && S.ORTE.find(q => /kiosk/i.test(q.art || q.L || '')); if (o && S.hin) S.hin(o); }); };
     const kioskBild = async (extra, name) => { const p = await oeffne(2, extra); const r = await p.evaluate(() => window.__licht ? window.__licht().kioskBlick() : null);
-      if (!r) { await p.close(); return null; } await p.waitForTimeout(5000); await p.screenshot({ path: name }); const zu = await p.evaluate(() => window.__licht().ladenZuUm(2)); await p.close(); return { name, zu }; };
+      if (!r) { await p.close(); return null; } await p.waitForTimeout(5000); await p.screenshot({ path: name }); const pt = await p.evaluate(([x, z]) => window.__licht().bildpunkt(x, z, 1.3), [r.x, r.z]); const zu = await p.evaluate(() => window.__licht().ladenZuUm(2)); await p.close(); return { name, zu, pt }; };
     const a = await kioskBild('', 'licht-k2.png'), b = await kioskBild('fenster=0', 'licht-k2-aus.png');
     if (!a || !b) ok('LI6', false, 'kein Kiosk-Blick (window.__licht fehlt)');
-    else { const r = mittel(a.name, [330, 150, 630, 450]) / mittel(b.name, [330, 150, 630, 450]); ok('LI6', r >= 1.3, 'Kiosk um 2 Uhr nur ' + r.toFixed(2) + ' × heller (Soll ≥ 1,3)'); ok('LI6', a.zu === true, 'gewöhnlicher Laden um 2 Uhr nicht zu'); info.push('LI6 Kiosk ' + r.toFixed(2) + ' ×, Laden zu: ' + a.zu); }
+    else if (!a.pt) ok('LI6', false, 'Kiosk nicht im Bild'); else { const r = scheibe(a.name, ...a.pt) / Math.max(scheibe(b.name, ...a.pt), 1); ok('LI6', r >= 1.3, 'Kiosk um 2 Uhr nur ' + r.toFixed(2) + ' × heller (Soll ≥ 1,3)'); ok('LI6', a.zu === true, 'gewöhnlicher Laden um 2 Uhr nicht zu'); info.push('LI6 Kiosk ' + r.toFixed(2) + ' ×, Laden zu: ' + a.zu); }
   }
   if (soll('LI8')) {
     const lauf = async (extra) => { const p = await oeffne(12, extra); const n0 = await p.evaluate(() => { window.__bz = 0; const f = () => { window.__bz++; requestAnimationFrame(f); }; requestAnimationFrame(f); return window.__licht ? window.__licht().schattenDurchgaenge : null; });
