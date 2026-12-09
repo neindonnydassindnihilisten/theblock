@@ -1978,3 +1978,7 @@ Offen waren `erfahrungen.md` 9, 14, 15, 16, 17, 18 (3, 6, 7, 8, 10, 11, 12 hatte
 - Wortlaut: „Du hast auch Zugriff auf den Hauptordner und auf die fal bilder. Vielleicht gibts da auch schon passendes“ (01:22) und „Prüfe aber unbedingt den Artstyle, in Vergangenheit hast du beim überprüfen den Style nicht gecheckt“.
 - Feste Regel (`mechaniken-plan.md` 4a, `strang-lauf.md` 8): jedes Bild vor der Verwendung Seite an Seite gegen `art/stil/final/` durch einen zweiten Prüfer; nicht Passendes verwerfen oder überarbeiten; Ergebnis in die Abendliste.
 - Vorhandene Autobilder geprüft (`fahrzeugliste.md`): fpcar-Blätter verworfen (Stil), Trabant/Benz/Barkas-Proben verworfen (echte Modelle); ost/west/liefer bleiben.
+
+## 09.12.2026, 01:25 – Autos und alles so authentisch wie möglich
+- Wortlaut: „Es sollten so nah wie möglich an echte Modelle angelehnt sein. Alles soll so authentisch und immersiv wie möglich gestaltet sein.“
+- Formen nah an echten Vorbildern der Zeit, ohne echte Markennamen, Logos und Schriftzüge, eigene Spielnamen ins Namens-Sheet (wie im Genre üblich; bestätigt die Regel „nach echten Modellen der Zeit, ohne Logos“ aus `weltaufbau.md` 1). `fahrzeugliste.md` mit Vorbildern; Proben Trabant, Benz, Barkas nach Entfernen der Embleme wieder brauchbar. Stilprüfung gilt weiter.
