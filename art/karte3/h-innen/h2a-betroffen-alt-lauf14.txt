@@ -1,0 +1,28 @@
+Zeit je Haus (erster Aufruf, 4 Körper): Mittel 50.37 ms (Grenze 15), höchstens 91.6 ms bei 101342 (Grenze 50) ROT
+== Erzeuger innen_gen.js (4 Körper) – Türen 6, Ladentüren aus der Karte 4, Fenster 161 (als Öffnung frei: 161), Wandproben 3295, Räume 250, Zugang über eigene Öffnung des Erzeugers 0, ohne Stehfläche 0
+HI0 grün
+HI1 grün
+HI2 grün
+HI3 ROT (12)
+   101342 Wand 2 bei 13.3 m, G0, Höhe 0.30: Strahl geht durch
+   101342 Wand 2 bei 13.3 m, G0, Höhe 2.10: Strahl geht durch
+   101342 Wand 2 bei 13.8 m, G0, Höhe 0.30: Strahl geht durch
+   101342 Wand 2 bei 13.8 m, G0, Höhe 2.10: Strahl geht durch
+   104889 Wand 4 bei 0.3 m, G0, Höhe 0.30: Strahl geht durch
+   104889 Wand 4 bei 0.3 m, G0, Höhe 2.10: Strahl geht durch
+   104889 Wand 4 bei 0.8 m, G0, Höhe 0.30: Strahl geht durch
+   104889 Wand 4 bei 0.8 m, G0, Höhe 2.10: Strahl geht durch
+   105998 Wand 0 bei 16.3 m, G0, Höhe 0.30: Strahl geht durch
+   105998 Wand 0 bei 16.3 m, G0, Höhe 2.10: Strahl geht durch
+   105998 Wand 0 bei 16.8 m, G0, Höhe 0.30: Strahl geht durch
+   105998 Wand 0 bei 16.8 m, G0, Höhe 2.10: Strahl geht durch
+HI4 grün
+HI5 ROT (3)
+   101342: 12 von 49 Räumen ohne Weg von einer Tür (101342-G0-0, 101342-G0-1, 101342-G0-2)
+   104889: 9 von 37 Räumen ohne Weg von einer Tür (104889-G0-0, 104889-G0-1, 104889-G0-3)
+   105998: 9 von 34 Räumen ohne Weg von einer Tür (105998-G0-0, 105998-G0-1, 105998-G0-2)
+HI6 grün
+HI7 grün
+HI8 grün
+Körper ganz grün: 1 von 4
+Zeit 0.8 s

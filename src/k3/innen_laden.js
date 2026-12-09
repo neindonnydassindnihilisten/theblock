@@ -73,10 +73,11 @@
         && !tz.some(Z => (streng || Z === E.stiegeZ ? Z.some(q => drin(r.poly, q[0], q[1]) || randAbst(r.poly, q[0], q[1]) < 0.5) : Z.some(q => drin(r.poly, q[0], q[1]) && randAbst(r.poly, q[0], q[1]) > 0.05)) || r.poly.some(q => drin(Z, q[0], q[1]) && randAbst(Z, q[0], q[1]) > (streng || Z === E.stiegeZ ? -1 : 0.05)))
         && !O.some(t => (t.art === 'tuer' || t.art === 'durchgang') && Math.abs(t.y0 - z) < 0.3 && randAbst(r.poly, t.c[0], t.c[1]) < 0.6))
         .sort((p2, q2) => { const a2 = mitteR(p2), b2 = mitteR(q2); return Math.hypot(b2[0] - o.c[0], b2[1] - o.c[1]) - Math.hypot(a2[0] - o.c[0], a2[1] - o.c[1]); });
-      const kand1 = kandF(true), kand2 = mut === 'ohnezone2' ? [] : kandF(false).filter(r => !kand1.includes(r));
+      const kand1 = kandF(true);   /* Lauf H 14 (Zeit): der zweite Durchgang wird erst gerechnet, wenn der erste nichts fand */
       if (lager0.length) { const er = probe(verkauf.concat(lager0), true, lager0, true); if (!er || er.size) return null; }   // es gibt schon ein erreichbares Lager (sonst sind die Räume Nebenräume ohne Weg, 107008)
       const vorT = probe(verkauf, true, verkauf), vorO = probe(verkauf, false, verkauf);   // vor jeder Wand: mit Tür (fest) bzw. ohne (Sturz sperrt)
-      for (const C of kand1.concat(kand2)) {   /* erst alle aus dem ersten Durchgang (wie vorher), dann die neuen */
+      let kand2 = null; const kandIt = function* () { yield* kand1; kand2 = mut === 'ohnezone2' ? [] : kandF(false).filter(r => !kand1.includes(r)); yield* kand2; };
+      for (const C of kandIt()) {   /* erst alle aus dem ersten Durchgang (wie vorher), dann die neuen */
         // die übrigen Räume bleiben ohne C verbunden (Raumgraph über gemeinsame Kanten)
         const rest = verkauf.filter(r => r !== C), nb = new Map(rest.map(r => [r, new Set(gemeinsam(r, rest).map(g2 => g2.B))]));
         const seen2 = new Set([r0]), L2 = [r0]; while (L2.length) { const r = L2.pop(); for (const q of nb.get(r) || []) if (!seen2.has(q)) { seen2.add(q); L2.push(q); } }

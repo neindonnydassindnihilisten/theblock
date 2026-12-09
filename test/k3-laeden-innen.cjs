@@ -30,6 +30,8 @@
 //  HL14 Möbel vor Fenstern: kein Möbel, das über die Brüstung reicht (y1 > Unterkante des Fensterbands aus dem Soll), liegt näher als 0,6 m hinter der Mitte einer
 //       Fensterachse F/S des EG (±0,3 m = halbe Mindestbreite jeder Fensteröffnung aus HI2; Fassung 1 nahm Achsbreite − 0,2 m und maß Regale neben dem Loch, LH21, Lage und Richtung aus Soll und Umriss, nicht aus dem Prüfling) – sonst sperrt es den Blick hinein (HI2)
 //  HL1 Zusatz (Fassung 4, WH64): mehrere Läden am selben Türpunkt der Karte (≤ 0,1 m) – genau einer mit Raum, die anderen mit ohneRaum = dessen id
+//  Fassung 5 (Lauf H 14, 09.12.2026, 20:0x): keine neue Regel; Gegenproben ohneflip (Schalter nie mit getauschten Seiten, WH68 → HL12) und ohnezone2
+//       (Lager nie an einem ummauerten Treppenhaus, WH69 → HL7) über die Schalter-Läden bzw. Läden mit neuer Lagerwand
 //  Zeit je Ladenkörper (erster Aufruf): Zusatz der Läden = Zeit mit Läden − Zeit desselben Körpers ohne Läden (--mut ohneladen, eigener Erzeuger): Mittel ≤ 25 ms,
 //      höchstens 150 ms (Fassung 2: der Raum-Erzeuger allein braucht für große Körper bis 300 ms, WH16 – das misst k3-haeuser-innen.cjs)
 // --gegenprobe: Mutationen des Erzeugers (moebelweg, tresenzu, keinlager, tresentuer, vorlagegleich, ohneladen) – jede muss ihre Regel rot machen.
@@ -192,7 +194,7 @@ const nLaeden = HS.reduce((s, h) => s + ladenTueren[h.nr].length, 0);
 console.log('HL0 Ladentüren der Karte ' + S.tueren.length + ', ohne Körper mit Raster ' + ohneKoerper + '; Läden an Körpern mit Raster ' + nLaeden + ' in ' + HS.length + ' Körpern');
 const regeln = ['HL1', 'HL2', 'HL3', 'HL4', 'HL5', 'HL6', 'HL7', 'HL8', 'HL9', 'HL10', 'HL11', 'HL12', 'HL13', 'HL14'];
 if (process.argv.includes('--gegenprobe')) {
-  const SOLLROT = { moebelweg: 'HL5', tresenzu: 'HL4', keinlager: 'HL7', tresentuer: 'HL6', vorlagegleich: 'HL2', ohneladen: 'HL1', ohnetische: 'HL10', regalgang: 'HL11', platztausch: 'HL12', treppennah: 'HL13', fenstervoll: 'HL14', tuerteilen: 'HL1', lagertuerzu: 'HL7' };
+  const SOLLROT = { moebelweg: 'HL5', tresenzu: 'HL4', keinlager: 'HL7', tresentuer: 'HL6', vorlagegleich: 'HL2', ohneladen: 'HL1', ohnetische: 'HL10', regalgang: 'HL11', platztausch: 'HL12', treppennah: 'HL13', fenstervoll: 'HL14', tuerteilen: 'HL1', lagertuerzu: 'HL7', ohneflip: 'HL12', ohnezone2: 'HL7' };
   const stich = HS.filter((_, i) => i % 8 === 0); const basis = pruefe(ladeGen(''), ladeGen(''), stich); const roteBasis = new Set(Object.values(basis.rot).flat().map(s => s.split(':')[0]));
   const gruen = stich.filter(h => !roteBasis.has(String(h.nr))); console.log('Gegenproben auf ' + gruen.length + ' grünen Körpern (Stichprobe ' + stich.length + ')');
   // treppennah: Läden mit einer Treppe im Laden sind selten (Stichprobe trifft sie kaum) – diese Gegenprobe läuft über alle grünen Körper mit einem Lauf im EG
@@ -204,7 +206,10 @@ if (process.argv.includes('--gegenprobe')) {
   const mitGruppe = gruenVon(HS.filter(h => ladenTueren[h.nr].some((q, i, L) => L.some((q2, j) => j !== i && Math.hypot(q.c[0] - q2.c[0], q.c[1] - q2.c[1]) <= R.achsTol))));
   const mitLagerWand = (() => { const G0 = ladeGen(''); return gruenVon(HS.filter(h => { try { return G0.haus(h.nr).raeume.some(r => r.lagerWand); } catch (e) { return false; } })); })();
   console.log('tuerteilen auf ' + mitGruppe.length + ', lagertuerzu auf ' + mitLagerWand.length + ' grünen Körpern');
-  const listeFuer = { treppennah: mitTreppeGruen, tuerteilen: mitGruppe, lagertuerzu: mitLagerWand };
+  // ohneflip / ohnezone2 (Lauf H 14, Fassung 5, vor dem Bau der Gegenproben): Schalter-Läden bzw. Läden mit neuer Lagerwand (grün am heutigen Stand)
+  const mitSchalter = gruenVon(HS.filter(h => ladenTueren[h.nr].some(q => VA[S.ladenArt[q.id]] === 'schalter')));
+  console.log('ohneflip auf ' + mitSchalter.length + ' grünen Körpern mit Schalter');
+  const listeFuer = { treppennah: mitTreppeGruen, tuerteilen: mitGruppe, lagertuerzu: mitLagerWand, ohneflip: mitSchalter, ohnezone2: mitLagerWand };
   let ok = 0; for (const [mut, r] of Object.entries(SOLLROT)) { const e = pruefe(ladeGen(mut), ladeGen(mut), listeFuer[mut] || gruen); const n = (e.rot[r] || []).length; console.log('GEGENPROBE ' + mut + ': ' + r + (n ? ' schlägt an (' + n + ')' : ' BLEIBT GRÜN') + ' – ' + ((e.rot[r] || [])[0] || '')); if (n) ok++; }
   console.log('Gegenproben ' + ok + ' von ' + Object.keys(SOLLROT).length + ' rot'); process.exit(ok === Object.keys(SOLLROT).length ? 0 : 1);
 }
