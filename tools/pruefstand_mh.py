@@ -3,7 +3,9 @@
 # Lässt alle Prüfungen der neuen Seite laufen und schreibt je Prüfung Rückgabewert, Dauer und die letzten Zeilen.
 # Aufruf: python3 tools/pruefstand_mh.py <art> [--jobs N] [--datei <html>] [--nur a,b] [--zeit <s>] [--ziel <ordner>]
 #   art: node   Rechentests test/k3-*.cjs (ohne -welt, ohne -mutationen), mit --ohne-gegenproben wo der Test es kennt
-#        mut    die Gegenproben-Läufe test/k3-*-mutationen.cjs
+#        mut    die Gegenproben-Läufe: je test/k3-<x>-mutationen.cjs (eine Liste verfälschter Kerne) der Rechentest test/k3-<x>.cjs ohne --ohne-gegenproben
+#               (er baut je Zeile eine verfälschte Kopie und muss auf jeder rot werden); liest der Test die Liste nicht, läuft die Liste selbst (Spur E)
+#               berichtigt 09.12., 01:4x: vorher lief immer die Liste – bei den meisten nur Daten, rc 0 ohne Wirkung
 #        welt   Welttests test/k3-*-welt.cjs und karte3-lade.cjs auf der Hauptfassung (Standard dist/der-block-spiel-raster-stadt.html)
 #        liste  nur auflisten, was zu jeder Art gehört (und was ausgenommen ist, mit Grund)
 # Ergebnis: <ziel>/<art>/<name>.txt (ganze Ausgabe) und <ziel>/ergebnis.json (je Prüfung: art, rc, dauer, datei, letzte Zeilen; wird zusammengeführt).
@@ -25,7 +27,7 @@ LANG = {'k3-geldleiter': 3600, 'k3-pleiten-messung': 3600, 'k3-leistung': 900}  
 def liste(art):
     alle = sorted(os.path.basename(f)[:-4] for f in glob.glob('test/k3-*.cjs'))
     if art == 'node': return [n for n in alle if not n.endswith('-welt') and not n.endswith('-mutationen') and n not in AUSNAHMEN]
-    if art == 'mut': return [n for n in alle if n.endswith('-mutationen')]
+    if art == 'mut': return [n[:-len('-mutationen')] for n in alle if n.endswith('-mutationen')]
     if art == 'welt': return ['karte3-lade'] + [n for n in alle if n.endswith('-welt')]
     return []
 
@@ -36,6 +38,7 @@ def kennt(name, flag):
 def lauf(art, name, datei, zeit, ziel):
     wd = os.path.join('/tmp/pruefstand-mh', art, name); os.makedirs(wd, exist_ok=True)
     cmd = ['node', os.path.join(ROOT, 'test', name + '.cjs')]
+    if art == 'mut' and not kennt(name, name + '-mutationen'): cmd = ['node', os.path.join(ROOT, 'test', name + '-mutationen.cjs')]   # Liste läuft selbst (Spur E)
     if art == 'node' and kennt(name, '--ohne-gegenproben'): cmd.append('--ohne-gegenproben')
     if art == 'welt': cmd.append(datei)
     t0 = time.time(); out = os.path.join(ziel, art, name + '.txt'); os.makedirs(os.path.dirname(out), exist_ok=True)
