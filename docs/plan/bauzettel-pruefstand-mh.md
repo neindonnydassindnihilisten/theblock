@@ -1,6 +1,6 @@
 # Bauzettel M0 – grüner Ausgangsstand der Hauptfassung (Strang M, 09.12.2026)
 
-Okay: Auftrag 2026-12-09-0000-straenge („Ja, beide Stränge, 3 Tage“, 09.12., 00:00), Plan `docs/plan/mechaniken-plan.md` Paket M0, Anleitung `docs/plan/strang-lauf.md`. Eigener Lauf: Auftrag 2026-12-09-0018-m0, System `pruefstand`.
+Okay: Auftrag 2026-12-09-0000-straenge („Ja, beide Stränge, 3 Tage“, 09.12., 00:00), Plan `docs/plan/mechaniken-plan.md` Paket M0, Anleitung `docs/plan/strang-lauf.md`. Eigener Lauf: Auftrag 2026-12-09-0048-m0 (vorher angelegt als 0018, nie eingetragen), System `pruefstand`.
 
 ## Was
 1. **Werkzeug `tools/pruefstand_mh.py`**: lässt jede Prüfung der neuen Seite laufen (Rechentests, Gegenproben-Läufe, Welttests auf der Hauptfassung `dist/der-block-spiel-raster-stadt.html`), schreibt je Prüfung Rückgabewert, Dauer und Ende der Ausgabe nach `art/karte3/pruefstand-m0/ergebnis.json` (ganze Ausgaben daneben). Ausnahmen (Werkzeuge mit Pflicht-Argument, Hilfsmodule) stehen mit Grund im Werkzeug.

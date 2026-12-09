@@ -1,0 +1,7 @@
+$ node /home/user/theblock/test/k3-szenen-welt.cjs /tmp/m0gp/gruppe/der-block-spiel-raster-stadt.html
+# Datei /tmp/m0gp/gruppe/der-block-spiel-raster-stadt.html sha1 d67646030939
+Datei: /tmp/m0gp/gruppe/der-block-spiel-raster-stadt.html 40.36 MB
+Sprungpunkte: Test: Szenen – Markt (Prügelei und Raub unter Leuten) [Pflichtorte (Lage)] · Test: Szenen – Meile (dazwischengehen) [Pflichtorte (Lage)]
+Markt: {"abstand":1.9995041461678391,"m1":"Prügelei beginnt zwischen Läufer 38 und 39","laeuft":true,"stehen":true,"ende":true,"flieht":1,"m2":"Handtaschenraub beginnt: Läufer 38 reißt Läufer 39 die Tasche weg","raub_flieht":2,"abstand6":5.998512438503291,"m3":"Handtaschenraub beginnt: Läufer 38 rennt auf Läufer 39 zu (reißt bis 2 m die Tasche weg, nach 15 s entwischt)","renn":3.5,"anlauf_s":1.0666666666666667,"anlauf_ende":"raub","zettel":"Szenen (Probe) (Platzhalter)Gerade keine Szene · nächste in 119 sBisher: 1 Prügeleien, 2 Raub-Anläufe (2 vollendet, 0 entwischt), gestört 0, ohne Paar 0Handtaschenraub beginnt: Läufer 38 rennt auf Läufer 39 zu (reißt bis 2 m die Tasche weg, nach 15 s entwischt)","aus":"none","an":"block","pr":{"szene_ohne_laeufer":0,"szene_zu_lang":0,"boerse_ohne_opfer":0,"liegt_bewegt":0,"leben_ausserhalb":0}}
+SZENEN-WELT: FEHLER ["Sprungpunkte „Test: Szenen – …“: 2 statt 2 in einer Test-Gruppe (Hauptfassung)"]
+rc=1

@@ -38112,8 +38112,46 @@
     {
      "nr": 2,
      "text": "Liste aller Prüfungen mit Ergebnis und Ursache",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/pruefstand-m0.md",
+       "enthaelt": [
+        "Einordnung",
+        "Gegenproben",
+        "Zweiter Prüfer"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Gruppen-Erwartung (6.4) und Wagen heil im Fahrtest (6.5), nichts gelockert, Gegenproben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "test/k3-gruppe.cjs",
+       "enthaelt": [
+        "gruppeOk",
+        "HAUPT"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "test/k3-fahren-welt.cjs",
+       "enthaelt": [
+        "Wagen heil"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Gegenproben-Läufe aller Kerne (M0b)",
      "status": "offen",
-     "fehlt": "Läufe noch nicht durch"
+     "fehlt": "dauert viele Stunden; eigener Teil M0b in späteren Läufen (Wahl W-M0-2)"
     }
    ],
    "gelesen": {
@@ -38122,11 +38160,11 @@
      "regel": "Jede Prüfung läuft auf der Hauptfassung; jede rote bekommt eine nachgewiesene Ursache; nichts gelockert."
     },
     "docs/plan/uebergabe-ausbau.md": {
-     "zitat": "Fahrtests: Den Wagen zwischen den Teilen reparieren, damit Teil 3 und 4 die Fahrphysik messen und nicht den Totalschaden.",
+     "zitat": "Den Wagen zwischen den Teilen reparieren, damit Teil 3 und 4 die Fahrphysik messen und nicht den Totalschaden.",
      "regel": "6.5 als Vorschlag umsetzen; bekannte Ursachen aus Abschnitt 4 als Ausgangswert vergleichen."
     },
     "docs/plan/strang-lauf.md": {
-     "zitat": "Rote Prüfung ohne gefundene Ursache nach einem Lauf",
+     "zitat": "Herzschlag bei jedem Hochladen erneuern, mindestens alle 30 Minuten",
      "regel": "Prüfung zuerst mit Gegenproben; Sperre mit Herzschlag alle 30 min; ohne Ursache im Kurzstand vermerken, nicht flicken."
     },
     "docs/plan/pruefer-vorlage.md": {
@@ -38141,7 +38179,10 @@
     "f4": "Werkzeug tools/pruefstand_mh.py steht vor jeder Änderung; Ausgangswert = erster Lauf ohne Änderung (ergebnis.json).",
     "f5": "Kein Bild: M0 ändert nichts am Spiel; der Ladetest zeigt die Datei unverändert.",
     "f6": "Kleinster Schritt: Liste mit Ergebnis (pruefstand-m0.md). Nicht angefasst: Kerne, Karte, fahren.js, welt_motor.html, Hauptspieldatei."
-   }
+   },
+   "status": "teilweise",
+   "fehlt": "M0b Gegenproben-Läufe aller Kerne",
+   "pruefer": "Subagent 09.12., 02:1x: 8 Befunde, alle behoben (pruefstand-m0.md)"
   }
  ]
 }

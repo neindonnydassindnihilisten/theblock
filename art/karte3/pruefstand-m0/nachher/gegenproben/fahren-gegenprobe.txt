@@ -1,0 +1,10 @@
+$ node /home/user/theblock/test/k3-fahren-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html --gegenprobe
+# Datei /home/user/theblock/dist/der-block-spiel-raster-stadt.html sha1 bc77197243d4
+Sprungpunkte Fahren: enge Ecke rechts, enge Ecke links, Kreisel, Drift Ecke, Gerade, Gasse, Kreuzung
+Knopf „Auto hierher“: an 308 von 308 Sprungpunkten im Wagen
+Kein Durchfahren: 299 Starts zu 4 s, Wagenmitte in Haus oder Wasser: 194 (zuerst bei 1518,1694)
+Stoß: 8 Wände, frontal 0 (schlecht 0), schräg 0 (schlecht 0) – 
+Fahrt ohne Hänger: 5.8 km gefahren, Hänger 4 bei [[1700,511,"kaputt"],[1627,1409,"kaputt"],[360,691,"kaputt"],[854,1960,"kaputt"]], Stöße unterwegs 0
+Wagen heil (Probe): 321-mal zurückgesetzt, danach nicht heil: 0
+GEGENPROBE: schlägt an
+rc=0

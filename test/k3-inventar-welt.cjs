@@ -19,7 +19,7 @@ const ROOT = path.join(__dirname, '..');
     else {
       const tag0 = await p.evaluate(() => Math.floor(window.__inventar().W.uhr.t / 86400)); if (tag0 !== 0) f.push('Start nicht am Tag 0: Tag ' + tag0);
       const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k])), rc = t.filter(o => o[1].startsWith('Test: Inventar – '));
-      console.log('Sprungpunkte:', rc.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (rc.length !== 2 || rc.some(x => !GR.gruppeOk(x[2]))) f.push('Sprungpunkte „Test: Inventar – …“: ' + rc.length + ' statt 2 in „Neu zum Testen“');
+      console.log('Sprungpunkte:', rc.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (rc.length !== 2 || rc.some(x => !GR.gruppeOk(x[2]))) f.push('Sprungpunkte „Test: Inventar – …“: ' + rc.length + ' statt 2 in ' + GR.name);
       if (rc.length === 2) {
         await p.evaluate(i => __sprung(i), rc[0][0]); await p.waitForTimeout(800);
         const a = await p.evaluate(() => { const X = window.__inventar(), I = X.I, W = X.W, O = {};

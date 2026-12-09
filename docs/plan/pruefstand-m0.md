@@ -3,19 +3,20 @@
 Paket M0 (Plan `mechaniken-plan.md`), Auftrag 2026-12-09-0048-m0, Bauzettel `bauzettel-pruefstand-mh.md`. Datei: `dist/der-block-spiel-raster-stadt.html` (sha1 in `art/karte3/pruefstand-m0/vorher/ergebnis-welt.json`). Werkzeug `tools/pruefstand_mh.py`; ganze Ausgaben vorher in `art/karte3/pruefstand-m0/node/` und `…/vorher/welt/`, nachher in `…/nachher/`.
 
 ## Kurz
-- **139 Prüfungen** (Rechentests und Welttests). Vorher grün: **66**. Nachher grün: **101**, rot: **38** – jede rote mit Ursache oder „nicht gefunden“ (Tabelle).
+- **140 Prüfungen** (Rechentests und Welttests). Vorher grün: **66** (darin k3-flug und k3-wagenwahl, die vorher auf der alten Hauptspieldatei liefen, F87). Nachher grün: **102**, rot: **38** – jede rote mit Ursache oder „nicht gefunden“ (Tabelle).
 - **Gelockert wurde nichts** (F56): keine Grenze, keine Zahl, kein Prüfpunkt fiel weg. Neu ist eine Angabe (Zustand des Wagens am Hänger) und ein eigener Prüfpunkt („Wagen heil: danach nicht heil“).
 - **Was M0 geändert hat:**
-  1. **Gruppen-Hilfe** `test/k3-gruppe.cjs` in 37 Welttests (Vorschlag 6.4): auf der Hauptfassung müssen die Sprungpunkte der Spur da sein, mit Sollzettel, in einer Test-Gruppe („Neu zum Testen“, „Getestet …“, „Proben …“); „nur eigene Punkte in Neu“ gilt weiter auf der Probe der Spur. Welche Art Datei es ist, entscheidet der Dateiname (nicht die Lage der Punkte). Geprüft von `test/k3-gruppe-pruef.cjs` (G1–G3, Gegenprobe schlägt an).
+  1. **Gruppen-Hilfe** `test/k3-gruppe.cjs` in 37 Welttests (Vorschlag 6.4): auf der Hauptfassung müssen die Sprungpunkte der Spur da sein, mit Sollzettel, in einer Test-Gruppe („Neu zum Testen“, „Getestet …“, „Proben …“); „nur eigene Punkte in Neu“ gilt weiter auf der Probe der Spur. Welche Art Datei es ist, entscheidet der Dateiname (nicht die Lage der Punkte). Erkannt wird nur `…/der-block-spiel-raster-stadt.html` und `…-vorher.html`, kein Schalter von außen. Geprüft von `test/k3-gruppe-pruef.cjs` (G1–G3, Gegenprobe schlägt an; `nachher/gegenproben/gruppe-pruef*.txt`).
   2. **Wagen heil** zwischen den Versuchen in `k3-fahren-welt` und `k3-ecke-welt` (Vorschlag 6.5) über den Knopf „Wagen heil (Probe)“; eigener Punkt: danach ist der Wagen heil (321-mal, 0 Fehler).
   3. **Werkzeug berichtigt:** die vier Browser-Tests ohne „-welt“ im Namen (`k3-autos-bild`, `k3-flug`, `k3-verkehr-motor`, `k3-wagenwahl`) liefen ohne Datei auf der alten Hauptspieldatei oder gar nicht (F87) – jetzt auf der Hauptfassung. Die Gegenproben-Läufe starteten nur die Listen (Daten, rc 0 ohne Wirkung) – jetzt den Test ohne `--ohne-gegenproben`.
   4. **Flacher Klon vertieft** (`git fetch --filter=blob:none --unshallow`): 9 Wächter brachen ab oder meldeten Kerne als geändert, weil die alten Commits (f9005ac, 7382d66, 148d447 …) fehlten (F78). Danach grün: betriebe, polizei2.
-- **Gegenproben in der Welt (Gruppen-Hilfe):** Hauptfassung mit umbenannten Punkten „Test: Crews – …“ → `k3-crews-welt` rot („0 statt 2“); Punkte „Test: Szenen – …“ in die Gruppe „Pflichtorte (Lage)“ verschoben → `k3-szenen-welt` rot. Beide richtig.
+- **Gegenproben (Rohausgaben mit Datei und sha1 in `art/karte3/pruefstand-m0/nachher/gegenproben/`):** Kopie der Hauptfassung (gleicher Dateiname, anderer Ordner) mit umbenannten Punkten „Test: Crews – …“ → `k3-crews-welt` rot („0 statt 2 in einer Test-Gruppe“); Punkte „Test: Szenen – …“ in „Pflichtorte (Lage)“ verschoben → `k3-szenen-welt` rot. `k3-fahren-welt --gegenprobe` und `k3-ecke-welt --gegenprobe` auf der Hauptfassung: schlagen an. Alle richtig.
+- **Zweiter Prüfer** (Subagent, 09.12., 02:1x): 8 Befunde, alle behoben – Erkennung der Hauptfassung zu weit und über einen Schalter umgehbar (jetzt nur der genaue Dateiname), Meldetexte nannten weiter „Neu zum Testen“ (12 Tests, danach neu gelaufen, grün), Gegenproben ohne Rohausgabe, Vorher-Wert von flug/wagenwahl nicht von der Hauptfassung, Gegenversuch ohne Dateiangabe, Zahl der Wächter, k3-gruppe-pruef nicht im Prüfstand gelaufen.
 
 ## Einordnung
 a = Fehler im Spiel oder in den Daten · b = Prüfung erwartet einen anderen Bau (Wächter auf alten Stand, Daten von D, Spielfassung) · c = schon vorher rot (Beleg) · d = Langlauf · n = Ursache nicht gefunden (Vorgabe 4b: vermerkt, nicht geflickt).
 
-**Größte Gruppe: Wächter (b, 19 Rechentests).** Sie verlangen `tools/welt_motor.html` (und teils `dist/der-block-karte3.html`) byte-gleich mit dem Stand ihrer Spur. Der Motor wurde am 03.12. mit Auftrag geändert (9873efd, Autos als Rechteck). Vorschlag zum Kippen: den Motor und die alte Hauptspieldatei in den Bezugsstand `test/k3-stand-gesamt.json` aufnehmen (gleich streng, nur neuer Bezug) – das ist eine gewollte Änderung am Bezug und braucht das Okay des Projektinhabers; bis dahin bleiben sie rot.
+**Größte Gruppe: Wächter (b, 21 Rechentests: 19 nur Wächter, dazu taxi T10 und gesamt G10).** Sie verlangen `tools/welt_motor.html` (und teils `dist/der-block-karte3.html`) byte-gleich mit dem Stand ihrer Spur. Der Motor wurde am 03.12. mit Auftrag geändert (9873efd, Autos als Rechteck). Vorschlag zum Kippen: den Motor und die alte Hauptspieldatei in den Bezugsstand `test/k3-stand-gesamt.json` aufnehmen (gleich streng, nur neuer Bezug) – das ist eine gewollte Änderung am Bezug und braucht das Okay des Projektinhabers; bis dahin bleiben sie rot.
 
 | Prüfung | Art | vorher | nachher | Einordnung | Ursache |
 |---|---|---|---|---|---|
@@ -45,6 +46,7 @@ a = Fehler im Spiel oder in den Daten · b = Prüfung erwartet einen anderen Bau
 | k3-geld | Rechnen | grün |  |  |  |
 | k3-geldleiter | Rechnen | rot |  | c + d | GL3/GL4 (Leiter zu langsam, Mietshaus amortisiert sich in 3 456 h): bekannt offen seit Spur A (uebergabe-ausbau.md 2, Geld-Leiter GL3/GL4); Langlauf 45 min. |
 | k3-gesamt | Rechnen | rot | rot | c + b | G7 Taxi-/Bahn-Wartezeit 99–108 s: schon vorher rot (uebergabe-ausbau.md 4, W27 in Spur B). G10: welt_motor.html geändert (Wächter). |
+| k3-gruppe-pruef | Rechnen | – | grün |  | neu in M0 (Prüfung der Gruppen-Hilfe); vorher gab es ihn nicht. |
 | k3-heist | Rechnen | rot | rot | b Wächter | H5: wie crews. |
 | k3-immobilien | Rechnen | grün |  |  |  |
 | k3-immobilien-gesamt | Rechnen | grün |  |  |  |
@@ -114,8 +116,8 @@ a = Fehler im Spiel oder in den Daten · b = Prüfung erwartet einen anderen Bau
 | k3-dynamik-welt | Welt | rot | grün |  |  |
 | k3-ecke-welt | Welt | rot | grün |  | jetzt grün (Wagen heil zwischen den Versuchen). |
 | k3-ermittlung-welt | Welt | rot | grün |  |  |
-| k3-fahren-welt | Welt | rot | rot | b Totalschaden | Teil 2 und 3 jetzt grün (vorher 0 Stoß-Versuche). Teil 4 „Fahrt ohne Hänger“: alle 5 Hänger stehen „kaputt“ (gemessen, Zustand am Hänger) – der Autopilot sammelt auf einem 1-km-Weg so viele Stöße, dass der Totalschaden mitten in der Fahrt kommt. Gegenversuch: derselbe Test auf der alten Hauptspieldatei ohne Schaden-Probe grün (10,5 km, 0 Hänger). Nicht gelockert; Frage an den Projektinhaber. |
-| k3-flug | Welt | grün | grün |  |  |
+| k3-fahren-welt | Welt | rot | rot | b Totalschaden | Teil 2 und 3 jetzt grün (vorher 0 Stoß-Versuche). Teil 4 „Fahrt ohne Hänger“: alle 5 Hänger stehen „kaputt“ (gemessen, Zustand am Hänger) – der Autopilot sammelt auf einem 1-km-Weg so viele Stöße, dass der Totalschaden mitten in der Fahrt kommt. Gegenversuch: derselbe Test auf `dist/der-block-karte3.html` (alte Hauptspieldatei ohne Schaden-Probe; Datei und sha1 in `nachher/gegenproben/fahren-alt.txt`) grün (10,5 km, 0 Hänger). Nicht gelockert; Frage an den Projektinhaber. |
+| k3-flug | Welt | grün | grün |  | vorher lief er ohne Datei auf der alten Hauptspieldatei (F87, nicht die Hauptfassung); auf der Hauptfassung grün. |
 | k3-gegenrichtung-welt | Welt | rot | grün |  |  |
 | k3-geld-welt | Welt | rot | grün |  |  |
 | k3-gesamt-welt | Welt | rot | rot | n | Sprungpunkte jetzt grün. Rot: „Messen nicht zuletzt (leben)“ (die Messung läuft in der Kette nicht als letztes System, Leben hängt sich dahinter) und „Endhalt Linie 1: hierher liefert keinen Bus“. Ursache nicht bis zur Zeile gefunden (4b). |
@@ -152,7 +154,7 @@ a = Fehler im Spiel oder in den Daten · b = Prüfung erwartet einen anderen Bau
 | k3-vorfuehrung-welt | Welt | rot | rot | b Daten D | 24 von 29 Stationen; fehlend Lieferung (Folge von D, wie lieferwagen-welt), Betrieb gekauft/gewaschen 0, Benannte nicht erschienen, Melder ging nicht los. Dazu Befund im Test selbst: „Gegenprobe (falscher Knopf, falscher Sprungpunkt): GRÜN – Prüfung zu schwach“. |
 | k3-wagen-heil-welt | Welt | grün |  |  |  |
 | k3-wagentypen-welt | Welt | rot | grün |  |  |
-| k3-wagenwahl | Welt | grün | grün |  |  |
+| k3-wagenwahl | Welt | grün | grün |  | vorher lief er ohne Datei auf der alten Hauptspieldatei (F87, nicht die Hauptfassung); auf der Hauptfassung grün. |
 | k3-wirtschaft-welt | Welt | rot | grün |  |  |
 | k3-wurf-welt | Welt | rot | grün |  |  |
 | k3-zeitlupe-welt | Welt | grün |  |  |  |

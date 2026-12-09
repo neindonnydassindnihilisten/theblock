@@ -28,7 +28,7 @@ const SOLL = { orte: 29, schnitt_ueber: 2.6, tuer_aussen_m: 1.6, dt: 1 / 30, r_f
     if (!s.innen) w.push('Innenräume fehlen in der Seite');
     else { const a = JSON.parse(DATEN), c = JSON.parse(s.daten); for (const r of c.raeume) for (const x of r.waende || []) delete x.h; if (JSON.stringify(a) !== JSON.stringify(c)) w.push('Daten der Seite ≠ art/karte3/innen/innen-daten.json'); }
     const neu = s.orte.filter(o => o[1] === 'Neu zum Testen'), innen = s.orte.filter(o => o[0].startsWith('Test: Innen – '));
-    if (innen.length !== SOLL.orte || innen.some(o => !GR.gruppeOk(o[1])) || (GR.probe && neu.length !== innen.length)) w.push('Sprungpunkte: ' + innen.length + ' „Test: Innen – …“, ' + neu.length + ' in „Neu zum Testen“');
+    if (innen.length !== SOLL.orte || innen.some(o => !GR.gruppeOk(o[1])) || (GR.probe && neu.length !== innen.length)) w.push('Sprungpunkte: ' + innen.length + ' „Test: Innen – …“, ' + neu.length + ' in ' + GR.name);
     pr('W0 Ladetest (lädt ohne Fehler, Kern und Daten gleich, Sprungpunkte)', w, ['geladen, Kern = src/k3/innen.js, Daten gleich, ' + innen.length + ' Sprungpunkte in „Neu zum Testen“']);
     if (w.length) { await b.close(); console.log('ERGEBNIS: 0 von 8 – Abbruch nach W0'); process.exit(1); }
   }

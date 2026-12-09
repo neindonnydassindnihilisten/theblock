@@ -1,0 +1,3 @@
+$ node /home/user/theblock/test/k3-gruppe-pruef.cjs
+GRUPPE: ok (G1–G3)
+rc=0

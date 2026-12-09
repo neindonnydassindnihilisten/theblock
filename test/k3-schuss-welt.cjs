@@ -36,7 +36,7 @@ const SOLL = { pistole: { preis: 400, mag: 12, pack: 50, pack_dm: 45, lade: 1.5,
       const pr = await p.evaluate(() => window.__schuss().probe()); console.log('Probelauf Seite:', JSON.stringify(pr), '· Node:', JSON.stringify(PL)); if (JSON.stringify(pr) !== JSON.stringify(PL)) f.push('Probelauf Seite ≠ Node');
       // (2) Sprungpunkte
       const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k, o.x, o.z])), sc = t.filter(o => o[1].startsWith('Test: Schusswaffen – '));
-      console.log('Sprungpunkte:', sc.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (sc.length !== 2 || sc.some(x => !GR.gruppeOk(x[2]))) f.push('Sprungpunkte „Test: Schusswaffen – …“: ' + sc.length + ' statt 2 in „Neu zum Testen“');
+      console.log('Sprungpunkte:', sc.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (sc.length !== 2 || sc.some(x => !GR.gruppeOk(x[2]))) f.push('Sprungpunkte „Test: Schusswaffen – …“: ' + sc.length + ' statt 2 in ' + GR.name);
       if (sc.length === 2) {
         // (3) Hafenkneipe: um 9:59 zu, um 12 Uhr kaufen; Munition
         await p.evaluate(i => __sprung(i), sc.find(o => o[1].includes('Hafenkneipe'))[0]); await p.waitForTimeout(800);
