@@ -1,9 +1,9 @@
 {
- "status": "frei",
- "start": "2026-12-09 10:48",
- "herzschlag": "2026-12-09 11:39",
+ "status": "läuft",
+ "start": "2026-12-09 11:48",
+ "herzschlag": "2026-12-09 11:48",
  "strang": "H",
- "auftrag": "2026-12-09-1048-h1b",
- "paket": "H1b fertig (Fenster als Öffnungen, Probe grün, nicht in der Hauptfassung wegen U1b ohne Schalter); nächstes: H2 Ladenräume",
- "notiz": "Lauf H 8 (2026-12-09 10:48–2026-12-09 11:39): H1b fertig"
+ "auftrag": "2026-12-09-1149-h2",
+ "paket": "H2 Ladenräume je Ladenart: Beginn",
+ "notiz": "Lauf H 9 (2026-12-09 11:48–): H2"
 }
