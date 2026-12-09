@@ -22,6 +22,10 @@
   const St = window.K3 && window.K3.Statistik3, stT = () => { const f = window.__aktionen, a = f && f(); return a && a.T ? a.T : null; };
   let statBasis = {};
   // MH-M U3c Ende
+  // MH-M K1b: Basis (basis_schicht.js vor dieser Schicht)
+  const BGEGEN = new URLSearchParams(location.search).get('basisGegenprobe') || '';
+  const baK = () => (window.__basis ? window.__basis() : null), baZ = () => { const B = baK(); return B && BGEGEN !== 'seite' ? B.zustand_lies() : undefined; };
+  const basisNeu = () => { if (window.__basisNeu) window.__basisNeu(); else window.__basisNeuWunsch = true; };
   // frisch wie der Spielstand es sieht (Runde 0 und kein Besitz; zweiter Prüfer U1, Befund 5)
   const frisch = () => (Sp && typeof Sp._frisch === 'function' ? Sp._frisch() : (W.runde || 0) === 0);
   const m = new M3.Menue({ zustand: 'haupt', einst, frisch, buch: () => buch, kann_speichern: () => (Sp ? Sp.kann() : { ok: false, grund: 'kein_spielstand' }) });
@@ -52,7 +56,8 @@
     const bar = stand.teile && stand.teile.geld ? stand.teile.geld.toepfe.find(t => t.id === 'sp:bar') : null;
     const r = M3.seite_neu(buch, stand, { echt: jetzt(), bar_pf: bar ? bar.s + bar.w : null, ruf: stand.teile && stand.teile.aufstieg ? stand.teile.aufstieg.ruf : null,
       wohnung: (stand.teile && stand.teile.immobilien && stand.teile.immobilien.wohnungen.map(w => w.id).join(', ')) || null, entw: !!(o && o.entwickler),
-      stat: St && stT() && GEGEN !== 'stat_seite' ? St.grundstock(stT(), statBasis) : undefined });   // MH-M U3c: Grundstock der Taten in die Seite
+      stat: St && stT() && GEGEN !== 'stat_seite' ? St.grundstock(stT(), statBasis) : undefined,   // MH-M U3c: Grundstock der Taten in die Seite
+      ba: baZ() });   // MH-M K1b: Zustand der Basis in die Seite   // MH-M U3c: Grundstock der Taten in die Seite
     if (!buchSchreiben(r.buch)) { if (m.zustand === 'spiel') fuehre(m.zurueck()); else zeichne(); return; }
     m.zeige_seite(r.nr); oeffne();
   }
@@ -61,6 +66,13 @@
     const origL = Sp.lade.bind(Sp);
     Sp.lade = S => { const r = origL(S); if (r && r.ok && S && GEGEN !== 'stat_laden') { const se = buch.seiten.filter(q => q.t === S.t && q.ort && S.ort && q.ort.x === S.ort.x && q.ort.y === S.ort.y).pop(); const T = stT(); if (T) statBasis = St.basis_nach_laden(T, se && se.stat); } return r; };
   }
+  // MH-M K1b Anfang: nach jedem Laden (Seite des Menüs oder Probe A11) den Zustand der Basis aus der Seite mit gleicher Zeit und gleichem Ort; ohne: frische Basis
+  if (Sp && typeof Sp.lade === 'function') {
+    const origB = Sp.lade.bind(Sp);
+    Sp.lade = S => { const r = origB(S); const Ba = baK(); if (r && r.ok && S && Ba) { const se = buch.seiten.filter(q => q.t === S.t && q.ort && S.ort && q.ort.x === S.ort.x && q.ort.y === S.ort.y).pop();
+      const z = se && se.ba ? Ba.zustand_schreibe(se.ba) : null; if (!z || !z.ok) Ba.zustand_schreibe({ anfang: null, einstieg: { aktiv: false, erledigt: [] }, lager: { waffen: [], ware: {} }, kleider: [] }); } return r; };
+  }
+  // MH-M K1b Ende
   if (Sp && typeof Sp.speichere === 'function') {
     const orig = Sp.speichere.bind(Sp);
     Sp.speichere = o => { const r = orig(o); if (r && r.ok && GEGEN !== 'seite') neueSeite(r.stand, o); return r; };
@@ -164,7 +176,7 @@
   function fuehre(b) {
     if (!b) return zeichne();
     switch (b.art) {
-      case 'start': return starte();
+      case 'start': starte(); return basisNeu();   // MH-M K1b: Neues Spiel startet den Anfang
       case 'weiter': return schliesse();
       case 'pause': return oeffne();
       case 'hauptmenue': meldung = ''; sel = 0; return oeffne();
@@ -197,7 +209,7 @@
 
   // ---------- Start ----------
   const h = location.hash;
-  if (h === '#menue-neu') { history.replaceState(null, '', location.pathname + location.search); m.zustand = 'spiel'; starte(); }
+  if (h === '#menue-neu') { history.replaceState(null, '', location.pathname + location.search); m.zustand = 'spiel'; starte(); basisNeu(); }
   else if (/^#menue-laden=\d+$/.test(h)) { history.replaceState(null, '', location.pathname + location.search); const nr = +h.slice(13); m.zustand = 'spiel'; ladeStand(nr); }
   else if (GEGEN === 'start') { m.zustand = 'spiel'; starte(); }          // Gegenprobe: ohne Hauptmenü beim Start
   else zeichne();
