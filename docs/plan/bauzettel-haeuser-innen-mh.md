@@ -199,3 +199,21 @@ Ausgangswert `art/karte3/h-innen/hl-vorher.txt`: HL1 rot (448 Läden ohne Eintra
 3. Die Läden ohne Lager haben fast alle (27 von 29) Treppenhaus und Teilung in der Tiefe; ihr hinteres Band gehört der Hinterwohnung oder die Wand dorthin fehlt wegen der Treppe: gemessen mit einer Ausgabe der Eigentümer je Zelle.
 
 **Stand** (alle 448 Läden, `hl-lauf11.txt`): HL1 4 (nur 103443, vier Läden an einer Tür), HL3 3 und HL4 18 (105342/105343/104889: vier Läden an einer Tür bzw. Bank-Schalter an einer Wand), HL7 27 (Lager braucht neue Wände – „Was nicht dazugehört“), HL12 3 (Ersatzlage, WH59); grün HL2, HL5, HL6, HL8–HL11, HL13. Zeit Mittel 19 ms, höchstens rund 200 ms (Grenze 150, rot wie vorher; gemessen, während zwei volle Läufe liefen). Voller Lauf aller 4 103 Körper alt gegen neu: siehe Kurzstand.
+
+### H2a Rest, Teil 2 (Lauf H 12, 09.12.2026, 17:48–; Auftrag 2026-12-09-1748-h2a; Wahlen WH63–WH66)
+**Prüfung zuerst (Fassung 4 von `test/k3-laeden-innen.cjs`):** HL14 Möbel vor Fenstern (kein Möbel über der Brüstung 0,6 m hinter der Mitte ±0,3 m einer Fensterachse F/S des EG; Fassung 1 mit Achsbreite − 0,2 m maß Regale neben dem Loch, vor dem Ausgangswert verworfen, LH21); HL14 läuft über alle Körper mit Läden oder Achse L (416), nicht nur über die mit Ladentür der Karte; HL1-Zusatz für mehrere Läden an einer Tür (WH64). Ausgangswert am Stand Lauf 11 `art/karte3/h-innen/hl-vorher-lauf12.txt`: HL14 rot 9. Gegenproben neu `fenstervoll` (HL14), `tuerteilen` (HL1, über die Körper mit mehreren Läden an einem Punkt), `lagertuerzu` (HL7, über die Körper mit neuer Lagerwand). `k3-haeuser-innen.cjs` lädt die Ladenarten wie das Spiel (LH28).
+
+**Gebaut:** WH63 (Fensterzonen frei), WH64 (ein Laden je Tür, die anderen ohne Raum), WH65 (Ladentür gegenüber dem Treppenhaus), WH66 (Lager mit neuer Wand und Tür; damit fällt „neue Wände für ein Lager … nicht in H2a“ aus „Was nicht dazugehört“ – Frage 10 nach Vorschlag), offene Durchgänge 0,6 m frei von Möbeln.
+
+## Quellen
+- `docs/plan/mechaniken-plan.md` Strang H, Paket H2 (Stand 09.12.2026): „Tresen, Lager, Hinterzimmer“; woran fertig: „alle Läden mit Tür begehbar“.
+- `docs/plan/mechaniken-plan.md` Abschnitt 4b (Stand 09.12.2026): Vorgaben statt Warten – offene Fragen 9 und 10 nach dem Vorschlag im Kurzstand H gebaut, kippbar.
+- `docs/plan/strang-lauf.md` Punkt 7 und 11 (Stand 09.12.2026, 01:30): Prüfung zuerst, Gegenproben, kein Warten auf Antworten.
+- `docs/plan/kurzstand-h.md` Fragen 9 und 10 (Stand Lauf H 11, 09.12.2026, 16:5x): Vorschläge „der erste bekommt den Laden“ und „neue Wand“.
+- `docs/plan/lehren-h.md` LH13, LH21, LH27 (Stand 09.12.2026): voller Lauf alt gegen neu, Grenzen vor dem Ausgangswert gegen die Daten halten.
+
+## Annahmen (vor dem Bau an den Daten geprüft, 09.12., 17:5x)
+1. Der rote Körper 106624 (HI2) liegt an einem Regal vor einem Fenster: geprüft (Regal 914,4–914,8 × 1111,9–1116,5 hinter dem Fenster bei 914,6); im Spiel ist der Laden L302 eine Kneipe (`wirtschaft.json`) – die Abnahme baute ohne Ladenart (LH28).
+2. Die drei Plattenbauten tragen je vier Läden am selben Kartenpunkt (≤ 0,1 m): geprüft mit `ladenTueren` im Test (103443, 105342, 105343).
+3. Die 27 Läden ohne Lager haben entweder kein Lager-Stück (Hinterwohnung) oder eine Lücke in der Wand wegen der Stiege, oder ihre Nebenräume sind ohne Weg (107008): an 101014, 101608, 107008 nachgesehen.
+4. Fensteröffnungen des EG tragen im Erzeuger `d` und `n` (innen): gelesen in `innen_gen.js` Zeile 85.
