@@ -36,8 +36,8 @@ Kein Inventar, kein Telefon, keine Statistik (U3b, U3c). Keine Bilder (fal 0 von
 | W-U3a-3 Ping löschen | Rechtsklick ≤ 14 Bildpunkte neben dem Ping | Vorschlag |
 | W-U3a-4 Blinken | 0,5 s an, 0,5 s aus; nur Stadtplan (Minikarte zeigt die Figur fest in der Mitte) | Vorschlag |
 | W-U3a-5 Straßennamen | ab 0,45 Bildpunkte je Meter (Stadtplan öffnet mit 0,6; vorher ab 0,9) | „fest beschriftet“ |
-| W-U3a-6 Erklärung | Handlungen der Aktionsschicht an Orten derselben Art im Umkreis 15 m, höchstens 6, Rest „…“ | Aktionsschicht M1 |
-| W-U3a-7 Schild | 30 × 20 Bildpunkte (Minikarte 0,8fach), Kürzel aus 2 Buchstaben der Art | Platzhalter, Aussehen: Frage |
+| W-U3a-6 Erklärung | Fassung 2: was die Aktionsschicht an genau diesem Punkt jetzt anbietet (`A.ziele` mit der Figur am Ort, danach zurück), ohne Lage-, Personen- und Überall-Handlungen; höchstens 6, Rest „… (n mehr)“ | Aktionsschicht M1; zweiter Prüfer Befunde 4–5 |
+| W-U3a-7 Schild | Fassung 2: 34 × 22 Bildpunkte, Stadtplan 0,85–1,3fach, Minikarte 0,85fach; Treffer = Fläche des Schilds; Kürzel eindeutig je Art (Zeichen der alten Karte, sonst Anfangsbuchstabe + erster freier weiterer) | Platzhalter, Aussehen: Frage; Befunde 1–2 |
 
 ## 5. Prüfung zuerst (Regel 14)
 **Node `test/k3-karte.cjs`** (Soll im Test, nicht aus dem Kern): KA1 jede Ortsart der Daten hat Gruppe und Schild, alle Läden; KA2 Filter blendet genau die Gruppe aus, Zustand über JSON; KA3 Erklärung = Handlungen der Aktionsschicht am Ort (echte Welt aus D der Hauptfassung, Kiosk, Bank, Apotheke, Telefonzelle, Halt); KA4 Blinkphase; KA5 Beschriftung (Viertel immer, Straßen ab 0,45); KA6 Ping (setzen, ersetzen, löschen, Ablauf nach 60 s, kein Ziel); KA7 Minikarte (innen/Randpfeil, Drehung); KA8 rein (keine Seite, keine Rechneruhr, kein Zufall, zweimal gleich).
@@ -63,4 +63,22 @@ Ausgangswerte: Node ohne Kern, Welttest auf der Hauptfassung vor U3a (sha1 1f8e6
 3. Ladennamen stehen in den Daten (`name`, z. B. „Halbe Sachen“), keine neuen Namen nötig. ✓
 4. Die Aktionsschicht kennt Orte je Art über `A.orte(wo)` mit Punkten `pk` und `filter(o, T, D)` je Handlung (aktionen.js Z. 16–55, 224–235). ✓
 5. Esc und M fängt die Karte in der Erfassung vor der Pause-Schicht (menue_schicht.js Z. 160: „Menü L, Karte und Drinnen-Ansicht fangen Esc vorher selbst ab“); umbelegte Tasten kommen über den Wächter als Grundbelegung an (menue_frueh.js). ✓
-6. Rechtsklick ist auf dem Stadtplan frei: `grep -n "contextmenu" tools/karte3/*.js` – nur menue_frueh.js (fängt nur bei offenem Menü). ✓ (gezählt ohne Kürzung, LM24)
+6. ~~Rechtsklick ist auf dem Stadtplan frei~~ – **falsch** (zweiter Prüfer, Befund 12): ich hatte nur nach `contextmenu` gesucht; die Kampfprobe hört `mousedown` mit `button === 2` in der Erfassung (kampfprobe_schicht.js Z. 57–60). Behoben: menue_frueh.js (erstes Skript) hält bei offenem Stadtplan die rechte Taste (pointer/mouse down/up) an; KW5 zählt, dass kein später horchender Hörer sie bekommt. Lehre LM27.
+
+## Zweiter Prüfer (09.12., 13:4x): 14 Befunde
+| # | Befund | Erledigung |
+|---|---|---|
+| 1 | Schildgröße ≠ Zettel; Treffer war ein Kreis 13 px – Rand des Schilds ohne Hinweis, Klick setzt „Markierung“ | Treffer = Fläche des Schilds (`unterMaus`); Zettel auf die gebaute Größe (W-U3a-7 Fassung 2) |
+| 2 | Kürzel doppelt (Sc, Ge, Sp …) | Kürzel eindeutig je Art; KA1 prüft Eindeutigkeit; Gegenprobe `kuerzel_doppelt` |
+| 3 | Ping außen als Kreis statt Pfeil | Pfeil in Richtung `winkel`; KW5 prüft zweiten, fernen Ping am Rand |
+| 4 | Erklärung baut die Regel der Aktionsschicht nach (ohne `frage`, `von`, `r`; `innen` nie) | Kern fragt `A.ziele(x)` mit der Figur am Ort und stellt sie zurück |
+| 5 | KA3-Soll war Abschrift des Kerns | Soll = `A.ziele` im Test; Prüfung „Figur zurück“; Gegenproben `erkl_ohne_ziele`, `erkl_mit_ueberall`, `erkl_figur_bleibt` |
+| 6 | KW2 nur eine Richtung, nur Kiosk | beide Richtungen (fehlt/zu viel), Kiosk und Bank, Soll über `A.ziele` in der Seite |
+| 7 | `beschriftung()`/`symbole()` vom Kern ungenutzt | Schicht beschriftet über `KU.beschriftung`; Symbole filtert sie über `KU.sichtbar` (Kern); `symbole()` bleibt Kernfunktion für Node |
+| 8 | „kein Ort fehlt“ nicht an der Schicht gemessen | KW1: jeder Ort aus `SP.ORTE` im Bild ist gezeichnet (Soll aus der Spielschicht) |
+| 9 | „nicht in der Welt“ nur DOM-Zählung; Randfall nie geprüft | KW5: keine neue Leinwand, kein Ping-Element außerhalb; Randpfeil geprüft. **Nicht gemessen:** die 3D-Szene (der Ping hat keinen Weg dorthin: nur Kern und zwei Leinwände) |
+| 10 | KW4/KW6 Selbstauskunft, Schriftprüfung schwach | Schrift: ≥ 25 dunkle Punkte statt 6; KW4-Soll aus `D.namen`. Filter auf der Minikarte nicht eigens gemessen (gleiche Abfrage `zeigt` → `KU.sichtbar`) – offen |
+| 11 | KW3 Gleichlauf mit dem Zeichentakt möglich | 16 Proben mit ungleichen Abständen |
+| 12 | Rechtsklick löst die Kampfprobe aus; Annahme 6 falsch | siehe Annahme 6; Linksklick im Kampfgelände schießt seit 03.12. (alt, nicht U3a) – offen, Frage |
+| 13 | ohne Kern unterdrückt `preventDefault` das Kontextmenü | `preventDefault` erst nach der Abfrage auf den Kern |
+| 14 | Klick-Test UI3 (03.12.) kann mit allen Läden scheitern | UI-Welttest auf der Probe neu gelaufen (Kurzstand) |

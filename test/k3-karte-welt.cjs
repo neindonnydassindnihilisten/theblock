@@ -60,6 +60,8 @@ const nah = (a, b, t = 40) => a && b && Math.abs(a[0] - b[0]) + Math.abs(a[1] - 
   const pix = (sel, x, y) => p.evaluate(([sel, x, y]) => { const c = document.querySelector(sel); if (!c) return null; const r = c.getBoundingClientRect(), k = c.width / r.width;
     const d = c.getContext('2d').getImageData(Math.round((x - r.left) * k), Math.round((y - r.top) * k), 1, 1).data; return [d[0], d[1], d[2]]; }, [sel, x, y]);
   const KC = '#spielKarte canvas', MC = '#spielMini canvas';
+  // Minikarte in Leinwand-Punkten lesen: ihr Kasten ist per CSS um −1° gedreht, die Bildlage aus getBoundingClientRect wiche am Rand um 2–4 px ab
+  const pixC = (sel, x, y) => p.evaluate(([sel, x, y]) => { const c = document.querySelector(sel); if (!c) return null; const d = c.getContext('2d').getImageData(Math.round(x), Math.round(y), 1, 1).data; return [d[0], d[1], d[2]]; }, [sel, x, y]);
 
   // ---------- KW1 Schilder ----------
   await p.evaluate(() => { const s = window.__aktionen(); s.T.W.spieler.x = 1180; s.T.W.spieler.y = 1700; window.__sp.x = 1180; window.__sp.z = 1700; });   // Altstadt: viele Läden
@@ -80,35 +82,43 @@ const nah = (a, b, t = 40) => a && b && Math.abs(a[0] - b[0]) + Math.abs(a[1] - 
     ok('KW1', soll && nah(ist, hex(soll), 60), s.art + ' bei ' + s.bx.toFixed(0) + ',' + s.by.toFixed(0) + ': Bildpunkt ' + JSON.stringify(ist) + ' statt Schild ' + soll);
   }
   ok('KW1', gepr >= 3, 'zu wenige freistehende Symbole geprüft (' + gepr + ')');
+  // Fassung 2 (zweiter Prüfer, Befund 8): jeder Ort der Spielschicht im Bild ist gezeichnet – Soll aus SP.ORTE, nicht aus der Kartenschicht
+  const k1 = await p.evaluate(() => { const U = window.__spielUI(), soll = window.__spiel().ORTE.filter(o => { const q = U.weltZuBild(o.x, o.y); return q[0] >= -20 && q[1] >= -20 && q[0] <= innerWidth + 20 && q[1] <= innerHeight + 20; });
+    const ist = U.symbole(), key = o => o.x.toFixed(2) + ',' + o.y.toFixed(2), S = new Set(ist.map(key)); return { soll: soll.length, ist: ist.length, fehlt: soll.filter(o => !S.has(key(o))).slice(0, 5).map(o => o.art + ' ' + o.name) }; });
+  log('KW1 Orte im Bild: Soll ' + k1.soll + ', gezeichnet ' + k1.ist);
+  ok('KW1', k1.soll > 50 && k1.ist === k1.soll && !k1.fehlt.length, 'nicht jeder Ort gezeichnet: ' + JSON.stringify(k1));
   log('KW1 Schilder: ' + gepr + ' freistehende Symbole an den Bildpunkten geprüft');
   await p.screenshot({ path: 'karte-welt-plan.jpg', quality: 70 });
 
-  // ---------- KW2 Hinweis ----------
-  const ki = frei.find(s => s.art === 'kiosk') || sy.find(s => s.art === 'kiosk' && s.bx > 20 && s.by > 140 && s.bx < 1260 && s.by < 700);
-  if (!ki) ok('KW2', false, 'kein Kiosk im Bild');
-  else {
+  // ---------- KW2 Hinweis (Fassung 2, zweiter Prüfer Befunde 5–6): Soll = was die Aktionsschicht anbietet, wenn die Figur am Ort steht (A.ziele); beide Richtungen; Kiosk und Bank ----------
+  for (const art of ['kiosk', 'bank']) {
+    const ki = frei.find(s => s.art === art) || sy.find(s => s.art === art && s.bx > 20 && s.by > 140 && s.bx < 1260 && s.by < 700);
+    if (!ki) { ok('KW2', false, 'kein ' + art + ' im Bild'); continue; }
     await p.mouse.move(ki.bx, ki.by); await p.waitForTimeout(1200);
     const r = await p.evaluate(ki => {
-      const S = window.__aktionen(), A = S.A, o = window.__spiel().ORTE.find(q => q.L && Math.abs(q.x - ki.x) < 1e-6 && Math.abs(q.y - ki.y) < 1e-6), soll = new Set();
-      if (o) for (const x of A.handlungen) { if (!x.tue) continue; for (const q of A.orte(x.wo)) if ((q.id === o.L || (q.daten && q.daten.laden === o.L)) && (!x.filter || x.filter(q, A.T, A.D))) { soll.add(x.text); break; } }
-      const KD = document.getElementById('spielKarte'), H = document.getElementById('spielKarteHinweis') || (KD && KD.children[2]);
-      return { name: o && o.name, soll: [...soll], text: H ? H.innerText : '', sichtbar: H ? getComputedStyle(H).display !== 'none' : false };
+      const S = window.__aktionen(), A = S.A, o = window.__spiel().ORTE.find(q => q.L && Math.abs(q.x - ki.x) < 1e-6 && Math.abs(q.y - ki.y) < 1e-6), soll = [];
+      const NICHT = new Set(['ueberall', 'person', 'taxi', 'fahrt_taxi', 'fahrt_bus', 'fahrt_tram', 'drin', 'gewahrsam']), sp = S.T.W.spieler, x0 = sp.x, y0 = sp.y;
+      if (o) { sp.x = o.x; sp.y = o.y; for (const x of A.handlungen) if (x.tue && !NICHT.has(x.wo) && A.ziele(x).length && !soll.includes(x.text)) soll.push(x.text); sp.x = x0; sp.y = y0; }
+      const H = document.getElementById('spielKarteHinweis') || document.getElementById('spielKarte').children[2];
+      return { name: o && o.name, soll, text: H ? H.innerText : '', sichtbar: H ? getComputedStyle(H).display !== 'none' : false };
     }, ki);
+    const zeile = (r.text.split('\n').find(z => z.startsWith('Hier: ')) || '').slice(6).replace(/ · … \(\d+ mehr\)$/, ''), ist = zeile ? zeile.split(' · ') : [];
     log('KW2 Hinweis über ' + r.name + ': „' + r.text.replace(/\n/g, ' / ') + '“ · Soll ' + r.soll.length + ': ' + r.soll.join(' · '));
-    ok('KW2', r.sichtbar && r.text.includes(r.name), 'Hinweis ohne Namen');
-    ok('KW2', r.soll.length >= 1, 'Aktionsschicht kennt am Kiosk keine Handlung – Prüfung zahnlos');
-    const fehlt = r.soll.slice(0, ERKL_MAX).filter(t => !r.text.includes(t));
-    ok('KW2', r.soll.length && !fehlt.length, 'Hinweis nennt nicht: ' + fehlt.join(' · '));
+    ok('KW2', r.sichtbar && r.text.includes(r.name), art + ': Hinweis ohne Namen');
+    ok('KW2', r.soll.length >= 1, art + ': Aktionsschicht bietet dort nichts an – Prüfung zahnlos');
+    const erw = r.soll.slice(0, ERKL_MAX), fehlt = erw.filter(t => !ist.includes(t)), zuviel = ist.filter(t => !r.soll.includes(t));
+    ok('KW2', r.soll.length && !fehlt.length && !zuviel.length, art + ': Hinweis fehlt ' + JSON.stringify(fehlt) + ', zu viel ' + JSON.stringify(zuviel));
+    ok('KW2', /\bm\b/.test(r.text), art + ': Abstand fehlt');
   }
 
   // ---------- KW3 Blinken ----------
   const fig = await p.evaluate(() => window.__spielUI().weltZuBild(window.__sp.x, window.__sp.z));
   await p.mouse.move(5, 700);
   const proben = [];
-  for (let i = 0; i < 12; i++) { proben.push(await pix(KC, fig[0], fig[1] - 2)); await p.waitForTimeout(230 + 70 * (i % 3)); }
+  for (let i = 0; i < 16; i++) { proben.push(await pix(KC, fig[0], fig[1] - 2)); await p.waitForTimeout(170 + 55 * ((i * 7) % 5)); }   /* ungleiche Abstände gegen Gleichlauf mit dem Zeichentakt (Befund 11) */
   const rot = proben.filter(q => nah(q, [192, 57, 43], 50)).length;
-  log('KW3 Blinken: ' + rot + ' von 12 Proben in Figurfarbe');
-  ok('KW3', rot >= 2 && rot <= 10, 'Figur blinkt nicht (' + rot + ' von 12 in Figurfarbe)');
+  log('KW3 Blinken: ' + rot + ' von 16 Proben in Figurfarbe');
+  ok('KW3', rot >= 2 && rot <= 14, 'Figur blinkt nicht (' + rot + ' von 16 in Figurfarbe)');
 
   // ---------- KW4 Straßennamen ----------
   const k4 = await p.evaluate(() => { const U = window.__spielUI(), soll = [], W = innerWidth, H = innerHeight;
@@ -123,33 +133,48 @@ const nah = (a, b, t = 40) => a && b && Math.abs(a[0] - b[0]) + Math.abs(a[1] - 
   for (const s of k4.soll.filter(s => sy.every(t => Math.hypot(t.bx - s.bx, t.by - s.by) > 50)).slice(0, 4)) {
     const n = await p.evaluate(([x, y]) => { const c = document.querySelector('#spielKarte canvas'), d = c.getContext('2d').getImageData(Math.round(x) - 20, Math.round(y) - 6, 40, 12).data; let z = 0;
       for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] < 220) z++; return z; }, [s.bx, s.by]);
-    gez++; if (n >= 6) dunkel++;
+    gez++; if (n >= 25) dunkel++;
   }
   ok('KW4', gez >= 2 && dunkel === gez, 'an ' + (gez - dunkel) + ' von ' + gez + ' Straßennamen keine Schrift im Bild');
 
   // ---------- KW5 Ping ----------
-  const vorher = await p.evaluate(() => ({ ziel: JSON.stringify(window.__spielUI().ziel()), n: document.body.querySelectorAll('*').length - document.querySelectorAll('#spielKarte *, #spielMini *').length }));
+  // „nicht in der Welt“: keine neue Leinwand und kein Element mit Ping/Markierung außerhalb von Stadtplan und Minikarte; der Ping ist nur im Kern und auf diesen zwei Leinwänden (3D-Szene nicht gemessen – Befund 9, im Bauzettel)
+  const welt = () => p.evaluate(() => ({ ziel: JSON.stringify(window.__spielUI().ziel()), leinw: document.querySelectorAll('canvas').length, ping: [...document.body.querySelectorAll('*')].filter(e => !e.closest('#spielKarte, #spielMini') && /ping|markier/i.test((e.id || '') + ' ' + (typeof e.className === 'string' ? e.className : ''))).length }));
+  const vorher = await welt();
+  await p.evaluate(() => { window.__rechtsZahl = 0; addEventListener('mousedown', e => { if (e.button === 2) window.__rechtsZahl++; }, true); });
   const fx = fig[0] + 55, fy = fig[1] + 15;
   await p.mouse.click(fx, fy, { button: 'right' }); await p.waitForTimeout(1200);
   const k5 = await p.evaluate(([fx, fy]) => { const U = window.__spielUI(), w = U.bildZuWelt(fx, fy), g = window.__karteU3 && window.__karteU3();
-    return { w, ping: g ? g.ping() : null, farbe: g ? g.farbe() : null, ziel: JSON.stringify(U.ziel()), n: document.body.querySelectorAll('*').length - document.querySelectorAll('#spielKarte *, #spielMini *').length }; }, [fx, fy]);
+    return { w, ping: g ? g.ping() : null, farbe: g ? g.farbe() : null, rechts: window.__rechtsZahl }; }, [fx, fy]);
+  const nachher = await welt();
   log('KW5 Ping: ' + JSON.stringify(k5));
   ok('KW5', k5.ping && Math.hypot(k5.ping.x - k5.w[0], k5.ping.y - k5.w[1]) < 2, 'Ping nicht an der Stelle des Klicks');
-  ok('KW5', k5.ziel === vorher.ziel, 'Rechtsklick hat das Ziel verändert');
-  ok('KW5', k5.n === vorher.n, 'neue Elemente außerhalb von Stadtplan und Minikarte (' + vorher.n + ' → ' + k5.n + ')');
+  ok('KW5', nachher.ziel === vorher.ziel, 'Rechtsklick hat das Ziel verändert');
+  ok('KW5', nachher.leinw === vorher.leinw && nachher.ping === 0, 'Ping außerhalb von Stadtplan und Minikarte: ' + JSON.stringify([vorher, nachher]));
+  ok('KW5', k5.rechts === 0, 'rechte Maustaste erreicht bei offenem Stadtplan andere Schichten (Kampfprobe): ' + k5.rechts);
   const pk = await pix(KC, fx, fy - 2);
   ok('KW5', k5.farbe && nah(pk, hex(k5.farbe), 60), 'Stadtplan: Bildpunkt am Ping ' + JSON.stringify(pk) + ' statt ' + k5.farbe);
   await p.keyboard.press('m'); await p.waitForTimeout(1500);
   const mi = await p.evaluate(() => { const g = window.__karteU3(), q = g.ping(), m = g.K.mini({ x: window.__sp.x, y: window.__sp.z }, window.__kam ? window.__kam.gier : 0, q); return m; });
   const mr = await p.evaluate(() => { const r = document.querySelector('#spielMini canvas').getBoundingClientRect(); return [r.left, r.top, r.width]; });
-  const mp = await pix(MC, mr[0] + mr[2] / 2 + mi.sx, mr[1] + mr[2] / 2 + mi.sy);
+  const mp = await pixC(MC, 125 + mi.sx, 125 + mi.sy);
   log('KW5 Minikarte: ' + JSON.stringify(mi) + ' Bildpunkt ' + JSON.stringify(mp));
   ok('KW5', k5.farbe && nah(mp, hex(k5.farbe), 60), 'Minikarte: kein Ping an ' + JSON.stringify(mi) + ' (' + JSON.stringify(mp) + ')');
   await p.screenshot({ path: 'karte-welt-mini.jpg', quality: 70 });
+  // zweiter Ping weit weg: auf der Minikarte als Pfeil am Rand (Befund 9)
+  await p.keyboard.press('m'); await p.waitForTimeout(1200);
+  await p.mouse.click(fig[0] - 260, fig[1] + 160, { button: 'right' }); await p.waitForTimeout(800);
+  await p.keyboard.press('m'); await p.waitForTimeout(1500);
+  const mi2 = await p.evaluate(() => { const g = window.__karteU3(), q = g.ping(); return q ? g.K.mini({ x: window.__sp.x, y: window.__sp.z }, window.__kam ? window.__kam.gier : 0, q) : null; });
+  const mp3 = mi2 ? await pixC(MC, 125 + mi2.sx, 125 + mi2.sy) : null;
+  log('KW5 Randpfeil: ' + JSON.stringify(mi2) + ' Bildpunkt ' + JSON.stringify(mp3));
+  ok('KW5', mi2 && !mi2.innen && nah(mp3, hex(k5.farbe || '#000000'), 60), 'Minikarte: kein Randpfeil für den fernen Ping');
+  const mpAlt = await pixC(MC, 125 + mi.sx, 125 + mi.sy);
+  ok('KW5', !nah(mpAlt, hex(k5.farbe || '#000000'), 30), 'erster Ping nach dem zweiten noch auf der Minikarte');
   if (!KURZ) {
     await p.waitForTimeout((PING_S + 3) * 1000);
     const weg = await p.evaluate(() => window.__karteU3().ping());
-    const mp2 = await pix(MC, mr[0] + mr[2] / 2 + mi.sx, mr[1] + mr[2] / 2 + mi.sy);
+    const mp2 = mi2 ? await pixC(MC, 125 + mi2.sx, 125 + mi2.sy) : null;
     ok('KW5', weg === null && !nah(mp2, hex(k5.farbe || '#000000'), 30), 'nach ' + PING_S + ' s noch da: ' + JSON.stringify(weg) + ' ' + JSON.stringify(mp2));
     log('KW5 nach Ablauf: ' + JSON.stringify(weg) + ' ' + JSON.stringify(mp2));
   }

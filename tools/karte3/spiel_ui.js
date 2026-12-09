@@ -66,6 +66,7 @@
     c.fillStyle = '#f4efe3'; c.font = 'bold ' + Math.round(11 * gr) + 'px system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(sch.kuerzel, x, y + 0.5); }
   function zeichneSymbol(c, x, y, a, o, gr) { if (KU && KGEGEN !== 'kreis') return emaille(c, x, y, K3K.schild(o), Math.max(0.85, gr)); if (!SYM[a] && KU) { const s = K3K.schild(o); SYM[a] = [s.kuerzel, s.farbe]; } symbol(c, x, y, a, gr); }
   function pingMarke(c, x, y, f, r) { c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = f; c.fill(); c.lineWidth = 2; c.strokeStyle = '#2b2620'; c.stroke(); c.beginPath(); c.arc(x, y, r + 4, 0, 7); c.lineWidth = 1.5; c.strokeStyle = f; c.stroke(); }
+  function pingPfeil(c, x, y, w, f) { c.save(); c.translate(x, y); c.rotate(w); c.beginPath(); c.moveTo(11, 0); c.lineTo(-7, -9); c.lineTo(-3, 0); c.lineTo(-7, 9); c.closePath(); c.fillStyle = f; c.fill(); c.lineWidth = 2; c.strokeStyle = '#2b2620'; c.stroke(); c.restore(); }
   /* MH-M U3 Ende */
   function orteSymbole() { const r = []; for (const o of SP.ORTE) { let a = o.waffen ? 'waffen' : o.art; if (a === 'currywurst' && !KU) a = 'imbiss'; if (SYM[a] || KU) r.push({ a, o }); } return r; }   /* MH-M U3: mit Kern alle Orte */
   const ALLE = orteSymbole();
@@ -98,7 +99,7 @@
     c.restore();
     if (miniZiel && Math.hypot(miniZiel.dx, miniZiel.dy) >= 112) { const a = Math.atan2(miniZiel.dy, miniZiel.dx), x = H + Math.cos(a) * 110, y = H + Math.sin(a) * 110;
       c.beginPath(); c.arc(x, y, 8, 0, 7); c.fillStyle = ROUTE_F; c.fill(); c.lineWidth = 2; c.strokeStyle = '#2b2620'; c.stroke(); }
-    const pg = KU && KU.ping(kJetzt()); if (pg) { const m = KU.mini(s, g, pg); pingMarke(c, H + m.sx, H + m.sy, pg.farbe, 7); }   /* MH-M U3: Ping auf der Minikarte, außen als Marke am Rand */
+    const pg = KU && KU.ping(kJetzt()); if (pg) { const m = KU.mini(s, g, pg); if (m.innen) pingMarke(c, H + m.sx, H + m.sy, pg.farbe, 7); else pingPfeil(c, H + m.sx, H + m.sy, m.winkel, pg.farbe); }   /* MH-M U3: Ping auf der Minikarte, außen als Pfeil am Rand */
     figur(c, H, H, 0);
     GEZ.mini_text = (KU ? kTaste() : 'M') + ': Karte';   /* MH-M U3: Taste aus der Belegung */
     c.fillStyle = 'rgba(43,38,32,.75)'; c.font = '12px ' + HAND; c.textAlign = 'left'; c.fillText(GEZ.mini_text, 8, 242);
@@ -134,7 +135,8 @@
     c.textAlign = 'center'; c.textBaseline = 'middle';
     const halo = (t, x, y, f) => { c.lineWidth = 4; c.strokeStyle = 'rgba(244,239,227,.9)'; c.strokeText(t, x, y); c.fillStyle = f; c.fillText(t, x, y); };
     GEZ.namen = [];
-    if (K.s >= (KU && KGEGEN !== 'strassen' ? KU.R.strasse_ab : 0.9)) { c.font = '12px system-ui'; for (const n of D.namen || []) if (n[4]) { const q = weltZuBild(n[1], n[2]); if (q[0] > -80 && q[0] < KC.width + 80 && q[1] > -20 && q[1] < KC.height + 20) { halo(n[0], q[0], q[1], '#3a332b'); GEZ.namen.push({ text: n[0], art: 'strasse', bx: q[0], by: q[1] }); } } }   /* MH-M U3: Schwelle aus dem Kern */
+    const BS = KU && KGEGEN !== 'strassen' ? KU.beschriftung(D.namen, K.s).filter(q => q.art === 'strasse').map(q => [q.text, q.x, q.y, 0, 1]) : (K.s >= 0.9 ? (D.namen || []).filter(n => n[4]) : []);   /* MH-M U3: Beschriftung aus dem Kern */
+    if (BS.length) { c.font = '12px system-ui'; for (const n of BS) if (n[4]) { const q = weltZuBild(n[1], n[2]); if (q[0] > -80 && q[0] < KC.width + 80 && q[1] > -20 && q[1] < KC.height + 20) { halo(n[0], q[0], q[1], '#3a332b'); GEZ.namen.push({ text: n[0], art: 'strasse', bx: q[0], by: q[1] }); } } }   /* MH-M U3: Schwelle aus dem Kern */
     c.font = 'bold ' + Math.round(Math.max(16, Math.min(30, 22 * K.s / 0.5))) + 'px ' + HAND;
     for (const n of D.namen || []) if (!n[4]) { const q = weltZuBild(n[1], n[2]); halo(n[0], q[0], q[1], '#5b3a2a'); GEZ.namen.push({ text: n[0], art: 'viertel', bx: q[0], by: q[1] }); }
     SYMB = []; const gr = Math.max(.6, Math.min(1.3, K.s * 1.1));   // weit weg kleiner, damit die Symbole die Karte nicht zudecken
@@ -143,12 +145,14 @@
     const pg = KU && KU.ping(kJetzt()); if (pg) { const q = weltZuBild(pg.x, pg.y); pingMarke(c, q[0], q[1], pg.farbe, 10); }   /* MH-M U3: Ping */
     const s = spieler(), q = weltZuBild(s.x, s.y); if (!KU || KGEGEN === 'blink' || KU.blink(kJetzt())) figur(c, q[0], q[1], window.__sp.blick || 0);   /* MH-M U3: Position blinkt */
   }
-  const unterMaus = (bx, by) => { let b = null, bd = 13; for (const y of SYMB) { const d = Math.hypot(y.bx - bx, y.by - by); if (d < bd) { bd = d; b = y; } } return b; };
+  const unterMaus = (bx, by) => { if (KU && KGEGEN !== 'kreis') { const gr = Math.max(0.85, Math.min(1.3, K.s * 1.1)), hw = 17 * gr, hh = 11 * gr; let b = null, bd = Infinity;   /* MH-M U3: Treffer = Fläche des Schilds (zweiter Prüfer, Befund 1) */
+      for (const y of SYMB) { const dx = Math.abs(y.bx - bx), dy = Math.abs(y.by - by); if (dx <= hw && dy <= hh) { const d = Math.hypot(dx, dy); if (d < bd) { bd = d; b = y; } } } return b; }
+    let b = null, bd = 13; for (const y of SYMB) { const d = Math.hypot(y.bx - bx, y.by - by); if (d < bd) { bd = d; b = y; } } return b; };
   function karteAuf() { const kt = KD.querySelector('#spielKarteTaste'); if (kt) kt.textContent = KU ? kTaste() : 'M'; if (window.__taste) for (const k in window.__taste) window.__taste[k] = 0; const s = spieler(); K.cx = s.x; K.cy = s.y; K.s = 0.6; K.offen = true; KD.style.display = 'block'; zeichneKarte(); }
   function karteZu() { K.offen = false; KD.style.display = 'none'; KT.style.display = 'none'; }
   KC.addEventListener('wheel', e => { e.preventDefault(); const w = bildZuWelt(e.clientX, e.clientY), f = e.deltaY < 0 ? 1.2 : 1 / 1.2; K.s = Math.max(0.25, Math.min(4, K.s * f));
     K.cx = w[0] - (e.clientX - innerWidth / 2) / K.s; K.cy = w[1] - (e.clientY - innerHeight / 2) / K.s; zeichneKarte(); }, { passive: false });
-  KC.addEventListener('contextmenu', e => { e.preventDefault(); if (!KU || !K.offen) return; const w = bildZuWelt(e.clientX, e.clientY);   /* MH-M U3: Ping per Rechtsklick, setzt kein Ziel */
+  KC.addEventListener('contextmenu', e => { if (!KU || !K.offen) return; e.preventDefault(); const w = bildZuWelt(e.clientX, e.clientY);   /* MH-M U3: Ping per Rechtsklick, setzt kein Ziel */
     if (KGEGEN === 'pingwelt') SP.zielSetzen({ name: 'Markierung', x: w[0], y: w[1] }); KU.klick_rechts(w[0], w[1], kJetzt(), K.s); zeichneKarte(); });
   KC.addEventListener('mousedown', e => { if (KU && e.button !== 0) return; K.zieh = { x: e.clientX, y: e.clientY, cx: K.cx, cy: K.cy, weg: 0 }; KD.style.cursor = 'grabbing'; });
   addEventListener('mousemove', e => { if (!K.offen) return;
