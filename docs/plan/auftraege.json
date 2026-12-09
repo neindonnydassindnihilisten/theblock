@@ -40272,7 +40272,7 @@
    "id": "2026-12-09-1348-h1d",
    "zeit": "2026-12-09 13:48",
    "eingetragen": "2026-12-09 13:5x",
-   "wortlaut": "Geplanter Lauf Strang H (strang-lauf.md 6b), Paket H1d „Dinge frei von Türen“ (Meldung 09.12., 13:39: „manchmal sind solche dinge noch komisch platziert. das soll ein container sein, ist aber direkt im eingang drin. Die bankautomaten auch. Ist komisch platziert und teilweise garnicht erkennbar durch das Design des Codes“). Woran fertig: Prüfung D1–D5 grün über alle Dinge, Gegenproben rot, Sprungpunkt „Test: Dinge an der Tür“.",
+   "wortlaut": "Geplanter Lauf Strang H (strang-lauf.md 6b), Paket H1d „Dinge frei von Türen“ (Meldung 09.12., 13:39: „manchmal sind solche dinge noch komisch platziert. das soll ein container sein, ist aber direkt im eingang drin. Die bankautomaten auch. Ist komisch platziert und teilweise garnicht erkennbar durch das Design des Codes“). Woran fertig: Prüfung D1–D5 grün über alle Dinge, Gegenproben rot, Sprungpunkt „Test: Dinge an der Tür“. Okay des Projektinhabers dazu (09.12.2026, 13:43, Karte, befund-dinge-tueren.md): „Okay, H1d vor H2a Rest“.",
    "okay": {
     "wortlaut": "Okay, H1d vor H2a Rest",
     "zeit": "2026-12-09 13:43"
@@ -40283,20 +40283,105 @@
    "anforderungen": [
     {
      "nr": 1,
-     "text": "Prüfung D1–D5 vor dem Bau, Ausgangswert rot, Gegenproben rot",
-     "status": "offen"
+     "text": "Prüfung D0–D9 vor dem Bau, Ausgangswert rot, Gegenproben rot",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/dd-vorher.txt",
+       "enthaelt": [
+        "D1 ROT",
+        "NICHT GRÜN"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/dd-gegenprobe.txt",
+       "enthaelt": [
+        "Gegenproben 9 von 9 rot"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
-     "text": "Neue Lage in den Daten, Prüfung D1–D5 grün über alle Dinge",
-     "status": "offen"
+     "text": "Neue Lage in den Daten, Prüfung D0–D9 grün über alle Dinge",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/dd-nachher.txt",
+       "enthaelt": [
+        "ALLES GRÜN",
+        "rc=0"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
      "text": "Im Spiel: Dinge an der neuen Lage gezeichnet, Handlungen gehen weiter; Sprungpunkt „Test: Dinge an der Tür“; zweiter Prüfer; Kurzstand",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/dw-nachher.txt",
+       "enthaelt": [
+        "DINGE-WELT: ALLES GRÜN"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/dw-vorher.txt",
+       "enthaelt": [
+        "DINGE-WELT: NICHT GRÜN"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-dinge-frei-mh.md",
+       "enthaelt": [
+        "Zweiter Prüfer H1d"
+       ]
+      }
+     ]
     }
-   ]
+   ],
+   "gelesen": {
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "Prüfung zuerst über alle Dinge an der Straße (Tür, Schaufenster, Hauskörper, Fahrbahn, Gehweg frei), dann Lage neu aus einer Regel",
+     "regel": "Prüfung D1–D5 vor der Lage-Regel, dann Lage aus einer Regel neben der Tür"
+    },
+    "docs/plan/strang-lauf.md": {
+     "zitat": "eine gemeinsame Datei (`welt3.py`, `spiel.js`, `haeuser_probe.py`) nur in kleinen, markierten Abschnitten",
+     "regel": "Änderungen in welt3.py, fund.js, ausbau_a_probe.js je mit „MH-H H1d“ markiert"
+    },
+    "docs/plan/bauzettel-innen-ab.md": {
+     "zitat": "(Kasse, Tresor, stiller Alarm, Kunden, Personal, Auslage)",
+     "regel": "Dinge außen lassen die Ladentür frei; Plätze der Handlung (vor) getrennt vom Kasten"
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "den sich alle Filialen teilen (Studie R35)",
+     "regel": "Automat an der Fassade des eigenen Ladens, nicht an einer fremden Filiale (D7)"
+    },
+    "docs/plan/bauzettel-raster.md": {
+     "zitat": "bei Körpern mit Laden die Achse am Türpunkt des Ladens, dazu eine Nachbarachse als Schaufenster",
+     "regel": "Türzonen aus den Achsen T/L/H/W, Schaufenster bis zum Boden als D2"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "12 Befunde des zweiten Prüfers als Fehler behandelt (Bauzettel)"
+    }
+   },
+   "vorab": {
+    "f1": "Dinge aus fund-daten.json (3 277 Tonnen, 33 Container; Sperrmüll an der Tonne) und geld-orte.json (47 Automaten) – dieselben Dateien liest das Spiel (D.k3fd, D.k3g); Öffnungen aus soll.json (aus der Hauptfassung), Körper aus haeuser.json (5 101, davon mit Kollision am Boden ohne og/oberlicht), Straßen aus karte.json (Fassade = w/2 + sw, an 272 von 300 Türen nachgemessen).",
+    "f2": "Annahmen im Bauzettel (6 Punkte, an den Daten geprüft); falsch war die Annahme, soll.json habe alle Körper (zweiter Prüfer Befund 1).",
+    "f3": "Ursache: Daten nehmen den Türpunkt als Lage (fund_daten.py, geld_orte.py) – in den Daten behoben, nicht in der Zeichnung verschoben.",
+    "f4": "test/k3-dinge-frei.cjs vor der Lage-Regel, Ausgangswert dd-vorher.txt (5 von 10 rot), Gegenproben 9 von 9; Welt test/k3-dinge-welt.cjs, Ausgangswert dw-vorher.txt (4 von 6 rot).",
+    "f5": "Sprungpunkt „Test: Dinge an der Tür“ (Container vorher in der Tür, jetzt daneben), Geld-Sprungpunkte vor dem Automaten; Abendfassung 09.12.",
+    "f6": "Nur Daten und Zeichenstelle; Karte, Generator, Motor, fahren.js, Bilder unberührt."
+   },
+   "pruefer": "Zweiter Prüfer 09.12., 14:1x–14:2x: 12 Befunde, alle behandelt (Bauzettel bauzettel-dinge-frei-mh.md, Abschnitt „Zweiter Prüfer H1d“)."
   },
   {
    "id": "2026-12-09-1346-zusammenfuehren",
