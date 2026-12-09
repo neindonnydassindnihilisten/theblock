@@ -41984,15 +41984,94 @@
    "anforderungen": [
     {
      "nr": 1,
-     "text": "Prüfung zuerst test/k3-laden-theke.cjs (HT1…) mit Ausgangswert rot (Kern fehlt) und Gegenproben rot",
-     "status": "offen"
+     "text": "Prüfung zuerst test/k3-laden-theke.cjs (HT0…) mit Ausgangswert rot (Kern fehlt) und Gegenproben rot",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/ht-vorher-lauf16.txt",
+       "enthaelt": [
+        "HT0 ROT Kern fehlt",
+        "ERGEBNIS ROT"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/ht-gegenprobe-lauf16.txt",
+       "enthaelt": [
+        "Gegenproben 8 von 8 rot"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
      "text": "Kern src/k3/laden_theke.js: Warenwand, Verkäufer, Zeigen, Zettel, Kaufen über Wi – Prüfung grün über alle Läden mit Waren",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/ht-lauf16.txt",
+       "enthaelt": [
+        "249 Läden mit Warenwand",
+        "HT5 grün",
+        "HT8 grün",
+        "ALLES GRÜN"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "src/k3/laden_theke.js",
+       "enthaelt": [
+        "spieler_kauft",
+        "im_laden"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "H2b als Ganzes (Welt-Schicht, Welttest, Sprungpunkt; weitere Kerne als Besitzer)",
+     "status": "teilweise",
+     "fehlt": "H2b2 Welt-Schicht und H2b3 weitere Besitzer-Kerne (nächste Läufe); Frage 14 an den Projektinhaber; nicht in der Hauptfassung (MH_H2 wegen Frage 13)"
     }
-   ]
+   ],
+   "gelesen": {
+    "docs/plan/strang-lauf.md": {
+     "zitat": "Prüfung ZUERST mit Ausgangswert und Gegenproben (ein absichtlich falscher Kern muss rot werden)",
+     "regel": "HT0–HT8 vor dem Kern, Ausgangswert ht-vorher-lauf16.txt, Gegenproben 8 von 8"
+    },
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "Verkäufer hinter der Theke, Waren an der Wand, mit der Hand zeigen, Zettel mit Bild, Werten, Kaufen",
+     "regel": "H2b baut genau diese fünf Stücke; Kaufen nur über den Kern der Ware"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Befunde des zweiten Prüfers als Fehler behandelt (Befund 1 behoben, Prüflücken geschlossen)"
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "**Zweck je Art** bestimmt die Stellflächen (Wohnung: Unterschlupf; Laden: Geldwäsche; Halle: Lager; Keller: Labor).",
+     "regel": "Abschnitt 5a gelesen: der Rest der Halle bleibt Halle (Lager) ohne Laden (WH72); der Laden bekommt nur den vorderen Teil"
+    },
+    "docs/plan/bauzettel-innen-ab.md": {
+     "zitat": "Tor für Autos in der Halle (mit Auto drinnen sperrt der Kern das Aussteigen – Frage F11)",
+     "regel": "Abschnitte 10 bis 10.4 gelesen: das neue Tor zwischen Laden und Halle (WH72) ist nur zu Fuß (2,0 m), kein Autotor"
+    },
+    "docs/plan/bauzettel-raster.md": {
+     "zitat": "Haustür (vorgemerkt und ohne Bild) 1,6 m breit und höchstens 2,7 m hoch, Mauer links und rechts mit Sockel, Sturz darüber",
+     "regel": "Probe 3 gelesen: eine neue Haustür in einer Rasterfassade wäre eine Änderung am Raster/der Stadt – darum Frage 13 nur mit Okay, nicht nach Vorgabe gebaut"
+    }
+   },
+   "vorab": {
+    "f1": "Erzeuger-Läden (haus(nr).laeden: kunde, verkaeufer, verkauf; moebel tresen/regal), daten/wirtschaft.json arten[art].waren (0–3 je Art; Läden der Karte 184/109/137/46 mit 0/1/2/3 Wand-Waren), wirtschaft.js spieler_kauft/preis/offen/faktor, sucht.js kaufe (8 m zu Tür/Mitte).",
+    "f2": "Annahmen 1–5 im Bauzettel, an Daten geprüft; Annahme 5 (Sucht-Nähe) war falsch: 28 Kioske mit Kundenplatz 8,5–16,6 m hinter der Tür → WH81.",
+    "f3": "Neues System; die Nähe-Regel der Sucht kannte keine Innenräume (Ursache in sucht.js _abstand), deshalb ein Haken dort statt eines Umwegs im Laden-Kern.",
+    "f4": "test/k3-laden-theke.cjs vor dem Kern, Ausgangswert rot (Kern fehlt), Gegenproben 8 von 8.",
+    "f5": "Noch kein Bild: H2b1 ist Kern in Node; das Bild aus Sicht der Figur kommt mit H2b2 (Welttest, Sprungpunkt „Test: Laden kaufen“).",
+    "f6": "Kleinster Schritt: Kern und Prüfung, nichts im Spiel außer dem markierten Haken in sucht.js; Welt, Bilder, Namen, Karte, Hauptfassung nicht angefasst."
+   },
+   "pruefer": "Zweiter Prüfer (Subagent, 09.12., 23:0x): 17 Befunde, Liste und Behandlung im Bauzettel Abschnitt „Zweiter Prüfer H2b1“; Befund 6 fand 11 Haken über Tisch/Tresen (behoben), offen: 8 m und verdeckte Sicht beim Zeigen ungeprüft, Kauf ohne Gegenstand (Frage 14), Verdrahtung in der Welt (H2b2).",
+   "ergebnis": "H2b1 fertig und geprüft (Kern, Node): HT0–HT8 grün, Gegenproben 8/8, zweiter Prüfer 17 Befunde behandelt. H2b2/H2b3 offen."
   }
  ]
 }

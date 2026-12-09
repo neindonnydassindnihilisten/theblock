@@ -45,6 +45,24 @@ HT0–HT7 grün über alle Läden mit Warenwand, Ausgangswert rot, Gegenproben r
 
 ## Ergebnis H2b1 (Lauf H 16, 09.12.2026)
 - Ausgangswert `art/karte3/h-innen/ht-vorher-lauf16.txt` (Kern fehlt, alles rot). Erster voller Lauf des Kerns: HT2 2 (Auslage in der Tresenmitte), HT5 28 (`zu_weit` der Sucht, WH81) – `ht-vor-wh81-lauf16.txt`.
-- Nachher `ht-lauf16.txt`: **HT0–HT7 grün** über 249 Läden mit Warenwand, 443 Haken, 443 Käufe (31 Zigaretten über die Sucht); ohne Warenwand 146 Dienstläden (Bank, Friseur, Post …) und 30 ohne Kundenplatz (Hallen, Läden ohne eigenen Raum). Laufzeit rund 9 s.
-- Gegenproben `ht-gegenprobe-lauf16.txt`: **7 von 7 rot**.
+- Nachher (Fassung 2 nach dem zweiten Prüfer) `ht-lauf16.txt`: **HT0–HT8 grün** über 249 Läden mit Warenwand, 443 Haken, 443 Käufe (31 Zigaretten über die Sucht), 514 Grenzfälle 11°, 3 529 Punkte außerhalb des Verkaufsraums (HT8); ohne Warenwand 146 Dienstläden (Bank, Friseur, Post …) und 30 ohne Kundenplatz (Hallen, Läden ohne eigenen Raum nach WH64); kein Theke-Laden mit Ware ohne Kundenplatz. Laufzeit rund 11 s.
+- Gegenproben `ht-gegenprobe-lauf16.txt`: **8 von 8 rot** (neu `imladenimmer` → HT8).
 - Bekannt, nicht in H2b1: die Wirtschaft führt je Art höchstens drei Wand-Waren (Läden der Karte: 184 mit keiner, 109 mit einer, 137 mit zwei, 46 mit drei; gezählt aus `daten/wirtschaft.json` und `wirtschaft.json`) – die Wand wirkt leer, bis die Wirtschaft mehr Waren je Art führt (Design-Frage). Die Waren tragen Gattungen („Warenkorb (Platzhalter-Einheit)“), keine Bilder.
+
+## Zweiter Prüfer H2b1 (Lauf H 16, 09.12.2026, 23:1x) – 17 Befunde, behandelt
+1, 2, 14. „Im Laden“ galt 0,3 m außerhalb (Nachbarraum durch die Wand) und auf jedem Geschoss → **WH82**: im Umriss ±5 cm und, wenn die Welt eine Bodenhöhe kennt (`spieler.boden`), auf dem Geschoss ±1 m; neue Regel **HT8** (Kundenplatz ja, Geschoss darüber nein, 0,5 m außerhalb nein, Sucht draußen über 8 m `zu_weit`), Gegenprobe `imladenimmer`. **H2b2 muss `spieler.boden` setzen**, sonst gilt nur die Draufsicht.
+3. Grenze beim Zeigen nur mit 30° geprüft → HT4 jetzt 11° (zeigt) und 14° (nichts). 8 m und verdeckte Sicht beim Zeigen: **offen** (kein Fall in Läden unter 8 m Tiefe gebaut).
+4. Werte des Zettels ungeprüft → HT4 vergleicht Preis, Grundpreis, Lager (auch „leer“), Besitzer, Bildschlüssel.
+5. Gegenfälle → HT5 Kauf von der Verkäuferseite, „zu“ ohne Bewegung von Kasse und Lager; HT6 „reicht“ 1 s; Zahl der Läden ohne Schließzeit wird ausgegeben (0).
+6. Wandprüfung am Boden → HT2 prüft in Hakenhöhe (Strahl) und „hinter dem Verkäufer“; das fand **11 Haken über Tisch oder Tresen** – der Kern sucht die Wand jetzt in Hakenhöhe (Fassung 2).
+7. Sicht des Verkäufers → HT3 prüft beide.
+8. WH81 ohne Gegenprobe → HT8 und `imladenimmer`.
+9. Kauf ohne Gegenstand (Essen, Arznei, Benzin, Bier): **offen, Lücke H2b3** – die Wirtschaft hält keine Dinge; der Zettel sagt es (`werte.wirkung` null). Abweichung von WH80 bewusst: sonst hinge an fast keiner Wand etwas; Frage an den Projektinhaber (Frage 14).
+10. Eigener Laden, Betrieb nicht offen → Kern fragt `betriebe.js` wie die Sucht (nein `eigener_laden`; zu, Verkäufer weg); HT5/HT6 prüfen es.
+11. Haken nicht mittig → zuerst mittig um die Linie; `quer_max_m` und Toleranzen im Kopf des Kerns erklärt (WH82); Verkäufer blickt zum Kundenplatz, wenn die Figur nicht im Laden ist.
+12. Hallen und vier Theke-Läden still ausgenommen → Ausgabe nennt Theke-Läden mit Ware ohne Kundenplatz (keine; die gemeldeten vier sind Läden ohne Raum nach WH64); Hallen fallen unter „ohne Kundenplatz“ (H2a WH72 gibt ihnen keinen Tresen).
+13. Geld sauber; Mutationen im Spielcode wie im Erzeuger (`innen_laden.js`), bleibt.
+15. Verdrahtung in `gesamt.js` fehlt → stimmt: Kommentar im Test berichtigt; **H2b2 verdrahtet `im_laden` und `betriebe`** in der Welt.
+16. Stille Sprünge → Erzeuger-Fehler und fehlende Häuser zählen jetzt als HT0 rot; übrige Sprünge werden gezählt ausgegeben.
+17. HT7 prüft jetzt auch „reicht“ nach der Rundreise des Zustands.
+- Dazu gefunden beim Schärfen: zwei Haken in einer Richtung vom Kunden (Auslage vor dem Wandhaken) – Zeigen kennt nur die Richtung → Haken mindestens 6° auseinander (WH83).
