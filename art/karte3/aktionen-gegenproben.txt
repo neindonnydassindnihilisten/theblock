@@ -1,0 +1,23 @@
+=== Gegenproben Aktionsschicht (19) ===
+  ✓ Vergleichslauf unverfälscht: ROT leer
+  ✓ Radius verdoppelt: rot (A4 Angebot = Kern)
+  ✓ falscher Aufruf (winken ruft anrufen): rot (A2 Jede Handlung wirkt)
+  ✓ Zeile fehlt (Kleidung kaufen): rot (A1 Liste vollständig)
+  ✓ Fahrt übersehen: rot (A2 Jede Handlung wirkt)
+  ✓ drinnen übersehen: rot (A2 Jede Handlung wirkt)
+  ✓ ok immer wahr: rot (A2 Jede Handlung wirkt)
+  ✓ Buchung eingeschmuggelt: rot (A6 Geld nur über Kerne)
+  ✓ Ereignisname falsch: rot (A3 Ereignis kommt an)
+  ✓ Seitenzugriff: rot (A5 Keine Knöpfe)
+  ✓ Person zu weit: rot (A4 Angebot = Kern)
+  ✓ Kettenläden angeboten: rot (A4 Angebot = Kern)
+  ✓ Radius halbiert: rot (A4 Angebot = Kern)
+  ✓ Tür weggelassen: rot (A4 Angebot = Kern)
+  ✓ überall braucht einen Ort: rot (A2 Jede Handlung wirkt)
+  ✓ Telefon-Auftrag an jeder Zelle: rot (A4 Angebot = Kern)
+  ✓ Leute: zu_weit gilt als ausgeführt: rot (A2 Jede Handlung wirkt)
+  ✓ Tuner von der Figur gemessen: rot (A4 Angebot = Kern)
+  ✓ Kern: Kleidungsladen halber Radius: rot (A4 Angebot = Kern)
+  ✓ Lücke als gebaut ausgegeben: rot (A1 Liste vollständig)
+GEGENPROBEN: 20 von 20 wie erwartet
+EXIT 0
