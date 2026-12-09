@@ -2028,6 +2028,9 @@ Offen waren `erfahrungen.md` 9, 14, 15, 16, 17, 18 (3, 6, 7, 8, 10, 11, 12 hatte
 - Abspecken gemessen: Datei kaum zu verkleinern (Bilder schon WebP und fast alle benutzt); im Code ein nachgewiesener doppelter Weg (Menü L, `spiel.js` Z. 145–156) und 43 Tests, die ohne Angabe nicht die Hauptfassung prüfen. Vorschlag `docs/plan/bauzettel-abspecken.md`, wartet auf Okay.
 
 
+## 10.12.2026, 00:15 – Bausystem am Kesselhaus, Teil K3a (Strang M, Auftrag 2026-12-09-2319-k3)
+- Nach Vorschlag entschieden (09.–11.12., kippbar; `wahlen-m.md` W-K3-1…11): 7 Bauplätze am Grundstück des Kesselhauses als Daten-Ergänzung (`art/karte3/bauplaetze.json`, keine Kartenänderung); 8 Bauteile in 2–3 Stufen nach `bausystem.md`; Baustoff liefern lassen, selbst im Transporter holen oder nachts am Baumarkt klauen; selbst bauen 2 Spielstunden je Handlung; Schwarzbau mit Brief vom Amt (30 %), Strafe 500 DM oder Abriss der jüngsten Stufe; Schmieren 300 DM verhindert das Amt 30 Tage. Kern `src/k3/bauen.js`, noch nicht in der Spieldatei (K3b). Fragen an den Projektinhaber im Kurzstand M.
+
 ## 10.12.2026, 00:28 – Strang H, H2b2: richtige Stores in der Welt (Auftrag 2026-12-09-2349-h2b2)
 - Nach Vorschlag (09.–11.12., kippbar; `wahlen-h.md` WH84–WH87): Zeigen per Blick in Schulter- und Ich-Sicht, Arm der Figur zum Kärtchen; E kauft nur bei offenem Zettel, sonst geht E an die Aktionsschicht; Verkäufer und Waren als Grauraum-Platzhalter; im geschlossenen Laden kein Zettel.
 - Schicht `tools/karte3/laden_theke_schicht.js` nur mit `MH_H2=1` (Probe), Sprungpunkt „Test: Laden kaufen“; Welttest `test/k3-laden-theke-welt.cjs` LTW1–LTW9 grün, Gegenproben 6 von 6 rot. Nicht in der Hauptfassung, solange Frage 13 offen ist.

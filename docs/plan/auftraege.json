@@ -42109,7 +42109,7 @@
     {
      "nr": 1,
      "text": "Prüfung zuerst: test/k3-bauen.cjs mit Ausgangswert ohne Kern und Gegenproben",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
@@ -42117,19 +42117,26 @@
        "enthaelt": [
         "ERGEBNIS: 0 von"
        ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/bauen-gegenproben.txt",
+       "enthaelt": [
+        "GEGENPROBEN:"
+       ]
       }
      ]
     },
     {
      "nr": 2,
      "text": "Kern bauen.js: jedes Bauteil in jeder Stufe baubar, Amt und Schmieren als Ablauf, Node-Prüfung ganz grün",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
        "datei": "art/karte3/bauen-lauf.txt",
        "enthaelt": [
-        "Prüfungen grün"
+        "ERGEBNIS: 11 von 11 Prüfungen grün"
        ]
       }
      ]
@@ -42137,7 +42144,7 @@
     {
      "nr": 3,
      "text": "Kurzstand, Wahlen, Lehren, Sperre frei",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
@@ -42147,8 +42154,41 @@
        ]
       }
      ]
+    },
+    {
+     "nr": 4,
+     "text": "K3 als Ganzes (in der Welt: Schicht, sichtbare Stufen, Sprungpunkte, Welttest, Hauptfassung)",
+     "status": "teilweise",
+     "fehlt": "K3b (nächster Lauf); nicht in der Hauptfassung"
     }
-   ]
+   ],
+   "pruefer_vorab": "Zweiter Prüfer K3a (Unteragent, 09.12., 23:3x): 20 Befunde – Abriss nahm zu viel und löschte Baustelle; Klauen auf Baustellen fehlt; ohne Würfel stilles Amt; Ladung hängt am verschwundenen Wagen; Zustand ließ Hof über 200 und doppelte Nummern durch; Prüfsumme unvollständig; Ausgang nicht im Zustand; BU10 zahnlos; 30 Tage ungeprüft; Abstand vom Wagen ungeprüft; Regeln ohne Prüfung; schwache Prüfungen; Würfel wie im Kern; Abstände ohne Wahl; Schmieren senkt statt verhindert; Angebote, die der Kern ablehnt; Hof voll beim Klauen; Bargeld beim nachgeholten Besuch. Behandlung: Bauzettel Abschnitt 7 (alle eingearbeitet oder als Wahl/offen benannt).",
+   "vorab": {
+    "f1": "art/karte3/bauplaetze.json (aus haeuser.json S-Kesselhaus, sonder_gelaende; 7 Plätze, eben ≤ 0,03 m), D.k3w.laeden (genau ein baumarkt L001 ohne Tür, ein amt), daten/fahrzeuge.json Klasse arbeiter, preise.json strafe 500 – gemessen.",
+    "f2": "Annahmen im Bauzettel Abschnitt Annahmen, je geprüft (Rahmen am Tor gegen Stellplatz-Körper: 677,3|1259,6 vs. 677,3|1259,55).",
+    "f3": "Neues System, keine Stelle; Ereignisverlust nach Sprüngen ist eine fremde Ursache (lieferwagen.js + Grenze fundament.js, LM42) – umgangen, nicht behoben, gemeldet.",
+    "f4": "test/k3-bauen.cjs vor dem Kern, Ausgangswert 0 von 11; Gegenproben 53; Werkzeug bauplaetze_daten.py mit P1–P5 und 3 Gegenproben.",
+    "f5": "Kein Bild: K3a ist Node; das Bild aus Sicht der Figur kommt mit K3b (Platzhalter-Körper auf den Bauplätzen, Sprungpunkte).",
+    "f6": "Kleinster Schritt: Kern + Daten-Ergänzung + Handlungen; nicht angefasst: Karte, Generator, Motor, fahren.js, Spieldatei, fremde Kerne."
+   },
+   "gelesen": {
+    "docs/plan/bausystem.md": {
+     "zitat": "Das Amt kann kommen (Strafe, Abriss), außer man schmiert jemanden.",
+     "regel": "Amt-Brief nur bei Schwarzbau (immer), Strafe oder Abriss, Schmieren verhindert (W-K3-6/7)."
+    },
+    "docs/plan/strang-lauf.md": {
+     "zitat": "Prüfung ZUERST mit Ausgangswert und Gegenproben (ein absichtlich falscher Kern muss rot werden)",
+     "regel": "BU1–BU11 vor dem Kern, Ausgangswert 0 von 11, Gegenproben 53."
+    },
+    "docs/plan/mehrspieler.md": {
+     "zitat": "Die ferne Stufe entsteht aus Uhrzeit, Person und festem Zufall und wird nicht übertragen.",
+     "regel": "Amt über K3.wuerfel, nie Math.random; Zustand als JSON mit festen Nummern."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Zweiter Prüfer als Unteragent; 20 Befunde eingearbeitet, Antwort in pruefer_vorab."
+    }
+   }
   },
   {
    "id": "2026-12-09-2349-h2b2",
@@ -42252,6 +42292,36 @@
    },
    "pruefer": "Zweiter Prüfer (Subagent, 10.12., 00:0x): 18 Befunde, behandelt bzw. als offen vermerkt im Bauzettel bauzettel-laden-theke-mh.md Abschnitt „Zweiter Prüfer H2b2“.",
    "ergebnis": "H2b2 fertig auf der Probe (MH_H2): LTW1–LTW9 grün, Gegenproben 6 von 6 rot, Ausgangswert rot. Nicht in der Hauptfassung (Frage 13)."
+  },
+  {
+   "id": "2026-12-10-0019-k3b",
+   "zeit": "2026-12-10 00:19",
+   "eingetragen": "2026-12-10 00:19",
+   "wortlaut": "Geplanter Lauf Strang M (strang-lauf.md 6b): Paket K3b – Bausystem am Kesselhaus in der Welt (mechaniken-plan.md Abschnitt 4, Zeile K3; Fortsetzung von K3a, Auftrag 2026-12-09-2319-k3).",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "bauen",
+   "deutung": "Kern bauen.js an die Welt der Seite hängen (Schicht bau_schicht.js, letztes System nach dem Growhaus), Bauplätze als D.bau einbetten, Zwischenstände und Stufen als Platzhalter-Körper (Kästen) auf den Bauplätzen, Tafel am Bauplatz/Hof, Auswahl im Menü L (Bauteil, Menge), Zustand in der Seite des Menüs, Sprungpunkte „Test: Bauen – …“, Welttest zuerst, Hauptfassung.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Welttest zuerst: test/k3-bauen-welt.cjs mit Ausgangswert auf der Hauptfassung vor K3b und Gegenproben",
+     "status": "offen"
+    },
+    {
+     "nr": 2,
+     "text": "Schicht bau_schicht.js, Einbettung in welt3.py, Körper auf den Bauplätzen, Menü-Auswahl, Seite; Welttest ganz grün, Ladetest",
+     "status": "offen"
+    },
+    {
+     "nr": 3,
+     "text": "Kurzstand, Wahlen, Lehren, Sperre frei",
+     "status": "offen"
+    }
+   ]
   }
  ]
 }

@@ -105,7 +105,7 @@ if (BAU) {
       ok('BU1', J(K.map(k => [k.bauteil, k.stufe, k.mat, k.h])) === J(soll_k), b.id + ' Katalog ' + J(K.map(k => [k.bauteil, k.stufe, k.mat, k.h])) + ' statt ' + J(soll_k));
     }
     // Handlungen am Platz nur dort: an B1 angeboten, an B3 nicht B1
-    an_platz(T, 'B1'); const ang = w.A.angebote().map(a => a.h); ok('BU1', ['bau_katalog', 'bau_anfangen'].every(h => ang.includes(h)), 'an B1 nicht angeboten: ' + J(ang));
+    an_platz(T, 'B1'); const ang = w.A.angebote().map(a => a.h); ok('BU1', ['bau_katalog', 'bau_anfangen'].every(h => ang.includes(h)), 'an B1 nicht angeboten: ' + J(ang)); ok('BU1', !ang.includes('bau_arbeiten'), 'Arbeiten ohne Baustelle angeboten');
     an(T, BP.grundstueck.tor[0] + 200, BP.grundstueck.tor[1]); ok('BU1', !w.A.angebote().some(a => a.h.startsWith('bau_') && a.h !== 'bau_schmieren' && !/kaufen|bestellen|abholen|klauen/.test(a.h)), 'Bau-Handlung 200 m vom Tor angeboten');
     an_platz(T, 'B3'); ok('BU1', w.A.tue('bau_anfangen', 'B1', 'stellplatz').ok === false, 'B1 von B3 aus angefangen');
   });

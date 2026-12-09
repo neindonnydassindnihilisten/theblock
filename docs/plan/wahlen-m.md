@@ -99,3 +99,16 @@
 - **W-K2b-4:** Am Lagerplatz (nur in der Halle, Ebene aus dem Motor) steht rechts oben eine Tafel mit den Töpfen dieses Platzes (Sorte, Anteil in %, feucht/trocken/reif), Samen, Wasser, Presse, Plattenspieler – Papier wie die übrigen Platzhalter. Aus bei offenem Pausenmenü und unter dem Ladeblatt.
 - **W-K2b-5:** Keine sichtbaren Töpfe oder Pflanzen in 3D (Kästen oder Bilder später, Frage).
 - **W-K2b-6:** Sprungpunkte: „Säen und gießen“ (lager_1, Samen + 4 Flaschen), „Ernte, Schoki und Musik“ (lager_2, reife Pflanze, Presse, Plattenspieler), „Einkauf im Baumarkt“ (Tür L001, 200 DM; die Uhr wird nicht gestellt – ist er zu, sagt das Menü [zu]).
+
+## K3a – Bausystem am Kesselhaus (Lauf M 09.12., 23:19; entschieden nach Vorschlag, 09.–11.12., kippbar; Bauzettel `bauzettel-bauen-mh.md` Abschnitt 5)
+- **W-K3-1:** Sieben Bauplätze als Daten-Ergänzung (`art/karte3/bauplaetze.json`): B1 Hof rechts (Stellplatz), B2 Hof links hinter den Stellplätzen (Stellplatz, Lager, Werkstatt), B3 Garten (Anbau, Sitzplatz, Zwinger, Sportecke), B4 Beete (Anbau, Stufe 1 steht), B5 Werkstatt-Haus (Werkstatt, Werkbank steht), B6 zweiter Gartenplatz (Sitzplatz, Zwinger, Sportecke), B7 Gartenrand (Einfriedung).
+- **W-K3-2:** Bauteile und Stufen wie `bausystem.md` 3; Material/Arbeit je Stufe nach Bauzettel 5.2 (z. B. Stellplatz 6 E/4 h → Carport 15/10 → Garage 40/30).
+- **W-K3-3:** Baustoff 10 DM je Einheit; liefern +25 DM, kommt nach 24 Spielstunden; selbst holen ohne Aufpreis, bis 40 je Fahrt; Hof fasst 200. Transporter = Klasse „arbeiter“ + bulli_alt, kipper.
+- **W-K3-4:** Klauen nur am geschlossenen Baumarkt, 10 Einheiten, je Laden einmal in 24 Spielstunden, Ereignis `verdaechtiges_verhalten`; zu Fuß getragen, beim Betreten des Grundstücks auf dem Hof; nicht bei vollem Hof. Klauen auf Baustellen: nicht gebaut (Karte 3 hat keine Baustellen als Ort).
+- **W-K3-5:** Anfangen braucht das ganze Material der Stufe; arbeiten = 2 Spielstunden je Handlung (Sprung wie Schlafen); Baugrube bis 1/3, dann Rohbau.
+- **W-K3-6:** Amt: je fertiger Stufe 30 % Brief (fester Zufall), Besuch 48 h danach; Strafe 500 DM aus dem Bargeld; reicht es nicht, wird die jüngste Stufe abgerissen (eine Baustelle darauf endet, ihr Material liegt wieder auf dem Hof). Das Bargeld zählt zum Zeitpunkt des Schritts, der den Besuch nachholt (auch nach Schlafen).
+- **W-K3-7:** Schmieren 300 DM am offenen Amt an eine Person (`person:amt`), wirkt 30 Spieltage: keine Briefe, angesetzte Besuche abgewendet. Grundlage: Entscheidung 12.11., 2:23 „Das Amt kann kommen (Strafe, Abriss), außer man schmiert jemanden“; `bausystem.md` 4.4 sagt „Schmieren senkt sie“ – hier als ganz gesenkt für 30 Tage gelesen.
+- **W-K3-8:** Nutzen nur als Werte (`nutzen()`), gelesen von späteren Paketen.
+- **W-K3-9:** Die Crew baut später (`R.crew = false`).
+- **W-K3-10:** Ladung gehört zum Wagen; holt man in einem anderen Transporter ab, gilt die alte Ladung als verloren (der alte Wagen kann weg sein).
+- **W-K3-11:** Abstände: 2 m zum Rand des Bauplatzes, Suchkreis der Aktionsschicht 40 m, Hof-Kreis 150 m (entscheidend ist das Grundstück).

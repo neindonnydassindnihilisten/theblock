@@ -16,7 +16,7 @@ Auftrag 2026-12-09-2319-k3 (Lauf M 23:19), Okay „Ja, beide Stränge, 3 Tage“
 - **Aktionsschicht** `aktionen.js` (MH-M K3): Handlungen am Bauplatz (Katalog, anfangen, arbeiten), am Hof (abladen), am Baumarkt (liefern lassen, abholen, klauen), am Amt (schmieren); Lücke „bauen“ entfernt. `gesamt_c.js` (MH-M K3): Bauen nach dem Growhaus als letztes System, nur mit `D.bau`.
 
 ## 2. Was nicht gebaut wird
-Keine Welt (K3b), keine Bilder (fal-Bereich K: 0 von 5), keine weiteren Grundstücke G2–G6 (Reserve R3), kein freies Raster, kein Kaputtgehen/Wegnehmen (bausystem.md 3: erst wenn Crews und Polizei stehen – nur der Zustand trägt die Stufe), keine Crew als Bauende (vorbereitet: `R.crew = false`), keine Wirkung der Nutzen in anderen Kernen (Stellplätze für Autos, Werkstatt umlackieren, Lager größer – M3/M4), keine Namen (nur `[Bauteil n]`, `[Stufe]`), keine Genehmigung (Schwarzbau immer, Entscheidung 2:23).
+Keine Welt (K3b), keine Bilder (fal-Bereich K: 0 von 5), kein Klauen auf Baustellen (Karte 3 hat keine Baustelle als Ort), keine weiteren Grundstücke G2–G6 (Reserve R3), kein freies Raster, kein Kaputtgehen/Wegnehmen (bausystem.md 3: erst wenn Crews und Polizei stehen – nur der Zustand trägt die Stufe), keine Crew als Bauende (vorbereitet: `R.crew = false`), keine Wirkung der Nutzen in anderen Kernen (Stellplätze für Autos, Werkstatt umlackieren, Lager größer – M3/M4), keine Namen (nur `[Bauteil n]`, `[Stufe]`), keine Genehmigung (Schwarzbau immer, Entscheidung 2:23).
 
 ## 3. Verbindungsplan
 | Womit | Wie | Was nie passieren darf |
@@ -51,7 +51,7 @@ BU1 Bauplätze (aus den Daten, belegt B4/B5, Katalog je Platz) · BU2 Material l
 - `docs/plan/mehrspieler.md` Fassung 2 (zehn Regeln) – ganz gelesen; `docs/plan/strang-lauf.md` (09.12.) – ganz gelesen; `docs/plan/pruefer-vorlage.md` – ganz gelesen.
 - `tools/karte3/sonderbauten.py` `kesselhaus()` (Rahmen am Tor, Hof, Stellplätze, Werkstatt, Mauerreste) – Stand 09.12.; `daten/preise.json` (strafe 500).
 
-## Annahmen (vor dem Bau an den Daten geprüft, 09.12., 23:3x)
+## Annahmen (vor dem Bau an den Daten geprüft, 09.12., 23:2x)
 - Karte 3 hat keine Bauplätze (`art/karte3/karte.json` `grundstuecke` sind 3 582 Flurstücke ohne Bauplätze) → Daten-Ergänzung nötig. Geprüft.
 - Das Grundstück des Kesselhauses ist `haeuser.json` `sonder_gelaende.Kesselhaus` (Umriss 24 Punkte, rund 150 × 225 m); Rahmen am Tor aus den Torpfeilern und `fr` der Körper: der Stellplatz bei (s 27–32, q −11,5…−9) ergibt (677,3 | 1259,6), Daten (677,3 | 1259,55). Geprüft.
 - Alle 7 Plätze eben (≤ 0,03 m), frei, im Grundstück: Werkzeug ohne Fehler; drei Gegenproben (Platz in der Zufahrt, im Hallenkörper, vor dem Tor) rot (`art/karte3/bauplaetze-pruefung.txt`). Geprüft.
@@ -65,3 +65,25 @@ BU1 Bauplätze (aus den Daten, belegt B4/B5, Katalog je Platz) · BU2 Material l
 - Amt würfelt mit `Math.random` oder je Lauf anders → BU7 rechnet den Würfel aus fundament.js nach und spielt zwei Welten gleich.
 - Lieferung kommt bei Zeitsprung doppelt oder nie → BU2 mit Sprung über die Frist.
 - Geld entsteht → Summe aller Töpfe vor und nach jedem Ablauf.
+
+## 7. Zweiter Prüfer K3a (Unteragent, 09.12., 23:3x): 20 Befunde
+| # | Befund | Behandlung |
+|---|---|---|
+| 1, 18 | Abriss nahm alle Stufen ab der gebrieften und löschte eine Baustelle samt Material | nur die jüngste Stufe; Baustelle darauf endet, Material zurück auf den Hof (W-K3-6); BU7 Fall „oben mit Baustelle“, 2 Gegenproben |
+| 2 | Klauen auf Baustellen fehlt | nicht gebaut: Karte 3 hat keine Baustelle als Ort (Abschnitt 2, W-K3-4) |
+| 3 | ohne Würfel schweigt das Amt still | Kern wirft beim Bau ohne `K3.wuerfel` |
+| 4 | Ladung hängt am verschwundenen Wagen | neue Abholung im anderen Transporter: alte Ladung verloren (W-K3-10, Zähler `verloren`); BU3, Gegenprobe |
+| 5 | Zustand: Hof über 200 nach Laden, doppelte Amt-Nummern, Lieferung ohne Grenze | geprüft; BU10 mit 21 kaputten Fällen, 2 Gegenproben |
+| 6 | Prüfsumme sieht Schmieren, Sperren, Lieferzeiten, Amt-Fälle, Wagen nicht | `zustand()` erweitert (nicht eigens geprüft – kein Zwei-Welten-Test mit Prüfsumme in K3a) |
+| 7 | Ausgang der Ereignisse geht beim Speichern verloren | `aus` im Zustand |
+| 8, 9 | BU10 kaputte Fälle zahnlos/zu wenige | Fälle aus dem ganzen Zustand, je ein Feld falsch; eigener Zustand muss angenommen werden |
+| 10 | „nach 30 Tagen wieder“ ungeprüft | BU8: Besuch kurz vor dem Ende abgewendet, danach Strafe; Gegenprobe „ohne Ende“ |
+| 11 | Abstand vom Wagen ungeprüft | BU3: Wagen am Laden/Figur weg und umgekehrt über die Aktionsschicht |
+| 12 | Regeln ohne Prüfung | Hofgrenze beim Abladen, Geklautes im Auto, `bau_fertig`, Abriss oben, unterwegs, Material beim Abriss: geprüft (BU3, BU4, BU6, BU7, BU11) |
+| 13 | schwache Prüfungen (nur `!ok`) | auf den Grund geschärft; tote Variablen entfernt |
+| 14 | BU7 rechnet den Würfel wie der Kern | bewusst: der Würfel ist die Quelle (fundament.js), die Prüfung zählt selbst; Wahrscheinlichkeit selbst nicht statistisch gemessen (12 Würfe) – offen |
+| 15 | Abstände ohne Wahl | W-K3-11 |
+| 16 | Schmieren „senkt“ laut bausystem.md 4.4 | Entscheidung 2:23 „außer man schmiert“ geht vor; W-K3-7 nennt beide |
+| 17 | Angebote, die der Kern ablehnt | `angebot()`/`platz_fuer()` als `frage`; BU2/BU6 messen Angebot und Nicht-Angebot; 3 Gegenproben (LM44) |
+| 19 | Klauen bei vollem Hof | `hof_voll`; BU4, Gegenprobe |
+| 20 | Bargeld beim nachgeholten Besuch | W-K3-6 nennt es; nicht eigens geprüft |
