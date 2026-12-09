@@ -3,9 +3,9 @@ KP6 Streuung 3.00 7.00 1.00
 Gegenprobe fenster: rot KP2 – schlägt an
 KP1 Schaden je Glied 8 9.2 10.4 11.6 12.8 8
 KP6 Streuung 3.00 7.00 1.00
-Gegenprobe zonen: rot KP6 – SCHLÄGT NICHT AN
+Gegenprobe zonen: rot KP1, KP6 – schlägt an
 KP1 Schaden je Glied 8 9.2 10.4 17.4 19.2 8
 KP6 Streuung 3.00 7.00 1.00
 Gegenprobe wand: rot KP6, KP7 – schlägt an
-GEGENPROBE: 2 von 3 schlagen an
-rc=1
+GEGENPROBE: 3 von 3 schlagen an
+rc=0

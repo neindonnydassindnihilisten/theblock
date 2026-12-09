@@ -1,0 +1,8 @@
+W5 Bildabweichung 0.000
+W1 ROT  Sprungpunkt fehlt: Test: Kampf
+W2 –
+W3 –
+W4 –
+W5 ok
+W6 ok
+rc=1

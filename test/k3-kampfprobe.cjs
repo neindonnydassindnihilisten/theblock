@@ -43,7 +43,7 @@ function pruefe(variante) {
     console.log('KP1 Schaden je Glied', sch.join(' '));
     ok('KP1', sch.slice(0, 5).every((d, i) => d > 0 && (i === 0 || d > sch[i - 1])), 'Kette steigt nicht: ' + sch.join(' '));
     ok('KP1', Math.abs(sch[0] - F8) < 1e-6 && Math.abs(sch[5] - F8) < 1e-6, 'Glied 1 und 6 sollen Faust ' + F8 + ' sein: ' + sch[0] + ', ' + sch[5]);
-    ok('KP1', Math.abs(sch[3] / sch[2] - (1 + 3 * K.R.kette_plus) * K.R.zone.kopf.nah / (1 + 2 * K.R.kette_plus)) < 1e-6, 'Glied 4 trifft nicht den Kopf (Faktor ' + (sch[3] / sch[2]).toFixed(3) + ')');
+    ok('KP1', Math.abs(sch[3] / sch[2] - (1 + 3 * P.REGELN.kette_plus) * P.REGELN.zone.kopf.nah / (1 + 2 * P.REGELN.kette_plus)) < 1e-6, 'Glied 4 trifft nicht den Kopf (Faktor ' + (sch[3] / sch[2]).toFixed(3) + ')');
     const { K: K2 } = mach(); const g2 = K2.setze('schlaeger', 0, 1.0); K2.leicht(); lauf(K2, 0.36); K2.leicht(); lauf(K2, 1.2); const l0 = g2.leben; K2.leicht(); lauf(K2, 0.36);
     ok('KP1', Math.abs(l0 - g2.leben - F8) < 1e-6, 'nach 1,2 s Pause beginnt die Kette nicht neu: ' + (l0 - g2.leben)); }
   // KP2

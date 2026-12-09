@@ -1,0 +1,11 @@
+W1 {"aktiv":true,"n":3,"arten":"schlaeger,blocker,schuetze","flaeche":true}
+W4 {"kisten":[[true,true],[true,true],[true,true]],"auto":true}
+W3 {"kv":[2.4,0.55,1.6],"ziel":{"abst":1.2500025072844183,"zielt":true,"blick":0,"waffe":"pistole"},"sch":{"s":1,"e":1},"kn":[2.4,0.55,1.6]}
+W5 Bildabweichung 0.000
+W1 ok
+W2 ok
+W3 ok
+W4 ok
+W5 ok
+W6 ok
+rc=0
