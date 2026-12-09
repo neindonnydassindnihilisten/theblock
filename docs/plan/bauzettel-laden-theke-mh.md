@@ -1,0 +1,43 @@
+# Bauzettel H2b – „richtige Stores“: Verkäufer, Waren an der Wand, zeigen, Zettel, kaufen (Strang H, Lauf 16)
+
+Auftrag 2026-12-09-2250-h2b (Okay „Ja, beide Stränge, 3 Tage“, 09.12., 00:00; Plan `mechaniken-plan.md` Strang H, Paket H2). Teil von H2: H2a (Räume, Tresen, Lager) steht bis auf Frage 13 und bleibt hinter `MH_H2`; H2b baut darauf und bleibt ebenfalls hinter `MH_H2`.
+
+**Teilung (strang-lauf.md 6b „zu groß → teilen“):**
+- **H2b1 (dieser Lauf):** Kern `src/k3/laden_theke.js` und Prüfung `test/k3-laden-theke.cjs` in Node auf denselben Daten wie das Spiel (Erzeuger `innen_gen.js` mit `innen_laden.js`, `art/karte3/wirtschaft.json`, `daten/wirtschaft.json`, `geld-orte.json`).
+- **H2b2 (nächster Lauf):** Schicht in der Welt (Verkäufer als Figur hinter dem Tresen, Waren als Platzhalter an der Wand, Hand zeigt, Zettel als Blatt, Kaufen mit der Aktionstaste), Welttest, Sprungpunkt „Test: Laden kaufen“.
+- **H2b3:** weitere Kerne als Besitzer ihrer Waren (Kleidung über `polizei2.js`, Verband und Essen über `leben.js`, Werkzeug über `inventar.js`, Gitarre über `kleinkram.js`).
+
+## Quellen
+- Entscheidung 09.12., 00:42 (`geplant-nicht-im-plan.md` Abschnitt 9, Stand 09.12.): „Läden: richtige Stores wie früher (Verkäufer hinter der Theke, Waren an der Wand, mit der Hand zeigen, Zettel mit Bild, Werten, Kaufen)“.
+- `erfahrungen.md` Zeile 103 (Stand 13.11., Ideen-Durchgang): „Verkäufer hinter der Theke, die Waren hängen an der Wand hinter ihm (Nagel, Preisschild am Faden), man zeigt mit der eigenen Hand darauf; Zettel mit Bild, Text, Werten und Kaufen. Waren einzeln ansehen.“
+- `mechaniken-plan.md` Strang H, H2 (Stand 09.12.): „Verkäufer hinter der Theke, Waren an der Wand, mit der Hand zeigen, Zettel mit Bild, Werten, Kaufen“; Grenzen Abschnitt 5 und 4a (keine Bilder ohne Stilprüfung, keine Namen).
+- `bauzettel-haeuser-innen-mh.md` Abschnitt H2 (Stand Lauf 15): Plätze `kunde`, `verkaeufer`, `kasse`, Möbel `tresen`, `regal` (theke: „Waren an der Wand, H2b füllt es“).
+- `wirtschaft.js` `spieler_kauft(L, name)` (A10a, Stand 29.11.): der Spieler kauft wie ein Bewohner, Preis nach Lager, Geld über `geld.js` (`bezahle`), „Offen und Nähe prüft der Kern, der kauft“.
+- `sucht.js` `kaufe(laden)` (Stand Ausbau): Zigaretten gehören der Sucht (Kippen zählen), Kauf über die Wirtschaft.
+- Regel „Geld nur über geld.js“ (`strang-lauf.md` 7), Maßstab „Es muss nicht so deep sein, es ist immer noch ein GTA ähnliche Spiel“.
+
+## Annahmen (vor dem Bau an den Daten geprüft)
+1. Jeder Laden mit Raum hat `kunde`, `verkaeufer` und (außer halle) genau einen Tresen mit `laden = id` – geprüft: HL3/HL4 grün über alle 448 Läden (`hl-lauf15.txt`); Beispiel 107237/L207: Tresen 1151,4–1152 × 1025,4–1027, Regal 1150,1–1150,5 dahinter.
+2. Die Waren eines Ladens stehen in `daten/wirtschaft.json` `arten[art].waren` (0–3 je Art, z. B. fleischer „Aufschnitt 100 g“, „Bockwurst“; kiosk 3) – geprüft, Liste aller Arten im Lauf ausgegeben; Arten ohne Waren (bank, friseur, post …) bekommen keine Warenwand.
+3. Läden-IDs von Erzeuger und Wirtschaft sind dieselben (`L207`) – geprüft an 107237.
+4. Blickrichtung wie `kampfprobe.js`: Richtung `[sin b, cos b]` in (x, y) der Karte; Höhe y des Erzeugers = Boden des Geschosses (L207: 4,8).
+5. `sucht.js` misst die Nähe zu Tür oder Mitte (8 m); vom Kundenplatz aus ist das in kleinen Läden erfüllt – wird von HT5 für jeden Laden mit Zigaretten gemessen, nicht angenommen.
+
+## Regeln (Wahlen WH74–WH80, entschieden nach Vorschlag, 09.–11.12., kippbar)
+- **WH74 Warenwand:** theke mit Regal → Vorderseite des Regals (Seite des Verkäufers); sonst die Wand hinter dem Verkäufer (Strahl vom Verkäufer weg vom Kunden auf 1,5 m Höhe, höchstens 3 m); ohne Wand dort → Auslage auf dem Tresen.
+- **WH75 Haken:** je Ware ein Haken, 0,5 m Abstand längs der Wand, mittig um die Linie Kunde–Verkäufer, Höhe 1,6 m über Boden (zweite Reihe 1,2 m, wenn die Breite nicht reicht); 0,05 m vor der Wand; nur wo Verkäufer und Kunde ihn sehen.
+- **WH76 Zeigen:** die Figur steht im Verkaufsraum auf der Seite des Kunden; gezeigt wird der Haken mit dem kleinsten Winkel zur Blickrichtung, höchstens 12°, höchstens 8 m, Sicht frei (Augenhöhe 1,6 m).
+- **WH77 Zettel:** Bild (Schlüssel `ware:<art>:<nr>`, Platzhalter, kein fal-Bild), Text = Warenbezeichnung aus den Daten (Gattung, kein Name), Werte: Preis jetzt, Grundpreis 1996, Lager (da / knapp / leer), Besitzer-Kern.
+- **WH78 Kaufen:** nur mit offenem Zettel, Figur im Verkaufsraum auf der Kundenseite, Laden offen. Waren mit eigenem Kern (Zigaretten → `sucht.js`) über diesen Kern, sonst `wirtschaft.spieler_kauft`. Der Laden-Kern bucht nie selbst.
+- **WH79 Verkäufer:** da, solange der Laden offen ist; steht am Verkäuferplatz, blickt zur Figur, beim Zeigen zum Haken, nach dem Kauf 1 s „reicht“.
+- **WH80 Ohne Store:** Vorlage halle (kein Tresen) und Waren mit einem Besitzer-Kern, der noch nicht angeschlossen ist (Kleidungsstück → `polizei2.js`, H2b3), hängen nicht an der Wand – Kauf dort wie bisher über die Aktionsschicht.
+
+## Was nicht
+Keine Welt-Schicht (H2b2), keine Bilder, keine Namen, keine Änderung an Karte, Generator, `aktionen.js`, `wirtschaft.js`, `sucht.js`, `innen_gen.js`, `innen_laden.js`; nichts in der Hauptfassung.
+
+## Prüfung zuerst (`test/k3-laden-theke.cjs`)
+HT0 Zählung · HT1 jede Wand-Ware hat einen Haken · HT2 Lage der Haken (Verkäuferseite, im Verkaufsraum, 1,0–2,0 m hoch, ≥ 0,35 m Abstand, ≤ 0,15 m vor einer Sperre) · HT3 Sicht vom Kundenplatz frei · HT4 Zeigen (genau gezielt → diese Ware; 30° daneben → nichts; Verkäuferseite → nein) · HT5 Kaufen (Geld genau Preis von Bargeld in die Kasse, Lager −1; ohne Zettel, zu, kein Geld, leer → nein, nichts bewegt; Zigaretten über die Sucht) · HT6 Verkäufer (offen da und blickt zur Figur, zu weg, zeigt zum Haken) · HT7 fest (zweimal gleich, Zustand als JSON zurück).
+Gegenproben (`--mut`): hakenvorn, ohnewand, zeigweit, kaufzu, kaufdoppelt, verkaeuferstarr, ohnesucht – jede muss ihre Regel rot machen.
+
+## Woran fertig (H2b1)
+HT0–HT7 grün über alle Läden mit Warenwand, Ausgangswert rot, Gegenproben rot; zweiter Prüfer; Kurzstand.
