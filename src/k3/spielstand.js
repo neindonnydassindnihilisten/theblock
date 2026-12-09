@@ -74,7 +74,8 @@
       if (T.Ku && T.Ku.runde) return this._nein('laeuft_kurier');
       if (T.Fm && T.Fm.eigen) return this._nein('laeuft_stand');
       if (T.Be && T.Be.lauf) return this._nein('laeuft_ueberfall');
-      if (!o.entwickler && !this._wohnung()) return this._nein('keine_wohnung');
+      // MH-M K1 (Strang M, 09.12.2026, Auftrag 2026-12-09-1619-k1): drinnen im Kesselhaus (Basis, basis.js) gilt wie die eigene Wohnung
+      if (!o.entwickler && !this._wohnung() && !(T.Ba && T.Ba.drin())) return this._nein('keine_wohnung');
       return { ok: true };
     }
     speichere(o = {}) {

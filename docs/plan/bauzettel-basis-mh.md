@@ -14,7 +14,8 @@ Auftrag 2026-12-09-1619-k1 (geplanter Lauf Strang M, Okay „Ja, beide Stränge,
   - **Geführter Einstieg** (Gegencheck 09.12.): vier Schritte `kesselhaus` → `geld` (erstes eigenes Bargeld > 0 nach der Ankunft) → `einkauf` (erster Kauf: Ereignis eines Kaufs der Figur oder Bargeld weniger in einem Laden) → `auto` (erstes Mal in einem Auto) – je Schritt ein kurzer Hinweis `[Hinweis …]`, ohne Sperre (freie Wahl bleibt).
   - `zustand_lies()`/`zustand_schreibe(d)` (JSON; für die Seite des Menüs wie U3c, Einbau K1b), `zustand()` für die Prüfsumme, `pruefe()`.
 - **Aktionsschicht** (`src/k3/aktionen.js`, Block MH-M K1): Orte `kh_bett`, `kh_schrank`, `kh_lager` aus dem Kern; Handlungen „Schlafen“, „Speichern (Kesselhaus)“, „Kleidung wechseln“, „Waffe ins Lager“/„Waffe aus dem Lager“, „Ware ins Lager“/„Ware aus dem Lager“. Die Lücke „K1 Basis“ der Liste entfällt.
-- **gesamt_c.js** (MH-M K1): `T.Ba = new Basis(...)`, wenn Kern und Raum da sind.
+- **Spielstand** (`src/k3/spielstand.js`, MH-M K1): drinnen im Kesselhaus gilt wie die eigene Wohnung (`kann`).
+- Anhängen an die Welt (`T.Ba`, Seite und `gesamt_c.js`) erst in **K1b**: ein neues System ändert die Prüfsumme der Welt, Node und Seite müssen es gleichzeitig bekommen (Gleichlauf F58).
 
 ## 2. Was nicht gebaut wird
 Kein Knast als Ort (Reserve R5), keine Anwalts-Szene (Story, Design), keine Bilder, keine Möbel- oder Raumänderung (K4), kein Garten, keine Garage/Stellplätze (K3), kein Growhaus (K2), keine Heilung im Schlaf (Frage). Karte, Generator, Motor, fahren.js unverändert. K1a ändert die Spieldatei nicht.

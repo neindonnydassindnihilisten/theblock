@@ -130,6 +130,14 @@
    "art": "Platzhalter",
    "anzahl": 3,
    "paket": "U3c"
+  },
+  {
+   "datei": "src/k3/basis.js",
+   "wo": "TEXT: Ladebilder des Anfangs (Knast, Anwalt, Schlüssel) und Hinweise des Einstiegs (Kesselhaus, Geld, Einkauf, Auto)",
+   "art": "Sprüche/Hinweise (Platzhalter in eckigen Klammern)",
+   "anzahl": 8,
+   "strang": "M",
+   "paket": "K1a"
   }
  ]
 }

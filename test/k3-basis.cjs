@@ -225,15 +225,15 @@ if (B) {
     const z = T.Ba.zustand_lies(), s = J(z), Z = JSON.parse(s);
     const w2 = welt(); const r = w2.T.Ba.zustand_schreibe(Z); ok('BA9', r && r.ok, 'Zustand schreiben abgelehnt: ' + J(r));
     ok('BA9', J(w2.T.Ba.zustand_lies()) === s, 'Zustand nach Schreiben/Lesen anders: ' + J(w2.T.Ba.zustand_lies()) + ' Soll ' + s);
-    ok('BA9', w2.T.Ba.lager().waffen.includes('pistole') && w2.T.Ba.lager().ware[so] === 4 && w2.T.Ba.anfang === 'unterwegs', 'Inhalt nach dem Schreiben falsch: ' + J(w2.T.Ba.lager()) + ' ' + w2.T.Ba.anfang);
+    ok('BA9', w2.T.Ba.lager().waffen.includes('pistole') && w2.T.Ba.lager().ware[so] === 4 && w2.T.Ba.anfang === 'angekommen' && Z.anfang === 'angekommen', 'Inhalt nach dem Schreiben falsch: ' + J(w2.T.Ba.lager()) + ' ' + w2.T.Ba.anfang);
     // kaputte Stände: nichts geändert
     const vorher = J(w2.T.Ba.zustand_lies());
     for (const k of [null, 5, { anfang: 'mond' }, Object.assign({}, Z, { lager: { waffen: ['laserschwert'], ware: {} } }), Object.assign({}, Z, { lager: { waffen: [], ware: { [so]: -1 } } }), Object.assign({}, Z, { kleider: [3] })]) {
       let rr = null; try { rr = w2.T.Ba.zustand_schreibe(k); } catch (e) { rr = { wirft: String(e).slice(0, 80) }; }
       ok('BA9', rr && rr.ok === false && J(w2.T.Ba.zustand_lies()) === vorher, 'kaputter Stand ' + J(k).slice(0, 80) + ' → ' + J(rr));
     }
-    // Prüfsumme: zustand() gleich in zwei gleichen Welten
-    ok('BA9', J(T.Ba.zustand()) === J(w2.T.Ba.zustand()), 'zustand() verschieden: ' + J(T.Ba.zustand()) + ' / ' + J(w2.T.Ba.zustand()));
+    // Prüfsumme: der übertragbare Teil von zustand() (ohne Zähler der Handlungen) gleich
+    ok('BA9', J(T.Ba.zustand().slice(0, 6)) === J(w2.T.Ba.zustand().slice(0, 6)), 'zustand() verschieden: ' + J(T.Ba.zustand()) + ' / ' + J(w2.T.Ba.zustand()));
     ok('BA9', J(T.Ba.pruefe()) === J(w2.T.Ba.pruefe()) && Object.values(T.Ba.pruefe()).every(v => v === 0), 'pruefe(): ' + J(T.Ba.pruefe()));
     log('BA9 Zustand ' + s.length + ' Zeichen hin und zurück gleich; 6 kaputte Stände abgelehnt');
   });
@@ -241,6 +241,7 @@ if (B) {
 
 // ---------- Ergebnis ----------
 let n = 0; for (const p of PRUEF) { const f = (E[p] || []); if (B && f.length === 0 && E[p]) n++; console.log((f.length || !E[p] ? '✗ ' : '✓ ') + p + (f.length ? ': ' + f.slice(0, 4).join(' | ') : !E[p] ? ': nicht geprüft' : '')); }
+console.log('ROT: ' + PRUEF.filter(p => !(E[p] && E[p].length === 0)).join(' '));
 const zeile = 'ERGEBNIS: ' + n + ' von ' + PRUEF.length + ' Prüfungen grün';
 console.log(zeile); beleg.push(zeile);
 if (process.env.BASIS_BELEG) fs.writeFileSync(process.env.BASIS_BELEG, beleg.join('\n') + '\n' + PRUEF.map(p => p + ': ' + ((E[p] || ['nicht geprüft']).length ? (E[p] || ['nicht geprüft']).slice(0, 3).join(' | ') : 'ok')).join('\n') + '\n');
