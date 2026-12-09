@@ -1965,3 +1965,8 @@ Offen waren `erfahrungen.md` 9, 14, 15, 16, 17, 18 (3, 6, 7, 8, 10, 11, 12 hatte
 - Wortlaut: „Klar, wir haben keine Begrenzungen, da es uns ja um ein PC spiel geht. Für mich ist grundsätzlich nichts in Stein gemeiselt, vor allem wenn es Möglichkeiten gibt für mehr Qualität zu sorgen.“
 - **Grundsatz:** Keine Festlegung ist in Stein gemeißelt, wenn ein anderer Weg mehr Qualität bringt. Solche Änderungen werden vorgeschlagen und begründet; entschieden wird weiter mit dem Projektinhaber.
 - **Spieldatei:** darf „HTML plus Bildordner“ oder mehrere Dateien sein (ersetzt „eine HTML-Datei je Bau“ aus CLAUDE.md 1, sobald es gebraucht wird; CLAUDE.md wird beim nächsten Bau mit Okay nachgezogen). Lieferung an den Projektinhaber dann als Ordner (bisher „keine ZIP, nur die Spieldatei“ – wie geliefert wird, bei der ersten solchen Fassung fragen).
+
+## 09.12.2026, 01:18 – Autos aus allen Richtungen; Fehler Auto-Bild beim Einsteigen
+- Wortlaut: „Werden unterschiedliche Autos usw. auch gebaut? Und dass sie auch richtig aussehen, aus allen perspektiven? Grade verschwinden die gezeichneten Autotexturen wenn man sich in ein auto setzt“
+- Paket **M18 Fahrzeugvielfalt** nach M17 (erfundene Ost-/West-Modelle, alle Ansichten, Dienstwagen für M17).
+- Fehler: Ursache bis zur Zeile in `mechaniken-plan.md` Abschnitt 6; Behebung wartet auf Okay.
