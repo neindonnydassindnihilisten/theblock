@@ -10,6 +10,7 @@
   if (!k || !k.W || !window.K3 || !window.K3.Aktionen3) { window.__aktionen = () => null; return; }
   const GEGEN = new URLSearchParams(location.search).get('aktionenGegenprobe') || '';
   const GEGEN_BA = new URLSearchParams(location.search).get('basisGegenprobe') || '';   // MH-M K1b: nur für test/k3-basis-welt.cjs
+  const GEGEN_GH = new URLSearchParams(location.search).get('growhausGegenprobe') || '';   // MH-M K2b: nur für test/k3-growhaus-welt.cjs
   const teil = n => { const f = window['__' + n]; return typeof f === 'function' ? f() : null; };
   const W = k.W, A_ = teil('ausbauA') || {}, a = (n, f) => (A_[n] ? A_[n][f] : null);
   const ge = teil('geld'), wi = teil('wirtschaft'), be = teil('betriebe'), lw = teil('lieferwagen'), nn = teil('npc'), n2 = teil('npc2'), pz = teil('polizei'), p2 = teil('polizei2'),
@@ -78,6 +79,12 @@
     kh_ware_holen: () => { if (!T.Wa || !T.Ba) return []; const L = T.Ba.lager().ware, frei = Math.max(0, T.Wa.R.tasche_max - T.Wa.in_tasche());
       return Object.keys(L).filter(() => frei > 0).flatMap(s => { const m = Math.min(L[s], frei); return [...new Set([1, Math.min(10, m), m])].map(n => ({ t: n + ' × [' + s + ']' + (n === L[s] ? ' (alles)' : ''), arg: { sorte: s, n } })); }); },
     /* MH-M K1b Ende */
+    /* MH-M K2b Anfang (Auftrag 2026-12-09-2217-k2b, Bauzettel bauzettel-growhaus-mh.md Abschnitt 7): Auswahl im Growhaus – Sorten und Mengen aus dem Kern (Gh), W-K2b-2 */
+    gh_saeen: () => (T.Gh && GEGEN_GH !== 'varianten' ? Object.keys(T.Gh.samen).filter(s => T.Gh.samen[s] > 0).map(s => ({ t: T.Gh.S[s].name + ' (' + T.Gh.samen[s] + ' Samen)', arg: s })) : []),
+    gh_wasser_kaufen: () => { if (!T.Gh) return []; const frei = T.Gh.R.wasser_max - T.Gh.wasser, L = GEGEN_GH === 'wasser' ? [1, 6, 12] : [1, Math.min(6, frei), frei];
+      return [...new Set(L)].filter(n => n >= 1).map(n => ({ t: n + ' × [Flasche] ' + dm(n * T.Gh.R.wasser_pf) + (n === frei ? ' (bis voll)' : ''), arg: n })); },
+    gh_samen_kaufen: () => (T.Gh ? Object.keys(T.Gh.S).flatMap(s => [1, 5].map(n => ({ t: n + ' × ' + T.Gh.S[s].name + ' ' + dm(n * T.Gh.R.samen_pf), arg: { sorte: s, n } }))) : []),
+    /* MH-M K2b Ende */
   };
   // MH-M U1b Anfang (Strang M, Auftrag 2026-12-09-1019-u1b, Bauzettel docs/plan/bauzettel-betrag-mh.md; Wunsch 09.12., 09:41: „simples Menü zum anpassen wäre gut“)
   // Die sechs Geld-Handlungen haben statt fester Beträge EINE Variante „Betrag wählen …“ mit Grenzen; die Betragszeile zeichnet betrag_schicht.js im Menü L.

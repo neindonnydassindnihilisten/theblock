@@ -1,0 +1,14 @@
+=== Welttest Growhaus (test/k3-growhaus-welt.cjs) · vorher.html · sha1 883985d24dec · 2026-12-09T21:22:11.655Z ===
+GW0 Growhaus false · Basis true · Systeme (letzte 3) ["rennen","leben","basis"] · Fehler 0
+ABBRUCH Error: ohne Growhaus-Kern nichts weiter zu messen
+    at /home/user/theblock/test/k3-growhaus-welt.cjs:70:23
+  ✗ GW0 – kein T.Gh in der Welt der Aktionsschicht · Growhaus nicht letztes System nach der Basis: ["rennen","leben","basis"]
+  ✗ GW1 – nicht geprüft
+  ✗ GW2 – nicht geprüft
+  ✗ GW3 – nicht geprüft
+  ✗ GW4 – nicht geprüft
+  ✗ GW5 – nicht geprüft
+  ✗ GW6 – nicht geprüft
+  ✗ GW7 – nicht geprüft
+ERGEBNIS: 0 von 8 Prüfungen grün
+EXIT 1

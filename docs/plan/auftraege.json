@@ -41904,6 +41904,70 @@
    },
    "pruefer": "Zweiter Prüfer (Subagent, 09.12., 21:3x): 7 Befunde – 1 eingesperrte Körper (echt, WH73), 2 Sprungpunkt-Text, 3 Prüflücke Weg nach draußen (HZ1), 4 Halle nur durchs Tor im Laden (bleibt, Kartendatum), 5 HL16 maß Trennung nicht (Fassung 8), 6 HLW6 konnte nicht rot werden (Lauf zum Ziel), 7 Randfälle (behoben). Wortlaut gekürzt im Bauzettel.",
    "ergebnis": "H2a Rest Teil 5: Fragen 11 und 12 nach Vorschlag (WH70–WH73), alles grün außer HL7 102292 (Frage 13); 187 Körper anders, keiner neu rot; 0 Körper eingesperrt; Welt grün auf der Probe; Hauptfassung unverändert (MH_H2 aus)."
+  },
+  {
+   "id": "2026-12-09-2217-k2b",
+   "zeit": "2026-12-09 22:17",
+   "eingetragen": "2026-12-09 22:30",
+   "wortlaut": "Geplanter Lauf Strang M (strang-lauf.md 6b): Paket K2b – Growhaus in der Welt (mechaniken-plan.md Abschnitt 4, Zeile K2; woran fertig: „eine Ernte von Samen bis Verkauf spielbar; Test“).",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "growhaus",
+   "deutung": "Growhaus-Kern (K2a) an die Welt der Spieldatei hängen: eigene Schicht growhaus_schicht.js (nach der Basis), Auswahl im Menü L (Sorte beim Säen, Menge beim Wasser, Samen), kleine Tafel der Töpfe am Lagerplatz, Zustand in der Seite des Menüs (gh), Sprungpunkte „Test: Growhaus – …“, Welttest zuerst mit Ausgangswert, Hauptfassung mit Ladetest.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Welttest zuerst: test/k3-growhaus-welt.cjs mit Ausgangswert auf der Hauptfassung vor K2b und Gegenproben",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/growhaus-welt-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 0 von"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/growhaus-welt-gegenproben.txt",
+       "enthaelt": [
+        "wie erwartet"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Growhaus in der Hauptfassung: Welttest grün, Ladetest grün",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/growhaus-welt.txt",
+       "enthaelt": [
+        "Prüfungen grün"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Kurzstand, Wahlen, Lehren, Sperre frei",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-m.md",
+       "enthaelt": [
+        "K2b"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

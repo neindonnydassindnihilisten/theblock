@@ -25,6 +25,9 @@
   // MH-M K1b: Basis (basis_schicht.js vor dieser Schicht)
   const BGEGEN = new URLSearchParams(location.search).get('basisGegenprobe') || '';
   const baK = () => (window.__basis ? window.__basis() : null), baZ = () => { const B = baK(); return B && BGEGEN !== 'seite' ? B.zustand_lies() : undefined; };
+  // MH-M K2b: Growhaus (growhaus_schicht.js vor dieser Schicht)
+  const GGEGEN = new URLSearchParams(location.search).get('growhausGegenprobe') || '';
+  const ghK = () => (window.__growhaus ? window.__growhaus() : null), ghZ = () => { const G = ghK(); return G && GGEGEN !== 'seite' ? G.zustand_lies() : undefined; };
   const basisNeu = () => { if (window.__basisNeu) window.__basisNeu(); else window.__basisNeuWunsch = true; };
   // frisch wie der Spielstand es sieht (Runde 0 und kein Besitz; zweiter Prüfer U1, Befund 5)
   const frisch = () => (Sp && typeof Sp._frisch === 'function' ? Sp._frisch() : (W.runde || 0) === 0);
@@ -57,7 +60,7 @@
     const r = M3.seite_neu(buch, stand, { echt: jetzt(), bar_pf: bar ? bar.s + bar.w : null, ruf: stand.teile && stand.teile.aufstieg ? stand.teile.aufstieg.ruf : null,
       wohnung: (stand.teile && stand.teile.immobilien && stand.teile.immobilien.wohnungen.map(w => w.id).join(', ')) || null, entw: !!(o && o.entwickler),
       stat: St && stT() && GEGEN !== 'stat_seite' ? St.grundstock(stT(), statBasis) : undefined,
-      ba: baZ() });   // MH-M U3c: Grundstock der Taten in die Seite; MH-M K1b: Zustand der Basis in die Seite   // MH-M U3c: Grundstock der Taten in die Seite
+      ba: baZ(), gh: ghZ() });   /* MH-M K2b: Zustand des Growhauses in die Seite */   // MH-M U3c: Grundstock der Taten in die Seite; MH-M K1b: Zustand der Basis in die Seite   // MH-M U3c: Grundstock der Taten in die Seite
     if (!buchSchreiben(r.buch)) { if (m.zustand === 'spiel') fuehre(m.zurueck()); else zeichne(); return; }
     m.zeige_seite(r.nr); oeffne();
   }
@@ -72,6 +75,10 @@
     Sp.lade = S => { const r = origB(S); const Ba = baK(); if (r && r.ok && S && Ba) { const se = buch.seiten.filter(q => q.t === S.t && q.ort && S.ort && q.ort.x === S.ort.x && q.ort.y === S.ort.y).pop();
       const z = se && se.ba ? Ba.zustand_schreibe(se.ba) : null; if (!z || !z.ok) Ba.zustand_schreibe({ anfang: null, einstieg: { aktiv: false, erledigt: [] }, lager: { waffen: [], ware: {}, mun: {} }, kleider: [] });
       if (window.__basisSchicht) window.__basisSchicht.nachLaden(); } return r; };
+    // MH-M K2b: ebenso das Growhaus – aus der Seite, sonst frisch (Anfangstöpfe)
+    const origG = Sp.lade.bind(Sp);
+    Sp.lade = S => { const r = origG(S); const Gh = ghK(); if (r && r.ok && S && Gh) { const se = buch.seiten.filter(q => q.t === S.t && q.ort && S.ort && q.ort.x === S.ort.x && q.ort.y === S.ort.y).pop();
+      const z = se && se.gh ? Gh.zustand_schreibe(se.gh) : null; if ((!z || !z.ok) && window.__growhausSchicht) Gh.zustand_schreibe(window.__growhausSchicht.neu()); } return r; };
   }
   // MH-M K1b Ende
   if (Sp && typeof Sp.speichere === 'function') {

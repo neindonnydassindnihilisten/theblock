@@ -2262,6 +2262,28 @@ if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1' and D.get('i
                  'ein Hinweis – erstes Geld, erster Einkauf, erstes Auto (ohne Sperre, frei spielbar).', fehlt=_KF))
         for _i, _o in enumerate(_kn): D['orte'].insert(1 + _i, _o)
 # MH-M K1b Ende
+# MH-M K2b Anfang (Strang M, Auftrag 2026-12-09-2217-k2b, Bauzettel docs/plan/bauzettel-growhaus-mh.md Abschnitt 7): Sprungpunkte „Test: Growhaus – …“ an zwei Lagerplätzen
+# der Halle (Stellflächen aus D['innen'], wie K1b) und vor der Tür des Baumarkts (D['k3w']['laeden'], Art baumarkt); was der Sprung mitbringt, legt growhaus_schicht.js dazu
+if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1' and D.get('innen') and '_KR' in globals() and _KR:
+    _GS = ('Growhaus im Kesselhaus nach Weed Firm (Paket K2; Entscheidungen „Immobilien und Geld“: Growhaus zuerst; geplant-nicht-im-plan.md 1 und 9). An den Lagerplätzen der Halle stehen Töpfe '
+           '(2 von Anfang an, bis 4 je Platz): säen (Samen beim Hehler), gießen (Wasserflaschen aus Getränkeladen oder Supermarkt; hält 12 Spielstunden feucht, 24 Stunden trocken = verwelkt), warten '
+           '(1 Spielstunde = 2 echte Minuten, ein Tag 48 Minuten; Schlafen am Bett spult 8 Stunden vor), ernten in die Tasche, Schoki pressen (2 → 3), verkaufen an Leute auf der Straße („Ticken“) oder selbst rauchen. '
+           'Plattenspieler (Elektroladen) mit gefundenem Tonträger: alles wächst 1,25-mal so schnell. Rechts oben steht am Lagerplatz eine Tafel mit den Töpfen. Alles über Taste L (Menü der Handlungen). ')
+    _GF = 'Töpfe, Pflanzen, Presse und Plattenspieler sind nicht zu sehen (nur Tafel und Menü); Sorten, Texte und Ware sind Platzhalter ([Sorte 1] …); kein Zusammen-Rauchen mit Kunden (Frage); Aufmerksamkeit der Mächte erst mit M3; keine Musik zu hören (Radio M10).'
+    _gn = []
+    for _fid, _n, _z in (('lager_1', 'Test: Growhaus – Säen und gießen', 'Hier: am ersten Lagerplatz (2 leere Töpfe). Der Sprung gibt Samen und 4 Flaschen Wasser. L → „Samen in einen Topf säen“ (Sorte wählen) → „Pflanzen gießen“; die Tafel rechts oben zeigt Anteil und feucht/trocken. Dann am Bett schlafen und wiederkommen.'),
+                         ('lager_2', 'Test: Growhaus – Ernte, Schoki und Musik', 'Hier: am zweiten Lagerplatz. Der Sprung stellt eine reife Pflanze hin und bringt Presse und Plattenspieler. L → „Ernten“ (Ware in die Tasche) → „Schoki pressen“ → „Plattenspieler an/aus“. Danach draußen an Leute verkaufen (Ticken) oder rauchen.')):
+        _x, _y, _e = _kh(_fid); _o = dict(n=_n, x=round(_x, 2), z=round(_y, 2), blick=0.0, fest=1, neu=1, k='Neu zum Testen', soll=_GS + _z, fehlt=_GF, platz=_fid)
+        if _e: _o['innen_y'] = _KE[_e]
+        _gn.append(_o)
+    _bm = next((l for l in D['k3w']['laeden'] if l['art'] == 'baumarkt'), None)
+    if _bm:
+        _t = _bm.get('tuer') or [_bm['x'], _bm['y']]
+        _gn.append(dict(n='Test: Growhaus – Einkauf im Baumarkt', x=round(_t[0], 2), z=round(_t[1], 2), blick=round(math.atan2(_bm['x'] - _t[0], -(_bm['y'] - _t[1])), 2), fest=1, neu=1, k='Neu zum Testen',
+            soll=_GS + 'Hier: vor der Tür des Baumarkts (' + _bm['id'] + ', werktags 7–18 Uhr). Der Sprung gibt 200 DM. L → „Topf mit Erde kaufen“ (15 DM) oder „Presse kaufen“ (45 DM) – beides steht danach im Kesselhaus. Wasser gibt es im Getränkeladen, Samen beim Hehler (Pfandhaus, Spielhalle, Wettbüro, Hafenkneipe), den Plattenspieler im Elektroladen.', fehlt=_GF))
+    _k0 = next((i for i, o in enumerate(D['orte']) if o['n'].startswith('Test: Kesselhaus – ')), 1)
+    for _i, _o in enumerate(_gn): D['orte'].insert(_k0 + _i, _o)
+# MH-M K2b Ende
 # MH-M Abend Anfang (Strang M, Auftrag 2026-12-09-1718-abend, strang-lauf.md Punkt 10: „Neu zum Testen“ zeigt nur die neuen Stellen der Stränge M/H und des Lichts):
 # die Sprungpunkte der Spielfassung vom 03.12. („Test: Spiel – …“) rücken in eine eigene Gruppe. Nur mit SPIEL=1 und MH_M=1; Lage, Reihenfolge und Inhalt bleiben gleich.
 if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
@@ -2522,6 +2544,13 @@ if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
     _k = html.rindex('</script></body></html>')
     html = html[:_k] + '</script><script>' + open('src/k3/basis.js').read() + '\n;' + open('tools/karte3/basis_schicht.js').read() + html[_k:]
 # MH-M K1b Ende
+# MH-M K2b Anfang: Growhaus-Kern und -Schicht direkt nach der Basis und vor der Menü-Schicht (die Menü-Schicht ruft __growhaus beim Speichern und Laden)
+if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
+    _pk = subprocess.run([sys.executable, 'tools/pruef_kommentar.py', 'tools/karte3/growhaus_schicht.js', 'src/k3/growhaus.js'], capture_output=True, text=True)
+    assert _pk.returncode == 0, 'K2b: Code im Zeilenkommentar (F86): ' + _pk.stdout
+    _k = html.rindex('</script></body></html>')
+    html = html[:_k] + '</script><script>' + open('src/k3/growhaus.js').read() + '\n;' + open('tools/karte3/growhaus_schicht.js').read() + html[_k:]
+# MH-M K2b Ende
 # MH-M U1b Anfang: Betragszeile (tools/karte3/betrag_schicht.js) direkt vor spiel.js – so steht ihr Mauswächter vor der Kampfprobe (LM17)
 if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
     _pk = subprocess.run([sys.executable, 'tools/pruef_kommentar.py', 'tools/karte3/betrag_schicht.js', 'tools/karte3/aktionen_schicht.js'], capture_output=True, text=True)
