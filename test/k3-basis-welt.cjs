@@ -16,7 +16,7 @@ const path = require('path'), fs = require('fs');
 const { chromium } = require('playwright');
 const ARGV = process.argv.slice(2), datei = ARGV.find(a => !a.startsWith('--'));
 const GEGEN = (ARGV.find(a => a.startsWith('--gegenprobe=')) || '').split('=')[1] || '';
-const ERWARTET = { hoehe: 'KB3', ziel: 'KB1', varianten: 'KB5', seite: 'KB7' };
+const ERWARTET = { hoehe: 'KB3', ziel: 'KB1', varianten: 'KB5', seite: 'KB7', blatt: 'KB1' };
 if (!datei) { console.log('Aufruf: node k3-basis-welt.cjs <datei> [--gegenprobe=<art>]'); process.exit(2); }
 const PRUEF = ['KB0', 'KB1', 'KB2', 'KB3', 'KB4', 'KB5', 'KB6', 'KB7', 'KB8'];
 const SPRUNG = { bett: 'Test: Kesselhaus – Bett (Schlafen, Speichern)', schrank: 'Test: Kesselhaus – Kleiderschrank', lager: 'Test: Kesselhaus – Lager (Waffe und Ware)', neu: 'Test: Kesselhaus – Neues Spiel (Anfang)' };
