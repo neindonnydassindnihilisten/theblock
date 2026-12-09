@@ -1,0 +1,12 @@
+=== Welt-Gegenproben test/k3-beutel-welt.cjs auf Probe (sha1 c495bc16302d) · 09.12.2026 15:05 ===
+ERGEBNIS: 6 von 8 Prüfungen grün (Gegenprobe haken)
+GEGENPROBE haken: BU4 rot – wie erwartet
+ERGEBNIS: 7 von 8 Prüfungen grün (Gegenprobe hand)
+GEGENPROBE hand: BU2 rot – wie erwartet
+ERGEBNIS: 4 von 8 Prüfungen grün (Gegenprobe maus)
+GEGENPROBE maus: BU4 rot – wie erwartet
+ERGEBNIS: 4 von 8 Prüfungen grün (Gegenprobe esc)
+GEGENPROBE esc: BU1 rot – wie erwartet
+ERGEBNIS: 7 von 8 Prüfungen grün (Gegenprobe ziel)
+GEGENPROBE ziel: BU5 rot – wie erwartet
+WELT-GEGENPROBEN: 5 von 5 wie erwartet
