@@ -49,7 +49,25 @@
   const SYM = { kiosk: ['K', '#d9a441'], werkstatt: ['W', '#8a6d52'], autohaendler: ['A', '#5f7fa3'], waffen: ['§', '#7a3b33'], krankenhaus: ['+', '#c0392b'], apotheke: ['Ap', '#4f8a5b'],
     imbiss: ['I', '#c9733a'], klamotten: ['Kl', '#8b6ea8'], bank: ['B', '#5a6b5a'], telefon: ['T', '#d4b03c'], haltestelle: ['H', '#3f7a3a'], bahnhalt: ['S', '#2e6f8f'], treff: ['R', '#2b2620'], innen: ['⌂', '#6d5c4b'] };
   const FILTER = Object.fromEntries(Object.keys(SYM).map(a => [a, true]));
-  function orteSymbole() { const r = []; for (const o of SP.ORTE) { let a = o.waffen ? 'waffen' : o.art; if (a === 'currywurst') a = 'imbiss'; if (SYM[a]) r.push({ a, o }); } return r; }
+  /* MH-M U3 Anfang (Strang M, Paket U3a; Auftrag 2026-12-09-1318-u3a; Bauzettel docs/plan/bauzettel-karte-mh.md): mit dem Karten-Kern K3.Karte3 (nur im Bau mit MH_M=1)
+     zeigt die Karte alle Orte als Emailleschilder, Filter je Gruppe (gemerkt), Hinweis mit den Handlungen der Aktionsschicht, blinkende Position,
+     Straßen schon in der Grundansicht, Ping (Rechtsklick) nur auf Stadtplan und Minikarte, Taste aus der Belegung. Ohne Kern zeichnet sie wie am 03.12. */
+  const K3K = window.K3 && window.K3.Karte3, KGEGEN = new URLSearchParams(location.search).get('karteGegenprobe') || '';
+  let KU = null;
+  if (K3K) { let fz = null; try { fz = JSON.parse(localStorage.getItem('theblock-karte-filter') || 'null'); } catch (x) { fz = null; }
+    KU = new K3K.Karte({ zustand: fz && KGEGEN !== 'filter' ? { filter: fz } : null }); }
+  const KT0 = performance.now(), kJetzt = () => (performance.now() - KT0) / 1000;
+  const kTaste = () => (KGEGEN !== 'taste' && window.__tname ? window.__tname('KeyM') : 'M');
+  const GEZ = { namen: [], mini_text: '' };
+  const zeigt = (a, o) => (KU ? KU.sichtbar(o) : FILTER[a]);
+  function emaille(c, x, y, sch, gr) { const w = 34 * gr, h = 22 * gr, r = 4 * gr, rr = (x0, y0, ww, hh, q) => { c.beginPath(); c.moveTo(x0 + q, y0); c.arcTo(x0 + ww, y0, x0 + ww, y0 + hh, q); c.arcTo(x0 + ww, y0 + hh, x0, y0 + hh, q); c.arcTo(x0, y0 + hh, x0, y0, q); c.arcTo(x0, y0, x0 + ww, y0, q); c.closePath(); };
+    rr(x - w / 2, y - h / 2, w, h, r); c.fillStyle = sch.farbe; c.fill(); c.lineWidth = 1.4; c.strokeStyle = '#2b2620'; c.stroke();
+    const e = 2.6 * gr; rr(x - w / 2 + e, y - h / 2 + e, w - 2 * e, h - 2 * e, Math.max(1, r - e / 2)); c.lineWidth = 1.3 * gr; c.strokeStyle = '#f4efe3'; c.stroke();
+    c.fillStyle = '#f4efe3'; c.font = 'bold ' + Math.round(11 * gr) + 'px system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(sch.kuerzel, x, y + 0.5); }
+  function zeichneSymbol(c, x, y, a, o, gr) { if (KU && KGEGEN !== 'kreis') return emaille(c, x, y, K3K.schild(o), Math.max(0.85, gr)); if (!SYM[a] && KU) { const s = K3K.schild(o); SYM[a] = [s.kuerzel, s.farbe]; } symbol(c, x, y, a, gr); }
+  function pingMarke(c, x, y, f, r) { c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = f; c.fill(); c.lineWidth = 2; c.strokeStyle = '#2b2620'; c.stroke(); c.beginPath(); c.arc(x, y, r + 4, 0, 7); c.lineWidth = 1.5; c.strokeStyle = f; c.stroke(); }
+  /* MH-M U3 Ende */
+  function orteSymbole() { const r = []; for (const o of SP.ORTE) { let a = o.waffen ? 'waffen' : o.art; if (a === 'currywurst' && !KU) a = 'imbiss'; if (SYM[a] || KU) r.push({ a, o }); } return r; }   /* MH-M U3: mit Kern alle Orte */
   const ALLE = orteSymbole();
   function symbol(c, x, y, a, gr = 1) { const [t, f] = SYM[a], r = 9 * gr; c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = f; c.fill(); c.lineWidth = 1.8; c.strokeStyle = '#2b2620'; c.stroke();
     c.fillStyle = '#f4efe3'; c.font = 'bold ' + Math.round(10 * gr) + 'px system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, x, y + 0.5); }
@@ -72,7 +90,7 @@
     c.save(); c.translate(H, H); c.rotate(-g);
     if (bildOk) { const k = MPM / BPM(); c.save(); c.scale(k, k); c.globalAlpha = .85; c.drawImage(bild, -s.x * BPM(), -s.y * BPM()); c.restore(); c.globalAlpha = 1; }
     const w = (x, y) => [(x - s.x) * MPM, (y - s.y) * MPM];
-    for (const { a, o } of ALLE) { if (!FILTER[a]) continue; const q = w(o.x, o.y); if (Math.hypot(q[0], q[1]) > 150) continue; c.save(); c.translate(q[0], q[1]); c.rotate(g); symbol(c, 0, 0, a, .8); c.restore(); }
+    for (const { a, o } of ALLE) { if (!zeigt(a, o)) continue; const q = w(o.x, o.y); if (Math.hypot(q[0], q[1]) > 150) continue; c.save(); c.translate(q[0], q[1]); c.rotate(g); zeichneSymbol(c, 0, 0, a, o, .8); c.restore(); }
     const r = routeAktuell(), z = SP.aktuellesZiel(); miniZiel = null;
     if (r) linie(c, r.punkte.map(q => w(q[0], q[1])), ROUTE_F, 6);
     if (z) { const q = w(z.x, z.y), cos = Math.cos(-g), sin = Math.sin(-g), sx = q[0] * cos - q[1] * sin, sy = q[0] * sin + q[1] * cos; miniZiel = { dx: sx, dy: sy };
@@ -80,8 +98,10 @@
     c.restore();
     if (miniZiel && Math.hypot(miniZiel.dx, miniZiel.dy) >= 112) { const a = Math.atan2(miniZiel.dy, miniZiel.dx), x = H + Math.cos(a) * 110, y = H + Math.sin(a) * 110;
       c.beginPath(); c.arc(x, y, 8, 0, 7); c.fillStyle = ROUTE_F; c.fill(); c.lineWidth = 2; c.strokeStyle = '#2b2620'; c.stroke(); }
+    const pg = KU && KU.ping(kJetzt()); if (pg) { const m = KU.mini(s, g, pg); pingMarke(c, H + m.sx, H + m.sy, pg.farbe, 7); }   /* MH-M U3: Ping auf der Minikarte, außen als Marke am Rand */
     figur(c, H, H, 0);
-    c.fillStyle = 'rgba(43,38,32,.75)'; c.font = '12px ' + HAND; c.textAlign = 'left'; c.fillText('M: Karte', 8, 242);
+    GEZ.mini_text = (KU ? kTaste() : 'M') + ': Karte';   /* MH-M U3: Taste aus der Belegung */
+    c.fillStyle = 'rgba(43,38,32,.75)'; c.font = '12px ' + HAND; c.textAlign = 'left'; c.fillText(GEZ.mini_text, 8, 242);
   }
   setInterval(zeichneMini, 100);
 
@@ -90,13 +110,16 @@
   KD.style.cssText = 'position:fixed;inset:0;z-index:60;display:none;background:#e9e1cf;cursor:grab';
   const KC = document.createElement('canvas'); KC.style.cssText = 'position:absolute;inset:0;width:100%;height:100%'; KD.appendChild(KC);
   const KF = document.createElement('div'); KF.className = 'sp-kasten'; KF.style.cssText = 'position:absolute;left:12px;top:12px;max-width:560px;z-index:2;font-size:12px'; KD.appendChild(KF);
-  const KT = document.createElement('div'); KT.className = 'sp-kasten'; KT.style.cssText = 'position:absolute;display:none;pointer-events:none;z-index:3;font-size:13px;padding:3px 8px'; KD.appendChild(KT);
+  const KT = document.createElement('div'); KT.id = 'spielKarteHinweis'; KT.className = 'sp-kasten'; KT.style.cssText = 'position:absolute;display:none;pointer-events:none;z-index:3;font-size:13px;padding:3px 8px;white-space:pre-line;max-width:420px'; KD.appendChild(KT);
   document.body.appendChild(KD);
   const K = { offen: false, cx: 0, cy: 0, s: 1, zieh: null, maus: null };
-  KF.innerHTML = '<b class="sp-hand" style="font-size:18px">Stadtplan</b> <span style="color:#5a5248">· Mausrad zoomen · ziehen verschieben · Klick setzt das Ziel · M oder Esc schließt</span><div id="spielKarteFilter" style="margin-top:4px"></div>';
+  KF.innerHTML = '<b class="sp-hand" style="font-size:18px">Stadtplan</b> <span style="color:#5a5248">· Mausrad zoomen · ziehen verschieben · Klick setzt das Ziel' + (KU ? ' · Rechtsklick: Markierung' : '') + ' · <span id="spielKarteTaste">M</span> oder Esc schließt</span><div id="spielKarteFilter" style="margin-top:4px"></div>';
   const FD = KF.querySelector('#spielKarteFilter');
-  for (const a of Object.keys(SYM)) { const b = document.createElement('label'); b.style.cssText = 'display:inline-block;margin:2px 8px 0 0;cursor:pointer;white-space:nowrap';
+  if (!KU) for (const a of Object.keys(SYM)) { const b = document.createElement('label'); b.style.cssText = 'display:inline-block;margin:2px 8px 0 0;cursor:pointer;white-space:nowrap';
     b.innerHTML = '<input type="checkbox" checked style="vertical-align:middle"> ' + (SP.ART_NAME[a] || a); b.firstChild.onchange = e => { FILTER[a] = e.target.checked; zeichneKarte(); }; FD.appendChild(b); }
+  else for (const G of K3K.GRUPPEN) { const b = document.createElement('label'); b.dataset.gruppe = G.id; b.style.cssText = 'display:inline-block;margin:2px 8px 0 0;cursor:pointer;white-space:nowrap';   /* MH-M U3: Filter je Gruppe, gemerkt */
+    b.innerHTML = '<input type="checkbox" style="vertical-align:middle"> <b style="display:inline-block;width:10px;height:10px;border-radius:2px;background:' + G.farbe + '"></b> ' + G.text; b.firstChild.checked = KU.filter()[G.id];
+    b.firstChild.onchange = e => { KU.setze_filter(G.id, e.target.checked); if (KGEGEN !== 'filter') try { localStorage.setItem('theblock-karte-filter', JSON.stringify(KU.filter())); } catch (x) { } zeichneKarte(); }; FD.appendChild(b); }
   const weltZuBild = (x, y) => [innerWidth / 2 + (x - K.cx) * K.s, innerHeight / 2 + (y - K.cy) * K.s];
   const bildZuWelt = (bx, by) => [K.cx + (bx - innerWidth / 2) / K.s, K.cy + (by - innerHeight / 2) / K.s];
   let SYMB = [];
@@ -110,31 +133,38 @@
     // Namen: Straßen ab 0,9 Bildpunkten je Meter, Viertel immer
     c.textAlign = 'center'; c.textBaseline = 'middle';
     const halo = (t, x, y, f) => { c.lineWidth = 4; c.strokeStyle = 'rgba(244,239,227,.9)'; c.strokeText(t, x, y); c.fillStyle = f; c.fillText(t, x, y); };
-    if (K.s >= 0.9) { c.font = '12px system-ui'; for (const n of D.namen || []) if (n[4]) { const q = weltZuBild(n[1], n[2]); if (q[0] > -80 && q[0] < KC.width + 80 && q[1] > -20 && q[1] < KC.height + 20) halo(n[0], q[0], q[1], '#3a332b'); } }
+    GEZ.namen = [];
+    if (K.s >= (KU && KGEGEN !== 'strassen' ? KU.R.strasse_ab : 0.9)) { c.font = '12px system-ui'; for (const n of D.namen || []) if (n[4]) { const q = weltZuBild(n[1], n[2]); if (q[0] > -80 && q[0] < KC.width + 80 && q[1] > -20 && q[1] < KC.height + 20) { halo(n[0], q[0], q[1], '#3a332b'); GEZ.namen.push({ text: n[0], art: 'strasse', bx: q[0], by: q[1] }); } } }   /* MH-M U3: Schwelle aus dem Kern */
     c.font = 'bold ' + Math.round(Math.max(16, Math.min(30, 22 * K.s / 0.5))) + 'px ' + HAND;
-    for (const n of D.namen || []) if (!n[4]) { const q = weltZuBild(n[1], n[2]); halo(n[0], q[0], q[1], '#5b3a2a'); }
+    for (const n of D.namen || []) if (!n[4]) { const q = weltZuBild(n[1], n[2]); halo(n[0], q[0], q[1], '#5b3a2a'); GEZ.namen.push({ text: n[0], art: 'viertel', bx: q[0], by: q[1] }); }
     SYMB = []; const gr = Math.max(.6, Math.min(1.3, K.s * 1.1));   // weit weg kleiner, damit die Symbole die Karte nicht zudecken
-    for (const { a, o } of ALLE) { if (!FILTER[a]) continue; const q = weltZuBild(o.x, o.y); if (q[0] < -20 || q[1] < -20 || q[0] > KC.width + 20 || q[1] > KC.height + 20) continue; symbol(c, q[0], q[1], a, gr); SYMB.push({ a, o, bx: q[0], by: q[1] }); }
+    for (const { a, o } of ALLE) { if (!zeigt(a, o)) continue; const q = weltZuBild(o.x, o.y); if (q[0] < -20 || q[1] < -20 || q[0] > KC.width + 20 || q[1] > KC.height + 20) continue; zeichneSymbol(c, q[0], q[1], a, o, gr); SYMB.push({ a, o, bx: q[0], by: q[1] }); }
     const z = SP.aktuellesZiel(); if (z) { const q = weltZuBild(z.x, z.y); fahne(c, q[0], q[1], 1.3); }
-    const s = spieler(), q = weltZuBild(s.x, s.y); figur(c, q[0], q[1], window.__sp.blick || 0);
+    const pg = KU && KU.ping(kJetzt()); if (pg) { const q = weltZuBild(pg.x, pg.y); pingMarke(c, q[0], q[1], pg.farbe, 10); }   /* MH-M U3: Ping */
+    const s = spieler(), q = weltZuBild(s.x, s.y); if (!KU || KGEGEN === 'blink' || KU.blink(kJetzt())) figur(c, q[0], q[1], window.__sp.blick || 0);   /* MH-M U3: Position blinkt */
   }
   const unterMaus = (bx, by) => { let b = null, bd = 13; for (const y of SYMB) { const d = Math.hypot(y.bx - bx, y.by - by); if (d < bd) { bd = d; b = y; } } return b; };
-  function karteAuf() { if (window.__taste) for (const k in window.__taste) window.__taste[k] = 0; const s = spieler(); K.cx = s.x; K.cy = s.y; K.s = 0.6; K.offen = true; KD.style.display = 'block'; zeichneKarte(); }
+  function karteAuf() { const kt = KD.querySelector('#spielKarteTaste'); if (kt) kt.textContent = KU ? kTaste() : 'M'; if (window.__taste) for (const k in window.__taste) window.__taste[k] = 0; const s = spieler(); K.cx = s.x; K.cy = s.y; K.s = 0.6; K.offen = true; KD.style.display = 'block'; zeichneKarte(); }
   function karteZu() { K.offen = false; KD.style.display = 'none'; KT.style.display = 'none'; }
   KC.addEventListener('wheel', e => { e.preventDefault(); const w = bildZuWelt(e.clientX, e.clientY), f = e.deltaY < 0 ? 1.2 : 1 / 1.2; K.s = Math.max(0.25, Math.min(4, K.s * f));
     K.cx = w[0] - (e.clientX - innerWidth / 2) / K.s; K.cy = w[1] - (e.clientY - innerHeight / 2) / K.s; zeichneKarte(); }, { passive: false });
-  KC.addEventListener('mousedown', e => { K.zieh = { x: e.clientX, y: e.clientY, cx: K.cx, cy: K.cy, weg: 0 }; KD.style.cursor = 'grabbing'; });
+  KC.addEventListener('contextmenu', e => { e.preventDefault(); if (!KU || !K.offen) return; const w = bildZuWelt(e.clientX, e.clientY);   /* MH-M U3: Ping per Rechtsklick, setzt kein Ziel */
+    if (KGEGEN === 'pingwelt') SP.zielSetzen({ name: 'Markierung', x: w[0], y: w[1] }); KU.klick_rechts(w[0], w[1], kJetzt(), K.s); zeichneKarte(); });
+  KC.addEventListener('mousedown', e => { if (KU && e.button !== 0) return; K.zieh = { x: e.clientX, y: e.clientY, cx: K.cx, cy: K.cy, weg: 0 }; KD.style.cursor = 'grabbing'; });
   addEventListener('mousemove', e => { if (!K.offen) return;
     if (K.zieh) { const dx = e.clientX - K.zieh.x, dy = e.clientY - K.zieh.y; K.zieh.weg = Math.max(K.zieh.weg, Math.hypot(dx, dy)); K.cx = K.zieh.cx - dx / K.s; K.cy = K.zieh.cy - dy / K.s; zeichneKarte(); return; }
     const y = unterMaus(e.clientX, e.clientY);
-    if (y) { KT.textContent = y.o.name + ' · ' + (SP.ART_NAME[y.a] || y.a) + ' · ' + Math.round(Math.hypot(y.o.x - spieler().x, y.o.y - spieler().y)) + ' m'; KT.style.left = (e.clientX + 14) + 'px'; KT.style.top = (e.clientY + 10) + 'px'; KT.style.display = 'block'; }
+    if (y && KU) { const A = window.__aktionen && window.__aktionen(), h = KU.hinweis(y.o, spieler(), A ? A.A : null);   /* MH-M U3: Hinweis mit Erklärung aus der Aktionsschicht */
+      KT.textContent = h.name + ' · ' + h.art + ' · ' + Math.round(h.abstand_m) + ' m' + (KGEGEN !== 'erklaerung' && h.erklaerung.length ? '\nHier: ' + h.erklaerung.join(' · ') + (h.mehr ? ' · … (' + h.mehr + ' mehr)' : '') : '');
+      KT.style.left = (e.clientX + 14) + 'px'; KT.style.top = (e.clientY + 10) + 'px'; KT.style.display = 'block'; }
+    else if (y) { KT.textContent = y.o.name + ' · ' + (SP.ART_NAME[y.a] || y.a) + ' · ' + Math.round(Math.hypot(y.o.x - spieler().x, y.o.y - spieler().y)) + ' m'; KT.style.left = (e.clientX + 14) + 'px'; KT.style.top = (e.clientY + 10) + 'px'; KT.style.display = 'block'; }
     else KT.style.display = 'none'; });
   addEventListener('mouseup', e => { if (!K.offen || !K.zieh) return; const z = K.zieh; K.zieh = null; KD.style.cursor = 'grab'; if (z.weg > 4) return;
     const y = unterMaus(e.clientX, e.clientY);
     if (y) SP.zielSetzen(y.o); else { const w = bildZuWelt(e.clientX, e.clientY); SP.zielSetzen({ name: 'Markierung', x: w[0], y: w[1] }); }
     zeichneKarte(); });
   addEventListener('resize', zeichneKarte);
-  setInterval(() => { if (K.offen) zeichneKarte(); }, 500);
+  setInterval(() => { if (K.offen) zeichneKarte(); }, KU ? 250 : 500);   /* MH-M U3: öfter, damit das Blinken sichtbar wird */
   addEventListener('keydown', e => {
     if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     if (K.offen) { e.stopImmediatePropagation(); e.preventDefault(); if (!e.repeat && (e.code === 'KeyM' || e.code === 'Escape')) karteZu(); return; }
@@ -175,6 +205,7 @@
   // Umhüllung: der Motor ruft namenZeigen(VP, eye) in jedem Bild – erst seine Straßennamen, dann die Türnamen
   if (typeof namenZeigen === 'function') { const alt = namenZeigen; namenZeigen = function (VP, eye) { alt(VP, eye); try { if (!K.offen) tuerNamen(VP, eye); } catch (e) {} }; }   // eslint-disable-line no-global-assign
 
+  window.__karteU3 = () => (KU ? { K: KU, ping: () => KU.ping(kJetzt()), farbe: () => KU.farbe, gezeichnet: () => GEZ, jetzt: kJetzt } : null);   /* MH-M U3 */
   window.__spielUI = () => ({ SYM, route, karteAuf, karteZu, karteOffen: () => K.offen, weltZuBild, bildZuWelt,
     symbole: () => SYMB.map(y => ({ art: y.a, name: y.o.name, x: y.o.x, y: y.o.y, bx: y.bx, by: y.by })),
     ziel: () => { const z = SP.aktuellesZiel(); return z ? { x: z.x, y: z.y, name: z.name } : null; }, zielSetzen: SP.zielSetzen,

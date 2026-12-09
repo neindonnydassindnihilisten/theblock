@@ -1,0 +1,25 @@
+  ✗ KA1 – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/karte.js'
+Require stack:
+- /home/user/theblock/test/k3-karte.cjs
+  ✗ KA2 – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/karte.js'
+Require stack:
+- /home/user/theblock/test/k3-karte.cjs
+  ✗ KA3 – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/karte.js'
+Require stack:
+- /home/user/theblock/test/k3-karte.cjs
+  ✗ KA4 – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/karte.js'
+Require stack:
+- /home/user/theblock/test/k3-karte.cjs
+  ✗ KA5 – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/karte.js'
+Require stack:
+- /home/user/theblock/test/k3-karte.cjs
+  ✗ KA6 – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/karte.js'
+Require stack:
+- /home/user/theblock/test/k3-karte.cjs
+  ✗ KA7 – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/karte.js'
+Require stack:
+- /home/user/theblock/test/k3-karte.cjs
+  ✗ KA8 – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/karte.js'
+Require stack:
+- /home/user/theblock/test/k3-karte.cjs
+ERGEBNIS: 0 von 8 Prüfungen grün

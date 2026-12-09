@@ -1,0 +1,28 @@
+KA1 Schilder: 61 Arten, 640 Orte, davon 476 Läden, 8 Gruppen
+KA2 Filter: Einkauf aus → 187 Symbole weniger, über JSON gleich
+  KA3 kiosk L026: 7 Handlungen – Laden überfallen · Schutzgeld fordern · Betrieb kaufen
+  KA3 bank L033: 2 Handlungen – Geld abheben · Stelle annehmen
+  KA3 apotheke L083: 5 Handlungen – Laden überfallen · Schutzgeld fordern · Betrieb kaufen
+  KA3 imbiss L111: 5 Handlungen – Laden überfallen · Schutzgeld fordern · Betrieb kaufen
+  KA3 werkstatt L236: 6 Handlungen – Wagen umlackieren lassen · Laden überfallen · Schutzgeld fordern
+  KA3 klamotten L013: 5 Handlungen – Neue Kleidung kaufen · Laden überfallen · Schutzgeld fordern
+  KA3 kneipe L101: 4 Handlungen – Laden überfallen · Schutzgeld fordern · Betrieb kaufen
+  KA3 telefon : 1 Handlungen – Taxi rufen (Telefonzelle)
+  KA3 krankenhaus : 1 Handlungen – Im Krankenhaus behandeln lassen
+  KA3 friseur L069: 4 Handlungen – Laden überfallen · Schutzgeld fordern · Betrieb kaufen
+  KA3 hafenkneipe L007: 9 Handlungen – Laden überfallen · Schutzgeld fordern · Betrieb kaufen
+KA3 Erklärung: 11 Orte, 11 mit Handlungen
+KA4 Blinken: 11001100
+KA5 Beschriftung: 19 Viertel immer, 357 Straßen ab 0.45
+KA6 Ping: setzen, 60 s, ersetzen, löschen ≤ 14 px
+KA7 Minikarte: innen/Randpfeil, Drehung mit der Kamera
+KA8 rein: zweimal gleich, keine Seite, keine Rechneruhr, kein Zufall
+  ✓ KA1
+  ✓ KA2
+  ✓ KA3
+  ✓ KA4
+  ✓ KA5
+  ✓ KA6
+  ✓ KA7
+  ✓ KA8
+ERGEBNIS: 8 von 8 Prüfungen grün

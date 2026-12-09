@@ -1,0 +1,22 @@
+=== Welttest Karte (test/k3-karte-welt.cjs) · vorher.html · 2026-12-09T12:25:51.387Z ===
+Schichten: {"spiel":true,"ui":true,"akt":true,"karte":false}
+KW1 Symbole im Bild: 227, Arten 13: autohaendler,waffen,imbiss,kiosk,bank,klamotten,apotheke,werkstatt,telefon,treff,innen,haltestelle,bahnhalt
+KW1 Schilder: 6 freistehende Symbole an den Bildpunkten geprüft
+KW2 Hinweis über Kiosk Schnapsidee: „Kiosk Schnapsidee · Kiosk · 547 m“ · Soll 7: Laden überfallen · Schutzgeld fordern · Betrieb kaufen · Stelle annehmen · Kurier-Runde annehmen · Pfandflaschen abgeben · Zigaretten kaufen
+KW3 Blinken: 12 von 12 Proben in Figurfarbe
+KW4 Straßen im Bild: Soll 152, gezeichnet 0, fehlen Kaistraße,Hafenstraße,Wallring,Feldstraße,Werkstraße
+KW5 Ping: {"w":[1271.6666666666667,1725],"ping":null,"farbe":null,"ziel":"{\"x\":1271.6666666666667,\"y\":1725,\"name\":\"Markierung\"}","n":1395}
+ABBRUCH: Error: page.evaluate: TypeError: window.__karteU3 is not a function
+    at eval (eval at evaluate (:311:30), <anonymous>:1:26)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+  ✗ KW0 – Kartenschicht U3a fehlt (window.__karteU3)
+  ✗ KW1 – nur 13 Arten im Bild (alle Läden sollen auf der Karte stehen) · keine der Arten, die die alte Karte nicht kannte · imbiss bei 665,177: Bildpunkt [101,95,85] statt Schild null · bank bei 853,148: Bildpunkt [101,95,85] statt Schild null · klamotten bei 430,335: Bildpunkt [101,95,85] statt Schild null · imbiss bei 1208,336: Bildpunkt [101,95,85] statt Schild null
+  ✗ KW2 – Hinweis nennt nicht: Laden überfallen · Schutzgeld fordern · Betrieb kaufen · Stelle annehmen · Kurier-Runde annehmen · Pfandflaschen abgeben
+  ✗ KW3 – Figur blinkt nicht (12 von 12 in Figurfarbe)
+  ✗ KW4 – nicht gezeichnet: Kaistraße, Hafenstraße, Wallring, Feldstraße, Werkstraße · an 3 von 4 Straßennamen keine Schrift im Bild
+  ✗ KW5 – Ping nicht an der Stelle des Klicks · Rechtsklick hat das Ziel verändert · neue Elemente außerhalb von Stadtplan und Minikarte (1392 → 1395) · Stadtplan: Bildpunkt am Ping [43,38,32] statt null
+  ✗ KW6 – Abbruch
+  ✗ KW7 – Abbruch
+ERGEBNIS: 0 von 8 Prüfungen grün
+EXIT 1

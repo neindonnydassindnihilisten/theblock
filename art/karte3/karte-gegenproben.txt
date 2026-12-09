@@ -1,0 +1,17 @@
+Vergleichslauf (unverändert): grün
+ping_lang: erwartet KA6 rot – rot, wie erwartet (rot: KA6)
+blink_lang: erwartet KA4 rot – rot, wie erwartet (rot: KA4)
+strassen_spaet: erwartet KA5 rot – rot, wie erwartet (rot: KA5)
+erkl_ohne_filter: erwartet KA3 rot – rot, wie erwartet (rot: KA3)
+erkl_ohne_automat: erwartet KA3 rot – rot, wie erwartet (rot: KA3)
+erkl_max_20: erwartet KA3 rot – rot, wie erwartet (rot: KA3)
+abstand_falsch: erwartet KA3 rot – rot, wie erwartet (rot: KA3)
+kneipe_einkauf: erwartet KA1 rot – rot, wie erwartet (rot: KA1,KA2)
+waffen_vergessen: erwartet KA1 rot – rot, wie erwartet (rot: KA1)
+filter_wirkt_nicht: erwartet KA2 rot – rot, wie erwartet (rot: KA2)
+filter_nicht_geladen: erwartet KA2 rot – rot, wie erwartet (rot: KA2)
+ping_bleibt: erwartet KA6 rot – rot, wie erwartet (rot: KA6)
+ping_nicht_gespeichert: erwartet KA6 rot – rot, wie erwartet (rot: KA6)
+mini_ohne_drehung: erwartet KA7 rot – rot, wie erwartet (rot: KA7)
+uhr_des_rechners: erwartet KA8 rot – rot, wie erwartet (rot: KA8)
+GEGENPROBEN: 15 von 15 wie erwartet, Vergleichslauf grün

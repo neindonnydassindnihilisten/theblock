@@ -2156,6 +2156,15 @@ if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
                 fehlt='Aussehen ist Platzhalter (Papier-Kästen, Handgelenk und Börse aus CSS, keine Bilder); die Figur hebt den Arm nicht; Stadtplan, Minikarte, Inventar und Telefon kommen mit U3.'))
     for _i, _o in enumerate(_az): D['orte'].insert(1 + _i, _o)
 # MH-M U2 Ende
+# MH-M U3 Anfang (Strang M, Auftrag 2026-12-09-1318-u3a, Bauzettel docs/plan/bauzettel-karte-mh.md): Sprungpunkt „Test: Karte – …“ am Kiosk der Aktionsschicht (Altstadt, viele Läden)
+if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
+    _q = next((o for o in D['orte'] if o['n'] == 'Test: Aktion – Kiosk'), None)
+    if _q:
+        _n = 'Stadtplan und Ping'
+        D['orte'].insert(1, dict(n='Test: Karte – ' + _n, x=_q['x'], z=_q['z'], blick=_q.get('blick', 0.0), fest=1, neu=1, k='Neu zum Testen',
+            soll='Stadtplan und Minikarte (Paket U3a; Entscheidungen 09.12., 00:36/00:37): Taste M öffnet den Stadtplan. Alle Läden und Orte stehen als Emailleschilder darauf (Farbe = Gruppe, zwei Buchstaben der Art). Zeiger auf ein Schild: Name, Art, Abstand und „Hier:“ mit den Handlungen, die man dort machen kann. Die eigene Position blinkt. Viertel und Straßen sind schon in der Grundansicht beschriftet (Namen sind Platzhalter). Oben die Filter je Gruppe – sie bleiben nach dem Neuladen. Linksklick setzt wie bisher das Ziel mit Route; Rechtsklick setzt eine Markierung (Ping), die nur auf Stadtplan und Minikarte steht (60 s, außerhalb der Minikarte als Marke am Rand); Rechtsklick auf die Markierung löscht sie. Nach Umbelegung der Taste (Pause → Einstellungen → Tasten) nennen Kopfzeile und Minikarte die neue Taste.',
+            fehlt='Aussehen ist Platzhalter (Schilder, Farben und Marke aus Code, keine Bilder; Frage, ob Bilder per fal kommen sollen); viele Schilder decken sich bei weitem Zoom; Inventar und Telefon (U3b) und Statistik (U3c) folgen.'))
+# MH-M U3 Ende
 # SPIELFASSUNG Anfang: Böden, Himmel, Zugänge (Auftrag 2026-12-03-2135-boden-zugaenge, Bauzettel docs/plan/bauzettel-boden-zugaenge.md) – nur mit SPIEL_KIT=1 und
 # SPIEL_BODEN=probe (Flächen und Türbilder bis 120 m um die 6 Probestellen, Regel 18) oder SPIEL_BODEN=stadt. Himmel, Marken und Taste O gelten überall (Bedienung, keine Bauregel).
 _SBo = os.environ.get('SPIEL_BODEN')
@@ -2249,6 +2258,12 @@ if os.environ.get('SPIEL') == '1':
     _pk = subprocess.run([sys.executable, 'tools/pruef_kommentar.py', 'tools/karte3/spiel.js', 'tools/karte3/spiel_ui.js', 'tools/karte3/spiel_bilder.js', 'tools/karte3/spiel_zugang.js'], capture_output=True, text=True)
     assert _pk.returncode == 0, 'Code im Zeilenkommentar (F84/F86) – erst beheben:\n' + _pk.stdout   # Sperre beim Bauen statt Erinnerung (viertes Mal: F86)
     _k = html.rindex('</script></body></html>'); html = html[:_k] + '</script><script>' + open('tools/karte3/spiel.js').read() + html[_k:]
+    # MH-M U3 Anfang (Strang M, Auftrag 2026-12-09-1318-u3a, Bauzettel docs/plan/bauzettel-karte-mh.md): Karten-Kern vor der Spiel-UI, nur mit MH_M=1
+    if os.environ.get('MH_M') == '1':
+        _pk = subprocess.run([sys.executable, 'tools/pruef_kommentar.py', 'src/k3/karte.js'], capture_output=True, text=True)
+        assert _pk.returncode == 0, 'U3a: Code im Zeilenkommentar (F86): ' + _pk.stdout
+        _k = html.rindex('</script></body></html>'); html = html[:_k] + '</script><script>' + open('src/k3/karte.js').read() + html[_k:]
+    # MH-M U3 Ende
     _k = html.rindex('</script></body></html>'); html = html[:_k] + '</script><script>' + open('tools/karte3/spiel_ui.js').read() + html[_k:]   # Spiel-UI (Auftrag 2026-12-03-1618-spiel-ui)
     if os.environ.get('SPIEL_BILDER') and os.environ.get('SPIEL_KIT') == '1':          # Bilder (Auftrag 2026-12-03-2003-bilder-einbauen): Motor-Einsätze nur in der Spielfassung
         for _alt, _neu in (("const F=KIT?D.fas[h.a]:null", "const F=KIT?(h.fz!=null?D.fasH[h.fz]:D.fas[h.a]):null"),
