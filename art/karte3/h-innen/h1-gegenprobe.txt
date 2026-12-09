@@ -1,0 +1,16 @@
+Stichprobe 300 Körper, davon grün 277; Gegenproben an 40 grünen
+Kontrolle (40 Körper, ohne Mutation): grün
+Mutation eineWohnung → HI7: ROT (97, z. B. 100425 Wohnung 100425-G0-A: 748 m² (> 160))
+Mutation steil → HI8: ROT (268, z. B. 100425: Stufe 0.35 m (> 0.21))
+Mutation keinewand → HI7: ROT (807, z. B. 100425 Wohnung 100425-G0-T0Lv1: kein Raumpaar durch eine Wand getrennt)
+Mutation wohnungoffen → HI7: ROT (384, z. B. 100425 Wohnung 100425-G0-T0Lv1: ohne Treppenhaus erreichbar sind 100425-G0-T0Lv0)
+Mutation ohnetreppenhaus → HI7: ROT (40, z. B. 100425: hinter keiner Haustür (0,9 m) ein Treppenhaus im EG)
+Mutation jederaum → HI7: ROT (3136, z. B. 100425 Wohnung 100425-G0-0: 18.2 m² (< 20))
+Mutation keinegeschosse → HI5: ROT (168, z. B. 100425: kein Raum im Geschoss 1 auf 6.70 m)
+Mutation treppeloch → HI5: ROT (80, z. B. 100425: 294 von 343 Räumen ohne Weg von einer Tür (100425-G1-0, 100425-G1-1, 100425-G1-2))
+Mutation bodenloch → HI4: ROT (35, z. B. 100425 Raum 100425-G0-0: Boden bei 804.45,1999.00 = null statt 2.50)
+Mutation wandloch → HI3: ROT (5850, z. B. 100425 Wand 0 (ohne Raster) bei 0.3 m, G0, Höhe 2.10: Strahl geht durch)
+Mutation fensterzu → HI2: ROT (911, z. B. 100425 Fenster OG G1: keine Öffnung im Band 6.70–10.25, Brüstung ≥ 0.6, Breite 0,6…Achse−0,2 (1.20×3.60–6.20))
+Mutation tuerzu → HI1: ROT (46, z. B. 100425 Tür T Wand 4: Öffnung 0.50 × 2.70 m zu klein)
+GEGENPROBE H1: 12 von 12 schlagen an
+rc=0

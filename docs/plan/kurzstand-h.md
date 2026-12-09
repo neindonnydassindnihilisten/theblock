@@ -1,4 +1,4 @@
-# Kurzstand Strang H (Stand 09.12.2026, 05:13)
+# Kurzstand Strang H (Stand 09.12.2026, Lauf H 5)
 
 ## Was steht
 - Lauf 1 (09.12., 00:48–02:22): **M0** (`kurzstand-m.md`, `pruefstand-m0.md`).
@@ -11,6 +11,10 @@
   - Soll aus dem echten Spiel: `tools/karte3/h0_soll.cjs` → `art/karte3/h-innen/soll.json` (4 103 Körper mit Raster, 105 416 Fenster-Achsen, 3 909 Türen, 443 Ladentüren aus der Karte; 653 Körper ohne eigene Tür).
   - Prüfung `test/k3-haeuser-innen.cjs` HI0–HI6 gegen die Schnittstelle des künftigen Erzeugers `src/k3/innen_gen.js` (`erstelle(soll)`, `haus(nr)`, `boden`, `frei`, `strahl`); Muster-Erzeuger nur als Prüfmittel (`test/lib/h0-muster.cjs`).
   - Nichts im Spiel geändert; 0 von 5 fal-Bildern im Bereich H0.
+- Lauf 5 (09.12., 05:48–): **H1a Raum-Erzeuger (Kern)** (Auftrag 2026-12-09-0548-h1, Bauzettel `bauzettel-haeuser-innen-mh.md` Abschnitt H1, Wahlen WH11–WH21):
+  - `src/k3/innen_gen.js`: je Körper fest aus der Nummer Öffnungen an den Achsen, Treppenhaus zweiläufig hinter der Haustür (sonst gerade Stiege), Wohnungen links und rechts, ab 150 m² je Seite Hausflur und Wohnungen um die Zielgröße der Bauart, Zimmer an den Pfeilern, Nischen statt Schlauchzimmer, Türen, Geländer; eigene Wegeprobe; Abfragen `boden`, `frei`, `strahl`, `vergiss`.
+  - Prüfung zuerst erweitert: HI7 (Treppenhaus, Wohnungen 20–160 m², Räume ≥ 1,6 m, Wände, Trennung je Geschoss), HI8 (Stufen ≤ 0,21 m), Zeit Mittel und Höchstwert; `--nur wohn`, `--nr`, `--alle`, `--gegenprobe-h1`.
+  - Nichts im Spiel geändert (Einbau ist H1c); 0 von 5 fal-Bildern.
 
 ## Gemessen
 - `test/k3-kampfprobe.cjs` KP1–KP11 grün; Ausgangswert rot (Kern fehlte); Gegenproben 3 von 3 rot (Konter ohne Fenster, Zonen gleich, Strahl ohne Wand). Belege `art/karte3/p-kampf/kern-*.txt`.
@@ -37,20 +41,25 @@
 
 - **H0 offen mit Grund:** Prüfung fragt den Erzeuger selbst (Gegenrechnung im Motor mit H1/H1b); Lage des Fensters im Bild unbelegt (WH6, H1b schneidet an der Achse); Sturz in ein Treppenloch prüft die Weltprüfung von H1. Körper über Durchfahrten (z = Höhe der Durchfahrt) brauchen Zugang über den Nachbarkörper (`durchgang`, WH7).
 
+- H1a: Ausgangswert rot (`h1-vorher.txt`); Fassung 1 voller Lauf 3 168 von 3 213 Wohnhäusern grün (`h1-voll-1.txt`); zweiter Prüfer 17 Befunde (Bauzettel H1), Prüfung geschärft, Fassung 2 des Erzeugers: Ergebnis voller Lauf in `h1-voll-2.txt`; Gegenproben H1 in `h1-gegenprobe.txt`.
+
 ## Fragen an den Projektinhaber
 1. Fühlt sich der Ablauf (Kette, Konter, Ausweichen, Griff, Zielen) richtig an, oder liegt das Hölzerne an der Animation (motor-bewertung.md 4.2)?
 2. Sollen die fal-Phasen (Pb) zuerst Schlag/Treffer oder Zielen/Schuss zeigen?
 3. (H0) Hoffenster: sollen Hofwände auch Fenster bekommen (heute ohne Raster, darum ohne Soll – WH5)?
+4. (H1) Grundrisse: Altbau mit zwei Wohnungen je Treppenhaus, große Häuser mit Hausflur – passt das, oder lieber mehr Treppenhäuser (dann bräuchte die Fassade mehr Haustüren)? Zielgrößen WH19.
+5. (H1) Ladentüren aus der Karte am Eckpfeiler (z. B. L260, WH18): an die nächste Ladenachse legen?
 
 ## Sprungpunkte
 - „Test: Kampf“ (Neu zum Testen): Hof 46 m vom Start, drei Gegner; Steuerung steht auf dem Zettel unten.
 - „Test: Auto-Bild – einsteigen“ (F1).
 
 ## Nächstes Paket
-- **H1 Raum-Erzeuger nahtlos** (`src/k3/innen_gen.js`, Schnittstelle in Bauzettel H0 Abschnitt 2): zuerst Wohnhäuser, Ziel `node test/k3-haeuser-innen.cjs` grün für sie; Zeit je Haus messen; danach Einbau im Umkreis 60 m (Haken `MH-H H1` in welt3.py, Schalter `MH_H=1`) mit Weltprüfung. Pb nach Rückmeldung.
+- **H1a Rest** (falls im vollen Lauf noch rot, siehe `h1-voll-2.txt`): Trennwand vor Fenstern abknicken (WH21), Stiege-Häuser mit Treppenraum hinter der Haustür, Höchstzeit großer Körper (55 von 4 103 über 50 ms).
+- **H1c Einbau** im Umkreis 60 m (Haken `MH-H H1` in welt3.py, Schalter `MH_H=1`): Erzeuger in die Hauptfassung, Häuser im Umkreis erzeugen (verteilt über Bilder, WH16), Fassade bleibt bis H1b außen zu; Weltprüfung (Sturz, Kollision, Strahl im Motor), Sprungpunkt „Test: Haus begehbar“. Danach H1b Fenster als Öffnungen.
 
 ## Für jeden Lauf
-- H-Prüfung: `node test/k3-haeuser-innen.cjs [--stichprobe N] [--erzeuger m]`; Gegenproben `--gegenprobe` (400 Körper rund 4 min); Soll nach Neubau der Hauptfassung neu ziehen (`node tools/karte3/h0_soll.cjs dist/der-block-spiel-raster-stadt.html`, 2 min).
+- H-Prüfung: `node test/k3-haeuser-innen.cjs --nur wohn` (alle 3 213 Wohnhäuser, rund 13 min, im Hintergrund mit nohup; Abnahme nur über alle, LH8), `--nr a,b`, `--alle` (alle Befunde), `--gegenprobe-h1 --nur wohn --stichprobe 300`; H0-Gegenproben Gegenproben `--gegenprobe` (400 Körper rund 4 min); Soll nach Neubau der Hauptfassung neu ziehen (`node tools/karte3/h0_soll.cjs dist/der-block-spiel-raster-stadt.html`, 2 min).
 - Siehe `kurzstand-m.md` „Für jeden Lauf“. `dist/probe-h.html` ist verfolgt – nach dem Bau `git checkout -- dist/probe-h.html`.
 - Bau der Hauptfassung (rund 45 s): `env MH_H=1 SPIEL=1 SPIEL_KIT=1 SPIEL_BILDER=stadt SPIEL_RASTER=stadt SPIEL_BODEN=stadt GAMEDESIGN=1 AUSBAU_A=1 AUSBAU_B=1 AUSBAU_C=1 AUSBAU_D=1 INNEN=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json <ordner> --aus <datei>`.
 - Welt-Prüfungen brauchen 4–6 Minuten; im Hintergrund mit `nohup` starten (die Umgebung kann neu starten).

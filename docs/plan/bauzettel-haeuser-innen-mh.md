@@ -54,6 +54,26 @@ Der Erzeuger selbst (H1), Fenster im Motor (H1b), Läden (H2), Möbel (H3), Einb
 - Der Muster-Erzeuger besteht nicht an jedem Haus (gerade Treppe braucht Tiefe); die Gegenproben laufen an Häusern, an denen das Muster grün ist. Sie zeigen, dass die Prüfung anschlägt – nicht, dass alle Häuser baubar sind.
 - Tests ohne Grafikkarte: nur Rechnung; Aussehen und flüssiges Laufen prüft der Projektinhaber.
 
+## H1. Raum-Erzeuger nahtlos (Lauf H 5, 09.12.2026, 05:48–; Auftrag 2026-12-09-0548-h1)
+Geteilt (strang-lauf.md 6b, „zu groß → teilen“): **H1a Kern** (dieser Lauf) – `src/k3/innen_gen.js`, Prüfung HI0–HI8 grün für die Wohnhäuser, Zeit je Haus gemessen; **H1c Einbau** im Umkreis 60 m in der Welt (Haken `MH-H H1` in welt3.py, Schalter `MH_H=1`, Weltprüfung Sturz/Kollision/Strahl im Motor) im nächsten Lauf.
+
+### Verbindungsplan H1
+| Verbindung | Weg | Nie passieren darf | Messung |
+|---|---|---|---|
+| Hausdaten (`__raster.koerper`, im Test `soll.json`) → Erzeuger | `erstelle(S)`, `haus(nr)` fest aus der Nummer, Cache, `vergiss(nr)` zum Abbau | anderes Haus beim zweiten Besuch | HI6 |
+| Erzeuger → Wege | `boden`, `frei` (Figur 0,3 m), Treppenlöcher mit Geländer | Fall in ein Treppenloch; Stufe > 0,21 m; Raum ohne Weg | HI4, HI5, HI8; Weltprüfung in H1c |
+| Erzeuger → Sicht und Schuss | `strahl(a, b)`: Außenwände mit Öffnungen, Innenwände je Geschoss, Stürze über Innentüren, Decken und Dach (Treppenloch offen) | Strahl durch eine Wand, eine Decke oder an einer Hausecke durch die Nachbarwand (Befund 17) | HI2, HI3, HI7 (Wand zwischen Räumen) |
+| Erzeuger → Wohnungen (H4: mieten, einbrechen, Unterschlupf) | Räume mit `wohnung`, `art` (treppenhaus, flur, wohnen, laden, raum) | Wohnungen über Innentüren verbunden; Wohnung riesig oder winzig | HI7 |
+
+### Prüfungen H1 (Fassung 2 nach dem zweiten Prüfer)
+HI7 (Wohnhäuser: nicht Halle/Schuppen, Haustür, ≥ 2 Geschosse, Stehfläche – 3 213 Körper): Treppenhaus hinter einer Haustür, Treppe beginnt darin; je Obergeschoss eine Wohnung; Wohnung 20–160 m²; ab 45 m² mindestens zwei Räume, zwei davon durch eine Wand getrennt (5 Punkte je Raum); jeder Wohnraum ≥ 3 m² und ≥ 1,6 m breit; Wohnungen eines Geschosses nur über Treppenhaus oder Hausflur verbunden (jedes Geschoss). HI8: Stufen entlang jedes Laufs ≤ 0,21 m, nur aus `boden` gemessen. Zeit: Mittel ≤ 15 ms, jedes Haus ≤ 50 ms.
+Ausgangswert (05:56, Muster des H0 als Erzeuger): HI7 rot an allen Wohnhäusern (`art/karte3/h-innen/h1-vorher.txt`). Fassung 2 der Prüfung gegen Fassung 1 des Erzeugers: rot (`h1-fassung2-vorher.txt`: Wohnungen > 160 m², schmale Räume, Höchstzeit).
+Gegenproben (`--gegenprobe-h1`, 40 grüne Körper): eineWohnung, steil (Stufe 0,40 m), keinewand, wohnungoffen, ohnetreppenhaus, jederaum (HI7/HI8); keinegeschosse, treppeloch (HI5); bodenloch (HI4); wandloch (HI3); fensterzu (HI2); tuerzu (HI1).
+
+### Zweiter Prüfer (09.12., 06:2x–06:3x; 17 Befunde)
+Behoben: 1/6 Wohnungen nach Grundfläche mit Hausflur (WH19); 2 Treppenhaus nur mit Platz daneben, sonst Stiege (WH20); 3 Nischen statt Schlauchzimmer, tiefe Bänder geteilt (WH20); 4 Ladentür nicht über der Ecke; 7 kleine Seite immer zusammengelegt; 8 Zeit Mittel und Höchstwert; 9 Flutung des Erzeugers mit derselben Figur wie `frei`; 12–15 Prüfung geschärft (Obergrenzen, Raumbreite, Trennung in jedem Geschoss, HI8 Stufen, Gegenproben eineWohnung und steil); 16 Abnahme über alle Körper (LH8); 17 Strahl an Hausecken nur durch Öffnungen der eigenen Wand.
+Offen mit Grund: 5 Trennwand vor einem Fenster einer anderen Fassade (WH21, wird gezählt); 10 die Flutung des Erzeugers für das 1. OG gilt für alle Obergeschosse (Unterschiede: Fensterlücken je Geschoss, Geländer oben) – die Prüfung flutet jedes Geschoss selbst und zählt Abweichungen; 11 Stiege-Häuser mit Treppenraum am Antritt statt hinter der Haustür (HI7 zählt sie); 18 Häuser mit mehreren Treppenhäusern in gespiegelter Richtung nicht einzeln geprüft (die Prüfung läuft über sie mit).
+
 ## Quellen
 - `docs/plan/mechaniken-plan.md` Strang H (Stand 09.12.2026, gelesen 04:5x): Wortlaut, nahtlos, Umkreis 60 m, H0 „jedes Fenster des Rasters ist innen eine Öffnung an derselben Stelle (±5 cm)“.
 - `docs/plan/strang-lauf.md` Punkt 7 (Prüfung zuerst, Ausgangswert, Gegenproben) und 8 (Grenzen) – Stand 09.12.2026.
