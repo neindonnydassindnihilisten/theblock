@@ -85,8 +85,17 @@
       // Ladentüren aus der Karte ohne Tür-Achse in der Nähe: Tür am Punkt (nur wenn keine Tür bis 0,5 m neben ihr liegt)
       for (const t of LT[h.nr] || []) { const i = kanteBei(t), wa = wandRicht(P, i, t), A = P[i], dx = wa.B[0] - A[0], dz = wa.B[1] - A[1], tt = Math.max(0, Math.min(1, ((t[0] - A[0]) * dx + (t[1] - A[1]) * dz) / (dx * dx + dz * dz || 1)));
         const lk = Math.hypot(dx, dz) || 1, tk = Math.max(0.7 / lk, Math.min(1 - 0.7 / lk, tt)), c = [r3(A[0] + dx * tk), r3(A[1] + dz * tk)];   // ganz auf der Wand, nicht über der Ecke (Befund 4)
+        // WH18 (H1a Rest, entschieden nach Vorschlag): liegt der Punkt am Pfeiler, rückt die Tür in die nächste Achse, die das Raster als Öffnung im EG kennt
+        // (T, H, L, S, D), höchstens so weit, dass sie den Punkt noch überdeckt (Tür ±b/2 + 0,5 m); Breite dann 0,9–1,2 m, ganz in der Achse
+        let cc = c, bb = 1.2; { const Wr = h.waende.find(W => W.i === i), uP = (t[0] - A[0]) * wa.d[0] + (t[1] - A[1]) * wa.d[1];   /* Punkt der Karte, nicht der an die Wand gerückte */
+          const inAchse = Wr && Wr.achsen.some(a => /[THLSD]/.test(a.r) && Math.abs((a.c[0] - A[0]) * wa.d[0] + (a.c[1] - A[1]) * wa.d[1] - uP) <= a.b / 2 - 0.6);
+          if (Wr && !inAchse) { let best = null;
+            for (const a of Wr.achsen) { if (!/^[THLSD]$/.test(a.r)) continue; const ua = (a.c[0] - A[0]) * wa.d[0] + (a.c[1] - A[1]) * wa.d[1];
+              for (const b of [1.2, 1.1, 1.0, 0.9]) { const lo = ua - a.b / 2 + b / 2 + 0.02, hi = ua + a.b / 2 - b / 2 - 0.02; if (lo > hi) continue; const u = Math.max(lo, Math.min(hi, uP));
+                if (Math.abs(u - uP) <= b / 2 + 0.45 && (!best || Math.abs(u - uP) < best.d)) { best = { d: Math.abs(u - uP), u, b }; break; } } }
+            if (best) { cc = [r3(A[0] + wa.d[0] * best.u), r3(A[1] + wa.d[1] * best.u)]; bb = best.b; } } }
         if (lk >= 1.4 && !O.some(o => o.art === 'tuer' && o.i === i && Math.abs((c[0] - o.c[0]) * wa.d[0] + (c[1] - o.c[1]) * wa.d[1]) <= o.b / 2 + 0.5)) {
-          const o = { art: 'tuer', c, b: 1.2, y0: h.z, y1: r3(h.z + 2.4), d: wa.d, n: wa.n, i, r: 'K' }; O.push(o); tueren.push(o); } }
+          const o = { art: 'tuer', c: cc, b: bb, y0: h.z, y1: r3(h.z + 2.4), d: wa.d, n: wa.n, i, r: 'K' }; O.push(o); tueren.push(o); } }
       // Zugang ohne eigene Tür: Durchgang zum Nachbarkörper (beide Seiten), sonst Hoftür auf einer Wand ohne Raster (WH7)
       for (const z of zugaenge(h.haus)) if (z.a === h.nr || z.b === h.nr) { const i = kanteBei(z.c), wa = wandRicht(P, i, z.c);
         const o = { art: 'durchgang', c: z.c, b: 1.2, y0: z.a === h.nr ? h.z : r3(Y.reduce((b, y) => Math.abs(y - idx[z.a].z) < Math.abs(b - idx[z.a].z) ? y : b, Y[0])), d: wa.d, n: wa.n, i, r: 'Z' };
@@ -304,15 +313,17 @@
           for (const w of wl) { if (w.g !== g || w.gel || (w.trenn && o.art === 'fenster')) continue; const t = schnitt(w.A, w.B, p, q); if (t !== null) sperrt.push([w, t]); } } }   // Wohnungstrennwände bleiben zu (WH14)
       // Wände längs neben einer Tür (bis 0,45 m neben dem Weg 0,2–1,3 m hinter der Tür) bekommen dort eine Lücke
       for (const o of O) { if (o.art === 'fenster') continue; const g = ebeneVon(o.y0 + 0.05);
-        for (const w of wl) { if (w.g !== g || w.gel) continue; const dx = w.B[0] - w.A[0], dz = w.B[1] - w.A[1], l2 = dx * dx + dz * dz || 1; let tm = null, dm = 0.45;
-          for (let tt = 0.2; tt <= 1.3; tt += 0.1) { const x = o.c[0] + o.n[0] * tt, z = o.c[1] + o.n[1] * tt, t = Math.max(0, Math.min(1, ((x - w.A[0]) * dx + (z - w.A[1]) * dz) / l2)), d = Math.hypot(x - w.A[0] - t * dx, z - w.A[1] - t * dz); if (d < dm) { dm = d; tm = t; } }
-          if (tm !== null) sperrt.push([w, tm]); } }
+        for (const w of wl) { if (w.g !== g || w.gel) continue; const dx = w.B[0] - w.A[0], dz = w.B[1] - w.A[1], l2 = dx * dx + dz * dz || 1; let t0 = null, t1 = null;
+          for (let tt = 0.1; tt <= 1.31; tt += 0.05) { const x = o.c[0] + o.n[0] * tt, z = o.c[1] + o.n[1] * tt, t = Math.max(0, Math.min(1, ((x - w.A[0]) * dx + (z - w.A[1]) * dz) / l2)), d = Math.hypot(x - w.A[0] - t * dx, z - w.A[1] - t * dz);
+            if (d < 0.45) { t0 = t0 === null ? t : Math.min(t0, t); t1 = t1 === null ? t : Math.max(t1, t); } }
+          if (t0 !== null) { sperrt.push([w, t0]); if (t1 > t0) sperrt.push([w, t1], [w, (t0 + t1) / 2]); } } }   // ganze Strecke 0,1–1,3 m hinter der Tür frei (H1a Rest: Reststücke quer zur Tür)
       for (const [w, t] of sperrt) { const len = Math.hypot(w.B[0] - w.A[0], w.B[1] - w.A[1]) || 1, h0 = 0.75 / len; w.tueren.push([Math.max(0, t - h0), Math.min(1, t + h0)]); w.oeff = true; }
       // Erreichbarkeit (eigene Probe des Erzeugers): Flutung im Raster 0,25 m je Geschoss ab Vorplatz bzw. Außentüren; ist eine Zelle nicht erreicht,
       // bekommt die Wand zu einer erreichten Zelle derselben Wohnung (sonst einer beliebigen) eine Tür; bleibt sie unerreichbar, ist sie kein Raum (Abseite).
       const zw = zellen.map(z => z.pl.map(q => F.w(q[0], q[1])));
       const bbx = zw.map(pl => [Math.min(...pl.map(q => q[0])), Math.max(...pl.map(q => q[0])), Math.min(...pl.map(q => q[1])), Math.max(...pl.map(q => q[1]))]);
       const eigG = ownG;
+      const zFach = new Map(); bbx.forEach((b, c) => { for (let i = Math.floor(b[0] / 2); i <= Math.floor(b[1] / 2); i++) for (let j = Math.floor(b[2] / 2); j <= Math.floor(b[3] / 2); j++) { const k = i * 100003 + j; if (!zFach.has(k)) zFach.set(k, []); zFach.get(k).push(c); } });   // Zellen in Fächern zu 2 m (Zeit, H1a Rest)
       const festG = g => { const L = []; for (const w of wl) { if (w.g !== g) continue; const T = w.tueren.slice().sort((a, b) => a[0] - b[0]); let x = 0; const at = t => [w.A[0] + (w.B[0] - w.A[0]) * t, w.A[1] + (w.B[1] - w.A[1]) * t];
         for (const [a, b] of T) { if (a > x + 1e-6) L.push([at(x), at(a)]); x = Math.max(x, b); } if (x < 1 - 1e-6) L.push([at(x), at(1)]); }
         const Lb = L.map(([a, b]) => [a, b, Math.min(a[0], b[0]) - 0.45, Math.max(a[0], b[0]) + 0.45, Math.min(a[1], b[1]) - 0.45, Math.max(a[1], b[1]) + 0.45]);
@@ -330,7 +341,7 @@
         while (Q.length) { const k = Q.pop(), i = Math.floor(k / nzF), j = k % nzF; for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = i + di, b = j + dj; if (a < 0 || b < 0 || a >= nxF || b >= nzF) continue; const kk = a * nzF + b; if (!seen[kk] && frei2(kk)) { seen[kk] = 1; Q.push(kk); } } }
         const erreicht = zw.map(() => false);   // je erreichter Rasterpunkt die Zelle suchen (Rahmen zuerst)
         for (let k = 0; k < seen.length; k++) { if (!seen[k]) continue; const x = xs0 + Math.floor(k / nzF) * 0.25, z = zs0 + (k % nzF) * 0.25;
-          for (let c = 0; c < zw.length; c++) { if (erreicht[c]) continue; const b = bbx[c]; if (x < b[0] || x > b[1] || z < b[2] || z > b[3]) continue; if (drin(zw[c], x, z)) { erreicht[c] = true; break; } } }
+          for (const c of zFach.get(Math.floor(x / 2) * 100003 + Math.floor(z / 2)) || []) { if (erreicht[c]) continue; const b = bbx[c]; if (x < b[0] || x > b[1] || z < b[2] || z > b[3]) continue; if (drin(zw[c], x, z)) { erreicht[c] = true; break; } } }
         return erreicht; };
       const abseite = {};   // g-Gruppe (0 oder 1 = alle Obergeschosse) → Set der Zellen ohne Weg
       if (mut !== 'keinewand') for (const gg of s > 1 ? [0, 1] : [0]) {
