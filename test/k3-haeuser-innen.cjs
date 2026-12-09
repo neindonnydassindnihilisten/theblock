@@ -196,7 +196,7 @@ function pruefe(Gen, HS, Gen2) {
           const seen = new Set(), Q = [[st[0], st[1]]], fremd = new Set(); seen.add(st.join(',')); let it = 0;
           while (Q.length && it++ < 60000) { const [x, z] = Q.pop(), rm = raumBei(x, z, y1); if (rm && rm.wohnung && rm.wohnung !== w) fremd.add(rm.wohnung);
             for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const X = +(x + dx * REGELN.raster).toFixed(3), Zz = +(z + dz * REGELN.raster).toFixed(3), k = X + ',' + Zz; if (seen.has(k)) continue; seen.add(k);
-              const b = B(X, Zz, y1); if (b === null || Math.abs(b - y1) > REGELN.bodenTol || !Gen.frei(nr, X, Zz, b, REGELN.r)) continue; const r2 = raumBei(X, Zz, y1); if (!r2 || r2.art === 'treppenhaus') continue; Q.push([X, Zz]); } }
+              const b = B(X, Zz, y1); if (b === null || Math.abs(b - y1) > REGELN.bodenTol || !Gen.frei(nr, X, Zz, b, REGELN.r)) continue; const r2 = raumBei(X, Zz, y1); if (!r2 || r2.art === 'treppenhaus' || r2.art === 'flur') continue; /* Treppenhaus und Hausflur sind gemeinsame Wege (WH19) */ Q.push([X, Zz]); } }
           ok('HI7', fremd.size === 0, nr + ' Wohnung ' + w + ': ohne Treppenhaus erreichbar sind ' + [...fremd].join(', ')); } }
     }
     // HI8 Treppen: Stufen nur aus boden gemessen, in 5-cm-Schritten entlang der Laufachse
