@@ -1960,3 +1960,8 @@ Offen waren `erfahrungen.md` 9, 14, 15, 16, 17, 18 (3, 6, 7, 8, 10, 11, 12 hatte
 - Paket **P Kampf-Prototyp**: Strang H direkt nach M0, Ziel Abendfassung 09.12.; darf den Motor als eigene Schicht oder Kopie ändern, mit Bauzettel.
 - 09.12., 01:08: „Animationen werden mit mehr zeichnungen bzw. mit kreativ gestalteten "stop motion" effekten gut umsetzbar glaube ich“ → Stop-Motion aus gezeichneten Phasen in Bewertung (2b) und Prototyp P (Schlag, Treffer, Schuss; fal höchstens 5 Bilder).
 - 09.12., 01:09: Trefferzonen und maßgeschneiderte Zeichnungen → Prototyp P mit Kopf/Körper, Reserve R8, Speichergrenzen in `motor-bewertung.md` 2c; Frage: HTML plus Bildordner.
+
+## 09.12.2026, 01:11 – Grundsatz: Qualität vor alten Festlegungen; Spiel darf aus mehreren Dateien bestehen
+- Wortlaut: „Klar, wir haben keine Begrenzungen, da es uns ja um ein PC spiel geht. Für mich ist grundsätzlich nichts in Stein gemeiselt, vor allem wenn es Möglichkeiten gibt für mehr Qualität zu sorgen.“
+- **Grundsatz:** Keine Festlegung ist in Stein gemeißelt, wenn ein anderer Weg mehr Qualität bringt. Solche Änderungen werden vorgeschlagen und begründet; entschieden wird weiter mit dem Projektinhaber.
+- **Spieldatei:** darf „HTML plus Bildordner“ oder mehrere Dateien sein (ersetzt „eine HTML-Datei je Bau“ aus CLAUDE.md 1, sobald es gebraucht wird; CLAUDE.md wird beim nächsten Bau mit Okay nachgezogen). Lieferung an den Projektinhaber dann als Ordner (bisher „keine ZIP, nur die Spieldatei“ – wie geliefert wird, bei der ersten solchen Fassung fragen).

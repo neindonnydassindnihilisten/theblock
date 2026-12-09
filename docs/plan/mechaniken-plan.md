@@ -154,7 +154,7 @@ Keine Karten- oder Generatoränderung, keine Namen, Sprüche, Slang (nur `[Platz
 - Radio: Sender, Musikrichtungen, Moderation (bis dahin Platzhalter).
 - Wetter: soll Regen das Fahren rutschiger machen (braucht eine Änderung an fahren.js)? (offen)
 - Story und Ende (Abspann oder endlos)? (offen, bis dahin Platzhalter)
-- Spieldatei als „HTML plus Bildordner“ statt einer Datei, sobald viele Zeichnungen kommen (`motor-bewertung.md` 2c)? (offen)
+- (beantwortet 09.12., 01:11: Spieldatei darf HTML plus Bildordner sein; Grundsatz „nichts in Stein gemeißelt, wenn es der Qualität dient“)
 - (beantwortet 09.12., 00:50/00:53: Notdienste als Weltsysteme in die Hauptreihe, Spieler-Jobs in die Reserve; keine Beziehungen/Dates; Radio-Material liefern Kollegen später, System dafür vorbereiten)
 - (beantwortet 09.12., 00:35–00:44: Fragerunde zum Ideen-Durchgang, siehe `entscheidungen.md`)
 - (beantwortet 09.12., 00:10: Pleiten 3–6 %, Innenräume nahtlos)
