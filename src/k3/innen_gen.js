@@ -226,14 +226,14 @@
         for (const c of cellsOf(q)) { const pl = kappe(PL, ua, ub, c.v0, c.v1); if (pl.length < 3 || flaeche(pl) < 0.3) continue; zellen.push(Object.assign({ q, pl, th: c.own === 'TH' ? q.th : null }, c)); } }
       // große Zellen (ab 45 m², mindestens 4,8 m tief) werden quer geteilt: keine Ein-Raum-Wohnung, kein Saal (H1a Rest, HI7 „in einem Raum“)
       if (h.art !== 'halle' && h.art !== 'schuppen' && s >= 2) for (let i = zellen.length - 1; i >= 0; i--) { const z = zellen[i]; if (z.th || z.own === 'FLUR' || flaeche(z.pl) < 45) continue;   /* nur Häuser mit Wohnungen; im EG eines Ladens oder Hauses ohne Treppenhaus bleibt die Teilung ohne Wand (Befund 1); Hälften werden wieder geprüft (Befund 2) */ const vs = z.pl.map(p => p[1]), r0 = Math.max(z.v0, Math.min(...vs)), r1 = Math.min(z.v1, Math.max(...vs));
-        if (r1 - r0 < 2 * M.zimmerMin) continue; const m = r3((r0 + r1) / 2), a = kappe(z.pl, -1e9, 1e9, -1e9, m), b = kappe(z.pl, -1e9, 1e9, m, 1e9); if (a.length < 3 || b.length < 3) continue;
+        if (r1 - r0 < 2 * M.zimmerMin) continue; const m = r3((r0 + r1) / 2), a = kappe(z.pl, -1e9, 1e9, -1e9, m), b = kappe(z.pl, -1e9, 1e9, m, 1e9); if (a.length < 3 || b.length < 3 || flaeche(a) < 12 || flaeche(b) < 12) continue;   /* keine Splitter (HI4) */
         zellen.splice(i, 1, Object.assign({}, z, { pl: a, v1: m, halb: z.halb || i + 1 }), Object.assign({}, z, { pl: b, v0: m, halb: z.halb || i + 1 })); i += 2; }
       // Wohnungen auf Flurseiten: Zellen je Band vom Treppenhaus nach außen sammeln, bis die Zielgröße erreicht ist (Rest unter der halben Zielgröße zur letzten)
       for (const e of flurSeite) { const rechts = e.endsWith('R');
         for (const z of zellen) if (z.q.th && !z.th && z.own === e) z.band = 'h';   // Hinterraum zählt zur Hofseite, als erster (am Treppenhaus)
-        for (const band of ['v', 'h']) { const L = zellen.filter(z => z.own === e && z.band === band).sort((a, b) => (b.q.th ? 1 : 0) - (a.q.th ? 1 : 0) || (rechts ? a.q.a - b.q.a : b.q.a - a.q.a)); let k = 0, sum = 0; const grp = [];
-          for (const z of L) { const a = flaeche(z.pl); if (sum >= zielW || (sum > 0 && sum + a > M.wohnMax)) { k++; sum = 0; } z.own = e + band + k; sum += a; grp[k] = (grp[k] || 0) + a; }   // nie über wohnMax (H1a Rest)
-          if (k > 0 && grp[k] < zielW / 2 && grp[k] + grp[k - 1] <= M.wohnMax) for (const z of L) if (z.own === e + band + k) z.own = e + band + (k - 1); }
+        for (const band of ['v', 'h']) { const L = zellen.filter(z => z.own === e && z.band === band).sort((a, b) => (b.q.th ? 1 : 0) - (a.q.th ? 1 : 0) || (rechts ? a.q.a - b.q.a : b.q.a - a.q.a)); let k = 0, sum = 0; const grp = [], anz = [];
+          for (const z of L) { const a = flaeche(z.pl); if (sum >= zielW || (sum > 0 && sum + a > M.wohnMax)) { k++; sum = 0; } z.own = e + band + k; sum += a; grp[k] = (grp[k] || 0) + a; anz[k] = (anz[k] || 0) + 1; }   // nie über wohnMax (H1a Rest)
+          if (k > 0 && ((grp[k] < zielW / 2 && grp[k] + grp[k - 1] <= M.wohnMax) || (anz[k] === 1 && grp[k] >= 45 && grp[k] + grp[k - 1] <= 155))) for (const z of L) if (z.own === e + band + k) z.own = e + band + (k - 1); }
            }
       // Zellen ohne Stehfläche (kein Punkt 0,35 m vom Rand) sind Wandreste, keine Räume
       const stehen = (pl, r) => { const us = pl.map(q => q[0]), vs = pl.map(q => q[1]); for (let u = Math.min(...us); u <= Math.max(...us); u += 0.2) for (let v = Math.min(...vs); v <= Math.max(...vs); v += 0.2) if (drin(pl, u, v) && randAbst(pl, u, v) >= r) return true; return false; };
