@@ -104,6 +104,8 @@ if (lauf('A1')) {
 // ---------- Fälle für A2/A3 (je gebaute Handlung: Vorbereitung, Folge am Kern, Gegenlage) ----------
 // vor(w) → { ziel, arg } oder Text (Fall nicht herstellbar = rot); s = echte Sekunden danach; folge(w, v) → true/Text; gegen(w) → Lage, in der die Handlung nicht gelingen darf.
 const ort = (w, art, f) => w.A.orte(art).find(o => !f || f(o));
+// Vorbereitung, die abbricht (z. B. kein passender Ort in einer verfälschten Fassung), ist ein Befund, kein Absturz der Prüfung (Befund 09.12., 04:30)
+const vorS = (F, w) => { try { return F.vor(w); } catch (er) { return 'Vorbereitung bricht ab: ' + er.message; } };
 const an = (w, o) => setz(w.W, o.pk[o.pk.length - 1][0], o.pk[o.pk.length - 1][1]);
 const weit = w => setz(w.W, -5000, -5000);
 const ladenArt = (w, arten, extra) => ort(w, 'laden', o => arten.includes(o.laden) && o.pk.length > 1 && (!extra || extra(o)));
@@ -272,7 +274,7 @@ if (lauf('A2') || lauf('A3')) {
     if (!['ueberall', 'fahrt_taxi', 'fahrt_bus', 'fahrt_tram', 'drin', 'gewahrsam'].includes(x.wo)) {
       const g = welt(); weit(g); const r = g.A.tue(x.id, v.ziel, v.arg); pruef(A2, !r.ok, x.id + ': Gegenlage weit weg → ' + (r.ok ? 'GELUNGEN (falsch)' : r.grund));
       // derselbe Aufruf direkt am Kern (an der Schicht vorbei): auch der Kern muss weit weg ablehnen (zweiter Prüfer, Befund 19)
-      const g2 = welt(); if (x.wo === 'person') { const v2 = F.vor(g2), m = g2.A.person(); if (m) { weit(g2); const k = AK3.form(x.tue(g2.T, m, typeof v2 === 'object' ? v2.arg : v.arg)); pruef(A2, !k.ok, x.id + ': Kern weit weg → ' + (k.ok ? 'GELUNGEN (falsch)' : k.grund)); } } else { const v2 = F.vor(g2); weit(g2); if (g2.T.auto && g2.T.auto.x !== undefined) { g2.T.auto.x = -5000; g2.T.auto.y = -5000; } const k = AK3.form(x.tue(g2.T, typeof v2 === 'object' ? v2.ziel : v.ziel, typeof v2 === 'object' ? v2.arg : v.arg)); pruef(A2, !k.ok, x.id + ': Kern weit weg → ' + (k.ok ? 'GELUNGEN (falsch)' : k.grund)); }
+      const g2 = welt(); if (x.wo === 'person') { const v2 = vorS(F, g2), m = g2.A.person(); if (m) { weit(g2); const k = AK3.form(x.tue(g2.T, m, typeof v2 === 'object' ? v2.arg : v.arg)); pruef(A2, !k.ok, x.id + ': Kern weit weg → ' + (k.ok ? 'GELUNGEN (falsch)' : k.grund)); } } else { const v2 = F.vor(g2); weit(g2); if (g2.T.auto && g2.T.auto.x !== undefined) { g2.T.auto.x = -5000; g2.T.auto.y = -5000; } const k = AK3.form(x.tue(g2.T, typeof v2 === 'object' ? v2.ziel : v.ziel, typeof v2 === 'object' ? v2.arg : v.arg)); pruef(A2, !k.ok, x.id + ': Kern weit weg → ' + (k.ok ? 'GELUNGEN (falsch)' : k.grund)); }
     } else if (x.wo !== 'ueberall') {
       const g = welt(); const r = g.A.tue(x.id, null, v.arg); pruef(A2, !r.ok && r.grund === 'nicht_hier', x.id + ': Gegenlage ohne ' + x.wo + ' → ' + (r.ok ? 'GELUNGEN (falsch)' : r.grund));
     }
@@ -280,19 +282,21 @@ if (lauf('A2') || lauf('A3')) {
 }
 
 // ---------- A4 Angebot = Kern ----------
-const DIST = ['zu_weit', 'keine_tuer', 'kein_ort', 'nichts_hier', 'kein_halt', 'nicht_moeglich', 'kein_offener_laden', 'keine_offene_werkstatt', 'kein_taxi', 'keine_zelle'];
+const DIST = ['zu_weit', 'keine_tuer', 'kein_ort', 'nichts_hier', 'kein_halt', 'nicht_moeglich', 'kein_offener_laden', 'keine_offene_werkstatt', 'kein_taxi', 'keine_zelle', 'kein_angebot'];   // kein_angebot: die Schicht bietet etwas an, das der Kern nicht hat (Befund 09.12., 04:25)
 // Werte, mit denen A4 den Kern bis zur Abstandsprüfung bringt (sonst lehnt er vorher aus anderem Grund ab)
+const WAGEN = new Set(['rennen_starten', 'reparieren', 'auto_kaufen', 'auto_holen', 'tunen']);
 const ARG0 = { abheben: pf(10), einzahlen: pf(10), ins_versteck: pf(10), aus_versteck: pf(10), waschen: pf(10), fach_einlegen: pf(10), fach_heraus: pf(10) };
 if (lauf('A4')) {
   const P = 'A4 Angebot = Kern';
   for (const x of gebaut) {
     if (!x.r || x.wo === 'taxi') continue;   // Taxi: kein Ort, sondern ein haltendes Taxi (A2 taxi_einsteigen)
     let w = welt();
-    const wagen = !!x.von && /wo\(\)|SC\.lage/.test(x.von.toString());
+    // Wagen-Handlungen nach den Kernen (rennen.wo, autohaendler.wo, schaden.lage messen vom Wagen), nicht nach der Zeile – sonst prüft die Zeile sich selbst (Befund 09.12., 04:30: Gegenprobe „Tuner von der Figur“ blieb grün)
+    const wagen = WAGEN.has(x.id);
     const orte = w => x.wo === 'unterschlupf' ? w.T.Q.unterschlupfe().map(u => ({ id: u.id, pk: [[u.x, u.y]] })) : w.A.orte(x.wo).filter(o => !x.filter || x.filter(o, w.T, w.D));
     // Orte, die erst durch einen Zustand passen (eigene Wohnung, Stelle, Schutzgeld): Lage aus dem Fall herstellen
     let v0 = null;
-    if ((wagen || !orte(w).length) && FALL[x.id]) { const v = FALL[x.id].vor(w); v0 = v; if (typeof v === 'string') { pruef(P, false, x.id + ': Lage für A4 nicht herstellbar – ' + v); continue; } }
+    if ((wagen || !orte(w).length) && FALL[x.id]) { const v = vorS(FALL[x.id], w); v0 = v; if (typeof v === 'string') { pruef(P, false, x.id + ': Lage für A4 nicht herstellbar – ' + v); continue; } }
     const liste = orte(w);
     if (!liste.length) { pruef(P, false, x.id + ': keine Orte (' + x.wo + ')'); continue; }
     const r = x.r(w.T); let n = 0;
@@ -308,24 +312,29 @@ if (lauf('A4')) {
       { const L = w.A.angebote(); if (!L.some(a => a.h === x.id) && !(L.length >= w.A.R.liste_max && L.every(a => a.rang < 2))) pruef(P, false, x.id + ' ' + o.id + ': im Radius, aber nicht in der Liste (' + L.map(a => a.h).join(',') + ')'); }
       const roh = x.tue(w.T, o.id, x.id in ARG0 ? ARG0[x.id] : (v0 && typeof v0 === 'object' ? v0.arg : undefined)); const e = AK3.form(roh);
       // gelungen: der Zustand hat sich geändert (drinnen, gekauft …) – für den Außen-Fall und den nächsten Ort eine frische Welt in derselben Lage
-      if (e.ok) { w = welt(); if ((wagen || !orte(w).length) && FALL[x.id]) v0 = FALL[x.id].vor(w); }
+      if (e.ok) { w = welt(); if ((wagen || !orte(w).length) && FALL[x.id]) v0 = vorS(FALL[x.id], w); }
       if (!e.ok && DIST.includes(e.grund)) pruef(P, false, x.id + ' ' + o.id + ': angeboten, Kern sagt „' + e.grund + '“');
       // außen: 1 m über dem Rand, weg von allen Punkten des Orts
       hin(p[0] + ux * (r + 1), p[1] + uy * (r + 1));
-      const mp = x.von ? x.von(w.T) : w.W.spieler;   // Messpunkt wie in der Schicht (Wagen-Handlungen: der Wagen)
+      const mp = wagen && w.T.auto ? w.T.auto : w.W.spieler;   // Messpunkt des Kerns (Wagen-Handlungen: der Wagen)
       const fern = o.pk.every(k => Math.hypot(k[0] - mp.x, k[1] - mp.y) > r);
       if (fern && w.A.ziele(x).some(z => z.id === o.id)) pruef(P, false, x.id + ' ' + o.id + ': außen angeboten');
       // außen am Kern: lehnt er nicht ab, ist die Schicht strenger als der Kern (zweiter Prüfer, Befund 20) – nur wenn kein anderer Ort derselben Art in Reichweite liegt
-      if (fern && !w.A.ziele(x).length) { const k = AK3.form(x.tue(w.T, o.id, x.id in ARG0 ? ARG0[x.id] : (v0 && typeof v0 === 'object' ? v0.arg : undefined))); if (k.ok) { pruef(P, false, x.id + ' ' + o.id + ': außen nicht angeboten, aber der Kern führt aus'); w = welt(); if ((wagen || !orte(w).length) && FALL[x.id]) v0 = FALL[x.id].vor(w); } }
+      if (fern && !w.A.ziele(x).length) { const k = AK3.form(x.tue(w.T, o.id, x.id in ARG0 ? ARG0[x.id] : (v0 && typeof v0 === 'object' ? v0.arg : undefined))); if (k.ok) { pruef(P, false, x.id + ' ' + o.id + ': außen nicht angeboten, aber der Kern führt aus'); w = welt(); if ((wagen || !orte(w).length) && FALL[x.id]) v0 = vorS(FALL[x.id], w); } }
       n++;
     }
     pruef(P, n > 0, x.id + ': ' + n + ' Orte am Rand geprüft (r = ' + r + ' m)');
   }
   // Personen: Kontaktabstand von Leute II
-  const w = welt(); an(w, ort(w, 'halt_bus')); w.W.laufe_echt(8); const m = w.T.F.leute[0], q = w.T.N2.lage0(m), rk = w.T.N2.R.kontakt_m;
-  setz(w.W, q.x + rk - 0.05, q.y); const pi = w.A.person(); pruef(P, !!pi && w.T.N2._nah(pi), 'Person am Rand innen: ' + (pi ? 'angeboten, Kern nah' : 'nicht angeboten'));
-  for (const mm of w.T.F.leute) { const qq = w.T.N2.lage0(mm); if (Math.hypot(qq.x - q.x - rk - 1, qq.y - q.y) <= rk + 0.01 && mm !== m) { /* ein anderer steht nah: dieser Fall ist nicht eindeutig */ } }
-  setz(w.W, q.x + rk + 1, q.y); const pa = w.A.person(); pruef(P, !pa || w.T.N2._nah(pa), 'Person außen: ' + (pa ? 'angeboten (Kern ' + (w.T.N2._nah(pa) ? 'nah – anderer Läufer' : 'NICHT nah') + ')' : 'nicht angeboten'));
+  // ein Läufer, neben dem im Umkreis von 2·Kontakt + 5 m kein anderer steht – sonst misst „außen“ den Nachbarn (Befund 09.12., 04:20: Gegenprobe „Person zu weit“ blieb grün)
+  const w = welt(); an(w, ort(w, 'halt_bus')); w.W.laufe_echt(8); const rk = w.T.N2.R.kontakt_m, L0 = w.T.F.leute.map(mm => [mm, w.T.N2.lage0(mm)]);
+  const frei = L0.find(([mm, q]) => L0.every(([m2, q2]) => m2 === mm || Math.hypot(q2.x - q.x, q2.y - q.y) > 2 * rk + 5));
+  if (!frei) pruef(P, false, 'Person: kein einzeln stehender Läufer gefunden (' + L0.length + ' Läufer)');
+  else {
+    const [m, q] = frei;
+    setz(w.W, q.x + rk - 0.05, q.y); const pi = w.A.person(); pruef(P, pi === m && w.T.N2._nah(pi), 'Person am Rand innen: ' + (pi === m ? 'angeboten, Kern nah' : pi ? 'ein anderer angeboten' : 'nicht angeboten'));
+    setz(w.W, q.x + rk + 1, q.y); const pa = w.A.person(); pruef(P, !pa, 'Person 1 m außen: ' + (pa ? 'angeboten (Kern ' + (w.T.N2._nah(pa) ? 'nah' : 'NICHT nah') + ')' : 'nicht angeboten') + ', Läufer Nr. ' + m.nr);
+  }
 }
 
 // ---------- A5 Keine Knöpfe, keine Seite; A6 Geld nur über Kerne (statisch) ----------
