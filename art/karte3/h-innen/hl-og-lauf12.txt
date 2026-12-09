@@ -1,0 +1,17 @@
+Körper mit Laden 462, Obergeschosse/Treppen anders: 46
+   100922: Wohnungen 6→6, Wände OG 200.6→216.0
+   100926: Fläche 100926-G1-T0R, Wände OG 62.1→62.0
+   100961: Fläche 100961-G1-T0Lh0, Wände OG 177.8→167.6
+   101010: Fläche 101010-G1-T0L, Wände OG 83.5→81.4
+   101014: Läufe 6→2, Wohnungen 2→2, Wände OG 41.9→27.0
+   101015: Läufe 9→3, Wohnungen 3→3, Wände OG 49.9→30.3
+   101342: Fläche 101342-G1-T0Lh0, Wände OG 167.5→168.1
+   101540: Fläche 101540-G1-T0Lh0, Wände OG 129.9→131.7
+   101608: Läufe 9→3, Wohnungen 3→3, Wände OG 92.8→59.8
+   101626: Fläche 101626-G1-T0L, Wände OG 95.9→95.3
+   101669: Fläche 101669-G1-T0L, Wände OG 102.9→90.5
+   101753: Fläche 101753-G1-T0R, Wände OG 144.0→117.7
+   102470: Wohnungen 8→4, Wände OG 159.4→133.9
+   102740: Läufe 9→3, Wohnungen 3→3, Wände OG 97.8→73.4
+   103130: Wohnungen 8→4, Wände OG 154.1→149.5
+NICHT GRÜN
