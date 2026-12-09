@@ -1,9 +1,9 @@
 {
- "status": "läuft",
- "start": "2026-12-09 17:48",
- "herzschlag": "2026-12-09 18:08",
+ "status": "frei",
+ "start": "2026-12-09 19:49",
+ "herzschlag": "2026-12-09 20:17",
  "strang": "H",
- "auftrag": "2026-12-09-1748-h2a",
- "paket": "H2a Rest weiter (Lauf 12)",
- "notiz": "Lauf H 11 (2026-12-09 15:48–2026-12-09 16:58): H2a Rest teilweise – HL1 23→4, HL10 grün, HL10–HL13 neu; voller Lauf 3908→3906 (2 neu rot, benannt); nicht in der Hauptfassung"
+ "auftrag": "2026-12-09-1949-h2a",
+ "paket": "H2a Rest Teil 4 teilweise (Lauf 14); nächstes: H2a Rest Teil 5 – Frage 12 (102292, Wohnkörper nicht durch Läden) und Frage 11 (Hallen) nach Vorgabe 4b mit Prüfung zuerst, dann Einbau MH_H2, Welttest, zweiter Prüfer; dann H2b",
+ "notiz": "Lauf H 14 (2026-12-09 19:49–20:17): H2a Rest Teil 4 – Schalter mit getauschten Seiten (WH68), Lager am ummauerten Treppenhaus (WH69): HL3, HL12, 107397 grün; nur 4 Körper anders (Vergleich aller 4103); offen HL7 102292 (Frage 12) und Zeit (alt und neu rot im selben Container, Hafenhallen); nicht in der Hauptfassung"
 }

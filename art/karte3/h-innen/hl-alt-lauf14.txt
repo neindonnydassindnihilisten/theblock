@@ -1,0 +1,22 @@
+HL0 Ladentüren der Karte 443, ohne Körper mit Raster 0; Läden an Körpern mit Raster 448 in 439 Körpern
+HL1 grün
+HL2 grün
+HL3 ROT 1 Befunde an 1 Körpern
+   104889: L035 Schalter 4.50 von 9.80
+HL4 grün
+HL5 grün
+HL6 grün
+HL7 ROT 2 Befunde an 2 Körpern
+   102292: L409 ohne Lager (64 m²)
+   107397: L270 ohne Lager (89 m²)
+HL8 grün
+HL9 grün
+HL10 grün
+HL11 grün
+HL12 ROT 2 Befunde an 2 Körpern
+   101342: L367 Verkäufer näher an der Tür als der Kunde (76/81)
+   105998: L398 Verkäufer näher an der Tür als der Kunde (89/97)
+HL13 grün
+HL14 grün
+Zeit der Läden je Körper (Zusatz): Mittel 12.6 ms, höchstens 185 ms ROT
+NICHT GRÜN

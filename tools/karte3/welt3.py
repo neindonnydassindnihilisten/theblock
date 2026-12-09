@@ -2229,6 +2229,33 @@ if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
             soll='Fortschritt im Pausenmenü (Paket U3c; Gegencheck 09.12. „Statistik und Fortschritt (Ruf, Besitz, Sammelsachen, Taten) als Seite im Pausenmenü, für Langzeitmotivation“). Esc → „Fortschritt“: Tage in der Stadt; Ruf (Ruf, Arten von Taten, geschaffte große Dinger, das nächste und was fehlt); Besitz (Bargeld, Konto, Verstecke, davon schwarz, Wohnungen, Mietshäuser, Betriebe, Labore, Autos); Sammelsachen (Tonträger n von 40); Taten (18 Zähler: Überfälle, Beute, Autos geklaut, Schüsse, Festnahmen, Aufträge, Schichten …). Zum Ausprobieren: ein paar Schüsse (Test: Beutel), ein Auto klauen, dann wieder Esc → Fortschritt. Die Taten zählen über Speichern und Laden weiter: hier in der Wohnung speichern (wie „Test: Menü – Speichern als Seite“), Seite laden, Fortschritt ansehen.',
             fehlt='Aussehen ist Platzhalter (Papierblatt, keine Bilder); keine Erfolge oder Prozentzahl (Design – Frage); Taten aus Seiten vor U3c beginnen bei 0; Kennungen der großen Dinger als [juwelier] usw.'))
 # MH-M U3c Ende
+# MH-M K1b Anfang (Strang M, Auftrag 2026-12-09-1819-k1b, Bauzettel docs/plan/bauzettel-basis-mh.md Abschnitt 7): Sprungpunkte „Test: Kesselhaus – …“ an den Stellflächen des Raums
+# kesselhaus aus D['innen'] (Mitte der Fläche; Empore mit innen_y der Ebene) und am Startort; was der Sprung mitbringt, legt basis_schicht.js dazu
+if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1' and D.get('innen'):
+    _KR = next((r for r in D['innen']['raeume'] if r['id'] == 'kesselhaus'), None)
+    if _KR:
+        _KE = {e['n']: e['y'] for e in _KR['ebenen']}
+        def _kh(fid):
+            _f = next(f for f in _KR['stellflaechen'] if f['id'] == fid); _p = _f['p']
+            return sum(q[0] for q in _p) / len(_p), sum(q[1] for q in _p) / len(_p), _f['ebene']
+        _KS = ('Kesselhaus als Basis (Paket K1; Entscheidungen 11.11., 22:02–23:04, 09.12., 00:39; geplant-nicht-im-plan.md 1 und 10). Unterschlupf wie San Andreas: am Bett Schlafen (Uhr 8 Stunden weiter) '
+               'und Speichern (wird eine Seite im Pausenmenü, Uhr + 6 Stunden); am Kleiderschrank (Wohnbereich, freie Fläche) Kleidung wechseln – alle je getragenen Kleidungen; am Lagerplatz in der Halle Waffen '
+               'und Ware ein- und auslagern (bis 200 Stück). Alles über Taste L (Menü der Handlungen) mit Auswahl. ')
+        _KF = 'Aussehen und Texte sind Platzhalter (Blatt aus Papier, [Ladebild …], [Hinweis …]); kein Schrank- oder Lagermöbel (Stellflächen der Innendaten); keine Heilung im Schlaf (Frage); Growhaus, Stellplätze und Einrichten kommen mit K2–K4 (mechaniken-plan.md).'
+        _st = next((o for o in D['orte'] if '(Start)' in o['n']), D['orte'][0])
+        _kn = []
+        for _fid, _n, _z in (('wohnen_bett', 'Test: Kesselhaus – Bett (Schlafen, Speichern)', 'Hier: am Bett auf der Empore. L → „Schlafen (8 Stunden)“ oder „Speichern (Kesselhaus)“. In der Halle darunter wird das Bett nicht angeboten.'),
+                             ('wohnen_frei', 'Test: Kesselhaus – Kleiderschrank', 'Hier: an der freien Fläche des Wohnbereichs (Kleiderschrank). Der Sprung legt eine zweite Kleidung in den Schrank. L → „Kleidung wechseln“ → Auswahl.'),
+                             ('lager_1', 'Test: Kesselhaus – Lager (Waffe und Ware)', 'Hier: am Lagerplatz in der Halle. Der Sprung gibt eine Pistole und 5 Stück Ware. L → „Waffe ins Lager“ / „Ware ins Lager“ (1, 10, alles), danach „… aus dem Lager“.')):
+            _x, _y, _e = _kh(_fid); _o = dict(n=_n, x=round(_x, 2), z=round(_y, 2), blick=0.0, fest=1, neu=1, k='Neu zum Testen', soll=_KS + _z, fehlt=_KF)
+            if _e: _o['innen_y'] = _KE[_e]
+            _kn.append(_o)
+        _kn.append(dict(n='Test: Kesselhaus – Neues Spiel (Anfang)', x=_st['x'], z=_st['z'], blick=_st.get('blick', 0.0), fest=1, neu=1, k='Neu zum Testen',
+            soll=_KS + 'Hier: der Anfang eines neuen Spiels (wie „Neues Spiel“ im Hauptmenü): drei Ladebilder als Blatt – [Knast], [Anwalt], [Schlüssel vom anonymen Wohltäter] – weiter mit Enter, Leertaste oder Klick; '
+                 'danach stehst du am Bahnhofsvorplatz mit 0 DM (das Startgeld nimmt der Anwalt), das Ziel Kesselhaus steht auf Karte und Minikarte. Betrittst du das Kesselhaus, beginnt der Einstieg: oben in der Mitte '
+                 'ein Hinweis – erstes Geld, erster Einkauf, erstes Auto (ohne Sperre, frei spielbar).', fehlt=_KF))
+        for _i, _o in enumerate(_kn): D['orte'].insert(1 + _i, _o)
+# MH-M K1b Ende
 # MH-M Abend Anfang (Strang M, Auftrag 2026-12-09-1718-abend, strang-lauf.md Punkt 10: „Neu zum Testen“ zeigt nur die neuen Stellen der Stränge M/H und des Lichts):
 # die Sprungpunkte der Spielfassung vom 03.12. („Test: Spiel – …“) rücken in eine eigene Gruppe. Nur mit SPIEL=1 und MH_M=1; Lage, Reihenfolge und Inhalt bleiben gleich.
 if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
@@ -2482,6 +2509,13 @@ if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
     _k = html.rindex('</script></body></html>')
     html = html[:_k] + '</script><script>' + open('src/k3/aktionen.js').read() + '\n;' + open('tools/karte3/aktionen_schicht.js').read() + html[_k:]
 # MH-M M1c Ende
+# MH-M K1b Anfang: Basis-Kern und -Schicht direkt nach der Aktionsschicht und vor der Menü-Schicht (die Menü-Schicht ruft __basis beim Laden und bei „Neues Spiel“)
+if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
+    _pk = subprocess.run([sys.executable, 'tools/pruef_kommentar.py', 'tools/karte3/basis_schicht.js', 'src/k3/basis.js'], capture_output=True, text=True)
+    assert _pk.returncode == 0, 'K1b: Code im Zeilenkommentar (F86): ' + _pk.stdout
+    _k = html.rindex('</script></body></html>')
+    html = html[:_k] + '</script><script>' + open('src/k3/basis.js').read() + '\n;' + open('tools/karte3/basis_schicht.js').read() + html[_k:]
+# MH-M K1b Ende
 # MH-M U1b Anfang: Betragszeile (tools/karte3/betrag_schicht.js) direkt vor spiel.js – so steht ihr Mauswächter vor der Kampfprobe (LM17)
 if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
     _pk = subprocess.run([sys.executable, 'tools/pruef_kommentar.py', 'tools/karte3/betrag_schicht.js', 'tools/karte3/aktionen_schicht.js'], capture_output=True, text=True)

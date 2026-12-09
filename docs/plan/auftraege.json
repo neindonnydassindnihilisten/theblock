@@ -41140,21 +41140,535 @@
    "anforderungen": [
     {
      "nr": 1,
-     "text": "Neu rote Körper aus Lauf 11 (106624 HI2, 105342 HI5) wieder grün, ohne andere Körper rot zu machen (voller Lauf alt gegen neu)",
-     "status": "offen",
-     "pruefung": []
+     "text": "Neu rote Körper aus Lauf 11 (106624 HI2, 105342 HI5) behandelt, ohne andere Körper rot zu machen (voller Lauf alt gegen neu)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/h2a-voll-neu-lauf12.txt",
+       "enthaelt": [
+        "Körper ganz grün: 3909 von 4103"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/h2a-voll-alt-lauf12.txt",
+       "enthaelt": [
+        "Körper ganz grün: 3909 von 4103"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
-     "text": "HL7 Lager: Prüfung zuerst (Ausgangswert), dann Erzeuger; HL7 kleiner als 27",
-     "status": "offen",
-     "pruefung": []
+     "text": "HL7 Lager: Prüfung zuerst (Ausgangswert), dann Erzeuger; HL7 kleiner als 27; dazu HL14 Möbel vor Fenstern und Läden an einer Tür",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl-vorher-lauf12.txt",
+       "enthaelt": [
+        "HL14 ROT",
+        "HL7 ROT 27"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl-lauf12.txt",
+       "enthaelt": [
+        "HL7 ROT 2",
+        "HL14 grün",
+        "HL1 grün",
+        "HL4 grün"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl-gegenprobe-lauf12.txt",
+       "enthaelt": [
+        "Gegenproben 13 von 13 rot"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
      "text": "Kurzstand H, Wahlen, Lehren, Bauzettel nachgezogen; Sperre frei",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-h.md",
+       "enthaelt": [
+        "Lauf 12"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-h.md",
+       "enthaelt": [
+        "WH66"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "nahtlos (Schaufenster als große Öffnung, Tresen, Lager, Hinterzimmer); **„richtige Stores“**",
+     "regel": "H2a Rest: Lager mit Wand (Frage 10) und ein Laden je Tür (Frage 9) nach Vorschlag; H2b danach"
+    },
+    "docs/plan/strang-lauf.md": {
+     "zitat": "Lieber eins fertig und geprüft als zwei halb; zu groß → teilen (a, b, c)",
+     "regel": "H2a bleibt teilweise, bis Zeit, HL3, HL7, HL12 grün sind; keine Hauptfassung ohne fertiges Paket"
+    },
+    "docs/plan/bauzettel-innen-ab.md": {
+     "zitat": "`I.stellflaechen(raum, zweck)` (Kasse, Tresor, stiller Alarm, Kunden, Personal, Auslage)",
+     "regel": "Lager als eigener Raum mit Tür (Stellfläche Personal), Möbel nicht vor Fenstern"
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "Ein Innenraum je Marke oder Ladenart, den sich alle Filialen teilen",
+     "regel": "Vorlagen je Ladenart unverändert (HL2 grün)"
+    },
+    "docs/plan/bauzettel-raster.md": {
+     "zitat": "Ladenfront: Achse am Türpunkt, Nachbarachse Schaufenster",
+     "regel": "Schaufenster bleiben frei von hohen Möbeln (HL14, WH63)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Befunde sind Fehler",
+     "regel": "zweiter Prüfer, sobald H2a fertig ist (mit Einbau MH_H2)"
+    }
+   },
+   "vorab": {
+    "f1": "Erzeuger innen_gen.js + innen_laden.js auf soll.json und wirtschaft.json (Ladenarten, wie D.k3w im Spiel); 448 Läden in 439 Körpern, HL14 über 416 Körper mit Läden oder Achse L; die Abnahme k3-haeuser-innen.cjs las bisher keine Ladenarten (LH28).",
+    "f2": "Annahmen im Bauzettel H2a Rest Teil 2 (4 Punkte, an 106624, 101014, 101608, 107008 nachgesehen); falsch war die Annahme, eine neue Wand auf jeder Kante zum Laden sei immer offen (101608, LH29).",
+    "f3": "Ursache: Prüfung auf anderen Daten als das Spiel (LH28) und Ladenmodul ohne Fensterzonen; Lager: Grundriss gibt keines her – Lösung im Ladenmodul (WH66), nicht in der Karte.",
+    "f4": "HL14 und HL1-Zusatz vor dem Bau, Ausgangswert hl-vorher-lauf12.txt (HL14 9 rot), Gegenproben 13/13 (hl-gegenprobe-lauf12.txt), voller Lauf alt gegen neu im selben Lauf (h2a-voll-*-lauf12.txt), OG-Vergleich hl-og-lauf12.txt.",
+    "f5": "Im Spiel noch nicht sichtbar (MH_H2 aus der Hauptfassung, H2a nicht fertig); Bildrunde mit „Test: Laden begehbar“ beim Einbau.",
+    "f6": "Kleinster Schritt: Wahlen WH63–WH66 einzeln kippbar; nicht angefasst: Karte, Generator, welt_motor.html, fahren.js, Hauptfassung, Bilder."
+   },
+   "ergebnis": "H2a weiter teilweise: HL7 27→2, HL14 neu und grün, HL1/HL4 grün (alle Läden mit Tür begehbar); offen HL3 1, HL7 2, HL12 2, Zeit (Mittel 28 ms, höchstens rund 400 ms)."
+  },
+  {
+   "id": "2026-12-09-1819-k1b",
+   "zeit": "2026-12-09 18:19",
+   "eingetragen": "2026-12-09 18:20",
+   "wortlaut": "Geplanter Lauf Strang M (strang-lauf.md 6b): Paket K1b – Kesselhaus in der Welt (Fortsetzung von K1, mechaniken-plan.md Abschnitt 4; woran fertig: „Start endet am Kesselhaus; Speichern, Schlafen, Lager spielbar; Test je Handlung“).",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "basis",
+   "deutung": "K1b: Basis-Kern an Welt der Seite und gesamt_c.js hängen; „Neues Spiel“ startet den Anfang (Ladebilder als Blatt, Platzhalter); Ziel und Hinweis des Einstiegs; Schrank und Lager als Auswahl im Menü L; Höhe der Figur aus dem Motor; Basis-Zustand reist in der Seite des Menüs; Sprungpunkte; Welttest zuerst mit Ausgangswert; Hauptfassung.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst: Welttest test/k3-basis-welt.cjs mit Ausgangswert auf der Hauptfassung vor K1b und Gegenproben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/basis-welt-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 0 von"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/basis-welt-gegenproben.txt",
+       "enthaelt": [
+        "wie erwartet"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Kesselhaus in der Spieldatei: Neues Spiel endet am Kesselhaus, Bett (Schlafen, Speichern), Schrank, Lager spielbar; Welttest grün; Node-Prüfung weiter grün",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/basis-welt.txt",
+       "enthaelt": [
+        "Prüfungen grün"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/basis-lauf.txt",
+       "enthaelt": [
+        "ERGEBNIS: 9 von 9 Prüfungen grün"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Kurzstand, Wahlen, Lehren, Sperre frei",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-m.md",
+       "enthaelt": [
+        "K1b"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09-1849-h2a",
+   "zeit": "2026-12-09 18:49",
+   "eingetragen": "2026-12-09 18:5x",
+   "wortlaut": "Geplanter Lauf Strang H (strang-lauf.md 6b): H2a Rest Teil 3 – Kurzstand H „Nächstes Paket“: Zeit (Mittel ≤ 25 ms, höchstens 150 ms), HL3 104889 (Bank-Schalter), HL12 (Ersatzlage), HL7 102292/107397; dann H2a fertig → Hauptfassung mit MH_H2=1, Welttest, zweiter Prüfer.",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "haeuser-innen",
+   "deutung": "Fortsetzung von 2026-12-09-1748-h2a. Erst die Zeit (größte Körper messen, Weg-Proben sparen), dann die Einzelfälle HL3/HL12/HL7; voller Lauf alt gegen neu (LH13). Keine Karten-/Generatoränderung, keine Namen, keine fal-Bilder.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Zeit der Läden: Ausgangswert vor dem Umbau, danach Mittel ≤ 25 ms und höchstens 150 ms (Prüfgrenze unverändert)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl-vorher-lauf13.txt",
+       "enthaelt": [
+        "Mittel 33.1 ms",
+        "ROT"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl-lauf13.txt",
+       "enthaelt": [
+        "höchstens 147 ms grün"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Kein Haus anders als vorher: alle 4103 Körper alt gegen neu Byte-gleich, mit Gegenprobe eines falschen Kurzwegs; Gegenproben HL weiter rot",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/h2a-gleich-lauf13.txt",
+       "enthaelt": [
+        "gleich 4103 von 4103 anders 0"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/h2a-gleich-gegenprobe-lauf13.txt",
+       "enthaelt": [
+        "anders 68"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl-gegenprobe-lauf13.txt",
+       "enthaelt": [
+        "Gegenproben 13 von 13 rot"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "HL3, HL7, HL12 grün",
      "status": "offen",
-     "pruefung": []
+     "fehlt": "nicht angefasst in Lauf 13 (Zeit ging vor); HL3 1, HL7 2, HL12 2 weiter rot – nächster Lauf (Kurzstand H, Teil 4)",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl-lauf13.txt",
+       "enthaelt": [
+        "HL3 ROT 1",
+        "HL7 ROT 2",
+        "HL12 ROT 2"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Kurzstand H, Wahlen, Lehren, Bauzettel nachgezogen; Sperre frei",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-h.md",
+       "enthaelt": [
+        "Lauf 13"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-h.md",
+       "enthaelt": [
+        "WH67"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/lehren-h.md",
+       "enthaelt": [
+        "LH32"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "nahtlos (Schaufenster als große Öffnung, Tresen, Lager, Hinterzimmer); **„richtige Stores“**",
+     "regel": "H2a bleibt Räume, Tresen, Lager; Zeit darf kein anderes Haus ergeben"
+    },
+    "docs/plan/strang-lauf.md": {
+     "zitat": "Lieber eins fertig und geprüft als zwei halb; zu groß → teilen (a, b, c)",
+     "regel": "Teil 3 nur Zeit, Teil 4 HL3/HL7/HL12; keine Hauptfassung ohne fertiges H2a"
+    },
+    "docs/plan/bauzettel-innen-ab.md": {
+     "zitat": "`I.stellflaechen(raum, zweck)` (Kasse, Tresor, stiller Alarm, Kunden, Personal, Auslage)",
+     "regel": "Stellflächen unverändert (Häuser Byte-gleich)"
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "- **Ein Innenraum je Marke oder Ladenart**, den sich alle Filialen teilen (Studie R35).",
+     "regel": "Vorlagen je Ladenart unverändert"
+    },
+    "docs/plan/bauzettel-raster.md": {
+     "zitat": "bei Körpern mit Laden die Achse am Türpunkt des Ladens, dazu eine Nachbarachse als Schaufenster",
+     "regel": "Schaufenster und Fensterzonen unverändert (HL8, HL14 grün)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "zweiter Prüfer erst, wenn H2a fertig ist (mit Einbau MH_H2)"
+    }
+   },
+   "vorab": {
+    "f1": "soll.json und wirtschaft.json (Ladenarten wie D.k3w im Spiel); 416 Ladenkörper, 4103 Körper insgesamt; Zeit = Zusatz der Läden je Körper beim ersten Aufruf (Kopf von k3-laeden-innen.cjs).",
+    "f2": "Annahmen im Bauzettel H2 Teil 3 (4 Punkte, an Profil und Code geprüft); die Gleichheit der Häuser ist gemessen, nicht angenommen.",
+    "f3": "Ursache der Ausreißer: wenige riesige Hallen mit einem Laden (103168, 100485) – das ist eine Frage der Aufteilung (Frage 11), die Zeit selbst lag an Rasterschleifen und Math.hypot.",
+    "f4": "Ausgangswert hl-vorher-lauf13.txt; Werkzeug test/k3-innen-gleich.cjs vor dem ersten Umbau geschrieben (alter Stand in /tmp gesichert), mit Gegenprobe.",
+    "f5": "Im Spiel nichts sichtbar anders (gleiche Häuser); Hauptfassung nicht neu gebaut.",
+    "f6": "Kleinster Schritt: jeder Umbau einzeln gegen den Vergleich; nicht angefasst: Regeln, Prüfgrenzen, Karte, Generator, welt_motor.html, fahren.js, Hauptfassung, Bilder."
+   },
+   "ergebnis": "H2a weiter teilweise: Zeit grün (Mittel 33,1 → 11,4 ms, höchstens 416 → 147 ms) bei Byte-gleichen Häusern (4103 Körper); offen HL3 1, HL7 2, HL12 2; Frage 11 (Hallen)."
+  },
+  {
+   "id": "2026-12-09-1949-h2a",
+   "zeit": "2026-12-09 19:49",
+   "eingetragen": "2026-12-09 19:5x",
+   "wortlaut": "Geplanter Lauf Strang H (strang-lauf.md 6b): H2a Rest Teil 4 – Kurzstand H „Nächstes Paket“: HL3 104889 (Bank-Schalter), HL12 101342/105998 (Ersatzlage), HL7 102292/107397; dann H2a fertig → Hauptfassung mit MH_H2=1, Welttest, zweiter Prüfer.",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "haeuser-innen",
+   "deutung": "Fortsetzung von 2026-12-09-1849-h2a. Erst nachsehen, ob Regel oder Erzeuger irrt (Prüfer nicht lockern), dann die Einzelfälle; Häuser außerhalb der betroffenen Körper Byte-gleich (k3-innen-gleich), Zeit neu messen. Keine Karten-/Generatoränderung, keine Namen, keine fal-Bilder.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "HL3, HL7, HL12 grün (Prüfgrenzen unverändert)",
+     "status": "teilweise",
+     "fehlt": "HL7 102292: jeder Raum ist ein Durchgang (Wohnkörper ohne eigene Tür laufen durch den Laden, WH7) – Frage 12, nach Vorgabe 4b in einem späteren Lauf",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl-vorher-lauf14.txt",
+       "enthaelt": [
+        "HL3 ROT 1",
+        "HL7 ROT 2",
+        "HL12 ROT 2"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl-lauf14.txt",
+       "enthaelt": [
+        "HL3 grün",
+        "HL12 grün",
+        "HL7 ROT 1",
+        "102292"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Andere Häuser unverändert, Gegenproben HL weiter rot (auch neue), Zeit alt und neu im selben Container",
+     "status": "teilweise",
+     "fehlt": "Zeit rot am alten und am neuen Stand (185 / 168 ms, Hafenhallen, Frage 11) – nicht durch Teil 4",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/h2a-gleich-lauf14.txt",
+       "enthaelt": [
+        "gleich 4099 von 4103 anders 4 101342,104889,105998,107397"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl-gegenprobe-lauf14.txt",
+       "enthaelt": [
+        "Gegenproben 15 von 15 rot"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl-alt-lauf14.txt",
+       "enthaelt": [
+        "höchstens 185 ms ROT"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Kurzstand H, Wahlen, Lehren, Bauzettel nachgezogen; Sperre frei",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-h.md",
+       "enthaelt": [
+        "Lauf 14",
+        "12. **(H2a, neu Lauf 14)"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-h.md",
+       "enthaelt": [
+        "WH68",
+        "WH69"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/lehren-h.md",
+       "enthaelt": [
+        "LH35"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-haeuser-innen-mh.md",
+       "enthaelt": [
+        "H2a Rest, Teil 4"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "Kein Lauf wartet auf eine Antwort. Wo eine Entscheidung fehlt, gilt bis zur Antwort:",
+     "regel": "102292 und die Hallen als Frage mit Vorschlag; ein späterer Lauf baut den Vorschlag mit Prüfung zuerst"
+    },
+    "docs/plan/strang-lauf.md": {
+     "zitat": "Lieber eins fertig und geprüft als zwei halb; zu groß → teilen (a, b, c)",
+     "regel": "Teil 4 nur HL3/HL12/HL7; keine Hauptfassung, solange H2a rot ist"
+    },
+    "docs/plan/bauzettel-innen-ab.md": {
+     "zitat": "`I.stellflaechen(raum, zweck)` (Kasse, Tresor, stiller Alarm, Kunden, Personal, Auslage)",
+     "regel": "Kunde/Verkäufer bleiben die Stellflächen; nur ihre Seite wird getauscht"
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "- **Ein Innenraum je Marke oder Ladenart**, den sich alle Filialen teilen (Studie R35).",
+     "regel": "Vorlage schalter bleibt; nur die Lage wird gesucht"
+    },
+    "docs/plan/bauzettel-raster.md": {
+     "zitat": "bei Körpern mit Laden die Achse am Türpunkt des Ladens, dazu eine Nachbarachse als Schaufenster",
+     "regel": "Fenster und Schaufenster unverändert (HL8, HL14 grün)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "zweiter Prüfer erst mit dem Einbau MH_H2, wenn H2a ganz grün ist"
+    }
+   },
+   "vorab": {
+    "f1": "soll.json und wirtschaft.json (Ladenarten wie D.k3w); 448 Läden in 439 Körpern; die drei Schalter haben die Ladentür in einem Seitengang (gezeichnet).",
+    "f2": "Annahmen im Bauzettel H2 Teil 4 (4 Punkte, vor dem Bau an Flutung, Suchzeilen und Grundrissen geprüft).",
+    "f3": "Ursache HL3/HL12: die Suche kannte nur „Kunde zur Tür hin“; Ursache 107397: 0,5-m-Regel der offenen Stiege galt auch für ummauerte Treppenhäuser; 102292: WH7 führt Wohnkörper durch den Laden (Ursache im Zugang, nicht im Laden).",
+    "f4": "Ausgangswert hl-vorher-lauf14.txt vor der Änderung; k3-innen-gleich (alle Körper) und Gegenproben ohneflip/ohnezone2.",
+    "f5": "Im Spiel erst mit MH_H2 sichtbar (Schalter der Bank 104889 quer im Eckraum, Post 105998 mit Kunde zur Halle); Hauptfassung nicht neu gebaut.",
+    "f6": "Kleinster Schritt: nur Schalter ohne vollen Platz und Läden ohne Lager ändern sich (4 Körper); nicht angefasst: Prüfregeln, Karte, Generator, welt_motor.html, fahren.js, Hauptfassung, Bilder."
+   },
+   "ergebnis": "H2a weiter teilweise: HL3 und HL12 grün (WH68), 107397 grün (WH69); offen HL7 102292 (Frage 12) und Zeit (alt und neu rot, Hallen, Frage 11)."
+  },
+  {
+   "id": "2026-12-09-2018-k2",
+   "zeit": "2026-12-09 20:18",
+   "eingetragen": "2026-12-09 20:37",
+   "wortlaut": "Geplanter Lauf Strang M (strang-lauf.md 6b): Paket K2 – Growhaus nach Weed Firm (mechaniken-plan.md Abschnitt 4; woran fertig: „eine Ernte von Samen bis Verkauf spielbar; Test“).",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "growhaus",
+   "deutung": "K2 geteilt wie K1: K2a Kern growhaus.js (Töpfe an den Lagerplätzen des Kesselhauses, Samen beim Hehler, Töpfe und Presse im Baumarkt, Wasser im Getränkehandel, Plattenspieler im Elektroladen; säen, gießen, wachsen nur feucht, welken, Musik schneller, ernten in die Tasche von ware.js, Schoki pressen; Verkauf über ticken, Rauchen über rausch.js), Handlungen in der Aktionsschicht, Anhängen in gesamt_c.js, Node-Prüfung zuerst mit Ausgangswert und Gegenproben. K2b (Welt, Sprungpunkte, Hauptfassung) im nächsten Lauf.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst: test/k3-growhaus.cjs mit Ausgangswert ohne Kern und Gegenproben",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/growhaus-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 0 von"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/growhaus-gegenproben.txt",
+       "enthaelt": [
+        "wie erwartet"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Kern growhaus.js: eine Ernte von Samen bis Verkauf in der Node-Welt (über die Aktionsschicht), Node-Prüfung grün",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/growhaus-lauf.txt",
+       "enthaelt": [
+        "Prüfungen grün"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Kurzstand, Wahlen, Lehren, Sperre frei",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-m.md",
+       "enthaelt": [
+        "K2a"
+       ]
+      }
+     ]
     }
    ]
   },

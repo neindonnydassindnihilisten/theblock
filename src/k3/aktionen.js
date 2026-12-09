@@ -218,10 +218,26 @@
   h('kh_ware_ablegen', 'Basis', 'Ware ins Lager', Q_KH, Object.assign(KH('lager'), { aufruf: 'Ba.lege_ware(sorte, n)', ev: [], folge: 'Ware im Lager statt in der Tasche', tue: (T, z, a) => T.Ba.lege_ware(a && a.sorte, a && a.n) }));
   h('kh_ware_holen', 'Basis', 'Ware aus dem Lager', Q_KH, Object.assign(KH('lager'), { aufruf: 'Ba.hole_ware(sorte, n)', ev: [], folge: 'Ware wieder in der Tasche', tue: (T, z, a) => T.Ba.hole_ware(a && a.sorte, a && a.n) }));
 
+  // MH-M K2 Anfang (Strang M, 09.12.2026, Auftrag 2026-12-09-2018-k2; Bauzettel bauzettel-growhaus-mh.md): Growhaus an den Lagerplätzen des Kesselhauses, Einkauf in Läden (Kern growhaus.js prüft Laden, Abstand, Öffnung)
+  const Q_GH = 'K2: Entsch. „Immobilien und Geld“ – Growhaus zuerst, Vorbild Weed Firm (anpflanzen, gekauftes Wasser gießen, warten, ernten, verkaufen, selbst rauchen; Sorten; Plattenspieler); immobilien.md 1 „was fehlt, kommt aus dem Baumarkt“; Schoki selbst herstellen';
+  const GHP = Object.assign(KH('lager'), { kern: 'growhaus.js', paket: 'K2' });
+  h('gh_saeen', 'Basis', 'Samen in einen Topf säen', Q_GH, Object.assign({}, GHP, { aufruf: 'Gh.saee(sorte)', ev: [], folge: 'Pflanze im Topf, wächst, solange sie feucht ist', tue: (T, z, a) => T.Gh.saee(a) }));
+  h('gh_giessen', 'Basis', 'Pflanzen gießen (eine Flasche je Topf)', Q_GH, Object.assign({}, GHP, { aufruf: 'Gh.giesse()', ev: [], folge: 'Töpfe 12 Spielstunden feucht', tue: T => T.Gh.giesse() }));
+  h('gh_ernten', 'Basis', 'Ernten', Q_GH, Object.assign({}, GHP, { tat: true, aufruf: 'Gh.ernte()', ev: ['growhaus_ernte'], folge: 'Ware in der Tasche', tue: T => T.Gh.ernte() }));
+  h('gh_musik', 'Basis', 'Plattenspieler an/aus', Q_GH, Object.assign({}, GHP, { aufruf: 'Gh.musik()', ev: [], folge: 'mit Tonträger wachsen die Pflanzen schneller', tue: T => T.Gh.musik() }));
+  h('gh_pressen', 'Basis', 'Schoki pressen', Q_GH, Object.assign({}, GHP, { tat: true, aufruf: 'Gh.presse_schoki()', ev: [], folge: 'aus Ware 2 wird Ware 3', tue: T => T.Gh.presse_schoki() }));
+  const GHL = (arten) => ({ wo: 'laden', filter: (o, T) => !!(T.Gh && T.Gh.R[arten].includes(o.laden)), r: R('Gh', 'laden_m'), kern: 'growhaus.js', paket: 'K2' });
+  h('gh_topf_kaufen', 'Basis', 'Topf mit Erde kaufen (ins Kesselhaus)', Q_GH, Object.assign(GHL('baumarkt_arten'), { aufruf: 'Gh.kaufe_topf(laden)', ev: [], folge: 'ein Topf mehr am Lagerplatz', tue: (T, z) => T.Gh.kaufe_topf(z) }));
+  h('gh_presse_kaufen', 'Basis', 'Presse kaufen (ins Kesselhaus)', Q_GH, Object.assign(GHL('baumarkt_arten'), { aufruf: 'Gh.kaufe_presse(laden)', ev: [], folge: 'Schoki pressen möglich', tue: (T, z) => T.Gh.kaufe_presse(z) }));
+  h('gh_wasser_kaufen', 'Basis', 'Wasser kaufen (Flaschen)', Q_GH, Object.assign(GHL('wasser_arten'), { aufruf: 'Gh.kaufe_wasser(laden, n)', ev: [], folge: 'Flaschen zum Gießen dabei', tue: (T, z, a) => T.Gh.kaufe_wasser(z, a) }));
+  h('gh_platte_kaufen', 'Basis', 'Plattenspieler kaufen (ins Kesselhaus)', Q_GH, Object.assign(GHL('elektro_arten'), { aufruf: 'Gh.kaufe_plattenspieler(laden)', ev: [], folge: 'Musik im Growhaus', tue: (T, z) => T.Gh.kaufe_plattenspieler(z) }));
+  h('gh_samen_kaufen', 'Basis', 'Samen beim Hehler kaufen', Q_GH, { tat: true, wo: 'hehler', r: R('Gh', 'laden_m'), kern: 'growhaus.js', paket: 'K2', aufruf: 'Gh.kaufe_samen(hehler, sorte, n)', ev: [], folge: 'Samen dabei, Bargeld weniger', tue: (T, z, a) => T.Gh.kaufe_samen(z, a && a.sorte, a && a.n) });
+  // MH-M K2 Ende
+
   // Frühe Entscheidungen 11.–18.11. (geplant-nicht-im-plan.md) – eigene Pakete
   const Q_FR = 'geplant-nicht-im-plan.md (Abgleich 09.12.)';
   for (const [id, g, t, p, l] of [['einbruch', 'Unterwelt', 'In eine Wohnung einbrechen', 'H4', 'kein Kern (einbruch.js geplant)'], ['sonderlaeden', 'Wirtschaft', 'Sonderläden (Hehler, Lackierer, Schrottpresse, Mixtape, Praxis, Bastler, Baumarkt, Tuner)', 'M4', 'Orte als Daten an Läden fehlen'],
-    ['growhaus', 'Basis', 'Anpflanzen, gießen, ernten', 'K2', 'labor.js rechnet, Handlungen fehlen'], ['bauen', 'Basis', 'Am Kesselhaus bauen', 'K3', 'kein Kern (bauen.js geplant)'], ['einrichten', 'Basis', 'Einrichten', 'K4', 'kein Kern'],
+    ['bauen', 'Basis', 'Am Kesselhaus bauen', 'K3', 'kein Kern (bauen.js geplant)'], ['einrichten', 'Basis', 'Einrichten', 'K4', 'kein Kern'],
     ['gluecksspiel', 'Freizeit', 'Glücksspiel', 'M13', 'kein Kern'], ['freizeit', 'Freizeit', 'Billard, Basketball, Tanzen', 'M14', 'kein Kern']])
     h(id, g, t, Q_FR, { wo: 'ort', kern: '–', paket: p, luecke: l });
 

@@ -1,0 +1,10 @@
+GH1 Ort: 6 Lagerplätze, Anfangstöpfe, Bahnhof/Empore/Halle, Platz ohne Topf
+GH2 Einkauf: Topf (Kasse L001), 24 Töpfe, Presse, Kiosk, 8,5/7,5 m, zu, Wasser 5+7 (getraenkemarkt), Samen beim Hehler hafenkneipe (auswärts), Plattenspieler
+GH3 Säen und gießen: ohne Samen, 2 Töpfe am Platz, Flaschen je Topf
+GH4 Wachsen: feucht 48 h, Trockenpause 66 h, Musik 38.4 h, Musik ohne Tonträger 48 h; Ertrag 4
+GH5 Welken: 35,5 h da, 36,5 h weg; reif bleibt reif
+GH6 Samen bis Verkauf: Samen hafenkneipe, Wasser getraenkemarkt, säen, 4× gießen, 47 h nicht reif, 48,2 h ernten +4, rauchen, Verkauf nach 3 Läufern: {"n":2,"pf":2800}
+GH7 Zeitsprung: 30 h in Schritten = Sprung; Schlafen = 8 h Schritte
+GH8 Schoki: ohne Presse, 1 Stück, 2 → 3, Tasche voll, Bahnhof
+GH9 Zustand: JSON hin und zurück, gleich weiter, 9 kaputte Stände abgewiesen
+ERGEBNIS: 9 von 9 Prüfungen grün

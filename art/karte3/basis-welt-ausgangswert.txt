@@ -1,0 +1,23 @@
+=== Welttest Kesselhaus als Basis (test/k3-basis-welt.cjs) · vorher.html · sha1 09295aec8c58 · 2026-12-09T17:23:12.295Z ===
+KB0 Basis false · Systeme (letzte 3) ["autohaendler","rennen","leben"] · Menü {"zustand":"haupt","pause":true} · Fehler 0
+KB1 Blätter [{"text":null,"blatt":null,"pause":false},{"text":null,"blatt":null,"pause":false},{"text":null,"blatt":null,"pause":false}] · danach {"sp":{"x":1075,"z":1140},"start":{"x":1075,"z":1140},"bar":5000,"ziel":null,"tuer":{"ax":674.056,"az":1245.847,"ix":670.897,"iz":1245.332},"blatt":null,"pause":false}
+KB2 {"hinweis":null,"hw":null,"ziel":null}
+KB3 Sprung Bett false h undefined (Empore 9.699) · Angebote [] · Halle true h undefined (Halle 3.699) · Angebote []
+KB4 {"ok":false,"grund":"kern_fehlt"} · Uhr 39667 → 39670 (Δ 3 s)
+ABBRUCH page.evaluate: TypeError: Cannot read properties of undefined (reading 'lager')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:100)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at ev (/home/user/theblock/test/k3-basis-welt.cjs:50:29)
+    at /home/user/theblock/test/k3-basis-welt.cjs:121:22
+  ✗ KB0 – kein T.Ba in der Welt der Aktionsschicht · Basis nicht letztes System: ["autohaendler","rennen","leben"]
+  ✗ KB1 – Folge der Blätter: [null,null,null] · Blatt zeigt nicht den Text des Kerns: {"text":null,"blatt":null,"pause":false} · Welt läuft unter dem Blatt: undefined · Blatt zeigt nicht den Text des Kerns: {"text":null,"blatt":null,"pause":false} · Welt läuft unter dem Blatt: undefined · Blatt zeigt nicht den Text des Kerns: {"text":null,"blatt":null,"pause":false}
+  ✗ KB2 – nicht angekommen: undefined · Einstieg nicht beim Schritt „geld“: null · Hinweiszeile ≠ Ba.hinweis(): null
+  ✗ KB3 – Sprungpunkt fehlt: Bett false, Halle true · Höhe auf der Empore nicht aus dem Motor: undefined · Höhe in der Halle nicht aus dem Motor: undefined · am Bett kein Schlafen/Speichern: []
+  ✗ KB4 – Schlafen abgelehnt: {"ok":false,"grund":"kern_fehlt"} · Uhr nicht + 8 h: 3
+  ✗ KB5 – nicht geprüft
+  ✗ KB6 – nicht geprüft
+  ✗ KB7 – nicht geprüft
+  ✗ KB8 – nicht geprüft
+ERGEBNIS: 0 von 9 Prüfungen grün
+EXIT 1

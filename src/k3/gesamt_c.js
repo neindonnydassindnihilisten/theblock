@@ -28,10 +28,17 @@
     // Ermittlung (ermittlung_probe.js). Unterschied: die Seite setzt in jedem Schritt W.spieler.tempo aus der Bewegung der Figur (Motor);
     // in Node setzt es, wer die Figur bewegt (Test, Bot) – sonst „steht“ die Figur für den Kern immer (zweiter Prüfer M1b, Befund 1; Wahl W-M1-6)
     if (M.ER && T.P && T.L && T.K && T.I) T.E = M.ER.verknuepfe({ W, P: T.P, Q: T.Q, I: T.I, K: T.K, S: T.Sw || null, Wf: T.Wf || null, L: T.L, Wi: T.Wi, N: T.N, im_auto });
+    // MH-M K1b Anfang (Strang M, Auftrag 2026-12-09-1819-k1b, Bauzettel docs/plan/bauzettel-basis-mh.md Abschnitt 7): Basis (Kesselhaus) als letztes System –
+    // dieselbe Stelle wie tools/karte3/basis_schicht.js in der Seite (nach der Aktionsschicht), Gleichlauf F58; nur mit dem Raum kesselhaus in D.innen
+    if (M.BA && D.innen && (D.innen.raeume || []).some(r => r.id === 'kesselhaus')) { T.Ba = new M.BA.Basis({ T, daten: D }); W.melde_an('basis', 'folgen', T.Ba); T.Ba.verbinde(W); }
+    // MH-M K1b Ende
+    // MH-M K2 Anfang (Strang M, Auftrag 2026-12-09-2018-k2, Bauzettel docs/plan/bauzettel-growhaus-mh.md): Growhaus nach der Basis (Ort aus basis.js), letztes System
+    if (M.GH && T.Ba) { T.Gh = new M.GH.Growhaus({ T, daten: D }); W.melde_an('growhaus', 'folgen', T.Gh); T.Gh.verbinde(W); }
+    // MH-M K2 Ende
     return T;
   }
   // Module laden (Node): dieselben Dateien wie die Seite
-  const DATEIEN = { LB: 'leben', NK: 'nahkampf', SK: 'schuss', KR: 'kampfreaktion', CR: 'crews', SZ: 'szenen', IV: 'inventar', WF: 'wurf', ER: 'ermittlung' };
+  const DATEIEN = { LB: 'leben', NK: 'nahkampf', SK: 'schuss', KR: 'kampfreaktion', CR: 'crews', SZ: 'szenen', IV: 'inventar', WF: 'wurf', ER: 'ermittlung', BA: 'basis', GH: 'growhaus' };   // MH-M K1b: BA; MH-M K2: GH
   const GesamtC3 = { haenge_an, DATEIEN };
   if (typeof module !== 'undefined' && module.exports) module.exports = GesamtC3; else { wurzel.K3 = wurzel.K3 || {}; wurzel.K3.GesamtC3 = GesamtC3; }
 })(typeof window !== 'undefined' ? window : globalThis);
