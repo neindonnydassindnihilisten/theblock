@@ -1,0 +1,18 @@
+=== Welttest Fortschritt (test/k3-statistik-welt.cjs) · alt.html · sha1 3130685ef4ab · 2026-12-09T14:26:50.639Z ===
+SW0 {"kern":false,"menue":true,"akt":true} · Zustand spiel · Fehler 0
+SW1 Pause ["weiter","speichern","laden","einst","haupt","beenden"] → pause · Abschnitte null · Runde 6→6
+SW2 Schuss {"a":false,"r":false,"z":0} · Soll {"ruf":4,"bar":5000,"ton":2,"schuesse":0,"autos":3}
+SW2 Seite null
+SW3 Esc → spiel · Zurück → spiel · Esc → pause
+SW4 gespeichert null
+SW4 nach dem Laden: Zähler Schüsse 0, Autos 3 · Seite Schüsse undefined, Autos undefined, Tonträger null
+SW5 Sprungpunkt []
+  ✗ SW0 – Kern K3.Statistik3 fehlt
+  ✗ SW1 – Pause ohne „Fortschritt“ nach „Laden“: {"zustand":"pause","E":["weiter","speichern","laden","einst","haupt","beenden"],"pause":true} · Klick öffnet die Seite nicht: pause · Abschnitte ≠ ["Ruf","Besitz","Sammelsachen","Taten"]: null
+  ✗ SW2 – kein echter Schuss im Kern (Vorbereitung): {"a":false,"r":false,"z":0} · Ruf null Soll 4 · Bargeld null Soll 50,00 DM · Tonträger null Soll 2 von 40 · Tat „Ladenüberfälle“: null Soll 0 · Tat „Leute beraubt“: null Soll 0
+  ✗ SW3 – Esc auf der Seite → spiel statt Pause · Zurück → spiel · Esc in der Pause → pause
+  ✗ SW4 – Seite ohne Grundstock der Taten: null Soll Schüsse 0, Autos 3 · Neuladen: TimeoutError: page.waitForEvent: Timeout 600000ms exceeded while waiting for event "load"
+========== · Schüsse nach dem Laden undefined statt 0 · Autos nach dem Laden undefined statt 3 · Tonträger nach dem Laden (Spielstand Fund): null
+  ✗ SW5 – Sprungpunkt fehlt oder nicht in „Neu zum Testen“: []
+ERGEBNIS: 0 von 6 Prüfungen grün
+EXIT 1

@@ -27,6 +27,8 @@
   for (const t of ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click', 'dblclick', 'contextmenu']) addEventListener(t, e => { const b = window.__beutel; if (b && b.maus(e)) { e.stopImmediatePropagation(); if (t === 'contextmenu') e.preventDefault(); } }, true);
   // Mausbewegung und Rad bei offenem Beutel: nicht an die Kamera (welt_motor.html dreht/zoomt über window); das Rad scrollt die Liste weiter, weil nur die Weitergabe angehalten wird (zweiter Prüfer U3b, Befund 6)
   for (const t of ['mousemove', 'wheel']) addEventListener(t, e => { const b = window.__beutel; if (b && GEGEN !== 'beutel' && b.offen()) e.stopImmediatePropagation(); }, { capture: true, passive: true });
+  // MH-M U3c: ebenso bei offenem Menü (Pause, Fortschritt …): das Rad scrollt das Blatt, nicht die Kamera dahinter (zweiter Prüfer U3c, Befund 12)
+  for (const t of ['mousemove', 'wheel']) addEventListener(t, e => { const s = window.__menueSchicht; if (s && GEGEN !== 'rad' && s.offen()) e.stopImmediatePropagation(); }, { capture: true, passive: true });
   if (!an) return;
   // Welt angehalten bis „Neues Spiel“/„Laden“; #menue-neu startet sofort (Neues Spiel aus laufender Welt)
   if (GEGEN === 'pause') Object.defineProperty(window, '__pause', { get: () => false, set() {}, configurable: true });

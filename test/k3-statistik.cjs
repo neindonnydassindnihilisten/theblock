@@ -61,18 +61,24 @@ if (S) {
   versuch('ST2', () => {
     const T = welt().T, G = T.G;
     const soll = () => { const L = [...G.toepfe()].filter(t => t.besitzer === 'spieler'), su = a => L.filter(t => t.art === a).reduce((s, t) => s + t.s + t.w, 0), sw = L.reduce((s, t) => s + t.w, 0);
-      return { bar_pf: su('bar'), konto_pf: su('konto'), versteck_pf: su('versteck'), schwarz_pf: sw,
+      const rest = L.filter(t => !['bar', 'konto', 'versteck'].includes(t.art)).reduce((s, t) => s + t.s + t.w, 0);
+      return { bar_pf: su('bar'), konto_pf: su('konto'), versteck_pf: su('versteck'), fach_pf: rest, schwarz_pf: sw,
         wohnungen: [...T.Im.wohnungen.values()].filter(w => w.eigen).length, haeuser: [...T.Im.haeuser.values()].filter(w => w.eigen).length,
         betriebe: T.Be.eigene.length, labore: T.La.labore.size, autos: T.AH.besitz.length }; };
     const vergleich = (b, tag) => { const s = soll(); for (const k of Object.keys(s)) ok('ST2', b.besitz && b.besitz[k] === s[k], tag + ': ' + k + ' ' + (b.besitz && b.besitz[k]) + ' Soll ' + s[k]); };
     vergleich(S.lies(T, {}), 'frisch');
     // Geld in alle eigenen Töpfe, auch schwarz; dazu in eine Bank-Kasse (gehört nicht dem Spieler)
     const sp = [...G.toepfe()].filter(t => t.besitzer === 'spieler'), fremd = [...G.toepfe()].find(t => t.art === 'bank');
-    for (const t of sp) { t.s += 12300; t.w += 4500; } fremd.s += 999900;
+    for (const t of sp) { t.s += 12300; t.w += 4500; } fremd.s += 999900; fremd.w += 777700;
+    // fremde Kasse und Börse mit Schwarzgeld; Fächer eines Betriebs (Töpfe wie betriebe.js Z. 214) mit Geld (zweiter Prüfer, Befund 7)
+    for (const t of G.toepfe()) if (t.art === 'kasse' || t.art === 'npc') { t.w += 55500; }
+    G.topf('fach:pruef', 'fach', 'spieler').w += 30000; G.topf('wfach:pruef', 'waschfach', 'spieler').s += 20000;
     const w = [...T.Im.wohnungen.values()][0]; w.eigen = true; const h = [...T.Im.haeuser.values()][0]; h.eigen = true;
     T.AH.besitz.push({ id: 'pruef', modell: 'x' }); T.La.labore.set(w.id, { wohnung: w.id });
     const b = S.lies(T, {}); vergleich(b, 'mit Besitz');
-    ok('ST2', b.besitz.bar_pf + b.besitz.konto_pf + b.besitz.versteck_pf < fremd.s, 'Bankgeld im Besitz gezählt');
+    ok('ST2', b.besitz.bar_pf + b.besitz.konto_pf + b.besitz.versteck_pf + b.besitz.fach_pf < fremd.s, 'Bankgeld im Besitz gezählt');
+    ok('ST2', b.besitz.schwarz_pf <= b.besitz.bar_pf + b.besitz.konto_pf + b.besitz.versteck_pf + b.besitz.fach_pf, 'davon schwarz > gezeigter Besitz: ' + J(b.besitz));
+    ok('ST2', b.besitz.fach_pf === 50000, 'Fächer der Betriebe ' + b.besitz.fach_pf + ' Soll 500,00 DM');
     log('ST2 Besitz ' + J(b.besitz));
   });
   // ---------- ST3 Sammelsachen ----------
@@ -95,6 +101,7 @@ if (S) {
     T.Sw.gib('pistole', 2); const r = N.A.tue('waffe_waehlen', null, 'pistole'); const s0 = T.Sw.z.schuesse;
     T.Sw.schiesse();
     b = S.lies(T, {});
+    ok('ST4', T.Sw.z.schuesse === s0 + 1, 'Vorbereitung: Schuss zählt nicht im Kern ' + s0 + '→' + T.Sw.z.schuesse + ' (zweiter Prüfer, Befund 11)');
     ok('ST4', b.taten.find(x => x.id === 'schuesse').n === T.Sw.z.schuesse, 'Schüsse ≠ Kern ' + T.Sw.z.schuesse + ' (vorher ' + s0 + ', Wahl ' + J(r).slice(0, 60) + ')');
     // jeder Zähler einzeln, mit Basis: Tat = Basis + Zähler
     let i = 0; for (const k of IDS) { i++; SETZE[k](T, i); }
@@ -126,6 +133,19 @@ if (S) {
       const L = S.lies(T3, b); ok('ST5', L.taten.every(x => Number.isInteger(x.n) && x.n >= 0), 'Taten aus ' + J(kaputt) + ' nicht ganz ≥ 0: ' + J(L.taten.map(x => x.n)));
       if (kaputt && kaputt.lieder) ok('ST5', L.taten.find(x => x.id === 'lieder').n === 4 + TATEN.lieder(T3) && L.taten.find(x => x.id === 'autos').n === TATEN.autos(T3), 'gültige Werte neben kaputten: ' + J(b));
     }
+    // ST5b echte Runde (zweiter Prüfer, Befund 8): Sp.speichere → seite_neu → JSON → lies_buch → frische Welt → Sp.lade → basis_nach_laden
+    if (M3) {
+      const A = welt().T; let j = 0; for (const k of IDS) SETZE[k](A, ++j * 3); A.Au.ruf += 9; A.Fd.sammlung.add(4); A.Fd.sammlung.add(11);
+      const rs = A.Sp.speichere({ entwickler: true }); ok('ST5', rs && rs.ok, 'Sp.speichere: ' + J(rs && rs.grund));
+      if (rs && rs.ok) {
+        const g = S.grundstock(A, {}), buch = M3.lies_buch(JSON.stringify(M3.seite_neu(M3.neues_buch(), rs.stand, { stat: g }).buch));
+        const B = welt().T, rl = B.Sp.lade(M3.voll(buch, 1)); ok('ST5', rl && rl.ok, 'Sp.lade: ' + J(rl && rl.grund));
+        const L = S.lies(B, S.basis_nach_laden(B, buch.seiten[0].stat));
+        ok('ST5', IDS.every(k => L.taten.find(x => x.id === k).n === g[k]), 'echte Runde: Taten ≠ gespeichert: ' + J(L.taten.map(x => x.n)) + ' Soll ' + J(IDS.map(k => g[k])));
+        ok('ST5', L.ruf.ruf === A.Au.ruf && L.sammlung.tontraeger === 2, 'echte Runde: Ruf ' + L.ruf.ruf + ' Soll ' + A.Au.ruf + ', Tonträger ' + L.sammlung.tontraeger);
+        log('ST5b echte Runde: gespeichert ' + J(g).slice(0, 120) + ' → geladen gleich; Ruf ' + L.ruf.ruf);
+      }
+    } else ok('ST5', false, 'Menü-Kern fehlt für die echte Runde');
     log('ST5 Grundstock ' + J(g1).slice(0, 160) + ' → nach Laden gleich; zweites Laden gleich');
   });
   // ---------- ST6 rein ----------
@@ -157,6 +177,7 @@ versuch('ST7', () => {
 
 let gruen = 0;
 for (const n of PRUEF) { const f = E[n] || []; if (!f.length) gruen++; log(n + ' ' + (f.length ? 'ROT – ' + f.slice(0, 6).join(' | ') : 'ok')); }
+log('ROT: ' + PRUEF.filter(n => (E[n] || []).length).join(' '));
 log('ERGEBNIS: ' + gruen + ' von ' + PRUEF.length + ' Prüfungen grün');
 if (process.env.STAT_BELEG) fs.writeFileSync(path.resolve(process.env.STAT_BELEG), beleg.join('\n') + '\n');
 process.exit(gruen === PRUEF.length ? 0 : 1);

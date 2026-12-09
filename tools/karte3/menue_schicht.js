@@ -56,6 +56,11 @@
     if (!buchSchreiben(r.buch)) { if (m.zustand === 'spiel') fuehre(m.zurueck()); else zeichne(); return; }
     m.zeige_seite(r.nr); oeffne();
   }
+  // MH-M U3c: auch ein Laden an der Seite des Menüs vorbei (Probe A11 „Laden (Seite neu)“) setzt die Basis – die Seite mit gleicher Zeit und gleichem Ort (zweiter Prüfer, Befund 6)
+  if (Sp && typeof Sp.lade === 'function' && St) {
+    const origL = Sp.lade.bind(Sp);
+    Sp.lade = S => { const r = origL(S); if (r && r.ok && S && GEGEN !== 'stat_laden') { const se = buch.seiten.filter(q => q.t === S.t && q.ort && S.ort && q.ort.x === S.ort.x && q.ort.y === S.ort.y).pop(); const T = stT(); if (T) statBasis = St.basis_nach_laden(T, se && se.stat); } return r; };
+  }
   if (Sp && typeof Sp.speichere === 'function') {
     const orig = Sp.speichere.bind(Sp);
     Sp.speichere = o => { const r = orig(o); if (r && r.ok && GEGEN !== 'seite') neueSeite(r.stand, o); return r; };
@@ -75,7 +80,7 @@
 #menueBlatt .e .wert{font-size:15px;color:#4c5c78;align-self:center}#menueBlatt .reiter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 #menueBlatt .reiter .e{font-size:16px;padding:3px 8px}#menueBlatt .reiter .e.an{background:rgba(76,92,120,.18)}
 #menueBlatt .hinweis{margin-top:14px;font-size:13px;color:#6b5f50}
-#menueBlatt .fs h3{margin:12px 0 4px;font-size:19px;border-bottom:1px solid rgba(90,80,60,.35)}#menueBlatt .fs .z{display:flex;justify-content:space-between;font-size:16px;padding:1px 8px}#menueBlatt .fs .z b{font-weight:normal;color:#4c5c78}
+#menueBlatt.breit{width:min(820px,94vw)}#menueBlatt .fs{columns:2;column-gap:28px}#menueBlatt .fs>div,#menueBlatt .fs h3{break-inside:avoid}#menueBlatt .fs h3{margin:12px 0 4px;font-size:19px;border-bottom:1px solid rgba(90,80,60,.35)}#menueBlatt .fs .z{display:flex;justify-content:space-between;font-size:16px;padding:1px 8px}#menueBlatt .fs .z b{font-weight:normal;color:#4c5c78}
 #menueSeite{position:absolute;left:50%;top:50%;transform:translate(-60%,-50%);width:min(380px,60vw);display:none}
 #menueSeite .blatt{position:relative;padding:26px 28px 40px;background:#f3ead6;box-shadow:0 8px 24px rgba(0,0,0,.45);transform:rotate(1.2deg);
  clip-path:polygon(0 0,100% 0,100% 92%,94% 95%,88% 91%,81% 96%,74% 92%,66% 97%,59% 92%,51% 96%,44% 91%,37% 96%,29% 92%,22% 97%,14% 92%,7% 96%,0 93%)}
@@ -122,14 +127,14 @@
     if (z === 'spiel') { G.style.display = 'none'; return; }
     G.style.display = 'block';
     // die gespeicherte Seite steht allein (abgerissenes Blatt mit den Resten am Rand), das Menü-Blatt ist dann weg
-    BL.style.display = z === 'seite' ? 'none' : 'block'; if (z === 'seite') return zeichneSeite();
+    BL.style.display = z === 'seite' ? 'none' : 'block'; BL.classList.toggle('breit', z === 'fortschritt');   /* MH-M U3c */ if (z === 'seite') return zeichneSeite();
     const L = m.eintraege(); if (sel >= L.length) sel = 0;
     const ein = x => '<div class="e' + (x.an ? '' : ' aus') + (L.indexOf(x) === sel ? ' sel' : '') + (x.wert === true ? ' an' : '') + '" data-menue="' + esc(x.id) + '"><span>' + esc(x.t) + '</span>' +
       (!x.an && x.grund ? '<span class="grund">' + esc(GRUND(x.grund)) + '</span>' : '') + (x.wert != null && x.wert !== true && x.wert !== false ? '<span class="wert">' + esc(x.wert) + '</span>' : x.wert === true && !x.id.startsWith('reiter:') ? '<span class="wert">✓</span>' : '') + '</div>';
     let h = z === 'haupt' ? '<h1>THE BLOCK</h1><div class="unter">[Untertitel]</div>' : '<h2>' + esc(TITEL[z] || z) + '</h2>';
     if (z === 'einst') { const R = L.filter(x => x.id.startsWith('reiter:')), Rest = L.filter(x => !x.id.startsWith('reiter:')); h += '<div class="reiter">' + R.map(ein).join('') + '</div>' + Rest.map(ein).join(''); }
     else if (z === 'laden') h += L.length ? L.map(x => { const s = buch.seiten.find(q => 'seite:' + q.nr === x.id); return ein(Object.assign({}, x, { t: x.t + ' · ' + (s ? s.echt + ' · ' + spielzeit(s.t) : '') })); }).join('') : '<div class="hinweis">kein Spielstand</div>';
-    else if (z === 'fortschritt') h += fortschritt() + L.map(ein).join('');   // MH-M U3c
+    else if (z === 'fortschritt') h += L.map(ein).join('') + fortschritt();   // MH-M U3c: Zurück oben (die Seite ist lang; Befund 12)
     else if (z === 'warte_taste') h += '<div class="hinweis">neue Taste für „' + esc((M3.GRUND.find(g => g.code === m.warte) || {}).t || m.warte) + '“ – Esc bricht ab; Esc und 1–4 sind fest</div>';
     else h += L.map(ein).join('');
     if (meldung) h += '<div class="hinweis">' + esc(meldung) + '</div>';

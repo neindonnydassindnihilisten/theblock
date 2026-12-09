@@ -13,12 +13,12 @@
   const TATEN = [
     { id: 'ueberfaelle', t: 'Ladenüberfälle', n: T => z(T, 'Be', 'ueberfaelle') },
     { id: 'beute_pf', t: 'Beute aus Überfällen', geld: true, n: T => z(T, 'Be', 'beute_pf') },
-    { id: 'beraubt', t: 'Leute beraubt', n: T => z(T, 'N2', 'beraubt') },
+    { id: 'beraubt', t: 'Raubversuche an Passanten',   /* npc2.js zählt beim Ansprechen, vor dem Ausgang (zweiter Prüfer, Befund 2) */ n: T => z(T, 'N2', 'beraubt') },
     { id: 'autos', t: 'Autos geklaut', n: T => z(T, 'AK', 'geklaut') },
     { id: 'niedergeschlagen', t: 'Leute niedergestreckt', n: T => z(T, 'K', 'umgehauen') + z(T, 'K', 'schwer') },
-    { id: 'getoetet', t: 'Leute erschossen', n: T => z(T, 'K', 'tot') },
+    { id: 'getoetet', t: 'Leute getötet',   /* Schuss, Molli, Granate – wurf.js führt sie als Art schuss (Befund 1) */ n: T => z(T, 'K', 'tot') },
     { id: 'schuesse', t: 'Schüsse', n: T => z(T, 'Sw', 'schuesse') },
-    { id: 'treffer', t: 'Treffer', n: T => z(T, 'Sw', 'treffer') },
+    { id: 'treffer', t: 'Treffer mit Schusswaffen', n: T => z(T, 'Sw', 'treffer') },
     { id: 'festnahmen', t: 'Festnahmen', n: T => z(T, 'Q', 'festnahmen') },
     { id: 'krankenhaus', t: 'Im Krankenhaus aufgewacht', n: T => z(T, 'L', 'tode') },
     { id: 'telefon', t: 'Telefon-Aufträge geschafft', n: T => z(T, 'Tf', 'erfolg') },
@@ -42,11 +42,12 @@
     return { ruf: zahl(Au.ruf), naechstes: Au.naechstes ? Au.naechstes() : null, geschafft: Au.geschafft_ ? [...Au.geschafft_.entries()].map(([ding, n]) => ({ ding, n })) : [], arten: Au.arten ? Au.arten.size : 0 };
   }
   function besitz(T) {
-    const B = { bar_pf: 0, konto_pf: 0, versteck_pf: 0, schwarz_pf: 0, wohnungen: 0, haeuser: 0, betriebe: 0, labore: 0, autos: 0 };
+    const B = { bar_pf: 0, konto_pf: 0, versteck_pf: 0, fach_pf: 0, schwarz_pf: 0, wohnungen: 0, haeuser: 0, betriebe: 0, labore: 0, autos: 0 };
     if (T.G && T.G.toepfe) for (const t of T.G.toepfe()) {
       if (t.besitzer !== 'spieler') continue;                        // Banken, Kassen, Haushalte gehören anderen (Annahme 2)
       const v = zahl(t.s) + zahl(t.w); B.schwarz_pf += zahl(t.w);
       if (t.art === 'bar') B.bar_pf += v; else if (t.art === 'konto') B.konto_pf += v; else if (t.art === 'versteck') B.versteck_pf += v;
+      else B.fach_pf += v;                                           // Fächer der Betriebe (fach, waschfach) und jeder weitere eigene Topf (Befund 4)
     }
     if (T.Im) { for (const w of T.Im.wohnungen.values()) if (w.eigen) B.wohnungen++; if (T.Im.haeuser) for (const h of T.Im.haeuser.values()) if (h.eigen) B.haeuser++; }
     if (T.Be && T.Be.eigene) B.betriebe = T.Be.eigene.length;
