@@ -21,6 +21,9 @@ const G = [
   ['kein Tausch', "if (anderer && anderer !== orig && GRUND_SET.has(anderer))", "if (false)", 'MN6'],
   ['Esc nicht gesperrt', "gesperrt: ['Escape', 'Digit1',", "gesperrt: ['Digit1',", 'MN6'],
   ['alte Taste bleibt belegt', "    if (Object.prototype.hasOwnProperty.call(T, code)) return null;\n", "", 'MN6'],
+  ['belegte Tasten wählbar', "    if (REGELN.belegt.includes(neu)) return { ok: false, grund: 'belegt' };\n", "", 'MN6'],
+  ['Seite aus dem Spiel endet in der Pause', "if (this.zustand === 'spiel') { this.aus_spiel = true;", "if (this.zustand === 'spiel') { this.aus_spiel = false;", 'MN3'],
+  ['Laden aus der Pause ohne Rückfrage', "if (!this._frisch() && this.zurueck_zu.includes('pause'))", "if (false)", 'MN3'],
   ['Kern greift auf die Seite zu', "  class Menue {", "  if (typeof document !== 'undefined') document.title = 'x';\n  class Menue {", 'MN7'],
   ['Kern würfelt', "const rund = x => Math.round(x * 10) / 10;", "const rund = x => Math.round(x * 10 + Math.random() * 0) / 10;", 'MN7']
 ];

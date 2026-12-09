@@ -15,6 +15,9 @@ Vergleichslauf unverfälscht: ROT: (leer)
 ✓ kein Tausch: MN6 rot (ROT: MN6)
 ✓ Esc nicht gesperrt: MN6 rot (ROT: MN6)
 ✓ alte Taste bleibt belegt: MN6 rot (ROT: MN6)
+✓ belegte Tasten wählbar: MN6 rot (ROT: MN6)
+✓ Seite aus dem Spiel endet in der Pause: MN3 rot (ROT: MN3)
+✓ Laden aus der Pause ohne Rückfrage: MN3 rot (ROT: MN3)
 ✓ Kern greift auf die Seite zu: MN7 rot (ROT: MN7)
 ✓ Kern würfelt: MN7 rot (ROT: MN7)
-GEGENPROBEN: 18 von 18 wie erwartet
+GEGENPROBEN: 21 von 21 wie erwartet

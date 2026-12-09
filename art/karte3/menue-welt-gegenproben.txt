@@ -1,0 +1,16 @@
+Datei: /home/user/theblock/dist/probe-m.html · sha1 80fc060ffce2
+ERGEBNIS: 0 von 7 Prüfungen grün (Gegenprobe start)
+GEGENPROBE start: MW1 rot – wie erwartet
+Datei: /home/user/theblock/dist/probe-m.html · sha1 80fc060ffce2
+ERGEBNIS: 1 von 7 Prüfungen grün (Gegenprobe pause)
+GEGENPROBE pause: MW3 rot – wie erwartet
+Datei: /home/user/theblock/dist/probe-m.html · sha1 80fc060ffce2
+ERGEBNIS: 2 von 7 Prüfungen grün (Gegenprobe tasten)
+GEGENPROBE tasten: MW4 rot – wie erwartet
+Datei: /home/user/theblock/dist/probe-m.html · sha1 80fc060ffce2
+ERGEBNIS: 6 von 7 Prüfungen grün (Gegenprobe seite)
+GEGENPROBE seite: MW5 rot – wie erwartet
+Datei: /home/user/theblock/dist/probe-m.html · sha1 80fc060ffce2
+ERGEBNIS: 6 von 7 Prüfungen grün (Gegenprobe aufl)
+GEGENPROBE aufl: MW6 rot – wie erwartet
+GEGENPROBEN: 5 von 5 wie erwartet

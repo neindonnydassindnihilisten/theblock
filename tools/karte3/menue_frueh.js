@@ -3,12 +3,13 @@
 //  – Tastenwächter: bei offenem Menü gehören alle Tasten dem Menü; sonst leitet er umbelegte Tasten auf die Taste der Grundbelegung um (Kern menue.js, uebersetze).
 //  – Ton-Regler: jede Verbindung einer Klangquelle zum Ausgang läuft über einen Regler je AudioContext (Lautstärke, stumm; Pause hält den Ton an).
 //  – Welt beim Start angehalten (window.__pause), solange das Menü an ist.
+// Bei offenem Menü fängt er auch die Maus (Klicks gehen nur an das Menü).
 // Menü an: ?menue=1 erzwingt, ?menue=0 schaltet aus; unter Automatisierung (navigator.webdriver) ohne ?menue=1 aus, damit die vorhandenen Welttests wie bisher laufen (W-U1-1).
 (function () {
   'use strict';
   const Q = new URLSearchParams(location.search), GEGEN = Q.get('menueGegenprobe') || '';
   const an = Q.get('menue') === '1' || (Q.get('menue') !== '0' && !navigator.webdriver);
-  window.__menueAn = an && GEGEN !== 'start';
+  window.__menueAn = an;
   window.__menueGegen = GEGEN;
   if (!an) return;
   // Welt angehalten bis „Neues Spiel“/„Laden“; #menue-neu startet sofort (Neues Spiel aus laufender Welt)
@@ -36,6 +37,10 @@
     n.__menue = 1; (e.target || document).dispatchEvent(n);
   }
   addEventListener('keydown', waechter, true); addEventListener('keyup', waechter, true);
+  // Maus: bei offenem Menü erreicht kein Klick den Motor oder eine andere Schicht (Kampfprobe hört mousedown in der Erfassung – zweiter Prüfer U1, Befund 1);
+  // der Klick auf einen Eintrag geht direkt an die Menü-Schicht
+  function maus(e) { const s = window.__menueSchicht; if (!s || !s.offen()) return; e.stopImmediatePropagation(); if (e.type === 'click') s.klick(e); }
+  for (const t of ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click', 'dblclick', 'contextmenu']) addEventListener(t, maus, true);
 
   // ---------- Ton-Regler ----------
   const REG = new Map(); let laut = 0.8;

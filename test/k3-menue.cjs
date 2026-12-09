@@ -103,6 +103,14 @@ if (M) {
     ok('MN3', sp && sp.art === 'speichern', 'Speichern: ' + JSON.stringify(sp));
     // nach dem Speichern: Seite zeigen, dann zurück zur Pause
     m7.zeige_seite(1); ok('MN3', m7.zustand === 'seite', 'Seite nicht gezeigt'); m7.zurueck(); ok('MN3', m7.zustand === 'pause', 'nach der Seite nicht zur Pause');
+    // Speichern aus dem Spiel heraus (Handlung E): Seite, dann Zurück ⇒ wieder im Spiel (Befund 7)
+    const ms = neuesMenue({ zustand: 'spiel', frisch: false }).m; ms.zeige_seite(2); ok('MN3', ms.zustand === 'seite', 'Seite aus dem Spiel nicht gezeigt');
+    const zs = ms.zurueck(); ok('MN3', zs && zs.art === 'weiter' && ms.zustand === 'spiel', 'Seite aus dem Spiel führt nicht zurück ins Spiel: ' + JSON.stringify(zs));
+    // Laden aus der Pause in laufender Welt: Rückfrage, Nein zurück zur Liste, Ja lädt neu (Befund 4)
+    const ml = neuesMenue({ zustand: 'spiel', frisch: false, buch: mitSeite() }).m; ml.zurueck(); ml.waehle('laden');
+    ok('MN3', ml.waehle('seite:1') === null && ml.zustand === 'frage', 'Laden aus laufender Welt ohne Rückfrage: ' + ml.zustand);
+    ml.waehle('nein'); ok('MN3', ml.zustand === 'laden', 'Nein führt nicht zur Liste: ' + ml.zustand);
+    ml.waehle('seite:1'); const lj = ml.waehle('ja'); ok('MN3', lj && lj.art === 'neu_laden' && lj.nr === 1, 'Ja lädt nicht neu: ' + JSON.stringify(lj));
     const m8 = neuesMenue({ zustand: 'spiel', frisch: false }).m; m8.zurueck(); const we = m8.waehle('weiter'); ok('MN3', we && we.art === 'weiter' && m8.zustand === 'spiel', 'Pause → Weiter');
     const m9 = neuesMenue().m; const bb = m9.waehle('beenden'); ok('MN3', bb && bb.art === 'beenden' && m9.zustand === 'beendet', 'Beenden aus dem Hauptmenü (frisch, ohne Rückfrage): ' + JSON.stringify(bb));
     const h = m9.waehle('haupt'); ok('MN3', h && h.art === 'hauptmenue' && m9.zustand === 'haupt', 'aus beendet zurück: ' + JSON.stringify(h));
@@ -191,6 +199,7 @@ if (M) {
     const d = M.belege(v, 'KeyW', 'KeyD'); ok('MN6', d.ok && M.uebersetze(d.einst, 'KeyD') === 'KeyW' && M.uebersetze(d.einst, 'KeyW') === 'KeyD', 'W↔D: ' + JSON.stringify(d));
     for (const g of ['Escape', 'Digit1', 'Digit2', 'Digit3', 'Digit4']) { const x = M.belege(v, 'KeyW', g); ok('MN6', !x.ok, g + ' nicht gesperrt'); }
     ok('MN6', !M.belege(v, 'KeyZ', 'KeyI').ok, 'unbekannte Bedeutung angenommen');
+    for (const g of ['KeyH', 'KeyU', 'KeyO', 'Digit5', 'Enter', 'KeyP']) { const x = M.belege(v, 'KeyW', g); ok('MN6', !x.ok && x.grund === 'belegt', g + ' (von anderer Schicht belegt) angenommen: ' + JSON.stringify(x.grund)); }
     // auf sich selbst zurück ⇒ Eintrag weg
     const z = M.belege(r.einst, 'KeyW', 'KeyW'); ok('MN6', z.ok && M.uebersetze(z.einst, 'KeyW') === 'KeyW' && M.uebersetze(z.einst, 'KeyI') === 'KeyI', 'zurück auf W');
     const zz = M.tasten_zurueck(t.einst); ok('MN6', G.every(c => M.uebersetze(zz, c) === c), 'Zurücksetzen');
