@@ -1,17 +1,30 @@
-# Kurzstand Strang M (Stand 09.12.2026, 00:22 – angehalten)
-
-**Angehalten durch den Projektinhaber, 09.12., 00:21** („Stoppe alles bis wir rausgefunden haben warum du diese Info nicht hast“ – Anlass: Kesselhaus als ausbaubare Basis fehlte im Wissen). Nichts neu starten, bis der Projektinhaber es freigibt.
+# Kurzstand Strang M (Stand 09.12.2026, 02:22)
 
 ## Stand
-- Lauf 1 (begonnen 09.12., 00:18), Paket **M0 angefangen, nicht fertig**.
-- Fertig geschrieben, aber nicht geprüft: `tools/pruefstand_mh.py` (Prüfstand: `liste`, `node`, `mut`, `welt`; Ergebnis nach `art/karte3/pruefstand-m0/ergebnis.json`) und der Bauzettel `docs/plan/bauzettel-pruefstand-mh.md`.
-- Noch nicht gemacht: Auftrag 2026-12-09-…-m0 in `auftraege.json`, System `pruefstand` in `quellen.json`, `start.py`; die Läufe selbst; Gruppen-Hilfe (6.4) und „Wagen heil“ im Fahrtest (6.5). Kein Test und kein Kern geändert.
-- Der angefangene Rechentest-Lauf wurde beim Stopp abgebrochen; seine Teilausgaben sind gelöscht (kein Ergebnis gilt).
+- **M0 fertig** (gemacht vom H-Lauf 09.12., 00:48–09.12.2026, 02:22, Auftrag 2026-12-09-0048-m0; Status „teilweise“ nur wegen M0b). Ergebnis: `docs/plan/pruefstand-m0.md`.
+- **M0b offen:** Gegenproben-Läufe aller 57 Kerne (`python3 tools/pruefstand_mh.py mut --jobs 2`), je Kern ein ganzer Testlauf pro Gegenprobe – viele Stunden; nebenher in späteren Läufen (Wahl W-M0-2).
+- Nächstes Paket Strang M: **M1** Aktionsschicht (Plan Abschnitt 4).
 
 ## Gemessen
-- Ladetest der Hauptfassung `dist/der-block-spiel-raster-stadt.html`: **LADETEST: ok**, 1 min 49 s (09.12., 00:2x). „Neu zum Testen“ dort = 10 Punkte „Test: Spiel – …“.
-- `pruefstand_mh.py liste`: 87 Rechentests, 57 Gegenproben-Läufe, 52 Welttests (mit Ladetest); 4 Ausnahmen mit Grund.
+- 140 Prüfungen auf `dist/der-block-spiel-raster-stadt.html`: vorher 66 grün, nachher 102 grün, 38 rot – jede rote mit Ursache oder „nicht gefunden“ (Tabelle in pruefstand-m0.md).
+- Rot bleiben: 21 Wächter (Motor seit 9873efd geändert), Folgen der Daten von D (taxi T2, polizei P5/P10, lieferwagen, npc N4, npc2 B8, lieferwagen-welt, vorfuehrung-welt), schon vorher rot (gesamt G7, geldleiter GL3/GL4, verkehr, verkehr-motor, polizei2-welt), Spielfassung (ui-welt: Fenster startet zu), Totalschaden in Fahrtest Teil 4, Daten (bilder-welt hinterhaus); Ursache nicht gefunden: gesamt-welt (Messen nicht zuletzt, Endhalt Linie 1), innen-nahtlos-welt Y4 (Nachbarn nicht geschnitten), npc-welt (Kiosk Fall leer), oepnv-welt (Fahrschein nicht gekauft).
+- Gegenproben: Gruppen-Hilfe (Name, Gruppe), fahren/ecke --gegenprobe, k3-gruppe-pruef --gegenprobe: alle schlagen an (`art/karte3/pruefstand-m0/nachher/gegenproben/`).
 
-## Hinweis für den nächsten Lauf
-- Im Container liegt das Projekt unter `/home/user/theblock`; viele Tests verweisen fest auf `/home/claude/theblock` → Verweis anlegen (`ln -sfn /home/user/theblock /home/claude/theblock`).
-- Weiter bei M0 laut Bauzettel, sobald freigegeben.
+## Für jeden Lauf
+- Projekt liegt unter `/home/user/theblock`; Tests verweisen auf `/home/claude/theblock` → `ln -sfn /home/user/theblock /home/claude/theblock`.
+- Klon vertiefen (Wächter brauchen alte Commits, F78): `git fetch --filter=blob:none --unshallow origin claude/project-thread-u7fbq2`.
+- `start.py` mit `TZ=Europe/Berlin` aufrufen (sonst Stempel in UTC, Abnahme sieht keinen Start nach dem Auftrag).
+- Tests schreiben Ausgaben ins Projekt (`art/karte3/*probelauf*.json`, Bilder in `art/karte3/innen/`): vor dem Commit `git checkout -- art/karte3/` für alles, was nicht zum Paket gehört.
+
+## Abnahme (fremde Fehler, nicht von M0)
+- Quellen-Check „verkehr“: `erfahrungen.md` seit Abgleich geändert (Fragerunde 09.12.).
+- Entscheidungsliste Zeilen 1950/1957: Uhrzeiten nach der letzten Änderung (Einträge 00:50/01:00 aus dem Projekt-Chat).
+- Übergabe: Pfad `0-spielversionen/AKTUELL_2026-12-07_hauptspiel-raster-stadt.html` fehlt in der Übergabe.
+
+## Fragen an den Projektinhaber
+1. Wächter: `welt_motor.html` und alte Hauptspieldatei in den Bezugsstand `test/k3-stand-gesamt.json` aufnehmen (gleich streng, neuer Bezug)?
+2. Fahrtest Teil 4: Schaden der Probe für diesen Teil abschalten (Regel im Spiel bleibt)?
+3. Testzahlen an die Daten von D aus den Daten zählen (Vorschlag 6.6)?
+
+## Sprungpunkte
+- Keine neuen (M0 ändert das Spiel nicht; Hauptfassung unverändert).

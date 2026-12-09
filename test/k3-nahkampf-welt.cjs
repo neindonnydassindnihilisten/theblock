@@ -51,7 +51,7 @@ const SOLL = { faust: 8, baseball: 21, messer: 10, leben: 100, alt: 40, gegner: 
       const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k, o.x, o.z]));
       const nk = t.filter(o => o[1].startsWith('Test: Nahkampf – '));
       console.log('Sprungpunkte:', nk.map(x => x[1] + ' [' + x[2] + ']').join(' · '));
-      if (nk.length !== 2 || nk.some(x => !GR.gruppeOk(x[2]))) f.push('Sprungpunkte „Test: Nahkampf – …“: ' + nk.length + ' statt 2 in „Neu zum Testen“');
+      if (nk.length !== 2 || nk.some(x => !GR.gruppeOk(x[2]))) f.push('Sprungpunkte „Test: Nahkampf – …“: ' + nk.length + ' statt 2 in ' + GR.name);
       for (const o of nk) { const d = await p.evaluate(o => { const F = window.__nahkampf().F; let b = 1e9; for (const g of F.gehwege) b = Math.min(b, Math.hypot(g.x - o[3], g.y - o[4])); return b; }, o); if (!(d < 15)) f.push(o[1] + ': nächster Gehweg ' + d.toFixed(0) + ' m'); }
       if (nk.length === 2) {
         // (3) Markt: herantreten und Faustschlag in der Bildschleife der Seite; der Gegner schlägt zurück

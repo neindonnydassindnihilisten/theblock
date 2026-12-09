@@ -27,7 +27,7 @@ const ROOT = path.join(__dirname, '..');
       if (n[0] !== ORTE.automaten.length || n[1] !== ORTE.verstecke.length || n[2] !== JSON.stringify(ORTE.automaten.map(a => [a.id, a.x, a.y]))) f.push('Orte in der Seite ≠ geld-orte.json'); else console.log('Orte gleich wie geld-orte.json:', n[0], 'Automaten,', n[1], 'Verstecke');
       const tests = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k]).filter(o => o[1].startsWith('Test: Geld')));
       console.log('Sprungpunkte:', tests.map(t => t[1] + ' [' + t[2] + ']').join(' · '));
-      if (tests.length !== 3 || tests.some(t => !GR.gruppeOk(t[2]))) f.push('Sprungpunkte „Test: Geld – …“ fehlen oder nicht in „Neu zum Testen“');
+      if (tests.length !== 3 || tests.some(t => !GR.gruppeOk(t[2]))) f.push('Sprungpunkte „Test: Geld – …“ fehlen oder nicht in ' + GR.name);
       const andereNeu = await p.evaluate(() => D.orte.filter(o => o.k === 'Neu zum Testen' && !/^Test: (Geld|Wirtschaft|Lieferung|Betriebe|Leute|Leute II|Polizei|Polizei II|Bus|Mitfahren|Taxi|Straßenbahn|Gesamt) – /.test(o.n)).length); if (andereNeu && GR.probe) f.push(andereNeu + ' andere Punkte in „Neu zum Testen“');
       // Ablauf am eigenen Automaten
       const lauf = async (name) => {

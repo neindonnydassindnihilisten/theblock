@@ -7,10 +7,10 @@
 //   Hauptfassung: Punkte vorhanden, in einer Test-Gruppe (gruppeOk); „nur eigene Punkte in Neu“ prüft hier niemand (das prüft der Ladetest).
 // Was der Test an den Punkten danach prüft (die Mechanik), bleibt unverändert.
 const NEU = 'Neu zum Testen';
-const HAUPT = /der-block-spiel-raster-stadt[^/]*\.html$/;
+const HAUPT = /\/der-block-spiel-raster-stadt(-vorher)?\.html$/;   // genau die Hauptfassung und ihre Sicherung (zweiter Prüfer M0, Befund 2)
 const TESTGRUPPE = k => typeof k === 'string' && (k === NEU || k.startsWith('Getestet') || k.startsWith('Proben'));
 function art(datei) {
-  const haupt = HAUPT.test(String(datei || '')) || process.env.K3_HAUPTFASSUNG === '1';
-  return { haupt, probe: !haupt, NEU, gruppeOk: k => haupt ? TESTGRUPPE(k) : k === NEU, name: haupt ? 'einer Test-Gruppe' : NEU };
+  const haupt = HAUPT.test(String(datei || ''));   // nur der Dateiname (Befund 1: kein Schalter von außen)
+  return { haupt, probe: !haupt, NEU, gruppeOk: k => haupt ? TESTGRUPPE(k) : k === NEU, name: haupt ? 'einer Test-Gruppe (Hauptfassung)' : '„' + NEU + '“' };
 }
 module.exports = { art, NEU, TESTGRUPPE, HAUPT };

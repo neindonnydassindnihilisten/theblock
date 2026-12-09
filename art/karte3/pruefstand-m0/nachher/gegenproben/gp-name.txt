@@ -1,0 +1,6 @@
+$ node /home/user/theblock/test/k3-crews-welt.cjs /tmp/m0gp/name/der-block-spiel-raster-stadt.html
+# Datei /tmp/m0gp/name/der-block-spiel-raster-stadt.html sha1 3a32cd3b3199
+Datei: /tmp/m0gp/name/der-block-spiel-raster-stadt.html 40.36 MB
+Sprungpunkte: 
+CREWS-WELT: FEHLER ["Sprungpunkte „Test: Crews – …“: 0 statt 2 in einer Test-Gruppe (Hauptfassung)","Sprungpunkte nicht im Revier: "]
+rc=1

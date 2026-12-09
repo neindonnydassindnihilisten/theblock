@@ -26,7 +26,7 @@ const SOLL = { vorlagen: ['altbauwohnung', 'plattenwohnung', 'garage-werkstatt',
     if (!s.innen) w.push('Innenräume fehlen in der Seite');
     else { if (s.raeume !== JSON.stringify(DATEN.raeume.filter(r => r.art === 'schnitt'))) w.push('Räume mit Schnitt in der Seite ≠ innen-daten.json'); if (s.proben !== JSON.stringify(DATEN.proben || [])) w.push('Proben in der Seite ≠ innen-daten.json'); }
     RAEUME.forEach((r, i) => { if (!r) w.push('Raum ' + SOLL.vorlagen[i] + ' fehlt in den Daten'); });
-    for (const r of RAEUME.filter(Boolean)) for (const n of ['vor der Tür', 'drinnen']) if (!s.orte.some(o => o[0].startsWith('Test: Innen – ' + r.name.slice(1, -1) + ' ' + n) && GR.gruppeOk(o[1]))) w.push('Sprungpunkt ' + r.name + ' ' + n + ' fehlt in „Neu zum Testen“');
+    for (const r of RAEUME.filter(Boolean)) for (const n of ['vor der Tür', 'drinnen']) if (!s.orte.some(o => o[0].startsWith('Test: Innen – ' + r.name.slice(1, -1) + ' ' + n) && GR.gruppeOk(o[1]))) w.push('Sprungpunkt ' + r.name + ' ' + n + ' fehlt in ' + GR.name);
     pr('X0 Ladetest (lädt ohne Fehler, Räume und Proben gleich den Daten, Sprungpunkte)', w, ['geladen, ' + RAEUME.length + ' Vorlagen-Räume gleich den Daten, je zwei Sprungpunkte']);
     if (w.length) { await b.close(); console.log('ERGEBNIS: 0 von 5 – Abbruch nach X0'); process.exit(1); }
   }

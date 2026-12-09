@@ -1,0 +1,174 @@
+{
+ "k3-autohaendler": [
+  "b Wächter",
+  "H12: `tools/welt_motor.html` weicht vom Stand der Spur ab – geändert mit Absicht in 9873efd (03.12., Auftrag 2026-12-03-1741-autos-haengen, Autos als Rechteck). Der Wächter vergleicht mit dem Stand vor dieser Änderung."
+ ],
+ "k3-autoklau": [
+  "b Wächter",
+  "K16: wie autohaendler (welt_motor.html seit 9873efd)."
+ ],
+ "k3-crews": [
+  "b Wächter",
+  "C6: welt_motor.html und dist/der-block-karte3.html geändert seit dem Stand der Spur (9873efd; karte3.html neu gebaut 03.12.)."
+ ],
+ "k3-ermittlung": [
+  "b Wächter",
+  "E5: wie crews."
+ ],
+ "k3-heist": [
+  "b Wächter",
+  "H5: wie crews."
+ ],
+ "k3-inventar": [
+  "b Wächter",
+  "I6: wie crews."
+ ],
+ "k3-kampfreaktion": [
+  "b Wächter",
+  "R6: wie crews. Vor dem Vertiefen des Klons: Abbruch, weil f9005ac fehlte (F78)."
+ ],
+ "k3-leben": [
+  "b Wächter",
+  "L10: welt_motor.html geändert (9873efd)."
+ ],
+ "k3-mitfahren": [
+  "b Wächter",
+  "M10: welt_motor.html geändert. Vor dem Vertiefen meldete er auch fahren.js, fuss.js, geld.js … als geändert – die Kerne sind byte-gleich mit dem Gesamtstand (gemessen), der Vergleich fand den alten Commit nicht (F78)."
+ ],
+ "k3-nahkampf": [
+  "b Wächter",
+  "K10: wie crews (seit f9005ac)."
+ ],
+ "k3-oepnv": [
+  "b Wächter",
+  "O10: wie mitfahren."
+ ],
+ "k3-polizeiwagen": [
+  "b Wächter",
+  "P13: welt_motor.html geändert."
+ ],
+ "k3-rennen": [
+  "b Wächter",
+  "R12: welt_motor.html geändert."
+ ],
+ "k3-schaden": [
+  "b Wächter",
+  "S12: welt_motor.html geändert."
+ ],
+ "k3-schuss": [
+  "b Wächter",
+  "S10: wie crews."
+ ],
+ "k3-strassenbahn": [
+  "b Wächter",
+  "S10: wie mitfahren."
+ ],
+ "k3-szenen": [
+  "b Wächter",
+  "Z5: wie crews."
+ ],
+ "k3-verkehrsleute": [
+  "b Wächter",
+  "R7: welt_motor.html geändert."
+ ],
+ "k3-wurf": [
+  "b Wächter",
+  "W10: wie crews."
+ ],
+ "k3-gesamt": [
+  "c + b",
+  "G7 Taxi-/Bahn-Wartezeit 99–108 s: schon vorher rot (uebergabe-ausbau.md 4, W27 in Spur B). G10: welt_motor.html geändert (Wächter)."
+ ],
+ "k3-taxi": [
+  "b Daten D + Wächter",
+  "T2: der nächste freie Platz an der Zelle ist B5644 statt B5645 – bekannt als Folge der neuen Läden von D (uebergabe-ausbau.md 4 und 6, „Taxi T2“ offen). T10: Wächter wie mitfahren."
+ ],
+ "k3-polizei": [
+  "b Daten D",
+  "P5 (0 Punkte → Stufe 0 statt 2 …): bekannte Folge der neuen Läden von D (uebergabe-ausbau.md 4, von D selbst gemessen). P10: 160 Telefonzellen statt der festen Zahl im Test – die Zellen kommen aus den Daten von D; Vorschlag 6.6 der Übergabe (aus den Daten zählen) offen."
+ ],
+ "k3-lieferwagen": [
+  "b Daten D",
+  "L1 (L106: kein Platz, ein Wagen steht schon da): bekannte Folge von D (uebergabe-ausbau.md 4, `kerne-ursachen-d.txt`)."
+ ],
+ "k3-npc": [
+  "b Daten D",
+  "N4 (Flucht in ein Haus ohne offenen Laden 1 von 1): bekannte Folge von D (uebergabe-ausbau.md 4, N4)."
+ ],
+ "k3-npc2": [
+  "b Daten D",
+  "B8 (P2327/P2191 erscheinen, Plan: zuhause): bekannte Folge von D (uebergabe-ausbau.md 4, „Leute II B8“)."
+ ],
+ "k3-geldleiter": [
+  "c + d",
+  "GL3/GL4 (Leiter zu langsam, Mietshaus amortisiert sich in 3 456 h): bekannt offen seit Spur A (uebergabe-ausbau.md 2, Geld-Leiter GL3/GL4); Langlauf 45 min."
+ ],
+ "k3-verkehr": [
+  "c",
+  "„wartet über 2 min“, „angekommen“: Belastungsprobe ohne Messlatte, schon vorher rot (uebergabe-ausbau.md 4, Kurzstand B)."
+ ],
+ "k3-verkehr-motor": [
+  "c",
+  "Auf der Hauptfassung: „Festnahme mit Streifenwagen: kaum Autos in der Nähe (2)“ – schon vorher rot auf der Original-Probe B (uebergabe-ausbau.md 4). Lief bis M0 ohne Datei auf der alten Hauptspieldatei (F87); dort rot wegen nahLang 1412 statt 2105 (Netz der alten Datei)."
+ ],
+ "k3-bilder-welt": [
+  "a Daten (Karte)",
+  "B1 „hinterhaus: nur eine Fassade für 60 Häuser“ – Befund an den Bilddaten der Raster-Stadt; Karte und Bilder sind in den Strängen gesperrt (Plan 1, Punkt 2 „erstmal egal“). Liste für später."
+ ],
+ "k3-fahren-welt": [
+  "b Totalschaden",
+  "Teil 2 und 3 jetzt grün (vorher 0 Stoß-Versuche). Teil 4 „Fahrt ohne Hänger“: alle 5 Hänger stehen „kaputt“ (gemessen, Zustand am Hänger) – der Autopilot sammelt auf einem 1-km-Weg so viele Stöße, dass der Totalschaden mitten in der Fahrt kommt. Gegenversuch: derselbe Test auf `dist/der-block-karte3.html` (alte Hauptspieldatei ohne Schaden-Probe; Datei und sha1 in `nachher/gegenproben/fahren-alt.txt`) grün (10,5 km, 0 Hänger). Nicht gelockert; Frage an den Projektinhaber."
+ ],
+ "k3-gesamt-welt": [
+  "n",
+  "Sprungpunkte jetzt grün. Rot: „Messen nicht zuletzt (leben)“ (die Messung läuft in der Kette nicht als letztes System, Leben hängt sich dahinter) und „Endhalt Linie 1: hierher liefert keinen Bus“. Ursache nicht bis zur Zeile gefunden (4b)."
+ ],
+ "k3-innen-nahtlos-welt": [
+  "n",
+  "Y4: drinnen in der Kneipe L103 von oben/isometrisch 0 Nachbarkörper geschnitten, 34 im Umkreis. Der Haken `__innenBereich` steckt in der Datei (gezählt); warum er die Nachbarn der Raster-Stadt nicht sammelt, ist nicht gefunden (4b)."
+ ],
+ "k3-lieferwagen-welt": [
+  "b Daten D",
+  "Lkw (supermarkt): kein Ablauf – bekannte Folge von D (uebergabe-ausbau.md 4: „lieferwagen-welt und vorfuehrung-welt, beiden fehlen Lieferwagen-Punkte“)."
+ ],
+ "k3-vorfuehrung-welt": [
+  "b Daten D",
+  "24 von 29 Stationen; fehlend Lieferung (Folge von D, wie lieferwagen-welt), Betrieb gekauft/gewaschen 0, Benannte nicht erschienen, Melder ging nicht los. Dazu Befund im Test selbst: „Gegenprobe (falscher Knopf, falscher Sprungpunkt): GRÜN – Prüfung zu schwach“."
+ ],
+ "k3-npc-welt": [
+  "n",
+  "„Kiosk: Fall leer (weniger als 3 Läufer bis 20 m mit Sicht)“ – der Fall tritt auf der Raster-Stadt nicht ein; Ursache nicht gefunden (4b)."
+ ],
+ "k3-oepnv-welt": [
+  "n",
+  "Fahrschein nicht gekauft an allen drei Halten (Bus kommt außer Sicht und fährt her, Kauf geschieht nicht). Ursache nicht gefunden (4b)."
+ ],
+ "k3-polizei2-welt": [
+  "c",
+  "Festnahme „an_wache 0“: schon vorher rot, auch auf der Original-Probe A (uebergabe-ausbau.md 4)."
+ ],
+ "k3-ui-welt": [
+  "b Spielfassung",
+  "U3/U6: das Entwickler-Fenster ist in der Hauptfassung beim Start zu (`tools/karte3/spiel.js` Z. 136–142, `devZeigen(false)`; Taste U öffnet). Der Test erwartet das offene Fenster der Proben (breit0 = 0, nach U 36)."
+ ],
+ "k3-ecke-welt": [
+  "",
+  "jetzt grün (Wagen heil zwischen den Versuchen)."
+ ],
+ "k3-autos-bild": [
+  "",
+  "lief bis M0 ohne Datei (Abbruch „file://undefined“); auf der Hauptfassung grün."
+ ],
+ "k3-flug": [
+  "",
+  "vorher lief er ohne Datei auf der alten Hauptspieldatei (F87, nicht die Hauptfassung); auf der Hauptfassung grün."
+ ],
+ "k3-wagenwahl": [
+  "",
+  "vorher lief er ohne Datei auf der alten Hauptspieldatei (F87, nicht die Hauptfassung); auf der Hauptfassung grün."
+ ],
+ "k3-gruppe-pruef": [
+  "",
+  "neu in M0 (Prüfung der Gruppen-Hilfe); vorher gab es ihn nicht."
+ ]
+}

@@ -20,7 +20,7 @@ const SOLL = { takt: 1.2, schaden: 3, schlag: -5, feind: 1 };   // schaden 3 sei
     else {
       const tag0 = await p.evaluate(() => Math.floor(window.__crews().W.uhr.t / 86400)); if (tag0 !== 0) f.push('Start nicht am Tag 0: Tag ' + tag0);
       const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k, o.x, o.z])), rc = t.filter(o => o[1].startsWith('Test: Crews – '));
-      console.log('Sprungpunkte:', rc.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (rc.length !== 2 || rc.some(x => !GR.gruppeOk(x[2]))) f.push('Sprungpunkte „Test: Crews – …“: ' + rc.length + ' statt 2 in „Neu zum Testen“');
+      console.log('Sprungpunkte:', rc.map(x => x[1] + ' [' + x[2] + ']').join(' · ')); if (rc.length !== 2 || rc.some(x => !GR.gruppeOk(x[2]))) f.push('Sprungpunkte „Test: Crews – …“: ' + rc.length + ' statt 2 in ' + GR.name);
       const rv = await p.evaluate(rc => rc.map(x => window.__crews().C.revier(x[3], x[4])), rc); if (rv[0] !== 'meile' || rv[1] !== 'hafen') f.push('Sprungpunkte nicht im Revier: ' + rv);
       if (rc.length === 2) {
         await p.evaluate(i => __sprung(i), rc[0][0]); await p.waitForTimeout(800);

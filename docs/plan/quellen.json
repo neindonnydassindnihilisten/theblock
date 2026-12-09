@@ -868,12 +868,12 @@
    ],
    "hinweis": "STRANG-MH: angelegt 09.12.2026, 00:5x (Lauf H, Paket M0 Prüfstand). Gelesen: mechaniken-plan ganz, uebergabe-ausbau ganz, strang-lauf ganz, pruefer-vorlage ganz.",
    "stand": {
-    "docs/plan/mechaniken-plan.md": "e263ee7b7db8",
+    "docs/plan/mechaniken-plan.md": "049d14dd5cd5",
     "docs/plan/uebergabe-ausbau.md": "8f929f28c4c4",
-    "docs/plan/strang-lauf.md": "5e51bfea42c1",
+    "docs/plan/strang-lauf.md": "98fa8de11103",
     "docs/plan/pruefer-vorlage.md": "f491d0581eee"
    },
-   "abgeglichen": "2026-12-08"
+   "abgeglichen": "2026-12-09"
   },
   "aktionen": {
    "doc": "docs/plan/bauzettel-aktionen-mh.md",

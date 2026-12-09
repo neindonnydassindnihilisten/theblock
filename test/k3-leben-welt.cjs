@@ -54,7 +54,7 @@ const SOLL = { behandlung_pf: 12000, verband_pf: 1200, verband_plus: 25, essen_p
       const t = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k, o.x, o.z]));
       const neu = t.filter(o => o[2] === 'Neu zum Testen'), lb = t.filter(o => o[1].startsWith('Test: Leben – '));
       console.log('Sprungpunkte:', lb.map(x => x[1] + ' [' + x[2] + ']').join(' · '));
-      if (lb.length !== 3 || lb.some(x => !GR.gruppeOk(x[2]))) f.push('Sprungpunkte „Test: Leben – …“: ' + lb.length + ' statt 3 in „Neu zum Testen“');
+      if (lb.length !== 3 || lb.some(x => !GR.gruppeOk(x[2]))) f.push('Sprungpunkte „Test: Leben – …“: ' + lb.length + ' statt 3 in ' + GR.name);
       // seit Lauf 3 (28.11.2026, Paket C2) stehen dort auch die Sprungpunkte der weiteren Pakete der Spur C (dieselbe Probe-Spieldatei); sonst nichts
       // dazu seit Lauf 4 (29.11.2026) Schusswaffen (C3), Reaktionen (C4), Crews (C5), Szenen (C6)
       // dazu seit Lauf 6–10 (29./30.11.2026) Inventar (C8), Wurfwaffen (C9), Ermittlung (C10) – nachgetragen in Lauf 10 (der Ladetest war seit C8 rot, unbemerkt)

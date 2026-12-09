@@ -1,11 +1,13 @@
 {
- "status": "läuft",
+ "status": "frei",
  "start": "2026-12-09 00:48",
  "herzschlag": "2026-12-09 02:09",
  "strang": "H",
  "auftrag": "",
- "paket": "M0 (H-Lauf, M0 noch nicht fertig)",
- "erledigt_m": [],
+ "paket": "M0 fertig (M0b Gegenproben-Läufe offen)",
+ "erledigt_m": [
+  "M0"
+ ],
  "erledigt_h": [],
- "notiz": "Freigegeben 09.12., 00:45 nach Abgleich und Fragerunde („Ja, starten“). Neue Reihenfolge: strang-lauf.md 6b."
+ "notiz": "Freigegeben 09.12., 00:45 nach Abgleich und Fragerunde („Ja, starten“). Neue Reihenfolge: strang-lauf.md 6b. · M0 fertig 09.12. (Lauf H), M0b offen."
 }

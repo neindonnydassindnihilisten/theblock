@@ -1,0 +1,9 @@
+$ node /home/user/theblock/test/k3-fahren-welt.cjs /home/user/theblock/dist/der-block-karte3.html
+# Datei /home/user/theblock/dist/der-block-karte3.html sha1 c2f47f8405d7
+Sprungpunkte Fahren: enge Ecke rechts, enge Ecke links, Kreisel, Drift Ecke, Gerade, Gasse, Kreuzung
+Knopf „Auto hierher“: an 128 von 128 Sprungpunkten im Wagen
+Kein Durchfahren: 299 Starts zu 4 s, Wagenmitte in Haus oder Wasser: 0
+Stoß: 8 Wände, frontal 6 (schlecht 0), schräg 6 (schlecht 0) – frontal 15%; schräg 89%, in die Wand 0.34→0.07 nach 0,5 s; frontal 15%; schräg 94%, in die Wand 0.34→0.09 nach 0,5 s; frontal 15%; schräg 92%, in die Wand 0.34→0.08 nach 0,5 s; frontal 15%; schräg 92%, in die Wand 0.34→0.08 nach 0,5 s; frontal 15%; schräg 92%, in die Wand 0.34→0.08 nach 0,5 s; frontal 12%; schräg 97%, in die Wand 0.34→0.15 nach 0,5 s
+Fahrt ohne Hänger: 10.5 km gefahren, Hänger 0, Stöße unterwegs 521
+FAHREN WELT: ok
+rc=0

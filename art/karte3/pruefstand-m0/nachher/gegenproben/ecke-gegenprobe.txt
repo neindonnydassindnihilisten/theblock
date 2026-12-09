@@ -1,0 +1,11 @@
+$ node /home/user/theblock/test/k3-ecke-welt.cjs /home/user/theblock/dist/der-block-spiel-raster-stadt.html --gegenprobe
+# Datei /home/user/theblock/dist/der-block-spiel-raster-stadt.html sha1 bc77197243d4
+Ecken: 2
+  Test: Fahren – enge Ecke rechts · Turbo GT: 0 von 19 Einlenkpunkten
+  Test: Fahren – enge Ecke rechts · Rostlaube: 0 von 19 Einlenkpunkten
+  Test: Fahren – enge Ecke links · Turbo GT: 0 von 19 Einlenkpunkten
+  Test: Fahren – enge Ecke links · Rostlaube: 0 von 19 Einlenkpunkten
+Seitenfehler: keine
+Wagen heil (Probe): 76-mal zurückgesetzt, danach nicht heil: 0
+GEGENPROBE: schlägt an
+rc=0

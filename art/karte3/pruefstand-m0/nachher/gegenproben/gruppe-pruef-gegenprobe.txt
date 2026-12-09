@@ -1,0 +1,14 @@
+$ node /home/user/theblock/test/k3-gruppe-pruef.cjs --gegenprobe
+GRUPPE: 10 Befunde
+G1 Probe: nur „Neu zum Testen“
+G2 Nicht-Test-Gruppe angenommen: "Start"
+G2 Nicht-Test-Gruppe angenommen: "Pflichtorte (Lage)"
+G2 Nicht-Test-Gruppe angenommen: ""
+G2 Nicht-Test-Gruppe angenommen: undefined
+G2 Nicht-Test-Gruppe angenommen: null
+G2 Nicht-Test-Gruppe angenommen: "proben"
+G3 ohne Datei: Probe (streng)
+G3 ähnliche Namen gelten als Probe
+G3 kein Schalter von außen
+GEGENPROBE: schlägt an
+rc=0
