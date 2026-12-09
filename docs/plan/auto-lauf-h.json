@@ -1,9 +1,9 @@
 {
- "status": "läuft",
+ "status": "frei",
  "start": "2026-12-09 03:48",
- "herzschlag": "2026-12-09 04:37",
+ "herzschlag": "2026-12-09 04:43",
  "strang": "H",
  "auftrag": "2026-12-09-0354-p",
- "paket": "P Kampf-Prototyp",
- "notiz": "Lauf H 3 ab 2026-12-09 03:48: P"
+ "paket": "P (Pa) fertig; nächstes H0, Pb nach Rückmeldung",
+ "notiz": "Lauf H 3 (03:48–04:45): P Kampf-Prototyp fertig, Hauptfassung 8f9b91cf0428, AKTUELL_2026-12-09 im Projekt"
 }
