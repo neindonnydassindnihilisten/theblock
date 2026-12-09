@@ -1,26 +1,34 @@
-=== Welttest Betragsmenü (test/k3-betrag-welt.cjs) · vorher.html · 2026-12-09T09:26:48.241Z ===
+=== Welttest Betragsmenü (test/k3-betrag-welt.cjs) · vorher.html · 2026-12-09T09:50:52.351Z ===
+Hauptmenü: haupt → spiel
 Geldautomat: {"id":"GA-L376","x":1016.5,"y":1038.2} · Versteck: {"id":"V1","x":1134.45,"y":1428.05}
 BW1 abheben: ["Geld abheben – 50 DM","Geld abheben – 100 DM","Geld abheben – 500 DM"]
 BW1 einzahlen: ["Geld einzahlen (Schalter) – alles (550,00 DM)"]
 BW3 Q: null, Soll 95000 (Grenze 100000 − heute 5000)
-BW5 Einzahlen -1: Konto 65000, bar sauber -65000
-BW5 abheben bis zur Tagesgrenze (-1): bar 5000, Meldung „Geld abheben – 50 DM: ok · Bargeld +50,00 DM → 50,00 DM“
-BW5 abheben nach der Tagesgrenze (-1): bar 5000, Meldung „Geld abheben – 50 DM: ok · Bargeld +50,00 DM → 100,00 DM“
+BW7 Klick auf den Eintrag: ok
+BW7 mousedown bei einem Horcher am Fenster angekommen: 1
+BW5 Einzahlen -1 (bar sauber 70000, schwarz 30000): Konto 0, bar sauber 0
+BW5 abheben bis zur Tagesgrenze (-1): bar 5000, Meldung „Geld abheben – 50 DM: ok · Bargeld +50,00 DM → 1.050,00 DM“
+BW5 abheben nach der Tagesgrenze (-1): bar 5000, Meldung „Geld abheben – 50 DM: ok · Bargeld +50,00 DM → 1.100,00 DM“
 BW6 Automat: {"abheben":{"n":3,"b":false,"g":null},"einzahlen":{"n":1,"b":false,"g":null}} · nicht angeboten (übersprungen): ins_versteck aus_versteck fach_einlegen fach_heraus
 BW6 Versteck: {"ins_versteck":{"n":1,"b":false,"g":null},"aus_versteck":{"n":1,"b":false,"g":null}} · nicht angeboten (übersprungen): abheben einzahlen fach_einlegen fach_heraus
-BW6 ins Versteck: Start -1 (Bargeld 10000), A → -1, Versteck +10000, Bargeld -10000
+BW6 ins Versteck: Start -1 (Bargeld 110000), A → -1, Versteck +110000, Bargeld -110000
+BW6 aus dem Versteck: Inhalt 110000, Start -1, S → -1, Versteck -110000, Bargeld +110000
 BW6 Wohnung W26 gekauft: {"ok":true}
 BW6 Wohnung: {"fach_einlegen":{"n":1,"b":false,"g":null},"fach_heraus":{"n":1,"b":false,"g":null}} · nicht angeboten (übersprungen): abheben einzahlen ins_versteck aus_versteck
-BW6 fach_einlegen: Start -1, nach D -1, Fach 0, Bargeld 0
-BW6 fach_heraus: Start -1, nach S -1, Fach 0, Bargeld 0
+BW6 fach_einlegen: Start -1, nach D -1, Fach 10000, Bargeld -10000
+BW6 fach_heraus: Start -1, nach S -1, Fach -10000, Bargeld 10000
+BW8 fremder Automat GA-L396, Konto 14,00: Q → null, Gebühr gezeigt -1 (Soll 1000 + 400)
+BW8 gebucht: Bargeld +0, Konto 0
+BW8 Konto 13,00: Q → null · „nichts möglich“ false
   ✗ BW0 – Sprungpunkt „Test: Aktion – Betrag am Geldautomaten“ fehlt
   ✗ BW1 – abheben: erwartet genau einen Eintrag „Betrag wählen“, gefunden ["Geld abheben – 50 DM","Geld abheben – 100 DM","Geld abheben – 500 DM"] · einzahlen: erwartet genau einen Eintrag „Betrag wählen“, gefunden ["Geld einzahlen (Schalter) – alles (550,00 DM)"] · feste Beträge noch im Menü
   ✗ BW2 – Betragszeile öffnet nicht (gewählt true)
   ✗ BW3 – kleinster Betrag nicht 1000 Pf: null · höchstens nicht 95000: null · über höchstens hinaus: null
-  ✗ BW4 – Esc führt nicht zur Liste zurück: {"offen":false,"betrag":null,"n":58} · Esc hat gebucht
-  ✗ BW5 – Einzahlen startet nicht mit dem sauberen Bargeld 65000: null · Einzahlen bucht nicht den gezeigten Betrag -1 · bis zur Grenze nicht gebucht: -1 · nach der Grenze gebucht · Meldung nennt den Grund des Kerns nicht: „Geld abheben – 50 DM: ok · Bargeld +50,00 DM → 100,00 DM“
-  ✗ BW6 – Automat abheben: {"n":3,"b":false,"g":null} · Automat einzahlen: {"n":1,"b":false,"g":null} · Versteck ins_versteck: {"n":1,"b":false,"g":null} · Versteck aus_versteck: {"n":1,"b":false,"g":null} · ins Versteck bucht nicht den gezeigten Betrag (Start -1, gezeigt -1, gebucht 10000) · Wohnung fach_einlegen: {"n":1,"b":false,"g":null}
-  ✗ BW7 – Klick öffnet keine Betragszeile
-ERGEBNIS: 0 von 8 Prüfungen grün
+  ✗ BW4 – Rücktaste führt nicht zur Liste zurück: {"offen":false,"betrag":null,"n":58} · Esc hat gebucht · Esc in der Betragszeile: {"offen":false,"betrag":false,"pause":true}
+  ✗ BW5 – Einzahlen startet nicht mit dem sauberen Bargeld 70000: null · Einzahlen bucht nicht den gezeigten Betrag -1 · bis zur Grenze nicht gebucht: -1 · nach der Grenze gebucht · Meldung nennt den Grund des Kerns nicht: „Geld abheben – 50 DM: ok · Bargeld +50,00 DM → 1.100,00 DM“
+  ✗ BW6 – Automat abheben: {"n":3,"b":false,"g":null} · Automat einzahlen: {"n":1,"b":false,"g":null} · Versteck ins_versteck: {"n":1,"b":false,"g":null} · Versteck aus_versteck: {"n":1,"b":false,"g":null} · ins Versteck bucht nicht den gezeigten Betrag (Start -1, gezeigt -1, gebucht 110000) · aus dem Versteck bucht nicht den gezeigten Betrag (Inhalt 110000, Start -1, gezeigt -1)
+  ✗ BW7 – Klick öffnet keine Betragszeile · mousedown im Menü erreicht Horcher am Fenster (1)
+  ✗ BW8 – höchstens/Gebühr am fremden Automaten: null, Gebühr -1 · Gebühr nicht sichtbar: „“ · Buchung am fremden Automaten: bar 0, Konto 0 · Höchstwert 0 widersprüchlich gezeigt (Befund 1): null
+ERGEBNIS: 0 von 9 Prüfungen grün
 EXIT 1
 rc=1

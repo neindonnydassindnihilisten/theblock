@@ -180,32 +180,7 @@ body:not(.sp-hilfe-an) #hilfe{display:none!important}body.sp-hilfe-an #hilfe{lef
     MENUE.style.backgroundColor = '#efe6d2'; if (!B) MENUE.style.backgroundSize = '13px 13px'; else MENUE.style.backgroundSize = '';
     MENUE.style.display = 'block'; zeichneMenue(); }
   // Bilder (Auftrag 2026-12-03-2003-bilder-einbauen): Ladenbild unter dem Kopf und kleine Bilder an Einträgen kommen aus spiel_bilder.js, wenn gebaut
-  // MH-M U1b Anfang (Strang M, Auftrag 2026-12-09-1019-u1b, Bauzettel docs/plan/bauzettel-betrag-mh.md; Wunsch 09.12., 09:41: „simples Menü zum anpassen wäre gut“)
-  // Betragszeile im Menü L: W/S bzw. Pfeile ± Schritt, A/D ± 100 DM, Q höchstens, Enter/L ausführen, Esc zurück zur Liste. Grenzen kommen aus der Aktionsschicht (Kerne), ob es geht, sagt der Kern.
-  const BG_ = (() => { const q = new URLSearchParams(location.search).get('betragGegenprobe') || ''; return { art: q }; })();
-  const dmB = pf => (pf / 100).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' DM';
-  function betragAuf(e) { const g = e.betrag.grenzen(); menue.betrag = { e, pf: g.start, start: g.start, g, liste: menue.eintraege, sel: menue.sel, titel: menue.titel }; zeichneMenue(); }
-  function betragZu() { const b = menue.betrag; if (!b) return; menue.betrag = null; menue.sel = b.sel; menue.titel = b.titel; zeichneMenue(); }
-  function betragSchritt(d) { const b = menue.betrag; if (!b) return; b.g = b.e.betrag.grenzen(); b.pf = Math.min(b.g.max, Math.max(b.g.min, b.pf + d)); zeichneMenue(); }
-  function betragHoechst() { const b = menue.betrag; if (!b) return; b.g = b.e.betrag.grenzen(); b.pf = b.g.max; zeichneMenue(); }
-  function betragOk() { const b = menue.betrag; if (!b) return; menue.betrag = null; menueZu(); b.e.betrag.tue(BG_.art === 'buchung' ? b.start : b.pf); }
-  function zeichneBetrag() { const b = menue.betrag, g = b.g;
-    const zeile = (k, t) => '<div class="bz" style="padding:3px 12px;cursor:pointer" data-b="' + k + '">' + esc(t) + '</div>';
-    MENUE.innerHTML = '<div class="kopf">' + esc(b.e.betrag.titel) + '</div><div class="betrag" data-pf="' + b.pf + '" style="padding:6px 12px;font:700 26px ' + "'Bradley Hand','Segoe Print',cursive" + '">' + esc(dmB(b.pf)) + '</div>'
-      + '<div class="gr">höchstens ' + esc(dmB(g.hoechst)) + ' · Schritt ' + esc(dmB(g.schritt)) + '</div>'
-      + zeile('ok', 'Ausführen (Enter)') + zeile('+schritt', '+ ' + dmB(g.schritt) + ' (W)') + zeile('-schritt', '− ' + dmB(g.schritt) + ' (S)') + zeile('+gross', '+ ' + dmB(g.gross) + ' (D)') + zeile('-gross', '− ' + dmB(g.gross) + ' (A)')
-      + zeile('max', 'Höchstens (Q)') + zeile('zurueck', 'Zurück (Esc)')
-      + '<div class="fuss">W/S ± ' + esc(dmB(g.schritt)) + ' · A/D ± ' + esc(dmB(g.gross)) + ' · Q höchstens · Enter ausführen · Esc zurück</div>'; }
-  function betragTaste(e) { const g = menue.betrag.g, c = e.code;
-    if (c === 'KeyW' || c === 'ArrowUp') betragSchritt(g.schritt); else if (c === 'KeyS' || c === 'ArrowDown') betragSchritt(-g.schritt);
-    else if (c === 'KeyD' || c === 'ArrowRight') betragSchritt(g.gross); else if (c === 'KeyA' || c === 'ArrowLeft') betragSchritt(-g.gross);
-    else if (c === 'KeyQ' && !e.repeat) betragHoechst();
-    else if (!e.repeat && (c === 'Enter' || c === 'KeyL' || c === 'Space')) betragOk();
-    else if (!e.repeat && (c === 'Escape' || c === 'Backspace')) { if (BG_.art === 'esc') menueZu(); else betragZu(); } }
-  MENUE.addEventListener('click', ev => { const z = ev.target.closest('.bz'); if (!z || !menue.betrag || BG_.art === 'maus') return; ev.stopPropagation(); const g = menue.betrag.g, k = z.dataset.b;
-    if (k === 'ok') betragOk(); else if (k === 'max') betragHoechst(); else if (k === 'zurueck') betragZu(); else betragSchritt((k[0] === '+' ? 1 : -1) * (k.slice(1) === 'gross' ? g.gross : g.schritt)); }, true);
-  // MH-M U1b Ende
-  function zeichneMenue() { if (menue.betrag) return zeichneBetrag();   /* MH-M U1b */ let g = null, h = '<div class="kopf">' + esc(menue.titel) + '</div>' + (window.__spielBildKopf && menue.ortArt ? window.__spielBildKopf(menue.ortArt) : '');
+  function zeichneMenue() { if (menue.betrag && window.__betrag) return window.__betrag.zeichne(MK);   /* MH-M U1b: Betragszeile (betrag_schicht.js) */ let g = null, h = '<div class="kopf">' + esc(menue.titel) + '</div>' + (window.__spielBildKopf && menue.ortArt ? window.__spielBildKopf(menue.ortArt) : '');
     const bildE = e => (window.__spielBildEintrag && !e.tue ? window.__spielBildEintrag(e) : '');
     menue.eintraege.forEach((e, i) => { if (e.gruppe !== g) { g = e.gruppe; h += '<div class="gr">' + esc(g) + '</div>'; } h += '<div class="e' + (i === menue.sel ? ' an' : '') + '" data-i="' + i + '">' + bildE(e) + (i < 9 ? (i + 1) + ' · ' : '') + esc(e.t) + '</div>'; });
     if (menue.drinnen) { if (!menue.eintraege.length) h += '<div class="leer">Hier gibt es gerade nichts zu tun.</div>';
@@ -213,15 +188,16 @@ body:not(.sp-hilfe-an) #hilfe{display:none!important}body.sp-hilfe-an #hilfe{lef
     else { h += '<div class="fuss">W/S wählen · L oder Enter ausführen · Esc zu</div>'; MENUE.innerHTML = h; }
     const an = MENUE.querySelector('.e.an'); if (an) an.scrollIntoView({ block: 'nearest' }); }
   const esc = t => String(t).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+  const MK = { menue, MENUE, menueZu: () => menueZu(), zeichneMenue: () => zeichneMenue(), esc };   /* MH-M U1b: Zugang der Betragszeile (betrag_schicht.js) zum Menü L */
   MENUE.addEventListener('click', ev => { const e = ev.target.closest('.e'); if (e) { menue.sel = +e.dataset.i; waehle(); } });
   function waehle() { const e = menue.eintraege[menue.sel]; if (!e) return null; let r;
-    if (e.betrag) { betragAuf(e); return { ok: true, betrag: true }; }   /* MH-M U1b: Eintrag mit Betrag öffnet die Betragszeile */
+    if (e.betrag && window.__betrag) { window.__betrag.auf(e, MK); return { ok: true, betrag: true }; }   /* MH-M U1b: Eintrag mit Betrag öffnet die Betragszeile */
     if (e.tue) { r = e.tue(); if (!e.bleibt) menueZu(); return r || { ok: true, text: e.t }; }
     r = ausfuehren(e); menueZu(); return r; }
   addEventListener('keydown', e => {
     if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     if (e.code === 'KeyU') { e.stopImmediatePropagation(); e.preventDefault(); if (!e.repeat) devZeigen(!devAn); return; }
-    if (menue.offen && menue.betrag) { e.stopImmediatePropagation(); e.preventDefault(); betragTaste(e); return; }   /* MH-M U1b */
+    if (menue.offen && menue.betrag && window.__betrag) { e.stopImmediatePropagation(); e.preventDefault(); window.__betrag.taste(e, MK); return; }   /* MH-M U1b */
     if (menue.offen) { e.stopImmediatePropagation(); e.preventDefault(); const n = menue.eintraege.length;
       if (e.code === 'KeyW' || e.code === 'ArrowUp') { menue.sel = (menue.sel - 1 + n) % n; zeichneMenue(); }
       else if (e.code === 'KeyS' || e.code === 'ArrowDown') { menue.sel = (menue.sel + 1) % n; zeichneMenue(); }
