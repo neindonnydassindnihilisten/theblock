@@ -40121,6 +40121,136 @@
     "f6": "Schalter MH_H2: ohne ihn bleibt das Spiel wie vor H2a; nicht angefasst: Karte, Generator, Motor, fahren.js, Bilder."
    },
    "pruefer": "Zweiter Prüfer 09.12., 12:2x: 27 Befunde (Bauzettel H2, Abschnitt Zweiter Prüfer H2a)"
+  },
+  {
+   "id": "2026-12-09-1318-u3a",
+   "zeit": "2026-12-09 13:18",
+   "eingetragen": "2026-12-09 13:25",
+   "wortlaut": "Geplanter Lauf Strang M (strang-lauf.md 6b): Paket U3, Teil a – Stadtplan und Minikarte (mechaniken-plan.md, Paket U: „Stadtplan und Minikarte (ohne feste Beschriftung, Läden als Emailleschilder, Filter, Ping – Vorschlag aus `erfahrungen.md`)“, „Stadtplan **mit festen Straßen- und Viertelnamen** (Platzhalter), Ping **nur auf Karte und Radar** (09.12.)“). U3 geteilt (strang-lauf.md 6b „zu groß → teilen“): U3a Karte, U3b Inventar/Beutel und Telefon, U3c Statistikseite.",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "menue",
+   "deutung": "Neuer Kern src/k3/karte.js (ohne Seite): entscheidet, was Stadtplan und Minikarte zeigen – Symbole je Ortsart mit Filter, Hinweis unter dem Zeiger (Name, Art, Erklärung aus den Handlungen der Aktionsschicht an diesem Ort, Abstand), eigene Position blinkt, Viertel- und Straßennamen fest beschriftet (Namen aus D.namen = Platzhalter), Ping (Markierung) nur auf Karte und Minikarte mit Pfeil am Rand der Minikarte, läuft nach fester Zeit ab; Filter als Einstellung. Die vorhandene Karte (spiel_ui.js, 03.12.) zeichnet über markierte Haken MH-M U3 nach dem Kern: Läden als Emailleschilder (Platzhalter im Look, keine Bilder), Taste M aus der Belegung. Keine Namen, keine Bilder, Motor und Karte unverändert.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst: Node-Prüfung des Karten-Kerns (Ausgangswert ohne Kern) mit Gegenproben; Welttest Karte mit Ausgangswert auf der Hauptfassung vor U3a",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/karte-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 0 von"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/karte-gegenproben.txt",
+       "enthaelt": [
+        "wie erwartet"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/karte-welt-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: "
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Kern src/k3/karte.js und Haken in der Hauptfassung (MH_M=1): Emailleschilder, Hinweis mit Erklärung, Position blinkt, feste Beschriftung, Filter, Ping nur Karte und Minikarte; Node- und Welttest grün, Ladetest grün, Sprungpunkt „Test: Karte – …“",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/karte-lauf.txt",
+       "enthaelt": [
+        "Prüfungen grün"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/karte-welt.txt",
+       "enthaelt": [
+        "EXIT 0"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/karte-ladetest.txt",
+       "enthaelt": [
+        "LADETEST: ok"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/karte3/welt3.py",
+       "enthaelt": [
+        "'Test: Karte – ' + _n"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Zweiter Prüfer, Befunde behoben",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-karte-mh.md",
+       "enthaelt": [
+        "## Zweiter Prüfer"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "Stadtplan **mit festen Straßen- und Viertelnamen** (Platzhalter), Ping **nur auf Karte und Radar** (09.12.)",
+     "regel": "Viertel und Straßen immer beschriftet (Straßen ab mittlerem Zoom), Ping nur auf Stadtplan und Minikarte, nie in der Welt."
+    },
+    "docs/plan/geplant-nicht-im-plan.md": {
+     "zitat": "Stadtplan: wie früher (Hinweis unter dem Zeiger, Position blinkt, Filter, Läden als Emailleschilder), aber Straßen und Viertel fest beschriftet (Straßennamen = Platzhalter für das Namens-Sheet)",
+     "regel": "Genau diese fünf Merkmale sind die Prüfpunkte KA1–KA5; Straßennamen aus D.namen gelten als Platzhalter und kommen in namen-stellen.json."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**[K] Markierung (Ping):** kurz sichtbar in Welt, Radar, Karte und als Pfeil am Bildrand; im Mehrspieler in Crew-Farbe.",
+     "regel": "Ping kurz sichtbar (feste Dauer), Pfeil am Rand der Minikarte statt am Bildrand der Welt (Entscheidung 09.12.: nicht in der Welt); Farbe als Feld je Spieler (Mehrspieler später)."
+    },
+    "docs/plan/bauzettel-spielstand-ab.md": {
+     "zitat": "Gespeichert wird wenig: Stadt-Zahlen je Ort, Erinnerung je Viertel, benannte Personen, Besitz.",
+     "regel": "Ping und Hinweis werden nicht gespeichert; nur die Filter sind eine Einstellung (Speicher des Browsers, wie die Menü-Einstellungen)."
+    },
+    "docs/plan/mehrspieler.md": {
+     "zitat": "**Simulation und Darstellung trennen.** Die Simulation bekommt Befehle und liefert Zustand.",
+     "regel": "Kern karte.js ohne Seite, ohne Rechneruhr und Zufall; Zeit kommt von der Schicht; Zustand (Filter, Ping) als JSON."
+    },
+    "docs/plan/strang-lauf.md": {
+     "zitat": "Neue Kerne in eigenen Dateien; eine gemeinsame Datei (`welt3.py`, `spiel.js`, `haeuser_probe.py`) nur in kleinen, markierten Abschnitten",
+     "regel": "karte.js eigene Datei; spiel_ui.js und welt3.py nur mit MH-M U3 markierte Haken, ohne MH_M wie vorher."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Befunde des zweiten Prüfers im Bauzettel, behoben oder als Wahl/Frage vermerkt."
+    }
+   },
+   "vorab": {
+    "f1": "Orte aus SP.ORTE (spiel.js: Läden aus D.k3w.laeden, Krankenhaus, Telefonzellen, Treffs, Halte), Namen D.namen (376: 19 Viertel mit n[4]=0, 357 Straßen mit n[4]=1, gemessen in der Hauptfassung), Handlungen aus K3.Aktionen3 (HANDLUNGEN, orte_aus).",
+    "f2": "Annahmen im Bauzettel (Abschnitt Annahmen), je Punkt an den Daten geprüft.",
+    "f3": "Die Karte von 03.12. zeigt Kreise mit Buchstaben, Hinweis ohne Erklärung, starre Position, kein Ping, Taste M fest – Ursache: vor den Entscheidungen 09.12. gebaut. Neu: Kern entscheidet, Haken zeichnen.",
+    "f4": "test/k3-karte.cjs (Ausgangswert ohne Kern) und test/k3-karte-welt.cjs (Ausgangswert auf der Hauptfassung 1f8e694f540e) vor dem Kern; Gegenproben.",
+    "f5": "Bilder karte-welt-*.jpg des Welttests (Stadtplan mit Schildern und Ping, Minikarte mit Ping); Projektinhaber an „Test: Karte – Stadtplan und Ping“ in der Abendfassung.",
+    "f6": "Kein Inventar/Telefon/Statistik (U3b/U3c), keine Bilder, keine Namen; Motor, fahren.js, Karte, Routensuche unverändert."
+   }
   }
  ]
 }
