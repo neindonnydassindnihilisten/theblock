@@ -258,7 +258,7 @@ if (lauf('A2') || lauf('A3')) {
     // im Fahrzeug, drinnen: nur die Handlungen dieser Lage werden angeboten
     if (e.ok && ['bus_einsteigen', 'tram_einsteigen', 'taxi_einsteigen', 'untertauchen'].includes(x.id)) {
       const lage = { bus_einsteigen: ['fahrt_bus'], tram_einsteigen: ['fahrt_tram'], taxi_einsteigen: ['fahrt_taxi'], untertauchen: ['drin'] }[x.id];
-      // alle Handlungen einzeln fragen, nicht nur die ersten 12 der Liste (Befund 09.12., 04:05: Gegenproben „Fahrt/drinnen übersehen“ blieben grün)
+      // alle Handlungen einzeln fragen, nicht nur die ersten 12 der Liste (Befund 09.12., 04:00: Gegenproben „Fahrt/drinnen übersehen“ blieben grün)
       const fremd = () => AK3.HANDLUNGEN.filter(y => y.tue && !lage.includes(y.wo) && y.wo !== 'ueberall' && !(x.id === 'untertauchen' && y.drin_ok) && w.A.ziele(w.A.je.get(y.id)).length).map(y => y.id);
       const f1 = fremd(); pruef(A2, !f1.length, x.id + ': danach angeboten ' + (f1.length ? 'auch ' + f1.join(',') : 'nur ' + lage));
       // dieselbe Lage, die Figur aber an einem Laden (nur die Stelle verschoben, die Lage bleibt): Orte draußen dürfen trotzdem nicht erscheinen

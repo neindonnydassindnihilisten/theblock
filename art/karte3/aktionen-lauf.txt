@@ -1,0 +1,329 @@
+=== Prüfung Aktionsschicht (test/k3-aktionen.cjs) ===
+  ✓ A1 Liste vollständig
+      Liste als Markdown: 109 Zeilen
+      Soll 109, Kern 109, davon gebaut 79
+  ✓ A2 Jede Handlung wirkt
+      taxi_winken: ok, Folge gemessen
+      taxi_winken: Gegenlage frische Welt ohne Vorbereitung → kein_platz
+      taxi_rufen: ok, Folge gemessen
+      taxi_rufen: Gegenlage weit weg → nicht_hier
+      taxi_rufen: Kern weit weg → keine_zelle
+      taxi_einsteigen: ok, Folge gemessen
+      taxi_einsteigen: danach angeboten nur fahrt_taxi
+      taxi_einsteigen: am Laden L001 angeboten nur fahrt_taxi
+      taxi_einsteigen: Gegenlage weit weg → nicht_hier
+      taxi_einsteigen: Kern weit weg → kein_taxi
+      taxi_ziel: ok, Folge gemessen
+      taxi_ziel: Gegenlage ohne fahrt_taxi → nicht_hier
+      taxi_vorspulen: ok, Folge gemessen
+      taxi_vorspulen: Gegenlage ohne fahrt_taxi → nicht_hier
+      taxi_aussteigen: ok, Folge gemessen
+      taxi_aussteigen: Gegenlage ohne fahrt_taxi → nicht_hier
+      bus_schein: ok, Folge gemessen
+      bus_schein: Gegenlage weit weg → nicht_hier
+      bus_schein: Kern weit weg → nein
+      bus_einsteigen: ok, Folge gemessen
+      bus_einsteigen: danach angeboten nur fahrt_bus
+      bus_einsteigen: am Laden L001 angeboten nur fahrt_bus
+      bus_einsteigen: Gegenlage weit weg → nicht_hier
+      bus_einsteigen: Kern weit weg → kein_halt
+      bus_schwarz: ok, Folge gemessen
+      bus_schwarz: Gegenlage weit weg → nicht_hier
+      bus_schwarz: Kern weit weg → kein_halt
+      bus_vorspulen: ok, Folge gemessen
+      bus_vorspulen: Gegenlage ohne fahrt_bus → nicht_hier
+      bus_aussteigen: ok, Folge gemessen
+      bus_aussteigen: Gegenlage ohne fahrt_bus → nicht_hier
+      tram_schein: ok, Folge gemessen
+      tram_schein: Gegenlage weit weg → nicht_hier
+      tram_schein: Kern weit weg → nein
+      tram_einsteigen: ok, Folge gemessen
+      tram_einsteigen: danach angeboten nur fahrt_tram
+      tram_einsteigen: am Laden L001 angeboten nur fahrt_tram
+      tram_einsteigen: Gegenlage weit weg → nicht_hier
+      tram_einsteigen: Kern weit weg → kein_halt
+      tram_schwarz: ok, Folge gemessen
+      tram_schwarz: Gegenlage weit weg → nicht_hier
+      tram_schwarz: Kern weit weg → kein_halt
+      tram_vorspulen: ok, Folge gemessen
+      tram_vorspulen: Gegenlage ohne fahrt_tram → nicht_hier
+      tram_aussteigen: ok, Folge gemessen
+      tram_aussteigen: Gegenlage ohne fahrt_tram → nicht_hier
+      kleidung_kaufen: ok, Folge gemessen
+      kleidung_kaufen: Gegenlage weit weg → nicht_hier
+      kleidung_kaufen: Kern weit weg → kein_offener_laden
+      untertauchen: ok, Folge gemessen
+      untertauchen: danach angeboten nur drin
+      untertauchen: am Laden L001 angeboten nur drin
+      untertauchen: Gegenlage weit weg → nicht_hier
+      untertauchen: Kern weit weg → keine_tuer
+      auftauchen: ok, Folge gemessen
+      auftauchen: Gegenlage ohne drin → nicht_hier
+      umziehen: ok, Folge gemessen
+      umziehen: Gegenlage ohne drin → nicht_hier
+      lackieren: ok, Folge gemessen
+      lackieren: Gegenlage weit weg → nicht_hier
+      lackieren: Kern weit weg → keine_offene_werkstatt
+      uniform: ok, Folge gemessen
+      uniform: Gegenlage weit weg → nicht_hier
+      uniform: Kern weit weg → kein_ort
+      kaution: ok, Folge gemessen
+      kaution: Gegenlage ohne gewahrsam → nicht_hier
+      abheben: ok, Folge gemessen
+      abheben: Gegenlage weit weg → nicht_hier
+      abheben: Kern weit weg → zu_weit
+      einzahlen: ok, Folge gemessen
+      einzahlen: Gegenlage weit weg → nicht_hier
+      einzahlen: Kern weit weg → zu_weit
+      ins_versteck: ok, Folge gemessen
+      ins_versteck: Gegenlage weit weg → nicht_hier
+      ins_versteck: Kern weit weg → nein
+      aus_versteck: ok, Folge gemessen
+      aus_versteck: Gegenlage weit weg → nicht_hier
+      aus_versteck: Kern weit weg → nein
+      ueberfall: ok, Folge gemessen
+      ueberfall: Gegenlage weit weg → nicht_hier
+      ueberfall: Kern weit weg → zu_weit
+      schutzgeld_fordern: ok, Folge gemessen
+      schutzgeld_fordern: Gegenlage weit weg → nicht_hier
+      schutzgeld_fordern: Kern weit weg → zu_weit
+      schutzgeld_abholen: ok, Folge gemessen
+      schutzgeld_abholen: Gegenlage weit weg → nicht_hier
+      schutzgeld_abholen: Kern weit weg → zu_weit
+      betrieb_kaufen: ok, Folge gemessen
+      betrieb_kaufen: Gegenlage weit weg → nicht_hier
+      betrieb_kaufen: Kern weit weg → zu_weit
+      einnahmen_abholen: ok, Folge gemessen
+      einnahmen_abholen: Gegenlage weit weg → nicht_hier
+      einnahmen_abholen: Kern weit weg → zu_weit
+      waschen: ok, Folge gemessen
+      waschen: Gegenlage weit weg → nicht_hier
+      waschen: Kern weit weg → zu_weit
+      ansprechen: ok, Folge gemessen
+      ansprechen: Gegenlage weit weg → niemand_da
+      ansprechen: Kern weit weg → zu_weit
+      bedrohen: ok, Folge gemessen
+      bedrohen: Gegenlage weit weg → niemand_da
+      bedrohen: Kern weit weg → zu_weit
+      berauben: ok, Folge gemessen
+      berauben: Gegenlage weit weg → niemand_da
+      berauben: Kern weit weg → zu_weit
+      bestechen: ok, Folge gemessen
+      bestechen: Gegenlage weit weg → niemand_da
+      bestechen: Kern weit weg → zu_weit
+      stelle_annehmen: ok, Folge gemessen
+      stelle_annehmen: Gegenlage weit weg → nicht_hier
+      stelle_annehmen: Kern weit weg → zu_weit
+      schicht_beginnen: ok, Folge gemessen
+      schicht_beginnen: Gegenlage weit weg → nicht_hier
+      schicht_beginnen: Kern weit weg → zu_weit
+      schicht_beenden: ok, Folge gemessen
+      schicht_beenden: Gegenlage frische Welt ohne Vorbereitung → keine_schicht
+      kuendigen: ok, Folge gemessen
+      kuendigen: Gegenlage frische Welt ohne Vorbereitung → keine_stelle
+      kurier_annehmen: ok, Folge gemessen
+      kurier_annehmen: Gegenlage weit weg → nicht_hier
+      kurier_annehmen: Kern weit weg → zu_weit
+      kurier_aufgeben: ok, Folge gemessen
+      kurier_aufgeben: Gegenlage frische Welt ohne Vorbereitung → keine_runde
+      pfand_abgeben: ok, Folge gemessen
+      pfand_abgeben: Gegenlage weit weg → nicht_hier
+      pfand_abgeben: Kern weit weg → zu_weit
+      gitarre_kaufen: ok, Folge gemessen
+      gitarre_kaufen: Gegenlage weit weg → nicht_hier
+      gitarre_kaufen: Kern weit weg → zu_weit
+      musik_spielen: ok, Folge gemessen
+      musik_spielen: Gegenlage frische Welt ohne Vorbereitung → keine_gitarre
+      musik_aufhoeren: ok, Folge gemessen
+      musik_aufhoeren: Gegenlage frische Welt ohne Vorbereitung → spielt_nicht
+      tagelohn: ok, Folge gemessen
+      tagelohn: Gegenlage weit weg → nicht_hier
+      tagelohn: Kern weit weg → zu_weit
+      tagelohn_aufgeben: ok, Folge gemessen
+      tagelohn_aufgeben: Gegenlage frische Welt ohne Vorbereitung → kein_tagelohn
+      wohnung_kaufen: ok, Folge gemessen
+      wohnung_kaufen: Gegenlage weit weg → nicht_hier
+      wohnung_kaufen: Kern weit weg → zu_weit
+      wohnung_verkaufen: ok, Folge gemessen
+      wohnung_verkaufen: Gegenlage weit weg → nicht_hier
+      wohnung_verkaufen: Kern weit weg → zu_weit
+      fach_einlegen: ok, Folge gemessen
+      fach_einlegen: Gegenlage weit weg → nicht_hier
+      fach_einlegen: Kern weit weg → zu_weit
+      fach_heraus: ok, Folge gemessen
+      fach_heraus: Gegenlage weit weg → nicht_hier
+      fach_heraus: Kern weit weg → zu_weit
+      haus_kaufen: ok, Folge gemessen
+      haus_kaufen: Gegenlage weit weg → nicht_hier
+      haus_kaufen: Kern weit weg → zu_weit
+      haus_verkaufen: ok, Folge gemessen
+      haus_verkaufen: Gegenlage weit weg → nicht_hier
+      haus_verkaufen: Kern weit weg → zu_weit
+      miete_abholen: ok, Folge gemessen
+      miete_abholen: Gegenlage weit weg → nicht_hier
+      miete_abholen: Kern weit weg → zu_weit
+      hehler_kaufen: ok, Folge gemessen
+      hehler_kaufen: Gegenlage weit weg → nicht_hier
+      hehler_kaufen: Kern weit weg → zu_weit
+      ticken: ok, Folge gemessen
+      ticken: Gegenlage weit weg → niemand_da
+      ticken: Kern weit weg → zu_weit
+      labor_einrichten: ok, Folge gemessen
+      labor_einrichten: Gegenlage weit weg → nicht_hier
+      labor_einrichten: Kern weit weg → zu_weit
+      labor_abholen: ok, Folge gemessen
+      labor_abholen: Gegenlage weit weg → nicht_hier
+      labor_abholen: Kern weit weg → zu_weit
+      telefon_abnehmen: ok, Folge gemessen
+      telefon_abnehmen: Gegenlage weit weg → nicht_hier
+      telefon_abnehmen: Kern weit weg → nichts_hier
+      auftrag_annehmen: ok, Folge gemessen
+      auftrag_annehmen: Gegenlage weit weg → nicht_hier
+      auftrag_annehmen: Kern weit weg → zu_weit
+      auftrag_aufgeben: ok, Folge gemessen
+      auftrag_aufgeben: Gegenlage frische Welt ohne Vorbereitung → kein_auftrag
+      rennen_starten: ok, Folge gemessen
+      rennen_starten: Gegenlage weit weg → nicht_hier
+      rennen_starten: Kern weit weg → zu_weit
+      wuehlen: ok, Folge gemessen
+      wuehlen: Gegenlage weit weg → nicht_hier
+      wuehlen: Kern weit weg → nichts_hier
+      fund_verkaufen: ok, Folge gemessen
+      fund_verkaufen: Gegenlage weit weg → nicht_hier
+      fund_verkaufen: Kern weit weg → zu_weit
+      floh_kaufen: ok, Folge gemessen
+      floh_kaufen: Gegenlage weit weg → nicht_hier
+      floh_kaufen: Kern weit weg → zu_weit
+      floh_feilschen: ok, Folge gemessen
+      floh_feilschen: Gegenlage weit weg → nicht_hier
+      floh_feilschen: Kern weit weg → zu_weit
+      floh_stand_auf: ok, Folge gemessen
+      floh_stand_auf: Gegenlage weit weg → nicht_hier
+      floh_stand_auf: Kern weit weg → zu_weit
+      floh_stand_zu: ok, Folge gemessen
+      floh_stand_zu: Gegenlage frische Welt ohne Vorbereitung → nicht_auf
+      auto_klauen: ok, Folge gemessen
+      auto_klauen: Gegenlage frische Welt ohne Vorbereitung → nichts
+      reparieren: ok, Folge gemessen
+      reparieren: Gegenlage weit weg → nicht_hier
+      reparieren: Kern weit weg → zu_weit
+      auto_kaufen: ok, Folge gemessen
+      auto_kaufen: Gegenlage weit weg → nicht_hier
+      auto_kaufen: Kern weit weg → zu_weit
+      auto_holen: ok, Folge gemessen
+      auto_holen: Gegenlage weit weg → nicht_hier
+      auto_holen: Kern weit weg → zu_weit
+      tunen: ok, Folge gemessen
+      tunen: Gegenlage weit weg → nicht_hier
+      tunen: Kern weit weg → zu_weit
+      speichern: ok, Folge gemessen
+      speichern: Gegenlage weit weg → nicht_hier
+      speichern: Kern weit weg → keine_wohnung
+      kippen_kaufen: ok, Folge gemessen
+      kippen_kaufen: Gegenlage weit weg → nicht_hier
+      kippen_kaufen: Kern weit weg → zu_weit
+      rauchen: ok, Folge gemessen
+      rauchen: Gegenlage frische Welt ohne Vorbereitung → keine_kippe
+      ware_nehmen: ok, Folge gemessen
+      ware_nehmen: Gegenlage frische Welt ohne Vorbereitung → keine_ware
+  ✓ A3 Ereignis kommt an
+      taxi_winken: Ereignisse taxi_kommt → taxi_kommt
+      taxi_rufen: Ereignisse taxi_kommt → taxi_kommt
+      taxi_einsteigen: Ereignisse taxi_einsteigen → taxi_einsteigen
+      taxi_ziel: Ereignisse taxi_fahrt_beginn → taxi_fahrt_beginn
+      taxi_vorspulen: Ereignisse taxi_fahrt_ende → taxi_fahrt_ende
+      bus_einsteigen: Ereignisse fahrt_beginn → fahrt_beginn
+      bus_schwarz: Ereignisse fahrt_beginn → fahrt_beginn
+      bus_vorspulen: Ereignisse fahrt_ende → fahrt_ende
+      bus_aussteigen: Ereignisse fahrt_ende → fahrt_ende
+      tram_einsteigen: Ereignisse fahrt_beginn → fahrt_beginn
+      tram_schwarz: Ereignisse fahrt_beginn → fahrt_beginn
+      tram_vorspulen: Ereignisse fahrt_ende → fahrt_ende
+      tram_aussteigen: Ereignisse fahrt_ende → fahrt_ende
+      kleidung_kaufen: Ereignisse kleidung_neu → kleidung_neu
+      kaution: Ereignisse freigelassen → freigelassen
+      ueberfall: Ereignisse ueberfall_laden → ueberfall_laden
+      schutzgeld_fordern: Ereignisse schutzgeld_gefordert → schutzgeld_gefordert
+      schutzgeld_abholen: Ereignisse schutzgeld_abgeholt → schutzgeld_abgeholt
+      betrieb_kaufen: Ereignisse betrieb_gekauft → betrieb_gekauft
+      bedrohen: Ereignisse bedrohung → bedrohung
+      berauben: Ereignisse raub_passant → raub_passant
+      schicht_beginnen: Ereignisse job_schicht → job_schicht
+      schicht_beenden: Ereignisse arbeit_schicht_ende → arbeit_schicht_ende
+      musik_spielen: Ereignisse job_musik → job_musik
+      tagelohn: Ereignisse job_tagelohn → job_tagelohn
+      ticken: Ereignisse ticken → ticken
+      auftrag_annehmen: Ereignisse auftrag_angenommen → auftrag_angenommen
+      auftrag_aufgeben: Ereignisse auftrag_ende → auftrag_ende
+      rennen_starten: Ereignisse rennen_start → rennen_start
+      wuehlen: Ereignisse fund_wuehlen → fund_wuehlen
+      floh_kaufen: Ereignisse flohmarkt_handel → flohmarkt_handel
+      auto_klauen: Ereignisse auto_aufbruch → auto_aufbruch
+      auto_kaufen: Ereignisse auto_gekauft → auto_gekauft
+      auto_holen: Ereignisse auto_geholt → auto_geholt
+      tunen: Ereignisse auto_getunt → auto_getunt
+      rauchen: Ereignisse rauchen → rauchen
+      ware_nehmen: Ereignisse ware_nehmen → ware_nehmen
+  ✓ A4 Angebot = Kern
+      taxi_rufen: 4 Orte am Rand geprüft (r = 3 m)
+      bus_schein: 4 Orte am Rand geprüft (r = 3 m)
+      bus_einsteigen: 4 Orte am Rand geprüft (r = 4 m)
+      bus_schwarz: 4 Orte am Rand geprüft (r = 4 m)
+      tram_schein: 4 Orte am Rand geprüft (r = 3 m)
+      tram_einsteigen: 4 Orte am Rand geprüft (r = 4 m)
+      tram_schwarz: 4 Orte am Rand geprüft (r = 4 m)
+      kleidung_kaufen: 4 Orte am Rand geprüft (r = 8 m)
+      untertauchen: 2 Orte am Rand geprüft (r = 5 m)
+      lackieren: 4 Orte am Rand geprüft (r = 15 m)
+      uniform: 1 Orte am Rand geprüft (r = 8 m)
+      abheben: 4 Orte am Rand geprüft (r = 3 m)
+      einzahlen: 4 Orte am Rand geprüft (r = 3 m)
+      ins_versteck: 2 Orte am Rand geprüft (r = 3 m)
+      aus_versteck: 2 Orte am Rand geprüft (r = 3 m)
+      ueberfall: 4 Orte am Rand geprüft (r = 8 m)
+      schutzgeld_fordern: 4 Orte am Rand geprüft (r = 8 m)
+      schutzgeld_abholen: 1 Orte am Rand geprüft (r = 8 m)
+      betrieb_kaufen: 4 Orte am Rand geprüft (r = 8 m)
+      einnahmen_abholen: 1 Orte am Rand geprüft (r = 8 m)
+      waschen: 1 Orte am Rand geprüft (r = 8 m)
+      stelle_annehmen: 4 Orte am Rand geprüft (r = 8 m)
+      schicht_beginnen: 1 Orte am Rand geprüft (r = 8 m)
+      kurier_annehmen: 4 Orte am Rand geprüft (r = 8 m)
+      pfand_abgeben: 4 Orte am Rand geprüft (r = 8 m)
+      gitarre_kaufen: 4 Orte am Rand geprüft (r = 8 m)
+      tagelohn: 4 Orte am Rand geprüft (r = 8 m)
+      wohnung_kaufen: 4 Orte am Rand geprüft (r = 5 m)
+      wohnung_verkaufen: 4 Orte am Rand geprüft (r = 5 m)
+      fach_einlegen: 4 Orte am Rand geprüft (r = 5 m)
+      fach_heraus: 4 Orte am Rand geprüft (r = 5 m)
+      haus_kaufen: 4 Orte am Rand geprüft (r = 5 m)
+      haus_verkaufen: 4 Orte am Rand geprüft (r = 5 m)
+      miete_abholen: 4 Orte am Rand geprüft (r = 5 m)
+      hehler_kaufen: 4 Orte am Rand geprüft (r = 8 m)
+      labor_einrichten: 4 Orte am Rand geprüft (r = 5 m)
+      labor_abholen: 4 Orte am Rand geprüft (r = 5 m)
+      telefon_abnehmen: 4 Orte am Rand geprüft (r = 3 m)
+      auftrag_annehmen: 1 Orte am Rand geprüft (r = 3 m)
+      rennen_starten: 3 Orte am Rand geprüft (r = 15 m)
+      wuehlen: 4 Orte am Rand geprüft (r = 1.5 m)
+      fund_verkaufen: 4 Orte am Rand geprüft (r = 8 m)
+      floh_kaufen: 4 Orte am Rand geprüft (r = 2.5 m)
+      floh_feilschen: 4 Orte am Rand geprüft (r = 2.5 m)
+      floh_stand_auf: 1 Orte am Rand geprüft (r = 2.5 m)
+      reparieren: 4 Orte am Rand geprüft (r = 30 m)
+      auto_kaufen: 1 Orte am Rand geprüft (r = 40 m)
+      auto_holen: 1 Orte am Rand geprüft (r = 40 m)
+      tunen: 1 Orte am Rand geprüft (r = 30 m)
+      speichern: 1 Orte am Rand geprüft (r = 5 m)
+      kippen_kaufen: 4 Orte am Rand geprüft (r = 8 m)
+      Person am Rand innen: angeboten, Kern nah
+      Person außen: angeboten (Kern nah – anderer Läufer)
+  ✓ A5 Keine Knöpfe
+      Seitenzugriffe: keine
+  ✓ A6 Geld nur über Kerne
+      Buchungen/Zufall in aktionen.js: keine
+      G.pruefe() nach Handlungen: alles 0
+  ✓ A7 Gleichlauf
+      gleich (1706934676)
+ERGEBNIS: 7 von 7 Prüfungen grün
+EXIT 0

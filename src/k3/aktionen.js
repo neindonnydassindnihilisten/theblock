@@ -234,7 +234,7 @@
     }
     angebote() {
       const A = [];
-      // Rang: zuerst die Lage (Fahrt, drinnen, Gewahrsam, Taxi), dann Ort und Person, zuletzt „überall“ – sonst füllen die 16 Überall-Handlungen die Liste und kein Ort erscheint (Befund 09.12., 04:05)
+      // Rang: zuerst die Lage (Fahrt, drinnen, Gewahrsam, Taxi), dann Ort und Person, zuletzt „überall“ – sonst füllen die 16 Überall-Handlungen die Liste und kein Ort erscheint (Befund 09.12., 04:00)
       const rang = x => (x.wo in LAGE ? 0 : x.wo === 'ueberall' ? 2 : 1);
       for (const x of this.handlungen) { if (!x.tue) continue; const Z = this.ziele(x); if (Z.length) A.push({ h: x.id, ziel: x.wo === 'person' ? Z[0].id.nr : Z[0].id, text: x.text, d: Z[0].d, rang: rang(x) }); }
       A.sort((a, b) => a.rang - b.rang || a.d - b.d || (a.h < b.h ? -1 : 1)); return A.slice(0, this.R.liste_max);
