@@ -1,9 +1,9 @@
 {
- "status": "frei",
- "start": "2026-12-09 15:48",
- "herzschlag": "2026-12-09 16:58",
+ "status": "läuft",
+ "start": "2026-12-09 17:48",
+ "herzschlag": "2026-12-09 17:48",
  "strang": "H",
- "auftrag": "2026-12-09-1548-h2a",
- "paket": "H2a Rest teilweise (Lauf 11); nächstes: H2a Rest weiter (Lager in 27 Läden, drei Plattenbauten, 106624), dann H2b",
+ "auftrag": "2026-12-09-1748-h2a",
+ "paket": "H2a Rest weiter (Lauf 12)",
  "notiz": "Lauf H 11 (2026-12-09 15:48–2026-12-09 16:58): H2a Rest teilweise – HL1 23→4, HL10 grün, HL10–HL13 neu; voller Lauf 3908→3906 (2 neu rot, benannt); nicht in der Hauptfassung"
 }
