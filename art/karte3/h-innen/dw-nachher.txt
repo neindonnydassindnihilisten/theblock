@@ -1,0 +1,13 @@
+Datei: /tmp/ph/probe-h.html 40.91 MB
+DW2 Lage in der Seite = Dateien: 3277 Tonnen, 33 Container, 47 Automaten
+DW3 Sperrmüll am Abend: {"n":91,"falsch":0,"bsp":[]}
+DW4 Dinge bis 80 m: 10 · gezeichnet an Lage und Drehung: 10 · kasten-Aufrufe gesamt: 28
+DW5 am Container: {"c":"CL350","r":"CL350","pos":[996.31,1039.54]}
+DW6 Geld-Sprungpunkte: [["Test: Geld – Geldautomat Schweinspart (eigene Bank)",0.8509406559801371],["Test: Geld – Geldautomat Deutsch & Blank (fremde Bank)",0.8443340571124188]]
+DW1 grün
+DW2 grün
+DW3 grün
+DW4 grün
+DW5 grün
+DW6 grün
+DINGE-WELT: ALLES GRÜN
