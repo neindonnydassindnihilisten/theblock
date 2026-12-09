@@ -8,6 +8,7 @@
 //  MW4 Tasten: bei offener Pause öffnen L und M nichts, E dreht nichts; Esc bei offenem Menü L schließt nur Menü L (keine Pause)
 //  MW5 Speichern: in der Pause grau mit Grund ohne Wohnung; mit eigener Wohnung (über die Kerne gekauft) über den Eintrag gespeichert ⇒ Seite im Seitenbuch (Speicher des Browsers),
 //      abgerissene Seite sichtbar; weitere Speicherungen (auch über Sp.speichere der Probe) ⇒ Reste am Rand; Laden einer Seite aus laufender Welt ⇒ Neuladen, Stand geladen (Wohnung, Uhr, Ort)
+//  MW7 frische Welt nach dem Neuladen: Weiterspielen lädt ohne Neuladen; Beenden fragt nach, Welt steht, zurück ins Hauptmenü
 //  MW6 Einstellungen wirken und bleiben: Auflösung 50 % ⇒ Puffer halb so breit (auch nach dem Neuladen); Lautstärke am Regler; W→I umbelegt ⇒ I bewegt die Figur, W nicht; Startsicht Brust nach dem Laden
 // --gegenprobe=<art> öffnet mit ?menueGegenprobe=<art>; Rückgabewert 0, wenn die erwartete Prüfung rot wird (start→MW1, pause→MW3, tasten→MW4, seite→MW5, aufl→MW6)
 'use strict';
@@ -17,7 +18,7 @@ const ARGV = process.argv.slice(2), datei = ARGV.find(a => !a.startsWith('--'));
 const GEGEN = (ARGV.find(a => a.startsWith('--gegenprobe=')) || '').split('=')[1] || '';
 const ERWARTET = { start: 'MW1', pause: 'MW3', tasten: 'MW4', seite: 'MW5', aufl: 'MW6' };
 if (!datei) { console.log('Aufruf: node k3-menue-welt.cjs <datei> [--gegenprobe=<art>]'); process.exit(2); }
-const PRUEF = ['MW0', 'MW1', 'MW2', 'MW3', 'MW4', 'MW5', 'MW6'];
+const PRUEF = ['MW0', 'MW1', 'MW2', 'MW3', 'MW4', 'MW5', 'MW6', 'MW7'];
 const E = {}, beleg = [];
 const ok = (n, b, t) => { E[n] = E[n] || []; if (!b) E[n].push(t); };
 const log = t => { beleg.push(t); console.log(t); };
@@ -73,16 +74,20 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
     ok('MW2', !!l2, 'Uhr läuft nach Neues Spiel nicht');
     log('MW2 Neues Spiel: Zustand ' + m2.zustand + ', Uhr ' + l1b.t + '→' + (l2 && l2.t));
     // ---------- MW3 Pause ----------
+    // W gedrückt halten, dann Esc: die Pause löst die Taste im Motor (sonst liefe die Figur nach dem Weiterspielen allein)
+    await page.keyboard.down('KeyW'); await warte(300); const wVor = await ev(() => window.__taste.KeyW);
     await page.keyboard.press('Escape'); await warte(500);
+    const wNach = await ev(() => window.__taste.KeyW);
+    ok('MW3', wVor === 1 && !wNach, 'gedrücktes W in der Pause nicht gelöst: vorher ' + wVor + ', nachher ' + wNach);
     const m3 = await M(), s3 = await sichtbar('#menueBlatt'), l3 = await lage();
     ok('MW3', m3.zustand === 'pause' && s3 && s3.an, 'Pause nicht offen: ' + m3.zustand + ' ' + JSON.stringify(s3));
-    await page.keyboard.down('KeyW'); await warte(3000); await page.keyboard.up('KeyW'); const l3b = await lage();
+    await warte(3000); await page.keyboard.up('KeyW'); const l3b = await lage();
     ok('MW3', l3.t === l3b.t && l3.runde === l3b.runde, 'Uhr/Runde laufen in der Pause: ' + JSON.stringify([l3.t, l3b.t, l3.runde, l3b.runde]));
     ok('MW3', Math.hypot(l3.x - l3b.x, l3.z - l3b.z) < 0.01, 'Figur bewegt sich in der Pause: ' + Math.hypot(l3.x - l3b.x, l3.z - l3b.z).toFixed(3));
     await page.screenshot({ path: 'menue-pause.png' });
-    await page.keyboard.down('KeyW'); await page.keyboard.press('Escape'); await warte(300);
+    await page.keyboard.press('Escape'); await warte(300);
     const tg = await ev(() => Object.entries(window.__taste).filter(([k, v]) => v).map(([k]) => k));
-    ok('MW3', !tg.length, 'Tasten nach Weiter nicht gelöst: ' + tg); await page.keyboard.up('KeyW');
+    ok('MW3', !tg.length, 'Tasten nach Weiter gedrückt: ' + tg);
     const m3c = await M(), l3c = await bisUhrLaeuft(l3b.t);
     ok('MW3', m3c.zustand === 'spiel' && !!l3c, 'nach Esc nicht weiter: ' + m3c.zustand + ' Uhr ' + (l3c && l3c.t));
     log('MW3 Pause: Uhr ' + l3.t + '→' + l3b.t + ', Figur ' + Math.hypot(l3.x - l3b.x, l3.z - l3b.z).toFixed(3) + ' m; weiter Uhr ' + (l3c && l3c.t));
@@ -95,7 +100,18 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
     ok('MW4', !(sL && sL.an), 'L öffnet Menü L unter der Pause'); ok('MW4', !(sK && sK.an), 'M öffnet die Karte unter der Pause');
     ok('MW4', Math.abs(g1 - g0) < 1e-6, 'E dreht die Kamera unter der Pause: ' + (g1 - g0));
     ok('MW4', m4.zustand === 'pause', 'Pause durch L/M/E verlassen: ' + m4.zustand);
+    // Klick auf einen Eintrag erreicht keinen anderen Maus-Hörer in der Erfassung (wie die Kampfprobe) – nur das Menü
+    await ev(() => { window.__mwMaus = 0; for (const t of ['mousedown', 'mouseup', 'pointerdown']) addEventListener(t, () => window.__mwMaus++, true); });
+    await page.mouse.move(5, 5); await klick('einst'); const maus = await ev(() => window.__mwMaus), m4e = await M();
+    ok('MW4', maus === 0 && m4e.zustand === 'einst', 'Klick im Menü erreicht andere Hörer (' + maus + ') oder wirkt nicht: ' + m4e.zustand);
+    await page.keyboard.press('Escape'); await warte(200);
     await page.keyboard.press('Escape'); await warte(300);
+    await page.mouse.click(640, 360); await warte(200); const maus2 = await ev(() => window.__mwMaus);
+    ok('MW4', maus2 > 0, 'im Spiel erreicht ein Klick die anderen Hörer nicht mehr (' + maus2 + ')');
+    // Esc bei offener Karte schließt nur die Karte
+    await page.keyboard.press('KeyM'); await warte(500); const sK2 = await sichtbar('#spielKarte');
+    await page.keyboard.press('Escape'); await warte(500); const sK3 = await sichtbar('#spielKarte'), m4k = await M();
+    ok('MW4', sK2 && sK2.an && !(sK3 && sK3.an) && m4k.zustand === 'spiel', 'Esc bei offener Karte: Karte ' + JSON.stringify([sK2 && sK2.an, sK3 && sK3.an]) + ', Zustand ' + m4k.zustand);
     await page.keyboard.press('KeyL'); await warte(500); const sL2 = await sichtbar('#spielMenue');
     await page.keyboard.press('Escape'); await warte(500); const sL3 = await sichtbar('#spielMenue'), m4b = await M();
     ok('MW4', sL2 && sL2.an, 'Menü L öffnet im Spiel nicht'); ok('MW4', !(sL3 && sL3.an) && m4b.zustand === 'spiel', 'Esc bei Menü L: Menü L ' + (sL3 && sL3.an) + ', Zustand ' + m4b.zustand);
@@ -108,6 +124,8 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
     ok('MW6', Math.abs(pw.w - pw.soll) <= 1, 'Puffer ' + pw.w + ' statt ' + pw.soll);
     await klick('reiter:ton'); await klick('ton:-');
     const ton = await ev(() => (window.__menue().ton() || []).map(g => g.gain.value));
+    const zst = await ev(() => (window.__menue().ton() || []).map(g => g.context.state));
+    ok('MW6', zst.length > 0 && zst.every(z => z === 'suspended'), 'Ton läuft in der Pause: ' + JSON.stringify(zst));
     ok('MW6', ton.length > 0 && ton.every(v => Math.abs(v - 0.7) < 1e-3), 'Regler ' + JSON.stringify(ton) + ' statt 0,7');
     await klick('reiter:sicht'); await klick('sicht:2');
     await klick('reiter:tasten'); await klick('taste:KeyW'); await page.keyboard.press('KeyI'); await warte(300);
@@ -115,6 +133,8 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
     ok('MW6', bel === '{"KeyW":"KeyI"}', 'Belegung ' + bel);
     await page.keyboard.press('Escape'); await page.keyboard.press('Escape'); await warte(300);
     const m6 = await M(); ok('MW6', m6.zustand === 'spiel', 'Esc aus Einstellungen/Pause nicht ins Spiel: ' + m6.zustand);
+    await warte(500); const zst2 = await ev(() => (window.__menue().ton() || []).map(g => g.context.state));
+    ok('MW6', zst2.length > 0 && zst2.every(z => z === 'running'), 'Ton nach Weiter nicht wieder an: ' + JSON.stringify(zst2));
     const p0 = await lage(); await page.keyboard.down('KeyI'); await ev(() => window.__schritt(0.05, 20)); await page.keyboard.up('KeyI'); const p1 = await lage();
     await page.keyboard.down('KeyW'); await ev(() => window.__schritt(0.05, 20)); await page.keyboard.up('KeyW'); const p2 = await lage();
     const dI = Math.hypot(p1.x - p0.x, p1.z - p0.z), dW = Math.hypot(p2.x - p1.x, p2.z - p1.z);
@@ -150,17 +170,36 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
     // Laden der Seite 1 aus laufender Welt ⇒ Neuladen
     await page.keyboard.press('Escape'); await warte(300); await klick('laden'); await warte(300);
     const stand1 = await ev(() => { const b = JSON.parse(localStorage.getItem('theblock-menue-seiten')); return { t: b.staende[1].t, ort: b.staende[1].ort }; });
-    await Promise.all([page.waitForEvent('load', { timeout: 600000 }), klick('seite:1')]);
+    await klick('seite:1'); const mf = await M(); ok('MW5', mf.zustand === 'frage', 'Laden aus laufender Welt ohne Rückfrage: ' + mf.zustand);
+    await Promise.all([page.waitForEvent('load', { timeout: 600000 }), klick('ja')]);
     await bereit();
+    await page.waitForFunction(() => window.__menue && window.__menue() && !window.__menue().laedt() && window.__k3().W.runde > 2, null, { timeout: 120000 });
     const nach = await ev(k => { const A = window.__ausbauA(), im = A.a5.im, X = im.wohnungen.get(k), W = window.__k3().W; const m = window.__menue();
-      return { eigen: !!(X && X.eigen), t: W.uhr.t, x: window.__sp.x, z: window.__sp.z, zustand: m && m.m.zustand, hash: location.hash, modus: window.__kam.modus, cw: document.querySelector('canvas').width, soll: Math.floor(innerWidth * Math.min(devicePixelRatio, 2) * 0.5) }; }, kauf.id);
+      return { eigen: !!(X && X.eigen), t: W.uhr.t, wx: W.spieler.x, wy: W.spieler.y, x: window.__sp.x, z: window.__sp.z, zustand: m && m.m.zustand, hash: location.hash, modus: window.__kam.modus, cw: document.querySelector('canvas').width, soll: Math.floor(innerWidth * Math.min(devicePixelRatio, 2) * 0.5) }; }, kauf.id);
     ok('MW5', nach.eigen, 'Wohnung nach dem Laden nicht eigen');
     ok('MW5', nach.t >= stand1.t && nach.t < stand1.t + 3600, 'Uhr nach dem Laden ' + nach.t + ' statt ~' + stand1.t);
     ok('MW5', Math.hypot(nach.x - stand1.ort.x, nach.z - stand1.ort.y) < 3, 'Figur nicht am Ort des Stands: ' + JSON.stringify([nach.x, nach.z, stand1.ort]));
+    ok('MW5', Math.hypot(nach.wx - stand1.ort.x, nach.wy - stand1.ort.y) < 3, 'Welt (W.spieler) nicht am Ort des Stands: ' + JSON.stringify([nach.wx, nach.wy, stand1.ort]));
     ok('MW5', nach.zustand === 'spiel' && nach.hash === '', 'nach dem Laden nicht im Spiel oder Hash bleibt: ' + nach.zustand + ' ' + nach.hash);
     ok('MW6', nach.modus === 2, 'Startsicht nach dem Laden ' + nach.modus + ' statt 2 (Brust)');
     ok('MW6', Math.abs(nach.cw - nach.soll) <= 1, 'Auflösung nach dem Neuladen nicht geblieben: ' + nach.cw + '/' + nach.soll);
     log('MW5 Speichern: Seiten ' + b3 + ', Reste ' + reste + '; geladen Seite 1: Wohnung ' + nach.eigen + ', Uhr ' + nach.t + ' (Stand ' + stand1.t + '), Sicht ' + nach.modus);
+    // ---------- MW7 frische Welt: Weiterspielen ohne Neuladen; Beenden mit Rückfrage ----------
+    await page.goto(url); await bereit();
+    let nav = 0; page.on('framenavigated', () => nav++);
+    const m7 = await M(); ok('MW7', m7.zustand === 'haupt' && (m7.E.find(e => e.id === 'weiter') || {}).an === true, 'Hauptmenü nach dem Neuladen / Weiterspielen grau: ' + JSON.stringify(m7));
+    const nr7 = await ev(() => { const b = JSON.parse(localStorage.getItem('theblock-menue-seiten')); return Math.max(...Object.keys(b.staende).map(Number)); });
+    await klick('weiter'); await warte(1500);
+    const w7 = await ev(() => ({ z: window.__menue().m.zustand, eigen: [...window.__ausbauA().a5.im.wohnungen.values()].some(X => X.eigen), t: window.__k3().W.uhr.t,
+      soll: JSON.parse(localStorage.getItem('theblock-menue-seiten')).staende[Math.max(...Object.keys(JSON.parse(localStorage.getItem('theblock-menue-seiten')).staende).map(Number))].t }));
+    ok('MW7', nav === 0, 'Weiterspielen in der frischen Welt hat neu geladen (' + nav + ')');
+    ok('MW7', w7.z === 'spiel' && w7.eigen && w7.t >= w7.soll && w7.t < w7.soll + 3600, 'Weiterspielen: ' + JSON.stringify(w7));
+    await page.keyboard.press('Escape'); await warte(300); await klick('beenden');
+    const f7 = await M(); ok('MW7', f7.zustand === 'frage', 'Beenden ohne Rückfrage: ' + f7.zustand);
+    await klick('ja'); const b7 = await M(), sb7 = await sichtbar('#menueBlatt'), t7a = (await lage()).t; await warte(2000); const t7b = (await lage()).t;
+    ok('MW7', b7.zustand === 'beendet' && sb7 && sb7.an && t7a === t7b, 'Beendet: ' + b7.zustand + ' sichtbar ' + (sb7 && sb7.an) + ' Uhr ' + t7a + '→' + t7b);
+    await klick('haupt'); const h7 = await M(); ok('MW7', h7.zustand === 'haupt', 'aus Beendet nicht ins Hauptmenü: ' + h7.zustand);
+    log('MW7 frische Welt: Weiterspielen Seite ' + nr7 + ' ohne Neuladen (' + JSON.stringify(w7) + '); Beenden mit Rückfrage, Welt steht');
     ok('MW0', !fehler.length, 'Seitenfehler im Lauf: ' + fehler.slice(0, 3).join(' | '));
   } catch (e) { log('ABBRUCH: ' + e.message.slice(0, 300)); for (const n of PRUEF) if (!E[n]) ok(n, false, 'nicht erreicht (' + e.message.slice(0, 80) + ')'); }
   await br.close(); ende();

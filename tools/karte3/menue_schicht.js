@@ -8,14 +8,18 @@
   'use strict';
   if (window.__menue) return;
   const M3 = window.K3 && window.K3.Menue3, k = window.__k3 && window.__k3();
-  if (!window.__menueAn || !M3 || !k || !k.W) { window.__menue = () => null; return; }
+  // ohne Schicht nie eine angehaltene Welt zurücklassen (der frühe Teil hat sie angehalten; zweiter Prüfer U1, Befund 21)
+  const los = () => { window.__pause = false; window.__menueSchicht = null; if (window.__menueTon) window.__menueTon.halt(false); };
+  if (!window.__menueAn || !M3 || !k || !k.W) { if (window.__menueAn) los(); window.__menue = () => null; return; }
+  try {
   const W = k.W, GEGEN = window.__menueGegen || '';
   const SCHL_E = 'theblock-menue-einst', SCHL_B = 'theblock-menue-seiten';
   const HAND = '"Bradley Hand","Segoe Print","Chalkboard SE","Comic Sans MS",cursive';
   const A = typeof window.__ausbauA === 'function' ? window.__ausbauA() : null, Sp = A && A.a11 ? A.a11.sp : null;
   const lies = s => { try { return localStorage.getItem(s); } catch (e) { return null; } };
-  let einst = M3.lies_einst(lies(SCHL_E)), buch = M3.lies_buch(lies(SCHL_B)), meldung = '';
-  const frisch = () => (W.runde || 0) === 0;
+  let einst = M3.lies_einst(lies(SCHL_E)), buch = M3.lies_buch(lies(SCHL_B)), meldung = '', laedt = false;
+  // frisch wie der Spielstand es sieht (Runde 0 und kein Besitz; zweiter Prüfer U1, Befund 5)
+  const frisch = () => (Sp && typeof Sp._frisch === 'function' ? Sp._frisch() : (W.runde || 0) === 0);
   const m = new M3.Menue({ zustand: 'haupt', einst, frisch, buch: () => buch, kann_speichern: () => (Sp ? Sp.kann() : { ok: false, grund: 'kein_spielstand' }) });
 
   // ---------- Einstellungen anwenden und behalten ----------
@@ -44,7 +48,7 @@
     const bar = stand.teile && stand.teile.geld ? stand.teile.geld.toepfe.find(t => t.id === 'sp:bar') : null;
     const r = M3.seite_neu(buch, stand, { echt: jetzt(), bar_pf: bar ? bar.s + bar.w : null, ruf: stand.teile && stand.teile.aufstieg ? stand.teile.aufstieg.ruf : null,
       wohnung: (stand.teile && stand.teile.immobilien && stand.teile.immobilien.wohnungen.map(w => w.id).join(', ')) || null, entw: !!(o && o.entwickler) });
-    if (!buchSchreiben(r.buch)) return;
+    if (!buchSchreiben(r.buch)) { if (m.zustand === 'spiel') fuehre(m.zurueck()); else zeichne(); return; }
     m.zeige_seite(r.nr); oeffne();
   }
   if (Sp && typeof Sp.speichere === 'function') {
@@ -70,7 +74,7 @@
 #menueSeite .blatt{position:relative;padding:26px 28px 40px;background:#f3ead6;box-shadow:0 8px 24px rgba(0,0,0,.45);transform:rotate(1.2deg);
  clip-path:polygon(0 0,100% 0,100% 92%,94% 95%,88% 91%,81% 96%,74% 92%,66% 97%,59% 92%,51% 96%,44% 91%,37% 96%,29% 92%,22% 97%,14% 92%,7% 96%,0 93%)}
 #menueSeite .blatt b{font-size:22px}#menueSeite .blatt div{font-size:16px;margin-top:4px}#menueSeite .blatt .e{margin-top:16px;font-size:19px;cursor:pointer;padding:4px 8px;outline:2px solid rgba(160,50,30,.55);background:rgba(196,60,40,.16);display:inline-block}
-#menueSeite .reste{position:absolute;left:100%;top:0;display:flex;gap:3px;margin-left:8px}
+#menueSeite .reste{position:absolute;left:100%;top:0;display:flex;flex-wrap:wrap;gap:3px;margin-left:8px;width:min(40vw,520px);max-height:80vh;align-content:flex-start}#menueSeite .reste.viele .rest{width:6px;font-size:0;height:110px}
 #menueSeite .rest{width:16px;height:150px;background:#ece2cb;box-shadow:0 2px 6px rgba(0,0,0,.35);writing-mode:vertical-rl;font-size:11px;color:#6b5f50;padding:4px 0;
  clip-path:polygon(0 0,100% 0,100% 100%,60% 96%,100% 92%,55% 88%,100% 84%,50% 80%,100% 76%,0 72%)}`;
   document.head.appendChild(css);
@@ -78,8 +82,6 @@
   G.innerHTML = '<div id="menueBlatt"></div><div id="menueSeite"><div class="blatt"></div><div class="reste"></div></div>';
   document.body.appendChild(G);
   const BL = G.querySelector('#menueBlatt'), SE = G.querySelector('#menueSeite');
-  // Klicks im Menü erreichen weder den Motor (Maus fangen, Ton an) noch andere Schichten
-  for (const t of ['pointerdown', 'mousedown', 'click', 'wheel']) G.addEventListener(t, e => e.stopPropagation());
   let sel = 0;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const TITEL = { pause: 'Pause', einst: 'Einstellungen', laden: 'Laden', frage: '[Ungespeicherter Fortschritt geht verloren. Sicher?]', beendet: '[Beendet – Fenster schließen]', seite: 'Gespeichert', warte_taste: 'Taste drücken' };
@@ -88,10 +90,11 @@
     const S = buch.seiten, nr = m.zustand === 'seite' ? m.seite_nr : null, s = S.find(q => q.nr === nr) || S[S.length - 1];
     if (!s || m.zustand !== 'seite') { SE.style.display = 'none'; return; }
     SE.style.display = 'block';
-    SE.querySelector('.blatt').innerHTML = '<b>Seite ' + s.nr + '</b><div>' + esc(s.echt) + '</div><div>' + spielzeit(s.t) + '</div><div>Bargeld ' + dm(s.bar_pf) + '</div>' +
+    SE.querySelector('.blatt').innerHTML = '<b>Seite ' + s.nr + '</b><div>' + esc(s.echt) + '</div><div>' + spielzeit(s.t) + '</div><div>Ort ' + Math.round(s.ort.x) + ' / ' + Math.round(s.ort.y) + ' m</div><div>Bargeld ' + dm(s.bar_pf) + '</div>' +
       '<div>Ruf ' + (s.ruf ?? '–') + '</div><div>' + (s.wohnung ? 'Wohnung ' + esc(s.wohnung) : '–') + (s.entw ? ' · [Entwickler]' : '') + '</div>' +
       '<div class="e sel" data-menue="zurueck">Zurück</div>' + (meldung ? '<div>' + esc(meldung) + '</div>' : '');
-    SE.querySelector('.reste').innerHTML = S.filter(q => q.nr !== s.nr).slice(-30).reverse().map(q => '<div class="rest" title="Seite ' + q.nr + '">' + q.nr + ' · ' + esc(q.echt.slice(5)) + '</div>').join('');
+    const R = SE.querySelector('.reste'), alle = S.filter(q => q.nr !== s.nr); R.classList.toggle('viele', alle.length > 20);   /* alle Reste bleiben (Entscheidung 09.12., 00:36); ab 20 schmaler */
+    R.innerHTML = alle.reverse().map(q => '<div class="rest" title="Seite ' + q.nr + '">' + q.nr + ' · ' + esc(q.echt.slice(5)) + '</div>').join('');
   }
   function zeichne() {
     const z = m.zustand;
@@ -108,23 +111,26 @@
     else if (z === 'warte_taste') h += '<div class="hinweis">neue Taste für „' + esc((M3.GRUND.find(g => g.code === m.warte) || {}).t || m.warte) + '“ – Esc bricht ab; Esc und 1–4 sind fest</div>';
     else h += L.map(ein).join('');
     if (meldung) h += '<div class="hinweis">' + esc(meldung) + '</div>';
+    if (window.__fehler) h += '<div class="hinweis">[Fehler beim Laden der Welt: ' + esc(window.__fehler) + ']</div>';
     h += '<div class="hinweis">W/S oder Pfeile · Enter wählen · Esc zurück</div>';
     BL.innerHTML = h; zeichneSeite();
   }
-  SE.addEventListener('click', e => { if (e.target.closest('[data-menue="zurueck"]')) fuehre(m.waehle('zurueck')); });
-  BL.addEventListener('click', e => { const d = e.target.closest('[data-menue]'); if (!d) return; const L = m.eintraege(), i = L.findIndex(x => x.id === d.dataset.menue); if (i >= 0) sel = i; fuehre(m.waehle(d.dataset.menue)); });
+  // Klicks bei offenem Menü fängt der frühe Teil in der Erfassung ab (kein Klick erreicht Motor oder andere Schichten) und gibt sie hierher
+  function klick(e) { const d = e.target && e.target.closest ? e.target.closest('[data-menue]') : null; if (!d || !G.contains(d)) return; const L = m.eintraege(), i = L.findIndex(x => x.id === d.dataset.menue); if (i >= 0) sel = i; fuehre(m.waehle(d.dataset.menue)); }
 
   // ---------- Befehle ausführen ----------
   const tastenLos = () => { if (window.__taste) for (const t in window.__taste) window.__taste[t] = 0; };
   function oeffne() { tastenLos(); window.__pause = einst.pause_haelt_welt; if (window.__menueTon) window.__menueTon.halt(true); if (document.pointerLockElement) document.exitPointerLock(); sel = 0; zeichne(); }
   function schliesse() { tastenLos(); meldung = ''; window.__pause = false; if (window.__menueTon) window.__menueTon.halt(false); zeichne(); }
-  function starte() { if (window.__sicht) window.__sicht(einst.sicht.start); schliesse(); }
+  // Startsicht – außer die Adresse nennt eine Sicht (?m=, Werkzeug; zweiter Prüfer U1, Befund 11)
+  function starte() { if (window.__sicht && !new URLSearchParams(location.search).has('m')) window.__sicht(einst.sicht.start); schliesse(); }
   function ladeStand(nr) {
     const S = M3.voll(buch, nr); if (!S || !Sp) { meldung = '[Seite ' + nr + ' nicht ladbar]'; m.zustand = 'haupt'; return zeichne(); }
     let r; try { r = Sp.lade(S); } catch (e) { r = { ok: false, grund: e.message }; }
-    if (!r.ok) { meldung = '[Laden: ' + r.grund + ']'; m.zustand = 'haupt'; return zeichne(); }
+    if (!r.ok) { meldung = '[Laden: ' + GRUND(r.grund) + ']'; m.zustand = 'haupt'; return zeichne(); }
     // die Figur an den Ort des Stands erst, wenn der Motor fertig geladen hat (sonst stellt ihn der Start zurück); bis dahin steht die Welt
-    const stelle = (n = 0) => { if (window.__fertig && window.__sp) { window.__sp.x = S.ort.x; window.__sp.z = S.ort.y; starte(); } else if (n < 6000) setTimeout(() => stelle(n + 1), 100); };
+    laedt = true;
+    const stelle = (n = 0) => { if (window.__fertig && window.__sp) { window.__sp.x = S.ort.x; window.__sp.z = S.ort.y; laedt = false; starte(); } else if (n < 6000 && !window.__fehler) setTimeout(() => stelle(n + 1), 100); else { laedt = false; meldung = '[Laden: Welt nicht fertig geladen]'; m.zustand = 'haupt'; oeffne(); } };
     stelle();
   }
   function fuehre(b) {
@@ -152,19 +158,22 @@
     else if (!e.repeat && (e.code === 'Enter' || e.code === 'Space') && L[sel]) fuehre(m.waehle(L[sel].id));
     else if (!e.repeat && e.code === 'Escape') { const b = m.zurueck(); sel = 0; fuehre(b); }
   }
-  // Pause aus dem Spiel: Esc oder P (umbelegbar). Spät eingehängt: Menü L, Karte und Drinnen-Ansicht fangen Esc vorher selbst ab und schließen sich nur.
+  // Pause aus dem Spiel: Esc (P gehört der Geld-Probe; zweiter Prüfer U1, Befund 2). Spät eingehängt: Menü L, Karte und Drinnen-Ansicht fangen Esc vorher selbst ab
+  // und schließen sich nur. Esc wird hier angehalten, damit keine Taste im Motor gedrückt hängen bleibt (Befund 25). Während ein Stand nach dem Neuladen lädt: keine Pause (Befund 22).
   addEventListener('keydown', e => {
-    if (m.zustand !== 'spiel' || e.repeat) return;
+    if (m.zustand !== 'spiel' || e.repeat || laedt) return;
     if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
-    if (e.code === 'Escape' || e.code === 'KeyP') { e.preventDefault(); fuehre(m.zurueck()); }
+    if (e.code === 'Escape') { e.stopImmediatePropagation(); e.preventDefault(); fuehre(m.zurueck()); }
   }, true);
-  window.__menueSchicht = { offen: () => m.zustand !== 'spiel', taste, einst: () => einst };
+  window.__menueSchicht = { offen: () => m.zustand !== 'spiel', taste, klick, einst: () => einst };
 
   // ---------- Start ----------
   const h = location.hash;
   if (h === '#menue-neu') { history.replaceState(null, '', location.pathname + location.search); m.zustand = 'spiel'; starte(); }
   else if (/^#menue-laden=\d+$/.test(h)) { history.replaceState(null, '', location.pathname + location.search); const nr = +h.slice(13); m.zustand = 'spiel'; ladeStand(nr); }
+  else if (GEGEN === 'start') { m.zustand = 'spiel'; starte(); }          // Gegenprobe: ohne Hauptmenü beim Start
   else zeichne();
 
-  window.__menue = () => ({ m, buch: () => buch, einst: () => einst, ton: () => (window.__menueTon ? window.__menueTon.regler() : []), fuehre, zeichne });
+  window.__menue = () => ({ m, buch: () => buch, einst: () => einst, ton: () => (window.__menueTon ? window.__menueTon.regler() : []), fuehre, zeichne, laedt: () => laedt });
+  } catch (x) { los(); window.__menue = () => null; throw x; }
 })();

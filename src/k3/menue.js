@@ -13,21 +13,24 @@
     aufl: [1, 0.75, 0.5],            // Auflösung des Zeichenpuffers
     ton_schritt: 0.1,
     sichten: [0, 1, 2],              // 0 von oben, 1 Schulter, 2 Brust (3 = Flug ist Werkzeug, keine Startsicht)
-    gesperrt: ['Escape', 'Digit1', 'Digit2', 'Digit3', 'Digit4']   // Esc: Pause oder zurück; 1–4: Sicht und Gänge
+    gesperrt: ['Escape', 'Digit1', 'Digit2', 'Digit3', 'Digit4'],   // Esc: Pause oder zurück; 1–4: Sicht und Gänge
+    // von anderen Schichten belegt, nicht umbelegbar und nicht als neue Taste wählbar (zweiter Prüfer U1, Befund 3; gelesen 09.12.: welt_motor.html, spiel.js, spiel_zugang.js,
+    // innen_motor.js, kampfprobe_schicht.js, geld_probe.js, Menü L mit Ziffern)
+    belegt: ['KeyH', 'KeyU', 'KeyO', 'KeyN', 'KeyR', 'KeyT', 'KeyB', 'KeyG', 'KeyK', 'KeyP', 'Digit0', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Enter', 'Backspace', 'Tab', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']
   };
   // Grundbelegung des Spiels (aus welt_motor.html, spiel.js, spiel_ui.js, aktionen_schicht.js gelesen, 09.12.); Bedeutung = sachlicher Text
   const GRUND = [
     { code: 'KeyW', t: 'Vorwärts / Gas' }, { code: 'KeyS', t: 'Zurück / Bremse' }, { code: 'KeyA', t: 'Links' }, { code: 'KeyD', t: 'Rechts' },
     { code: 'KeyQ', t: 'Kamera links drehen' }, { code: 'KeyE', t: 'Handlung / Kamera rechts drehen' }, { code: 'ShiftLeft', t: 'Rennen' }, { code: 'Space', t: 'Springen / Handbremse' },
     { code: 'KeyF', t: 'Einsteigen / Aussteigen' }, { code: 'KeyL', t: 'Menü der Handlungen' }, { code: 'KeyM', t: 'Stadtplan' }, { code: 'KeyC', t: 'Schulter wechseln' },
-    { code: 'KeyV', t: 'Sicht wechseln' }, { code: 'KeyP', t: 'Pause' }
+    { code: 'KeyV', t: 'Sicht wechseln' }
   ];
   const GRUND_SET = new Set(GRUND.map(g => g.code));
   const REITER = ['grafik', 'ton', 'tasten', 'sicht'];
   const SICHT_T = ['Von oben', 'Schulter', 'Brust'];
   const GRUND_T = { keine_wohnung: 'nur an oder in der eigenen Wohnung', gesucht: 'nicht während der Fahndung', gewahrsam: 'nicht im Gewahrsam', im_auto: 'nur zu Fuß', fahrgast: 'nur zu Fuß',
     laeuft_schicht: 'erst die Schicht beenden', laeuft_tagelohn: 'erst den Tagelohn beenden', laeuft_musik: 'erst die Musik beenden', laeuft_auftrag: 'erst den Auftrag beenden',
-    laeuft_stand: 'erst den Stand abbauen', laeuft_ueberfall: 'erst den Überfall beenden' };
+    laeuft_stand: 'erst den Stand abbauen', laeuft_ueberfall: 'erst den Überfall beenden', nicht_frisch: 'die Stadt läuft schon – Seite neu laden', belegt: 'Taste gehört schon einer anderen Bedienung' };
 
   const kopie = o => JSON.parse(JSON.stringify(o));
   const vorgabe = () => ({ fassung: 1, grafik: { aufl: 1 }, ton: { gesamt: 0.8, stumm: false }, sicht: { start: 1 }, tasten: {}, pause_haelt_welt: true });
@@ -42,7 +45,7 @@
   function tasten_gut(T) {
     if (!T || typeof T !== 'object' || Array.isArray(T)) return false;
     const neu = new Set();
-    for (const [o, n] of Object.entries(T)) { if (!GRUND_SET.has(o) || !ist_code(n) || REGELN.gesperrt.includes(n) || o === n || neu.has(n)) return false; neu.add(n); }
+    for (const [o, n] of Object.entries(T)) { if (!GRUND_SET.has(o) || !ist_code(n) || REGELN.gesperrt.includes(n) || REGELN.belegt.includes(n) || o === n || neu.has(n)) return false; neu.add(n); }
     return true;
   }
   function gueltig(e) {
@@ -69,6 +72,7 @@
   function belege(e, orig, neu) {
     if (!GRUND_SET.has(orig)) return { ok: false, grund: 'unbekannt' };
     if (!ist_code(neu) || REGELN.gesperrt.includes(neu)) return { ok: false, grund: 'gesperrt' };
+    if (REGELN.belegt.includes(neu)) return { ok: false, grund: 'belegt' };
     const n = kopie(e), alt = taste_von(n, orig);
     // wer trägt die neue Taste heute? → Tausch: diese Bedeutung bekommt die bisherige Taste von orig
     const anderer = uebersetze(n, neu);
@@ -107,7 +111,7 @@
     constructor(o = {}) {
       this.zustand = o.zustand || 'haupt'; this.einst = o.einst || vorgabe(); this.reiter = 'grafik';
       this._frisch = o.frisch || (() => true); this._kann = o.kann_speichern || (() => ({ ok: false, grund: 'kein_spielstand' })); this._buch = o.buch || (() => neues_buch());
-      this.zurueck_zu = []; this.frage_ziel = null; this.warte = null; this.seite_nr = null;
+      this.zurueck_zu = []; this.frage_ziel = null; this.warte = null; this.seite_nr = null; this.aus_spiel = false;
     }
     reiter_liste() { return REITER.slice(); }
     _auf(z) { this.zurueck_zu.push(this.zustand); this.zustand = z; }
@@ -160,10 +164,15 @@
         const ziel = this.frage_ziel; this.frage_ziel = null; this.zurueck_zu = [];
         if (ziel === 'haupt') { this.zustand = 'haupt'; return { art: 'hauptmenue' }; }
         if (ziel === 'beenden') { this.zustand = 'beendet'; return { art: 'beenden' }; }
+        if (ziel && ziel.startsWith('seite:')) { this.zustand = 'pause'; return this._laden(+ziel.slice(6)); }
         return null;
       }
-      if (z === 'laden' && id.startsWith('seite:')) return this._laden(+id.slice(6));
-      if (z === 'seite') { this._ab(); return null; }
+      if (z === 'laden' && id.startsWith('seite:')) {
+        // aus der Pause in laufender Welt: erst nachfragen (ungespeicherter Fortschritt geht verloren; zweiter Prüfer U1, Befund 4)
+        if (!this._frisch() && this.zurueck_zu.includes('pause')) { this.frage_ziel = id; this._auf('frage'); return null; }
+        return this._laden(+id.slice(6));
+      }
+      if (z === 'seite') return this._seite_zu();
       if (z === 'beendet' && id === 'haupt') { this.zustand = 'haupt'; this.zurueck_zu = []; return { art: 'hauptmenue' }; }
       if (z === 'einst') return this._waehle_einst(id);
       return null;
@@ -193,7 +202,9 @@
       return r.ok ? this._einst(r.einst) : { art: 'fehler', grund: r.grund };
     }
     // nach einer Speicherung: die Seite zeigen (aus dem Spiel heraus über die Pause; ist die Seite schon offen, nur die Nummer)
-    zeige_seite(nr) { this.seite_nr = nr; if (this.zustand === 'spiel') { this.zustand = 'pause'; this.zurueck_zu = []; } if (this.zustand !== 'seite') this._auf('seite'); }
+    // aus dem Spiel heraus (Handlung „Speichern“) führt „Zurück“ wieder ins Spiel, aus der Pause in die Pause (zweiter Prüfer U1, Befund 7)
+    zeige_seite(nr) { this.seite_nr = nr; if (this.zustand === 'spiel') { this.aus_spiel = true; this.zustand = 'seite'; this.zurueck_zu = []; return; } if (this.zustand !== 'seite') { this.aus_spiel = false; this._auf('seite'); } }
+    _seite_zu() { if (this.aus_spiel) { this.aus_spiel = false; this.zustand = 'spiel'; this.zurueck_zu = []; return { art: 'weiter' }; } this._ab(); return null; }
     // Esc
     zurueck() {
       const z = this.zustand;
@@ -201,7 +212,8 @@
       if (z === 'pause') { this.zustand = 'spiel'; this.zurueck_zu = []; return { art: 'weiter' }; }
       if (z === 'warte_taste') return this.taste('Escape');
       if (z === 'frage') { this.frage_ziel = null; this._ab(); return null; }
-      if (z === 'einst' || z === 'laden' || z === 'seite') { this._ab(); return null; }
+      if (z === 'seite') return this._seite_zu();
+      if (z === 'einst' || z === 'laden') { this._ab(); return null; }
       return null;                                                    // haupt, beendet: Esc tut nichts
     }
   }
