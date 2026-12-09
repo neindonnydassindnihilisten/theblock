@@ -978,6 +978,23 @@
     "docs/plan/pruefer-vorlage.md": "f491d0581eee"
    },
    "abgeglichen": "2026-12-09"
+  },
+  "basis": {
+   "doc": "docs/plan/bauzettel-basis-mh.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/mechaniken-plan.md",
+    "docs/plan/geplant-nicht-im-plan.md",
+    "docs/plan/geschichte.md",
+    "docs/plan/entscheidungen.md",
+    "docs/plan/bauzettel-spielstand-ab.md",
+    "docs/plan/mehrspieler.md",
+    "docs/plan/strang-lauf.md",
+    "docs/plan/pruefer-vorlage.md"
+   ],
+   "hinweis": "STRANG-MH: angelegt 09.12.2026 (Lauf M, Paket K1 Kesselhaus als Basis).",
+   "stand": {},
+   "abgeglichen": ""
   }
  },
  "eintraege": [
