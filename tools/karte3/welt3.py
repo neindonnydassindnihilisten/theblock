@@ -2056,7 +2056,7 @@ if os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1':
 # MH-H P Ende
 # MH-H H1 Anfang (Strang H, Auftrag 2026-12-09-0949-h1c, Bauzettel docs/plan/bauzettel-haeuser-innen-mh.md Abschnitt H1c): Häuser begehbar im Umkreis 60 m.
 # Sprungpunkt 2,5 m vor der Haustür des Altbaus 103220 (Haus G1639, 5 Geschosse, in der Prüfung H1 ganz grün). Nur mit SPIEL=1 und MH_H=1.
-if os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1':
+if os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1' and D.get('rasterKeys'):   # gleiche Bedingung wie die Schicht (Befund 30)
     _hk = next((h for h in HAUS if h.get('nr') == 103220), None); assert _hk, 'H1c: Testhaus 103220 fehlt'
     _tp = (1035.87, 1038.25); _P = _hk['p']
     def _ab(A, B, q):
