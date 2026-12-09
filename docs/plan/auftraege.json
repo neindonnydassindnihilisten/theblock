@@ -38868,7 +38868,95 @@
    "bezug": "2026-12-09-0000-straenge",
    "system": "haeuser-innen",
    "deutung": "H1 geteilt: H1a Kern (Erzeuger in Node, Prüfung H0 plus HI7 für Treppenhaus und Wohnungen grün für die Wohnhäuser, Zeit je Haus); H1c Einbau im Umkreis 60 m in der Welt in einem eigenen Lauf.",
-   "anforderungen": [],
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst: HI7 (Treppenhaus, Wohnungen, Innenwände, Trennung) und HI8 (Stufen), Zeit je Haus; Ausgangswert rot",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/h1-vorher.txt",
+       "enthaelt": [
+        "HI7 ROT",
+        "rc=1"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "test/k3-haeuser-innen.cjs",
+       "enthaelt": [
+        "HI7",
+        "HI8",
+        "zeitMax"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Kern src/k3/innen_gen.js (Treppenhaus hinter der Haustür, Geschosse, Wohnungen nach Bauart und Grundfläche, Innenwände, Treppen; boden/frei/strahl)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/k3/innen_gen.js",
+       "enthaelt": [
+        "treppenhaus",
+        "wohnZiel",
+        "strahl",
+        "vergiss"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Gegenproben am echten Erzeuger: jede Mutation macht ihre Regel rot",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/h1-gegenprobe.txt",
+       "enthaelt": [
+        "GEGENPROBE H1: 12 von 12 schlagen an",
+        "rc=0"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Wohnhäuser begehbar, H0 grün für sie (alle 3 213), Zeit je Haus gemessen",
+     "status": "teilweise",
+     "fehlt": "3 026 von 3 213 Wohnhäusern ganz grün gegen die Prüfung Fassung 2; rot: Wohnungen > 160 m² oder < 20 m² oder in einem Raum (582 Befunde in HI7), Trennwand vor Fenstern (HI2 51), Ladentüren am Eckpfeiler und Ecken (HI3 76), Wege (HI5 33), Tür neben Wand (HI1 21); Zeit Mittel 7,2 ms grün, höchstens 667 ms (55 von 4 103 Körpern über 50 ms) rot. Weiter in Lauf H 6 (H1a Rest), danach H1c Einbau.",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/h1-voll-2.txt",
+       "enthaelt": [
+        "Körper ganz grün: 3026 von 3213",
+        "rc=1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Zweiter Prüfer als Subagent, Befunde behoben oder mit Grund offen (Bauzettel H1)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-haeuser-innen-mh.md",
+       "enthaelt": [
+        "### Zweiter Prüfer (09.12., 06:2x",
+        "Offen mit Grund"
+       ]
+      }
+     ]
+    }
+   ],
    "vorab": {
     "f1": "Körper mit Raster aus dem echten Spiel (soll.json: p, z, eg, og, geschosse, art, waende/achsen; D.tueren); gemessen: 4 103 Körper, davon 3 213 Wohnhäuser (nicht Halle/Schuppen, Haustür, ≥ 2 Geschosse, Stehfläche), Geschosshöhen EG 4,2 / OG 3,55–3,72 m.",
     "f2": "Treppenhaus 2,9 × ~6,5 m passt hinter die Haustür (geprüft: 25 von 3 213 ohne → Stiege); Achsen liegen auf der Wand (HI0 grün); Pfeiler = Mitte zwischen Achsen der Hauptwand; Läden nur EG.",

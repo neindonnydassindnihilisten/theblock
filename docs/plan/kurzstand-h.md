@@ -41,7 +41,7 @@
 
 - **H0 offen mit Grund:** Prüfung fragt den Erzeuger selbst (Gegenrechnung im Motor mit H1/H1b); Lage des Fensters im Bild unbelegt (WH6, H1b schneidet an der Achse); Sturz in ein Treppenloch prüft die Weltprüfung von H1. Körper über Durchfahrten (z = Höhe der Durchfahrt) brauchen Zugang über den Nachbarkörper (`durchgang`, WH7).
 
-- H1a: Ausgangswert rot (`h1-vorher.txt`); Fassung 1 voller Lauf 3 168 von 3 213 Wohnhäusern grün (`h1-voll-1.txt`); zweiter Prüfer 17 Befunde (Bauzettel H1), Prüfung geschärft, Fassung 2 des Erzeugers: Ergebnis voller Lauf in `h1-voll-2.txt`; Gegenproben H1 in `h1-gegenprobe.txt`.
+- H1a: Ausgangswert rot (`h1-vorher.txt`); Fassung 1 voller Lauf 3 168 von 3 213 Wohnhäusern grün (`h1-voll-1.txt`); zweiter Prüfer 17 Befunde (Bauzettel H1), Prüfung geschärft, Fassung 2 des Erzeugers gegen die geschärfte Prüfung: **3 026 von 3 213 Wohnhäusern ganz grün** (`h1-voll-2.txt`, 19 min): HI0, HI4, HI6, HI8 grün; rot HI7 582 (Wohnung > 160 m² 345, < 20 m² 108, in einem Raum 114), HI3 76 (Ladentür am Eckpfeiler, WH18, und Ecken), HI2 51 (Trennwand vor Fenster, WH21), HI5 33, HI1 21; Zeit Mittel 7,2 ms, höchstens 667 ms (55 von 4 103 Körpern über 50 ms). Gegenproben H1 12 von 12 (`h1-gegenprobe.txt`).
 
 ## Fragen an den Projektinhaber
 1. Fühlt sich der Ablauf (Kette, Konter, Ausweichen, Griff, Zielen) richtig an, oder liegt das Hölzerne an der Animation (motor-bewertung.md 4.2)?
@@ -55,7 +55,7 @@
 - „Test: Auto-Bild – einsteigen“ (F1).
 
 ## Nächstes Paket
-- **H1a Rest** (falls im vollen Lauf noch rot, siehe `h1-voll-2.txt`): Trennwand vor Fenstern abknicken (WH21), Stiege-Häuser mit Treppenraum hinter der Haustür, Höchstzeit großer Körper (55 von 4 103 über 50 ms).
+- **H1a Rest** (187 rote Wohnhäuser, Liste mit `--alle` in `h1-voll-2.txt`): Wohnungsgrößen an schmalen/kleinen Körpern (Zusammenlegen über Körpergrenzen? sonst Grenze je Bauart), Ein-Raum-Wohnungen ≥ 45 m² teilen, Trennwand vor Fenstern abknicken (WH21), Stiege-Häuser mit Treppenraum hinter der Haustür, Höchstzeit großer Körper (55 von 4 103 über 50 ms).
 - **H1c Einbau** im Umkreis 60 m (Haken `MH-H H1` in welt3.py, Schalter `MH_H=1`): Erzeuger in die Hauptfassung, Häuser im Umkreis erzeugen (verteilt über Bilder, WH16), Fassade bleibt bis H1b außen zu; Weltprüfung (Sturz, Kollision, Strahl im Motor), Sprungpunkt „Test: Haus begehbar“. Danach H1b Fenster als Öffnungen.
 
 ## Für jeden Lauf
