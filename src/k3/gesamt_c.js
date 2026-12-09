@@ -25,7 +25,8 @@
     if (M.IV && T.L && T.K && D.k3iv) T.I = M.IV.verknuepfe({ W, G: T.G, Wi: T.Wi, N: T.N, Q: T.Q, L: T.L, P: T.P || null, S: T.Sw || null, daten: D.k3iv, im_auto });
     // Wurf (wurf_probe.js)
     if (M.WF && T.K && T.Sw && D.k3wf) T.Wf = M.WF.verknuepfe({ W, K: T.K, S: T.Sw, F: T.F, N: T.N, G: T.G, L: T.L || null, Q: T.Q, I: T.I || null, Wi: T.Wi, daten: kopie(D.k3wf), im_auto });
-    // Ermittlung (ermittlung_probe.js)
+    // Ermittlung (ermittlung_probe.js). Unterschied: die Seite setzt in jedem Schritt W.spieler.tempo aus der Bewegung der Figur (Motor);
+    // in Node setzt es, wer die Figur bewegt (Test, Bot) – sonst „steht“ die Figur für den Kern immer (zweiter Prüfer M1b, Befund 1; Wahl W-M1-6)
     if (M.ER && T.P && T.L && T.K && T.I) T.E = M.ER.verknuepfe({ W, P: T.P, Q: T.Q, I: T.I, K: T.K, S: T.Sw || null, Wf: T.Wf || null, L: T.L, Wi: T.Wi, N: T.N, im_auto });
     return T;
   }

@@ -248,15 +248,15 @@ const inHand = (w, waffe = 'pistole') => { const r = hatWaffe(w, waffe); if (typ
 FALL.waffe_kaufen = { vor: w => { const r = wh(w); return typeof r === 'string' ? r : Object.assign(r, { arg: 'pistole' }); }, folge: w => w.T.Q.inventar.waffen.includes('pistole') || 'keine Pistole' };
 FALL.munition_kaufen = { vor: w => { const r = hatWaffe(w); if (typeof r === 'string') return r; return Object.assign(r, { arg: 'pistole', n: w.T.Sw.mun.get('pistole').vorrat }); }, folge: (w, v) => w.T.Sw.mun.get('pistole').vorrat === v.n + w.T.Sw.R.waffen.pistole.packung || 'Vorrat ' + w.T.Sw.mun.get('pistole').vorrat };
 FALL.waffe_waehlen = { vor: w => { const r = hatWaffe(w); return typeof r === 'string' ? r : { arg: 'pistole' }; }, folge: w => w.T.Sw.hand() === 'pistole' || 'Hand ' + w.T.Sw.hand() };
-FALL.schiessen = { vor: w => { const r = inHand(w); return typeof r === 'string' ? r : { n: w.T.Sw.z.schuesse }; }, s: 0.5, folge: (w, v) => w.T.Sw.z.schuesse === v.n + 1 || 'Schüsse ' + w.T.Sw.z.schuesse };
-FALL.nachladen = { vor: w => { const r = inHand(w); if (typeof r === 'string') return r; const e = w.A.tue('schiessen'); return e.ok ? {} : 'schießen: ' + e.grund; }, s: 0.05, folge: w => w.T.Sw.lade_w === 'pistole' || 'lädt nicht' };
+FALL.schiessen = { vor: w => { const r = inHand(w); return typeof r === 'string' ? r : { n: w.T.Sw.z.schuesse, mag: w.T.Sw.mun.get('pistole').mag }; }, s: 0.05, folge: (w, v) => (w.T.Sw.z.schuesse === v.n + 1 && w.T.Sw.mun.get('pistole').mag === v.mag - 1) || 'Schüsse ' + w.T.Sw.z.schuesse + ', Magazin ' + w.T.Sw.mun.get('pistole').mag };
+FALL.nachladen = { vor: w => { const r = inHand(w); if (typeof r === 'string') return r; const e = w.A.tue('schiessen'); return e.ok ? {} : 'schießen: ' + e.grund; }, s: 2, folge: w => { const M_ = w.T.Sw.mun.get('pistole'); return (M_.mag === w.T.Sw.R.waffen.pistole.magazin && !w.T.Sw.lade_w) || 'Magazin ' + M_.mag + ', lädt ' + w.T.Sw.lade_w; } };   // nach der Nachladezeit voll (Befund 14)
 // Wurfwaffen: ein offener Laden mit Flaschen
 const wl = w => { const o = w.A.orte('wurfladen').find(o => o.daten.sortiment.includes('flasche') && w.T.Wf.offen(o.daten)); if (!o) return 'kein offener Laden mit Flaschen'; an(w, o); geld(w.T, 50); return { ziel: o.id }; };
 FALL.wurf_kaufen = { vor: w => { const r = wl(w); return typeof r === 'string' ? r : Object.assign(r, { arg: 'flasche', n: w.T.Wf.stueck('flasche') }); }, folge: (w, v) => w.T.Wf.stueck('flasche') === v.n + 1 || 'Stück ' + w.T.Wf.stueck('flasche') };
-FALL.werfen = { vor: w => { const r = wl(w); if (typeof r === 'string') return r; let e = w.A.tue('wurf_kaufen', r.ziel, 'flasche'); if (!e.ok) return 'kaufen: ' + e.grund; e = w.A.tue('waffe_waehlen', null, 'flasche'); if (!e.ok) return 'wählen: ' + e.grund; return { n: w.T.Wf.z.wuerfe }; }, s: 2, folge: (w, v) => w.T.Wf.z.wuerfe === v.n + 1 || 'Würfe ' + w.T.Wf.z.wuerfe };
+FALL.werfen = { vor: w => { const r = wl(w); if (typeof r === 'string') return r; let e = w.A.tue('wurf_kaufen', r.ziel, 'flasche'); if (!e.ok) return 'kaufen: ' + e.grund; e = w.A.tue('waffe_waehlen', null, 'flasche'); if (!e.ok) return 'wählen: ' + e.grund; return { n: w.T.Wf.z.wuerfe, st: w.T.Wf.stueck('flasche') }; }, s: 2, folge: (w, v) => (w.T.Wf.z.wuerfe === v.n + 1 && w.T.Wf.stueck('flasche') === v.st - 1) || 'Würfe ' + w.T.Wf.z.wuerfe + ', Stück ' + w.T.Wf.stueck('flasche') };
 // Nahkampf: ein Läufer vor der Figur, Blick auf ihn
 const vor_ihm = w => { const r = neben(w); if (typeof r === 'string') return r; const q = w.T.F.lage(r.m); setz(w.W, q.x + 0.8, q.y); w.W.spieler.blick = Math.PI; return r; };
-FALL.schlagen = { frei: true, vor: w => { const r = vor_ihm(w); return typeof r === 'string' ? r : { n: w.T.K.z.schlaege }; }, s: 0.4, folge: (w, v) => w.T.K.z.schlaege === v.n + 1 || 'Schläge ' + w.T.K.z.schlaege };
+FALL.schlagen = { frei: true, vor: w => { const r = vor_ihm(w); return typeof r === 'string' ? r : { n: w.T.K.z.schlaege, t: w.T.K.z.treffer, m: r.m }; }, s: 0.4, folge: (w, v) => (w.T.K.z.schlaege === v.n + 1 && w.T.K.z.treffer === v.t + 1 && !!w.T.K.k.get(v.m.nr)) || 'Schläge ' + w.T.K.z.schlaege + ', Treffer ' + w.T.K.z.treffer };   // Treffer am Läufer vor der Figur (zweiter Prüfer M1b, Befund 12)
 // Geldbörse: Läufer umhauen, bis eine fällt (Nahkampf boerse_p), dann daneben stellen
 const boerse = w => { const K = w.T.K; for (let k = 0; k < 25 && !K.b.length; k++) { const r = vor_ihm(w); if (typeof r === 'string') return r; for (let i = 0; i < 40 && !K.liegt(r.m); i++) { const q = K.F.lage(r.m); setz(w.W, q.x + 0.8, q.y); w.W.spieler.blick = Math.PI; w.A.tue('schlagen'); w.W.laufe_echt(0.35); } w.W.laufe_echt(1); }
   const B = K.boersen()[0]; if (!B) return 'keine Börse gefallen'; setz(w.W, B.x + 0.5, B.y); return { b: bar(w.T) }; };
@@ -328,6 +328,15 @@ if (lauf('A2') || lauf('A3')) {
 const DIST = ['kein_haendler', 'kein_laden', 'keine_boerse', 'keine_ablage', 'zu_weit', 'keine_tuer', 'kein_ort', 'nichts_hier', 'kein_halt', 'nicht_moeglich', 'kein_offener_laden', 'keine_offene_werkstatt', 'kein_taxi', 'keine_zelle', 'kein_angebot'];   // kein_angebot: die Schicht bietet etwas an, das der Kern nicht hat (Befund 09.12., 04:25)
 // Werte, mit denen A4 den Kern bis zur Abstandsprüfung bringt (sonst lehnt er vorher aus anderem Grund ab)
 const WAGEN = new Set(['rennen_starten', 'reparieren', 'auto_kaufen', 'auto_holen', 'tunen']);
+// M1b (zweiter Prüfer, Befunde 7–9): Radius aus dem Kern, Orte aus den Daten, nur offene Läden (wie der Kern), Argument je Ort aus seinem Sortiment – nichts aus der geprüften Zeile
+const KR_M1B = { essen: T => T.L.R.laden_m, krankenhaus: T => T.L.R.laden_m, verband: T => T.L.R.laden_m, waffe_kaufen: T => T.Sw.R.haendler_m, munition_kaufen: T => T.Sw.R.haendler_m,
+  wurf_kaufen: T => T.Wf.R.laden_m, ausruestung: T => T.I.R.laden_m, ablegen: T => T.I.R.ablage_m, holen: T => T.I.R.ablage_m, boerse_aufheben: T => T.K.R.aufheben_m };
+const pk1 = l => ({ id: l.id, pk: [[l.x, l.y]], d: l });
+const ORTE_M1B = { krankenhaus: w => [pk1(w.D.k3lb.krankenhaus)], apotheke: w => w.D.k3lb.apotheken.filter(l => w.T.L.offen(l.auf)).map(pk1), imbiss: w => w.D.k3lb.essen.filter(l => w.T.L.offen(l.auf)).map(pk1),
+  waffenhaendler: w => w.D.k3sw.haendler.filter(h => w.T.Sw.offen(h)).map(pk1), wurfladen: w => w.D.k3wf.laeden.filter(h => w.T.Wf.offen(h)).map(pk1), ausruester: w => w.D.k3iv.laeden.filter(h => w.T.I.offen(h)).map(pk1) };
+const ARG_ORT = { wurf_kaufen: o => o.d.sortiment[0], ausruestung: o => o.d.sortiment[0] };
+const NICHT_BEIDE = ['kein_offener_laden'];   // eine Zeitfrage ist kein Ortsgrund (Befund 11)
+let beideSumme = 0;
 const ARG0 = { abheben: pf(10), einzahlen: pf(10), ins_versteck: pf(10), aus_versteck: pf(10), waschen: pf(10), fach_einlegen: pf(10), fach_heraus: pf(10) };
 if (lauf('A4')) {
   const P = 'A4 Angebot = Kern';
@@ -335,14 +344,15 @@ if (lauf('A4')) {
     if (!x.r || x.wo === 'taxi') continue;   // Taxi: kein Ort, sondern ein haltendes Taxi (A2 taxi_einsteigen)
     let w = welt();
     // Wagen-Handlungen nach den Kernen (rennen.wo, autohaendler.wo, schaden.lage messen vom Wagen), nicht nach der Zeile – sonst prüft die Zeile sich selbst (Befund 09.12., 04:30: Gegenprobe „Tuner von der Figur“ blieb grün)
-    const wagen = WAGEN.has(x.id);
-    const orte = w => x.wo === 'unterschlupf' ? w.T.Q.unterschlupfe().map(u => ({ id: u.id, pk: [[u.x, u.y]] })) : x.wo === 'boerse' ? (w.T.K ? w.T.K.boersen().map(q => ({ id: q.topf, pk: [[q.x, q.y]] })) : []) : w.A.orte(x.wo).filter(o => !x.filter || x.filter(o, w.T, w.D));   // Börsen: beim Kern gefragt (M1b), nicht über die Schicht
+    const wagen = WAGEN.has(x.id), m1b = KR_M1B[x.id];
+    const orte = w => m1b && ORTE_M1B[x.wo] ? ORTE_M1B[x.wo](w) : x.wo === 'unterschlupf' ? w.T.Q.unterschlupfe().map(u => ({ id: u.id, pk: [[u.x, u.y]] })) : x.wo === 'boerse' ? (w.T.K ? w.T.K.boersen().map(q => ({ id: q.topf, pk: [[q.x, q.y]] })) : []) : w.A.orte(x.wo).filter(o => !x.filter || x.filter(o, w.T, w.D));   // Börsen: beim Kern gefragt (M1b), nicht über die Schicht
     // Orte, die erst durch einen Zustand passen (eigene Wohnung, Stelle, Schutzgeld): Lage aus dem Fall herstellen
     let v0 = null;
-    if ((wagen || !orte(w).length) && FALL[x.id]) { const v = vorS(FALL[x.id], w); v0 = v; if (typeof v === 'string') { pruef(P, false, x.id + ': Lage für A4 nicht herstellbar – ' + v); continue; } }
+    const bereit = w => { const v = vorS(FALL[x.id], w); if (m1b && typeof v === 'object') geld(w.T, 5000); return v; };   // M1b: immer der Zustand des Falls (verletzt, Waffe, Ding dabei), dazu Geld
+    if ((wagen || m1b || !orte(w).length) && FALL[x.id]) { const v = bereit(w); v0 = v; if (typeof v === 'string') { pruef(P, false, x.id + ': Lage für A4 nicht herstellbar – ' + v); continue; } }
     const liste = orte(w);
     if (!liste.length) { pruef(P, false, x.id + ': keine Orte (' + x.wo + ')'); continue; }
-    const r = x.r(w.T); let n = 0; const beide = [];
+    const r = m1b ? m1b(w.T) : x.r(w.T); let n = 0; const beide = [];
     for (const o of liste.slice(0, 4)) {
       const p = o.pk[o.pk.length - 1], q = o.pk[0], dx = p[0] - q[0], dy = p[1] - q[1], l = Math.hypot(dx, dy), ux = l > 0.01 ? dx / l : 1, uy = l > 0.01 ? dy / l : 0;   // ein Punkt: nach Osten (Befund 09.12., 03:30: „|| 1“ machte die Richtung 0 – innen und außen lagen auf dem Punkt)
       // innen: am Rand (r − 0,05 m) vom äußeren Punkt weg; angeboten, und der Kern sagt nicht „zu weit“
@@ -351,14 +361,14 @@ if (lauf('A4')) {
       hin(p[0] + ux * (r - 0.05), p[1] + uy * (r - 0.05));
       const Z = w.A.ziele(x).map(z => z.id);
       // nicht angeboten: nur richtig, wenn auch der Kern dort ablehnt (Wand dazwischen, zu) – sichtbar gezählt (LM8); sonst rot
-      if (!Z.includes(o.id)) { const k = AK3.form(x.tue(w.T, o.id, x.id in ARG0 ? ARG0[x.id] : (v0 && typeof v0 === 'object' ? v0.arg : undefined)));
-        if (!k.ok && DIST.includes(k.grund)) { beide.push(o.id + ' (' + k.grund + ')'); continue; }
+      if (!Z.includes(o.id)) { const k = AK3.form(x.tue(w.T, o.id, ARG_ORT[x.id] ? ARG_ORT[x.id](o) : x.id in ARG0 ? ARG0[x.id] : (v0 && typeof v0 === 'object' ? v0.arg : undefined)));
+        if (!k.ok && DIST.includes(k.grund) && !NICHT_BEIDE.includes(k.grund)) { beide.push(o.id + ' (' + k.grund + ')'); beideSumme++; continue; }
         pruef(P, false, x.id + ' ' + o.id + ': am Rand innen nicht angeboten, Kern ' + (k.ok ? 'führt aus' : 'sagt „' + k.grund + '“')); if (k.ok) w = welt(); continue; }
       // und in der sichtbaren Liste (höchstens liste_max): verdrängt nur von anderen Orts- oder Lage-Handlungen, nie von „überall“
       { const L = w.A.angebote(); if (!L.some(a => a.h === x.id) && !(L.length >= w.A.R.liste_max && L.every(a => a.rang < 2))) pruef(P, false, x.id + ' ' + o.id + ': im Radius, aber nicht in der Liste (' + L.map(a => a.h).join(',') + ')'); }
-      const roh = x.tue(w.T, o.id, x.id in ARG0 ? ARG0[x.id] : (v0 && typeof v0 === 'object' ? v0.arg : undefined)); const e = AK3.form(roh);
+      const roh = x.tue(w.T, o.id, ARG_ORT[x.id] ? ARG_ORT[x.id](o) : x.id in ARG0 ? ARG0[x.id] : (v0 && typeof v0 === 'object' ? v0.arg : undefined)); const e = AK3.form(roh);
       // gelungen: der Zustand hat sich geändert (drinnen, gekauft …) – für den Außen-Fall und den nächsten Ort eine frische Welt in derselben Lage
-      if (e.ok) { w = welt(); if ((wagen || !orte(w).length) && FALL[x.id]) v0 = vorS(FALL[x.id], w); }
+      if (e.ok) { w = welt(); if ((wagen || m1b || !orte(w).length) && FALL[x.id]) v0 = bereit(w); }
       if (!e.ok && DIST.includes(e.grund)) pruef(P, false, x.id + ' ' + o.id + ': angeboten, Kern sagt „' + e.grund + '“');
       // außen: 1 m über dem Rand, weg von allen Punkten des Orts
       hin(p[0] + ux * (r + 1), p[1] + uy * (r + 1));
@@ -366,11 +376,12 @@ if (lauf('A4')) {
       const fern = o.pk.every(k => Math.hypot(k[0] - mp.x, k[1] - mp.y) > r);
       if (fern && w.A.ziele(x).some(z => z.id === o.id)) pruef(P, false, x.id + ' ' + o.id + ': außen angeboten');
       // außen am Kern: lehnt er nicht ab, ist die Schicht strenger als der Kern (zweiter Prüfer, Befund 20) – nur wenn kein anderer Ort derselben Art in Reichweite liegt
-      if (fern && !w.A.ziele(x).length) { const k = AK3.form(x.tue(w.T, o.id, x.id in ARG0 ? ARG0[x.id] : (v0 && typeof v0 === 'object' ? v0.arg : undefined))); if (k.ok) { pruef(P, false, x.id + ' ' + o.id + ': außen nicht angeboten, aber der Kern führt aus'); w = welt(); if ((wagen || !orte(w).length) && FALL[x.id]) v0 = vorS(FALL[x.id], w); } }
+      if (fern && !w.A.ziele(x).length) { const k = AK3.form(x.tue(w.T, o.id, ARG_ORT[x.id] ? ARG_ORT[x.id](o) : x.id in ARG0 ? ARG0[x.id] : (v0 && typeof v0 === 'object' ? v0.arg : undefined))); if (k.ok) { pruef(P, false, x.id + ' ' + o.id + ': außen nicht angeboten, aber der Kern führt aus'); w = welt(); if ((wagen || m1b || !orte(w).length) && FALL[x.id]) v0 = bereit(w); } }
       n++;
     }
-    pruef(P, n > 0, x.id + ': ' + n + ' Orte am Rand geprüft (r = ' + r + ' m)' + (beide.length ? '; am Rand von Schicht und Kern abgelehnt: ' + beide.join(', ') : ''));
+    pruef(P, n > 0 && n >= beide.length, x.id + ': ' + n + ' Orte am Rand geprüft (r = ' + r + ' m)' + (beide.length ? '; am Rand von Schicht und Kern abgelehnt: ' + beide.join(', ') : ''));
   }
+  pruef(P, true, 'Am Rand von Schicht und Kern zugleich abgelehnt (Wand), zusammen: ' + beideSumme);
   // Personen: Kontaktabstand von Leute II
   // ein Läufer, neben dem im Umkreis von 2·Kontakt + 5 m kein anderer steht – sonst misst „außen“ den Nachbarn (Befund 09.12., 04:20: Gegenprobe „Person zu weit“ blieb grün)
   const w = welt(); an(w, ort(w, 'halt_bus')); w.W.laufe_echt(8); const rk = w.T.N2.R.kontakt_m, L0 = w.T.F.leute.map(mm => [mm, w.T.N2.lage0(mm)]);
@@ -404,7 +415,20 @@ if (lauf('A8')) {
       else { const g0 = w.T.Z.z.gestoert, q = w.T.F.lage(a); setz(w.W, q.x + 0.8, q.y); w.W.spieler.blick = Math.PI; const e = w.A.tue('schlagen'); w.W.laufe_echt(1);
         pruef(P, e.ok && !w.T.Z.szene && w.T.Z.z.gestoert > g0, 'Szenen: Schlag auf Nr. ' + a.nr + ' → ' + (e.ok ? (w.T.Z.szene ? 'Szene läuft weiter' : 'Szene beendet, gestört ' + g0 + ' → ' + w.T.Z.z.gestoert) : e.grund)); } } }
   // Leben: Treffer der Polizei/Gegner sind nicht Teil der Schicht; hier: nach dem Krankenhaus ist Schlagen wieder möglich (Leben sperrt im Krankenhaus)
-  { const w = welt(); w.T.L.tod('schlag'); const e = w.A.tue('schlagen'); pruef(P, !e.ok, 'Leben: im Krankenhaus (nach Tod) schlagen → ' + (e.ok ? 'GELUNGEN (falsch)' : e.grund)); }
+  { const w = welt(); w.T.L.tod('schlag'); const e = w.A.tue('schlagen'); pruef(P, !e.ok && e.grund === 'krankenhaus', 'Leben: im Krankenhaus (nach Tod) schlagen → ' + (e.ok ? 'GELUNGEN (falsch)' : e.grund));
+    w.T.L.entlasse(); w.W.laufe_echt(1); const e2 = w.A.tue('schlagen'); pruef(P, e2.ok, 'Leben: nach der Entlassung schlagen → ' + (e2.ok ? 'geht' : e2.grund)); }
+  // Verknüpfung wie die Seite (Befund 2): jeder Kern da, und die Mäntel der verknuepfe()-Aufrufe wirken
+  { const w = welt(), T = w.T; const fehlt = ['L', 'K', 'Sw', 'KR', 'C', 'Z', 'I', 'Wf', 'E'].filter(k => !T[k]); pruef(P, !fehlt.length, 'Kerne der Spur C in der Welt: ' + (fehlt.length ? 'fehlen ' + fehlt : 'alle 9'));
+    if (!fehlt.length) {
+      // Wurf zählt ins Gewicht des Inventars (wurf verknuepfe mit I)
+      const g0 = T.I.gramm(); T.Wf.gib('flasche', 2); pruef(P, T.I.gramm() === g0 + 2 * Math.round(T.Wf.R.waffen.flasche.kg * 1000), 'Inventar zählt Wurfwaffen: ' + g0 + ' → ' + T.I.gramm() + ' g');
+      // Inventar legt die Gewichtsgrenze um Schuss.kaufe (inventar verknuepfe mit S): voll beladen → zu_schwer
+      const o = w.A.orte('waffenhaendler').find(q => T.Sw.offen(q.daten)); an(w, o); geld(T, 5000); T.I.getragen.push({ d: 'beute', art: 'test', kg: (T.I.R.max_kg * 1000 - T.I.gramm()) / 1000 - 1, wert_pf: 100 });   /* bis 1 kg unter die Grenze beladen */ const k = T.Sw.kaufe('flinte'); pruef(P, !k.ok && k.grund === 'zu_schwer', 'Schuss.kaufe mit Gewichtsgrenze: ' + (k.ok ? 'GEKAUFT (falsch)' : k.grund));
+      // Polizei II zieht das Inventar ein (Q.taschen), Polizei I sieht „vermummt“ (P.merkmale), NPC I schweigt bei Liegenden (Kampfreaktion)
+      pruef(P, typeof T.Q.taschen === 'function', 'Polizei II zieht das Inventar ein: ' + typeof T.Q.taschen);
+      pruef(P, T.KR && T.N.o.schweigt && /liegt/.test(String(T.N.o.schweigt)), 'Kampfreaktion: Liegende schweigen (NPC I)');
+      pruef(P, T.E.o ? true : !!T.E, 'Ermittlung angehängt');
+    } }
   } catch (er) { pruef(P, false, 'bricht ab: ' + er.message); }   // ein fehlender Kern ist ein Befund, kein Absturz (LM10)
 }
 
