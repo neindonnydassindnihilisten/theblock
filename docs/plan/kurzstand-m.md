@@ -1,6 +1,12 @@
-# Kurzstand Strang M (Stand 09.12.2026, 14:0x – U3a fertig)
+# Kurzstand Strang M (Stand 09.12.2026, 15:2x – U3b fertig)
 
 ## Stand
+- **U3b fertig** (Lauf M 09.12., 14:18–15:2x, Auftrag 2026-12-09-1418-u3b, Bauzettel `bauzettel-beutel-mh.md`): Beutel (Inventar) und Telefon.
+  - Kern `src/k3/beutel.js` (`K3.Beutel3`, ohne Seite, liest nur): `lies(T)` vier Reiter (Waffen mit Hand/Magazin/Stück und Klick = `waffe_waehlen`; Währung = Bargeld; Sammlung = Ausrüstung, Tasche, Beute, Ware, Fundsachen, Pfand, Tonträger; Stand = Plätze, Gewicht, Tempo, Leben, vermummt, sichtbar), `Beutel` (Bedienung als Automat), `hoerer(T)` (klingelt in 25 m, Angebot ohne Kontrolle, Auftrag mit Restzeit in echten s, Kontrolle erst nach dem Abholen und nur in 30 m ums Ziel), `ziel(T)`.
+  - Schicht `tools/karte3/beutel_schicht.js`: **Taste Tab** (Grundbelegung „Beutel öffnen“, W-U3b-1 – J war in drei Tests die freie Taste, LM30), Klick/Enter rüstet aus über die Aktionsschicht, Hörer oben links, Ziel des Auftrags über `SP.zielSetzen` (nur wenn kein eigenes Ziel), Meldungen über die Anzeige; schließt bei Pause/Stadtplan/drinnen/Gewahrsam. `menue_frueh.js` MH-M U3b: Tasten, Maus, Mausbewegung und Rad bei offenem Beutel zuerst an ihn (Esc schließt ihn statt Pause). `menue.js`: Tab in der Grundbelegung, aus „belegt“ genommen.
+  - Sprungpunkte „Test: Beutel – Waffen und Ausrüstung“ (legt Pistole, Messer, 3 Flaschen, Sturmhaube hinein), „Test: Telefon – klingelnde Zelle“ (an die nächste klingelnde Zelle).
+  - Hauptfassung sha1 **3130685ef4ab** (MH_M=1 MH_H=1, **mit H1d** von Lauf H; H2a bleibt per Schalter draußen) als AKTUELL_2026-12-09 im Projekt; U3a-Stand umbenannt in `2026-12-09-1400_hauptspiel-raster-stadt-u3a.html`; README nachgezogen.
+  - `test/k3-menue-welt.cjs` MW6 nachgezogen (seit U2 rot, weil I belegt ist → freie Taste J), jetzt 8 von 8.
 - **U3a fertig** (Lauf M 09.12., 13:18–14:0x, Auftrag 2026-12-09-1318-u3a, Bauzettel `bauzettel-karte-mh.md`): Stadtplan und Minikarte nach den Entscheidungen 09.12., 00:36/00:37. **U3 geteilt:** U3a Karte (fertig), **U3b Inventar/Beutel (Taste I, Reiter Währung = Portemonnaie) und Telefon**, **U3c Statistikseite im Pausenmenü**.
   - Kern `src/k3/karte.js` (`K3.Karte3`, ohne Seite): 8 Gruppen, Emailleschild je Art (Kürzel eindeutig), Filter (JSON), Hinweis mit Erklärung = `A.ziele` der Aktionsschicht mit der Figur am Ort (danach zurück), Blinkphase, Beschriftung je Zoom, Ping (60 s, ersetzen, löschen), Lage auf der Minikarte (innen/Randpfeil).
   - Haken MH-M U3 in der Karte vom 03.12. (`spiel_ui.js`): alle Orte als Schilder, Treffer = Schildfläche, Filter je Gruppe gemerkt (`theblock-karte-filter`), Hinweis „Hier: …“, Position blinkt (Takt 250 ms), Straßen ab 0,45, Ping per Rechtsklick nur auf Stadtplan und Minikarte, Taste aus der Belegung (Kopfzeile, Minikarte). Ohne Kern (Bau ohne MH_M) wie am 03.12.
@@ -24,6 +30,13 @@
   - Datei startet im Hauptmenü (Welt steht); Esc = Pause; Speichern nur nach den Regeln von A11 (eigene Wohnung); Laden in der frischen Welt direkt, sonst Neuladen (`#menue-laden=<nr>`, `#menue-neu`).
   - Unter Automatisierung ist das Menü aus, außer `?menue=1` (W-U1-1) – die alten Welttests laufen unverändert.
   - Hauptfassung neu gebaut mit `MH_M=1 MH_H=1` (sha1 0593f6da03b0), Ladetest ok.
+
+## Gemessen (U3b)
+- Node `node --max-old-space-size=6000 test/k3-beutel.cjs` (BT1–BT8, ~10 s, echte Welt aus D der Hauptfassung, Klicks über `A.tue`): Ausgangswert ohne Kern **0 von 8** (`art/karte3/beutel-ausgangswert.txt`), jetzt **8 von 8** (`beutel-lauf.txt`); Gegenproben `test/k3-beutel-mutationen.cjs` **27 von 27**, Vergleichslauf leer (`beutel-gegenproben.txt`).
+- Welttest `test/k3-beutel-welt.cjs` (BU0–BU7, ~5 min, `?menue=1`): Ausgangswert auf 8601a731c223 **0 von 8**; jetzt **8 von 8** (`beutel-welt.txt`, Bild `beutel-welt.jpg`); Welt-Gegenproben esc, haken, hand, maus, ziel **5 von 5** (`beutel-welt-gegenproben.txt`). Ladetest der Hauptfassung ok (`beutel-ladetest.txt`). Menü-Welttest 8/8, Menü-Node 7/7.
+- Erster Welttest fand einen echten Fehler: Klick auf eine Waffe tat nichts (Liste alle 250 ms neu gebaut; `closest('[data-reiter]')` traf den Behälter) – LM31.
+- Zweiter Prüfer: 12 Befunde, eingearbeitet (Bauzettel). Offen: Pointer-Lock ohne Grafikkarte nicht messbar (Projektinhaber: Sicht 1, einmal klicken, Tab, Waffe anklicken); Schließen bei Festnahme nicht im Welttest; A/D/W/S nach Umbelegung im offenen Beutel. Lehren LM30–LM32.
+- fal-Bilder U3b: 0 von 5.
 
 ## Gemessen (U3a)
 - Node `node --max-old-space-size=6000 test/k3-karte.cjs` (KA1–KA8, echte Welt aus D der Hauptfassung): Ausgangswert ohne Kern **0 von 8** (`art/karte3/karte-ausgangswert.txt`), jetzt **8 von 8** (`karte-lauf.txt`); Gegenproben `test/k3-karte-mutationen.cjs` **17 von 17**, Vergleichslauf grün (`karte-gegenproben.txt`).
@@ -51,26 +64,12 @@
 - Zweiter Prüfer: 25 Befunde, behoben (Bauzettel Abschnitt „Zweiter Prüfer“; LM17–LM19). Ungeprüft: Esc bei gefangener Maus (Pointer-Lock) und Esc in der Drinnen-Ansicht.
 - fal-Bilder U1: 0 von 5.
 
+## Gemessen (M1a/M1b: siehe git-Fassung dieses Kurzstands vor U3b; Offen M1a: Auto klauen überall angeboten, W-M1-4)
+
 ## Gemessen (M1c)
 - Welttest `test/k3-aktionen-welt.cjs` (Playwright, AW0–AW7, rund 4 min; aus `/tmp/arb-m`): Ausgangswert auf der alten Hauptfassung 0 von 8 (`art/karte3/aktionen-welt-ausgangswert.txt`); jetzt **8 von 8** (`art/karte3/aktionen-welt.txt`). AW2: an allen 6 Sprungpunkten Ort-Angebote der Seite = Node (gesamt.js + gesamt_c.js auf D derselben Datei).
 - Gegenproben (`--gegenprobe=<art>`): hinweis, e, menue, teil, ort, kampf, variante, feilschen, direkt – Beleg `art/karte3/aktionen-welt-gegenproben.txt`.
 - Zweiter Prüfer: 17 Befunde, alle behoben (u. a. Feilschen nicht in 50-Pf-Schritten, Beträge nicht wie die Probe, E hätte „Betrieb kaufen“ ausgelöst, Menü-Eintrag wirkte am nächsten statt am gezeigten Ort, Test an vier Stellen zahnlos – LM14–LM16).
-
-## Gemessen (M1b)
-- `node --max-old-space-size=6000 test/k3-aktionen.cjs` (A1–A8, rund 6 min ohne Gegenproben): Ausgangswert auf aktionen.js vom Stand M1a 6 von 8 (A1, A8 rot; `art/karte3/aktionen-m1b-ausgangswert.txt`); jetzt **8 von 8 grün** (`art/karte3/aktionen-lauf.txt`); Gegenproben **34 von 34 wie erwartet** (33 + Vergleichslauf; eine gleichwertige ersetzt, LM13; `art/karte3/aktionen-gegenproben.txt`). Ganzer Lauf mit Gegenproben rund 65 min.
-- A8 Zusammenspiel: Schlag auf Crew-Mitglied → Respekt 0 → −5; Schlag in eine Prügelei → Szene gestört; im Krankenhaus kein Schlag, nach der Entlassung wieder; Wurfwaffen zählen ins Gewicht, Gewichtsgrenze am Waffenkauf, Polizei II zieht ein, Liegende schweigen.
-- Zweiter Prüfer: 16 Befunde, alle behoben (Bauzettel Abschnitt 8); offen nur „Börse hinter einer Wand“ ohne Gegenprobe.
-
-## Gemessen (M1a)
-- `node --max-old-space-size=6000 test/k3-aktionen.cjs` (A1–A7, rund 4 min ohne Gegenproben): Ausgangswert ohne Kern 0 von 7 (`art/karte3/aktionen-ausgangswert.txt`); jetzt **7 von 7 grün** (`art/karte3/aktionen-lauf.txt`); Gegenproben **20 von 20 wie erwartet** (19 rot, Vergleichslauf ROT leer; `art/karte3/aktionen-gegenproben.txt`).
-- A2: jede gebaute Handlung am echten Ort ausgeführt, Folge im Zustand nachgewiesen, Gegenlage (weit weg, frische Welt) abgelehnt. A3: Ereignisse kommen an. A4: am Rand innen angeboten und vom Kern nicht als „zu weit“ abgelehnt, 1 m außen nicht angeboten (51 Handlungen, bis 4 Orte je Art). A5 keine Seitenzugriffe, A6 keine Buchungen und `G.pruefe()` = 0, A7 Gleichlauf.
-- Gegenproben: 19 verfälschte Fassungen (`test/k3-aktionen-mutationen.cjs`, darunter eine im Kern `polizei2.js`) – jede muss rot werden.
-- Zweiter Prüfer: 27 Befunde, eingearbeitet bis auf die drei unter „offen“. Danach durch Messausgabe und Gegenproben selbst gefunden: sieben schwache Prüfstellen (LM8–LM10) und ein echter Fehler im Kern (16 Überall-Handlungen verdrängten die Orte aus der Liste, LM9) – alle behoben.
-
-## Offen (M1a)
-- **Auto klauen** wird überall angeboten: `autoklau.js` hat keine Abfrage „Wagen in Reichweite“ (W-M1-4). Der Kern lehnt zu weit selbst ab.
-- A4 zählt übersprungene Fälle (Ort liegt nicht 1 m außen frei) noch nicht sichtbar mit (LM8, Regel) – nachziehen in M1c.
-- Liste zeigt höchstens 12, je Handlung das nächste Ziel (W-M1-1); Orte draußen während Fahrt/drinnen/Gewahrsam aus (W-M1-2).
 
 ## Für jeden Lauf
 - Projekt liegt unter `/home/user/theblock`; Tests verweisen auf `/home/claude/theblock` → `ln -sfn /home/user/theblock /home/claude/theblock`.
@@ -79,6 +78,7 @@
 - Tests schreiben Ausgaben ins Projekt (`art/karte3/*probelauf*.json`, Bilder in `art/karte3/innen/`): vor dem Commit `git checkout -- art/karte3/` für alles, was nicht zum Paket gehört.
 
 ## Fragen an den Projektinhaber
+0000000. (U3b) Beutel auf Tab so lassen? Vier Reiter (Waffen, Währung, Sammlung, Stand), Klick nimmt die Waffe in die Hand, Spiel läuft weiter (W-U3b-1…8). Soll der Hinweis „Kontrolle am Ziel“ nur in 30 m Umkreis kommen (wie das Ereignis des Kerns, jetzt so) oder gleich nach dem Abholen? Beutel und Hörer als gezeichnete Bilder (fal, bis 5)?
 000000. (U3a) Stadtplan so lassen? Alle Läden als Emailleschilder in 8 Farbgruppen, Filter je Gruppe, Ping per Rechtsklick 60 s (W-U3a-1…7). In der Grundansicht stehen alle 357 Straßennamen – viele heißen „<Viertel>, Nebenstraße N“, das wirkt voll (Bild `art/karte3/karte-welt/karte-welt-plan.jpg`): Nebenstraßen erst beim Hineinzoomen? Schilder als gezeichnete Bilder (fal, bis 5)?
 00000. (U2) Anzeige so lassen? Geld nur kurz bei Änderung, I = Portemonnaie, Z/Y = Blick aufs Handgelenk, kleine Hilfe oben links mit den Tasten (W-U2-1…7). Uhr und Börse als gezeichnete Bilder (fal, bis 5), und soll die Figur dabei den Arm heben?
 0000. (U1b) Betragsmenü so lassen (Enter führt aus, Start 100 DM bzw. „alles“, Waschen/Bestechen fest, kein Eintippen; W-U1b-1…3)?
@@ -89,6 +89,7 @@
 3. **Beantwortet 09.12., 09:41: Ja** – Testzahlen an die Daten von D aus den Daten zählen (Vorschlag 6.6)?
 
 ## Sprungpunkte
+- U3b: „Test: Beutel – Waffen und Ausrüstung“, „Test: Telefon – klingelnde Zelle“ (Neu zum Testen).
 - U3a: „Test: Karte – Stadtplan und Ping“ (Neu zum Testen).
 - U2: „Test: Anzeige – Geld, Uhr und Portemonnaie“, „Test: Anzeige – Waffe und Fahndung“ (Neu zum Testen).
 - U1b: „Test: Aktion – Betrag am Geldautomaten“ (Neu zum Testen).
@@ -96,6 +97,7 @@
 - M1c: „Test: Aktion – Kiosk / Geldautomat / Telefonzelle / Bushalt / Waffenhändler / Imbiss“.
 
 ## Abnahme
+- `TZ=Europe/Berlin python3 tools/abnahme.py 2026-12-09-1418-u3b` (15:2x): Anforderungen 1–3 erfüllt. Rot nur fremde Daueranforderungen: Quellen-Check „verkehr“ (`erfahrungen.md`); Übergabe-Pfad AKTUELL_2026-12-07. Quellen „menue“ nach Lesen der H-Änderung an mechaniken-plan.md (H1d fertig, Hinweis schwebende Kästen) abgeglichen.
 - `TZ=Europe/Berlin python3 tools/abnahme.py 2026-12-09-1318-u3a` (13:58): Anforderungen 1–3 erfüllt. Rot nur Daueranforderungen: Quellen-Check aller Systeme („verkehr“, fremd); Übergabe-Pfad AKTUELL_2026-12-07 und „Aufträge von heute in uebergabe.md“ (gemeinsame Übergabe, bekannt). Quellen „menue“ nach Lesen der H-Änderung an mechaniken-plan.md (H1d, Hinweis „Dinge erkennbar“) abgeglichen.
 - `TZ=Europe/Berlin python3 tools/abnahme.py 2026-12-09-1119-u2` (12:1x): Anforderungen 1–3 erfüllt. Rot nur fremde Daueranforderungen (Quellen-Check „verkehr“; Übergabe-Pfad AKTUELL_2026-12-07; Start und Lesenachweis des laufenden H-Auftrags H2 – `start.json` danach auf den Stempel von H zurückgesetzt).
 - `TZ=Europe/Berlin python3 tools/abnahme.py 2026-12-09-1019-u1b` (11:12): Anforderungen 1–3 erfüllt. Rot nur fremde Daueranforderungen (Quellen-Check „verkehr“: `erfahrungen.md` seit Abgleich geändert; Übergabe-Pfad AKTUELL_2026-12-07; Start und Lesenachweis des laufenden Auftrags H1b).
@@ -105,6 +107,7 @@
 - Hauptfassung sha1 0593f6da03b0 im Projekt als AKTUELL_2026-12-09 (M1-Stand umbenannt in `2026-12-09-0757_hauptspiel-raster-stadt-m1.html`), README nachgezogen.
 
 ## Nächstes Paket
-- **U3b** Inventar/Beutel (Taste I mit Reitern Waffen, Währung = Portemonnaie aus U2, Sammlung, Stand; `erfahrungen.md` 15 „Klick rüstet aus“; Kern inventar.js) und Telefon/Telefonzelle (telefon.js, Aktionsschicht); dann **U3c** Statistikseite im Pausenmenü (Ruf, Besitz, Sammelsachen, Taten); dann K1–K4.
+- **U3c** Statistikseite im Pausenmenü (Ruf, Besitz, Sammelsachen, Taten; Gegencheck 09.12.); dann K1–K4.
+
 - Hinweis von H (09.12., 13:39, `befund-dinge-tueren.md`): Dinge (Tonne, Container, Automat) sind einfarbige Kästen – Darstellung gehört zu Strang M (U oder M10); als Reserve notiert.
 - Bau in einen eigenen, leeren Ordner – der Bau leert ihn (LM20). Bau der Hauptfassung (rund 50 s): `env MH_M=1 MH_H=1 SPIEL=1 SPIEL_KIT=1 SPIEL_BILDER=stadt SPIEL_RASTER=stadt SPIEL_BODEN=stadt GAMEDESIGN=1 AUSBAU_A=1 AUSBAU_B=1 AUSBAU_C=1 AUSBAU_D=1 INNEN=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json <ordner> --aus <datei>`.

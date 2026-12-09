@@ -1,9 +1,9 @@
 {
- "status": "läuft",
+ "status": "frei",
  "start": "2026-12-09 13:48",
- "herzschlag": "2026-12-09 13:59",
+ "herzschlag": "2026-12-09 14:52",
  "strang": "H",
- "auftrag": "2026-12-09-1149-h2",
- "paket": "H2a teilweise (Ladenmodul, Schalter MH_H2, Sprungpunkte, Welttests grün; Rest im Kurzstand); nächstes: H2a Rest, dann H2b",
- "notiz": "Lauf H 10 ab 2026-12-09 13:48: H1d (Dinge in Türen), dann H2a Rest"
+ "auftrag": "2026-12-09-1348-h1d",
+ "paket": "H1d fertig (Dinge frei von Türen); nächstes: H2a Rest, dann H2b",
+ "notiz": "Lauf H 10 (2026-12-09 13:48–2026-12-09 14:52): H1d fertig, nicht in der Hauptfassung (U3b von Strang M ohne eigenen Schalter im Zweig)"
 }

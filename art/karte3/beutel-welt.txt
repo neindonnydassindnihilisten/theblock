@@ -1,0 +1,20 @@
+=== Welttest Beutel und Telefon (test/k3-beutel-welt.cjs) · probe-m.html · 2026-12-09T13:53:04.229Z ===
+Schichten: {"akt":true,"anz":true,"beutel":true,"kern":true}
+BU1 Tab: [true,"waffen",4] · Esc: offen false, Menü spiel · Tab/Tab: true/false
+BU2 Zeile {"da":true,"text":"[pistole]\n12 / 88","mun":{"mag":12,"vorrat":88}} · Klick {"x":640.1989593505859,"y":388.4993133544922,"oben":true} → {"hand":"pistole","anz":"pistole","markiert":true}
+BU3 Währung: Soll 93,21 DM (schwarz 43,21 DM) · Reiter waehrung
+BU4 Figur [1075,1140] → [1075,1140] · später Hörer mousedown/pointerdown 0 · Hand faust
+BU5 E → Menü L {"x":639.9965209960938,"y":374.30470275878906}
+BU5 Klingeln {"d":1.5,"meld":"[Test] an der klingelnden Zelle – E nimmt ab\n[Ein Telefon klingelt] (2 m)","n":7} · Abnehmen {"angebot":true,"soll":"500,00 DM","sicht":true,"zustand":"angebot","text":"[Hörer] Kurier: [Auftraggeber] – Paket abholen und bringen\nLohn 500,00 DM · Zeit nach dem Abholen 4:34\nE/L: Auftrag annehmen · weggehen: auflegen","menueL":false} · Annehmen {"ok":true,"bleibt":true,"bleibt2":true,"zurueck":true,"x":{"a":{"id":"G900079","x":734.8,"y":1469.7},"b":{"id":"G340","x":1201.7,"y":1665},"art":"kurier"},"ziel":{"x":734.8,"y":1469.7},"h":"auftrag","text":"Auftrag Kurier: abholen – noch 5:00\nZiel auf Karte und Minikarte · Lohn 500,00 DM"} · Abholen {"phase":"bringen","ziel":{"x":1201.7,"y":1665},"text":"Auftrag Kurier: bringen – noch 4:34\nZiel auf Karte und Minikarte · Lohn 500,00 DM"} · Ende {"laeuft":false,"zuletzt":{"nr":1,"art":"kurier","stufe":0,"ok":true,"grund":null,"lohn_pf":50000,"t":39749},"ziel":null,"meld":"[Auftrag erledigt] +500,00 DM","sicht":"none"}
+BU6 Umbelegung: warte_taste → {"Tab":"KeyJ"} · Tab öffnet false · J öffnet true
+BU7 Sprungpunkte [{"n":"Test: Telefon – klingelnde Zelle","k":"Neu zum Testen","soll":true},{"n":"Test: Beutel – Waffen und Ausrüstung","k":"Neu zum Testen","soll":true}] · nach dem Sprung {"kern":{"pistole":true,"messer":true,"flasche":3,"haube":true},"beutel":["faust","messer","pistole","flasche"],"sicht":"block"}
+  ✓ BU0
+  ✓ BU1
+  ✓ BU2
+  ✓ BU3
+  ✓ BU4
+  ✓ BU5
+  ✓ BU6
+  ✓ BU7
+ERGEBNIS: 8 von 8 Prüfungen grün
+EXIT 0

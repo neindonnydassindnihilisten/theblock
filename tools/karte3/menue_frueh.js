@@ -14,6 +14,19 @@
   /* MH-M U3 (Auftrag 2026-12-09-1318-u3a; zweiter Prüfer U3a, Befund 12): bei offenem Stadtplan gehört die rechte Taste dem Ping – die Kampfprobe hört mousedown
      in der Erfassung (Kontern, Zielen) und stand nach diesem Skript; contextmenu läuft weiter zur Karte. Gilt auch ohne Menü (Welttests). */
   for (const t of ['pointerdown', 'pointerup', 'mousedown', 'mouseup']) addEventListener(t, e => { if (e.button !== 2) return; const U = window.__spielUI && window.__spielUI(); if (U && U.karteOffen && U.karteOffen()) e.stopImmediatePropagation(); }, true);
+  /* MH-M U3b (Auftrag 2026-12-09-1418-u3b; Bauzettel docs/plan/bauzettel-beutel-mh.md): Beutel (tools/karte3/beutel_schicht.js) bekommt Tasten und Maus zuerst – er steht nach der
+     Pause-Schicht, Esc soll ihn schließen statt die Pause zu öffnen, und die Kampfprobe hört die Maus in der Erfassung (LM17/LM27). Eine Taste, die der Wächter umbelegt, lässt er
+     durch: der Wächter schickt sie mit dem Code der Grundbelegung noch einmal, dann kommt sie hier wieder an. Gilt auch ohne Menü (Welttests). */
+  addEventListener('keydown', beutelTaste, true); addEventListener('keyup', beutelTaste, true);
+  function beutelTaste(e) {
+    const b = window.__beutel; if (!b) return;
+    if (an && !e.__menue) { const s = window.__menueSchicht, M3 = window.K3 && window.K3.Menue3, ein = s && s.einst();
+      if (s && s.offen()) return; if (M3 && ein && ein.tasten && Object.keys(ein.tasten).length && M3.uebersetze(ein, e.code) !== e.code) return; }
+    if (b.taste(e)) { e.stopImmediatePropagation(); e.preventDefault(); }
+  }
+  for (const t of ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click', 'dblclick', 'contextmenu']) addEventListener(t, e => { const b = window.__beutel; if (b && b.maus(e)) { e.stopImmediatePropagation(); if (t === 'contextmenu') e.preventDefault(); } }, true);
+  // Mausbewegung und Rad bei offenem Beutel: nicht an die Kamera (welt_motor.html dreht/zoomt über window); das Rad scrollt die Liste weiter, weil nur die Weitergabe angehalten wird (zweiter Prüfer U3b, Befund 6)
+  for (const t of ['mousemove', 'wheel']) addEventListener(t, e => { const b = window.__beutel; if (b && GEGEN !== 'beutel' && b.offen()) e.stopImmediatePropagation(); }, { capture: true, passive: true });
   if (!an) return;
   // Welt angehalten bis „Neues Spiel“/„Laden“; #menue-neu startet sofort (Neues Spiel aus laufender Welt)
   if (GEGEN === 'pause') Object.defineProperty(window, '__pause', { get: () => false, set() {}, configurable: true });

@@ -128,18 +128,19 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
     ok('MW6', zst.length > 0 && zst.every(z => z === 'suspended'), 'Ton läuft in der Pause: ' + JSON.stringify(zst));
     ok('MW6', ton.length > 0 && ton.every(v => Math.abs(v - 0.7) < 1e-3), 'Regler ' + JSON.stringify(ton) + ' statt 0,7');
     await klick('reiter:sicht'); await klick('sicht:2');
-    await klick('reiter:tasten'); await klick('taste:KeyW'); await page.keyboard.press('KeyI'); await warte(300);
+    // freie Taste seit U2 J (I ist seit U2 „Ins Portemonnaie sehen“ → Tausch; nachgezogen in U3b, 09.12., wie MN6 in k3-menue.cjs)
+    await klick('reiter:tasten'); await klick('taste:KeyW'); await page.keyboard.press('KeyJ'); await warte(300);
     const bel = await ev(() => JSON.stringify(window.__menue().einst().tasten));
-    ok('MW6', bel === '{"KeyW":"KeyI"}', 'Belegung ' + bel);
+    ok('MW6', bel === '{"KeyW":"KeyJ"}', 'Belegung ' + bel);
     await page.keyboard.press('Escape'); await page.keyboard.press('Escape'); await warte(300);
     const m6 = await M(); ok('MW6', m6.zustand === 'spiel', 'Esc aus Einstellungen/Pause nicht ins Spiel: ' + m6.zustand);
     await warte(500); const zst2 = await ev(() => (window.__menue().ton() || []).map(g => g.context.state));
     ok('MW6', zst2.length > 0 && zst2.every(z => z === 'running'), 'Ton nach Weiter nicht wieder an: ' + JSON.stringify(zst2));
-    const p0 = await lage(); await page.keyboard.down('KeyI'); await ev(() => window.__schritt(0.05, 20)); await page.keyboard.up('KeyI'); const p1 = await lage();
+    const p0 = await lage(); await page.keyboard.down('KeyJ'); await ev(() => window.__schritt(0.05, 20)); await page.keyboard.up('KeyJ'); const p1 = await lage();
     await page.keyboard.down('KeyW'); await ev(() => window.__schritt(0.05, 20)); await page.keyboard.up('KeyW'); const p2 = await lage();
     const dI = Math.hypot(p1.x - p0.x, p1.z - p0.z), dW = Math.hypot(p2.x - p1.x, p2.z - p1.z);
-    ok('MW6', dI > 0.3, 'I bewegt die Figur nicht: ' + dI.toFixed(2)); ok('MW6', dW < 0.05, 'W bewegt die Figur trotz Umbelegung: ' + dW.toFixed(2));
-    log('MW6a Puffer ' + pw.w + '/' + pw.soll + ', Regler ' + JSON.stringify(ton) + ', Belegung ' + bel + ', I ' + dI.toFixed(2) + ' m, W ' + dW.toFixed(2) + ' m');
+    ok('MW6', dI > 0.3, 'J bewegt die Figur nicht: ' + dI.toFixed(2)); ok('MW6', dW < 0.05, 'W bewegt die Figur trotz Umbelegung: ' + dW.toFixed(2));
+    log('MW6a Puffer ' + pw.w + '/' + pw.soll + ', Regler ' + JSON.stringify(ton) + ', Belegung ' + bel + ', J ' + dI.toFixed(2) + ' m, W ' + dW.toFixed(2) + ' m');
     // ---------- MW5 Speichern ----------
     await page.keyboard.press('Escape'); await warte(300);
     const m5 = await M(), sp5 = m5.E.find(e => e.id === 'speichern');

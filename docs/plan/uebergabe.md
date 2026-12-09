@@ -15,6 +15,9 @@
   2. `python3 tools/abnahme.py` (muss ohne Fehler laufen)
   3. `python3 tools/regelcheck.py vollstaendig`
 
+## Strang M, Läufe 09.12. nachmittags (Stand im Kurzstand `docs/plan/kurzstand-m.md`)
+- Auftrag 2026-12-09-1318-u3a (13:18): Stadtplan und Minikarte (U3a) fertig. Auftrag 2026-12-09-1418-u3b (14:18): Beutel (Taste Tab, vier Reiter, Klick rüstet aus) und Hörer der Telefonzelle (U3b) fertig; Hauptfassung sha1 3130685ef4ab (mit H1d) als AKTUELL_2026-12-09 im Projekt. Nächstes: U3c Statistikseite.
+
 ## Zuerst (09.12.2026, 14:00): Zusammengeführt – Auftrag 2026-12-09-1346-zusammenfuehren
 - Die Linie `claude/ausbau-gesamt` (Bilder, Böden, Himmel, Zugänge, Taste O, Minikarte und Stadtplan) ist in `claude/project-thread-u7fbq2` zusammengeführt (Auswahl 13:5x: „Seiner (Vorschlag)“, „Jetzt sofort“). **Gearbeitet wird gemeinsam in `claude/project-thread-u7fbq2`.** `claude/ausbau-gesamt` bleibt als Stand stehen.
 - Der Kollegen-Zweig fing am 06.12. auf 899a9654 an; neu kamen nur drei kleine Korrekturen dazu: Werkstatt und Apotheke ohne Ladenbild (leeres Blatt), Türbild auch an Wänden ohne Kollision (L103), SF5 wartet auf `wi.hier`. Code ohne Konflikt; zusammengelegt wurden nur Aufträge, Entscheidungen, Übergabe und Abnahme-Bericht.

@@ -2012,3 +2012,6 @@ Offen waren `erfahrungen.md` 9, 14, 15, 16, 17, 18 (3, 6, 7, 8, 10, 11, 12 hatte
 
 ## 09.12.2026, 13:48 – Zusammenführen vorbereiten (Auftrag 2026-12-09-1346-zusammenfuehren)
 - Wunsch des Projektinhabers: Zusammenfassung, Stand des Kollegen auf GitHub prüfen, Zusammenführen vorbereiten und gemeinsam durchgehen; vorher wird nichts zusammengeführt.
+- 14:0x Auswahl: gemeinsamer Zweig `claude/project-thread-u7fbq2` („Seiner (Vorschlag)“), zusammenführen sofort („Jetzt sofort“), Hauptfassung bleibt die Raster-Stadt, die Wünsche Ladentür mit Schaufenster, Himmel mit Morgen und Nacht mit Laternen werden hier weiter gebaut („Hier weiter bauen“, je mit Bauzettel). Zusammengeführt (4f6dd7d7), Code ohne Konflikt.
+- Die Hauptfassung wird nicht von hier neu gebaut und eingecheckt: Die Stränge M und H bauen sie alle ein bis zwei Stunden neu; ein eigener 40-MB-Stand würde mit ihrem nächsten Bau zusammenstoßen. Der nächste Bau der Stränge enthält die drei Korrekturen. Probebau nach dem Zusammenführen ohne neuen roten Punkt (Beleg `art/karte3/zusammenfuehren-pruefung.txt`); SF5 und C5 sind schon vor dem Zusammenführen rot (Aktionsschicht).
+

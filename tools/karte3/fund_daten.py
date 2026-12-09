@@ -44,16 +44,23 @@ from dinge_lage import Lage
 LG = Lage(); ohne_platz = []
 for t in tonnen:
     t['tuer'] = [t['x'], t['y']]
-    q = LG.stelle(t['tuer'], 'tonne', t['id'])
-    if q: t.update(x=q['x'], y=q['y'], r=q['r'], vor=q['vor']); LG.belege(q['F'], t['id'])
+    ei = lambda k, hs=set(t['haeuser']): k['haus'] in hs
+    q = LG.stelle(t['tuer'], 'tonne', t['id'], gruppe=t['haus'], eigen=ei) or LG.stelle(t['tuer'], 'tonne', t['id'], gruppe=t['haus'], eigen=ei, fremd=45.0)   # letzter Rückfall: fremdes Haus ohne Laden bis 45 m (eingebaute Reihenhäuser an Gassen)
+    if q: t.update(x=q['x'], y=q['y'], r=q['r'], vor=q['vor']); LG.belege(q['F'], t['id'], t['haus'])
     else: ohne_platz.append(t['id'])
 for t in tonnen:
-    q = LG.stelle(t['tuer'], 'sperrmuell', 'S' + t['haus'])
-    if q: t['sp'] = [q['x'], q['y']]; LG.belege(q['F'], 'S' + t['haus'])
-    else: ohne_platz.append('S' + t['haus'])
+    # Sperrmüll steht neben seiner Tonne (Griffweite: von dort erreicht man beide, wie vorher am selben Punkt – test/k3-fund.cjs F3), sonst irgendwo neben der Tür
+    ei = lambda k, hs=set(t['haeuser']): k['haus'] in hs
+    q = LG.stelle((t['x'], t['y']), 'sperrmuell', 'S' + t['haus'], gruppe=t['haus'], hoechstens=1.4, eigen=ei) or LG.stelle((t['x'], t['y']), 'sperrmuell', 'S' + t['haus'], gruppe=t['haus'], hoechstens=5.0, eigen=ei) \
+        or LG.stelle((t['x'], t['y']), 'sperrmuell', 'S' + t['haus'], gruppe=t['haus'], hoechstens=5.0, eigen=ei, fremd=45.0) \
+        or LG.stelle(t['tuer'], 'sperrmuell', 'S' + t['haus'], gruppe=t['haus'], eigen=ei) or LG.stelle((t['x'], t['y']), 'sperrmuell', 'S' + t['haus'], gruppe=t['haus'], eigen=ei, fremd=45.0)
+    # D8 (WH55): am eigenen Haus, oder ≤ 5 m von der Tonne, oder ≤ 15 m von der Haustür – sonst stellt das Haus keinen Sperrmüll raus (kein_sp), statt ihn weit weg zu stellen
+    if q and q['wo'] == 'fremd' and math.dist((q['x'], q['y']), (t['x'], t['y'])) > 5 and math.dist((q['x'], q['y']), t['tuer']) > 15: q = None; t['kein_sp'] = 1
+    if q: t['sp'] = [q['x'], q['y']]; t['spr'] = q['r']; LG.belege(q['F'], 'S' + t['haus'], t['haus'])
+    elif not t.get('kein_sp'): ohne_platz.append('S' + t['haus'])
 for c in container:
     c['tuer'] = [c['x'], c['y']]
-    q = LG.stelle(c['tuer'], 'container', c['id'])
+    q = LG.stelle(LG.ladentuer.get(c['laden']) or c['tuer'], 'container', c['id'], gruppe=c['id'], eigen=lambda k, l=c['laden']: l in k['laeden'])
     if q: c.update(x=q['x'], y=q['y'], r=q['r'], vor=q['vor']); LG.belege(q['F'], c['id'])
     else: ohne_platz.append(c['id'])
 fl = next(s for s in K['sonderflaechen'] if s['n'] == 'Flohmarkt')

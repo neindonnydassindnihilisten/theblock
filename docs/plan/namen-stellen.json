@@ -102,6 +102,27 @@
    "art": "Bedienungstext",
    "anzahl": 8,
    "paket": "U3a"
+  },
+  {
+   "datei": "tools/karte3/beutel_schicht.js",
+   "wo": "Beutel: Dinge, Waffen, Ware und Fundsachen als [Kennung]; Reiternamen Waffen/Währung/Sammlung/Stand (sachlich)",
+   "art": "Bedienungstext und Platzhalter",
+   "anzahl": 4,
+   "paket": "U3b"
+  },
+  {
+   "datei": "tools/karte3/beutel_schicht.js",
+   "wo": "Hörer: „[Hörer]“, „[Auftraggeber]“, „[Am Ziel steht eine Kontrolle]“; Meldungen „[Ein Telefon klingelt]“, „[Auftrag erledigt]“, „[Auftrag gescheitert: …]“, „[Test] …“",
+   "art": "Spruch/Meldung (Platzhalter)",
+   "anzahl": 7,
+   "paket": "U3b"
+  },
+  {
+   "datei": "src/k3/beutel.js",
+   "wo": "ziel(): Zielnamen „[Auftrag: abholen]“, „[Auftrag: abgeben]“",
+   "art": "Platzhalter",
+   "anzahl": 2,
+   "paket": "U3b"
   }
  ]
 }

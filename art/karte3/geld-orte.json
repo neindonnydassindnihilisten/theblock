@@ -11,14 +11,19 @@
    "eigene": false,
    "schalter": false,
    "haus": "G900197",
-   "x": 1414.51,
-   "y": 1413.84,
+   "x": 1415.45,
+   "y": 1414.17,
    "tuer": [
     1411.03,
     1412.28
    ],
    "viertel": "Bahnhofsviertel",
-   "strasse": "Nordost-Chaussee"
+   "strasse": "Nordost-Chaussee",
+   "vor": [
+    1415.18,
+    1414.97
+   ],
+   "r": -1.2411
   },
   {
    "id": "GA-L034",
@@ -28,14 +33,19 @@
    "eigene": true,
    "schalter": true,
    "haus": "G900201",
-   "x": 1536.15,
-   "y": 1343.76,
+   "x": 1536.41,
+   "y": 1343.06,
    "tuer": [
     1534.41,
     1347.41
    ],
    "viertel": "Bahnhofsviertel",
-   "strasse": "Nordost-Chaussee"
+   "strasse": "Nordost-Chaussee",
+   "vor": [
+    1537.21,
+    1343.35
+   ],
+   "r": -2.7851
   },
   {
    "id": "GA-L035",
@@ -45,14 +55,19 @@
    "eigene": true,
    "schalter": true,
    "haus": "G2555",
-   "x": 1258.47,
-   "y": 1684.25,
+   "x": 1259.47,
+   "y": 1684.13,
    "tuer": [
     1251.68,
     1684.7
    ],
    "viertel": "Altstadt",
-   "strasse": "Osttorstraße"
+   "strasse": "Osttorstraße",
+   "vor": [
+    1259.57,
+    1684.98
+   ],
+   "r": 1.4543
   },
   {
    "id": "GA-L305",
@@ -62,14 +77,19 @@
    "eigene": false,
    "schalter": false,
    "haus": "G900215",
-   "x": 1566.03,
-   "y": 1263.5,
+   "x": 1566.38,
+   "y": 1262.57,
    "tuer": [
     1564.37,
     1266.99
    ],
    "viertel": "Bahnhofsviertel",
-   "strasse": "Bahnhofsviertel, Nebenstraße 10"
+   "strasse": "Bahnhofsviertel, Nebenstraße 10",
+   "vor": [
+    1567.17,
+    1262.86
+   ],
+   "r": -2.7847
   },
   {
    "id": "GA-L358",
@@ -86,7 +106,12 @@
     320.0
    ],
    "viertel": "Platte Ost",
-   "strasse": null
+   "strasse": null,
+   "vor": [
+    1277.55,
+    322.62
+   ],
+   "r": 3.1416
   },
   {
    "id": "GA-L359",
@@ -103,7 +128,12 @@
     340.57
    ],
    "viertel": "Platte West",
-   "strasse": null
+   "strasse": null,
+   "vor": [
+    925.55,
+    341.36
+   ],
+   "r": 1.4145
   },
   {
    "id": "GA-L360",
@@ -113,14 +143,19 @@
    "eigene": false,
    "schalter": false,
    "haus": "G291",
-   "x": 1110.81,
-   "y": 1731.39,
+   "x": 1106.88,
+   "y": 1711.27,
    "tuer": [
     1104.84,
     1724.97
    ],
    "viertel": "Altstadt",
-   "strasse": "Altstadt, Nebenstraße 30 (Fußgängerzone)"
+   "strasse": "Altstadt, Nebenstraße 30 (Fußgängerzone)",
+   "vor": [
+    1106.78,
+    1710.42
+   ],
+   "r": -1.6893
   },
   {
    "id": "GA-L361",
@@ -130,14 +165,19 @@
    "eigene": false,
    "schalter": false,
    "haus": "G329",
-   "x": 1179.39,
-   "y": 1656.42,
+   "x": 1184.1,
+   "y": 1644.31,
    "tuer": [
     1183.17,
     1656.38
    ],
    "viertel": "Altstadt",
-   "strasse": "Altstadt, Nebenstraße 66 (Fußgängerzone)"
+   "strasse": "Altstadt, Nebenstraße 66 (Fußgängerzone)",
+   "vor": [
+    1184.17,
+    1643.46
+   ],
+   "r": -1.4868
   },
   {
    "id": "GA-L362",
@@ -147,14 +187,19 @@
    "eigene": false,
    "schalter": false,
    "haus": "G2458",
-   "x": 1155.92,
-   "y": 1751.79,
+   "x": 1168.63,
+   "y": 1757.36,
    "tuer": [
     1156.05,
     1756.76
    ],
    "viertel": "Altstadt",
-   "strasse": "Hafentorstraße (Fußgängerzone)"
+   "strasse": "Hafentorstraße (Fußgängerzone)",
+   "vor": [
+    1169.48,
+    1757.39
+   ],
+   "r": 0.041
   },
   {
    "id": "GA-L363",
@@ -164,14 +209,19 @@
    "eigene": false,
    "schalter": false,
    "haus": "G1916",
-   "x": 1039.78,
-   "y": 1691.5,
+   "x": 1041.27,
+   "y": 1691.69,
    "tuer": [
     1041.53,
     1700.66
    ],
    "viertel": "Altstadt",
-   "strasse": "Altstadt, Nebenstraße 6"
+   "strasse": "Altstadt, Nebenstraße 6",
+   "vor": [
+    1041.37,
+    1690.84
+   ],
+   "r": -1.4457
   },
   {
    "id": "GA-L364",
@@ -181,14 +231,19 @@
    "eigene": false,
    "schalter": false,
    "haus": "G2466",
-   "x": 1152.89,
-   "y": 1824.49,
+   "x": 1152.83,
+   "y": 1825.99,
    "tuer": [
     1162.74,
     1826.47
    ],
    "viertel": "Altstadt",
-   "strasse": "Altstadt, Nebenstraße 3"
+   "strasse": "Altstadt, Nebenstraße 3",
+   "vor": [
+    1151.98,
+    1825.95
+   ],
+   "r": -3.0998
   },
   {
    "id": "GA-L365",
@@ -198,14 +253,19 @@
    "eigene": false,
    "schalter": false,
    "haus": "G376",
-   "x": 1176.26,
-   "y": 1563.08,
+   "x": 1176.34,
+   "y": 1561.58,
    "tuer": [
     1184.05,
     1561.62
    ],
    "viertel": "Altstadt",
-   "strasse": "Altstadt, Nebenstraße 62"
+   "strasse": "Altstadt, Nebenstraße 62",
+   "vor": [
+    1175.49,
+    1561.54
+   ],
+   "r": -3.0908
   },
   {
    "id": "GA-L366",
@@ -215,14 +275,19 @@
    "eigene": false,
    "schalter": false,
    "haus": "G1096",
-   "x": 550.81,
-   "y": 770.11,
+   "x": 550.39,
+   "y": 769.49,
    "tuer": [
     553.4,
     773.27
    ],
    "viertel": "Nordvorstadt",
-   "strasse": "Nordwest-Chaussee"
+   "strasse": "Nordwest-Chaussee",
+   "vor": [
+    549.69,
+    769.97
+   ],
+   "r": 2.5409
   },
   {
    "id": "GA-L367",
@@ -233,13 +298,18 @@
    "schalter": true,
    "haus": "G529",
    "x": 1186.66,
-   "y": 809.54,
+   "y": 808.54,
    "tuer": [
     1187.0,
     815.93
    ],
    "viertel": "Nordvorstadt",
-   "strasse": "Nordvorstadt, Nebenstraße 34"
+   "strasse": "Nordvorstadt, Nebenstraße 34",
+   "vor": [
+    1185.81,
+    808.54
+   ],
+   "r": 3.1416
   },
   {
    "id": "GA-L368",
@@ -249,14 +319,19 @@
    "eigene": true,
    "schalter": true,
    "haus": "G2832",
-   "x": 1780.97,
-   "y": 870.66,
+   "x": 1781.44,
+   "y": 870.08,
    "tuer": [
     1778.11,
     873.7
    ],
    "viertel": "Nordvorstadt",
-   "strasse": "Nordvorstadt, Nebenstraße 42"
+   "strasse": "Nordvorstadt, Nebenstraße 42",
+   "vor": [
+    1782.11,
+    870.61
+   ],
+   "r": -2.4658
   },
   {
    "id": "GA-L369",
@@ -266,14 +341,19 @@
    "eigene": false,
    "schalter": false,
    "haus": "G665",
-   "x": 201.98,
+   "x": 202.73,
    "y": 1038.6,
    "tuer": [
     197.75,
     1038.25
    ],
    "viertel": "Nordvorstadt",
-   "strasse": "Nordstraße"
+   "strasse": "Nordstraße",
+   "vor": [
+    202.73,
+    1039.45
+   ],
+   "r": -1.5708
   },
   {
    "id": "GA-L370",
@@ -283,14 +363,19 @@
    "eigene": true,
    "schalter": true,
    "haus": "G455",
-   "x": 1500.25,
-   "y": 1029.97,
+   "x": 1500.99,
+   "y": 1029.84,
    "tuer": [
     1496.24,
     1030.31
    ],
    "viertel": "Nordvorstadt",
-   "strasse": "Nordvorstadt, Nebenstraße 40"
+   "strasse": "Nordvorstadt, Nebenstraße 40",
+   "vor": [
+    1501.14,
+    1030.68
+   ],
+   "r": -1.7394
   },
   {
    "id": "GA-L371",
@@ -300,14 +385,19 @@
    "eigene": true,
    "schalter": true,
    "haus": "G1036",
-   "x": 871.88,
+   "x": 870.88,
    "y": 569.65,
    "tuer": [
     875.65,
     570.0
    ],
    "viertel": "Nordvorstadt",
-   "strasse": "Plattenstraße"
+   "strasse": "Plattenstraße",
+   "vor": [
+    870.88,
+    568.8
+   ],
+   "r": 1.5708
   },
   {
    "id": "GA-L372",
@@ -317,14 +407,19 @@
    "eigene": false,
    "schalter": false,
    "haus": "G1454",
-   "x": 619.7,
-   "y": 904.86,
+   "x": 619.28,
+   "y": 904.24,
    "tuer": [
     621.63,
     908.28
    ],
    "viertel": "Nordvorstadt",
-   "strasse": "Nordvorstadt, Nebenstraße 23"
+   "strasse": "Nordvorstadt, Nebenstraße 23",
+   "vor": [
+    619.98,
+    903.76
+   ],
+   "r": 2.5412
   },
   {
    "id": "GA-L373",
@@ -334,14 +429,19 @@
    "eigene": true,
    "schalter": true,
    "haus": "G581",
-   "x": 1698.97,
+   "x": 1698.22,
    "y": 569.65,
    "tuer": [
     1703.02,
     570.0
    ],
    "viertel": "Nordvorstadt",
-   "strasse": "Plattenstraße"
+   "strasse": "Plattenstraße",
+   "vor": [
+    1698.22,
+    568.8
+   ],
+   "r": 1.5708
   },
   {
    "id": "GA-L374",
@@ -351,14 +451,19 @@
    "eigene": true,
    "schalter": true,
    "haus": "G1436",
-   "x": 473.51,
-   "y": 691.39,
+   "x": 473.94,
+   "y": 692.01,
    "tuer": [
     470.88,
     688.17
    ],
    "viertel": "Nordvorstadt",
-   "strasse": "Nordwest-Chaussee"
+   "strasse": "Nordwest-Chaussee",
+   "vor": [
+    474.64,
+    691.53
+   ],
+   "r": -0.601
   },
   {
    "id": "GA-L375",
@@ -369,13 +474,18 @@
    "schalter": false,
    "haus": "G542",
    "x": 1186.65,
-   "y": 654.84,
+   "y": 654.09,
    "tuer": [
     1187.0,
     659.04
    ],
    "viertel": "Nordvorstadt",
-   "strasse": "Magistrale"
+   "strasse": "Magistrale",
+   "vor": [
+    1185.8,
+    654.09
+   ],
+   "r": 3.1416
   },
   {
    "id": "GA-L376",
@@ -385,14 +495,19 @@
    "eigene": true,
    "schalter": true,
    "haus": "G1638",
-   "x": 1012.62,
+   "x": 1021.37,
    "y": 1038.6,
    "tuer": [
     1016.52,
     1038.25
    ],
    "viertel": "Nordvorstadt",
-   "strasse": "Nordstraße"
+   "strasse": "Nordstraße",
+   "vor": [
+    1021.37,
+    1039.45
+   ],
+   "r": 1.5708
   },
   {
    "id": "GA-L377",
@@ -402,14 +517,19 @@
    "eigene": true,
    "schalter": true,
    "haus": "G1230",
-   "x": 373.89,
+   "x": 374.89,
    "y": 1038.59,
    "tuer": [
     370.1,
     1038.25
    ],
    "viertel": "Nordvorstadt",
-   "strasse": "Nordvorstadt, Nebenstraße 4"
+   "strasse": "Nordvorstadt, Nebenstraße 4",
+   "vor": [
+    374.89,
+    1039.44
+   ],
+   "r": -1.5708
   },
   {
    "id": "GA-L378",
@@ -419,14 +539,19 @@
    "eigene": false,
    "schalter": false,
    "haus": "G648",
-   "x": 84.69,
+   "x": 85.44,
    "y": 1038.59,
    "tuer": [
     80.58,
     1038.25
    ],
    "viertel": "Nordvorstadt",
-   "strasse": "Nordvorstadt, Nebenstraße 13"
+   "strasse": "Nordvorstadt, Nebenstraße 13",
+   "vor": [
+    85.44,
+    1039.44
+   ],
+   "r": -1.5708
   },
   {
    "id": "GA-L379",
@@ -436,14 +561,19 @@
    "eigene": true,
    "schalter": true,
    "haus": "G563",
-   "x": 1331.0,
+   "x": 1330.25,
    "y": 569.66,
    "tuer": [
     1335.2,
     570.0
    ],
    "viertel": "Nordvorstadt",
-   "strasse": "Nordvorstadt, Nebenstraße 62"
+   "strasse": "Nordvorstadt, Nebenstraße 62",
+   "vor": [
+    1330.25,
+    568.81
+   ],
+   "r": 1.5708
   },
   {
    "id": "GA-L380",
@@ -454,13 +584,18 @@
    "schalter": true,
    "haus": "G3230",
    "x": 1943.6,
-   "y": 1710.1,
+   "y": 1710.85,
    "tuer": [
     1943.25,
     1706.1
    ],
    "viertel": "Ostvorstadt",
-   "strasse": "Ostvorstadt Nord-Süd"
+   "strasse": "Ostvorstadt Nord-Süd",
+   "vor": [
+    1944.45,
+    1710.85
+   ],
+   "r": 0.0
   },
   {
    "id": "GA-L381",
@@ -471,13 +606,18 @@
    "schalter": false,
    "haus": "G3198",
    "x": 1943.6,
-   "y": 1364.51,
+   "y": 1363.76,
    "tuer": [
     1943.25,
     1368.5
    ],
    "viertel": "Ostvorstadt",
-   "strasse": "Ostvorstadt Nord-Süd"
+   "strasse": "Ostvorstadt Nord-Süd",
+   "vor": [
+    1944.45,
+    1363.76
+   ],
+   "r": 3.1416
   },
   {
    "id": "GA-L382",
@@ -488,13 +628,18 @@
    "schalter": true,
    "haus": "G2950",
    "x": 1839.21,
-   "y": 1965.69,
+   "y": 1966.44,
    "tuer": [
     1839.55,
     1961.72
    ],
    "viertel": "Ostvorstadt",
-   "strasse": "Ostvorstadt, Nebenstraße 6"
+   "strasse": "Ostvorstadt, Nebenstraße 6",
+   "vor": [
+    1838.36,
+    1966.44
+   ],
+   "r": 0.0
   },
   {
    "id": "GA-L383",
@@ -505,13 +650,18 @@
    "schalter": true,
    "haus": "G2265",
    "x": 1724.65,
-   "y": 1541.96,
+   "y": 1541.21,
    "tuer": [
     1725.0,
     1545.97
    ],
    "viertel": "Ostvorstadt",
-   "strasse": "Wallring"
+   "strasse": "Wallring",
+   "vor": [
+    1723.8,
+    1541.21
+   ],
+   "r": 3.1416
   },
   {
    "id": "GA-L384",
@@ -522,13 +672,18 @@
    "schalter": false,
    "haus": "G2929",
    "x": 1956.4,
-   "y": 1866.64,
+   "y": 1865.89,
    "tuer": [
     1956.75,
     1870.77
    ],
    "viertel": "Ostvorstadt",
-   "strasse": "Ostvorstadt Nord-Süd"
+   "strasse": "Ostvorstadt Nord-Süd",
+   "vor": [
+    1955.55,
+    1865.89
+   ],
+   "r": 3.1416
   },
   {
    "id": "GA-L385",
@@ -539,13 +694,18 @@
    "schalter": true,
    "haus": "G3087",
    "x": 1943.6,
-   "y": 1251.8,
+   "y": 1252.8,
    "tuer": [
     1943.25,
     1247.92
    ],
    "viertel": "Ostvorstadt",
-   "strasse": "Ostvorstadt Nord-Süd"
+   "strasse": "Ostvorstadt Nord-Süd",
+   "vor": [
+    1944.45,
+    1252.8
+   ],
+   "r": 0.0
   },
   {
    "id": "GA-L386",
@@ -555,14 +715,19 @@
    "eigene": true,
    "schalter": true,
    "haus": "G1575",
-   "x": 343.98,
-   "y": 1612.62,
+   "x": 343.9,
+   "y": 1613.62,
    "tuer": [
     344.63,
     1608.84
    ],
    "viertel": "Hafenvorstadt mit der Meile",
-   "strasse": "Hafenvorstadt mit der Meile, Nebenstraße 8"
+   "strasse": "Hafenvorstadt mit der Meile, Nebenstraße 8",
+   "vor": [
+    343.05,
+    1613.55
+   ],
+   "r": 0.0816
   },
   {
    "id": "GA-L387",
@@ -572,14 +737,19 @@
    "eigene": false,
    "schalter": false,
    "haus": "G1595",
-   "x": 639.76,
-   "y": 1609.54,
+   "x": 640.5,
+   "y": 1609.65,
    "tuer": [
     635.74,
     1608.55
    ],
    "viertel": "Hafenvorstadt mit der Meile",
-   "strasse": "Hafenvorstadt mit der Meile, Nebenstraße 19"
+   "strasse": "Hafenvorstadt mit der Meile, Nebenstraße 19",
+   "vor": [
+    640.37,
+    1610.49
+   ],
+   "r": -1.4126
   },
   {
    "id": "GA-L388",
@@ -589,14 +759,19 @@
    "eigene": true,
    "schalter": true,
    "haus": "G1568",
-   "x": 91.16,
-   "y": 1587.86,
+   "x": 90.16,
+   "y": 1587.84,
    "tuer": [
     95.14,
     1588.25
    ],
    "viertel": "Hafenvorstadt mit der Meile",
-   "strasse": "Hafenvorstadt mit der Meile, Nebenstraße 15"
+   "strasse": "Hafenvorstadt mit der Meile, Nebenstraße 15",
+   "vor": [
+    90.18,
+    1586.99
+   ],
+   "r": 1.5841
   },
   {
    "id": "GA-L389",
@@ -613,7 +788,12 @@
     320.0
    ],
    "viertel": "Platte Ost",
-   "strasse": null
+   "strasse": null,
+   "vor": [
+    1277.55,
+    317.37
+   ],
+   "r": 3.1416
   },
   {
    "id": "GA-L390",
@@ -623,14 +803,19 @@
    "eigene": false,
    "schalter": false,
    "haus": "G2451",
-   "x": 1139.44,
-   "y": 1881.41,
+   "x": 1139.49,
+   "y": 1882.66,
    "tuer": [
     1131.72,
     1883.49
    ],
    "viertel": "Altstadt",
-   "strasse": "Altstadt, Nebenstraße 39"
+   "strasse": "Altstadt, Nebenstraße 39",
+   "vor": [
+    1140.34,
+    1882.62
+   ],
+   "r": 3.1018
   },
   {
    "id": "GA-L391",
@@ -640,14 +825,19 @@
    "eigene": false,
    "schalter": false,
    "haus": "G2569",
-   "x": 1358.95,
-   "y": 1666.34,
+   "x": 1358.33,
+   "y": 1666.75,
    "tuer": [
     1362.06,
     1663.85
    ],
    "viertel": "Altstadt",
-   "strasse": "Osttorstraße"
+   "strasse": "Osttorstraße",
+   "vor": [
+    1358.8,
+    1667.46
+   ],
+   "r": 0.9827
   },
   {
    "id": "GA-L392",
@@ -657,14 +847,19 @@
    "eigene": false,
    "schalter": false,
    "haus": "G1456",
-   "x": 591.99,
-   "y": 864.38,
+   "x": 592.42,
+   "y": 864.99,
    "tuer": [
     589.45,
     861.28
    ],
    "viertel": "Nordvorstadt",
-   "strasse": "Nordwest-Chaussee"
+   "strasse": "Nordwest-Chaussee",
+   "vor": [
+    593.12,
+    864.51
+   ],
+   "r": -0.6006
   },
   {
    "id": "GA-L393",
@@ -675,13 +870,18 @@
    "schalter": false,
    "haus": "G525",
    "x": 1186.65,
-   "y": 737.28,
+   "y": 736.28,
    "tuer": [
     1187.0,
     741.11
    ],
    "viertel": "Nordvorstadt",
-   "strasse": "Magistrale"
+   "strasse": "Magistrale",
+   "vor": [
+    1185.8,
+    736.28
+   ],
+   "r": 3.1416
   },
   {
    "id": "GA-L394",
@@ -691,14 +891,19 @@
    "eigene": false,
    "schalter": false,
    "haus": "G672",
-   "x": 284.76,
+   "x": 283.76,
    "y": 1038.6,
    "tuer": [
     288.47,
     1038.25
    ],
    "viertel": "Nordvorstadt",
-   "strasse": "Nordstraße"
+   "strasse": "Nordstraße",
+   "vor": [
+    283.76,
+    1039.45
+   ],
+   "r": 1.5708
   },
   {
    "id": "GA-L395",
@@ -708,14 +913,19 @@
    "eigene": false,
    "schalter": false,
    "haus": "G595",
-   "x": 1796.78,
+   "x": 1797.53,
    "y": 569.65,
    "tuer": [
     1792.75,
     570.0
    ],
    "viertel": "Nordvorstadt",
-   "strasse": "Plattenstraße"
+   "strasse": "Plattenstraße",
+   "vor": [
+    1797.53,
+    568.8
+   ],
+   "r": -1.5708
   },
   {
    "id": "GA-L396",
@@ -725,14 +935,19 @@
    "eigene": false,
    "schalter": false,
    "haus": "G474",
-   "x": 1339.07,
+   "x": 1340.07,
    "y": 1038.6,
    "tuer": [
     1335.28,
     1038.25
    ],
    "viertel": "Nordvorstadt",
-   "strasse": "Nordstraße"
+   "strasse": "Nordstraße",
+   "vor": [
+    1340.07,
+    1039.45
+   ],
+   "r": -1.5708
   },
   {
    "id": "GA-L397",
@@ -742,14 +957,19 @@
    "eigene": false,
    "schalter": false,
    "haus": "G3233",
-   "x": 1912.94,
+   "x": 1903.94,
    "y": 1659.66,
    "tuer": [
     1908.75,
     1660.0
    ],
    "viertel": "Ostvorstadt",
-   "strasse": "Ostvorstadt, Nebenstraße 9"
+   "strasse": "Ostvorstadt, Nebenstraße 9",
+   "vor": [
+    1903.94,
+    1658.81
+   ],
+   "r": -1.5708
   },
   {
    "id": "GA-L398",
@@ -759,14 +979,19 @@
    "eigene": false,
    "schalter": false,
    "haus": "G3102",
-   "x": 1967.56,
+   "x": 1966.81,
    "y": 1307.49,
    "tuer": [
     1974.25,
     1307.15
    ],
    "viertel": "Ostvorstadt",
-   "strasse": "Ostvorstadt, Nebenstraße 15"
+   "strasse": "Ostvorstadt, Nebenstraße 15",
+   "vor": [
+    1966.81,
+    1308.34
+   ],
+   "r": 1.5708
   },
   {
    "id": "GA-L399",
@@ -776,14 +1001,19 @@
    "eigene": false,
    "schalter": false,
    "haus": "G1571",
-   "x": 412.7,
-   "y": 1610.74,
+   "x": 412.73,
+   "y": 1609.99,
    "tuer": [
     412.19,
     1614.67
    ],
    "viertel": "Hafenvorstadt mit der Meile",
-   "strasse": "Hafenvorstadt mit der Meile, Nebenstraße 1"
+   "strasse": "Hafenvorstadt mit der Meile, Nebenstraße 1",
+   "vor": [
+    413.58,
+    1610.03
+   ],
+   "r": -3.0972
   },
   {
    "id": "GA-L462",
@@ -800,7 +1030,12 @@
     340.57
    ],
    "viertel": "Platte West",
-   "strasse": null
+   "strasse": null,
+   "vor": [
+    920.37,
+    342.18
+   ],
+   "r": 1.4145
   }
  ],
  "ohne_platz": [],

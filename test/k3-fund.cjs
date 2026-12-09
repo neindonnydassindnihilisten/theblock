@@ -59,6 +59,8 @@ const bar = g => ({ s: g.stand('sp:bar').s, w: g.stand('sp:bar').w });
 const bis = (W, tag, std = 0, min = 0) => { const z = tag * TAG + std * 3600 + min * 60; if (z > W.uhr.t) W.laufe(z - W.uhr.t); };
 const minuten = (W, n) => W.laufe(n * 60);
 const an = (W, x, y) => { W.spieler = { x, y, blick: 0 }; };
+// Paket H1d (Lauf H 10, 09.12.2026, Okay „Okay, H1d vor H2a Rest“): Sperrmüll steht an seinem eigenen Platz `sp` neben der Tonne, nicht mehr auf ihr – die Figur stellt sich für den Sperrmüll an sp
+const SP = t => t.sp || [t.x, t.y], nah14 = t => Math.hypot(SP(t)[0] - t.x, SP(t)[1] - t.y) <= 1.4;
 const vor = (W, l0, d = 1) => { const l = WD.laeden.find(x => x.id === l0.id) || l0, t = l.tuer || [l.x, l.y], dx = t[0] - l.x, dy = t[1] - l.y, n = Math.hypot(dx, dy) || 1, u = l.tuer ? [dx / n, dy / n] : [1, 0]; an(W, t[0] + u[0] * d, t[1] + u[1] * d); };
 const erwarte = (f, name, r, soll) => { if (soll === true ? !(r && r.ok) : (!r || r.ok || r.grund !== soll)) f.push(name + ': ' + JSON.stringify(r) + ' statt ' + (soll === true ? 'ok' : soll)); };
 const SAAT = 1;
@@ -87,7 +89,16 @@ const ankauf = w => Math.floor(w * SOLL.ankauf / SOLL.ankauf_rund_pf) * SOLL.ank
   if (con.length !== WD.laeden.filter(l => SOLL.container_arten.includes(l.art)).length) f.push('Container ' + con.length + ' statt ' + WD.laeden.filter(l => SOLL.container_arten.includes(l.art)).length);
   if (con.some(c => c.s !== 'einfach')) f.push('Container mit Schicht eines Hauses');
   if (new Set(D0.map(d => d.id)).size !== D0.length) f.push('Dinge mit gleicher Kennung');
-  { let ab = 0; for (const t of ton) { const i = GW.tueren[t.haus], p = i == null ? null : GW.punkte[i]; if (!p || Math.hypot(p[0] - t.x, p[1] - t.y) > 0.11) ab++; } if (ab) f.push(ab + ' Tonnen nicht an einer Haustür'); }
+  // Paket H1d (Lauf H 10, 09.12.2026, Auftrag 2026-12-09-1348-h1d, Okay „Okay, H1d vor H2a Rest“): die Tonne steht nicht mehr IN der Haustür, sondern daneben an der Wand
+  // (Regeln D1–D6 in test/k3-dinge-frei.cjs). Hier: t.tuer ist die Haustür des Hauses (wie vorher x/y), die Tonne höchstens 35 m davon (Hofseite bei schmalem Gehweg) und nicht auf dem Türpunkt.
+  { let ab = 0, weit = 0, drauf = 0; for (const t of FD.tonnen) { const i = GW.tueren[t.haus], p = i == null ? null : GW.punkte[i]; const q = t.tuer || [t.x, t.y]; if (!p || Math.hypot(p[0] - q[0], p[1] - q[1]) > 0.11) ab++; else { const d = Math.hypot(p[0] - t.x, p[1] - t.y); if (d > 35) weit++; if (d < 0.5) drauf++; } }
+    // Zugehörigkeit (zweiter Prüfer H1d, Befund 11): die Tonne steht an einer Wand (≤ 0,7 m) eines Körpers ihres Hauses, sonst höchstens an einem fremden Haus ohne Laden (höchstens 2 %; Einzelheiten test/k3-dinge-frei.cjs D7)
+    { const HK = lies('art/karte3/stadt-haeuser/haeuser.json').koerper.filter(k => k.p && k.k && k.teil !== 'og' && k.teil !== 'oberlicht'), ds = (q, A, B) => { const dx = B[0] - A[0], dy = B[1] - A[1], L = dx * dx + dy * dy || 1e-9, u = Math.max(0, Math.min(1, ((q[0] - A[0]) * dx + (q[1] - A[1]) * dy) / L)); return Math.hypot(q[0] - A[0] - u * dx, q[1] - A[1] - u * dy); };
+      const anW = (t, ks) => ks.some(k => k.p.some((p, i) => ds([t.x, t.y], p, k.p[(i + 1) % k.p.length]) <= 0.7)); let fremd = 0, laden = 0;
+      for (const t of FD.tonnen) { const hs = new Set(t.haeuser || [t.haus]); const nah = HK.filter(k => k.p.some(p => Math.abs(p[0] - t.x) < 60 && Math.abs(p[1] - t.y) < 60));
+        if (!anW(t, nah.filter(k => hs.has(k.haus)))) { fremd++; if (anW(t, nah.filter(k => (k.laeden || []).length || k.laden))) laden++; } }
+      if (laden) f.push(laden + ' Tonnen an einem fremden Laden'); if (fremd > FD.tonnen.length * 0.02) f.push(fremd + ' Tonnen nicht am eigenen Haus (> 2 %)'); }
+    if (ab) f.push(ab + ' Tonnen ohne die Haustür ihres Hauses'); if (weit) f.push(weit + ' Tonnen weiter als 35 m von der Haustür'); if (drauf) f.push(drauf + ' Tonnen auf dem Türpunkt (H1d)'); }
   { const A = ton.concat(con); let n = 0; for (const a of A) for (const b of A) if (a !== b && Math.hypot(a.x - b.x, a.y - b.y) < 0.05) n++; if (n) f.push(n + ' Dinge am selben Punkt'); }
   // Inhalt: fest, hängt an Saat und Tag – an einem Ding, das etwas enthält (Befund 17: der alte Fall prüfte eine leere Tonne)
   { const t = FD.tonnen.find(x => FU.inhalt(5, 3, x).stuecke.some(q => q.art === 'kram')); if (!t) f.push('Fall leer: Tonne mit Kram'); else if (JSON.stringify(FU.inhalt(5, 3, t)) !== JSON.stringify(FU.inhalt(5, 3, t))) f.push('Inhalt nicht fest');
@@ -156,7 +167,7 @@ const ankauf = w => Math.floor(w * SOLL.ankauf / SOLL.ankauf_rund_pf) * SOLL.ank
       const T2 = welt({ saat: SAAT, start }), ziel = d * TAG + z[0] * 60; if (ziel > T2.W.uhr.t) T2.W.laufe(ziel - T2.W.uhr.t); const ist = da(T2);
       if (z[1] ? (ist.size !== M.length || M.some(h => !ist.has(h))) : ist.size) f.push('Start ' + (start / 3600).toFixed(0) + ' h, ' + (z[0] / 60).toFixed(2) + ' h zum Termin: ' + ist.size + ' statt ' + (z[1] ? M.length : 0));
       if (z[1]) for (const h of [M.find(h => FD.tonnen.find(x => x.haus === h).s !== 'einfach'), M.find(h => FD.tonnen.find(x => x.haus === h).mix === 1)]) { if (!h) { f.push('Fall leer: Sperrmüll an Tag ' + d + ' ohne Platz der Schicht ≠ einfach oder nahe Mixtape'); continue; }
-        const q = T2.k.dinge().find(x => x.art === 'sperrmuell' && x.haus === h), t = FD.tonnen.find(x => x.haus === h); if (!q || q.s !== t.s || q.mix !== t.mix || q.b !== t.b || q.x !== t.x || q.y !== t.y) f.push('Sperrmüll-Felder ≠ Tonnenplatz: ' + JSON.stringify(q)); } }
+        const q = T2.k.dinge().find(x => x.art === 'sperrmuell' && x.haus === h), t = FD.tonnen.find(x => x.haus === h); if (!q || q.s !== t.s || q.mix !== t.mix || q.b !== t.b || q.x !== SP(t)[0] || q.y !== SP(t)[1]) f.push('Sperrmüll-Felder ≠ Tonnenplatz (Lage sp, H1d): ' + JSON.stringify(q)); } }
     beleg.push('Sperrmüll in der Welt vom Vorabend 16 Uhr bis 9 Uhr (Spielstart, anderer Starttag)'); }
   merke(T, 'F2');
   pruef('F2 Orte und Inhalt', !f.length, ton.length + ' Tonnen, ' + con.length + ' Container, ' + spe.length + ' Sperrmüll am Spielstart; ' + beleg.join('; ') + (f.length ? ' · FEHLER ' + f.slice(0, ZEIG).join(' · ') : ''));
@@ -212,17 +223,17 @@ const ankauf = w => Math.floor(w * SOLL.ankauf / SOLL.ankauf_rund_pf) * SOLL.ank
   // Sperrmüll mit mehreren Stücken und Tasche 1 (Regel überschrieben): ein Stück je Griff, der Rest bleibt; Sperrmüll vor Tonne an derselben Tür
   // Fassung 2: am Morgen des Termins (7 Uhr, vor der Abfuhr um 9); verkauft wird erst beim Öffnen des Trödlers – der Sperrmüll steht dann nicht mehr, darum Tasche 1 und Verkauf am Vorabend (16:30)
   { let d = terminTag(4, 'Altstadt'); while ((d - 1) % 7 === 6) d += SOLL.sperr_zyklus; const T = welt({ regeln: { tasche_max: 1 } }), TR = TROEDEL[0]; bis(T.W, d - 1, 16, 30);
-    const S = FU.sperrmuell(SAAT, d, FD.tonnen).map(h => FD.tonnen.find(t => t.haus === h)).find(t => FU.inhalt(SAAT, d, sperrDing(t.haus, d)).stuecke.length >= 2);
+    const S = FU.sperrmuell(SAAT, d, FD.tonnen).map(h => FD.tonnen.find(t => t.haus === h)).find(t => nah14(t) && FU.inhalt(SAAT, d, sperrDing(t.haus, d)).stuecke.length >= 2);
     if (!S || !TR) f.push('Fall leer: Sperrmüll mit 2 Stücken');
     else if ((d - 1) % 7 === 6) f.push('Fall leer: Vorabend ist Sonntag (Trödler zu)');
-    else { const sid = 'S' + S.haus + '_' + d, I = FU.inhalt(SAAT, d, sperrDing(S.haus, d)); an(T.W, S.x, S.y); const r1 = T.k.wuehle();
+    else { const sid = 'S' + S.haus + '_' + d, I = FU.inhalt(SAAT, d, sperrDing(S.haus, d)); an(T.W, SP(S)[0], SP(S)[1]); const r1 = T.k.wuehle();
       if (!r1 || !r1.ok || r1.ding !== sid || T.k.tasche.length !== 1 || WERT(T.k.tasche[0]) !== WERT(I.stuecke[0]) || T.k.tasche[0].art !== I.stuecke[0].art) f.push('Sperrmüll zuerst, erstes Stück: ' + JSON.stringify(r1) + ' statt ' + sid + ' mit ' + JSON.stringify(I.stuecke[0]));
       // Fassung 2 (Befund 19): bei voller Tasche nimmt er das nächste nehmbare Ding am Ort – hier die Tonne derselben Tür, wenn sie nichts oder nur Kleingeld hat; sonst „Tasche voll“
       const IT = FU.inhalt(SAAT, d - 1, FD.tonnen.find(t => t.haus === S.haus)), tonne_nehmbar = !IT.stuecke.length, rt = T.k.wuehle();
       if (tonne_nehmbar ? (!rt || !rt.ok || rt.ding !== 'T' + S.haus) : (!rt || rt.ok || rt.grund !== 'tasche_voll')) f.push('Tasche 1 voll (Tonne ' + (tonne_nehmbar ? 'nehmbar' : 'mit Stück') + '): ' + JSON.stringify(rt));
-      const L = T.w.laeden.get(TR.id); vor(T.W, L); T.k.verkaufe(TR.id); an(T.W, S.x, S.y); const r2 = T.k.wuehle(); if (!r2 || !r2.ok || r2.ding !== sid || WERT(T.k.tasche[0]) !== WERT(I.stuecke[1])) f.push('zweites Stück: ' + JSON.stringify(r2) + ' statt Wert ' + WERT(I.stuecke[1]));
-      for (let i = 2; i < I.stuecke.length; i++) { vor(T.W, L); T.k.verkaufe(TR.id); an(T.W, S.x, S.y); T.k.wuehle(); }
-      vor(T.W, L); T.k.verkaufe(TR.id); an(T.W, S.x, S.y); const r3 = T.k.wuehle(); if (tonne_nehmbar ? (!r3 || r3.ok || r3.grund !== 'leer') : (!r3 || !r3.ok || r3.ding !== 'T' + S.haus)) f.push('nach dem leeren Sperrmüll die Tonne: ' + JSON.stringify(r3)); beleg.push('Sperrmüll ' + sid + ' mit ' + I.stuecke.length + ' Stücken, Griff für Griff; danach die Tonne derselben Tür'); }
+      const L = T.w.laeden.get(TR.id); vor(T.W, L); T.k.verkaufe(TR.id); an(T.W, SP(S)[0], SP(S)[1]); const r2 = T.k.wuehle(); if (!r2 || !r2.ok || r2.ding !== sid || WERT(T.k.tasche[0]) !== WERT(I.stuecke[1])) f.push('zweites Stück: ' + JSON.stringify(r2) + ' statt Wert ' + WERT(I.stuecke[1]));
+      for (let i = 2; i < I.stuecke.length; i++) { vor(T.W, L); T.k.verkaufe(TR.id); an(T.W, SP(S)[0], SP(S)[1]); T.k.wuehle(); }
+      vor(T.W, L); T.k.verkaufe(TR.id); an(T.W, SP(S)[0], SP(S)[1]); const r3 = T.k.wuehle(); if (tonne_nehmbar ? (!r3 || r3.ok || r3.grund !== 'leer') : (!r3 || !r3.ok || r3.ding !== 'T' + S.haus)) f.push('nach dem leeren Sperrmüll die Tonne: ' + JSON.stringify(r3)); beleg.push('Sperrmüll ' + sid + ' mit ' + I.stuecke.length + ' Stücken, Griff für Griff; danach die Tonne derselben Tür'); }
     merke(T, 'F3 d'); }
   pruef('F3 Durchwühlen', !f.length, beleg.join('; ') + (f.length ? ' · FEHLER ' + f.slice(0, ZEIG).join(' · ') : ''));
 }
@@ -250,7 +261,7 @@ const ankauf = w => Math.floor(w * SOLL.ankauf / SOLL.ankauf_rund_pf) * SOLL.ank
   // Sperrmüll: durchwühlt bleibt er leer, bis er um 9 Uhr abgefahren ist; nicht angefasst ist er am Morgen voll; nach 9 Uhr ist er weg, die Tonne derselben Tür bleibt
   { const d = terminTag(40, 'Nordvorstadt'), T = welt(), M = FU.sperrmuell(SAAT, d, FD.tonnen).map(h => FD.tonnen.find(t => t.haus === h));
     if (M.length < 2) f.push('Fall leer: Sperrmüll an Tag ' + d);
-    else { const s1 = M[0], sid = 'S' + s1.haus + '_' + d; bis(T.W, d - 1, 18); an(T.W, s1.x, s1.y); const r = T.k.wuehle(); if (!r || !r.ok || r.ding !== sid) f.push('Sperrmüll am Vorabend: ' + JSON.stringify(r));
+    else { const s1 = M.find(nah14) || M[0], sid = 'S' + s1.haus + '_' + d; bis(T.W, d - 1, 18); an(T.W, SP(s1)[0], SP(s1)[1]); const r = T.k.wuehle(); if (!r || !r.ok || r.ding !== sid) f.push('Sperrmüll am Vorabend: ' + JSON.stringify(r));
       bis(T.W, d, 8); if (T.k.dinge().filter(x => x.id === sid).length !== 1) f.push('8 Uhr: Sperrmüll nicht genau einmal da');
       const r1 = T.k.wuehle(sid); erwarte(f, '8 Uhr: durchwühlter Sperrmüll', r1, 'leer');
       bis(T.W, d, 9, 1); if (T.k.dinge().some(x => x.id === sid)) f.push('9:01 Uhr: Sperrmüll steht noch');
@@ -398,7 +409,7 @@ const ankauf = w => Math.floor(w * SOLL.ankauf / SOLL.ankauf_rund_pf) * SOLL.ank
     const tt = T.k.tasche.find(x => x.art === 'tontraeger'), kr = T.k.tasche.find(x => x.art === 'kram'), s0 = T.W.pruefsumme(); tt.nr = tt.nr === 1 ? 2 : 1; if (T.W.pruefsumme() === s0) f.push('V11 Nummer des Tonträgers nicht in der Prüfsumme');
     T.W.pruefsumme(); const s1 = T.W.pruefsumme(); kr.sorte = kr.sorte === 1 ? 2 : 1; if (T.W.pruefsumme() === s1) f.push('V11 Sorte des Krams nicht in der Prüfsumme'); });
   fall('V13 Sammlung zählt nur, was in die Tasche kommt', () => { let dd = 0, S = null; for (let x = 33; x < 400 && !S; x++) { const M = FU.sperrmuell(SAAT, x, FD.tonnen); for (const h of M) { const I = FU.inhalt(SAAT, x, sperrDing(h, x)); if (I.stuecke.length >= 2 && I.stuecke[I.stuecke.length - 1].art === 'tontraeger') { S = FD.tonnen.find(t => t.haus === h); dd = x; break; } } }
-    if (!S) return f.push('V13 Fall leer'); const T = welt({ regeln: { tasche_max: 1 } }); bis(T.W, dd, 7); an(T.W, S.x, S.y); T.k.wuehle('S' + S.haus + '_' + dd); if (T.k.sammlung.size) f.push('V13 Sammlung ' + T.k.sammlung.size + ' – der Tonträger liegt noch im Sperrmüll'); });
+    if (!S) return f.push('V13 Fall leer'); const T = welt({ regeln: { tasche_max: 1 } }); bis(T.W, dd, 7); an(T.W, SP(S)[0], SP(S)[1]); T.k.wuehle('S' + S.haus + '_' + dd); if (T.k.sammlung.size) f.push('V13 Sammlung ' + T.k.sammlung.size + ' – der Tonträger liegt noch im Sperrmüll'); });
   fall('V15 Verkauf überspringt, was der Topf nicht zahlen kann', () => { const T = welt(); bis(T.W, d, 9); const KK = K.slice(5, 12).map(t => [t, WERT(FU.inhalt(SAAT, d, t).stuecke[0])]).sort((a, b) => b[1] - a[1]);
     const teuer = KK[0], billig = KK.find(x => ankauf(x[1]) < ankauf(teuer[1])); if (!billig) return f.push('V15 Fall leer'); for (const [t] of [teuer, billig]) { an(T.W, t.x, t.y); T.k.wuehle(); }
     vor(T.W, TR); const pid = T.w.pool.id, p = st(T.g, pid); if (p > 0) T.g.vernichte(pid, p, 'entwickler'); T.g.schoepfe(pid, ankauf(billig[1]), 's', 'entwickler'); const b0 = bar(T.g).s, r = T.k.verkaufe(TR.id);
