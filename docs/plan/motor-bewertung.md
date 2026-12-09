@@ -31,6 +31,18 @@
 - **Grenze:** Die Menge der Zeichnungen wächst schnell (Handlungen × Phasen × Ansichten × Figuren). Mit Teilen (Kopf, Rumpf, Arme, Beine einzeln gezeichnet und je Phase neu gestellt) bleibt sie beherrschbar. Gleichbleibende Figuren über viele Phasen sind mit fal schwer und müssen geprüft werden.
 - **Folge für die Bewertung:** Die Animations-Grenze wird damit zur Stilentscheidung statt zum Technikproblem. Der Prototyp P zeigt den Ansatz für Schlag, Treffer und Schuss.
 
+## 2c. Ausbau-Idee: maßgeschneiderte Zeichnungen für komplexe Systeme (09.12., 01:09)
+„Dann könnte im Nahkampf sogar auf verschiedene Körperteile fokussiert werden … sofern es kein "Speicher" limit gibt“
+- **Möglich:** Trefferzonen (Kopf, Körper, Arme, Beine) mit eigener Phase je Zone und eigener Wirkung (benommen, hinkt, lässt Waffe fallen), Griffe und Konter mit eigenen Zeichnungen, Umgebungs-Angriffe (gegen Wand, Mülltonne, Autotür) als eigene Bildfolgen. Jede Zeichnung ist ein Bild, kein Rechenaufwand.
+- **Die Speichergrenzen (geschätzt, nicht gemessen):**
+| Grenze | Größenordnung | Was hilft |
+|---|---|---|
+| Dateigröße der Spieldatei | heute rund 40 MB mit allen Bildern. Eine Phase als WebP/PNG etwa 20–60 KB, also 1 000 Phasen etwa 20–60 MB mehr | Bilder als eigene Dateien neben der HTML (statt eingebettet), WebP |
+| Grafikspeicher | eine Phase mit 256 × 512 Bildpunkten belegt entpackt 0,5 MB, 1 000 Phasen also rund 500 MB. Der Mac teilt sich Haupt- und Grafikspeicher, das geht, ist aber spürbar | **Bildatlas** (viele Phasen auf einem Blatt), gepackte Texturen (KTX2/Basis), kleinere Auflösung für ferne Figuren |
+| Laden | alles beim Start zu laden dauert und kostet Speicher | **Nachladen**: nur die Phasen der Figuren in der Nähe und der gerade möglichen Handlungen; Rest bei Bedarf |
+| Zeichenarbeit | Handlungen × Phasen × Ansichten × Figurentypen wächst schnell | Figuren aus Teilen, gleiche Phasen für viele Typen, nur Besonderes maßgeschneidert |
+- **Fazit:** Ein hartes Limit gibt es nicht. Ab einigen hundert Phasen braucht es Atlas, Nachladen und Bilder außerhalb der HTML. Das sollte gleich so angelegt werden, statt später umgebaut. „Eine HTML-Datei je Bau“ (CLAUDE.md 1) wird dann zu „HTML plus Bildordner“. Das wäre eine Regeländerung und ist deine Entscheidung.
+
 ## 3. Vergleich mit einem Umzug
 | | Eigener Motor (weiter) | Godot 4 | Unity | Unreal 5 |
 |---|---|---|---|---|
