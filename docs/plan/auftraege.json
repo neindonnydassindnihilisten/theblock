@@ -40014,22 +40014,113 @@
     {
      "nr": 1,
      "text": "Prüfung H2 (HL-Regeln in test/k3-haeuser-innen.cjs bzw. eigener Datei) vor dem Bau geschrieben, Ausgangswert rot, Gegenproben rot",
-     "status": "offen",
-     "pruefung": []
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl-vorher.txt",
+       "enthaelt": [
+        "HL1 ROT"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl-gegenprobe.txt",
+       "enthaelt": [
+        "Gegenproben 6 von 6 rot"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
      "text": "Erzeuger baut Ladenräume je Ladenart, Prüfung über alle Läden grün (alle Körper gegen den alten Erzeuger im selben Lauf, LH13)",
-     "status": "offen",
-     "pruefung": []
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl-og.txt",
+       "enthaelt": [
+        "ALLES GRÜN"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl-lauf9.txt",
+       "enthaelt": [
+        "HL2 grün",
+        "HL5 grün"
+       ]
+      }
+     ],
+     "fehlt": "HL1 (rund 20 Ladentüren führen ins Treppenhaus), HL3/HL4 (schmale Läden), HL7 (28 Läden ohne Lager), Zeit-Höchstwert rot; voller Lauf aller Körper alt gegen neu im Kurzstand"
     },
     {
      "nr": 3,
      "text": "Einbau in der Schicht (Tresen als Körper sichtbar und fest), Weltprüfung, Sprungpunkt, zweiter Prüfer, Kurzstand",
-     "status": "offen",
-     "pruefung": []
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hlw-nachher.txt",
+       "enthaelt": [
+        "ALLES GRÜN",
+        "rc=0"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hlw-vorher.txt",
+       "enthaelt": [
+        "HLW1 ROT"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-h.md",
+       "enthaelt": [
+        "Lauf H 9"
+       ]
+      }
+     ],
+     "fehlt": "nur auf der Probe (Schalter MH_H2), nicht in der Hauptfassung, weil H2a noch nicht fertig ist; Befunde des zweiten Prüfers teils offen (Bauzettel)"
     }
-   ]
+   ],
+   "gelesen": {
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "nahtlos (Schaufenster als große Öffnung, Tresen, Lager, Hinterzimmer); **„richtige Stores“**",
+     "regel": "H2 geteilt in H2a (Räume, Tresen, Lager) und H2b (richtige Stores mit M1); woran fertig: alle Läden mit Tür begehbar"
+    },
+    "docs/plan/strang-lauf.md": {
+     "zitat": "die Hauptfassung `dist/der-block-spiel-raster-stadt.html` und die AKTUELL-Datei baut nur, wer gerade ein Paket fertig hat",
+     "regel": "H2a halbfertig: eigener Schalter MH_H2, Hauptfassung nicht neu gebaut"
+    },
+    "docs/plan/bauzettel-innen-ab.md": {
+     "zitat": "`I.stellflaechen(raum, zweck)` (Kasse, Tresor, stiller Alarm, Kunden, Personal, Auslage)",
+     "regel": "Plätze Kunde, Verkäufer, Kasse je Laden als Daten für H2b und Überfall"
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "den sich alle Filialen teilen (Studie R35)",
+     "regel": "Vorlage je Ladenart (WH40); je Marke noch offen (Befund 9)"
+    },
+    "docs/plan/bauzettel-raster.md": {
+     "zitat": "bei Körpern mit Laden die Achse am Türpunkt des Ladens, dazu eine Nachbarachse als Schaufenster",
+     "regel": "Schaufenster S bleiben Öffnungen nach dem gemalten Sockel (HL8 gegen das Soll)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "27 Befunde des zweiten Prüfers als Fehler behandelt, behoben oder als Rest im Bauzettel"
+    }
+   },
+   "vorab": {
+    "f1": "Ladenart aus art/karte3/wirtschaft.json (476 Läden, Feld art), dieselbe Datei liest das Spiel als D.k3w; Ladentüren aus soll.json (443 Kartenpunkte, 416 Achsen L) – gezählt, 448 Läden in 439 Körpern.",
+    "f2": "Annahmen im Bauzettel H2 (4 Punkte, geprüft); Schaufenster-Unterkante folgt dem gemalten Sockel (gemessen, Prüfregel daraufhin berichtigt, LH21).",
+    "f3": "Läden lagen in Zimmern zu 2,6 m (Ursache: Laden-EG wurde wie eine Wohnung geteilt) – im Erzeuger behoben, nicht im Modul geflickt.",
+    "f4": "test/k3-laeden-innen.cjs vor dem Modul, Ausgangswert rot (hl-vorher.txt); Welt k3-laden-welt.cjs Ausgangswert rot (hlw-vorher.txt); nach Befund 7 test/k3-laeden-og.cjs.",
+    "f5": "Sprungpunkte Test: Laden begehbar, Test: Kneipe innen – Tresen, Regal, Tische als Grauraum-Kästen; der Projektinhaber sieht sie mit der Hauptfassung, sobald H2a fertig ist.",
+    "f6": "Schalter MH_H2: ohne ihn bleibt das Spiel wie vor H2a; nicht angefasst: Karte, Generator, Motor, fahren.js, Bilder."
+   },
+   "pruefer": "Zweiter Prüfer 09.12., 12:2x: 27 Befunde (Bauzettel H2, Abschnitt Zweiter Prüfer H2a)"
   }
  ]
 }
