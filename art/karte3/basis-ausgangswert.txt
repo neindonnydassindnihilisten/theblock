@@ -1,0 +1,28 @@
+ERGEBNIS: 0 von 9 Prüfungen grün
+BA1: Kern fehlt: Cannot find module '/home/user/theblock/src/k3/basis.js'
+Require stack:
+- /home/user/theblock/test/k3-basis.cjs
+BA2: Kern fehlt: Cannot find module '/home/user/theblock/src/k3/basis.js'
+Require stack:
+- /home/user/theblock/test/k3-basis.cjs
+BA3: Kern fehlt: Cannot find module '/home/user/theblock/src/k3/basis.js'
+Require stack:
+- /home/user/theblock/test/k3-basis.cjs
+BA4: Kern fehlt: Cannot find module '/home/user/theblock/src/k3/basis.js'
+Require stack:
+- /home/user/theblock/test/k3-basis.cjs
+BA5: Kern fehlt: Cannot find module '/home/user/theblock/src/k3/basis.js'
+Require stack:
+- /home/user/theblock/test/k3-basis.cjs
+BA6: Kern fehlt: Cannot find module '/home/user/theblock/src/k3/basis.js'
+Require stack:
+- /home/user/theblock/test/k3-basis.cjs
+BA7: Kern fehlt: Cannot find module '/home/user/theblock/src/k3/basis.js'
+Require stack:
+- /home/user/theblock/test/k3-basis.cjs
+BA8: Kern fehlt: Cannot find module '/home/user/theblock/src/k3/basis.js'
+Require stack:
+- /home/user/theblock/test/k3-basis.cjs
+BA9: Kern fehlt: Cannot find module '/home/user/theblock/src/k3/basis.js'
+Require stack:
+- /home/user/theblock/test/k3-basis.cjs

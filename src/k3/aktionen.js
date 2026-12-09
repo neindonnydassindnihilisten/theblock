@@ -207,6 +207,17 @@
   h('ablegen', 'Kampf', 'Im Versteck ablegen', Q_IV, { paket: 'M1b', wo: 'unterschlupf', drin_ok: true, r: R('I', 'ablage_m'), frage: T => { const A = T.I.ablage_hier(); return A ? A.id : null; }, kern: 'inventar.js', aufruf: 'I.lege_ab(ding)', ev: [], folge: 'Ding liegt im Versteck (bleibt bei Festnahme)', tue: (T, z, a) => T.I.lege_ab(a) });
   h('holen', 'Kampf', 'Aus dem Versteck holen', Q_IV, { paket: 'M1b', wo: 'unterschlupf', drin_ok: true, r: R('I', 'ablage_m'), frage: T => { const A = T.I.ablage_hier(); return A ? A.id : null; }, kern: 'inventar.js', aufruf: 'I.hole(ding)', ev: [], folge: 'Ding wieder im Inventar', tue: (T, z, a) => T.I.hole(a) });
 
+  // MH-M K1 (Strang M, 09.12.2026, Auftrag 2026-12-09-1619-k1; Bauzettel bauzettel-basis-mh.md): Kesselhaus als Basis – Bett, Kleiderschrank, Lager (Kern basis.js fragt Ort und Ebene selbst)
+  const Q_KH = 'K1: Entsch. 11.11., 22:02–22:53; geplant-nicht-im-plan.md 1 „Unterschlupf wie San Andreas: speichern, Garage, Kleiderschrank“; Plan K1 „Bett/Schlafen = Zeit vorspulen, Lager für Ware und Waffen“';
+  const KH = (zweck) => ({ wo: 'kh_' + zweck, r: R('Ba', 'nah_m'), frage: T => { const s = T.Ba.stelle(zweck); return s ? s.id : null; }, kern: 'basis.js', paket: 'K1' });
+  h('kh_schlafen', 'Basis', 'Schlafen (8 Stunden)', Q_KH, Object.assign(KH('bett'), { aufruf: 'Ba.schlafen()', ev: ['basis_geschlafen'], folge: 'Uhr 8 Spielstunden weiter', tue: T => T.Ba.schlafen() }));
+  h('kh_speichern', 'Basis', 'Speichern (Kesselhaus)', Q_KH, Object.assign(KH('bett'), { aufruf: 'Ba.speichern()', ev: [], folge: 'Spielstand (Uhr + 6 Spielstunden)', tue: T => T.Ba.speichern() }));
+  h('kh_anziehen', 'Basis', 'Kleidung wechseln', Q_KH, Object.assign(KH('schrank'), { aufruf: 'Ba.anziehen(kleidung)', ev: [], folge: 'andere Kleidung aus dem Schrank; Beschreibung passt nicht mehr', tue: (T, z, a) => T.Ba.anziehen(a) }));
+  h('kh_waffe_ablegen', 'Basis', 'Waffe ins Lager', Q_KH, Object.assign(KH('lager'), { aufruf: 'Ba.lege_waffe(waffe)', ev: [], folge: 'Waffe im Lager, nicht mehr bei der Figur', tue: (T, z, a) => T.Ba.lege_waffe(a) }));
+  h('kh_waffe_holen', 'Basis', 'Waffe aus dem Lager', Q_KH, Object.assign(KH('lager'), { aufruf: 'Ba.hole_waffe(waffe)', ev: [], folge: 'Waffe wieder bei der Figur', tue: (T, z, a) => T.Ba.hole_waffe(a) }));
+  h('kh_ware_ablegen', 'Basis', 'Ware ins Lager', Q_KH, Object.assign(KH('lager'), { aufruf: 'Ba.lege_ware(sorte, n)', ev: [], folge: 'Ware im Lager statt in der Tasche', tue: (T, z, a) => T.Ba.lege_ware(a && a.sorte, a && a.n) }));
+  h('kh_ware_holen', 'Basis', 'Ware aus dem Lager', Q_KH, Object.assign(KH('lager'), { aufruf: 'Ba.hole_ware(sorte, n)', ev: [], folge: 'Ware wieder in der Tasche', tue: (T, z, a) => T.Ba.hole_ware(a && a.sorte, a && a.n) }));
+
   // Frühe Entscheidungen 11.–18.11. (geplant-nicht-im-plan.md) – eigene Pakete
   const Q_FR = 'geplant-nicht-im-plan.md (Abgleich 09.12.)';
   for (const [id, g, t, p, l] of [['einbruch', 'Unterwelt', 'In eine Wohnung einbrechen', 'H4', 'kein Kern (einbruch.js geplant)'], ['sonderlaeden', 'Wirtschaft', 'Sonderläden (Hehler, Lackierer, Schrottpresse, Mixtape, Praxis, Bastler, Baumarkt, Tuner)', 'M4', 'Orte als Daten an Läden fehlen'],
@@ -230,6 +241,7 @@
     ortliste(art) {
       const T = this.T;
       if (art === 'unterschlupf') return T.Q ? T.Q.unterschlupfe().map(u => ({ id: u.id, pk: [[u.x, u.y]] })) : [];
+      if (art.startsWith('kh_')) return T.Ba ? T.Ba.orte(art) : [];   // MH-M K1: Stellflächen des Kesselhauses (basis.js)
       if (art === 'boerse') return T.K ? T.K.boersen().map(b => ({ id: b.topf, pk: [[b.x, b.y]] })) : [];
       return this.orte(art);
     }

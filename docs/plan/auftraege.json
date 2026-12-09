@@ -40770,6 +40770,70 @@
      "pruefung": []
     }
    ]
+  },
+  {
+   "id": "2026-12-09-1619-k1",
+   "zeit": "2026-12-09 16:19",
+   "eingetragen": "2026-12-09 16:40",
+   "wortlaut": "Geplanter Lauf Strang M (strang-lauf.md 6b): Paket K1 – Kesselhaus als Basis (mechaniken-plan.md Abschnitt 4: „Spielanfang als Platzhalter (Knast als Ladebild → Anwalt → Schlüssel vom ‚anonymen Wohltäter‘ → kein Geld), Kesselhaus innen …, Unterschlupf wie San Andreas (speichern, Kleiderschrank …, Bett/Schlafen = Zeit vorspulen), Lager für Ware und Waffen; geführter Einstieg in der ersten Spielstunde“; woran fertig: „Start endet am Kesselhaus; Speichern, Schlafen, Lager spielbar; Test je Handlung“).",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "basis",
+   "deutung": "K1 geteilt: K1a (dieser Lauf) neuer Kern src/k3/basis.js mit Anfang, Unterschlupf (speichern, schlafen), Kleiderschrank, Lager, geführtem Einstieg; Zeilen in der Aktionsschicht; Node-Prüfung zuerst. K1b: Einbau in die Welt (Ladebilder, Hinweise, Sprungpunkte, Welttest, Hauptfassung).",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst: Node-Prüfung test/k3-basis.cjs (Ausgangswert ohne Kern) mit Gegenproben",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/basis-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 0 von 9"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/basis-gegenproben.txt",
+       "enthaelt": [
+        "wie erwartet"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Kern src/k3/basis.js und Zeilen der Aktionsschicht: Anfang endet am Kesselhaus, Speichern, Schlafen, Kleiderschrank, Lager, Einstieg; Node-Prüfung grün",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/basis-lauf.txt",
+       "enthaelt": [
+        "ERGEBNIS: 9 von 9 Prüfungen grün"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Kurzstand, Wahlen, Lehren, Sperre frei",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-m.md",
+       "enthaelt": [
+        "K1a"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }
