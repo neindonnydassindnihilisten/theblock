@@ -41752,18 +41752,120 @@
    "anforderungen": [
     {
      "nr": 1,
-     "text": "Neue Regel HL15 (kein Durchgang eines anderen Körpers mündet in einen Ladenraum) vor dem Bau, Ausgangswert rot, Gegenprobe",
-     "status": "offen"
+     "text": "Neue Regeln HL15, HL16, HZ1 vor dem Bau, Ausgangswerte rot, Gegenproben rot",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl-vorher-lauf15.txt",
+       "enthaelt": [
+        "HL15 ROT 89"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl16-vorher-lauf15.txt",
+       "enthaelt": [
+        "HL16 ROT"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hz-vorher-lauf15.txt",
+       "enthaelt": [
+        "HZ1 ROT"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl-gegenprobe-lauf15.txt",
+       "enthaelt": [
+        "Gegenproben 19 von 19 rot"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hz-gegenprobe-ohneausweg-lauf15.txt",
+       "enthaelt": [
+        "HZ1 ROT"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
-     "text": "HL7 und HL15 grün, andere Regeln unverändert grün; alle Körper alt gegen neu, Abweichungen nur an den gemeinten",
-     "status": "offen"
+     "text": "HL1–HL16 und HZ1 grün, Welt HLW1–HLW6 grün auf der Probe; alle Körper alt gegen neu, kein Körper neu rot",
+     "status": "teilweise",
+     "fehlt": "HL7 102292 rot: die Nachbarkörper kommen nur durch den Laden hinaus (alle Außenwände mit Raster), darum kein Lager – Frage 13 (Prüfregel oder Fassade, nur mit Okay); MH_H2 bleibt aus der Hauptfassung",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl-lauf15.txt",
+       "enthaelt": [
+        "HL7 ROT 1",
+        "HL15 grün",
+        "HL16 grün",
+        "102292"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hz-lauf15.txt",
+       "enthaelt": [
+        "HZ1 grün"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hlw-lauf15.txt",
+       "enthaelt": [
+        "ALLES GRÜN"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hlw-gp-hallenoffen-lauf15.txt",
+       "enthaelt": [
+        "GEGENPROBE hallenoffen: HLW6 schlägt an"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/h2a-gleich-lauf15.txt",
+       "enthaelt": [
+        "anders 187"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
-     "text": "Kurzstand H, Wahlen, Lehren, Bauzettel nachgezogen; Sperre frei",
-     "status": "offen"
+     "text": "Zweiter Prüfer, Kurzstand H, Wahlen, Lehren, Bauzettel nachgezogen; Sperre frei",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-h.md",
+       "enthaelt": [
+        "Lauf 15",
+        "13. **"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/wahlen-h.md",
+       "enthaelt": [
+        "WH73"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-haeuser-innen-mh.md",
+       "enthaelt": [
+        "Zweiter Prüfer H2a Teil 5"
+       ]
+      }
+     ]
     }
    ],
    "gelesen": {
@@ -41778,9 +41880,20 @@
     "docs/plan/pruefer-vorlage.md": {
      "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
      "regel": "Befunde des zweiten Prüfers als Fehler behandelt (Befund 1 behoben, Prüflücken geschlossen)"
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "**Zweck je Art** bestimmt die Stellflächen (Wohnung: Unterschlupf; Laden: Geldwäsche; Halle: Lager; Keller: Labor).",
+     "regel": "Abschnitt 5a gelesen: der Rest der Halle bleibt Halle (Lager) ohne Laden (WH72); der Laden bekommt nur den vorderen Teil"
+    },
+    "docs/plan/bauzettel-innen-ab.md": {
+     "zitat": "Tor für Autos in der Halle (mit Auto drinnen sperrt der Kern das Aussteigen – Frage F11)",
+     "regel": "Abschnitte 10 bis 10.4 gelesen: das neue Tor zwischen Laden und Halle (WH72) ist nur zu Fuß (2,0 m), kein Autotor"
+    },
+    "docs/plan/bauzettel-raster.md": {
+     "zitat": "Haustür (vorgemerkt und ohne Bild) 1,6 m breit und höchstens 2,7 m hoch, Mauer links und rechts mit Sockel, Sturz darüber",
+     "regel": "Probe 3 gelesen: eine neue Haustür in einer Rasterfassade wäre eine Änderung am Raster/der Stadt – darum Frage 13 nur mit Okay, nicht nach Vorgabe gebaut"
     }
    },
-   "nicht_gelesen": "bauzettel-innen-ab.md, architektur.md, bauzettel-raster.md in diesem Lauf nicht neu gelesen (keine Änderung an Raster, Fassade oder Innen-A/B; nur Erzeuger und Ladenmodul)",
    "vorab": {
     "f1": "soll.json (4 103 Körper, 653 ohne eigene Tür), wirtschaft.json (Ladenarten wie D.k3w); 104 Durchgänge im EG von Ladenkörpern, 89 davon in Ladenräume; Hallen: art halle im Soll, 3 kleine Läden darin.",
     "f2": "Annahmen im Bauzettel H2 Teil 5 (4 Punkte, an Code und Daten geprüft).",
@@ -41788,7 +41901,9 @@
     "f4": "Ausgangswerte hl-vorher-lauf15.txt (HL15 89), hl16-vorher-lauf15.txt, hz-vorher-lauf15.txt (27 neu eingesperrt, nach dem zweiten Prüfer); k3-innen-gleich alle Körper, Raum-Prüfung der Geänderten alt gegen neu.",
     "f5": "Sprungpunkte „Test: Kneipe in der Halle“ und „Test: Laden ohne Durchgang“ (nur mit MH_H2); Projektinhaber sieht sie in der nächsten Fassung mit MH_H2.",
     "f6": "Kleinster Schritt: nur Zugänge in Läden und drei Hallen; nicht angefasst: Karte, Generator, welt_motor.html, fahren.js, Bilder, Prüfgrenzen."
-   }
+   },
+   "pruefer": "Zweiter Prüfer (Subagent, 09.12., 21:3x): 7 Befunde – 1 eingesperrte Körper (echt, WH73), 2 Sprungpunkt-Text, 3 Prüflücke Weg nach draußen (HZ1), 4 Halle nur durchs Tor im Laden (bleibt, Kartendatum), 5 HL16 maß Trennung nicht (Fassung 8), 6 HLW6 konnte nicht rot werden (Lauf zum Ziel), 7 Randfälle (behoben). Wortlaut gekürzt im Bauzettel.",
+   "ergebnis": "H2a Rest Teil 5: Fragen 11 und 12 nach Vorschlag (WH70–WH73), alles grün außer HL7 102292 (Frage 13); 187 Körper anders, keiner neu rot; 0 Körper eingesperrt; Welt grün auf der Probe; Hauptfassung unverändert (MH_H2 aus)."
   }
  ]
 }

@@ -275,3 +275,13 @@ Ausgangswert `art/karte3/h-innen/hl-vorher.txt`: HL1 rot (448 Läden ohne Eintra
 2. Ein Durchgang auf Höhe des EG des Ladenkörpers mündet in dessen EG: geprüft – y0 auf der Seite des Nachbarn ist die Ebene, die h.z am nächsten liegt; die Regel nimmt nur |y0 − z| ≤ 0,3 m.
 3. Die Hoftür-Regel von `bau` greift, wenn `zugaenge` keinen Durchgang liefert: geprüft (Zeile „if (!tueren.length)“), dieselbe Bedingung steht in `hofMoeglich`.
 4. Der Probebau hängt nur vom Haus ab (bau ist rein): geprüft durch den Vergleich mit und ohne Wiederverwendung (4 103 gleich) und HL9 (zweiter Aufruf gleich).
+
+### Zweiter Prüfer H2a Teil 5 (Lauf H 15, 09.12.2026, 21:3x–21:4x; 7 Befunde, alle als Fehler behandelt)
+1. WH70 ließ 27 Körper ohne Weg nach draußen (Ketten von Körpern ohne Tür) – **echt**; neu Prüfung `test/k3-zugang.cjs` HZ1 (vor der Änderung, Ausgangswert `hz-vorher-lauf15.txt` 27 neu), behoben mit **WH73** (Hoftür zuerst, sonst doch durch den Laden): 0 eingesperrt (alt 10), Gegenprobe `ohneausweg` rot.
+2. Text des Sprungpunkts zu 102292 stimmte nicht – Sprungpunkt auf 100938 (L111) gelegt; 102292 ist nach WH73 eine Ausnahme (Frage 13).
+3. Keine Prüfung maß „jeder Körper kommt hinaus“ – HZ1 (siehe 1); HL15 nimmt nur noch Durchgänge aus, hinter denen kein Körper eine Tür oder eine mögliche Hoftür hat (Funktion `ausweg`, aus dem Soll).
+4. Bei 100485 und 106014 liegt die Haustür im Raum des Ladens; die übrige Halle erreicht man nur durch das Tor im Laden – **bleibt so** (Hallenlager, keine Bewohner; Kartendatum), steht in WH72; eine eigene Hallentür bräuchte eine Öffnung in der Fassade.
+5. HL16 maß die Trennung Laden/Halle nicht – Fassung 8: Strahl über die gemeinsamen Kanten, höchstens 2,25 m offen; Gegenprobe `hallenoffen` (Erzeuger) rot an 103168 (41 m offen).
+6. HLW6 konnte nicht rot werden (Tresen stoppte nach 0,5 m) – Start 1 m hinter der Tür, Richtung auf den nächsten Raum der Halle, Weg > 0,5 m verlangt; Gegenprobe `?hausinnen=hallenoffen` rot (Figur läuft 14 m in die Halle).
+7. Randfälle: Tor/Tür ohne Stück ≥ Breite + 0,6 m schloss alles – jetzt bleibt es offen; Lager hinter vorhandener Tür ohne Größengrenze – jetzt ≤ 250 m² gesamt; mehrere Tore – `eintrag.tore` als Liste. `tuerZw` mit offenen Durchgängen: `sz0` enthält nur Stürze ohne `voll` (nachgesehen), kein Fehler.
+Nicht geprüft (Prüfer): WH71 `flutPruef` an gemeinsamen Rändern (Raumzuordnung `drin` gegen `raumIdx`) – offen.

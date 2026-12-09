@@ -1,0 +1,30 @@
+HLW1 L207 theke tresen,regal Sprung 1165.5,1024.1
+HLW2 L207 {"x":1159.7499999999882,"z":1024.1,"st":4.8,"drin":true} laden/verkauf
+HLW3 L207 {"mitte":false,"kunde":true,"verk":true,"weg":true}
+HLW3 W gegen den Tresen L207 {"d0":1.599999999999909,"d":0.15333333333364862}
+HLW4 L207 {"moebel":20,"fenster":{"oeffnungen":25,"ladentueren":1,"glas":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"laibung":100,"innenflaechen":113}}
+HLW1 L169 gast tresen,tisch,tisch,tisch,tisch Sprung 1184.5,1005.2
+HLW2 L169 {"x":1190.2600000000118,"z":1005.2,"st":4.86,"drin":true} laden/verkauf
+HLW3 L169 {"mitte":false,"kunde":true,"verk":true,"weg":true}
+HLW3 W gegen den Tresen L169 {"d0":1.599999999999909,"d":0.15333333333364862}
+HLW4 L169 {"moebel":50,"fenster":{"oeffnungen":48,"ladentueren":1,"glas":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"laibung":192,"innenflaechen":178}}
+HLW1 L008 gast tresen,tisch,tisch,tisch,tisch Sprung 629.8,1808.6
+HLW2 L008 {"x":624.0000000000052,"z":1808.6,"st":2.68,"drin":true} laden/verkauf
+HLW3 L008 {"mitte":false,"kunde":true,"verk":true,"weg":true}
+HLW3 W gegen den Tresen L008 {"d0":1.6000000000000227,"d":0.15333333333319388}
+HLW4 L008 {"moebel":50,"fenster":{"oeffnungen":46,"ladentueren":1,"glas":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"laibung":184,"innenflaechen":140}}
+HLW6 L008 {"laden":209,"rest":62,"ziel":[621.3720000000001,1802.6565],"ende":[618.9542130459427,1799.7105966048807],"weg":14.25387882940031,"imLaden":false}
+HLW1 L111 gast tresen,tisch,tisch,tisch,tisch Sprung 1046.0,1708.2
+HLW2 L111 {"x":1051.7809994221884,"z":1708.2019379841554,"st":6,"drin":true} laden/verkauf
+HLW3 L111 {"mitte":false,"kunde":true,"verk":true,"weg":true}
+HLW3 W gegen den Tresen L111 {"d0":1.6000003124998785,"d":0.15336025413716117}
+HLW4 L111 {"moebel":50,"fenster":{"oeffnungen":36,"ladentueren":1,"glas":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"laibung":144,"innenflaechen":122}}
+HLW6 L111 {"laden":128,"rest":1,"durch":0}
+HLW1 grün
+HLW2 grün
+HLW3 grün
+HLW4 grün
+HLW5 grün
+HLW6 ROT L008: {"laden":209,"rest":62,"ziel":[621.3720000000001,1802.6565],"ende":[618.9542130459427,1799.7105966048807],"weg":14.25387882940031,"imLaden":false}
+GEGENPROBE hallenoffen: HLW6 schlägt an
+NICHT GRÜN
