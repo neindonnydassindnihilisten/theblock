@@ -40251,6 +40251,36 @@
     "f5": "Bilder karte-welt-*.jpg des Welttests (Stadtplan mit Schildern und Ping, Minikarte mit Ping); Projektinhaber an „Test: Karte – Stadtplan und Ping“ in der Abendfassung.",
     "f6": "Kein Inventar/Telefon/Statistik (U3b/U3c), keine Bilder, keine Namen; Motor, fahren.js, Karte, Routensuche unverändert."
    }
+  },
+  {
+   "id": "2026-12-09-1348-licht",
+   "zeit": "2026-12-09 13:43",
+   "eingetragen": "2026-12-09 13:49",
+   "wortlaut": "Was mir auffällt, es gibt keine Beleuchtung generell. Deswegen wirkt alles etwas dull, obwohl es schon Texturen gibt.",
+   "deutung": "Befund beantworten (Ursache bis zur Zeile), Ausgangswert messen, Bauzettel Licht (Sonne/Tageslauf, Schatten, Nacht mit Laternen, Fenstern, Läden) zum Okay. Noch kein Bau (Regel 3).",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Befund und Ausgangswert, Bauzettel docs/plan/bauzettel-licht.md mit Quellen und Annahmen",
+     "status": "erledigt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-licht.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "141,3"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Bau nach Okay (Stufen 1–3), Prüfung LI1–LI8",
+     "status": "offen"
+    }
+   ]
   }
  ]
 }
