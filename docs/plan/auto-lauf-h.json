@@ -1,9 +1,9 @@
 {
- "status": "läuft",
+ "status": "frei",
  "start": "2026-12-09 18:49",
- "herzschlag": "2026-12-09 19:17",
+ "herzschlag": "2026-12-09 19:22",
  "strang": "H",
  "auftrag": "2026-12-09-1849-h2a",
- "paket": "H2a Rest Teil 3 (Lauf 13)",
- "notiz": "Lauf H 12 (2026-12-09 17:48–18:36): H2a Rest Teil 2 – HL7 27→2 (Lager mit neuer Wand, WH66), HL14 neu und grün, ein Laden je Tür (WH64); voller Lauf 3909→3909, kein Körper neu rot; nicht in der Hauptfassung"
+ "paket": "H2a Rest teilweise (Lauf 13); nächstes: H2a Rest Teil 4 (HL3 104889, HL12 2, HL7 2), dann Einbau MH_H2, Welttest, zweiter Prüfer; Frage 11 (Hallen) danach; dann H2b",
+ "notiz": "Lauf H 13 (2026-12-09 18:49–19:22): H2a Rest Teil 3 – Zeit der Läden grün (Mittel 33,1 → 11,4 ms, höchstens 416 → 147 ms) bei Byte-gleichen Häusern (alle 4103 Körper, test/k3-innen-gleich.cjs); HL3/HL7/HL12 offen; nicht in der Hauptfassung"
 }
