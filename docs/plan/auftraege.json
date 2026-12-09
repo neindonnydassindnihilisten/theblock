@@ -38746,6 +38746,20 @@
      "status": "offen"
     }
    ]
+  },
+  {
+   "id": "2026-12-09-0548-h1",
+   "zeit": "2026-12-09 05:48",
+   "eingetragen": "2026-12-09 05:49",
+   "wortlaut": "Geplanter Lauf Strang H (strang-lauf.md 6b): H1 Raum-Erzeuger nahtlos (src/k3/innen_gen.js): Treppenhaus hinter der Haustür, Geschosse aus der Hausform, Wohnungen je Geschoss nach Bauart und Grundfläche, Innenwände, Treppen; Wohnhäuser begehbar, H0 grün für sie; Zeit je Haus gemessen.",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "haeuser-innen",
+   "deutung": "H1 geteilt: H1a Kern (Erzeuger in Node, Prüfung H0 plus HI7 für Treppenhaus und Wohnungen grün für die Wohnhäuser, Zeit je Haus); H1c Einbau im Umkreis 60 m in der Welt in einem eigenen Lauf.",
+   "anforderungen": []
   }
  ]
 }

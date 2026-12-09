@@ -1,0 +1,23 @@
+== Erzeuger h0-muster.cjs (200 Körper) – Türen 231, Ladentüren aus der Karte 33, Fenster 5844 (als Öffnung frei: 5844), Wandproben 129790, Räume 821, Zugang über eigene Öffnung des Erzeugers 0, ohne Stehfläche 0
+HI0 grün
+HI1 ROT (3)
+   104892 Ladentür L038: keine Tür-Öffnung am Punkt aus der Karte
+   105194 Ladentür L226: keine Tür-Öffnung am Punkt aus der Karte
+   106760 Ladentür L307: keine Tür-Öffnung am Punkt aus der Karte
+HI2 grün
+HI3 grün
+HI4 grün
+HI5 ROT (30)
+   100563: 1 von 2 Räumen ohne Weg von einer Tür (100563-G1)
+   100563: ab der Haustür 1 von 2 Geschossen erreicht
+   100997: 3 von 4 Räumen ohne Weg von einer Tür (100997-G1, 100997-G2, 100997-G3)
+   100997: ab der Haustür 1 von 4 Geschossen erreicht
+HI6 grün
+HI7 ROT (821)
+   100425: hinter keiner Haustür (0,9 m) ein Treppenhaus im EG
+   100425: keine Wohnung im Geschoss 1
+   100425: keine Wohnung im Geschoss 2
+   100425: keine Wohnung im Geschoss 3
+Körper ganz grün: 0 von 200
+Zeit 19.4 s
+rc=1 (Muster des H0 als Erzeuger, Wohnhäuser, Stichprobe 200; 2026-12-09 05:56)
