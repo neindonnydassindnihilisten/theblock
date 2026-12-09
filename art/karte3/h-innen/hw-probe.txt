@@ -1,0 +1,22 @@
+HW1 {"n":11,"jeBild":1,"mittel":14.6,"max":59.9}
+HW2 {"x":1035.87,"z":1037.1083333333258,"st":4.74,"drin":true} EG 4.74
+HW3 Innenwände EG 26 offen 0 []
+HW4 Räume 50 ohne Prüfpunkt 0 ohne Boden 0 [] Läufe [{"y0":4.915,"y1":6.84,"oben":6.84,"maxS":0.175},{"y0":6.84,"y1":6.84,"oben":6.84,"maxS":0},{"y0":8.94,"y1":7.015,"oben":8.94,"maxS":0.175}]
+HW4 Treppe gehen {"start":4.915,"ziel":6.84,"hoechst":6.84,"ist":6.84}
+HW4 oben {"soll":19.74,"ist":19.74,"drin":true}
+HW8 {"dreiecke":26449,"haeuser":13}
+HW8 Kamera {"K":{"auge":[1036.4199999999998,6.405210390278845,1037.9217235256688,103220],"k":0.3399999999999996},"drin":true,"haus":103220}
+HW5 {"fenster":true,"wand":false}
+HW7 {"n":300,"diff":[],"nd":0}
+HW7 Auto {"drin":false,"x":1035.87,"z":1042.25}
+HW6 {"erzeugt":false,"gesperrt":true,"d":118.29590631124977}
+HW1 ok
+HW2 ok
+HW3 ok
+HW4 ok
+HW5 ok
+HW6 ok
+HW7 ok
+HW8 ok
+ALLES GRÜN
+rc=0

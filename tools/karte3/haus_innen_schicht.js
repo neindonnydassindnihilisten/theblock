@@ -52,7 +52,6 @@
     while (liste.length) { const nr = liste.shift(); if (AKTIV.has(nr)) continue; if (bbAbst(SI[nr], x, z) > R_AN) continue; erzeuge(nr); n++; break; }   // je Bild höchstens einer (WH16)
     Z.jeBildMax = Math.max(Z.jeBildMax, n); }
   // ---------- Fragen ----------
-  const fussY = y => y !== undefined ? y : (typeof steht !== 'undefined' && steht !== undefined ? steht : undefined);
   function naheAktive(x, z, r) { const out = []; for (const A of AKTIV.values()) { const b = A.s.bb; if (x < b[0] - r || x > b[2] + r || z < b[1] - r || z > b[3] + r) continue; out.push(A); } return out; }
   // sperrt der erzeugte Körper A den Punkt? (y: Fußhöhe)
   function sperrtA(A, x, z, r, y) { const s = A.s, P = s.p, drin = imPolyH(x, z, P), ra = randAbst(P, x, z);
@@ -61,9 +60,13 @@
     if (drin && ra >= r) return !gen.frei(s.nr, x, z, Math.max(y, s.z), r);
     if (MODUS === 'tuerzu') return true;
     return !gen.durch(s.nr, x, z, Math.max(y, s.z), r); }
+  // Haus der Figur: Körper, in dessen Umriss die Figur auf seiner Höhe steht (zu Fuß)
+  function hausDerFigur() { if (imAutoFlag() || typeof steht === 'undefined' || steht === undefined) return null;
+    for (const A of AKTIV.values()) { const s = A.s; if (steht >= s.z - 0.5 && steht <= s.z + s.hoehe && imPolyH(sp.x, sp.z, s.p)) return A; } return null; }
   const _blockiert = blockiert, _bodenY = bodenY, _zeichne = _zeichne0;
+  // Ohne Höhe (Kamera, Passanten am Gehweg) gilt der Erzeuger nur im Haus der Figur, sonst ist der Körper massiv wie vorher (keine Kamera von draußen ins Haus)
   blockiert = function (x, z, r, y) { if (!AKTIV.size) return _blockiert(x, z, r, y); const N = naheAktive(x, z, r || 0); if (!N.length) return _blockiert(x, z, r, y);
-    const yy = fussY(y); for (const A of N) if (sperrtA(A, x, z, r || 0, yy)) return true;
+    const HF = y === undefined ? hausDerFigur() : null; for (const A of N) if (sperrtA(A, x, z, r || 0, y !== undefined ? y : (A === HF ? steht : undefined))) return true;
     const alt = []; for (const A of N) if (A.kg) { alt.push([A.kg, A.kg.a]); A.kg.a = 1e12; }      // nur für diesen Aufruf: Körper des Motors ausblenden
     try { return _blockiert(x, z, r, y); } finally { for (const [e, a] of alt) e.a = a; } };
   bodenY = function (x, z, ref) { const g = _bodenY(x, z, ref); if (!AKTIV.size) return g;
@@ -93,12 +96,19 @@
     for (const A of AKTIV.values()) { if (!A.buf) baue(A); if (!A.buf.n) continue; gl.bindVertexArray(A.buf.vao); gl.drawArrays(gl.TRIANGLES, 0, A.buf.n); n += A.buf.n / 3; hz++; }
     BILD = { dreiecke: n, haeuser: hz }; return hz; };
   zeichneH = function (dt) { try { pflege(); } catch (e) { console.error('hausinnen', e); } return _zeichne(dt); };
+  // ---------- Kamera im Haus der Figur: die ganze Strecke Kopf–Kamera im Umriss und frei (wie kameraK in innen.js), unter der Decke des Geschosses ----------
+  const _kamK = window.__innenKamK, _kamY = window.__innenKamY; let AUGE = null, KAMK = null;
+  window.__innenKamK = function (tp, rv, A, k) { k = _kamK ? _kamK(tp, rv, A, k) : k; const H = hausDerFigur(); KAMK = null; if (!H) return k; const s = H.s, y0 = Math.max(steht, s.z);
+    const ok = kk => { const n = Math.max(1, Math.ceil(A * kk / .15)); for (let i = 1; i <= n; i++) { const t = kk * i / n, x = tp[0] - rv[0] * A * t, z = tp[2] - rv[2] * A * t; if (!imPolyH(x, z, s.p) || randAbst(s.p, x, z) < 0.25 || !gen.frei(s.nr, x, z, y0, 0.22)) return false; } return true; };
+    for (let kk = Math.min(k, 1); kk > 1e-9; kk -= .06) if (ok(kk)) return (KAMK = kk); return (KAMK = 0); };
+  window.__innenKamY = function (e, st) { let y = _kamY ? _kamY(e, st) : e[1]; const H = hausDerFigur(); if (H) { const s = H.s, g = steht < s.z + s.eg - 0.5 ? 0 : 1 + Math.floor((steht - s.z - s.eg + 0.5) / s.og);
+      y = Math.min(y, s.z + s.eg + g * s.og - 0.35); } AUGE = [e[0], y, e[2], H ? H.nr : null]; return y; };
   // ---------- Schnittstelle (Prüfung, später H1b/H2/H5) ----------
   function strahl(a, c) { for (const s of S.haeuser) { const b = s.bb; if (Math.max(a[0], c[0]) < b[0] || Math.min(a[0], c[0]) > b[2] || Math.max(a[2], c[2]) < b[1] || Math.min(a[2], c[2]) > b[3]) continue;
       if (AKTIV.has(s.nr)) { if (!gen.strahl(s.nr, a, c)) return false; continue; }
       const n = 20; for (let i = 0; i <= n; i++) { const t = i / n, x = a[0] + (c[0] - a[0]) * t, z = a[2] + (c[2] - a[2]) * t, y = a[1] + (c[1] - a[1]) * t; if (y >= s.z && y <= s.z + s.hoehe && imPolyH(x, z, s.p)) return false; } }
     return true; }
   API = ({ an: true, modus: MODUS, gen, soll: nr => SI[nr] || null, erzeugt: nr => AKTIV.has(nr), aktiv: () => [...AKTIV.keys()], zeit: Z, wand, innenPunkt,
-    drin: (nr, x, z) => !!SI[nr] && imPolyH(x, z, SI[nr].p), randAbst: (nr, x, z) => randAbst(SI[nr].p, x, z), bild: () => BILD, strahl, umkreis: [R_AN, R_AB] });
+    drin: (nr, x, z) => !!SI[nr] && imPolyH(x, z, SI[nr].p), randAbst: (nr, x, z) => randAbst(SI[nr].p, x, z), bild: () => BILD, strahl, umkreis: [R_AN, R_AB], kamera: () => ({ auge: AUGE, k: KAMK }), hausDerFigur: () => { const H = hausDerFigur(); return H ? H.nr : null; } });
   }
 })();
