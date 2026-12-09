@@ -1,9 +1,9 @@
 {
  "status": "läuft",
  "start": "2026-12-09 23:49",
- "herzschlag": "2026-12-09 23:49",
+ "herzschlag": "2026-12-09 23:55",
  "strang": "H",
  "auftrag": "2026-12-09-2250-h2b",
- "paket": "H2b1 fertig (Kern und Prüfung, Lauf 16); nächstes: H2b2 Welt-Schicht auf der Probe (MH_H2), Frage 13 und 14 offen",
+ "paket": "H2b2 Welt-Schicht (in Arbeit)",
  "notiz": "Lauf H 17 ab 2026-12-09 23:49: H2b2 Welt-Schicht auf der Probe (MH_H2)"
 }

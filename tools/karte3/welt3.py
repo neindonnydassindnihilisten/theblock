@@ -2128,6 +2128,20 @@ if os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1' and D.get('r
                  'Achte auf: kommst du am Tresen vorbei hinter die Theke, stehst du nirgends fest, sperrt ein Möbel eine Tür, passt die Vorlage zur Ladenart.',
             fehlt='Grauraum-Kästen ohne Bilder; noch kein Verkäufer, keine Waren, kein Kaufen drinnen (kommt mit H2b über die Aktionsschicht). '
                   'Läden unter 40 m² haben kein eigenes Lager; an drei Plattenbauten teilen sich vier Läden eine Tür (nur einer hat den Raum, Frage 9); Vorlagen je Ladenart nach Vorschlag (Frage 0).'))
+    # MH-H H2b (Lauf H 17, Auftrag 2026-12-09-2349-h2b2; nur MH_H2=1): richtige Stores – 2,5 m vor der Tür eines Kiosks mit Regal (L183, Körper 107250; Tür aus dem Erzeuger)
+    if os.environ.get('MH_H2') == '1':
+        _tp = (1162.99, 778.8); _hk = next((h for h in HAUS if h.get('nr') == 107250), None); assert _hk, 'H2b: Ladenhaus 107250 fehlt'
+        _P = _hk['p']; _i = min(range(len(_P)), key=lambda i: _ab(_P[i], _P[(i + 1) % len(_P)], _tp))
+        _A, _B = _P[_i], _P[(_i + 1) % len(_P)]; _L = math.hypot(_B[0] - _A[0], _B[1] - _A[1]); _n = ((_B[1] - _A[1]) / _L, -(_B[0] - _A[0]) / _L)
+        _cx = sum(q[0] for q in _P) / len(_P); _cy = sum(q[1] for q in _P) / len(_P)
+        if (_tp[0] - _cx) * _n[0] + (_tp[1] - _cy) * _n[1] < 0: _n = (-_n[0], -_n[1])
+        D['orte'].insert(1, dict(n='Test: Laden kaufen', x=round(_tp[0] + _n[0] * 2.5, 2), z=round(_tp[1] + _n[1] * 2.5, 2), blick=round(math.atan2(-_n[0], _n[1]), 3), fest=1, neu=1, k='Neu zum Testen',
+            soll='Richtige Stores (Strang H, Paket H2b): vor dir die Tür eines Kiosks. Geh mit W hinein bis vor den Tresen. Dahinter steht der Verkäufer (graue Platzhalter-Figur) und schaut dich an; '
+                 'an der Wand hinter ihm hängen die Waren als Kärtchen mit Preisschild. Schau (Kamera) auf ein Kärtchen: deine Figur zeigt mit dem Arm darauf, das Kärtchen bekommt einen gelben Rahmen '
+                 'und unten erscheint der Zettel (Bild-Platzhalter, Ware, Preis, Grundpreis 1996, Lager). Mit E kaufst du: das Geld geht über die Kasse des Ladens, Zigaretten zählen bei der Sucht, der Verkäufer reicht dir die Ware. '
+                 'Achte auf: findet der Blick das richtige Kärtchen, stimmt der Preis mit dem Geld, kommt E sonst noch an die Aktionen (ohne Zettel), steht der Verkäufer richtig hinter dem Tresen.',
+            fehlt='Grauraum: Verkäufer und Waren sind Platzhalter ohne Bild (keine fal-Bilder, keine Namen). Die Wirtschaft führt je Ladenart höchstens drei Waren (Frage 14); außer Zigaretten hält kein Kern '
+                  'die gekaufte Ware (Essen macht nicht satt – H2b3). Der Hinweis der Aktionsschicht „[E] …“ kann im Laden neben dem Zettel stehen; E kauft dann die Ware des Zettels.'))
     # MH-H H1d (Lauf H 10, Auftrag 2026-12-09-1348-h1d; Meldung 09.12., 13:39): Dinge neben der Tür statt im Eingang – Sprungpunkt 4 m vor der Tür des Containers nächst dem Start, der vorher in der Tür stand
     _cs = [c for c in D.get('k3fd', {}).get('container', []) if c.get('vor') and c.get('tuer') and math.dist(c['tuer'], (c['x'], c['y'])) > 0.5]
     if _cs:
@@ -2532,6 +2546,14 @@ if os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1' and D.get('r
         assert html.count(_alt) == 1, 'H1b: Stelle im Raster-Code nicht genau einmal gefunden: ' + _alt
         html = html.replace(_alt, _neu)
 # MH-H H1 Ende
+# MH-H H2b Anfang (Strang H, Lauf H 17, Auftrag 2026-12-09-2349-h2b2, Bauzettel docs/plan/bauzettel-laden-theke-mh.md Abschnitt H2b2): richtige Stores in der Welt – nur mit MH_H2=1
+if os.environ.get('MH_H2') == '1' and os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1' and D.get('rasterKeys'):
+    _alt = "if(window.__hiZeichne)rufe+=__hiZeichne(setz,kr);"
+    assert html.count(_alt) == 1, 'H2b: Zeichen-Haken der Häuser-Schicht nicht genau einmal gefunden'
+    html = html.replace(_alt, _alt + "if(window.__ltZeichne)rufe+=__ltZeichne(setz,kr);")
+    _k = html.rindex('</script></body></html>')
+    html = html[:_k] + '</script><script>' + open('src/k3/laden_theke.js').read() + '\n;' + open('tools/karte3/laden_theke_schicht.js').read() + html[_k:]
+# MH-H H2b Ende
 # MH-M M1c Anfang: Kern der Aktionsschicht und ihre Schicht in der Seite (nach allen Proben; nur mit SPIEL=1 und MH_M=1)
 if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
     _k = html.rindex('</script></body></html>')
