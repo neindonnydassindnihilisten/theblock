@@ -128,6 +128,23 @@
             laeufe.push({ T, art: 'podest', u0: -a, u1: a, v0: M.vor + T.L, v1: T.D, y: () => Y[g] + dh, g });
             laeufe.push({ T, art: 'lauf', u0: e, u1: a, v0: M.vor, v1: M.vor + T.L, y: v => Y[g] + dh + dh * Math.min(k, Math.floor((M.vor + T.L - v) / at) + 1) / k, g }); } } }
 
+      // Gerade Stiege, wenn kein Treppenhaus passt (schmale oder schräge Körper, WH15): ein Lauf je Geschoss, alle übereinander, steiler (0,20 / 0,22 m),
+      // 1,2 m breit mit Geländer an beiden Seiten; vorn 1 m und hinten 1 m frei im Haus; die Lage, deren Antritt der ersten Tür am nächsten ist.
+      let stiege = null;
+      if (s >= 2 && !treppenhaeuser.length && mut !== 'keinegeschosse') {
+        let k0 = 0; for (let g = 0; g + 1 < s; g++) k0 = Math.max(k0, Math.ceil((Y[g + 1] - Y[g]) / 0.2)); const Lg = r3(k0 * 0.22), hb = 0.6;
+        const ziel = haupt[0] ? [haupt[0].c[0] + haupt[0].n[0] * 0.9, haupt[0].c[1] + haupt[0].n[1] * 0.9] : P[0];
+        const richt = []; for (let i = 0; i < P.length; i++) { const wa = wandRicht(P, i); if (wa.l >= 1) richt.push(wa.d, [-wa.d[0], -wa.d[1]]); }
+        const xsB = P.map(q => q[0]), zsB = P.map(q => q[1]); let best = null;
+        const passtS = (F) => { for (let v = -1.0; v <= Lg + 1.0 + 1e-9; v += 0.25) for (const u of [-hb, 0, hb]) { const q = F.w(u, v); if (!drin(P, q[0], q[1]) || randAbst(P, q[0], q[1]) < (v < 0 || v > Lg ? 0.3 : 0.05)) return false; }
+          for (const t of tueren) for (const tt of [0.35, 0.9, 1.3]) { const l = F.l(t.c[0] + t.n[0] * tt, t.c[1] + t.n[1] * tt); if (Math.abs(l[0]) <= hb + 0.5 && l[1] >= -0.4 && l[1] <= Lg + 0.4) return false; } return true; };
+        for (const d of richt) { const n = [-d[1], d[0]];
+          for (let x = Math.min(...xsB); x <= Math.max(...xsB); x += 0.5) for (let z = Math.min(...zsB); z <= Math.max(...zsB); z += 0.5) {
+            const dd = Math.hypot(x - ziel[0], z - ziel[1]); if (best && dd >= best.dd) continue; const F = rahmen([x, z], n, d); if (!passtS(F)) continue; best = { dd, F }; } }
+        if (best) { const F = best.F; stiege = { F, Lg, hb, zone: [F.w(-hb, 0), F.w(hb, 0), F.w(hb, Lg), F.w(-hb, Lg)] };
+          for (let g = 0; g + 1 < s; g++) { const dy = Y[g + 1] - Y[g], k = Math.ceil(dy / 0.2), at = Lg / k;
+            if (mut !== 'treppeloch') laeufe.push({ T: stiege, art: 'stiege', u0: -hb, u1: hb, v0: 0, v1: Lg, y: v => Y[g] + dy * Math.min(k, Math.floor(v / at) + 1) / k, g }); } } }
+      const loecherZ = treppenhaeuser.map(t => t.zone).concat(stiege ? [stiege.zone] : []);
       // 3. Grundriss: Streifen quer zur Hauptwand (Schnitte an den Pfeilern der Fassade), Bänder längs (Straßen- und Hofseite)
       const T0 = treppenhaeuser[0];
       let F; if (T0) F = T0.F; else { const t = haupt[0]; if (t) F = rahmen(t.c, t.d, t.n); else { let bi = 0, bl = 0; for (let i = 0; i < P.length; i++) { const l = Math.hypot(P[(i + 1) % P.length][0] - P[i][0], P[(i + 1) % P.length][1] - P[i][1]); if (l > bl) { bl = l; bi = i; } } const wa = wandRicht(P, bi); F = rahmen(P[bi], wa.d, wa.n); } }
@@ -184,11 +201,11 @@
 
       // 4. Innenwände je Geschoss (Strecken mit Türen), Geländer und Auge
       const wl = []; // {A, B, g, tueren:[[t0,t1]] (Anteile), gel (nur frei)}
-      const wand = (ua, va, ub, vb, g, tuerV, gel) => { const A = F.w(ua, va), B = F.w(ub, vb), len = Math.hypot(B[0] - A[0], B[1] - A[1]);
+      const wand = (ua, va, ub, vb, g, tuerV, gel, trenn) => { const A = F.w(ua, va), B = F.w(ub, vb), len = Math.hypot(B[0] - A[0], B[1] - A[1]);
         for (const [t0, t1] of innenTeile(P, A, B)) { const a = [A[0] + (B[0] - A[0]) * t0, A[1] + (B[1] - A[1]) * t0], b = [A[0] + (B[0] - A[0]) * t1, A[1] + (B[1] - A[1]) * t1];
           const ll = len * (t1 - t0); if (ll < 0.05) continue; const tu = [];
           for (const tv of tuerV || []) { const s0 = (tv - M.tuerI / 2) / len - t0, s1 = (tv + M.tuerI / 2) / len - t0; if (s1 * len / ll > 0 && s0 * len / ll < 1 && s0 * len >= -0.01 && (t1 - t0) * len - s1 * len >= -0.01) tu.push([Math.max(0, s0 * len / ll), Math.min(1, s1 * len / ll)]); }
-          wl.push({ A: a, B: b, g, tueren: tu, gel: !!gel }); } };
+          wl.push({ A: a, B: b, g, tueren: tu, gel: !!gel, trenn: !!trenn }); } };
       const Lv = (v0, v1, list) => list;
       for (let g = 0; g < s; g++) {
         if (mut === 'keinewand') break;
@@ -198,19 +215,19 @@
           const li = streifen.find(q => !q.hinter && Math.abs(q.b - c.u) < 1e-6), re = streifen.find(q => !q.hinter && Math.abs(q.a - c.u) < 1e-6);
           if (c.art === 'th') { const t = c.t, ti = TH.indexOf(t), nb = c.seite < 0 ? li : re, hin = streifen.find(q => q.hinter === t);
             // vorne: Wohnungstür am Vorplatz, wenn die Nachbarseite diesem Treppenhaus gehört
-            const tv = []; if (nb && nb.eig === 'T' + ti + (c.seite < 0 ? 'L' : 'R') && !(g === 0 && ladenSeite.has(nb.eig) && false)) tv.push(M.vor / 2 + 0.15);
+            const tv = []; if (nb && nb.eig.indexOf('T' + ti) === 0) tv.push(M.vor / 2 + 0.15);   // Wohnungstür am Vorplatz zur Wohnung dieses Treppenhauses
             if (g === 0 && nb && ladenSeite.has(nb.eig)) tv.length = 0;
             wand(c.u, vmin - 1, c.u, t.tief, g, tv.map(v => v - (vmin - 1)));
             // hinten: Verlängerung; Tür, wenn Hinterraum und Nachbar dieselbe Wohnung sind
-            const tv2 = []; if (hin && nb && hin.eig === nb.eig && wohnungVon(nb.eig, g) !== undefined) { const v0 = t.tief, v1 = vm !== null && vm > v0 + 1.4 ? vm : vmax; tv2.push((v0 + v1) / 2); if (vm !== null && vm > v0 + 1.4) tv2.push((vm + vmax) / 2); }
+            const tv2 = []; if (hin && nb && (hin.eig === nb.eig || mut === 'wohnungoffen') && wohnungVon(nb.eig, g) !== undefined) { const v0 = t.tief, v1 = vm !== null && vm > v0 + 1.4 ? vm : vmax; tv2.push((v0 + v1) / 2); if (vm !== null && vm > v0 + 1.4) tv2.push((vm + vmax) / 2); }
             if (g === 0 && !TH.length) tv2.length = 0;
-            wand(c.u, t.tief, c.u, vmax + 1, g, tv2.map(v => v - t.tief));
+            wand(c.u, t.tief, c.u, vmax + 1, g, tv2.map(v => v - t.tief), false, !!(hin && nb && hin.eig !== nb.eig && mut !== 'wohnungoffen' && wohnungVon(nb.eig, g)));
             continue; }
           const gleich = li && re && (li.eig === re.eig || (g === 0 && wohnungVon(li.eig, 0) === null && wohnungVon(re.eig, 0) === null && ladenSeite.has(li.eig) === ladenSeite.has(re.eig)));
           const offenTrenn = mut === 'wohnungoffen' && c.art === 'trenn';
           // Türen nicht in der Mitte (wie in echten Grundrissen an der Flurseite): je Band 1 m vor der Längswand bzw. im ungeteilten Haus bei 2/3 der Tiefe
           const tv = []; if (gleich || offenTrenn) { if (vm === null) tv.push(Math.max(vmin, 0) + (vmax - Math.max(vmin, 0)) * 0.66); else { tv.push(Math.max(Math.max(vmin, 0) + 1.0, vm - 1.0), Math.min(vmax - 1.0, vm + 1.0)); } }
-          wand(c.u, vmin - 1, c.u, vmax + 1, g, tv.map(v => v - (vmin - 1))); }
+          wand(c.u, vmin - 1, c.u, vmax + 1, g, tv.map(v => v - (vmin - 1)), false, !gleich && !offenTrenn && !!(li && re && wohnungVon(li.eig, g) && wohnungVon(re.eig, g))); }
         // Längswand zwischen Straßen- und Hofseite, je Streifen mit Tür in der Mitte
         if (vm !== null) for (const q of streifen) { if (q.hinter) continue; const ua = q.a === umin ? umin - 1 : q.a, ub = q.b === umax ? umax + 1 : q.b;
           wand(ua, vm, ub, vm, g, [Math.min(q.a + 0.95, (q.a + q.b) / 2) - ua]); }
@@ -223,12 +240,21 @@
           if (g === s - 1 && s > 1) wand(t.u - a * t.gl, M.vor, t.u - M.auge / 2 * t.gl, M.vor, g, [], true);       // oben: Kante zum Treppenloch über Lauf 1
           if (g > 0) wand(t.u, M.vor, t.u, M.vor + t.T.L, g, [], true); }
         void einzel; void Lv; }
+      if (stiege) { const F2 = stiege.F, hb = stiege.hb, Lg = stiege.Lg;
+        // Innenwände, die die Stiege oder ihren An- und Austritt schneiden, bekommen dort eine Lücke
+        for (const w of wl) { const a = F2.l(w.A[0], w.A[1]), b = F2.l(w.B[0], w.B[1]), ts = [];
+          for (let t = 0; t <= 1 + 1e-9; t += 0.02) { const u = a[0] + (b[0] - a[0]) * t, v = a[1] + (b[1] - a[1]) * t; if (Math.abs(u) <= hb + 0.45 && v >= -1.2 && v <= Lg + 1.2) ts.push(t); }
+          if (ts.length) { w.tueren.push([Math.max(0, ts[0] - 0.02), Math.min(1, ts[ts.length - 1] + 0.02)]); w.oeff = true; } }
+        for (let g = 0; g < s; g++) {
+          for (const sd of [-1, 1]) { const A = F2.w(sd * (hb + 0.05), 0), B = F2.w(sd * (hb + 0.05), Lg); wl.push({ A, B, g, tueren: [], gel: true }); }
+          if (g === s - 1) wl.push({ A: F2.w(-hb - 0.05, 0), B: F2.w(hb + 0.05, 0), g, tueren: [], gel: true });
+          if (g === 0) wl.push({ A: F2.w(-hb - 0.05, Lg), B: F2.w(hb + 0.05, Lg), g, tueren: [], gel: true }); } }
       // Rahmen mit gespiegelter Richtung (Treppenhaus an einer Wand in Gegenrichtung): Lauf-Seiten folgen dem eigenen Rahmen T.F, Geländer oben nach gl gesetzt
       // Plausibilität: Innenwand vor einer Außenöffnung (bis 1 m hinter der Wandlinie, Mitte und Seiten) wird dort ausgespart
       const sperrt = [];
       for (const o of O) { const g = ebeneVon(o.y0 + 0.05), off = [0, -Math.min(0.4, o.b / 2 - 0.05), Math.min(0.4, o.b / 2 - 0.05)];
         for (const sw of off) { const p = [o.c[0] + o.d[0] * sw - o.n[0] * 0.5, o.c[1] + o.d[1] * sw - o.n[1] * 0.5], q = [o.c[0] + o.d[0] * sw + o.n[0] * M.randOeff, o.c[1] + o.d[1] * sw + o.n[1] * M.randOeff];
-          for (const w of wl) { if (w.g !== g || w.gel) continue; const t = schnitt(w.A, w.B, p, q); if (t !== null) sperrt.push([w, t]); } } }
+          for (const w of wl) { if (w.g !== g || w.gel || w.trenn) continue; const t = schnitt(w.A, w.B, p, q); if (t !== null) sperrt.push([w, t]); } } }   // Wohnungstrennwände bleiben zu (WH14)
       for (const [w, t] of sperrt) { const len = Math.hypot(w.B[0] - w.A[0], w.B[1] - w.A[1]) || 1, h0 = 0.75 / len; w.tueren.push([Math.max(0, t - h0), Math.min(1, t + h0)]); w.oeff = true; }
       // Erreichbarkeit (eigene Probe des Erzeugers): Flutung im Raster 0,25 m je Geschoss ab Vorplatz bzw. Außentüren; ist eine Zelle nicht erreicht,
       // bekommt die Wand zu einer erreichten Zelle derselben Wohnung (sonst einer beliebigen) eine Tür; bleibt sie unerreichbar, ist sie kein Raum (Abseite).
@@ -239,10 +265,11 @@
         return L.map(([a, b]) => [a, b, Math.min(a[0], b[0]) - 0.45, Math.max(a[0], b[0]) + 0.45, Math.min(a[1], b[1]) - 0.45, Math.max(a[1], b[1]) + 0.45]); };
       const xs0 = Math.min(...P.map(q => q[0])), zs0 = Math.min(...P.map(q => q[1])), nxF = Math.ceil((Math.max(...P.map(q => q[0])) - xs0) / 0.25) + 1, nzF = Math.ceil((Math.max(...P.map(q => q[1])) - zs0) / 0.25) + 1;
       const flut = g => { const st = festG(g), okC = new Uint8Array(nxF * nzF), seen = new Uint8Array(nxF * nzF);   // okC: 0 ungeprüft, 1 frei, 2 gesperrt (erst bei Bedarf gerechnet)
-        const frei2 = k => { if (okC[k]) return okC[k] === 1; const x = xs0 + Math.floor(k / nzF) * 0.25, z = zs0 + (k % nzF) * 0.25; let f = drin(P, x, z) && randAbst(P, x, z) >= 0.3 && !TH.some(t => drin(t.T.zone, x, z));
+        const frei2 = k => { if (okC[k]) return okC[k] === 1; const x = xs0 + Math.floor(k / nzF) * 0.25, z = zs0 + (k % nzF) * 0.25; let f = drin(P, x, z) && randAbst(P, x, z) >= 0.3 && !loecherZ.some(Z => drin(Z, x, z));
           if (f) for (const [a, b, x0, x1, z0, z1] of st) if (x >= x0 && x <= x1 && z >= z0 && z <= z1 && abst(x, z, a, b) < 0.35 + M.wand / 2) { f = false; break; } okC[k] = f ? 1 : 2; return f; };
-        const Q = [], start = (x, z) => { let bi = -1, bd = 0.6; for (let i = Math.max(0, Math.floor((x - xs0) / 0.25) - 3); i <= Math.min(nxF - 1, Math.ceil((x - xs0) / 0.25) + 3); i++) for (let j = Math.max(0, Math.floor((z - zs0) / 0.25) - 3); j <= Math.min(nzF - 1, Math.ceil((z - zs0) / 0.25) + 3); j++) { const d = Math.hypot(xs0 + i * 0.25 - x, zs0 + j * 0.25 - z); if (d < bd && frei2(i * nzF + j)) { bd = d; bi = i * nzF + j; } } if (bi >= 0 && !seen[bi]) { seen[bi] = 1; Q.push(bi); } };
+        const Q = [], start = (x, z) => { let bi = -1, bd = 0.2; for (let i = Math.max(0, Math.floor((x - xs0) / 0.25) - 3); i <= Math.min(nxF - 1, Math.ceil((x - xs0) / 0.25) + 3); i++) for (let j = Math.max(0, Math.floor((z - zs0) / 0.25) - 3); j <= Math.min(nzF - 1, Math.ceil((z - zs0) / 0.25) + 3); j++) { const d = Math.hypot(xs0 + i * 0.25 - x, zs0 + j * 0.25 - z); if (d < bd && frei2(i * nzF + j)) { bd = d; bi = i * nzF + j; } } if (bi >= 0 && !seen[bi]) { seen[bi] = 1; Q.push(bi); } };
         for (const t of TH) { const q = t.T.F.w(0, M.vor / 2 + 0.15); start(q[0], q[1]); }
+        if (stiege && g > 0) for (const v of [-0.6, stiege.Lg + 0.6]) { const q = stiege.F.w(0, v); start(q[0], q[1]); }
         if (g === 0) for (const t of tueren) start(t.c[0] + t.n[0] * 0.9, t.c[1] + t.n[1] * 0.9);
         while (Q.length) { const k = Q.pop(), i = Math.floor(k / nzF), j = k % nzF; for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = i + di, b = j + dj; if (a < 0 || b < 0 || a >= nxF || b >= nzF) continue; const kk = a * nzF + b; if (!seen[kk] && frei2(kk)) { seen[kk] = 1; Q.push(kk); } } }
         const erreicht = zw.map(poly => { const xsP = poly.map(q => q[0]), zsP = poly.map(q => q[1]); for (let i = Math.max(0, Math.floor((Math.min(...xsP) - xs0) / 0.25)); i <= Math.min(nxF - 1, Math.ceil((Math.max(...xsP) - xs0) / 0.25)); i++) for (let j = Math.max(0, Math.floor((Math.min(...zsP) - zs0) / 0.25)); j <= Math.min(nzF - 1, Math.ceil((Math.max(...zsP) - zs0) / 0.25)); j++) if (seen[i * nzF + j] && drin(poly, xs0 + i * 0.25, zs0 + j * 0.25)) return true; return false; });
@@ -267,11 +294,14 @@
       const jeG = []; for (let g = 0; g < s; g++) jeG.push({ st: stuecke.filter(q => q.g === g), sz: stuerze.filter(q => q.g === g && !q.voll) });
 
       // 5. Räume je Geschoss
-      const raeume = [], treppenPoly = TH.map(t => t.T.zone);
+      const raeume = [], treppenPoly = loecherZ.slice();
+      const flurZ = stiege ? zellen.findIndex(z => { const q = stiege.F.w(0, -0.5); return drin(z.pl.map(p => F.w(p[0], p[1])), q[0], q[1]); }) : -1;
       for (let g = 0; g < s; g++) { if (mut === 'keinegeschosse' && g > 0) break;
         zellen.forEach((z, zi) => { if ((abseite[Math.min(g, 1)] || new Set()).has(zi)) return; const poly = z.pl.map(q => F.w(q[0], q[1])); const r = { id: h.nr + '-G' + g + '-' + zi, geschoss: g, y: r3(Y[g]), poly };
           if (z.th) { r.art = mut === 'ohnetreppenhaus' ? 'flur' : 'treppenhaus'; if (s > 1) r.loecher = [z.th.T.zone]; }
+          else if (zi === flurZ && g === 0) r.art = mut === 'ohnetreppenhaus' ? 'flur' : 'treppenhaus';
           else { const w = wohnungVon(z.q.eig, g); if (w) { r.art = 'wohnen'; r.wohnung = w; } else if (mut === 'jederaum') { r.art = 'wohnen'; r.wohnung = r.id; } else r.art = g === 0 && ladenSeite.has(z.q.eig) ? 'laden' : 'raum'; }
+          if (stiege && s > 1) r.loecher = (r.loecher || []).concat([stiege.zone]);
           raeume.push(r); }); }
       const bodenLoch = mut === 'bodenloch' && zellen.length ? (() => { const z = zellen.find(q => !q.th) || zellen[0], c = z.pl.reduce((s, q) => [s[0] + q[0] / z.pl.length, s[1] + q[1] / z.pl.length], [0, 0]), m = F.w(c[0], c[1]); return [[m[0] - 0.4, m[1] - 0.4], [m[0] + 0.4, m[1] - 0.4], [m[0] + 0.4, m[1] + 0.4], [m[0] - 0.4, m[1] + 0.4]]; })() : null;
 
@@ -280,7 +310,7 @@
         gelaender: stuecke.filter(q => q.gel).map(q => ({ a: q.A.map(r3), b: q.B.map(r3), y: r3(Y[q.g]) })),
         laeufe: laeufe.map(q => ({ art: q.art, poly: [q.T.F.w(q.u0, q.v0), q.T.F.w(q.u1, q.v0), q.T.F.w(q.u1, q.v1), q.T.F.w(q.u0, q.v1)], y0: r3(q.y(q.v0 + 1e-6)), y1: r3(q.y(q.v1 - 1e-6)) })) };
       const oJe = {}; for (const o of O) (oJe[o.i] = oJe[o.i] || []).push(o);
-      return { h, P, Y, s, O, oJe, laeufe, TH, jeG, ebeneVon, hoeheG, bodenLoch, aus, zonen: TH.map(t => t.T.zone) };
+      return { h, P, Y, s, O, oJe, laeufe, TH, jeG, ebeneVon, hoeheG, bodenLoch, aus, zonen: loecherZ };
     }
     const hol = nr => cache[nr] !== undefined ? cache[nr] : (cache[nr] = idx[nr] ? bau(idx[nr]) : null);
 

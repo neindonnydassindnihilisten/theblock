@@ -211,7 +211,8 @@ function bericht(titel, r, n) {
 const rueck = (gen, L) => { for (const h of L.slice().reverse()) try { gen.haus(h.nr); } catch (e) { } return gen; };
 const zieh = (L, n) => { if (!n || n >= L.length) return L; const out = [], st = L.length / n; for (let i = 0; i < n; i++) out.push(L[Math.floor(i * st)]); return out; };   // feste Stichprobe, gleichmäßig über die Liste
 const NUR = arg('--nur', '');   // --nur wohn: nur Wohnhäuser (Ziel von H1)
-const HS = zieh(S.haeuser.filter(h => NUR !== 'wohn' || wohnhaus(h)), +arg('--stichprobe', 0));
+const NRN = arg('--nr', '') ? new Set(arg('--nr', '').split(',').map(Number)) : null;   // --nr a,b,c: nur diese Körper
+const HS = zieh(S.haeuser.filter(h => (NUR !== 'wohn' || wohnhaus(h)) && (!NRN || NRN.has(h.nr))), +arg('--stichprobe', 0));
 const MIT_HI7 = !process.argv.includes('--gegenprobe');   // Muster des H0 kennt kein Treppenhaus; HI7 hat eigene Gegenproben (--gegenprobe-h1)
 
 if (process.argv.includes('--gegenprobe')) {
@@ -243,8 +244,9 @@ if (!Gen) {
 }
 rueck(Gen2, HS);   // Reihenfolge-Gegenlauf: zweiter Erzeuger bekommt die Körper rückwärts zuerst
 if (process.argv.includes('--gegenprobe-h1')) {   // H1: Mutationen des echten Erzeugers (erstelle(S, mut)), je Regel rot
-  const MUT7 = { keinewand: 'HI7', wohnungoffen: 'HI7', ohnetreppenhaus: 'HI7', eineWohnung: 'HI7', keinegeschosse: 'HI5', treppeloch: 'HI4', wandloch: 'HI3', fensterzu: 'HI2', tuerzu: 'HI1' };
-  const m = require(path.resolve(modul)), K = m.InnenGen || (m.K3 && m.K3.InnenGen) || m, GH = zieh(HS, 40);
+  const MUT7 = { keinewand: 'HI7', wohnungoffen: 'HI7', ohnetreppenhaus: 'HI7', jederaum: 'HI7', keinegeschosse: 'HI5', treppeloch: 'HI5', bodenloch: 'HI4', wandloch: 'HI3', fensterzu: 'HI2', tuerzu: 'HI1' };
+  const m = require(path.resolve(modul)), K = m.InnenGen || (m.K3 && m.K3.InnenGen) || m, r0 = pruefe(K.erstelle(S, ''), HS, rueck(K.erstelle(S, ''), HS)), GH = zieh(HS.filter(h => r0.gruen.includes(h.nr)), 40);
+  console.log('Stichprobe ' + HS.length + ' Körper, davon grün ' + r0.gruen.length + '; Gegenproben an ' + GH.length + ' grünen');
   const rk = pruefe(K.erstelle(S, ''), GH, rueck(K.erstelle(S, ''), GH)), kon = Object.values(rk.E).every(L => !L.length); let rot = 0;
   console.log('Kontrolle (' + GH.length + ' Körper, ohne Mutation): ' + (kon ? 'grün' : 'ROT ' + Object.entries(rk.E).filter(([, L]) => L.length).map(([k, L]) => k + ' ' + L.length + ': ' + L[0]).join(' | ')));
   for (const [mu, regel] of Object.entries(MUT7)) { const r2 = pruefe(K.erstelle(S, mu), GH, rueck(K.erstelle(S, mu), GH)), sl = r2.E[regel].length > 0; if (sl) rot++;
