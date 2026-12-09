@@ -1,6 +1,6 @@
 // THE BLOCK – Prüfung des Growhaus-Kerns src/k3/growhaus.js (Strang M, Paket K2a; Auftrag 2026-12-09-2018-k2; Bauzettel docs/plan/bauzettel-growhaus-mh.md Abschnitt 4).
 // Vor dem Kern geschrieben (Regel 14; Ausgangswert ohne Kern: art/karte3/growhaus-ausgangswert.txt).
-// Aufruf: node --max-old-space-size=6000 test/k3-growhaus.cjs   (GH_KERN=<datei> prüft eine verfälschte Fassung, test/k3-growhaus-mutationen.cjs; GH_AKT=<datei> eine verfälschte Aktionsschicht)
+// Aufruf: node --max-old-space-size=6000 test/k3-growhaus.cjs   (GH_NUR=GH4 nur eine Prüfung; GH_KERN=<datei> prüft eine verfälschte Fassung, test/k3-growhaus-mutationen.cjs; GH_AKT=<datei> eine verfälschte Aktionsschicht)
 // GH1 Ort · GH2 Einkauf · GH3 Säen und gießen · GH4 Wachsen (nur feucht, Musik) · GH5 Welken · GH6 Samen bis Verkauf über die Aktionsschicht · GH7 Zeitsprung · GH8 Schoki · GH9 Zustand
 // Das Soll kommt aus den Daten (D.innen, D.k3w), anderen Kernen (G, Wi, Wa, Ba, Fd, Ra) oder steht hier (Bauzettel Abschnitt 5) – nie aus dem geprüften Kern (LM14, LM28).
 'use strict';
@@ -11,7 +11,8 @@ const PRUEF = ['GH1', 'GH2', 'GH3', 'GH4', 'GH5', 'GH6', 'GH7', 'GH8', 'GH9'];
 const E = {}, beleg = [];
 const ok = (n, b, t) => { E[n] = E[n] || []; if (!b) E[n].push(t); };
 const log = t => { beleg.push(t); console.log(t); };
-const versuch = (n, f) => { try { f(); } catch (e) { ok(n, false, 'Ausnahme: ' + String(e && e.stack || e).slice(0, 300)); } };
+const NUR = process.env.GH_NUR ? process.env.GH_NUR.split(',') : null;   // Gegenproben: nur die genannte Prüfung laufen lassen (die übrigen gelten dort als „nicht geprüft“)
+const versuch = (n, f) => { if (NUR && !NUR.includes(n)) return; try { f(); } catch (e) { ok(n, false, 'Ausnahme: ' + String(e && e.stack || e).slice(0, 300)); } };
 const J = x => JSON.stringify(x);
 const H = 3600, TAG = 86400;
 
