@@ -111,3 +111,6 @@
 
 - Hinweis von H (09.12., 13:39, `befund-dinge-tueren.md`): Dinge (Tonne, Container, Automat) sind einfarbige Kästen – Darstellung gehört zu Strang M (U oder M10); als Reserve notiert.
 - Bau in einen eigenen, leeren Ordner – der Bau leert ihn (LM20). Bau der Hauptfassung (rund 50 s): `env MH_M=1 MH_H=1 SPIEL=1 SPIEL_KIT=1 SPIEL_BILDER=stadt SPIEL_RASTER=stadt SPIEL_BODEN=stadt GAMEDESIGN=1 AUSBAU_A=1 AUSBAU_B=1 AUSBAU_C=1 AUSBAU_D=1 INNEN=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json <ordner> --aus <datei>`.
+
+## Licht (Paket L, 09.12., Auftrag 2026-12-09-1348-licht)
+- Die Hauptfassung wird mit `LICHT=1` gebaut (Sonne, Schatten als Schraffur, Laternen, Fenster, Morgenhimmel; Schalter und Abschnitt MH-L in `welt3.py`). Ohne `LICHT=1` fällt das Licht beim nächsten Bau wieder heraus. Prüfung `node test/k3-licht-welt.cjs <datei>` (LI1–LI8, rund 25 min) und `node test/k3-licht.cjs`. Gemeinsame Haken: `__lichtKey` in `haus_innen_schicht.js` (Fassaden nah, über Ersetzung in welt3.py) und das Glas `P_GLAS` (H1b) – wer dort Zeilen ändert, muss die Ersetzung in MH-L mitziehen (der Bau bricht sonst mit „Licht: Stelle im Motor nicht genau einmal gefunden“ ab).

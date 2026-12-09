@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # THE BLOCK – Glas in den Fassadenbildern (Auftrag 2026-12-09-1348-licht, Bauzettel docs/plan/bauzettel-licht.md): Alpha 255 = Wand, 200 = Glas.
-# Der Shader (tools/karte3/licht.glsl) lässt nachts nur Glas leuchten. Rechteck der Öffnung je Bildfamilie (gemessen am Bild, 09.12.), darin nur Bildpunkte,
+# Der Shader (tools/karte3/licht.glsl) lässt nachts nur Glas leuchten. Bei Tabellen-Fassaden trägt das Alpha die Nummer des Fensters (160 + 8 × i), damit ein Fenster als Ganzes an oder aus ist (Befund 22). Rechteck der Öffnung je Bildfamilie (gemessen am Bild, 09.12.), darin nur Bildpunkte,
 # die sich vom Putz am Bildrand unterscheiden. Aufruf über welt3.py (LICHT=1); zur Sichtprüfung: python3 tools/karte3/licht_glas.py → art/karte3/licht/glas-blatt.jpg
 import re, io, base64
 from PIL import Image, ImageFilter
 import numpy as np
 RECHTECK = [   # (Muster des Schlüssels, (u0, v0, u1, v1) als Anteil, v von oben)
-    (r'^ri_og[0237]$', (.28, .20, .72, .78)), (r'^ri_og[17]$', (.28, .20, .72, .37)), (r'^ri_og[456]$', (.28, .27, .72, .85)),
+    (r'^ri_og[023]$', (.28, .20, .72, .78)), (r'^ri_og[17]$', (.28, .20, .72, .37)), (r'^ri_og[456]$', (.28, .27, .72, .85)),
     (r'^ri_kiosk_l$', (.12, .29, .95, .78)), (r'^ri_kiosk_r$', (.03, .38, .35, .72)), (r'^ri_tuer$', (.14, .14, .86, .27)),
     (r'^e_og\d$', (.25, .12, .78, .68)), (r'^k_og\d$', (.27, .12, .77, .72)), (r'^p_og\d$', (.10, .20, .92, .68)),
     (r'^g_eg_f\d$', (.25, .12, .75, .62)), (r'^l_schau\d+$', (.04, .24, .96, .76)), (r'^l_tuer\d+$', (.18, .30, .82, .64)),
@@ -45,8 +45,8 @@ def glas_art(k):
     return None
 def maske(im, r, k=''):
     if isinstance(r, list):   # Rechtecke aus der Tabelle, je Seite 6 % nach innen
-        h, w = im.size[1], im.size[0]; out = np.zeros((h, w), bool)
-        for u0, v0, u1, v1 in r: du, dv = (u1 - u0) * .06, (v1 - v0) * .04; out[int((v0 + dv) * h):int((v1 - dv) * h), int((u0 + du) * w):int((u1 - du) * w)] = True
+        h, w = im.size[1], im.size[0]; out = np.zeros((h, w), 'uint8')
+        for i, (u0, v0, u1, v1) in enumerate(r): du, dv = (u1 - u0) * .06, (v1 - v0) * .04; out[int((v0 + dv) * h):int((v1 - dv) * h), int((u0 + du) * w):int((u1 - du) * w)] = i + 1
         return out
     a = np.asarray(im.convert('RGB'), dtype=float); h, w, _ = a.shape
     rand = np.concatenate([a[:, :max(2, w // 14)].reshape(-1, 3), a[:, -max(2, w // 14):].reshape(-1, 3)])
@@ -59,7 +59,7 @@ def mit_glas(k, url):
     r = glas_art(k)
     if not r: return None
     roh = base64.b64decode(url.split(',', 1)[1]); im = Image.open(io.BytesIO(roh)).convert('RGB')
-    m = maske(im, r); al = np.where(m, 200, 255).astype('uint8'); rgba = Image.merge('RGBA', (*im.split(), Image.fromarray(al)))
+    m = maske(im, r); al = (np.where(m > 0, 152 + 8 * m.astype(int), 255) if m.dtype == np.uint8 else np.where(m, 200, 255)).astype('uint8'); m = m > 0; rgba = Image.merge('RGBA', (*im.split(), Image.fromarray(al)))
     b = io.BytesIO(); rgba.save(b, 'WEBP', quality=90, method=4); GEMACHT.append((k, im, m))
     return 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode()
 def blatt(pfad):

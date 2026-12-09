@@ -1,4 +1,4 @@
-# Bauzettel Licht – Sonne, Schatten, Tag und Nacht, Laternen, Fenster (Fassung 1, 09.12.2026, 13:48, wartet auf Okay)
+# Bauzettel Licht – Sonne, Schatten, Tag und Nacht, Laternen, Fenster (Fassung 1, 09.12.2026, 13:48; Okay 13:58 „Okay, Schatten als Schraffur“; gebaut, Ergebnis in Abschnitt 9)
 
 Auftrag `2026-12-09-1348-licht`. Meldung des Projektinhabers (09.12., 13:43): „Was mir auffällt, es gibt keine Beleuchtung generell. Deswegen wirkt alles etwas dull, obwohl es schon Texturen gibt.“ Wunsch laut Projekt-Chat: so authentisch und immersiv wie möglich, Leistung am Mac wichtig.
 
@@ -70,6 +70,15 @@ LI1–LI8 grün, Gegenproben rot, Bildrunde geprüft (zweiter Prüfer: „Was da
 - Innenräume des H-Strangs bekommen Sonne durch die Wand → Innen nur Umgebungslicht und Schatten (die Wand wirft ihn).
 - Fenstererkennung trifft Mauerwerk → Anteil je Fassadenbild ins Prüfprotokoll, Probebild je Fassade.
 - Nacht zu dunkel zum Spielen → Mindesthelligkeit, LI1 hat eine Untergrenze (≥ 18 % von Mittag).
+
+## 9. Ergebnis (09.12.2026, abends)
+**Gebaut:** Stufen 1–3 hinter dem Schalter `LICHT=1` (Abschnitt MH-L in `welt3.py`); Kern `src/k3/licht.js`, Schicht `tools/karte3/licht_schicht.js`, Shader `tools/karte3/licht.glsl`, Glasmasken `tools/karte3/licht_glas.py` (Blatt `art/karte3/licht/glas-blatt.jpg`, 81 Bilder; bei Tabellen-Fassaden trägt das Alpha die Fensternummer, damit ein Fenster ganz an oder aus ist). 2 317 Laternen. 5 Sprungpunkte „Test: Licht …“ stellen beim Sprung die Uhr (Feld `lichtUhr`). URL: `?licht=0` aus, `?licht=1` ohne Schatten, `?fenster=0` ohne Fenster- und Ladenlicht.
+
+**Zweiter Prüfer (35 Befunde) – behoben:** Ladentüren leuchteten die ganze Nacht (jetzt wie Schaufenster bis 22 Uhr); rund um die Uhr offen nur Kiosk, Tankstelle, Spielhalle (wie Stufe 3); halbe und gesprenkelte Fenster (Fensternummer im Alpha, Hausfarbe gerundet, Raster 1 m); Lichtkarte wackelte (auf Texel eingerastet) und lief tagsüber weiter; Scheinwerfer am Wagen dunkel und bei Fahrtrichtung genau Nord/Süd ganz weg; Schattenversatz 0,48 m (jetzt rund 0,14 m); Laternenlicht an Wänden schwächer und nur bis 5 m Höhe; nachts keine Schraffur mehr (nur Schatten am Tag); Fenster weniger grell; Sprungpunkt „Fenster am Abend“ lag genau auf dem Start (jeder Sprung zum Start hätte die Uhr gestellt); Glasregel ri_og7; Texte der Sprungpunkte. Prüfung: LI4 misst den Ring 1–2,5 m um die Laterne (ohne Lampenkopf), LI8 verlangt ≥ 15 m Weg und mindestens einen Schattendurchgang, LI7 liest auch die Fehler der Schicht.
+
+**Abweichungen vom Bauzettel (offen, nicht gebaut):** Kontaktschatten am Wandfuß fehlt; Autos und Leute werfen keine Schatten; eingebranntes Bodenlicht des Motors (Z. 183) bleibt; „innen nur Umgebungslicht“ fehlt (Innenräume bekommen das Licht wie außen); Laternenlicht ohne Verdeckung (fällt auch in Höfe hinter Häusern); Laternenseite aus dem Feldraster `typ()` statt aus dem Spurnetz (A3); eigene Öffnungszeiten-Liste statt der Abfrage aus `aktionen.js` (A4); die Schattenkarte zeichnet alle Puffer der Stadt (Abschnitt 5 versprach nur die nahen) – am Mac auf Ruckeln alle 15 m achten. **LI2 und LI3 im Test sind schwächer als die Tabelle in Abschnitt 6** (F88): LI2 misst dieselbe Fassade um 9 und 15 Uhr (≥ 12 %), LI3 den Anteil geänderter Bildpunkte von oben (≥ 4 %); die Fassung nach Tabelle (zwei Wände um 11 Uhr ≥ 25 %; eine Bodenstelle 9/16 Uhr) ist noch zu schreiben. LI5 prüft das Bild nur um 21 Uhr.
+
+**Frage an den Projektinhaber (Design):** Laternenfarbe. Gebaut ist warmes Natriumlicht (gelb-orange). Der zweite Prüfer merkt an, dass in vielen DDR-Städten weiß-bläuliche Quecksilberdampf-Leuchten standen (nicht geprüft). Beides geht mit einer Zahl.
 
 ## Quellen
 - `docs/plan/stil.md` Fassung 2 (12.11.2026): gedeckte Palette, Graphit-/Kreuzschraffur, „Kräftige Akzente nur an … Schildern, Reklame“ – Stand gelesen 09.12.

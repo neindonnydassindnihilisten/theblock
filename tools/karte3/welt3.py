@@ -2044,21 +2044,21 @@ if os.environ.get('SPIEL_KIT') == '1' and os.path.exists('art/spiel/autos/autos.
             fehlt='Laster über 6,5 m und Zweiräder bleiben Kästen (wie im Verkehr); Bilder der drei Modelle noch nicht abgenommen (Befunde Nacht 07.12., „erstmal egal“); in der Ego-Sicht wird der eigene Wagen nicht gezeichnet.'))
 # SPIELFASSUNG Ende
 # MH-L Sprungpunkte Anfang (Auftrag 2026-12-09-1348-licht, Regel 16): „Test: Licht …“ mit Feld lichtUhr (licht_schicht.js stellt beim Sprung die Uhr vorwärts auf diese Stunde).
-# Orte gemessen in der Probe 09.12.: Start 1075/1140, Laterne 1085,8/1141,8 (Nachbar 1095,4/1163,0), Kiosk 1162/1140 (Blick von 1166,9/1144,9). Nur mit LICHT=1 und SPIEL=1.
+# Kein Licht-Punkt liegt genau auf dem Start (sonst stellt jeder Sprung zum Start die Uhr, Befund 29). Orte gemessen in der Probe 09.12.: Start 1075/1140, Laterne 1085,8/1141,8 (Nachbar 1095,4/1163,0), Kiosk 1162/1140 (Blick von 1166,9/1144,9). Nur mit LICHT=1 und SPIEL=1.
 if os.environ.get('LICHT') == '1' and os.environ.get('SPIEL') == '1':
     _LF = 'Licht ist neu (Auftrag 09.12.). Läuft es am Mac nicht flüssig: Adresse mit ?licht=1 (ohne Schatten) oder ?licht=0 (ohne Licht) öffnen und Bescheid geben. '
     for _o in reversed([
         dict(n='Test: Licht – Laternen bei Nacht', x=1088.66, z=1148.18, blick=2.714, lichtUhr=23,
              soll='23 Uhr an einer Straße mit Laternen (alle 28 m am Bordstein, warmes Natriumlicht). Unter jeder Laterne ein heller Fleck auf Gehweg und Fahrbahn, dazwischen dunkel; die Lampenköpfe leuchten. '
-                  'Autos werfen Scheinwerferkegel nach vorn und haben rote Rücklichter. Fenster: etwa jedes zweite leuchtet warm, ab Mitternacht immer weniger. Achte auf: Stimmung, zu hell oder zu dunkel, flackert etwas.',
-             fehlt='Laternen sind einfache graue Masten (noch kein gezeichnetes Modell); Licht fällt nur von oben auf den Boden und die unteren Wände (keine Schatten der Laternen); Scheinwerfer nur auf dem Boden.'),
-        dict(n='Test: Licht – Fenster am Abend', x=1075.0, z=1140.0, blick=-0.197, lichtUhr=21,
-             soll='21 Uhr am Start: die Häuser vor dir haben erleuchtete Fenster (warm, ein paar bläulich wie ein Fernseher), immer ganze Fenster. Schaufenster sind bis 22 Uhr hell, Kiosk, Imbiss, Kneipe die ganze Nacht. '
+                  'Autos werfen Scheinwerferkegel nach vorn und haben rote Rücklichter. Fenster: um 23 Uhr leuchtet rund ein Drittel warm, ab Mitternacht immer weniger. Achte auf: Stimmung, zu hell oder zu dunkel, flackert etwas.',
+             fehlt='Laternen sind einfache graue Masten (noch kein gezeichnetes Modell); Licht fällt nur von oben auf den Boden und schwach auf die unteren Wände, auch durch Wände hindurch in Höfe (keine Verdeckung); Scheinwerfer nur auf dem Boden.'),
+        dict(n='Test: Licht – Fenster am Abend', x=1075.0, z=1143.0, blick=-0.197, lichtUhr=21,
+             soll='21 Uhr am Start: die Häuser vor dir haben erleuchtete Fenster (warm, ein paar bläulich wie ein Fernseher), immer ganze Fenster. Schaufenster und Ladentüren sind bis 22 Uhr hell, danach nur noch Kiosk, Tankstelle und Spielhalle. '
                   'Mit Z die Uhr weiterdrehen: ab Mitternacht gehen die meisten Fenster aus, ab 5 Uhr wieder einige an.',
              fehlt='Welche Fenster leuchten, ist zufällig je Fenster und Stunde, nicht an Bewohner gebunden. Innenräume (Häuser begehbar) haben selbst noch kein Licht.'),
         dict(n='Test: Licht – Kiosk in der Nacht', x=1166.95, z=1144.95, blick=-0.785, lichtUhr=2,
-             soll='2 Uhr nachts vor einem Kiosk: er hat als einziger Laden offen, Schaufenster und Tür leuchten und werfen Licht auf den Gehweg. Gewöhnliche Läden sind dunkel.',
-             fehlt='Der Kiosk-Innenraum ist nicht beleuchtet; keine Leuchtreklame.'),
+             soll='2 Uhr nachts vor einem Kiosk: er hat offen (wie Tankstelle und Spielhalle), seine Scheibe leuchtet und er wirft Licht auf Gehweg und Wand. Gewöhnliche Läden sind um diese Zeit dunkel.',
+             fehlt='Der Kiosk-Innenraum ist nicht beleuchtet; keine Leuchtreklame; Tankstelle und Spielhalle leuchten nur als Lichtfleck am Boden, ihre Schaufenster bleiben dunkel.'),
         dict(n='Test: Licht – Schatten am Vormittag', x=1075.0, z=1146.0, blick=-0.197, lichtUhr=9,
              soll='9 Uhr: die Sonne steht im Osten, Häuser, Mauern und Laternenmasten werfen Schatten, die als Graphit-Schraffur gezeichnet sind (Striche statt grauer Fläche, nah deutlicher, in der Ferne weich). '
                   'Mit Z die Uhr weiterdrehen: die Schatten wandern, mittags kurz, abends lang und warm. Sicht 1 (von oben) zeigt es am besten.',
@@ -2524,7 +2524,7 @@ if os.environ.get('LICHT') == '1' and os.environ.get('SPIEL') == '1':
         ("gl.clearColor(.937,.914,.863,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);", "if(window.__lichtVor)__lichtVor(gl,eye,ziel,w,h);gl.clearColor(.937,.914,.863,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);"),
         ("for(const key in kitG){gl.uniform1f(gl.getUniformLocation(P_KIT,'modus'),", "for(const key in kitG){window.__lichtKey&&__lichtKey(P_KIT,key);gl.uniform1f(gl.getUniformLocation(P_KIT,'modus'),"),
         ("else t=texture(T,vuv/skala).rgb;o=vec4(dunst(t*vc,vd),1.);}", "else{vec4 t4=texture(T,vuv/skala);t=t4.rgb;lGlas=t4.a<.9?1.:0.;lUV=vuv/skala;}o=vec4(dunst(t*vc,vd),1.);}"),
-        ("textureGrad(T,vec2(vuv.x,v),dFdx(q),dFdy(q)).rgb;}", "textureGrad(T,vec2(vuv.x,v),dFdx(q),dFdy(q)).rgb;if(g>=0.){float a4=textureGrad(T,vec2(vuv.x,v),dFdx(q),dFdy(q)).a;lGlas=a4<.9?1.:0.;lFm=1.;lFid=vec3(floor(vuv.x*lAch)+vc.x*131.,floor(g)+vc.y*71.,vc.z*53.);}}"),
+        ("textureGrad(T,vec2(vuv.x,v),dFdx(q),dFdy(q)).rgb;}", "textureGrad(T,vec2(vuv.x,v),dFdx(q),dFdy(q)).rgb;if(g>=0.){float a4=textureGrad(T,vec2(vuv.x,v),dFdx(q),dFdy(q)).a;float a8=a4*255.;lGlas=a8<235.?1.:0.;lFm=1.;vec3 vq=floor(vc*64.+.5);lFid=vec3(floor(vuv.x)*9.+floor((a8-152.)/8.+.5)+vq.x*131.,floor(g)+vq.y*71.,vq.z*53.);}}"),
         ("setz(P_TEX);gl.uniform1i(gl.getUniformLocation(P_TEX,'T'),0);let dynD=0;", "setz(P_TEX);gl.uniform1i(gl.getUniformLocation(P_TEX,'T'),0);window.__lichtFlach&&__lichtFlach(P_TEX,1);let dynD=0;"),
         ("if(autoV.length){if(!autoB)autoB=puffer(", "if(window.__lichtZeichne)rufe+=__lichtZeichne(setz,kr);if(autoV.length){if(!autoB)autoB=puffer("),
     ]

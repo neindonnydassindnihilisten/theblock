@@ -10,7 +10,7 @@
     laterneAbstand: 28,            // m entlang des Gehwegs
     laterneRand: 0.5,              // m vor der Bordsteinkante
     laterneMin: 13,                // m Mindestabstand zweier Laternen
-    rundUm: ['kiosk', 'tankstelle', 'spielhalle', 'imbiss', 'kneipe', 'bar', 'club', 'nachtclub'],   // Läden, die nachts offen und hell sind (Referenz 4)
+    rundUm: ['kiosk', 'tankstelle', 'spielhalle'],   // Läden, die nachts offen und hell sind (Referenz 4; Bauzettel Stufe 3, Befund 34 des zweiten Prüfers)
     offen: [8, 20],                // gewöhnliche Läden
   };
   // Stützstellen je Stunde: Sonne (Farbe × Stärke), Himmelslicht oben, Bodenlicht unten, Laternen an (0–1)

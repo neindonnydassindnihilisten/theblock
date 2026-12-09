@@ -87,22 +87,23 @@ precision highp float;in vec2 q;in vec3 f;out vec4 o;void main(){float r=length(
 
   // ---------- Lichtkarte: Laternen, Läden, Scheinwerfer (nachts jedes zweite Bild) ----------
   function lichtkarte(C, f, h) {
-    S.bild++; if (S.lmLetzt && S.bild % 2) return;
+    S.bild++; if (S.lmLetzt && f.laternen > 0 && S.bild % 2) return;
+    const tx = LM_HALB * 2 / LM_N, cx = Math.round(C[0] / tx) * tx, cz = Math.round(C[2] / tx) * tx; C = [cx, C[1], cz];   /* auf Texel eingerastet: Flecken wackeln nicht */
     const B = [C[0] - LM_HALB, C[2] - LM_HALB, LM_HALB * 2, bodenY(C[0], C[2])]; S.lmB = B; S.lmLetzt = true;
     const V = [], kegel = (x, z, r, c, dx, dz, lang, breit) => {   // runder Fleck (dx=0) oder Kegel in Fahrtrichtung
-      if (!dx) { for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) V.push(x + u * r, 0, z + v * r, u, v, c[0], c[1], c[2]); return; }
-      const rx = -dz, rz = dx; for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) V.push(x + dx * lang * (v + 1) / 2 + rx * breit * u, 0, z + dz * lang * (v + 1) / 2 + rz * breit * u, u, v * .9, c[0], c[1], c[2]); };
+      if (dx == null) { for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) V.push(x + u * r, 0, z + v * r, u, v, c[0], c[1], c[2]); return; }
+      const rx = -dz, rz = dx; for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) V.push(x + dx * lang * (v + 1) / 2 + rx * breit * u, 0, z + dz * lang * (v + 1) / 2 + rz * breit * u, u * Math.max(.35, (v + 1) / 2), (v + 1) / 2 * .95, c[0], c[1], c[2]); };   /* am Wagen hell, nach vorn auslaufend */
     const nat = [1, .66, .3].map(v => v * .95 * f.laternen);   // Natriumdampf, warm-gelb
     const i0 = Math.floor((C[0] - LM_HALB) / 64), i1 = Math.floor((C[0] + LM_HALB) / 64), j0 = Math.floor((C[2] - LM_HALB) / 64), j1 = Math.floor((C[2] + LM_HALB) / 64);
-    if (f.laternen > 0) for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) for (const q of S.LG.get(i + ',' + j) || []) kegel(q.lx, q.lz, 11, nat);
+    if (f.laternen > 0) for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) for (const q of S.LG.get(i + ',' + j) || []) kegel(q.lx, q.lz, 11, nat, null);
     if (FENSTER && f.laternen > 0) for (const l of S.LAEDEN) { if (Math.abs(l.x - C[0]) > LM_HALB || Math.abs(l.z - C[2]) > LM_HALB) continue;
       const rund = LK.ladenOffen(l.art, 3); if (!LK.ladenOffen(l.art, h) && !(h >= 16 && h < 22)) continue;   // Schaufenster bis 22 Uhr hell, Kiosk & Co. die ganze Nacht
-      kegel(l.x, l.z, rund ? 6.5 : 4.5, [1, .8, .52].map(v => v * (rund ? .9 : .55) * f.laternen)); }
+      kegel(l.x, l.z, rund ? 6.5 : 4.5, [1, .8, .52].map(v => v * (rund ? .9 : .55) * f.laternen), null); }
     const K3 = window.__k3 && window.__k3(), V3 = K3 && K3.V;
     if (V3 && f.laternen > 0) for (const c of V3.autos || []) { const q = V3.koerper(c); if (Math.abs(q.x - C[0]) > LM_HALB - 20 || Math.abs(q.y - C[2]) > LM_HALB - 20) continue;
       const b = q.a + Math.PI / 2, fx = Math.sin(b), fz = -Math.cos(b), L2 = (c.l || 4.2) / 2;
       kegel(q.x + fx * L2, q.y + fz * L2, 0, [1, .93, .78].map(v => v * .8 * f.laternen), fx, fz, 17, 3.6);
-      kegel(q.x - fx * L2, q.y - fz * L2, 1.4, [.9, .1, .06].map(v => v * .5 * f.laternen)); }
+      kegel(q.x - fx * L2, q.y - fz * L2, 1.4, [.9, .1, .06].map(v => v * .5 * f.laternen), null); }
     gl.bindFramebuffer(gl.FRAMEBUFFER, S.lmF); gl.viewport(0, 0, LM_N, LM_N); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); gl.disable(gl.DEPTH_TEST);
     if (V.length) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.useProgram(S.P_LK); gl.uniform4f(gl.getUniformLocation(S.P_LK, 'B'), B[0], B[1], B[2], 0);
       gl.bindVertexArray(S.lkB.vao); gl.bindBuffer(gl.ARRAY_BUFFER, S.lkB.b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(V), gl.DYNAMIC_DRAW); gl.drawArrays(gl.TRIANGLES, 0, V.length / 8); gl.disable(gl.BLEND); }
@@ -122,13 +123,13 @@ precision highp float;in vec2 q;in vec3 f;out vec4 o;void main(){float r=length(
       const hh = stunde(), son = LK.sonne(hh), f = LK.farben(hh); S.h = hh; S.f = f; S.son = son;
       const C = [ziel[0], bodenY(ziel[0], ziel[2]), ziel[2]];
       if (STUFE >= 2 && son.tag && son.dir[1] > 0.04) schatten(C, son);
-      if (f.laternen > 0 || S.lmLetzt) lichtkarte(C, f, hh);
+      if (f.laternen > 0 || S.lmLetzt) { lichtkarte(C, f, hh); if (!(f.laternen > 0)) S.lmLetzt = false; }
       gl.activeTexture(gl.TEXTURE15); gl.bindTexture(gl.TEXTURE_2D, S.sm); gl.activeTexture(gl.TEXTURE14); gl.bindTexture(gl.TEXTURE_2D, S.lm); gl.activeTexture(gl.TEXTURE0);
       gl.viewport(0, 0, w, h); S.eye = eye; S.ziel = ziel; S.wh = [w, h, window.__kam ? window.__kam.modus : -1]; S.bildNr = (S.bildNr || 0) + 1;
     } catch (e) { zaehl.fehler = String(e); console.error('licht', e); window.__lichtVor = null; }
   };
   // ---------- Haken: Uniforms je Programm (aus setz des Motors) ----------
-  const ORT = ['lAn', 'lEmit', 'lFlach', 'lSDir', 'lSCol', 'lHim', 'lBod', 'lEye', 'lLat', 'lFen', 'lNacht', 'lSMan', 'lLVP', 'lLMb', 'lGlasAn', 'lSchr', 'lTag', 'lAch'];
+  const ORT = ['lAn', 'lEmit', 'lFlach', 'lSDir', 'lSCol', 'lHim', 'lBod', 'lEye', 'lLat', 'lFen', 'lNacht', 'lSMan', 'lLVP', 'lLMb', 'lGlasAn', 'lSchr', 'lTag'];
   window.__lichtU = p => {
     if (!S || !S.f) return; let u = S.uni.get(p); if (!u) { u = {}; for (const n of ORT) u[n] = gl.getUniformLocation(p, n); S.uni.set(p, u); }
     if (!u.lAn) return; const f = S.f, d = S.son.dir, tag = S.son.tag ? Math.min(1, S.son.dir[1] * 4) : 0;
@@ -136,12 +137,11 @@ precision highp float;in vec2 q;in vec3 f;out vec4 o;void main(){float r=length(
     gl.uniform3fv(u.lSDir, d); gl.uniform3fv(u.lSCol, S.son.tag ? f.sonne : [.05, .06, .09]); gl.uniform3fv(u.lHim, f.himmel); gl.uniform3fv(u.lBod, f.boden); gl.uniform3fv(u.lEye, S.eye);
     gl.uniform1f(u.lLat, f.laternen); gl.uniform1f(u.lFen, FENSTER ? LK.fensterAnteil(S.h) : 0); gl.uniform1f(u.lNacht, 1 - tag);
     gl.uniform1f(u.lSMan, STUFE >= 2 && S.letzt && S.son.tag ? 1 : 0); gl.uniformMatrix4fv(u.lLVP, false, S.LVP); gl.uniform4fv(u.lLMb, S.lmB);
-    gl.uniform1f(u.lGlasAn, 0); gl.uniform1f(u.lAch, 4); gl.uniform1f(u.lSchr, 1); gl.uniform1f(u.lTag, tag);
+    gl.uniform1f(u.lGlasAn, 0); gl.uniform1f(u.lSchr, 1); gl.uniform1f(u.lTag, tag);
   };
   // Fassadenbild: welche Art Glas (1 Wohnung → Anteil, 2 Schaufenster → bis 22 Uhr, 3 Kiosk/Tür → ganze Nacht)
-  const glasArt = k => /^ri_kiosk|^l_tuer/.test(k) ? 3 : /^l_schau/.test(k) ? 2 : /og\d|^g_eg_f|^ri_tuer|^f2_|^f_(kern|mitte|einfach|halle|altbau|platte)$/.test(k) ? 1 : 0;
+  const glasArt = k => /^ri_kiosk/.test(k) ? 3 : /^l_schau|^l_tuer/.test(k) ? 2 : /og\d|^g_eg_f|^ri_tuer|^f2_|^f_(kern|mitte|einfach|halle|altbau|platte)$/.test(k) ? 1 : 0;
   window.__lichtKey = (p, key) => { if (!S || !S.f) return; const u = S.uni.get(p); if (!u || !u.lGlasAn) return; const a = glasArt(key), h = S.h;
-    gl.uniform1f(u.lAch, /^f_/.test(key) ? 3 : 4);   // Fensterachsen je Bildbreite: Welt-Kit 3, alte Fassaden 4
     gl.uniform1f(u.lGlasAn, !FENSTER ? 0 : a === 1 ? LK.fensterAnteil(h) : a === 2 ? (h >= 16 && h < 22 ? 1 : (h >= 6 && h < 8 ? 1 : 0)) : a === 3 ? 1 : 0); };
   window.__lichtFlach = (p, an) => { const u = S && S.uni.get(p); if (u && u.lFlach) gl.uniform1f(u.lFlach, an); };
   // ---------- Haken: Laternen zeichnen (vor den Wagen) ----------
