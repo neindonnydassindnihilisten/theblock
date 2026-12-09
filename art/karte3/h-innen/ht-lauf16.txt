@@ -1,4 +1,5 @@
-HT0 Zählung: 249 Läden mit Warenwand, 443 Haken, 443 Käufe, davon 31 Zigaretten über die Sucht; ohne Warenwand: 0 Hallen, 146 ohne Wand-Ware (Dienst), 30 ohne Raum
+Hinweis: Theke-Läden mit Wand-Ware ohne Kundenplatz (H2a): keine; Läden ohne Schließzeit (Fall zu nicht geprüft): 0; Grenzfälle 11°: 514; Punkte außerhalb (HT8): 3529
+HT0 Zählung: 249 Läden mit Warenwand, 443 Haken, 443 Käufe, davon 31 Zigaretten über die Sucht; ohne Warenwand: 0 Hallen, 146 ohne Wand-Ware (Dienst), 30 ohne Raum oder ohne Kundenplatz (Hallen, Läden ohne eigenen Raum)
 HT0 grün
 HT1 grün
 HT2 grün
@@ -7,4 +8,5 @@ HT4 grün
 HT5 grün
 HT6 grün
 HT7 grün
+HT8 grün
 ALLES GRÜN

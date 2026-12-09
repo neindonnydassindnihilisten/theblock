@@ -5,4 +5,5 @@ kaufzu → HT5 rot
 kaufdoppelt → HT5 rot
 verkaeuferstarr → HT6 rot
 ohnesucht → HT5 rot
-Gegenproben 7 von 7 rot
+imladenimmer → HT8 rot
+Gegenproben 8 von 8 rot
