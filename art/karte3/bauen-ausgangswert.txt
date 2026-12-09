@@ -1,0 +1,34 @@
+BU1: ROT – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/bauen.js'
+Require stack:
+- /home/user/theblock/test/k3-bauen.cjs
+BU2: ROT – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/bauen.js'
+Require stack:
+- /home/user/theblock/test/k3-bauen.cjs
+BU3: ROT – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/bauen.js'
+Require stack:
+- /home/user/theblock/test/k3-bauen.cjs
+BU4: ROT – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/bauen.js'
+Require stack:
+- /home/user/theblock/test/k3-bauen.cjs
+BU5: ROT – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/bauen.js'
+Require stack:
+- /home/user/theblock/test/k3-bauen.cjs
+BU6: ROT – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/bauen.js'
+Require stack:
+- /home/user/theblock/test/k3-bauen.cjs
+BU7: ROT – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/bauen.js'
+Require stack:
+- /home/user/theblock/test/k3-bauen.cjs
+BU8: ROT – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/bauen.js'
+Require stack:
+- /home/user/theblock/test/k3-bauen.cjs
+BU9: ROT – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/bauen.js'
+Require stack:
+- /home/user/theblock/test/k3-bauen.cjs
+BU10: ROT – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/bauen.js'
+Require stack:
+- /home/user/theblock/test/k3-bauen.cjs
+BU11: ROT – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/bauen.js'
+Require stack:
+- /home/user/theblock/test/k3-bauen.cjs
+ERGEBNIS: 0 von 11 Prüfungen grün
