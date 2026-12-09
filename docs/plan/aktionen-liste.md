@@ -27,11 +27,11 @@ Erzeugt mit `node tools/aktionen_liste.cjs`. Eine Wahrheit: diese Liste ist die 
 
 | Handlung | Entscheidung (Quelle) | Wo | Kern, Aufruf | Ereignis | Sichtbare Folge | Paket |
 |---|---|---|---|---|---|---|
-| Neue Kleidung kaufen (`kleidung_kaufen`) | Entsch. 25.11.: Loswerden „Beschreibung ändern (Kleidung, Auto); Lackierer; Untertauchen; Uniformen … stehlen“; Festnahme „Kaution oder bis morgen sitzen“ | laden | polizei2.js, `Q.kaufe_kleidung()` | kleidung_neu | Figur trägt andere Kleidung; Beschreibung passt nicht mehr | M1a |
+| Neue Kleidung kaufen (`kleidung_kaufen`) | Entsch. 25.11.: Loswerden „Beschreibung ändern (Kleidung, Auto); Lackierer; Untertauchen; Uniformen … stehlen“; Festnahme „Kaution oder bis morgen sitzen“ | klamotten | polizei2.js, `Q.kaufe_kleidung()` | kleidung_neu | Figur trägt andere Kleidung; Beschreibung passt nicht mehr | M1a |
 | Im Unterschlupf untertauchen (`untertauchen`) | Entsch. 25.11.: Loswerden „Beschreibung ändern (Kleidung, Auto); Lackierer; Untertauchen; Uniformen … stehlen“; Festnahme „Kaution oder bis morgen sitzen“ | unterschlupf | polizei2.js, `Q.rein()` | keins | Figur ist drinnen; Fahndung läuft ohne Sichtung aus | M1a |
 | Unterschlupf verlassen (`auftauchen`) | Entsch. 25.11.: Loswerden „Beschreibung ändern (Kleidung, Auto); Lackierer; Untertauchen; Uniformen … stehlen“; Festnahme „Kaution oder bis morgen sitzen“ | drin | polizei2.js, `Q.raus()` | keins | Figur steht vor der Tür | M1a |
 | Im Unterschlupf umziehen (`umziehen`) | Entsch. 25.11.: Loswerden „Beschreibung ändern (Kleidung, Auto); Lackierer; Untertauchen; Uniformen … stehlen“; Festnahme „Kaution oder bis morgen sitzen“ | drin | polizei2.js, `Q.umziehen()` | keins | andere Kleidung ohne Kauf | M1a |
-| Wagen umlackieren lassen (`lackieren`) | Entsch. 25.11.: Loswerden „Beschreibung ändern (Kleidung, Auto); Lackierer; Untertauchen; Uniformen … stehlen“; Festnahme „Kaution oder bis morgen sitzen“ | laden | polizei2.js, `Q.lackieren()` | keins; später: lackiert | Wagen 30 Spielminuten in der Werkstatt, danach andere Farbe | M1a |
+| Wagen umlackieren lassen (`lackieren`) | Entsch. 25.11.: Loswerden „Beschreibung ändern (Kleidung, Auto); Lackierer; Untertauchen; Uniformen … stehlen“; Festnahme „Kaution oder bis morgen sitzen“ | werkstatt | polizei2.js, `Q.lackieren()` | keins; später: lackiert | Wagen 30 Spielminuten in der Werkstatt, danach andere Farbe | M1a |
 | Uniform nehmen (`uniform`) | Entsch. 25.11.: Loswerden „Beschreibung ändern (Kleidung, Auto); Lackierer; Untertauchen; Uniformen … stehlen“; Festnahme „Kaution oder bis morgen sitzen“ | wache | polizei2.js, `Q.uniform()` | **keins – Tat ohne Ereignis, Lücke für M2** | Figur in Uniform; Polizei erkennt sie nicht als Gesuchte | M1a |
 | Kaution zahlen (`kaution`) | Entsch. 25.11.: Loswerden „Beschreibung ändern (Kleidung, Auto); Lackierer; Untertauchen; Uniformen … stehlen“; Festnahme „Kaution oder bis morgen sitzen“ | gewahrsam | polizei2.js, `Q.kaution()` | freigelassen | Figur frei vor der Wache, Bargeld weniger | M1a |
 | Bis morgen sitzen (`sitzen`) – automatisch | Entsch. 25.11.: Loswerden „Beschreibung ändern (Kleidung, Auto); Lackierer; Untertauchen; Uniformen … stehlen“; Festnahme „Kaution oder bis morgen sitzen“ | gewahrsam | polizei2.js, `Q.frei('gesessen') im Schritt` | freigelassen | frei um 8 Uhr; keine Handlung nötig (Warten) | M1a |
@@ -66,6 +66,7 @@ Erzeugt mit `node tools/aktionen_liste.cjs`. Eine Wahrheit: diese Liste ist die 
 | Bedrohen (auch Zeugen einschüchtern) (`bedrohen`) | Entsch. 25.11.: Umgang „Ansprechen (Sätze als Platzhalter), Bedrohen und Bestechen“; Polizei „wer ihn aufhält oder einschüchtert, verhindert die Meldung“ | person | npc2.js, `N2.bedrohen(person)` | bedrohung | Person gibt nach (schweigt 7 Tage), flieht, wehrt sich oder geht melden | M1a |
 | Geld abnehmen (`berauben`) | Entsch. 25.11.: Umgang „Ansprechen (Sätze als Platzhalter), Bedrohen und Bestechen“; Polizei „wer ihn aufhält oder einschüchtert, verhindert die Meldung“ | person | npc2.js, `N2.berauben(person)` | raub_passant | Beute aus dem Haushalt (schwarz), wenn die Person nachgibt | M1a |
 | Bestechen (`bestechen`) | Entsch. 25.11.: Umgang „Ansprechen (Sätze als Platzhalter), Bedrohen und Bestechen“; Polizei „wer ihn aufhält oder einschüchtert, verhindert die Meldung“ | person | npc2.js, `N2.bestechen(person, dm)` | **keins – Tat ohne Ereignis, Lücke für M2** | Person nimmt (schweigt 14 Tage) oder lehnt ab | M1a |
+| Melder aufhalten (dabeistehen) (`aufhalten`) – automatisch | Entsch. 25.11.: Umgang „Ansprechen (Sätze als Platzhalter), Bedrohen und Bestechen“; Polizei „wer ihn aufhält oder einschüchtert, verhindert die Meldung“ | person | polizei.js, `im Schritt: Spieler bis 3 m am Melder, 15 Spielminuten → gibt auf (Wahl Lauf 7)` | keins | keine eigene Taste: wirkt durch Stehenbleiben | M1a |
 | Leute reagieren aufeinander, Freunde (`beziehungen`) – automatisch | Entsch. 25.11.: Umgang „Ansprechen (Sätze als Platzhalter), Bedrohen und Bestechen“; Polizei „wer ihn aufhält oder einschüchtert, verhindert die Meldung“ | person | npc2.js, `im Schritt (Freunde, Gerücht)` | keins | keine Handlung des Spielers | M1a |
 
 ## Jobs
@@ -78,7 +79,7 @@ Erzeugt mit `node tools/aktionen_liste.cjs`. Eine Wahrheit: diese Liste ist die 
 | Kündigen (`kuendigen`) | Ausbau 27.11. Design Jobs: „Fahrjobs (selbst Taxi fahren, Kurier), Anstellung bei Läden und Betrieben, Kleinkram von der Straße, Lieferfahrer … Straßenbahnfahrer, Busfahrer“ | ueberall | arbeit.js, `Ar.kuendigen()` | keins | keine Stelle mehr | M1a |
 | Kurier-Runde annehmen (`kurier_annehmen`) | Ausbau 27.11. Design Jobs: „Fahrjobs (selbst Taxi fahren, Kurier), Anstellung bei Läden und Betrieben, Kleinkram von der Straße, Lieferfahrer … Straßenbahnfahrer, Busfahrer“ | laden | kurier.js, `Ku.annehmen(kiosk)` | keins; später: job_kurier | Päckchen an Haustüren bringen | M1a |
 | Kurier-Runde aufgeben (`kurier_aufgeben`) | Ausbau 27.11. Design Jobs: „Fahrjobs (selbst Taxi fahren, Kurier), Anstellung bei Läden und Betrieben, Kleinkram von der Straße, Lieferfahrer … Straßenbahnfahrer, Busfahrer“ | ueberall | kurier.js, `Ku.aufgeben()` | keins | Runde endet | M1a |
-| Pfandflaschen abgeben (`pfand_abgeben`) | Ausbau 27.11. Design Jobs: „Fahrjobs (selbst Taxi fahren, Kurier), Anstellung bei Läden und Betrieben, Kleinkram von der Straße, Lieferfahrer … Straßenbahnfahrer, Busfahrer“ | laden | kleinkram.js, `Kk.abgeben(laden)` | keins | Pfand bar | M1a |
+| Pfandflaschen abgeben (`pfand_abgeben`) | Ausbau 27.11. Umfang Aktivitäten: „Pfand, Fundsachen, Flohmarkt“; Jobs: „Kleinkram von der Straße“ | laden | kleinkram.js, `Kk.abgeben(laden)` | keins | Pfand bar | M1a |
 | Gitarre kaufen (`gitarre_kaufen`) | Ausbau 27.11. Design Jobs: „Fahrjobs (selbst Taxi fahren, Kurier), Anstellung bei Läden und Betrieben, Kleinkram von der Straße, Lieferfahrer … Straßenbahnfahrer, Busfahrer“ | laden | kleinkram.js, `Kk.kaufe_gitarre(laden)` | keins | Gitarre dabei | M1a |
 | Straßenmusik spielen (`musik_spielen`) | Ausbau 27.11. Design Jobs: „Fahrjobs (selbst Taxi fahren, Kurier), Anstellung bei Läden und Betrieben, Kleinkram von der Straße, Lieferfahrer … Straßenbahnfahrer, Busfahrer“ | ueberall | kleinkram.js, `Kk.spiele()` | job_musik | Leute bleiben stehen, Münzen | M1a |
 | Mit der Musik aufhören (`musik_aufhoeren`) | Ausbau 27.11. Design Jobs: „Fahrjobs (selbst Taxi fahren, Kurier), Anstellung bei Läden und Betrieben, Kleinkram von der Straße, Lieferfahrer … Straßenbahnfahrer, Busfahrer“ | ueberall | kleinkram.js, `Kk.hoere_auf()` | keins | Einnahmen bar | M1a |
@@ -102,8 +103,8 @@ Erzeugt mit `node tools/aktionen_liste.cjs`. Eine Wahrheit: diese Liste ist die 
 | Miete abholen (`miete_abholen`) | Ausbau 27.11. Umfang Unterwelt: „Immobilien; Ware und Ticken; Crews und Reviere; Heists“; 29.11. „Kauf auch mit Schwarzgeld“ | mietshaus | immobilien.js, `Im.miete_abholen(haus)` | keins | Bargeld (sauber) mehr | M1a |
 | Ware beim Hehler kaufen (`hehler_kaufen`) | Ausbau 27.11. Umfang Unterwelt: „Immobilien; Ware und Ticken; Crews und Reviere; Heists“; 29.11. „Kauf auch mit Schwarzgeld“ | hehler | ware.js, `Wa.kaufe(hehler, sorte, n)` | **keins – Tat ohne Ereignis, Lücke für M2** | Ware in der Tasche, Bargeld weniger | M1a |
 | Ware an einen Kunden verkaufen (`ticken`) | Ausbau 27.11. Umfang Unterwelt: „Immobilien; Ware und Ticken; Crews und Reviere; Heists“; 29.11. „Kauf auch mit Schwarzgeld“ | person | ware.js, `Wa.ticke(person, sorte)` | ticken | Bargeld (schwarz) mehr; Zeugen möglich | M1a |
-| Labor in der eigenen Wohnung einrichten (`labor_einrichten`) | Ausbau 27.11. Umfang Unterwelt: „Immobilien; Ware und Ticken; Crews und Reviere; Heists“; 29.11. „Kauf auch mit Schwarzgeld“ | wohnung | labor.js, `La.einrichte(wohnung, sorte)` | **keins – Tat ohne Ereignis, Lücke für M2** | Wohnung stellt Ware her | M1a |
-| Ware aus dem Labor holen (`labor_abholen`) | Ausbau 27.11. Umfang Unterwelt: „Immobilien; Ware und Ticken; Crews und Reviere; Heists“; 29.11. „Kauf auch mit Schwarzgeld“ | wohnung | labor.js, `La.abhole(wohnung)` | **keins – Tat ohne Ereignis, Lücke für M2** | Ware in der Tasche | M1a |
+| Labor in der eigenen Wohnung einrichten (`labor_einrichten`) | Ausbau 27.11. Umfang „Ware und Ticken“; Spur A Paket „Ware und Ticken (Hehler, Straßenpreis, Kunden, Labor)“ (ausbau-1127.md Abschnitt 2) | wohnung | labor.js, `La.einrichte(wohnung, sorte)` | **keins – Tat ohne Ereignis, Lücke für M2** | Wohnung stellt Ware her | M1a |
+| Ware aus dem Labor holen (`labor_abholen`) | Ausbau 27.11. Umfang „Ware und Ticken“; Spur A Paket „Ware und Ticken (Hehler, Straßenpreis, Kunden, Labor)“ (ausbau-1127.md Abschnitt 2) | wohnung | labor.js, `La.abhole(wohnung)` | **keins – Tat ohne Ereignis, Lücke für M2** | Ware in der Tasche | M1a |
 | Crews und Reviere (Respekt, Angriff) (`crews`) | Ausbau 27.11. Umfang Unterwelt: „Immobilien; Ware und Ticken; Crews und Reviere; Heists“; 29.11. „Kauf auch mit Schwarzgeld“ | person | crews.js | – | **Lücke:** Kern hängt über verknuepfe, nicht in der Gesamtwelt – M1b | M1b |
 | Heist (`heist`) | Ausbau 29.11., 16:3x: „Heists ruhen“ | ort | heist.js | – | **Lücke:** ruht (Entscheidung 29.11.) | R2 |
 
@@ -127,11 +128,12 @@ Erzeugt mit `node tools/aktionen_liste.cjs`. Eine Wahrheit: diese Liste ist die 
 
 | Handlung | Entscheidung (Quelle) | Wo | Kern, Aufruf | Ereignis | Sichtbare Folge | Paket |
 |---|---|---|---|---|---|---|
+| In den eigenen Wagen ein- und aussteigen (`wagen_ein_aus`) | Ausbau 27.11. Umfang Autos: „Wagentypen im Verkehr; Autos klauen; Schaden und Werkstatt; Autohändler, Garage, Tuning“ | auto | Motor | – | **Lücke:** Ein- und Aussteigen macht heute der Motor (Taste F); die Schicht übernimmt es beim Einbau als Haken, Motor gesperrt | M1c |
 | Auto klauen (aufbrechen oder Fahrer rauszerren) (`auto_klauen`) | Ausbau 27.11. Umfang Autos: „Wagentypen im Verkehr; Autos klauen; Schaden und Werkstatt; Autohändler, Garage, Tuning“ | ueberall | autoklau.js, `AK.versuche()` | auto_aufbruch | Figur sitzt im Wagen; Alarm, Besitzer, Zeugen | M1a |
-| Wagen reparieren lassen (`reparieren`) | Ausbau 27.11. Umfang Autos: „Wagentypen im Verkehr; Autos klauen; Schaden und Werkstatt; Autohändler, Garage, Tuning“ | laden | schaden.js, `SC.repariere()` | keins; später: auto_repariert | Wagen heil, Bargeld weniger | M1a |
-| Auto beim Händler kaufen (`auto_kaufen`) | Ausbau 27.11. Umfang Autos: „Wagentypen im Verkehr; Autos klauen; Schaden und Werkstatt; Autohändler, Garage, Tuning“ | laden | autohaendler.js, `AH.kaufe(modell)` | auto_gekauft | Wagen steht auf dem Hof | M1a |
-| Eigenen Wagen holen (`auto_holen`) | Ausbau 27.11. Umfang Autos: „Wagentypen im Verkehr; Autos klauen; Schaden und Werkstatt; Autohändler, Garage, Tuning“ | laden | autohaendler.js, `AH.hole(id)` | auto_geholt | Wagen steht bereit | M1a |
-| Wagen tunen (`tunen`) | Ausbau 27.11. Umfang Autos: „Wagentypen im Verkehr; Autos klauen; Schaden und Werkstatt; Autohändler, Garage, Tuning“ | laden | autohaendler.js, `AH.tune(art)` | auto_getunt | Wagen schneller | M1a |
+| Wagen reparieren lassen (`reparieren`) | Ausbau 27.11. Umfang Autos: „Wagentypen im Verkehr; Autos klauen; Schaden und Werkstatt; Autohändler, Garage, Tuning“ | werkstatt | schaden.js, `SC.repariere()` | keins; später: auto_repariert | Wagen heil, Bargeld weniger | M1a |
+| Auto beim Händler kaufen (`auto_kaufen`) | Ausbau 27.11. Umfang Autos: „Wagentypen im Verkehr; Autos klauen; Schaden und Werkstatt; Autohändler, Garage, Tuning“ | haendler | autohaendler.js, `AH.kaufe(modell)` | auto_gekauft | Wagen steht auf dem Hof | M1a |
+| Eigenen Wagen holen (`auto_holen`) | Ausbau 27.11. Umfang Autos: „Wagentypen im Verkehr; Autos klauen; Schaden und Werkstatt; Autohändler, Garage, Tuning“ | haendler | autohaendler.js, `AH.hole(id)` | auto_geholt | Wagen steht bereit | M1a |
+| Wagen tunen (`tunen`) | Ausbau 27.11. Umfang Autos: „Wagentypen im Verkehr; Autos klauen; Schaden und Werkstatt; Autohändler, Garage, Tuning“ | tuner | autohaendler.js, `AH.tune(art)` | auto_getunt | Wagen schneller | M1a |
 
 ## Technik
 
@@ -142,6 +144,17 @@ Erzeugt mit `node tools/aktionen_liste.cjs`. Eine Wahrheit: diese Liste ist die 
 | Zigaretten kaufen (`kippen_kaufen`) | Ausbau 27.11. Umfang Technik: „Speichern und Laden; Leben, Tod, Krankenhaus; Sucht und Nüchternheit“ | laden | sucht.js, `Su.kaufe(laden)` | keins | Schachtel, Bargeld weniger | M1a |
 | Rauchen (`rauchen`) | Ausbau 27.11. Umfang Technik: „Speichern und Laden; Leben, Tod, Krankenhaus; Sucht und Nüchternheit“ | ueberall | sucht.js, `Su.rauche()` | rauchen | Entzug weg, eine Kippe weniger | M1a |
 | Ware nehmen (`ware_nehmen`) | Ausbau 27.11. Umfang Technik: „Speichern und Laden; Leben, Tod, Krankenhaus; Sucht und Nüchternheit“ | ueberall | rausch.js, `Ra.nimm(sorte)` | ware_nehmen | Rausch, später Absturz | M1a |
+
+## Körper
+
+| Handlung | Entscheidung (Quelle) | Wo | Kern, Aufruf | Ereignis | Sichtbare Folge | Paket |
+|---|---|---|---|---|---|---|
+| Essen am Imbiss (heilt) (`essen`) | Entsch. 14.11., 02:21 „Essen wirkt“ (geplant-nicht-im-plan.md 2); Ausbau 27.11. „Leben, Tod, Krankenhaus“ | laden | leben.js | – | **Lücke:** leben.js iss() kann es; Kern hängt über verknuepfe – M1b; Wirkung auf Figurwerte M12 | M1b |
+
+## Technik
+
+| Handlung | Entscheidung (Quelle) | Wo | Kern, Aufruf | Ereignis | Sichtbare Folge | Paket |
+|---|---|---|---|---|---|---|
 | Im Krankenhaus behandeln lassen (`krankenhaus`) | Ausbau 27.11. Umfang Technik: „Speichern und Laden; Leben, Tod, Krankenhaus; Sucht und Nüchternheit“ | ort | leben.js | – | **Lücke:** Kern hängt über verknuepfe – M1b | M1b |
 
 ## Kampf
@@ -183,10 +196,4 @@ Erzeugt mit `node tools/aktionen_liste.cjs`. Eine Wahrheit: diese Liste ist die 
 | Glücksspiel (`gluecksspiel`) | geplant-nicht-im-plan.md (Abgleich 09.12.) | ort | – | – | **Lücke:** kein Kern | M13 |
 | Billard, Basketball, Tanzen (`freizeit`) | geplant-nicht-im-plan.md (Abgleich 09.12.) | ort | – | – | **Lücke:** kein Kern | M14 |
 
-## Körper
-
-| Handlung | Entscheidung (Quelle) | Wo | Kern, Aufruf | Ereignis | Sichtbare Folge | Paket |
-|---|---|---|---|---|---|---|
-| Essen (wirkt auf den Körper) (`essen`) | geplant-nicht-im-plan.md (Abgleich 09.12.) | ort | – | – | **Lücke:** Imbiss-Kauf ohne Wirkung | M12 |
-
-Zusammen: 107 Zeilen, davon 79 in M1a gebaut, 25 Lücken bzw. andere Pakete, 3 automatisch (keine Handlung des Spielers).
+Zusammen: 109 Zeilen, davon 79 in M1a gebaut, 26 Lücken bzw. andere Pakete, 4 automatisch (keine Handlung des Spielers).
