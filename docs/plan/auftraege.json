@@ -39493,13 +39493,49 @@
     {
      "nr": 3,
      "text": "Schicht in der Hauptfassung, Weltprüfung grün, Gegenproben (tuerzu, bodenweg, ohne) rot",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
        "datei": "art/karte3/h-innen/hw-nachher.txt",
        "enthaelt": [
-        "ALLES GRÜN"
+        "ALLES GRÜN",
+        "rc=0"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hw-gegenprobe-tuerzu.txt",
+       "enthaelt": [
+        "GEGENPROBE tuerzu: HW2 schlägt an"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hw-gegenprobe-bodenweg.txt",
+       "enthaelt": [
+        "GEGENPROBE bodenweg: HW4 schlägt an"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hw-gegenprobe-kamera.txt",
+       "enthaelt": [
+        "GEGENPROBE kamera: HW8 schlägt an"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hw-gegenprobe-aussen.txt",
+       "enthaelt": [
+        "GEGENPROBE aussen: HW7 schlägt an"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/ladetest-h1c.txt",
+       "enthaelt": [
+        "LADETEST: ok"
        ]
       }
      ]
@@ -39507,7 +39543,7 @@
     {
      "nr": 4,
      "text": "Zweiter Prüfer als Subagent, Befunde behoben oder mit Grund offen",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
@@ -39552,7 +39588,9 @@
     "f4": "Werkzeug vor dem Bau: test/k3-haus-innen-welt.cjs (HW1–HW8); Ausgangswert art/karte3/h-innen/hw-vorher.txt (HW1 rot, Sprungpunkt und Schicht fehlen).",
     "f5": "Bild: hw8-innen.png aus der Schultersicht im EG hinter der Haustür; der Projektinhaber sieht es am Sprungpunkt „Test: Haus begehbar“ in der nächsten AKTUELL-Fassung.",
     "f6": "Kleinster Schritt: Schicht nur mit MH_H=1 und ?hausinnen=0 abschaltbar; Fassade, Motor, fahren.js, Karte unverändert."
-   }
+   },
+   "pruefer": "Zweiter Prüfer (Subagent, 09.12., 10:1x): 30 Befunde – Erzeuger galt für Passanten/Autos/Schichten (2–7), Höhenfenster (1, 12), Kameradecke (11), schwache Prüfungen (9, 10, 16–22), Leistung (23–27), Start ohne try (28), Sprungpunkt (30). Behoben bzw. mit Grund offen: Bauzettel „Zweiter Prüfer H1c“.",
+   "status": "erfüllt"
   },
   {
    "id": "2026-12-09-1019-u1b",

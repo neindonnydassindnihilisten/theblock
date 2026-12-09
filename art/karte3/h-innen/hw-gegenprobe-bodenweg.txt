@@ -1,0 +1,22 @@
+HW1 {"n":11,"jeBild":1,"mittel":53.02,"max":149.6}
+HW2 {"x":1035.87,"z":1037.1083333333258,"st":4.74,"drin":true} EG 4.74
+HW3 Proben 70 Innenwände EG 26 offen 0 []
+HW4 Räume 50 ohne Prüfpunkt 0 ohne Boden 40 [["103220-G1-0",1,8.94,4.769883317152657],["103220-G1-1",1,8.94,4.7891666491826355],["103220-G1-2",1,8.94,4.7738834031422925]] Läufe [{"y0":4.915,"y1":6.84,"oben":4.77,"maxS":0.175},{"y0":6.84,"y1":6.84,"oben":4.774,"maxS":0},{"y0":8.94,"y1":7.015,"oben":4.74,"maxS":0}]
+HW4 Treppen gehen {"laeufe":[{"ylo":4.915,"yhi":6.84,"hi":5.09,"ok":false},{"ylo":7.015,"yhi":8.94,"hi":4.77,"ok":false},{"ylo":9.12,"yhi":10.74,"hi":5.09,"ok":false},{"ylo":10.92,"yhi":12.54,"hi":4.77,"ok":false},{"ylo":12.72,"yhi":14.34,"hi":5.09,"ok":false},{"ylo":14.52,"yhi":16.14,"hi":4.77,"ok":false},{"ylo":16.304,"yhi":17.94,"hi":5.09,"ok":false},{"ylo":18.104,"yhi":19.74,"hi":4.77,"ok":false}],"fehlt":[],"ab":{"lo":4.74,"ziel":4.915}}
+HW4 oben {"soll":19.74,"ist":4.76635840455691,"drin":true}
+HW8 {"dreiecke":23287,"haeuser":11,"testhaus":1506}
+HW8 Kamera {"K":{"auge":[1036.4199999999998,6.405210390278845,1037.9217235256688,103220],"k":0.3399999999999996},"drin":true,"unterDecke":true,"haus":103220}
+HW5 {"fenster":true,"wand":false}
+HW7 {"k":400,"inH":132,"rand":134,"diff":[],"nd":0,"bd":[],"nb":0,"passant":true,"figur":true}
+HW7 Auto {"drin":false,"bewegt":2.58,"x":1035.87,"z":1040.78703291702,"im":true}
+HW6 {"erzeugt":false,"gesperrt":true,"d":118.29590631124977}
+HW1 ok
+HW2 ok
+HW3 ok
+HW4 ROT  Räume ohne Boden (ohne Prüfpunkt 0): [["103220-G1-0",1,8.94,4.769883317152657],["103220-G1-1",1,8.94,4.7891666491826355],["103220-G1-2",1,8.94,4.7738834031422925],["103220-G1-3",1,8.94,4.792833360036213]] · Treppe: [{"y0":4.915,"y1":6.84,"oben":4.77,"maxS":0.175},{"y0":6.84,"y1":6.84,"oben":4.774,"maxS":0},{"y0":8.94,"y1":7.015,"oben":4.74,"maxS":0}] · Lauf nicht hinaufgekommen: [{"ylo":4.915,"yhi
+HW5 ok
+HW6 ok
+HW7 ok
+HW8 ok
+GEGENPROBE bodenweg: HW4 schlägt an
+rc=0
