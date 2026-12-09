@@ -53,13 +53,14 @@
 2. Sollen die fal-Phasen (Pb) zuerst Schlag/Treffer oder Zielen/Schuss zeigen?
 3. (H0) Hoffenster: sollen Hofwände auch Fenster bekommen (heute ohne Raster, darum ohne Soll – WH5)?
 4. (H1) Grundrisse: Altbau mit zwei Wohnungen je Treppenhaus, große Häuser mit Hausflur – passt das, oder lieber mehr Treppenhäuser (dann bräuchte die Fassade mehr Haustüren)? Zielgrößen WH19.
-5. (H1) Ladentüren aus der Karte am Eckpfeiler (z. B. L260, WH18): an die nächste Ladenachse legen?
+5. (H1) Ladentüren am Eckpfeiler: **beantwortet 09.12., 09:46 – Ja, vorher auf andere Probleme prüfen** (WH27).
 
 ## Sprungpunkte
 - „Test: Kampf“ (Neu zum Testen): Hof 46 m vom Start, drei Gegner; Steuerung steht auf dem Zettel unten.
 - „Test: Auto-Bild – einsteigen“ (F1).
 
 ## Nächstes Paket
+- **Zuerst (klein, Okay 09.12., 09:46):** Ladentüren an der Hausecke in die nächste Ladenachse (WH27) – vorher prüfen, ob es andere Probleme verursacht (Nutzer von `D.tueren`, selber Laden, HI1/HI3/HI5, Tests von M); Einzelheiten `entscheidungen.md` 09.12., 09:46.
 - **H1c Einbau** im Umkreis 60 m (Haken `MH-H H1` in welt3.py, Schalter `MH_H=1`): Erzeuger in die Hauptfassung, Häuser im Umkreis erzeugen, über Bilder verteilt (WH16, große Körper bis 392 ms), Fassade bleibt bis H1b außen zu; Weltprüfung (Sturz, Kollision, Strahl im Motor), Sprungpunkt „Test: Haus begehbar“. Danach H1b Fenster als Öffnungen.
 - Nebenher (klein): Trennwand vor Hoffenster (Gruppengrenze so legen, dass sie kein Fenster der Hofwand trifft), Splitter-Räume im Laden-EG, W0-Häuser.
 
