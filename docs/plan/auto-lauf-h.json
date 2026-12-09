@@ -1,9 +1,9 @@
 {
  "status": "läuft",
  "start": "2026-12-09 05:48",
- "herzschlag": "2026-12-09 06:33",
+ "herzschlag": "2026-12-09 06:37",
  "strang": "H",
  "auftrag": "2026-12-09-0548-h1",
- "paket": "H1a: 3168 von 3213 Wohnhäusern grün; Befunde des zweiten Prüfers werden behoben",
+ "paket": "H1a Fassung 2: Prüfung geschärft (HI7 Größen, HI8 Stufen, Zeit je Haus höchstens), Erzeuger: Wohnungen nach Grundfläche offen",
  "notiz": "Lauf H 5 (2026-12-09 05:48): H1"
 }
