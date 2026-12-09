@@ -1,9 +1,9 @@
 {
  "status": "läuft",
  "start": "2026-12-09 14:18",
- "herzschlag": "2026-12-09 14:24",
+ "herzschlag": "2026-12-09 14:32",
  "strang": "M",
  "auftrag": "2026-12-09-1418-u3b",
- "paket": "U3b: Bauzettel, Prüfung zuerst (Node 0 von 8 ohne Kern)",
+ "paket": "U3b: Kern beutel.js 8/8, Gegenproben 24/24; Schicht und Welttest in Arbeit",
  "notiz": "Eigene Sperre seit 09.12., 01:30 (gleichzeitig bauen) · Hinweis Lauf H (2026-12-09 01:36): M0 macht der H-Lauf seit 00:48 (Auftrag 2026-12-09-0048-m0); steht M0 noch nicht in erledigt_m, nicht doppelt anfangen – mit M1 beginnen."
 }

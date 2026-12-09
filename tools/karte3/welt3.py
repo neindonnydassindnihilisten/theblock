@@ -2181,6 +2181,18 @@ if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
             soll='Stadtplan und Minikarte (Paket U3a; Entscheidungen 09.12., 00:36/00:37): Taste M öffnet den Stadtplan. Alle Läden und Orte stehen als Emailleschilder darauf (Farbe = Gruppe, zwei Buchstaben der Art). Zeiger auf ein Schild: Name, Art, Abstand und „Hier:“ mit den Handlungen, die man dort machen kann. Die eigene Position blinkt. Viertel und Straßen sind schon in der Grundansicht beschriftet (Namen sind Platzhalter). Oben die Filter je Gruppe – sie bleiben nach dem Neuladen. Linksklick setzt wie bisher das Ziel mit Route; Rechtsklick setzt eine Markierung (Ping), die nur auf Stadtplan und Minikarte steht (60 s, außerhalb der Minikarte als Marke am Rand); Rechtsklick auf die Markierung löscht sie. Nach Umbelegung der Taste (Pause → Einstellungen → Tasten) nennen Kopfzeile und Minikarte die neue Taste.',
             fehlt='Aussehen ist Platzhalter (Schilder, Farben und Marke aus Code, keine Bilder; Frage, ob Bilder per fal kommen sollen); viele Schilder decken sich bei weitem Zoom; Inventar und Telefon (U3b) und Statistik (U3c) folgen.'))
 # MH-M U3 Ende
+# MH-M U3b Anfang (Strang M, Auftrag 2026-12-09-1418-u3b, Bauzettel docs/plan/bauzettel-beutel-mh.md): Sprungpunkte „Test: Beutel – …“ (Waffenhändler) und „Test: Telefon – …“ (Telefonzelle der Aktionsschicht)
+if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
+    for _vor, _n, _soll, _fehlt in (('Test: Aktion – Waffenhändler', 'Test: Beutel – Waffen und Ausrüstung',
+            'Beutel in vier Reitern (Paket U3b; erfahrungen.md 15 „Beutel in Reitern (Waffen, Währung, Sammlung, Stand), Klick rüstet aus“). Der Sprung legt Pistole, Messer, 3 Flaschen und eine Sturmhaube hinein. Taste Tab öffnet und schließt den Beutel (Esc schließt auch). Reiter mit Klick oder ←/→; Waffen: Klick (oder ↑/↓ und Enter) nimmt die Waffe in die Hand – unten rechts erscheint sie, Fäuste sind immer da. Währung = Portemonnaie (Bargeld, davon schwarz). Sammlung: Ausrüstung, Beute, Ware, Fundsachen, Pfandflaschen, gesammelte Tonträger; Klick auf die Sturmhaube setzt sie auf bzw. ab. Stand: Plätze, Gewicht, Tempo, Leben, vermummt, sichtbar. Das Spiel läuft weiter, solange der Beutel offen ist; Tasten und Maus gehören dann nur ihm.',
+            'Aussehen ist Platzhalter (Papierzettel, Dinge als [Kennung], keine Bilder); kein Ablegen oder Wegwerfen im Beutel (das geht am Versteck über L); Statistikseite folgt mit U3c.'),
+        ('Test: Aktion – Telefonzelle', 'Test: Telefon – klingelnde Zelle',
+            'Telefon-Aufträge über die Telefonzelle (Paket U3b; kein Handy – Entscheidung 09.12., 00:35 Armbanduhr). Der Sprung stellt die Figur an die nächste Zelle, die gerade klingelt (je Viertel eine, Wechsel alle 6 Spielstunden). In 25 m Umkreis meldet sich das Klingeln. E nimmt ab: oben links der Hörer mit Art, Lohn und Zeit nach dem Abholen. E oder L: annehmen. Dann zeigt der Zettel den Schritt (abholen, bringen bzw. Fahrgast fahren) mit Restzeit, und das Ziel steht auf Stadtplan und Minikarte; nach dem Abholen steht dort auch, wenn am Ziel eine Kontrolle wartet. Ende mit Meldung (erledigt mit Lohn oder gescheitert mit Grund).',
+            'Aussehen ist Platzhalter; Auftraggeber und Texte sind [Platzhalter]; nach einem angenommenen Auftrag klingelt im selben Zeitfenster keine Zelle mehr (Regel des Kerns) – dann meldet der Sprung das.')):
+        _q = next((o for o in D['orte'] if o['n'] == _vor), None)
+        if _q:
+            D['orte'].insert(1, dict(n=_n, x=_q['x'], z=_q['z'], blick=_q.get('blick', 0.0), fest=1, neu=1, k='Neu zum Testen', soll=_soll, fehlt=_fehlt))
+# MH-M U3b Ende
 # SPIELFASSUNG Anfang: Böden, Himmel, Zugänge (Auftrag 2026-12-03-2135-boden-zugaenge, Bauzettel docs/plan/bauzettel-boden-zugaenge.md) – nur mit SPIEL_KIT=1 und
 # SPIEL_BODEN=probe (Flächen und Türbilder bis 120 m um die 6 Probestellen, Regel 18) oder SPIEL_BODEN=stadt. Himmel, Marken und Taste O gelten überall (Bedienung, keine Bauregel).
 _SBo = os.environ.get('SPIEL_BODEN')
@@ -2456,6 +2468,13 @@ if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
     _k = html.rindex('</script></body></html>')
     html = html[:_k] + '</script><script>' + open('src/k3/anzeige.js').read() + '\n;' + open('tools/karte3/anzeige_schicht.js').read() + html[_k:]
 # MH-M U2 Ende
+# MH-M U3b Anfang: Beutel-Kern und -Schicht nach der Anzeige (liest die Welt der Aktionsschicht, meldet über die Anzeige)
+if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
+    _pk = subprocess.run([sys.executable, 'tools/pruef_kommentar.py', 'tools/karte3/beutel_schicht.js', 'src/k3/beutel.js'], capture_output=True, text=True)
+    assert _pk.returncode == 0, 'U3b: Code im Zeilenkommentar (F86): ' + _pk.stdout
+    _k = html.rindex('</script></body></html>')
+    html = html[:_k] + '</script><script>' + open('src/k3/beutel.js').read() + '\n;' + open('tools/karte3/beutel_schicht.js').read() + html[_k:]
+# MH-M U3b Ende
 html = html.replace('__MB__', '%.1f' % (len(html.encode()) / 1e6))
 AUS = os.environ.get('AUS') or 'dist/der-block-karte3.html'
 os.makedirs('dist', exist_ok=True); open(AUS, 'w').write(html)
