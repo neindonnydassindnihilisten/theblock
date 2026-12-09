@@ -1,0 +1,5 @@
+GEGENPROBE meldung: AW6 rot – wie erwartet
+GEGENPROBE dauer: AW0 rot – wie erwartet
+GEGENPROBE geld: AW1 rot – wie erwartet
+GEGENPROBE taste: AW3 rot – wie erwartet
+GEGENPROBEN WELT: 4 von 4 wie erwartet (Hauptfassung 1f8e694f540e)
