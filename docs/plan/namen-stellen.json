@@ -162,6 +162,14 @@
    "anzahl": 4,
    "strang": "M",
    "paket": "K1b"
+  },
+  {
+   "datei": "src/k3/growhaus.js",
+   "wo": "SORTEN: Namen der drei Pflanzensorten",
+   "art": "Sortenname",
+   "anzahl": 3,
+   "strang": "M",
+   "paket": "K2a"
   }
  ]
 }

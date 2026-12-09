@@ -4,7 +4,8 @@ GH3 Säen und gießen: ohne Samen, 2 Töpfe am Platz, Flaschen je Topf
 GH4 Wachsen: feucht 48 h, Trockenpause 66 h, Musik 38.4 h, Musik ohne Tonträger 48 h; Ertrag 4
 GH5 Welken: 35,5 h da, 36,5 h weg; reif bleibt reif
 GH6 Samen bis Verkauf: Samen hafenkneipe, Wasser getraenkemarkt, säen, 4× gießen, 47 h nicht reif, 48,2 h ernten +4, rauchen, Verkauf nach 3 Läufern: {"n":2,"pf":2800}
-GH7 Zeitsprung: 30 h in Schritten = Sprung; Schlafen = 8 h Schritte
+GH7 Zeitsprung: 30 h in Schritten = Sprung; Schlafen = 8 h Schritte; mit Musik 80 h (Reife, Welken) = Sprung; Uhr rückwärts gewinnt nichts
 GH8 Schoki: ohne Presse, 1 Stück, 2 → 3, Tasche voll, Bahnhof
-GH9 Zustand: JSON hin und zurück, gleich weiter, 9 kaputte Stände abgewiesen
-ERGEBNIS: 9 von 9 Prüfungen grün
+GH9 Zustand: JSON hin und zurück, gleich weiter, 17 kaputte Stände abgewiesen, gießen und Prüfsumme nach dem Übertragen
+GH10 Ränder: Rest bleibt reif, Tasche voll, Ereignis, Aufmerksamkeit, nicht aufaddiert, Auto/Gewahrsam/unterwegs, Musik ohne Plattenspieler, falscher Laden, geschlossener Hehler
+ERGEBNIS: 10 von 10 Prüfungen grün

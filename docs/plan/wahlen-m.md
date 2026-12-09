@@ -78,3 +78,16 @@
 - **W-K1b-4:** Ware ins/aus dem Lager in den Mengen 1 / 10 / alles, gekappt an Lager (200) und Tasche.
 - **W-K1b-5:** Der Zustand der Basis (Anfang, Einstieg, Lager mit Munition, Schrank) reist in der Seite des Menüs, nicht im Spielstand-Kern – alte Stände bleiben ladbar; eine Seite ohne Basis lädt eine frische Basis.
 - **W-K1b-6 (zweiter Prüfer, Befunde 1, 6, 7):** Munition einer eingelagerten Waffe liegt mit im Lager; je Waffe ein Lagerplatz (eine zweite gleiche bleibt bei der Figur); Speichern im Kesselhaus nur am Bett, auch über das Pausenmenü.
+
+## K2a Growhaus (Lauf M 09.12., 20:18; entschieden nach Vorschlag, 09.–11.12., kippbar; Bauzettel `bauzettel-growhaus-mh.md`)
+- **W-K2-1:** Töpfe stehen an den 6 Lagerplätzen der Halle des Kesselhauses (Ort und Ebene aus basis.js), je Platz 4 (24); 2 leere Töpfe am ersten Platz von Anfang an („Die Anfänge stehen schon im Kesselhaus“). Lager und Töpfe teilen sich die Plätze.
+- **W-K2-2:** Topf mit Erde 15 DM, Presse 45 DM (Baumarkt, gekaufte Töpfe stehen gleich im Kesselhaus); Wasser 1 DM die Flasche, höchstens 12 dabei (Getränkemarkt, Getränkehandel, Supermarkt, Kaufhalle, Discounter, Spätkauf); Samen 5 DM beim Hehler (Geld verlässt die Stadt); Plattenspieler 120 DM im Elektroladen, einer.
+- **W-K2-3:** Sorten [Sorte 1]–[Sorte 3]: 48/72/96 feuchte Spielstunden, Ertrag 4/6/9 Stück [Ware 2].
+- **W-K2-4:** Gießen = 1 Flasche je unreifem Topf am Platz, feucht 12 Spielstunden ab jetzt (nicht aufaddiert); 24 Spielstunden trocken → verwelkt (Samen weg); reife Pflanzen welken nicht.
+- **W-K2-5:** Plattenspieler an/aus an jedem Lagerplatz; wirkt (×1,25) nur mit mindestens einem Tonträger in der Sammlung.
+- **W-K2-6:** Ernte in die Tasche; was nicht passt, bleibt reif im Topf.
+- **W-K2-7:** Schoki pressen: 2 [Ware 2] → 3 [Ware 3] mit Presse am Lagerplatz.
+- **W-K2-8:** Verkaufen und Rauchen nur über ware.js (ticken) und rausch.js (Ware nehmen).
+- **W-K2-9:** Aufmerksamkeit nur gezählt (wachsende Pflanzen, geerntete Stück) und Ereignis `growhaus_ernte` mit Reichweite 0 – M3 entscheidet, was die Mächte damit tun.
+- **W-K2-10:** Nicht in Gewahrsam, nicht im Auto, Einkauf nicht unterwegs (Bus, Bahn, Taxi); Fahndung hindert das Gärtnern nicht.
+- **W-K2-11 (zweiter Prüfer, Befund 5/6):** Zähler gehören zum übertragenen Zustand; geht die Uhr zurück (Spielstand ohne Growhaus), steht die Pflanze, bis die Uhr wieder da ist. Das Growhaus kommt in K2b in die Seite des Menüs wie die Basis.
