@@ -2054,6 +2054,24 @@ if os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1':
         fehlt='Figuren sind gestellte Papierpuppen aus Strichen (Stop-Motion-Phasen, 10 Bilder/s), noch keine gezeichneten Phasen von fal (Teil Pb); keine vier Stile, kein Ragdoll, keine Wurfwaffen; '
               'Figuren der Schicht werden von Kisten nicht verdeckt, nur von Hauswänden; Leute und Polizei reagieren über die vorhandenen Kerne (Zeugen, Fahndung), Polizisten zu Fuß gibt es nicht.'))
 # MH-H P Ende
+# MH-H H1 Anfang (Strang H, Auftrag 2026-12-09-0949-h1c, Bauzettel docs/plan/bauzettel-haeuser-innen-mh.md Abschnitt H1c): Häuser begehbar im Umkreis 60 m.
+# Sprungpunkt 2,5 m vor der Haustür des Altbaus 103220 (Haus G1639, 5 Geschosse, in der Prüfung H1 ganz grün). Nur mit SPIEL=1 und MH_H=1.
+if os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1':
+    _hk = next((h for h in HAUS if h.get('nr') == 103220), None); assert _hk, 'H1c: Testhaus 103220 fehlt'
+    _tp = (1035.87, 1038.25); _P = _hk['p']
+    def _ab(A, B, q):
+        dx, dy = B[0] - A[0], B[1] - A[1]; t = max(0, min(1, ((q[0] - A[0]) * dx + (q[1] - A[1]) * dy) / (dx * dx + dy * dy or 1))); return math.hypot(A[0] + dx * t - q[0], A[1] + dy * t - q[1])
+    _i = min(range(len(_P)), key=lambda i: _ab(_P[i], _P[(i + 1) % len(_P)], _tp))
+    _A, _B = _P[_i], _P[(_i + 1) % len(_P)]; _L = math.hypot(_B[0] - _A[0], _B[1] - _A[1]); _n = ((_B[1] - _A[1]) / _L, -(_B[0] - _A[0]) / _L)
+    _cx = sum(q[0] for q in _P) / len(_P); _cy = sum(q[1] for q in _P) / len(_P)
+    if (_tp[0] - _cx) * _n[0] + (_tp[1] - _cy) * _n[1] < 0: _n = (-_n[0], -_n[1])
+    D['orte'].insert(1, dict(n='Test: Haus begehbar', x=round(_tp[0] + _n[0] * 2.5, 2), z=round(_tp[1] + _n[1] * 2.5, 2), blick=round(math.atan2(-_n[0], _n[1]), 3), fest=1, neu=1, k='Neu zum Testen',
+        soll='Häuser begehbar (Strang H, Paket H1c): vor dir die Haustür eines Altbaus. Geh mit W hinein – kein Schnitt, keine Blende. Hinter der Tür das Treppenhaus: die Treppe hinauf in alle Geschosse, '
+             'links und rechts die Wohnungen mit Zimmern und Türen. Jedes Haus mit Fassaden-Raster im Umkreis von 60 m ist so begehbar (jedes Bild wird höchstens ein Haus erzeugt; '
+             'große Häuser können beim Erzeugen kurz ruckeln). Achte auf: kommst du durch jede Haustür, hältst du an jeder Wand und jedem Fenster, fällst du nirgends durch, findest du die Treppe.',
+        fehlt='Grauraum: Wände, Böden, Decken und Treppen sind graue Kästen, keine Möbel, keine Bilder. Fenster sind außen noch zu (H1b), drinnen sieht man die Fassade von innen. '
+              'Von oben (Sicht 1) und isometrisch deckt das Dach das Haus zu (Schnitt fehlt noch). Ladentüren mit eigenem Türbild (Läden ohne Raster) sind vom Türbild versperrt. Im Auto bleiben die Häuser massiv.'))
+# MH-H H1 Ende
 # MH-M M1c Anfang (Strang M, Auftrag 2026-12-09-0718-m1c, Bauzettel docs/plan/bauzettel-aktionen-mh.md Abschnitt 9): Sprungpunkte „Test: Aktion – …“ an Orten der Aktionsschicht,
 # je der Ort seiner Art, der dem Start am nächsten liegt (aus denselben Daten, die die Kerne lesen). Nur mit SPIEL=1 und MH_M=1.
 if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
@@ -2308,6 +2326,14 @@ if D.get('kampfprobe'):
     _k = html.rindex('</script></body></html>')
     html = html[:_k] + '</script><script>' + open('src/k3/kampfprobe.js').read() + '\n;' + open('tools/karte3/kampfprobe_schicht.js').read() + html[_k:]
 # MH-H P Ende
+# MH-H H1 Anfang: Raum-Erzeuger und Schicht „Häuser begehbar“; Haken vor dem Bild-Durchgang der Wagen (Innenwände, Böden, Treppen als Grauraum)
+if os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1' and D.get('rasterKeys'):
+    _alt = "if(autoV.length){if(!autoB)autoB=puffer("
+    assert html.count(_alt) == 1, 'H1c: Stelle im Motor nicht genau einmal gefunden'
+    html = html.replace(_alt, "if(window.__hiZeichne)rufe+=__hiZeichne(setz,kr);" + _alt)
+    _k = html.rindex('</script></body></html>')
+    html = html[:_k] + '</script><script>' + open('src/k3/innen_gen.js').read() + '\n;' + open('tools/karte3/haus_innen_schicht.js').read() + html[_k:]
+# MH-H H1 Ende
 # MH-M M1c Anfang: Kern der Aktionsschicht und ihre Schicht in der Seite (nach allen Proben; nur mit SPIEL=1 und MH_M=1)
 if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
     _k = html.rindex('</script></body></html>')

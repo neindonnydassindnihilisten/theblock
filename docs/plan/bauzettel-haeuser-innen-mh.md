@@ -82,6 +82,23 @@ Gegenproben H1: 12 von 12 (`h1-gegenprobe-3.txt`, Stichprobe 293 von 300 grün).
 ### Zweiter Prüfer H1a Rest (09.12., 08:1x–08:2x; 6 Befunde)
 1 Querteilung auch in Hallen, Schuppen, Läden → nur Häuser mit ≥ 2 Geschossen, nicht Halle/Schuppen; im EG eines Ladens bzw. Hauses ohne Treppenhaus bleibt die geteilte Zelle ein Raum (keine Wand). 2 Teilung nur einmal → wiederholt bis unter 45 m² bzw. 4,8 m Tiefe; lange flache Zellen (schräg zum Rahmen, z. B. 106967 76 m²) offen. 3 Schnitt ohne Rücksicht auf Fenster → neben die Öffnung der Hauptwand gerückt, sonst spart die Plausibilität (Lücke 1,5 m vor Außenöffnungen, WH21) die Wand aus; Hoffenster nicht berücksichtigt (offen, gezählt in HI2). 4 Ladentür: Doppelprüfung nutzte den alten Punkt → gerückte Lage; Regex verankert; Zahl 0,45 im Kommentar. 5 Treppenhaus im EG wechselte bei 6 Stiege-Häusern (kein Wohnhaus, darum von `--nur wohn` nicht gesehen; HI5 rot an 4) → Schnitt ohne Pfeiler bricht wie vorher ab, wenn das Haus gar keine Pfeiler hat; seitdem Abnahme über alle 4 103 Körper (LH13). 6 Grenze 140 ohne Nischen gemessen → mit Nischen.
 
+### H1c Einbau in die Welt (Lauf H 7, 09.12.2026, 09:49–; Auftrag 2026-12-09-0949-h1c)
+Vorab (Antwort 09:46, WH27): Vorprüfung der 19 Ladentüren an der Hausecke – Ergebnis WH28: nicht verschoben (einzige offene Achse ist die Haustür, sichtbares Türbild am Kartenpunkt), Frage 6.
+
+**Was gebaut wird:** Schicht `tools/karte3/haus_innen_schicht.js` hinter dem Motor (Haken `MH-H H1` in `welt3.py`, nur `SPIEL=1 MH_H=1`, `?hausinnen=0` schaltet ab), Erzeuger `src/k3/innen_gen.js` mit neuer Frage `durch(nr, x, z, y, r)` (Rand des Körpers: frei nur in Tür/Durchgang vom Boden bis ≥ 1,8 m). Erzeugt im Umkreis 60 m, je Bild höchstens ein Körper (nächster zuerst), vergisst ab 80 m. Kollision und Boden für erzeugte Körper aus dem Erzeuger, der Kollisionseintrag des Motors wird nur für den einen Aufruf ausgeblendet (Motor-Datei unverändert). Grauraum-Bild: Innenwände, Böden/Decken, Läufe, Geländer als Kästen. Sprungpunkt „Test: Haus begehbar“ vor der Haustür von 103220.
+**Was nicht:** Fenster als Öffnung (H1b), Schnitt von oben/isometrisch, Möbel, Läden je Art (H2), Leute und Polizei drinnen, Türbilder der Läden ohne Raster.
+
+| Verbindung | Weg | Nie passieren darf | Messung |
+|---|---|---|---|
+| Raster (`__raster.koerper`) → Erzeuger | Soll in der Seite wie `h0_soll.cjs` (gleiche Felder, Rundung) | anderes Haus als in der Prüfung | Schicht und Test lesen dieselbe Soll-Funktion; HI0–HI8 auf `soll.json` |
+| Erzeuger → Kollision (`blockiert`, `gang`) | innen `frei`, am Rand `durch`, sonst Motor | durch Fenster oder Wand gehen; Auto fährt ins Haus; außen ändert sich etwas | HW2, HW3, HW7 (300 Punkte gegen `__blockiert`, Auto) |
+| Erzeuger → Boden (`bodenY`) | `boden` im Umriss | Sturz durch Decke oder Treppenloch, Stufe > 0,21 m | HW4 |
+| Erzeuger → Bild | Kästen je Körper, eigener Puffer, freigegeben beim Vergessen | Ruckeln über alle Häuser; Speicher wächst | HW1 (je Bild ≤ 1), HW6, HW8 |
+| Schicht → Schuss/Sicht (H5) | `__hausInnen().strahl(a, b)` | Strahl durch Wand | HW5 |
+
+**Prüfung zuerst:** `test/k3-haus-innen-welt.cjs` HW1–HW8 (Kopf der Datei). Ausgangswert auf der Hauptfassung 0593f6da03b0: HW1 rot (Sprungpunkt und Schicht fehlen) – `art/karte3/h-innen/hw-vorher.txt`. Gegenproben: `--gegenprobe tuerzu` (HW2 rot), `bodenweg` (HW4 rot), `ohne` (HW1 rot).
+**Was unbemerkt falsch sein kann:** (1) der Motor-Eintrag bleibt ausgeblendet (Ausnahme im Aufruf) → `finally`, HW6/HW7; (2) Fußhöhe fehlt (Kamera, Passanten fragen ohne Höhe) → dann gilt die Höhe der Figur, außerhalb des Hauses massiv; (3) Erzeugen eines großen Körpers dauert bis 392 ms → ein Ruckler je großem Haus (gemessen in `zeit.max`), bekannt; (4) Treppenhaus-Fläche in Obergeschossen nicht gezeichnet (Loch), Läufe und Podeste tragen trotzdem (nur Bild).
+
 ## Quellen
 - `docs/plan/mechaniken-plan.md` Strang H (Stand 09.12.2026, gelesen 04:5x): Wortlaut, nahtlos, Umkreis 60 m, H0 „jedes Fenster des Rasters ist innen eine Öffnung an derselben Stelle (±5 cm)“.
 - `docs/plan/strang-lauf.md` Punkt 7 (Prüfung zuerst, Ausgangswert, Gegenproben) und 8 (Grenzen) – Stand 09.12.2026.

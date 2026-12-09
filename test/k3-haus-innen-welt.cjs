@@ -48,7 +48,7 @@ const PUNKT = 'Test: Haus begehbar', START = 'Bahnhofsvorplatz (Start)', NR = 10
   ok('HW2', hinein.drin && Math.abs(hinein.st - h.z) <= 0.05, 'nicht hineingekommen: ' + JSON.stringify(hinein));
   // HW3: Wände
   const w3 = await p.evaluate(([nr]) => { const H = __hausInnen(), h = H.soll(nr), g = H.gen.haus(nr), out = []; const y = h.z;
-    for (const W of h.waende) { const w = H.wand(nr, W.i); for (const a of W.achsen) if (a.r === 'F' || a.r === 'B') for (const s of [1, -1]) { const x = a.c[0] + w.n[0] * 0.4 * s, z = a.c[1] + w.n[1] * 0.4 * s; if (!blockiert(x, z, .3, y)) out.push(['außenwand', W.i, a.r, s, +x.toFixed(2), +z.toFixed(2)]); } }
+    for (const W of h.waende) { const w = H.wand(nr, W.i); for (const a of W.achsen) if (a.r === 'F' || a.r === 'B') for (const s of [1, -1]) { const x = a.c[0] + w.n[0] * 0.1 * s, z = a.c[1] + w.n[1] * 0.1 * s;   /* 0,1 m vor der Wandlinie (Kopf HW3; Fassung 1 nahm 0,4 m > r – Testfehler) */ if (!blockiert(x, z, .3, y)) out.push(['außenwand', W.i, a.r, s, +x.toFixed(2), +z.toFixed(2)]); } }
     let iw = 0; for (const w of g.waende) { if (w.y0 > y + 0.1) continue; const x = (w.a[0] + w.b[0]) / 2, z = (w.a[1] + w.b[1]) / 2; iw++; if (!blockiert(x, z, .3, y)) out.push(['innenwand', w.a, w.b]); }
     return { out, iw }; }, [NR]);
   console.log('HW3', 'Innenwände EG', w3.iw, 'offen', w3.out.length, JSON.stringify(w3.out.slice(0, 4)));
@@ -60,13 +60,16 @@ const PUNKT = 'Test: Haus begehbar', START = 'Bahnhofsvorplatz (Start)', NR = 10
   ok('HW3', !gegen.drin, 'durch die Fensterachse ins Haus gelaufen: ' + JSON.stringify(gegen));
   // HW4: Böden und Treppen
   const w4 = await p.evaluate(([nr]) => { const H = __hausInnen(), g = H.gen.haus(nr), out = [], tr = [];
-    for (const r of g.raeume) { const pt = H.innenPunkt(r.poly); if (!pt) continue; const b = bodenY(pt[0], pt[1], r.y + 0.05); if (b === null || Math.abs(b - r.y) > 0.02) out.push([r.id, r.geschoss, r.y, b]); }
-    for (const L of g.laeufe) { const P = L.poly, a = [(P[0][0] + P[1][0]) / 2, (P[0][1] + P[1][1]) / 2], c = [(P[2][0] + P[3][0]) / 2, (P[2][1] + P[3][1]) / 2], l = Math.hypot(c[0] - a[0], c[1] - a[1]);
-      let y = L.y0, maxS = 0, n = Math.ceil(l / 0.1); for (let i = 1; i <= n; i++) { const t = i / n, yy = bodenY(a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t, y); maxS = Math.max(maxS, yy - y); y = yy; }
+    const imP = (x, z, P) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
+    const loch = (x, z) => g.treppen.some(t => imP(x, z, t.poly)) || g.laeufe.some(t => imP(x, z, t.poly));   /* Raumpunkt nicht im Treppenloch und nicht auf einem Lauf (Fassung 1 traf Läufe – Testfehler) */
+    const punkt = P => { const xs = P.map(q => q[0]), zs = P.map(q => q[1]); let best = null, bm = 0.35; for (let x = Math.min(...xs); x <= Math.max(...xs); x += 0.2) for (let z = Math.min(...zs); z <= Math.max(...zs); z += 0.2) if (imP(x, z, P) && !loch(x, z)) { const m = H.randAbst(nr, x, z); let rm = 1e9; for (let i = 0; i < P.length; i++) { const A = P[i], B = P[(i + 1) % P.length], dx = B[0] - A[0], dz = B[1] - A[1], l = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((x - A[0]) * dx + (z - A[1]) * dz) / l)); rm = Math.min(rm, Math.hypot(A[0] + dx * t - x, A[1] + dz * t - z)); } if (rm > bm) { bm = rm; best = [x, z]; } void m; } return best; };
+    let ohne = 0; for (const r of g.raeume) { const pt = punkt(r.poly); if (!pt) { ohne++; continue; } const b = bodenY(pt[0], pt[1], r.y + 0.05); if (b === null || Math.abs(b - r.y) > 0.02) out.push([r.id, r.geschoss, r.y, b]); }
+    for (const L of g.laeufe) { const P = L.poly, m0 = [(P[0][0] + P[1][0]) / 2, (P[0][1] + P[1][1]) / 2], m1 = [(P[2][0] + P[3][0]) / 2, (P[2][1] + P[3][1]) / 2], auf = L.y1 >= L.y0, a = auf ? m0 : m1, c = auf ? m1 : m0, l = Math.hypot(c[0] - a[0], c[1] - a[1]);   /* immer von unten nach oben (Fassung 1 lief abwärts – Testfehler) */
+      let y = Math.min(L.y0, L.y1), maxS = 0, n = Math.ceil(l / 0.1); for (let i = 1; i <= n; i++) { const t = i / n, yy = bodenY(a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t, y); maxS = Math.max(maxS, yy - y); y = yy; }
       tr.push({ y0: L.y0, y1: L.y1, oben: +y.toFixed(3), maxS: +maxS.toFixed(3) }); }
-    return { out, tr, n: g.raeume.length }; }, [NR]);
-  console.log('HW4 Räume', w4.n, 'ohne Boden', w4.out.length, JSON.stringify(w4.out.slice(0, 3)), 'Läufe', JSON.stringify(w4.tr.slice(0, 3)));
-  ok('HW4', !w4.out.length, 'Räume ohne Boden: ' + JSON.stringify(w4.out.slice(0, 4)));
+    return { out, tr, n: g.raeume.length, ohne }; }, [NR]);
+  console.log('HW4 Räume', w4.n, 'ohne Prüfpunkt', w4.ohne, 'ohne Boden', w4.out.length, JSON.stringify(w4.out.slice(0, 3)), 'Läufe', JSON.stringify(w4.tr.slice(0, 3)));
+  ok('HW4', !w4.out.length && w4.ohne <= w4.n / 10, 'Räume ohne Boden (ohne Prüfpunkt ' + w4.ohne + '): ' + JSON.stringify(w4.out.slice(0, 4)));
   ok('HW4', w4.tr.length > 0 && w4.tr.every(t => t.maxS <= 0.21 + 1e-6 && Math.abs(t.oben - Math.max(t.y0, t.y1)) <= 0.05), 'Treppe: ' + JSON.stringify(w4.tr.filter(t => !(t.maxS <= 0.211 && Math.abs(t.oben - Math.max(t.y0, t.y1)) <= 0.05)).slice(0, 3)));
   const oben = await p.evaluate(([nr]) => { const H = __hausInnen(), g = H.gen.haus(nr), gm = Math.max(...g.raeume.map(r => r.geschoss)), r = g.raeume.find(r => r.geschoss === gm && r.art === 'wohnen') || g.raeume.find(r => r.geschoss === gm), pt = H.innenPunkt(r.poly);
     __sp.x = pt[0]; __sp.z = pt[1]; __steht(r.y); for (let i = 0; i < 120; i++) __schritt(1 / 60, 1); return { soll: r.y, ist: __steht(), drin: H.drin(nr, __sp.x, __sp.z) }; }, [NR]);
@@ -76,7 +79,7 @@ const PUNKT = 'Test: Haus begehbar', START = 'Bahnhofsvorplatz (Start)', NR = 10
   await bild(4); const w8 = await p.evaluate(() => __hausInnen().bild()); console.log('HW8', JSON.stringify(w8));
   ok('HW8', w8 && w8.dreiecke > 0, 'nichts gezeichnet: ' + JSON.stringify(w8)); await p.screenshot({ path: 'hw8-innen.png' });
   // HW5 Strahl
-  const w5 = await p.evaluate(([nr, wi, fc, b]) => { const H = __hausInnen(), h = H.soll(nr), w = H.wand(nr, wi), y = h.z + 1.4, aus = [fc[0] + w.n[0] * 2, y, fc[1] + w.n[1] * 2], rein = [fc[0] - w.n[0] * 0.6, y, fc[1] - w.n[1] * 0.6];
+  const w5 = await p.evaluate(([nr, wi, fc, b]) => { const H = __hausInnen(), h = H.soll(nr), w = H.wand(nr, wi), fo = H.gen.haus(nr).oeffnungen.filter(o => o.art === 'fenster' && Math.hypot(o.c[0] - fc[0], o.c[1] - fc[1]) < 0.05).sort((p, q) => p.y0 - q.y0)[0], y = fo ? (fo.y0 + fo.y1) / 2 : h.z + 1.4,   /* Mitte des EG-Fensters (Fassung 1: feste 1,4 m lag unter der Brüstung 1,58 m – Testfehler) */ aus = [fc[0] + w.n[0] * 2, y, fc[1] + w.n[1] * 2], rein = [fc[0] - w.n[0] * 0.6, y, fc[1] - w.n[1] * 0.6];
     const s = b / 2 + 0.35, aus2 = [aus[0] + w.d[0] * s, y, aus[2] + w.d[1] * s], rein2 = [rein[0] + w.d[0] * s, y, rein[2] + w.d[1] * s];
     return { fenster: H.strahl(aus, rein), wand: H.strahl(aus2, rein2) }; }, [NR, W.i, fA.c, fA.b]);
   console.log('HW5', JSON.stringify(w5)); ok('HW5', w5.fenster === true && w5.wand === false, 'Strahl: ' + JSON.stringify(w5));

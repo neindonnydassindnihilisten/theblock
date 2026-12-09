@@ -415,9 +415,19 @@
       for (const yd of ys) { if ((a[1] - yd) * (c[1] - yd) >= 0) continue; const t = (yd - a[1]) / (c[1] - a[1]), x = a[0] + (c[0] - a[0]) * t, z = a[2] + (c[2] - a[2]) * t;
         if (drin(P, x, z) && !(yd < h.z + h.hoehe - 1e-6 && b.zonen.some(Z => drin(Z, x, z)))) return false; }
       return true; }
+    // H1c (Lauf H 7): Figur mit Radius r am Rand des Körpers – frei nur, wo jedes Stück der Außenwand bis r neben ihr in einer Tür oder einem Durchgang liegt,
+    // die vom Boden (±0,1 m) bis mindestens 1,8 m darüber offen ist (Fenster zählen nicht); Innenwände des Geschosses wie frei(). Innen wie außen gültig.
+    function durch(nr, x, z, y, r) { const b = hol(nr); if (!b) return false; const P = b.P;
+      for (let i = 0; i < P.length; i++) { const A = P[i], B = P[(i + 1) % P.length], dx = B[0] - A[0], dz = B[1] - A[1], L = Math.hypot(dx, dz) || 1, ux = dx / L, uz = dz / L;
+        const t = (x - A[0]) * ux + (z - A[1]) * uz, q = -(x - A[0]) * uz + (z - A[1]) * ux, tc = Math.max(0, Math.min(L, t));
+        if (Math.hypot(A[0] + ux * tc - x, A[1] + uz * tc - z) >= r) continue;
+        const hb = Math.sqrt(Math.max(0, r * r - q * q)), u0 = Math.max(0, t - hb), u1 = Math.min(L, t + hb);
+        const offen = (b.oJe[i] || []).some(o => (o.art === 'tuer' || o.art === 'durchgang') && o.y0 <= y + 0.1 && o.y1 >= y + 1.8 && (() => { const ou = (o.c[0] - A[0]) * ux + (o.c[1] - A[1]) * uz; return u0 >= ou - o.b / 2 - 1e-6 && u1 <= ou + o.b / 2 + 1e-6; })());
+        if (!offen) return false; }
+      const g = b.ebeneVon(y); for (const q of b.jeG[g].st) if (abst(x, z, q.A, q.B) < r + M.wand / 2) return false; return true; }
     return {
       haus(nr) { const b = hol(nr); return b ? JSON.parse(JSON.stringify(b.aus)) : null; },
-      boden, frei, strahl,
+      boden, frei, strahl, durch,
       vergiss(nr) { delete cache[nr]; },   // Abbau außerhalb des Umkreises (H1c)
       M
     };
