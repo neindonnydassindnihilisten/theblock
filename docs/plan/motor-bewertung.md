@@ -1,6 +1,6 @@
 # THE BLOCK – Wie weit trägt der eigene Motor? Kampf, Schießen, Animation (09.12.2026, 01:0x)
 
-**Anlass:** „Wie gut können wir die Mechaniken überhaupt bauen ohne eine richtige Gameengine zu haben? Wie flüssig können die Animationen sein, wie gut wird sich Schießen und Kämpfen anfühlen?“ (09.12., 23:59)
+**Anlass:** „Wie gut können wir die Mechaniken überhaupt bauen ohne eine richtige Gameengine zu haben? Wie flüssig können die Animationen sein, wie gut wird sich Schießen und Kämpfen anfühlen?“ (09.12., 00:59)
 
 ## 1. Was der Motor heute ist (nachgesehen)
 - `tools/welt_motor.html`: eigener WebGL2-Motor ohne Bibliothek, rund 100 KB. Karte, Raster, Häuser, Verkehr, Leute, Fahren und 3 Sichten plus Flug.
