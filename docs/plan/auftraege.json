@@ -41157,6 +41157,77 @@
      "pruefung": []
     }
    ]
+  },
+  {
+   "id": "2026-12-09-1819-k1b",
+   "zeit": "2026-12-09 18:19",
+   "eingetragen": "2026-12-09 18:20",
+   "wortlaut": "Geplanter Lauf Strang M (strang-lauf.md 6b): Paket K1b – Kesselhaus in der Welt (Fortsetzung von K1, mechaniken-plan.md Abschnitt 4; woran fertig: „Start endet am Kesselhaus; Speichern, Schlafen, Lager spielbar; Test je Handlung“).",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "basis",
+   "deutung": "K1b: Basis-Kern an Welt der Seite und gesamt_c.js hängen; „Neues Spiel“ startet den Anfang (Ladebilder als Blatt, Platzhalter); Ziel und Hinweis des Einstiegs; Schrank und Lager als Auswahl im Menü L; Höhe der Figur aus dem Motor; Basis-Zustand reist in der Seite des Menüs; Sprungpunkte; Welttest zuerst mit Ausgangswert; Hauptfassung.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst: Welttest test/k3-basis-welt.cjs mit Ausgangswert auf der Hauptfassung vor K1b und Gegenproben",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/basis-welt-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 0 von"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/basis-welt-gegenproben.txt",
+       "enthaelt": [
+        "wie erwartet"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Kesselhaus in der Spieldatei: Neues Spiel endet am Kesselhaus, Bett (Schlafen, Speichern), Schrank, Lager spielbar; Welttest grün; Node-Prüfung weiter grün",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/basis-welt.txt",
+       "enthaelt": [
+        "Prüfungen grün"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/basis-lauf.txt",
+       "enthaelt": [
+        "ERGEBNIS: 9 von 9 Prüfungen grün"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Kurzstand, Wahlen, Lehren, Sperre frei",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-m.md",
+       "enthaelt": [
+        "K1b"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

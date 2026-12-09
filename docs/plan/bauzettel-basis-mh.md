@@ -68,3 +68,31 @@ fal-Bilder K1: 0 von 5 (keine geplant).
 6. Ein Uhrsprung wird von der Wirtschaft Minute für Minute nachgerechnet (wirtschaft.js Z. 109) – gelesen; Taxi/Mitfahren springen mit `sprung()` + `uhr.t` (taxi.js Z. 238).
 7. Kleidung: `Q.kleidung` (`'k' + n`), `Q.umziehen()` nur im Unterschlupf (`Q.drin`) – gelesen (polizei2.js Z. 75–78).
 8. Startgeld 50 DM aus der Quelle `start`, Senke `auswaerts` erlaubt – gelesen (geld.js Z. 10–14, 47).
+
+---
+
+# K1b – Kesselhaus in der Welt (Lauf M 09.12., 18:19, Auftrag 2026-12-09-1819-k1b)
+
+## 7. Was gebaut wird (K1b)
+- **Anhängen:** Node `gesamt_c.js` (MH-M K1b, Modul `M.BA`, als letztes System) und Seite `tools/karte3/basis_schicht.js` (nach der Aktionsschicht; dieselbe Welt `T` wie `window.__aktionen()`), beide `W.melde_an('basis', 'folgen', T.Ba)` als letztes System – Gleichlauf (F58).
+- **Höhe der Figur:** die Schicht setzt vor und nach jedem Motorschritt `W.spieler.h` = Standhöhe des Motors (`steht`, sonst `bodenY`) + Sprunghöhe `sp.y` – damit das Bett nur auf der Empore angeboten wird (Kern prüft Ebene, wenn `h` da ist).
+- **Neues Spiel:** „Neues Spiel“ im Hauptmenü (auch nach Neuladen `#menue-neu`) ruft `Ba.neues_spiel()`; die Schicht zeigt die drei Ladebilder als Blatt (Platzhaltertexte des Kerns, Welt steht), Enter/Leertaste/Klick = `weiter()`; danach steht die Figur am Bahnhofsvorplatz (Motor und Welt), Bargeld 0, Ziel Kesselhaus-Tür über `SP.zielSetzen` (nur eigenes Ziel ersetzen, wie Beutel W-U3b-7). Unter Automatisierung nur mit `?anfang=1` (W-K1b-1, wie W-U1-1 – die alten Welttests drücken Enter im Hauptmenü).
+- **Einstieg:** Hinweiszeile `#basisHinweis` (oben Mitte, Platzhaltertext des Kerns) solange `Ba.hinweis()`; jeder erledigte Schritt einmal als Meldung der Anzeige.
+- **Auswahl** im Menü L (Aktionsschicht `VAR`, MH-M K1b): Kleidung wechseln = Kleider des Schranks außer der getragenen; Waffe ins Lager = Waffen in `Q.inventar.waffen`; Waffe aus dem Lager = Waffen im Lager; Ware ins/aus dem Lager je Sorte 1 / 10 / alles (Grenzen aus Tasche und Lager).
+- **Seite des Menüs:** jede Speicherung trägt `ba` = `Ba.zustand_lies()` (wie `stat` in U3c, `menue.js seite_neu`); nach dem Laden `Ba.zustand_schreibe(ba)` (fehlt sie: frische Basis).
+- **Sprungpunkte** (Neu zum Testen): „Test: Kesselhaus – Bett (Schlafen, Speichern)“ (Empore), „Test: Kesselhaus – Kleiderschrank“ (legt eine zweite Kleidung in den Schrank), „Test: Kesselhaus – Lager (Waffe und Ware)“ (gibt Pistole und 5 Stück Ware), „Test: Kesselhaus – Neues Spiel (Anfang)“ (startet den Anfang direkt).
+
+## 8. Was nicht gebaut wird (K1b)
+Keine Bilder, keine Texte außer `[Platzhalter]`, keine Raum- oder Möbeländerung, kein Garten, keine Garage, kein Knast als Ort, keine Heilung im Schlaf. Spielstand-Teile unverändert (Basis reist in der Seite, nicht im Stand – alte Stände bleiben ladbar). Motor, fahren.js, Karte unverändert.
+
+## 9. Prüfung zuerst (`test/k3-basis-welt.cjs`, Ausgangswert auf der Hauptfassung vor K1b, sha1 09295aec8c58)
+KB0 lädt, Basis als letztes System in der Welt der Seite · KB1 Neues Spiel: drei Blätter mit Kerntext, Welt steht, danach Bahnhof, 0 DM, Ziel Tür · KB2 Betreten → angekommen, Hinweis = `Ba.hinweis()`, Ziel weg · KB3 Höhe aus dem Motor (Empore ≈ 9,7, Halle ≈ 3,7), Bett nur oben · KB4 Schlafen über Menü-L-Handlung: Uhr + 8 h · KB5 Lager: Auswahl = Waffen der Figur bzw. des Lagers, ein- und auslagern · KB6 Schrank: Auswahl = Schrank ohne getragene, Wechsel wirkt in Polizei II · KB7 Speichern am Bett → Seite mit `ba`, Laden (Neuladen) → Lager und Anfang wieder da · KB8 Sprungpunkte in „Neu zum Testen“.
+Gegenproben `?basisGegenprobe=`: `hoehe` (keine Höhe → KB3), `ziel` (kein Ziel → KB1), `varianten` (leere Auswahl → KB5), `seite` (Basis nicht in der Seite → KB7).
+Was unbemerkt falsch sein kann: Reihenfolge der Systeme Node ≠ Seite (Prüfsumme) → Node-Prüfung BA (gesamt_c) und KB0 lesen die Reihe; Höhe nach Sprung veraltet → KB3 liest nach einem Schritt.
+
+## 10. Wahlen K1b (entschieden nach Vorschlag, 09.–11.12., kippbar)
+- W-K1b-1 Anfang unter Automatisierung nur mit `?anfang=1`.
+- W-K1b-2 Ladebilder als Blatt wie das Menü (Papier, Platzhalter), weiter mit Enter/Leertaste/Klick; Esc überspringt nicht.
+- W-K1b-3 Hinweis des Einstiegs als Zeile oben Mitte, keine Sperre.
+- W-K1b-4 Ware im Lager in Schritten 1 / 10 / alles.
+- W-K1b-5 Basis reist in der Seite des Menüs (nicht im Spielstand-Kern), damit alte Stände ladbar bleiben.

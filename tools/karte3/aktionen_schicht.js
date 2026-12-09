@@ -9,6 +9,7 @@
   const k = window.__k3 && window.__k3();
   if (!k || !k.W || !window.K3 || !window.K3.Aktionen3) { window.__aktionen = () => null; return; }
   const GEGEN = new URLSearchParams(location.search).get('aktionenGegenprobe') || '';
+  const GEGEN_BA = new URLSearchParams(location.search).get('basisGegenprobe') || '';   // MH-M K1b: nur für test/k3-basis-welt.cjs
   const teil = n => { const f = window['__' + n]; return typeof f === 'function' ? f() : null; };
   const W = k.W, A_ = teil('ausbauA') || {}, a = (n, f) => (A_[n] ? A_[n][f] : null);
   const ge = teil('geld'), wi = teil('wirtschaft'), be = teil('betriebe'), lw = teil('lieferwagen'), nn = teil('npc'), n2 = teil('npc2'), pz = teil('polizei'), p2 = teil('polizei2'),
@@ -67,6 +68,13 @@
     ausruestung: () => keys(T.I && T.I.DI).filter(d => T.I.DI[d].kaufbar !== false).map(d => ({ t: '[' + d + '] ' + T.I.DI[d].dm + ' DM', arg: d })),
     ablegen: () => (T.I ? [...T.I.getragen.map(x => ({ t: '[' + x.d + ']', arg: x.d })), ...(T.I.tasche ? [{ t: '[tasche]', arg: 'tasche' }] : [])] : []),
     holen: () => { const H = T.I && T.I.ablage_hier(); return H ? T.I.lager(H.id).map(x => ({ t: '[' + x.d + ']', arg: x.d })) : []; },
+    /* MH-M K1b Anfang (Auftrag 2026-12-09-1819-k1b, Bauzettel bauzettel-basis-mh.md Abschnitt 7): Auswahl am Schrank und Lager des Kesselhauses – Mengen aus den Kernen (Q, Ba, Wa) */
+    kh_anziehen: () => (T.Ba && T.Q ? T.Ba.kleider().filter(k => k !== T.Q.kleidung).map(k => ({ t: '[Kleidung ' + k + ']', arg: k })) : []),
+    kh_waffe_ablegen: () => (GEGEN_BA === 'varianten' ? [] : T.Q && T.Q.inventar ? T.Q.inventar.waffen.map(w => ({ t: '[' + w + ']', arg: w })) : []),
+    kh_waffe_holen: () => (T.Ba ? T.Ba.lager().waffen.map(w => ({ t: '[' + w + ']', arg: w })) : []),
+    kh_ware_ablegen: () => (T.Wa ? sorten().filter(s => T.Wa.tasche[s] > 0).flatMap(s => [...new Set([1, Math.min(10, T.Wa.tasche[s]), T.Wa.tasche[s]])].map(n => ({ t: n + ' × [' + s + ']' + (n === T.Wa.tasche[s] ? ' (alles)' : ''), arg: { sorte: s, n } }))) : []),
+    kh_ware_holen: () => { const L = T.Ba ? T.Ba.lager().ware : {}; return Object.keys(L).flatMap(s => [...new Set([1, Math.min(10, L[s]), L[s]])].map(n => ({ t: n + ' × [' + s + ']' + (n === L[s] ? ' (alles)' : ''), arg: { sorte: s, n } }))); },
+    /* MH-M K1b Ende */
   };
   // MH-M U1b Anfang (Strang M, Auftrag 2026-12-09-1019-u1b, Bauzettel docs/plan/bauzettel-betrag-mh.md; Wunsch 09.12., 09:41: „simples Menü zum anpassen wäre gut“)
   // Die sechs Geld-Handlungen haben statt fester Beträge EINE Variante „Betrag wählen …“ mit Grenzen; die Betragszeile zeichnet betrag_schicht.js im Menü L.
