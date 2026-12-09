@@ -1,0 +1,8 @@
+GEGENPROBE blink: KW3 rot – wie erwartet
+GEGENPROBE erklaerung: KW2 rot – wie erwartet
+GEGENPROBE filter: KW6 rot – wie erwartet
+GEGENPROBE kreis: KW1 rot – wie erwartet
+GEGENPROBE pingwelt: KW5 rot – wie erwartet
+GEGENPROBE strassen: KW4 rot – wie erwartet
+GEGENPROBE taste: KW7 rot – wie erwartet
+WELT-GEGENPROBEN: 7 von 7 wie erwartet (Probe sha1 8601a731c223 = Hauptfassung, --ohne-ablauf)

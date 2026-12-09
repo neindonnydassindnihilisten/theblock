@@ -40138,7 +40138,7 @@
     {
      "nr": 1,
      "text": "Prüfung zuerst: Node-Prüfung des Karten-Kerns (Ausgangswert ohne Kern) mit Gegenproben; Welttest Karte mit Ausgangswert auf der Hauptfassung vor U3a",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
@@ -40151,7 +40151,7 @@
        "art": "datei",
        "datei": "art/karte3/karte-gegenproben.txt",
        "enthaelt": [
-        "wie erwartet"
+        "GEGENPROBEN: 17 von 17 wie erwartet"
        ]
       },
       {
@@ -40160,25 +40160,33 @@
        "enthaelt": [
         "ERGEBNIS: "
        ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/karte-welt-gegenproben.txt",
+       "enthaelt": [
+        "WELT-GEGENPROBEN: 7 von 7 wie erwartet"
+       ]
       }
      ]
     },
     {
      "nr": 2,
      "text": "Kern src/k3/karte.js und Haken in der Hauptfassung (MH_M=1): Emailleschilder, Hinweis mit Erklärung, Position blinkt, feste Beschriftung, Filter, Ping nur Karte und Minikarte; Node- und Welttest grün, Ladetest grün, Sprungpunkt „Test: Karte – …“",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
        "datei": "art/karte3/karte-lauf.txt",
        "enthaelt": [
-        "Prüfungen grün"
+        "ERGEBNIS: 8 von 8 Prüfungen grün"
        ]
       },
       {
        "art": "datei",
        "datei": "art/karte3/karte-welt.txt",
        "enthaelt": [
+        "ERGEBNIS: 8 von 8 Prüfungen grün",
         "EXIT 0"
        ]
       },
@@ -40201,13 +40209,20 @@
     {
      "nr": 3,
      "text": "Zweiter Prüfer, Befunde behoben",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
        "datei": "docs/plan/bauzettel-karte-mh.md",
        "enthaelt": [
-        "## Zweiter Prüfer"
+        "## Zweiter Prüfer (09.12., 13:4x): 14 Befunde"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/lehren-m.md",
+       "enthaelt": [
+        "LM29"
        ]
       }
      ]
@@ -40250,7 +40265,69 @@
     "f4": "test/k3-karte.cjs (Ausgangswert ohne Kern) und test/k3-karte-welt.cjs (Ausgangswert auf der Hauptfassung 1f8e694f540e) vor dem Kern; Gegenproben.",
     "f5": "Bilder karte-welt-*.jpg des Welttests (Stadtplan mit Schildern und Ping, Minikarte mit Ping); Projektinhaber an „Test: Karte – Stadtplan und Ping“ in der Abendfassung.",
     "f6": "Kein Inventar/Telefon/Statistik (U3b/U3c), keine Bilder, keine Namen; Motor, fahren.js, Karte, Routensuche unverändert."
-   }
+   },
+   "pruefer": "Zweiter Prüfer 09.12., 13:4x: 14 Befunde (Bauzettel), behoben; offen: Filter auf der Minikarte nicht eigens gemessen, 3D-Szene für „Ping nicht in der Welt“ nicht gemessen, Linksklick im Kampfgelände (alt, 03.12.)."
+  },
+  {
+   "id": "2026-12-09-1348-h1d",
+   "zeit": "2026-12-09 13:48",
+   "eingetragen": "2026-12-09 13:5x",
+   "wortlaut": "Geplanter Lauf Strang H (strang-lauf.md 6b), Paket H1d „Dinge frei von Türen“ (Meldung 09.12., 13:39: „manchmal sind solche dinge noch komisch platziert. das soll ein container sein, ist aber direkt im eingang drin. Die bankautomaten auch. Ist komisch platziert und teilweise garnicht erkennbar durch das Design des Codes“). Woran fertig: Prüfung D1–D5 grün über alle Dinge, Gegenproben rot, Sprungpunkt „Test: Dinge an der Tür“.",
+   "okay": {
+    "wortlaut": "Okay, H1d vor H2a Rest",
+    "zeit": "2026-12-09 13:43"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "haeuser-innen",
+   "deutung": "Prüfung zuerst (test/k3-dinge-frei.cjs, Daten wie im Spiel: fund-daten.json, geld-orte.json, Öffnungen aus art/karte3/h-innen/soll.json, Körper aus haeuser.json, Fahrbahnen aus karte.json); dann Lage neu aus einer Regel: Tonne, Sperrmüll und Container seitlich der Tür an der Wand, Geldautomat neben der Ladentür der Bank. Nur Daten (fund_daten.py, geld_orte.py) und die Zeichenstelle der Fundsachen; keine Karte, kein Generator, kein Motor. Darstellung der Dinge (Klotz statt Bild) bleibt bei Strang M.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung D1–D5 vor dem Bau, Ausgangswert rot, Gegenproben rot",
+     "status": "offen"
+    },
+    {
+     "nr": 2,
+     "text": "Neue Lage in den Daten, Prüfung D1–D5 grün über alle Dinge",
+     "status": "offen"
+    },
+    {
+     "nr": 3,
+     "text": "Im Spiel: Dinge an der neuen Lage gezeichnet, Handlungen gehen weiter; Sprungpunkt „Test: Dinge an der Tür“; zweiter Prüfer; Kurzstand",
+     "status": "offen"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09-1346-zusammenfuehren",
+   "zeit": "2026-12-09 13:46",
+   "eingetragen": "09.12.2026, 13:48",
+   "wortlaut": "Projektinhaber, 09.12.2026, 13:46: „weiter und bitte mal eine zusammenfassung was passiert ist und was mein kolleg neu gemachtr hat (schau auf github) er hat auch weitergearbeitet und wir sollten jetzt alles vorbereiten um die versionen zusammenzuführen. kann sein, dass er auch schon sachen von github übernommen hat (minimap). geh das mit mir durch.“ — Auswahl 13:5x: Hauptzweig „Seiner (Vorschlag)“; Zeitpunkt „Jetzt sofort“; Spieldatei „Seine Raster-Stadt (Vorschlag)“; Wünsche „Hier weiter bauen“.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Offene Lieferung abschließen (Abnahme, Commit)."
+    },
+    {
+     "nr": 2,
+     "text": "Zusammenfassung: was seit dem 03.12. hier passiert ist."
+    },
+    {
+     "nr": 3,
+     "text": "Auf GitHub nachsehen, was der Kollege neu gemacht hat (auch ob er schon Teile von hier übernommen hat, z. B. Minimap)."
+    },
+    {
+     "nr": 4,
+     "text": "Zusammenführen vorbereiten und mit dem Projektinhaber durchgehen (Fragen, kein Zusammenführen ohne Okay)."
+    }
+   ],
+   "status": "in Arbeit",
+   "deutung": "Erst lesen und vergleichen, nichts zusammenführen; Plan mit Rückfragen.",
+   "okay": {
+    "wortlaut": "Seiner (Vorschlag)",
+    "zeit": "09.12.2026, 13:5x (Zusammenführen in claude/project-thread-u7fbq2, jetzt; Raster-Stadt Hauptfassung)"
+   },
+   "system": "spielstand"
   },
   {
    "id": "2026-12-09-1348-licht",
@@ -40280,7 +40357,38 @@
      "text": "Bau nach Okay (Stufen 1–3), Prüfung LI1–LI8",
      "status": "offen"
     }
-   ]
+   ],
+   "okay": {
+    "wortlaut": "Okay, Schatten als Schraffur",
+    "zeit": "2026-12-09 13:58"
+   },
+   "system": "licht",
+   "gelesen": {
+    "docs/plan/stil.md": {
+     "zitat": "Graphit-, Kreuz- und Parallelschraffur.",
+     "regel": "Schatten als Graphit-Schraffur an der Welt, keine glatten Verläufe; Licht gedämpft, Papierton."
+    },
+    "docs/plan/art-direction/WORLD_CREATION_BIBLE.md": {
+     "zitat": "Abends: Straßenlaternen, beleuchtete Kioske, Kneipen, Spielhallen,",
+     "regel": "Nacht: Laternen, Kioske und Tankstellen hell, Hinterhöfe dunkel; Morgen graues Licht."
+    },
+    "docs/plan/strang-lauf.md": {
+     "zitat": "eine gemeinsame Datei (`welt3.py`, `spiel.js`, `haeuser_probe.py`) nur in kleinen, markierten Abschnitten",
+     "regel": "Eigener Schalter LICHT=1, markierter Abschnitt MH-L in welt3.py, Motor nur über Haken, eigene Probe-Datei."
+    },
+    "docs/plan/bauzettel-licht.md": {
+     "zitat": "Eigener Zweig `claude/project-thread-fbtpil` (vom Stand `claude/project-thread-u7fbq2`), eigener Schalter **`LICHT=1`** beim Bau.",
+     "regel": "Ohne LICHT=1 byte-gleich; Prüfung LI1–LI8 vor dem Bau."
+    }
+   },
+   "vorab": {
+    "f1": "Uhr w.uhr.t (s), Gehwegnetz 14 042 Punkte/19 022 Kanten, Fassadenbilder 8 ri_og + 32 e/k/p_og + 12 l_schau + 12 l_tuer + 4 g_eg (gezählt).",
+    "f2": "Annahmen A1–A5 im Bauzettel, je mit Zeile geprüft.",
+    "f3": "Ursache: Motor kennt kein Licht (Z. 183, 224, Shader Z. 102–133), nicht eine Stelle.",
+    "f4": "test/k3-licht-welt.cjs vor dem Bau, Ausgangswert auf der unveränderten Hauptfassung.",
+    "f5": "Bildrunde 6 Stellen × 5 Uhrzeiten, vorher/nachher.",
+    "f6": "Probe-Datei mit Schalter; Hauptfassung erst nach Okay zur Probe. Nicht angefasst: Kerne, Karte, Bilder, welt_motor.html."
+   }
   }
  ]
 }

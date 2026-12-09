@@ -2003,3 +2003,12 @@ Offen waren `erfahrungen.md` 9, 14, 15, 16, 17, 18 (3, 6, 7, 8, 10, 11, 12 hatte
 - Frage: Sollen die 19 Ladentüren, die laut Karte genau an der Hausecke neben einem Mauerstück liegen, in die nächste Ladenachse rücken, auch wenn das mehr als einen Meter vom Kartenpunkt weg ist?
 - Wortlaut: „Ja, prüfe aber davor ob es nicht andere Probleme verursacht“
 - **Ja, mit Vorprüfung.** Die Tür rückt in die nächste Achse mit Öffnung bis zum Boden (T, H, L, S, D). Vorher misst der Lauf, was daran hängt, und schreibt es auf: Wer nutzt den Kartenpunkt der Ladentür (`D.tueren`: Läden, Aktionsschicht/Hinweis am Ort, Leute, Sprungpunkte, Fassade/Raster in `welt3.py`)? Liegt die neue Lage im selben Laden (nicht in der Nachbarwohnung oder am Treppenhaus)? Bleiben HI1, HI3 und HI5 sowie die Prüfungen des Strangs M grün? Die Prüfung HI1 bekommt dafür die Regel „Ladentür am Kartenpunkt oder, wo dort nur ein Mauerstück ist, in der nächsten Ladenachse“ – mit eigener Gegenprobe (Tür ganz weg muss rot sein), nicht pauschal mehr Spielraum (F56). Geht dabei etwas kaputt, bleibt die Tür am Kartenpunkt und das Ergebnis geht als Frage an den Projektinhaber.
+
+## 03.12.2026, 20:55 – Bilder aus „Generierte Visuals“: Fassaden je Haus, Dreck rund die Hälfte, Speicher-Bild per fal (Auftrag 2026-12-03-2003-bilder-einbauen)
+- Auswahl des Kollegen: Fassaden-Vielfalt mit Fachwerk, ruhigere Dächer, Ladenbild und Waren im Menü L, Autobilder beim Händler, Hände in der Ich-Sicht; zur Probe „Ja, so auf die Stadt“; Dreck „rund die Hälfte“; Speicher „Zweites Bild per fal (1 Bild)“ – Versuch 2 genommen (Versuch 1 zu hell und orange).
+
+## 04.12.2026, 00:00 – Böden, Himmel, Zugänge: Taste O zum Reingehen, Gitterwege der Platte bleiben (Auftrag 2026-12-03-2135-boden-zugaenge)
+- Auswahl des Kollegen: Boden „Mit Himmel zusammen“; Zugänge „Marke am Eingang“ und „Echte Tür auf die Fassade“; eine freie Taste statt L → O; „Drinnen-Ansicht als Bild“. Zur Probe „Ja, auf die Stadt“, Plattenwege „Gitter behalten“; als Nächstes gewünscht: Ladentür mit Schaufenster, Himmel gedeckter + Morgen, Nacht dunkler mit Laternen, Werkstatt/Apotheke als Blatt (Letzteres umgesetzt).
+
+## 09.12.2026, 13:48 – Zusammenführen vorbereiten (Auftrag 2026-12-09-1346-zusammenfuehren)
+- Wunsch des Projektinhabers: Zusammenfassung, Stand des Kollegen auf GitHub prüfen, Zusammenführen vorbereiten und gemeinsam durchgehen; vorher wird nichts zusammengeführt.

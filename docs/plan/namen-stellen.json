@@ -88,6 +88,20 @@
    "anzahl": 2,
    "strang": "M",
    "paket": "U2"
+  },
+  {
+   "datei": "tools/karte3/spiel_ui.js (Daten D.namen aus der Karte)",
+   "wo": "Stadtplan: Beschriftung der Viertel und Straßen (U3a, Entscheidung 09.12., 00:36: Straßennamen = Platzhalter für das Namens-Sheet)",
+   "art": "Viertel- und Straßennamen",
+   "anzahl": 376,
+   "paket": "U3a"
+  },
+  {
+   "datei": "src/k3/karte.js",
+   "wo": "GRUPPEN[].text: Namen der 8 Filtergruppen auf dem Stadtplan (sachlich, Platzhalter)",
+   "art": "Bedienungstext",
+   "anzahl": 8,
+   "paket": "U3a"
   }
  ]
 }

@@ -1736,7 +1736,8 @@ if _SB and os.environ.get('SPIEL_KIT') == '1':
         if _f.startswith('f2_'): D['kit'][_f] = _url('art/spiel/fassade/' + _f[3:] + '.webp')
         elif _f.startswith('d2_'): D['kit'][_f] = _url('art/spiel/dach/' + _f[3:] + '.webp')
     # Menü L und Hände (spiel_bilder.js): Ladenbild je Ladenart, Bild je Automodell (Auswahl des Kollegen „Vorschlag so“), Waren je Menütext, Hände je Waffe
-    _LADEN = dict(kiosk='laden_bude', spaeti='laden_bude', autohaendler='laden_autos', werkstatt='laden_tuner', waffen='laden_waffen', apotheke='laden_klinik', krankenhaus='laden_klinik', baumarkt='laden_baumarkt', mixtape='laden_kopier')
+    _LADEN = dict(kiosk='laden_bude', spaeti='laden_bude', autohaendler='laden_autos', waffen='laden_waffen', krankenhaus='laden_klinik', baumarkt='laden_baumarkt', mixtape='laden_kopier')
+    # Werkstatt (modernes Auto) und Apotheke (Arztzimmer) vorerst ohne Bild – leeres Blatt (Kollege 03.12., „Werkstatt/Apotheke als Blatt“)
     _AUTO = dict(rostlaube='auto_klammer', kiste='auto_kiste', boombox_van='auto_van', schlitten='auto_limo', turbo_gt='auto_sport')
     _WARE = [['Verband', 'ware_verband'], ['Kleidung', 'ware_jacke'], ['Lackieren', 'ware_farbe'], ['Tuning: motor', 'ware_motor'], ['Tuning: bremsen', 'ware_bremse'],
              ['Tuning: reifen', 'ware_reifen'], ['Tuning: panzer', 'ware_panzerplatte'], ['Tuning: nitro', 'ware_nitro'], ['Sturmhaube', 'ware_sturmhaube'], ['Kurier', 'ware_tasche']]
@@ -2209,14 +2210,15 @@ if _SBo and os.environ.get('SPIEL_KIT') == '1' and os.environ.get('SPIEL_BILDER'
     # Türbild an der echten Ladentür: flacher Körper 1,6 × 0,12 m, 2,6 m hoch, mittig auf der nächsten Hauswand (Bild art/spiel/fassade/tuer.webp, nur Erdgeschoss-Hälfte)
     _segs = []; _segh = []
     for _hh in HAUS:
-        if _hh.get('k', 1) != 1: continue
+        if _hh['h'] < 2.5: continue                                                   # Wände: alle Körper ab 2,5 m Höhe (k = 0 heißt nur ohne Kollision, z. B. G2004 an L103), keine Dachplatten
         _P = _hh['p']
         for _i in range(len(_P)): _segs.append(_LS([_P[_i], _P[(_i + 1) % len(_P)]])); _segh.append(_hh)
     _tree = _STR(_segs); D['arten'].append('ladentuer'); _ia = len(D['arten']) - 1; D['fas'].append(['f2_tuer', [1, 1, 1], 1.2]); D['kit']['f2_tuer'] = _url('art/spiel/fassade/tuer.webp')
     _nt = 0; D['tueren'] = []; D['tuerNormal'] = {}; _ohne = 0
     for _l in D['k3w']['laeden']:
         if not _l.get('tuer'): continue
-        _pt = _Pt(_l['tuer']); _j = _tree.nearest(_pt); _sg = _segs[_j]
+        _pt = _Pt(_l['tuer']); _kand = list(_tree.query(_pt.buffer(2.0)))                # Kandidaten bis 2 m, dann der wirklich nächste (nearest allein griff bei L103 daneben)
+        _j = min(_kand, key=lambda q: _segs[q].distance(_pt)) if _kand else _tree.nearest(_pt); _sg = _segs[_j]
         if _sg.distance(_pt) > 1.5: _ohne += 1; continue                            # Tür nicht an einer Wand (Daten) – kein Türbild, gezählt
         (_x0, _y0), (_x1, _y1) = _sg.coords; _L = math.hypot(_x1 - _x0, _y1 - _y0) or 1; _tx, _ty = (_x1 - _x0) / _L, (_y1 - _y0) / _L
         _pp = _sg.interpolate(_sg.project(_pt)); _nx, _ny = -_ty, _tx
