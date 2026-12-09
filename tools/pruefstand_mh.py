@@ -22,13 +22,15 @@ AUSNAHMEN = {
     'k3-stellen-einmal': 'Hilfsmodul der Gegenproben-Stellen, läuft über k3-gegenproben-stellen',
     'k3-gruppe': 'Hilfsmodul der Welttests (Gruppen-Erwartung, M0), geprüft von k3-gruppe-pruef',
 }
+# Browser-Tests ohne „-welt“ im Namen: laufen auf der Hauptfassung (sonst nähmen sie ihre alte Vorgabe-Datei, F87) – ergänzt 09.12., 02:0x
+WELT_AUCH = ['k3-autos-bild', 'k3-flug', 'k3-verkehr-motor', 'k3-wagenwahl']
 LANG = {'k3-geldleiter': 3600, 'k3-pleiten-messung': 3600, 'k3-leistung': 900}   # Langläufe: eigene Zeitgrenze
 
 def liste(art):
     alle = sorted(os.path.basename(f)[:-4] for f in glob.glob('test/k3-*.cjs'))
-    if art == 'node': return [n for n in alle if not n.endswith('-welt') and not n.endswith('-mutationen') and n not in AUSNAHMEN]
+    if art == 'node': return [n for n in alle if not n.endswith('-welt') and not n.endswith('-mutationen') and n not in AUSNAHMEN and n not in WELT_AUCH]
     if art == 'mut': return [n[:-len('-mutationen')] for n in alle if n.endswith('-mutationen')]
-    if art == 'welt': return ['karte3-lade'] + [n for n in alle if n.endswith('-welt')]
+    if art == 'welt': return ['karte3-lade'] + [n for n in alle if n.endswith('-welt')] + WELT_AUCH
     return []
 
 def kennt(name, flag):
