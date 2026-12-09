@@ -12,6 +12,8 @@ Auftrag `2026-12-09-1348-licht`. Meldung des Projektinhabers (09.12., 13:43): �
 - Sonnenstand aus der Spieluhr (Aufgang rund 6, Untergang rund 19 Uhr, passend zu den Himmelszeiten in `spiel_zugang.js`), Mond in der Nacht.
 - Echtes Richtungslicht auf jeder Fläche. Die Flächenrichtung rechnet der Shader aus dem Dreieck selbst (`dFdx`/`dFdy` der Weltlage). Kein neuer Puffer, keine neue Geometrie.
 - Umgebungslicht als Himmel-und-Boden-Licht: oben kühler, unten warm zurückgeworfen; Farbe und Stärke je Tageszeit (Morgen grau, Mittag gedeckt-warm, Abend orange gedämpft, Nacht blau-dunkel). Nach `stil.md`: gedeckt, Papierlicht, nicht knallig.
+- **Morgenstimmung am Himmel** (offener Wunsch des Kollegen, Hinweis 09.12., 14:04): heute zeigt der Himmel morgens das Abendbild (`spiel_zugang.js` Z. 33). Morgens wird es kühl-grau getönt (Bible 19: „Morgens: graues Licht“), ohne neues Bild.
+- **„Nacht dunkler mit Laternen“** (zweiter offener Wunsch des Kollegen) ist Stufe 1 und 3 dieses Bauzettels.
 - Die eingebrannte Helligkeit (`hell`, Bodenlicht) wird bei eingeschaltetem Licht durch die echte Sonne ersetzt, damit es nicht doppelt wirkt.
 
 **Stufe 2 – Schatten**
