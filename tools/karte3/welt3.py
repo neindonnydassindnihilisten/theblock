@@ -2054,6 +2054,31 @@ if os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1':
         fehlt='Figuren sind gestellte Papierpuppen aus Strichen (Stop-Motion-Phasen, 10 Bilder/s), noch keine gezeichneten Phasen von fal (Teil Pb); keine vier Stile, kein Ragdoll, keine Wurfwaffen; '
               'Figuren der Schicht werden von Kisten nicht verdeckt, nur von Hauswänden; Leute und Polizei reagieren über die vorhandenen Kerne (Zeugen, Fahndung), Polizisten zu Fuß gibt es nicht.'))
 # MH-H P Ende
+# MH-M M1c Anfang (Strang M, Auftrag 2026-12-09-0718-m1c, Bauzettel docs/plan/bauzettel-aktionen-mh.md Abschnitt 9): Sprungpunkte „Test: Aktion – …“ an Orten der Aktionsschicht,
+# je der Ort seiner Art, der dem Start am nächsten liegt (aus denselben Daten, die die Kerne lesen). Nur mit SPIEL=1 und MH_M=1.
+if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
+    _s0 = D['orte'][0]; _sx0, _sy0 = _s0['x'], _s0['z']
+    _nah = lambda L: min(L, key=lambda q: math.hypot(q[0] - _sx0, q[1] - _sy0)) if L else None
+    _ma = []
+    _ki = [l for l in D.get('k3w', {}).get('laeden', []) if l.get('art') == 'kiosk' and l.get('tuer')]
+    _k = _nah([(l['tuer'][0] + 1.5 * (l['tuer'][0] - l['x']) / max(1e-6, math.hypot(l['tuer'][0] - l['x'], l['tuer'][1] - l['y'])),
+                l['tuer'][1] + 1.5 * (l['tuer'][1] - l['y']) / max(1e-6, math.hypot(l['tuer'][0] - l['x'], l['tuer'][1] - l['y']))) for l in _ki])
+    if _k: _ma.append(('Kiosk', _k, 'kippen_kaufen', 'Vor dem Kiosk: unten in der Mitte steht „[E] Zigaretten kaufen“. E drücken: Meldung mit Bargeld vorher/nachher. L öffnet das Menü mit allen Handlungen hier.'))
+    _ga = _nah([tuple(q['tuer']) for q in D.get('k3g', {}).get('automaten', []) if q.get('tuer')])
+    if _ga: _ma.append(('Geldautomat', _ga, 'einzahlen', 'Am Geldautomaten: E öffnet das Menü (Betrag wählen) – Einzahlen oder Abheben 10/50/100 DM.'))
+    _te = _nah([(t[1] + 1.0, t[2]) for t in D.get('k3p', {}).get('telefone', [])])
+    if _te: _ma.append(('Telefonzelle', _te, 'taxi_rufen', 'An der Telefonzelle: Taxi rufen oder einen klingelnden Auftrag abnehmen (Menü L).'))
+    _bh = _nah([(h['sx'], h['sy']) for L_ in D.get('k3oe', {}).get('linien', []) for h in L_.get('halte', []) if h.get('automat') and 'sx' in h])
+    if _bh: _ma.append(('Bushalt', _bh, 'bus_schein', 'Am Bushalt mit Automat: Fahrschein kaufen (E), Bus abwarten, im Menü L einsteigen.'))
+    _wh = _nah([(h['x'], h['y']) for h in D.get('k3sw', {}).get('haendler', [])])
+    if _wh: _ma.append(('Waffenhändler', _wh, 'waffe_kaufen', 'Beim Waffenhändler (offen ab 10 Uhr): E öffnet das Menü mit den Waffen; kaufen, dann im Menü L „Waffe in die Hand nehmen“.'))
+    _im = _nah([(q['x'], q['y']) for q in D.get('k3lb', {}).get('essen', [])])
+    if _im: _ma.append(('Imbiss', _im, 'essen', 'Am Imbiss: E = Essen (heilt nur verletzt; sonst meldet der Kern den Grund).'))
+    for _i, (_n, _q, _h, _soll) in enumerate(_ma):
+        D['orte'].insert(1 + _i, dict(n='Test: Aktion – ' + _n, x=round(_q[0], 1), z=round(_q[1], 1), blick=0.0, fest=1, neu=1, k='Neu zum Testen', handlung=_h,
+            soll='Aktionsschicht (Paket M1c, Plan M1 „Aktionsschicht aus dem Gamedesign“): ' + _soll + ' Alle Handlungen kommen aus der Liste docs/plan/aktionen-liste.md, ob sie gehen, sagt der Kern (Grund in eckigen Klammern).',
+            fehlt='Texte und Taste sind Platzhalter (Taste E Vorschlag W-M1-9, kippbar); keine Gestaltung (kommt mit U); Auto klauen wird überall angeboten (W-M1-4).'))
+# MH-M M1c Ende
 # SPIELFASSUNG Anfang: Böden, Himmel, Zugänge (Auftrag 2026-12-03-2135-boden-zugaenge, Bauzettel docs/plan/bauzettel-boden-zugaenge.md) – nur mit SPIEL_KIT=1 und
 # SPIEL_BODEN=probe (Flächen und Türbilder bis 120 m um die 6 Probestellen, Regel 18) oder SPIEL_BODEN=stadt. Himmel, Marken und Taste O gelten überall (Bedienung, keine Bauregel).
 _SBo = os.environ.get('SPIEL_BODEN')
@@ -2270,6 +2295,11 @@ if D.get('kampfprobe'):
     _k = html.rindex('</script></body></html>')
     html = html[:_k] + '</script><script>' + open('src/k3/kampfprobe.js').read() + '\n;' + open('tools/karte3/kampfprobe_schicht.js').read() + html[_k:]
 # MH-H P Ende
+# MH-M M1c Anfang: Kern der Aktionsschicht und ihre Schicht in der Seite (nach allen Proben; nur mit SPIEL=1 und MH_M=1)
+if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
+    _k = html.rindex('</script></body></html>')
+    html = html[:_k] + '</script><script>' + open('src/k3/aktionen.js').read() + '\n;' + open('tools/karte3/aktionen_schicht.js').read() + html[_k:]
+# MH-M M1c Ende
 html = html.replace('__MB__', '%.1f' % (len(html.encode()) / 1e6))
 AUS = os.environ.get('AUS') or 'dist/der-block-karte3.html'
 os.makedirs('dist', exist_ok=True); open(AUS, 'w').write(html)

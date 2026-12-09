@@ -152,13 +152,16 @@ body:not(.sp-hilfe-an) #hilfe{display:none!important}body.sp-hilfe-an #hilfe{lef
       if (!ortArt) ortArt = o.waffen ? 'waffen' : o.art;   // Ladenart für das Ladenbild (Bilder-Schicht)
       if (titel.length < 2) titel.push(o.name + (o.L && !offen(o) ? ' (zu)' : '')); for (const a of liste) dazu(a, 'Hier: ' + o.name); }
     for (const a of UNTERWEGS) if (!a.wenn || a.wenn()) dazu(a, 'Unterwegs');
+    // MH-M M1c Anfang (Strang M, Auftrag 2026-12-09-0718-m1c): mit der Aktionsschicht (MH_M=1) stehen hier ihre Angebote statt der Entwickler-Knöpfe (Bauzettel M1, Abschnitt 1)
+    if (window.__aktionenEintraege) { const AE = window.__aktionenEintraege(); if (AE) { E.length = 0; E.push(...AE); } }
+    // MH-M M1c Ende
     E.push({ t: rundeAn ? 'Geführte Runde beenden' : 'Geführte Runde starten', tue: () => runde(!rundeAn), gruppe: 'Spiel' });
     E.push({ t: 'Ort suchen …', tue: () => suchMenue(), bleibt: true, gruppe: 'Spiel' });
     E.push({ t: document.body.classList.contains('sp-hilfe-an') ? 'Steuerung verbergen' : 'Steuerung zeigen', tue: () => { document.body.classList.toggle('sp-hilfe-an'); }, gruppe: 'Spiel' });
     // Schnellwahl (Bauzettel Spiel-UI, Punkt 7): die nächsten Orte je Art mit Metern – Wählen setzt das Ziel
     const SW = ['kiosk', 'werkstatt', 'waffen', 'apotheke', 'krankenhaus', 'haltestelle', 'autohaendler', 'telefon'].map(a => [a, naechster(a)]).filter(q => q[1]).sort((x, y) => abst(x[1]) - abst(y[1]));
     const sw = SW.map(([a, o]) => ({ t: ART_NAME[a] + ': ' + o.name + ' · ' + Math.round(abst(o)) + ' m', tue: () => zielSetzen(o), gruppe: 'Ziel setzen (nächster Ort)' }));
-    const hier = E.filter(e => /^Hier/.test(e.gruppe)).length; E.splice(0, 0, ...sw); E.sel0 = hier ? sw.length : 0;
+    const hier = E.filter(e => /^(Hier|Aktion)/.test(e.gruppe)).length;   /* MH-M M1c: auch Einträge der Aktionsschicht */ E.splice(0, 0, ...sw); E.sel0 = hier ? sw.length : 0;
     if (ziel) E.push({ t: 'Ziel löschen', tue: () => { ziel = null; }, gruppe: 'Spiel' });
     return { E, titel: titel.length ? titel.join(' · ') : 'Nichts in der Nähe', ortArt };
   }
@@ -171,7 +174,7 @@ body:not(.sp-hilfe-an) #hilfe{display:none!important}body.sp-hilfe-an #hilfe{lef
   // Drinnen-Ansicht (Auftrag 2026-12-03-2135-boden-zugaenge, Taste O in spiel_zugang.js): dieselben „Hier“-Einträge wie das Menü L – sie wirken auf den Laden, den wi.hier nennt;
   // spiel_zugang.js öffnet erst, wenn wi.hier genau diesen Laden nennt (F82: Menü und Knopf meinen denselben Laden)
   function drinnenAuf(L, art, name, bild) { if (window.__taste) for (const k in window.__taste) window.__taste[k] = 0;
-    const h = hierEintraege(), o = ORTE.find(q => q.L === L), gr = 'Hier: ' + (o ? o.name : name); menue.eintraege = h.E.filter(e => e.gruppe === gr); menue.titel = name; menue.ortArt = null; menue.sel = 0; menue.offen = true;   // nur die Einträge dieses Ladens (nicht Telefon oder Haltestelle daneben)
+    const h = hierEintraege(), o = ORTE.find(q => q.L === L), gr = 'Hier: ' + (o ? o.name : name); menue.eintraege = h.E.filter(e => e.gruppe === gr || (window.__aktionenEintraege && e.gruppe === 'Aktion · hier'));   /* MH-M M1c: drinnen die Angebote der Aktionsschicht am Ort */ menue.titel = name; menue.ortArt = null; menue.sel = 0; menue.offen = true;   // nur die Einträge dieses Ladens (nicht Telefon oder Haltestelle daneben)
     menue.drinnen = { L, bild, name }; MENUE.classList.add('drinnen'); document.body.classList.add('sp-drinnen'); MENUE.dataset.laden = L; MENUE.dataset.bild = bild;
     const B = typeof D !== 'undefined' && D.spielBild ? D.spielBild[bild] : null; MENUE.style.backgroundImage = B ? 'url(' + B + ')' : 'linear-gradient(rgba(110,130,160,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(110,130,160,.16) 1px,transparent 1px)';
     MENUE.style.backgroundColor = '#efe6d2'; if (!B) MENUE.style.backgroundSize = '13px 13px'; else MENUE.style.backgroundSize = '';
