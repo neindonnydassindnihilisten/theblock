@@ -192,14 +192,20 @@ const nLaeden = HS.reduce((s, h) => s + ladenTueren[h.nr].length, 0);
 console.log('HL0 Ladentüren der Karte ' + S.tueren.length + ', ohne Körper mit Raster ' + ohneKoerper + '; Läden an Körpern mit Raster ' + nLaeden + ' in ' + HS.length + ' Körpern');
 const regeln = ['HL1', 'HL2', 'HL3', 'HL4', 'HL5', 'HL6', 'HL7', 'HL8', 'HL9', 'HL10', 'HL11', 'HL12', 'HL13', 'HL14'];
 if (process.argv.includes('--gegenprobe')) {
-  const SOLLROT = { moebelweg: 'HL5', tresenzu: 'HL4', keinlager: 'HL7', tresentuer: 'HL6', vorlagegleich: 'HL2', ohneladen: 'HL1', ohnetische: 'HL10', regalgang: 'HL11', platztausch: 'HL12', treppennah: 'HL13', fenstervoll: 'HL14', tuerteilen: 'HL1' };
+  const SOLLROT = { moebelweg: 'HL5', tresenzu: 'HL4', keinlager: 'HL7', tresentuer: 'HL6', vorlagegleich: 'HL2', ohneladen: 'HL1', ohnetische: 'HL10', regalgang: 'HL11', platztausch: 'HL12', treppennah: 'HL13', fenstervoll: 'HL14', tuerteilen: 'HL1', lagertuerzu: 'HL7' };
   const stich = HS.filter((_, i) => i % 8 === 0); const basis = pruefe(ladeGen(''), ladeGen(''), stich); const roteBasis = new Set(Object.values(basis.rot).flat().map(s => s.split(':')[0]));
   const gruen = stich.filter(h => !roteBasis.has(String(h.nr))); console.log('Gegenproben auf ' + gruen.length + ' grünen Körpern (Stichprobe ' + stich.length + ')');
   // treppennah: Läden mit einer Treppe im Laden sind selten (Stichprobe trifft sie kaum) – diese Gegenprobe läuft über alle grünen Körper mit einem Lauf im EG
   const mitTreppe = (() => { const G0 = ladeGen(''); return HS.filter(h => { if (roteBasis.has(String(h.nr))) return false; try { const H = G0.haus(h.nr); return (H.laeufe || []).some(l => l.art === 'lauf' && l.y0 < h.z + 0.3) && (H.laeden || []).length; } catch (e) { return false; } }); })();
   const mitTreppeGruen = (() => { const b2 = pruefe(ladeGen(''), ladeGen(''), mitTreppe), rb = new Set(Object.values(b2.rot).flat().map(s => s.split(':')[0])); return mitTreppe.filter(h => !rb.has(String(h.nr))); })();
   console.log('treppennah auf ' + mitTreppeGruen.length + ' grünen Körpern mit Lauf im EG');
-  let ok = 0; for (const [mut, r] of Object.entries(SOLLROT)) { const e = pruefe(ladeGen(mut), ladeGen(mut), mut === 'treppennah' ? mitTreppeGruen : gruen); const n = (e.rot[r] || []).length; console.log('GEGENPROBE ' + mut + ': ' + r + (n ? ' schlägt an (' + n + ')' : ' BLEIBT GRÜN') + ' – ' + ((e.rot[r] || [])[0] || '')); if (n) ok++; }
+  // tuerteilen / lagertuerzu (Lauf H 12): die Stichprobe trifft die drei Plattenbauten bzw. Läden mit neuer Lagerwand kaum – eigene Listen (grün am heutigen Stand)
+  const gruenVon = L => { const b2 = pruefe(ladeGen(''), ladeGen(''), L), rb = new Set(Object.values(b2.rot).flat().map(s => s.split(':')[0])); return L.filter(h => !rb.has(String(h.nr))); };
+  const mitGruppe = gruenVon(HS.filter(h => ladenTueren[h.nr].some((q, i, L) => L.some((q2, j) => j !== i && Math.hypot(q.c[0] - q2.c[0], q.c[1] - q2.c[1]) <= R.achsTol))));
+  const mitLagerWand = (() => { const G0 = ladeGen(''); return gruenVon(HS.filter(h => { try { return G0.haus(h.nr).raeume.some(r => r.lagerWand); } catch (e) { return false; } })); })();
+  console.log('tuerteilen auf ' + mitGruppe.length + ', lagertuerzu auf ' + mitLagerWand.length + ' grünen Körpern');
+  const listeFuer = { treppennah: mitTreppeGruen, tuerteilen: mitGruppe, lagertuerzu: mitLagerWand };
+  let ok = 0; for (const [mut, r] of Object.entries(SOLLROT)) { const e = pruefe(ladeGen(mut), ladeGen(mut), listeFuer[mut] || gruen); const n = (e.rot[r] || []).length; console.log('GEGENPROBE ' + mut + ': ' + r + (n ? ' schlägt an (' + n + ')' : ' BLEIBT GRÜN') + ' – ' + ((e.rot[r] || [])[0] || '')); if (n) ok++; }
   console.log('Gegenproben ' + ok + ' von ' + Object.keys(SOLLROT).length + ' rot'); process.exit(ok === Object.keys(SOLLROT).length ? 0 : 1);
 }
 let Gen, Gen2; try { Gen = ladeGen(arg('--mut', '')); Gen2 = ladeGen(arg('--mut', '')); } catch (e) { console.log('ERZEUGER FEHLT: ' + e); process.exit(1); }

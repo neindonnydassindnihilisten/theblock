@@ -211,7 +211,8 @@
           if (fl[l] !== undefined && fl[r] !== undefined && Math.min(fl[l], fl[r]) < M.wohnMin) { const von = fl[l] < fl[r] ? l : r, zu = von === l ? r : l; for (const q of streifen) if (q.eig === von) q.eig = zu; } }); }
       const tiefe = vmax - Math.max(0, vmin), vm = tiefe >= M.tiefeTeilen ? Math.max(0, vmin) + tiefe * 0.55 : null;
       // Läden im EG: Seite eines Treppenhauses mit Ladentür (L, K) ist im EG Laden; ohne Treppenhaus ist das ganze EG ein Raum je Zelle mit Türen
-      const ladenSeite = new Set(); for (const t of tueren) if (t.r === 'L' || t.r === 'K') { const u = F.l(t.c[0], t.c[1])[0], q = streifen.find(q => u >= q.a - 0.01 && u <= q.b + 0.01); if (q) ladenSeite.add(q.eig); }
+      const ladenSeite = new Set(); for (const t of tueren) if (t.r === 'L' || t.r === 'K') { const u = F.l(t.c[0], t.c[1])[0], q = streifen.find(q => u >= q.a - 0.01 && u <= q.b + 0.01); if (q) ladenSeite.add(q.eig);
+        else if (LADEN) { const ti = TH.findIndex(t => u >= t.uL - 0.01 && u <= t.uR + 0.01); if (ti >= 0) ladenSeite.add(streifen.some(q2 => q2.eig === 'T' + ti + 'L') ? 'T' + ti + 'L' : 'T' + ti + 'R'); } }   // Ladentür gegenüber dem Treppenhaus (Hoftür, WH56): Laden ist die Seite, der der Hinterraum gehört (Lauf H 12, WH65)
       // Streifen des Treppenhauses selbst (vorn Treppenhaus, hinten Hinterraum der linken, sonst rechten Wohnung)
       TH.forEach((t, ti) => { const L = streifen.some(q => q.eig === 'T' + ti + 'L') ? 'T' + ti + 'L' : 'T' + ti + 'R'; streifen.push({ a: t.uL, b: t.uR, eig: L, th: t, ti }); });
       streifen.sort((a, b) => a.a - b.a);
@@ -421,7 +422,7 @@
 
       // 6. H2a Ladenräume je Ladenart (Lauf H 9, Bauzettel Abschnitt H2): Verkaufsraum, Tresen, Lager – eigenes Modul innen_laden.js
       const laeden = [], moebel = [];
-      if (LADEN) LA.einrichten({ h, P, Y, O, zellen, F, raeume, jeG, zonen: loecherZ, stiegeZ: stiege ? stiege.zone : null, ownG, art: S.ladenArt || {}, lt: LT[h.nr] || [], mut, laeden, moebel, geo: { drin, abst, randAbst, schnitt, flaeche, rahmen, r3 } });
+      if (LADEN) LA.einrichten({ h, P, Y, O, zellen, F, raeume, jeG, zonen: loecherZ, stiegeZ: stiege ? stiege.zone : null, ownG, art: S.ladenArt || {}, lt: LT[h.nr] || [], mut, laeden, moebel, stuecke, stuerze, geo: { drin, abst, randAbst, schnitt, flaeche, rahmen, r3 } });
       const aus = { nr: h.nr, raeume, laeden, moebel, oeffnungen: O.map(o => ({ art: o.art, c: o.c, b: o.b, y0: o.y0, y1: o.y1, i: o.i, r: o.r }))   /* i, r: Wand und Rolle für H1b (Fenster als Öffnungen) */, treppen: treppenPoly.map(poly => ({ poly })),
         waende: stuecke.filter(q => !q.gel).map(q => ({ a: q.A.map(r3), b: q.B.map(r3), y0: r3(Y[q.g]), y1: r3(Y[q.g] + hoeheG(q.g)) })),
         gelaender: stuecke.filter(q => q.gel).map(q => ({ a: q.A.map(r3), b: q.B.map(r3), y: r3(Y[q.g]) })),

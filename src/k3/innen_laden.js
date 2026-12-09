@@ -33,8 +33,58 @@
     const fach = (L) => { const M2 = new Map(); for (const w of L) { const i0 = Math.floor(Math.min(w.A[0], w.B[0]) / 2), i1 = Math.floor(Math.max(w.A[0], w.B[0]) / 2), j0 = Math.floor(Math.min(w.A[1], w.B[1]) / 2), j1 = Math.floor(Math.max(w.A[1], w.B[1]) / 2);
         for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const k = i * 100003 + j; if (!M2.has(k)) M2.set(k, []); M2.get(k).push(w); } }
       return (x, q) => { const fi = Math.floor(x / 2), fj = Math.floor(q / 2); let m = 1; const ges = new Set(); for (let i = fi - 1; i <= fi + 1; i++) for (let j = fj - 1; j <= fj + 1; j++) for (const w of M2.get(i * 100003 + j) || []) { if (ges.has(w)) continue; ges.add(w); m = Math.min(m, abst(x, q, w.A, w.B)); } return m; }; };
-    const wandAbst = fach(st0.concat(sz0)), geschlossen = fach(st0.concat(sz0, gel0)), festAbst = fach(st0.concat(gel0));
+    let wandAbst = fach(st0.concat(sz0)), geschlossen = fach(st0.concat(sz0, gel0)), festAbst = fach(st0.concat(gel0));
+    const neuFach = () => { wandAbst = fach(st0.concat(sz0)); geschlossen = fach(st0.concat(sz0, gel0)); festAbst = fach(st0.concat(gel0)); };
     const zoneAbst = (x, q) => { let m = 1e9; for (const Z of zonen) { const d = drin(Z, x, q) ? 0 : randAbst(Z, x, q); m = Math.min(m, Z === E.stiegeZ ? d : d + 1.2); } return m; };   // Treppenhäuser sind ummauert: dort reicht der Wandabstand
+    const mitteR = r => r.poly.reduce((a2, q) => [a2[0] + q[0] / r.poly.length, a2[1] + q[1] / r.poly.length], [0, 0]);
+    // Stücke einer Raumkante, hinter denen ein anderer Raum der Liste liegt (0,25 m Schritte, 0,15 m daneben)
+    const gemeinsam = (A, L) => { const out = []; for (let i = 0; i < A.poly.length; i++) { const a = A.poly[i], b = A.poly[(i + 1) % A.poly.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < 0.3) continue;
+        const d = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; let nn = [-d[1], d[0]]; { const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; if (drin(A.poly, m[0] + nn[0] * 0.15, m[1] + nn[1] * 0.15)) nn = [d[1], -d[0]]; }
+        const n2 = Math.max(1, Math.round(l / 0.25)); let lauf = null;
+        for (let k = 0; k <= n2; k++) { const t = k < n2 ? (k + 0.5) / n2 : null, p = t === null ? null : [a[0] + (b[0] - a[0]) * t + nn[0] * 0.15, a[1] + (b[1] - a[1]) * t + nn[1] * 0.15], B = p && wandAbst(p[0] - nn[0] * 0.15, p[1] - nn[1] * 0.15) > 0.12 && L.find(r => r !== A && drin(r.poly, p[0], p[1]));   // nur offene Stücke (keine Wand, kein Sturz schon da)
+          if (B && lauf && lauf.B === B) lauf.t1 = (k + 1) / n2; else { if (lauf) out.push(lauf); lauf = B ? { a, b, B, t0: k / n2, t1: (k + 1) / n2 } : null; } } }
+      return out; };
+    function lagerWand(verkauf, r0, flE, o, hp, lager0) {
+      // Weg-Probe nach dem Einziehen (Raster 0,2 m, Figur r 0,3 an festen Teilen): ohne Tür (Sturz sperrt, wandAbst) erreicht hp alle übrigen Räume,
+      // mit Tür (festAbst) auch C – sonst die Wand zurücknehmen (101608: Graph verbunden, Weg nicht)
+      const probe = (alle, mitTuer, ziele) => { const xs = [], zs = []; for (const r of alle) for (const q of r.poly) { xs.push(q[0]); zs.push(q[1]); } const gx = Math.min(...xs), gz = Math.min(...zs), S2 = 0.2, nx2 = Math.ceil((Math.max(...xs) - gx) / S2) + 1, nz2 = Math.ceil((Math.max(...zs) - gz) / S2) + 1;
+        const ok = (x, q) => alle.some(r => drin(r.poly, x, q)) && randAbst(P, x, q) >= MASS.r && (mitTuer ? festAbst(x, q) >= MASS.r + 0.05 : wandAbst(x, q) > 0.15);
+        const v = new Uint8Array(nx2 * nz2), L = []; let bd = 0.5, b0 = -1; for (let i = 0; i < nx2; i++) for (let j = 0; j < nz2; j++) { const x = gx + i * S2, q = gz + j * S2, d = Math.hypot(x - hp[0], q - hp[1]); if (d < bd && ok(x, q)) { bd = d; b0 = i * nz2 + j; } }
+        if (b0 < 0) return false; v[b0] = 1; L.push(b0);
+        while (L.length) { const k = L.pop(), i = Math.floor(k / nz2), j = k % nz2; for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = i + di, b = j + dj; if (a < 0 || b < 0 || a >= nx2 || b >= nz2) continue; const k2 = a * nz2 + b; if (v[k2]) continue; v[k2] = 2; if (ok(gx + a * S2, gz + b * S2)) { v[k2] = 1; L.push(k2); } } }
+        return new Set(ziele.filter(r => { for (let k = 0; k < v.length; k++) if (v[k] === 1 && drin(r.poly, gx + Math.floor(k / nz2) * S2, gz + (k % nz2) * S2)) return true; return false; })); };
+      const tz = zonen.concat(E.stiegeZ ? [E.stiegeZ] : []);
+      const kand = verkauf.filter(r => r !== r0 && flaeche(r.poly) >= 4 && flaeche(r.poly) <= 0.4 * flE
+        && !tz.some(Z => Z.some(q => drin(r.poly, q[0], q[1]) || randAbst(r.poly, q[0], q[1]) < 0.5) || r.poly.some(q => drin(Z, q[0], q[1])))
+        && !O.some(t => (t.art === 'tuer' || t.art === 'durchgang') && Math.abs(t.y0 - z) < 0.3 && randAbst(r.poly, t.c[0], t.c[1]) < 0.6))
+        .sort((p2, q2) => { const a2 = mitteR(p2), b2 = mitteR(q2); return Math.hypot(b2[0] - o.c[0], b2[1] - o.c[1]) - Math.hypot(a2[0] - o.c[0], a2[1] - o.c[1]); });
+      if (lager0.length) { const er = probe(verkauf.concat(lager0), true, lager0); if (!er || er.size) return null; }   // es gibt schon ein erreichbares Lager (sonst sind die Räume Nebenräume ohne Weg, 107008)
+      const vorT = probe(verkauf, true, verkauf), vorO = probe(verkauf, false, verkauf);   // vor jeder Wand: mit Tür (fest) bzw. ohne (Sturz sperrt)
+      for (const C of kand) {
+        // die übrigen Räume bleiben ohne C verbunden (Raumgraph über gemeinsame Kanten)
+        const rest = verkauf.filter(r => r !== C), nb = new Map(rest.map(r => [r, new Set(gemeinsam(r, rest).map(g2 => g2.B))]));
+        const seen2 = new Set([r0]), L2 = [r0]; while (L2.length) { const r = L2.pop(); for (const q of nb.get(r) || []) if (!seen2.has(q)) { seen2.add(q); L2.push(q); } }
+        if (seen2.size !== rest.length) continue;
+        const G2 = gemeinsam(C, verkauf); if (!G2.length) continue;
+        const at = (g2, t) => [g2.a[0] + (g2.b[0] - g2.a[0]) * t, g2.a[1] + (g2.b[1] - g2.a[1]) * t], laenge = g2 => Math.hypot(g2.b[0] - g2.a[0], g2.b[1] - g2.a[1]) * (g2.t1 - g2.t0);
+        // schon eine Tür (Sturz) zu einem Raum des Ladens: nur die offenen Stücke schließen; sonst neue Tür im längsten offenen Stück
+        const hatTuer = sz0.some(w => { const m = [(w.A[0] + w.B[0]) / 2, (w.A[1] + w.B[1]) / 2]; return randAbst(C.poly, m[0], m[1]) < 0.05 && verkauf.some(r => r !== C && randAbst(r.poly, m[0], m[1]) < 0.05); });
+        const tuerK = hatTuer || mut === 'lagertuerzu' ? null : G2.slice().sort((p2, q2) => laenge(q2) - laenge(p2))[0]; if (tuerK && laenge(tuerK) < 1.6) continue;
+        const neu = [], sturz = [], wegeNeu = [];
+        for (const g2 of G2) { if (g2 !== tuerK) { neu.push({ A: at(g2, g2.t0), B: at(g2, g2.t1), g: 0, gel: false }); continue; }
+          const l = Math.hypot(g2.b[0] - g2.a[0], g2.b[1] - g2.a[1]), tm = (g2.t0 + g2.t1) / 2, dt = 0.5 / l;
+          neu.push({ A: at(g2, g2.t0), B: at(g2, tm - dt), g: 0, gel: false }, { A: at(g2, tm + dt), B: at(g2, g2.t1), g: 0, gel: false }); sturz.push({ A: at(g2, tm - dt), B: at(g2, tm + dt), g: 0 });
+          const mm = at(g2, tm), dd = [(g2.b[0] - g2.a[0]) / l, (g2.b[1] - g2.a[1]) / l]; wegeNeu.push([[mm[0] - dd[1] * 1.0, mm[1] + dd[0] * 1.0], [mm[0] + dd[1] * 1.0, mm[1] - dd[0] * 1.0]]); }
+        for (const w of neu) { w.A = w.A.map(r3); w.B = w.B.map(r3); jeG[0].st.push(w); st0.push(w); E.stuecke.push(w); }
+        for (const w of sturz) { w.A = w.A.map(r3); w.B = w.B.map(r3); jeG[0].sz.push(w); E.stuerze.push(w); }
+        neuFach();
+        const restR = verkauf.filter(r => r !== C), nT = probe(verkauf, true, verkauf), nO = probe(restR, false, restR);
+        if (mut === 'lagertuerzu' || vorT && vorO && nT && nO && nT.has(C) && [...vorT].every(r => nT.has(r)) && [...vorO].every(r => r === C || nO.has(r))) { verkauf.splice(verkauf.indexOf(C), 1); C.lagerWand = true; lagerWege.push(...wegeNeu); return C; }
+        for (const w of neu) { for (const L of [jeG[0].st, st0, E.stuecke]) L.splice(L.indexOf(w), 1); } for (const w of sturz) { for (const L of [jeG[0].sz, E.stuerze]) { const i = L.indexOf(w); if (i >= 0) L.splice(i, 1); } } neuFach(); }
+      return null; }
+    // offene Durchgänge zwischen Räumen des EG (Öffnung ohne Sturz): wie Innentüren 0,6 m frei von Möbeln (Lauf H 12; 101608: Tresen vor dem Durchgang)
+    const durchG = (E.stuerze || []).filter(w => w.g === 0 && w.voll).map(w => [(w.A[0] + w.B[0]) / 2, (w.A[1] + w.B[1]) / 2]);
+    const lagerWege = [];   // je neue Lagertür die Strecke 1,0 m quer durch die Tür (frei von Möbeln, 107076: Tresen 0,65 m neben der Tür)
     const tuerErster = new Map();   // Öffnung → erster Laden an ihr (WH64)
     const fertig = new Map();   // Raum-id des Verkaufsraums → Laden (zweiter Laden im selben Raum)
     for (const W of wunsch) {
@@ -65,6 +115,9 @@
           const x = x0 + a * SV, q = z0 + b * SV; if (!inEinheit(x, q) || wandAbst(x, q) <= SV * 0.6) continue; seen[k2] = 1; Q.push(k2); } }
       const erR = new Set(); for (let k = 0; k < seen.length; k++) if (seen[k] === 1) erR.add(raumIdx(x0 + Math.floor(k / nz) * SV, z0 + (k % nz) * SV)); const erreicht = r => erR.has(einheit.indexOf(r));
       const verkauf = einheit.filter(r => r === r0 || erreicht(r)), lager0 = einheit.filter(r => !verkauf.includes(r));
+      // Lager mit neuer Wand (Lauf H 12, WH66; Frage 10 nach Vorschlag „neue Wand“): hat der Laden ab 40 m² keinen abgetrennten Raum, wird der von der Tür
+      // entfernteste Raum (4 m² bis 40 % der Fläche, ohne Treppe, ohne Außentür, ein Ende im Raumgraph) mit einer Wand und einer Tür (1,0 m) abgetrennt
+      if (!geteilt && flE >= 40 && mut !== 'keinewand2' && (VA[art[W.id]] || 'theke') !== 'halle' && E.stuecke) { const C = lagerWand(verkauf, r0, flE, o, hp, lager0); if (C) lager0.push(C); }
       // Grundraster der Flutung (0,2 m über der Einheit; Wände, Geländer, Möbel anderer Läden einmal je Laden gerechnet)
       const gs = flE > 400 ? 0.3 : MASS.flut, fx0 = x0 - 0.5, fz0 = z0 - 0.5, fnx = Math.ceil((Math.max(...xs) + 0.5 - fx0) / gs) + 1, fnz = Math.ceil((Math.max(...zs) + 0.5 - fz0) / gs) + 1;
       const basis = new Uint8Array(fnx * fnz), alleR = verkauf.concat(lager0), raumK = alleR.map(() => []);
@@ -131,7 +184,7 @@
         const ok = new Uint8Array(NU * NV), ok2 = new Uint8Array(NU * NV), fu = new Float32Array(NU * NV).fill(99);   // fu: Unterkante des Fensters, hinter dem der Punkt liegt (WH63)   // ok2: ohne Abstand zu Innentüren (Verkäufergang im schmalen Laden)
         for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) { const p = Fd.w((iu0 + i) * S, j * S), x = p[0], q = p[1];
           if (!inVerkauf(x, q) || randAbst(P, x, q) < 0.05 || geschlossen(x, q) < 0.1 || zoneAbst(x, q) < 1.3) continue; if (mut !== 'fenstervoll') fu[i * NV + j] = fensterUnter(x, q);
-          if (tuerWege.some(([A, B2]) => abst(x, q, A, B2) < 0.35)) continue; ok2[i * NV + j] = 1; if (eintrag.innentueren.some(m => Math.hypot(m[0] - x, m[1] - q) < 0.6)) continue; if (moebelBB.some(b => x > b[0] && x < b[1] && q > b[2] && q < b[3] && (drin(b[4], x, q) || randAbst(b[4], x, q) < 0.6))) continue; ok[i * NV + j] = 1; }
+          if (tuerWege.some(([A, B2]) => abst(x, q, A, B2) < 0.35)) continue; ok2[i * NV + j] = 1; if (eintrag.innentueren.some(m => Math.hypot(m[0] - x, m[1] - q) < 0.6) || durchG.some(m => Math.hypot(m[0] - x, m[1] - q) < 0.6) || lagerWege.some(([A, B2]) => abst(x, q, A, B2) < 0.45)) continue; if (moebelBB.some(b => x > b[0] && x < b[1] && q > b[2] && q < b[3] && (drin(b[4], x, q) || randAbst(b[4], x, q) < 0.6))) continue; ok[i * NV + j] = 1; }
         const okI = (i, j) => i >= 0 && j >= 0 && i < NU && j < NV && ok[i * NV + j] === 1;
         const rechteckOkI = (ia, ib, ja, jb) => { for (let i = ia; i <= ib; i++) for (let j = ja; j <= jb; j++) if (!okI(i, j)) return false; return true; };
         const fuOk = (ia, ib, ja, jb, hh) => { for (let i = Math.max(0, ia); i <= Math.min(NU - 1, ib); i++) for (let j = Math.max(0, ja); j <= Math.min(NV - 1, jb); j++) if (fu[i * NV + j] < hh + MASS.fensterRand) return false; return true; };   // WH63
