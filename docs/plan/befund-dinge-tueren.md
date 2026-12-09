@@ -2,7 +2,7 @@
 
 **Wortlaut des Projektinhabers:** „manchmal sind solche dinge noch komisch platziert. das soll ein container sein, ist aber direkt im eingang drin. Die bankautomaten auch. Ist komisch platziert und teilweise garnicht erkennbar durch das Design des Codes“
 
-**Stand:** beantwortet, nicht behoben (Regel 3, F50). Als Paket **H1d** in `mechaniken-plan.md` (Strang H) und `kurzstand-h.md` eingetragen. **Gebaut wird erst mit dem Okay des Projektinhabers.** Ohne Okay macht der nächste Lauf H2a Rest weiter.
+**Stand:** beantwortet, nicht behoben (Regel 3, F50). Als Paket **H1d** in `mechaniken-plan.md` (Strang H) und `kurzstand-h.md` eingetragen. **Okay 09.12.2026, 13:43 (Karte, Wahl des Projektinhabers): „Okay, H1d vor H2a Rest“** – der nächste H-Lauf baut H1d vor H2a Rest; Wortlaut ins Feld `okay` des Auftrags.
 
 ## Ursache (bis zur Zeile nachgewiesen, gemessen 09.12., 13:4x)
 1. Der Türpunkt im Gehwegnetz ist **die Tür selbst**: `tools/karte3/gehwege3.py:124–129` legt für jedes Haus `punkt(*t)` an der Türkoordinate des Körpers an, und `tueren[haus]` zeigt auf diesen Punkt.

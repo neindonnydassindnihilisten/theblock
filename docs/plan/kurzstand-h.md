@@ -100,7 +100,7 @@
 - **„Test: Fenster offen“** (H1b): 8 m vor derselben Fassade; durch die Fenster hinein, drinnen ans Fenster und hinaus.
 
 ## Nächstes Paket
-- **H1d Dinge frei von Türen** (Meldung 09.12., 13:39; Befund und Vorschlag `befund-dinge-tueren.md`, Ausgangswert: 3 277 Tonnen und 47 Geldautomaten in der Tür, 19 von 33 Containern höchstens 1,5 m davon). **Wartet auf das Okay des Projektinhabers.** Mit Okay im Auftrag kommt H1d vor H2a Rest, ohne Okay geht es mit H2a Rest weiter.
+- **H1d Dinge frei von Türen** (Meldung 09.12., 13:39; Befund und Vorschlag `befund-dinge-tueren.md`, Ausgangswert: 3 277 Tonnen und 47 Geldautomaten in der Tür, 19 von 33 Containern höchstens 1,5 m davon). **Okay 09.12.2026, 13:43 (Karte, Wahl des Projektinhabers): „Okay, H1d vor H2a Rest“** – kommt jetzt vor H2a Rest; Wortlaut ins Feld `okay` des Auftrags.
 - **H2a Rest** (vor H2b): zuerst die 4 neu roten Körper aus dem vollen Lauf und den vollen Lauf alt gegen neu wiederholen; dann Ladentür ins Treppenhaus (rund 20 Läden: Ladentür auf die Ladenseite legen statt Treppenhaus wegnehmen), Wand zwischen zwei Läden in einem Raum, Lager in Läden mit Stiege, schmale Läden am Treppenhaus, Zeit des Plattenbaus mit vier Läden, Prüflücken 16–19, 22, 23, 26 (Bauzettel); dann H2a fertig → Hauptfassung mit `MH_H2=1`.
 - Danach **H2b** „richtige Stores“ mit der Aktionsschicht M1 (Verkäufer hinter der Theke, Waren im Regal, zeigen, Zettel, Kaufen).
 
