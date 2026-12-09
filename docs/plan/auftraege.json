@@ -38404,22 +38404,122 @@
     {
      "nr": 1,
      "text": "Prüfung zuerst (test/k3-kampfprobe.cjs, test/k3-kampfprobe-welt.cjs) mit Ausgangswert und Gegenproben",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/p-kampf/kern-vorher.txt",
+       "enthaelt": [
+        "rc=1"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/p-kampf/kern-gegenprobe.txt",
+       "enthaelt": [
+        "GEGENPROBE: 3 von 3"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/p-kampf/welt-vorher.txt",
+       "enthaelt": [
+        "W1 ROT"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/p-kampf/welt-gegenprobe.txt",
+       "enthaelt": [
+        "GEGENPROBE: W5 schlägt an"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
      "text": "Kern kampfprobe.js: Kette, schwer, Konter, Ausweichen, Griff, Umgebung, Schießen mit Streuung, Deckung, Zonen Kopf/Körper, Hitstop; Schaden über leben.js, Taten an kampfreaktion",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/p-kampf/kern-nachher.txt",
+       "enthaelt": [
+        "KP1 ok",
+        "KP2 ok",
+        "KP6 ok",
+        "KP7 ok",
+        "KP11 ok",
+        "alle grün",
+        "rc=0"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "src/k3/kampfprobe.js",
+       "enthaelt": [
+        "konter_fenster_s",
+        "streuung()",
+        "schaden_cb"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
      "text": "Schicht im Spiel: Testgelände, Sprungpunkt „Test: Kampf“, Schulterkamera, Fadenkreuz, Mündungsfeuer, Einschüsse, Wackeln, Ton, Papierpuppen-Phasen als Bildatlas; alte Sichten unverändert",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/p-kampf/welt-nachher.txt",
+       "enthaelt": [
+        "W1 ok",
+        "W2 ok",
+        "W3 ok",
+        "W4 ok",
+        "W5 ok",
+        "W6 ok",
+        "W7 ok",
+        "W8 ok",
+        "rc=0"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/karte3/welt3.py",
+       "enthaelt": [
+        "MH-H P",
+        "__kpKisten"
+       ]
+      },
+      {
+       "art": "blick",
+       "was": "Sprungpunkt „Test: Kampf“: schlagen, kontern, ausweichen, greifen, zielen und schießen, Deckung"
+      }
+     ]
     },
     {
      "nr": 4,
      "text": "Hauptfassung neu, Ladetest grün, zweiter Prüfer, Liste „was sich hölzern anfühlen kann“",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/p-kampf/ladetest.txt",
+       "enthaelt": [
+        "LADETEST: ok"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-h.md",
+       "enthaelt": [
+        "hölzern",
+        "Zweiter Prüfer: 21 Befunde"
+       ]
+      }
+     ]
     }
    ],
    "gelesen": {
@@ -38447,7 +38547,8 @@
     "f4": "test/k3-kampfprobe.cjs und test/k3-kampfprobe-welt.cjs vor dem Kern; Ausgangswert auf der Hauptfassung (W1 rot).",
     "f5": "Bild am Sprungpunkt „Test: Kampf“ vorher (art/karte3/p-kampf/hof-vorher.jpg) und nachher; der Projektinhaber sieht es in der Abendfassung 09.12.",
     "f6": "Schalter MH_H und ?kampfprobe=0; Motor, fahren.js, Karte unverändert."
-   }
+   },
+   "pruefer": "Zweiter Prüfer (Unteragent, 09.12., rund 04:30): 21 Befunde; behoben bzw. als Wahl WP8 eingetragen – Liste in docs/plan/bauzettel-kampfprobe-mh.md, Abschnitt „Zweiter Prüfer“."
   }
  ]
 }

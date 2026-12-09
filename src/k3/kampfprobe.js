@@ -16,7 +16,7 @@
     schwer_s: 0.6, schwer_treffer_s: 0.3, schwer_faktor: 2.5,
     zone: { kopf: { nah: 1.5, schuss: 4, benommen_s: 1.2, ab_h: 1.45 }, koerper: { nah: 1, schuss: 1, kruemm_s: 0.35 } },   // Idee 09.12., 01:09
     gegner: { leben: 100, schaden: 8, takt_s: 1, reich_m: 1.5, tempo: 3, kreis_m: 3, kreis_tempo: 1.5 },   // nahkampf.js: leben, gegner_schaden, gegner_takt_s, gegner_reich_m
-    baseball: 21,                                                       // nahkampf.js REGELN.waffen.baseball.schaden (Blocker)
+    baseball: 21, baseball_reich_m: 1.7,                                // nahkampf.js REGELN.waffen.baseball (Schaden, Reichweite) – Blocker
     ausholen_s: 0.7, schlag_s: 0.25, konter_fenster_s: 0.45, konter_schaden: 15, konter_s: 0.4, fehl_s: 0.4,
     ausweichen_s: 0.35, ausweichen_m: 2.2, ausweichen_pause_s: 0.5,
     griff_m: 1.4, griff_s: 3, griff_abstand: 0.8, knie: 14, wurf_m: 3, wurf_schaden: 10, wurf_breite: 1.2, umgebung: 40, umgebung_m: 1.8,
@@ -50,14 +50,14 @@
       this.gegner.push(g); return g;
     }
     start(o) {      // drei Gegner vor dem Spieler: Schläger, Blocker (Baseballschläger), Schütze (Pistole)
-      this.gegner = []; this.angreifer = null; this.sp.griff = null; this.spieler(o.x, o.y, o.blick);
+      this.gegner = []; this.angreifer = null; this.nr = 0; this.sp.griff = null; this.sp.deckung = null; this.sp.akt = null; this.sp.puffer = null; this.spieler(o.x, o.y, o.blick);
       const [fx, fy] = vorn(o.blick), rx = fy, ry = -fx, plaetze = [['schlaeger', 4, 1.2], ['blocker', 4.5, -1.8], ['schuetze', 11, 0.5]];
       for (const [art, l, q] of plaetze) { let x = o.x + fx * l + rx * q, y = o.y + fy * l + ry * q; for (let k = 0; k < 8 && !this.frei(x, y, 0.35); k++) { x -= fx * 0.8; y -= fy * 0.8; } this.setze(art, x, y); }
     }
-    spieler(x, y, blick) { const s = this.sp; s.bewegt = Math.hypot(x - s.x, y - s.y) > 0.02; s.x = x; s.y = y; if (!s.zielt && !s.akt) s.blick = blick;
+    spieler(x, y, blick) { const s = this.sp; s.bewegt = Math.hypot(x - s.x, y - s.y) > 0.02; s.x = x; s.y = y; if (!s.akt) s.blick = blick;
       if (s.deckung && Math.hypot(s.deckung.x - x, s.deckung.y - y) > this.R.deckung_m) s.deckung = null; }
     // ---------- Eingaben (mit Puffer: wer gerade beschäftigt ist, bekommt die Eingabe 0,25 s später) ----------
-    eingabe(art, d) { this.sp.puffer = { art, d, bis: this.t + this.R.eingabe_puffer_s }; this.pufferAus(); }
+    eingabe(art, d) { const a = this.sp.akt, rest = a ? Math.max(0, a.dauer - a.t) : 0; this.sp.puffer = { art, d, bis: this.t + rest + this.R.eingabe_puffer_s }; this.pufferAus(); }
     leicht() { this.eingabe('leicht'); } schwer() { this.eingabe('schwer'); } greifen() { this.eingabe('greifen'); }
     kontern() { this.eingabe('kontern'); } ausweichen(dx, dy) { this.eingabe('ausweichen', [dx, dy]); }
     schiessen(auge, ziel) { this.eingabe('schuss', { auge, ziel }); }
@@ -68,7 +68,6 @@
       let best = null, bd = this.R.deckung_m; for (const d of liste) { const a = Math.hypot(d.x - s.x, d.y - s.y); if (a <= bd) { bd = a; best = d; } }
       s.deckung = best; return best;
     }
-    frei_fuer_eingabe() { const s = this.sp; return !s.akt || (s.akt.art === 'leicht' && s.akt.t >= s.akt.dauer); }
     pufferAus() {
       const s = this.sp, p = s.puffer; if (!p) return; if (this.t > p.bis + 1e-9) { s.puffer = null; return; }
       if (p.art === 'schuss') { if (s.waffe !== 'pistole' || this.t < s.takt_ab - 1e-9 || this.t < s.nachladen_bis - 1e-9 || (s.akt && s.akt.art !== 'schuss')) return; s.puffer = null; this.schuss(p.d.auge, p.d.ziel); return; }
@@ -111,7 +110,7 @@
         if (art === 'schuss') this.melde('person_tot', g, { opfer: g.id, waffe: 'pistole' }); if (this.angreifer === g.id) this.angreifer = null; return; }
       if (zone === 'kopf') g.benommen_bis = Math.max(g.benommen_bis, this.t + R.zone.kopf.benommen_s);
       if (o.um) { g.lage = 'boden'; g.boden_bis = this.t + R.boden_s; g.akt = null; if (this.angreifer === g.id) this.angreifer = null; }
-      else if (g.lage === 'steht') g.akt = { art: 'getroffen', zone, t: 0, dauer: zone === 'kopf' ? 0.45 : R.zone.koerper.kruemm_s };
+      else if (g.lage === 'steht') { g.akt = { art: 'getroffen', zone, t: 0, dauer: zone === 'kopf' ? 0.45 : R.zone.koerper.kruemm_s }; g.cd = Math.max(g.cd, 0.6); }
       if (o.stoss) { const [fx, fy] = vorn(this.sp.blick), nx = g.x + fx * o.stoss, ny = g.y + fy * o.stoss; if (this.frei(nx, ny, 0.3)) { g.x = nx; g.y = ny; } }
       if (this.angreifer === g.id && g.akt && g.akt.art === 'getroffen') this.angreifer = null;
     }
@@ -127,8 +126,9 @@
     konter() {
       const s = this.sp, R = this.R; let g = null, bd = 2.0;
       for (const q of this.gegner) { if (!q.akt || q.akt.art !== 'ausholen') continue; const d = Math.hypot(q.x - s.x, q.y - s.y); if (d <= bd) { bd = d; g = q; } }
-      if (!g || g.akt.dauer - g.akt.t > R.konter_fenster_s + 1e-9) { this.z.konter_fehl++; this.starte('fehl', R.fehl_s); this.fx.push({ art: 'konter_fehl', t: this.t }); return; }
-      this.z.konter++; s.blick = winkel(g.x - s.x, g.y - s.y); this.starte('konter', R.konter_s, { ziel: g.id }); g.akt = null;
+      if (!g || g.akt.gesperrt || g.akt.dauer - g.akt.t > R.konter_fenster_s + 1e-9) { this.z.konter_fehl++; this.starte('fehl', R.fehl_s); this.fx.push({ art: 'konter_fehl', t: this.t });
+        for (const q of this.gegner) if (q.akt && q.akt.art === 'ausholen' && Math.hypot(q.x - s.x, q.y - s.y) <= 2.5) q.akt.gesperrt = true; return; }   // zu früh = dieses Ausholen trifft (kein zweiter Versuch)
+      this.z.konter++; s.blick = winkel(g.x - s.x, g.y - s.y); this.starte('konter', R.konter_s, { ziel: g.id }); g.akt = null; g.cd = R.gegner.takt_s + 0.8 * this.zufall.zahl();
       if (g.waffe && g.art === 'blocker') { g.waffe = null; this.z.entwaffnet++; this.fx.push({ art: 'entwaffnet', id: g.id, x: g.x, y: g.y, t: this.t }); }
       this.fx.push({ art: 'konter', id: g.id, t: this.t }); this.trifft(g, R.konter_schaden, 'kopf', 'nah', { stark: true, stoss: 0.4 });
     }
@@ -138,7 +138,7 @@
       this.starte('ausweichen', R.ausweichen_s, { r: [dx, dy] }); s.unverwundbar_bis = this.t + R.ausweichen_s; s.ausweichen_ab = this.t + R.ausweichen_s + R.ausweichen_pause_s; this.z.ausgewichen++;
     }
     griff() {
-      const s = this.sp, R = this.R, g = this.zielVorn(R.griff_m, 60); if (!g) { this.starte('fehl', 0.25); return; }
+      const s = this.sp, R = this.R, g = s.waffe === 'faust' ? this.zielVorn(R.griff_m, 60) : null; if (!g) { this.starte('fehl', 0.25); return; }
       s.blick = winkel(g.x - s.x, g.y - s.y); g.lage = 'gegriffen'; g.akt = null; s.griff = g.id; s.griff_bis = this.t + R.griff_s; this.z.griffe++; if (this.angreifer === g.id) this.angreifer = null;
       this.griffHalten(); this.starte('griff', 0.2); this.fx.push({ art: 'griff', id: g.id, t: this.t });
     }
@@ -165,23 +165,24 @@
       const gier = Math.atan2(dx, dy) + st * Math.cos(ph), neig = Math.atan2(dh, hz) + st * Math.sin(ph);
       dx = Math.sin(gier) * Math.cos(neig); dy = Math.cos(gier) * Math.cos(neig); dh = Math.sin(neig);
       s.rueck = Math.min(R.streu.rueck_max, s.rueck + R.streu.rueck);
-      const ende = { x: auge.x + dx * W.reich_m, y: auge.y + dy * W.reich_m, h: auge.h + dh * W.reich_m }, wd = this.strahl(auge, ende);
+      const ende = { x: auge.x + dx * W.reich_m, y: auge.y + dy * W.reich_m, h: auge.h + dh * W.reich_m }; let wd = this.strahl(auge, ende);
       let treffer = null, ts = Math.min(wd, W.reich_m), zh = 0; const H = R.hoehe;
       for (const g of this.gegner) { if (g.lage === 'tot') continue; const oben = (g.lage === 'steht' || g.lage === 'gegriffen') ? H.figur : H.liegt;
         for (let q = 0; q < ts; q += 0.04) { const x = auge.x + dx * q, y = auge.y + dy * q, h = auge.h + dh * q; if (h < 0) break;
           if (Math.hypot(x - g.x, y - g.y) <= H.radius && h <= oben) { if (q < ts) { ts = q; treffer = g; zh = h; } break; } } }
       this.fx.push({ art: 'muendung', x: auge.x, y: auge.y, h: auge.h, t: this.t });
       this.melde_cb('schuss', s.x, s.y, { waffe: 'pistole', ziel: treffer ? treffer.id : undefined });
+      if (treffer && treffer.lage === 'ko') { this.z.einschlaege++; this.fx.push({ art: 'einschlag', x: auge.x + dx * ts, y: auge.y + dy * ts, h: auge.h + dh * ts, t: this.t }); treffer = null; wd = 0; }
       if (treffer) { this.z.schuss_treffer++; this.trifft(treffer, W.schaden, zh >= R.zone.kopf.ab_h && (treffer.lage === 'steht' || treffer.lage === 'gegriffen') ? 'kopf' : 'koerper', 'schuss'); }
-      else if (wd < W.reich_m) { this.z.einschlaege++; this.fx.push({ art: 'einschlag', x: auge.x + dx * wd, y: auge.y + dy * wd, h: auge.h + dh * wd, t: this.t }); }
+      else if (wd > 0 && wd < W.reich_m) { this.z.einschlaege++; this.fx.push({ art: 'einschlag', x: auge.x + dx * wd, y: auge.y + dy * wd, h: auge.h + dh * wd, t: this.t }); }
       if (s.mag <= 0) { s.nachladen_bis = this.t + W.nachladen_s; s.mag = W.magazin; this.fx.push({ art: 'nachladen', t: this.t }); }
       this.starte('schuss', 0.15);
     }
     // ---------- Gegner ----------
     angriff(g) { g.akt = { art: 'ausholen', t: 0, dauer: this.R.ausholen_s }; g.blick = winkel(this.sp.x - g.x, this.sp.y - g.y); this.fx.push({ art: 'ausholen', id: g.id, t: this.t }); }
     gegnerSchlag(g) {
-      const s = this.sp, R = this.R; this.z.gegner_schlaege++; g.akt = { art: 'schlag', t: 0, dauer: R.schlag_s }; g.cd = R.gegner.takt_s + 0.8 * this.zufall.zahl();
-      if (this.t < s.unverwundbar_bis - 1e-9 || Math.hypot(g.x - s.x, g.y - s.y) > R.gegner.reich_m + 1e-9) { this.fx.push({ art: 'verfehlt', id: g.id, t: this.t }); return; }
+      const s = this.sp, R = this.R; this.z.gegner_schlaege++; g.akt = { art: 'schlag', t: 0, dauer: R.schlag_s }; if (this.angreifer === g.id) this.angreifer = null; g.cd = R.gegner.takt_s + 0.8 * this.zufall.zahl();
+      if (this.t < s.unverwundbar_bis - 1e-9 || Math.hypot(g.x - s.x, g.y - s.y) > (g.waffe === 'baseball' ? R.baseball_reich_m : R.gegner.reich_m) + 1e-9) { this.fx.push({ art: 'verfehlt', id: g.id, t: this.t }); return; }
       const b = g.waffe === 'baseball' ? R.baseball : R.gegner.schaden; this.z.gegner_treffer++; this.schaden_cb(b, 'schlag', { von: g.id }); this.halt = Math.max(this.halt, R.halt_s);
       this.fx.push({ art: 'spieler_getroffen', id: g.id, betrag: b, t: this.t });
       if (s.akt && (s.akt.art === 'leicht' || s.akt.art === 'schwer')) s.akt = null; if (s.griff) { const q = this.gegner.find(x => x.id === s.griff); if (q) q.lage = 'steht'; s.griff = null; }
@@ -208,8 +209,8 @@
       const an = this.gegner.find(q => q.id === this.angreifer);
       if (!an || an.lage !== 'steht' || this.t < an.benommen_bis) this.angreifer = null;
       if (!this.angreifer && g.cd <= 0) this.angreifer = g.id;
-      if (this.angreifer === g.id) { if (d > R.gegner.reich_m - 0.3) this.gehe(g, s.x, s.y, R.gegner.tempo); else if (g.cd <= 0) { this.angriff(g); this.angreifer = null; } return; }
-      const nah = this.gegner.filter(q => q !== g && q.art !== 'schuetze' && this.stehend(q)), i = nah.length ? 1 : 0, w = winkel(g.x - s.x, g.y - s.y) + 0.35 * (g.id < (nah[0] || g).id ? 1 : -1) * i;
+      if (this.angreifer === g.id) { if (d > R.gegner.reich_m - 0.3) this.gehe(g, s.x, s.y, R.gegner.tempo); else if (g.cd <= 0) this.angriff(g); return; }   // das Zeichen bleibt beim Angreifer, bis sein Schlag fällt
+      const nah = this.gegner.filter(q => q !== g && q.art !== 'schuetze' && this.stehend(q)), i = nah.length ? 1 : 0, w = winkel(g.x - s.x, g.y - s.y) + 0.35 * (+g.id.slice(3) < +(nah[0] || g).id.slice(3) ? 1 : -1) * i;
       const K = R.gegner.kreis_m; this.gehe(g, s.x + Math.sin(w) * K, s.y + Math.cos(w) * K, d < K - 0.8 || d > K + 0.8 ? R.gegner.tempo : R.gegner.kreis_tempo);
     }
     // ---------- Schritt ----------

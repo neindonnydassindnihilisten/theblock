@@ -1,0 +1,5 @@
+W5 Sicht 0 Bildabweichung 0.055
+W5 Sicht 1 Bildabweichung 4.956
+W5 Sicht 2 Bildabweichung 0.000
+GEGENPROBE: W5 schlägt an
+rc=0
