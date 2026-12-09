@@ -13,7 +13,7 @@
     aufl: [1, 0.75, 0.5],            // Auflösung des Zeichenpuffers
     ton_schritt: 0.1,
     sichten: [0, 1, 2],              // 0 von oben, 1 Schulter, 2 Brust (3 = Flug ist Werkzeug, keine Startsicht)
-    gesperrt: ['Escape', 'Digit1', 'Digit2', 'Digit3', 'Digit4']   // Esc = Pause/zurück; 1–4 = Sicht und Gänge
+    gesperrt: ['Escape', 'Digit1', 'Digit2', 'Digit3', 'Digit4']   // Esc: Pause oder zurück; 1–4: Sicht und Gänge
   };
   // Grundbelegung des Spiels (aus welt_motor.html, spiel.js, spiel_ui.js, aktionen_schicht.js gelesen, 09.12.); Bedeutung = sachlicher Text
   const GRUND = [
@@ -192,7 +192,8 @@
       const r = belege(this.einst, orig, code);
       return r.ok ? this._einst(r.einst) : { art: 'fehler', grund: r.grund };
     }
-    zeige_seite(nr) { this.seite_nr = nr; this._auf('seite'); }
+    // nach einer Speicherung: die Seite zeigen (aus dem Spiel heraus über die Pause; ist die Seite schon offen, nur die Nummer)
+    zeige_seite(nr) { this.seite_nr = nr; if (this.zustand === 'spiel') { this.zustand = 'pause'; this.zurueck_zu = []; } if (this.zustand !== 'seite') this._auf('seite'); }
     // Esc
     zurueck() {
       const z = this.zustand;

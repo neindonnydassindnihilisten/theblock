@@ -32,6 +32,38 @@
    "anzahl": 6,
    "strang": "M",
    "paket": "M1c"
+  },
+  {
+   "datei": "tools/karte3/menue_schicht.js",
+   "wo": "Hauptmenü: Untertitel unter „THE BLOCK“ ([Untertitel])",
+   "art": "Spruch/Untertitel",
+   "anzahl": 1,
+   "strang": "M",
+   "paket": "U1"
+  },
+  {
+   "datei": "tools/karte3/menue_schicht.js",
+   "wo": "Rückfrage „[Ungespeicherter Fortschritt geht verloren. Sicher?]“ und Blatt „[Beendet – Fenster schließen]“",
+   "art": "Meldung",
+   "anzahl": 2,
+   "strang": "M",
+   "paket": "U1"
+  },
+  {
+   "datei": "src/k3/menue.js",
+   "wo": "Texte der Menü-Einträge, Bedeutungen der Tasten (GRUND), Gründe beim Speichern (GRUND_T) – sachlich, Wortwahl offen",
+   "art": "Bedientext",
+   "anzahl": 40,
+   "strang": "M",
+   "paket": "U1"
+  },
+  {
+   "datei": "tools/karte3/welt3.py",
+   "wo": "MH-M U1: soll/fehlt der Sprungpunkte „Test: Menü – …“",
+   "art": "Entwickler-Text",
+   "anzahl": 2,
+   "strang": "M",
+   "paket": "U1"
   }
  ]
 }
