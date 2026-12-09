@@ -1,9 +1,9 @@
 {
- "status": "frei",
- "start": "2026-12-09 18:19",
- "herzschlag": "2026-12-09 19:50",
+ "status": "läuft",
+ "start": "2026-12-09 20:18",
+ "herzschlag": "2026-12-09 20:18",
  "strang": "M",
- "auftrag": "2026-12-09-1819-k1b",
- "paket": "K1b fertig (Hauptfassung sha1 883985d24dec als AKTUELL); nächstes K2 Growhaus",
+ "auftrag": "2026-12-09-2018-k2",
+ "paket": "K2 Growhaus (begonnen)",
  "notiz": "Eigene Sperre seit 09.12., 01:30 (gleichzeitig bauen) · Hinweis Lauf H (2026-12-09 01:36): M0 macht der H-Lauf seit 00:48 (Auftrag 2026-12-09-0048-m0); steht M0 noch nicht in erledigt_m, nicht doppelt anfangen – mit M1 beginnen."
 }
