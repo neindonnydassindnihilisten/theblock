@@ -76,6 +76,8 @@ function ende() {
   // Geld für den Kauf (Entwickler-Quelle des Geld-Kerns), dann warten, bis die Einblendung dafür vorbei ist
   await p.evaluate(() => window.__geld().g.schoepfe('sp:bar', 5000, 's', 'entwickler')); await p.waitForTimeout(6000);
   const g0 = await topf();
+  // Meldungen mitschreiben, sobald sie in der Reihe erscheinen (ohne Grafikkarte dauert jede Abfrage Sekunden – eine 3-s-Meldung kann vor dem Lesen schon weg sein; F85)
+  await p.evaluate(() => { window.__azMitschrift = []; const M = document.getElementById('azMeld'); if (M) new MutationObserver(() => { for (const e of M.querySelectorAll('.sp-kasten')) if (!window.__azMitschrift.includes(e.textContent)) window.__azMitschrift.push(e.textContent); }).observe(M, { childList: true, subtree: true, characterData: true }); });
   const r1 = await p.evaluate(() => { const A = window.__aktionen(); const q = A.alle().find(x => x.h === 'kippen_kaufen'); if (!q) return { ok: false, grund: 'kein Angebot kippen_kaufen hier' }; const e = A.tue('kippen_kaufen', null, q.ziel); return { ok: e.ok, grund: e.grund || null, text: A.A.je.get('kippen_kaufen').text }; });
   const t1k = await p.evaluate(() => performance.now()); const g1 = await topf(); await p.waitForTimeout(600);
   const k1 = await ds('#azGeld'), vis1 = await sichtbar('#azGeld');
@@ -84,7 +86,7 @@ function ende() {
   ok('AW1', vis1 && k1 && +k1.pf === g1.pf && +k1.diff === g1.pf - g0.pf, 'Geld-Kasten ≠ Topf: ' + JSON.stringify(k1) + ' Soll ' + g1.pf + ' / ' + (g1.pf - g0.pf));
   ok('AW1', k1 && k1.text.includes(dm(Math.abs(g1.pf - g0.pf))), 'Änderung nicht als Betrag zu lesen: ' + (k1 && k1.text));
   // ---------- AW6 Meldung der Handlung ----------
-  const m6 = await p.evaluate(() => ({ reihe: [...document.querySelectorAll('#azMeld .sp-kasten')].map(e => e.innerText), alt: (() => { const e = document.getElementById('spielMeldung'); return e ? getComputedStyle(e).display : 'fehlt'; })() }));
+  const m6 = await p.evaluate(() => ({ reihe: window.__azMitschrift || [], alt: (() => { const e = document.getElementById('spielMeldung'); return e ? getComputedStyle(e).display : 'fehlt'; })() }));
   log('AW6 Meldungen: ' + JSON.stringify(m6));
   ok('AW6', r1.text && m6.reihe.some(t => t.includes(r1.text)), 'Meldung der Handlung „' + r1.text + '“ nicht in der Reihe');
   ok('AW6', m6.alt === 'none' || m6.alt === 'fehlt', 'alte Meldung der Spielschicht sichtbar (' + m6.alt + ')');
@@ -113,8 +115,9 @@ function ende() {
   ok('AW3', pz3 === 'pause' && z3 === 'spiel' && v3e === false, 'Portemonnaie bleibt nach Loslassen in der Pause stehen (' + pz3 + ' → ' + z3 + ', ' + v3e + ')');
   // ---------- AW4 Uhr ----------
   ok('AW4', !(await sichtbar('#azUhr')), 'Uhr ohne Taste sichtbar');
-  await p.keyboard.press('z'); await p.waitForTimeout(500);
-  const u4 = await ds('#azUhr'), w4 = await p.evaluate(() => window.__k3().W.uhr.t), v4 = await sichtbar('#azUhr');
+  await p.keyboard.press('z');
+  const v4 = await p.waitForFunction(() => { const e = document.getElementById('azUhr'); return e && e.style.display === 'block'; }, null, { timeout: 2400, polling: 100 }).then(() => true, () => false);   /* innerhalb der 2,5 s des Tippens (F85) */
+  const u4 = await ds('#azUhr'), w4 = await p.evaluate(() => window.__k3().W.uhr.t);
   await p.waitForTimeout(3300); const v4b = await sichtbar('#azUhr');
   log('AW4 Uhr: ' + JSON.stringify(u4) + ' · Welt ' + hhmm(w4) + ' · sichtbar ' + v4 + ' → ' + v4b);
   ok('AW4', v4 && u4 && (u4.zeit === hhmm(w4) || u4.zeit === hhmm(w4 - 60)), 'Uhr ≠ Welt: ' + (u4 && u4.zeit) + ' / ' + hhmm(w4));
@@ -144,8 +147,8 @@ function ende() {
   for (let i = 0; i < 4; i++) { const z = await p.evaluate(() => window.__menue().m.zustand); if (z === 'spiel') break; await p.keyboard.press('Escape'); await p.waitForTimeout(400); }
   await p.waitForTimeout(600);
   const h7 = await p.evaluate(() => ({ hilfe: (document.getElementById('azHilfe') || {}).innerText || '', zustand: window.__menue().m.zustand }));
-  await p.keyboard.press('z'); await p.waitForTimeout(500); const vx = await sichtbar('#azUhr'); await p.waitForTimeout(3300);
-  await p.keyboard.press('j'); await p.waitForTimeout(500); const vj = await sichtbar('#azUhr');
+  await p.keyboard.press('z'); await p.waitForTimeout(1500); const vx = await sichtbar('#azUhr'); await p.waitForTimeout(2500);
+  await p.keyboard.press('j'); const vj = await p.waitForFunction(() => { const e = document.getElementById('azUhr'); return e && e.style.display === 'block'; }, null, { timeout: 2400, polling: 100 }).then(() => true, () => false);
   log('AW7 Umbelegung: ' + z7 + ' → ' + JSON.stringify(e7) + ' · ' + JSON.stringify(h7) + ' · Z zeigt Uhr ' + vx + ' · J zeigt Uhr ' + vj);
   ok('AW7', e7 && e7.tasten && e7.tasten.KeyZ === 'KeyJ', 'Umbelegung Z → J nicht gespeichert: ' + JSON.stringify(e7));
   ok('AW7', h7.zustand === 'spiel' && /\bJ\b Uhr/.test(h7.hilfe), 'Hilfe nennt nicht J für die Uhr: „' + h7.hilfe + '“');

@@ -75,6 +75,8 @@ body.sp-drinnen .az:not(#azMeld){display:none!important}`;
   // Loslassen geht bei offenem Menü oder in der Pause nicht hier an (der Wächter schluckt es) – darum beides lösen, sobald Menü, Pause oder Fenster wechseln (zweiter Prüfer U2, Befund 2)
   const loesen = () => { Z.blick('uhr', jetzt(), false); Z.blick('geld', jetzt(), false); };
   addEventListener('blur', loesen);
+  // Pause ereignisgetrieben: wer window.__pause setzt (Menü-Schicht U1), löst damit den Blick – auch wenn bis dahin kein Zeichentakt lief (ohne Grafikkarte gemessen, AW3)
+  { const d0 = Object.getOwnPropertyDescriptor(window, '__pause'); let wert = window.__pause; if (!d0 || 'value' in d0) try { Object.defineProperty(window, '__pause', { configurable: true, get: () => wert, set: v => { wert = v; if (v) loesen(); } }); } catch (x) { } }
 
   // ---------- Zustand, den nur die Seite kennt: Wagen (Spielschicht __auto) und Lage ----------
   function zustand() {

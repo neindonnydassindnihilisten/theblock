@@ -39871,7 +39871,132 @@
    "bezug": "2026-12-09-0000-straenge",
    "system": "menue",
    "deutung": "Neuer Kern src/k3/anzeige.js (ohne Seite): entscheidet, was die Anzeige zeigt – Geld nur kurz bei Änderung von Bargeld und beim Blick ins Portemonnaie (Taste I), Uhr nur beim Blick aufs Handgelenk (Taste X), Fahndung nur bei Fahndung, Leben bei Verletzung oder Änderung, Waffe in der Hand, Wagen im Auto; Meldungen als Reihe (höchstens 3, gleiche zusammengefasst). Schicht tools/karte3/anzeige_schicht.js zeichnet; spiel.js nur markierte Haken (Leiste, Handy, Waffe aus, melde weiter). Aktionsanzeige und Fußzeilen nennen die belegte Taste (Befund U1b offen). Kein Bild, keine Namen.",
-   "anforderungen": []
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst: Node-Prüfung des Anzeige-Kerns (Ausgangswert 0 von 9) mit Gegenproben; Welttest Anzeige mit Ausgangswert auf der Hauptfassung vor U2",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/anzeige-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 0 von 9"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/anzeige-gegenproben.txt",
+       "enthaelt": [
+        "GEGENPROBEN: 20 von 20 wie erwartet"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/anzeige-welt-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 0 von 8"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Kern src/k3/anzeige.js und Schicht in der Hauptfassung (MH_M=1): Geld nur bei Änderung und im Portemonnaie, Uhr am Handgelenk, Fahndung, Leben, Waffe, Meldungsreihe, Tasten aus der Belegung; Welttest grün, Ladetest grün, Sprungpunkte „Test: Anzeige – …“",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/anzeige-lauf.txt",
+       "enthaelt": [
+        "ERGEBNIS: 9 von 9 Prüfungen grün"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/anzeige-welt.txt",
+       "enthaelt": [
+        "ERGEBNIS: 8 von 8 Prüfungen grün",
+        "EXIT 0"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/anzeige-ladetest.txt",
+       "enthaelt": [
+        "LADETEST: ok"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/karte3/welt3.py",
+       "enthaelt": [
+        "'Test: Anzeige – ' + _n"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Zweiter Prüfer, Befunde behoben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-anzeige-mh.md",
+       "enthaelt": [
+        "## Zweiter Prüfer (09.12., 11:4x): 17 Befunde"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/lehren-m.md",
+       "enthaelt": [
+        "LM26"
+       ]
+      }
+     ]
+    }
+   ],
+   "gelesen": {
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "HUD (Geld nur bei Änderung + Portemonnaie, Uhr, Fahndung, Leben, Waffe – nach Entscheidung 25.11.)",
+     "regel": "U2 baut genau diese Kästen, jeder mit eigener Sichtbarkeitsregel; Meldungen als Reihe; Aktionsanzeige nennt die belegte Taste."
+    },
+    "docs/plan/geplant-nicht-im-plan.md": {
+     "zitat": "Armbanduhr der Figur (Blick aufs Handgelenk, keine Daueranzeige) [Empfehlung war Handy]",
+     "regel": "Handy-Uhr der Spielschicht entfällt; Uhr nur beim Blick (Taste Z)."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "**Beutel** in Reitern (Waffen, Währung, Sammlung, Stand), Klick rüstet aus.",
+     "regel": "Portemonnaie auf Taste I, damit der Beutel (U3) dieselbe Taste mit Reiter Währung bekommen kann."
+    },
+    "docs/plan/bauzettel-spielstand-ab.md": {
+     "zitat": "Gespeichert wird wenig: Stadt-Zahlen je Ort, Erinnerung je Viertel, benannte Personen, Besitz.",
+     "regel": "Die Anzeige ist Darstellung; ihr Zustand wird nicht gespeichert, der erste Schritt nach dem Laden setzt nur den Ausgangsstand (AZ4)."
+    },
+    "docs/plan/mehrspieler.md": {
+     "zitat": "**Simulation und Darstellung trennen.** Die Simulation bekommt Befehle und liefert Zustand.",
+     "regel": "Kern ohne Seite, Rechneruhr, Zufall; Zeit kommt von der Schicht; Zustand als JSON (AZ8)."
+    },
+    "docs/plan/strang-lauf.md": {
+     "zitat": "Neue Kerne in eigenen Dateien; eine gemeinsame Datei (`welt3.py`, `spiel.js`, `haeuser_probe.py`) nur in kleinen, markierten Abschnitten",
+     "regel": "anzeige.js und anzeige_schicht.js eigene Dateien; spiel.js, welt3.py u. a. nur mit MH-M U2 markierte Haken."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "17 Befunde des zweiten Prüfers im Bauzettel, behoben oder als Wahl/Frage vermerkt."
+    }
+   },
+   "vorab": {
+    "f1": "Töpfe sp:bar (s, w in Pfennig) aus geld.js; polizei.js fahndung.stufe 0–3 (R.stufen 1/6/12); leben.js leben, R.leben_max 100; schuss.js hand()/munition(), wurf.js hand()/stueck(), nahkampf.js hand() ('faust'); W.uhr.t, wochentag.",
+    "f2": "Annahmen 1–6 im Bauzettel; Annahme 1 (Tasten frei) war falsch (X Schnelllauf), neu je Taste gezählt (LM24).",
+    "f3": "Ursache der Daueranzeige: Leiste und Handy in spiel.js (03.12.) – ersetzt durch Kern und Schicht, spiel.js nur Haken.",
+    "f4": "test/k3-anzeige.cjs (Ausgangswert 0 von 9) und test/k3-anzeige-welt.cjs (Ausgangswert 0 von 8 auf der Hauptfassung vor U2) vor dem Kern; Gegenproben 20 und 4.",
+    "f5": "Bild anzeige-welt.jpg des Welttests (Uhr und Portemonnaie); Projektinhaber an „Test: Anzeige – Geld, Uhr und Portemonnaie“ und „Test: Anzeige – Waffe und Fahndung“ in der Abendfassung.",
+    "f6": "Kein Stadtplan/Inventar/Telefon (U3), keine Bilder, keine Kerne außer menue.js (Grundbelegung); Motor, fahren.js, Karte unverändert."
+   },
+   "pruefer": "Zweiter Prüfer 09.12., 11:4x: 17 Befunde (Bauzettel), behoben oder als Wahl W-U2-5/6 und Frage vermerkt."
   },
   {
    "id": "2026-12-09-1149-h2",
