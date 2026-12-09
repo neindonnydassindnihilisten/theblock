@@ -1,26 +1,29 @@
-=== Welttest Aktionsschicht (test/k3-aktionen-welt.cjs) · probe-m.html · 2026-12-09T06:27:30.259Z ===
-AW1 nötig 30 Teile: AH AK Ar Be Fd Fm G I Im K Kk Ku L La MB MT N2 O Q RN Ra S SC Sp Su Sw TX Tf Wa Wf · fehlt: – · gleiche Objekte: {"G":true,"Wi":true,"Q":true,"Sw":true,"Ar":true,"L":true}
+=== Welttest Aktionsschicht (test/k3-aktionen-welt.cjs) · probe-m.html · 2026-12-09T06:39:25.398Z ===
+AW1 nötig 30 Teile: AH AK Ar Be Fd Fm G I Im K Kk Ku L La MB MT N2 O Q RN Ra S SC Sp Su Sw TX Tf Wa Wf · fehlt: – · gleiche Objekte: {"AH":true,"AK":true,"Ar":true,"Be":true,"Fd":true,"Fm":true,"G":true,"I":true,"Im":true,"K":true,"Kk":true,"Ku":true,"L":true,"La":true,"MB":true,"MT":true,"N2":true,"O":true,"Q":true,"RN":true,"Ra":true,"S":true,"SC":true,"Sp":true,"Su":true,"Sw":true,"TX":true,"Tf":true,"Wa":true,"Wf":true}
 Sprungpunkte „Test: Aktion – …“: 6 (Kiosk → kippen_kaufen, Geldautomat → einzahlen, Telefonzelle → taxi_rufen, Bushalt → bus_schein, Waffenhändler → waffe_kaufen, Imbiss → essen)
-  Test: Aktion – Kiosk: Figur 968.1/1233.3 (Sprungpunkt 0.00 m, W.spieler 0.00 m) · oberstes betrieb_kaufen · Hinweis „[E] Betrieb kaufen“ · Ort-Angebote 7
+  Test: Aktion – Kiosk: Figur 968.1/1233.3 (Sprungpunkt 0.00 m, W.spieler 0.00 m) · oberstes betrieb_kaufen · Hinweis „[E] Betrieb kaufen (+6, Auswahl)“ · Ort-Angebote 7
     Node: 7 Ort-Angebote – gleich
-  Test: Aktion – Geldautomat: Figur 1016.5/1038.2 (Sprungpunkt 0.00 m, W.spieler 0.00 m) · oberstes abheben · Hinweis „[E] Geld abheben“ · Ort-Angebote 3
+  Test: Aktion – Geldautomat: Figur 1016.5/1038.2 (Sprungpunkt 0.00 m, W.spieler 0.00 m) · oberstes abheben · Hinweis „[E] Geld abheben (+3, Auswahl)“ · Ort-Angebote 3
     Node: 3 Ort-Angebote – gleich
   Test: Aktion – Telefonzelle: Figur 1164.6/1174.4 (Sprungpunkt 0.00 m, W.spieler 0.00 m) · oberstes taxi_rufen · Hinweis „[E] Taxi rufen (Telefonzelle)“ · Ort-Angebote 1
     Node: 1 Ort-Angebote – gleich
-  Test: Aktion – Bushalt: Figur 1057.2/1098.8 (Sprungpunkt 0.00 m, W.spieler 0.00 m) · oberstes bus_einsteigen · Hinweis „[E] In den Bus steigen (mit Schein oder beim Fahrer kaufen)“ · Ort-Angebote 3
+  Test: Aktion – Bushalt: Figur 1057.2/1098.8 (Sprungpunkt 0.00 m, W.spieler 0.00 m) · oberstes bus_einsteigen · Hinweis „[E] In den Bus steigen (mit Schein oder beim Fahrer kaufen) (+2, Auswahl)“ · Ort-Angebote 3
     Node: 3 Ort-Angebote – gleich
-  Test: Aktion – Waffenhändler: Figur 402.8/1572.1 (Sprungpunkt 0.00 m, W.spieler 0.00 m) · oberstes ausruestung · Hinweis „[E] Ausrüstung kaufen (Werkzeug, Sturmhaube, Tasche)“ · Ort-Angebote 6
+  Test: Aktion – Waffenhändler: Figur 402.8/1572.1 (Sprungpunkt 0.00 m, W.spieler 0.00 m) · oberstes ausruestung · Hinweis „[E] Ausrüstung kaufen (Werkzeug, Sturmhaube, Tasche) (+6, Auswahl)“ · Ort-Angebote 6
     Node: 6 Ort-Angebote – gleich
-  Test: Aktion – Imbiss: Figur 941.8/1137.2 (Sprungpunkt 0.00 m, W.spieler 0.00 m) · oberstes essen · Hinweis „[E] Essen am Imbiss (heilt)“ · Ort-Angebote 5
+  Test: Aktion – Imbiss: Figur 941.8/1137.2 (Sprungpunkt 0.00 m, W.spieler 0.00 m) · oberstes essen · Hinweis „[E] Essen am Imbiss (heilt) (+5, Auswahl)“ · Ort-Angebote 5
     Node: 5 Ort-Angebote – gleich
   ohne Angebot: Bahnhofsvorplatz (Start) · oberstes – · Hinweis „“
   ohne Angebot E: Kamera -0.197 → 0.023 · Zähler 0 → 0
-  E bei Test: Aktion – Kiosk: oberstes betrieb_kaufen · Zähler 0 → 1 · letzte {"h":"betrieb_kaufen","ok":false,"grund":"kein_geld"} · Kamera 0.000 → 0.000 · Meldung „Betrieb kaufen: [kein_geld]“
-  Menü L: Gruppen Ziel setzen (nächster Ort) | Aktion · hier | Aktion · überall | Spiel · 59 Einträge
-  Menü-Klick: Zähler 1 → 2 · letzte {"h":"betrieb_kaufen","ok":false,"grund":"kein_geld"}
-  Kampfgelände: Kampf aktiv true · Zähler 2 → 2
-AW7 Varianten je Handlung mit Argument: taxi_ziel 21, bus_vorspulen 0, tram_vorspulen 0, abheben 3, einzahlen 3, ins_versteck 3, aus_versteck 3, waschen 3, bestechen 3, fach_einlegen 3, fach_heraus 3, hehler_kaufen 9, ticken 9, labor_einrichten 9, floh_kaufen 0, floh_feilschen 0, floh_stand_auf 3, auto_kaufen 5, auto_holen 0, tunen 5, ware_nehmen 9, waffe_waehlen 15, waffe_kaufen 7, munition_kaufen 7, wurf_kaufen 3, ausruestung 7, ablegen 0, holen 0
-  Variante einzahlen (10,00 DM): {"ok":true,"grund":null,"t":"10,00 DM"}
+  E bei Test: Aktion – Telefonzelle (ein Angebot taxi_rufen): Zähler 0 → 1 · letzte {"h":"taxi_rufen","ok":true,"grund":null} · Kamera 0.000 → 0.000 · Bargeld 305000 → 305000 · Meldung „Taxi rufen (Telefonzelle): ok“
+  E am Kiosk (7 Angebote): Menü offen true · Zähler 1 → 1 · Bargeld 305000 → 305000
+  Menü L: Gruppen Ziel setzen (nächster Ort) | Aktion · [Hier] | Aktion · [Überall] | Spiel · 59 Einträge
+  Menü: S bis „Zigaretten kaufen“, Enter: Zähler 1 → 2 · letzte {"h":"kippen_kaufen","ok":true,"grund":null} · Bargeld 305000 → 304500 · Menü zu true
+  Kampfgelände: Kampf aktiv true · Zähler 2 → 2 · Hinweis „“ (Angebote der Schicht hier: 0)
+AW7 Varianten je Handlung mit Argument: taxi_ziel 21, bus_vorspulen 0, tram_vorspulen 0, abheben 3, einzahlen 1, ins_versteck 1, aus_versteck 1, waschen 1, bestechen 3, fach_einlegen 1, fach_heraus 0, hehler_kaufen 9, ticken 9, labor_einrichten 9, floh_kaufen 0, floh_feilschen 0, floh_stand_auf 2, auto_kaufen 5, auto_holen 0, tunen 5, ware_nehmen 9, waffe_waehlen 15, waffe_kaufen 7, munition_kaufen 7, wurf_kaufen 3, ausruestung 7, ablegen 0, holen 0
+AW7 Feilschen: 22 Waren an offenen Ständen geprüft, Gebote außerhalb der Schritte: –
+  Variante einzahlen (alles (4.045,00 DM)): {"ok":true,"grund":null,"t":"alles (4.045,00 DM)"}
+  Variante abheben (50 DM): {"ok":true,"grund":null,"t":"50 DM"}
   Variante waffe_kaufen ([pistole] 400 DM): {"ok":true,"grund":null,"t":"[pistole] 400 DM"}
   ✓ AW0
   ✓ AW1

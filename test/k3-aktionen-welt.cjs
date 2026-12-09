@@ -219,7 +219,7 @@ const ortAngebote = A => { const r = []; for (const x of A.handlungen) { if (!x.
   ok('AW7', !fl.falsch.length, 'Gebote nicht in Schritten des Kerns: ' + fl.falsch.slice(0, 5).join(' '));
   for (const [h, pruef, ort] of [['einzahlen', r => r.ok, 'einzahlen'], ['abheben', r => r.ok, 'einzahlen'], ['waffe_kaufen', r => r.ok, 'waffe_kaufen']]) {
     const o = SP.find(q => q.h === ort); if (!o) { ok('AW7', false, 'kein Sprungpunkt für ' + h); continue; }
-    await hin(o.i);
+    await hin(o.i); await p.evaluate(() => window.__geld().g.schoepfe('sp:bar', 100000, 's', 'entwickler'));   // Test: Bargeld vor jedem Fall (Einzahlen „alles“ leert die Tasche)
     const r = await p.evaluate(h => { const S = window.__aktionen(), V = S.varianten(h) || []; if (!V.length) return { ok: false, grund: 'keine Variante' }; try { const e = S.tue(h, V[0]); return { ok: e.ok, grund: e.grund, t: V[0].t }; } catch (e) { return { ok: false, grund: 'Absturz ' + e.message }; } }, h);
     log('  Variante ' + h + ' (' + r.t + '): ' + JSON.stringify(r));
     ok('AW7', pruef(r), h + ' mit erster Variante: ' + JSON.stringify(r));
