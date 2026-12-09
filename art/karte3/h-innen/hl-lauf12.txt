@@ -18,5 +18,5 @@ HL12 ROT 2 Befunde an 2 Körpern
    105998: L398 Verkäufer näher an der Tür als der Kunde (89/97)
 HL13 grün
 HL14 grün
-Zeit der Läden je Körper (Zusatz): Mittel 42.3 ms, höchstens 698 ms ROT
+Zeit der Läden je Körper (Zusatz): Mittel 28.2 ms, höchstens 399 ms ROT
 NICHT GRÜN
