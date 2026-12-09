@@ -42166,12 +42166,54 @@
     {
      "nr": 1,
      "text": "Welttest zuerst test/k3-laden-theke-welt.cjs mit Ausgangswert rot (Schicht fehlt) und Gegenproben rot",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/ltw-vorher-lauf17.txt",
+       "enthaelt": [
+        "Sprungpunkt fehlt: Test: Laden kaufen",
+        "ERGEBNIS ROT"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/ltw-gegenprobe-lauf17.txt",
+       "enthaelt": [
+        "Gegenproben 6 von 6 rot"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
      "text": "Schicht tools/karte3/laden_theke_schicht.js hinter MH_H2: Verkäufer, Waren, Zeigen, Zettel, Kaufen mit E, im_laden/betriebe/boden verdrahtet; Welttest grün; Sprungpunkt „Test: Laden kaufen“",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/ltw-lauf17.txt",
+       "enthaelt": [
+        "LTW4 grün",
+        "LTW9 grün",
+        "ALLES GRÜN"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/karte3/welt3.py",
+       "enthaelt": [
+        "Test: Laden kaufen",
+        "__ltZeichne"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "H2b als Ganzes in der Hauptfassung",
+     "status": "teilweise",
+     "fehlt": "H2b3 (weitere Besitzer-Kerne); Hauptfassung erst mit Antwort auf Frage 13 (MH_H2); Fragen 14 und 15 an den Projektinhaber"
     }
    ],
    "gelesen": {
@@ -42207,7 +42249,9 @@
     "f4": "test/k3-laden-theke-welt.cjs vor der Schicht, Ausgangswert auf der Probe ohne Schicht rot, Gegenproben über ?ladentheke=<art>.",
     "f5": "Bild aus Sicht der Figur am Kundenplatz: Verkäufer hinter dem Tresen, Kärtchen an der Wand, Zettel unten; vorher Grauraum ohne Verkäufer und Waren. Der Projektinhaber sieht es, wenn MH_H2 in die Hauptfassung darf (Frage 13).",
     "f6": "Kleinster Schritt: Schicht hinter MH_H2 auf der Probe; Kern, Motor, aktionen.js, Karte, Generator unverändert."
-   }
+   },
+   "pruefer": "Zweiter Prüfer (Subagent, 10.12., 00:0x): 18 Befunde, behandelt bzw. als offen vermerkt im Bauzettel bauzettel-laden-theke-mh.md Abschnitt „Zweiter Prüfer H2b2“.",
+   "ergebnis": "H2b2 fertig auf der Probe (MH_H2): LTW1–LTW9 grün, Gegenproben 6 von 6 rot, Ausgangswert rot. Nicht in der Hauptfassung (Frage 13)."
   }
  ]
 }

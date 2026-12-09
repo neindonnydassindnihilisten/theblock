@@ -101,3 +101,28 @@ HT0–HT7 grün über alle Läden mit Warenwand, Ausgangswert rot, Gegenproben r
 
 ## Was nicht
 Kein Bild, kein Name, keine Änderung am Kern `laden_theke.js`, an `aktionen.js`, Motor, Karte, Generator; nicht in der Hauptfassung (Frage 13).
+
+## Prüfung zuerst (`test/k3-laden-theke-welt.cjs`, aus einem Arbeitsordner, je Lauf rund 3–4 min)
+LTW1 Sprungpunkt vor der Tür, hinein mit W, Laden betreten, Sucht fragt die Schicht · LTW2 Bild mit/ohne Schicht (≥ 400 Pixel), Verkäufer am Platz des Kerns, Kärtchen an den Haken, Arm und Rahmen beim Zeigen · LTW3 Zettel (Ware, Preis, Grundpreis 1996, Lager, Bild-Schlüssel), 30° daneben kein Zettel · LTW4 Kaufen mit E (Bargeld −Preis, Kasse +Preis, Lager −1, Kippen mehr, E läuft nicht weiter, die Schicht kauft genau einmal) · LTW5 ohne Zettel kein Kauf, E läuft weiter · LTW6 Obergeschoss nicht im Laden · LTW7 Verkäufer blickt zum gezeigten Haken bzw. zur Figur, reicht nach dem Kauf · LTW8 keine Seiten- und Schichtfehler · LTW9 Laden zu und Sicht von oben: kein Zettel, kein Kauf.
+Gegenproben `--gegenprobe 0|unsichtbar|ohnee|ohneboden|ohnesucht|starr`.
+
+## Woran fertig (H2b2)
+LTW1–LTW9 grün auf der Probe mit `MH_H2=1`, Ausgangswert ohne Schicht rot, Gegenproben rot, zweiter Prüfer behandelt. Hauptfassung erst mit Frage 13.
+
+## Zweiter Prüfer H2b2 (Lauf H 17, 10.12.2026, 00:0x) – 18 Befunde
+1. Nach einem Fehler in der Schicht blieb der Laden „betreten“ und E kaufte überall → nach einem Fehler verlässt die Schicht den Laden, E und Bild prüfen den Fehler; LTW8 liest den Fehler der Schicht.
+2., 3. Von oben und im Flug zeigte der Blick ohne Hand und Bild, E kaufte → Zeigen nur in Schulter- und Ich-Sicht (WH84); neu LTW9 (von oben).
+4. Im Kampf fing die Schicht E → im Kampf nie.
+5. Laden zu: Zettel und „[E] Kaufen“ offen → nur bei offenem Laden (WH87); LTW9 (zu).
+6. Zettel unter dem Hinweis der Aktionsschicht → Zettel höher (140 px). **Offen:** der Hinweis „[E] …“ der Aktionsschicht steht im Laden weiter daneben (Strang M, Frage 15).
+7. Verkäufer und Waren erst nach dem Betreten sichtbar → **offen, Design** (Frage 15).
+8. Gründe der Sucht als „Nein“ → Texte ergänzt.
+9. Auslage auf dem Tresen steckte in der Platte → Kärtchen steht 0,27 m höher. Nicht in der Welt geprüft (beide Testläden haben Regal bzw. Wand).
+10. „Reicht“ in echter Zeit statt Spielzeit → **offen** (1 s, nur Darstellung).
+11. Puffer jedes Bild neu → nur bei Änderung (Laden, Zeigen, Verkäufer, Figur 2 cm). Zeigen läuft weiter jedes Bild (Kern; Zähler `nein` daher nur grob).
+12. Sprungpunkt mit fester Tür ungeprüft → LTW1 misst Abstand und Blick zur Tür des Erzeugers (2,50 m, Kosinus 1,00).
+13. LTW8 sah selbst gefangene Fehler nicht → liest `fehler`.
+14., 15. E-Weiterleitung und „wer kaufte“ ungeprüft → Zähler nach der Schicht (LTW4: 0, LTW5: 1), `zahl.gekauft` +1.
+16. Arm und Rahmen ungeprüft → LTW2 je Haken. Lage der gezeichneten Form selbst (Dreiecke) bleibt ungeprüft außer über die Pixel.
+17. LTW7 still übersprungen → je Haken; LTW3 prüft Grundpreis, Lager, Bild-Schlüssel.
+18. Gegenproben-Belege, „Woran fertig“, Ausgangswert erst nach dem Bau → Belege `ltw-gegenprobe-lauf17.txt`, Abschnitt oben; der Ausgangswert läuft auf der Probe, die vor der Schicht gebaut wurde (`probe-h-vorher.html`, 23:5x, vor dem ersten Code der Schicht), dort fehlt mit der Schicht auch der Kern in der Seite – „Kern da, Schicht fehlt“ misst die Gegenprobe `0`.

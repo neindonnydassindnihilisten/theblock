@@ -2027,3 +2027,7 @@ Offen waren `erfahrungen.md` 9, 14, 15, 16, 17, 18 (3, 6, 7, 8, 10, 11, 12 hatte
 - Alle 64 Welt-Tests gegen diese Datei: 46 grün, 18 rot, Einordnung in `docs/plan/fehlersuche-0912.md` (erster Blick, Ursachen nicht bis zur Codezeile nachgewiesen).
 - Abspecken gemessen: Datei kaum zu verkleinern (Bilder schon WebP und fast alle benutzt); im Code ein nachgewiesener doppelter Weg (Menü L, `spiel.js` Z. 145–156) und 43 Tests, die ohne Angabe nicht die Hauptfassung prüfen. Vorschlag `docs/plan/bauzettel-abspecken.md`, wartet auf Okay.
 
+
+## 10.12.2026, 00:28 – Strang H, H2b2: richtige Stores in der Welt (Auftrag 2026-12-09-2349-h2b2)
+- Nach Vorschlag (09.–11.12., kippbar; `wahlen-h.md` WH84–WH87): Zeigen per Blick in Schulter- und Ich-Sicht, Arm der Figur zum Kärtchen; E kauft nur bei offenem Zettel, sonst geht E an die Aktionsschicht; Verkäufer und Waren als Grauraum-Platzhalter; im geschlossenen Laden kein Zettel.
+- Schicht `tools/karte3/laden_theke_schicht.js` nur mit `MH_H2=1` (Probe), Sprungpunkt „Test: Laden kaufen“; Welttest `test/k3-laden-theke-welt.cjs` LTW1–LTW9 grün, Gegenproben 6 von 6 rot. Nicht in der Hauptfassung, solange Frage 13 offen ist.
