@@ -1972,3 +1972,4 @@ Offen waren `erfahrungen.md` 9, 14, 15, 16, 17, 18 (3, 6, 7, 8, 10, 11, 12 hatte
 - Fehler: Ursache bis zur Zeile in `mechaniken-plan.md` Abschnitt 6; Behebung wartet auf Okay.
 - 01:19: „Wir brauchen so viele Autos wie möglich. in den 90ern gabs die coolsten Autos aus allen Generationen“ → `fahrzeugliste.md` (10 Gruppen, rund 50 Modelle, erfunden); Bildbudget als Frage.
 - 01:19: Fehler Auto-Bild „Ja, jetzt beheben“ → Paket F1 im nächsten Lauf vor dem Kampf-Prototyp (Okay für die Behebung nach Abschnitt 6 des Plans).
+- 01:21: Autos „Erst 20 Bilder“ → Gruppen A Ost klein, B Ost groß, C West klein, H Dienste; Rest nach Blick des Projektinhabers.

@@ -17,7 +17,7 @@
 | I Bus und Bahn | 70er–90er | Stadtbus, Gelenkbus, Straßenbahn (Wagen, für den ÖPNV) |
 | J Zweiräder | 50er–90er | Moped Ost, Motorroller, Motorrad, Mofa, Fahrrad (für M16) |
 
-**Summe:** 10 Gruppen × 5 = **50 Bilder**, davon 3 schon vorhanden. Höchstens 3 Versuche je Bild, Selbstprüfung vor dem Einbau (gleiche Ansichten, keine Schrift, keine echte Marke erkennbar).
+**Summe:** 10 Gruppen × 5 = **50 Bilder**, davon 3 schon vorhanden. **Freigabe 09.12., 01:21 („Erst 20 Bilder“): zuerst nur die Gruppen A Ost klein, B Ost groß, C West klein, H Dienste (20 Bilder); die übrigen Gruppen erst nach dem Blick des Projektinhabers darauf.** Höchstens 3 Versuche je Bild, Selbstprüfung vor dem Einbau (gleiche Ansichten, keine Schrift, keine echte Marke erkennbar).
 
 **Prüfung:** Bildrunde jedes Modells aus 8 Richtungen im Spiel; Prüfer-Frage „Erinnert es zu sehr an ein echtes Modell?“ (Befund = Fehler).
 
