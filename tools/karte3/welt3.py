@@ -2266,7 +2266,7 @@ if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1' and D.get('i
 # der Halle (Stellflächen aus D['innen'], wie K1b) und vor der Tür des Baumarkts (D['k3w']['laeden'], Art baumarkt); was der Sprung mitbringt, legt growhaus_schicht.js dazu
 if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1' and D.get('innen') and '_KR' in globals() and _KR:
     _GS = ('Growhaus im Kesselhaus nach Weed Firm (Paket K2; Entscheidungen „Immobilien und Geld“: Growhaus zuerst; geplant-nicht-im-plan.md 1 und 9). An den Lagerplätzen der Halle stehen Töpfe '
-           '(2 von Anfang an, bis 4 je Platz): säen (Samen beim Hehler), gießen (Wasserflaschen aus Getränkeladen oder Supermarkt; hält 12 Spielstunden feucht, 24 Stunden trocken = verwelkt), warten '
+           '(2 von Anfang an, bis 4 je Platz): säen (Samen beim Hehler), gießen (Wasserflaschen aus Getränke- und Lebensmittelläden; hält 12 Spielstunden feucht, 24 Stunden trocken = verwelkt), warten '
            '(1 Spielstunde = 2 echte Minuten, ein Tag 48 Minuten; Schlafen am Bett spult 8 Stunden vor), ernten in die Tasche, Schoki pressen (2 → 3), verkaufen an Leute auf der Straße („Ticken“) oder selbst rauchen. '
            'Plattenspieler (Elektroladen) mit gefundenem Tonträger: alles wächst 1,25-mal so schnell. Rechts oben steht am Lagerplatz eine Tafel mit den Töpfen. Alles über Taste L (Menü der Handlungen). ')
     _GF = 'Töpfe, Pflanzen, Presse und Plattenspieler sind nicht zu sehen (nur Tafel und Menü); Sorten, Texte und Ware sind Platzhalter ([Sorte 1] …); kein Zusammen-Rauchen mit Kunden (Frage); Aufmerksamkeit der Mächte erst mit M3; keine Musik zu hören (Radio M10).'
@@ -2280,7 +2280,7 @@ if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1' and D.get('i
     if _bm:
         _t = _bm.get('tuer') or [_bm['x'], _bm['y']]
         _gn.append(dict(n='Test: Growhaus – Einkauf im Baumarkt', x=round(_t[0], 2), z=round(_t[1], 2), blick=round(math.atan2(_bm['x'] - _t[0], -(_bm['y'] - _t[1])), 2), fest=1, neu=1, k='Neu zum Testen',
-            soll=_GS + 'Hier: vor der Tür des Baumarkts (' + _bm['id'] + ', werktags 7–18 Uhr). Der Sprung gibt 200 DM. L → „Topf mit Erde kaufen“ (15 DM) oder „Presse kaufen“ (45 DM) – beides steht danach im Kesselhaus. Wasser gibt es im Getränkeladen, Samen beim Hehler (Pfandhaus, Spielhalle, Wettbüro, Hafenkneipe), den Plattenspieler im Elektroladen.', fehlt=_GF))
+            soll=_GS + 'Hier: vor der Tür des Baumarkts (' + _bm['id'] + ', Öffnungszeiten der Wirtschaft; abends und sonntags zu – dann sagt das Menü [zu]). Der Sprung gibt 200 DM. L → „Topf mit Erde kaufen“ (15 DM) oder „Presse kaufen“ (45 DM) – beides steht danach im Kesselhaus. Wasser gibt es in Getränke- und Lebensmittelläden, Samen beim Hehler (Pfandhaus, Spielhalle, Wettbüro, Hafenkneipe), den Plattenspieler im Elektroladen.', fehlt=_GF))
     _k0 = next((i for i, o in enumerate(D['orte']) if o['n'].startswith('Test: Kesselhaus – ')), 1)
     for _i, _o in enumerate(_gn): D['orte'].insert(_k0 + _i, _o)
 # MH-M K2b Ende

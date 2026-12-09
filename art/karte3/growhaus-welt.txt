@@ -1,16 +1,20 @@
-=== Welttest Growhaus (test/k3-growhaus-welt.cjs) · haupt.html · sha1 25eadf245307 · 2026-12-09T21:28:39.062Z ===
+=== Welttest Growhaus (test/k3-growhaus-welt.cjs) · haupt.html · sha1 8c4567670ae6 · 2026-12-09T21:35:56.907Z ===
 GW0 Growhaus true · Basis true · Systeme (letzte 3) ["leben","basis","growhaus"] · Fehler 0
 GW1 Sprung true · Platz lager_1 · Samen {"s1":2,"s2":1,"s3":0} · Wasser 4 · Auswahl ["s1","s2"] · Angebote ["gh_ernten","gh_giessen","gh_musik","gh_pressen","gh_saeen"]
 GW1 säen {"ok":true,"grund":null,"roh":{"ok":true,"topf":"topf_lager_1_1","sorte":"s1"}} · gießen {"ok":true,"grund":null,"roh":{"ok":true,"n":1,"bis":75619}} · Töpfe hier [["topf_lager_1_1","s1",true],["topf_lager_1_2",null,false]] · Wasser 3
 GW2 Tafel [{"id":"topf_lager_1_1","text":"[Sorte 1] · 0 % · [feucht]"},{"id":"topf_lager_1_2","text":"[leer]"}] · Soll [["topf_lager_1_1","s1",0],["topf_lager_1_2",null,0]]
 GW2 am Bett (Empore): Platz null · Tafel null
 GW3 Sprung true · Baumarkt {"id":"L001","offen":true,"kasse":13400000,"bar":20000,"n":2,"d":0} · Angebote ["gh_presse_kaufen","gh_topf_kaufen"] · Topf {"ok":true,"grund":null,"roh":{"ok":true,"topf":"topf_lager_1_3","pf":1500}} · danach {"kasse":13401500,"bar":18500,"n":3}
-GW3 Wasser {"id":"L355","art":"supermarkt","wasser":3} · frei 9 · Auswahl [1,6,9] (Soll [1,6,9]) · kaufen {"ok":true,"grund":null,"roh":{"ok":true,"n":9,"pf":900}} · Wasser jetzt 12
-GW4 Schlafen {"ok":true,"grund":null,"roh":{"ok":true,"von":32475,"bis":61276}} · Topf topf_lager_1_1 Anteil 0.0003 → 0.1670 (Soll ≈ 0.1669)
+GW3 Wasser {"id":"L355","art":"supermarkt","wasser":3} · frei 9 · Auswahl [1,6,9] (frei 9) · kaufen {"ok":true,"grund":null,"roh":{"ok":true,"n":9,"pf":900}} · Wasser jetzt 12
+GW3 Auswahl bei vollen Flaschen []
+GW4 Schlafen {"ok":true,"grund":null,"roh":{"ok":true,"von":32476,"bis":61277}} · Topf topf_lager_1_1 Anteil 0.0003 → 0.1670 (Soll ≈ 0.1670)
+GW2 Tafel am zweiten Platz ["topf_lager_2_1"] · Töpfe an anderen Plätzen 3
 GW5 Sprung true · Platz lager_2 · reif [["topf_lager_2_1","s1"]] · Presse true · Angebote ["gh_ernten","gh_giessen","gh_musik","gh_pressen","gh_saeen"] · ernten {"ok":true,"grund":null,"roh":{"ok":true,"n":4,"rest":0,"sorte":"w2"}} · Tasche {"w1":0,"w2":0,"w3":0,"w4":0,"w5":0,"w6":0,"w7":0,"w8":0,"w9":0} → {"w1":0,"w2":4,"w3":0,"w4":0,"w5":0,"w6":0,"w7":0,"w8":0,"w9":0}
 GW5 pressen {"ok":true,"grund":null,"roh":{"ok":true,"aus":2,"ein":3,"sorte":"w3"}} · Tasche {"w1":0,"w2":2,"w3":3,"w4":0,"w5":0,"w6":0,"w7":0,"w8":0,"w9":0}
 GW6 Speichern {"ok":true,"grund":null} · Seite {"nr":1,"gh":{"toepfe":[["topf_lager_1_1","s1",null],["topf_lager_1_2",null,null],["topf_lager_1_3",null,null],["topf_lager_2_1",null,null]],"samen":{"s1":1,"s2":1,"s3":0},"wasser":12,"presse":true,"platte":true,"an":false,"z":{"gekauft_pf":2400,"gesaet":1,"gegossen":1,"geerntet":4,"verwelkt":0,"gepresst":1}}}
+GW6 Uhr nach dem Laden 82918 · Stand 82911
 GW6 nach dem Laden {"toepfe":[["topf_lager_1_1","s1",null],["topf_lager_1_2",null,null],["topf_lager_1_3",null,null],["topf_lager_2_1",null,null]],"samen":{"s1":1,"s2":1,"s3":0},"wasser":12,"presse":true,"platte":true,"an":false,"z":{"gekauft_pf":2400,"gesaet":1,"gegossen":1,"geerntet":4,"verwelkt":0,"gepresst":1}}
+GW6 Seite ohne Growhaus → {"toepfe":[["topf_lager_1_1",null,null],["topf_lager_1_2",null,null]],"samen":{"s1":0,"s2":0,"s3":0},"wasser":0,"presse":false,"platte":false,"an":false,"z":{"gekauft_pf":0,"gesaet":0,"gegossen":0,"geerntet":0,"verwelkt":0,"gepresst":0}}
 GW7 ["Neu zum Testen","Neu zum Testen","Neu zum Testen"]
   ✓ GW0
   ✓ GW1

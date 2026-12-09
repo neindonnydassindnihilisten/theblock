@@ -82,7 +82,7 @@
     /* MH-M K2b Anfang (Auftrag 2026-12-09-2217-k2b, Bauzettel bauzettel-growhaus-mh.md Abschnitt 7): Auswahl im Growhaus – Sorten und Mengen aus dem Kern (Gh), W-K2b-2 */
     gh_saeen: () => (T.Gh && GEGEN_GH !== 'varianten' ? Object.keys(T.Gh.samen).filter(s => T.Gh.samen[s] > 0).map(s => ({ t: T.Gh.S[s].name + ' (' + T.Gh.samen[s] + ' Samen)', arg: s })) : []),
     gh_wasser_kaufen: () => { if (!T.Gh) return []; const frei = T.Gh.R.wasser_max - T.Gh.wasser, L = GEGEN_GH === 'wasser' ? [1, 6, 12] : [1, Math.min(6, frei), frei];
-      return [...new Set(L)].filter(n => n >= 1).map(n => ({ t: n + ' × [Flasche] ' + dm(n * T.Gh.R.wasser_pf) + (n === frei ? ' (bis voll)' : ''), arg: n })); },
+      return [...new Set(L)].filter(n => n >= 1 && (n <= frei || GEGEN_GH === 'wasser')).map(   /* zweiter Prüfer K2b, Befund 1: volle Flaschen = keine Auswahl */n => ({ t: n + ' × [Flasche] ' + dm(n * T.Gh.R.wasser_pf) + (n === frei ? ' (bis voll)' : ''), arg: n })); },
     gh_samen_kaufen: () => (T.Gh ? Object.keys(T.Gh.S).flatMap(s => [1, 5].map(n => ({ t: n + ' × ' + T.Gh.S[s].name + ' ' + dm(n * T.Gh.R.samen_pf), arg: { sorte: s, n } }))) : []),
     /* MH-M K2b Ende */
   };

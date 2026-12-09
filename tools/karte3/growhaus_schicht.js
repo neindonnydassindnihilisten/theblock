@@ -13,7 +13,6 @@
   T.Gh = Gh;
   if (GEGEN !== 'schritt') W.melde_an(GEGEN === 'letztes' ? 'growhaus_x' : 'growhaus', 'folgen', Gh);
   Gh.verbinde(W);
-  if (T.Sp && T.Sp.T && T.Sp.T !== T && !T.Sp.T.Gh) T.Sp.T.Gh = Gh;   // Spielstand der Probe A11 hat eine eigene Teile-Tabelle (wie basis_schicht.js)
   const melde = (t, s) => { if (window.__anzeige) window.__anzeige.melde(t, s || 4); };
   const tn = c => (window.__tname ? window.__tname(c) : c);
   const H = 3600;
@@ -34,13 +33,13 @@
     return esc(n) + ' · ' + p + ' · ' + (P.feucht ? '[feucht]' : '<span class="trocken">[trocken]</span>');
   };
   const takt = () => {
-    const B = T.Ba.stelle('lager'), m = window.__menueSchicht;
-    if (!B || (m && m.offen())) { if (tafel.style.display !== 'none') tafel.style.display = 'none'; return; }
+    const B = T.Ba.stelle('lager'), m = window.__menueSchicht, bl = window.__basisSchicht;
+    if (!B || (m && m.offen()) || (bl && bl.offen())) {   /* auch unter dem Ladeblatt der Basis aus (zweiter Prüfer K2b, Befund 3) */ if (tafel.style.display !== 'none') tafel.style.display = 'none'; return; }
     const L = Gh.toepfe().filter(P => GEGEN === 'tafel' || P.platz === B.id);
-    let h = '<div class="k">[Growhaus] · ' + esc(B.id) + '</div>';
+    let h = '<div class="k">[Growhaus] · [Lagerplatz ' + esc(B.id.replace(/^lager_/, '')) + ']</div>';
     for (const P of L) h += '<div data-topf="' + esc(P.id) + '">' + zeile(P) + '</div>';
     const sa = Object.keys(Gh.samen).filter(s => Gh.samen[s] > 0).map(s => Gh.S[s].name + ' ×' + Gh.samen[s]).join(', ') || '–';
-    h += '<div class="f">[Samen] ' + esc(sa) + ' · [Wasser] ' + Gh.wasser + '/' + Gh.R.wasser_max + (Gh.presse ? ' · [Presse]' : '') + (Gh.platte ? ' · [Plattenspieler ' + (Gh.an ? 'an' : 'aus') + ']' : '') + '<br>' + esc(tn('KeyL')) + ': [Growhaus-Handlungen]</div>';
+    h += '<div class="f">[Samen] ' + esc(sa) + ' · [Wasser] ' + Gh.wasser + '/' + Gh.R.wasser_max + (Gh.presse ? ' · [Presse]' : '') + (Gh.platte ? ' · [Plattenspieler] ' + (Gh.an ? '[an]' : '[aus]') : '') + '<br>' + esc(tn('KeyL')) + ': [Growhaus-Handlungen]</div>';
     if (h !== alt) { alt = h; tafel.innerHTML = h; }
     if (tafel.style.display !== 'block') tafel.style.display = 'block';
   };
@@ -54,9 +53,10 @@
     if (!P && z.toepfe.filter(q => q.platz === platz).length < Gh.R.je_platz) {
       for (let k = 1; k <= Gh.R.je_platz; k++) if (!z.toepfe.some(q => q.id === 'topf_' + platz + '_' + k)) { P = { id: 'topf_' + platz + '_' + k, platz, sorte: null, wachs: 0, feucht_bis: 0, t: 0, rest: null }; z.toepfe.push(P); break; }
     }
+    if (!P) P = z.toepfe.find(q => q.platz === platz && !(q.sorte && q.wachs >= Gh.S[q.sorte].h * H));   // alle vier besetzt: der erste nicht reife wird ersetzt (zweiter Prüfer K2b, Befund 2)
     if (P) Object.assign(P, { sorte: 's1', wachs: S1.h * H, feucht_bis: t, t, rest: null });
     z.presse = true; z.platte = true;
-    return Gh.zustand_schreibe(z);
+    const r = Gh.zustand_schreibe(z); return r.ok && !P && !z.toepfe.some(q => q.platz === platz && q.sorte && q.wachs >= Gh.S[q.sorte].h * H) ? { ok: false, grund: 'kein_topf' } : r;
   };
   if (typeof window.sprung === 'function') {
     const alt_s = window.sprung;
@@ -70,7 +70,7 @@
         melde('[Test] reife Pflanze, Presse und Plattenspieler im Kesselhaus' + (r.ok ? '' : ' [' + r.grund + ']') + ' – ' + tn('KeyL') + ': ernten, Schoki pressen, Musik', 6);
       } else if (o.n === 'Test: Growhaus – Einkauf im Baumarkt') {
         const B = T.G && T.G.stand('sp:bar'); if (B && B.s + B.w < 20000) T.G.schoepfe('sp:bar', 20000 - (B.s + B.w), 's', 'entwickler');
-        melde('[Test] 200 DM dabei – ' + tn('KeyL') + ': Topf oder Presse kaufen (Wasser im Getränkeladen, Samen beim Hehler)', 6);
+        melde('[Test] 200 DM dabei – ' + tn('KeyL') + ': Topf oder Presse kaufen (Wasser in Getränke- und Lebensmittelläden, Samen beim Hehler)', 6);
       }
     };
   }

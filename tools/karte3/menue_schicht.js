@@ -78,7 +78,7 @@
     // MH-M K2b: ebenso das Growhaus – aus der Seite, sonst frisch (Anfangstöpfe)
     const origG = Sp.lade.bind(Sp);
     Sp.lade = S => { const r = origG(S); const Gh = ghK(); if (r && r.ok && S && Gh) { const se = buch.seiten.filter(q => q.t === S.t && q.ort && S.ort && q.ort.x === S.ort.x && q.ort.y === S.ort.y).pop();
-      const z = se && se.gh ? Gh.zustand_schreibe(se.gh) : null; if ((!z || !z.ok) && window.__growhausSchicht) Gh.zustand_schreibe(window.__growhausSchicht.neu()); } return r; };
+      const z = se && se.gh && GGEGEN !== 'laden' ? Gh.zustand_schreibe(se.gh) : null; if ((!z || !z.ok) && window.__growhausSchicht) Gh.zustand_schreibe(window.__growhausSchicht.neu()); } return r; };
   }
   // MH-M K1b Ende
   if (Sp && typeof Sp.speichere === 'function') {

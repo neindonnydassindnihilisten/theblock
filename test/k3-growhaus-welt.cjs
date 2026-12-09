@@ -15,7 +15,7 @@ const path = require('path'), fs = require('fs');
 const { chromium } = require('playwright');
 const ARGV = process.argv.slice(2), datei = ARGV.find(a => !a.startsWith('--'));
 const GEGEN = (ARGV.find(a => a.startsWith('--gegenprobe=')) || '').split('=')[1] || '';
-const ERWARTET = { letztes: 'GW0', varianten: 'GW1', tafel: 'GW2', wasser: 'GW3', schritt: 'GW4', seite: 'GW6' };
+const ERWARTET = { letztes: 'GW0', varianten: 'GW1', tafel: 'GW2', wasser: 'GW3', schritt: 'GW4', seite: 'GW6', laden: 'GW6' };
 if (!datei) { console.log('Aufruf: node k3-growhaus-welt.cjs <datei> [--gegenprobe=<art>]'); process.exit(2); }
 const PRUEF = ['GW0', 'GW1', 'GW2', 'GW3', 'GW4', 'GW5', 'GW6', 'GW7'];
 const SPRUNG = { saeen: 'Test: Growhaus – Säen und gießen', ernte: 'Test: Growhaus – Ernte, Schoki und Musik', kauf: 'Test: Growhaus – Einkauf im Baumarkt' };
@@ -114,12 +114,15 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
       if (!b) return null; const p = b.tuer || [b.x, b.y], sp = window.__sp; sp.x = p[0]; sp.z = p[1]; T.W.spieler.x = p[0]; T.W.spieler.y = p[1]; return { id: b.id, art: b.art, wasser: Gh.wasser }; });
     await schritte(4);
     const v3 = await varianten('gh_wasser_kaufen'); const frei3 = w3 ? g3.R.wasser_max - (await gh()).wasser : 0;
-    const soll3 = [...new Set([1, Math.min(6, frei3), frei3])].filter(n => n >= 1);
+    /* Soll aus dem Kern, nicht die Formel der Schicht (zweiter Prüfer K2b, Befund 9): jede Menge 1 … frei (Grenze wasser_max), darunter 1 und „bis voll“, keine doppelt */
+    const v3ok = v3.length >= 2 && v3.every(n => Number.isInteger(n) && n >= 1 && n <= frei3) && v3.includes(1) && v3.includes(frei3) && new Set(v3).size === v3.length;
     const r3w = frei3 > 0 ? await tue('gh_wasser_kaufen', frei3) : null; const g3w = await gh();
-    log('GW3 Wasser ' + J(w3) + ' · frei ' + frei3 + ' · Auswahl ' + J(v3) + ' (Soll ' + J(soll3) + ') · kaufen ' + J(r3w) + ' · Wasser jetzt ' + g3w.wasser);
+    log('GW3 Wasser ' + J(w3) + ' · frei ' + frei3 + ' · Auswahl ' + J(v3) + ' (frei ' + frei3 + ') · kaufen ' + J(r3w) + ' · Wasser jetzt ' + g3w.wasser);
     ok('GW3', w3 && frei3 >= 2, 'Vorbedingung: kein offener Wasserladen oder Flaschen schon voll: ' + J(w3) + ' frei ' + frei3);
-    ok('GW3', J(v3) === J(soll3), 'Auswahl Wasser ≠ 1 / 6 / bis voll: ' + J(v3));
+    ok('GW3', v3ok, 'Auswahl Wasser nicht 1 … bis voll innerhalb der Grenze des Kerns: ' + J(v3));
     ok('GW3', r3w && r3w.ok && g3w.wasser === g3.R.wasser_max, 'Wasser bis voll kaufen wirkt nicht: ' + J(r3w) + ' ' + g3w.wasser);
+    const v3v = await varianten('gh_wasser_kaufen'); log('GW3 Auswahl bei vollen Flaschen ' + J(v3v));
+    ok('GW3', v3v.length === 0, 'volle Flaschen: Auswahl angeboten, die der Kern ablehnt: ' + J(v3v));
     // ---------- GW4 Zeit (Schlafen am Bett) ----------
     const P4 = r1 && r1.roh && r1.roh.topf; /* die Aktionsschicht liefert die Antwort des Kerns in roh */ const a4 = (await gh()).toepfe.find(P => P.id === P4);
     await sprung(BETT); await schritte(3);
@@ -131,6 +134,10 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
     // ---------- GW5 Ernte, Schoki ----------
     const s5 = await sprung(SPRUNG.ernte); await schritte(4); const g5 = await gh();
     const reif = g5.toepfe.filter(P => P.platz === g5.platz && P.reif); const ertrag = reif.reduce((s, P) => s + g5.S[P.sorte].n, 0);
+    await warte(800); const t5 = await tafel(); const andere = g5.toepfe.filter(P => P.platz !== g5.platz).length;
+    log('GW2 Tafel am zweiten Platz ' + J(t5 && t5.map(z => z.id)) + ' · Töpfe an anderen Plätzen ' + andere);
+    ok('GW2', andere >= 1, 'Vorbedingung: keine Töpfe an anderen Plätzen – Tafel je Platz nicht messbar');
+    ok('GW2', t5 && J(t5.map(z => z.id)) === J(g5.toepfe.filter(P => P.platz === g5.platz).map(P => P.id)), 'Tafel am zweiten Platz zeigt nicht nur dessen Töpfe: ' + J(t5));
     const a5 = await angebote(); const r5 = await tue('gh_ernten'); const g5b = await gh();
     log('GW5 Sprung ' + s5 + ' · Platz ' + g5.platz + ' · reif ' + J(reif.map(P => [P.id, P.sorte])) + ' · Presse ' + g5.presse + ' · Angebote ' + J(a5.filter(h => h.startsWith('gh_'))) + ' · ernten ' + J(r5) + ' · Tasche ' + J(g5.tasche) + ' → ' + J(g5b.tasche));
     ok('GW5', s5 && g5.platz && reif.length >= 1 && g5.presse, 'Sprungpunkt: keine reife Pflanze am Platz oder keine Presse: ' + J({ p: g5.platz, n: reif.length, presse: g5.presse }));
@@ -153,10 +160,21 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
       await ev(nr => { window.__menue().fuehre({ art: 'neu_laden', nr }); }, seite.nr);
       await warte(2000); await bereit(); await schritte(4);
       const nach = await ev(() => { const a = window.__aktionen && window.__aktionen(); return a && a.T.Gh ? a.T.Gh.zustand_lies() : null; });
+      const uhr6 = await ev(() => window.__aktionen().T.W.uhr.t); const st6 = await ev(nr => { const b = window.__menue().buch(), s = b.staende[nr]; return s ? s.t : null; }, seite.nr);
+      log('GW6 Uhr nach dem Laden ' + uhr6 + ' · Stand ' + st6);
+      ok('GW6', st6 !== null && uhr6 >= st6 && uhr6 - st6 <= 600, 'Uhr nach dem Laden nicht vom Stand: ' + uhr6 + ' / ' + st6);
+      ok('GW6', nach && seite.gh.toepfe.every(P => { const q = nach.toepfe.find(x => x.id === P.id); return q && q.feucht_bis === P.feucht_bis; }), 'feucht_bis nach dem Laden anders als in der Seite');
       log('GW6 nach dem Laden ' + J(kern(nach)));
       ok('GW6', nach && J(kern(nach)) === J(kern(seite.gh)), 'Growhaus nach dem Laden anders: ' + J(kern(nach)));
       const w0 = seite.gh.toepfe.filter(P => P.sorte), w1 = nach ? nach.toepfe.filter(P => P.sorte) : [];
       ok('GW6', w0.every(P => { const q = w1.find(x => x.id === P.id); return q && q.wachs >= P.wachs && q.wachs - P.wachs <= 3600; }), 'Wachstum nach dem Laden nicht vom Stand der Seite: ' + J(w1.map(P => [P.id, P.wachs])));
+      // eine Seite ohne Growhaus (Stand vor K2b): nach dem Laden frisch – 2 leere Anfangstöpfe, keine Samen, kein Wasser (zweiter Prüfer K2b, Befund 8)
+      await ev(nr => { const k = 'theblock-menue-seiten', b = JSON.parse(localStorage.getItem(k)); const s = b.seiten.find(q => q.nr === nr); delete s.gh; localStorage.setItem(k, JSON.stringify(b)); }, seite.nr);
+      await ev(nr => { window.__menue().fuehre({ art: 'neu_laden', nr }); }, seite.nr);
+      await warte(2000); await bereit(); await schritte(4);
+      const frisch = await ev(() => { const a = window.__aktionen && window.__aktionen(); return a && a.T.Gh ? a.T.Gh.zustand_lies() : null; });
+      log('GW6 Seite ohne Growhaus → ' + J(kern(frisch)));
+      ok('GW6', frisch && frisch.toepfe.length === 2 && frisch.toepfe.every(P => !P.sorte) && Object.values(frisch.samen).every(n => n === 0) && frisch.wasser === 0 && !frisch.presse, 'Seite ohne Growhaus lädt nicht frisch: ' + J(kern(frisch)));
     }
     // ---------- GW7 Sprungpunkte ----------
     const orte = await ev(N => N.map(n => { const o = D.orte.find(q => q.n === n); return o ? o.k : null; }), Object.values(SPRUNG));
