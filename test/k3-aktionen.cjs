@@ -322,10 +322,15 @@ if (lauf('A4')) {
     pruef(P, n > 0, x.id + ': ' + n + ' Orte am Rand geprüft (r = ' + r + ' m)');
   }
   // Personen: Kontaktabstand von Leute II
-  const w = welt(); an(w, ort(w, 'halt_bus')); w.W.laufe_echt(8); const m = w.T.F.leute[0], q = w.T.N2.lage0(m), rk = w.T.N2.R.kontakt_m;
-  setz(w.W, q.x + rk - 0.05, q.y); const pi = w.A.person(); pruef(P, !!pi && w.T.N2._nah(pi), 'Person am Rand innen: ' + (pi ? 'angeboten, Kern nah' : 'nicht angeboten'));
-  for (const mm of w.T.F.leute) { const qq = w.T.N2.lage0(mm); if (Math.hypot(qq.x - q.x - rk - 1, qq.y - q.y) <= rk + 0.01 && mm !== m) { /* ein anderer steht nah: dieser Fall ist nicht eindeutig */ } }
-  setz(w.W, q.x + rk + 1, q.y); const pa = w.A.person(); pruef(P, !pa || w.T.N2._nah(pa), 'Person außen: ' + (pa ? 'angeboten (Kern ' + (w.T.N2._nah(pa) ? 'nah – anderer Läufer' : 'NICHT nah') + ')' : 'nicht angeboten'));
+  // ein Läufer, neben dem im Umkreis von 2·Kontakt + 5 m kein anderer steht – sonst misst „außen“ den Nachbarn (Befund 09.12., 04:20: Gegenprobe „Person zu weit“ blieb grün)
+  const w = welt(); an(w, ort(w, 'halt_bus')); w.W.laufe_echt(8); const rk = w.T.N2.R.kontakt_m, L0 = w.T.F.leute.map(mm => [mm, w.T.N2.lage0(mm)]);
+  const frei = L0.find(([mm, q]) => L0.every(([m2, q2]) => m2 === mm || Math.hypot(q2.x - q.x, q2.y - q.y) > 2 * rk + 5));
+  if (!frei) pruef(P, false, 'Person: kein einzeln stehender Läufer gefunden (' + L0.length + ' Läufer)');
+  else {
+    const [m, q] = frei;
+    setz(w.W, q.x + rk - 0.05, q.y); const pi = w.A.person(); pruef(P, pi === m && w.T.N2._nah(pi), 'Person am Rand innen: ' + (pi === m ? 'angeboten, Kern nah' : pi ? 'ein anderer angeboten' : 'nicht angeboten'));
+    setz(w.W, q.x + rk + 1, q.y); const pa = w.A.person(); pruef(P, !pa, 'Person 1 m außen: ' + (pa ? 'angeboten (Kern ' + (w.T.N2._nah(pa) ? 'nah' : 'NICHT nah') + ')' : 'nicht angeboten') + ', Läufer Nr. ' + m.nr);
+  }
 }
 
 // ---------- A5 Keine Knöpfe, keine Seite; A6 Geld nur über Kerne (statisch) ----------
