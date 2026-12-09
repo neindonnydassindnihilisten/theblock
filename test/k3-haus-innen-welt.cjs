@@ -8,11 +8,11 @@
 //      entlang jedes Treppenlaufs (0,1 m) steigt der Boden je Schritt höchstens 0,21 m, oben wird das nächste Geschoss erreicht; mit W den ersten Lauf hinauf (Motor)
 //  HW5 Strahl: Schnittstelle der Schicht – durch die Mitte einer Fensterachse (EG) von außen nach innen frei, durch ein Wandstück daneben gesperrt
 //  HW6 Abbau: Sprung zum Start (weit weg) – das Testhaus ist nicht mehr erzeugt, ein Punkt in seinem Inneren ist wieder gesperrt (Körper der Welt)
-//  HW7 außen unverändert: 300 Punkte im Umkreis, mindestens 1 m neben jedem erzeugten Haus – blockiert gleich dem Original des Motors (__blockiert);
-//      im Auto keine Durchfahrt durch eine Haustür; keine Seitenfehler
+//  HW7 für alle außer der Figur unverändert: 400 Punkte (auch in Häusern, vor Fassaden), blockiert gleich __blockiert, bodenY ohne Bezug gleich __boden;
+//      Passant in der Haustür gesperrt, Figur nicht; im Auto (imAuto) keine Durchfahrt durch die Haustür; keine Seitenfehler
 //  HW8 Bild: drinnen werden Innenwände, Decken und Treppen gezeichnet (Dreiecke > 0); die Schulterkamera bleibt im Haus der Figur (nicht draußen vor der Tür); Prüfbild hw8-innen.png
 // --gegenprobe tuerzu: Seite mit ?hausinnen=tuerzu (Türen der Fassade bleiben zu) – HW2 muss rot werden; bodenweg: ?hausinnen=bodenweg (Obergeschosse ohne Boden) – HW4 rot;
-// ohne: ?hausinnen=0 (Schicht aus) – HW1 rot
+// ohne: ?hausinnen=0 (Schicht aus) – HW1 rot; kamera: ?hausinnen=kamera (Kamera ohne Schicht) – HW8 rot; aussen: ?hausinnen=aussen (Erzeuger für alle Aufrufer) – HW7 rot
 const { chromium } = require('playwright'), fs = require('fs');
 // Ohne Bilder läuft nur der Spielschritt: die Fußhöhe (steht) setzt der Motor aber im Bild (zeichne: gy = bodenY(sp, steht); steht = gy). __bild() tut genau das nach jedem Schritt.
 const datei = require('path').resolve(process.argv.slice(2).find(a => !a.startsWith('--')));
@@ -40,6 +40,7 @@ const PUNKT = 'Test: Haus begehbar', START = 'Bahnhofsvorplatz (Start)', NR = 10
   console.log('HW1', JSON.stringify(u)); ok('HW1', u.n >= 10 && u.jeBild <= 1, 'Umkreis: ' + JSON.stringify(u));
   const h = T.h, W = h.waende.find(w => w.achsen.some(a => a.r === 'T')), tA = W.achsen.find(a => a.r === 'T');
   const wa = await p.evaluate(([nr, i]) => __hausInnen().wand(nr, i), [NR, W.i]);   // { d, n } n nach außen
+  ok('HW1', Math.hypot(T.sp[0] - tA.c[0], T.sp[1] - tA.c[1]) <= 3, 'Sprungpunkt nicht vor der Haustür des Rasters: ' + JSON.stringify([T.sp, tA.c]));   /* Befund 30 */
   // HW2: hinein mit W
   const vor = [tA.c[0] + wa.n[0] * 2.5, tA.c[1] + wa.n[1] * 2.5], blick = Math.atan2(-wa.n[0], wa.n[1]);   // Vorwärts = (sin b, -cos b) = -n
   const hinein = await p.evaluate(async ([x, z, b, h]) => { __sp.x = x; __sp.z = z; __sp.blick = __kam.gier = b; __steht(null); __stehtAuf(x, z); __kam.modus = 1;
@@ -48,13 +49,19 @@ const PUNKT = 'Test: Haus begehbar', START = 'Bahnhofsvorplatz (Start)', NR = 10
     return { x: __sp.x, z: __sp.z, st: __steht(), drin: __hausInnen().drin(h.nr, __sp.x, __sp.z) }; }, [vor[0], vor[1], blick, h]);
   console.log('HW2', JSON.stringify(hinein), 'EG', h.z);
   ok('HW2', hinein.drin && Math.abs(hinein.st - h.z) <= 0.05, 'nicht hineingekommen: ' + JSON.stringify(hinein));
-  // HW3: Wände
-  const w3 = await p.evaluate(([nr]) => { const H = __hausInnen(), h = H.soll(nr), g = H.gen.haus(nr), out = []; const y = h.z;
-    for (const W of h.waende) { const w = H.wand(nr, W.i); for (const a of W.achsen) if (a.r === 'F' || a.r === 'B') for (const s of [1, -1]) { const x = a.c[0] + w.n[0] * 0.1 * s, z = a.c[1] + w.n[1] * 0.1 * s;   /* 0,1 m vor der Wandlinie (Kopf HW3; Fassung 1 nahm 0,4 m > r – Testfehler) */ if (!blockiert(x, z, .3, y)) out.push(['außenwand', W.i, a.r, s, +x.toFixed(2), +z.toFixed(2)]); } }
-    let iw = 0; for (const w of g.waende) { if (w.y0 > y + 0.1) continue; const x = (w.a[0] + w.b[0]) / 2, z = (w.a[1] + w.b[1]) / 2; iw++; if (!blockiert(x, z, .3, y)) out.push(['innenwand', w.a, w.b]); }
-    return { out, iw }; }, [NR]);
-  console.log('HW3', 'Innenwände EG', w3.iw, 'offen', w3.out.length, JSON.stringify(w3.out.slice(0, 4)));
-  ok('HW3', w3.iw > 0 && !w3.out.length, 'Wand offen: ' + JSON.stringify(w3.out.slice(0, 4)));
+  // HW3: Wände – über gang() des Motors (wie die Figur), Füße auf der Höhe des Geschosses (Befund 17): Fensterachsen und Mauerstücke jedes Geschosses
+  //      0,1 m vor der Wand innen (EG auch außen), Türlaibung (0,05 m neben der Öffnung auf der Wandlinie), jede Ecke 0,15 m innen, jede Innenwand des EG in der Mitte
+  const w3 = await p.evaluate(([nr]) => { const H = __hausInnen(), h = H.soll(nr), g = H.gen.haus(nr), out = []; let n = 0;
+    const geht = (x, z, y) => { __steht(y); n++; return __gangP(x, z, .3); }, ebene = j => j === 0 ? h.z : h.z + h.eg + (j - 1) * h.og;
+    for (const W of h.waende) { const w = H.wand(nr, W.i); for (const a of W.achsen) { if (a.r === 'F' || a.r === 'B' || a.r === 'E') for (let j = 0; j < h.geschosse; j++) for (const sg of j === 0 ? [1, -1] : [-1]) {
+        const x = a.c[0] + w.n[0] * 0.1 * sg, z = a.c[1] + w.n[1] * 0.1 * sg; if (geht(x, z, ebene(j))) out.push(['wand', W.i, a.r, 'G' + j, sg]); }
+      if (a.r === 'T') { const o = g.oeffnungen.find(q => q.art === 'tuer' && Math.hypot(q.c[0] - a.c[0], q.c[1] - a.c[1]) < 0.6); if (o) for (const sg of [1, -1]) { const x = o.c[0] + w.d[0] * (o.b / 2 + 0.05) * sg, z = o.c[1] + w.d[1] * (o.b / 2 + 0.05) * sg; if (geht(x, z, h.z)) out.push(['laibung', W.i, sg]); } } } }
+    const P = h.p; for (let i = 0; i < P.length; i++) { const A = P[(i + P.length - 1) % P.length], B = P[i], C = P[(i + 1) % P.length]; const u = [A[0] - B[0], A[1] - B[1]], v = [C[0] - B[0], C[1] - B[1]], lu = Math.hypot(...u), lv = Math.hypot(...v);
+      const m = [u[0] / lu + v[0] / lv, u[1] / lu + v[1] / lv], lm = Math.hypot(...m) || 1, x = B[0] + m[0] / lm * 0.15, z = B[1] + m[1] / lm * 0.15; if (H.drin(nr, x, z) && geht(x, z, h.z)) out.push(['ecke', i]); }
+    let iw = 0; for (const w of g.waende) { if (w.y0 > h.z + 0.1) continue; const x = (w.a[0] + w.b[0]) / 2, z = (w.a[1] + w.b[1]) / 2; iw++; if (geht(x, z, h.z)) out.push(['innenwand', w.a, w.b]); }
+    __steht(h.z); return { out, iw, n }; }, [NR]);
+  console.log('HW3', 'Proben', w3.n, 'Innenwände EG', w3.iw, 'offen', w3.out.length, JSON.stringify(w3.out.slice(0, 4)));
+  ok('HW3', w3.iw > 0 && w3.n > 50 && !w3.out.length, 'Wand offen: ' + JSON.stringify(w3.out.slice(0, 4)));
   const fA = W.achsen.find(a => a.r === 'F');
   const gegen = await p.evaluate(async ([x, z, b, nr]) => { __sp.x = x; __sp.z = z; __sp.blick = __kam.gier = b; __steht(null); __stehtAuf(x, z);
     const ev = (t, k) => window.dispatchEvent(new KeyboardEvent(t, { key: k, code: 'Key' + k.toUpperCase() })); ev('keydown', 'w'); for (let i = 0; i < 180; i++) { __schritt(1 / 60, 1); __bild(); __sp.blick = b; } ev('keyup', 'w');
@@ -75,35 +82,53 @@ const PUNKT = 'Test: Haus begehbar', START = 'Bahnhofsvorplatz (Start)', NR = 10
   ok('HW4', w4.tr.length > 0 && w4.tr.every(t => t.maxS <= 0.21 + 1e-6 && Math.abs(t.oben - Math.max(t.y0, t.y1)) <= 0.05), 'Treppe: ' + JSON.stringify(w4.tr.filter(t => !(t.maxS <= 0.211 && Math.abs(t.oben - Math.max(t.y0, t.y1)) <= 0.05)).slice(0, 3)));
   const oben = await p.evaluate(([nr]) => { const H = __hausInnen(), g = H.gen.haus(nr), gm = Math.max(...g.raeume.map(r => r.geschoss)), r = g.raeume.find(r => r.geschoss === gm && r.art === 'wohnen') || g.raeume.find(r => r.geschoss === gm), pt = H.innenPunkt(r.poly);
     __sp.x = pt[0]; __sp.z = pt[1]; __steht(r.y); for (let i = 0; i < 120; i++) __schritt(1 / 60, 1); __bild(); return { soll: r.y, ist: __steht(), drin: H.drin(nr, __sp.x, __sp.z) }; }, [NR]);
-  // Treppe hinauf gehen (Motor: gang/blockiert/bodenY): vom Fuß des ersten steigenden Laufs 4 s mit W in Laufrichtung – oben am Ende des Laufs (±5 cm)
-  const hoch = await p.evaluate(([nr]) => { const H = __hausInnen(), g = H.gen.haus(nr), L = g.laeufe.filter(q => q.y1 > q.y0 + 0.5).sort((a, b) => a.y0 - b.y0)[0]; if (!L) return null; const P = L.poly;
-    const a = [(P[0][0] + P[1][0]) / 2, (P[0][1] + P[1][1]) / 2], c = [(P[2][0] + P[3][0]) / 2, (P[2][1] + P[3][1]) / 2], l = Math.hypot(c[0] - a[0], c[1] - a[1]), d = [(c[0] - a[0]) / l, (c[1] - a[1]) / l], b = Math.atan2(d[0], -d[1]);
-    __sp.x = a[0] - d[0] * 0.4; __sp.z = a[1] - d[1] * 0.4; __sp.blick = __kam.gier = b; __steht(null); __steht(bodenY(__sp.x, __sp.z, L.y0 - 0.2));
-    const ev = (t, k) => window.dispatchEvent(new KeyboardEvent(t, { key: k, code: 'Key' + k.toUpperCase() })); ev('keydown', 'w'); let m = 0;
-    for (let i = 0; i < 240; i++) { __schritt(1 / 60, 1); __bild(); __sp.blick = b; m = Math.max(m, __steht()); } ev('keyup', 'w'); return { start: L.y0, ziel: L.y1, hoechst: +m.toFixed(3), ist: +__steht().toFixed(3) }; }, [NR]);
-  console.log('HW4 Treppe gehen', JSON.stringify(hoch)); ok('HW4', hoch && hoch.hoechst >= hoch.ziel - 0.05, 'Treppe nicht hinaufgekommen: ' + JSON.stringify(hoch));
+  // Treppen mit W begehen (Motor: gang/blockiert/bodenY, Fußhöhe wie im Bild): jeden steigenden Lauf vom Fuß hinauf und den ersten wieder hinunter;
+  // jede Geschossebene über dem EG ist das obere Ende eines Laufs (Befund 19)
+  const tr = await p.evaluate(([nr]) => { const H = __hausInnen(), g = H.gen.haus(nr), h = H.soll(nr), out = [];
+    const ev = (t, k) => window.dispatchEvent(new KeyboardEvent(t, { key: k, code: 'Key' + k.toUpperCase() }));
+    const gehe = (von, nach, y, n) => { const l = Math.hypot(nach[0] - von[0], nach[1] - von[1]), d = [(nach[0] - von[0]) / l, (nach[1] - von[1]) / l], b = Math.atan2(d[0], -d[1]);
+      __sp.x = von[0] - d[0] * 0.4; __sp.z = von[1] - d[1] * 0.4; __sp.blick = __kam.gier = b; __steht(y); ev('keydown', 'w'); let lo = 1e9, hi = -1e9;
+      for (let i = 0; i < n; i++) { __schritt(1 / 60, 1); __bild(); __sp.blick = b; const st = __steht(); lo = Math.min(lo, st); hi = Math.max(hi, st); } ev('keyup', 'w'); return { lo, hi, ist: __steht() }; };
+    const L = g.laeufe.filter(q => Math.abs(q.y1 - q.y0) > 0.5);
+    for (const q of L) { const P = q.poly, m0 = [(P[0][0] + P[1][0]) / 2, (P[0][1] + P[1][1]) / 2], m1 = [(P[2][0] + P[3][0]) / 2, (P[2][1] + P[3][1]) / 2], auf = q.y1 > q.y0, fuss = auf ? m0 : m1, kopf = auf ? m1 : m0, ylo = Math.min(q.y0, q.y1), yhi = Math.max(q.y0, q.y1);
+      const r = gehe(fuss, kopf, ylo, 150); out.push({ ylo, yhi, hi: +r.hi.toFixed(2), ok: r.hi >= yhi - 0.05 }); }
+    const tops = L.map(q => Math.max(q.y0, q.y1)), fehlt = []; for (let j = 1; j < h.geschosse; j++) { const y = h.z + h.eg + (j - 1) * h.og; if (!tops.some(t => Math.abs(t - y) <= 0.05)) fehlt.push(j); }
+    const q = L.sort((a, b) => Math.min(a.y0, a.y1) - Math.min(b.y0, b.y1))[0], P = q.poly, m0 = [(P[0][0] + P[1][0]) / 2, (P[0][1] + P[1][1]) / 2], m1 = [(P[2][0] + P[3][0]) / 2, (P[2][1] + P[3][1]) / 2], auf = q.y1 > q.y0;
+    const ab = gehe(auf ? m1 : m0, auf ? m0 : m1, Math.max(q.y0, q.y1), 150);
+    return { laeufe: out, fehlt, ab: { lo: +ab.lo.toFixed(2), ziel: Math.min(q.y0, q.y1) } }; }, [NR]);
+  console.log('HW4 Treppen gehen', JSON.stringify(tr));
+  ok('HW4', tr.laeufe.length > 0 && tr.laeufe.every(q => q.ok), 'Lauf nicht hinaufgekommen: ' + JSON.stringify(tr.laeufe.filter(q => !q.ok).slice(0, 3)));
+  ok('HW4', !tr.fehlt.length, 'Geschosse ohne Treppe: ' + tr.fehlt.join(','));
+  ok('HW4', tr.ab.lo <= tr.ab.ziel + 0.05, 'hinunter nicht unten angekommen: ' + JSON.stringify(tr.ab));
   console.log('HW4 oben', JSON.stringify(oben)); ok('HW4', oben.drin && Math.abs(oben.ist - oben.soll) <= 0.05, 'oben nicht gehalten: ' + JSON.stringify(oben));
   // HW8 Bild drinnen (im EG am Treppenhaus)
   await p.evaluate(([x, z, b]) => { __sp.x = x; __sp.z = z; __sp.blick = __kam.gier = b; __steht(null); __stehtAuf(x, z); __kam.modus = 1; }, [hinein.x, hinein.z, blick]);
-  await bild(4); const w8 = await p.evaluate(() => __hausInnen().bild()); console.log('HW8', JSON.stringify(w8));
-  ok('HW8', w8 && w8.dreiecke > 0, 'nichts gezeichnet: ' + JSON.stringify(w8));
-  const km = await p.evaluate(nr => { const K = __hausInnen().kamera(); return { K, drin: !!K.auge && __hausInnen().drin(nr, K.auge[0], K.auge[2]), haus: __hausInnen().hausDerFigur() }; }, NR);
-  console.log('HW8 Kamera', JSON.stringify(km)); ok('HW8', km.haus === NR && km.drin, 'Schulterkamera nicht im Haus der Figur: ' + JSON.stringify(km)); await p.screenshot({ path: 'hw8-innen.png' });
+  await bild(4); const w8 = await p.evaluate(() => __hausInnen().bild()); console.log('HW8', JSON.stringify({ dreiecke: w8 && w8.dreiecke, haeuser: w8 && w8.haeuser, testhaus: w8 && w8.je && w8.je[NR] }));
+  ok('HW8', w8 && w8.je && w8.je[NR] > 0, 'Testhaus nicht gezeichnet: ' + JSON.stringify(w8 && { d: w8.dreiecke, h: w8.haeuser, t: w8.je && w8.je[NR] }));
+  const km = await p.evaluate(nr => { const H = __hausInnen(), K = H.kamera(), h = H.soll(nr); return { K, drin: !!K.auge && H.drin(nr, K.auge[0], K.auge[2]), unterDecke: !!K.auge && K.auge[1] <= h.z + h.eg - 0.3, haus: H.hausDerFigur() }; }, NR);
+  console.log('HW8 Kamera', JSON.stringify(km)); ok('HW8', km.haus === NR && km.drin && km.unterDecke, 'Schulterkamera nicht im Haus der Figur unter der Decke des EG: ' + JSON.stringify(km)); await p.screenshot({ path: 'hw8-innen.png' });
   // HW5 Strahl
   const w5 = await p.evaluate(([nr, wi, fc, b]) => { const H = __hausInnen(), h = H.soll(nr), w = H.wand(nr, wi), fo = H.gen.haus(nr).oeffnungen.filter(o => o.art === 'fenster' && Math.hypot(o.c[0] - fc[0], o.c[1] - fc[1]) < 0.05).sort((p, q) => p.y0 - q.y0)[0], y = fo ? (fo.y0 + fo.y1) / 2 : h.z + 1.4,   /* Mitte des EG-Fensters (Fassung 1: feste 1,4 m lag unter der Brüstung 1,58 m – Testfehler) */ aus = [fc[0] + w.n[0] * 2, y, fc[1] + w.n[1] * 2], rein = [fc[0] - w.n[0] * 0.6, y, fc[1] - w.n[1] * 0.6];
     const s = b / 2 + 0.35, aus2 = [aus[0] + w.d[0] * s, y, aus[2] + w.d[1] * s], rein2 = [rein[0] + w.d[0] * s, y, rein[2] + w.d[1] * s];
     return { fenster: H.strahl(aus, rein), wand: H.strahl(aus2, rein2) }; }, [NR, W.i, fA.c, fA.b]);
   console.log('HW5', JSON.stringify(w5)); ok('HW5', w5.fenster === true && w5.wand === false, 'Strahl: ' + JSON.stringify(w5));
-  // HW7 außen unverändert, Auto
-  const w7 = await p.evaluate(() => { const H = __hausInnen(), A = H.aktiv(); let n = 0, diff = [], s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
-    const c = [__sp.x, __sp.z]; for (let i = 0; i < 4000 && n < 300; i++) { const x = c[0] + (rnd() - .5) * 120, z = c[1] + (rnd() - .5) * 120; if (A.some(nr => H.randAbst(nr, x, z) < 1 || H.drin(nr, x, z))) continue; n++;
-      for (const y of [undefined, __steht()]) if (blockiert(x, z, .3, y) !== window.__blockiert(x, z, .3, y)) diff.push([+x.toFixed(1), +z.toFixed(1), y]); }
-    return { n, diff: diff.slice(0, 5), nd: diff.length }; });
-  console.log('HW7', JSON.stringify(w7)); ok('HW7', w7.n >= 300 && !w7.nd, 'außen anders: ' + JSON.stringify(w7));
-  const auto = await p.evaluate(([x, z, b, nr]) => { if (!window.__karren || !__karren[0]) return null; const k = __karren[0]; __autoSetzen(k, x, z, b); window.__einAus && __einAus();
-    const ev = (t, kk) => window.dispatchEvent(new KeyboardEvent(t, { key: kk, code: 'Key' + kk.toUpperCase() })); ev('keydown', 'w'); for (let i = 0; i < 240; i++) __schritt(1 / 60, 1); __bild(); ev('keyup', 'w');
-    const r = { drin: __hausInnen().drin(nr, k.x, k.z), x: k.x, z: k.z }; window.__einAus && __einAus(); return r; }, [tA.c[0] + wa.n[0] * 4, tA.c[1] + wa.n[1] * 4, blick, NR]);
-  console.log('HW7 Auto', JSON.stringify(auto)); ok('HW7', auto && !auto.drin, 'Auto in der Haustür: ' + JSON.stringify(auto));
+  // HW7 für alle außer der Figur unverändert (Befunde 2–9): 400 Punkte im Umkreis, auch in Häusern und im Streifen vor der Fassade, ohne Höhe, auf Figurhöhe und auf EG-Höhe:
+  //     blockiert (nicht über gang) gleich dem Original __blockiert, bodenY ohne Bezug gleich __boden; Passant in der Haustür (mit Höhe) gesperrt, die Figur (gang) nicht
+  const w7 = await p.evaluate(([nr, tc, n]) => { const H = __hausInnen(), A = H.aktiv(), h = H.soll(nr); let k = 0, diff = [], bd = [], s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    const c = [__sp.x, __sp.z]; let inH = 0, rand = 0;
+    for (let i = 0; i < 400; i++) { let x = c[0] + (rnd() - .5) * 120, z = c[1] + (rnd() - .5) * 120; if (i % 3 === 0) { const nn = A[i % A.length], P = H.soll(nn).p, q = P[i % P.length], m = P[(i + 1) % P.length], t = rnd(); x = q[0] + (m[0] - q[0]) * t + (rnd() - .5) * 0.8; z = q[1] + (m[1] - q[1]) * t + (rnd() - .5) * 0.8; rand++; }
+      if (A.some(nn => H.drin(nn, x, z))) inH++; k++;
+      for (const y of [undefined, __steht(), h.z]) if (blockiert(x, z, .3, y) !== window.__blockiert(x, z, .3, y)) diff.push([+x.toFixed(1), +z.toFixed(1), y]);
+      const b0 = bodenY(x, z), b1 = window.__boden(x, z); if (Math.abs(b0 - b1) > 1e-9) bd.push([+x.toFixed(1), +z.toFixed(1), b0, b1]); }
+    const tx = tc[0] - n[0] * 0.5, tz = tc[1] - n[1] * 0.5; __steht(h.z);
+    return { k, inH, rand, diff: diff.slice(0, 4), nd: diff.length, bd: bd.slice(0, 3), nb: bd.length, passant: blockiert(tx, tz, .3, h.z), figur: __gangP(tx, tz, .3) }; }, [NR, tA.c, wa.n]);
+  console.log('HW7', JSON.stringify(w7)); ok('HW7', w7.k >= 400 && w7.inH > 20 && !w7.nd && !w7.nb, 'für andere anders: ' + JSON.stringify(w7));
+  ok('HW7', w7.passant === true && w7.figur === true, 'Haustür: Passant ' + w7.passant + ', Figur ' + w7.figur);
+  // Auto: die Figur sitzt im Wagen (imAuto) und gibt 4 s Gas gegen die Haustür – der Wagen bewegt sich und bleibt draußen (Befund 10)
+  const auto = await p.evaluate(([x, z, b, nr]) => { if (!window.__karren || !__karren[0]) return null; const k = __karren[0]; __autoSetzen(k, x, z, b); imAuto = k; const x0 = k.x, z0 = k.z;
+    const ev = (t, kk) => window.dispatchEvent(new KeyboardEvent(t, { key: kk, code: 'Key' + kk.toUpperCase() })); ev('keydown', 'w'); let m = 0; for (let i = 0; i < 240; i++) { __schritt(1 / 60, 1); __bild(); m = Math.max(m, Math.hypot(k.x - x0, k.z - z0)); if (__hausInnen().drin(nr, k.x, k.z)) break; } ev('keyup', 'w');
+    const r = { drin: __hausInnen().drin(nr, k.x, k.z), bewegt: +m.toFixed(2), x: k.x, z: k.z, im: !!imAuto }; imAuto = null; return r; }, [tA.c[0] + wa.n[0] * 5, tA.c[1] + wa.n[1] * 5, blick, NR]);
+  console.log('HW7 Auto', JSON.stringify(auto)); ok('HW7', auto && auto.im && auto.bewegt > 1 && !auto.drin, 'Auto: ' + JSON.stringify(auto));
   // HW6 Abbau
   await springe(START); await bild(30);
   const w6 = await p.evaluate(([nr]) => { const H = __hausInnen(), h = H.soll(nr), pt = H.innenPunkt(h.p); return { erzeugt: H.erzeugt(nr), gesperrt: blockiert(pt[0], pt[1], .3, h.z), d: Math.hypot(__sp.x - pt[0], __sp.z - pt[1]) }; }, [NR]);
@@ -114,7 +139,7 @@ const PUNKT = 'Test: Haus begehbar', START = 'Bahnhofsvorplatz (Start)', NR = 10
     await br.close();
     const L = ['HW1', 'HW2', 'HW3', 'HW4', 'HW5', 'HW6', 'HW7', 'HW8']; let rot = 0;
     for (const n of L) { if (!E[n]) { console.log(n, '– (nicht erreicht)'); rot++; continue; } if (E[n].length) { rot++; console.log(n, 'ROT  ' + E[n].join(' · ').slice(0, 400)); } else console.log(n, 'ok'); }
-    if (GEGEN) { const soll = { tuerzu: 'HW2', bodenweg: 'HW4', ohne: 'HW1' }[GEGEN], an = E[soll] && E[soll].length; console.log('GEGENPROBE ' + GEGEN + ': ' + soll + ' ' + (an ? 'schlägt an' : 'SCHLÄGT NICHT AN')); process.exit(an ? 0 : 1); }
+    if (GEGEN) { const soll = { tuerzu: 'HW2', bodenweg: 'HW4', ohne: 'HW1', kamera: 'HW8', aussen: 'HW7' }[GEGEN], an = E[soll] && E[soll].length; console.log('GEGENPROBE ' + GEGEN + ': ' + soll + ' ' + (an ? 'schlägt an' : 'SCHLÄGT NICHT AN')); process.exit(an ? 0 : 1); }
     console.log(rot ? 'ROT (' + rot + ')' : 'ALLES GRÜN'); process.exit(rot ? 1 : 0);
   }
 })().catch(e => { console.error('FEHLER', e); process.exit(2); });
