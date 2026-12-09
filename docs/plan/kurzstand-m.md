@@ -1,14 +1,24 @@
-# Kurzstand Strang M (Stand 09.12.2026, 02:22)
+# Kurzstand Strang M (Stand 09.12.2026, 03:50)
 
 ## Stand
-- **M0 fertig** (gemacht vom H-Lauf 09.12., 00:48–09.12.2026, 02:22, Auftrag 2026-12-09-0048-m0; Status „teilweise“ nur wegen M0b). Ergebnis: `docs/plan/pruefstand-m0.md`.
-- **M0b offen:** Gegenproben-Läufe aller 57 Kerne (`python3 tools/pruefstand_mh.py mut --jobs 2`), je Kern ein ganzer Testlauf pro Gegenprobe – viele Stunden; nebenher in späteren Läufen (Wahl W-M0-2).
-- Nächstes Paket Strang M: **M1** Aktionsschicht (Plan Abschnitt 4).
+- **M0 fertig** (Lauf H 09.12., 00:48–02:22; Ergebnis `docs/plan/pruefstand-m0.md`). **M0b offen:** Gegenproben-Läufe aller 57 Kerne (`python3 tools/pruefstand_mh.py mut --jobs 2`), nebenher in späteren Läufen (W-M0-2).
+- **M1a fertig** (Lauf M 09.12., 02:18–03:5x, Auftrag 2026-12-09-0218-m1): Aktionsschicht für die Kerne der Gesamtwelt.
+  - Liste aller Handlungen aus den Entscheidungen 25.11./27.11.: `docs/plan/aktionen-liste.md` (107 Zeilen; je Quelle, Ort, Radius aus dem Kern, Kern-Aufruf, Ereignis, Folge; 34 Lücken als Lücke mit Paket). Erzeugt aus dem Kern: `node tools/aktionen_liste.cjs` (`--pruef` vergleicht).
+  - Kern `src/k3/aktionen.js` (`K3.Aktionen3`): liest Orte aus D (Läden mit Tür, Telefone, Automaten, Verstecke, Wachen, Werkstätten, Händler, Tuner, Wohnungen, Halte, Treffs, Hehler, Fundstellen, Flohmarkt), bietet im Radius des Kerns an, ruft den Kern direkt auf (keine Knöpfe, keine eigenen Buchungen). Bauzettel `bauzettel-aktionen-mh.md`.
+  - Spiel unverändert: Hauptfassung, Motor, Kerne, Karte nicht angefasst.
+- **M1b offen:** Handlungen der C-Kerne (leben, nahkampf, schuss, wurf, crews, szenen, inventar, ermittlung) – hängen erst über `verknuepfe`; in der Liste als Lücke „M1b“.
+- **M1c offen:** Einbau in die Hauptfassung (`MH_M=1`, Hinweis „[E] …“ am Ort, Sprungpunkte „Test: Aktion – …“, Ladetest, Sicherung `-vorher.html`).
 
-## Gemessen
-- 140 Prüfungen auf `dist/der-block-spiel-raster-stadt.html`: vorher 66 grün, nachher 102 grün, 38 rot – jede rote mit Ursache oder „nicht gefunden“ (Tabelle in pruefstand-m0.md).
-- Rot bleiben: 21 Wächter (Motor seit 9873efd geändert), Folgen der Daten von D (taxi T2, polizei P5/P10, lieferwagen, npc N4, npc2 B8, lieferwagen-welt, vorfuehrung-welt), schon vorher rot (gesamt G7, geldleiter GL3/GL4, verkehr, verkehr-motor, polizei2-welt), Spielfassung (ui-welt: Fenster startet zu), Totalschaden in Fahrtest Teil 4, Daten (bilder-welt hinterhaus); Ursache nicht gefunden: gesamt-welt (Messen nicht zuletzt, Endhalt Linie 1), innen-nahtlos-welt Y4 (Nachbarn nicht geschnitten), npc-welt (Kiosk Fall leer), oepnv-welt (Fahrschein nicht gekauft).
-- Gegenproben: Gruppen-Hilfe (Name, Gruppe), fahren/ecke --gegenprobe, k3-gruppe-pruef --gegenprobe: alle schlagen an (`art/karte3/pruefstand-m0/nachher/gegenproben/`).
+## Gemessen (M1a)
+- `node --max-old-space-size=6000 test/k3-aktionen.cjs` (A1–A7, rund 4 min ohne Gegenproben): Ausgangswert ohne Kern 0 von 7 (`art/karte3/aktionen-ausgangswert.txt`); jetzt siehe `art/karte3/aktionen-lauf.txt` (ERGEBNIS-Zeile und Gegenproben).
+- A2: jede gebaute Handlung am echten Ort ausgeführt, Folge im Zustand nachgewiesen, Gegenlage (weit weg, frische Welt) abgelehnt. A3: Ereignisse kommen an. A4: am Rand innen angeboten und vom Kern nicht als „zu weit“ abgelehnt, 1 m außen nicht angeboten (51 Handlungen, bis 4 Orte je Art). A5 keine Seitenzugriffe, A6 keine Buchungen und `G.pruefe()` = 0, A7 Gleichlauf.
+- Gegenproben: 19 verfälschte Fassungen (`test/k3-aktionen-mutationen.cjs`, darunter eine im Kern `polizei2.js`) – jede muss rot werden.
+- Zweiter Prüfer: 27 Befunde, eingearbeitet bis auf die drei unter „offen“. Danach selbst gefunden: A4 prüfte Orte mit nur einem Punkt gar nicht (LM8), behoben.
+
+## Offen (M1a)
+- **Auto klauen** wird überall angeboten: `autoklau.js` hat keine Abfrage „Wagen in Reichweite“ (W-M1-4). Der Kern lehnt zu weit selbst ab.
+- A4 zählt übersprungene Fälle (Ort liegt nicht 1 m außen frei) noch nicht sichtbar mit (LM8, Regel) – nachziehen in M1c.
+- Liste zeigt höchstens 12, je Handlung das nächste Ziel (W-M1-1); Orte draußen während Fahrt/drinnen/Gewahrsam aus (W-M1-2).
 
 ## Für jeden Lauf
 - Projekt liegt unter `/home/user/theblock`; Tests verweisen auf `/home/claude/theblock` → `ln -sfn /home/user/theblock /home/claude/theblock`.
@@ -22,9 +32,13 @@
 - Übergabe: Pfad `0-spielversionen/AKTUELL_2026-12-07_hauptspiel-raster-stadt.html` fehlt in der Übergabe.
 
 ## Fragen an den Projektinhaber
+0. (M1) Taste für Handlungen: E für die oberste, 1–9 für die Liste (W-M1-5)? Kippbar bis M1c.
 1. Wächter: `welt_motor.html` und alte Hauptspieldatei in den Bezugsstand `test/k3-stand-gesamt.json` aufnehmen (gleich streng, neuer Bezug)?
 2. Fahrtest Teil 4: Schaden der Probe für diesen Teil abschalten (Regel im Spiel bleibt)?
 3. Testzahlen an die Daten von D aus den Daten zählen (Vorschlag 6.6)?
 
 ## Sprungpunkte
-- Keine neuen (M0 ändert das Spiel nicht; Hauptfassung unverändert).
+- Keine neuen (M0 und M1a ändern das Spiel nicht; Sprungpunkte „Test: Aktion – …“ kommen mit M1c).
+
+## Nächstes Paket
+- **M1b** (Handlungen der C-Kerne), dann **M1c** (Einbau, Sprungpunkte), dann U (U1–U3). Sicherung vor M1c: Commit-Marke dieses Laufs.
