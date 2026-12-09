@@ -1,9 +1,9 @@
 {
- "status": "frei",
- "start": "2026-12-09 13:48",
- "herzschlag": "2026-12-09 14:52",
+ "status": "läuft",
+ "start": "2026-12-09 15:48",
+ "herzschlag": "2026-12-09 15:48",
  "strang": "H",
- "auftrag": "2026-12-09-1348-h1d",
- "paket": "H1d fertig (Dinge frei von Türen); nächstes: H2a Rest, dann H2b",
- "notiz": "Lauf H 10 (2026-12-09 13:48–2026-12-09 14:52): H1d fertig, nicht in der Hauptfassung (U3b von Strang M ohne eigenen Schalter im Zweig)"
+ "auftrag": "2026-12-09-1548-h2a",
+ "paket": "H2a Rest (Lauf H 11)",
+ "notiz": "Lauf H 11 ab 2026-12-09 15:48"
 }
