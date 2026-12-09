@@ -7,7 +7,7 @@
 //  HLW4 Bild: der Laden zeichnet Möbel (Dreiecke = 10 je Möbel mit 4 Ecken); die Ladentür ist im Fassadenbild ausgeschnitten (fenster.haus().ladentueren ≥ 1)
 //  HLW5 keine Seitenfehler
 //  Fassung 2 (Lauf H 15, 09.12.2026, 21:3x, vor dem Lauf auf der Probe; WH70, WH72): zwei neue Fälle „Test: Kneipe in der Halle“ (103168, L008) und
-//  „Test: Laden ohne Durchgang“ (102292, L409)
+//  „Test: Laden ohne Durchgang“ (102292, L409; Fassung 3: 100938, L111 – 102292 bleibt nach Befund 1 ein Ausnahmefall)
 //  HLW6 im Spiel: Halle – Laden und Lager zusammen ≤ 250 m², daneben Räume der Halle ohne Laden; vom Kundenplatz 5 s mit W in die Tiefe der Halle (Tür-Normale):
 //       die Figur bleibt im Laden (neue Wand hält); ohne Durchgang – keine Öffnung „durchgang“ des Körpers mündet 0,4 m dahinter in einen Ladenraum
 // Gegenprobe ganzehalle (?hausinnen=… gibt es nicht für den Erzeuger – stattdessen die alte Probe ohne WH70/WH72 als Datei) → HLW6 rot
@@ -16,12 +16,12 @@ const { chromium } = require('playwright');
 const datei = require('path').resolve(process.argv.slice(2).find(a => !a.startsWith('--')));
 const gi = process.argv.indexOf('--gegenprobe'), GEGEN = gi > 0 ? process.argv[gi + 1] : null;
 const FAELLE = [{ punkt: 'Test: Laden begehbar', nr: 107237, id: 'L207', regal: true }, { punkt: 'Test: Kneipe innen', nr: 106965, id: 'L169', tisch: true },
-  { punkt: 'Test: Kneipe in der Halle', nr: 103168, id: 'L008', tisch: true, hw6: 'halle' }, { punkt: 'Test: Laden ohne Durchgang', nr: 102292, id: 'L409', hw6: 'zugang' }];
+  { punkt: 'Test: Kneipe in der Halle', nr: 103168, id: 'L008', tisch: true, hw6: 'halle' }, { punkt: 'Test: Laden ohne Durchgang', nr: 100938, id: 'L111', hw6: 'zugang' }];
 (async () => {
   const br = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const E = {}, ok = (n, b, t) => { E[n] = E[n] || []; if (!b) E[n].push(t); return b; }, seite = [];
   const p = await br.newPage({ viewport: { width: 960, height: 600 } }); p.on('pageerror', e => seite.push(String(e).slice(0, 200)));
-  const q = GEGEN === 'ohne' ? '&hausinnen=0' : GEGEN === 'ohnemoebel' ? '&hausinnen=ohnemoebel' : GEGEN === 'ladentuer' ? '&ladentuer=0' : '';
+  const q = GEGEN === 'hallenoffen' ? '&hausinnen=hallenoffen' : GEGEN === 'ohne' ? '&hausinnen=0' : GEGEN === 'ohnemoebel' ? '&hausinnen=ohnemoebel' : GEGEN === 'ladentuer' ? '&ladentuer=0' : '';
   await p.goto('file://' + datei + '?uhr=11' + q, { timeout: 240000 }); await p.waitForFunction('window.__fertig||window.__fehler', null, { timeout: 240000 });
   await p.evaluate(() => { window.__bild = () => { if (__steht() !== undefined) __steht(bodenY(__sp.x, __sp.z, __steht())); }; });
   const springe = n => p.evaluate(n => { const b = [...document.querySelectorAll('#devliste button')].find(x => x.title === n); if (!b) return false; b.click(); __kam.modus = 1; return true; }, n);
@@ -72,7 +72,10 @@ const FAELLE = [{ punkt: 'Test: Laden begehbar', nr: 107237, id: 'L207', regal: 
         const drin = (P, x, z) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const A = P[i], B = P[j]; if ((A[1] > z) !== (B[1] > z) && x < (B[0] - A[0]) * (z - A[1]) / (B[1] - A[1]) + A[0]) c = !c; } return c; };
         const fl = P => { let s = 0; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length]; s += a[0] * b[1] - b[0] * a[1]; } return Math.abs(s / 2); };
         const L = g.laeden.find(l => l.id === id), lr = RG.filter(r => r.laden === id), res = { laden: Math.round(lr.reduce((s, r) => s + fl(r.poly), 0)), rest: RG.filter(r => r.art !== 'laden').length };
-        if (art === 'halle') { const n = L.tuer.n; __sp.x = L.kunde[0]; __sp.z = L.kunde[1]; __steht(y); const b = Math.atan2(n[0], -n[1]); __sp.blick = __kam.gier = b;
+        // Fassung 3 (zweiter Prüfer Befund 6): Start 1,0 m hinter der Ladentür, Richtung auf die Mitte des nächsten Raums der Halle (nicht die Tür-Normale – dort sperrte schon der Tresen)
+        if (art === 'halle') { const rest = RG.filter(r => r.art !== 'laden'), mi = r => r.poly.reduce((s, q) => [s[0] + q[0] / r.poly.length, s[1] + q[1] / r.poly.length], [0, 0]);
+          const st = [L.tuer.c[0] + L.tuer.n[0] * 1.0, L.tuer.c[1] + L.tuer.n[1] * 1.0], ziel = rest.map(mi).sort((a, b) => Math.hypot(a[0] - st[0], a[1] - st[1]) - Math.hypot(b[0] - st[0], b[1] - st[1]))[0] || [st[0] + L.tuer.n[0], st[1] + L.tuer.n[1]];
+          __sp.x = st[0]; __sp.z = st[1]; __steht(y); const b = Math.atan2(ziel[0] - st[0], -(ziel[1] - st[1])); __sp.blick = __kam.gier = b; res.ziel = ziel;
           const ev = (t, k) => window.dispatchEvent(new KeyboardEvent(t, { key: k, code: 'Key' + k.toUpperCase() })); ev('keydown', 'w'); for (let i = 0; i < 300; i++) { __schritt(1 / 60, 1); __sp.blick = b; } ev('keyup', 'w'); __bild();
           res.ende = [__sp.x, __sp.z]; res.weg = Math.hypot(__sp.x - L.kunde[0], __sp.z - L.kunde[1]); res.imLaden = lr.some(r => drin(r.poly, __sp.x, __sp.z)); }
         else { res.durch = 0; for (const o of g.oeffnungen) { if (o.art !== 'durchgang' || Math.abs(o.y0 - h.z) > 0.3) continue; for (const sg of [1, -1]) { const P = h.p; let bi = 0, bm = 1e9;
@@ -81,14 +84,14 @@ const FAELLE = [{ punkt: 'Test: Laden begehbar', nr: 107237, id: 'L207', regal: 
           if (drin(P, q[0], q[1]) && lr.some(r => drin(r.poly, q[0], q[1]))) res.durch++; } } }
         return res; }, [F.nr, F.id, F.hw6, T.h.z]);
       console.log('HLW6', F.id, JSON.stringify(r6));
-      if (F.hw6 === 'halle') ok('HLW6', r6.laden <= 250 && r6.rest > 0 && r6.imLaden, F.id + ': ' + JSON.stringify(r6));
+      if (F.hw6 === 'halle') ok('HLW6', r6.laden <= 250 && r6.rest > 0 && r6.imLaden && r6.weg > 0.5, F.id + ': ' + JSON.stringify(r6));
       else ok('HLW6', r6.durch === 0, F.id + ': Durchgang in den Laden ' + JSON.stringify(r6)); }
   }
   ende();
   async function ende() {
     ok('HLW5', !seite.length, 'Seitenfehler: ' + seite.join(' | '));
     let alle = true; for (const k of ['HLW1', 'HLW2', 'HLW3', 'HLW4', 'HLW5', 'HLW6']) { const L = E[k] || []; if (L.length) alle = false; console.log(k + (L.length ? ' ROT ' + L.join(' | ') : ' grün')); }
-    if (GEGEN) { const soll = { ohnemoebel: 'HLW4', ladentuer: 'HLW4', ohne: 'HLW1' }[GEGEN]; console.log('GEGENPROBE ' + GEGEN + ': ' + soll + ((E[soll] || []).length ? ' schlägt an' : ' BLEIBT GRÜN')); }
+    if (GEGEN) { const soll = { ohnemoebel: 'HLW4', ladentuer: 'HLW4', ohne: 'HLW1', hallenoffen: 'HLW6' }[GEGEN]; console.log('GEGENPROBE ' + GEGEN + ': ' + soll + ((E[soll] || []).length ? ' schlägt an' : ' BLEIBT GRÜN')); }
     console.log(alle ? 'ALLES GRÜN' : 'NICHT GRÜN'); await br.close(); process.exit(alle ? 0 : 1);
   }
 })().catch(e => { console.error('FEHLER', e); process.exit(2); });

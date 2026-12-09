@@ -60,7 +60,7 @@
     const hofMoeglich = (h, haus) => { const rk = new Set(h.waende.map(W => W.i)); for (let i = 0; i < h.p.length; i++) { if (rk.has(i)) continue; const A = h.p[i], B = h.p[(i + 1) % h.p.length];
       if (Math.hypot(B[0] - A[0], B[1] - A[1]) < 2.5) continue; const m = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2]; if (!(gesch[haus] || []).some(k => k.nr !== h.nr && randAbst(k.p, m[0], m[1]) <= 0.1)) return true; } return false; };
     function zugaengeRoh(haus, verboten) {
-      const L = (gesch[haus] || []).slice().sort((a, b) => a.nr - b.nr), out = [];
+      const L = (gesch[haus] || []).slice().sort((a, b) => a.nr - b.nr), out = [], ersatz = {};
       for (const h of L) { if (hatTuer(h)) continue; const rk = new Set(h.waende.map(W => W.i)); let best = null, bestV = null;
         for (let i = 0; i < h.p.length; i++) { if (rk.has(i)) continue; const A = h.p[i], B = h.p[(i + 1) % h.p.length], l = Math.hypot(B[0] - A[0], B[1] - A[1]); if (l < 2.0) continue;
           const m = [r3((A[0] + B[0]) / 2), r3((A[1] + B[1]) / 2)];
@@ -70,7 +70,16 @@
             if (!best || wert > best.wert) best = z; } }
         if (bestV && (!best || best.wert < 200) && hofMoeglich(h, haus)) best = null;   // statt Laden: Hoftür vor einem Nachbarn ohne eigene Tür (Frage 12: „sondern eine Hoftür“)
         else if (!best && bestV) best = bestV;   // keine Hoftür möglich: lieber durch den Laden als gar kein Zugang
+        if (bestV) ersatz[h.nr] = bestV;
         if (best) out.push(best); }
+      // Lauf H 15 (zweiter Prüfer, Befund 1): ein Körper, der so keinen Weg nach draußen hat (Kette von Körpern ohne Tür), nimmt doch den Weg durch den Laden
+      // – lieber durch den Laden als eingesperrt (HZ1); Körper mit Tür oder Hoftür sind draußen
+      if (mut !== 'ohneausweg') for (let runde = 0; runde < L.length; runde++) { const draussen = new Set(L.filter(h => hatTuer(h) || (!out.some(z => z.a === h.nr) && hofMoeglich(h, haus))).map(h => h.nr));
+        let neu = true; while (neu) { neu = false; for (const z of out) { if (draussen.has(z.a) !== draussen.has(z.b)) { draussen.add(z.a); draussen.add(z.b); neu = true; } } }
+        const hof = L.find(h => !draussen.has(h.nr) && !hatTuer(h) && hofMoeglich(h, haus));   // zuerst: ein eingesperrter Körper, der eine Hoftür haben kann, nimmt sie (WH73)
+        if (hof) { const i = out.findIndex(z => z.a === hof.nr); if (i >= 0) { out.splice(i, 1); continue; } }
+        const h2 = L.find(h => !draussen.has(h.nr) && ersatz[h.nr] && !out.includes(ersatz[h.nr])); if (!h2) break;
+        const i = out.findIndex(z => z.a === h2.nr); if (i >= 0) out.splice(i, 1, ersatz[h2.nr]); else out.push(ersatz[h2.nr]); }
       return out; }
     function zugaenge(haus) {
       if (zugCache[haus]) return zugCache[haus];
@@ -82,9 +91,9 @@
         const n = wandRicht(b.P, bi, z.c).n, q = [z.c[0] + n[0] * 0.4, z.c[1] + n[1] * 0.4]; return b.aus.raeume.some(r => r.geschoss === 0 && r.art === 'laden' && drin(r.poly, q[0], q[1])); };
       if (LADEN && mut !== 'zugladen') for (let runde = 0; runde < 4; runde++) { let neu = 0;
         const ziele = [...new Set(out.map(z => z.b))].filter(nr => (LT[nr] || []).length || idx[nr].waende.some(W => W.achsen.some(a => a.r === 'L')));
-        for (const nr of ziele) { const zu = out.filter(z => z.b === nr && Math.abs(ebenen(idx[nr]).reduce((b2, y) => Math.abs(y - idx[z.a].z) < Math.abs(b2 - idx[z.a].z) ? y : b2, 99999) - idx[nr].z) <= 0.3); if (!zu.length) continue;
+        for (const nr of ziele) { const zu = out.filter(z => z.b === nr && !verboten.has(z.a + '>' + z.b) && Math.abs(ebenen(idx[nr]).reduce((b2, y) => Math.abs(y - idx[z.a].z) < Math.abs(b2 - idx[z.a].z) ? y : b2, 99999) - idx[nr].z) <= 0.3); if (!zu.length) continue;
           const ohne = out.filter(z => z.b !== nr); zugCache[haus] = ohne; const b0 = bau(idx[nr]); delete zugCache[haus]; if (!b0) continue; probe[nr] = { s: sig(ohne, nr), b: b0 };
-          const bleibt = []; for (const z of zu) { if (imLaden(b0, z)) { verboten.add(z.a + '>' + z.b); neu++; } else bleibt.push(z); }
+          const bleibt = []; for (const z of zu) { if (verboten.has(z.a + '>' + z.b)) continue; if (imLaden(b0, z)) { verboten.add(z.a + '>' + z.b); neu++; } else bleibt.push(z); }   /* schon verboten: Ersatz gegen Einsperren (Befund 1) */
           if (bleibt.length && bleibt.length === zu.length) { zugCache[haus] = out; const b1 = bau(idx[nr]); delete zugCache[haus]; if (b1) { probe[nr] = { s: sig(out, nr), b: b1 }; for (const z of bleibt) if (imLaden(b1, z)) { verboten.add(z.a + '>' + z.b); neu++; } } } }
         if (!neu) break; out = zugaengeRoh(haus, verboten); }
       for (const nr in probe) if (probe[nr].s === sig(out, +nr)) vorbau[nr] = probe[nr].b;   // nur, was mit dem endgültigen Zugang gebaut ist

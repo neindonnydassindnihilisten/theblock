@@ -142,6 +142,7 @@
         const at = (g2, t) => [r3(g2.a[0] + (g2.b[0] - g2.a[0]) * t), r3(g2.a[1] + (g2.b[1] - g2.a[1]) * t)], lang = g2 => Math.hypot(g2.b[0] - g2.a[0], g2.b[1] - g2.a[1]) * (g2.t1 - g2.t0);
         // Stücke schließen; mit breite > 0 bleibt im längsten (≥ breite + 0,6 m) eine Öffnung mit Sturz; liefert die Mitte der Öffnung oder null
         const zu = (G2, breite) => { const tk = breite ? G2.filter(g2 => lang(g2) >= breite + 0.6).sort((p2, q2) => lang(q2) - lang(p2))[0] : null; let mitte = null;
+          if (breite && !tk) return null;   /* zweiter Prüfer Befund 7: kein Stück lang genug für Tür oder Tor – offen lassen statt einsperren */
           for (const g2 of G2) { if (g2 !== tk) { const w = { A: at(g2, g2.t0), B: at(g2, g2.t1), g: 0, gel: false }; jeG[0].st.push(w); st0.push(w); E.stuecke.push(w); continue; }
             const l = Math.hypot(g2.b[0] - g2.a[0], g2.b[1] - g2.a[1]), tm = (g2.t0 + g2.t1) / 2, dt = breite / 2 / l;
             for (const w of [{ A: at(g2, g2.t0), B: at(g2, tm - dt), g: 0, gel: false }, { A: at(g2, tm + dt), B: at(g2, g2.t1), g: 0, gel: false }]) { jeG[0].st.push(w); st0.push(w); E.stuecke.push(w); }
@@ -149,19 +150,19 @@
             mitte = at(g2, tm); const dd = [(g2.b[0] - g2.a[0]) / l, (g2.b[1] - g2.a[1]) / l]; lagerWege.push([[mitte[0] - dd[1] * (breite / 2 + 0.5), mitte[1] + dd[0] * (breite / 2 + 0.5)], [mitte[0] + dd[1] * (breite / 2 + 0.5), mitte[1] - dd[0] * (breite / 2 + 0.5)]]); }
           return mitte; };
         // Lager: ein Raum hinter einer vorhandenen Tür des Ladens; sonst der kleinste offene Nachbar ohne Außentür, abgetrennt mit Wand und Tür (1,0 m)
-        let lagT = lager0.concat(verkauf).filter(r => !teil.includes(r) && flaeche(r.poly) >= 4 && teil.some(A => tuerZw(A, r))).sort((p2, q2) => flaeche(p2.poly) - flaeche(q2.poly))[0];
+        let lagT = lager0.concat(verkauf).filter(r => !teil.includes(r) && flaeche(r.poly) >= 4 && teil.some(A => tuerZw(A, r)) && flT + flaeche(r.poly) <= MASS.halleLaden).sort((p2, q2) => flaeche(p2.poly) - flaeche(q2.poly))[0];
         if (!lagT && flT + 4 <= MASS.halleLaden) { const offenN = []; for (const A of teil) for (const g2 of gemeinsam(A, verkauf)) if (!teil.includes(g2.B) && !offenN.includes(g2.B) && !aussen(g2.B) && flT + flaeche(g2.B.poly) <= MASS.halleLaden) offenN.push(g2.B);
           lagT = offenN.sort((p2, q2) => flaeche(p2.poly) - flaeche(q2.poly))[0] || null;
-          if (lagT) { const G2 = []; for (const A of teil) for (const g2 of gemeinsam(A, [lagT])) G2.push(g2); zu(G2, 1.0); neuFach(); } }
+          if (lagT) { const G2 = []; for (const A of teil) for (const g2 of gemeinsam(A, [lagT])) G2.push(g2); if (!zu(G2, 1.0)) lagT = null; neuFach(); } }
         const laden = teil.concat(lagT ? [lagT] : []), rest = einheit.filter(r => !laden.includes(r));
         // offene Stücke zwischen Laden und Halle schließen; Teile der Halle (verbunden über offene Stücke oder Türen) ohne eigene Außentür bekommen ein Tor (2,0 m)
         const nb = new Map(rest.map(r => [r, new Set(gemeinsam(r, rest).map(g2 => g2.B).concat(rest.filter(q => q !== r && tuerZw(r, q))))]));
         const offenZu = []; for (const A of laden) for (const g2 of gemeinsam(A, rest)) offenZu.push(g2);
-        const gesehen = new Set(), torFuer = new Set();
+        const gesehen = new Set(), torFuer = new Set(), offenBleibt = new Set();
         for (const r1 of rest) { if (gesehen.has(r1)) continue; const komp = [r1]; gesehen.add(r1); for (let i = 0; i < komp.length; i++) for (const q of nb.get(komp[i])) if (!gesehen.has(q)) { gesehen.add(q); komp.push(q); }
           if (komp.some(aussen) || komp.some(r => laden.some(A => tuerZw(A, r)))) continue;
-          const G2 = offenZu.filter(g2 => komp.includes(g2.B)); if (!G2.length) continue; for (const g2 of G2) torFuer.add(g2); const m = zu(G2, 2.0); if (m) eintrag.tor = m; }
-        zu(offenZu.filter(g2 => !torFuer.has(g2)), 0);
+          const G2 = offenZu.filter(g2 => komp.includes(g2.B)); if (!G2.length) continue; for (const g2 of G2) torFuer.add(g2); const m = zu(G2, 2.0); if (m) (eintrag.tore = eintrag.tore || []).push(m); else for (const g2 of G2) torFuer.delete(g2), offenBleibt.add(g2); }
+        if (mut !== 'hallenoffen') zu(offenZu.filter(g2 => !torFuer.has(g2) && !offenBleibt.has(g2)), 0);   /* hallenoffen: Gegenprobe HL16 (Fassung 8) */
         neuFach();
         verkauf.length = 0; verkauf.push(...teil); lager0.length = 0; if (lagT) lager0.push(lagT); eintrag.halle = true;
       }

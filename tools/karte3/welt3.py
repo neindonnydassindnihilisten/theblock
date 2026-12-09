@@ -2115,8 +2115,9 @@ if os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1' and D.get('r
                                     # MH-H H2a Rest Teil 5 (Lauf H 15, WH70, WH72): Hafenkneipe nur vorn in der Halle; kleiner Schuhladen ohne Durchgang der Nachbarhäuser
                                     (103168, (627.25, 1808.6), 'Test: Kneipe in der Halle', 'Ladenräume (Strang H, Paket H2a, Frage 11 nach Vorschlag): vor dir die Tür einer Hafenkneipe in einer großen Hafenhalle. '
                                      'Die Kneipe hat nur den vorderen Teil (rund 100 m², ein Lager daneben hinter einer neuen Wand mit Tür); der Rest der Halle (rund 5 700 m²) bleibt leer, mit eigener Haustür daneben.'),
-                                    (102292, (578.38, 809.72), 'Test: Laden ohne Durchgang', 'Ladenräume (Strang H, Paket H2a, Frage 12 nach Vorschlag): vor dir ein kleiner Schuhladen im Eckhaus. '
-                                     'Vorher liefen die Bewohner der zwei Nachbarhäuser ohne eigene Tür durch den Laden; jetzt hat eines eine Hoftür, das andere einen Durchgang zu einem Haus mit eigener Tür, und der hintere Raum ist das Lager.')):
+                                    (100938, (1048.5, 1708.2), 'Test: Laden ohne Durchgang', 'Ladenräume (Strang H, Paket H2a, Frage 12 nach Vorschlag): vor dir ein Laden in einem Eckhaus. '
+                                     'Vorher führte hinten ein Durchgang aus dem Laden in das Nachbarhaus (das keine eigene Tür hat) – die Bewohner liefen durch den Laden. Jetzt kommt das Nachbarhaus anders hinein, der Laden ist zu. '
+                                     'So in 63 von 75 Läden; in 12 Läden bleibt der Durchgang, weil die Nachbarhäuser sonst gar keinen Weg nach draußen hätten (Frage 13).')):
         _hk = next((h for h in HAUS if h.get('nr') == _nr), None); assert _hk, 'H2a: Ladenhaus %d fehlt' % _nr
         _P = _hk['p']; _i = min(range(len(_P)), key=lambda i: _ab(_P[i], _P[(i + 1) % len(_P)], _tp))
         _A, _B = _P[_i], _P[(_i + 1) % len(_P)]; _L = math.hypot(_B[0] - _A[0], _B[1] - _A[1]); _n = ((_B[1] - _A[1]) / _L, -(_B[0] - _A[0]) / _L)

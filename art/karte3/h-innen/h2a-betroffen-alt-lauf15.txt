@@ -1,5 +1,5 @@
-Zeit je Haus (erster Aufruf, 176 Körper): Mittel 16.13 ms (Grenze 15), höchstens 114.2 ms bei 107008 (Grenze 50) ROT
-== Erzeuger innen_gen.js (176 Körper) – Türen 129, Ladentüren aus der Karte 75, Fenster 4591 (als Öffnung frei: 4545), Wandproben 89640, Räume 6866, Zugang über eigene Öffnung des Erzeugers 101, ohne Stehfläche 0
+Zeit je Haus (erster Aufruf, 187 Körper): Mittel 12.54 ms (Grenze 15), höchstens 163.0 ms bei 103168 (Grenze 50) ROT
+== Erzeuger innen_gen.js (187 Körper) – Türen 134, Ladentüren aus der Karte 77, Fenster 4773 (als Öffnung frei: 4727), Wandproben 93705, Räume 7148, Zugang über eigene Öffnung des Erzeugers 109, ohne Stehfläche 1
 HI0 grün
 HI1 grün
 HI2 ROT (46)
@@ -49,11 +49,7 @@ HI2 ROT (46)
    107069 Fenster OG G2: Strahl durch die Mitte gesperrt
    107069 Fenster OG G3: Strahl durch die Mitte gesperrt
    107069 Fenster OG G4: Strahl durch die Mitte gesperrt
-HI3 ROT (76)
-   101342 Wand 2 bei 13.3 m, G0, Höhe 0.30: Strahl geht durch
-   101342 Wand 2 bei 13.3 m, G0, Höhe 2.10: Strahl geht durch
-   101342 Wand 2 bei 13.8 m, G0, Höhe 0.30: Strahl geht durch
-   101342 Wand 2 bei 13.8 m, G0, Höhe 2.10: Strahl geht durch
+HI3 ROT (74)
    101626 Wand 2 bei 11.3 m, G0, Höhe 0.30: Strahl geht durch
    101626 Wand 2 bei 11.3 m, G0, Höhe 2.10: Strahl geht durch
    101626 Wand 2 bei 11.8 m, G0, Höhe 0.30: Strahl geht durch
@@ -62,6 +58,8 @@ HI3 ROT (76)
    101753 Wand 1 bei 0.3 m, G0, Höhe 2.10: Strahl geht durch
    101753 Wand 1 bei 0.8 m, G0, Höhe 0.30: Strahl geht durch
    101753 Wand 1 bei 0.8 m, G0, Höhe 2.10: Strahl geht durch
+   102294 Wand 3 bei 3.8 m, G0, Höhe 0.30: Strahl geht durch
+   102294 Wand 3 bei 4.3 m, G0, Höhe 0.30: Strahl geht durch
    103400 Wand 1 bei 16.3 m, G0, Höhe 0.30: Strahl geht durch
    103400 Wand 1 bei 16.3 m, G0, Höhe 2.10: Strahl geht durch
    103400 Wand 1 bei 16.8 m, G0, Höhe 0.30: Strahl geht durch
@@ -127,12 +125,7 @@ HI3 ROT (76)
    106760 Wand 3 bei 0.8 m, G0, Höhe 0.30: Strahl geht durch
    106760 Wand 3 bei 0.8 m, G0, Höhe 1.65: Strahl geht durch
 HI4 grün
-HI5 ROT (80)
-   101342: 12 von 49 Räumen ohne Weg von einer Tür (101342-G0-0, 101342-G0-1, 101342-G0-2)
-   101345: kein Raum im Geschoss 1 auf 9.20 m
-   101345: kein Raum im Geschoss 2 auf 12.80 m
-   101345: kein Raum im Geschoss 3 auf 16.40 m
-   101345: ab der Haustür 1 von 4 Geschossen erreicht
+HI5 ROT (83)
    101433: 6 von 10 Räumen ohne Weg von einer Tür (101433-G1-0, 101433-G1-1, 101433-G2-0)
    101433: ab der Haustür 2 von 3 Geschossen erreicht
    101562: 7 von 11 Räumen ohne Weg von einer Tür (101562-G1-0, 101562-G2-0, 101562-G2-1)
@@ -142,6 +135,8 @@ HI5 ROT (80)
    101608: 14 von 24 Räumen ohne Weg von einer Tür (101608-G1-4, 101608-G1-5, 101608-G2-0)
    101608: ab der Haustür 2 von 4 Geschossen erreicht
    101626: 7 von 29 Räumen ohne Weg von einer Tür (101626-G0-0, 101626-G0-1, 101626-G0-2)
+   101701: 9 von 10 Räumen ohne Weg von einer Tür (101701-G1-0, 101701-G1-1, 101701-G1-2)
+   101701: ab der Haustür 1 von 4 Geschossen erreicht
    101742: 7 von 11 Räumen ohne Weg von einer Tür (101742-G1-2, 101742-G2-0, 101742-G2-1)
    101742: ab der Haustür 2 von 4 Geschossen erreicht
    101753: 7 von 36 Räumen ohne Weg von einer Tür (101753-G0-0, 101753-G0-1, 101753-G0-3)
@@ -149,11 +144,6 @@ HI5 ROT (80)
    102277: kein Raum im Geschoss 2 auf 12.81 m
    102277: kein Raum im Geschoss 3 auf 16.40 m
    102277: ab der Haustür 1 von 4 Geschossen erreicht
-   102293: kein Raum im Geschoss 1 auf 9.20 m
-   102293: kein Raum im Geschoss 2 auf 12.80 m
-   102293: kein Raum im Geschoss 3 auf 16.40 m
-   102293: kein Raum im Geschoss 4 auf 20.00 m
-   102293: ab der Haustür 1 von 5 Geschossen erreicht
    102538: 7 von 10 Räumen ohne Weg von einer Tür (102538-G1-0, 102538-G2-0, 102538-G2-1)
    102538: ab der Haustür 2 von 4 Geschossen erreicht
    102546: 8 von 11 Räumen ohne Weg von einer Tür (102546-G1-0, 102546-G1-1, 102546-G2-0)
@@ -169,6 +159,14 @@ HI5 ROT (80)
    103400: 15 von 58 Räumen ohne Weg von einer Tür (103400-G0-0, 103400-G0-1, 103400-G0-2)
    104412: 15 von 76 Räumen ohne Weg von einer Tür (104412-G0-0, 104412-G0-1, 104412-G0-2)
    104453: 7 von 29 Räumen ohne Weg von einer Tür (104453-G0-0, 104453-G0-1, 104453-G0-3)
+   104691: 5 von 8 Räumen ohne Weg von einer Tür (104691-G1-1, 104691-G1-2, 104691-G2-0)
+   104691: ab der Haustür 2 von 3 Geschossen erreicht
+   104694: 7 von 11 Räumen ohne Weg von einer Tür (104694-G1-0, 104694-G2-0, 104694-G2-1)
+   104694: ab der Haustür 2 von 4 Geschossen erreicht
+   104696: kein Raum im Geschoss 1 auf 9.23 m
+   104696: kein Raum im Geschoss 2 auf 12.83 m
+   104696: kein Raum im Geschoss 3 auf 16.43 m
+   104696: ab der Haustür 1 von 4 Geschossen erreicht
    104889: 9 von 37 Räumen ohne Weg von einer Tür (104889-G0-0, 104889-G0-1, 104889-G0-3)
    104892: 9 von 37 Räumen ohne Weg von einer Tür (104892-G0-0, 104892-G0-1, 104892-G0-3)
    105194: 16 von 77 Räumen ohne Weg von einer Tür (105194-G0-0, 105194-G0-1, 105194-G0-2)
@@ -208,6 +206,9 @@ HI5 ROT (80)
    106845: kein Raum im Geschoss 3 auf 16.40 m
    106845: kein Raum im Geschoss 4 auf 20.00 m
    106845: ab der Haustür 1 von 5 Geschossen erreicht
+   106847: kein Raum im Geschoss 1 auf 7.42 m
+   106847: kein Raum im Geschoss 2 auf 11.02 m
+   106847: ab der Haustür 1 von 3 Geschossen erreicht
 HI6 grün
 HI7 ROT (8)
    101608: hinter keiner Haustür (0,9 m) ein Treppenhaus im EG
@@ -219,5 +220,5 @@ HI7 ROT (8)
    102740: hinter keiner Haustür (0,9 m) ein Treppenhaus im EG
    105967: hinter keiner Haustür (0,9 m) ein Treppenhaus im EG
 HI8 grün
-Körper ganz grün: 124 von 176
-Zeit 15.7 s
+Körper ganz grün: 132 von 187
+Zeit 21.4 s

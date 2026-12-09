@@ -39,6 +39,7 @@
 //  HL16 Kleiner Laden in einer Halle (Körper art „halle“ im Soll; Ladenart mit Vorlage außer halle, dazu reifen – die drei Fälle der Frage 11): Verkauf + Lager
 //       ≤ 250 m² (rund 150 m² Laden und ein Lager), der Rest des EG bleibt Halle (Räume ohne art „laden“, zusammen > 0), und jeder Raum des Rests ist von einer
 //       Außentür des EG aus erreichbar (Flutung 0,3 m mit frei(), r 0,3; über das Tor des Ladens zählt)
+//  Fassung 8 (Lauf H 15, 21:5x, zweiter Prüfer Befunde 1, 3, 5): HL15 Ausnahme nur für Körper ohne jeden anderen Weg (Funktion ausweg); HL16 zusätzlich – Laden zur Halle höchstens auf 2,25 m offen (Strahl über die gemeinsamen Kanten)
 //  Zeit je Ladenkörper (erster Aufruf): Zusatz der Läden = Zeit mit Läden − Zeit desselben Körpers ohne Läden (--mut ohneladen, eigener Erzeuger): Mittel ≤ 25 ms,
 //      höchstens 150 ms (Fassung 2: der Raum-Erzeuger allein braucht für große Körper bis 300 ms, WH16 – das misst k3-haeuser-innen.cjs)
 // --gegenprobe: Mutationen des Erzeugers (moebelweg, tresenzu, keinlager, tresentuer, vorlagegleich, ohneladen) – jede muss ihre Regel rot machen.
@@ -80,6 +81,22 @@ const segPoly = (p, q, P) => { for (let i = 0; i < P.length; i++) if (G.schnitt(
 const polyAbst = (P, x, z) => G.drin(P, x, z) ? 0 : G.randAbst(P, x, z);
 const polyPolyAbst = (A, B) => { let m = 1e9; for (const q of A) m = Math.min(m, polyAbst(B, q[0], q[1])); for (const q of B) m = Math.min(m, polyAbst(A, q[0], q[1])); return m; };
 
+// HL15 Ausnahme (Fassung 8, Lauf H 15, zweiter Prüfer Befund 1/3; WH70 „nur wenn er keine Wand für eine Hoftür hat, bleibt der Weg durch den Laden“, WH73):
+// der Durchgang ist erlaubt, wenn die Körper hinter ihm (verbunden über Durchgänge, ohne den Laden) alle ohne Tür sind und keiner eine Wand für eine Hoftür hat
+// (Wand ohne Raster, ≥ 2,5 m, nicht an einem Körper desselben Hauses – aus dem Soll, nicht aus dem Prüfling). Sonst Grund zurück.
+const gesch = {}; for (const h of S.haeuser) (gesch[h.haus] = gesch[h.haus] || []).push(h);
+const ausnahmen15 = [];
+const hofMoeglich = h => { const rk = new Set(h.waende.map(W => W.i)); for (let i = 0; i < h.p.length; i++) { if (rk.has(i)) continue; const A = h.p[i], B = h.p[(i + 1) % h.p.length]; if (Math.hypot(B[0] - A[0], B[1] - A[1]) < 2.5) continue;
+  const m = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2]; if (!gesch[h.haus].some(k => k.nr !== h.nr && G.randAbst(k.p, m[0], m[1]) <= 0.1)) return true; } return false; };
+function ausweg(h, c, Gen) { const L = gesch[h.haus], k0 = L.find(k => k.nr !== h.nr && G.randAbst(k.p, c[0], c[1]) <= 0.1); if (!k0) return 'kein Körper dahinter';
+  const H = {}; const hol = k => H[k.nr] || (H[k.nr] = (() => { try { return Gen.haus(k.nr); } catch (e) { return null; } })());
+  const komp = [k0], seen = new Set([k0.nr]);
+  for (let i = 0; i < komp.length; i++) { const k = komp[i], Hk = hol(k); if (!Hk) continue;
+    if (Hk.oeffnungen.some(o => o.art === 'tuer' && Math.abs(o.y0 - k.z) < 0.3)) return 'Körper ' + k.nr + ' dahinter hat eine Tür';
+    if (hofMoeglich(k)) return 'Körper ' + k.nr + ' dahinter könnte eine Hoftür haben';
+    for (const o of Hk.oeffnungen) { if (o.art !== 'durchgang') continue; for (const q of L) if (q.nr !== h.nr && !seen.has(q.nr) && G.randAbst(q.p, o.c[0], o.c[1]) <= 0.1) { seen.add(q.nr); komp.push(q); } } }
+  return null; }
+
 function pruefe(Gen, Gen2, liste) {
   const GenOhne = ladeGen('ohneladen');
   const rot = {}, add = (k, nr, t) => { (rot[k] = rot[k] || []).push(nr + ': ' + t); };
@@ -107,7 +124,8 @@ function pruefe(Gen, Gen2, liste) {
         if (trifft) add('HL14', h.nr, m.art + ' (' + m.laden + ', bis ' + (m.y1 - h.z).toFixed(2) + ' m) vor Fenster ' + a.r + ' ' + a.c.map(v => v.toFixed(1))); } }
     // HL15 (Fassung 6): kein Durchgang eines anderen Körpers mündet in einen Ladenraum
     for (const o of H.oeffnungen) { if (o.art !== 'durchgang' || Math.abs(o.y0 - h.z) > 0.3) continue; const k = kante(h, o.c[0], o.c[1]), n = innenN(h, k.i, o.c), q = [o.c[0] + n[0] * 0.4, o.c[1] + n[1] * 0.4], rr = raumBei(q[0], q[1]);
-      if (rr && rr.art === 'laden') add('HL15', h.nr, 'Durchgang ' + o.c.map(v => v.toFixed(1)) + ' in ' + rr.rolle + ' ' + (rr.laden || (rr.laeden || []).join('+'))); }
+      if (rr && rr.art === 'laden') { const grund = ausweg(h, o.c, Gen); if (grund) add('HL15', h.nr, 'Durchgang ' + o.c.map(v => v.toFixed(1)) + ' in ' + rr.rolle + ' ' + (rr.laden || (rr.laeden || []).join('+')) + ' – ' + grund);
+        else ausnahmen15.push(h.nr + ': ' + o.c.map(v => v.toFixed(1)) + ' (' + (rr.laden || '') + ')'); } }
     for (const lt of ladenTueren[h.nr] || []) {
       const id = lt.id, L = LD.find(l => l.id === id);
       if (!L) { add('HL1', h.nr, id + ' ohne Eintrag'); continue; }
@@ -197,7 +215,15 @@ function pruefe(Gen, Gen2, liste) {
             if (!sn.has(k2(p2[0], p2[1])) && frei(p2[0] * gs, p2[1] * gs)) { sn.add(k2(p2[0], p2[1])); Lq.push(p2); } }
           const offen = new Set(rest); while (Lq.length && offen.size) { const [i, j] = Lq.pop(); for (const r of offen) if (G.drin(r.poly, i * gs, j * gs)) { offen.delete(r); break; }
             for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a2 = i + di, b2 = j + dj, kk = k2(a2, b2); if (sn.has(kk)) continue; sn.add(kk); if (frei(a2 * gs, b2 * gs)) Lq.push([a2, b2]); } }
-          if (offen.size) add('HL16', h.nr, id + ' ' + offen.size + ' Räume der Halle ohne Weg'); } }
+          if (offen.size) add('HL16', h.nr, id + ' ' + offen.size + ' Räume der Halle ohne Weg');
+          // Fassung 8 (zweiter Prüfer Befund 5): Laden und Halle getrennt – entlang jeder Kante eines Ladenraums, hinter der ein Raum der Halle liegt, ist der Strahl auf 1,0 m
+          // (0,2 m diesseits → 0,2 m jenseits, Schritt 0,25 m) höchstens auf 2,25 m offen (ein Tor 2,0 m) – mehr heißt: offen zur Halle
+          let offenL = 0; const LR = verkauf.concat(lager);
+          for (const A of LR) for (let i = 0; i < A.poly.length; i++) { const a = A.poly[i], b = A.poly[(i + 1) % A.poly.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < 0.3) continue;
+            const d = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; let nn = [d[1], -d[0]]; const mm = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; if (G.drin(A.poly, mm[0] + nn[0] * 0.1, mm[1] + nn[1] * 0.1)) nn = [-nn[0], -nn[1]];
+            for (let t = 0.125; t < l; t += 0.25) { const pt = [a[0] + d[0] * t, a[1] + d[1] * t], q = [pt[0] + nn[0] * 0.2, pt[1] + nn[1] * 0.2], p0 = [pt[0] - nn[0] * 0.2, pt[1] - nn[1] * 0.2];
+              if (!rest.some(r => G.drin(r.poly, q[0], q[1]))) continue; if (Gen.strahl(h.nr, [p0[0], h.z + 1.0, p0[1]], [q[0], h.z + 1.0, q[1]])) offenL += 0.25; } }
+          if (offenL > 2.25 + 1e-6) add('HL16', h.nr, id + ' Laden zur Halle offen auf ' + offenL.toFixed(2) + ' m'); } }
       // HL7
       if (soll !== 'halle') { const fl = verkauf.concat(lager).reduce((s, r) => s + Math.abs(G.flaeche(r.poly)), 0);
         if (fl >= R.lagerAb) { const ok = lager.filter(r => Math.abs(G.flaeche(r.poly)) >= R.lagerMin && !LD.some(l2 => l2.tuer && G.drin(r.poly, l2.tuer.c[0] + 0, l2.tuer.c[1] + 0)));
@@ -214,7 +240,7 @@ const nLaeden = HS.reduce((s, h) => s + ladenTueren[h.nr].length, 0);
 console.log('HL0 Ladentüren der Karte ' + S.tueren.length + ', ohne Körper mit Raster ' + ohneKoerper + '; Läden an Körpern mit Raster ' + nLaeden + ' in ' + HS.length + ' Körpern');
 const regeln = ['HL1', 'HL2', 'HL3', 'HL4', 'HL5', 'HL6', 'HL7', 'HL8', 'HL9', 'HL10', 'HL11', 'HL12', 'HL13', 'HL14', 'HL15', 'HL16'];
 if (process.argv.includes('--gegenprobe')) {
-  const SOLLROT = { moebelweg: 'HL5', tresenzu: 'HL4', keinlager: 'HL7', tresentuer: 'HL6', vorlagegleich: 'HL2', ohneladen: 'HL1', ohnetische: 'HL10', regalgang: 'HL11', platztausch: 'HL12', treppennah: 'HL13', fenstervoll: 'HL14', tuerteilen: 'HL1', lagertuerzu: 'HL7', ohneflip: 'HL12', ohnezone2: 'HL7', zugladen: 'HL15', ohnelagerflut: 'HL7', ganzehalle: 'HL16' };
+  const SOLLROT = { moebelweg: 'HL5', tresenzu: 'HL4', keinlager: 'HL7', tresentuer: 'HL6', vorlagegleich: 'HL2', ohneladen: 'HL1', ohnetische: 'HL10', regalgang: 'HL11', platztausch: 'HL12', treppennah: 'HL13', fenstervoll: 'HL14', tuerteilen: 'HL1', lagertuerzu: 'HL7', ohneflip: 'HL12', ohnezone2: 'HL7', zugladen: 'HL15', ohnelagerflut: 'HL7', ganzehalle: 'HL16', hallenoffen: 'HL16' };
   const stich = HS.filter((_, i) => i % 8 === 0); const basis = pruefe(ladeGen(''), ladeGen(''), stich); const roteBasis = new Set(Object.values(basis.rot).flat().map(s => s.split(':')[0]));
   const gruen = stich.filter(h => !roteBasis.has(String(h.nr))); console.log('Gegenproben auf ' + gruen.length + ' grünen Körpern (Stichprobe ' + stich.length + ')');
   // treppennah: Läden mit einer Treppe im Laden sind selten (Stichprobe trifft sie kaum) – diese Gegenprobe läuft über alle grünen Körper mit einem Lauf im EG
@@ -233,7 +259,7 @@ if (process.argv.includes('--gegenprobe')) {
   const vorher15 = (() => { try { return new Set((fs.readFileSync(path.join(ROOT, 'art/karte3/h-innen/hl-vorher-lauf15.txt'), 'utf8').match(/^   (\d+): Durchgang/gm) || []).map(z => +z.trim().split(':')[0])); } catch (e) { return new Set(); } })();
   const mitZugang = gruenVon(HS14.filter(h => vorher15.has(h.nr))); console.log('zugladen auf ' + mitZugang.length + ' grünen Körpern (vor WH70 mit Durchgang in den Laden)');
   const mitHalle = gruenVon(HS.filter(h => h.art === 'halle' && ladenTueren[h.nr].some(q => VA[S.ladenArt[q.id]] !== 'halle' || S.ladenArt[q.id] === 'reifen'))); console.log('ganzehalle auf ' + mitHalle.length + ' grünen Hallen mit kleinem Laden');
-  const listeFuer = { treppennah: mitTreppeGruen, tuerteilen: mitGruppe, lagertuerzu: mitLagerWand, ohneflip: mitSchalter, ohnezone2: mitLagerWand, zugladen: mitZugang, ohnelagerflut: mitLagerWand, ganzehalle: mitHalle };
+  const listeFuer = { treppennah: mitTreppeGruen, tuerteilen: mitGruppe, lagertuerzu: mitLagerWand, ohneflip: mitSchalter, ohnezone2: mitLagerWand, zugladen: mitZugang, ohnelagerflut: mitLagerWand, ganzehalle: mitHalle, hallenoffen: mitHalle };
   let ok = 0; for (const [mut, r] of Object.entries(SOLLROT)) { const e = pruefe(ladeGen(mut), ladeGen(mut), listeFuer[mut] || gruen); const n = (e.rot[r] || []).length; console.log('GEGENPROBE ' + mut + ': ' + r + (n ? ' schlägt an (' + n + ')' : ' BLEIBT GRÜN') + ' – ' + ((e.rot[r] || [])[0] || '')); if (n) ok++; }
   console.log('Gegenproben ' + ok + ' von ' + Object.keys(SOLLROT).length + ' rot'); process.exit(ok === Object.keys(SOLLROT).length ? 0 : 1);
 }
@@ -244,4 +270,5 @@ for (const k of regeln) { const L = e.rot[k] || []; if (L.length) alle = false; 
 const z = e.zeiten, mit = z.reduce((s, v) => s + v, 0) / (z.length || 1), mx = Math.max(0, ...z);
 const zeitOk = mit <= R.zeitMittel && mx <= R.zeitMax; if (!zeitOk) alle = false;
 console.log('Zeit der Läden je Körper (Zusatz): Mittel ' + mit.toFixed(1) + ' ms, höchstens ' + mx.toFixed(0) + ' ms ' + (zeitOk ? 'grün' : 'ROT') + ' (höchstens bei ' + ((z.nr || [])[z.indexOf(mx)] || '-') + '; die fünf größten ' + z.map((v, i) => [v, (z.nr || [])[i]]).sort((a, b) => b[0] - a[0]).slice(0, 5).map(q => q[1] + ' ' + q[0].toFixed(0)).join(', ') + ')');
+console.log('HL15 Ausnahmen (Körper dahinter ohne jeden anderen Weg, Frage 13): ' + ausnahmen15.length + (ausnahmen15.length ? ' – ' + ausnahmen15.join(' | ') : ''));
 console.log(alle ? 'ALLES GRÜN' : 'NICHT GRÜN'); process.exit(alle ? 0 : 1);

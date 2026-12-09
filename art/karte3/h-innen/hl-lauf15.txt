@@ -5,7 +5,8 @@ HL3 grün
 HL4 grün
 HL5 grün
 HL6 grün
-HL7 grün
+HL7 ROT 1 Befunde an 1 Körpern
+   102292: L409 ohne Lager (64 m²)
 HL8 grün
 HL9 grün
 HL10 grün
@@ -15,5 +16,6 @@ HL13 grün
 HL14 grün
 HL15 grün
 HL16 grün
-Zeit der Läden je Körper (Zusatz): Mittel 12.7 ms, höchstens 70 ms grün (höchstens bei 107385; die fünf größten 107385 70, 103168 65, 101342 62, 107508 62, 106960 60)
-ALLES GRÜN
+Zeit der Läden je Körper (Zusatz): Mittel 12.2 ms, höchstens 129 ms grün (höchstens bei 103168; die fünf größten 103168 129, 101342 109, 107508 102, 107385 67, 107466 62)
+HL15 Ausnahmen (Körper dahinter ohne jeden anderen Weg, Frage 13): 2 – 101342: 1193.5,815.9 (L367) | 102292: 584.8,813.8 (L409)
+NICHT GRÜN

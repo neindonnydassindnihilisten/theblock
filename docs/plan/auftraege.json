@@ -41765,7 +41765,30 @@
      "text": "Kurzstand H, Wahlen, Lehren, Bauzettel nachgezogen; Sperre frei",
      "status": "offen"
     }
-   ]
+   ],
+   "gelesen": {
+    "docs/plan/strang-lauf.md": {
+     "zitat": "Prüfung ZUERST mit Ausgangswert und Gegenproben (ein absichtlich falscher Kern muss rot werden)",
+     "regel": "HL15/HL16/HZ1 vor dem Bau, Ausgangswerte gesichert, Gegenproben zugladen/ohnelagerflut/ganzehalle/hallenoffen"
+    },
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "Kein Lauf wartet auf eine Antwort. Wo eine Entscheidung fehlt, gilt bis zur Antwort:",
+     "regel": "Fragen 11 und 12 nach Vorschlag gebaut, als WH70/WH72 kippbar vermerkt (Abschnitt 4b und Strang H, H2)"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Befunde des zweiten Prüfers als Fehler behandelt (Befund 1 behoben, Prüflücken geschlossen)"
+    }
+   },
+   "nicht_gelesen": "bauzettel-innen-ab.md, architektur.md, bauzettel-raster.md in diesem Lauf nicht neu gelesen (keine Änderung an Raster, Fassade oder Innen-A/B; nur Erzeuger und Ladenmodul)",
+   "vorab": {
+    "f1": "soll.json (4 103 Körper, 653 ohne eigene Tür), wirtschaft.json (Ladenarten wie D.k3w); 104 Durchgänge im EG von Ladenkörpern, 89 davon in Ladenräume; Hallen: art halle im Soll, 3 kleine Läden darin.",
+    "f2": "Annahmen im Bauzettel H2 Teil 5 (4 Punkte, an Code und Daten geprüft).",
+    "f3": "Ursache 102292: WH7 wählte den Nachbarn mit Tür ohne zu fragen, ob dort ein Laden ist; Ursache Hallen: der Laden nahm die ganze Einheit; 107062: zwei verschiedene Weg-Proben (LH36).",
+    "f4": "Ausgangswerte hl-vorher-lauf15.txt (HL15 89), hl16-vorher-lauf15.txt, hz-vorher-lauf15.txt (27 neu eingesperrt, nach dem zweiten Prüfer); k3-innen-gleich alle Körper, Raum-Prüfung der Geänderten alt gegen neu.",
+    "f5": "Sprungpunkte „Test: Kneipe in der Halle“ und „Test: Laden ohne Durchgang“ (nur mit MH_H2); Projektinhaber sieht sie in der nächsten Fassung mit MH_H2.",
+    "f6": "Kleinster Schritt: nur Zugänge in Läden und drei Hallen; nicht angefasst: Karte, Generator, welt_motor.html, fahren.js, Bilder, Prüfgrenzen."
+   }
   }
  ]
 }

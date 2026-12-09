@@ -1,9 +1,9 @@
 {
  "status": "läuft",
  "start": "2026-12-09 20:49",
- "herzschlag": "2026-12-09 21:31",
+ "herzschlag": "2026-12-09 21:55",
  "strang": "H",
  "auftrag": "2026-12-09-2049-h2a",
- "paket": "H2a Rest Teil 5 (Lauf 15): Frage 12 und 11 gebaut, k3-laeden-innen ALLES GRÜN, Gegenproben 18/18; Welttest auf der Probe läuft",
+ "paket": "H2a Rest Teil 5 (Lauf 15): zweiter Prüfer eingearbeitet (WH73 Ausweg, HZ1, HL15-Ausnahme, HL16 Trennung, HLW6 Lauf); offen HL7 102292 (Frage 13)",
  "notiz": "Lauf H 14 (2026-12-09 19:49–20:17): H2a Rest Teil 4 – Schalter mit getauschten Seiten (WH68), Lager am ummauerten Treppenhaus (WH69): HL3, HL12, 107397 grün; nur 4 Körper anders (Vergleich aller 4103); offen HL7 102292 (Frage 12) und Zeit (alt und neu rot im selben Container, Hafenhallen); nicht in der Hauptfassung"
 }

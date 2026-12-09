@@ -33,7 +33,7 @@
     S.haeuser.push({ nr: K.nr, haus: K.haus || null, art: K.art, geschosse: K.geschosse, eg: r3(K.eg), og: r3(K.og), z: h.z, u: h.u, hoehe: h.h, p: h.p.map(q => [r3(q[0]), r3(q[1])]),
       tuer: K.tuer || null, laeden: (K.laeden || []).map(l => Object.assign({}, l)),
       waende: K.waende.map(W => ({ i: W.i, laenge: r3(W.laenge), art: W.art, og: W.og, achsen: W.achsen.map(a => ({ c: [r3(a.c[0]), r3(a.c[1])], b: r3(a.b), r: a.r, key: a.key, so: r3(a.so || 0), ge: r3(a.ge || 0), tb: r3(a.tb || 0), st: r3(a.st || 0) })) })) }); }
-  const gen = K3.InnenGen.erstelle(S), SI = {}; for (const s of S.haeuser) { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const q of s.p) { a = Math.min(a, q[0]); b = Math.min(b, q[1]); c = Math.max(c, q[0]); d = Math.max(d, q[1]); } s.bb = [a, b, c, d]; SI[s.nr] = s; }
+  const gen = K3.InnenGen.erstelle(S, MODUS === 'hallenoffen' ? 'hallenoffen' : ''), SI = {};   /* MH-H H2a Lauf H 15: Gegenprobe HLW6 (?hausinnen=hallenoffen) */ for (const s of S.haeuser) { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const q of s.p) { a = Math.min(a, q[0]); b = Math.min(b, q[1]); c = Math.max(c, q[0]); d = Math.max(d, q[1]); } s.bb = [a, b, c, d]; SI[s.nr] = s; }
   // ---------- Geometrie ----------
   function imPolyH(x, z, P) { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
   function abstS(x, z, A, B) { const dx = B[0] - A[0], dz = B[1] - A[1], l = dx * dx + dz * dz || 1; let t = ((x - A[0]) * dx + (z - A[1]) * dz) / l; t = Math.max(0, Math.min(1, t)); return Math.hypot(A[0] + dx * t - x, A[1] + dz * t - z); }
