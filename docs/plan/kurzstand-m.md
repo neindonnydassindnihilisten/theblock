@@ -1,6 +1,11 @@
-# Kurzstand Strang M (Stand 09.12.2026, 12:3x – U2 fertig)
+# Kurzstand Strang M (Stand 09.12.2026, 14:0x – U3a fertig)
 
 ## Stand
+- **U3a fertig** (Lauf M 09.12., 13:18–14:0x, Auftrag 2026-12-09-1318-u3a, Bauzettel `bauzettel-karte-mh.md`): Stadtplan und Minikarte nach den Entscheidungen 09.12., 00:36/00:37. **U3 geteilt:** U3a Karte (fertig), **U3b Inventar/Beutel (Taste I, Reiter Währung = Portemonnaie) und Telefon**, **U3c Statistikseite im Pausenmenü**.
+  - Kern `src/k3/karte.js` (`K3.Karte3`, ohne Seite): 8 Gruppen, Emailleschild je Art (Kürzel eindeutig), Filter (JSON), Hinweis mit Erklärung = `A.ziele` der Aktionsschicht mit der Figur am Ort (danach zurück), Blinkphase, Beschriftung je Zoom, Ping (60 s, ersetzen, löschen), Lage auf der Minikarte (innen/Randpfeil).
+  - Haken MH-M U3 in der Karte vom 03.12. (`spiel_ui.js`): alle Orte als Schilder, Treffer = Schildfläche, Filter je Gruppe gemerkt (`theblock-karte-filter`), Hinweis „Hier: …“, Position blinkt (Takt 250 ms), Straßen ab 0,45, Ping per Rechtsklick nur auf Stadtplan und Minikarte, Taste aus der Belegung (Kopfzeile, Minikarte). Ohne Kern (Bau ohne MH_M) wie am 03.12.
+  - `menue_frueh.js`: bei offenem Stadtplan erreicht die rechte Maustaste die Kampfprobe nicht (Befund 12). `welt3.py`: karte.js vor spiel_ui.js, Sprungpunkt „Test: Karte – Stadtplan und Ping“.
+  - Hauptfassung sha1 **8601a731c223** (MH_M=1 MH_H=1, H2a bleibt per Schalter draußen) als AKTUELL_2026-12-09 im Projekt; U2-Stand umbenannt in `2026-12-09-1224_hauptspiel-raster-stadt-u2.html`; README nachgezogen.
 - **U2 fertig** (Lauf M 09.12., 11:18–12:3x, Auftrag 2026-12-09-1119-u2, Bauzettel `bauzettel-anzeige-mh.md`): Anzeige (HUD) und Meldungen.
   - Kern `src/k3/anzeige.js` (`K3.Anzeige3`, ohne Seite): `lies(T)` aus Geld, Leben, Polizei, Schuss/Wurf/Nahkampf, Uhr; `schritt(t, s)` liefert das Bild; `blick`, `melde`; Zustand als JSON.
   - Schicht `tools/karte3/anzeige_schicht.js` (nach allen anderen): Geld nur 4 s nach jeder Änderung des Bargelds (oben rechts, Stand und Änderung); **I** Blick ins Portemonnaie (Bargeld, davon schwarz); **Z** (deutsche Tastatur: Y) Blick aufs Handgelenk (Digitaluhr, Wochentag) – halten oder tippen 2,5 s; Fahndung nur bei Stufe ≥ 1 (Lampen, Meldung bei Erhöhung und Ende); Leben unter dem Höchstwert oder 4 s nach Änderung; Waffe in der Hand; Wagen im Auto; Meldungsreihe (3, ×n). Kleine Hilfe oben links mit den belegten Tasten.
@@ -19,6 +24,13 @@
   - Datei startet im Hauptmenü (Welt steht); Esc = Pause; Speichern nur nach den Regeln von A11 (eigene Wohnung); Laden in der frischen Welt direkt, sonst Neuladen (`#menue-laden=<nr>`, `#menue-neu`).
   - Unter Automatisierung ist das Menü aus, außer `?menue=1` (W-U1-1) – die alten Welttests laufen unverändert.
   - Hauptfassung neu gebaut mit `MH_M=1 MH_H=1` (sha1 0593f6da03b0), Ladetest ok.
+
+## Gemessen (U3a)
+- Node `node --max-old-space-size=6000 test/k3-karte.cjs` (KA1–KA8, echte Welt aus D der Hauptfassung): Ausgangswert ohne Kern **0 von 8** (`art/karte3/karte-ausgangswert.txt`), jetzt **8 von 8** (`karte-lauf.txt`); Gegenproben `test/k3-karte-mutationen.cjs` **17 von 17**, Vergleichslauf grün (`karte-gegenproben.txt`).
+- Welttest `test/k3-karte-welt.cjs` (KW0–KW7, rund 6 min mit Ping-Ablauf, `?menue=1`): Ausgangswert auf der Hauptfassung vor U3a (1f8e694f540e) **0 von 8** (`karte-welt-ausgangswert.txt`); jetzt **8 von 8** (`karte-welt.txt`); Welt-Gegenproben kreis, erklaerung, blink, strassen, pingwelt, filter, taste **7 von 7** rot wie erwartet (`karte-welt-gegenproben.txt`). Bilder `art/karte3/karte-welt/`.
+- Alter Karten-Test `test/k3-spiel-ui-welt.cjs` (03.12.) auf der neuen Fassung: UI0–UI7 ok (Befund 14 nicht eingetreten). Ladetest ok (`karte-ladetest.txt`).
+- Zweiter Prüfer: 14 Befunde, eingearbeitet (Bauzettel); offen: Filter auf der Minikarte nicht eigens gemessen; „nicht in der Welt“ ohne Messung der 3D-Szene (der Ping hat keinen Weg dorthin); Linksklick im Kampfgelände schießt bei offenem Stadtplan (alt seit 03.12.). Lehren LM27–LM29.
+- fal-Bilder U3a: 0 von 5.
 
 ## Gemessen (U2)
 - Node `node --max-old-space-size=6000 test/k3-anzeige.cjs` (AZ1–AZ9, rund 2 s, AZ9 mit echter Welt aus D der Hauptfassung: Kauf am Kiosk über die Aktionsschicht, Schaden über `L`, Fahndung über `P.meldung`): Ausgangswert ohne Kern 0 von 9 (`art/karte3/anzeige-ausgangswert.txt`), jetzt **9 von 9**; Gegenproben `test/k3-anzeige-mutationen.cjs` **20 von 20**, Vergleichslauf leer (LM25). Menü-Kern nach der Grundbelegung: MN **7 von 7**, Gegenproben 21 von 21.
@@ -67,6 +79,7 @@
 - Tests schreiben Ausgaben ins Projekt (`art/karte3/*probelauf*.json`, Bilder in `art/karte3/innen/`): vor dem Commit `git checkout -- art/karte3/` für alles, was nicht zum Paket gehört.
 
 ## Fragen an den Projektinhaber
+000000. (U3a) Stadtplan so lassen? Alle Läden als Emailleschilder in 8 Farbgruppen, Filter je Gruppe, Ping per Rechtsklick 60 s (W-U3a-1…7). In der Grundansicht stehen alle 357 Straßennamen – viele heißen „<Viertel>, Nebenstraße N“, das wirkt voll (Bild `art/karte3/karte-welt/karte-welt-plan.jpg`): Nebenstraßen erst beim Hineinzoomen? Schilder als gezeichnete Bilder (fal, bis 5)?
 00000. (U2) Anzeige so lassen? Geld nur kurz bei Änderung, I = Portemonnaie, Z/Y = Blick aufs Handgelenk, kleine Hilfe oben links mit den Tasten (W-U2-1…7). Uhr und Börse als gezeichnete Bilder (fal, bis 5), und soll die Figur dabei den Arm heben?
 0000. (U1b) Betragsmenü so lassen (Enter führt aus, Start 100 DM bzw. „alles“, Waschen/Bestechen fest, kein Eintippen; W-U1b-1…3)?
 000. (U1) Start im Hauptmenü, Esc = Pause, Speichern nur in der eigenen Wohnung (bis das Kesselhaus kommt), 4 ladbare Seiten, alle Reste am Rand (W-U1-1…9) – so lassen? Aussehen nur als Platzhalter (Papier, keine Bilder) – sollen Bilder kommen (fal, bis 5)?
@@ -76,12 +89,14 @@
 3. **Beantwortet 09.12., 09:41: Ja** – Testzahlen an die Daten von D aus den Daten zählen (Vorschlag 6.6)?
 
 ## Sprungpunkte
+- U3a: „Test: Karte – Stadtplan und Ping“ (Neu zum Testen).
 - U2: „Test: Anzeige – Geld, Uhr und Portemonnaie“, „Test: Anzeige – Waffe und Fahndung“ (Neu zum Testen).
 - U1b: „Test: Aktion – Betrag am Geldautomaten“ (Neu zum Testen).
 - U1: „Test: Menü – Pause und Einstellungen“, „Test: Menü – Speichern als Seite“ (Neu zum Testen). Das Hauptmenü erscheint beim Öffnen der Datei.
 - M1c: „Test: Aktion – Kiosk / Geldautomat / Telefonzelle / Bushalt / Waffenhändler / Imbiss“.
 
 ## Abnahme
+- `TZ=Europe/Berlin python3 tools/abnahme.py 2026-12-09-1318-u3a` (13:58): Anforderungen 1–3 erfüllt. Rot nur Daueranforderungen: Quellen-Check aller Systeme („verkehr“, fremd); Übergabe-Pfad AKTUELL_2026-12-07 und „Aufträge von heute in uebergabe.md“ (gemeinsame Übergabe, bekannt). Quellen „menue“ nach Lesen der H-Änderung an mechaniken-plan.md (H1d, Hinweis „Dinge erkennbar“) abgeglichen.
 - `TZ=Europe/Berlin python3 tools/abnahme.py 2026-12-09-1119-u2` (12:1x): Anforderungen 1–3 erfüllt. Rot nur fremde Daueranforderungen (Quellen-Check „verkehr“; Übergabe-Pfad AKTUELL_2026-12-07; Start und Lesenachweis des laufenden H-Auftrags H2 – `start.json` danach auf den Stempel von H zurückgesetzt).
 - `TZ=Europe/Berlin python3 tools/abnahme.py 2026-12-09-1019-u1b` (11:12): Anforderungen 1–3 erfüllt. Rot nur fremde Daueranforderungen (Quellen-Check „verkehr“: `erfahrungen.md` seit Abgleich geändert; Übergabe-Pfad AKTUELL_2026-12-07; Start und Lesenachweis des laufenden Auftrags H1b).
 - U1b: Hauptfassung sha1 0886a10a4b9c (F1, P, M1, U1, H1c, U1b) als AKTUELL_2026-12-09 im Projekt, H1c-Stand umbenannt in `2026-12-09-1040_hauptspiel-raster-stadt-h1c.html`, README nachgezogen.
@@ -90,5 +105,6 @@
 - Hauptfassung sha1 0593f6da03b0 im Projekt als AKTUELL_2026-12-09 (M1-Stand umbenannt in `2026-12-09-0757_hauptspiel-raster-stadt-m1.html`), README nachgezogen.
 
 ## Nächstes Paket
-- **U3** (Stadtplan mit festen Straßen-/Viertelnamen als Platzhalter, Minikarte, Ping nur Karte/Radar, Telefon, Inventar/Beutel auf Taste I mit Reiter Währung = Portemonnaie, Statistikseite im Pausenmenü), dann K1–K4.
-- Bau in einen eigenen, leeren Ordner – der Bau leert ihn (LM20). Bau der Hauptfassung (rund 45 s): `env MH_M=1 MH_H=1 SPIEL=1 SPIEL_KIT=1 SPIEL_BILDER=stadt SPIEL_RASTER=stadt SPIEL_BODEN=stadt GAMEDESIGN=1 AUSBAU_A=1 AUSBAU_B=1 AUSBAU_C=1 AUSBAU_D=1 INNEN=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json <ordner> --aus <datei>`.
+- **U3b** Inventar/Beutel (Taste I mit Reitern Waffen, Währung = Portemonnaie aus U2, Sammlung, Stand; `erfahrungen.md` 15 „Klick rüstet aus“; Kern inventar.js) und Telefon/Telefonzelle (telefon.js, Aktionsschicht); dann **U3c** Statistikseite im Pausenmenü (Ruf, Besitz, Sammelsachen, Taten); dann K1–K4.
+- Hinweis von H (09.12., 13:39, `befund-dinge-tueren.md`): Dinge (Tonne, Container, Automat) sind einfarbige Kästen – Darstellung gehört zu Strang M (U oder M10); als Reserve notiert.
+- Bau in einen eigenen, leeren Ordner – der Bau leert ihn (LM20). Bau der Hauptfassung (rund 50 s): `env MH_M=1 MH_H=1 SPIEL=1 SPIEL_KIT=1 SPIEL_BILDER=stadt SPIEL_RASTER=stadt SPIEL_BODEN=stadt GAMEDESIGN=1 AUSBAU_A=1 AUSBAU_B=1 AUSBAU_C=1 AUSBAU_D=1 INNEN=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json <ordner> --aus <datei>`.

@@ -1,0 +1,25 @@
+=== Welttest Karte (test/k3-karte-welt.cjs) · probe-m.html · 2026-12-09T12:41:41.868Z ===
+Schichten: {"spiel":true,"ui":true,"akt":true,"karte":true}
+KW1 Symbole im Bild: 406, Arten 56: baumarkt,autohaendler,getraenkemarkt,tankstelle,fischhalle,waffen,club,gaststaette_schale,fitness,schrottplatz,supermarkt,currywurst,kiosk,bank,spielhalle,wettbuero,amt,videothek,klamotten,baeckerei
+KW1 Orte im Bild: Soll 406, gezeichnet 406
+KW1 Schilder: 6 freistehende Symbole an den Bildpunkten geprüft
+KW2 Hinweis über Kiosk Schnapsidee: „Kiosk Schnapsidee · Kiosk · 547 m / Hier: Laden überfallen · Schutzgeld fordern · Betrieb kaufen · Stelle annehmen · Kurier-Runde annehmen · Pfandflaschen abgeben · … (2 mehr)“ · Soll 8: Laden überfallen · Schutzgeld fordern · Betrieb kaufen · Stelle annehmen · Kurier-Runde annehmen · Pfandflaschen abgeben · Tonne oder Container durchwühlen · Zigaretten kaufen
+KW2 Hinweis über Deutsch & Blank: „Deutsch & Blank · Bank · 369 m / Hier: Geld abheben · Stelle annehmen · Tonne oder Container durchwühlen“ · Soll 3: Geld abheben · Stelle annehmen · Tonne oder Container durchwühlen
+KW3 Blinken: 2 von 16 Proben in Figurfarbe
+KW4 Straßen im Bild: Soll 152, gezeichnet 211
+KW5 Ping: {"w":[1271.6666666666667,1725],"ping":{"x":1271.6666666666667,"y":1725,"rest_s":58.03769999999996,"spieler":"ich","farbe":"#2f7fd0"},"farbe":"#2f7fd0","rechts":0}
+KW5 Minikarte: {"innen":true,"sx":72.25039097658963,"sy":36.08947835830257,"winkel":0.46325204915092516} Bildpunkt [47,127,208]
+KW5 Randpfeil: {"innen":false,"sx":-105.02983206895726,"sy":38.89388609494603,"winkel":2.786937671061246} Bildpunkt [47,127,208]
+KW5 nach Ablauf: null [141,122,100]
+KW6 Filter: ok, danach 0 Einkauf-Symbole; nach Neuladen (spiel) {"haken":false,"n":0}
+KW7 Umbelegung: warte_taste → {"KeyM":"KeyJ"} · Minikarte „J: Karte“ · M öffnet false · J öffnet true · Kopf „Stadtplan · Mausrad zoomen · ziehen verschieben · Klick setzt das Ziel · Rechtsk“
+  ✓ KW0
+  ✓ KW1
+  ✓ KW2
+  ✓ KW3
+  ✓ KW4
+  ✓ KW5
+  ✓ KW6
+  ✓ KW7
+ERGEBNIS: 8 von 8 Prüfungen grün
+EXIT 0
