@@ -258,8 +258,12 @@ if (lauf('A2') || lauf('A3')) {
     // im Fahrzeug, drinnen: nur die Handlungen dieser Lage werden angeboten
     if (e.ok && ['bus_einsteigen', 'tram_einsteigen', 'taxi_einsteigen', 'untertauchen'].includes(x.id)) {
       const lage = { bus_einsteigen: ['fahrt_bus'], tram_einsteigen: ['fahrt_tram'], taxi_einsteigen: ['fahrt_taxi'], untertauchen: ['drin'] }[x.id];
-      const fremd = w.A.angebote().filter(a => { const y = w.A.je.get(a.h); return !lage.includes(y.wo) && y.wo !== 'ueberall' && !(x.id === 'untertauchen' && y.drin_ok); });
-      pruef(A2, !fremd.length, x.id + ': danach angeboten ' + (fremd.length ? 'auch ' + fremd.map(a => a.h).join(',') : 'nur ' + lage));
+      // alle Handlungen einzeln fragen, nicht nur die ersten 12 der Liste (Befund 09.12., 04:00: Gegenproben „Fahrt/drinnen übersehen“ blieben grün)
+      const fremd = () => AK3.HANDLUNGEN.filter(y => y.tue && !lage.includes(y.wo) && y.wo !== 'ueberall' && !(x.id === 'untertauchen' && y.drin_ok) && w.A.ziele(w.A.je.get(y.id)).length).map(y => y.id);
+      const f1 = fremd(); pruef(A2, !f1.length, x.id + ': danach angeboten ' + (f1.length ? 'auch ' + f1.join(',') : 'nur ' + lage));
+      // dieselbe Lage, die Figur aber an einem Laden (nur die Stelle verschoben, die Lage bleibt): Orte draußen dürfen trotzdem nicht erscheinen
+      const sx = w.W.spieler.x, sy = w.W.spieler.y, Lo = w.A.orte('laden').find(o => AK3.HANDLUNGEN.some(y => y.tue && y.wo === 'laden' && (!y.filter || y.filter(o, w.T, w.D)))); setz(w.W, Lo.pk[0][0], Lo.pk[0][1]);
+      const f2 = fremd(); pruef(A2, !f2.length, x.id + ': am Laden ' + Lo.id + ' angeboten ' + (f2.length ? 'auch ' + f2.join(',') : 'nur ' + lage)); setz(w.W, sx, sy);
     }
     // Gegenlage: weit weg von jedem Ort (Ort-Handlungen) bzw. ohne Bedingung → darf nicht gelingen
     if (x.wo === 'ueberall' && !F.frei) {
@@ -300,6 +304,8 @@ if (lauf('A4')) {
       hin(p[0] + ux * (r - 0.05), p[1] + uy * (r - 0.05));
       const Z = w.A.ziele(x).map(z => z.id);
       if (!Z.includes(o.id)) { pruef(P, false, x.id + ' ' + o.id + ': am Rand innen nicht angeboten'); continue; }
+      // und in der sichtbaren Liste (höchstens liste_max): verdrängt nur von anderen Orts- oder Lage-Handlungen, nie von „überall“
+      { const L = w.A.angebote(); if (!L.some(a => a.h === x.id) && !(L.length >= w.A.R.liste_max && L.every(a => a.rang < 2))) pruef(P, false, x.id + ' ' + o.id + ': im Radius, aber nicht in der Liste (' + L.map(a => a.h).join(',') + ')'); }
       const roh = x.tue(w.T, o.id, x.id in ARG0 ? ARG0[x.id] : (v0 && typeof v0 === 'object' ? v0.arg : undefined)); const e = AK3.form(roh);
       // gelungen: der Zustand hat sich geändert (drinnen, gekauft …) – für den Außen-Fall und den nächsten Ort eine frische Welt in derselben Lage
       if (e.ok) { w = welt(); if ((wagen || !orte(w).length) && FALL[x.id]) v0 = FALL[x.id].vor(w); }
