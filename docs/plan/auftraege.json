@@ -38142,6 +38142,79 @@
     "f5": "Kein Bild: M0 ändert nichts am Spiel; der Ladetest zeigt die Datei unverändert.",
     "f6": "Kleinster Schritt: Liste mit Ergebnis (pruefstand-m0.md). Nicht angefasst: Kerne, Karte, fahren.js, welt_motor.html, Hauptspieldatei."
    }
+  },
+  {
+   "id": "2026-12-09-0218-m1",
+   "zeit": "2026-12-09 02:18",
+   "eingetragen": "2026-12-09 02:20",
+   "wortlaut": "Geplanter Lauf Strang M (strang-lauf.md 6b): M0 macht der H-Lauf, also M1 Aktionsschicht aus dem Gamedesign.",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "aktionen",
+   "deutung": "Paket M1 laut mechaniken-plan.md Abschnitt 4: Liste aller Handlungen aus den Entscheidungen 25.11./27.11. (Quelle, wo, Bedingung, Kern, Ereignis, Folge), dann src/k3/aktionen.js, das sie in der Welt anbietet und die Kerne direkt aufruft. Geteilt: M1a Liste, Prüfung, Kern für die Kerne der Gesamtwelt; M1b Kampf/Leben/Crews/Inventar; M1c Einbau in die Hauptfassung mit Taste und Sprungpunkten.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Liste aller Handlungen mit Quelle, Ort, Bedingung, Kern, Ereignis, Folge; Lücken der Kerne als Lücke",
+     "status": "offen",
+     "fehlt": "in Arbeit"
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst mit Ausgangswert und Gegenproben",
+     "status": "offen",
+     "fehlt": "in Arbeit"
+    },
+    {
+     "nr": 3,
+     "text": "Kern src/k3/aktionen.js mit Node-Test auf den Daten der Hauptfassung",
+     "status": "offen",
+     "fehlt": "in Arbeit"
+    },
+    {
+     "nr": 4,
+     "text": "Einbau in die Hauptfassung, Sprungpunkte, Ladetest, zweiter Prüfer",
+     "status": "offen",
+     "fehlt": "M1c"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "jede Handlung der Liste ist in der Welt ausführbar und prüfbar; fehlt einem Kern etwas dafür, steht es als Lücke in der Liste (nicht als Knopf)",
+     "regel": "Liste zuerst; Kern ruft die Kerne direkt; Lücken nur als Zeile, kein Notbehelf."
+    },
+    "docs/plan/geplant-nicht-im-plan.md": {
+     "zitat": "Der Mechaniken-Plan vom 08.12. wurde nur aus den Berichten (Gamedesign, Ausbau, Bestandsaufnahme) gebaut",
+     "regel": "Liste nennt auch die frühen Entscheidungen (Sonderläden, Einbruch) als Zeile mit späterem Paket."
+    },
+    "docs/plan/gamedesign-1125.md": {
+     "zitat": "Ansprechen / Bedrohen / Geld her / Bestechen am nächsten Läufer bis 3 m",
+     "regel": "Abstände und Bedingungen der Handlungen aus den Wahlen der Kerne übernehmen, nicht neu erfinden."
+    },
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Jobs: Fahrjobs (selbst Taxi fahren, Kurier), Anstellung bei Läden und Betrieben, Kleinkram von der Straße, Lieferfahrer",
+     "regel": "Handlungen der Ausbau-Entscheidungen in die Liste; Jobs am Steuer als Lücke (R1)."
+    },
+    "docs/plan/strang-lauf.md": {
+     "zitat": "Lieber eins fertig und geprüft als zwei halb; zu groß → teilen (a, b, c)",
+     "regel": "M1 geteilt in M1a/M1b/M1c."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Zweiter Prüfer bekommt Liste und Kern, Befunde werden behoben."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Objekt D der Hauptfassung (k3w.laeden mit tuer, k3p.telefone, k3oe Halte, k3g Automaten/Verstecke, k3im, k3tf …); Orte werden aus diesen Feldern gelesen, nicht aus Namen.",
+    "f2": "Annahme: jede Handlung hat eine Kern-Methode, die selbst Abstand und Bedingung prüft (z. B. betriebe.ueberfall(id) mit _nah) – je Handlung im Node-Test nachgewiesen; wo nicht, Zeile als Lücke.",
+    "f3": "Ursache: die Spielschicht drückt Entwickler-Knöpfe (spiel.js AN-Tabelle); die Aktionsschicht ersetzt das durch direkte Kernaufrufe.",
+    "f4": "Prüfung test/k3-aktionen.cjs vor dem Kern: Ausgangswert (Kern fehlt → rot), je Handlung Aufruf an echtem Ort, Ereignis, Folge; Gegenproben als Mutationen.",
+    "f5": "M1c: Sprungpunkte „Test: Aktion – …“; im Bild erscheint der Hinweis „[E] …“ am Ort.",
+    "f6": "M1a ohne Spieldatei; Kerne, Motor, fahren.js, Karte unverändert."
+   }
   }
  ]
 }
