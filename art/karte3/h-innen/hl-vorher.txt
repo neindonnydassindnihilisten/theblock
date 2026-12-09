@@ -1,0 +1,25 @@
+HL0 Ladentüren der Karte 443, ohne Körper mit Raster 0; Läden an Körpern mit Raster 448 in 439 Körpern
+HL1 ROT 448 Befunde an 439 Körpern
+   100433: L342 ohne Eintrag
+   100449: L341 ohne Eintrag
+   100461: L007 ohne Eintrag
+   100469: L339 ohne Eintrag
+   100471: L338 ohne Eintrag
+   100473: L340 ohne Eintrag
+HL2 grün
+HL3 grün
+HL4 grün
+HL5 grün
+HL6 grün
+HL7 grün
+HL8 ROT 362 Befunde an 362 Körpern
+   100449: Schaufenster klein/hoch b 2.342/2.742 y0 1.21
+   100461: Schaufenster klein/hoch b 2.97/3.37 y0 1.21
+   100469: Schaufenster klein/hoch b 2.642/3.042 y0 1.03
+   100471: Schaufenster klein/hoch b 2.572/2.972 y0 1.21
+   100473: Schaufenster klein/hoch b 2.753/3.153 y0 1.21
+   100484: Schaufenster klein/hoch b 2.562/2.962 y0 2.36
+HL9 grün
+Zeit je Ladenkörper: Mittel 13.5 ms, höchstens 345 ms ROT
+NICHT GRÜN
+rc=1

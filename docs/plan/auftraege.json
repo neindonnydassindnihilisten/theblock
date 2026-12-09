@@ -39872,6 +39872,39 @@
    "system": "menue",
    "deutung": "Neuer Kern src/k3/anzeige.js (ohne Seite): entscheidet, was die Anzeige zeigt – Geld nur kurz bei Änderung von Bargeld und beim Blick ins Portemonnaie (Taste I), Uhr nur beim Blick aufs Handgelenk (Taste X), Fahndung nur bei Fahndung, Leben bei Verletzung oder Änderung, Waffe in der Hand, Wagen im Auto; Meldungen als Reihe (höchstens 3, gleiche zusammengefasst). Schicht tools/karte3/anzeige_schicht.js zeichnet; spiel.js nur markierte Haken (Leiste, Handy, Waffe aus, melde weiter). Aktionsanzeige und Fußzeilen nennen die belegte Taste (Befund U1b offen). Kein Bild, keine Namen.",
    "anforderungen": []
+  },
+  {
+   "id": "2026-12-09-1149-h2",
+   "zeit": "2026-12-09 11:48",
+   "eingetragen": "2026-12-09 11:5x",
+   "wortlaut": "Geplanter Lauf Strang H (strang-lauf.md 6b): H2 Ladenräume je Ladenart, nahtlos (Schaufenster als große Öffnung, Tresen, Lager, Hinterzimmer); „richtige Stores“ (Verkäufer hinter der Theke, Waren an der Wand, mit der Hand zeigen, Zettel mit Bild, Werten, Kaufen). Woran fertig: alle Läden mit Tür begehbar.",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "haeuser-innen",
+   "deutung": "Zu groß für einen Lauf, darum geteilt (strang-lauf.md 6b): H2a (dieser Lauf) = Ladenräume im Erdgeschoss je Ladenart im Erzeuger innen_gen.js: Verkaufsraum hinter der Ladentür, Tresen als Körper (Kollision, Deckung halb), Lager/Hinterzimmer mit Tür, Schaufenster bleiben große Öffnungen; Vorlagen je Gruppe der Ladenart aus laeden.json (Theke, Gastraum, Schalter, Bedienplatz, Werkstatt/Halle). Prüfung zuerst: jede Ladentür führt in einen Verkaufsraum, Tresen erreichbar und hinter ihm Platz (Verkäuferseite), Hinterzimmer erreichbar, Tresen versperrt keine Tür und kein Schaufenster. H2b (nächster Lauf) = richtige Stores mit der Aktionsschicht M1 (Verkäufer, Waren an der Wand, Zettel, Kaufen). Keine Karten-/Generatoränderung, keine Namen, keine fal-Bilder.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung H2 (HL-Regeln in test/k3-haeuser-innen.cjs bzw. eigener Datei) vor dem Bau geschrieben, Ausgangswert rot, Gegenproben rot",
+     "status": "offen",
+     "pruefung": []
+    },
+    {
+     "nr": 2,
+     "text": "Erzeuger baut Ladenräume je Ladenart, Prüfung über alle Läden grün (alle Körper gegen den alten Erzeuger im selben Lauf, LH13)",
+     "status": "offen",
+     "pruefung": []
+    },
+    {
+     "nr": 3,
+     "text": "Einbau in der Schicht (Tresen als Körper sichtbar und fest), Weltprüfung, Sprungpunkt, zweiter Prüfer, Kurzstand",
+     "status": "offen",
+     "pruefung": []
+    }
+   ]
   }
  ]
 }
