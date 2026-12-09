@@ -2133,12 +2133,12 @@ if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
 # MH-M U2 Anfang (Strang M, Auftrag 2026-12-09-1119-u2, Bauzettel docs/plan/bauzettel-anzeige-mh.md): Sprungpunkte „Test: Anzeige – …“ am Kiosk und am Waffenhändler der Aktionsschicht
 if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
     _az = []
-    for _vor, _n, _soll in (('Test: Aktion – Kiosk', 'Geld, Uhr und Portemonnaie', 'Keine Daueranzeige von Geld und Uhr (Entscheidungen 25.11. und 09.12., 00:35). Hier etwas kaufen (L oder E): der Betrag blendet oben rechts 4 s ein (Stand und Änderung). Taste I: Blick ins Portemonnaie (Bargeld, davon schwarz). Taste X: Blick aufs Handgelenk (Uhrzeit und Wochentag). Halten = bleibt, Tippen = 2,5 s. Meldungen oben in der Mitte (höchstens 3, gleiche mit ×2). Leben: Entwickler-Fenster U → Leben-Probe „Schlag mit der Faust (8)“ – der Balken bleibt, bis man geheilt ist.'),
+    for _vor, _n, _soll in (('Test: Aktion – Kiosk', 'Geld, Uhr und Portemonnaie', 'Keine Daueranzeige von Geld und Uhr (Entscheidungen 25.11. und 09.12., 00:35). Hier etwas kaufen (L oder E): der Betrag blendet oben rechts 4 s ein (Stand und Änderung). Taste I: Blick ins Portemonnaie (Bargeld, davon schwarz). Taste Z (deutsche Tastatur: Y): Blick aufs Handgelenk (Uhrzeit und Wochentag). Halten = bleibt, Tippen = 2,5 s. Meldungen oben in der Mitte (höchstens 3, gleiche mit ×2). Leben: Entwickler-Fenster U → Leben-Probe „Schlag mit der Faust (8)“ – der Balken bleibt, bis man geheilt ist.'),
                             ('Test: Aktion – Waffenhändler', 'Waffe und Fahndung', 'Waffe kaufen und in die Hand nehmen (L): unten rechts erscheinen Name und Munition, solange sie in der Hand ist; zurück zur Faust: 4 s „Fäuste“. Fahndung: nach einer Tat vor Zeugen (z. B. Überfall in der geführten Runde) erscheinen oben rechts die Lampen 1–3, mit Meldung bei jeder Erhöhung und beim Ende.')):
         _q = next((o for o in D['orte'] if o['n'] == _vor), None)
         if _q:
             _az.append(dict(n='Test: Anzeige – ' + _n, x=_q['x'], z=_q['z'], blick=_q.get('blick', 0.0), fest=1, neu=1, k='Neu zum Testen',
-                soll='Anzeige und Meldungen (Paket U2, Plan U „HUD … Meldungen, Aktionsanzeige“): ' + _soll + ' Tasten nennt die Anzeige aus der Belegung (Pause → Einstellungen → Tasten).',
+                soll='Anzeige und Meldungen (Paket U2, Plan U „HUD … Meldungen, Aktionsanzeige“): ' + _soll + ' Genannt sind die Tasten der Grundbelegung; nach einer Umbelegung (Pause → Einstellungen → Tasten) nennt die Hilfe oben links die neuen.',
                 fehlt='Aussehen ist Platzhalter (Papier-Kästen, Handgelenk und Börse aus CSS, keine Bilder); die Figur hebt den Arm nicht; Stadtplan, Minikarte, Inventar und Telefon kommen mit U3.'))
     for _i, _o in enumerate(_az): D['orte'].insert(1 + _i, _o)
 # MH-M U2 Ende

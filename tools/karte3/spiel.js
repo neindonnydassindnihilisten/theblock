@@ -242,7 +242,7 @@ body:not(.sp-hilfe-an) #hilfe{display:none!important}body.sp-hilfe-an #hilfe{lef
     const T = ge && ge.g.stand('sp:bar'), K = ge && ge.g.stand('sp:konto'), f = fahndung(), L = le && le.L;
     const leben = L ? Math.round(100 * L.leben / ((L.R && L.R.leben_max) || 100)) : null, c = imAutoJetzt();
     const tag = W.uhr.wochentag !== undefined ? TAGE[W.uhr.wochentag] : '';
-    HANDY.querySelector('.lcd').innerHTML = uhr() + '<small>' + tag + '</small>';
+    if (!window.__anzeige) HANDY.querySelector('.lcd').innerHTML = uhr() + '<small>' + tag + '</small>';   /* MH-M U2: mit der Anzeige keine Daueranzeige der Uhr */
     const blau = n => '<i class="blau' + (n <= f ? ' an' : '') + '"></i>';
     let h = '<div class="z"><span class="geld">DM ' + (T ? Math.floor((T.s + T.w) / 100).toLocaleString('de-DE') : 0) + '<span class="buendel"></span></span></div>';
     h += '<div class="z"><span class="lab">Fahndung</span><span>' + [1, 2, 3].map(blau).join('') + '</span></div>';
@@ -254,8 +254,8 @@ body:not(.sp-hilfe-an) #hilfe{display:none!important}body.sp-hilfe-an #hilfe{lef
     const n = ORTE.filter(o => abst(o) <= o.r).sort((a, b) => abst(a) - abst(b))[0];
     h += '<div class="klein">' + (n ? '<b>L</b> – ' + esc(n.name) : '<b>L</b> Aktion · <b>M</b> Karte · <b>U</b> Entwickler') + '</div>';
     const sw = teil('schuss'), wf = sw && sw.S && sw.S.hand ? sw.S.hand() : null, mu = wf ? sw.S.munition(wf) : null;
-    WAFFE.innerHTML = '<div class="n">' + esc(wf ? (wf.charAt(0).toUpperCase() + wf.slice(1)) : 'Fäuste') + '</div><div class="m">' + (mu ? mu.mag + ' / ' + mu.vorrat : '–') + '</div>';
-    LEISTE.innerHTML = h;
+    if (!window.__anzeige) WAFFE.innerHTML = '<div class="n">' + esc(wf ? (wf.charAt(0).toUpperCase() + wf.slice(1)) : 'Fäuste') + '</div><div class="m">' + (mu ? mu.mag + ' / ' + mu.vorrat : '–') + '</div>';
+    LEISTE.innerHTML = window.__anzeige ? '' : h;   /* MH-M U2: mit der Anzeige keine Daueranzeige des Geldes (anzeige_schicht.js) */
     rundeSchritt();
     const S = rundeAn && !fertig ? SCHRITTE[schritt] : null, o = aktuellesZiel();
     if (S || o) { let z = S ? '<b>Runde ' + (schritt + 1) + '/' + SCHRITTE.length + '</b> ' + esc(S.t) : '';

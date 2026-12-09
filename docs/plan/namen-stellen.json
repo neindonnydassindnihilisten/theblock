@@ -64,6 +64,30 @@
    "anzahl": 2,
    "strang": "M",
    "paket": "U1"
+  },
+  {
+   "datei": "src/k3/anzeige.js",
+   "wo": "T_FAHNDUNG, T_FAHNDUNG_ENDE: Meldungen „[Fahndung: Stufe n]“, „[Fahndung vorbei]“",
+   "art": "Meldung",
+   "anzahl": 2,
+   "strang": "M",
+   "paket": "U2"
+  },
+  {
+   "datei": "tools/karte3/anzeige_schicht.js",
+   "wo": "Beschriftungen der Anzeige: „Fahndung“, „Leben“, „Wagen“, „Motor aus“, „davon schwarz …“, „Fäuste“, Hilfe „… Uhr · … Portemonnaie · … Handlungen“, „[Platzhalter: Portemonnaie]“, Waffenname in eckigen Klammern",
+   "art": "Bedientext",
+   "anzahl": 9,
+   "strang": "M",
+   "paket": "U2"
+  },
+  {
+   "datei": "tools/karte3/welt3.py",
+   "wo": "MH-M U2: soll/fehlt der Sprungpunkte „Test: Anzeige – …“",
+   "art": "Entwickler-Text",
+   "anzahl": 2,
+   "strang": "M",
+   "paket": "U2"
   }
  ]
 }

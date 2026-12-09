@@ -134,7 +134,7 @@ const ortAngebote = A => { const r = []; for (const x of A.handlungen) { if (!x.
     ok('AW4', z1 === L.z, 'ohne Angebot hat E etwas ausgeführt');
   }
   const bar = () => p.evaluate(() => { const T = window.__geld().g.stand('sp:bar'); return T.s + T.w; });
-  const meld = () => p.evaluate(() => { const m = document.getElementById('spielMeldung'); return m && m.style.display === 'block' ? m.textContent : ''; });
+  const meld = () => p.evaluate(() => { const a = document.getElementById('azMeld'); if (window.__anzeige && a) return [...a.querySelectorAll('.sp-kasten')].map(e => e.textContent).join(' · ');   /* seit U2: Meldungsreihe der Anzeige */ const m = document.getElementById('spielMeldung'); return m && m.style.display === 'block' ? m.textContent : ''; });
   const zaehler = () => p.evaluate(() => { const S = window.__aktionen(); return S.A.z.ok + S.A.z.nein; });
   const menueAuf = () => p.evaluate(() => { const M = document.getElementById('spielMenue'); return !!M && M.style.display === 'block'; });
   // AW4a: genau ein Angebot ohne Auswahl → E führt es aus (Sprungpunkt, an dem der Kern genau eins anbietet)

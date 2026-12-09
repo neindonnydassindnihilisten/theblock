@@ -187,7 +187,7 @@ if (M) {
   // freie Taste seit U2 KeyJ (KeyI ist jetzt „Ins Portemonnaie sehen“, Bauzettel U2 Abschnitt 1.5) – gleich streng; dazu: I und X tragen ihre Bedeutung
   versuch('MN6', () => {
     const v = M.vorgabe(), G = M.GRUND.map(g => g.code);
-    for (const c of ['KeyW', 'KeyS', 'KeyA', 'KeyD', 'KeyE', 'KeyF', 'KeyL', 'KeyM', 'Space', 'KeyX', 'KeyI']) ok('MN6', G.includes(c), 'Grundbelegung ohne ' + c);
+    for (const c of ['KeyW', 'KeyS', 'KeyA', 'KeyD', 'KeyE', 'KeyF', 'KeyL', 'KeyM', 'Space', 'KeyZ', 'KeyI']) ok('MN6', G.includes(c), 'Grundbelegung ohne ' + c);
     ok('MN6', M.uebersetze(v, 'KeyW') === 'KeyW' && M.uebersetze(v, 'KeyJ') === 'KeyJ', 'Vorgabe übersetzt nicht 1:1');
     const r = M.belege(v, 'KeyW', 'KeyJ'); ok('MN6', r.ok, 'W→J abgelehnt: ' + r.grund);
     ok('MN6', M.uebersetze(r.einst, 'KeyJ') === 'KeyW', 'J bedeutet nicht W');
@@ -199,8 +199,8 @@ if (M) {
     // Taste einer anderen Bedeutung der Grundbelegung (D ist rechts): W auf D ⇒ Tausch, D-Bedeutung auf W
     const d = M.belege(v, 'KeyW', 'KeyD'); ok('MN6', d.ok && M.uebersetze(d.einst, 'KeyD') === 'KeyW' && M.uebersetze(d.einst, 'KeyW') === 'KeyD', 'W↔D: ' + JSON.stringify(d));
     for (const g of ['Escape', 'Digit1', 'Digit2', 'Digit3', 'Digit4']) { const x = M.belege(v, 'KeyW', g); ok('MN6', !x.ok, g + ' nicht gesperrt'); }
-    ok('MN6', !M.belege(v, 'KeyZ', 'KeyJ').ok, 'unbekannte Bedeutung angenommen');
-    for (const g of ['KeyH', 'KeyU', 'KeyO', 'Digit5', 'Enter', 'KeyP']) { const x = M.belege(v, 'KeyW', g); ok('MN6', !x.ok && x.grund === 'belegt', g + ' (von anderer Schicht belegt) angenommen: ' + JSON.stringify(x.grund)); }
+    ok('MN6', !M.belege(v, 'KeyY', 'KeyJ').ok, 'unbekannte Bedeutung angenommen');
+    for (const g of ['KeyX', 'KeyH', 'KeyU', 'KeyO', 'Digit5', 'Enter', 'KeyP']) { const x = M.belege(v, 'KeyW', g); ok('MN6', !x.ok && x.grund === 'belegt', g + ' (von anderer Schicht belegt) angenommen: ' + JSON.stringify(x.grund)); }
     // auf sich selbst zurück ⇒ Eintrag weg
     const z = M.belege(r.einst, 'KeyW', 'KeyW'); ok('MN6', z.ok && M.uebersetze(z.einst, 'KeyW') === 'KeyW' && M.uebersetze(z.einst, 'KeyJ') === 'KeyJ', 'zurück auf W');
     const zz = M.tasten_zurueck(t.einst); ok('MN6', G.every(c => M.uebersetze(zz, c) === c), 'Zurücksetzen');

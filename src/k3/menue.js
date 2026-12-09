@@ -14,9 +14,10 @@
     ton_schritt: 0.1,
     sichten: [0, 1, 2],              // 0 von oben, 1 Schulter, 2 Brust (3 = Flug ist Werkzeug, keine Startsicht)
     gesperrt: ['Escape', 'Digit1', 'Digit2', 'Digit3', 'Digit4'],   // Esc: Pause oder zurück; 1–4: Sicht und Gänge
+    // KeyX: Schnelllauf im Motor (welt_motor.html, taste.KeyX; zweiter Prüfer U2, Befund 1)
     // von anderen Schichten belegt, nicht umbelegbar und nicht als neue Taste wählbar (zweiter Prüfer U1, Befund 3; gelesen 09.12.: welt_motor.html, spiel.js, spiel_zugang.js,
     // innen_motor.js, kampfprobe_schicht.js, geld_probe.js, Menü L mit Ziffern)
-    belegt: ['KeyH', 'KeyU', 'KeyO', 'KeyN', 'KeyR', 'KeyT', 'KeyB', 'KeyG', 'KeyK', 'KeyP', 'Digit0', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Enter', 'Backspace', 'Tab', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']
+    belegt: ['KeyX', 'KeyH', 'KeyU', 'KeyO', 'KeyN', 'KeyR', 'KeyT', 'KeyB', 'KeyG', 'KeyK', 'KeyP', 'Digit0', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Enter', 'Backspace', 'Tab', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']
   };
   // Grundbelegung des Spiels (aus welt_motor.html, spiel.js, spiel_ui.js, aktionen_schicht.js gelesen, 09.12.); Bedeutung = sachlicher Text
   const GRUND = [
@@ -24,7 +25,7 @@
     { code: 'KeyQ', t: 'Kamera links drehen' }, { code: 'KeyE', t: 'Handlung / Kamera rechts drehen' }, { code: 'ShiftLeft', t: 'Rennen' }, { code: 'Space', t: 'Springen / Handbremse' },
     { code: 'KeyF', t: 'Einsteigen / Aussteigen' }, { code: 'KeyL', t: 'Menü der Handlungen' }, { code: 'KeyM', t: 'Stadtplan' }, { code: 'KeyC', t: 'Schulter wechseln' },
     { code: 'KeyV', t: 'Sicht wechseln' },
-    { code: 'KeyX', t: 'Auf die Uhr sehen' }, { code: 'KeyI', t: 'Ins Portemonnaie sehen' }   // U2 (Auftrag 2026-12-09-1119-u2): Blick aufs Handgelenk, Portemonnaie (W-U2-1)
+    { code: 'KeyZ', t: 'Auf die Uhr sehen' }, { code: 'KeyI', t: 'Ins Portemonnaie sehen' }   // U2 (Auftrag 2026-12-09-1119-u2): Blick aufs Handgelenk (KeyZ = Taste links unten, auf deutschen Tastaturen Y), Portemonnaie (W-U2-1)
   ];
   const GRUND_SET = new Set(GRUND.map(g => g.code));
   const REITER = ['grafik', 'ton', 'tasten', 'sicht'];

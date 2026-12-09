@@ -68,5 +68,7 @@
   let LAYOUT = null;
   try { if (navigator.keyboard && navigator.keyboard.getLayoutMap) navigator.keyboard.getLayoutMap().then(m => { LAYOUT = m; }).catch(() => { }); } catch (x) { }
   const zeichen = c => { if (NAME[c]) return NAME[c]; const l = LAYOUT && LAYOUT.get(c); if (l && l.trim()) return l.toUpperCase(); return /^Key[A-Z]$/.test(c) ? c.slice(3) : /^Digit\d$/.test(c) ? c.slice(5) : c; };
-  window.__tname = code => { let c = code; try { const s = window.__menueSchicht, e = s && s.einst(); if (e && e.tasten && e.tasten[code]) c = e.tasten[code]; } catch (x) { } return zeichen(c); };
+  // vor der Menü-Schicht (z. B. Begrüßung beim Laden) gilt die gespeicherte Belegung (zweiter Prüfer U2, Befund 3)
+  const gespeichert = () => { try { return JSON.parse(localStorage.getItem('theblock-menue-einst') || 'null'); } catch (x) { return null; } };
+  window.__tname = code => { let c = code; try { const s = window.__menueSchicht, e = s ? s.einst() : (window.__menueAn ? gespeichert() : null); if (e && e.tasten && e.tasten[code]) c = e.tasten[code]; } catch (x) { } return zeichen(c); };
 })();

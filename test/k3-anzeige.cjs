@@ -137,7 +137,7 @@ if (Z) {
     const html = fs.readFileSync(path.join(ROOT, 'dist/der-block-spiel-raster-stadt.html'), 'utf8');
     const src = fs.readFileSync(path.join(ROOT, 'test/k3-aktionen-welt.cjs'), 'utf8');
     const nw = new Function('require', 'path', 'ROOT', src.slice(src.indexOf('function nodeWelt'), src.indexOf('// Angebote, die nur')) + '\nreturn nodeWelt;')(require, path, ROOT);
-    const N = nw(html, 14, 1), T = N.T;
+    const N = nw(html, 11 * 3600, 1), T = N.T, AK = N.A;   // 11 Uhr: Kioske offen
     const topf = () => { const q = T.G.stand('sp:bar'); return q.s + q.w; };
     // Schwarzgeld im Bargeld und ein anderer Höchstwert des Lebens, damit „nur sauber gelesen“ und „Höchstwert fest 100“ auffallen (Gegenproben U2)
     T.G.schoepfe('sp:bar', 777, 'w', 'entwickler'); T.L.R = Object.assign({}, T.L.R, { leben_max: 130 });
@@ -146,20 +146,24 @@ if (Z) {
     ok('AZ9', s.uhr_t === T.W.uhr.t && s.wochentag === T.W.uhr.wochentag, 'lies: Uhr ≠ Welt');
     ok('AZ9', s.leben === T.L.leben && s.leben_max === T.L.R.leben_max, 'lies: Leben ≠ Kern');
     ok('AZ9', s.fahndung === T.P.fahndung.stufe, 'lies: Fahndung ≠ Kern');
-    // echte Bargeld-Änderung über einen Kern (Geld-Kern: Bargeld verlieren wie beim Überfall auf den Spieler)
-    const g0 = topf(); T.G.vernichte('sp:bar', 500, 'entwickler');
-    let diff = topf() - g0;
-    if (!diff) { T.G.schoepfe('sp:bar', 1234, 's', 'entwickler'); diff = topf() - g0; }
+    // echter Kauf über die Aktionsschicht (Bauzettel Abschnitt 5; zweiter Prüfer U2, Befund 9): Zigaretten am ersten Kiosk, an dessen Tür der Kern ihn anbietet
+    const x = AK.je.get('kippen_kaufen'); let kauf = null;
+    for (const l of N.D.k3w.laeden) { if (l.art !== 'kiosk' || !l.tuer) continue; T.W.spieler.x = l.tuer[0]; T.W.spieler.y = l.tuer[1]; const Zi = AK.ziele(x); if (Zi.length) { kauf = Zi[0].id; break; } }
+    const g0 = topf(), e1 = kauf ? AK.tue('kippen_kaufen', kauf) : { ok: false, grund: 'kein Kiosk' };
+    const diff = topf() - g0;
+    ok('AZ9', e1.ok && diff < 0, 'Kauf am Kiosk ' + kauf + ': ' + JSON.stringify(e1).slice(0, 120));
     let b = a.schritt(1, Z.lies(T));
     ok('AZ9', diff !== 0 && b.geld && b.geld.diff_pf === diff && b.geld.stand_pf === topf(), 'echte Änderung ' + diff + ' Pf: ' + JSON.stringify(b.geld));
     // echter Schaden über den Leben-Kern
     const l0 = T.L.leben; const sr = T.L.schaden ? T.L.schaden(17, 'schlag') : null; b = a.schritt(2, Z.lies(T));
     ok('AZ9', T.L.leben < l0 && b.leben && b.leben.wert === T.L.leben, 'Schaden: Kern ' + T.L.leben + ' Anzeige ' + JSON.stringify(b.leben) + ' ' + JSON.stringify(sr));
     // Fahndung über den Polizei-Kern
-    T.P.fahndung.stufe = 2; b = a.schritt(3, Z.lies(T)); ok('AZ9', b.fahndung && b.fahndung.stufe === 2, 'Fahndung 2: ' + JSON.stringify(b.fahndung));
-    T.P.fahndung.stufe = 0;
+    // Fahndung über den Weg des Kerns: Meldung einer Tat mit der Schwere für Stufe 2
+    T.P.meldung({ key: 'az9', art: 'test', schwere: T.P.R.stufen[1], t: T.P.jetzt(), x: T.W.spieler.x, y: T.W.spieler.y, merkmale: {} }, 'zeuge', false, null);
+    b = a.schritt(3, Z.lies(T)); ok('AZ9', T.P.fahndung.stufe === 2 && b.fahndung && b.fahndung.stufe === 2, 'Fahndung: Kern ' + T.P.fahndung.stufe + ' Anzeige ' + JSON.stringify(b.fahndung));
+    T.P.ende(); b = a.schritt(3.5, Z.lies(T)); ok('AZ9', b.fahndung === null, 'nach P.ende() sichtbar');
     a.blick('uhr', 4, true); b = a.schritt(4, Z.lies(T)); ok('AZ9', b.uhr && b.uhr.text === hhmm(T.W.uhr.t), 'Uhr ≠ Welt');
-    log('AZ9 echte Welt: Bargeld ' + diff + ' Pf, Leben ' + T.L.leben + ', Fahndung 2, Uhr ' + hhmm(T.W.uhr.t));
+    log('AZ9 echte Welt: Kauf am Kiosk ' + kauf + ', Bargeld ' + diff + ' Pf, Leben ' + T.L.leben + ', Fahndung 2, Uhr ' + hhmm(T.W.uhr.t));
   });
 }
 

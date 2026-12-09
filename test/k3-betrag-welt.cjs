@@ -68,7 +68,7 @@ const GELD_H = ['abheben', 'einzahlen', 'ins_versteck', 'aus_versteck', 'fach_ei
   const stand = () => p.evaluate(() => { const G = window.__geld().g, b = G.stand('sp:bar'), k = G.stand('sp:konto'); return { bs: b.s, bw: b.w, ks: k.s, ab: G.abgehoben.tag === G.welt.uhr.tag ? G.abgehoben.pf : 0 }; });   // Wertkopie (F81)
   const menue = () => p.evaluate(() => { const M = document.getElementById('spielMenue'), B = M && M.querySelector('.betrag');
     return { offen: !!(M && M.style.display === 'block'), eintraege: M ? [...M.querySelectorAll('.e')].map(e => e.textContent) : [], betrag: B ? { pf: +B.dataset.pf, text: B.textContent } : null,
-      an: M && M.querySelector('.e.an') ? +M.querySelector('.e.an').dataset.i : -1, pause: !!window.__pause, meld: (document.getElementById('spielMeldung') || {}).textContent || '' }; });
+      an: M && M.querySelector('.e.an') ? +M.querySelector('.e.an').dataset.i : -1, pause: !!window.__pause, meld: (() => { const a = document.getElementById('azMeld'); if (window.__anzeige && a) return [...a.querySelectorAll('.sp-kasten')].map(e => e.textContent).join(' · '); const m = document.getElementById('spielMeldung'); return m ? m.textContent : ''; })() }; });   /* seit U2: Meldungsreihe der Anzeige */
   const taste = async (k, n = 1) => { for (let i = 0; i < n; i++) { await p.keyboard.press(k); await p.waitForTimeout(120); } };
   const kText = h => p.evaluate(h => window.__aktionen().A.je.get(h).text, h);   // Soll-Text aus dem Kern (LM14)
   // Eintrag im offenen Menü L ansteuern (W/S wie der Spieler) und mit Enter wählen

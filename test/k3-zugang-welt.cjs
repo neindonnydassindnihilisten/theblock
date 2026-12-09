@@ -109,7 +109,7 @@ im=Image.open(sys.argv[1]).convert('RGB').crop(tuple(int(v) for v in sys.argv[2]
     ok('C5', n >= 15, 'nur ' + n + ' von ' + L20.length + ' Türen geprüft');
     const weg = await p.evaluate(() => { const S = window.__spiel(), P = D.k3f.punkte, M = window.__spielZugang().marken(); const q = P.find(q => M.every(m => Math.hypot(m.x - q[0], m.y - q[1]) > 40)); S.hinTest({ name: 'weg', x: q[0], y: q[1] }); return q; });
     await p.waitForTimeout(1500); await p.keyboard.press('KeyO'); await p.waitForTimeout(800);
-    const w = await p.evaluate(() => ({ auf: document.getElementById('spielMenue').style.display === 'block', meld: document.getElementById('spielMeldung').textContent }));
+    const w = await p.evaluate(() => ({ auf: document.getElementById('spielMenue').style.display === 'block', meld: (() => { const a = document.getElementById('azMeld'); if (window.__anzeige && a) return [...a.querySelectorAll('.sp-kasten')].map(e => e.textContent).join(' · '); const m = document.getElementById('spielMeldung'); return m ? m.textContent : ''; })() }));   /* seit U2: Meldungsreihe der Anzeige */
     ok('C5', !w.auf, '40 m von jeder Tür öffnet O trotzdem etwas'); ok('C5', /kein Eingang/.test(w.meld), 'keine Meldung „kein Eingang“ (' + w.meld + ')');
     info.push('C5 Türen geprüft: ' + n + ' von ' + L20.length);
   }

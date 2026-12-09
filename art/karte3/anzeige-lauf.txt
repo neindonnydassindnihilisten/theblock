@@ -6,7 +6,7 @@ AZ5 Leben: aus bei 100, 63 sichtbar, Heilung 4 s
 AZ6 Waffe: Faust aus, Pistole 7/21, Wechsel 4 s
 AZ7 Meldungen: 3 zugleich, älteste fällt, ×2, Verfall 4 s, höchstens 12 s
 AZ8 rein: 40 Schritte zweimal gleich, Zustand über JSON gleich
-AZ9 echte Welt: Bargeld -500 Pf, Leben 83, Fahndung 2, Uhr 00:00
+AZ9 echte Welt: Kauf am Kiosk L098, Bargeld -500 Pf, Leben 83, Fahndung 2, Uhr 11:00
   ✓ AZ1
   ✓ AZ2
   ✓ AZ3

@@ -1,6 +1,6 @@
 // THE BLOCK – Anzeige (HUD) und Meldungen in der Spieldatei (Strang M, Paket U2; Auftrag 2026-12-09-1119-u2; Bauzettel docs/plan/bauzettel-anzeige-mh.md).
 // Nur mit SPIEL=1 und MH_M=1 (welt3.py, Block „MH-M U2“). Zeichnet, was der Kern src/k3/anzeige.js sagt – keine eigene Regel:
-// Geld nur kurz nach einer Änderung des Bargelds, Portemonnaie beim Blick (Taste I), Uhr beim Blick aufs Handgelenk (Taste X), Fahndung, Leben, Waffe, Wagen, Lage, Meldungen.
+// Geld nur kurz nach einer Änderung des Bargelds, Portemonnaie beim Blick (Taste I), Uhr beim Blick aufs Handgelenk (Taste Z, auf deutschen Tastaturen Y; X ist der Schnelllauf im Motor), Fahndung, Leben, Waffe, Wagen, Lage, Meldungen.
 // Ersetzt Leiste, Handy und Waffen-Kasten der Spielschicht (spiel.js, die drei bleiben per CSS aus). Aussehen: Platzhalter im Look der Spielschicht (Papier, Bleistift), keine Bilder.
 // ?anzeigeGegenprobe=<art> verfälscht absichtlich (nur für test/k3-anzeige-welt.cjs).
 (function () {
@@ -25,7 +25,7 @@
   // ---------- Aussehen (Platzhalter: Karopapier-Kästen der Spielschicht; Handgelenk und Börse aus CSS) ----------
   const HAND = '"Bradley Hand","Segoe Print","Chalkboard SE","Comic Sans MS",cursive';
   const css = document.createElement('style');
-  css.textContent = `body.az-an #spielLeiste,body.az-an #spielHandy,body.az-an #spielWaffe,body.az-an #spielMeldung{display:none!important}
+  css.textContent = `body.az-an #spielLeiste,body.az-an #spielHandy,body.az-an:not(.az-kampf) #spielWaffe,body.az-an #spielMeldung,body.az-kampf #azWaffe{display:none!important}
 .az{position:fixed;z-index:30;display:none}
 #azGeld{top:12px;right:12px;text-align:right;transform:rotate(.6deg)}#azGeld .st{font:700 30px/1.1 ${HAND}}#azGeld .df{font:700 20px ${HAND}}#azGeld .df.plus{color:#2f6b2a}#azGeld .df.minus{color:#a3281c}
 #azRechts{top:12px;right:12px;width:230px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}#azRechts.unter{top:96px}
@@ -34,7 +34,7 @@
 #azRechts .blau{display:inline-block;width:16px;height:14px;margin:0 2px;border:1.5px solid #3a332b;border-radius:8px 8px 2px 2px;background:#cfc9bc}#azRechts .blau.an{background:#d33b2c;animation:spBlink .6s infinite alternate}#azRechts .blau.an:nth-child(even){background:#2f6fd0}
 #azRechts .klein{font-size:11px;color:#5a5248}
 #azWaffe{right:12px;bottom:12px;width:190px;transform:rotate(-.8deg)}#azWaffe .n{font:700 20px ${HAND}}#azWaffe .m{font:15px ${HAND};color:#5a5248}
-#azMeld{left:50%;top:14px;transform:translateX(-50%);display:flex;flex-direction:column;gap:5px;align-items:center;z-index:32;pointer-events:none}
+#azMeld{left:50%;top:68px;transform:translateX(-50%);display:flex;flex-direction:column;gap:5px;align-items:center;z-index:32;pointer-events:none}
 #azMeld .sp-kasten{position:static;background-color:#f6e7a1;font:16px ${HAND};max-width:600px;text-align:center;transform:rotate(.4deg)}#azMeld .n{font-size:12px;color:#5a5248;margin-left:6px}
 #azUhr{left:300px;bottom:18px;width:230px;height:120px;pointer-events:none}
 #azUhr .arm{position:absolute;left:-40px;bottom:10px;width:260px;height:64px;background:#d9b08c;border:2px solid #3a332b;border-radius:30px 40px 40px 30px;transform:rotate(-14deg)}
@@ -57,9 +57,12 @@ body.sp-drinnen .az:not(#azMeld){display:none!important}`;
   UHR.innerHTML = '<div class="aermel"></div><div class="arm"></div><div class="band"></div><div class="gehaeuse"><div class="lcd"></div></div>';
   BOE.innerHTML = '<div class="naht"></div><div class="fach"></div><div class="t">[Platzhalter: Portemonnaie]</div>';
   document.body.classList.add('az-an');
+  // Leiste und Handy der Spielschicht leeren (spiel.js zeichnet sie mit der Anzeige nicht mehr, MH-M U2) – so steht kein Betrag und keine Uhrzeit in der Seite (Befund 4)
+  for (const id of ['spielLeiste', 'spielWaffe']) { const e = document.getElementById(id); if (e) e.innerHTML = ''; }
+  { const e = document.querySelector('#spielHandy .lcd'); if (e) e.innerHTML = ''; }
 
   // ---------- Tasten: Blick (halten oder tippen). Die Codes sind die der Grundbelegung – der Wächter (menue_frueh.js) übersetzt umbelegte Tasten vorher ----------
-  const BLICK = { KeyX: 'uhr', KeyI: 'geld' };
+  const BLICK = { KeyZ: 'uhr', KeyI: 'geld' };
   const offen = () => { const M = document.getElementById('spielMenue'); return !!(M && M.style.display === 'block'); };
   function taste(e, an) {
     const art = BLICK[e.code]; if (!art || (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName))) return;
@@ -69,7 +72,9 @@ body.sp-drinnen .az:not(#azMeld){display:none!important}`;
     Z.blick(art, jetzt(), an); zeichne();
   }
   addEventListener('keydown', e => taste(e, true)); addEventListener('keyup', e => taste(e, false));
-  addEventListener('blur', () => { Z.blick('uhr', jetzt(), false); Z.blick('geld', jetzt(), false); });
+  // Loslassen geht bei offenem Menü oder in der Pause nicht hier an (der Wächter schluckt es) – darum beides lösen, sobald Menü, Pause oder Fenster wechseln (zweiter Prüfer U2, Befund 2)
+  const loesen = () => { Z.blick('uhr', jetzt(), false); Z.blick('geld', jetzt(), false); };
+  addEventListener('blur', loesen);
 
   // ---------- Zustand, den nur die Seite kennt: Wagen (Spielschicht __auto) und Lage ----------
   function zustand() {
@@ -84,8 +89,12 @@ body.sp-drinnen .az:not(#azMeld){display:none!important}`;
 
   // ---------- Zeichnen ----------
   let bild = null;
+  const kampf = () => { const K = window.__kampf && window.__kampf(); return !!(K && K.aktiv); };
   function zeichne() {
+    if (offen() || window.__pause) loesen();
     const b = Z.schritt(jetzt(), zustand()); bild = b;
+    // Kampfgelände der Kampfprobe (MH-H P): dort zeigt die Probe ihre eigene Waffe in #spielWaffe – die bleibt sichtbar, die Waffe der Anzeige aus (Befund 12)
+    document.body.classList.toggle('az-kampf', kampf());
     // Geld (Einblendung) – zeigt der Kern nur nach einer Änderung
     const g = GEGEN === 'dauer' ? { stand_pf: zustand().bar.s + zustand().bar.w, diff_pf: 0 } : b.geld;
     if (g) { GELD.innerHTML = '<div class="st">DM ' + esc(Math.floor(g.stand_pf / 100).toLocaleString('de-DE')) + '</div>' + (g.diff_pf ? '<div class="df ' + (g.diff_pf > 0 ? 'plus' : 'minus') + '">' + (g.diff_pf > 0 ? '+' : '−') + esc(dm(Math.abs(g.diff_pf))) + '</div>' : '');
@@ -107,7 +116,7 @@ body.sp-drinnen .az:not(#azMeld){display:none!important}`;
     const mh = b.meldungen.map(m => '<div class="sp-kasten" data-nr="' + m.nr + '">' + esc(m.text) + (m.n > 1 ? '<span class="n">×' + m.n + '</span>' : '') + '</div>').join('');
     if (MELD.innerHTML !== mh) MELD.innerHTML = mh; MELD.style.display = mh ? 'flex' : 'none';
     // kleine Hilfe oben links, solange nichts anderes dort steht (Tasten aus der Belegung)
-    const hl = '<b>' + esc(tn('KeyX')) + '</b> Uhr · <b>' + esc(tn('KeyI')) + '</b> Portemonnaie · <b>' + esc(tn('KeyL')) + '</b> Handlungen';
+    const hl = '<b>' + esc(tn('KeyZ')) + '</b> Uhr · <b>' + esc(tn('KeyI')) + '</b> Portemonnaie · <b>' + esc(tn('KeyL')) + '</b> Handlungen';
     if (HILFE.innerHTML !== hl) HILFE.innerHTML = hl;
   }
   setInterval(zeichne, 250);
