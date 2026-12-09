@@ -1,9 +1,9 @@
 {
  "status": "läuft",
  "start": "2026-12-09 05:48",
- "herzschlag": "2026-12-09 05:56",
+ "herzschlag": "2026-12-09 06:09",
  "strang": "H",
  "auftrag": "2026-12-09-0548-h1",
- "paket": "H1a: Prüfung HI7 zuerst, Ausgangswert rot; Kern innen_gen.js im Bau",
+ "paket": "H1a: Kern innen_gen.js, 190 von 200 Wohnhäusern grün (Stichprobe)",
  "notiz": "Lauf H 5 (2026-12-09 05:48): H1"
 }

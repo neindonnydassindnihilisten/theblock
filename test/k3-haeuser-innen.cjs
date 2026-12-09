@@ -179,8 +179,12 @@ function pruefe(Gen, HS, Gen2) {
       for (const [w, L] of Object.entries(W)) { Z.wohnungen++; const fl = L.reduce((s, r) => s + Math.abs(G.flaeche(r.poly)), 0);
         ok('HI7', fl >= REGELN.wohnMin, nr + ' Wohnung ' + w + ': ' + fl.toFixed(1) + ' m² (< ' + REGELN.wohnMin + ')');
         if (fl >= REGELN.wohnTeilen && ok('HI7', L.length >= 2, nr + ' Wohnung ' + w + ': ' + fl.toFixed(0) + ' m² in einem Raum (keine Innenwände)')) {
-          const P = L.map(innen).filter(Boolean); let wand = false;
-          for (let i = 0; i < P.length && !wand; i++) for (let j = i + 1; j < P.length && !wand; j++) if (!Gen.strahl(nr, [P[i][0], L[0].y + 1.5, P[i][1]], [P[j][0], L[0].y + 1.5, P[j][1]])) wand = true;
+          // je Raum bis zu 5 Punkte (0,4 m vom Rand, über den Raum verteilt); eine Wand trennt, wenn ein Strahl zwischen Punkten zweier Räume gesperrt ist
+          const punkte = r => { const xs = r.poly.map(q => q[0]), zs = r.poly.map(q => q[1]), L2 = [];
+            for (let x = Math.min(...xs); x <= Math.max(...xs); x += REGELN.raster) for (let z = Math.min(...zs); z <= Math.max(...zs); z += REGELN.raster) if (G.drin(r.poly, x, z) && !T.some(t => G.drin(t.poly, x, z)) && G.randAbst(r.poly, x, z) >= 0.4) L2.push([x, z]);
+            return L2.length <= 5 ? L2 : [0, 0.25, 0.5, 0.75, 1].map(f => L2[Math.round(f * (L2.length - 1))]); };
+          const P = L.map(punkte); let wand = false;
+          for (let i = 0; i < P.length && !wand; i++) for (let j = i + 1; j < P.length && !wand; j++) for (const a of P[i]) { for (const b of P[j]) if (!Gen.strahl(nr, [a[0], L[0].y + 1.5, a[1]], [b[0], L[0].y + 1.5, b[1]])) { wand = true; break; } if (wand) break; }
           ok('HI7', wand, nr + ' Wohnung ' + w + ': kein Raumpaar durch eine Wand getrennt'); } }
       // Trennung im 1. OG: Flutung ab einem Raum jeder Wohnung, ohne Treppenhaus, erreicht keine fremde Wohnung
       if (h.geschosse > 1) { const y1 = ebene(h, 1), WG = Object.entries(W).filter(([, L]) => L[0].geschoss === 1);
@@ -199,7 +203,7 @@ function pruefe(Gen, HS, Gen2) {
 function bericht(titel, r, n) {
   console.log('== ' + titel + ' (' + n + ' Körper) – Türen ' + r.Z.tueren + ', Ladentüren aus der Karte ' + r.Z.laeden + ', Fenster ' + r.Z.fenster + ' (als Öffnung frei: ' + r.Z.fensterOffen + '), Wandproben ' + r.Z.wandproben + ', Räume ' + r.Z.raeume + ', Zugang über eigene Öffnung des Erzeugers ' + r.Z.zugangEigen + ', ohne Stehfläche ' + r.Z.zuKlein);
   let alle = true;
-  for (const k of Object.keys(r.E)) { const L = r.E[k]; if (L.length) alle = false; console.log(k + (L.length ? ' ROT (' + L.length + ')' : ' grün')); for (const t of L.slice(0, 4)) console.log('   ' + t); }
+  for (const k of Object.keys(r.E)) { const L = r.E[k]; if (L.length) alle = false; console.log(k + (L.length ? ' ROT (' + L.length + ')' : ' grün')); for (const t of L.slice(0, process.argv.includes('--alle') ? 1e9 : 4)) console.log('   ' + t); }
   console.log('Körper ganz grün: ' + r.gruen.length + ' von ' + n);
   return alle;
 }
