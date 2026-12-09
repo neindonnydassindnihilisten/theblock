@@ -5,3 +5,8 @@
 - **W-M0-3 (M0, 09.12.2026, 02:19):** Wächter, die `welt_motor.html`/`der-block-karte3.html` vom Stand ihrer Spur verlangen, bleiben rot, bis der Projektinhaber den neuen Bezug freigibt (Frage im Kurzstand). Nicht gelockert.
 - **W-M0-4 (M0, 09.12.2026, 02:19):** Fahrtest Teil 4 (Totalschaden mitten in einer 1-km-Fahrt) bleibt rot; Vorschlag „Schaden für Teil 4 aus“ als Frage, nicht gebaut.
 - **W-M0-5 (M0, 09.12.2026, 02:19):** Der Klon wird mit `git fetch --filter=blob:none --unshallow origin claude/project-thread-u7fbq2` vertieft, damit die Wächter ihre alten Commits finden (F78). Gilt für jeden Lauf (Kurzstand).
+- **W-M1-1 (M1a, 09.12.2026, 03:05):** Die Liste zeigt höchstens 12 Handlungen (`REGELN.liste_max`), je Handlung nur das nächste Ziel im Radius. Mehr gleichzeitig wäre am Bildschirm nicht lesbar; die Reihenfolge (Gruppe, dann Abstand) legt M1c fest.
+- **W-M1-2 (M1a, 09.12.2026, 03:05):** Während einer Fahrt (Taxi, Bus, Tram), drinnen und im Gewahrsam werden Handlungen an Orten draußen nicht angeboten; „überall“-Handlungen (Telefon, Rauchen …) schon, ob sie gehen, entscheidet ihr Kern. Drinnen nur Zeilen mit `drin_ok`.
+- **W-M1-3 (M1a, 09.12.2026, 03:05):** Radien kommen nur aus dem Kern (`T.<Kern>.R`); fehlt der Wert, wird die Zeile nicht angeboten (kein Ersatzwert). Gemessen wird vom Punkt, den auch der Kern misst (Tür bzw. Mitte, Wagen, Händler, Tuner, Rennstart).
+- **W-M1-4 (M1a, 09.12.2026, 03:05):** „Auto klauen“ steht als „überall“ in der Liste, bis der Kern eine Abfrage „Wagen in Reichweite“ anbietet (offen, Kurzstand). Der Kern lehnt zu weit weg selbst ab.
+- **W-M1-5 (M1a, 09.12.2026, 03:05), Vorschlag für M1c, nicht gebaut:** Taste E löst die oberste Handlung aus, Zahlen 1–9 wählen aus der Liste.
