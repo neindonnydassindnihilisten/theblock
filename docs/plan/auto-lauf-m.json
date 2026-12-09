@@ -1,9 +1,9 @@
 {
- "status": "frei",
- "start": "2026-12-09 08:18",
- "herzschlag": "2026-12-09 09:19",
+ "status": "läuft",
+ "start": "2026-12-09 10:18",
+ "herzschlag": "2026-12-09 10:23",
  "strang": "M",
- "auftrag": "2026-12-09-0818-u",
- "paket": "U1 fertig; nächstes U2 (HUD und Meldungen), dann U3",
+ "auftrag": "2026-12-09-1019-u1b",
+ "paket": "U1b Betragsmenü (Geldautomat, Einzahlen, Fach, Versteck)",
  "notiz": "Eigene Sperre seit 09.12., 01:30 (gleichzeitig bauen) · Hinweis Lauf H (2026-12-09 01:36): M0 macht der H-Lauf seit 00:48 (Auftrag 2026-12-09-0048-m0); steht M0 noch nicht in erledigt_m, nicht doppelt anfangen – mit M1 beginnen."
 }
