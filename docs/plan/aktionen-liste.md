@@ -1,6 +1,6 @@
 # THE BLOCK – Liste der Handlungen (Aktionsschicht, aus `src/k3/aktionen.js` erzeugt)
 
-Erzeugt mit `node tools/aktionen_liste.cjs`. Eine Wahrheit: diese Liste ist die Tabelle im Kern. Bedingungen prüft der genannte Kern (seine Gründe stehen in seiner Antwort `grund`). Paket M1a = gebaut und geprüft; sonst das Paket, das die Lücke schließt.
+Erzeugt mit `node tools/aktionen_liste.cjs`. Eine Wahrheit: diese Liste ist die Tabelle im Kern. Bedingungen prüft der genannte Kern (seine Gründe stehen in seiner Antwort `grund`). Paket M1a/M1b = gebaut und geprüft (M1b: Kerne der Spur C, in der Prüfwelt über `src/k3/gesamt_c.js`); sonst das Paket, das die Lücke schließt.
 
 ## Taxi, Bus, Bahn
 
@@ -105,7 +105,7 @@ Erzeugt mit `node tools/aktionen_liste.cjs`. Eine Wahrheit: diese Liste ist die 
 | Ware an einen Kunden verkaufen (`ticken`) | Ausbau 27.11. Umfang Unterwelt: „Immobilien; Ware und Ticken; Crews und Reviere; Heists“; 29.11. „Kauf auch mit Schwarzgeld“ | person | ware.js, `Wa.ticke(person, sorte)` | ticken | Bargeld (schwarz) mehr; Zeugen möglich | M1a |
 | Labor in der eigenen Wohnung einrichten (`labor_einrichten`) | Ausbau 27.11. Umfang „Ware und Ticken“; Spur A Paket „Ware und Ticken (Hehler, Straßenpreis, Kunden, Labor)“ (ausbau-1127.md Abschnitt 2) | wohnung | labor.js, `La.einrichte(wohnung, sorte)` | **keins – Tat ohne Ereignis, Lücke für M2** | Wohnung stellt Ware her | M1a |
 | Ware aus dem Labor holen (`labor_abholen`) | Ausbau 27.11. Umfang „Ware und Ticken“; Spur A Paket „Ware und Ticken (Hehler, Straßenpreis, Kunden, Labor)“ (ausbau-1127.md Abschnitt 2) | wohnung | labor.js, `La.abhole(wohnung)` | **keins – Tat ohne Ereignis, Lücke für M2** | Ware in der Tasche | M1a |
-| Crews und Reviere (Respekt, Angriff) (`crews`) | Ausbau 27.11. Umfang Unterwelt: „Immobilien; Ware und Ticken; Crews und Reviere; Heists“; 29.11. „Kauf auch mit Schwarzgeld“ | person | crews.js | – | **Lücke:** Kern hängt über verknuepfe, nicht in der Gesamtwelt – M1b | M1b |
+| Crews und Reviere (Respekt, Angriff) (`crews`) – automatisch | Ausbau 27.11. Umfang Unterwelt: „Immobilien; Ware und Ticken; Crews und Reviere; Heists“; 29.11. „Kauf auch mit Schwarzgeld“ | person | crews.js, `im Schritt: hört nahkampf_treffer, schuss_treffer, person_tot` | keins | keine eigene Taste: ein Schlag oder Schuss auf ein Mitglied senkt den Respekt seiner Crew, sie greift an (Prüfung A8) | M1b |
 | Heist (`heist`) | Ausbau 29.11., 16:3x: „Heists ruhen“ | ort | heist.js | – | **Lücke:** ruht (Entscheidung 29.11.) | R2 |
 
 ## Aktivitäten
@@ -116,7 +116,7 @@ Erzeugt mit `node tools/aktionen_liste.cjs`. Eine Wahrheit: diese Liste ist die 
 | Auftrag annehmen (`auftrag_annehmen`) | Ausbau 27.11. Umfang Aktivitäten: „Telefon-Aufträge; Straßenrennen bei Nacht; Szenen am Straßenrand; Pfand, Fundsachen, Flohmarkt“ | telefon | telefon.js, `Tf.annehmen()` | auftrag_angenommen | Auftrag läuft (abholen, bringen) | M1a |
 | Auftrag aufgeben (`auftrag_aufgeben`) | Ausbau 27.11. Umfang Aktivitäten: „Telefon-Aufträge; Straßenrennen bei Nacht; Szenen am Straßenrand; Pfand, Fundsachen, Flohmarkt“ | ueberall | telefon.js, `Tf.aufgeben()` | auftrag_ende | Auftrag endet ohne Lohn | M1a |
 | Rennen starten (`rennen_starten`) | Ausbau 27.11. Umfang Aktivitäten: „Telefon-Aufträge; Straßenrennen bei Nacht; Szenen am Straßenrand; Pfand, Fundsachen, Flohmarkt“ | treff | rennen.js, `RN.starte()` | rennen_start | Countdown, Gegner, Tore | M1a |
-| In eine Szene am Straßenrand eingreifen (`szenen`) | Ausbau 27.11. Umfang Aktivitäten: „Telefon-Aufträge; Straßenrennen bei Nacht; Szenen am Straßenrand; Pfand, Fundsachen, Flohmarkt“ | person | szenen.js | – | **Lücke:** Kern hängt über verknuepfe, nicht in der Gesamtwelt – M1b | M1b |
+| In eine Szene am Straßenrand eingreifen (`szenen`) – automatisch | Ausbau 27.11. Umfang Aktivitäten: „Telefon-Aufträge; Straßenrennen bei Nacht; Szenen am Straßenrand; Pfand, Fundsachen, Flohmarkt“ | person | szenen.js, `im Schritt: hört nahkampf_treffer, schuss_treffer` | keins | keine eigene Taste: Schlagen oder Schießen auf einen Beteiligten beendet die Szene (gestört), beide reagieren wie alle Leute (Prüfung A8) | M1b |
 | Tonne oder Container durchwühlen (`wuehlen`) | Ausbau 27.11. Umfang Aktivitäten: „Telefon-Aufträge; Straßenrennen bei Nacht; Szenen am Straßenrand; Pfand, Fundsachen, Flohmarkt“ | fund | fund.js, `Fd.wuehle(ding)` | fund_wuehlen | Fundsachen in der Tasche | M1a |
 | Fundsachen beim Trödler verkaufen (`fund_verkaufen`) | Ausbau 27.11. Umfang Aktivitäten: „Telefon-Aufträge; Straßenrennen bei Nacht; Szenen am Straßenrand; Pfand, Fundsachen, Flohmarkt“ | laden | fund.js, `Fd.verkaufe(laden)` | keins | Bargeld mehr, Tasche leer | M1a |
 | Am Flohmarktstand kaufen (`floh_kaufen`) | Ausbau 27.11. Umfang Aktivitäten: „Telefon-Aufträge; Straßenrennen bei Nacht; Szenen am Straßenrand; Pfand, Fundsachen, Flohmarkt“ | stand | flohmarkt.js, `Fm.kaufe(stand, i)` | flohmarkt_handel | Ding in der Tasche | M1a |
@@ -149,25 +149,33 @@ Erzeugt mit `node tools/aktionen_liste.cjs`. Eine Wahrheit: diese Liste ist die 
 
 | Handlung | Entscheidung (Quelle) | Wo | Kern, Aufruf | Ereignis | Sichtbare Folge | Paket |
 |---|---|---|---|---|---|---|
-| Essen am Imbiss (heilt) (`essen`) | Entsch. 14.11., 02:21 „Essen wirkt“ (geplant-nicht-im-plan.md 2); Ausbau 27.11. „Leben, Tod, Krankenhaus“ | laden | leben.js | – | **Lücke:** leben.js iss() kann es; Kern hängt über verknuepfe – M1b; Wirkung auf Figurwerte M12 | M1b |
+| Essen am Imbiss (heilt) (`essen`) | Entsch. 14.11., 02:21 „Essen wirkt“ (geplant-nicht-im-plan.md 2); Ausbau 27.11. „Leben, Tod, Krankenhaus“ | imbiss | leben.js, `L.iss()` | spieler_geheilt | Leben mehr, satt für 2 Spielstunden, Bargeld weniger (Wirkung auf Figurwerte: M12) | M1b |
 
 ## Technik
 
 | Handlung | Entscheidung (Quelle) | Wo | Kern, Aufruf | Ereignis | Sichtbare Folge | Paket |
 |---|---|---|---|---|---|---|
-| Im Krankenhaus behandeln lassen (`krankenhaus`) | Ausbau 27.11. Umfang Technik: „Speichern und Laden; Leben, Tod, Krankenhaus; Sucht und Nüchternheit“ | ort | leben.js | – | **Lücke:** Kern hängt über verknuepfe – M1b | M1b |
+| Im Krankenhaus behandeln lassen (`krankenhaus`) | Ausbau 27.11. Umfang Technik: „Speichern und Laden; Leben, Tod, Krankenhaus; Sucht und Nüchternheit“ | krankenhaus | leben.js, `L.behandeln()` | spieler_geheilt | volles Leben, 120 DM weniger | M1b |
 
 ## Kampf
 
 | Handlung | Entscheidung (Quelle) | Wo | Kern, Aufruf | Ereignis | Sichtbare Folge | Paket |
 |---|---|---|---|---|---|---|
-| Zuschlagen (`schlagen`) | Ausbau 27.11. Design Kampf: „Leben, Nahkampf, Schusswaffen, Waffenwerte in D-Mark, Reaktionen von Leuten und Polizei“ | ueberall | nahkampf.js | – | **Lücke:** Kern hängt über verknuepfe – M1b | M1b |
-| Schießen (`schiessen`) | Ausbau 27.11. Design Kampf: „Leben, Nahkampf, Schusswaffen, Waffenwerte in D-Mark, Reaktionen von Leuten und Polizei“ | ueberall | schuss.js | – | **Lücke:** Kern hängt über verknuepfe – M1b | M1b |
-| Werfen (`werfen`) | Ausbau 27.11. Design Kampf: „Leben, Nahkampf, Schusswaffen, Waffenwerte in D-Mark, Reaktionen von Leuten und Polizei“ | ueberall | wurf.js | – | **Lücke:** Kern hängt über verknuepfe – M1b | M1b |
-| Waffe kaufen (`waffe_kaufen`) | Ausbau 27.11. Design Kampf: „Leben, Nahkampf, Schusswaffen, Waffenwerte in D-Mark, Reaktionen von Leuten und Polizei“ | ueberall | schuss.js | – | **Lücke:** Kern hängt über verknuepfe – M1b | M1b |
-| Munition kaufen (`munition_kaufen`) | Ausbau 27.11. Design Kampf: „Leben, Nahkampf, Schusswaffen, Waffenwerte in D-Mark, Reaktionen von Leuten und Polizei“ | ueberall | schuss.js | – | **Lücke:** Kern hängt über verknuepfe – M1b | M1b |
-| Ausrüstung kaufen und anlegen (`ausruestung`) | Ausbau 27.11. Design Kampf: „Leben, Nahkampf, Schusswaffen, Waffenwerte in D-Mark, Reaktionen von Leuten und Polizei“ | ueberall | inventar.js | – | **Lücke:** Kern hängt über verknuepfe – M1b | M1b |
-| Verband kaufen (`verband`) | Ausbau 27.11. Design Kampf: „Leben, Nahkampf, Schusswaffen, Waffenwerte in D-Mark, Reaktionen von Leuten und Polizei“ | ueberall | leben.js | – | **Lücke:** Kern hängt über verknuepfe – M1b | M1b |
+| Zuschlagen (`schlagen`) | Ausbau 27.11. Design Kampf: „Leben, Nahkampf, Schusswaffen, Waffenwerte in D-Mark, Reaktionen von Leuten und Polizei“ | ueberall | nahkampf.js, `K.schlag()` | keins; später: nahkampf_treffer | Schlag mit der Hand-Waffe auf den nächsten Läufer im Blick (Treffer, Umhauen, Geldbörse fällt); daneben ein Schlag in die Luft | M1b |
+| Schießen (`schiessen`) | Ausbau 27.11. Design Kampf: „Leben, Nahkampf, Schusswaffen, Waffenwerte in D-Mark, Reaktionen von Leuten und Polizei“ | ueberall | schuss.js, `Sw.schiesse()` | schuss | Schuss in Blickrichtung, Magazin eins weniger; Treffer, Panik, Polizei | M1b |
+| Nachladen (`nachladen`) | Ausbau 27.11. Design Kampf: „Leben, Nahkampf, Schusswaffen, Waffenwerte in D-Mark, Reaktionen von Leuten und Polizei“ | ueberall | schuss.js, `Sw.lade()` | keins | Magazin wird aus dem Vorrat gefüllt (Nachladezeit der Waffe) | M1b |
+| Werfen (`werfen`) | Ausbau 27.11. Design Kampf: „Leben, Nahkampf, Schusswaffen, Waffenwerte in D-Mark, Reaktionen von Leuten und Polizei“ | ueberall | wurf.js, `Wf.werfe()` | wurf; später: feuer, explosion | Flasche, Molli oder Granate fliegt zum Ziel im Blick; ein Stück weniger | M1b |
+| Waffe in die Hand nehmen (Faust, Schlag-, Schuss- oder Wurfwaffe) (`waffe_waehlen`) | Ausbau 27.11. Design Kampf: „Leben, Nahkampf, Schusswaffen, Waffenwerte in D-Mark, Reaktionen von Leuten und Polizei“ | ueberall | wurf.js, `Wf.waehle(waffe)` | keins | die Waffe ist in der Hand (eine Hand: die übrigen weg) | M1b |
+| Waffe kaufen (`waffe_kaufen`) | Ausbau 27.11. Design Kampf: „Leben, Nahkampf, Schusswaffen, Waffenwerte in D-Mark, Reaktionen von Leuten und Polizei“ | waffenhaendler | schuss.js, `Sw.kaufe(waffe)` | waffe_gekauft | Waffe im Inventar (Schusswaffe mit einer Packung), Bargeld weniger | M1b |
+| Munition kaufen (`munition_kaufen`) | Ausbau 27.11. Design Kampf: „Leben, Nahkampf, Schusswaffen, Waffenwerte in D-Mark, Reaktionen von Leuten und Polizei“ | waffenhaendler | schuss.js, `Sw.kaufe_munition(waffe)` | waffe_gekauft | eine Packung mehr im Vorrat, Bargeld weniger | M1b |
+| Wurfwaffe kaufen (Flasche, Molli, Granate) (`wurf_kaufen`) | Ausbau 27.11. Design Kampf: „Leben, Nahkampf, Schusswaffen, Waffenwerte in D-Mark, Reaktionen von Leuten und Polizei“ | wurfladen | wurf.js, `Wf.kaufe(waffe)` | waffe_gekauft | ein Stück mehr im Inventar, Bargeld weniger | M1b |
+| Geldbörse aufheben (`boerse_aufheben`) | Ausbau 27.11. Design Kampf: „Leben, Nahkampf, Schusswaffen, Waffenwerte in D-Mark, Reaktionen von Leuten und Polizei“ | boerse | nahkampf.js, `K.hebe_auf()` | geldboerse_genommen | Bargeld (schwarz) mehr, Börse weg | M1b |
+| Verband kaufen (`verband`) | Ausbau 27.11. Design Kampf: „Leben, Nahkampf, Schusswaffen, Waffenwerte in D-Mark, Reaktionen von Leuten und Polizei“ | apotheke | leben.js, `L.kaufe_verband()` | spieler_geheilt | Leben +25, 12 DM weniger | M1b |
+| Ausrüstung kaufen (Werkzeug, Sturmhaube, Tasche) (`ausruestung`) | Ausbau 29.11., 16:3x (C8): „Werkzeug wie Brecheisen, Bolzenschneider, Bohrmaschine, Sturmhaube … kaufen nur in passenden Läden zu deren Öffnungszeiten …, ablegen im Versteck oder in der eigenen Wohnung“ | ausruester | inventar.js, `I.kaufe(ding)` | ausruestung_gekauft | Ding im Inventar (Platz, Gewicht), Bargeld weniger | M1b |
+| Sturmhaube aufsetzen (`sturmhaube_auf`) | Ausbau 29.11., 16:3x (C8): „Werkzeug wie Brecheisen, Bolzenschneider, Bohrmaschine, Sturmhaube … kaufen nur in passenden Läden zu deren Öffnungszeiten …, ablegen im Versteck oder in der eigenen Wohnung“ | ueberall | inventar.js, `I.setze_auf()` | keins | vermummt: Beschreibung hilft der Polizei weniger, Leute finden es verdächtig | M1b |
+| Sturmhaube absetzen (`sturmhaube_ab`) | Ausbau 29.11., 16:3x (C8): „Werkzeug wie Brecheisen, Bolzenschneider, Bohrmaschine, Sturmhaube … kaufen nur in passenden Läden zu deren Öffnungszeiten …, ablegen im Versteck oder in der eigenen Wohnung“ | ueberall | inventar.js, `I.setze_ab()` | keins | nicht mehr vermummt | M1b |
+| Im Versteck ablegen (`ablegen`) | Ausbau 29.11., 16:3x (C8): „Werkzeug wie Brecheisen, Bolzenschneider, Bohrmaschine, Sturmhaube … kaufen nur in passenden Läden zu deren Öffnungszeiten …, ablegen im Versteck oder in der eigenen Wohnung“ | unterschlupf | inventar.js, `I.lege_ab(ding)` | keins | Ding liegt im Versteck (bleibt bei Festnahme) | M1b |
+| Aus dem Versteck holen (`holen`) | Ausbau 29.11., 16:3x (C8): „Werkzeug wie Brecheisen, Bolzenschneider, Bohrmaschine, Sturmhaube … kaufen nur in passenden Läden zu deren Öffnungszeiten …, ablegen im Versteck oder in der eigenen Wohnung“ | unterschlupf | inventar.js, `I.hole(ding)` | keins | Ding wieder im Inventar | M1b |
 
 ## Unterwelt
 
@@ -196,4 +204,4 @@ Erzeugt mit `node tools/aktionen_liste.cjs`. Eine Wahrheit: diese Liste ist die 
 | Glücksspiel (`gluecksspiel`) | geplant-nicht-im-plan.md (Abgleich 09.12.) | ort | – | – | **Lücke:** kein Kern | M13 |
 | Billard, Basketball, Tanzen (`freizeit`) | geplant-nicht-im-plan.md (Abgleich 09.12.) | ort | – | – | **Lücke:** kein Kern | M14 |
 
-Zusammen: 109 Zeilen, davon 79 in M1a gebaut, 26 Lücken bzw. andere Pakete, 4 automatisch (keine Handlung des Spielers).
+Zusammen: 117 Zeilen, davon 96 in M1a/M1b gebaut, 15 Lücken bzw. andere Pakete, 6 automatisch (keine Handlung des Spielers).

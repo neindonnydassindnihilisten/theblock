@@ -38,6 +38,14 @@
     if (T.Fd) for (const d of T.Fd.dinge()) add('fund', { id: d.id, pk: [[d.x, d.y]], daten: { art: d.art } });
     if (T.Fm) for (const s of T.Fm.staende()) add('stand', { id: s.id, pk: [[s.x, s.y]] });
     if (T.Fm && T.Fm.eigen_platz) add('flohplatz', { id: T.Fm.eigen_platz.id, pk: [[T.Fm.eigen_platz.x, T.Fm.eigen_platz.y]] });
+    // M1b: Orte der Kerne der Spur C – an dem Punkt, an dem der Kern misst (Leben: Krankenhaus, Apotheken, Imbisse; Schuss: Händler; Wurf und Inventar: Läden mit Sortiment)
+    const lb = D.k3lb || {};
+    if (lb.krankenhaus && isFinite(lb.krankenhaus.x)) add('krankenhaus', { id: lb.krankenhaus.id, pk: [[lb.krankenhaus.x, lb.krankenhaus.y]], daten: lb.krankenhaus });
+    for (const a of lb.apotheken || []) add('apotheke', { id: a.id, pk: [[a.x, a.y]], daten: a });
+    for (const a of lb.essen || []) add('imbiss', { id: a.id, pk: [[a.x, a.y]], daten: a });
+    for (const h of (D.k3sw && D.k3sw.haendler) || []) add('waffenhaendler', { id: h.id, pk: [[h.x, h.y]], daten: h });
+    for (const h of (D.k3wf && D.k3wf.laeden) || []) add('wurfladen', { id: h.id, pk: [[h.x, h.y]], daten: h });
+    for (const h of (D.k3iv && D.k3iv.laeden) || []) add('ausruester', { id: h.id, pk: [[h.x, h.y]], daten: h });
     return O;
   }
 
@@ -141,7 +149,7 @@
   const Q_LAB = 'Ausbau 27.11. Umfang „Ware und Ticken“; Spur A Paket „Ware und Ticken (Hehler, Straßenpreis, Kunden, Labor)“ (ausbau-1127.md Abschnitt 2)';
   h('labor_einrichten', 'Unterwelt', 'Labor in der eigenen Wohnung einrichten', Q_LAB, { tat: true, wo: 'wohnung', r: R('Im', 'nah_m'), kern: 'labor.js', aufruf: 'La.einrichte(wohnung, sorte)', ev: [], folge: 'Wohnung stellt Ware her', tue: (T, z, a) => T.La.einrichte(z, a) });
   h('labor_abholen', 'Unterwelt', 'Ware aus dem Labor holen', Q_LAB, { tat: true, wo: 'wohnung', r: R('Im', 'nah_m'), kern: 'labor.js', aufruf: 'La.abhole(wohnung)', ev: [], folge: 'Ware in der Tasche', tue: (T, z) => T.La.abhole(z) });
-  h('crews', 'Unterwelt', 'Crews und Reviere (Respekt, Angriff)', Q_UW, { wo: 'person', kern: 'crews.js', paket: 'M1b', luecke: 'Kern hängt über verknuepfe, nicht in der Gesamtwelt – M1b' });
+  h('crews', 'Unterwelt', 'Crews und Reviere (Respekt, Angriff)', Q_UW, { typ: 'automatisch', wo: 'person', kern: 'crews.js', paket: 'M1b', aufruf: 'im Schritt: hört nahkampf_treffer, schuss_treffer, person_tot', folge: 'keine eigene Taste: ein Schlag oder Schuss auf ein Mitglied senkt den Respekt seiner Crew, sie greift an (Prüfung A8)' });
   h('heist', 'Unterwelt', 'Heist', 'Ausbau 29.11., 16:3x: „Heists ruhen“', { wo: 'ort', kern: 'heist.js', paket: 'R2', luecke: 'ruht (Entscheidung 29.11.)' });
 
   // Aktivitäten (Ausbau 27.11.)
@@ -150,7 +158,7 @@
   h('auftrag_annehmen', 'Aktivitäten', 'Auftrag annehmen', Q_AKT, { wo: 'telefon', filter: (o, T) => !!(T.Tf && T.Tf.angebot && T.Tf.angebot.zelle === o.id), r: R('Tf', 'nah_m'), kern: 'telefon.js', aufruf: 'Tf.annehmen()', ev: ['auftrag_angenommen'], folge: 'Auftrag läuft (abholen, bringen)', tue: T => T.Tf.annehmen() });
   h('auftrag_aufgeben', 'Aktivitäten', 'Auftrag aufgeben', Q_AKT, { wo: 'ueberall', kern: 'telefon.js', aufruf: 'Tf.aufgeben()', ev: ['auftrag_ende'], folge: 'Auftrag endet ohne Lohn', tue: T => T.Tf.aufgeben() });
   h('rennen_starten', 'Aktivitäten', 'Rennen starten', Q_AKT, { wo: 'treff', von: T => T.RN.wo(), r: R('RN', 'start_m'), kern: 'rennen.js', aufruf: 'RN.starte()', ev: ['rennen_start'], folge: 'Countdown, Gegner, Tore', tue: T => T.RN.starte() });
-  h('szenen', 'Aktivitäten', 'In eine Szene am Straßenrand eingreifen', Q_AKT, { wo: 'person', kern: 'szenen.js', paket: 'M1b', luecke: 'Kern hängt über verknuepfe, nicht in der Gesamtwelt – M1b' });
+  h('szenen', 'Aktivitäten', 'In eine Szene am Straßenrand eingreifen', Q_AKT, { typ: 'automatisch', wo: 'person', kern: 'szenen.js', paket: 'M1b', aufruf: 'im Schritt: hört nahkampf_treffer, schuss_treffer', folge: 'keine eigene Taste: Schlagen oder Schießen auf einen Beteiligten beendet die Szene (gestört), beide reagieren wie alle Leute (Prüfung A8)' });
   h('wuehlen', 'Aktivitäten', 'Tonne oder Container durchwühlen', Q_AKT, { wo: 'fund', r: R('Fd', 'wuehl_m'), kern: 'fund.js', aufruf: 'Fd.wuehle(ding)', ev: ['fund_wuehlen'], folge: 'Fundsachen in der Tasche', tue: (T, z) => T.Fd.wuehle(z) });
   h('fund_verkaufen', 'Aktivitäten', 'Fundsachen beim Trödler verkaufen', Q_AKT, { wo: 'laden', filter: (o, T) => o.laden === (T.Fd && T.Fd.R ? T.Fd.R.troedel_art : 'troedel'), r: R('Fd', 'nah_m'), kern: 'fund.js', aufruf: 'Fd.verkaufe(laden)', ev: [], folge: 'Bargeld mehr, Tasche leer', tue: (T, z) => T.Fd.verkaufe(z) });
   h('floh_kaufen', 'Aktivitäten', 'Am Flohmarktstand kaufen', Q_AKT, { wo: 'stand', r: R('Fm', 'nah_m'), kern: 'flohmarkt.js', aufruf: 'Fm.kaufe(stand, i)', ev: ['flohmarkt_handel'], folge: 'Ding in der Tasche', tue: (T, z, a) => T.Fm.kaufe(z, a) });
@@ -174,13 +182,30 @@
   h('kippen_kaufen', 'Technik', 'Zigaretten kaufen', Q_TE, { wo: 'laden', filter: (o, T) => { const L = T.Wi && T.Wi.laeden.get(o.id); return !!(T.Su && L && L.ware && L.ware.some(w => w.n === T.Su.R.ware)); }, r: R('Su', 'nah_m'), kern: 'sucht.js', aufruf: 'Su.kaufe(laden)', ev: [], folge: 'Schachtel, Bargeld weniger', tue: (T, z) => T.Su.kaufe(z) });
   h('rauchen', 'Technik', 'Rauchen', Q_TE, { wo: 'ueberall', kern: 'sucht.js', aufruf: 'Su.rauche()', ev: ['rauchen'], folge: 'Entzug weg, eine Kippe weniger', tue: T => T.Su.rauche() });
   h('ware_nehmen', 'Technik', 'Ware nehmen', Q_TE, { wo: 'ueberall', kern: 'rausch.js', aufruf: 'Ra.nimm(sorte)', ev: ['ware_nehmen'], folge: 'Rausch, später Absturz', tue: (T, z, a) => T.Ra.nimm(a) });
-  h('essen', 'Körper', 'Essen am Imbiss (heilt)', 'Entsch. 14.11., 02:21 „Essen wirkt“ (geplant-nicht-im-plan.md 2); Ausbau 27.11. „Leben, Tod, Krankenhaus“', { wo: 'laden', kern: 'leben.js', paket: 'M1b', luecke: 'leben.js iss() kann es; Kern hängt über verknuepfe – M1b; Wirkung auf Figurwerte M12' });
-  h('krankenhaus', 'Technik', 'Im Krankenhaus behandeln lassen', Q_TE, { wo: 'ort', kern: 'leben.js', paket: 'M1b', luecke: 'Kern hängt über verknuepfe – M1b' });
+  // M1b: Leben (leben.js) – gemessen wie der Kern: bis laden_m an Krankenhaus, Apotheke, Imbiss; offen sagt der Kern
+  h('essen', 'Körper', 'Essen am Imbiss (heilt)', 'Entsch. 14.11., 02:21 „Essen wirkt“ (geplant-nicht-im-plan.md 2); Ausbau 27.11. „Leben, Tod, Krankenhaus“', { paket: 'M1b', wo: 'imbiss', r: R('L', 'laden_m'), frage: T => { const L = T.L.naechster(T.L.D.essen); return L ? L.id : null; }, kern: 'leben.js', aufruf: 'L.iss()', ev: ['spieler_geheilt'], folge: 'Leben mehr, satt für 2 Spielstunden, Bargeld weniger (Wirkung auf Figurwerte: M12)', tue: T => T.L.iss() });
+  h('krankenhaus', 'Technik', 'Im Krankenhaus behandeln lassen', Q_TE, { paket: 'M1b', wo: 'krankenhaus', r: R('L', 'laden_m'), kern: 'leben.js', aufruf: 'L.behandeln()', ev: ['spieler_geheilt'], folge: 'volles Leben, 120 DM weniger', tue: T => T.L.behandeln() });
 
-  // Kampf (Ausbau 27.11. „Regeln und Zahlen ganz“) – Kerne über verknuepfe → M1b
+  // M1b: Kampf (Ausbau 27.11. „Regeln und Zahlen ganz“) – Nahkampf, Schuss, Wurf, Leben; Ziel ist immer, was der Kern vor der Figur findet (Blick)
   const Q_KA = 'Ausbau 27.11. Design Kampf: „Leben, Nahkampf, Schusswaffen, Waffenwerte in D-Mark, Reaktionen von Leuten und Polizei“';
-  for (const [id, t, k] of [['schlagen', 'Zuschlagen', 'nahkampf.js'], ['schiessen', 'Schießen', 'schuss.js'], ['werfen', 'Werfen', 'wurf.js'], ['waffe_kaufen', 'Waffe kaufen', 'schuss.js'], ['munition_kaufen', 'Munition kaufen', 'schuss.js'], ['ausruestung', 'Ausrüstung kaufen und anlegen', 'inventar.js'], ['verband', 'Verband kaufen', 'leben.js']])
-    h(id, 'Kampf', t, Q_KA, { wo: 'ueberall', kern: k, paket: 'M1b', luecke: 'Kern hängt über verknuepfe – M1b' });
+  h('schlagen', 'Kampf', 'Zuschlagen', Q_KA, { paket: 'M1b', wo: 'ueberall', kern: 'nahkampf.js', aufruf: 'K.schlag()', ev: [], ev_spaeter: ['nahkampf_treffer'], folge: 'Schlag mit der Hand-Waffe auf den nächsten Läufer im Blick (Treffer, Umhauen, Geldbörse fällt); daneben ein Schlag in die Luft', tue: T => T.K.schlag() });
+  h('schiessen', 'Kampf', 'Schießen', Q_KA, { paket: 'M1b', wo: 'ueberall', kern: 'schuss.js', aufruf: 'Sw.schiesse()', ev: ['schuss'], folge: 'Schuss in Blickrichtung, Magazin eins weniger; Treffer, Panik, Polizei', tue: T => T.Sw.schiesse() });
+  h('nachladen', 'Kampf', 'Nachladen', Q_KA, { paket: 'M1b', wo: 'ueberall', kern: 'schuss.js', aufruf: 'Sw.lade()', ev: [], folge: 'Magazin wird aus dem Vorrat gefüllt (Nachladezeit der Waffe)', tue: T => T.Sw.lade() });
+  h('werfen', 'Kampf', 'Werfen', Q_KA, { paket: 'M1b', wo: 'ueberall', kern: 'wurf.js', aufruf: 'Wf.werfe()', ev: ['wurf'], ev_spaeter: ['feuer', 'explosion'], folge: 'Flasche, Molli oder Granate fliegt zum Ziel im Blick; ein Stück weniger', tue: T => T.Wf.werfe() });
+  h('waffe_waehlen', 'Kampf', 'Waffe in die Hand nehmen (Faust, Schlag-, Schuss- oder Wurfwaffe)', Q_KA, { paket: 'M1b', wo: 'ueberall', kern: 'wurf.js', aufruf: 'Wf.waehle(waffe)', ev: [], folge: 'die Waffe ist in der Hand (eine Hand: die übrigen weg)', tue: (T, z, a) => T.Wf.waehle(a) });
+  h('waffe_kaufen', 'Kampf', 'Waffe kaufen', Q_KA, { tat: true, paket: 'M1b', wo: 'waffenhaendler', r: R('Sw', 'haendler_m'), frage: T => { const H = T.Sw.haendler(); return H ? H.id : null; }, kern: 'schuss.js', aufruf: 'Sw.kaufe(waffe)', ev: ['waffe_gekauft'], folge: 'Waffe im Inventar (Schusswaffe mit einer Packung), Bargeld weniger', tue: (T, z, a) => T.Sw.kaufe(a) });
+  h('munition_kaufen', 'Kampf', 'Munition kaufen', Q_KA, { paket: 'M1b', wo: 'waffenhaendler', r: R('Sw', 'haendler_m'), frage: T => { const H = T.Sw.haendler(); return H ? H.id : null; }, kern: 'schuss.js', aufruf: 'Sw.kaufe_munition(waffe)', ev: ['waffe_gekauft'], folge: 'eine Packung mehr im Vorrat, Bargeld weniger', tue: (T, z, a) => T.Sw.kaufe_munition(a) });
+  h('wurf_kaufen', 'Kampf', 'Wurfwaffe kaufen (Flasche, Molli, Granate)', Q_KA, { paket: 'M1b', wo: 'wurfladen', r: R('Wf', 'laden_m'), kern: 'wurf.js', aufruf: 'Wf.kaufe(waffe)', ev: ['waffe_gekauft'], folge: 'ein Stück mehr im Inventar, Bargeld weniger', tue: (T, z, a) => T.Wf.kaufe(a) });
+  h('boerse_aufheben', 'Kampf', 'Geldbörse aufheben', Q_KA, { tat: true, paket: 'M1b', wo: 'boerse', r: R('K', 'aufheben_m'), kern: 'nahkampf.js', aufruf: 'K.hebe_auf()', ev: ['geldboerse_genommen'], folge: 'Bargeld (schwarz) mehr, Börse weg', tue: T => T.K.hebe_auf() });
+  h('verband', 'Kampf', 'Verband kaufen', Q_KA, { paket: 'M1b', wo: 'apotheke', r: R('L', 'laden_m'), frage: T => { const L = T.L.naechster(T.L.D.apotheken); return L ? L.id : null; }, kern: 'leben.js', aufruf: 'L.kaufe_verband()', ev: ['spieler_geheilt'], folge: 'Leben +25, 12 DM weniger', tue: T => T.L.kaufe_verband() });
+
+  // M1b: Inventar und Ausrüstung (Ausbau 29.11., 16:3x, Paket C8) – inventar.js
+  const Q_IV = 'Ausbau 29.11., 16:3x (C8): „Werkzeug wie Brecheisen, Bolzenschneider, Bohrmaschine, Sturmhaube … kaufen nur in passenden Läden zu deren Öffnungszeiten …, ablegen im Versteck oder in der eigenen Wohnung“';
+  h('ausruestung', 'Kampf', 'Ausrüstung kaufen (Werkzeug, Sturmhaube, Tasche)', Q_IV, { paket: 'M1b', wo: 'ausruester', r: R('I', 'laden_m'), kern: 'inventar.js', aufruf: 'I.kaufe(ding)', ev: ['ausruestung_gekauft'], folge: 'Ding im Inventar (Platz, Gewicht), Bargeld weniger', tue: (T, z, a) => T.I.kaufe(a) });
+  h('sturmhaube_auf', 'Kampf', 'Sturmhaube aufsetzen', Q_IV, { paket: 'M1b', wo: 'ueberall', kern: 'inventar.js', aufruf: 'I.setze_auf()', ev: [], folge: 'vermummt: Beschreibung hilft der Polizei weniger, Leute finden es verdächtig', tue: T => T.I.setze_auf() });
+  h('sturmhaube_ab', 'Kampf', 'Sturmhaube absetzen', Q_IV, { paket: 'M1b', wo: 'ueberall', kern: 'inventar.js', aufruf: 'I.setze_ab()', ev: [], folge: 'nicht mehr vermummt', tue: T => T.I.setze_ab() });
+  h('ablegen', 'Kampf', 'Im Versteck ablegen', Q_IV, { paket: 'M1b', wo: 'unterschlupf', drin_ok: true, r: R('I', 'ablage_m'), frage: T => { const A = T.I.ablage_hier(); return A ? A.id : null; }, kern: 'inventar.js', aufruf: 'I.lege_ab(ding)', ev: [], folge: 'Ding liegt im Versteck (bleibt bei Festnahme)', tue: (T, z, a) => T.I.lege_ab(a) });
+  h('holen', 'Kampf', 'Aus dem Versteck holen', Q_IV, { paket: 'M1b', wo: 'unterschlupf', drin_ok: true, r: R('I', 'ablage_m'), frage: T => { const A = T.I.ablage_hier(); return A ? A.id : null; }, kern: 'inventar.js', aufruf: 'I.hole(ding)', ev: [], folge: 'Ding wieder im Inventar', tue: (T, z, a) => T.I.hole(a) });
 
   // Frühe Entscheidungen 11.–18.11. (geplant-nicht-im-plan.md) – eigene Pakete
   const Q_FR = 'geplant-nicht-im-plan.md (Abgleich 09.12.)';
@@ -200,6 +225,14 @@
     }
     orte(art) { if (!this._orte) this._orte = orte_aus(this.T, this.D); return (art ? this._orte[art] : this._orte) || []; }
     neu_orte() { this._orte = null; }
+    _frage(x, Z) { const f = x.frage(this.T); return f == null ? [] : Z.filter(q => q.id === f); }
+    // Orte einer Art; Unterschlupfe und Geldbörsen fragt die Schicht jedes Mal beim Kern (sie wechseln: Börsen fallen und verschwinden)
+    ortliste(art) {
+      const T = this.T;
+      if (art === 'unterschlupf') return T.Q ? T.Q.unterschlupfe().map(u => ({ id: u.id, pk: [[u.x, u.y]] })) : [];
+      if (art === 'boerse') return T.K ? T.K.boersen().map(b => ({ id: b.topf, pk: [[b.x, b.y]] })) : [];
+      return this.orte(art);
+    }
     sp() { return this.T.W.spieler; }
     ab(o) { const s = this.sp(); let d = Infinity; for (const p of o.pk) d = Math.min(d, Math.hypot(p[0] - s.x, p[1] - s.y)); return d; }
     // Ziele einer Handlung hier: [{ id, d }] nach Abstand (nur Handlungen mit Kern)
@@ -216,15 +249,17 @@
       // an einem Ort oder bei einer Person steht man nicht, solange man fährt, drinnen ist (außer an der eigenen Wohnung) oder sitzt (Wahl W-M1-2, kippbar)
       if (unterwegs || gew) return [];
       if (drin && !x.drin_ok) return [];
-      if (drin && x.drin_ok) { const id = T.Q.drin.id; return this.orte(x.wo).some(o => o.id === id && (!x.filter || x.filter(o, T, this.D))) ? [{ id, d: 0 }] : []; }
+      if (drin && x.drin_ok) { const id = T.Q.drin.id, Z = this.ortliste(x.wo).some(o => o.id === id && (!x.filter || x.filter(o, T, this.D))) ? [{ id, d: 0 }] : []; return x.frage ? this._frage(x, Z) : Z; }
       if (x.wo === 'person') { const m = this.person(); return m ? [{ id: m, d: m._d }] : []; }
       if (x.wo === 'taxi') { const s = this.sp(), t = T.TX.taxi_bei(s.x, s.y, x.r(T)); return t ? [{ id: null, d: 0 }] : []; }
       // gemessen von dem Punkt, von dem der Kern misst (Figur, oder der Wagen, in dem sie sitzt)
       const r = x.r ? x.r(T) : NaN, von = x.von ? x.von(T) : this.sp(), out = [];
       if (!isFinite(r) || !von) return out;
-      const liste = x.wo === 'unterschlupf' ? (T.Q ? T.Q.unterschlupfe().map(u => ({ id: u.id, pk: [[u.x, u.y]] })) : []) : this.orte(x.wo);
+      const liste = this.ortliste(x.wo);
       for (const o of liste) { if (x.filter && !x.filter(o, T, this.D)) continue; let d = Infinity; for (const p of o.pk) d = Math.min(d, Math.hypot(p[0] - von.x, p[1] - von.y)); if (d <= r + 1e-9) out.push({ id: o.id, d }); }
-      return out.sort((a, b) => a.d - b.d || (a.id < b.id ? -1 : 1));
+      out.sort((a, b) => a.d - b.d || (a.id < b.id ? -1 : 1));
+      // M1b: fragt der Kern selbst nach seinem Ort (Wand dazwischen, offen), gilt nur der Ort, den er findet (Angebot = Kern)
+      return x.frage ? this._frage(x, out) : out;
     }
     // nächster Läufer im Kontaktabstand von Leute II (dieselbe Lage wie npc2 lage0)
     person() {
@@ -271,7 +306,7 @@
   // ---------- Liste als Markdown (docs/plan/aktionen-liste.md) ----------
   function liste_md() {
     const z = ['# THE BLOCK – Liste der Handlungen (Aktionsschicht, aus `src/k3/aktionen.js` erzeugt)', '',
-      'Erzeugt mit `node tools/aktionen_liste.cjs`. Eine Wahrheit: diese Liste ist die Tabelle im Kern. Bedingungen prüft der genannte Kern (seine Gründe stehen in seiner Antwort `grund`). Paket M1a = gebaut und geprüft; sonst das Paket, das die Lücke schließt.', ''];
+      'Erzeugt mit `node tools/aktionen_liste.cjs`. Eine Wahrheit: diese Liste ist die Tabelle im Kern. Bedingungen prüft der genannte Kern (seine Gründe stehen in seiner Antwort `grund`). Paket M1a/M1b = gebaut und geprüft (M1b: Kerne der Spur C, in der Prüfwelt über `src/k3/gesamt_c.js`); sonst das Paket, das die Lücke schließt.', ''];
     let g = null;
     for (const x of HANDLUNGEN) {
       if (x.gruppe !== g) { g = x.gruppe; z.push('## ' + g, '', '| Handlung | Entscheidung (Quelle) | Wo | Kern, Aufruf | Ereignis | Sichtbare Folge | Paket |', '|---|---|---|---|---|---|---|'); }
@@ -280,7 +315,7 @@
       const n = HANDLUNGEN.indexOf(x); if (!HANDLUNGEN[n + 1] || HANDLUNGEN[n + 1].gruppe !== g) z.push('');
     }
     const gebaut = HANDLUNGEN.filter(x => x.tue).length, luecken = HANDLUNGEN.filter(x => x.luecke).length;
-    z.push('Zusammen: ' + HANDLUNGEN.length + ' Zeilen, davon ' + gebaut + ' in M1a gebaut, ' + luecken + ' Lücken bzw. andere Pakete, ' + HANDLUNGEN.filter(x => x.typ === 'automatisch').length + ' automatisch (keine Handlung des Spielers).', '');
+    z.push('Zusammen: ' + HANDLUNGEN.length + ' Zeilen, davon ' + gebaut + ' in M1a/M1b gebaut, ' + luecken + ' Lücken bzw. andere Pakete, ' + HANDLUNGEN.filter(x => x.typ === 'automatisch').length + ' automatisch (keine Handlung des Spielers).', '');
     return z.join('\n');
   }
 

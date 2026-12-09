@@ -23,6 +23,16 @@ const G = [
   ['Telefon-Auftrag an jeder Zelle', "filter: (o, T) => !!(T.Tf && T.Tf.angebot && T.Tf.angebot.zelle === o.id),", "", 'A4'],
   ['Tuner von der Figur gemessen', "{ wo: 'tuner', von: T => T.AH.wo(),", "{ wo: 'tuner',", 'A4'],
   ['Kern: Kleidungsladen halber Radius', "const L = this.naechster(this.D.klamotten, this.R.laden_m);", "const L = this.naechster(this.D.klamotten, this.R.laden_m / 2);", 'A4', 'polizei2.js'],
+  // M1b (09.12., Lauf M ab 05:18)
+  ['M1b: Ablage ohne Frage an den Kern', "frage: T => { const A = T.I.ablage_hier(); return A ? A.id : null; }, kern: 'inventar.js', aufruf: 'I.lege_ab(ding)'", "kern: 'inventar.js', aufruf: 'I.lege_ab(ding)'", 'A4'],
+  ['M1b: Schlagen ruft Schießen', "tue: T => T.K.schlag() });", "tue: T => T.Sw.schiesse() });", 'A2'],
+  ['M1b: Verband mit Radius des Waffenhändlers', "wo: 'apotheke', r: R('L', 'laden_m')", "wo: 'apotheke', r: R('Sw', 'haendler_m')", 'A4'],
+  ['M1b: Börsen aus dem Zwischenspeicher', "      if (art === 'boerse') return T.K ? T.K.boersen().map(b => ({ id: b.topf, pk: [[b.x, b.y]] })) : [];\n", "", 'A2'],
+  ['M1b: Ereignis Schuss falsch', "ev: ['schuss'], folge: 'Schuss", "ev: ['schuss_ab'], folge: 'Schuss", 'A3'],
+  ['M1b: Crews als Lücke', "{ typ: 'automatisch', wo: 'person', kern: 'crews.js'", "{ wo: 'person', luecke: 'x', kern: 'crews.js'", 'A1'],
+  ['M1b: Kern Verband heilt nicht', "const um = this.heile(this.R.verband_plus, 'verband'", "const um = this.heile(0, 'verband'", 'A2', 'leben.js'],
+  ['M1b: Kern Nahkampf meldet keinen Treffer', "this.melde(W.art === 'schuss' ? 'schuss_treffer' : 'nahkampf_treffer', q,", "this.melde(W.art === 'schuss' ? 'schuss_treffer' : 'nahkampf_x', q,", 'A8', 'nahkampf.js'],
+  ['M1b: Szenen nicht verknüpft', "    if (M.SZ && T.K) T.Z = ", "    if (0) T.Z = ", 'A8', 'gesamt_c.js'],
   ['Lücke als gebaut ausgegeben', "h(id, g, t, Q_FR, { wo: 'ort', kern: '–', paket: p, luecke: l });", "h(id, g, t, Q_FR, { wo: 'ort', kern: '–', paket: p, luecke: l, aufruf: 'X.y()', folge: '-', tue: () => ({ ok: true }) });", 'A1']
 ];
 const nur = process.env.GEGENPROBEN_NUR ? new RegExp(process.env.GEGENPROBEN_NUR) : null;

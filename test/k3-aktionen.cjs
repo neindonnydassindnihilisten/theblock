@@ -10,7 +10,7 @@ const A_ = process.argv, MUT = A_.includes('--mutation'), OHNE = A_.includes('--
 const DIR = A_.includes('--kerne') ? A_[A_.indexOf('--kerne') + 1] : path.join(ROOT, 'src/k3');
 const FAELLE = A_.includes('--fall') ? new Set(A_[A_.indexOf('--fall') + 1].split(',')) : null;
 const NUR = A_.includes('--nur') ? new Set(A_[A_.indexOf('--nur') + 1].split(',')) : null;
-const PRUEF = ['A1 Liste vollständig', 'A2 Jede Handlung wirkt', 'A3 Ereignis kommt an', 'A4 Angebot = Kern', 'A5 Keine Knöpfe', 'A6 Geld nur über Kerne', 'A7 Gleichlauf'];
+const PRUEF = ['A1 Liste vollständig', 'A2 Jede Handlung wirkt', 'A3 Ereignis kommt an', 'A4 Angebot = Kern', 'A5 Keine Knöpfe', 'A6 Geld nur über Kerne', 'A7 Gleichlauf', 'A8 Zusammenspiel Kampf'];   // A8: M1b
 const log = MUT ? () => {} : console.log;
 const erg = new Map(), beleg = {};
 function pruef(name, ok, b) { erg.set(name, (erg.get(name) ?? true) && !!ok); if (!ok || !MUT) (beleg[name] = beleg[name] || []).push(b); }
@@ -22,9 +22,11 @@ if (!fs.existsSync(path.join(DIR, 'aktionen.js'))) {
 }
 const lade = n => require(path.join(DIR, n + '.js'));
 const KERNE = { K3: 'fundament', G3: 'geld', W3: 'wirtschaft', LW: 'lieferwagen', B3: 'betriebe', V3: 'verkehr', FU: 'fuss', L3: 'leute', N3: 'npc', M2: 'npc2', P3: 'polizei', P2: 'polizei2', OE: 'oepnv', MF: 'mitfahren', TX: 'taxi', SB: 'strassenbahn',
-  AR: 'arbeit', KK: 'kleinkram', AU: 'aufstieg', IM: 'immobilien', WA: 'ware', LA: 'labor', FD: 'fund', FM: 'flohmarkt', TF: 'telefon', SU: 'sucht', RA: 'rausch', SP: 'spielstand', KU: 'kurier', VL: 'verkehrsleute', PW: 'polizeiwagen', AK: 'autoklau', SC: 'schaden', AH: 'autohaendler', RN: 'rennen', WT: 'wagentypen' };
-let M, GS, AK3;
-try { M = {}; for (const [k, n] of Object.entries(KERNE)) M[k] = lade(n); GS = lade('gesamt'); AK3 = lade('aktionen'); }
+  AR: 'arbeit', KK: 'kleinkram', AU: 'aufstieg', IM: 'immobilien', WA: 'ware', LA: 'labor', FD: 'fund', FM: 'flohmarkt', TF: 'telefon', SU: 'sucht', RA: 'rausch', SP: 'spielstand', KU: 'kurier', VL: 'verkehrsleute', PW: 'polizeiwagen', AK: 'autoklau', SC: 'schaden', AH: 'autohaendler', RN: 'rennen', WT: 'wagentypen',
+  // M1b: die Kerne der Spur C (in der Spieldatei über verknuepfe, hier über gesamt_c.js in derselben Reihenfolge)
+  LB: 'leben', NK: 'nahkampf', SK: 'schuss', KR: 'kampfreaktion', CR: 'crews', SZ: 'szenen', IV: 'inventar', WF: 'wurf', ER: 'ermittlung' };
+let M, GS, GC, AK3;
+try { M = {}; for (const [k, n] of Object.entries(KERNE)) M[k] = lade(n); GS = lade('gesamt'); GC = lade('gesamt_c'); AK3 = lade('aktionen'); }
 catch (e) { console.log('ROT: LÄDT NICHT ' + e.message); console.log('ERGEBNIS: 0 von ' + PRUEF.length + ' Prüfungen – Kern lädt nicht'); process.exit(1); }
 
 // ---------- Daten: D der Hauptfassung (Zwischenspeicher je Inhalt der Datei) ----------
@@ -40,6 +42,7 @@ const DSTR = (() => {
 const neueD = () => JSON.parse(DSTR);   // jede Welt eigene Daten (F71)
 function welt(o = {}) {
   const D = neueD(), T = GS.baue(M, D, Object.assign({ saat: 3, start: 14 * 3600, messen: false }, o));
+  GC.haenge_an(M, D, T);   // M1b: Leben, Nahkampf, Schuss, Kampfreaktion, Crews, Szenen, Inventar, Wurf, Ermittlung wie in der Spieldatei
   const A = new AK3.Aktionen({ T, daten: D }); return { T, D, A, W: T.W };
 }
 const setz = (W, x, y) => { W.spieler.x = x; W.spieler.y = y; };
@@ -72,11 +75,13 @@ const SOLL_IDS = {
   // 27.11. Autos
   auto_klauen: 1, reparieren: 1, auto_kaufen: 1, auto_holen: 1, tunen: 1,
   // 27.11. Technik
-  speichern: 1, laden_stand: 0, kippen_kaufen: 1, rauchen: 1, ware_nehmen: 1, krankenhaus: 0,
-  // 27.11. Kampf (M1b)
-  schlagen: 0, schiessen: 0, werfen: 0, waffe_kaufen: 0, munition_kaufen: 0, ausruestung: 0, verband: 0,
+  speichern: 1, laden_stand: 0, kippen_kaufen: 1, rauchen: 1, ware_nehmen: 1, krankenhaus: 1,
+  // 27.11. Kampf (M1b; Kerne nahkampf, schuss, wurf, leben): Schlagen, Schießen, Werfen, Kaufen, Nachladen, Waffe wählen, Geldbörse aufheben
+  schlagen: 1, schiessen: 1, werfen: 1, waffe_kaufen: 1, munition_kaufen: 1, wurf_kaufen: 1, nachladen: 1, waffe_waehlen: 1, boerse_aufheben: 1, verband: 1,
+  // 29.11. C8 Inventar und Ausrüstung (ausbau-1127.md Abschnitt 7): kaufen, Sturmhaube, ablegen im Versteck
+  ausruestung: 1, sturmhaube_auf: 1, sturmhaube_ab: 1, ablegen: 1, holen: 1,
   // frühe Entscheidungen (geplant-nicht-im-plan.md)
-  einbruch: 0, sonderlaeden: 0, growhaus: 0, bauen: 0, einrichten: 0, gluecksspiel: 0, freizeit: 0, essen: 0
+  einbruch: 0, sonderlaeden: 0, growhaus: 0, bauen: 0, einrichten: 0, gluecksspiel: 0, freizeit: 0, essen: 1
 };
 const HL = AK3.HANDLUNGEN || [], HJ = new Map(HL.map(x => [x.id, x]));
 const lauf = n => !NUR || NUR.has(n.split(' ')[0]);
@@ -88,6 +93,7 @@ if (lauf('A1')) {
     const x = HJ.get(id); if (!x) { pruef(P, false, 'fehlt: ' + id); continue; }
     if (gebaut && typeof x.tue !== 'function') pruef(P, false, id + ': soll gebaut sein (Kern der Gesamtwelt vorhanden), ist aber ohne Aufruf');
     if (!gebaut && typeof x.tue === 'function' && !x.typ) pruef(P, false, id + ': Lücke laut Soll, aber mit Aufruf');
+    if ((id === 'crews' || id === 'szenen') && x.typ !== 'automatisch') pruef(P, false, id + ': soll „automatisch“ sein (wirkt über Schlagen/Schießen, M1b), ist ' + (x.typ || (x.luecke ? 'Lücke' : 'Handlung')));
   }
   for (const x of HL) {
     const f = ['id', 'gruppe', 'text', 'quelle', 'wo', 'kern', 'paket'].filter(k => !x[k]); if (f.length) pruef(P, false, x.id + ': Felder fehlen ' + f);
@@ -95,6 +101,7 @@ if (lauf('A1')) {
     if (typeof x.tue !== 'function' && !x.luecke && !x.typ) pruef(P, false, x.id + ': ohne Aufruf und ohne Lücke');
     if (x.luecke && !/^(M|R|H|U|K)\d|^M1b$/.test(x.paket)) pruef(P, false, x.id + ': Lücke ohne Paket (' + x.paket + ')');
     if (!(x.id in SOLL_IDS)) pruef(P, false, x.id + ': nicht in der Soll-Liste (Herkunft prüfen)');
+    if (x.luecke && x.paket === 'M1b') pruef(P, false, x.id + ': noch Lücke M1b');   // M1b: keine Lücke mehr für dieses Paket
   }
   const md = typeof AK3.liste_md === 'function' ? AK3.liste_md() : '';
   const fehlt = HL.filter(x => !md.includes('`' + x.id + '`')).map(x => x.id); pruef(P, !fehlt.length && md.length > 0, 'Liste als Markdown: ' + (fehlt.length ? 'fehlt ' + fehlt.slice(0, 5) : HL.length + ' Zeilen'));
@@ -227,6 +234,42 @@ FALL.speichern = { vor: w => { const r = eigeneW(w); return typeof r === 'string
 FALL.kippen_kaufen = { vor: w => { const x = w.A.je.get('kippen_kaufen'); const o = ort(w, 'laden', o => x.filter(o, w.T) && offen(w, o) && o.pk.length > 1); an(w, o); geld(w.T, 20); return { ziel: o.id, b: bar(w.T) }; }, folge: (w, v) => bar(w.T) < v.b || 'nichts bezahlt' };
 FALL.rauchen = { gegen: g => { g.T.Su.kippen = 0; }, vor: w => { const x = w.A.je.get('kippen_kaufen'); const o = ort(w, 'laden', o => x.filter(o, w.T) && offen(w, o) && o.pk.length > 1); an(w, o); geld(w.T, 20); w.A.tue('kippen_kaufen', o.id); return { n: w.T.Su.kippen }; }, s: 0.5, folge: (w, v) => w.T.Su.kippen === v.n - 1 || 'keine Kippe weniger' };
 FALL.ware_nehmen = { vor: w => { w.W.uhr.stelle(20); const o = ort(w, 'hehler'); an(w, o); geld(w.T, 2000); const e = w.A.tue('hehler_kaufen', o.id, { sorte: sorte0(w), n: 2 }); return e.ok ? { arg: sorte0(w), n: w.T.Wa.in_tasche() } : 'hehler: ' + e.grund; }, s: 0.5, folge: (w, v) => w.T.Wa.in_tasche() === v.n - 1 || 'nichts genommen' };
+
+// ---------- M1b: Kampf, Leben, Inventar (Kerne der Spur C) ----------
+const LB = w => w.T.L, schlecht = (w, n = 40) => { const r = w.T.L.schaden(n, 'schlag'); if (!r || r.ok === false) throw new Error('Schaden geht nicht: ' + (r && r.grund)); };
+const lbOffen = (w, liste) => liste.find(o => w.T.L.offen(o.daten.auf) && (!w.T.Be || !w.T.Be.S.get(o.id) || w.T.Be.S.get(o.id).stand === 'offen'));
+FALL.krankenhaus = { vor: w => { an(w, ort(w, 'krankenhaus')); schlecht(w); geld(w.T, 200); return { b: bar(w.T) }; }, folge: (w, v) => (LB(w).leben === LB(w).R.leben_max && bar(w.T) < v.b) || 'Leben ' + LB(w).leben };
+FALL.verband = { vor: w => { const o = lbOffen(w, w.A.orte('apotheke')); if (!o) return 'keine offene Apotheke'; an(w, o); schlecht(w); geld(w.T, 50); return { ziel: o.id, l: LB(w).leben }; }, folge: (w, v) => LB(w).leben === v.l + LB(w).R.verband_plus || 'Leben ' + LB(w).leben };
+FALL.essen = { vor: w => { const o = lbOffen(w, w.A.orte('imbiss')); if (!o) return 'kein offener Imbiss'; an(w, o); schlecht(w); geld(w.T, 50); return { ziel: o.id, l: LB(w).leben }; }, folge: (w, v) => (LB(w).leben > v.l && LB(w).satt_bis > w.W.uhr.t) || 'Leben ' + LB(w).leben };
+// Waffenhändler: offen nach dem Kern (Schuss misst Öffnung über Wirtschaft)
+const wh = w => { const o = w.A.orte('waffenhaendler').find(o => w.T.Sw.offen(o.daten)); if (!o) return 'kein offener Waffenhändler'; an(w, o); geld(w.T, 3000); return { ziel: o.id }; };
+const hatWaffe = (w, waffe = 'pistole') => { const r = wh(w); if (typeof r === 'string') return r; const e = w.A.tue('waffe_kaufen', r.ziel, waffe); return e.ok ? r : 'kaufen: ' + e.grund; };
+const inHand = (w, waffe = 'pistole') => { const r = hatWaffe(w, waffe); if (typeof r === 'string') return r; const e = w.A.tue('waffe_waehlen', null, waffe); return e.ok ? r : 'wählen: ' + e.grund; };
+FALL.waffe_kaufen = { vor: w => { const r = wh(w); return typeof r === 'string' ? r : Object.assign(r, { arg: 'pistole' }); }, folge: w => w.T.Q.inventar.waffen.includes('pistole') || 'keine Pistole' };
+FALL.munition_kaufen = { vor: w => { const r = hatWaffe(w); if (typeof r === 'string') return r; return Object.assign(r, { arg: 'pistole', n: w.T.Sw.mun.get('pistole').vorrat }); }, folge: (w, v) => w.T.Sw.mun.get('pistole').vorrat === v.n + w.T.Sw.R.waffen.pistole.packung || 'Vorrat ' + w.T.Sw.mun.get('pistole').vorrat };
+FALL.waffe_waehlen = { vor: w => { const r = hatWaffe(w); return typeof r === 'string' ? r : { arg: 'pistole' }; }, folge: w => w.T.Sw.hand() === 'pistole' || 'Hand ' + w.T.Sw.hand() };
+FALL.schiessen = { vor: w => { const r = inHand(w); return typeof r === 'string' ? r : { n: w.T.Sw.z.schuesse }; }, s: 0.5, folge: (w, v) => w.T.Sw.z.schuesse === v.n + 1 || 'Schüsse ' + w.T.Sw.z.schuesse };
+FALL.nachladen = { vor: w => { const r = inHand(w); if (typeof r === 'string') return r; const e = w.A.tue('schiessen'); return e.ok ? {} : 'schießen: ' + e.grund; }, s: 0.05, folge: w => w.T.Sw.lade_w === 'pistole' || 'lädt nicht' };
+// Wurfwaffen: ein offener Laden mit Flaschen
+const wl = w => { const o = w.A.orte('wurfladen').find(o => o.daten.sortiment.includes('flasche') && w.T.Wf.offen(o.daten)); if (!o) return 'kein offener Laden mit Flaschen'; an(w, o); geld(w.T, 50); return { ziel: o.id }; };
+FALL.wurf_kaufen = { vor: w => { const r = wl(w); return typeof r === 'string' ? r : Object.assign(r, { arg: 'flasche', n: w.T.Wf.stueck('flasche') }); }, folge: (w, v) => w.T.Wf.stueck('flasche') === v.n + 1 || 'Stück ' + w.T.Wf.stueck('flasche') };
+FALL.werfen = { vor: w => { const r = wl(w); if (typeof r === 'string') return r; let e = w.A.tue('wurf_kaufen', r.ziel, 'flasche'); if (!e.ok) return 'kaufen: ' + e.grund; e = w.A.tue('waffe_waehlen', null, 'flasche'); if (!e.ok) return 'wählen: ' + e.grund; return { n: w.T.Wf.z.wuerfe }; }, s: 2, folge: (w, v) => w.T.Wf.z.wuerfe === v.n + 1 || 'Würfe ' + w.T.Wf.z.wuerfe };
+// Nahkampf: ein Läufer vor der Figur, Blick auf ihn
+const vor_ihm = w => { const r = neben(w); if (typeof r === 'string') return r; const q = w.T.F.lage(r.m); setz(w.W, q.x + 0.8, q.y); w.W.spieler.blick = Math.PI; return r; };
+FALL.schlagen = { frei: true, vor: w => { const r = vor_ihm(w); return typeof r === 'string' ? r : { n: w.T.K.z.schlaege }; }, s: 0.4, folge: (w, v) => w.T.K.z.schlaege === v.n + 1 || 'Schläge ' + w.T.K.z.schlaege };
+// Geldbörse: Läufer umhauen, bis eine fällt (Nahkampf boerse_p), dann daneben stellen
+const boerse = w => { const K = w.T.K; for (let k = 0; k < 25 && !K.b.length; k++) { const r = vor_ihm(w); if (typeof r === 'string') return r; for (let i = 0; i < 40 && !K.liegt(r.m); i++) { const q = K.F.lage(r.m); setz(w.W, q.x + 0.8, q.y); w.W.spieler.blick = Math.PI; w.A.tue('schlagen'); w.W.laufe_echt(0.35); } w.W.laufe_echt(1); }
+  const B = K.boersen()[0]; if (!B) return 'keine Börse gefallen'; setz(w.W, B.x + 0.5, B.y); return { b: bar(w.T) }; };
+FALL.boerse_aufheben = { vor: boerse, folge: (w, v) => bar(w.T) > v.b || 'nichts aufgehoben' };
+// Inventar C8: Baumarkt (offen), Sturmhaube
+const bm = w => { const o = w.A.orte('ausruester').find(o => o.daten.sortiment.includes('sturmhaube') && w.T.I.offen(o.daten)); if (!o) return 'kein offener Laden mit Sturmhaube'; an(w, o); geld(w.T, 200); return { ziel: o.id }; };
+const haube = w => { const r = bm(w); if (typeof r === 'string') return r; const e = w.A.tue('ausruestung', r.ziel, 'sturmhaube'); return e.ok ? r : 'kaufen: ' + e.grund; };
+FALL.ausruestung = { vor: w => { const r = bm(w); return typeof r === 'string' ? r : Object.assign(r, { arg: 'sturmhaube' }); }, folge: w => w.T.I.hat('sturmhaube') || 'keine Sturmhaube' };
+FALL.sturmhaube_auf = { vor: w => { const r = haube(w); return typeof r === 'string' ? r : {}; }, folge: w => w.T.I.vermummt() || 'nicht vermummt' };
+FALL.sturmhaube_ab = { vor: w => { const r = haube(w); if (typeof r === 'string') return r; const e = w.A.tue('sturmhaube_auf'); return e.ok ? {} : 'auf: ' + e.grund; }, folge: w => !w.T.I.vermummt() || 'noch vermummt' };
+const amVersteck = w => { const r = haube(w); if (typeof r === 'string') return r; const u = w.T.Q.unterschlupfe()[0]; setz(w.W, u.x, u.y); return { ziel: u.id, arg: 'sturmhaube' }; };
+FALL.ablegen = { vor: amVersteck, folge: (w, v) => (!w.T.I.hat('sturmhaube') && w.T.I.lager(v.ziel).length === 1) || 'nicht abgelegt' };
+FALL.holen = { vor: w => { const r = amVersteck(w); if (typeof r === 'string') return r; const e = w.A.tue('ablegen', r.ziel, 'sturmhaube'); return e.ok ? r : 'ablegen: ' + e.grund; }, folge: w => w.T.I.hat('sturmhaube') || 'nicht geholt' };
 // Fälle mit Wagen (Lackieren, Reparieren, Tunen, Rennen): der eigene Wagen vom Händler, Figur sitzt drin
 const imWagen = w => { const r = haendler(w); const e = w.A.tue('auto_kaufen', r.ziel, r.arg); if (!e.ok) return 'kaufen: ' + e.grund; const b = w.T.AH.besitz[0]; if (!w.T.AH.einsteigen && !b.w) return 'Wagen ohne Lage'; w.T.auto = b.w; return { w: b.w }; };
 const zuWerkstatt = w => { const r = imWagen(w); if (typeof r === 'string') return r; const o = ort(w, 'werkstatt', o => offen(w, o)); an(w, o); r.w.x = w.W.spieler.x; r.w.y = w.W.spieler.y; r.w.v = 0; return Object.assign(r, { ziel: o.id }); };
@@ -282,7 +325,7 @@ if (lauf('A2') || lauf('A3')) {
 }
 
 // ---------- A4 Angebot = Kern ----------
-const DIST = ['zu_weit', 'keine_tuer', 'kein_ort', 'nichts_hier', 'kein_halt', 'nicht_moeglich', 'kein_offener_laden', 'keine_offene_werkstatt', 'kein_taxi', 'keine_zelle', 'kein_angebot'];   // kein_angebot: die Schicht bietet etwas an, das der Kern nicht hat (Befund 09.12., 04:25)
+const DIST = ['kein_haendler', 'kein_laden', 'keine_boerse', 'keine_ablage', 'zu_weit', 'keine_tuer', 'kein_ort', 'nichts_hier', 'kein_halt', 'nicht_moeglich', 'kein_offener_laden', 'keine_offene_werkstatt', 'kein_taxi', 'keine_zelle', 'kein_angebot'];   // kein_angebot: die Schicht bietet etwas an, das der Kern nicht hat (Befund 09.12., 04:25)
 // Werte, mit denen A4 den Kern bis zur Abstandsprüfung bringt (sonst lehnt er vorher aus anderem Grund ab)
 const WAGEN = new Set(['rennen_starten', 'reparieren', 'auto_kaufen', 'auto_holen', 'tunen']);
 const ARG0 = { abheben: pf(10), einzahlen: pf(10), ins_versteck: pf(10), aus_versteck: pf(10), waschen: pf(10), fach_einlegen: pf(10), fach_heraus: pf(10) };
@@ -293,13 +336,13 @@ if (lauf('A4')) {
     let w = welt();
     // Wagen-Handlungen nach den Kernen (rennen.wo, autohaendler.wo, schaden.lage messen vom Wagen), nicht nach der Zeile – sonst prüft die Zeile sich selbst (Befund 09.12., 04:30: Gegenprobe „Tuner von der Figur“ blieb grün)
     const wagen = WAGEN.has(x.id);
-    const orte = w => x.wo === 'unterschlupf' ? w.T.Q.unterschlupfe().map(u => ({ id: u.id, pk: [[u.x, u.y]] })) : w.A.orte(x.wo).filter(o => !x.filter || x.filter(o, w.T, w.D));
+    const orte = w => x.wo === 'unterschlupf' ? w.T.Q.unterschlupfe().map(u => ({ id: u.id, pk: [[u.x, u.y]] })) : x.wo === 'boerse' ? (w.T.K ? w.T.K.boersen().map(q => ({ id: q.topf, pk: [[q.x, q.y]] })) : []) : w.A.orte(x.wo).filter(o => !x.filter || x.filter(o, w.T, w.D));   // Börsen: beim Kern gefragt (M1b), nicht über die Schicht
     // Orte, die erst durch einen Zustand passen (eigene Wohnung, Stelle, Schutzgeld): Lage aus dem Fall herstellen
     let v0 = null;
     if ((wagen || !orte(w).length) && FALL[x.id]) { const v = vorS(FALL[x.id], w); v0 = v; if (typeof v === 'string') { pruef(P, false, x.id + ': Lage für A4 nicht herstellbar – ' + v); continue; } }
     const liste = orte(w);
     if (!liste.length) { pruef(P, false, x.id + ': keine Orte (' + x.wo + ')'); continue; }
-    const r = x.r(w.T); let n = 0;
+    const r = x.r(w.T); let n = 0; const beide = [];
     for (const o of liste.slice(0, 4)) {
       const p = o.pk[o.pk.length - 1], q = o.pk[0], dx = p[0] - q[0], dy = p[1] - q[1], l = Math.hypot(dx, dy), ux = l > 0.01 ? dx / l : 1, uy = l > 0.01 ? dy / l : 0;   // ein Punkt: nach Osten (Befund 09.12., 03:30: „|| 1“ machte die Richtung 0 – innen und außen lagen auf dem Punkt)
       // innen: am Rand (r − 0,05 m) vom äußeren Punkt weg; angeboten, und der Kern sagt nicht „zu weit“
@@ -307,7 +350,10 @@ if (lauf('A4')) {
       const hin = (xx, yy) => { if (wagen && w.T.auto) { w.T.auto.x = xx; w.T.auto.y = yy; w.T.auto.v = 0; setz(w.W, xx + 60, yy + 60); } else setz(w.W, xx, yy); };
       hin(p[0] + ux * (r - 0.05), p[1] + uy * (r - 0.05));
       const Z = w.A.ziele(x).map(z => z.id);
-      if (!Z.includes(o.id)) { pruef(P, false, x.id + ' ' + o.id + ': am Rand innen nicht angeboten'); continue; }
+      // nicht angeboten: nur richtig, wenn auch der Kern dort ablehnt (Wand dazwischen, zu) – sichtbar gezählt (LM8); sonst rot
+      if (!Z.includes(o.id)) { const k = AK3.form(x.tue(w.T, o.id, x.id in ARG0 ? ARG0[x.id] : (v0 && typeof v0 === 'object' ? v0.arg : undefined)));
+        if (!k.ok && DIST.includes(k.grund)) { beide.push(o.id + ' (' + k.grund + ')'); continue; }
+        pruef(P, false, x.id + ' ' + o.id + ': am Rand innen nicht angeboten, Kern ' + (k.ok ? 'führt aus' : 'sagt „' + k.grund + '“')); if (k.ok) w = welt(); continue; }
       // und in der sichtbaren Liste (höchstens liste_max): verdrängt nur von anderen Orts- oder Lage-Handlungen, nie von „überall“
       { const L = w.A.angebote(); if (!L.some(a => a.h === x.id) && !(L.length >= w.A.R.liste_max && L.every(a => a.rang < 2))) pruef(P, false, x.id + ' ' + o.id + ': im Radius, aber nicht in der Liste (' + L.map(a => a.h).join(',') + ')'); }
       const roh = x.tue(w.T, o.id, x.id in ARG0 ? ARG0[x.id] : (v0 && typeof v0 === 'object' ? v0.arg : undefined)); const e = AK3.form(roh);
@@ -323,7 +369,7 @@ if (lauf('A4')) {
       if (fern && !w.A.ziele(x).length) { const k = AK3.form(x.tue(w.T, o.id, x.id in ARG0 ? ARG0[x.id] : (v0 && typeof v0 === 'object' ? v0.arg : undefined))); if (k.ok) { pruef(P, false, x.id + ' ' + o.id + ': außen nicht angeboten, aber der Kern führt aus'); w = welt(); if ((wagen || !orte(w).length) && FALL[x.id]) v0 = vorS(FALL[x.id], w); } }
       n++;
     }
-    pruef(P, n > 0, x.id + ': ' + n + ' Orte am Rand geprüft (r = ' + r + ' m)');
+    pruef(P, n > 0, x.id + ': ' + n + ' Orte am Rand geprüft (r = ' + r + ' m)' + (beide.length ? '; am Rand von Schicht und Kern abgelehnt: ' + beide.join(', ') : ''));
   }
   // Personen: Kontaktabstand von Leute II
   // ein Läufer, neben dem im Umkreis von 2·Kontakt + 5 m kein anderer steht – sonst misst „außen“ den Nachbarn (Befund 09.12., 04:20: Gegenprobe „Person zu weit“ blieb grün)
@@ -335,6 +381,31 @@ if (lauf('A4')) {
     setz(w.W, q.x + rk - 0.05, q.y); const pi = w.A.person(); pruef(P, pi === m && w.T.N2._nah(pi), 'Person am Rand innen: ' + (pi === m ? 'angeboten, Kern nah' : pi ? 'ein anderer angeboten' : 'nicht angeboten'));
     setz(w.W, q.x + rk + 1, q.y); const pa = w.A.person(); pruef(P, !pa, 'Person 1 m außen: ' + (pa ? 'angeboten (Kern ' + (w.T.N2._nah(pa) ? 'nah' : 'NICHT nah') + ')' : 'nicht angeboten') + ', Läufer Nr. ' + m.nr);
   }
+}
+
+
+// ---------- A8 Zusammenspiel Kampf (M1b): Schlagen über die Schicht wirkt auf Crews und Szenen ----------
+if (lauf('A8')) {
+  const P = 'A8 Zusammenspiel Kampf';
+  try {
+  // Crews: Schlag auf ein Mitglied → Respekt seiner Crew sinkt (crews.js respekt.schlag), Ereignis crew_respekt
+  { const w = welt(); let m = null;
+    for (const h of w.A.orte('halt_bus')) { an(w, h); w.W.laufe_echt(4); m = w.T.F.leute.find(x => w.T.C.mitglied(x) && !w.T.K.liegt(x)); if (m) break; }
+    if (!m) pruef(P, false, 'Crews: kein Mitglied an einem Bushalt gefunden');
+    else { const c = w.T.C.mitglied(m).crew, r0 = w.T.C.respekt(c), z0 = w.W.ereignisse.zaehler.crew_respekt || 0, q = w.T.F.lage(m); setz(w.W, q.x + 0.8, q.y); w.W.spieler.blick = Math.PI;
+      const e = w.A.tue('schlagen'); w.W.laufe_echt(1);
+      pruef(P, e.ok && e.roh && e.roh.treffer !== false && w.T.C.respekt(c) < r0 && (w.W.ereignisse.zaehler.crew_respekt || 0) > z0, 'Crews: Schlag auf Mitglied Nr. ' + m.nr + ' (' + c + ') → ' + (e.ok ? (e.roh.treffer === false ? 'kein Treffer' : 'Respekt ' + r0 + ' → ' + w.T.C.respekt(c)) : e.grund)); } }
+  // Szenen: eine laufende Prügelei, die Figur schlägt einen Beteiligten → die Szene endet als gestört (szenen.js)
+  { const w = welt(); let e0 = null;
+    for (const h of w.A.orte('halt_bus')) { an(w, h); w.W.laufe_echt(4); e0 = w.T.Z.starte('pruegelei'); if (e0 && e0.ok) break; }
+    if (!e0 || !e0.ok) pruef(P, false, 'Szenen: keine Prügelei startbar (' + (e0 && e0.grund) + ')');
+    else { const S = w.T.Z.szene, a = w.T.Z.finde(S.a ?? S.t ?? (S.leute && S.leute[0])); w.W.laufe_echt(0.5);
+      if (!a) pruef(P, false, 'Szenen: Beteiligter nicht gefunden (' + JSON.stringify(Object.keys(S)) + ')');
+      else { const g0 = w.T.Z.z.gestoert, q = w.T.F.lage(a); setz(w.W, q.x + 0.8, q.y); w.W.spieler.blick = Math.PI; const e = w.A.tue('schlagen'); w.W.laufe_echt(1);
+        pruef(P, e.ok && !w.T.Z.szene && w.T.Z.z.gestoert > g0, 'Szenen: Schlag auf Nr. ' + a.nr + ' → ' + (e.ok ? (w.T.Z.szene ? 'Szene läuft weiter' : 'Szene beendet, gestört ' + g0 + ' → ' + w.T.Z.z.gestoert) : e.grund)); } } }
+  // Leben: Treffer der Polizei/Gegner sind nicht Teil der Schicht; hier: nach dem Krankenhaus ist Schlagen wieder möglich (Leben sperrt im Krankenhaus)
+  { const w = welt(); w.T.L.tod('schlag'); const e = w.A.tue('schlagen'); pruef(P, !e.ok, 'Leben: im Krankenhaus (nach Tod) schlagen → ' + (e.ok ? 'GELUNGEN (falsch)' : e.grund)); }
+  } catch (er) { pruef(P, false, 'bricht ab: ' + er.message); }   // ein fehlender Kern ist ein Befund, kein Absturz (LM10)
 }
 
 // ---------- A5 Keine Knöpfe, keine Seite; A6 Geld nur über Kerne (statisch) ----------

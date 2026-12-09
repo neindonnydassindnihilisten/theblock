@@ -38711,6 +38711,41 @@
     "f6": "Kleinster Schritt: Prüfung und Soll; nichts im Spiel geändert (welt3.py, Motor, Karte unverändert)."
    },
    "pruefer": "Zweiter Prüfer (Unteragent, 09.12., rund 05:00): 18 Befunde, ein falscher Erzeuger war grün; behoben bzw. offen mit Grund – docs/plan/bauzettel-haeuser-innen-mh.md, Abschnitt 3b."
+  },
+  {
+   "id": "2026-12-09-0519-m1b",
+   "zeit": "2026-12-09 05:19",
+   "eingetragen": "2026-12-09 05:21",
+   "wortlaut": "Geplanter Lauf Strang M (strang-lauf.md 6b): M1b – Handlungen der C-Kerne (Leben, Nahkampf, Schuss, Wurf, Inventar, Crews, Szenen) in der Aktionsschicht.",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "aktionen",
+   "deutung": "Die Kerne der Spur C hängen in der Spieldatei über ihr verknuepfe(); in Node fehlten sie in der Gesamtwelt der Prüfung. Neu: src/k3/gesamt_c.js hängt sie in derselben Reihenfolge und mit denselben Übergaben wie die Probe-Dateien an. Die Lücken M1b in der Liste werden Handlungen mit Kern-Aufruf (Krankenhaus, Verband, Essen, Waffe/Munition/Wurfwaffe kaufen, Ausrüstung, Schlagen, Schießen, Werfen, Nachladen, Waffe wählen, Börse aufheben, Sturmhaube); Crews und Szenen sind keine eigenen Tasten, sie wirken über Schlagen/Schießen – geprüft als Zusammenspiel.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "C-Kerne in der Gesamtwelt der Prüfung wie in der Spieldatei",
+     "status": "offen"
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung zuerst: Soll-Liste und Fälle für M1b, Ausgangswert rot",
+     "status": "offen"
+    },
+    {
+     "nr": 3,
+     "text": "Handlungen der C-Kerne in aktionen.js, A1–A7 grün, Gegenproben rot",
+     "status": "offen"
+    },
+    {
+     "nr": 4,
+     "text": "Zusammenspiel: Schlag auf Crew-Mitglied ändert Respekt, Eingreifen beendet Szene",
+     "status": "offen"
+    }
+   ]
   }
  ]
 }

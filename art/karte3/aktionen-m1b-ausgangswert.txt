@@ -1,0 +1,61 @@
+Ausgangswert M1b (Lauf M, 2026-12-09 05:29): Prüfung mit den Fällen M1b auf aktionen.js vom Stand M1a (Commit f8a5846), C-Kerne über gesamt_c.js in der Welt
+=== Prüfung Aktionsschicht (test/k3-aktionen.cjs) ===
+  ✗ A1 Liste vollständig
+      crews: soll „automatisch“ sein (wirkt über Schlagen/Schießen, M1b), ist Lücke
+      szenen: soll „automatisch“ sein (wirkt über Schlagen/Schießen, M1b), ist Lücke
+      krankenhaus: soll gebaut sein (Kern der Gesamtwelt vorhanden), ist aber ohne Aufruf
+      schlagen: soll gebaut sein (Kern der Gesamtwelt vorhanden), ist aber ohne Aufruf
+      schiessen: soll gebaut sein (Kern der Gesamtwelt vorhanden), ist aber ohne Aufruf
+      werfen: soll gebaut sein (Kern der Gesamtwelt vorhanden), ist aber ohne Aufruf
+      waffe_kaufen: soll gebaut sein (Kern der Gesamtwelt vorhanden), ist aber ohne Aufruf
+      munition_kaufen: soll gebaut sein (Kern der Gesamtwelt vorhanden), ist aber ohne Aufruf
+      fehlt: wurf_kaufen
+      fehlt: nachladen
+      fehlt: waffe_waehlen
+      fehlt: boerse_aufheben
+      verband: soll gebaut sein (Kern der Gesamtwelt vorhanden), ist aber ohne Aufruf
+      ausruestung: soll gebaut sein (Kern der Gesamtwelt vorhanden), ist aber ohne Aufruf
+      fehlt: sturmhaube_auf
+      fehlt: sturmhaube_ab
+      fehlt: ablegen
+      fehlt: holen
+      essen: soll gebaut sein (Kern der Gesamtwelt vorhanden), ist aber ohne Aufruf
+      crews: noch Lücke M1b
+      szenen: noch Lücke M1b
+      essen: noch Lücke M1b
+      krankenhaus: noch Lücke M1b
+      schlagen: noch Lücke M1b
+      schiessen: noch Lücke M1b
+      werfen: noch Lücke M1b
+      waffe_kaufen: noch Lücke M1b
+      munition_kaufen: noch Lücke M1b
+      ausruestung: noch Lücke M1b
+      verband: noch Lücke M1b
+      Liste als Markdown: 109 Zeilen
+      Soll 117, Kern 109, davon gebaut 79
+  ✓ A2 Jede Handlung wirkt
+      taxi_einsteigen: danach angeboten nur fahrt_taxi
+      taxi_einsteigen: am Laden L001 angeboten nur fahrt_taxi
+      bus_einsteigen: danach angeboten nur fahrt_bus
+      bus_einsteigen: am Laden L001 angeboten nur fahrt_bus
+      tram_einsteigen: danach angeboten nur fahrt_tram
+      tram_einsteigen: am Laden L001 angeboten nur fahrt_tram
+      untertauchen: danach angeboten nur drin
+      untertauchen: am Laden L001 angeboten nur drin
+  ✓ A3 Ereignis kommt an
+  ✓ A4 Angebot = Kern
+      Person am Rand innen: angeboten, Kern nah
+      Person 1 m außen: nicht angeboten, Läufer Nr. 5
+  ✓ A5 Keine Knöpfe
+      Seitenzugriffe: keine
+  ✓ A6 Geld nur über Kerne
+      Buchungen/Zufall in aktionen.js: keine
+      G.pruefe() nach Handlungen: alles 0
+  ✓ A7 Gleichlauf
+      gleich (2059130324)
+  ✗ A8 Zusammenspiel Kampf
+      Crews: Schlag auf Mitglied Nr. 15 (meile) → luecke
+      Szenen: Schlag auf Nr. 3 → luecke
+      Leben: im Krankenhaus (nach Tod) schlagen → luecke
+ERGEBNIS: 6 von 8 Prüfungen grün
+EXIT 1
