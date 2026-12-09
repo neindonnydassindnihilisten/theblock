@@ -86,15 +86,15 @@
       for (const t of LT[h.nr] || []) { const i = kanteBei(t), wa = wandRicht(P, i, t), A = P[i], dx = wa.B[0] - A[0], dz = wa.B[1] - A[1], tt = Math.max(0, Math.min(1, ((t[0] - A[0]) * dx + (t[1] - A[1]) * dz) / (dx * dx + dz * dz || 1)));
         const lk = Math.hypot(dx, dz) || 1, tk = Math.max(0.7 / lk, Math.min(1 - 0.7 / lk, tt)), c = [r3(A[0] + dx * tk), r3(A[1] + dz * tk)];   // ganz auf der Wand, nicht über der Ecke (Befund 4)
         // WH18 (H1a Rest, entschieden nach Vorschlag): liegt der Punkt am Pfeiler, rückt die Tür in die nächste Achse, die das Raster als Öffnung im EG kennt
-        // (T, H, L, S, D), höchstens so weit, dass sie den Punkt noch überdeckt (Tür ±b/2 + 0,5 m); Breite dann 0,9–1,2 m, ganz in der Achse
+        // (T, H, L, S, D), höchstens so weit, dass sie den Punkt noch überdeckt (Tür ±b/2 + 0,45 m, Prüfung ±b/2 + 0,5 m); Breite dann 0,9–1,2 m, ganz in der Achse
         let cc = c, bb = 1.2; { const Wr = h.waende.find(W => W.i === i), uP = (t[0] - A[0]) * wa.d[0] + (t[1] - A[1]) * wa.d[1];   /* Punkt der Karte, nicht der an die Wand gerückte */
-          const inAchse = Wr && Wr.achsen.some(a => /[THLSD]/.test(a.r) && Math.abs((a.c[0] - A[0]) * wa.d[0] + (a.c[1] - A[1]) * wa.d[1] - uP) <= a.b / 2 - 0.6);
+          const inAchse = Wr && Wr.achsen.some(a => /^[THLSD]$/.test(a.r) && Math.abs((a.c[0] - A[0]) * wa.d[0] + (a.c[1] - A[1]) * wa.d[1] - uP) <= a.b / 2 - 0.6);
           if (Wr && !inAchse) { let best = null;
             for (const a of Wr.achsen) { if (!/^[THLSD]$/.test(a.r)) continue; const ua = (a.c[0] - A[0]) * wa.d[0] + (a.c[1] - A[1]) * wa.d[1];
               for (const b of [1.2, 1.1, 1.0, 0.9]) { const lo = ua - a.b / 2 + b / 2 + 0.02, hi = ua + a.b / 2 - b / 2 - 0.02; if (lo > hi) continue; const u = Math.max(lo, Math.min(hi, uP));
                 if (Math.abs(u - uP) <= b / 2 + 0.45 && (!best || Math.abs(u - uP) < best.d)) { best = { d: Math.abs(u - uP), u, b }; break; } } }
             if (best) { cc = [r3(A[0] + wa.d[0] * best.u), r3(A[1] + wa.d[1] * best.u)]; bb = best.b; } } }
-        if (lk >= 1.4 && !O.some(o => o.art === 'tuer' && o.i === i && Math.abs((c[0] - o.c[0]) * wa.d[0] + (c[1] - o.c[1]) * wa.d[1]) <= o.b / 2 + 0.5)) {
+        if (lk >= 1.4 && !O.some(o => o.art === 'tuer' && o.i === i && Math.abs((cc[0] - o.c[0]) * wa.d[0] + (cc[1] - o.c[1]) * wa.d[1]) <= o.b / 2 + 0.5)) {   // mit der gerückten Lage (Befund 4)
           const o = { art: 'tuer', c: cc, b: bb, y0: h.z, y1: r3(h.z + 2.4), d: wa.d, n: wa.n, i, r: 'K' }; O.push(o); tueren.push(o); } }
       // Zugang ohne eigene Tür: Durchgang zum Nachbarkörper (beide Seiten), sonst Hoftür auf einer Wand ohne Raster (WH7)
       for (const z of zugaenge(h.haus)) if (z.a === h.nr || z.b === h.nr) { const i = kanteBei(z.c), wa = wandRicht(P, i, z.c);
@@ -166,11 +166,11 @@
         .sort((a, b) => a.u - b.u);
       const zielB = M.zimmer[h.art] || 4.2;
       // Pfeiler: Mitten zwischen benachbarten Achsen der Hauptwand
-      const pfeiler = []; { const ach = []; for (const W of h.waende) for (const a of W.achsen) { const q = F.l(a.c[0], a.c[1]); if (Math.abs(q[1]) < 0.2) ach.push(q[0] + 0 * a.b); }
+      const pfeiler = [], oeffU = []; { const ach = []; for (const W of h.waende) for (const a of W.achsen) { const q = F.l(a.c[0], a.c[1]); if (Math.abs(q[1]) < 0.2) { ach.push(q[0]); if (a.r !== 'W') oeffU.push([q[0], Math.min(1.2, a.b - 0.4) / 2 + 0.1]); } }
         ach.sort((a, b) => a - b); for (let i = 0; i + 1 < ach.length; i++) pfeiler.push((ach[i] + ach[i + 1]) / 2); }
       const teile = (a, b) => { const out = []; let x = a;
         while (b - x > zielB + M.zimmerMin * 0.5) { let best = null; const kand = pfeiler.length ? pfeiler : []; for (const p of kand) if (p - x >= M.zimmerMin && b - p >= M.zimmerMin && (best === null || Math.abs(p - x - zielB) < Math.abs(best - x - zielB))) best = p;
-          if (best === null) { best = x + zielB; if (b - best < M.zimmerMin) best = (x + b) / 2; }   /* ohne passenden Pfeiler: Schnitt nach Zielbreite statt eines breiten Saals (H1a Rest; Wand vor einem Fenster spart die Plausibilität aus) */ if (best <= x + 1e-6) break; out.push(best); x = best; }
+          if (best === null) { best = x + zielB; if (b - best < M.zimmerMin) { if (!pfeiler.length) break; best = (x + b) / 2; } const o = oeffU.find(([u, r]) => Math.abs(best - u) < r); if (o) { const k = [o[0] - o[1], o[0] + o[1]].filter(v => v - x >= M.zimmerMin && b - v >= M.zimmerMin).sort((p, q) => Math.abs(p - best) - Math.abs(q - best))[0]; if (k !== undefined) best = k; } }   /* ohne passenden Pfeiler: Schnitt nach Zielbreite statt eines breiten Saals, neben die Öffnung der Hauptwand gerückt, wenn es geht – sonst spart die Plausibilität unten die Wand vor der Öffnung aus (WH22, Befund 3 des zweiten Prüfers) */ if (best <= x + 1e-6) break; out.push(best); x = best; }
         return out; };
       // Schnitte: {u, art: 'th' (Treppenhausseite), 'trenn' (zwischen Wohnungen), 'zimmer'}
       const schn = []; const bereiche = []; let links = umin;
@@ -225,9 +225,9 @@
       for (const q of streifen) { const ua = q.a <= umin + 1e-6 ? umin - 1 : q.a, ub = q.b >= umax - 1e-6 ? umax + 1 : q.b;
         for (const c of cellsOf(q)) { const pl = kappe(PL, ua, ub, c.v0, c.v1); if (pl.length < 3 || flaeche(pl) < 0.3) continue; zellen.push(Object.assign({ q, pl, th: c.own === 'TH' ? q.th : null }, c)); } }
       // große Zellen (ab 45 m², mindestens 4,8 m tief) werden quer geteilt: keine Ein-Raum-Wohnung, kein Saal (H1a Rest, HI7 „in einem Raum“)
-      for (let i = zellen.length - 1; i >= 0; i--) { const z = zellen[i]; if (z.th || z.own === 'FLUR' || flaeche(z.pl) < 45) continue; const vs = z.pl.map(p => p[1]), r0 = Math.max(z.v0, Math.min(...vs)), r1 = Math.min(z.v1, Math.max(...vs));
+      if (h.art !== 'halle' && h.art !== 'schuppen' && s >= 2) for (let i = zellen.length - 1; i >= 0; i--) { const z = zellen[i]; if (z.th || z.own === 'FLUR' || flaeche(z.pl) < 45) continue;   /* nur Häuser mit Wohnungen; im EG eines Ladens oder Hauses ohne Treppenhaus bleibt die Teilung ohne Wand (Befund 1); Hälften werden wieder geprüft (Befund 2) */ const vs = z.pl.map(p => p[1]), r0 = Math.max(z.v0, Math.min(...vs)), r1 = Math.min(z.v1, Math.max(...vs));
         if (r1 - r0 < 2 * M.zimmerMin) continue; const m = r3((r0 + r1) / 2), a = kappe(z.pl, -1e9, 1e9, -1e9, m), b = kappe(z.pl, -1e9, 1e9, m, 1e9); if (a.length < 3 || b.length < 3) continue;
-        zellen.splice(i, 1, Object.assign({}, z, { pl: a, v1: m }), Object.assign({}, z, { pl: b, v0: m })); }
+        zellen.splice(i, 1, Object.assign({}, z, { pl: a, v1: m, halb: z.halb || i + 1 }), Object.assign({}, z, { pl: b, v0: m, halb: z.halb || i + 1 })); i += 2; }
       // Wohnungen auf Flurseiten: Zellen je Band vom Treppenhaus nach außen sammeln, bis die Zielgröße erreicht ist (Rest unter der halben Zielgröße zur letzten)
       for (const e of flurSeite) { const rechts = e.endsWith('R');
         for (const z of zellen) if (z.q.th && !z.th && z.own === e) z.band = 'h';   // Hinterraum zählt zur Hofseite, als erster (am Treppenhaus)
@@ -244,12 +244,12 @@
             for (const z of zellen) { const eng = !z.th && z.own !== 'FLUR' && !stehen(z.pl, 0.9); z.eingang = eng && z.tuerHinter; z.schmal = eng && !z.eingang; }   // hinter einer Außentür immer ein Raum (schmal: Eingangsflur)
       // Wohnungen unter wohnMin nach wirklicher Fläche (ohne Nischen und Wandreste; z. B. der Hinterraum allein im Hofband, schmale Seite neben dem Treppenhaus)
       // gehen an die kleinste andere Wohnung am selben Treppenhaus, die danach höchstens wohnMax hat (WH13, H1a Rest)
-      if (mut !== 'eineWohnung') for (let runde = 0; runde < 4; runde++) { const gs = {}; for (const z of zellen) if (!z.th && !z.schmal && /^T\d+[LR]/.test(z.own)) gs[z.own] = (gs[z.own] || 0) + flaeche(z.pl);
+      if (mut !== 'eineWohnung') for (let runde = 0; runde < 4; runde++) { const gs = {}, ga = {}; for (const z of zellen) if (!z.th && /^T\d+[LR]/.test(z.own)) { ga[z.own] = (ga[z.own] || 0) + flaeche(z.pl); if (!z.schmal) gs[z.own] = (gs[z.own] || 0) + flaeche(z.pl); }   // gs: Räume, ga: mit Nischen (Grenze 140, Befund 6)
         let neu = false;
         for (const w of Object.keys(gs).sort((x, y) => gs[x] - gs[y])) { if (gs[w] >= M.wohnMin || gs[w] <= 0) continue; const ti = w.match(/^T\d+/)[0];
           const ziel = Object.keys(gs).filter(x => x !== w && gs[x] > 0 && x.match(/^T\d+/)[0] === ti).sort((x, y) => gs[x] - gs[y]);
-          const zu = ziel.find(x => gs[x] + gs[w] <= M.wohnMax); if (!zu) continue;
-          for (const z of zellen) if (z.own === w) z.own = zu; gs[zu] += gs[w]; gs[w] = 0; neu = true; }
+          const zu = ziel.find(x => (ga[x] || 0) + (ga[w] || 0) <= M.wohnMax); if (!zu) continue;
+          for (const z of zellen) if (z.own === w) z.own = zu; gs[zu] += gs[w]; gs[w] = 0; ga[zu] = (ga[zu] || 0) + (ga[w] || 0); ga[w] = 0; neu = true; }
         if (!neu) break; }
       // Eigentümer je Geschoss: im EG Ladenseite und Haus ohne Treppenhaus ohne Wohnung
       const ownG = (z, g) => { if (z.own === 'TH') return 'TH'; const e = z.q.eig; if (g === 0 && !TH.length) return 'R0'; if (g === 0 && ladenSeite.has(e)) return 'L:' + e; return z.own; };
@@ -265,6 +265,7 @@
           wl.push({ A: a, B: b, g, tueren: tu, gel: !!gel, trenn: !!trenn }); } };
       // Entscheidung je Grenze zweier Zellen: keine Wand, Wand mit Tür, Wand ohne Tür (trenn: zwischen zwei Wohnungen)
       const grenze = (A, B, g, flurTuer) => { const a = ownG(A, g), b = ownG(B, g);
+        if (A.halb && A.halb === B.halb && a === b && !istWohnung(a)) return { keine: true };   // geteilte Wohnzelle im Laden-EG: ein Raum (WH23)
         if (a === b && (a === 'FLUR' || A.schmal || B.schmal)) return { keine: true };
         if (a === b) return { tuer: true };
         if (a === 'TH' || b === 'TH') return { tuer: false, th: true, w: a === 'TH' ? b : a };
