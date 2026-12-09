@@ -76,3 +76,30 @@ A1–A7 grün auf `D` der Hauptfassung, alle Gegenproben rot, Liste als Doc, zwe
 
 ## Zweiter Prüfer (M1b, 09.12., 05:3x): 16 Befunde, behoben
 1 Ermittlung-Tempo → als Wahl W-M1-6 im Kopf von gesamt_c.js; 2 Verknüpfung ungeprüft → A8 prüft alle 9 Kerne und die Mäntel, 3 Gegenproben; 3–5 Wurfladen, Ausrüster, Börse ohne Frage an den Kern → `frage`; 6 Crews-Text ohne „schuesse“ → ergänzt; 7–9 A4 las Radius und Orte aus der Zeile, Kern lehnte vorher aus anderem Grund ab → Radius aus dem Kern, Orte aus den Daten, Zustand und Argument je Ort aus dem Fall; 10 Gegenprobe Ablage hing an einer Wand → bleibt (S1 hat sie, deterministisch), dazu „Ausrüstung ohne Frage“; 11 „beide abgelehnt“ zu weich → Zeitgründe ausgenommen, n ≥ beide, Summe sichtbar; 12–14 Folgen Schlag (Treffer), Schuss (Magazin), Wurf (Stück), Nachladen (Magazin voll) geschärft; 15 A8 Leben prüft den Grund und die Entlassung; 16 Gegenproben ergänzt (Wurfladen-Radius, Ausrüstung ohne Frage, Wurf ohne Inventar, Inventar ohne Schuss, Kampfreaktion fehlt). Börse hinter einer Wand: keine Gegenprobe (keine solche Stelle in den Daten herstellbar ohne Eingriff) – offen.
+
+## 9. Teil M1c – Einbau in die Hauptfassung (Lauf M, ab 09.12.2026, 07:22; Auftrag 2026-12-09-0718-m1c)
+**Was:** Die Seite baut die Welt T aus ihren eigenen Teilen (`window.__geld` … `__ausbauA`, `__leben` … `__wurf`; dieselben Objekte, die die Probe-Dateien erzeugt haben – wie `gesamt_probe.js` und der Spielstand A11) und hängt `K3.Aktionen3` daran. Neue Datei `tools/karte3/aktionen_schicht.js`, eingebaut in `welt3.py` im Block `MH-M M1c` nur mit `SPIEL=1` und `MH_M=1`.
+- **Hinweis** unten in der Mitte: „[E] <Handlung>“ für das oberste Angebot am Ort, bei einer Person oder in einer Lage (Fahrt, Gewahrsam, drinnen); die 16 Überall-Handlungen nur im Menü. Text sachlich aus der Liste, keine Namen.
+- **Taste E** (Wahl W-M1-9, kippbar): führt das oberste Angebot aus, wenn eins da ist; hat es Varianten (Argument), öffnet E das Menü L. Abgefangen wird E nur dann (sonst dreht E wie bisher die Kamera) und nie im Kampfgelände der Kampfprobe (dort gehört E dem Greifen). Keine Ziffern außerhalb des Menüs (1–4 sind Kamera und Gänge).
+- **Menü L** (`spiel.js`, Abschnitt `// MH-M`): statt der Entwickler-Knöpfe (Tabellen AN, UNTERWEGS) die Angebote der Schicht, Gruppen „Hier“, „Person“, „Unterwegs/Lage“, „Überall“; je Handlung mit Argument die Varianten aus den Kernen (Waffen aus `Sw.R.waffen`, Wurfwaffen aus `Wf.R.waffen`, Ausrüstung aus `I.DI`, Modelle aus `AH.angebot`, Tuning-Arten wie die Probe, Ware aus `Wa.R.sorten`, Beträge 10/50/100 DM bzw. alles, Bestechen 20/50/100 DM wie die Probe, Ziele aus `TX.ziele()`/`M.ziele()`). Ohne Schicht (`MH_M` aus) bleibt das Menü wie bisher.
+- **Meldung** nach jeder Handlung über die Meldung der Spielschicht (`melde`): Text der Handlung, „ok“ oder Grund des Kerns als `[grund]`, Bargeld-Änderung (Entscheidung 25.11., gamedesign-1125.md).
+- **Sprungpunkte** „Test: Aktion – …“ in „Neu zum Testen“ (aus D beim Bau: Kiosk, Geldautomat, Telefonzelle, Bushalt, Waffenhändler, Imbiss).
+**Nicht:** keine Kerne, kein Motor (`welt_motor.html`), kein `fahren.js`, keine Karte; keine HUD- oder Menü-Gestaltung (das ist U); keine neuen Texte außer sachlichen Platzhaltern; Gegenproben-Schalter `?aktionenGegenprobe=…` nur in der Schicht.
+
+### Prüfung zuerst (`test/k3-aktionen-welt.cjs`, Playwright, auf der gebauten Datei)
+AW0 lädt ohne Fehler, Schicht da · AW1 T vollständig (jeder Kurzname, den eine gebaute Handlung braucht, ist in T; gezählt aus HANDLUNGEN) · AW2 Gleichlauf: an jedem Sprungpunkt dieselben Ort-Angebote wie Node (gesamt.js + gesamt_c.js auf D derselben Datei, gleiche Uhr und Stelle) · AW3 Hinweis zeigt das oberste Angebot der Schicht, ohne Angebot kein Hinweis · AW4 E führt es aus (Zähler der Schicht, Bargeld), Kamera dreht dabei nicht; ohne Angebot wird E nicht abgefangen · AW5 Menü L zeigt die Angebote der Schicht (keine Knopf-Einträge), Enter führt aus · AW6 im Kampfgelände bleibt E beim Kampf · AW7 Varianten: jede gebaute Handlung mit Argument hat Varianten, und der Kern versteht die erste (Antwort mit ok oder grund, kein Absturz).
+Gegenproben (`--gegenprobe`): `hinweis` (kein Hinweis), `e` (E tut nichts), `menue` (Menü bleibt bei den Knöpfen), `teil` (Sw fehlt in T), `ort` (Schicht misst 30 m daneben), `kampf` (E auch im Gelände), `variante` (falsches Argument) – jede muss rot werden.
+
+## Quellen (M1c)
+- `mechaniken-plan.md` (Stand 09.12.): U „Aktionsanzeige der Aktionsschicht; ersetzt das Entwickler-Fenster als Bedienung (das bleibt auf U für Tests)“.
+- `gamedesign-1125.md` (Stand 25.11.): „eine Meldung je Handlung und Topf … 3 s“.
+- `ausbau-1127.md` (Stand 27.11.): `welt_motor.html` gesperrt.
+- `strang-lauf.md` (Stand 09.12., 01:30): Bau mit Schalter, Sicherung, Ladetest, Sprungpunkte, `// MH-M`-Abschnitte in gemeinsamen Dateien.
+- Bauzettel M1 Abschnitt 1: „Menü L der Spielschicht ruft dann die Aktionsschicht statt der Entwickler-Knöpfe.“
+- `geplant-nicht-im-plan.md` (Stand 09.12.): „15 Anzeigen und Bedienung“ noch nicht durchgegangen → Taste ist Vorgabe, kippbar.
+
+## Annahmen (M1c, vor dem Bau an Quelltext und Daten geprüft)
+1. Die Teile der Seite sind dieselben Kerne wie in Node (Probe-Dateien rufen dieselben Klassen mit denselben Daten): `gesamt_probe.js` Z. 10–12 baut T genauso; `ausbau_a_probe.js` A11 ebenso. Geprüft wird es in AW2.
+2. `W.spieler` folgt der Figur (x = sp.x, y = sp.z): `spiel.js` misst `abst` damit gegen Laden-Koordinaten aus D. Geprüft in AW2 (Abstand nach Sprung < 0,5 m).
+3. E dreht im Motor die Kamera (`welt_motor.html` Z. 339, `taste.KeyE`); die Kampfprobe fängt E nur im Gelände ab (`kampfprobe_schicht.js` Z. 47–51). Ziffern 1–4 schalten Sicht bzw. Gänge (Z. 286–287).
+4. Fahrzeug der Figur: wie `autoklau_probe.js` Z. 18 (`imAuto` → Wagen des Autoklau-Kerns).
