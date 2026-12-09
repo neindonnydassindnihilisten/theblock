@@ -1,6 +1,12 @@
-# Kurzstand Strang M (Stand 09.12.2026, 15:5x – U3c fertig)
+# Kurzstand Strang M (Stand 09.12.2026, 17:3x – K1a fertig, K1b offen)
 
 ## Stand
+- **K1a fertig** (Lauf M 09.12., 16:19–17:3x, Auftrag 2026-12-09-1619-k1, Bauzettel `bauzettel-basis-mh.md`): Kesselhaus als Basis – Rechnung und Handlungen. **K1 geteilt:** K1a Kern (fertig), **K1b in der Welt** (nächster Lauf), K1c nur falls nötig.
+  - Kern `src/k3/basis.js` (`K3.Basis3`, Klasse `Basis`, Stufe `folgen`, ohne Zufall): Ort aus `D.innen` (Umriss, Stellflächen, Ebene über `spieler.h`); **Anfang** `neues_spiel()` → knast → anwalt → schluessel → unterwegs (Figur am Bahnhofsvorplatz, Bargeld 0: Startgeld als Honorar an den Anwalt, W-K1-1; Ziel Kesselhaus-Tür) → Betreten = angekommen (Ereignis `basis_angekommen`); **Speichern** am Bett; **Schlafen** am Bett = Uhr +8 h (Sprung wie Taxi, ein Schritt danach); **Kleiderschrank** (Kleidung als Daten, alle je getragenen Kleidungen, auf `wohnen_frei`); **Lager** für Waffen und Ware an den 6 Lagerplätzen (Waffe bleibt in Polizei II als eine Wahrheit, Munition in schuss.js, Ware aus der Tasche von ware.js); **geführter Einstieg** kesselhaus → geld → einkauf → auto mit `[Hinweis …]`; Zustand als JSON (`zustand_lies/zustand_schreibe`, prüft alles, kaputt = nichts geändert).
+  - Aktionsschicht `aktionen.js` (MH-M K1): Orte `kh_bett`, `kh_schrank`, `kh_lager`; Handlungen Schlafen, Speichern (Kesselhaus), Kleidung wechseln, Waffe/Ware ins Lager und heraus.
+  - `spielstand.js` (MH-M K1): drinnen im Kesselhaus darf man speichern wie in der eigenen Wohnung (gilt auch für „Speichern“ im Pausenmenü, sobald K1b die Basis an die Welt hängt).
+  - **Noch nicht in der Spieldatei:** Anhängen an die Welt (`T.Ba`, Seite und `gesamt_c.js`) erst in K1b – ein neues System ändert die Prüfsumme der Welt, Node und Seite müssen es gleichzeitig bekommen (F58). Die Hauptfassung ist darum unverändert (sha1 81ca9eeb3384).
+  - **Quellen-Check „basis“ nicht bestanden** (neues System, Register noch nie abgeglichen): die Bestätigung `--abgeglichen` war in diesem Lauf nicht möglich (Freigabe verweigert). Gelesen sind alle Docs der Leseliste außer `entscheidungen.md` ganz (dort die Abschnitte 11.11. 22:02/22:23/22:53, 18.11. 19:52). Nach strang-lauf.md 5 nicht umgangen – **der Projektinhaber oder ein späterer Lauf mit Freigabe bestätigt den Abgleich.**
 - **U3c fertig** (Lauf M 09.12., 15:19–15:5x, Auftrag 2026-12-09-1519-u3c, Bauzettel `bauzettel-statistik-mh.md`): Seite „Fortschritt“ im Pausenmenü (Gegencheck 09.12.: Ruf, Besitz, Sammelsachen, Taten).
   - Kern `src/k3/statistik.js` (`K3.Statistik3`, liest nur): Tage in der Stadt; Ruf (Ruf, Arten, geschaffte große Dinger, nächstes und was fehlt); Besitz (alle Geld-Töpfe des Spielers: Bargeld, Konto, Verstecke, Fächer; davon schwarz; Wohnungen, Mietshäuser, Betriebe, Labore, Autos); Sammelsachen (Tonträger n von 40); 18 Taten aus Zählern der Kerne. Zähler stehen nicht im Spielstand → `grundstock()` beim Speichern in die Seite des Menüs (`seite.stat`), `basis_nach_laden()` danach.
   - `menue.js` MH-M U3c: Eintrag „Fortschritt“ nach „Laden“, Zustand `fortschritt` (Esc/Zurück → Pause), `seite_neu` nimmt `meta.stat`. `menue_schicht.js`: Seite zweispaltig, „Zurück“ oben; Hüllen um `Sp.speichere` (Grundstock) und `Sp.lade` (Basis, auch für den Ladeweg der Probe A11). `menue_frueh.js`: Rad und Mausbewegung bei offenem Menü nicht an die Kamera. `welt3.py`: Kern vor der Menü-Schicht, Sprungpunkt „Test: Fortschritt – Seite im Pausenmenü“. `test/k3-menue.cjs` MN2 auf den neuen Eintrag nachgezogen.
@@ -34,6 +40,12 @@
   - Datei startet im Hauptmenü (Welt steht); Esc = Pause; Speichern nur nach den Regeln von A11 (eigene Wohnung); Laden in der frischen Welt direkt, sonst Neuladen (`#menue-laden=<nr>`, `#menue-neu`).
   - Unter Automatisierung ist das Menü aus, außer `?menue=1` (W-U1-1) – die alten Welttests laufen unverändert.
   - Hauptfassung neu gebaut mit `MH_M=1 MH_H=1` (sha1 0593f6da03b0), Ladetest ok.
+
+## Gemessen (K1a)
+- Node `node --max-old-space-size=6000 test/k3-basis.cjs` (BA1–BA9, ~30 s, echte Welt aus D der Hauptfassung): Ausgangswert ohne Kern **0 von 9** (`art/karte3/basis-ausgangswert.txt`), jetzt **9 von 9** (`basis-lauf.txt`); Gegenproben `test/k3-basis-mutationen.cjs` **25 von 25** (Vergleichslauf leer; eine Gegenprobe „Hand bleibt“ war gleichwertig, BA6 nachgeschärft und im Nachlauf rot – LM35) (`basis-gegenproben.txt`).
+- Fremde Prüfungen nach dem Umbau von aktionen.js/spielstand.js: `test/k3-aktionen.cjs` A1–A8 grün, Vergleichslauf leer (Zeilen K1 in A1 mit Herkunft, Wirkung und Ort verweisen auf den Beleg `basis-lauf.txt`; die 33 Gegenproben der Aktionsprüfung liefen in 15 min nicht durch – nicht gemessen); `test/k3-spielstand.cjs --ohne-gegenproben` SP1–SP6 grün (die 110 Gegenproben brauchen über 30 min – nicht gemessen).
+- Zweiter Prüfer: steht aus (K1b, zusammen mit der Welt).
+- fal-Bilder K1: 0 von 5.
 
 ## Gemessen (U3c)
 - Node `node --max-old-space-size=6000 test/k3-statistik.cjs` (ST1–ST7, ~10 s, echte Welt aus D, ST5b echte Runde `Sp.speichere` → Seite → JSON → frische Welt → `Sp.lade`): Ausgangswert ohne Kern **0 von 7** (`art/karte3/statistik-ausgangswert.txt`), jetzt **7 von 7** (`statistik-lauf.txt`); Gegenproben `test/k3-statistik-mutationen.cjs` **21 von 21**, Vergleichslauf leer. Menü-Node 7/7.
@@ -88,6 +100,7 @@
 - Tests schreiben Ausgaben ins Projekt (`art/karte3/*probelauf*.json`, Bilder in `art/karte3/innen/`): vor dem Commit `git checkout -- art/karte3/` für alles, was nicht zum Paket gehört.
 
 ## Fragen an den Projektinhaber
+000000000. (K1a) Anfang so lassen? Ladebilder Knast → Anwalt → Schlüssel (nur Platzhalter-Text), dann stehst du am Bahnhofsvorplatz mit 0 DM (die 50 DM Startgeld nimmt der Anwalt als Honorar) und gehst selbst zum Kesselhaus (W-K1-1). Schlafen = 8 Stunden ohne Heilung – soll Schlafen heilen? Kleiderschrank, Lager (Waffen und Ware, bis 200 Stück) und der Einstieg in vier Schritten (Kesselhaus, erstes Geld, erster Einkauf, erstes Auto): passt das? Texte der Ladebilder und Hinweise (Design, Sprüche) fehlen.
 00000000. (U3c) Fortschritt so lassen? Eine Seite im Pausenmenü mit Ruf, Besitz, Sammelsachen und 18 Taten (W-U3c-1…7, Bild `art/karte3/statistik-welt.jpg`). „Leute getötet“ zählt Schuss, Molli und Granate zusammen, „Raubversuche“ zählt auch missglückte – eigene Zähler (nur Schusswaffe, nur geglückte Raube) brauchten eine kleine Änderung in nahkampf.js/npc2.js: gewünscht? Waffen und Ware stehen nur im Beutel, nicht unter Besitz – so lassen? Erfolge oder eine Prozentzahl „Stadt erledigt“ (Design)?
 0000000. (U3b) Beutel auf Tab so lassen? Vier Reiter (Waffen, Währung, Sammlung, Stand), Klick nimmt die Waffe in die Hand, Spiel läuft weiter (W-U3b-1…8). Soll der Hinweis „Kontrolle am Ziel“ nur in 30 m Umkreis kommen (wie das Ereignis des Kerns, jetzt so) oder gleich nach dem Abholen? Beutel und Hörer als gezeichnete Bilder (fal, bis 5)?
 000000. (U3a) Stadtplan so lassen? Alle Läden als Emailleschilder in 8 Farbgruppen, Filter je Gruppe, Ping per Rechtsklick 60 s (W-U3a-1…7). In der Grundansicht stehen alle 357 Straßennamen – viele heißen „<Viertel>, Nebenstraße N“, das wirkt voll (Bild `art/karte3/karte-welt/karte-welt-plan.jpg`): Nebenstraßen erst beim Hineinzoomen? Schilder als gezeichnete Bilder (fal, bis 5)?
@@ -109,6 +122,7 @@
 - M1c: „Test: Aktion – Kiosk / Geldautomat / Telefonzelle / Bushalt / Waffenhändler / Imbiss“.
 
 ## Abnahme
+- `TZ=Europe/Berlin python3 tools/abnahme.py 2026-12-09-1619-k1` (17:17): Anforderungen 1–3 erfüllt. Rot: Quellen-Check „basis“ (neues System, Bestätigung `--abgeglichen` in diesem Lauf verweigert – nicht umgangen, LM36) und damit „Startbefehl“; fremd: Übergabe-Pfad AKTUELL_2026-12-07.
 - `TZ=Europe/Berlin python3 tools/abnahme.py 2026-12-09-1519-u3c` (16:00): Anforderungen 1–3 erfüllt. Rot nur fremde Daueranforderungen: Quellen-Check „verkehr“ (`erfahrungen.md`); Übergabe-Pfad AKTUELL_2026-12-07. Fremde Welttests nach U3c auf der neuen Fassung: Menü 8/8, Beutel 8/8.
 - `TZ=Europe/Berlin python3 tools/abnahme.py 2026-12-09-1418-u3b` (15:2x): Anforderungen 1–3 erfüllt. Rot nur fremde Daueranforderungen: Quellen-Check „verkehr“ (`erfahrungen.md`); Übergabe-Pfad AKTUELL_2026-12-07. Quellen „menue“ nach Lesen der H-Änderung an mechaniken-plan.md (H1d fertig, Hinweis schwebende Kästen) abgeglichen.
 - `TZ=Europe/Berlin python3 tools/abnahme.py 2026-12-09-1318-u3a` (13:58): Anforderungen 1–3 erfüllt. Rot nur Daueranforderungen: Quellen-Check aller Systeme („verkehr“, fremd); Übergabe-Pfad AKTUELL_2026-12-07 und „Aufträge von heute in uebergabe.md“ (gemeinsame Übergabe, bekannt). Quellen „menue“ nach Lesen der H-Änderung an mechaniken-plan.md (H1d, Hinweis „Dinge erkennbar“) abgeglichen.
@@ -120,7 +134,7 @@
 - Hauptfassung sha1 0593f6da03b0 im Projekt als AKTUELL_2026-12-09 (M1-Stand umbenannt in `2026-12-09-0757_hauptspiel-raster-stadt-m1.html`), README nachgezogen.
 
 ## Nächstes Paket
-- **K1** Kesselhaus als Basis (Anfang und Unterschlupf, geführter Einstieg; Plan Abschnitt 4), dann K2–K4.
+- **K1b** Kesselhaus in der Welt: Basis an Seite und `gesamt_c.js` hängen (gleichzeitig, Prüfsumme), „Neues Spiel“ im Hauptmenü startet den Anfang (Ladebilder als Blatt, Platzhalter), Hinweis des Einstiegs in der Anzeige, Ziel über `SP.zielSetzen`, Kleiderschrank/Lager als Auswahl (Betragszeile bzw. Liste wie der Beutel), Spielhöhe `spieler.h` aus dem Motor, Sprungpunkte „Test: Kesselhaus – Bett / Schrank / Lager / Neues Spiel“, Welttest mit Ausgangswert, Hauptfassung, zweiter Prüfer über K1a+K1b. Dann K2–K4.
 
 - Hinweis von H (09.12., 13:39, `befund-dinge-tueren.md`): Dinge (Tonne, Container, Automat) sind einfarbige Kästen – Darstellung gehört zu Strang M (U oder M10); als Reserve notiert.
 - Bau in einen eigenen, leeren Ordner – der Bau leert ihn (LM20). Bau der Hauptfassung (rund 50 s): `env MH_M=1 MH_H=1 SPIEL=1 SPIEL_KIT=1 SPIEL_BILDER=stadt SPIEL_RASTER=stadt SPIEL_BODEN=stadt GAMEDESIGN=1 AUSBAU_A=1 AUSBAU_B=1 AUSBAU_C=1 AUSBAU_D=1 INNEN=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json <ordner> --aus <datei>`.

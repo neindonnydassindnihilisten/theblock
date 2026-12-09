@@ -157,6 +157,8 @@ if (B) {
     const r2 = T.Ba.lege_waffe('pistole'); ok('BA6', !r2.ok, 'Waffe doppelt eingelagert');
     an_flaeche(w, 'lager_6'); const r3 = T.Ba.hole_waffe('pistole');
     ok('BA6', r3 && r3.ok && T.Q.inventar.waffen.includes('pistole') && !T.Ba.lager().waffen.includes('pistole'), 'Waffe holen (anderer Lagerplatz): ' + J(r3));
+    // die Waffe kommt in den Beutel, nicht von selbst in die Hand (Hand des Kerns schuss.js, nicht nur „besitzt“)
+    ok('BA6', T.Sw.hand() === null && T.Sw.waffe !== 'pistole', 'geholte Waffe sofort wieder in der Hand: ' + T.Sw.hand() + ' / ' + T.Sw.waffe);
     ok('BA6', J(T.Sw.munition('pistole')) === mun0, 'Munition ' + J(T.Sw.munition('pistole')) + ' statt ' + mun0);
     // Ware: Tasche des Ware-Kerns
     const so = Object.keys(T.Wa.tasche)[0]; T.Wa.tasche[so] = 10;
@@ -213,6 +215,16 @@ if (B) {
     // ausführen über die Schicht = Kern
     an_flaeche(w, 'wohnen_bett', ebene_y(w.D, 1)); const t0 = T.W.uhr.t; const r = A.tue('kh_schlafen');
     ok('BA8', r && r.ok && T.W.uhr.t - t0 >= SOLL.schlaf_s, 'A.tue kh_schlafen: ' + J(r) + ' Δt ' + (T.W.uhr.t - t0));
+    // jede Kesselhaus-Handlung über die Schicht ausgeführt = Wirkung im Kern (A2 der Aktionsprüfung für die Zeilen K1)
+    { const k0 = T.Q.kleidung, k1 = 'k' + (T.Q.n_kl + 1); T.Q.kleidung = k1; T.Q.eigene = k1; T.Q.n_kl++; T.Ba.kleider();
+      an_flaeche(w, 'wohnen_frei', ebene_y(w.D, 1)); const ra = A.tue('kh_anziehen', null, k0); ok('BA8', ra.ok && T.Q.kleidung === k0, 'A.tue kh_anziehen: ' + J(ra) + ' ' + T.Q.kleidung); }
+    an_flaeche(w, 'wohnen_bett', ebene_y(w.D, 1)); { const t1 = T.W.uhr.t, rs = A.tue('kh_speichern'); ok('BA8', rs.ok && T.W.uhr.t - t1 >= SOLL.speicher_s, 'A.tue kh_speichern: ' + J(rs)); }
+    an_flaeche(w, 'lager_4', ebene_y(w.D, 0)); T.Sw.gib('pistole', 1);
+    { const r1 = A.tue('kh_waffe_ablegen', null, 'pistole'); ok('BA8', r1.ok && !T.Q.inventar.waffen.includes('pistole'), 'A.tue kh_waffe_ablegen: ' + J(r1));
+      const r2 = A.tue('kh_waffe_holen', null, 'pistole'); ok('BA8', r2.ok && T.Q.inventar.waffen.includes('pistole'), 'A.tue kh_waffe_holen: ' + J(r2));
+      const so = Object.keys(T.Wa.tasche)[0]; T.Wa.tasche[so] = 3;
+      const r3 = A.tue('kh_ware_ablegen', null, { sorte: so, n: 2 }); ok('BA8', r3.ok && T.Wa.tasche[so] === 1, 'A.tue kh_ware_ablegen: ' + J(r3));
+      const r4 = A.tue('kh_ware_holen', null, { sorte: so, n: 2 }); ok('BA8', r4.ok && T.Wa.tasche[so] === 3, 'A.tue kh_ware_holen: ' + J(r4)); }
     const L = A.handlungen.find(x => x.id === 'kh_schlafen'); ok('BA8', L && L.kern === 'basis.js' && /K1/.test(L.quelle || '') , 'Zeile kh_schlafen ohne Kern/Quelle: ' + J(L && { kern: L.kern, quelle: L.quelle }));
     log('BA8 Aktionsschicht: Bett, Schrank, Lager, Bahnhof geprüft; A.tue kh_schlafen ok');
   });

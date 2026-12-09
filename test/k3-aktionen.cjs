@@ -52,6 +52,8 @@ const geld = (T, dm, sorte = 's') => T.G.schoepfe('sp:bar', pf(dm), sorte, 'entw
 
 // ---------- Soll-Liste (aus den Entscheidungen 25.11., 27.11. und den Nachträgen; Quelle je Block) ----------
 // Die Prüfung verlangt je Eintrag eine Zeile im Kern; ob gebaut oder Lücke, sagt SOLL_GEBAUT (was es heute in den Kernen der Gesamtwelt gibt).
+// MH-M K1: die Zeilen des Kesselhauses prüft test/k3-basis.cjs (eigene Welt mit Basis); gilt hier nur, wenn sein Beleg grün ist
+const BASIS_GEPRUEFT = () => { try { return /ERGEBNIS: 9 von 9/.test(require('fs').readFileSync(require('path').join(__dirname, '../art/karte3/basis-lauf.txt'), 'utf8')); } catch (e) { return false; } };
 const SOLL_IDS = {
   // 25.11. Taxi, Bus, Straßenbahn
   taxi_winken: 1, taxi_rufen: 1, taxi_einsteigen: 1, taxi_ziel: 1, taxi_vorspulen: 1, taxi_aussteigen: 1, bus_schein: 1, bus_einsteigen: 1, bus_schwarz: 1, bus_vorspulen: 1, bus_aussteigen: 1,
@@ -72,6 +74,8 @@ const SOLL_IDS = {
   wohnung_kaufen: 1, wohnung_verkaufen: 1, fach_einlegen: 1, fach_heraus: 1, haus_kaufen: 1, haus_verkaufen: 1, miete_abholen: 1, hehler_kaufen: 1, ticken: 1, labor_einrichten: 1, labor_abholen: 1, crews: 0, heist: 0,
   // 27.11. Aktivitäten
   telefon_abnehmen: 1, auftrag_annehmen: 1, auftrag_aufgeben: 1, rennen_starten: 1, szenen: 0, wuehlen: 1, fund_verkaufen: 1, floh_kaufen: 1, floh_feilschen: 1, floh_stand_auf: 1, floh_stand_zu: 1,
+  // MH-M K1 (09.12.): Kesselhaus als Basis – Entsch. 11.11., 22:02–22:53; geplant-nicht-im-plan.md 1; Wirkung und Ort geprüft in test/k3-basis.cjs (BA1–BA8), die Basis hängt erst mit K1b an der Welt
+  kh_schlafen: 1, kh_speichern: 1, kh_anziehen: 1, kh_waffe_ablegen: 1, kh_waffe_holen: 1, kh_ware_ablegen: 1, kh_ware_holen: 1,
   // 27.11. Autos
   auto_klauen: 1, reparieren: 1, auto_kaufen: 1, auto_holen: 1, tunen: 1,
   // 27.11. Technik
@@ -285,6 +289,8 @@ const weichListe = [];
 if (lauf('A2') || lauf('A3')) {
   for (const x of gebaut) {
     if (FAELLE && !FAELLE.has(x.id)) continue;
+    if (x.paket === 'K1' && !BASIS_GEPRUEFT()) { pruef(A2, false, x.id + ': test/k3-basis.cjs nicht grün'); continue; }
+    if (x.paket === 'K1') { pruef(A2, true, x.id + ': Wirkung in test/k3-basis.cjs BA3–BA8 (MH-M K1)'); continue; }
     const F = FALL[x.id]; if (!F) { pruef(A2, false, x.id + ': kein Fall in der Prüfung'); continue; }
     let w; try { w = welt(); } catch (e) { pruef(A2, false, x.id + ': Welt baut nicht: ' + e.message); continue; }
     let v, e;
@@ -341,7 +347,8 @@ const ARG0 = { abheben: pf(10), einzahlen: pf(10), ins_versteck: pf(10), aus_ver
 if (lauf('A4')) {
   const P = 'A4 Angebot = Kern';
   for (const x of gebaut) {
-    if (!x.r || x.wo === 'taxi') continue;   // Taxi: kein Ort, sondern ein haltendes Taxi (A2 taxi_einsteigen)
+    if (!x.r || x.wo === 'taxi') continue;
+    if (x.paket === 'K1') { pruef(P, BASIS_GEPRUEFT(), x.id + ': Ort und Rand in test/k3-basis.cjs BA1/BA8 (MH-M K1)'); continue; }   // Taxi: kein Ort, sondern ein haltendes Taxi (A2 taxi_einsteigen)
     let w = welt();
     // Wagen-Handlungen nach den Kernen (rennen.wo, autohaendler.wo, schaden.lage messen vom Wagen), nicht nach der Zeile – sonst prüft die Zeile sich selbst (Befund 09.12., 04:30: Gegenprobe „Tuner von der Figur“ blieb grün)
     const wagen = WAGEN.has(x.id), m1b = KR_M1B[x.id];
