@@ -234,8 +234,10 @@
     }
     angebote() {
       const A = [];
-      for (const x of this.handlungen) { if (!x.tue) continue; const Z = this.ziele(x); if (Z.length) A.push({ h: x.id, ziel: x.wo === 'person' ? Z[0].id.nr : Z[0].id, text: x.text, d: Z[0].d }); }
-      A.sort((a, b) => a.d - b.d || (a.h < b.h ? -1 : 1)); return A.slice(0, this.R.liste_max);
+      // Rang: zuerst die Lage (Fahrt, drinnen, Gewahrsam, Taxi), dann Ort und Person, zuletzt „überall“ – sonst füllen die 16 Überall-Handlungen die Liste und kein Ort erscheint (Befund 09.12., 04:05)
+      const rang = x => (x.wo in LAGE ? 0 : x.wo === 'ueberall' ? 2 : 1);
+      for (const x of this.handlungen) { if (!x.tue) continue; const Z = this.ziele(x); if (Z.length) A.push({ h: x.id, ziel: x.wo === 'person' ? Z[0].id.nr : Z[0].id, text: x.text, d: Z[0].d, rang: rang(x) }); }
+      A.sort((a, b) => a.rang - b.rang || a.d - b.d || (a.h < b.h ? -1 : 1)); return A.slice(0, this.R.liste_max);
     }
     // eine Handlung ausführen: ziel = Ort-ID (sonst der nächste passende), arg = Wert für den Kern, in dessen Einheit (Geld, Immobilien, Betriebe: Pfennig; bestechen: DM wie npc2.bestechen; Sorte, Ziel …)
     tue(hid, ziel, arg) {
@@ -251,6 +253,7 @@
     }
     _erg(hid, e, roh) { e.roh = roh; this.z[e.ok ? 'ok' : 'nein']++; const j = this.z.je[hid] = this.z.je[hid] || { ok: 0, nein: 0 }; j[e.ok ? 'ok' : 'nein']++; return e; }
   }
+  const LAGE = { fahrt_taxi: 1, fahrt_bus: 1, fahrt_tram: 1, drin: 1, gewahrsam: 1, taxi: 1 };
   const ORTLOS = new Set(['ueberall', 'fahrt_taxi', 'fahrt_bus', 'fahrt_tram', 'drin', 'gewahrsam', 'taxi']);
   // Kurzname des Teils, den eine Handlung braucht (aus dem Aufruf „TX.winken()“)
   function kurz(x) { return x.aufruf ? x.aufruf.split('.')[0] : ''; }
