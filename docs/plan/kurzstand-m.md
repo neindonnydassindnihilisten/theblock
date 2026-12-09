@@ -1,6 +1,19 @@
-# Kurzstand Strang M (Stand 09.12.2026, 19:3x – K1b fertig: Kesselhaus in der Welt; nächstes K2)
+# Kurzstand Strang M (Stand 09.12.2026, 21:1x – K2a fertig: Growhaus-Kern; nächstes K2b Growhaus in der Welt)
 
 ## Stand
+- **K2a fertig** (Lauf M 09.12., 20:18–21:2x, Auftrag 2026-12-09-2018-k2, Bauzettel `bauzettel-growhaus-mh.md`): Growhaus nach Weed Firm – Kern und Handlungen, nur Node. **K2 geteilt:** K2a Kern (fertig), **K2b in der Welt** (nächster Lauf).
+  - Kern `src/k3/growhaus.js` (`K3.Growhaus3`, Kurzname `Gh`, Stufe `folgen`, ohne Zufall): Töpfe an den 6 Lagerplätzen der Halle (Ort und Ebene aus `Ba.stelle('lager')`), je Platz 4, 2 leere Töpfe von Anfang an; Einkauf Topf/Presse (Baumarkt L001), Wasser (Getränke- und Lebensmittelläden, bis 12 Flaschen), Samen (Hehler, Geld nach auswärts), Plattenspieler (Elektro); säen, gießen (12 h feucht, nicht aufaddiert), wachsen nur feucht, 24 h trocken → verwelkt, Musik ×1,25 nur mit Tonträger, ernten in die Tasche von ware.js (Rest bleibt reif), Schoki pressen 2 → 3; Verkauf und Rauchen über ware.js/rausch.js; `auffaellig()` und Ereignis `growhaus_ernte` für M3; Zustand als JSON (mit Zählern, streng geprüft).
+  - `aktionen.js` MH-M K2: 10 Handlungen `gh_*` (5 am Lagerplatz über `kh_lager`, 5 an Läden/Hehler mit Radius `Gh.R.laden_m`); Lücke „growhaus“ entfernt. `gesamt_c.js` MH-M K2: Growhaus nach der Basis als letztes System (Modul `GH`). `test/k3-aktionen.cjs`: Zeilen K2 gelten über den Beleg `growhaus-lauf.txt` (wie K1).
+  - **Für K2b:** `basis_schicht.js` muss `T.Gh` anhängen (sonst stehen die `gh_*`-Handlungen in der Seite ohne Kern – wie Befund AW7 in `fehlersuche-0912.md` für K1); Zustand des Growhauses in die Seite des Menüs (wie `ba`, W-K2-11); Menü L: Sorte beim Säen, Menge beim Wasser; Sprungpunkte „Test: Growhaus – …“; Welttest zuerst.
+- Davor: **K1b fertig** (siehe unten).
+
+## Gemessen (K2a)
+- Node `node --max-old-space-size=6000 test/k3-growhaus.cjs` (GH1–GH10, rund 30 s, echte Welt aus D der Hauptfassung 883985d24dec): Ausgangswert ohne Kern **0 von 9** (`art/karte3/growhaus-ausgangswert.txt`), jetzt **10 von 10** (`growhaus-lauf.txt`). GH6 spielt eine Ernte von Samen bis Verkauf über die Aktionsschicht (Samen beim Hehler, Wasser, säen, 4× gießen, 47 h nicht reif, 48,2 h ernten +4, rauchen, Verkauf an einen Läufer am Bahnhof).
+- Gegenproben `test/k3-growhaus-mutationen.cjs`: erster Lauf 23 von 27 (4 zahnlos/gleichwertig, LM39), nach dem Nachschärfen siehe `art/karte3/growhaus-gegenproben.txt`.
+- Zweiter Prüfer: 11 Befunde, alle eingearbeitet (Aufmerksamkeit nur wachsende, unterwegs, Wahlen nachgetragen, Zustand streng und mit Zählern, Uhr rückwärts, Ernte ohne Seiteneffekt, GH8 Tasche voll, GH7 Sprünge über Reife/Welken mit Musik, GH10 Ränder, GH9 kaputte Stände). Offen: Spielstand mit Growhaus (K2b).
+- fal-Bilder K: 0 von 5.
+
+## Stand K1b
 - **K1b fertig** (Lauf M 09.12., 18:19–19:4x, Auftrag 2026-12-09-1819-k1b, Bauzettel `bauzettel-basis-mh.md` Abschnitte 7–10): Kesselhaus als Basis in der Spieldatei. **K1 damit fertig** (K1c nicht nötig).
   - Anhängen: Node `gesamt_c.js` (Modul `BA`, letztes System) und Seite `tools/karte3/basis_schicht.js` (nach der Aktionsschicht, vor der Menü-Schicht; dieselbe Welt `T`, letztes System). Der Spielstand der Probe A11 hat eine eigene Teile-Tabelle → `T.Sp.T.Ba` wird mitgesetzt.
   - Höhe der Figur aus dem Motor (`steht`/`bodenY` + `sp.y`) vor und nach jedem Motorschritt → Bett nur auf der Empore (auch nicht von unten aus der Halle).
@@ -71,28 +84,7 @@
 - Zweiter Prüfer: 12 Befunde, eingearbeitet (Bauzettel); offen: Prüfung „Zähler fremder Leute bleiben 0“ (in der Node-Welt entstehen keine Leute – gemessen, wäre zahnlos), Speichern über die Handlung „Speichern“ nicht eigens im Welttest (dieselbe Hülle wie MW5). Lehren LM33–LM34.
 - fal-Bilder U3c: 0 von 5.
 
-## Gemessen (U3b)
-- Node `node --max-old-space-size=6000 test/k3-beutel.cjs` (BT1–BT8, ~10 s, echte Welt aus D der Hauptfassung, Klicks über `A.tue`): Ausgangswert ohne Kern **0 von 8** (`art/karte3/beutel-ausgangswert.txt`), jetzt **8 von 8** (`beutel-lauf.txt`); Gegenproben `test/k3-beutel-mutationen.cjs` **27 von 27**, Vergleichslauf leer (`beutel-gegenproben.txt`).
-- Welttest `test/k3-beutel-welt.cjs` (BU0–BU7, ~5 min, `?menue=1`): Ausgangswert auf 8601a731c223 **0 von 8**; jetzt **8 von 8** (`beutel-welt.txt`, Bild `beutel-welt.jpg`); Welt-Gegenproben esc, haken, hand, maus, ziel **5 von 5** (`beutel-welt-gegenproben.txt`). Ladetest der Hauptfassung ok (`beutel-ladetest.txt`). Menü-Welttest 8/8, Menü-Node 7/7.
-- Erster Welttest fand einen echten Fehler: Klick auf eine Waffe tat nichts (Liste alle 250 ms neu gebaut; `closest('[data-reiter]')` traf den Behälter) – LM31.
-- Zweiter Prüfer: 12 Befunde, eingearbeitet (Bauzettel). Offen: Pointer-Lock ohne Grafikkarte nicht messbar (Projektinhaber: Sicht 1, einmal klicken, Tab, Waffe anklicken); Schließen bei Festnahme nicht im Welttest; A/D/W/S nach Umbelegung im offenen Beutel. Lehren LM30–LM32.
-- fal-Bilder U3b: 0 von 5.
-
-## Gemessen (U3a)
-- Node `node --max-old-space-size=6000 test/k3-karte.cjs` (KA1–KA8, echte Welt aus D der Hauptfassung): Ausgangswert ohne Kern **0 von 8** (`art/karte3/karte-ausgangswert.txt`), jetzt **8 von 8** (`karte-lauf.txt`); Gegenproben `test/k3-karte-mutationen.cjs` **17 von 17**, Vergleichslauf grün (`karte-gegenproben.txt`).
-- Welttest `test/k3-karte-welt.cjs` (KW0–KW7, rund 6 min mit Ping-Ablauf, `?menue=1`): Ausgangswert auf der Hauptfassung vor U3a (1f8e694f540e) **0 von 8** (`karte-welt-ausgangswert.txt`); jetzt **8 von 8** (`karte-welt.txt`); Welt-Gegenproben kreis, erklaerung, blink, strassen, pingwelt, filter, taste **7 von 7** rot wie erwartet (`karte-welt-gegenproben.txt`). Bilder `art/karte3/karte-welt/`.
-- Alter Karten-Test `test/k3-spiel-ui-welt.cjs` (03.12.) auf der neuen Fassung: UI0–UI7 ok (Befund 14 nicht eingetreten). Ladetest ok (`karte-ladetest.txt`).
-- Zweiter Prüfer: 14 Befunde, eingearbeitet (Bauzettel); offen: Filter auf der Minikarte nicht eigens gemessen; „nicht in der Welt“ ohne Messung der 3D-Szene (der Ping hat keinen Weg dorthin); Linksklick im Kampfgelände schießt bei offenem Stadtplan (alt seit 03.12.). Lehren LM27–LM29.
-- fal-Bilder U3a: 0 von 5.
-
-## Gemessen (U2)
-- Node `node --max-old-space-size=6000 test/k3-anzeige.cjs` (AZ1–AZ9, rund 2 s, AZ9 mit echter Welt aus D der Hauptfassung: Kauf am Kiosk über die Aktionsschicht, Schaden über `L`, Fahndung über `P.meldung`): Ausgangswert ohne Kern 0 von 9 (`art/karte3/anzeige-ausgangswert.txt`), jetzt **9 von 9**; Gegenproben `test/k3-anzeige-mutationen.cjs` **20 von 20**, Vergleichslauf leer (LM25). Menü-Kern nach der Grundbelegung: MN **7 von 7**, Gegenproben 21 von 21.
-- Welttest `test/k3-anzeige-welt.cjs` (AW0–AW7, rund 4 min, `?menue=1`): Ausgangswert auf der Hauptfassung vor U2 **0 von 8** (sichtbar „DM 50“ und „11:00“ – `anzeige-welt-ausgangswert.txt`); jetzt **8 von 8** auf der Probe (`anzeige-welt.txt`); Gegenproben dauer AW0, geld AW1, taste AW3, meldung AW6 rot wie erwartet.
-- Fremde Welttests nach U2 (Probe): Aktionen **8 von 8**, Betrag **9 von 9**. Spielfassung SF5, Kampfprobe W5, Zugang C5 sind rot – **schon vor U2 genauso rot** auf der Hauptfassung 0886a10a4b9c (gleiche Werte; SF5/C5: Menü L zeigt seit M1c die Aktionsschicht statt der Knöpfe; W5 Bildvergleich 3,4) – nicht durch U2, nicht geflickt (Vorgabe 4b).
-- Zweiter Prüfer: 17 Befunde, behoben bzw. als Wahl/Frage vermerkt (Bauzettel). Lehren LM24–LM26.
-- fal-Bilder U2: 0 von 5.
-
-## Gemessen (M1a, M1b, M1c, U1, U1b: siehe git-Fassung dieses Kurzstands vor K1b; Offen M1a: Auto klauen überall angeboten, W-M1-4)
+## Gemessen (M1a, M1b, M1c, U1, U1b, U2, U3a, U3b: siehe git-Fassung dieses Kurzstands vor K1b; Offen M1a: Auto klauen überall angeboten, W-M1-4)
 
 ## Für jeden Lauf
 - Projekt liegt unter `/home/user/theblock`; Tests verweisen auf `/home/claude/theblock` → `ln -sfn /home/user/theblock /home/claude/theblock`.
@@ -101,6 +93,7 @@
 - Tests schreiben Ausgaben ins Projekt (`art/karte3/*probelauf*.json`, Bilder in `art/karte3/innen/`): vor dem Commit `git checkout -- art/karte3/` für alles, was nicht zum Paket gehört.
 
 ## Fragen an den Projektinhaber
+00000000000. (K2a) Growhaus so lassen? Töpfe an den Lagerplätzen im Kesselhaus, Samen beim Hehler, Wasser in Flaschen aus dem Getränkeladen, 3 Sorten (48/72/96 Spielstunden, 4/6/9 Stück), Plattenspieler mit Tonträger ×1,25, Schoki 2 → 3 Stück (W-K2-1…11). Soll man mit Kunden zusammen rauchen (Weed Firm)? Namen der Sorten (Design).
 0000000000. (K1b) Anfang in der Spieldatei so lassen? „Neues Spiel“ zeigt drei Papierblätter mit Platzhaltern, dann Bahnhof mit 0 DM und Ziel Kesselhaus; Einstieg als Zeile oben (W-K1b-1…6). Texte der Blätter und Hinweise fehlen (Design/Sprüche). Ladebilder als gezeichnete Bilder (fal, bis 5)?
 000000000. (K1a) Anfang so lassen? Ladebilder Knast → Anwalt → Schlüssel (nur Platzhalter-Text), dann stehst du am Bahnhofsvorplatz mit 0 DM (die 50 DM Startgeld nimmt der Anwalt als Honorar) und gehst selbst zum Kesselhaus (W-K1-1). Schlafen = 8 Stunden ohne Heilung – soll Schlafen heilen? Kleiderschrank, Lager (Waffen und Ware, bis 200 Stück) und der Einstieg in vier Schritten (Kesselhaus, erstes Geld, erster Einkauf, erstes Auto): passt das? Texte der Ladebilder und Hinweise (Design, Sprüche) fehlen.
 00000000. (U3c) Fortschritt so lassen? Eine Seite im Pausenmenü mit Ruf, Besitz, Sammelsachen und 18 Taten (W-U3c-1…7, Bild `art/karte3/statistik-welt.jpg`). „Leute getötet“ zählt Schuss, Molli und Granate zusammen, „Raubversuche“ zählt auch missglückte – eigene Zähler (nur Schusswaffe, nur geglückte Raube) brauchten eine kleine Änderung in nahkampf.js/npc2.js: gewünscht? Waffen und Ware stehen nur im Beutel, nicht unter Besitz – so lassen? Erfolge oder eine Prozentzahl „Stadt erledigt“ (Design)?
@@ -139,7 +132,7 @@
 - Hauptfassung sha1 0593f6da03b0 im Projekt als AKTUELL_2026-12-09 (M1-Stand umbenannt in `2026-12-09-0757_hauptspiel-raster-stadt-m1.html`), README nachgezogen.
 
 ## Nächstes Paket
-- **K2** Growhaus nach Weed Firm (mechaniken-plan.md Abschnitt 4, Zeile K2; vor dem Bau die genannten Entscheidungen lesen). Dann K3, K4, M2 …
+- **K2b** Growhaus in der Welt (Bauzettel `bauzettel-growhaus-mh.md`, Abschnitt 1 und „Für K2b“ oben). Dann K3, K4, M2 …
 
 - Hinweis von H (09.12., 13:39, `befund-dinge-tueren.md`): Dinge (Tonne, Container, Automat) sind einfarbige Kästen – Darstellung gehört zu Strang M (U oder M10); als Reserve notiert.
 - Bau in einen eigenen, leeren Ordner – der Bau leert ihn (LM20). Bau der Hauptfassung (rund 75 s): `env LICHT=1 MH_M=1 MH_H=1 SPIEL=1 SPIEL_KIT=1 SPIEL_BILDER=stadt SPIEL_RASTER=stadt SPIEL_BODEN=stadt GAMEDESIGN=1 AUSBAU_A=1 AUSBAU_B=1 AUSBAU_C=1 AUSBAU_D=1 INNEN=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json <ordner> --aus <datei>`.
