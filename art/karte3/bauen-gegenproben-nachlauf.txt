@@ -1,0 +1,4 @@
+Vergleichslauf unverfälscht: ROT: (leer)
+✓ Garage braucht 30 Einheiten: BU5 rot (ROT: BU5 BU7 BU9 BU11)
+✓ Arbeiten ohne Baustelle angeboten: BU1 rot (ROT: BU1)
+GEGENPROBEN: 2 von 2 wie erwartet

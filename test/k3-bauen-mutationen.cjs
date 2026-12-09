@@ -8,7 +8,7 @@ const ROOT = path.join(__dirname, '..'), TEST = path.join(__dirname, 'k3-bauen.c
 const DATEI = { kern: path.join(ROOT, 'src/k3/bauen.js'), akt: path.join(ROOT, 'src/k3/aktionen.js') }, ENV = { kern: 'BU_KERN', akt: 'BU_AKT' };
 const G = [
   ['belegte Plätze aus den Daten vergessen', "this.S[b.id] = { bauteil: b.belegt ? b.belegt.bauteil : null, stufe: b.belegt ? b.belegt.stufe : 0, baustelle: null };", "this.S[b.id] = { bauteil: null, stufe: 0, baustelle: null };", 'BU1', 'kern'],
-  ['Garage braucht 30 Einheiten', "{ n: '[Garage]', mat: 40, h: 30 }", "{ n: '[Garage]', mat: 30, h: 30 }", 'BU1', 'kern'],
+  ['Garage braucht 30 Einheiten', "{ n: '[Garage]', mat: 40, h: 30 }", "{ n: '[Garage]', mat: 30, h: 30 }", 'BU5', 'kern'],   // BU1 zeigt im Katalog nur die nächste Stufe (Stufe 1) – die Garage misst BU5
   ['Lieferung ohne Aufpreis', 'const pf = n * this.R.mat_pf + this.R.liefer_pf;', 'const pf = n * this.R.mat_pf;', 'BU2', 'kern'],
   ['Lieferung sofort', 'const t = this.jetzt() + this.R.liefer_s;', 'const t = this.jetzt();', 'BU2', 'kern'],
   ['Bestellen bei geschlossenem Laden', "if (gl) return this.nein(gl); if (!this._offen(this.laeden.get(id))) return this.nein('zu');\n      if (!(Number.isInteger(n) && n >= 1)) return this.nein('menge');\n      if (this.material", "if (gl) return this.nein(gl);\n      if (!(Number.isInteger(n) && n >= 1)) return this.nein('menge');\n      if (this.material", 'BU2', 'kern'],
@@ -53,7 +53,7 @@ const G = [
   ['Geklautes im Auto abgelegt', 'if (this.traegt > 0 && !this.T.auto && this.auf_grund()) {', 'if (this.traegt > 0 && this.auf_grund()) {', 'BU4', 'kern'],
   ['Ladung im anderen Wagen sperrt', '{ this.z.verloren += this.ladung.n; this.ladung = null; }', "return this.nein('ladung_anderswo');", 'BU3', 'kern'],
   ['Klauen auch am offenen Laden angeboten', "if (was === 'klauen' && frei && !this.traegt) for (const L of laeden(this.R.baumarkt_arten)) if (!this._offen(L)) out.add(L.id);", "if (was === 'klauen' && frei && !this.traegt) for (const L of laeden(this.R.baumarkt_arten)) out.add(L.id);", 'BU2', 'kern'],
-  ['Arbeiten ohne Baustelle angeboten', "if (was === 'arbeiten') return S.baustelle ? id : null;", "if (was === 'arbeiten') return id;", 'BU6', 'kern'],
+  ['Arbeiten ohne Baustelle angeboten', "if (was === 'arbeiten') return S.baustelle ? id : null;", "if (was === 'arbeiten') return id;", 'BU1', 'kern'],   // BU6 misst das Angebot mit Baustelle, BU1 ohne
   ['Anfangen mit Baustelle angeboten', "if (was === 'anfangen') return !S.baustelle && this.katalog(id).length ? id : null;", "if (was === 'anfangen') return id;", 'BU6', 'kern'],
   ['Schmieren ohne Ende', 'return this.schmier_bis !== null && this.schmier_bis >= t; }', 'return this.schmier_bis !== null; }', 'BU8', 'kern'],
   ['Zustand: Amt-Nummern doppelt', " if (new Set(nrn).size !== nrn.length || nrn.some(n => n < 1 || n > d.amt_nr)) return false;", '', 'BU10', 'kern'],
@@ -67,7 +67,9 @@ const lauf = env => { const r = cp.spawnSync('node', ['--max-old-space-size=6000
 const z = []; let gut = 0;
 const v = lauf({}); z.push('Vergleichslauf unverfälscht: ROT: ' + (v.rot ? v.rot.join(' ') || '(leer)' : 'kein Ergebnis'));
 const vgl = v.rot && v.rot.length === 0; if (!vgl) z.push(v.out.slice(-1500));
+const MUT_NUR = process.env.MUT_NUR ? process.env.MUT_NUR.split('|') : null;   // nur die genannten Gegenproben (Nachlauf)
 G.forEach(([n, a, b, soll, art], i) => {
+  if (MUT_NUR && !MUT_NUR.includes(n)) return;
   const k = orig[art].split(a).length - 1;
   if (k !== 1) { z.push('✗ ' + n + ': Stelle ' + k + '× statt 1×'); return; }
   const f = path.join(path.dirname(DATEI[art]), '.mut-bau-' + art + '-' + i + '.js'); fs.writeFileSync(f, orig[art].replace(a, b));
@@ -77,6 +79,6 @@ G.forEach(([n, a, b, soll, art], i) => {
   z.push((treff ? '✓ ' : '✗ ') + n + ': ' + soll + (treff ? ' rot' : ' NICHT rot') + ' (ROT: ' + (r.rot ? r.rot.join(' ') || '–' : 'kein Ergebnis') + ')');
   console.log(z[z.length - 1]);
 });
-z.push('GEGENPROBEN: ' + gut + ' von ' + G.length + ' wie erwartet' + (vgl ? '' : ' · Vergleichslauf NICHT leer'));
-console.log(z.join('\n')); fs.writeFileSync(path.join(ROOT, 'art/karte3/bauen-gegenproben.txt'), z.join('\n') + '\n');
-process.exitCode = gut === G.length && vgl ? 0 : 1;
+z.push('GEGENPROBEN: ' + gut + ' von ' + (MUT_NUR ? MUT_NUR.length : G.length) + ' wie erwartet' + (vgl ? '' : ' · Vergleichslauf NICHT leer'));
+console.log(z.join('\n')); fs.writeFileSync(path.join(ROOT, MUT_NUR ? 'art/karte3/bauen-gegenproben-nachlauf.txt' : 'art/karte3/bauen-gegenproben.txt'), z.join('\n') + '\n');
+process.exitCode = gut === (MUT_NUR ? MUT_NUR.length : G.length) && vgl ? 0 : 1;

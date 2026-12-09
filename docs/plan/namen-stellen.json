@@ -194,6 +194,22 @@
    "anzahl": 3,
    "strang": "M",
    "paket": "K2b"
+  },
+  {
+   "datei": "src/k3/bauen.js",
+   "wo": "MH-M K3a: STUFEN (Namen der Bauteile und Stufen, z. B. [Carport], [Grillplatz])",
+   "art": "Name",
+   "anzahl": 21,
+   "strang": "M",
+   "paket": "K3a"
+  },
+  {
+   "datei": "tools/karte3/bauplaetze_daten.py / art/karte3/bauplaetze.json",
+   "wo": "MH-M K3a: Namen der Bauplätze und des Grundstücks ([Bauplatz im Garten] …)",
+   "art": "Name",
+   "anzahl": 8,
+   "strang": "M",
+   "paket": "K3a"
   }
  ]
 }

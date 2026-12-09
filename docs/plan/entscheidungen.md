@@ -2027,3 +2027,6 @@ Offen waren `erfahrungen.md` 9, 14, 15, 16, 17, 18 (3, 6, 7, 8, 10, 11, 12 hatte
 - Alle 64 Welt-Tests gegen diese Datei: 46 grün, 18 rot, Einordnung in `docs/plan/fehlersuche-0912.md` (erster Blick, Ursachen nicht bis zur Codezeile nachgewiesen).
 - Abspecken gemessen: Datei kaum zu verkleinern (Bilder schon WebP und fast alle benutzt); im Code ein nachgewiesener doppelter Weg (Menü L, `spiel.js` Z. 145–156) und 43 Tests, die ohne Angabe nicht die Hauptfassung prüfen. Vorschlag `docs/plan/bauzettel-abspecken.md`, wartet auf Okay.
 
+
+## 10.12.2026, 00:15 – Bausystem am Kesselhaus, Teil K3a (Strang M, Auftrag 2026-12-09-2319-k3)
+- Nach Vorschlag entschieden (09.–11.12., kippbar; `wahlen-m.md` W-K3-1…11): 7 Bauplätze am Grundstück des Kesselhauses als Daten-Ergänzung (`art/karte3/bauplaetze.json`, keine Kartenänderung); 8 Bauteile in 2–3 Stufen nach `bausystem.md`; Baustoff liefern lassen, selbst im Transporter holen oder nachts am Baumarkt klauen; selbst bauen 2 Spielstunden je Handlung; Schwarzbau mit Brief vom Amt (30 %), Strafe 500 DM oder Abriss der jüngsten Stufe; Schmieren 300 DM verhindert das Amt 30 Tage. Kern `src/k3/bauen.js`, noch nicht in der Spieldatei (K3b). Fragen an den Projektinhaber im Kurzstand M.
