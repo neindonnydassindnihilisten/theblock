@@ -317,7 +317,7 @@
       speichern: 1 Orte am Rand geprüft (r = 5 m)
       kippen_kaufen: 4 Orte am Rand geprüft (r = 8 m)
       Person am Rand innen: angeboten, Kern nah
-      Person außen: angeboten (Kern nah – anderer Läufer)
+      Person 1 m außen: nicht angeboten, Läufer Nr. 5
   ✓ A5 Keine Knöpfe
       Seitenzugriffe: keine
   ✓ A6 Geld nur über Kerne
