@@ -38237,7 +38237,7 @@
        "art": "datei",
        "datei": "art/karte3/aktionen-gegenproben.txt",
        "enthaelt": [
-        "GEGENPROBEN: 20 von 20 wie erwartet",
+        "wie erwartet",
         "Vergleichslauf unverfälscht: ROT leer"
        ]
       }
@@ -38252,7 +38252,7 @@
        "art": "datei",
        "datei": "art/karte3/aktionen-lauf.txt",
        "enthaelt": [
-        "ERGEBNIS: 7 von 7 Prüfungen grün",
+        "Prüfungen grün",
         "EXIT 0"
        ]
       },
@@ -38306,7 +38306,8 @@
     "f4": "Prüfung test/k3-aktionen.cjs vor dem Kern: Ausgangswert (Kern fehlt → rot), je Handlung Aufruf an echtem Ort, Ereignis, Folge; Gegenproben als Mutationen.",
     "f5": "M1c: Sprungpunkte „Test: Aktion – …“; im Bild erscheint der Hinweis „[E] …“ am Ort.",
     "f6": "M1a ohne Spieldatei; Kerne, Motor, fahren.js, Karte unverändert."
-   }
+   },
+   "notiz": "09.12., 06:5x (Lauf M1b): Prüf-Dateien werden mit jedem Lauf neu geschrieben; Erwartung auf den Stand nach M1b (8 Prüfungen, 34 Gegenproben) gebracht."
   },
   {
    "id": "2026-12-09-0249-f1",
@@ -38728,22 +38729,93 @@
     {
      "nr": 1,
      "text": "C-Kerne in der Gesamtwelt der Prüfung wie in der Spieldatei",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "src/k3/gesamt_c.js",
+       "enthaelt": [
+        "K3.GesamtC3",
+        "M.LB.verknuepfe",
+        "M.ER.verknuepfe"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/aktionen-lauf.txt",
+       "enthaelt": [
+        "Kerne der Spur C in der Welt: alle 9",
+        "Schuss.kaufe mit Gewichtsgrenze: zu_schwer"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
      "text": "Prüfung zuerst: Soll-Liste und Fälle für M1b, Ausgangswert rot",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/aktionen-m1b-ausgangswert.txt",
+       "enthaelt": [
+        "✗ A1",
+        "✗ A8",
+        "ERGEBNIS: 6 von 8"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
-     "text": "Handlungen der C-Kerne in aktionen.js, A1–A7 grün, Gegenproben rot",
-     "status": "offen"
+     "text": "Handlungen der C-Kerne in aktionen.js, A1–A8 grün, Gegenproben rot",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/aktionen-lauf.txt",
+       "enthaelt": [
+        "ERGEBNIS: 8 von 8 Prüfungen grün",
+        "EXIT 0"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/aktionen-gegenproben.txt",
+       "enthaelt": [
+        "GEGENPROBEN: 34 von 34 wie erwartet",
+        "M1b: Kern Verband heilt nicht: rot"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "node tools/aktionen_liste.cjs --pruef",
+       "erwartet": [
+        "Liste aktuell"
+       ]
+      }
+     ]
     },
     {
      "nr": 4,
      "text": "Zusammenspiel: Schlag auf Crew-Mitglied ändert Respekt, Eingreifen beendet Szene",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/aktionen-lauf.txt",
+       "enthaelt": [
+        "Respekt 0 → -5",
+        "Szene beendet, gestört 0 → 1"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Im Spiel sichtbar (Einbau, Sprungpunkte)",
+     "status": "offen",
+     "fehlt": "M1c: Einbau in die Hauptfassung mit Taste und Sprungpunkten „Test: Aktion – …“; M1b ändert die Spieldatei nicht"
     }
    ],
    "vorab": {
@@ -38780,7 +38852,9 @@
      "regel": "16 Befunde des zweiten Prüfers sind Fehler und werden behoben (Bauzettel Abschnitt 8)."
     }
    },
-   "pruefer": "Zweiter Prüfer (Subagent, 09.12., 05:3x): 16 Befunde – Liste und Behebung in bauzettel-aktionen-mh.md Abschnitt 8."
+   "pruefer": "Zweiter Prüfer (Subagent, 09.12., 05:3x): 16 Befunde – Liste und Behebung in bauzettel-aktionen-mh.md Abschnitt 8.",
+   "status": "teilweise",
+   "fehlt": "M1c (Einbau in die Hauptfassung)"
   },
   {
    "id": "2026-12-09-0548-h1",

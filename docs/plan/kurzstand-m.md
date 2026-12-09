@@ -1,4 +1,4 @@
-# Kurzstand Strang M (Stand 09.12.2026, 06:2x)
+# Kurzstand Strang M (Stand 09.12.2026, 06:53)
 
 ## Stand
 - **M0 fertig** (Lauf H 09.12., 00:48–02:22; Ergebnis `docs/plan/pruefstand-m0.md`). **M0b offen:** Gegenproben-Läufe aller 57 Kerne (`python3 tools/pruefstand_mh.py mut --jobs 2`), nebenher in späteren Läufen (W-M0-2).
@@ -6,13 +6,13 @@
   - Liste aller Handlungen aus den Entscheidungen 25.11./27.11.: `docs/plan/aktionen-liste.md` (107 Zeilen; je Quelle, Ort, Radius aus dem Kern, Kern-Aufruf, Ereignis, Folge; 34 Lücken als Lücke mit Paket). Erzeugt aus dem Kern: `node tools/aktionen_liste.cjs` (`--pruef` vergleicht).
   - Kern `src/k3/aktionen.js` (`K3.Aktionen3`): liest Orte aus D (Läden mit Tür, Telefone, Automaten, Verstecke, Wachen, Werkstätten, Händler, Tuner, Wohnungen, Halte, Treffs, Hehler, Fundstellen, Flohmarkt), bietet im Radius des Kerns an, ruft den Kern direkt auf (keine Knöpfe, keine eigenen Buchungen). Bauzettel `bauzettel-aktionen-mh.md`.
   - Spiel unverändert: Hauptfassung, Motor, Kerne, Karte nicht angefasst.
-- **M1b fertig** (Lauf M 09.12., 05:18–06:2x, Auftrag 2026-12-09-0519-m1b): Kampf, Leben, Inventar in der Aktionsschicht.
+- **M1b fertig** (Lauf M 09.12., 05:18–06:53, Auftrag 2026-12-09-0519-m1b): Kampf, Leben, Inventar in der Aktionsschicht.
   - `src/k3/gesamt_c.js` (`K3.GesamtC3.haenge_an`) hängt die neun Kerne der Spur C wie die Probe-Dateien der Seite an (L, K, Sw, KR, C, Z, I, Wf, E); Unterschied Ermittlung-Tempo (W-M1-6).
   - 17 neue Handlungen: Essen, Krankenhaus, Verband, Schlagen, Schießen, Nachladen, Werfen, Waffe wählen, Waffe/Munition/Wurfwaffe kaufen, Geldbörse aufheben, Ausrüstung kaufen, Sturmhaube auf/ab, im Versteck ablegen/holen. Crews und Szenen „automatisch“ (wirken über Schlag/Schuss, W-M1-7). Wo der Kern seinen Ort selbst sucht, fragt die Schicht ihn (`frage`, W-M1-8). Liste jetzt 117 Zeilen, 96 gebaut.
 - **M1c offen:** Einbau in die Hauptfassung (`MH_M=1`, Hinweis „[E] …“ am Ort, Sprungpunkte „Test: Aktion – …“, Ladetest, Sicherung `-vorher.html`).
 
 ## Gemessen (M1b)
-- `node --max-old-space-size=6000 test/k3-aktionen.cjs` (A1–A8, rund 6 min ohne Gegenproben): Ausgangswert auf aktionen.js vom Stand M1a 6 von 8 (A1, A8 rot; `art/karte3/aktionen-m1b-ausgangswert.txt`); jetzt **8 von 8 grün** (`art/karte3/aktionen-lauf.txt`); Gegenproben siehe `art/karte3/aktionen-gegenproben.txt`.
+- `node --max-old-space-size=6000 test/k3-aktionen.cjs` (A1–A8, rund 6 min ohne Gegenproben): Ausgangswert auf aktionen.js vom Stand M1a 6 von 8 (A1, A8 rot; `art/karte3/aktionen-m1b-ausgangswert.txt`); jetzt **8 von 8 grün** (`art/karte3/aktionen-lauf.txt`); Gegenproben **34 von 34 wie erwartet** (33 + Vergleichslauf; eine gleichwertige ersetzt, LM13; `art/karte3/aktionen-gegenproben.txt`). Ganzer Lauf mit Gegenproben rund 65 min.
 - A8 Zusammenspiel: Schlag auf Crew-Mitglied → Respekt 0 → −5; Schlag in eine Prügelei → Szene gestört; im Krankenhaus kein Schlag, nach der Entlassung wieder; Wurfwaffen zählen ins Gewicht, Gewichtsgrenze am Waffenkauf, Polizei II zieht ein, Liegende schweigen.
 - Zweiter Prüfer: 16 Befunde, alle behoben (Bauzettel Abschnitt 8); offen nur „Börse hinter einer Wand“ ohne Gegenprobe.
 
@@ -34,7 +34,8 @@
 - Tests schreiben Ausgaben ins Projekt (`art/karte3/*probelauf*.json`, Bilder in `art/karte3/innen/`): vor dem Commit `git checkout -- art/karte3/` für alles, was nicht zum Paket gehört.
 
 ## Abnahme
-- M1b: siehe Schluss dieses Laufs (unten). `python3 tools/abnahme.py 2026-12-09-0218-m1` (09.12., 05:00): Anforderungen 1–3 erfüllt, 4 offen (M1c). Rot bleiben nur fremde Daueranforderungen: Quellen-Check „verkehr“ (unten), Übergabe-Pfad (unten), Startbefehl und Lesenachweis des laufenden H-Auftrags „haeuser-innen“ (04:48, Lauf H läuft noch).
+- `python3 tools/abnahme.py 2026-12-09-0519-m1b` (09.12., 06:52): Anforderungen 1–4 erfüllt, 5 offen (M1c). Rot nur fremde Daueranforderungen: Quellen-Check „verkehr“, Übergabe-Pfad, Startbefehl und Lesenachweis des laufenden H-Auftrags 2026-12-09-0548-h1.
+- Früher: `python3 tools/abnahme.py 2026-12-09-0218-m1` (09.12., 05:00): Anforderungen 1–3 erfüllt, 4 offen (M1c). Rot bleiben nur fremde Daueranforderungen: Quellen-Check „verkehr“ (unten), Übergabe-Pfad (unten), Startbefehl und Lesenachweis des laufenden H-Auftrags „haeuser-innen“ (04:48, Lauf H läuft noch).
 
 ### Fremde Fehler (seit M0)
 - Quellen-Check „verkehr“: `erfahrungen.md` seit Abgleich geändert (Fragerunde 09.12.).

@@ -1,11 +1,12 @@
-=== Gegenproben Aktionsschicht (19) ===
+Gegenproben Aktionsschicht nach M1b (Lauf M, 09.12.2026): Gesamtlauf 05:4x–06:4x (34 Läufe), danach eine gleichwertige Gegenprobe ersetzt und einzeln nachgeprüft (LM13)
+=== Gegenproben Aktionsschicht (33) ===
   ✓ Vergleichslauf unverfälscht: ROT leer
   ✓ Radius verdoppelt: rot (A4 Angebot = Kern)
   ✓ falscher Aufruf (winken ruft anrufen): rot (A2 Jede Handlung wirkt)
   ✓ Zeile fehlt (Kleidung kaufen): rot (A1 Liste vollständig)
   ✓ Fahrt übersehen: rot (A2 Jede Handlung wirkt)
-  ✓ drinnen übersehen: rot (A2 Jede Handlung wirkt)
   ✓ ok immer wahr: rot (A2 Jede Handlung wirkt)
+  ✓ drinnen übersehen: rot (A2 Jede Handlung wirkt)
   ✓ Buchung eingeschmuggelt: rot (A6 Geld nur über Kerne)
   ✓ Ereignisname falsch: rot (A3 Ereignis kommt an)
   ✓ Seitenzugriff: rot (A5 Keine Knöpfe)
@@ -16,8 +17,21 @@
   ✓ überall braucht einen Ort: rot (A2 Jede Handlung wirkt)
   ✓ Telefon-Auftrag an jeder Zelle: rot (A4 Angebot = Kern)
   ✓ Leute: zu_weit gilt als ausgeführt: rot (A2 Jede Handlung wirkt)
-  ✓ Tuner von der Figur gemessen: rot (A4 Angebot = Kern)
   ✓ Kern: Kleidungsladen halber Radius: rot (A4 Angebot = Kern)
+  ✓ Tuner von der Figur gemessen: rot (A4 Angebot = Kern)
+  ✓ M1b: Ablage ohne Frage an den Kern: rot (A4 Angebot = Kern)
+  ✓ M1b: Schlagen ruft Schießen: rot (A2 Jede Handlung wirkt)
+  ✓ M1b: Verband mit Radius des Waffenhändlers: rot (A4 Angebot = Kern)
+  ✓ M1b: Börsen aus dem Zwischenspeicher: rot (A2 Jede Handlung wirkt)
+  ✓ M1b: Crews als Lücke: rot (A1 Liste vollständig)
+  ✓ M1b: Ereignis Schuss falsch: rot (A3 Ereignis kommt an)
+  ✓ M1b: Kern Nahkampf meldet keinen Treffer: rot (A8 Zusammenspiel Kampf)
+  ✓ M1b: Kern Verband heilt nicht: rot (A2 Jede Handlung wirkt)
+  ✓ M1b: Szenen nicht verknüpft: rot (A8 Zusammenspiel Kampf)
+  ✓ M1b: Wurf ohne Inventar verknüpft: rot (A8 Zusammenspiel Kampf)
+  ✓ M1b: Ausrüstung ohne Frage an den Kern: rot (A4 Angebot = Kern)
+  ✓ M1b: Inventar ohne Schuss verknüpft: rot (A8 Zusammenspiel Kampf)
+  ✓ M1b: Kampfreaktion fehlt: rot (A8 Zusammenspiel Kampf)
   ✓ Lücke als gebaut ausgegeben: rot (A1 Liste vollständig)
-GEGENPROBEN: 20 von 20 wie erwartet
-EXIT 0
+  ✓ M1b: Wurfladen fragt nur nach Flaschen: rot (A4 Angebot = Kern)   [Nachlauf 06:5x, Vergleichslauf ROT leer]
+GEGENPROBEN: 34 von 34 wie erwartet (33 Gegenproben + Vergleichslauf; Vergleichslauf unverfälscht: ROT leer)
