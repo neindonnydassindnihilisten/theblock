@@ -954,6 +954,30 @@
     "docs/plan/pruefer-vorlage.md": "f491d0581eee"
    },
    "abgeglichen": "2026-12-09"
+  },
+  "menue": {
+   "doc": "docs/plan/bauzettel-menue-mh.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/mechaniken-plan.md",
+    "docs/plan/geplant-nicht-im-plan.md",
+    "docs/plan/erfahrungen.md",
+    "docs/plan/bauzettel-spielstand-ab.md",
+    "docs/plan/mehrspieler.md",
+    "docs/plan/strang-lauf.md",
+    "docs/plan/pruefer-vorlage.md"
+   ],
+   "hinweis": "STRANG-MH: angelegt 09.12.2026 (Lauf M, Paket U1 Hauptmenü und Pause).",
+   "stand": {
+    "docs/plan/mechaniken-plan.md": "049d14dd5cd5",
+    "docs/plan/geplant-nicht-im-plan.md": "1f8d68055cbe",
+    "docs/plan/erfahrungen.md": "ed84029117f9",
+    "docs/plan/bauzettel-spielstand-ab.md": "1eabee0f1504",
+    "docs/plan/mehrspieler.md": "75f5a1f4c0d0",
+    "docs/plan/strang-lauf.md": "98fa8de11103",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee"
+   },
+   "abgeglichen": "2026-12-09"
   }
  },
  "eintraege": [

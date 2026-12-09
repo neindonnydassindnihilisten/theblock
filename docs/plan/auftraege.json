@@ -39163,6 +39163,79 @@
      "status": "offen"
     }
    ]
+  },
+  {
+   "id": "2026-12-09-0818-u1",
+   "zeit": "2026-12-09 08:18",
+   "eingetragen": "2026-12-09 08:20",
+   "wortlaut": "Geplanter Lauf Strang M (strang-lauf.md 6b): Paket U, Teil U1 – Hauptmenü (Neues Spiel, Weiterspielen, Laden, Einstellungen, Beenden) und Pause mit Einstellungen (Grafik, Ton, Tasten, Sicht); Speichern als abgerissene Seite mit Resten aller Speicherungen am Rand.",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "menue",
+   "deutung": "Neuer Kern src/k3/menue.js (Zustand der Menüs, Einstellungen, Seitenbuch der Spielstände, Tastenbelegung; ohne Seite, Node und Browser) und eine Schicht tools/karte3/menue_schicht.js in der Hauptfassung (MH_M=1): Spiel startet im Hauptmenü bei angehaltener Welt; Esc hält an (Pause); Speichern über den Kern spielstand.js (Regeln von A11 bleiben: nur in der eigenen Wohnung), jede Speicherung wird eine Seite, ältere bleiben als abgerissene Reste am Rand; Laden in die frische Welt. HUD, Karte, Telefon, Inventar, Statistik sind U2/U3.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst: Node-Test des Kerns und Welttest des Menüs, Ausgangswert rot, Gegenproben",
+     "status": "offen"
+    },
+    {
+     "nr": 2,
+     "text": "Kern menue.js: Hauptmenü, Pause, Einstellungen (Grafik, Ton, Tasten, Sicht), Laden, Beenden; Seitenbuch mit Resten; Node-Test grün",
+     "status": "offen"
+    },
+    {
+     "nr": 3,
+     "text": "Schicht in der Hauptfassung (MH_M=1): Start im Hauptmenü, Welt steht in Menü und Pause, Einstellungen wirken, Speichern/Laden über spielstand.js; Sprungpunkte „Test: Menü – …“; Ladetest grün",
+     "status": "offen"
+    },
+    {
+     "nr": 4,
+     "text": "Zweiter Prüfer, Befunde behoben",
+     "status": "offen"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "Hauptmenü (Neues Spiel, Weiterspielen, Laden, Einstellungen, Beenden), Pause mit Einstellungen (Grafik, Ton, Tasten, Sicht)",
+     "regel": "U1 baut genau diese Einträge; HUD, Karte, Telefon, Inventar, Statistik sind U2/U3."
+    },
+    "docs/plan/geplant-nicht-im-plan.md": {
+     "zitat": "09.12. 00:36 Speichern: abgerissene Seite, Reste aller Speicherungen bleiben am Rand",
+     "regel": "Jede Speicherung wird eine Seite, ältere bleiben als Reste sichtbar (Seitenbuch im Kern)."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Speichern als abgerissene Seite, am Rand bleiben die Reste aller Speicherungen stehen.",
+     "regel": "Aussehen der Speicherseite: Papier mit abgerissener Kante, Reste als Streifen am Rand; ohne Bilder, kippbar."
+    },
+    "docs/plan/bauzettel-spielstand-ab.md": {
+     "zitat": "nur **an oder in einer eigenen Wohnung** (bis 5 m an der Haustür, wie die Immobilien), zu Fuß, nicht im Gewahrsam, nicht gesucht",
+     "regel": "Speichern im Pausenmenü nur über Sp.kann/Sp.speichere; keine neue Speicherregel, Grund grau anzeigen."
+    },
+    "docs/plan/mehrspieler.md": {
+     "zitat": "Simulation und Darstellung trennen. Die Simulation bekommt Befehle und liefert Zustand. Zeichnen, Ton und Eingabe hängen außen dran.",
+     "regel": "Kern menue.js ohne Seite: liefert Einträge und Befehle, die Schicht zeichnet und führt aus; Pause hält die Welt nur als Einstellung (Regel 7)."
+    },
+    "docs/plan/strang-lauf.md": {
+     "zitat": "Neue Kerne in eigenen Dateien; eine gemeinsame Datei (`welt3.py`, `spiel.js`, `haeuser_probe.py`) nur in kleinen, markierten Abschnitten",
+     "regel": "menue.js und menue_schicht.js eigene Dateien; welt3.py nur im Abschnitt MH-M U1."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "Zweiter Prüfer nach dem Bau; jeder Befund wird behoben oder als Frage vermerkt."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: spielstand.js-Stand (0,58 MB je Stand, gemessen in Node auf D der Hauptfassung), Speicher des Browsers (~5 Mio. Zeichen), Motor-Stellen lauf/zeichne/__sicht/#sicht (0 von oben, 1 Schulter, 2 Brust, 3 Flug).",
+    "f2": "Annahmen im Bauzettel Abschnitt Annahmen 1–7, je am Quelltext gezählt (schritt 1×, devicePixelRatio 2×, <body> 1×); Runde 0 beim Start in Node gemessen, in der Seite MW1.",
+    "f3": "Ursache: Spiel hat kein Hauptmenü, keine Pause, keine Speicherseite; Entwickler-Fenster war die einzige Bedienung. Kein Flicken an spiel.js, eigener Kern und eigene Schicht.",
+    "f4": "Node-Test test/k3-menue.cjs und Welttest test/k3-menue-welt.cjs vor dem Bau; Ausgangswert ohne Kern bzw. auf der Hauptfassung 0079360141d9 rot; Gegenproben.",
+    "f5": "Prüfbilder: Hauptmenü beim Start, Pausenmenü, Seitenbuch mit Resten (aus dem Welttest).",
+    "f6": "Kleinster Schritt: Hauptmenü + Pause in der Abendfassung. Nicht angefasst: Kerne, welt_motor.html (nur Haken beim Bau), fahren.js, Karte, spiel.js."
+   }
   }
  ]
 }
