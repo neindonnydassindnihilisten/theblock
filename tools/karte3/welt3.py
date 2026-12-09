@@ -2345,6 +2345,17 @@ if os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1' and D.get('r
     html = html.replace(_alt, "if(window.__hiZeichne)rufe+=__hiZeichne(setz,kr);" + _alt)
     _k = html.rindex('</script></body></html>')
     html = html[:_k] + '</script><script>' + open('src/k3/innen_gen.js').read() + '\n;' + open('tools/karte3/haus_innen_schicht.js').read() + html[_k:]
+    # MH-H H1b (Auftrag 2026-12-09-1048-h1b): der Raster-Code merkt je Feld die Lage im Bildpuffer (Achse v, Obergeschosse W.ogv) – nur Zahlen, das Bild bleibt byte-gleich
+    for _alt, _neu in (("const R=RR(),P=(D.rasterPruef||{})[h.nr];", "const R=RR(),P=(D.rasterPruef||{})[h.nr],HV=k=>grp[k]?grp[k].length/8:0;"),
+                       ("achsen:[],og:[]}:null", "achsen:[],og:[],ogv:[]}:null"),
+                       ("let tb=0,st=0;if((r==='T'", "let tb=0,st=0,VE=-1;if((r==='T'"),
+                       ("quad(key,xa,za,xb,zb,base,base+th)", "VE=HV(key);quad(key,xa,za,xb,zb,base,base+th)"),
+                       ("else if(vb&&!oben)quad(key,x0,z0,x1,z1,base,base+eg);", "else if(vb&&!oben){VE=HV(key);quad(key,x0,z0,x1,z1,base,base+eg)}"),
+                       ("quad(key,x0,z0,x1,z1,base+so,base+eg-ge)}", "VE=HV(key);quad(key,x0,z0,x1,z1,base+so,base+eg-ge)}"),
+                       ("const y0=base+eg+(j-1)*og;quad(RK[ogk[a][j-1]]", "const y0=base+eg+(j-1)*og;if(W)W.ogv.push(HV(RK[ogk[a][j-1]]));quad(RK[ogk[a][j-1]]"),
+                       ("so:so,ge:ge,tb:tb,st:st})", "so:so,ge:ge,tb:tb,st:st,v:VE})")):
+        assert html.count(_alt) == 1, 'H1b: Stelle im Raster-Code nicht genau einmal gefunden: ' + _alt
+        html = html.replace(_alt, _neu)
 # MH-H H1 Ende
 # MH-M M1c Anfang: Kern der Aktionsschicht und ihre Schicht in der Seite (nach allen Proben; nur mit SPIEL=1 und MH_M=1)
 if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
