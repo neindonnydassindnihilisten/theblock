@@ -6,9 +6,9 @@ const path = require('path'), fs = require('fs'), os = require('os'), cp = requi
 const ROOT = path.join(__dirname, '..'), SRC = path.join(ROOT, 'src/k3'), TEST = path.join(__dirname, 'k3-aktionen.cjs');
 const G = [
   ['falscher Aufruf (winken ruft anrufen)', "tue: T => T.TX.winken() });", "tue: T => T.TX.anrufen() });", 'A2'],
-  ['Radius verdoppelt', "isFinite(T[k].R[f]) ? T[k].R[f] : d);", "isFinite(T[k].R[f]) ? 2 * T[k].R[f] : d);", 'A4'],
+  ['Radius verdoppelt', "? T[k].R[f] : NaN);", "? 2 * T[k].R[f] : NaN);", 'A4'],
   ['Zeile fehlt (Kleidung kaufen)', "h('kleidung_kaufen',", "if (0) h('kleidung_kaufen',", 'A1'],
-  ['Fahrt übersehen', "      if (unterwegs) return [];\n", "", 'A2'],
+  ['Fahrt übersehen', "      if (unterwegs || gew) return [];\n", "      if (gew) return [];\n", 'A2'],
   ['drinnen übersehen', "      if (drin && !x.drin_ok) return [];\n", "", 'A2'],
   ['ok immer wahr', "if ('ok' in r) return { ok: !!r.ok,", "if ('ok' in r) return { ok: true,", 'A2'],
   ['Ereignisname falsch', "ev: ['taxi_kommt'], folge: 'freies Taxi", "ev: ['taxi_kam'], folge: 'freies Taxi", 'A3'],
@@ -16,6 +16,13 @@ const G = [
   ['Seitenzugriff', "      const roh = x.tue(T, z, arg);\n", "      const roh = x.tue(T, z, arg); if (typeof document !== 'undefined') document.title = hid;\n", 'A5'],
   ['Person zu weit', "person_extra_m: 0 ", "person_extra_m: 3 ", 'A4'],
   ['Kettenläden angeboten', "return !!(s && s.handel && T.Be.einzel(s.L)); };", "return !!(s && s.handel); };", 'A4'],
+  ['Radius halbiert', "? T[k].R[f] : NaN);", "? T[k].R[f] / 2 : NaN);", 'A4'],
+  ['Tür weggelassen', "const pkt = (x, y, t) => (t && isFinite(t[0]) ? [[x, y], [t[0], t[1]]] : [[x, y]]);", "const pkt = (x, y, t) => [[x, y]];", 'A4'],
+  ['überall braucht einen Ort', "const ORTLOS = new Set(['ueberall', ", "const ORTLOS = new Set([", 'A2'],
+  ['Leute: zu_weit gilt als ausgeführt', "const nein = ['zu_weit', 'kein_geld'];", "const nein = ['kein_geld'];", 'A2'],
+  ['Telefon-Auftrag an jeder Zelle', "filter: (o, T) => !!(T.Tf && T.Tf.angebot && T.Tf.angebot.zelle === o.id),", "", 'A4'],
+  ['Tuner von der Figur gemessen', "{ wo: 'tuner', von: T => T.AH.wo(),", "{ wo: 'tuner',", 'A4'],
+  ['Kern: Kleidungsladen halber Radius', "const L = this.naechster(this.D.klamotten, this.R.laden_m);", "const L = this.naechster(this.D.klamotten, this.R.laden_m / 2);", 'A4', 'polizei2.js'],
   ['Lücke als gebaut ausgegeben', "h(id, g, t, Q_FR, { wo: 'ort', kern: '–', paket: p, luecke: l });", "h(id, g, t, Q_FR, { wo: 'ort', kern: '–', paket: p, luecke: l, aufruf: 'X.y()', folge: '-', tue: () => ({ ok: true }) });", 'A1']
 ];
 const nur = process.env.GEGENPROBEN_NUR ? new RegExp(process.env.GEGENPROBEN_NUR) : null;
@@ -30,7 +37,7 @@ function lauf(dir, nurP) { return new Promise(res => { const p = cp.spawn(proces
   if (z0 !== '') { console.log('  ✗ Vergleichslauf unverfälscht: ' + (z0 === undefined ? 'kein Ergebnis\n' + r0.slice(-800) : 'ROT: ' + z0)); fehler++; } else console.log('  ✓ Vergleichslauf unverfälscht: ROT leer');
   const liste = G.filter(g => !nur || nur.test(g[0])); let i = 0;
   const einer = async g => {
-    const dir = path.join(tmp, 'm' + (i++)); auf(dir); const f = path.join(dir, 'aktionen.js'), s = fs.readFileSync(f, 'utf8'), n = s.split(g[1]).length - 1;
+    const dir = path.join(tmp, 'm' + (i++)); auf(dir); const f = path.join(dir, g[4] || 'aktionen.js'), s = fs.readFileSync(f, 'utf8'), n = s.split(g[1]).length - 1;
     if (n !== 1) { console.log('  ✗ ' + g[0] + ': Stelle ' + n + '× gefunden'); fehler++; return; }
     fs.writeFileSync(f, s.replace(g[1], g[2]));
     const o = await lauf(dir, g[3]), z = (o.match(/^ROT: (.*)$/m) || [])[1];
