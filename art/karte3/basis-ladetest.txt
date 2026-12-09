@@ -32,4 +32,3 @@ Sprungpunkt 28 Test: Licht – Morgenhimmel {"y":4.25,"typ":8}
 Sprungpunkt 29 Test: Auto-Bild – einsteigen {"y":4.269000005722046,"typ":1}
 Soll-Text: block|✕Test: Kesselhaus – Bett (Schlafen, Spei
 LADETEST: ok
-rc 0
