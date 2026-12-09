@@ -151,7 +151,7 @@
   function zeichne() {
     const aus = GEGEN === 'hinweis' || (kampfAktiv() && GEGEN !== 'kampf') || menueOffen() || flug() || document.body.classList.contains('sp-drinnen');
     const o = aus ? null : oberstes(), n = o ? hierZahl() : 0;
-    const t = o ? '[E] ' + o.text + (n > 1 ? ' (+' + (n - 1) + ', Auswahl)' : '') : '';
+    const t = o ? '[' + (window.__tname ? window.__tname('KeyE') : 'E') + '] ' + o.text   /* MH-M U2: Taste aus der Belegung */ + (n > 1 ? ' (+' + (n - 1) + ', Auswahl)' : '') : '';
     if (HINW.textContent !== t) HINW.textContent = t;
     HINW.style.display = t ? 'block' : 'none';
   }

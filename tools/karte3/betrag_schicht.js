@@ -7,6 +7,7 @@
 // Esc/Rücktaste zurück zur Liste. Maus: Zeilen anklicken. ?betragGegenprobe=<art> verfälscht absichtlich (nur für test/k3-betrag-welt.cjs).
 (function () {
   'use strict';
+  const tn = c => (window.__tname ? window.__tname(c) : c.replace(/^Key|^Digit/, ''));   /* MH-M U2: Anzeigename der belegten Taste (menue_frueh.js) */
   if (window.__betrag) return;
   const GB = new URLSearchParams(location.search).get('betragGegenprobe') || '';
   const dm = pf => (pf / 100).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' DM';
@@ -31,7 +32,7 @@
       + '<div class="gr">' + esc(info) + '</div>'
       + zeile('ok', 'Ausführen (Enter)') + zeile('+schritt', '+ ' + dm(g.schritt)) + zeile('-schritt', '− ' + dm(g.schritt)) + zeile('+gross', '+ ' + dm(g.gross)) + zeile('-gross', '− ' + dm(g.gross))
       + zeile('max', 'Höchstens') + zeile('zurueck', 'Zurück (Esc)')
-      + '<div class="fuss">W/S ± ' + esc(dm(g.schritt)) + ' · A/D ± ' + esc(dm(g.gross)) + ' · Q höchstens · Enter ausführen · Esc zurück</div>';
+      + '<div class="fuss">' + tn('KeyW') + '/' + tn('KeyS') + ' ± ' + esc(dm(g.schritt)) + ' · ' + tn('KeyA') + '/' + tn('KeyD') + ' ± ' + esc(dm(g.gross)) + ' · ' + tn('KeyQ') + ' höchstens · Enter ausführen · Esc zurück</div>';   /* MH-M U2: Tasten aus der Belegung */
     b.angepasst = false; }
   function taste(e, MK) { mk = MK; const b = B(); if (!b) return; const g = b.g, c = e.code;
     if (c === 'KeyW' || c === 'ArrowUp') schritt(g.schritt); else if (c === 'KeyS' || c === 'ArrowDown') schritt(-g.schritt);
