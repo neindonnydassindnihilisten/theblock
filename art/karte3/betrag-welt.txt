@@ -1,0 +1,29 @@
+=== Welttest Betragsmenü (test/k3-betrag-welt.cjs) · probe-m.html · 2026-12-09T09:33:23.345Z ===
+Geldautomat: {"id":"GA-L376","x":1016.5,"y":1038.2} · Versteck: {"id":"V1","x":1134.45,"y":1428.05}
+BW1 abheben: ["Geld abheben – Betrag wählen …"]
+BW1 einzahlen: ["Geld einzahlen (Schalter) – Betrag wählen …"]
+BW2 nach W, W, D, S: {"pf":21000,"text":"210,00 DM"}
+BW2 Buchung: Bargeld 21000 Pf, Konto -21000 Pf, Meldung „Geld abheben – 210,00 DM: ok · Bargeld +210,00 DM → 760,00 DM“
+BW3 Q: {"pf":79000,"text":"790,00 DM"}, Soll 79000 (Grenze 100000 − heute 21000)
+BW7 Klick auf den Eintrag: ok
+BW7 Klick: 10000 → 20000, gebucht 20000
+BW5 Einzahlen 95000: Konto 95000, bar sauber -95000
+BW5 abheben bis zur Tagesgrenze (59000): bar 59000, Meldung „Geld abheben – 590,00 DM: ok · Bargeld +590,00 DM → 600,00 DM“
+BW5 abheben nach der Tagesgrenze (1000): bar 0, Meldung „Geld abheben – 10,00 DM: [tagesgrenze]“
+BW6 Automat: {"abheben":{"n":1,"b":true,"g":{"schritt":1000,"gross":10000,"min":1000,"max":1000,"start":1000,"hoechst":0}},"einzahlen":{"n":1,"b":true,"g":{"schritt":1000,"gross":10000,"min":1000,"max":60000,"start":60000,"hoechst":60000}}} · nicht angeboten (übersprungen): ins_versteck aus_versteck fach_einlegen fach_heraus
+BW6 Versteck: {"ins_versteck":{"n":1,"b":true,"g":{"schritt":1000,"gross":10000,"min":1000,"max":60000,"start":60000,"hoechst":60000}},"aus_versteck":{"n":1,"b":true,"g":{"schritt":1000,"gross":10000,"min":1000,"max":1000,"start":1000,"hoechst":0}}} · nicht angeboten (übersprungen): abheben einzahlen fach_einlegen fach_heraus
+BW6 ins Versteck: Start 60000 (Bargeld 60000), A → 50000, Versteck +50000, Bargeld -50000
+BW6 Wohnung W26 gekauft: {"ok":true}
+BW6 Wohnung: {"fach_einlegen":{"n":1,"b":true,"g":{"schritt":1000,"gross":10000,"min":1000,"max":50000,"start":10000,"hoechst":50000}},"fach_heraus":{"n":1,"b":true,"g":{"schritt":1000,"gross":10000,"min":1000,"max":1000,"start":1000,"hoechst":0}}} · nicht angeboten (übersprungen): abheben einzahlen ins_versteck aus_versteck
+BW6 fach_einlegen: Start 10000, nach D 20000, Fach 20000, Bargeld -20000
+BW6 fach_heraus: Start 20000, nach S 19000, Fach -19000, Bargeld 19000
+  ✓ BW0
+  ✓ BW1
+  ✓ BW2
+  ✓ BW3
+  ✓ BW4
+  ✓ BW5
+  ✓ BW6
+  ✓ BW7
+ERGEBNIS: 8 von 8 Prüfungen grün
+EXIT 0
