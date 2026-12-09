@@ -109,10 +109,16 @@ precision highp float;in vec2 q;in vec3 f;out vec4 o;void main(){float r=length(
     gl.enable(gl.DEPTH_TEST); gl.bindVertexArray(null); gl.bindFramebuffer(gl.FRAMEBUFFER, null); zaehl.lichtkarten++;
   }
 
+  // ---------- Sprungpunkte „Test: Licht …“ stellen die Uhr (Feld lichtUhr; vorwärts, wie „1 Spieltag vorspulen“ im Entwickler-Menü) ----------
+  let SPL = null;
+  function lichtSprung() { const p = window.__sp; if (!p) return; const sprang = SPL && Math.hypot(p.x - SPL[0], p.z - SPL[1]) > .5; SPL = [p.x, p.z]; if (!sprang || typeof D === 'undefined' || !D.orte) return;
+    const o = D.orte.find(q => q.lichtUhr != null && Math.abs(q.x - p.x) < .01 && Math.abs(q.z - p.z) < .01), w = W(); if (!o || !w || !w.uhr) return;
+    let z = Math.floor(w.uhr.t / 86400) * 86400 + o.lichtUhr * 3600; if (z < w.uhr.t) z += 86400; w.uhr.t = z; }
   // ---------- Haken: vor jedem Bild ----------
   window.__lichtVor = (gl_, eye, ziel, w, h) => {
     try {
       if (!S) { if (typeof koerper === 'undefined' || !koerper) return; bauen(); }
+      lichtSprung();
       const hh = stunde(), son = LK.sonne(hh), f = LK.farben(hh); S.h = hh; S.f = f; S.son = son;
       const C = [ziel[0], bodenY(ziel[0], ziel[2]), ziel[2]];
       if (STUFE >= 2 && son.tag && son.dir[1] > 0.04) schatten(C, son);
@@ -122,7 +128,7 @@ precision highp float;in vec2 q;in vec3 f;out vec4 o;void main(){float r=length(
     } catch (e) { zaehl.fehler = String(e); console.error('licht', e); window.__lichtVor = null; }
   };
   // ---------- Haken: Uniforms je Programm (aus setz des Motors) ----------
-  const ORT = ['lAn', 'lEmit', 'lFlach', 'lSDir', 'lSCol', 'lHim', 'lBod', 'lEye', 'lLat', 'lFen', 'lNacht', 'lSMan', 'lLVP', 'lLMb', 'lGlasAn', 'lSchr', 'lTag'];
+  const ORT = ['lAn', 'lEmit', 'lFlach', 'lSDir', 'lSCol', 'lHim', 'lBod', 'lEye', 'lLat', 'lFen', 'lNacht', 'lSMan', 'lLVP', 'lLMb', 'lGlasAn', 'lSchr', 'lTag', 'lAch'];
   window.__lichtU = p => {
     if (!S || !S.f) return; let u = S.uni.get(p); if (!u) { u = {}; for (const n of ORT) u[n] = gl.getUniformLocation(p, n); S.uni.set(p, u); }
     if (!u.lAn) return; const f = S.f, d = S.son.dir, tag = S.son.tag ? Math.min(1, S.son.dir[1] * 4) : 0;
@@ -130,11 +136,12 @@ precision highp float;in vec2 q;in vec3 f;out vec4 o;void main(){float r=length(
     gl.uniform3fv(u.lSDir, d); gl.uniform3fv(u.lSCol, S.son.tag ? f.sonne : [.05, .06, .09]); gl.uniform3fv(u.lHim, f.himmel); gl.uniform3fv(u.lBod, f.boden); gl.uniform3fv(u.lEye, S.eye);
     gl.uniform1f(u.lLat, f.laternen); gl.uniform1f(u.lFen, FENSTER ? LK.fensterAnteil(S.h) : 0); gl.uniform1f(u.lNacht, 1 - tag);
     gl.uniform1f(u.lSMan, STUFE >= 2 && S.letzt && S.son.tag ? 1 : 0); gl.uniformMatrix4fv(u.lLVP, false, S.LVP); gl.uniform4fv(u.lLMb, S.lmB);
-    gl.uniform1f(u.lGlasAn, 0); gl.uniform1f(u.lSchr, 1); gl.uniform1f(u.lTag, tag);
+    gl.uniform1f(u.lGlasAn, 0); gl.uniform1f(u.lAch, 4); gl.uniform1f(u.lSchr, 1); gl.uniform1f(u.lTag, tag);
   };
   // Fassadenbild: welche Art Glas (1 Wohnung → Anteil, 2 Schaufenster → bis 22 Uhr, 3 Kiosk/Tür → ganze Nacht)
-  const glasArt = k => /^ri_kiosk|^l_tuer/.test(k) ? 3 : /^l_schau/.test(k) ? 2 : /og\d|^g_eg_f|^ri_tuer|^f2_/.test(k) ? 1 : 0;
+  const glasArt = k => /^ri_kiosk|^l_tuer/.test(k) ? 3 : /^l_schau/.test(k) ? 2 : /og\d|^g_eg_f|^ri_tuer|^f2_|^f_(kern|mitte|einfach|halle|altbau|platte)$/.test(k) ? 1 : 0;
   window.__lichtKey = (p, key) => { if (!S || !S.f) return; const u = S.uni.get(p); if (!u || !u.lGlasAn) return; const a = glasArt(key), h = S.h;
+    gl.uniform1f(u.lAch, /^f_/.test(key) ? 3 : 4);   // Fensterachsen je Bildbreite: Welt-Kit 3, alte Fassaden 4
     gl.uniform1f(u.lGlasAn, !FENSTER ? 0 : a === 1 ? LK.fensterAnteil(h) : a === 2 ? (h >= 16 && h < 22 ? 1 : (h >= 6 && h < 8 ? 1 : 0)) : a === 3 ? 1 : 0); };
   window.__lichtFlach = (p, an) => { const u = S && S.uni.get(p); if (u && u.lFlach) gl.uniform1f(u.lFlach, an); };
   // ---------- Haken: Laternen zeichnen (vor den Wagen) ----------

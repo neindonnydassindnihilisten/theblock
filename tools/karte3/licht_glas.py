@@ -29,8 +29,17 @@ FASSADE = {   # alte Fassadenbilder (1024 × 572, oben Obergeschoss, unten Erdge
 }
 FASSADE['fachwerk_e'] = FASSADE['fachwerk']; FASSADE['platte_e'] = FASSADE['platte']
 AUTO = r'^f2_(' + '|'.join(FASSADE) + r')$'
+KIT_F = {   # Fassaden des Welt-Kits (art/welt/kit/f_*.webp, 768 × 512, gleiche Lage: oben Obergeschoss, unten Erdgeschoss), am Bild gemessen 09.12. (Raster 1/20)
+    'f_kern': OG([(.11, .25), (.43, .575), (.755, .895)], .065, .35) + [(.445, .545, .565, .825), (.765, .545, .888, .825)],
+    'f_mitte': OG([(.11, .31), (.40, .60), (.695, .895)], .07, .31) + [(.125, .695, .495, .87), (0, .545, .045, .825), (.945, .545, 1, .825)],
+    'f_einfach': OG([(.10, .27), (.42, .58)], .06, .27) + [(.725, .06, .895, .245), (.105, .55, .275, .75), (.725, .55, .90, .76)],
+    'f_halle': OG([(.055, .27), (.375, .625), (.73, .945)], .065, .375) + [(.055, .58, .25, .805), (.75, .58, .945, .805)],
+    'f_altbau': OG([(.12, .24), (.445, .555), (.76, .88)], .056, .347) + [(.12, .563, .24, .848), (.76, .563, .88, .848)],
+    'f_platte': OG([(.08, .27), (.73, .92)], .085, .30) + [(.40, .12, .60, .27), (.08, .57, .27, .81), (.73, .57, .92, .81)],
+}
 def glas_art(k):
     if re.match(AUTO, k): return FASSADE[k[3:]]
+    if k in KIT_F: return KIT_F[k]
     for m, r in RECHTECK:
         if re.match(m, k): return r
     return None
@@ -62,7 +71,7 @@ def blatt(pfad):
     import os; os.makedirs(os.path.dirname(pfad), exist_ok=True); s.save(pfad, quality=82)
 if __name__ == '__main__':
     import glob, os
-    for f in sorted(glob.glob('art/spiel/raster/*.webp')) + sorted(glob.glob('art/spiel/grundteile/*.webp')) + sorted(glob.glob('art/spiel/fassade/*.webp')):
+    for f in sorted(glob.glob('art/spiel/raster/*.webp')) + sorted(glob.glob('art/spiel/grundteile/*.webp')) + sorted(glob.glob('art/spiel/fassade/*.webp')) + ['art/welt/kit/%s.webp' % k for k in KIT_F]:
         k = os.path.basename(f)[:-5]; k = ('ri_' + k) if '/raster/' in f else ('f2_' + k) if '/fassade/' in f else k
         if glas_art(k): mit_glas(k, 'data:image/webp;base64,' + base64.b64encode(open(f, 'rb').read()).decode())
     blatt('art/karte3/licht/glas-blatt.jpg'); print(len(GEMACHT), 'Bilder → art/karte3/licht/glas-blatt.jpg')

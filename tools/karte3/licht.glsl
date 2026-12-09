@@ -1,6 +1,6 @@
 // Licht (Auftrag 2026-12-09-1348-licht): wird von welt3.py (MH-L) in NEBEL vor dunst() gesetzt; keine Backticks, kein Dollar-Klammer.
 in vec3 vw;
-uniform float lAn,lEmit,lFlach,lLat,lFen,lNacht,lSMan,lGlasAn,lSchr,lTag;
+uniform float lAn,lEmit,lFlach,lLat,lFen,lNacht,lSMan,lGlasAn,lSchr,lTag,lAch;
 uniform vec3 lSDir,lSCol,lHim,lBod,lEye;
 uniform mat4 lLVP;uniform vec4 lLMb;
 uniform highp sampler2DShadow lSM;uniform sampler2D lLM;
