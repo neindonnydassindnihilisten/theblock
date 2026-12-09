@@ -122,7 +122,7 @@ if (B) {
     const N = welt(), T = N.T; T.Sw.gib('pistole', 1); T.K.nimm('messer');
     const bild = B.lies(T), u = new B.Beutel();
     ok('BT5', u.zustand().offen === false, 'beim Start offen');
-    let r = u.taste('KeyJ', bild); ok('BT5', u.zustand().offen === true && u.zustand().reiter === 'waffen' && r && r.aktion === 'auf', 'J öffnet nicht mit Reiter Waffen: ' + J(u.zustand()) + ' ' + J(r));
+    let r = u.taste('Tab', bild); ok('BT5', u.zustand().offen === true && u.zustand().reiter === 'waffen' && r && r.aktion === 'auf', 'Tab öffnet nicht mit Reiter Waffen: ' + J(u.zustand()) + ' ' + J(r));
     const folge = []; for (let i = 0; i < 4; i++) { u.taste('ArrowRight', bild); folge.push(u.zustand().reiter); }
     ok('BT5', J(folge) === J(['waehrung', 'sammlung', 'stand', 'waffen']), '→ wandert nicht durch alle vier und zurück: ' + J(folge));
     u.taste('KeyA', bild); ok('BT5', u.zustand().reiter === 'stand', 'A (links) vom ersten Reiter nicht zum letzten: ' + u.zustand().reiter);
@@ -138,17 +138,17 @@ if (B) {
     r = u.klick('waffen', 1, bild); ok('BT5', r && r.aktion === 'klick' && J(r.klick) === J(bild.waffen[1].klick) && u.zustand().wahl === 1, 'Mausklick: ' + J(r));
     r = u.klick('waffen', 99, bild); ok('BT5', !r || r.aktion !== 'klick', 'Mausklick außerhalb der Liste löst aus: ' + J(r));
     u.taste('ArrowRight', bild); r = u.taste('Enter', bild); ok('BT5', !r || r.aktion !== 'klick', 'Enter im Reiter Währung löst aus: ' + J(r));
-    // Esc schließt, J schließt; beim nächsten Öffnen der zuletzt benutzte Reiter
+    // Esc schließt, Tab schließt; beim nächsten Öffnen der zuletzt benutzte Reiter
     r = u.taste('Escape', bild); ok('BT5', u.zustand().offen === false && r && r.aktion === 'zu', 'Esc schließt nicht: ' + J(r));
-    u.taste('KeyJ', bild); ok('BT5', u.zustand().reiter === 'waehrung', 'öffnet nicht mit dem zuletzt benutzten Reiter: ' + u.zustand().reiter);
-    r = u.taste('KeyJ', bild); ok('BT5', u.zustand().offen === false && r && r.aktion === 'zu', 'J schließt nicht');
+    u.taste('Tab', bild); ok('BT5', u.zustand().reiter === 'waehrung', 'öffnet nicht mit dem zuletzt benutzten Reiter: ' + u.zustand().reiter);
+    r = u.taste('Tab', bild); ok('BT5', u.zustand().offen === false && r && r.aktion === 'zu', 'Tab schließt nicht');
     r = u.taste('Escape', bild); ok('BT5', !r || r.aktion !== 'zu', 'Esc bei geschlossenem Beutel wird verbraucht (Pause muss es bekommen): ' + J(r));
     r = u.taste('KeyW', bild); ok('BT5', !r && u.zustand().offen === false, 'geschlossen: W verbraucht: ' + J(r));
     // Zustand über JSON
-    u.taste('KeyJ', bild); u.taste('ArrowRight', bild); const j = J(u.zustand()), v = new B.Beutel(); v.setze_zustand(JSON.parse(j));
+    u.taste('Tab', bild); u.taste('ArrowRight', bild); const j = J(u.zustand()), v = new B.Beutel(); v.setze_zustand(JSON.parse(j));
     ok('BT5', J(v.zustand()) === j, 'Zustand über JSON anders: ' + J(v.zustand()) + ' / ' + j);
     ok('BT5', J(B.REITER) === J(REITER), 'Reiter ≠ ' + J(REITER) + ': ' + J(B.REITER));
-    log('BT5 Bedienung: J auf/zu, Esc zu (nur offen), ←/→ A/D Reiter rund, ↑/↓ W/S Auswahl begrenzt, Enter = Klick, zuletzt benutzter Reiter');
+    log('BT5 Bedienung: Tab auf/zu, Esc zu (nur offen), ←/→ A/D Reiter rund, ↑/↓ W/S Auswahl begrenzt, Enter = Klick, zuletzt benutzter Reiter');
   });
 
   // ---------- BT6 Hörer und Ziel ----------

@@ -1,0 +1,19 @@
+BT1 Waffen: faust, messer, pistole, flasche, molli; Klick → waffe_waehlen über die Aktionsschicht, Hand = Kern (pistole, flasche, messer, faust)
+BT2 Währung: Bargeld 6234 Pf, davon schwarz 1234 Pf; Konto nicht im Portemonnaie
+BT3 Sammlung: Sturmhaube, Brecheisen, Tasche, Beute 1 200 DM, Ware 4, Fundsachen 2, Pfand 5, Tonträger 2 von 40; Sturmhaube auf/ab per Klick
+BT4 Stand: 4/4 Plätze, 16.4 kg, Tempo 87 %, sichtbar sturmhaube, brecheisen, bolzenschneider
+BT5 Bedienung: Tab auf/zu, Esc zu (nur offen), ←/→ A/D Reiter rund, ↑/↓ W/S Auswahl begrenzt, Enter = Klick, zuletzt benutzter Reiter
+BT6 Hörer: Zelle 200 (kurier), Hörweite 25 m, Angebot ohne Kontrolle, Auftrag abholen → bringen, Restzeit in echten s, Ziel a → b, Ergebnis 50000 Pf
+BT7 rein: lies/hoerer/ziel ohne Wirkung auf die Kerne, zweimal gleich, keine Seite/Uhr/Zufall/Buchung
+BT8 jede Waffe: 15 im Beutel, 14 per Klick in die Hand (Kern bestätigt)
+  ✓ BT1
+  ✓ BT2
+  ✓ BT3
+  ✓ BT4
+  ✓ BT5
+  ✓ BT6
+  ✓ BT7
+  ✓ BT8
+ERGEBNIS: 8 von 8 Prüfungen grün
+ROT: 
+EXIT 0 · Kern src/k3/beutel.js
