@@ -1,4 +1,4 @@
-# Kurzstand Strang H (Stand 09.12.2026, Lauf H 7)
+# Kurzstand Strang H (Stand 09.12.2026, Lauf H 8)
 
 ## Was steht
 - Lauf 1 (09.12., 00:48–02:22): **M0** (`kurzstand-m.md`, `pruefstand-m0.md`).
@@ -20,6 +20,11 @@
 - Lauf 7 (09.12., 09:49–): **Vorprüfung WH27** (WH28: die 19 Ladentüren an der Hausecke bleiben, Frage 6) und **H1c Einbau** fertig (Auftrag 2026-12-09-0949-h1c, Bauzettel H1c, Wahlen WH29–WH33):
   - Schicht `tools/karte3/haus_innen_schicht.js` (Haken `MH-H H1` in `welt3.py`, nur `MH_H=1`; `?hausinnen=0` aus): erzeugt im Umkreis 60 m je Bild höchstens ein Haus, vergisst ab 80 m; Kollision und Boden der Figur zu Fuß aus dem Erzeuger (Türen offen, Fenster zu), für alle anderen massiv wie vorher; Treppen begehbar; Schulterkamera im Haus unter der Decke; Grauraum-Bild (Wände, Böden, Decken, Läufe, Geländer). Neu im Erzeuger: `durch()`.
   - Sprungpunkt **„Test: Haus begehbar“** vor der Haustür des Altbaus 103220. Motor, `fahren.js`, Karte, Bilder unverändert; 0 fal-Bilder.
+- Lauf 8 (09.12., 10:48–): **H1b Fenster als Öffnungen** fertig (Auftrag 2026-12-09-1048-h1b, Bauzettel H1b, Wahlen WH34–WH39):
+  - Haken `MH-H H1b` in `welt3.py`: der Raster-Code merkt je Fassadenfeld die Lage im Bildpuffer (`v`, `W.ogv`), das Bild bleibt gleich.
+  - Schicht `haus_innen_schicht.js` Abschnitt H1b: für erzeugte Häuser (60 m) wird über jeder Fenster- und Haustür-Öffnung das Feld im Puffer ausgeblendet und als Rahmen um das Loch neu gezeichnet (gleiches Bild), dazu Glas (30 %, zerbrechlich als Zustand, bleibt kaputt), Laibung 0,2 m mit Fensterbrett, innere Wandfläche mit Löchern; beim Vergessen kommt jedes Feld Byte für Byte zurück. Isometrisch sieht man hinein, von oben bleiben die Fassaden zu (WH39). Kollision unverändert (Fenster zu).
+  - Sprungpunkt **„Test: Fenster offen“** (8 m vor der Haustür von 103220). Motor, `fahren.js`, Karte, Bilder unverändert; 0 fal-Bilder.
+  - **Nicht in der Hauptfassung:** Strang M baut gerade U1b, das keinen eigenen Schalter hat (`MH_M=1` schaltet es mit an); nach 3b(b) baut die Hauptfassung, wer gerade fertig ist, mit allen fertigen Paketen – H1b steht in `erledigt_h` und kommt mit dem nächsten Bau (Lauf M nach U1b oder nächster Lauf H). Probe: `dist/probe-h.html` nicht committet (> 40 MB).
 
 ## Gemessen
 - `test/k3-kampfprobe.cjs` KP1–KP11 grün; Ausgangswert rot (Kern fehlte); Gegenproben 3 von 3 rot (Konter ohne Fenster, Zonen gleich, Strahl ohne Wand). Belege `art/karte3/p-kampf/kern-*.txt`.
@@ -37,6 +42,13 @@
 
 - H1c: Ausgangswert `hw-vorher.txt` rot (HW1); Hauptfassung (neu, MH_M=1 MH_H=1) `hw-nachher.txt` **HW1–HW8 grün** (11 Häuser im Umkreis, je Bild 1; Treppen: alle 8 Läufe hinauf, jedes Geschoss erreicht, hinunter; 400 Punkte für andere gleich dem Original; Auto bleibt draußen). Gegenproben `tuerzu` HW2, `bodenweg` HW4, `ohne` HW1, `aussen` HW7 rot (`hw-gegenprobe-*.txt`); `kamera` siehe unten. Kampf-Prüfung W1–W8 auf der neuen Hauptfassung grün; Ladetest ok (`ladetest-h1c.txt`). Hauptfassung sha1 ad6b5a3ad14b (F1, P, M1, U1, H1c; ohne das halbfertige U1b), im Projekt als AKTUELL_2026-12-09 (U1-Stand umbenannt in `2026-12-09-0920_hauptspiel-raster-stadt-u1.html`). Zweiter Prüfer 30 Befunde (Bauzettel „Zweiter Prüfer H1c“). Zeit je Haus im Browser (swiftshader, mit Bild-Puffer): Mittel 15–20 ms, höchstens rund 60–110 ms.
 - Vorprüfung WH27: `art/karte3/h-innen/h1-ladenecke.txt` (21 Ladentüren nicht in offener Achse, 19 davon an der Ecke ohne Raster-Laden, einzige offene Achse dort = Haustür).
+- H1b: Ausgangswert `hf-vorher.txt` 6 von 7 rot (HF6 grün, weil nichts ausgeblendet). Probe nach den Befunden `hf-probe.txt` **HF1–HF7 grün**: 35 Öffnungen des Testhauses ohne ganzes Feld, über alle 11 erzeugten Häuser 607 Öffnungen ohne ganzes Feld in irgendeinem Raster-Bild (unabhängig gesucht), 607 Nullfelder = 607 laut Schicht, 18 Mauerstücke ganz; Blick hinein 110, hinaus 158 (Farbabstand), Mauerstück 0, Feldrand 0; Glas 34/34, nach Bruch 33, nach Vergessen und Rückkehr weiter kaputt; Brüstung OG 0,90 m; nach dem Abbau 35 Felder Byte-gleich. Gegenproben 4 von 4 rot (`hf-gegenprobe-ohne|ohnerahmen|nichtzurueck|wand.txt`). Zweiter Prüfer 13 Befunde (Bauzettel „Zweiter Prüfer H1b“). Auf der Probe (alle Pakete beider Stränge, auch U1b): Haus-Prüfung HW1–HW8 grün (`hw-h1b.txt`), Kampf-Prüfung W1–W8 grün (`kampf-h1b.txt`; ein Lauf davor W3 einmal rot – Waffenanzeige zeigte noch „Fäuste“, beim nächsten Lauf grün, `kampf-h1b-w3-einmal-rot.txt`, wackelig, offen), W5 von oben wurde rot, solange von oben Löcher je nach Erzeugungsstand zu sehen waren – seitdem bleiben die Fassaden von oben zu (WH39). Ladetest ok (`ladetest-h1b.txt`). Bilder `hf-fenster-offen.jpg`, `hf-blick-hinaus.jpg`. Abnahme (TZ=Europe/Berlin): eigene Punkte grün; fremd rot wie bisher: Quellen-Check (Gesamtlauf), Pfad AKTUELL_2026-12-07 in der Übergabe – nicht umgangen.
+
+## Was an H1b hölzern oder unfertig ist (für den Projektinhaber, Abendliste)
+1. Das Loch sitzt an der Achsmitte in der Größe des Erzeugers, nicht genau auf dem gemalten Fenster (WH34): manchmal fehlt ein Stück des gemalten Rahmens oder gemaltes Glas bleibt neben dem Loch stehen. Abhilfe: Maß der Glasfläche je Bild (Tabelle), dann wird das Bild um das Loch gestreckt.
+2. Glas ist eine graublaue Scheibe (30 %), noch ohne Spiegelung; zerbrechen nur über die Schnittstelle (Schuss erst mit H5). Figuren und Autos hinter der Scheibe werden nach dem Glas gezeichnet und wirken ohne Glas (Befund 8).
+3. Innenwand an schrägen oder einspringenden Ecken kann einen schmalen Schlitz haben (Befund 5).
+4. Beim Erzeugen liest die Schicht jedes Feld aus der Grafikkarte zurück – kann am Mac kurz ruckeln (Befund 9, nicht gemessen).
 
 ## Was sich hölzern anfühlen kann (für den Projektinhaber, Abendliste)
 1. Papierpuppe in Seitenansicht: von hinten (Schultersicht) sieht man ausgestreckte Arme kaum; Schlag und Zielen wirken dann steif. Abhilfe: Vorder-/Rückansicht je Phase (Pb, fal).
@@ -69,18 +81,21 @@
 4. (H1) Grundrisse: Altbau mit zwei Wohnungen je Treppenhaus, große Häuser mit Hausflur – passt das, oder lieber mehr Treppenhäuser (dann bräuchte die Fassade mehr Haustüren)? Zielgrößen WH19.
 5. (H1) Ladentüren am Eckpfeiler: **beantwortet 09.12., 09:46 – Ja, vorher auf andere Probleme prüfen** (WH27); Vorprüfung ergab Probleme → Frage 6.
 6. (WH28) Die 19 Ladentüren an der Hausecke: die einzige Öffnung auf der Wand ist die Haustür. Vorschlag: Türbild und Innentür gemeinsam 0,7 m von der Ecke auf die Wand setzen und dort im Fassaden-Raster eine Ladentür (Rolle L) statt Mauerstück – das ändert `welt3.py`/Raster (Stadt). Okay?
-7. (H1c) Fühlt sich „Haus begehbar“ richtig an (Türen, Treppe, Kamera)? Soll von oben ein Schnitt kommen (wie im Kesselhaus) vor den Fenstern (H1b)?
+7. (H1c) Fühlt sich „Haus begehbar“ richtig an (Türen, Treppe, Kamera)? Soll von oben ein Schnitt kommen (wie im Kesselhaus)?
+8. (H1b) Sollen die Löcher auf das gemalte Fenster jedes Bildes angepasst werden (Tabelle je Bild, ändert die Lage um bis rund 0,2 m gegen die Achsmitte), oder bleibt die Achsmitte maßgebend (WH34)?
 
 ## Sprungpunkte
 - „Test: Kampf“ (Neu zum Testen): Hof 46 m vom Start, drei Gegner; Steuerung steht auf dem Zettel unten.
 - „Test: Auto-Bild – einsteigen“ (F1).
 - **„Test: Haus begehbar“** (H1c): vor der Haustür eines Altbaus; W hinein, Treppe hinauf.
+- **„Test: Fenster offen“** (H1b): 8 m vor derselben Fassade; durch die Fenster hinein, drinnen ans Fenster und hinaus.
 
 ## Nächstes Paket
-- **H1b Fenster als Öffnungen** (Fassade im Umkreis mit echten Öffnungen, Glas, Laibung) – dazu Schnitt von oben/isometrisch für das Haus der Figur (Frage 7).
+- **H2 Ladenräume je Ladenart** (nahtlos, Schaufenster als große Öffnung, Tresen, Lager; „richtige Stores“ mit der Aktionsschicht M1) – davor klein: Schnitt von oben (Frage 7), Glas beim Schuss zerbrechen (mit dem Kampf-Prototyp).
 - Nebenher (klein): Trennwand vor Hoffenster, Splitter-Räume im Laden-EG, W0-Häuser; nach Antwort auf Frage 6 die Ecktüren.
 
 ## Für jeden Lauf
+- H1b-Welt: `node test/k3-haus-fenster-welt.cjs <datei>` (rund 4 min; Gegenproben `--gegenprobe ohne|ohnerahmen|nichtzurueck|wand`).
 - H1c-Welt: `node test/k3-haus-innen-welt.cjs <datei>` (rund 2 min, aus Arbeitsordner; Gegenproben `--gegenprobe tuerzu|bodenweg|ohne|kamera|aussen`, nicht mehr als drei Browser gleichzeitig – sonst stürzt die Seite ab).
 - H-Prüfung: **Abnahme über alle 4 103 Körper** `node test/k3-haeuser-innen.cjs --alle` (rund 30 min, nohup), alt dagegen mit `--erzeuger <alte Datei>` im selben Lauf (LH13); `--nur wohn` (alle 3 213 Wohnhäuser, rund 13 min, im Hintergrund mit nohup; Abnahme nur über alle, LH8), `--nr a,b`, `--alle` (alle Befunde), `--gegenprobe-h1 --nur wohn --stichprobe 300`; H0-Gegenproben Gegenproben `--gegenprobe` (400 Körper rund 4 min); Soll nach Neubau der Hauptfassung neu ziehen (`node tools/karte3/h0_soll.cjs dist/der-block-spiel-raster-stadt.html`, 2 min).
 - Siehe `kurzstand-m.md` „Für jeden Lauf“. `dist/probe-h.html` ist verfolgt – nach dem Bau `git checkout -- dist/probe-h.html`.

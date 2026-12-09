@@ -182,9 +182,13 @@ precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}out vec4 o;void
     return n; }
   function zeichneGlas(setz) { if (!FEN || FEN_AUS) return 0; let n = 0; setz(P_GLAS); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
     try { for (const A of AKTIV.values()) if (A.glasB) { gl.bindVertexArray(A.glasB.vao); gl.drawArrays(gl.TRIANGLES, 0, A.glasB.n); n++; } } finally { gl.depthMask(true); gl.disable(gl.BLEND); } return n; }
+  let OBEN_ZU = false;
   window.__hiZeichne = function (setz, kr) { let n = 0, hz = 0; const je = {}; if (!AKTIV.size) { BILD = { dreiecke: 0, haeuser: 0, je }; return 0; }
-    const rr = zeichneRahmen(setz);   /* H1b: der Rahmen um jede Öffnung muss in jeder Sicht gezeichnet werden, sonst fehlt das ganze Feld */
-    /* seit H1b in jeder Sicht: durch die Löcher sieht man auch von oben und isometrisch hinein (Befund 6 H1b; Befund 27 H1c galt nur, solange die Fassade zu war) */
+    /* Befund 6 H1b: von oben (Sicht 1) bleiben die Fassaden zu wie vor H1b (Felder zurück, nichts innen gezeichnet – Befund 27 H1c); beim Verlassen der Sicht wieder offen */
+    if (FEN && kam.modus === 0 && !FEN_AUS) { for (const A of AKTIV.values()) fensterZurueck(A); FEN_AUS = OBEN_ZU = true; }
+    else if (FEN && kam.modus !== 0 && OBEN_ZU) { OBEN_ZU = false; FEN_AUS = false; for (const A of AKTIV.values()) fensterAn(A); }
+    if (kam.modus === 0) { BILD = { dreiecke: 0, haeuser: 0, je }; return 0; }
+    const rr = zeichneRahmen(setz);   /* H1b: der Rahmen um jede Öffnung muss gezeichnet werden, sobald das Feld ausgeblendet ist */
     setz(P_FARBE); if (kr) kr(P_FARBE); if (!ORT_KARO) ORT_KARO = gl.getUniformLocation(P_FARBE, 'karo'); gl.uniform1f(ORT_KARO, 0);
     for (const A of AKTIV.values()) { if (!A.buf) baue(A); if (!A.buf.n) continue; gl.bindVertexArray(A.buf.vao); gl.drawArrays(gl.TRIANGLES, 0, A.buf.n); n += A.buf.n / 3; je[A.nr] = A.buf.n / 3; hz++; }
     const gg = zeichneGlas(setz); BILD = { dreiecke: n, haeuser: hz, je }; return hz + rr + gg; };

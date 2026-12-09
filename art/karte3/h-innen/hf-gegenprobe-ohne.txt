@@ -1,13 +1,15 @@
 Ausgang {"oeffnungen":35,"ohneSchluessel":0,"felder":35,"nichtDa":true,"nullVor":0,"keys":11}
 HF1 {"nochGanz":35,"von":35,"stat":null}
+HF1 alle {"haeuser":11,"oeffnungen":607,"ganz":607,"bsp":[[103220,"fenster","F",7.29],[103220,"fenster","OG",11.04],[103220,"fenster","OG",14.64],[103220,"fenster","OG",18.24]]}
 HF7 {"nullen":0,"schicht":null,"aktiv":11}
 HF4/5 null
 HF2/3 null
 HF6 {"erzeugt":false,"n":35,"diff":0}
-HF1 ROT  Öffnungen mit ganzem Feld: 35 von 35
+HF4 nach Rückkehr kaputt null
+HF1 ROT  Öffnungen mit ganzem Feld: 35 von 35 · Öffnungen anderer Häuser mit ganzem Feld: {"haeuser":11,"oeffnungen":607,"ganz":607,"bsp":[[103220,"fenster","F",7.29],[103220,"fenster","OG",11.04],[103220,"fenster","OG",14.64],[103220,"fenster","OG",18.24]]}
 HF2 ROT  Rahmen fehlt (Feldrand anders): null
 HF3 ROT  Blick hinein ändert sich nicht: null · Blick hinaus ändert sich nicht: null · Mauerstück ändert sich: null
-HF4 ROT  Glas/Strahl: null
+HF4 ROT  Glas/Strahl: null · zerbrochenes Glas nach Vergessen und Erzeugen: null
 HF5 ROT  Laibung/Brüstung: null
 HF6 ok
 HF7 ROT  ausgeblendet im Puffer 0, laut Schicht null

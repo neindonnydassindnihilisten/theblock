@@ -1,0 +1,29 @@
+Gehtest Brücke Teichgrabenbrücke Seite -1 durch [82,32]
+Gehtest Brücke Teichgrabenbrücke Seite 0 durch [78,32]
+Gehtest Brücke Teichgrabenbrücke Seite 1 durch [82,32]
+Sprungpunkt 1 Test: Aktion – Betrag am Geldautomaten {"y":4.748666636149089,"typ":8}
+Sprungpunkt 2 Test: Menü – Pause und Einstellungen {"y":4.25,"typ":8}
+Sprungpunkt 3 Test: Menü – Speichern als Seite {"y":4.748666636149089,"typ":8}
+Sprungpunkt 4 Test: Aktion – Kiosk {"y":4.03000020980835,"typ":2}
+Sprungpunkt 5 Test: Aktion – Geldautomat {"y":4.748666636149089,"typ":8}
+Sprungpunkt 6 Test: Aktion – Telefonzelle {"y":4.130333439509074,"typ":2}
+Sprungpunkt 7 Test: Aktion – Bushalt {"y":4.444666719436646,"typ":2}
+Sprungpunkt 8 Test: Aktion – Waffenhändler {"y":3.054666614532471,"typ":2}
+Sprungpunkt 9 Test: Aktion – Imbiss {"y":4.25866665840149,"typ":2}
+Sprungpunkt 10 Test: Fenster offen {"y":4.714999794960022,"typ":1}
+Sprungpunkt 11 Test: Haus begehbar {"y":4.735833207766214,"typ":2}
+Sprungpunkt 12 Test: Kampf {"y":4.116666634877523,"typ":8}
+Sprungpunkt 13 Test: Auto-Bild – einsteigen {"y":4.269000005722046,"typ":1}
+Sprungpunkt 14 Test: Spiel – Kiosk (Kurier, Arbeit, Überfall) {"y":4.349999904632568,"typ":2}
+Sprungpunkt 15 Test: Spiel – Werkstatt (Reparieren, Lackieren) {"y":5,"typ":8}
+Sprungpunkt 16 Test: Spiel – Autohändler {"y":4.490333112080892,"typ":2}
+Sprungpunkt 17 Test: Spiel – Waffenhändler {"y":3.049999952316284,"typ":2}
+Sprungpunkt 18 Test: Spiel – Apotheke (Verband) {"y":5.010000228881836,"typ":2}
+Sprungpunkt 19 Test: Spiel – Imbiss (Essen) {"y":4.246666590372722,"typ":2}
+Sprungpunkt 20 Test: Spiel – Krankenhaus {"y":6.762000083923341,"typ":2}
+Sprungpunkt 21 Test: Spiel – Bushaltestelle mit Automat {"y":4.444666719436646,"typ":2}
+Sprungpunkt 22 Test: Spiel – Telefonzelle {"y":4.130333439509074,"typ":2}
+Sprungpunkt 23 Test: Spiel – Haus mit Innenraum {"y":4.989999771118164,"typ":1}
+Soll-Text: block|✕Test: Aktion – Betrag am GeldautomatenS
+LADETEST: ok
+rc=0
