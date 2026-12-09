@@ -55,6 +55,8 @@ const geld = (T, dm, sorte = 's') => T.G.schoepfe('sp:bar', pf(dm), sorte, 'entw
 // MH-M K1: die Zeilen des Kesselhauses prüft test/k3-basis.cjs (eigene Welt mit Basis); gilt hier nur, wenn sein Beleg grün ist
 // MH-M K2: die Zeilen des Growhauses prüft test/k3-growhaus.cjs (GH1–GH10, eigene Welt mit Basis und Growhaus); gilt hier nur, wenn sein Beleg ganz grün ist
 const GH_GEPRUEFT = () => { try { return /ERGEBNIS: (\d+) von \1 Prüfungen grün/.test(require('fs').readFileSync(require('path').join(__dirname, '../art/karte3/growhaus-lauf.txt'), 'utf8')); } catch (e) { return false; } };
+// MH-M K3: die Zeilen des Bausystems prüft test/k3-bauen.cjs (BU1–BU11, eigene Welt mit Basis, Growhaus und Bauen); gilt hier nur, wenn sein Beleg ganz grün ist
+const BAU_GEPRUEFT = () => { try { return /ERGEBNIS: (\d+) von \1 Prüfungen grün/.test(require('fs').readFileSync(require('path').join(__dirname, '../art/karte3/bauen-lauf.txt'), 'utf8')); } catch (e) { return false; } };
 const BASIS_GEPRUEFT = () => { try { return /ERGEBNIS: 9 von 9/.test(require('fs').readFileSync(require('path').join(__dirname, '../art/karte3/basis-lauf.txt'), 'utf8')); } catch (e) { return false; } };
 const SOLL_IDS = {
   // 25.11. Taxi, Bus, Straßenbahn
@@ -80,6 +82,8 @@ const SOLL_IDS = {
   kh_schlafen: 1, kh_speichern: 1, kh_anziehen: 1, kh_waffe_ablegen: 1, kh_waffe_holen: 1, kh_ware_ablegen: 1, kh_ware_holen: 1,
   // MH-M K2 (09.12.): Growhaus – Entsch. „Immobilien und Geld“; Wirkung und Ort geprüft in test/k3-growhaus.cjs (GH1–GH10)
   gh_saeen: 1, gh_giessen: 1, gh_ernten: 1, gh_musik: 1, gh_pressen: 1, gh_topf_kaufen: 1, gh_presse_kaufen: 1, gh_wasser_kaufen: 1, gh_platte_kaufen: 1, gh_samen_kaufen: 1,
+  // MH-M K3 (09.12.): Bausystem – Entsch. 12.11., 1:17 und 2:23 (bausystem.md); Wirkung und Ort geprüft in test/k3-bauen.cjs (BU1–BU11)
+  bau_katalog: 1, bau_anfangen: 1, bau_arbeiten: 1, bau_abladen: 1, bau_bestellen: 1, bau_abholen: 1, bau_klauen: 1, bau_schmieren: 1,
   // 27.11. Autos
   auto_klauen: 1, reparieren: 1, auto_kaufen: 1, auto_holen: 1, tunen: 1,
   // 27.11. Technik
@@ -89,7 +93,7 @@ const SOLL_IDS = {
   // 29.11. C8 Inventar und Ausrüstung (ausbau-1127.md Abschnitt 7): kaufen, Sturmhaube, ablegen im Versteck
   ausruestung: 1, sturmhaube_auf: 1, sturmhaube_ab: 1, ablegen: 1, holen: 1,
   // frühe Entscheidungen (geplant-nicht-im-plan.md)
-  einbruch: 0, sonderlaeden: 0, bauen: 0, einrichten: 0, gluecksspiel: 0, freizeit: 0, essen: 1
+  einbruch: 0, sonderlaeden: 0, einrichten: 0, gluecksspiel: 0, freizeit: 0, essen: 1
 };
 const HL = AK3.HANDLUNGEN || [], HJ = new Map(HL.map(x => [x.id, x]));
 const lauf = n => !NUR || NUR.has(n.split(' ')[0]);
@@ -296,6 +300,7 @@ if (lauf('A2') || lauf('A3')) {
     if (x.paket === 'K1' && !BASIS_GEPRUEFT()) { pruef(A2, false, x.id + ': test/k3-basis.cjs nicht grün'); continue; }
     if (x.paket === 'K1') { pruef(A2, true, x.id + ': Wirkung in test/k3-basis.cjs BA3–BA8 (MH-M K1)'); continue; }
     if (x.paket === 'K2') { pruef(A2, GH_GEPRUEFT(), x.id + ': Wirkung in test/k3-growhaus.cjs GH2–GH10 (MH-M K2)'); continue; }
+    if (x.paket === 'K3') { pruef(A2, BAU_GEPRUEFT(), x.id + ': Wirkung in test/k3-bauen.cjs BU2–BU11 (MH-M K3)'); continue; }
     const F = FALL[x.id]; if (!F) { pruef(A2, false, x.id + ': kein Fall in der Prüfung'); continue; }
     let w; try { w = welt(); } catch (e) { pruef(A2, false, x.id + ': Welt baut nicht: ' + e.message); continue; }
     let v, e;
@@ -354,6 +359,7 @@ if (lauf('A4')) {
   for (const x of gebaut) {
     if (!x.r || x.wo === 'taxi') continue;
     if (x.paket === 'K1') { pruef(P, BASIS_GEPRUEFT(), x.id + ': Ort und Rand in test/k3-basis.cjs BA1/BA8 (MH-M K1)'); continue; }
+    if (x.paket === 'K3') { pruef(P, BAU_GEPRUEFT(), x.id + ': Ort und Rand in test/k3-bauen.cjs BU1–BU4/BU8/BU11 (MH-M K3)'); continue; }
     if (x.paket === 'K2') { pruef(P, GH_GEPRUEFT(), x.id + ': Ort und Rand in test/k3-growhaus.cjs GH1/GH2/GH6/GH10 (MH-M K2)'); continue; }   // Taxi: kein Ort, sondern ein haltendes Taxi (A2 taxi_einsteigen)
     let w = welt();
     // Wagen-Handlungen nach den Kernen (rennen.wo, autohaendler.wo, schaden.lage messen vom Wagen), nicht nach der Zeile – sonst prüft die Zeile sich selbst (Befund 09.12., 04:30: Gegenprobe „Tuner von der Figur“ blieb grün)

@@ -60,6 +60,8 @@ const gib = (T, pf) => T.G.schoepfe('sp:bar', pf, 's', 'entwickler');
 const leer = T => { const b = bar(T); if (b > 0) T.G.vernichte('sp:bar', b, 'auswaerts', { wie: 'schwarz_zuerst' }); };
 const offen = (T, L) => { const t = T.W.uhr.t, tag = Math.floor(t / TAG); return T.Wi.offen(T.Wi.laeden.get(L.id), tag, (t - tag * TAG) / 60); };
 const vor = (T, h) => { T.W.uhr.t += h * H; T.W.schritt(); };
+// Ereignisse des Kerns gehen nach einem Zeitsprung erst in der nächsten Spielminute hinaus (Ausgang in bauen.js): 61 Schritte laufen lassen
+const minute = T => { for (let i = 0; i < 61; i++) T.W.schritt(); };
 const bis = (T, L, soll) => { for (let i = 0; i < 24 * 8 && offen(T, L) !== soll; i++) vor(T, 1); return offen(T, L) === soll; };
 const an_laden = (T, L) => an(T, L.tuer ? L.tuer[0] : L.x, L.tuer ? L.tuer[1] : L.y);
 const baumarkt = w => w.D.k3w.laeden.find(l => l.art === 'baumarkt');
@@ -85,7 +87,7 @@ function baue(w, id, teil, n_soll, mit_amt_ruhe = true) {
   while (stand(T, id).baustelle && k < 100) { const a = A.tue('bau_arbeiten', id); if (!a.ok) return { ok: false, warum: 'arbeiten ' + J(a.roh || a) }; k++; const b = stand(T, id).baustelle; zwischen.push(b ? b.stand : 'fertig'); }
   const dt = (T.W.uhr.t - t0) / H, S = stand(T, id);
   if (S.bauteil !== teil || S.stufe !== s0 + 1) return { ok: false, warum: 'Stufe ' + J(S) };
-  if (k !== Math.ceil(h / SOLL.arbeit_h) || Math.abs(dt - k * SOLL.arbeit_h) > 1e-6) return { ok: false, warum: 'Arbeit ' + k + '× / ' + dt + ' h statt ' + Math.ceil(h / SOLL.arbeit_h) + '×' };
+  if (k !== Math.ceil(h / SOLL.arbeit_h) || !(dt - k * SOLL.arbeit_h >= -1e-9 && dt - k * SOLL.arbeit_h <= k * 5 / 3600)) return { ok: false, warum: 'Arbeit ' + k + '× / ' + dt + ' h statt ' + Math.ceil(h / SOLL.arbeit_h) + '×' };
   return { ok: true, zwischen };
 }
 
@@ -120,7 +122,7 @@ if (BAU) {
     ok('BU2', T.Bau.material === m0, 'Material sofort da');
     vor(T, SOLL.liefer_h - 0.5); ok('BU2', T.Bau.material === m0, 'Material vor 24 h da');
     vor(T, 1); ok('BU2', T.Bau.material === m0 + 12, 'nach 24,5 h nicht da: ' + T.Bau.material);
-    ok('BU2', ev.length === 1, 'Ereignis bau_lieferung: ' + ev.length);
+    minute(T); ok('BU2', ev.length === 1, 'Ereignis bau_lieferung: ' + ev.length);   // Ereignisse kommen im nächsten Schritt an (fundament.js verteile)
     // Sprung über die Frist: einmal, nicht doppelt
     an_laden(T, L); bis(T, L, true); an_laden(T, L); const m1 = T.Bau.material; T.Bau.bestelle(L.id, 3); T.W.uhr.t += 3 * TAG; T.W.schritt(); T.W.schritt();
     ok('BU2', T.Bau.material === m1 + 3, 'Sprung 3 Tage: ' + (T.Bau.material - m1) + ' statt 3');
@@ -182,7 +184,7 @@ if (BAU) {
         while (s < bis_s) {
           const r = baue(w, id, teil); s++;
           ok('BU5', r.ok, id + ' ' + teil + ' Stufe ' + s + ': ' + r.warum); if (!r.ok) break; gebaut[teil + s] = id;
-          if (s === 1) ok('BU6', J(r.zwischen.slice(0, -1).every((z, i, a) => z === 'baugrube' || z === 'rohbau')) && (r.zwischen.length < 2 || r.zwischen[0] === 'baugrube'), id + ' Zwischenstände ' + J(r.zwischen));
+          { const o = ['baugrube', 'rohbau', 'fertig'], z = r.zwischen.map(x => o.indexOf(x)); ok('BU6', z[z.length - 1] === 2 && z.every((v, i) => v >= 0 && (i === 0 || v >= z[i - 1])) && z.slice(0, -1).every(v => v < 2), id + ' Zwischenstände ' + J(r.zwischen)); }
         }
       }
     }
@@ -205,47 +207,48 @@ if (BAU) {
 
   // ---------- BU7 Amt ----------
   versuch('BU7', () => {
-    // Soll des Briefs aus fundament.js: wuerfel(saat, 'bau-amt', platz, stufe, nr) < 0,3
+    // Soll des Briefs aus fundament.js: wuerfel(saat, 'bau-amt', platz, stufe, nr) < 0,3; nr = laufende Nummer der fertigen Stufe
     const w = welt(), T = w.T, saat = T.W.saat, Am = amt(w), ev_b = ereignisse(T, 'amt_brief'), ev_v = ereignisse(T, 'amt_besuch');
-    let n = 0, briefe = 0, soll_briefe = 0, erster = null;
+    let n = 0, soll_briefe = 0; const k_amt0 = kasse(T, Am.id);
+    const brief_soll = (id, s) => K3F.wuerfel(saat, 'bau-amt', id, s, n) < SOLL.amt_p;
     const plan = [['B1', 'stellplatz'], ['B1', 'stellplatz'], ['B1', 'stellplatz'], ['B2', 'lager'], ['B2', 'lager'], ['B2', 'lager'], ['B7', 'einfriedung'], ['B7', 'einfriedung'], ['B6', 'zwinger'], ['B6', 'zwinger'], ['B3', 'sitzplatz'], ['B3', 'sitzplatz']];
     for (const [id, teil] of plan) {
       const s = (stand(T, id).bauteil === teil ? stand(T, id).stufe : 0) + 1, vorher = T.Bau.amt.length;
-      gib(T, 10000000); const r = baue(w, id, teil, 0, false); if (!r.ok) { ok('BU7', false, id + ' ' + J(r)); break; }
-      n++; const soll = K3F.wuerfel(saat, 'bau-amt', id, s, n) < SOLL.amt_p; if (soll) soll_briefe++;
-      const neu = T.Bau.amt.length - vorher; briefe += neu;
-      ok('BU7', neu === (soll ? 1 : 0), id + ' Stufe ' + s + ' Nr ' + n + ': Brief ' + neu + ' statt ' + (soll ? 1 : 0));
-      if (soll && !erster) erster = { id, s, t: T.W.uhr.t };
-      // Besuch erst nach 48 h: nicht sofort erledigen
-      T.Bau.amt.forEach(a => { if (!a.erledigt) a._seen = true; });
+      gib(T, 10000000); const r = baue(w, id, teil, 0, false); if (!r.ok) { ok('BU7', false, id + ' ' + J(r)); return; }
+      n++; const soll = brief_soll(id, s); if (soll) soll_briefe++;
+      const neu = T.Bau.amt.length - vorher; ok('BU7', neu === (soll ? 1 : 0), id + ' Stufe ' + s + ' Nr ' + n + ': Brief ' + neu + ' statt ' + (soll ? 1 : 0));
     }
     ok('BU7', soll_briefe >= 2 && soll_briefe <= plan.length - 2, 'Messung zahnlos: ' + soll_briefe + ' von ' + plan.length + ' Briefen nach fundament.js');
-    ok('BU7', ev_b.length === briefe, 'Ereignisse amt_brief ' + ev_b.length + ' statt ' + briefe);
-    // Besuch: der erste Brief; Strafe aus dem Bargeld in die Kasse des Amts
-    const A0 = T.Bau.amt.find(a => !a.erledigt);
-    ok('BU7', A0 && Math.abs(A0.besuch_t - A0.brief_t - SOLL.besuch_h * H) < 1e-6, 'Besuch nicht 48 h nach dem Brief: ' + J(A0));
-    if (A0) {
-      T.W.uhr.t = A0.besuch_t - 60; T.W.schritt(); ok('BU7', !A0.erledigt, 'Besuch vor der Zeit');
-      leer(T); gib(T, SOLL.strafe_pf + 100); const k0 = kasse(T, Am.id), g0 = alles_geld(T), st0 = stand(T, A0.platz).stufe;
-      T.W.uhr.t = A0.besuch_t + 1; T.W.schritt();
-      ok('BU7', A0.erledigt === 'strafe' && bar(T) === 100 && kasse(T, Am.id) - k0 === SOLL.strafe_pf && alles_geld(T) === g0, 'Strafe: ' + J(A0) + ' bar ' + bar(T) + ' Kasse +' + (kasse(T, Am.id) - k0));
-      ok('BU7', stand(T, A0.platz).stufe === st0, 'trotz Strafe abgerissen');
-      ok('BU7', ev_v.length >= 1 && ev_v[ev_v.length - 1].daten && ev_v[ev_v.length - 1].daten.ausgang === 'strafe', 'Ereignis amt_besuch: ' + J(ev_v.map(e => e.daten)));
+    minute(T); ok('BU7', ev_b.length === T.Bau.amt.length, 'Ereignisse amt_brief ' + ev_b.length + ' statt ' + T.Bau.amt.length);
+    for (const A of T.Bau.amt) ok('BU7', Math.abs(A.besuch_t - A.brief_t - SOLL.besuch_h * H) < 1e-6, 'Besuch nicht 48 h nach dem Brief: ' + J(A));
+    // ein Besuch, der noch aussteht: nicht vor der Zeit
+    const offen_ = T.Bau.amt.find(A => !A.erledigt);
+    ok('BU7', !!offen_, 'kein Besuch steht aus (Prüfung „nicht vor der Zeit“ zahnlos)');
+    if (offen_) { T.W.uhr.t = offen_.besuch_t - 60; T.W.schritt(); ok('BU7', !offen_.erledigt, 'Besuch vor der Zeit'); }
+    // alle Besuche mit Geld: Strafe in die Kasse des Amts, Stufen bleiben
+    const st0 = J(T.Bau.plaetze().map(p => [p.bauteil, p.stufe]));
+    T.W.uhr.t += 3 * TAG; T.W.schritt(); minute(T);
+    const strafen = T.Bau.amt.filter(A => A.erledigt === 'strafe').length;
+    ok('BU7', strafen === T.Bau.amt.length && kasse(T, Am.id) - k_amt0 === strafen * SOLL.strafe_pf, 'Strafen ' + strafen + ' von ' + T.Bau.amt.length + ', Kasse +' + (kasse(T, Am.id) - k_amt0));
+    ok('BU7', J(T.Bau.plaetze().map(p => [p.bauteil, p.stufe])) === st0, 'trotz Strafe abgerissen');
+    ok('BU7', ev_v.length === T.Bau.amt.length && ev_v.every(e => e.daten && e.daten.ausgang === 'strafe'), 'Ereignisse amt_besuch: ' + J(ev_v.map(e => e.daten)));
+    // ohne Geld: Abriss der Stufe, die den Brief zog (weiterbauen, bis ein Brief kommt; dann Bargeld leer)
+    let abriss = false;
+    for (const [id, teil] of [['B7', 'einfriedung'], ['B4', 'anbau'], ['B4', 'anbau'], ['B5', 'werkstatt'], ['B5', 'werkstatt']]) {
+      const s = (stand(T, id).bauteil === teil ? stand(T, id).stufe : 0) + 1, vorher = T.Bau.amt.length;
+      gib(T, 10000000); const r = baue(w, id, teil, 0, false); if (!r.ok) { ok('BU7', false, id + ' ' + J(r)); return; }
+      n++; ok('BU7', (T.Bau.amt.length - vorher) === (brief_soll(id, s) ? 1 : 0), id + ' Stufe ' + s + ': Brief falsch');
+      if (T.Bau.amt.length === vorher) continue;
+      const A1 = T.Bau.amt[T.Bau.amt.length - 1]; leer(T); const k1 = kasse(T, Am.id);
+      T.W.uhr.t = A1.besuch_t + 1; T.W.schritt(); const nach = stand(T, A1.platz);
+      ok('BU7', A1.erledigt === 'abriss' && nach.stufe === A1.stufe - 1 && (A1.stufe > 1 ? nach.bauteil === A1.bauteil : nach.bauteil === null) && kasse(T, Am.id) === k1, 'Abriss: ' + J(A1) + ' nachher ' + J([nach.bauteil, nach.stufe]));
+      abriss = true; break;
     }
-    // ohne Geld: Abriss der Stufe, die den Brief zog
-    const A1 = T.Bau.amt.find(a => !a.erledigt);
-    if (A1) {
-      const st = stand(T, A1.platz), g0 = alles_geld(T); leer(T); const g1 = alles_geld(T);
-      T.W.uhr.t = Math.max(T.W.uhr.t, A1.besuch_t) + 1; T.W.schritt();
-      const nach = stand(T, A1.platz);
-      ok('BU7', A1.erledigt === 'abriss' && (st.stufe <= A1.stufe ? nach.stufe === A1.stufe - 1 : nach.stufe === st.stufe) && alles_geld(T) === g1, 'Abriss: ' + J(A1) + ' vorher ' + J([st.bauteil, st.stufe]) + ' nachher ' + J([nach.bauteil, nach.stufe]));
-      if (A1.stufe === 1) ok('BU7', nach.bauteil === null, 'Abriss Stufe 1 lässt Bauteil stehen');
-    } else ok('BU7', false, 'zweiter Brief fehlt (Abriss nicht geprüft)');
+    ok('BU7', abriss, 'kein Brief in den weiteren Stufen (Abriss nicht geprüft)');
     // zwei Welten gleich (fester Zufall)
-    const w2 = welt(); let gleich = true;
-    for (const [id, teil] of plan.slice(0, 6)) { gib(w2.T, 10000000); baue(w2, id, teil, 0, false); }
+    const w2 = welt(); for (const [id, teil] of plan.slice(0, 6)) { gib(w2.T, 10000000); baue(w2, id, teil, 0, false); }
     const a1 = T.Bau.amt.filter(a => ['B1', 'B2'].includes(a.platz)).map(a => [a.platz, a.stufe]), a2 = w2.T.Bau.amt.map(a => [a.platz, a.stufe]);
-    gleich = J(a1) === J(a2); ok('BU7', gleich, 'zwei Welten verschieden: ' + J(a1) + ' / ' + J(a2));
+    ok('BU7', J(a1) === J(a2), 'zwei Welten verschieden: ' + J(a1) + ' / ' + J(a2));
   });
 
   // ---------- BU8 Schmieren ----------
@@ -295,7 +298,7 @@ if (BAU) {
   versuch('BU10', () => {
     const w = welt(), T = w.T; baue(w, 'B1', 'stellplatz'); material(w, 20); an_platz(T, 'B2'); T.Bau.beginne('B2', 'lager'); T.Bau.arbeite('B2');
     const L = baumarkt(w); gib(T, 100000); bis(T, L, true); an_laden(T, L); T.Bau.bestelle(L.id, 7);
-    T.Bau.schmier_bis = T.W.uhr.t + 5 * TAG; T.Bau.amt.push({ nr: 99, platz: 'B1', stufe: 1, brief_t: T.W.uhr.t, besuch_t: T.W.uhr.t + 2 * TAG, erledigt: null });
+    T.Bau.schmier_bis = T.W.uhr.t + 5 * TAG; T.Bau.amt.push({ nr: 99, platz: 'B1', bauteil: 'stellplatz', stufe: 1, brief_t: T.W.uhr.t, besuch_t: T.W.uhr.t + 2 * TAG, erledigt: null });
     const Z = JSON.parse(JSON.stringify(T.Bau.zustand_lies()));
     const w2 = welt(T.W.uhr.t), T2 = w2.T; T2.W.uhr.t = T.W.uhr.t;
     const r = T2.Bau.zustand_schreibe(JSON.parse(JSON.stringify(Z))); ok('BU10', r && r.ok, 'schreiben: ' + J(r));

@@ -35,10 +35,13 @@
     // MH-M K2 Anfang (Strang M, Auftrag 2026-12-09-2018-k2, Bauzettel docs/plan/bauzettel-growhaus-mh.md): Growhaus nach der Basis (Ort aus basis.js), letztes System
     if (M.GH && T.Ba) { T.Gh = new M.GH.Growhaus({ T, daten: D }); W.melde_an('growhaus', 'folgen', T.Gh); T.Gh.verbinde(W); }
     // MH-M K2 Ende
+    // MH-M K3 Anfang (Strang M, Auftrag 2026-12-09-2319-k3, Bauzettel docs/plan/bauzettel-bauen-mh.md): Bauen am Grundstück des Kesselhauses nach dem Growhaus, letztes System; nur mit D.bau
+    if (M.BAU && T.Ba && D.bau) { T.Bau = new M.BAU.Bauen({ T, daten: D, wuerfel: M.K3 ? M.K3.wuerfel : undefined }); W.melde_an('bauen', 'folgen', T.Bau); T.Bau.verbinde(W); }
+    // MH-M K3 Ende
     return T;
   }
   // Module laden (Node): dieselben Dateien wie die Seite
-  const DATEIEN = { LB: 'leben', NK: 'nahkampf', SK: 'schuss', KR: 'kampfreaktion', CR: 'crews', SZ: 'szenen', IV: 'inventar', WF: 'wurf', ER: 'ermittlung', BA: 'basis', GH: 'growhaus' };   // MH-M K1b: BA; MH-M K2: GH
+  const DATEIEN = { LB: 'leben', NK: 'nahkampf', SK: 'schuss', KR: 'kampfreaktion', CR: 'crews', SZ: 'szenen', IV: 'inventar', WF: 'wurf', ER: 'ermittlung', BA: 'basis', GH: 'growhaus', BAU: 'bauen' };   // MH-M K1b: BA; MH-M K2: GH; MH-M K3: BAU
   const GesamtC3 = { haenge_an, DATEIEN };
   if (typeof module !== 'undefined' && module.exports) module.exports = GesamtC3; else { wurzel.K3 = wurzel.K3 || {}; wurzel.K3.GesamtC3 = GesamtC3; }
 })(typeof window !== 'undefined' ? window : globalThis);

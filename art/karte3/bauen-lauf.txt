@@ -1,0 +1,13 @@
+BU5 gebaut: 21 Stufen {"stellplatz1":"B1","stellplatz2":"B1","stellplatz3":"B1","lager1":"B2","lager2":"B2","lager3":"B2","werkstatt1":"B2","werkstatt2":"B2","werkstatt3":"B2","anbau1":"B3","anbau2":"B3","anbau3":"B3","einfriedung1":"B7","einfriedung2":"B7","einfriedung3":"B7","zwinger1":"B6","zwinger2":"B6","sitzplatz1":"B3","sitzplatz2":"B3","sportecke1":"B6","sportecke2":"B6"}
+BU1: grün
+BU2: grün
+BU3: grün
+BU4: grün
+BU5: grün
+BU6: grün
+BU7: grün
+BU8: grün
+BU9: grün
+BU10: grün
+BU11: grün
+ERGEBNIS: 11 von 11 Prüfungen grün

@@ -233,11 +233,24 @@
   h('gh_platte_kaufen', 'Basis', 'Plattenspieler kaufen (ins Kesselhaus)', Q_GH, Object.assign(GHL('elektro_arten'), { aufruf: 'Gh.kaufe_plattenspieler(laden)', ev: [], folge: 'Musik im Growhaus', tue: (T, z) => T.Gh.kaufe_plattenspieler(z) }));
   h('gh_samen_kaufen', 'Basis', 'Samen beim Hehler kaufen', Q_GH, { tat: true, wo: 'hehler', r: R('Gh', 'laden_m'), kern: 'growhaus.js', paket: 'K2', aufruf: 'Gh.kaufe_samen(hehler, sorte, n)', ev: [], folge: 'Samen dabei, Bargeld weniger', tue: (T, z, a) => T.Gh.kaufe_samen(z, a && a.sorte, a && a.n) });
   // MH-M K2 Ende
+  // MH-M K3 Anfang (Strang M, 09.12.2026, Auftrag 2026-12-09-2319-k3; Bauzettel bauzettel-bauen-mh.md): Bausystem am Grundstück des Kesselhauses (Kern bauen.js prüft Platz, Laden, Öffnung, Transporter)
+  const Q_BAU = 'K3: Entsch. 12.11., 1:17 und 2:23 (bausystem.md): Stellplatz 2, erweiterbar; erst selbst bauen, später die Crew; Material kaufen und liefern lassen, selbst holen oder klauen; Schwarzbau geht immer, das Amt kann kommen, Schmieren hilft; alle Bauteile in 2–3 Stufen';
+  const BAUP = { wo: 'bau_platz', r: R('Bau', 'such_m'), frage: T => T.Bau.platz_hier(), kern: 'bauen.js', paket: 'K3' };
+  const BAUL = (arten) => ({ wo: 'laden', filter: (o, T) => !!(T.Bau && T.Bau.R[arten].includes(o.laden)), r: R('Bau', 'laden_m'), kern: 'bauen.js', paket: 'K3' });
+  h('bau_katalog', 'Basis', 'Bauplatz ansehen (Katalog)', Q_BAU, Object.assign({}, BAUP, { aufruf: 'Bau.katalog(platz)', ev: [], folge: 'erlaubte Bauteile mit nächster Stufe, Material und Arbeit', tue: (T, z) => ({ ok: true, katalog: T.Bau.katalog(z) }) }));
+  h('bau_anfangen', 'Basis', 'Bau anfangen', Q_BAU, Object.assign({}, BAUP, { aufruf: 'Bau.beginne(platz, bauteil)', ev: [], folge: 'Material verbraucht, Baugrube', tue: (T, z, a) => T.Bau.beginne(z, a) }));
+  h('bau_arbeiten', 'Basis', 'Am Bau arbeiten (2 Stunden)', Q_BAU, Object.assign({}, BAUP, { aufruf: 'Bau.arbeite(platz)', ev: ['bau_fertig', 'amt_brief'], folge: 'Uhr 2 Spielstunden weiter, Bau wächst; fertig: Schwarzbau, vielleicht ein Brief vom Amt', tue: (T, z) => T.Bau.arbeite(z) }));
+  h('bau_abladen', 'Basis', 'Baustoff vom Transporter abladen', Q_BAU, { wo: 'bau_hof', von: T => (T.Bau ? T.Bau._auto_lage() : T.W.spieler), r: R('Bau', 'hof_m'), frage: T => T.Bau.hof_hier(), kern: 'bauen.js', paket: 'K3', aufruf: 'Bau.lade_ab()', ev: [], folge: 'Baustoff auf dem Hof', tue: T => T.Bau.lade_ab() });
+  h('bau_bestellen', 'Basis', 'Baustoff kaufen und liefern lassen', Q_BAU, Object.assign(BAUL('baumarkt_arten'), { aufruf: 'Bau.bestelle(laden, n)', ev: [], ev_spaeter: ['bau_lieferung'], folge: 'Bargeld weniger, Baustoff kommt nach einem Spieltag auf den Hof', tue: (T, z, a) => T.Bau.bestelle(z, a) }));
+  h('bau_abholen', 'Basis', 'Baustoff kaufen und in den Transporter laden', Q_BAU, Object.assign(BAUL('baumarkt_arten'), { von: T => (T.Bau ? T.Bau._auto_lage() : T.W.spieler), aufruf: 'Bau.hole_ab(laden, n)', ev: [], folge: 'Baustoff im Transporter (bis 40)', tue: (T, z, a) => T.Bau.hole_ab(z, a) }));
+  h('bau_klauen', 'Basis', 'Baustoff vom Hof des Baumarkts klauen', Q_BAU, Object.assign(BAUL('baumarkt_arten'), { tat: true, aufruf: 'Bau.klaue(laden)', ev: ['verdaechtiges_verhalten'], folge: 'Baustoff getragen, landet auf dem eigenen Grundstück; Zeugen können es melden', tue: (T, z) => T.Bau.klaue(z) }));
+  h('bau_schmieren', 'Basis', 'Jemanden beim Amt schmieren', Q_BAU, Object.assign(BAUL('amt_arten'), { tat: true, aufruf: 'Bau.schmiere(amt)', ev: [], folge: 'Amt kommt 30 Spieltage nicht wegen des Schwarzbaus', tue: (T, z) => T.Bau.schmiere(z) }));
+  // MH-M K3 Ende
 
   // Frühe Entscheidungen 11.–18.11. (geplant-nicht-im-plan.md) – eigene Pakete
   const Q_FR = 'geplant-nicht-im-plan.md (Abgleich 09.12.)';
   for (const [id, g, t, p, l] of [['einbruch', 'Unterwelt', 'In eine Wohnung einbrechen', 'H4', 'kein Kern (einbruch.js geplant)'], ['sonderlaeden', 'Wirtschaft', 'Sonderläden (Hehler, Lackierer, Schrottpresse, Mixtape, Praxis, Bastler, Baumarkt, Tuner)', 'M4', 'Orte als Daten an Läden fehlen'],
-    ['bauen', 'Basis', 'Am Kesselhaus bauen', 'K3', 'kein Kern (bauen.js geplant)'], ['einrichten', 'Basis', 'Einrichten', 'K4', 'kein Kern'],
+    /* MH-M K3: Zeile „bauen“ gebaut */ ['einrichten', 'Basis', 'Einrichten', 'K4', 'kein Kern'],
     ['gluecksspiel', 'Freizeit', 'Glücksspiel', 'M13', 'kein Kern'], ['freizeit', 'Freizeit', 'Billard, Basketball, Tanzen', 'M14', 'kein Kern']])
     h(id, g, t, Q_FR, { wo: 'ort', kern: '–', paket: p, luecke: l });
 
@@ -258,6 +271,7 @@
       const T = this.T;
       if (art === 'unterschlupf') return T.Q ? T.Q.unterschlupfe().map(u => ({ id: u.id, pk: [[u.x, u.y]] })) : [];
       if (art.startsWith('kh_')) return T.Ba ? T.Ba.orte(art) : [];   // MH-M K1: Stellflächen des Kesselhauses (basis.js)
+      if (art.startsWith('bau_')) return T.Bau ? T.Bau.orte(art) : [];   // MH-M K3: Bauplätze und Hof (bauen.js)
       if (art === 'boerse') return T.K ? T.K.boersen().map(b => ({ id: b.topf, pk: [[b.x, b.y]] })) : [];
       return this.orte(art);
     }
