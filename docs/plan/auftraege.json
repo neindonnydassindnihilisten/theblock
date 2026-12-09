@@ -38549,6 +38549,31 @@
     "f6": "Schalter MH_H und ?kampfprobe=0; Motor, fahren.js, Karte unverändert."
    },
    "pruefer": "Zweiter Prüfer (Unteragent, 09.12., rund 04:30): 21 Befunde; behoben bzw. als Wahl WP8 eingetragen – Liste in docs/plan/bauzettel-kampfprobe-mh.md, Abschnitt „Zweiter Prüfer“."
+  },
+  {
+   "id": "2026-12-09-0448-h0",
+   "zeit": "2026-12-09 04:48",
+   "eingetragen": "2026-12-09 04:55",
+   "wortlaut": "Geplanter Lauf Strang H (strang-lauf.md 6b): H0 Bauzettel und Prüfung zuerst – Häuser begehbar, nahtlos. Wortlaut des Projektinhabers (mechaniken-plan.md, Strang H): „Es wäre krass wenn so viele Gebäude betretbar und innen ausgebaut sind …“",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "haeuser-innen",
+   "deutung": "Paket H0 laut mechaniken-plan.md Strang H: Bauzettel und Prüfung zuerst (jede Haus- und Ladentür führt in einen Raum; jedes Fenster des Rasters innen eine Öffnung an derselben Stelle ±5 cm; kein Fall; Wege von der Tür in jeden Raum und jedes Geschoss; Sicht- und Schussstrahl durch Fenster und Türen, nicht durch Wände), Ausgangswert und Gegenproben. Kein Erzeuger (H1).",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Bauzettel docs/plan/bauzettel-haeuser-innen-mh.md mit Verbindungsplan, Quellen, Annahmen",
+     "status": "offen"
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung test/k3-haeuser-innen.cjs auf den Daten des Spiels mit Ausgangswert (heute 8 Räume, 0 Fenster als Öffnung) und Gegenproben",
+     "status": "offen"
+    }
+   ]
   }
  ]
 }
