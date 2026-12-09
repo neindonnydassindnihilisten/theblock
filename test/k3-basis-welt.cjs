@@ -102,6 +102,14 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
     const yE = RA.find(e => e.n === 1).y, yH = RA.find(e => e.n === 0).y;
     const s1 = await sprung(SPRUNG.bett); await schritte(4); const l3o = await lage(); const a3o = await angebote();
     const s2 = await sprung(HALLE); await schritte(4); const l3u = await lage(); const a3u = await angebote();
+    // unter dem Bett in der Halle (gleiche x/z, Standhöhe der Halle): das Bett darf nicht angeboten werden – so misst KB3 die Ebene, nicht den Abstand (LM22)
+    const bettXZ = await ev(() => { const R = D.innen.raeume.find(r => r.id === 'kesselhaus'), f = R.stellflaechen.find(q => q.id === 'wohnen_bett'); let x = 0, y = 0; for (const q of f.p) { x += q[0]; y += q[1]; } return { x: x / f.p.length, y: y / f.p.length }; });
+    await ev(([b, y]) => { const s = window.__sp; s.x = b.x; s.z = b.y; s.y = 0; s.vy = 0; steht = y; const W = window.__aktionen().T.W; W.spieler.x = b.x; W.spieler.y = b.y; }, [bettXZ, yH]);   // eslint-disable-line no-undef
+    await schritte(4); const l3b = await lage(); const a3b = await angebote();
+    log('KB3 unter dem Bett: h ' + l3b.h + ' · Figur ' + J(l3b.sp) + ' · Angebote ' + J(a3b.filter(h => h.startsWith('kh_'))));
+    ok('KB3', typeof l3b.h === 'number' && Math.abs(l3b.h - yH) <= 0.6, 'unter dem Bett nicht auf Hallenhöhe: ' + l3b.h);
+    ok('KB3', l3b.sp && Math.hypot(l3b.sp.x - bettXZ.x, l3b.sp.z - bettXZ.y) <= 1.0, 'Figur blieb nicht unter dem Bett: ' + J(l3b.sp));
+    ok('KB3', !a3b.includes('kh_schlafen') && !a3b.includes('kh_speichern'), 'Bett von unten (Halle) angeboten: ' + J(a3b.filter(h => h.startsWith('kh_'))));
     log('KB3 Sprung Bett ' + s1 + ' h ' + l3o.h + ' (Empore ' + yE + ') · Angebote ' + J(a3o.filter(h => h.startsWith('kh_'))) + ' · Halle ' + s2 + ' h ' + l3u.h + ' (Halle ' + yH + ') · Angebote ' + J(a3u.filter(h => h.startsWith('kh_'))));
     ok('KB3', s1 && s2, 'Sprungpunkt fehlt: Bett ' + s1 + ', Halle ' + s2);
     ok('KB3', typeof l3o.h === 'number' && Math.abs(l3o.h - yE) <= 0.6, 'Höhe auf der Empore nicht aus dem Motor: ' + l3o.h);

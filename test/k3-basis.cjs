@@ -34,7 +34,9 @@ const AK3 = require(path.join(ROOT, 'src/k3/aktionen.js'));
 // Welt mit Basis (wie gesamt_c.js MH-M K1 sie anhängt) und frischer Aktionsschicht
 function welt(uhr = 11 * 3600) {
   const w = nodeWelt(html, uhr, 1), T = w.T;
-  T.Ba = new B.Basis({ T, daten: w.D }); T.W.melde_an('basis', 'folgen', T.Ba); T.Ba.verbinde(T.W);
+  // K1b: über gesamt_c.js (MH-M K1b, Modul BA) – dieselbe Stelle wie die Seite (basis_schicht.js); prüft zugleich, dass gesamt_c.js die Basis als letztes System anhängt
+  require(path.join(ROOT, 'src/k3/gesamt_c.js')).haenge_an({ BA: B }, w.D, T);
+  if (!T.Ba || T.W.systeme[T.W.systeme.length - 1].name !== 'basis') throw new Error('gesamt_c.js hängt die Basis nicht als letztes System an');
   w.A = new AK3.Aktionen({ T, daten: w.D });
   return w;
 }

@@ -1,0 +1,17 @@
+=== Gegenproben Welttest Kesselhaus (test/k3-basis-welt.cjs) auf /tmp/bau-k1b/spiel.html, Lauf M 09.12. ===
+[hoehe] === Welttest Kesselhaus als Basis (test/k3-basis-welt.cjs) · spiel.html · sha1 9c11408443f5 · 2026-12-09T17:34:50.696Z · Gegenprobe hoehe ===
+[hoehe] ERGEBNIS: 8 von 9 Prüfungen grün (Gegenprobe hoehe)
+[hoehe] GEGENPROBE hoehe: KB3 rot – wie erwartet
+[ziel] === Welttest Kesselhaus als Basis (test/k3-basis-welt.cjs) · spiel.html · sha1 9c11408443f5 · 2026-12-09T17:30:55.005Z · Gegenprobe ziel ===
+[ziel] ERGEBNIS: 8 von 9 Prüfungen grün (Gegenprobe ziel)
+[ziel] GEGENPROBE ziel: KB1 rot – wie erwartet
+[varianten] === Welttest Kesselhaus als Basis (test/k3-basis-welt.cjs) · spiel.html · sha1 9c11408443f5 · 2026-12-09T17:34:50.721Z · Gegenprobe varianten ===
+[varianten] ERGEBNIS: 8 von 9 Prüfungen grün (Gegenprobe varianten)
+[varianten] GEGENPROBE varianten: KB5 rot – wie erwartet
+[seite] === Welttest Kesselhaus als Basis (test/k3-basis-welt.cjs) · spiel.html · sha1 9c11408443f5 · 2026-12-09T17:34:50.710Z · Gegenprobe seite ===
+[seite] ERGEBNIS: 8 von 9 Prüfungen grün (Gegenprobe seite)
+[seite] GEGENPROBE seite: KB7 rot – wie erwartet
+=== Gegenprobe Node: gesamt_c.js ohne Basis (if (0 && M.BA …)) → test/k3-basis.cjs ===
+ROT: BA1 BA2 BA3 BA4 BA5 BA6 BA7 BA8 BA9
+ERGEBNIS: 0 von 9 Prüfungen grün
+GEGENPROBE gesamt_c: BA1–BA9 rot – wie erwartet
