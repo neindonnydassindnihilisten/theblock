@@ -1946,3 +1946,22 @@ Offen waren `erfahrungen.md` 9, 14, 15, 16, 17, 18 (3, 6, 7, 8, 10, 11, 12 hatte
 - 09.12. 00:44 Sucht/Nüchternheit: zwei gleich starke Wege ([Drauf]/[Clean] als Platzhalter), Entzug als spielbare Durststrecke mit Rückfällen
 - 09.12. 00:44 Glücksspiel: Schulden ja, Kredit im Hinterzimmer ab einer Stufe, wer nicht zahlt wird von Eintreibern gesucht
 - 09.12. 00:44 Tonträger: Tauschen im Mixtape-Laden (gegen Sender, Lacke, Kleidung), gefundene Musik läuft im Auto und im Kesselhaus (Plattenspieler im Growhaus)
+
+## 09.12.2026, 00:50 – Notdienste, keine Beziehungen, Radio von Kollegen
+- Wortlaut: „3. Ja, definitiv. Sehr wichtig für den Bau jetzt auch. 4. Nein. 5. Radiosender werden von anderen Kollegen gemacht und später eingebaut. Das muss auch vorbereitet werden. Die Idee ist, dass Kollegen Songs und Radiomoderationen und Interviews und alles was dazugehört aufnehmen, sodass es später unique Radiosender passend zur Zeit und Thema gibt.“
+- **Notdienst-Jobs** (Krankenwagen, Feuerwehr, Polizei-Einsätze) als Paket M17 in der Hauptreihe direkt nach M2.
+- **Keine Beziehungen/Dates** wie in San Andreas.
+- **Radio:** M10 baut das System zum Einspielen (Senderformat, Ordner, Mischregel, Zeit- und Themenbezug, Anleitung `docs/radio-anleitung.md` für die Kollegen); bis zur Lieferung Platzhalter.
+- **Berichtigung 00:53:** „bei 3. habe ich missverstanden. Die Jobs sind erstmal nicht sehr wichtig, ich dachte du meinst generell die Systeme für Notdienst und Feuerwehr. Diese sind wichtig.“ → M17 = Notdienste als Weltsysteme (Krankenwagen, Notarzt, Feuerwehr, Zusammenspiel mit der Polizei) in der Hauptreihe; Spieler-Jobs als Reserve R7.
+
+## 09.12.2026, 01:00 – Kampf-Prototyp für morgen; Bewertung des Motors
+- Wortlaut (00:59): „Wie gut können wir die Mechaniken überhaupt bauen ohne eine richtige Gameengine zu haben? Wie flüssig können die animationen sein wenn, wie gut kann wird sich schießen und kämpfen anfühlen? Das sind auch wichtige Fragen vor dem Bau von allem.“ (01:00) „Lass laufen und bau den Prototyp nachdem dafür wichtige Mechaniken schon gebaut wurden, sodass man morgen testen kan.“
+- Bewertung `motor-bewertung.md`: Treffer-Gefühl, Steuerung, Kamera, Schießen, Deckung im eigenen Motor gut machbar; Grenze ist die Animation (Papierpuppe ohne Skelett), Physik per Bibliothek nachrüstbar. Empfehlung: jetzt nicht umziehen, Prototyp testen, danach entscheiden (Skelett plus Physik im eigenen Motor oder Godot-Probetag).
+- Paket **P Kampf-Prototyp**: Strang H direkt nach M0, Ziel Abendfassung 09.12.; darf den Motor als eigene Schicht oder Kopie ändern, mit Bauzettel.
+- 09.12., 01:08: „Animationen werden mit mehr zeichnungen bzw. mit kreativ gestalteten "stop motion" effekten gut umsetzbar glaube ich“ → Stop-Motion aus gezeichneten Phasen in Bewertung (2b) und Prototyp P (Schlag, Treffer, Schuss; fal höchstens 5 Bilder).
+- 09.12., 01:09: Trefferzonen und maßgeschneiderte Zeichnungen → Prototyp P mit Kopf/Körper, Reserve R8, Speichergrenzen in `motor-bewertung.md` 2c; Frage: HTML plus Bildordner.
+
+## 09.12.2026, 01:11 – Grundsatz: Qualität vor alten Festlegungen; Spiel darf aus mehreren Dateien bestehen
+- Wortlaut: „Klar, wir haben keine Begrenzungen, da es uns ja um ein PC spiel geht. Für mich ist grundsätzlich nichts in Stein gemeiselt, vor allem wenn es Möglichkeiten gibt für mehr Qualität zu sorgen.“
+- **Grundsatz:** Keine Festlegung ist in Stein gemeißelt, wenn ein anderer Weg mehr Qualität bringt. Solche Änderungen werden vorgeschlagen und begründet; entschieden wird weiter mit dem Projektinhaber.
+- **Spieldatei:** darf „HTML plus Bildordner“ oder mehrere Dateien sein (ersetzt „eine HTML-Datei je Bau“ aus CLAUDE.md 1, sobald es gebraucht wird; CLAUDE.md wird beim nächsten Bau mit Okay nachgezogen). Lieferung an den Projektinhaber dann als Ordner (bisher „keine ZIP, nur die Spieldatei“ – wie geliefert wird, bei der ersten solchen Fassung fragen).
