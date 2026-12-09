@@ -14,7 +14,8 @@ const G = [
   ['Abstand 10 m', 'laden_m: 8,', 'laden_m: 10,', 'GH2', 'kern'],
   ['falscher Laden verkauft', "      if (!arten.includes(L.art)) return 'falscher_laden';", "", 'GH2', 'kern'],
   ['Wassergrenze fehlt', " if (this.wasser + n > this.R.wasser_max) return this.nein('zu_viel');", "", 'GH2', 'kern'],
-  ['Töpfe ohne Platzgrenze', "if (da.length >= this.R.je_platz) continue;", "if (da.length >= this.R.je_platz + 1) continue;", 'GH2', 'kern'],
+  // „Töpfe ohne Platzgrenze“ über da.length war gleichwertig (die Kennungen 1–4 begrenzen selbst) – jetzt die Zahl je Platz
+  ['5 Töpfe je Platz', 'je_platz: 4, start_toepfe: 2,', 'je_platz: 5, start_toepfe: 2,', 'GH2', 'kern'],
   ['Samen werden nicht verbraucht', 'this.samen[sorte]--; Object.assign(P,', 'Object.assign(P,', 'GH3', 'kern'],
   ['Gießen braucht nur eine Flasche', "if (this.wasser < L.length) return this.nein('kein_wasser');", "if (this.wasser < 1) return this.nein('kein_wasser');", 'GH3', 'kern'],
   ['wächst auch trocken', 'feucht = Math.max(0, Math.min(t, P.feucht_bis) - P.t);', 'feucht = Math.max(0, t - P.t);', 'GH4', 'kern'],
@@ -32,11 +33,21 @@ const G = [
   ['Schoki ohne Presse', "if (!this.presse) return this.nein('keine_presse');\n      const Wa", "\n      const Wa", 'GH8', 'kern'],
   ['Schoki zieht nichts ab', 'for (let i = 0; i < a; i++) Wa.nimm_heraus(this.R.ware);', '', 'GH8', 'kern'],
   ['Zustand ungeprüft', "      if (!gut) return this.nein('kaputt');", "      if (!d || !Array.isArray(d.toepfe)) return this.nein('kaputt');", 'GH9', 'kern'],
+  ['Aufmerksamkeit zählt reife Pflanzen', 'pflanzen: this.toepfe_.filter(P => P.sorte && !this._reif(P)).length,', 'pflanzen: this.toepfe_.filter(P => P.sorte).length,', 'GH10', 'kern'],
+  ['unterwegs Samen kaufen', " if (T.Wa && T.Wa.unterwegs && T.Wa.unterwegs()) return 'unterwegs';", "", 'GH10', 'kern'],
+  ['im Auto gärtnern', " if (T.auto) return 'im_auto';", "", 'GH10', 'kern'],
+  ['Gießen addiert auf', 'for (const P of L) P.feucht_bis = t + this.R.feucht_s;', 'for (const P of L) P.feucht_bis = Math.max(t, P.feucht_bis) + this.R.feucht_s;', 'GH10', 'kern'],
+  ['Rest geht verloren', "if (k >= soll) Object.assign(P,", "if (k >= 1) Object.assign(P,", 'GH10', 'kern'],
+  ['kein Ereignis bei der Ernte', "this.welt.ereignisse.melde('growhaus_ernte',", "(() => 0)('growhaus_ernte',", 'GH10', 'kern'],
+  ['Musik ohne Plattenspieler', " if (!this.platte) return this.nein('kein_plattenspieler');", "", 'GH10', 'kern'],
+  ['Zustand: feucht beliebig weit', " || P.feucht_bis > P.t + this.R.feucht_s) return false;", ") return false;", 'GH9', 'kern'],
+  ['Zustand: Kennung frei', "if (P.id !== 'topf_' + P.platz + '_' + k || !/^[1-9][0-9]*$/.test(k) || +k > this.R.je_platz) return false;", "if (!P.id.startsWith('topf_' + P.platz)) return false;", 'GH9', 'kern'],
+  ['Zustand ohne Zähler', "      for (const k of Object.keys(this.z)) this.z[k] = d.z[k];", "", 'GH9', 'kern'],
   ['Zustand ohne Wasser', 'samen: Object.assign({}, this.samen), wasser: this.wasser,', 'samen: Object.assign({}, this.samen), wasser: 0,', 'GH9', 'kern'],
 ];
 const orig = {}; for (const k in DATEI) orig[k] = fs.readFileSync(DATEI[k], 'utf8');
 const lauf = env => { const r = cp.spawnSync('node', ['--max-old-space-size=6000', TEST], { env: Object.assign({}, process.env, env), encoding: 'utf8', timeout: 600000 });
-  const out = r.stdout || ''; const rot = [...out.matchAll(/^(GH\d) ROT:/gm)].map(m => m[1]); const fertig = /ERGEBNIS:/.test(out); return { rot: fertig ? rot : null, out: out + (r.stderr || '') }; };
+  const out = r.stdout || ''; const rot = [...out.matchAll(/^(GH\d+) ROT:/gm)].map(m => m[1]); const fertig = /ERGEBNIS:/.test(out); return { rot: fertig ? rot : null, out: out + (r.stderr || '') }; };
 const z = []; let gut = 0;
 const v = lauf({}); z.push('Vergleichslauf unverfälscht: ROT: ' + (v.rot ? v.rot.join(' ') || '(leer)' : 'kein Ergebnis'));
 const vgl = v.rot && v.rot.length === 0; if (!vgl) z.push(v.out.slice(-1500));

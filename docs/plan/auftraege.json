@@ -41624,7 +41624,7 @@
     {
      "nr": 1,
      "text": "Prüfung zuerst: test/k3-growhaus.cjs mit Ausgangswert ohne Kern und Gegenproben",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
@@ -41645,7 +41645,7 @@
     {
      "nr": 2,
      "text": "Kern growhaus.js: eine Ernte von Samen bis Verkauf in der Node-Welt (über die Aktionsschicht), Node-Prüfung grün",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
@@ -41659,7 +41659,7 @@
     {
      "nr": 3,
      "text": "Kurzstand, Wahlen, Lehren, Sperre frei",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
@@ -41670,7 +41670,16 @@
       }
      ]
     }
-   ]
+   ],
+   "pruefer_vorab": "Zweiter Prüfer K2a (Unteragent, 09.12., 20:5x): 11 Befunde – Aufmerksamkeit zählt reife Pflanzen; unterwegs fehlt; Wahlen W-K2 fehlten in wahlen-m.md; zustand_schreibe nimmt kaputte Stände an; Zähler fehlen im Zustand; Uhr rückwärts; ernte ändert Zustand bei nein; GH8 Tasche voll zahnlos; GH7 schwach; Regeln ohne Prüfung (Rest, Gewahrsam/Auto, nicht aufaddiert, Ereignis, Musik ohne Plattenspieler, falscher Laden); GH9 deckt kaputte Fälle nicht ab. Alle eingearbeitet (Bauzettel, wahlen-m.md W-K2-11, LM39–LM40); offen: Spielstand mit Growhaus in K2b.",
+   "vorab": {
+    "f1": "D.innen Kesselhaus (11 Stellflächen, 6 lager auf Ebene 0, y 3,699/9,699), D.k3w.laeden (476; baumarkt 1 L001, elektro 6, Getränke/Lebensmittel 31, Hehler-Arten 5), preise.json ware (w2=mj 8–15, w3=schoki 6–10) – gezählt in der Node-Welt der Hauptfassung 883985d24dec.",
+    "f2": "Annahmen im Bauzettel (Abschnitt Annahmen), je an den Daten geprüft; Läufer entstehen nur an Gehwegen (0 am Nullpunkt, 26 am Bahnhof nach 300 Schritten).",
+    "f3": "Neues System (kein Fehler); Ort aus basis.js, Tasche aus ware.js, kein zweiter Weg für Verkauf/Rauchen.",
+    "f4": "test/k3-growhaus.cjs vor dem Kern, Ausgangswert 0 von 9; Gegenproben 37 von 37.",
+    "f5": "Kein Bild in K2a (nur Node); Bild aus Sicht der Figur kommt mit K2b (Sprungpunkte, Welttest).",
+    "f6": "K2a nur Kern und Handlungen; Welt, Hauptfassung und Bilder nicht angefasst."
+   }
   },
   {
    "id": "2026-12-09-1808-fehlersuche",

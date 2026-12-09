@@ -1,9 +1,9 @@
 {
- "status": "läuft",
+ "status": "frei",
  "start": "2026-12-09 20:18",
- "herzschlag": "2026-12-09 20:47",
+ "herzschlag": "2026-12-09 21:26",
  "strang": "M",
  "auftrag": "2026-12-09-2018-k2",
- "paket": "K2a: zweiter Prüfer eingearbeitet, Gegenproben laufen",
+ "paket": "K2a fertig (Kern growhaus.js, Handlungen, Node 10/10, Gegenproben 37/37); nächstes K2b Growhaus in der Welt",
  "notiz": "Eigene Sperre seit 09.12., 01:30 (gleichzeitig bauen) · Hinweis Lauf H (2026-12-09 01:36): M0 macht der H-Lauf seit 00:48 (Auftrag 2026-12-09-0048-m0); steht M0 noch nicht in erledigt_m, nicht doppelt anfangen – mit M1 beginnen."
 }

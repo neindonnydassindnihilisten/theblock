@@ -50,7 +50,7 @@
     sp() { return this.T.W.spieler; }
     // ---------- Ort (basis.js) ----------
     _platz() { const B = this.T.Ba; if (!B) return null; const s = B.stelle('lager'); return s ? s.id : null; }
-    _frei() { const T = this.T; if (T.Q && T.Q.gewahrsam) return 'gewahrsam'; if (T.auto) return 'im_auto'; return null; }
+    _frei() { const T = this.T; if (T.Q && T.Q.gewahrsam) return 'gewahrsam'; if (T.auto) return 'im_auto'; if (T.Wa && T.Wa.unterwegs && T.Wa.unterwegs()) return 'unterwegs'; return null; }   // zweiter Prüfer K2a, Befund 2: unterwegs wie ware.js
     _musik() { const Fd = this.T.Fd; return this.platte && this.an && !!(Fd && Fd.sammlung && Fd.sammlung.size > 0); }
     // ---------- Wachsen (aus der Spieluhr) ----------
     _reif(P) { return !!P.sorte && P.wachs >= SORTEN[P.sorte].h * H; }
@@ -58,7 +58,7 @@
       const f = this._musik() ? this.R.musik : 1;
       for (const P of this.toepfe_) {
         if (!P.sorte) continue;
-        if (t <= P.t) continue;
+        if (t <= P.t) { P.feucht_bis = Math.min(P.feucht_bis, t + this.R.feucht_s); continue; }   // Uhr rückwärts (Spielstand ohne Growhaus): steht, bis die Uhr wieder da ist – nichts gewinnen; feucht höchstens 12 h ab jetzt (Befund 6; Spielstand mit Growhaus in K2b)
         if (this._reif(P)) { P.t = t; continue; }
         const soll = SORTEN[P.sorte].h * H, feucht = Math.max(0, Math.min(t, P.feucht_bis) - P.t);
         P.wachs = Math.min(soll, P.wachs + feucht * f);
@@ -70,7 +70,7 @@
       }
     }
     toepfe() { return this.toepfe_.map(P => ({ id: P.id, platz: P.platz, sorte: P.sorte, reif: this._reif(P), anteil: P.sorte ? P.wachs / (SORTEN[P.sorte].h * H) : 0, feucht: !!P.sorte && P.feucht_bis > this.jetzt() })); }
-    auffaellig() { return { pflanzen: this.toepfe_.filter(P => P.sorte).length, geerntet: this.z.geerntet }; }
+    auffaellig() { return { pflanzen: this.toepfe_.filter(P => P.sorte && !this._reif(P)).length, geerntet: this.z.geerntet }; }
     // ---------- Einkauf ----------
     _offen(L) {
       const T = this.T, Be = T.Be, s = Be && Be.S && Be.S.get(L.id); if (s && s.stand !== 'offen') return false;
@@ -147,7 +147,7 @@
       let n = 0, rest = 0;
       for (const P of L) {
         const soll = P.rest === null ? SORTEN[P.sorte].n : P.rest, k = Wa.einlege(this.R.ware, soll); n += k;
-        if (k >= soll) Object.assign(P, { sorte: null, wachs: 0, feucht_bis: 0, t: 0, rest: null }); else { P.rest = soll - k; rest += P.rest; }
+        if (k >= soll) Object.assign(P, { sorte: null, wachs: 0, feucht_bis: 0, t: 0, rest: null }); else { if (k > 0) P.rest = soll - k; rest += soll - k; }   // Befund 7: nur bei Entnahme schreiben
       }
       if (n <= 0) return this.nein('tasche_voll');
       this.z.geerntet += n; const s = this.sp();
@@ -171,7 +171,7 @@
     schritt(dt, welt) { this.welt = welt; this._nach(welt.uhr.t); }
     // ---------- Zustand (Seite des Menüs, Übertragung) ----------
     zustand_lies() {
-      return { toepfe: this.toepfe_.map(P => Object.assign({}, P)), samen: Object.assign({}, this.samen), wasser: this.wasser, presse: this.presse, platte: this.platte, an: this.an };
+      return { toepfe: this.toepfe_.map(P => Object.assign({}, P)), samen: Object.assign({}, this.samen), wasser: this.wasser, presse: this.presse, platte: this.platte, an: this.an, z: Object.assign({}, this.z) };   // Befund 5: Zähler gehören zum Zustand
     }
     zustand_schreibe(d) {
       const gut = (() => {
@@ -180,15 +180,18 @@
         for (const P of d.toepfe) {
           if (!P || typeof P !== 'object' || typeof P.id !== 'string' || ids.has(P.id)) return false; ids.add(P.id);
           if (!this.plaetze.includes(P.platz)) return false; je[P.platz] = (je[P.platz] || 0) + 1; if (je[P.platz] > this.R.je_platz) return false;
-          if (!/^topf_/.test(P.id) || P.id.slice(5, 5 + P.platz.length) !== P.platz) return false;
+          // Befund 4: feste Kennung topf_<platz>_<1…je_platz>; leer = alles null; rest nur bei reifer Pflanze, 1…Ertrag; feucht höchstens feucht_s über t
+          const k = P.id.slice(5 + P.platz.length + 1); if (P.id !== 'topf_' + P.platz + '_' + k || !/^[1-9][0-9]*$/.test(k) || +k > this.R.je_platz) return false;
           if (!(P.sorte === null || hat(SORTEN, P.sorte))) return false;
           if (!zahl(P.wachs) || P.wachs < 0 || !zahl(P.feucht_bis) || !zahl(P.t)) return false;
-          if (P.sorte && P.wachs > SORTEN[P.sorte].h * H) return false;
-          if (!(P.rest === null || (ganz0(P.rest) && P.sorte && P.rest <= SORTEN[P.sorte].n))) return false;
+          if (P.sorte === null) { if (P.wachs !== 0 || P.rest !== null) return false; continue; }
+          if (P.wachs > SORTEN[P.sorte].h * H || P.feucht_bis > P.t + this.R.feucht_s) return false;
+          if (!(P.rest === null || (Number.isInteger(P.rest) && P.rest >= 1 && P.rest <= SORTEN[P.sorte].n && P.wachs === SORTEN[P.sorte].h * H))) return false;
         }
         if (!d.samen || typeof d.samen !== 'object' || Array.isArray(d.samen)) return false;
         for (const [k, v] of Object.entries(d.samen)) if (!hat(SORTEN, k) || !ganz0(v)) return false;
         if (!ganz0(d.wasser) || d.wasser > this.R.wasser_max) return false;
+        if (!d.z || typeof d.z !== 'object' || Array.isArray(d.z) || !Object.keys(this.z).every(k => ganz0(d.z[k]))) return false;
         if (typeof d.presse !== 'boolean' || typeof d.platte !== 'boolean' || typeof d.an !== 'boolean' || (d.an && !d.platte)) return false;
         return true;
       })();
@@ -196,6 +199,7 @@
       this.toepfe_ = d.toepfe.map(P => ({ id: P.id, platz: P.platz, sorte: P.sorte, wachs: P.wachs, feucht_bis: P.feucht_bis, t: P.t, rest: P.rest }));
       this.samen = {}; for (const s of Object.keys(SORTEN)) this.samen[s] = d.samen[s] || 0;
       this.wasser = d.wasser; this.presse = d.presse; this.platte = d.platte; this.an = d.an;
+      for (const k of Object.keys(this.z)) this.z[k] = d.z[k];
       return { ok: true };
     }
     zustand() {
