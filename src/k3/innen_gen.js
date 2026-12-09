@@ -113,10 +113,11 @@
               const F = rahmen([t.c[0] + t.d[0] * du, t.c[1] + t.d[1] * du], t.d, t.n);
               if (!passt(F, -Wi / 2 - M.wand, Wi / 2 + M.wand, 0, D + M.wand)) continue;
               if (treppenhaeuser.some(q => Math.hypot(q.F.o[0] - F.o[0], q.F.o[1] - F.o[1]) < Wi + 4)) continue;
-              const gut = sd => { const q = F.w(sd * (Wi / 2 + M.wand + 0.6), M.vor / 2 + 0.15); return drin(P, q[0], q[1]) && randAbst(P, q[0], q[1]) >= 0.45; };
+              const gut = sd => { for (const v of [1.3, D * 0.6]) { const q = F.w(sd * (Wi / 2 + M.wand + 1.2), v); if (!drin(P, q[0], q[1]) || randAbst(P, q[0], q[1]) < 1.0) return false; } return true; };   // daneben ein Streifen von mindestens rund 2,4 m (Befund 2)
               const wert = (gut(-1) ? 1 : 0) + (gut(1) ? 1 : 0);
               if (wert > bestW) { bestW = wert; fund = { F, Wi, lauf, D, L, tuer: t, gutL: gut(-1), gutR: gut(1) }; if (wert === 2) break; } }
             if (fund) break; }
+          if (fund && !fund.gutL && !fund.gutR) fund = null;   // keine Seite breit genug für eine Wohnung: Stiege (Befund 2)
           if (fund && !treppenhaeuser.length && flaeche(P) - (fund.Wi + 2 * M.wand) * (fund.D + M.wand) < M.restMin) fund = null;   // zu wenig Wohnfläche neben dem Treppenhaus: lieber Stiege (Befund 2)
           if (fund) treppenhaeuser.push(fund); else if (!treppenhaeuser.length) continue;
         } }
@@ -202,7 +203,10 @@
         else q.flurV = true; }
       const zielW = M.wohnZiel[h.art] || 80;
       // Zellen je Streifen: v-Bereiche (lokal), Eigentümer
-      const cellsOf = q => { const v0 = vmin - 1, v1 = vmax + 1;
+      // tiefe Bänder (über 8,5 m) werden noch einmal geteilt: keine Schläuche (Befund 3)
+      const tief2 = L => L.flatMap(c => { const r0 = Math.max(c.v0, vmin), r1 = Math.min(c.v1, vmax); if (c.own === 'TH' || c.own === 'FLUR' || r1 - r0 <= 8.5) return [c]; const m = (r0 + r1) / 2; return [Object.assign({}, c, { v1: m }), Object.assign({}, c, { v0: m })]; });
+      const cellsOf = q => tief2(cellsOf0(q));
+      const cellsOf0 = q => { const v0 = vmin - 1, v1 = vmax + 1;
         if (q.th) return [{ v0, v1: q.th.tief, own: 'TH' }, { v0: q.th.tief, v1, own: q.eig }];
         if (flurSeite.has(q.eig)) { if (q.flurV) return [{ v0, v1: vm + 0.7, own: 'FLUR' }, { v0: vm + 0.7, v1, own: q.eig, band: 'h' }];
           return [{ v0, v1: vm - 0.7, own: q.eig, band: 'v' }, { v0: vm - 0.7, v1: vm + 0.7, own: 'FLUR' }, { v0: vm + 0.7, v1, own: q.eig, band: 'h' }]; }
@@ -212,16 +216,16 @@
         for (const c of cellsOf(q)) { const pl = kappe(PL, ua, ub, c.v0, c.v1); if (pl.length < 3 || flaeche(pl) < 0.3) continue; zellen.push(Object.assign({ q, pl, th: c.own === 'TH' ? q.th : null }, c)); } }
       // Wohnungen auf Flurseiten: Zellen je Band vom Treppenhaus nach außen sammeln, bis die Zielgröße erreicht ist (Rest unter der halben Zielgröße zur letzten)
       for (const e of flurSeite) { const rechts = e.endsWith('R');
-        for (const band of ['v', 'h']) { const L = zellen.filter(z => z.own === e && z.band === band).sort((a, b) => rechts ? a.q.a - b.q.a : b.q.a - a.q.a); let k = 0, sum = 0; const grp = [];
+        for (const z of zellen) if (z.q.th && !z.th && z.own === e) z.band = 'h';   // Hinterraum zählt zur Hofseite, als erster (am Treppenhaus)
+        for (const band of ['v', 'h']) { const L = zellen.filter(z => z.own === e && z.band === band).sort((a, b) => (b.q.th ? 1 : 0) - (a.q.th ? 1 : 0) || (rechts ? a.q.a - b.q.a : b.q.a - a.q.a)); let k = 0, sum = 0; const grp = [];
           for (const z of L) { const a = flaeche(z.pl); if (sum >= zielW) { k++; sum = 0; } z.own = e + band + k; sum += a; grp[k] = (grp[k] || 0) + a; }
           if (k > 0 && grp[k] < zielW / 2) for (const z of L) if (z.own === e + band + k) z.own = e + band + (k - 1); }
-        // Hinterraum hinter dem Treppenhaus: zur ersten Hofwohnung dieser Seite
-        for (const z of zellen) if (z.q.th && !z.th && z.own === e) z.own = e + 'h0'; }
+      }
       // Zellen ohne Stehfläche (kein Punkt 0,35 m vom Rand) sind Wandreste, keine Räume
       const stehen = (pl, r) => { const us = pl.map(q => q[0]), vs = pl.map(q => q[1]); for (let u = Math.min(...us); u <= Math.max(...us); u += 0.2) for (let v = Math.min(...vs); v <= Math.max(...vs); v += 0.2) if (drin(pl, u, v) && randAbst(pl, u, v) >= r) return true; return false; };
       for (let i = zellen.length - 1; i >= 0; i--) if (!zellen[i].th && !stehen(zellen[i].pl, 0.35)) zellen.splice(i, 1);
       // schmale Wohnzellen (keine Stelle 0,8 m vom Rand): kein eigener Raum, sondern offen zum Nachbarraum derselben Wohnung (Nische, WH20)
-      for (const z of zellen) z.schmal = !z.th && z.own !== 'FLUR' && !stehen(z.pl, 0.8);
+      for (const z of zellen) z.schmal = !z.th && z.own !== 'FLUR' && !stehen(z.pl, 0.9);
       // Eigentümer je Geschoss: im EG Ladenseite und Haus ohne Treppenhaus ohne Wohnung
       const ownG = (z, g) => { if (z.own === 'TH') return 'TH'; const e = z.q.eig; if (g === 0 && !TH.length) return 'R0'; if (g === 0 && ladenSeite.has(e)) return 'L:' + e; return z.own; };
       const wohnungVon = (own, g) => { if (mut === 'jederaum' || own === 'TH' || own === 'FLUR' || own === 'R0' || own.indexOf('L:') === 0) return null; return h.nr + '-G' + g + '-' + (mut === 'eineWohnung' ? 'A' : own); };
@@ -327,6 +331,7 @@
         zellen.forEach((z, zi) => { if ((abseite[Math.min(g, 1)] || new Set()).has(zi)) return; const poly = z.pl.map(q => F.w(q[0], q[1])); const r = { id: h.nr + '-G' + g + '-' + zi, geschoss: g, y: r3(Y[g]), poly };
           if (z.th) { r.art = mut === 'ohnetreppenhaus' ? 'flur' : 'treppenhaus'; if (s > 1) r.loecher = [z.th.T.zone]; }
           else if (zi === flurZ && g === 0) r.art = mut === 'ohnetreppenhaus' ? 'flur' : 'treppenhaus';
+          else if (stiege && g > 0 && (stiege.zone.some(p => drin(poly, p[0], p[1])) || poly.some(p => drin(stiege.zone, p[0], p[1])))) r.art = 'flur';   // Raum mit der Stiege: Flur, kein Wohnraum
           else { const o = ownG(z, g), w = wohnungVon(o, g); if (z.schmal && istWohnung(o)) return;   // Nische: Boden ja, eigener Raum nein (WH20)
             if (w) { r.art = 'wohnen'; r.wohnung = w; } else if (mut === 'jederaum' && istWohnung(o)) { r.art = 'wohnen'; r.wohnung = r.id; } else r.art = o === 'FLUR' ? 'flur' : o.indexOf('L:') === 0 ? 'laden' : 'raum'; }
           if (stiege && s > 1) r.loecher = (r.loecher || []).concat([stiege.zone]);
