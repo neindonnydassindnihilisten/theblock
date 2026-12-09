@@ -36,15 +36,14 @@
   }
   // ---------- Zettel und Meldung (DOM) ----------
   const css = 'position:fixed;left:50%;transform:translateX(-50%);z-index:30;font:13px/1.35 sans-serif;color:#222;pointer-events:none;';
-  const ZT = document.createElement('div'); ZT.id = 'lt-zettel'; ZT.style.cssText = css + 'bottom:96px;background:#efe7d2;border:1px solid #6b5a3e;padding:8px 10px;display:none;min-width:220px;box-shadow:2px 3px 0 rgba(0,0,0,.35)';
-  const ME = document.createElement('div'); ME.id = 'lt-meldung'; ME.style.cssText = css + 'bottom:66px;background:rgba(0,0,0,.6);color:#fff;padding:3px 8px;display:none';
+  const ZT = document.createElement('div'); ZT.id = 'lt-zettel'; ZT.style.cssText = css + 'bottom:140px;background:#efe7d2;border:1px solid #6b5a3e;padding:8px 10px;display:none;min-width:220px;box-shadow:2px 3px 0 rgba(0,0,0,.35)';
+  const ME = document.createElement('div'); ME.id = 'lt-meldung'; ME.style.cssText = css + 'bottom:118px;background:rgba(0,0,0,.6);color:#fff;padding:3px 8px;display:none';
   const dazu = () => { if (document.body && !ZT.parentNode) { document.body.appendChild(ZT); document.body.appendChild(ME); } };
   const dm = pf => (pf / 100).toFixed(2).replace('.', ',') + ' DM';
   const LAGER = { da: 'da', knapp: 'knapp', leer: 'leer' };
   let zettelKey = '', meldBis = 0;
   function zeigeZettel(z) { dazu(); if (!z) { if (ZT.style.display !== 'none') ZT.style.display = 'none'; zettelKey = ''; return; }
-    const key = JSON.stringify(z); if (key === zettelKey && ZT.style.display !== 'none') return; zettelKey = key;
-    const taste = window.__tname ? window.__tname('KeyE') : 'E';
+    const taste = window.__tname ? window.__tname('KeyE') : 'E', key = taste + JSON.stringify(z); if (key === zettelKey && ZT.style.display !== 'none') return; zettelKey = key;
     ZT.innerHTML = '<div style="display:flex;gap:8px"><div style="width:52px;height:52px;background:#cfc6b0;border:1px dashed #6b5a3e;font-size:9px;display:flex;align-items:center;justify-content:center;text-align:center">[Bild]<br>' + z.bild + '</div><div>'
       + '<b></b><br>Preis: ' + dm(z.werte.preis_pf) + '<br><span style="font-size:11px">Grundpreis 1996: ' + dm(z.werte.grund_pf) + ' · Lager: ' + (LAGER[z.werte.lager] || z.werte.lager) + '</span><br>[' + taste + '] Kaufen</div></div>';
     ZT.querySelector('b').textContent = z.text; ZT.style.display = 'block'; }
@@ -60,21 +59,24 @@
     const hier = zuFuss ? ladenHier(sp.x, sp.z, fuss) : null;
     if (!hier) { if (TH.z.id) TH.verlasse(); }
     else if (TH.z.nr !== hier[0] || TH.z.id !== hier[1]) { if (!TH.betrete(hier[0], hier[1]).ok) TH.verlasse(); }
-    if (TH.z.id) { const r = TH.zeige(); zeigeZettel(r.ok ? TH.zettel() : null); } else zeigeZettel(null);
+    // Zeigen nur in Schulter- und Ich-Sicht (Befunde 2, 3 des zweiten Prüfers: von oben und im Flug keine Hand, kein Kärtchen zu sehen) und nur bei offenem Laden (Befund 5)
+    const sicht = typeof kam !== 'undefined' && (kam.modus === 1 || kam.modus === 2), offen = TH.z.id ? TH.verkaeufer().da : false;
+    if (TH.z.id && sicht && offen) { const r = TH.zeige(); zeigeZettel(r.ok ? TH.zettel() : null); } else { if (TH.z.gezeigt) TH.zeige_weg(); zeigeZettel(null); }
     if (meldBis && performance.now() > meldBis) { ME.style.display = 'none'; meldBis = 0; }
   }
-  const _zeichne = zeichne; zeichne = function (dt) { try { pflege(); } catch (e) { if (!KAPUTT) { KAPUTT = String(e); console.error('ladentheke', e); } } return _zeichne(dt); };
+  const _zeichne = zeichne; zeichne = function (dt) { if (!KAPUTT) { try { pflege(); } catch (e) { KAPUTT = String(e); console.error('ladentheke', e); try { if (TH) TH.verlasse(); zeigeZettel(null); } catch (e2) { /* nichts */ } } } return _zeichne(dt); };   /* Befund 1: nach einem Fehler kein Laden, kein Zettel, kein Kauf */
   // ---------- Taste E: kaufen, nur bei offenem Zettel (vor der Aktionsschicht, Fangphase) ----------
-  const GRUND = { zu: 'Laden zu', kein_geld: 'Nicht genug Geld', leer: 'Ausverkauft', eigener_laden: 'Eigener Laden', nicht_kundenseite: 'Von hier nicht', voll: 'Tasche voll', nichts_gezeigt: 'Nichts gezeigt' };
+  const GRUND = { zu: 'Laden zu', kein_geld: 'Nicht genug Geld', leer: 'Ausverkauft', eigener_laden: 'Eigener Laden', nicht_kundenseite: 'Von hier nicht', voll: 'Tasche voll', nichts_gezeigt: 'Nichts gezeigt', gewahrsam: 'Nicht jetzt (Gewahrsam)', unterwegs: 'Nicht jetzt (unterwegs)', im_auto: 'Nicht im Auto', drinnen: 'Nicht jetzt', keine_kippen_hier: 'Gibt es hier nicht', zu_weit: 'Zu weit weg', kein_store: 'Kein Laden', keine_ware: 'Gibt es hier nicht' };
   addEventListener('keydown', e => {
-    if (e.code !== 'KeyE' || MODUS === 'ohnee' || !TH || !TH.z.id || !TH.z.gezeigt || (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName))) return;
+    if (e.code !== 'KeyE' || MODUS === 'ohnee' || KAPUTT || !TH || !TH.z.id || !TH.z.gezeigt || ZT.style.display === 'none' || (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName))) return;
+    { const K = window.__kampf && window.__kampf(); if (K && K.aktiv) return; }   /* Befund 4: im Kampf gehört E dem Kampf bzw. der Aktionsschicht */
     e.preventDefault(); e.stopImmediatePropagation(); if (window.__taste) window.__taste.KeyE = 0; if (e.repeat) return;
     const z = TH.zettel(), r = TH.kaufe();
     melde(r.ok ? 'Gekauft: ' + r.ware + ' (' + dm(r.pf) + ')' : (GRUND[r.grund] || 'Nein') + (z ? ': ' + z.text : ''));
   }, true);
   // ---------- Bild: Verkäufer, Kärtchen, zeigender Arm (Grauraum, eigener Puffer je Bild) ----------
   let BUF = null, ORT_KARO = null; const GEZ = { verkaeufer: [], karten: [], arm: false };
-  const FARBE = { koerper: [.36, .38, .42], kopf: [.78, .66, .56], brust: [.62, .64, .68], arm: [.36, .38, .42], karte: [.86, .82, .7], schild: [.97, .97, .94], rahmen: [.95, .8, .2], hand: [.78, .66, .56] };
+  const FARBE = { koerper: [.56, .62, .7], kopf: [.85, .72, .6], brust: [.82, .85, .88], arm: [.56, .62, .7], karte: [.86, .82, .7], schild: [.97, .97, .94], rahmen: [.95, .8, .2], hand: [.78, .66, .56] };
   function baue() {
     GEZ.verkaeufer = []; GEZ.karten = []; GEZ.arm = false; const V = [];
     if (!TH || !TH.z.id || !SICHTBAR) return V;
@@ -98,13 +100,13 @@
       if (v.zustand === 'reicht') stab([v.x + fz * 0.25, y + 1.25, v.y - fx * 0.25], [v.x + fx * 0.6 + fz * 0.2, y + 1.05, v.y + fz * 0.6 - fx * 0.2], 0.09, FARBE.arm);
       GEZ.verkaeufer.push({ x: v.x, z: v.y, blick: v.blick, zustand: v.zustand }); }
     // Kärtchen an den Haken: zum Kundenplatz gedreht, Preisschild darunter; das gezeigte mit Rahmen
-    for (const h of E.haken) { const dx = E.kunde[0] - h.p[0], dz = E.kunde[1] - h.p[2], L = Math.hypot(dx, dz) || 1, fx = dx / L, fz = dz / L, rx = fz, rz = -fx, s = 0.15, x = h.p[0] + fx * 0.01, z = h.p[2] + fz * 0.01, y = h.p[1];
+    for (const h of E.haken) { const dx = E.kunde[0] - h.p[0], dz = E.kunde[1] - h.p[2], L = Math.hypot(dx, dz) || 1, fx = dx / L, fz = dz / L, rx = fz, rz = -fx, s = 0.15, x = h.p[0] + fx * 0.01, z = h.p[2] + fz * 0.01, y = h.p[1] + (h.wand === 'tresen' ? 0.27 : 0);   /* Befund 9: Auslage steht auf dem Tresen, Schild über der Platte */
       const ec = (u, w, o) => [x + rx * u + fx * o, y + w, z + rz * u + fz * o];
       if (TH.z.gezeigt === h.n) quad(ec(-s - .04, -s - .04, -.005), ec(s + .04, -s - .04, -.005), ec(s + .04, s + .04, -.005), ec(-s - .04, s + .04, -.005), FARBE.rahmen);
       const f = FARBE.karte.map((c, k) => c * (.85 + .05 * ((h.i + k) % 3)));
       quad(ec(-s, -s, 0), ec(s, -s, 0), ec(s, s, 0), ec(-s, s, 0), f);
       quad(ec(-.07, -s - .1, .002), ec(.07, -s - .1, .002), ec(.07, -s - .03, .002), ec(-.07, -s - .03, .002), FARBE.schild);
-      GEZ.karten.push({ p: h.p.slice(), n: h.n }); }
+      GEZ.karten.push({ p: h.p.slice(), n: h.n, rahmen: TH.z.gezeigt === h.n }); }
     // Arm der Figur zeigt auf den gezeigten Haken (WH84)
     const hk = TH.z.gezeigt ? E.haken.find(h => h.n === TH.z.gezeigt) : null;
     if (hk && Number.isFinite(WL.spieler.boden)) { const y = WL.spieler.boden, sx = sp.x, sz = sp.z, dx = hk.p[0] - sx, dz = hk.p[2] - sz, L = Math.hypot(dx, dz) || 1, fx = dx / L, fz = dz / L;
@@ -112,11 +114,14 @@
       stab(a, b, 0.08, FARBE.arm); kasten(b[0], b[2], fx, fz, 0.07, 0.12, b[1] - 0.04, b[1] + 0.04, FARBE.hand); GEZ.arm = true; }
     return V;
   }
+  let BKEY = '';
   window.__ltZeichne = function (setz, kr) {
-    if (BUF) { gl.deleteBuffer(BUF.b); gl.deleteVertexArray(BUF.vao); BUF = null; }
-    if (typeof kam !== 'undefined' && kam.modus === 0) { GEZ.verkaeufer = []; GEZ.karten = []; GEZ.arm = false; return 0; }   // von oben bleibt das Dach zu wie bei H1c
-    let V; try { V = baue(); } catch (e) { console.error('ladentheke bild', e); return 0; } if (!V.length) return 0;
-    BUF = puffer(new Float32Array(V)); setz(P_FARBE); if (kr) kr(P_FARBE); if (!ORT_KARO) ORT_KARO = gl.getUniformLocation(P_FARBE, 'karo'); gl.uniform1f(ORT_KARO, 0);
+    const weg = () => { if (BUF) { gl.deleteBuffer(BUF.b); gl.deleteVertexArray(BUF.vao); BUF = null; } BKEY = ''; };
+    if (KAPUTT || (typeof kam !== 'undefined' && kam.modus === 0)) { weg(); GEZ.verkaeufer = []; GEZ.karten = []; GEZ.arm = false; return 0; }   // von oben bleibt das Dach zu wie bei H1c
+    // Befund 11: Puffer nur neu, wenn sich Laden, Zeigen, Verkäufer oder Figur (2 cm, 1°) ändern
+    let key = ''; if (TH && TH.z.id && SICHTBAR) { const v = TH.verkaeufer(); key = TH.z.id + '|' + TH.z.gezeigt + '|' + v.da + '|' + v.zustand + '|' + Math.round((v.blick || 0) * 57) + '|' + (TH.z.gezeigt ? Math.round(sp.x * 50) + ',' + Math.round(sp.z * 50) + ',' + Math.round((WL.spieler.boden || 0) * 50) : ''); }
+    if (key !== BKEY) { weg(); BKEY = key; let V; try { V = key ? baue() : (GEZ.verkaeufer = [], GEZ.karten = [], GEZ.arm = false, []); } catch (e) { console.error('ladentheke bild', e); return 0; } if (V.length) BUF = puffer(new Float32Array(V)); }
+    if (!BUF) return 0; setz(P_FARBE); if (kr) kr(P_FARBE); if (!ORT_KARO) ORT_KARO = gl.getUniformLocation(P_FARBE, 'karo'); gl.uniform1f(ORT_KARO, 0);
     gl.bindVertexArray(BUF.vao); gl.drawArrays(gl.TRIANGLES, 0, BUF.n); return 1; };
   // ---------- Schnittstelle (Prüfung) ----------
   window.__ladenTheke = () => { if (!TH && !KAPUTT) { try { start(); } catch (e) { KAPUTT = String(e); } }
