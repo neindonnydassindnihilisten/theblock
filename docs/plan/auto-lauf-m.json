@@ -1,9 +1,9 @@
 {
- "status": "frei",
- "start": "2026-12-09 07:18",
- "herzschlag": "2026-12-09 07:57",
+ "status": "läuft",
+ "start": "2026-12-09 08:18",
+ "herzschlag": "2026-12-09 08:27",
  "strang": "M",
- "auftrag": "2026-12-09-0718-m1c",
- "paket": "M1c fertig (M1 fertig); nächstes U (U1–U3)",
+ "auftrag": "2026-12-09-0818-u",
+ "paket": "U1 (Kern fertig, Schicht in Arbeit)",
  "notiz": "Eigene Sperre seit 09.12., 01:30 (gleichzeitig bauen) · Hinweis Lauf H (2026-12-09 01:36): M0 macht der H-Lauf seit 00:48 (Auftrag 2026-12-09-0048-m0); steht M0 noch nicht in erledigt_m, nicht doppelt anfangen – mit M1 beginnen."
 }
