@@ -1,0 +1,9 @@
+vorher {"n":147,"kasten":30,"lang":4,"kurz":26,"karren":1,"nah":1}
+AF6 {"marke":1,"stand":1,"wagen":1}
+AF1 ROT  Sprungpunkt fehlt: Test: Auto-Bild – einsteigen · fahrbar undefined, als Kasten undefined (Wagen 2,5–6,5 m: 1)
+AF2 ROT  Einsteigen am Sprungpunkt hat nicht geklappt
+AF3 –
+AF4 –
+AF5 ok
+AF6 ROT  Marke 1, Stand 1, Wagen 1 Bild(er)
+rc=1

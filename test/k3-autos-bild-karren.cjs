@@ -2,8 +2,8 @@
 // Aufruf aus einem Arbeitsordner: node /home/claude/theblock/test/k3-autos-bild-karren.cjs <datei> [--gegenprobe]
 //  AF1 über den Sprungpunkt „Test: Auto-Bild – einsteigen“: jeder fahrbare Wagen (karren) mit Länge 2,5–6,5 m wird als Bild gezeichnet (fahrbar = Zahl dieser Wagen, fahrbarKasten = 0)
 //  AF2 F am Sprungpunkt steigt ein (ohne die Figur zu versetzen); nach 3 s Gas ist der eigene Wagen weiter ein Bild (eigen = 1, fahrbar = Zahl, fahrbarKasten = 0)
-//  AF3 Draufsicht über dem eigenen Wagen (Verkehr kurz aus): in der Bildmitte (28 × 28, Dach) ist eine Zeichnung, keine glatte Fläche
-//      (mittlere Abweichung vom Median > 3; ein Kasten gibt 0). Ein Vergleich mit ?autobild=0 war am alten Stand grün (Verkehr, Parker, andere Lage; F79).
+//  AF3 Draufsicht über dem eigenen Wagen (Verkehr kurz aus): in der Bildmitte (16 × 16 um die Figur, ohne den schwarzen Figurpunkt) ist eine Zeichnung, keine glatte Fläche
+//      (mittlere Abweichung vom Median > 3; ein Kasten gibt 0; 28 × 28 reichte über das Dach hinaus, Gegenprobe war grün). Ein Vergleich mit ?autobild=0 war am alten Stand grün (Verkehr, Parker, andere Lage; F79).
 //  AF4 Neigung beim Bremsen (nur Bilder während der Bremsung, Zähler je Bild): Bild-Ecken des eigenen Wagens werden geneigt, und zwar wie neige() im Motor:
 //      mittlere Hebung der vorderen Ecken = mittlerer Abstand nach vorn × pa (± 2 cm; Rollen hebt sich links/rechts auf); pa ≠ 0
 //  AF5 keine Seitenfehler; der Verkehr wird weiter als Bild gezeichnet (n > fahrbar)
@@ -41,7 +41,7 @@ const PUNKT = 'Test: Auto-Bild – einsteigen';
     const bild = async () => { await p.evaluate(() => { window.__A_weg = K3V.autos; K3V.autos = []; __kam.modus = 0; for (let k = 0; k < 3; k++) __schritt(1 / 30, 1); });
       await p.waitForTimeout(1200); const png = await p.screenshot({ clip: { x: 420, y: 240, width: 120, height: 120 } }); await p.evaluate(() => { K3V.autos = window.__A_weg; }); return png; };
     const { execFileSync } = require('child_process'), fs = require('fs'); fs.writeFileSync('af_mit.png', await bild());
-    const mad = +execFileSync('python3', ['-c', 'from PIL import Image;import numpy as np;a=np.asarray(Image.open("af_mit.png").convert("L"),float)[46:74,46:74];print(np.median(abs(a-np.median(a))))']).toString();
+    const mad = +execFileSync('python3', ['-c', 'from PIL import Image;import numpy as np;a=np.asarray(Image.open("af_mit.png").convert("L"),float)[52:68,52:68];a=a[a>60];print(np.median(abs(a-np.median(a))))']).toString();
     console.log('AF3 Streuung auf dem eigenen Dach', mad.toFixed(1));
     ok('AF3', mad > 3, 'Dach des eigenen Wagens ist eine glatte Fläche (Kasten): Streuung ' + mad.toFixed(1));
   }

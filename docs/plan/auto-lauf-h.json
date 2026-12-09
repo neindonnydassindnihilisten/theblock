@@ -1,9 +1,9 @@
 {
- "status": "läuft",
+ "status": "frei",
  "start": "2026-12-09 02:48",
- "herzschlag": "2026-12-09 03:08",
+ "herzschlag": "2026-12-09 03:20",
  "strang": "H",
  "auftrag": "2026-12-09-0249-f1",
- "paket": "F1: Befunde des zweiten Prüfers",
- "notiz": "Lauf H 2"
+ "paket": "F1 fertig; nächstes P (Kampf-Prototyp)",
+ "notiz": "Lauf H 2 (02:48–03:20): F1 fertig, Hauptfassung be8263485fac, AKTUELL_2026-12-09 im Projekt"
 }
