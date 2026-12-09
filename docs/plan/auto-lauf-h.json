@@ -1,9 +1,9 @@
 {
- "status": "frei",
- "start": "2026-12-09 05:48",
- "herzschlag": "2026-12-09 07:11",
+ "status": "läuft",
+ "start": "2026-12-09 07:48",
+ "herzschlag": "2026-12-09 07:48",
  "strang": "H",
- "auftrag": "2026-12-09-0548-h1",
- "paket": "H1a Fassung 2 teilweise (3026 von 3213); nächstes: H1a Rest, dann H1c",
- "notiz": "Lauf H 5 (05:48–2026-12-09 07:11[11:]): H1a Kern innen_gen.js, Prüfung HI7/HI8, zweiter Prüfer 17 Befunde, Fassung 2; keine neue Spieldatei"
+ "auftrag": "2026-12-09-0749-h1",
+ "paket": "H1a Rest (187 rote Wohnhäuser), dann H1c",
+ "notiz": "Lauf H 6 (2026-12-09 07:48–)"
 }
