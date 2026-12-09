@@ -87,3 +87,35 @@ BU1 Bauplätze (aus den Daten, belegt B4/B5, Katalog je Platz) · BU2 Material l
 | 17 | Angebote, die der Kern ablehnt | `angebot()`/`platz_fuer()` als `frage`; BU2/BU6 messen Angebot und Nicht-Angebot; 3 Gegenproben (LM44) |
 | 19 | Klauen bei vollem Hof | `hof_voll`; BU4, Gegenprobe |
 | 20 | Bargeld beim nachgeholten Besuch | W-K3-6 nennt es; nicht eigens geprüft |
+
+## 8. K3b – in der Welt (Lauf M 10.12., 00:19, Auftrag 2026-12-10-0019-k3b)
+**Was gebaut wird:** `tools/karte3/bau_schicht.js` (nach der Growhaus-Schicht, vor der Menü-Schicht; Kern als letztes System `bauen`), Haken `__bauZeichne` im Motor (eigener Puffer, Grauraum-Farbe wie `laden_theke_schicht.js`), `welt3.py` MH-M K3b (D.bau, Sprungpunkte, Kern und Schicht nur mit `MH_M=1`), `aktionen_schicht.js` MH-M K3b (Auswahl), `menue.js`/`menue_schicht.js` MH-M K3b (Zustand in der Seite). Wahlen W-K3b-1…6 (`wahlen-m.md`).
+**Was nicht:** keine Bilder, keine Kollision der Kästen, kein Stellplatz-Nutzen für Autos (M3/M4), keine Crew, kein Klauen auf Baustellen, keine weiteren Grundstücke, `fahren.js` und `welt_motor.html` nur über den Haken in `welt3.py`.
+
+### Verbindungsplan
+| Womit | Wie | Was nie passieren darf |
+|---|---|---|
+| Welt der Aktionsschicht (`__aktionen().T`) | `T.Bau`, `melde_an('bauen','folgen')` nach `growhaus` | zweiter Kern, andere Reihenfolge als in Node |
+| Motor (`gl`, `puffer`, `P_FARBE`, `rufe`) | `__bauZeichne(setz, kr)` vor dem Wagen-Durchgang | Puffer jedes Bild neu (nur bei Änderung von Stand/Stufe/Höhe) |
+| Menü L (`VAR`) | Katalog/Mengen aus dem Kern | Auswahl, die der Kern ablehnt |
+| Seitenbuch (`menue.js`) | `bau` in der Seite, beim Laden zurück | Seite ohne Bau übernimmt alten Zustand |
+| Sprung (`window.sprung`) | Zugaben über `zustand_schreibe` bzw. `G.schoepfe` (entwickler) | Zugaben an der Prüfung des Kerns vorbei |
+
+### Was unbemerkt falsch sein kann, und womit gemessen (Welttest `test/k3-bauen-welt.cjs`, vor dem Bau; Ausgangswert 0 von 8)
+- Kästen fehlen, stehen auf falschen Plätzen oder auf dem, was die Karte schon trägt → BW2 vergleicht die gezeichneten Kästen mit dem Kern und `bauplaetze.json` (Mitte, Boden, B4/B5).
+- Auswahl weicht vom Kern ab → BW1 (Katalog), BW3 (Mengen bis Platz auf dem Hof).
+- Zeit: Lieferung früher/nie, Amt-Besuch trotz Schmieren → BW5 schläft über die Fristen.
+- Seite verliert den Bau → BW6 mit Neuladen; Seite ohne Bau → frisch.
+Gegenproben `?bauGegenprobe=`: letztes, varianten, tafel, zeichnen, stufe, menge, seite, laden.
+
+### Quellen (K3b)
+- `docs/plan/bausystem.md` Entwurf 2 – ganz gelesen 10.12., 00:2x („Sichtbarer Baufortschritt: Ja, in Stufen; wenige Zwischenbilder reichen erstmal“; Speichern: Zustand je Bauplatz).
+- `docs/plan/mehrspieler.md` Fassung 2 – ganz gelesen 10.12. (Regel 8: Speichern und Übertragen dieselbe Sache → Zustand des Kerns in der Seite).
+- `docs/plan/strang-lauf.md`, `docs/plan/pruefer-vorlage.md` – ganz gelesen 10.12.
+- Vorlagen: `growhaus_schicht.js`, `basis_schicht.js`, `laden_theke_schicht.js` (Zeichnen mit eigenem Puffer), `test/k3-growhaus-welt.cjs` – Stand 10.12.
+
+### Annahmen (K3b, vor dem Bau geprüft 10.12., 00:2x)
+- Alle 7 Bauplätze haben 4 Eckpunkte und eine Bodenhöhe `h` (3,54–3,68 m) – geprüft in `bauplaetze.json`.
+- `K3.wuerfel` liegt in der Seite (fundament.js exportiert ihn; `npc_probe.js` nutzt ihn) – geprüft.
+- Die Zeichenstelle `if(autoV.length){if(!autoB)autoB=puffer(` kommt genau einmal vor (H1 und Licht stellen nur davor) – im Bau geprüft (`assert`).
+- Baumarkt L001 auf werktags 7–18, Amt L038 7–18:30 (`wirtschaft.json`) → der Welttest beginnt um 9 Uhr und erledigt beide vor dem Schlafen – geprüft.

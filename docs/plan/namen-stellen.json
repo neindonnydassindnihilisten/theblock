@@ -210,6 +210,30 @@
    "anzahl": 8,
    "strang": "M",
    "paket": "K3a"
+  },
+  {
+   "datei": "tools/karte3/bau_schicht.js",
+   "wo": "MH-M K3b: Tafel am Bauplatz/Hof ([frei], [Baugrube], [Rohbau], [Baustoff auf dem Hof], [unterwegs], [im Transporter], [getragen], [Brief vom Amt], [Besuch], [geschmiert bis], [Bau-Handlungen], [Hof])",
+   "art": "Text",
+   "anzahl": 12,
+   "strang": "M",
+   "paket": "K3b"
+  },
+  {
+   "datei": "tools/karte3/bau_schicht.js",
+   "wo": "MH-M K3b: Meldungen ([Fertig gebaut], [Brief vom Amt …], [Amt: Strafe], [Amt: Abriss …], [Amt: Besuch abgewendet], [Lieferung …]) und Sprungpunkt-Hinweise ([Test] …)",
+   "art": "Text",
+   "anzahl": 9,
+   "strang": "M",
+   "paket": "K3b"
+  },
+  {
+   "datei": "tools/karte3/aktionen_schicht.js",
+   "wo": "MH-M K3b: Auswahl im Menü L ([Baustoff], (bis voll), (voll))",
+   "art": "Text",
+   "anzahl": 3,
+   "strang": "M",
+   "paket": "K3b"
   }
  ]
 }

@@ -2298,6 +2298,38 @@ if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1' and D.get('i
     _k0 = next((i for i, o in enumerate(D['orte']) if o['n'].startswith('Test: Kesselhaus – ')), 1)
     for _i, _o in enumerate(_gn): D['orte'].insert(_k0 + _i, _o)
 # MH-M K2b Ende
+# MH-M K3b Anfang (Strang M, Auftrag 2026-12-10-0019-k3b, Bauzettel docs/plan/bauzettel-bauen-mh.md Abschnitt 8): Bauplätze als D['bau'] (Daten-Ergänzung art/karte3/bauplaetze.json, keine
+# Kartenänderung) und Sprungpunkte „Test: Bauen – …“ am Bauplatz B1 und vor den Türen von Baumarkt und Amt (D['k3w']['laeden']); was der Sprung mitbringt, legt bau_schicht.js dazu
+if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1' and D.get('k3w') and os.path.exists('art/karte3/bauplaetze.json'):
+    D['bau'] = json.load(open('art/karte3/bauplaetze.json'))
+    _BS = ('Bausystem am Grundstück des Kesselhauses (Paket K3; Entscheidungen 12.11., 1:17 und 2:23, bausystem.md; geplant-nicht-im-plan.md 18–20). Sieben feste Bauplätze im Hof und Garten, '
+           'acht Bauteile in 2–3 Stufen (Stellplatz → Carport → Garage, Werkstatt, Lager, Anbau, Einfriedung, Zwinger, Sitzplatz, Sportecke). Baustoff im Baumarkt kaufen und liefern lassen (+25 DM, '
+           'kommt nach einem Spieltag), selbst im Transporter holen oder nachts klauen; bauen selbst: anfangen (Baustoff wird verbraucht, Baugrube), am Bau arbeiten (je 2 Spielstunden; Rohbau, fertig). '
+           'Schwarzbau: manchmal kommt ein Brief vom Amt, zwei Tage später der Besuch (500 DM Strafe oder Abriss) – außer man hat beim Amt geschmiert (300 DM, 30 Tage). Alles über Taste L (Menü der Handlungen). ')
+    _BF = 'Baustellen und Stufen sind graue/farbige Kästen (Platzhalter, keine Bilder); Namen der Bauteile sind Platzhalter ([Carport] …); die Nutzen (Stellplätze, Werkstatt, Lager …) wirken erst mit M3/M4; keine Crew, die baut; kein Klauen auf Baustellen in der Stadt (Frage).'
+    _B1 = next(b for b in D['bau']['bauplaetze'] if b['id'] == 'B1')
+    # Standort 1 m vor dem Rand des Bauplatzes auf der Seite des Hofs (Rand-Abstand des Kerns 2 m, W-K3-11): vom Mittelpunkt Richtung Hof, bis außerhalb des Umrisses, dann 1 m weiter
+    def _innen(px, py, P):
+        c = False
+        for i in range(len(P)):
+            (x1, y1), (x2, y2) = P[i], P[i - 1]
+            if (y1 > py) != (y2 > py) and px < (x2 - x1) * (py - y1) / (y2 - y1) + x1: c = not c
+        return c
+    _hx, _hy = D['bau']['grundstueck']['hof']; _dl = math.hypot(_hx - _B1['x'], _hy - _B1['y']); _ux, _uy = (_hx - _B1['x']) / _dl, (_hy - _B1['y']) / _dl
+    _s = 0.0
+    while _innen(_B1['x'] + _ux * _s, _B1['y'] + _uy * _s, _B1['p']): _s += 0.05
+    _s += 1.0
+    _bn = [dict(n='Test: Bauen – Bauplatz (anfangen und arbeiten)', x=round(_B1['x'] + _ux * _s, 2), z=round(_B1['y'] + _uy * _s, 2), blick=round(math.atan2(-_ux, _uy), 2), fest=1, neu=1, k='Neu zum Testen',
+                soll=_BS + 'Hier: am Bauplatz B1 neben dem Stellplatz (rechts oben eine Tafel mit Platz, Katalog und Baustoff). Der Sprung legt 60 Baustoff auf den Hof. L → „Bau anfangen“ → Bauteil wählen, dann „Am Bau arbeiten“ bis fertig: Baugrube (dunkel), Rohbau (grau), fertig (Farbe des Bauteils).', fehlt=_BF)]
+    for _art, _n, _z in (('baumarkt', 'Test: Bauen – Baustoff im Baumarkt', 'Hier: vor dem Baumarkt (abends und sonntags zu). Der Sprung gibt 300 DM. L → „Baustoff kaufen und liefern lassen“ → Menge; die Lieferung liegt einen Spieltag später auf dem Hof (am Bett schlafen spult vor). Mit einem Transporter: „in den Transporter laden“, am Hof abladen. Ist der Baumarkt zu: „Baustoff klauen“.'),
+                         ('amt', 'Test: Bauen – Amt (Brief und Schmieren)', 'Hier: vor dem Amt. Der Sprung gibt 400 DM und einen Brief vom Amt (Besuch in zwei Tagen). L → „Jemanden beim Amt schmieren“ (300 DM) – dann wird der Besuch abgewendet; ohne Schmieren: 500 DM Strafe oder Abriss der jüngsten Stufe.')):
+        _L = next((l for l in D['k3w']['laeden'] if l['art'] == _art), None)
+        if _L:
+            _t = _L.get('tuer') or [_L['x'], _L['y']]
+            _bn.append(dict(n=_n, x=round(_t[0], 2), z=round(_t[1], 2), blick=round(math.atan2(_L['x'] - _t[0], -(_L['y'] - _t[1])), 2), fest=1, neu=1, k='Neu zum Testen', soll=_BS + _z, fehlt=_BF))
+    _k0 = next((i for i, o in enumerate(D['orte']) if o['n'].startswith('Test: Growhaus – ') or o['n'].startswith('Test: Kesselhaus – ')), 1)
+    for _i, _o in enumerate(_bn): D['orte'].insert(_k0 + _i, _o)
+# MH-M K3b Ende
 # MH-M Abend Anfang (Strang M, Auftrag 2026-12-09-1718-abend, strang-lauf.md Punkt 10: „Neu zum Testen“ zeigt nur die neuen Stellen der Stränge M/H und des Lichts):
 # die Sprungpunkte der Spielfassung vom 03.12. („Test: Spiel – …“) rücken in eine eigene Gruppe. Nur mit SPIEL=1 und MH_M=1; Lage, Reihenfolge und Inhalt bleiben gleich.
 if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
@@ -2573,6 +2605,16 @@ if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
     _k = html.rindex('</script></body></html>')
     html = html[:_k] + '</script><script>' + open('src/k3/growhaus.js').read() + '\n;' + open('tools/karte3/growhaus_schicht.js').read() + html[_k:]
 # MH-M K2b Ende
+# MH-M K3b Anfang: Bau-Kern und -Schicht direkt nach dem Growhaus und vor der Menü-Schicht (die Menü-Schicht ruft __bau beim Speichern und Laden); Zeichen-Haken für die Kästen auf den Bauplätzen
+if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1' and D.get('bau'):
+    _pk = subprocess.run([sys.executable, 'tools/pruef_kommentar.py', 'tools/karte3/bau_schicht.js', 'src/k3/bauen.js'], capture_output=True, text=True)
+    assert _pk.returncode == 0, 'K3b: Code im Zeilenkommentar (F86): ' + _pk.stdout
+    _alt = "if(autoV.length){if(!autoB)autoB=puffer("
+    assert html.count(_alt) == 1, 'K3b: Stelle im Motor nicht genau einmal gefunden'
+    html = html.replace(_alt, "if(window.__bauZeichne)rufe+=__bauZeichne(setz,kr);" + _alt)
+    _k = html.rindex('</script></body></html>')
+    html = html[:_k] + '</script><script>' + open('src/k3/bauen.js').read() + '\n;' + open('tools/karte3/bau_schicht.js').read() + html[_k:]
+# MH-M K3b Ende
 # MH-M U1b Anfang: Betragszeile (tools/karte3/betrag_schicht.js) direkt vor spiel.js – so steht ihr Mauswächter vor der Kampfprobe (LM17)
 if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
     _pk = subprocess.run([sys.executable, 'tools/pruef_kommentar.py', 'tools/karte3/betrag_schicht.js', 'tools/karte3/aktionen_schicht.js'], capture_output=True, text=True)

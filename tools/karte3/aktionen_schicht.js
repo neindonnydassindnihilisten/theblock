@@ -11,6 +11,7 @@
   const GEGEN = new URLSearchParams(location.search).get('aktionenGegenprobe') || '';
   const GEGEN_BA = new URLSearchParams(location.search).get('basisGegenprobe') || '';   // MH-M K1b: nur für test/k3-basis-welt.cjs
   const GEGEN_GH = new URLSearchParams(location.search).get('growhausGegenprobe') || '';   // MH-M K2b: nur für test/k3-growhaus-welt.cjs
+  const GEGEN_BAU = new URLSearchParams(location.search).get('bauGegenprobe') || '';   // MH-M K3b: nur für test/k3-bauen-welt.cjs
   const teil = n => { const f = window['__' + n]; return typeof f === 'function' ? f() : null; };
   const W = k.W, A_ = teil('ausbauA') || {}, a = (n, f) => (A_[n] ? A_[n][f] : null);
   const ge = teil('geld'), wi = teil('wirtschaft'), be = teil('betriebe'), lw = teil('lieferwagen'), nn = teil('npc'), n2 = teil('npc2'), pz = teil('polizei'), p2 = teil('polizei2'),
@@ -85,6 +86,13 @@
       return [...new Set(L)].filter(n => n >= 1 && (n <= frei || GEGEN_GH === 'wasser')).map(   /* zweiter Prüfer K2b, Befund 1: volle Flaschen = keine Auswahl */n => ({ t: n + ' × [Flasche] ' + dm(n * T.Gh.R.wasser_pf) + (n === frei ? ' (bis voll)' : ''), arg: n })); },
     gh_samen_kaufen: () => (T.Gh ? Object.keys(T.Gh.S).flatMap(s => [1, 5].map(n => ({ t: n + ' × ' + T.Gh.S[s].name + ' ' + dm(n * T.Gh.R.samen_pf), arg: { sorte: s, n } }))) : []),
     /* MH-M K2b Ende */
+    /* MH-M K3b Anfang (Auftrag 2026-12-10-0019-k3b, Bauzettel bauzettel-bauen-mh.md Abschnitt 8): Auswahl am Bauplatz und im Baumarkt – Bauteile aus dem Katalog des Kerns, Mengen an den Grenzen des Kerns (W-K3b-3) */
+    bau_anfangen: () => { const z = ziel('bau_anfangen'); return T.Bau && z != null && GEGEN_BAU !== 'varianten' ? T.Bau.katalog(z).map(k => ({ t: k.name + ' (' + k.mat + ' [Baustoff], ' + k.h + ' h)', arg: k.bauteil })) : []; },
+    bau_bestellen: () => { if (!T.Bau) return []; const B = T.Bau, frei = B.R.hof_max - B.material - B.lieferungen.reduce((x, l) => x + l.n, 0) + (GEGEN_BAU === 'menge' ? 10 : 0);
+      return [...new Set([10, 20, 50, frei].map(n => Math.min(n, frei)))].filter(n => n >= 1).map(n => ({ t: n + ' × [Baustoff] ' + dm(n * B.R.mat_pf + B.R.liefer_pf) + (n === frei ? ' (bis voll)' : ''), arg: n })); },
+    bau_abholen: () => { if (!T.Bau) return []; const B = T.Bau, frei = B.R.ladung_max - (B.ladung ? B.ladung.n : 0);
+      return [...new Set([10, 20, frei].map(n => Math.min(n, frei)))].filter(n => n >= 1).map(n => ({ t: n + ' × [Baustoff] ' + dm(n * B.R.mat_pf) + (n === frei ? ' (voll)' : ''), arg: n })); },
+    /* MH-M K3b Ende */
   };
   // MH-M U1b Anfang (Strang M, Auftrag 2026-12-09-1019-u1b, Bauzettel docs/plan/bauzettel-betrag-mh.md; Wunsch 09.12., 09:41: „simples Menü zum anpassen wäre gut“)
   // Die sechs Geld-Handlungen haben statt fester Beträge EINE Variante „Betrag wählen …“ mit Grenzen; die Betragszeile zeichnet betrag_schicht.js im Menü L.

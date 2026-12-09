@@ -1,9 +1,9 @@
 {
  "status": "läuft",
  "start": "2026-12-10 00:18",
- "herzschlag": "2026-12-10 00:23",
+ "herzschlag": "2026-12-10 00:39",
  "strang": "M",
  "auftrag": "2026-12-10-0019-k3b",
- "paket": "K3b Bausystem in der Welt (in Arbeit)",
+ "paket": "K3b Bausystem in der Welt (Schicht steht, Welttest 7/8)",
  "notiz": "Eigene Sperre seit 09.12., 01:30 (gleichzeitig bauen) · Hinweis Lauf H (2026-12-09 01:36): M0 macht der H-Lauf seit 00:48 (Auftrag 2026-12-09-0048-m0); steht M0 noch nicht in erledigt_m, nicht doppelt anfangen – mit M1 beginnen."
 }

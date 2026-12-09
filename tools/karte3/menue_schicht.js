@@ -28,6 +28,9 @@
   // MH-M K2b: Growhaus (growhaus_schicht.js vor dieser Schicht)
   const GGEGEN = new URLSearchParams(location.search).get('growhausGegenprobe') || '';
   const ghK = () => (window.__growhaus ? window.__growhaus() : null), ghZ = () => { const G = ghK(); return G && GGEGEN !== 'seite' ? G.zustand_lies() : undefined; };
+  // MH-M K3b: Bausystem (bau_schicht.js vor dieser Schicht)
+  const BAUGEGEN = new URLSearchParams(location.search).get('bauGegenprobe') || '';
+  const bauK = () => (window.__bau ? window.__bau() : null), bauZ = () => { const B = bauK(); return B && BAUGEGEN !== 'seite' ? B.zustand_lies() : undefined; };
   const basisNeu = () => { if (window.__basisNeu) window.__basisNeu(); else window.__basisNeuWunsch = true; };
   // frisch wie der Spielstand es sieht (Runde 0 und kein Besitz; zweiter Prüfer U1, Befund 5)
   const frisch = () => (Sp && typeof Sp._frisch === 'function' ? Sp._frisch() : (W.runde || 0) === 0);
@@ -60,7 +63,7 @@
     const r = M3.seite_neu(buch, stand, { echt: jetzt(), bar_pf: bar ? bar.s + bar.w : null, ruf: stand.teile && stand.teile.aufstieg ? stand.teile.aufstieg.ruf : null,
       wohnung: (stand.teile && stand.teile.immobilien && stand.teile.immobilien.wohnungen.map(w => w.id).join(', ')) || null, entw: !!(o && o.entwickler),
       stat: St && stT() && GEGEN !== 'stat_seite' ? St.grundstock(stT(), statBasis) : undefined,
-      ba: baZ(), gh: ghZ() });   /* MH-M K2b: Zustand des Growhauses in die Seite */   // MH-M U3c: Grundstock der Taten in die Seite; MH-M K1b: Zustand der Basis in die Seite   // MH-M U3c: Grundstock der Taten in die Seite
+      ba: baZ(), gh: ghZ(), bau: bauZ() });   /* MH-M K3b: Zustand des Bausystems in die Seite */   /* MH-M K2b: Zustand des Growhauses in die Seite */   // MH-M U3c: Grundstock der Taten in die Seite; MH-M K1b: Zustand der Basis in die Seite   // MH-M U3c: Grundstock der Taten in die Seite
     if (!buchSchreiben(r.buch)) { if (m.zustand === 'spiel') fuehre(m.zurueck()); else zeichne(); return; }
     m.zeige_seite(r.nr); oeffne();
   }
@@ -79,6 +82,10 @@
     const origG = Sp.lade.bind(Sp);
     Sp.lade = S => { const r = origG(S); const Gh = ghK(); if (r && r.ok && S && Gh) { const se = buch.seiten.filter(q => q.t === S.t && q.ort && S.ort && q.ort.x === S.ort.x && q.ort.y === S.ort.y).pop();
       const z = se && se.gh && GGEGEN !== 'laden' ? Gh.zustand_schreibe(se.gh) : null; if ((!z || !z.ok) && window.__growhausSchicht) Gh.zustand_schreibe(window.__growhausSchicht.neu()); } return r; };
+    // MH-M K3b: ebenso das Bausystem – aus der Seite, sonst frisch (nur die Belegung der Karte)
+    const origBau = Sp.lade.bind(Sp);
+    Sp.lade = S => { const r = origBau(S); const Bk = bauK(); if (r && r.ok && S && Bk) { const se = buch.seiten.filter(q => q.t === S.t && q.ort && S.ort && q.ort.x === S.ort.x && q.ort.y === S.ort.y).pop();
+      const z = se && se.bau && BAUGEGEN !== 'laden' ? Bk.zustand_schreibe(se.bau) : null; if ((!z || !z.ok) && window.__bauSchicht) Bk.zustand_schreibe(window.__bauSchicht.neu()); } return r; };
   }
   // MH-M K1b Ende
   if (Sp && typeof Sp.speichere === 'function') {

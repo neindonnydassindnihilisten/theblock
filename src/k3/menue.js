@@ -96,6 +96,7 @@
     if (meta.stat && typeof meta.stat === 'object') b.seiten[b.seiten.length - 1].stat = kopie(meta.stat);   // MH-M U3c: Grundstock der Taten (statistik.js) reist in der Seite
     if (meta.ba && typeof meta.ba === 'object') b.seiten[b.seiten.length - 1].ba = kopie(meta.ba);   // MH-M K1b: Zustand der Basis (basis.js) reist in der Seite (W-K1b-5)
     if (meta.gh && typeof meta.gh === 'object') b.seiten[b.seiten.length - 1].gh = kopie(meta.gh);   // MH-M K2b: Zustand des Growhauses (growhaus.js) reist in der Seite (W-K2b-3)
+    if (meta.bau && typeof meta.bau === 'object') b.seiten[b.seiten.length - 1].bau = kopie(meta.bau);   // MH-M K3b: Zustand des Bausystems (bauen.js) reist in der Seite (W-K3b-4)
     b.staende[nr] = kopie(stand);
     const abgefallen = [], volle = Object.keys(b.staende).map(Number).sort((x, y) => x - y);
     while (volle.length > Math.max(0, voll_max)) { const a = volle.shift(); delete b.staende[a]; abgefallen.push(a); }
