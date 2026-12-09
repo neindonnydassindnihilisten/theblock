@@ -1,9 +1,9 @@
 {
- "status": "läuft",
+ "status": "frei",
  "start": "2026-12-09 22:18",
- "herzschlag": "2026-12-09 22:38",
+ "herzschlag": "2026-12-09 23:12",
  "strang": "M",
  "auftrag": "2026-12-09-2217-k2b",
- "paket": "K2b: Welttest 8/8 nach zweitem Prüfer, Gegenproben laufen",
+ "paket": "K2 fertig (K2b Growhaus in der Welt, Hauptfassung 8c4567670ae6 AKTUELL); nächstes K3",
  "notiz": "Eigene Sperre seit 09.12., 01:30 (gleichzeitig bauen) · Hinweis Lauf H (2026-12-09 01:36): M0 macht der H-Lauf seit 00:48 (Auftrag 2026-12-09-0048-m0); steht M0 noch nicht in erledigt_m, nicht doppelt anfangen – mit M1 beginnen."
 }

@@ -41921,7 +41921,7 @@
     {
      "nr": 1,
      "text": "Welttest zuerst: test/k3-growhaus-welt.cjs mit Ausgangswert auf der Hauptfassung vor K2b und Gegenproben",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
@@ -41942,7 +41942,7 @@
     {
      "nr": 2,
      "text": "Growhaus in der Hauptfassung: Welttest grün, Ladetest grün",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
@@ -41956,7 +41956,7 @@
     {
      "nr": 3,
      "text": "Kurzstand, Wahlen, Lehren, Sperre frei",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
@@ -41967,7 +41967,27 @@
       }
      ]
     }
-   ]
+   ],
+   "pruefer_vorab": "Zweiter Prüfer K2b (Unteragent, 09.12., 22:4x): 16 Befunde – Wasser bei vollen Flaschen angeboten; Sprung Ernte bei vollem Platz; Tafel unter dem Ladeblatt; Gegenprobe Tafel zahnlos; Gegenproben-Beleg fehlte; GW6 ohne Uhr/feucht_bis; keine Gegenprobe Laden; fehlende Fälle; Soll Wasser aus der Schicht; Abnahme-Muster passt auf rot; A11 #laden beim Start; Seite über Zeit/Ort statt Nummer; toter Code; Texte Wasser; Baumarkt-Uhr; rohe Kennungen. Behoben 1–10, 13, 14, 16; offen 11, 12, 15 (Kurzstand).",
+   "vorab": {
+    "f1": "D.innen Kesselhaus (lager_1…6, Ebene 0), D.k3w.laeden (baumarkt L001 mit Tür; Wasserläden aus Gh.R.wasser_arten), Seitenbuch localStorage theblock-menue-seiten – gemessen im Welttest.",
+    "f2": "Annahmen: Basis hängt vor dem Growhaus (Ba.stelle für den Platz) – GW0; der Kern wird im Schritt der Seite gerechnet – GW4; L001 um 9 Uhr am Tag 0 offen – im Lauf gemessen (offen true).",
+    "f3": "Ursache statt Stelle: die Lücke war, dass K2a nur in Node hing; jetzt dieselbe Reihenfolge wie gesamt_c.js. Gleicher Grund wie AW7 (K1).",
+    "f4": "test/k3-growhaus-welt.cjs vor dem Bau, Ausgangswert 0 von 8 auf 883985d24dec; 7 Gegenproben.",
+    "f5": "Bild art/karte3/growhaus-welt.jpg (Tafel am Lagerplatz); vorher gab es nichts zu sehen. Der Projektinhaber sieht es in der AKTUELL-Datei.",
+    "f6": "Kleinster Schritt: Sprungpunkte „Test: Growhaus – …“; nicht angefasst: Kern growhaus.js, Motor, fahren.js, Karte."
+   },
+   "gelesen_hinweis": "Gelesen in diesem Lauf: strang-lauf.md und pruefer-vorlage.md ganz; mechaniken-plan.md Abschnitte 1, 1b, 4 (Zeile K2), 4a, 4b, 5; Bauzettel, Kurzstand, Lehren, Wahlen. Die übrigen Docs der Leseliste wurden im Lauf K2a ganz gelesen (Quellen-Check bestanden, nicht neu bestätigt).",
+   "gelesen": {
+    "docs/plan/strang-lauf.md": {
+     "zitat": "Jeder Strang baut seine Proben als eigene Datei (`dist/probe-m.html`, `dist/probe-h.html`, nicht committen über 50 MB)",
+     "regel": "Hauptfassung nur mit fertigen Paketen, nach frischem fetch, Ladetest grün; Bau außerhalb des Repos, AKTUELL nur umbenennen."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "Zweiter Prüfer als Unteragent; Befunde beheben oder vorlegen; Antwort ins Feld pruefer_vorab."
+    }
+   }
   }
  ]
 }

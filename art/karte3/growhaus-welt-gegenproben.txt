@@ -1,0 +1,16 @@
+=== Gegenproben test/k3-growhaus-welt.cjs auf /tmp/neu-m/haupt.html (sha1 8c4567670ae6), 09.12.2026 22:56 ===
+ERGEBNIS: 7 von 8 Prüfungen grün (Gegenprobe letztes)
+GEGENPROBE letztes: GW0 rot – wie erwartet
+ERGEBNIS: 7 von 8 Prüfungen grün (Gegenprobe varianten)
+GEGENPROBE varianten: GW1 rot – wie erwartet
+ERGEBNIS: 7 von 8 Prüfungen grün (Gegenprobe tafel)
+GEGENPROBE tafel: GW2 rot – wie erwartet
+ERGEBNIS: 7 von 8 Prüfungen grün (Gegenprobe wasser)
+GEGENPROBE wasser: GW3 rot – wie erwartet
+ERGEBNIS: 6 von 8 Prüfungen grün (Gegenprobe schritt)
+GEGENPROBE schritt: GW4 rot – wie erwartet
+ERGEBNIS: 7 von 8 Prüfungen grün (Gegenprobe seite)
+GEGENPROBE seite: GW6 rot – wie erwartet
+ERGEBNIS: 7 von 8 Prüfungen grün (Gegenprobe laden)
+GEGENPROBE laden: GW6 rot – wie erwartet
+FERTIG
