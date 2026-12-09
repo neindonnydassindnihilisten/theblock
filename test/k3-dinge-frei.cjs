@@ -9,9 +9,10 @@
 //   D3 kein Ding steckt in einem Hauskörper
 //   D4 kein Ding auf der Fahrbahn
 //   D5 auf dem Gehweg bleiben neben dem Ding mindestens 1,2 m frei (zur Fahrbahn oder zur Fassade)
+//   D6 Dinge verschiedener Häuser mehr als 1,5 m auseinander (Griffweite; unten)
 // Maße der Dinge wie gezeichnet (ausbau_a_probe.js A8a; Motor kasten(): L entlang (sin r, −cos r), B quer): Tonne 0,35 × 0,35, Container 0,9 × 0,6,
 // Sperrmüll 0,35 × 0,35 an `sp` der Tonne (sonst wie bisher 0,9 m in x neben der Tonne), Geldautomat = Platz der Figur 0,5 × 0,5 (der Automat selbst ist unsichtbar, die Handlung steht dort).
-// Aufruf: node test/k3-dinge-frei.cjs [--fund <datei>] [--geld <datei>] [--gegenprobe tuer|wand|fahrbahn|gehweg|fenster] [--beispiele n]
+// Aufruf: node test/k3-dinge-frei.cjs [--fund <datei>] [--geld <datei>] [--gegenprobe tuer|wand|fahrbahn|gehweg|fenster|nachbar] [--beispiele n]
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
@@ -58,6 +59,9 @@ for (const H of S.haeuser) {
 // Ladentür-Punkte der Karte (auch die 27 mit eigenem Türbild ohne Achse L)
 for (const t of S.tueren) { const q = [t[0], t[1]]; let best = null; for (const k of nahe(KOERPER, q[0], q[1], 3)) { const [i, d] = naechsteWand(k.P, q); if (!best || d < best[1]) best = [k, d, i]; } if (best && best[1] < 1.0) zone(q, wandVon(best[0].P, best[2]), R.tuer_b, R.tuer_rand, R.tuer_tief, 'tuer', 'Ladentür ' + t[2]); }
 
+// Türpunkte der Körper aus haeuser.json (Gehwegnetz und Daten lesen sie), auch wo das Soll keine Achse hat
+for (const k of lies('art/karte3/stadt-haeuser/haeuser.json').koerper) { if (!k.tuer) continue; const q = k.tuer; let best = null; for (const kk of nahe(KOERPER, q[0], q[1], 3)) { const [i, d] = naechsteWand(kk.P, q); if (!best || d < best[1]) best = [kk, d, i]; } if (best && best[1] < 1.0) zone(q, wandVon(best[0].P, best[2]), R.tuer_b, R.tuer_rand, R.tuer_tief, 'tuer', 'Türpunkt ' + k.haus); }
+
 // ---------- Fahrbahnen ----------
 const STR = raster(); let nSeg = 0;
 for (const s of K.strassen) { if (s.kl === 'weg' || s.kl === 'fuss') continue; const w = +s.w / 2, sw = +s.sw; for (let i = 0; i + 1 < s.p.length; i++) { const a = s.p[i], b = s.p[i + 1]; nSeg++;
@@ -76,6 +80,7 @@ if (GP) { const d = DINGE.find(q => q.art === 'container') || DINGE[0];
   else if (GP === 'wand') { const P = S.haeuser.find(h => h.p && h.p.length >= 4 && Math.abs(flaeche(h.p)) > 200).p; let cx = 0, cy = 0; P.forEach(p => { cx += p[0]; cy += p[1]; }); d.x = cx / P.length; d.y = cy / P.length; }
   else if (GP === 'fahrbahn' || GP === 'gehweg') { const s = K.strassen.find(q => GP === 'fahrbahn' ? q.kl === 'haupt' : q.kl === 'wohn'), a = s.p[0], b = s.p[1], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = [-(b[1] - a[1]) / L, (b[0] - a[0]) / L], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], o = GP === 'fahrbahn' ? 0.5 : +s.w / 2 + +s.sw / 2;   // gehweg: mitten auf einen 2,5-m-Gehweg (je Seite rund 1 m frei)
     d.x = m[0] + n[0] * o; d.y = m[1] + n[1] * o; }
+  else if (GP === 'nachbar') { const t = DINGE.find(q => q.art === 'tonne'); d.x = t.x + 1.0; d.y = t.y; }   // D6: Container 1 m neben eine fremde Tonne
   else { console.error('unbekannte Gegenprobe', GP); process.exit(2); }
   console.log('Gegenprobe', GP, ':', d.id, 'nach', d.x.toFixed(2), d.y.toFixed(2)); }
 
@@ -94,13 +99,18 @@ for (const d of DINGE) {
   if (fb) fehl('D4', 'auf der Fahrbahn ' + fb);
   else if (aufGehweg && frei < R.gehweg_frei - 0.01) fehl('D5', 'Gehweg nur ' + frei.toFixed(2) + ' m frei');
 }
+// D6 (seit dem Lauf der Fundsachen-Prüfung, 09.12.): Dinge verschiedener Häuser stehen Mitte zu Mitte weiter als die Griffweite 1,5 m (fund.js wuehl_m) auseinander –
+// sonst greift die Figur das Ding des Nachbarn; Tonne und ihr eigener Sperrmüll dürfen nah beieinander stehen (gleiche Gruppe). Geldautomaten zählen nicht (andere Handlung).
+ROT.D6 = []; { const M = raster(), gr = d => d.art === 'tonne' ? 'T' + d.id.slice(1) : d.art === 'sperrmuell' ? 'T' + d.id.slice(1) : d.id;
+  const gd = DINGE.filter(d => d.art !== 'automat'); for (const d of gd) leg(M, [[d.x, d.y]], d);
+  for (const d of gd) for (const o of nahe(M, d.x, d.y, 1.5)) if (o !== d && gr(o) !== gr(d) && Math.hypot(o.x - d.x, o.y - d.y) <= 1.5 && d.id < o.id) { ROT.D6.push(d.id + ' und ' + o.id + ' ' + Math.hypot(o.x - d.x, o.y - d.y).toFixed(2) + ' m'); je[d.art].D6 = (je[d.art].D6 || 0) + 1; } }
 const aus = [];
 aus.push('Prüfung H1d Dinge frei von Türen – ' + new Date().toISOString() + (GP ? ' – GEGENPROBE ' + GP : ''));
 aus.push('Daten: ' + arg('--fund', 'art/karte3/fund-daten.json') + ', ' + arg('--geld', 'art/karte3/geld-orte.json') + '; Soll ' + nKoerper + ' Körper, ' + nTuer + ' Türzonen, ' + nFenster + ' Fensterzonen bis zum Boden; ' + nSeg + ' Fahrbahnstücke');
 aus.push('Dinge: ' + Object.entries(je).map(([a, v]) => a + ' ' + v.n).join(', '));
 aus.push('je Art (D1 D2 D3 D4 D5): ' + Object.entries(je).map(([a, v]) => a + ' ' + [v.D1, v.D2, v.D3, v.D4, v.D5].join('/')).join(' · '));
 let rot = 0;
-for (const r of ['D1', 'D2', 'D3', 'D4', 'D5']) { const n = ROT[r].length; if (n) rot++; aus.push(r + ' ' + (n ? 'ROT ' + n : 'grün') + (n ? ' – z. B. ' + ROT[r].slice(0, NB).join('; ') : '')); }
-aus.push(rot ? 'NICHT GRÜN (' + rot + ' von 5 Regeln rot)' : 'ALLES GRÜN');
+for (const r of ['D1', 'D2', 'D3', 'D4', 'D5', 'D6']) { const n = ROT[r].length; if (n) rot++; aus.push(r + ' ' + (n ? 'ROT ' + n : 'grün') + (n ? ' – z. B. ' + ROT[r].slice(0, NB).join('; ') : '')); }
+aus.push(rot ? 'NICHT GRÜN (' + rot + ' von 6 Regeln rot)' : 'ALLES GRÜN');
 console.log(aus.join('\n'));
 process.exit(rot ? 1 : 0);

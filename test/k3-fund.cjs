@@ -87,7 +87,10 @@ const ankauf = w => Math.floor(w * SOLL.ankauf / SOLL.ankauf_rund_pf) * SOLL.ank
   if (con.length !== WD.laeden.filter(l => SOLL.container_arten.includes(l.art)).length) f.push('Container ' + con.length + ' statt ' + WD.laeden.filter(l => SOLL.container_arten.includes(l.art)).length);
   if (con.some(c => c.s !== 'einfach')) f.push('Container mit Schicht eines Hauses');
   if (new Set(D0.map(d => d.id)).size !== D0.length) f.push('Dinge mit gleicher Kennung');
-  { let ab = 0; for (const t of ton) { const i = GW.tueren[t.haus], p = i == null ? null : GW.punkte[i]; if (!p || Math.hypot(p[0] - t.x, p[1] - t.y) > 0.11) ab++; } if (ab) f.push(ab + ' Tonnen nicht an einer Haustür'); }
+  // Paket H1d (Lauf H 10, 09.12.2026, Auftrag 2026-12-09-1348-h1d, Okay „Okay, H1d vor H2a Rest“): die Tonne steht nicht mehr IN der Haustür, sondern daneben an der Wand
+  // (Regeln D1–D6 in test/k3-dinge-frei.cjs). Hier: t.tuer ist die Haustür des Hauses (wie vorher x/y), die Tonne höchstens 35 m davon (Hofseite bei schmalem Gehweg) und nicht auf dem Türpunkt.
+  { let ab = 0, weit = 0, drauf = 0; for (const t of FD.tonnen) { const i = GW.tueren[t.haus], p = i == null ? null : GW.punkte[i]; const q = t.tuer || [t.x, t.y]; if (!p || Math.hypot(p[0] - q[0], p[1] - q[1]) > 0.11) ab++; else { const d = Math.hypot(p[0] - t.x, p[1] - t.y); if (d > 35) weit++; if (d < 0.5) drauf++; } }
+    if (ab) f.push(ab + ' Tonnen ohne die Haustür ihres Hauses'); if (weit) f.push(weit + ' Tonnen weiter als 35 m von der Haustür'); if (drauf) f.push(drauf + ' Tonnen auf dem Türpunkt (H1d)'); }
   { const A = ton.concat(con); let n = 0; for (const a of A) for (const b of A) if (a !== b && Math.hypot(a.x - b.x, a.y - b.y) < 0.05) n++; if (n) f.push(n + ' Dinge am selben Punkt'); }
   // Inhalt: fest, hängt an Saat und Tag – an einem Ding, das etwas enthält (Befund 17: der alte Fall prüfte eine leere Tonne)
   { const t = FD.tonnen.find(x => FU.inhalt(5, 3, x).stuecke.some(q => q.art === 'kram')); if (!t) f.push('Fall leer: Tonne mit Kram'); else if (JSON.stringify(FU.inhalt(5, 3, t)) !== JSON.stringify(FU.inhalt(5, 3, t))) f.push('Inhalt nicht fest');

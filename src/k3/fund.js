@@ -110,7 +110,7 @@
       if (schl !== this.sperr_schl) {
         this.sperr_schl = schl; this.sperr = [];
         for (const d of [tag, tag + 1]) { if (!(t >= d * TAG + this.R.sperr_ab_s && t < d * TAG + this.R.sperr_bis_s)) continue;
-          for (const h of sperrmuell(this.saat, d, this.tonnen, this.R)) { const q = this.tuer_haus.get(h); this.sperr.push({ id: 'S' + h + '_' + d, art: 'sperrmuell', haus: h, b: q.b, v: q.v, s: q.s, mix: q.mix, x: q.x, y: q.y, tag: d }); } }
+          for (const h of sperrmuell(this.saat, d, this.tonnen, this.R)) { const q = this.tuer_haus.get(h); this.sperr.push({ id: 'S' + h + '_' + d, art: 'sperrmuell', haus: h, b: q.b, v: q.v, s: q.s, mix: q.mix, x: q.sp ? q.sp[0] : q.x, y: q.sp ? q.sp[1] : q.y, r: q.r || 0, tag: d }); /* MH-H H1d: Sperrmüll am eigenen Platz neben der Tür (fund-daten.json sp) */ } }
       }
       const da = new Set(this.sperr.map(q => q.id));
       for (const [id, S] of this.offen) if (id[0] === 'S' ? !da.has(id) : t >= S.seit + this.R.leer_s) this.offen.delete(id);

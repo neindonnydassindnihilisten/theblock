@@ -13,4 +13,8 @@ Gegenprobe fahrbahn rc=1
 Gegenprobe gehweg : CL001 nach 12.25 854.75
 D5 ROT 1 – z. B. CL001 (container) Gehweg nur 0.77 m frei
 Gegenprobe gehweg rc=1
-Gegenproben 5 von 5 rot
+Gegenprobe nachbar : CL001 nach 900.10 1773.65
+D3 ROT 1 – z. B. CL001 (container) in Körper 103604
+D6 ROT 2 – z. B. CL001 und TG100 1.00 m; CL001 und TG1848 0.75 m
+Gegenprobe nachbar rc=1
+Gegenproben 6 von 6 rot

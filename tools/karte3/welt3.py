@@ -489,6 +489,7 @@ if os.environ.get('GAMEDESIGN') == '1' and 'k3v' in D:                 # Gamedes
     for _a, _was in ((_eig, 'eigene Bank: abheben ohne Gebühr, höchstens 1 000 DM am Tag in 10-DM-Schritten; Schalter Mo–Fr 8:30–12:30 und 14–16 (Do bis 18) nimmt nur sauberes Bargeld (Uhr startet Montag 14 Uhr); Kontostand nur über den Knopf „Kontostand“; ab 20 000 DM am Tag will die Bank den Ausweis (Ereignis für später).'),
                      (_fr, 'fremde Bank: abheben kostet 4 DM Gebühr (über 400 DM 1 %), kein Schalter.')):
         _x, _y, _b = _vor_tuer(_a)
+        if _a.get('vor'): _x, _y = _a['vor']; _b = round(math.atan2(_a['x'] - _x, -(_a['y'] - _y)), 2)   # MH-H H1d: Automat neben der Ladentür, Sprungpunkt davor
         _neu.append(dict(n='Test: Geld – Geldautomat ' + _a['bank'] + (' (eigene Bank)' if _a['eigene'] else ' (fremde Bank)'), x=_x, z=_y, blick=_b, fest=1, neu=1, k='Neu zum Testen', soll=_GS + 'Hier: ' + _was, fehlt=_GF))
     _v = D['k3g']['verstecke'][0]
     _neu.append(dict(n='Test: Geld – Versteck', x=_v['x'], z=_v['y'], blick=0.0, fest=1, neu=1, k='Neu zum Testen', soll=_GS + 'Hier: ' + _v['name'] + ' – alles hinein, alles heraus; bleibt bei Tod und Überfall.', fehlt=_GF))
@@ -922,7 +923,8 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU
     _c = sorted([c for c in D['k3fd']['container'] if c['laden_art'] == 'lager'], key=lambda c: c['id'])
     if _c:
         _c = _c[0]
-        _a8.append(dict(n='Test: A8 – Container am Lager', x=round(_c['x'] + 1.0, 1), z=round(_c['y'], 1), blick=round(math.atan2(-1.0, 0), 3), fest=1, neu=1, k='Neu zum Testen', soll=_A8S + 'Hier: der Container am Lager ' + _c['laden'] + ' (blaues Kästchen, 1 m vor dir). „Durchwühlen“: Container haben öfter Kram (12 %) und Kleingeld (4 %) als eine Tonne mit 20 Bewohnern; 24 Spielstunden leer („24 Spielstunden vorspulen“, dann wieder durchwühlen).', fehlt=_A8F))
+        _cv = _c.get('vor') or [_c['x'] + 1.0, _c['y']]   # MH-H H1d: Standpunkt vor dem Container (er steht jetzt an der Wand)
+        _a8.append(dict(n='Test: A8 – Container am Lager', x=round(_cv[0], 1), z=round(_cv[1], 1), blick=round(math.atan2(_c['x'] - _cv[0], -(_c['y'] - _cv[1])), 3), fest=1, neu=1, k='Neu zum Testen', soll=_A8S + 'Hier: der Container am Lager ' + _c['laden'] + ' (blaues Kästchen, 1 m vor dir). „Durchwühlen“: Container haben öfter Kram (12 %) und Kleingeld (4 %) als eine Tonne mit 20 Bewohnern; 24 Spielstunden leer („24 Spielstunden vorspulen“, dann wieder durchwühlen).', fehlt=_A8F))
     # Paket A8b (Auftrag 2026-11-29-0158-ausbau-a): Flohmarkt im Hof am Speicher (Text nach dem Kern src/k3/flohmarkt.js, F80)
     KERN += '\n' + open('src/k3/flohmarkt.js').read()
     D['k3fm'] = json.load(open('art/karte3/flohmarkt-daten.json'))
@@ -2093,6 +2095,19 @@ if os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1' and D.get('r
                  'Achte auf: kommst du am Tresen vorbei hinter die Theke, stehst du nirgends fest, sperrt ein Möbel eine Tür, passt die Vorlage zur Ladenart.',
             fehlt='Grauraum-Kästen ohne Bilder; noch kein Verkäufer, keine Waren, kein Kaufen drinnen (kommt mit H2b über die Aktionsschicht). '
                   'Läden ohne zweiten Raum oder mit Stiege im Laden haben teils kein Lager; sehr schmale Läden neben dem Treppenhaus haben keinen Tresen (Abendliste).'))
+    # MH-H H1d (Lauf H 10, Auftrag 2026-12-09-1348-h1d; Meldung 09.12., 13:39): Dinge neben der Tür statt im Eingang – Sprungpunkt 4 m vor der Tür des Containers nächst dem Start, der vorher in der Tür stand
+    _cs = [c for c in D.get('k3fd', {}).get('container', []) if c.get('vor') and c.get('tuer') and math.dist(c['tuer'], (c['x'], c['y'])) > 0.5]
+    if _cs:
+        _c = min(_cs, key=lambda c: math.dist(c['tuer'], START[:2]))
+        _nx, _ny = _c['vor'][0] - _c['x'], _c['vor'][1] - _c['y']; _nl = math.hypot(_nx, _ny) or 1; _nx, _ny = _nx / _nl, _ny / _nl
+        _sx, _sy = _c['tuer'][0] + _nx * 4, _c['tuer'][1] + _ny * 4
+        D['orte'].insert(1, dict(n='Test: Dinge an der Tür', x=round(_sx, 2), z=round(_sy, 2), blick=round(math.atan2(_c['tuer'][0] - _sx, -(_c['tuer'][1] - _sy)), 3), fest=1, neu=1, k='Neu zum Testen',
+            soll='Dinge frei von Türen (Strang H, Paket H1d, deine Meldung 09.12., 13:39): vor dir der Eingang eines Betriebs (' + _c['laden_art'] + '). Der blaue Container stand vorher am Eingang, '
+                 'jetzt steht er daneben an der Wand, längs gedreht. Genauso in der ganzen Stadt: 3 277 Tonnen, der Sperrmüll, 33 Container und 47 Geldautomaten stehen neben der Tür, '
+                 'nie in einer Tür, vor einem Fenster bis zum Boden, in einer Wand oder auf der Fahrbahn, und auf dem Gehweg bleiben 1,2 m frei. Wo der Gehweg zu schmal ist, steht die Tonne an der Hofseite oder am Nachbarhaus. '
+                 'Geldautomaten: Sprungpunkte „Test: Geld – Geldautomat …“ – der Automat ist jetzt neben der Ladentür der Bank. Achte auf: steht irgendwo noch etwas im Eingang, steht etwas seltsam weit weg oder schräg zur Wand.',
+            fehlt='Die Dinge sind noch einfarbige Platzhalter-Kästen (Aussehen ist Strang M); der Geldautomat ist unsichtbar (nur der Zettel bis 3 m). '
+                  'Masten, Schilder, Haltestellen und Telefonzellen sind nicht geprüft. 48 Tonnen stehen bei zu schmalem Gehweg weiter weg (Hofseite oder Nachbarhaus, höchstens rund 31 m).'))
 # MH-H H1 Ende
 # MH-M M1c Anfang (Strang M, Auftrag 2026-12-09-0718-m1c, Bauzettel docs/plan/bauzettel-aktionen-mh.md Abschnitt 9): Sprungpunkte „Test: Aktion – …“ an Orten der Aktionsschicht,
 # je der Ort seiner Art, der dem Start am nächsten liegt (aus denselben Daten, die die Kerne lesen). Nur mit SPIEL=1 und MH_M=1.

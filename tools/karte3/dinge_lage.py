@@ -11,6 +11,7 @@ import json, math
 REGEL = dict(tuer_rand=0.5, tuer_tief=1.5, fenster_tief=1.0, fenster_bis=0.3, gehweg_frei=1.2, tuer_b=1.2,
              rand=0.25,        # Rand zu Tür- und Fensterzone und zu anderen Dingen (A, entschieden nach Vorschlag, kippbar)
              ruecken=0.1,      # Rücken des Dings vor der Fassade (A)
+             abstand=1.6,      # Mitte zu Mitte zwischen Dingen verschiedener Häuser: mehr als die Griffweite 1,5 m (fund.js wuehl_m), sonst greift man das Ding des Nachbarn
              schritt=0.25, weit=12.0, nachbar=45.0)   # nachbar: Hofseite und Nachbarwände bis 45 m, wenn an der eigenen Wand kein Platz ist (schmaler Gehweg)
 MASS = dict(tonne=(0.35, 0.35), sperrmuell=(0.35, 0.35), container=(0.9, 0.6), automat=(0.5, 0.5))   # L entlang der Wand, B quer – wie gezeichnet (ausbau_a_probe.js A8a)
 Z = 10.0
@@ -68,6 +69,12 @@ class Lage:
             b = self.wand_an((t[0], t[1]), 1.0)
             if b: self._zone((t[0], t[1]), _wand(b[0]['P'], b[1]), R['tuer_b'], R['tuer_rand'], R['tuer_tief'], 'tuer')
         self.ladentuer = {t[2]: (t[0], t[1]) for t in S['tueren']}
+        # auch jeder Türpunkt aus haeuser.json (Gehwegnetz, Fundsachen, Geld lesen ihn), selbst wo das Soll dort keine Achse hat (z. B. Hofhäuser 9001xx)
+        for k_ in json.load(open('art/karte3/stadt-haeuser/haeuser.json'))['koerper']:
+            t = k_.get('tuer')
+            if t:
+                b = self.wand_an((t[0], t[1]), 1.0)
+                if b: self._zone((t[0], t[1]), _wand(b[0]['P'], b[1]), R['tuer_b'], R['tuer_rand'], R['tuer_tief'], 'tuer')
         for s in K['strassen']:
             if s['kl'] in ('weg', 'fuss'): continue
             w, sw = float(s['w']) / 2, float(s['sw'])
@@ -97,7 +104,7 @@ class Lage:
             i, d = self.naechste_wand(k['P'], q)
             if d <= rmax and (best is None or d < best[2]): best = (k, i, d)
         return best
-    def frei(self, F, eigene=()):
+    def frei(self, F, gruppe=None):
         """Gibt die erste verletzte Regel zurück (D1–D5, 'belegt') oder None."""
         R = REGEL; cx = sum(p[0] for p in F) / 4; cy = sum(p[1] for p in F) / 4; G = _vergroessere(F, R['rand'])
         for z in self._nahe(self.Z, cx, cy, 3):
@@ -109,10 +116,12 @@ class Lage:
             if dmin < s['w'] + 0.05: return 'D4'
             if dmin < s['w'] + s['sw'] and max(dmin - s['w'], s['w'] + s['sw'] - max(ds)) < R['gehweg_frei'] + 0.05: return 'D5'
         for o in self._nahe(self.belegt, cx, cy, 2):
-            if o['wer'] not in eigene and _schnitt(G, o['F']): return 'belegt'
+            if _schnitt(G, o['F']): return 'belegt'
+            if gruppe is None or o['gruppe'] != gruppe:
+                if math.hypot(o['c'][0] - cx, o['c'][1] - cy) < R['abstand']: return 'belegt'
         return None
-    def belege(self, F, wer): self._leg(self.belegt, F, dict(F=F, wer=wer))
-    def stelle(self, tuer, art, wer, nicht_naeher=0.0):
+    def belege(self, F, wer, gruppe=None): self._leg(self.belegt, F, dict(F=F, wer=wer, gruppe=gruppe or wer, c=(sum(p[0] for p in F) / 4, sum(p[1] for p in F) / 4)))
+    def stelle(self, tuer, art, wer, nicht_naeher=0.0, gruppe=None, hoechstens=None):
         """Platz für ein Ding der Art neben der Tür: (x, y, r, vor, wand_abstand_zur_tuer) oder None. vor = Standpunkt der Figur davor."""
         R = REGEL; L, B = MASS[art]; q = (tuer[0], tuer[1])
         st = self.wand_an(q, 3.0) or self.wand_an(q, 60.0)   # Punkt ohne Wand (Mitte eines Grundstücks, Container der Märkte und Höfe): nächste Wand bis 60 m
@@ -136,8 +145,9 @@ class Lage:
                 wand_kandidaten(k, i, None)
         andere = [c for c in kand if math.hypot(c[1] - q[0], c[2] - q[1]) <= R['nachbar'] + st[2]]; andere.sort(key=lambda c: math.hypot(c[1] - q[0], c[2] - q[1]))
         for c in eigene + andere:
+            if hoechstens is not None and math.hypot(c[1] - q[0], c[2] - q[1]) > hoechstens: continue
             F = rechteck(c[1], c[2], L, B, c[3])
-            if self.frei(F) is None:
+            if self.frei(F, gruppe) is None:
                 W = c[4]; vx, vy = c[1] + W['n'][0] * (B / 2 + 0.6), c[2] + W['n'][1] * (B / 2 + 0.6)
                 return dict(x=round(c[1], 2), y=round(c[2], 2), r=round(c[3], 4), vor=[round(vx, 2), round(vy, 2)], F=F, d=c[0])
         return None

@@ -44,16 +44,17 @@ from dinge_lage import Lage
 LG = Lage(); ohne_platz = []
 for t in tonnen:
     t['tuer'] = [t['x'], t['y']]
-    q = LG.stelle(t['tuer'], 'tonne', t['id'])
-    if q: t.update(x=q['x'], y=q['y'], r=q['r'], vor=q['vor']); LG.belege(q['F'], t['id'])
+    q = LG.stelle(t['tuer'], 'tonne', t['id'], gruppe=t['haus'])
+    if q: t.update(x=q['x'], y=q['y'], r=q['r'], vor=q['vor']); LG.belege(q['F'], t['id'], t['haus'])
     else: ohne_platz.append(t['id'])
 for t in tonnen:
-    q = LG.stelle(t['tuer'], 'sperrmuell', 'S' + t['haus'])
-    if q: t['sp'] = [q['x'], q['y']]; LG.belege(q['F'], 'S' + t['haus'])
+    # Sperrmüll steht neben seiner Tonne (Griffweite: von dort erreicht man beide, wie vorher am selben Punkt – test/k3-fund.cjs F3), sonst irgendwo neben der Tür
+    q = LG.stelle((t['x'], t['y']), 'sperrmuell', 'S' + t['haus'], gruppe=t['haus'], hoechstens=1.4) or LG.stelle(t['tuer'], 'sperrmuell', 'S' + t['haus'], gruppe=t['haus'])
+    if q: t['sp'] = [q['x'], q['y']]; LG.belege(q['F'], 'S' + t['haus'], t['haus'])
     else: ohne_platz.append('S' + t['haus'])
 for c in container:
     c['tuer'] = [c['x'], c['y']]
-    q = LG.stelle(c['tuer'], 'container', c['id'])
+    q = LG.stelle(c['tuer'], 'container', c['id'], gruppe=c['id'])
     if q: c.update(x=q['x'], y=q['y'], r=q['r'], vor=q['vor']); LG.belege(q['F'], c['id'])
     else: ohne_platz.append(c['id'])
 fl = next(s for s in K['sonderflaechen'] if s['n'] == 'Flohmarkt')

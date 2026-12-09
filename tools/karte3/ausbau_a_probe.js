@@ -263,8 +263,8 @@
     const FARBE = { tonne: [0.45, 0.45, 0.45], container: [0.2, 0.35, 0.6], sperrmuell: [0.5, 0.33, 0.18] }, vorher8 = window.__k3zeichne; let gezeichnet8 = 0;
     window.__k3zeichne = (kasten, bodenY, eye, AF) => {
       if (vorher8) vorher8(kasten, bodenY, eye, AF);
-      gezeichnet8 = 0; for (const d of fd.dinge()) { if (Math.abs(d.x - eye[0]) + Math.abs(d.y - eye[2]) > 80) continue; const h = fd._leer(d) ? 0.25 : d.art === 'container' ? 1.4 : 0.9, o = d.art === 'sperrmuell' ? 0.9 : 0;
-        kasten(d.x + o, bodenY(d.x, d.y) + h / 2, d.y, 0, d.art === 'container' ? 0.9 : 0.35, d.art === 'container' ? 0.6 : 0.35, h, FARBE[d.art]); gezeichnet8++; }
+      gezeichnet8 = 0; for (const d of fd.dinge()) { if (Math.abs(d.x - eye[0]) + Math.abs(d.y - eye[2]) > 80) continue; const h = fd._leer(d) ? 0.25 : d.art === 'container' ? 1.4 : 0.9, o = d.art === 'sperrmuell' && !(D.k3fd.tonnen[0] && D.k3fd.tonnen[0].sp) ? 0.9 : 0;   /* MH-H H1d: Lage neben der Tür und Drehung längs der Wand aus den Daten (r), Sperrmüll an sp */
+        kasten(d.x + o, bodenY(d.x, d.y) + h / 2, d.y, d.r || 0, d.art === 'container' ? 0.9 : 0.35, d.art === 'container' ? 0.6 : 0.35, h, FARBE[d.art]); gezeichnet8++; }
     };
     const G8 = gruppe('Ausbau A8 (Probe): Fundsachen'); let m8 = '';
     const GRUND = { nichts_hier: 'hier ist nichts zum Durchwühlen (höchstens 1,5 m an Tonne, Container oder Sperrmüll)', leer: 'schon durchwühlt – leer (Tonne und Container 24 Spielstunden, Sperrmüll bis zur Abfuhr)', tasche_voll: 'die Tasche ist voll (höchstens 8 Stück) – erst verkaufen',
