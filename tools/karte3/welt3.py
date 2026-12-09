@@ -2229,6 +2229,12 @@ if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
             soll='Fortschritt im Pausenmenü (Paket U3c; Gegencheck 09.12. „Statistik und Fortschritt (Ruf, Besitz, Sammelsachen, Taten) als Seite im Pausenmenü, für Langzeitmotivation“). Esc → „Fortschritt“: Tage in der Stadt; Ruf (Ruf, Arten von Taten, geschaffte große Dinger, das nächste und was fehlt); Besitz (Bargeld, Konto, Verstecke, davon schwarz, Wohnungen, Mietshäuser, Betriebe, Labore, Autos); Sammelsachen (Tonträger n von 40); Taten (18 Zähler: Überfälle, Beute, Autos geklaut, Schüsse, Festnahmen, Aufträge, Schichten …). Zum Ausprobieren: ein paar Schüsse (Test: Beutel), ein Auto klauen, dann wieder Esc → Fortschritt. Die Taten zählen über Speichern und Laden weiter: hier in der Wohnung speichern (wie „Test: Menü – Speichern als Seite“), Seite laden, Fortschritt ansehen.',
             fehlt='Aussehen ist Platzhalter (Papierblatt, keine Bilder); keine Erfolge oder Prozentzahl (Design – Frage); Taten aus Seiten vor U3c beginnen bei 0; Kennungen der großen Dinger als [juwelier] usw.'))
 # MH-M U3c Ende
+# MH-M Abend Anfang (Strang M, Auftrag 2026-12-09-1718-abend, strang-lauf.md Punkt 10: „Neu zum Testen“ zeigt nur die neuen Stellen der Stränge M/H und des Lichts):
+# die Sprungpunkte der Spielfassung vom 03.12. („Test: Spiel – …“) rücken in eine eigene Gruppe. Nur mit SPIEL=1 und MH_M=1; Lage, Reihenfolge und Inhalt bleiben gleich.
+if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
+    for _o in D['orte']:
+        if _o['n'].startswith('Test: Spiel – ') and _o.get('k') == 'Neu zum Testen': _o['k'] = 'Spielfassung (03.12.)'; _o['neu'] = 0
+# MH-M Abend Ende
 # SPIELFASSUNG Anfang: Böden, Himmel, Zugänge (Auftrag 2026-12-03-2135-boden-zugaenge, Bauzettel docs/plan/bauzettel-boden-zugaenge.md) – nur mit SPIEL_KIT=1 und
 # SPIEL_BODEN=probe (Flächen und Türbilder bis 120 m um die 6 Probestellen, Regel 18) oder SPIEL_BODEN=stadt. Himmel, Marken und Taste O gelten überall (Bedienung, keine Bauregel).
 _SBo = os.environ.get('SPIEL_BODEN')

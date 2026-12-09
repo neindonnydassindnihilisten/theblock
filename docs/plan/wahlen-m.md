@@ -67,3 +67,6 @@
 - **W-K1-5 (K1a), kippbar:** Ein gemeinsames Lager an allen 6 Lagerplätzen der Halle: Waffen ohne Grenze (Munition bleibt bei der Waffe), Ware bis 200 Stück; Dinge (Werkzeug, Tasche) weiter über das Inventar-Versteck. Entschieden nach Vorschlag, 09.–11.12., kippbar.
 - **W-K1-6 (K1a), kippbar:** Geführter Einstieg in vier Schritten (Kesselhaus, erstes Geld = Bargeld steigt nach der Ankunft, erster Einkauf = Bargeld sinkt in 8 m um eine Ladentür, erstes Auto = Figur sitzt in einem Auto); nur nach „Neues Spiel“, ohne Sperren. Entschieden nach Vorschlag, 09.–11.12., kippbar.
 - **W-K1-7 (K1a), kippbar:** Stellflächen nah = 1,5 m um ihre Mitte, auf der eigenen Ebene (±1,5 m Höhe). Entschieden nach Vorschlag, 09.–11.12., kippbar.
+
+## Abendfassung 09.12. (17:2x; entschieden nach Vorschlag, 09.–11.12., kippbar; Auftrag 2026-12-09-1718-abend)
+- W-Abend-1: „Neu zum Testen“ zeigt nur die Stellen der Stränge M/H und des Lichts von heute (strang-lauf.md Punkt 10); die zehn Sprungpunkte „Test: Spiel – …“ der Spielfassung vom 03.12. stehen in der Gruppe „Spielfassung (03.12.)“ (welt3.py, Block MH-M Abend). Lage und Inhalt unverändert.

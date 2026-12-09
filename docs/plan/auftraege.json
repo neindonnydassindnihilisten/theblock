@@ -41043,6 +41043,49 @@
     "f6": "Probe-Datei mit Schalter; Hauptfassung erst nach Okay zur Probe. Nicht angefasst: Kerne, Karte, Bilder, welt_motor.html."
    },
    "pruefer": "Zweiter Prüfer 09.12. (Subagent, pruefer-vorlage.md): 35 Befunde; behoben bzw. als Abweichung im Bauzettel Abschnitt 9; F88."
+  },
+  {
+   "id": "2026-12-09-1718-abend",
+   "zeit": "2026-12-09 17:18",
+   "eingetragen": "2026-12-09 17:2x",
+   "wortlaut": "jeden Tag am Abend die neuen Systeme testen … sofern sie fertig sind (Wunsch 09.12., 00:02; strang-lauf.md Punkt 10)",
+   "deutung": "Abendfassung 09.12.: Hauptfassung mit allen fertigen und geprüften Paketen beider Stränge und Licht (LICHT=1), Halbfertiges (H2a, K1a ohne Welt) bleibt draußen; Ladetest; Sprungpunkte nur von heute in „Neu zum Testen“; Ablage als AKTUELL, NEU_2026-12-09_zum-testen.md, README.",
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "menue",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Abendfassung gebaut (MH_M=1 MH_H=1 LICHT=1), Ladetest grün",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/abend-0912-ladetest.txt",
+       "enthaelt": [
+        "LADETEST: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Ablage AKTUELL + NEU_2026-12-09_zum-testen.md + README im Projektordner",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/abend-0912.md",
+       "enthaelt": [
+        "NEU_2026-12-09_zum-testen.md"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }
