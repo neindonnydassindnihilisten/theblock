@@ -1,0 +1,15 @@
+Ausgang {"oeffnungen":35,"ohneSchluessel":0,"felder":35,"nichtDa":true,"nullVor":0,"keys":11}
+HF1 {"nochGanz":0,"von":35,"stat":{"geschnitten":625,"ohneFeld":0,"fehler":0,"aus":false,"modus":"wand"}}
+HF7 {"nullen":625,"schicht":625,"aktiv":11}
+HF4/5 {"oeff":35,"glasFenster":34,"glas0":34,"glas1":33,"r":true,"strahl":true,"laibung":140,"innen":144,"bru":[0.9,0.9],"nbru":28}
+HF2/3 {"hinein":110,"rahmen":0,"mauer":184,"hinaus":158}
+HF6 {"erzeugt":false,"n":35,"diff":0}
+HF1 ok
+HF2 ok
+HF3 ROT  Mauerstück ändert sich: {"hinein":110,"rahmen":0,"mauer":184,"hinaus":158}
+HF4 ok
+HF5 ok
+HF6 ok
+HF7 ROT  Mauerstücke ausgeblendet: {"n":18,"von":18}
+GEGENPROBE wand: HF7 schlägt an
+rc=0

@@ -49,7 +49,7 @@
   // ---------- H1b: Fenster als Öffnungen (Felder des Fassadenpuffers) ----------
   const FM = (() => { try { return new URLSearchParams(location.search).get('hausfenster'); } catch (e) { return null; } })();
   const FEN = FM !== '0' && typeof kitG !== 'undefined' && typeof tex !== 'undefined';
-  const TIEFE = 0.2, Fz = { geschnitten: 0, ohneFeld: 0, fehler: 0 }; let FEN_AUS = false;
+  const TIEFE = 0.2, Fz = { geschnitten: 0, ohneFeld: 0, fehler: 0, doppelt: 0 }, KAPUTT_GLAS = new Set(); let FEN_AUS = false;   /* Befund 1: Bruch bleibt über Vergessen und Erzeugen */
   const P_GLAS = FEN ? prog(VS, `#version 300 es
 precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}out vec4 o;void main(){o=vec4(dunst(vc,vd),.3);}`) : null;
   // Öffnungen des Erzeugers mit ihrem Feld: Achse über die Mitte c, Geschoss über die Höhe, Schlüssel und Lage im Puffer aus dem Raster-Code
@@ -60,17 +60,21 @@ precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}out vec4 o;void
         for (let k = 0; k < m && !f; k++) { const a = ach[k]; if (Math.hypot(a.c[0] - o.c[0], a.c[1] - o.c[1]) > 0.01) continue; const ym = (o.y0 + o.y1) / 2; let j = 0; for (let jj = 1; jj < s.geschosse; jj++) if (ym >= Y(jj)) j = jj;
           const key = j === 0 ? a.key : W.og[k * je + j - 1], v = j === 0 ? a.v : (W.ogv || [])[k * je + j - 1]; f = { key, v, j, wi: W.i }; } }
       if (!f || !(f.v >= 0) || !kitG[f.key]) { Fz.ohneFeld++; continue; }
-      const w = wand(s.nr, o.i !== undefined ? o.i : f.wi); out.push(Object.assign({ o, w, glas: o.art === 'fenster' ? 1 : 0 }, f)); }
-    if (FM === 'wand') for (const W of K.waende) for (const a of W.achsen) if ((a.r === 'B' || a.r === 'E') && a.v >= 0 && kitG[a.key]) out.push({ o: null, key: a.key, v: a.v, j: 0, wi: W.i, nurWand: true });   /* Gegenprobe: auch Mauerstücke aus */
+      if (out.some(F => F.key === f.key && F.v === f.v)) { Fz.doppelt++; continue; }   /* Befund 2: zwei Öffnungen auf einem Feld – die zweite gar nicht (kein Loch ohne Rahmenschnitt) */
+      const orig = new Float32Array(48); gl.bindBuffer(gl.ARRAY_BUFFER, kitG[f.key].b); gl.getBufferSubData(gl.ARRAY_BUFFER, f.v * 32, orig);
+      if (orig.every(q => q === 0)) { Fz.fehler++; continue; }
+      const yu = Math.min(orig[1], orig[41]), yo = Math.max(orig[1], orig[41]), y0 = Math.max(o.y0, yu), y1 = Math.min(o.y1, yo); if (y1 - y0 < 0.3) { Fz.ohneFeld++; continue; }   /* Befund 7: Loch nie höher als das Feld */
+      const id = s.nr + ':' + out.length, w = wand(s.nr, o.i !== undefined ? o.i : f.wi);
+      out.push(Object.assign({ o: Object.assign({}, o, { y0, y1 }), w, id, orig, glas: o.art === 'fenster' ? (KAPUTT_GLAS.has(id) ? 0 : 1) : 0 }, f)); }
+    if (FM === 'wand') for (const W of K.waende) for (const a of W.achsen) if ((a.r === 'B' || a.r === 'E') && a.v >= 0 && kitG[a.key]) { const orig = new Float32Array(48); gl.bindBuffer(gl.ARRAY_BUFFER, kitG[a.key].b); gl.getBufferSubData(gl.ARRAY_BUFFER, a.v * 32, orig); out.push({ o: null, key: a.key, v: a.v, j: 0, wi: W.i, nurWand: true, orig }); }   /* Gegenprobe: auch Mauerstücke aus */
     return out; }
   const NULL48 = new Float32Array(48);
   function fensterAn(A) { if (!FEN || !A.fo || !A.fo.length) return; const st = {};
-    for (const F of A.fo) { const B = kitG[F.key]; if (!F.orig) { F.orig = new Float32Array(48); gl.bindBuffer(gl.ARRAY_BUFFER, B.b); gl.getBufferSubData(gl.ARRAY_BUFFER, F.v * 32, F.orig); }
-      if (F.orig.every(q => q === 0)) { Fz.fehler++; continue; }   /* schon ausgeblendet (doppelt gemerkt) – nicht noch einmal */
-      gl.bindBuffer(gl.ARRAY_BUFFER, B.b); gl.bufferSubData(gl.ARRAY_BUFFER, F.v * 32, NULL48); F.aus = true; Fz.geschnitten++; if (!F.nurWand) (st[F.key] || (st[F.key] = [])).push(F); }
-    if (!A.stuecke) baueRahmen(A, st); }
-  function fensterZurueck(A) { if (!A.fo) return; for (const F of A.fo) { if (!F.aus) continue; F.aus = false; Fz.geschnitten--; if (FM === 'nichtzurueck') continue;
-      gl.bindBuffer(gl.ARRAY_BUFFER, kitG[F.key].b); gl.bufferSubData(gl.ARRAY_BUFFER, F.v * 32, F.orig); } }
+    for (const F of A.fo) if (!F.nurWand) (st[F.key] || (st[F.key] = [])).push(F);
+    if (!A.stuecke) { try { baueRahmen(A, st); } catch (e) { A.stuecke = null; throw e; } }   /* Befund 3: erst der Rahmen, dann ausblenden – wirft der Rahmen, bleibt die Fassade ganz */
+    for (const F of A.fo) { if (F.aus) continue; gl.bindBuffer(gl.ARRAY_BUFFER, kitG[F.key].b); gl.bufferSubData(gl.ARRAY_BUFFER, F.v * 32, NULL48); F.aus = true; Fz.geschnitten++; } }
+  function fensterZurueck(A) { if (!A.fo) return; for (const F of A.fo) { if (!F.aus) continue; if (FM === 'nichtzurueck') continue;   /* Befund 4: Zähler nur, wenn wirklich zurück */
+      try { gl.bindBuffer(gl.ARRAY_BUFFER, kitG[F.key].b); gl.bufferSubData(gl.ARRAY_BUFFER, F.v * 32, F.orig); F.aus = false; Fz.geschnitten--; } catch (e) { Fz.fehler++; console.error('hausfenster zurück', e); } } }
   // Feld als Viereck: Ecken 0 (unten links), 1 (unten rechts), 2 (oben rechts), 5 (oben links); Punkt (s, t) bilinear, Lage und Bildkoordinaten
   const ecke = (f, k) => [f[k * 8], f[k * 8 + 1], f[k * 8 + 2], f[k * 8 + 3], f[k * 8 + 4]];
   function bil(F, s, t) { const f = F.orig, a = ecke(f, 0), b = ecke(f, 1), c = ecke(f, 2), d = ecke(f, 5), o = []; for (let i = 0; i < 5; i++) o.push((1 - s) * (1 - t) * a[i] + s * (1 - t) * b[i] + s * t * c[i] + (1 - s) * t * d[i]); return o; }
@@ -83,7 +87,7 @@ precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}out vec4 o;void
         for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { if (i === 1 && j === 1) continue; if (S[i + 1] - S[i] < 1e-4 || T[j + 1] - T[j] < 1e-4) continue;
           const p = [bil(F, S[i], T[j]), bil(F, S[i + 1], T[j]), bil(F, S[i + 1], T[j + 1]), bil(F, S[i], T[j + 1])];
           for (const k of [0, 1, 2, 0, 2, 3]) V.push(p[k][0], p[k][1], p[k][2], p[k][3], p[k][4], c[0], c[1], c[2]); }
-        if (F.glas !== undefined && F.o.art === 'fenster') G.push(F); }
+        if (F.o.art === 'fenster') G.push(F); }
       if (V.length) A.stuecke.push({ key, buf: puffer(new Float32Array(V)) }); }
     A.glasF = G; baueGlas(A); }
   function baueGlas(A) { if (A.glasB) { gl.deleteBuffer(A.glasB.b); gl.deleteVertexArray(A.glasB.vao); A.glasB = null; } const V = [], c = [.5, .58, .62];
@@ -97,13 +101,13 @@ precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}out vec4 o;void
       quad(q(-h, o.y0, 0), q(-h, o.y1, 0), q(-h, o.y1, TIEFE), q(-h, o.y0, TIEFE), fl); quad(q(h, o.y0, 0), q(h, o.y1, 0), q(h, o.y1, TIEFE), q(h, o.y0, TIEFE), fl);
       quad(q(-h, o.y1, 0), q(h, o.y1, 0), q(h, o.y1, TIEFE), q(-h, o.y1, TIEFE), fl); quad(q(-h - .03, o.y0, -.03), q(h + .03, o.y0, -.03), q(h + .03, o.y0, TIEFE + .06), q(-h - .03, o.y0, TIEFE + .06), f.map(c => c * .8)); nl += 4; }
     const ebenen = []; for (let j = 0; j < s.geschosse; j++) ebenen.push(j === 0 ? s.z : s.z + s.eg + (j - 1) * s.og); ebenen.push(s.z + s.hoehe);
-    for (let i = 0; i < P.length; i++) { const w = wand(s.nr, i), Aa = P[i], Bb = P[(i + 1) % P.length], L = Math.hypot(Bb[0] - Aa[0], Bb[1] - Aa[1]); if (L < 2 * TIEFE + 0.1) continue;
+    for (let i = 0; i < P.length; i++) { const w = wand(s.nr, i), Aa = P[i], Bb = P[(i + 1) % P.length], L = Math.hypot(Bb[0] - Aa[0], Bb[1] - Aa[1]); if (L < 0.05) continue;   /* Befund 5: ganze Länge (an Außenecken liegt der Überstand hinter der Nachbarfläche) */
       const pt = (u, y) => [Aa[0] + w.d[0] * u - w.n[0] * TIEFE, y, Aa[1] + w.d[1] * u - w.n[1] * TIEFE];
       for (let j = 0; j + 1 < ebenen.length; j++) { const ya = ebenen[j], yb = ebenen[j + 1];
         const L2 = fo.filter(F => F.o.y0 < yb - 0.01 && F.o.y1 > ya + 0.01).map(F => { const u = (F.o.c[0] - Aa[0]) * w.d[0] + (F.o.c[1] - Aa[1]) * w.d[1], dd = Math.abs((F.o.c[0] - Aa[0]) * w.n[0] + (F.o.c[1] - Aa[1]) * w.n[1]); return dd < 0.1 ? [u - F.o.b / 2, u + F.o.b / 2, F.o.y0, F.o.y1] : null; }).filter(Boolean).sort((a, b) => a[0] - b[0]);
-        let u = TIEFE; const flaeche = (u0, u1, y0, y1) => { if (u1 - u0 < 1e-3 || y1 - y0 < 1e-3) return; quad(pt(u0, y0), pt(u1, y0), pt(u1, y1), pt(u0, y1), f); ni++; };
-        for (const [a, b, y0, y1] of L2) { flaeche(u, Math.min(a, L - TIEFE), ya, yb); flaeche(Math.max(a, TIEFE), Math.min(b, L - TIEFE), ya, Math.max(ya, y0)); flaeche(Math.max(a, TIEFE), Math.min(b, L - TIEFE), Math.min(yb, y1), yb); u = Math.max(u, b); }
-        flaeche(u, L - TIEFE, ya, yb); } }
+        let u = 0; const flaeche = (u0, u1, y0, y1) => { if (u1 - u0 < 1e-3 || y1 - y0 < 1e-3) return; quad(pt(u0, y0), pt(u1, y0), pt(u1, y1), pt(u0, y1), f); ni++; };
+        for (const [a, b, y0, y1] of L2) { flaeche(u, Math.min(a, L), ya, yb); flaeche(Math.max(a, 0), Math.min(b, L), ya, Math.max(ya, y0)); flaeche(Math.max(a, 0), Math.min(b, L), Math.min(yb, y1), yb); u = Math.max(u, b); }
+        flaeche(u, L, ya, yb); } }
     A.laibung = nl; A.innenflaechen = ni; }
   const AKTIV = new Map(), Z = { n: 0, summe: 0, max: 0, jeBildMax: 0, maxNr: null, mittel: 0, ohneKG: 0 }; let bildNr = 0, liste = [], zuletzt = -999, LP = [1e9, 1e9];
   function erzeuge(nr) { const t0 = performance.now(), g = gen.haus(nr), s = SI[nr], A = { nr, s, g, kg: kgEintrag(s), buf: null }; if (!A.kg) Z.ohneKG++;
@@ -180,7 +184,7 @@ precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}out vec4 o;void
     try { for (const A of AKTIV.values()) if (A.glasB) { gl.bindVertexArray(A.glasB.vao); gl.drawArrays(gl.TRIANGLES, 0, A.glasB.n); n++; } } finally { gl.depthMask(true); gl.disable(gl.BLEND); } return n; }
   window.__hiZeichne = function (setz, kr) { let n = 0, hz = 0; const je = {}; if (!AKTIV.size) { BILD = { dreiecke: 0, haeuser: 0, je }; return 0; }
     const rr = zeichneRahmen(setz);   /* H1b: der Rahmen um jede Öffnung muss in jeder Sicht gezeichnet werden, sonst fehlt das ganze Feld */
-    if (kam.modus === 0) { BILD = { dreiecke: 0, haeuser: 0, je }; return rr; }   /* von oben deckt das Dach (Befund 27); isometrisch sieht man seit H1b durch die Fenster hinein */
+    /* seit H1b in jeder Sicht: durch die Löcher sieht man auch von oben und isometrisch hinein (Befund 6 H1b; Befund 27 H1c galt nur, solange die Fassade zu war) */
     setz(P_FARBE); if (kr) kr(P_FARBE); if (!ORT_KARO) ORT_KARO = gl.getUniformLocation(P_FARBE, 'karo'); gl.uniform1f(ORT_KARO, 0);
     for (const A of AKTIV.values()) { if (!A.buf) baue(A); if (!A.buf.n) continue; gl.bindVertexArray(A.buf.vao); gl.drawArrays(gl.TRIANGLES, 0, A.buf.n); n += A.buf.n / 3; je[A.nr] = A.buf.n / 3; hz++; }
     const gg = zeichneGlas(setz); BILD = { dreiecke: n, haeuser: hz, je }; return hz + rr + gg; };
@@ -201,9 +205,9 @@ precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}out vec4 o;void
     return true; }
   function fensterAPI() { return {
     stat: () => ({ geschnitten: Fz.geschnitten, ohneFeld: Fz.ohneFeld, fehler: Fz.fehler, aus: FEN_AUS, modus: FM }),
-    haus: nr => { const A = AKTIV.get(nr); if (!A) return null; const fo = (A.fo || []).filter(F => F.o); return { oeffnungen: fo.filter(F => F.aus).length, glas: fo.filter(F => F.o.art === 'fenster').map(F => F.glas), laibung: A.laibung || 0, innenflaechen: A.innenflaechen || 0 }; },
+    haus: nr => { const A = AKTIV.get(nr); if (!A) return null; void 0; const fo = (A.fo || []).filter(F => F.o); return { oeffnungen: fo.filter(F => F.aus).length, glas: fo.filter(F => F.o.art === 'fenster').map(F => F.glas), laibung: A.laibung || 0, innenflaechen: A.innenflaechen || 0 }; },
     zerbrich: (nr, pt) => { const A = AKTIV.get(nr); if (!A) return false; let best = null, bd = 1.0; for (const F of A.glasF || []) { if (!F.glas) continue; const o = F.o, y = Math.max(o.y0, Math.min(o.y1, pt[1])), d = Math.hypot(o.c[0] - pt[0], o.c[1] - pt[2], y - pt[1]) - o.b / 2; if (d < bd) { bd = d; best = F; } }
-      if (!best) return false; best.glas = 0; baueGlas(A); return true; },
+      if (!best) return false; best.glas = 0; KAPUTT_GLAS.add(best.id); baueGlas(A); return true; },
     aus: () => { if (FEN_AUS) return; for (const A of AKTIV.values()) fensterZurueck(A); FEN_AUS = true; },
     an: () => { if (!FEN_AUS) return; FEN_AUS = false; for (const A of AKTIV.values()) fensterAn(A); } }; }
   API = ({ an: true, modus: MODUS, gen, soll: nr => SI[nr] || null, erzeugt: nr => AKTIV.has(nr), aktiv: () => [...AKTIV.keys()], zeit: Z, wand, innenPunkt,

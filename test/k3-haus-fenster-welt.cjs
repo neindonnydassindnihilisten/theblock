@@ -33,6 +33,12 @@ const PUNKT = 'Test: Haus begehbar', START = 'Bahnhofsvorplatz (Start)', NR = 10
         const t = ((x - ax) * dx + (z - az) * dz) / (L * L), d = Math.abs((x - ax) * dz - (z - az) * dx) / L, y0 = Math.min(ay, cy), y1 = Math.max(ay, cy);
         if (t > 0 && t < 1 && d <= 0.05 && y > y0 && y < y1) ganz.push(i / 8); } return { ganz }; };
     window.__hfNullen = keys => { let n = 0; const wo = []; for (const key of keys) { const f = __hfPuffer(key); if (!f) continue; for (let i = 0; i + 48 <= f.length; i += 48) { let z = true; for (let k = 0; k < 48; k++) if (f[i + k] !== 0) { z = false; break; } if (z) { n++; wo.push([key, i / 8]); } } } return { n, wo }; };
+    // Befund 10: alle Raster-Bilder (D.rasterKeys) räumlich eingeteilt – ein Punkt fragt jedes Feld aller Bilder, unabhängig vom Schlüssel, den die Schicht wählt
+    window.__hfIndex = () => { const G = new Map(), Z = 4; for (const key of [...new Set(D.rasterKeys)]) { const f = __hfPuffer(key); if (!f) continue;
+        for (let i = 0; i + 48 <= f.length; i += 48) { let a = 1e9, b = 1e9, c = -1e9, d = -1e9, nul = true; for (const k of [0, 1, 2, 5]) { const x = f[i + k * 8], z = f[i + k * 8 + 2]; if (x || z) nul = false; a = Math.min(a, x); c = Math.max(c, x); b = Math.min(b, z); d = Math.max(d, z); } if (nul) continue;
+          for (let gx = Math.floor(a / Z); gx <= Math.floor(c / Z); gx++) for (let gz = Math.floor(b / Z); gz <= Math.floor(d / Z); gz++) { const k2 = gx + ',' + gz; (G.get(k2) || G.set(k2, []).get(k2)).push([f, i]); } } }
+      return (x, y, z) => { const L = G.get(Math.floor(x / Z) + ',' + Math.floor(z / Z)) || []; let n = 0; for (const [f, i] of L) { const ax = f[i], ay = f[i + 1], az = f[i + 2], bx = f[i + 8], bz = f[i + 10], cy = f[i + 17], dx = bx - ax, dz = bz - az, l = Math.hypot(dx, dz); if (l < 1e-6) continue;
+          const t = ((x - ax) * dx + (z - az) * dz) / (l * l), dd = Math.abs((x - ax) * dz - (z - az) * dx) / l; if (t > 0 && t < 1 && dd <= 0.05 && y > Math.min(ay, cy) && y < Math.max(ay, cy)) n++; } return n; }; };
     window.__hfBytes = (key, v) => { const B = kitG[key], f = new Float32Array(48); gl.bindBuffer(gl.ARRAY_BUFFER, B.b); gl.getBufferSubData(gl.ARRAY_BUFFER, v * 32, f); return Array.from(f); };
     // ein Bild zeichnen und sofort den Bildpunkt lesen (gleiche Aufgabe, Puffer noch gültig)
     window.__hfPixel = (pts) => { zeichne(0); const W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, out = [];
@@ -68,6 +74,12 @@ const PUNKT = 'Test: Haus begehbar', START = 'Bahnhofsvorplatz (Start)', NR = 10
   const F = await p.evaluate(() => { const H = __hausInnen(); return H.fenster ? H.fenster.stat() : null; });
   console.log('HF1', JSON.stringify({ nochGanz: nach.filter(n => n).length, von: nach.length, stat: F }));
   ok('HF1', nach.every(n => n === 0), 'Öffnungen mit ganzem Feld: ' + nach.filter(n => n).length + ' von ' + nach.length);
+  // HF1 über alle erzeugten Häuser (Befund 10): über der Mitte jeder Fenster- und Haustür-Öffnung (Erzeuger = Soll H0) liegt in keinem Raster-Bild mehr ein ganzes Feld
+  const alle = await p.evaluate(() => { const H = __hausInnen(), q = __hfIndex(); let n = 0, ganz = 0, hs = 0; const bsp = [];
+    for (const nr of H.aktiv()) { const g = H.gen.haus(nr); if (!g) continue; hs++; for (const o of g.oeffnungen) { if (o.art !== 'fenster' && !(o.art === 'tuer' && (o.r === 'T' || o.r === 'H'))) continue; n++;
+        const ym = o.art === 'tuer' ? o.y0 + 1.0 : (o.y0 + o.y1) / 2; if (q(o.c[0], ym, o.c[1])) { ganz++; if (bsp.length < 4) bsp.push([nr, o.art, o.r, +ym.toFixed(2)]); } } }
+    return { haeuser: hs, oeffnungen: n, ganz, bsp }; });
+  console.log('HF1 alle', JSON.stringify(alle)); ok('HF1', alle.haeuser >= 10 && alle.oeffnungen > 200 && alle.ganz === 0, 'Öffnungen anderer Häuser mit ganzem Feld: ' + JSON.stringify(alle));
   // HF7: ausgeblendete Felder nur in erzeugten Häusern, nur an Öffnungen
   const h7 = await p.evaluate(keys => { const H = __hausInnen(), A = H.aktiv(), N = __hfNullen(Object.keys(kitG).filter(k => /^(ri|rp|g|k|p|e|a|b|c|d|f|h|l|m|n|o|q|s|t|u|v|w|x|y|z)/.test(k))), F = H.fenster ? H.fenster.stat() : null; return { nullen: N.n, schicht: F && F.geschnitten, aktiv: A.length }; }, keys);
   console.log('HF7', JSON.stringify(h7)); ok('HF7', nullVor === 0, 'vor dem Besuch schon ausgeblendete Felder: ' + nullVor);
@@ -118,7 +130,10 @@ const PUNKT = 'Test: Haus begehbar', START = 'Bahnhofsvorplatz (Start)', NR = 10
   // HF6 Abbau
   await springe(START); await bild(30);
   const h6 = await p.evaluate(([O, vor, nr]) => { const H = __hausInnen(); let diff = 0, n = 0; for (let i = 0; i < O.length; i++) { const v = vor[i]; if (!v.bytes) continue; n++; const b = __hfBytes(O[i].key, v.v); if (b.some((q, k) => q !== v.bytes[k])) diff++; } return { erzeugt: H.erzeugt(nr), n, diff }; }, [O.O, vor, NR]);
-  console.log('HF6', JSON.stringify(h6)); ok('HF6', !h6.erzeugt && h6.n === O.O.length && h6.diff === 0, 'Abbau: ' + JSON.stringify(h6));
+  console.log('HF6', JSON.stringify(h6));
+  await springe(PUNKT); await bild(40);
+  const kaputt = await p.evaluate(nr => { const st = __hausInnen().fenster.haus(nr); return st ? st.glas.filter(g => g === 0).length : null; }, NR);
+  console.log('HF4 nach Rückkehr kaputt', kaputt); ok('HF4', kaputt === 1, 'zerbrochenes Glas nach Vergessen und Erzeugen: ' + kaputt); ok('HF6', !h6.erzeugt && h6.n === O.O.length && h6.diff === 0, 'Abbau: ' + JSON.stringify(h6));
   ende();
   async function ende() {
     ok('HF7', !seite.length, 'Seitenfehler: ' + seite.slice(0, 3).join(' | '));

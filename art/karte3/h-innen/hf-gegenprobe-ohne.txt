@@ -1,0 +1,15 @@
+Ausgang {"oeffnungen":35,"ohneSchluessel":0,"felder":35,"nichtDa":true,"nullVor":0,"keys":11}
+HF1 {"nochGanz":35,"von":35,"stat":null}
+HF7 {"nullen":0,"schicht":null,"aktiv":11}
+HF4/5 null
+HF2/3 null
+HF6 {"erzeugt":false,"n":35,"diff":0}
+HF1 ROT  Öffnungen mit ganzem Feld: 35 von 35
+HF2 ROT  Rahmen fehlt (Feldrand anders): null
+HF3 ROT  Blick hinein ändert sich nicht: null · Blick hinaus ändert sich nicht: null · Mauerstück ändert sich: null
+HF4 ROT  Glas/Strahl: null
+HF5 ROT  Laibung/Brüstung: null
+HF6 ok
+HF7 ROT  ausgeblendet im Puffer 0, laut Schicht null
+GEGENPROBE ohne: HF1 schlägt an
+rc=0
