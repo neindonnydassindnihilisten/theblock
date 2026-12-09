@@ -2083,7 +2083,7 @@ if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
                 l['tuer'][1] + 1.5 * (l['tuer'][1] - l['y']) / max(1e-6, math.hypot(l['tuer'][0] - l['x'], l['tuer'][1] - l['y']))) for l in _ki])
     if _k: _ma.append(('Kiosk', _k, 'kippen_kaufen', 'Vor dem Kiosk: unten in der Mitte steht „[E] … (+n, Auswahl)“ – hier gibt es mehrere Handlungen, darum öffnet E (wie L) das Menü. „Zigaretten kaufen“ wählen (W/S, Enter): Meldung mit dem Ergebnis des Kerns und dem Bargeld.'))
     _ga = _nah([tuple(q['tuer']) for q in D.get('k3g', {}).get('automaten', []) if q.get('tuer')])
-    if _ga: _ma.append(('Geldautomat', _ga, 'einzahlen', 'Am Geldautomaten: E öffnet das Menü (Betrag wählen) – Abheben 50/100/500 DM; Einzahlen „alles“ nur, wo die Bank einen Schalter hat und er offen ist (sonst meldet der Kern den Grund).'))
+    if _ga: _ma.append(('Geldautomat', _ga, 'einzahlen', 'Am Geldautomaten: E öffnet das Menü – „Betrag wählen …“ öffnet die Betragszeile (seit U1b: W/S ± 10 DM, A/D ± 100 DM, Q höchstens, Enter); Einzahlen nur, wo die Bank einen Schalter hat und er offen ist (sonst meldet der Kern den Grund).'))
     _te = _nah([(t[1] + 1.0, t[2]) for t in D.get('k3p', {}).get('telefone', [])])
     if _te: _ma.append(('Telefonzelle', _te, 'taxi_rufen', 'An der Telefonzelle: steht nur „Taxi rufen“ an, führt E es direkt aus; klingelt das Telefon, öffnet E das Menü.'))
     _bh = _nah([(h['sx'], h['sy']) for L_ in D.get('k3oe', {}).get('linien', []) for h in L_.get('halte', []) if h.get('automat') and 'sx' in h])
@@ -2110,6 +2110,18 @@ if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
             fehlt='Ältere Seiten als 4 sind nur noch Reste (Speicher des Browsers); Laden lädt die Seite neu, wenn schon gespielt wurde; Speicherorte außer der eigenen Wohnung (Kesselhaus) kommen mit K1.'))
     for _i, _o in enumerate(_mu): D['orte'].insert(1 + _i, _o)
 # MH-M U1 Ende
+# MH-M U1b Anfang (Strang M, Auftrag 2026-12-09-1019-u1b, Bauzettel docs/plan/bauzettel-betrag-mh.md): Sprungpunkt am Geldautomaten der eigenen Bank mit Schalter, dem Start am nächsten
+if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
+    _s0 = D['orte'][0]
+    _gb = [q for q in D.get('k3g', {}).get('automaten', []) if q.get('eigene') and q.get('schalter') and q.get('tuer')]
+    if _gb:
+        _g = min(_gb, key=lambda q: math.hypot(q['tuer'][0] - _s0['x'], q['tuer'][1] - _s0['z']))
+        D['orte'].insert(1, dict(n='Test: Aktion – Betrag am Geldautomaten', x=round(_g['tuer'][0], 1), z=round(_g['tuer'][1], 1), blick=0.0, fest=1, neu=1, k='Neu zum Testen', handlung='abheben',
+            soll='Betragsmenü (Paket U1b, Wunsch 09.12., 09:41: „simples Menü zum anpassen wäre gut“): Geldautomat ' + _g['id'] + ' der eigenen Bank (ohne Gebühr, mit Schalter). L (oder E) öffnet das Menü; „Geld abheben – Betrag wählen …“ öffnet die Betragszeile: '
+                 'W/S ± 10 DM, A/D ± 100 DM, Q höchstens, Enter ausführen, Esc zurück zur Liste; mit der Maus die Zeilen anklicken. Abheben startet bei 100 DM, höchstens 1 000 DM am Spieltag (Kern). '
+                 'Einzahlen (Schalter Mo–Fr 8:30–12:30 und 14–16, Do bis 18) startet mit dem ganzen sauberen Bargeld. Genauso am Versteck und am Fach der eigenen Wohnung. Geht etwas nicht, nennt die Meldung den Grund des Kerns in eckigen Klammern.',
+            fehlt='Aussehen ist ein Platzhalter (Papierzettel, keine Bilder); Zahlen nicht eintippbar; Waschen und Bestechen behalten ihre festen Beträge.'))
+# MH-M U1b Ende
 # SPIELFASSUNG Anfang: Böden, Himmel, Zugänge (Auftrag 2026-12-03-2135-boden-zugaenge, Bauzettel docs/plan/bauzettel-boden-zugaenge.md) – nur mit SPIEL_KIT=1 und
 # SPIEL_BODEN=probe (Flächen und Türbilder bis 120 m um die 6 Probestellen, Regel 18) oder SPIEL_BODEN=stadt. Himmel, Marken und Taste O gelten überall (Bedienung, keine Bauregel).
 _SBo = os.environ.get('SPIEL_BODEN')

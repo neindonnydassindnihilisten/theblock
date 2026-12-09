@@ -66,6 +66,8 @@ const GELD_H = ['abheben', 'einzahlen', 'ins_versteck', 'aus_versteck', 'fach_ei
   // Eintrag im offenen Menü L ansteuern (W/S wie der Spieler) und mit Enter wählen
   const waehle = async (h) => { const t = await kText(h); let m = await menue(); const i = m.eintraege.findIndex(x => x.replace(/^\d · /, '').startsWith(t + ' – '));
     if (i < 0) return false; for (let n = 0; n < 80 && (await menue()).an !== i; n++) await taste('s'); if ((await menue()).an !== i) return false; await taste('Enter'); return true; };
+  // Maus wie der Spieler: Mitte des Elements anklicken (locator.click wartet bei rund 2 Bildern je Sekunde ohne Grafikkarte auf „stabil“ und läuft ab – 09.12., gemessen)
+  const mausKlick = async loc => { await loc.evaluate(e => e.scrollIntoView({ block: 'nearest' })); const b = await loc.boundingBox(); if (!b) throw new Error('nicht sichtbar'); await p.mouse.click(b.x + b.width / 2, b.y + b.height / 2); await p.waitForTimeout(200); };
   const dm = pf => (pf / 100).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' DM';
   const R = await p.evaluate(() => { const r = window.__geld().g.R; return { st: r.stueckelung * 100, grenze: r.tag_grenze * 100 }; });
 
@@ -117,11 +119,12 @@ const GELD_H = ['abheben', 'einzahlen', 'ins_versteck', 'aus_versteck', 'fach_ei
   // ---------- BW7 Maus ----------
   s0 = await stand(); await taste('l');
   { const t = await kText('abheben'); const loc = p.locator('#spielMenue .e', { hasText: t + ' – ' }).first();
-    let klick = false; try { await loc.click({ timeout: 3000 }); klick = true; } catch (e) {}
+    let klick = false, fehler = ''; try { await mausKlick(loc); klick = true; } catch (e) { fehler = String(e.message).split('\n').slice(0, 6).join(' / '); }
+    log('BW7 Klick auf den Eintrag: ' + (klick ? 'ok' : 'nicht möglich – ' + fehler.slice(0, 500)));
     m = await menue(); ok('BW7', klick && m.betrag, 'Klick öffnet keine Betragszeile');
-    if (m.betrag) { const v0 = m.betrag.pf; try { await p.locator('#spielMenue [data-b="+gross"]').click({ timeout: 3000 }); } catch (e) {}
+    if (m.betrag) { const v0 = m.betrag.pf; try { await mausKlick(p.locator('#spielMenue [data-b="+gross"]')); } catch (e) {}
       m = await menue(); ok('BW7', m.betrag && m.betrag.pf === v0 + 10000, 'Klick „+100 DM“: ' + v0 + ' → ' + (m.betrag && m.betrag.pf));
-      const v1 = m.betrag ? m.betrag.pf : 0; try { await p.locator('#spielMenue [data-b="ok"]').click({ timeout: 3000 }); } catch (e) {}
+      const v1 = m.betrag ? m.betrag.pf : 0; try { await mausKlick(p.locator('#spielMenue [data-b="ok"]')); } catch (e) {}
       await p.waitForTimeout(300); const s1 = await stand();
       log('BW7 Klick: ' + v0 + ' → ' + v1 + ', gebucht ' + (s1.bs + s1.bw - s0.bs - s0.bw));
       ok('BW7', s1.bs + s1.bw - s0.bs - s0.bw === v1 && v1 > 0, 'Klick „Ausführen“ bucht nicht ' + v1 + ' (gebucht ' + (s1.bs + s1.bw - s0.bs - s0.bw) + ')'); }
@@ -167,10 +170,25 @@ const GELD_H = ['abheben', 'einzahlen', 'ins_versteck', 'aus_versteck', 'fach_ei
     } else ok('BW6', false, 'ins Versteck nicht wählbar');
     m = await menue(); if (m.offen) await taste('Escape');
   } else log('BW6 Versteck: keins in den Daten (übersprungen)');
-  log('BW6 Fach: fach_einlegen/fach_heraus nur an eigener Wohnung – hier ' + (['fach_einlegen', 'fach_heraus'].filter(h => !(h in r6a.je)).length) + ' von 2 übersprungen (Struktur über die Schicht geprüft, wenn angeboten)');
-  // Struktur auch ohne Ort: die Varianten-Funktion der Schicht liefert für jede der sechs eine Betragsvariante, sobald ein Ziel da ist – für das Fach über den Kern-Ort der ersten Wohnung
-  const fach = await p.evaluate(() => { const S = window.__aktionen(), Im = S.T.Im; if (!Im) return { n: 0 }; const w = (Im.wohnungen ? Im.wohnungen() : null); return { n: Array.isArray(w) ? w.length : -1 }; });
-  log('BW6 Wohnungen im Kern: ' + fach.n);
+  // Fach: billigste Wohnung über den Kern kaufen (Vorbereitung, nicht geprüft), dann einlegen und herausnehmen über die Betragszeile
+  const W5 = await p.evaluate(() => { const Im = window.__aktionen().T.Im; if (!Im) return null; const X = [...Im.wohnungen.values()].sort((a, b) => a.preis_pf - b.preis_pf)[0]; return X ? { id: X.id, x: X.x, y: X.y, pf: X.preis_pf } : null; });
+  if (!W5) ok('BW6', false, 'keine Wohnung im Kern');
+  else { await hinXY(W5.x + 2, W5.y);
+    const kauf = await p.evaluate(pf => { const T = window.__aktionen().T; T.G.schoepfe('sp:konto', pf + 100000, 's', 'entwickler'); const r = T.Im.kaufen(T.Im.hier().id); T.G.schoepfe('sp:bar', 50000, 's', 'entwickler'); return r;   /* Bargeld nach dem Kauf: der Kauf nimmt Bargeld zuerst */ }, W5.pf);
+    log('BW6 Wohnung ' + W5.id + ' gekauft: ' + JSON.stringify(kauf && { ok: kauf.ok, grund: kauf.grund }));
+    const r6f = await pruefe6('Wohnung'); fall6('Wohnung', r6f);
+    ok('BW6', 'fach_einlegen' in r6f.je && 'fach_heraus' in r6f.je, 'an der Wohnung Fach nicht geprüft: ' + JSON.stringify(r6f.ueber));
+    const fachS = () => p.evaluate(() => { const T = window.__aktionen().T, F = T.G.stand(T.Im.fach(T.Im.hier().id)); return F ? F.s + F.w : 0; });
+    for (const [h, taste1, sollStart, d] of [['fach_einlegen', 'd', () => 10000, 10000], ['fach_heraus', 's', f => f, -1000]]) {
+      const f0 = await fachS(); s0 = await stand(); await taste('l');
+      if (!(await waehle(h))) { ok('BW6', false, h + ' nicht wählbar'); continue; }
+      m = await menue(); const st = m.betrag ? m.betrag.pf : -1; await taste(taste1); m = await menue(); const v = m.betrag ? m.betrag.pf : -1;
+      await taste('Enter'); await p.waitForTimeout(300); const f1 = await fachS(), s1 = await stand(), db = s1.bs + s1.bw - s0.bs - s0.bw;
+      log('BW6 ' + h + ': Start ' + st + ', nach ' + taste1.toUpperCase() + ' ' + v + ', Fach ' + (f1 - f0) + ', Bargeld ' + db);
+      const ein = h === 'fach_einlegen';
+      ok('BW6', st === sollStart(f0) && v === st + d && (f1 - f0) === (ein ? v : -v) && db === (ein ? -v : v), h + ' bucht nicht den gezeigten Betrag (Start ' + st + ', gezeigt ' + v + ', Fach ' + (f1 - f0) + ', bar ' + db + ')');
+      m = await menue(); if (m.offen) await taste('Escape'); }
+  }
 
   ok('BW0', !seite.length, 'Seitenfehler im Lauf: ' + seite.join(' | '));
   try { await p.screenshot({ path: 'betrag-welt' + (GEGEN ? '-' + GEGEN : '') + '.jpg', quality: 70 }); } catch (e) {}
