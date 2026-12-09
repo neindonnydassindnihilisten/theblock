@@ -896,6 +896,24 @@
     "docs/plan/pruefer-vorlage.md": "f491d0581eee"
    },
    "abgeglichen": "2026-12-09"
+  },
+  "autobild": {
+   "doc": "docs/plan/bauzettel-autobild-mh.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/mechaniken-plan.md",
+    "docs/plan/strang-lauf.md",
+    "docs/plan/bauzettel-nacht-0712.md",
+    "docs/plan/pruefer-vorlage.md"
+   ],
+   "hinweis": "STRANG-MH: angelegt 09.12.2026 (Lauf H 2, Paket F1).",
+   "stand": {
+    "docs/plan/mechaniken-plan.md": "049d14dd5cd5",
+    "docs/plan/strang-lauf.md": "98fa8de11103",
+    "docs/plan/bauzettel-nacht-0712.md": "a17b0a22a7aa",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee"
+   },
+   "abgeglichen": "2026-12-09"
   }
  },
  "eintraege": [
