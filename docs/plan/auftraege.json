@@ -42189,6 +42189,65 @@
      "regel": "Zweiter Prüfer als Unteragent; 20 Befunde eingearbeitet, Antwort in pruefer_vorab."
     }
    }
+  },
+  {
+   "id": "2026-12-09-2349-h2b2",
+   "zeit": "2026-12-09 23:49",
+   "eingetragen": "2026-12-09 23:5x",
+   "wortlaut": "Geplanter Lauf Strang H (strang-lauf.md 6b): Kurzstand H „Nächstes Paket“ – H2b2 Welt-Schicht der richtigen Stores auf der Probe mit MH_H2=1 (Verkäufer am Verkäuferplatz, Waren als Platzhalter an der Wand, Zeigen, Zettel, Kaufen mit der Aktionstaste; im_laden, betriebe und spieler.boden verdrahten; Prüfung zuerst als Welttest; Sprungpunkt „Test: Laden kaufen“).",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "haeuser-innen",
+   "deutung": "Fortsetzung von 2026-12-09-2250-h2b (Teil H2b2 laut Bauzettel bauzettel-laden-theke-mh.md). Kern laden_theke.js unverändert nutzen; Kaufen nur über den Kern der Ware; keine Namen, keine fal-Bilder; Karte, Generator, Motor, aktionen.js unverändert; bleibt hinter MH_H2 (Frage 13).",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Welttest zuerst test/k3-laden-theke-welt.cjs mit Ausgangswert rot (Schicht fehlt) und Gegenproben rot",
+     "status": "offen"
+    },
+    {
+     "nr": 2,
+     "text": "Schicht tools/karte3/laden_theke_schicht.js hinter MH_H2: Verkäufer, Waren, Zeigen, Zettel, Kaufen mit E, im_laden/betriebe/boden verdrahtet; Welttest grün; Sprungpunkt „Test: Laden kaufen“",
+     "status": "offen"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/strang-lauf.md": {
+     "zitat": "Jeder Strang baut seine Proben als eigene Datei (`dist/probe-m.html`, `dist/probe-h.html`, nicht committen über 50 MB)",
+     "regel": "H2b2 nur auf der Probe mit MH_H2=1; Hauptfassung unberührt, solange Frage 13 offen ist"
+    },
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "Verkäufer hinter der Theke, Waren an der Wand, mit der Hand zeigen, Zettel mit Bild, Werten, Kaufen",
+     "regel": "H2b baut genau diese fünf Stücke; Kaufen nur über den Kern der Ware"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Befunde des zweiten Prüfers als Fehler behandelt (Befund 1 behoben, Prüflücken geschlossen)"
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "**Zweck je Art** bestimmt die Stellflächen (Wohnung: Unterschlupf; Laden: Geldwäsche; Halle: Lager; Keller: Labor).",
+     "regel": "Abschnitt 5a gelesen: der Rest der Halle bleibt Halle (Lager) ohne Laden (WH72); der Laden bekommt nur den vorderen Teil"
+    },
+    "docs/plan/bauzettel-innen-ab.md": {
+     "zitat": "Tor für Autos in der Halle (mit Auto drinnen sperrt der Kern das Aussteigen – Frage F11)",
+     "regel": "Abschnitte 10 bis 10.4 gelesen: das neue Tor zwischen Laden und Halle (WH72) ist nur zu Fuß (2,0 m), kein Autotor"
+    },
+    "docs/plan/bauzettel-raster.md": {
+     "zitat": "Haustür (vorgemerkt und ohne Bild) 1,6 m breit und höchstens 2,7 m hoch, Mauer links und rechts mit Sockel, Sturz darüber",
+     "regel": "Probe 3 gelesen: eine neue Haustür in einer Rasterfassade wäre eine Änderung am Raster/der Stadt – darum Frage 13 nur mit Okay, nicht nach Vorgabe gebaut"
+    }
+   },
+   "vorab": {
+    "f1": "Kern laden_theke.js (einrichten, Theke: betrete, zeige, zettel, kaufe, verkaeufer, im_laden) auf den Häusern der Schicht haus_innen_schicht.js (window.__hausInnen().gen, dieselben Häuser wie im Node-Test, mit Ladenmodul MH_H2); Wirtschaft __wirtschaft().w, Geld __geld().g, Betriebe __betriebe().b, Sucht __ausbauA().a10.su; Figur sp (x, z, blick), steht (Fußhöhe), kam.gier.",
+    "f2": "Annahmen im Bauzettel Abschnitt H2b2, vor dem Bau im Spiel nachgesehen (Koordinaten des Erzeugers = Motor x/z ohne Spiegelung; Blickrichtung des Motors (sin g, −cos g); Sucht und Wirtschaft im Spiel vorhanden).",
+    "f3": "Neue Schicht; die Nähe der Sucht ist im Kern schon gelöst (WH81) – hier nur verdrahten.",
+    "f4": "test/k3-laden-theke-welt.cjs vor der Schicht, Ausgangswert auf der Probe ohne Schicht rot, Gegenproben über ?ladentheke=<art>.",
+    "f5": "Bild aus Sicht der Figur am Kundenplatz: Verkäufer hinter dem Tresen, Kärtchen an der Wand, Zettel unten; vorher Grauraum ohne Verkäufer und Waren. Der Projektinhaber sieht es, wenn MH_H2 in die Hauptfassung darf (Frage 13).",
+    "f6": "Kleinster Schritt: Schicht hinter MH_H2 auf der Probe; Kern, Motor, aktionen.js, Karte, Generator unverändert."
+   }
   }
  ]
 }

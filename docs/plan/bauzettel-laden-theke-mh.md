@@ -66,3 +66,38 @@ HT0–HT7 grün über alle Läden mit Warenwand, Ausgangswert rot, Gegenproben r
 16. Stille Sprünge → Erzeuger-Fehler und fehlende Häuser zählen jetzt als HT0 rot; übrige Sprünge werden gezählt ausgegeben.
 17. HT7 prüft jetzt auch „reicht“ nach der Rundreise des Zustands.
 - Dazu gefunden beim Schärfen: zwei Haken in einer Richtung vom Kunden (Auslage vor dem Wandhaken) – Zeigen kennt nur die Richtung → Haken mindestens 6° auseinander (WH83).
+
+---
+
+# H2b2 – Welt-Schicht (Lauf H 17, Auftrag 2026-12-09-2349-h2b2)
+
+## 09.12.2026, 23:50 – Bauzettel H2b2
+
+## Quellen
+- Wie H2b1 (oben): Entscheidung 09.12., 00:42 (`geplant-nicht-im-plan.md` 9), `erfahrungen.md` Zeile 103, `mechaniken-plan.md` Strang H, H2 (Stand 09.12.).
+- `strang-lauf.md` 3b (b), (c) (Stand 09.12., 01:30): Probe als eigene Datei, gemeinsame Datei `welt3.py` nur im markierten Abschnitt (`MH-H H2b`).
+- Kurzstand H „Nächstes Paket“ (Stand Lauf 16): Verkäufer am Verkäuferplatz, Waren als Platzhalter mit Preisschild, Hand zeigt, Zettel, Kaufen mit der Aktionstaste; `im_laden`, `betriebe`, `spieler.boden` verdrahten; Sprungpunkt „Test: Laden kaufen“.
+- `aktionen_schicht.js` (Strang M, M1c/U2, Stand 09.12.): Taste E an `window` (Blasenphase), `window.__tname('KeyE')`, `window.__taste`.
+- `haus_innen_schicht.js` (H1c/H1b/H2a): Häuser, Erzeuger `gen`, Zeichen-Haken `__hiZeichne`, Grauraum-Darstellung.
+
+## Annahmen (vor dem Bau im Spiel bzw. Code nachgesehen)
+1. Der Erzeuger rechnet in Motor-Koordinaten (x, z) ohne Spiegelung – `haus_innen_schicht.js` ruft `gen.frei(nr, x, z, …)` mit `sp.x`, `sp.z`; der Kern nimmt `spieler.y` als z (Node-Test `k3-laden-theke.cjs` ebenso).
+2. Vorwärts des Motors ist (sin g, −cos g) – `kampfprobe_schicht.js` Zeile 46 und 69; der Kern misst Winkel als atan2(dx, dz) → Blick = atan2(sin g, −cos g).
+3. Wirtschaft, Geld, Betriebe und Sucht der Seite heißen `__wirtschaft().w`, `__geld().g`, `__betriebe().b`, `__ausbauA().a10.su` (aktionen_schicht.js Zeilen 16–28, ausbau_a_probe.js 434).
+4. `sucht.js` liest `this.im_laden` bei jeder Abstandsfrage (Zeile 58) – nachträglich setzen genügt.
+5. Kiosk L183 (Haus 107250): Kern-Einrichtung mit 3 Haken am Regal (Zigaretten, Zeitung, Flachmann) – in Node nachgerechnet (Lauf 17); L175 (107247): 3 Haken an der Wand.
+6. Ein Fang-Hörer an `window` läuft vor dem Hörer der Aktionsschicht (auch bei `window.dispatchEvent`, Ziel-Phase: Chrome ruft Fang-Hörer zuerst).
+
+## Verbindungsplan
+- Liest: Häuser-Schicht (aktive Häuser, Erzeuger), Kern `laden_theke.js`, Wirtschaft, Geld, Betriebe, Sucht, Uhr der Welt, Figur (`sp`, `steht`, `kam`).
+- Schreibt: nur über den Kern (`kaufe` → `sucht.kaufe` bzw. `wirtschaft.spieler_kauft` → `geld.bezahle`); `Sucht.im_laden` wird gesetzt.
+- Nie: Kauf ohne offenen Zettel; E fangen, wenn kein Zettel offen ist (sonst wären die Aktionen im Laden tot); im Geschoss über dem Laden „im Laden“; Bild ohne MH_H2; Änderung an Motor, Kern, `aktionen.js`, Karte.
+- Gemessen mit `test/k3-laden-theke-welt.cjs` (LTW1–LTW8, Gegenproben 0, unsichtbar, ohnee, ohneboden, ohnesucht, starr).
+
+## Wahlen (entschieden nach Vorschlag, 09.–11.12., kippbar)
+- **WH84 Zeigen per Blick:** kein eigener Knopf; in Schulter- und Ich-Sicht zeigt die Kamera, sonst die Figur. Die Figur streckt einen Arm (Grauraum-Stab) zum gezeigten Haken, das Kärtchen bekommt einen gelben Rahmen.
+- **WH85 Taste E:** nur bei offenem Zettel kauft E (Fang-Hörer vor der Aktionsschicht); ohne Zettel geht E unverändert an die Aktionen.
+- **WH86 Darstellung:** Verkäufer als Grauraum-Figur (Körper, hellere Brust vorn, Kopf; „reicht“ = Arm nach vorn), Waren als Kärtchen 0,3 × 0,3 m mit Preisschild, zum Kundenplatz gedreht. Keine Bilder, keine Namen (Papierpuppe und fal-Bilder erst nach Stilprüfung, Plan 4a).
+
+## Was nicht
+Kein Bild, kein Name, keine Änderung am Kern `laden_theke.js`, an `aktionen.js`, Motor, Karte, Generator; nicht in der Hauptfassung (Frage 13).

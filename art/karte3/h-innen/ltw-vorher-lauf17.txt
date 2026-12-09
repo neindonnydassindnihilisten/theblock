@@ -1,0 +1,10 @@
+LTW1 ROT 3: Sprungpunkt fehlt: Test: Laden kaufen | L183: Laden oder Einrichtung fehlt {"L":true} | L175: Laden oder Einrichtung fehlt {"L":true}
+LTW2 ROT 2: L183: nicht geprüft (Einrichtung fehlt) | L175: nicht geprüft (Einrichtung fehlt)
+LTW3 ROT 2: L183: nicht geprüft (Einrichtung fehlt) | L175: nicht geprüft (Einrichtung fehlt)
+LTW4 ROT 2: L183: nicht geprüft (Einrichtung fehlt) | L175: nicht geprüft (Einrichtung fehlt)
+LTW5 ROT 2: L183: nicht geprüft (Einrichtung fehlt) | L175: nicht geprüft (Einrichtung fehlt)
+LTW6 ROT 2: L183: nicht geprüft (Einrichtung fehlt) | L175: nicht geprüft (Einrichtung fehlt)
+LTW7 ROT 2: L183: nicht geprüft (Einrichtung fehlt) | L175: nicht geprüft (Einrichtung fehlt)
+LTW8 grün
+ERGEBNIS ROT (7 Regeln)
+RC 1
