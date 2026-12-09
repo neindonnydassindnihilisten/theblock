@@ -1953,3 +1953,8 @@ Offen waren `erfahrungen.md` 9, 14, 15, 16, 17, 18 (3, 6, 7, 8, 10, 11, 12 hatte
 - **Keine Beziehungen/Dates** wie in San Andreas.
 - **Radio:** M10 baut das System zum Einspielen (Senderformat, Ordner, Mischregel, Zeit- und Themenbezug, Anleitung `docs/radio-anleitung.md` für die Kollegen); bis zur Lieferung Platzhalter.
 - **Berichtigung 00:53:** „bei 3. habe ich missverstanden. Die Jobs sind erstmal nicht sehr wichtig, ich dachte du meinst generell die Systeme für Notdienst und Feuerwehr. Diese sind wichtig.“ → M17 = Notdienste als Weltsysteme (Krankenwagen, Notarzt, Feuerwehr, Zusammenspiel mit der Polizei) in der Hauptreihe; Spieler-Jobs als Reserve R7.
+
+## 09.12.2026, 01:00 – Kampf-Prototyp für morgen; Bewertung des Motors
+- Wortlaut (00:59): „Wie gut können wir die Mechaniken überhaupt bauen ohne eine richtige Gameengine zu haben? Wie flüssig können die animationen sein wenn, wie gut kann wird sich schießen und kämpfen anfühlen? Das sind auch wichtige Fragen vor dem Bau von allem.“ (01:00) „Lass laufen und bau den Prototyp nachdem dafür wichtige Mechaniken schon gebaut wurden, sodass man morgen testen kan.“
+- Bewertung `motor-bewertung.md`: Treffer-Gefühl, Steuerung, Kamera, Schießen, Deckung im eigenen Motor gut machbar; Grenze ist die Animation (Papierpuppe ohne Skelett), Physik per Bibliothek nachrüstbar. Empfehlung: jetzt nicht umziehen, Prototyp testen, danach entscheiden (Skelett plus Physik im eigenen Motor oder Godot-Probetag).
+- Paket **P Kampf-Prototyp**: Strang H direkt nach M0, Ziel Abendfassung 09.12.; darf den Motor als eigene Schicht oder Kopie ändern, mit Bauzettel.

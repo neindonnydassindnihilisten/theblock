@@ -1,0 +1,49 @@
+# THE BLOCK – Wie weit trägt der eigene Motor? Kampf, Schießen, Animation (09.12.2026, 01:0x)
+
+**Anlass:** „Wie gut können wir die Mechaniken überhaupt bauen ohne eine richtige Gameengine zu haben? Wie flüssig können die Animationen sein, wie gut wird sich Schießen und Kämpfen anfühlen?“ (09.12., 23:59)
+
+## 1. Was der Motor heute ist (nachgesehen)
+- `tools/welt_motor.html`: eigener WebGL2-Motor ohne Bibliothek, rund 100 KB. Karte, Raster, Häuser, Verkehr, Leute, Fahren und 3 Sichten plus Flug.
+- Figuren sind **Papierpuppen aus gezeichneten Teilen** (`puppeS`/`puppeV`, Ansicht von vorn, hinten und der Seite, wenige Gangbilder). Ein Skelett mit Gelenken und Übergängen gibt es nicht.
+- Physik: nur die Fahrphysik (`fahren.js`) und einfache Kollision. Keine Starrkörper, kein Ragdoll.
+- Gemessen auf dem Mac (M5, 07.12.): rund 34 Bilder/s im **verdeckten** Fenster (gedrosselt) und 0,4–0,8 ms je Bild. Es ist also viel Luft.
+- Kampf als Rechnung gibt es schon (`nahkampf.js`, `schuss.js`, `wurf.js`, `kampfreaktion.js`, `leben.js`), aber noch nicht als Gefühl im Spiel.
+
+## 2. Was ein Kampf braucht, der sich gut anfühlt, und wie es hier steht
+| Teil | Was es braucht | Im eigenen Motor | Bewertung |
+|---|---|---|---|
+| **Treffer-Gefühl** | Hitstop (50–80 ms Stillstand), Kamera-Wackeln, Rückstoß, Aufblitzen, Ton, Einschüsse, Blut als bunte Tinte | alles selbst baubar, wenig Code | **gut machbar**. Das Gefühl ist hier Design, nicht Engine. |
+| **Steuerung** | sofortige Reaktion, Puffer für Eingaben, Konter-Fenster (Sleeping Dogs) | reine Logik, liegt in den Kernen | **gut machbar** |
+| **Kamera** | Schulter beim Zielen, Nachziehen, Wackeln, Zoom | Kamera ist eigener Code | **gut machbar** |
+| **Zielen und Schießen** | Strahl gegen Welt, Fadenkreuz, Streuung, Rückstoß, Mündungsfeuer | Strahlen gegen Häuser und Innenräume kommen mit H5 | **gut machbar** |
+| **Deckung** | an Wand oder Auto andocken, herausschauen | Logik und Kamera selbst | **machbar** |
+| **Animation** | flüssige Übergänge (laufen → schlagen → getroffen → fallen), Mischen, Füße am Boden | Papierpuppe mit wenigen Bildern. Flüssig wird es erst mit eigenem **Skelett für die Puppe** (Gelenke drehen, Übergänge rechnen). Das ist rund eine Woche Lauf-Arbeit. | **die eigentliche Grenze**. Mit gezeichneten Teilen wird es eher wie Cuphead oder Paper Mario als wie GTA V. Die Bewegungen muss jemand entwerfen, fal kann keine Animation liefern. |
+| **Physik** | Umfallen (Ragdoll), Kisten, Glas | fehlt. Lässt sich mit einer Physik-Bibliothek für den Browser (z. B. Rapier als WebAssembly) in die HTML-Datei holen | **machbar mit Bibliothek**, mittlerer Aufwand |
+| **Werkzeuge** | Editor, Profiler, Animations-Editor | fehlen, alles über Code und Tests | **Nachteil**, macht jede Feinabstimmung langsamer |
+| **Testen** | flüssig spielen | in der Cloud rund 1–2 Bilder/s. Fühlen kannst nur du am Mac. | **größter Engpass im Ablauf** |
+
+**Kurz:** Schießen und Treffer-Gefühl können im eigenen Motor gut werden. Das Kampf-Gefühl à la Sleeping Dogs hängt vor allem an der Animation, und die muss man hier selbst bauen. Das ist machbar, aber Arbeit, und es sieht anders aus als bei einer großen Engine.
+
+## 3. Vergleich mit einem Umzug
+| | Eigener Motor (weiter) | Godot 4 | Unity | Unreal 5 |
+|---|---|---|---|---|
+| Animation | selbst bauen (Skelett für Papierpuppe) | eingebaut: Skelett, AnimationTree, Mischen | sehr stark (Mecanim), viele fertige Bewegungen | am stärksten (Motion Matching) |
+| Physik | Bibliothek nachrüsten | eingebaut (Jolt) | eingebaut | eingebaut (Chaos) |
+| Was mitkommt | alles: 50 Kerne, Karte, Raster, Häuser, Tests, eine HTML-Datei | Karte als Daten übernehmbar, **Kerne neu in GDScript/C#** | dto. in C# | dto. in C++/Blueprints |
+| Von hier aus bauen und prüfen | ja, wie bisher | Logik ohne Bild in der Cloud prüfbar, Bild nur bei dir | schwer: Editor, Konto, Lizenz | kaum: riesig, braucht starke Grafikkarte |
+| Passt zum gezeichneten Stil | ja | ja | ja | überdimensioniert |
+| Aufwand für den Umzug | – | grob 2–4 Wochen Läufe für den Kern, danach alles neu prüfen | mehr | viel mehr |
+| Risiko | Animation bleibt Eigenbau | Umzug wirft Wochen zurück, eine Datei wird zum Projektordner | Lizenzbedingungen vor einer Entscheidung neu prüfen; schwer zu steuern ohne Editor | kaum von hier zu steuern |
+
+## 4. Empfehlung
+1. **Jetzt nicht umziehen.** Morgen den Kampf-Prototyp im eigenen Motor testen (Paket P im Plan). Erst danach entscheiden, ob das Gefühl reicht.
+2. Fühlt sich der Prototyp hölzern an, liegt das fast sicher an der Animation. Dann gibt es zwei Wege: (a) Skelett für die Papierpuppe plus Physik-Bibliothek im eigenen Motor, oder (b) ein **Godot-Probetag**: dieselbe Kampfszene in Godot, Seite an Seite verglichen, bevor irgendetwas umzieht.
+3. Unity und Unreal empfehle ich für dieses Projekt nicht: zu schwer von hier aus zu bauen und zu prüfen.
+
+## Quellen
+- `tools/welt_motor.html` (Figur `figur()`/`puppeS`/`puppeV`, Zeilen 395–399), `src/k3/nahkampf.js`, `schuss.js` (Kopfzeilen), `/mnt/project-files/5-technik/the-block-gpu-tests.md` (Mac-Messung 07.12.), `entscheidungen.md` 11.11. 19:12 (Kampf nach Sleeping Dogs, Web-Technik bleibt, Umzug möglich halten).
+- Engine-Fähigkeiten aus allgemeinem Wissen (Stand Mitte 2026), nicht neu nachgeschlagen; Lizenzen vor einer Entscheidung prüfen.
+
+## Annahmen
+- „2–4 Wochen“ für den Godot-Umzug ist eine Schätzung ohne Messung.
+- „rund eine Woche“ für ein Puppen-Skelett ist eine Schätzung.
