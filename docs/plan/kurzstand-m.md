@@ -46,7 +46,7 @@
 
 ## Fragen an den Projektinhaber
 000. (U1) Start im Hauptmenü, Esc = Pause, Speichern nur in der eigenen Wohnung (bis das Kesselhaus kommt), 4 ladbare Seiten, alle Reste am Rand (W-U1-1…9) – so lassen? Aussehen nur als Platzhalter (Papier, keine Bilder) – sollen Bilder kommen (fal, bis 5)?
-00. (M1c) Taste E: direkt nur bei genau einem Angebot, sonst Menü (W-M1-9) – so lassen? Beträge am Automaten 50/100/500 DM, Einzahlen „alles“ (W-M1-10)?
+00. (M1c) beantwortet 09.12., 09:41: Taste E bleibt so (W-M1-9); Beträge über ein einfaches Menü zum Anpassen (→ U1b).
 1. Wächter: `welt_motor.html` und alte Hauptspieldatei in den Bezugsstand `test/k3-stand-gesamt.json` aufnehmen (gleich streng, neuer Bezug)?
 2. Fahrtest Teil 4: Schaden der Probe für diesen Teil abschalten (Regel im Spiel bleibt)?
 3. Testzahlen an die Daten von D aus den Daten zählen (Vorschlag 6.6)?
@@ -60,5 +60,6 @@
 - Hauptfassung sha1 0593f6da03b0 im Projekt als AKTUELL_2026-12-09 (M1-Stand umbenannt in `2026-12-09-0757_hauptspiel-raster-stadt-m1.html`), README nachgezogen.
 
 ## Nächstes Paket
+- **U1b zuerst (Wunsch 09.12., 09:41: „simples Menü zum anpassen wäre gut“):** am Geldautomaten (und sinngemäß Einzahlen, Fach, Versteck) statt fester Beträge ein kleines Menü, in dem man den Betrag anpasst (z. B. W/S oder Pfeile in 10-DM-Schritten, größere Schritte, Bestätigen), über die Aktionsschicht (`aktionen_schicht.js` VAR) und das Menü L; ob es geht, sagt weiter der Kern (geld.js). Kleiner Bauzettel, Prüfung zuerst.
 - **U2** (HUD und Meldungen: Geld nur bei Änderung + Portemonnaie, Armbanduhr der Figur statt Daueranzeige, Fahndung, Leben, Waffe; Meldungen; Aktionsanzeige), dann **U3** (Stadtplan mit festen Straßen-/Viertelnamen als Platzhalter, Minikarte, Ping nur Karte/Radar, Telefon, Inventar, Statistikseite im Pausenmenü), dann K1–K4.
 - Bau der Hauptfassung (rund 45 s): `env MH_M=1 MH_H=1 SPIEL=1 SPIEL_KIT=1 SPIEL_BILDER=stadt SPIEL_RASTER=stadt SPIEL_BODEN=stadt GAMEDESIGN=1 AUSBAU_A=1 AUSBAU_B=1 AUSBAU_C=1 AUSBAU_D=1 INNEN=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json <ordner> --aus <datei>`.

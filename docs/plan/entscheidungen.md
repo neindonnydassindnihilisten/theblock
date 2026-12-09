@@ -1986,3 +1986,9 @@ Offen waren `erfahrungen.md` 9, 14, 15, 16, 17, 18 (3, 6, 7, 8, 10, 11, 12 hatte
 ## 09.12.2026, 01:30 – Zwei Läufe gleichzeitig, bis Samstag
 - Wortlaut: „Es können ruhig zwei gleichzeitig bauen bis morgen. Wir müssen bis Samstag Abend das Limit verbrauchen.“
 - M und H bauen gleichzeitig mit eigener Sperre (`auto-lauf-m.json`, `auto-lauf-h.json`), Regeln gegen Überschreiben in `strang-lauf.md` 3b; Ende Samstag 12.12.2026, 23:00 (Berlin). Geplante Aufgaben neu angelegt.
+
+## 09.12.2026, 09:41 – Antworten auf die Fragen von Strang M (M1c)
+- Wortlaut: „1. passt erstmal, wenn das unbequem ist überlege ich mir was 2. simples Menü zum anpassen wäre gut 3. Ja 4. Ja 5. Ja“ (3–5 betreffen Strang H, dort eingetragen).
+- **Taste E** (W-M1-9): bleibt vorerst so – E führt nur bei genau einem Angebot direkt aus, sonst Menü. Kann sich ändern, wenn es unbequem ist.
+- **Beträge am Geldautomaten** (W-M1-10): statt fester 50/100/500 DM ein einfaches Menü, in dem man den Betrag anpasst (gilt sinngemäß für Einzahlen, Fach, Versteck). Strang M baut es als kleines Paket vor U2.
+
