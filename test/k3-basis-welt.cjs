@@ -2,7 +2,7 @@
 // Vor dem Einbau geschrieben (Regel 14; Ausgangswert auf der Hauptfassung vor K1b). Aufruf aus einem Arbeitsordner:
 //   node --max-old-space-size=6000 /home/claude/theblock/test/k3-basis-welt.cjs <datei> [--gegenprobe=<art>]
 //  KB0 lädt ohne Seitenfehler; Basis-Kern in der Welt der Seite als letztes System (wie gesamt_c.js in Node)
-//  KB1 Neues Spiel (Hauptmenü, ?anfang=1): drei Blätter mit dem Text des Kerns, Welt steht; danach Figur am Bahnhofsvorplatz (Motor), Bargeld 0, Ziel = Kesselhaus-Tür
+//  KB1 Neues Spiel (Hauptmenü, ?anfang=1): drei Blätter mit dem Text des Kerns (weiter mit Enter, Leertaste, Klick), Welt steht (Runde), L/E erreichen nichts, Esc = Pause und zurück; danach Figur am Bahnhofsvorplatz (Motor), Bargeld 0, Ziel = Kesselhaus-Tür
 //  KB2 Figur hinter die Tür → angekommen; Hinweiszeile = Ba.hinweis(); Ziel der Basis weg
 //  KB3 Höhe aus dem Motor: Sprung auf die Empore (Bett) h ≈ 9,7, in die Halle h ≈ 3,7; Bett-Handlungen nur oben
 //  KB4 Schlafen über die Handlung der Aktionsschicht: Uhr + 8 Spielstunden
@@ -76,9 +76,23 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
     ok('KB0', l0.ba, 'kein T.Ba in der Welt der Aktionsschicht'); ok('KB0', l0.systeme[l0.systeme.length - 1] === 'basis', 'Basis nicht letztes System: ' + J(l0.systeme.slice(-3)));
     ok('KB0', m0 && m0.zustand === 'haupt', 'Hauptmenü fehlt: ' + J(m0)); ok('KB0', !fehler.length, 'Seitenfehler: ' + fehler.slice(0, 3).join(' | '));
     // ---------- KB1 Neues Spiel ----------
+    // die Figur zuerst 60 m vom Startort weg, damit die Versetzung an den Bahnhofsvorplatz gemessen wird (zweiter Prüfer K1b, Befund 9)
+    await ev(() => { const s = window.__sp, W = window.__aktionen().T.W; s.x += 60; W.spieler.x = s.x; W.spieler.y = s.z; });
     await page.keyboard.press('Enter'); await warte(900);
-    const folge = [];
-    for (let i = 0; i < 3; i++) { const l = await lage(); folge.push({ anfang: l.anfang, text: l.text, blatt: l.blatt, pause: l.pause }); await page.keyboard.press('Enter'); await warte(900); }
+    const folge = [], runde = () => ev(() => window.__aktionen().T.W.runde), menueL = () => ev(() => { const e = document.getElementById('spielMenue'); return !!e && getComputedStyle(e).display !== 'none'; });
+    // Blatt 1: Tasten L und E (spätere Schichten) erreichen nichts, die Welt steht (Runde fest) – Befunde 2 und 9; weiter mit Enter
+    // Blatt 2: Esc öffnet die Pause, Esc schließt sie – die Welt steht weiter (Befund 4); weiter mit Leertaste; Blatt 3: weiter mit Klick (W-K1b-2)
+    for (let i = 0; i < 3; i++) {
+      const l = await lage(), r0 = await runde(); let extra = {};
+      if (i === 0) { await page.keyboard.press('KeyL'); await page.keyboard.press('KeyE'); await warte(1500); extra = { menueL: await menueL(), runde: (await runde()) - r0, anfang: (await lage()).anfang }; }
+      if (i === 1) { await page.keyboard.press('Escape'); await warte(700); const mp = await M(); await page.keyboard.press('Escape'); await warte(1200); extra = { pause_menue: mp && mp.zustand, nach: await M(), runde: (await runde()) - r0, anfang: (await lage()).anfang }; }
+      folge.push({ anfang: l.anfang, text: l.text, blatt: l.blatt, pause: l.pause, extra });
+      if (i === 0) await page.keyboard.press('Enter'); else if (i === 1) await page.keyboard.press('Space'); else await page.mouse.click(640, 450);
+      await warte(900);
+    }
+    ok('KB1', !folge[0].extra.menueL && folge[0].extra.runde === 0 && folge[0].extra.anfang === 'knast', 'unter dem Blatt: Menü L offen oder Welt lief oder Blatt sprang: ' + J(folge[0].extra));
+    ok('KB1', folge[1].extra.pause_menue === 'pause' && folge[1].extra.nach && folge[1].extra.nach.zustand === 'spiel' && folge[1].extra.nach.pause && folge[1].extra.runde === 0 && folge[1].extra.anfang === 'anwalt',
+      'Esc unter dem Blatt: Pause und zurück, Welt muss stehen: ' + J(folge[1].extra));
     await schritte(3);
     const l1 = await lage();
     log('KB1 Blätter ' + J(folge) + ' · danach ' + J({ anfang: l1.anfang, sp: l1.sp, start: l1.start, bar: l1.bar, ziel: l1.ziel, tuer: l1.tuer, blatt: l1.blatt, pause: l1.pause }));
@@ -123,7 +137,7 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
     ok('KB4', r4 && r4.ok, 'Schlafen abgelehnt: ' + J(r4)); ok('KB4', u1 - u0 >= 8 * 3600 && u1 - u0 <= 8 * 3600 + 120, 'Uhr nicht + 8 h: ' + (u1 - u0));
     // ---------- KB5 Lager ----------
     await sprung(SPRUNG.lager); await schritte(3);
-    const w0 = await ev(() => { const T = window.__aktionen().T; return { waffen: T.Q.inventar.waffen.slice(), tasche: Object.assign({}, T.Wa.tasche), sorten: Object.keys(T.Wa.R.sorten) }; });
+    const w0 = await ev(() => { const T = window.__aktionen().T; return { waffen: T.Q.inventar.waffen.slice(), tasche: Object.assign({}, T.Wa.tasche), sorten: Object.keys(T.Wa.R.sorten), mun: T.Sw.munition('pistole') }; });
     const v5a = await varianten('kh_waffe_ablegen');
     const r5 = await tue('kh_waffe_ablegen', 'pistole');
     const w1 = await ev(() => { const T = window.__aktionen().T; return { waffen: T.Q.inventar.waffen.slice(), lager: T.Ba.lager() }; });
@@ -135,6 +149,12 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
     ok('KB5', r5 && r5.ok && w1.lager.waffen.includes('pistole') && !w1.waffen.includes('pistole'), 'Einlagern wirkt nicht: ' + J(r5));
     ok('KB5', J([...v5h].sort()) === J([...w1.lager.waffen].sort()), 'Auswahl „aus dem Lager“ ≠ Lager: ' + J(v5h));
     ok('KB5', s5 && v5w.some(a => a && a.sorte === s5 && a.n === 1) && v5w.some(a => a && a.sorte === s5 && a.n === w0.tasche[s5]), 'Ware-Auswahl ohne 1/alles für ' + s5 + ': ' + J(v5w).slice(0, 200));
+    // Holen nach einigen Schritten: Waffe wieder bei der Figur, Munition wie vor dem Einlagern (zweiter Prüfer K1b, Befunde 1 und 11)
+    await schritte(4); const r5h = await tue('kh_waffe_holen', 'pistole'); await schritte(3);
+    const w2 = await ev(() => { const T = window.__aktionen().T; return { waffen: T.Q.inventar.waffen.slice(), mun: T.Sw.munition('pistole') }; });
+    log('KB5 holen ' + J(r5h) + ' · ' + J(w2) + ' · Munition vorher ' + J(w0.mun));
+    ok('KB5', r5h && r5h.ok && w2.waffen.includes('pistole') && J(w2.mun) === J(w0.mun), 'Holen: Waffe oder Munition anders: ' + J(w2) + ' statt ' + J(w0.mun));
+    await tue('kh_waffe_ablegen', 'pistole');
     if (s5) { const r5w = await tue('kh_ware_ablegen', { sorte: s5, n: 1 }); const lw = await ev(() => window.__aktionen().T.Ba.lager().ware); ok('KB5', r5w && r5w.ok && lw[s5] === 1, 'Ware einlagern wirkt nicht: ' + J(r5w) + ' ' + J(lw)); }
     // ---------- KB6 Schrank ----------
     await sprung(SPRUNG.schrank); await schritte(3);
@@ -152,6 +172,7 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
     const seite = await ev(() => { const m = window.__menue(), b = m.buch(); const s = b.seiten[b.seiten.length - 1]; return s ? { nr: s.nr, ba: s.ba || null } : null; });
     log('KB7 Speichern ' + J(r7) + ' · Seite ' + J(seite));
     ok('KB7', r7 && r7.ok, 'Speichern am Bett abgelehnt: ' + J(r7));
+    ok('KB7', vor.lager.waffen.length > 0 && vor.anfang === 'angekommen', 'Vorbedingung: Lager leer oder Anfang nicht angekommen – KB7 hätte nichts gemessen (Befund 12): ' + J(vor));
     ok('KB7', seite && seite.ba && J(seite.ba) === J(vor), 'Seite trägt die Basis nicht: ' + J(seite && seite.ba));
     if (seite) {
       await ev(nr => { window.__menue().fuehre({ art: 'neu_laden', nr }); }, seite.nr);

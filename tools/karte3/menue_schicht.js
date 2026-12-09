@@ -56,8 +56,8 @@
     const bar = stand.teile && stand.teile.geld ? stand.teile.geld.toepfe.find(t => t.id === 'sp:bar') : null;
     const r = M3.seite_neu(buch, stand, { echt: jetzt(), bar_pf: bar ? bar.s + bar.w : null, ruf: stand.teile && stand.teile.aufstieg ? stand.teile.aufstieg.ruf : null,
       wohnung: (stand.teile && stand.teile.immobilien && stand.teile.immobilien.wohnungen.map(w => w.id).join(', ')) || null, entw: !!(o && o.entwickler),
-      stat: St && stT() && GEGEN !== 'stat_seite' ? St.grundstock(stT(), statBasis) : undefined,   // MH-M U3c: Grundstock der Taten in die Seite
-      ba: baZ() });   // MH-M K1b: Zustand der Basis in die Seite   // MH-M U3c: Grundstock der Taten in die Seite
+      stat: St && stT() && GEGEN !== 'stat_seite' ? St.grundstock(stT(), statBasis) : undefined,
+      ba: baZ() });   // MH-M U3c: Grundstock der Taten in die Seite; MH-M K1b: Zustand der Basis in die Seite   // MH-M U3c: Grundstock der Taten in die Seite
     if (!buchSchreiben(r.buch)) { if (m.zustand === 'spiel') fuehre(m.zurueck()); else zeichne(); return; }
     m.zeige_seite(r.nr); oeffne();
   }
@@ -70,7 +70,8 @@
   if (Sp && typeof Sp.lade === 'function') {
     const origB = Sp.lade.bind(Sp);
     Sp.lade = S => { const r = origB(S); const Ba = baK(); if (r && r.ok && S && Ba) { const se = buch.seiten.filter(q => q.t === S.t && q.ort && S.ort && q.ort.x === S.ort.x && q.ort.y === S.ort.y).pop();
-      const z = se && se.ba ? Ba.zustand_schreibe(se.ba) : null; if (!z || !z.ok) Ba.zustand_schreibe({ anfang: null, einstieg: { aktiv: false, erledigt: [] }, lager: { waffen: [], ware: {} }, kleider: [] }); } return r; };
+      const z = se && se.ba ? Ba.zustand_schreibe(se.ba) : null; if (!z || !z.ok) Ba.zustand_schreibe({ anfang: null, einstieg: { aktiv: false, erledigt: [] }, lager: { waffen: [], ware: {}, mun: {} }, kleider: [] });
+      if (window.__basisSchicht) window.__basisSchicht.nachLaden(); } return r; };
   }
   // MH-M K1b Ende
   if (Sp && typeof Sp.speichere === 'function') {
@@ -160,7 +161,7 @@
   // ---------- Befehle ausführen ----------
   const tastenLos = () => { if (window.__taste) for (const t in window.__taste) window.__taste[t] = 0; };
   function oeffne() { tastenLos(); window.__pause = einst.pause_haelt_welt; if (window.__menueTon) window.__menueTon.halt(true); if (document.pointerLockElement) document.exitPointerLock(); sel = 0; zeichne(); }
-  function schliesse() { tastenLos(); meldung = ''; window.__pause = false; if (window.__menueTon) window.__menueTon.halt(false); zeichne(); }
+  function schliesse() { tastenLos(); meldung = ''; window.__pause = !!(window.__basisSchicht && window.__basisSchicht.offen());   /* MH-M K1b: unter dem Ladeblatt steht die Welt weiter (zweiter Prüfer K1b, Befund 4) */ if (window.__menueTon) window.__menueTon.halt(false); zeichne(); }
   // Startsicht – außer die Adresse nennt eine Sicht (?m=, Werkzeug; zweiter Prüfer U1, Befund 11)
   function starte() { if (window.__sicht && !new URLSearchParams(location.search).has('m')) window.__sicht(einst.sicht.start); schliesse(); }
   function ladeStand(nr) {

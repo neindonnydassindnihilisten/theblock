@@ -72,8 +72,11 @@
     kh_anziehen: () => (T.Ba && T.Q ? T.Ba.kleider().filter(k => k !== T.Q.kleidung).map(k => ({ t: '[Kleidung ' + k + ']', arg: k })) : []),
     kh_waffe_ablegen: () => (GEGEN_BA === 'varianten' ? [] : T.Q && T.Q.inventar ? T.Q.inventar.waffen.map(w => ({ t: '[' + w + ']', arg: w })) : []),
     kh_waffe_holen: () => (T.Ba ? T.Ba.lager().waffen.map(w => ({ t: '[' + w + ']', arg: w })) : []),
-    kh_ware_ablegen: () => (T.Wa ? sorten().filter(s => T.Wa.tasche[s] > 0).flatMap(s => [...new Set([1, Math.min(10, T.Wa.tasche[s]), T.Wa.tasche[s]])].map(n => ({ t: n + ' × [' + s + ']' + (n === T.Wa.tasche[s] ? ' (alles)' : ''), arg: { sorte: s, n } }))) : []),
-    kh_ware_holen: () => { const L = T.Ba ? T.Ba.lager().ware : {}; return Object.keys(L).flatMap(s => [...new Set([1, Math.min(10, L[s]), L[s]])].map(n => ({ t: n + ' × [' + s + ']' + (n === L[s] ? ' (alles)' : ''), arg: { sorte: s, n } }))); },
+    /* Mengen 1 / 10 / alles (W-K1b-4), gekappt an den Grenzen der Kerne: Platz im Lager (Ba.R.ware_max) bzw. in der Tasche (Wa.R.tasche_max) – zweiter Prüfer K1b, Befund 8 */
+    kh_ware_ablegen: () => { if (!T.Wa || !T.Ba) return []; let im = 0; const L = T.Ba.lager().ware; for (const k in L) im += L[k]; const frei = Math.max(0, T.Ba.R.ware_max - im);
+      return sorten().filter(s => T.Wa.tasche[s] > 0 && frei > 0).flatMap(s => { const m = Math.min(T.Wa.tasche[s], frei); return [...new Set([1, Math.min(10, m), m])].map(n => ({ t: n + ' × [' + s + ']' + (n === T.Wa.tasche[s] ? ' (alles)' : ''), arg: { sorte: s, n } })); }); },
+    kh_ware_holen: () => { if (!T.Wa || !T.Ba) return []; const L = T.Ba.lager().ware, frei = Math.max(0, T.Wa.R.tasche_max - T.Wa.in_tasche());
+      return Object.keys(L).filter(() => frei > 0).flatMap(s => { const m = Math.min(L[s], frei); return [...new Set([1, Math.min(10, m), m])].map(n => ({ t: n + ' × [' + s + ']' + (n === L[s] ? ' (alles)' : ''), arg: { sorte: s, n } })); }); },
     /* MH-M K1b Ende */
   };
   // MH-M U1b Anfang (Strang M, Auftrag 2026-12-09-1019-u1b, Bauzettel docs/plan/bauzettel-betrag-mh.md; Wunsch 09.12., 09:41: „simples Menü zum anpassen wäre gut“)

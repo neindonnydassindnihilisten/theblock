@@ -44,7 +44,7 @@
   let offen = false;
   const zeigeBlatt = () => {
     const t = Ba.text(); offen = true; window.__pause = true;
-    blatt.querySelector('.t').textContent = t || ''; blatt.querySelector('.k').textContent = '[' + tn('Enter') + '] / [Leertaste] / Klick: weiter';
+    blatt.querySelector('.t').textContent = t || ''; blatt.querySelector('.k').textContent = '[Enter] / [Leertaste] / [Klick]: [weiter]';   // feste Tasten des Blatts (W-K1b-2), Text Platzhalter
     blatt.style.display = 'block';
   };
   const schliesseBlatt = () => { offen = false; blatt.style.display = 'none'; const m = window.__menueSchicht; if (!(m && m.offen())) window.__pause = false; };
@@ -60,14 +60,9 @@
   function neuesSpiel() { Ba.neues_spiel(); zeigeBlatt(); }
   // vom Hauptmenü („Neues Spiel“, auch nach #menue-neu); unter Automatisierung nur mit ?anfang=1 (W-K1b-1: die alten Welttests drücken Enter im Hauptmenü)
   window.__basisNeu = () => { if (navigator.webdriver && !Q_.has('anfang')) return false; neuesSpiel(); return true; };
-  addEventListener('keydown', e => {
-    if (!offen) return;
-    const m = window.__menueSchicht; if (m && m.offen()) return;
-    if (e.code === 'Escape') return;                                      // Esc: Pause wie sonst (W-K1b-2: überspringt nicht)
-    e.stopImmediatePropagation(); e.preventDefault();
-    if (!e.repeat && (e.code === 'Enter' || e.code === 'Space' || e.code === 'NumpadEnter')) weiter();
-  }, true);
-  blatt.addEventListener('mousedown', e => { e.stopPropagation(); e.preventDefault(); weiter(); });
+  // Tasten und Maus des Blatts fängt menue_frueh.js (MH-M K1b) vor allen anderen Schichten und ruft weiter(); Esc geht an die Pause (W-K1b-2: überspringt nicht)
+  // nach dem Laden eines Stands (menue_schicht.js MH-M K1b): Blatt zu, gemeldete Schritte = Stand des Kerns (zweiter Prüfer K1b, Befunde 3 und 5)
+  function nachLaden() { if (offen) { offen = false; blatt.style.display = 'none'; } erledigt0 = Ba.einstieg_erledigt().length; meinZiel = null; }
 
   // ---------- Ziel und Hinweis (alle 250 ms; liest nur Felder des Kerns) ----------
   let meinZiel = null, erledigt0 = Ba.einstieg_erledigt().length, hw0 = null;
@@ -102,6 +97,6 @@
     };
   }
   window.__basis = () => Ba;
-  window.__basisSchicht = { offen: () => offen, weiter, neuesSpiel };
+  window.__basisSchicht = { offen: () => offen, weiter, neuesSpiel, nachLaden };
   if (window.__basisNeuWunsch) { window.__basisNeuWunsch = false; window.__basisNeu(); }
 })();

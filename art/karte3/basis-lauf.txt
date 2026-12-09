@@ -1,12 +1,12 @@
 BA1 Ort: Tür außen/innen, Bahnhof, 11 Stellflächen, Ebenen Bett/Lager geprüft
 BA2 Anfang: ["knast","anwalt","schluessel","unterwegs"] → angekommen; Bargeld 0; Ereignis 1
-BA3 Speichern am Bett ok (+21601 s); Halle true, Bahnhof keine_wohnung, Lager kein_bett, gesucht gesucht
+BA3 Speichern am Bett ok (+21601 s); Halle false, Bahnhof keine_wohnung, Lager kein_bett, gesucht gesucht
 BA4 Schlafen +28801 s, Wirtschaft Minute 1800; gesucht gesucht, Lager kein_bett, Gewahrsam gewahrsam
 BA5 Schrank ["k0","k1"], anziehen k0 ok, fremd nicht_im_schrank, am Lager kein_schrank
 BA6 Lager: Waffe hin/zurück (Munition {"mag":12,"vorrat":88}), Ware w1 7 hin/zurück, Grenzen Tasche und Lager
 BA7 Einstieg kesselhaus → geld → einkauf (Kiosk L026) → auto → fertig
 BA8 Aktionsschicht: Bett, Schrank, Lager, Bahnhof geprüft; A.tue kh_schlafen ok
-BA9 Zustand 139 Zeichen hin und zurück gleich; 6 kaputte Stände abgelehnt
+BA9 Zustand 180 Zeichen hin und zurück gleich; 6 kaputte Stände abgelehnt
 ERGEBNIS: 9 von 9 Prüfungen grün
 BA1: ok
 BA2: ok
