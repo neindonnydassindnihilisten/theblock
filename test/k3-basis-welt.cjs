@@ -73,7 +73,7 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
     // ---------- KB0 ----------
     const l0 = await lage(); const m0 = await M();
     log('KB0 Basis ' + l0.ba + ' · Systeme (letzte 3) ' + J(l0.systeme.slice(-3)) + ' · Menü ' + J(m0) + ' · Fehler ' + fehler.length);
-    ok('KB0', l0.ba, 'kein T.Ba in der Welt der Aktionsschicht'); ok('KB0', l0.systeme[l0.systeme.length - 1] === 'basis', 'Basis nicht letztes System: ' + J(l0.systeme.slice(-3)));
+    ok('KB0', l0.ba, 'kein T.Ba in der Welt der Aktionsschicht'); /* K2b: nach der Basis darf nur das Growhaus kommen (hängt an ihr, Paket K2b) */ ok('KB0', l0.systeme.indexOf('basis') >= 0 && l0.systeme.slice(l0.systeme.indexOf('basis') + 1).every(n => n === 'growhaus'), 'Basis nicht letztes System (außer Growhaus): ' + J(l0.systeme.slice(-3)));
     ok('KB0', m0 && m0.zustand === 'haupt', 'Hauptmenü fehlt: ' + J(m0)); ok('KB0', !fehler.length, 'Seitenfehler: ' + fehler.slice(0, 3).join(' | '));
     // ---------- KB1 Neues Spiel ----------
     // die Figur zuerst 60 m vom Startort weg, damit die Versetzung an den Bahnhofsvorplatz gemessen wird (zweiter Prüfer K1b, Befund 9)

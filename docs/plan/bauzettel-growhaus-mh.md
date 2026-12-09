@@ -49,6 +49,12 @@ GH1 Ort (Lagerplätze, Ebene, Anfangstöpfe) · GH2 Einkauf (Kasse, auswärts, o
 ## 6. Bilder
 Keine (0 von 5 im Bereich K).
 
+## 7. K2b – in der Welt (Lauf M 09.12., 22:17, Auftrag 2026-12-09-2217-k2b)
+- **Gebaut:** `tools/karte3/growhaus_schicht.js` (nach der Basis-Schicht, vor der Menü-Schicht; Kern als letztes System), Tafel am Lagerplatz, Auswahl im Menü L (`aktionen_schicht.js` MH-M K2b), Zustand in der Seite (`menue.js`/`menue_schicht.js` MH-M K2b), Sprungpunkte (`welt3.py` MH-M K2b). Wahlen W-K2b-1…6.
+- **Prüfung zuerst:** `test/k3-growhaus-welt.cjs` GW0–GW7; Ausgangswert auf 883985d24dec **0 von 8** (`art/karte3/growhaus-welt-ausgangswert.txt`), jetzt **8 von 8** (`growhaus-welt.txt`). Gegenproben `?growhausGegenprobe=` letztes, varianten, tafel, wasser, schritt, seite, laden (`growhaus-welt-gegenproben.txt`).
+- **Was unbemerkt falsch sein kann und womit gemessen:** Kern nicht im Schritt der Seite (GW4 Schlafen 8 h = 8/48), Auswahl anders als der Kern erlaubt (GW1, GW3 inkl. volle Flaschen), Tafel zeigt fremde Plätze (GW2 an zwei Plätzen), Zustand geht beim Laden verloren oder Uhr falsch (GW6 inkl. Seite ohne Growhaus).
+- **Zweiter Prüfer:** 16 Befunde. Behoben: 1 (Wasser voll), 2 (Sprung bei vollem Platz), 3 (Tafel unter dem Ladeblatt), 4 (Tafel an zwei Plätzen geprüft), 5 (Gegenproben-Beleg), 6 (Uhr und feucht_bis nach dem Laden), 7 (Gegenprobe „laden“), 8 teilweise (Seite ohne Growhaus), 9 (Soll der Wasserauswahl aus der Grenze des Kerns), 10 (Abnahme sucht „8 von 8“), 13 (toter Code), 14 (Texte Wasser), 16 (rohe Kennungen auf der Tafel). Offen: 11 (Laden über die Probe A11 `#laden` beim Start: Basis und Growhaus bleiben frisch – Muster aus K1b, braucht eine Hülle vor dem Start der Probe), 12 (Seite wird über Zeit und Ort gesucht statt über die Nummer – Muster aus K1b), 15 (Baumarkt-Sprung stellt die Uhr nicht).
+
 ## Quellen
 - `docs/plan/mechaniken-plan.md` Abschnitt 4, Zeile K2, Abschnitte 4a, 4b, 5 (Stand 09.12., Datei-Stand im Quellen-Check)
 - `docs/plan/geplant-nicht-im-plan.md` Abschnitt 1 (Growhaus, Schoki, Einrichten: „Pflanztisch ist die Farm“), Abschnitt 9 (09.12. 00:44 Tonträger, Plattenspieler im Growhaus) (Stand 09.12.)

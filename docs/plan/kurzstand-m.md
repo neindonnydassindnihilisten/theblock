@@ -1,6 +1,19 @@
-# Kurzstand Strang M (Stand 09.12.2026, 21:1x – K2a fertig: Growhaus-Kern; nächstes K2b Growhaus in der Welt)
+# Kurzstand Strang M (Stand 09.12.2026, 23:0x – K2 fertig: Growhaus im Spiel; nächstes K3)
 
 ## Stand
+- **K2b fertig, K2 damit fertig** (Lauf M 09.12., 22:17–23:1x, Auftrag 2026-12-09-2217-k2b, Bauzettel `bauzettel-growhaus-mh.md` Abschnitt 7): Growhaus in der Spieldatei.
+  - Schicht `tools/karte3/growhaus_schicht.js` (nach der Basis, vor der Menü-Schicht; Kern als letztes System `growhaus`): Tafel rechts oben am Lagerplatz (Töpfe dieses Platzes mit Sorte, %, feucht/trocken/reif; Samen, Wasser, Presse, Plattenspieler), aus bei Pause und Ladeblatt.
+  - Menü L (`aktionen_schicht.js` MH-M K2b): säen mit Sortenauswahl, Wasser 1/6/bis voll, Samen 1 oder 5 je Sorte. Zustand in der Seite (`gh`, `menue.js`/`menue_schicht.js` MH-M K2b); Seite ohne Growhaus lädt frisch.
+  - Sprungpunkte (Neu zum Testen): „Test: Growhaus – Säen und gießen“, „– Ernte, Schoki und Musik“, „– Einkauf im Baumarkt“.
+  - Hauptfassung sha1 **8c4567670ae6** (`LICHT=1 MH_M=1 MH_H=1`, ohne MH_H2) als AKTUELL_2026-12-09 im Projektordner.
+- **Offen aus dem zweiten Prüfer K2b** (gilt auch für K1b): Laden über die Probe A11 `#laden` beim Start lässt Basis und Growhaus frisch (Befund 11); Seite beim Laden über Zeit und Ort statt Nummer gesucht (Befund 12); Baumarkt-Sprung stellt die Uhr nicht (Befund 15). Töpfe und Pflanzen sind in 3D nicht zu sehen (W-K2b-5).
+
+## Gemessen (K2b)
+- Welttest `test/k3-growhaus-welt.cjs` (GW0–GW7, ~5 min, `?menue=1`): Ausgangswert auf 883985d24dec **0 von 8**; jetzt **8 von 8** (`art/karte3/growhaus-welt.txt`, Bild `growhaus-welt.jpg`); Gegenproben letztes, varianten, tafel, wasser, schritt, seite, laden **7 von 7** rot wie erwartet (`growhaus-welt-gegenproben.txt`). Ladetest ok (`growhaus-ladetest.txt`). Menü-Node 7/7. Basis-Welttest 9/9 auf 8c4567670ae6 (KB0 nachgezogen: nach der Basis darf nur das Growhaus kommen).
+- Zweiter Prüfer: 16 Befunde, 13 behoben (Bauzettel Abschnitt 7), 3 offen (oben). Lehre LM41.
+- fal-Bilder K: 0 von 5.
+
+## Stand K2a
 - **K2a fertig** (Lauf M 09.12., 20:18–21:2x, Auftrag 2026-12-09-2018-k2, Bauzettel `bauzettel-growhaus-mh.md`): Growhaus nach Weed Firm – Kern und Handlungen, nur Node. **K2 geteilt:** K2a Kern (fertig), **K2b in der Welt** (nächster Lauf).
   - Kern `src/k3/growhaus.js` (`K3.Growhaus3`, Kurzname `Gh`, Stufe `folgen`, ohne Zufall): Töpfe an den 6 Lagerplätzen der Halle (Ort und Ebene aus `Ba.stelle('lager')`), je Platz 4, 2 leere Töpfe von Anfang an; Einkauf Topf/Presse (Baumarkt L001), Wasser (Getränke- und Lebensmittelläden, bis 12 Flaschen), Samen (Hehler, Geld nach auswärts), Plattenspieler (Elektro); säen, gießen (12 h feucht, nicht aufaddiert), wachsen nur feucht, 24 h trocken → verwelkt, Musik ×1,25 nur mit Tonträger, ernten in die Tasche von ware.js (Rest bleibt reif), Schoki pressen 2 → 3; Verkauf und Rauchen über ware.js/rausch.js; `auffaellig()` und Ereignis `growhaus_ernte` für M3; Zustand als JSON (mit Zählern, streng geprüft).
   - `aktionen.js` MH-M K2: 10 Handlungen `gh_*` (5 am Lagerplatz über `kh_lager`, 5 an Läden/Hehler mit Radius `Gh.R.laden_m`); Lücke „growhaus“ entfernt. `gesamt_c.js` MH-M K2: Growhaus nach der Basis als letztes System (Modul `GH`). `test/k3-aktionen.cjs`: Zeilen K2 gelten über den Beleg `growhaus-lauf.txt` (wie K1).
@@ -72,11 +85,7 @@
 - Zweiter Prüfer: 16 Befunde – behoben 1–9, 11–16 (Kern, Schicht, Test); offen: Befund 10 teilweise (Höhe im Test über `steht` gesetzt, nicht durch Gehen; Höhe im Auto/anderen Häusern nicht gemessen). Der nachgeschärfte Welttest fand selbst noch einen Fehler (Klick am Blatt: `preventDefault` auf `pointerdown` schluckt `mousedown`).
 - fal-Bilder K1: 0 von 5.
 
-## Gemessen (K1a)
-- Node `node --max-old-space-size=6000 test/k3-basis.cjs` (BA1–BA9, ~30 s, echte Welt aus D der Hauptfassung): Ausgangswert ohne Kern **0 von 9** (`art/karte3/basis-ausgangswert.txt`), jetzt **9 von 9** (`basis-lauf.txt`); Gegenproben `test/k3-basis-mutationen.cjs` **25 von 25** (Vergleichslauf leer; eine Gegenprobe „Hand bleibt“ war gleichwertig, BA6 nachgeschärft und im Nachlauf rot – LM35) (`basis-gegenproben.txt`).
-- Fremde Prüfungen nach dem Umbau von aktionen.js/spielstand.js: `test/k3-aktionen.cjs` A1–A8 grün, Vergleichslauf leer (Zeilen K1 in A1 mit Herkunft, Wirkung und Ort verweisen auf den Beleg `basis-lauf.txt`; die 33 Gegenproben der Aktionsprüfung liefen in 15 min nicht durch – nicht gemessen); `test/k3-spielstand.cjs --ohne-gegenproben` SP1–SP6 grün (die 110 Gegenproben brauchen über 30 min – nicht gemessen).
-- Zweiter Prüfer: steht aus (K1b, zusammen mit der Welt).
-- fal-Bilder K1: 0 von 5.
+## Gemessen (K1a): siehe git-Fassung dieses Kurzstands vor K2b
 
 ## Gemessen (U3c)
 - Node `node --max-old-space-size=6000 test/k3-statistik.cjs` (ST1–ST7, ~10 s, echte Welt aus D, ST5b echte Runde `Sp.speichere` → Seite → JSON → frische Welt → `Sp.lade`): Ausgangswert ohne Kern **0 von 7** (`art/karte3/statistik-ausgangswert.txt`), jetzt **7 von 7** (`statistik-lauf.txt`); Gegenproben `test/k3-statistik-mutationen.cjs` **21 von 21**, Vergleichslauf leer. Menü-Node 7/7.
@@ -93,6 +102,7 @@
 - Tests schreiben Ausgaben ins Projekt (`art/karte3/*probelauf*.json`, Bilder in `art/karte3/innen/`): vor dem Commit `git checkout -- art/karte3/` für alles, was nicht zum Paket gehört.
 
 ## Fragen an den Projektinhaber
+000000000000. (K2b) Growhaus im Spiel so lassen? Tafel rechts oben am Lagerplatz statt sichtbarer Töpfe (W-K2b-4/5); sollen Töpfe und Pflanzen als Kästen oder gezeichnete Bilder (fal, bis 5) in die Halle? Eine Ernte dauert 48–96 Spielstunden (1,5–3 echte Stunden, Schlafen spult 8 h vor) – zu lang?
 00000000000. (K2a) Growhaus so lassen? Töpfe an den Lagerplätzen im Kesselhaus, Samen beim Hehler, Wasser in Flaschen aus dem Getränkeladen, 3 Sorten (48/72/96 Spielstunden, 4/6/9 Stück), Plattenspieler mit Tonträger ×1,25, Schoki 2 → 3 Stück (W-K2-1…11). Soll man mit Kunden zusammen rauchen (Weed Firm)? Namen der Sorten (Design).
 0000000000. (K1b) Anfang in der Spieldatei so lassen? „Neues Spiel“ zeigt drei Papierblätter mit Platzhaltern, dann Bahnhof mit 0 DM und Ziel Kesselhaus; Einstieg als Zeile oben (W-K1b-1…6). Texte der Blätter und Hinweise fehlen (Design/Sprüche). Ladebilder als gezeichnete Bilder (fal, bis 5)?
 000000000. (K1a) Anfang so lassen? Ladebilder Knast → Anwalt → Schlüssel (nur Platzhalter-Text), dann stehst du am Bahnhofsvorplatz mit 0 DM (die 50 DM Startgeld nimmt der Anwalt als Honorar) und gehst selbst zum Kesselhaus (W-K1-1). Schlafen = 8 Stunden ohne Heilung – soll Schlafen heilen? Kleiderschrank, Lager (Waffen und Ware, bis 200 Stück) und der Einstieg in vier Schritten (Kesselhaus, erstes Geld, erster Einkauf, erstes Auto): passt das? Texte der Ladebilder und Hinweise (Design, Sprüche) fehlen.
@@ -118,6 +128,7 @@
 - M1c: „Test: Aktion – Kiosk / Geldautomat / Telefonzelle / Bushalt / Waffenhändler / Imbiss“.
 
 ## Abnahme
+- `TZ=Europe/Berlin python3 tools/abnahme.py 2026-12-09-2217-k2b` (23:1x): Anforderungen 1–3 erfüllt. Rot: Quellen-Check aller Systeme (fremd, „verkehr“; „growhaus“ selbst bestanden); Lesenachweis für mechaniken-plan.md, geplant-nicht-im-plan.md, immobilien.md, mehrspieler.md (in diesem Lauf nur abschnittsweise gelesen – nicht nachgetragen, F16); Übergabe-Pfade AKTUELL_… (Projektordner).
 - `TZ=Europe/Berlin python3 tools/abnahme.py 2026-12-09-2018-k2` (21:2x): Anforderungen 1–3 erfüllt. Rot nur fremd: Quellen-Check „verkehr“ (`erfahrungen.md`); Start und Lesenachweis des laufenden H-Auftrags h2a (20:49); Übergabe-Pfade AKTUELL_… (Projektordner). Quellen „growhaus“ abgeglichen (Leseliste ganz gelesen, LM36). `start.json` danach auf den Stempel von H (h2a) zurückgesetzt. Prüfung der Aktionsschicht `k3-aktionen.cjs` A1–A8 grün mit K2 (ihre 33 Gegenproben nicht abgewartet – nicht gemessen).
 - `TZ=Europe/Berlin python3 tools/abnahme.py 2026-12-09-1819-k1b` (19:4x): Anforderungen 1–3 erfüllt. Rot: Quellen-Check (basis wartet weiter auf den Abgleich durch den Projektinhaber oder einen Lauf, der die Leseliste ganz liest – nicht umgangen); Übergabe-Pfade AKTUELL_… (Projektordner, nicht im Repository). `start.json` danach auf den Stempel von H (h2a) zurückgesetzt.
 - `TZ=Europe/Berlin python3 tools/abnahme.py 2026-12-09-1718-abend` (17:42): Anforderungen 1–2 erfüllt; Pflichtfragen und Lesenachweis belegt. Rot nur fremd: Quellen-Check aller Systeme (verkehr, basis – basis wartet weiter auf den Abgleich); Übergabe-Pfade `0-spielversionen/AKTUELL_…` (liegen im Projektordner, nicht im Repository).
@@ -133,7 +144,7 @@
 - Hauptfassung sha1 0593f6da03b0 im Projekt als AKTUELL_2026-12-09 (M1-Stand umbenannt in `2026-12-09-0757_hauptspiel-raster-stadt-m1.html`), README nachgezogen.
 
 ## Nächstes Paket
-- **K2b** Growhaus in der Welt (Bauzettel `bauzettel-growhaus-mh.md`, Abschnitt 1 und „Für K2b“ oben). Dann K3, K4, M2 …
+- **K3** (mechaniken-plan.md Abschnitt 4, Zeile K3), dann K4, M2, M17, M18 …
 
 - Hinweis von H (09.12., 13:39, `befund-dinge-tueren.md`): Dinge (Tonne, Container, Automat) sind einfarbige Kästen – Darstellung gehört zu Strang M (U oder M10); als Reserve notiert.
 - Bau in einen eigenen, leeren Ordner – der Bau leert ihn (LM20). Bau der Hauptfassung (rund 75 s): `env LICHT=1 MH_M=1 MH_H=1 SPIEL=1 SPIEL_KIT=1 SPIEL_BILDER=stadt SPIEL_RASTER=stadt SPIEL_BODEN=stadt GAMEDESIGN=1 AUSBAU_A=1 AUSBAU_B=1 AUSBAU_C=1 AUSBAU_D=1 INNEN=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json <ordner> --aus <datei>`.

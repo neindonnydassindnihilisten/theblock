@@ -170,6 +170,30 @@
    "anzahl": 3,
    "strang": "M",
    "paket": "K2a"
+  },
+  {
+   "datei": "tools/karte3/growhaus_schicht.js",
+   "wo": "Tafel am Lagerplatz: Kopf, Zustände, Fußzeile",
+   "art": "UI-Text",
+   "anzahl": 10,
+   "strang": "M",
+   "paket": "K2b"
+  },
+  {
+   "datei": "tools/karte3/growhaus_schicht.js",
+   "wo": "Meldungen der Sprungpunkte „Test: Growhaus – …“",
+   "art": "Hinweistext",
+   "anzahl": 3,
+   "strang": "M",
+   "paket": "K2b"
+  },
+  {
+   "datei": "tools/karte3/aktionen_schicht.js",
+   "wo": "MH-M K2b: Auswahl im Menü L ([Flasche], Sortenname)",
+   "art": "UI-Text",
+   "anzahl": 3,
+   "strang": "M",
+   "paket": "K2b"
   }
  ]
 }

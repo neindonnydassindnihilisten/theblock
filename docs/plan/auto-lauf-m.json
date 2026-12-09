@@ -1,9 +1,9 @@
 {
  "status": "läuft",
- "start": "2026-12-09 22:18",
- "herzschlag": "2026-12-09 22:38",
+ "start": "2026-12-09 23:18",
+ "herzschlag": "2026-12-09 23:18",
  "strang": "M",
- "auftrag": "2026-12-09-2217-k2b",
- "paket": "K2b: Welttest 8/8 nach zweitem Prüfer, Gegenproben laufen",
+ "auftrag": "2026-12-09-2319-k3",
+ "paket": "K3 beginnt",
  "notiz": "Eigene Sperre seit 09.12., 01:30 (gleichzeitig bauen) · Hinweis Lauf H (2026-12-09 01:36): M0 macht der H-Lauf seit 00:48 (Auftrag 2026-12-09-0048-m0); steht M0 noch nicht in erledigt_m, nicht doppelt anfangen – mit M1 beginnen."
 }

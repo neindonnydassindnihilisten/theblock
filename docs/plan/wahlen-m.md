@@ -91,3 +91,11 @@
 - **W-K2-9:** Aufmerksamkeit nur gezählt (wachsende Pflanzen, geerntete Stück) und Ereignis `growhaus_ernte` mit Reichweite 0 – M3 entscheidet, was die Mächte damit tun.
 - **W-K2-10:** Nicht in Gewahrsam, nicht im Auto, Einkauf nicht unterwegs (Bus, Bahn, Taxi); Fahndung hindert das Gärtnern nicht.
 - **W-K2-11 (zweiter Prüfer, Befund 5/6):** Zähler gehören zum übertragenen Zustand; geht die Uhr zurück (Spielstand ohne Growhaus), steht die Pflanze, bis die Uhr wieder da ist. Das Growhaus kommt in K2b in die Seite des Menüs wie die Basis.
+
+## K2b – Growhaus in der Welt (Lauf M 09.12., 22:17; entschieden nach Vorschlag, 09.–11.12., kippbar)
+- **W-K2b-1:** Eigene Schicht `growhaus_schicht.js` direkt nach der Basis, Kern als letztes System (`growhaus`), wie in Node (`gesamt_c.js`).
+- **W-K2b-2:** Menü L: Säen mit Auswahl der Sorten, für die Samen da sind; Wasser 1 / 6 / bis voll (bei vollen Flaschen keine Auswahl); Samen je Sorte 1 oder 5.
+- **W-K2b-3:** Der Zustand des Growhauses reist in der Seite des Menüs (`gh`, wie `ba`); eine Seite ohne Growhaus lädt ein frisches (2 leere Anfangstöpfe).
+- **W-K2b-4:** Am Lagerplatz (nur in der Halle, Ebene aus dem Motor) steht rechts oben eine Tafel mit den Töpfen dieses Platzes (Sorte, Anteil in %, feucht/trocken/reif), Samen, Wasser, Presse, Plattenspieler – Papier wie die übrigen Platzhalter. Aus bei offenem Pausenmenü und unter dem Ladeblatt.
+- **W-K2b-5:** Keine sichtbaren Töpfe oder Pflanzen in 3D (Kästen oder Bilder später, Frage).
+- **W-K2b-6:** Sprungpunkte: „Säen und gießen“ (lager_1, Samen + 4 Flaschen), „Ernte, Schoki und Musik“ (lager_2, reife Pflanze, Presse, Plattenspieler), „Einkauf im Baumarkt“ (Tür L001, 200 DM; die Uhr wird nicht gestellt – ist er zu, sagt das Menü [zu]).
