@@ -2021,3 +2021,9 @@ Offen waren `erfahrungen.md` 9, 14, 15, 16, 17, 18 (3, 6, 7, 8, 10, 11, 12 hatte
 - Eigener Schalter `LICHT=1` (Abschnitt MH-L und „MH-L Sprungpunkte“ in `welt3.py`), eigene Dateien `src/k3/licht.js`, `tools/karte3/licht_schicht.js`, `licht.glsl`, `licht_glas.py`; der Motor bleibt unverändert (nur Ersetzungen mit Zählprüfung). **Die Hauptfassung wird ab jetzt mit `LICHT=1` gebaut** (Befehl wie in `kurzstand-m.md`/`kurzstand-h.md`, dazu `LICHT=1`).
 - Rund um die Uhr hell nur Kiosk, Tankstelle, Spielhalle; Schaufenster und Ladentüren bis 22 Uhr; Fensteranteil je Stunde (21 Uhr 55 %, 3 Uhr 7 %). Laternenfarbe Natriumgelb – offen als Design-Frage (Quecksilber-Weiß möglich).
 - Zweiter Prüfer: 35 Befunde, Fehler behoben, Abweichungen in Abschnitt 9 des Bauzettels; Fehlerliste F88.
+
+## 09.12.2026, 20:35 – Fehlersuch-Fassung und Abspecken (Auftrag 2026-12-09-1808-fehlersuche)
+- Entscheidung auf „entscheide du“: keine neue Fassung; Fehlersuche an der Abendfassung 09.12. (sha1 09295aec8c58), weil sie alle fertigen Pakete und das Licht enthält und ein eigener Bau mit Lauf H zusammenstieße.
+- Alle 64 Welt-Tests gegen diese Datei: 46 grün, 18 rot, Einordnung in `docs/plan/fehlersuche-0912.md` (erster Blick, Ursachen nicht bis zur Codezeile nachgewiesen).
+- Abspecken gemessen: Datei kaum zu verkleinern (Bilder schon WebP und fast alle benutzt); im Code ein nachgewiesener doppelter Weg (Menü L, `spiel.js` Z. 145–156) und 43 Tests, die ohne Angabe nicht die Hauptfassung prüfen. Vorschlag `docs/plan/bauzettel-abspecken.md`, wartet auf Okay.
+

@@ -41671,6 +41671,62 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-12-09-1808-fehlersuche",
+   "zeit": "2026-12-09 18:08",
+   "eingetragen": "09.12.2026, 18:20",
+   "wortlaut": "Projektinhaber (Chat ausbau-gesamt), 09.12.2026, 18:08: „mein kollege ist gerade nicht da, entscheide du was wirklich soinnvoll ist. ich hätte einfach mal gerne eine version, in der alles vorhanden ist, um auf fehlersuche zu gehen und wenns geht mal ein bisschen code abzuspecken.“",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Eine Fassung mit allem Fertigen zum Fehlersuchen nennen bzw. bereitstellen.",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/fehlersuche-0912.md",
+       "enthaelt": [
+        "sha1 09295aec8c58"
+       ]
+      }
+     ],
+     "status": "erfüllt"
+    },
+    {
+     "nr": 2,
+     "text": "Fehlersuche vorbereiten: alle Welt-Tests gegen diese Fassung, Liste der roten Punkte mit Einordnung.",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/fehlersuche-0912.md",
+       "enthaelt": [
+        "46 grün, 18 rot",
+        "## B. Hinweise auf echte Fehler"
+       ]
+      }
+     ],
+     "status": "erfüllt"
+    },
+    {
+     "nr": 3,
+     "text": "Abspecken: messen, wo Code und Daten überflüssig sind; Vorschlag als Bauzettel, Entfernen erst nach Okay.",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-abspecken.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "wartet auf Okay"
+       ]
+      }
+     ],
+     "status": "teilweise",
+     "fehlt": "Abspecken selbst: Bauzettel liegt vor, gebaut wird erst nach Okay (Stufen 1–4)."
+    }
+   ],
+   "status": "teilweise",
+   "deutung": "Entscheidung nach Auftrag „entscheide du“: keine neue Fassung bauen – die Abendfassung 09.12. (sha1 09295aec8c58, Lauf M 17:18) enthält alle fertigen Pakete beider Stränge und das Licht; halbfertige Pakete (H2a Rest, K1b) würden die Fehlersuche verrauschen, und ein eigener Bau stieße mit Lauf H zusammen. Messen ändert nichts; Abspecken nur über Bauzettel und Okay (Regel 3 und 6)."
   }
  ]
 }
