@@ -284,13 +284,15 @@ if (lauf('A2') || lauf('A3')) {
 // ---------- A4 Angebot = Kern ----------
 const DIST = ['zu_weit', 'keine_tuer', 'kein_ort', 'nichts_hier', 'kein_halt', 'nicht_moeglich', 'kein_offener_laden', 'keine_offene_werkstatt', 'kein_taxi', 'keine_zelle', 'kein_angebot'];   // kein_angebot: die Schicht bietet etwas an, das der Kern nicht hat (Befund 09.12., 04:25)
 // Werte, mit denen A4 den Kern bis zur Abstandsprüfung bringt (sonst lehnt er vorher aus anderem Grund ab)
+const WAGEN = new Set(['rennen_starten', 'reparieren', 'auto_kaufen', 'auto_holen', 'tunen']);
 const ARG0 = { abheben: pf(10), einzahlen: pf(10), ins_versteck: pf(10), aus_versteck: pf(10), waschen: pf(10), fach_einlegen: pf(10), fach_heraus: pf(10) };
 if (lauf('A4')) {
   const P = 'A4 Angebot = Kern';
   for (const x of gebaut) {
     if (!x.r || x.wo === 'taxi') continue;   // Taxi: kein Ort, sondern ein haltendes Taxi (A2 taxi_einsteigen)
     let w = welt();
-    const wagen = !!x.von && /wo\(\)|SC\.lage/.test(x.von.toString());
+    // Wagen-Handlungen nach den Kernen (rennen.wo, autohaendler.wo, schaden.lage messen vom Wagen), nicht nach der Zeile – sonst prüft die Zeile sich selbst (Befund 09.12., 04:30: Gegenprobe „Tuner von der Figur“ blieb grün)
+    const wagen = WAGEN.has(x.id);
     const orte = w => x.wo === 'unterschlupf' ? w.T.Q.unterschlupfe().map(u => ({ id: u.id, pk: [[u.x, u.y]] })) : w.A.orte(x.wo).filter(o => !x.filter || x.filter(o, w.T, w.D));
     // Orte, die erst durch einen Zustand passen (eigene Wohnung, Stelle, Schutzgeld): Lage aus dem Fall herstellen
     let v0 = null;
@@ -314,7 +316,7 @@ if (lauf('A4')) {
       if (!e.ok && DIST.includes(e.grund)) pruef(P, false, x.id + ' ' + o.id + ': angeboten, Kern sagt „' + e.grund + '“');
       // außen: 1 m über dem Rand, weg von allen Punkten des Orts
       hin(p[0] + ux * (r + 1), p[1] + uy * (r + 1));
-      const mp = x.von ? x.von(w.T) : w.W.spieler;   // Messpunkt wie in der Schicht (Wagen-Handlungen: der Wagen)
+      const mp = wagen && w.T.auto ? w.T.auto : w.W.spieler;   // Messpunkt des Kerns (Wagen-Handlungen: der Wagen)
       const fern = o.pk.every(k => Math.hypot(k[0] - mp.x, k[1] - mp.y) > r);
       if (fern && w.A.ziele(x).some(z => z.id === o.id)) pruef(P, false, x.id + ' ' + o.id + ': außen angeboten');
       // außen am Kern: lehnt er nicht ab, ist die Schicht strenger als der Kern (zweiter Prüfer, Befund 20) – nur wenn kein anderer Ort derselben Art in Reichweite liegt
