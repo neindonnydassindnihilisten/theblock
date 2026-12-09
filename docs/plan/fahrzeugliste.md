@@ -26,3 +26,13 @@
 
 ## Annahmen
 - Ein Bild je Modell reicht für alle Außenansichten (so am 07.12. gemacht).
+
+## Vorhandene Bilder geprüft (09.12., 01:2x; Hauptordner auf dem Mac und fal-Bibliothek)
+| Bilder | Stil gegen `art/stil/final/03_autos.png` | Echte Vorbilder? | Ergebnis |
+|---|---|---|---|
+| `art/spiel/autos/` ost, west, liefer (07.12.) | passt: Buntstift, cremiges Papier, gedeckte Farben, Rost | keine erkennbare Marke | **bleiben** |
+| Mac `Generierte Visuals/art/fpcar/` (16 Blätter: limo, taxi, cop, sani, bus, truck, van, sport, moped, eis, panzer, crew, kuli, filz, klammer, leucht; altes Spiel) | **passt nicht**: Filzstift, gesättigte flache Farben, weißes Papier, zu sauber | limo erinnert stark an eine US-Oberklasse, taxi an eine Ost-Limousine | **verworfen** für das Spiel; höchstens Ansichts-Aufbau als Anhalt |
+| Mac `probe/strasse/` auto_trabant, auto_benz, auto_barkas | passt im Strich | **echte Modelle** (Namen und Form) | **verworfen** (Regel: keine echten Modelle) |
+| `probe/art-direction/bilder_p5_fahrzeuge` = `art/stil/final/03_autos.png` | ist die Stil-Referenz | echte Marken sichtbar | nur Referenz, nie als Spielbild |
+| fal-Bibliothek | nur die 7 Art-Direction-Vorlagen (12.11.) | – | keine Autos |
+Folge: Die 20 freigegebenen Bilder werden neu erzeugt (wie am 07.12. mit Referenz 03 als Stilvorlage), jedes mit Pflicht-Stilprüfung.

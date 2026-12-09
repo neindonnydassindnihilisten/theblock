@@ -1973,3 +1973,8 @@ Offen waren `erfahrungen.md` 9, 14, 15, 16, 17, 18 (3, 6, 7, 8, 10, 11, 12 hatte
 - 01:19: „Wir brauchen so viele Autos wie möglich. in den 90ern gabs die coolsten Autos aus allen Generationen“ → `fahrzeugliste.md` (10 Gruppen, rund 50 Modelle, erfunden); Bildbudget als Frage.
 - 01:19: Fehler Auto-Bild „Ja, jetzt beheben“ → Paket F1 im nächsten Lauf vor dem Kampf-Prototyp (Okay für die Behebung nach Abschnitt 6 des Plans).
 - 01:21: Autos „Erst 20 Bilder“ → Gruppen A Ost klein, B Ost groß, C West klein, H Dienste; Rest nach Blick des Projektinhabers.
+
+## 09.12.2026, 01:22 – Pflicht-Stilprüfung für jedes Bild
+- Wortlaut: „Du hast auch Zugriff auf den Hauptordner und auf die fal bilder. Vielleicht gibts da auch schon passendes“ (01:22) und „Prüfe aber unbedingt den Artstyle, in Vergangenheit hast du beim überprüfen den Style nicht gecheckt“.
+- Feste Regel (`mechaniken-plan.md` 4a, `strang-lauf.md` 8): jedes Bild vor der Verwendung Seite an Seite gegen `art/stil/final/` durch einen zweiten Prüfer; nicht Passendes verwerfen oder überarbeiten; Ergebnis in die Abendliste.
+- Vorhandene Autobilder geprüft (`fahrzeugliste.md`): fpcar-Blätter verworfen (Stil), Trabant/Benz/Barkas-Proben verworfen (echte Modelle); ost/west/liefer bleiben.
