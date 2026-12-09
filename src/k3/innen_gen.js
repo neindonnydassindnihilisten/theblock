@@ -112,7 +112,16 @@
       // 2. Treppenhaus hinter der Haustür (T/H, sonst erste Tür bzw. Zugang): zweiläufig, Lauf 1 links hinein, Podest hinten, Lauf 2 rechts heraus
       const passt = (F, u0, u1, v0, v1) => { for (let u = u0; u <= u1 + 1e-9; u += Math.min(0.25, (u1 - u0) / 2)) for (let v = v0; v <= v1 + 1e-9; v += 0.25) { const q = F.w(u, Math.max(v, 0.06)); if (!drin(P, q[0], q[1])) return false; } return true; };
       const treppenhaeuser = [];
-      const haupt = tueren.filter(t => t.r === 'T' || t.r === 'H').concat(tueren.filter(t => !(t.r === 'T' || t.r === 'H')));
+      // H2a Rest (Lauf H 11, WH56): Ladentüren (L, K) führen in den Laden, nie ins Treppenhaus. Hat das Haus Geschosse, aber nur Ladentüren, bekommt das
+      // Treppenhaus eine Hoftür auf einer Wand ohne Raster (wie oben für Häuser ohne Tür); die Ladentüren kommen nur dran, wenn es keine andere Tür gibt.
+      const istLT = t => t.r === 'L' || t.r === 'K';
+      if (LADEN && s >= 2 && mut !== 'keinegeschosse' && tueren.length && tueren.every(istLT)) { let best = -1, bl = 2.5; for (let i = 0; i < P.length; i++) { if (rk.has(i) || innenKante(i)) continue; const l = Math.hypot(P[(i + 1) % P.length][0] - P[i][0], P[(i + 1) % P.length][1] - P[i][1]); if (l >= bl) { bl = l; best = i; } }
+        if (best >= 0) { const A = P[best], B = P[(best + 1) % P.length], wa = wandRicht(P, best), c = [r3((A[0] + B[0]) / 2), r3((A[1] + B[1]) / 2)];
+          const o = { art: 'tuer', c, b: 1.2, y0: h.z, y1: r3(h.z + 2.4), d: wa.d, n: wa.n, i: best, r: 'Hof', hof: true }; O.push(o); tueren.push(o); } }
+      const haupt0 = tueren.filter(t => t.r === 'T' || t.r === 'H').concat(tueren.filter(t => !(t.r === 'T' || t.r === 'H') && !(LADEN && istLT(t))));
+      const haupt = haupt0.length ? haupt0 : tueren.slice();
+      // Ladentüren auf derselben Wand: das Treppenhaus (mit Wänden) darf ihre Breite nicht überdecken (WH56)
+      const ltWand = t => LADEN ? tueren.filter(o => istLT(o) && o !== t && o.i === t.i).map(o => { const u = (o.c[0] - t.c[0]) * t.d[0] + (o.c[1] - t.c[1]) * t.d[1]; return [u - o.b / 2 - 0.05, u + o.b / 2 + 0.05]; }) : [];
       if (s >= 2 && mut !== 'keinegeschosse') {
         let dyMax = 0; for (let g = 0; g + 1 < s; g++) dyMax = Math.max(dyMax, Y[g + 1] - Y[g]);
         const kMax = Math.ceil(dyMax / 2 / STEIG), L = r3(kMax * M.auftritt);
@@ -126,6 +135,7 @@
             for (let j = 0; j <= 2 * Math.floor(dmax / 0.1); j++) { const du = (j % 2 ? -1 : 1) * Math.ceil(j / 2) * 0.1; if (Math.abs(du) > dmax + 1e-9) continue;
               const F = rahmen([t.c[0] + t.d[0] * du, t.c[1] + t.d[1] * du], t.d, t.n);
               if (!passt(F, -Wi / 2 - M.wand, Wi / 2 + M.wand, 0, D + M.wand)) continue;
+              if (ltWand(t).some(([u0, u1]) => du + Wi / 2 + M.wand > u0 && du - Wi / 2 - M.wand < u1)) continue;
               if (treppenhaeuser.some(q => Math.hypot(q.F.o[0] - F.o[0], q.F.o[1] - F.o[1]) < Wi + 4)) continue;
               const gut = sd => { for (const v of [1.3, D * 0.6]) { const q = F.w(sd * (Wi / 2 + M.wand + 1.2), v); if (!drin(P, q[0], q[1]) || randAbst(P, q[0], q[1]) < 1.0) return false; } return true; };   // daneben ein Streifen von mindestens rund 2,4 m (Befund 2)
               const wert = (gut(-1) ? 1 : 0) + (gut(1) ? 1 : 0);

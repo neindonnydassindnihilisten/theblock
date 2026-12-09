@@ -140,16 +140,21 @@
             versuche++;
             if (mut !== 'tresenzu' && !flutOk(M2, [kunde, verk])) { if (M2.length > 1) { M2.pop(); versuche++; if (!flutOk(M2, [kunde, verk])) continue; } else continue; }
             if (mut === 'regalgang') M2.push(kasten(ua, ub, vt + T + 0.3, vt + T + 0.7, 'regal', MASS.regalH, 'ganz'));   /* Gegenprobe: Regal im Gang */
-            wahl = { M2, kunde, verk, vt, Fd, okI, iu0, NU, u0: iu0 * S, u1, quer: RF.quer, kasten, rechteckOkI }; break; } } }
+            wahl = { M2, kunde, verk, vt, Fd, okI, iu0, NU, NV, tu: [ua, ub], u0: iu0 * S, u1, quer: RF.quer, kasten, rechteckOkI }; break; } } }
       if (!wahl) { eintrag.grund = 'kein Platz für den Tresen'; continue; }
       // Tische (gast) bzw. Bedienplätze (bedienen) in der Kundenzone, je bis 4 bzw. 3, 0,3 m frei rundum, 0,6 m vom Tresen, nicht vor der Tür
       if (wahl.okI && mut !== 'ohnetische' && (vorlage === 'gast' || vorlage === 'bedienen')) { const Fd = wahl.Fd, g = vorlage === 'gast' ? MASS.tisch : MASS.platz, hh = vorlage === 'gast' ? MASS.tischH : MASS.platzH, max = vorlage === 'gast' ? 4 : 3, ng = Math.round(g / S), gesetzt = []; let n = 0, tv = 0;   // höchstens 8 Flutungen für Tische (Zeit)
         const vmin = wahl.quer ? MASS.tuerFrei + 0.3 : 0.9;
         const d1 = Math.round(1.0 / S), d5 = Math.round(0.5 / S), d3 = Math.round(0.3 / S), dA = Math.round((vorlage === 'gast' ? 1.5 : 0.6) / S);   /* Abstände in Metern (Befund 25); Tische 1,5 m auseinander für Stühle (Befund 4) */
-        for (let j = Math.round(vmin / S); (j + ng) * S <= wahl.vt - 1.2 + 1e-6 && n < max && tv < 8; j += d1) for (let i = 0; i + ng < wahl.NU && n < max && tv < 8; i += d5) {
-          const u = (wahl.iu0 + i) * S, v = j * S; if (wahl.quer && Math.abs(u + g / 2) < 1.2) continue; if (!wahl.rechteckOkI(i - d3, i + ng + d3, j - d3, j + ng + d3)) continue; if (gesetzt.some(([pi, pj]) => Math.abs(pi - i) < ng + dA && Math.abs(pj - j) < ng + dA)) continue;
+        // zweiter Durchgang (Lauf H 11, WH58), nur wenn der erste nichts fand: dichteres Raster, bis 0,9 m vor den Tresen, Türachse 0,9 m frei
+        // im zweiten Durchgang auch neben dem Tresen (Tisch ≥ 0,9 m seitlich vom Tresen, nie dahinter): Läden, die längs der Fassade tief sind
+        for (const [dj, rand, achse, tmax, seitlich] of [[d1, 1.2, 1.2, 8, false], [d5, 0.9, 0.9, 8, true]]) { if (n) break; tv = 0;
+        for (let j = Math.round((seitlich ? 0.6 : vmin) / S); (j + ng) * S <= (seitlich && wahl.NV ? wahl.NV * S : wahl.vt - rand) + 1e-6 && n < max && tv < tmax; j += dj) for (let i = 0; i + ng < wahl.NU && n < max && tv < tmax; i += d5) {
+          const u = (wahl.iu0 + i) * S, v = j * S; if (wahl.quer && Math.abs(u + g / 2) < achse) continue;
+          if ((j + ng) * S > wahl.vt - rand + 1e-6 && !(wahl.tu && (u + g <= wahl.tu[0] - rand + 1e-6 || u >= wahl.tu[1] + rand - 1e-6))) continue;
+          if (wahl.quer && v < MASS.tuerFrei && Math.abs(u + g / 2) < 1.5) continue; if (!wahl.rechteckOkI(i - d3, i + ng + d3, j - d3, j + ng + d3)) continue; if (gesetzt.some(([pi, pj]) => Math.abs(pi - i) < ng + dA && Math.abs(pj - j) < ng + dA)) continue;
           const k2 = wahl.kasten(u, u + g, v, v + g, vorlage === 'gast' ? 'tisch' : 'platz', hh, 'halb'); tv++;
-          if (!flutOk(wahl.M2.concat([k2]), [wahl.kunde, wahl.verk])) continue; wahl.M2.push(k2); gesetzt.push([i, j]); n++; } }
+          if (!flutOk(wahl.M2.concat([k2]), [wahl.kunde, wahl.verk])) continue; wahl.M2.push(k2); gesetzt.push([i, j]); n++; } } }
       const ZT = mut === 'treppennah' ? [E.stiegeZ].concat(zonen).filter(Z => Z && inEinheit(...Z.reduce((a2, q) => [a2[0] + q[0] / Z.length, a2[1] + q[1] / Z.length], [0, 0])))[0] : null;
       if (ZT && wahl.M2.length) { const Z = ZT, zc = Z.reduce((a2, q) => [a2[0] + q[0] / Z.length, a2[1] + q[1] / Z.length], [0, 0]), m0 = wahl.M2[0], mc = m0.poly.reduce((a2, q) => [a2[0] + q[0] / 4, a2[1] + q[1] / 4], [0, 0]);
         m0.poly = m0.poly.map(q => [q[0] + zc[0] - mc[0], q[1] + zc[1] - mc[1]]); }   /* Gegenprobe: Tresen auf die Stiege */
