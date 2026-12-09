@@ -2043,6 +2043,32 @@ if os.environ.get('SPIEL_KIT') == '1' and os.path.exists('art/spiel/autos/autos.
             soll='Behoben (Fehler 09.12., 01:18, Okay 01:19): der Wagen vor dir ist gezeichnet wie der Verkehr. F einsteigen, losfahren, bremsen: er bleibt gezeichnet (Kamera hinter der Figur und von oben), beim Bremsen und in Kurven neigt sich die Zeichnung mit. Danach einen Wagen aus dem Verkehr klauen: auch er bleibt gezeichnet.',
             fehlt='Laster über 6,5 m und Zweiräder bleiben Kästen (wie im Verkehr); Bilder der drei Modelle noch nicht abgenommen (Befunde Nacht 07.12., „erstmal egal“); in der Ego-Sicht wird der eigene Wagen nicht gezeichnet.'))
 # SPIELFASSUNG Ende
+# MH-L Sprungpunkte Anfang (Auftrag 2026-12-09-1348-licht, Regel 16): „Test: Licht …“ mit Feld lichtUhr (licht_schicht.js stellt beim Sprung die Uhr vorwärts auf diese Stunde).
+# Kein Licht-Punkt liegt genau auf dem Start (sonst stellt jeder Sprung zum Start die Uhr, Befund 29). Orte gemessen in der Probe 09.12.: Start 1075/1140, Laterne 1085,8/1141,8 (Nachbar 1095,4/1163,0), Kiosk 1162/1140 (Blick von 1166,9/1144,9). Nur mit LICHT=1 und SPIEL=1.
+if os.environ.get('LICHT') == '1' and os.environ.get('SPIEL') == '1':
+    _LF = 'Licht ist neu (Auftrag 09.12.). Läuft es am Mac nicht flüssig: Adresse mit ?licht=1 (ohne Schatten) oder ?licht=0 (ohne Licht) öffnen und Bescheid geben. '
+    for _o in reversed([
+        dict(n='Test: Licht – Laternen bei Nacht', x=1088.66, z=1148.18, blick=2.714, lichtUhr=23,
+             soll='23 Uhr an einer Straße mit Laternen (alle 28 m am Bordstein, warmes Natriumlicht). Unter jeder Laterne ein heller Fleck auf Gehweg und Fahrbahn, dazwischen dunkel; die Lampenköpfe leuchten. '
+                  'Autos werfen Scheinwerferkegel nach vorn und haben rote Rücklichter. Fenster: um 23 Uhr leuchtet rund ein Drittel warm, ab Mitternacht immer weniger. Achte auf: Stimmung, zu hell oder zu dunkel, flackert etwas.',
+             fehlt='Laternen sind einfache graue Masten (noch kein gezeichnetes Modell); Licht fällt nur von oben auf den Boden und schwach auf die unteren Wände, auch durch Wände hindurch in Höfe (keine Verdeckung); Scheinwerfer nur auf dem Boden.'),
+        dict(n='Test: Licht – Fenster am Abend', x=1075.0, z=1143.0, blick=-0.197, lichtUhr=21,
+             soll='21 Uhr am Start: die Häuser vor dir haben erleuchtete Fenster (warm, ein paar bläulich wie ein Fernseher), immer ganze Fenster. Schaufenster und Ladentüren sind bis 22 Uhr hell, danach nur noch Kiosk, Tankstelle und Spielhalle. '
+                  'Mit Z die Uhr weiterdrehen: ab Mitternacht gehen die meisten Fenster aus, ab 5 Uhr wieder einige an.',
+             fehlt='Welche Fenster leuchten, ist zufällig je Fenster und Stunde, nicht an Bewohner gebunden. Innenräume (Häuser begehbar) haben selbst noch kein Licht.'),
+        dict(n='Test: Licht – Kiosk in der Nacht', x=1166.95, z=1144.95, blick=-0.785, lichtUhr=2,
+             soll='2 Uhr nachts vor einem Kiosk: er hat offen (wie Tankstelle und Spielhalle), seine Scheibe leuchtet und er wirft Licht auf Gehweg und Wand. Gewöhnliche Läden sind um diese Zeit dunkel.',
+             fehlt='Der Kiosk-Innenraum ist nicht beleuchtet; keine Leuchtreklame; Tankstelle und Spielhalle leuchten nur als Lichtfleck am Boden, ihre Schaufenster bleiben dunkel.'),
+        dict(n='Test: Licht – Schatten am Vormittag', x=1075.0, z=1146.0, blick=-0.197, lichtUhr=9,
+             soll='9 Uhr: die Sonne steht im Osten, Häuser, Mauern und Laternenmasten werfen Schatten, die als Graphit-Schraffur gezeichnet sind (Striche statt grauer Fläche, nah deutlicher, in der Ferne weich). '
+                  'Mit Z die Uhr weiterdrehen: die Schatten wandern, mittags kurz, abends lang und warm. Sicht 1 (von oben) zeigt es am besten.',
+             fehlt='Autos und Leute werfen noch keine Schatten; Schatten reichen rund 100 m weit, dahinter ohne; Bäume gibt es noch nicht.'),
+        dict(n='Test: Licht – Morgenhimmel', x=1078.0, z=1140.0, blick=-0.197, lichtUhr=6,
+             soll='6 Uhr: grauer Morgen (Wunsch des Kollegen): der Himmel blass und grau-bläulich, das Licht flach und kühl, die Laternen brennen noch und gehen bis 8 Uhr aus, einige Fenster sind schon an. Gegen 8 Uhr kommt die Sonne durch.',
+             fehlt='Der Himmel ist das vorhandene Tag-/Abend-/Nacht-Bild mit grauem Schleier, kein eigenes Morgenbild.'),
+    ]):
+        _o.update(fest=1, neu=1, k='Neu zum Testen', soll=_LF + _o['soll']); D['orte'].insert(1, _o)
+# MH-L Sprungpunkte Ende
 # MH-H P Anfang (Strang H, Auftrag 2026-12-09-0354-p, Bauzettel docs/plan/bauzettel-kampfprobe-mh.md): Kampf-Prototyp, Testgelände im Hof bei (1041, 1172)
 # (Feldtyp Hof, 22 × 16 m frei, Hauswand im Süden mit Türen und Fenstern; gemessen in der Hauptfassung be8263485fac). Nur mit SPIEL=1 und MH_H=1.
 if os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1':
@@ -2485,6 +2511,50 @@ if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
     _k = html.rindex('</script></body></html>')
     html = html[:_k] + '</script><script>' + open('src/k3/beutel.js').read() + '\n;' + open('tools/karte3/beutel_schicht.js').read() + html[_k:]
 # MH-M U3b Ende
+# MH-L Licht Anfang (Auftrag 2026-12-09-1348-licht, Bauzettel docs/plan/bauzettel-licht.md, Okay 09.12., 13:58 „Okay, Schatten als Schraffur“; nur mit LICHT=1 und SPIEL=1).
+# Der Motor bleibt unverändert: Einsätze an genau einer Stelle je Fundort (sonst bricht der Bau ab). Ohne LICHT=1 ist die Datei byte-gleich wie vorher.
+#  1. Vertex-Shader gibt die Weltlage zusätzlich als vw aus; 2. NEBEL bekommt das Licht: dunst() rechnet zuerst lLicht() (Sonne, Schatten, Schraffur, Laternen, Fenster);
+#  3. prog() legt die Bildeinheiten der Schatten- (15) und Lichtkarte (14) fest; 4. eingebrannte Wandhelligkeit hell() wird gleichmäßig (die Sonne übernimmt);
+#  5. Haken vor dem Bild (__lichtVor), in setz (__lichtU), je Fassadenbild (__lichtKey), vor den Figuren (__lichtFlach), Laternen (__lichtZeichne);
+#  6. Glas in den Fassadenbildern als Alpha (licht_glas.py), damit der Shader Fenster erkennt.
+if os.environ.get('LICHT') == '1' and os.environ.get('SPIEL') == '1':
+    _pk = subprocess.run([sys.executable, 'tools/pruef_kommentar.py', 'tools/karte3/licht_schicht.js', 'src/k3/licht.js'], capture_output=True, text=True)
+    assert _pk.returncode == 0, 'Licht: Code im Zeilenkommentar (F86): ' + _pk.stdout
+    _LGLSL = open('tools/karte3/licht.glsl').read().replace('`', '').replace('${', '')
+    _ers = [
+        ("out vec3 vp;\nvoid main(){vuv=uv;vc=c;vp=p;", "out vec3 vp;out vec3 vw;\nvoid main(){vuv=uv;vc=c;vp=p;vw=p;"),
+        ("const NEBEL=`uniform vec3 nebelf;uniform float nebel;vec3 dunst(vec3 c,float d){",
+         "const NEBEL=`uniform vec3 nebelf;uniform float nebel;" + _LGLSL + "vec3 dunst(vec3 c,float d){c=lLicht(c,d);"),
+        ("gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));return p}",
+         "gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));{gl.useProgram(p);const a_=gl.getUniformLocation(p,'lSM'),b_=gl.getUniformLocation(p,'lLM');if(a_)gl.uniform1i(a_,15);if(b_)gl.uniform1i(b_,14)}return p}"),
+        ("hell=(nx,nz)=>.78+.22*Math.max(0,-nx*.5+nz*.86)", "hell=(nx,nz)=>window.__lichtAn?.9:.78+.22*Math.max(0,-nx*.5+nz*.86)"),
+        ("gl.uniform1f(gl.getUniformLocation(p,'nebel'),nebel)};", "gl.uniform1f(gl.getUniformLocation(p,'nebel'),nebel);window.__lichtU&&__lichtU(p)};"),
+        ("gl.clearColor(.937,.914,.863,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);", "if(window.__lichtVor)__lichtVor(gl,eye,ziel,w,h);gl.clearColor(.937,.914,.863,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);"),
+        ("for(const key in kitG){gl.uniform1f(gl.getUniformLocation(P_KIT,'modus'),", "for(const key in kitG){window.__lichtKey&&__lichtKey(P_KIT,key);gl.uniform1f(gl.getUniformLocation(P_KIT,'modus'),"),
+        ("else t=texture(T,vuv/skala).rgb;o=vec4(dunst(t*vc,vd),1.);}", "else{vec4 t4=texture(T,vuv/skala);t=t4.rgb;lGlas=t4.a<.9?1.:0.;lUV=vuv/skala;}o=vec4(dunst(t*vc,vd),1.);}"),
+        ("textureGrad(T,vec2(vuv.x,v),dFdx(q),dFdy(q)).rgb;}", "textureGrad(T,vec2(vuv.x,v),dFdx(q),dFdy(q)).rgb;if(g>=0.){float a4=textureGrad(T,vec2(vuv.x,v),dFdx(q),dFdy(q)).a;float a8=a4*255.;lGlas=a8<235.?1.:0.;lFm=1.;vec3 vq=floor(vc*64.+.5);lFid=vec3(floor(vuv.x)*9.+floor((a8-152.)/8.+.5)+vq.x*131.,floor(g)+vq.y*71.,vq.z*53.);}}"),
+        ("setz(P_TEX);gl.uniform1i(gl.getUniformLocation(P_TEX,'T'),0);let dynD=0;", "setz(P_TEX);gl.uniform1i(gl.getUniformLocation(P_TEX,'T'),0);window.__lichtFlach&&__lichtFlach(P_TEX,1);let dynD=0;"),
+        ("if(autoV.length){if(!autoB)autoB=puffer(", "if(window.__lichtZeichne)rufe+=__lichtZeichne(setz,kr);if(autoV.length){if(!autoB)autoB=puffer("),
+    ]
+    if os.environ.get('MH_H') == '1':   # Glas der geöffneten Fenster (H1b, haus_innen_schicht.js): nachts leuchtet ein Teil warm wie die Fenster der Fassade
+        _ers.append(("for (const S2 of A.stuecke || []) { gl.uniform1f(ORT_KM,", "for (const S2 of A.stuecke || []) { window.__lichtKey && __lichtKey(P_KIT, S2.key); gl.uniform1f(ORT_KM,"))   # Fassaden der Häuser nahe der Figur (H1b) zeichnet die Schicht selbst: auch dort Glasart je Bild
+        _ers.append(("void main(){o=vec4(dunst(vc,vd),.3);}", "void main(){vec3 c=dunst(vc,vd);float a=.3;if(lAn>.5&&lNacht>0.){vec3 z=floor(vw/vec3(2.6,2.9,2.6))+.5;if(lH(z)<lFen){c=mix(c,vec3(1.,.74,.42),lNacht*.9);a=mix(.3,.92,lNacht);}}o=vec4(c,a);}"))
+    for _alt, _neu in _ers:
+        assert html.count(_alt) == 1, 'Licht: Stelle im Motor nicht genau einmal gefunden (%d): %s' % (html.count(_alt), _alt[:70])
+        html = html.replace(_alt, _neu)
+    html = html.replace('<body>', '<body><script>window.__lichtAn=(new URLSearchParams(location.search).get("licht")||"2")!=="0";</script>', 1)
+    # Glas der Fassadenbilder als Alpha (Wand 255, Glas 200): im selben Bau gerechnet, Masken-Blatt zur Sichtprüfung in art/karte3/licht/glas-blatt.jpg
+    sys.path.insert(0, 'tools/karte3'); import licht_glas as _lg
+    _n = 0
+    for _k, _u in list(D.get('kit', {}).items()):
+        if not _lg.glas_art(_k) or not _u.startswith('data:image/'): continue
+        _neu = _lg.mit_glas(_k, _u)
+        if _neu and html.count(_u): html = html.replace(_u, _neu); _n += 1
+    _lg.blatt('art/karte3/licht/glas-blatt.jpg')
+    print('Licht: %d Fassadenbilder mit Glas-Maske' % _n)
+    _k = html.rindex('</script></body></html>')
+    html = html[:_k] + '</script><script>' + open('src/k3/licht.js').read() + '\n;' + open('tools/karte3/licht_schicht.js').read() + html[_k:]
+# MH-L Licht Ende
 html = html.replace('__MB__', '%.1f' % (len(html.encode()) / 1e6))
 AUS = os.environ.get('AUS') or 'dist/der-block-karte3.html'
 os.makedirs('dist', exist_ok=True); open(AUS, 'w').write(html)

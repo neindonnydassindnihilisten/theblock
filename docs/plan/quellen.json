@@ -995,6 +995,23 @@
    "hinweis": "STRANG-MH: angelegt 09.12.2026 (Lauf M, Paket K1 Kesselhaus als Basis).",
    "stand": {},
    "abgeglichen": ""
+  },
+  "licht": {
+   "doc": "docs/plan/bauzettel-licht.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/stil.md",
+    "docs/plan/art-direction/WORLD_CREATION_BIBLE.md",
+    "docs/plan/strang-lauf.md",
+    "docs/plan/bauzettel-licht.md"
+   ],
+   "hinweis": "angelegt 09.12.2026 (Thread Licht, Auftrag 2026-12-09-1348-licht).",
+   "stand": {
+    "docs/plan/stil.md": "a52467018c6e",
+    "docs/plan/art-direction/WORLD_CREATION_BIBLE.md": "63e37d0606f3",
+    "docs/plan/strang-lauf.md": "98fa8de11103"
+   },
+   "abgeglichen": "2026-12-09"
   }
  },
  "eintraege": [
