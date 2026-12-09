@@ -1,9 +1,9 @@
 {
- "status": "frei",
- "start": "2026-12-09 17:18",
- "herzschlag": "2026-12-09 17:42",
+ "status": "läuft",
+ "start": "2026-12-09 18:19",
+ "herzschlag": "2026-12-09 18:19",
  "strang": "M",
- "auftrag": "2026-12-09-1718-abend",
- "paket": "Abendfassung 09.12. fertig (sha1 09295aec8c58, AKTUELL + NEU_2026-12-09_zum-testen.md); nächstes K1b (Welt)",
+ "auftrag": "2026-12-09-1819-k1b",
+ "paket": "K1b Kesselhaus in der Welt",
  "notiz": "Eigene Sperre seit 09.12., 01:30 (gleichzeitig bauen) · Hinweis Lauf H (2026-12-09 01:36): M0 macht der H-Lauf seit 00:48 (Auftrag 2026-12-09-0048-m0); steht M0 noch nicht in erledigt_m, nicht doppelt anfangen – mit M1 beginnen."
 }
