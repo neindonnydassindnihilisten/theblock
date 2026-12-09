@@ -40632,6 +40632,39 @@
      "pruefung": []
     }
    ]
+  },
+  {
+   "id": "2026-12-09-1548-h2a",
+   "zeit": "2026-12-09 15:48",
+   "eingetragen": "2026-12-09 15:5x",
+   "wortlaut": "Geplanter Lauf Strang H (strang-lauf.md 6b): H2a Rest – Ladenräume je Ladenart fertig machen (Kurzstand H „Nächstes Paket“: die 4 neu roten Körper, Ladentür ins Treppenhaus, Lager in Läden mit Stiege, schmale Läden am Treppenhaus, Zeit des Plattenbaus, Prüflücken 16–19, 22, 23, 26); Woran fertig: alle Läden mit Tür begehbar.",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "haeuser-innen",
+   "deutung": "Fortsetzung von 2026-12-09-1149-h2 (H2a teilweise). Erst Prüflücken schließen (Prüfung zuerst, Ausgangswert am Stand Lauf 9), dann Erzeuger/Ladenmodul nachbessern, voller Lauf aller 4 103 Körper alt gegen neu im selben Lauf (LH13). Erst wenn grün: H2a fertig, Schalter MH_H2 in die Hauptfassung. Keine Karten-/Generatoränderung, keine Namen, keine fal-Bilder.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüflücken 16–19, 22, 23, 26 aus dem zweiten Prüfer H2a als Prüfregeln vor dem Bau, Ausgangswert am Stand Lauf 9, Gegenproben rot",
+     "status": "offen",
+     "pruefung": []
+    },
+    {
+     "nr": 2,
+     "text": "Erzeuger/Ladenmodul: HL1, HL3/HL4, HL7, Zeit grün über alle Läden; voller Lauf aller Körper alt gegen neu ohne neu rote Körper",
+     "status": "offen",
+     "pruefung": []
+    },
+    {
+     "nr": 3,
+     "text": "Kurzstand H und Bauzettel nachgezogen; ist H2a fertig: Hauptfassung mit MH_H2, Ladetest, Welttest",
+     "status": "offen",
+     "pruefung": []
+    }
+   ]
   }
  ]
 }
