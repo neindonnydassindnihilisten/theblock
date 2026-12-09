@@ -1992,3 +1992,9 @@ Offen waren `erfahrungen.md` 9, 14, 15, 16, 17, 18 (3, 6, 7, 8, 10, 11, 12 hatte
 - **Taste E** (W-M1-9): bleibt vorerst so – E führt nur bei genau einem Angebot direkt aus, sonst Menü. Kann sich ändern, wenn es unbequem ist.
 - **Beträge am Geldautomaten** (W-M1-10): statt fester 50/100/500 DM ein einfaches Menü, in dem man den Betrag anpasst (gilt sinngemäß für Einzahlen, Fach, Versteck). Strang M baut es als kleines Paket vor U2.
 
+
+## 09.12.2026, 09:41 – Antworten auf die Prüfstand-Fragen aus M0 (eingetragen von Lauf H 6, 09:4x)
+- Wortlaut: „3. Ja 4. Ja 5. Ja“ (dieselbe Nachricht wie oben; 3–5 sind die drei Prüfstand-Fragen aus `pruefstand-m0.md` bzw. `kurzstand-m.md` Fragen 1–3).
+- **Wächter, neuer Bezug:** `tools/welt_motor.html` und die alte Hauptspieldatei werden in den Bezugsstand `test/k3-stand-gesamt.json` aufgenommen; der heutige Stand ist der neue Maßstab, die Prüfungen bleiben gleich streng (F56). Umsetzung: nächster Lauf, der den Wächter anfasst (M0b bzw. Strang M).
+- **Fahrtest Teil 4:** Der Fahrtest darf den Schaden der Probe für diesen Teil abschalten; im Spiel bleibt die Schadensregel. Die Grenze des Tests bleibt unverändert.
+- **Testzahlen aus den Daten:** Feste Zahlen in den Tests zu den Daten von D (Vorschlag 6.6, z. B. Telefonzellen 160) werden aus den Kartendaten gezählt statt fest eingetragen.

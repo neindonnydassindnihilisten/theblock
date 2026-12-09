@@ -169,6 +169,7 @@ Je Kern laufen alle Gegenproben einzeln mit einem ganzen Testlauf – gemessen: 
 | (noch keiner fertig) | | |
 
 ## Fragen an den Projektinhaber (nicht blockierend)
+**Beantwortet 09.12., 09:41: alle drei „Ja“** (`entscheidungen.md`, 09.12., 09:41 – Prüfstand-Fragen): Bezugsstand neu, gleich streng; Schaden im Fahrtest Teil 4 aus, im Spiel an; Testzahlen aus den Daten zählen.
 1. Wächter: Motor und alte Hauptspieldatei in den Bezugsstand aufnehmen (Vorschlag) – Okay?
 2. Fahrtest Teil 4: Der Autopilot fährt sich auf 1 km in den Totalschaden. Vorschlag: für Teil 4 den Schaden der Probe abschalten (Regel im Spiel bleibt), statt die Grenze zu ändern – Okay?
 3. Testzahlen an die Daten von D (Vorschlag 6.6, z. B. Telefonzellen 160): aus den Daten zählen – weiter offen.

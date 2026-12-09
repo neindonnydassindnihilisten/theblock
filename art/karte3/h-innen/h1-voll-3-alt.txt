@@ -1,0 +1,1202 @@
+Zeit je Haus (erster Aufruf, 4103 Körper): Mittel 10.41 ms (Grenze 15), höchstens 456.9 ms bei 101671 (Grenze 50) ROT
+== Erzeuger gen-alt.js (4103 Körper) – Türen 3909, Ladentüren aus der Karte 443, Fenster 105416 (als Öffnung frei: 105207), Wandproben 2338350, Räume 186330, Zugang über eigene Öffnung des Erzeugers 600, ohne Stehfläche 21
+HI0 grün
+HI1 ROT (23)
+   100949 Tür L Wand 2: Figur passt nicht durch (0,35 m hinter der Wandlinie)
+   105388 Tür L Wand 5: Figur passt nicht durch (0,35 m hinter der Wandlinie)
+   105425 Tür T Wand 3: dahinter kein Raum im EG (Boden null)
+   106064 Tür L Wand 0: Figur passt nicht durch (0,35 m hinter der Wandlinie)
+   106933 Tür L Wand 7: Figur passt nicht durch (0,35 m hinter der Wandlinie)
+   106944 Tür T Wand 1: dahinter kein Raum im EG (Boden null)
+   106991 Tür L Wand 11: Figur passt nicht durch (0,35 m hinter der Wandlinie)
+   107024 Tür L Wand 3: Figur passt nicht durch (0,35 m hinter der Wandlinie)
+   107033 Tür L Wand 3: Figur passt nicht durch (0,35 m hinter der Wandlinie)
+   107037 Tür L Wand 0: Figur passt nicht durch (0,35 m hinter der Wandlinie)
+   107080 Tür L Wand 4: Figur passt nicht durch (0,35 m hinter der Wandlinie)
+   107081 Tür L Wand 1: Figur passt nicht durch (0,35 m hinter der Wandlinie)
+   107101 Tür L Wand 2: Figur passt nicht durch (0,35 m hinter der Wandlinie)
+   107192 Tür L Wand 4: Figur passt nicht durch (0,35 m hinter der Wandlinie)
+   107197 Tür L Wand 5: Figur passt nicht durch (0,35 m hinter der Wandlinie)
+   107198 Tür L Wand 1: Figur passt nicht durch (0,35 m hinter der Wandlinie)
+   107204 Tür L Wand 0: Figur passt nicht durch (0,35 m hinter der Wandlinie)
+   107207 Tür L Wand 1: Figur passt nicht durch (0,35 m hinter der Wandlinie)
+   107214 Tür L Wand 2: Figur passt nicht durch (0,35 m hinter der Wandlinie)
+   107302 Tür L Wand 2: Figur passt nicht durch (0,35 m hinter der Wandlinie)
+   107355 Tür L Wand 5: Figur passt nicht durch (0,35 m hinter der Wandlinie)
+   107385 Tür L Wand 8: Strahl durch die Tür gesperrt (Höhe 1, seitlich 0.35)
+   107385 Tür L Wand 8: Strahl durch die Tür gesperrt (Höhe 1.9, seitlich 0.35)
+HI2 ROT (209)
+   100963 Fenster F G0: Strahl durch die Mitte gesperrt
+   100963 Fenster OG G1: Strahl durch die Mitte gesperrt
+   100963 Fenster OG G2: Strahl durch die Mitte gesperrt
+   100963 Fenster OG G3: Strahl durch die Mitte gesperrt
+   101450 Fenster F G0: Strahl durch die Mitte gesperrt
+   101450 Fenster OG G1: Strahl durch die Mitte gesperrt
+   101450 Fenster OG G2: Strahl durch die Mitte gesperrt
+   101450 Fenster OG G3: Strahl durch die Mitte gesperrt
+   101510 Fenster F G0: Strahl durch die Mitte gesperrt
+   101510 Fenster OG G1: Strahl durch die Mitte gesperrt
+   101510 Fenster OG G2: Strahl durch die Mitte gesperrt
+   101510 Fenster OG G3: Strahl durch die Mitte gesperrt
+   101583 Fenster F G0: Strahl durch die Mitte gesperrt
+   101583 Fenster OG G1: Strahl durch die Mitte gesperrt
+   101583 Fenster OG G2: Strahl durch die Mitte gesperrt
+   101583 Fenster OG G3: Strahl durch die Mitte gesperrt
+   102224 Fenster F G0: Strahl durch die Mitte gesperrt
+   102224 Fenster OG G1: Strahl durch die Mitte gesperrt
+   102224 Fenster OG G2: Strahl durch die Mitte gesperrt
+   102224 Fenster OG G3: Strahl durch die Mitte gesperrt
+   102224 Fenster OG G4: Strahl durch die Mitte gesperrt
+   102297 Fenster F G0: Strahl durch die Mitte gesperrt
+   102297 Fenster OG G1: Strahl durch die Mitte gesperrt
+   102297 Fenster OG G2: Strahl durch die Mitte gesperrt
+   102297 Fenster OG G3: Strahl durch die Mitte gesperrt
+   102297 Fenster OG G4: Strahl durch die Mitte gesperrt
+   102297 Fenster F G0: Strahl durch die Mitte gesperrt
+   102297 Fenster OG G1: Strahl durch die Mitte gesperrt
+   102297 Fenster OG G2: Strahl durch die Mitte gesperrt
+   102297 Fenster OG G3: Strahl durch die Mitte gesperrt
+   102297 Fenster OG G4: Strahl durch die Mitte gesperrt
+   102297 Fenster F G0: Strahl durch die Mitte gesperrt
+   102297 Fenster OG G1: Strahl durch die Mitte gesperrt
+   102297 Fenster OG G2: Strahl durch die Mitte gesperrt
+   102297 Fenster OG G3: Strahl durch die Mitte gesperrt
+   102297 Fenster OG G4: Strahl durch die Mitte gesperrt
+   102598 Fenster F G0: Strahl durch die Mitte gesperrt
+   102598 Fenster OG G1: Strahl durch die Mitte gesperrt
+   102598 Fenster OG G2: Strahl durch die Mitte gesperrt
+   102598 Fenster OG G3: Strahl durch die Mitte gesperrt
+   102644 Fenster F G0: Strahl durch die Mitte gesperrt
+   102644 Fenster OG G1: Strahl durch die Mitte gesperrt
+   102644 Fenster OG G2: Strahl durch die Mitte gesperrt
+   102644 Fenster OG G3: Strahl durch die Mitte gesperrt
+   102693 Fenster F G0: Strahl durch die Mitte gesperrt
+   102693 Fenster OG G1: Strahl durch die Mitte gesperrt
+   102693 Fenster OG G2: Strahl durch die Mitte gesperrt
+   102693 Fenster OG G3: Strahl durch die Mitte gesperrt
+   102693 Fenster OG G4: Strahl durch die Mitte gesperrt
+   102761 Fenster F G0: Strahl durch die Mitte gesperrt
+   102761 Fenster OG G1: Strahl durch die Mitte gesperrt
+   102761 Fenster OG G2: Strahl durch die Mitte gesperrt
+   102761 Fenster OG G3: Strahl durch die Mitte gesperrt
+   102761 Fenster OG G4: Strahl durch die Mitte gesperrt
+   102795 Fenster F G0: Strahl durch die Mitte gesperrt
+   102795 Fenster OG G1: Strahl durch die Mitte gesperrt
+   102795 Fenster OG G2: Strahl durch die Mitte gesperrt
+   102795 Fenster OG G3: Strahl durch die Mitte gesperrt
+   102804 Fenster F G0: Strahl durch die Mitte gesperrt
+   102804 Fenster OG G1: Strahl durch die Mitte gesperrt
+   102804 Fenster OG G2: Strahl durch die Mitte gesperrt
+   102804 Fenster OG G3: Strahl durch die Mitte gesperrt
+   102834 Fenster F G0: Strahl durch die Mitte gesperrt
+   102834 Fenster OG G1: Strahl durch die Mitte gesperrt
+   102834 Fenster OG G2: Strahl durch die Mitte gesperrt
+   102834 Fenster OG G3: Strahl durch die Mitte gesperrt
+   102948 Fenster F G0: Strahl durch die Mitte gesperrt
+   102948 Fenster OG G1: Strahl durch die Mitte gesperrt
+   102948 Fenster OG G2: Strahl durch die Mitte gesperrt
+   102948 Fenster OG G3: Strahl durch die Mitte gesperrt
+   102954 Fenster F G0: Strahl durch die Mitte gesperrt
+   102954 Fenster OG G1: Strahl durch die Mitte gesperrt
+   102954 Fenster OG G2: Strahl durch die Mitte gesperrt
+   102954 Fenster OG G3: Strahl durch die Mitte gesperrt
+   102954 Fenster OG G4: Strahl durch die Mitte gesperrt
+   103188 Fenster F G0: Strahl durch die Mitte gesperrt
+   103188 Fenster OG G1: Strahl durch die Mitte gesperrt
+   103188 Fenster OG G2: Strahl durch die Mitte gesperrt
+   103188 Fenster OG G3: Strahl durch die Mitte gesperrt
+   103188 Fenster OG G4: Strahl durch die Mitte gesperrt
+   103254 Fenster F G0: Strahl durch die Mitte gesperrt
+   103254 Fenster OG G1: Strahl durch die Mitte gesperrt
+   103254 Fenster OG G2: Strahl durch die Mitte gesperrt
+   103254 Fenster OG G3: Strahl durch die Mitte gesperrt
+   103254 Fenster OG G4: Strahl durch die Mitte gesperrt
+   104288 Fenster F G0: Strahl durch die Mitte gesperrt
+   104288 Fenster OG G1: Strahl durch die Mitte gesperrt
+   104288 Fenster OG G2: Strahl durch die Mitte gesperrt
+   104288 Fenster OG G3: Strahl durch die Mitte gesperrt
+   104294 Fenster F G0: Strahl durch die Mitte gesperrt
+   104294 Fenster OG G1: Strahl durch die Mitte gesperrt
+   104294 Fenster OG G2: Strahl durch die Mitte gesperrt
+   104294 Fenster OG G3: Strahl durch die Mitte gesperrt
+   104397 Fenster F G0: Strahl durch die Mitte gesperrt
+   104397 Fenster OG G1: Strahl durch die Mitte gesperrt
+   104397 Fenster OG G2: Strahl durch die Mitte gesperrt
+   104397 Fenster OG G3: Strahl durch die Mitte gesperrt
+   104446 Fenster F G0: Strahl durch die Mitte gesperrt
+   104446 Fenster OG G1: Strahl durch die Mitte gesperrt
+   104446 Fenster OG G2: Strahl durch die Mitte gesperrt
+   104446 Fenster OG G3: Strahl durch die Mitte gesperrt
+   105119 Fenster F G0: Strahl durch die Mitte gesperrt
+   105119 Fenster OG G1: Strahl durch die Mitte gesperrt
+   105119 Fenster OG G2: Strahl durch die Mitte gesperrt
+   105119 Fenster OG G3: Strahl durch die Mitte gesperrt
+   105119 Fenster OG G4: Strahl durch die Mitte gesperrt
+   105221 Fenster F G0: Strahl durch die Mitte gesperrt
+   105221 Fenster OG G1: Strahl durch die Mitte gesperrt
+   105221 Fenster OG G2: Strahl durch die Mitte gesperrt
+   105221 Fenster OG G3: Strahl durch die Mitte gesperrt
+   105425 Fenster F G0: Strahl durch die Mitte gesperrt
+   105425 Fenster F G0: Strahl durch die Mitte gesperrt
+   105425 Fenster F G0: Strahl durch die Mitte gesperrt
+   105425 Fenster F G0: Strahl durch die Mitte gesperrt
+   105425 Fenster F G0: Strahl durch die Mitte gesperrt
+   105474 Fenster F G0: Strahl durch die Mitte gesperrt
+   105474 Fenster OG G1: Strahl durch die Mitte gesperrt
+   105474 Fenster OG G2: Strahl durch die Mitte gesperrt
+   105474 Fenster OG G3: Strahl durch die Mitte gesperrt
+   105483 Fenster F G0: Strahl durch die Mitte gesperrt
+   105483 Fenster OG G1: Strahl durch die Mitte gesperrt
+   105483 Fenster OG G2: Strahl durch die Mitte gesperrt
+   105483 Fenster OG G3: Strahl durch die Mitte gesperrt
+   105523 Fenster F G0: Strahl durch die Mitte gesperrt
+   105523 Fenster OG G1: Strahl durch die Mitte gesperrt
+   105523 Fenster OG G2: Strahl durch die Mitte gesperrt
+   105523 Fenster OG G3: Strahl durch die Mitte gesperrt
+   106025 Fenster F G0: Strahl durch die Mitte gesperrt
+   106025 Fenster OG G1: Strahl durch die Mitte gesperrt
+   106025 Fenster OG G2: Strahl durch die Mitte gesperrt
+   106025 Fenster OG G3: Strahl durch die Mitte gesperrt
+   106039 Fenster F G0: Strahl durch die Mitte gesperrt
+   106039 Fenster OG G1: Strahl durch die Mitte gesperrt
+   106039 Fenster OG G2: Strahl durch die Mitte gesperrt
+   106039 Fenster OG G3: Strahl durch die Mitte gesperrt
+   106039 Fenster OG G4: Strahl durch die Mitte gesperrt
+   106102 Fenster F G0: Strahl durch die Mitte gesperrt
+   106102 Fenster OG G1: Strahl durch die Mitte gesperrt
+   106102 Fenster OG G2: Strahl durch die Mitte gesperrt
+   106102 Fenster OG G3: Strahl durch die Mitte gesperrt
+   106568 Fenster F G0: Strahl durch die Mitte gesperrt
+   106568 Fenster OG G1: Strahl durch die Mitte gesperrt
+   106568 Fenster OG G2: Strahl durch die Mitte gesperrt
+   106568 Fenster OG G3: Strahl durch die Mitte gesperrt
+   106568 Fenster OG G4: Strahl durch die Mitte gesperrt
+   107059 Fenster F G0: Strahl durch die Mitte gesperrt
+   107059 Fenster OG G1: Strahl durch die Mitte gesperrt
+   107066 Fenster OG G1: Strahl durch die Mitte gesperrt
+   107066 Fenster OG G2: Strahl durch die Mitte gesperrt
+   107066 Fenster OG G3: Strahl durch die Mitte gesperrt
+   107066 Fenster OG G4: Strahl durch die Mitte gesperrt
+   107069 Fenster F G0: Strahl durch die Mitte gesperrt
+   107069 Fenster OG G1: Strahl durch die Mitte gesperrt
+   107069 Fenster OG G2: Strahl durch die Mitte gesperrt
+   107069 Fenster OG G3: Strahl durch die Mitte gesperrt
+   107069 Fenster OG G4: Strahl durch die Mitte gesperrt
+   107069 Fenster F G0: Strahl durch die Mitte gesperrt
+   107069 Fenster OG G1: Strahl durch die Mitte gesperrt
+   107069 Fenster OG G2: Strahl durch die Mitte gesperrt
+   107069 Fenster OG G3: Strahl durch die Mitte gesperrt
+   107069 Fenster OG G4: Strahl durch die Mitte gesperrt
+   107069 Fenster F G0: Strahl durch die Mitte gesperrt
+   107069 Fenster OG G1: Strahl durch die Mitte gesperrt
+   107069 Fenster OG G2: Strahl durch die Mitte gesperrt
+   107069 Fenster OG G3: Strahl durch die Mitte gesperrt
+   107069 Fenster OG G4: Strahl durch die Mitte gesperrt
+   107088 Fenster F G0: Strahl durch die Mitte gesperrt
+   107088 Fenster OG G1: Strahl durch die Mitte gesperrt
+   107088 Fenster OG G2: Strahl durch die Mitte gesperrt
+   107088 Fenster OG G3: Strahl durch die Mitte gesperrt
+   107088 Fenster OG G4: Strahl durch die Mitte gesperrt
+   107118 Fenster F G0: Strahl durch die Mitte gesperrt
+   107118 Fenster OG G1: Strahl durch die Mitte gesperrt
+   107118 Fenster OG G2: Strahl durch die Mitte gesperrt
+   107118 Fenster OG G3: Strahl durch die Mitte gesperrt
+   107118 Fenster OG G4: Strahl durch die Mitte gesperrt
+   107226 Fenster F G0: Strahl durch die Mitte gesperrt
+   107226 Fenster OG G1: Strahl durch die Mitte gesperrt
+   107226 Fenster OG G2: Strahl durch die Mitte gesperrt
+   107226 Fenster F G0: Strahl durch die Mitte gesperrt
+   107226 Fenster OG G1: Strahl durch die Mitte gesperrt
+   107226 Fenster OG G2: Strahl durch die Mitte gesperrt
+   107366 Fenster F G0: Strahl durch die Mitte gesperrt
+   107366 Fenster OG G1: Strahl durch die Mitte gesperrt
+   107366 Fenster OG G2: Strahl durch die Mitte gesperrt
+   107366 Fenster F G0: Strahl durch die Mitte gesperrt
+   107366 Fenster OG G1: Strahl durch die Mitte gesperrt
+   107366 Fenster OG G2: Strahl durch die Mitte gesperrt
+   107366 Fenster F G0: Strahl durch die Mitte gesperrt
+   107366 Fenster OG G1: Strahl durch die Mitte gesperrt
+   107366 Fenster OG G2: Strahl durch die Mitte gesperrt
+   107366 Fenster F G0: Strahl durch die Mitte gesperrt
+   107366 Fenster OG G1: Strahl durch die Mitte gesperrt
+   107366 Fenster OG G2: Strahl durch die Mitte gesperrt
+   107366 Fenster F G0: Strahl durch die Mitte gesperrt
+   107366 Fenster OG G1: Strahl durch die Mitte gesperrt
+   107366 Fenster OG G2: Strahl durch die Mitte gesperrt
+   107366 Fenster F G0: Strahl durch die Mitte gesperrt
+   107366 Fenster OG G1: Strahl durch die Mitte gesperrt
+   107366 Fenster OG G2: Strahl durch die Mitte gesperrt
+   107465 Fenster F G0: Strahl durch die Mitte gesperrt
+   107465 Fenster OG G1: Strahl durch die Mitte gesperrt
+   107465 Fenster OG G2: Strahl durch die Mitte gesperrt
+   107465 Fenster OG G3: Strahl durch die Mitte gesperrt
+   107488 Fenster F G0: Strahl durch die Mitte gesperrt
+   107488 Fenster OG G1: Strahl durch die Mitte gesperrt
+   107488 Fenster OG G2: Strahl durch die Mitte gesperrt
+   107488 Fenster OG G3: Strahl durch die Mitte gesperrt
+   107488 Fenster OG G4: Strahl durch die Mitte gesperrt
+HI3 ROT (96)
+   101342 Wand 2 bei 13.3 m, G0, Höhe 0.30: Strahl geht durch
+   101342 Wand 2 bei 13.3 m, G0, Höhe 2.10: Strahl geht durch
+   101342 Wand 2 bei 13.8 m, G0, Höhe 0.30: Strahl geht durch
+   101342 Wand 2 bei 13.8 m, G0, Höhe 2.10: Strahl geht durch
+   101626 Wand 2 bei 11.3 m, G0, Höhe 0.30: Strahl geht durch
+   101626 Wand 2 bei 11.3 m, G0, Höhe 2.10: Strahl geht durch
+   101626 Wand 2 bei 11.8 m, G0, Höhe 0.30: Strahl geht durch
+   101626 Wand 2 bei 11.8 m, G0, Höhe 2.10: Strahl geht durch
+   101753 Wand 1 bei 0.3 m, G0, Höhe 0.30: Strahl geht durch
+   101753 Wand 1 bei 0.3 m, G0, Höhe 2.10: Strahl geht durch
+   101753 Wand 1 bei 0.8 m, G0, Höhe 0.30: Strahl geht durch
+   101753 Wand 1 bei 0.8 m, G0, Höhe 2.10: Strahl geht durch
+   102294 Wand 3 bei 3.8 m, G0, Höhe 0.30: Strahl geht durch
+   102294 Wand 3 bei 4.3 m, G0, Höhe 0.30: Strahl geht durch
+   102801 Wand 0 bei 0.3 m, G1, Höhe 0.30: Strahl geht durch
+   102801 Wand 0 bei 0.3 m, G2, Höhe 0.30: Strahl geht durch
+   102801 Wand 0 bei 0.8 m, G1, Höhe 0.30: Strahl geht durch
+   102801 Wand 0 bei 0.8 m, G2, Höhe 0.30: Strahl geht durch
+   102801 Wand 3 bei 0.3 m, G1, Höhe 0.30: Strahl geht durch
+   102801 Wand 3 bei 0.3 m, G2, Höhe 0.30: Strahl geht durch
+   102801 Wand 3 bei 0.8 m, G1, Höhe 0.30: Strahl geht durch
+   102801 Wand 3 bei 0.8 m, G2, Höhe 0.30: Strahl geht durch
+   102801 Wand 3 bei 1.3 m, G1, Höhe 0.30: Strahl geht durch
+   102801 Wand 3 bei 1.3 m, G2, Höhe 0.30: Strahl geht durch
+   102801 Wand 3 bei 1.8 m, G1, Höhe 0.30: Strahl geht durch
+   102801 Wand 3 bei 1.8 m, G2, Höhe 0.30: Strahl geht durch
+   102801 Wand 3 bei 2.3 m, G1, Höhe 0.30: Strahl geht durch
+   102801 Wand 3 bei 2.3 m, G2, Höhe 0.30: Strahl geht durch
+   102801 Wand 3 bei 2.8 m, G1, Höhe 0.30: Strahl geht durch
+   102801 Wand 3 bei 2.8 m, G2, Höhe 0.30: Strahl geht durch
+   102801 Wand 3 bei 3.3 m, G1, Höhe 0.30: Strahl geht durch
+   102801 Wand 3 bei 3.3 m, G2, Höhe 0.30: Strahl geht durch
+   103400 Wand 1 bei 16.3 m, G0, Höhe 0.30: Strahl geht durch
+   103400 Wand 1 bei 16.3 m, G0, Höhe 2.10: Strahl geht durch
+   103400 Wand 1 bei 16.8 m, G0, Höhe 0.30: Strahl geht durch
+   103400 Wand 1 bei 16.8 m, G0, Höhe 2.10: Strahl geht durch
+   104412 Wand 2 bei 16.3 m, G0, Höhe 0.30: Strahl geht durch
+   104412 Wand 2 bei 16.3 m, G0, Höhe 2.10: Strahl geht durch
+   104412 Wand 2 bei 16.8 m, G0, Höhe 0.30: Strahl geht durch
+   104412 Wand 2 bei 16.8 m, G0, Höhe 2.10: Strahl geht durch
+   104453 Wand 3 bei 0.3 m, G0, Höhe 0.30: Strahl geht durch
+   104453 Wand 3 bei 0.3 m, G0, Höhe 2.10: Strahl geht durch
+   104453 Wand 3 bei 0.8 m, G0, Höhe 0.30: Strahl geht durch
+   104453 Wand 3 bei 0.8 m, G0, Höhe 2.10: Strahl geht durch
+   104889 Wand 4 bei 0.3 m, G0, Höhe 0.30: Strahl geht durch
+   104889 Wand 4 bei 0.3 m, G0, Höhe 2.10: Strahl geht durch
+   104889 Wand 4 bei 0.8 m, G0, Höhe 0.30: Strahl geht durch
+   104889 Wand 4 bei 0.8 m, G0, Höhe 2.10: Strahl geht durch
+   104892 Wand 1 bei 0.3 m, G0, Höhe 0.30: Strahl geht durch
+   104892 Wand 1 bei 0.3 m, G0, Höhe 2.10: Strahl geht durch
+   104892 Wand 1 bei 0.8 m, G0, Höhe 0.30: Strahl geht durch
+   104892 Wand 1 bei 0.8 m, G0, Höhe 2.10: Strahl geht durch
+   105194 Wand 3 bei 0.3 m, G0, Höhe 0.30: Strahl geht durch
+   105194 Wand 3 bei 0.3 m, G0, Höhe 2.10: Strahl geht durch
+   105194 Wand 3 bei 0.8 m, G0, Höhe 0.30: Strahl geht durch
+   105194 Wand 3 bei 0.8 m, G0, Höhe 2.10: Strahl geht durch
+   105546 Wand 3 bei 15.3 m, G0, Höhe 0.30: Strahl geht durch
+   105546 Wand 3 bei 15.3 m, G0, Höhe 2.10: Strahl geht durch
+   105546 Wand 3 bei 15.8 m, G0, Höhe 0.30: Strahl geht durch
+   105546 Wand 3 bei 15.8 m, G0, Höhe 2.10: Strahl geht durch
+   105553 Wand 3 bei 0.3 m, G0, Höhe 0.30: Strahl geht durch
+   105553 Wand 3 bei 0.3 m, G0, Höhe 2.10: Strahl geht durch
+   105553 Wand 3 bei 0.8 m, G0, Höhe 0.30: Strahl geht durch
+   105553 Wand 3 bei 0.8 m, G0, Höhe 2.10: Strahl geht durch
+   105998 Wand 0 bei 16.3 m, G0, Höhe 0.30: Strahl geht durch
+   105998 Wand 0 bei 16.3 m, G0, Höhe 2.10: Strahl geht durch
+   105998 Wand 0 bei 16.8 m, G0, Höhe 0.30: Strahl geht durch
+   105998 Wand 0 bei 16.8 m, G0, Höhe 2.10: Strahl geht durch
+   106162 Wand 1 bei 16.3 m, G0, Höhe 0.30: Strahl geht durch
+   106162 Wand 1 bei 16.3 m, G0, Höhe 2.10: Strahl geht durch
+   106162 Wand 1 bei 16.8 m, G0, Höhe 0.30: Strahl geht durch
+   106162 Wand 1 bei 16.8 m, G0, Höhe 2.10: Strahl geht durch
+   106169 Wand 2 bei 16.3 m, G0, Höhe 0.30: Strahl geht durch
+   106169 Wand 2 bei 16.3 m, G0, Höhe 2.10: Strahl geht durch
+   106169 Wand 2 bei 16.8 m, G0, Höhe 0.30: Strahl geht durch
+   106169 Wand 2 bei 16.8 m, G0, Höhe 2.10: Strahl geht durch
+   106204 Wand 1 bei 16.3 m, G0, Höhe 0.30: Strahl geht durch
+   106204 Wand 1 bei 16.3 m, G0, Höhe 2.10: Strahl geht durch
+   106204 Wand 1 bei 16.8 m, G0, Höhe 0.30: Strahl geht durch
+   106204 Wand 1 bei 16.8 m, G0, Höhe 2.10: Strahl geht durch
+   106281 Wand 1 bei 16.3 m, G0, Höhe 0.30: Strahl geht durch
+   106281 Wand 1 bei 16.3 m, G0, Höhe 2.10: Strahl geht durch
+   106281 Wand 1 bei 16.8 m, G0, Höhe 0.30: Strahl geht durch
+   106281 Wand 1 bei 16.8 m, G0, Höhe 2.10: Strahl geht durch
+   106335 Wand 3 bei 0.3 m, G0, Höhe 0.30: Strahl geht durch
+   106335 Wand 3 bei 0.3 m, G0, Höhe 2.10: Strahl geht durch
+   106335 Wand 3 bei 0.8 m, G0, Höhe 0.30: Strahl geht durch
+   106335 Wand 3 bei 0.8 m, G0, Höhe 2.10: Strahl geht durch
+   106388 Wand 1 bei 15.3 m, G0, Höhe 0.30: Strahl geht durch
+   106388 Wand 1 bei 15.3 m, G0, Höhe 2.10: Strahl geht durch
+   106388 Wand 1 bei 15.8 m, G0, Höhe 0.30: Strahl geht durch
+   106388 Wand 1 bei 15.8 m, G0, Höhe 2.10: Strahl geht durch
+   106760 Wand 3 bei 0.3 m, G0, Höhe 0.30: Strahl geht durch
+   106760 Wand 3 bei 0.3 m, G0, Höhe 1.65: Strahl geht durch
+   106760 Wand 3 bei 0.8 m, G0, Höhe 0.30: Strahl geht durch
+   106760 Wand 3 bei 0.8 m, G0, Höhe 1.65: Strahl geht durch
+HI4 ROT (2)
+   107450 Raum 107450-G1-84: keine Fläche
+   107450 Raum 107450-G2-84: keine Fläche
+HI5 ROT (276)
+   100563: 3 von 7 Räumen ohne Weg von einer Tür (100563-G1-0, 100563-G1-2, 100563-G1-4)
+   101018: kein Raum im Geschoss 0 auf 5.99 m
+   101018: keine Tür, kein Zugang
+   101018: keine Räume
+   101019: kein Raum im Geschoss 0 auf 10.19 m
+   101019: keine Tür, kein Zugang
+   101068: kein Raum im Geschoss 0 auf 10.12 m
+   101068: keine Tür, kein Zugang
+   101162: 5 von 8 Räumen ohne Weg von einer Tür (101162-G1-0, 101162-G2-0, 101162-G2-1)
+   101162: ab der Haustür 2 von 4 Geschossen erreicht
+   101230: kein Raum im Geschoss 0 auf 4.88 m
+   101230: kein Raum im Geschoss 1 auf 9.08 m
+   101230: kein Raum im Geschoss 2 auf 12.69 m
+   101230: keine Räume
+   101231: 10 von 14 Räumen ohne Weg von einer Tür (101231-G1-2, 101231-G1-3, 101231-G2-0)
+   101231: ab der Haustür 2 von 4 Geschossen erreicht
+   101232: 7 von 11 Räumen ohne Weg von einer Tür (101232-G1-2, 101232-G2-0, 101232-G2-1)
+   101232: ab der Haustür 2 von 4 Geschossen erreicht
+   101299: 5 von 8 Räumen ohne Weg von einer Tür (101299-G1-1, 101299-G1-2, 101299-G2-0)
+   101299: ab der Haustür 2 von 3 Geschossen erreicht
+   101342: 12 von 49 Räumen ohne Weg von einer Tür (101342-G0-0, 101342-G0-1, 101342-G0-2)
+   101345: kein Raum im Geschoss 1 auf 9.20 m
+   101345: kein Raum im Geschoss 2 auf 12.80 m
+   101345: kein Raum im Geschoss 3 auf 16.40 m
+   101345: ab der Haustür 1 von 4 Geschossen erreicht
+   101402: kein Raum im Geschoss 0 auf 10.02 m
+   101402: keine Tür, kein Zugang
+   101433: 6 von 10 Räumen ohne Weg von einer Tür (101433-G1-0, 101433-G1-1, 101433-G2-0)
+   101433: ab der Haustür 2 von 3 Geschossen erreicht
+   101461: 6 von 7 Räumen ohne Weg von einer Tür (101461-G1-0, 101461-G1-1, 101461-G2-0)
+   101461: ab der Haustür 1 von 4 Geschossen erreicht
+   101462: 11 von 65 Räumen ohne Weg von einer Tür (101462-G0-0, 101462-G0-1, 101462-G0-2)
+   101493: kein Raum im Geschoss 1 auf 9.29 m
+   101493: kein Raum im Geschoss 2 auf 12.93 m
+   101493: kein Raum im Geschoss 3 auf 16.57 m
+   101493: ab der Haustür 1 von 4 Geschossen erreicht
+   101562: 7 von 11 Räumen ohne Weg von einer Tür (101562-G1-0, 101562-G2-0, 101562-G2-1)
+   101562: ab der Haustür 2 von 4 Geschossen erreicht
+   101592: 4 von 8 Räumen ohne Weg von einer Tür (101592-G1-0, 101592-G2-0, 101592-G2-1)
+   101592: ab der Haustür 2 von 3 Geschossen erreicht
+   101594: kein Raum im Geschoss 0 auf 4.78 m
+   101594: keine Tür, kein Zugang
+   101594: keine Räume
+   101596: kein Raum im Geschoss 0 auf 8.98 m
+   101596: keine Tür, kein Zugang
+   101626: 7 von 29 Räumen ohne Weg von einer Tür (101626-G0-0, 101626-G0-1, 101626-G0-2)
+   101669: eigener Zugang nicht auf einer Wand ohne Raster (0.00 m, Wand 5)
+   101669: keine Tür, kein Zugang
+   101700: 6 von 7 Räumen ohne Weg von einer Tür (101700-G1-0, 101700-G1-1, 101700-G1-2)
+   101700: ab der Haustür 1 von 3 Geschossen erreicht
+   101701: 9 von 10 Räumen ohne Weg von einer Tür (101701-G1-0, 101701-G1-1, 101701-G1-2)
+   101701: ab der Haustür 1 von 4 Geschossen erreicht
+   101742: 7 von 11 Räumen ohne Weg von einer Tür (101742-G1-2, 101742-G2-0, 101742-G2-1)
+   101742: ab der Haustür 2 von 4 Geschossen erreicht
+   101753: 9 von 46 Räumen ohne Weg von einer Tür (101753-G0-0, 101753-G0-1, 101753-G0-3)
+   101847: kein Raum im Geschoss 0 auf 9.95 m
+   101847: keine Tür, kein Zugang
+   102061: kein Raum im Geschoss 0 auf 5.26 m
+   102061: keine Tür, kein Zugang
+   102061: keine Räume
+   102163: 4 von 7 Räumen ohne Weg von einer Tür (102163-G1-2, 102163-G2-0, 102163-G2-1)
+   102163: ab der Haustür 2 von 3 Geschossen erreicht
+   102223: kein Raum im Geschoss 1 auf 9.35 m
+   102223: kein Raum im Geschoss 2 auf 13.02 m
+   102223: kein Raum im Geschoss 3 auf 16.70 m
+   102223: ab der Haustür 1 von 4 Geschossen erreicht
+   102277: kein Raum im Geschoss 1 auf 9.21 m
+   102277: kein Raum im Geschoss 2 auf 12.81 m
+   102277: kein Raum im Geschoss 3 auf 16.40 m
+   102277: ab der Haustür 1 von 4 Geschossen erreicht
+   102283: kein Raum im Geschoss 0 auf 5.00 m
+   102283: kein Raum im Geschoss 1 auf 9.20 m
+   102283: kein Raum im Geschoss 2 auf 12.80 m
+   102283: kein Raum im Geschoss 3 auf 16.40 m
+   102283: keine Räume
+   102293: kein Raum im Geschoss 1 auf 9.20 m
+   102293: kein Raum im Geschoss 2 auf 12.80 m
+   102293: kein Raum im Geschoss 3 auf 16.40 m
+   102293: kein Raum im Geschoss 4 auf 20.00 m
+   102293: ab der Haustür 1 von 5 Geschossen erreicht
+   102315: kein Raum im Geschoss 1 auf 9.48 m
+   102315: kein Raum im Geschoss 2 auf 13.08 m
+   102315: kein Raum im Geschoss 3 auf 16.68 m
+   102315: ab der Haustür 1 von 4 Geschossen erreicht
+   102317: 7 von 12 Räumen ohne Weg von einer Tür (102317-G1-0, 102317-G1-1, 102317-G1-2)
+   102317: ab der Haustür 2 von 3 Geschossen erreicht
+   102328: kein Raum im Geschoss 1 auf 10.94 m
+   102328: kein Raum im Geschoss 2 auf 14.40 m
+   102328: kein Raum im Geschoss 3 auf 17.86 m
+   102328: ab der Haustür 1 von 4 Geschossen erreicht
+   102359: kein Raum im Geschoss 0 auf 6.98 m
+   102359: keine Tür, kein Zugang
+   102363: 12 von 20 Räumen ohne Weg von einer Tür (102363-G1-0, 102363-G1-1, 102363-G2-0)
+   102363: ab der Haustür 2 von 4 Geschossen erreicht
+   102382: 8 von 11 Räumen ohne Weg von einer Tür (102382-G1-0, 102382-G1-1, 102382-G2-0)
+   102382: ab der Haustür 2 von 4 Geschossen erreicht
+   102401: 5 von 8 Räumen ohne Weg von einer Tür (102401-G1-0, 102401-G1-1, 102401-G2-0)
+   102401: ab der Haustür 2 von 3 Geschossen erreicht
+   102408: kein Raum im Geschoss 0 auf 7.13 m
+   102408: keine Tür, kein Zugang
+   102487: 12 von 13 Räumen ohne Weg von einer Tür (102487-G1-0, 102487-G1-1, 102487-G1-2)
+   102487: ab der Haustür 1 von 5 Geschossen erreicht
+   102493: 11 von 14 Räumen ohne Weg von einer Tür (102493-G1-1, 102493-G1-2, 102493-G2-0)
+   102493: ab der Haustür 2 von 5 Geschossen erreicht
+   102538: 7 von 10 Räumen ohne Weg von einer Tür (102538-G1-0, 102538-G2-0, 102538-G2-1)
+   102538: ab der Haustür 2 von 4 Geschossen erreicht
+   102539: 8 von 11 Räumen ohne Weg von einer Tür (102539-G1-0, 102539-G1-1, 102539-G2-0)
+   102539: ab der Haustür 2 von 4 Geschossen erreicht
+   102546: 8 von 11 Räumen ohne Weg von einer Tür (102546-G1-0, 102546-G1-1, 102546-G2-0)
+   102546: ab der Haustür 2 von 4 Geschossen erreicht
+   102643: 8 von 11 Räumen ohne Weg von einer Tür (102643-G1-0, 102643-G1-1, 102643-G2-0)
+   102643: ab der Haustür 2 von 4 Geschossen erreicht
+   102688: kein Raum im Geschoss 1 auf 9.32 m
+   102688: kein Raum im Geschoss 2 auf 13.00 m
+   102688: ab der Haustür 1 von 3 Geschossen erreicht
+   102799: kein Raum im Geschoss 0 auf 9.26 m
+   102799: keine Tür, kein Zugang
+   102801: kein Raum im Geschoss 1 auf 16.46 m
+   102801: kein Raum im Geschoss 2 auf 16.46 m
+   102801: ab der Haustür 1 von 3 Geschossen erreicht
+   102880: kein Raum im Geschoss 0 auf 5.01 m
+   102880: keine Tür, kein Zugang
+   102880: keine Räume
+   102927: 5 von 8 Räumen ohne Weg von einer Tür (102927-G1-0, 102927-G1-1, 102927-G2-0)
+   102927: ab der Haustür 2 von 3 Geschossen erreicht
+   103099: 8 von 11 Räumen ohne Weg von einer Tür (103099-G1-0, 103099-G1-1, 103099-G2-0)
+   103099: ab der Haustür 2 von 4 Geschossen erreicht
+   103129: 8 von 11 Räumen ohne Weg von einer Tür (103129-G1-1, 103129-G1-2, 103129-G2-0)
+   103129: ab der Haustür 2 von 4 Geschossen erreicht
+   103169: 8 von 11 Räumen ohne Weg von einer Tür (103169-G1-1, 103169-G1-2, 103169-G2-0)
+   103169: ab der Haustür 2 von 4 Geschossen erreicht
+   103208: 7 von 10 Räumen ohne Weg von einer Tür (103208-G1-0, 103208-G2-0, 103208-G2-1)
+   103208: ab der Haustür 2 von 4 Geschossen erreicht
+   103216: 10 von 14 Räumen ohne Weg von einer Tür (103216-G1-2, 103216-G1-3, 103216-G2-0)
+   103216: ab der Haustür 2 von 4 Geschossen erreicht
+   103224: 8 von 11 Räumen ohne Weg von einer Tür (103224-G1-1, 103224-G1-2, 103224-G2-0)
+   103224: ab der Haustür 2 von 4 Geschossen erreicht
+   103330: 9 von 11 Räumen ohne Weg von einer Tür (103330-G1-0, 103330-G1-1, 103330-G1-2)
+   103330: ab der Haustür 1 von 4 Geschossen erreicht
+   103371: 8 von 11 Räumen ohne Weg von einer Tür (103371-G1-1, 103371-G1-2, 103371-G2-0)
+   103371: ab der Haustür 2 von 4 Geschossen erreicht
+   103400: 15 von 58 Räumen ohne Weg von einer Tür (103400-G0-0, 103400-G0-1, 103400-G0-2)
+   103553: kein Raum im Geschoss 0 auf 5.72 m
+   103553: keine Tür, kein Zugang
+   103553: keine Räume
+   103554: kein Raum im Geschoss 0 auf 9.92 m
+   103554: keine Tür, kein Zugang
+   103574: kein Raum im Geschoss 0 auf 5.68 m
+   103574: keine Tür, kein Zugang
+   103574: keine Räume
+   103576: kein Raum im Geschoss 0 auf 9.88 m
+   103576: keine Tür, kein Zugang
+   103628: kein Raum im Geschoss 1 auf 10.15 m
+   103628: kein Raum im Geschoss 2 auf 13.73 m
+   103628: ab der Haustür 1 von 3 Geschossen erreicht
+   103660: kein Raum im Geschoss 0 auf 10.01 m
+   103660: keine Tür, kein Zugang
+   103677: kein Raum im Geschoss 0 auf 9.94 m
+   103677: keine Tür, kein Zugang
+   103701: 3 von 6 Räumen ohne Weg von einer Tür (103701-G1-0, 103701-G2-0, 103701-G2-1)
+   103701: ab der Haustür 2 von 3 Geschossen erreicht
+   104412: 15 von 76 Räumen ohne Weg von einer Tür (104412-G0-0, 104412-G0-1, 104412-G0-2)
+   104453: 8 von 30 Räumen ohne Weg von einer Tür (104453-G0-0, 104453-G0-1, 104453-G0-3)
+   104689: 6 von 11 Räumen ohne Weg von einer Tür (104689-G1-2, 104689-G1-3, 104689-G2-0)
+   104689: ab der Haustür 2 von 3 Geschossen erreicht
+   104690: 7 von 11 Räumen ohne Weg von einer Tür (104690-G1-0, 104690-G2-0, 104690-G2-1)
+   104690: ab der Haustür 2 von 4 Geschossen erreicht
+   104691: 5 von 8 Räumen ohne Weg von einer Tür (104691-G1-1, 104691-G1-2, 104691-G2-0)
+   104691: ab der Haustür 2 von 3 Geschossen erreicht
+   104694: 7 von 11 Räumen ohne Weg von einer Tür (104694-G1-0, 104694-G2-0, 104694-G2-1)
+   104694: ab der Haustür 2 von 4 Geschossen erreicht
+   104696: kein Raum im Geschoss 1 auf 9.23 m
+   104696: kein Raum im Geschoss 2 auf 12.83 m
+   104696: kein Raum im Geschoss 3 auf 16.43 m
+   104696: ab der Haustür 1 von 4 Geschossen erreicht
+   104717: kein Raum im Geschoss 0 auf 10.06 m
+   104717: keine Tür, kein Zugang
+   104889: 9 von 37 Räumen ohne Weg von einer Tür (104889-G0-0, 104889-G0-1, 104889-G0-3)
+   104892: 9 von 37 Räumen ohne Weg von einer Tür (104892-G0-0, 104892-G0-1, 104892-G0-3)
+   104907: kein Raum im Geschoss 0 auf 5.94 m
+   104907: keine Tür, kein Zugang
+   104907: keine Räume
+   104909: kein Raum im Geschoss 0 auf 10.14 m
+   104909: keine Tür, kein Zugang
+   104969: 6 von 7 Räumen ohne Weg von einer Tür (104969-G1-0, 104969-G1-1, 104969-G2-0)
+   104969: ab der Haustür 1 von 4 Geschossen erreicht
+   105168: kein Raum im Geschoss 0 auf 5.00 m
+   105168: keine Tür, kein Zugang
+   105168: keine Räume
+   105179: kein Raum im Geschoss 0 auf 4.99 m
+   105179: keine Tür, kein Zugang
+   105179: keine Räume
+   105194: 13 von 66 Räumen ohne Weg von einer Tür (105194-G0-0, 105194-G0-1, 105194-G0-2)
+   105195: kein Raum im Geschoss 1 auf 9.20 m
+   105195: kein Raum im Geschoss 2 auf 12.80 m
+   105195: kein Raum im Geschoss 3 auf 16.40 m
+   105195: ab der Haustür 1 von 4 Geschossen erreicht
+   105269: kein Raum im Geschoss 0 auf 5.45 m
+   105269: kein Raum im Geschoss 1 auf 9.65 m
+   105269: kein Raum im Geschoss 2 auf 13.29 m
+   105269: keine Räume
+   105394: 5 von 8 Räumen ohne Weg von einer Tür (105394-G1-0, 105394-G2-0, 105394-G2-1)
+   105394: ab der Haustür 2 von 4 Geschossen erreicht
+   105395: 5 von 7 Räumen ohne Weg von einer Tür (105395-G1-1, 105395-G2-0, 105395-G2-1)
+   105395: ab der Haustür 2 von 4 Geschossen erreicht
+   105412: 8 von 11 Räumen ohne Weg von einer Tür (105412-G1-1, 105412-G1-2, 105412-G2-0)
+   105412: ab der Haustür 2 von 4 Geschossen erreicht
+   105425: kein Raum im Geschoss 0 auf 5.00 m
+   105425: keine Räume
+   105434: 8 von 11 Räumen ohne Weg von einer Tür (105434-G1-1, 105434-G1-2, 105434-G2-0)
+   105434: ab der Haustür 2 von 4 Geschossen erreicht
+   105506: 7 von 11 Räumen ohne Weg von einer Tür (105506-G1-0, 105506-G2-0, 105506-G2-1)
+   105506: ab der Haustür 2 von 4 Geschossen erreicht
+   105546: 8 von 37 Räumen ohne Weg von einer Tür (105546-G0-0, 105546-G0-1, 105546-G0-2)
+   105553: 6 von 35 Räumen ohne Weg von einer Tür (105553-G0-0, 105553-G0-1, 105553-G0-3)
+   105735: kein Raum im Geschoss 0 auf 7.73 m
+   105735: keine Tür, kein Zugang
+   105822: 11 von 15 Räumen ohne Weg von einer Tür (105822-G1-0, 105822-G1-1, 105822-G1-2)
+   105822: ab der Haustür 2 von 4 Geschossen erreicht
+   105892: 5 von 8 Räumen ohne Weg von einer Tür (105892-G1-0, 105892-G1-1, 105892-G2-0)
+   105892: ab der Haustür 2 von 3 Geschossen erreicht
+   105960: 11 von 15 Räumen ohne Weg von einer Tür (105960-G1-0, 105960-G1-1, 105960-G1-2)
+   105960: ab der Haustür 2 von 4 Geschossen erreicht
+   105977: 10 von 14 Räumen ohne Weg von einer Tür (105977-G1-2, 105977-G1-3, 105977-G2-0)
+   105977: ab der Haustür 2 von 4 Geschossen erreicht
+   105998: 9 von 34 Räumen ohne Weg von einer Tür (105998-G0-0, 105998-G0-1, 105998-G0-2)
+   106162: 9 von 42 Räumen ohne Weg von einer Tür (106162-G0-0, 106162-G0-1, 106162-G0-2)
+   106169: 12 von 61 Räumen ohne Weg von einer Tür (106169-G0-0, 106169-G0-1, 106169-G0-2)
+   106193: 13 von 22 Räumen ohne Weg von einer Tür (106193-G1-4, 106193-G2-0, 106193-G2-1)
+   106193: ab der Haustür 2 von 5 Geschossen erreicht
+   106204: 9 von 34 Räumen ohne Weg von einer Tür (106204-G0-0, 106204-G0-1, 106204-G0-2)
+   106281: 9 von 34 Räumen ohne Weg von einer Tür (106281-G0-0, 106281-G0-1, 106281-G0-2)
+   106335: 6 von 28 Räumen ohne Weg von einer Tür (106335-G0-0, 106335-G0-1, 106335-G0-3)
+   106388: 8 von 37 Räumen ohne Weg von einer Tür (106388-G0-0, 106388-G0-1, 106388-G0-2)
+   106566: kein Raum im Geschoss 0 auf 7.10 m
+   106566: keine Tür, kein Zugang
+   106688: 11 von 15 Räumen ohne Weg von einer Tür (106688-G1-1, 106688-G1-2, 106688-G1-3)
+   106688: ab der Haustür 2 von 4 Geschossen erreicht
+   106708: kein Raum im Geschoss 0 auf 7.46 m
+   106708: keine Tür, kein Zugang
+   106711: kein Raum im Geschoss 0 auf 7.28 m
+   106711: keine Tür, kein Zugang
+   106740: kein Raum im Geschoss 0 auf 7.29 m
+   106740: keine Tür, kein Zugang
+   106760: 9 von 37 Räumen ohne Weg von einer Tür (106760-G0-0, 106760-G0-1, 106760-G0-3)
+   106844: kein Raum im Geschoss 1 auf 9.20 m
+   106844: kein Raum im Geschoss 2 auf 12.80 m
+   106844: kein Raum im Geschoss 3 auf 16.40 m
+   106844: kein Raum im Geschoss 4 auf 20.00 m
+   106844: ab der Haustür 1 von 5 Geschossen erreicht
+   106845: kein Raum im Geschoss 1 auf 9.20 m
+   106845: kein Raum im Geschoss 2 auf 12.80 m
+   106845: kein Raum im Geschoss 3 auf 16.40 m
+   106845: kein Raum im Geschoss 4 auf 20.00 m
+   106845: ab der Haustür 1 von 5 Geschossen erreicht
+   106847: kein Raum im Geschoss 1 auf 7.42 m
+   106847: kein Raum im Geschoss 2 auf 11.02 m
+   106847: ab der Haustür 1 von 3 Geschossen erreicht
+   106944: kein Raum im Geschoss 0 auf 5.99 m
+   106944: 6 von 6 Räumen ohne Weg von einer Tür (106944-G1-0, 106944-G1-1, 106944-G2-0)
+   106944: ab der Haustür 0 von 4 Geschossen erreicht
+   107051: kein Raum im Geschoss 0 auf 9.46 m
+   107051: keine Tür, kein Zugang
+   107054: kein Raum im Geschoss 0 auf 8.97 m
+   107054: keine Tür, kein Zugang
+   107193: eigener Zugang nicht auf einer Wand ohne Raster (0.00 m, Wand 5)
+   107193: keine Tür, kein Zugang
+   107369: 8 von 114 Räumen ohne Weg von einer Tür (107369-G0-0, 107369-G0-1, 107369-G0-2)
+   107401: 22 von 38 Räumen ohne Weg von einer Tür (107401-G1-5, 107401-G1-6, 107401-G1-7)
+   107401: ab der Haustür 2 von 4 Geschossen erreicht
+   107450: kein Raum im Geschoss 0 auf 7.32 m
+   107450: keine Tür, kein Zugang
+   107477: kein Raum im Geschoss 0 auf 7.37 m
+   107477: keine Tür, kein Zugang
+   107506: 25 von 34 Räumen ohne Weg von einer Tür (107506-G1-0, 107506-G1-1, 107506-G1-2)
+   107506: ab der Haustür 2 von 4 Geschossen erreicht
+HI6 grün
+HI7 ROT (582)
+   100563 Wohnung 100563-G1-W0: 6.3 m² (< 20)
+   100568 Wohnung 100568-G0-T0R: 19.4 m² (< 20)
+   100568 Wohnung 100568-G1-T0R: 19.4 m² (< 20)
+   100568 Wohnung 100568-G2-T0R: 19.4 m² (< 20)
+   100568 Wohnung 100568-G3-T0R: 19.4 m² (< 20)
+   100983 Wohnung 100983-G1-T0L: 161 m² (> 160)
+   100983 Wohnung 100983-G2-T0L: 161 m² (> 160)
+   100983 Wohnung 100983-G3-T0L: 161 m² (> 160)
+   101014: hinter keiner Haustür (0,9 m) ein Treppenhaus im EG
+   101015: hinter keiner Haustür (0,9 m) ein Treppenhaus im EG
+   101169 Wohnung 101169-G0-T0L: 166 m² (> 160)
+   101169 Wohnung 101169-G1-T0L: 166 m² (> 160)
+   101169 Wohnung 101169-G2-T0L: 166 m² (> 160)
+   101169 Wohnung 101169-G3-T0L: 166 m² (> 160)
+   101169 Wohnung 101169-G4-T0L: 166 m² (> 160)
+   101367 Wohnung 101367-G1-T0L: 169 m² (> 160)
+   101367 Wohnung 101367-G2-T0L: 169 m² (> 160)
+   101367 Wohnung 101367-G3-T0L: 169 m² (> 160)
+   101367 Wohnung 101367-G4-T0L: 169 m² (> 160)
+   101425 Wohnung 101425-G0-T0L: 167 m² (> 160)
+   101425 Wohnung 101425-G1-T0L: 167 m² (> 160)
+   101425 Wohnung 101425-G2-T0L: 167 m² (> 160)
+   101425 Wohnung 101425-G3-T0L: 167 m² (> 160)
+   101425 Wohnung 101425-G4-T0L: 167 m² (> 160)
+   101476 Wohnung 101476-G0-T0L: 164 m² (> 160)
+   101476 Wohnung 101476-G1-T0L: 164 m² (> 160)
+   101476 Wohnung 101476-G2-T0L: 164 m² (> 160)
+   101476 Wohnung 101476-G3-T0L: 164 m² (> 160)
+   101476 Wohnung 101476-G4-T0L: 164 m² (> 160)
+   101608: hinter keiner Haustür (0,9 m) ein Treppenhaus im EG
+   101971 Wohnung 101971-G0-T0R: 18.4 m² (< 20)
+   101971 Wohnung 101971-G1-T0R: 18.4 m² (< 20)
+   101971 Wohnung 101971-G2-T0R: 18.4 m² (< 20)
+   102089 Wohnung 102089-G0-T0L: 164 m² (> 160)
+   102089 Wohnung 102089-G1-T0L: 164 m² (> 160)
+   102089 Wohnung 102089-G2-T0L: 164 m² (> 160)
+   102089 Wohnung 102089-G3-T0L: 164 m² (> 160)
+   102089 Wohnung 102089-G4-T0L: 164 m² (> 160)
+   102100: keine Wohnung im Geschoss 1
+   102114: keine Wohnung im Geschoss 1
+   102132: keine Wohnung im Geschoss 1
+   102137: keine Wohnung im Geschoss 1
+   102141: keine Wohnung im Geschoss 1
+   102206 Wohnung 102206-G0-T0L: 175 m² (> 160)
+   102206 Wohnung 102206-G1-T0L: 175 m² (> 160)
+   102206 Wohnung 102206-G2-T0L: 175 m² (> 160)
+   102206 Wohnung 102206-G3-T0L: 175 m² (> 160)
+   102292 Wohnung 102292-G1-W0: 18.2 m² (< 20)
+   102292 Wohnung 102292-G2-W0: 18.2 m² (< 20)
+   102292 Wohnung 102292-G3-W0: 18.2 m² (< 20)
+   102292 Wohnung 102292-G4-W0: 18.2 m² (< 20)
+   102304 Wohnung 102304-G1-T0L: 160 m² (> 160)
+   102304 Wohnung 102304-G2-T0L: 160 m² (> 160)
+   102304 Wohnung 102304-G3-T0L: 160 m² (> 160)
+   102377 Wohnung 102377-G0-T0L: 173 m² (> 160)
+   102377 Wohnung 102377-G1-T0L: 173 m² (> 160)
+   102377 Wohnung 102377-G2-T0L: 173 m² (> 160)
+   102396 Wohnung 102396-G0-T0L: 165 m² (> 160)
+   102396 Wohnung 102396-G1-T0L: 165 m² (> 160)
+   102396 Wohnung 102396-G2-T0L: 165 m² (> 160)
+   102588 Wohnung 102588-G1-T0L: 160 m² (> 160)
+   102588 Wohnung 102588-G2-T0L: 160 m² (> 160)
+   102588 Wohnung 102588-G3-T0L: 160 m² (> 160)
+   102640 Wohnung 102640-G0-T0L: 164 m² (> 160)
+   102640 Wohnung 102640-G1-T0L: 164 m² (> 160)
+   102640 Wohnung 102640-G2-T0L: 164 m² (> 160)
+   102640 Wohnung 102640-G3-T0L: 164 m² (> 160)
+   102740: hinter keiner Haustür (0,9 m) ein Treppenhaus im EG
+   102917 Wohnung 102917-G0-T0R: 169 m² (> 160)
+   102917 Wohnung 102917-G1-T0R: 169 m² (> 160)
+   102917 Wohnung 102917-G2-T0R: 169 m² (> 160)
+   102917 Wohnung 102917-G3-T0R: 169 m² (> 160)
+   103111 Wohnung 103111-G0-T0R: 162 m² (> 160)
+   103111 Wohnung 103111-G1-T0R: 162 m² (> 160)
+   103111 Wohnung 103111-G2-T0R: 162 m² (> 160)
+   103111 Wohnung 103111-G3-T0R: 162 m² (> 160)
+   103217 Wohnung 103217-G1-T0L: 168 m² (> 160)
+   103217 Wohnung 103217-G2-T0L: 168 m² (> 160)
+   103217 Wohnung 103217-G3-T0L: 168 m² (> 160)
+   103217 Wohnung 103217-G4-T0L: 168 m² (> 160)
+   103306: keine Wohnung im Geschoss 1
+   103307: keine Wohnung im Geschoss 1
+   103345: keine Wohnung im Geschoss 1
+   103358 Wohnung 103358-G0-T0R: 164 m² (> 160)
+   103358 Wohnung 103358-G1-T0R: 164 m² (> 160)
+   104312 Wohnung 104312-G1-T0L: 166 m² (> 160)
+   104312 Wohnung 104312-G2-T0L: 166 m² (> 160)
+   104312 Wohnung 104312-G3-T0L: 166 m² (> 160)
+   104312 Wohnung 104312-G4-T0L: 166 m² (> 160)
+   104443 Wohnung 104443-G0-T0L: 167 m² (> 160)
+   104443 Wohnung 104443-G1-T0L: 167 m² (> 160)
+   104443 Wohnung 104443-G2-T0L: 167 m² (> 160)
+   104443 Wohnung 104443-G3-T0L: 167 m² (> 160)
+   104443 Wohnung 104443-G4-T0L: 167 m² (> 160)
+   104689 Wohnung 104689-G1-W0: 18.9 m² (< 20)
+   104689 Wohnung 104689-G2-W0: 18.9 m² (< 20)
+   105165 Wohnung 105165-G0-T0L: 162 m² (> 160)
+   105165 Wohnung 105165-G1-T0L: 162 m² (> 160)
+   105165 Wohnung 105165-G2-T0L: 162 m² (> 160)
+   105165 Wohnung 105165-G3-T0L: 162 m² (> 160)
+   105274 Wohnung 105274-G0-T0L: 160 m² (> 160)
+   105274 Wohnung 105274-G1-T0L: 160 m² (> 160)
+   105274 Wohnung 105274-G2-T0L: 160 m² (> 160)
+   105274 Wohnung 105274-G3-T0L: 160 m² (> 160)
+   105390 Wohnung 105390-G1-T0L: 162 m² (> 160)
+   105390 Wohnung 105390-G2-T0L: 162 m² (> 160)
+   105390 Wohnung 105390-G3-T0L: 162 m² (> 160)
+   105663 Wohnung 105663-G1-T0L: 160 m² (> 160)
+   105663 Wohnung 105663-G2-T0L: 160 m² (> 160)
+   105663 Wohnung 105663-G3-T0L: 160 m² (> 160)
+   105663 Wohnung 105663-G4-T0L: 160 m² (> 160)
+   105772 Wohnung 105772-G0-T0L: 168 m² (> 160)
+   105772 Wohnung 105772-G1-T0L: 168 m² (> 160)
+   105772 Wohnung 105772-G2-T0L: 168 m² (> 160)
+   105772 Wohnung 105772-G3-T0L: 168 m² (> 160)
+   105772 Wohnung 105772-G4-T0L: 168 m² (> 160)
+   105795 Wohnung 105795-G1-T0L: 161 m² (> 160)
+   105795 Wohnung 105795-G2-T0L: 161 m² (> 160)
+   105795 Wohnung 105795-G3-T0L: 161 m² (> 160)
+   105795 Wohnung 105795-G4-T0L: 161 m² (> 160)
+   105863 Wohnung 105863-G0-T0L: 174 m² (> 160)
+   105863 Wohnung 105863-G1-T0L: 174 m² (> 160)
+   105863 Wohnung 105863-G2-T0L: 174 m² (> 160)
+   105863 Wohnung 105863-G3-T0L: 174 m² (> 160)
+   105919 Wohnung 105919-G0-T0L: 169 m² (> 160)
+   105919 Wohnung 105919-G1-T0L: 169 m² (> 160)
+   105919 Wohnung 105919-G2-T0L: 169 m² (> 160)
+   105919 Wohnung 105919-G3-T0L: 169 m² (> 160)
+   105961 Wohnung 105961-G1-T0L: 164 m² (> 160)
+   105961 Wohnung 105961-G2-T0L: 164 m² (> 160)
+   105961 Wohnung 105961-G3-T0L: 164 m² (> 160)
+   105967: hinter keiner Haustür (0,9 m) ein Treppenhaus im EG
+   106488 Wohnung 106488-G1-T0L: 162 m² (> 160)
+   106488 Wohnung 106488-G2-T0L: 162 m² (> 160)
+   106488 Wohnung 106488-G3-T0L: 162 m² (> 160)
+   106488 Wohnung 106488-G4-T0L: 162 m² (> 160)
+   106539 Wohnung 106539-G0-T2Rv3: 308 m² (> 160)
+   106539 Wohnung 106539-G0-T2Rv3: 308 m² in einem Raum (keine Innenwände)
+   106569 Wohnung 106569-G0-T0L: 161 m² (> 160)
+   106569 Wohnung 106569-G1-T0L: 161 m² (> 160)
+   106569 Wohnung 106569-G2-T0L: 161 m² (> 160)
+   106569 Wohnung 106569-G3-T0L: 161 m² (> 160)
+   106659 Wohnung 106659-G0-T0L: 175 m² (> 160)
+   106659 Wohnung 106659-G1-T0L: 175 m² (> 160)
+   106659 Wohnung 106659-G2-T0L: 175 m² (> 160)
+   106659 Wohnung 106659-G3-T0L: 175 m² (> 160)
+   106696 Wohnung 106696-G0-T0L: 165 m² (> 160)
+   106696 Wohnung 106696-G1-T0L: 165 m² (> 160)
+   106696 Wohnung 106696-G2-T0L: 165 m² (> 160)
+   106696 Wohnung 106696-G3-T0L: 165 m² (> 160)
+   106930 Wohnung 106930-G0-T0Lv2: 258 m² (> 160)
+   106930 Wohnung 106930-G0-T0Lv2: 258 m² in einem Raum (keine Innenwände)
+   106930 Wohnung 106930-G0-T0Lh2: 100 m² in einem Raum (keine Innenwände)
+   106930 Wohnung 106930-G1-T0Lv2: 258 m² (> 160)
+   106930 Wohnung 106930-G1-T0Lv2: 258 m² in einem Raum (keine Innenwände)
+   106930 Wohnung 106930-G1-T0Lh2: 100 m² in einem Raum (keine Innenwände)
+   106930 Wohnung 106930-G2-T0Lv2: 258 m² (> 160)
+   106930 Wohnung 106930-G2-T0Lv2: 258 m² in einem Raum (keine Innenwände)
+   106930 Wohnung 106930-G2-T0Lh2: 100 m² in einem Raum (keine Innenwände)
+   106930 Wohnung 106930-G3-T0Lv2: 258 m² (> 160)
+   106930 Wohnung 106930-G3-T0Lv2: 258 m² in einem Raum (keine Innenwände)
+   106930 Wohnung 106930-G3-T0Lh2: 100 m² in einem Raum (keine Innenwände)
+   106930 Wohnung 106930-G4-T0Lv2: 258 m² (> 160)
+   106930 Wohnung 106930-G4-T0Lv2: 258 m² in einem Raum (keine Innenwände)
+   106930 Wohnung 106930-G4-T0Lh2: 100 m² in einem Raum (keine Innenwände)
+   106930 Wohnung 106930-G5-T0Lv2: 258 m² (> 160)
+   106930 Wohnung 106930-G5-T0Lv2: 258 m² in einem Raum (keine Innenwände)
+   106930 Wohnung 106930-G5-T0Lh2: 100 m² in einem Raum (keine Innenwände)
+   106933 Wohnung 106933-G1-T0Lh0: 16.6 m² (< 20)
+   106933 Wohnung 106933-G2-T0Lh0: 16.6 m² (< 20)
+   106933 Wohnung 106933-G3-T0Lh0: 16.6 m² (< 20)
+   106934 Wohnung 106934-G1-W0: 53 m² in einem Raum (keine Innenwände)
+   106934 Wohnung 106934-G2-W0: 53 m² in einem Raum (keine Innenwände)
+   106944: hinter keiner Haustür (0,9 m) ein Treppenhaus im EG
+   106957 Wohnung 106957-G0-T0L: 162 m² (> 160)
+   106957 Wohnung 106957-G1-T0L: 162 m² (> 160)
+   106957 Wohnung 106957-G2-T0L: 162 m² (> 160)
+   106957 Wohnung 106957-G3-T0L: 162 m² (> 160)
+   106963 Wohnung 106963-G0-T0Lh0: 19.3 m² (< 20)
+   106963 Wohnung 106963-G1-T0Lh0: 19.3 m² (< 20)
+   106963 Wohnung 106963-G2-T0Lh0: 19.3 m² (< 20)
+   106963 Wohnung 106963-G3-T0Lh0: 19.3 m² (< 20)
+   106970 Wohnung 106970-G0-T0Lv0: 166 m² (> 160)
+   106970 Wohnung 106970-G1-T0Lv0: 166 m² (> 160)
+   106970 Wohnung 106970-G2-T0Lv0: 166 m² (> 160)
+   106970 Wohnung 106970-G3-T0Lv0: 166 m² (> 160)
+   106970 Wohnung 106970-G4-T0Lv0: 166 m² (> 160)
+   106985 Wohnung 106985-G0-T0L: 166 m² (> 160)
+   106985 Wohnung 106985-G1-T0L: 166 m² (> 160)
+   106985 Wohnung 106985-G2-T0L: 166 m² (> 160)
+   106985 Wohnung 106985-G3-T0L: 166 m² (> 160)
+   106985 Wohnung 106985-G4-T0L: 166 m² (> 160)
+   106986 Wohnung 106986-G1-T0Lh0: 19.4 m² (< 20)
+   106986 Wohnung 106986-G2-T0Lh0: 19.4 m² (< 20)
+   106986 Wohnung 106986-G3-T0Lh0: 19.4 m² (< 20)
+   106988 Wohnung 106988-G1-T0Lv1: 168 m² (> 160)
+   106988 Wohnung 106988-G2-T0Lv1: 168 m² (> 160)
+   106988 Wohnung 106988-G3-T0Lv1: 168 m² (> 160)
+   106988 Wohnung 106988-G4-T0Lv1: 168 m² (> 160)
+   107000 Wohnung 107000-G0-T0L: 203 m² (> 160)
+   107000 Wohnung 107000-G1-T0L: 203 m² (> 160)
+   107000 Wohnung 107000-G2-T0L: 203 m² (> 160)
+   107000 Wohnung 107000-G3-T0L: 203 m² (> 160)
+   107000 Wohnung 107000-G4-T0L: 203 m² (> 160)
+   107019 Wohnung 107019-G0-T0L: 161 m² (> 160)
+   107019 Wohnung 107019-G1-T0L: 161 m² (> 160)
+   107019 Wohnung 107019-G2-T0L: 161 m² (> 160)
+   107019 Wohnung 107019-G3-T0L: 161 m² (> 160)
+   107019 Wohnung 107019-G4-T0L: 161 m² (> 160)
+   107026 Wohnung 107026-G0-T0L: 189 m² (> 160)
+   107026 Wohnung 107026-G1-T0L: 189 m² (> 160)
+   107026 Wohnung 107026-G2-T0L: 189 m² (> 160)
+   107026 Wohnung 107026-G3-T0L: 189 m² (> 160)
+   107029 Wohnung 107029-G0-T0L: 195 m² (> 160)
+   107029 Wohnung 107029-G1-T0L: 195 m² (> 160)
+   107029 Wohnung 107029-G2-T0L: 195 m² (> 160)
+   107029 Wohnung 107029-G3-T0L: 195 m² (> 160)
+   107029 Wohnung 107029-G4-T0L: 195 m² (> 160)
+   107039 Wohnung 107039-G0-T0L: 170 m² (> 160)
+   107039 Wohnung 107039-G1-T0L: 170 m² (> 160)
+   107039 Wohnung 107039-G2-T0L: 170 m² (> 160)
+   107039 Wohnung 107039-G3-T0L: 170 m² (> 160)
+   107039 Wohnung 107039-G4-T0L: 170 m² (> 160)
+   107040 Wohnung 107040-G0-T0L: 179 m² (> 160)
+   107040 Wohnung 107040-G1-T0L: 179 m² (> 160)
+   107040 Wohnung 107040-G2-T0L: 179 m² (> 160)
+   107042 Wohnung 107042-G0-T0L: 169 m² (> 160)
+   107042 Wohnung 107042-G1-T0L: 169 m² (> 160)
+   107042 Wohnung 107042-G2-T0L: 169 m² (> 160)
+   107042 Wohnung 107042-G3-T0L: 169 m² (> 160)
+   107042 Wohnung 107042-G4-T0L: 169 m² (> 160)
+   107043 Wohnung 107043-G0-T0Lv0: 71 m² in einem Raum (keine Innenwände)
+   107043 Wohnung 107043-G1-T0Lv0: 71 m² in einem Raum (keine Innenwände)
+   107043 Wohnung 107043-G2-T0Lv0: 71 m² in einem Raum (keine Innenwände)
+   107043 Wohnung 107043-G3-T0Lv0: 71 m² in einem Raum (keine Innenwände)
+   107046 Wohnung 107046-G0-T0L: 164 m² (> 160)
+   107046 Wohnung 107046-G1-T0L: 164 m² (> 160)
+   107046 Wohnung 107046-G2-T0L: 164 m² (> 160)
+   107046 Wohnung 107046-G3-T0L: 164 m² (> 160)
+   107052 Wohnung 107052-G0-T0Lv0: 55 m² in einem Raum (keine Innenwände)
+   107052 Wohnung 107052-G1-T0Lv0: 55 m² in einem Raum (keine Innenwände)
+   107052 Wohnung 107052-G2-T0Lv0: 55 m² in einem Raum (keine Innenwände)
+   107052 Wohnung 107052-G3-T0Lv0: 55 m² in einem Raum (keine Innenwände)
+   107065 Wohnung 107065-G0-T0Rv1: 172 m² (> 160)
+   107065 Wohnung 107065-G0-T0Rh0: 110 m² in einem Raum (keine Innenwände)
+   107065 Wohnung 107065-G1-T0Rv1: 172 m² (> 160)
+   107065 Wohnung 107065-G1-T0Rh0: 110 m² in einem Raum (keine Innenwände)
+   107065 Wohnung 107065-G2-T0Rv1: 172 m² (> 160)
+   107065 Wohnung 107065-G2-T0Rh0: 110 m² in einem Raum (keine Innenwände)
+   107065 Wohnung 107065-G3-T0Rv1: 172 m² (> 160)
+   107065 Wohnung 107065-G3-T0Rh0: 110 m² in einem Raum (keine Innenwände)
+   107065 Wohnung 107065-G4-T0Rv1: 172 m² (> 160)
+   107065 Wohnung 107065-G4-T0Rh0: 110 m² in einem Raum (keine Innenwände)
+   107066 Wohnung 107066-G1-T0Lv2: 64 m² in einem Raum (keine Innenwände)
+   107066 Wohnung 107066-G2-T0Lv2: 64 m² in einem Raum (keine Innenwände)
+   107066 Wohnung 107066-G3-T0Lv2: 64 m² in einem Raum (keine Innenwände)
+   107066 Wohnung 107066-G4-T0Lv2: 64 m² in einem Raum (keine Innenwände)
+   107069 Wohnung 107069-G0-T0Rh0: 18.9 m² (< 20)
+   107069 Wohnung 107069-G1-T0Rh0: 18.9 m² (< 20)
+   107069 Wohnung 107069-G2-T0Rh0: 18.9 m² (< 20)
+   107069 Wohnung 107069-G3-T0Rh0: 18.9 m² (< 20)
+   107069 Wohnung 107069-G4-T0Rh0: 18.9 m² (< 20)
+   107084 Wohnung 107084-G0-T0Rv0: 64 m² in einem Raum (keine Innenwände)
+   107084 Wohnung 107084-G1-T0Rv0: 64 m² in einem Raum (keine Innenwände)
+   107084 Wohnung 107084-G2-T0Rv0: 64 m² in einem Raum (keine Innenwände)
+   107084 Wohnung 107084-G3-T0Rv0: 64 m² in einem Raum (keine Innenwände)
+   107084 Wohnung 107084-G4-T0Rv0: 64 m² in einem Raum (keine Innenwände)
+   107095 Wohnung 107095-G0-T0Lv1: 68 m² in einem Raum (keine Innenwände)
+   107095 Wohnung 107095-G1-T0Lv1: 68 m² in einem Raum (keine Innenwände)
+   107095 Wohnung 107095-G2-T0Lv1: 68 m² in einem Raum (keine Innenwände)
+   107095 Wohnung 107095-G3-T0Lv1: 68 m² in einem Raum (keine Innenwände)
+   107098 Wohnung 107098-G0-T0L: 164 m² (> 160)
+   107098 Wohnung 107098-G1-T0L: 164 m² (> 160)
+   107098 Wohnung 107098-G2-T0L: 164 m² (> 160)
+   107103 Wohnung 107103-G0-T0L: 178 m² (> 160)
+   107103 Wohnung 107103-G1-T0L: 178 m² (> 160)
+   107103 Wohnung 107103-G2-T0L: 178 m² (> 160)
+   107103 Wohnung 107103-G3-T0L: 178 m² (> 160)
+   107103 Wohnung 107103-G4-T0L: 178 m² (> 160)
+   107104 Wohnung 107104-G0-T0L: 172 m² (> 160)
+   107104 Wohnung 107104-G1-T0L: 172 m² (> 160)
+   107104 Wohnung 107104-G2-T0L: 172 m² (> 160)
+   107104 Wohnung 107104-G3-T0L: 172 m² (> 160)
+   107105 Wohnung 107105-G0-T0L: 161 m² (> 160)
+   107105 Wohnung 107105-G1-T0L: 161 m² (> 160)
+   107105 Wohnung 107105-G2-T0L: 161 m² (> 160)
+   107105 Wohnung 107105-G3-T0L: 161 m² (> 160)
+   107108 Wohnung 107108-G0-T0L: 162 m² (> 160)
+   107108 Wohnung 107108-G1-T0L: 162 m² (> 160)
+   107108 Wohnung 107108-G2-T0L: 162 m² (> 160)
+   107111 Wohnung 107111-G0-T0Lh0: 16.6 m² (< 20)
+   107111 Wohnung 107111-G1-T0Lh0: 16.6 m² (< 20)
+   107111 Wohnung 107111-G2-T0Lh0: 16.6 m² (< 20)
+   107112 Wohnung 107112-G0-T0Lh0: 16.3 m² (< 20)
+   107112 Wohnung 107112-G1-T0Lh0: 16.3 m² (< 20)
+   107112 Wohnung 107112-G2-T0Lh0: 16.3 m² (< 20)
+   107118 Wohnung 107118-G0-T0Lh0: 17.7 m² (< 20)
+   107118 Wohnung 107118-G1-T0Lh0: 17.7 m² (< 20)
+   107118 Wohnung 107118-G2-T0Lh0: 17.7 m² (< 20)
+   107118 Wohnung 107118-G3-T0Lh0: 17.7 m² (< 20)
+   107118 Wohnung 107118-G4-T0Lh0: 17.7 m² (< 20)
+   107122 Wohnung 107122-G0-T0L: 188 m² (> 160)
+   107122 Wohnung 107122-G1-T0L: 188 m² (> 160)
+   107122 Wohnung 107122-G2-T0L: 188 m² (> 160)
+   107122 Wohnung 107122-G3-T0L: 188 m² (> 160)
+   107122 Wohnung 107122-G4-T0L: 188 m² (> 160)
+   107133 Wohnung 107133-G0-T0L: 184 m² (> 160)
+   107133 Wohnung 107133-G1-T0L: 184 m² (> 160)
+   107133 Wohnung 107133-G2-T0L: 184 m² (> 160)
+   107133 Wohnung 107133-G3-T0L: 184 m² (> 160)
+   107133 Wohnung 107133-G4-T0L: 184 m² (> 160)
+   107148 Wohnung 107148-G0-T0Rv2: 56 m² in einem Raum (keine Innenwände)
+   107148 Wohnung 107148-G1-T0Rv2: 56 m² in einem Raum (keine Innenwände)
+   107148 Wohnung 107148-G2-T0Rv2: 56 m² in einem Raum (keine Innenwände)
+   107148 Wohnung 107148-G3-T0Rv2: 56 m² in einem Raum (keine Innenwände)
+   107148 Wohnung 107148-G4-T0Rv2: 56 m² in einem Raum (keine Innenwände)
+   107152 Wohnung 107152-G0-T0L: 165 m² (> 160)
+   107152 Wohnung 107152-G1-T0L: 165 m² (> 160)
+   107152 Wohnung 107152-G2-T0L: 165 m² (> 160)
+   107152 Wohnung 107152-G3-T0L: 165 m² (> 160)
+   107152 Wohnung 107152-G4-T0L: 165 m² (> 160)
+   107165 Wohnung 107165-G0-T0Lh0: 19.3 m² (< 20)
+   107165 Wohnung 107165-G1-T0Lh0: 19.3 m² (< 20)
+   107165 Wohnung 107165-G2-T0Lh0: 19.3 m² (< 20)
+   107165 Wohnung 107165-G3-T0Lh0: 19.3 m² (< 20)
+   107165 Wohnung 107165-G4-T0Lh0: 19.3 m² (< 20)
+   107168 Wohnung 107168-G0-T0Rv0: 77 m² in einem Raum (keine Innenwände)
+   107168 Wohnung 107168-G1-T0Rv0: 77 m² in einem Raum (keine Innenwände)
+   107168 Wohnung 107168-G2-T0Rv0: 77 m² in einem Raum (keine Innenwände)
+   107168 Wohnung 107168-G3-T0Rv0: 77 m² in einem Raum (keine Innenwände)
+   107186 Wohnung 107186-G0-T0L: 183 m² (> 160)
+   107186 Wohnung 107186-G1-T0L: 183 m² (> 160)
+   107186 Wohnung 107186-G2-T0L: 183 m² (> 160)
+   107186 Wohnung 107186-G3-T0L: 183 m² (> 160)
+   107186 Wohnung 107186-G4-T0L: 183 m² (> 160)
+   107188 Wohnung 107188-G0-T1L: 162 m² (> 160)
+   107188 Wohnung 107188-G1-T0Rh0: 17.4 m² (< 20)
+   107188 Wohnung 107188-G1-T1L: 162 m² (> 160)
+   107188 Wohnung 107188-G2-T0Rh0: 17.4 m² (< 20)
+   107188 Wohnung 107188-G2-T1L: 162 m² (> 160)
+   107188 Wohnung 107188-G3-T0Rh0: 17.4 m² (< 20)
+   107188 Wohnung 107188-G3-T1L: 162 m² (> 160)
+   107191 Wohnung 107191-G0-T0Rv0: 81 m² in einem Raum (keine Innenwände)
+   107191 Wohnung 107191-G1-T0Rv0: 81 m² in einem Raum (keine Innenwände)
+   107191 Wohnung 107191-G2-T0Rv0: 81 m² in einem Raum (keine Innenwände)
+   107191 Wohnung 107191-G3-T0Rv0: 81 m² in einem Raum (keine Innenwände)
+   107200 Wohnung 107200-G0-T0Lh0: 171 m² (> 160)
+   107200 Wohnung 107200-G1-T0Lh0: 171 m² (> 160)
+   107200 Wohnung 107200-G2-T0Lh0: 171 m² (> 160)
+   107200 Wohnung 107200-G3-T0Lh0: 171 m² (> 160)
+   107201 Wohnung 107201-G0-T0Lv1: 177 m² (> 160)
+   107201 Wohnung 107201-G1-T0Lv1: 177 m² (> 160)
+   107201 Wohnung 107201-G2-T0Lv1: 177 m² (> 160)
+   107201 Wohnung 107201-G3-T0Lv1: 177 m² (> 160)
+   107201 Wohnung 107201-G4-T0Lv1: 177 m² (> 160)
+   107202 Wohnung 107202-G0-T0L: 237 m² (> 160)
+   107202 Wohnung 107202-G1-T0L: 237 m² (> 160)
+   107202 Wohnung 107202-G2-T0L: 237 m² (> 160)
+   107202 Wohnung 107202-G3-T0L: 237 m² (> 160)
+   107202 Wohnung 107202-G4-T0L: 237 m² (> 160)
+   107205 Wohnung 107205-G0-T0Lh0: 19.2 m² (< 20)
+   107205 Wohnung 107205-G1-T0Lh0: 19.2 m² (< 20)
+   107205 Wohnung 107205-G2-T0Lh0: 19.2 m² (< 20)
+   107205 Wohnung 107205-G3-T0Lh0: 19.2 m² (< 20)
+   107208 Wohnung 107208-G0-T0L: 168 m² (> 160)
+   107208 Wohnung 107208-G1-T0L: 168 m² (> 160)
+   107208 Wohnung 107208-G2-T0L: 168 m² (> 160)
+   107208 Wohnung 107208-G3-T0L: 168 m² (> 160)
+   107213 Wohnung 107213-G0-T0Rv0: 63 m² in einem Raum (keine Innenwände)
+   107213 Wohnung 107213-G1-T0Rv0: 63 m² in einem Raum (keine Innenwände)
+   107213 Wohnung 107213-G2-T0Rv0: 63 m² in einem Raum (keine Innenwände)
+   107213 Wohnung 107213-G3-T0Rv0: 63 m² in einem Raum (keine Innenwände)
+   107234 Wohnung 107234-G0-T0L: 175 m² (> 160)
+   107234 Wohnung 107234-G1-T0L: 175 m² (> 160)
+   107234 Wohnung 107234-G2-T0L: 175 m² (> 160)
+   107234 Wohnung 107234-G3-T0L: 175 m² (> 160)
+   107235 Wohnung 107235-G1-T0Lh0: 19.5 m² (< 20)
+   107235 Wohnung 107235-G2-T0Lh0: 19.5 m² (< 20)
+   107235 Wohnung 107235-G3-T0Lh0: 19.5 m² (< 20)
+   107235 Wohnung 107235-G4-T0Lh0: 19.5 m² (< 20)
+   107238 Wohnung 107238-G0-T0L: 162 m² (> 160)
+   107238 Wohnung 107238-G1-T0L: 162 m² (> 160)
+   107238 Wohnung 107238-G2-T0L: 162 m² (> 160)
+   107238 Wohnung 107238-G3-T0L: 162 m² (> 160)
+   107238 Wohnung 107238-G4-T0L: 162 m² (> 160)
+   107240 Wohnung 107240-G1-T0Lh0: 19.4 m² (< 20)
+   107240 Wohnung 107240-G2-T0Lh0: 19.4 m² (< 20)
+   107240 Wohnung 107240-G3-T0Lh0: 19.4 m² (< 20)
+   107240 Wohnung 107240-G4-T0Lh0: 19.4 m² (< 20)
+   107243 Wohnung 107243-G0-T0Lv0: 67 m² in einem Raum (keine Innenwände)
+   107243 Wohnung 107243-G1-T0Lv0: 67 m² in einem Raum (keine Innenwände)
+   107243 Wohnung 107243-G2-T0Lv0: 67 m² in einem Raum (keine Innenwände)
+   107243 Wohnung 107243-G3-T0Lv0: 67 m² in einem Raum (keine Innenwände)
+   107243 Wohnung 107243-G4-T0Lv0: 67 m² in einem Raum (keine Innenwände)
+   107260 Wohnung 107260-G0-T0Lv0: 162 m² (> 160)
+   107260 Wohnung 107260-G1-T0Lv0: 162 m² (> 160)
+   107260 Wohnung 107260-G2-T0Lv0: 162 m² (> 160)
+   107260 Wohnung 107260-G3-T0Lv0: 162 m² (> 160)
+   107260 Wohnung 107260-G4-T0Lv0: 162 m² (> 160)
+   107266 Wohnung 107266-G0-T0Rv0: 12.0 m² (< 20)
+   107266 Wohnung 107266-G0-T0Rv1: 183 m² (> 160)
+   107266 Wohnung 107266-G0-T0Rv1: 183 m² in einem Raum (keine Innenwände)
+   107266 Wohnung 107266-G1-T0Rv0: 12.0 m² (< 20)
+   107266 Wohnung 107266-G1-T0Rv1: 183 m² (> 160)
+   107266 Wohnung 107266-G1-T0Rv1: 183 m² in einem Raum (keine Innenwände)
+   107266 Wohnung 107266-G2-T0Rv0: 12.0 m² (< 20)
+   107266 Wohnung 107266-G2-T0Rv1: 183 m² (> 160)
+   107266 Wohnung 107266-G2-T0Rv1: 183 m² in einem Raum (keine Innenwände)
+   107266 Wohnung 107266-G3-T0Rv0: 12.0 m² (< 20)
+   107266 Wohnung 107266-G3-T0Rv1: 183 m² (> 160)
+   107266 Wohnung 107266-G3-T0Rv1: 183 m² in einem Raum (keine Innenwände)
+   107266 Wohnung 107266-G4-T0Rv0: 12.0 m² (< 20)
+   107266 Wohnung 107266-G4-T0Rv1: 183 m² (> 160)
+   107266 Wohnung 107266-G4-T0Rv1: 183 m² in einem Raum (keine Innenwände)
+   107281 Wohnung 107281-G1-T0Lv1: 54 m² in einem Raum (keine Innenwände)
+   107281 Wohnung 107281-G2-T0Lv1: 54 m² in einem Raum (keine Innenwände)
+   107281 Wohnung 107281-G3-T0Lv1: 54 m² in einem Raum (keine Innenwände)
+   107288 Wohnung 107288-G0-T0L: 171 m² (> 160)
+   107288 Wohnung 107288-G1-T0L: 171 m² (> 160)
+   107288 Wohnung 107288-G2-T0L: 171 m² (> 160)
+   107288 Wohnung 107288-G3-T0L: 171 m² (> 160)
+   107301 Wohnung 107301-G0-T0Rv1: 94 m² in einem Raum (keine Innenwände)
+   107301 Wohnung 107301-G1-T0Rv1: 94 m² in einem Raum (keine Innenwände)
+   107301 Wohnung 107301-G2-T0Rv1: 94 m² in einem Raum (keine Innenwände)
+   107301 Wohnung 107301-G3-T0Rv1: 94 m² in einem Raum (keine Innenwände)
+   107301 Wohnung 107301-G4-T0Rv1: 94 m² in einem Raum (keine Innenwände)
+   107302 Wohnung 107302-G1-T0Lh0: 19.1 m² (< 20)
+   107302 Wohnung 107302-G2-T0Lh0: 19.1 m² (< 20)
+   107302 Wohnung 107302-G3-T0Lh0: 19.1 m² (< 20)
+   107302 Wohnung 107302-G4-T0Lh0: 19.1 m² (< 20)
+   107305 Wohnung 107305-G0-T0Rh0: 49 m² in einem Raum (keine Innenwände)
+   107305 Wohnung 107305-G1-T0Rh0: 49 m² in einem Raum (keine Innenwände)
+   107305 Wohnung 107305-G2-T0Rh0: 49 m² in einem Raum (keine Innenwände)
+   107305 Wohnung 107305-G3-T0Rh0: 49 m² in einem Raum (keine Innenwände)
+   107309 Wohnung 107309-G0-T0L: 181 m² (> 160)
+   107309 Wohnung 107309-G1-T0L: 181 m² (> 160)
+   107309 Wohnung 107309-G2-T0L: 181 m² (> 160)
+   107309 Wohnung 107309-G3-T0L: 181 m² (> 160)
+   107314: hinter keiner Haustür (0,9 m) ein Treppenhaus im EG
+   107319 Wohnung 107319-G0-T0Rv1: 123 m² in einem Raum (keine Innenwände)
+   107319 Wohnung 107319-G1-T0Rv1: 123 m² in einem Raum (keine Innenwände)
+   107319 Wohnung 107319-G2-T0Rv1: 123 m² in einem Raum (keine Innenwände)
+   107319 Wohnung 107319-G3-T0Rv1: 123 m² in einem Raum (keine Innenwände)
+   107326 Wohnung 107326-G1-T0L: 162 m² (> 160)
+   107326 Wohnung 107326-G2-T0L: 162 m² (> 160)
+   107326 Wohnung 107326-G3-T0L: 162 m² (> 160)
+   107331 Wohnung 107331-G0-T0Lh0: 19.3 m² (< 20)
+   107331 Wohnung 107331-G1-T0Lh0: 19.3 m² (< 20)
+   107331 Wohnung 107331-G2-T0Lh0: 19.3 m² (< 20)
+   107331 Wohnung 107331-G3-T0Lh0: 19.3 m² (< 20)
+   107331 Wohnung 107331-G4-T0Lh0: 19.3 m² (< 20)
+   107333 Wohnung 107333-G0-T0L: 164 m² (> 160)
+   107333 Wohnung 107333-G1-T0L: 164 m² (> 160)
+   107333 Wohnung 107333-G2-T0L: 164 m² (> 160)
+   107333 Wohnung 107333-G3-T0L: 164 m² (> 160)
+   107339 Wohnung 107339-G0-T0L: 170 m² (> 160)
+   107339 Wohnung 107339-G1-T0L: 170 m² (> 160)
+   107339 Wohnung 107339-G2-T0L: 170 m² (> 160)
+   107339 Wohnung 107339-G3-T0L: 170 m² (> 160)
+   107343 Wohnung 107343-G0-T0L: 184 m² (> 160)
+   107343 Wohnung 107343-G1-T0L: 184 m² (> 160)
+   107343 Wohnung 107343-G2-T0L: 184 m² (> 160)
+   107343 Wohnung 107343-G3-T0L: 184 m² (> 160)
+   107356 Wohnung 107356-G0-T0Rv1: 53 m² in einem Raum (keine Innenwände)
+   107356 Wohnung 107356-G1-T0Rv1: 53 m² in einem Raum (keine Innenwände)
+   107356 Wohnung 107356-G2-T0Rv1: 53 m² in einem Raum (keine Innenwände)
+   107356 Wohnung 107356-G3-T0Rv1: 53 m² in einem Raum (keine Innenwände)
+   107356 Wohnung 107356-G4-T0Rv1: 53 m² in einem Raum (keine Innenwände)
+   107361 Wohnung 107361-G1-T0Lv1: 101 m² in einem Raum (keine Innenwände)
+   107361 Wohnung 107361-G2-T0Lv1: 101 m² in einem Raum (keine Innenwände)
+   107361 Wohnung 107361-G3-T0Lv1: 101 m² in einem Raum (keine Innenwände)
+   107361 Wohnung 107361-G4-T0Lv1: 101 m² in einem Raum (keine Innenwände)
+   107368 Wohnung 107368-G0-T0Lh0: 19.3 m² (< 20)
+   107368 Wohnung 107368-G1-T0Lh0: 19.3 m² (< 20)
+   107368 Wohnung 107368-G2-T0Lh0: 19.3 m² (< 20)
+   107368 Wohnung 107368-G3-T0Lh0: 19.3 m² (< 20)
+   107368 Wohnung 107368-G4-T0Lh0: 19.3 m² (< 20)
+   107370 Wohnung 107370-G0-T0L: 165 m² (> 160)
+   107370 Wohnung 107370-G1-T0L: 165 m² (> 160)
+   107370 Wohnung 107370-G2-T0L: 165 m² (> 160)
+   107370 Wohnung 107370-G3-T0L: 165 m² (> 160)
+   107370 Wohnung 107370-G4-T0L: 165 m² (> 160)
+   107373 Wohnung 107373-G0-T0Lh0: 19.4 m² (< 20)
+   107373 Wohnung 107373-G1-T0Lh0: 19.4 m² (< 20)
+   107373 Wohnung 107373-G2-T0Lh0: 19.4 m² (< 20)
+   107373 Wohnung 107373-G3-T0Lh0: 19.4 m² (< 20)
+   107373 Wohnung 107373-G4-T0Lh0: 19.4 m² (< 20)
+   107377 Wohnung 107377-G0-T0L: 162 m² (> 160)
+   107377 Wohnung 107377-G1-T0L: 162 m² (> 160)
+   107377 Wohnung 107377-G2-T0L: 162 m² (> 160)
+   107377 Wohnung 107377-G3-T0L: 162 m² (> 160)
+   107377 Wohnung 107377-G4-T0L: 162 m² (> 160)
+   107378 Wohnung 107378-G1-T0L: 181 m² (> 160)
+   107378 Wohnung 107378-G2-T0L: 181 m² (> 160)
+   107378 Wohnung 107378-G3-T0L: 181 m² (> 160)
+   107378 Wohnung 107378-G4-T0L: 181 m² (> 160)
+   107380 Wohnung 107380-G0-T0L: 164 m² (> 160)
+   107380 Wohnung 107380-G1-T0L: 164 m² (> 160)
+   107380 Wohnung 107380-G2-T0L: 164 m² (> 160)
+   107380 Wohnung 107380-G3-T0L: 164 m² (> 160)
+   107383 Wohnung 107383-G1-T0Lh0: 19.3 m² (< 20)
+   107383 Wohnung 107383-G2-T0Lh0: 19.3 m² (< 20)
+   107383 Wohnung 107383-G3-T0Lh0: 19.3 m² (< 20)
+   107385 Wohnung 107385-G1-T0Lh0: 19.4 m² (< 20)
+   107385 Wohnung 107385-G2-T0Lh0: 19.4 m² (< 20)
+   107385 Wohnung 107385-G3-T0Lh0: 19.4 m² (< 20)
+   107385 Wohnung 107385-G4-T0Lh0: 19.4 m² (< 20)
+   107401 Wohnung 107401-G1-W0: 265 m² (> 160)
+   107401 Wohnung 107401-G2-W0: 265 m² (> 160)
+   107401 Wohnung 107401-G3-W0: 265 m² (> 160)
+   107406 Wohnung 107406-G0-T0Rv1: 82 m² in einem Raum (keine Innenwände)
+   107406 Wohnung 107406-G0-T0Rh0: 109 m² in einem Raum (keine Innenwände)
+   107406 Wohnung 107406-G1-T0Rv1: 82 m² in einem Raum (keine Innenwände)
+   107406 Wohnung 107406-G1-T0Rh0: 109 m² in einem Raum (keine Innenwände)
+   107406 Wohnung 107406-G2-T0Rv1: 82 m² in einem Raum (keine Innenwände)
+   107406 Wohnung 107406-G2-T0Rh0: 109 m² in einem Raum (keine Innenwände)
+   107406 Wohnung 107406-G3-T0Rv1: 82 m² in einem Raum (keine Innenwände)
+   107406 Wohnung 107406-G3-T0Rh0: 109 m² in einem Raum (keine Innenwände)
+   107411 Wohnung 107411-G0-T0L: 175 m² (> 160)
+   107411 Wohnung 107411-G1-T0L: 175 m² (> 160)
+   107411 Wohnung 107411-G2-T0L: 175 m² (> 160)
+   107411 Wohnung 107411-G3-T0L: 175 m² (> 160)
+   107415 Wohnung 107415-G0-T0Lh0: 19.4 m² (< 20)
+   107415 Wohnung 107415-G1-T0Lh0: 19.4 m² (< 20)
+   107415 Wohnung 107415-G2-T0Lh0: 19.4 m² (< 20)
+   107415 Wohnung 107415-G3-T0Lh0: 19.4 m² (< 20)
+   107422 Wohnung 107422-G0-T0Lh0: 19.0 m² (< 20)
+   107422 Wohnung 107422-G1-T0Lh0: 19.0 m² (< 20)
+   107422 Wohnung 107422-G2-T0Lh0: 19.0 m² (< 20)
+   107422 Wohnung 107422-G3-T0Lh0: 19.0 m² (< 20)
+   107425 Wohnung 107425-G1-T0Lh0: 19.4 m² (< 20)
+   107425 Wohnung 107425-G2-T0Lh0: 19.4 m² (< 20)
+   107425 Wohnung 107425-G3-T0Lh0: 19.4 m² (< 20)
+   107425 Wohnung 107425-G4-T0Lh0: 19.4 m² (< 20)
+   107433 Wohnung 107433-G0-T0Lv1: 61 m² in einem Raum (keine Innenwände)
+   107433 Wohnung 107433-G1-T0Lv1: 61 m² in einem Raum (keine Innenwände)
+   107433 Wohnung 107433-G2-T0Lv1: 61 m² in einem Raum (keine Innenwände)
+   107433 Wohnung 107433-G3-T0Lv1: 61 m² in einem Raum (keine Innenwände)
+   107434 Wohnung 107434-G0-T0L: 165 m² (> 160)
+   107434 Wohnung 107434-G0-T0Rv2: 65 m² in einem Raum (keine Innenwände)
+   107434 Wohnung 107434-G1-T0L: 165 m² (> 160)
+   107434 Wohnung 107434-G2-T0L: 165 m² (> 160)
+   107434 Wohnung 107434-G3-T0L: 165 m² (> 160)
+   107434 Wohnung 107434-G4-T0L: 165 m² (> 160)
+   107445 Wohnung 107445-G0-T0L: 200 m² (> 160)
+   107445 Wohnung 107445-G1-T0L: 200 m² (> 160)
+   107445 Wohnung 107445-G2-T0L: 200 m² (> 160)
+   107445 Wohnung 107445-G3-T0L: 200 m² (> 160)
+   107452 Wohnung 107452-G0-T0L: 164 m² (> 160)
+   107452 Wohnung 107452-G1-T0L: 164 m² (> 160)
+   107452 Wohnung 107452-G2-T0L: 164 m² (> 160)
+   107452 Wohnung 107452-G3-T0L: 164 m² (> 160)
+   107452 Wohnung 107452-G4-T0L: 164 m² (> 160)
+   107456 Wohnung 107456-G0-T0L: 191 m² (> 160)
+   107456 Wohnung 107456-G1-T0L: 191 m² (> 160)
+   107456 Wohnung 107456-G2-T0L: 191 m² (> 160)
+   107456 Wohnung 107456-G3-T0L: 191 m² (> 160)
+   107456 Wohnung 107456-G4-T0L: 191 m² (> 160)
+   107463 Wohnung 107463-G1-T0Lv1: 178 m² (> 160)
+   107463 Wohnung 107463-G1-T0Lv1: 178 m² in einem Raum (keine Innenwände)
+   107463 Wohnung 107463-G2-T0Lv1: 178 m² (> 160)
+   107463 Wohnung 107463-G2-T0Lv1: 178 m² in einem Raum (keine Innenwände)
+   107463 Wohnung 107463-G3-T0Lv1: 178 m² (> 160)
+   107463 Wohnung 107463-G3-T0Lv1: 178 m² in einem Raum (keine Innenwände)
+   107486 Wohnung 107486-G0-T0L: 207 m² (> 160)
+   107486 Wohnung 107486-G1-T0L: 207 m² (> 160)
+   107486 Wohnung 107486-G2-T0L: 207 m² (> 160)
+   107486 Wohnung 107486-G3-T0L: 207 m² (> 160)
+   107486 Wohnung 107486-G4-T0L: 207 m² (> 160)
+   107488 Wohnung 107488-G0-T0Rv3: 64 m² in einem Raum (keine Innenwände)
+   107488 Wohnung 107488-G1-T0Rv3: 64 m² in einem Raum (keine Innenwände)
+   107488 Wohnung 107488-G2-T0Rv3: 64 m² in einem Raum (keine Innenwände)
+   107488 Wohnung 107488-G3-T0Rv3: 64 m² in einem Raum (keine Innenwände)
+   107488 Wohnung 107488-G4-T0Rv3: 64 m² in einem Raum (keine Innenwände)
+   107506 Wohnung 107506-G1-W0: 230 m² (> 160)
+   107506 Wohnung 107506-G2-W0: 230 m² (> 160)
+   107506 Wohnung 107506-G3-W0: 230 m² (> 160)
+   107509 Wohnung 107509-G0-T0Lh0: 18.0 m² (< 20)
+   107509 Wohnung 107509-G1-T0Lh0: 18.0 m² (< 20)
+   107509 Wohnung 107509-G2-T0Lh0: 18.0 m² (< 20)
+   107509 Wohnung 107509-G3-T0Lh0: 18.0 m² (< 20)
+   107509 Wohnung 107509-G4-T0Lh0: 18.0 m² (< 20)
+HI8 grün
+Körper ganz grün: 3785 von 4103
+Zeit 1781.2 s
+rc=1

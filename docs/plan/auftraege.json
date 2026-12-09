@@ -39150,17 +39150,91 @@
     {
      "nr": 1,
      "text": "Ausgangswert: roter voller Lauf h1-voll-2.txt nach Gruppen ausgewertet (Ursache je Gruppe)",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-haeuser-innen-mh.md",
+       "enthaelt": [
+        "### H1a Rest (Lauf H 6",
+        "Ursachen je Gruppe"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
      "text": "Erzeuger an den Ursachen geändert, Gegenproben H1 weiter 12 von 12",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/h1-gegenprobe-3.txt",
+       "enthaelt": [
+        "GEGENPROBE H1: 12 von 12 schlagen an",
+        "rc=0"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "src/k3/innen_gen.js",
+       "enthaelt": [
+        "wohnMax: 140",
+        "halb"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
      "text": "Voller Lauf über alle 3 213 Wohnhäuser: mehr grün als 3 026, Zeit Mittel und Höchstwert gemessen",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/h1-voll-3.txt",
+       "enthaelt": [
+        "Körper ganz grün: 3914 von 4103",
+        "rc=1"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/h1-voll-3-alt.txt",
+       "enthaelt": [
+        "Körper ganz grün: 3785 von 4103"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Zweiter Prüfer als Subagent, Befunde behoben oder mit Grund offen",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-haeuser-innen-mh.md",
+       "enthaelt": [
+        "### Zweiter Prüfer H1a Rest"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Alle 3 213 Wohnhäuser ganz grün und jedes Haus ≤ 50 ms",
+     "status": "teilweise",
+     "fehlt": "3 152 von 3 213 Wohnhäusern ganz grün (vorher 3 026); rot: 19 Ladentüren an der Hausecke neben Mauerstück (WH18, Kartendatum, Frage), Trennwände vor Hoffenstern an schrägen Körpern (HI2), Kleinsthäuser ohne Treppenhaus mit Wohnungen < 20 m² und Häuser ohne Treppenhaus mit einer Wohnung > 160 m² (W0), wenige lange flache Säle; Höchstzeit 392 ms (WH16: Verteilung über Bilder in H1c). Weiter in H1c bzw. nach Antwort zu WH18.",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/h1-voll-3.txt",
+       "enthaelt": [
+        "Körper ganz grün: 3914 von 4103"
+       ]
+      }
+     ]
     }
    ],
    "gelesen": {
@@ -39197,7 +39271,9 @@
     "f5": "Kein Bild aus Sicht der Figur: Einbau in die Welt ist H1c. Der Projektinhaber sieht es mit H1c.",
     "f6": "Kleinster Schritt: nur src/k3/innen_gen.js. Nicht angefasst: Prüfung, welt3.py, welt_motor.html, fahren.js, Karte, Generator, alt/, Bilder; 0 fal-Bilder."
    },
-   "pruefer": "Zweiter Prüfer 09.12., 08:1x (Subagent): 6 Befunde – 1 Querteilung in Hallen/Schuppen/Läden; 2 Teilung nur einmal, lange flache Zellen; 3 Schnitt ohne Rücksicht auf Fenster; 4 Ladentür-Doppelprüfung mit altem Punkt, Regex, Zahl; 5 Treppenhaus im EG wechselt bei 6 Stiege-Häusern (HI5 rot an 4); 6 Grenze 140 ohne Nischen. Behandlung im Bauzettel, Abschnitt „Zweiter Prüfer H1a Rest“."
+   "pruefer": "Zweiter Prüfer 09.12., 08:1x (Subagent): 6 Befunde – 1 Querteilung in Hallen/Schuppen/Läden; 2 Teilung nur einmal, lange flache Zellen; 3 Schnitt ohne Rücksicht auf Fenster; 4 Ladentür-Doppelprüfung mit altem Punkt, Regex, Zahl; 5 Treppenhaus im EG wechselt bei 6 Stiege-Häusern (HI5 rot an 4); 6 Grenze 140 ohne Nischen. Behandlung im Bauzettel, Abschnitt „Zweiter Prüfer H1a Rest“.",
+   "status": "teilweise",
+   "fehlt": "3 152 von 3 213 Wohnhäusern ganz grün (vorher 3 026); rot: 19 Ladentüren an der Hausecke neben Mauerstück (WH18, Kartendatum, Frage), Trennwände vor Hoffenstern an schrägen Körpern (HI2), Kleinsthäuser ohne Treppenhaus mit Wohnungen < 20 m² und Häuser ohne Treppenhaus mit einer Wohnung > 160 m² (W0), wenige lange flache Säle; Höchstzeit 392 ms (WH16: Verteilung über Bilder in H1c). Weiter in H1c bzw. nach Antwort zu WH18."
   },
   {
    "id": "2026-12-09-0818-u1",
