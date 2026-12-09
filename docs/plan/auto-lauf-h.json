@@ -1,9 +1,9 @@
 {
- "status": "frei",
- "start": "2026-12-09 04:48",
- "herzschlag": "2026-12-09 05:13",
+ "status": "läuft",
+ "start": "2026-12-09 05:48",
+ "herzschlag": "2026-12-09 05:48",
  "strang": "H",
- "auftrag": "2026-12-09-0448-h0",
- "paket": "H0 fertig; nächstes H1",
- "notiz": "Lauf H 4 (04:48–05:13): H0 Prüfung zuerst fertig (HI0–HI6, Gegenproben 17/17); keine neue Spieldatei"
+ "auftrag": "2026-12-09-0548-h1",
+ "paket": "H1",
+ "notiz": "Lauf H 5 (2026-12-09 05:48): H1"
 }
