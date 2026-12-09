@@ -133,6 +133,9 @@ if (B) {
     r = u.taste('Enter', bild); const letzte = bild.waffen[n - 1];
     ok('BT5', r && r.aktion === 'klick' && J(r.klick) === J(letzte.klick), 'Enter ≠ Klick des gewählten (' + letzte.w + '): ' + J(r));
     for (let i = 0; i < n + 3; i++) u.taste('KeyW', bild); ok('BT5', u.zustand().wahl === 0, 'W läuft unter 0: ' + u.zustand().wahl);
+    u.taste('KeyS', bild); ok('BT5', u.zustand().wahl === 1, 'S wählt nicht weiter: ' + u.zustand().wahl); u.taste('ArrowUp', bild); ok('BT5', u.zustand().wahl === 0, '↑ wählt nicht zurück: ' + u.zustand().wahl);
+    u.taste('KeyS', bild); for (const c of ['Space', 'KeyE']) { const q = u.taste(c, bild); ok('BT5', q && q.aktion === 'klick' && J(q.klick) === J(bild.waffen[1].klick), c + ' ≠ Klick: ' + J(q)); }
+    u.taste('KeyW', bild);
     r = u.taste('Enter', bild); ok('BT5', r && r.aktion !== 'klick', 'Enter auf der Hand (Faust, ohne Klick) löst etwas aus: ' + J(r));
     // Maus: klick(reiter, i) wählt und liefert den Klick
     r = u.klick('waffen', 1, bild); ok('BT5', r && r.aktion === 'klick' && J(r.klick) === J(bild.waffen[1].klick) && u.zustand().wahl === 1, 'Mausklick: ' + J(r));
@@ -182,13 +185,19 @@ if (B) {
     ok('BT6', h && h.zustand === 'auftrag' && h.phase === 'abholen' && h.ziel && h.ziel.x === X.a.x && h.ziel.y === X.a.y && h.ziel.wo === 'a', 'Auftrag abholen: ' + J(h));
     ok('BT6', h && Math.abs(h.rest_s - (X.bis_t - W.uhr.t) / X.tempo) < 1e-6, 'Restzeit ≠ (bis_t − t) ÷ Tempo = ' + ((X.bis_t - W.uhr.t) / X.tempo) + ': ' + (h && h.rest_s));
     ok('BT6', h && h.kontrolle === false, 'Kontrolle vor dem Abholen verraten: ' + J(h));
+    { const sx = W.spieler.x, sy = W.spieler.y; W.spieler.x = X.b.x + 3; W.spieler.y = X.b.y; const hb = B.hoerer(T); ok('BT6', hb && hb.kontrolle === false, 'Kontrolle vor dem Abholen am Ziel verraten: ' + J(hb)); W.spieler.x = sx; W.spieler.y = sy; }
     let zi = B.ziel(T); ok('BT6', zi && zi.x === X.a.x && zi.y === X.a.y && zi.wo === 'a', 'Ziel beim Abholen ≠ a: ' + J(zi));
     // abholen (Kurier zu Fuß; Fahrdienst mit stehendem Auto)
     W.spieler.x = X.a.x; W.spieler.y = X.a.y; W.schritt(); W.schritt();
     h = B.hoerer(T);
     ok('BT6', Tf.auftrag && Tf.auftrag.phase !== 'abholen', 'Kern hat nicht abgeholt (Art ' + X.art + ', Phase ' + (Tf.auftrag && Tf.auftrag.phase) + ')');
     ok('BT6', h && h.zustand === 'auftrag' && h.phase === Tf.auftrag.phase && h.ziel && h.ziel.x === X.b.x && h.ziel.wo === 'b', 'nach dem Abholen Ziel ≠ b: ' + J(h));
-    ok('BT6', h && h.kontrolle === true, 'Kontrolle nach dem Abholen nicht gezeigt: ' + J(h));
+    // Kontrolle wie im Kern: sichtbar nur in kontrolle_m (Ereignis auftrag_kontrolle) um das Ziel (zweiter Prüfer, Befund 1)
+    const KM = Tf.R.kontrolle_m, dab = Math.hypot(X.a.x - X.b.x, X.a.y - X.b.y);
+    ok('BT6', h && h.kontrolle === (dab <= KM), 'Kontrolle am Abholort (' + Math.round(dab) + ' m vom Ziel) ' + J(h && h.kontrolle));
+    W.spieler.x = X.b.x + KM - 2; W.spieler.y = X.b.y; h = B.hoerer(T); ok('BT6', h && h.kontrolle === true, 'Kontrolle ' + (KM - 2) + ' m vor dem Ziel nicht gezeigt: ' + J(h));
+    W.spieler.x = X.b.x + KM + 2; h = B.hoerer(T); ok('BT6', h && h.kontrolle === false, 'Kontrolle ' + (KM + 2) + ' m vor dem Ziel gezeigt: ' + J(h));
+
     zi = B.ziel(T); ok('BT6', zi && zi.x === X.b.x && zi.y === X.b.y, 'Ziel nach dem Abholen ≠ b: ' + J(zi));
     // abgeben → Ende, Ergebnis
     W.spieler.x = X.b.x; W.spieler.y = X.b.y; W.schritt(); W.schritt();
@@ -196,6 +205,23 @@ if (B) {
     ok('BT6', !Tf.auftrag && Tf.zuletzt && Tf.zuletzt.ok, 'Kern: Auftrag nicht erledigt ' + J(Tf.zuletzt));
     ok('BT6', h && h.zustand !== 'auftrag' && h.zuletzt && h.zuletzt.nr === Tf.zuletzt.nr && h.zuletzt.ok === true && h.zuletzt.lohn_pf === Tf.zuletzt.lohn_pf, 'Ergebnis ≠ Kern: ' + J(h));
     ok('BT6', B.ziel(T) === null, 'Ziel nach dem Ende noch da: ' + J(B.ziel(T)));
+    // Fahrdienst (zweiter Prüfer, Befund 10): Phase fahren mit Ziel b, Ende durch Aussteigen
+    const N2 = welt(), T2 = N2.T, Tf2 = T2.Tf, W2 = T2.W; W2.schritt();
+    const TFm = require(path.join(ROOT, 'src/k3/telefon.js'));
+    let fd = null;
+    for (let f = 0; f < 8 && !fd; f++) { if (f) W2.laufe(Tf2.R.fenster_s); W2.schritt(); fd = Tf2.klingelnde().find(q => TFm.art_von(Tf2.saat, q.id, Tf2.f, Tf2.R) === 'fahrdienst' && Tf2.zid.get(q.id).fahrdienst.length) || null; }
+    ok('BT6', !!fd, 'keine Fahrdienst-Zelle in 8 Zeitfenstern');
+    if (fd) {
+      W2.spieler.x = fd.x; W2.spieler.y = fd.y; T2.auto = null; const r1 = N2.A.tue('telefon_abnehmen', fd.id), r2 = N2.A.tue('auftrag_annehmen', fd.id); const Y = Tf2.auftrag;
+      ok('BT6', r1.ok && r2.ok && Y && Y.art === 'fahrdienst', 'Fahrdienst annehmen: ' + J([r1.grund, r2.grund, Y && Y.art]));
+      if (Y) {
+        T2.auto = { id: 'A1', v: 0 }; W2.spieler.x = Y.a.x; W2.spieler.y = Y.a.y; W2.schritt(); W2.schritt();
+        const h2 = B.hoerer(T2), z2 = B.ziel(T2);
+        ok('BT6', Tf2.auftrag && Tf2.auftrag.phase === 'fahren' && h2.phase === 'fahren' && z2 && z2.x === Y.b.x && z2.wo === 'b', 'Fahrdienst fahren: ' + J(h2) + ' ' + J(z2));
+        T2.auto = null; W2.schritt(); W2.schritt(); const h3 = B.hoerer(T2);
+        ok('BT6', !Tf2.auftrag && h3.zuletzt && h3.zuletzt.ok === false && h3.zuletzt.grund === 'ausgestiegen' && B.ziel(T2) === null, 'Fahrdienst ausgestiegen: ' + J(h3));
+      }
+    }
     log('BT6 Hörer: Zelle ' + z.id + ' (' + X.art + '), Hörweite ' + HOER_M + ' m, Angebot ohne Kontrolle, Auftrag abholen → ' + (X.art === 'kurier' ? 'bringen' : 'fahren') + ', Restzeit in echten s, Ziel a → b, Ergebnis ' + Tf.zuletzt.lohn_pf + ' Pf');
   });
 
@@ -208,9 +234,14 @@ if (B) {
     const v = fang(); const a1 = J([B.lies(T), B.hoerer(T), B.ziel(T)]); const a2 = J([B.lies(T), B.hoerer(T), B.ziel(T)]);
     ok('BT7', fang() === v, 'lies/hoerer/ziel ändern den Zustand der Kerne');
     ok('BT7', a1 === a2, 'zweimal gelesen, anderes Ergebnis');
+    // über die Fenstergrenze (zweiter Prüfer, Befund 2): die Uhr steht schon im nächsten Fenster, der Kern hat noch nicht nachgeführt – Lesen darf es nicht tun
+    { const M = welt(), T3 = M.T, W3 = T3.W; W3.schritt(); const f0 = T3.Tf.f, Z = T3.Tf.klingelnde()[0]; W3.spieler.x = Z.x; W3.spieler.y = Z.y; M.A.tue('telefon_abnehmen', Z.id);
+      W3.uhr.t = (f0 + 1) * T3.Tf.R.fenster_s + 1; const v3 = J(T3.Tf.zustand()); const h3 = B.hoerer(T3);
+      ok('BT7', J(T3.Tf.zustand()) === v3 && T3.Tf.f === f0, 'Lesen über die Fenstergrenze führt das Fenster nach: f ' + f0 + ' → ' + T3.Tf.f);
+      void h3; }
     const s = fs.readFileSync(KERN, 'utf8').replace(/\/\/[^\n]*/g, '');
     for (const [re, w] of [[/document\./, 'document'], [/window\.(?!K3)/, 'window'], [/localStorage/, 'localStorage'], [/Math\.random/, 'Math.random'], [/schoepfe|vernichte|buche\(|bezahle/, 'Buchung'], [/Date\.now|new Date|performance\./, 'Uhr des Rechners'],
-      [/\.(waehle|gib|nimm|kaufe|setze_auf|setze_ab|abnehmen|annehmen|aufgeben|lege_ab|hole|_fenster)\(/, 'Aufruf mit Wirkung']])
+      [/\.(waehle|gib|nimm|kaufe|setze_auf|setze_ab|abnehmen|annehmen|aufgeben|lege_ab|hole|_fenster|klingelnde)\(/, 'Aufruf mit Wirkung']])
       ok('BT7', !re.test(s), 'Kern benutzt ' + w);
     log('BT7 rein: lies/hoerer/ziel ohne Wirkung auf die Kerne, zweimal gleich, keine Seite/Uhr/Zufall/Buchung');
   });
@@ -243,4 +274,4 @@ const rot = PRUEF.filter(n => !(E[n] && !E[n].length));
 log('ROT: ' + rot.join(' '));
 process.exitCode = gruen === PRUEF.length ? 0 : 1;
 log('EXIT ' + process.exitCode + ' · Kern ' + path.relative(ROOT, KERN));
-if (!process.env.BEUTEL_KERN) fs.writeFileSync(path.join(ROOT, process.env.BEUTEL_BELEG || 'art/karte3/beutel-lauf.txt'), beleg.join('\n') + '\n');
+if (!process.env.BEUTEL_KERN) fs.writeFileSync(path.resolve(ROOT, process.env.BEUTEL_BELEG || 'art/karte3/beutel-lauf.txt'), beleg.join('\n') + '\n');

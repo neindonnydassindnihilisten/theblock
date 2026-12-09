@@ -8,13 +8,13 @@
 //  BU5 Telefon: Sprung an die klingelnde Zelle, Meldung des Klingelns, E nimmt ab → Hörer mit Lohn des Kerns; fremdes Ziel bleibt; Ziel a, nach dem Abholen b; Ende mit Meldung, Ziel weg
 //  BU6 Umbelegung Beutel Tab → J: J öffnet, Tab nicht; Fußzeile nennt J
 //  BU7 Sprungpunkte „Test: Beutel – …“ und „Test: Telefon – …“ in „Neu zum Testen“; der Beutel-Sprung legt die Dinge hinein (Soll aus den Kernen)
-// --gegenprobe=<art> öffnet mit ?beutelGegenprobe=<art> (haken: ?menueGegenprobe=beutel); Rückgabewert 0, wenn die erwartete Prüfung rot wird.
+// --gegenprobe=<art> öffnet mit ?beutelGegenprobe=<art> (haken: ?menueGegenprobe=beutel – Mausbewegung und Rad gehen an die Kamera); Rückgabewert 0, wenn die erwartete Prüfung rot wird.
 'use strict';
 const path = require('path'), fs = require('fs');
 const { chromium } = require('playwright');
 const ARGV = process.argv.slice(2), datei = ARGV.find(a => !a.startsWith('--'));
 const GEGEN = (ARGV.find(a => a.startsWith('--gegenprobe=')) || '').split('=')[1] || '';
-const ERWARTET = { esc: 'BU1', haken: 'BU1', hand: 'BU2', maus: 'BU4', ziel: 'BU5' };
+const ERWARTET = { esc: 'BU1', haken: 'BU4', hand: 'BU2', maus: 'BU4', ziel: 'BU5' };
 if (!datei) { console.log('Aufruf: node k3-beutel-welt.cjs <datei> [--gegenprobe=<art>]'); process.exit(2); }
 const PRUEF = ['BU0', 'BU1', 'BU2', 'BU3', 'BU4', 'BU5', 'BU6', 'BU7'];
 const E = {}, beleg = [];
@@ -92,16 +92,18 @@ function ende() {
   ok('BU3', w3.reiter === 'waehrung' && w3.text.includes(w3.soll) && w3.text.includes(w3.schwarz), 'Währung ≠ Topf ' + w3.soll + ': ' + w3.text.slice(0, 200));
 
   // ---------- BU4 Tasten und Maus gehören dem Beutel ----------
-  await p.evaluate(() => { window.__bu4 = 0; for (const t of ['mousedown', 'pointerdown']) addEventListener(t, () => { window.__bu4++; }, true); });
+  await p.evaluate(() => { window.__bu4 = 0; window.__bu4b = 0; for (const t of ['mousedown', 'pointerdown']) addEventListener(t, () => { window.__bu4++; }, true); for (const t of ['mousemove', 'wheel']) addEventListener(t, () => { window.__bu4b++; }, { capture: true, passive: true }); });
   const mw = await mitte('#beutel [data-reiter="waffen"]'); if (mw) await p.mouse.click(mw.x, mw.y); await p.waitForTimeout(500);
   const ma = await mitte('#beutel .z[data-w="faust"]'); if (ma) await p.mouse.click(ma.x, ma.y); await p.waitForTimeout(900);
+  const mz = await mitte('#beutel .liste'); if (mz) { await p.mouse.move(mz.x - 30, mz.y); await p.mouse.move(mz.x + 30, mz.y + 5); await p.mouse.wheel(0, 120); } await p.waitForTimeout(400);
   const pos0 = await p.evaluate(() => [window.__sp.x, window.__sp.z]);
   await p.keyboard.down('w'); await p.waitForTimeout(2500); await p.keyboard.up('w'); await p.waitForTimeout(500);
   const pos1 = await p.evaluate(() => [window.__sp.x, window.__sp.z]);
-  const b4 = await p.evaluate(() => ({ spaet: window.__bu4, hand: window.__aktionen().T.Sw.hand() || window.__aktionen().T.K.hand(), offen: window.__beutel.offen() }));
+  const b4 = await p.evaluate(() => ({ spaet: window.__bu4, spaetB: window.__bu4b, hand: window.__aktionen().T.Sw.hand() || window.__aktionen().T.K.hand(), offen: window.__beutel.offen() }));
   log('BU4 Figur ' + J(pos0) + ' → ' + J(pos1) + ' · später Hörer mousedown/pointerdown ' + b4.spaet + ' · Hand ' + b4.hand);
   ok('BU4', Math.hypot(pos1[0] - pos0[0], pos1[1] - pos0[1]) < 0.05, 'W bewegt die Figur bei offenem Beutel: ' + J(pos0) + ' → ' + J(pos1));
   ok('BU4', b4.spaet === 0, 'Klick erreicht spät horchende Hörer (' + b4.spaet + '×)');
+  ok('BU4', b4.spaetB === 0, 'Mausbewegung/Rad erreichen spät horchende Hörer (Kamera) (' + b4.spaetB + '×)');
   ok('BU4', b4.hand === 'faust' && b4.offen, 'Klick auf Fäuste: Hand ' + b4.hand + ', offen ' + b4.offen);
   await p.keyboard.press('Escape'); await p.waitForTimeout(500);
 
@@ -123,7 +125,10 @@ function ende() {
   const t2 = await p.evaluate(async () => { const T = window.__aktionen().T, S = window.__spiel(), F = { name: 'fremd', x: 10, y: 10 }; S.zielSetzen(F);
     const r = window.__aktionen().A.tue('auftrag_annehmen', T.Tf.angebot ? T.Tf.angebot.zelle : null); await new Promise(f => setTimeout(f, 1200));
     const bleibt = S.aktuellesZiel() === F; S.zielSetzen(null); await new Promise(f => setTimeout(f, 1200)); const X = T.Tf.auftrag, Z = S.aktuellesZiel();
-    const H = document.getElementById('hoerer'); return { ok: r.ok, bleibt, x: X && { a: X.a, b: X.b, art: X.art }, ziel: Z && { x: Z.x, y: Z.y }, h: H.dataset.zustand, text: H.innerText }; });
+    // eigenes Ziel während des Auftrags setzen und wieder löschen: das eigene bleibt, danach kommt das Auftrags-Ziel zurück (Befund 8)
+    const F2 = { name: 'fremd2', x: 20, y: 20 }; S.zielSetzen(F2); await new Promise(f => setTimeout(f, 1200)); const bleibt2 = S.aktuellesZiel() === F2;
+    S.zielSetzen(null); await new Promise(f => setTimeout(f, 1200)); const Z2 = S.aktuellesZiel();
+    const H = document.getElementById('hoerer'); return { ok: r.ok, bleibt, bleibt2, zurueck: !!(Z2 && X && Z2.x === X.a.x && Z2.y === X.a.y), x: X && { a: X.a, b: X.b, art: X.art }, ziel: Z && { x: Z.x, y: Z.y }, h: H.dataset.zustand, text: H.innerText }; });
   // abholen (Kurier zu Fuß; Fahrdienst braucht ein Auto – dann gilt nur der Abholpunkt)
   let t3 = null, t4 = null;
   if (t2.x && t2.x.art === 'kurier') {
@@ -137,7 +142,8 @@ function ende() {
   log('BU5 Klingeln ' + J(t0) + ' · Abnehmen ' + J(t1) + ' · Annehmen ' + J(t2) + ' · Abholen ' + J(t3) + ' · Ende ' + J(t4));
   ok('BU5', t0.n > 0 && t0.d < 3 && /klingelt/i.test(t0.meld), 'Sprung/Klingeln: ' + J(t0));
   ok('BU5', t1.angebot && t1.sicht && t1.zustand === 'angebot' && t1.text.includes(t1.soll), 'Hörer nach dem Abnehmen ≠ Angebot des Kerns: ' + J(t1));
-  ok('BU5', t2.ok && t2.bleibt, 'fremdes Ziel überschrieben oder Annahme abgelehnt: ' + J(t2));
+  ok('BU5', t2.ok && t2.bleibt && t2.bleibt2, 'fremdes Ziel überschrieben oder Annahme abgelehnt: ' + J(t2));
+  ok('BU5', t2.zurueck, 'Auftrags-Ziel kommt nach dem Löschen des eigenen nicht zurück: ' + J(t2));
   ok('BU5', t2.x && t2.ziel && t2.ziel.x === t2.x.a.x && t2.ziel.y === t2.x.a.y && t2.h === 'auftrag', 'Ziel beim Abholen ≠ a: ' + J(t2));
   ok('BU5', t2.x && t2.x.art === 'kurier', 'kein Kurier-Auftrag an dieser Zelle (Abholen nicht geprüft): ' + J(t2.x));
   ok('BU5', t3 && t3.phase === 'bringen' && t3.ziel && t3.ziel.x === t2.x.b.x && t3.ziel.y === t2.x.b.y, 'nach dem Abholen Ziel ≠ b: ' + J(t3));

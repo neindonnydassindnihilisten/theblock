@@ -62,13 +62,22 @@
       const b = X.phase !== 'abholen', P = b ? X.b : X.a;
       return { zustand: 'auftrag', nr: X.nr, art: X.art, stufe: X.stufe, phase: X.phase, lohn_pf: X.lohn_pf,
         rest_s: Math.max(0, (X.bis_t - t) / (X.tempo || 1)),            // W-U3b-6: echte Sekunden (der Kern setzt die Frist × Tempo beim Annehmen)
-        ziel: { x: P.x, y: P.y, wo: b ? 'b' : 'a' }, kontrolle: b && !!X.kontrolle, zuletzt: zl };   // Kontrolle erst ab dem Abholen (telefon.js Fassung 3)
+        ziel: { x: P.x, y: P.y, wo: b ? 'b' : 'a' }, kontrolle: b && !!X.kontrolle && sieht(T, X.b, Tf.R.kontrolle_m), zuletzt: zl };
+      // Kontrolle wie im Kern: ab dem Abholen, und nur, wer sie sehen kann – das Ereignis auftrag_kontrolle reicht kontrolle_m (30 m) um das Ziel (telefon.js Fassung 3; zweiter Prüfer U3b, Befund 1)
     }
     const A = Tf.angebot;
     if (A) return { zustand: 'angebot', zelle: A.zelle, art: A.art, stufe: A.stufe, lohn_pf: A.lohn_pf, frist_s: A.frist_s, a: { x: A.a.x, y: A.a.y }, b: { x: A.b.x, y: A.b.y }, zuletzt: zl };   // ohne kontrolle
     const s = T.W && T.W.spieler; let best = null;
-    if (s) for (const z of Tf.klingelnde()) { const d = Math.hypot(z.x - s.x, z.y - s.y); if (d <= R.hoer_m + 1e-9 && (!best || d < best.d || (d === best.d && z.id < best.zelle))) best = { zelle: z.id, d, x: z.x, y: z.y }; }
+    if (s) for (const z of klingeln_jetzt(Tf, t)) { const d = Math.hypot(z.x - s.x, z.y - s.y); if (d <= R.hoer_m + 1e-9 && (!best || d < best.d || (d === best.d && z.id < best.zelle))) best = { zelle: z.id, d, x: z.x, y: z.y }; }
     return best ? Object.assign({ zustand: 'klingelt', fenster: Tf.f, zuletzt: zl }, best) : { zustand: 'still', zuletzt: zl };
+  }
+  const sieht = (T, P, r) => { const s = T.W && T.W.spieler; return !!s && Math.hypot(P.x - s.x, P.y - s.y) <= r + 1e-9; };
+  // klingelnde Zellen ohne Nebenwirkung (zweiter Prüfer U3b, Befund 2): Tf.klingelnde() führt das Zeitfenster nach (_fenster); hier nur lesen –
+  // ist das Fenster des Kerns nicht das der Uhr, hat der Kern noch nicht nachgeführt, und es klingelt bis zu seinem nächsten Schritt nichts
+  function klingeln_jetzt(Tf, t) {
+    if (Tf.auftrag || Tf.f === null || Math.floor(t / Tf.R.fenster_s) !== Tf.f || Tf.pause_f === Tf.f) return [];
+    const L = []; for (const id of Tf.kl.values()) { const z = Tf.zid.get(id); if (z) L.push({ id, x: z.x, y: z.y }); }
+    return L.sort((a, b) => a.id - b.id);
   }
   // Ziel des laufenden Auftrags für Stadtplan und Minikarte (Namen Platzhalter)
   function ziel(T) {

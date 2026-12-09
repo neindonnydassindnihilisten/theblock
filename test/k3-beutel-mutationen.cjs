@@ -23,10 +23,13 @@ const G = [
   ['Esc auch bei geschlossenem Beutel verbraucht', "if (!z.offen) { if (code === 'Tab')", "if (!z.offen) { if (code === 'Escape') return { aktion: 'zu' }; if (code === 'Tab')", 'BT5'],
   ['Auswahl ohne Grenze', "this.z.wahl = n ? Math.max(0, Math.min(n - 1, this.z.wahl)) : 0;", "this.z.wahl = Math.max(0, this.z.wahl);", 'BT5'],
   ['Hörer verrät die Kontrolle', "a: { x: A.a.x, y: A.a.y }, b: { x: A.b.x, y: A.b.y }, zuletzt: zl };", "a: { x: A.a.x, y: A.a.y }, b: { x: A.b.x, y: A.b.y }, kontrolle: !!A.kontrolle, zuletzt: zl };", 'BT6'],
-  ['Kontrolle schon beim Abholen', "kontrolle: b && !!X.kontrolle, zuletzt: zl };", "kontrolle: !!X.kontrolle, zuletzt: zl };", 'BT6'],
+  ['Kontrolle schon beim Abholen', "kontrolle: b && !!X.kontrolle && sieht(", "kontrolle: !!X.kontrolle && sieht(", 'BT6'],
   ['Restzeit in Spielzeit', "rest_s: Math.max(0, (X.bis_t - t) / (X.tempo || 1)),", "rest_s: Math.max(0, X.bis_t - t),", 'BT6'],
   ['Ziel immer Abholort', "const b = X.phase !== 'abholen', P = b ? X.b : X.a;\n    return { x: P.x", "const b = X.phase !== 'abholen', P = X.a;\n    return { x: P.x", 'BT6'],
   ['Hörweite ohne Grenze', "if (d <= R.hoer_m + 1e-9 && (", "if ((", 'BT6'],
+  ['Kontrolle stadtweit', "kontrolle: b && !!X.kontrolle && sieht(T, X.b, Tf.R.kontrolle_m), zuletzt: zl };", "kontrolle: b && !!X.kontrolle, zuletzt: zl };", 'BT6'],
+  ['Hörer führt das Fenster nach', "if (s) for (const z of klingeln_jetzt(Tf, t)) {", "if (s) for (const z of Tf.klingelnde()) {", 'BT7'],
+  ['Leertaste nicht wie Klick', "LOS = new Set(['Enter', 'KeyE', 'Space'])", "LOS = new Set(['Enter', 'KeyE'])", 'BT5'],
   ['lies nimmt ab', "function lies(T) { return {", "function lies(T) { if (T.Tf && T.W && T.W.spieler) T.Tf.abnehmen(); return {", 'BT7'],
   ['Kern liest Rechneruhr', "  class Beutel {", "  const _x = Date.now();\n  class Beutel {", 'BT7']
 ];

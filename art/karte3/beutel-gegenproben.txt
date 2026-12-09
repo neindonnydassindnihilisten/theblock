@@ -21,6 +21,9 @@ Vergleichslauf unverfälscht: ROT: (leer)
 ✓ Restzeit in Spielzeit: BT6 rot (ROT: BT6)
 ✓ Ziel immer Abholort: BT6 rot (ROT: BT6)
 ✓ Hörweite ohne Grenze: BT6 rot (ROT: BT6)
+✓ Kontrolle stadtweit: BT6 rot (ROT: BT6)
+✓ Hörer führt das Fenster nach: BT7 rot (ROT: BT7)
+✓ Leertaste nicht wie Klick: BT5 rot (ROT: BT5)
 ✓ lies nimmt ab: BT7 rot (ROT: BT7)
 ✓ Kern liest Rechneruhr: BT7 rot (ROT: BT7)
-GEGENPROBEN: 24 von 24 wie erwartet
+GEGENPROBEN: 27 von 27 wie erwartet

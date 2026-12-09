@@ -39,10 +39,11 @@
   const lies = () => { bild = B3.lies(T); if (GEGEN === 'hand') { const h = merk; for (const w of bild.waffen) { w.hand = w.w === h; w.klick = w.hand ? null : { h: 'waffe_waehlen', arg: w.w }; } } return bild; };
   let merk = 'faust';   // nur Gegenprobe „hand“: eigene Merkliste statt Kern
   const zeile = (i, links, rechts, o = {}) => '<div class="z' + (o.wahl ? ' wahl' : '') + (o.klick ? ' klickbar' : '') + (o.hand ? ' hand' : '') + '" data-i="' + i + '"' + (o.w ? ' data-w="' + esc(o.w) + '"' : '') + '><span>' + links + '</span><span class="r">' + rechts + '</span></div>';
+  let beH = '', hoH = null;
   function zeichne() {
     const z = U.zustand();
     BE.style.display = z.offen ? 'block' : 'none'; BE.dataset.offen = z.offen ? '1' : ''; BE.dataset.reiter = z.reiter;
-    if (!z.offen) return;
+    if (!z.offen) { beH = ''; return; }
     const b = lies(); let h = '<div class="kopf">' + B3.REITER.map(r => '<div class="reiter' + (r === z.reiter ? ' an' : '') + '" data-reiter="' + r + '">' + RT[r] + '</div>').join('') + '</div><div class="liste">';
     if (z.reiter === 'waffen') b.waffen.forEach((w, i) => { h += zeile(i, '<b>' + (w.w === 'faust' ? 'Fäuste' : '[' + esc(w.w) + ']') + '</b>', w.art === 'schuss' ? w.mag + ' / ' + w.vorrat : w.art === 'wurf' ? w.stueck + ' Stück' : w.hand ? 'in der Hand' : '', { wahl: i === z.wahl, klick: !!w.klick, hand: w.hand, w: w.w }); });
     else if (z.reiter === 'waehrung') { const q = b.waehrung; h += q ? zeile(0, '<b>Bargeld</b>', esc(dm(q.bar_pf))) + (q.w ? zeile(1, 'davon schwarz', esc(dm(q.w))) : '') : '<div class="leer">–</div>'; }
@@ -57,7 +58,7 @@
       h += zeile(0, 'Plätze', s.belegt + ' von ' + s.plaetze + (s.tasche ? ' (mit Tasche)' : '')) + zeile(1, 'Gewicht', String(Math.round(s.kg * 10) / 10).replace('.', ',') + ' von ' + s.max_kg + ' kg') + zeile(2, 'Tempo zu Fuß', s.tempo_proz + ' %')
         + zeile(3, 'Leben', s.leben + ' von ' + s.leben_max) + zeile(4, 'Vermummt', s.vermummt ? 'ja' : 'nein') + zeile(5, 'Sichtbar', s.sichtbar.length ? s.sichtbar.map(d => '[' + esc(d) + ']').join(', ') + ' – verdächtig' : 'nichts'); }
     h += '</div><div class="fuss"><b>' + esc(tn('Tab')) + '</b>/Esc zu · ←/→ Reiter · ↑/↓ wählen · Enter oder Klick: ausrüsten · das Spiel läuft weiter</div>';
-    if (BE.innerHTML !== h) BE.innerHTML = h;
+    if (beH !== h) { beH = h; BE.innerHTML = h; }   // eigene Merkzeile: innerHTML der Seite ist anders geschrieben – sonst neu bei jedem Takt, und ein Klick verliert sein Ziel
   }
   // Klick des Kerns über die Aktionsschicht ausführen (eine Wahrheit; Meldung macht die Aktionsschicht)
   function fuehre(r) {
@@ -81,6 +82,7 @@
     if (!offen) {
       if (e.type !== 'keydown' || e.code !== 'Tab' || e.repeat || !darfAuf()) return false;
       if (window.__taste) for (const c in window.__taste) window.__taste[c] = 0;   // keine gedrückte Taste hängt im Motor (wie der Stadtplan)
+      if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock();   // Zeiger frei, sonst trifft jeder Klick die Leinwand (zweiter Prüfer, Befund 5; wie menue_schicht.js)
       lies(); U.taste('Tab', bild); zeichne(); return true;
     }
     if (GEGEN === 'esc' && e.code === 'Escape') return false;
@@ -90,7 +92,7 @@
   function maus(e) {
     if (!U.zustand().offen || GEGEN === 'maus') return false;
     if (e.type === 'click') {
-      const t = e.target && e.target.closest ? e.target : null, rt = t && t.closest('[data-reiter]'), zl = t && t.closest('#beutel .z');
+      const t = e.target && e.target.closest ? e.target : null, rt = t && t.closest('#beutel .reiter[data-reiter]'), zl = t && t.closest('#beutel .z');
       lies();
       if (rt) U.klick(rt.dataset.reiter, null, bild);
       else if (zl) fuehre(U.klick(U.zustand().reiter, +zl.dataset.i, bild));
@@ -101,7 +103,7 @@
   window.__beutel = { offen: () => U.zustand().offen, taste, maus, U, bild: () => bild, zeichne, zu: () => { if (U.zustand().offen) { U.taste('Escape', bild || lies()); zeichne(); } } };
 
   // ---------- Hörer und Ziel ----------
-  let meinZiel = null, zl0 = T.Tf && T.Tf.zuletzt ? T.Tf.zuletzt.nr : 0, gehoert = '';
+  let meinZiel = null, zl0 = T.Tf && T.Tf.zuletzt ? T.Tf.zuletzt.nr : 0; const gehoert = new Set();   // Zelle@Fenster, einmal je Zelle und Zeitfenster (W-U3b-5; Befund 4)
   const ART = { kurier: 'Kurier', fahrdienst: 'Fahrdienst' }, SCHRITT = { abholen: 'abholen', bringen: 'bringen', fahren: 'Fahrgast fahren' };
   function hoerer() {
     const h = B3.hoerer(T); if (!h) { HO.style.display = 'none'; return; }
@@ -109,20 +111,23 @@
     // Ergebnis des letzten Auftrags einmal melden
     if (h.zuletzt && h.zuletzt.nr !== zl0) { zl0 = h.zuletzt.nr; melde(h.zuletzt.ok ? '[Auftrag erledigt] +' + dm(h.zuletzt.lohn_pf) : '[Auftrag gescheitert: ' + h.zuletzt.grund + ']', 5); }
     // klingelt in Hörweite: einmal je Zelle und Zeitfenster
-    if (h.zustand === 'klingelt') { const kz = h.zelle + '@' + h.fenster; if (kz !== gehoert) { gehoert = kz; melde('[Ein Telefon klingelt] (' + Math.round(h.d) + ' m)', 4); } }
+    if (h.zustand === 'klingelt') { const kz = h.zelle + '@' + h.fenster; if (!gehoert.has(kz)) { gehoert.add(kz); melde('[Ein Telefon klingelt] (' + Math.round(h.d) + ' m)', 4); } }
     let t = '';
     if (h.zustand === 'angebot') t = '<b>[Hörer]</b> ' + ART[h.art] + (h.stufe ? ' (Stufe ' + h.stufe + ')' : '') + ': [Auftraggeber] – ' + (h.art === 'kurier' ? 'Paket abholen und bringen' : 'Fahrgast abholen und fahren') + '<br>Lohn ' + esc(dm(h.lohn_pf)) + ' · Zeit nach dem Abholen ' + mm(h.frist_s)
       + '<div class="k"><b>' + esc(tn('KeyE')) + '</b>/<b>' + esc(tn('KeyL')) + '</b>: Auftrag annehmen · weggehen: auflegen</div>';
     else if (h.zustand === 'auftrag') t = '<b>Auftrag ' + ART[h.art] + '</b>: ' + SCHRITT[h.phase] + ' – noch <span class="rest">' + mm(h.rest_s) + '</span><br><span class="k">Ziel auf Karte und Minikarte · Lohn ' + esc(dm(h.lohn_pf)) + '</span>'
       + (h.kontrolle ? '<br><b>[Am Ziel steht eine Kontrolle]</b>' : '');
-    if (HO.innerHTML !== t) HO.innerHTML = t; HO.style.display = t && !document.body.classList.contains('sp-drinnen') ? 'block' : 'none';
+    if (hoH !== t) { hoH = t; HO.innerHTML = t; } HO.style.display = t && !document.body.classList.contains('sp-drinnen') ? 'block' : 'none';
     // Ziel des Auftrags (W-U3b-7): nur setzen, wenn kein fremdes Ziel steht; nur das eigene löschen
     const S = SP(); if (!S || !S.zielSetzen || GEGEN === 'ziel') return;
     const z = B3.ziel(T), jetzt = S.aktuellesZiel ? S.aktuellesZiel() : null;
-    if (z) { if (!meinZiel || meinZiel.nr !== z.nr || meinZiel.wo !== z.wo) { if (!jetzt || jetzt === meinZiel) { meinZiel = { name: z.name, x: z.x, y: z.y, nr: z.nr, wo: z.wo, art: 'auftrag' }; S.zielSetzen(meinZiel); } } }
+    // steht kein Ziel (auch nachdem der Spieler sein eigenes gelöscht hat) oder das eigene, aber veraltete: das Ziel des Auftrags setzen (Befund 8)
+    if (z) { const neu = !meinZiel || meinZiel.nr !== z.nr || meinZiel.wo !== z.wo; if (!jetzt || (jetzt === meinZiel && neu)) { if (neu) meinZiel = { name: z.name, x: z.x, y: z.y, nr: z.nr, wo: z.wo, art: 'auftrag' }; S.zielSetzen(meinZiel); } }
     else if (meinZiel) { if (jetzt === meinZiel) S.zielSetzen(null); meinZiel = null; }
   }
-  setInterval(() => { zeichne(); hoerer(); }, 250);
+  // Lage geändert, während der Beutel offen ist (Pause, Stadtplan, Menü L, drinnen, Gewahrsam, Krankenhaus): Beutel zu (Befund 7)
+  const gesperrt = () => { const g = T.L && T.L.gesperrt ? T.L.gesperrt() : null; return g === 'gewahrsam' || g === 'krankenhaus' || g === 'drin'; };
+  setInterval(() => { if (U.zustand().offen && (!darfAuf() || gesperrt())) U.taste('Escape', bild || lies()); zeichne(); hoerer(); }, 250);
 
   // ---------- Sprungpunkte „Test: Beutel – …“ und „Test: Telefon – …“: bringen mit, was man zum Ansehen braucht (Werkzeug-Regel, erfahrungen.md 15 [W]) ----------
   if (typeof window.sprung === 'function' && typeof D !== 'undefined') {
@@ -131,7 +136,7 @@
       alt(i); const o = D.orte[i]; if (!o) return;
       if (o.n === 'Test: Beutel – Waffen und Ausrüstung') {
         if (T.Sw && !T.Sw.besitzt('pistole')) T.Sw.gib('pistole', 2); if (T.K && !T.K.besitzt('messer')) T.K.nimm('messer'); if (T.Wf && T.Wf.stueck('flasche') < 3) T.Wf.gib('flasche', 3 - T.Wf.stueck('flasche'));
-        if (T.I && !T.I.getragen.some(x => x.d === 'sturmhaube')) T.I.getragen.push({ d: 'sturmhaube' });
+        if (T.I && !T.I.getragen.some(x => x.d === 'sturmhaube') && !T.I.passt(Math.round(T.I.DI.sturmhaube.kg * 1000), 1, 0)) T.I.getragen.push({ d: 'sturmhaube' });   // nur, wenn der Kern Platz und Gewicht zulässt (Befund 3)
         melde('[Test] Pistole, Messer, 3 Flaschen und Sturmhaube in den Beutel gelegt – ' + tn('Tab') + ' öffnet ihn', 6);
       }
       if (o.n === 'Test: Telefon – klingelnde Zelle' && T.Tf) {

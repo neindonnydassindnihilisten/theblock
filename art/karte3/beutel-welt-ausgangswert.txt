@@ -1,0 +1,18 @@
+=== Welttest Beutel und Telefon (test/k3-beutel-welt.cjs) · vorher.html · 2026-12-09T13:33:49.343Z ===
+Schichten: {"akt":true,"anz":true,"beutel":false,"kern":false}
+BU1 Tab: [false,null,0] · Esc: offen false, Menü pause · Tab/Tab: false/false
+BU2 Zeile {"da":false,"text":"","mun":{"mag":12,"vorrat":88}} · Klick null → {"hand":null,"anz":null,"markiert":false}
+ABBRUCH: Error: page.evaluate: TypeError: Cannot read properties of null (reading 'dataset')
+    at eval (eval at evaluate (:311:30), <anonymous>:2:69)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+  ✗ BU0 – Beutel-Schicht oder -Kern fehlt
+  ✗ BU1 – Tab öffnet nicht mit vier Reitern, Waffen zuerst: {"sicht":false,"reiter":null,"n":0,"menue":"spiel","text":""} · Fäuste fehlen im Reiter Waffen · Esc: Beutel offen false, Menü pause (Pause geöffnet?) · Tab öffnet/schließt nicht: false/false
+  ✗ BU2 – Zeile Pistole ohne Magazin/Vorrat des Kerns: {"da":false,"text":"","mun":{"mag":12,"vorrat":88}} · Zeile nicht oben (verdeckt?) · Klick: Hand im Kern null · Anzeige unten rechts: null · Beutel markiert die Hand nicht
+  ✗ BU3 – Abbruch
+  ✗ BU4 – Abbruch
+  ✗ BU5 – Abbruch
+  ✗ BU6 – Abbruch
+  ✗ BU7 – Abbruch
+ERGEBNIS: 0 von 8 Prüfungen grün
+EXIT 1
