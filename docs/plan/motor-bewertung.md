@@ -24,6 +24,13 @@
 
 **Kurz:** Schießen und Treffer-Gefühl können im eigenen Motor gut werden. Das Kampf-Gefühl à la Sleeping Dogs hängt vor allem an der Animation, und die muss man hier selbst bauen. Das ist machbar, aber Arbeit, und es sieht anders aus als bei einer großen Engine.
 
+## 2b. Idee des Projektinhabers: Stop-Motion statt Skelett (09.12., 01:08)
+„Animationen werden mit mehr zeichnungen bzw. mit kreativ gestalteten "stop motion" effekten gut umsetzbar glaube ich“
+- **Passt zum Stil und zum Motor.** Gezeichnete Einzelbilder (Schlüsselposen) mit bewusst wenigen Phasen und harten Wechseln sind ein eigener Look (Vorbilder: Stop-Motion, Cuphead, Spider-Verse mit „auf Zweien“ animiert). Der Motor zeigt heute schon Bilder je Ansicht, er braucht nur mehr davon und eine Abspiel-Regel.
+- **Was es dafür braucht:** je Handlung 3–6 Phasen (ausholen, Treffer, nachschwingen; getroffen; fallen; zielen, Schuss, Rückstoß) je Ansicht (vorn, hinten, Seite), Abspielen mit fester Bildrate (z. B. 8–12 Bilder/s) unabhängig von der Spielrate, dazu Treffer-Gefühl aus Hitstop, Wackeln und Aufblitzen. Die Steuerung bleibt sofort, nur das Bild springt.
+- **Grenze:** Die Menge der Zeichnungen wächst schnell (Handlungen × Phasen × Ansichten × Figuren). Mit Teilen (Kopf, Rumpf, Arme, Beine einzeln gezeichnet und je Phase neu gestellt) bleibt sie beherrschbar. Gleichbleibende Figuren über viele Phasen sind mit fal schwer und müssen geprüft werden.
+- **Folge für die Bewertung:** Die Animations-Grenze wird damit zur Stilentscheidung statt zum Technikproblem. Der Prototyp P zeigt den Ansatz für Schlag, Treffer und Schuss.
+
 ## 3. Vergleich mit einem Umzug
 | | Eigener Motor (weiter) | Godot 4 | Unity | Unreal 5 |
 |---|---|---|---|---|
@@ -36,7 +43,7 @@
 | Risiko | Animation bleibt Eigenbau | Umzug wirft Wochen zurück, eine Datei wird zum Projektordner | Lizenzbedingungen vor einer Entscheidung neu prüfen; schwer zu steuern ohne Editor | kaum von hier zu steuern |
 
 ## 4. Empfehlung
-1. **Jetzt nicht umziehen.** Morgen den Kampf-Prototyp im eigenen Motor testen (Paket P im Plan). Erst danach entscheiden, ob das Gefühl reicht.
+1. **Jetzt nicht umziehen.** Mit Stop-Motion aus gezeichneten Phasen (2b) ist die Animation im eigenen Motor lösbar. Heute den Kampf-Prototyp im eigenen Motor testen (Paket P im Plan). Erst danach entscheiden, ob das Gefühl reicht.
 2. Fühlt sich der Prototyp hölzern an, liegt das fast sicher an der Animation. Dann gibt es zwei Wege: (a) Skelett für die Papierpuppe plus Physik-Bibliothek im eigenen Motor, oder (b) ein **Godot-Probetag**: dieselbe Kampfszene in Godot, Seite an Seite verglichen, bevor irgendetwas umzieht.
 3. Unity und Unreal empfehle ich für dieses Projekt nicht: zu schwer von hier aus zu bauen und zu prüfen.
 
