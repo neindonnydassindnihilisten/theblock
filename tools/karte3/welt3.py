@@ -2033,10 +2033,10 @@ if os.environ.get('SPIEL_KIT') == '1' and os.path.exists('art/spiel/autos/autos.
     _AJ = json.load(open('art/spiel/autos/autos.json'))
     D['autobild'] = {_k: dict(kab=_v['kabine'], haube=_v['haube'], heck=_v['heckh'], vs=_v['vorn_seite'], vo=_v['vorn_oben'], S=_v['seite_px'], O=_v['oben_px'], F=[0, 684, 512, 1024], R=[512, 684, 1024, 1024]) for _k, _v in _AJ.items()}
     for _k in _AJ: D['kit']['a_' + _k] = 'data:image/webp;base64,' + _ab64.b64encode(open('art/spiel/autos/%s.webp' % _k, 'rb').read()).decode()
-    # MH-H F1 (Auftrag 2026-12-09-0249-f1): fahrbare Wagen auch als Bild; Sprungpunkt am Startwagen (karren[0], 4 m dahinter)
+    # MH-H F1 (Auftrag 2026-12-09-0249-f1): fahrbare Wagen auch als Bild; Sprungpunkt am Startwagen (karren[0], 3 m dahinter: F reicht 3,4 m)
     if D.get('autos'):
         _fa = D['autos'][0]; _ffx, _ffy = math.sin(_fa[2]), -math.cos(_fa[2])
-        D['orte'].insert(1, dict(n='Test: Auto-Bild – einsteigen', x=round(_fa[0] - _ffx * 4, 1), z=round(_fa[1] - _ffy * 4, 1), blick=round(_fa[2], 2), auto=[_fa[0], _fa[1], _fa[2]], fest=1, neu=1, k='Neu zum Testen',
+        D['orte'].insert(1, dict(n='Test: Auto-Bild – einsteigen', x=round(_fa[0] - _ffx * 3, 1), z=round(_fa[1] - _ffy * 3, 1), blick=round(_fa[2], 2), auto=[_fa[0], _fa[1], _fa[2]], fest=1, neu=1, k='Neu zum Testen',
             soll='Behoben (Fehler 09.12., 01:18, Okay 01:19): der Wagen vor dir ist gezeichnet wie der Verkehr. F einsteigen, losfahren, bremsen: er bleibt gezeichnet (Kamera hinter der Figur und von oben), beim Bremsen und in Kurven neigt sich die Zeichnung mit. Danach einen Wagen aus dem Verkehr klauen: auch er bleibt gezeichnet.',
             fehlt='Laster über 6,5 m und Zweiräder bleiben Kästen (wie im Verkehr); Bilder der drei Modelle noch nicht abgenommen (Befunde Nacht 07.12., „erstmal egal“); in der Ego-Sicht wird der eigene Wagen nicht gezeichnet.'))
 # SPIELFASSUNG Ende
@@ -2170,12 +2170,13 @@ if os.environ.get('SPIEL') == '1':
             assert html.count(_alt) == 1, 'Raster: Stelle im Motor nicht genau einmal gefunden: ' + _alt[:60]
             html = html.replace(_alt, _neu)
     if D.get('autobild'):                                                             # Autos als Bild: Programm mit Durchsicht (Alpha), Wagen je Modell in eigenem Puffer, nur im Block des Verkehrs
-        _AJS = ("let KB_AN=0,ABV={},ABB={};const AB_AUS=(()=>{try{return new URLSearchParams(location.search).get('autobild')==='0'}catch(e){return false}})();window.__autoBild={n:0,kasten:0,lang:0,kurz:0,fahrbar:0,fahrbarKasten:0,eigen:0,neigeAB:0};"
+        _AJS = ("let KB_AN=0,ABV={},ABB={};const AB_AUS=(()=>{try{return new URLSearchParams(location.search).get('autobild')==='0'}catch(e){return false}})();window.__autoBild={n:0,kasten:0,lang:0,kurz:0,keinWagen:0,fahrbar:0,fahrbarKasten:0,eigen:0,neigeAB:0,neigeVorn:null};"
                 # MH-H F1 (09.12.): fahrbare Wagen (karren) als Bild – Längen der Bildpuffer merken, neue Ecken erkennen und wie neige() im Motor kippen
                 "const abLaenge=()=>{const o={};for(const q in ABV)o[q]=ABV[q].length;return o},abNeu=j0=>{for(const q in ABV)if(ABV[q].length>(j0[q]||0))return true;return false};"
-                "function neigeAB(j0,k){const c=k.fz.c;if(!c.pitch&&!c.roll)return;const pa=c.pitch*.05,ra=c.roll*.08,fx=Math.sin(k.b),fz=-Math.cos(k.b),rx=-fz,rz=fx;"
-                "for(const q in ABV){const A=ABV[q];for(let i=j0[q]||0;i<A.length;i+=8){const dx=A[i]-k.x,dz=A[i+2]-k.z;A[i+1]+=(dx*fx+dz*fz)*pa+(dx*rx+dz*rz)*ra;window.__autoBild.neigeAB++}}}"
-                "function autoBild(x,y,z,b,L,B,H,f){if(AB_AUS)return false;if(L>6.5){window.__autoBild.lang++;return false}if(L<2.5){window.__autoBild.kurz++;return false}const ix=Math.max(0,AFARBE.indexOf(f)),key=L>=4.6?'liefer':(ix%10<6?'ost':'west'),m=D.autobild[key];if(!m)return false;"
+                "function neigeAB(j0,k){const c=k.fz.c;if(!c.pitch&&!c.roll)return;const pa=c.pitch*.05,ra=c.roll*.08,fx=Math.sin(k.b),fz=-Math.cos(k.b),rx=-fz,rz=fx;let sv=0,sl=0,nv=0;"
+                "for(const q in ABV){const A=ABV[q];for(let i=j0[q]||0;i<A.length;i+=8){const dx=A[i]-k.x,dz=A[i+2]-k.z,l=dx*fx+dz*fz,d=l*pa+(dx*rx+dz*rz)*ra;A[i+1]+=d;window.__autoBild.neigeAB++;if(l>.1){sv+=d;sl+=l;nv++}}}"
+                "if(nv)window.__autoBild.neigeVorn={dy:sv/nv,l:sl/nv,pa:pa}}"
+                "function autoBild(x,y,z,b,L,B,H,f){if(AB_AUS)return false;if(L>6.5){window.__autoBild.lang++;return false}if(L<2.5){window.__autoBild.kurz++;return false}if(H<1||B<1.3){window.__autoBild.keinWagen++;return false}const ix=Math.max(0,AFARBE.indexOf(f)),key=L>=4.6?'liefer':(ix%10<6?'ost':'west'),m=D.autobild[key];if(!m)return false;"
                 "const fx=Math.sin(b),fz=-Math.cos(b),rx=-fz,rz=fx,P=(l,q,yy)=>[x+fx*l+rx*q,yy,z+fz*l+rz*q],w=B/2,A=ABV[key]||(ABV[key]=[]),t=f.map(v=>.78+.3*v),"
                 "U=(R,u)=>(R[0]+(R[2]-R[0])*u)/1024,V=(R,v)=>(R[1]+(R[3]-R[1])*v)/1024,"
                 "fq=(a,b2,c2,d,h)=>{for(const q of[a,b2,c2,a,c2,d])A.push(q[0][0],q[0][1],q[0][2],q[1],q[2],t[0]*h,t[1]*h,t[2]*h)},"
@@ -2193,7 +2194,7 @@ if os.environ.get('SPIEL') == '1':
         for _alt, _neu in (("let autoB=null,autoV=[];", "let autoB=null,autoV=[];" + _AJS),
                            ("const P_GRUND=prog(VS,", _APROG + "const P_GRUND=prog(VS,"),
                            ("function kasten(x,y,z,b,L,B,H,f){", "function kasten(x,y,z,b,L,B,H,f){if(KB_AN&&autoBild(x,y,z,b,L,B,H,f)){if(KB_AN===2)window.__autoBild.fahrbar++;return}if(KB_AN)window.__autoBild.kasten++;if(KB_AN===2&&L>=2.5&&L<=6.5)window.__autoBild.fahrbarKasten++;"),
-                           ("autoV=[];for(const k of karren){", "autoV=[];ABV={};window.__autoBild.n=0;window.__autoBild.kasten=0;window.__autoBild.lang=0;window.__autoBild.kurz=0;window.__autoBild.fahrbar=0;window.__autoBild.fahrbarKasten=0;window.__autoBild.eigen=0;KB_AN=2;for(const k of karren){"),
+                           ("autoV=[];for(const k of karren){", "autoV=[];ABV={};window.__autoBild.n=0;window.__autoBild.kasten=0;window.__autoBild.lang=0;window.__autoBild.kurz=0;window.__autoBild.keinWagen=0;window.__autoBild.fahrbar=0;window.__autoBild.fahrbarKasten=0;window.__autoBild.eigen=0;window.__autoBild.neigeAB=0;window.__autoBild.neigeVorn=null;KB_AN=2;for(const k of karren){"),
                            ("const i0=autoV.length;kasten(k.x,k===imAuto?gy:bodenY(k.x,k.z),k.z,k.b,k.L,k.B,k.H,k.f);if(CK&&k===imAuto&&k.fz)neige(i0,k)}",
                             "const i0=autoV.length,j0=abLaenge();kasten(k.x,k===imAuto?gy:bodenY(k.x,k.z),k.z,k.b,k.L,k.B,k.H,k.f);if(k===imAuto&&abNeu(j0))window.__autoBild.eigen=1;if(CK&&k===imAuto&&k.fz){neige(i0,k);neigeAB(j0,k)}}KB_AN=0;"),
                            ("if(K3V){for(const c of K3V.autos){const q=K3V.koerper(c);", "if(K3V){KB_AN=1;for(const c of K3V.autos){const q=K3V.koerper(c);"),

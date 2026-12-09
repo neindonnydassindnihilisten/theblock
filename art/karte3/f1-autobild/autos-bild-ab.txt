@@ -1,0 +1,9 @@
+Test: Verkehr – Ampel {"n":62,"kasten":32,"lang":0,"kurz":31,"keinWagen":1,"fahrbar":1,"fahrbarKasten":0,"eigen":0,"neigeAB":0,"neigeVorn":null}
+Test: Verkehr – Vorfahrt {"n":140,"kasten":12,"lang":2,"kurz":10,"keinWagen":0,"fahrbar":1,"fahrbarKasten":0,"eigen":0,"neigeAB":0,"neigeVorn":null}
+Test: Verkehr B – Wagentypen Hafen (Tag) {"n":48,"kasten":8,"lang":0,"kurz":8,"keinWagen":0,"fahrbar":1,"fahrbarKasten":0,"eigen":0,"neigeAB":0,"neigeVorn":null}
+AB3 Abweichung 53.3 Wagen bei [755.2326978462388,1983.2107711374229]
+AB1 ok
+AB2 ok
+AB3 ok
+AB4 ok
+rc=0

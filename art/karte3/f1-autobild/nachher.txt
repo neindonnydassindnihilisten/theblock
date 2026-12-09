@@ -1,0 +1,12 @@
+vorher {"n":144,"kasten":29,"lang":4,"kurz":25,"keinWagen":0,"fahrbar":1,"fahrbarKasten":0,"eigen":0,"neigeAB":0,"neigeVorn":null,"karren":1,"nah":1}
+im Wagen {"n":145,"kasten":38,"lang":4,"kurz":34,"keinWagen":0,"fahrbar":1,"fahrbarKasten":0,"eigen":1,"neigeAB":54,"neigeVorn":{"dy":0.02139846371381406,"l":1.554666666666568,"pa":0.0137640203991094},"karren":1,"nah":1}
+AF4 Tempo 19.9 Proben mit Neigung 15 davon wie neige() 15 [{"n":54,"v":{"dy":-0.003362460207489049,"l":1.554666666666568,"pa":-0.002162817457647466}},{"n":54,"v":{"dy":-0.01743193916051321,"l":1.554666666666568,"pa":-0.011212653833950032}}]
+AF3 Streuung auf dem eigenen Dach 18.0
+AF6 {"marke":0,"stand":0,"wagen":1}
+AF1 ok
+AF2 ok
+AF3 ok
+AF4 ok
+AF5 ok
+AF6 ok
+rc=0

@@ -2,7 +2,7 @@
 // Aufruf aus einem Arbeitsordner: node /home/claude/theblock/test/k3-autos-bild.cjs <datei> [--gegenprobe]
 //  AB1 Daten: D.autobild hat die Modelle ost, west, liefer; je Modell ein Bild im Kit (a_<modell>) und Kabine/Haube/Heck als Anteile 0–1
 //  AB2 Zeichnen: an drei Verkehrs-Sprungpunkten werden nach 20 s Spielzeit Wagen als Bild gezeichnet (window.__autoBild.n > 0); jeder Kasten im Verkehrsblock
-//      ist ein Laster über 6,5 m oder ein Zweirad unter 2,5 m (sonst wäre ein Wagen ohne Bild geblieben)
+//      ist ein Laster über 6,5 m, ein Zweirad unter 2,5 m oder seit F1 (09.12.) kein Wagen (Marke oder Stand einer Probe: unter 1 m hoch oder unter 1,3 m breit)
 //  AB3 Bild sichtbar: in der Draufsicht über einem Bildwagen unterscheidet sich der Bildausschnitt vom Bild ohne Autobilder (?autobild=0) deutlich (mittlere Abweichung > 4)
 //  AB4 keine Seitenfehler
 // --gegenprobe: Seite mit ?autobild=0 – AB2 muss rot werden
@@ -23,7 +23,7 @@ const datei = process.argv.slice(2).find(a => !a.startsWith('--')), GEGEN = proc
       for (let k = 0; k < 20 * 30; k++) __schritt(1 / 30, 1); return { ...window.__autoBild }; }, n);
     if (!r) { ok('AB2', false, n + ': Sprungpunkt fehlt'); continue; }
     await p.waitForTimeout(1500); const z = await p.evaluate(() => ({ ...window.__autoBild }));
-    ok('AB2', z.n > 0 && z.kasten - z.lang - z.kurz === 0, n + ': ' + z.n + ' Bilder, ' + z.kasten + ' Kästen (davon ' + z.lang + ' Laster, ' + z.kurz + ' Zweiräder)');
+    ok('AB2', z.n > 0 && z.kasten - z.lang - z.kurz - (z.keinWagen || 0) === 0, n + ': ' + z.n + ' Bilder, ' + z.kasten + ' Kästen (davon ' + z.lang + ' Laster, ' + z.kurz + ' Zweiräder)');
     console.log(n, JSON.stringify(z));
     if (!erster && z.n > 0) erster = n;
   }

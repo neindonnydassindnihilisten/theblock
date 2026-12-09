@@ -1,0 +1,13 @@
+vorher {"n":0,"kasten":173,"lang":0,"kurz":0,"keinWagen":0,"fahrbar":0,"fahrbarKasten":1,"eigen":0,"neigeAB":0,"neigeVorn":null,"karren":1,"nah":1}
+im Wagen {"n":0,"kasten":183,"lang":0,"kurz":0,"keinWagen":0,"fahrbar":0,"fahrbarKasten":1,"eigen":0,"neigeAB":0,"neigeVorn":null,"karren":1,"nah":1}
+AF4 Tempo 19.9 Proben mit Neigung 0 davon wie neige() 0 []
+AF3 Streuung auf dem eigenen Dach 0.0
+AF6 {"marke":0,"stand":0,"wagen":0}
+AF1 ROT  fahrbar 0, als Kasten 1 (Wagen 2,5–6,5 m: 1)
+AF2 ROT  im Wagen: fahrbar 0 von 1, Kasten 1, eigener als Bild 0
+AF3 ROT  Dach des eigenen Wagens ist eine glatte Fläche (Kasten): Streuung 0.0
+AF4 ROT  Neigung beim Bremsen: 0 Proben mit Neigung, 0 wie neige() (Tempo 19.9)
+AF5 ROT  Verkehr nicht als Bild: n 0, fahrbar 0
+AF6 ok
+GEGENPROBE: 4 von 4 schlagen an (AF1, AF2, AF3, AF4)
+rc=0
