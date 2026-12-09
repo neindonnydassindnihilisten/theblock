@@ -1,9 +1,9 @@
 {
- "status": "frei",
- "start": "",
- "herzschlag": "",
+ "status": "läuft",
+ "start": "2026-12-09 00:48",
+ "herzschlag": "2026-12-09 01:36",
  "strang": "H",
- "auftrag": "",
- "paket": "",
+ "auftrag": "2026-12-09-0048-m0",
+ "paket": "M0 (H-Lauf; danach P)",
  "notiz": "Eigene Sperre seit 09.12., 01:30 (gleichzeitig bauen)"
 }
