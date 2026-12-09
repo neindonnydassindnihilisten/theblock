@@ -383,7 +383,7 @@
           for (const r of raeume) if (r.geschoss === g && r.wohnung === w) r.wohnung = zu; W[zu] += W[w]; W[w] = 0; } }
       const bodenLoch = mut === 'bodenloch' && zellen.length ? (() => { const z = zellen.find(q => !q.th) || zellen[0], c = z.pl.reduce((s, q) => [s[0] + q[0] / z.pl.length, s[1] + q[1] / z.pl.length], [0, 0]), m = F.w(c[0], c[1]); return [[m[0] - 0.4, m[1] - 0.4], [m[0] + 0.4, m[1] - 0.4], [m[0] + 0.4, m[1] + 0.4], [m[0] - 0.4, m[1] + 0.4]]; })() : null;
 
-      const aus = { nr: h.nr, raeume, oeffnungen: O.map(o => ({ art: o.art, c: o.c, b: o.b, y0: o.y0, y1: o.y1 })), treppen: treppenPoly.map(poly => ({ poly })),
+      const aus = { nr: h.nr, raeume, oeffnungen: O.map(o => ({ art: o.art, c: o.c, b: o.b, y0: o.y0, y1: o.y1, i: o.i, r: o.r }))   /* i, r: Wand und Rolle für H1b (Fenster als Öffnungen) */, treppen: treppenPoly.map(poly => ({ poly })),
         waende: stuecke.filter(q => !q.gel).map(q => ({ a: q.A.map(r3), b: q.B.map(r3), y0: r3(Y[q.g]), y1: r3(Y[q.g] + hoeheG(q.g)) })),
         gelaender: stuecke.filter(q => q.gel).map(q => ({ a: q.A.map(r3), b: q.B.map(r3), y: r3(Y[q.g]) })),
         laeufe: laeufe.map(q => ({ art: q.art, poly: [q.T.F.w(q.u0, q.v0), q.T.F.w(q.u1, q.v0), q.T.F.w(q.u1, q.v1), q.T.F.w(q.u0, q.v1)], y0: r3(q.y(q.v0 + 1e-6)), y1: r3(q.y(q.v1 - 1e-6)) })) };

@@ -6,7 +6,12 @@
 //  - Kollision: für erzeugte Körper fragt blockiert() den Erzeuger statt des massiven Körpers: innen frei(), am Rand durch() (Türen und Durchgänge, Fenster zu);
 //    im Auto bleibt der Körper massiv. Alle anderen Körper und Schichten wie vorher (der Eintrag des Körpers wird nur für diesen Aufruf ausgeblendet).
 //  - Boden: im Umriss eines erzeugten Körpers trägt der Boden des Erzeugers (Geschosse, Treppenläufe, Löcher).
-//  - Bild: Innenwände, Böden/Decken, Treppenläufe und Geländer als Grauraum-Kästen (eigener Puffer je Körper). Die Fassade bleibt außen zu (H1b).
+//  - Bild: Innenwände, Böden/Decken, Treppenläufe und Geländer als Grauraum-Kästen (eigener Puffer je Körper).
+//  - H1b (Auftrag 2026-12-09-1048-h1b): Fenster und Haustüren als echte Öffnungen. Beim Bau der Fassade merkt der Raster-Code (Haken MH-H H1b in welt3.py) je Feld die Lage im
+//    Bildpuffer des Motors (Achse v, Obergeschosse W.ogv). Für erzeugte Körper wird das Feld über jeder Öffnung des Erzeugers im Puffer ausgeblendet (48 Zahlen 0) und als Rahmen
+//    um die Öffnung neu gezeichnet (gleiches Bild, gleiche Bildkoordinaten, acht Stücke), dazu Glas (durchsichtig, Zustand ganz/kaputt), Laibung (4 Seiten, 0,2 m tief) mit
+//    Fensterbrett und eine innere Wandfläche mit denselben Löchern. Beim Vergessen kommt das Feld Byte für Byte zurück. Kollision bleibt: Fenster zu.
+//    ?hausfenster=0 aus; Gegenproben ohnerahmen, nichtzurueck, wand.
 // Gegenproben: ?hausinnen=tuerzu (Türen zu), ?hausinnen=bodenweg (Obergeschosse ohne Boden).
 (function () {
   'use strict';
@@ -41,12 +46,74 @@
   function kgEintrag(s) { const h = HI[s.nr]; if (!h || h.k === 0) return null; const i = Math.floor(s.p[0][0] / KZ), j = Math.floor(s.p[0][1] / KZ);
     for (let jj = Math.max(0, j - 1); jj <= Math.min(KH - 1, j + 1); jj++) for (let ii = Math.max(0, i - 1); ii <= Math.min(KW - 1, i + 1); ii++) for (const e of KG[jj * KW + ii]) if (e.p === h.p) return e; return null; }
   // ---------- Erzeugen und Vergessen ----------
+  // ---------- H1b: Fenster als Öffnungen (Felder des Fassadenpuffers) ----------
+  const FM = (() => { try { return new URLSearchParams(location.search).get('hausfenster'); } catch (e) { return null; } })();
+  const FEN = FM !== '0' && typeof kitG !== 'undefined' && typeof tex !== 'undefined';
+  const TIEFE = 0.2, Fz = { geschnitten: 0, ohneFeld: 0, fehler: 0 }; let FEN_AUS = false;
+  const P_GLAS = FEN ? prog(VS, `#version 300 es
+precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}out vec4 o;void main(){o=vec4(dunst(vc,vd),.3);}`) : null;
+  // Öffnungen des Erzeugers mit ihrem Feld: Achse über die Mitte c, Geschoss über die Höhe, Schlüssel und Lage im Puffer aus dem Raster-Code
+  function fensterListe(A) { if (!FEN) return []; const s = A.s, K = window.__raster.m[s.nr], out = []; if (!K) return out;
+    const Y = j => j === 0 ? s.z : s.z + s.eg + (j - 1) * s.og;
+    for (const o of A.g.oeffnungen) { if (o.art !== 'fenster' && !(o.art === 'tuer' && (o.r === 'T' || o.r === 'H'))) continue; let f = null;
+      for (const W of K.waende) { if (f) break; const ach = W.achsen.filter(a => a.r !== 'W'), m = ach.length, je = m ? W.og.length / m : 0;
+        for (let k = 0; k < m && !f; k++) { const a = ach[k]; if (Math.hypot(a.c[0] - o.c[0], a.c[1] - o.c[1]) > 0.01) continue; const ym = (o.y0 + o.y1) / 2; let j = 0; for (let jj = 1; jj < s.geschosse; jj++) if (ym >= Y(jj)) j = jj;
+          const key = j === 0 ? a.key : W.og[k * je + j - 1], v = j === 0 ? a.v : (W.ogv || [])[k * je + j - 1]; f = { key, v, j, wi: W.i }; } }
+      if (!f || !(f.v >= 0) || !kitG[f.key]) { Fz.ohneFeld++; continue; }
+      const w = wand(s.nr, o.i !== undefined ? o.i : f.wi); out.push(Object.assign({ o, w, glas: o.art === 'fenster' ? 1 : 0 }, f)); }
+    if (FM === 'wand') for (const W of K.waende) for (const a of W.achsen) if ((a.r === 'B' || a.r === 'E') && a.v >= 0 && kitG[a.key]) out.push({ o: null, key: a.key, v: a.v, j: 0, wi: W.i, nurWand: true });   /* Gegenprobe: auch Mauerstücke aus */
+    return out; }
+  const NULL48 = new Float32Array(48);
+  function fensterAn(A) { if (!FEN || !A.fo || !A.fo.length) return; const st = {};
+    for (const F of A.fo) { const B = kitG[F.key]; if (!F.orig) { F.orig = new Float32Array(48); gl.bindBuffer(gl.ARRAY_BUFFER, B.b); gl.getBufferSubData(gl.ARRAY_BUFFER, F.v * 32, F.orig); }
+      if (F.orig.every(q => q === 0)) { Fz.fehler++; continue; }   /* schon ausgeblendet (doppelt gemerkt) – nicht noch einmal */
+      gl.bindBuffer(gl.ARRAY_BUFFER, B.b); gl.bufferSubData(gl.ARRAY_BUFFER, F.v * 32, NULL48); F.aus = true; Fz.geschnitten++; if (!F.nurWand) (st[F.key] || (st[F.key] = [])).push(F); }
+    if (!A.stuecke) baueRahmen(A, st); }
+  function fensterZurueck(A) { if (!A.fo) return; for (const F of A.fo) { if (!F.aus) continue; F.aus = false; Fz.geschnitten--; if (FM === 'nichtzurueck') continue;
+      gl.bindBuffer(gl.ARRAY_BUFFER, kitG[F.key].b); gl.bufferSubData(gl.ARRAY_BUFFER, F.v * 32, F.orig); } }
+  // Feld als Viereck: Ecken 0 (unten links), 1 (unten rechts), 2 (oben rechts), 5 (oben links); Punkt (s, t) bilinear, Lage und Bildkoordinaten
+  const ecke = (f, k) => [f[k * 8], f[k * 8 + 1], f[k * 8 + 2], f[k * 8 + 3], f[k * 8 + 4]];
+  function bil(F, s, t) { const f = F.orig, a = ecke(f, 0), b = ecke(f, 1), c = ecke(f, 2), d = ecke(f, 5), o = []; for (let i = 0; i < 5; i++) o.push((1 - s) * (1 - t) * a[i] + s * (1 - t) * b[i] + s * t * c[i] + (1 - s) * t * d[i]); return o; }
+  function lochST(F) { const f = F.orig, a = ecke(f, 0), b = ecke(f, 1), d = ecke(f, 5), dx = b[0] - a[0], dz = b[2] - a[2], L = Math.hypot(dx, dz) || 1, o = F.o;
+    const sc = ((o.c[0] - a[0]) * dx + (o.c[1] - a[2]) * dz) / (L * L), hb = o.b / 2 / L, H = (d[1] - a[1]) || 1, cl = v => Math.max(0, Math.min(1, v));
+    return [cl(sc - hb), cl(sc + hb), cl((o.y0 - a[1]) / H), cl((o.y1 - a[1]) / H)]; }
+  function baueRahmen(A, st) { A.stuecke = []; const G = [];
+    for (const key in st) { const V = [];
+      for (const F of st[key]) { const [s0, s1, t0, t1] = lochST(F), S = [0, s0, s1, 1], T = [0, t0, t1, 1], c = [F.orig[5], F.orig[6], F.orig[7]];
+        for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { if (i === 1 && j === 1) continue; if (S[i + 1] - S[i] < 1e-4 || T[j + 1] - T[j] < 1e-4) continue;
+          const p = [bil(F, S[i], T[j]), bil(F, S[i + 1], T[j]), bil(F, S[i + 1], T[j + 1]), bil(F, S[i], T[j + 1])];
+          for (const k of [0, 1, 2, 0, 2, 3]) V.push(p[k][0], p[k][1], p[k][2], p[k][3], p[k][4], c[0], c[1], c[2]); }
+        if (F.glas !== undefined && F.o.art === 'fenster') G.push(F); }
+      if (V.length) A.stuecke.push({ key, buf: puffer(new Float32Array(V)) }); }
+    A.glasF = G; baueGlas(A); }
+  function baueGlas(A) { if (A.glasB) { gl.deleteBuffer(A.glasB.b); gl.deleteVertexArray(A.glasB.vao); A.glasB = null; } const V = [], c = [.5, .58, .62];
+    for (const F of A.glasF || []) { if (!F.glas) continue; const o = F.o, w = F.w, e = 0.06, bx = o.c[0] - w.n[0] * e, bz = o.c[1] - w.n[1] * e, h = o.b / 2;
+      const p = [[bx - w.d[0] * h, o.y0, bz - w.d[1] * h], [bx + w.d[0] * h, o.y0, bz + w.d[1] * h], [bx + w.d[0] * h, o.y1, bz + w.d[1] * h], [bx - w.d[0] * h, o.y1, bz - w.d[1] * h]];
+      for (const k of [0, 1, 2, 0, 2, 3]) V.push(p[k][0], p[k][1], p[k][2], 0, -100, c[0], c[1], c[2]); }
+    if (V.length) A.glasB = puffer(new Float32Array(V)); }
+  // Laibung (4 Seiten, Tiefe 0,2 m, unten das Fensterbrett 0,06 m weiter) und innere Wandfläche je Wand und Geschoss mit denselben Löchern – in den Grauraum-Puffer
+  function innenFassade(A, quad, f) { const s = A.s, P = s.p, fo = (A.fo || []).filter(F => F.o); let nl = 0, ni = 0;
+    for (const F of fo) { const o = F.o, w = F.w, h = o.b / 2, q = (u, y, t) => [o.c[0] + w.d[0] * u - w.n[0] * t, y, o.c[1] + w.d[1] * u - w.n[1] * t], fl = f.map(c => c * .9);
+      quad(q(-h, o.y0, 0), q(-h, o.y1, 0), q(-h, o.y1, TIEFE), q(-h, o.y0, TIEFE), fl); quad(q(h, o.y0, 0), q(h, o.y1, 0), q(h, o.y1, TIEFE), q(h, o.y0, TIEFE), fl);
+      quad(q(-h, o.y1, 0), q(h, o.y1, 0), q(h, o.y1, TIEFE), q(-h, o.y1, TIEFE), fl); quad(q(-h - .03, o.y0, -.03), q(h + .03, o.y0, -.03), q(h + .03, o.y0, TIEFE + .06), q(-h - .03, o.y0, TIEFE + .06), f.map(c => c * .8)); nl += 4; }
+    const ebenen = []; for (let j = 0; j < s.geschosse; j++) ebenen.push(j === 0 ? s.z : s.z + s.eg + (j - 1) * s.og); ebenen.push(s.z + s.hoehe);
+    for (let i = 0; i < P.length; i++) { const w = wand(s.nr, i), Aa = P[i], Bb = P[(i + 1) % P.length], L = Math.hypot(Bb[0] - Aa[0], Bb[1] - Aa[1]); if (L < 2 * TIEFE + 0.1) continue;
+      const pt = (u, y) => [Aa[0] + w.d[0] * u - w.n[0] * TIEFE, y, Aa[1] + w.d[1] * u - w.n[1] * TIEFE];
+      for (let j = 0; j + 1 < ebenen.length; j++) { const ya = ebenen[j], yb = ebenen[j + 1];
+        const L2 = fo.filter(F => F.o.y0 < yb - 0.01 && F.o.y1 > ya + 0.01).map(F => { const u = (F.o.c[0] - Aa[0]) * w.d[0] + (F.o.c[1] - Aa[1]) * w.d[1], dd = Math.abs((F.o.c[0] - Aa[0]) * w.n[0] + (F.o.c[1] - Aa[1]) * w.n[1]); return dd < 0.1 ? [u - F.o.b / 2, u + F.o.b / 2, F.o.y0, F.o.y1] : null; }).filter(Boolean).sort((a, b) => a[0] - b[0]);
+        let u = TIEFE; const flaeche = (u0, u1, y0, y1) => { if (u1 - u0 < 1e-3 || y1 - y0 < 1e-3) return; quad(pt(u0, y0), pt(u1, y0), pt(u1, y1), pt(u0, y1), f); ni++; };
+        for (const [a, b, y0, y1] of L2) { flaeche(u, Math.min(a, L - TIEFE), ya, yb); flaeche(Math.max(a, TIEFE), Math.min(b, L - TIEFE), ya, Math.max(ya, y0)); flaeche(Math.max(a, TIEFE), Math.min(b, L - TIEFE), Math.min(yb, y1), yb); u = Math.max(u, b); }
+        flaeche(u, L - TIEFE, ya, yb); } }
+    A.laibung = nl; A.innenflaechen = ni; }
   const AKTIV = new Map(), Z = { n: 0, summe: 0, max: 0, jeBildMax: 0, maxNr: null, mittel: 0, ohneKG: 0 }; let bildNr = 0, liste = [], zuletzt = -999, LP = [1e9, 1e9];
   function erzeuge(nr) { const t0 = performance.now(), g = gen.haus(nr), s = SI[nr], A = { nr, s, g, kg: kgEintrag(s), buf: null }; if (!A.kg) Z.ohneKG++;
-    try { baue(A); } catch (e) { A.buf = { n: 0 }; console.error('hausinnen baue', e); } const dt = performance.now() - t0;   /* Zeit mit Bild-Puffer (Befund 24) */
+    try { A.fo = fensterListe(A); } catch (e) { A.fo = []; console.error('hausfenster liste', e); }
+    try { baue(A); } catch (e) { A.buf = { n: 0 }; console.error('hausinnen baue', e); }
+    try { if (!FEN_AUS) fensterAn(A); } catch (e) { console.error('hausfenster an', e); } const dt = performance.now() - t0;   /* Zeit mit Bild-Puffer (Befund 24) */
     Z.n++; Z.summe += dt; Z.mittel = +(Z.summe / Z.n).toFixed(2); if (dt > Z.max) { Z.max = +dt.toFixed(1); Z.maxNr = nr; }
     AKTIV.set(nr, A); }
-  function vergiss(nr) { const A = AKTIV.get(nr); if (!A) return; if (A.buf) { gl.deleteBuffer(A.buf.b); gl.deleteVertexArray(A.buf.vao); } AKTIV.delete(nr); gen.vergiss(nr); }
+  function vergiss(nr) { const A = AKTIV.get(nr); if (!A) return; if (A.buf) { gl.deleteBuffer(A.buf.b); gl.deleteVertexArray(A.buf.vao); }
+    try { fensterZurueck(A); } catch (e) { console.error('hausfenster zurück', e); } for (const S2 of A.stuecke || []) { gl.deleteBuffer(S2.buf.b); gl.deleteVertexArray(S2.buf.vao); } if (A.glasB) { gl.deleteBuffer(A.glasB.b); gl.deleteVertexArray(A.glasB.vao); } AKTIV.delete(nr); gen.vergiss(nr); }
   const bbAbst = (s, x, z) => Math.hypot(Math.max(s.bb[0] - x, 0, x - s.bb[2]), Math.max(s.bb[1] - z, 0, z - s.bb[3]));
   function pflege() { bildNr++; const x = sp.x, z = sp.z; let n = 0;
     for (const nr of [...AKTIV.keys()]) if (bbAbst(SI[nr], x, z) > R_AB) vergiss(nr);
@@ -100,13 +167,23 @@
       const y = r.geschoss === 0 ? r.y + 0.01 : r.y, f = r.geschoss === 0 ? FARBE.boden : FARBE.decke, P = r.poly;
       for (let i = 1; i + 1 < P.length; i++) tri([P[0][0], y, P[0][1]], [P[i][0], y, P[i][1]], [P[i + 1][0], y, P[i + 1][1]], f); }
     for (const L of g.laeufe) { const P = L.poly; quad([P[0][0], L.y0, P[0][1]], [P[1][0], L.y0, P[1][1]], [P[2][0], L.y1, P[2][1]], [P[3][0], L.y1, P[3][1]], FARBE.treppe); }
+    if (FEN) innenFassade(A, quad, FARBE.wand);
     A.buf = V.length ? puffer(new Float32Array(V)) : { n: 0 }; A.dreiecke = V.length / 24; void s; }
   let BILD = { dreiecke: 0, haeuser: 0 };
   let ORT_KARO = null;
-  window.__hiZeichne = function (setz, kr) { let n = 0, hz = 0; const je = {}; if (!AKTIV.size || kam.modus === 0 || kam.modus === 4) { BILD = { dreiecke: 0, haeuser: 0, je }; return 0; }   /* von oben und isometrisch deckt das Dach (Befund 27) */
+  let ORT_KM = null, ORT_KS = null, ORT_KT = null;
+  function zeichneRahmen(setz) { if (!FEN || FEN_AUS || FM === 'ohnerahmen') return 0; let n = 0; setz(P_KIT); if (!ORT_KM) { ORT_KM = gl.getUniformLocation(P_KIT, 'modus'); ORT_KS = gl.getUniformLocation(P_KIT, 'skala'); ORT_KT = gl.getUniformLocation(P_KIT, 'T'); }
+    gl.uniform1i(ORT_KT, 0); gl.activeTexture(gl.TEXTURE0);
+    for (const A of AKTIV.values()) for (const S2 of A.stuecke || []) { gl.uniform1f(ORT_KM, S2.key[0] === 'f' ? 1 : 0); gl.uniform1f(ORT_KS, KSKALA[S2.key] || 6); gl.bindTexture(gl.TEXTURE_2D, tex['k_' + S2.key]); gl.bindVertexArray(S2.buf.vao); gl.drawArrays(gl.TRIANGLES, 0, S2.buf.n); n++; }
+    return n; }
+  function zeichneGlas(setz) { if (!FEN || FEN_AUS) return 0; let n = 0; setz(P_GLAS); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+    try { for (const A of AKTIV.values()) if (A.glasB) { gl.bindVertexArray(A.glasB.vao); gl.drawArrays(gl.TRIANGLES, 0, A.glasB.n); n++; } } finally { gl.depthMask(true); gl.disable(gl.BLEND); } return n; }
+  window.__hiZeichne = function (setz, kr) { let n = 0, hz = 0; const je = {}; if (!AKTIV.size) { BILD = { dreiecke: 0, haeuser: 0, je }; return 0; }
+    const rr = zeichneRahmen(setz);   /* H1b: der Rahmen um jede Öffnung muss in jeder Sicht gezeichnet werden, sonst fehlt das ganze Feld */
+    if (kam.modus === 0) { BILD = { dreiecke: 0, haeuser: 0, je }; return rr; }   /* von oben deckt das Dach (Befund 27); isometrisch sieht man seit H1b durch die Fenster hinein */
     setz(P_FARBE); if (kr) kr(P_FARBE); if (!ORT_KARO) ORT_KARO = gl.getUniformLocation(P_FARBE, 'karo'); gl.uniform1f(ORT_KARO, 0);
     for (const A of AKTIV.values()) { if (!A.buf) baue(A); if (!A.buf.n) continue; gl.bindVertexArray(A.buf.vao); gl.drawArrays(gl.TRIANGLES, 0, A.buf.n); n += A.buf.n / 3; je[A.nr] = A.buf.n / 3; hz++; }
-    BILD = { dreiecke: n, haeuser: hz, je }; return hz; };
+    const gg = zeichneGlas(setz); BILD = { dreiecke: n, haeuser: hz, je }; return hz + rr + gg; };
   zeichneH = function (dt) { try { pflege(); } catch (e) { console.error('hausinnen', e); } IMBILD++; try { return _zeichne(dt); } finally { IMBILD--; } };
   // ---------- Kamera im Haus der Figur: die ganze Strecke Kopf–Kamera im Umriss und frei (wie kameraK in innen.js), unter der Decke des Geschosses ----------
   const _kamK = window.__innenKamK, _kamY = window.__innenKamY; let AUGE = null, KAMK = null;
@@ -122,7 +199,14 @@
       if (AKTIV.has(s.nr)) { if (!gen.strahl(s.nr, a, c)) return false; continue; }
       const n = 20; for (let i = 0; i <= n; i++) { const t = i / n, x = a[0] + (c[0] - a[0]) * t, z = a[2] + (c[2] - a[2]) * t, y = a[1] + (c[1] - a[1]) * t; if (y >= s.z && y <= s.z + s.hoehe && imPolyH(x, z, s.p)) return false; } }
     return true; }
+  function fensterAPI() { return {
+    stat: () => ({ geschnitten: Fz.geschnitten, ohneFeld: Fz.ohneFeld, fehler: Fz.fehler, aus: FEN_AUS, modus: FM }),
+    haus: nr => { const A = AKTIV.get(nr); if (!A) return null; const fo = (A.fo || []).filter(F => F.o); return { oeffnungen: fo.filter(F => F.aus).length, glas: fo.filter(F => F.o.art === 'fenster').map(F => F.glas), laibung: A.laibung || 0, innenflaechen: A.innenflaechen || 0 }; },
+    zerbrich: (nr, pt) => { const A = AKTIV.get(nr); if (!A) return false; let best = null, bd = 1.0; for (const F of A.glasF || []) { if (!F.glas) continue; const o = F.o, y = Math.max(o.y0, Math.min(o.y1, pt[1])), d = Math.hypot(o.c[0] - pt[0], o.c[1] - pt[2], y - pt[1]) - o.b / 2; if (d < bd) { bd = d; best = F; } }
+      if (!best) return false; best.glas = 0; baueGlas(A); return true; },
+    aus: () => { if (FEN_AUS) return; for (const A of AKTIV.values()) fensterZurueck(A); FEN_AUS = true; },
+    an: () => { if (!FEN_AUS) return; FEN_AUS = false; for (const A of AKTIV.values()) fensterAn(A); } }; }
   API = ({ an: true, modus: MODUS, gen, soll: nr => SI[nr] || null, erzeugt: nr => AKTIV.has(nr), aktiv: () => [...AKTIV.keys()], zeit: Z, wand, innenPunkt,
-    drin: (nr, x, z) => !!SI[nr] && imPolyH(x, z, SI[nr].p), randAbst: (nr, x, z) => randAbst(SI[nr].p, x, z), bild: () => BILD, strahl, umkreis: [R_AN, R_AB], kamera: () => ({ auge: AUGE, k: KAMK }), hausDerFigur: () => { const H = hausDerFigur(); return H ? H.nr : null; } });
+    drin: (nr, x, z) => !!SI[nr] && imPolyH(x, z, SI[nr].p), fenster: FEN ? fensterAPI() : null, randAbst: (nr, x, z) => randAbst(SI[nr].p, x, z), bild: () => BILD, strahl, umkreis: [R_AN, R_AB], kamera: () => ({ auge: AUGE, k: KAMK }), hausDerFigur: () => { const H = hausDerFigur(); return H ? H.nr : null; } });
   }
 })();
