@@ -1,0 +1,9 @@
+Ausgangswert (2026-12-09T01:31:12.958Z): src/k3/aktionen.js fehlt
+  ✗ A1 Liste vollständig – Kern fehlt
+  ✗ A2 Jede Handlung wirkt – Kern fehlt
+  ✗ A3 Ereignis kommt an – Kern fehlt
+  ✗ A4 Angebot = Kern – Kern fehlt
+  ✗ A5 Keine Knöpfe – Kern fehlt
+  ✗ A6 Geld nur über Kerne – Kern fehlt
+  ✗ A7 Gleichlauf – Kern fehlt
+ERGEBNIS: 0 von 7 Prüfungen – Kern fehlt
