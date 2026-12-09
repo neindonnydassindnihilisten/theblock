@@ -40138,7 +40138,7 @@
     {
      "nr": 1,
      "text": "Prüfung zuerst: Node-Prüfung des Karten-Kerns (Ausgangswert ohne Kern) mit Gegenproben; Welttest Karte mit Ausgangswert auf der Hauptfassung vor U3a",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
@@ -40151,7 +40151,7 @@
        "art": "datei",
        "datei": "art/karte3/karte-gegenproben.txt",
        "enthaelt": [
-        "wie erwartet"
+        "GEGENPROBEN: 17 von 17 wie erwartet"
        ]
       },
       {
@@ -40160,25 +40160,33 @@
        "enthaelt": [
         "ERGEBNIS: "
        ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/karte-welt-gegenproben.txt",
+       "enthaelt": [
+        "WELT-GEGENPROBEN: 7 von 7 wie erwartet"
+       ]
       }
      ]
     },
     {
      "nr": 2,
      "text": "Kern src/k3/karte.js und Haken in der Hauptfassung (MH_M=1): Emailleschilder, Hinweis mit Erklärung, Position blinkt, feste Beschriftung, Filter, Ping nur Karte und Minikarte; Node- und Welttest grün, Ladetest grün, Sprungpunkt „Test: Karte – …“",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
        "datei": "art/karte3/karte-lauf.txt",
        "enthaelt": [
-        "Prüfungen grün"
+        "ERGEBNIS: 8 von 8 Prüfungen grün"
        ]
       },
       {
        "art": "datei",
        "datei": "art/karte3/karte-welt.txt",
        "enthaelt": [
+        "ERGEBNIS: 8 von 8 Prüfungen grün",
         "EXIT 0"
        ]
       },
@@ -40201,13 +40209,20 @@
     {
      "nr": 3,
      "text": "Zweiter Prüfer, Befunde behoben",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
        "datei": "docs/plan/bauzettel-karte-mh.md",
        "enthaelt": [
-        "## Zweiter Prüfer"
+        "## Zweiter Prüfer (09.12., 13:4x): 14 Befunde"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/lehren-m.md",
+       "enthaelt": [
+        "LM29"
        ]
       }
      ]
@@ -40250,7 +40265,8 @@
     "f4": "test/k3-karte.cjs (Ausgangswert ohne Kern) und test/k3-karte-welt.cjs (Ausgangswert auf der Hauptfassung 1f8e694f540e) vor dem Kern; Gegenproben.",
     "f5": "Bilder karte-welt-*.jpg des Welttests (Stadtplan mit Schildern und Ping, Minikarte mit Ping); Projektinhaber an „Test: Karte – Stadtplan und Ping“ in der Abendfassung.",
     "f6": "Kein Inventar/Telefon/Statistik (U3b/U3c), keine Bilder, keine Namen; Motor, fahren.js, Karte, Routensuche unverändert."
-   }
+   },
+   "pruefer": "Zweiter Prüfer 09.12., 13:4x: 14 Befunde (Bauzettel), behoben; offen: Filter auf der Minikarte nicht eigens gemessen, 3D-Szene für „Ping nicht in der Welt“ nicht gemessen, Linksklick im Kampfgelände (alt, 03.12.)."
   },
   {
    "id": "2026-12-09-1348-h1d",
@@ -40281,6 +40297,37 @@
      "status": "offen"
     }
    ]
+  },
+  {
+   "id": "2026-12-09-1346-zusammenfuehren",
+   "zeit": "2026-12-09 13:46",
+   "eingetragen": "09.12.2026, 13:48",
+   "wortlaut": "Projektinhaber, 09.12.2026, 13:46: „weiter und bitte mal eine zusammenfassung was passiert ist und was mein kolleg neu gemachtr hat (schau auf github) er hat auch weitergearbeitet und wir sollten jetzt alles vorbereiten um die versionen zusammenzuführen. kann sein, dass er auch schon sachen von github übernommen hat (minimap). geh das mit mir durch.“ — Auswahl 13:5x: Hauptzweig „Seiner (Vorschlag)“; Zeitpunkt „Jetzt sofort“; Spieldatei „Seine Raster-Stadt (Vorschlag)“; Wünsche „Hier weiter bauen“.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Offene Lieferung abschließen (Abnahme, Commit)."
+    },
+    {
+     "nr": 2,
+     "text": "Zusammenfassung: was seit dem 03.12. hier passiert ist."
+    },
+    {
+     "nr": 3,
+     "text": "Auf GitHub nachsehen, was der Kollege neu gemacht hat (auch ob er schon Teile von hier übernommen hat, z. B. Minimap)."
+    },
+    {
+     "nr": 4,
+     "text": "Zusammenführen vorbereiten und mit dem Projektinhaber durchgehen (Fragen, kein Zusammenführen ohne Okay)."
+    }
+   ],
+   "status": "in Arbeit",
+   "deutung": "Erst lesen und vergleichen, nichts zusammenführen; Plan mit Rückfragen.",
+   "okay": {
+    "wortlaut": "Seiner (Vorschlag)",
+    "zeit": "09.12.2026, 13:5x (Zusammenführen in claude/project-thread-u7fbq2, jetzt; Raster-Stadt Hauptfassung)"
+   },
+   "system": "spielstand"
   }
  ]
 }

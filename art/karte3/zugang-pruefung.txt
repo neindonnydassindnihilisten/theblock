@@ -1,0 +1,12 @@
+Böden, Himmel, Zugänge – Prüfung (Auftrag 2026-12-03-2135-boden-zugaenge), 04.12.2026
+Datei: dist/der-block-spiel.html (SPIEL_BILDER=stadt, SPIEL_BODEN=stadt), 32 208 708 Byte (vorher 29 063 070); Hauptspieldatei sha1 c2f47f8405d7 unverändert
+test/k3-zugang-welt.cjs:
+  C1 Flächen mit Bild: 9657, ohne: 0 · Rasen von oben Streuung 19,1 – C1 ok
+  C2 Himmel oben Tag 65/120/181 · Nacht 16/19/34 – C2 ok
+  C3 Läden mit Tür 444, Marke vor dem Kiosk sichtbar, 150 m weg nicht – C3 ok
+  C4 Ladentüren 444, Türbilder 444 – C4 ok
+  C5 Taste O an 20 von 20 Türen: richtige Drinnen-Ansicht, Einträge wie Menü L, Esc schließt; 40 m weg „kein Eingang“ – C5 ok
+  Gegenprobe (C1 muss rot sein, SPIEL_BODEN_GEGENPROBE=flach): ok, rot
+k3-bilder-welt: B2–B5 ok; B1 rot nur für Speicher (ein Bild, zweites per fal erzeugt, Original noch nicht geladen)
+k3-spielfassung-welt SF0–SF8 ok (SF5 wartet jetzt auf wi.hier, F85) · k3-spiel-ui-welt UI0–UI7 ok · k3-aussteigen-welt A0–A4 ok · karte3-lade LADETEST: ok
+Probe: art/karte3/boden-probe.jpg (13 Stellen), art/karte3/zugang-probe.jpg; zweiter Prüfer: auftraege.json, Feld pruefer_vorab
