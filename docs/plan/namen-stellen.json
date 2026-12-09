@@ -1,0 +1,37 @@
+{
+ "hinweis": "Stellen mit Platzhaltern für Namen, Sprüche, Slang (strang-lauf.md Punkt 8). Je Eintrag: datei, wo, art, anzahl.",
+ "stellen": [
+  {
+   "datei": "tools/karte3/aktionen_schicht.js",
+   "wo": "gruppe(): Gruppennamen im Menü L",
+   "art": "Bedienung (Platzhalter in eckigen Klammern)",
+   "anzahl": 4,
+   "strang": "M",
+   "paket": "M1c"
+  },
+  {
+   "datei": "tools/karte3/aktionen_schicht.js",
+   "wo": "VAR: Variantentexte (Sorten, Waffen, Modelle, Ziele als Kennung in eckigen Klammern)",
+   "art": "Ware/Waffen/Orte (Kennungen der Kerne)",
+   "anzahl": 1,
+   "strang": "M",
+   "paket": "M1c"
+  },
+  {
+   "datei": "tools/karte3/aktionen_schicht.js",
+   "wo": "tue(): Meldung „<Handlung>: ok / [grund]“",
+   "art": "Meldung (Platzhalter, Gründe als Kennung des Kerns)",
+   "anzahl": 1,
+   "strang": "M",
+   "paket": "M1c"
+  },
+  {
+   "datei": "tools/karte3/welt3.py",
+   "wo": "MH-M M1c: soll/fehlt der Sprungpunkte „Test: Aktion – …“",
+   "art": "Entwickler-Text",
+   "anzahl": 6,
+   "strang": "M",
+   "paket": "M1c"
+  }
+ ]
+}

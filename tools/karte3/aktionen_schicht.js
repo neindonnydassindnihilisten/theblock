@@ -29,28 +29,40 @@
   const A = new window.K3.Aktionen3.Aktionen({ T, daten: typeof D !== 'undefined' ? D : {} });
   if (GEGEN === 'ort') A.sp = () => ({ x: W.spieler.x + 30, y: W.spieler.y });
   const LAGE = { fahrt_taxi: 1, fahrt_bus: 1, fahrt_tram: 1, drin: 1, gewahrsam: 1, taxi: 1 };
-  const rang = x => (x.wo in LAGE ? 0 : x.wo === 'ueberall' ? 2 : 1);
-  const GRUPPE = ['Aktion · Lage', 'Aktion · hier', 'Aktion · überall'];
+  const rang = x => (x.wo in LAGE ? 0 : x.wo === 'ueberall' ? 2 : 1);   // wie angebote() im Kern
+  // Gruppen nach Bauzettel 9 (Lage, Hier, Person, Überall); Namen sind Platzhalter (namen-stellen.json)
+  const gruppe = q => (q.rang === 0 ? 'Aktion · [Unterwegs/Lage]' : q.rang === 2 ? 'Aktion · [Überall]' : q.wo === 'person' ? 'Aktion · [Person]' : 'Aktion · [Hier]');
 
   // ---------- Varianten für Handlungen mit Argument (Auswahl aus den Daten der Kerne; Beträge wie die Probe-Knöpfe) ----------
   const dm = pf => (pf / 100).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' DM';
-  const BETRAG = [1000, 5000, 10000].map(pf => ({ t: dm(pf), arg: pf }));
+  // Beträge wie die Probe-Knöpfe (zweiter Prüfer M1c, Befund 2): abheben 50/100/500 DM (geld_probe.js), Einzahlen/Versteck „alles“ (Bargeld bzw. Inhalt), Fach 100 DM und „leeren“
+  // (immobilien-Probe), Betrieb einlegen 1 000 DM (betriebe_probe.js)
+  const B = (...dm_) => dm_.map(d => ({ t: d + ' DM', arg: d * 100 }));
+  const barAlles = () => { const s = T.G && T.G.stand('sp:bar'); return s ? s.s + s.w : 0; };
+  const topfAlles = id => { try { const s = T.G.stand(id); return s ? s.s + s.w : 0; } catch (e) { return 0; } };
   const keys = o => (o ? Object.keys(o) : []);
   const sorten = () => keys(T.Wa && T.Wa.R && T.Wa.R.sorten);
+  // Gebote in Schritten des Kerns (flohmarkt.js R.schritt_pf, wie gebot() der Probe; zweiter Prüfer Befund 1)
+  const gebot = x => { const q = (T.Fm && T.Fm.R && T.Fm.R.schritt_pf) || 50; if (GEGEN === 'feilschen') return Math.round(x); return Math.max(q, Math.round(x / q) * q); };
   const ziel = h => { const x = A.je.get(h), Z = x ? A.ziele(x) : []; return Z.length ? Z[0].id : null; };
   const VAR = {
     taxi_ziel: () => (T.TX ? T.TX.ziele().map(z => ({ t: '[' + z.name + ']', arg: z.id })) : []),
     bus_vorspulen: () => (T.MB ? T.MB.ziele().map(z => ({ t: 'bis ' + z, arg: z })) : []),
     tram_vorspulen: () => (T.MT ? T.MT.ziele().map(z => ({ t: 'bis ' + z, arg: z })) : []),
-    abheben: () => BETRAG, einzahlen: () => BETRAG, ins_versteck: () => BETRAG, aus_versteck: () => BETRAG, waschen: () => BETRAG, fach_einlegen: () => BETRAG, fach_heraus: () => BETRAG,
+    abheben: () => B(50, 100, 500),
+    einzahlen: () => [{ t: 'alles (' + dm(barAlles()) + ')', arg: barAlles() }],
+    ins_versteck: () => [{ t: 'alles', arg: null }], aus_versteck: () => [{ t: 'alles', arg: null }],   // geld.js: Betrag null = alles
+    waschen: () => B(1000),
+    fach_einlegen: () => B(100),
+    fach_heraus: () => { const w = ziel('fach_heraus'); return w != null && T.Im ? [{ t: 'leeren', arg: topfAlles(T.Im.fach(w)) }] : []; },
     bestechen: () => [20, 50, 100].map(d => ({ t: d + ' DM', arg: d })),          // in DM wie npc2.bestechen (Probe-Knöpfe 20/50/100)
     hehler_kaufen: () => sorten().map(s => ({ t: '10 × [' + s + ']', arg: { sorte: s, n: 10 } })),
     ticken: () => sorten().map(s => ({ t: '[' + s + ']', arg: s })),
     labor_einrichten: () => sorten().map(s => ({ t: '[' + s + ']', arg: s })),
     ware_nehmen: () => sorten().map(s => ({ t: '[' + s + ']', arg: s })),
     floh_kaufen: () => { const s = ziel('floh_kaufen'); return s != null && T.Fm ? T.Fm.angebot(s).map(v => ({ t: '[' + v.art + '] ' + dm(v.preis_pf), arg: v.i })) : []; },
-    floh_feilschen: () => { const s = ziel('floh_feilschen'); return s != null && T.Fm ? T.Fm.angebot(s).map(v => ({ t: '[' + v.art + '] für ' + dm(Math.round(v.preis_pf * 0.75)), arg: { i: v.i, pf: Math.round(v.preis_pf * 0.75) } })) : []; },
-    floh_stand_auf: () => [0.3, 0.5, 1].map(f => ({ t: 'Preise ×' + String(f).replace('.', ','), arg: f })),
+    floh_feilschen: () => { const s = ziel('floh_feilschen'); return s != null && T.Fm ? T.Fm.angebot(s).map(v => ({ t: '[' + v.art + '] für ' + dm(gebot(v.preis_pf * 0.75)), arg: { i: v.i, pf: gebot(v.preis_pf * 0.75) } })) : []; },
+    floh_stand_auf: () => [0.5, 0.3].map(f => ({ t: 'Preise ×' + String(f).replace('.', ','), arg: f })),
     auto_kaufen: () => (T.AH ? T.AH.angebot.map(x => ({ t: '[' + x.name + '] ' + x.preis_dm + ' DM', arg: x.modell })) : []),
     auto_holen: () => (T.AH ? T.AH.besitz.map(e => ({ t: '[' + e.id + ']', arg: e.id })) : []),
     tunen: () => { const M = Object.values(window.K3).find(m => m && Array.isArray(m.ARTEN_TUNING)); return M ? M.ARTEN_TUNING.map(t => ({ t: '[' + t + ']', arg: t })) : []; },
@@ -59,7 +71,7 @@
     munition_kaufen: () => keys(T.Sw && T.Sw.R.waffen).map(w => ({ t: '[' + w + ']', arg: w })),
     wurf_kaufen: () => keys(T.Wf && T.Wf.R.waffen).map(w => ({ t: '[' + w + '] ' + String(T.Wf.R.waffen[w].preis_dm).replace('.', ',') + ' DM', arg: w })),
     ausruestung: () => keys(T.I && T.I.DI).filter(d => T.I.DI[d].kaufbar !== false).map(d => ({ t: '[' + d + '] ' + T.I.DI[d].dm + ' DM', arg: d })),
-    ablegen: () => (T.I ? T.I.getragen.map(x => ({ t: '[' + x.d + ']', arg: x.d })) : []),
+    ablegen: () => (T.I ? [...T.I.getragen.map(x => ({ t: '[' + x.d + ']', arg: x.d })), ...(T.I.tasche ? [{ t: '[tasche]', arg: 'tasche' }] : [])] : []),
     holen: () => { const H = T.I && T.I.ablage_hier(); return H ? T.I.lager(H.id).map(x => ({ t: '[' + x.d + ']', arg: x.d })) : []; },
   };
   const varianten = h => { const f = VAR[h]; if (!f) return null; let V = []; try { V = f() || []; } catch (e) { V = []; }
@@ -72,8 +84,12 @@
       r.push({ h: x.id, text: x.text, ziel: x.wo === 'person' ? Z[0].id.nr : Z[0].id, d: Z[0].d, rang: rang(x), wo: x.wo }); }
     r.sort((p, q) => p.rang - q.rang || p.d - q.d || (p.h < q.h ? -1 : 1)); return r;
   }
+  const ORTLOS = new Set(['ueberall', 'fahrt_taxi', 'fahrt_bus', 'fahrt_tram', 'drin', 'gewahrsam', 'taxi', 'person']);
+  const menueOffen = () => { const M = document.getElementById('spielMenue'); return !!(M && M.style.display === 'block'); };
+  const flug = () => typeof kam !== 'undefined' && kam.modus === 3;
   const kampfAktiv = () => { const K = window.__kampf && window.__kampf(); return !!(K && K.aktiv); };
   const oberstes = () => { const L = alle(); return L.find(q => q.rang < 2) || null; };
+  const hierZahl = () => alle().filter(q => q.rang < 2).length;
   // feste Orte (für den Gleichlauf-Test): Handlung@Ort
   const BEWEGLICH = new Set(['person', 'boerse', 'fund', 'stand', 'flohplatz', 'unterschlupf', 'taxi', 'ueberall', 'fahrt_taxi', 'fahrt_bus', 'fahrt_tram', 'drin', 'gewahrsam']);
   const ortAngebote = () => alle().filter(q => !BEWEGLICH.has(q.wo)).map(q => q.h + '@' + q.ziel).sort();
@@ -81,10 +97,10 @@
   // ---------- Ausführen und melden (eine Meldung je Handlung, Bargeld-Änderung; Entscheidung 25.11.) ----------
   let letzte = null;
   const bar = () => { const s = T.G && T.G.stand('sp:bar'); return s ? s.s + s.w : 0; };
-  function tue(h, variante) {
+  function tue(h, variante, zielId) {
     const x = A.je.get(h); if (!x) return { ok: false, grund: 'unbekannt' };
     const g0 = bar(); let e;
-    try { e = A.tue(h, null, variante ? variante.arg : undefined); } catch (err) { e = { ok: false, grund: 'fehler: ' + err.message }; }
+    try { e = A.tue(h, zielId == null || ORTLOS.has(x.wo) ? null : zielId, variante ? variante.arg : undefined); } catch (err) { e = { ok: false, grund: 'fehler: ' + err.message }; }
     const g1 = bar(); letzte = { h, ok: e.ok, grund: e.grund || null };
     const t = x.text + (variante ? ' – ' + variante.t : '') + ': ' + (e.ok ? 'ok' : '[' + e.grund + ']') + (g1 !== g0 ? ' · Bargeld ' + (g1 > g0 ? '+' : '−') + dm(Math.abs(g1 - g0)) + ' → ' + dm(g1) : '');
     const S = window.__spiel && window.__spiel(); if (S && S.melde) S.melde(t, 3); else { HINW.dataset.meld = t; }
@@ -96,9 +112,9 @@
     if (GEGEN === 'menue') return null;
     const E = [];
     for (const q of alle()) {
-      const V = varianten(q.h), g = GRUPPE[q.rang];
-      if (V) { for (const v of V) E.push({ t: q.text + ' – ' + v.t, tue: () => { tue(q.h, v); }, gruppe: g }); }
-      else E.push({ t: q.text, tue: () => { tue(q.h); }, gruppe: g });
+      const V = varianten(q.h), g = gruppe(q), z = q.wo === 'person' ? null : q.ziel;   // am Ort, den das Menü zeigt (F82); Person: die nächste (Kern)
+      if (V) { for (const v of V) E.push({ t: q.text + ' – ' + v.t, tue: () => { tue(q.h, v, z); }, gruppe: g, ziel: z, wo: q.wo }); }
+      else E.push({ t: q.text, tue: () => { tue(q.h, null, z); }, gruppe: g, ziel: z, wo: q.wo });
     }
     return E;
   }
@@ -109,8 +125,9 @@
   HINW.style.cssText = 'position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:31;display:none;font-size:15px;pointer-events:none;white-space:nowrap';
   document.body.appendChild(HINW);
   function zeichne() {
-    const o = (GEGEN === 'hinweis' || (kampfAktiv() && GEGEN !== 'kampf')) ? null : oberstes();
-    const t = o ? '[E] ' + o.text : '';
+    const aus = GEGEN === 'hinweis' || (kampfAktiv() && GEGEN !== 'kampf') || menueOffen() || flug() || document.body.classList.contains('sp-drinnen');
+    const o = aus ? null : oberstes(), n = o ? hierZahl() : 0;
+    const t = o ? '[E] ' + o.text + (n > 1 ? ' (+' + (n - 1) + ', Auswahl)' : '') : '';
     if (HINW.textContent !== t) HINW.textContent = t;
     HINW.style.display = t ? 'block' : 'none';
   }
@@ -119,16 +136,17 @@
   // ---------- Taste E (Wahl W-M1-9, kippbar): nur abgefangen, wenn ein Angebot steht und nicht im Kampfgelände – sonst dreht E die Kamera wie bisher ----------
   addEventListener('keydown', e => {
     if (e.code !== 'KeyE' || (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName))) return;
-    const M = document.getElementById('spielMenue'); if (M && M.style.display === 'block') return;
-    if (kampfAktiv() && GEGEN !== 'kampf') return;
+    if (menueOffen() || flug()) return;   // Flugsicht: E heißt dort „steigen“ (Motor)
+    if (kampfAktiv() && GEGEN !== 'kampf') return;   // Kampfgelände: E gehört dem Greifen (die Kampfprobe fängt E dort schon vorher ab)
     const o = oberstes(); if (!o) return;
     e.preventDefault(); e.stopImmediatePropagation(); if (window.__taste) window.__taste.KeyE = 0;
     if (e.repeat || GEGEN === 'e') return;
-    const V = varianten(o.h);
-    if (V) { const S = window.__spiel && window.__spiel(); if (S && S.menueAuf) S.menueAuf(); return; }   // Auswahl nötig: Menü L
-    tue(o.h); zeichne();
+    // Wahl W-M1-9 (kippbar): E führt nur aus, wenn hier genau ein Angebot steht und es keine Auswahl braucht – sonst öffnet E das Menü L
+    // (kein teurer oder strafbarer Kauf auf einen Tastendruck; zweiter Prüfer M1c, Befund 17)
+    if ((hierZahl() > 1 && GEGEN !== 'direkt') || varianten(o.h)) { const S = window.__spiel && window.__spiel(); if (S && S.menueAuf) S.menueAuf(); zeichne(); return; }
+    tue(o.h, null, o.wo === 'person' ? null : o.ziel); zeichne();
   }, true);
 
   window.__aktionenEintraege = eintraege;
-  window.__aktionen = () => ({ T, A, alle, oberstes, ortAngebote, varianten, tue: (h, v) => tue(h, v), letzte: () => letzte, zeichne });
+  window.__aktionen = () => ({ T, A, alle, oberstes, hierZahl, ortAngebote, varianten, gebot, tue: (h, v, z) => tue(h, v, z), letzte: () => letzte, zeichne });
 })();

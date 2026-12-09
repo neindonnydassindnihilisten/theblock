@@ -2063,17 +2063,17 @@ if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
     _ki = [l for l in D.get('k3w', {}).get('laeden', []) if l.get('art') == 'kiosk' and l.get('tuer')]
     _k = _nah([(l['tuer'][0] + 1.5 * (l['tuer'][0] - l['x']) / max(1e-6, math.hypot(l['tuer'][0] - l['x'], l['tuer'][1] - l['y'])),
                 l['tuer'][1] + 1.5 * (l['tuer'][1] - l['y']) / max(1e-6, math.hypot(l['tuer'][0] - l['x'], l['tuer'][1] - l['y']))) for l in _ki])
-    if _k: _ma.append(('Kiosk', _k, 'kippen_kaufen', 'Vor dem Kiosk: unten in der Mitte steht „[E] …“ mit der obersten Handlung hier (heute „Betrieb kaufen“). E drücken: Meldung mit dem Ergebnis des Kerns und dem Bargeld. L öffnet das Menü mit allen Handlungen hier, u. a. Zigaretten kaufen.'))
+    if _k: _ma.append(('Kiosk', _k, 'kippen_kaufen', 'Vor dem Kiosk: unten in der Mitte steht „[E] … (+n, Auswahl)“ – hier gibt es mehrere Handlungen, darum öffnet E (wie L) das Menü. „Zigaretten kaufen“ wählen (W/S, Enter): Meldung mit dem Ergebnis des Kerns und dem Bargeld.'))
     _ga = _nah([tuple(q['tuer']) for q in D.get('k3g', {}).get('automaten', []) if q.get('tuer')])
-    if _ga: _ma.append(('Geldautomat', _ga, 'einzahlen', 'Am Geldautomaten: E öffnet das Menü (Betrag wählen) – Einzahlen oder Abheben 10/50/100 DM.'))
+    if _ga: _ma.append(('Geldautomat', _ga, 'einzahlen', 'Am Geldautomaten: E öffnet das Menü (Betrag wählen) – Abheben 50/100/500 DM; Einzahlen „alles“ nur, wo die Bank einen Schalter hat und er offen ist (sonst meldet der Kern den Grund).'))
     _te = _nah([(t[1] + 1.0, t[2]) for t in D.get('k3p', {}).get('telefone', [])])
-    if _te: _ma.append(('Telefonzelle', _te, 'taxi_rufen', 'An der Telefonzelle: Taxi rufen oder einen klingelnden Auftrag abnehmen (Menü L).'))
+    if _te: _ma.append(('Telefonzelle', _te, 'taxi_rufen', 'An der Telefonzelle: steht nur „Taxi rufen“ an, führt E es direkt aus; klingelt das Telefon, öffnet E das Menü.'))
     _bh = _nah([(h['sx'], h['sy']) for L_ in D.get('k3oe', {}).get('linien', []) for h in L_.get('halte', []) if h.get('automat') and 'sx' in h])
     if _bh: _ma.append(('Bushalt', _bh, 'bus_schein', 'Am Bushalt mit Automat: Fahrschein kaufen (E), Bus abwarten, im Menü L einsteigen.'))
     _wh = _nah([(h['x'], h['y']) for h in D.get('k3sw', {}).get('haendler', [])])
     if _wh: _ma.append(('Waffenhändler', _wh, 'waffe_kaufen', 'Beim Waffenhändler (offen ab 10 Uhr): L öffnet das Menü – „Waffe kaufen – [pistole] …“, Munition, Ausrüstung; danach im Menü „Waffe in die Hand nehmen“. Hat die oberste Handlung eine Auswahl, öffnet auch E das Menü.'))
     _im = _nah([(q['x'], q['y']) for q in D.get('k3lb', {}).get('essen', [])])
-    if _im: _ma.append(('Imbiss', _im, 'essen', 'Am Imbiss: E = Essen (heilt nur verletzt; sonst meldet der Kern den Grund).'))
+    if _im: _ma.append(('Imbiss', _im, 'essen', 'Am Imbiss: Essen (heilt nur verletzt; sonst meldet der Kern den Grund) – direkt mit E, wenn es das einzige Angebot ist, sonst über das Menü.'))
     for _i, (_n, _q, _h, _soll) in enumerate(_ma):
         D['orte'].insert(1 + _i, dict(n='Test: Aktion – ' + _n, x=round(_q[0], 1), z=round(_q[1], 1), blick=0.0, fest=1, neu=1, k='Neu zum Testen', handlung=_h,
             soll='Aktionsschicht (Paket M1c, Plan M1 „Aktionsschicht aus dem Gamedesign“): ' + _soll + ' Alle Handlungen kommen aus der Liste docs/plan/aktionen-liste.md, ob sie gehen, sagt der Kern (Grund in eckigen Klammern).',

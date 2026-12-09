@@ -18,7 +18,7 @@ const ROOT = path.join(__dirname, '..');
 const ARGV = process.argv.slice(2), datei = ARGV.find(a => !a.startsWith('--'));
 const GEGEN = (ARGV.find(a => a.startsWith('--gegenprobe=')) || '').split('=')[1] || '';
 const OHNE_NODE = ARGV.includes('--ohne-node');
-const ERWARTET = { hinweis: 'AW3', e: 'AW4', menue: 'AW5', teil: 'AW1', ort: 'AW2', kampf: 'AW6', variante: 'AW7' };
+const ERWARTET = { hinweis: 'AW3', e: 'AW4', menue: 'AW5', teil: 'AW1', ort: 'AW2', kampf: 'AW6', variante: 'AW7', feilschen: 'AW7', direkt: 'AW4' };
 if (!datei) { console.log('Aufruf: node k3-aktionen-welt.cjs <datei> [--gegenprobe=<art>] [--ohne-node]'); process.exit(2); }
 const PRUEF = ['AW0', 'AW1', 'AW2', 'AW3', 'AW4', 'AW5', 'AW6', 'AW7'];
 const E = {}, beleg = [];
@@ -73,11 +73,16 @@ const ortAngebote = A => { const r = []; for (const x of A.handlungen) { if (!x.
   const t1 = await p.evaluate(() => { const S = window.__aktionen(), T = S.T, kurz = x => (x.aufruf ? x.aufruf.split('.')[0] : '');
     const noetig = [...new Set(S.A.handlungen.filter(x => x.tue).map(kurz))].sort(), fehlt = noetig.filter(k => !T[k]);
     const teil = n => { const f = window['__' + n]; return typeof f === 'function' ? f() : null; };
-    const gleich = { G: T.G === teil('geld').g, Wi: T.Wi === teil('wirtschaft').w, Q: T.Q === teil('polizei2').Q, Sw: !T.Sw || T.Sw === teil('schuss').S, Ar: T.Ar === teil('ausbauA').a2.ar, L: T.L === teil('leben').L };
+    // eigene Tabelle: Kurzname → Objekt der Probe-Datei (nicht aus der Schicht abgeschrieben; Namen wie gesamt.js/gesamt_c.js)
+    const AA = teil('ausbauA') || {}, a = (n, f) => (AA[n] ? AA[n][f] : undefined), q = (n, f) => { const t = teil(n); return t ? t[f] : undefined; };
+    const SOLL = { G: q('geld', 'g'), Wi: q('wirtschaft', 'w'), Be: q('betriebe', 'b'), N2: q('npc2', 'n2'), Q: q('polizei2', 'Q'), O: q('oepnv', 'O'), MB: q('mitfahren', 'M'), TX: q('taxi', 'T'), S: q('strassenbahn', 'S'), MT: q('strassenbahn', 'M'),
+      Ar: a('a2', 'ar'), Kk: a('a3', 'kk'), Im: a('a5', 'im'), Wa: a('a6', 'wa'), La: a('a6b', 'la'), Fd: a('a8', 'fd'), Fm: a('a8b', 'fm'), Tf: a('a9', 'tf'), Su: a('a10', 'su'), Ra: a('a10b', 'ra'), Ku: a('a7a', 'ku'), Sp: a('a11', 'sp'),
+      AK: q('autoklau', 'AK'), SC: q('schaden', 'SC'), AH: q('autohaendler', 'AH'), RN: q('rennen', 'RN'), L: q('leben', 'L'), K: q('nahkampf', 'K'), Sw: q('schuss', 'S'), I: q('inventar', 'I'), Wf: q('wurf', 'X') };
+    const gleich = {}; for (const k of noetig) gleich[k] = k in SOLL ? (SOLL[k] !== undefined && T[k] === SOLL[k]) : 'ohne Soll';
     return { noetig, fehlt, gleich, sp: T.W === window.__k3().W }; });
   log('AW1 nötig ' + t1.noetig.length + ' Teile: ' + t1.noetig.join(' ') + ' · fehlt: ' + (t1.fehlt.join(' ') || '–') + ' · gleiche Objekte: ' + JSON.stringify(t1.gleich));
   ok('AW1', t1.fehlt.length === 0, 'fehlt in T: ' + t1.fehlt.join(' '));
-  ok('AW1', Object.values(t1.gleich).every(Boolean) && t1.sp, 'T benutzt nicht die Objekte der Seite: ' + JSON.stringify(t1.gleich));
+  ok('AW1', Object.values(t1.gleich).every(v => v === true) && t1.sp, 'T benutzt nicht die Objekte der Seite: ' + JSON.stringify(t1.gleich));
   // Sprungpunkte
   const SP = await p.evaluate(() => D.orte.map((o, i) => ({ i, n: o.n, x: o.x, z: o.z, h: o.handlung || null })).filter(o => o.n.startsWith('Test: Aktion – ')));
   log('Sprungpunkte „Test: Aktion – …“: ' + SP.length + ' (' + SP.map(o => o.n.slice(15) + ' → ' + o.h).join(', ') + ')');
@@ -85,9 +90,13 @@ const ortAngebote = A => { const r = []; for (const x of A.handlungen) { if (!x.
   await p.keyboard.press('Digit2'); await p.waitForTimeout(800);   // Sicht hinter der Figur (dort dreht E die Kamera)
   await p.evaluate(() => window.__geld().g.schoepfe('sp:bar', 300000, 's', 'entwickler'));   // Test: Geld für Käufe
   const hin = async i => { await p.evaluate(i => window.__sprung(i), i); await p.waitForTimeout(2500); };
-  const lage = () => p.evaluate(() => { const S = window.__aktionen(), W = S.T.W, top = S.oberstes(), el = document.getElementById('aktHinweis');
+  const lage = () => p.evaluate(() => { const S = window.__aktionen(), W = S.T.W, el = document.getElementById('aktHinweis');
+    // Soll aus dem Kern: erstes Angebot von A.angebote() mit Rang < 2; Zahl aller Angebote mit Rang < 2 über A.ziele (Lage 0, Ort/Person 1, überall 2 – Rang wie angebote())
+    const A = S.A, K = A.angebote().find(q => q.rang < 2), LG = { fahrt_taxi: 1, fahrt_bus: 1, fahrt_tram: 1, drin: 1, gewahrsam: 1, taxi: 1 };
+    const n = A.handlungen.filter(x => x.tue && x.wo !== 'ueberall' && A.ziele(x).length).length, top = K ? { h: K.h, text: K.text } : null;
+    const soll = top ? '[E] ' + top.text + (n > 1 ? ' (+' + (n - 1) + ', Auswahl)' : '') : '';
     const sichtbar = !!el && getComputedStyle(el).display !== 'none' && el.textContent.trim() !== '';
-    return { sp: { x: W.spieler.x, y: W.spieler.y }, fig: { x: __sp.x, z: __sp.z }, uhr: W.uhr.t, saat: W.saat, top: top ? { h: top.h, text: top.text } : null, hinweis: sichtbar ? el.textContent.trim() : '',
+    return { sp: { x: W.spieler.x, y: W.spieler.y }, fig: { x: __sp.x, z: __sp.z }, uhr: W.uhr.t, saat: W.saat, top, n, soll, hinweis: sichtbar ? el.textContent.trim() : '',
       orte: S.ortAngebote(), alle: S.A.angebote().map(a => a.h), z: S.A.z.ok + S.A.z.nein }; });
   const html = OHNE_NODE ? null : fs.readFileSync(datei, 'utf8');
   let NW = null;
@@ -97,7 +106,7 @@ const ortAngebote = A => { const r = []; for (const x of A.handlungen) { if (!x.
     log('  ' + o.n + ': Figur ' + L.fig.x.toFixed(1) + '/' + L.fig.z.toFixed(1) + ' (Sprungpunkt ' + d0.toFixed(2) + ' m, W.spieler ' + d.toFixed(2) + ' m) · oberstes ' + (L.top ? L.top.h : '–') + ' · Hinweis „' + L.hinweis + '“ · Ort-Angebote ' + L.orte.length);
     ok('AW2', d < 0.5, o.n + ': W.spieler ' + d.toFixed(2) + ' m neben der Figur');
     ok('AW2', !o.h || L.orte.some(q => q.startsWith(o.h + '@')) || L.alle.includes(o.h), o.n + ': Handlung ' + o.h + ' nicht angeboten (' + L.orte.join(' ') + ')');
-    ok('AW3', !!L.top && L.hinweis === '[E] ' + L.top.text, o.n + ': Hinweis „' + L.hinweis + '“ statt „[E] ' + (L.top && L.top.text) + '“');
+    ok('AW3', !!L.top && L.hinweis === L.soll, o.n + ': Hinweis „' + L.hinweis + '“ statt „' + L.soll + '“');
     if (!OHNE_NODE) {
       try {
         if (!NW) NW = nodeWelt(html, L.uhr, L.saat);
@@ -110,7 +119,7 @@ const ortAngebote = A => { const r = []; for (const x of A.handlungen) { if (!x.
   }
   // AW3/AW4 ohne Angebot: eine Stelle suchen, an der kein Ort-, Personen- oder Lage-Angebot steht (Sprungpunkte der Datei der Reihe nach)
   const leer = await p.evaluate(async () => { for (let i = 0; i < D.orte.length; i++) { const o = D.orte[i]; if (/Kampf/.test(o.n)) continue; window.__sprung(i); await new Promise(r => setTimeout(r, 400));
-    if (!window.__aktionen().oberstes()) return { i, n: o.n }; } return null; });
+    if (!window.__aktionen().A.angebote().some(q => q.rang < 2)) return { i, n: o.n }; } return null; });
   if (!leer) { ok('AW3', false, 'keine Stelle ohne Angebot gefunden'); ok('AW4', false, 'keine Stelle ohne Angebot gefunden'); }
   else {
     await hin(leer.i); const L = await lage();
@@ -122,53 +131,72 @@ const ortAngebote = A => { const r = []; for (const x of A.handlungen) { if (!x.
     ok('AW4', Math.abs(g1 - g0) > 0.01, 'ohne Angebot dreht E die Kamera nicht (abgefangen)');
     ok('AW4', z1 === L.z, 'ohne Angebot hat E etwas ausgeführt');
   }
-  // AW4 mit Angebot: am Sprungpunkt mit einer Handlung ohne Argument
-  const ohneArg = await p.evaluate(SP => { const S = window.__aktionen(); return SP.find(o => o.h && !S.varianten(o.h)) || null; }, SP);
-  if (!ohneArg) ok('AW4', false, 'kein Sprungpunkt mit Handlung ohne Argument');
+  const bar = () => p.evaluate(() => { const T = window.__geld().g.stand('sp:bar'); return T.s + T.w; });
+  const meld = () => p.evaluate(() => { const m = document.getElementById('spielMeldung'); return m && m.style.display === 'block' ? m.textContent : ''; });
+  const zaehler = () => p.evaluate(() => { const S = window.__aktionen(); return S.A.z.ok + S.A.z.nein; });
+  const menueAuf = () => p.evaluate(() => { const M = document.getElementById('spielMenue'); return !!M && M.style.display === 'block'; });
+  // AW4a: genau ein Angebot ohne Auswahl → E führt es aus (Sprungpunkt, an dem der Kern genau eins anbietet)
+  let eins = null;
+  for (const o of SP) { await hin(o.i); const L = await lage(); if (L.n === 1 && L.top && !(await p.evaluate(h => !!window.__aktionen().varianten(h), L.top.h))) { eins = { o, L }; break; } }
+  if (!eins) ok('AW4', false, 'kein Sprungpunkt mit genau einem Angebot ohne Auswahl');
   else {
-    await hin(ohneArg.i); const L = await lage();
-    const g0 = await p.evaluate(() => kam.gier); await p.keyboard.down('KeyE'); await p.waitForTimeout(900); await p.keyboard.up('KeyE'); await p.waitForTimeout(500);
-    const r = await p.evaluate(() => { const S = window.__aktionen(); return { gier: kam.gier, z: S.A.z.ok + S.A.z.nein, letzte: S.letzte(), meld: (document.getElementById('spielMeldung') || {}).textContent || '' }; });
-    log('  E bei ' + ohneArg.n + ': oberstes ' + (L.top && L.top.h) + ' · Zähler ' + L.z + ' → ' + r.z + ' · letzte ' + JSON.stringify(r.letzte) + ' · Kamera ' + g0.toFixed(3) + ' → ' + r.gier.toFixed(3) + ' · Meldung „' + r.meld + '“');
+    const { o, L } = eins, b0 = await bar(), g0 = await p.evaluate(() => kam.gier);
+    await p.keyboard.down('KeyE'); await p.waitForTimeout(900); await p.keyboard.up('KeyE'); await p.waitForTimeout(500);
+    const r = await p.evaluate(() => { const S = window.__aktionen(); return { gier: kam.gier, z: S.A.z.ok + S.A.z.nein, letzte: S.letzte() }; }), b1 = await bar(), m = await meld();
+    log('  E bei ' + o.n + ' (ein Angebot ' + L.top.h + '): Zähler ' + L.z + ' → ' + r.z + ' · letzte ' + JSON.stringify(r.letzte) + ' · Kamera ' + g0.toFixed(3) + ' → ' + r.gier.toFixed(3) + ' · Bargeld ' + b0 + ' → ' + b1 + ' · Meldung „' + m + '“');
     ok('AW4', r.z === L.z + 1, 'E: Zähler ' + L.z + ' → ' + r.z + ' (Soll +1)');
-    ok('AW4', !!(r.letzte && L.top && r.letzte.h === L.top.h), 'E führte ' + JSON.stringify(r.letzte) + ' aus statt ' + (L.top && L.top.h));
+    ok('AW4', !!(r.letzte && r.letzte.h === L.top.h), 'E führte ' + JSON.stringify(r.letzte) + ' aus statt ' + L.top.h);
     ok('AW4', Math.abs(r.gier - g0) < 1e-6, 'E dreht mit Angebot die Kamera (' + g0 + ' → ' + r.gier + ')');
-    ok('AW4', r.meld.length > 0, 'keine Meldung nach E');
+    ok('AW4', m.length > 0 && (b1 === b0 ? !/Bargeld/.test(m) : /Bargeld/.test(m)), 'Meldung passt nicht zum Bargeld (' + b0 + ' → ' + b1 + '): „' + m + '“');
   }
-  // AW5 Menü L
-  if (ohneArg) {
-    await hin(ohneArg.i); const L = await lage();
+  // AW4b: mehrere Angebote (Kiosk) → E öffnet das Menü und führt nichts aus (kein Kauf auf einen Tastendruck, Wahl W-M1-9)
+  const kiosk = SP.find(o => o.h === 'kippen_kaufen');
+  if (!kiosk) ok('AW4', false, 'kein Sprungpunkt Kiosk');
+  else {
+    await hin(kiosk.i); const L = await lage(); const b0 = await bar();
+    await p.keyboard.press('KeyE'); await p.waitForTimeout(700);
+    const auf = await menueAuf(), z1 = await zaehler(), b1 = await bar();
+    log('  E am Kiosk (' + L.n + ' Angebote): Menü offen ' + auf + ' · Zähler ' + L.z + ' → ' + z1 + ' · Bargeld ' + b0 + ' → ' + b1);
+    ok('AW4', L.n > 1 && auf && z1 === L.z && b1 === b0, 'E bei ' + L.n + ' Angeboten: Menü ' + auf + ', Zähler ' + L.z + ' → ' + z1 + ', Bargeld ' + b0 + ' → ' + b1);
+    await p.evaluate(() => { const S = window.__spiel(); if (S) S.menueZu(); });
+  }
+  // AW5 Menü L: Gruppen der Schicht, alle Angebote des Kerns, Auswahl mit S und Enter (zweiter Prüfer, Befund 16), Folge am Bargeld
+  if (kiosk) {
+    await hin(kiosk.i); const z0 = await zaehler(), b0 = await bar();
     await p.keyboard.press('KeyL'); await p.waitForTimeout(800);
-    const m = await p.evaluate(() => { const M = document.getElementById('spielMenue'); if (!M || M.style.display === 'none') return null;
-      return { gr: [...M.querySelectorAll('.gr')].map(e => e.textContent), e: [...M.querySelectorAll('.e')].map(e => ({ i: +e.dataset.i, t: e.textContent })) }; });
+    const eintr = () => p.evaluate(() => { const M = document.getElementById('spielMenue'); if (!M || M.style.display === 'none') return null;
+      return { gr: [...M.querySelectorAll('.gr')].map(e => e.textContent), e: [...M.querySelectorAll('.e')].map(e => ({ i: +e.dataset.i, t: e.textContent.replace(/^\d · /, ''), an: e.classList.contains('an') })) }; });
+    const m = await eintr();
     if (!m) ok('AW5', false, 'Menü L öffnet nicht');
     else {
       const fremd = m.gr.filter(g => !/^Aktion/.test(g) && g !== 'Spiel' && g !== 'Ziel setzen (nächster Ort)');
       log('  Menü L: Gruppen ' + m.gr.join(' | ') + ' · ' + m.e.length + ' Einträge');
       ok('AW5', !fremd.length, 'Gruppen außerhalb der Schicht: ' + fremd.join(' | '));
       const texte = await p.evaluate(() => window.__aktionen().A.angebote().map(a => a.text));
-      const fehlt = texte.filter(t => !m.e.some(e => e.t.includes(t)));
+      const fehlt = texte.filter(t => !m.e.some(e => e.t === t || e.t.startsWith(t + ' – ')));
       ok('AW5', !fehlt.length, 'Angebote fehlen im Menü: ' + fehlt.join(' | '));
-      const ziel = await p.evaluate(h => { const S = window.__aktionen(), M = document.getElementById('spielMenue'), t = S.A.je.get(h).text; const e = [...M.querySelectorAll('.e')].find(q => q.textContent.includes(t)); return e ? +e.dataset.i : -1; }, L.top && L.top.h);
-      if (ziel < 0) ok('AW5', false, 'oberstes Angebot nicht im Menü');
+      const zi = m.e.findIndex(e => e.t === 'Zigaretten kaufen');
+      if (zi < 0) ok('AW5', false, 'Eintrag „Zigaretten kaufen“ fehlt im Menü am Kiosk');
       else {
-        await p.evaluate(i => document.querySelector('#spielMenue .e[data-i="' + i + '"]').click(), ziel); await p.waitForTimeout(500);
-        const r = await p.evaluate(() => { const S = window.__aktionen(); return { z: S.A.z.ok + S.A.z.nein, letzte: S.letzte(), zu: document.getElementById('spielMenue').style.display === 'none' }; });
-        log('  Menü-Klick: Zähler ' + L.z + ' → ' + r.z + ' · letzte ' + JSON.stringify(r.letzte));
-        ok('AW5', r.z === L.z + 1 && r.letzte && r.letzte.h === L.top.h, 'Klick führte nicht über die Schicht aus: ' + JSON.stringify(r));
+        for (let k = 0; k < m.e.length + 2; k++) { const x = await eintr(); if (!x || x.e[zi].an) break; await p.keyboard.press('KeyS'); await p.waitForTimeout(120); }
+        await p.keyboard.press('Enter'); await p.waitForTimeout(600);
+        const r = await p.evaluate(() => { const S = window.__aktionen(); return { z: S.A.z.ok + S.A.z.nein, letzte: S.letzte() }; }), b1 = await bar(), zu = !(await menueAuf());
+        log('  Menü: S bis „Zigaretten kaufen“, Enter: Zähler ' + z0 + ' → ' + r.z + ' · letzte ' + JSON.stringify(r.letzte) + ' · Bargeld ' + b0 + ' → ' + b1 + ' · Menü zu ' + zu);
+        ok('AW5', r.z === z0 + 1 && r.letzte && r.letzte.h === 'kippen_kaufen' && r.letzte.ok && b1 < b0, 'Enter auf „Zigaretten kaufen“: ' + JSON.stringify(r) + ', Bargeld ' + b0 + ' → ' + b1);
       }
       await p.evaluate(() => { const S = window.__spiel(); if (S) S.menueZu(); });
     }
-  } else ok('AW5', false, 'kein Sprungpunkt für das Menü');
+  }
   // AW6 Kampfgelände
   const kampf = await p.evaluate(() => D.orte.findIndex(o => o.n === 'Test: Kampf'));
-  if (kampf < 0) { ok('AW6', true, ''); log('  AW6: kein Kampfgelände in der Datei (MH_H aus) – entfällt'); }
+  if (kampf < 0) ok('AW6', false, 'kein Sprungpunkt „Test: Kampf“ (Datei ohne MH_H gebaut?)');
   else {
     await hin(kampf); await p.waitForTimeout(1500);
     const z0 = (await lage()).z, k0 = await p.evaluate(() => (window.__kampf ? window.__kampf().aktiv : null));
     await p.keyboard.press('KeyE'); await p.waitForTimeout(800);
-    const z1 = (await lage()).z;
-    log('  Kampfgelände: Kampf aktiv ' + k0 + ' · Zähler ' + z0 + ' → ' + z1);
+    const L6 = await lage(), z1 = L6.z;
+    log('  Kampfgelände: Kampf aktiv ' + k0 + ' · Zähler ' + z0 + ' → ' + z1 + ' · Hinweis „' + L6.hinweis + '“ (Angebote der Schicht hier: ' + L6.n + ')');
+    ok('AW6', L6.hinweis === '', 'im Kampfgelände zeigt die Schicht „' + L6.hinweis + '“ (E gehört dort dem Kampf)');
     ok('AW6', k0 === true, 'Kampfgelände nicht aktiv am Sprungpunkt');
     ok('AW6', z1 === z0, 'E im Kampfgelände von der Schicht ausgeführt');
   }
@@ -179,8 +207,18 @@ const ortAngebote = A => { const r = []; for (const x of A.handlungen) { if (!x.
     return r; });
   log('AW7 Varianten je Handlung mit Argument: ' + Object.entries(v.je).map(([k, n]) => k + ' ' + n).join(', '));
   ok('AW7', !v.ohne.length, 'ohne Varianten: ' + v.ohne.join(' '));
-  for (const [h, pruef] of [['einzahlen', r => r.ok], ['waffe_kaufen', r => r.ok]]) {
-    const o = SP.find(q => q.h === h); if (!o) { ok('AW7', false, 'kein Sprungpunkt für ' + h); continue; }
+  // leer sein dürfen nur Listen, die von der Lage abhängen (eigene Liste mit Grund; alle anderen kommen aus festen Daten der Kerne)
+  const LEER_OK = { bus_vorspulen: 'nur im Bus', tram_vorspulen: 'nur in der Bahn', floh_kaufen: 'nur am Stand', floh_feilschen: 'nur am Stand', auto_holen: 'nur mit eigenem Wagen', ablegen: 'nur mit Sachen dabei', holen: 'nur an einer Ablage mit Sachen', fach_heraus: 'nur an eigener Wohnung' };
+  const leerV = Object.entries(v.je).filter(([h, n]) => !n && !(h in LEER_OK)).map(([h]) => h);
+  ok('AW7', !leerV.length, 'leere Varianten ohne Grund: ' + leerV.join(' '));
+  // Feilschen: jedes Gebot in Schritten des Kerns (flohmarkt.js prüft b % schritt_pf) – über alle Waren aller Stände
+  const fl = await p.evaluate(() => { const S = window.__aktionen(), Fm = S.T.Fm; if (!Fm) return { n: 0, falsch: ['kein Flohmarkt'] }; const q = Fm.R.schritt_pf, falsch = []; let n = 0;
+    for (const st of Fm.staende()) for (const w of Fm.angebot(st.id)) { n++; const g = S.gebot(w.preis_pf * 0.75); if (g % q || g <= 0) falsch.push(st.id + ':' + w.preis_pf + '→' + g); }
+    return { n, falsch }; });
+  log('AW7 Feilschen: ' + fl.n + ' Waren an offenen Ständen geprüft, Gebote außerhalb der Schritte: ' + (fl.falsch.slice(0, 5).join(' ') || '–'));
+  ok('AW7', !fl.falsch.length, 'Gebote nicht in Schritten des Kerns: ' + fl.falsch.slice(0, 5).join(' '));
+  for (const [h, pruef, ort] of [['einzahlen', r => r.ok, 'einzahlen'], ['abheben', r => r.ok, 'einzahlen'], ['waffe_kaufen', r => r.ok, 'waffe_kaufen']]) {
+    const o = SP.find(q => q.h === ort); if (!o) { ok('AW7', false, 'kein Sprungpunkt für ' + h); continue; }
     await hin(o.i);
     const r = await p.evaluate(h => { const S = window.__aktionen(), V = S.varianten(h) || []; if (!V.length) return { ok: false, grund: 'keine Variante' }; try { const e = S.tue(h, V[0]); return { ok: e.ok, grund: e.grund, t: V[0].t }; } catch (e) { return { ok: false, grund: 'Absturz ' + e.message }; } }, h);
     log('  Variante ' + h + ' (' + r.t + '): ' + JSON.stringify(r));
