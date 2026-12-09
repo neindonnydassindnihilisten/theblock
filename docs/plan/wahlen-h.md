@@ -14,3 +14,4 @@
 - WP5 Nur ein Gegner greift zugleich an, die anderen kreisen (Sleeping Dogs, Batman-Prinzip) – sonst ist Kontern nicht lesbar.
 - WP6 Im Gelände zeichnet die Schicht auch die Spielfigur als Papierpuppe (die Motor-Figur hat keine Schlag-Phasen); außerhalb bleibt alles wie vorher.
 - WP7 Deckung ohne Sonderregel: derselbe Strahl gegen Welt, Kisten und Autos entscheidet, ob ein Schuss durchgeht; geduckt 0,75 m, herausschauen 1,35 m.
+- WP8 (nach dem zweiten Prüfer): Baseballschläger des Blockers reicht 1,7 m (nahkampf.js); sein Ausholen bleibt 0,7 s wie bei allen Gegnern (nicht 0,6 s Takt), damit der Konter-Zeitpunkt für alle gleich lesbar ist. Ein zu früher Konter sperrt das laufende Ausholen (kein zweiter Versuch, Sleeping Dogs: „zu früh oder zu spät heißt einstecken“). Q/E drehen im Gelände nicht die Kamera. Runde neu auf 0.

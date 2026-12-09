@@ -7,7 +7,7 @@
 // Schaden am Spieler nur über leben.js (__leben().L.schaden), Taten an die Ereignisse der Welt (kampfreaktion.js hört sie). Keine Namen, keine Sprüche.
 (function () {
   'use strict';
-  const Q = new URLSearchParams(location.search); if (Q.get('kampfprobe') === '0' || !window.K3 || !window.K3.Kampfprobe3 || !D.kampfprobe) return;
+  const Q = new URLSearchParams(location.search), GEGENPROBE = Q.get('kampfprobe') === 'gegenprobe'; if (Q.get('kampfprobe') === '0' || !window.K3 || !window.K3.Kampfprobe3 || !D.kampfprobe) return;
   const KP = D.kampfprobe, KP3 = window.K3.Kampfprobe3, R_GELAENDE = KP.r || 18, FPS = 10;
   const blockiertAlt = blockiert, figurAlt = figur, schrittAlt = schritt;
   const kisten = KP.kisten;          // [x, z, b, L, B, H]
@@ -37,25 +37,26 @@
   figur = function (x, z, b) { if (aktiv) return; return figurAlt(x, z, b); };
   function setzeAuto() { if (auto || !KP.auto) return; auto = { x: KP.auto[0], z: KP.auto[1], b: KP.auto[2], v: 0, lenk: 0, L: 4.3, B: 1.7, H: 1.4, f: AFARBE[3], n: 'Auto' }; karren.push(auto); }
   function starte() { gestartet = true; setzeAuto(); K.start({ x: KP.start[0], y: -KP.start[1], blick: KP.start[2] }); einschuesse.length = 0; }
-  window.__kampf = () => ({ K, aktiv, gestartet, kisten, auto, mitte: KP.mitte, starte, einschuesse });
+  window.__kampf = () => ({ K, aktiv, gestartet, kisten, auto, mitte: KP.mitte, starte, einschuesse, blitze, wackel, klaenge, kameraStrahl });
   // ---------- Eingaben (nur im Gelände, Fangphase: der Motor bekommt sie dann nicht) ----------
   let linksAb = -1, schwerGetan = false, wackel = 0, wackelAlt = [0, 0], ton = null; const einschuesse = [], blitze = [];
-  const imGelaende = () => !imAuto && kam.modus !== 3 && Math.hypot(sp.x - KP.mitte[0], sp.z - KP.mitte[1]) < R_GELAENDE;
+  // im Gelände, nicht im Auto, nicht im Flug, nicht liegend oder gesperrt (leben.js; zweiter Prüfer, Befund 8). Gegenprobe der Prüfung: ?kampfprobe=gegenprobe = überall aktiv
+  const imGelaende = () => { const L = lebenL(); if (L && (L.liegt() || L.gesperrt())) return false; return !imAuto && kam.modus !== 3 && (GEGENPROBE || Math.hypot(sp.x - KP.mitte[0], sp.z - KP.mitte[1]) < R_GELAENDE); };
   const richtungWASD = () => { const f = (taste.KeyW ? 1 : 0) - (taste.KeyS ? 1 : 0), r = (taste.KeyD ? 1 : 0) - (taste.KeyA ? 1 : 0); if (!f && !r) return [0, 0];
     const g = kam.gier, fx = Math.sin(g), fz = -Math.cos(g), rx = Math.cos(g), rz = Math.sin(g); return [fx * f + rx * r, -(fz * f + rz * r)]; };
+  const EIGEN = ['Space', 'KeyE', 'KeyQ', 'KeyR', 'Digit0'];   // im Gelände gehören diese Tasten der Schicht, auch ihre Wiederholungen (Q/E drehen dort nicht die Kamera; zweiter Prüfer, Befund 4/6)
   addEventListener('keydown', e => {
-    if (!aktiv || e.repeat) return; let ja = true;
+    if (!aktiv || !EIGEN.includes(e.code)) return; e.preventDefault(); e.stopImmediatePropagation(); if (e.repeat) return; tonAn(); let ja = true;
     if (e.code === 'Space') { const d = richtungWASD(); K.ausweichen(d[0], d[1]); }
     else if (e.code === 'KeyE') K.greifen();
     else if (e.code === 'KeyQ') { if (K.sp.deckung) K.deckung(null); else K.deckung(deckungen()); }
     else if (e.code === 'KeyR') K.waffe(K.sp.waffe === 'faust' ? 'pistole' : 'faust');
     else if (e.code === 'Digit0') starte();
     else ja = false;
-    if (ja) { tonAn(); e.preventDefault(); e.stopImmediatePropagation(); }
   }, true);
   addEventListener('mousedown', e => { if (!aktiv) return; tonAn();
     if (e.button === 0) { if (K.sp.waffe === 'pistole') schiessen(); else { linksAb = K.t; schwerGetan = false; } }
-    if (e.button === 2) { if (K.sp.waffe === 'pistole') K.zielen(true); else K.kontern(); } }, true);
+    if (e.button === 2) { if (K.sp.waffe === 'pistole') { if (kam.modus !== 0) K.zielen(true); } else K.kontern(); } }, true);   // von oben kein Zielen über die Schulter: Schuss in Blickrichtung der Figur
   addEventListener('mouseup', e => { if (e.button === 0 && linksAb >= 0) { if (aktiv && !schwerGetan) K.leicht(); linksAb = -1; } if (e.button === 2) K.zielen(false); }, true);
   addEventListener('contextmenu', e => { if (aktiv) e.preventDefault(); }, true);
   function deckungen() {       // Deckung: Kisten, Auto (Seite zum Spieler) und Wände (Proben in 8 Richtungen bis 1,2 m)
@@ -77,6 +78,8 @@
   let kamVorher = null;
   function kamera(dt) {
     if (wackelAlt[0] || wackelAlt[1]) { kam.gier -= wackelAlt[0]; kam.neig -= wackelAlt[1]; wackelAlt = [0, 0]; }
+    if (aktiv && K.sp.zielt && kam.modus === 0) K.zielen(false);
+    if (aktiv && K.sp.zielt && kam.modus === 2) sp.blick = kam.gier;
     if (aktiv && K.sp.zielt && kam.modus === 1) { if (!kamVorher) kamVorher = [kam.abst, kam.seite, kam.hoch]; kam.abst += (1.25 - kam.abst) * Math.min(1, dt * 14); kam.seite = Math.sign(kamVorher[1] || 1) * 0.62; kam.hoch = 1.62; sp.blick = kam.gier; }
     else if (kamVorher) { [kam.abst, kam.seite, kam.hoch] = kamVorher; kamVorher = null; }
     if (wackel > 0 && aktiv) { const a = wackel * 0.03; wackelAlt = [Math.sin(K.t * 71) * a, Math.cos(K.t * 59) * a * 0.7]; kam.gier += wackelAlt[0]; kam.neig += wackelAlt[1]; wackel = Math.max(0, wackel - dt * 6); }
@@ -107,8 +110,9 @@
   let rot = 0;
   // ---------- Ton aus Klangerzeugung ----------
   function tonAn() { if (ton) return; try { ton = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ton = null; } }
+  let klaenge = 0;
   function klang(art, laut = 1) {
-    if (!ton) return; const t = ton.currentTime, o = ton.createGain(); o.connect(ton.destination);
+    klaenge++; if (!ton) return; const t = ton.currentTime, o = ton.createGain(); o.connect(ton.destination);
     const rauschen = (dauer, frq, typ, l) => { const n = Math.floor(ton.sampleRate * dauer), b = ton.createBuffer(1, n, ton.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2);
       const s = ton.createBufferSource(); s.buffer = b; const f = ton.createBiquadFilter(); f.type = typ; f.frequency.value = frq; const g = ton.createGain(); g.gain.value = l * laut; s.connect(f); f.connect(g); g.connect(o); s.start(t); };
     const sinus = (f0, f1, dauer, l) => { const s = ton.createOscillator(), g = ton.createGain(); s.frequency.setValueAtTime(f0, t); s.frequency.exponentialRampToValueAtTime(f1, t + dauer); g.gain.setValueAtTime(l * laut, t); g.gain.exponentialRampToValueAtTime(0.001, t + dauer); s.connect(g); g.connect(o); s.start(t); s.stop(t + dauer); };
@@ -192,12 +196,12 @@
   window.__kampfAtlas = () => ({ ATLAS, ATLASPLATZ, phasen: Object.fromEntries(Object.entries(POSEN).map(([k, v]) => [k, v.length])) });
   // welche Pose zeigt ein Akteur? Stop-Motion: Phase = Zeit in der Handlung × 10 Bilder/s
   function poseVon(a, spieler) {
-    const ph = (name, t) => [name, Math.min(POSEN[name].length - 1, Math.floor(t * FPS))], ruhe = t => [a.geht ? 'geht' : 'steht', a.geht ? Math.floor(a.weg * 2.2) % 4 : Math.floor(t * 3) % 2];
+    const ph = (name, t) => [name, Math.min(POSEN[name].length - 1, Math.floor(t * FPS))], takt = (t, n) => Math.floor(Math.floor(t * FPS) / n), ruhe = t => [a.geht ? 'geht' : 'steht', a.geht ? Math.floor(a.weg * 2.2) % 4 : takt(t, 3) % 2];   // Gehen nach Weg (Schritte), Ruhe: jedes Bild 3 Takte zu 0,1 s
     if (spieler) { const s = K.sp, ak = s.akt; if (ak) { const n = { leicht: s.kette % 2 ? 'leicht' : 'leicht2', schwer: 'schwer', konter: 'konter', fehl: 'fehl', ausweichen: 'ausweichen', griff: 'griff', knie: 'knie', wurf: 'wurf', schuss: s.deckung && !s.zielt ? 'blind' : 'schuss' }[ak.art]; if (n) return ph(n, ak.t); }
       if (s.griff) return ['griff', 0]; if (s.deckung && !s.zielt) return ['deckung', 0]; if (s.zielt) return ['zielen', 0]; return ruhe(K.t); }
     if (a.lage === 'boden' || a.lage === 'ko') return ['boden', 0]; if (a.lage === 'tot') return ['tot', 0]; if (a.lage === 'gegriffen') return ['gegriffen', 0];
-    const ak = a.akt; if (ak) { if (ak.art === 'ausholen') return ph(a.waffe === 'baseball' ? 'ausholenBat' : 'ausholen', ak.t / ak.dauer * 0.2); if (ak.art === 'schlag') return ph(a.waffe === 'baseball' ? 'schlagBat' : 'schlag', ak.t); if (ak.art === 'getroffen') return ph(ak.zone === 'kopf' ? 'getroffen_kopf' : 'getroffen_koerper', ak.t); }
-    if (K.t < a.benommen_bis) return ['benommen', Math.floor(K.t * 4) % 2];
+    const ak = a.akt; if (ak) { if (ak.art === 'ausholen') return ph(a.waffe === 'baseball' ? 'ausholenBat' : 'ausholen', ak.t); if (ak.art === 'schlag') return ph(a.waffe === 'baseball' ? 'schlagBat' : 'schlag', ak.t); if (ak.art === 'getroffen') return ph(ak.zone === 'kopf' ? 'getroffen_kopf' : 'getroffen_koerper', ak.t); }
+    if (K.t < a.benommen_bis) return ['benommen', takt(K.t, 2) % 2];
     if (a.art === 'schuetze' && a.waffe) return ['zielen', 0];
     return ruhe(K.t + a.x);
   }
@@ -246,6 +250,7 @@
       C.fillStyle = 'rgba(30,26,22,.9)'; C.fillRect(cx - 1, cy - 1, 2, 2); }
     if (rot > jetzt) { C.fillStyle = 'rgba(150,20,10,' + ((rot - jetzt) / 140 * 0.28).toFixed(3) + ')'; C.fillRect(0, 0, W, H); }
     const L = lebenL(), g = K.gegner.filter(q => q.lage !== 'ko' && q.lage !== 'tot').length;
+    const WA = document.getElementById('spielWaffe'); if (WA) WA.innerHTML = '<div class="n">' + (K.sp.waffe === 'pistole' ? 'Pistole' : 'Fäuste') + '</div><div class="m">' + (K.sp.waffe === 'pistole' ? K.sp.mag + ' / 12' : '–') + '</div>';   // Anzeige unten rechts (zweiter Prüfer, Befund 13)
     ZETTEL.innerHTML = '<b>Test: Kampf</b> · Leben ' + (L ? Math.round(L.leben) : '–') + ' · Gegner ' + g + '/3 · ' + (K.sp.waffe === 'pistole' ? 'Pistole ' + K.sp.mag + '/12' + (K.t < K.sp.nachladen_bis ? ' (lädt)' : '') : 'Fäuste · Kette ' + (K.sp.kette || 0)) + (K.sp.deckung ? ' · Deckung' : '') +
       '<br>Maus links Schlag (halten: schwer) bzw. Schuss · rechts Kontern (wenn er rot ausholt) bzw. Zielen · Leertaste Ausweichen · E Greifen (nochmal: Werfen, an Kisten: Umgebung) · Q Deckung · R Waffe · 0 Runde neu';
   }
