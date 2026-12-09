@@ -60,5 +60,22 @@ Alle Texte, Namen und das Aussehen der Menüs sind **Platzhalter** (`[…]`) –
 
 ---
 
-## Fragen an dich (gesammelt aus den Kurzständen)
-Die offenen Design-Fragen je Paket stehen in `docs/plan/kurzstand-m.md` und `kurzstand-h.md`, Abschnitt „Fragen an den Projektinhaber“ (z. B. Anfang im Kesselhaus mit 0 DM, Beutel auf Tab, Nebenstraßen erst beim Hineinzoomen, Bilder per fal für Uhr/Börse/Schilder).
+## Bilder (Pflicht-Stilprüfung, Plan 4a)
+Heute kam **kein neues Bild** ins Spiel: 0 fal-Bilder in allen Paketen beider Stränge. F1 nutzt die vorhandenen Autobilder der Nacht zum 07.12. (wie der Verkehr), das Licht zeichnet Schatten als Schraffur im Shader (kein Bild).
+
+## Fragen an dich (gesammelt aus den Kurzständen, alle Antworten kippen eine Vorgabe)
+**Strang M**
+1. Anfang im Kesselhaus (kommt mit K1b ins Spiel): Ladebilder Knast → Anwalt → Schlüssel, dann Bahnhofsvorplatz mit 0 DM (die 50 DM Startgeld nimmt der Anwalt), selbst zum Kesselhaus gehen – so lassen? Soll Schlafen heilen?
+2. Fortschritt: „Leute getötet“ zählt Schuss, Molli und Granate zusammen – eigene Zähler gewünscht? Erfolge oder Prozentzahl „Stadt erledigt“?
+3. Beutel auf Tab so lassen? Hinweis „Kontrolle am Ziel“ erst in 30 m ums Ziel oder gleich nach dem Abholen?
+4. Stadtplan: alle 357 Straßennamen schon in der Grundansicht wirken voll – Nebenstraßen erst beim Hineinzoomen?
+5. Anzeige: Geld nur kurz bei Änderung, I = Portemonnaie, Z/Y = Uhr – so lassen? Soll die Figur dabei den Arm heben?
+6. Betragsmenü (Enter führt aus, kein Eintippen) und Menü (Start im Hauptmenü, Speichern als Seite, 4 ladbare Seiten) – so lassen?
+7. Sollen Uhr, Börse, Stadtplan-Schilder, Menü und Beutel gezeichnete Bilder bekommen (fal, je bis 5)?
+
+**Strang H**
+8. Kampf: fühlt sich der Ablauf (Kette, Konter, Ausweichen, Griff, Zielen) richtig an, oder liegt das Hölzerne an der Animation? Sollen die gezeichneten Phasen zuerst Schlag/Treffer oder Zielen/Schuss zeigen?
+9. Haus begehbar: fühlt es sich richtig an (Türen, Treppe, Kamera)? Soll von oben ein Schnitt kommen?
+10. Fenster: Löcher auf das gemalte Fenster jedes Bildes anpassen (bis rund 0,2 m Verschiebung) oder Achsmitte lassen?
+11. Dinge an der Tür: passt „neben der Tür an der Wand, längs gedreht“? Tonnen in schmalen Gassen lieber in den Hof?
+12. Weitere H-Fragen (Grundrisse, Ladentüren an der Hausecke, Ladenvorlagen, Lager in 27 Läden, drei Plattenbauten) stehen in `docs/plan/kurzstand-h.md` – sie betreffen H2a, das heute noch nicht drin ist.

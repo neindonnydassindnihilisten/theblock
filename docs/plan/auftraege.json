@@ -41085,7 +41085,45 @@
       }
      ]
     }
-   ]
+   ],
+   "vorab": {
+    "f1": "Daten: der Stand des Zweigs nach dem Zusammenführen des Lichts (0f92d93, Merge fbtpil → u7fbq2); Schalter LICHT, MH_M, MH_H, MH_H2 in welt3.py; D.orte der gebauten Datei (314 Sprungpunkte, davon 35 vorher in „Neu zum Testen“, 10 davon „Test: Spiel – …“ vom 03.12.). Gezählt in der gebauten Datei, nicht aus Namen geschlossen.",
+    "f2": "Annahmen: (1) H2a ist halbfertig und hängt allein an MH_H2 – geprüft: Block MH-H H2 und innen_laden.js nur mit MH_H2=1 (welt3.py Z. 2111, 2461); (2) K1a hat keinen Einbau in die Seite – geprüft: basis.js wird in welt3.py nicht eingebettet (grep); (3) Licht braucht LICHT=1 und SPIEL=1 – geprüft Z. 2048/2520; (4) „Test: Spiel – …“ sind vom 03.12. – geprüft Z. 1652 (Auftrag 2026-12-03-1353-spielfassung).",
+    "f3": "Kein Fehler, sondern Zusammenbau. Ursache dafür, dass Licht und U3c bisher getrennt lagen: Licht war in einem anderen Zweig (kurzstand-m U3c); seit dem Zusammenführen um 16:18 ist beides im Zweig.",
+    "f4": "Ladetest test/karte3-lade.cjs (Fehlerausgabe, Gehtest Brücken, Bild an jeder Stelle „Neu zum Testen“) vor dem Ablegen; Ausgangswert: Datei vorher (81ca9eeb3384, ohne Licht) und AKTUELL vorher (6ee2d917f711, ohne U3c). Zählung der Gruppe „Neu zum Testen“ in der gebauten Datei: vorher 35, nachher 25.",
+    "f5": "Bild k3_20_schulter.png (Laternen bei Nacht: Licht und Minikarte/Hilfe von U zusammen) – vorher gab es keine Datei mit beidem. Der Projektinhaber sieht es heute Abend in der AKTUELL-Datei mit NEU_2026-12-09_zum-testen.md.",
+    "f6": "Kleinster Schritt: eine Datei im Projektordner, vorige als 2026-12-09-1552_…-licht.html daneben (zurück durch Öffnen der alten). Nicht angefasst: Kerne, Motor, fahren.js, Karte, H2a, K1."
+   },
+   "gelesen": {
+    "docs/plan/strang-lauf.md": {
+     "zitat": "baut zuerst (vor seinem Paket) die Abendfassung: Hauptfassung mit allen **fertigen und geprüften** Paketen beider Stränge (Halbfertiges bleibt per Schalter aus)",
+     "regel": "H2a (MH_H2) und K1a draußen, Licht und alle fertigen Pakete drin; nur die neuen Sprungpunkte von heute in „Neu zum Testen“."
+    },
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "Fragen dazu sammeln die Läufe in `kurzstand-<m|h>.md` unter „Fragen“; die Abendliste nennt sie.",
+     "regel": "Die Abendliste NEU_… nennt die Fragen beider Kurzstände und das Ergebnis der Stilprüfung (heute keine neuen Bilder)."
+    },
+    "docs/plan/geplant-nicht-im-plan.md": {
+     "zitat": "Statistik und Fortschritt (Ruf, Besitz, Sammelsachen, Taten) als Seite im Pausenmenü, für Langzeitmotivation",
+     "regel": "U3c ist in der Abendliste mit dieser Quelle genannt."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "- **Beutel** in Reitern (Waffen, Währung, Sammlung, Stand), Klick rüstet aus.",
+     "regel": "U3b in der Abendliste mit dieser Quelle."
+    },
+    "docs/plan/bauzettel-spielstand-ab.md": {
+     "zitat": "nur **an oder in einer eigenen Wohnung** (bis 5 m an der Haustür, wie die Immobilien), zu Fuß, nicht im Gewahrsam, nicht gesucht (Fahndung 0)",
+     "regel": "Test „Speichern als Seite“ braucht die gekaufte Wohnung; so in der Abendliste beschrieben (Kesselhaus kommt mit K1b)."
+    },
+    "docs/plan/mehrspieler.md": {
+     "zitat": "**Simulation und Darstellung trennen.** Die Simulation bekommt Befehle und liefert Zustand. Zeichnen, Ton und Eingabe hängen außen dran.",
+     "regel": "Abendfassung ändert keine Simulation; nur Gruppierung der Sprungpunkte (Darstellung im Entwickler-Menü)."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau. Ein eigener Agent, kurz (höchstens 15 Minuten), ändert nichts.",
+     "regel": "Keine neue Bauregel in diesem Auftrag – kein zweiter Prüfer nötig; die Pakete hatten ihren eigenen."
+    }
+   }
   }
  ]
 }
