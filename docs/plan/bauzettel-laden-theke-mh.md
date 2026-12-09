@@ -31,13 +31,20 @@ Auftrag 2026-12-09-2250-h2b (Okay „Ja, beide Stränge, 3 Tage“, 09.12., 00:0
 - **WH78 Kaufen:** nur mit offenem Zettel, Figur im Verkaufsraum auf der Kundenseite, Laden offen. Waren mit eigenem Kern (Zigaretten → `sucht.js`) über diesen Kern, sonst `wirtschaft.spieler_kauft`. Der Laden-Kern bucht nie selbst.
 - **WH79 Verkäufer:** da, solange der Laden offen ist; steht am Verkäuferplatz, blickt zur Figur, beim Zeigen zum Haken, nach dem Kauf 1 s „reicht“.
 - **WH80 Ohne Store:** Vorlage halle (kein Tresen) und Waren mit einem Besitzer-Kern, der noch nicht angeschlossen ist (Kleidungsstück → `polizei2.js`, H2b3), hängen nicht an der Wand – Kauf dort wie bisher über die Aktionsschicht.
+- **WH81 Nähe im Laden:** `sucht.js` misst 8 m zu Tür oder Mitte; im Verkaufsraum gilt die Figur als nah (kleiner markierter Abschnitt `MH-H H2b` in `sucht.js`, Haken `im_laden`). Grund: erster voller Lauf HT5 28 rot „zu_weit“ (`ht-vor-wh81-lauf16.txt`).
 
 ## Was nicht
-Keine Welt-Schicht (H2b2), keine Bilder, keine Namen, keine Änderung an Karte, Generator, `aktionen.js`, `wirtschaft.js`, `sucht.js`, `innen_gen.js`, `innen_laden.js`; nichts in der Hauptfassung.
+Keine Welt-Schicht (H2b2), keine Bilder, keine Namen, keine Änderung an Karte, Generator, `aktionen.js`, `wirtschaft.js`, `innen_gen.js`, `innen_laden.js`; `sucht.js` nur der markierte Haken WH81; nichts in der Hauptfassung.
 
 ## Prüfung zuerst (`test/k3-laden-theke.cjs`)
-HT0 Zählung · HT1 jede Wand-Ware hat einen Haken · HT2 Lage der Haken (Verkäuferseite, im Verkaufsraum, 1,0–2,0 m hoch, ≥ 0,35 m Abstand, ≤ 0,15 m vor einer Sperre) · HT3 Sicht vom Kundenplatz frei · HT4 Zeigen (genau gezielt → diese Ware; 30° daneben → nichts; Verkäuferseite → nein) · HT5 Kaufen (Geld genau Preis von Bargeld in die Kasse, Lager −1; ohne Zettel, zu, kein Geld, leer → nein, nichts bewegt; Zigaretten über die Sucht) · HT6 Verkäufer (offen da und blickt zur Figur, zu weg, zeigt zum Haken) · HT7 fest (zweimal gleich, Zustand als JSON zurück).
+HT0 Zählung · HT1 jede Wand-Ware hat einen Haken · HT2 Lage der Haken (Verkäuferseite, im Verkaufsraum, 1,0–2,0 m hoch, ≥ 0,35 m Abstand, 0,12 m dahinter nicht frei – Innenwand 0,1 m dick) · HT3 Sicht vom Kundenplatz frei · HT4 Zeigen (genau gezielt → diese Ware; 30° daneben → nichts; Verkäuferseite → nein) · HT5 Kaufen (Geld genau Preis von Bargeld in die Kasse, Lager −1; ohne Zettel, zu, kein Geld, leer → nein, nichts bewegt; Zigaretten über die Sucht) · HT6 Verkäufer (offen da und blickt zur Figur, zu weg, zeigt zum Haken) · HT7 fest (zweimal gleich, Zustand als JSON zurück).
 Gegenproben (`--mut`): hakenvorn, ohnewand, zeigweit, kaufzu, kaufdoppelt, verkaeuferstarr, ohnesucht – jede muss ihre Regel rot machen.
 
 ## Woran fertig (H2b1)
 HT0–HT7 grün über alle Läden mit Warenwand, Ausgangswert rot, Gegenproben rot; zweiter Prüfer; Kurzstand.
+
+## Ergebnis H2b1 (Lauf H 16, 09.12.2026)
+- Ausgangswert `art/karte3/h-innen/ht-vorher-lauf16.txt` (Kern fehlt, alles rot). Erster voller Lauf des Kerns: HT2 2 (Auslage in der Tresenmitte), HT5 28 (`zu_weit` der Sucht, WH81) – `ht-vor-wh81-lauf16.txt`.
+- Nachher `ht-lauf16.txt`: **HT0–HT7 grün** über 249 Läden mit Warenwand, 443 Haken, 443 Käufe (31 Zigaretten über die Sucht); ohne Warenwand 146 Dienstläden (Bank, Friseur, Post …) und 30 ohne Kundenplatz (Hallen, Läden ohne eigenen Raum). Laufzeit rund 9 s.
+- Gegenproben `ht-gegenprobe-lauf16.txt`: **7 von 7 rot**.
+- Bekannt, nicht in H2b1: die Wirtschaft führt je Art höchstens drei Wand-Waren (Läden der Karte: 184 mit keiner, 109 mit einer, 137 mit zwei, 46 mit drei; gezählt aus `daten/wirtschaft.json` und `wirtschaft.json`) – die Wand wirkt leer, bis die Wirtschaft mehr Waren je Art führt (Design-Frage). Die Waren tragen Gattungen („Warenkorb (Platzhalter-Einheit)“), keine Bilder.

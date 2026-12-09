@@ -6,7 +6,7 @@
 //  HT0 Zählung: Läden mit Raum und Tresen (Vorlage ≠ halle) und Wand-Waren; Kern liefert für jeden eine Einrichtung
 //  HT1 jede Wand-Ware (Waren der Art laut daten/wirtschaft.json ohne die Tabelle NICHT_AN_DER_WAND) hat genau einen Haken; keine anderen Haken
 //  HT2 Lage: Haken auf der Seite des Verkäufers (Projektion auf Kunde→Verkäufer hinter der Tresenmitte), über dem Verkaufsraum des Ladens (Draufsicht),
-//      Höhe 1,0–2,0 m über dem Boden (Auslage auf dem Tresen: Tresenhöhe ± 0,1), untereinander ≥ 0,35 m; an der Wand: 0,2 m weiter weg vom Kunden ist nicht frei
+//      Höhe 1,0–2,0 m über dem Boden (Auslage auf dem Tresen: Tresenhöhe ± 0,1), untereinander ≥ 0,35 m; an der Wand: 0,12 m weiter weg vom Kunden ist nicht frei (Innenwand 0,1 m dick)
 //  HT3 Sicht: Strahl vom Kundenplatz (Augen 1,6 m) zu jedem Haken frei (gen.strahl)
 //  HT4 Zeigen: am Kundenplatz genau auf Haken i → Ware i; 30° neben jedem Haken → nichts; am Verkäuferplatz → nein (nicht Kundenseite)
 //  HT5 Kaufen (Laden offen, Lager da, Geld da): Bargeld genau −Preis (wirtschaft.preis vor dem Kauf), Kasse +Preis, Lager −1; Zigaretten über die Sucht (Kippen mehr);
@@ -40,9 +40,9 @@ let LT; try { LT = require(KERN); if (!LT.Theke || !LT.einrichten) throw new Err
 const kopie = o => JSON.parse(JSON.stringify(o));
 const W = new K3.Welt({ saat: 1, uhr: { start: 10 * 3600, tempo: 30 } }), g = new G3.Geld({ orte: kopie(GO) }), wd = kopie(WD), w = new W3.Wirtschaft({ daten: wd, tabellen: TAB, geld: g });
 W.melde_an('wirtschaft', 'stadt', w); W.melde_an('geld', 'folgen', g); g.verbinde(W); w.verbinde(W);
-const su = new SU.Sucht({ wirtschaft: w, geld: g, laeden: wd, gewahrsam: () => false, unterwegs: () => false, auto: () => false, drin: () => false }); su.verbinde(W);
+let th; const su = new SU.Sucht({ wirtschaft: w, geld: g, laeden: wd, gewahrsam: () => false, unterwegs: () => false, auto: () => false, drin: () => false, im_laden: id => th.im_laden(id) }); su.verbinde(W);   // im_laden so verdrahtet wie in der Welt (WH81)
 W.spieler = { x: 0, y: 0, blick: 0 };
-const th = new LT.Theke({ gen: Gen, wirtschaft: w, geld: g, sucht: su, welt: W, mut: MUT });
+th = new LT.Theke({ gen: Gen, wirtschaft: w, geld: g, sucht: su, welt: W, mut: MUT });
 const bar = () => { const t = g.stand('sp:bar'); return t.s + t.w; }, kasse = L => { const t = g.stand(L.kasse); return t ? t.s + t.w : 0; };
 const vorn = b => [Math.sin(b), Math.cos(b)], winkel = (dx, dy) => Math.atan2(dx, dy);
 const wdiff = (a, b) => { let d = (a - b) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; return Math.abs(d); };
@@ -79,7 +79,7 @@ for (const k of S.haeuser) {
       if (!polys.some(P => G.drin(P, p[0], p[2]) || G.randAbst(P, p[0], p[2]) < 0.06)) add('HT2', k.nr, E.id + ' ' + h.n + ' nicht über dem Verkaufsraum');
       if (h.wand === 'tresen') { if (!tres || Math.abs(p[1] - tres.y1) > 0.1) add('HT2', k.nr, E.id + ' ' + h.n + ' Auslage nicht auf Tresenhöhe'); }
       else { if (!(hoehe >= H_MIN - 1e-6 && hoehe <= H_MAX + 1e-6)) add('HT2', k.nr, E.id + ' ' + h.n + ' Höhe ' + hoehe.toFixed(2));
-        const q = [p[0] + dir[0] * 0.2, p[2] + dir[1] * 0.2]; if (Gen.frei(k.nr, q[0], q[1], y0, 0.02)) add('HT2', k.nr, E.id + ' ' + h.n + ' hängt nicht an einer Wand (0,2 m dahinter frei)'); }
+        const q = [p[0] + dir[0] * 0.12, p[2] + dir[1] * 0.12]; if (Gen.frei(k.nr, q[0], q[1], y0, 0.02)) add('HT2', k.nr, E.id + ' ' + h.n + ' hängt nicht an einer Wand (0,12 m dahinter frei)'); }
     }
     for (let i = 0; i < R.haken.length; i++) for (let j = i + 1; j < R.haken.length; j++) { const a = R.haken[i].p, b = R.haken[j].p; if (Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < ABST) add('HT2', k.nr, E.id + ' Haken zu nah ' + R.haken[i].n + '/' + R.haken[j].n); }
     // HT3
@@ -131,7 +131,7 @@ for (const k of S.haeuser) {
     th.verlasse();
   }
 }
-console.log('HT0 Zählung: ' + nLaden + ' Läden mit Warenwand, ' + nHaken + ' Haken, ' + nKauf + ' Käufe, davon ' + nSucht + ' Zigaretten über die Sucht; ohne Warenwand: ' + nHalle + ' Hallen, ' + nOhneWare + ' ohne Wand-Ware (Dienst), ' + nRaumlos + ' ohne Raum');
+console.log('HT0 Zählung: ' + nLaden + ' Läden mit Warenwand, ' + nHaken + ' Haken, ' + nKauf + ' Käufe, davon ' + nSucht + ' Zigaretten über die Sucht; ohne Warenwand: ' + nHalle + ' Hallen, ' + nOhneWare + ' ohne Wand-Ware (Dienst), ' + nRaumlos + ' ohne Raum oder ohne Kundenplatz (Hallen, Läden ohne eigenen Raum)');
 let rot = 0;
 for (const r of ['HT0', 'HT1', 'HT2', 'HT3', 'HT4', 'HT5', 'HT6', 'HT7']) { const b = B[r] || []; if (r === 'HT0' && !nLaden) b.push('keine Läden'); if (b.length) { rot++; console.log(r + ' ROT ' + b.length + ' · ' + b.slice(0, process.argv.includes('--alle') ? 1e9 : 6).join(' · ')); } else console.log(r + ' grün'); }
 console.log(rot ? 'ERGEBNIS ROT (' + rot + ' Regeln)' : 'ALLES GRÜN'); process.exit(rot ? 1 : 0);
