@@ -38387,6 +38387,67 @@
     "f5": "Bild: Draufsicht über dem eigenen Wagen (art/karte3/f1-autobild/eigener-wagen-oben.png), vorher Kasten; Projektinhaber sieht es am Sprungpunkt „Test: Auto-Bild – einsteigen“ in der Abendfassung 09.12.",
     "f6": "Kleinster Schritt: nur Haken in welt3.py; welt_motor.html, fahren.js, Bilder, Karte nicht angefasst."
    }
+  },
+  {
+   "id": "2026-12-09-0354-p",
+   "zeit": "2026-12-09 03:54",
+   "eingetragen": "2026-12-09 03:54",
+   "wortlaut": "Geplanter Lauf Strang H (strang-lauf.md 6b): P Prototyp Kampf und Schießen. Wunsch 09.12., 01:00: „bau den Prototyp nachdem dafür wichtige Mechaniken schon gebaut wurden, sodass man morgen testen kann“.",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "kampfprobe",
+   "deutung": "Paket P laut mechaniken-plan.md Abschnitt 4, geteilt: Pa (dieser Lauf) Kern, Testgelände, Nahkampf nach Sleeping Dogs im Kleinen, Schießen, Deckung, Trefferzonen, Treffer-Gefühl, Stop-Motion als gestellte Papierpuppe mit Bildatlas; Pb (später) fal-Phasen nach Abschnitt 4a.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst (test/k3-kampfprobe.cjs, test/k3-kampfprobe-welt.cjs) mit Ausgangswert und Gegenproben",
+     "status": "offen"
+    },
+    {
+     "nr": 2,
+     "text": "Kern kampfprobe.js: Kette, schwer, Konter, Ausweichen, Griff, Umgebung, Schießen mit Streuung, Deckung, Zonen Kopf/Körper, Hitstop; Schaden über leben.js, Taten an kampfreaktion",
+     "status": "offen"
+    },
+    {
+     "nr": 3,
+     "text": "Schicht im Spiel: Testgelände, Sprungpunkt „Test: Kampf“, Schulterkamera, Fadenkreuz, Mündungsfeuer, Einschüsse, Wackeln, Ton, Papierpuppen-Phasen als Bildatlas; alte Sichten unverändert",
+     "status": "offen"
+    },
+    {
+     "nr": 4,
+     "text": "Hauptfassung neu, Ladetest grün, zweiter Prüfer, Liste „was sich hölzern anfühlen kann“",
+     "status": "offen"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "gelingen die Bilder nicht, dieselben Phasen als gestellte Papierpuppe",
+     "regel": "Pa baut die Phasen als Papierpuppe mit Bildatlas; fal-Phasen (höchstens 5, Stilprüfung) als Pb."
+    },
+    "docs/plan/strang-lauf.md": {
+     "zitat": "Prüfung ZUERST mit Ausgangswert und Gegenproben (ein absichtlich falscher Kern muss rot werden)",
+     "regel": "Tests vor dem Kern, Ausgangswert auf be8263485fac, Gegenproben mit falschen Kernen."
+    },
+    "docs/plan/motor-bewertung.md": {
+     "zitat": "Abspielen mit fester Bildrate (z. B. 8–12 Bilder/s) unabhängig von der Spielrate",
+     "regel": "Phasen mit 10 Bildern/s, Steuerung sofort; Treffer-Gefühl aus Hitstop, Wackeln, Aufblitzen."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Zweiter Prüfer als eigener Agent am Ende; jeder Befund wird behoben oder vorgelegt."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Feldtyp und Kollision der Hauptfassung (Hof bei 1041/1172, Typ 8, 22 × 16 m frei, Hauswand Süd), Zahlen aus nahkampf.js/schuss.js/kampfreaktion.js REGELN.",
+    "f2": "Annahmen im Bauzettel (Hof, globale Haken, freie Tasten), je mit Prüfung.",
+    "f3": "Neues Stück, kein Fehler; Kampf als Gefühl fehlte (motor-bewertung.md 1).",
+    "f4": "test/k3-kampfprobe.cjs und test/k3-kampfprobe-welt.cjs vor dem Kern; Ausgangswert auf der Hauptfassung (W1 rot).",
+    "f5": "Bild am Sprungpunkt „Test: Kampf“ vorher (art/karte3/p-kampf/hof-vorher.jpg) und nachher; der Projektinhaber sieht es in der Abendfassung 09.12.",
+    "f6": "Schalter MH_H und ?kampfprobe=0; Motor, fahren.js, Karte unverändert."
+   }
   }
  ]
 }
