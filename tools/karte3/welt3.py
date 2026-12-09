@@ -2040,6 +2040,20 @@ if os.environ.get('SPIEL_KIT') == '1' and os.path.exists('art/spiel/autos/autos.
             soll='Behoben (Fehler 09.12., 01:18, Okay 01:19): der Wagen vor dir ist gezeichnet wie der Verkehr. F einsteigen, losfahren, bremsen: er bleibt gezeichnet (Kamera hinter der Figur und von oben), beim Bremsen und in Kurven neigt sich die Zeichnung mit. Danach einen Wagen aus dem Verkehr klauen: auch er bleibt gezeichnet.',
             fehlt='Laster über 6,5 m und Zweiräder bleiben Kästen (wie im Verkehr); Bilder der drei Modelle noch nicht abgenommen (Befunde Nacht 07.12., „erstmal egal“); in der Ego-Sicht wird der eigene Wagen nicht gezeichnet.'))
 # SPIELFASSUNG Ende
+# MH-H P Anfang (Strang H, Auftrag 2026-12-09-0354-p, Bauzettel docs/plan/bauzettel-kampfprobe-mh.md): Kampf-Prototyp, Testgelände im Hof bei (1041, 1172)
+# (Feldtyp Hof, 22 × 16 m frei, Hauswand im Süden mit Türen und Fenstern; gemessen in der Hauptfassung be8263485fac). Nur mit SPIEL=1 und MH_H=1.
+if os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1':
+    D['kampfprobe'] = dict(mitte=[1041, 1172], r=18, start=[1041, 1178.5, 0.0], auto=[1048.5, 1174.5, 0.0],
+                           kisten=[[1038.0, 1173.0, 0.3, 1.0, 1.0, 0.9], [1044.5, 1171.5, 0.0, 1.2, 0.8, 0.9], [1040.5, 1168.5, 0.8, 1.0, 1.0, 0.9]])
+    D['orte'].insert(1, dict(n='Test: Kampf', x=1041, z=1178.5, blick=0.0, fest=1, neu=1, k='Neu zum Testen',
+        soll='Kampf-Prototyp (Paket P, Wunsch 09.12., 01:00): Hof mit Hauswand, Auto und drei Kisten, drei Gegner – Schläger, Blocker mit Baseballschläger, Schütze mit Pistole. '
+             'Maus links: Schlag (Kette bis 5, ab dem 4. Kopf), halten: schwerer Schlag (stößt um, bricht den Block). Holt einer rot aus: Maus rechts kurz vor dem Treffer = Konter (zu früh = du steckst ein; der Blocker verliert den Schläger). '
+             'Leertaste: Ausweichen (mit W A S D in eine Richtung). E: Greifen, dann Maus links Kniestoß, E nochmal: Werfen (in andere hinein) – steht eine Kiste daneben: Umgebungs-Angriff. '
+             'R: Pistole, Maus rechts halten: Zielen über die Schulter, Maus links: Schuss (Kopf ×4); ohne Zielen streut es mehr, jeder Schuss mehr (Rückstoß). Q an Kiste, Auto oder Wand: Deckung (geduckt; Zielen = herausschauen, Schuss ohne Zielen = blind). 0: Runde neu. '
+             'Achte auf: kommt der Schlag sofort, fühlt sich der Treffer an (kurzes Einfrieren, Wackeln, Aufblitzen, Ton), sind Konter-Zeitpunkt und Ausweichen fair, trifft der Schütze dich in der Deckung nie.',
+        fehlt='Figuren sind gestellte Papierpuppen aus Strichen (Stop-Motion-Phasen, 10 Bilder/s), noch keine gezeichneten Phasen von fal (Teil Pb); keine vier Stile, kein Ragdoll, keine Wurfwaffen; '
+              'Figuren der Schicht werden von Kisten nicht verdeckt, nur von Hauswänden; Leute und Polizei reagieren über die vorhandenen Kerne (Zeugen, Fahndung), Polizisten zu Fuß gibt es nicht.'))
+# MH-H P Ende
 # SPIELFASSUNG Anfang: Böden, Himmel, Zugänge (Auftrag 2026-12-03-2135-boden-zugaenge, Bauzettel docs/plan/bauzettel-boden-zugaenge.md) – nur mit SPIEL_KIT=1 und
 # SPIEL_BODEN=probe (Flächen und Türbilder bis 120 m um die 6 Probestellen, Regel 18) oder SPIEL_BODEN=stadt. Himmel, Marken und Taste O gelten überall (Bedienung, keine Bauregel).
 _SBo = os.environ.get('SPIEL_BODEN')
@@ -2248,6 +2262,14 @@ if os.environ.get('SPIEL') == '1':
         html = html.replace(_alt, "out vec4 o;${FARBE}" + _glsl + "\nvoid main(){float t=floor(vuv.x+.5);vec2 q=vp.xz;")
         _k = html.rindex('</script></body></html>'); html = html[:_k] + '</script><script>' + open('tools/karte3/spiel_zugang.js').read() + html[_k:]
 # SPIELFASSUNG Ende
+# MH-H P Anfang: Kern und Schicht des Kampf-Prototyps; Haken für die Kisten im Bild-Durchgang der Wagen (kasten mit KB_AN=0 = Kasten)
+if D.get('kampfprobe'):
+    _alt = "if(autoV.length){if(!autoB)autoB=puffer("
+    assert html.count(_alt) == 1, 'Kampf-Prototyp: Stelle im Motor nicht genau einmal gefunden'
+    html = html.replace(_alt, "if(window.__kpKisten)window.__kpKisten(kasten);" + _alt)
+    _k = html.rindex('</script></body></html>')
+    html = html[:_k] + '</script><script>' + open('src/k3/kampfprobe.js').read() + '\n;' + open('tools/karte3/kampfprobe_schicht.js').read() + html[_k:]
+# MH-H P Ende
 html = html.replace('__MB__', '%.1f' % (len(html.encode()) / 1e6))
 AUS = os.environ.get('AUS') or 'dist/der-block-karte3.html'
 os.makedirs('dist', exist_ok=True); open(AUS, 'w').write(html)
