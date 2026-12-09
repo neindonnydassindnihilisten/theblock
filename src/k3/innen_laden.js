@@ -139,18 +139,22 @@
             if (vorlage === 'theke' && rechteckOkI(ra, rb, jt + nT + nB, jt + nT + nB + nR)) M2.push(kasten((iu0 + ra) * S, (iu0 + rb) * S, vt + T + B, vt + T + B + MASS.regalT, 'regal', MASS.regalH, 'ganz'));
             versuche++;
             if (mut !== 'tresenzu' && !flutOk(M2, [kunde, verk])) { if (M2.length > 1) { M2.pop(); versuche++; if (!flutOk(M2, [kunde, verk])) continue; } else continue; }
+            if (mut === 'regalgang') M2.push(kasten(ua, ub, vt + T + 0.3, vt + T + 0.7, 'regal', MASS.regalH, 'ganz'));   /* Gegenprobe: Regal im Gang */
             wahl = { M2, kunde, verk, vt, Fd, okI, iu0, NU, u0: iu0 * S, u1, quer: RF.quer, kasten, rechteckOkI }; break; } } }
       if (!wahl) { eintrag.grund = 'kein Platz für den Tresen'; continue; }
       // Tische (gast) bzw. Bedienplätze (bedienen) in der Kundenzone, je bis 4 bzw. 3, 0,3 m frei rundum, 0,6 m vom Tresen, nicht vor der Tür
-      if (wahl.okI && (vorlage === 'gast' || vorlage === 'bedienen')) { const Fd = wahl.Fd, g = vorlage === 'gast' ? MASS.tisch : MASS.platz, hh = vorlage === 'gast' ? MASS.tischH : MASS.platzH, max = vorlage === 'gast' ? 4 : 3, ng = Math.round(g / S), gesetzt = []; let n = 0, tv = 0;   // höchstens 8 Flutungen für Tische (Zeit)
+      if (wahl.okI && mut !== 'ohnetische' && (vorlage === 'gast' || vorlage === 'bedienen')) { const Fd = wahl.Fd, g = vorlage === 'gast' ? MASS.tisch : MASS.platz, hh = vorlage === 'gast' ? MASS.tischH : MASS.platzH, max = vorlage === 'gast' ? 4 : 3, ng = Math.round(g / S), gesetzt = []; let n = 0, tv = 0;   // höchstens 8 Flutungen für Tische (Zeit)
         const vmin = wahl.quer ? MASS.tuerFrei + 0.3 : 0.9;
         const d1 = Math.round(1.0 / S), d5 = Math.round(0.5 / S), d3 = Math.round(0.3 / S), dA = Math.round((vorlage === 'gast' ? 1.5 : 0.6) / S);   /* Abstände in Metern (Befund 25); Tische 1,5 m auseinander für Stühle (Befund 4) */
         for (let j = Math.round(vmin / S); (j + ng) * S <= wahl.vt - 1.2 + 1e-6 && n < max && tv < 8; j += d1) for (let i = 0; i + ng < wahl.NU && n < max && tv < 8; i += d5) {
           const u = (wahl.iu0 + i) * S, v = j * S; if (wahl.quer && Math.abs(u + g / 2) < 1.2) continue; if (!wahl.rechteckOkI(i - d3, i + ng + d3, j - d3, j + ng + d3)) continue; if (gesetzt.some(([pi, pj]) => Math.abs(pi - i) < ng + dA && Math.abs(pj - j) < ng + dA)) continue;
           const k2 = wahl.kasten(u, u + g, v, v + g, vorlage === 'gast' ? 'tisch' : 'platz', hh, 'halb'); tv++;
           if (!flutOk(wahl.M2.concat([k2]), [wahl.kunde, wahl.verk])) continue; wahl.M2.push(k2); gesetzt.push([i, j]); n++; } }
+      const ZT = mut === 'treppennah' ? [E.stiegeZ].concat(zonen).filter(Z => Z && inEinheit(...Z.reduce((a2, q) => [a2[0] + q[0] / Z.length, a2[1] + q[1] / Z.length], [0, 0])))[0] : null;
+      if (ZT && wahl.M2.length) { const Z = ZT, zc = Z.reduce((a2, q) => [a2[0] + q[0] / Z.length, a2[1] + q[1] / Z.length], [0, 0]), m0 = wahl.M2[0], mc = m0.poly.reduce((a2, q) => [a2[0] + q[0] / 4, a2[1] + q[1] / 4], [0, 0]);
+        m0.poly = m0.poly.map(q => [q[0] + zc[0] - mc[0], q[1] + zc[1] - mc[1]]); }   /* Gegenprobe: Tresen auf die Stiege */
       for (const m of wahl.M2) moebel.push(Object.assign(m, { poly: m.poly.map(q => [r3(q[0]), r3(q[1])]) }));
-      eintrag.kunde = wahl.kunde.map(r3); eintrag.verkaeufer = wahl.verk.map(r3);
+      eintrag.kunde = (mut === 'platztausch' ? wahl.verk : wahl.kunde).map(r3); eintrag.verkaeufer = (mut === 'platztausch' ? wahl.kunde : wahl.verk).map(r3);   // Gegenproben: ohnetische, regalgang, platztausch, treppennah (Lauf H 11)
       const tr = wahl.M2[0], tm = tr.poly.reduce((s, q) => [s[0] + q[0] / 4, s[1] + q[1] / 4], [0, 0]); eintrag.kasse = [r3(tm[0]), r3(z + MASS.tresH), r3(tm[1])];
     }
   }

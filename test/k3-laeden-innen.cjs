@@ -18,6 +18,14 @@
 //  HL8 Schaufenster: jede Achse S ist eine Öffnung „fenster“ mit Breite ≥ Achse − 0,45 m, Unterkante ≤ gemalte Unterkante (Sockel so des Rasters) + 0,21 m
 //      (Fassung 1 verlangte ≤ 0,75 m über dem Boden – das widerspricht dem gemalten Schaufenster mit Sockel bis 2,4 m, H0 „gleiche Stelle“; LH7)
 //  HL9 fest: haus(nr) zweimal gleich (auch laeden, moebel)
+//  Fassung 3 (Lauf H 11, 09.12.2026, Prüflücken aus dem zweiten Prüfer H2a, vor dem Bau geschrieben):
+//  HL10 Möbel je Vorlage (Befund 16): nur erlaubte Arten (theke: tresen, regal; gast: tresen, tisch; schalter: tresen; bedienen: tresen, platz; halle: keine);
+//       gast ab 30 m² Verkaufsraum ≥ 1 Tisch, bedienen ab 20 m² ≥ 1 Platz; Tische/Plätze ≥ 0,9 m vom Tresen, untereinander ≥ 0,6 m; Regal hinter dem Tresen
+//       (auf der Seite des Verkäufers: Abstand Verkäufer–Regal < Kunde–Regal) und ≥ 0,8 m vom Tresen (Gang)
+//  HL11 Verkäufergang (Befund 18): vom Verkäuferplatz aus ist ein Kreis r 0,3 frei (frei()), und zwischen Tresenrücken und der nächsten Sperre in Richtung
+//       Verkäufer liegen ≥ 0,8 m (Strahl auf 1,0 m Höhe ab 5 cm hinter dem Tresen)
+//  HL12 Lage des Tresens (Befund 19): der Weg (Flutung 0,2 m) von der Ladentür zum Kunden ist kürzer als der zum Verkäufer; Tresen ≥ 1,3 m von der Mitte der Ladentür
+//  HL13 Treppen (Befund 12): kein Möbel auf einer Treppenfläche (haus(nr).treppen) oder einem Lauf des EG; Antritt eines Laufs im Laden erreichbar, kein Möbel ≤ 0,6 m davor
 //  Zeit je Ladenkörper (erster Aufruf): Zusatz der Läden = Zeit mit Läden − Zeit desselben Körpers ohne Läden (--mut ohneladen, eigener Erzeuger): Mittel ≤ 25 ms,
 //      höchstens 150 ms (Fassung 2: der Raum-Erzeuger allein braucht für große Körper bis 300 ms, WH16 – das misst k3-haeuser-innen.cjs)
 // --gegenprobe: Mutationen des Erzeugers (moebelweg, tresenzu, keinlager, tresentuer, vorlagegleich, ohneladen) – jede muss ihre Regel rot machen.
@@ -37,7 +45,9 @@ const VORLAGE = {
   halle: ['werkstatt', 'lager', 'reifen', 'schlosserei', 'spedition', 'bootswerft', 'boxkeller'] };
 const VA = {}; for (const v in VORLAGE) for (const a of VORLAGE[v]) VA[a] = v;
 const R = { tuerTol: 1.5, achsTol: 0.1, hinter: 0.9, tresH: [0.85, 1.15], tresT: [0.5, 0.8], tresL: 1.2, schalterAnteil: 0.6, raster: 0.2, r: 0.3, punktTol: 0.25,
-  tuerWeg: [0.1, 1.3], tuerAbst: 0.3, innenTuer: 0.5, lagerAb: 40, lagerMin: 4, schauB: 0.45, schauY: 0.21, zeitMittel: 25, zeitMax: 150, polyTol: 0.02 };
+  tuerWeg: [0.1, 1.3], tuerAbst: 0.3, innenTuer: 0.5, lagerAb: 40, lagerMin: 4, schauB: 0.45, schauY: 0.21, zeitMittel: 25, zeitMax: 150, polyTol: 0.02,
+  erlaubt: { theke: ['tresen', 'regal'], gast: ['tresen', 'tisch'], schalter: ['tresen'], bedienen: ['tresen', 'platz'], halle: [] }, tischAb: { gast: 30, bedienen: 20 },
+  tischTresen: 0.9, tischTisch: 0.6, gang: 0.8, tuerTresen: 1.3, treppe: 0.6 };
 
 // Körper je Ladentür der Karte (wie das Spiel: nächster Rand ≤ 0,6 m)
 const kante = (h, x, z) => { let bi = 0, bm = 1e9; for (let i = 0; i < h.p.length; i++) { const e = G.abst(x, z, h.p[i], h.p[(i + 1) % h.p.length]); if (e < bm) { bm = e; bi = i; } } return { i: bi, e: bm }; };
@@ -102,8 +112,10 @@ function pruefe(Gen, Gen2, liste) {
       const gi = v => Math.round(v / R.raster);
       if (frei(st[0], st[1])) { seen.set(key(gi(st[0]), gi(st[1])), 1); Q0.push([gi(st[0]), gi(st[1])]); }
       const xs = h.p.map(q => q[0]), zs = h.p.map(q => q[1]), bx = [gi(Math.min(...xs)) - 1, gi(Math.max(...xs)) + 1, gi(Math.min(...zs)) - 1, gi(Math.max(...zs)) + 1];
-      while (Q0.length) { const [i, j] = Q0.pop(); for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = i + di, b = j + dj; if (a < bx[0] || a > bx[1] || b < bx[2] || b > bx[3]) continue; const k2 = key(a, b); if (seen.has(k2)) continue; seen.set(k2, 0);
-        if (!frei(a * R.raster, b * R.raster)) continue; seen.set(k2, 1); Q0.push([a, b]); } }
+      const dist = new Map(); if (Q0.length) dist.set(key(Q0[0][0], Q0[0][1]), 0);
+      for (let qi = 0; qi < Q0.length; qi++) { const [i, j] = Q0[qi], d0 = dist.get(key(i, j)); for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = i + di, b = j + dj; if (a < bx[0] || a > bx[1] || b < bx[2] || b > bx[3]) continue; const k2 = key(a, b); if (seen.has(k2)) continue; seen.set(k2, 0);
+        if (!frei(a * R.raster, b * R.raster)) continue; seen.set(k2, 1); dist.set(k2, d0 + 1); Q0.push([a, b]); } }
+      const wegZu = (p, tol) => { let m = Infinity; for (let i = gi(p[0] - tol); i <= gi(p[0] + tol); i++) for (let j = gi(p[1] - tol); j <= gi(p[1] + tol); j++) { const d = dist.get(key(i, j)); if (d !== undefined && Math.hypot(i * R.raster - p[0], j * R.raster - p[1]) <= tol + 1e-9) m = Math.min(m, d); } return m; };
       const erreicht = (p, tol) => { for (let i = gi(p[0] - tol); i <= gi(p[0] + tol); i++) for (let j = gi(p[1] - tol); j <= gi(p[1] + tol); j++) if (seen.get(key(i, j)) === 1 && Math.hypot(i * R.raster - p[0], j * R.raster - p[1]) <= tol + 1e-9) return true; return false; };
       const raumErreicht = r => { for (const [k2, v] of seen) if (v === 1) { const i = Math.round(k2 / 100003), j = k2 - i * 100003; if (G.drin(r.poly, i * R.raster, j * R.raster)) return true; } return false; };
       if (!seen.size) add('HL4', h.nr, id + ' Start nicht frei');
@@ -117,6 +129,37 @@ function pruefe(Gen, Gen2, liste) {
             const hy = tr.y1 + 0.35, A2 = [L.kunde[0], hy, L.kunde[1]], B2 = [L.verkaeufer[0], hy, L.verkaeufer[1]]; if (!Gen.strahl(h.nr, A2, B2)) add('HL5', h.nr, id + ' Strahl über dem Tresen gesperrt'); } } }
       // HL6 Innentüren des Ladens: Öffnungen in Wänden zwischen Laden-Räumen – Möbel ≥ 0,5 m vom Mittelpunkt jeder Lücke, die der Prüfling als tueren meldet
       for (const it of L.innentueren || []) for (const m of MB) if (polyAbst(m.poly, it[0], it[1]) < R.innenTuer) add('HL6', h.nr, id + ' ' + m.art + ' vor Innentür');
+      // HL10 Möbel je Vorlage
+      const ML = MB.filter(m => m.laden === id), flV = verkauf.reduce((s2, r) => s2 + Math.abs(G.flaeche(r.poly)), 0);
+      for (const m of ML) if (!R.erlaubt[soll].includes(m.art)) add('HL10', h.nr, id + ' ' + soll + ' mit ' + m.art);
+      if (!L.geteilt && R.tischAb[soll] !== undefined && flV >= R.tischAb[soll]) { const art2 = soll === 'gast' ? 'tisch' : 'platz'; if (!ML.some(m => m.art === art2)) add('HL10', h.nr, id + ' ' + soll + ' ohne ' + art2 + ' (' + flV.toFixed(0) + ' m²)'); }
+      const TT = ML.filter(m => m.art === 'tisch' || m.art === 'platz');
+      for (let i = 0; i < TT.length; i++) { if (tr && polyPolyAbst(TT[i].poly, tr.poly) < R.tischTresen - 0.005) add('HL10', h.nr, id + ' ' + TT[i].art + ' ' + polyPolyAbst(TT[i].poly, tr.poly).toFixed(2) + ' m vom Tresen');
+        for (let j = i + 1; j < TT.length; j++) if (polyPolyAbst(TT[i].poly, TT[j].poly) < R.tischTisch - 0.005) add('HL10', h.nr, id + ' ' + TT[i].art + 'e zu dicht ' + polyPolyAbst(TT[i].poly, TT[j].poly).toFixed(2)); }
+      for (const m of ML.filter(m => m.art === 'regal')) { if (!tr || !L.kunde || !L.verkaeufer) { add('HL10', h.nr, id + ' Regal ohne Tresen'); continue; }
+        if (polyAbst(m.poly, L.verkaeufer[0], L.verkaeufer[1]) >= polyAbst(m.poly, L.kunde[0], L.kunde[1])) add('HL10', h.nr, id + ' Regal auf der Kundenseite');
+        if (polyPolyAbst(m.poly, tr.poly) < R.gang - 0.005) add('HL10', h.nr, id + ' Regal ' + polyPolyAbst(m.poly, tr.poly).toFixed(2) + ' m hinter dem Tresen'); }
+      // HL11 Verkäufergang
+      if (tr && L.verkaeufer && L.kunde) { if (!frei(L.verkaeufer[0], L.verkaeufer[1])) add('HL11', h.nr, id + ' Verkäuferplatz nicht frei');
+        const Q = tr.poly, s1 = Math.hypot(Q[1][0] - Q[0][0], Q[1][1] - Q[0][1]), s2 = Math.hypot(Q[2][0] - Q[1][0], Q[2][1] - Q[1][1]);
+        const lv = s1 >= s2 ? [(Q[1][0] - Q[0][0]) / s1, (Q[1][1] - Q[0][1]) / s1] : [(Q[2][0] - Q[1][0]) / s2, (Q[2][1] - Q[1][1]) / s2], nn = [-lv[1], lv[0]], m = Q.reduce((s3, q) => [s3[0] + q[0] / 4, s3[1] + q[1] / 4], [0, 0]);
+        const sg = ((L.verkaeufer[0] - m[0]) * nn[0] + (L.verkaeufer[1] - m[1]) * nn[1]) >= 0 ? 1 : -1, tief = Math.min(s1, s2);
+        const tl = (L.verkaeufer[0] - m[0]) * lv[0] + (L.verkaeufer[1] - m[1]) * lv[1], A0 = [m[0] + lv[0] * tl + nn[0] * sg * (tief / 2 + 0.05), m[1] + lv[1] * tl + nn[1] * sg * (tief / 2 + 0.05)], B0 = [A0[0] + nn[0] * sg * R.gang, A0[1] + nn[1] * sg * R.gang];
+        if (!Gen.strahl(h.nr, [A0[0], y + 1.0, A0[1]], [B0[0], y + 1.0, B0[1]])) add('HL11', h.nr, id + ' Gang hinter dem Tresen < ' + R.gang + ' m'); }
+      // HL12 Lage des Tresens
+      if (tr && L.kunde && L.verkaeufer) { const wk = wegZu(L.kunde, R.punktTol), wv = wegZu(L.verkaeufer, R.punktTol); if (isFinite(wk) && isFinite(wv) && wk >= wv) add('HL12', h.nr, id + ' Verkäufer näher an der Tür als der Kunde (' + wv + '/' + wk + ')');
+        if (polyAbst(tr.poly, tc[0], tc[1]) < R.tuerTresen - 0.005) add('HL12', h.nr, id + ' Tresen ' + polyAbst(tr.poly, tc[0], tc[1]).toFixed(2) + ' m von der Tür'); }
+      // HL13 Treppen: kein Möbel auf einer Treppenfläche oder einem Lauf; der Antritt jedes untersten Laufs im Laden (0,5 m vor der unteren Kante) ist von der
+      // Ladentür erreichbar und kein Möbel steht näher als 0,6 m daran (Fassung 2 vor dem Bau: die erste Fassung „0,6 m von jeder Treppenfläche“ maß
+      // ungefährliche Schlitze neben dem Geländer – vor dem Ausgangswert nicht gegen die Daten gehalten, LH21)
+      const TP = (H.treppen || []).map(t => t.poly).concat((H.laeufe || []).filter(l => l.y0 < h.z + 2.0).map(l => l.poly));
+      for (const m of ML) for (const P2 of TP) if (m.poly.some(q => G.drin(P2, q[0], q[1])) || P2.some(q => G.drin(m.poly, q[0], q[1]))) { add('HL13', h.nr, id + ' ' + m.art + ' auf der Treppe'); break; }
+      for (const l of (H.laeufe || []).filter(l => l.art === 'lauf' && l.y0 < h.z + 0.3)) { const Q = l.poly; let an = null, tief = Infinity;
+        for (let i = 0; i < 4; i++) { const A = Q[i], B = Q[(i + 1) % 4], kl = Math.hypot(B[0] - A[0], B[1] - A[1]); if (kl > 1.6) continue; const mm = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], c = Q.reduce((s3, q) => [s3[0] + q[0] / 4, s3[1] + q[1] / 4], [0, 0]), dd = Math.hypot(c[0] - mm[0], c[1] - mm[1]), ein = [(c[0] - mm[0]) / dd, (c[1] - mm[1]) / dd];
+          const yb = Gen.boden(h.nr, mm[0] + ein[0] * 0.1, mm[1] + ein[1] * 0.1, h.z + 4); if (yb !== null && yb < tief) { tief = yb; an = [mm[0] - ein[0] * 0.5, mm[1] - ein[1] * 0.5]; } }
+        if (!an || !inVerkauf(an[0], an[1]) && !lager.some(r => G.drin(r.poly, an[0], an[1]))) continue;
+        if (!erreicht(an, R.punktTol)) add('HL13', h.nr, id + ' Antritt der Treppe nicht erreicht ' + an.map(v => v.toFixed(1)));
+        for (const m of ML) if (polyAbst(m.poly, an[0], an[1]) < R.treppe - 0.005) add('HL13', h.nr, id + ' ' + m.art + ' ' + polyAbst(m.poly, an[0], an[1]).toFixed(2) + ' m vor dem Antritt'); }
       // HL7
       if (soll !== 'halle') { const fl = verkauf.concat(lager).reduce((s, r) => s + Math.abs(G.flaeche(r.poly)), 0);
         if (fl >= R.lagerAb) { const ok = lager.filter(r => Math.abs(G.flaeche(r.poly)) >= R.lagerMin && !LD.some(l2 => l2.tuer && G.drin(r.poly, l2.tuer.c[0] + 0, l2.tuer.c[1] + 0)));
@@ -131,12 +174,16 @@ const ladeGen = mut => { const m = require(path.resolve(modul)), K = m.InnenGen 
 let liste = HS; if (arg('--nr')) { const w = new Set(arg('--nr').split(',').map(Number)); liste = HS.filter(h => w.has(h.nr)); }
 const nLaeden = HS.reduce((s, h) => s + ladenTueren[h.nr].length, 0);
 console.log('HL0 Ladentüren der Karte ' + S.tueren.length + ', ohne Körper mit Raster ' + ohneKoerper + '; Läden an Körpern mit Raster ' + nLaeden + ' in ' + HS.length + ' Körpern');
-const regeln = ['HL1', 'HL2', 'HL3', 'HL4', 'HL5', 'HL6', 'HL7', 'HL8', 'HL9'];
+const regeln = ['HL1', 'HL2', 'HL3', 'HL4', 'HL5', 'HL6', 'HL7', 'HL8', 'HL9', 'HL10', 'HL11', 'HL12', 'HL13'];
 if (process.argv.includes('--gegenprobe')) {
-  const SOLLROT = { moebelweg: 'HL5', tresenzu: 'HL4', keinlager: 'HL7', tresentuer: 'HL6', vorlagegleich: 'HL2', ohneladen: 'HL1' };
+  const SOLLROT = { moebelweg: 'HL5', tresenzu: 'HL4', keinlager: 'HL7', tresentuer: 'HL6', vorlagegleich: 'HL2', ohneladen: 'HL1', ohnetische: 'HL10', regalgang: 'HL11', platztausch: 'HL12', treppennah: 'HL13' };
   const stich = HS.filter((_, i) => i % 8 === 0); const basis = pruefe(ladeGen(''), ladeGen(''), stich); const roteBasis = new Set(Object.values(basis.rot).flat().map(s => s.split(':')[0]));
   const gruen = stich.filter(h => !roteBasis.has(String(h.nr))); console.log('Gegenproben auf ' + gruen.length + ' grünen Körpern (Stichprobe ' + stich.length + ')');
-  let ok = 0; for (const [mut, r] of Object.entries(SOLLROT)) { const e = pruefe(ladeGen(mut), ladeGen(mut), gruen); const n = (e.rot[r] || []).length; console.log('GEGENPROBE ' + mut + ': ' + r + (n ? ' schlägt an (' + n + ')' : ' BLEIBT GRÜN') + ' – ' + ((e.rot[r] || [])[0] || '')); if (n) ok++; }
+  // treppennah: Läden mit einer Treppe im Laden sind selten (Stichprobe trifft sie kaum) – diese Gegenprobe läuft über alle grünen Körper mit einem Lauf im EG
+  const mitTreppe = (() => { const G0 = ladeGen(''); return HS.filter(h => { if (roteBasis.has(String(h.nr))) return false; try { const H = G0.haus(h.nr); return (H.laeufe || []).some(l => l.art === 'lauf' && l.y0 < h.z + 0.3) && (H.laeden || []).length; } catch (e) { return false; } }); })();
+  const mitTreppeGruen = (() => { const b2 = pruefe(ladeGen(''), ladeGen(''), mitTreppe), rb = new Set(Object.values(b2.rot).flat().map(s => s.split(':')[0])); return mitTreppe.filter(h => !rb.has(String(h.nr))); })();
+  console.log('treppennah auf ' + mitTreppeGruen.length + ' grünen Körpern mit Lauf im EG');
+  let ok = 0; for (const [mut, r] of Object.entries(SOLLROT)) { const e = pruefe(ladeGen(mut), ladeGen(mut), mut === 'treppennah' ? mitTreppeGruen : gruen); const n = (e.rot[r] || []).length; console.log('GEGENPROBE ' + mut + ': ' + r + (n ? ' schlägt an (' + n + ')' : ' BLEIBT GRÜN') + ' – ' + ((e.rot[r] || [])[0] || '')); if (n) ok++; }
   console.log('Gegenproben ' + ok + ' von ' + Object.keys(SOLLROT).length + ' rot'); process.exit(ok === Object.keys(SOLLROT).length ? 0 : 1);
 }
 let Gen, Gen2; try { Gen = ladeGen(arg('--mut', '')); Gen2 = ladeGen(arg('--mut', '')); } catch (e) { console.log('ERZEUGER FEHLT: ' + e); process.exit(1); }
