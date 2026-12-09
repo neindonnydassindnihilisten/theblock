@@ -114,7 +114,7 @@ const tage = (w, n) => { const t0 = w.W.uhr.tag; for (let d = 1; d <= n; d++) { 
 const FALL = {};
 // Taxi
 FALL.taxi_rufen = { vor: w => { const z = w.D.k3p.telefone.find(t => w.T.TX.platz_bei(t[1], t[2]).length); setz(w.W, z[1], z[2]); geld(w.T, 50); return {}; }, s: 1, folge: w => !!w.T.TX.ruf || w.T.TX.taxis.some(t => t.kunde) || 'kein Taxi unterwegs' };
-FALL.taxi_winken = { vor: w => { const h = ort(w, 'halt_bus'); an(w, h); geld(w.T, 50); w.W.laufe_echt(20); return {}; }, s: 1, folge: w => w.T.TX.taxis.some(t => t.kunde) || 'kein Taxi gewunken', weich: 'kein_taxi' };
+FALL.taxi_winken = { nochmal: 'kein_taxi', vor: w => { const h = ort(w, 'halt_bus'); an(w, h); geld(w.T, 50); w.W.laufe_echt(20); return {}; }, s: 1, folge: w => w.T.TX.taxis.some(t => t.kunde) || 'kein Taxi gewunken', weich: 'kein_taxi' };
 const imTaxi = w => { const z = w.D.k3p.telefone.find(t => w.T.TX.platz_bei(t[1], t[2]).length); setz(w.W, z[1], z[2]); geld(w.T, 200); w.A.tue('taxi_rufen');
   for (let i = 0; i < 400 && !w.T.TX.taxis.some(t => t.kunde && t.zustand === 'steht'); i++) w.W.laufe_echt(1);
   const t = w.T.TX.taxis.find(t => t.kunde && t.zustand === 'steht'); if (!t) return 'Taxi kam nicht'; const p = w.T.TX.pid.get(t.platz); setz(w.W, p.x, p.y); return {}; };
@@ -252,7 +252,16 @@ if (lauf('A2') || lauf('A3')) {
       pruef(A2, f === true, x.id + (f === true ? ': ok, Folge gemessen' : ': Folge fehlt – ' + f));
       if (x.ev.length && lauf('A3')) { const neu = x.ev.filter(a => (w.W.ereignisse.zaehler[a] || 0) > (vorZ[a] || 0)); pruef(A3, neu.length === x.ev.length, x.id + ': Ereignisse ' + x.ev.join(',') + ' → ' + (neu.join(',') || 'keins')); }
     }
+    // im Fahrzeug, drinnen: nur die Handlungen dieser Lage werden angeboten
+    if (e.ok && ['bus_einsteigen', 'tram_einsteigen', 'taxi_einsteigen', 'untertauchen'].includes(x.id)) {
+      const lage = { bus_einsteigen: ['fahrt_bus'], tram_einsteigen: ['fahrt_tram'], taxi_einsteigen: ['fahrt_taxi'], untertauchen: ['drin'] }[x.id];
+      const fremd = w.A.angebote().filter(a => { const y = w.A.je.get(a.h); return !lage.includes(y.wo) && !(x.id === 'untertauchen' && y.drin_ok); });
+      pruef(A2, !fremd.length, x.id + ': danach angeboten ' + (fremd.length ? 'auch ' + fremd.map(a => a.h).join(',') : 'nur ' + lage));
+    }
     // Gegenlage: weit weg von jedem Ort (Ort-Handlungen) bzw. ohne Bedingung → darf nicht gelingen
+    if (x.wo === 'ueberall' && !F.frei) {
+      const g = welt(); weit(g); const r = g.A.tue(x.id, null, v.arg); pruef(A2, !r.ok, x.id + ': Gegenlage frische Welt ohne Vorbereitung → ' + (r.ok ? 'GELUNGEN (falsch)' : r.grund));
+    }
     if (!['ueberall', 'fahrt_taxi', 'fahrt_bus', 'fahrt_tram', 'drin', 'gewahrsam'].includes(x.wo)) {
       const g = welt(); weit(g); const r = g.A.tue(x.id, v.ziel, v.arg); pruef(A2, !r.ok, x.id + ': Gegenlage weit weg → ' + (r.ok ? 'GELUNGEN (falsch)' : r.grund));
     } else if (x.wo !== 'ueberall') {
@@ -266,9 +275,12 @@ const DIST = ['zu_weit', 'keine_tuer', 'kein_ort', 'nichts_hier', 'kein_halt', '
 if (lauf('A4')) {
   const P = 'A4 Angebot = Kern';
   for (const x of gebaut) {
-    if (!x.r) continue;
-    const w = welt();
-    const liste = x.wo === 'unterschlupf' ? w.T.Q.unterschlupfe().map(u => ({ id: u.id, pk: [[u.x, u.y]] })) : w.A.orte(x.wo).filter(o => !x.filter || x.filter(o, w.T, w.D));
+    if (!x.r || x.wo === 'taxi') continue;   // Taxi: kein Ort, sondern ein haltendes Taxi (A2 taxi_einsteigen)
+    let w = welt();
+    const orte = w => x.wo === 'unterschlupf' ? w.T.Q.unterschlupfe().map(u => ({ id: u.id, pk: [[u.x, u.y]] })) : w.A.orte(x.wo).filter(o => !x.filter || x.filter(o, w.T, w.D));
+    // Orte, die erst durch einen Zustand passen (eigene Wohnung, Stelle, Schutzgeld): Lage aus dem Fall herstellen
+    if (!orte(w).length && FALL[x.id]) { const v = FALL[x.id].vor(w); if (typeof v === 'string') { pruef(P, false, x.id + ': Lage für A4 nicht herstellbar – ' + v); continue; } }
+    const liste = orte(w);
     if (!liste.length) { pruef(P, false, x.id + ': keine Orte (' + x.wo + ')'); continue; }
     const r = x.r(w.T); let n = 0;
     for (const o of liste.slice(0, 4)) {
@@ -278,6 +290,8 @@ if (lauf('A4')) {
       const Z = w.A.ziele(x).map(z => z.id);
       if (!Z.includes(o.id)) { pruef(P, false, x.id + ' ' + o.id + ': am Rand innen nicht angeboten'); continue; }
       const roh = x.tue(w.T, o.id, FALL[x.id] && FALL[x.id].arg0); const e = AK3.form(roh);
+      // gelungen: der Zustand hat sich geändert (drinnen, gekauft …) – für den Außen-Fall und den nächsten Ort eine frische Welt in derselben Lage
+      if (e.ok) { w = welt(); if (!orte(w).length && FALL[x.id]) FALL[x.id].vor(w); }
       if (!e.ok && DIST.includes(e.grund)) pruef(P, false, x.id + ' ' + o.id + ': angeboten, Kern sagt „' + e.grund + '“');
       // außen: 1 m über dem Rand, weg von allen Punkten des Orts
       setz(w.W, p[0] + ux * (r + 1), p[1] + uy * (r + 1));

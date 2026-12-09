@@ -82,13 +82,16 @@
 
   // Wirtschaft (Entscheidungen 25.11.; Überfälle 29.11.)
   const Q_WI = 'Entsch. 25.11.: Einfluss des Spielers „Überfälle schaden, Schutzgeld, eigene Betriebe, Lieferungen“; 29.11. „Überfälle schwerer“';
-  const offenerLaden = (o, T) => { const s = T.Be && T.Be.S && T.Be.S.get(o.id); return !!(s && s.handel); };
+  // wo der Betriebe-Kern es überhaupt zulässt (Handel, Einzelhändler – keine Kette): dieselben festen Merkmale wie betriebe.js, keine Uhr, kein Abstand
+  const offenerLaden = (o, T) => { const s = T.Be && T.Be.S && T.Be.S.get(o.id); return !!(s && s.handel && T.Be.einzel(s.L)); };
+  const eigenerLaden = (o, T) => { const s = T.Be && T.Be.S && T.Be.S.get(o.id); return !!(s && s.eigen); };
+  const schutzLaden = (o, T) => { const s = T.Be && T.Be.S && T.Be.S.get(o.id); return !!(s && s.schutz); };
   h('ueberfall', 'Wirtschaft', 'Laden überfallen', Q_WI, { wo: 'laden', filter: offenerLaden, r: R('Be', 'nah_m', 8), kern: 'betriebe.js', aufruf: 'Be.ueberfall(laden)', ev: ['ueberfall_laden'], folge: 'nach dem Hierbleiben Beute aus der Kasse (schwarz), Zeugen, Viertel vorsichtig', tue: (T, z) => T.Be.ueberfall(z) });
   h('schutzgeld_fordern', 'Wirtschaft', 'Schutzgeld fordern', Q_WI, { wo: 'laden', filter: offenerLaden, r: R('Be', 'nah_m', 8), kern: 'betriebe.js', aufruf: 'Be.schutzgeld_fordern(laden)', ev: ['schutzgeld_gefordert'], folge: 'Laden zahlt ab jetzt jede Woche', tue: (T, z) => T.Be.schutzgeld_fordern(z) });
-  h('schutzgeld_abholen', 'Wirtschaft', 'Schutzgeld abholen', Q_WI, { wo: 'laden', filter: offenerLaden, r: R('Be', 'nah_m', 8), kern: 'betriebe.js', aufruf: 'Be.schutzgeld_abholen(laden)', ev: ['schutzgeld_abgeholt'], folge: 'Bargeld (schwarz) mehr', tue: (T, z) => T.Be.schutzgeld_abholen(z) });
+  h('schutzgeld_abholen', 'Wirtschaft', 'Schutzgeld abholen', Q_WI, { wo: 'laden', filter: schutzLaden, r: R('Be', 'nah_m', 8), kern: 'betriebe.js', aufruf: 'Be.schutzgeld_abholen(laden)', ev: ['schutzgeld_abgeholt'], folge: 'Bargeld (schwarz) mehr', tue: (T, z) => T.Be.schutzgeld_abholen(z) });
   h('betrieb_kaufen', 'Wirtschaft', 'Betrieb kaufen', Q_WI, { wo: 'laden', filter: offenerLaden, r: R('Be', 'nah_m', 8), kern: 'betriebe.js', aufruf: 'Be.kaufen(laden)', ev: ['betrieb_gekauft'], folge: 'Betrieb gehört der Figur, Einnahmen sammeln sich', tue: (T, z) => T.Be.kaufen(z) });
-  h('einnahmen_abholen', 'Wirtschaft', 'Einnahmen abholen', Q_WI, { wo: 'laden', filter: offenerLaden, r: R('Be', 'nah_m', 8), kern: 'betriebe.js', aufruf: 'Be.abholen(laden)', ev: [], folge: 'Bargeld (sauber) mehr', tue: (T, z) => T.Be.abholen(z) });
-  h('waschen', 'Wirtschaft', 'Schwarzgeld zum Waschen einlegen', Q_WI, { wo: 'laden', filter: offenerLaden, r: R('Be', 'nah_m', 8), kern: 'betriebe.js', aufruf: 'Be.einlegen(laden, pf)', ev: [], folge: 'Schwarzgeld weniger; kommt über die Kasse sauber zurück (Obergrenze)', tue: (T, z, a) => T.Be.einlegen(z, a) });
+  h('einnahmen_abholen', 'Wirtschaft', 'Einnahmen abholen', Q_WI, { wo: 'laden', filter: eigenerLaden, r: R('Be', 'nah_m', 8), kern: 'betriebe.js', aufruf: 'Be.abholen(laden)', ev: [], folge: 'Bargeld (sauber) mehr', tue: (T, z) => T.Be.abholen(z) });
+  h('waschen', 'Wirtschaft', 'Schwarzgeld zum Waschen einlegen', Q_WI, { wo: 'laden', filter: eigenerLaden, r: R('Be', 'nah_m', 8), kern: 'betriebe.js', aufruf: 'Be.einlegen(laden, pf)', ev: [], folge: 'Schwarzgeld weniger; kommt über die Kasse sauber zurück (Obergrenze)', tue: (T, z, a) => T.Be.einlegen(z, a) });
   h('lieferung', 'Wirtschaft', 'Ware liefern (Lieferfahrer)', Q_WI, { wo: 'laden', kern: '–', paket: 'R1', luecke: 'Lieferfahrer (A7c) nie gebaut; der Lieferwagen-Kern fährt nur selbst' });
 
   // Leute (Entscheidungen 25.11.)
@@ -105,7 +108,7 @@
   h('schicht_beginnen', 'Jobs', 'Schicht beginnen', Q_JOB, { wo: 'laden', filter: (o, T) => !!(T.Ar && T.Ar.stelle && T.Ar.stelle.id === o.id), r: R('Ar', 'nah_m', 8), kern: 'arbeit.js', aufruf: 'Ar.beginnen()', ev: ['job_schicht'], folge: 'Schicht läuft, Lohn am Ende', tue: T => T.Ar.beginnen() });
   h('schicht_beenden', 'Jobs', 'Schicht beenden', Q_JOB, { wo: 'ueberall', kern: 'arbeit.js', aufruf: 'Ar.beenden()', ev: ['arbeit_schicht_ende'], folge: 'Lohn bar (sauber)', tue: T => T.Ar.beenden() });
   h('kuendigen', 'Jobs', 'Kündigen', Q_JOB, { wo: 'ueberall', kern: 'arbeit.js', aufruf: 'Ar.kuendigen()', ev: [], folge: 'keine Stelle mehr', tue: T => T.Ar.kuendigen() });
-  h('kurier_annehmen', 'Jobs', 'Kurier-Runde annehmen', Q_JOB, { wo: 'laden', filter: (o, T) => o.laden === (T.Ku && T.Ku.R ? T.Ku.R.art : 'kiosk'), r: R('Ku', 'nah_m', 8), kern: 'kurier.js', aufruf: 'Ku.annehmen(kiosk)', ev: ['job_kurier'], folge: 'Päckchen an Haustüren bringen', tue: (T, z) => T.Ku.annehmen(z) });
+  h('kurier_annehmen', 'Jobs', 'Kurier-Runde annehmen', Q_JOB, { wo: 'laden', filter: (o, T) => o.laden === (T.Ku && T.Ku.R ? T.Ku.R.art : 'kiosk'), r: R('Ku', 'nah_m', 8), kern: 'kurier.js', aufruf: 'Ku.annehmen(kiosk)', ev: [], ev_spaeter: ['job_kurier'], folge: 'Päckchen an Haustüren bringen', tue: (T, z) => T.Ku.annehmen(z) });
   h('kurier_aufgeben', 'Jobs', 'Kurier-Runde aufgeben', Q_JOB, { wo: 'ueberall', kern: 'kurier.js', aufruf: 'Ku.aufgeben()', ev: [], folge: 'Runde endet', tue: T => T.Ku.aufgeben() });
   h('pfand_abgeben', 'Jobs', 'Pfandflaschen abgeben', Q_JOB, { wo: 'laden', filter: (o, T) => (T.Kk && T.Kk.R ? T.Kk.R.pfand_arten : []).includes(o.laden), r: R('Kk', 'nah_m', 8), kern: 'kleinkram.js', aufruf: 'Kk.abgeben(laden)', ev: [], folge: 'Pfand bar', tue: (T, z) => T.Kk.abgeben(z) });
   h('gitarre_kaufen', 'Jobs', 'Gitarre kaufen', Q_JOB, { wo: 'laden', filter: (o, T) => o.laden === (T.Kk && T.Kk.R ? T.Kk.R.gitarre_art : 'troedel'), r: R('Kk', 'nah_m', 8), kern: 'kleinkram.js', aufruf: 'Kk.kaufe_gitarre(laden)', ev: [], folge: 'Gitarre dabei', tue: (T, z) => T.Kk.kaufe_gitarre(z) });
@@ -226,13 +229,14 @@
       const T = this.T; if (!T[kurz(x)]) return this._erg(hid, { ok: false, grund: 'kern_fehlt' });
       const Z = this.ziele(x); let z = null;
       if (x.wo === 'person') { z = Z.length ? Z[0].id : null; if (ziel != null && z && z.nr !== ziel) z = (T.F.leute.find(m => m.nr === ziel)) || null; if (!z) return this._erg(hid, { ok: false, grund: 'niemand_da' }); }
-      else if (Z.length) z = ziel != null ? (Z.find(q => q.id === ziel) || {}).id ?? null : Z[0].id;
-      if (!Z.length || (ziel != null && x.wo !== 'person' && z === null)) return this._erg(hid, { ok: false, grund: 'nicht_hier' });
+      else if (Z.length && !ORTLOS.has(x.wo)) z = ziel != null ? (Z.find(q => q.id === ziel) || {}).id ?? null : Z[0].id;
+      if (!Z.length || (ziel != null && x.wo !== 'person' && !ORTLOS.has(x.wo) && z === null)) return this._erg(hid, { ok: false, grund: 'nicht_hier' });
       const roh = x.tue(T, z, arg);
       return this._erg(hid, form(roh), roh);
     }
     _erg(hid, e, roh) { e.roh = roh; this.z[e.ok ? 'ok' : 'nein']++; const j = this.z.je[hid] = this.z.je[hid] || { ok: 0, nein: 0 }; j[e.ok ? 'ok' : 'nein']++; return e; }
   }
+  const ORTLOS = new Set(['ueberall', 'fahrt_taxi', 'fahrt_bus', 'fahrt_tram', 'drin', 'gewahrsam', 'taxi']);
   // Kurzname des Teils, den eine Handlung braucht (aus dem Aufruf „TX.winken()“)
   function kurz(x) { return x.aufruf ? x.aufruf.split('.')[0] : ''; }
   // Antworten der Kerne in eine Form bringen: { ok, grund }
