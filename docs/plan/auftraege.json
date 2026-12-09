@@ -40328,6 +40328,39 @@
     "zeit": "09.12.2026, 13:5x (Zusammenführen in claude/project-thread-u7fbq2, jetzt; Raster-Stadt Hauptfassung)"
    },
    "system": "spielstand"
+  },
+  {
+   "id": "2026-12-09-1418-u3b",
+   "zeit": "2026-12-09 14:18",
+   "eingetragen": "2026-12-09 14:20",
+   "wortlaut": "Geplanter Lauf Strang M (strang-lauf.md 6b): Paket U3, Teil b – Inventar/Beutel und Telefon (mechaniken-plan.md, Paket U: „Telefon/Telefonzelle, Inventar, Meldungen, Aktionsanzeige der Aktionsschicht; ersetzt das Entwickler-Fenster als Bedienung“; erfahrungen.md 15: „Beutel in Reitern (Waffen, Währung, Sammlung, Stand), Klick rüstet aus“). U3 geteilt: U3a Karte (fertig), U3b Beutel und Telefon, U3c Statistikseite.",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "menue",
+   "deutung": "Neuer Kern src/k3/beutel.js (ohne Seite): liest aus den Kernen (Polizei II Inventar, Schuss, Wurf, Nahkampf, Inventar C8, Geld, Leben) die vier Reiter des Beutels – Waffen (Faust, alle Waffen im Besitz, Hand markiert, Munition/Stück), Währung (Bargeld, davon schwarz = Portemonnaie), Sammlung (Ausrüstung, Beute, Ware), Stand (Plätze, Gewicht, Tempo, vermummt, sichtbar, Leben) – und sagt, welche Handlung der Aktionsschicht ein Klick auslöst (Waffe → waffe_waehlen, Sturmhaube → auf/ab). Telefon: der Kern sagt aus telefon.js, was der Hörer zeigt (Angebot nach dem Abnehmen: Art, Lohn, Frist; laufender Auftrag: Schritt, Ziel, Restzeit) und welches Ziel auf Karte und Minikarte steht. Schicht tools/karte3/beutel_schicht.js zeichnet beides (Platzhalter, keine Bilder); Taste für den Beutel aus der Belegung; Ausführen nur über die Aktionsschicht.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst: Node-Prüfung des Beutel-Kerns (Ausgangswert ohne Kern) mit Gegenproben; Welttest Beutel und Telefon mit Ausgangswert auf der Hauptfassung vor U3b",
+     "status": "offen",
+     "pruefung": []
+    },
+    {
+     "nr": 2,
+     "text": "Kern src/k3/beutel.js und Schicht in der Hauptfassung (MH_M=1): vier Reiter, Klick rüstet aus (über die Aktionsschicht), Hörer mit Angebot und Auftrag, Ziel auf Karte; Node- und Welttest grün, Ladetest grün, Sprungpunkt „Test: Beutel – …“ und „Test: Telefon – …“",
+     "status": "offen",
+     "pruefung": []
+    },
+    {
+     "nr": 3,
+     "text": "Zweiter Prüfer, Befunde behoben",
+     "status": "offen",
+     "pruefung": []
+    }
+   ]
   }
  ]
 }
