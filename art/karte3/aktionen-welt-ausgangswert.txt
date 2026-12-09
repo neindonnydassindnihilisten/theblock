@@ -1,0 +1,11 @@
+=== Welttest Aktionsschicht (test/k3-aktionen-welt.cjs) · der-block-spiel-raster-stadt.html · 2026-12-09T06:24:26.721Z ===
+  ✗ AW0 – window.__aktionen fehlt (Schicht nicht eingebaut)
+  ✗ AW1 – Schicht fehlt
+  ✗ AW2 – Schicht fehlt
+  ✗ AW3 – Schicht fehlt
+  ✗ AW4 – Schicht fehlt
+  ✗ AW5 – Schicht fehlt
+  ✗ AW6 – Schicht fehlt
+  ✗ AW7 – Schicht fehlt
+ERGEBNIS: 0 von 8 Prüfungen grün
+EXIT 1
