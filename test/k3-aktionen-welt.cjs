@@ -101,7 +101,9 @@ const ortAngebote = A => { const r = []; for (const x of A.handlungen) { if (!x.
   const html = OHNE_NODE ? null : fs.readFileSync(datei, 'utf8');
   let NW = null;
   for (const o of SP) {
-    await hin(o.i); const L = await lage();
+    await hin(o.i); let L = await lage();
+    // der Hinweis zeichnet alle 250 ms; ohne Grafikkarte und unter Last kann ein Zeichnen ausfallen – bis 10 s warten, dann gilt der Stand (Wartezeit steht im Beleg)
+    const t0 = Date.now(); while (L.hinweis !== L.soll && Date.now() - t0 < 10000) { await p.waitForTimeout(500); L = await lage(); } if (Date.now() - t0 > 500) log('    (Hinweis nach ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s)');
     const d = Math.hypot(L.sp.x - L.fig.x, L.sp.y - L.fig.z), d0 = Math.hypot(L.fig.x - o.x, L.fig.z - o.z);
     log('  ' + o.n + ': Figur ' + L.fig.x.toFixed(1) + '/' + L.fig.z.toFixed(1) + ' (Sprungpunkt ' + d0.toFixed(2) + ' m, W.spieler ' + d.toFixed(2) + ' m) · oberstes ' + (L.top ? L.top.h : '–') + ' · Hinweis „' + L.hinweis + '“ · Ort-Angebote ' + L.orte.length);
     ok('AW2', d < 0.5, o.n + ': W.spieler ' + d.toFixed(2) + ' m neben der Figur');

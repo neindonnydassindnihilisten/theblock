@@ -39009,22 +39009,92 @@
     {
      "nr": 1,
      "text": "Prüfung zuerst: Welttest der Aktionsschicht in der Spieldatei, Ausgangswert auf der heutigen Hauptfassung rot, Gegenproben",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/aktionen-welt-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 0 von 8"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/aktionen-welt-gegenproben.txt",
+       "enthaelt": [
+        "GEGENPROBEN: 9 von 9 wie erwartet",
+        "GEGENPROBE kampf: AW6 rot"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
      "text": "Schicht in der Hauptfassung (MH_M=1): T vollständig, Hinweis [E] am Ort, Menü L aus der Aktionsschicht, Varianten für Handlungen mit Argument",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/karte3/aktionen_schicht.js",
+       "enthaelt": [
+        "window.__aktionenEintraege",
+        "W-M1-9"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/aktionen-welt.txt",
+       "enthaelt": [
+        "ERGEBNIS: 8 von 8 Prüfungen grün",
+        "EXIT 0",
+        "fehlt: –"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
      "text": "Sprungpunkte „Test: Aktion – …“ in „Neu zum Testen“, Ladetest grün, Hauptfassung neu gebaut",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/aktionen-ladetest.txt",
+       "enthaelt": [
+        "LADETEST: ok"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/aktionen-welt.txt",
+       "enthaelt": [
+        "Sprungpunkte „Test: Aktion – …“: 6"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "dist/der-block-spiel-raster-stadt.html",
+       "enthaelt": [
+        "Test: Aktion – Kiosk",
+        "K3.Aktionen3"
+       ]
+      }
+     ]
     },
     {
      "nr": 4,
      "text": "Zweiter Prüfer, Befunde behoben",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/lehren-m.md",
+       "enthaelt": [
+        "LM14",
+        "LM16"
+       ]
+      }
+     ]
     }
    ],
    "vorab": {
@@ -39061,7 +39131,8 @@
      "regel": "Zweiter Prüfer nach dem Einbau; Befunde sind Fehler und werden behoben."
     }
    },
-   "status": "offen"
+   "status": "erfüllt",
+   "pruefer": "Zweiter Prüfer (Subagent, 09.12., 07:3x): 17 Befunde – behoben (Beträge wie Probe, Feilschen in 50-Pf-Schritten, Tasche ablegen, Drinnen nur am Laden und Menü wirkt am gezeigten Ort, Flugsicht, AW6 ohne Wirkung, Gruppen, Hinweis bei offenem Menü, AW7 leere Listen, Gegenproben-Beleg, AW3 Soll aus dem Kern, AW1 alle Teile, AW4 Bargeld und Fehlschlag, AW5 Enter, Gruppen/Faktor/Reihenfolge ohne Quelle → W-M1-9/10). Offen: Drinnen-Ansicht nicht im Welttest."
   }
  ]
 }
