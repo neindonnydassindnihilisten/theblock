@@ -1,9 +1,9 @@
 {
- "status": "frei",
- "start": "2026-12-09 09:49",
- "herzschlag": "2026-12-09 10:40",
+ "status": "läuft",
+ "start": "2026-12-09 10:48",
+ "herzschlag": "2026-12-09 10:48",
  "strang": "H",
- "auftrag": "2026-12-09-0949-h1",
- "paket": "H1c fertig (Häuser begehbar im Umkreis, Grauraum); nächstes: H1b Fenster als Öffnungen (mit Schnitt von oben, Frage 7)",
- "notiz": "Lauf H 7 (2026-12-09 09:49–2026-12-09 10:40[11:]): Vorprüfung WH27 (WH28, Frage 6), H1c fertig, Hauptfassung ad6b5a3ad14b als AKTUELL"
+ "auftrag": "2026-12-09-1048-h1b",
+ "paket": "H1b Fenster als Öffnungen (begonnen)",
+ "notiz": "Lauf H 8 (2026-12-09 10:48–): H1b"
 }
