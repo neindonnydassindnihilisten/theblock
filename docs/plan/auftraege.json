@@ -39624,6 +39624,64 @@
      "pruefung": []
     }
    ]
+  },
+  {
+   "id": "2026-12-09-1048-h1b",
+   "zeit": "2026-12-09 10:48",
+   "eingetragen": "2026-12-09 10:5x",
+   "wortlaut": "Geplanter Lauf Strang H (strang-lauf.md 6b): H1b Fenster als Öffnungen – die Fassade aus dem Raster bekommt im Umkreis echte Öffnungen (Glas durchsichtig, zerbrechlich als Zustand), innen Laibung und Brüstung; Fenster außen = innen; Blick hinaus und hinein.",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "haeuser-innen",
+   "deutung": "H1b als Teil der Schicht haus_innen_schicht.js plus kleiner Haken im Raster-Code (MH-H H1b in welt3.py): beim Bau der Fassade wird je Fensterfeld die Lage im Bildpuffer gemerkt; für erzeugte Häuser (Umkreis 60 m) werden diese Felder im Puffer ausgeblendet und als Rahmen um die Öffnung des Erzeugers neu gezeichnet (gleiches Bild, gleiche Bildkoordinaten), dazu Glas (durchsichtig, Zustand ganz/kaputt), Laibung und Brüstung; beim Vergessen wird der Puffer wiederhergestellt. Kollision bleibt: Fenster zu. Motor, fahren.js, Karte, Bilder unverändert; keine fal-Bilder.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Weltprüfung test/k3-haus-fenster-welt.cjs HF1–HF7 vor dem Bau geschrieben, Ausgangswert rot",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hf-vorher.txt",
+       "enthaelt": [
+        "HF1 ROT"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Fenster als Öffnungen in der Hauptfassung, Weltprüfung grün, Gegenproben rot",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hf-nachher.txt",
+       "enthaelt": [
+        "ALLES GRÜN",
+        "rc=0"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Ladetest der Hauptfassung grün, Sprungpunkt in Neu zum Testen, zweiter Prüfer, Kurzstand",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-h.md",
+       "enthaelt": [
+        "Lauf H 8"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }
