@@ -38745,7 +38745,42 @@
      "text": "Zusammenspiel: Schlag auf Crew-Mitglied ändert Respekt, Eingreifen beendet Szene",
      "status": "offen"
     }
-   ]
+   ],
+   "vorab": {
+    "f1": "Daten: Objekt D der Hauptfassung, Felder k3lb (Krankenhaus KH1, 18 Apotheken, 27 Imbisse mit auf und preis), k3sw (3 Händler), k3wf (12 Läden mit sortiment), k3iv (10 Läden mit sortiment), k3cr (2 Crews, 19 Viertel); Unterschlupfe aus k3p2 – gezählt mit /tmp/d.cjs, nicht aus Namen.",
+    "f2": "Annahmen: die C-Kerne messen von x/y dieser Datensätze; Inventar-Ablagen = Unterschlupfe; verknuepfe() in Node mit denselben Übergaben wie die Probe-Dateien ergibt dieselbe Welt – je am Quelltext und in A4/A8 geprüft; Ermittlung-Tempo weicht ab (W-M1-6).",
+    "f3": "Ursache der Lücken: die C-Kerne hängen nur in der Seite (Probe-Dateien), nicht in gesamt.js; also Verknüpfung in Node nachbauen (gesamt_c.js), nicht die Kerne ändern.",
+    "f4": "Prüfung test/k3-aktionen.cjs mit Soll-Liste M1b und A8 vor dem Bau; Ausgangswert 6 von 8 (A1, A8 rot) auf aktionen.js vom Stand M1a; Gegenproben in test/k3-aktionen-mutationen.cjs.",
+    "f5": "Noch kein Bild: M1b ändert die Spieldatei nicht. Sichtbar wird es mit M1c (Hinweis „[E] …“ am Ort, Sprungpunkte „Test: Aktion – …“) in der Abendfassung.",
+    "f6": "Kleinster Schritt: Liste docs/plan/aktionen-liste.md (Zeilen M1b) – der Projektinhaber kann vor M1c sagen, welche Handlungen fehlen oder anders sein sollen. Nicht angefasst: Spieldatei, Motor, alle Kerne, Karte."
+   },
+   "gelesen": {
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "jede Handlung der Liste ist in der Welt ausführbar und prüfbar; fehlt einem Kern etwas dafür, steht es als Lücke in der Liste (nicht als Knopf)",
+     "regel": "M1b schließt die Lücken nur mit Kern-Aufrufen; was der Kern nicht kann, bleibt Lücke."
+    },
+    "docs/plan/geplant-nicht-im-plan.md": {
+     "zitat": "Essen wirkt auf den Körper (Bäckerei, Leberkäsweckle, Currywurst) | E, 14.11. 02:21",
+     "regel": "Essen am Imbiss heilt über leben.js; Wirkung auf Figurwerte bleibt M12."
+    },
+    "docs/plan/gamedesign-1125.md": {
+     "zitat": "Kampf ist nicht dabei: Festnahme zieht „Waffen und Ware“ aus einem **Platzhalter-Inventar** ein",
+     "regel": "Kampf kam erst mit Ausbau 27.11.; Inventar von Polizei II bleibt die Schnittstelle (Q.inventar)."
+    },
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Inventar mit Plätzen und Gewicht (große Beute macht langsamer), Werkzeug wie Brecheisen, Bolzenschneider, Bohrmaschine, Sturmhaube",
+     "regel": "Ausrüstung, Sturmhaube, Ablegen im Versteck als Handlungen; Gewicht prüft der Kern."
+    },
+    "docs/plan/strang-lauf.md": {
+     "zitat": "Angefangenes Paket fortsetzen (Kurzstand, git log), sonst das nächste. Lieber eins fertig und geprüft als zwei halb",
+     "regel": "M1b vor M1c fertig prüfen, dann erst Einbau."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "16 Befunde des zweiten Prüfers sind Fehler und werden behoben (Bauzettel Abschnitt 8)."
+    }
+   },
+   "pruefer": "Zweiter Prüfer (Subagent, 09.12., 05:3x): 16 Befunde – Liste und Behebung in bauzettel-aktionen-mh.md Abschnitt 8."
   }
  ]
 }
