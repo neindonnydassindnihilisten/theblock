@@ -37404,30 +37404,84 @@
    "anforderungen": [
     {
      "nr": 1,
-     "text": "Bestand des Ordners „Generierte Visuals“ sichten und mit dem Kollegen durchgehen, was wohin in die Spielfassung kommt (Fragen, Vorschlag zuerst)."
+     "text": "Bestand des Ordners „Generierte Visuals“ sichten und mit dem Kollegen durchgehen, was wohin in die Spielfassung kommt (Fragen, Vorschlag zuerst).",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-bilder-einbauen.md",
+       "enthaelt": [
+        "## Annahmen"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
-     "text": "Bauzettel; Einbau erst nach Okay."
+     "text": "Bauzettel; Einbau erst nach Okay.",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-bilder-einbauen.md",
+       "enthaelt": [
+        "## Annahmen"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
-     "text": "Stufe 1a: Fassaden je Haus (mit Fachwerk) und ruhigere Dächer – erst Probe an 4–6 Stellen mit Referenzbild und zweitem Prüfer, nach Okay die Stadt."
+     "text": "Stufe 1a: Fassaden je Haus (mit Fachwerk) und ruhigere Dächer – erst Probe an 4–6 Stellen mit Referenzbild und zweitem Prüfer, nach Okay die Stadt.",
+     "status": "teilweise",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/bilder-pruefung.txt",
+       "enthaelt": [
+        "B2 ok",
+        "Gegenprobe (B2 muss rot sein"
+       ]
+      }
+     ]
     },
     {
      "nr": 4,
-     "text": "Stufe 1b: Ladenbild und Waren im Menü L, Autobilder beim Händler, Hände in der Ich-Sicht."
+     "text": "Stufe 1b: Ladenbild und Waren im Menü L, Autobilder beim Händler, Hände in der Ich-Sicht.",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/bilder-pruefung.txt",
+       "enthaelt": [
+        "B4 ok",
+        "B5 ok"
+       ]
+      }
+     ]
     },
     {
      "nr": 5,
-     "text": "Stufe 2: Böden und Himmel."
+     "text": "Stufe 2: Böden und Himmel.",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/zugang-pruefung.txt",
+       "enthaelt": [
+        "C1 ok",
+        "C2 ok"
+       ]
+      }
+     ]
     },
     {
      "nr": 6,
-     "text": "Stufe 3: Figuren als Leute, erst als Probe an einer Straße."
+     "text": "Stufe 3: Figuren als Leute, erst als Probe an einer Straße.",
+     "status": "offen"
     }
    ],
-   "status": "in Arbeit",
+   "status": "teilweise",
    "deutung": "Drei Stufen nach dem Bauzettel; jede einzeln geliefert. Fassaden-Regel erst als Probe (Regel 18).",
    "okay": {
     "wortlaut": "Okay, so bauen (Vorschlag)",
@@ -37534,42 +37588,110 @@
    "probe_okay": {
     "wortlaut": "Ja, so auf die Stadt (Vorschlag)",
     "zeit": "03.12.2026, 20:55"
-   }
+   },
+   "fehlt": "Speicher: zweites Fassadenbild per fal erzeugt (Versuch 2), Original noch nicht im Ordner – B1 rot für hinterhaus; Stufe 3 Figuren offen; Böden und Himmel (Stufe 2) im Auftrag 2026-12-03-2135-boden-zugaenge erledigt."
   },
   {
    "id": "2026-12-03-2135-boden-zugaenge",
    "zeit": "2026-12-03 21:35",
    "eingetragen": "03.12.2026, 21:36",
-   "wortlaut": "Kollege, 03.12.2026, 21:35: „folgendes: ich weiß nicht ob du schon boden eingefügt hast, jedefalls sieht man den nicht. vielleicht liegt er ein bisschen zu tief, weil man sieht einfach nur eine platzhalterfarbe als boden. grasflächen und so wären mal gut. lass das zusammen durchegehen. außerdem kann ich keine läden betreten bzw. den kiosk zb nicht aufrufen, gibt es dafür schon eine tastenbelegung? überoüf die mal und sorge dafür, dass das UI besser wird, das wird wirklich langsam wichtig. man irrt so bisschen umher, aber die zugänge zu den jewieligen sachen sollten klar erkennbar sein.“ — Auswahl 21:47: Boden „Mit Himmel zusammen“; Zugänge „Marke am Eingang (Vorschlag), Echte Tür auf die Fassade, die taste l ist doch shcon belegt, damit öffnet mal das menp, nimm eine andere nicht belgete taste“; Betreten „Drinnen-Ansicht als Bild (Vorschlag)“. Bauzettel: „Okay, so bauen (Vorschlag)“.",
+   "wortlaut": "Kollege, 03.12.2026, 21:35: „folgendes: ich weiß nicht ob du schon boden eingefügt hast, jedefalls sieht man den nicht. vielleicht liegt er ein bisschen zu tief, weil man sieht einfach nur eine platzhalterfarbe als boden. grasflächen und so wären mal gut. lass das zusammen durchegehen. außerdem kann ich keine läden betreten bzw. den kiosk zb nicht aufrufen, gibt es dafür schon eine tastenbelegung? überoüf die mal und sorge dafür, dass das UI besser wird, das wird wirklich langsam wichtig. man irrt so bisschen umher, aber die zugänge zu den jewieligen sachen sollten klar erkennbar sein.“ — Auswahl 21:47: Boden „Mit Himmel zusammen“; Zugänge „Marke am Eingang (Vorschlag), Echte Tür auf die Fassade, die taste l ist doch shcon belegt, damit öffnet mal das menp, nimm eine andere nicht belgete taste“; Betreten „Drinnen-Ansicht als Bild (Vorschlag)“. Bauzettel: „Okay, so bauen (Vorschlag)“. — Zur Probe: „Ja, auf die Stadt (Vorschlag)“; Plattenwege „Gitter behalten“; Nächstes „Ladentür mit Schaufenster, Himmel gedeckter + Morgen, Nacht dunkler mit Laternen, Werkstatt/Apotheke als Blatt“.",
    "system": "spielstand",
    "bezug": "2026-12-03-2003-bilder-einbauen",
    "anforderungen": [
     {
      "nr": 1,
-     "text": "Befund Boden und Läden mit Ursache bis zur Codezeile beantwortet, Vorschlag, Rückfrage."
+     "text": "Befund Boden und Läden mit Ursache bis zur Codezeile beantwortet, Vorschlag, Rückfrage.",
+     "status": "erfüllt",
+     "beleg": "art/karte3/zugang-pruefung.txt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-boden-zugaenge.md",
+       "enthaelt": [
+        "## Befund (nachgemessen, 21:40)"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
-     "text": "A Böden aus „Generierte Visuals/art/boden“ auf den flachen Flächen je Code – erst Probe an 6 Stellen, zweiter Prüfer, Okay, dann Stadt."
+     "text": "A Böden aus „Generierte Visuals/art/boden“ auf den flachen Flächen je Code – erst Probe an 6 Stellen, zweiter Prüfer, Okay, dann Stadt.",
+     "status": "erfüllt",
+     "beleg": "art/karte3/zugang-pruefung.txt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/zugang-pruefung.txt",
+       "enthaelt": [
+        "C1 ok",
+        "Gegenprobe (C1 muss rot sein, SPIEL_BODEN_GEGENPROBE=flach): ok, rot"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
-     "text": "B Himmel Tag/Abend/Nacht nach Uhrzeit."
+     "text": "B Himmel Tag/Abend/Nacht nach Uhrzeit.",
+     "status": "erfüllt",
+     "beleg": "art/karte3/zugang-pruefung.txt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/zugang-pruefung.txt",
+       "enthaelt": [
+        "C2 ok"
+       ]
+      }
+     ]
     },
     {
      "nr": 4,
-     "text": "C Marke am Eingang (Kreis mit Symbol, ab 60 m, nicht durch Häuser), Hinweis „O – reingehen“."
+     "text": "C Marke am Eingang (Kreis mit Symbol, ab 60 m, nicht durch Häuser), Hinweis „O – reingehen“.",
+     "status": "erfüllt",
+     "beleg": "art/karte3/zugang-pruefung.txt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/zugang-pruefung.txt",
+       "enthaelt": [
+        "C3 ok"
+       ]
+      }
+     ]
     },
     {
      "nr": 5,
-     "text": "D Türbild an der echten Ladentür."
+     "text": "D Türbild an der echten Ladentür.",
+     "status": "erfüllt",
+     "beleg": "art/karte3/zugang-pruefung.txt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/zugang-pruefung.txt",
+       "enthaelt": [
+        "C4 ok"
+       ]
+      }
+     ]
     },
     {
      "nr": 6,
-     "text": "E Taste O: Drinnen-Ansicht mit Ladenbild und Einträgen des Ladens; Esc/O hinaus; L bleibt."
+     "text": "E Taste O: Drinnen-Ansicht mit Ladenbild und Einträgen des Ladens; Esc/O hinaus; L bleibt.",
+     "status": "erfüllt",
+     "beleg": "art/karte3/zugang-pruefung.txt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/zugang-pruefung.txt",
+       "enthaelt": [
+        "C5 ok"
+       ]
+      }
+     ]
     }
    ],
-   "status": "in Arbeit",
+   "status": "erfüllt",
    "deutung": "Gemeldete Fehler: erst beantworten (Stelle, Ursache, Vorschlag, Okay?), nicht beheben; Boden und UI zusammen durchgehen.",
    "okay": {
     "wortlaut": "Okay, so bauen (Vorschlag)",
@@ -37652,7 +37774,38 @@
     ],
     "behoben": "1–3 (Maßstab nach Steingröße), 6 (Rasen entsättigt), 10 (Verdeckung in 3D in allen Sichten; Kreis liegt weiter über der Figur), 11 (HUD drinnen aus, Name frei), 14 (Tür 1,2 × 2,4 m), 15 teilweise (30 und 34 → Hof), 18 (7 weitere Stellen: Markt, Siedlung, Wohnhof, Parkplatz, Gewerbe, Speicher, Sonderfläche), 19 (Marke senkrecht vor der Wand, ohne Tür erste freie Stelle zum Gehweg, Zugang nur im Kreis 1,6 m), 25 gezählt (D.tuerOhneWand)",
     "offen_an_kollegen": "4, 5, 7, 8, 9, 12, 13, 16, 17 und die erfundenen Zahlen – neue Bilder oder Entscheidung"
+   },
+   "probe_okay": {
+    "wortlaut": "Ja, auf die Stadt (Vorschlag)",
+    "zeit": "03.12.2026, 23:2x",
+    "dazu": "Plattenwege: „Gitter behalten“; Nächstes: „Ladentür mit Schaufenster, Himmel gedeckter + Morgen, Nacht dunkler mit Laternen, Werkstatt/Apotheke als Blatt“"
    }
+  },
+  {
+   "id": "2026-12-09-1346-zusammenfuehren",
+   "zeit": "2026-12-09 13:46",
+   "eingetragen": "09.12.2026, 13:48",
+   "wortlaut": "Projektinhaber, 09.12.2026, 13:46: „weiter und bitte mal eine zusammenfassung was passiert ist und was mein kolleg neu gemachtr hat (schau auf github) er hat auch weitergearbeitet und wir sollten jetzt alles vorbereiten um die versionen zusammenzuführen. kann sein, dass er auch schon sachen von github übernommen hat (minimap). geh das mit mir durch.“",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Offene Lieferung abschließen (Abnahme, Commit)."
+    },
+    {
+     "nr": 2,
+     "text": "Zusammenfassung: was seit dem 03.12. hier passiert ist."
+    },
+    {
+     "nr": 3,
+     "text": "Auf GitHub nachsehen, was der Kollege neu gemacht hat (auch ob er schon Teile von hier übernommen hat, z. B. Minimap)."
+    },
+    {
+     "nr": 4,
+     "text": "Zusammenführen vorbereiten und mit dem Projektinhaber durchgehen (Fragen, kein Zusammenführen ohne Okay)."
+    }
+   ],
+   "status": "in Arbeit",
+   "deutung": "Erst lesen und vergleichen, nichts zusammenführen; Plan mit Rückfragen."
   }
  ]
 }

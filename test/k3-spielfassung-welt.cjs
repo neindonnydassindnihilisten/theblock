@@ -42,12 +42,14 @@ if (!datei) { console.log('Aufruf: node k3-spielfassung-welt.cjs <datei> [--gege
   ok('SF3', s3.fehlt.length === 0, 'ohne Knopf: ' + s3.fehlt.join(' | '));
   for (const a of ['kiosk', 'werkstatt', 'autohaendler', 'waffen', 'krankenhaus', 'apotheke', 'telefon', 'haltestelle', 'innen', 'laden']) ok('SF4', (s3.arten[a] || 0) > 0, 'keine Orte der Art ' + a);
   // SF5 – je Fall: an den nächsten Ort der Art, Menü, Eintrag, Zustand vorher/nachher
-  const hin = (art, auto) => p.evaluate(([art, auto]) => { const S = window.__spiel(), o = S.naechster(art, { offen: true, automat: art === 'haltestelle', eindeutig: true }); if (!o) return null; S.hinTest(o, auto); return { n: o.name, x: o.x, y: o.y }; }, [art, !!auto]);
+  const hin = (art, auto) => p.evaluate(([art, auto]) => { const S = window.__spiel(), o = S.naechster(art, { offen: true, automat: art === 'haltestelle', eindeutig: true }); if (!o) return null; S.hinTest(o, auto); return { n: o.name, x: o.x, y: o.y, L: o.L }; }, [art, !!auto]);
   const tue = (t) => p.evaluate(t => window.__spiel().tueTest(t), t);
   const bar = () => p.evaluate(() => { const T = window.__geld().g.stand('sp:bar'); return T.s + T.w; });
   const fall = async (name, art, eintrag, vorher, pruef, auto, vorbereiten) => {
     const o = await hin(art, auto); if (!o) { ok('SF5', false, name + ': kein Ort ' + art); return; }
-    await p.waitForTimeout(1500); if (vorbereiten) { await p.evaluate(vorbereiten); await p.waitForTimeout(300); } const v = await p.evaluate(vorher);
+    await p.waitForTimeout(1500);
+    if (o.L) await p.waitForFunction(L => { const w = window.__wirtschaft && window.__wirtschaft(), h = w && w.hier && w.hier(); return !!(h && h.id === L); }, o.L, { timeout: 15000 }).catch(() => {});   // F85: wi.hier zieht in eigenem Takt nach
+    if (vorbereiten) { await p.evaluate(vorbereiten); await p.waitForTimeout(300); } const v = await p.evaluate(vorher);
     const r = await tue(eintrag); await p.waitForTimeout(800);
     const n = await p.evaluate(vorher); const b = pruef(v, n);
     ok('SF5', b, name + ' bei ' + o.n + ': ' + JSON.stringify(r).slice(0, 160) + ' vorher ' + JSON.stringify(v).slice(0, 80) + ' nachher ' + JSON.stringify(n).slice(0, 80));

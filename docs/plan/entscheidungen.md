@@ -1889,3 +1889,12 @@ Antworten des Projektinhabers im Wortlaut der gewählten Auswahl (16 Fragen in v
 
 ## 03.12.2026, 01:10 – Jobs am Steuer: Taxi zuerst, neue Betriebe, 45 % + Trinkgeld; Kurier K3/K5 (Auftrag 2026-12-03-0045-kurier-k3)
 - Auswahl des Projektinhabers: Reihenfolge „Taxi zuerst“, Arbeitgeber „Neue Betriebe“ (Taxizentrale, Verkehrsbetrieb – Auftrag an den Karten-Chat), Taxi-Lohn „45 % + Trinkgeld“ (Quelle: 45 % der Bareinnahme gerichtlich als angemessen bewertet, iww.de). Kurier K3/K5: „Nur Kurier-Buchungen“.
+
+## 03.12.2026, 20:55 – Bilder aus „Generierte Visuals“: Fassaden je Haus, Dreck rund die Hälfte, Speicher-Bild per fal (Auftrag 2026-12-03-2003-bilder-einbauen)
+- Auswahl des Kollegen: Fassaden-Vielfalt mit Fachwerk, ruhigere Dächer, Ladenbild und Waren im Menü L, Autobilder beim Händler, Hände in der Ich-Sicht; zur Probe „Ja, so auf die Stadt“; Dreck „rund die Hälfte“; Speicher „Zweites Bild per fal (1 Bild)“ – Versuch 2 genommen (Versuch 1 zu hell und orange).
+
+## 04.12.2026, 00:00 – Böden, Himmel, Zugänge: Taste O zum Reingehen, Gitterwege der Platte bleiben (Auftrag 2026-12-03-2135-boden-zugaenge)
+- Auswahl des Kollegen: Boden „Mit Himmel zusammen“; Zugänge „Marke am Eingang“ und „Echte Tür auf die Fassade“; eine freie Taste statt L → O; „Drinnen-Ansicht als Bild“. Zur Probe „Ja, auf die Stadt“, Plattenwege „Gitter behalten“; als Nächstes gewünscht: Ladentür mit Schaufenster, Himmel gedeckter + Morgen, Nacht dunkler mit Laternen, Werkstatt/Apotheke als Blatt (Letzteres umgesetzt).
+
+## 09.12.2026, 13:48 – Zusammenführen vorbereiten (Auftrag 2026-12-09-1346-zusammenfuehren)
+- Wunsch des Projektinhabers: Zusammenfassung, Stand des Kollegen auf GitHub prüfen, Zusammenführen vorbereiten und gemeinsam durchgehen; vorher wird nichts zusammengeführt.
