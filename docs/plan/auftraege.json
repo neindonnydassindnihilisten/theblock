@@ -40306,28 +40306,67 @@
    "anforderungen": [
     {
      "nr": 1,
-     "text": "Offene Lieferung abschließen (Abnahme, Commit)."
+     "text": "Offene Lieferung abschließen (Abnahme, Commit).",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git merge-base --is-ancestor b3a42020 HEAD && echo ok",
+       "erwartet": [
+        "ok"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
-     "text": "Zusammenfassung: was seit dem 03.12. hier passiert ist."
+     "text": "Zusammenfassung: was seit dem 03.12. hier passiert ist.",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/uebergabe.md",
+       "enthaelt": [
+        "Zusammengeführt – Auftrag 2026-12-09-1346"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
-     "text": "Auf GitHub nachsehen, was der Kollege neu gemacht hat (auch ob er schon Teile von hier übernommen hat, z. B. Minimap)."
+     "text": "Auf GitHub nachsehen, was der Kollege neu gemacht hat (auch ob er schon Teile von hier übernommen hat, z. B. Minimap).",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "git merge-base --is-ancestor c46b485e HEAD && echo ok",
+       "erwartet": [
+        "ok"
+       ]
+      }
+     ]
     },
     {
      "nr": 4,
-     "text": "Zusammenführen vorbereiten und mit dem Projektinhaber durchgehen (Fragen, kein Zusammenführen ohne Okay)."
+     "text": "Zusammenführen vorbereiten und mit dem Projektinhaber durchgehen (Fragen, kein Zusammenführen ohne Okay).",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/zusammenfuehren-pruefung.txt",
+       "enthaelt": [
+        "keinen neuen roten Punkt"
+       ]
+      }
+     ]
     }
    ],
-   "status": "in Arbeit",
-   "deutung": "Erst lesen und vergleichen, nichts zusammenführen; Plan mit Rückfragen.",
+   "status": "erfüllt",
+   "deutung": "Zusammenführen fertiger, schon abgenommener Lieferungen (Aufträge 2026-12-03-2003 und 2026-12-03-2135, je mit Start, Lesenachweis und Okay) in den gemeinsamen Zweig; kein neues System gebaut, daher ohne Feld „system“. Der Start für „spielstand“ um 14:01 war eine falsche Wahl und zählt nicht. Okay für die Code-Dateien im Zusammenführen: Auswahl „Seiner (Vorschlag)“.",
    "okay": {
     "wortlaut": "Seiner (Vorschlag)",
     "zeit": "09.12.2026, 13:5x (Zusammenführen in claude/project-thread-u7fbq2, jetzt; Raster-Stadt Hauptfassung)"
-   },
-   "system": "spielstand"
+   }
   }
  ]
 }

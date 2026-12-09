@@ -1,0 +1,7 @@
+Zusammenführen 09.12.2026 (Auftrag 2026-12-09-1346-zusammenfuehren) – Beleg
+Zusammengeführt: claude/ausbau-gesamt (f2704b5a) in claude/project-thread-u7fbq2 (Merge 4f6dd7d7). Code ohne Konflikt.
+Bau der Hauptfassung nach dem Zusammenführen (MH_M=1 MH_H=1 … SPIEL_RASTER=stadt, Testdatei /tmp, nicht eingecheckt): 40,84 MB, rc 0.
+Gegenprobe: derselbe Bau auf dem Stand des Kollegen direkt davor (c46b485e): 40,94 MB, rc 0.
+Spielfassung (test/k3-spielfassung-welt.cjs): nachher SF0 ok, SF1 ok, SF2 ok, SF3 ok, SF4 ok, SF5 ROT, SF6 ok, SF7 ok, SF8 ok · vorher SF0 ok, SF1 ok, SF2 ok, SF3 ok, SF4 ok, SF5 ROT, SF6 ok, SF7 ok, SF8 ok
+Zugänge (test/k3-zugang-welt.cjs): nachher C1 ok, C2 ok, C3 ok, C4 ok, C5 ROT · vorher C1 ok, C2 ok, C3 ok, C4 ok, C5 ROT
+Ergebnis: Das Zusammenführen bringt keinen neuen roten Punkt. SF5 und C5 sind schon vorher rot: mit der Aktionsschicht (MH_M=1, M1c) stehen im Menü L andere Einträge als die, die SF5 und C5 erwarten (z. B. „kein Eintrag Fahrschein kaufen“; drinnen Aktions-Einträge, Menü L leer). Sache von Strang M, nicht behoben (Regel: gemeldeter Befund wird beantwortet).
