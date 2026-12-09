@@ -1,19 +1,21 @@
-=== Welttest Fortschritt (test/k3-statistik-welt.cjs) · der-block-spiel-raster-stadt.html · sha1 779c83053a11 · 2026-12-09T14:32:26.368Z ===
+=== Welttest Fortschritt (test/k3-statistik-welt.cjs) · der-block-spiel-raster-stadt.html · sha1 81ca9eeb3384 · 2026-12-09T14:43:14.568Z ===
 SW0 {"kern":true,"menue":true,"akt":true} · Zustand spiel · Fehler 0
-SW1 Pause ["weiter","speichern","laden","fortschritt","einst","haupt","beenden"] → fortschritt · Abschnitte ["Ruf","Besitz","Sammelsachen","Taten"] · Runde 4→4
+SW1 Pause ["weiter","speichern","laden","fortschritt","einst","haupt","beenden"] → fortschritt · Abschnitte ["Ruf","Besitz","Sammelsachen","Taten"] · Runde 6→6
+SW6 Hörer bei offener Seite 0, im Spiel 1
 SW2 Schuss {"a":true,"r":true,"z":1} · Soll {"ruf":4,"bar":5000,"ton":2,"schuesse":1,"autos":3}
-SW2 Seite {"_":{"Tage in der Stadt":"1"},"Ruf":{"Ruf":"4","Arten von Taten mit Ruf":"0","Große Dinger geschafft":"0","Nächstes [juwelier] ab Ruf 12":"Ruf fehlt 8"},"Besitz":{"Bargeld":"50,00 DM","Konto":"0,00 DM","Verstecke":"0,00 DM","davon schwarz":"0,00 DM","Wohnungen":"0","Mietshäuser":"0","Betriebe":"0","Labore":"0","Autos":"0"},"Sammelsachen":{"Tonträger":"2 von 40"},"Taten":{"Ladenüberfälle":"0","Beute aus Überfällen":"0,00 DM","Leute beraubt":"0","Autos geklaut":"3","Leute niedergestreckt":"0","Leute erschossen":"0","Schüsse":"1","Treffer":"0","Festnahmen":"0","Im Krankenhaus aufgewacht":"0","Telefon-Aufträge geschafft":"0","Kurierrunden geschafft":"0","Rennen gewonnen":"0","Schichten gearbeitet":"0","Lieder gespielt":"0","Ware verkauft (Stück)":"0","Tonnen durchwühlt":"0","Ruf durch Festnahmen verloren":"0"}}
-SW3 Esc → pause · Zurück → fortschritt · Esc → pause
-SW4 gespeichert null
-ABBRUCH: page.waitForFunction: Target page, context or browser has been closed
-    at bereit (/home/user/theblock/test/k3-statistik-welt.cjs:51:43)
-    at /home/user/theblock/test/k3-statistik-welt.cjs:121:11
+SW2 Seite {"_":{"Tage in der Stadt":"1"},"Ruf":{"Ruf":"4","Arten von Taten mit Ruf":"0","Große Dinger geschafft":"0","Nächstes [juwelier] ab Ruf 12":"Ruf fehlt 8"},"Besitz":{"Bargeld":"50,00 DM","Konto":"0,00 DM","Verstecke":"0,00 DM","davon schwarz":"0,00 DM","Wohnungen":"0","Mietshäuser":"0","Betriebe":"0","Labore":"0","Autos":"0"},"Sammelsachen":{"Tonträger":"2 von 40"},"Taten":{"Ladenüberfälle":"0","Beute aus Überfällen":"0,00 DM","Raubversuche an Passanten":"0","Autos geklaut":"3","Leute niedergestreckt":"0","Leute getötet":"0","Schüsse":"1","Treffer mit Schusswaffen":"0","Festnahmen":"0","Im Krankenhaus aufgewacht":"0","Telefon-Aufträge geschafft":"0","Kurierrunden geschafft":"0","Rennen gewonnen":"0","Schichten gearbeitet":"0","Lieder gespielt":"0","Ware verkauft (Stück)":"0","Tonnen durchwühlt":"0","Ruf durch Festnahmen verloren":"0"}}
+SW3 Esc → pause · Zurück → pause · Esc → spiel
+SW4 gespeichert {"nr":1,"stat":{"ueberfaelle":0,"beute_pf":0,"beraubt":0,"autos":3,"niedergeschlagen":0,"getoetet":0,"schuesse":1,"treffer":0,"festnahmen":0,"krankenhaus":0,"telefon":0,"kurier":0,"rennen":0,"schichten":0,"lieder":0,"ware":0,"gewuehlt":0,"ruf_verloren":0}}
+SW4 nach dem Laden: Zähler Schüsse 0, Autos 0 · Seite Schüsse 1, Autos 3, Tonträger 2 von 40
+SW4b Sp.lade an der Seite vorbei: {"ok":true,"schuesse":1,"autos":3}
+SW4c Hauptmenü → Laden ohne Neuladen (Navigationen 0): Schüsse 1, Autos 3
+SW5 Sprungpunkt [{"k":"Neu zum Testen","neu":1}]
   ✓ SW0
   ✓ SW1
   ✓ SW2
-  ✗ SW3 – Zurück → fortschritt · Esc in der Pause → pause
-  ✗ SW4 – Seite ohne Grundstock der Taten: null Soll Schüsse 1, Autos 3 · Neuladen: Error: page.waitForEvent: Target page, context or browser has been closed
-==========================
-  ✗ SW5 – nicht geprüft
-ERGEBNIS: 3 von 6 Prüfungen grün
-EXIT 1
+  ✓ SW3
+  ✓ SW4
+  ✓ SW5
+  ✓ SW6
+ERGEBNIS: 7 von 7 Prüfungen grün
+EXIT 0
