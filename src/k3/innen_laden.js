@@ -43,7 +43,7 @@
       laeden.push(eintrag);
       const ladenArt = r => r.art === 'laden' || r.art === 'raum' || (r.art === 'treppenhaus' && ownG(zellen[zi(r)], 0) !== 'TH');   // Raum mit der Stiege im Laden (Haus ohne Treppenhaus)
       if (!r0 || !ladenArt(r0)) { eintrag.grund = 'hinter der Tür ' + (r0 ? r0.art : 'kein Raum'); continue; }
-      const geteilt = fertig.has(r0.id) ? fertig.get(r0.id) : null;   // zweiter Laden im selben Raum: eigener Tresen an der eigenen Tür (WH46)
+      const geteilt = fertig.has(r0.id) ? fertig.get(r0.id) : (r0.laden && fertig.size ? [...fertig.values()].find(e => e.id === r0.laden) || null : null);   // zweiter Laden im selben Raum oder in Räumen eines schon eingerichteten Ladens (Befund 24)   // zweiter Laden im selben Raum: eigener Tresen an der eigenen Tür (WH46)
       // Einheit: EG-Räume desselben Eigentümers (Ladenseite eines Treppenhauses bzw. ganzes EG ohne Treppenhaus)
       const own = ownG(zellen[zi(r0)], 0), einheit = RG.filter(r => ladenArt(r) && ownG(zellen[zi(r)], 0) === own);
       // Verkaufsraum: Räume, die ab der Tür ohne Wand und ohne Tür erreichbar sind (Flutung 0,25 m; Wände und Türstürze sperren)
@@ -81,7 +81,7 @@
       const vis0 = flut([]), erreichbar = r => raumK[alleR.indexOf(r)].some(k => vis0[k] === 1);
       const lager = lager0.filter(erreichbar), neben = lager0.filter(r => !lager.includes(r)).concat(verkauf.filter(r => r !== r0 && !erreichbar(r)));
       for (const r of neben) { const i2 = verkauf.indexOf(r); if (i2 >= 0) verkauf.splice(i2, 1); }   // offen zum Laden, aber für die Figur zu eng: Nebenraum
-      for (const r of neben) { r.art = 'raum'; }
+      if (!geteilt) for (const r of neben) { r.art = 'raum'; }
       const pruefR = verkauf.concat(lager).map(r => raumK[alleR.indexOf(r)]);
       if (mut === 'keinlager') { verkauf.push(...lager); lager.length = 0; }
       if (geteilt) { eintrag.geteilt = geteilt.id; for (const r of verkauf.concat(lager)) if (r.laden) r.laeden = (r.laeden || [r.laden]).concat([W.id]); }
@@ -144,8 +144,9 @@
       // Tische (gast) bzw. Bedienplätze (bedienen) in der Kundenzone, je bis 4 bzw. 3, 0,3 m frei rundum, 0,6 m vom Tresen, nicht vor der Tür
       if (wahl.okI && (vorlage === 'gast' || vorlage === 'bedienen')) { const Fd = wahl.Fd, g = vorlage === 'gast' ? MASS.tisch : MASS.platz, hh = vorlage === 'gast' ? MASS.tischH : MASS.platzH, max = vorlage === 'gast' ? 4 : 3, ng = Math.round(g / S), gesetzt = []; let n = 0, tv = 0;   // höchstens 8 Flutungen für Tische (Zeit)
         const vmin = wahl.quer ? MASS.tuerFrei + 0.3 : 0.9;
-        for (let j = Math.round(vmin / S); (j + ng) * S <= wahl.vt - 1.2 + 1e-6 && n < max && tv < 8; j += 10) for (let i = 0; i + ng < wahl.NU && n < max && tv < 8; i += 5) {
-          const u = (wahl.iu0 + i) * S, v = j * S; if (wahl.quer && Math.abs(u + g / 2) < 1.2) continue; if (!wahl.rechteckOkI(i - 3, i + ng + 3, j - 3, j + ng + 3)) continue; if (gesetzt.some(([pi, pj]) => Math.abs(pi - i) < ng + 6 && Math.abs(pj - j) < ng + 6)) continue;
+        const d1 = Math.round(1.0 / S), d5 = Math.round(0.5 / S), d3 = Math.round(0.3 / S), dA = Math.round((vorlage === 'gast' ? 1.5 : 0.6) / S);   /* Abstände in Metern (Befund 25); Tische 1,5 m auseinander für Stühle (Befund 4) */
+        for (let j = Math.round(vmin / S); (j + ng) * S <= wahl.vt - 1.2 + 1e-6 && n < max && tv < 8; j += d1) for (let i = 0; i + ng < wahl.NU && n < max && tv < 8; i += d5) {
+          const u = (wahl.iu0 + i) * S, v = j * S; if (wahl.quer && Math.abs(u + g / 2) < 1.2) continue; if (!wahl.rechteckOkI(i - d3, i + ng + d3, j - d3, j + ng + d3)) continue; if (gesetzt.some(([pi, pj]) => Math.abs(pi - i) < ng + dA && Math.abs(pj - j) < ng + dA)) continue;
           const k2 = wahl.kasten(u, u + g, v, v + g, vorlage === 'gast' ? 'tisch' : 'platz', hh, 'halb'); tv++;
           if (!flutOk(wahl.M2.concat([k2]), [wahl.kunde, wahl.verk])) continue; wahl.M2.push(k2); gesetzt.push([i, j]); n++; } }
       for (const m of wahl.M2) moebel.push(Object.assign(m, { poly: m.poly.map(q => [r3(q[0]), r3(q[1])]) }));

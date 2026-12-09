@@ -1,0 +1,7 @@
+HLW1 ROT Sprungpunkt fehlt: Test: Laden begehbar | Sprungpunkt fehlt: Test: Kneipe innen
+HLW2 grün
+HLW3 grün
+HLW4 grün
+HLW5 grün
+NICHT GRÜN
+rc=1

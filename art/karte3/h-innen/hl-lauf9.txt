@@ -1,0 +1,78 @@
+HL0 Ladentüren der Karte 443, ohne Körper mit Raster 0; Läden an Körpern mit Raster 448 in 439 Körpern
+HL1 ROT 23 Befunde an 14 Körpern
+   101014: L406 hinter der Tür treppenhaus/undefined/undefined
+   101015: L402 hinter der Tür treppenhaus/undefined/undefined
+   101608: L490 hinter der Tür treppenhaus/undefined/undefined
+   101669: L152 hinter der Tür treppenhaus/undefined/undefined
+   102740: L234 hinter der Tür treppenhaus/undefined/undefined
+   103443: L359 hinter der Tür treppenhaus/undefined/undefined
+   103443: L446 hinter der Tür treppenhaus/undefined/undefined
+   103443: L462 hinter der Tür treppenhaus/undefined/undefined
+   103443: L465 hinter der Tür treppenhaus/undefined/undefined
+   105342: L358 hinter der Tür treppenhaus/undefined/undefined
+   105342: L389 hinter der Tür treppenhaus/undefined/undefined
+   105342: L452 hinter der Tür treppenhaus/undefined/undefined
+   105342: L466 hinter der Tür treppenhaus/undefined/undefined
+   105343: L013 hinter der Tür treppenhaus/undefined/undefined
+   105343: L014 hinter der Tür treppenhaus/undefined/undefined
+   105343: L445 hinter der Tür treppenhaus/undefined/undefined
+   105343: L464 hinter der Tür treppenhaus/undefined/undefined
+   105967: L276 hinter der Tür treppenhaus/undefined/undefined
+   105981: L278 hinter der Tür treppenhaus/undefined/undefined
+   106363: L479 hinter der Tür treppenhaus/undefined/undefined
+   106624: L302 hinter der Tür treppenhaus/undefined/undefined
+   107193: L201 hinter der Tür treppenhaus/undefined/undefined
+   107314: L430 hinter der Tür treppenhaus/undefined/undefined
+HL2 grün
+HL3 ROT 5 Befunde an 5 Körpern
+   100938: L111 Tresen 0
+   101626: L150 Tresen 0
+   101753: L135 Tresen 0
+   104889: L035 Tresen 0
+   104892: L038 Tresen 0
+HL4 ROT 10 Befunde an 8 Körpern
+   100926: L401 Raum 100926-G0-2 (verkauf) nicht erreicht
+   100926: L401 Raum 100926-G0-4 (lager) nicht erreicht
+   100938: L111 ohne Kunden-/Verkäuferplatz
+   101626: L150 ohne Kunden-/Verkäuferplatz
+   101753: L135 ohne Kunden-/Verkäuferplatz
+   104889: L035 ohne Kunden-/Verkäuferplatz
+   104892: L038 ohne Kunden-/Verkäuferplatz
+   106633: L301 Raum 106633-G0-1 (lager) nicht erreicht
+   106633: L301 Raum 106633-G0-3 (lager) nicht erreicht
+   107034: L489 Raum 107034-G0-16 (lager) nicht erreicht
+HL5 grün
+HL6 grün
+HL7 ROT 28 Befunde an 28 Körpern
+   100985: L414 ohne Lager (48 m²)
+   102292: L409 ohne Lager (64 m²)
+   105786: L281 ohne Lager (59 m²)
+   106193: L449 ohne Lager (93 m²)
+   106539: L311 ohne Lager (124 m²)
+   106933: L357 ohne Lager (184 m²)
+   106966: L351 ohne Lager (498 m²)
+   106981: L457 ohne Lager (521 m²)
+   106988: L379 ohne Lager (391 m²)
+   107008: L378 ohne Lager (210 m²)
+   107013: L050 ohne Lager (218 m²)
+   107037: L128 ohne Lager (177 m²)
+   107062: L172 ohne Lager (228 m²)
+   107076: L049 ohne Lager (291 m²)
+   107119: L036 ohne Lager (244 m²)
+   107136: L195 ohne Lager (285 m²)
+   107137: L186 ohne Lager (196 m²)
+   107235: L187 ohne Lager (307 m²)
+   107240: L350 ohne Lager (568 m²)
+   107369: L280 ohne Lager (234 m²)
+   107385: L267 ohne Lager (605 m²)
+   107397: L270 ohne Lager (89 m²)
+   107398: L279 ohne Lager (271 m²)
+   107408: L355 ohne Lager (290 m²)
+   107418: L274 ohne Lager (271 m²)
+   107466: L304 ohne Lager (419 m²)
+   107498: L034 ohne Lager (545 m²)
+   107508: L308 ohne Lager (588 m²)
+HL8 grün
+HL9 grün
+Zeit der Läden je Körper (Zusatz): Mittel 20.7 ms, höchstens 223 ms ROT
+NICHT GRÜN

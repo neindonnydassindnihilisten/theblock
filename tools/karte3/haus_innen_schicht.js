@@ -50,7 +50,7 @@
   // ---------- H1b: Fenster als Öffnungen (Felder des Fassadenpuffers) ----------
   const FM = (() => { try { return new URLSearchParams(location.search).get('hausfenster'); } catch (e) { return null; } })();
   const FEN = FM !== '0' && typeof kitG !== 'undefined' && typeof tex !== 'undefined';
-  const LADEN_AUF = (() => { try { return new URLSearchParams(location.search).get('ladentuer') !== '0'; } catch (e) { return true; } })();   // H2a: ?ladentuer=0 lässt Ladentüren zu (Gegenprobe)
+  const LADEN_AUF = (() => { try { return new URLSearchParams(location.search).get('ladentuer') !== '0' && !!(window.K3 && K3.InnenLaden); } catch (e) { return false; } })();   /* nur mit Ladenmodul (MH_H2), sonst bleibt L zu wie WH36 (Befund 15) */   // H2a: ?ladentuer=0 lässt Ladentüren zu (Gegenprobe)
   const TIEFE = 0.2, Fz = { geschnitten: 0, ohneFeld: 0, fehler: 0, doppelt: 0 }, KAPUTT_GLAS = new Set(); let FEN_AUS = false;   /* Befund 1: Bruch bleibt über Vergessen und Erzeugen */
   const P_GLAS = FEN ? prog(VS, `#version 300 es
 precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}out vec4 o;void main(){o=vec4(dunst(vc,vd),.3);}`) : null;

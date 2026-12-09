@@ -1,0 +1,8 @@
+HLW1 ROT Schicht fehlt | Schicht fehlt
+HLW2 grün
+HLW3 grün
+HLW4 grün
+HLW5 grün
+GEGENPROBE ohne: HLW1 schlägt an
+NICHT GRÜN
+rc=1
