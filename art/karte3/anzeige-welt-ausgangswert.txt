@@ -1,0 +1,16 @@
+=== Welttest Anzeige (test/k3-anzeige-welt.cjs) · der-block-spiel-raster-stadt.html · 2026-12-09T10:30:02.068Z ===
+Hauptmenü: haupt → spiel
+Schichten: {"spiel":true,"anz":false,"akt":true}
+Daueranzeige (Geld/Uhr) nach dem Start: ["z: DM 50","geld: DM 50","spielHandy: 11:00\nMo","lcd: 11:00\nMo"]
+  ✗ AW0 – Anzeige-Schicht fehlt (window.__anzeige) · sichtbarer Betrag oder Uhrzeit ohne Anlass: z: DM 50 | geld: DM 50 | spielHandy: 11:00
+Mo | lcd: 11:00
+Mo
+  ✗ AW1 – Schicht fehlt
+  ✗ AW2 – Schicht fehlt
+  ✗ AW3 – Schicht fehlt
+  ✗ AW4 – Schicht fehlt
+  ✗ AW5 – Schicht fehlt
+  ✗ AW6 – Schicht fehlt
+  ✗ AW7 – Schicht fehlt
+ERGEBNIS: 0 von 8 Prüfungen grün
+EXIT 1

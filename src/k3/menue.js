@@ -23,7 +23,8 @@
     { code: 'KeyW', t: 'Vorwärts / Gas' }, { code: 'KeyS', t: 'Zurück / Bremse' }, { code: 'KeyA', t: 'Links' }, { code: 'KeyD', t: 'Rechts' },
     { code: 'KeyQ', t: 'Kamera links drehen' }, { code: 'KeyE', t: 'Handlung / Kamera rechts drehen' }, { code: 'ShiftLeft', t: 'Rennen' }, { code: 'Space', t: 'Springen / Handbremse' },
     { code: 'KeyF', t: 'Einsteigen / Aussteigen' }, { code: 'KeyL', t: 'Menü der Handlungen' }, { code: 'KeyM', t: 'Stadtplan' }, { code: 'KeyC', t: 'Schulter wechseln' },
-    { code: 'KeyV', t: 'Sicht wechseln' }
+    { code: 'KeyV', t: 'Sicht wechseln' },
+    { code: 'KeyX', t: 'Auf die Uhr sehen' }, { code: 'KeyI', t: 'Ins Portemonnaie sehen' }   // U2 (Auftrag 2026-12-09-1119-u2): Blick aufs Handgelenk, Portemonnaie (W-U2-1)
   ];
   const GRUND_SET = new Set(GRUND.map(g => g.code));
   const REITER = ['grafik', 'ton', 'tasten', 'sicht'];

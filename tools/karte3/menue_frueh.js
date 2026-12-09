@@ -61,4 +61,12 @@
     setze: v => { laut = v; for (const g of REG.values()) g.gain.value = v; },
     halt: an => { for (const c of REG.keys()) { try { if (an && c.state === 'running') c.suspend(); else if (!an && c.state === 'suspended') c.resume(); } catch (x) { } } }
   };
+
+  // ---------- MH-M U2: Anzeigename der Taste, die jetzt die Bedeutung „code“ (Grundbelegung) trägt – für Hinweise und Fußzeilen (offener Befund U1b) ----------
+  const NAME = { Space: 'Leertaste', Enter: 'Enter', Escape: 'Esc', ShiftLeft: 'Umschalt', ShiftRight: 'Umschalt', Backspace: 'Rücktaste', Tab: 'Tab',
+    ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', ControlLeft: 'Strg', AltLeft: 'Alt' };
+  let LAYOUT = null;
+  try { if (navigator.keyboard && navigator.keyboard.getLayoutMap) navigator.keyboard.getLayoutMap().then(m => { LAYOUT = m; }).catch(() => { }); } catch (x) { }
+  const zeichen = c => { if (NAME[c]) return NAME[c]; const l = LAYOUT && LAYOUT.get(c); if (l && l.trim()) return l.toUpperCase(); return /^Key[A-Z]$/.test(c) ? c.slice(3) : /^Digit\d$/.test(c) ? c.slice(5) : c; };
+  window.__tname = code => { let c = code; try { const s = window.__menueSchicht, e = s && s.einst(); if (e && e.tasten && e.tasten[code]) c = e.tasten[code]; } catch (x) { } return zeichen(c); };
 })();

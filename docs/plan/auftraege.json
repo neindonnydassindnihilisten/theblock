@@ -39858,6 +39858,20 @@
    },
    "status": "teilweise",
    "fehlt": "Hauptfassung nicht neu gebaut: Strang M baut U1b ohne eigenen Schalter (MH_M=1 schaltet es mit an); nach strang-lauf.md 3b(b) kommt H1b mit dem nächsten Bau der Hauptfassung. Ladetest, Haus- und Kampf-Prüfung auf der Probe mit allen Paketen grün."
+  },
+  {
+   "id": "2026-12-09-1119-u2",
+   "zeit": "2026-12-09 11:19",
+   "eingetragen": "2026-12-09 11:19",
+   "wortlaut": "Geplanter Lauf Strang M (strang-lauf.md 6b): Paket U2 – HUD und Meldungen (mechaniken-plan.md, Paket U: „HUD (Geld nur bei Änderung + Portemonnaie, Uhr, Fahndung, Leben, Waffe – nach Entscheidung 25.11.)“, „Uhr als Armbanduhr der Figur (Blick aufs Handgelenk, keine Daueranzeige; 09.12.)“, „Meldungen, Aktionsanzeige der Aktionsschicht“).",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "menue",
+   "deutung": "Neuer Kern src/k3/anzeige.js (ohne Seite): entscheidet, was die Anzeige zeigt – Geld nur kurz bei Änderung von Bargeld und beim Blick ins Portemonnaie (Taste I), Uhr nur beim Blick aufs Handgelenk (Taste X), Fahndung nur bei Fahndung, Leben bei Verletzung oder Änderung, Waffe in der Hand, Wagen im Auto; Meldungen als Reihe (höchstens 3, gleiche zusammengefasst). Schicht tools/karte3/anzeige_schicht.js zeichnet; spiel.js nur markierte Haken (Leiste, Handy, Waffe aus, melde weiter). Aktionsanzeige und Fußzeilen nennen die belegte Taste (Befund U1b offen). Kein Bild, keine Namen.",
+   "anforderungen": []
   }
  ]
 }

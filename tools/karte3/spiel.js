@@ -130,7 +130,7 @@ body:not(.sp-hilfe-an) #hilfe{display:none!important}body.sp-hilfe-an #hilfe{lef
   const LEISTE = box('spielLeiste'), ZIEL = box('spielZiel'), MENUE = box('spielMenue'), MELD = box('spielMeldung'), HANDY = box('spielHandy'), WAFFE = box('spielWaffe');
   HANDY.innerHTML = '<div class="lcd"></div><div class="tasten">' + '<i></i>'.repeat(9) + '</div>';
   let meldBis = 0;
-  function melde(t, s = 5) { MELD.textContent = t; MELD.style.display = 'block'; meldBis = performance.now() + s * 1000; }
+  function melde(t, s = 5) { if (window.__anzeige) return window.__anzeige.melde(t, s);   /* MH-M U2: Meldungsreihe der Anzeige (anzeige_schicht.js) */ MELD.textContent = t; MELD.style.display = 'block'; meldBis = performance.now() + s * 1000; }
 
   // ---------- Entwickler-Fenster verstecken (Taste U) ----------
   const DEV_IDS = ['uiFenster', 'dev', 'kopf', 'ort', 'mess', 'soll'];   // Titel, Feld, Messwerte und Soll-Text der Sprungpunkte sind Entwickler-Angaben
@@ -184,10 +184,11 @@ body:not(.sp-hilfe-an) #hilfe{display:none!important}body.sp-hilfe-an #hilfe{lef
     const bildE = e => (window.__spielBildEintrag && !e.tue ? window.__spielBildEintrag(e) : '');
     menue.eintraege.forEach((e, i) => { if (e.gruppe !== g) { g = e.gruppe; h += '<div class="gr">' + esc(g) + '</div>'; } h += '<div class="e' + (i === menue.sel ? ' an' : '') + '" data-i="' + i + '">' + bildE(e) + (i < 9 ? (i + 1) + ' · ' : '') + esc(e.t) + '</div>'; });
     if (menue.drinnen) { if (!menue.eintraege.length) h += '<div class="leer">Hier gibt es gerade nichts zu tun.</div>';
-      h += '<div class="fuss">W/S wählen · Enter ausführen · Esc oder O: raus</div>'; MENUE.innerHTML = (MENUE.dataset.bild === 'blatt' ? '<div class="dr-blatt">' + esc(menue.drinnen.name) + '</div>' : '') + '<div class="dr-liste">' + h + '</div>'; }
-    else { h += '<div class="fuss">W/S wählen · L oder Enter ausführen · Esc zu</div>'; MENUE.innerHTML = h; }
+      h += '<div class="fuss">' + tn('KeyW') + '/' + tn('KeyS') + ' wählen · Enter ausführen · Esc oder O: raus</div>';   /* MH-M U2: Tasten aus der Belegung */ MENUE.innerHTML = (MENUE.dataset.bild === 'blatt' ? '<div class="dr-blatt">' + esc(menue.drinnen.name) + '</div>' : '') + '<div class="dr-liste">' + h + '</div>'; }
+    else { h += '<div class="fuss">' + tn('KeyW') + '/' + tn('KeyS') + ' wählen · ' + tn('KeyL') + ' oder Enter ausführen · Esc zu</div>'; MENUE.innerHTML = h; }   /* MH-M U2 */
     const an = MENUE.querySelector('.e.an'); if (an) an.scrollIntoView({ block: 'nearest' }); }
   const esc = t => String(t).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+  const tn = c => (window.__tname ? window.__tname(c) : c.replace(/^Key|^Digit/, ''));   /* MH-M U2: Anzeigename der belegten Taste (menue_frueh.js) */
   const MK = { menue, MENUE, menueZu: () => menueZu(), zeichneMenue: () => zeichneMenue(), esc };   /* MH-M U1b: Zugang der Betragszeile (betrag_schicht.js) zum Menü L */
   MENUE.addEventListener('click', ev => { const e = ev.target.closest('.e'); if (e) { menue.sel = +e.dataset.i; waehle(); } });
   function waehle() { const e = menue.eintraege[menue.sel]; if (!e) return null; let r;
@@ -264,7 +265,7 @@ body:not(.sp-hilfe-an) #hilfe{display:none!important}body.sp-hilfe-an #hilfe{lef
     if (MELD.style.display === 'block' && performance.now() > meldBis) MELD.style.display = 'none';
   }
   setInterval(zeichne, 250); zeichne();
-  melde('[Platzhalter] Willkommen in der Stadt. L: Aktionen und geführte Runde · F: ein- und aussteigen · U: Entwickler', 10);
+  melde('[Platzhalter] Willkommen in der Stadt. ' + tn('KeyL') + ': Aktionen und geführte Runde · ' + tn('KeyF') + ': ein- und aussteigen · U: Entwickler', 10);   /* MH-M U2: Tasten aus der Belegung */
 
   // ---------- Schnittstelle (auch für den Test test/k3-spielfassung-welt.cjs) ----------
   const arten = () => { const c = {}; for (const a of ['kiosk', 'werkstatt', 'autohaendler', 'waffen', 'krankenhaus', 'apotheke', 'telefon', 'haltestelle', 'bahnhalt', 'innen', 'laden', 'treff']) c[a] = ORTE.filter(o => passt(o, a)).length; return c; };

@@ -1,0 +1,21 @@
+AZ1 Geld: aus beim Start, +25,50 → Einblendung, Summe −10,00, aus nach 4 s
+AZ2 Portemonnaie: Blick zeigt 52,34 DM (40,00 sauber, 12,34 schwarz), gehalten und getippt
+AZ3 Uhr: nur beim Blick, 23:07 Mi
+AZ4 Fahndung: 0 → 1 → 3 → 2 → 0, Meldungen bei Erhöhung und Ende
+AZ5 Leben: aus bei 100, 63 sichtbar, Heilung 4 s
+AZ6 Waffe: Faust aus, Pistole 7/21, Wechsel 4 s
+AZ7 Meldungen: 3 zugleich, älteste fällt, ×2, Verfall 4 s, höchstens 12 s
+AZ8 rein: 40 Schritte zweimal gleich, Zustand über JSON gleich
+AZ9 echte Welt: Bargeld -500 Pf, Leben 83, Fahndung 2, Uhr 00:00
+  ✓ AZ1
+  ✓ AZ2
+  ✓ AZ3
+  ✓ AZ4
+  ✓ AZ5
+  ✓ AZ6
+  ✓ AZ7
+  ✓ AZ8
+  ✓ AZ9
+ERGEBNIS: 9 von 9 Prüfungen grün
+ROT: 
+EXIT 0 · Kern src/k3/anzeige.js
