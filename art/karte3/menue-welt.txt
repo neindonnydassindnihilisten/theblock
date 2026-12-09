@@ -1,12 +1,12 @@
-Datei: /home/user/theblock/dist/probe-m.html · sha1 d3c9a781184a
+Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html · sha1 0593f6da03b0
 MW0 geladen; Fehler: 0
 MW1 Hauptmenü {"an":true,"w":533.966064453125,"h":387.0447692871094} · Runde 0→0 · Uhr 50400→50400
 MW2 Neues Spiel: Zustand spiel, Uhr 50400→50406
-MW3 Pause: Uhr 50409→50409, Figur 0.000 m; weiter Uhr 50415
+MW3 Pause: Uhr 50410→50410, Figur 0.000 m; weiter Uhr 50416
 MW4 Tasten: Menü L unter Pause false, Karte false, Drehung 0; Esc bei Menü L → spiel
 MW6a Puffer 640/640, Regler [0.699999988079071], Belegung {"KeyW":"KeyI"}, I 2.53 m, W 0.00 m
-MW5 Speichern: Seiten 4, Reste 3; geladen Seite 1: Wohnung true, Uhr 72192 (Stand 72179), Sicht 2
-MW7 frische Welt: Weiterspielen Seite 4 ohne Neuladen ({"z":"spiel","eigen":true,"t":136992,"soll":136982}); Beenden mit Rückfrage, Welt steht
+MW5 Speichern: Seiten 4, Reste 3; geladen Seite 1: Wohnung true, Uhr 72189 (Stand 72176), Sicht 2
+MW7 frische Welt: Weiterspielen Seite 4 ohne Neuladen ({"z":"spiel","eigen":true,"t":136989,"soll":136979}); Beenden mit Rückfrage, Welt steht
   ✓ MW0
   ✓ MW1
   ✓ MW2
