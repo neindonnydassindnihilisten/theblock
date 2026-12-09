@@ -39062,6 +39062,36 @@
     }
    },
    "status": "offen"
+  },
+  {
+   "id": "2026-12-09-0749-h1a",
+   "zeit": "2026-12-09 07:49",
+   "eingetragen": "2026-12-09 07:53",
+   "wortlaut": "Geplanter Lauf Strang H (strang-lauf.md 6b): H1a Rest – die roten Wohnhäuser des Raum-Erzeugers (src/k3/innen_gen.js) gegen die Prüfung HI0–HI8 grün machen; danach H1c Einbau.",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "haeuser-innen",
+   "deutung": "Fortsetzung von 2026-12-09-0548-h1 (Anforderung 4 teilweise). Prüfung bleibt unverändert (nicht lockern, F56); der Erzeuger wird an den Ursachen der roten Gruppen geändert. Abnahme über alle 3 213 Wohnhäuser (LH8).",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Ausgangswert: roter voller Lauf h1-voll-2.txt nach Gruppen ausgewertet (Ursache je Gruppe)",
+     "status": "offen"
+    },
+    {
+     "nr": 2,
+     "text": "Erzeuger an den Ursachen geändert, Gegenproben H1 weiter 12 von 12",
+     "status": "offen"
+    },
+    {
+     "nr": 3,
+     "text": "Voller Lauf über alle 3 213 Wohnhäuser: mehr grün als 3 026, Zeit Mittel und Höchstwert gemessen",
+     "status": "offen"
+    }
+   ]
   }
  ]
 }

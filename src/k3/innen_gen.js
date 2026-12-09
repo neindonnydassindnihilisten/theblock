@@ -8,7 +8,7 @@
   'use strict';
   // Maße (Herkunft in docs/plan/wahlen-h.md WH11–WH16): Stufe 0,18 m, Auftritt 0,26 m, Lauf 1,25 m, Auge 0,2 m, Vorplatz 1,6 m, Zwischenpodest 1,3 m
   const M = { steig: 0.18, auftritt: 0.26, lauf: 1.25, laufSchmal: 1.05, auge: 0.2, vor: 1.6, podest: 1.3, wand: 0.1, tuerI: 1.2, tuerIH: 2.1, stufe: 0.45,
-    zimmer: { altbau: 4.6, kern: 4.2, platte: 3.6, mitte: 4.2, einfach: 4.0, hinterhaus: 4.0, halle: 9, schuppen: 9 }, zimmerMin: 2.4, tiefeTeilen: 7.5, randOeff: 1.0, wohnMin: 26, seiteMax: 150, restMin: 30,
+    zimmer: { altbau: 4.6, kern: 4.2, platte: 3.6, mitte: 4.2, einfach: 4.0, hinterhaus: 4.0, halle: 9, schuppen: 9 }, zimmerMin: 2.4, tiefeTeilen: 7.5, randOeff: 1.0, wohnMin: 26, seiteMax: 150, wohnMax: 140, restMin: 30,
     wohnZiel: { altbau: 95, kern: 80, mitte: 80, platte: 62, einfach: 70, hinterhaus: 75 } };
 
   // ---------- kleine Geometrie ----------
@@ -161,7 +161,7 @@
         ach.sort((a, b) => a - b); for (let i = 0; i + 1 < ach.length; i++) pfeiler.push((ach[i] + ach[i + 1]) / 2); }
       const teile = (a, b) => { const out = []; let x = a;
         while (b - x > zielB + M.zimmerMin * 0.5) { let best = null; const kand = pfeiler.length ? pfeiler : []; for (const p of kand) if (p - x >= M.zimmerMin && b - p >= M.zimmerMin && (best === null || Math.abs(p - x - zielB) < Math.abs(best - x - zielB))) best = p;
-          if (best === null) { if (pfeiler.length) break; best = x + zielB; if (b - best < M.zimmerMin) break; } if (best <= x + 1e-6) break; out.push(best); x = best; }
+          if (best === null) { best = x + zielB; if (b - best < M.zimmerMin) best = (x + b) / 2; }   /* ohne passenden Pfeiler: Schnitt nach Zielbreite statt eines breiten Saals (H1a Rest; Wand vor einem Fenster spart die Plausibilität aus) */ if (best <= x + 1e-6) break; out.push(best); x = best; }
         return out; };
       // Schnitte: {u, art: 'th' (Treppenhausseite), 'trenn' (zwischen Wohnungen), 'zimmer'}
       const schn = []; const bereiche = []; let links = umin;
@@ -195,6 +195,7 @@
       // der am Vorplatz beginnt; Straßen- und Hofzellen werden zu Wohnungen um die Zielgröße der Bauart zusammengefasst, jede mit Tür zum Flur.
       const fl = {}; const flStreifen = q => { const pl = kappe(PL, q.a === umin ? umin - 1 : q.a, q.b === umax ? umax + 1 : q.b, vmin - 1, vmax + 1); return pl.length >= 3 ? flaeche(pl) : 0; };
       for (const q of streifen) if (!q.th) fl[q.eig] = (fl[q.eig] || 0) + flStreifen(q);
+        else { const pl = kappe(PL, q.a, q.b, q.th.tief, vmax + 1); fl[q.eig] = (fl[q.eig] || 0) + (pl.length >= 3 ? flaeche(pl) : 0); }   // Hinterraum hinter dem Treppenhaus zählt mit (H1a Rest: Seiten 145 m² + Hinterraum wurden 160–175 m²)
       const flurSeite = new Set(); if (vm !== null) for (const e in fl) if (/^T\d+[LR]$/.test(e) && fl[e] > M.seiteMax && mut !== 'eineWohnung') flurSeite.add(e);
       // senkrechter Flur: der Streifen am Treppenhaus wird geteilt (1,4 m am Treppenhaus), wenn er breiter als 3,8 m ist
       for (const e of flurSeite) { const ti = +e.slice(1, -1), t = TH[ti], rechts = e.endsWith('R'), q = streifen.find(q => !q.th && q.eig === e && (rechts ? Math.abs(q.a - t.uR) < 1e-6 : Math.abs(q.b - t.uL) < 1e-6));
@@ -214,13 +215,17 @@
       const zellen = [];
       for (const q of streifen) { const ua = q.a <= umin + 1e-6 ? umin - 1 : q.a, ub = q.b >= umax - 1e-6 ? umax + 1 : q.b;
         for (const c of cellsOf(q)) { const pl = kappe(PL, ua, ub, c.v0, c.v1); if (pl.length < 3 || flaeche(pl) < 0.3) continue; zellen.push(Object.assign({ q, pl, th: c.own === 'TH' ? q.th : null }, c)); } }
+      // große Zellen (ab 45 m², mindestens 4,8 m tief) werden quer geteilt: keine Ein-Raum-Wohnung, kein Saal (H1a Rest, HI7 „in einem Raum“)
+      for (let i = zellen.length - 1; i >= 0; i--) { const z = zellen[i]; if (z.th || z.own === 'FLUR' || flaeche(z.pl) < 45) continue; const vs = z.pl.map(p => p[1]), r0 = Math.max(z.v0, Math.min(...vs)), r1 = Math.min(z.v1, Math.max(...vs));
+        if (r1 - r0 < 2 * M.zimmerMin) continue; const m = r3((r0 + r1) / 2), a = kappe(z.pl, -1e9, 1e9, -1e9, m), b = kappe(z.pl, -1e9, 1e9, m, 1e9); if (a.length < 3 || b.length < 3) continue;
+        zellen.splice(i, 1, Object.assign({}, z, { pl: a, v1: m }), Object.assign({}, z, { pl: b, v0: m })); }
       // Wohnungen auf Flurseiten: Zellen je Band vom Treppenhaus nach außen sammeln, bis die Zielgröße erreicht ist (Rest unter der halben Zielgröße zur letzten)
       for (const e of flurSeite) { const rechts = e.endsWith('R');
         for (const z of zellen) if (z.q.th && !z.th && z.own === e) z.band = 'h';   // Hinterraum zählt zur Hofseite, als erster (am Treppenhaus)
         for (const band of ['v', 'h']) { const L = zellen.filter(z => z.own === e && z.band === band).sort((a, b) => (b.q.th ? 1 : 0) - (a.q.th ? 1 : 0) || (rechts ? a.q.a - b.q.a : b.q.a - a.q.a)); let k = 0, sum = 0; const grp = [];
-          for (const z of L) { const a = flaeche(z.pl); if (sum >= zielW) { k++; sum = 0; } z.own = e + band + k; sum += a; grp[k] = (grp[k] || 0) + a; }
-          if (k > 0 && grp[k] < zielW / 2) for (const z of L) if (z.own === e + band + k) z.own = e + band + (k - 1); }
-      }
+          for (const z of L) { const a = flaeche(z.pl); if (sum >= zielW || (sum > 0 && sum + a > M.wohnMax)) { k++; sum = 0; } z.own = e + band + k; sum += a; grp[k] = (grp[k] || 0) + a; }   // nie über wohnMax (H1a Rest)
+          if (k > 0 && grp[k] < zielW / 2 && grp[k] + grp[k - 1] <= M.wohnMax) for (const z of L) if (z.own === e + band + k) z.own = e + band + (k - 1); }
+           }
       // Zellen ohne Stehfläche (kein Punkt 0,35 m vom Rand) sind Wandreste, keine Räume
       const stehen = (pl, r) => { const us = pl.map(q => q[0]), vs = pl.map(q => q[1]); for (let u = Math.min(...us); u <= Math.max(...us); u += 0.2) for (let v = Math.min(...vs); v <= Math.max(...vs); v += 0.2) if (drin(pl, u, v) && randAbst(pl, u, v) >= r) return true; return false; };
       const hinterTuer = tueren.map(t => F.l(t.c[0] + t.n[0] * 0.9, t.c[1] + t.n[1] * 0.9));
@@ -228,6 +233,15 @@
       for (let i = zellen.length - 1; i >= 0; i--) if (!zellen[i].th && !zellen[i].tuerHinter && !stehen(zellen[i].pl, 0.35)) zellen.splice(i, 1);
       // schmale Wohnzellen (keine Stelle 0,8 m vom Rand): kein eigener Raum, sondern offen zum Nachbarraum derselben Wohnung (Nische, WH20)
             for (const z of zellen) { const eng = !z.th && z.own !== 'FLUR' && !stehen(z.pl, 0.9); z.eingang = eng && z.tuerHinter; z.schmal = eng && !z.eingang; }   // hinter einer Außentür immer ein Raum (schmal: Eingangsflur)
+      // Wohnungen unter wohnMin nach wirklicher Fläche (ohne Nischen und Wandreste; z. B. der Hinterraum allein im Hofband, schmale Seite neben dem Treppenhaus)
+      // gehen an die kleinste andere Wohnung am selben Treppenhaus, die danach höchstens wohnMax hat (WH13, H1a Rest)
+      if (mut !== 'eineWohnung') for (let runde = 0; runde < 4; runde++) { const gs = {}; for (const z of zellen) if (!z.th && !z.schmal && /^T\d+[LR]/.test(z.own)) gs[z.own] = (gs[z.own] || 0) + flaeche(z.pl);
+        let neu = false;
+        for (const w of Object.keys(gs).sort((x, y) => gs[x] - gs[y])) { if (gs[w] >= M.wohnMin || gs[w] <= 0) continue; const ti = w.match(/^T\d+/)[0];
+          const ziel = Object.keys(gs).filter(x => x !== w && gs[x] > 0 && x.match(/^T\d+/)[0] === ti).sort((x, y) => gs[x] - gs[y]);
+          const zu = ziel.find(x => gs[x] + gs[w] <= M.wohnMax); if (!zu) continue;
+          for (const z of zellen) if (z.own === w) z.own = zu; gs[zu] += gs[w]; gs[w] = 0; neu = true; }
+        if (!neu) break; }
       // Eigentümer je Geschoss: im EG Ladenseite und Haus ohne Treppenhaus ohne Wohnung
       const ownG = (z, g) => { if (z.own === 'TH') return 'TH'; const e = z.q.eig; if (g === 0 && !TH.length) return 'R0'; if (g === 0 && ladenSeite.has(e)) return 'L:' + e; return z.own; };
       const wohnungVon = (own, g) => { if (mut === 'jederaum' || own === 'TH' || own === 'FLUR' || own === 'R0' || own.indexOf('L:') === 0) return null; return h.nr + '-G' + g + '-' + (mut === 'eineWohnung' ? 'A' : own); };
@@ -350,6 +364,11 @@
             if (w) { r.art = 'wohnen'; r.wohnung = w; } else if (mut === 'jederaum' && istWohnung(o)) { r.art = 'wohnen'; r.wohnung = r.id; } else r.art = o === 'FLUR' ? 'flur' : o.indexOf('L:') === 0 ? 'laden' : 'raum'; }
           if (stiege && s > 1) r.loecher = (r.loecher || []).concat([stiege.zone]);
           raeume.push(r); }); }
+      // letzte Stufe: Wohnung unter wohnMin nach den Räumen (nach Abseiten und Nischen) wird Kammer der kleinsten Wohnung am selben Treppenhaus, die danach höchstens wohnMax hat
+      if (mut !== 'eineWohnung' && mut !== 'jederaum') for (let g = 0; g < s; g++) { const W = {}; for (const r of raeume) if (r.geschoss === g && r.wohnung) W[r.wohnung] = (W[r.wohnung] || 0) + flaeche(r.poly);
+        for (const w of Object.keys(W).sort((x, y) => W[x] - W[y])) { if (W[w] >= M.wohnMin || !W[w]) continue; const ti = (w.split('-').pop().match(/^T\d+/) || [''])[0]; if (!ti) continue;
+          const zu = Object.keys(W).filter(x => x !== w && W[x] > 0 && (x.split('-').pop().match(/^T\d+/) || [''])[0] === ti).sort((x, y) => W[x] - W[y]).find(x => W[x] + W[w] <= M.wohnMax); if (!zu) continue;
+          for (const r of raeume) if (r.geschoss === g && r.wohnung === w) r.wohnung = zu; W[zu] += W[w]; W[w] = 0; } }
       const bodenLoch = mut === 'bodenloch' && zellen.length ? (() => { const z = zellen.find(q => !q.th) || zellen[0], c = z.pl.reduce((s, q) => [s[0] + q[0] / z.pl.length, s[1] + q[1] / z.pl.length], [0, 0]), m = F.w(c[0], c[1]); return [[m[0] - 0.4, m[1] - 0.4], [m[0] + 0.4, m[1] - 0.4], [m[0] + 0.4, m[1] + 0.4], [m[0] - 0.4, m[1] + 0.4]]; })() : null;
 
       const aus = { nr: h.nr, raeume, oeffnungen: O.map(o => ({ art: o.art, c: o.c, b: o.b, y0: o.y0, y1: o.y1 })), treppen: treppenPoly.map(poly => ({ poly })),
