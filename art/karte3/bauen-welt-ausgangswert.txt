@@ -1,0 +1,14 @@
+=== Welttest Bausystem (test/k3-bauen-welt.cjs) · vorher.html · sha1 4224db8d59fe · 2026-12-09T23:22:19.053Z ===
+BW0 Bau false · Systeme (letzte 3) ["leben","basis","growhaus"] · D.bau fehlt · Fehler 0
+ABBRUCH Error: ohne Bau-Kern nichts weiter zu messen
+    at /home/user/theblock/test/k3-bauen-welt.cjs:80:24
+  ✗ BW0 – kein T.Bau in der Welt der Aktionsschicht · Bauen nicht letztes System nach dem Growhaus: ["leben","basis","growhaus"] · D.bau ≠ art/karte3/bauplaetze.json
+  ✗ BW1 – nicht geprüft
+  ✗ BW2 – nicht geprüft
+  ✗ BW3 – nicht geprüft
+  ✗ BW4 – nicht geprüft
+  ✗ BW5 – nicht geprüft
+  ✗ BW6 – nicht geprüft
+  ✗ BW7 – nicht geprüft
+ERGEBNIS: 0 von 8 Prüfungen grün
+EXIT 1

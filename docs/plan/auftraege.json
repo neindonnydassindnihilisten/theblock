@@ -42248,6 +42248,36 @@
     "f5": "Bild aus Sicht der Figur am Kundenplatz: Verkäufer hinter dem Tresen, Kärtchen an der Wand, Zettel unten; vorher Grauraum ohne Verkäufer und Waren. Der Projektinhaber sieht es, wenn MH_H2 in die Hauptfassung darf (Frage 13).",
     "f6": "Kleinster Schritt: Schicht hinter MH_H2 auf der Probe; Kern, Motor, aktionen.js, Karte, Generator unverändert."
    }
+  },
+  {
+   "id": "2026-12-10-0019-k3b",
+   "zeit": "2026-12-10 00:19",
+   "eingetragen": "2026-12-10 00:19",
+   "wortlaut": "Geplanter Lauf Strang M (strang-lauf.md 6b): Paket K3b – Bausystem am Kesselhaus in der Welt (mechaniken-plan.md Abschnitt 4, Zeile K3; Fortsetzung von K3a, Auftrag 2026-12-09-2319-k3).",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "bauen",
+   "deutung": "Kern bauen.js an die Welt der Seite hängen (Schicht bau_schicht.js, letztes System nach dem Growhaus), Bauplätze als D.bau einbetten, Zwischenstände und Stufen als Platzhalter-Körper (Kästen) auf den Bauplätzen, Tafel am Bauplatz/Hof, Auswahl im Menü L (Bauteil, Menge), Zustand in der Seite des Menüs, Sprungpunkte „Test: Bauen – …“, Welttest zuerst, Hauptfassung.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Welttest zuerst: test/k3-bauen-welt.cjs mit Ausgangswert auf der Hauptfassung vor K3b und Gegenproben",
+     "status": "offen"
+    },
+    {
+     "nr": 2,
+     "text": "Schicht bau_schicht.js, Einbettung in welt3.py, Körper auf den Bauplätzen, Menü-Auswahl, Seite; Welttest ganz grün, Ladetest",
+     "status": "offen"
+    },
+    {
+     "nr": 3,
+     "text": "Kurzstand, Wahlen, Lehren, Sperre frei",
+     "status": "offen"
+    }
+   ]
   }
  ]
 }
