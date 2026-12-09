@@ -1,0 +1,14 @@
+KP1 Schaden je Glied 8 9.2 10.4 17.4 19.2 8
+KP6 Streuung 3.00 7.00 1.00
+KP1 ok
+KP2 ok
+KP3 ok
+KP4 ok
+KP5 ok
+KP6 ok
+KP7 ok
+KP8 ok
+KP9 ok
+KP10 ok
+alle grün
+rc=0
