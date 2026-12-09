@@ -1,7 +1,7 @@
 === Prüfung Aktionsschicht (test/k3-aktionen.cjs) ===
   ✓ A1 Liste vollständig
-      Liste als Markdown: 109 Zeilen
-      Soll 109, Kern 109, davon gebaut 79
+      Liste als Markdown: 117 Zeilen
+      Soll 117, Kern 117, davon gebaut 96
   ✓ A2 Jede Handlung wirkt
       taxi_winken: ok, Folge gemessen
       taxi_winken: Gegenlage frische Welt ohne Vorbereitung → kein_platz
@@ -226,6 +226,49 @@
       rauchen: Gegenlage frische Welt ohne Vorbereitung → keine_kippe
       ware_nehmen: ok, Folge gemessen
       ware_nehmen: Gegenlage frische Welt ohne Vorbereitung → keine_ware
+      essen: ok, Folge gemessen
+      essen: Gegenlage weit weg → nicht_hier
+      essen: Kern weit weg → kein_offener_laden
+      krankenhaus: ok, Folge gemessen
+      krankenhaus: Gegenlage weit weg → nicht_hier
+      krankenhaus: Kern weit weg → zu_weit
+      schlagen: ok, Folge gemessen
+      schiessen: ok, Folge gemessen
+      schiessen: Gegenlage frische Welt ohne Vorbereitung → keine_schusswaffe
+      nachladen: ok, Folge gemessen
+      nachladen: Gegenlage frische Welt ohne Vorbereitung → keine_schusswaffe
+      werfen: ok, Folge gemessen
+      werfen: Gegenlage frische Welt ohne Vorbereitung → keine_wurfwaffe
+      waffe_waehlen: ok, Folge gemessen
+      waffe_waehlen: Gegenlage frische Welt ohne Vorbereitung → nicht_im_besitz
+      waffe_kaufen: ok, Folge gemessen
+      waffe_kaufen: Gegenlage weit weg → nicht_hier
+      waffe_kaufen: Kern weit weg → kein_haendler
+      munition_kaufen: ok, Folge gemessen
+      munition_kaufen: Gegenlage weit weg → nicht_hier
+      munition_kaufen: Kern weit weg → kein_haendler
+      wurf_kaufen: ok, Folge gemessen
+      wurf_kaufen: Gegenlage weit weg → nicht_hier
+      wurf_kaufen: Kern weit weg → kein_laden
+      boerse_aufheben: ok, Folge gemessen
+      boerse_aufheben: Gegenlage weit weg → nicht_hier
+      boerse_aufheben: Kern weit weg → keine_boerse
+      verband: ok, Folge gemessen
+      verband: Gegenlage weit weg → nicht_hier
+      verband: Kern weit weg → kein_offener_laden
+      ausruestung: ok, Folge gemessen
+      ausruestung: Gegenlage weit weg → nicht_hier
+      ausruestung: Kern weit weg → kein_laden
+      sturmhaube_auf: ok, Folge gemessen
+      sturmhaube_auf: Gegenlage frische Welt ohne Vorbereitung → keine_sturmhaube
+      sturmhaube_ab: ok, Folge gemessen
+      sturmhaube_ab: Gegenlage frische Welt ohne Vorbereitung → nicht_auf
+      ablegen: ok, Folge gemessen
+      ablegen: Gegenlage weit weg → nicht_hier
+      ablegen: Kern weit weg → keine_ablage
+      holen: ok, Folge gemessen
+      holen: Gegenlage weit weg → nicht_hier
+      holen: Kern weit weg → keine_ablage
   ✓ A3 Ereignis kommt an
       taxi_winken: Ereignisse taxi_kommt → taxi_kommt
       taxi_rufen: Ereignisse taxi_kommt → taxi_kommt
@@ -264,6 +307,16 @@
       tunen: Ereignisse auto_getunt → auto_getunt
       rauchen: Ereignisse rauchen → rauchen
       ware_nehmen: Ereignisse ware_nehmen → ware_nehmen
+      essen: Ereignisse spieler_geheilt → spieler_geheilt
+      krankenhaus: Ereignisse spieler_geheilt → spieler_geheilt
+      schiessen: Ereignisse schuss → schuss
+      werfen: Ereignisse wurf → wurf
+      waffe_kaufen: Ereignisse waffe_gekauft → waffe_gekauft
+      munition_kaufen: Ereignisse waffe_gekauft → waffe_gekauft
+      wurf_kaufen: Ereignisse waffe_gekauft → waffe_gekauft
+      boerse_aufheben: Ereignisse geldboerse_genommen → geldboerse_genommen
+      verband: Ereignisse spieler_geheilt → spieler_geheilt
+      ausruestung: Ereignisse ausruestung_gekauft → ausruestung_gekauft
   ✓ A4 Angebot = Kern
       taxi_rufen: 4 Orte am Rand geprüft (r = 3 m)
       bus_schein: 4 Orte am Rand geprüft (r = 3 m)
@@ -316,6 +369,17 @@
       tunen: 1 Orte am Rand geprüft (r = 30 m)
       speichern: 1 Orte am Rand geprüft (r = 5 m)
       kippen_kaufen: 4 Orte am Rand geprüft (r = 8 m)
+      essen: 4 Orte am Rand geprüft (r = 8 m)
+      krankenhaus: 1 Orte am Rand geprüft (r = 8 m)
+      waffe_kaufen: 3 Orte am Rand geprüft (r = 3 m)
+      munition_kaufen: 3 Orte am Rand geprüft (r = 3 m)
+      wurf_kaufen: 4 Orte am Rand geprüft (r = 3 m)
+      boerse_aufheben: 1 Orte am Rand geprüft (r = 2 m)
+      verband: 4 Orte am Rand geprüft (r = 8 m)
+      ausruestung: 3 Orte am Rand geprüft (r = 3 m); am Rand von Schicht und Kern abgelehnt: L081 (kein_laden)
+      ablegen: 1 Orte am Rand geprüft (r = 3 m); am Rand von Schicht und Kern abgelehnt: S1 (keine_ablage)
+      holen: 1 Orte am Rand geprüft (r = 3 m); am Rand von Schicht und Kern abgelehnt: S1 (keine_ablage)
+      Am Rand von Schicht und Kern zugleich abgelehnt (Wand), zusammen: 3
       Person am Rand innen: angeboten, Kern nah
       Person 1 m außen: nicht angeboten, Läufer Nr. 5
   ✓ A5 Keine Knöpfe
@@ -324,6 +388,17 @@
       Buchungen/Zufall in aktionen.js: keine
       G.pruefe() nach Handlungen: alles 0
   ✓ A7 Gleichlauf
-      gleich (1706934676)
-ERGEBNIS: 7 von 7 Prüfungen grün
+      gleich (2059130324)
+  ✓ A8 Zusammenspiel Kampf
+      Crews: Schlag auf Mitglied Nr. 15 (meile) → Respekt 0 → -5
+      Szenen: Schlag auf Nr. 3 → Szene beendet, gestört 0 → 1
+      Leben: im Krankenhaus (nach Tod) schlagen → krankenhaus
+      Leben: nach der Entlassung schlagen → geht
+      Kerne der Spur C in der Welt: alle 9
+      Inventar zählt Wurfwaffen: 0 → 1800 g
+      Schuss.kaufe mit Gewichtsgrenze: zu_schwer
+      Polizei II zieht das Inventar ein: function
+      Kampfreaktion: Liegende schweigen (NPC I)
+      Ermittlung angehängt
+ERGEBNIS: 8 von 8 Prüfungen grün
 EXIT 0

@@ -33,7 +33,8 @@ const G = [
   ['M1b: Kern Verband heilt nicht', "const um = this.heile(this.R.verband_plus, 'verband'", "const um = this.heile(0, 'verband'", 'A2', 'leben.js'],
   ['M1b: Kern Nahkampf meldet keinen Treffer', "this.melde(W.art === 'schuss' ? 'schuss_treffer' : 'nahkampf_treffer', q,", "this.melde(W.art === 'schuss' ? 'schuss_treffer' : 'nahkampf_x', q,", 'A8', 'nahkampf.js'],
   ['M1b: Szenen nicht verknüpft', "    if (M.SZ && T.K) T.Z = ", "    if (0) T.Z = ", 'A8', 'gesamt_c.js'],
-  ['M1b: Wurfladen mit Radius des Imbiss', "wo: 'wurfladen', r: R('Wf', 'laden_m')", "wo: 'wurfladen', r: R('L', 'laden_m')", 'A4'],
+  // ersetzt 09.12., 06:4x: „Wurfladen mit Radius des Imbiss“ war gleichwertig (frage begrenzt das Angebot auf den Ort des Kerns, der Radius der Zeile wirkt dann nicht) – LM13
+  ['M1b: Wurfladen fragt nur nach Flaschen', "frage: T => new Set(Object.keys(T.Wf.R.waffen).map(", "frage: T => new Set(['flasche'].map(", 'A4'],
   ['M1b: Ausrüstung ohne Frage an den Kern', "frage: T => new Set(Object.keys(T.I.DI)", "frage0: T => new Set(Object.keys(T.I.DI)", 'A4'],
   ['M1b: Wurf ohne Inventar verknüpft', "Q: T.Q, I: T.I || null, Wi: T.Wi, daten: kopie(D.k3wf)", "Q: T.Q, I: null, Wi: T.Wi, daten: kopie(D.k3wf)", 'A8', 'gesamt_c.js'],
   ['M1b: Inventar ohne Schuss verknüpft', "P: T.P || null, S: T.Sw || null, daten: D.k3iv", "P: T.P || null, S: null, daten: D.k3iv", 'A8', 'gesamt_c.js'],
