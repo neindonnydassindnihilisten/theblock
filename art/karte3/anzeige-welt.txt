@@ -1,10 +1,10 @@
-=== Welttest Anzeige (test/k3-anzeige-welt.cjs) · probe-m.html · 2026-12-09T11:00:08.137Z ===
+=== Welttest Anzeige (test/k3-anzeige-welt.cjs) · der-block-spiel-raster-stadt.html · 2026-12-09T11:21:41.217Z ===
 Hauptmenü: haupt → spiel
 Schichten: {"spiel":true,"anz":true,"akt":true}
 Daueranzeige (Geld/Uhr) nach dem Start: []
 AW1 Kauf: {"ok":true,"grund":null,"text":"Zigaretten kaufen"} · Topf 10000 → 9500 · Kasten {"text":"DM 95\n−5,00 DM","pf":"9500","diff":"-500"} sichtbar true
 AW6 Meldungen: {"reihe":["Zigaretten kaufen: ok · Bargeld −5,00 DM → 95,00 DM"],"alt":"none"}
-AW2 Geld-Kasten ausgeblendet nach 3.8 s
+AW2 Geld-Kasten ausgeblendet nach 6.0 s
 AW3 Portemonnaie: {"text":"102,77 DM\ndavon schwarz 7,77 DM\n[Platzhalter: Portemonnaie]","pf":"10277","w":"777"} sichtbar true · losgelassen false · getippt true → false · Topf {"s":9500,"w":777,"pf":10277}
 AW3 Halten über die Pause: pause → spiel · Portemonnaie danach false
 AW4 Uhr: {"text":"11:01\nMo","zeit":"11:01"} · Welt 11:01 · sichtbar true → false
