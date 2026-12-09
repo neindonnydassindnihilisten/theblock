@@ -41,6 +41,7 @@
       this.w = o.wirtschaft; this.g = o.geld; this.b = o.betriebe || null; this.R = Object.assign({}, REGELN, o.regeln || {});
       this.gewahrsam = o.gewahrsam || (() => false); this.unterwegs = o.unterwegs || (() => false);
       this.tuer = new Map(((o.laeden && o.laeden.laeden) || []).map(l => [l.id, l.tuer || null]));
+      this.im_laden = o.im_laden || null;   // MH-H H2b (Lauf H 16, WH81): wer im Verkaufsraum des Ladens steht (laden_theke.js), ist nah genug – auch hinter 8 m im großen Laden
       this.kippen = this.R.start_kippen; this.letzte = null; this.zaehlt = null; this.gelegen = []; this.welt = null;
       this.z = { gekauft: 0, kauf_pf: 0, geraucht: 0, ereignisse: 0 };
     }
@@ -54,7 +55,7 @@
     raucht() { const t = this.jetzt(); this._uhr(t); return this.letzte !== null && t >= this.letzte && t < this.letzte + this.R.kippe_s; }
     lage() { const t = this.jetzt(); this._uhr(t); const s = Math.max(0, t - (this.zaehlt ?? t - this.R.start_vor_s)); return Object.assign(lage_nach(s, this.R), { seit_s: s }); }
     wirkung() { const L = this.lage(); return { ruhe: this.R.ruhe[L.zustand], puste: this.R.puste[L.stufe] }; }
-    _abstand(L) { const p = this._sp(); if (!p) return Infinity; const t = this.tuer.get(L.id); return Math.min(Math.hypot(L.x - p.x, L.y - p.y), t ? Math.hypot(t[0] - p.x, t[1] - p.y) : Infinity); }
+    _abstand(L) { if (this.im_laden && this.im_laden(L.id)) return 0; /* MH-H H2b */ const p = this._sp(); if (!p) return Infinity; const t = this.tuer.get(L.id); return Math.min(Math.hypot(L.x - p.x, L.y - p.y), t ? Math.hypot(t[0] - p.x, t[1] - p.y) : Infinity); }
     _zu(L) { const s = this.b && this.b.S.get(L.id); if (s && s.stand !== 'offen') return true; const t = this.jetzt(), tag = Math.floor(t / TAG); return !this.w.offen(L, tag, (t - tag * TAG) / 60); }
     kaufe(id) {
       const L = this.w.laeden.get(id); if (!L) return this._nein('nicht_moeglich');

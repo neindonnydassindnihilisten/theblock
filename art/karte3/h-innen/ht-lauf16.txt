@@ -1,0 +1,10 @@
+HT0 Zählung: 249 Läden mit Warenwand, 443 Haken, 443 Käufe, davon 31 Zigaretten über die Sucht; ohne Warenwand: 0 Hallen, 146 ohne Wand-Ware (Dienst), 30 ohne Raum
+HT0 grün
+HT1 grün
+HT2 grün
+HT3 grün
+HT4 grün
+HT5 grün
+HT6 grün
+HT7 grün
+ALLES GRÜN

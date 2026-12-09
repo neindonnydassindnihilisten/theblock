@@ -1,0 +1,5 @@
+Lauf H 16, erster voller Lauf des Kerns vor WH81 (sucht.js ohne im_laden), Ausgabe abgeschrieben:
+HT0 Zählung: 249 Läden mit Warenwand, 443 Haken, 443 Käufe, davon 3 Zigaretten über die Sucht
+HT2 ROT 2 · 107032: L155 Schachtel Zigaretten auf der Kundenseite (t -0.00) · 107066: L348 Warenkorb (Platzhalter-Einheit) auf der Kundenseite (t -0.00)   (Auslage in der Tresenmitte → jetzt Verkäuferhälfte)
+HT5 ROT 28 · 100433: L342 Schachtel Zigaretten Kauf {"ok":false,"grund":"zu_weit"} · 101064: L098 … · 101699: L157 … · 102073: L173 … · 102763: L249 … · 103104: L142 …
+Ursache: sucht.js misst 8 m zur Tür oder Mitte; der Kundenplatz großer Kioske liegt 8,5–16,6 m von der Tür (L342 16,6 m, L157 10,4 m, L098 10,7 m, L173 8,5 m).

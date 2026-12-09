@@ -1,0 +1,11 @@
+HT0 ROT Kern fehlt: Error: Cannot find module '/home/user/theblock/src/k3/laden_theke.js'
+Require stack:
+- /home/user/theblock/test/k3-laden-theke.cjs
+HT1 ROT (kein Kern)
+HT2 ROT (kein Kern)
+HT3 ROT (kein Kern)
+HT4 ROT (kein Kern)
+HT5 ROT (kein Kern)
+HT6 ROT (kein Kern)
+HT7 ROT (kein Kern)
+ERGEBNIS ROT

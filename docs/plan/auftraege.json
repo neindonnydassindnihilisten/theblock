@@ -41988,6 +41988,31 @@
      "regel": "Zweiter Prüfer als Unteragent; Befunde beheben oder vorlegen; Antwort ins Feld pruefer_vorab."
     }
    }
+  },
+  {
+   "id": "2026-12-09-2250-h2b",
+   "zeit": "2026-12-09 22:50",
+   "eingetragen": "2026-12-09 22:5x",
+   "wortlaut": "Geplanter Lauf Strang H (strang-lauf.md 6b): Kurzstand H „Nächstes Paket“ – Frage 13 ohne Antwort, darum H2b „richtige Stores“ auf der Probe mit MH_H2=1 beginnen (Prüfung zuerst; Verkäufer hinter der Theke, Waren an der Wand, mit der Hand zeigen, Zettel mit Bild und Werten, Kaufen über M1).",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "haeuser-innen",
+   "deutung": "Entscheidung 09.12., 00:42 (geplant-nicht-im-plan.md 9): „richtige Stores wie früher (Verkäufer hinter der Theke, Waren an der Wand, mit der Hand zeigen, Zettel mit Bild, Werten, Kaufen)“; erfahrungen.md Zeile 103. Teilung: H2b1 Kern und Node-Prüfung (dieser Lauf), H2b2 Welt-Schicht und Welttest. Kaufen nur über den Kern, dem die Ware gehört (wirtschaft.js spieler_kauft), Geld nur über geld.js. Keine Namen, keine fal-Bilder, Karte und Generator unverändert; H2b bleibt mit H2a hinter MH_H2.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst test/k3-laden-theke.cjs (HT1…) mit Ausgangswert rot (Kern fehlt) und Gegenproben rot",
+     "status": "offen"
+    },
+    {
+     "nr": 2,
+     "text": "Kern src/k3/laden_theke.js: Warenwand, Verkäufer, Zeigen, Zettel, Kaufen über Wi – Prüfung grün über alle Läden mit Waren",
+     "status": "offen"
+    }
+   ]
   }
  ]
 }
