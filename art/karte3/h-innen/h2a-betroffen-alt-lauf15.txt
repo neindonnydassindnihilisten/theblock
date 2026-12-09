@@ -1,0 +1,223 @@
+Zeit je Haus (erster Aufruf, 176 Körper): Mittel 16.13 ms (Grenze 15), höchstens 114.2 ms bei 107008 (Grenze 50) ROT
+== Erzeuger innen_gen.js (176 Körper) – Türen 129, Ladentüren aus der Karte 75, Fenster 4591 (als Öffnung frei: 4545), Wandproben 89640, Räume 6866, Zugang über eigene Öffnung des Erzeugers 101, ohne Stehfläche 0
+HI0 grün
+HI1 grün
+HI2 ROT (46)
+   100963 Fenster F G0: Strahl durch die Mitte gesperrt
+   100963 Fenster OG G1: Strahl durch die Mitte gesperrt
+   100963 Fenster OG G2: Strahl durch die Mitte gesperrt
+   100963 Fenster OG G3: Strahl durch die Mitte gesperrt
+   102761 Fenster F G0: Strahl durch die Mitte gesperrt
+   102761 Fenster OG G1: Strahl durch die Mitte gesperrt
+   102761 Fenster OG G2: Strahl durch die Mitte gesperrt
+   102761 Fenster OG G3: Strahl durch die Mitte gesperrt
+   102761 Fenster OG G4: Strahl durch die Mitte gesperrt
+   102954 Fenster F G0: Strahl durch die Mitte gesperrt
+   102954 Fenster OG G1: Strahl durch die Mitte gesperrt
+   102954 Fenster OG G2: Strahl durch die Mitte gesperrt
+   102954 Fenster OG G3: Strahl durch die Mitte gesperrt
+   102954 Fenster OG G4: Strahl durch die Mitte gesperrt
+   104446 Fenster F G0: Strahl durch die Mitte gesperrt
+   104446 Fenster OG G1: Strahl durch die Mitte gesperrt
+   104446 Fenster OG G2: Strahl durch die Mitte gesperrt
+   104446 Fenster OG G3: Strahl durch die Mitte gesperrt
+   105119 Fenster F G0: Strahl durch die Mitte gesperrt
+   105119 Fenster OG G1: Strahl durch die Mitte gesperrt
+   105119 Fenster OG G2: Strahl durch die Mitte gesperrt
+   105119 Fenster OG G3: Strahl durch die Mitte gesperrt
+   105119 Fenster OG G4: Strahl durch die Mitte gesperrt
+   105474 Fenster F G0: Strahl durch die Mitte gesperrt
+   105474 Fenster OG G1: Strahl durch die Mitte gesperrt
+   105474 Fenster OG G2: Strahl durch die Mitte gesperrt
+   105474 Fenster OG G3: Strahl durch die Mitte gesperrt
+   105483 Fenster F G0: Strahl durch die Mitte gesperrt
+   105483 Fenster OG G1: Strahl durch die Mitte gesperrt
+   105483 Fenster OG G2: Strahl durch die Mitte gesperrt
+   105483 Fenster OG G3: Strahl durch die Mitte gesperrt
+   107069 Fenster F G0: Strahl durch die Mitte gesperrt
+   107069 Fenster OG G1: Strahl durch die Mitte gesperrt
+   107069 Fenster OG G2: Strahl durch die Mitte gesperrt
+   107069 Fenster OG G3: Strahl durch die Mitte gesperrt
+   107069 Fenster OG G4: Strahl durch die Mitte gesperrt
+   107069 Fenster F G0: Strahl durch die Mitte gesperrt
+   107069 Fenster OG G1: Strahl durch die Mitte gesperrt
+   107069 Fenster OG G2: Strahl durch die Mitte gesperrt
+   107069 Fenster OG G3: Strahl durch die Mitte gesperrt
+   107069 Fenster OG G4: Strahl durch die Mitte gesperrt
+   107069 Fenster F G0: Strahl durch die Mitte gesperrt
+   107069 Fenster OG G1: Strahl durch die Mitte gesperrt
+   107069 Fenster OG G2: Strahl durch die Mitte gesperrt
+   107069 Fenster OG G3: Strahl durch die Mitte gesperrt
+   107069 Fenster OG G4: Strahl durch die Mitte gesperrt
+HI3 ROT (76)
+   101342 Wand 2 bei 13.3 m, G0, Höhe 0.30: Strahl geht durch
+   101342 Wand 2 bei 13.3 m, G0, Höhe 2.10: Strahl geht durch
+   101342 Wand 2 bei 13.8 m, G0, Höhe 0.30: Strahl geht durch
+   101342 Wand 2 bei 13.8 m, G0, Höhe 2.10: Strahl geht durch
+   101626 Wand 2 bei 11.3 m, G0, Höhe 0.30: Strahl geht durch
+   101626 Wand 2 bei 11.3 m, G0, Höhe 2.10: Strahl geht durch
+   101626 Wand 2 bei 11.8 m, G0, Höhe 0.30: Strahl geht durch
+   101626 Wand 2 bei 11.8 m, G0, Höhe 2.10: Strahl geht durch
+   101753 Wand 1 bei 0.3 m, G0, Höhe 0.30: Strahl geht durch
+   101753 Wand 1 bei 0.3 m, G0, Höhe 2.10: Strahl geht durch
+   101753 Wand 1 bei 0.8 m, G0, Höhe 0.30: Strahl geht durch
+   101753 Wand 1 bei 0.8 m, G0, Höhe 2.10: Strahl geht durch
+   103400 Wand 1 bei 16.3 m, G0, Höhe 0.30: Strahl geht durch
+   103400 Wand 1 bei 16.3 m, G0, Höhe 2.10: Strahl geht durch
+   103400 Wand 1 bei 16.8 m, G0, Höhe 0.30: Strahl geht durch
+   103400 Wand 1 bei 16.8 m, G0, Höhe 2.10: Strahl geht durch
+   104412 Wand 2 bei 16.3 m, G0, Höhe 0.30: Strahl geht durch
+   104412 Wand 2 bei 16.3 m, G0, Höhe 2.10: Strahl geht durch
+   104412 Wand 2 bei 16.8 m, G0, Höhe 0.30: Strahl geht durch
+   104412 Wand 2 bei 16.8 m, G0, Höhe 2.10: Strahl geht durch
+   104453 Wand 3 bei 0.3 m, G0, Höhe 0.30: Strahl geht durch
+   104453 Wand 3 bei 0.3 m, G0, Höhe 2.10: Strahl geht durch
+   104453 Wand 3 bei 0.8 m, G0, Höhe 0.30: Strahl geht durch
+   104453 Wand 3 bei 0.8 m, G0, Höhe 2.10: Strahl geht durch
+   104889 Wand 4 bei 0.3 m, G0, Höhe 0.30: Strahl geht durch
+   104889 Wand 4 bei 0.3 m, G0, Höhe 2.10: Strahl geht durch
+   104889 Wand 4 bei 0.8 m, G0, Höhe 0.30: Strahl geht durch
+   104889 Wand 4 bei 0.8 m, G0, Höhe 2.10: Strahl geht durch
+   104892 Wand 1 bei 0.3 m, G0, Höhe 0.30: Strahl geht durch
+   104892 Wand 1 bei 0.3 m, G0, Höhe 2.10: Strahl geht durch
+   104892 Wand 1 bei 0.8 m, G0, Höhe 0.30: Strahl geht durch
+   104892 Wand 1 bei 0.8 m, G0, Höhe 2.10: Strahl geht durch
+   105194 Wand 3 bei 0.3 m, G0, Höhe 0.30: Strahl geht durch
+   105194 Wand 3 bei 0.3 m, G0, Höhe 2.10: Strahl geht durch
+   105194 Wand 3 bei 0.8 m, G0, Höhe 0.30: Strahl geht durch
+   105194 Wand 3 bei 0.8 m, G0, Höhe 2.10: Strahl geht durch
+   105546 Wand 3 bei 15.3 m, G0, Höhe 0.30: Strahl geht durch
+   105546 Wand 3 bei 15.3 m, G0, Höhe 2.10: Strahl geht durch
+   105546 Wand 3 bei 15.8 m, G0, Höhe 0.30: Strahl geht durch
+   105546 Wand 3 bei 15.8 m, G0, Höhe 2.10: Strahl geht durch
+   105553 Wand 3 bei 0.3 m, G0, Höhe 0.30: Strahl geht durch
+   105553 Wand 3 bei 0.3 m, G0, Höhe 2.10: Strahl geht durch
+   105553 Wand 3 bei 0.8 m, G0, Höhe 0.30: Strahl geht durch
+   105553 Wand 3 bei 0.8 m, G0, Höhe 2.10: Strahl geht durch
+   105998 Wand 0 bei 16.3 m, G0, Höhe 0.30: Strahl geht durch
+   105998 Wand 0 bei 16.3 m, G0, Höhe 2.10: Strahl geht durch
+   105998 Wand 0 bei 16.8 m, G0, Höhe 0.30: Strahl geht durch
+   105998 Wand 0 bei 16.8 m, G0, Höhe 2.10: Strahl geht durch
+   106162 Wand 1 bei 16.3 m, G0, Höhe 0.30: Strahl geht durch
+   106162 Wand 1 bei 16.3 m, G0, Höhe 2.10: Strahl geht durch
+   106162 Wand 1 bei 16.8 m, G0, Höhe 0.30: Strahl geht durch
+   106162 Wand 1 bei 16.8 m, G0, Höhe 2.10: Strahl geht durch
+   106169 Wand 2 bei 16.3 m, G0, Höhe 0.30: Strahl geht durch
+   106169 Wand 2 bei 16.3 m, G0, Höhe 2.10: Strahl geht durch
+   106169 Wand 2 bei 16.8 m, G0, Höhe 0.30: Strahl geht durch
+   106169 Wand 2 bei 16.8 m, G0, Höhe 2.10: Strahl geht durch
+   106204 Wand 1 bei 16.3 m, G0, Höhe 0.30: Strahl geht durch
+   106204 Wand 1 bei 16.3 m, G0, Höhe 2.10: Strahl geht durch
+   106204 Wand 1 bei 16.8 m, G0, Höhe 0.30: Strahl geht durch
+   106204 Wand 1 bei 16.8 m, G0, Höhe 2.10: Strahl geht durch
+   106281 Wand 1 bei 16.3 m, G0, Höhe 0.30: Strahl geht durch
+   106281 Wand 1 bei 16.3 m, G0, Höhe 2.10: Strahl geht durch
+   106281 Wand 1 bei 16.8 m, G0, Höhe 0.30: Strahl geht durch
+   106281 Wand 1 bei 16.8 m, G0, Höhe 2.10: Strahl geht durch
+   106335 Wand 3 bei 0.3 m, G0, Höhe 0.30: Strahl geht durch
+   106335 Wand 3 bei 0.3 m, G0, Höhe 2.10: Strahl geht durch
+   106335 Wand 3 bei 0.8 m, G0, Höhe 0.30: Strahl geht durch
+   106335 Wand 3 bei 0.8 m, G0, Höhe 2.10: Strahl geht durch
+   106388 Wand 1 bei 15.3 m, G0, Höhe 0.30: Strahl geht durch
+   106388 Wand 1 bei 15.3 m, G0, Höhe 2.10: Strahl geht durch
+   106388 Wand 1 bei 15.8 m, G0, Höhe 0.30: Strahl geht durch
+   106388 Wand 1 bei 15.8 m, G0, Höhe 2.10: Strahl geht durch
+   106760 Wand 3 bei 0.3 m, G0, Höhe 0.30: Strahl geht durch
+   106760 Wand 3 bei 0.3 m, G0, Höhe 1.65: Strahl geht durch
+   106760 Wand 3 bei 0.8 m, G0, Höhe 0.30: Strahl geht durch
+   106760 Wand 3 bei 0.8 m, G0, Höhe 1.65: Strahl geht durch
+HI4 grün
+HI5 ROT (80)
+   101342: 12 von 49 Räumen ohne Weg von einer Tür (101342-G0-0, 101342-G0-1, 101342-G0-2)
+   101345: kein Raum im Geschoss 1 auf 9.20 m
+   101345: kein Raum im Geschoss 2 auf 12.80 m
+   101345: kein Raum im Geschoss 3 auf 16.40 m
+   101345: ab der Haustür 1 von 4 Geschossen erreicht
+   101433: 6 von 10 Räumen ohne Weg von einer Tür (101433-G1-0, 101433-G1-1, 101433-G2-0)
+   101433: ab der Haustür 2 von 3 Geschossen erreicht
+   101562: 7 von 11 Räumen ohne Weg von einer Tür (101562-G1-0, 101562-G2-0, 101562-G2-1)
+   101562: ab der Haustür 2 von 4 Geschossen erreicht
+   101592: 4 von 8 Räumen ohne Weg von einer Tür (101592-G1-0, 101592-G2-0, 101592-G2-1)
+   101592: ab der Haustür 2 von 3 Geschossen erreicht
+   101608: 14 von 24 Räumen ohne Weg von einer Tür (101608-G1-4, 101608-G1-5, 101608-G2-0)
+   101608: ab der Haustür 2 von 4 Geschossen erreicht
+   101626: 7 von 29 Räumen ohne Weg von einer Tür (101626-G0-0, 101626-G0-1, 101626-G0-2)
+   101742: 7 von 11 Räumen ohne Weg von einer Tür (101742-G1-2, 101742-G2-0, 101742-G2-1)
+   101742: ab der Haustür 2 von 4 Geschossen erreicht
+   101753: 7 von 36 Räumen ohne Weg von einer Tür (101753-G0-0, 101753-G0-1, 101753-G0-3)
+   102277: kein Raum im Geschoss 1 auf 9.21 m
+   102277: kein Raum im Geschoss 2 auf 12.81 m
+   102277: kein Raum im Geschoss 3 auf 16.40 m
+   102277: ab der Haustür 1 von 4 Geschossen erreicht
+   102293: kein Raum im Geschoss 1 auf 9.20 m
+   102293: kein Raum im Geschoss 2 auf 12.80 m
+   102293: kein Raum im Geschoss 3 auf 16.40 m
+   102293: kein Raum im Geschoss 4 auf 20.00 m
+   102293: ab der Haustür 1 von 5 Geschossen erreicht
+   102538: 7 von 10 Räumen ohne Weg von einer Tür (102538-G1-0, 102538-G2-0, 102538-G2-1)
+   102538: ab der Haustür 2 von 4 Geschossen erreicht
+   102546: 8 von 11 Räumen ohne Weg von einer Tür (102546-G1-0, 102546-G1-1, 102546-G2-0)
+   102546: ab der Haustür 2 von 4 Geschossen erreicht
+   102927: 5 von 8 Räumen ohne Weg von einer Tür (102927-G1-0, 102927-G1-1, 102927-G2-0)
+   102927: ab der Haustür 2 von 3 Geschossen erreicht
+   103099: 8 von 11 Räumen ohne Weg von einer Tür (103099-G1-0, 103099-G1-1, 103099-G2-0)
+   103099: ab der Haustür 2 von 4 Geschossen erreicht
+   103208: 7 von 10 Räumen ohne Weg von einer Tür (103208-G1-0, 103208-G2-0, 103208-G2-1)
+   103208: ab der Haustür 2 von 4 Geschossen erreicht
+   103330: 9 von 11 Räumen ohne Weg von einer Tür (103330-G1-0, 103330-G1-1, 103330-G1-2)
+   103330: ab der Haustür 1 von 4 Geschossen erreicht
+   103400: 15 von 58 Räumen ohne Weg von einer Tür (103400-G0-0, 103400-G0-1, 103400-G0-2)
+   104412: 15 von 76 Räumen ohne Weg von einer Tür (104412-G0-0, 104412-G0-1, 104412-G0-2)
+   104453: 7 von 29 Räumen ohne Weg von einer Tür (104453-G0-0, 104453-G0-1, 104453-G0-3)
+   104889: 9 von 37 Räumen ohne Weg von einer Tür (104889-G0-0, 104889-G0-1, 104889-G0-3)
+   104892: 9 von 37 Räumen ohne Weg von einer Tür (104892-G0-0, 104892-G0-1, 104892-G0-3)
+   105194: 16 von 77 Räumen ohne Weg von einer Tür (105194-G0-0, 105194-G0-1, 105194-G0-2)
+   105195: kein Raum im Geschoss 1 auf 9.20 m
+   105195: kein Raum im Geschoss 2 auf 12.80 m
+   105195: kein Raum im Geschoss 3 auf 16.40 m
+   105195: ab der Haustür 1 von 4 Geschossen erreicht
+   105394: 5 von 8 Räumen ohne Weg von einer Tür (105394-G1-0, 105394-G2-0, 105394-G2-1)
+   105394: ab der Haustür 2 von 4 Geschossen erreicht
+   105395: 5 von 7 Räumen ohne Weg von einer Tür (105395-G1-1, 105395-G2-0, 105395-G2-1)
+   105395: ab der Haustür 2 von 4 Geschossen erreicht
+   105412: 8 von 11 Räumen ohne Weg von einer Tür (105412-G1-1, 105412-G1-2, 105412-G2-0)
+   105412: ab der Haustür 2 von 4 Geschossen erreicht
+   105506: 7 von 11 Räumen ohne Weg von einer Tür (105506-G1-0, 105506-G2-0, 105506-G2-1)
+   105506: ab der Haustür 2 von 4 Geschossen erreicht
+   105546: 8 von 37 Räumen ohne Weg von einer Tür (105546-G0-0, 105546-G0-1, 105546-G0-2)
+   105553: 7 von 36 Räumen ohne Weg von einer Tür (105553-G0-0, 105553-G0-1, 105553-G0-3)
+   105892: 5 von 8 Räumen ohne Weg von einer Tür (105892-G1-0, 105892-G1-1, 105892-G2-0)
+   105892: ab der Haustür 2 von 3 Geschossen erreicht
+   105967: 22 von 35 Räumen ohne Weg von einer Tür (105967-G1-6, 105967-G2-0, 105967-G2-1)
+   105967: ab der Haustür 2 von 5 Geschossen erreicht
+   105998: 9 von 34 Räumen ohne Weg von einer Tür (105998-G0-0, 105998-G0-1, 105998-G0-2)
+   106162: 9 von 42 Räumen ohne Weg von einer Tür (106162-G0-0, 106162-G0-1, 106162-G0-2)
+   106169: 15 von 72 Räumen ohne Weg von einer Tür (106169-G0-0, 106169-G0-1, 106169-G0-2)
+   106204: 9 von 34 Räumen ohne Weg von einer Tür (106204-G0-0, 106204-G0-1, 106204-G0-2)
+   106281: 9 von 34 Räumen ohne Weg von einer Tür (106281-G0-0, 106281-G0-1, 106281-G0-2)
+   106335: 7 von 29 Räumen ohne Weg von einer Tür (106335-G0-0, 106335-G0-1, 106335-G0-3)
+   106388: 8 von 37 Räumen ohne Weg von einer Tür (106388-G0-0, 106388-G0-1, 106388-G0-2)
+   106760: 9 von 37 Räumen ohne Weg von einer Tür (106760-G0-0, 106760-G0-1, 106760-G0-3)
+   106844: kein Raum im Geschoss 1 auf 9.20 m
+   106844: kein Raum im Geschoss 2 auf 12.80 m
+   106844: kein Raum im Geschoss 3 auf 16.40 m
+   106844: kein Raum im Geschoss 4 auf 20.00 m
+   106844: ab der Haustür 1 von 5 Geschossen erreicht
+   106845: kein Raum im Geschoss 1 auf 9.20 m
+   106845: kein Raum im Geschoss 2 auf 12.80 m
+   106845: kein Raum im Geschoss 3 auf 16.40 m
+   106845: kein Raum im Geschoss 4 auf 20.00 m
+   106845: ab der Haustür 1 von 5 Geschossen erreicht
+HI6 grün
+HI7 ROT (8)
+   101608: hinter keiner Haustür (0,9 m) ein Treppenhaus im EG
+   102292: hinter keiner Haustür (0,9 m) ein Treppenhaus im EG
+   102292 Wohnung 102292-G1-W0: 18.2 m² (< 20)
+   102292 Wohnung 102292-G2-W0: 18.2 m² (< 20)
+   102292 Wohnung 102292-G3-W0: 18.2 m² (< 20)
+   102292 Wohnung 102292-G4-W0: 18.2 m² (< 20)
+   102740: hinter keiner Haustür (0,9 m) ein Treppenhaus im EG
+   105967: hinter keiner Haustür (0,9 m) ein Treppenhaus im EG
+HI8 grün
+Körper ganz grün: 124 von 176
+Zeit 15.7 s

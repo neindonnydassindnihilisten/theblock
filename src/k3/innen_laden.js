@@ -50,7 +50,7 @@
         for (let k = 0; k <= n2; k++) { const t = k < n2 ? (k + 0.5) / n2 : null, p = t === null ? null : [a[0] + (b[0] - a[0]) * t + nn[0] * 0.15, a[1] + (b[1] - a[1]) * t + nn[1] * 0.15], B = p && wandAbst(p[0] - nn[0] * 0.15, p[1] - nn[1] * 0.15) > 0.12 && L.find(r => r !== A && drin(r.poly, p[0], p[1]));   // nur offene Stücke (keine Wand, kein Sturz schon da)
           if (B && lauf && lauf.B === B) lauf.t1 = (k + 1) / n2; else { if (lauf) out.push(lauf); lauf = B ? { a, b, B, t0: k / n2, t1: (k + 1) / n2 } : null; } } }
       return out; };
-    function lagerWand(verkauf, r0, flE, o, hp, lager0) {
+    function lagerWand(verkauf, r0, flE, o, hp, lager0, flutPruef) {
       // Weg-Probe nach dem Einziehen (Raster 0,2 m, Figur r 0,3 an festen Teilen): ohne Tür (Sturz sperrt, wandAbst) erreicht hp alle übrigen Räume,
       // mit Tür (festAbst) auch C – sonst die Wand zurücknehmen (101608: Graph verbunden, Weg nicht)
       const probe = (alle, mitTuer, ziele, frueh) => { const xs = [], zs = []; for (const r of alle) for (const q of r.poly) { xs.push(q[0]); zs.push(q[1]); } const gx = Math.min(...xs), gz = Math.min(...zs), S2 = 0.2, nx2 = Math.ceil((Math.max(...xs) - gx) / S2) + 1, nz2 = Math.ceil((Math.max(...zs) - gz) / S2) + 1;
@@ -96,7 +96,7 @@
         for (const w of sturz) { w.A = w.A.map(r3); w.B = w.B.map(r3); jeG[0].sz.push(w); E.stuerze.push(w); }
         neuFach();
         const restR = verkauf.filter(r => r !== C), nT = probe(verkauf, true, verkauf), nO = probe(restR, false, restR);
-        if (mut === 'lagertuerzu' || vorT && vorO && nT && nO && nT.has(C) && [...vorT].every(r => nT.has(r)) && [...vorO].every(r => r === C || nO.has(r))) { verkauf.splice(verkauf.indexOf(C), 1); C.lagerWand = true; lagerWege.push(...wegeNeu); return C; }
+        if (mut === 'lagertuerzu' || vorT && vorO && nT && nO && nT.has(C) && [...vorT].every(r => nT.has(r)) && [...vorO].every(r => r === C || nO.has(r)) && (!flutPruef || flutPruef(C))) { verkauf.splice(verkauf.indexOf(C), 1); C.lagerWand = true; lagerWege.push(...wegeNeu); return C; }
         for (const w of neu) { for (const L of [jeG[0].st, st0, E.stuecke]) L.splice(L.indexOf(w), 1); } for (const w of sturz) { for (const L of [jeG[0].sz, E.stuerze]) { const i = L.indexOf(w); if (i >= 0) L.splice(i, 1); } } neuFach(); }
       return null; }
     // offene Durchgänge zwischen Räumen des EG (Öffnung ohne Sturz): wie Innentüren 0,6 m frei von Möbeln (Lauf H 12; 101608: Tresen vor dem Durchgang)
@@ -134,7 +134,18 @@
       const verkauf = einheit.filter(r => r === r0 || erreicht(r)), lager0 = einheit.filter(r => !verkauf.includes(r));
       // Lager mit neuer Wand (Lauf H 12, WH66; Frage 10 nach Vorschlag „neue Wand“): hat der Laden ab 40 m² keinen abgetrennten Raum, wird der von der Tür
       // entfernteste Raum (4 m² bis 40 % der Fläche, ohne Treppe, ohne Außentür, ein Ende im Raumgraph) mit einer Wand und einer Tür (1,0 m) abgetrennt
-      if (!geteilt && flE >= 40 && mut !== 'keinewand2' && (VA[art[W.id]] || 'theke') !== 'halle' && E.stuecke) { const C = lagerWand(verkauf, r0, flE, o, hp, lager0); if (C) lager0.push(C); }
+      if (!geteilt && flE >= 40 && mut !== 'keinewand2' && (VA[art[W.id]] || 'theke') !== 'halle' && E.stuecke) {
+        /* Lauf H 15 (WH71): dieselbe Weg-Probe wie die Flutung unten (gleiches Raster, gleicher Start, Rand und feste Teile, Möbel anderer Läden) – die Probe der
+           Lagerwand allein nahm in 107062 einen 5,6-m²-Raum, den die Flutung nicht erreichte (Raum blieb ohne Laden, HL7) */
+        const flutPruef = mut === 'ohnelagerflut' ? null : C => { const gs = flE > 400 ? 0.3 : MASS.flut, fx0 = x0 - 0.5, fz0 = z0 - 0.5, fnx = Math.ceil((Math.max(...xs) + 0.5 - fx0) / gs) + 1, fnz = Math.ceil((Math.max(...zs) + 0.5 - fz0) / gs) + 1;
+          const ok = k => { const x = fx0 + ((k / fnz) | 0) * gs, q = fz0 + (k % fnz) * gs; if (!inEinheit(x, q) || randAbst(P, x, q) < MASS.r || festAbst(x, q) < MASS.r + 0.05) return false;
+            for (const m of moebel) if (drin(m.poly, x, q) || randAbst(m.poly, x, q) < MASS.r) return false; return true; };
+          const sp0 = [o.c[0] + o.n[0] * 0.5, o.c[1] + o.n[1] * 0.5], i0 = Math.round((sp0[0] - fx0) / gs), j0 = Math.round((sp0[1] - fz0) / gs); if (i0 < 0 || j0 < 0 || i0 >= fnx || j0 >= fnz) return false;
+          const vis = new Uint8Array(fnx * fnz), k0 = i0 * fnz + j0; if (!ok(k0)) return false; vis[k0] = 1; const L = [k0];
+          while (L.length) { const k = L.pop(), i = (k / fnz) | 0, j = k - i * fnz; if (drin(C.poly, fx0 + i * gs, fz0 + j * gs)) return true;
+            for (const k2 of [i + 1 < fnx ? k + fnz : -1, i > 0 ? k - fnz : -1, j + 1 < fnz ? k + 1 : -1, j > 0 ? k - 1 : -1]) { if (k2 < 0 || vis[k2]) continue; vis[k2] = 1; if (ok(k2)) L.push(k2); } }
+          return false; };
+        const C = lagerWand(verkauf, r0, flE, o, hp, lager0, flutPruef); if (C) lager0.push(C); }
       // Grundraster der Flutung (0,2 m über der Einheit; Wände, Geländer, Möbel anderer Läden einmal je Laden gerechnet)
       const gs = flE > 400 ? 0.3 : MASS.flut, fx0 = x0 - 0.5, fz0 = z0 - 0.5, fnx = Math.ceil((Math.max(...xs) + 0.5 - fx0) / gs) + 1, fnz = Math.ceil((Math.max(...zs) + 0.5 - fz0) / gs) + 1;
       const basis = new Uint8Array(fnx * fnz), alleR = verkauf.concat(lager0), raumK = alleR.map(() => []);
