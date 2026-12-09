@@ -293,7 +293,7 @@ if (lauf('A4')) {
     if (!liste.length) { pruef(P, false, x.id + ': keine Orte (' + x.wo + ')'); continue; }
     const r = x.r(w.T); let n = 0;
     for (const o of liste.slice(0, 4)) {
-      const p = o.pk[o.pk.length - 1], q = o.pk[0], dx = p[0] - q[0], dy = p[1] - q[1], l = Math.hypot(dx, dy) || 1, ux = l > 0.01 ? dx / l : 1, uy = l > 0.01 ? dy / l : 0;
+      const p = o.pk[o.pk.length - 1], q = o.pk[0], dx = p[0] - q[0], dy = p[1] - q[1], l = Math.hypot(dx, dy), ux = l > 0.01 ? dx / l : 1, uy = l > 0.01 ? dy / l : 0;   // ein Punkt: nach Osten (Befund 09.12., 03:30: „|| 1“ machte die Richtung 0 – innen und außen lagen auf dem Punkt)
       // innen: am Rand (r − 0,05 m) vom äußeren Punkt weg; angeboten, und der Kern sagt nicht „zu weit“
       // Wagen-Handlungen: der Kern misst vom Wagen – den Wagen an die Stelle, die Figur 60 m daneben (so fällt auf, wenn die Schicht von der Figur misst)
       const hin = (xx, yy) => { if (wagen && w.T.auto) { w.T.auto.x = xx; w.T.auto.y = yy; w.T.auto.v = 0; setz(w.W, xx + 60, yy + 60); } else setz(w.W, xx, yy); };
@@ -306,7 +306,8 @@ if (lauf('A4')) {
       if (!e.ok && DIST.includes(e.grund)) pruef(P, false, x.id + ' ' + o.id + ': angeboten, Kern sagt „' + e.grund + '“');
       // außen: 1 m über dem Rand, weg von allen Punkten des Orts
       hin(p[0] + ux * (r + 1), p[1] + uy * (r + 1));
-      const fern = o.pk.every(k => Math.hypot(k[0] - w.W.spieler.x, k[1] - w.W.spieler.y) > r);
+      const mp = x.von ? x.von(w.T) : w.W.spieler;   // Messpunkt wie in der Schicht (Wagen-Handlungen: der Wagen)
+      const fern = o.pk.every(k => Math.hypot(k[0] - mp.x, k[1] - mp.y) > r);
       if (fern && w.A.ziele(x).some(z => z.id === o.id)) pruef(P, false, x.id + ' ' + o.id + ': außen angeboten');
       // außen am Kern: lehnt er nicht ab, ist die Schicht strenger als der Kern (zweiter Prüfer, Befund 20) – nur wenn kein anderer Ort derselben Art in Reichweite liegt
       if (fern && !w.A.ziele(x).length) { const k = AK3.form(x.tue(w.T, o.id, x.id in ARG0 ? ARG0[x.id] : (v0 && typeof v0 === 'object' ? v0.arg : undefined))); if (k.ok) { pruef(P, false, x.id + ' ' + o.id + ': außen nicht angeboten, aber der Kern führt aus'); w = welt(); if ((wagen || !orte(w).length) && FALL[x.id]) v0 = FALL[x.id].vor(w); } }
