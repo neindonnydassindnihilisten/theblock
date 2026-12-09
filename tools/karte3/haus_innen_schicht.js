@@ -27,7 +27,8 @@
   const R_AN = 60, R_AB = 80, NEU_ALLE = 15;
   // ---------- Soll wie tools/karte3/h0_soll.cjs (gleiche Felder, gleiche Rundung) ----------
   const r3 = v => Math.round(v * 1000) / 1000, HI = {}; for (const h of D.haus) if (h.nr !== undefined) HI[h.nr] = h;
-  const S = { tueren: D.tueren || [], haeuser: [] };
+  const S = { tueren: D.tueren || [], haeuser: [], ladenArt: {} };
+  for (const l of ((D.k3w && D.k3w.laeden) || [])) S.ladenArt[l.id] = l.art;   // H2a: Ladenart aus derselben Datei wie im Node-Test (art/karte3/wirtschaft.json, F58)
   for (const K of window.__raster.koerper) { const h = HI[K.nr]; if (!h || !h.p) continue;
     S.haeuser.push({ nr: K.nr, haus: K.haus || null, art: K.art, geschosse: K.geschosse, eg: r3(K.eg), og: r3(K.og), z: h.z, u: h.u, hoehe: h.h, p: h.p.map(q => [r3(q[0]), r3(q[1])]),
       tuer: K.tuer || null, laeden: (K.laeden || []).map(l => Object.assign({}, l)),
@@ -49,13 +50,14 @@
   // ---------- H1b: Fenster als Öffnungen (Felder des Fassadenpuffers) ----------
   const FM = (() => { try { return new URLSearchParams(location.search).get('hausfenster'); } catch (e) { return null; } })();
   const FEN = FM !== '0' && typeof kitG !== 'undefined' && typeof tex !== 'undefined';
+  const LADEN_AUF = (() => { try { return new URLSearchParams(location.search).get('ladentuer') !== '0'; } catch (e) { return true; } })();   // H2a: ?ladentuer=0 lässt Ladentüren zu (Gegenprobe)
   const TIEFE = 0.2, Fz = { geschnitten: 0, ohneFeld: 0, fehler: 0, doppelt: 0 }, KAPUTT_GLAS = new Set(); let FEN_AUS = false;   /* Befund 1: Bruch bleibt über Vergessen und Erzeugen */
   const P_GLAS = FEN ? prog(VS, `#version 300 es
 precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}out vec4 o;void main(){o=vec4(dunst(vc,vd),.3);}`) : null;
   // Öffnungen des Erzeugers mit ihrem Feld: Achse über die Mitte c, Geschoss über die Höhe, Schlüssel und Lage im Puffer aus dem Raster-Code
   function fensterListe(A) { if (!FEN) return []; const s = A.s, K = window.__raster.m[s.nr], out = []; if (!K) return out;
     const Y = j => j === 0 ? s.z : s.z + s.eg + (j - 1) * s.og;
-    for (const o of A.g.oeffnungen) { if (o.art !== 'fenster' && !(o.art === 'tuer' && (o.r === 'T' || o.r === 'H'))) continue; let f = null;
+    for (const o of A.g.oeffnungen) { if (o.art !== 'fenster' && !(o.art === 'tuer' && (o.r === 'T' || o.r === 'H' || (o.r === 'L' && LADEN_AUF)))) continue;   /* H2a: Ladentüren L offen (WH36 → H2) */ let f = null;
       for (const W of K.waende) { if (f) break; const ach = W.achsen.filter(a => a.r !== 'W'), m = ach.length, je = m ? W.og.length / m : 0;
         for (let k = 0; k < m && !f; k++) { const a = ach[k]; if (Math.hypot(a.c[0] - o.c[0], a.c[1] - o.c[1]) > 0.01) continue; const ym = (o.y0 + o.y1) / 2; let j = 0; for (let jj = 1; jj < s.geschosse; jj++) if (ym >= Y(jj)) j = jj;
           const key = j === 0 ? a.key : W.og[k * je + j - 1], v = j === 0 ? a.v : (W.ogv || [])[k * je + j - 1]; f = { key, v, j, wi: W.i }; } }
@@ -157,7 +159,7 @@ precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}out vec4 o;void
       let b = gen.boden(s.nr, x, z, Math.max(ref, s.z)); if (MODUS === 'bodenweg' && b !== null && b > s.z + 0.5) b = null; return b === null ? g : b; }
     return g; };
   // ---------- Bild: Grauraum je Körper ----------
-  const FARBE = { wand: [.74, .72, .68], boden: [.52, .5, .47], decke: [.8, .79, .76], treppe: [.6, .56, .5], gel: [.35, .33, .31] };
+  const FARBE = { wand: [.74, .72, .68], boden: [.52, .5, .47], decke: [.8, .79, .76], treppe: [.6, .56, .5], gel: [.35, .33, .31], tresen: [.55, .42, .3], regal: [.45, .4, .34], tisch: [.6, .5, .38], platz: [.5, .48, .45] };
   function baue(A) { const V = [], g = A.g, s = A.s;
     const tri = (a, b, c, f) => { for (const q of [a, b, c]) V.push(q[0], q[1], q[2], 0, -100, f[0], f[1], f[2]); };
     const quad = (a, b, c, d, f) => { tri(a, b, c, f); tri(a, c, d, f); };
@@ -170,6 +172,12 @@ precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}out vec4 o;void
     for (const r of g.raeume) { if (r.geschoss > 0 && r.art === 'treppenhaus') continue;   // Treppenloch: Podeste und Läufe tragen, die Fläche bleibt offen (Grauraum)
       const y = r.geschoss === 0 ? r.y + 0.01 : r.y, f = r.geschoss === 0 ? FARBE.boden : FARBE.decke, P = r.poly;
       for (let i = 1; i + 1 < P.length; i++) tri([P[0][0], y, P[0][1]], [P[i][0], y, P[i][1]], [P[i + 1][0], y, P[i + 1][1]], f); }
+    // H2a: Möbel des Ladens als Grauraum-Kästen (gleiche Umrisse wie Kollision und Strahl)
+    const vM = V.length;
+    if (MODUS !== 'ohnemoebel') for (const m of g.moebel || []) { const P = m.poly, f = FARBE[m.art] || FARBE.wand;
+      for (let k = 0; k < P.length; k++) { const a = P[k], b = P[(k + 1) % P.length], sh = .82 + .1 * (k % 2); quad([a[0], m.y0, a[1]], [b[0], m.y0, b[1]], [b[0], m.y1, b[1]], [a[0], m.y1, a[1]], f.map(c => c * sh)); }
+      for (let i = 1; i + 1 < P.length; i++) tri([P[0][0], m.y1, P[0][1]], [P[i][0], m.y1, P[i][1]], [P[i + 1][0], m.y1, P[i + 1][1]], f); }
+    A.moebelDreiecke = (V.length - vM) / 24;
     for (const L of g.laeufe) { const P = L.poly; quad([P[0][0], L.y0, P[0][1]], [P[1][0], L.y0, P[1][1]], [P[2][0], L.y1, P[2][1]], [P[3][0], L.y1, P[3][1]], FARBE.treppe); }
     if (FEN) innenFassade(A, quad, FARBE.wand);
     A.buf = V.length ? puffer(new Float32Array(V)) : { n: 0 }; A.dreiecke = V.length / 24; void s; }
@@ -209,12 +217,12 @@ precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}out vec4 o;void
     return true; }
   function fensterAPI() { return {
     stat: () => ({ geschnitten: Fz.geschnitten, ohneFeld: Fz.ohneFeld, fehler: Fz.fehler, aus: FEN_AUS, modus: FM }),
-    haus: nr => { const A = AKTIV.get(nr); if (!A) return null; void 0; const fo = (A.fo || []).filter(F => F.o); return { oeffnungen: fo.filter(F => F.aus).length, glas: fo.filter(F => F.o.art === 'fenster').map(F => F.glas), laibung: A.laibung || 0, innenflaechen: A.innenflaechen || 0 }; },
+    haus: nr => { const A = AKTIV.get(nr); if (!A) return null; void 0; const fo = (A.fo || []).filter(F => F.o); return { oeffnungen: fo.filter(F => F.aus).length, ladentueren: fo.filter(F => F.aus && F.o.art === 'tuer' && F.o.r === 'L').length, glas: fo.filter(F => F.o.art === 'fenster').map(F => F.glas), laibung: A.laibung || 0, innenflaechen: A.innenflaechen || 0 }; },
     zerbrich: (nr, pt) => { const A = AKTIV.get(nr); if (!A) return false; let best = null, bd = 1.0; for (const F of A.glasF || []) { if (!F.glas) continue; const o = F.o, y = Math.max(o.y0, Math.min(o.y1, pt[1])), d = Math.hypot(o.c[0] - pt[0], o.c[1] - pt[2], y - pt[1]) - o.b / 2; if (d < bd) { bd = d; best = F; } }
       if (!best) return false; best.glas = 0; KAPUTT_GLAS.add(best.id); baueGlas(A); return true; },
     aus: () => { if (FEN_AUS) return; for (const A of AKTIV.values()) fensterZurueck(A); FEN_AUS = true; },
     an: () => { if (!FEN_AUS) return; FEN_AUS = false; for (const A of AKTIV.values()) fensterAn(A); } }; }
   API = ({ an: true, modus: MODUS, gen, soll: nr => SI[nr] || null, erzeugt: nr => AKTIV.has(nr), aktiv: () => [...AKTIV.keys()], zeit: Z, wand, innenPunkt,
-    drin: (nr, x, z) => !!SI[nr] && imPolyH(x, z, SI[nr].p), fenster: FEN ? fensterAPI() : null, randAbst: (nr, x, z) => randAbst(SI[nr].p, x, z), bild: () => BILD, strahl, umkreis: [R_AN, R_AB], kamera: () => ({ auge: AUGE, k: KAMK }), hausDerFigur: () => { const H = hausDerFigur(); return H ? H.nr : null; } });
+    drin: (nr, x, z) => !!SI[nr] && imPolyH(x, z, SI[nr].p), fenster: FEN ? fensterAPI() : null, randAbst: (nr, x, z) => randAbst(SI[nr].p, x, z), bild: () => BILD, strahl, umkreis: [R_AN, R_AB], kamera: () => ({ auge: AUGE, k: KAMK }), hausDerFigur: () => { const H = hausDerFigur(); return H ? H.nr : null; }, moebel: nr => { const A = AKTIV.get(nr); return A ? A.moebelDreiecke || 0 : null; } });
   }
 })();

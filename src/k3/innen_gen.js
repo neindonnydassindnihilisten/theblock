@@ -125,7 +125,7 @@
               const F = rahmen([t.c[0] + t.d[0] * du, t.c[1] + t.d[1] * du], t.d, t.n);
               if (!passt(F, -Wi / 2 - M.wand, Wi / 2 + M.wand, 0, D + M.wand)) continue;
               if (treppenhaeuser.some(q => Math.hypot(q.F.o[0] - F.o[0], q.F.o[1] - F.o[1]) < Wi + 4)) continue;
-              if (mut !== 'ladenimth' && tueren.some(t2 => t2 !== t && (t2.r === 'L' || t2.r === 'K') && Math.abs(F.l(t2.c[0], t2.c[1])[1]) < 0.3 && Math.abs(F.l(t2.c[0], t2.c[1])[0]) <= Wi / 2 + M.wand + t2.b / 2 + 0.3)) continue;   /* H2a: Ladentür nicht im Vorplatz des Treppenhauses (WH45) */
+              if (mut !== 'ladenimth' && tueren.some(t2 => t2 !== t && (t2.r === 'L' || t2.r === 'K') && Math.abs(F.l(t2.c[0], t2.c[1])[1]) < 0.3 && Math.abs(F.l(t2.c[0], t2.c[1])[0]) - t2.b / 2 < Wi / 2 + M.wand + 0.05)) continue;   /* H2a: Ladentür nicht im Vorplatz des Treppenhauses (WH45) */
               const gut = sd => { for (const v of [1.3, D * 0.6]) { const q = F.w(sd * (Wi / 2 + M.wand + 1.2), v); if (!drin(P, q[0], q[1]) || randAbst(P, q[0], q[1]) < 1.0) return false; } return true; };   // daneben ein Streifen von mindestens rund 2,4 m (Befund 2)
               const wert = (gut(-1) ? 1 : 0) + (gut(1) ? 1 : 0);
               if (wert > bestW) { bestW = wert; fund = { F, Wi, lauf, D, L, tuer: t, gutL: gut(-1), gutR: gut(1) }; if (wert === 2) break; } }
@@ -233,6 +233,11 @@
         if (r1 - r0 < 2 * M.zimmerMin) continue; const m = r3((r0 + r1) / 2), a = kappe(z.pl, -1e9, 1e9, -1e9, m), b = kappe(z.pl, -1e9, 1e9, m, 1e9); if (a.length < 3 || b.length < 3 || flaeche(a) < 12 || flaeche(b) < 12) continue;   /* keine Splitter (HI4) */
         zellen.splice(i, 1, Object.assign({}, z, { pl: a, v1: m, halb: z.halb || i + 1 }), Object.assign({}, z, { pl: b, v0: m, halb: z.halb || i + 1 })); i += 2; }
       // Wohnungen auf Flurseiten: Zellen je Band vom Treppenhaus nach außen sammeln, bis die Zielgröße erreicht ist (Rest unter der halben Zielgröße zur letzten)
+      // H2a (WH43): Laden ohne Teilung in der Tiefe: Zellen des Ladens ab 6 m Tiefe bekommen hinten 3 m Lager (nur im EG eine Wand; darüber ohne Wand)
+      const ladenZ = z => !z.th && (TH.length ? ladenSeite.has(z.q.eig) : tueren.some(t => t.r === 'L' || t.r === 'K'));
+      if (vm === null && mut !== 'ladenzimmer') for (let i = zellen.length - 1; i >= 0; i--) { const z = zellen[i]; if (!ladenZ(z) || z.halb) continue; const vs = z.pl.map(p => p[1]), r0 = Math.max(z.v0, Math.min(...vs)), r1 = Math.min(z.v1, Math.max(...vs));
+        if (r1 - r0 < 6) continue; const m = r3(r1 - 3), a = kappe(z.pl, -1e9, 1e9, -1e9, m), b = kappe(z.pl, -1e9, 1e9, m, 1e9); if (a.length < 3 || b.length < 3 || flaeche(a) < 6 || flaeche(b) < 6) continue;
+        zellen.splice(i, 1, Object.assign({}, z, { pl: a, v1: m, lagerVon: i + 1 }), Object.assign({}, z, { pl: b, v0: m, lagerVon: i + 1, hinten: true })); }
       for (const e of flurSeite) { const rechts = e.endsWith('R');
         for (const z of zellen) if (z.q.th && !z.th && z.own === e) z.band = 'h';   // Hinterraum zählt zur Hofseite, als erster (am Treppenhaus)
         for (const band of ['v', 'h']) { const L = zellen.filter(z => z.own === e && z.band === band).sort((a, b) => (b.q.th ? 1 : 0) - (a.q.th ? 1 : 0) || (rechts ? a.q.a - b.q.a : b.q.a - a.q.a)); let k = 0, sum = 0; const grp = [], anz = [];
@@ -277,8 +282,9 @@
         const fern = qs.slice().sort((x, y) => Math.abs((y.a + y.b) / 2 - ut) - Math.abs((x.a + x.b) / 2 - ut))[0];
         if (fern.b - fern.a >= 2.0 && !tueren.some(t => { const u = F.l(t.c[0], t.c[1])[0]; return u >= fern.a - 0.6 && u <= fern.b + 0.6; })) lagerQ.set(lo, fern); }
       const grenze = (A, B, g, flurTuer) => { const a = ownG(A, g), b = ownG(B, g);
-        if (g === 0 && a === b && ladenOwn.has(a) && mut !== 'ladenzimmer') { if (vm !== null) { const ha = A.v0 >= vm - 1e-6, hb = B.v0 >= vm - 1e-6; return ha !== hb ? { tuer: true } : { keine: true }; }
-          const lq = lagerQ.get(a); return lq && (A.q === lq) !== (B.q === lq) ? { tuer: true } : { keine: true }; }
+        if (A.lagerVon && A.lagerVon === B.lagerVon && g > 0) return { keine: true };   // Lagerteilung nur im EG
+        if (g === 0 && a === b && ladenOwn.has(a) && mut !== 'ladenzimmer') { const lq = lagerQ.get(a), hi = Z => vm !== null ? Z.v0 >= vm - 1e-6 : (zellen.some(z2 => z2.hinten && ladenOwn.has(ownG(z2, 0))) ? !!Z.hinten : Z.q === lq);
+          if (hi(A) === hi(B)) return { keine: true }; if (flurTuer.has('LAGER:' + a)) return { tuer: false }; flurTuer.add('LAGER:' + a); return { tuer: true }; }   /* eine Tür ins Lager je Laden */
         if (A.halb && A.halb === B.halb && a === b && !istWohnung(a)) return { keine: true };   // geteilte Wohnzelle im Laden-EG: ein Raum (WH23)
         if (a === b && (a === 'FLUR' || A.schmal || B.schmal)) return { keine: true };
         if (a === b) return { tuer: true };

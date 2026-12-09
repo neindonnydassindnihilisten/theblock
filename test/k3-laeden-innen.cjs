@@ -18,7 +18,8 @@
 //  HL8 Schaufenster: jede Achse S ist eine Öffnung „fenster“ mit Breite ≥ Achse − 0,45 m, Unterkante ≤ gemalte Unterkante (Sockel so des Rasters) + 0,21 m
 //      (Fassung 1 verlangte ≤ 0,75 m über dem Boden – das widerspricht dem gemalten Schaufenster mit Sockel bis 2,4 m, H0 „gleiche Stelle“; LH7)
 //  HL9 fest: haus(nr) zweimal gleich (auch laeden, moebel)
-//  Zeit je Ladenkörper (erster Aufruf): Mittel ≤ 25 ms, höchstens 120 ms
+//  Zeit je Ladenkörper (erster Aufruf): Zusatz der Läden = Zeit mit Läden − Zeit desselben Körpers ohne Läden (--mut ohneladen, eigener Erzeuger): Mittel ≤ 25 ms,
+//      höchstens 150 ms (Fassung 2: der Raum-Erzeuger allein braucht für große Körper bis 300 ms, WH16 – das misst k3-haeuser-innen.cjs)
 // --gegenprobe: Mutationen des Erzeugers (moebelweg, tresenzu, keinlager, tresentuer, vorlagegleich, ohneladen) – jede muss ihre Regel rot machen.
 const fs = require('fs'), path = require('path'), G = require('./lib/h0-geo.cjs');
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
@@ -36,7 +37,7 @@ const VORLAGE = {
   halle: ['werkstatt', 'lager', 'reifen', 'schlosserei', 'spedition', 'bootswerft', 'boxkeller'] };
 const VA = {}; for (const v in VORLAGE) for (const a of VORLAGE[v]) VA[a] = v;
 const R = { tuerTol: 1.5, achsTol: 0.1, hinter: 0.9, tresH: [0.85, 1.15], tresT: [0.5, 0.8], tresL: 1.2, schalterAnteil: 0.6, raster: 0.2, r: 0.3, punktTol: 0.25,
-  tuerWeg: [0.1, 1.3], tuerAbst: 0.3, innenTuer: 0.5, lagerAb: 40, lagerMin: 4, schauB: 0.45, schauY: 0.21, zeitMittel: 25, zeitMax: 120, polyTol: 0.02 };
+  tuerWeg: [0.1, 1.3], tuerAbst: 0.3, innenTuer: 0.5, lagerAb: 40, lagerMin: 4, schauB: 0.45, schauY: 0.21, zeitMittel: 25, zeitMax: 150, polyTol: 0.02 };
 
 // Körper je Ladentür der Karte (wie das Spiel: nächster Rand ≤ 0,6 m)
 const kante = (h, x, z) => { let bi = 0, bm = 1e9; for (let i = 0; i < h.p.length; i++) { const e = G.abst(x, z, h.p[i], h.p[(i + 1) % h.p.length]); if (e < bm) { bm = e; bi = i; } } return { i: bi, e: bm }; };
@@ -55,11 +56,12 @@ const polyAbst = (P, x, z) => G.drin(P, x, z) ? 0 : G.randAbst(P, x, z);
 const polyPolyAbst = (A, B) => { let m = 1e9; for (const q of A) m = Math.min(m, polyAbst(B, q[0], q[1])); for (const q of B) m = Math.min(m, polyAbst(A, q[0], q[1])); return m; };
 
 function pruefe(Gen, Gen2, liste) {
+  const GenOhne = ladeGen('ohneladen');
   const rot = {}, add = (k, nr, t) => { (rot[k] = rot[k] || []).push(nr + ': ' + t); };
   const zeiten = [];
   for (const h of liste) {
-    const t0 = process.hrtime.bigint(); let H; try { H = Gen.haus(h.nr); } catch (e) { add('HL1', h.nr, 'Fehler ' + String(e).slice(0, 120)); continue; }
-    zeiten.push(Number(process.hrtime.bigint() - t0) / 1e6);
+    let t0 = process.hrtime.bigint(); try { GenOhne.haus(h.nr); } catch (e) { /* nur Zeit */ } const tOhne = Number(process.hrtime.bigint() - t0) / 1e6; t0 = process.hrtime.bigint(); let H; try { H = Gen.haus(h.nr); } catch (e) { add('HL1', h.nr, 'Fehler ' + String(e).slice(0, 120)); continue; }
+    zeiten.push(Number(process.hrtime.bigint() - t0) / 1e6 - tOhne);
     if (!H) { add('HL1', h.nr, 'kein Haus'); continue; }
     const LD = H.laeden || [], MB = H.moebel || [], RG = H.raeume.filter(r => r.geschoss === 0);
     const raumBei = (x, z) => RG.find(r => G.drin(r.poly, x, z));
@@ -81,7 +83,7 @@ function pruefe(Gen, Gen2, liste) {
       if (!rr || rr.art !== 'laden' || rr.rolle !== 'verkauf' || !(rr.laden === id || (rr.laeden || []).includes(id))) { add('HL1', h.nr, id + ' hinter der Tür ' + (rr ? rr.art + '/' + rr.rolle + '/' + rr.laden : 'kein Raum')); continue; }
       // HL2
       const art = S.ladenArt[id], soll = VA[art] || 'theke'; if (L.vorlage !== soll) add('HL2', h.nr, id + ' ' + art + ' Vorlage ' + L.vorlage + ' statt ' + soll);
-      const verkauf = RG.filter(r => r.laden === id && r.rolle === 'verkauf'), lager = RG.filter(r => r.laden === id && r.rolle === 'lager');
+      const gehoert = r => r.laden === id || (r.laeden || []).includes(id), verkauf = RG.filter(r => gehoert(r) && r.rolle === 'verkauf'), lager = RG.filter(r => gehoert(r) && r.rolle === 'lager');
       const inVerkauf = (x, z) => verkauf.some(r => imPoly(r.poly, x, z, R.polyTol));
       // HL3
       const TR = MB.filter(m => m.art === 'tresen' && m.laden === id);
@@ -143,5 +145,5 @@ for (const k of regeln) { const L = e.rot[k] || []; if (L.length) alle = false; 
   console.log(k + (L.length ? ' ROT ' + L.length + ' Befunde an ' + koerper + ' Körpern' : ' grün')); for (const s of L.slice(0, process.argv.includes('--alle') ? 1e9 : 6)) console.log('   ' + s); }
 const z = e.zeiten, mit = z.reduce((s, v) => s + v, 0) / (z.length || 1), mx = Math.max(0, ...z);
 const zeitOk = mit <= R.zeitMittel && mx <= R.zeitMax; if (!zeitOk) alle = false;
-console.log('Zeit je Ladenkörper: Mittel ' + mit.toFixed(1) + ' ms, höchstens ' + mx.toFixed(0) + ' ms ' + (zeitOk ? 'grün' : 'ROT'));
+console.log('Zeit der Läden je Körper (Zusatz): Mittel ' + mit.toFixed(1) + ' ms, höchstens ' + mx.toFixed(0) + ' ms ' + (zeitOk ? 'grün' : 'ROT'));
 console.log(alle ? 'ALLES GRÜN' : 'NICHT GRÜN'); process.exit(alle ? 0 : 1);

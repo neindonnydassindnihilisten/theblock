@@ -28,10 +28,12 @@
     for (const t of (E.lt || [])) if (t[2] && !wunsch.some(w => w.id === t[2])) { let b = null, bd = 1.5; for (const o of tuerenEG) { if (o.art !== 'tuer') continue; const d = Math.hypot(o.c[0] - t[0], o.c[1] - t[1]); if (d < bd) { bd = d; b = o; } } if (b) wunsch.push({ id: t[2], o: b }); }
     for (const l of h.laeden || []) if (l.tuer && !wunsch.some(w => w.id === l.id)) { let b = null, bd = 1.5; for (const o of tuerenEG) { if (o.art !== 'tuer') continue; const d = Math.hypot(o.c[0] - l.tuer[0], o.c[1] - l.tuer[1]); if (d < bd) { bd = d; b = o; } } if (b) wunsch.push({ id: l.id, o: b }); }
     if (!wunsch.length) return;
-    if (typeof process !== 'undefined' && process.env && +process.env.DBGL === h.nr) for (const [i, c] of zellen.entries()) console.log('Z', i, c.q.a.toFixed(1), c.q.b.toFixed(1), c.v0.toFixed(1), c.v1.toFixed(1), c.own, ownG(c, 0), c.th ? 'TH' : '', c.halb || '');
     const raumBei = (x, q) => RG.find(r => drin(r.poly, x, q));
-    const wandAbst = (x, q) => { let m = 1e9; for (const w of st0) m = Math.min(m, abst(x, q, w.A, w.B)); for (const w of sz0) m = Math.min(m, abst(x, q, w.A, w.B)); return m; };
-    const geschlossen = (x, q) => { let m = 1e9; for (const w of st0) m = Math.min(m, abst(x, q, w.A, w.B)); for (const w of sz0) m = Math.min(m, abst(x, q, w.A, w.B)); for (const w of gel0) m = Math.min(m, abst(x, q, w.A, w.B)); return m; };
+    // Wandstücke in Fächern zu 2 m (Zeit): Abfragen bis 1 m Abstand sehen alle Stücke der 9 Nachbarfächer
+    const fach = (L) => { const M2 = new Map(); for (const w of L) { const i0 = Math.floor(Math.min(w.A[0], w.B[0]) / 2), i1 = Math.floor(Math.max(w.A[0], w.B[0]) / 2), j0 = Math.floor(Math.min(w.A[1], w.B[1]) / 2), j1 = Math.floor(Math.max(w.A[1], w.B[1]) / 2);
+        for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const k = i * 100003 + j; if (!M2.has(k)) M2.set(k, []); M2.get(k).push(w); } }
+      return (x, q) => { const fi = Math.floor(x / 2), fj = Math.floor(q / 2); let m = 1; const ges = new Set(); for (let i = fi - 1; i <= fi + 1; i++) for (let j = fj - 1; j <= fj + 1; j++) for (const w of M2.get(i * 100003 + j) || []) { if (ges.has(w)) continue; ges.add(w); m = Math.min(m, abst(x, q, w.A, w.B)); } return m; }; };
+    const wandAbst = fach(st0.concat(sz0)), geschlossen = fach(st0.concat(sz0, gel0)), festAbst = fach(st0.concat(gel0));
     const zoneAbst = (x, q) => { let m = 1e9; for (const Z of zonen) { const d = drin(Z, x, q) ? 0 : randAbst(Z, x, q); m = Math.min(m, Z === E.stiegeZ ? d : d + 1.2); } return m; };   // Treppenhäuser sind ummauert: dort reicht der Wandabstand
     const fertig = new Map();   // Raum-id des Verkaufsraums → Laden (zweiter Laden im selben Raum)
     for (const W of wunsch) {
@@ -41,31 +43,31 @@
       laeden.push(eintrag);
       const ladenArt = r => r.art === 'laden' || r.art === 'raum' || (r.art === 'treppenhaus' && ownG(zellen[zi(r)], 0) !== 'TH');   // Raum mit der Stiege im Laden (Haus ohne Treppenhaus)
       if (!r0 || !ladenArt(r0)) { eintrag.grund = 'hinter der Tür ' + (r0 ? r0.art : 'kein Raum'); continue; }
-      if (fertig.has(r0.id)) { const L0 = fertig.get(r0.id); r0.laeden = (r0.laeden || [r0.laden]).concat([W.id]); Object.assign(eintrag, { verkauf: L0.verkauf, lager: L0.lager, kunde: L0.kunde, verkaeufer: L0.verkaeufer, kasse: L0.kasse, geteilt: L0.id });
-        for (const r of RG) if (r.laden === L0.id) r.laeden = (r.laeden || [r.laden]).concat(r.laeden && r.laeden.includes(W.id) ? [] : [W.id]).filter((v, i, a) => a.indexOf(v) === i);
-        for (const m of moebel) if (m.laden === L0.id) m.auch = (m.auch || []).concat([W.id]);
-        continue; }
+      const geteilt = fertig.has(r0.id) ? fertig.get(r0.id) : null;   // zweiter Laden im selben Raum: eigener Tresen an der eigenen Tür (WH46)
       // Einheit: EG-Räume desselben Eigentümers (Ladenseite eines Treppenhauses bzw. ganzes EG ohne Treppenhaus)
       const own = ownG(zellen[zi(r0)], 0), einheit = RG.filter(r => ladenArt(r) && ownG(zellen[zi(r)], 0) === own);
       // Verkaufsraum: Räume, die ab der Tür ohne Wand und ohne Tür erreichbar sind (Flutung 0,25 m; Wände und Türstürze sperren)
+      const flE = einheit.reduce((a2, r) => a2 + flaeche(r.poly), 0), SV = flE > 400 ? 0.4 : flE > 150 ? 0.3 : 0.25;   // Raster nach Größe (Zeit; Sperre gegen dünne Wände 0,6 × Raster)
       const xs = [], zs = []; for (const r of einheit) for (const q of r.poly) { xs.push(q[0]); zs.push(q[1]); }
-      const x0 = Math.min(...xs), z0 = Math.min(...zs), nx = Math.ceil((Math.max(...xs) - x0) / 0.25) + 1, nz = Math.ceil((Math.max(...zs) - z0) / 0.25) + 1;
-      const inEinheit = (x, q) => einheit.some(r => drin(r.poly, x, q));
-      const seen = new Uint8Array(nx * nz), Q = []; { let bi = -1, bd = 0.4; const i0 = Math.round((hp[0] - x0) / 0.25), j0 = Math.round((hp[1] - z0) / 0.25);
-        for (let i = i0 - 2; i <= i0 + 2; i++) for (let j = j0 - 2; j <= j0 + 2; j++) { if (i < 0 || j < 0 || i >= nx || j >= nz) continue; const x = x0 + i * 0.25, q = z0 + j * 0.25, d = Math.hypot(x - hp[0], q - hp[1]); if (d < bd && inEinheit(x, q) && wandAbst(x, q) > 0.15) { bd = d; bi = i * nz + j; } }
+      const x0 = Math.min(...xs), z0 = Math.min(...zs), nx = Math.ceil((Math.max(...xs) - x0) / SV) + 1, nz = Math.ceil((Math.max(...zs) - z0) / SV) + 1;
+      const bbE = einheit.map(r => { const a = r.poly.map(q => q[0]), b = r.poly.map(q => q[1]); return [Math.min(...a), Math.max(...a), Math.min(...b), Math.max(...b)]; });
+      const raumIdx = (x, q) => { for (let i = 0; i < einheit.length; i++) { const b = bbE[i]; if (x >= b[0] && x <= b[1] && q >= b[2] && q <= b[3] && drin(einheit[i].poly, x, q)) return i; } return -1; };
+      const inEinheit = (x, q) => raumIdx(x, q) >= 0;
+      const seen = new Uint8Array(nx * nz), Q = []; { let bi = -1, bd = 0.4; const i0 = Math.round((hp[0] - x0) / SV), j0 = Math.round((hp[1] - z0) / SV);
+        for (let i = i0 - 2; i <= i0 + 2; i++) for (let j = j0 - 2; j <= j0 + 2; j++) { if (i < 0 || j < 0 || i >= nx || j >= nz) continue; const x = x0 + i * SV, q = z0 + j * SV, d = Math.hypot(x - hp[0], q - hp[1]); if (d < bd && inEinheit(x, q) && wandAbst(x, q) > SV * 0.6) { bd = d; bi = i * nz + j; } }
         if (bi >= 0) { seen[bi] = 1; Q.push(bi); } }
       while (Q.length) { const k = Q.pop(), i = Math.floor(k / nz), j = k % nz;
         for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = i + di, b = j + dj; if (a < 0 || b < 0 || a >= nx || b >= nz) continue; const k2 = a * nz + b; if (seen[k2]) continue; seen[k2] = 2;
-          const x = x0 + a * 0.25, q = z0 + b * 0.25; if (!inEinheit(x, q) || wandAbst(x, q) <= 0.15) continue; seen[k2] = 1; Q.push(k2); } }
-      const erreicht = r => { for (let k = 0; k < seen.length; k++) if (seen[k] === 1 && drin(r.poly, x0 + Math.floor(k / nz) * 0.25, z0 + (k % nz) * 0.25)) return true; return false; };
+          const x = x0 + a * SV, q = z0 + b * SV; if (!inEinheit(x, q) || wandAbst(x, q) <= SV * 0.6) continue; seen[k2] = 1; Q.push(k2); } }
+      const erR = new Set(); for (let k = 0; k < seen.length; k++) if (seen[k] === 1) erR.add(raumIdx(x0 + Math.floor(k / nz) * SV, z0 + (k % nz) * SV)); const erreicht = r => erR.has(einheit.indexOf(r));
       const verkauf = einheit.filter(r => r === r0 || erreicht(r)), lager0 = einheit.filter(r => !verkauf.includes(r));
       // Grundraster der Flutung (0,2 m über der Einheit; Wände, Geländer, Möbel anderer Läden einmal je Laden gerechnet)
-      const gs = MASS.flut, fx0 = x0 - 0.5, fz0 = z0 - 0.5, fnx = Math.ceil((Math.max(...xs) + 0.5 - fx0) / gs) + 1, fnz = Math.ceil((Math.max(...zs) + 0.5 - fz0) / gs) + 1;
+      const gs = flE > 400 ? 0.3 : MASS.flut, fx0 = x0 - 0.5, fz0 = z0 - 0.5, fnx = Math.ceil((Math.max(...xs) + 0.5 - fx0) / gs) + 1, fnz = Math.ceil((Math.max(...zs) + 0.5 - fz0) / gs) + 1;
       const basis = new Uint8Array(fnx * fnz), alleR = verkauf.concat(lager0), raumK = alleR.map(() => []);
       for (let i = 0; i < fnx; i++) for (let j = 0; j < fnz; j++) { const x = fx0 + i * gs, q = fz0 + j * gs; if (!inEinheit(x, q) || randAbst(P, x, q) < MASS.r) continue;
-        let f = true; for (const w of st0) if (abst(x, q, w.A, w.B) < MASS.r + 0.05) { f = false; break; } if (f) for (const w of gel0) if (abst(x, q, w.A, w.B) < MASS.r + 0.05) { f = false; break; }
+        let f = festAbst(x, q) >= MASS.r + 0.05;
         if (f) for (const m of moebel) if (drin(m.poly, x, q) || randAbst(m.poly, x, q) < MASS.r) { f = false; break; }
-        if (!f) continue; basis[i * fnz + j] = 1; alleR.forEach((r, ri) => { if (drin(r.poly, x, q)) raumK[ri].push(i * fnz + j); }); }
+        if (!f) continue; basis[i * fnz + j] = 1; const ri = alleR.indexOf(einheit[raumIdx(x, q)]); if (ri >= 0) raumK[ri].push(i * fnz + j); }
       const kIdx = p => { const i = Math.round((p[0] - fx0) / gs), j = Math.round((p[1] - fz0) / gs); return i >= 0 && j >= 0 && i < fnx && j < fnz ? [i, j] : null; };
       const flut = M2 => { const vis = new Uint8Array(fnx * fnz), L = [];
         const MB = M2.map(m => { const xs2 = m.poly.map(q => q[0]), zs2 = m.poly.map(q => q[1]); return { m, b: [Math.min(...xs2) - MASS.r, Math.max(...xs2) + MASS.r, Math.min(...zs2) - MASS.r, Math.max(...zs2) + MASS.r] }; });
@@ -82,9 +84,10 @@
       for (const r of neben) { r.art = 'raum'; }
       const pruefR = verkauf.concat(lager).map(r => raumK[alleR.indexOf(r)]);
       if (mut === 'keinlager') { verkauf.push(...lager); lager.length = 0; }
-      for (const r of verkauf) { r.art = 'laden'; r.laden = W.id; r.rolle = 'verkauf'; }
-      for (const r of lager) { r.art = 'laden'; r.laden = W.id; r.rolle = 'lager'; }
-      eintrag.verkauf = verkauf.map(r => r.id); eintrag.lager = lager.map(r => r.id); fertig.set(r0.id, eintrag);
+      if (geteilt) { eintrag.geteilt = geteilt.id; for (const r of verkauf.concat(lager)) if (r.laden) r.laeden = (r.laeden || [r.laden]).concat([W.id]); }
+      else { for (const r of verkauf) { r.art = 'laden'; r.laden = W.id; r.rolle = 'verkauf'; }
+        for (const r of lager) { r.art = 'laden'; r.laden = W.id; r.rolle = 'lager'; } fertig.set(r0.id, eintrag); }
+      eintrag.verkauf = verkauf.map(r => r.id); eintrag.lager = lager.map(r => r.id);
       for (const w of sz0) { const m = [(w.A[0] + w.B[0]) / 2, (w.A[1] + w.B[1]) / 2], dx = w.B[0] - w.A[0], dq = w.B[1] - w.A[1], l = Math.hypot(dx, dq) || 1, nn = [-dq / l, dx / l];
         if (inEinheit(m[0] + nn[0] * 0.3, m[1] + nn[1] * 0.3) || inEinheit(m[0] - nn[0] * 0.3, m[1] - nn[1] * 0.3)) eintrag.innentueren.push([r3(m[0]), r3(m[1])]); }
       if (vorlage === 'halle') continue;
@@ -92,9 +95,10 @@
         for (const p of punkte) { const c = kIdx(p); if (!c) return false; let gut = false; for (let a = c[0] - 1; a <= c[0] + 1 && !gut; a++) for (let b = c[1] - 1; b <= c[1] + 1; b++) { if (a < 0 || b < 0 || a >= fnx || b >= fnz) continue; if (vis[a * fnz + b] === 1 && Math.hypot(fx0 + a * gs - p[0], fz0 + b * gs - p[1]) <= 0.2 + 1e-9) { gut = true; break; } } if (!gut) return false; }
         for (const K of pruefR) if (!K.some(k => vis[k] === 1)) return false;
         return true; };
-      const inVerkauf = (x, q) => verkauf.some(r => drin(r.poly, x, q));
+      const inVerkauf = (x, q) => { const i = raumIdx(x, q); return i >= 0 && verkauf.includes(einheit[i]); };
+      const moebelBB = moebel.map(m => { const a2 = m.poly.map(q => q[0]), b2 = m.poly.map(q => q[1]); return [Math.min(...a2) - 0.6, Math.max(...a2) + 0.6, Math.min(...b2) - 0.6, Math.max(...b2) + 0.6, m.poly]; });   // Möbel anderer Läden im selben Raum
       const tuerWege = tuerenEG.map(t => [[t.c[0] + t.n[0] * 0.1, t.c[1] + t.n[1] * 0.1], [t.c[0] + t.n[0] * MASS.tuerFrei, t.c[1] + t.n[1] * MASS.tuerFrei]]);
-      const T = MASS.tresT, B = MASS.gang, lmax = MASS.lmax[vorlage], S = MASS.schritt;
+      const flV = verkauf.reduce((a2, r) => a2 + flaeche(r.poly), 0), T = MASS.tresT, B = MASS.gang, lmax = MASS.lmax[vorlage], S = flV > 150 ? 0.2 : MASS.schritt;   // große Läden: Raster 0,2 m (Zeit)
       let wahl = null, versuche = 0;
       // Rahmen: quer zur Tür (u längs der Wand, v ins Haus), sonst längs an einer Seite (u ins Haus, v zur Seite) – WH42
       const rahmenListe = [{ Fd: rahmen(o.c, o.d, o.n), vmin: MASS.tuerFrei + MASS.kunde, quer: true }, { Fd: rahmen(o.c, o.n, o.d), vmin: 1.5 }, { Fd: rahmen(o.c, o.n, [-o.d[0], -o.d[1]]), vmin: 1.5 }];
@@ -104,39 +108,45 @@
         if (v1 < RF.vmin + T + B) continue;
         const NU = Math.round(u1 / S) - iu0 + 2, NV = Math.round(v1 / S) + 1;
         // ok: Punkt im Verkaufsraum, 5 cm von Rand, 10 cm von Wänden und Geländern, 1,3 m von Treppenlöchern, 0,35 m von jedem Weg hinter einer Außentür, 0,6 m von Innentüren (WH44)
-        const ok = new Uint8Array(NU * NV);
+        const ok = new Uint8Array(NU * NV), ok2 = new Uint8Array(NU * NV);   // ok2: ohne Abstand zu Innentüren (Verkäufergang im schmalen Laden)
         for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) { const p = Fd.w((iu0 + i) * S, j * S), x = p[0], q = p[1];
           if (!inVerkauf(x, q) || randAbst(P, x, q) < 0.05 || geschlossen(x, q) < 0.1 || zoneAbst(x, q) < 1.3) continue;
-          if (tuerWege.some(([A, B2]) => abst(x, q, A, B2) < 0.35)) continue; if (eintrag.innentueren.some(m => Math.hypot(m[0] - x, m[1] - q) < 0.6)) continue; ok[i * NV + j] = 1; }
+          if (tuerWege.some(([A, B2]) => abst(x, q, A, B2) < 0.35)) continue; ok2[i * NV + j] = 1; if (eintrag.innentueren.some(m => Math.hypot(m[0] - x, m[1] - q) < 0.6)) continue; if (moebelBB.some(b => x > b[0] && x < b[1] && q > b[2] && q < b[3] && (drin(b[4], x, q) || randAbst(b[4], x, q) < 0.6))) continue; ok[i * NV + j] = 1; }
         const okI = (i, j) => i >= 0 && j >= 0 && i < NU && j < NV && ok[i * NV + j] === 1;
         const rechteckOkI = (ia, ib, ja, jb) => { for (let i = ia; i <= ib; i++) for (let j = ja; j <= jb; j++) if (!okI(i, j)) return false; return true; };
         const kasten = (ua, ub, va, vb, art2, y1, deckung) => ({ art: art2, poly: [Fd.w(ua, va), Fd.w(ub, va), Fd.w(ub, vb), Fd.w(ua, vb)], y0: r3(z), y1: r3(z + y1), deckung, laden: W.id });
         const nT = Math.round(T / S), nB = Math.round(B / S), nD = Math.round(MASS.durch / S), nR = Math.round(MASS.regalT / S), nMin = Math.round(1.2 / S), nMax = Math.round(lmax / S);
         if (mut === 'tresentuer' && RF.quer) { wahl = { M2: [kasten(-1.0, 1.0, 0.3, 0.3 + T, 'tresen', MASS.tresH, 'halb')], kunde: Fd.w(0, 1.5), verk: Fd.w(0, 0.1), Fd, vt: 0.3, u0: iu0 * S, u1 }; break; }
-        for (let jt = Math.floor((v1 - T - B - 0.05) / S); !wahl && jt * S >= RF.vmin - 1e-6 && versuche < 40; jt -= 2) {
+        // Kandidaten: je Tiefe (von hinten nach vorn) die Läufe in u, in denen Tresen und Verkäufergang ganz frei sind
+        const i0 = -iu0, kand = [];   // i0: u = 0 (Achse der Tür im Querrahmen)
+        for (let jt = Math.floor((v1 - T - B - 0.05) / S); jt * S >= RF.vmin - 1e-6; jt -= 1) {
           const runs = []; let a = null;
           for (let i = 0; i <= NU; i++) { let f = i < NU; for (let j = jt; j <= jt + nT + nB && f; j++) if (!okI(i, j)) f = false; if (f && a === null) a = i; if (!f && a !== null) { runs.push([a, i - 1]); a = null; } }
-          const i0 = -iu0;   // u = 0 (Achse der Tür im Querrahmen)
-          if (vorlage === 'schalter') runs.sort((p, q) => (q[1] - q[0]) - (p[1] - p[0]));
-          else runs.sort((p, q) => ((p[0] <= i0 && p[1] >= i0) ? 0 : Math.min(Math.abs(p[0] - i0), Math.abs(p[1] - i0))) - ((q[0] <= i0 && q[1] >= i0) ? 0 : Math.min(Math.abs(q[0] - i0), Math.abs(q[1] - i0))) || (q[1] - q[0]) - (p[1] - p[0]));
-          for (const [ra, rb] of runs) { const breit = rb - ra; if (breit < nMin + nD) continue;
-            const L = mut === 'tresenzu' ? breit : Math.min(breit - nD, nMax);
-            for (const seite of [1, -1]) { const ia = seite > 0 ? ra : rb - L, ib = ia + L, um = (ia + ib) / 2 * S + iu0 * S, ua = (iu0 + ia) * S, ub = (iu0 + ib) * S, vt = jt * S;
-              if (!okI(Math.round(um / S) - iu0, jt - 6)) continue;
-              const M2 = [kasten(ua, ub, vt, vt + T, 'tresen', MASS.tresH, 'halb')];
-              const kunde = Fd.w(um, vt - 0.55), verk = Fd.w(um, vt + T + B / 2);
-              if (vorlage === 'theke' && rechteckOkI(ra, rb, jt + nT + nB, jt + nT + nB + nR)) M2.push(kasten((iu0 + ra) * S, (iu0 + rb) * S, vt + T + B, vt + T + B + MASS.regalT, 'regal', MASS.regalH, 'ganz'));
-              versuche++;
-              if (!flutOk(M2, [kunde, verk])) { if (M2.length > 1) { M2.pop(); versuche++; if (!flutOk(M2, [kunde, verk])) continue; } else continue; }
-              wahl = { M2, kunde, verk, vt, Fd, okI, iu0, NU, u0: iu0 * S, u1, quer: RF.quer, kasten, rechteckOkI }; break; }
-            if (wahl || versuche >= 40) break; } } }
+          for (const [ra, rb] of runs) if (rb - ra >= nMin + nD) kand.push({ jt, ra, rb, nah: (ra <= i0 && rb >= i0) ? 0 : Math.min(Math.abs(ra - i0), Math.abs(rb - i0)) }); }
+        // schalter: längster Lauf zuerst; sonst die tiefste Lage, nah an der Türachse, breit
+        if (vorlage === 'theke') for (const k of kand) k.regal = rechteckOkI(k.ra, k.rb, k.jt + nT + nB, k.jt + nT + nB + nR) ? 0 : 1;   // Waren an der Wand: Lage mit Platz für das Regal zuerst (WH42)
+        if (vorlage === 'schalter') kand.sort((p, q) => (q.rb - q.ra) - (p.rb - p.ra) || q.jt - p.jt); else kand.sort((p, q) => (p.regal || 0) - (q.regal || 0) || q.jt - p.jt || p.nah - q.nah || (q.rb - q.ra) - (p.rb - p.ra));
+        // schmaler Laden (kein Lauf für Tresen + Durchgang): Tresen über die ganze Breite, der Verkäufer kommt durch das Lager (WH47)
+        if (!kand.length && !RF.quer) continue;
+        const ohneDurch = !kand.length; if (ohneDurch) for (let jt = Math.floor((v1 - T - B - 0.05) / S); jt * S >= RF.vmin - 1e-6; jt -= 1) {
+          let a = null; for (let i = 0; i <= NU; i++) { let f = i < NU; for (let j = jt; j <= jt + nT + nB && f; j++) if (j <= jt + nT ? !okI(i, j) : !(ok2[i * NV + j] === 1)) f = false; if (f && a === null) a = i; if (!f && a !== null) { if (i - 1 - a >= nMin) kand.push({ jt, ra: a, rb: i - 1 }); a = null; } } }
+        for (const { jt, ra, rb } of kand) { if (wahl || versuche >= 40) break; const breit = rb - ra;
+          const L = mut === 'tresenzu' || ohneDurch ? breit : Math.min(breit - nD, nMax);
+          for (const seite of [1, -1]) { const ia = seite > 0 ? ra : rb - L, ib = ia + L, um = (ia + ib) / 2 * S + iu0 * S, ua = (iu0 + ia) * S, ub = (iu0 + ib) * S, vt = jt * S;
+            if (!okI(Math.round(um / S) - iu0, jt - Math.round(0.6 / S))) continue;
+            const M2 = [kasten(ua, ub, vt, vt + T, 'tresen', MASS.tresH, 'halb')];
+            const kunde = Fd.w(um, vt - 0.55), verk = Fd.w(um, vt + T + B / 2);
+            if (vorlage === 'theke' && rechteckOkI(ra, rb, jt + nT + nB, jt + nT + nB + nR)) M2.push(kasten((iu0 + ra) * S, (iu0 + rb) * S, vt + T + B, vt + T + B + MASS.regalT, 'regal', MASS.regalH, 'ganz'));
+            versuche++;
+            if (mut !== 'tresenzu' && !flutOk(M2, [kunde, verk])) { if (M2.length > 1) { M2.pop(); versuche++; if (!flutOk(M2, [kunde, verk])) continue; } else continue; }
+            wahl = { M2, kunde, verk, vt, Fd, okI, iu0, NU, u0: iu0 * S, u1, quer: RF.quer, kasten, rechteckOkI }; break; } } }
       if (!wahl) { eintrag.grund = 'kein Platz für den Tresen'; continue; }
       // Tische (gast) bzw. Bedienplätze (bedienen) in der Kundenzone, je bis 4 bzw. 3, 0,3 m frei rundum, 0,6 m vom Tresen, nicht vor der Tür
-      if (wahl.okI && (vorlage === 'gast' || vorlage === 'bedienen')) { const Fd = wahl.Fd, g = vorlage === 'gast' ? MASS.tisch : MASS.platz, hh = vorlage === 'gast' ? MASS.tischH : MASS.platzH, max = vorlage === 'gast' ? 4 : 3, ng = Math.round(g / S), gesetzt = []; let n = 0;
+      if (wahl.okI && (vorlage === 'gast' || vorlage === 'bedienen')) { const Fd = wahl.Fd, g = vorlage === 'gast' ? MASS.tisch : MASS.platz, hh = vorlage === 'gast' ? MASS.tischH : MASS.platzH, max = vorlage === 'gast' ? 4 : 3, ng = Math.round(g / S), gesetzt = []; let n = 0, tv = 0;   // höchstens 8 Flutungen für Tische (Zeit)
         const vmin = wahl.quer ? MASS.tuerFrei + 0.3 : 0.9;
-        for (let j = Math.round(vmin / S); (j + ng) * S <= wahl.vt - 1.2 + 1e-6 && n < max && versuche < 60; j += 10) for (let i = 0; i + ng < wahl.NU && n < max && versuche < 60; i += 5) {
+        for (let j = Math.round(vmin / S); (j + ng) * S <= wahl.vt - 1.2 + 1e-6 && n < max && tv < 8; j += 10) for (let i = 0; i + ng < wahl.NU && n < max && tv < 8; i += 5) {
           const u = (wahl.iu0 + i) * S, v = j * S; if (wahl.quer && Math.abs(u + g / 2) < 1.2) continue; if (!wahl.rechteckOkI(i - 3, i + ng + 3, j - 3, j + ng + 3)) continue; if (gesetzt.some(([pi, pj]) => Math.abs(pi - i) < ng + 6 && Math.abs(pj - j) < ng + 6)) continue;
-          const k2 = wahl.kasten(u, u + g, v, v + g, vorlage === 'gast' ? 'tisch' : 'platz', hh, 'halb'); versuche++;
+          const k2 = wahl.kasten(u, u + g, v, v + g, vorlage === 'gast' ? 'tisch' : 'platz', hh, 'halb'); tv++;
           if (!flutOk(wahl.M2.concat([k2]), [wahl.kunde, wahl.verk])) continue; wahl.M2.push(k2); gesetzt.push([i, j]); n++; } }
       for (const m of wahl.M2) moebel.push(Object.assign(m, { poly: m.poly.map(q => [r3(q[0]), r3(q[1])]) }));
       eintrag.kunde = wahl.kunde.map(r3); eintrag.verkaeufer = wahl.verk.map(r3);

@@ -2079,6 +2079,20 @@ if os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1' and D.get('r
              'Achte auf: passt der gezeichnete Rahmen um das Loch, sieht das Glas nach Glas aus, ist von außen ein Feld zu viel oder zu wenig weg, flackert beim Näherkommen etwas.',
         fehlt='Das Loch sitzt an der Achsmitte mit der Größe des Erzeugers; der gezeichnete Fensterrahmen im Bild ist manchmal anders groß oder etwas versetzt (Teile des Rahmens fehlen oder Glas im Bild bleibt stehen). '
               'Glas zerbricht nur über die Schnittstelle (noch nicht beim Schuss). Durch Fenster kann man nicht klettern oder springen. Von oben (Sicht 1) bleibt das Dach zu; isometrisch sieht man durch die Fenster hinein.'))
+    # MH-H H2 (Lauf H 9, Auftrag 2026-12-09-1149-h2): Ladenräume – je ein Sprungpunkt 2,5 m vor der Ladentür eines Fleischers (Vorlage theke) und einer Kneipe (Vorlage gast)
+    for _nr, _tp, _name, _soll in ((107237, (1163.0, 1024.1), 'Test: Laden begehbar', 'Ladenräume (Strang H, Paket H2a): vor dir die Ladentür eines Fleischers. Geh mit W hinein: ein Verkaufsraum über die ganze Ladenfläche, '
+                                     'hinten quer der Tresen (halbe Deckung), dahinter der Gang für den Verkäufer und an der Wand ein Regal für die Waren; durch eine Tür hinten das Lager. Der Durchgang am Ende des Tresens führt hinter die Theke.'),
+                                    (106965, (1187.01, 1005.2), 'Test: Kneipe innen', 'Ladenräume (Strang H, Paket H2a): vor dir die Tür einer Kneipe (Vorlage „Gaststätte“). Drinnen der Tresen quer im Raum, davor Tische, hinten das Lager.')):
+        _hk = next((h for h in HAUS if h.get('nr') == _nr), None); assert _hk, 'H2a: Ladenhaus %d fehlt' % _nr
+        _P = _hk['p']; _i = min(range(len(_P)), key=lambda i: _ab(_P[i], _P[(i + 1) % len(_P)], _tp))
+        _A, _B = _P[_i], _P[(_i + 1) % len(_P)]; _L = math.hypot(_B[0] - _A[0], _B[1] - _A[1]); _n = ((_B[1] - _A[1]) / _L, -(_B[0] - _A[0]) / _L)
+        _cx = sum(q[0] for q in _P) / len(_P); _cy = sum(q[1] for q in _P) / len(_P)
+        if (_tp[0] - _cx) * _n[0] + (_tp[1] - _cy) * _n[1] < 0: _n = (-_n[0], -_n[1])
+        D['orte'].insert(1, dict(n=_name, x=round(_tp[0] + _n[0] * 2.5, 2), z=round(_tp[1] + _n[1] * 2.5, 2), blick=round(math.atan2(-_n[0], _n[1]), 3), fest=1, neu=1, k='Neu zum Testen',
+            soll=_soll + ' Jeder Laden mit Tür im Umkreis von 60 m ist so eingerichtet (fünf Vorlagen nach Ladenart: Theke, Gaststätte, Schalter, Bedienen, Halle). '
+                 'Achte auf: kommst du am Tresen vorbei hinter die Theke, stehst du nirgends fest, sperrt ein Möbel eine Tür, passt die Vorlage zur Ladenart.',
+            fehlt='Grauraum-Kästen ohne Bilder; noch kein Verkäufer, keine Waren, kein Kaufen drinnen (kommt mit H2b über die Aktionsschicht). '
+                  'Läden ohne zweiten Raum oder mit Stiege im Laden haben teils kein Lager; sehr schmale Läden neben dem Treppenhaus haben keinen Tresen (Abendliste).'))
 # MH-H H1 Ende
 # MH-M M1c Anfang (Strang M, Auftrag 2026-12-09-0718-m1c, Bauzettel docs/plan/bauzettel-aktionen-mh.md Abschnitt 9): Sprungpunkte „Test: Aktion – …“ an Orten der Aktionsschicht,
 # je der Ort seiner Art, der dem Start am nächsten liegt (aus denselben Daten, die die Kerne lesen). Nur mit SPIEL=1 und MH_M=1.
@@ -2364,7 +2378,7 @@ if os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1' and D.get('r
     assert html.count(_alt) == 1, 'H1c: Stelle im Motor nicht genau einmal gefunden'
     html = html.replace(_alt, "if(window.__hiZeichne)rufe+=__hiZeichne(setz,kr);" + _alt)
     _k = html.rindex('</script></body></html>')
-    html = html[:_k] + '</script><script>' + open('src/k3/innen_gen.js').read() + '\n;' + open('tools/karte3/haus_innen_schicht.js').read() + html[_k:]
+    html = html[:_k] + '</script><script>' + open('src/k3/innen_laden.js').read() + '\n;' + open('src/k3/innen_gen.js').read() + '\n;' + open('tools/karte3/haus_innen_schicht.js').read() + html[_k:]   # MH-H H2a: Ladenmodul vor dem Erzeuger
     # MH-H H1b (Auftrag 2026-12-09-1048-h1b): der Raster-Code merkt je Feld die Lage im Bildpuffer (Achse v, Obergeschosse W.ogv) – nur Zahlen, das Bild bleibt byte-gleich
     for _alt, _neu in (("const R=RR(),P=(D.rasterPruef||{})[h.nr];", "const R=RR(),P=(D.rasterPruef||{})[h.nr],HV=k=>grp[k]?grp[k].length/8:0;"),
                        ("achsen:[],og:[]}:null", "achsen:[],og:[],ogv:[]}:null"),

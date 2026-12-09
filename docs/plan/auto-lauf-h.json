@@ -1,9 +1,9 @@
 {
  "status": "läuft",
  "start": "2026-12-09 11:48",
- "herzschlag": "2026-12-09 12:05",
+ "herzschlag": "2026-12-09 12:18",
  "strang": "H",
  "auftrag": "2026-12-09-1149-h2",
- "paket": "H2a: Ladenmodul innen_laden.js – Läden ohne Rot 448→ rund 400 grün; Rest Schalter-Länge, Lager, Zeit",
+ "paket": "H2a: Kern fertig bis auf Rest (Lager, schmale Läden), Gegenproben 6/6; Einbau Schicht + Sprungpunkte, Welttest läuft",
  "notiz": "Lauf H 9 (2026-12-09 11:48–): H2"
 }
