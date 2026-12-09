@@ -109,7 +109,9 @@ if (B) {
     const r = T.Ba.speichern(); ok('BA3', r && r.ok && r.stand, 'Speichern am Bett abgelehnt: ' + J(r && r.grund));
     ok('BA3', T.W.uhr.t - t0 >= SOLL.speicher_s && T.W.uhr.t - t0 < SOLL.speicher_s + 5, 'Uhr nicht +6 h: ' + (T.W.uhr.t - t0));
     // Spielstand-Kern selbst: drinnen im Kesselhaus erlaubt (auch über das Menü), draußen ohne Wohnung nicht
-    const w2 = welt(); an_flaeche(w2, 'lager_1'); const r2 = w2.T.Sp.kann({}); ok('BA3', r2.ok, 'Sp.kann im Kesselhaus (Halle): ' + J(r2));
+    // K1b (zweiter Prüfer, Befund 6; W-K1-3): Speichern im Kesselhaus nur am Bett – auch über die Pause (Sp.kann)
+    const w2 = welt(); an_flaeche(w2, 'lager_1'); const r2 = w2.T.Sp.kann({}); ok('BA3', !r2.ok && r2.grund === 'keine_wohnung', 'Sp.kann im Kesselhaus (Halle, nicht am Bett): ' + J(r2));
+    an_flaeche(w2, 'wohnen_bett'); const r2b = w2.T.Sp.kann({}); ok('BA3', r2b.ok, 'Sp.kann am Bett: ' + J(r2b));
     const S = START(w2.D); an(w2.T, S.x, S.z); const r3 = w2.T.Sp.kann({}); ok('BA3', !r3.ok && r3.grund === 'keine_wohnung', 'Sp.kann am Bahnhof: ' + J(r3));
     // nicht am Bett: Handlung lehnt ab; gesucht: lehnt ab, Uhr bleibt
     const w3 = welt(); an_flaeche(w3, 'lager_1'); const t3 = w3.T.W.uhr.t; const r4 = w3.T.Ba.speichern();
@@ -157,6 +159,10 @@ if (B) {
     ok('BA6', !T.Q.inventar.waffen.includes('pistole') && T.Ba.lager().waffen.includes('pistole'), 'Waffe nicht umgelagert: Figur ' + J(T.Q.inventar.waffen) + ' Lager ' + J(T.Ba.lager()));
     ok('BA6', T.Sw.hand() === null, 'Waffe nach dem Einlagern noch in der Hand: ' + T.Sw.hand());
     const r2 = T.Ba.lege_waffe('pistole'); ok('BA6', !r2.ok, 'Waffe doppelt eingelagert');
+    // K1b (zweiter Prüfer, Befunde 1 und 7): Schritte zwischen Ein- und Auslagern (schuss.js räumt Munition nicht besessener Waffen); zweite Pistole nicht ins Lager
+    T.W.schritt(); T.W.schritt();
+    T.Sw.gib('pistole', 1); const r2b = T.Ba.lege_waffe('pistole'); ok('BA6', !r2b.ok && r2b.grund === 'schon_im_lager' && T.Q.inventar.waffen.includes('pistole'), 'zweite Pistole ins Lager: ' + J(r2b));
+    const mun_neu = T.Sw.munition('pistole'); T.Q.inventar.waffen.splice(T.Q.inventar.waffen.indexOf('pistole'), 1); T.Sw.mun.delete('pistole'); T.W.schritt();
     an_flaeche(w, 'lager_6'); const r3 = T.Ba.hole_waffe('pistole');
     ok('BA6', r3 && r3.ok && T.Q.inventar.waffen.includes('pistole') && !T.Ba.lager().waffen.includes('pistole'), 'Waffe holen (anderer Lagerplatz): ' + J(r3));
     // die Waffe kommt in den Beutel, nicht von selbst in die Hand (Hand des Kerns schuss.js, nicht nur „besitzt“)

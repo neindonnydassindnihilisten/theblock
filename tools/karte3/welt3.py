@@ -2241,7 +2241,7 @@ if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1' and D.get('i
         _KS = ('Kesselhaus als Basis (Paket K1; Entscheidungen 11.11., 22:02–23:04, 09.12., 00:39; geplant-nicht-im-plan.md 1 und 10). Unterschlupf wie San Andreas: am Bett Schlafen (Uhr 8 Stunden weiter) '
                'und Speichern (wird eine Seite im Pausenmenü, Uhr + 6 Stunden); am Kleiderschrank (Wohnbereich, freie Fläche) Kleidung wechseln – alle je getragenen Kleidungen; am Lagerplatz in der Halle Waffen '
                'und Ware ein- und auslagern (bis 200 Stück). Alles über Taste L (Menü der Handlungen) mit Auswahl. ')
-        _KF = 'Aussehen und Texte sind Platzhalter (Blatt aus Papier, [Ladebild …], [Hinweis …]); kein Schrank- oder Lagermöbel (Stellflächen der Innendaten); keine Heilung im Schlaf (Frage); Garage, Garten, Growhaus folgen (K2–K4).'
+        _KF = 'Aussehen und Texte sind Platzhalter (Blatt aus Papier, [Ladebild …], [Hinweis …]); kein Schrank- oder Lagermöbel (Stellflächen der Innendaten); keine Heilung im Schlaf (Frage); Growhaus, Stellplätze und Einrichten kommen mit K2–K4 (mechaniken-plan.md).'
         _st = next((o for o in D['orte'] if '(Start)' in o['n']), D['orte'][0])
         _kn = []
         for _fid, _n, _z in (('wohnen_bett', 'Test: Kesselhaus – Bett (Schlafen, Speichern)', 'Hier: am Bett auf der Empore. L → „Schlafen (8 Stunden)“ oder „Speichern (Kesselhaus)“. In der Halle darunter wird das Bett nicht angeboten.'),

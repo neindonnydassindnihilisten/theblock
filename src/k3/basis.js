@@ -43,7 +43,7 @@
       this.tueren_laeden = ((D.k3w && D.k3w.laeden) || []).map(l => l.tuer || [l.x, l.y]);
       this.anfang = null;                                     // null = kein neues Spiel (Sprungpunkt, Probe)
       this.einstieg = { aktiv: false, erledigt: [] };
-      this.lag = { waffen: [], ware: {} };
+      this.lag = { waffen: [], ware: {}, mun: {} };   // K1b: Munition der eingelagerten Waffe reist mit ins Lager (schuss.js löscht sonst die Munition nicht besessener Waffen)
       this.kleider_ = [];
       this.welt = null; this.runde = 0; this.g_nr = 0;
       this.z = { geschlafen: 0, gespeichert: 0, umgezogen: 0, eingelagert: 0, geholt: 0 };
@@ -110,15 +110,18 @@
     _waffen() { const Q = this.T.Q; return Q && Q.inventar && Array.isArray(Q.inventar.waffen) ? Q.inventar.waffen : null; }
     lege_waffe(w) {
       const g = this._lager_ok(); if (g) return this.nein(g); const I = this._waffen(); if (!I) return this.nein('kern_fehlt');
-      const i = I.indexOf(w); if (i < 0) return this.nein('hat_nicht');
+      const i = I.indexOf(w); if (i < 0) return this.nein('hat_nicht'); if (this.lag.waffen.includes(w)) return this.nein('schon_im_lager');   // K1b (zweiter Prüfer, Befund 7): je Waffe ein Platz
       I.splice(i, 1); this.lag.waffen.push(w); this.z.eingelagert++;
       const T = this.T; if (T.Sw && T.Sw.waffe === w) { T.Sw.waffe = null; if (T.Sw.lade_ab) T.Sw.lade_ab(); } if (T.K && T.K.waffe === w) T.K.waffe = 'faust';
+      if (T.Sw && T.Sw.mun && T.Sw.mun.has(w)) { const M = T.Sw.mun.get(w); this.lag.mun[w] = { mag: M.mag, vorrat: M.vorrat }; T.Sw.mun.delete(w); }   // K1b (Befund 1)
       return { ok: true, waffe: w };
     }
     hole_waffe(w) {
       const g = this._lager_ok(); if (g) return this.nein(g); const I = this._waffen(); if (!I) return this.nein('kern_fehlt');
       const i = this.lag.waffen.indexOf(w); if (i < 0) return this.nein('nicht_da'); if (I.includes(w)) return this.nein('hat_schon');
-      this.lag.waffen.splice(i, 1); I.push(w); this.z.geholt++; return { ok: true, waffe: w };
+      this.lag.waffen.splice(i, 1); I.push(w); this.z.geholt++;
+      const M = this.lag.mun[w]; delete this.lag.mun[w]; const Sw = this.T.Sw; if (M && Sw && Sw.mun) { const A = Sw.mun.get(w); if (A) { A.mag += M.mag; A.vorrat += M.vorrat; } else Sw.mun.set(w, { mag: M.mag, vorrat: M.vorrat }); }
+      return { ok: true, waffe: w };
     }
     _ware_im_lager() { let n = 0; for (const k in this.lag.ware) n += this.lag.ware[k]; return n; }
     lege_ware(sorte, n) {
@@ -163,6 +166,8 @@
         if (!(d.anfang === null || ANFANG.includes(d.anfang))) return false;
         const E = d.einstieg; if (!E || typeof E.aktiv !== 'boolean' || !Array.isArray(E.erledigt) || !E.erledigt.every((x, i) => x === EINSTIEG[i])) return false;
         const L = d.lager; if (!L || !Array.isArray(L.waffen) || !L.ware || typeof L.ware !== 'object' || Array.isArray(L.ware)) return false;
+        if (new Set(L.waffen).size !== L.waffen.length) return false;
+        if (L.mun !== undefined && (!L.mun || typeof L.mun !== 'object' || Array.isArray(L.mun) || !Object.entries(L.mun).every(([w, m]) => L.waffen.includes(w) && m && ganz0(m.mag) && ganz0(m.vorrat)))) return false;   // K1b: Munition nur zu Waffen im Lager
         const Sw = this.T.Sw, K = this.T.K; if (!L.waffen.every(w => typeof w === 'string' && ((Sw && Sw.kennt(w)) || (K && K.kennt && K.kennt(w))))) return false;
         let n = 0; for (const [k, v] of Object.entries(L.ware)) { if (!(this.T.Wa && this.T.Wa.sorte(k)) || !ganz0(v)) return false; n += v; } if (n > this.R.ware_max) return false;
         if (!Array.isArray(d.kleider) || !d.kleider.every(k => typeof k === 'string')) return false;
@@ -170,7 +175,7 @@
       })();
       if (!gut) return this.nein('kaputt');
       this.anfang = d.anfang; this.einstieg = { aktiv: d.einstieg.aktiv, erledigt: d.einstieg.erledigt.slice() };
-      this.lag = { waffen: d.lager.waffen.slice(), ware: Object.assign({}, d.lager.ware) }; for (const k of Object.keys(this.lag.ware)) if (!this.lag.ware[k]) delete this.lag.ware[k];
+      this.lag = { waffen: d.lager.waffen.slice(), ware: Object.assign({}, d.lager.ware), mun: JSON.parse(J(d.lager.mun || {})) }; for (const k of Object.keys(this.lag.ware)) if (!this.lag.ware[k]) delete this.lag.ware[k];
       this.kleider_ = d.kleider.slice(); return { ok: true };
     }
     zustand() { return [ANFANG.indexOf(this.anfang), this.einstieg.erledigt.length, this.einstieg.aktiv ? 1 : 0, this.lag.waffen.length, this._ware_im_lager(), this.kleider_.length, this.z.geschlafen, this.z.eingelagert, this.z.geholt]; }
