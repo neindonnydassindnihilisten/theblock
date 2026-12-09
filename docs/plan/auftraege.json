@@ -40787,7 +40787,7 @@
     {
      "nr": 1,
      "text": "Prüfung zuerst: Node-Prüfung test/k3-basis.cjs (Ausgangswert ohne Kern) mit Gegenproben",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
@@ -40800,7 +40800,7 @@
        "art": "datei",
        "datei": "art/karte3/basis-gegenproben.txt",
        "enthaelt": [
-        "wie erwartet"
+        "GEGENPROBEN NACH NACHLAUF: 25 von 25 wie erwartet"
        ]
       }
      ]
@@ -40808,7 +40808,7 @@
     {
      "nr": 2,
      "text": "Kern src/k3/basis.js und Zeilen der Aktionsschicht: Anfang endet am Kesselhaus, Speichern, Schlafen, Kleiderschrank, Lager, Einstieg; Node-Prüfung grün",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
@@ -40822,7 +40822,7 @@
     {
      "nr": 3,
      "text": "Kurzstand, Wahlen, Lehren, Sperre frei",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
@@ -40833,7 +40833,50 @@
       }
      ]
     }
-   ]
+   ],
+   "ergebnis": "K1a fertig: Kern basis.js, 7 Zeilen der Aktionsschicht, Speichern drinnen im Kesselhaus; Node 9/9, Gegenproben 25/25; Aktionen A1–A8 und Spielstand SP1–SP6 grün. Quellen-Check „basis“ nicht bestätigt (Freigabe verweigert, nicht umgangen). K1b (Welt) offen.",
+   "vorab": {
+    "f1": "D der Hauptfassung 81ca9eeb3384: D.innen.raeume[kesselhaus] (Umriss 11 Punkte, Ebenen Halle y 3,699 / Empore y 9,699, 11 Stellflächen: lager_1…6 Ebene 0, wohnen_bett/sofa/tisch/kueche/frei Ebene 1, Tür tuer_hof außen/innen), D.orte[0] „Bahnhofsvorplatz (Start)“ x 1075 z 1140, D.k3w.laeden (Türen für „Einkauf“). Kerne: G (Startgeld 50 DM, Senke auswaerts), Q.inventar.waffen, Q.kleidung, Sw.mun, Wa.tasche (tasche_max 30), Sp.kann, Wi.minute.",
+    "f2": "Annahmen 1–8 im Bauzettel, je an Daten oder Code gelesen (Node-Auszug von D, Zeilen in spielstand.js, nahkampf.js, schuss.js, ware.js, wirtschaft.js, taxi.js, polizei2.js, geld.js). Selbstverständliche Annahme: W.spieler.y ist in den Kernen die zweite Bodenkoordinate (z der Daten) – an anderen Kernen (aktionen.js ab()) gesehen; die Höhe heißt im Kern h (kommt in K1b aus dem Motor).",
+    "f3": "Keine Fehlerbehebung, ein neues System. Ursache für die Änderung in spielstand.js: Speichern verlangt eine eigene Wohnung (kann, keine_wohnung) – das Kesselhaus ist keine Wohnung im Immobilien-Kern; darum ein markierter Zusatz statt eines falschen Wohnungs-Eintrags.",
+    "f4": "test/k3-basis.cjs vor dem Kern geschrieben, Ausgangswert ohne Kern 0 von 9 (art/karte3/basis-ausgangswert.txt); Gegenproben test/k3-basis-mutationen.cjs (25, Vergleichslauf leer); alte Prüfungen test/k3-aktionen.cjs und test/k3-spielstand.cjs danach.",
+    "f5": "K1a ändert die Spieldatei nicht (kein Bild). Bild aus Sicht der Figur kommt mit K1b: Sprungpunkte am Bett, Schrank und Lager und „Neues Spiel“ im Hauptmenü; der Projektinhaber sieht es in der nächsten Abendfassung nach K1b.",
+    "f6": "Kleinster Schritt: Kern und Aktionsschicht-Zeilen in Node (K1a), ohne Spieldatei. Nicht angefasst: Motor, fahren.js, Karte, Raum-Daten des Kesselhauses, Möbel, Garten, Stellplätze (K3), Growhaus (K2), Einrichten (K4)."
+   },
+   "gelesen": {
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "Unterschlupf wie San Andreas (speichern, Kleiderschrank mit Kleidung als Daten – statt Charaktereditor, 09.12., Bett/Schlafen = Zeit vorspulen), Lager für Ware und Waffen",
+     "regel": "Speichern, Schlafen, Kleiderschrank und Lager als Handlungen am Bett, Schrank und Lager (BA3–BA6, BA8)."
+    },
+    "docs/plan/geplant-nicht-im-plan.md": {
+     "zitat": "Geführter Einstieg: die erste Spielstunde (Kesselhaus, erstes Geld, erster Einkauf, erstes Auto) mit kurzen Hinweisen statt eines Tutorials",
+     "regel": "Einstieg in genau diesen vier Schritten, nur Hinweise, keine Sperren (BA7, W-K1-6)."
+    },
+    "docs/plan/geschichte.md": {
+     "zitat": "Nach dem Knast kommt man **am Bahnhof (Ostkreuz) an, mit nichts**, und muss **selbst zum Kesselhaus kommen**",
+     "regel": "Anfang endet nicht mit einem Sprung ins Kesselhaus: Figur am Bahnhofsvorplatz mit 0 DM, Ziel Kesselhaus, Ankunft erst beim Betreten (BA2)."
+    },
+    "docs/plan/entscheidungen.md": {
+     "zitat": "Unten die Dampfmaschine und daneben der **freie Lagerplatz**, auf dem sich über die Zeit alles entwickelt (Lager, Plantage, „Labore\")",
+     "regel": "Lager an den Lagerplätzen der Halle (Ebene 0), Wohnung mit Bett und Schrank auf der Empore (Ebene 1) – Ebene geprüft (BA1). Gelesen: Abschnitte 11.11. 22:02, 22:23, 22:53 und 18.11. 19:52, nicht die ganze Datei."
+    },
+    "docs/plan/bauzettel-spielstand-ab.md": {
+     "zitat": "Danach rückt die Uhr **6 Spielstunden** vor (wie GTA III bis San Andreas), der Spielstand trägt die neue Zeit.",
+     "regel": "Das Kesselhaus als eigener Ort gilt drinnen wie die Wohnung; alle übrigen Regeln (gesucht, Gewahrsam, laufende Dinge, +6 h) bleiben (BA3, SP1–SP6)."
+    },
+    "docs/plan/mehrspieler.md": {
+     "zitat": "**Besitz und Einrichtung** (Möbel, Wände, Böden je Immobilie) haben feste Nummern und gehören zum gespeicherten und übertragenen Zustand.",
+     "regel": "Lager, Kleider und Anfang als JSON-Zustand mit festen Kennungen der Stellflächen; zustand_lies/zustand_schreibe (BA9)."
+    },
+    "docs/plan/strang-lauf.md": {
+     "zitat": "einen nicht bestandenen Quellen-Check, den nur der Projektinhaber bestätigen kann, nicht umgehen, im Kurzstand vermerken",
+     "regel": "Quellen-Check „basis“ offen gelassen und im Kurzstand vermerkt."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "Zweiter Prüfer über K1a+K1b in K1b; Befunde werden als Fehler behandelt."
+    }
+   }
   }
  ]
 }
