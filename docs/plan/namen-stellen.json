@@ -138,6 +138,30 @@
    "anzahl": 8,
    "strang": "M",
    "paket": "K1a"
+  },
+  {
+   "datei": "tools/karte3/basis_schicht.js",
+   "wo": "Fußzeile des Ladeblatts „[Enter] / [Leertaste] / [Klick]: [weiter]“, Meldungen „[Erledigt: …]“ und „[Test] …“ der Sprungpunkte",
+   "art": "Bedientexte (Platzhalter in eckigen Klammern)",
+   "anzahl": 6,
+   "strang": "M",
+   "paket": "K1b"
+  },
+  {
+   "datei": "tools/karte3/aktionen_schicht.js",
+   "wo": "Auswahl am Kesselhaus: „[Kleidung kN]“, „[waffe]“, „n × [sorte] (alles)“",
+   "art": "Bedientexte (Platzhalter)",
+   "anzahl": 4,
+   "strang": "M",
+   "paket": "K1b"
+  },
+  {
+   "datei": "tools/karte3/welt3.py",
+   "wo": "MH-M K1b: soll/fehlt der vier Sprungpunkte „Test: Kesselhaus – …“",
+   "art": "Beschreibung (sachlich, Namen der Ladebilder als [Platzhalter])",
+   "anzahl": 4,
+   "strang": "M",
+   "paket": "K1b"
   }
  ]
 }

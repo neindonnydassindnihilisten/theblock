@@ -70,3 +70,11 @@
 
 ## Abendfassung 09.12. (17:2x; entschieden nach Vorschlag, 09.–11.12., kippbar; Auftrag 2026-12-09-1718-abend)
 - W-Abend-1: „Neu zum Testen“ zeigt nur die Stellen der Stränge M/H und des Lichts von heute (strang-lauf.md Punkt 10); die zehn Sprungpunkte „Test: Spiel – …“ der Spielfassung vom 03.12. stehen in der Gruppe „Spielfassung (03.12.)“ (welt3.py, Block MH-M Abend). Lage und Inhalt unverändert.
+
+## K1b Kesselhaus in der Welt (Lauf M 09.12., 18:19; entschieden nach Vorschlag, 09.–11.12., kippbar; Auftrag 2026-12-09-1819-k1b)
+- **W-K1b-1:** Der Anfang (Ladeblätter Knast → Anwalt → Schlüssel, dann Bahnhof mit 0 DM) läuft bei „Neues Spiel“ immer; unter Automatisierung nur mit `?anfang=1` (wie W-U1-1), damit die alten Welttests mit Enter im Hauptmenü unverändert bleiben.
+- **W-K1b-2:** Ladebilder als Papierblatt wie das Menü; weiter mit Enter, Leertaste oder Klick (feste Tasten); Esc öffnet die Pause und überspringt nicht; die Welt steht, solange das Blatt offen ist.
+- **W-K1b-3:** Hinweis des Einstiegs als Zeile oben in der Mitte, ohne Sperre; jeder erledigte Schritt einmal als Meldung.
+- **W-K1b-4:** Ware ins/aus dem Lager in den Mengen 1 / 10 / alles, gekappt an Lager (200) und Tasche.
+- **W-K1b-5:** Der Zustand der Basis (Anfang, Einstieg, Lager mit Munition, Schrank) reist in der Seite des Menüs, nicht im Spielstand-Kern – alte Stände bleiben ladbar; eine Seite ohne Basis lädt eine frische Basis.
+- **W-K1b-6 (zweiter Prüfer, Befunde 1, 6, 7):** Munition einer eingelagerten Waffe liegt mit im Lager; je Waffe ein Lagerplatz (eine zweite gleiche bleibt bei der Figur); Speichern im Kesselhaus nur am Bett, auch über das Pausenmenü.

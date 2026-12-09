@@ -19,11 +19,12 @@
      durch: der Wächter schickt sie mit dem Code der Grundbelegung noch einmal, dann kommt sie hier wieder an. Gilt auch ohne Menü (Welttests). */
   /* MH-M K1b (Auftrag 2026-12-09-1819-k1b; zweiter Prüfer K1b, Befund 2): solange das Ladeblatt des Anfangs (tools/karte3/basis_schicht.js) offen ist, gehören Tasten und Maus ihm –
      vor dem Beutel und allen späteren Schichten (Menü L, Karte, Handlungen, Kampfprobe). Esc geht weiter an die Pause; bei offener Pause gehört alles dem Menü. Gilt auch ohne Menü. */
-  const blattOffen = () => { const b = window.__basisSchicht, s = window.__menueSchicht; return !!(b && b.offen() && !(s && s.offen())); };
+  const blattGegen = Q.get('basisGegenprobe') === 'blatt';   // nur test/k3-basis-welt.cjs
+  const blattOffen = () => { const b = window.__basisSchicht, s = window.__menueSchicht; return !blattGegen && !!(b && b.offen() && !(s && s.offen())); };
   for (const t of ['keydown', 'keyup']) addEventListener(t, e => { if (!blattOffen() || e.code === 'Escape') return; e.stopImmediatePropagation(); e.preventDefault();
     if (t === 'keydown' && !e.repeat && (e.code === 'Enter' || e.code === 'Space' || e.code === 'NumpadEnter')) window.__basisSchicht.weiter(); }, true);
   for (const t of ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click', 'dblclick', 'contextmenu']) addEventListener(t, e => { if (!blattOffen()) return; e.stopImmediatePropagation(); e.preventDefault();
-    if (t === 'mousedown' && e.button === 0) window.__basisSchicht.weiter(); }, true);
+    if (t === 'pointerdown' && e.button === 0) window.__basisSchicht.weiter(); }, true);   // pointerdown: sein preventDefault unterdrückt das folgende mousedown
   for (const t of ['mousemove', 'wheel']) addEventListener(t, e => { if (blattOffen()) e.stopImmediatePropagation(); }, { capture: true, passive: true });
   addEventListener('keydown', beutelTaste, true); addEventListener('keyup', beutelTaste, true);
   function beutelTaste(e) {

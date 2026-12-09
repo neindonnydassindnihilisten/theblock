@@ -41265,7 +41265,7 @@
     {
      "nr": 1,
      "text": "Prüfung zuerst: Welttest test/k3-basis-welt.cjs mit Ausgangswert auf der Hauptfassung vor K1b und Gegenproben",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
@@ -41286,7 +41286,7 @@
     {
      "nr": 2,
      "text": "Kesselhaus in der Spieldatei: Neues Spiel endet am Kesselhaus, Bett (Schlafen, Speichern), Schrank, Lager spielbar; Welttest grün; Node-Prüfung weiter grün",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
@@ -41307,7 +41307,7 @@
     {
      "nr": 3,
      "text": "Kurzstand, Wahlen, Lehren, Sperre frei",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
