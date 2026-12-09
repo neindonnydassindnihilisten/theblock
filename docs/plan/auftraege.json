@@ -41607,6 +41607,70 @@
     "f6": "Kleinster Schritt: nur Schalter ohne vollen Platz und Läden ohne Lager ändern sich (4 Körper); nicht angefasst: Prüfregeln, Karte, Generator, welt_motor.html, fahren.js, Hauptfassung, Bilder."
    },
    "ergebnis": "H2a weiter teilweise: HL3 und HL12 grün (WH68), 107397 grün (WH69); offen HL7 102292 (Frage 12) und Zeit (alt und neu rot, Hallen, Frage 11)."
+  },
+  {
+   "id": "2026-12-09-2018-k2",
+   "zeit": "2026-12-09 20:18",
+   "eingetragen": "2026-12-09 20:37",
+   "wortlaut": "Geplanter Lauf Strang M (strang-lauf.md 6b): Paket K2 – Growhaus nach Weed Firm (mechaniken-plan.md Abschnitt 4; woran fertig: „eine Ernte von Samen bis Verkauf spielbar; Test“).",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "growhaus",
+   "deutung": "K2 geteilt wie K1: K2a Kern growhaus.js (Töpfe an den Lagerplätzen des Kesselhauses, Samen beim Hehler, Töpfe und Presse im Baumarkt, Wasser im Getränkehandel, Plattenspieler im Elektroladen; säen, gießen, wachsen nur feucht, welken, Musik schneller, ernten in die Tasche von ware.js, Schoki pressen; Verkauf über ticken, Rauchen über rausch.js), Handlungen in der Aktionsschicht, Anhängen in gesamt_c.js, Node-Prüfung zuerst mit Ausgangswert und Gegenproben. K2b (Welt, Sprungpunkte, Hauptfassung) im nächsten Lauf.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst: test/k3-growhaus.cjs mit Ausgangswert ohne Kern und Gegenproben",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/growhaus-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 0 von"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/growhaus-gegenproben.txt",
+       "enthaelt": [
+        "wie erwartet"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Kern growhaus.js: eine Ernte von Samen bis Verkauf in der Node-Welt (über die Aktionsschicht), Node-Prüfung grün",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/growhaus-lauf.txt",
+       "enthaelt": [
+        "Prüfungen grün"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Kurzstand, Wahlen, Lehren, Sperre frei",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-m.md",
+       "enthaelt": [
+        "K2a"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

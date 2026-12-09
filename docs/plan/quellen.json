@@ -1012,6 +1012,28 @@
     "docs/plan/strang-lauf.md": "98fa8de11103"
    },
    "abgeglichen": "2026-12-09"
+  },
+  "growhaus": {
+   "doc": "docs/plan/bauzettel-growhaus-mh.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/mechaniken-plan.md",
+    "docs/plan/geplant-nicht-im-plan.md",
+    "docs/plan/immobilien.md",
+    "docs/plan/mehrspieler.md",
+    "docs/plan/strang-lauf.md",
+    "docs/plan/pruefer-vorlage.md"
+   ],
+   "hinweis": "STRANG-MH: angelegt 09.12.2026 (Lauf M 20:18, Paket K2 Growhaus). Leseliste nur mit Docs, die im Lauf ganz gelesen wurden (LM36); entscheidungen.md als Abschnitt „Immobilien und Geld“ im Bauzettel.",
+   "stand": {
+    "docs/plan/mechaniken-plan.md": "a7a25974f52c",
+    "docs/plan/geplant-nicht-im-plan.md": "1f8d68055cbe",
+    "docs/plan/immobilien.md": "ec14f5b9335d",
+    "docs/plan/mehrspieler.md": "75f5a1f4c0d0",
+    "docs/plan/strang-lauf.md": "98fa8de11103",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee"
+   },
+   "abgeglichen": "2026-12-09"
   }
  },
  "eintraege": [
