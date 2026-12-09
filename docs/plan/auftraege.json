@@ -39608,22 +39608,117 @@
     {
      "nr": 1,
      "text": "Prüfung zuerst: Welttest Betragsmenü mit Ausgangswert rot und Gegenproben",
-     "status": "offen",
-     "pruefung": []
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/betrag-welt-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 0 von 9"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/betrag-welt-gegenproben.txt",
+       "enthaelt": [
+        "GEGENPROBEN: 13 von 13 wie erwartet"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
      "text": "Betragsmenü in der Hauptfassung (MH_M=1) für die sechs Geld-Handlungen; Buchung = gewählter Betrag; Ladetest grün; Sprungpunkt „Test: Aktion – Betrag am Geldautomaten“",
-     "status": "offen",
-     "pruefung": []
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/betrag-welt.txt",
+       "enthaelt": [
+        "ERGEBNIS: 9 von 9 Prüfungen grün",
+        "EXIT 0"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/betrag-ladetest.txt",
+       "enthaelt": [
+        "LADETEST: ok"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/karte3/betrag_schicht.js",
+       "enthaelt": [
+        "window.__betrag ="
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/karte3/welt3.py",
+       "enthaelt": [
+        "Test: Aktion – Betrag am Geldautomaten"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
      "text": "Zweiter Prüfer, Befunde behoben",
-     "status": "offen",
-     "pruefung": []
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-betrag-mh.md",
+       "enthaelt": [
+        "## Zweiter Prüfer (09.12., 10:4x): 14 Befunde"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/lehren-m.md",
+       "enthaelt": [
+        "LM22"
+       ]
+      }
+     ]
     }
-   ]
+   ],
+   "gelesen": {
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "Telefon/Telefonzelle, Inventar, Meldungen, Aktionsanzeige der Aktionsschicht",
+     "regel": "U1b gehört zur Bedienung der Aktionsschicht im Menü L; HUD und Meldungen selbst sind U2."
+    },
+    "docs/plan/geplant-nicht-im-plan.md": {
+     "zitat": "Unterschlupf wie San Andreas: speichern, Garage, Kleiderschrank",
+     "regel": "Fach und Versteck bleiben Orte der Kerne (immobilien.js, geld.js); U1b ändert nur die Betragswahl, keine Unterschlupf-Regel."
+    },
+    "docs/plan/gamedesign-1125.md": {
+     "zitat": "Automat: 10-DM-Schritte, höchstens 1 000 DM am Spieltag",
+     "regel": "Schritt und Höchstwert beim Abheben aus geld.js R (stueckelung, tag_grenze), Gebühr über G.gebuehr."
+    },
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "**Kauf auch mit Schwarzgeld** (Laden, Wohnung, Mietshaus)",
+     "regel": "Fach und Versteck nehmen Schwarzgeld zuerst – Hinweis in der Betragszeile; Schalter nur sauber."
+    },
+    "docs/plan/strang-lauf.md": {
+     "zitat": "Neue Kerne in eigenen Dateien; eine gemeinsame Datei (`welt3.py`, `spiel.js`, `haeuser_probe.py`) nur in kleinen, markierten Abschnitten",
+     "regel": "Betragszeile in eigener Datei betrag_schicht.js; spiel.js nur vier markierte Haken (Befund 13)."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Zweiter Prüfer nach der Probe; 14 Befunde im Bauzettel, behoben oder als offen vermerkt."
+    }
+   },
+   "vorab": {
+    "f1": "Töpfe sp:bar, sp:konto, sp:versteck:<id>, sp:wohnung:<id> (Pfennig, s sauber / w schwarz); geld.js R stueckelung 10, tag_grenze 1000, gebuehr_fremd 4 bis 400 DM; 47 Automaten (19 eigene), 2 Verstecke (geld-orte.json).",
+    "f2": "Annahmen 1–6 im Bauzettel, je am Quelltext geprüft (abheben b % stueckelung, einzahlen B.s, Signaturen ins/aus_versteck und Im.einlegen/herausnehmen, Ziele aus A.ziele, Tastenwächter von spiel.js in der Erfassung).",
+    "f3": "Ursache: feste Variantenliste W-M1-10 in der Aktionsschicht – dort ersetzt; Kerne unverändert.",
+    "f4": "test/k3-betrag-welt.cjs vor dem Bau; Ausgangswert auf der Hauptfassung vor U1b 0 von 8 (Fassung 1) bzw. 0 von 9 (Fassung 2); Gegenproben 13.",
+    "f5": "Bildschirmbild des Tests (betrag-welt.jpg); Projektinhaber am Sprungpunkt „Test: Aktion – Betrag am Geldautomaten“.",
+    "f6": "Nur die sechs Geld-Handlungen; Waschen, Bestechen, Kerne, Motor, Karte nicht angefasst."
+   },
+   "pruefer": "Zweiter Prüfer 09.12., 10:4x: 14 Befunde (Bauzettel Abschnitt „Zweiter Prüfer“), 12 behoben, 1 teilweise, 1 offen (Fußzeilen mit festen Tasten, U2)."
   }
  ]
 }
