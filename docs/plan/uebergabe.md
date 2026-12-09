@@ -539,3 +539,6 @@ Alles steht in **`docs/plan/stadtbau-regeln.md`** (Fassung 14): Regeln SB1–SB1
 - **Karte 2,** eingefroren als Erfahrung: `tools/stadtgen.py`, Welt `tools/welt_bau.py` → `dist/der-block-welt.html`.
 - **Prüfungen:** Katalog in `docs/plan/pruefungen.md`; alle auf einmal: `python3 tools/karte3/sammellauf.py`.
 - **Ideen und Pläne:** `bewegung.md`, `zaeune-durchgaenge.md`, `ladenliste-v1.md`, `erfahrungen.md`, `ideen.md` (Flohmarkt), `viertel.md`, `geschichte.md`.
+
+## Licht (09.12.2026, Auftrag 2026-12-09-1348-licht)
+- Hauptfassung mit `LICHT=1` (Sonne, Schatten als Schraffur, Laternen, Fenster, Morgenhimmel) liegt als `0-spielversionen/AKTUELL_2026-12-09_hauptspiel-raster-stadt.html` (sha1 6ee2d917f711); Stand und Abweichungen: `bauzettel-licht.md` Abschnitt 9, Prüfung `art/karte3/licht/pruefung.txt`. Jeder weitere Bau der Hauptfassung braucht `LICHT=1`. Neuer Fehler F88 (Prüfung schwächer als im Bauzettel, Prüfungen ohne Nachweis, dass gemessen wurde).

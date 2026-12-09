@@ -1,0 +1,35 @@
+Licht-Prüfung auf der Hauptfassung mit LICHT=1 (sha1 6ee2d917f711), 09.12.2026 15:47
+--- LI1–LI7 (Lauf 1; LI4/LI8 danach mit berichtigter Prüfung) ---
+LI1 grün
+LI2 grün
+LI3 grün
+LI5 grün
+LI6 grün
+LI7 grün
+  · LI1 unten 12 Uhr 152.1 · 23 Uhr 69.5
+  · LI2 Fassade 9 Uhr 114.4 · 15 Uhr 131.1
+  · LI3 geändert 6.2 %
+  · LI5 Bild 21 Uhr heller: 8.94 %
+  · LI5 Anteil 21/3/12 Uhr: 0.55 / 0.07 / 0
+  · LI6 Kiosk 1.35 ×, Laden zu: true
+--- LI4, LI7, LI8 (Lauf 2) ---
+LI4 grün · 23 Uhr 140.2 gegen 40.2 · 12 Uhr 143.6 gegen 153.2
+LI8 grün · 60 s mit/ohne Licht 146/161 Bilder, 2 Schattendurchgänge, Weg 16.3 m
+--- Gegenprobe ?licht=0 ---
+LI5 ROT  im Bild leuchten nur 0.00 % der Fassade (Soll ≥ 1 %); 21 Uhr Anteil null; 3 Uhr Anteil null; 12 Uhr Anteil null
+LI6 ROT  kein Kiosk-Blick (window.__licht fehlt)
+  · LI1 unten 12 Uhr 140.3 · 23 Uhr 140.1
+  · LI2 Fassade 9 Uhr 150.3 · 15 Uhr 150.3
+  · LI3 geändert 0.0 %
+  · LI5 Bild 21 Uhr heller: 0.00 %
+  · LI5 Anteil 21/3/12 Uhr:  /  / 
+ERGEBNIS: 0 von 6 grün (Parameter licht=0)
+rc=1
+--- Gegenprobe ?licht=1 (ohne Schatten) ---
+  · LI3 geändert 0.1 %
+ERGEBNIS: 0 von 1 grün (Parameter licht=1)
+rc=1
+--- Ladetest ---
+LADETEST: ok
+--- Kern ---
+ERGEBNIS: 11 von 11
