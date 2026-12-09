@@ -1,4 +1,4 @@
-# Kurzstand Strang H (Stand 09.12.2026, Lauf H 6)
+# Kurzstand Strang H (Stand 09.12.2026, Lauf H 7)
 
 ## Was steht
 - Lauf 1 (09.12., 00:48–02:22): **M0** (`kurzstand-m.md`, `pruefstand-m0.md`).
@@ -17,6 +17,10 @@
   - Nichts im Spiel geändert (Einbau ist H1c); 0 von 5 fal-Bildern.
 - Lauf 6 (09.12., 07:49–09:4x): **H1a Rest** (Auftrag 2026-12-09-0749-h1a, Bauzettel H1 Abschnitt „H1a Rest“, Wahlen WH22–WH26): Erzeuger Fassung 3 – Hinterraum zählt zur Seite, Wohnungen bis 140 m², Schnitt ohne Pfeiler nach Zimmerbreite neben die Öffnung, große Zellen quer geteilt (im Laden-EG ohne Wand), Kammer statt Zwergwohnung, Weg hinter Außentüren ganz frei, Ladentür in eine nahe Öffnungsachse, Flutung in Fächern. Prüfung unverändert.
 
+- Lauf 7 (09.12., 09:49–): **Vorprüfung WH27** (WH28: die 19 Ladentüren an der Hausecke bleiben, Frage 6) und **H1c Einbau** fertig (Auftrag 2026-12-09-0949-h1c, Bauzettel H1c, Wahlen WH29–WH33):
+  - Schicht `tools/karte3/haus_innen_schicht.js` (Haken `MH-H H1` in `welt3.py`, nur `MH_H=1`; `?hausinnen=0` aus): erzeugt im Umkreis 60 m je Bild höchstens ein Haus, vergisst ab 80 m; Kollision und Boden der Figur zu Fuß aus dem Erzeuger (Türen offen, Fenster zu), für alle anderen massiv wie vorher; Treppen begehbar; Schulterkamera im Haus unter der Decke; Grauraum-Bild (Wände, Böden, Decken, Läufe, Geländer). Neu im Erzeuger: `durch()`.
+  - Sprungpunkt **„Test: Haus begehbar“** vor der Haustür des Altbaus 103220. Motor, `fahren.js`, Karte, Bilder unverändert; 0 fal-Bilder.
+
 ## Gemessen
 - `test/k3-kampfprobe.cjs` KP1–KP11 grün; Ausgangswert rot (Kern fehlte); Gegenproben 3 von 3 rot (Konter ohne Fenster, Zonen gleich, Strahl ohne Wand). Belege `art/karte3/p-kampf/kern-*.txt`.
 - `test/k3-kampfprobe-welt.cjs` W1–W8 grün auf der neuen Hauptfassung; Ausgangswert (be8263485fac) W1 rot; Gegenprobe `?kampfprobe=gegenprobe` W5 rot (nur in der Schultersicht 4,96; oben und Brust sieht der Vergleich die Schicht kaum – Grenze der Prüfung). Belege `art/karte3/p-kampf/welt-*.txt`, Bilder `kampf-1.jpg` bis `kampf-3-zielen.jpg`.
@@ -31,6 +35,9 @@
 - Abnahme (TZ=Europe/Berlin): eigene Punkte grün; fremd rot: Quellen-Check, Startbefehl für „menue“ (Lauf M), Pfad AKTUELL_2026-12-07 in der Übergabe – nicht umgangen.
 - Antworten des Projektinhabers 09.12., 09:41 zu den Prüfstand-Fragen aus M0 (3–5 „Ja“) eingetragen: `entscheidungen.md`, `pruefstand-m0.md`, `kurzstand-m.md`.
 
+- H1c: Ausgangswert `hw-vorher.txt` rot (HW1); Hauptfassung (neu, MH_M=1 MH_H=1) `hw-nachher.txt` **HW1–HW8 grün** (11 Häuser im Umkreis, je Bild 1; Treppen: alle 8 Läufe hinauf, jedes Geschoss erreicht, hinunter; 400 Punkte für andere gleich dem Original; Auto bleibt draußen). Gegenproben `tuerzu` HW2, `bodenweg` HW4, `ohne` HW1, `aussen` HW7 rot (`hw-gegenprobe-*.txt`); `kamera` siehe unten. Kampf-Prüfung W1–W8 auf der neuen Hauptfassung grün; Ladetest ok (`ladetest-h1c.txt`). Hauptfassung sha1 ad6b5a3ad14b (F1, P, M1, U1, H1c; ohne das halbfertige U1b), im Projekt als AKTUELL_2026-12-09 (U1-Stand umbenannt in `2026-12-09-0920_hauptspiel-raster-stadt-u1.html`). Zweiter Prüfer 30 Befunde (Bauzettel „Zweiter Prüfer H1c“). Zeit je Haus im Browser (swiftshader, mit Bild-Puffer): Mittel 15–20 ms, höchstens rund 60–110 ms.
+- Vorprüfung WH27: `art/karte3/h-innen/h1-ladenecke.txt` (21 Ladentüren nicht in offener Achse, 19 davon an der Ecke ohne Raster-Laden, einzige offene Achse dort = Haustür).
+
 ## Was sich hölzern anfühlen kann (für den Projektinhaber, Abendliste)
 1. Papierpuppe in Seitenansicht: von hinten (Schultersicht) sieht man ausgestreckte Arme kaum; Schlag und Zielen wirken dann steif. Abhilfe: Vorder-/Rückansicht je Phase (Pb, fal).
 2. Figuren der Schicht werden von Kisten und Autos nicht verdeckt (nur Hauswände); Gegner hinter einer Kiste stehen „davor“.
@@ -39,6 +46,13 @@
 5. Konterfenster 0,45 s und Ausholen 0,7 s sind geschätzt – zu leicht oder zu schwer nur am Mac fühlbar (hier 1–2 Bilder/s).
 6. Schütze steht und schießt, sucht keine Deckung; Gegner kreisen ohne Wegesuche.
 7. Ton ist synthetisch (Rauschen und Sinus), kein aufgenommener Schlag.
+
+## Was an H1c hölzern oder unfertig ist (für den Projektinhaber, Abendliste)
+1. Grauraum: graue Kästen, keine Möbel; drinnen sieht man die Fassade von innen (Fenster außen zu bis H1b).
+2. Von oben (Sicht 1) und isometrisch deckt das Dach das Haus – dort sieht man sich drinnen nicht (Schnitt fehlt).
+3. Beim Erzeugen eines großen Hauses kann es kurz ruckeln (ein Haus je Bild, große bis rund 0,1–0,4 s).
+4. Ladentüren mit eigenem Türbild (Läden ohne Raster, 27 von 443) sind vom Türbild versperrt; die 19 an der Hausecke bleiben dort (Frage 6).
+5. Bei sehr wenigen Bildern je Sekunde (unter rund 3) kann die Figur auf einer Treppe unter den Lauf geraten (Fußhöhe folgt nur im Bild, höchstens 0,45 m je Bild) – am Mac zu prüfen.
 
 ## Offen
 - **Pb:** gezeichnete Phasen mit fal (höchstens 5 Bilder, Pflicht-Stilprüfung, `mechaniken-plan.md` 4a) für Schlag, Treffer, Schuss; erst nach dem Eindruck des Projektinhabers vom Ablauf sinnvoll.
@@ -53,18 +67,21 @@
 2. Sollen die fal-Phasen (Pb) zuerst Schlag/Treffer oder Zielen/Schuss zeigen?
 3. (H0) Hoffenster: sollen Hofwände auch Fenster bekommen (heute ohne Raster, darum ohne Soll – WH5)?
 4. (H1) Grundrisse: Altbau mit zwei Wohnungen je Treppenhaus, große Häuser mit Hausflur – passt das, oder lieber mehr Treppenhäuser (dann bräuchte die Fassade mehr Haustüren)? Zielgrößen WH19.
-5. (H1) Ladentüren am Eckpfeiler: **beantwortet 09.12., 09:46 – Ja, vorher auf andere Probleme prüfen** (WH27).
+5. (H1) Ladentüren am Eckpfeiler: **beantwortet 09.12., 09:46 – Ja, vorher auf andere Probleme prüfen** (WH27); Vorprüfung ergab Probleme → Frage 6.
+6. (WH28) Die 19 Ladentüren an der Hausecke: die einzige Öffnung auf der Wand ist die Haustür. Vorschlag: Türbild und Innentür gemeinsam 0,7 m von der Ecke auf die Wand setzen und dort im Fassaden-Raster eine Ladentür (Rolle L) statt Mauerstück – das ändert `welt3.py`/Raster (Stadt). Okay?
+7. (H1c) Fühlt sich „Haus begehbar“ richtig an (Türen, Treppe, Kamera)? Soll von oben ein Schnitt kommen (wie im Kesselhaus) vor den Fenstern (H1b)?
 
 ## Sprungpunkte
 - „Test: Kampf“ (Neu zum Testen): Hof 46 m vom Start, drei Gegner; Steuerung steht auf dem Zettel unten.
 - „Test: Auto-Bild – einsteigen“ (F1).
+- **„Test: Haus begehbar“** (H1c): vor der Haustür eines Altbaus; W hinein, Treppe hinauf.
 
 ## Nächstes Paket
-- **Zuerst (klein, Okay 09.12., 09:46):** Ladentüren an der Hausecke in die nächste Ladenachse (WH27) – vorher prüfen, ob es andere Probleme verursacht (Nutzer von `D.tueren`, selber Laden, HI1/HI3/HI5, Tests von M); Einzelheiten `entscheidungen.md` 09.12., 09:46.
-- **H1c Einbau** im Umkreis 60 m (Haken `MH-H H1` in welt3.py, Schalter `MH_H=1`): Erzeuger in die Hauptfassung, Häuser im Umkreis erzeugen, über Bilder verteilt (WH16, große Körper bis 392 ms), Fassade bleibt bis H1b außen zu; Weltprüfung (Sturz, Kollision, Strahl im Motor), Sprungpunkt „Test: Haus begehbar“. Danach H1b Fenster als Öffnungen.
-- Nebenher (klein): Trennwand vor Hoffenster (Gruppengrenze so legen, dass sie kein Fenster der Hofwand trifft), Splitter-Räume im Laden-EG, W0-Häuser.
+- **H1b Fenster als Öffnungen** (Fassade im Umkreis mit echten Öffnungen, Glas, Laibung) – dazu Schnitt von oben/isometrisch für das Haus der Figur (Frage 7).
+- Nebenher (klein): Trennwand vor Hoffenster, Splitter-Räume im Laden-EG, W0-Häuser; nach Antwort auf Frage 6 die Ecktüren.
 
 ## Für jeden Lauf
+- H1c-Welt: `node test/k3-haus-innen-welt.cjs <datei>` (rund 2 min, aus Arbeitsordner; Gegenproben `--gegenprobe tuerzu|bodenweg|ohne|kamera|aussen`, nicht mehr als drei Browser gleichzeitig – sonst stürzt die Seite ab).
 - H-Prüfung: **Abnahme über alle 4 103 Körper** `node test/k3-haeuser-innen.cjs --alle` (rund 30 min, nohup), alt dagegen mit `--erzeuger <alte Datei>` im selben Lauf (LH13); `--nur wohn` (alle 3 213 Wohnhäuser, rund 13 min, im Hintergrund mit nohup; Abnahme nur über alle, LH8), `--nr a,b`, `--alle` (alle Befunde), `--gegenprobe-h1 --nur wohn --stichprobe 300`; H0-Gegenproben Gegenproben `--gegenprobe` (400 Körper rund 4 min); Soll nach Neubau der Hauptfassung neu ziehen (`node tools/karte3/h0_soll.cjs dist/der-block-spiel-raster-stadt.html`, 2 min).
 - Siehe `kurzstand-m.md` „Für jeden Lauf“. `dist/probe-h.html` ist verfolgt – nach dem Bau `git checkout -- dist/probe-h.html`.
 - Bau der Hauptfassung (rund 45 s): `env MH_H=1 SPIEL=1 SPIEL_KIT=1 SPIEL_BILDER=stadt SPIEL_RASTER=stadt SPIEL_BODEN=stadt GAMEDESIGN=1 AUSBAU_A=1 AUSBAU_B=1 AUSBAU_C=1 AUSBAU_D=1 INNEN=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json <ordner> --aus <datei>`.

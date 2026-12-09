@@ -1,0 +1,22 @@
+HW1 {"n":11,"jeBild":1,"mittel":22.98,"max":150.7}
+HW2 {"x":1035.87,"z":1037.1083333333258,"st":4.74,"drin":true} EG 4.74
+HW3 Proben 70 Innenwände EG 26 offen 0 []
+HW4 Räume 50 ohne Prüfpunkt 0 ohne Boden 0 [] Läufe [{"y0":4.915,"y1":6.84,"oben":6.84,"maxS":0.175},{"y0":6.84,"y1":6.84,"oben":6.84,"maxS":0},{"y0":8.94,"y1":7.015,"oben":8.94,"maxS":0.175}]
+HW4 Treppen gehen {"laeufe":[{"ylo":4.915,"yhi":6.84,"hi":6.84,"ok":true},{"ylo":7.015,"yhi":8.94,"hi":8.94,"ok":true},{"ylo":9.12,"yhi":10.74,"hi":10.74,"ok":true},{"ylo":10.92,"yhi":12.54,"hi":12.54,"ok":true},{"ylo":12.72,"yhi":14.34,"hi":14.34,"ok":true},{"ylo":14.52,"yhi":16.14,"hi":16.14,"ok":true},{"ylo":16.304,"yhi":17.94,"hi":17.94,"ok":true},{"ylo":18.104,"yhi":19.74,"hi":19.74,"ok":true}],"fehlt":[],"ab":{"lo":4.74,"ziel":4.915}}
+HW4 oben {"soll":19.74,"ist":19.74,"drin":true}
+HW8 {"dreiecke":23287,"haeuser":11,"testhaus":1506}
+HW8 Kamera {"K":{"auge":null,"k":null},"drin":false,"unterDecke":false,"haus":103220}
+HW5 {"fenster":true,"wand":false}
+HW7 {"k":400,"inH":132,"rand":134,"diff":[],"nd":0,"bd":[],"nb":0,"passant":true,"figur":true}
+HW7 Auto {"drin":false,"bewegt":2.58,"x":1035.87,"z":1040.78703291702,"im":true}
+HW6 {"erzeugt":false,"gesperrt":true,"d":118.29590631124977}
+HW1 ok
+HW2 ok
+HW3 ok
+HW4 ok
+HW5 ok
+HW6 ok
+HW7 ok
+HW8 ROT  Schulterkamera nicht im Haus der Figur unter der Decke des EG: {"K":{"auge":null,"k":null},"drin":false,"unterDecke":false,"haus":103220}
+GEGENPROBE kamera: HW8 schlägt an
+rc=0

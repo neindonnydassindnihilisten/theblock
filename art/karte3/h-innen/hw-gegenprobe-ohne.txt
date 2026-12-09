@@ -1,0 +1,10 @@
+HW1 ROT  Schicht __hausInnen fehlt
+HW2 – (nicht erreicht)
+HW3 – (nicht erreicht)
+HW4 – (nicht erreicht)
+HW5 – (nicht erreicht)
+HW6 – (nicht erreicht)
+HW7 ok
+HW8 – (nicht erreicht)
+GEGENPROBE ohne: HW1 schlägt an
+rc=0
