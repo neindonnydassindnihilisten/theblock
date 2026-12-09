@@ -184,31 +184,32 @@ if (M) {
   });
 
   // ---------- MN6 Tasten ----------
+  // freie Taste seit U2 KeyJ (KeyI ist jetzt „Ins Portemonnaie sehen“, Bauzettel U2 Abschnitt 1.5) – gleich streng; dazu: I und X tragen ihre Bedeutung
   versuch('MN6', () => {
     const v = M.vorgabe(), G = M.GRUND.map(g => g.code);
-    for (const c of ['KeyW', 'KeyS', 'KeyA', 'KeyD', 'KeyE', 'KeyF', 'KeyL', 'KeyM', 'Space']) ok('MN6', G.includes(c), 'Grundbelegung ohne ' + c);
-    ok('MN6', M.uebersetze(v, 'KeyW') === 'KeyW' && M.uebersetze(v, 'KeyI') === 'KeyI', 'Vorgabe übersetzt nicht 1:1');
-    const r = M.belege(v, 'KeyW', 'KeyI'); ok('MN6', r.ok, 'W→I abgelehnt: ' + r.grund);
-    ok('MN6', M.uebersetze(r.einst, 'KeyI') === 'KeyW', 'I bedeutet nicht W');
+    for (const c of ['KeyW', 'KeyS', 'KeyA', 'KeyD', 'KeyE', 'KeyF', 'KeyL', 'KeyM', 'Space', 'KeyX', 'KeyI']) ok('MN6', G.includes(c), 'Grundbelegung ohne ' + c);
+    ok('MN6', M.uebersetze(v, 'KeyW') === 'KeyW' && M.uebersetze(v, 'KeyJ') === 'KeyJ', 'Vorgabe übersetzt nicht 1:1');
+    const r = M.belege(v, 'KeyW', 'KeyJ'); ok('MN6', r.ok, 'W→J abgelehnt: ' + r.grund);
+    ok('MN6', M.uebersetze(r.einst, 'KeyJ') === 'KeyW', 'J bedeutet nicht W');
     ok('MN6', M.uebersetze(r.einst, 'KeyW') === null, 'W nach Umbelegung nicht frei');
-    ok('MN6', M.uebersetze(v, 'KeyI') === 'KeyI', 'Original geändert');
-    // Doppelbelegung ⇒ Tausch: S auf I legen, wo I schon W ist ⇒ W bekommt S
-    const t = M.belege(r.einst, 'KeyS', 'KeyI'); ok('MN6', t.ok && t.getauscht === 'KeyW', 'kein Tausch: ' + JSON.stringify(t.getauscht));
-    ok('MN6', M.uebersetze(t.einst, 'KeyI') === 'KeyS' && M.uebersetze(t.einst, 'KeyS') === 'KeyW', 'Tausch falsch');
+    ok('MN6', M.uebersetze(v, 'KeyJ') === 'KeyJ', 'Original geändert');
+    // Doppelbelegung ⇒ Tausch: S auf J legen, wo J schon W ist ⇒ W bekommt S
+    const t = M.belege(r.einst, 'KeyS', 'KeyJ'); ok('MN6', t.ok && t.getauscht === 'KeyW', 'kein Tausch: ' + JSON.stringify(t.getauscht));
+    ok('MN6', M.uebersetze(t.einst, 'KeyJ') === 'KeyS' && M.uebersetze(t.einst, 'KeyS') === 'KeyW', 'Tausch falsch');
     // Taste einer anderen Bedeutung der Grundbelegung (D ist rechts): W auf D ⇒ Tausch, D-Bedeutung auf W
     const d = M.belege(v, 'KeyW', 'KeyD'); ok('MN6', d.ok && M.uebersetze(d.einst, 'KeyD') === 'KeyW' && M.uebersetze(d.einst, 'KeyW') === 'KeyD', 'W↔D: ' + JSON.stringify(d));
     for (const g of ['Escape', 'Digit1', 'Digit2', 'Digit3', 'Digit4']) { const x = M.belege(v, 'KeyW', g); ok('MN6', !x.ok, g + ' nicht gesperrt'); }
-    ok('MN6', !M.belege(v, 'KeyZ', 'KeyI').ok, 'unbekannte Bedeutung angenommen');
+    ok('MN6', !M.belege(v, 'KeyZ', 'KeyJ').ok, 'unbekannte Bedeutung angenommen');
     for (const g of ['KeyH', 'KeyU', 'KeyO', 'Digit5', 'Enter', 'KeyP']) { const x = M.belege(v, 'KeyW', g); ok('MN6', !x.ok && x.grund === 'belegt', g + ' (von anderer Schicht belegt) angenommen: ' + JSON.stringify(x.grund)); }
     // auf sich selbst zurück ⇒ Eintrag weg
-    const z = M.belege(r.einst, 'KeyW', 'KeyW'); ok('MN6', z.ok && M.uebersetze(z.einst, 'KeyW') === 'KeyW' && M.uebersetze(z.einst, 'KeyI') === 'KeyI', 'zurück auf W');
+    const z = M.belege(r.einst, 'KeyW', 'KeyW'); ok('MN6', z.ok && M.uebersetze(z.einst, 'KeyW') === 'KeyW' && M.uebersetze(z.einst, 'KeyJ') === 'KeyJ', 'zurück auf W');
     const zz = M.tasten_zurueck(t.einst); ok('MN6', G.every(c => M.uebersetze(zz, c) === c), 'Zurücksetzen');
     ok('MN6', M.gueltig(t.einst) && JSON.stringify(M.lies_einst(JSON.stringify(t.einst))) === JSON.stringify(t.einst), 'umbelegte Einstellung nicht gültig/JSON');
     // im Menü: Taste wählen, dann neue Taste drücken
     const m = neuesMenue().m; m.waehle('einst'); m.reiter = 'tasten';
     ok('MN6', m.eintraege().some(e => e.id === 'taste:KeyW'), 'Tasten-Reiter ohne W');
     ok('MN6', m.waehle('taste:KeyW') === null && m.zustand === 'warte_taste', 'Warten auf Taste fehlt');
-    const b = m.taste('KeyI'); ok('MN6', b && b.art === 'einst' && M.uebersetze(b.einst, 'KeyI') === 'KeyW' && m.zustand === 'einst', 'Menü-Umbelegung: ' + JSON.stringify(b));
+    const b = m.taste('KeyJ'); ok('MN6', b && b.art === 'einst' && M.uebersetze(b.einst, 'KeyJ') === 'KeyW' && m.zustand === 'einst', 'Menü-Umbelegung: ' + JSON.stringify(b));
     m.waehle('taste:KeyS'); const f = m.taste('Escape'); ok('MN6', f === null && m.zustand === 'einst', 'Esc beim Warten bricht nicht ab');
     log('MN6 Tasten: Umbelegung, Tausch, gesperrt Esc/1–4, Zurücksetzen');
   });

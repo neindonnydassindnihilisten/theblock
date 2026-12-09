@@ -1,0 +1,30 @@
+  ✗ AZ1 – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/anzeige.js'
+Require stack:
+- /home/user/theblock/test/k3-anzeige.cjs
+  ✗ AZ2 – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/anzeige.js'
+Require stack:
+- /home/user/theblock/test/k3-anzeige.cjs
+  ✗ AZ3 – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/anzeige.js'
+Require stack:
+- /home/user/theblock/test/k3-anzeige.cjs
+  ✗ AZ4 – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/anzeige.js'
+Require stack:
+- /home/user/theblock/test/k3-anzeige.cjs
+  ✗ AZ5 – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/anzeige.js'
+Require stack:
+- /home/user/theblock/test/k3-anzeige.cjs
+  ✗ AZ6 – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/anzeige.js'
+Require stack:
+- /home/user/theblock/test/k3-anzeige.cjs
+  ✗ AZ7 – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/anzeige.js'
+Require stack:
+- /home/user/theblock/test/k3-anzeige.cjs
+  ✗ AZ8 – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/anzeige.js'
+Require stack:
+- /home/user/theblock/test/k3-anzeige.cjs
+  ✗ AZ9 – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/anzeige.js'
+Require stack:
+- /home/user/theblock/test/k3-anzeige.cjs
+ERGEBNIS: 0 von 9 Prüfungen grün
+ROT: AZ1 AZ2 AZ3 AZ4 AZ5 AZ6 AZ7 AZ8 AZ9
+EXIT 1 · Kern src/k3/anzeige.js
