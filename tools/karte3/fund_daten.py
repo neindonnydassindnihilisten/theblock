@@ -5,7 +5,8 @@
 #   flohmarkt  die Sonderfläche „Flohmarkt“ aus karte.json (Grund, Mitte) – für Paket A8b
 # Sperrmüll ist kein eigener Ort: er steht am Termin des Viertels an einem Tonnenplatz (fester Zufall im Kern). Alles fest (sortiert nach Kennung), byte-gleich bei gleichem Stand.
 # Aufruf: python3 tools/karte3/fund_daten.py [ausgabe] → art/karte3/fund-daten.json
-import json, math, hashlib, sys
+import json, math, hashlib, sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 G = json.load(open('art/karte3/gehwege.json')); P = G['punkte']; T = G['tueren']
 W = json.load(open('art/karte3/wirtschaft.json'))
 ND = json.load(open('art/karte3/npc-daten.json'))['laeden']
@@ -36,12 +37,31 @@ for l in sorted((l for l in W['laeden'] if l['art'] in CONTAINER_ARTEN), key=lam
     p = ND.get(l['id']) or l.get('tuer') or [l['x'], l['y']]
     # Fassung 2: Betriebe und Märkte ohne Schicht eines fremden Hauses – immer „einfach“ (A)
     container.append(dict(id='C' + l['id'], art='container', laden=l['id'], laden_art=l['art'], s='einfach', v=l['v'], x=round(p[0], 1), y=round(p[1], 1), mix=1 if any(math.dist(p[:2], m[:2]) <= MIX_M for m in mix) else 0))
+# MH-H H1d (Lauf H 10, 09.12.2026, Auftrag 2026-12-09-1348-h1d; Meldung 09.12., 13:39 „das soll ein container sein, ist aber direkt im eingang drin“):
+# Tonne, Sperrmüll und Container stehen nicht mehr auf dem Türpunkt, sondern neben der Tür an der Wand (tools/karte3/dinge_lage.py, Regeln D1–D5 wie test/k3-dinge-frei.cjs).
+# tuer = alter Türpunkt (Bezug, auch für mix), x/y/r = Kasten (r: Drehung wie kasten() im Motor), sp = Platz des Sperrmülls, vor = Standpunkt der Figur. Kein Platz → bleibt an der Tür, ohne_platz zählt.
+from dinge_lage import Lage
+LG = Lage(); ohne_platz = []
+for t in tonnen:
+    t['tuer'] = [t['x'], t['y']]
+    q = LG.stelle(t['tuer'], 'tonne', t['id'])
+    if q: t.update(x=q['x'], y=q['y'], r=q['r'], vor=q['vor']); LG.belege(q['F'], t['id'])
+    else: ohne_platz.append(t['id'])
+for t in tonnen:
+    q = LG.stelle(t['tuer'], 'sperrmuell', 'S' + t['haus'])
+    if q: t['sp'] = [q['x'], q['y']]; LG.belege(q['F'], 'S' + t['haus'])
+    else: ohne_platz.append('S' + t['haus'])
+for c in container:
+    c['tuer'] = [c['x'], c['y']]
+    q = LG.stelle(c['tuer'], 'container', c['id'])
+    if q: c.update(x=q['x'], y=q['y'], r=q['r'], vor=q['vor']); LG.belege(q['F'], c['id'])
+    else: ohne_platz.append(c['id'])
 fl = next(s for s in K['sonderflaechen'] if s['n'] == 'Flohmarkt')
 flohmarkt = dict(n=fl['n'], viertel=fl['viertel'], grund=fl['grund'], x=fl['x'], y=fl['y'], vorbild=fl['vorbild'])
 d = dict(stand='29.11.2026, Ausbau-Lauf 9 der Spur A', quelle='tools/karte3/fund_daten.py; wirtschaft.json, gehwege.json, npc-daten.json, karte.json',
-         tonnen=tonnen, container=container, viertel=sorted({t['v'] for t in tonnen}), flohmarkt=flohmarkt, container_arten=CONTAINER_ARTEN, mix_m=MIX_M)
+         tonnen=tonnen, container=container, ohne_platz=ohne_platz, lage='H1d: neben der Tür an der Wand (dinge_lage.py)', viertel=sorted({t['v'] for t in tonnen}), flohmarkt=flohmarkt, container_arten=CONTAINER_ARTEN, mix_m=MIX_M)
 s = json.dumps(d, ensure_ascii=False, separators=(',', ':'))
 AUS = sys.argv[1] if len(sys.argv) > 1 else 'art/karte3/fund-daten.json'
 open(AUS, 'w').write(s)
 print('fund-daten.json:', len(tonnen), 'Tonnenplätze (davon Platte', sum(t['platte'] for t in tonnen), ';', ', '.join('%s %d' % (k, sum(1 for t in tonnen if t['s'] == k)) for k in ('arm', 'einfach', 'wohlhabend')), '; mix', sum(t['mix'] for t in tonnen), '),',
-      len(container), 'Container, Flohmarkt', flohmarkt['grund'], '· sha1', hashlib.sha1(s.encode()).hexdigest()[:12])
+      len(container), 'Container, ohne Platz', len(ohne_platz), ohne_platz[:8], 'Flohmarkt', flohmarkt['grund'], '· sha1', hashlib.sha1(s.encode()).hexdigest()[:12])

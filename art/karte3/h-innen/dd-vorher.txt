@@ -1,0 +1,11 @@
+Prüfung H1d Dinge frei von Türen – 2026-12-09T12:59:13.029Z
+Daten: /tmp/fund-alt.json, /tmp/geld-alt.json; Soll 4103 Körper, 8040 Türzonen, 954 Fensterzonen bis zum Boden; 1679 Fahrbahnstücke
+Dinge: tonne 3277, sperrmuell 3277, container 33, automat 47
+je Art (D1 D2 D3 D4 D5): tonne 3274/125/3277/0/0 · sperrmuell 2171/84/2184/0/263 · container 19/0/1/0/0 · automat 47/0/47/0/0
+D1 ROT 5511 – z. B. TG100 (tonne) vor 100596 T; SG100 (sperrmuell) vor 100596 T; TG1000 (tonne) vor 102132 T; TG1001 (tonne) vor 102133 T; TG1002 (tonne) vor 102134 T
+D2 ROT 209 – z. B. TG104 (tonne) vor 100605 F; SG104 (sperrmuell) vor 100605 F; TG1049 (tonne) vor 102186 F; SG1049 (sperrmuell) vor 102186 F; TG1052 (tonne) vor 102193 F
+D3 ROT 5509 – z. B. TG100 (tonne) in Körper 100596; TG1000 (tonne) in Körper 102132; SG1000 (sperrmuell) in Körper 102132; TG1001 (tonne) in Körper 102133; SG1001 (sperrmuell) in Körper 102133
+D4 grün
+D5 ROT 263 – z. B. SG100 (sperrmuell) Gehweg nur 0.74 m frei; SG102 (sperrmuell) Gehweg nur 0.75 m frei; SG121 (sperrmuell) Gehweg nur 0.73 m frei; SG131 (sperrmuell) Gehweg nur 0.88 m frei; SG132 (sperrmuell) Gehweg nur 0.97 m frei
+NICHT GRÜN (4 von 5 Regeln rot)
+rc=1

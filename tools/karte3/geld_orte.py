@@ -20,12 +20,23 @@ def main():
         for l in (k.get('laeden') or ([k['laden']] if k.get('laden') else [])):
             if k.get('tuer'): haus_von.setdefault(l, (k['haus'], k['tuer']))
     automaten = []
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'karte3')); from dinge_lage import Lage, rechteck, MASS   # MH-H H1d
+    LG = Lage(); ohne_platz = []; FD = json.load(open('art/karte3/fund-daten.json'))   # Tonnen, Sperrmüll und Container zuerst belegt (fund_daten.py läuft vorher)
+    for t in FD['tonnen']:
+        LG.belege(rechteck(t['x'], t['y'], *MASS['tonne'], t.get('r', 0)), t['id'])
+        if t.get('sp'): LG.belege(rechteck(t['sp'][0], t['sp'][1], *MASS['sperrmuell'], t.get('r', 0)), 'S' + t['haus'])
+    for c in FD['container']: LG.belege(rechteck(c['x'], c['y'], *MASS['container'], c.get('r', 0)), c['id'])
     for l in L:
         if l['art'] not in ('bank', 'post') or l.get('leer'): continue
         if l['id'] not in haus_von: sys.exit('Laden %s (%s) hat keinen Körper mit Tür' % (l['id'], l['name']))
         haus, tuer = haus_von[l['id']]
         if haus not in T: sys.exit('Haus %s der Bank %s hat keine Tür im Gehwegnetz' % (haus, l['id']))
         q = P[T[haus]]
+        # MH-H H1d (Lauf H 10, 09.12.2026, Auftrag 2026-12-09-1348-h1d; Meldung 09.12., 13:39 „Die bankautomaten auch“): der Automat steht nicht mehr
+        # auf der ersten Haustür, sondern neben der Ladentür der Bank (Kartenpunkt aus soll.json, sonst die Körpertür) an der Wand; x/y = Platz der Figur davor.
+        q2 = LG.stelle(LG.ladentuer.get(l['id']) or tuer, 'automat', 'GA-' + l['id'])
+        if q2: q = (q2['x'], q2['y']); LG.belege(q2['F'], 'GA-' + l['id'])
+        else: ohne_platz.append('GA-' + l['id'])
         automaten.append(dict(id='GA-' + l['id'], laden=l['id'], bank=l['name'], art=l['art'], eigene=l['name'] == EIGENE_BANK, schalter=l['art'] == 'bank' and l['name'] == EIGENE_BANK,
                               haus=haus, x=round(q[0], 2), y=round(q[1], 2), tuer=[round(tuer[0], 2), round(tuer[1], 2)], viertel=l['viertel'], strasse=l.get('strasse')))
     # Verstecke: Mitten von Fußweg-Kanten (Höfe, Parks), nächst dem Start, ab 15 m Länge, 40 m Abstand untereinander
@@ -40,7 +51,7 @@ def main():
             verstecke.append(dict(id='V%d' % (len(verstecke) + 1), name='Versteck %d (Platzhalter)' % (len(verstecke) + 1), x=round(m[0], 2), y=round(m[1], 2), abstand_start=round(d, 1)))
         if len(verstecke) == 2: break
     out = dict(stand='25.11.2026, Auftrag 2026-11-25-1135-gamedesign', quelle='laeden.json, haeuser.json, gehwege.json, l3/karte.json (Start)',
-               eigene_bank=EIGENE_BANK, automaten=automaten, verstecke=verstecke)
+               eigene_bank=EIGENE_BANK, automaten=automaten, ohne_platz=ohne_platz, verstecke=verstecke)
     json.dump(out, open(AUS, 'w'), ensure_ascii=False, indent=1)
     print('%s: %d Automaten (%s), %d Verstecke' % (AUS, len(automaten), ', '.join('%s %s' % (a['bank'], a['laden']) for a in automaten), len(verstecke)))
 

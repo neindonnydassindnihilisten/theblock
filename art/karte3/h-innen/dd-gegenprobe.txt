@@ -1,0 +1,16 @@
+Gegenprobe tuer : CL001 nach 202.44 1716.84
+D1 ROT 1 – z. B. CL001 (container) vor 100424 T
+Gegenprobe tuer rc=1
+Gegenprobe fenster : CL001 nach 901.98 1995.50
+D2 ROT 1 – z. B. CL001 (container) vor 100433 S
+Gegenprobe fenster rc=1
+Gegenprobe wand : CL001 nach 202.50 1735.80
+D3 ROT 1 – z. B. CL001 (container) in Körper 100424
+Gegenprobe wand rc=1
+Gegenprobe fahrbahn : CL001 nach 1185.00 1985.50
+D4 ROT 1 – z. B. CL001 (container) auf der Fahrbahn Kaistraße
+Gegenprobe fahrbahn rc=1
+Gegenprobe gehweg : CL001 nach 12.25 854.75
+D5 ROT 1 – z. B. CL001 (container) Gehweg nur 0.77 m frei
+Gegenprobe gehweg rc=1
+Gegenproben 5 von 5 rot
