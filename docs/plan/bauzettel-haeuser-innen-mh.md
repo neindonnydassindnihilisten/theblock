@@ -26,23 +26,31 @@ Auftrag 2026-12-09-0448-h0 (Lauf H 4, 09.12.2026, 04:48), Okay „Ja, beide Str�
    - `G.strahl(nr, [x,y,z], [x,y,z])` → kein Körper des Hauses hält den Strahl auf (Glas zählt als offen; „zerbrechlich“ ist ein Zustand, H1b)
 3. **Muster-Erzeuger** `test/lib/h0-muster.cjs` (nur Prüfmittel, nicht das Spiel): ein Raum je Geschoss auf dem Grundriss, Öffnungen aus dem Soll, gerade Treppe hinter der Haustür. Er zeigt, dass die Prüfung grün werden **kann**; seine Mutationen sind die Gegenproben.
 
-## 3. Prüfungen (Regeln)
-| Nr | Was unbemerkt falsch sein kann | Messung | Ausgangswert |
+## 3. Prüfungen (Fassung 2 nach dem zweiten Prüfer; Zahlen WH9)
+| Nr | Was unbemerkt falsch sein kann | Messung | Ausgangswert (05:09) |
 |---|---|---|---|
-| HI1 | Tür führt nirgendwohin | jede Tür-Achse (T, H, L): Öffnung `tuer` mit Mitte ±5 cm auf der Achse; 0,9 m hinter ihr Boden auf Türhöhe ±0,3 m in einem Raum des Erdgeschosses; Strahl außen 0,9 m → innen 0,9 m auf 1 m Höhe frei | rot (kein Erzeuger), Räume heute 8 |
-| HI2 | Fenster innen woanders als außen | jede Fenster-Achse (Erdgeschoss F, S; Obergeschoss mit Fensterfeld): Öffnung `fenster`, Mitte ±5 cm, `y0`/`y1` im Band der Achse (±5 cm), Höhe ≥ 0,6 m; Strahl durch die Mitte frei | 0 Fenster als Öffnung |
-| HI3 | Wand lässt durch | Strahl an jeder Achsgrenze und durch die Mitte jeder Achse B, E, W auf halber Geschosshöhe: gesperrt; Figur auf der Wandlinie nicht `frei` | rot |
-| HI4 | Loch im Boden, Fall | je Raum Raster 0,25 m (0,3 m vom Rand): `boden` liefert den Boden des Raums (±2 cm) | rot |
-| HI5 | Geschoss ohne Weg | Flutung ab 0,9 m hinter der Haustür (Raster 0,25 m, Schritt nur auf `frei`, Höhenwechsel ≤ 0,45 m): erreicht jeden Raum und jedes Geschoss des Körpers | rot |
-| HI6 | Haus sieht beim zweiten Besuch anders aus | `haus(nr)` zweimal, und in anderer Reihenfolge erzeugt: gleich | rot |
-Gegenproben (am Muster, je eine muss rot werden): Fenster 6 cm versetzt (HI2), Glas hält den Strahl (HI2), Tür fehlt (HI1), Strahl geht durch Wände (HI3), Loch im Boden (HI4), Treppe fehlt (HI5), Zufall im Erzeuger (HI6).
+| HI0 | Soll selbst falsch (Achse neben der Wand, OG-Felder passen nicht, Maße widersprüchlich) | je Körper und Wand | grün (0 Datenfehler) |
+| HI1 | Tür führt nirgendwohin oder ist zu klein | jede Tür-Achse (T, H, L): Öffnung `tuer` ±5 cm, ≥ 0,9 × 2,0 m; Figur frei 0,35 m hinter der Wandlinie; 0,9 m dahinter Boden auf Türhöhe in einem Raum des EG auf Soll-Höhe; Strahl frei (Mitte, ±0,35 m, auf 1,0/1,9 m). Jede Ladentür aus `D.tueren` (443): Tür-Öffnung am Punkt | rot (kein Erzeuger); 3 909 Türen |
+| HI2 | Fenster innen woanders oder anders als außen | jede Fenster-Achse (EG F, S; OG-Feld mit Fenster): Öffnung `fenster` Mitte ±5 cm, 0,6 m ≤ Breite ≤ Achse − 0,2 m, im Band ±5 cm, Brüstung ≥ 0,6 m (außer S), Höhe ≥ 0,6 m; Strahl durch die Mitte frei | 0 von 105 416 |
+| HI3 | Wand lässt durch | Rasterwände alle 0,5 m auf Brüstungs-, Mitten-, Sturzhöhe jedes Geschosses gesperrt, außer wo Soll **und** Erzeuger eine Öffnung haben; Wände ohne Raster alle 1 m gesperrt (außer Hoftür, WH5; Kanten zu Körpern desselben Hauses frei, WH7); Figur auf der Wandlinie nicht frei | rot |
+| HI4 | Loch im Boden, Fall | je Raum Raster 0,25 m: `boden` = Raumboden ±2 cm; gemeldete Löcher nur über einer Treppe | rot |
+| HI5 | Geschoss fehlt oder ohne Weg | je Soll-Geschoss ein Raum auf Soll-Höhe ±5 cm; Flutung ab jeder Tür (Stufe ≤ 0,45 m auf und ab): zusammen jeder Raum, ab der Haustür jedes Geschoss (WH10); Körper ohne Tür: eigener Zugang auf einer Wand ohne Raster, Durchgang mit Gegenstück (WH7) | rot |
+| HI6 | nicht fest | `haus(nr)` zweimal und in anderer Reihenfolge gleich; Antworten von `boden`/`frei`/`strahl` an festen Punkten gleich | rot |
+
+**Gegenproben** am Muster-Erzeuger (`--gegenprobe`, 50 Körper, an denen das Muster grün ist, davon 10 ohne eigene Tür), je Mutation muss ihre Regel rot werden – 17 von 17 (`art/karte3/h-innen/h0-gegenprobe.txt`): fenster6cm, glas, fensterschmal, bruestung (HI2); tuer, tuerschmal, ladentuer (HI1); wand, wandstueck, hofwand (HI3); loch, lochfrei (HI4); treppe, flach, zugang (HI5); zufall, zufallstrahl (HI6). Dazu der falsche Erzeuger des zweiten Prüfers (keine Obergeschosse, 1-cm-Öffnungen; `art/karte3/h-innen/falscher-erzeuger-pruefer.cjs`): in Fassung 1 grün, jetzt HI1, HI2, HI3, HI5 rot (`h0-falscher-erzeuger-pruefer.txt`).
+
+**Aufruf:** `node test/k3-haeuser-innen.cjs` (Erzeuger `src/k3/innen_gen.js`, alle 4 103 Körper), `--stichprobe N`, `--erzeuger <modul>`, `--gegenprobe` (400 Körper rund 4 min). Soll neu ziehen nach jedem Neubau der Hauptfassung: `node tools/karte3/h0_soll.cjs dist/der-block-spiel-raster-stadt.html` (rund 2 min).
+
+## 3b. Zweiter Prüfer (09.12., 05:0x; 18 Befunde, Wortlaut gekürzt im Auftrag, Feld `pruefer`)
+Behoben: 1 Geschosshöhen gegen das Soll (HI5); 2 Türmaß und Durchgang der Figur (HI1); 3 dichte Wandproben auf drei Höhen, Wände ohne Raster (HI3); 4 Brüstung und Breite (HI2); 5 Ladentüren aus `D.tueren` (HI1); 6 Löcher nur über Treppen (HI4); 7 Antworten der Abfragen fest (HI6); 8 Datenfehler als HI0 rot; 11 Stufe auch nach oben; 12 eigener Zugang nur auf Wand ohne Raster, Durchgang mit Gegenstück; 13 Flutung ab jeder Tür, Haustür für Geschosse (WH10); 14 17 Gegenproben statt 7, auch ohne eigene Tür; 15 „erlaubt offen“ nur, wo Soll und Erzeuger öffnen; 16 Wahlen WH5–WH10 geschrieben; 18 Zahlen mit Herkunft (WH9).
+Offen mit Grund: 9 `eg`/`og` aus der ersten Wand – HI0 prüft jetzt eg + (s−1)·og = Höhe (heute 0 Abweichungen). 10 Die Prüfung fragt den Erzeuger selbst (`boden`, `frei`, `strahl`) – in Node geht es nicht anders; die Gegenrechnung mit der Geometrie im Motor macht die Weltprüfung von H1/H1b (Sturz, Kollision, Strahl im echten Motor). 17 Lage der Öffnung im Bild unbelegt → WH6, H1b schneidet das Bild an der Achse. Sturz in ein offenes Treppenloch (Geländer) prüft H1 (Weltprüfung), nicht H0.
 
 ## 4. Was nicht dazugehört
 Der Erzeuger selbst (H1), Fenster im Motor (H1b), Läden (H2), Möbel (H3), Einbindung (H4/H5), Leistung (H6). Keine Karten- oder Generatoränderung, `welt_motor.html`, `fahren.js`, `alt/` unverändert, keine Bilder (0 von 5 im Bereich H0), keine Namen.
 
 ## 5. Grenzen und Risiken
-- Das Soll gilt nur für Wände **mit Raster** (Straße, Durchfahrt, Hof, Brand, wo `RW` sie zeichnet). Hofwände ohne Raster haben heute kein Soll-Fenster (WH2).
-- Die Breite der Öffnung steht nicht in den Daten (das Fenster ist ein Bildfeld); geprüft wird Mitte und Höhenband, nicht die Breite (WH3).
+- Das Soll gilt nur für Wände **mit Raster** (Straße, Durchfahrt, Hof, Brand, wo `RW` sie zeichnet). Hofwände ohne Raster haben heute kein Soll-Fenster (WH5).
+- Die Breite der Öffnung steht nicht in den Daten (das Fenster ist ein Bildfeld); geprüft wird Mitte, Höhenband, Brüstung und Breite 0,6 m bis Achse − 0,2 m (WH6, WH9).
 - Der Muster-Erzeuger besteht nicht an jedem Haus (gerade Treppe braucht Tiefe); die Gegenproben laufen an Häusern, an denen das Muster grün ist. Sie zeigen, dass die Prüfung anschlägt – nicht, dass alle Häuser baubar sind.
 - Tests ohne Grafikkarte: nur Rechnung; Aussehen und flüssiges Laufen prüft der Projektinhaber.
 

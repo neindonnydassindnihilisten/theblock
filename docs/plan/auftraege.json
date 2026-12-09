@@ -38617,14 +38617,100 @@
     {
      "nr": 1,
      "text": "Bauzettel docs/plan/bauzettel-haeuser-innen-mh.md mit Verbindungsplan, Quellen, Annahmen",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-haeuser-innen-mh.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "## 1. Verbindungsplan"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
-     "text": "Prüfung test/k3-haeuser-innen.cjs auf den Daten des Spiels mit Ausgangswert (heute 8 Räume, 0 Fenster als Öffnung) und Gegenproben",
-     "status": "offen"
+     "text": "Soll aus dem echten Spiel (tools/karte3/h0_soll.cjs → art/karte3/h-innen/soll.json)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/soll.json",
+       "enthaelt": [
+        "\"haeuser\""
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Prüfung test/k3-haeuser-innen.cjs HI0–HI6 mit Ausgangswert (heute 8 Räume, 0 Fenster als Öffnung) und Gegenproben",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/h0-vorher.txt",
+       "enthaelt": [
+        "Fenster als Öffnung 0 von 105416",
+        "rc=1"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/h0-gegenprobe.txt",
+       "enthaelt": [
+        "GEGENPROBE: 17 von 17 schlagen an",
+        "rc=0"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/h0-falscher-erzeuger-pruefer.txt",
+       "enthaelt": [
+        "HI5 ROT",
+        "rc=1"
+       ]
+      }
+     ]
     }
-   ]
+   ],
+   "gelesen": {
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "jedes Fenster des Rasters ist innen eine Öffnung an derselben Stelle (±5 cm)",
+     "regel": "HI2 misst Mitte ±5 cm gegen die Achsen des Rasters aus dem echten Spiel."
+    },
+    "docs/plan/strang-lauf.md": {
+     "zitat": "Prüfung ZUERST mit Ausgangswert und Gegenproben (ein absichtlich falscher Kern muss rot werden)",
+     "regel": "H0 baut nur Prüfung, Soll und Muster; Ausgangswert rot, 17 Gegenproben, falscher Erzeuger des Prüfers rot."
+    },
+    "docs/plan/bauzettel-innen-ab.md": {
+     "zitat": "auf jedem Boden (Raster 0,25 m) liefert `boden` mit der Höhe dieses Bodens wieder diesen Boden",
+     "regel": "HI4 übernimmt Raster 0,25 m und die Schnittstelle boden/blockiert/Strahl der Spur E."
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "Fensterblick** zeigt die echte Straße vor dem Haus (die Karte liefert Feld und Richtung)",
+     "regel": "Fenster sind echte Öffnungen an der Lage außen; Strahl durch die Mitte muss frei sein."
+    },
+    "docs/plan/bauzettel-raster.md": {
+     "zitat": "Hat die Wand eine Tür, liegt das Raster so, dass die erste Tür (Laden, sonst Haustür) **mittig** in ihrer Achse sitzt",
+     "regel": "Türmitte = Achsmitte (HI1 ±5 cm); Rollen T/H/L Türen, F/S Fenster, B/E/W zu."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "18 Befunde des zweiten Prüfers als Fehler behandelt (Bauzettel 3b)."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: window.__raster.koerper und D.haus der Hauptfassung 8f9b91cf0428 (4 103 Körper, 105 416 Fenster-Achsen, 3 909 Türen, 443 Ladentüren), innen-daten.json (8 Räume).",
+    "f2": "Annahmen 1–5 im Bauzettel, je an den Daten geprüft (Achsen auf der Wand: 0 Abweichungen; OG-Felder je Achse = Geschosse − 1).",
+    "f3": "Neues Paket, kein Fehler; Grundlage für H1–H5.",
+    "f4": "test/k3-haeuser-innen.cjs vor dem Erzeuger; Ausgangswert rot (h0-vorher.txt).",
+    "f5": "Kein Bild in H0 (nur Prüfung); Bilder kommen mit H1 (Sprungpunkt „Test: Haus begehbar“).",
+    "f6": "Kleinster Schritt: Prüfung und Soll; nichts im Spiel geändert (welt3.py, Motor, Karte unverändert)."
+   },
+   "pruefer": "Zweiter Prüfer (Unteragent, 09.12., rund 05:00): 18 Befunde, ein falscher Erzeuger war grün; behoben bzw. offen mit Grund – docs/plan/bauzettel-haeuser-innen-mh.md, Abschnitt 3b."
   }
  ]
 }

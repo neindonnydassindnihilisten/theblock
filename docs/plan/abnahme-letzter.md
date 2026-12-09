@@ -1,15 +1,14 @@
-# Abnahme-Bericht 2026-12-09-0218-m1 (09.12.2026)
+# Abnahme-Bericht 2026-12-09-0448-h0 (09.12.2026)
 
-Auftrag im Wortlaut: „Geplanter Lauf Strang M (strang-lauf.md 6b): M0 macht der H-Lauf, also M1 Aktionsschicht aus dem Gamedesign."
+Auftrag im Wortlaut: „Geplanter Lauf Strang H (strang-lauf.md 6b): H0 Bauzettel und Prüfung zuerst – Häuser begehbar, nahtlos. Wortlaut des Projektinhabers (mechaniken-plan.md, Strang H): „Es wäre krass wenn so viele Gebäude betretbar und innen ausgebaut sind …“"
 
-**3 erfüllt · 0 teilweise · 1 offen · 0 nicht möglich · Fehler im Check: 4**
+**3 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 2**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Liste aller Handlungen mit Quelle, Ort, Bedingung, Kern, Ereignis, Folge; Lücken der Kerne als Lücke | ✔ erfüllt | Liste aktuell; docs/plan/aktionen-liste.md vorhanden und belegt |
-| 2 | Prüfung zuerst mit Ausgangswert und Gegenproben | ✔ erfüllt | art/karte3/aktionen-ausgangswert.txt vorhanden und belegt; art/karte3/aktionen-gegenproben.txt vorhanden und belegt |
-| 3 | Kern src/k3/aktionen.js mit Node-Test auf den Daten der Hauptfassung | ✔ erfüllt | art/karte3/aktionen-lauf.txt vorhanden und belegt; src/k3/aktionen.js vorhanden und belegt |
-| 4 | Einbau in die Hauptfassung, Sprungpunkte, Ladetest, zweiter Prüfer | ○ offen | M1c: Einbau in die Hauptfassung, Sprungpunkte, Ladetest (zweiter Prüfer für M1a erledigt: 27 Befunde) |
+| 1 | Bauzettel docs/plan/bauzettel-haeuser-innen-mh.md mit Verbindungsplan, Quellen, Annahmen | ✔ erfüllt | docs/plan/bauzettel-haeuser-innen-mh.md vorhanden und belegt |
+| 2 | Soll aus dem echten Spiel (tools/karte3/h0_soll.cjs → art/karte3/h-innen/soll.json) | ✔ erfüllt | art/karte3/h-innen/soll.json vorhanden und belegt |
+| 3 | Prüfung test/k3-haeuser-innen.cjs HI0–HI6 mit Ausgangswert (heute 8 Räume, 0 Fenster als Öffnung) und Gegenproben | ✔ erfüllt | art/karte3/h-innen/h0-vorher.txt vorhanden und belegt; art/karte3/h-innen/h0-gegenprobe.txt vorhanden und belegt; art/karte3/h-innen/h0-falscher-erzeuger-pruefer.txt vorhanden und belegt |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -22,18 +21,16 @@ Auftrag im Wortlaut: „Geplanter Lauf Strang M (strang-lauf.md 6b): M0 macht de
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 7 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✗ | FEHLER: kein Start für System „haeuser-innen“ nach 2026-12-09 04:48 (letzter Start: haeuser-innen 2026-12-09 03:49) (Rückgabewert 1) |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „haeuser-innen“ um 2026-12-09 05:12, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (17 SB-Regeln) |
-| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✗ | FEHLER: Lesenachweis – docs/plan/mechaniken-plan.md ohne Nachweis · docs/plan/strang-lauf.md ohne Nachweis · docs/plan/bauzettel-innen-ab.md ohne Nachweis · docs/plan/architektur.md ohne Nachweis · do |
+| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 6 Docs gelesen und belegt |
 | Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-12-09-0448-h0 ohne neue Bauregel |
 | Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-12-09-0448-h0 ist keine Lieferung |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✗ | FEHLER: Pfad fehlt: 0-spielversionen/AKTUELL_2026-12-07_hauptspiel-raster-stadt.html (Rückgabewert 1) |
-| Okay-Sperre | ✔ | Okay belegt: „Ja, beide Stränge, 3 Tage“ (2026-12-09 00:00) für 28 gesperrte Dateien |
+| Okay-Sperre | ✔ | Okay belegt: „Ja, beide Stränge, 3 Tage“ (2026-12-09 00:00) für 4 gesperrte Dateien |
 
 ## Fehler
 - Daueranforderung „Quellen-Check bestanden" nicht bestanden – FEHLER (1): (Rückgabewert 1)
-- Daueranforderung „Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check)" nicht bestanden – FEHLER: kein Start für System „haeuser-innen“ nach 2026-12-09 04:48 (letzter Start: haeuser-innen 2026-12-09 03:49) (Rückgabewert 1)
-- Daueranforderung „Lesenachweis: Zitat und Regel je Doc der Leseliste" nicht bestanden – FEHLER: Lesenachweis – docs/plan/mechaniken-plan.md ohne Nachweis · docs/plan/strang-lauf.md ohne Nachweis · docs/plan/bauzettel-innen-ab.md ohne Nachweis · docs/plan/architektur.md ohne Nachweis · do
 - Daueranforderung „Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute)" nicht bestanden – FEHLER: Pfad fehlt: 0-spielversionen/AKTUELL_2026-12-07_hauptspiel-raster-stadt.html (Rückgabewert 1)

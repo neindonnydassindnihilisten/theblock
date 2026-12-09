@@ -1,0 +1,35 @@
+== Muster ohne Mutation (400 Körper) – Türen 371, Ladentüren aus der Karte 34, Fenster 9821 (als Öffnung frei: 9821), Wandproben 220616, Räume 1562, Zugang über eigene Öffnung des Erzeugers 58, ohne Stehfläche 2
+HI0 grün
+HI1 ROT (1)
+   104453 Ladentür L260: keine Tür-Öffnung am Punkt aus der Karte
+HI2 grün
+HI3 grün
+HI4 grün
+HI5 ROT (51)
+   101068: keine Tür, kein Zugang
+   101144: 3 von 4 Räumen ohne Weg von einer Tür (101144-G1, 101144-G2, 101144-G3)
+   101144: ab der Haustür 1 von 4 Geschossen erreicht
+   101162: 3 von 4 Räumen ohne Weg von einer Tür (101162-G1, 101162-G2, 101162-G3)
+HI6 grün
+Körper ganz grün: 369 von 400
+Gegenproben an 50 grünen Körpern, davon ohne eigene Tür 10, mit Ladentür aus der Karte 6
+Kontrolle (ohne Mutation, 50 Körper): grün
+Mutation fenster6cm → HI2: ROT (1177, z. B. 101125 Fenster F G0 Wand 5: keine Öffnung ±5 cm)
+Mutation glas → HI2: ROT (1177, z. B. 101125 Fenster F G0: Strahl durch die Mitte gesperrt)
+Mutation fensterschmal → HI2: ROT (1177, z. B. 101125 Fenster F G0: keine Öffnung im Band 6.52–8.85, Brüstung ≥ 0.6, Breite 0,6…Achse−0,2 (0.01×6.72–8.65 0.01×10.24–12.64 0.01×13.84–16.24 0.01×17.44–19.84))
+Mutation bruestung → HI2: ROT (900, z. B. 101125 Fenster OG G1: keine Öffnung im Band 9.34–12.94, Brüstung ≥ 0.6, Breite 0,6…Achse−0,2 (1.20×6.72–8.65 1.20×9.44–12.64 1.20×13.04–16.24 1.20×16.64–19.84))
+Mutation tuer → HI1: ROT (52, z. B. 100424 Tür T Wand 2: keine Öffnung ±5 cm über dem Punkt)
+Mutation tuerschmal → HI1: ROT (46, z. B. 100424 Tür T Wand 2: Öffnung 0.50 × 2.40 m zu klein)
+Mutation ladentuer → HI1: ROT (12, z. B. 100729 Tür L Wand 4: keine Öffnung ±5 cm über dem Punkt)
+Mutation wand → HI3: ROT (27092, z. B. 101125 Wand 0 bei 0.3 m, G0, Höhe 0.30: Strahl geht durch)
+Mutation wandstueck → HI3: ROT (1883, z. B. 101125 Wand 5 bei 0.8 m, G0, Höhe 2.10: Strahl geht durch)
+Mutation hofwand → HI3: ROT (6417, z. B. 101125 Wand 2 (ohne Raster) bei 0.3 m, G0, Höhe 2.10: Strahl geht durch)
+Mutation loch → HI4: ROT (48, z. B. 101125 Raum 101125-G0: Boden bei 1245.80,1483.44 = null statt 5.14)
+Mutation lochfrei → HI4: ROT (200, z. B. 101125 Raum 101125-G0: Loch ohne Treppe bei 1245.57,1483.43)
+Mutation treppe → HI5: ROT (90, z. B. 101125: 3 von 4 Räumen ohne Weg von einer Tür (101125-G1, 101125-G2, 101125-G3))
+Mutation flach → HI5: ROT (231, z. B. 101125: kein Raum im Geschoss 1 auf 9.34 m)
+Mutation zugang → HI5: ROT (20, z. B. 101125: eigener Zugang nicht auf einer Wand ohne Raster (1.00 m, Wand 2))
+Mutation zufall → HI6: ROT (98, z. B. 101125: zweiter Aufruf anders)
+Mutation zufallstrahl → HI6: ROT (30, z. B. 101125: Antworten von boden/frei/strahl nicht fest)
+GEGENPROBE: 17 von 17 schlagen an
+rc=0

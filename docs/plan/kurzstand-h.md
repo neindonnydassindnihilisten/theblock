@@ -1,4 +1,4 @@
-# Kurzstand Strang H (Stand 09.12.2026, 04:39)
+# Kurzstand Strang H (Stand 09.12.2026, 05:13)
 
 ## Was steht
 - Lauf 1 (09.12., 00:48–02:22): **M0** (`kurzstand-m.md`, `pruefstand-m0.md`).
@@ -7,6 +7,10 @@
   - Kern `src/k3/kampfprobe.js`: Nahkampf nach Sleeping Dogs im Kleinen (Kette bis 5, schwerer Schlag, Konter im Zeitfenster, zu früh = einstecken, Konter entwaffnet, Ausweichen, Greifen/Kniestoß/Werfen/Umgebung, nur einer greift zugleich an), Pistole mit Streuung und Rückstoß, Deckung (geduckt, herausschauen, blind), Zonen Kopf/Körper, Hitstop als Daten. Schaden nur über `leben.js`, Taten an die Ereignisse der Welt (`kampfreaktion.js` zählt sie).
   - Schicht `tools/karte3/kampfprobe_schicht.js` (Haken `MH-H P` in `welt3.py`, Schalter `MH_H=1`; `?kampfprobe=0` schaltet ab): Testgelände im Hof bei (1041, 1172), Auto und drei Kisten, Figuren als gestellte Papierpuppe (Bildatlas beim Start gezeichnet, Stop-Motion 10 Bilder/s), Schulterkamera, Fadenkreuz, Mündungsfeuer, Einschüsse, Wackeln, Aufblitzen, Ton aus Klangerzeugung, Waffenanzeige.
   - `welt_motor.html`, `fahren.js`, Karte, Bilder unverändert. 0 von 5 fal-Bildern im Bereich P.
+- Lauf 4 (09.12., 04:48–): **H0 Häuser begehbar – Prüfung zuerst** fertig (Auftrag 2026-12-09-0448-h0, Bauzettel `bauzettel-haeuser-innen-mh.md`, Wahlen WH5–WH10):
+  - Soll aus dem echten Spiel: `tools/karte3/h0_soll.cjs` → `art/karte3/h-innen/soll.json` (4 103 Körper mit Raster, 105 416 Fenster-Achsen, 3 909 Türen, 443 Ladentüren aus der Karte; 653 Körper ohne eigene Tür).
+  - Prüfung `test/k3-haeuser-innen.cjs` HI0–HI6 gegen die Schnittstelle des künftigen Erzeugers `src/k3/innen_gen.js` (`erstelle(soll)`, `haus(nr)`, `boden`, `frei`, `strahl`); Muster-Erzeuger nur als Prüfmittel (`test/lib/h0-muster.cjs`).
+  - Nichts im Spiel geändert; 0 von 5 fal-Bildern im Bereich H0.
 
 ## Gemessen
 - `test/k3-kampfprobe.cjs` KP1–KP11 grün; Ausgangswert rot (Kern fehlte); Gegenproben 3 von 3 rot (Konter ohne Fenster, Zonen gleich, Strahl ohne Wand). Belege `art/karte3/p-kampf/kern-*.txt`.
@@ -15,6 +19,8 @@
 - Ladetest der Hauptfassung grün (`art/karte3/p-kampf/ladetest.txt`); Hauptfassung sha1 8f9b91cf0428, im Projekt als AKTUELL_2026-12-09 (F1-Stand umbenannt in `2026-12-09-0317_hauptspiel-raster-stadt-f1.html`).
 - W5 Sicht „oben“ ist vom Verlauf abhängig: am alten Stand ohne Schicht wich sie nach Schritten 3,4 ab (Ausgangswert `welt-vorher.txt`), am neuen Stand 0,03 – als Messung schwach, offen.
 - Abnahme (mit TZ=Europe/Berlin): eigene Punkte grün; zwei fremde Fehler wie in `kurzstand-m.md` (Quellen-Check „verkehr“, Pfad AKTUELL_2026-12-07 in der Übergabe) – nicht umgangen, nur der Projektinhaber bzw. Lauf M kann sie lösen.
+
+- H0: Ausgangswert rot (`art/karte3/h-innen/h0-vorher.txt`: 8 Räume, 0 von 105 416 Fenstern als Öffnung, HI0 grün = Soll ohne Datenfehler). Gegenproben 17 von 17 am Muster (`h0-gegenprobe.txt`, 400er-Stichprobe, 50 grüne Körper, davon 10 ohne eigene Tür). Zweiter Prüfer: 18 Befunde, sein falscher Erzeuger (keine Obergeschosse, 1-cm-Öffnungen) war in Fassung 1 grün, jetzt rot (`h0-falscher-erzeuger-pruefer.txt`); Befunde in Bauzettel 3b.
 
 ## Was sich hölzern anfühlen kann (für den Projektinhaber, Abendliste)
 1. Papierpuppe in Seitenansicht: von hinten (Schultersicht) sieht man ausgestreckte Arme kaum; Schlag und Zielen wirken dann steif. Abhilfe: Vorder-/Rückansicht je Phase (Pb, fal).
@@ -29,18 +35,22 @@
 - **Pb:** gezeichnete Phasen mit fal (höchstens 5 Bilder, Pflicht-Stilprüfung, `mechaniken-plan.md` 4a) für Schlag, Treffer, Schuss; erst nach dem Eindruck des Projektinhabers vom Ablauf sinnvoll.
 - Abendfassung 09.12. (17–20 Uhr): P ist fertig und geprüft und gehört hinein (Sprungpunkt „Test: Kampf“).
 
+- **H0 offen mit Grund:** Prüfung fragt den Erzeuger selbst (Gegenrechnung im Motor mit H1/H1b); Lage des Fensters im Bild unbelegt (WH6, H1b schneidet an der Achse); Sturz in ein Treppenloch prüft die Weltprüfung von H1. Körper über Durchfahrten (z = Höhe der Durchfahrt) brauchen Zugang über den Nachbarkörper (`durchgang`, WH7).
+
 ## Fragen an den Projektinhaber
 1. Fühlt sich der Ablauf (Kette, Konter, Ausweichen, Griff, Zielen) richtig an, oder liegt das Hölzerne an der Animation (motor-bewertung.md 4.2)?
 2. Sollen die fal-Phasen (Pb) zuerst Schlag/Treffer oder Zielen/Schuss zeigen?
+3. (H0) Hoffenster: sollen Hofwände auch Fenster bekommen (heute ohne Raster, darum ohne Soll – WH5)?
 
 ## Sprungpunkte
 - „Test: Kampf“ (Neu zum Testen): Hof 46 m vom Start, drei Gegner; Steuerung steht auf dem Zettel unten.
 - „Test: Auto-Bild – einsteigen“ (F1).
 
 ## Nächstes Paket
-- **H0** (Strang H, `mechaniken-plan.md`), Pb danach oder nach Rückmeldung.
+- **H1 Raum-Erzeuger nahtlos** (`src/k3/innen_gen.js`, Schnittstelle in Bauzettel H0 Abschnitt 2): zuerst Wohnhäuser, Ziel `node test/k3-haeuser-innen.cjs` grün für sie; Zeit je Haus messen; danach Einbau im Umkreis 60 m (Haken `MH-H H1` in welt3.py, Schalter `MH_H=1`) mit Weltprüfung. Pb nach Rückmeldung.
 
 ## Für jeden Lauf
+- H-Prüfung: `node test/k3-haeuser-innen.cjs [--stichprobe N] [--erzeuger m]`; Gegenproben `--gegenprobe` (400 Körper rund 4 min); Soll nach Neubau der Hauptfassung neu ziehen (`node tools/karte3/h0_soll.cjs dist/der-block-spiel-raster-stadt.html`, 2 min).
 - Siehe `kurzstand-m.md` „Für jeden Lauf“. `dist/probe-h.html` ist verfolgt – nach dem Bau `git checkout -- dist/probe-h.html`.
 - Bau der Hauptfassung (rund 45 s): `env MH_H=1 SPIEL=1 SPIEL_KIT=1 SPIEL_BILDER=stadt SPIEL_RASTER=stadt SPIEL_BODEN=stadt GAMEDESIGN=1 AUSBAU_A=1 AUSBAU_B=1 AUSBAU_C=1 AUSBAU_D=1 INNEN=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json <ordner> --aus <datei>`.
 - Welt-Prüfungen brauchen 4–6 Minuten; im Hintergrund mit `nohup` starten (die Umgebung kann neu starten).
