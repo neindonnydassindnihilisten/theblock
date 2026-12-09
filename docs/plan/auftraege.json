@@ -40267,6 +40267,36 @@
     "f6": "Kein Inventar/Telefon/Statistik (U3b/U3c), keine Bilder, keine Namen; Motor, fahren.js, Karte, Routensuche unverändert."
    },
    "pruefer": "Zweiter Prüfer 09.12., 13:4x: 14 Befunde (Bauzettel), behoben; offen: Filter auf der Minikarte nicht eigens gemessen, 3D-Szene für „Ping nicht in der Welt“ nicht gemessen, Linksklick im Kampfgelände (alt, 03.12.)."
+  },
+  {
+   "id": "2026-12-09-1348-h1d",
+   "zeit": "2026-12-09 13:48",
+   "eingetragen": "2026-12-09 13:5x",
+   "wortlaut": "Geplanter Lauf Strang H (strang-lauf.md 6b), Paket H1d „Dinge frei von Türen“ (Meldung 09.12., 13:39: „manchmal sind solche dinge noch komisch platziert. das soll ein container sein, ist aber direkt im eingang drin. Die bankautomaten auch. Ist komisch platziert und teilweise garnicht erkennbar durch das Design des Codes“). Woran fertig: Prüfung D1–D5 grün über alle Dinge, Gegenproben rot, Sprungpunkt „Test: Dinge an der Tür“.",
+   "okay": {
+    "wortlaut": "Okay, H1d vor H2a Rest",
+    "zeit": "2026-12-09 13:43"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "haeuser-innen",
+   "deutung": "Prüfung zuerst (test/k3-dinge-frei.cjs, Daten wie im Spiel: fund-daten.json, geld-orte.json, Öffnungen aus art/karte3/h-innen/soll.json, Körper aus haeuser.json, Fahrbahnen aus karte.json); dann Lage neu aus einer Regel: Tonne, Sperrmüll und Container seitlich der Tür an der Wand, Geldautomat neben der Ladentür der Bank. Nur Daten (fund_daten.py, geld_orte.py) und die Zeichenstelle der Fundsachen; keine Karte, kein Generator, kein Motor. Darstellung der Dinge (Klotz statt Bild) bleibt bei Strang M.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung D1–D5 vor dem Bau, Ausgangswert rot, Gegenproben rot",
+     "status": "offen"
+    },
+    {
+     "nr": 2,
+     "text": "Neue Lage in den Daten, Prüfung D1–D5 grün über alle Dinge",
+     "status": "offen"
+    },
+    {
+     "nr": 3,
+     "text": "Im Spiel: Dinge an der neuen Lage gezeichnet, Handlungen gehen weiter; Sprungpunkt „Test: Dinge an der Tür“; zweiter Prüfer; Kurzstand",
+     "status": "offen"
+    }
+   ]
   }
  ]
 }
