@@ -93,6 +93,7 @@
   function seite_neu(buch, stand, meta = {}, voll_max = REGELN.voll_max) {
     const b = kopie(buch), nr = b.nr + 1; b.nr = nr;
     b.seiten.push({ nr, echt: meta.echt || '', t: stand.t, ort: { x: stand.ort.x, y: stand.ort.y }, bar_pf: meta.bar_pf ?? null, ruf: meta.ruf ?? null, wohnung: meta.wohnung ?? null, entw: !!meta.entw });
+    if (meta.stat && typeof meta.stat === 'object') b.seiten[b.seiten.length - 1].stat = kopie(meta.stat);   // MH-M U3c: Grundstock der Taten (statistik.js) reist in der Seite
     b.staende[nr] = kopie(stand);
     const abgefallen = [], volle = Object.keys(b.staende).map(Number).sort((x, y) => x - y);
     while (volle.length > Math.max(0, voll_max)) { const a = volle.shift(); delete b.staende[a]; abgefallen.push(a); }
@@ -125,9 +126,10 @@
         case 'haupt': return [E('neu', 'Neues Spiel'), E('weiter', 'Weiterspielen', hatVoll, hatVoll ? null : 'kein_spielstand'), E('laden', 'Laden', hatSeite, hatSeite ? null : 'kein_spielstand'),
           E('einst', 'Einstellungen'), E('beenden', 'Beenden')];
         case 'pause': { const k = this._kann() || {}; return [E('weiter', 'Weiterspielen'), E('speichern', 'Speichern', !!k.ok, k.ok ? null : (k.grund || 'nein')), E('laden', 'Laden', hatSeite, hatSeite ? null : 'kein_spielstand'),
-          E('einst', 'Einstellungen'), E('haupt', 'Hauptmenü'), E('beenden', 'Beenden')]; }
+          E('fortschritt', 'Fortschritt') /* MH-M U3c */, E('einst', 'Einstellungen'), E('haupt', 'Hauptmenü'), E('beenden', 'Beenden')]; }
         case 'laden': return b.seiten.slice().reverse().map(s => E('seite:' + s.nr, 'Seite ' + s.nr, !!voll(b, s.nr), voll(b, s.nr) ? null : 'nur_rest'));
         case 'seite': return [E('zurueck', 'Zurück')];
+        case 'fortschritt': return [E('zurueck', 'Zurück')];                       // MH-M U3c: Seite „Fortschritt“ (statistik.js)
         case 'frage': return [E('ja', 'Ja'), E('nein', 'Nein')];
         case 'beendet': return [E('haupt', 'Hauptmenü')];
         case 'warte_taste': return [];
@@ -159,6 +161,7 @@
         if (id === 'weiter') { this.zustand = 'spiel'; this.zurueck_zu = []; return { art: 'weiter' }; }
         if (id === 'speichern') return { art: 'speichern' };
         if (id === 'laden') { this._auf('laden'); return null; }
+        if (id === 'fortschritt') { this._auf('fortschritt'); return null; }   // MH-M U3c
         if (id === 'einst') { this._auf('einst'); return null; }
         if (id === 'haupt' || id === 'beenden') { this.frage_ziel = id; this._auf('frage'); return null; }
       }
@@ -176,6 +179,7 @@
         return this._laden(+id.slice(6));
       }
       if (z === 'seite') return this._seite_zu();
+      if (z === 'fortschritt') { this._ab(); return null; }               // MH-M U3c: Zurück
       if (z === 'beendet' && id === 'haupt') { this.zustand = 'haupt'; this.zurueck_zu = []; return { art: 'hauptmenue' }; }
       if (z === 'einst') return this._waehle_einst(id);
       return null;
@@ -216,7 +220,7 @@
       if (z === 'warte_taste') return this.taste('Escape');
       if (z === 'frage') { this.frage_ziel = null; this._ab(); return null; }
       if (z === 'seite') return this._seite_zu();
-      if (z === 'einst' || z === 'laden') { this._ab(); return null; }
+      if (z === 'einst' || z === 'laden' || z === 'fortschritt') { this._ab(); return null; }   // MH-M U3c: fortschritt
       return null;                                                    // haupt, beendet: Esc tut nichts
     }
   }

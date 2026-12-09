@@ -1,5 +1,5 @@
 MN1 Hauptmenü: neu, weiter, laden, einst, beenden
-MN2 Pause: weiter, speichern, laden, einst, haupt, beenden; Rückfrage bei Hauptmenü und Beenden
+MN2 Pause: weiter, speichern, laden, fortschritt, einst, haupt, beenden; Rückfrage bei Hauptmenü und Beenden
 MN3 Befehle: start, laden, neu_laden, speichern, weiter, beenden, hauptmenue
 MN4 Einstellungen: Auflösung 100/75/50 %, Lautstärke 0–100 % in 10er-Schritten, stumm, Startsicht 0–2
 MN5 Seitenbuch: 7 Speicherungen → 7 Reste, voll 4,5,6,7

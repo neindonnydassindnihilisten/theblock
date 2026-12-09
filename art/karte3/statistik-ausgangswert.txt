@@ -1,0 +1,23 @@
+ST7 Pause ["weiter","speichern","laden","einst","haupt","beenden"]
+ST1 ROT – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/statistik.js'
+Require stack:
+- /home/user/theblock/test/k3-statistik.cjs
+ST2 ROT – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/statistik.js'
+Require stack:
+- /home/user/theblock/test/k3-statistik.cjs
+ST3 ROT – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/statistik.js'
+Require stack:
+- /home/user/theblock/test/k3-statistik.cjs
+ST4 ROT – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/statistik.js'
+Require stack:
+- /home/user/theblock/test/k3-statistik.cjs
+ST5 ROT – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/statistik.js'
+Require stack:
+- /home/user/theblock/test/k3-statistik.cjs
+ST6 ROT – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/statistik.js'
+Require stack:
+- /home/user/theblock/test/k3-statistik.cjs
+ST7 ROT – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/statistik.js'
+Require stack:
+- /home/user/theblock/test/k3-statistik.cjs | Pause: „Fortschritt“ nach „Laden“ fehlt: ["weiter","speichern","laden","einst","haupt","beenden"] | Wahl öffnet die Seite nicht: pause null | Seite: nur Zurück: [{"id":"weiter","t":"Weiterspielen","an":true,"grund":null},{"id":"speichern","t":"Speichern","an":false,"grund":"kein_spielstand"},{"id":"laden","t":"Laden","an":false,"grund":"kein_spielstand"},{"id":"einst","t":"Einstellungen","an":true,"grund":null},{"id":"haupt","t":"Hauptmenü","an":true,"grund":null},{"id":"beenden","t":"Beenden","an":true,"grund":null}] | Esc → Pause (nicht Spiel): spiel {"art":"weiter"} | Seite ohne Grundstock: {"nr":1,"echt":"","t":100,"ort":{"x":1,"y":2},"bar_pf":null,"ruf":null,"wohnung":null,"entw":false}
+ERGEBNIS: 0 von 7 Prüfungen grün

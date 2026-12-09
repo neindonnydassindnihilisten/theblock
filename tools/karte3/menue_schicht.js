@@ -3,7 +3,7 @@
 // der frühe Teil tools/karte3/menue_frueh.js steht vor allen Skripten (Tastenwächter, Ton-Regler, Welt angehalten).
 // Keine eigene Spielregel: Menüs und Befehle kommen aus dem Kern menue.js, ob gespeichert werden darf, sagt spielstand.js (Probe A11, a11.sp); Laden nur in die frische Welt.
 // Aussehen (Papier, Buntstift-Schrift wie spiel_ui.js, abgerissene Kante, Reste am Rand) und alle Texte sind Platzhalter, kippbar (wahlen-m.md W-U1-…).
-// ?menueGegenprobe=<art> verfälscht absichtlich (nur für test/k3-menue-welt.cjs): start, pause, tasten (im frühen Teil), seite, aufl.
+// ?menueGegenprobe=<art> verfälscht absichtlich (nur für test/k3-menue-welt.cjs): start, pause, tasten (im frühen Teil), seite, aufl; U3c: stat_seite (kein Grundstock in der Seite), stat_laden (Basis nach dem Laden nicht gesetzt) – test/k3-statistik-welt.cjs.
 (function () {
   'use strict';
   if (window.__menue) return;
@@ -18,6 +18,10 @@
   const A = typeof window.__ausbauA === 'function' ? window.__ausbauA() : null, Sp = A && A.a11 ? A.a11.sp : null;
   const lies = s => { try { return localStorage.getItem(s); } catch (e) { return null; } };
   let einst = M3.lies_einst(lies(SCHL_E)), buch = M3.lies_buch(lies(SCHL_B)), meldung = '', laedt = false;
+  // MH-M U3c Anfang: Fortschritt (statistik.js) – Welt der Aktionsschicht; Basis der Taten (Zähler der Kerne stehen nicht im Spielstand, Bauzettel bauzettel-statistik-mh.md)
+  const St = window.K3 && window.K3.Statistik3, stT = () => { const f = window.__aktionen, a = f && f(); return a && a.T ? a.T : null; };
+  let statBasis = {};
+  // MH-M U3c Ende
   // frisch wie der Spielstand es sieht (Runde 0 und kein Besitz; zweiter Prüfer U1, Befund 5)
   const frisch = () => (Sp && typeof Sp._frisch === 'function' ? Sp._frisch() : (W.runde || 0) === 0);
   const m = new M3.Menue({ zustand: 'haupt', einst, frisch, buch: () => buch, kann_speichern: () => (Sp ? Sp.kann() : { ok: false, grund: 'kein_spielstand' }) });
@@ -47,7 +51,8 @@
   function neueSeite(stand, o) {
     const bar = stand.teile && stand.teile.geld ? stand.teile.geld.toepfe.find(t => t.id === 'sp:bar') : null;
     const r = M3.seite_neu(buch, stand, { echt: jetzt(), bar_pf: bar ? bar.s + bar.w : null, ruf: stand.teile && stand.teile.aufstieg ? stand.teile.aufstieg.ruf : null,
-      wohnung: (stand.teile && stand.teile.immobilien && stand.teile.immobilien.wohnungen.map(w => w.id).join(', ')) || null, entw: !!(o && o.entwickler) });
+      wohnung: (stand.teile && stand.teile.immobilien && stand.teile.immobilien.wohnungen.map(w => w.id).join(', ')) || null, entw: !!(o && o.entwickler),
+      stat: St && stT() && GEGEN !== 'stat_seite' ? St.grundstock(stT(), statBasis) : undefined });   // MH-M U3c: Grundstock der Taten in die Seite
     if (!buchSchreiben(r.buch)) { if (m.zustand === 'spiel') fuehre(m.zurueck()); else zeichne(); return; }
     m.zeige_seite(r.nr); oeffne();
   }
@@ -70,6 +75,7 @@
 #menueBlatt .e .wert{font-size:15px;color:#4c5c78;align-self:center}#menueBlatt .reiter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 #menueBlatt .reiter .e{font-size:16px;padding:3px 8px}#menueBlatt .reiter .e.an{background:rgba(76,92,120,.18)}
 #menueBlatt .hinweis{margin-top:14px;font-size:13px;color:#6b5f50}
+#menueBlatt .fs h3{margin:12px 0 4px;font-size:19px;border-bottom:1px solid rgba(90,80,60,.35)}#menueBlatt .fs .z{display:flex;justify-content:space-between;font-size:16px;padding:1px 8px}#menueBlatt .fs .z b{font-weight:normal;color:#4c5c78}
 #menueSeite{position:absolute;left:50%;top:50%;transform:translate(-60%,-50%);width:min(380px,60vw);display:none}
 #menueSeite .blatt{position:relative;padding:26px 28px 40px;background:#f3ead6;box-shadow:0 8px 24px rgba(0,0,0,.45);transform:rotate(1.2deg);
  clip-path:polygon(0 0,100% 0,100% 92%,94% 95%,88% 91%,81% 96%,74% 92%,66% 97%,59% 92%,51% 96%,44% 91%,37% 96%,29% 92%,22% 97%,14% 92%,7% 96%,0 93%)}
@@ -84,7 +90,7 @@
   const BL = G.querySelector('#menueBlatt'), SE = G.querySelector('#menueSeite');
   let sel = 0;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const TITEL = { pause: 'Pause', einst: 'Einstellungen', laden: 'Laden', frage: '[Ungespeicherter Fortschritt geht verloren. Sicher?]', beendet: '[Beendet – Fenster schließen]', seite: 'Gespeichert', warte_taste: 'Taste drücken' };
+  const TITEL = { fortschritt: 'Fortschritt', pause: 'Pause', einst: 'Einstellungen', laden: 'Laden', frage: '[Ungespeicherter Fortschritt geht verloren. Sicher?]', beendet: '[Beendet – Fenster schließen]', seite: 'Gespeichert', warte_taste: 'Taste drücken' };
   const GRUND = g => (g === 'nur_rest' ? 'nur noch ein Rest' : g === 'kein_spielstand' ? 'kein Spielstand' : M3.GRUND_T[g] || g);
   function zeichneSeite() {
     const S = buch.seiten, nr = m.zustand === 'seite' ? m.seite_nr : null, s = S.find(q => q.nr === nr) || S[S.length - 1];
@@ -95,6 +101,21 @@
       '<div class="e sel" data-menue="zurueck">Zurück</div>' + (meldung ? '<div>' + esc(meldung) + '</div>' : '');
     const R = SE.querySelector('.reste'), alle = S.filter(q => q.nr !== s.nr); R.classList.toggle('viele', alle.length > 20);   /* alle Reste bleiben (Entscheidung 09.12., 00:36); ab 20 schmaler */
     R.innerHTML = alle.reverse().map(q => '<div class="rest" title="Seite ' + q.nr + '">' + q.nr + ' · ' + esc(q.echt.slice(5)) + '</div>').join('');
+  }
+  // MH-M U3c: Seite „Fortschritt“ – Ruf, Besitz, Sammelsachen, Taten; alles aus statistik.js (keine eigene Zählung)
+  const DING = d => '[' + d + ']', ZG = { ruf: 'Ruf fehlt', vorher: 'erst', vielfalt: 'Arten fehlen' };
+  function fortschritt() {
+    const T = stT(); if (!St || !T) return '<div class="hinweis">[Fortschritt nicht verfügbar]</div>';
+    const b = St.lies(T, statBasis), Z = (t, v) => '<div class="z"><span>' + esc(t) + '</span><b>' + esc(v) + '</b></div>', B = b.besitz, R = b.ruf;
+    let h = '<div class="fs">' + Z('Tage in der Stadt', b.tage);
+    h += '<h3>Ruf</h3>' + (R ? Z('Ruf', R.ruf) + Z('Arten von Taten mit Ruf', R.arten) +
+      (R.geschafft.length ? R.geschafft.map(g => Z('Geschafft ' + DING(g.ding), '×' + g.n)).join('') : Z('Große Dinger geschafft', 0)) +
+      (R.naechstes ? Z('Nächstes ' + DING(R.naechstes.ding) + ' ab Ruf ' + R.naechstes.ab, R.naechstes.ok ? 'möglich' : (ZG[R.naechstes.grund] || R.naechstes.grund) + (R.naechstes.fehlt ? ' ' + R.naechstes.fehlt : R.naechstes.vorher ? ' ' + DING(R.naechstes.vorher) : '')) : '') : Z('Ruf', '–'));
+    h += '<h3>Besitz</h3>' + Z('Bargeld', dm(B.bar_pf)) + Z('Konto', dm(B.konto_pf)) + Z('Verstecke', dm(B.versteck_pf)) + Z('davon schwarz', dm(B.schwarz_pf)) +
+      Z('Wohnungen', B.wohnungen) + Z('Mietshäuser', B.haeuser) + Z('Betriebe', B.betriebe) + Z('Labore', B.labore) + Z('Autos', B.autos);
+    h += '<h3>Sammelsachen</h3>' + Z('Tonträger', b.sammlung.tontraeger + ' von ' + b.sammlung.von);
+    h += '<h3>Taten</h3>' + b.taten.map(x => Z(x.t, x.geld ? dm(x.n) : x.n)).join('');
+    return h + '</div>';
   }
   function zeichne() {
     const z = m.zustand;
@@ -108,6 +129,7 @@
     let h = z === 'haupt' ? '<h1>THE BLOCK</h1><div class="unter">[Untertitel]</div>' : '<h2>' + esc(TITEL[z] || z) + '</h2>';
     if (z === 'einst') { const R = L.filter(x => x.id.startsWith('reiter:')), Rest = L.filter(x => !x.id.startsWith('reiter:')); h += '<div class="reiter">' + R.map(ein).join('') + '</div>' + Rest.map(ein).join(''); }
     else if (z === 'laden') h += L.length ? L.map(x => { const s = buch.seiten.find(q => 'seite:' + q.nr === x.id); return ein(Object.assign({}, x, { t: x.t + ' · ' + (s ? s.echt + ' · ' + spielzeit(s.t) : '') })); }).join('') : '<div class="hinweis">kein Spielstand</div>';
+    else if (z === 'fortschritt') h += fortschritt() + L.map(ein).join('');   // MH-M U3c
     else if (z === 'warte_taste') h += '<div class="hinweis">neue Taste für „' + esc((M3.GRUND.find(g => g.code === m.warte) || {}).t || m.warte) + '“ – Esc bricht ab; Esc und 1–4 sind fest</div>';
     else h += L.map(ein).join('');
     if (meldung) h += '<div class="hinweis">' + esc(meldung) + '</div>';
@@ -128,6 +150,7 @@
     const S = M3.voll(buch, nr); if (!S || !Sp) { meldung = '[Seite ' + nr + ' nicht ladbar]'; m.zustand = 'haupt'; return zeichne(); }
     let r; try { r = Sp.lade(S); } catch (e) { r = { ok: false, grund: e.message }; }
     if (!r.ok) { meldung = '[Laden: ' + GRUND(r.grund) + ']'; m.zustand = 'haupt'; return zeichne(); }
+    { const se = buch.seiten.find(q => q.nr === nr); if (St && stT() && GEGEN !== 'stat_laden') statBasis = St.basis_nach_laden(stT(), se && se.stat); }   // MH-M U3c: Taten zählen weiter
     // die Figur an den Ort des Stands erst, wenn der Motor fertig geladen hat (sonst stellt ihn der Start zurück); bis dahin steht die Welt
     laedt = true;
     const stelle = (n = 0) => { if (window.__fertig && window.__sp) { window.__sp.x = S.ort.x; window.__sp.z = S.ort.y; laedt = false; starte(); } else if (n < 6000 && !window.__fehler) setTimeout(() => stelle(n + 1), 100); else { laedt = false; meldung = '[Laden: Welt nicht fertig geladen]'; m.zustand = 'haupt'; oeffne(); } };
@@ -174,6 +197,6 @@
   else if (GEGEN === 'start') { m.zustand = 'spiel'; starte(); }          // Gegenprobe: ohne Hauptmenü beim Start
   else zeichne();
 
-  window.__menue = () => ({ m, buch: () => buch, einst: () => einst, ton: () => (window.__menueTon ? window.__menueTon.regler() : []), fuehre, zeichne, laedt: () => laedt });
+  window.__menue = () => ({ m, statBasis: () => statBasis, buch: () => buch, einst: () => einst, ton: () => (window.__menueTon ? window.__menueTon.regler() : []), fuehre, zeichne, laedt: () => laedt });
   } catch (x) { los(); window.__menue = () => null; throw x; }
 })();

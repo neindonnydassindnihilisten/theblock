@@ -16,7 +16,7 @@ const versuch = (n, f) => { try { f(); } catch (e) { ok(n, false, 'Ausnahme: ' +
 
 // ---------- Soll (Plan U: mechaniken-plan.md Abschnitt 4; Entscheidung 09.12., 00:19 und 00:36) ----------
 const SOLL_HAUPT = ['neu', 'weiter', 'laden', 'einst', 'beenden'];                       // Neues Spiel, Weiterspielen, Laden, Einstellungen, Beenden
-const SOLL_PAUSE = ['weiter', 'speichern', 'laden', 'einst', 'haupt', 'beenden'];
+const SOLL_PAUSE = ['weiter', 'speichern', 'laden', 'fortschritt', 'einst', 'haupt', 'beenden'];   // U3c: „Fortschritt“ nach „Laden“ (W-U3c-1)
 const SOLL_REITER = ['grafik', 'ton', 'tasten', 'sicht'];
 const VOLL_MAX = 4;                                                                     // Bauzettel Annahme 3 (0,58 MB je Stand, ~5 MB Speicher)
 const ids = L => L.map(e => e.id);

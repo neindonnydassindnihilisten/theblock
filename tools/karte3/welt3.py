@@ -2195,6 +2195,14 @@ if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
         if _q:
             D['orte'].insert(1, dict(n=_n, x=_q['x'], z=_q['z'], blick=_q.get('blick', 0.0), fest=1, neu=1, k='Neu zum Testen', soll=_soll, fehlt=_fehlt))
 # MH-M U3b Ende
+# MH-M U3c Anfang (Strang M, Auftrag 2026-12-09-1519-u3c, Bauzettel docs/plan/bauzettel-statistik-mh.md): Sprungpunkt „Test: Fortschritt – …“ (an der Stelle von „Test: Menü – Speichern als Seite“)
+if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
+    _q = next((o for o in D['orte'] if o['n'] == 'Test: Menü – Speichern als Seite'), None) or (D['orte'][0] if D['orte'] else None)
+    if _q:
+        D['orte'].insert(1, dict(n='Test: Fortschritt – Seite im Pausenmenü', x=_q['x'], z=_q['z'], blick=_q.get('blick', 0.0), fest=1, neu=1, k='Neu zum Testen',
+            soll='Fortschritt im Pausenmenü (Paket U3c; Gegencheck 09.12. „Statistik und Fortschritt (Ruf, Besitz, Sammelsachen, Taten) als Seite im Pausenmenü, für Langzeitmotivation“). Esc → „Fortschritt“: Tage in der Stadt; Ruf (Ruf, Arten von Taten, geschaffte große Dinger, das nächste und was fehlt); Besitz (Bargeld, Konto, Verstecke, davon schwarz, Wohnungen, Mietshäuser, Betriebe, Labore, Autos); Sammelsachen (Tonträger n von 40); Taten (18 Zähler: Überfälle, Beute, Autos geklaut, Schüsse, Festnahmen, Aufträge, Schichten …). Zum Ausprobieren: ein paar Schüsse (Test: Beutel), ein Auto klauen, dann wieder Esc → Fortschritt. Die Taten zählen über Speichern und Laden weiter: hier in der Wohnung speichern (wie „Test: Menü – Speichern als Seite“), Seite laden, Fortschritt ansehen.',
+            fehlt='Aussehen ist Platzhalter (Papierblatt, keine Bilder); keine Erfolge oder Prozentzahl (Design – Frage); Taten aus Seiten vor U3c beginnen bei 0; Kennungen der großen Dinger als [juwelier] usw.'))
+# MH-M U3c Ende
 # SPIELFASSUNG Anfang: Böden, Himmel, Zugänge (Auftrag 2026-12-03-2135-boden-zugaenge, Bauzettel docs/plan/bauzettel-boden-zugaenge.md) – nur mit SPIEL_KIT=1 und
 # SPIEL_BODEN=probe (Flächen und Türbilder bis 120 m um die 6 Probestellen, Regel 18) oder SPIEL_BODEN=stadt. Himmel, Marken und Taste O gelten überall (Bedienung, keine Bauregel).
 _SBo = os.environ.get('SPIEL_BODEN')
@@ -2461,7 +2469,7 @@ if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
     assert html.count('<body>') == 1, 'U1: <body> nicht genau einmal gefunden'
     html = html.replace('<body>', '<body><script>' + open('tools/karte3/menue_frueh.js').read() + '\n</script>')
     _k = html.rindex('</script></body></html>')
-    html = html[:_k] + '</script><script>' + open('src/k3/menue.js').read() + '\n;' + open('tools/karte3/menue_schicht.js').read() + html[_k:]
+    html = html[:_k] + '</script><script>' + open('src/k3/menue.js').read() + '\n;' + open('src/k3/statistik.js').read() + '\n;' + open('tools/karte3/menue_schicht.js').read() + html[_k:]   # MH-M U3c: statistik.js vor der Menü-Schicht
 # MH-M U1 Ende
 # MH-M U2 Anfang: Anzeige-Kern und -Schicht nach allen anderen (liest die Teile der Seite und die Welt der Aktionsschicht)
 if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':

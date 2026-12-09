@@ -40599,6 +40599,39 @@
     "f6": "Keine Statistik (U3c), kein Handy, keine neuen Aufträge, keine Bilder/Namen; Kerne inventar/telefon/schuss/wurf/nahkampf, Motor, fahren.js unverändert."
    },
    "pruefer": "Zweiter Prüfer 09.12., 14:4x: 12 Befunde (Bauzettel), eingearbeitet; offen: Pointer-Lock nicht messbar ohne Grafikkarte, Schließen bei Festnahme nicht im Welttest, A/D/W/S nach Umbelegung im offenen Beutel."
+  },
+  {
+   "id": "2026-12-09-1519-u3c",
+   "zeit": "2026-12-09 15:19",
+   "eingetragen": "2026-12-09 15:20",
+   "wortlaut": "Geplanter Lauf Strang M (strang-lauf.md 6b): Paket U3, Teil c – Statistik- und Fortschrittsseite im Pausenmenü (mechaniken-plan.md, Paket U: „Statistik- und Fortschrittsseite im Pausenmenü (Ruf, Besitz, Sammelsachen, Taten; Gegencheck 09.12.)“; geplant-nicht-im-plan.md Abschnitt 10: „Statistik und Fortschritt (Ruf, Besitz, Sammelsachen, Taten) als Seite im Pausenmenü, für Langzeitmotivation“).",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "menue",
+   "deutung": "Neuer Kern src/k3/statistik.js (ohne Seite, liest nur): vier Abschnitte Ruf (Aufstieg: Ruf, nächstes Ding, geschafft), Besitz (Geld bar/Konto/Verstecke, Wohnungen, Betriebe, Labore, Autos), Sammelsachen (Tonträger n von 40) und Taten (Zähler der Kerne, über Speichern und Laden fortgeschrieben: Grundstock im Spielstand). Menü-Kern: Eintrag „Fortschritt“ in der Pause, eigene Ansicht; Menü-Schicht zeichnet sie und schreibt den Grundstock in jede gespeicherte Seite.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst: Node-Prüfung des Statistik-Kerns (Ausgangswert ohne Kern) mit Gegenproben; Welttest der Seite mit Ausgangswert auf der Hauptfassung vor U3c",
+     "status": "offen",
+     "pruefung": []
+    },
+    {
+     "nr": 2,
+     "text": "Kern src/k3/statistik.js, Eintrag „Fortschritt“ im Pausenmenü (MH_M=1): Ruf, Besitz, Sammelsachen, Taten aus den Kernen, Taten über Speichern/Laden fortgeschrieben; Node- und Welttest grün, Ladetest grün, Sprungpunkt „Test: Fortschritt – …“",
+     "status": "offen",
+     "pruefung": []
+    },
+    {
+     "nr": 3,
+     "text": "Zweiter Prüfer, Befunde behoben",
+     "status": "offen",
+     "pruefung": []
+    }
+   ]
   }
  ]
 }
