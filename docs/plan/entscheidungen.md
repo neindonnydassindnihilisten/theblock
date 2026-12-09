@@ -1965,3 +1965,24 @@ Offen waren `erfahrungen.md` 9, 14, 15, 16, 17, 18 (3, 6, 7, 8, 10, 11, 12 hatte
 - Wortlaut: „Klar, wir haben keine Begrenzungen, da es uns ja um ein PC spiel geht. Für mich ist grundsätzlich nichts in Stein gemeiselt, vor allem wenn es Möglichkeiten gibt für mehr Qualität zu sorgen.“
 - **Grundsatz:** Keine Festlegung ist in Stein gemeißelt, wenn ein anderer Weg mehr Qualität bringt. Solche Änderungen werden vorgeschlagen und begründet; entschieden wird weiter mit dem Projektinhaber.
 - **Spieldatei:** darf „HTML plus Bildordner“ oder mehrere Dateien sein (ersetzt „eine HTML-Datei je Bau“ aus CLAUDE.md 1, sobald es gebraucht wird; CLAUDE.md wird beim nächsten Bau mit Okay nachgezogen). Lieferung an den Projektinhaber dann als Ordner (bisher „keine ZIP, nur die Spieldatei“ – wie geliefert wird, bei der ersten solchen Fassung fragen).
+
+## 09.12.2026, 01:18 – Autos aus allen Richtungen; Fehler Auto-Bild beim Einsteigen
+- Wortlaut: „Werden unterschiedliche Autos usw. auch gebaut? Und dass sie auch richtig aussehen, aus allen perspektiven? Grade verschwinden die gezeichneten Autotexturen wenn man sich in ein auto setzt“
+- Paket **M18 Fahrzeugvielfalt** nach M17 (erfundene Ost-/West-Modelle, alle Ansichten, Dienstwagen für M17).
+- Fehler: Ursache bis zur Zeile in `mechaniken-plan.md` Abschnitt 6; Behebung wartet auf Okay.
+- 01:19: „Wir brauchen so viele Autos wie möglich. in den 90ern gabs die coolsten Autos aus allen Generationen“ → `fahrzeugliste.md` (10 Gruppen, rund 50 Modelle, erfunden); Bildbudget als Frage.
+- 01:19: Fehler Auto-Bild „Ja, jetzt beheben“ → Paket F1 im nächsten Lauf vor dem Kampf-Prototyp (Okay für die Behebung nach Abschnitt 6 des Plans).
+- 01:21: Autos „Erst 20 Bilder“ → Gruppen A Ost klein, B Ost groß, C West klein, H Dienste; Rest nach Blick des Projektinhabers.
+
+## 09.12.2026, 01:22 – Pflicht-Stilprüfung für jedes Bild
+- Wortlaut: „Du hast auch Zugriff auf den Hauptordner und auf die fal bilder. Vielleicht gibts da auch schon passendes“ (01:22) und „Prüfe aber unbedingt den Artstyle, in Vergangenheit hast du beim überprüfen den Style nicht gecheckt“.
+- Feste Regel (`mechaniken-plan.md` 4a, `strang-lauf.md` 8): jedes Bild vor der Verwendung Seite an Seite gegen `art/stil/final/` durch einen zweiten Prüfer; nicht Passendes verwerfen oder überarbeiten; Ergebnis in die Abendliste.
+- Vorhandene Autobilder geprüft (`fahrzeugliste.md`): fpcar-Blätter verworfen (Stil), Trabant/Benz/Barkas-Proben verworfen (echte Modelle); ost/west/liefer bleiben.
+
+## 09.12.2026, 01:25 – Autos und alles so authentisch wie möglich
+- Wortlaut: „Es sollten so nah wie möglich an echte Modelle angelehnt sein. Alles soll so authentisch und immersiv wie möglich gestaltet sein.“
+- Formen nah an echten Vorbildern der Zeit, ohne echte Markennamen, Logos und Schriftzüge, eigene Spielnamen ins Namens-Sheet (wie im Genre üblich; bestätigt die Regel „nach echten Modellen der Zeit, ohne Logos“ aus `weltaufbau.md` 1). `fahrzeugliste.md` mit Vorbildern; Proben Trabant, Benz, Barkas nach Entfernen der Embleme wieder brauchbar. Stilprüfung gilt weiter.
+
+## 09.12.2026, 01:30 – Zwei Läufe gleichzeitig, bis Samstag
+- Wortlaut: „Es können ruhig zwei gleichzeitig bauen bis morgen. Wir müssen bis Samstag Abend das Limit verbrauchen.“
+- M und H bauen gleichzeitig mit eigener Sperre (`auto-lauf-m.json`, `auto-lauf-h.json`), Regeln gegen Überschreiben in `strang-lauf.md` 3b; Ende Samstag 12.12.2026, 23:00 (Berlin). Geplante Aufgaben neu angelegt.
