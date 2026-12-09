@@ -40469,22 +40469,136 @@
     {
      "nr": 1,
      "text": "Prüfung zuerst: Node-Prüfung des Beutel-Kerns (Ausgangswert ohne Kern) mit Gegenproben; Welttest Beutel und Telefon mit Ausgangswert auf der Hauptfassung vor U3b",
-     "status": "offen",
-     "pruefung": []
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/beutel-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 0 von"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/beutel-gegenproben.txt",
+       "enthaelt": [
+        "GEGENPROBEN: 27 von 27 wie erwartet"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/beutel-welt-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 0 von 8"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/beutel-welt-gegenproben.txt",
+       "enthaelt": [
+        "WELT-GEGENPROBEN: 5 von 5 wie erwartet"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
      "text": "Kern src/k3/beutel.js und Schicht in der Hauptfassung (MH_M=1): vier Reiter, Klick rüstet aus (über die Aktionsschicht), Hörer mit Angebot und Auftrag, Ziel auf Karte; Node- und Welttest grün, Ladetest grün, Sprungpunkt „Test: Beutel – …“ und „Test: Telefon – …“",
-     "status": "offen",
-     "pruefung": []
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/beutel-lauf.txt",
+       "enthaelt": [
+        "ERGEBNIS: 8 von 8 Prüfungen grün"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/beutel-welt.txt",
+       "enthaelt": [
+        "ERGEBNIS: 8 von 8 Prüfungen grün",
+        "EXIT 0"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/beutel-ladetest.txt",
+       "enthaelt": [
+        "LADETEST: ok"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/karte3/welt3.py",
+       "enthaelt": [
+        "Test: Beutel – Waffen und Ausrüstung",
+        "Test: Telefon – klingelnde Zelle"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
      "text": "Zweiter Prüfer, Befunde behoben",
-     "status": "offen",
-     "pruefung": []
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-beutel-mh.md",
+       "enthaelt": [
+        "## Zweiter Prüfer (09.12., 14:4x): 12 Befunde"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/lehren-m.md",
+       "enthaelt": [
+        "LM32"
+       ]
+      }
+     ]
     }
-   ]
+   ],
+   "gelesen": {
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "Telefon/Telefonzelle, Inventar, Meldungen, Aktionsanzeige der Aktionsschicht; ersetzt das Entwickler-Fenster als Bedienung",
+     "regel": "Beutel und Hörer sind ohne Entwickler-Fenster erreichbar (Taste Tab, E an der Zelle); ausgeführt wird über die Aktionsschicht."
+    },
+    "docs/plan/geplant-nicht-im-plan.md": {
+     "zitat": "| Story-Kampagne mit Telefon-Aufträgen in Phasen | I, `ideen.md` | Story ist Design: Frage |",
+     "regel": "Keine neuen Aufträge oder Story; nur die vorhandenen Telefon-Aufträge (telefon.js) anzeigen, Texte als [Platzhalter]."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "- **Beutel** in Reitern (Waffen, Währung, Sammlung, Stand), Klick rüstet aus.",
+     "regel": "Genau vier Reiter in dieser Reihenfolge; Klick auf eine Waffe nimmt sie in die Hand (BT1, BU2)."
+    },
+    "docs/plan/bauzettel-spielstand-ab.md": {
+     "zitat": "Gespeichert wird wenig: Stadt-Zahlen je Ort, Erinnerung je Viertel, benannte Personen, Besitz.",
+     "regel": "Der Beutel speichert nichts Eigenes; Besitz steht in den Kernen (Inventar, Schuss, Wurf), die der Spielstand schon kennt."
+    },
+    "docs/plan/mehrspieler.md": {
+     "zitat": "**Simulation und Darstellung trennen.** Die Simulation bekommt Befehle und liefert Zustand.",
+     "regel": "Kern beutel.js ohne Seite, ohne Rechneruhr und Zufall; Bedienung als Automat mit Zustand als JSON (BT5, BT7)."
+    },
+    "docs/plan/strang-lauf.md": {
+     "zitat": "Neue Kerne in eigenen Dateien; eine gemeinsame Datei (`welt3.py`, `spiel.js`, `haeuser_probe.py`) nur in kleinen, markierten Abschnitten",
+     "regel": "beutel.js und beutel_schicht.js eigene Dateien; welt3.py, menue_frueh.js, menue.js nur mit MH-M U3b markiert."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "12 Befunde des zweiten Prüfers im Bauzettel, behoben oder als offen vermerkt."
+    }
+   },
+   "vorab": {
+    "f1": "Kerne der Welt T (gesamt.js + gesamt_c.js auf D der Hauptfassung 8601a731c223): Q.inventar.waffen (Besitz Nah/Schuss), Sw.munition, Wf.stueck, G.stand('sp:bar'), I.getragen/tasche/auf, Wa.tasche (9 Sorten), Fd.tasche/sammlung (ton_nr 40), Kk.beutel, Tf.angebot/auftrag (7 klingelnde Zellen um 11 Uhr).",
+    "f2": "Annahmen im Bauzettel, je an den Daten geprüft; Annahme 6 (Taste J) beim Einbau widerlegt → Tab (LM30).",
+    "f3": "Bisher kein Inventar und kein Hörer in der Spielfassung (nur Entwickler-Knöpfe inventar_probe.js, Menü L). Neu: Kern sagt, was zu sehen ist und was ein Klick tut; ausgeführt über die Aktionsschicht.",
+    "f4": "test/k3-beutel.cjs (Ausgangswert ohne Kern 0/8) und test/k3-beutel-welt.cjs (Ausgangswert auf 8601a731c223 0/8) vor dem Kern; Gegenproben 27 und 5.",
+    "f5": "Bild art/karte3/beutel-welt.jpg (Beutel offen nach dem Sprung); Projektinhaber an „Test: Beutel – …“ und „Test: Telefon – …“ in der Abendfassung.",
+    "f6": "Keine Statistik (U3c), kein Handy, keine neuen Aufträge, keine Bilder/Namen; Kerne inventar/telefon/schuss/wurf/nahkampf, Motor, fahren.js unverändert."
+   },
+   "pruefer": "Zweiter Prüfer 09.12., 14:4x: 12 Befunde (Bauzettel), eingearbeitet; offen: Pointer-Lock nicht messbar ohne Grafikkarte, Schließen bei Festnahme nicht im Welttest, A/D/W/S nach Umbelegung im offenen Beutel."
   }
  ]
 }
