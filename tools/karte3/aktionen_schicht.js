@@ -35,8 +35,7 @@
 
   // ---------- Varianten für Handlungen mit Argument (Auswahl aus den Daten der Kerne; Beträge wie die Probe-Knöpfe) ----------
   const dm = pf => (pf / 100).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' DM';
-  // Beträge wie die Probe-Knöpfe (zweiter Prüfer M1c, Befund 2): abheben 50/100/500 DM (geld_probe.js), Einzahlen/Versteck „alles“ (Bargeld bzw. Inhalt), Fach 100 DM und „leeren“
-  // (immobilien-Probe), Betrieb einlegen 1 000 DM (betriebe_probe.js)
+  // Feste Beträge wie die Probe-Knöpfe (zweiter Prüfer M1c, Befund 2) nur noch für Waschen 1 000 DM (betriebe_probe.js) und Bestechen; die sechs Geld-Handlungen haben seit U1b die Betragszeile (unten, BETRAG)
   const B = (...dm_) => dm_.map(d => ({ t: d + ' DM', arg: d * 100 }));
   const barAlles = () => { const s = T.G && T.G.stand('sp:bar'); return s ? s.s + s.w : 0; };
   const topfAlles = id => { try { const s = T.G.stand(id); return s ? s.s + s.w : 0; } catch (e) { return 0; } };
@@ -49,13 +48,7 @@
     taxi_ziel: () => (T.TX ? T.TX.ziele().map(z => ({ t: '[' + z.name + ']', arg: z.id })) : []),
     bus_vorspulen: () => (T.MB ? T.MB.ziele().map(z => ({ t: 'bis ' + z, arg: z })) : []),
     tram_vorspulen: () => (T.MT ? T.MT.ziele().map(z => ({ t: 'bis ' + z, arg: z })) : []),
-    abheben: () => B(50, 100, 500),
-    einzahlen: () => [{ t: 'alles (' + dm(barAlles()) + ')', arg: barAlles() }],
-    ins_versteck: () => [{ t: 'alles', arg: null }], aus_versteck: () => [{ t: 'alles', arg: null }],   // geld.js: Betrag null = alles
-    // (U1b: die sechs Geld-Handlungen werden unten durch das Betragsmenü ersetzt – BETRAG)
     waschen: () => B(1000),
-    fach_einlegen: () => B(100),
-    fach_heraus: () => { const w = ziel('fach_heraus'); return w != null && T.Im ? [{ t: 'leeren', arg: topfAlles(T.Im.fach(w)) }] : []; },
     bestechen: () => [20, 50, 100].map(d => ({ t: d + ' DM', arg: d })),          // in DM wie npc2.bestechen (Probe-Knöpfe 20/50/100)
     hehler_kaufen: () => sorten().map(s => ({ t: '10 × [' + s + ']', arg: { sorte: s, n: 10 } })),
     ticken: () => sorten().map(s => ({ t: '[' + s + ']', arg: s })),
@@ -76,28 +69,30 @@
     holen: () => { const H = T.I && T.I.ablage_hier(); return H ? T.I.lager(H.id).map(x => ({ t: '[' + x.d + ']', arg: x.d })) : []; },
   };
   // MH-M U1b Anfang (Strang M, Auftrag 2026-12-09-1019-u1b, Bauzettel docs/plan/bauzettel-betrag-mh.md; Wunsch 09.12., 09:41: „simples Menü zum anpassen wäre gut“)
-  // Die sechs Geld-Handlungen haben statt fester Beträge EINE Variante „Betrag wählen …“ mit Grenzen; das Menü L (spiel.js, MH-M U1b) zeigt dazu die Betragszeile.
+  // Die sechs Geld-Handlungen haben statt fester Beträge EINE Variante „Betrag wählen …“ mit Grenzen; die Betragszeile zeichnet betrag_schicht.js im Menü L.
   // Höchstwert und Start sind nur Hilfe aus den Töpfen und Regeln der Kerne; ob es geht, sagt weiter der Kern (Grund in eckigen Klammern). Alles in Pfennig.
   const GB = new URLSearchParams(location.search).get('betragGegenprobe') || '';
-  const G_ = () => T.G;
   const ganz = (b, q) => Math.floor(Math.max(0, b) / q) * q;
   const BETRAG = {
-    abheben: z => { const G = G_(), A = G.automaten.get(z), K = G.stand('sp:konto'), q = G.R.stueckelung * 100, heute = G.abgehoben.tag === G.welt.uhr.tag ? G.abgehoben.pf : 0;
-      let b = ganz(Math.min(G.R.tag_grenze * 100 - heute, K.s), q); while (A && b > 0 && b + G.gebuehr(A, b) > K.s) b -= q;   // Gebühr am fremden Automaten (Kern) mitgedacht
-      return { schritt: q, max: b, start: 10000 }; },
-    einzahlen: () => { const B_ = G_().stand('sp:bar'); return { schritt: 1000, max: B_.s, start: B_.s }; },          // der Schalter nimmt nur sauberes Bargeld (geld.js)
-    ins_versteck: () => { const B_ = G_().stand('sp:bar'); return { schritt: 1000, max: B_.s + B_.w, start: B_.s + B_.w }; },
-    aus_versteck: z => { const V = G_().stand('sp:versteck:' + z); const m = V ? V.s + V.w : 0; return { schritt: 1000, max: m, start: m }; },
-    fach_einlegen: () => { const B_ = G_().stand('sp:bar'); return { schritt: 1000, max: B_.s + B_.w, start: 10000 }; },
-    fach_heraus: z => { const m = T.Im ? topfAlles(T.Im.fach(z)) : 0; return { schritt: 1000, max: m, start: m }; },
+    abheben: z => { const G = T.G, A = G.automaten.get(z), K = G.stand('sp:konto'), q = G.R.stueckelung * 100, heute = G.abgehoben.tag === G.welt.uhr.tag ? G.abgehoben.pf : 0;
+      let b = ganz(Math.min(G.R.tag_grenze * 100 - heute, K.s), q); while (GB !== 'gebuehr' && A && b > 0 && b + G.gebuehr(A, b) > K.s) b -= q;   // Gebühr am fremden Automaten (Kern) mitgedacht
+      return { schritt: q, max: b, start: 10000, hinweis: A && !A.eigene ? 'fremde Bank: Gebühr vom Konto' : '', gebuehr: pf => (A ? G.gebuehr(A, pf) : 0) }; },
+    einzahlen: () => { const B_ = T.G.stand('sp:bar'), m = GB === 'sauber' ? B_.s + B_.w : B_.s; return { schritt: 1000, max: m, start: m, hinweis: 'nur sauberes Bargeld' }; },   // der Schalter nimmt nur sauberes (geld.js)
+    ins_versteck: () => { const B_ = T.G.stand('sp:bar'); return { schritt: 1000, max: B_.s + B_.w, start: B_.s + B_.w, hinweis: 'Schwarzgeld zuerst' }; },
+    aus_versteck: z => { const V = T.G.stand(GB === 'aus' ? 'sp:bar' : 'sp:versteck:' + z), m = V ? V.s + V.w : 0; return { schritt: 1000, max: m, start: m, hinweis: 'Schwarzgeld zuerst' }; },
+    fach_einlegen: () => { const B_ = T.G.stand('sp:bar'); return { schritt: 1000, max: B_.s + B_.w, start: 10000, hinweis: 'Schwarzgeld zuerst' }; },
+    fach_heraus: z => { const m = T.Im ? topfAlles(T.Im.fach(z)) : 0; return { schritt: 1000, max: m, start: m, hinweis: 'Schwarzgeld zuerst' }; },
   };
-  // Grenzen: kleinster Betrag = Schritt (bei weniger Geld das, was da ist); ohne Geld bleibt der Schritt stehen – dann nennt der Kern den Grund
-  function grenzenVon(h, z) { const g = BETRAG[h](z), min = g.max > 0 ? Math.min(g.schritt, g.max) : g.schritt, max = Math.max(min, g.max);
+  // Grenzen: kleinster Betrag = Schritt (bei weniger Geld das, was da ist). Ist nichts möglich (Höchstwert 0), steht der kleinste Schritt da, „nichts möglich“ –
+  // Enter fragt den Kern trotzdem, damit er den Grund nennt (Tagesgrenze, ungedeckt, Fach leer …)
+  function grenzenVon(h, z) { const g = BETRAG[h](z), leer = !(g.max > 0) && GB !== 'grund', min = g.max > 0 ? Math.min(g.schritt, g.max) : (leer ? g.schritt : 0), max = leer ? min : Math.max(min, g.max);
     const start = GB === 'start' ? 5000 : Math.min(max, Math.max(min, g.start));
-    return { schritt: GB === 'schritt' ? 100 : g.schritt, gross: 10000, min, max: GB === 'grenze' ? 1e9 : max, start, hoechst: g.max }; }
+    return { schritt: GB === 'schritt' ? 100 : g.schritt, gross: 10000, min, max: GB === 'grenze' ? 1e9 : max, start, hoechst: Math.max(0, g.max), leer, hinweis: g.hinweis || '', gebuehr: g.gebuehr || null }; }
+  const FEST = { abheben: () => B(50, 100, 500), einzahlen: () => [{ t: 'alles', arg: barAlles() }], ins_versteck: () => [{ t: 'alles', arg: null }], aus_versteck: () => [{ t: 'alles', arg: null }],
+    fach_einlegen: () => B(100), fach_heraus: () => [{ t: 'leeren', arg: 0 }] };   // nur für die Gegenprobe „fest“ (der Stand vor U1b)
   for (const h of Object.keys(BETRAG)) {
-    if (GB === 'fest') continue;
-    if (GB === 'versteck' && h === 'ins_versteck') { VAR[h] = () => null; continue; }
+    if (GB === 'fest') { VAR[h] = FEST[h]; continue; }
+    if (GB === 'versteck' && h === 'ins_versteck') continue;
     VAR[h] = () => { const z = ziel(h); if (z == null || !T.G) return []; const gz = () => grenzenVon(h, z), g = gz();
       return [{ t: 'Betrag wählen …', arg: g.start, betrag: { h, ziel: z, grenzen: gz } }]; };
   }
@@ -141,7 +136,7 @@
     const E = [];
     for (const q of alle()) {
       const V = varianten(q.h), g = gruppe(q), z = q.wo === 'person' ? null : q.ziel;   // am Ort, den das Menü zeigt (F82); Person: die nächste (Kern)
-      if (V) { for (const v of V) { if (v.betrag) { E.push({ t: q.text + ' – ' + v.t, gruppe: g, ziel: z, wo: q.wo, betrag: { titel: q.text, grenzen: v.betrag.grenzen, tue: pf => tue(q.h, { t: dm(pf), arg: pf }, GB === 'grund' ? -1 : z) } }); continue; }   /* MH-M U1b: Betragszeile im Menü L */
+      if (V) { for (const v of V) { if (v.betrag) { E.push({ t: q.text + ' – ' + v.t, gruppe: g, ziel: z, wo: q.wo, betrag: { titel: q.text, grenzen: v.betrag.grenzen, tue: pf => tue(q.h, { t: dm(pf), arg: pf }, z) } }); continue; }   /* MH-M U1b: Betragszeile im Menü L */
         E.push({ t: q.text + ' – ' + v.t, tue: () => { tue(q.h, v, z); }, gruppe: g, ziel: z, wo: q.wo }); } }
       else E.push({ t: q.text, tue: () => { tue(q.h, null, z); }, gruppe: g, ziel: z, wo: q.wo });
     }

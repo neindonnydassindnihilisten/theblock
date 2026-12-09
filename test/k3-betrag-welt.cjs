@@ -9,16 +9,18 @@
 //  BW5 Einzahlen: Start = sauberes Bargeld; S → −10 DM; Enter → Konto + genau der Betrag. Danach abheben bis zur Tagesgrenze (Q), dann noch einmal: der Kern lehnt ab, Meldung nennt [tagesgrenze], keine Buchung
 //  BW6 alle sechs Geld-Handlungen (abheben, einzahlen, ins_versteck, aus_versteck, fach_einlegen, fach_heraus): wo angeboten genau eine Variante mit Betrag (Grenzen schlüssig);
 //      am Versteck: ins Versteck über die Betragszeile (A → −100 DM) bucht genau den gezeigten Betrag. Nicht angebotene Fälle werden sichtbar gezählt (LM8)
-//  BW7 Maus: Klick auf den Eintrag öffnet die Betragszeile, Klick „+100 DM“ erhöht, Klick „Ausführen“ bucht
+//  BW7 Maus: Klick auf den Eintrag öffnet die Betragszeile, Klick „+100 DM“ erhöht, Klick „Ausführen“ bucht; mousedown im Menü erreicht keinen Horcher am Fenster (Kampfprobe, LM17)
+//  BW8 fremder Automat, Konto knapp (14,00 DM): höchstens 10 DM (4 DM Gebühr, aus geld.js R gerechnet), Gebühr sichtbar, Enter → Bargeld +10, Konto −14; Konto 13,00: „nichts möglich“, Q bleibt, Enter → Kern lehnt ab [ungedeckt]
+// Fassung 2 (nach dem zweiten Prüfer, 09.12.): Seite mit ?menue=1 (Hauptmenü und Pause an, Start mit Enter) – BW4 misst die Pause wirklich; Schwarzgeld beim Einzahlen; aus dem Versteck; Pfeile, Rücktaste; L führt nicht aus.
 // --gegenprobe=<art> öffnet die Seite mit ?betragGegenprobe=<art>; Rückgabewert 0, wenn die erwartete Prüfung rot wird.
 'use strict';
 const path = require('path'), fs = require('fs');
 const { chromium } = require('playwright');
 const ARGV = process.argv.slice(2), datei = ARGV.find(a => !a.startsWith('--'));
 const GEGEN = (ARGV.find(a => a.startsWith('--gegenprobe=')) || '').split('=')[1] || '';
-const ERWARTET = { fest: 'BW1', start: 'BW2', schritt: 'BW2', buchung: 'BW2', grenze: 'BW3', esc: 'BW4', grund: 'BW5', versteck: 'BW6', maus: 'BW7' };
+const ERWARTET = { fest: 'BW1', start: 'BW2', schritt: 'BW2', buchung: 'BW2', grenze: 'BW3', esc: 'BW4', grund: 'BW5', sauber: 'BW5', versteck: 'BW6', aus: 'BW6', maus: 'BW7', mausfang: 'BW7', gebuehr: 'BW8' };
 if (!datei) { console.log('Aufruf: node k3-betrag-welt.cjs <datei> [--gegenprobe=<art>]'); process.exit(2); }
-const PRUEF = ['BW0', 'BW1', 'BW2', 'BW3', 'BW4', 'BW5', 'BW6', 'BW7'];
+const PRUEF = ['BW0', 'BW1', 'BW2', 'BW3', 'BW4', 'BW5', 'BW6', 'BW7', 'BW8'];
 const E = {}, beleg = [];
 const ok = (n, b, t) => { E[n] = E[n] || []; if (!b) E[n].push(t); };
 const log = t => { beleg.push(t); console.log(t); };
@@ -40,9 +42,15 @@ const GELD_H = ['abheben', 'einzahlen', 'ins_versteck', 'aus_versteck', 'fach_ei
   const p = await br.newPage({ viewport: { width: 1280, height: 720 } }), seite = [];
   p.on('pageerror', e => seite.push(String(e).slice(0, 200)));
   log('=== Welttest Betragsmenü (test/k3-betrag-welt.cjs) · ' + path.basename(datei) + ' · ' + new Date().toISOString() + (GEGEN ? ' · Gegenprobe ' + GEGEN : '') + ' ===');
-  await p.goto('file://' + path.resolve(datei) + '?uhr=11' + (GEGEN ? '&betragGegenprobe=' + GEGEN : ''));
+  await p.goto('file://' + path.resolve(datei) + '?uhr=11&menue=1' + (GEGEN ? '&betragGegenprobe=' + GEGEN : ''));
   await p.waitForFunction('window.__fertig||window.__fehler', null, { timeout: 300000 });
   await p.waitForTimeout(3000);
+  // Hauptmenü (U1): Enter = Neues Spiel; danach muss die Pause-Schicht an sein, sonst misst BW4 nichts (zweiter Prüfer, Befund 7)
+  const hm = await p.evaluate(() => { const M = window.__menue && window.__menue(); return M ? M.m.zustand : null; });
+  await p.keyboard.press('Enter'); await p.waitForTimeout(800);
+  const hm2 = await p.evaluate(() => { const M = window.__menue && window.__menue(); return M ? M.m.zustand : null; });
+  log('Hauptmenü: ' + hm + ' → ' + hm2);
+  ok('BW0', hm === 'haupt' && hm2 === 'spiel', 'Hauptmenü/Pause-Schicht nicht an (' + hm + ' → ' + hm2 + ') – BW4 könnte die Pause nicht messen');
   // ---------- BW0 ----------
   const da = await p.evaluate(() => typeof window.__aktionen === 'function' && !!window.__aktionen() && typeof window.__geld === 'function');
   ok('BW0', !seite.length, 'Seitenfehler: ' + seite.join(' | '));
@@ -89,9 +97,11 @@ const GELD_H = ['abheben', 'einzahlen', 'ins_versteck', 'aus_versteck', 'fach_ei
   ok('BW2', gew && m.betrag, 'Betragszeile öffnet nicht (gewählt ' + gew + ')');
   if (m.betrag) {
     ok('BW2', m.betrag.pf === 10000 && m.betrag.text.includes('100,00 DM'), 'Start nicht 100 DM: ' + JSON.stringify(m.betrag));
-    await taste('w', 2); await taste('d'); await taste('s'); m = await menue();
-    log('BW2 nach W, W, D, S: ' + JSON.stringify(m.betrag));
-    ok('BW2', m.betrag && m.betrag.pf === 21000 && m.betrag.text.includes('210,00 DM'), 'nach W, W, D, S nicht 210 DM: ' + JSON.stringify(m.betrag));
+    await taste('w'); await taste('ArrowUp'); await taste('ArrowRight'); await taste('s'); await taste('d'); await taste('ArrowLeft'); m = await menue();
+    log('BW2 nach W, ↑, →, S, D, ←: ' + JSON.stringify(m.betrag));
+    ok('BW2', m.betrag && m.betrag.pf === 21000 && m.betrag.text.includes('210,00 DM'), 'nach W, ↑, →, S, D, ← nicht 210 DM: ' + JSON.stringify(m.betrag));
+    await taste('l'); m = await menue(); const sL = await stand();
+    ok('BW2', m.betrag && sL.bs === s0.bs && sL.ks === s0.ks, 'L führt in der Betragszeile aus (nur Enter soll ausführen; Befund 5)');
     await taste('Enter'); await p.waitForTimeout(300); const s1 = await stand(); m = await menue();
     log('BW2 Buchung: Bargeld ' + (s1.bs + s1.bw - s0.bs - s0.bw) + ' Pf, Konto ' + (s1.ks - s0.ks) + ' Pf, Meldung „' + m.meld + '“');
     ok('BW2', s1.bs + s1.bw - s0.bs - s0.bw === 21000 && s0.ks - s1.ks === 21000, 'Buchung nicht 210 DM: bar ' + (s1.bs + s1.bw - s0.bs - s0.bw) + ', Konto ' + (s1.ks - s0.ks));
@@ -108,20 +118,25 @@ const GELD_H = ['abheben', 'einzahlen', 'ins_versteck', 'aus_versteck', 'fach_ei
     ok('BW3', m.betrag && m.betrag.pf === soll, 'höchstens nicht ' + soll + ': ' + JSON.stringify(m.betrag));
     await taste('d'); await taste('w'); m = await menue();
     ok('BW3', m.betrag && m.betrag.pf === soll, 'über höchstens hinaus: ' + JSON.stringify(m.betrag));
-    await taste('Escape'); m = await menue(); let s1 = await stand();
-    ok('BW4', m.offen && !m.betrag && m.eintraege.length > 0, 'Esc führt nicht zur Liste zurück: ' + JSON.stringify({ offen: m.offen, betrag: m.betrag, n: m.eintraege.length }));
+    await taste('Backspace'); m = await menue(); let s1 = await stand();
+    ok('BW4', m.offen && !m.betrag && m.eintraege.length > 0, 'Rücktaste führt nicht zur Liste zurück: ' + JSON.stringify({ offen: m.offen, betrag: m.betrag, n: m.eintraege.length }));
     ok('BW4', !m.pause, 'Esc in der Betragszeile hält das Spiel an');
     ok('BW4', s1.bs === s0.bs && s1.bw === s0.bw && s1.ks === s0.ks, 'Esc hat gebucht');
+    // noch einmal hinein, dann Esc: zurück zur Liste, keine Pause
+    if (await waehle('abheben')) { await taste('Escape'); m = await menue(); ok('BW4', m.offen && !m.betrag && !m.pause, 'Esc in der Betragszeile: ' + JSON.stringify({ offen: m.offen, betrag: !!m.betrag, pause: m.pause })); }
+    else ok('BW4', false, 'zweites Mal nicht wählbar');
     await taste('Escape'); m = await menue();
-    ok('BW4', !m.offen && !m.pause, 'zweites Esc: Menü ' + (m.offen ? 'offen' : 'zu') + ', Pause ' + m.pause);
+    ok('BW4', !m.offen && !m.pause, 'Esc in der Liste: Menü ' + (m.offen ? 'offen' : 'zu') + ', Pause ' + m.pause);
   } else { ok('BW3', false, 'Eintrag nicht wählbar'); ok('BW4', false, 'Eintrag nicht wählbar'); }
 
   // ---------- BW7 Maus ----------
-  s0 = await stand(); await taste('l');
+  s0 = await stand(); await p.evaluate(() => { window.__mdFremd = 0; addEventListener('mousedown', () => { window.__mdFremd++; }, true); }); await taste('l');
   { const t = await kText('abheben'); const loc = p.locator('#spielMenue .e', { hasText: t + ' – ' }).first();
     let klick = false, fehler = ''; try { await mausKlick(loc); klick = true; } catch (e) { fehler = String(e.message).split('\n').slice(0, 6).join(' / '); }
     log('BW7 Klick auf den Eintrag: ' + (klick ? 'ok' : 'nicht möglich – ' + fehler.slice(0, 500)));
     m = await menue(); ok('BW7', klick && m.betrag, 'Klick öffnet keine Betragszeile');
+    const md = await p.evaluate(() => window.__mdFremd); log('BW7 mousedown bei einem Horcher am Fenster angekommen: ' + md);
+    ok('BW7', klick && md === 0, 'mousedown im Menü erreicht Horcher am Fenster (' + md + ')');
     if (m.betrag) { const v0 = m.betrag.pf; try { await mausKlick(p.locator('#spielMenue [data-b="+gross"]')); } catch (e) {}
       m = await menue(); ok('BW7', m.betrag && m.betrag.pf === v0 + 10000, 'Klick „+100 DM“: ' + v0 + ' → ' + (m.betrag && m.betrag.pf));
       const v1 = m.betrag ? m.betrag.pf : 0; try { await mausKlick(p.locator('#spielMenue [data-b="ok"]')); } catch (e) {}
@@ -131,11 +146,12 @@ const GELD_H = ['abheben', 'einzahlen', 'ins_versteck', 'aus_versteck', 'fach_ei
     m = await menue(); if (m.offen) await taste('Escape'); }
 
   // ---------- BW5 ----------
+  await p.evaluate(() => window.__geld().g.schoepfe('sp:bar', 30000, 'w', 'entwickler'));   // Schwarzgeld dabei: der Schalter nimmt nur sauberes (Befund 9)
   s0 = await stand(); await taste('l');
   if (await waehle('einzahlen')) { m = await menue();
     ok('BW5', m.betrag && m.betrag.pf === s0.bs, 'Einzahlen startet nicht mit dem sauberen Bargeld ' + s0.bs + ': ' + JSON.stringify(m.betrag));
     await taste('s'); m = await menue(); const v = m.betrag ? m.betrag.pf : -1; await taste('Enter'); await p.waitForTimeout(300); const s1 = await stand();
-    log('BW5 Einzahlen ' + v + ': Konto ' + (s1.ks - s0.ks) + ', bar sauber ' + (s1.bs - s0.bs));
+    log('BW5 Einzahlen ' + v + ' (bar sauber ' + s0.bs + ', schwarz ' + s0.bw + '): Konto ' + (s1.ks - s0.ks) + ', bar sauber ' + (s1.bs - s0.bs));
     ok('BW5', v === s0.bs - 1000 && s1.ks - s0.ks === v && s0.bs - s1.bs === v, 'Einzahlen bucht nicht den gezeigten Betrag ' + v);
   } else ok('BW5', false, 'Einzahlen nicht wählbar');
   for (let r = 0; r < 2; r++) { s0 = await stand(); await taste('l');
@@ -169,6 +185,15 @@ const GELD_H = ['abheben', 'einzahlen', 'ins_versteck', 'aus_versteck', 'fach_ei
       ok('BW6', st === s0.bs + s0.bw && v === st - 10000 && v1 - v0 === v && s0.bs + s0.bw - s1.bs - s1.bw === v, 'ins Versteck bucht nicht den gezeigten Betrag (Start ' + st + ', gezeigt ' + v + ', gebucht ' + (v1 - v0) + ')');
     } else ok('BW6', false, 'ins Versteck nicht wählbar');
     m = await menue(); if (m.offen) await taste('Escape');
+    // aus dem Versteck: Start = Inhalt (vom Kern-Topf gelesen), S → −10 DM, Enter → Bargeld + genau das (Befund 10)
+    { const v0 = await p.evaluate(() => { const G = window.__geld().g, V = [...G.verstecke.values()][0], T = G.stand('sp:versteck:' + V.id); return T.s + T.w; }); s0 = await stand(); await taste('l');
+      if (await waehle('aus_versteck')) { m = await menue(); const st = m.betrag ? m.betrag.pf : -1; await taste('s'); m = await menue(); const v = m.betrag ? m.betrag.pf : -1;
+        await taste('Enter'); await p.waitForTimeout(300); const s1 = await stand();
+        const v1 = await p.evaluate(() => { const G = window.__geld().g, V = [...G.verstecke.values()][0], T = G.stand('sp:versteck:' + V.id); return T.s + T.w; });
+        log('BW6 aus dem Versteck: Inhalt ' + v0 + ', Start ' + st + ', S → ' + v + ', Versteck ' + (v1 - v0) + ', Bargeld +' + (s1.bs + s1.bw - s0.bs - s0.bw));
+        ok('BW6', v0 > 0 && st === v0 && v === v0 - 1000 && v0 - v1 === v && s1.bs + s1.bw - s0.bs - s0.bw === v, 'aus dem Versteck bucht nicht den gezeigten Betrag (Inhalt ' + v0 + ', Start ' + st + ', gezeigt ' + v + ')');
+      } else ok('BW6', false, 'aus dem Versteck nicht wählbar');
+      m = await menue(); if (m.offen) await taste('Escape'); }
   } else log('BW6 Versteck: keins in den Daten (übersprungen)');
   // Fach: billigste Wohnung über den Kern kaufen (Vorbereitung, nicht geprüft), dann einlegen und herausnehmen über die Betragszeile
   const W5 = await p.evaluate(() => { const Im = window.__aktionen().T.Im; if (!Im) return null; const X = [...Im.wohnungen.values()].sort((a, b) => a.preis_pf - b.preis_pf)[0]; return X ? { id: X.id, x: X.x, y: X.y, pf: X.preis_pf } : null; });
@@ -189,6 +214,33 @@ const GELD_H = ['abheben', 'einzahlen', 'ins_versteck', 'aus_versteck', 'fach_ei
       ok('BW6', st === sollStart(f0) && v === st + d && (f1 - f0) === (ein ? v : -v) && db === (ein ? -v : v), h + ' bucht nicht den gezeigten Betrag (Start ' + st + ', gezeigt ' + v + ', Fach ' + (f1 - f0) + ', bar ' + db + ')');
       m = await menue(); if (m.offen) await taste('Escape'); }
   }
+
+  // ---------- BW8 fremder Automat, Konto knapp ----------
+  const fr = await p.evaluate(() => { const G = window.__geld().g, s = D.orte[0]; const A = [...G.automaten.values()].filter(a => !a.eigene).sort((a, b) => Math.hypot(a.x - s.x, a.y - s.z) - Math.hypot(b.x - s.x, b.y - s.z))[0];
+    return A ? { id: A.id, x: A.x, y: A.y, geb: G.R.gebuehr_fremd * 100 } : null; });
+  if (!fr) ok('BW8', false, 'kein fremder Automat');
+  else { await hinXY(fr.x, fr.y);
+    // Vorbereitung: Tagesgrenze ist aus BW5 erreicht → Zähler des Tages zurück (wie ein neuer Spieltag), Konto auf 14,00 DM
+    await p.evaluate(() => { const G = window.__geld().g; G.abgehoben = { tag: -1, pf: 0 }; G.stand('sp:konto').s = 1400; });
+    s0 = await stand(); await taste('l');
+    if (await waehle('abheben')) { await taste('q'); m = await menue(); const geb = await p.evaluate(() => { const b = document.querySelector('#spielMenue .betrag'); return b ? +b.dataset.gebuehr : -1; });
+      const soll = 1000; log('BW8 fremder Automat ' + fr.id + ', Konto 14,00: Q → ' + JSON.stringify(m.betrag) + ', Gebühr gezeigt ' + geb + ' (Soll ' + soll + ' + ' + fr.geb + ')');
+      ok('BW8', m.betrag && m.betrag.pf === soll && geb === fr.geb && m.eintraege.length >= 0, 'höchstens/Gebühr am fremden Automaten: ' + JSON.stringify(m.betrag) + ', Gebühr ' + geb);
+      const sichtbar = await p.evaluate(() => { const g = document.querySelector('#spielMenue .geb'); return g ? g.textContent : ''; }); ok('BW8', /Gebühr 4,00 DM/.test(sichtbar), 'Gebühr nicht sichtbar: „' + sichtbar + '“');
+      await taste('Enter'); await p.waitForTimeout(300); const s1 = await stand();
+      log('BW8 gebucht: Bargeld +' + (s1.bs + s1.bw - s0.bs - s0.bw) + ', Konto ' + (s1.ks - s0.ks));
+      ok('BW8', s1.bs + s1.bw - s0.bs - s0.bw === soll && s0.ks - s1.ks === soll + fr.geb, 'Buchung am fremden Automaten: bar ' + (s1.bs + s1.bw - s0.bs - s0.bw) + ', Konto ' + (s1.ks - s0.ks));
+    } else ok('BW8', false, 'Abheben am fremden Automaten nicht wählbar');
+    m = await menue(); if (m.offen) await taste('Escape');
+    // Konto 13,00 DM: nichts möglich – Q bleibt beim kleinsten Schritt, Text sagt es, Enter → Kern lehnt ab
+    await p.evaluate(() => { window.__geld().g.stand('sp:konto').s = 1300; }); s0 = await stand(); await taste('l');
+    if (await waehle('abheben')) { await taste('q'); m = await menue(); const txt = await p.evaluate(() => document.getElementById('spielMenue').textContent);
+      log('BW8 Konto 13,00: Q → ' + JSON.stringify(m.betrag) + ' · „nichts möglich“ ' + /nichts möglich/.test(txt));
+      ok('BW8', m.betrag && m.betrag.pf === R.st && /nichts möglich/.test(txt) && !/höchstens 0,00/.test(txt), 'Höchstwert 0 widersprüchlich gezeigt (Befund 1): ' + JSON.stringify(m.betrag));
+      await taste('Enter'); await p.waitForTimeout(300); const s1 = await stand(); m = await menue();
+      ok('BW8', s1.ks === s0.ks && s1.bs === s0.bs && m.meld.includes('[ungedeckt]'), 'Konto 13,00: gebucht oder Grund fehlt: „' + m.meld + '“');
+    } else ok('BW8', false, 'Abheben (13,00) nicht wählbar');
+    m = await menue(); if (m.offen) await taste('Escape'); }
 
   ok('BW0', !seite.length, 'Seitenfehler im Lauf: ' + seite.join(' | '));
   try { await p.screenshot({ path: 'betrag-welt' + (GEGEN ? '-' + GEGEN : '') + '.jpg', quality: 70 }); } catch (e) {}

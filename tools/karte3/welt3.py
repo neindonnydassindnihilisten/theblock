@@ -2351,6 +2351,14 @@ if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
     _k = html.rindex('</script></body></html>')
     html = html[:_k] + '</script><script>' + open('src/k3/aktionen.js').read() + '\n;' + open('tools/karte3/aktionen_schicht.js').read() + html[_k:]
 # MH-M M1c Ende
+# MH-M U1b Anfang: Betragszeile (tools/karte3/betrag_schicht.js) direkt vor spiel.js – so steht ihr Mauswächter vor der Kampfprobe (LM17)
+if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
+    _pk = subprocess.run([sys.executable, 'tools/pruef_kommentar.py', 'tools/karte3/betrag_schicht.js', 'tools/karte3/aktionen_schicht.js'], capture_output=True, text=True)
+    assert _pk.returncode == 0, 'U1b: Code im Zeilenkommentar (F86): ' + _pk.stdout
+    _sj = open('tools/karte3/spiel.js').read()
+    assert html.count(_sj) == 1, 'U1b: spiel.js nicht genau einmal im Bau gefunden'
+    html = html.replace(_sj, open('tools/karte3/betrag_schicht.js').read() + '\n</script><script>' + _sj)
+# MH-M U1b Ende
 # MH-M U1 Anfang: Hauptmenü und Pause – Haken im Motor (Spielschritt anhalten, Auflösung), früher Teil direkt nach <body>, Kern und Schicht nach allen anderen
 if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
     _alt = 'zuletzt=t;schritt(dt);'
