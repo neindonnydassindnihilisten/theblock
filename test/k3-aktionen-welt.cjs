@@ -192,13 +192,19 @@ const ortAngebote = A => { const r = []; for (const x of A.handlungen) { if (!x.
   if (kampf < 0) ok('AW6', false, 'kein Sprungpunkt „Test: Kampf“ (Datei ohne MH_H gebaut?)');
   else {
     await hin(kampf); await p.waitForTimeout(1500);
+    // Testvorbereitung: eine Telefonzelle an die Stelle der Figur in die Ortsliste der Schicht legen – sonst gibt es im Gelände kein Angebot, und die Prüfung könnte
+    // nicht unterscheiden, ob die Schicht schweigt, weil sie das Gelände achtet oder weil nichts da ist (Gegenprobe „kampf“ blieb so grün, LM14)
+    await p.evaluate(() => { const S = window.__aktionen(), O = S.A.orte(), W = S.T.W; (O.telefon = O.telefon || []).push({ art: 'telefon', id: 'TEST-KAMPF', pk: [[W.spieler.x, W.spieler.y]] }); });
+    await p.waitForTimeout(800);
     const z0 = (await lage()).z, k0 = await p.evaluate(() => (window.__kampf ? window.__kampf().aktiv : null));
     await p.keyboard.press('KeyE'); await p.waitForTimeout(800);
     const L6 = await lage(), z1 = L6.z;
     log('  Kampfgelände: Kampf aktiv ' + k0 + ' · Zähler ' + z0 + ' → ' + z1 + ' · Hinweis „' + L6.hinweis + '“ (Angebote der Schicht hier: ' + L6.n + ')');
+    ok('AW6', L6.n > 0, 'im Gelände kein Angebot – Prüfung ohne Wirkung');
     ok('AW6', L6.hinweis === '', 'im Kampfgelände zeigt die Schicht „' + L6.hinweis + '“ (E gehört dort dem Kampf)');
     ok('AW6', k0 === true, 'Kampfgelände nicht aktiv am Sprungpunkt');
     ok('AW6', z1 === z0, 'E im Kampfgelände von der Schicht ausgeführt');
+    await p.evaluate(() => window.__aktionen().A.neu_orte());
   }
   // AW7 Varianten
   const v = await p.evaluate(() => { const S = window.__aktionen(), r = { ohne: [], je: {} };
