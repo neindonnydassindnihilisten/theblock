@@ -1,0 +1,108 @@
+HL0 Ladentüren der Karte 443, ohne Körper mit Raster 0; Läden an Körpern mit Raster 448 in 439 Körpern
+HL1 grün
+HL2 grün
+HL3 grün
+HL4 grün
+HL5 grün
+HL6 grün
+HL7 ROT 1 Befunde an 1 Körpern
+   102292: L409 ohne Lager (64 m²)
+HL8 grün
+HL9 grün
+HL10 grün
+HL11 grün
+HL12 grün
+HL13 grün
+HL14 grün
+HL15 ROT 89 Befunde an 75 Körpern
+   100938: Durchgang 1052.5,1709.7 in verkauf L111
+   100949: Durchgang 1156.4,1566.9 in verkauf L031
+   100961: Durchgang 1105.0,1567.0 in verkauf L108
+   101063: Durchgang 1191.3,1566.2 in verkauf L365
+   101199: Durchgang 1557.0,1013.4 in verkauf L346
+   101342: Durchgang 1193.5,815.9 in verkauf L367
+   101540: Durchgang 20.0,1031.8 in verkauf L483
+   101608: Durchgang 339.2,1032.7 in verkauf L490
+   101626: Durchgang 186.0,1684.8 in verkauf L150
+   101715: Durchgang 508.8,1648.3 in verkauf L156
+   101753: Durchgang 622.2,1710.5 in verkauf L135
+   101756: Durchgang 744.2,1619.7 in verkauf L154
+   102292: Durchgang 584.8,813.8 in verkauf L409
+   102292: Durchgang 578.7,804.9 in verkauf L409
+   102613: Durchgang 170.1,932.2 in verkauf L215
+   102740: Durchgang 321.2,763.6 in verkauf L234
+   102763: Durchgang 132.9,750.9 in verkauf L249
+   102956: Durchgang 342.8,771.7 in verkauf L230
+   103400: Durchgang 1066.2,576.5 in verkauf L170
+   104412: Durchgang 1665.7,1505.9 in verkauf L264
+   104448: Durchgang 1526.0,1446.0 in verkauf L256
+   104448: Durchgang 1535.7,1450.2 in verkauf L256
+   104453: Durchgang 1581.0,1469.6 in verkauf L260
+   104453: Durchgang 1590.5,1473.7 in verkauf L260
+   104875: Durchgang 1252.0,1626.9 in verkauf L110
+   104889: Durchgang 1251.2,1680.7 in verkauf L035
+   104892: Durchgang 1277.0,1677.3 in verkauf L038
+   105121: Durchgang 1431.0,917.0 in verkauf L473
+   105162: Durchgang 1345.1,790.3 in verkauf L471
+   105194: Durchgang 1497.2,866.8 in verkauf L226
+   105194: Durchgang 1502.6,856.9 in lager L226
+   105476: Durchgang 1468.9,958.0 in verkauf L242
+   105485: Durchgang 1515.3,886.9 in verkauf L251
+   105546: Durchgang 2072.0,1967.5 in verkauf L048
+   105546: Durchgang 2081.7,1967.5 in verkauf L048
+   105553: Durchgang 2126.2,1967.5 in verkauf L356
+   105553: Durchgang 2135.9,1967.5 in verkauf L356
+   105786: Durchgang 1937.0,1633.8 in verkauf L281
+   105967: Durchgang 1937.5,1212.5 in verkauf L276
+   105980: Durchgang 2048.0,1213.3 in verkauf L278
+   105998: Durchgang 1963.3,1300.7 in verkauf L398
+   105998: Durchgang 1974.3,1300.7 in verkauf L398
+   106162: Durchgang 1963.3,1633.5 in verkauf L261
+   106162: Durchgang 1974.3,1633.5 in verkauf L261
+   106169: Durchgang 2037.0,1633.5 in verkauf L259
+   106204: Durchgang 1963.3,1411.8 in verkauf L354
+   106204: Durchgang 1974.3,1411.8 in verkauf L354
+   106281: Durchgang 1963.3,1804.8 in verkauf L353
+   106281: Durchgang 1974.3,1804.8 in verkauf L353
+   106335: Durchgang 2081.7,1666.5 in verkauf L265
+   106335: Durchgang 2072.0,1666.5 in verkauf L265
+   106388: Durchgang 2135.9,1666.5 in verkauf L268
+   106388: Durchgang 2126.2,1666.5 in verkauf L268
+   106623: Durchgang 927.8,1117.8 in verkauf L302
+   106633: Durchgang 864.3,1197.3 in verkauf L301
+   106754: Durchgang 1490.2,1309.3 in verkauf L306
+   106760: Durchgang 1303.2,1293.6 in verkauf L307
+   106760: Durchgang 1291.6,1295.3 in verkauf L307
+   106948: Durchgang 1673.5,978.5 in lager L178
+   106951: Durchgang 1579.1,1000.5 in lager L458
+   106974: Durchgang 1210.7,897.1 in lager L042
+   106991: Durchgang 1674.6,676.0 in verkauf L046
+   107008: Durchgang 94.0,1028.5 in verkauf L378
+   107013: Durchgang 188.0,1028.5 in verkauf L050
+   107037: Durchgang 591.3,1636.2 in verkauf L128
+   107062: Durchgang 812.6,589.5 in verkauf L172
+   107069: Durchgang 779.7,596.1 in lager L166
+   107083: Durchgang 621.5,776.7 in lager L231
+   107137: Durchgang 587.2,1030.3 in verkauf L186
+   107143: Durchgang 685.2,1014.6 in verkauf L167
+   107145: Durchgang 663.4,1004.3 in lager L235
+   107197: Durchgang 607.9,915.6 in lager L372
+   107198: Durchgang 619.6,940.6 in lager L182
+   107204: Durchgang 429.8,813.8 in lager L217
+   107223: Durchgang 92.2,1600.4 in lager L388
+   107224: Durchgang 406.1,1603.4 in verkauf L399
+   107236: Durchgang 1152.5,1033.7 in verkauf L190
+   107248: Durchgang 1156.2,848.0 in verkauf L184
+   107250: Durchgang 1155.1,766.0 in verkauf L183
+   107361: Durchgang 1738.6,880.7 in lager L181
+   107361: Durchgang 1764.0,882.7 in verkauf L181
+   107364: Durchgang 1688.1,877.7 in verkauf L229
+   107369: Durchgang 1670.3,1216.8 in verkauf L280
+   107375: Durchgang 1858.3,1967.5 in lager L382
+   107378: Durchgang 1867.5,1666.5 in verkauf L437
+   107381: Durchgang 1923.0,1597.9 in lager L277
+   107393: Durchgang 1928.4,1434.9 in lager L486
+   107399: Durchgang 1911.7,1221.6 in lager L271
+   107413: Durchgang 1720.3,1465.8 in verkauf L044
+Zeit der Läden je Körper (Zusatz): Mittel 12.5 ms, höchstens 194 ms ROT
+NICHT GRÜN

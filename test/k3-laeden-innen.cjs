@@ -30,6 +30,9 @@
 //  HL14 Möbel vor Fenstern: kein Möbel, das über die Brüstung reicht (y1 > Unterkante des Fensterbands aus dem Soll), liegt näher als 0,6 m hinter der Mitte einer
 //       Fensterachse F/S des EG (±0,3 m = halbe Mindestbreite jeder Fensteröffnung aus HI2; Fassung 1 nahm Achsbreite − 0,2 m und maß Regale neben dem Loch, LH21, Lage und Richtung aus Soll und Umriss, nicht aus dem Prüfling) – sonst sperrt es den Blick hinein (HI2)
 //  HL1 Zusatz (Fassung 4, WH64): mehrere Läden am selben Türpunkt der Karte (≤ 0,1 m) – genau einer mit Raum, die anderen mit ohneRaum = dessen id
+//  Fassung 6 (Lauf H 15, 09.12.2026, 20:5x, vor dem Bau; Frage 12): 
+//  HL15 Kein fremder Zugang durch den Laden: keine Öffnung „durchgang“ (Zugang eines Körpers ohne eigene Tür, WH7) auf Höhe des EG mündet in einen Raum
+//       art „laden“ (Punkt 0,4 m hinter der Mitte, Richtung aus dem Umriss) – sonst laufen Bewohner durch Verkaufsraum oder Lager (102292)
 //  Fassung 5 (Lauf H 14, 09.12.2026, 20:0x): keine neue Regel; Gegenproben ohneflip (Schalter nie mit getauschten Seiten, WH68 → HL12) und ohnezone2
 //       (Lager nie an einem ummauerten Treppenhaus, WH69 → HL7) über die Schalter-Läden bzw. Läden mit neuer Lagerwand
 //  Zeit je Ladenkörper (erster Aufruf): Zusatz der Läden = Zeit mit Läden − Zeit desselben Körpers ohne Läden (--mut ohneladen, eigener Erzeuger): Mittel ≤ 25 ms,
@@ -98,6 +101,9 @@ function pruefe(Gen, Gen2, liste) {
       for (const m of MB) { if (m.y1 <= yu + 1e-6) continue; let trifft = false;
         for (let u = -hb; u <= hb + 1e-9 && !trifft; u += 0.05) for (let t = 0.02; t <= R.fensterTief + 1e-9; t += 0.05) { const x = a.c[0] + d[0] * u + n[0] * t, z = a.c[1] + d[1] * u + n[1] * t; if (G.drin(m.poly, x, z)) { trifft = true; break; } }
         if (trifft) add('HL14', h.nr, m.art + ' (' + m.laden + ', bis ' + (m.y1 - h.z).toFixed(2) + ' m) vor Fenster ' + a.r + ' ' + a.c.map(v => v.toFixed(1))); } }
+    // HL15 (Fassung 6): kein Durchgang eines anderen Körpers mündet in einen Ladenraum
+    for (const o of H.oeffnungen) { if (o.art !== 'durchgang' || Math.abs(o.y0 - h.z) > 0.3) continue; const k = kante(h, o.c[0], o.c[1]), n = innenN(h, k.i, o.c), q = [o.c[0] + n[0] * 0.4, o.c[1] + n[1] * 0.4], rr = raumBei(q[0], q[1]);
+      if (rr && rr.art === 'laden') add('HL15', h.nr, 'Durchgang ' + o.c.map(v => v.toFixed(1)) + ' in ' + rr.rolle + ' ' + (rr.laden || (rr.laeden || []).join('+'))); }
     for (const lt of ladenTueren[h.nr] || []) {
       const id = lt.id, L = LD.find(l => l.id === id);
       if (!L) { add('HL1', h.nr, id + ' ohne Eintrag'); continue; }
@@ -192,7 +198,7 @@ const ladeGen = mut => { const m = require(path.resolve(modul)), K = m.InnenGen 
 let liste = HS14; if (arg('--nr')) { const w = new Set(arg('--nr').split(',').map(Number)); liste = HS14.filter(h => w.has(h.nr)); }
 const nLaeden = HS.reduce((s, h) => s + ladenTueren[h.nr].length, 0);
 console.log('HL0 Ladentüren der Karte ' + S.tueren.length + ', ohne Körper mit Raster ' + ohneKoerper + '; Läden an Körpern mit Raster ' + nLaeden + ' in ' + HS.length + ' Körpern');
-const regeln = ['HL1', 'HL2', 'HL3', 'HL4', 'HL5', 'HL6', 'HL7', 'HL8', 'HL9', 'HL10', 'HL11', 'HL12', 'HL13', 'HL14'];
+const regeln = ['HL1', 'HL2', 'HL3', 'HL4', 'HL5', 'HL6', 'HL7', 'HL8', 'HL9', 'HL10', 'HL11', 'HL12', 'HL13', 'HL14', 'HL15'];
 if (process.argv.includes('--gegenprobe')) {
   const SOLLROT = { moebelweg: 'HL5', tresenzu: 'HL4', keinlager: 'HL7', tresentuer: 'HL6', vorlagegleich: 'HL2', ohneladen: 'HL1', ohnetische: 'HL10', regalgang: 'HL11', platztausch: 'HL12', treppennah: 'HL13', fenstervoll: 'HL14', tuerteilen: 'HL1', lagertuerzu: 'HL7', ohneflip: 'HL12', ohnezone2: 'HL7' };
   const stich = HS.filter((_, i) => i % 8 === 0); const basis = pruefe(ladeGen(''), ladeGen(''), stich); const roteBasis = new Set(Object.values(basis.rot).flat().map(s => s.split(':')[0]));

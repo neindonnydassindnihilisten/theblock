@@ -41727,6 +41727,36 @@
    ],
    "status": "teilweise",
    "deutung": "Entscheidung nach Auftrag „entscheide du“: keine neue Fassung bauen – die Abendfassung 09.12. (sha1 09295aec8c58, Lauf M 17:18) enthält alle fertigen Pakete beider Stränge und das Licht; halbfertige Pakete (H2a Rest, K1b) würden die Fehlersuche verrauschen, und ein eigener Bau stieße mit Lauf H zusammen. Messen ändert nichts; Abspecken nur über Bauzettel und Okay (Regel 3 und 6)."
+  },
+  {
+   "id": "2026-12-09-2049-h2a",
+   "zeit": "2026-12-09 20:49",
+   "eingetragen": "2026-12-09 20:5x",
+   "wortlaut": "Geplanter Lauf Strang H (strang-lauf.md 6b): H2a Rest Teil 5 – Kurzstand H „Nächstes Paket“: Frage 12 (102292, Wohnkörper nicht durch Läden) und Frage 11 (Hallen) nach Vorgabe 4b mit Prüfung zuerst, dann Einbau MH_H2, Welttest, zweiter Prüfer; dann H2b.",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "haeuser-innen",
+   "deutung": "Fortsetzung von 2026-12-09-1949-h2a. Vorgabe 4b: Vorschlag aus Frage 12 bauen (Wohnkörper ohne eigene Tür bekommen keinen Zugang durch einen Laden), Prüfung zuerst (zählen, wie viele Läden Durchgang zu Wohnkörpern sind); dann Frage 11 (Laden in Hallen nur vorn). Prüfer nicht lockern; alle Körper alt gegen neu vergleichen. Keine Karten-/Generatoränderung, keine Namen, keine fal-Bilder.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Neue Regel HL15 (kein Durchgang eines anderen Körpers mündet in einen Ladenraum) vor dem Bau, Ausgangswert rot, Gegenprobe",
+     "status": "offen"
+    },
+    {
+     "nr": 2,
+     "text": "HL7 und HL15 grün, andere Regeln unverändert grün; alle Körper alt gegen neu, Abweichungen nur an den gemeinten",
+     "status": "offen"
+    },
+    {
+     "nr": 3,
+     "text": "Kurzstand H, Wahlen, Lehren, Bauzettel nachgezogen; Sperre frei",
+     "status": "offen"
+    }
+   ]
   }
  ]
 }
