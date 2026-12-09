@@ -1,0 +1,17 @@
+MN1 Hauptmenü: neu, weiter, laden, einst, beenden
+MN2 Pause: weiter, speichern, laden, einst, haupt, beenden; Rückfrage bei Hauptmenü und Beenden
+MN3 Befehle: start, laden, neu_laden, speichern, weiter, beenden, hauptmenue
+MN4 Einstellungen: Auflösung 100/75/50 %, Lautstärke 0–100 % in 10er-Schritten, stumm, Startsicht 0–2
+MN5 Seitenbuch: 7 Speicherungen → 7 Reste, voll 4,5,6,7
+MN5 echte Welt: Stand 576853 Zeichen, über die Seite geladen, lies() gleich
+MN6 Tasten: Umbelegung, Tausch, gesperrt Esc/1–4, Zurücksetzen
+  ✓ MN1
+  ✓ MN2
+  ✓ MN3
+  ✓ MN4
+  ✓ MN5
+  ✓ MN6
+  ✓ MN7
+ERGEBNIS: 7 von 7 Prüfungen grün
+ROT: 
+EXIT 0 · Kern src/k3/menue.js
