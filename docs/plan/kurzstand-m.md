@@ -1,14 +1,23 @@
-# Kurzstand Strang M (Stand 09.12.2026, 09:2x – U1 fertig)
+# Kurzstand Strang M (Stand 09.12.2026, 11:xx – U1b fertig)
 
 ## Stand
 - **M0 fertig** (Lauf H 09.12., 00:48–02:22; `docs/plan/pruefstand-m0.md`). **M0b offen:** Gegenproben-Läufe aller 57 Kerne (`python3 tools/pruefstand_mh.py mut --jobs 2`), nebenher (W-M0-2).
 - **M1 fertig** (M1a Aktionsschicht-Kern, M1b Kampf/Leben/Inventar, M1c Einbau mit Taste E und Menü L; Einzelheiten unten und in `bauzettel-aktionen-mh.md`).
+- **U1b fertig** (Lauf M 09.12., 10:18–11:xx, Auftrag 2026-12-09-1019-u1b, Bauzettel `bauzettel-betrag-mh.md`; Wunsch 09:41 „simples Menü zum anpassen“): Betragsmenü.
+  - Die sechs Geld-Handlungen (abheben, einzahlen, ins/aus Versteck, Fach einlegen/leeren) haben im Menü L je einen Eintrag „… – Betrag wählen …“ → Betragszeile: W/S bzw. ↑/↓ ± Schritt, A/D bzw. ←/→ ± 100 DM, Q höchstens, **Enter** ausführen, Esc/Rücktaste zurück; Zeilen klickbar. Gebühr am fremden Automaten sichtbar; Höchstwert 0 = „nichts möglich“, Enter fragt den Kern nach dem Grund (W-U1b-1…3).
+  - Grenzen in `aktionen_schicht.js` (Block BETRAG, aus Töpfen und Regeln der Kerne), Zeile in eigener Datei `tools/karte3/betrag_schicht.js` (vor spiel.js eingebaut, Mauswächter vor der Kampfprobe), `spiel.js` nur 4 Haken + `MK`. Feste Varianten der sechs entfernt. Kerne unverändert.
+  - Sprungpunkt „Test: Aktion – Betrag am Geldautomaten“ (eigene Bank mit Schalter) in „Neu zum Testen“.
 - **U1 fertig** (Lauf M 09.12., 08:18–09:2x, Auftrag 2026-12-09-0818-u1, Bauzettel `bauzettel-menue-mh.md`): Hauptmenü und Pause.
   - Kern `src/k3/menue.js` (`K3.Menue3`, ohne Seite): Menü-Automat (haupt, spiel, pause, einst, laden, seite, frage, beendet, warte_taste), Einstellungen (Auflösung 100/75/50 %, Lautstärke, stumm, Startsicht, Tasten mit Tausch; Esc/1–4 fest, Tasten anderer Schichten gesperrt), Seitenbuch (jede Speicherung eine Seite, alle Reste bleiben, die jüngsten 4 voll).
   - Schicht `tools/karte3/menue_frueh.js` (erstes Skript nach `<body>`: Tasten- und Mauswächter, Ton-Regler, `window.__pause`) und `menue_schicht.js` (Blatt, abgerissene Seite mit Resten, Befehle; Hülle um `Sp.speichere`, auch Handlung „Speichern“ und Probe A11 werden Seiten). `welt3.py` MH-M U1: Haken `if(!window.__pause)schritt(dt)` und Auflösungsfaktor im Motor beim Bau, 2 Sprungpunkte.
   - Datei startet im Hauptmenü (Welt steht); Esc = Pause; Speichern nur nach den Regeln von A11 (eigene Wohnung); Laden in der frischen Welt direkt, sonst Neuladen (`#menue-laden=<nr>`, `#menue-neu`).
   - Unter Automatisierung ist das Menü aus, außer `?menue=1` (W-U1-1) – die alten Welttests laufen unverändert.
   - Hauptfassung neu gebaut mit `MH_M=1 MH_H=1` (sha1 0593f6da03b0), Ladetest ok.
+
+## Gemessen (U1b)
+- Welttest `test/k3-betrag-welt.cjs` (BW0–BW8, rund 4 min, aus `/tmp/test-m`, mit `?menue=1`): Ausgangswert auf der Hauptfassung vor U1b 0 von 8 bzw. Fassung 2 (`art/karte3/betrag-welt-ausgangswert.txt`); jetzt **9 von 9** auf Probe (`art/karte3/betrag-welt.txt`); Gegenproben `art/karte3/betrag-welt-gegenproben.txt`.
+- Zweiter Prüfer: 14 Befunde, 12 behoben, 1 teilweise (Leertaste, „Menü von außen geschlossen“ ungeprüft), 1 offen (Fußzeilen nennen feste Tasten trotz Umbelegung – alle Menüs, U2). LM20–LM22.
+- fal-Bilder U1b: 0 von 5.
 
 ## Gemessen (U1)
 - Node `node --max-old-space-size=6000 test/k3-menue.cjs` (MN1–MN7, ~5 s; mit echter Welt aus D der Hauptfassung): Ausgangswert 0 von 7 (`art/karte3/menue-ausgangswert.txt`), jetzt **7 von 7**; Gegenproben `test/k3-menue-mutationen.cjs` **21 von 21** (eine gleichwertige ersetzt, LM13).
@@ -45,6 +54,7 @@
 - Tests schreiben Ausgaben ins Projekt (`art/karte3/*probelauf*.json`, Bilder in `art/karte3/innen/`): vor dem Commit `git checkout -- art/karte3/` für alles, was nicht zum Paket gehört.
 
 ## Fragen an den Projektinhaber
+0000. (U1b) Betragsmenü so lassen (Enter führt aus, Start 100 DM bzw. „alles“, Waschen/Bestechen fest, kein Eintippen; W-U1b-1…3)?
 000. (U1) Start im Hauptmenü, Esc = Pause, Speichern nur in der eigenen Wohnung (bis das Kesselhaus kommt), 4 ladbare Seiten, alle Reste am Rand (W-U1-1…9) – so lassen? Aussehen nur als Platzhalter (Papier, keine Bilder) – sollen Bilder kommen (fal, bis 5)?
 00. (M1c) beantwortet 09.12., 09:41: Taste E bleibt so (W-M1-9); Beträge über ein einfaches Menü zum Anpassen (→ U1b).
 1. **Beantwortet 09.12., 09:41: Ja** (entscheidungen.md) – Wächter: `welt_motor.html` und alte Hauptspieldatei in den Bezugsstand `test/k3-stand-gesamt.json` aufnehmen (gleich streng, neuer Bezug)?
@@ -52,6 +62,7 @@
 3. **Beantwortet 09.12., 09:41: Ja** – Testzahlen an die Daten von D aus den Daten zählen (Vorschlag 6.6)?
 
 ## Sprungpunkte
+- U1b: „Test: Aktion – Betrag am Geldautomaten“ (Neu zum Testen).
 - U1: „Test: Menü – Pause und Einstellungen“, „Test: Menü – Speichern als Seite“ (Neu zum Testen). Das Hauptmenü erscheint beim Öffnen der Datei.
 - M1c: „Test: Aktion – Kiosk / Geldautomat / Telefonzelle / Bushalt / Waffenhändler / Imbiss“.
 
@@ -60,6 +71,5 @@
 - Hauptfassung sha1 0593f6da03b0 im Projekt als AKTUELL_2026-12-09 (M1-Stand umbenannt in `2026-12-09-0757_hauptspiel-raster-stadt-m1.html`), README nachgezogen.
 
 ## Nächstes Paket
-- **U1b zuerst (Wunsch 09.12., 09:41: „simples Menü zum anpassen wäre gut“):** am Geldautomaten (und sinngemäß Einzahlen, Fach, Versteck) statt fester Beträge ein kleines Menü, in dem man den Betrag anpasst (z. B. W/S oder Pfeile in 10-DM-Schritten, größere Schritte, Bestätigen), über die Aktionsschicht (`aktionen_schicht.js` VAR) und das Menü L; ob es geht, sagt weiter der Kern (geld.js). Kleiner Bauzettel, Prüfung zuerst.
 - **U2** (HUD und Meldungen: Geld nur bei Änderung + Portemonnaie, Armbanduhr der Figur statt Daueranzeige, Fahndung, Leben, Waffe; Meldungen; Aktionsanzeige), dann **U3** (Stadtplan mit festen Straßen-/Viertelnamen als Platzhalter, Minikarte, Ping nur Karte/Radar, Telefon, Inventar, Statistikseite im Pausenmenü), dann K1–K4.
-- Bau der Hauptfassung (rund 45 s): `env MH_M=1 MH_H=1 SPIEL=1 SPIEL_KIT=1 SPIEL_BILDER=stadt SPIEL_RASTER=stadt SPIEL_BODEN=stadt GAMEDESIGN=1 AUSBAU_A=1 AUSBAU_B=1 AUSBAU_C=1 AUSBAU_D=1 INNEN=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json <ordner> --aus <datei>`.
+- Bau in einen eigenen, leeren Ordner – der Bau leert ihn (LM20). Bau der Hauptfassung (rund 45 s): `env MH_M=1 MH_H=1 SPIEL=1 SPIEL_KIT=1 SPIEL_BILDER=stadt SPIEL_RASTER=stadt SPIEL_BODEN=stadt GAMEDESIGN=1 AUSBAU_A=1 AUSBAU_B=1 AUSBAU_C=1 AUSBAU_D=1 INNEN=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json <ordner> --aus <datei>`.

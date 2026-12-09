@@ -5,7 +5,7 @@ Wunsch des Projektinhabers 09.12.2026, 09:41 (Antwort auf Frage 2 aus M1c): „s
 ## Was
 - Die sechs Geld-Handlungen der Aktionsschicht (`abheben`, `einzahlen`, `ins_versteck`, `aus_versteck`, `fach_einlegen`, `fach_heraus`) haben im Menü L je **einen** Eintrag „<Text> – Betrag wählen …“.
 - Er öffnet im selben Menü die **Betragszeile**: großer Betrag, „höchstens … · Schritt …“, klickbare Zeilen (Ausführen, ± Schritt, ± 100 DM, Höchstens, Zurück).
-- Tasten: W/S bzw. ↑/↓ ± Schritt, A/D bzw. ←/→ ± 100 DM, Q höchstens, Enter/L/Leertaste ausführen, Esc/Rücktaste zurück zur Liste (erst das zweite Esc schließt das Menü; keine Pause).
+- Tasten: W/S bzw. ↑/↓ ± Schritt, A/D bzw. ←/→ ± 100 DM, Q höchstens, Enter ausführen (nicht L, Befund 5), Esc/Rücktaste zurück zur Liste (erst das zweite Esc schließt das Menü; keine Pause). Höchstwert 0: „nichts möglich – Enter fragt nach dem Grund“. Fremder Automat: „+ Gebühr … vom Konto“ unter dem Betrag. Hinweis je Handlung („nur sauberes Bargeld“, „Schwarzgeld zuerst“).
 - Schritt: Abheben = Stückelung des Kerns (`geld.js` R.stueckelung, 10 DM); sonst 10 DM. Start: Abheben 100 DM, Fach einlegen 100 DM (die alten Werte), Einzahlen = ganzes sauberes Bargeld, ins Versteck = ganzes Bargeld, aus Versteck/Fach = ganzer Inhalt (die alten „alles“).
 - Höchstens (nur Hilfe): Abheben = min(Tagesgrenze − heute abgehoben, Konto), in Stückelung, Gebühr am fremden Automaten über `G.gebuehr` mitgedacht; Einzahlen = sauberes Bargeld (der Schalter nimmt nur sauberes); Versteck/Fach einlegen = Bargeld; heraus = Inhalt.
 - Ob es geht, sagt der Kern: ohne Geld bleibt der kleinste Betrag stehen, der Kern lehnt ab und die Meldung nennt den Grund in eckigen Klammern.
@@ -19,8 +19,9 @@ Wunsch des Projektinhabers 09.12.2026, 09:41 (Antwort auf Frage 2 aus M1c): „s
 
 ## Wo
 - `tools/karte3/aktionen_schicht.js`, Block „MH-M U1b“: `BETRAG` (Grenzen je Handlung aus den Töpfen und Regeln der Kerne), Variante mit `betrag`, Menü-Eintrag mit `betrag.tue(pf)`.
-- `tools/karte3/spiel.js`, Block „MH-M U1b“ (gemeinsame Datei, markierte Abschnitte, strang-lauf 3b c): Betragszeile, Tasten, Maus; je eine markierte Zeile in `waehle`, `zeichneMenue`, Tastenwächter, `menueZu`.
-- `tools/karte3/welt3.py`, Block „MH-M U1b“: Sprungpunkt.
+- `tools/karte3/betrag_schicht.js` (neu, Fassung 2): Betragszeile, Tasten, Maus, Mauswächter (mousedown im Menü L erreicht die Kampfprobe nicht), Auffrischen der Grenzen.
+- `tools/karte3/spiel.js`: nur vier markierte Haken (MH-M U1b) in `waehle`, `zeichneMenue`, Tastenwächter, `menueZu` und der Zugang `MK` – 5 Zeilen dazu, 2 geändert.
+- `tools/karte3/welt3.py`, zwei Blöcke „MH-M U1b“: Sprungpunkt; Einbau von betrag_schicht.js direkt vor spiel.js (vor der Kampfprobe), mit Kommentar-Prüfer (F86).
 
 ## Prüfung (zuerst geschrieben)
 `test/k3-betrag-welt.cjs` (Playwright, BW0–BW7, aus `/tmp/arb-m`): siehe Kopf der Datei. Soll-Werte aus Kern und eigener Rechnung, nie aus der Schicht (LM14): Texte aus `A.je`, Stückelung und Tagesgrenze aus `G.R`, Stände als Wertkopie (F81), Ablauf in der Reihenfolge des Spielers (LM19), Esc-Fall misst Pause und Buchung (W-U1-2).
@@ -56,5 +57,22 @@ Was unbemerkt falsch sein kann: Betrag gezeigt ≠ gebucht (BW2, BW5, BW6, BW7);
 - W-U1b-2 Kein Eintippen von Zahlen.
 - W-U1b-3 Waschen und Bestechen behalten feste Beträge.
 
+## Zweiter Prüfer (09.12., 10:4x): 14 Befunde
+1. Höchstwert 0: Betrag 10 DM über „höchstens 0“, Q setzte darüber → „nichts möglich – Enter fragt nach dem Grund“, Q bleibt; BW8. **behoben**
+2. Gebühr am fremden Automaten nirgends gezeigt → Zeile „+ Gebühr … vom Konto“; BW8 (Konto 14,00 DM). **behoben**
+3. „höchstens“ sagt nicht „nur sauber“/„Schwarzgeld zuerst“ → Hinweis je Handlung. **behoben**
+4. Grenzen veralten bei offener Zeile → frisch bei jeder Taste, jede Sekunde und vor dem Ausführen; passt der Betrag nicht mehr, wird angepasst und nicht gebucht. **behoben** (nicht eigens im Test – Welt-Ereignis während offener Zeile; Frage der Messbarkeit, offen)
+5a. Fußzeile nennt feste Tasten trotz Umbelegung – gilt für Menü L schon vorher. **offen** (U2, gemeinsam für alle Fußzeilen)
+5b. Dreimal L bucht „alles“ → nur Enter führt aus; BW2 prüft „L bucht nicht“. **behoben**
+6. Klick in der Betragszeile käme im Kampfgelände bei der Kampfprobe an → Mauswächter in betrag_schicht.js vor der Kampfprobe (ganzes Menü L); BW7 + Gegenprobe `mausfang`. **behoben**. Pointer-Lock: erst Esc, dann klicken – ungeprüft (Mac).
+7. BW4 „keine Pause“ maß nichts (Seite ohne `?menue=1`) → Test mit Hauptmenü, Start mit Enter, BW0 prüft die Schicht; LM22. **behoben**
+8. Nur eigene Bank → BW8 fremder Automat, Konto knapp, Gegenprobe `gebuehr`. **behoben**
+9. Nur sauberes Geld im Test → Schwarzgeld vor dem Einzahlen, Gegenprobe `sauber`. **behoben**
+10. aus_versteck nie ausgeführt → BW6 bucht aus dem Versteck, Gegenprobe `aus`. **behoben**
+11. Gegenprobe `grund` traf früher als ihre Prüfstelle → neu: bei Höchstwert 0 Betrag 0 statt Schritt (der Kern nennt dann „stueckelung“ statt „tagesgrenze“). **behoben**
+12. Pfeile, Rücktaste, L nicht geprüft → BW2 mit W, ↑, →, S, D, ←, L; BW4 Rücktaste und Esc. Leertaste und „Menü von außen geschlossen“ ungeprüft. **teilweise**
+13. spiel.js trug die ganze Bedienung → eigene Datei betrag_schicht.js, spiel.js nur Haken. **behoben**
+14. Altlast feste Varianten → entfernt; der alte Stand lebt nur als Gegenprobe `fest`. **behoben**
+
 ## Ergebnis
-(nach dem Lauf)
+Siehe Kurzstand M und `art/karte3/betrag-welt.txt`.
