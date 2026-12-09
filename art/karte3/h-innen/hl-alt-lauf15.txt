@@ -1,0 +1,25 @@
+HL0 Ladentüren der Karte 443, ohne Körper mit Raster 0; Läden an Körpern mit Raster 448 in 439 Körpern
+HL1 grün
+HL2 grün
+HL3 grün
+HL4 grün
+HL5 grün
+HL6 grün
+HL7 ROT 1 Befunde an 1 Körpern
+   102292: L409 ohne Lager (64 m²)
+HL8 grün
+HL9 grün
+HL10 grün
+HL11 grün
+HL12 grün
+HL13 grün
+HL14 grün
+HL15 ROT 89 Befunde an 75 Körpern
+   100938: Durchgang 1052.5,1709.7 in verkauf L111
+   100949: Durchgang 1156.4,1566.9 in verkauf L031
+   100961: Durchgang 1105.0,1567.0 in verkauf L108
+   101063: Durchgang 1191.3,1566.2 in verkauf L365
+   101199: Durchgang 1557.0,1013.4 in verkauf L346
+   101342: Durchgang 1193.5,815.9 in verkauf L367
+Zeit der Läden je Körper (Zusatz): Mittel 12.5 ms, höchstens 224 ms ROT
+NICHT GRÜN

@@ -256,3 +256,22 @@ Ausgangswert `art/karte3/h-innen/hl-vorher.txt`: HL1 rot (448 Läden ohne Eintra
 2. Ein Schalter über 60 % der Breite in 104889 an der alten Stelle sperrt den Weg: geprüft – an der Stelle ist der Flur über dem Treppenhaus der einzige Weg von der Tür zu den großen Räumen (Zeilen der Tresen-Suche: freie Breite 9,8 m nur in 6,7–7,9 m Tiefe, darunter die Wand des Treppenhauses).
 3. Die Zone, die 107397-G0-20 ausschloss, ist ein ummauertes Treppenhaus (in `zonen`, nicht `stiegeZ`): nachgesehen (Debug-Ausgabe `zone true, stiege false`).
 4. 102292 hat keinen Raum ohne Durchgang: nachgesehen – Raum 1 Stiege, 2 und 3 Durchgang Z zu 102293/106844 (Wohnkörper ohne eigene Tür), 0 Ladentür.
+
+### H2a Rest, Teil 5 (Lauf H 15, 09.12.2026, 20:49–; Auftrag 2026-12-09-2049-h2a; Wahlen WH70, WH71)
+**Was:** Frage 12 nach Vorgabe 4b (Vorschlag: Wohnkörper bekommen nie einen Zugang durch einen Laden, sondern eine Hoftür), danach Frage 11 (Hallen). **Was nicht:** keine Prüfregel gelockert, keine Karte, kein Generator; Hauptfassung erst, wenn H2a ganz grün ist.
+**Prüfung zuerst:** `test/k3-laeden-innen.cjs` Fassung 6, neue Regel **HL15** (kein Durchgang „durchgang“ auf Höhe des EG mündet 0,4 m dahinter in einen Raum art „laden“). Ausgangswert `hl-vorher-lauf15.txt`: **HL15 rot, 89 Durchgänge in 75 Läden** (von 104 Durchgängen im EG von Ladenkörpern; die übrigen 15 münden in Wohnungen oder Flure). Gegenproben neu: `zugladen` (Prüfung WH70 aus) → HL15, `ohnelagerflut` → HL7.
+**Was unbemerkt falsch sein kann:** ein Körper ohne Tür verliert jeden Zugang (Hoftür nicht möglich) oder hängt an einem Nachbarn ohne Tür; Räume im Laden verschieben sich (Lager weg); Häuser werden je nach Reihenfolge des Aufrufs verschieden (Probebau im Zwischenspeicher). **Gemessen mit:** `k3-innen-gleich.cjs` alle 4 103 Körper alt gegen neu, `k3-haeuser-innen.cjs --nr` auf allen geänderten Körpern alt gegen neu, `k3-laeden-innen.cjs` über alle Läden, Gleichheit mit und ohne Wiederverwendung des Probebaus.
+**Gebaut:** WH70 (`zugaenge` in `innen_gen.js`: Probebau des Ladennachbarn, verbotene Paare, Hoftür vor Nachbarn ohne Tür), WH71 (`innen_laden.js`: Lagerwand prüft mit derselben Flutung), Wiederverwendung des Probebaus (`vorbau`, nur mit dem endgültigen Zugang).
+**Ergebnis:** `hl-lauf15.txt` **ALLES GRÜN** (HL1–HL15 über alle 448 Läden, Zeit Mittel 16,7 ms, höchstens 150 ms – an der Grenze; alt im selben Container `hl-alt-lauf15.txt` 12,5 / 224 ms rot, ein zweiter Lauf neu 15,7 / 157 ms rot: die Zeit streut um die Grenze, Ausreißer sind die Hafenhallen, Frage 11). Alle Körper alt gegen neu: **176 anders** (`h2a-gleich-lauf15.txt`); Raum-Prüfung dieser 176 alt gegen neu: ganz grün **124 → 144**, HI2 46 → 15, HI5 80 → 55, **kein Körper neu rot** (`h2a-betroffen-alt|neu-lauf15.txt`). Mit und ohne Wiederverwendung des Probebaus 4 103 von 4 103 gleich (`h2a-gleich-vorbau-lauf15.txt`). Gegenproben **17 von 17** rot (`hl-gegenprobe-lauf15.txt`). 102292: 106844 bekommt eine Hoftür, 102293 den Durchgang zu einem Nachbarn mit eigener Tür; der hintere Raum (5,5 m²) ist Lager.
+
+## Quellen
+- `docs/plan/kurzstand-h.md` Frage 12 (Stand Lauf H 14, 09.12.2026, 20:1x): Vorschlag „Wohnkörper bekommen nie einen Zugang durch einen Laden, sondern eine Hoftür … mit Prüfung zuerst – zählen, wie viele Läden Durchgang zu Wohnkörpern sind“.
+- `docs/plan/mechaniken-plan.md` Abschnitt 4b (Stand 09.12.2026): ohne Antwort gilt der Vorschlag.
+- `docs/plan/wahlen-h.md` WH7 (Zugang ohne eigene Tür), WH66 (Lagerwand), Stand 09.12.2026.
+- `docs/plan/lehren-h.md` LH13, LH29, LH31, LH35 (Stand 09.12.2026): voller Vergleich, Mengenvergleich, Grundriss ansehen.
+
+## Annahmen (vor dem Bau an den Daten geprüft, 09.12., 20:5x)
+1. Die Durchgänge in Läden kommen alle von Körpern ohne eigene Tür (WH7): geprüft – `durchgang` entsteht nur in `zugaenge` (einzige Stelle mit `art: 'durchgang'`).
+2. Ein Durchgang auf Höhe des EG des Ladenkörpers mündet in dessen EG: geprüft – y0 auf der Seite des Nachbarn ist die Ebene, die h.z am nächsten liegt; die Regel nimmt nur |y0 − z| ≤ 0,3 m.
+3. Die Hoftür-Regel von `bau` greift, wenn `zugaenge` keinen Durchgang liefert: geprüft (Zeile „if (!tueren.length)“), dieselbe Bedingung steht in `hofMoeglich`.
+4. Der Probebau hängt nur vom Haus ab (bau ist rein): geprüft durch den Vergleich mit und ohne Wiederverwendung (4 103 gleich) und HL9 (zweiter Aufruf gleich).

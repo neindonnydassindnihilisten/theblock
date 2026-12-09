@@ -1,0 +1,24 @@
+HL0 Ladentüren der Karte 443, ohne Körper mit Raster 0; Läden an Körpern mit Raster 448 in 439 Körpern
+Gegenproben auf 55 grünen Körpern (Stichprobe 55)
+treppennah auf 411 grünen Körpern mit Lauf im EG
+tuerteilen auf 3, lagertuerzu auf 24 grünen Körpern
+ohneflip auf 63 grünen Körpern mit Schalter
+zugladen auf 75 grünen Körpern (vor WH70 mit Durchgang in den Laden)
+GEGENPROBE moebelweg: HL5 schlägt an (52) – 100433: L342 Tresen nicht fest
+GEGENPROBE tresenzu: HL4 schlägt an (129) – 100433: L342 Raum 100433-G0-2 (verkauf) nicht erreicht
+GEGENPROBE keinlager: HL7 schlägt an (52) – 100433: L342 ohne Lager (425 m²)
+GEGENPROBE tresentuer: HL6 schlägt an (579) – 100433: tresen vor Außentür 899,1996 t 0.1
+GEGENPROBE vorlagegleich: HL2 schlägt an (27) – 100492: L149 boxkeller Vorlage theke statt halle
+GEGENPROBE ohneladen: HL1 schlägt an (55) – 100433: L342 ohne Eintrag
+GEGENPROBE ohnetische: HL10 schlägt an (17) – 100904: L116 gast ohne tisch (48 m²)
+GEGENPROBE regalgang: HL11 schlägt an (102) – 100433: L342 Verkäuferplatz nicht frei
+GEGENPROBE platztausch: HL12 schlägt an (52) – 100433: L342 Verkäufer näher an der Tür als der Kunde (113/121)
+GEGENPROBE treppennah: HL13 schlägt an (7) – 106981: L457 tresen auf der Treppe
+GEGENPROBE fenstervoll: HL14 schlägt an (2) – 103687: regal (L093, bis 2.00 m) vor Fenster F 890.3,1671.5
+GEGENPROBE tuerteilen: HL1 schlägt an (12) – 103443: L359 mehrere Läden mit Raum an einer Tür (WH64)
+GEGENPROBE lagertuerzu: HL7 schlägt an (19) – 101014: L406 ohne Lager (65 m²)
+GEGENPROBE ohneflip: HL12 schlägt an (2) – 101342: L367 Verkäufer näher an der Tür als der Kunde (76/81)
+GEGENPROBE ohnezone2: HL7 schlägt an (1) – 107397: L270 ohne Lager (89 m²)
+GEGENPROBE zugladen: HL15 schlägt an (89) – 100938: Durchgang 1052.5,1709.7 in verkauf L111
+GEGENPROBE ohnelagerflut: HL7 schlägt an (1) – 107062: L172 ohne Lager (222 m²)
+Gegenproben 17 von 17 rot

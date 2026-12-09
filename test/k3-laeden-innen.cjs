@@ -30,7 +30,7 @@
 //  HL14 Möbel vor Fenstern: kein Möbel, das über die Brüstung reicht (y1 > Unterkante des Fensterbands aus dem Soll), liegt näher als 0,6 m hinter der Mitte einer
 //       Fensterachse F/S des EG (±0,3 m = halbe Mindestbreite jeder Fensteröffnung aus HI2; Fassung 1 nahm Achsbreite − 0,2 m und maß Regale neben dem Loch, LH21, Lage und Richtung aus Soll und Umriss, nicht aus dem Prüfling) – sonst sperrt es den Blick hinein (HI2)
 //  HL1 Zusatz (Fassung 4, WH64): mehrere Läden am selben Türpunkt der Karte (≤ 0,1 m) – genau einer mit Raum, die anderen mit ohneRaum = dessen id
-//  Fassung 6 (Lauf H 15, 09.12.2026, 20:5x, vor dem Bau; Frage 12): 
+//  Fassung 6 (Lauf H 15, 09.12.2026, 20:5x, vor dem Bau; Frage 12; Gegenproben zugladen → HL15, ohnelagerflut → HL7):
 //  HL15 Kein fremder Zugang durch den Laden: keine Öffnung „durchgang“ (Zugang eines Körpers ohne eigene Tür, WH7) auf Höhe des EG mündet in einen Raum
 //       art „laden“ (Punkt 0,4 m hinter der Mitte, Richtung aus dem Umriss) – sonst laufen Bewohner durch Verkaufsraum oder Lager (102292)
 //  Fassung 5 (Lauf H 14, 09.12.2026, 20:0x): keine neue Regel; Gegenproben ohneflip (Schalter nie mit getauschten Seiten, WH68 → HL12) und ohnezone2
@@ -200,7 +200,7 @@ const nLaeden = HS.reduce((s, h) => s + ladenTueren[h.nr].length, 0);
 console.log('HL0 Ladentüren der Karte ' + S.tueren.length + ', ohne Körper mit Raster ' + ohneKoerper + '; Läden an Körpern mit Raster ' + nLaeden + ' in ' + HS.length + ' Körpern');
 const regeln = ['HL1', 'HL2', 'HL3', 'HL4', 'HL5', 'HL6', 'HL7', 'HL8', 'HL9', 'HL10', 'HL11', 'HL12', 'HL13', 'HL14', 'HL15'];
 if (process.argv.includes('--gegenprobe')) {
-  const SOLLROT = { moebelweg: 'HL5', tresenzu: 'HL4', keinlager: 'HL7', tresentuer: 'HL6', vorlagegleich: 'HL2', ohneladen: 'HL1', ohnetische: 'HL10', regalgang: 'HL11', platztausch: 'HL12', treppennah: 'HL13', fenstervoll: 'HL14', tuerteilen: 'HL1', lagertuerzu: 'HL7', ohneflip: 'HL12', ohnezone2: 'HL7' };
+  const SOLLROT = { moebelweg: 'HL5', tresenzu: 'HL4', keinlager: 'HL7', tresentuer: 'HL6', vorlagegleich: 'HL2', ohneladen: 'HL1', ohnetische: 'HL10', regalgang: 'HL11', platztausch: 'HL12', treppennah: 'HL13', fenstervoll: 'HL14', tuerteilen: 'HL1', lagertuerzu: 'HL7', ohneflip: 'HL12', ohnezone2: 'HL7', zugladen: 'HL15', ohnelagerflut: 'HL7' };
   const stich = HS.filter((_, i) => i % 8 === 0); const basis = pruefe(ladeGen(''), ladeGen(''), stich); const roteBasis = new Set(Object.values(basis.rot).flat().map(s => s.split(':')[0]));
   const gruen = stich.filter(h => !roteBasis.has(String(h.nr))); console.log('Gegenproben auf ' + gruen.length + ' grünen Körpern (Stichprobe ' + stich.length + ')');
   // treppennah: Läden mit einer Treppe im Laden sind selten (Stichprobe trifft sie kaum) – diese Gegenprobe läuft über alle grünen Körper mit einem Lauf im EG
@@ -215,7 +215,10 @@ if (process.argv.includes('--gegenprobe')) {
   // ohneflip / ohnezone2 (Lauf H 14, Fassung 5, vor dem Bau der Gegenproben): Schalter-Läden bzw. Läden mit neuer Lagerwand (grün am heutigen Stand)
   const mitSchalter = gruenVon(HS.filter(h => ladenTueren[h.nr].some(q => VA[S.ladenArt[q.id]] === 'schalter')));
   console.log('ohneflip auf ' + mitSchalter.length + ' grünen Körpern mit Schalter');
-  const listeFuer = { treppennah: mitTreppeGruen, tuerteilen: mitGruppe, lagertuerzu: mitLagerWand, ohneflip: mitSchalter, ohnezone2: mitLagerWand };
+  // zugladen / ohnelagerflut (Lauf H 15, Fassung 6): Läden, in die vor WH70 ein Durchgang mündete (alt, Liste aus dem Ausgangswert hl-vorher-lauf15.txt), bzw. mit neuer Lagerwand
+  const vorher15 = (() => { try { return new Set((fs.readFileSync(path.join(ROOT, 'art/karte3/h-innen/hl-vorher-lauf15.txt'), 'utf8').match(/^   (\d+): Durchgang/gm) || []).map(z => +z.trim().split(':')[0])); } catch (e) { return new Set(); } })();
+  const mitZugang = gruenVon(HS14.filter(h => vorher15.has(h.nr))); console.log('zugladen auf ' + mitZugang.length + ' grünen Körpern (vor WH70 mit Durchgang in den Laden)');
+  const listeFuer = { treppennah: mitTreppeGruen, tuerteilen: mitGruppe, lagertuerzu: mitLagerWand, ohneflip: mitSchalter, ohnezone2: mitLagerWand, zugladen: mitZugang, ohnelagerflut: mitLagerWand };
   let ok = 0; for (const [mut, r] of Object.entries(SOLLROT)) { const e = pruefe(ladeGen(mut), ladeGen(mut), listeFuer[mut] || gruen); const n = (e.rot[r] || []).length; console.log('GEGENPROBE ' + mut + ': ' + r + (n ? ' schlägt an (' + n + ')' : ' BLEIBT GRÜN') + ' – ' + ((e.rot[r] || [])[0] || '')); if (n) ok++; }
   console.log('Gegenproben ' + ok + ' von ' + Object.keys(SOLLROT).length + ' rot'); process.exit(ok === Object.keys(SOLLROT).length ? 0 : 1);
 }

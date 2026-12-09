@@ -44,7 +44,7 @@
   function erstelle(S, mut) {
     mut = mut || '';
     const idx = {}, gesch = {}; for (const h of S.haeuser) { idx[h.nr] = h; (gesch[h.haus] = gesch[h.haus] || []).push(h); }
-    const cache = {}, zugCache = {};
+    const cache = {}, zugCache = {}, vorbau = {};   // vorbau (Lauf H 15, Zeit): Probebau der Prüfung WH70, gilt nur mit dem endgültigen Zugang des Hauses
     // H2a: Ladenmodul (Node: Datei daneben; Browser: nur wenn eingebettet, Schalter MH_H2). Ohne Modul baut der Erzeuger wie vor H2a (Läden in Zimmern, Treppenhaus auch hinter Ladentüren).
     const LA = (typeof module !== 'undefined' && module.exports) ? (() => { try { return require('./innen_laden.js').InnenLaden; } catch (e) { return null; } })() : (wurzel.K3 && wurzel.K3.InnenLaden);
     const LADEN = !!LA && mut !== 'ohneladen';
@@ -75,13 +75,14 @@
     function zugaenge(haus) {
       if (zugCache[haus]) return zugCache[haus];
       const verboten = new Set(); let out = zugaengeRoh(haus, verboten);
-      if (LADEN && mut !== 'zugladen') for (let runde = 0; runde < 4; runde++) { zugCache[haus] = out; let neu = 0;
+      const weg = () => { for (const k of gesch[haus] || []) delete vorbau[k.nr]; };
+      if (LADEN && mut !== 'zugladen') for (let runde = 0; runde < 4; runde++) { zugCache[haus] = out; let neu = 0; weg();
         const ziele = [...new Set(out.map(z => z.b))].filter(nr => (LT[nr] || []).length || idx[nr].waende.some(W => W.achsen.some(a => a.r === 'L')));
-        for (const nr of ziele) { const b = bau(idx[nr]); if (!b) continue; const RG = b.aus.raeume.filter(r => r.geschoss === 0 && r.art === 'laden');
+        for (const nr of ziele) { const b = bau(idx[nr]); if (!b) continue; vorbau[nr] = b; const RG = b.aus.raeume.filter(r => r.geschoss === 0 && r.art === 'laden');
           for (const z of out) { if (z.b !== nr || verboten.has(z.a + '>' + z.b)) continue; const o = b.aus.oeffnungen.find(o => o.art === 'durchgang' && Math.abs(o.c[0] - z.c[0]) < 1e-3 && Math.abs(o.c[1] - z.c[1]) < 1e-3);
             if (!o || Math.abs(o.y0 - idx[nr].z) > 0.3) continue; const n = wandRicht(b.P, o.i, o.c).n, q = [o.c[0] + n[0] * 0.4, o.c[1] + n[1] * 0.4];
             if (RG.some(r => drin(r.poly, q[0], q[1]))) { verboten.add(z.a + '>' + z.b); neu++; } } }
-        delete zugCache[haus]; if (!neu) break; out = zugaengeRoh(haus, verboten); }
+        delete zugCache[haus]; if (!neu) break; weg(); if (runde === 3) break; out = zugaengeRoh(haus, verboten); }
       return (zugCache[haus] = out); }
 
     function bau(h) {
@@ -449,7 +450,7 @@
       const oJe = {}; for (const o of O) (oJe[o.i] = oJe[o.i] || []).push(o);
       return { h, P, Y, s, O, oJe, laeufe, TH, jeG, ebeneVon, hoeheG, bodenLoch, aus, zonen: loecherZ, moebel };
     }
-    const hol = nr => cache[nr] !== undefined ? cache[nr] : (cache[nr] = idx[nr] ? bau(idx[nr]) : null);
+    const hol = nr => { if (cache[nr] !== undefined) return cache[nr]; if (!idx[nr]) return (cache[nr] = null); zugaenge(idx[nr].haus); const v = vorbau[nr]; delete vorbau[nr]; return (cache[nr] = v || bau(idx[nr])); };
 
     function boden(nr, x, z, y) { const b = hol(nr); if (!b || !drin(b.P, x, z)) return null; let best = null; const nimm = v => { if (v <= y + M.stufe + 1e-9 && (best === null || v > best)) best = v; };
       const imLoch = b.zonen.some(Z => drin(Z, x, z));

@@ -1,0 +1,18 @@
+HL0 Ladentüren der Karte 443, ohne Körper mit Raster 0; Läden an Körpern mit Raster 448 in 439 Körpern
+HL1 grün
+HL2 grün
+HL3 grün
+HL4 grün
+HL5 grün
+HL6 grün
+HL7 grün
+HL8 grün
+HL9 grün
+HL10 grün
+HL11 grün
+HL12 grün
+HL13 grün
+HL14 grün
+HL15 grün
+Zeit der Läden je Körper (Zusatz): Mittel 16.7 ms, höchstens 150 ms grün
+ALLES GRÜN
