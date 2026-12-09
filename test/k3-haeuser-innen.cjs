@@ -141,6 +141,12 @@ function pruefe(Gen, HS, Gen2) {
           if (ok('HI5', bm <= REGELN.tol && !so.rasterKante.has(bi), nr + ': eigener Zugang nicht auf einer Wand ohne Raster (' + bm.toFixed(2) + ' m, Wand ' + bi + ')')) {
             if (o.art === 'durchgang') ok('HI5', innenKante(h, bi) && (GESCHW[h.haus] || []).some(k => k.nr !== nr && ((Gen.haus(k.nr) || {}).oeffnungen || []).some(q => q.art === 'durchgang' && Math.hypot(q.c[0] - o.c[0], q.c[1] - o.c[1]) <= REGELN.tol)), nr + ': Durchgang ohne Gegenstück am Nachbarkörper');
             const wa = G.wand(h.p, bi, o.c); starts = [{ c: o.c, n: wa.n, y: o.y0, haupt: true }]; } } }
+      // WH56 (Lauf H 11): Hat der Körper im Soll nur Ladentüren (L) und Obergeschosse, gilt eine Hoftür des Erzeugers als Hauseingang – unter denselben
+      // Bedingungen wie der eigene Zugang oben (WH7): auf einer Wand ohne Raster, am Umriss. Die Ladentüren bleiben Starts.
+      if (starts.length && so.tueren.every(t => t.r === 'L') && h.geschosse >= 2) for (const o of O.filter(q => q.art === 'tuer' && (q.hof || q.r === 'Hof') && Math.abs(q.y0 - h.z) < 0.3)) {
+        let bi = -1, bm = 1e9; for (let i = 0; i < h.p.length; i++) { const e = G.abst(o.c[0], o.c[1], h.p[i], h.p[(i + 1) % h.p.length]); if (e < bm) { bm = e; bi = i; } }
+        Z.zugangEigen++;
+        if (ok('HI5', bm <= REGELN.tol && !so.rasterKante.has(bi), nr + ': Hoftür nicht auf einer Wand ohne Raster (' + bm.toFixed(2) + ' m, Wand ' + bi + ')')) { const wa = G.wand(h.p, bi, o.c); starts.forEach(q => { q.haupt = false; }); starts.unshift({ c: o.c, n: wa.n, y: o.y0, haupt: true }); } }
       if (ok('HI5', starts.length > 0, nr + ': keine Tür, kein Zugang') && R.length) {
         const xs = h.p.map(q => q[0]), zs = h.p.map(q => q[1]), x0 = Math.min(...xs) - 1, z0 = Math.min(...zs) - 1, nx = Math.ceil((Math.max(...xs) + 1 - x0) / REGELN.raster), nz = Math.ceil((Math.max(...zs) + 1 - z0) / REGELN.raster);
         const flute = st => { const sx = Math.round((st.c[0] + st.n[0] * REGELN.tuerTief - x0) / REGELN.raster), sz = Math.round((st.c[1] + st.n[1] * REGELN.tuerTief - z0) / REGELN.raster);
