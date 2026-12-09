@@ -1,0 +1,18 @@
+HL0 Ladentüren der Karte 443, ohne Körper mit Raster 0; Läden an Körpern mit Raster 448 in 439 Körpern
+Gegenproben auf 53 grünen Körpern (Stichprobe 55)
+treppennah auf 407 grünen Körpern mit Lauf im EG
+tuerteilen auf 3, lagertuerzu auf 25 grünen Körpern
+GEGENPROBE moebelweg: HL5 schlägt an (50) – 100433: L342 Tresen nicht fest
+GEGENPROBE tresenzu: HL4 schlägt an (126) – 100433: L342 Raum 100433-G0-2 (verkauf) nicht erreicht
+GEGENPROBE keinlager: HL7 schlägt an (50) – 100433: L342 ohne Lager (425 m²)
+GEGENPROBE tresentuer: HL6 schlägt an (555) – 100433: tresen vor Außentür 899,1996 t 0.1
+GEGENPROBE vorlagegleich: HL2 schlägt an (26) – 100492: L149 boxkeller Vorlage theke statt halle
+GEGENPROBE ohneladen: HL1 schlägt an (53) – 100433: L342 ohne Eintrag
+GEGENPROBE ohnetische: HL10 schlägt an (17) – 100904: L116 gast ohne tisch (48 m²)
+GEGENPROBE regalgang: HL11 schlägt an (100) – 100433: L342 Verkäuferplatz nicht frei
+GEGENPROBE platztausch: HL12 schlägt an (50) – 100433: L342 Verkäufer näher an der Tür als der Kunde (113/121)
+GEGENPROBE treppennah: HL13 schlägt an (7) – 106981: L457 tresen auf der Treppe
+GEGENPROBE fenstervoll: HL14 schlägt an (2) – 103687: regal (L093, bis 2.00 m) vor Fenster F 890.3,1671.5
+GEGENPROBE tuerteilen: HL1 schlägt an (12) – 103443: L359 mehrere Läden mit Raum an einer Tür (WH64)
+GEGENPROBE lagertuerzu: HL7 schlägt an (19) – 101014: L406 ohne Lager (65 m²)
+Gegenproben 13 von 13 rot

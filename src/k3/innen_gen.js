@@ -15,7 +15,7 @@
   const drin = (P, x, z) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j];
     if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
   const abst = (x, z, a, b) => { const dx = b[0] - a[0], dz = b[1] - a[1], l2 = dx * dx + dz * dz || 1e-12; const t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / l2));
-    return Math.hypot(x - a[0] - t * dx, z - a[1] - t * dz); };
+    const ex = x - a[0] - t * dx, ez = z - a[1] - t * dz; return Math.sqrt(ex * ex + ez * ez); };   // Lauf H 13 (Zeit): sqrt statt Math.hypot (Math.hypot ist in V8 langsam; gleicher Wert bis auf die letzte Stelle)
   const randAbst = (P, x, z) => { let m = 1e9; for (let i = 0; i < P.length; i++) m = Math.min(m, abst(x, z, P[i], P[(i + 1) % P.length])); return m; };
   const schnitt = (p, q, a, b) => { const rx = q[0] - p[0], rz = q[1] - p[1], sx = b[0] - a[0], sz = b[1] - a[1], d = rx * sz - rz * sx; if (Math.abs(d) < 1e-12) return null;
     const t = ((a[0] - p[0]) * sz - (a[1] - p[1]) * sx) / d, u = ((a[0] - p[0]) * rz - (a[1] - p[1]) * rx) / d; return (t >= 0 && t <= 1 && u >= 0 && u <= 1) ? t : null; };

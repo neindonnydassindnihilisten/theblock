@@ -1,0 +1,2 @@
+# Gegenprobe Lauf H 13: Kurzweg in flutOk ohne Prüfung des Zusammenhangs (immer „R ohne B“) gegen den echten Stand – der Vergleich muss Unterschiede zeigen
+gleich 348 von 416 anders 68 100433,100516,100668,100926,100987,101011,101012,101077,101540,101608,101699,102740,103092,103106,103134,103148,103443,104582,104623,104625
