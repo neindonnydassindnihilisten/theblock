@@ -2079,6 +2079,19 @@ if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
             soll='Aktionsschicht (Paket M1c, Plan M1 „Aktionsschicht aus dem Gamedesign“): ' + _soll + ' Alle Handlungen kommen aus der Liste docs/plan/aktionen-liste.md, ob sie gehen, sagt der Kern (Grund in eckigen Klammern).',
             fehlt='Texte und Taste sind Platzhalter (Taste E Vorschlag W-M1-9, kippbar); keine Gestaltung (kommt mit U); Auto klauen wird überall angeboten (W-M1-4).'))
 # MH-M M1c Ende
+# MH-M U1 Anfang (Strang M, Auftrag 2026-12-09-0818-u1, Bauzettel docs/plan/bauzettel-menue-mh.md): Sprungpunkte „Test: Menü – …“ (Start; vor der Wohnung der Probe A11)
+if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
+    _s0 = D['orte'][0]
+    _mu = [dict(n='Test: Menü – Pause und Einstellungen', x=_s0['x'], z=_s0['z'], blick=_s0.get('blick', 0.0), fest=1, neu=1, k='Neu zum Testen',
+        soll='Hauptmenü und Pause (Paket U1, Plan U „UI und Hauptmenü“, Wunsch 09.12., 00:19): Die Datei startet im Hauptmenü (Welt steht). Hier: Esc oder P = Pause (Welt und Ton stehen); Einstellungen: Auflösung 100/75/50 %, Lautstärke, stumm, Startsicht, Tasten umbelegen (Taste wählen, neue Taste drücken; Esc und 1–4 sind fest). Einstellungen bleiben nach dem Neuladen. Pause → Hauptmenü und Beenden fragen nach.',
+        fehlt='Aussehen und Texte sind Platzhalter (Papier, Schrift, [Untertitel]); keine Bilder; HUD, Karte, Telefon, Inventar, Statistik kommen mit U2/U3.')]
+    _a11o = next((o for o in D['orte'] if o['n'].startswith('Test: A11 – Speichern in der eigenen Wohnung')), None)
+    if _a11o:
+        _mu.append(dict(n='Test: Menü – Speichern als Seite', x=_a11o['x'], z=_a11o['z'], blick=_a11o.get('blick', 0.0), fest=1, neu=1, k='Neu zum Testen',
+            soll='Speichern als abgerissene Seite (Entscheidung 09.12., 00:36): erst die Wohnung hier kaufen (Entwickler-Menü H → „Ausbau A5 (Probe): Immobilien“ → Geld aufs Konto, Wohnung kaufen), dann Esc → Speichern. Jede Speicherung wird eine Seite, die älteren bleiben als Reste am Rand; die jüngsten 4 lassen sich laden (Pause oder Hauptmenü → Laden). Speichern geht nur an oder in der eigenen Wohnung, ohne Fahndung (Regel von A11, spielstand.js) – sonst steht der Grund grau daneben.',
+            fehlt='Ältere Seiten als 4 sind nur noch Reste (Speicher des Browsers); Laden lädt die Seite neu, wenn schon gespielt wurde; Speicherorte außer der eigenen Wohnung (Kesselhaus) kommen mit K1.'))
+    for _i, _o in enumerate(_mu): D['orte'].insert(1 + _i, _o)
+# MH-M U1 Ende
 # SPIELFASSUNG Anfang: Böden, Himmel, Zugänge (Auftrag 2026-12-03-2135-boden-zugaenge, Bauzettel docs/plan/bauzettel-boden-zugaenge.md) – nur mit SPIEL_KIT=1 und
 # SPIEL_BODEN=probe (Flächen und Türbilder bis 120 m um die 6 Probestellen, Regel 18) oder SPIEL_BODEN=stadt. Himmel, Marken und Taste O gelten überall (Bedienung, keine Bauregel).
 _SBo = os.environ.get('SPIEL_BODEN')
@@ -2300,6 +2313,19 @@ if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
     _k = html.rindex('</script></body></html>')
     html = html[:_k] + '</script><script>' + open('src/k3/aktionen.js').read() + '\n;' + open('tools/karte3/aktionen_schicht.js').read() + html[_k:]
 # MH-M M1c Ende
+# MH-M U1 Anfang: Hauptmenü und Pause – Haken im Motor (Spielschritt anhalten, Auflösung), früher Teil direkt nach <body>, Kern und Schicht nach allen anderen
+if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
+    _alt = 'zuletzt=t;schritt(dt);'
+    assert html.count(_alt) == 1, 'U1: Spielschritt im Motor nicht genau einmal gefunden'
+    html = html.replace(_alt, 'zuletzt=t;if(!window.__pause)schritt(dt);')
+    _alt = 'Math.min(devicePixelRatio,2)'
+    assert html.count(_alt) == 2, 'U1: Zeichenpuffer im Motor nicht genau zweimal gefunden'
+    html = html.replace(_alt, 'Math.min(devicePixelRatio,2)*(window.__aufl||1)')
+    assert html.count('<body>') == 1, 'U1: <body> nicht genau einmal gefunden'
+    html = html.replace('<body>', '<body><script>' + open('tools/karte3/menue_frueh.js').read() + '\n</script>')
+    _k = html.rindex('</script></body></html>')
+    html = html[:_k] + '</script><script>' + open('src/k3/menue.js').read() + '\n;' + open('tools/karte3/menue_schicht.js').read() + html[_k:]
+# MH-M U1 Ende
 html = html.replace('__MB__', '%.1f' % (len(html.encode()) / 1e6))
 AUS = os.environ.get('AUS') or 'dist/der-block-karte3.html'
 os.makedirs('dist', exist_ok=True); open(AUS, 'w').write(html)

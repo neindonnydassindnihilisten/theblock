@@ -1,0 +1,59 @@
+// THE BLOCK – Menü, früher Teil (Strang M, Paket U1; Auftrag 2026-12-09-0818-u1; Bauzettel docs/plan/bauzettel-menue-mh.md). Steht als erstes Skript direkt nach <body>
+// (welt3.py, Block „MH-M U1“), vor dem Motor und allen Schichten, weil die anderen Schichten ihre Tasten in der Erfassung abfangen (Annahme 4):
+//  – Tastenwächter: bei offenem Menü gehören alle Tasten dem Menü; sonst leitet er umbelegte Tasten auf die Taste der Grundbelegung um (Kern menue.js, uebersetze).
+//  – Ton-Regler: jede Verbindung einer Klangquelle zum Ausgang läuft über einen Regler je AudioContext (Lautstärke, stumm; Pause hält den Ton an).
+//  – Welt beim Start angehalten (window.__pause), solange das Menü an ist.
+// Menü an: ?menue=1 erzwingt, ?menue=0 schaltet aus; unter Automatisierung (navigator.webdriver) ohne ?menue=1 aus, damit die vorhandenen Welttests wie bisher laufen (W-U1-1).
+(function () {
+  'use strict';
+  const Q = new URLSearchParams(location.search), GEGEN = Q.get('menueGegenprobe') || '';
+  const an = Q.get('menue') === '1' || (Q.get('menue') !== '0' && !navigator.webdriver);
+  window.__menueAn = an && GEGEN !== 'start';
+  window.__menueGegen = GEGEN;
+  if (!an) return;
+  // Welt angehalten bis „Neues Spiel“/„Laden“; #menue-neu startet sofort (Neues Spiel aus laufender Welt)
+  if (GEGEN === 'pause') Object.defineProperty(window, '__pause', { get: () => false, set() {}, configurable: true });
+  else window.__pause = location.hash !== '#menue-neu';
+  // Auflösung aus den gespeicherten Einstellungen schon vor dem ersten Bild (die Schicht prüft und setzt sie danach mit dem Kern)
+  try { const e = JSON.parse(localStorage.getItem('theblock-menue-einst') || 'null'); const a = e && e.grafik && e.grafik.aufl; if (GEGEN !== 'aufl' && [1, 0.75, 0.5].includes(a)) window.__aufl = a; } catch (x) { }
+
+  // ---------- Tastenwächter ----------
+  const KEY = { Space: ' ', ShiftLeft: 'Shift', ShiftRight: 'Shift', Enter: 'Enter', Escape: 'Escape' };
+  const keyVon = c => KEY[c] || (/^Key[A-Z]$/.test(c) ? c.slice(3).toLowerCase() : /^Digit\d$/.test(c) ? c.slice(5) : c);
+  function waechter(e) {
+    if (e.__menue || GEGEN === 'tasten') return;
+    const s = window.__menueSchicht;
+    if (!s) return;
+    if (s.offen()) { e.stopImmediatePropagation(); e.preventDefault(); if (e.type === 'keydown') s.taste(e); return; }
+    const M3 = window.K3 && window.K3.Menue3, ein = s.einst();
+    if (!M3 || !ein || !ein.tasten || !Object.keys(ein.tasten).length) return;
+    if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    const u = M3.uebersetze(ein, e.code);
+    if (u === e.code) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    if (u === null) return;                                   // Taste ist frei geworden
+    const n = new KeyboardEvent(e.type, { code: u, key: keyVon(u), bubbles: true, cancelable: true, repeat: e.repeat, shiftKey: e.shiftKey, ctrlKey: e.ctrlKey, altKey: e.altKey });
+    n.__menue = 1; (e.target || document).dispatchEvent(n);
+  }
+  addEventListener('keydown', waechter, true); addEventListener('keyup', waechter, true);
+
+  // ---------- Ton-Regler ----------
+  const REG = new Map(); let laut = 0.8;
+  try { const e = JSON.parse(localStorage.getItem('theblock-menue-einst') || 'null'); if (e && e.ton) laut = e.ton.stumm ? 0 : e.ton.gesamt; } catch (x) { }
+  const AN = window.AudioNode && AudioNode.prototype.connect;
+  if (AN && window.AudioDestinationNode) {
+    AudioNode.prototype.connect = function (ziel, ...r) {
+      if (ziel instanceof AudioDestinationNode && !this.__menueRegler) {
+        const c = this.context; let g = REG.get(c);
+        if (!g) { g = c.createGain(); g.__menueRegler = true; AN.call(g, c.destination); g.gain.value = laut; REG.set(c, g); if (window.__pause && c.state === 'running') c.suspend(); }
+        AN.call(this, g, ...r); return ziel;
+      }
+      return AN.call(this, ziel, ...r);
+    };
+  }
+  window.__menueTon = {
+    regler: () => [...REG.values()],
+    setze: v => { laut = v; for (const g of REG.values()) g.gain.value = v; },
+    halt: an => { for (const c of REG.keys()) { try { if (an && c.state === 'running') c.suspend(); else if (!an && c.state === 'suspended') c.resume(); } catch (x) { } } }
+  };
+})();

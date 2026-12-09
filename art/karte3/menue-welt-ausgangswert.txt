@@ -1,0 +1,12 @@
+Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html · sha1 0079360141d9
+MW0 geladen; Fehler: 0
+ABBRUCH: ohne Schicht
+  ✗ MW0 – Schicht window.__menue fehlt
+  ✗ MW1 – nicht erreicht (ohne Schicht)
+  ✗ MW2 – nicht erreicht (ohne Schicht)
+  ✗ MW3 – nicht erreicht (ohne Schicht)
+  ✗ MW4 – nicht erreicht (ohne Schicht)
+  ✗ MW5 – nicht erreicht (ohne Schicht)
+  ✗ MW6 – nicht erreicht (ohne Schicht)
+ERGEBNIS: 0 von 7 Prüfungen grün
+EXIT 1
