@@ -2,7 +2,7 @@
 
 Auftrag im Wortlaut: „Geplanter Lauf Strang H (strang-lauf.md 6b): F1 Auto-Bild der fahrbaren Wagen. Fehler 09.12., 01:18: „gezeichnete Autotexturen verschwinden, wenn man sich in ein Auto setzt“."
 
-**3 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 2**
+**3 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 3**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
@@ -22,7 +22,7 @@ Auftrag im Wortlaut: „Geplanter Lauf Strang H (strang-lauf.md 6b): F1 Auto-Bil
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 7 |
 | Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „autobild“ um 2026-12-09 03:15, Quellen-Check bestanden |
-| Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
+| Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✗ | FEHLER: kurzstand-m.md: 03:50 liegt nach der letzten Änderung der Datei (03:44) · wahlen-m.md: 03:05 liegt nach der letzten Änderung der Datei (03:01) · wahlen-m.md: 03:05 liegt nach der letzten Änder |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (17 SB-Regeln) |
 | Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 4 Docs gelesen und belegt |
@@ -33,4 +33,5 @@ Auftrag im Wortlaut: „Geplanter Lauf Strang H (strang-lauf.md 6b): F1 Auto-Bil
 
 ## Fehler
 - Daueranforderung „Quellen-Check bestanden" nicht bestanden – FEHLER (1): (Rückgabewert 1)
+- Daueranforderung „Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25)" nicht bestanden – FEHLER: kurzstand-m.md: 03:50 liegt nach der letzten Änderung der Datei (03:44) · wahlen-m.md: 03:05 liegt nach der letzten Änderung der Datei (03:01) · wahlen-m.md: 03:05 liegt nach der letzten Änder
 - Daueranforderung „Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute)" nicht bestanden – FEHLER: Pfad fehlt: 0-spielversionen/AKTUELL_2026-12-07_hauptspiel-raster-stadt.html (Rückgabewert 1)
