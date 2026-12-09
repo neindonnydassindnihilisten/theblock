@@ -24,35 +24,25 @@ HL1 ROT 23 Befunde an 14 Körpern
    107193: L201 hinter der Tür treppenhaus/undefined/undefined
    107314: L430 hinter der Tür treppenhaus/undefined/undefined
 HL2 grün
-HL3 ROT 5 Befunde an 5 Körpern
+HL3 ROT 4 Befunde an 4 Körpern
    100938: L111 Tresen 0
-   101626: L150 Tresen 0
    101753: L135 Tresen 0
    104889: L035 Tresen 0
    104892: L038 Tresen 0
-HL4 ROT 10 Befunde an 8 Körpern
-   100926: L401 Raum 100926-G0-2 (verkauf) nicht erreicht
-   100926: L401 Raum 100926-G0-4 (lager) nicht erreicht
+HL4 ROT 4 Befunde an 4 Körpern
    100938: L111 ohne Kunden-/Verkäuferplatz
-   101626: L150 ohne Kunden-/Verkäuferplatz
    101753: L135 ohne Kunden-/Verkäuferplatz
    104889: L035 ohne Kunden-/Verkäuferplatz
    104892: L038 ohne Kunden-/Verkäuferplatz
-   106633: L301 Raum 106633-G0-1 (lager) nicht erreicht
-   106633: L301 Raum 106633-G0-3 (lager) nicht erreicht
-   107034: L489 Raum 107034-G0-16 (lager) nicht erreicht
 HL5 grün
 HL6 grün
-HL7 ROT 28 Befunde an 28 Körpern
-   100985: L414 ohne Lager (48 m²)
+HL7 ROT 23 Befunde an 23 Körpern
    102292: L409 ohne Lager (64 m²)
-   105786: L281 ohne Lager (59 m²)
    106193: L449 ohne Lager (93 m²)
    106539: L311 ohne Lager (124 m²)
    106933: L357 ohne Lager (184 m²)
    106966: L351 ohne Lager (498 m²)
    106981: L457 ohne Lager (521 m²)
-   106988: L379 ohne Lager (391 m²)
    107008: L378 ohne Lager (210 m²)
    107013: L050 ohne Lager (218 m²)
    107037: L128 ohne Lager (177 m²)
@@ -66,13 +56,11 @@ HL7 ROT 28 Befunde an 28 Körpern
    107369: L280 ohne Lager (234 m²)
    107385: L267 ohne Lager (605 m²)
    107397: L270 ohne Lager (89 m²)
-   107398: L279 ohne Lager (271 m²)
    107408: L355 ohne Lager (290 m²)
    107418: L274 ohne Lager (271 m²)
    107466: L304 ohne Lager (419 m²)
-   107498: L034 ohne Lager (545 m²)
    107508: L308 ohne Lager (588 m²)
 HL8 grün
 HL9 grün
-Zeit der Läden je Körper (Zusatz): Mittel 20.7 ms, höchstens 223 ms ROT
+Zeit der Läden je Körper (Zusatz): Mittel 21.3 ms, höchstens 203 ms ROT
 NICHT GRÜN

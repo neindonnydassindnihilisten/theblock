@@ -288,7 +288,7 @@
         return grenze0(A, B, g, flurTuer); };
       const grenze0 = (A, B, g, flurTuer) => { const a = ownG(A, g), b = ownG(B, g);
         if (g === 0 && a === b && ladenOwn.has(a) && mut !== 'ladenzimmer') { const lq = lagerQ.get(a), hi = Z => vm !== null ? Z.v0 >= vm - 1e-6 : (zellen.some(z2 => z2.hinten && ladenOwn.has(ownG(z2, 0))) ? !!Z.hinten : Z.q === lq);
-          if (hi(A) === hi(B)) return { keine: true }; if (flurTuer.has('LAGER:' + a)) return { tuer: false }; flurTuer.add('LAGER:' + a); return { tuer: true }; }   /* eine Tür ins Lager je Laden */
+          if (hi(A) === hi(B)) return { keine: true }; return { tuer: true }; }   /* Tür ins Lager je Wandstück (eine Tür je Laden ließ Lagerteile hinter dem Treppenhaus ohne Weg, HI5) */
         if (A.halb && A.halb === B.halb && a === b && !istWohnung(a)) return { keine: true };   // geteilte Wohnzelle im Laden-EG: ein Raum (WH23)
         if (a === b && (a === 'FLUR' || A.schmal || B.schmal)) return { keine: true };
         if (a === b) return { tuer: true };
