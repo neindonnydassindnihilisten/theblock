@@ -93,7 +93,7 @@ const PUNKT = 'Test: Haus begehbar', START = 'Bahnhofsvorplatz (Start)', NR = 10
     return { drin: H.drin(nr, __sp.x, __sp.z) }; }, [NR, tr]);
   ok('HF4', tr && !geh.drin, 'durch das offene Fenster ins Haus gelaufen');
   // HF2 und HF3: Bildpunkte mit und ohne Schnitt im selben Bild (Ego-Sicht, dt 0)
-  const pix = await p.evaluate(async ([nr, O]) => { const H = __hausInnen(), Fn = H.fenster, h = H.soll(nr); if (!Fn) return null;
+  const pix = await p.evaluate(async ([nr, O, FB]) => { const H = __hausInnen(), Fn = H.fenster, h = H.soll(nr); if (!Fn) return null;
     const auf = (x, z, y, blick, neig) => { __sp.x = x; __sp.z = z; __steht(y); __sp.blick = __kam.gier = blick; __kam.modus = 2; if (neig !== undefined) __kam.neig = neig; };
     const fA = O.find(o => o.art === 'fenster' && o.j === 0), fO = O.find(o => o.art === 'fenster' && o.j === 1), K = window.__raster.m[nr];
     let B = null; for (const nn of H.aktiv()) { const KK = window.__raster.m[nn]; if (!KK || B) continue; for (const W of KK.waende) for (const a of W.achsen) if (!B && a.r === 'B') B = Object.assign({ wi: W.i, nr: nn }, a); }   /* Testhaus ohne Mauerstück: nächstes erzeugtes Haus mit einem */
@@ -101,13 +101,15 @@ const PUNKT = 'Test: Haus begehbar', START = 'Bahnhofsvorplatz (Start)', NR = 10
     // von außen auf das EG-Fenster (6 m davor)
     const w = H.wand(nr, fA.i), feld = __hfFelder(fA.key, fA.c[0], fA.ym, fA.c[1]);
     auf(fA.c[0] + w.n[0] * 6, fA.c[1] + w.n[1] * 6, h.z, Math.atan2(-w.n[0], w.n[1]), 0);
-    // Ecke des Feldes (2 % innen): aus der Achse (Breite b) und den Grenzen des EG-Bandes
-    const ecke = [fA.c[0] - w.d[0] * fA.b * 0.48, fA.y0 - 0.02, fA.c[1] - w.d[1] * fA.b * 0.48];
-    const a1 = mess([[fA.c[0] + w.n[0] * 0.01, fA.ym, fA.c[1] + w.n[1] * 0.01], [ecke[0] + w.n[0] * 0.01, Math.max(h.z + 0.1, ecke[1] - 0.3), ecke[2] + w.n[1] * 0.01]]);
+    // Punkt am Seitenrand des Feldes (3 % vom Rand, halbe Höhe): aus den vier Ecken des Feldes, wie es vor dem ersten Besuch im Puffer stand (Fassung 1 nahm die Breite der Öffnung
+    // statt des Feldes und lag 0,3 m unter dem Feld im Sockel – Gegenprobe ohnerahmen blieb grün)
+    const fb = FB[O.indexOf(fA)], E0 = [fb[0], fb[1], fb[2]], E1 = [fb[8], fb[9], fb[10]], E5 = [fb[40], fb[41], fb[42]], at = (s, t) => [0, 1, 2].map(k => E0[k] + (E1[k] - E0[k]) * s + (E5[k] - E0[k]) * t);
+    const rp = at(0.03, 0.5);
+    const a1 = mess([[fA.c[0] + w.n[0] * 0.01, fA.ym, fA.c[1] + w.n[1] * 0.01], [rp[0] + w.n[0] * 0.01, rp[1], rp[2] + w.n[1] * 0.01]]);
     let bm = null; if (B) { const wb = H.wand(B.nr, B.wi), hb = H.soll(B.nr); auf(B.c[0] + wb.n[0] * 6, B.c[1] + wb.n[1] * 6, hb.z, Math.atan2(-wb.n[0], wb.n[1]), 0); bm = mess([[B.c[0] + wb.n[0] * 0.01, hb.z + Math.min(hb.eg, 2.5) / 2, B.c[1] + wb.n[1] * 0.01]])[0]; }
     // von innen auf ein OG-Fenster (1,5 m innen)
     let b1 = null; if (fO) { const wo = H.wand(nr, fO.i); auf(fO.c[0] - wo.n[0] * 1.5, fO.c[1] - wo.n[1] * 1.5, h.z + h.eg, Math.atan2(wo.n[0], -wo.n[1]), 0); b1 = mess([[fO.c[0], fO.ym, fO.c[1]]])[0]; }
-    void feld; return { hinein: a1[0], rahmen: a1[1], mauer: bm, hinaus: b1 }; }, [NR, O.O]);
+    void feld; return { hinein: a1[0], rahmen: a1[1], mauer: bm, hinaus: b1 }; }, [NR, O.O, vor.map(v => v.bytes)]);
   console.log('HF2/3', JSON.stringify(pix)); await p.screenshot({ path: 'hf3-fenster.png' });
   ok('HF3', pix && pix.hinein !== null && pix.hinein > 40, 'Blick hinein ändert sich nicht: ' + JSON.stringify(pix));
   ok('HF3', pix && pix.hinaus !== null && pix.hinaus > 40, 'Blick hinaus ändert sich nicht: ' + JSON.stringify(pix));

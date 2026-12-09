@@ -2069,8 +2069,16 @@ if os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1' and D.get('r
         soll='Häuser begehbar (Strang H, Paket H1c): vor dir die Haustür eines Altbaus. Geh mit W hinein – kein Schnitt, keine Blende. Hinter der Tür das Treppenhaus: die Treppe hinauf in alle Geschosse, '
              'links und rechts die Wohnungen mit Zimmern und Türen. Jedes Haus mit Fassaden-Raster im Umkreis von 60 m ist so begehbar (jedes Bild wird höchstens ein Haus erzeugt; '
              'große Häuser können beim Erzeugen kurz ruckeln). Achte auf: kommst du durch jede Haustür, hältst du an jeder Wand und jedem Fenster, fällst du nirgends durch, findest du die Treppe.',
-        fehlt='Grauraum: Wände, Böden, Decken und Treppen sind graue Kästen, keine Möbel, keine Bilder. Fenster sind außen noch zu (H1b), drinnen sieht man die Fassade von innen. '
+        fehlt='Grauraum: Wände, Böden, Decken und Treppen sind graue Kästen, keine Möbel, keine Bilder. Fenster sind seit H1b echte Öffnungen (Sprungpunkt „Test: Fenster offen“). '
               'Von oben (Sicht 1) und isometrisch deckt das Dach das Haus zu (Schnitt fehlt noch). Ladentüren mit eigenem Türbild (Läden ohne Raster) sind vom Türbild versperrt. Im Auto bleiben die Häuser massiv.'))
+    # MH-H H1b (Auftrag 2026-12-09-1048-h1b): 8 m vor derselben Haustür, Blick auf die Fassade
+    D['orte'].insert(1, dict(n='Test: Fenster offen', x=round(_tp[0] + _n[0] * 8, 2), z=round(_tp[1] + _n[1] * 8, 2), blick=round(math.atan2(-_n[0], _n[1]), 3), fest=1, neu=1, k='Neu zum Testen',
+        soll='Fenster als Öffnungen (Strang H, Paket H1b): vor dir die Fassade eines Altbaus. Die Fenster und die Haustür sind jetzt echte Löcher in der gezeichneten Fassade: '
+             'von draußen siehst du durch das Glas in die (grauen) Räume, von drinnen hinaus auf die Straße. Innen haben die Fenster eine Laibung und ein Brett, die Brüstung liegt rund 0,9 m hoch. '
+             'Das gilt für jedes Haus mit Fassaden-Raster im Umkreis von 60 m. Geh hinein (W), die Treppe hinauf, stell dich ans Fenster. '
+             'Achte auf: passt der gezeichnete Rahmen um das Loch, sieht das Glas nach Glas aus, ist von außen ein Feld zu viel oder zu wenig weg, flackert beim Näherkommen etwas.',
+        fehlt='Das Loch sitzt an der Achsmitte mit der Größe des Erzeugers; der gezeichnete Fensterrahmen im Bild ist manchmal anders groß oder etwas versetzt (Teile des Rahmens fehlen oder Glas im Bild bleibt stehen). '
+              'Glas zerbricht nur über die Schnittstelle (noch nicht beim Schuss). Durch Fenster kann man nicht klettern oder springen. Von oben (Sicht 1) bleibt das Dach zu; isometrisch sieht man durch die Fenster hinein.'))
 # MH-H H1 Ende
 # MH-M M1c Anfang (Strang M, Auftrag 2026-12-09-0718-m1c, Bauzettel docs/plan/bauzettel-aktionen-mh.md Abschnitt 9): Sprungpunkte „Test: Aktion – …“ an Orten der Aktionsschicht,
 # je der Ort seiner Art, der dem Start am nächsten liegt (aus denselben Daten, die die Kerne lesen). Nur mit SPIEL=1 und MH_M=1.

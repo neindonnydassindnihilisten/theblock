@@ -104,13 +104,37 @@ Behoben: **1** über dem Dach / unter dem Haus entscheidet wieder der Motor (Ant
 Prüfung geschärft: **9** HW7 mit 400 Punkten auch in Häusern und vor Fassaden, drei Höhen, `bodenY` ohne Bezug, Passant in der Haustür gesperrt; **10** Auto wirklich besetzt (`imAuto`), muss sich bewegen; **17** HW3 über `gang()` in jedem Geschoss, Laibungen, Ecken; **19** alle steigenden Läufe begehen, jedes Geschoss ist Ende eines Laufs, hinunter; **21** Dreiecke des Testhauses, Kamera unter der Decke; **22** Gegenproben `kamera` (HW8) und `aussen` (HW7) neu, Ergebnisse abgelegt.
 Offen mit Grund: **8** Kopf berichtigt (die Schicht hängt vor Aktions- und Menüschicht; beide wickeln `blockiert`/`bodenY` nicht); ein Haus mit Innenraum aus `innen.js` (Kneipe, Lagerhalle) und Erzeuger zugleich – ist das Haus ein Raum aus `innen-daten.json`, hat sein Körper `k = 0` und keinen Eintrag; der Erzeuger würde trotzdem `boden` liefern (H2 ordnet die Häuser zu). **14** Körper eines Hauses innen nur über die Durchgänge des Erzeugers (WH7) verbunden – kein eigener Test in H1c. **15** kein Befund. **18** „oben stehen“ misst nur Halten ohne Bewegung. **20** HW5 misst die Schnittstelle für H5, nicht die Kamera (die prüft HW8). **25** Haus doppelt im Speicher (Kopie für das Bild) – rund 60 Häuser, hingenommen. **26** Kamera-Suche bis rund 20 000 Abstandsrechnungen je Bild im Haus – am Mac zu messen.
 
+### H1b Fenster als Öffnungen (Lauf H 8, 09.12.2026, 10:48–; Auftrag 2026-12-09-1048-h1b)
+**Was gebaut wird:** in der Schicht `haus_innen_schicht.js` (Abschnitt „H1b“) und ein Haken im Raster-Code (`MH-H H1b` in `welt3.py`, nur `MH_H=1`): der Raster-Code merkt beim Bau je Feld die Lage im Bildpuffer des Motors (`HV(key)` = Ecken bisher / 8; Achse `v`, Obergeschosse `W.ogv`) – das Bild selbst bleibt byte-gleich. Für jeden erzeugten Körper (Umkreis 60 m): je Öffnung des Erzeugers (Fenster F/S/OG und Haustür T/H) das Feld darüber im Puffer ausblenden (48 Zahlen 0, `bufferSubData`), das Feld als **Rahmen** um das Loch neu zeichnen (acht Stücke, gleiche Bildkoordinaten, Kit-Shader), **Glas** (durchsichtig 30 %, Zustand ganz/kaputt je Fenster, Schnittstelle `zerbrich`), **Laibung** (4 Seiten, 0,2 m tief, unten Fensterbrett) und eine **innere Wandfläche** je Wand und Geschoss mit denselben Löchern (verdeckt die gespiegelte Fassade von innen). Beim Vergessen (80 m) kommt jedes Feld Byte für Byte zurück. Isometrisch wird der Grauraum jetzt mitgezeichnet (man sieht durch Fenster hinein), von oben weiter nicht. Sprungpunkt **„Test: Fenster offen“** 8 m vor der Haustür von 103220.
+**Was nicht:** Fenster im Bild an das Loch anpassen (Lage/Größe des gemalten Fensters je Bild; heute Loch = Achsmitte und Maß des Erzeugers, WH34), Glas beim Schuss zerbrechen (H5 mit dem Kampf), Klettern/Springen durch Fenster (M9), Ladenschaufenster als Läden (H2), Schnitt von oben (Frage 7), Läden ohne Raster.
+
+| Verbindung | Weg | Nie passieren darf | Messung |
+|---|---|---|---|
+| Raster-Code → Lage im Puffer | `HV(key)` vor jedem `quad` eines Fensters/einer Tür | falsches Feld ausgeblendet (Nachbar, Mauerstück) | HF1 (Feld über der Öffnungsmitte unabhängig im Puffer gesucht), HF7 (alle Nullen = Schicht; Mauerstücke ganz) |
+| Schicht → Puffer des Motors | `getBufferSubData`/`bufferSubData` je Feld | Feld bleibt nach dem Vergessen weg; fremde Felder | HF6 (Bytes gleich), HF7 |
+| Feld → Rahmen | bilinear aus den vier Ecken des Originals | Loch ohne Rahmen (ganzes Feld weg) | HF2 (Bildpunkt am Feldrand mit/ohne Schnitt gleich) |
+| Loch → Blick | Grauraum innen, Welt außen | Blick bleibt zu | HF3 (Bildpunkt in der Öffnungsmitte ändert sich deutlich, von außen EG und von innen OG; Mauerstück nicht) |
+| Glas, Strahl, Kollision | Zustand je Fenster; `strahl` wie H1c; `frei/durch` unverändert | Figur geht durchs Fenster | HF4 |
+| Laibung, Brüstung | Grauraum-Puffer | Brüstung fehlt oder < 0,85 m | HF5 |
+
+**Prüfung zuerst:** `test/k3-haus-fenster-welt.cjs` HF1–HF7. Ausgangswert auf der Hauptfassung ad6b5a3ad14b: 6 von 7 rot (`art/karte3/h-innen/hf-vorher.txt`; HF6 dort grün, weil nichts ausgeblendet wird). Gegenproben `--gegenprobe ohne` (HF1), `ohnerahmen` (HF2), `nichtzurueck` (HF6), `wand` (HF7).
+**Was unbemerkt falsch sein kann:** (1) ein Feld wird zweimal gebaut (Raster-Code ruft RW für eine Wand mehrmals) – dann bliebe ein zweites Feld stehen: HF1 zählt die Felder über jeder Öffnung im ganzen Puffer (vorher genau 1); (2) `getBufferSubData` hält die Grafikkarte an (Ruckeln beim Erzeugen) – am Mac zu messen, hier steckt es in `zeit` je Haus; (3) gemaltes Fenster und Loch passen nicht (WH34) – nur im Bild sichtbar, Bildrunde; (4) der Rahmen nutzt die Farbe der Ecke 0 – Häuser mit Verlauf über das Feld (Schräge) wären minimal anders.
+
 ## Quellen
+- H1b: `docs/plan/mechaniken-plan.md` Strang H, Zeile H1b (Stand 09.12.2026, gelesen 10:5x): „die Fassade aus dem Raster bekommt im Umkreis echte Öffnungen (Glas durchsichtig, zerbrechlich als Zustand), innen Laibung und Brüstung (rund 0,9 m)“; `wahlen-h.md` WH6 (Lage = Achsmitte).
 - `docs/plan/mechaniken-plan.md` Strang H (Stand 09.12.2026, gelesen 04:5x): Wortlaut, nahtlos, Umkreis 60 m, H0 „jedes Fenster des Rasters ist innen eine Öffnung an derselben Stelle (±5 cm)“.
 - `docs/plan/strang-lauf.md` Punkt 7 (Prüfung zuerst, Ausgangswert, Gegenproben) und 8 (Grenzen) – Stand 09.12.2026.
 - `docs/plan/bauzettel-innen-ab.md` (Spur E: Kern-Schnittstelle `boden`/`blockiert`/`sichtFrei`, Wege mit eigenem Gänger, Fensterblick) – Stand 30.11.2026.
 - `docs/plan/architektur.md` 5a (Grundriss-Vorlagen, Stellflächen, Fensterblick) – Stand 18.11.2026.
 - `docs/plan/bauzettel-raster.md` (Achsen, Rollen F/T/L/S/D/B/E, Erdgeschoss-Zonen, Obergeschosse je Geschoss wiederholt) – Stand 07.12.2026.
 - `docs/plan/pruefer-vorlage.md` (zweiter Prüfer, Befunde sind Fehler).
+
+## Annahmen H1b (vor dem Bau geprüft, 09.12., 10:5x)
+1. Die Fassadenfelder liegen in `kitG[key]` (ein Puffer je Bild für die ganze Stadt), 8 Zahlen je Ecke, 6 Ecken je Feld in der Reihenfolge von `quad` (0 unten links, 1 unten rechts, 2 oben rechts, 5 oben links): gelesen in `welt_motor.html` Zeile 221/260 und im Raster-Code; im Ausgangslauf fand die Prüfung über jeder der 35 Öffnungen des Testhauses genau ein Feld.
+2. `grp` ist im Raster-Code sichtbar (gleicher Block wie `gv`) und wird nur angehängt, nie umsortiert: `grp[key]=puffer(new Float32Array(grp[key]))` behält die Reihenfolge (Zeile 260).
+3. Raster-Bilder haben keinen Eintrag in `KSKALA` (Bildkoordinaten 0–6, Teiler 6) und beginnen nicht mit „f“ (Modus 0): geprüft an `KSKALA` und `rasterKeys`.
+4. `kitG`, `tex`, `prog`, `VS`, `NEBEL`, `KSKALA` sind oberste Namen des Motors (Zeilen 86–169) und aus der Schicht erreichbar.
+5. WebGL2 hat `getBufferSubData`; `alpha:false` stört durchsichtiges Glas nicht (Mischen im Bild, nicht mit der Seite).
 
 ## Annahmen (vor dem Bau an den Daten geprüft, 09.12., 04:5x)
 1. `window.__raster.koerper` enthält nach dem Laden alle Körper mit Raster (nicht nur sichtbare): geprüft, 4 103 Körper, `D.haus` 8 142 Einträge – `RW` läuft beim Aufbau für jedes Haus einmal.

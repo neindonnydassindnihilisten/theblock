@@ -51,3 +51,11 @@
 - **WH31 Bild als Grauraum:** Innenwände, Böden/Decken, Läufe, Geländer als graue Kästen; Treppenhaus-Fläche der Obergeschosse offen; von oben und isometrisch wird nichts gezeichnet (Dach deckt, Schnitt fehlt). Die Fassade bleibt außen zu (H1b).
 - **WH32 Kamera im Haus:** Schulterkamera bleibt im Umriss und frei von Innenwänden (Strecke Kopf–Kamera), Decke = nächste Geschossebene mehr als 2 m über den Füßen − 0,35 m.
 - **WH33 Im Auto massiv:** Ein Wagen kommt nie durch eine Tür (auch Ladentüren bis 2 m nicht).
+
+## H1b Fenster als Öffnungen (Lauf H 8, 09.12.2026, 10:48–; entschieden nach Vorschlag, 09.–11.12., kippbar)
+- **WH34** Loch = Öffnung des Erzeugers (Achsmitte, Breite und Höhe wie H1), nicht das gemalte Fenster: H0 verlangt „gleiche Stelle ±5 cm“ an der Achse; das gemalte Fenster sitzt je Bild etwas anders (z. B. `k_og0` rund 0,2 m aus der Mitte). Folge: Teile des gemalten Rahmens können fehlen oder Glas im Bild bleibt neben dem Loch. Besser wäre ein Maß je Bild (Tabelle „Glasfläche im Bild“), dann wird das Bild ums Loch gestreckt – Vorschlag für später.
+- **WH35** Ausblenden im Puffer des Motors (48 Zahlen 0) statt Motor-Änderung: der Motor bleibt unverändert, nur der Raster-Code merkt die Lage (Haken). Ein Feld zurück = die gemerkten Bytes.
+- **WH36** Haustüren (T, H) werden mit ausgeschnitten (offene Tür ohne Blatt), Ladentüren (L) und Durchfahrten nicht (H2).
+- **WH37** Glas 30 % deckend, graublau, 6 cm innen hinter der Fassade; zerbricht nur über `fenster.zerbrich` (Schuss erst mit H5).
+- **WH38** Laibung 0,2 m tief (Wanddicke), Fensterbrett 6 cm über die Laibung; innere Wandfläche je Wand und Geschoss 0,2 m innen mit denselben Löchern (verdeckt die gespiegelte Fassade).
+- **WH39** Isometrisch wird der Grauraum seit H1b gezeichnet (man sieht durch die Fenster hinein); von oben weiter nicht (Befund 27).
