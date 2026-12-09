@@ -36,3 +36,12 @@
 - **W-U2-5 (U2), kippbar:** Das Konto erscheint nicht mehr in der Anzeige (man sieht es am Automaten); das Portemonnaie zeigt Bargeld und „davon schwarz“.
 - **W-U2-6 (U2), kippbar:** Kleine Hilfe oben links „Z Uhr · I Portemonnaie · L Handlungen“ (Tasten aus der Belegung), weil die Blicke sonst niemand findet. Der Ort-Hinweis „L – <Ort>“ der alten Leiste entfällt; das übernimmt der Hinweis „[E] …“ der Aktionsschicht. Frage an den Projektinhaber.
 - **W-U2-7 (U2), kippbar:** Meldungen oben in der Mitte (wo die alte Meldung stand), höchstens 3 zugleich, je 4 s (Rufer bis 12 s), gleicher Text ⇒ „×n“.
+
+## U3a Stadtplan und Minikarte (09.12.2026, 13:2x; entschieden nach Vorschlag, 09.–11.12., kippbar; Bauzettel `bauzettel-karte-mh.md` Abschnitt 4)
+- **W-U3a-1 (U3a), kippbar:** Alle 476 Läden und alle Orte der Spielschicht auf der Karte; Filter nach 8 Gruppen (Essen und Trinken, Einkaufen, Dienste, Auto, Waffen, Gesundheit, Unterwegs, Sonstiges) statt je Ladenart; gemerkt im Speicher des Browsers.
+- **W-U3a-2 (U3a), kippbar:** Ping 60 s sichtbar, einer je Spieler, Rechtsklick auf den Stadtplan; nur Stadtplan und Minikarte (außerhalb als Pfeil am Rand). Linksklick setzt weiter das Ziel mit Route.
+- **W-U3a-3 (U3a), kippbar:** Rechtsklick höchstens 14 Bildpunkte neben dem Ping löscht ihn.
+- **W-U3a-4 (U3a), kippbar:** Eigene Position blinkt 0,5 s an / 0,5 s aus, nur auf dem Stadtplan.
+- **W-U3a-5 (U3a), kippbar:** Straßennamen ab 0,45 Bildpunkten je Meter (Grundansicht 0,6), Viertel immer; ganz herausgezoomt (unter 0,45) nur Viertel.
+- **W-U3a-6 (U3a), kippbar:** Hinweis = Name · Art · Abstand, dazu „Hier:“ mit höchstens 6 Handlungen, die die Aktionsschicht an genau diesem Punkt jetzt anbietet (Öffnungszeit zählt; nachts weniger).
+- **W-U3a-7 (U3a), kippbar:** Emailleschild 34 × 22 Bildpunkte, auf dem Stadtplan 0,85- bis 1,3fach nach Zoom, auf der Minikarte 0,85fach; Kürzel: Zeichen der alten Karte (+, ⌂, §, T, H, S), sonst erster Buchstabe der Art und der erste weitere, der es eindeutig macht. Farben je Gruppe. Aussehen: Frage.

@@ -2,8 +2,10 @@ Vergleichslauf (unverändert): grün
 ping_lang: erwartet KA6 rot – rot, wie erwartet (rot: KA6)
 blink_lang: erwartet KA4 rot – rot, wie erwartet (rot: KA4)
 strassen_spaet: erwartet KA5 rot – rot, wie erwartet (rot: KA5)
-erkl_ohne_filter: erwartet KA3 rot – rot, wie erwartet (rot: KA3)
-erkl_ohne_automat: erwartet KA3 rot – rot, wie erwartet (rot: KA3)
+erkl_ohne_ziele: erwartet KA3 rot – rot, wie erwartet (rot: KA3)
+erkl_mit_ueberall: erwartet KA3 rot – rot, wie erwartet (rot: KA3)
+erkl_figur_bleibt: erwartet KA3 rot – rot, wie erwartet (rot: KA3)
+kuerzel_doppelt: erwartet KA1 rot – rot, wie erwartet (rot: KA1)
 erkl_max_20: erwartet KA3 rot – rot, wie erwartet (rot: KA3)
 abstand_falsch: erwartet KA3 rot – rot, wie erwartet (rot: KA3)
 kneipe_einkauf: erwartet KA1 rot – rot, wie erwartet (rot: KA1,KA2)
@@ -14,4 +16,4 @@ ping_bleibt: erwartet KA6 rot – rot, wie erwartet (rot: KA6)
 ping_nicht_gespeichert: erwartet KA6 rot – rot, wie erwartet (rot: KA6)
 mini_ohne_drehung: erwartet KA7 rot – rot, wie erwartet (rot: KA7)
 uhr_des_rechners: erwartet KA8 rot – rot, wie erwartet (rot: KA8)
-GEGENPROBEN: 15 von 15 wie erwartet, Vergleichslauf grün
+GEGENPROBEN: 17 von 17 wie erwartet, Vergleichslauf grün

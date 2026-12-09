@@ -47,20 +47,14 @@ function orte(D) {
   for (const t of (D.k3rn && D.k3rn.treffs) || []) r.push({ art: 'treff', name: t.name, x: t.x, y: t.y });
   return r;
 }
-// Soll der Erklärung: Handlungen der Aktionsschicht (mit Kern) an Orten mit derselben Laden-ID bzw. (ohne Laden) derselben Art im Umkreis 15 m
-const ART_WO = { krankenhaus: ['krankenhaus'], telefon: ['telefon'], haltestelle: ['halt_bus'], bahnhalt: ['halt_tram'], treff: ['treff'] };
+// Soll der Erklärung (Fassung 2 nach dem zweiten Prüfer, Befund 5): was die Aktionsschicht selbst anbietet, wenn die Figur am Ort steht – A.angebote()
+// ohne Listengrenze, also jede Handlung mit A.ziele(x) ≠ leer; ohne Lage-, Personen- und Überall-Handlungen (die hängen nicht am Ort)
+const NICHT_ORT = new Set(['ueberall', 'person', 'taxi', 'fahrt_taxi', 'fahrt_bus', 'fahrt_tram', 'drin', 'gewahrsam']);
 function erklSoll(o, A) {
-  const S = new Set();
-  for (const x of A.handlungen) {
-    if (!x.tue || ['ueberall', 'person', 'taxi', 'fahrt_taxi', 'fahrt_bus', 'fahrt_tram', 'drin', 'gewahrsam', 'unterschlupf', 'boerse'].includes(x.wo)) continue;
-    for (const q of A.orte(x.wo)) {
-      let passt;
-      if (o.L) passt = q.id === o.L || (q.daten && q.daten.laden === o.L);
-      else passt = (ART_WO[o.art] || []).includes(x.wo) && q.pk.some(p => Math.hypot(p[0] - o.x, p[1] - o.y) <= NAH_M);
-      if (passt && (!x.filter || x.filter(q, A.T, A.D))) { S.add(x.text); break; }
-    }
-  }
-  return [...S];
+  const sp = A.T.W.spieler, x0 = sp.x, y0 = sp.y, S = [];
+  sp.x = o.x; sp.y = o.y;
+  for (const x of A.handlungen) if (x.tue && !NICHT_ORT.has(x.wo) && A.ziele(x).length && !S.includes(x.text)) S.push(x.text);
+  sp.x = x0; sp.y = y0; return S;
 }
 
 if (K) {
@@ -75,6 +69,8 @@ if (K) {
     let ohne = [];
     for (const a of arten) { const s = K.schild({ art: a }); if (!s || !/^[A-ZÄÖÜ§+⌂][a-zäöüß]?$/.test(s.kuerzel || '') || !/^#[0-9a-f]{6}$/i.test(s.farbe || '') || s.gruppe !== K.gruppe({ art: a })) ohne.push(a + ':' + JSON.stringify(s)); }
     ok('KA1', !ohne.length, 'Arten ohne gültiges Schild: ' + ohne.slice(0, 5).join(' '));
+    const alleArten = [...Object.values(GRUPPE_SOLL).flat(), 'waffen'], kz = new Map();
+    for (const a of alleArten) { const s = K.schild(a === 'waffen' ? { art: 'kneipe', waffen: true } : { art: a }).kuerzel; if (kz.has(s)) ok('KA1', false, 'Kürzel ' + s + ' doppelt: ' + kz.get(s) + ' und ' + a); kz.set(s, a); }
     const sch = K.schild({ art: 'kiosk' }), g = K.GRUPPEN.find(q => q.id === 'einkauf'); ok('KA1', sch.farbe === g.farbe, 'Schildfarbe ≠ Gruppenfarbe');
     const k = new K.Karte({}), sy = k.symbole(O);
     ok('KA1', sy.length === O.length && sy.filter(s => s.o.L).length === D.k3w.laeden.length, 'nicht alle Orte/Läden als Symbol: ' + sy.length + ' von ' + O.length);
@@ -100,9 +96,10 @@ if (K) {
     const proben = [];
     for (const art of ['kiosk', 'bank', 'apotheke', 'imbiss', 'werkstatt', 'klamotten', 'kneipe', 'telefon', 'krankenhaus', 'friseur']) { const o = O.find(q => q.art === art); if (o) proben.push(o); }
     const wf = O.find(o => o.waffen); if (wf) proben.push(wf);
-    let leer = 0, n = 0;
+    let leer = 0, n = 0; const S0 = { x: A.T.W.spieler.x, y: A.T.W.spieler.y };
     for (const o of proben) {
       const soll = erklSoll(o, A), sp = { x: o.x + 30, y: o.y + 40 }, h = k.hinweis(o, sp, A);
+      ok('KA3', A.T.W.spieler.x === S0.x && A.T.W.spieler.y === S0.y, o.art + ': Figur nach dem Hinweis nicht zurück');
       n++; if (!soll.length) leer++;
       ok('KA3', h && h.name === o.name, o.art + ': Name ' + (h && h.name));
       ok('KA3', h && Math.abs(h.abstand_m - 50) < 0.6, o.art + ': Abstand ' + (h && h.abstand_m));

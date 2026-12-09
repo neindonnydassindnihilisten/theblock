@@ -11,6 +11,9 @@
   const an = Q.get('menue') === '1' || (Q.get('menue') !== '0' && !navigator.webdriver);
   window.__menueAn = an;
   window.__menueGegen = GEGEN;
+  /* MH-M U3 (Auftrag 2026-12-09-1318-u3a; zweiter Prüfer U3a, Befund 12): bei offenem Stadtplan gehört die rechte Taste dem Ping – die Kampfprobe hört mousedown
+     in der Erfassung (Kontern, Zielen) und stand nach diesem Skript; contextmenu läuft weiter zur Karte. Gilt auch ohne Menü (Welttests). */
+  for (const t of ['pointerdown', 'pointerup', 'mousedown', 'mouseup']) addEventListener(t, e => { if (e.button !== 2) return; const U = window.__spielUI && window.__spielUI(); if (U && U.karteOffen && U.karteOffen()) e.stopImmediatePropagation(); }, true);
   if (!an) return;
   // Welt angehalten bis „Neues Spiel“/„Laden“; #menue-neu startet sofort (Neues Spiel aus laufender Welt)
   if (GEGEN === 'pause') Object.defineProperty(window, '__pause', { get: () => false, set() {}, configurable: true });

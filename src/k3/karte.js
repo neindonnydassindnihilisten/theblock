@@ -10,7 +10,6 @@
     ping_loesch_px: 14,  // W-U3a-3: Rechtsklick so nah am Ping löscht ihn
     blink_s: 0.5,        // W-U3a-4: eigene Position 0,5 s an, 0,5 s aus
     strasse_ab: 0.45,    // W-U3a-5: Straßennamen ab so vielen Bildpunkten je Meter (der Stadtplan öffnet mit 0,6)
-    erkl_nah_m: 15,      // W-U3a-6: Orte ohne Laden (Zelle, Halt, Treff, Krankenhaus) – Ort der Aktionsschicht derselben Art in diesem Umkreis
     erkl_max: 6,         // W-U3a-6: höchstens so viele Handlungen im Hinweis
     mini_r_px: 112,      // Minikarte: Halbmesser des inneren Kreises in Bildpunkten (wie die Zielfahne der Karte vom 03.12.)
     mini_mpm: 0.85       // Minikarte: Bildpunkte je Meter (wie spiel_ui.js MPM)
@@ -43,27 +42,26 @@
   const umlaut = s => s.replace(/ae/g, 'ä').replace(/oe/g, 'ö').replace(/ue/g, 'ü');
   function art_text(o) { const a = o.art || ''; const t = ART_TEXT[a] || umlaut(a.replace(/_/g, ' ')); return (t.charAt(0).toUpperCase() + t.slice(1)) + (o.waffen ? ' (Waffen)' : ''); }
   function gruppe(o) { if (o.waffen) return 'waffen'; return ART_GRUPPE[o.art] || 'sonst'; }
-  // Kürzel: Zeichen der alten Karte, wo es eines gab, sonst die zwei ersten Buchstaben der Art (W-U3a-7)
+  // Kürzel (W-U3a-7, zweiter Prüfer U3a, Befund 2): Zeichen der alten Karte, wo es eines gab; sonst erster Buchstabe der Art und der erste weitere Buchstabe,
+  // der das Kürzel eindeutig macht (feste Reihenfolge der Arten oben – jede Art hat ihr eigenes Kürzel; unbekannte Arten bekommen „?“)
   const KUERZEL = { krankenhaus: '+', innen: '⌂', waffen: '§', telefon: 'T', haltestelle: 'H', bahnhalt: 'S' };
+  (function () { const frei = new Set(Object.values(KUERZEL));
+    for (const a of Object.keys(ART_GRUPPE)) { if (KUERZEL[a]) continue; const t = umlaut(a).replace(/_/g, ''), A0 = t.charAt(0).toUpperCase();
+      for (let i = 1; i < t.length; i++) { const k = A0 + t.charAt(i).toLowerCase(); if (!frei.has(k)) { KUERZEL[a] = k; frei.add(k); break; } } } })();
   function schild(o) {
     const g = gruppe(o), G = GRUPPEN.find(q => q.id === g), a = o.waffen ? 'waffen' : (o.art || '?');
-    let k = KUERZEL[a]; if (!k) { const t = umlaut(a); k = t.charAt(0).toUpperCase() + (t.charAt(1) || '').toLowerCase(); }
-    return { kuerzel: k, farbe: G.farbe, gruppe: g };
+    return { kuerzel: KUERZEL[a] || '?', farbe: G.farbe, gruppe: g };
   }
-  // Erklärung im Hinweis: die Handlungen der Aktionsschicht (K3.Aktionen3) an diesem Ort – Laden über seine ID, sonst Ort derselben Art in der Nähe
-  const ORTLOS = new Set(['ueberall', 'person', 'taxi', 'fahrt_taxi', 'fahrt_bus', 'fahrt_tram', 'drin', 'gewahrsam', 'unterschlupf', 'boerse']);
-  const ART_WO = { krankenhaus: ['krankenhaus'], telefon: ['telefon'], haltestelle: ['halt_bus'], bahnhalt: ['halt_tram'], treff: ['treff'] };
-  function erklaerung(o, A, R) {
-    R = R || REGELN; const S = [];
-    if (!A || !A.handlungen) return S;
-    for (const x of A.handlungen) {
-      if (!x.tue || ORTLOS.has(x.wo)) continue;
-      if (!o.L && !(ART_WO[o.art] || []).includes(x.wo)) continue;
-      for (const q of A.orte(x.wo)) {
-        const passt = o.L ? (q.id === o.L || (q.daten && q.daten.laden === o.L)) : q.pk.some(p => Math.hypot(p[0] - o.x, p[1] - o.y) <= R.erkl_nah_m);
-        if (passt && (!x.filter || x.filter(q, A.T, A.D))) { if (!S.includes(x.text)) S.push(x.text); break; }
-      }
-    }
+  // Erklärung im Hinweis (zweiter Prüfer U3a, Befunde 4–5): die Aktionsschicht selbst fragen, was sie an diesem Punkt anbietet – A.ziele(x) mit der Figur
+  // am Ort (Radius, Filter, Öffnungszeit und Ort des Kerns gelten wie im Spiel). Danach steht die Figur wieder, wo sie war. Ohne Lage-, Personen- und Überall-Handlungen.
+  const ORTLOS = new Set(['ueberall', 'person', 'taxi', 'fahrt_taxi', 'fahrt_bus', 'fahrt_tram', 'drin', 'gewahrsam']);
+  function erklaerung(o, A) {
+    const S = [];
+    if (!A || !A.handlungen || !A.T || !A.T.W || !A.T.W.spieler) return S;
+    const sp = A.T.W.spieler, x0 = sp.x, y0 = sp.y;
+    try { sp.x = o.x; sp.y = o.y;
+      for (const x of A.handlungen) { if (!x.tue || ORTLOS.has(x.wo)) continue; let Z = []; try { Z = A.ziele(x); } catch (e) { Z = []; } if (Z.length && !S.includes(x.text)) S.push(x.text); }
+    } finally { sp.x = x0; sp.y = y0; }
     return S;
   }
 
@@ -80,7 +78,7 @@
     sichtbar(o) { return !!this.f[gruppe(o)]; }
     symbole(orte) { const r = []; for (const o of orte) { const g = gruppe(o); if (this.f[g]) r.push({ o, gruppe: g, schild: schild(o) }); } return r; }
     hinweis(o, sp, A) {
-      const e = erklaerung(o, A, this.R);
+      const e = erklaerung(o, A);
       return { name: o.name, art: art_text(o), abstand_m: Math.hypot(o.x - sp.x, o.y - sp.y), erklaerung: e.slice(0, this.R.erkl_max), mehr: Math.max(0, e.length - this.R.erkl_max) };
     }
     blink(t) { return Math.floor(t / this.R.blink_s + 1e-9) % 2 === 0; }
