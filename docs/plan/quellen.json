@@ -914,6 +914,24 @@
     "docs/plan/pruefer-vorlage.md": "f491d0581eee"
    },
    "abgeglichen": "2026-12-09"
+  },
+  "kampfprobe": {
+   "doc": "docs/plan/bauzettel-kampfprobe-mh.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/mechaniken-plan.md",
+    "docs/plan/strang-lauf.md",
+    "docs/plan/motor-bewertung.md",
+    "docs/plan/pruefer-vorlage.md"
+   ],
+   "hinweis": "STRANG-MH: angelegt 09.12.2026 (Lauf H 3, Paket P Kampf-Prototyp).",
+   "stand": {
+    "docs/plan/mechaniken-plan.md": "049d14dd5cd5",
+    "docs/plan/strang-lauf.md": "98fa8de11103",
+    "docs/plan/motor-bewertung.md": "d84b64b0b6dd",
+    "docs/plan/pruefer-vorlage.md": "f491d0581eee"
+   },
+   "abgeglichen": "2026-12-09"
   }
  },
  "eintraege": [
