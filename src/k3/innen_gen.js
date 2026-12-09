@@ -128,19 +128,19 @@
         for (const t of haupt) {
           if (treppenhaeuser.length && !(t.r === 'T' || t.r === 'H')) break;   // weitere Treppenhäuser nur hinter weiteren Haustüren
           let fund = null;
-          for (const lauf of [M.lauf, M.laufSchmal]) { const Wi = 2 * lauf + M.auge, D = M.vor + L + M.podest;
+          for (const meide of [true, false]) { if (fund) break; for (const lauf of [M.lauf, M.laufSchmal]) { const Wi = 2 * lauf + M.auge, D = M.vor + L + M.podest;   // erst ohne Ladentür im Treppenhaus, sonst wie vorher (WH56 Fassung 2)
             // Lage längs der Wand: die Haustür bleibt im Vorplatz; bevorzugt so, dass neben dem Treppenhaus links und rechts Platz für eine Wohnungstür ist
             // (Seite „gut“: Punkt 0,6 m hinter der Seitenwand am Vorplatz liegt 0,45 m im Haus) – sonst der kleinste Versatz
             const dmax = Wi / 2 - t.b / 2 - 0.05; let bestW = -1;
             for (let j = 0; j <= 2 * Math.floor(dmax / 0.1); j++) { const du = (j % 2 ? -1 : 1) * Math.ceil(j / 2) * 0.1; if (Math.abs(du) > dmax + 1e-9) continue;
               const F = rahmen([t.c[0] + t.d[0] * du, t.c[1] + t.d[1] * du], t.d, t.n);
               if (!passt(F, -Wi / 2 - M.wand, Wi / 2 + M.wand, 0, D + M.wand)) continue;
-              if (ltWand(t).some(([u0, u1]) => du + Wi / 2 + M.wand > u0 && du - Wi / 2 - M.wand < u1)) continue;
+              if (meide && ltWand(t).some(([u0, u1]) => du + Wi / 2 + M.wand > u0 && du - Wi / 2 - M.wand < u1)) continue;
               if (treppenhaeuser.some(q => Math.hypot(q.F.o[0] - F.o[0], q.F.o[1] - F.o[1]) < Wi + 4)) continue;
               const gut = sd => { for (const v of [1.3, D * 0.6]) { const q = F.w(sd * (Wi / 2 + M.wand + 1.2), v); if (!drin(P, q[0], q[1]) || randAbst(P, q[0], q[1]) < 1.0) return false; } return true; };   // daneben ein Streifen von mindestens rund 2,4 m (Befund 2)
               const wert = (gut(-1) ? 1 : 0) + (gut(1) ? 1 : 0);
               if (wert > bestW) { bestW = wert; fund = { F, Wi, lauf, D, L, tuer: t, gutL: gut(-1), gutR: gut(1) }; if (wert === 2) break; } }
-            if (fund) break; }
+            if (fund) break; } }
           if (fund && !fund.gutL && !fund.gutR) fund = null;   // keine Seite breit genug für eine Wohnung: Stiege (Befund 2)
           if (fund && !treppenhaeuser.length && flaeche(P) - (fund.Wi + 2 * M.wand) * (fund.D + M.wand) < M.restMin) fund = null;   // zu wenig Wohnfläche neben dem Treppenhaus: lieber Stiege (Befund 2)
           if (fund) treppenhaeuser.push(fund); else if (!treppenhaeuser.length) continue;
@@ -287,7 +287,9 @@
       // H2a (WH43): Laden-EG ist ein Verkaufsraum ohne Zimmerwände; Lager = hinteres Band (bei Teilung in der Tiefe), sonst der Streifen am weitesten von der Ladentür
       const ladenOwn = new Set(LADEN ? [...ladenSeite].map(e => 'L:' + e) : []); if (LADEN && !TH.length && tueren.some(t => t.r === 'L' || t.r === 'K')) ladenOwn.add('R0');
       const lagerQ = new Map();
-      if (vm === null) for (const lo of ladenOwn) { const qs = streifen.filter(q => !q.th && (lo === 'R0' || 'L:' + q.eig === lo)); if (qs.length < 2) continue;
+      // Lauf H 11 (WH62): auch bei Teilung in der Tiefe, wenn der Laden kein Stück im hinteren Band hat (das gehört dann der Hinterwohnung) – sonst bliebe er ohne Lager
+      const ohneHinten = lo => vm !== null && !zellen.some(z => ownG(z, 0) === lo && z.v0 >= vm - 1e-6);
+      for (const lo of ladenOwn) { if (vm !== null && !ohneHinten(lo)) continue; const qs = streifen.filter(q => !q.th && (lo === 'R0' || 'L:' + q.eig === lo)); if (qs.length < 2) continue;
         const lt = tueren.find(t => (t.r === 'L' || t.r === 'K') && (lo === 'R0' || qs.some(q => { const u = F.l(t.c[0], t.c[1])[0]; return u >= q.a - 0.01 && u <= q.b + 0.01; }))); if (!lt) continue;
         const ut = F.l(lt.c[0], lt.c[1])[0], breit = Math.max(...qs.map(q => q.b)) - Math.min(...qs.map(q => q.a)); if (breit < 7) continue;
         const fern = qs.slice().sort((x, y) => Math.abs((y.a + y.b) / 2 - ut) - Math.abs((x.a + x.b) / 2 - ut))[0];
@@ -297,7 +299,7 @@
         if (g > 0 && (A.hinten || B.hinten)) { const e0 = grenze0(A, B, g, flurTuer); return e0.tuer && !e0.th ? { tuer: false, trenn: e0.trenn, zuWieVorher: true } : e0; }   /* darüber wie vorher: die Tür liegt im vorderen Stück (Befund 7) */
         return grenze0(A, B, g, flurTuer); };
       const grenze0 = (A, B, g, flurTuer) => { const a = ownG(A, g), b = ownG(B, g);
-        if (g === 0 && a === b && ladenOwn.has(a) && mut !== 'ladenzimmer') { const lq = lagerQ.get(a), hi = Z => vm !== null ? Z.v0 >= vm - 1e-6 : (zellen.some(z2 => z2.hinten && ladenOwn.has(ownG(z2, 0))) ? !!Z.hinten : Z.q === lq);
+        if (g === 0 && a === b && ladenOwn.has(a) && mut !== 'ladenzimmer') { const lq = lagerQ.get(a), hi = Z => vm !== null ? (lq ? Z.q === lq : Z.v0 >= vm - 1e-6) : (zellen.some(z2 => z2.hinten && ladenOwn.has(ownG(z2, 0))) ? !!Z.hinten : Z.q === lq);
           if (hi(A) === hi(B)) return { keine: true }; return { tuer: true }; }   /* Tür ins Lager je Wandstück (eine Tür je Laden ließ Lagerteile hinter dem Treppenhaus ohne Weg, HI5) */
         if (A.halb && A.halb === B.halb && a === b && !istWohnung(a)) return { keine: true };   // geteilte Wohnzelle im Laden-EG: ein Raum (WH23)
         if (a === b && (a === 'FLUR' || A.schmal || B.schmal)) return { keine: true };

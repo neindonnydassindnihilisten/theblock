@@ -1,4 +1,4 @@
-# Kurzstand Strang H (Stand 09.12.2026, Lauf H 10)
+# Kurzstand Strang H (Stand 09.12.2026, Lauf H 11)
 
 ## Was steht
 - Lauf 1 (09.12., 00:48–02:22): **M0** (`kurzstand-m.md`, `pruefstand-m0.md`).
@@ -38,7 +38,14 @@
   - Prüfungen anderer Pakete auf die neue Lage gesetzt: `k3-fund` F2/F3/F4/V13 (Sperrmüll an `sp`, Zugehörigkeit), `k3-geld` G11 (an der Wand des eigenen Ladens).
   - **Nicht in der Hauptfassung:** Strang M baut gerade U3b ohne eigenen Schalter (`MH_M=1` nimmt es mit); H1d steht in `erledigt_h` und kommt mit dem nächsten Bau (Lauf M nach U3b, Abendfassung oder nächster Lauf H). Probe `/tmp/ph/probe-h.html` (nicht committet).
 
+- Lauf 11 (09.12., 15:48–16:5x): **H2a Rest – weiter teilweise** (Auftrag 2026-12-09-1548-h2a, Bauzettel H2 Abschnitt „H2a Rest“, Wahlen WH56–WH62):
+  - Prüfung zuerst: HL10 Möbel je Vorlage, HL11 Verkäufergang, HL12 Tresenlage (Kunde näher an der Tür), HL13 Treppen; Ausgangswert HL10 8 / HL12 4 rot; Gegenproben 10 von 10.
+  - Erzeuger: Ladentüren führen nie mehr ins Treppenhaus (Hoftür, wenn ein Haus nur Ladentüren hat; Treppenhaus erst neben der Ladentür, sonst wie vorher; schmale Altbauten bekommen eine Stiege hinter der Haustür) – **HL1 23 → 4**; Tische und Bedienplätze in allen Gaststätten und Salons (**HL10 grün**); schmaler Gang hinter der Ladentür wird Laden (HL3/HL4 der vier schmalen Läden grün); Kunde und Verkäufer frei, keine Wand zwischen ihnen (ein Tresen stand vor einer Wand).
+  - Noch rot: HL7 27 Läden ohne Lager (braucht neue Wände – laut Bauzettel nicht in H2a, Frage 10), drei Plattenbauten mit je vier Läden an einer Tür (Frage 9), HL12 3 (Ersatzlage), Zeit höchstens rund 200 ms.
+  - Nichts im Spiel geändert, Schalter `MH_H2` bleibt aus der Hauptfassung (H2a nicht fertig); 0 fal-Bilder.
+
 ## Gemessen
+- H2a Rest (Lauf 11): Läden `hl-lauf11.txt` über alle 448: HL1 4 (nur 103443), HL3 3, HL4 18 (105343 allein 18), HL7 27, HL12 3, sonst grün; Zeit Mittel 19 ms, höchstens rund 200 ms (gemessen neben zwei vollen Läufen). Gegenproben `hl-gegenprobe-lauf11.txt` 10 von 10. **Voller Lauf aller 4 103 Körper, alt (Stand Lauf 10) gegen neu im selben Lauf (LH13):** ganz grün 3 908 → 3 906 (`h2a-voll-alt-lauf11.txt`, `h2a-voll-neu-lauf11.txt`); neu rot 2: 105342 (HI5, ein Raum ohne Weg – Plattenbau mit vier Läden an einer Tür), 106624 (HI2, Treppenhaus hinter der neuen Hoftür vor einem Fenster); neu grün 0. Ein erster voller Lauf mit Fassung 1 von WH56 hatte 9 neu rote (drei Wohnhäuser ohne Treppenhaus, fünf ohne Weg nach oben, LH27). `k3-laeden-og.cjs` zeigt jetzt 46 Körper mit anderen Obergeschossen (`hl-og-lauf11.txt`) – gewollt (die Treppe wandert weg von der Ladentür); ob sie schlechter werden, misst seitdem der volle Lauf.
 - H1d: Ausgangswert `art/karte3/h-innen/dd-vorher.txt` 5 von 10 rot (D1 5 536 Dinge in Türzonen, D3 5 515 in Körpern, D2 209, D5 232, D6 34); nachher `dd-nachher.txt` **ALLES GRÜN** (3 277 Tonnen, 3 272 Sperrmüll, 33 Container, 47 Automaten; 27 Tonnen und 37 Sperrmüll an einem Nachbarhaus ohne Laden, 5 Häuser ohne Sperrmüll-Platz); Gegenproben 9 von 9 rot (`dd-gegenprobe.txt`). Welt auf der Probe `dw-nachher.txt` DW1–DW6 grün, Ausgangswert gegen die Hauptfassung vor H1d `dw-vorher.txt` 4 von 6 rot. Der Welttest fand einen echten Fehler (fund.js kopierte ohne `r`/`sp`, LH23). `k3-fund` 9 von 9 (die Mutationen `k3-fund-mutationen.cjs` liefen beim Schluss des Laufs noch – nicht abgewartet, offen), `k3-fund-gesamt` 5 von 5 (Gegenproben 8/8), `k3-geld` 17 von 17 (Gegenproben 37/37). Zweiter Prüfer 12 Befunde, alle behandelt (Bauzettel).
 - `test/k3-kampfprobe.cjs` KP1–KP11 grün; Ausgangswert rot (Kern fehlte); Gegenproben 3 von 3 rot (Konter ohne Fenster, Zonen gleich, Strahl ohne Wand). Belege `art/karte3/p-kampf/kern-*.txt`.
 - `test/k3-kampfprobe-welt.cjs` W1–W8 grün auf der neuen Hauptfassung; Ausgangswert (be8263485fac) W1 rot; Gegenprobe `?kampfprobe=gegenprobe` W5 rot (nur in der Schultersicht 4,96; oben und Brust sieht der Vergleich die Schicht kaum – Grenze der Prüfung). Belege `art/karte3/p-kampf/welt-*.txt`, Bilder `kampf-1.jpg` bis `kampf-3-zielen.jpg`.
@@ -90,6 +97,8 @@
 - H1a: Ausgangswert rot (`h1-vorher.txt`); Fassung 1 voller Lauf 3 168 von 3 213 Wohnhäusern grün (`h1-voll-1.txt`); zweiter Prüfer 17 Befunde (Bauzettel H1), Prüfung geschärft, Fassung 2 des Erzeugers gegen die geschärfte Prüfung: **3 026 von 3 213 Wohnhäusern ganz grün** (`h1-voll-2.txt`, 19 min): HI0, HI4, HI6, HI8 grün; rot HI7 582 (Wohnung > 160 m² 345, < 20 m² 108, in einem Raum 114), HI3 76 (Ladentür am Eckpfeiler, WH18, und Ecken), HI2 51 (Trennwand vor Fenster, WH21), HI5 33, HI1 21; Zeit Mittel 7,2 ms, höchstens 667 ms (55 von 4 103 Körpern über 50 ms). Gegenproben H1 12 von 12 (`h1-gegenprobe.txt`).
 
 ## Fragen an den Projektinhaber
+9. (H2a, Kartendatum) In drei Plattenbauten (103443, 105342, 105343) stehen je vier Läden der Karte am selben Türpunkt (Fleischer, Bank, Apotheke, Post …). Vorschlag: der erste bekommt den Laden hinter der Tür, die anderen werden Läden ohne eigenen Raum (später: Ladenzeile mit eigenen Türen im Raster). Oder lieber anders?
+10. (H2a) 27 größere Läden haben keinen abgetrennten Lagerraum, weil ihr Grundriss hinten der Hinterwohnung gehört oder die Wand dort wegen der Treppe fehlt. Soll der Erzeuger dafür neue Wände ziehen (Bauzettel sagt bisher „nicht in H2a“), oder reicht ein offener Bereich hinten?
 - (H1d) Passt „neben der Tür an der Wand, längs gedreht“? In Gassen mit schmalem Gehweg stehen 27 Tonnen am Nachbarhaus (ohne Laden) und 5 Häuser stellen keinen Sperrmüll raus (WH54, WH55) – lieber in den Hof (braucht Hofzugänge)?
 0. (H2a, Design) Vorlagen je Ladenart: Supermarkt, Getränke, Klamotten, Schuhe, Drogerie, Elektro, Videothek als Selbstbedienung (Kasse an der Tür, Regalreihen) statt Theke? Hotel (Empfang), Spielhalle (Automaten, Aufsicht), Fahrschule (Unterrichtsraum), Reisebüro (Beratungstische), Waschsalon (Maschinen), Sonnenstudio (Kabinen) eigene Vorlagen? Fleischer/Bäcker mit hoher Kühltheke? (WH40, zweiter Prüfer 1–5)
 1. Fühlt sich der Ablauf (Kette, Konter, Ausweichen, Griff, Zielen) richtig an, oder liegt das Hölzerne an der Animation (motor-bewertung.md 4.2)?
@@ -109,7 +118,7 @@
 - **„Test: Fenster offen“** (H1b): 8 m vor derselben Fassade; durch die Fenster hinein, drinnen ans Fenster und hinaus.
 
 ## Nächstes Paket
-- **H2a Rest** (vor H2b): zuerst die 4 neu roten Körper aus dem vollen Lauf und den vollen Lauf alt gegen neu wiederholen; dann Ladentür ins Treppenhaus (rund 20 Läden: Ladentür auf die Ladenseite legen statt Treppenhaus wegnehmen), Wand zwischen zwei Läden in einem Raum, Lager in Läden mit Stiege, schmale Läden am Treppenhaus, Zeit des Plattenbaus mit vier Läden, Prüflücken 16–19, 22, 23, 26 (Bauzettel); dann H2a fertig → Hauptfassung mit `MH_H2=1`.
+- **H2a Rest weiter:** Lager in 27 Läden (Wand mit Tür hinten im Laden – zuerst Frage 10 nach Vorgabe 4b: Vorschlag „neue Wand“ bauen, wenn keine Antwort), die drei Plattenbauten (Frage 9), 106624 (Treppenhaus vor Fenster, HI2), Zeit-Höchstwert, Gegenprobe für die HI5-Hoftür, Prüflücken 17, 22, 23, 26; dann H2a fertig → Hauptfassung mit `MH_H2=1`, Welttest, zweiter Prüfer.
 - Danach **H2b** „richtige Stores“ mit der Aktionsschicht M1 (Verkäufer hinter der Theke, Waren im Regal, zeigen, Zettel, Kaufen).
 - Offen aus H1d: Masten, Schilder, Haltestellen, Telefonzellen nicht geprüft; Kästen schweben 0,45 m (Darstellung, Strang M).
 
