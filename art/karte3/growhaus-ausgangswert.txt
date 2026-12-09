@@ -1,0 +1,28 @@
+GH1 ROT: Kern fehlt: Cannot find module '/home/user/theblock/src/k3/growhaus.js'
+Require stack:
+- /home/user/theblock/test/k3-growhaus.cjs
+GH2 ROT: Kern fehlt: Cannot find module '/home/user/theblock/src/k3/growhaus.js'
+Require stack:
+- /home/user/theblock/test/k3-growhaus.cjs
+GH3 ROT: Kern fehlt: Cannot find module '/home/user/theblock/src/k3/growhaus.js'
+Require stack:
+- /home/user/theblock/test/k3-growhaus.cjs
+GH4 ROT: Kern fehlt: Cannot find module '/home/user/theblock/src/k3/growhaus.js'
+Require stack:
+- /home/user/theblock/test/k3-growhaus.cjs
+GH5 ROT: Kern fehlt: Cannot find module '/home/user/theblock/src/k3/growhaus.js'
+Require stack:
+- /home/user/theblock/test/k3-growhaus.cjs
+GH6 ROT: Kern fehlt: Cannot find module '/home/user/theblock/src/k3/growhaus.js'
+Require stack:
+- /home/user/theblock/test/k3-growhaus.cjs
+GH7 ROT: Kern fehlt: Cannot find module '/home/user/theblock/src/k3/growhaus.js'
+Require stack:
+- /home/user/theblock/test/k3-growhaus.cjs
+GH8 ROT: Kern fehlt: Cannot find module '/home/user/theblock/src/k3/growhaus.js'
+Require stack:
+- /home/user/theblock/test/k3-growhaus.cjs
+GH9 ROT: Kern fehlt: Cannot find module '/home/user/theblock/src/k3/growhaus.js'
+Require stack:
+- /home/user/theblock/test/k3-growhaus.cjs
+ERGEBNIS: 0 von 9 Prüfungen grün
