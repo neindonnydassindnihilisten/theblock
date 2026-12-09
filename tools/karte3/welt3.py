@@ -2105,10 +2105,12 @@ if os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1' and D.get('r
         D['orte'].insert(1, dict(n='Test: Dinge an der Tür', x=round(_sx, 2), z=round(_sy, 2), blick=round(math.atan2(_c['tuer'][0] - _sx, -(_c['tuer'][1] - _sy)), 3), fest=1, neu=1, k='Neu zum Testen',
             soll='Dinge frei von Türen (Strang H, Paket H1d, deine Meldung 09.12., 13:39): vor dir der Eingang eines Betriebs (' + _c['laden_art'] + '). Der blaue Container stand vorher am Eingang, '
                  'jetzt steht er daneben an der Wand, längs gedreht. Genauso in der ganzen Stadt: 3 277 Tonnen, der Sperrmüll, 33 Container und 47 Geldautomaten stehen neben der Tür, '
-                 'nie in einer Tür, vor einem Fenster bis zum Boden, in einer Wand oder auf der Fahrbahn, und auf dem Gehweg bleiben 1,2 m frei. Wo der Gehweg zu schmal ist, steht die Tonne an der Hofseite oder am Nachbarhaus. '
+                 'nie in einer Tür, vor einem Fenster bis zum Boden, in einer Wand oder auf der Fahrbahn, auf dem Gehweg bleiben 1,2 m frei (in Gassen 1,0 m), und jedes Ding steht an seinem eigenen Haus oder Laden – '
+                 'nur wo dort kein Platz ist (eingebaute Reihenhäuser an Gassen, rund 1 %), an einem Nachbarhaus ohne Laden. '
                  'Geldautomaten: Sprungpunkte „Test: Geld – Geldautomat …“ – der Automat ist jetzt neben der Ladentür der Bank. Achte auf: steht irgendwo noch etwas im Eingang, steht etwas seltsam weit weg oder schräg zur Wand.',
             fehlt='Die Dinge sind noch einfarbige Platzhalter-Kästen (Aussehen ist Strang M); der Geldautomat ist unsichtbar (nur der Zettel bis 3 m). '
-                  'Masten, Schilder, Haltestellen und Telefonzellen sind nicht geprüft. 48 Tonnen stehen bei zu schmalem Gehweg weiter weg (Hofseite oder Nachbarhaus, höchstens rund 31 m).'))
+                  'Masten, Schilder, Haltestellen und Telefonzellen sind nicht geprüft. Die Kästen schweben noch rund 0,45 m über dem Boden (Zeichnen der Proben, gehört zur Darstellung). '
+                  'Fünf Häuser ohne jeden Platz stellen keinen Sperrmüll raus.'))
 # MH-H H1 Ende
 # MH-M M1c Anfang (Strang M, Auftrag 2026-12-09-0718-m1c, Bauzettel docs/plan/bauzettel-aktionen-mh.md Abschnitt 9): Sprungpunkte „Test: Aktion – …“ an Orten der Aktionsschicht,
 # je der Ort seiner Art, der dem Start am nächsten liegt (aus denselben Daten, die die Kerne lesen). Nur mit SPIEL=1 und MH_M=1.

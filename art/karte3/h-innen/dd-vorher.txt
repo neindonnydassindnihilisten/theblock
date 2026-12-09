@@ -1,12 +1,17 @@
-Prüfung H1d Dinge frei von Türen – 2026-12-09T13:07:41.841Z
-Daten: /tmp/fund-alt.json, /tmp/geld-alt.json; Soll 4103 Körper, 12170 Türzonen, 954 Fensterzonen bis zum Boden; 1679 Fahrbahnstücke
+Prüfung H1d Dinge frei von Türen – 2026-12-09T13:32:00.260Z
+Daten: /tmp/fund-alt.json, /tmp/geld-alt.json; Soll 4563 Körper, 12171 Türzonen, 954 Fensterzonen bis zum Boden; 1679 Fahrbahnstücke
 Dinge: tonne 3277, sperrmuell 3277, container 33, automat 47
-je Art (D1 D2 D3 D4 D5): tonne 3277/125/3277/0/0 · sperrmuell 2193/84/2184/0/263 · container 19/0/1/0/0 · automat 47/0/47/0/0
+an fremdem Haus (ohne Laden): {"sperrmuell":1448,"container":14}
+je Art (D1 D2 D3 D4 D5): tonne 3277/125/3277/0/0 · sperrmuell 2193/84/2184/0/232 · container 19/0/7/0/0 · automat 47/0/47/0/0
+D0 grün
 D1 ROT 5536 – z. B. TG100 (tonne) vor 100596 T; SG100 (sperrmuell) vor 100596 T; TG1000 (tonne) vor 102132 T; TG1001 (tonne) vor 102133 T; TG1002 (tonne) vor 102134 T
 D2 ROT 209 – z. B. TG104 (tonne) vor 100605 F; SG104 (sperrmuell) vor 100605 F; TG1049 (tonne) vor 102186 F; SG1049 (sperrmuell) vor 102186 F; TG1052 (tonne) vor 102193 F
-D3 ROT 5509 – z. B. TG100 (tonne) in Körper 100596; TG1000 (tonne) in Körper 102132; SG1000 (sperrmuell) in Körper 102132; TG1001 (tonne) in Körper 102133; SG1001 (sperrmuell) in Körper 102133
+D3 ROT 5515 – z. B. TG100 (tonne) in Körper G100/vorder; TG1000 (tonne) in Körper G1000/vorder; SG1000 (sperrmuell) in Körper G1000/vorder; TG1001 (tonne) in Körper G1001/vorder; SG1001 (sperrmuell) in Körper G1001/vorder
 D4 grün
-D5 ROT 263 – z. B. SG100 (sperrmuell) Gehweg nur 0.74 m frei; SG102 (sperrmuell) Gehweg nur 0.75 m frei; SG121 (sperrmuell) Gehweg nur 0.73 m frei; SG131 (sperrmuell) Gehweg nur 0.88 m frei; SG132 (sperrmuell) Gehweg nur 0.97 m frei
+D5 ROT 232 – z. B. SG100 (sperrmuell) Gehweg nur 0.94 m frei; SG102 (sperrmuell) Gehweg nur 0.95 m frei; SG121 (sperrmuell) Gehweg nur 0.93 m frei; SG131 (sperrmuell) Gehweg nur 1.08 m frei; SG132 (sperrmuell) Gehweg nur 1.17 m frei
 D6 ROT 34 – z. B. CL031 und TG304 0.60 m; CL031 und SG304 0.30 m; CL032 und TG2287 0.63 m; CL032 und SG2287 1.25 m; CL343 und TG1447 0.58 m
-NICHT GRÜN (5 von 6 Regeln rot)
+D7 grün
+D8 grün
+D9 grün
+NICHT GRÜN (5 von 10 Regeln rot)
 rc=1

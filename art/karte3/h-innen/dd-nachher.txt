@@ -1,12 +1,17 @@
-Prüfung H1d Dinge frei von Türen – 2026-12-09T13:07:42.362Z
-Daten: art/karte3/fund-daten.json, art/karte3/geld-orte.json; Soll 4103 Körper, 12170 Türzonen, 954 Fensterzonen bis zum Boden; 1679 Fahrbahnstücke
-Dinge: tonne 3277, sperrmuell 3277, container 33, automat 47
+Prüfung H1d Dinge frei von Türen – 2026-12-09T13:32:00.892Z
+Daten: art/karte3/fund-daten.json, art/karte3/geld-orte.json; Soll 4563 Körper, 12171 Türzonen, 954 Fensterzonen bis zum Boden; 1679 Fahrbahnstücke
+Dinge: tonne 3277, sperrmuell 3272, container 33, automat 47
+an fremdem Haus (ohne Laden): {"tonne":27,"sperrmuell":37}
 je Art (D1 D2 D3 D4 D5): tonne 0/0/0/0/0 · sperrmuell 0/0/0/0/0 · container 0/0/0/0/0 · automat 0/0/0/0/0
+D0 grün
 D1 grün
 D2 grün
 D3 grün
 D4 grün
 D5 grün
 D6 grün
+D7 grün
+D8 grün
+D9 grün
 ALLES GRÜN
 rc=0

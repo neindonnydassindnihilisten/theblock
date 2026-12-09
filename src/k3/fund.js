@@ -76,7 +76,7 @@
   // an welchen Tonnenplätzen zum Termin an diesem Tag Sperrmüll hinausgestellt wird (Kennungen der Häuser); an Tagen ohne Termin eines Viertels keiner
   function sperrmuell(saat, tag, tonnen, R = REGELN) {
     const V = [...new Set(tonnen.map(t => t.v))].sort(), k = ((tag % R.sperr_zyklus) + R.sperr_zyklus) % R.sperr_zyklus, H = [];
-    for (const t of tonnen) if (termin(V, t.v, R) === k && wurf(saat, 'fu-sperr', tag, t.haus) < R.sperr_p) H.push(t.haus);
+    for (const t of tonnen) if (!t.kein_sp && termin(V, t.v, R) === k &&   /* MH-H H1d: Häuser ohne Platz für Sperrmüll stellen keinen raus */ wurf(saat, 'fu-sperr', tag, t.haus) < R.sperr_p) H.push(t.haus);
     return H;
   }
   function ankauf_pf(wert_pf, R = REGELN) { return Math.floor(wert_pf / R.ankauf_teil / R.ankauf_rund) * R.ankauf_rund; }
@@ -88,8 +88,8 @@
       this.w = o.wirtschaft; this.g = o.geld; this.b = o.betriebe || null; this.R = Object.assign({}, REGELN, o.regeln || {});
       this.gewahrsam = o.gewahrsam || (() => false); this.unterwegs = o.unterwegs || (() => false); this.drin = o.drin || (() => false); this.saat = o.saat ?? 1;
       const D = o.daten || {};
-      this.tonnen = (D.tonnen || []).map(t => ({ id: t.id, art: 'tonne', haus: t.haus, b: t.b, v: t.v, s: t.s, mix: t.mix, x: t.x, y: t.y }));
-      this.container = (D.container || []).map(c => ({ id: c.id, art: 'container', laden: c.laden, s: 'einfach', mix: c.mix, x: c.x, y: c.y }));
+      this.tonnen = (D.tonnen || []).map(t => ({ id: t.id, art: 'tonne', haus: t.haus, b: t.b, v: t.v, s: t.s, mix: t.mix, x: t.x, y: t.y, r: t.r || 0, sp: t.sp || null, kein_sp: t.kein_sp || 0, spr: t.spr != null ? t.spr : (t.r || 0) }));   /* MH-H H1d: Drehung längs der Wand, Platz und Drehung des Sperrmülls */
+      this.container = (D.container || []).map(c => ({ id: c.id, art: 'container', laden: c.laden, s: 'einfach', mix: c.mix, x: c.x, y: c.y, r: c.r || 0 }));   /* MH-H H1d */
       this.tuer_haus = new Map(this.tonnen.map(t => [t.haus, t]));
       this.tuer = new Map(((o.laeden && o.laeden.laeden) || []).map(l => [l.id, l.tuer || null]));
       this.welt = null; this.tag = null; this.sperr = []; this.sperr_schl = null;
@@ -110,7 +110,7 @@
       if (schl !== this.sperr_schl) {
         this.sperr_schl = schl; this.sperr = [];
         for (const d of [tag, tag + 1]) { if (!(t >= d * TAG + this.R.sperr_ab_s && t < d * TAG + this.R.sperr_bis_s)) continue;
-          for (const h of sperrmuell(this.saat, d, this.tonnen, this.R)) { const q = this.tuer_haus.get(h); this.sperr.push({ id: 'S' + h + '_' + d, art: 'sperrmuell', haus: h, b: q.b, v: q.v, s: q.s, mix: q.mix, x: q.sp ? q.sp[0] : q.x, y: q.sp ? q.sp[1] : q.y, r: q.r || 0, tag: d }); /* MH-H H1d: Sperrmüll am eigenen Platz neben der Tür (fund-daten.json sp) */ } }
+          for (const h of sperrmuell(this.saat, d, this.tonnen, this.R)) { const q = this.tuer_haus.get(h); this.sperr.push({ id: 'S' + h + '_' + d, art: 'sperrmuell', haus: h, b: q.b, v: q.v, s: q.s, mix: q.mix, x: q.sp ? q.sp[0] : q.x, y: q.sp ? q.sp[1] : q.y, r: q.spr || 0, tag: d }); /* MH-H H1d: Sperrmüll am eigenen Platz neben der Tür (fund-daten.json sp) */ } }
       }
       const da = new Set(this.sperr.map(q => q.id));
       for (const [id, S] of this.offen) if (id[0] === 'S' ? !da.has(id) : t >= S.seit + this.R.leer_s) this.offen.delete(id);
