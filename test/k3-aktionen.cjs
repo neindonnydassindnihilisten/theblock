@@ -8,6 +8,7 @@ const path = require('path'), fs = require('fs'), os = require('os'), cp = requi
 const ROOT = path.join(__dirname, '..');
 const A_ = process.argv, MUT = A_.includes('--mutation'), OHNE = A_.includes('--ohne-gegenproben') || MUT;
 const DIR = A_.includes('--kerne') ? A_[A_.indexOf('--kerne') + 1] : path.join(ROOT, 'src/k3');
+const FAELLE = A_.includes('--fall') ? new Set(A_[A_.indexOf('--fall') + 1].split(',')) : null;
 const NUR = A_.includes('--nur') ? new Set(A_[A_.indexOf('--nur') + 1].split(',')) : null;
 const PRUEF = ['A1 Liste vollständig', 'A2 Jede Handlung wirkt', 'A3 Ereignis kommt an', 'A4 Angebot = Kern', 'A5 Keine Knöpfe', 'A6 Geld nur über Kerne', 'A7 Gleichlauf'];
 const log = MUT ? () => {} : console.log;
@@ -108,23 +109,24 @@ const ladenArt = (w, arten, extra) => ort(w, 'laden', o => arten.includes(o.lade
 const offen = (w, o) => { const L = w.T.Wi.laeden.get(o.id), t = w.W.uhr.t, tag = Math.floor(t / 86400); return !!(L && w.T.Wi.offen(L, tag, (t - tag * 86400) / 60)); };
 const handel = (w, o) => { const s = w.T.Be.S.get(o.id); return !!(s && s.handel && s.stand === 'offen' && !s.eigen); };
 const tue = (w, id, v) => w.A.tue(id, v && v.ziel, v && v.arg);
+// Tage vorspringen: je Tag ein Sprung auf 12 Uhr und ein Schritt (die Kerne rechnen ihre Tagesrunde)
+const tage = (w, n) => { const t0 = w.W.uhr.tag; for (let d = 1; d <= n; d++) { w.W.uhr.t = (t0 + d) * 86400 + 12 * 3600; w.W.schritt(); } };
 const FALL = {};
 // Taxi
 FALL.taxi_rufen = { vor: w => { const z = w.D.k3p.telefone.find(t => w.T.TX.platz_bei(t[1], t[2]).length); setz(w.W, z[1], z[2]); geld(w.T, 50); return {}; }, s: 1, folge: w => !!w.T.TX.ruf || w.T.TX.taxis.some(t => t.kunde) || 'kein Taxi unterwegs' };
 FALL.taxi_winken = { vor: w => { const h = ort(w, 'halt_bus'); an(w, h); geld(w.T, 50); w.W.laufe_echt(20); return {}; }, s: 1, folge: w => w.T.TX.taxis.some(t => t.kunde) || 'kein Taxi gewunken', weich: 'kein_taxi' };
 const imTaxi = w => { const z = w.D.k3p.telefone.find(t => w.T.TX.platz_bei(t[1], t[2]).length); setz(w.W, z[1], z[2]); geld(w.T, 200); w.A.tue('taxi_rufen');
-  for (let i = 0; i < 400 && !w.T.TX.taxis.some(t => t.kunde && t.zustand === 'wartet'); i++) w.W.laufe_echt(1);
-  const t = w.T.TX.taxis.find(t => t.kunde && t.zustand === 'wartet'); if (!t) return 'Taxi kam nicht'; const q = w.T.TX.lage ? w.T.TX.lage(t) : null; const p = t.platz ? w.T.TX.V.belegt && null : null;
-  const a = t.a; setz(w.W, a.x ?? (q && q.x), a.y ?? (q && q.y)); return {}; };
+  for (let i = 0; i < 400 && !w.T.TX.taxis.some(t => t.kunde && t.zustand === 'steht'); i++) w.W.laufe_echt(1);
+  const t = w.T.TX.taxis.find(t => t.kunde && t.zustand === 'steht'); if (!t) return 'Taxi kam nicht'; const p = w.T.TX.pid.get(t.platz); setz(w.W, p.x, p.y); return {}; };
 FALL.taxi_einsteigen = { vor: w => { const r = imTaxi(w); return typeof r === 'string' ? r : {}; }, s: 0.2, folge: w => !!w.T.TX.fahrt || 'keine Fahrt' };
 const fahrtTaxi = w => { const r = imTaxi(w); if (typeof r === 'string') return r; const e = w.A.tue('taxi_einsteigen'); return e.ok ? {} : 'einsteigen: ' + e.grund; };
-FALL.taxi_ziel = { vor: w => { const r = fahrtTaxi(w); if (typeof r === 'string') return r; return { arg: w.T.TX.ziele().find(z => z.id).id }; }, s: 1, folge: w => !!(w.T.TX.fahrt && w.T.TX.fahrt.ziel) || 'kein Ziel' };
-FALL.taxi_vorspulen = { vor: w => { const r = fahrtTaxi(w); if (typeof r === 'string') return r; const z = w.T.TX.ziele(); w.A.tue('taxi_ziel', null, z[z.length - 1].id); w.W.laufe_echt(1); return {}; }, s: 0.5, folge: (w, v) => !w.T.TX.fahrt || 'noch im Taxi' };
+FALL.taxi_ziel = { nochmal: 'kein_platz_zum_losfahren', vor: w => { const r = fahrtTaxi(w); if (typeof r === 'string') return r; return { arg: w.T.TX.ziele().find(z => z.id).id }; }, s: 1, folge: w => !!(w.T.TX.fahrt && w.T.TX.fahrt.ziel) || 'kein Ziel' };
+FALL.taxi_vorspulen = { vor: w => { const r = fahrtTaxi(w); if (typeof r === 'string') return r; const z = w.T.TX.ziele(); let e; for (let i = 0; i < 15; i++) { e = w.A.tue('taxi_ziel', null, z[z.length - 1].id); if (e.ok || e.grund !== 'kein_platz_zum_losfahren') break; w.W.laufe_echt(2); } if (!e.ok) return 'ziel: ' + e.grund; w.W.laufe_echt(1); return {}; }, s: 0.5, folge: (w, v) => !w.T.TX.fahrt || 'noch im Taxi' };
 FALL.taxi_aussteigen = { vor: w => { const r = fahrtTaxi(w); return typeof r === 'string' ? r : {}; }, s: 0.2, folge: w => !w.T.TX.fahrt || 'noch im Taxi' };
 // Bus und Bahn
 for (const [k, K, Mk, art] of [['bus', 'O', 'MB', 'halt_bus'], ['tram', 'S', 'MT', 'halt_tram']]) {
   FALL[k + '_schein'] = { vor: w => { an(w, ort(w, art, o => o.daten.automat)); geld(w.T, 10); return { b: bar(w.T), n: w.T.O.scheine }; }, folge: (w, v) => (bar(w.T) < v.b && w.T.O.scheine === v.n + 1) || 'Schein ' + w.T.O.scheine + ', Geld ' + bar(w.T) };
-  const amBus = w => { geld(w.T, 20); for (let i = 0; i < 300; i++) { for (const h of w.T[K].halte.values()) { if (!isFinite(h.sx)) continue; const b = w.T[Mk].bus_am(h); if (b) { setz(w.W, h.sx, h.sy); return {}; } } w.W.laufe_echt(1); } return 'kein Fahrzeug am Halt'; };
+  const amBus = w => { geld(w.T, 20); const H = [...w.T[K].halte.values()].filter(h => isFinite(h.sx)); for (const h of H.slice(0, 6)) { setz(w.W, h.sx, h.sy); for (let i = 0; i < 260; i++) { if (w.T[Mk].bus_am(h)) return {}; w.W.laufe_echt(1); } } return 'kein Fahrzeug am Halt'; };
   FALL[k + '_einsteigen'] = { vor: w => { w.W.uhr.stelle(9); return amBus(w); }, s: 0.2, folge: w => (w.T[Mk].fahrt && w.T[Mk].fahrt.wie !== 'keiner') || 'keine bezahlte Fahrt' };
   FALL[k + '_schwarz'] = { vor: w => { w.W.uhr.stelle(9); return amBus(w); }, s: 0.2, folge: w => (w.T[Mk].fahrt && w.T[Mk].fahrt.wie === 'keiner') || 'keine Schwarzfahrt' };
   const drin = w => { w.W.uhr.stelle(9); const r = amBus(w); if (typeof r === 'string') return r; const e = w.A.tue(k + '_einsteigen'); return e.ok ? {} : 'einsteigen: ' + e.grund; };
@@ -145,28 +147,29 @@ FALL.einzahlen = { vor: w => { w.W.uhr.stelle(10); const a = ort(w, 'automat', o
 FALL.ins_versteck = { vor: w => { const v = ort(w, 'versteck'); an(w, v); geld(w.T, 500); return { ziel: v.id, arg: pf(100), b: bar(w.T) }; }, folge: (w, v) => bar(w.T) === v.b - pf(100) || 'Bargeld ' + bar(w.T) };
 FALL.aus_versteck = { vor: w => { const v = ort(w, 'versteck'); an(w, v); geld(w.T, 500); w.A.tue('ins_versteck', v.id, pf(200)); return { ziel: v.id, arg: pf(100), b: bar(w.T) }; }, folge: (w, v) => bar(w.T) === v.b + pf(100) || 'Bargeld ' + bar(w.T) };
 // Wirtschaft
-const laden = w => ladenArt(w, ['kiosk', 'spaeti', 'imbiss', 'baeckerei', 'supermarkt'], o => handel(w, o) && offen(w, o));
+const laden = w => ladenArt(w, ['kiosk', 'spaeti', 'imbiss', 'baeckerei', 'supermarkt', 'fleischer', 'cafe'], o => handel(w, o) && offen(w, o) && w.T.Be.einzel(w.T.Be.S.get(o.id).L));
 FALL.ueberfall = { vor: w => { const o = laden(w); an(w, o); return { ziel: o.id, b: bar(w.T) }; }, s: 12, folge: (w, v) => bar(w.T) > v.b || 'keine Beute' };
 FALL.schutzgeld_fordern = { vor: w => { const o = laden(w); an(w, o); return { ziel: o.id }; }, s: 0.5, folge: (w, v) => !!(w.T.Be.S.get(v.ziel).schutz) || 'kein Schutzgeld vermerkt' };
-FALL.schutzgeld_abholen = { vor: w => { const o = laden(w); an(w, o); w.A.tue('schutzgeld_fordern', o.id); w.W.uhr.t += 7 * 86400; w.W.laufe_echt(2); an(w, o); return { ziel: o.id, b: bar(w.T) }; }, folge: (w, v) => bar(w.T) > v.b || 'nichts abgeholt' };
+FALL.schutzgeld_abholen = { vor: w => { const o = laden(w); an(w, o); w.A.tue('schutzgeld_fordern', o.id); tage(w, 8); an(w, o); return { ziel: o.id, b: bar(w.T) }; }, folge: (w, v) => bar(w.T) > v.b || 'nichts abgeholt' };
 const gekauft = w => { const o = laden(w); an(w, o); geld(w.T, 500000); const e = w.A.tue('betrieb_kaufen', o.id); return e.ok ? { ziel: o.id } : 'kaufen: ' + e.grund; };
 FALL.betrieb_kaufen = { vor: w => { const o = laden(w); an(w, o); geld(w.T, 500000); return { ziel: o.id }; }, folge: (w, v) => !!w.T.Be.S.get(v.ziel).eigen || 'nicht eigen' };
-FALL.einnahmen_abholen = { vor: w => { const r = gekauft(w); if (typeof r === 'string') return r; w.W.uhr.t += 2 * 86400; w.W.laufe_echt(2); an(w, ort(w, 'laden', o => o.id === r.ziel)); return Object.assign(r, { b: bar(w.T) }); }, folge: (w, v) => bar(w.T) > v.b || 'nichts abgeholt' };
+FALL.einnahmen_abholen = { vor: w => { const r = gekauft(w); if (typeof r === 'string') return r; tage(w, 3); an(w, ort(w, 'laden', o => o.id === r.ziel)); return Object.assign(r, { b: bar(w.T) }); }, folge: (w, v) => bar(w.T) > v.b || 'nichts abgeholt' };
 FALL.waschen = { vor: w => { const r = gekauft(w); if (typeof r === 'string') return r; geld(w.T, 500, 'w'); return Object.assign(r, { arg: pf(100), b: w.T.G.stand('sp:bar').w }); }, folge: (w, v) => w.T.G.stand('sp:bar').w === v.b - pf(100) || 'Schwarzgeld ' + w.T.G.stand('sp:bar').w };
 // Leute: ein Läufer bis an den Kontaktabstand
-const neben = w => { w.W.laufe_echt(5); const F = w.T.F; for (const m of F.leute) { const q = w.T.N2.lage0 ? w.T.N2.lage0(m) : F.lage(m); if (q && isFinite(q.x)) { setz(w.W, q.x + 1, q.y); return { m }; } } return 'kein Läufer'; };
+const neben = w => { if (!w.T.F.leute.length) { an(w, ort(w, 'halt_bus')); w.W.laufe_echt(8); } const F = w.T.F; for (const m of F.leute) { const q = w.T.N2.lage0 ? w.T.N2.lage0(m) : F.lage(m); if (q && isFinite(q.x)) { setz(w.W, q.x + 1, q.y); return { m }; } } return 'kein Läufer'; };
 FALL.ansprechen = { vor: w => { const r = neben(w); return typeof r === 'string' ? r : { n: w.T.N2.z.angesprochen }; }, folge: (w, v) => w.T.N2.z.angesprochen === v.n + 1 || 'nicht gezählt' };
 FALL.bedrohen = { vor: w => { const r = neben(w); return typeof r === 'string' ? r : { n: w.T.N2.z.bedroht }; }, s: 0.5, folge: (w, v) => w.T.N2.z.bedroht === v.n + 1 || 'nicht gezählt' };
 FALL.berauben = { vor: w => { const r = neben(w); return typeof r === 'string' ? r : { n: w.T.N2.z.beraubt }; }, s: 0.5, folge: (w, v) => w.T.N2.z.beraubt === v.n + 1 || 'nicht gezählt' };
 FALL.bestechen = { vor: w => { const r = neben(w); if (typeof r === 'string') return r; geld(w.T, 1000); return { arg: 500, n: w.T.N2.z.bestochen + w.T.N2.z.abgelehnt }; }, folge: (w, v) => w.T.N2.z.bestochen + w.T.N2.z.abgelehnt === v.n + 1 || 'nicht gezählt' };
 // Jobs
-const jobLaden = w => ladenArt(w, w.T.Ar.R.ungelernt, o => offen(w, o) && w.T.Ar.auskunft(o.id).ok);
-FALL.stelle_annehmen = { vor: w => { const o = jobLaden(w); an(w, o); return { ziel: o.id }; }, folge: (w, v) => (w.T.Ar.stelle && w.T.Ar.stelle.laden === v.ziel) || 'keine Stelle' };
+const da = (w, o) => { an(w, o); return true; };
+const jobLaden = w => ladenArt(w, w.T.Ar.R.ungelernt, o => offen(w, o) && da(w, o) && w.T.Ar.auskunft(o.id).ok);
+FALL.stelle_annehmen = { vor: w => { const o = jobLaden(w); an(w, o); return { ziel: o.id }; }, folge: (w, v) => (w.T.Ar.stelle && w.T.Ar.stelle.id === v.ziel) || 'keine Stelle' };
 const stelle = (w, beginnen) => { w.W.uhr.stelle(9); const o = jobLaden(w); if (!o) return 'kein Laden'; an(w, o); const e = w.A.tue('stelle_annehmen', o.id); if (!e.ok) return 'annehmen: ' + e.grund; if (beginnen) { const b = w.A.tue('schicht_beginnen'); if (!b.ok) return 'beginnen: ' + b.grund; } return { ziel: o.id }; };
 FALL.schicht_beginnen = { vor: w => stelle(w, false), folge: w => !!w.T.Ar.schicht || 'keine Schicht' };
 FALL.schicht_beenden = { vor: w => { const r = stelle(w, true); if (typeof r === 'string') return r; w.W.laufe(3600); return { b: bar(w.T) }; }, folge: (w, v) => (!w.T.Ar.schicht && bar(w.T) > v.b) || 'kein Lohn' };
 FALL.kuendigen = { vor: w => stelle(w, false), folge: w => !w.T.Ar.stelle || 'Stelle noch da' };
-const kiosk = w => ladenArt(w, ['kiosk'], o => offen(w, o) && w.T.Ku.angebot(o.id).ok);
+const kiosk = w => ladenArt(w, ['kiosk'], o => offen(w, o) && da(w, o) && w.T.Ku.angebot(o.id).ok);
 FALL.kurier_annehmen = { vor: w => { const o = kiosk(w); an(w, o); return { ziel: o.id }; }, folge: w => !!w.T.Ku.runde || 'keine Runde' };
 FALL.kurier_aufgeben = { vor: w => { const o = kiosk(w); an(w, o); const e = w.A.tue('kurier_annehmen', o.id); return e.ok ? {} : 'annehmen: ' + e.grund; }, folge: w => !w.T.Ku.runde || 'Runde läuft' };
 FALL.pfand_abgeben = { vor: w => { const o = ladenArt(w, w.T.Kk.R.pfand_arten, o => offen(w, o)); an(w, o); w.T.Kk.beutel = (w.T.Kk.beutel | 0) + 10; return { ziel: o.id, b: bar(w.T) }; }, folge: (w, v) => bar(w.T) > v.b || 'kein Pfand' };
@@ -174,7 +177,7 @@ FALL.gitarre_kaufen = { vor: w => { const o = ladenArt(w, [w.T.Kk.R.gitarre_art]
 const gitarre = w => { const o = ladenArt(w, [w.T.Kk.R.gitarre_art], o => offen(w, o)); an(w, o); geld(w.T, 200); const e = w.A.tue('gitarre_kaufen', o.id); if (!e.ok) return 'gitarre: ' + e.grund; const h = ort(w, 'halt_bus'); an(w, h); return {}; };
 FALL.musik_spielen = { vor: gitarre, folge: w => !!w.T.Kk.musik || 'spielt nicht' };
 FALL.musik_aufhoeren = { vor: w => { const r = gitarre(w); if (typeof r === 'string') return r; const e = w.A.tue('musik_spielen'); return e.ok ? {} : 'spielen: ' + e.grund; }, s: 3, folge: w => !w.T.Kk.musik || 'spielt noch' };
-const tagelohnOrt = w => { w.W.uhr.stelle(7); return ladenArt(w, w.T.Kk.R.tagelohn_arten, o => offen(w, o) && (w.T.Kk.tagelohn_auskunft(o.id) || {}).ok !== false); };
+const tagelohnOrt = w => { w.W.uhr.stelle(7); return ladenArt(w, w.T.Kk.R.tagelohn_arten, o => offen(w, o) && da(w, o) && (w.T.Kk.tagelohn_auskunft(o.id) || {}).ok !== false); };
 FALL.tagelohn = { vor: w => { const o = tagelohnOrt(w); if (!o) return 'kein Betrieb'; an(w, o); return { ziel: o.id }; }, folge: w => !!w.T.Kk.tagelohn || 'kein Tagelohn' };
 FALL.tagelohn_aufgeben = { vor: w => { const o = tagelohnOrt(w); if (!o) return 'kein Betrieb'; an(w, o); const e = w.A.tue('tagelohn', o.id); return e.ok ? {} : 'anheuern: ' + e.grund; }, folge: w => !w.T.Kk.tagelohn || 'Tagelohn läuft' };
 // Unterwelt
@@ -184,11 +187,11 @@ const eigeneW = w => { const r = wohnung(w); const e = w.A.tue('wohnung_kaufen',
 FALL.wohnung_verkaufen = { vor: eigeneW, folge: (w, v) => !w.T.Im.eigen(v.ziel) || 'noch eigen' };
 FALL.fach_einlegen = { vor: w => { const r = eigeneW(w); return typeof r === 'string' ? r : Object.assign(r, { arg: pf(100), b: bar(w.T) }); }, folge: (w, v) => bar(w.T) === v.b - pf(100) || 'Bargeld ' + bar(w.T) };
 FALL.fach_heraus = { vor: w => { const r = eigeneW(w); if (typeof r === 'string') return r; w.A.tue('fach_einlegen', r.ziel, pf(300)); return Object.assign(r, { arg: pf(100), b: bar(w.T) }); }, folge: (w, v) => bar(w.T) === v.b + pf(100) || 'Bargeld ' + bar(w.T) };
-const haus = w => { const o = ort(w, 'mietshaus'); an(w, o); geld(w.T, 9000000); return { ziel: o.id }; };
+const haus = w => { w.W.laufe(60); const o = ort(w, 'mietshaus', o => o.daten.s === 'einfach'); an(w, o); geld(w.T, 9000000); return { ziel: o.id }; };
 FALL.haus_kaufen = { vor: haus, folge: (w, v) => !!w.T.Im.haus_eigen(v.ziel) || 'nicht eigen' };
 const eigenH = w => { const r = haus(w); const e = w.A.tue('haus_kaufen', r.ziel); return e.ok ? r : 'kaufen: ' + e.grund; };
 FALL.haus_verkaufen = { vor: eigenH, folge: (w, v) => !w.T.Im.haus_eigen(v.ziel) || 'noch eigen' };
-FALL.miete_abholen = { vor: w => { const r = eigenH(w); if (typeof r === 'string') return r; w.W.uhr.t += 32 * 86400; w.W.laufe_echt(2); an(w, ort(w, 'mietshaus', o => o.id === r.ziel)); return Object.assign(r, { b: bar(w.T) }); }, folge: (w, v) => bar(w.T) > v.b || 'keine Miete' };
+FALL.miete_abholen = { vor: w => { const r = eigenH(w); if (typeof r === 'string') return r; w.W.uhr.t = (w.T.Wi.T.monat_tage + 1) * 86400 + 10 * 3600; w.W.laufe(60); an(w, ort(w, 'mietshaus', o => o.id === r.ziel)); return Object.assign(r, { b: bar(w.T) }); }, folge: (w, v) => bar(w.T) > v.b || 'keine Miete' };
 const sorte0 = w => Object.keys(w.T.Wa.R.sorten)[0];
 FALL.hehler_kaufen = { vor: w => { w.W.uhr.stelle(20); const o = ort(w, 'hehler'); an(w, o); geld(w.T, 2000); return { ziel: o.id, arg: { sorte: sorte0(w), n: 1 } }; }, folge: w => w.T.Wa.in_tasche() > 0 || 'Tasche leer' };
 FALL.ticken = { vor: w => { w.W.uhr.stelle(20); const o = ort(w, 'hehler'); an(w, o); geld(w.T, 2000); const e = w.A.tue('hehler_kaufen', o.id, { sorte: sorte0(w), n: 5 }); if (!e.ok) return 'hehler: ' + e.grund; const r = neben(w); return typeof r === 'string' ? r : { arg: sorte0(w), b: bar(w.T) }; }, s: 0.5, folge: (w, v) => bar(w.T) > v.b || 'nichts verkauft', weich: 'will_nicht' };
@@ -201,20 +204,21 @@ FALL.telefon_abnehmen = { vor: w => { w.W.uhr.stelle(10); return klingelt(w); },
 const abgenommen = w => { w.W.uhr.stelle(10); const r = klingelt(w); if (typeof r === 'string') return r; const e = w.A.tue('telefon_abnehmen', r.ziel); return e.ok ? r : 'abnehmen: ' + e.grund; };
 FALL.auftrag_annehmen = { vor: w => { const r = abgenommen(w); return typeof r === 'string' ? r : {}; }, folge: w => !!w.T.Tf.auftrag || 'kein Auftrag' };
 FALL.auftrag_aufgeben = { vor: w => { const r = abgenommen(w); if (typeof r === 'string') return r; const e = w.A.tue('auftrag_annehmen'); return e.ok ? {} : 'annehmen: ' + e.grund; }, folge: w => !w.T.Tf.auftrag || 'Auftrag läuft' };
-FALL.wuehlen = { vor: w => { const o = ort(w, 'fund', o => o.daten.art === 'tonne'); an(w, o); return { ziel: o.id }; }, folge: w => w.T.Fd.tasche.length > 0 || 'Tasche leer', weich: 'leer' };
+FALL.wuehlen = { vor: w => { const o = ort(w, 'fund', o => o.daten.art === 'tonne'); an(w, o); return { ziel: o.id, n: w.T.Fd.z.gewuehlt }; }, folge: (w, v) => w.T.Fd.z.gewuehlt === v.n + 1 || 'nicht gewühlt', weich: 'leer' };
 FALL.fund_verkaufen = { vor: w => { for (const o of w.A.orte('fund').filter(o => o.daten.art === 'tonne').slice(0, 40)) { an(w, o); w.A.tue('wuehlen', o.id); if (w.T.Fd.tasche.length) break; } if (!w.T.Fd.tasche.length) return 'nichts gefunden'; const t = ladenArt(w, [w.T.Fd.R.troedel_art], o => offen(w, o)); an(w, t); return { ziel: t.id, b: bar(w.T) }; }, folge: (w, v) => bar(w.T) > v.b || 'nichts verkauft' };
 const markt = w => { for (let d = 0; d < 8; d++) { w.W.uhr.t = (w.W.uhr.tag + 1) * 86400 + 10 * 3600; w.T.Fm.staende(); const s = w.T.Fm.staende().find(s => s.auf); if (s) { setz(w.W, s.x, s.y); geld(w.T, 500); return { ziel: s.id }; } } return 'kein Markttag'; };
 FALL.floh_kaufen = { vor: w => { const r = markt(w); return typeof r === 'string' ? r : Object.assign(r, { arg: 0, b: bar(w.T) }); }, folge: (w, v) => bar(w.T) < v.b || 'nichts gekauft' };
 FALL.floh_feilschen = { vor: w => { const r = markt(w); if (typeof r === 'string') return r; const a = w.T.Fm.angebot(r.ziel); const d = a && (a.dinge || a.liste || a)[0]; return Object.assign(r, { arg: { i: 0, pf: d && d.pf ? Math.round(d.pf * 0.8) : pf(5) } }); }, folge: w => true };
-FALL.floh_stand_auf = { vor: w => { const r = markt(w); if (typeof r === 'string') return r; w.T.Fd.tasche.push(...[]); return Object.assign(r, { arg: 1 }); }, folge: w => !!w.T.Fm.eigen || 'kein Stand', weich: 'nichts_zu_verkaufen' };
-FALL.floh_stand_zu = { vor: w => { const r = markt(w); if (typeof r === 'string') return r; const e = w.A.tue('floh_stand_auf', r.ziel, 1); return e.ok ? {} : 'stand_auf: ' + e.grund; }, folge: w => !w.T.Fm.eigen || 'Stand steht' };
+const flohplatz = w => { const r = markt(w); if (typeof r === 'string') return r; for (const o of w.A.orte('fund').filter(o => o.daten.art === 'tonne').slice(0, 60)) { an(w, o); w.A.tue('wuehlen', o.id); if (w.T.Fd.tasche.length >= 3) break; } if (!w.T.Fd.tasche.length) return 'nichts gefunden'; const o = ort(w, 'flohplatz'); if (!o) return 'kein eigener Platz'; an(w, o); return { ziel: o.id }; };
+FALL.floh_stand_auf = { vor: w => { const r = flohplatz(w); return typeof r === 'string' ? r : Object.assign(r, { arg: 1 }); }, folge: w => !!w.T.Fm.eigen || 'kein Stand', weich: 'nichts_zu_verkaufen' };
+FALL.floh_stand_zu = { vor: w => { const r = flohplatz(w); if (typeof r === 'string') return r; const e = w.A.tue('floh_stand_auf', r.ziel, 1); return e.ok ? {} : 'stand_auf: ' + e.grund; }, folge: w => !w.T.Fm.eigen || 'Stand steht' };
 // Autos
 FALL.auto_klauen = { vor: w => { for (const p of w.D.k3v.netz.parken) { if (w.T.V.belegt.get(p.id) === 'fest') { setz(w.W, p.x, p.y); w.W.laufe_echt(1); return {}; } } return 'kein geparktes Auto'; }, s: 8, folge: w => !!w.T.auto || 'nicht im Wagen', weich: 'kein_auto' };
 const haendler = w => { const o = ort(w, 'laden', o => w.D.k3ah.haendler.some(k => k.id === o.id)); an(w, o); geld(w.T, 20000); return { ziel: o.id, arg: w.D.k3ah.angebot[0].modell }; };
 FALL.auto_kaufen = { vor: haendler, folge: w => w.T.AH.besitz.length > 0 || 'kein Besitz' };
 FALL.auto_holen = { vor: w => { const r = haendler(w); const e = w.A.tue('auto_kaufen', r.ziel, r.arg); return e.ok ? { ziel: r.ziel, arg: w.T.AH.besitz[0].id } : 'kaufen: ' + e.grund; }, folge: w => true, weich: 'steht_schon' };
 // Technik
-FALL.speichern = { vor: drinnen, folge: w => w.T.Sp.z.gespeichert === 1 || 'nicht gespeichert' };
+FALL.speichern = { vor: w => { const r = eigeneW(w); return typeof r === 'string' ? r : r; }, folge: w => w.T.Sp.z.gespeichert === 1 || 'nicht gespeichert' };
 FALL.kippen_kaufen = { vor: w => { const x = w.A.je.get('kippen_kaufen'); const o = ort(w, 'laden', o => x.filter(o, w.T) && offen(w, o) && o.pk.length > 1); an(w, o); geld(w.T, 20); return { ziel: o.id, b: bar(w.T) }; }, folge: (w, v) => bar(w.T) < v.b || 'nichts bezahlt' };
 FALL.rauchen = { vor: w => { const x = w.A.je.get('kippen_kaufen'); const o = ort(w, 'laden', o => x.filter(o, w.T) && offen(w, o) && o.pk.length > 1); an(w, o); geld(w.T, 20); w.A.tue('kippen_kaufen', o.id); return { n: w.T.Su.kippen }; }, s: 0.5, folge: (w, v) => w.T.Su.kippen === v.n - 1 || 'keine Kippe weniger' };
 FALL.ware_nehmen = { vor: w => { w.W.uhr.stelle(20); const o = ort(w, 'hehler'); an(w, o); geld(w.T, 2000); const e = w.A.tue('hehler_kaufen', o.id, { sorte: sorte0(w), n: 2 }); return e.ok ? { arg: sorte0(w), n: w.T.Wa.in_tasche() } : 'hehler: ' + e.grund; }, s: 0.5, folge: (w, v) => w.T.Wa.in_tasche() === v.n - 1 || 'nichts genommen' };
@@ -224,7 +228,7 @@ const zuWerkstatt = w => { const r = imWagen(w); if (typeof r === 'string') retu
 FALL.lackieren = { vor: w => { const r = zuWerkstatt(w); if (typeof r === 'string') return r; geld(w.T, 3000); return Object.assign(r, { f: r.w.farbe }); }, s: 0.5, folge: w => (w.T.Q.drin && w.T.Q.drin.art === 'lackierer') || 'nicht beim Lackierer' };
 FALL.reparieren = { vor: w => { const r = zuWerkstatt(w); if (typeof r === 'string') return r; r.w.zustand = 0.5; geld(w.T, 3000); return r; }, folge: w => true, weich: 'heil' };
 FALL.tunen = { vor: w => { const r = imWagen(w); if (typeof r === 'string') return r; const o = ort(w, 'laden', o => w.D.k3ah.tuner.some(k => k.id === o.id)); an(w, o); r.w.x = w.W.spieler.x; r.w.y = w.W.spieler.y; geld(w.T, 20000); return { ziel: o.id, arg: 'motor' }; }, folge: w => true, weich: 'unbekannt' };
-FALL.rennen_starten = { vor: w => { w.W.uhr.stelle(23); const r = imWagen(w); if (typeof r === 'string') return r; const t = ort(w, 'treff'); an(w, t); r.w.x = t.pk[0][0]; r.w.y = t.pk[0][1]; r.w.v = 0; geld(w.T, 2000); return { ziel: t.id }; }, folge: w => !!w.T.RN.phase || 'kein Rennen', weich: 'tag' };
+FALL.rennen_starten = { vor: w => { const r = imWagen(w); if (typeof r === 'string') return r; w.W.uhr.stelle(23); const t = ort(w, 'treff'); an(w, t); r.w.x = t.pk[0][0]; r.w.y = t.pk[0][1]; r.w.v = 0; geld(w.T, 2000); return { ziel: t.id }; }, folge: w => !!w.T.RN.phase || 'kein Rennen', weich: 'tag' };
 
 // ---------- A2 / A3 ----------
 const A2 = 'A2 Jede Handlung wirkt', A3 = 'A3 Ereignis kommt an';
@@ -232,13 +236,14 @@ const gebaut = HL.filter(x => typeof x.tue === 'function');
 const weichListe = [];
 if (lauf('A2') || lauf('A3')) {
   for (const x of gebaut) {
+    if (FAELLE && !FAELLE.has(x.id)) continue;
     const F = FALL[x.id]; if (!F) { pruef(A2, false, x.id + ': kein Fall in der Prüfung'); continue; }
     let w; try { w = welt(); } catch (e) { pruef(A2, false, x.id + ': Welt baut nicht: ' + e.message); continue; }
     let v, e;
     try { v = F.vor(w); } catch (er) { v = 'Vorbereitung bricht ab: ' + er.message; }
     if (typeof v === 'string') { pruef(A2, false, x.id + ': ' + v); continue; }
     const vorZ = Object.assign({}, w.W.ereignisse.zaehler);
-    try { e = tue(w, x.id, v); } catch (er) { pruef(A2, false, x.id + ': tue bricht ab: ' + er.message); continue; }
+    try { e = tue(w, x.id, v); for (let i = 0; i < 15 && !e.ok && F.nochmal && F.nochmal === e.grund; i++) { w.W.laufe_echt(2); e = tue(w, x.id, v); } } catch (er) { pruef(A2, false, x.id + ': tue bricht ab: ' + er.message); continue; }
     if (!e.ok && F.weich && e.grund === F.weich) { weichListe.push(x.id + ' (' + e.grund + ')'); pruef(A2, true, x.id + ': Kern sagt „' + e.grund + '“ – Lage des Falls (zählt, Liste unten)'); }
     else if (!e.ok) { pruef(A2, false, x.id + ': nicht gelungen, Kern: ' + e.grund); continue; }
     else {
@@ -260,9 +265,9 @@ if (lauf('A2') || lauf('A3')) {
 const DIST = ['zu_weit', 'keine_tuer', 'kein_ort', 'nichts_hier', 'kein_halt', 'nicht_moeglich'];
 if (lauf('A4')) {
   const P = 'A4 Angebot = Kern';
-  const w = welt();
   for (const x of gebaut) {
     if (!x.r) continue;
+    const w = welt();
     const liste = x.wo === 'unterschlupf' ? w.T.Q.unterschlupfe().map(u => ({ id: u.id, pk: [[u.x, u.y]] })) : w.A.orte(x.wo).filter(o => !x.filter || x.filter(o, w.T, w.D));
     if (!liste.length) { pruef(P, false, x.id + ': keine Orte (' + x.wo + ')'); continue; }
     const r = x.r(w.T); let n = 0;
@@ -283,7 +288,7 @@ if (lauf('A4')) {
     pruef(P, n > 0, x.id + ': ' + n + ' Orte am Rand geprüft (r = ' + r + ' m)');
   }
   // Personen: Kontaktabstand von Leute II
-  w.W.laufe_echt(5); const m = w.T.F.leute[0], q = w.T.N2.lage0(m), rk = w.T.N2.R.kontakt_m;
+  const w = welt(); an(w, ort(w, 'halt_bus')); w.W.laufe_echt(8); const m = w.T.F.leute[0], q = w.T.N2.lage0(m), rk = w.T.N2.R.kontakt_m;
   setz(w.W, q.x + rk - 0.05, q.y); const pi = w.A.person(); pruef(P, !!pi && w.T.N2._nah(pi), 'Person am Rand innen: ' + (pi ? 'angeboten, Kern nah' : 'nicht angeboten'));
   for (const mm of w.T.F.leute) { const qq = w.T.N2.lage0(mm); if (Math.hypot(qq.x - q.x - rk - 1, qq.y - q.y) <= rk + 0.01 && mm !== m) { /* ein anderer steht nah: dieser Fall ist nicht eindeutig */ } }
   setz(w.W, q.x + rk + 1, q.y); const pa = w.A.person(); pruef(P, !pa || w.T.N2._nah(pa), 'Person außen: ' + (pa ? 'angeboten (Kern ' + (w.T.N2._nah(pa) ? 'nah – anderer Läufer' : 'NICHT nah') + ')' : 'nicht angeboten'));
