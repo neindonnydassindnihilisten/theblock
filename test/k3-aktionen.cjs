@@ -89,7 +89,7 @@ const SOLL_IDS = {
   // 29.11. C8 Inventar und Ausrüstung (ausbau-1127.md Abschnitt 7): kaufen, Sturmhaube, ablegen im Versteck
   ausruestung: 1, sturmhaube_auf: 1, sturmhaube_ab: 1, ablegen: 1, holen: 1,
   // frühe Entscheidungen (geplant-nicht-im-plan.md)
-  einbruch: 0, sonderlaeden: 0, growhaus: 0, bauen: 0, einrichten: 0, gluecksspiel: 0, freizeit: 0, essen: 1
+  einbruch: 0, sonderlaeden: 0, bauen: 0, einrichten: 0, gluecksspiel: 0, freizeit: 0, essen: 1
 };
 const HL = AK3.HANDLUNGEN || [], HJ = new Map(HL.map(x => [x.id, x]));
 const lauf = n => !NUR || NUR.has(n.split(' ')[0]);
