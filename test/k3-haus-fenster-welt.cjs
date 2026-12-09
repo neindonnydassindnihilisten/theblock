@@ -126,13 +126,13 @@ const PUNKT = 'Test: Haus begehbar', START = 'Bahnhofsvorplatz (Start)', NR = 10
   ok('HF3', pix && pix.hinein !== null && pix.hinein > 40, 'Blick hinein ändert sich nicht: ' + JSON.stringify(pix));
   ok('HF3', pix && pix.hinaus !== null && pix.hinaus > 40, 'Blick hinaus ändert sich nicht: ' + JSON.stringify(pix));
   ok('HF3', pix && pix.mauer !== null && pix.mauer <= 15, 'Mauerstück ändert sich: ' + JSON.stringify(pix));
-  ok('HF2', pix && pix.rahmen !== null && pix.rahmen <= 60, 'Rahmen fehlt (Feldrand anders): ' + JSON.stringify(pix));
+  ok('HF2', pix && pix.rahmen !== null && pix.rahmen <= 15,   /* Rahmen = gleiche Bildkoordinaten, gemessen 0; ohne Rahmen 49 (Gegenprobe) – Grenze 60 war zu weit */ 'Rahmen fehlt (Feldrand anders): ' + JSON.stringify(pix));
   // HF6 Abbau
   await springe(START); await bild(30);
   const h6 = await p.evaluate(([O, vor, nr]) => { const H = __hausInnen(); let diff = 0, n = 0; for (let i = 0; i < O.length; i++) { const v = vor[i]; if (!v.bytes) continue; n++; const b = __hfBytes(O[i].key, v.v); if (b.some((q, k) => q !== v.bytes[k])) diff++; } return { erzeugt: H.erzeugt(nr), n, diff }; }, [O.O, vor, NR]);
   console.log('HF6', JSON.stringify(h6));
   await springe(PUNKT); await bild(40);
-  const kaputt = await p.evaluate(nr => { const st = __hausInnen().fenster.haus(nr); return st ? st.glas.filter(g => g === 0).length : null; }, NR);
+  const kaputt = await p.evaluate(nr => { const Fn = __hausInnen().fenster, st = Fn && Fn.haus(nr); return st ? st.glas.filter(g => g === 0).length : null; }, NR);
   console.log('HF4 nach Rückkehr kaputt', kaputt); ok('HF4', kaputt === 1, 'zerbrochenes Glas nach Vergessen und Erzeugen: ' + kaputt); ok('HF6', !h6.erzeugt && h6.n === O.O.length && h6.diff === 0, 'Abbau: ' + JSON.stringify(h6));
   ende();
   async function ende() {
