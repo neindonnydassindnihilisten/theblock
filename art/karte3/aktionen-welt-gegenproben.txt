@@ -1,0 +1,27 @@
+Gegenproben Welttest Aktionsschicht (M1c), 09.12.2026, 07:53, auf dist/probe-m.html (gleicher Bau wie die Hauptfassung)
+  ✗ AW3 – Test: Aktion – Kiosk: Hinweis „“ statt „[E] Betrieb kaufen (+6, Auswahl)“ · Test: Aktion – Geldautomat: Hinweis „“ statt „[E] Geld abheben (+3, Auswahl)“ · Test: Aktion – Telefonzelle: Hinweis „“ statt „[E] Taxi rufe
+GEGENPROBE hinweis: AW3 rot – wie erwartet
+  ✗ AW4 – E: Zähler 0 → 0 (Soll +1) · E führte null aus statt taxi_rufen · Meldung passt nicht zum Bargeld (305000 → 305000): „“ · E bei 7 Angeboten: Menü false, Zähler 0 → 0, Bargeld 305000 → 305000
+GEGENPROBE e: AW4 rot – wie erwartet
+  ✗ AW5 – Gruppen außerhalb der Schicht: Hier: Kiosk Halbe Stunde | Unterwegs · Angebote fehlen im Menü: Zigaretten kaufen | Stelle annehmen | Laden überfallen | Auftrag aufgeben | Auto klauen (aufbrechen oder Fahrer rauszerren) | Eigenen Stand abbauen
+GEGENPROBE menue: AW5 rot – wie erwartet
+  ✗ AW1 – fehlt in T: Sw · T benutzt nicht die Objekte der Seite: {"AH":true,"AK":true,"Ar":true,"Be":true,"Fd":true,"Fm":true,"G":true,"I":true,"Im":true,"K":true,"Kk":true,"Ku":true,"L":true,"La":true,"MB":true,"MT":true,"N2":true,"O":true,"Q":true,"RN"
+  ✗ AW2 – Test: Aktion – Waffenhändler: Handlung waffe_kaufen nicht angeboten (ausruestung@L145 hehler_kaufen@L145 stelle_annehmen@L145 wurf_kaufen@L145)
+  ✗ AW7 – leere Varianten ohne Grund: waffe_kaufen munition_kaufen · waffe_kaufen mit erster Variante: {"ok":false,"grund":"keine Variante"}
+GEGENPROBE teil: AW1 rot – wie erwartet
+  ✗ AW2 – Test: Aktion – Kiosk: Handlung kippen_kaufen nicht angeboten (stelle_annehmen@L047) · Test: Aktion – Kiosk: Seite ≠ Node (nur Seite stelle_annehmen@L047; nur Node betrieb_kaufen@L310 kippen_kaufen@L310 kurier_annehmen@L310 pfand_abgeben@L3
+  ✗ AW3 – Test: Aktion – Geldautomat: Hinweis „“ statt „“ · Test: Aktion – Telefonzelle: Hinweis „“ statt „“ · Test: Aktion – Bushalt: Hinweis „“ statt „“ · Test: Aktion – Waffenhändler: Hinweis „“ statt „“ · Te
+  ✗ AW4 – E bei 1 Angeboten: Menü false, Zähler 1 → 2, Bargeld 305000 → 305000
+  ✗ AW5 – Eintrag „Zigaretten kaufen“ fehlt im Menü am Kiosk
+  ✗ AW7 – einzahlen mit erster Variante: {"ok":false,"grund":"nicht_hier","t":"alles (4.050,00 DM)"} · abheben mit erster Variante: {"ok":false,"grund":"nicht_hier","t":"50 DM"} · waffe_kaufen mit erster Variante: {"ok":false,"grund":"nicht_hier","t":"[p
+GEGENPROBE ort: AW2 rot – wie erwartet
+  ✗ AW7 – einzahlen mit erster Variante: {"ok":false,"grund":"betrag","t":"alles (4.045,00 DM)"} · abheben mit erster Variante: {"ok":false,"grund":"stueckelung","t":"50 DM"} · waffe_kaufen mit erster Variante: {"ok":false,"grund":"unbekannt","t":"[pisto
+GEGENPROBE variante: AW7 rot – wie erwartet
+  ✗ AW7 – Gebote nicht in Schritten des Kerns: FM08:3100→2325 FM08:2700→2025 FM10:300→225 FM10:3500→2625 FM10:500→375
+GEGENPROBE feilschen: AW7 rot – wie erwartet
+  ✗ AW4 – E bei 7 Angeboten: Menü false, Zähler 1 → 2, Bargeld 305000 → 305000
+GEGENPROBE direkt: AW4 rot – wie erwartet
+  ✗ AW6 – im Kampfgelände zeigt die Schicht „[E] Taxi rufen (Telefonzelle)“ (E gehört dort dem Kampf)
+GEGENPROBE kampf: AW6 rot – wie erwartet
+Erste Fassung von AW6 (vor LM14): GEGENPROBE kampf grün – Prüfung zu schwach; behoben, kampf2 = neue Fassung.
+GEGENPROBEN: 9 von 9 wie erwartet

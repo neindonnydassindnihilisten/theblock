@@ -1,4 +1,4 @@
-# Kurzstand Strang M (Stand 09.12.2026, 06:53)
+# Kurzstand Strang M (Stand 09.12.2026, 07:57 – M1c fertig)
 
 ## Stand
 - **M0 fertig** (Lauf H 09.12., 00:48–02:22; Ergebnis `docs/plan/pruefstand-m0.md`). **M0b offen:** Gegenproben-Läufe aller 57 Kerne (`python3 tools/pruefstand_mh.py mut --jobs 2`), nebenher in späteren Läufen (W-M0-2).
@@ -9,7 +9,17 @@
 - **M1b fertig** (Lauf M 09.12., 05:18–06:53, Auftrag 2026-12-09-0519-m1b): Kampf, Leben, Inventar in der Aktionsschicht.
   - `src/k3/gesamt_c.js` (`K3.GesamtC3.haenge_an`) hängt die neun Kerne der Spur C wie die Probe-Dateien der Seite an (L, K, Sw, KR, C, Z, I, Wf, E); Unterschied Ermittlung-Tempo (W-M1-6).
   - 17 neue Handlungen: Essen, Krankenhaus, Verband, Schlagen, Schießen, Nachladen, Werfen, Waffe wählen, Waffe/Munition/Wurfwaffe kaufen, Geldbörse aufheben, Ausrüstung kaufen, Sturmhaube auf/ab, im Versteck ablegen/holen. Crews und Szenen „automatisch“ (wirken über Schlag/Schuss, W-M1-7). Wo der Kern seinen Ort selbst sucht, fragt die Schicht ihn (`frage`, W-M1-8). Liste jetzt 117 Zeilen, 96 gebaut.
-- **M1c offen:** Einbau in die Hauptfassung (`MH_M=1`, Hinweis „[E] …“ am Ort, Sprungpunkte „Test: Aktion – …“, Ladetest, Sicherung `-vorher.html`).
+- **M1c fertig** (Lauf M 09.12., 07:18–, Auftrag 2026-12-09-0718-m1c): Aktionsschicht in der Hauptfassung (`MH_M=1`).
+  - `tools/karte3/aktionen_schicht.js`: T aus den Teilen der Seite (alle 30 Teile = Objekte der Probe-Dateien), Hinweis „[E] …“ unten Mitte, Taste E (W-M1-9: direkt nur bei genau einem Angebot ohne Auswahl, sonst Menü L; nie im Kampfgelände, in der Flugsicht, bei offenem Menü), Varianten für 28 Handlungen mit Argument (W-M1-10), Meldung mit Bargeld.
+  - `spiel.js` (MH-M M1c): Menü L zeigt die Angebote der Schicht statt der Entwickler-Knöpfe (Gruppen [Unterwegs/Lage], [Hier], [Person], [Überall]); drinnen nur die Angebote am Laden.
+  - `welt3.py` (MH-M M1c): 6 Sprungpunkte „Test: Aktion – Kiosk / Geldautomat / Telefonzelle / Bushalt / Waffenhändler / Imbiss“ in „Neu zum Testen“, Einbau der Skripte.
+  - Hauptfassung neu gebaut mit `MH_M=1 MH_H=1` (Befehl unten), Ladetest ok. Bau ist nicht byte-gleich wiederholbar (Reihenfolge der Ladenbilder im Wörterbuch wechselt – nicht von M1c).
+- **M1 damit fertig** (M1a–c); in `erledigt_m` eingetragen.
+
+## Gemessen (M1c)
+- Welttest `test/k3-aktionen-welt.cjs` (Playwright, AW0–AW7, rund 4 min; aus `/tmp/arb-m`): Ausgangswert auf der alten Hauptfassung 0 von 8 (`art/karte3/aktionen-welt-ausgangswert.txt`); jetzt **8 von 8** (`art/karte3/aktionen-welt.txt`). AW2: an allen 6 Sprungpunkten Ort-Angebote der Seite = Node (gesamt.js + gesamt_c.js auf D derselben Datei).
+- Gegenproben (`--gegenprobe=<art>`): hinweis, e, menue, teil, ort, kampf, variante, feilschen, direkt – Beleg `art/karte3/aktionen-welt-gegenproben.txt`.
+- Zweiter Prüfer: 17 Befunde, alle behoben (u. a. Feilschen nicht in 50-Pf-Schritten, Beträge nicht wie die Probe, E hätte „Betrieb kaufen“ ausgelöst, Menü-Eintrag wirkte am nächsten statt am gezeigten Ort, Test an vier Stellen zahnlos – LM14–LM16).
 
 ## Gemessen (M1b)
 - `node --max-old-space-size=6000 test/k3-aktionen.cjs` (A1–A8, rund 6 min ohne Gegenproben): Ausgangswert auf aktionen.js vom Stand M1a 6 von 8 (A1, A8 rot; `art/karte3/aktionen-m1b-ausgangswert.txt`); jetzt **8 von 8 grün** (`art/karte3/aktionen-lauf.txt`); Gegenproben **34 von 34 wie erwartet** (33 + Vergleichslauf; eine gleichwertige ersetzt, LM13; `art/karte3/aktionen-gegenproben.txt`). Ganzer Lauf mit Gegenproben rund 65 min.
@@ -34,6 +44,8 @@
 - Tests schreiben Ausgaben ins Projekt (`art/karte3/*probelauf*.json`, Bilder in `art/karte3/innen/`): vor dem Commit `git checkout -- art/karte3/` für alles, was nicht zum Paket gehört.
 
 ## Abnahme
+- `TZ=Europe/Berlin python3 tools/abnahme.py 2026-12-09-0718-m1c` (07:57): Anforderungen 1–4 erfüllt. Rot nur die zwei bekannten fremden Daueranforderungen (Quellen-Check „verkehr“, Übergabe-Pfad AKTUELL_2026-12-07). Ohne `TZ=Europe/Berlin` meldet die Uhrzeiten-Prüfung Einträge als „nach der letzten Änderung“ (Dateizeit in UTC).
+- Hauptfassung sha1 0079360141d9, im Projekt als AKTUELL_2026-12-09 (P-Stand umbenannt in `2026-12-09-0450_hauptspiel-raster-stadt-p.html`), README nachgezogen.
 - `python3 tools/abnahme.py 2026-12-09-0519-m1b` (09.12., 06:52): Anforderungen 1–4 erfüllt, 5 offen (M1c). Rot nur fremde Daueranforderungen: Quellen-Check „verkehr“, Übergabe-Pfad, Startbefehl und Lesenachweis des laufenden H-Auftrags 2026-12-09-0548-h1.
 - Früher: `python3 tools/abnahme.py 2026-12-09-0218-m1` (09.12., 05:00): Anforderungen 1–3 erfüllt, 4 offen (M1c). Rot bleiben nur fremde Daueranforderungen: Quellen-Check „verkehr“ (unten), Übergabe-Pfad (unten), Startbefehl und Lesenachweis des laufenden H-Auftrags „haeuser-innen“ (04:48, Lauf H läuft noch).
 
@@ -43,13 +55,15 @@
 - Übergabe: Pfad `0-spielversionen/AKTUELL_2026-12-07_hauptspiel-raster-stadt.html` fehlt in der Übergabe.
 
 ## Fragen an den Projektinhaber
+00. (M1c) Taste E: direkt nur bei genau einem Angebot, sonst Menü (W-M1-9) – so lassen? Beträge am Automaten 50/100/500 DM, Einzahlen „alles“ (W-M1-10)?
 0. (M1) Taste für Handlungen: E für die oberste, 1–9 für die Liste (W-M1-5)? Kippbar bis M1c.
 1. Wächter: `welt_motor.html` und alte Hauptspieldatei in den Bezugsstand `test/k3-stand-gesamt.json` aufnehmen (gleich streng, neuer Bezug)?
 2. Fahrtest Teil 4: Schaden der Probe für diesen Teil abschalten (Regel im Spiel bleibt)?
 3. Testzahlen an die Daten von D aus den Daten zählen (Vorschlag 6.6)?
 
 ## Sprungpunkte
-- Keine neuen (M0 und M1a ändern das Spiel nicht; Sprungpunkte „Test: Aktion – …“ kommen mit M1c).
+- „Test: Aktion – Kiosk“, „– Geldautomat“, „– Telefonzelle“, „– Bushalt“, „– Waffenhändler“, „– Imbiss“ (Neu zum Testen).
 
 ## Nächstes Paket
-- **M1c** (Einbau in die Hauptfassung mit `MH_M=1`: Hinweis „[E] …“ am Ort, Taste nach W-M1-5, Sprungpunkte „Test: Aktion – …“, Ladetest, Sicherung `-vorher.html`; im Browser T aus den `window.__*`-Teilen wie gesamt_probe.js, dazu die C-Teile), dann U (U1–U3).
+- **U** (U1 Hauptmenü und Pause, U2 HUD und Meldungen, U3 Karte, Telefon, Inventar), dann K1–K4. Offen aus M1c: Drinnen-Ansicht (Taste O) mit der Schicht nicht im Welttest; Auto klauen überall angeboten (W-M1-4).
+- Bau der Hauptfassung (rund 40 s): `env MH_M=1 MH_H=1 SPIEL=1 SPIEL_KIT=1 SPIEL_BILDER=stadt SPIEL_RASTER=stadt SPIEL_BODEN=stadt GAMEDESIGN=1 AUSBAU_A=1 AUSBAU_B=1 AUSBAU_C=1 AUSBAU_D=1 INNEN=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json <ordner> --aus <datei>`.

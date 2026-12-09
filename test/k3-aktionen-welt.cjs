@@ -101,7 +101,9 @@ const ortAngebote = A => { const r = []; for (const x of A.handlungen) { if (!x.
   const html = OHNE_NODE ? null : fs.readFileSync(datei, 'utf8');
   let NW = null;
   for (const o of SP) {
-    await hin(o.i); const L = await lage();
+    await hin(o.i); let L = await lage();
+    // der Hinweis zeichnet alle 250 ms; ohne Grafikkarte und unter Last kann ein Zeichnen ausfallen – bis 10 s warten, dann gilt der Stand (Wartezeit steht im Beleg)
+    const t0 = Date.now(); while (L.hinweis !== L.soll && Date.now() - t0 < 10000) { await p.waitForTimeout(500); L = await lage(); } if (Date.now() - t0 > 500) log('    (Hinweis nach ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s)');
     const d = Math.hypot(L.sp.x - L.fig.x, L.sp.y - L.fig.z), d0 = Math.hypot(L.fig.x - o.x, L.fig.z - o.z);
     log('  ' + o.n + ': Figur ' + L.fig.x.toFixed(1) + '/' + L.fig.z.toFixed(1) + ' (Sprungpunkt ' + d0.toFixed(2) + ' m, W.spieler ' + d.toFixed(2) + ' m) · oberstes ' + (L.top ? L.top.h : '–') + ' · Hinweis „' + L.hinweis + '“ · Ort-Angebote ' + L.orte.length);
     ok('AW2', d < 0.5, o.n + ': W.spieler ' + d.toFixed(2) + ' m neben der Figur');
@@ -192,13 +194,19 @@ const ortAngebote = A => { const r = []; for (const x of A.handlungen) { if (!x.
   if (kampf < 0) ok('AW6', false, 'kein Sprungpunkt „Test: Kampf“ (Datei ohne MH_H gebaut?)');
   else {
     await hin(kampf); await p.waitForTimeout(1500);
+    // Testvorbereitung: eine Telefonzelle an die Stelle der Figur in die Ortsliste der Schicht legen – sonst gibt es im Gelände kein Angebot, und die Prüfung könnte
+    // nicht unterscheiden, ob die Schicht schweigt, weil sie das Gelände achtet oder weil nichts da ist (Gegenprobe „kampf“ blieb so grün, LM14)
+    await p.evaluate(() => { const S = window.__aktionen(), O = S.A.orte(), W = S.T.W; (O.telefon = O.telefon || []).push({ art: 'telefon', id: 'TEST-KAMPF', pk: [[W.spieler.x, W.spieler.y]] }); });
+    await p.waitForTimeout(800);
     const z0 = (await lage()).z, k0 = await p.evaluate(() => (window.__kampf ? window.__kampf().aktiv : null));
     await p.keyboard.press('KeyE'); await p.waitForTimeout(800);
     const L6 = await lage(), z1 = L6.z;
     log('  Kampfgelände: Kampf aktiv ' + k0 + ' · Zähler ' + z0 + ' → ' + z1 + ' · Hinweis „' + L6.hinweis + '“ (Angebote der Schicht hier: ' + L6.n + ')');
+    ok('AW6', L6.n > 0, 'im Gelände kein Angebot – Prüfung ohne Wirkung');
     ok('AW6', L6.hinweis === '', 'im Kampfgelände zeigt die Schicht „' + L6.hinweis + '“ (E gehört dort dem Kampf)');
     ok('AW6', k0 === true, 'Kampfgelände nicht aktiv am Sprungpunkt');
     ok('AW6', z1 === z0, 'E im Kampfgelände von der Schicht ausgeführt');
+    await p.evaluate(() => window.__aktionen().A.neu_orte());
   }
   // AW7 Varianten
   const v = await p.evaluate(() => { const S = window.__aktionen(), r = { ohne: [], je: {} };

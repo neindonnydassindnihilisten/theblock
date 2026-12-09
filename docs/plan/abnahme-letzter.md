@@ -1,16 +1,15 @@
-# Abnahme-Bericht 2026-12-09-0548-h1 (09.12.2026)
+# Abnahme-Bericht 2026-12-09-0718-m1c (09.12.2026)
 
-Auftrag im Wortlaut: „Geplanter Lauf Strang H (strang-lauf.md 6b): H1 Raum-Erzeuger nahtlos (src/k3/innen_gen.js): Treppenhaus hinter der Haustür, Geschosse aus der Hausform, Wohnungen je Geschoss nach Bauart und Grundfläche, Innenwände, Treppen; Wohnhäuser begehbar, H0 grün für sie; Zeit je Haus gemessen."
+Auftrag im Wortlaut: „Geplanter Lauf Strang M (strang-lauf.md 6b): M1c – Einbau der Aktionsschicht in die Hauptfassung (MH_M=1, Hinweis am Ort, Taste, Menü L aus der Aktionsschicht, Sprungpunkte „Test: Aktion – …“, Ladetest)."
 
-**4 erfüllt · 1 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 2**
+**4 erfüllt · 0 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 2**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Prüfung zuerst: HI7 (Treppenhaus, Wohnungen, Innenwände, Trennung) und HI8 (Stufen), Zeit je Haus; Ausgangswert rot | ✔ erfüllt | art/karte3/h-innen/h1-vorher.txt vorhanden und belegt; test/k3-haeuser-innen.cjs vorhanden und belegt |
-| 2 | Kern src/k3/innen_gen.js (Treppenhaus hinter der Haustür, Geschosse, Wohnungen nach Bauart und Grundfläche, Innenwände, Treppen; boden/frei/strahl) | ✔ erfüllt | src/k3/innen_gen.js vorhanden und belegt |
-| 3 | Gegenproben am echten Erzeuger: jede Mutation macht ihre Regel rot | ✔ erfüllt | art/karte3/h-innen/h1-gegenprobe.txt vorhanden und belegt |
-| 4 | Wohnhäuser begehbar, H0 grün für sie (alle 3 213), Zeit je Haus gemessen | ◐ teilweise | 3 026 von 3 213 Wohnhäusern ganz grün gegen die Prüfung Fassung 2; rot: Wohnungen > 160 m² oder < 20 m² oder in einem Raum (582 Befunde in HI7), Trennwand vor Fenstern (HI2 51), Ladentüren am Eckpfeiler und Ecken (HI3 76), Wege (HI5 33), Tür neben Wand (HI1 21); Zeit Mittel 7,2 ms grün, höchstens 667 ms (55 von 4 103 Körpern über 50 ms) rot. Weiter in Lauf H 6 (H1a Rest), danach H1c Einbau. |
-| 5 | Zweiter Prüfer als Subagent, Befunde behoben oder mit Grund offen (Bauzettel H1) | ✔ erfüllt | docs/plan/bauzettel-haeuser-innen-mh.md vorhanden und belegt |
+| 1 | Prüfung zuerst: Welttest der Aktionsschicht in der Spieldatei, Ausgangswert auf der heutigen Hauptfassung rot, Gegenproben | ✔ erfüllt | art/karte3/aktionen-welt-ausgangswert.txt vorhanden und belegt; art/karte3/aktionen-welt-gegenproben.txt vorhanden und belegt |
+| 2 | Schicht in der Hauptfassung (MH_M=1): T vollständig, Hinweis [E] am Ort, Menü L aus der Aktionsschicht, Varianten für Handlungen mit Argument | ✔ erfüllt | tools/karte3/aktionen_schicht.js vorhanden und belegt; art/karte3/aktionen-welt.txt vorhanden und belegt |
+| 3 | Sprungpunkte „Test: Aktion – …“ in „Neu zum Testen“, Ladetest grün, Hauptfassung neu gebaut | ✔ erfüllt | art/karte3/aktionen-ladetest.txt vorhanden und belegt; art/karte3/aktionen-welt.txt vorhanden und belegt; dist/der-block-spiel-raster-stadt.html vorhanden und belegt |
+| 4 | Zweiter Prüfer, Befunde behoben | ✔ erfüllt | docs/plan/lehren-m.md vorhanden und belegt |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -23,15 +22,15 @@ Auftrag im Wortlaut: „Geplanter Lauf Strang H (strang-lauf.md 6b): H1 Raum-Erz
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 7 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „haeuser-innen“ um 2026-12-09 07:05, Quellen-Check bestanden |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „aktionen“ um 2026-12-09 07:21, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (17 SB-Regeln) |
 | Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 6 Docs gelesen und belegt |
-| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-12-09-0548-h1 ohne neue Bauregel |
-| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-12-09-0548-h1 ist keine Lieferung |
+| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-12-09-0718-m1c ohne neue Bauregel |
+| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-12-09-0718-m1c ist keine Lieferung |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✗ | FEHLER: Pfad fehlt: 0-spielversionen/AKTUELL_2026-12-07_hauptspiel-raster-stadt.html (Rückgabewert 1) |
-| Okay-Sperre | ✔ | Okay belegt: „Ja, beide Stränge, 3 Tage“ (2026-12-09 00:00) für 3 gesperrte Dateien |
+| Okay-Sperre | ✔ | Okay belegt: „Ja, beide Stränge, 3 Tage“ (2026-12-09 00:00) für 6 gesperrte Dateien |
 
 ## Fehler
 - Daueranforderung „Quellen-Check bestanden" nicht bestanden – FEHLER (1): (Rückgabewert 1)
