@@ -1,9 +1,9 @@
 {
- "status": "frei",
- "start": "2026-12-09 17:48",
- "herzschlag": "2026-12-09 18:36",
+ "status": "läuft",
+ "start": "2026-12-09 18:49",
+ "herzschlag": "2026-12-09 18:59",
  "strang": "H",
- "auftrag": "2026-12-09-1748-h2a",
- "paket": "H2a Rest teilweise (Lauf 12); nächstes: H2a Rest Teil 3 (Zeit, HL3 104889, HL12 2, HL7 2), dann Einbau MH_H2, Welttest, zweiter Prüfer; danach H2b",
+ "auftrag": "2026-12-09-1849-h2a",
+ "paket": "H2a Rest Teil 3 (Lauf 13)",
  "notiz": "Lauf H 12 (2026-12-09 17:48–18:36): H2a Rest Teil 2 – HL7 27→2 (Lager mit neuer Wand, WH66), HL14 neu und grün, ein Laden je Tür (WH64); voller Lauf 3909→3909, kein Körper neu rot; nicht in der Hauptfassung"
 }

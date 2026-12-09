@@ -41319,6 +41319,20 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-12-09-1849-h2a",
+   "zeit": "2026-12-09 18:49",
+   "eingetragen": "2026-12-09 18:5x",
+   "wortlaut": "Geplanter Lauf Strang H (strang-lauf.md 6b): H2a Rest Teil 3 – Kurzstand H „Nächstes Paket“: Zeit (Mittel ≤ 25 ms, höchstens 150 ms), HL3 104889 (Bank-Schalter), HL12 (Ersatzlage), HL7 102292/107397; dann H2a fertig → Hauptfassung mit MH_H2=1, Welttest, zweiter Prüfer.",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "haeuser-innen",
+   "deutung": "Fortsetzung von 2026-12-09-1748-h2a. Erst die Zeit (größte Körper messen, Weg-Proben sparen), dann die Einzelfälle HL3/HL12/HL7; voller Lauf alt gegen neu (LH13). Keine Karten-/Generatoränderung, keine Namen, keine fal-Bilder.",
+   "anforderungen": []
   }
  ]
 }

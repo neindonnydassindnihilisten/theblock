@@ -18,6 +18,7 @@
   const MASS = { tresH: 1.0, tresT: 0.6, gang: 0.9, durch: 0.9, regalT: 0.4, regalH: 2.0, tuerFrei: 1.3, kunde: 1.0, tisch: 0.8, tischH: 0.75, platz: 0.6, platzH: 0.5,
     lmax: { theke: 3.2, gast: 4.0, schalter: 99, bedienen: 1.6 }, schritt: 0.1, flut: 0.2, r: 0.3, fensterRand: 0.3 };   // fensterRand: Öffnung beginnt bis rund 0,2 m über der gemalten Brüstung (WH63)
 
+  const NB_I = [1, -1, 0, 0], NB_J = [0, 0, 1, -1];   /* Lauf H 13 (Zeit): Nachbarn ohne neue Felder je Punkt, gleiche Reihenfolge */
   function einrichten(E) {
     const { h, P, O, zellen, F, raeume, jeG, zonen, ownG, art, mut, laeden, moebel } = E, { drin, abst, randAbst, rahmen, flaeche, r3 } = E.geo;
     const RG = raeume.filter(r => r.geschoss === 0), zi = r => +r.id.split('-').pop(), z = h.z;
@@ -29,10 +30,15 @@
     for (const l of h.laeden || []) if (l.tuer && !wunsch.some(w => w.id === l.id)) { let b = null, bd = 1.5; for (const o of tuerenEG) { if (o.art !== 'tuer') continue; const d = Math.hypot(o.c[0] - l.tuer[0], o.c[1] - l.tuer[1]); if (d < bd) { bd = d; b = o; } } if (b) wunsch.push({ id: l.id, o: b }); }
     if (!wunsch.length) return;
     const raumBei = (x, q) => RG.find(r => drin(r.poly, x, q));
+    /* Lauf H 13 (Zeit): Räume in Fächern zu 2 m – liefert wie die Suche der Reihe nach den ersten Raum der Liste, der den Punkt enthält (Liste je Fach aufsteigend) */
+    const raumFinder = (L) => { const bb = L.map(r => { const a = r.poly.map(q => q[0]), b = r.poly.map(q => q[1]); return [Math.min(...a), Math.max(...a), Math.min(...b), Math.max(...b)]; }), M2 = new Map();
+      bb.forEach((b, i) => { for (let fi = Math.floor(b[0] / 2); fi <= Math.floor(b[1] / 2); fi++) for (let fj = Math.floor(b[2] / 2); fj <= Math.floor(b[3] / 2); fj++) { const k = fi * 100003 + fj; if (!M2.has(k)) M2.set(k, []); M2.get(k).push(i); } });
+      const finde = (x, q) => { const C = M2.get(Math.floor(x / 2) * 100003 + Math.floor(q / 2)); if (C) for (const i of C) { const b = bb[i]; if (x >= b[0] && x <= b[1] && q >= b[2] && q <= b[3] && drin(L[i].poly, x, q)) return i; } return -1; };
+      finde.in = (i, x, q) => { const b = bb[i]; return x >= b[0] && x <= b[1] && q >= b[2] && q <= b[3] && drin(L[i].poly, x, q); }; return finde; };
     // Wandstücke in Fächern zu 2 m (Zeit): Abfragen bis 1 m Abstand sehen alle Stücke der 9 Nachbarfächer
     const fach = (L) => { const M2 = new Map(); for (const w of L) { const i0 = Math.floor(Math.min(w.A[0], w.B[0]) / 2), i1 = Math.floor(Math.max(w.A[0], w.B[0]) / 2), j0 = Math.floor(Math.min(w.A[1], w.B[1]) / 2), j1 = Math.floor(Math.max(w.A[1], w.B[1]) / 2);
         for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const k = i * 100003 + j; if (!M2.has(k)) M2.set(k, []); M2.get(k).push(w); } }
-      return (x, q) => { const fi = Math.floor(x / 2), fj = Math.floor(q / 2); let m = 1; const ges = new Set(); for (let i = fi - 1; i <= fi + 1; i++) for (let j = fj - 1; j <= fj + 1; j++) for (const w of M2.get(i * 100003 + j) || []) { if (ges.has(w)) continue; ges.add(w); m = Math.min(m, abst(x, q, w.A, w.B)); } return m; }; };
+      return (x, q) => { const fi = Math.floor(x / 2), fj = Math.floor(q / 2); let m = 1; for (let i = fi - 1; i <= fi + 1; i++) for (let j = fj - 1; j <= fj + 1; j++) { const L2 = M2.get(i * 100003 + j); if (L2) for (const w of L2) m = Math.min(m, abst(x, q, w.A, w.B)); } return m; }; };   /* Lauf H 13 (Zeit): ohne Menge – ein Stück in zwei Fächern ändert das Minimum nicht */
     let wandAbst = fach(st0.concat(sz0)), geschlossen = fach(st0.concat(sz0, gel0)), festAbst = fach(st0.concat(gel0));
     const neuFach = () => { wandAbst = fach(st0.concat(sz0)); geschlossen = fach(st0.concat(sz0, gel0)); festAbst = fach(st0.concat(gel0)); };
     const zoneAbst = (x, q) => { let m = 1e9; for (const Z of zonen) { const d = drin(Z, x, q) ? 0 : randAbst(Z, x, q); m = Math.min(m, Z === E.stiegeZ ? d : d + 1.2); } return m; };   // Treppenhäuser sind ummauert: dort reicht der Wandabstand
@@ -48,11 +54,16 @@
       // Weg-Probe nach dem Einziehen (Raster 0,2 m, Figur r 0,3 an festen Teilen): ohne Tür (Sturz sperrt, wandAbst) erreicht hp alle übrigen Räume,
       // mit Tür (festAbst) auch C – sonst die Wand zurücknehmen (101608: Graph verbunden, Weg nicht)
       const probe = (alle, mitTuer, ziele) => { const xs = [], zs = []; for (const r of alle) for (const q of r.poly) { xs.push(q[0]); zs.push(q[1]); } const gx = Math.min(...xs), gz = Math.min(...zs), S2 = 0.2, nx2 = Math.ceil((Math.max(...xs) - gx) / S2) + 1, nz2 = Math.ceil((Math.max(...zs) - gz) / S2) + 1;
-        const ok = (x, q) => alle.some(r => drin(r.poly, x, q)) && randAbst(P, x, q) >= MASS.r && (mitTuer ? festAbst(x, q) >= MASS.r + 0.05 : wandAbst(x, q) > 0.15);
-        const v = new Uint8Array(nx2 * nz2), L = []; let bd = 0.5, b0 = -1; for (let i = 0; i < nx2; i++) for (let j = 0; j < nz2; j++) { const x = gx + i * S2, q = gz + j * S2, d = Math.hypot(x - hp[0], q - hp[1]); if (d < bd && ok(x, q)) { bd = d; b0 = i * nz2 + j; } }
+        const RF2 = raumFinder(alle), inR = RF2.in;   /* Lauf H 13 (Zeit): Räume in Fächern */
+        const ok = (x, q) => RF2(x, q) >= 0 && randAbst(P, x, q) >= MASS.r && (mitTuer ? festAbst(x, q) >= MASS.r + 0.05 : wandAbst(x, q) > 0.15);
+        const v = new Uint8Array(nx2 * nz2), L = []; let bd = 0.5, b0 = -1; const ih = Math.floor((hp[0] - gx) / S2), jh = Math.floor((hp[1] - gz) / S2); for (let i = Math.max(0, ih - 4); i < Math.min(nx2, ih + 6); i++) for (let j = Math.max(0, jh - 4); j < Math.min(nz2, jh + 6); j++) {   /* Lauf H 13 (Zeit): nur Punkte bis 0,5 m um hp (gleiche Reihenfolge) */ const x = gx + i * S2, q = gz + j * S2, d = Math.hypot(x - hp[0], q - hp[1]); if (d < bd && ok(x, q)) { bd = d; b0 = i * nz2 + j; } }
         if (b0 < 0) return false; v[b0] = 1; L.push(b0);
-        while (L.length) { const k = L.pop(), i = Math.floor(k / nz2), j = k % nz2; for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = i + di, b = j + dj; if (a < 0 || b < 0 || a >= nx2 || b >= nz2) continue; const k2 = a * nz2 + b; if (v[k2]) continue; v[k2] = 2; if (ok(gx + a * S2, gz + b * S2)) { v[k2] = 1; L.push(k2); } } }
-        return new Set(ziele.filter(r => { for (let k = 0; k < v.length; k++) if (v[k] === 1 && drin(r.poly, gx + Math.floor(k / nz2) * S2, gz + (k % nz2) * S2)) return true; return false; })); };
+        while (L.length) { const k = L.pop(), i = Math.floor(k / nz2), j = k % nz2; for (let nb4 = 0, di = 1, dj = 0; nb4 < 4; nb4++, di = NB_I[nb4], dj = NB_J[nb4]) { const a = i + di, b = j + dj; if (a < 0 || b < 0 || a >= nx2 || b >= nz2) continue; const k2 = a * nz2 + b; if (v[k2]) continue; v[k2] = 2; if (ok(gx + a * S2, gz + b * S2)) { v[k2] = 1; L.push(k2); } } }
+        /* Lauf H 13 (Zeit): einmal über die erreichten Punkte, je Punkt nur die noch nicht gefundenen Ziele (gleiches Ergebnis wie je Ziel über alle Punkte) */
+        const zi2 = ziele.map(r => alle.indexOf(r)), gef = new Set(); let offen2 = ziele.length;
+        for (let k = 0; k < v.length && offen2; k++) { if (v[k] !== 1) continue; const x = gx + Math.floor(k / nz2) * S2, q = gz + (k % nz2) * S2;
+          for (let t = 0; t < ziele.length; t++) { const r = ziele[t]; if (gef.has(r)) continue; if (zi2[t] >= 0 ? inR(zi2[t], x, q) : drin(r.poly, x, q)) { gef.add(r); offen2--; } } }
+        return new Set(ziele.filter(r => gef.has(r))); };
       const tz = zonen.concat(E.stiegeZ ? [E.stiegeZ] : []);
       const kand = verkauf.filter(r => r !== r0 && flaeche(r.poly) >= 4 && flaeche(r.poly) <= 0.4 * flE
         && !tz.some(Z => Z.some(q => drin(r.poly, q[0], q[1]) || randAbst(r.poly, q[0], q[1]) < 0.5) || r.poly.some(q => drin(Z, q[0], q[1])))
@@ -105,13 +116,13 @@
       const xs = [], zs = []; for (const r of einheit) for (const q of r.poly) { xs.push(q[0]); zs.push(q[1]); }
       const x0 = Math.min(...xs), z0 = Math.min(...zs), nx = Math.ceil((Math.max(...xs) - x0) / SV) + 1, nz = Math.ceil((Math.max(...zs) - z0) / SV) + 1;
       const bbE = einheit.map(r => { const a = r.poly.map(q => q[0]), b = r.poly.map(q => q[1]); return [Math.min(...a), Math.max(...a), Math.min(...b), Math.max(...b)]; });
-      const raumIdx = (x, q) => { for (let i = 0; i < einheit.length; i++) { const b = bbE[i]; if (x >= b[0] && x <= b[1] && q >= b[2] && q <= b[3] && drin(einheit[i].poly, x, q)) return i; } return -1; };
+      const raumIdx = raumFinder(einheit);   /* Lauf H 13 (Zeit): gleiche Antwort wie die Suche der Reihe nach über bbE */
       const inEinheit = (x, q) => raumIdx(x, q) >= 0;
       const seen = new Uint8Array(nx * nz), Q = []; { let bi = -1, bd = 0.4; const i0 = Math.round((hp[0] - x0) / SV), j0 = Math.round((hp[1] - z0) / SV);
         for (let i = i0 - 2; i <= i0 + 2; i++) for (let j = j0 - 2; j <= j0 + 2; j++) { if (i < 0 || j < 0 || i >= nx || j >= nz) continue; const x = x0 + i * SV, q = z0 + j * SV, d = Math.hypot(x - hp[0], q - hp[1]); if (d < bd && inEinheit(x, q) && wandAbst(x, q) > SV * 0.6) { bd = d; bi = i * nz + j; } }
         if (bi >= 0) { seen[bi] = 1; Q.push(bi); } }
       while (Q.length) { const k = Q.pop(), i = Math.floor(k / nz), j = k % nz;
-        for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = i + di, b = j + dj; if (a < 0 || b < 0 || a >= nx || b >= nz) continue; const k2 = a * nz + b; if (seen[k2]) continue; seen[k2] = 2;
+        for (let nb4 = 0, di = 1, dj = 0; nb4 < 4; nb4++, di = NB_I[nb4], dj = NB_J[nb4]) { const a = i + di, b = j + dj; if (a < 0 || b < 0 || a >= nx || b >= nz) continue; const k2 = a * nz + b; if (seen[k2]) continue; seen[k2] = 2;
           const x = x0 + a * SV, q = z0 + b * SV; if (!inEinheit(x, q) || wandAbst(x, q) <= SV * 0.6) continue; seen[k2] = 1; Q.push(k2); } }
       const erR = new Set(); for (let k = 0; k < seen.length; k++) if (seen[k] === 1) erR.add(raumIdx(x0 + Math.floor(k / nz) * SV, z0 + (k % nz) * SV)); const erreicht = r => erR.has(einheit.indexOf(r));
       const verkauf = einheit.filter(r => r === r0 || erreicht(r)), lager0 = einheit.filter(r => !verkauf.includes(r));
@@ -128,10 +139,14 @@
       const kIdx = p => { const i = Math.round((p[0] - fx0) / gs), j = Math.round((p[1] - fz0) / gs); return i >= 0 && j >= 0 && i < fnx && j < fnz ? [i, j] : null; };
       const flut = M2 => { const vis = new Uint8Array(fnx * fnz), L = [];
         const MB = M2.map(m => { const xs2 = m.poly.map(q => q[0]), zs2 = m.poly.map(q => q[1]); return { m, b: [Math.min(...xs2) - MASS.r, Math.max(...xs2) + MASS.r, Math.min(...zs2) - MASS.r, Math.max(...zs2) + MASS.r] }; });
-        const frei3 = k => { if (!basis[k]) return false; const x = fx0 + Math.floor(k / fnz) * gs, q = fz0 + (k % fnz) * gs;
-          for (const { m, b } of MB) if (x >= b[0] && x <= b[1] && q >= b[2] && q <= b[3] && (drin(m.poly, x, q) || randAbst(m.poly, x, q) < MASS.r)) return false; return true; };
+        /* Lauf H 13 (Zeit): Möbel einmal je Flutung ins Raster legen (gleiche Bedingung je Punkt wie vorher frei3), statt je Punkt alle Möbel */
+        const sperr = new Uint8Array(fnx * fnz);
+        for (const { m, b } of MB) { const ia = Math.max(0, Math.floor((b[0] - fx0) / gs) - 1), ib = Math.min(fnx - 1, Math.ceil((b[1] - fx0) / gs) + 1), ja = Math.max(0, Math.floor((b[2] - fz0) / gs) - 1), jb = Math.min(fnz - 1, Math.ceil((b[3] - fz0) / gs) + 1);
+          for (let i = ia; i <= ib; i++) for (let j = ja; j <= jb; j++) { const k = i * fnz + j; if (sperr[k] || !basis[k]) continue; const x = fx0 + i * gs, q = fz0 + j * gs;
+            if (x >= b[0] && x <= b[1] && q >= b[2] && q <= b[3] && (drin(m.poly, x, q) || randAbst(m.poly, x, q) < MASS.r)) sperr[k] = 1; } }
+        const frei3 = k => basis[k] === 1 && !sperr[k];
         const s0 = kIdx([o.c[0] + o.n[0] * 0.5, o.c[1] + o.n[1] * 0.5]); if (!s0) return vis; const k0 = s0[0] * fnz + s0[1]; if (!frei3(k0)) return vis; vis[k0] = 1; L.push(k0);
-        while (L.length) { const k = L.pop(), i = Math.floor(k / fnz), j = k % fnz; for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = i + di, b = j + dj; if (a < 0 || b < 0 || a >= fnx || b >= fnz) continue;
+        while (L.length) { const k = L.pop(), i = Math.floor(k / fnz), j = k % fnz; for (let nb4 = 0, di = 1, dj = 0; nb4 < 4; nb4++, di = NB_I[nb4], dj = NB_J[nb4]) { const a = i + di, b = j + dj; if (a < 0 || b < 0 || a >= fnx || b >= fnz) continue;
           const k2 = a * fnz + b; if (vis[k2]) continue; vis[k2] = 2; if (frei3(k2)) { vis[k2] = 1; L.push(k2); } } }
         return vis; };
       // Lager nur, was ab der Ladentür ohne Möbel erreichbar ist; Räume desselben Eigentümers ohne Weg aus dem Laden bleiben Nebenräume ohne Laden (WH43)
@@ -161,14 +176,17 @@
       // Weglänge ab der Ladentür (Breitensuche auf demselben Raster wie flut): der Kunde steht näher an der Tür als der Verkäufer (HL12, Lauf H 11, WH59)
       const wegDiff = (M2, kunde, verk) => { const vis = flut(M2), D = new Int32Array(fnx * fnz).fill(-1), s0 = kIdx([o.c[0] + o.n[0] * 0.5, o.c[1] + o.n[1] * 0.5]); if (!s0) return 0;
         const k0 = s0[0] * fnz + s0[1]; if (vis[k0] !== 1) return 0; D[k0] = 0; const L = [k0];
-        for (let qi = 0; qi < L.length; qi++) { const k = L[qi], i = Math.floor(k / fnz), j = k % fnz; for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a2 = i + di, b2 = j + dj; if (a2 < 0 || b2 < 0 || a2 >= fnx || b2 >= fnz) continue; const k2 = a2 * fnz + b2; if (vis[k2] !== 1 || D[k2] >= 0) continue; D[k2] = D[k] + 1; L.push(k2); } }
+        for (let qi = 0; qi < L.length; qi++) { const k = L[qi], i = Math.floor(k / fnz), j = k % fnz; for (let nb4 = 0, di = 1, dj = 0; nb4 < 4; nb4++, di = NB_I[nb4], dj = NB_J[nb4]) { const a2 = i + di, b2 = j + dj; if (a2 < 0 || b2 < 0 || a2 >= fnx || b2 >= fnz) continue; const k2 = a2 * fnz + b2; if (vis[k2] !== 1 || D[k2] >= 0) continue; D[k2] = D[k] + 1; L.push(k2); } }
         const bei = p => { const c = kIdx(p); if (!c) return Infinity; let m = Infinity; for (let a2 = c[0] - 1; a2 <= c[0] + 1; a2++) for (let b2 = c[1] - 1; b2 <= c[1] + 1; b2++) { if (a2 < 0 || b2 < 0 || a2 >= fnx || b2 >= fnz) continue; const d = D[a2 * fnz + b2]; if (d >= 0) m = Math.min(m, d); } return m; };
         return bei(verk) - bei(kunde); };
       const inVerkauf = (x, q) => { const i = raumIdx(x, q); return i >= 0 && verkauf.includes(einheit[i]); };
       const moebelBB = moebel.map(m => { const a2 = m.poly.map(q => q[0]), b2 = m.poly.map(q => q[1]); return [Math.min(...a2) - 0.6, Math.max(...a2) + 0.6, Math.min(...b2) - 0.6, Math.max(...b2) + 0.6, m.poly]; });   // Möbel anderer Läden im selben Raum
       // Fenster des EG (Lauf H 12, WH63): kein Möbel, das über die Brüstung reicht, 0,65 m hinter einer Fensteröffnung (sonst sperrt es den Blick hinein, HI2/HL14)
       const fensterEG = O.filter(o => o.art === 'fenster' && o.y0 - z < h.eg - 0.1 && o.y1 > z);
-      const fensterUnter = (x, q) => { let m = 99; for (const w of fensterEG) { const dx = x - w.c[0], dq = q - w.c[1], ul = dx * w.d[0] + dq * w.d[1], vt2 = dx * w.n[0] + dq * w.n[1];
+      /* Lauf H 13 (Zeit): Fenster in Fächern zu 2 m (Kasten um das Band; Minimum hängt nicht von der Reihenfolge ab) */
+      const fFach = new Map(); for (const w of fensterEG) { const ec = [-1, 1].flatMap(su => [-0.05, 0.65].map(sv => [w.c[0] + w.d[0] * su * (w.b / 2 + 0.05) + w.n[0] * sv, w.c[1] + w.d[1] * su * (w.b / 2 + 0.05) + w.n[1] * sv]));
+        const ex = ec.map(q => q[0]), ez = ec.map(q => q[1]); for (let fi = Math.floor((Math.min(...ex) - 0.01) / 2); fi <= Math.floor((Math.max(...ex) + 0.01) / 2); fi++) for (let fj = Math.floor((Math.min(...ez) - 0.01) / 2); fj <= Math.floor((Math.max(...ez) + 0.01) / 2); fj++) { const k = fi * 100003 + fj; if (!fFach.has(k)) fFach.set(k, []); fFach.get(k).push(w); } }
+      const fensterUnter = (x, q) => { let m = 99; for (const w of fFach.get(Math.floor(x / 2) * 100003 + Math.floor(q / 2)) || []) { const dx = x - w.c[0], dq = q - w.c[1], ul = dx * w.d[0] + dq * w.d[1], vt2 = dx * w.n[0] + dq * w.n[1];
         if (Math.abs(ul) <= w.b / 2 + 0.05 && vt2 >= -0.05 && vt2 <= 0.65) m = Math.min(m, w.y0 - z); } return m; };
       const tuerWege = tuerenEG.map(t => [[t.c[0] + t.n[0] * 0.1, t.c[1] + t.n[1] * 0.1], [t.c[0] + t.n[0] * MASS.tuerFrei, t.c[1] + t.n[1] * MASS.tuerFrei]]);
       const flV = verkauf.reduce((a2, r) => a2 + flaeche(r.poly), 0), T = MASS.tresT, B = MASS.gang, lmax = MASS.lmax[vorlage], S = flV > 150 ? 0.2 : MASS.schritt;   // große Läden: Raster 0,2 m (Zeit)
