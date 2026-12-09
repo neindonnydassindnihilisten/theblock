@@ -26,6 +26,9 @@ const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? proces
 const ROOT = path.join(__dirname, '..');
 const SOLLD = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : path.join(ROOT, 'art/karte3/h-innen/soll.json');
 const S = JSON.parse(fs.readFileSync(SOLLD, 'utf8'));
+// Lauf H 12 (LH28): Ladenarten aus derselben Datei wie das Spiel (D.k3w = art/karte3/wirtschaft.json, haus_innen_schicht.js) – ohne sie baute der Erzeuger
+// hier jeden Laden als „theke“ und die Prüfung maß andere Häuser als das Spiel (106624: Regal vor einem Fenster, im Spiel eine Kneipe ohne Regal)
+{ const WI = JSON.parse(fs.readFileSync(path.join(ROOT, 'art/karte3/wirtschaft.json'), 'utf8')); S.ladenArt = {}; for (const l of WI.laeden) S.ladenArt[l.id] = l.art; }
 // feste Tabelle der Prüfung (LH6: nie aus dem Prüfling); Herkunft je Zahl in wahlen-h.md WH9
 const REGELN = { tol: 0.05, minHoehe: 0.6, tuerB: 0.9, tuerH: 2.0, tuerTief: 0.9, tuerHoehe: 0.3, raster: 0.25, rand: 0.3, stufe: 0.45, bodenTol: 0.02, r: 0.3,
   bruestung: 0.6, pfeiler: 0.2, minB: 0.6, wandSchritt: 0.5, hofSchritt: 1.0, ladenTol: 0.5, wohnMin: 20, wohnMax: 160, wohnTeilen: 45, raumHalb: 0.8, raumMin: 3, zeitJeHaus: 15, zeitMax: 50, stufeMax: 0.21 };

@@ -41124,6 +41124,39 @@
      "regel": "Keine neue Bauregel in diesem Auftrag – kein zweiter Prüfer nötig; die Pakete hatten ihren eigenen."
     }
    }
+  },
+  {
+   "id": "2026-12-09-1748-h2a",
+   "zeit": "2026-12-09 17:48",
+   "eingetragen": "2026-12-09 17:5x",
+   "wortlaut": "Geplanter Lauf Strang H (strang-lauf.md 6b): H2a Rest weiter – Kurzstand H „Nächstes Paket“: Lager in 27 Läden (Frage 10, Vorgabe 4b: Vorschlag „neue Wand“), drei Plattenbauten (Frage 9, Vorschlag), 106624 (HI2), Zeit-Höchstwert; Woran fertig: alle Läden mit Tür begehbar, voller Lauf ohne neu rote Körper.",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "haeuser-innen",
+   "deutung": "Fortsetzung von 2026-12-09-1548-h2a. Erst die neu roten Körper des vollen Laufs (106624, 105342), dann Lager (HL7) nach Vorschlag, Prüfung zuerst; voller Lauf alt gegen neu (LH13, LH27). Keine Karten-/Generatoränderung, keine Namen, keine fal-Bilder.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Neu rote Körper aus Lauf 11 (106624 HI2, 105342 HI5) wieder grün, ohne andere Körper rot zu machen (voller Lauf alt gegen neu)",
+     "status": "offen",
+     "pruefung": []
+    },
+    {
+     "nr": 2,
+     "text": "HL7 Lager: Prüfung zuerst (Ausgangswert), dann Erzeuger; HL7 kleiner als 27",
+     "status": "offen",
+     "pruefung": []
+    },
+    {
+     "nr": 3,
+     "text": "Kurzstand H, Wahlen, Lehren, Bauzettel nachgezogen; Sperre frei",
+     "status": "offen",
+     "pruefung": []
+    }
+   ]
   }
  ]
 }

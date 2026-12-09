@@ -1,0 +1,81 @@
+HL0 Ladentüren der Karte 443, ohne Körper mit Raster 0; Läden an Körpern mit Raster 448 in 439 Körpern
+HL1 ROT 4 Befunde an 1 Körpern
+   103443: L359 hinter der Tür wohnen/undefined/undefined
+   103443: L446 hinter der Tür wohnen/undefined/undefined
+   103443: L462 hinter der Tür wohnen/undefined/undefined
+   103443: L465 hinter der Tür wohnen/undefined/undefined
+HL2 grün
+HL3 ROT 3 Befunde an 2 Körpern
+   104889: L035 Schalter 4.50 von 9.80
+   105342: L389 Schalter 4.70 von 10.00
+   105342: L452 Schalter 3.80 von 10.00
+HL4 ROT 18 Befunde an 1 Körpern
+   105343: L013 Raum 105343-G0-13 (lager) nicht erreicht
+   105343: L013 Raum 105343-G0-14 (lager) nicht erreicht
+   105343: L013 Raum 105343-G0-16 (lager) nicht erreicht
+   105343: L013 Raum 105343-G0-17 (lager) nicht erreicht
+   105343: L014 Raum 105343-G0-13 (lager) nicht erreicht
+   105343: L014 Raum 105343-G0-14 (lager) nicht erreicht
+   105343: L014 Raum 105343-G0-16 (lager) nicht erreicht
+   105343: L014 Raum 105343-G0-17 (lager) nicht erreicht
+   105343: L445 Raum 105343-G0-13 (lager) nicht erreicht
+   105343: L445 Raum 105343-G0-14 (lager) nicht erreicht
+   105343: L445 Raum 105343-G0-16 (lager) nicht erreicht
+   105343: L445 Raum 105343-G0-17 (lager) nicht erreicht
+   105343: L464 Raum 105343-G0-13 (lager) nicht erreicht
+   105343: L464 Raum 105343-G0-14 (lager) nicht erreicht
+   105343: L464 Raum 105343-G0-16 (lager) nicht erreicht
+   105343: L464 Raum 105343-G0-17 (lager) nicht erreicht
+   105343: L464 Kunde nicht erreicht
+   105343: L464 Verkäufer nicht erreicht
+HL5 grün
+HL6 grün
+HL7 ROT 27 Befunde an 27 Körpern
+   101014: L406 ohne Lager (83 m²)
+   101015: L402 ohne Lager (64 m²)
+   101608: L490 ohne Lager (116 m²)
+   102292: L409 ohne Lager (64 m²)
+   102740: L234 ohne Lager (125 m²)
+   105967: L276 ohne Lager (128 m²)
+   106193: L449 ohne Lager (93 m²)
+   106966: L351 ohne Lager (498 m²)
+   106981: L457 ohne Lager (521 m²)
+   107008: L378 ohne Lager (210 m²)
+   107013: L050 ohne Lager (218 m²)
+   107037: L128 ohne Lager (177 m²)
+   107062: L172 ohne Lager (228 m²)
+   107076: L049 ohne Lager (291 m²)
+   107119: L036 ohne Lager (244 m²)
+   107136: L195 ohne Lager (285 m²)
+   107137: L186 ohne Lager (196 m²)
+   107193: L201 ohne Lager (352 m²)
+   107235: L187 ohne Lager (307 m²)
+   107240: L350 ohne Lager (568 m²)
+   107369: L280 ohne Lager (234 m²)
+   107385: L267 ohne Lager (605 m²)
+   107397: L270 ohne Lager (89 m²)
+   107408: L355 ohne Lager (290 m²)
+   107418: L274 ohne Lager (271 m²)
+   107466: L304 ohne Lager (419 m²)
+   107508: L308 ohne Lager (588 m²)
+HL8 grün
+HL9 grün
+HL10 grün
+HL11 grün
+HL12 ROT 3 Befunde an 3 Körpern
+   101342: L367 Verkäufer näher an der Tür als der Kunde (76/81)
+   105342: L466 Verkäufer näher an der Tür als der Kunde (73/110)
+   105998: L398 Verkäufer näher an der Tür als der Kunde (89/97)
+HL13 grün
+HL14 ROT 9 Befunde an 9 Körpern
+   103687: regal (L093, bis 2.00 m) vor Fenster F 890.3,1671.5
+   103733: regal (L122, bis 2.00 m) vor Fenster F 1039.5,1726.5
+   104639: tresen (L051, bis 1.00 m) vor Fenster S 1362.9,1502.9
+   106363: regal (L479, bis 2.00 m) vor Fenster F 2121.3,1811.2
+   107033: regal (L129, bis 2.00 m) vor Fenster F 572.5,1705.2
+   107037: regal (L128, bis 2.00 m) vor Fenster F 586.7,1632.5
+   107466: tresen (L304, bis 1.00 m) vor Fenster F 726.7,1274.2
+   107478: tresen (L310, bis 1.00 m) vor Fenster F 983.4,1218.7
+   107498: tresen (L034, bis 1.00 m) vor Fenster F 1534.1,1319.4
+Zeit der Läden je Körper (Zusatz): Mittel 19.0 ms, höchstens 175 ms ROT
+NICHT GRÜN

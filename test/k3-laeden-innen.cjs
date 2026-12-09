@@ -26,6 +26,10 @@
 //       Verkäufer liegen ≥ 0,8 m (Strahl auf 1,0 m Höhe ab 5 cm hinter dem Tresen)
 //  HL12 Lage des Tresens (Befund 19): der Weg (Flutung 0,2 m) von der Ladentür zum Kunden ist kürzer als der zum Verkäufer; Tresen ≥ 1,3 m von der Mitte der Ladentür
 //  HL13 Treppen (Befund 12): kein Möbel auf einer Treppenfläche (haus(nr).treppen) oder einem Lauf des EG; Antritt eines Laufs im Laden erreichbar, kein Möbel ≤ 0,6 m davor
+//  Fassung 4 (Lauf H 12, 09.12.2026, 17:5x, vor dem Bau; Anlass: voller Lauf Lauf 11, 106624 HI2 – Regal vor einem Fenster):
+//  HL14 Möbel vor Fenstern: kein Möbel, das über die Brüstung reicht (y1 > Unterkante des Fensterbands aus dem Soll), liegt näher als 0,6 m hinter der Mitte einer
+//       Fensterachse F/S des EG (±0,3 m = halbe Mindestbreite jeder Fensteröffnung aus HI2; Fassung 1 nahm Achsbreite − 0,2 m und maß Regale neben dem Loch, LH21, Lage und Richtung aus Soll und Umriss, nicht aus dem Prüfling) – sonst sperrt es den Blick hinein (HI2)
+//  HL1 Zusatz (Fassung 4, WH64): mehrere Läden am selben Türpunkt der Karte (≤ 0,1 m) – genau einer mit Raum, die anderen mit ohneRaum = dessen id
 //  Zeit je Ladenkörper (erster Aufruf): Zusatz der Läden = Zeit mit Läden − Zeit desselben Körpers ohne Läden (--mut ohneladen, eigener Erzeuger): Mittel ≤ 25 ms,
 //      höchstens 150 ms (Fassung 2: der Raum-Erzeuger allein braucht für große Körper bis 300 ms, WH16 – das misst k3-haeuser-innen.cjs)
 // --gegenprobe: Mutationen des Erzeugers (moebelweg, tresenzu, keinlager, tresentuer, vorlagegleich, ohneladen) – jede muss ihre Regel rot machen.
@@ -44,7 +48,7 @@ const VORLAGE = {
   bedienen: ['friseur', 'waschsalon', 'sonnenstudio', 'tattoo'],
   halle: ['werkstatt', 'lager', 'reifen', 'schlosserei', 'spedition', 'bootswerft', 'boxkeller'] };
 const VA = {}; for (const v in VORLAGE) for (const a of VORLAGE[v]) VA[a] = v;
-const R = { tuerTol: 1.5, achsTol: 0.1, hinter: 0.9, tresH: [0.85, 1.15], tresT: [0.5, 0.8], tresL: 1.2, schalterAnteil: 0.6, raster: 0.2, r: 0.3, punktTol: 0.25,
+const R = { fensterTief: 0.6, fensterHalb: 0.3, tuerTol: 1.5, achsTol: 0.1, hinter: 0.9, tresH: [0.85, 1.15], tresT: [0.5, 0.8], tresL: 1.2, schalterAnteil: 0.6, raster: 0.2, r: 0.3, punktTol: 0.25,
   tuerWeg: [0.1, 1.3], tuerAbst: 0.3, innenTuer: 0.5, lagerAb: 40, lagerMin: 4, schauB: 0.45, schauY: 0.21, zeitMittel: 25, zeitMax: 150, polyTol: 0.02,
   erlaubt: { theke: ['tresen', 'regal'], gast: ['tresen', 'tisch'], schalter: ['tresen'], bedienen: ['tresen', 'platz'], halle: [] }, tischAb: { gast: 30, bedienen: 20 },
   tischTresen: 0.9, tischTisch: 0.6, gang: 0.8, tuerTresen: 1.3, treppe: 0.6 };
@@ -59,6 +63,8 @@ for (const t of S.tueren) { let b = null, m = 0.6; for (const h of S.haeuser) { 
 for (const h of S.haeuser) for (const W of h.waende) for (const a of W.achsen) if (a.r === 'L') { let bl = null, bd = a.b / 2 + 0.6; for (const l of h.laeden || []) { if (!l.tuer) continue; const d = Math.hypot(l.tuer[0] - a.c[0], l.tuer[1] - a.c[1]); if (d < bd) { bd = d; bl = l.id; } }
   if (bl) { const L = (ladenTueren[h.nr] = ladenTueren[h.nr] || []); if (!L.some(q => q.id === bl)) L.push({ id: bl, c: a.c, quelle: 'achse' }); } }
 const HS = S.haeuser.filter(h => ladenTueren[h.nr]);
+// HL14 (Fassung 4): auch Körper, die selbst keine Ladentür tragen, aber Läden oder eine Achse L haben (der Erzeuger richtet dort ein, z. B. 106624)
+const HS14 = S.haeuser.filter(h => ladenTueren[h.nr] || (h.laeden || []).length || h.waende.some(W => W.achsen.some(a => a.r === 'L')));
 
 const imPoly = (P, x, z, tol) => G.drin(P, x, z) || G.randAbst(P, x, z) <= tol;
 const segPoly = (p, q, P) => { for (let i = 0; i < P.length; i++) if (G.schnitt(p, q, P[i], P[(i + 1) % P.length]) !== null) return true; return G.drin(P, p[0], p[1]) && G.drin(P, q[0], q[1]); };
@@ -85,9 +91,19 @@ function pruefe(Gen, Gen2, liste) {
     // HL6 Außentüren (EG): Richtung aus dem Umriss
     for (const o of H.oeffnungen) { if (!(o.art === 'tuer' || o.art === 'durchgang') || Math.abs(o.y0 - h.z) > 0.3) continue; const k = kante(h, o.c[0], o.c[1]), n = innenN(h, k.i, o.c);
       for (let t = R.tuerWeg[0]; t <= R.tuerWeg[1] + 1e-9; t += 0.1) { const x = o.c[0] + n[0] * t, z = o.c[1] + n[1] * t; for (const m of MB) if (polyAbst(m.poly, x, z) < R.tuerAbst) { add('HL6', h.nr, m.art + ' vor Außentür ' + o.c + ' t ' + t.toFixed(1)); break; } } }
-    for (const lt of ladenTueren[h.nr]) {
+    // HL14 Möbel vor Fenstern (Soll: Achsen F/S des EG, Band so/ge; Richtung aus dem Umriss)
+    for (const W of h.waende) for (const a of W.achsen) { if (a.r !== 'F' && a.r !== 'S') continue; const k = kante(h, a.c[0], a.c[1]), n = innenN(h, k.i, a.c), d = [-n[1], n[0]], yu = h.z + (a.so || 0), hb = R.fensterHalb;
+      for (const m of MB) { if (m.y1 <= yu + 1e-6) continue; let trifft = false;
+        for (let u = -hb; u <= hb + 1e-9 && !trifft; u += 0.05) for (let t = 0.02; t <= R.fensterTief + 1e-9; t += 0.05) { const x = a.c[0] + d[0] * u + n[0] * t, z = a.c[1] + d[1] * u + n[1] * t; if (G.drin(m.poly, x, z)) { trifft = true; break; } }
+        if (trifft) add('HL14', h.nr, m.art + ' (' + m.laden + ', bis ' + (m.y1 - h.z).toFixed(2) + ' m) vor Fenster ' + a.r + ' ' + a.c.map(v => v.toFixed(1))); } }
+    for (const lt of ladenTueren[h.nr] || []) {
       const id = lt.id, L = LD.find(l => l.id === id);
       if (!L) { add('HL1', h.nr, id + ' ohne Eintrag'); continue; }
+      // WH64 (Lauf H 12, Frage 9 nach Vorschlag): mehrere Läden am selben Türpunkt der Karte (≤ 0,1 m, aus dem Soll) – genau einer hat den Raum,
+      // die anderen tragen ohneRaum = id eines Ladens derselben Gruppe, der selbst einen Raum hat; nur dort erlaubt
+      const gruppe = ladenTueren[h.nr].filter(q => Math.hypot(q.c[0] - lt.c[0], q.c[1] - lt.c[1]) <= R.achsTol);
+      if (L.ohneRaum) { const E1 = LD.find(l2 => l2.id === L.ohneRaum); if (gruppe.length < 2 || !gruppe.some(q => q.id === L.ohneRaum) || !E1 || E1.ohneRaum) add('HL1', h.nr, id + ' ohne Raum ohne Grund (' + L.ohneRaum + ', Gruppe ' + gruppe.length + ')'); continue; }
+      if (gruppe.length > 1 && gruppe.filter(q => { const l2 = LD.find(x => x.id === q.id); return l2 && !l2.ohneRaum; }).length > 1) add('HL1', h.nr, id + ' mehrere Läden mit Raum an einer Tür (WH64)');
       const tc = L.tuer && L.tuer.c; if (!tc || Math.hypot(tc[0] - lt.c[0], tc[1] - lt.c[1]) > (lt.quelle === 'achse' ? R.achsTol : R.tuerTol)) { add('HL1', h.nr, id + ' Tür weit vom Punkt'); continue; }
       const k = kante(h, tc[0], tc[1]), n = innenN(h, k.i, tc), hp = [tc[0] + n[0] * R.hinter, tc[1] + n[1] * R.hinter], rr = raumBei(hp[0], hp[1]);
       if (!rr || rr.art !== 'laden' || rr.rolle !== 'verkauf' || !(rr.laden === id || (rr.laeden || []).includes(id))) { add('HL1', h.nr, id + ' hinter der Tür ' + (rr ? rr.art + '/' + rr.rolle + '/' + rr.laden : 'kein Raum')); continue; }
@@ -171,12 +187,12 @@ function pruefe(Gen, Gen2, liste) {
 
 const modul = arg('--erzeuger', path.join(ROOT, 'src/k3/innen_gen.js'));
 const ladeGen = mut => { const m = require(path.resolve(modul)), K = m.InnenGen || (m.K3 && m.K3.InnenGen) || m; return K.erstelle(S, mut || ''); };
-let liste = HS; if (arg('--nr')) { const w = new Set(arg('--nr').split(',').map(Number)); liste = HS.filter(h => w.has(h.nr)); }
+let liste = HS14; if (arg('--nr')) { const w = new Set(arg('--nr').split(',').map(Number)); liste = HS14.filter(h => w.has(h.nr)); }
 const nLaeden = HS.reduce((s, h) => s + ladenTueren[h.nr].length, 0);
 console.log('HL0 Ladentüren der Karte ' + S.tueren.length + ', ohne Körper mit Raster ' + ohneKoerper + '; Läden an Körpern mit Raster ' + nLaeden + ' in ' + HS.length + ' Körpern');
-const regeln = ['HL1', 'HL2', 'HL3', 'HL4', 'HL5', 'HL6', 'HL7', 'HL8', 'HL9', 'HL10', 'HL11', 'HL12', 'HL13'];
+const regeln = ['HL1', 'HL2', 'HL3', 'HL4', 'HL5', 'HL6', 'HL7', 'HL8', 'HL9', 'HL10', 'HL11', 'HL12', 'HL13', 'HL14'];
 if (process.argv.includes('--gegenprobe')) {
-  const SOLLROT = { moebelweg: 'HL5', tresenzu: 'HL4', keinlager: 'HL7', tresentuer: 'HL6', vorlagegleich: 'HL2', ohneladen: 'HL1', ohnetische: 'HL10', regalgang: 'HL11', platztausch: 'HL12', treppennah: 'HL13' };
+  const SOLLROT = { moebelweg: 'HL5', tresenzu: 'HL4', keinlager: 'HL7', tresentuer: 'HL6', vorlagegleich: 'HL2', ohneladen: 'HL1', ohnetische: 'HL10', regalgang: 'HL11', platztausch: 'HL12', treppennah: 'HL13', fenstervoll: 'HL14', tuerteilen: 'HL1' };
   const stich = HS.filter((_, i) => i % 8 === 0); const basis = pruefe(ladeGen(''), ladeGen(''), stich); const roteBasis = new Set(Object.values(basis.rot).flat().map(s => s.split(':')[0]));
   const gruen = stich.filter(h => !roteBasis.has(String(h.nr))); console.log('Gegenproben auf ' + gruen.length + ' grünen Körpern (Stichprobe ' + stich.length + ')');
   // treppennah: Läden mit einer Treppe im Laden sind selten (Stichprobe trifft sie kaum) – diese Gegenprobe läuft über alle grünen Körper mit einem Lauf im EG
