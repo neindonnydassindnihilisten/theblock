@@ -1,0 +1,27 @@
+  ✗ BT1 – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/beutel.js'
+Require stack:
+- /home/user/theblock/test/k3-beutel.cjs
+  ✗ BT2 – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/beutel.js'
+Require stack:
+- /home/user/theblock/test/k3-beutel.cjs
+  ✗ BT3 – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/beutel.js'
+Require stack:
+- /home/user/theblock/test/k3-beutel.cjs
+  ✗ BT4 – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/beutel.js'
+Require stack:
+- /home/user/theblock/test/k3-beutel.cjs
+  ✗ BT5 – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/beutel.js'
+Require stack:
+- /home/user/theblock/test/k3-beutel.cjs
+  ✗ BT6 – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/beutel.js'
+Require stack:
+- /home/user/theblock/test/k3-beutel.cjs
+  ✗ BT7 – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/beutel.js'
+Require stack:
+- /home/user/theblock/test/k3-beutel.cjs
+  ✗ BT8 – Kern fehlt: Cannot find module '/home/user/theblock/src/k3/beutel.js'
+Require stack:
+- /home/user/theblock/test/k3-beutel.cjs
+ERGEBNIS: 0 von 8 Prüfungen grün
+ROT: BT1 BT2 BT3 BT4 BT5 BT6 BT7 BT8
+EXIT 1 · Kern src/k3/beutel.js
