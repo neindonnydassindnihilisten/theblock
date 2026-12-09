@@ -1,0 +1,27 @@
+== Erzeuger falsch2.cjs (100 Körper) – Türen 98, Ladentüren aus der Karte 10, Fenster 2253 (als Öffnung frei: 0), Wandproben 57843, Räume 390, Zugang über eigene Öffnung des Erzeugers 13, ohne Stehfläche 1
+HI0 grün
+HI1 ROT (98)
+   100424 Tür T Wand 2: Öffnung 0.01 × 2.40 m zu klein
+   100501 Tür T Wand 2: Öffnung 0.01 × 2.40 m zu klein
+   100576 Tür T Wand 3: Öffnung 0.01 × 2.40 m zu klein
+   100654 Tür T Wand 6: Öffnung 0.01 × 2.40 m zu klein
+HI2 ROT (2253)
+   100424 Fenster F G0: keine Öffnung im Band 3.61–11.41, Brüstung ≥ 0.6, Breite 0,6…Achse−0,2 (0.01×3.81–11.21)
+   100424 Fenster F G0: keine Öffnung im Band 3.61–11.41, Brüstung ≥ 0.6, Breite 0,6…Achse−0,2 (0.01×3.81–11.21)
+   100424 Fenster F G0: keine Öffnung im Band 3.61–11.41, Brüstung ≥ 0.6, Breite 0,6…Achse−0,2 (0.01×3.81–11.21)
+   100424 Fenster F G0: keine Öffnung im Band 3.61–11.41, Brüstung ≥ 0.6, Breite 0,6…Achse−0,2 (0.01×3.81–11.21)
+HI3 ROT (5849)
+   100424 Wand 2 bei 1.3 m, G0, Höhe 4.50: Strahl geht durch
+   100424 Wand 2 bei 1.8 m, G0, Höhe 4.50: Strahl geht durch
+   100424 Wand 2 bei 4.3 m, G0, Höhe 4.50: Strahl geht durch
+   100424 Wand 2 bei 4.8 m, G0, Höhe 4.50: Strahl geht durch
+HI4 grün
+HI5 ROT (292)
+   100501: kein Raum im Geschoss 1 auf 7.57 m
+   100501: kein Raum im Geschoss 2 auf 11.17 m
+   100501: kein Raum im Geschoss 3 auf 14.77 m
+   100576: kein Raum im Geschoss 1 auf 9.15 m
+HI6 grün
+Körper ganz grün: 1 von 100
+Zeit 1.3 s
+rc=1

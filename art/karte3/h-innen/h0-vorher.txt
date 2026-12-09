@@ -1,0 +1,10 @@
+ERZEUGER FEHLT: src/k3/innen_gen.js (Cannot find module )
+AUSGANGSWERT: Räume heute 8 (innen-daten.json), Körper mit Raster und Raum 7 von 4103; Fenster als Öffnung 0 von 105416; Türen 3909, Ladentüren aus der Karte 443; Datenfehler im Soll 0
+HI0 grün
+HI1 ROT (kein Erzeuger)
+HI2 ROT (kein Erzeuger)
+HI3 ROT (kein Erzeuger)
+HI4 ROT (kein Erzeuger)
+HI5 ROT (kein Erzeuger)
+HI6 ROT (kein Erzeuger)
+rc=1
