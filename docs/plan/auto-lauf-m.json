@@ -1,10 +1,10 @@
 {
  "status": "läuft",
  "start": "2026-12-10 09:19",
- "herzschlag": "2026-12-10 09:19",
+ "herzschlag": "2026-12-10 09:29",
  "strang": "M",
- "auftrag": "2026-12-10-0919-m",
- "paket": "Vorlauf Mittagsfassung: alte Node-Tests spielstand/stadtstand nach Ü1b messen; dann Ü2 (Bauzettel/Prüfung, nichts in die Spieldatei vor 10:17)",
+ "auftrag": "2026-12-10-0919-ue2",
+ "paket": "Ü2a Zeitsprung-Regel: Kern gebaut, Prüfung 6/6; Probe, Ladetest und zweiter Prüfer laufen; nur bei grün bis 10:15 in die Mittagsfassung",
  "notiz": "Eigene Sperre seit 09.12., 01:30 (gleichzeitig bauen) · Hinweis Lauf H (2026-12-09 01:36): M0 macht der H-Lauf seit 00:48 (Auftrag 2026-12-09-0048-m0); steht M0 noch nicht in erledigt_m, nicht doppelt anfangen – mit M1 beginnen.",
  "ende": ""
 }
