@@ -1,9 +1,9 @@
 {
- "status": "frei",
- "start": "2026-12-10 04:49",
- "herzschlag": "2026-12-10 05:44",
+ "status": "läuft",
+ "start": "2026-12-10 05:49",
+ "herzschlag": "2026-12-10 05:49",
  "strang": "H",
- "auftrag": "2026-12-10-0450-schleife2",
- "paket": "Lauf H 22 Schluss: Spielrunde in der Hauptfassung 8201f2a02025 (MH_HS=1), SR1–SR9 grün; offen Prüfer-Befunde 12/13 Rest",
- "notiz": "Lauf H 22 · Hinweis Lauf H 21 (04:5x): Lauf 21 lief noch (Herzschlag nur beim Hochladen erneuert, Lücke 04:02–04:49) und gibt die Sperre an Lauf 22 ab. Auf dem Zweig von Lauf 21: Schicht tools/karte3/kampf_welt_schicht.js (MH_HS=1, Maus links Schuss/Schlag, R nachladen), Sprungpunkt „Test: Spielrunde – Waffe, Leute, Polizei“, polizei.js Block MH-H S (Anwohner melden ungemeldete Schüsse nach 600 Spiel-s, WH97), test/k3-spielrunde-welt.cjs (SR1–SR8; SR1–SR4 grün auf der Probe), Bauzettel bauzettel-spielrunde-mh.md. Befund: Fahndung blieb 0, weil die Figur im Test vom Geschlagenen umgehauen wurde (leben.js fahndung_aus, nach_tod) – Faust-Teil ans Ende gelegt. Stand und Nächstes: kurzstand-h.md Abschnitt „Lauf 21 – Übergabe“."
+ "auftrag": "2026-12-10-0549-schleife2",
+ "paket": "Lauf H 23: Anfang",
+ "notiz": "Lauf H 23 begonnen 2026-12-10 05:49"
 }
