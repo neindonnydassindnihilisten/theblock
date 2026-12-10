@@ -42740,6 +42740,36 @@
     "f6": "Eine Bedingung in spiel_bilder.js; cockpit.js, fahren.js, welt_motor.html unangetastet."
    },
    "pruefer": "Zweiter Prüfer (Subagent, 10.12., 03:0x): Fix richtig, keine weitere Stelle mit zweitem Lenkrad. Befunde: 1 Gegenprobe nicht belegt (andere Schalter, keine sha1) → neu gebaut mit denselben Schaltern + F2_GEGENPROBE=1 (a64d9ecf1c9f), D.f2Gegenprobe in der Ausgabe; 2 Test sprang über die Listenstelle → Sprung über den Namen; 3 B5 lockerer als vorher → B5 prüft jetzt Sicht 2, im Auto, Cockpit sichtbar, Hand-Schicht „keine Hand“; 4 LW2 zählte auch bei unsichtbarem #ego → zählt nur bei sichtbarem #ego. Alle neu gemessen."
+  },
+  {
+   "id": "2026-12-10-0248-hfenster",
+   "zeit": "2026-12-10 02:48",
+   "eingetragen": "2026-12-10 02:5x",
+   "wortlaut": "Geplanter Lauf Strang H (strang-lauf.md 6b), Reihenfolge aus Kurzstand H (Antworten 10.12., 01:4x), Punkt 2: Löcher aufs gemalte Fenster (Frage 8: Fensterlöcher genau auf das gemalte Fenster, Tabelle je Bild; Befund Ladenfront, Prüfstelle 102455/L145).",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "haeuser-innen",
+   "deutung": "Antwort auf Frage 8 (10.12.): je Fassadenbild das gemalte Fenster bzw. die gemalte Tür als Rechteck im Bild messen (Tabelle), die Löcher der Schicht H1b (Glas, Laibung, innere Wand) auf dieses Rechteck legen statt auf die Achsmitte (WH34 gekippt). Prüfung zuerst (Ausgangswert auf der Hauptfassung, Gegenprobe Achsmitte), Probe, Hauptfassung nur, wenn fertig und Ladetest grün.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Tabelle je Bild (alle Fassadenbilder mit Fenster oder Tür), Selbstprüfung als Überlagerungsblatt",
+     "status": "offen"
+    },
+    {
+     "nr": 2,
+     "text": "Welttest HF8: jedes geschnittene Loch liegt auf dem gemalten Rechteck seines Bildes; Prüfstelle L145: Markise des Schaufensterfelds bleibt; Ausgangswert rot, Gegenprobe Achsmitte rot",
+     "status": "offen"
+    },
+    {
+     "nr": 3,
+     "text": "H1b-Prüfungen HF1–HF7 und Haus-Prüfung HW1–HW8 bleiben grün",
+     "status": "offen"
+    }
+   ]
   }
  ]
 }
