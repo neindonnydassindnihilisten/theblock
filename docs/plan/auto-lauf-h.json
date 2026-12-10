@@ -1,9 +1,9 @@
 {
  "status": "läuft",
- "start": "2026-12-10 03:49",
- "herzschlag": "2026-12-10 04:02",
+ "start": "2026-12-10 04:49",
+ "herzschlag": "2026-12-10 04:49",
  "strang": "H",
- "auftrag": "2026-12-10-0350-schleife",
- "paket": "Spielschleife: Schicht Maus/R auf echte Leute (MH_HS), Welttest SR1–SR8 in Arbeit",
- "notiz": "Lauf H 21"
+ "auftrag": "2026-12-10-0450-schleife2",
+ "paket": "Spielschleife fortsetzen (Lauf H 21 abgebrochen, Herzschlag 04:02): Welttest SR1–SR8, Schicht MH_HS",
+ "notiz": "Lauf H 22"
 }
