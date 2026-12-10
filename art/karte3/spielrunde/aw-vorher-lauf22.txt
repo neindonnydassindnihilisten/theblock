@@ -1,0 +1,7 @@
+=== Prüfung Anwohner (test/k3-polizei-anwohner.cjs) – Kern ../../../tmp/w22/polizei-lauf21.js ===
+  ✗ AW1 belebt: Anwohner meldet nach ≥ 1500 Spiel-s, ohne Beschreibung – {"fall":"belebt","leute":90,"tat":true,"wartet":1,"tempo":30,"spiel_s":3606,"anwohner":1,"erste":601,"stufe":1,"beschr":false,"abgebrochen":0}
+  ✗ AW2 niemand in 150 m: keine Meldung – {"fall":"leer","leute":0,"tat":true,"wartet":1,"tempo":30,"spiel_s":3606,"anwohner":1,"erste":601,"stufe":1,"beschr":false,"abgebrochen":0}
+  ✔ AW3 schon gemeldet: keine Anwohner-Meldung – {"fall":"gemeldet","leute":90,"tat":true,"wartet":1,"tempo":30,"spiel_s":3606,"anwohner":0,"erste":null,"stufe":0,"beschr":false,"abgebrochen":0}
+  ✗ AW4 Zeuge eingeschüchtert: keine Anwohner-Meldung – {"fall":"still","leute":90,"tat":true,"wartet":1,"tempo":30,"spiel_s":3606,"anwohner":1,"erste":601,"stufe":1,"beschr":false,"abgebrochen":1}
+  ✗ AW5 lautlose Tötung: keine Anwohner-Meldung – {"fall":"toetung","leute":90,"tat":true,"wartet":1,"tempo":30,"spiel_s":3606,"anwohner":1,"erste":601,"stufe":1,"beschr":false,"abgebrochen":0}
+ERGEBNIS: 1 von 5 – ROT

@@ -2090,11 +2090,11 @@ if os.environ.get('MH_HS') == '1' and os.environ.get('MH_H') == '1' and os.envir
     _gm = next((o for o in D['orte'] if o['n'].startswith('Test: Gesamt – Markt')), None); assert _gm, 'Spielrunde: Sprungpunkt am Markt fehlt (AUSBAU_A–D nötig)'
     D['orte'].insert(1, dict(n='Test: Spielrunde – Waffe, Leute, Polizei', x=_gm['x'], z=_gm['z'], blick=_gm['blick'], fest=1, neu=1, k='Neu zum Testen',
         soll='So probierst du die Schleife (Mittagsfassung 10.12., strang-lauf.md 10c): U öffnet das Entwickler-Menü – „Entwickler: Pistole in die Hand“ (oder „alle Schusswaffen …“). '
-             'Schulter-Sicht, Maus links auf einen Läufer: Schuss (gehalten: weiter im Takt), R: nachladen. Ohne Schusswaffe („Waffe weg (Faust)“ im Menü L) ist Maus links ein Faustschlag. '
-             'Die Leute fliehen oder gaffen; wer es sah, geht zur Telefonzelle und meldet – erst dann steigt die Fahndung (rund 45 s). Die Streife kommt (rund 1–2 min), steigt aus und greift zu; ab Stufe 2 schießt sie. '
+             'Schulter-Sicht: erster Klick fängt die Maus (Esc gibt sie frei), dann Maus links auf einen Läufer: Schuss (gehalten: weiter im Takt), R: nachladen; von oben schießt die Figur geradeaus in ihre Blickrichtung. Ohne Schusswaffe („Waffe weg (Faust)“ im Menü L) ist Maus links ein Faustschlag. '
+             'Die Leute fliehen oder gaffen; wer es sah, geht zur Telefonzelle und meldet, und wo Leute sind, ruft nach rund 50 s ein Anwohner an, der die Schüsse hörte – erst dann steigt die Fahndung. Die Streife kommt (rund 1–2 min), steigt aus und greift zu; ab Stufe 2 schießt sie. '
              'Abschütteln: weg, außer Sicht (zu Fuß, im geklauten Auto mit F), Kleidung wechseln – nach einer Weile ohne Sichtung endet die Fahndung.',
         fehlt='Polizisten sind noch keine eigenen Figuren (Streife als Wagen, Zugriff zu Fuß als Abstand gerechnet) – auf Polizei schießen geht noch nicht; Leute sehen fast gleich aus (Paket N1, Strang M); '
-              'Getroffene liegen ohne eigenes Bild; kein Waffenrad, Zielen ohne Fadenkreuz-Streuung; die Zeiten bis zur Fahndung folgen der Regel „nur mit Zeugen“ (Entscheidung 11.11.).'))
+              'Getroffene liegen ohne eigenes Bild; kein Waffenrad, Zielen ohne Fadenkreuz-Streuung; die Fahndung kommt nur über Zeugen und Anwohner (Entscheidung 11.11.; Anwohner: Wahl WH97/WH99, kippbar); Menüs, Beutel und Drinnen-Ansicht schalten Maus links und R ab.'))
 # MH-H S Ende
 # MH-H H1 Anfang (Strang H, Auftrag 2026-12-09-0949-h1c, Bauzettel docs/plan/bauzettel-haeuser-innen-mh.md Abschnitt H1c): Häuser begehbar im Umkreis 60 m.
 # Sprungpunkt 2,5 m vor der Haustür des Altbaus 103220 (Haus G1639, 5 Geschosse, in der Prüfung H1 ganz grün). Nur mit SPIEL=1 und MH_H=1.

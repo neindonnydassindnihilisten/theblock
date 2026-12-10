@@ -32,7 +32,10 @@
   // MH-H S Anfang (Strang H, Lauf 21, 10.12.2026, Auftrag 2026-12-10-0350-schleife; Bauzettel docs/plan/bauzettel-spielrunde-mh.md, Wahl WH97): Anwohner hören Schüsse und rufen an.
   // Schüsse und Tötungen, die nach anwohner_s noch niemand gemeldet hat, meldet ein Anwohner (Ohrenzeuge: Ort, keine Beschreibung). Gemessen vorher: von 12 Zeugen einer Schießerei
   // meldete oft keiner (die meisten fliehen, der eine Melder kann sterben) – die Fahndung kam in 2 von 3 Läufen nicht. Die Regel „nur mit Zeugen“ (11.11.) bleibt: der Anwohner ist ein Zeuge.
-  Object.assign(REGELN, { anwohner_s: 600, anwohner_arten: ['schuesse', 'toetung'] });
+  // Lauf 22 (zweiter Prüfer Spielrunde, Befunde 1–3; Wahl WH99): erst nach der Zeit eines Zeugen (1500 Spiel-s = 50 echte s bei Tempo 30, Zeugen ~45 s), nur wenn bei der Tat
+  // Leute in Hörweite waren (anwohner_m, Läufer als Maß für belebte Gegend – leerer Hafen nachts: keiner ruft an), nur Schüsse (eine Tötung durch Schuss ist auch ein Schuss;
+  // lautlose Tötung hört keiner), und nicht, wenn ein Zeuge dieser Tat eingeschüchtert oder bestochen wurde (dann hat jemand dafür gesorgt, dass keiner anruft).
+  Object.assign(REGELN, { anwohner_s: 1500, anwohner_m: 150, anwohner_arten: ['schuesse'] });
   // MH-H S Ende
   const ZG = 50;
   // ---------- kleiner Haufen für die Wegsuche ----------
@@ -154,7 +157,7 @@
       const A = this.A[e.art], sw = A ? A.sehen * (this.nacht() ? this.R.nacht : 1) : 0;
       if (A) for (const u of this.einheiten) { const q = this.lage(u); if (!q || u.zustand === 'aus') continue; if (Math.hypot(q.x - x, q.y - y) <= sw && this.frei(q.x, q.y, x, y)) { this.z.gesehen_tat++; this.meldung(T, 'polizei', true, u.id); break; } }
       if (e.art === 'ueberfall_laden') { this.laden.push({ key: e.nr, due: t + this.R.laden_s, x, y }); }
-      if (this.R.anwohner_arten && this.R.anwohner_arten.includes(e.art)) { (this.anwohner || (this.anwohner = [])).push({ key: e.nr, due: t + this.R.anwohner_s }); }   // MH-H S
+      if (this.R.anwohner_arten && this.R.anwohner_arten.includes(e.art) && this.F.leute.some(m => { const q = this.F.lage(m); return q && Math.hypot(q.x - x, q.y - y) <= this.R.anwohner_m; })) { (this.anwohner || (this.anwohner = [])).push({ key: e.nr, due: t + this.R.anwohner_s }); }   // MH-H S
       return T;
     }
     nacht() { const s = this.welt.uhr.stunde; return s >= this.R.nacht_von || s < this.R.nacht_bis; }
@@ -240,14 +243,14 @@
         this.neuer_melder(d.nr, T.key, !!d.beschreibung, e);
       }
       // MH-H S: Anwohner melden Schüsse, die bis dahin niemand gemeldet hat (Ohrenzeuge, ohne Beschreibung)
-      if (this.anwohner && this.anwohner.length) for (const A of [...this.anwohner]) { if (t < A.due) continue; this.anwohner.splice(this.anwohner.indexOf(A), 1); const T = this.taten.get(A.key); if (T && !T.gemeldet) { this.z.anwohner = (this.z.anwohner || 0) + 1; this.meldung(T, 'anwohner', false, null); } }
+      if (this.anwohner && this.anwohner.length) for (const A of [...this.anwohner]) { if (t < A.due) continue; this.anwohner.splice(this.anwohner.indexOf(A), 1); const T = this.taten.get(A.key); if (T && !T.gemeldet && !T.geschwiegen) { this.z.anwohner = (this.z.anwohner || 0) + 1; this.meldung(T, 'anwohner', false, null); } }
       // Laden meldet vom Ladentelefon
       for (const L of [...this.laden]) { if (t < L.due) continue; if (Math.hypot(sp.x - L.x, sp.y - L.y) <= R.laden_nah_m) { L.due = t + R.laden_wieder_s; continue; } this.laden.splice(this.laden.indexOf(L), 1); const T = this.taten.get(L.key); if (T) { this.z.laden++; this.meldung(T, 'laden', true, null); } }
       // Melder
       const da = new Set(F.leute);
       for (const M of [...this.melder.values()]) {
         // eingeschüchtert oder bestochen (NPC II): bricht ab, auch während des Anrufs und außer Sicht
-        if (this.schweigt(M.m || { nr: M.nr })) { M.zustand = 'abgebrochen'; this.ende_melder(M, 'abgebrochen'); continue; }
+        if (this.schweigt(M.m || { nr: M.nr })) { for (const k of M.taten) { const T = this.taten.get(k); if (T) T.geschwiegen = true; } /* MH-H S (WH99) */ M.zustand = 'abgebrochen'; this.ende_melder(M, 'abgebrochen'); continue; }
         if (M.m && !da.has(M.m) && (M.zustand === 'geht' || M.zustand === 'an' || M.zustand === 'wartet')) {
           // durch eine Tür (offener Laden mit Telefon oder die Wache): ruft von drinnen an; sonst aus der Blase: Rest als Zahl
           const K = F.K[M.m.e], drin = K[2] === 'tuer' && M.m.s >= K[3] - 1e-6 && F.ziel(M.m) === K[0]; M.zustand = 'fern'; this.z.fern++;
