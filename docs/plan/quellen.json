@@ -888,14 +888,14 @@
    ],
    "hinweis": "STRANG-MH: angelegt 09.12.2026 (Lauf M, Paket M1 Aktionsschicht).",
    "stand": {
-    "docs/plan/mechaniken-plan.md": "049d14dd5cd5",
+    "docs/plan/mechaniken-plan.md": "dc0d5477cb37",
     "docs/plan/geplant-nicht-im-plan.md": "1f8d68055cbe",
     "docs/plan/gamedesign-1125.md": "0aa495b72bbc",
     "docs/plan/ausbau-1127.md": "12a440fab722",
     "docs/plan/strang-lauf.md": "98fa8de11103",
     "docs/plan/pruefer-vorlage.md": "f491d0581eee"
    },
-   "abgeglichen": "2026-12-09"
+   "abgeglichen": "2026-12-10"
   },
   "autobild": {
    "doc": "docs/plan/bauzettel-autobild-mh.md",

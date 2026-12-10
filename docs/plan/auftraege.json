@@ -42770,6 +42770,36 @@
      "status": "offen"
     }
    ]
+  },
+  {
+   "id": "2026-12-10-0319-m1b",
+   "zeit": "2026-12-10 03:19",
+   "eingetragen": "2026-12-10 03:2x",
+   "wortlaut": "Geplanter Lauf Strang M (strang-lauf.md 6b), nächstes Paket laut mechaniken-plan.md (Wünsche 10.12., 01:52): M1b – Aktionsmenü aufräumen. Wunsch: „Das Aktionsmenü ist noch super unübersichtlich und man checkt garnicht was man machen kann. Es sollten nur die Dinge angezeigt werden die möglich bzw. machbar sind usw.“",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "aktionen",
+   "deutung": "Die Aktionsschicht bietet nur noch Handlungen an, deren Bedingung jetzt erfüllt ist (Ort, Ziel, Geld, Uhrzeit/offen, Gegenstand, laufender Zustand des Kerns). Die Bedingung fragt den Kern (Zustand oder Prüffunktion des Kerns), keine zweite Regel. Menü L und Hinweis [E] zeigen nur Machbares, kurz und gruppiert.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst (Node, echte Welt): an mehreren Stellen (Laden, Person, Automat, Tür/Wohnung, leere Straße, im Auto) erscheinen nur Handlungen, die der Kern beim Ausführen annimmt; Ausgangswert vor dem Bau rot",
+     "status": "offen"
+    },
+    {
+     "nr": 2,
+     "text": "Gegenproben: eine nicht erfüllte Bedingung im Angebot (Kern absichtlich verfälscht) macht die Prüfung rot",
+     "status": "offen"
+    },
+    {
+     "nr": 3,
+     "text": "Hauptfassung neu, Ladetest ok, Welttest Menü L nur Machbares, Sprungpunkt in Neu zum Testen",
+     "status": "offen"
+    }
+   ]
   }
  ]
 }
