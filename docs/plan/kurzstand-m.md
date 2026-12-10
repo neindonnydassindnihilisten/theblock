@@ -19,7 +19,8 @@
 
 ## Befunde für den Projektinhaber (nicht von M1b, nicht behoben – Okay nötig)
 1. **Geldautomat-Sprungpunkte daneben:** „Test: Aktion – Geldautomat“ und „– Betrag am Geldautomaten“ liegen 4,9 m vom Automaten GA-L376, Reichweite `geld.js` `nah: 3`. Ursache: H1d (09.12., 12:59, `dinge_lage.py`) legte die Automaten neben die Tür; `welt3.py` (Blöcke MH-M M1c, Zeile 2184, und U1b, Zeile 2218) setzt den Sprungpunkt auf `tuer`. Vorschlag: Sprungpunkt auf `x/y` des Automaten (aus `D.k3g.automaten`). Okay?
-2. **Meldung nach E leer** (AW4: „Taxi rufen“ an der Telefonzelle ok, aber keine Meldung in `#azMeld`): auch auf F2 so; am 09.12., 10:08 kam sie noch. Ursache nicht geprüft.
+2. **Meldung nach E zu kurz** (AW4): gemessen 10.12., 05:4x auf 1aa733d0367d (`/tmp`-Probe, nichts geändert): E an der Telefonzelle → „Taxi rufen (Telefonzelle): ok“ steht in `#azMeld`, ist aber nach 0,4–0,5 s weg, **während E noch gehalten wird**, und die Meldungsliste der Anzeige ist dann leer (gewollt: 3 s, `aktionen_schicht.js` `S.melde(t, 3)`). Direkt über `__aktionen().tue('taxi_rufen')` bleibt sie stehen. Ursache bis zur Codezeile **noch nicht gefunden**: `anzeige.js` löscht nur über `bis` (Echtzeit `performance.now`), `setze_zustand` ruft niemand – nächster Verdacht: eine Schicht, die auf gehaltenes E reagiert und die Anzeige neu anlegt.
+   - Zu Befund 1: Die Koordination bat 10.12., 05:30, beide Sprungpunkte innerhalb von 3 m an den Automaten zu setzen. Das ist eine Codeänderung (`welt3.py`) – nach Regel 3 braucht sie das Okay des Projektinhabers selbst; die Bitte der Koordination ersetzt es nicht. Nicht gebaut, Vorschlag steht.
 
 ## Fragen an den Projektinhaber
 - Passt „nur Machbares“ so, oder sollen abgelehnte Handlungen grau mit Grund dastehen (z. B. „Betrieb kaufen – [zu wenig Geld]“)? Gebaut ist: ganz weg (Wunsch-Wortlaut).
