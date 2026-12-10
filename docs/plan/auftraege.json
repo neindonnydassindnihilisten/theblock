@@ -44088,6 +44088,80 @@
     "f5": "Bild aus Sicht der Figur erst mit der Probe an 4–6 Häusern (nächster Lauf); heute nur die Teile selbst (Stilprüfung).",
     "f6": "Kleinster Schritt: Teile + teile.json in eigenen Dateien. Nicht angefasst: Spieldatei, Hauptfassung, Erzeuger, Schichten, Karte, welt3.py."
    }
+  },
+  {
+   "id": "2026-12-10-0949-hf1-probe",
+   "zeit": "2026-12-10 09:49",
+   "eingetragen": "2026-12-10 09:51",
+   "wortlaut": "Geplanter Lauf Strang H (strang-lauf.md 6b): HF1 Fassadensystem, nächster Schritt nach Kurzstand H Lauf 26 – Probe an 4–6 Häusern in eigener Datei (MH_HF=1), Teile statt alter Ladenbilder, Bildrunde vorher/nachher, zweiter Prüfer; Vermerk „Stil nicht abgenommen“ (Frage 24). Ab 10:00 nichts in die Spieldatei.",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "haeuser-innen",
+   "deutung": "Neuer Schalter MH_HFP=1 (nur mit MH_HF=1): Schicht H1b zeichnet an den Ladenzonen der Probeläden die geschnittenen Teile (hf_*.webp) statt des alten Rahmens – Schaufenster in drei Streifen (Ränder fest, Glas gezogen), Ladentür mit Pfeilern und Band aus dem Schaufensterbild. Hauptfassung und Mittagsfassung unverändert (baut ohne MH_HFP).",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst: Welttest misst an den Probeläden, dass jedes Zonenfeld ein neues Teil trägt und das gezeichnete Glas auf dem Loch liegt; Ausgangswert ohne MH_HFP rot",
+     "status": "offen",
+     "pruefung": []
+    },
+    {
+     "nr": 2,
+     "text": "Probe dist/probe-h.html mit MH_HF=1 MH_HFP=1, Ladetest grün",
+     "status": "offen",
+     "pruefung": []
+    },
+    {
+     "nr": 3,
+     "text": "Bildrunde aus Sicht der Figur vorher/nachher an den Probeläden",
+     "status": "offen",
+     "pruefung": []
+    },
+    {
+     "nr": 4,
+     "text": "Hauptfassung unverändert (baut ohne MH_HFP)",
+     "status": "offen",
+     "pruefung": []
+    }
+   ],
+   "gelesen": {
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "Fenster sind echte Öffnungen an den Achsen des Rasters (gleiche Lage außen wie innen); Wände sind Körper, die Deckung geben",
+     "regel": "Loch, Durchgang und Bild aus einer Quelle (Tabelle → Planer); Erzeuger muss folgen (HF1b)."
+    },
+    "docs/plan/strang-lauf.md": {
+     "zitat": "Große Umbauten** (z. B. Fassaden, Überholung Punkt 7) laufen nebenher in eigenen Dateien und kommen **erst nach Okay des Projektinhabers** in die Spieldatei",
+     "regel": "HF1a nur in eigenen Dateien; Spieldatei und Hauptfassung unverändert."
+    },
+    "docs/plan/bauzettel-innen-ab.md": {
+     "zitat": "Im Spiel gibt es keine Innenräume. Läden, Wohnungen, Betriebe sind Punkte mit Tür.",
+     "regel": "Ausgangslage vor H1; heute baut innen_gen.js die Räume aus den Achsen – darum muss der Erzeuger der Ladenzone folgen (HF4, nächster Schritt)."
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "| Gründerzeit | Mitte, Meile, Kanalviertel | 4 bis 6 | Erker, Eckturm, Mansarde, Durchfahrt, Balkone | Putz in Sand, Grau, verblasstem Rot und Grün; Stuck |",
+     "regel": "Typ A = Gründerzeit; Putz und Klinker gemischt (Antwort 03:22)."
+    },
+    "docs/plan/bauzettel-raster.md": {
+     "zitat": "Die Front wird in **Achsen** geteilt: Anzahl = Frontbreite ÷ 3 m, gerundet, mindestens 1; weniger, wenn eine Achse sonst unter 2,4 m fiele.",
+     "regel": "Achsen bleiben, wie das Raster sie legt (2,5–3,6 m); der Planer wählt nur, welche Achsen zur Ladenzone gehören und welche Teile darauf kommen."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "Zweiter Prüfer lief; 21 Befunde behoben, widerlegt oder als Frage."
+    }
+   },
+   "gelesen_hinweis": "Zitate aus Lauf H 25/26 übernommen; in diesem Lauf neu gelesen: strang-lauf.md ganz, bauzettel-fassade-mh.md ganz, lehren-h.md LH42–LH50, haus_innen_schicht.js Abschnitt H1b, fassade_plan.js, art/spiel/fassade/HERKUNFT.md und teile.json.",
+   "vorab": {
+    "f1": "Daten: Plan des Planers (fronten je Laden: haus, wand, achsen, teile mit key hf_schau_42[_el][_er]/hf_tuer_42, loch u0/u1/y0/y1 in m längs der Wand), Felder des Fassadenpuffers (F.orig, Ecken 0/1/5, Lage in m), Teile hf_*.webp 100 px/m mit gemessenem Glas aus teile.json (Schaufenster 2,97 × 4,2 m, Glas links/rechts 0,31 bzw. 0,56 an Ecken, unten 0,5, oben 3,1; Ladentür 1,6 × 3,1 m, Glas 1,01 breit, 0–2,2 m, Versatz 5 mm).",
+    "f2": "Annahmen: (a) jedes Zonenfeld ist das EG-Feld einer Achse in voller EG-Höhe – im Welttest je Feld gemessen; (b) Achsbreiten 2,5–3,6 m ≠ 2,97 m des Bildes: Ränder fest, Glas gezogen (wie der Schnitt), so liegt das gezeichnete Glas auf dem Loch; (c) Alpha 0 im Glas der webp – geprüft (Mittelpunkt Alpha 0); (d) P_TEX verwirft Alpha < 0,42 – Motor Zeile 104 gelesen.",
+    "f3": "Ursache LH44/LH48: Loch und Bild aus einer Quelle (Planer); die Probe zeichnet die Teile an den Planer-Löchern, nicht an eigenen Maßen.",
+    "f4": "Welttest test/k3-fassade-probe.cjs (vor dem Bau): je Probeladen Zonenfelder mit neuem Teil und Abstand gezeichnetes Glas ↔ Loch ≤ 2 cm; Ausgangswert ohne MH_HFP rot.",
+    "f5": "Bildrunde aus Sicht der Figur (Schulter) vor jedem Probeladen, Hauptfassung (vorher) gegen Probe (nachher), Blatt in art/karte3/fassade/.",
+    "f6": "Kleinster Schritt: Probe in eigener Datei hinter MH_HFP=1. Nicht angefasst: Hauptfassung, Mittagsfassung, Erzeuger, Planer, Karte, Motor, fahren.js."
+   }
   }
  ]
 }

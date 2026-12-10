@@ -106,13 +106,62 @@ precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}out vec4 o;void
     return [cl(sc - hb), cl(sc + hb), cl((o.y0 - a[1]) / H), cl((o.y1 - a[1]) / H)]; }
   function baueRahmen(A, st) { A.stuecke = []; const G = [];
     for (const key in st) { const V = [];
-      for (const F of st[key]) { const [s0, s1, t0, t1] = lochST(F), S = [0, s0, s1, 1], T = [0, t0, t1, 1], c = [F.orig[5], F.orig[6], F.orig[7]];
+      for (const F of st[key]) { if (F.o.art === 'fenster' && F.hfp) G.push(F); if (F.hfp) continue;   /* MH-H HFP: Probe-Feld bekommt das neue Teil statt des alten Rahmens */ const [s0, s1, t0, t1] = lochST(F), S = [0, s0, s1, 1], T = [0, t0, t1, 1], c = [F.orig[5], F.orig[6], F.orig[7]];
         for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { if (i === 1 && j === 1) continue; if (S[i + 1] - S[i] < 1e-4 || T[j + 1] - T[j] < 1e-4) continue;
           const p = [bil(F, S[i], T[j]), bil(F, S[i + 1], T[j]), bil(F, S[i + 1], T[j + 1]), bil(F, S[i], T[j + 1])];
           for (const k of [0, 1, 2, 0, 2, 3]) V.push(p[k][0], p[k][1], p[k][2], p[k][3], p[k][4], c[0], c[1], c[2]); }
         if (F.o.art === 'fenster') G.push(F); }
       if (V.length) A.stuecke.push({ key, buf: puffer(new Float32Array(V)) }); }
-    A.glasF = G; baueGlas(A); }
+    A.glasF = G; baueGlas(A); if (HFP) HFP.baue(A); }
+  // ---------- MH-H HFP Anfang (Strang H, Lauf H 27, Auftrag 2026-12-10-0949-hf1-probe, Bauzettel bauzettel-fassade-mh.md Abschnitt „Lauf H 27“): Probe EG-Bausatz ----------
+  // Nur mit MH_HF=1 und MH_HFP=1 (window.__hfTeile). An den Ladenzonen der Probeläden (?hfprobe=alle: jede Zone, ?hfprobe=0: keine – Gegenprobe) zeichnet die Schicht die
+  // geschnittenen Teile (art/spiel/fassade/hf_*.webp, teile.json) statt des alten Rahmens: Schaufenster in drei Streifen (Ränder fest, Glas gezogen – wie der Schnitt), Ladentür
+  // mittig auf ihrem Loch, daneben und darüber Pfeiler und Band aus dem Schaufensterbild. Bildlinks = links aus Sicht der Straße (Ecke: Variante nach der Seite des ganzen Pfeilers).
+  // Material (WH111, kippbar): Haus-Nummer gerade Putz, ungerade Klinker. Stil nicht abgenommen (Frage 24).
+  const HFP = (() => { const T = window.__hfTeile; if (!T || !S.fassadeTab || !window.K3 || !K3.FassadePlan || !FEN) return null;
+    const q = (() => { try { return new URLSearchParams(location.search).get('hfprobe'); } catch (e) { return null; } })(); if (q === '0') return null;
+    const MUT = (() => { try { return new URLSearchParams(location.search).get('hfmut'); } catch (e) { return null; } })();   /* Gegenproben am Prüfling (LH50): glas10 = Glasstreifen 10 cm verschoben, tuerbreit = Tür 15 % breiter */
+    const PROBE = q === 'alle' ? null : new Set(window.__hfProbe || []), PL = K3.FassadePlan.plane(S, S.fassadeTab, S.ladenArt || {}), M = {}, ST = { zonen: 0, felder: 0, teile: 0, ohneFeld: 0, ohneBild: 0, geladen: 0, n: 0 };
+    for (const f of PL.fronten) { if (PROBE && !PROBE.has(f.laden)) continue; const h = SI[f.haus]; if (!h) continue; const W = h.waende.find(w => w.i === f.wand); if (!W) continue; ST.zonen++;
+      for (const t of f.teile) { const a = W.achsen[t.achse]; M[f.haus + '|' + a.c[0].toFixed(2) + '|' + a.c[1].toFixed(2)] = { t, f, a, kl: f.haus % 2 === 1 }; } }
+    const TX = {}; let bereit = false;
+    Promise.all(Object.entries(T).map(([k, e]) => new Promise(ok => { const im = new Image(); im.onload = () => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      TX[k] = t; ST.geladen++; ok(); }; im.onerror = () => ok(); im.src = e.url; }))).then(() => { bereit = true; for (const A of AKTIV.values()) neu(A); });
+    function neu(A) { try { fensterZurueck(A); for (const S2 of A.stuecke || []) { gl.deleteBuffer(S2.buf.b); gl.deleteVertexArray(S2.buf.vao); } A.stuecke = null; markiere(A); if (!FEN_AUS) fensterAn(A); } catch (e) { console.error('hfprobe neu', e); } }
+    function markiere(A) { if (!bereit) return; for (const F of A.fo || []) { if (!F.o || F.j !== 0 || !F.o.ac) continue; const m = M[A.nr + '|' + F.o.ac[0].toFixed(2) + '|' + F.o.ac[1].toFixed(2)]; if (m) F.hfp = m; } }
+    // Wand in u (wie fassade_plan.js: ab P[W.i] Richtung P[W.i+1]); u → Feld-Parameter s über die Feldecken
+    function baue(A) { if (A.hfB) for (const B of A.hfB) { gl.deleteBuffer(B.buf.b); gl.deleteVertexArray(B.buf.vao); } A.hfB = []; A.hfMess = []; const V = {};
+      for (const F of A.fo || []) { if (!F.hfp) continue; const { t, a, kl } = F.hfp, s = A.s, P = s.p, i = F.hfp.f.wand, P0 = P[i], P1 = P[(i + 1) % P.length], L = Math.hypot(P1[0] - P0[0], P1[1] - P0[1]) || 1, d = [(P1[0] - P0[0]) / L, (P1[1] - P0[1]) / L];
+        const w = wand(s.nr, i), rechts = [w.n[1], -w.n[0]], flip = d[0] * rechts[0] + d[1] * rechts[1] < 0;   /* Blick von der Straße auf die Wand: -n; rechts = (n_z, -n_x) */
+        const ea = ecke(F.orig, 0), eb = ecke(F.orig, 1), ed = ecke(F.orig, 5), uV = p => (p[0] - P0[0]) * d[0] + (p[2] - P0[1]) * d[1], ua = uV(ea), ub = uV(eb), ulo = Math.min(ua, ub), uhi = Math.max(ua, ub), ya = ea[1], yd = ed[1];
+        if (uhi - ulo < 0.5 || yd - ya < 0.5) { ST.ohneFeld++; continue; } ST.felder++;
+        const xV = u => flip ? uhi - u : u - ulo, uX = x => flip ? uhi - x : ulo + x, Wf = uhi - ulo, eg = s.eg, c = [F.orig[5], F.orig[6], F.orig[7]];
+        const sv = u => (u - ua) / (ub - ua), tv = y => (y - ya) / (yd - ya), punkt = (u, y) => bil(F, sv(u), tv(y));
+        // Rechteck in Sicht-x [x0,x1] und Weltmaß y [y0,y1] über dem Fuß, Bildausschnitt [b0,b1] in m vom linken Bildrand, v aus y über die Bildhöhe H
+        const rechteck = (key, x0, x1, y0, y1, b0, b1, BW, BH, v0y) => { y0 = Math.max(y0, ya - s.z); y1 = Math.min(y1, yd - s.z); if (x1 - x0 < 1e-3 || y1 - y0 < 1e-3) return; const arr = V[key] || (V[key] = []);
+          const ec = [[x0, y0, b0], [x1, y0, b1], [x1, y1, b1], [x0, y1, b0]].map(([x, y, b]) => { const p = punkt(uX(x), s.z + y); return [p[0], p[1], p[2], b / BW, 1 - (y - v0y) / BH]; });
+          for (const k of [0, 1, 2, 0, 2, 3]) arr.push(ec[k][0], ec[k][1], ec[k][2], ec[k][3], ec[k][4], c[0], c[1], c[2]); };
+        const k = t.key.split('_')[2], uLo = Math.min(t.loch.u0, t.loch.u1), uHi = Math.max(t.loch.u0, t.loch.u1), lx0 = Math.min(xV(uLo), xV(uHi)), lx1 = Math.max(xV(uLo), xV(uHi));
+        const eL = /_el/.test(t.key), eR = /_er/.test(t.key), sL = flip ? eR : eL, sR = flip ? eL : eR, mat = kl ? '_klinker' : '';
+        const sk = 'hf_schau_' + k + (sL ? '_el' : '') + (sR ? '_er' : '') + mat, SB = T[sk]; if (!SB) { ST.ohneBild++; continue; }
+        const BW = SB.groesse_m[0], BH = SB.groesse_m[1], gl0 = SB.glas_m.links, gr0 = SB.glas_m.rechts;
+        if (t.art === 'schau') { rechteck(sk, 0, lx0, 0, eg, 0, gl0, BW, BH, 0); rechteck(sk, lx0 + (MUT === 'glas10' ? 0.1 : 0), lx1 + (MUT === 'glas10' ? 0.1 : 0), 0, eg, gl0, BW - gr0, BW, BH, 0); rechteck(sk, lx1 + (MUT === 'glas10' ? 0.1 : 0), Wf, 0, eg, BW - gr0, BW, BW, BH, 0);
+          A.hfMess.push({ art: 'schau', key: sk, feld: [ulo, uhi], wf: Wf, flip }); ST.teile++; }
+        else if (t.art === 'tuer') { const tk = 'hf_tuer_' + k, TB = T[tk]; if (!TB) { ST.ohneBild++; continue; } const TW = TB.groesse_m[0] * (MUT === 'tuerbreit' ? 1.15 : 1), TH = TB.groesse_m[1], vs = (TB.mitte_versatz_m || 0) * (flip ? -1 : 1), xc = (lx0 + lx1) / 2 - vs, t0 = xc - TW / 2, t1 = xc + TW / 2;
+          rechteck(tk, t0, t1, 0, TH, 0, TW, TW, TH, 0);   // Tür mit Oberlicht, Bild bis TH
+          rechteck(sk, 0, t0, 0, TH, 0, gl0, BW, BH, 0); rechteck(sk, t1, Wf, 0, TH, BW - gr0, BW, BW, BH, 0); rechteck(sk, 0, Wf, TH, eg, 0, BW, BW, BH, 0);   // Pfeiler links/rechts, Band darüber
+          A.hfMess.push({ art: 'tuer', key: tk, feld: [ulo, uhi], wf: Wf, flip }); ST.teile++; } }
+      for (const key in V) A.hfB.push({ key, buf: puffer(new Float32Array(V[key])) }); }
+    function zeichne(setz) { if (FEN_AUS || !bereit) return 0; let n = 0; setz(P_TEX); gl.uniform1i(gl.getUniformLocation(P_TEX, 'T'), 0); gl.activeTexture(gl.TEXTURE0);
+      for (const A of AKTIV.values()) for (const B of A.hfB || []) { if (!TX[B.key]) continue; gl.bindTexture(gl.TEXTURE_2D, TX[B.key]); gl.bindVertexArray(B.buf.vao); gl.drawArrays(gl.TRIANGLES, 0, B.buf.n); n++; }
+      ST.n = n; return n; }
+    function weg(A) { for (const B of A.hfB || []) { gl.deleteBuffer(B.buf.b); gl.deleteVertexArray(B.buf.vao); } A.hfB = null; }
+    return { markiere, baue, zeichne, weg, stat: () => Object.assign({ bereit, probe: PROBE ? [...PROBE] : 'alle' }, ST),
+      haus: nr => { const A = AKTIV.get(nr); return A ? { felder: (A.fo || []).filter(F => F.hfp).length, aus: (A.fo || []).filter(F => F.hfp && F.aus).length, alteRahmen: (A.stuecke || []).length, mess: A.hfMess || [], puffer: (A.hfB || []).map(B => { const a = new Float32Array(B.buf.n * 8); gl.bindBuffer(gl.ARRAY_BUFFER, B.buf.b); gl.getBufferSubData(gl.ARRAY_BUFFER, 0, a); return { key: B.key, v: Array.from(a) }; }),
+        loecher: (A.fo || []).filter(F => F.hfp).map(F => ({ art: F.o.art, c: F.o.c, b: F.o.b, y0: F.o.y0, y1: F.o.y1, n: F.w.n, d: F.w.d, aus: !!F.aus })) } : null; },
+      zonen: () => PL.fronten.filter(f => !PROBE || PROBE.has(f.laden)).map(f => ({ laden: f.laden, haus: f.haus, wand: f.wand, achsen: f.achsen.length, teile: f.teile.map(t => t.key) })) }; })();
+  // ---------- MH-H HFP Ende ----------
   function baueGlas(A) { if (A.glasB) { gl.deleteBuffer(A.glasB.b); gl.deleteVertexArray(A.glasB.vao); A.glasB = null; } const V = [], c = [.5, .58, .62];
     for (const F of A.glasF || []) { if (!F.glas) continue; const o = F.o, w = F.w, e = 0.06, bx = o.c[0] - w.n[0] * e, bz = o.c[1] - w.n[1] * e, h = o.b / 2;
       const p = [[bx - w.d[0] * h, o.y0, bz - w.d[1] * h], [bx + w.d[0] * h, o.y0, bz + w.d[1] * h], [bx + w.d[0] * h, o.y1, bz + w.d[1] * h], [bx - w.d[0] * h, o.y1, bz - w.d[1] * h]];
@@ -135,12 +184,13 @@ precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}out vec4 o;void
   const AKTIV = new Map(), Z = { n: 0, summe: 0, max: 0, jeBildMax: 0, maxNr: null, mittel: 0, ohneKG: 0 }; let bildNr = 0, liste = [], zuletzt = -999, LP = [1e9, 1e9];
   function erzeuge(nr) { const t0 = performance.now(), g = gen.haus(nr), s = SI[nr], A = { nr, s, g, kg: kgEintrag(s), buf: null }; if (!A.kg) Z.ohneKG++;
     try { A.fo = fensterListe(A); } catch (e) { A.fo = []; console.error('hausfenster liste', e); }
+    if (HFP) try { HFP.markiere(A); } catch (e) { console.error('hfprobe markiere', e); }   // MH-H HFP
     try { baue(A); } catch (e) { A.buf = { n: 0 }; console.error('hausinnen baue', e); }
     try { if (!FEN_AUS) fensterAn(A); } catch (e) { console.error('hausfenster an', e); } const dt = performance.now() - t0;   /* Zeit mit Bild-Puffer (Befund 24) */
     Z.n++; Z.summe += dt; Z.mittel = +(Z.summe / Z.n).toFixed(2); if (dt > Z.max) { Z.max = +dt.toFixed(1); Z.maxNr = nr; }
     AKTIV.set(nr, A); }
   function vergiss(nr) { const A = AKTIV.get(nr); if (!A) return; if (A.buf) { gl.deleteBuffer(A.buf.b); gl.deleteVertexArray(A.buf.vao); }
-    try { fensterZurueck(A); } catch (e) { console.error('hausfenster zurück', e); } for (const S2 of A.stuecke || []) { gl.deleteBuffer(S2.buf.b); gl.deleteVertexArray(S2.buf.vao); } if (A.glasB) { gl.deleteBuffer(A.glasB.b); gl.deleteVertexArray(A.glasB.vao); } AKTIV.delete(nr); gen.vergiss(nr); }
+    try { fensterZurueck(A); } catch (e) { console.error('hausfenster zurück', e); } for (const S2 of A.stuecke || []) { gl.deleteBuffer(S2.buf.b); gl.deleteVertexArray(S2.buf.vao); } if (A.glasB) { gl.deleteBuffer(A.glasB.b); gl.deleteVertexArray(A.glasB.vao); } if (HFP) HFP.weg(A); /* MH-H HFP */ AKTIV.delete(nr); gen.vergiss(nr); }
   const bbAbst = (s, x, z) => Math.hypot(Math.max(s.bb[0] - x, 0, x - s.bb[2]), Math.max(s.bb[1] - z, 0, z - s.bb[3]));
   function pflege() { bildNr++; const x = sp.x, z = sp.z; let n = 0;
     for (const nr of [...AKTIV.keys()]) if (bbAbst(SI[nr], x, z) > R_AB) vergiss(nr);
@@ -217,7 +267,7 @@ precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}out vec4 o;void
     if (FEN && kam.modus === 0 && !FEN_AUS) { for (const A of AKTIV.values()) fensterZurueck(A); FEN_AUS = OBEN_ZU = true; }
     else if (FEN && kam.modus !== 0 && OBEN_ZU) { OBEN_ZU = false; FEN_AUS = false; for (const A of AKTIV.values()) fensterAn(A); }
     if (kam.modus === 0) { BILD = { dreiecke: 0, haeuser: 0, je }; return 0; }
-    const rr = zeichneRahmen(setz);   /* H1b: der Rahmen um jede Öffnung muss gezeichnet werden, sobald das Feld ausgeblendet ist */
+    const rr = zeichneRahmen(setz) + (HFP ? HFP.zeichne(setz) : 0);   /* MH-H HFP: neue Teile an den Probeläden */   /* H1b: der Rahmen um jede Öffnung muss gezeichnet werden, sobald das Feld ausgeblendet ist */
     setz(P_FARBE); if (kr) kr(P_FARBE); if (!ORT_KARO) ORT_KARO = gl.getUniformLocation(P_FARBE, 'karo'); gl.uniform1f(ORT_KARO, 0);
     for (const A of AKTIV.values()) { if (!A.buf) baue(A); if (!A.buf.n) continue; gl.bindVertexArray(A.buf.vao); gl.drawArrays(gl.TRIANGLES, 0, A.buf.n); n += A.buf.n / 3; je[A.nr] = A.buf.n / 3; hz++; }
     const gg = zeichneGlas(setz); BILD = { dreiecke: n, haeuser: hz, je }; return hz + rr + gg; };
@@ -245,6 +295,6 @@ precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}out vec4 o;void
     aus: () => { if (FEN_AUS) return; for (const A of AKTIV.values()) fensterZurueck(A); FEN_AUS = true; },
     an: () => { if (!FEN_AUS) return; FEN_AUS = false; for (const A of AKTIV.values()) fensterAn(A); } }; }
   API = ({ an: true, modus: MODUS, gen, soll: nr => SI[nr] || null, erzeugt: nr => AKTIV.has(nr), aktiv: () => [...AKTIV.keys()], zeit: Z, wand, innenPunkt,
-    drin: (nr, x, z) => !!SI[nr] && imPolyH(x, z, SI[nr].p), fenster: FEN ? fensterAPI() : null, randAbst: (nr, x, z) => randAbst(SI[nr].p, x, z), bild: () => BILD, strahl, umkreis: [R_AN, R_AB], kamera: () => ({ auge: AUGE, k: KAMK }), hausDerFigur: () => { const H = hausDerFigur(); return H ? H.nr : null; }, moebel: nr => { const A = AKTIV.get(nr); return A ? A.moebelDreiecke || 0 : null; } });
+    drin: (nr, x, z) => !!SI[nr] && imPolyH(x, z, SI[nr].p), fenster: FEN ? fensterAPI() : null, randAbst: (nr, x, z) => randAbst(SI[nr].p, x, z), bild: () => BILD, strahl, umkreis: [R_AN, R_AB], kamera: () => ({ auge: AUGE, k: KAMK }), hausDerFigur: () => { const H = hausDerFigur(); return H ? H.nr : null; }, hfprobe: HFP ? { stat: HFP.stat, haus: HFP.haus, zonen: HFP.zonen } : null, moebel: nr => { const A = AKTIV.get(nr); return A ? A.moebelDreiecke || 0 : null; } });
   }
 })();
