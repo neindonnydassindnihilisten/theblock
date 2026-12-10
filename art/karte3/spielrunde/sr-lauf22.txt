@@ -1,0 +1,10 @@
+Datei: /tmp/w22/probe-h.html 42.37 MB 
+SR1 Sprungpunkte: [[36,"Test: Spielrunde – Waffe, Leute, Polizei","Neu zum Testen"]]
+SR2 Hand: pistole
+SR3 Maus links (Pistole): {"ziel":true,"schuesse":1,"leben":75,"l0":100}
+SR3c Taste R: {"mag":7,"laedt":"pistole","mag2":12}
+SR3b Maus links (Faust): {"m":true,"ok":true,"hand":"faust","treffer":1}
+SR3b weg vom Gegner: 15
+SR4–SR7 Lauf: {"fahndung":37,"polizei":98,"handelt":103,"stufe":2,"punkte":6,"mind":8,"nachgelegt":1,"reaktionen":42,"fliehen":14,"pz":{"melder":5,"gemeldet":3,"abgebrochen":0,"aufgegeben":1,"fern":0,"laden":0,"gesehen_tat":1,"sichtungen":3,"fahndungen":1,"enden":0,"gemeldet_melder":2},"melden":5,"zeugen":26,"zugriffe":1,"polizei_schuesse":0,"tempo":30}
+SR8 Abschütteln: {"stufe0":2,"stufe":0,"echt_s":164}
+SPIELRUNDE-WELT: ALLES GRÜN

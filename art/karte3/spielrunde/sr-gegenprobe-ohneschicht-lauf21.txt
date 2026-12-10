@@ -1,0 +1,10 @@
+Datei: /tmp/w21/probe2.html 42.37 MB · Gegenprobe ohneschicht
+SR1 Sprungpunkte: [[36,"Test: Spielrunde – Waffe, Leute, Polizei","Neu zum Testen"]]
+SR2 Hand: pistole
+SR3 Maus links (Pistole): {"ziel":true,"schuesse":0,"leben":null,"l0":100}
+SR3c Taste R: {"mag":12,"laedt":null,"mag2":12}
+SR4–SR7 Lauf: {"leben":[100,false],"echt":252,"pause":null,"anw":"null","taten":"verdaechtiges_verhalten-,verdaechtiges_verhalten-,verdaechtiges_verhalten-,verdaechtiges_verhalten-,verdaechtiges_verhalten-","stufe":0,"punkte":0,"mind":443,"nachgelegt":0,"reaktionen":23,"fliehen":6,"pz":{"melder":0,"gemeldet":0,"abgebrochen":0,"aufgegeben":0,"fern":0,"laden":0,"gesehen_tat":0,"sichtungen":0,"fahndungen":0,"enden":0},"melden":0,"zeugen":2,"zugriffe":0,"polizei_schuesse":0,"tempo":30}
+SR8 Abschütteln: {"stufe0":0,"stufe":0,"echt_s":0}
+SR3b Maus links (Faust): {"m":true,"ok":true,"hand":"faust","treffer":0}
+SPIELRUNDE-WELT: FEHLER ["SR3 Maus links schießt nicht auf den Läufer: {\"ziel\":true,\"schuesse\":0,\"leben\":null,\"l0\":100}","SR3c R lädt nicht nach: {\"mag\":12,\"laedt\":null,\"mag2\":12}","SR5 Fahndung nicht in 120 s: undefined","SR6 Polizei nicht in 60 m binnen 240 s (nächste 443 m)","SR7 Polizei handelt nicht (Zugriff oder Schuss) binnen 240 s","SR8 nicht abgeschüttelt: {\"stufe0\":0,\"stufe\":0,\"echt_s\":0}","SR3b Maus links schlägt nicht: {\"m\":true,\"ok\":true,\"hand\":\"faust\",\"treffer\":0}"]
+rc=1
