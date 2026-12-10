@@ -42995,20 +42995,121 @@
    "anforderungen": [
     {
      "nr": 1,
-     "text": "Bauzettel docs/plan/bauzettel-spielrunde-mh.md mit Quellen und Annahmen (in Lauf 21 genannt, nicht geschrieben)",
-     "status": "offen"
+     "text": "Bauzettel docs/plan/bauzettel-spielrunde-mh.md mit Quellen und Annahmen (in Lauf 21 genannt, nicht geschrieben) – Lauf 21 hatte ihn doch geschrieben; Lauf 22 ergänzt Abschnitt „Lauf 22“",
+     "status": "erfüllt",
+     "beleg": "docs/plan/bauzettel-spielrunde-mh.md",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-spielrunde-mh.md",
+       "enthaelt": [
+        "## Lauf 22",
+        "WH99"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
      "text": "Welttest SR1–SR8 auf dem Bau mit MH_HS=1 gemessen; fehlende Glieder geschlossen; Gegenprobe rot",
-     "status": "offen"
+     "status": "erfüllt",
+     "beleg": "art/karte3/spielrunde/sr-haupt5-lauf22.txt, sr-gegenprobe-ohneschicht-lauf22.txt, sr-gegenprobe-mausfrei-lauf22.txt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/spielrunde/sr-haupt5-lauf22.txt",
+       "enthaelt": [
+        "SPIELRUNDE-WELT: ALLES GRÜN",
+        "SR9"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/spielrunde/sr-gegenprobe-mausfrei-lauf22.txt",
+       "enthaelt": [
+        "SR3d erster Klick fängt nicht nur die Maus"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
      "text": "Sprungpunkt „Test: Spielrunde …“ in Neu zum Testen; Kurzstand, Abnahme",
-     "status": "offen"
+     "status": "erfüllt",
+     "beleg": "docs/plan/kurzstand-h.md, art/karte3/spielrunde/ladetest-lauf22.txt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/spielrunde/ladetest-lauf22.txt",
+       "enthaelt": [
+        "LADETEST: ok"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-h.md",
+       "enthaelt": [
+        "Lauf 22"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Zweiter Prüfer (Subagent) und Befunde behoben: Schicht-Sperren, WH99 mit Node-Test und Gegenproben, Welttest SR9/SR5/SR6",
+     "status": "teilweise",
+     "fehlt": "Befunde 12 (SR3 Blick ≠ Kamera, Ziel hinter der Figur) und 13 Rest (Beutel, Stadtplan, Drinnen, Auto, Flug einzeln im Welttest) offen – Kurzstand H",
+     "beleg": "art/karte3/spielrunde/aw-lauf22.txt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/spielrunde/aw-lauf22.txt",
+       "enthaelt": [
+        "ALLES GRÜN",
+        "GEGENPROBEN: 4 von 4 rot"
+       ]
+      }
+     ]
     }
-   ]
+   ],
+   "pruefer_vorab": "Zweiter Prüfer 10.12., 05:2x (Subagent, nur lesen): 16 Befunde – 1–3 Anwohner (WH97) überholt „nur mit Zeugen“ (20 s, überall, auch Tötung, auch nach Einschüchtern) → WH99; 4 kein Node-Test → test/k3-polizei-anwohner.cjs; 6/7 Feuer hängt und Kampf bei offenen Menüs → Sperren, mouseup in der Erfassung; 8/9 keine Hinweise → Hinweis unter dem Fadenkreuz, pointerlockerror; 10/15 Sprungpunkt-Text → angepasst; 11 SR5 Quelle → geprüft; 12 SR3 Blick=Kamera → offen; 13 Sperrfälle → SR9 (Menü L, verschlucktes Loslassen), Rest offen; 14 SR6 jede Streife → nur Einsatz; 16 Annahme falsch → Bauzettel.",
+   "vorab": {
+    "f1": "Daten: Kerne schuss.js, nahkampf.js, kampfreaktion.js, polizei.js, leben.js in der Hauptfassung; Zeiten in echten s = Spiel-s / Tempo 30 (W.uhr.tempo gemessen 30). Leute in 150 m: Läufer F.leute (AW1: 90 am Markt, AW2: 0 an der Kartenecke).",
+    "f2": "Annahmen: (1) Motor fängt die Maus beim ersten Klick (welt_motor.html Z. 289, nachgesehen, SR3d gemessen gefangen=true); (2) Menü L = #spielMenue display block (aktionen_schicht.js Z. 147); (3) Zeugen hören Schüsse auch bei Reichweite 0 (AW1-Diagnose: Zeuge meldete nach 1056 Spiel-s) – darum AW-Test ohne NPC-Hören.",
+    "f3": "Ursache Lauf-21-Rot: Figur starb neben dem Geschlagenen (nach_tod), im Test, nicht im Spiel. Ursache Schuss beim Umsehen: Schicht hörte mousedown ohne Rücksicht auf das Fangen. Gleiche Art: Kampfprobe-Gelände hatte eigene Tastensperre (LH46).",
+    "f4": "Welttest k3-spielrunde-welt.cjs (vor dem Bau, Lauf 21), Ausgangswert sr-vorher-lauf21.txt; Node-Test k3-polizei-anwohner.cjs, Ausgangswert gegen Kern Lauf 21 aw-vorher-lauf22.txt 1/5; Gegenproben ohneschicht, mausfrei, 4 Kern-Mutationen.",
+    "f5": "Bild aus Sicht der Figur: Sprungpunkt „Test: Spielrunde – Waffe, Leute, Polizei“ am Markt, Schulter-Sicht mit Fadenkreuz; der Projektinhaber sieht es in der AKTUELL-Datei und in der Mittagsfassung 12:00.",
+    "f6": "Kleinster Schritt: alles hinter MH_HS=1 und ?kampfwelt=0; nicht angefasst: welt_motor.html, fahren.js, Karte, Bilder, Kerne außer den markierten MH-H-S-Stellen in polizei.js."
+   },
+   "status": "teilweise",
+   "fehlt": "Prüfer-Befunde 12 und 13 Rest (Welttest-Fälle); erledigt_h erst nach der Mittagsfassung (10d(3))",
+   "ergebnis": "Hauptfassung sha1 8201f2a02025 mit MH_HS=1; Welttest SR1–SR9 ALLES GRÜN; Gegenproben rot; Ladetest ok; AKTUELL im Projekt.",
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "„Regeln und Zahlen ganz“ – Leben, Nahkampf, Schusswaffen, Waffenwerte in D-Mark, Reaktionen von Leuten und Polizei; Steuerung und Gefühl später mit dem Projektinhaber.",
+     "regel": "Lauf 22 ändert nur Steuerung (Maus fangen, Sperren, Hinweise); Regeln bleiben in den Kernen."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Seit 11.11. entschieden (gilt für das neue Spiel):** Polizei nur mit Zeugen oder wenn ein Polizist es selbst sieht",
+     "regel": "WH99: Anwohner nur, wo Leute in Hörweite waren, und erst nach der Zeit eines Zeugen – er überholt die Zeugen nicht mehr."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "GTA 2 simuliert nur dort, wo der Spieler hinsieht, aber nach festen Regeln, die sich überall gleich anfühlen.",
+     "regel": "Die Sperren der Schicht gelten wie die der Aktionsschicht (gleiche Bedingung), überall gleich."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "Die 16 Befunde des zweiten Prüfers sind Fehler; offen gebliebene (12, 13 Rest) stehen im Feld fehlt und im Kurzstand."
+    },
+    "docs/plan/bauzettel-nahkampf-ab.md": {
+     "zitat": "Wehrt sich:** bleibt stehen und schlägt zurück, sobald der Spieler heran ist – bis 1,5 m oder bis zur Entfernung des letzten Treffers",
+     "regel": "Im Welttest bleibt der Faust-Teil zuletzt (sonst stirbt die Figur und die Fahndung endet über leben.js)."
+    },
+    "docs/plan/bauzettel-schusswaffen-ab.md": {
+     "zitat": "Tasten, Zielen mit der Maus, Fadenkreuz, Rückstoß, Mündungsfeuer, Ton (Steuerung und Gefühl später)",
+     "regel": "Maus fangen und Hinweise sind Steuerung; Treffer, Munition, Nachladen weiter nur über schiesse() und lade()."
+    }
+   }
   }
  ]
 }

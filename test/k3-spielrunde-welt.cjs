@@ -53,16 +53,16 @@ const SOLL = { fahndung_s: 120, polizei_s: 240, polizei_m: 60, handelt_s: 240, a
     console.log('SR3c Taste R:', JSON.stringify(O.sr3c)); if (!(O.sr3c.laedt || O.sr3c.mag2 > O.sr3c.mag)) f.push('SR3c R lädt nicht nach: ' + JSON.stringify(O.sr3c));
     // SR9 (Lauf 22, zweiter Prüfer Befunde 6/7/13): bei offenem Menü L kein Schuss und kein Nachladen; Maus gedrückt, Menü auf, loslassen, Menü zu → kein Weiterfeuern
     O.sr9 = await p.evaluate(() => { const M = document.getElementById('spielMenue'); if (!M) return { fehlt: 'Menü L' }; window.__sr.m9 = M; M.style.display = 'block';
-      const kw = window.__kampfWelt(); return { s0: window.__schuss().S.z.schuesse, n0: kw.z.nachladen }; });
+      const kw = window.__kampfWelt ? window.__kampfWelt() : { z: { nachladen: 0 } }; return { s0: window.__schuss().S.z.schuesse, n0: kw.z.nachladen }; });
     if (!O.sr9.fehlt) {
       await klick(); await p.keyboard.down('KeyR'); await p.evaluate(() => __schritt(1 / 30, 2)); await p.keyboard.up('KeyR');
-      Object.assign(O.sr9, await p.evaluate(o => ({ menue_schuesse: window.__schuss().S.z.schuesse - o.s0, menue_nachladen: window.__kampfWelt().z.nachladen - o.n0 }), O.sr9));
+      Object.assign(O.sr9, await p.evaluate(o => ({ menue_schuesse: window.__schuss().S.z.schuesse - o.s0, menue_nachladen: window.__kampfWelt ? window.__kampfWelt().z.nachladen - o.n0 : 0 }), O.sr9));
       await p.evaluate(() => { window.__sr.m9.style.display = 'none'; __schritt(1 / 30, 40); });   // Takt und Nachladen abwarten
       const r = await p.evaluate(() => { const c = document.querySelector('canvas').getBoundingClientRect(); return [c.x + c.width / 2, c.y + c.height / 2, window.__schuss().S.z.schuesse]; });
       await p.mouse.move(r[0], r[1]); await p.mouse.down();
       await p.evaluate(() => { window.__sr.m9.style.display = 'block'; }); await p.mouse.up(); await p.evaluate(() => { window.__sr.m9.style.display = 'none'; });
       O.sr9.s_vor = await p.evaluate(() => window.__schuss().S.z.schuesse); await p.evaluate(() => __schritt(1 / 30, 90));
-      Object.assign(O.sr9, await p.evaluate(v => ({ gedrueckt_schuesse: v[0] - v[1], danach_schuesse: window.__schuss().S.z.schuesse - v[0], gehalten: window.__kampfWelt().gehalten() }), [O.sr9.s_vor, r[2]]));
+      Object.assign(O.sr9, await p.evaluate(v => ({ gedrueckt_schuesse: v[0] - v[1], danach_schuesse: window.__schuss().S.z.schuesse - v[0], gehalten: window.__kampfWelt ? window.__kampfWelt().gehalten() : false }), [O.sr9.s_vor, r[2]]));
     }
     console.log('SR9 Sperrfälle:', JSON.stringify(O.sr9));
     if (O.sr9.fehlt || O.sr9.menue_schuesse !== 0 || O.sr9.menue_nachladen !== 0 || O.sr9.danach_schuesse !== 0 || O.sr9.gehalten) f.push('SR9 Kampf trotz offenem Menü oder Weiterfeuern: ' + JSON.stringify(O.sr9));

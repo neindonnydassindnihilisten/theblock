@@ -1,0 +1,14 @@
+=== Prüfung Polizei I (test/k3-polizei.cjs) ===
+  ✔ P1 Meldung nur mit Quelle – 5 Fälle (Raub ohne Zeugen an 3 Stellen und Uhrzeiten, Tag 0 dabei; Schutzgeld; Überfall ohne Läufer)
+  ✔ P2 Melder geht zur Meldestelle – 8 Melder, 7 an einer Zelle, 1 an der Wache; Weg im Mittel 74 m
+  ✔ P3 Verhindern und Aufhalten – 11 Fälle (schweigt unterwegs, am Telefon und außer Sicht; 10 / 14 / 16 / 2 × 10 Spielminuten aufgehalten, 4 m, am Telefon; flieht an der Zelle; gibt für heute auf; Laden bei 5 m und 9 m)
+  ✔ P4 Außerhalb der Blase – 5 Melder außerhalb der Blase (3 unterwegs, 1 von Anfang an, 1 auf einer Ecke)
+  ✗ P5 Punkte und Stufen – 8 Fälle (Überfall mit 3 Zeugen und Laden; 1/3/5/6/11/12 Punkte; Sperren und SEK mit Zeit, Ring, Straße; Ende Stufe 2 und 3; NPC II Opfer + Zeuge; Polizei sieht es; Sichtung nach Lücke): 0 Punkte → Stufe 0 statt 2; 2 Punkte → Stufe 1 statt 3; vier Überfälle: 2 Punkte, Stufe 1; Stufe 3: {"streife":1,"sperre":0,"sek":0}; SEK nie da; Stufe 3 endet nach 32.4 Spielminuten
+  ✔ P6 Streifen auf dem Spurnetz – 40 Einsätze (Tag 0 dabei, 3/9/14/20 Uhr), Eintreffzeit Median 22.8 Spielminuten (10 % 12.0, 90 % 37.9), 21452 Lagen auf der Fahrbahn geprüft
+     Eintreffzeiten (Spielminuten): 1 9 10 12 12 13 13 13 16 16 17 17 18 18 18 19 21 21 22 23 23 25 25 25 26 27 28 28 29 29 29 29 29 32 33 37 38 40 53 56
+  ✔ P7 Suche am letzten Ort – 12 Fahndungen bis zum Ende verfolgt (Spieler fern, letzter Ort fest, Umkreis wächst, Ende 20 Spielminuten nach der letzten Meldung bzw. der Ankunft der ersten Einheit)
+  ✔ P8 Sicht der Polizei – 31 Fälle (39/41 m am Tag, 23/25 m um 21 und 23 Uhr, 39 m um 20 Uhr, höchstens 16 Runden, andere Kleidung, Wand bei haltender und fahrender Einheit, Raub bei 25/33 m am Tag, 17/19 m nachts, hinter der Wand)
+  ✔ P9 Beschreibung – 6 Fälle (ohne Beschreibung, Kleidung gewechselt, gleich, gleiches Auto, anderes Auto, zu Fuß nach dem Auto)
+  ✗ P10 Gleichlauf und unberührt – Prüfsumme 2531567218 zweimal; Probelauf 1928996978 zweimal (1 Meldungen, Stufe 1); Läufer ohne Melder wie ohne Kern; fuss/leute/npc/npc2 wie 7382d66 (npc2.js wie 0ce007d); 160 Zellen: 160 Telefonzellen
+ERGEBNIS: 8 von 10 Prüfungen
+rc=1

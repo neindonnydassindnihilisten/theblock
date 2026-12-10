@@ -1,0 +1,12 @@
+Datei: /tmp/w22/haupt5.html 42.37 MB · Gegenprobe ohneschicht
+SR1 Sprungpunkte: [[36,"Test: Spielrunde – Waffe, Leute, Polizei","Neu zum Testen"]]
+SR2 Hand: pistole
+SR3d erster Klick in der Schulter-Sicht: {"modus":1,"z0":0,"schuesse":0,"gefangen":true,"fangen":null}
+SR3 Maus links (Pistole): {"ziel":true,"schuesse":0,"leben":null,"l0":100}
+SR3c Taste R: {"mag":12,"laedt":null,"mag2":12}
+SR9 Sperrfälle: {"s0":0,"n0":0,"menue_schuesse":0,"menue_nachladen":0,"s_vor":0,"gedrueckt_schuesse":0,"danach_schuesse":0,"gehalten":false}
+SR4–SR7 Lauf: {"leben":[100,false],"echt":252,"pause":null,"anw":"null","taten":"verdaechtiges_verhalten-,verdaechtiges_verhalten-,verdaechtiges_verhalten-,verdaechtiges_verhalten-,verdaechtiges_verhalten-","stufe":0,"punkte":0,"mind":null,"nachgelegt":0,"reaktionen":24,"fliehen":5,"pz":{"melder":1,"gemeldet":0,"abgebrochen":0,"aufgegeben":1,"fern":0,"laden":0,"gesehen_tat":0,"sichtungen":0,"fahndungen":0,"enden":0},"melden":1,"zeugen":2,"zugriffe":0,"polizei_schuesse":0,"tempo":30}
+SR8 Abschütteln: {"stufe0":0,"stufe":0,"echt_s":0}
+SR3b Maus links (Faust): {"m":true,"ok":true,"hand":"faust","treffer":0}
+SPIELRUNDE-WELT: FEHLER ["SR3d erster Klick fängt nicht nur die Maus: {\"modus\":1,\"z0\":0,\"schuesse\":0,\"gefangen\":true,\"fangen\":null}","SR3 Maus links schießt nicht auf den Läufer: {\"ziel\":true,\"schuesse\":0,\"leben\":null,\"l0\":100}","SR3c R lädt nicht nach: {\"mag\":12,\"laedt\":null,\"mag2\":12}","SR5 Fahndung nicht in 120 s: undefined","SR6 Polizei nicht in 60 m binnen 240 s (nächste Infinity m)","SR7 Polizei handelt nicht (Zugriff oder Schuss) binnen 240 s","SR8 nicht abgeschüttelt: {\"stufe0\":0,\"stufe\":0,\"echt_s\":0}","SR3b Maus links schlägt nicht: {\"m\":true,\"ok\":true,\"hand\":\"faust\",\"treffer\":0}"]
+rc=1

@@ -1,0 +1,12 @@
+Datei: /tmp/w22/haupt5.html 42.37 MB · Gegenprobe mausfrei
+SR1 Sprungpunkte: [[36,"Test: Spielrunde – Waffe, Leute, Polizei","Neu zum Testen"]]
+SR2 Hand: pistole
+SR3d erster Klick in der Schulter-Sicht: {"modus":1,"z0":0,"schuesse":1,"gefangen":true,"fangen":0}
+SR3 Maus links (Pistole): {"ziel":true,"schuesse":1,"leben":75,"l0":100}
+SR3c Taste R: {"mag":6,"laedt":"pistole","mag2":12}
+SR9 Sperrfälle: {"s0":6,"n0":1,"menue_schuesse":0,"menue_nachladen":0,"s_vor":7,"gedrueckt_schuesse":1,"danach_schuesse":0,"gehalten":false}
+SR4–SR7 Lauf: {"fahndung":1,"quellen":"zeuge","polizei":40,"handelt":43,"leben":[100,false],"echt":43,"pause":null,"anw":"[{\"key\":34,\"due\":53565}]","taten":"verdaechtiges_verhalten-,schuesse+,schuesse+","stufe":2,"punkte":6,"mind":12,"nachgelegt":1,"reaktionen":36,"fliehen":7,"pz":{"melder":5,"gemeldet":4,"abgebrochen":0,"aufgegeben":0,"fern":0,"laden":0,"gesehen_tat":1,"sichtungen":3,"fahndungen":1,"enden":0,"gemeldet_melder":3},"melden":3,"zeugen":16,"zugriffe":1,"polizei_schuesse":0,"tempo":30}
+SR8 Abschütteln: {"stufe0":2,"stufe":0,"echt_s":103}
+SR3b Maus links (Faust): {"m":true,"ok":true,"hand":"faust","treffer":1}
+SPIELRUNDE-WELT: FEHLER ["SR3d erster Klick fängt nicht nur die Maus: {\"modus\":1,\"z0\":0,\"schuesse\":1,\"gefangen\":true,\"fangen\":0}"]
+rc=1
