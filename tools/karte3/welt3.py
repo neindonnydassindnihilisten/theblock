@@ -2319,7 +2319,7 @@ if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1' and D.get('k
     _s = 0.0
     while _innen(_B1['x'] + _ux * _s, _B1['y'] + _uy * _s, _B1['p']): _s += 0.05
     _s += 1.0
-    _bn = [dict(n='Test: Bauen – Bauplatz (anfangen und arbeiten)', x=round(_B1['x'] + _ux * _s, 2), z=round(_B1['y'] + _uy * _s, 2), blick=round(math.atan2(-_ux, _uy), 2), fest=1, neu=1, k='Neu zum Testen',
+    _bn = [dict(n='Test: Bauen – Bauplatz (anfangen und arbeiten)', x=round(_B1['x'] + _ux * _s, 2), z=round(_B1['y'] + _uy * _s, 2), blick=round(math.atan2(_ux, -_uy), 2), fest=1, neu=1, k='Neu zum Testen',
                 soll=_BS + 'Hier: am Bauplatz B1 neben dem Stellplatz (rechts oben eine Tafel mit Platz, Katalog und Baustoff). Der Sprung legt 60 Baustoff auf den Hof. L → „Bau anfangen“ → Bauteil wählen, dann „Am Bau arbeiten“ bis fertig: Baugrube (dunkel), Rohbau (grau), fertig (Farbe des Bauteils).', fehlt=_BF)]
     for _art, _n, _z in (('baumarkt', 'Test: Bauen – Baustoff im Baumarkt', 'Hier: vor dem Baumarkt (abends und sonntags zu). Der Sprung gibt 300 DM. L → „Baustoff kaufen und liefern lassen“ → Menge; die Lieferung liegt einen Spieltag später auf dem Hof (am Bett schlafen spult vor). Mit einem Transporter: „in den Transporter laden“, am Hof abladen. Ist der Baumarkt zu: „Baustoff klauen“.'),
                          ('amt', 'Test: Bauen – Amt (Brief und Schmieren)', 'Hier: vor dem Amt. Der Sprung gibt 400 DM und einen Brief vom Amt (Besuch in zwei Tagen). L → „Jemanden beim Amt schmieren“ (300 DM) – dann wird der Besuch abgewendet; ohne Schmieren: 500 DM Strafe oder Abriss der jüngsten Stufe.')):

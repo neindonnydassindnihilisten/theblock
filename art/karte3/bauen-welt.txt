@@ -1,4 +1,4 @@
-=== Welttest Bausystem (test/k3-bauen-welt.cjs) · neu.html · sha1 d8ed81e3b964 · 2026-12-10T00:05:53.726Z ===
+=== Welttest Bausystem (test/k3-bauen-welt.cjs) · der-block-spiel-raster-stadt.html · sha1 6ce67f1ff3f9 · 2026-12-10T00:30:14.284Z ===
 BW0 Bau true · Systeme (letzte 3) ["basis","growhaus","bauen"] · D.bau 7 Plätze · Fehler 0
 BW1 Sprung true · hier B1 · Baustoff 60 · Katalog ["stellplatz1"] · Auswahl ["stellplatz"] · Angebote ["bau_anfangen","bau_katalog"]
 BW1 Tafel {"text":"[Bauplatz neben dem Stellplatz] · B1\n[frei]\n[Stellplatz] · 6 [Baustoff] · 4 h\n[Baustoff auf dem Hof] 60/200\nL: [Bau-Handlungen]","platz":"B1","material":"60"}
