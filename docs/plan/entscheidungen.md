@@ -2045,6 +2045,7 @@ Offen waren `erfahrungen.md` 9, 14, 15, 16, 17, 18 (3, 6, 7, 8, 10, 11, 12 hatte
 - **Aktionsmenü (01:52):** zeigt nur, was gerade möglich ist. Neues Paket M1b in `mechaniken-plan.md`, Strang M, direkt nach K3b.
 - **Dev-Menü mit Abkürzungen (Waffen spawnen usw.)** → Paket M1c; **Fehler Lenkrad doppelt in der Ich-Sicht** → F2 (Befund im Plan). Beide Strang M, nach K3b, Reihenfolge F2, M1b, M1c.
 - **03:25, Reihenfolge Strang M:** Überholung Punkte 1–3 (ein Speicherweg inkl. Leben und satt; Zeitsprung-Regel im Fundament; eine Preis- und Wirkungstabelle für Theke und Aktion, betrifft auch H) als Pakete Ü1–Ü3 vor M1b und M1c. Beleg `2-stand-und-berichte/the-block-ueberholung-1012.md`.
+- **03:31, Quellen-Check Kesselhaus:** Projektinhaber „Ja“ – ein M-Lauf darf die Quellen des Systems Kesselhaus gegen die ganze Entscheidungsliste abgleichen und danach den Check abhaken (`start.py … --abgeglichen` nur nach echtem Lesen; Ergebnis im Kurzstand M).
 - Noch offen (nicht beantwortet): Zahlen W-K3-1…11, Namen der Bauteile, Sprüche der Ladebilder, Abgleich der Quellen gegen die Entscheidungsliste.
 - Eingetragen von einem M-Lauf, der wegen belegter Sperre nichts gebaut hat; der nächste M-Lauf setzt die Punkte um.
 
