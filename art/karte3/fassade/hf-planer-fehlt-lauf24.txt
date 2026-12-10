@@ -1,0 +1,24 @@
+PLANER FEHLT (src/k3/fassade_plan.js)
+TEILE-MASSE FEHLEN (art/spiel/fassade/teile.json – erst nach den gezeichneten Teilen) – HF1a rot
+Planer (367 Ladentüren in Typ A): HF1a 368 rot · HF1b 368 rot · HF1c 368 rot · HF2a 367 rot · HF3 367 rot
+  HF1a L149 (100492) keine Front – nicht geprüft
+  HF1a L062 (100516) keine Front – nicht geprüft
+  HF1a L054 (100668) keine Front – nicht geprüft
+  HF1a L468 (100686) keine Front – nicht geprüft
+  HF1b L149 (100492) keine Front – nicht geprüft
+  HF1b L062 (100516) keine Front – nicht geprüft
+  HF1b L054 (100668) keine Front – nicht geprüft
+  HF1b L468 (100686) keine Front – nicht geprüft
+  HF1c L149 (100492) keine Front – nicht geprüft
+  HF1c L062 (100516) keine Front – nicht geprüft
+  HF1c L054 (100668) keine Front – nicht geprüft
+  HF1c L468 (100686) keine Front – nicht geprüft
+  HF2a L149 (100492) keine Front – nicht geprüft
+  HF2a L062 (100516) keine Front – nicht geprüft
+  HF2a L054 (100668) keine Front – nicht geprüft
+  HF2a L468 (100686) keine Front – nicht geprüft
+  HF3 L149 (100492) keine Front – nicht geprüft
+  HF3 L062 (100516) keine Front – nicht geprüft
+  HF3 L054 (100668) keine Front – nicht geprüft
+  HF3 L468 (100686) keine Front – nicht geprüft
+NICHT GRÜN

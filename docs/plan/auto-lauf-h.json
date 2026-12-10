@@ -1,10 +1,10 @@
 {
  "status": "läuft",
  "start": "2026-12-10 06:49",
- "herzschlag": "2026-12-10 06:55",
+ "herzschlag": "2026-12-10 06:58",
  "strang": "H",
  "auftrag": "2026-12-10-0649-h24",
- "paket": "Lauf H 24: HF1a Vorbilder, Maßtabelle, Prüfung zuerst (eigene Dateien, Spieldatei unverändert)",
+ "paket": "Lauf H 24: HF1a Prüfung steht (Ausgangswert rot, Gegenproben 6/6), als Nächstes Planer src/k3/fassade_plan.js",
  "notiz": "Lauf H 23 · Nächstes: Kurzstand H „Nächstes Paket“ (nach Lauf 23). Abnahme fremd rot wie bisher: Quellen-Check (anderes System), Übergabe-Pfade AKTUELL_2026-12-07/-09.",
  "ende": ""
 }
