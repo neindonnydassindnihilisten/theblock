@@ -1,0 +1,30 @@
+TEILE-MASSE FEHLEN (art/spiel/fassade/teile.json – erst nach den gezeichneten Teilen) – HF1a rot
+Planer (Erzeuger mit Plan, wie MH_HF=1) (367 Ladentüren in Typ A): HF1a 3862 rot · HF1b grün · HF1c grün · HF1q 1 rot · HF2a grün · HF3 grün · HF4 4 rot
+  HF1a L149 A1 schau Teil hf_schau_42 ohne gemessenes Glasfeld
+  HF1a L149 A2 schau Teil hf_schau_42 ohne gemessenes Glasfeld
+  HF1a L149 A3 tuer Teil hf_tuer_42 ohne gemessenes Glasfeld
+  HF1a L062 A1 schau Teil hf_schau_42 ohne gemessenes Glasfeld
+  HF1a L062 A2 schau Teil hf_schau_42 ohne gemessenes Glasfeld
+  HF1a L062 A3 schau Teil hf_schau_42 ohne gemessenes Glasfeld
+  HF1a L062 A4 tuer Teil hf_tuer_42 ohne gemessenes Glasfeld
+  HF1a L054 A0 schau Teil hf_schau_42_el ohne gemessenes Glasfeld
+  HF1a L054 A1 schau Teil hf_schau_42 ohne gemessenes Glasfeld
+  HF1a L054 A2 tuer Teil hf_tuer_42 ohne gemessenes Glasfeld
+  HF1a L468 A2 schau Teil hf_schau_42 ohne gemessenes Glasfeld
+  HF1a L468 A3 schau Teil hf_schau_42 ohne gemessenes Glasfeld
+  HF1a L468 A4 tuer Teil hf_tuer_42 ohne gemessenes Glasfeld
+  HF1a L106 A0 schau Teil hf_schau_42_el ohne gemessenes Glasfeld
+  HF1a L106 A1 tuer Teil hf_tuer_42 ohne gemessenes Glasfeld
+  HF1a L109 A0 schau Teil hf_schau_42_el ohne gemessenes Glasfeld
+  HF1a L109 A1 schau Teil hf_schau_42 ohne gemessenes Glasfeld
+  HF1a L109 A2 tuer Teil hf_tuer_42 ohne gemessenes Glasfeld
+  HF1a L091 A1 schau Teil hf_schau_42 ohne gemessenes Glasfeld
+  HF1a L091 A2 schau Teil hf_schau_42 ohne gemessenes Glasfeld
+  HF1q Haustür 1.3 × 2.3 m: kein Vorbild in QUELLEN.md (Frage an den Projektinhaber)
+  HF4 L039 (101884) Achse 2 (F) kein Verkaufsraum hinter schau@2.30/schau@3.39/schau@4.48
+  HF4 L278 (105981) Achse 1 (F) kein Verkaufsraum hinter schau@3.90/schau@5.24/schau@6.58
+  HF4 L227 (107188) Achse 5 (F) kein Verkaufsraum hinter schau@15.25/schau@16.32/schau@17.39
+  HF4 L227 (107188) Achse 6 (S) kein Verkaufsraum hinter schau@18.21
+  Befund (kein Fehler, Tabelle „so breit wie da ist“): 48 Läden unter dem Mindestmaß ihrer Art: L360 bank 1/3 | L401 schuhe 1/2 | L059 klamotten 2/3 | L073 friseur 1/2 | L089 blumen 1/2 | L414 klamotten 2/3 | L419 klamotten 1/3 | L361 bank 2/3 | L400 schuhe 1/2 | L055 klamotten 1/3 | L065 cafe 1/2 | L069 friseur 1/2 | L077 reisebuero 1/2 | L416 klamotten 1/3 | L411 klamotten 1/3 | L406 schuhe 1/2 | L402 schuhe 1/2 | L057 klamotten 2/3 | L418 klamotten 1/3 | L424 klamotten 1/3
+  Befund HF4o (kein Fehler, Erzeuger gibt mit Absicht keinen Raum, WH64): 0
+NICHT GRÜN

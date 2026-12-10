@@ -194,7 +194,7 @@ if (process.argv.includes('--gegenprobe-planer')) {   // Mutationen am Ergebnis 
 const T = teileMasse(); if (!T) console.log('TEILE-MASSE FEHLEN (art/spiel/fassade/teile.json – erst nach den gezeichneten Teilen) – HF1a rot');
 const PL = K ? K.plane(S, TAB, ART) : null;
 if (process.argv.includes('--gegenprobe-hf4')) {   // HF4 muss rot werden: Messpunkt draußen, nur der erste Verkaufsraum zählt, Erzeuger ohne Plan
-  const g0 = pruefeHF4(PL, Gen, ''), MUT4 = { aussen: () => pruefeHF4(PL, Gen, 'aussen'), nurerster: () => pruefeHF4(PL, Gen, 'nurerster'), ohneplan: () => pruefeHF4(PL, erzeuger(false), '') }; let rot = 0;
+  const g0 = pruefeHF4(PL, Gen, ''), MUT4 = { aussen: () => pruefeHF4(PL, Gen, 'aussen'), nurerster: () => pruefeHF4(PL, Gen, 'nurerster'), ohneplan: () => pruefeHF4(PL, erzeuger(false), ''), hfohnelager: () => pruefeHF4(PL, erzeuger(true, 'hfohnelager'), '') }; let rot = 0;   // hfohnelager: Erzeuger lässt das Lager hinter dem Schaufenster (innen_laden.js, MH-H HF)
   console.log('HF4 ohne Mutation: ' + (g0.rot.length ? g0.rot.length + ' rot' : 'grün'));
   for (const [m, f] of Object.entries(MUT4)) { const r = f(), sl = r.rot.length > g0.rot.length; if (sl) rot++; console.log('Gegenprobe HF4 ' + m + ' ' + (sl ? 'rot (' + r.rot.length + ')' : 'GRÜN – Prüfung sieht es nicht')); }
   console.log('Gegenproben HF4: ' + rot + ' von ' + Object.keys(MUT4).length + ' rot'); process.exit(!g0.rot.length && rot === Object.keys(MUT4).length ? 0 : 1); }
