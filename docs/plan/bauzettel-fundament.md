@@ -172,6 +172,7 @@ Okay 18:46 („fang schonmal an zu bauen, was sicher gebaut werden kann“). Geb
   - Die Schutzfrage kommt auch direkt nach dem Speichern (so im Bauzettel).
   - Laden schaltet die Probe-Punkte ab, auch wenn es scheitert.
 - **Nicht geprüft (geht hier nicht):** Maus fangen, Vollbild und Tastensperre im echten Browser; flüssiges Laufen. Das prüft Dudel. Strg+W auf Windows ist weiter offen.
+- **Gemessen von Dudel (10.12., 20:53, Mac):** läuft mit 120 Bildern je Sekunde. Noch offen: Pause mit gefangener Maus, ⌘+W im Vollbild, Tastentabelle.
 
 ## 6. Woran fertig
 - FU1 bis FU11 grün, alle Gegenproben rot.
