@@ -43705,6 +43705,37 @@
     "f6": "Kleinster Schritt: Kern ohne Seite (Node) – dann Menü-Schicht. Nicht angefasst: Karte, Bilder, Motor, fahren.js, festen 16 Teile."
    },
    "ergebnis": "Ü1 gebaut: ein Speicherweg mit Anmeldung (Leben, Kesselhaus, Growhaus, Bauen, Fortschritt, Waffen/Munition); Node 6/6, Gegenproben 6/6 rot, Welt 3/3 auf probe-m.html. Offen: Autos und Inventar im Spielstand (Ü1b)."
+  },
+  {
+   "id": "2026-12-10-0749-hf1b",
+   "zeit": "2026-12-10 07:49",
+   "eingetragen": "2026-12-10 07:5x",
+   "wortlaut": "Geplanter Lauf Strang H (strang-lauf.md 6b, 10d(4)): HF1 Fassadensystem, EG Gründerzeit-Altbau – Teil HF1b: Erzeuger und Schicht H1b nehmen Schaufenster, Ladentür und Haustür aus dem Planer (eine Quelle für Bild, Loch und Durchgang, LH44), nur hinter eigenem Schalter MH_HF=1. Auftrag des Projektinhabers 10.12., 03:14; Okay Bauzettel 03:22 (Probe zuerst).",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "haeuser-innen",
+   "deutung": "Nur hinter MH_HF=1 (Node: Erzeuger nur mit S.fassadeTab). Ohne Schalter jedes Haus Byte-gleich. Keine Rasteränderung, kein fal in diesem Teil, Hauptfassung baut ohne MH_HF.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst: HF4 (Verkaufsraum hinter jeder Achse der Ladenzone) in test/k3-fassade.cjs mit Ausgangswert und Gegenprobe"
+    },
+    {
+     "nr": 2,
+     "text": "Erzeuger mit Plan: HF1b (Loch = Durchgang/Öffnung) grün, HF1c/HF2a/HF3 bleiben grün"
+    },
+    {
+     "nr": 3,
+     "text": "Ohne Schalter alle Körper Byte-gleich zum Stand vor dem Lauf (k3-innen-gleich)"
+    },
+    {
+     "nr": 4,
+     "text": "Mit Schalter: alle Körper alt gegen neu, HL/HI/HZ nicht schlechter; Probe mit MH_HF=1 lädt (Ladetest)"
+    }
+   ]
   }
  ]
 }
