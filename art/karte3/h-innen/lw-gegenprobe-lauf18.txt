@@ -1,0 +1,7 @@
+wirkungweg → LW1 rot
+vorbezahlt → LW2 rot
+verbandessen → LW3 rot
+kleidungweg → LW4 rot
+allesessen → LW5 rot
+ohnesperre → LW6 rot
+Gegenproben 6 von 6 rot

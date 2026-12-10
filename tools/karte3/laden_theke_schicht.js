@@ -21,7 +21,8 @@
     const wi = teil('wirtschaft'), ge = teil('geld'), be = teil('betriebe'), A = teil('ausbauA'), k = teil('k3');
     if (!wi || !wi.w || !ge || !ge.g || !k || !k.W) return false;
     HI = H; WL.uhr = k.W.uhr; SU = (A && A.a10 && A.a10.su) || null;
-    TH = new LT3.Theke({ gen: H.gen, wirtschaft: wi.w, geld: ge.g, sucht: SU, betriebe: (be && be.b) || null, welt: WL, mut: MODUS === 'starr' ? 'verkaeuferstarr' : '' });
+    const le = teil('leben'), q2 = teil('polizei2');   // H2b3 (WH88–WH90): Wirkung von Essen, Arznei (leben.js) und Kleidung (polizei2.js)
+    TH = new LT3.Theke({ gen: H.gen, wirtschaft: wi.w, geld: ge.g, sucht: SU, betriebe: (be && be.b) || null, leben: (le && le.L) || null, polizei2: (q2 && q2.Q) || null, welt: WL, mut: MODUS === 'starr' ? 'verkaeuferstarr' : '' });
     if (SU && MODUS !== 'ohnesucht') SU.im_laden = id => TH.im_laden(id);   // WH81: im Verkaufsraum gilt die Figur als nah (Befund 15 H2b1: hier verdrahtet)
     return true;
   }
@@ -41,11 +42,12 @@
   const dazu = () => { if (document.body && !ZT.parentNode) { document.body.appendChild(ZT); document.body.appendChild(ME); } };
   const dm = pf => (pf / 100).toFixed(2).replace('.', ',') + ' DM';
   const LAGER = { da: 'da', knapp: 'knapp', leer: 'leer' };
+  const WIRKUNG = { satt: 'macht satt, heilt etwas', heilt: 'heilt', kleidung: 'neue Kleidung', kippen: 'Zigaretten' };   // H2b3: was die Ware tut (Zettel)
   let zettelKey = '', meldBis = 0;
   function zeigeZettel(z) { dazu(); if (!z) { if (ZT.style.display !== 'none') ZT.style.display = 'none'; zettelKey = ''; return; }
     const taste = window.__tname ? window.__tname('KeyE') : 'E', key = taste + JSON.stringify(z); if (key === zettelKey && ZT.style.display !== 'none') return; zettelKey = key;
     ZT.innerHTML = '<div style="display:flex;gap:8px"><div style="width:52px;height:52px;background:#cfc6b0;border:1px dashed #6b5a3e;font-size:9px;display:flex;align-items:center;justify-content:center;text-align:center">[Bild]<br>' + z.bild + '</div><div>'
-      + '<b></b><br>Preis: ' + dm(z.werte.preis_pf) + '<br><span style="font-size:11px">Grundpreis 1996: ' + dm(z.werte.grund_pf) + ' · Lager: ' + (LAGER[z.werte.lager] || z.werte.lager) + '</span><br>[' + taste + '] Kaufen</div></div>';
+      + '<b></b><br>Preis: ' + dm(z.werte.preis_pf) + '<br><span style="font-size:11px">Grundpreis 1996: ' + dm(z.werte.grund_pf) + ' · Lager: ' + (LAGER[z.werte.lager] || z.werte.lager) + (z.werte.wirkung && WIRKUNG[z.werte.wirkung] ? ' · ' + WIRKUNG[z.werte.wirkung] : '') + '</span><br>[' + taste + '] Kaufen</div></div>';
     ZT.querySelector('b').textContent = z.text; ZT.style.display = 'block'; }
   function melde(t) { dazu(); ME.textContent = t; ME.style.display = 'block'; meldBis = performance.now() + 2500; }
   // ---------- je Bild: Lage an den Kern, Laden betreten/verlassen, zeigen ----------
@@ -66,7 +68,7 @@
   }
   const _zeichne = zeichne; zeichne = function (dt) { if (!KAPUTT) { try { pflege(); } catch (e) { KAPUTT = String(e); console.error('ladentheke', e); try { if (TH) TH.verlasse(); zeigeZettel(null); } catch (e2) { /* nichts */ } } } return _zeichne(dt); };   /* Befund 1: nach einem Fehler kein Laden, kein Zettel, kein Kauf */
   // ---------- Taste E: kaufen, nur bei offenem Zettel (vor der Aktionsschicht, Fangphase) ----------
-  const GRUND = { zu: 'Laden zu', kein_geld: 'Nicht genug Geld', leer: 'Ausverkauft', eigener_laden: 'Eigener Laden', nicht_kundenseite: 'Von hier nicht', voll: 'Tasche voll', nichts_gezeigt: 'Nichts gezeigt', gewahrsam: 'Nicht jetzt (Gewahrsam)', unterwegs: 'Nicht jetzt (unterwegs)', im_auto: 'Nicht im Auto', drinnen: 'Nicht jetzt', keine_kippen_hier: 'Gibt es hier nicht', zu_weit: 'Zu weit weg', kein_store: 'Kein Laden', keine_ware: 'Gibt es hier nicht' };
+  const GRUND = { zu: 'Laden zu', kein_geld: 'Nicht genug Geld', leer: 'Ausverkauft', eigener_laden: 'Eigener Laden', nicht_kundenseite: 'Von hier nicht', voll: 'Tasche voll', nichts_gezeigt: 'Nichts gezeigt', gewahrsam: 'Nicht jetzt (Gewahrsam)', unterwegs: 'Nicht jetzt (unterwegs)', im_auto: 'Nicht im Auto', drinnen: 'Nicht jetzt', keine_kippen_hier: 'Gibt es hier nicht', zu_weit: 'Zu weit weg', kein_store: 'Kein Laden', keine_ware: 'Gibt es hier nicht', satt: 'Schon satt', gesund: 'Nicht nötig', krankenhaus: 'Nicht jetzt', liegt: 'Nicht jetzt', drin: 'Nicht jetzt' };   // H2b3: Gründe aus leben.js / polizei2.js
   addEventListener('keydown', e => {
     if (e.code !== 'KeyE' || MODUS === 'ohnee' || KAPUTT || !TH || !TH.z.id || !TH.z.gezeigt || ZT.style.display === 'none' || (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName))) return;
     { const K = window.__kampf && window.__kampf(); if (K && K.aktiv) return; }   /* Befund 4: im Kampf gehört E dem Kampf bzw. der Aktionsschicht */
