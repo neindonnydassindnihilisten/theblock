@@ -1,10 +1,10 @@
 {
  "status": "läuft",
  "start": "2026-12-10 07:19",
- "herzschlag": "2026-12-10 07:35",
+ "herzschlag": "2026-12-10 07:38",
  "strang": "M",
  "auftrag": "2026-12-10-0719-ue1",
- "paket": "Ü1: Kern fertig (Node 6/6, Gegenproben 5/5 rot), Menü-Schicht umgestellt; Welt offen",
+ "paket": "Ü1: Kern fertig, Menü-Schicht umgestellt; Probe probe-m.html im Welttest",
  "notiz": "Eigene Sperre seit 09.12., 01:30 (gleichzeitig bauen) · Hinweis Lauf H (2026-12-09 01:36): M0 macht der H-Lauf seit 00:48 (Auftrag 2026-12-09-0048-m0); steht M0 noch nicht in erledigt_m, nicht doppelt anfangen – mit M1 beginnen.",
  "ende": ""
 }

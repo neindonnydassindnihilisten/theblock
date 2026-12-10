@@ -4,7 +4,7 @@
 //  SW1 Esc → Pause zeigt „Fortschritt“ nach „Laden“; Klick öffnet die Seite mit Ruf, Besitz, Sammelsachen, Taten; Welt steht
 //  SW2 Werte der Seite = Kerne: Ruf (Au.ruf), Bargeld (Topf sp:bar), Tonträger (Fd.sammlung, von ton_nr), Schüsse nach echtem Schuss (Sw.z), jede Tat-Zeile (Soll aus den Zählern)
 //  SW3 Esc auf der Seite → Pause (nicht Spiel); „Zurück“ → Pause; Esc → Spiel
-//  SW4 Taten über Speichern und Laden: Wohnung kaufen, speichern (Seite trägt den Grundstock), Seite laden (Neuladen) → Fortschritt zeigt dieselben Taten
+//  SW4 Taten über Speichern und Laden: Wohnung kaufen, speichern (seit Ü1: der Spielstand der Seite trägt den Grundstock im Block zusatz), Seite laden (Neuladen) → Fortschritt zeigt dieselben Taten
 //  SW4 auch: Laden aus dem Hauptmenü der frischen Welt (ohne Neuladen) und der Ladeweg an der Seite vorbei (Sp.lade wie Probe A11 „Laden (Seite neu)“) – zweiter Prüfer, Befunde 6 und 10
 //  SW6 Rad und Mausbewegung bei offener Seite erreichen keinen später horchenden Hörer (Kamera im Motor) – Befund 12
 //  SW5 Sprungpunkt „Test: Fortschritt – Seite im Pausenmenü“ in „Neu zum Testen“
@@ -121,7 +121,7 @@ const SOLL_TATEN = {
     await ev(() => window.__schritt(0.05, 2)); await warte(500);
     await page.keyboard.press('Escape'); await warte(400);
     const vor = await soll(); await klick('speichern'); await warte(900);
-    const se = await ev(() => { const b = JSON.parse(localStorage.getItem('theblock-menue-seiten') || 'null'); const s = b && b.seiten[b.seiten.length - 1]; return s ? { nr: s.nr, stat: s.stat || null } : null; });
+    const se = await ev(() => { const b = JSON.parse(localStorage.getItem('theblock-menue-seiten') || 'null'); const s = b && b.seiten[b.seiten.length - 1]; const st = s && b.staende && b.staende[s.nr]; return s ? { nr: s.nr, stat: (st && st.zusatz && st.zusatz.statistik) || null } : null; });   // MH-M Ü1: der Grundstock steht im Spielstand (Block zusatz), nicht mehr in der Seite
     log('SW4 gespeichert ' + J(se).slice(0, 300));
     ok('SW4', se && se.stat && se.stat.schuesse === vor.schuesse && se.stat.autos === vor.taten['Autos geklaut'], 'Seite ohne Grundstock der Taten: ' + J(se).slice(0, 200) + ' Soll Schüsse ' + vor.schuesse + ', Autos ' + vor.taten['Autos geklaut']);
     await page.keyboard.press('Escape'); await warte(300);

@@ -133,3 +133,9 @@
 - **W-N1-2** Polizei 1996: grüne Jacke, beige Hose; Streifenwagen grün mit weißem Dach. Design – Frage.
 - **W-N1-3** Beamte zu Fuß nur beim Zugriff (zwei je Einheit), nur zu sehen, nicht treffbar.
 - **W-N1-4** Rennen zeichnen ab 2,2 m/s Tempo des Läufers.
+
+## Ü1 Ein Speicherweg (10.12.2026, Lauf M 07:19) – entschieden nach Vorschlag, 09.–11.12., kippbar
+- **W-Ü1-1** Angemeldet werden die Kerne mit eigenem Zustand-JSON (Leben, Kesselhaus, Growhaus, Bauen) und der Fortschritt; die 16 festen Teile von A11 (Geld, Immobilien …) bleiben vorerst feste Liste im selben Stand – ein Weg, aber nicht jeder Teil schon als Anmeldung umgeschrieben.
+- **W-Ü1-2** Alte Seiten (Fassung 4) laden weiter; Kesselhaus, Growhaus, Bauen und Fortschritt fangen dann frisch an (ihr Zustand aus der alten Seite wird nicht mehr gelesen).
+- **W-Ü1-3** Leben: gespeichert werden Lebenspunkte, satt bis, Krankenhaus; das Liegen nach einem Sturz (echte Sekunden) nicht.
+- **W-Ü1-4** Ein Stand mit einem Teil für einen Kern, den die Welt nicht hat, wird abgelehnt (statt den Teil still zu verwerfen).

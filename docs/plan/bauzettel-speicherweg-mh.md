@@ -1,0 +1,37 @@
+# Bauzettel Ü1 – Ein Speicherweg (Strang M, 10.12.2026)
+
+Auftrag 2026-12-10-0719-ue1, Rahmen „Ja, beide Stränge, 3 Tage“ (09.12., 00:00); Reihenfolge vom Projektinhaber 10.12., 03:25 (Überholung Punkte 1–3 als Ü1–Ü3), 10d(5): „M1b kommt direkt nach der Spielrunde, zusammen mit Ü1 (Speichern)“. Beleg: `/mnt/project-files/2-stand-und-berichte/the-block-ueberholung-1012.md` Punkt 1.
+
+## Befund vor dem Bau
+- `spielstand.js` (Fassung 4) speichert eine feste Liste von 16 Teilen und die Stadt-Zahlen. Kesselhaus (`basis.js`), Growhaus, Bauen und der Grundstock des Fortschritts (`statistik.js`) reisten getrennt als `ba`, `gh`, `bau`, `stat` in der „Seite“ des Menüs (`menue_schicht.js`, fünf Hüllen um `Sp.lade`, Seite gesucht über gleiche Zeit und gleichen Ort). Leben und satt (`leben.js`) standen in keinem der beiden Wege.
+- Gemessen (Ausgangswert `art/karte3/ue1/speicherweg-ausgangswert.txt`, 1 von 6): nach Speichern → JSON → frische Welt → Laden ist das Leben wieder 100 statt 57, satt 0, Kesselhaus/Growhaus/Bauen frisch.
+
+## Was gebaut ist
+- `spielstand.js` Fassung 5 (Block „MH-M Ü1“): `anmelden(name, {lies, pruefe, schreibe, neu?})`, `anmelden_kern(name, kern)` für Kerne mit `zustand_lies/zustand_pruefe/zustand_schreibe`, `abmelden`, `angemeldet`, `fehlende()` (jedes Objekt in T und jedes System der Welt mit `zustand_lies`, das nicht angemeldet ist). `lies()` schreibt den Block `zusatz`; `lade()` prüft erst jeden angemeldeten Teil (fehlt → `fehlt:zusatz.<k>`, kaputt oder fremd → `kaputt:zusatz.<k>`), dann das Siegel (deckt `zusatz`), schreibt zuletzt. Fassung 4 lädt weiter, die angemeldeten Kerne bleiben dann frisch (`neu()`).
+- `melde_kerne_an(Sp, T, neu)` – eine Stelle für Node (`gesamt_c.js`) und Seite (`menue_schicht.js`): Leben (`T.L`), Basis (`Ba`), Growhaus (`Gh`), Bauen (`Bau`). `teil_statistik(St, T, halter)`: Fortschritt als Teil (lesen = Grundstock, schreiben = Basis neu).
+- `leben.js`: `zustand_lies/pruefe/schreibe` (Leben, satt_bis, Krankenhaus; Liegen zählt in echter Zeit und wird nicht gespeichert). `basis.js`, `growhaus.js`, `bauen.js`: Prüfung aus `zustand_schreibe` als `zustand_pruefe` herausgelöst (gleichwertig, `zustand_schreibe` ruft sie).
+- `menue_schicht.js`: die Seite trägt nur noch Kopfdaten (Zeit, Ort, Bargeld, Ruf, Wohnung); die vier Hüllen um `Sp.lade` sind durch die Anmeldung ersetzt; nach dem Laden setzen sich Basis- und Bau-Schicht zurück (`nachLaden`). Die alten Gegenproben (`basisGegenprobe=seite`, `growhausGegenprobe=seite|laden`, `bauGegenprobe=seite|laden`, `menueGegenprobe=stat_seite|stat_laden`) wirken weiter: „seite“ = Kern nicht angemeldet, „laden“ = Kern liest, schreibt nicht.
+
+## Nicht gebaut
+- Keine neue Spielregel, keine Bilder, keine Kartenänderung. Laden weiter nur in eine frische Welt (Runde 0). Ü2 (Zeitsprung) und Ü3 (Preistabelle) sind eigene Pakete. Die übrigen 16 festen Teile bleiben feste Liste (sie haben keine `zustand_lies`-Hülle; ein Umbau aller 16 wäre groß, W-Ü1-1).
+
+## Prüfung (vor dem Bau geschrieben)
+`test/k3-speicherweg.cjs` (Node, echte Welt aus den Daten der Spieldatei wie `k3-aktionen-welt.cjs`):
+- SW1 jeder Kern mit Zustand steht im Stand (Soll unabhängig: jedes Objekt in T/W mit `zustand_lies`, Inhalt gleich), `fehlende()` leer.
+- SW2 Speichern → JSON → frische Welt → Laden: Uhr, Bargeld, Leben 57, satt, Basis, Growhaus, Bauen, Fortschritt gleich; zweiter Durchgang gleich.
+- SW3 kaputter oder fehlender oder fremder Teil → abgelehnt mit Grund, nichts geändert. SW4 Siegel deckt `zusatz`. SW5 Fassung 4 lädt, Kerne frisch. SW6 abgemeldeter Kern erscheint in `fehlende()`.
+- Ausgangswert 1 von 6 (SW5 war schon grün: Fassung 4 lud ohnehin – ohne Aussage); jetzt 6 von 6. Gegenproben: leben_fehlt (SW1, SW2 …), satt (SW2), siegel (SW4), halb (SW3/SW4), alt (SW5) – 5 von 5 rot (`art/karte3/ue1/`).
+
+## Quellen
+- Überholung 10.12. Punkt 1 (`the-block-ueberholung-1012.md`, Stand 10.12.) – „Jedes System meldet sich dort mit drei Schritten an: lesen, prüfen, schreiben.“
+- `mechaniken-plan.md` Zeile Ü1 (Stand 10.12., 03:3x) – Prüfregel und Gegenprobe.
+- `verbindungen.md` Grundsatz 9 (Stand 13.11.) – „Gespeichert wird wenig … Nicht jede Figur.“ (Zusatz trägt nur Spieler- und Besitzzustand).
+- `bauzettel-spielstand-ab.md` (29.11.) – prüfen vor schreiben, Siegel, frische Welt.
+- `mehrspieler.md` über basis.js/growhaus.js – Zustand als JSON.
+- Quellen-Check „spielstand“: nicht bestanden, weil `erfahrungen.md` seit dem letzten Abgleich geändert wurde (Commit 5683d8d4: nur die Stand-Tabelle Abschnitt 23 – gelesen, nichts zum Speichern). `--abgeglichen` wurde in diesem Lauf verweigert – nicht umgangen (wie K1a).
+
+## Annahmen
+- Basis, Growhaus, Bauen prüfen in `zustand_schreibe` vollständig, bevor sie schreiben – gelesen (`basis.js` Z. 163–176, `growhaus.js` Z. 176–198, `bauen.js` Z. 265–293); herausgelöst ohne Änderung des Inhalts; Node `k3-basis`, `k3-growhaus`, `k3-bauen` danach gelaufen (Ergebnis im Kurzstand).
+- In der Seite ist der Spielstand `A.a11.sp` mit der Teile-Tabelle der Probe; Basis und Bauen hängen dort schon (`basis_schicht.js` Z. 16, `bau_schicht.js` Z. 15); Leben hängt als System an derselben Welt (`leben_probe.js` → `verknuepfe` → `W.melde_an('leben')`) – in der Welt nachgemessen (Kurzstand, `fehlende()` in der Seite).
+- `statistik.basis_nach_laden(T, null)` gibt eine gültige Basis (Test ST5 der Statistik deckt null und Kaputtes).
+- Leben nach dem Laden: `t_alt` der frischen Welt ist null, die Uhr springt vorwärts → satt_bis wird nicht verschoben (`leben.js` Z. 206 verschiebt nur beim Zurückstellen).
