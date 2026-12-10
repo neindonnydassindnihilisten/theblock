@@ -167,6 +167,7 @@
 - **„Test: Fenster offen“** (H1b): 8 m vor derselben Fassade; durch die Fenster hinein, drinnen ans Fenster und hinaus.
 
 ## Nächstes Paket
+- **Ausgesetzt seit 10.12., 03:14 (Wunsch des Projektinhabers über die Koordination): „Löcher aufs gemalte Fenster“ (Frage 8) nicht bauen.** Stattdessen Vorschlag Fassadensystem (`vorschlag-haussystem.md`) – wartet auf Antwort. Bis dahin: Punkt 3 (Lager offen, Frage 10), 4 (Ware sichtbar, Frage 15), 6 (mehr Waren), dann H3; nichts an Fassade, Raster oder Löchern.
 - Reihenfolge aus den Antworten 10.12. (oben): 1. H2 ins Hauptspiel – **erledigt Lauf 19**; **2. Löcher aufs gemalte Fenster (Frage 8, Befund Ladenfront) – als Nächstes**; 3. Lager offen statt neuer Wände (Frage 10, WH66 kippen, Prüfung zuerst); 4. Ware von draußen sichtbar und [E]-Hinweis im Laden weg (Frage 15); 5. Ladentür an der Ecke (Frage 6); 6. mehr Waren (nach Liste); 7. Ladenschilder (fal ≤ 5); dann H3.
 - Offen aus Lauf 19: Zeit der Läden am kalten ersten Körper (164 ms, Grenze 150).
 - Offen aus H1d: Masten, Schilder, Haltestellen, Telefonzellen nicht geprüft; Kästen schweben 0,45 m (Darstellung, Strang M).
