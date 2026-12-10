@@ -141,7 +141,7 @@ Okay 18:46 („fang schonmal an zu bauen, was sicher gebaut werden kann“). Geb
   12. Unendliche Sprünge und Sprung im Sprung → abgelehnt (längster Sprung 30 Tage). Behoben.
   13. Takt mittel unbenutzt, „nie im Bild“ fehlte, Tag 0/1, Pause → gebaut bzw. hier berichtigt.
   14. `Math.hypot` ist nicht in jedem Browser bitgleich → ersetzt. Behoben.
-  15. Entwickler-Tasten U (Uhr +1 h) und K (Flug) habe ich gewählt; **sie brauchen Dudels Okay.** Strg+W auf Windows ist weiter nicht gemessen.
+  15. Entwickler-Tasten U (Uhr +1 h) und K (Flug): von Dudel bestätigt (10.12., 19:47). Strg+W auf Windows ist weiter nicht gemessen.
 
 ## 6. Woran fertig
 - FU1 bis FU11 grün, alle Gegenproben rot.
