@@ -1,10 +1,10 @@
 {
- "status": "frei",
- "start": "2026-12-10 07:19",
- "herzschlag": "2026-12-10 08:12",
+ "status": "läuft",
+ "start": "2026-12-10 08:18",
+ "herzschlag": "2026-12-10 08:18",
  "strang": "M",
- "auftrag": "2026-12-10-0719-ue1",
- "paket": "Ü1 gebaut und auf probe-m.html geprüft (Node 6/6, Gegenproben 6/6 rot, Welt 3/3, Ladetest ok); erledigt_m erst nach der Mittagsfassung; nächstes: Mittagsfassung 10:17 mit Ü1, dann Ü1b (Autos, Inventar), Ü2",
+ "auftrag": "2026-12-10-0818-ue1b",
+ "paket": "Ü1b: eigene Autos und Inventar im Spielstand",
  "notiz": "Eigene Sperre seit 09.12., 01:30 (gleichzeitig bauen) · Hinweis Lauf H (2026-12-09 01:36): M0 macht der H-Lauf seit 00:48 (Auftrag 2026-12-09-0048-m0); steht M0 noch nicht in erledigt_m, nicht doppelt anfangen – mit M1 beginnen.",
- "ende": "2026-12-10 08:12"
+ "ende": ""
 }
