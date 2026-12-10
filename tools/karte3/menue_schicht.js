@@ -72,7 +72,8 @@
   if (Sp && SP3 && typeof Sp.anmelden === 'function') {
     const le = window.__leben && window.__leben(), Ba = baK(), Gh = ghK(), Bk = bauK(), sw = window.__schuss && window.__schuss(), nk = window.__nahkampf && window.__nahkampf();
     const leer = { anfang: null, einstieg: { aktiv: false, erledigt: [] }, lager: { waffen: [], ware: {}, mun: {} }, kleider: [] };
-    SP3.melde_kerne_an(Sp, { L: le && le.L, Q: Sp.T.Q || (sw && sw.Q), Sw: sw && sw.S, K: nk && nk.K, Ba: BGEGEN === 'seite' ? null : Ba, Gh: GGEGEN === 'seite' ? null : Gh, Bau: BAUGEGEN === 'seite' ? null : Bk }, {
+    const UGEGEN = new URLSearchParams(location.search).get('ue1bGegenprobe') || '', ahK = UGEGEN === 'seite' ? null : window.__autohaendler && window.__autohaendler(), ivK = UGEGEN === 'seite' ? null : window.__inventar && window.__inventar();   /* MH-M Ü1b: eigene Autos und Inventar (Auftrag 2026-12-10-0818-ue1b) */
+    SP3.melde_kerne_an(Sp, { L: le && le.L, Q: Sp.T.Q || (sw && sw.Q), Sw: sw && sw.S, K: nk && nk.K, AH: ahK && ahK.AH, I: ivK && ivK.I, Im: Sp.T.Im, Ba: BGEGEN === 'seite' ? null : Ba, Gh: GGEGEN === 'seite' ? null : Gh, Bau: BAUGEGEN === 'seite' ? null : Bk }, {
       basis: () => Ba.zustand_schreibe(leer),
       growhaus: () => { if (window.__growhausSchicht) Gh.zustand_schreibe(window.__growhausSchicht.neu()); },
       bauen: () => { if (window.__bauSchicht) Bk.zustand_schreibe(window.__bauSchicht.neu()); } });
