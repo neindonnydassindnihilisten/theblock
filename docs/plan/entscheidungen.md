@@ -2042,5 +2042,7 @@ Offen waren `erfahrungen.md` 9, 14, 15, 16, 17, 18 (3, 6, 7, 8, 10, 11, 12 hatte
 - **Laternen: gelbes Natriumlicht** (Frage aus dem Licht-Paket, 09.12., ist damit entschieden). **Umsetzung in Strang M** (Strang H übernimmt es nicht, Hinweis 01:50).
 - **Stadtplan: Namen der Nebenstraßen erscheinen erst beim Hineinzoomen.** Umsetzung in Strang M (Strang H übernimmt es nicht). Namen selbst bleiben Design-Frage, nur `[Platzhalter]`.
 - **Bausystem K3: gebaute Teile am Kesselhaus bekommen gezeichnete Bilder statt Kästen, höchstens 5** (fal nach `mechaniken-plan.md` Abschnitt 4a, mit Pflicht-Stilprüfung), **und sind fest (Kollision)**. Umsetzung Strang M.
+- **Aktionsmenü (01:52):** zeigt nur, was gerade möglich ist. Neues Paket M1b in `mechaniken-plan.md`, Strang M, direkt nach K3b.
+- **Dev-Menü mit Abkürzungen (Waffen spawnen usw.)** → Paket M1c; **Fehler Lenkrad doppelt in der Ich-Sicht** → F2 (Befund im Plan). Beide Strang M, nach K3b, Reihenfolge F2, M1b, M1c.
 - Noch offen (nicht beantwortet): Zahlen W-K3-1…11, Namen der Bauteile, Sprüche der Ladebilder, Abgleich der Quellen gegen die Entscheidungsliste.
 - Eingetragen von einem M-Lauf, der wegen belegter Sperre nichts gebaut hat; der nächste M-Lauf setzt die Punkte um.
