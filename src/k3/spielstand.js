@@ -22,6 +22,8 @@
   // MH-M Ü1 (Strang M, 10.12.2026, Auftrag 2026-12-10-0719-ue1, Bauzettel docs/plan/bauzettel-speicherweg-mh.md): Fassung 5 – Block „zusatz“ mit den angemeldeten Kernen
   // (lesen, prüfen, schreiben: Leben, Kesselhaus, Growhaus, Bauen, Fortschritt). Ein Stand der Fassung 4 (ohne zusatz) lädt weiter; die angemeldeten Kerne bleiben dann frisch (W-Ü1-2).
   const FASSUNG = 5, FASSUNGEN = [4, 5];
+  // MH-M Ü3: gespeicherte Warenliste auf die heutige abbilden (je Eintrag Index oder -1)
+  const warenIndex = (alt, neu) => alt.map((x, i) => (x && x.n !== undefined ? neu.findIndex(y => y.n === x.n) : alt.length === neu.length ? i : -1));
   const REGELN = { uhr_s: 6 * H };   // Speichern rückt die Uhr 6 Spielstunden vor (GTA III bis San Andreas)
   const TEILE = ['uhr', 'geld', 'immobilien', 'betriebe', 'labor', 'aufstieg', 'ware', 'fund', 'kleinkram', 'arbeit', 'sucht', 'rausch', 'telefon', 'kurier', 'flohmarkt', 'polizei'];
   // A11b: Teile des Blocks stadt (je null, wenn der Kern in der Welt fehlt)
@@ -363,7 +365,7 @@
       const W = this.T.Wi; if (!W) return null;
       const laeden = [...W.laeden.values()].map(L => ({ id: L.id, auf: L.auf ? 1 : 0, ap: L.ap, miete_pf: L.miete_pf, fix_pf: L.fix_pf, nachfrage: L.nachfrage, tag: L.tag, mon: L.mon,
         z: { tage: L.z.tage, monate: L.z.monate, umsatz_pf: L.z.umsatz_pf, verpasst_pf: L.z.verpasst_pf, not: L.z.not },
-        ware: L.ware.map(x => ({ bestand: x.bestand, soll: x.soll, absatz: x.absatz, verkauft: x.verkauft, bestellt: x.bestellt, heute: x.heute })), benannte: L.benannte.map(B => B.id) }));
+        ware: L.ware.map(x => ({ n: x.n, bestand: x.bestand, soll: x.soll, absatz: x.absatz, verkauft: x.verkauft, bestellt: x.bestellt, heute: x.heute })), benannte: L.benannte.map(B => B.id) }));
       return { minute: W.minute, monat: W.monat, poolAnteil: W.poolAnteil, lieferungen: W.lieferungen.map(e => [e.mm, e.L.id, e.i, e.menge]), laeden,
         haeuser: W.haeuser.map(H_ => [H_.id, H_.tag, H_.mon, H_.z.tage, H_.z.monate]), benannte: W.benannte.map(B => ({ id: B.id, arbeit: B.arbeit ? B.arbeit.id : null, mon: B.mon, monate: B.z.monate })) };
     }
@@ -416,7 +418,7 @@
         for (const k of ['ap', 'miete_pf', 'fix_pf', 'nachfrage']) if (!ganz(l[k])) return false;
         if (!ganzab(l.tag, -1) || l.tag > heute || !ganzab(l.mon, 0) || l.mon > mon || !l.z) return false;
         for (const k of ['tage', 'monate', 'umsatz_pf', 'verpasst_pf', 'not']) if (!ganz(l.z[k])) return false;
-        if (!Array.isArray(l.ware) || l.ware.length !== L.ware.length) return false;
+        if (!Array.isArray(l.ware)) return false;   // MH-M Ü3: andere Warenliste (Stand vor Ü3) lädt über warenIndex (Name, sonst gleiche Länge; sonst bleibt die Ware frisch)
         for (const x of l.ware) { if (!x || !(zahl(x.absatz) && x.absatz >= 0)) return false; for (const k of ['bestand', 'soll', 'verkauft', 'bestellt', 'heute']) if (!ganz(x[k])) return false; }
         // Angestellte: jeder Benannte höchstens in einem Laden, und sein Arbeitsplatz ist genau dieser Laden
         if (!Array.isArray(l.benannte)) return false; for (const id of l.benannte) { if (!arbeit.has(id) || gesehen.has(id) || arbeit.get(id) !== L.id) return false; gesehen.add(id); }
@@ -427,7 +429,7 @@
       // jede Lieferung gehört zu genau einer bestellten Ware (Menge = bestellt), jede bestellte Ware hat ihre Lieferung (wirtschaft.js: bestellt = Menge, beim Liefern 0 – zweiter Prüfer, Befund 2)
       { const offen = new Map(); for (const e of d.lieferungen) { if (!Array.isArray(e) || e.length !== 4) return false; const k = e[1] + '#' + e[2]; if (offen.has(k)) return false; offen.set(k, e[3]); }
         for (const l of d.laeden) for (let i = 0; i < l.ware.length; i++) { const m = offen.get(l.id + '#' + i); if (l.ware[i].bestellt ? m !== l.ware[i].bestellt : m !== undefined) return false; } }
-      let vor = -Infinity; for (const e of d.lieferungen) { if (!Array.isArray(e) || e.length !== 4 || !Number.isInteger(e[0]) || e[0] < vor || !W.laeden.has(e[1]) || !(ganz(e[2]) && e[2] < W.laeden.get(e[1]).ware.length) || !(ganz(e[3]) && e[3] > 0)) return false; vor = e[0]; }
+      let vor = -Infinity; for (const e of d.lieferungen) { if (!Array.isArray(e) || e.length !== 4 || !Number.isInteger(e[0]) || e[0] < vor || !W.laeden.has(e[1]) || !(ganz(e[2]) && e[2] < ((d.laeden.find(l => l.id === e[1]) || W.laeden.get(e[1])).ware.length)) || !(ganz(e[3]) && e[3] > 0)) return false; vor = e[0]; }
       return true;
     }
     _sg_betriebe(d, S) {
@@ -526,10 +528,12 @@
     _ss_wirtschaft(d, S, auf0) {
       const W = this.T.Wi, BB = new Map(W.benannte.map(B => [B.id, B]));
       W.minute = d.minute; W.monat = d.monat; W.poolAnteil = d.poolAnteil;
-      W.lieferungen = d.lieferungen.map(e => ({ mm: e[0], L: W.laeden.get(e[1]), i: e[2], menge: e[3] }));
+      // MH-M Ü3 (Auftrag 2026-12-10-1140-ue3): Index der gespeicherten Ware → Index heute (Name; ohne Namen nur bei gleicher Länge; sonst -1 = frisch, Lieferung verfällt)
+      const idx = new Map(d.laeden.map(l => [l.id, warenIndex(l.ware, W.laeden.get(l.id).ware)]));
+      W.lieferungen = d.lieferungen.map(e => ({ mm: e[0], L: W.laeden.get(e[1]), i: idx.has(e[1]) ? idx.get(e[1])[e[2]] : e[2], menge: e[3] })).filter(e => e.i >= 0);
       for (const l of d.laeden) { const L = W.laeden.get(l.id);
         L.auf = l.auf ? auf0.get(l.id) : null; L.ap = l.ap; L.miete_pf = l.miete_pf; L.fix_pf = l.fix_pf; L.nachfrage = l.nachfrage; L.tag = l.tag; L.mon = l.mon; Object.assign(L.z, l.z);
-        l.ware.forEach((x, i) => Object.assign(L.ware[i], x)); L.benannte = l.benannte.map(id => BB.get(id)); }
+        { const m = idx.get(l.id); l.ware.forEach((x, i) => { if (m[i] >= 0) { const { n, ...rest } = x; Object.assign(L.ware[m[i]], rest); } }); } /* MH-M Ü3 */ L.benannte = l.benannte.map(id => BB.get(id)); }
       d.haeuser.forEach((h, i) => { const H_ = W.haeuser[i]; H_.tag = h[1]; H_.mon = h[2]; H_.z.tage = h[3]; H_.z.monate = h[4]; });
       for (const b of d.benannte) { const B = BB.get(b.id); B.arbeit = b.arbeit ? W.laeden.get(b.arbeit) : null; B.mon = b.mon; B.z.monate = b.monate; }
     }
