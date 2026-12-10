@@ -42158,8 +42158,16 @@
     {
      "nr": 4,
      "text": "K3 als Ganzes (in der Welt: Schicht, sichtbare Stufen, Sprungpunkte, Welttest, Hauptfassung)",
-     "status": "teilweise",
-     "fehlt": "K3b (nächster Lauf); nicht in der Hauptfassung"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/bauen-welt.txt",
+       "enthaelt": [
+        "ERGEBNIS: 8 von 8 Prüfungen grün"
+       ]
+      }
+     ]
     }
    ],
    "pruefer_vorab": "Zweiter Prüfer K3a (Unteragent, 09.12., 23:3x): 20 Befunde – Abriss nahm zu viel und löschte Baustelle; Klauen auf Baustellen fehlt; ohne Würfel stilles Amt; Ladung hängt am verschwundenen Wagen; Zustand ließ Hof über 200 und doppelte Nummern durch; Prüfsumme unvollständig; Ausgang nicht im Zustand; BU10 zahnlos; 30 Tage ungeprüft; Abstand vom Wagen ungeprüft; Regeln ohne Prüfung; schwache Prüfungen; Würfel wie im Kern; Abstände ohne Wahl; Schmieren senkt statt verhindert; Angebote, die der Kern ablehnt; Hof voll beim Klauen; Bargeld beim nachgeholten Besuch. Behandlung: Bauzettel Abschnitt 7 (alle eingearbeitet oder als Wahl/offen benannt).",
@@ -42309,19 +42317,87 @@
     {
      "nr": 1,
      "text": "Welttest zuerst: test/k3-bauen-welt.cjs mit Ausgangswert auf der Hauptfassung vor K3b und Gegenproben",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/bauen-welt-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 0 von 8"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/bauen-welt-gegenproben.txt",
+       "enthaelt": [
+        "GEGENPROBEN: 8 von 8 rot"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
      "text": "Schicht bau_schicht.js, Einbettung in welt3.py, Körper auf den Bauplätzen, Menü-Auswahl, Seite; Welttest ganz grün, Ladetest",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/bauen-welt.txt",
+       "enthaelt": [
+        "ERGEBNIS: 8 von 8 Prüfungen grün"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/bauen-ladetest.txt",
+       "enthaelt": [
+        "LADETEST: ok"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
      "text": "Kurzstand, Wahlen, Lehren, Sperre frei",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-m.md",
+       "enthaelt": [
+        "K3b"
+       ]
+      }
+     ]
     }
-   ]
+   ],
+   "pruefer_vorab": "Zweiter Prüfer K3b (Unteragent, 10.12., 01:0x): 16 Befunde – Abholen zählt Ladung im anderen Wagen; Auswahl bietet an, was der Kern ablehnt (Baustoff, Bargeld); Meldungen nach dem Laden falsch; Amt-Sprung erfindet Brief für Kartenbelegung; feste Zahl „2 Tage“; spielstand.js-Änderung nicht eingecheckt; BW6 frisch zahnlos und Laden ohne Neuladen ungeprüft; Zustand nur teilweise verglichen; Körper aus der Liste der Schicht statt aus dem Puffer; Gegenprobe letztes nur Umbenennung; BW5 Blick vor der Frist optional; Abholen/Abladen/Klauen/Meldungen ungeprüft; A11-Laden: Geld beim Amt und Bau laufen auseinander. Behandlung: 1–10, 12 eingearbeitet (Welttest 8/8, Gegenproben 8/8); 11, 13 teilweise, 15/16 offen im Kurzstand.",
+   "vorab": {
+    "f1": "art/karte3/bauplaetze.json (7 Plätze, je 4 Ecken, Bodenhöhe 3,54–3,68 m), D.k3w.laeden (Baumarkt L001 werktags 7–18, Amt L038 7–18:30) – gemessen.",
+    "f2": "Annahmen im Bauzettel Abschnitt 8 (K3.wuerfel in der Seite, Zeichenstelle genau einmal, Öffnungszeiten) – je geprüft.",
+    "f3": "Gefundener Fehler (kaputt:stadt.geld nach dem Schmieren) ist eine Ursache im Zusammenspiel bauen.js/spielstand.js – an der Stelle des Spielstands behoben (LM45); LM42 (Ereignisgrenze) weiter offen, fremd.",
+    "f4": "test/k3-bauen-welt.cjs vor der Schicht, Ausgangswert 0 von 8; Gegenproben 8.",
+    "f5": "Bilder art/karte3/bau-schulter.jpg und bau-oben.jpg (Carport fertig, Lager im Rohbau, Baugrube); der Projektinhaber sieht es mit der AKTUELL-Datei vom 10.12.",
+    "f6": "Kleinster Schritt: Schicht + Haken + Auswahl + Seite; nicht angefasst: Karte, Generator, Motor-Datei, fahren.js, fremde Kerne außer spielstand.js (markierter Abschnitt)."
+   },
+   "gelesen": {
+    "docs/plan/bausystem.md": {
+     "zitat": "Sichtbarer Baufortschritt | **Ja, in Stufen;** wenige Zwischenbilder reichen erstmal.",
+     "regel": "Baugrube, Rohbau, fertig als Platzhalter-Kästen, keine Bilder (W-K3b-2)."
+    },
+    "docs/plan/strang-lauf.md": {
+     "zitat": "Prüfung ZUERST mit Ausgangswert und Gegenproben (ein absichtlich falscher Kern muss rot werden)",
+     "regel": "Welttest BW0–BW7 vor der Schicht, Ausgangswert 0 von 8, Gegenproben 8."
+    },
+    "docs/plan/mehrspieler.md": {
+     "zitat": "**Speichern und Übertragen sind dieselbe Sache.** Eine Art, den Zustand aufzuschreiben, für beides.",
+     "regel": "Zustand des Kerns (zustand_lies) reist unverändert in der Seite (W-K3b-4)."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "Zweiter Prüfer als Unteragent; 16 Befunde, Behandlung in pruefer_vorab und Kurzstand."
+    }
+   }
   },
   {
    "id": "2026-12-10-0050-h2b3",
