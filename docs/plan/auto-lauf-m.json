@@ -1,9 +1,9 @@
 {
- "status": "frei",
- "start": "2026-12-10 00:18",
- "herzschlag": "2026-12-10 01:48",
+ "status": "läuft",
+ "start": "2026-12-10 02:18",
+ "herzschlag": "2026-12-10 02:18",
  "strang": "M",
- "auftrag": "2026-12-10-0019-k3b",
- "paket": "K3 fertig (K3b: Bausystem in der Welt; Welttest 8/8, Gegenproben 8/8, Ladetest ok, AKTUELL_2026-12-10); nächstes K4",
+ "auftrag": "2026-12-10-0218-f2",
+ "paket": "F2 Lenkrad doppelt (dann M1b, M1c, Antworten 01:49)",
  "notiz": "Eigene Sperre seit 09.12., 01:30 (gleichzeitig bauen) · Hinweis Lauf H (2026-12-09 01:36): M0 macht der H-Lauf seit 00:48 (Auftrag 2026-12-09-0048-m0); steht M0 noch nicht in erledigt_m, nicht doppelt anfangen – mit M1 beginnen."
 }
