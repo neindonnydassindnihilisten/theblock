@@ -1,9 +1,10 @@
 {
  "status": "läuft",
- "start": "2026-12-10 05:49",
- "herzschlag": "2026-12-10 06:19",
+ "start": "2026-12-10 06:49",
+ "herzschlag": "2026-12-10 07:00",
  "strang": "H",
- "auftrag": "2026-12-10-0549-schleife2",
- "paket": "Lauf H 23: Spielrunde schärfen – SR3e/SR9b, Gegenproben laufen",
- "notiz": "Lauf H 23 begonnen 2026-12-10 05:49"
+ "auftrag": "2026-12-10-0649-h24",
+ "paket": "Lauf H 24: HF1a Planer src/k3/fassade_plan.js (HF1c/HF2a/HF3 grün, HF1a wartet auf Teile, HF1b auf Erzeuger); zweiter Prüfer",
+ "notiz": "Lauf H 23 · Nächstes: Kurzstand H „Nächstes Paket“ (nach Lauf 23). Abnahme fremd rot wie bisher: Quellen-Check (anderes System), Übergabe-Pfade AKTUELL_2026-12-07/-09.",
+ "ende": ""
 }

@@ -1,0 +1,8 @@
+Muster ohne Mutation (Prüfmittel, Muster-Erzeuger) (367 Ladentüren in Typ A): HF1a grün · HF1b grün · HF1c grün · HF2a grün · HF3 grün
+Gegenprobe achse → HF1c rot (3862)
+Gegenprobe bildversatz → HF1a rot (561)
+Gegenprobe durchgang → HF1b rot (3301)
+Gegenprobe bandimfeld → HF2a rot (328)
+Gegenprobe ueberhaustuer → HF3 rot (757)
+Gegenprobe zuschmal → HF3 rot (328)
+Gegenproben: 6 von 6 rot

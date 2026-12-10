@@ -43303,13 +43303,50 @@
    "anforderungen": [
     {
      "nr": 1,
-     "text": "SR3e und SR9b im Welttest, Ausgangswert auf der Hauptfassung, Gegenprobe rot",
-     "status": "offen"
+     "text": "SR3e (Kamera ≠ Körper, Ziel hinter dem Fadenkreuz) und SR9b (Beutel, Stadtplan, Drinnen, Auto, Flug einzeln) im Welttest; Ausgangswert auf der Hauptfassung 8201f2a02025; Gegenproben rot",
+     "status": "erfüllt",
+     "beleg": "art/karte3/spielrunde/sr-vorher-lauf23.txt, sr-gegenprobe-blickfigur-lauf23.txt, sr-gegenprobe-offenfrei-lauf23.txt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/spielrunde/sr-gegenprobe-blickfigur-lauf23.txt",
+       "enthaelt": [
+        "SR3e Körper quer, Fadenkreuz auf dem Läufer – kein Treffer"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/spielrunde/sr-gegenprobe-offenfrei-lauf23.txt",
+       "enthaelt": [
+        "SR9b drinnen: Kampf trotz Sperre",
+        "SR9b flug: Kampf trotz Sperre"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
-     "text": "Gefundene Fehler behoben, Welttest grün, Ladetest (falls Neubau), Kurzstand, Abnahme",
-     "status": "offen"
+     "text": "Gefundene Fehler: keine in der Schicht (Ausgangswert-Rot waren zwei Testfehler: Leben ohne Stand, Beutel-Klick rüstet aus); voller Welttest SR1–SR9b grün auf der Hauptfassung; keine Neubau nötig; Kurzstand, Abnahme",
+     "status": "erfüllt",
+     "beleg": "art/karte3/spielrunde/sr-haupt-lauf23.txt, docs/plan/kurzstand-h.md",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/spielrunde/sr-haupt-lauf23.txt",
+       "enthaelt": [
+        "SPIELRUNDE-WELT: ALLES GRÜN",
+        "SR3e",
+        "SR9b"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-h.md",
+       "enthaelt": [
+        "Lauf 23"
+       ]
+      }
+     ]
     }
    ],
    "gelesen": {
@@ -43453,6 +43490,36 @@
     "f5": "Bild aus Schulter-Sicht am Markt: vorher art/karte3/n1/vorher.jpg, nachher nachher.jpg; der Projektinhaber sieht es in der Mittagsfassung 12:00 (Sprungpunkt „Test: Leute – verschieden, Polizei zu Fuß“).",
     "f6": "Kleinster Schritt: Schalter ?spiegel=1 / ?leutebunt=0 schalten zurück; Farben und Uniform sind Wahlen W-N1-1/2 (kippbar). Nicht angefasst: Motor-Datei, Kerne, Karte, Bilder."
    }
+  },
+  {
+   "id": "2026-12-10-0649-hf1a",
+   "zeit": "2026-12-10 06:49",
+   "eingetragen": "2026-12-10 06:5x",
+   "wortlaut": "Geplanter Lauf Strang H (strang-lauf.md 6b, 10d(4)): HF1 Fassadensystem, EG Gründerzeit-Altbau – Teil HF1a: Vorbilder sammeln, Maßtabelle Typ A (daten/haustypen.json), Prüfung HF1/HF3 zuerst mit Ausgangswert. Auftrag des Projektinhabers 10.12., 03:14 („Generell muss die Architektur nach einem sinnvollen logischen System gebaut werden … Wir brauchen ja \"echte\" häuser“); Okay Bauzettel 03:22 (Probe zuerst), Bildbeschreibung 03:25.",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "haeuser-innen",
+   "deutung": "Nur eigene Dateien (10d(4): großer Umbau nebenher, erst nach Okay in die Spieldatei). Keine Rasteränderung, kein fal in diesem Teil, Spieldatei unverändert.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Vorbilder mit Quelle (Maße Gründerzeit-EG mit Laden: Achse, EG-Höhe, Sockel, Schaufenster, Ladentür, Haustür) in art/vorbilder/fassade-1210/ abgelegt; keine Zahl der Tabelle ohne Vorbild",
+     "status": "offen"
+    },
+    {
+     "nr": 2,
+     "text": "Maßtabelle Typ A daten/haustypen.json mit Quelle je Zahl",
+     "status": "offen"
+    },
+    {
+     "nr": 3,
+     "text": "Prüfung HF1/HF3 (test/k3-fassade.cjs) vor dem Bau mit Ausgangswert und Gegenproben",
+     "status": "offen"
+    }
+   ]
   }
  ]
 }

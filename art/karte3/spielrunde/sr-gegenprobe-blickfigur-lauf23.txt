@@ -1,0 +1,11 @@
+Datei: /home/user/theblock/dist/der-block-spiel-raster-stadt.html 42.37 MB · Gegenprobe blickfigur
+SR1 Sprungpunkte: [[36,"Test: Spielrunde – Waffe, Leute, Polizei","Neu zum Testen"]]
+SR2 Hand: pistole
+SR3d erster Klick in der Schulter-Sicht: {"modus":1,"z0":0,"schuesse":0,"gefangen":true,"fangen":1}
+SR3 Maus links (Pistole): {"ziel":true,"schuesse":1,"leben":75,"l0":100}
+SR3e Kamera ≠ Körper: {"quer":{"gier":4.71,"koerper":6.28,"modus":1,"gefangen":true,"schuesse":1,"l0":100,"leben":100,"hand":"pistole"},"hinten":{"gier":7.85,"koerper":4.71,"modus":1,"gefangen":true,"schuesse":1,"l0":100,"leben":100,"hand":"pistole"}}
+SR3c Taste R: {"mag":5,"laedt":"pistole","mag2":12,"hand":"pistole"}
+SR9 Sperrfälle: {"s0":7,"n0":1,"menue_schuesse":0,"menue_nachladen":0,"s_vor":8,"gedrueckt_schuesse":1,"danach_schuesse":0,"gehalten":false}
+SR9b Sperrfälle einzeln: {"hand0":"pistole","beutel":{"an":true,"aus":true,"hand":null,"schuesse":0,"nachladen":0},"stadtplan":{"an":true,"aus":true,"hand":"pistole","schuesse":0,"nachladen":0},"drinnen":{"an":true,"aus":true,"hand":"pistole","schuesse":0,"nachladen":0},"auto":{"an":true,"aus":true,"hand":"pistole","schuesse":0,"nachladen":0},"flug":{"an":true,"aus":true,"hand":"pistole","schuesse":0,"nachladen":0},"danach":1,"lage":{"frei":true,"letzte":"","fangen":1,"gefangen":true,"modus":1,"auto":false,"hand":"pistole","lade":null,"darf":null}}
+SR_BIS=9b: Ende nach SR9b (nur Fehlersuche, kein Abnahmelauf)
+FEHLER ["SR3e Körper quer, Fadenkreuz auf dem Läufer – kein Treffer: {\"gier\":4.71,\"koerper\":6.28,\"modus\":1,\"gefangen\":true,\"schuesse\":1,\"l0\":100,\"leben\":100,\"hand\":\"pistole\"}"]

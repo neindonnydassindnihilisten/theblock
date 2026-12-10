@@ -1,0 +1,25 @@
+AUSGANGSWERT heute (367 Ladentüren in Typ A): HF1a 3629 rot · HF1b grün · HF1c 3629 rot · HF2a 367 rot · HF3 197 rot
+  HF1a L149 A2 schau Loch 6.83–9.75/1.21–3.83 Bild 6.77–9.87/1.05–3.35 (0.48 m)
+  HF1a L149 A3 tuer Loch 10.30–12.30/0.00–2.70 Bild 10.19–12.51/0.00–2.81 (0.21 m)
+  HF1a L062 A3 schau Loch 7.01–9.76/1.21–3.83 Bild 6.94–9.89/1.05–3.35 (0.48 m)
+  HF1a L062 A4 tuer Loch 10.32–12.32/0.00–2.70 Bild 10.21–12.53/0.00–2.81 (0.21 m)
+  HF1a L054 A1 schau Loch 3.29–5.98/1.21–3.83 Bild 3.21–6.10/1.05–3.35 (0.48 m)
+  HF1a L054 A2 tuer Loch 6.53–8.53/0.00–2.70 Bild 6.42–8.74/0.00–2.81 (0.21 m)
+  HF1c L149 A2 schau 2.92 × 1.21–3.83 statt 2.70 × 0.50–3.10
+  HF1c L149 A3 tuer 2.00 × 0.00–2.70 statt 1.00 × 0.00–2.20
+  HF1c L062 A3 schau 2.75 × 1.21–3.83 statt 2.54 × 0.50–3.10
+  HF1c L062 A4 tuer 2.00 × 0.00–2.70 statt 1.00 × 0.00–2.20
+  HF1c L054 A1 schau 2.69 × 1.21–3.83 statt 2.47 × 0.50–3.10
+  HF1c L054 A2 tuer 2.00 × 0.00–2.70 statt 1.00 × 0.00–2.20
+  HF2a L149 kein durchgehendes Band
+  HF2a L062 kein durchgehendes Band
+  HF2a L054 kein durchgehendes Band
+  HF2a L468 kein durchgehendes Band
+  HF2a L106 kein durchgehendes Band
+  HF2a L109 kein durchgehendes Band
+  HF3 L149 boxkeller 2 Achsen, zu schmal (frei daneben, Höchstmaß 3)
+  HF3 L062 klamotten 2 Achsen, zu schmal (frei daneben, Höchstmaß 4)
+  HF3 L054 klamotten 2 Achsen, zu schmal (frei daneben, Höchstmaß 4)
+  HF3 L468 eckladen 2 Achsen, zu schmal (frei daneben, Höchstmaß 3)
+  HF3 L109 kneipe 2 Achsen, zu schmal (frei daneben, Höchstmaß 3)
+  HF3 L091 blumen 2 Achsen, zu schmal (frei daneben, Höchstmaß 3)

@@ -1,0 +1,13 @@
+Zeit 16 ms; gleich true
+Achsen je Front { '1': 39, '2': 131, '3': 161, '4': 36 } Fronten 367 Haustüren 2934 ohne 0 []
+unter Mindestmaß 48 L360 bank 1/3 | L401 schuhe 1/2 | L059 klamotten 2/3 | L073 friseur 1/2 | L089 blumen 1/2 | L414 klamotten 2/3 | L419 klamotten 1/3 | L361 bank 2/3 | L400 schuhe 1/2 | L055 klamotten 1/3 | L065 cafe 1/2 | L069 friseur 1/2
+1 [ 'L360/100924/bank', 'L401/100926/schuhe', 'L111/100938/imbiss' ] 2 [ 'L106/100708/kneipe', 'L066/100922/cafe', 'L059/100941/klamotten' ] 3 [
+  'L149/100492/boxkeller',
+  'L054/100668/klamotten',
+  'L468/100686/eckladen'
+] 4 [
+  'L062/100516/klamotten',
+  'L031/100949/supermarkt',
+  'L058/100983/klamotten'
+]
+L145 {"laden":"L145","haus":102455,"wand":4,"achsen":[1,2,3],"band":{"u0":2.669,"u1":10.708},"teile":[{"achse":1,"art":"schau","key":"hf_schau_42","loch":{"u0":2.979,"u1":5.029,"y0":0.5,"y1":3.1},"mitte":4.004},{"achse":2,"art":"schau","key":"hf_schau_42","loch":{"u0":5.649,"u1":7.698,"y0":0.5,"y1":3.1},"mitte":6.674},{"achse":3,"art":"tuer","key":"hf_tuer_42","loch":{"u0":8.858,"u1":9.858,"y0":0,"y1":2.2},"mitte":9.358}]}
