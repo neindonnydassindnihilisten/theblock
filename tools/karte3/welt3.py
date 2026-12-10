@@ -2084,6 +2084,18 @@ if os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1':
         fehlt='Figuren sind gestellte Papierpuppen aus Strichen (Stop-Motion-Phasen, 10 Bilder/s), noch keine gezeichneten Phasen von fal (Teil Pb); keine vier Stile, kein Ragdoll, keine Wurfwaffen; '
               'Figuren der Schicht werden von Kisten nicht verdeckt, nur von Hauswänden; Leute und Polizei reagieren über die vorhandenen Kerne (Zeugen, Fahndung), Polizisten zu Fuß gibt es nicht.'))
 # MH-H P Ende
+# MH-H S Anfang (Strang H, Lauf 21, Auftrag 2026-12-10-0350-schleife, Bauzettel docs/plan/bauzettel-spielrunde-mh.md): Spielrunde – Kampf mit Maus gegen echte Leute.
+# Sprungpunkt am Markt (gleiche Stelle wie „Test: Gesamt – Markt“: Halt am Markt, viele Läufer). Nur mit SPIEL=1, MH_H=1 und MH_HS=1.
+if os.environ.get('MH_HS') == '1' and os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1':
+    _gm = next((o for o in D['orte'] if o['n'].startswith('Test: Gesamt – Markt')), None); assert _gm, 'Spielrunde: Sprungpunkt am Markt fehlt (AUSBAU_A–D nötig)'
+    D['orte'].insert(1, dict(n='Test: Spielrunde – Waffe, Leute, Polizei', x=_gm['x'], z=_gm['z'], blick=_gm['blick'], fest=1, neu=1, k='Neu zum Testen',
+        soll='So probierst du die Schleife (Mittagsfassung 10.12., strang-lauf.md 10c): U öffnet das Entwickler-Menü – „Entwickler: Pistole in die Hand“ (oder „alle Schusswaffen …“). '
+             'Schulter-Sicht, Maus links auf einen Läufer: Schuss (gehalten: weiter im Takt), R: nachladen. Ohne Schusswaffe („Waffe weg (Faust)“ im Menü L) ist Maus links ein Faustschlag. '
+             'Die Leute fliehen oder gaffen; wer es sah, geht zur Telefonzelle und meldet – erst dann steigt die Fahndung (rund 45 s). Die Streife kommt (rund 1–2 min), steigt aus und greift zu; ab Stufe 2 schießt sie. '
+             'Abschütteln: weg, außer Sicht (zu Fuß, im geklauten Auto mit F), Kleidung wechseln – nach einer Weile ohne Sichtung endet die Fahndung.',
+        fehlt='Polizisten sind noch keine eigenen Figuren (Streife als Wagen, Zugriff zu Fuß als Abstand gerechnet) – auf Polizei schießen geht noch nicht; Leute sehen fast gleich aus (Paket N1, Strang M); '
+              'Getroffene liegen ohne eigenes Bild; kein Waffenrad, Zielen ohne Fadenkreuz-Streuung; die Zeiten bis zur Fahndung folgen der Regel „nur mit Zeugen“ (Entscheidung 11.11.).'))
+# MH-H S Ende
 # MH-H H1 Anfang (Strang H, Auftrag 2026-12-09-0949-h1c, Bauzettel docs/plan/bauzettel-haeuser-innen-mh.md Abschnitt H1c): Häuser begehbar im Umkreis 60 m.
 # Sprungpunkt 2,5 m vor der Haustür des Altbaus 103220 (Haus G1639, 5 Geschosse, in der Prüfung H1 ganz grün). Nur mit SPIEL=1 und MH_H=1.
 if os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1' and D.get('rasterKeys'):   # gleiche Bedingung wie die Schicht (Befund 30)
@@ -2608,6 +2620,11 @@ if os.environ.get('MH_H2') == '1' and os.environ.get('MH_H') == '1' and os.envir
     _k = html.rindex('</script></body></html>')
     html = html[:_k] + '</script><script>' + open('src/k3/laden_theke.js').read() + '\n;' + open('tools/karte3/laden_theke_schicht.js').read() + html[_k:]
 # MH-H H2b Ende
+# MH-H S Anfang: Schicht „Spielrunde“ (Maus und Taste auf die Kerne schuss.js und nahkampf.js) – nur mit MH_HS=1
+if os.environ.get('MH_HS') == '1' and os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1':
+    _k = html.rindex('</script></body></html>')
+    html = html[:_k] + '</script><script>' + open('tools/karte3/kampf_welt_schicht.js').read() + html[_k:]
+# MH-H S Ende
 # MH-M M1c Anfang: Kern der Aktionsschicht und ihre Schicht in der Seite (nach allen Proben; nur mit SPIEL=1 und MH_M=1)
 if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
     _k = html.rindex('</script></body></html>')

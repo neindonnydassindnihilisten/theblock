@@ -1,0 +1,10 @@
+Datei: /tmp/w21/haupt.html 42.36 MB 
+SR1 Sprungpunkte: []
+SR2 Hand: Knopf fehlt
+SR3 Maus links (Pistole): {"ziel":true,"schuesse":0,"leben":null,"l0":100}
+SR3c Taste R: {"mag":0,"laedt":null,"mag2":0}
+SR3b Maus links (Faust): {"m":true,"ok":true,"hand":"faust","treffer":0}
+SR4–SR7 Lauf: {"stufe":0,"punkte":0,"mind":435,"reaktionen":19,"fliehen":4,"zugriffe":0,"polizei_schuesse":0,"tempo":30}
+SR8 Abschütteln: {"stufe0":0,"stufe":0,"echt_s":0}
+SPIELRUNDE-WELT: FEHLER ["SR1 Sprungpunkt „Test: Spielrunde …“: 0","SR2 Pistole nicht in der Hand: Knopf fehlt","SR3 Maus links schießt nicht auf den Läufer: {\"ziel\":true,\"schuesse\":0,\"leben\":null,\"l0\":100}","SR3c R lädt nicht nach: {\"mag\":0,\"laedt\":null,\"mag2\":0}","SR3b Maus links schlägt nicht: {\"m\":true,\"ok\":true,\"hand\":\"faust\",\"treffer\":0}","SR5 Fahndung nicht in 120 s: undefined","SR6 Polizei nicht in 60 m binnen 240 s (nächste 435 m)","SR7 Polizei handelt nicht (Zugriff oder Schuss) binnen 240 s"]
+rc=1

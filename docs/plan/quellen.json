@@ -663,14 +663,14 @@
    ],
    "hinweis": "AUSBAU-C Anfang/Ende: angelegt 29.11.2026 (Ausbau-Lauf 4 der Spur C, Paket C4 Reaktionen auf Kampf). Eigene Wahlen stehen in docs/plan/wahlen-c.md.",
    "stand": {
-    "docs/plan/ausbau-1127.md": "c704dc3e8634",
-    "docs/plan/erfahrungen.md": "451d269c5a7a",
+    "docs/plan/ausbau-1127.md": "12a440fab722",
+    "docs/plan/erfahrungen.md": "ed84029117f9",
     "docs/plan/verbindungen.md": "b102dc7ac3ce",
     "docs/plan/pruefer-vorlage.md": "f491d0581eee",
     "docs/plan/bauzettel-nahkampf-ab.md": "90b18c641ab1",
     "docs/plan/bauzettel-schusswaffen-ab.md": "00a0f0ac26dd"
    },
-   "abgeglichen": "2026-11-30"
+   "abgeglichen": "2026-12-10"
   },
   "crews": {
    "doc": "docs/plan/bauzettel-crews-ab.md",
