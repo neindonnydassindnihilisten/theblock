@@ -5,7 +5,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
-const KERN = path.join(ROOT, 'tools/fundament/fundament.js');
+const KERN = process.env.FUNDAMENT_KERN || path.join(ROOT, 'tools/fundament/fundament.js');   // FUNDAMENT_KERN: Gegenprobe (test/fundament-gegenproben.cjs)
 const ergebnis = [];
 function pruefe(nr, text, fn) {
   let ok = false, info = '';
@@ -98,7 +98,7 @@ pruefe('FU4', 'Zeitsprung über 3 Tage mit 1 000 Meldungen: jedes System genau e
 });
 
 // ---------- FU5 Ereignisweg ----------
-pruefe('FU5', 'Ereignis: gemeldet in Runde n, an in Runde n+1; Zeugen nach Sicht und Gehör; über 200 je Spielminute gezählt', () => {
+pruefe('FU5', 'Ereignis: gemeldet in Runde n, an in Runde n+1; Zeugen nach Sicht und Gehör; über 200 je Spielminute gezählt; Chronik eine Spielwoche, dann Zahl je Gebiet', () => {
   if (!F) return ohneKern();
   const W = F.neueWelt({ saat: 5 });
   // Zeugen: vier Figuren um den Tatort (1000, 1000); eine Wand blockt die Sicht zur Figur 'hinterwand'
@@ -117,7 +117,13 @@ pruefe('FU5', 'Ereignis: gemeldet in Runde n, an in Runde n+1; Zeugen nach Sicht
   W2.anmelden('flut', { reihe: 'folgen', schritt(W) { if (W.runde === 1) for (let i = 0; i < 250; i++) W.ereignisse.melde('flut', { x: 0, z: 0 }); } });
   for (let i = 0; i < 3; i++) W2.schritt();
   const grenze = n === 200 && W2.ereignisse.verworfen === 50;
-  return { ok: weg && zeugenOk && grenze, info: `Weg=${weg} Zeugen=${JSON.stringify(zeugen)} Grenze: verteilt ${n}, verworfen ${W2.ereignisse.verworfen}` };
+  // Chronik (Dudel, 10.12., 18:40): die Tat mit Zeugen steht einzeln drin, nach 6 Tagen noch, nach 8 Tagen nur als Zahl je Gebiet
+  W.setzeGebiet(() => 'Probe');
+  const c0 = W.chronik.taten.length === 1 && JSON.stringify(W.chronik.taten[0].gesehen) === '["nah10"]';
+  W.springe(6 * 86400); const c6 = W.chronik.taten.length === 1;
+  W.springe(2 * 86400); const c8 = W.chronik.taten.length === 0 && W.chronik.gebiete['–'] === 1;
+  const chronik = c0 && c6 && c8;
+  return { ok: weg && zeugenOk && grenze && chronik, info: `Weg=${weg} Zeugen=${JSON.stringify(zeugen)} Grenze: verteilt ${n}, verworfen ${W2.ereignisse.verworfen} · Chronik: sofort ${c0}, nach 6 Tagen ${c6}, nach 8 Tagen ${c8} ${JSON.stringify(W.chronik.gebiete)}` };
 });
 
 // ---------- FU6 Speicherweg ----------
@@ -157,15 +163,18 @@ pruefe('FU7', 'Stufen nah/mittel/fern mit 3 500 Probe-Punkten: Kontingente gehal
   let maxNah = 0, maxMittel = 0, maxWechsel = 0, zeit = 0, runden = 0;
   const weg = [[200, 200], [1500, 1500], [2100, 400]];
   for (const [x, zz] of weg) { W.stufen.spieler(x, zz); for (let i = 0; i < 300; i++) { const a = process.hrtime.bigint(); W.schritt(); zeit += Number(process.hrtime.bigint() - a) / 1e6; runden++; maxNah = Math.max(maxNah, W.stufen.zahl('nah')); maxMittel = Math.max(maxMittel, W.stufen.zahl('mittel')); maxWechsel = Math.max(maxWechsel, W.stufen.wechselLetzteRunde); } }
-  // Flackern: Spieler pendelt so, dass ein Punkt zwischen „knapp drinnen“ und „knapp draußen“ wechselt
-  W.stufen.figur('rand', 1000, 1000); let wechsel = 0, wechselM = 0, vorher = null;
-  for (let i = 0; i < 400; i++) { W.stufen.spieler(1000 + (i % 2 ? K.nah - 3 : K.nah + 8), 1000); W.schritt(); const st = W.stufen.ist('rand'); if (vorher && st !== vorher) wechsel++; vorher = st; }
-  vorher = null; for (let i = 0; i < 400; i++) { W.stufen.spieler(1000 + (i % 2 ? K.mittel - 3 : K.mittel + 8), 1000); W.schritt(); const st = W.stufen.ist('rand'); if (vorher && st !== vorher) wechselM++; vorher = st; }
-  // nichts hängt: ein Punkt weit draußen ist nach begrenzter Zeit fern
-  W.stufen.spieler(0, 0); let rundenBisFern = 0; while (W.stufen.ist('rand') !== 'fern' && rundenBisFern < 10 * SEK) { W.schritt(); rundenBisFern++; }
+  // Flackern: eigene, dünne Welt (sonst misst die Prüfung das Kontingent oder den Nachlauf nach einem Sprung des Spielers – Befund 10.12., 18:5x).
+  // Spieler steht erst ruhig knapp außerhalb, dann pendelt er so, dass der Punkt zwischen „knapp drinnen“ und „knapp draußen“ wechselt.
+  const R = F.neueWelt({ saat: 22 }); R.stufen.figur('rand', 1000, 1000); for (let i = 0; i < 20; i++) R.stufen.figur('q' + i, 1000 + i * 37, 1300 - i * 11);
+  const pendel = (grenze) => { R.stufen.spieler(1000 + grenze + 8, 1000); for (let i = 0; i < 60; i++) R.schritt(); let w = 0, vorher = R.stufen.ist('rand');
+    for (let i = 0; i < 400; i++) { R.stufen.spieler(1000 + (i % 2 ? grenze - 3 : grenze + 8), 1000); R.schritt(); const st = R.stufen.ist('rand'); if (st !== vorher) w++; vorher = st; } return w; };
+  const wechsel = pendel(K.nah), wechselM = pendel(K.mittel);
+  // nichts hängt: nach dem Sprung des Spielers weit weg ist der Punkt nach begrenzter Zeit fern
+  R.stufen.spieler(1000, 1100); for (let i = 0; i < 60; i++) R.schritt(); const vorFern = R.stufen.ist('rand');
+  R.stufen.spieler(0, 2304); let rundenBisFern = 0; while (R.stufen.ist('rand') !== 'fern' && rundenBisFern < 10 * SEK) { R.schritt(); rundenBisFern++; }
   const mittel = zeit / runden;
-  const ok = maxNah <= K.kontingentNah && maxMittel <= K.kontingentMittel && maxMittel > 0 && maxWechsel <= K.wechselJeRunde && wechsel <= 1 && wechselM <= 1 && W.stufen.ist('rand') === 'fern' && mittel < 4;
-  return { ok, info: `max nah ${maxNah}/${K.kontingentNah}, max mittel ${maxMittel}/${K.kontingentMittel}, max Wechsel ${maxWechsel}/${K.wechselJeRunde}, Flackern nah ${wechsel} mittel ${wechselM}, bis fern ${rundenBisFern} Runden, Runde im Mittel ${mittel.toFixed(3)} ms` };
+  const ok = maxNah <= K.kontingentNah && maxMittel <= K.kontingentMittel && maxMittel > 0 && maxWechsel <= K.wechselJeRunde && wechsel <= 1 && wechselM <= 1 && vorFern === 'nah' && R.stufen.ist('rand') === 'fern' && mittel < 4;
+  return { ok, info: `max nah ${maxNah}/${K.kontingentNah}, max mittel ${maxMittel}/${K.kontingentMittel}, max Wechsel ${maxWechsel}/${K.wechselJeRunde}, Flackern nah ${wechsel} mittel ${wechselM}, vorher ${vorFern}, bis fern ${rundenBisFern} Runden, Runde im Mittel ${mittel.toFixed(3)} ms` };
 });
 
 // ---------- FU8 Tasten ----------

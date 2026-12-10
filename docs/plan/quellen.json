@@ -1085,6 +1085,24 @@
     "docs/plan/pruefer-vorlage.md": "f491d0581eee"
    },
    "abgeglichen": "2026-12-10"
+  },
+  "fundament": {
+   "doc": "docs/plan/bauzettel-fundament.md",
+   "abschnitt": "## Quellen",
+   "lesen": [
+    "docs/plan/verbindungen.md",
+    "docs/plan/mehrspieler.md",
+    "docs/plan/bauzettel-zeitsprung-mh.md",
+    "docs/plan/bauzettel-speicherweg-mh.md"
+   ],
+   "abgeglichen": "2026-12-10",
+   "stand": {
+    "docs/plan/verbindungen.md": "b102dc7ac3ce",
+    "docs/plan/mehrspieler.md": "75f5a1f4c0d0",
+    "docs/plan/bauzettel-zeitsprung-mh.md": "82d708219152",
+    "docs/plan/bauzettel-speicherweg-mh.md": "4c9887f98ce1"
+   },
+   "hinweis": "angelegt 10.12.2026 (Auftrag 2026-12-10-1832-fundament): Fundament für das neue Spiel auf der leeren Stadt."
   }
  },
  "eintraege": [

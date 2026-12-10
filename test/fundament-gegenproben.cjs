@@ -1,0 +1,37 @@
+// THE BLOCK – Gegenproben zur Prüfung des Fundaments (Auftrag 2026-12-10-1832-fundament). Jede Gegenprobe baut eine absichtlich falsche Fassung
+// des Kerns (Textersatz in einer Kopie, der echte Kern bleibt unberührt) und verlangt, dass die genannte Prüfung in test/fundament.cjs rot wird.
+// Aufruf: node test/fundament-gegenproben.cjs
+'use strict';
+const fs = require('fs'), path = require('path'), os = require('os'), { spawnSync } = require('child_process');
+const ROOT = path.resolve(__dirname, '..'), KERN = fs.readFileSync(path.join(ROOT, 'tools/fundament/fundament.js'), 'utf8');
+const G = [
+  ['uhr_im_bild', 'FU1', 'this.rest += Math.max(0, echt);', 'this.rest += Math.max(0, echt); this.uhr.t += Math.max(0, echt) * TEMPO;'],
+  ['zufall_math', 'FU2', 'zahl() { let t = (this.s', 'zahl() { return Math.random(); let t = (this.s'],
+  ['pause_wirkt_nicht', 'FU3', 'if (this.pausiert) { this.rest = 0; return 0; }', ''],
+  ['grenze_uhrminute', 'FU4', 'm = Math.floor(t / 60), n = this.jeMin', 'm = Math.floor(this.W.uhr.t / 60), n = this.jeMin'],
+  ['sprung_doppelt', 'FU4', 'for (const s of this.systeme) if (s.def.springe) s.def.springe(von, bis, this);', 'for (const s of this.systeme) if (s.def.springe) { s.def.springe(von, bis, this); s.def.springe(von, bis, this); }'],
+  ['sofort_verteilen', 'FU5', 'this.neu.push(ev); return ev.nr;', 'this.neu.push(ev); this.verteile(); return ev.nr;'],
+  ['zeugen_ohne_sicht', 'FU5', 'if (d <= e.sicht && sicht(e.x, e.z, f.x, f.z))', 'if (d <= e.sicht)'],
+  ['chronik_nie_falten', 'FU5', 'falte() { const grenze', 'falte() { return; const grenze'],
+  ['schreiben_vor_pruefen', 'FU6', "if (!ok) return { ok: false, grund: 'kaputt:' + k }; }", "if (!ok) return { ok: false, grund: 'kaputt:' + k }; z.schreibe(kopie(d.teile[k])); }"],
+  ['zufall_nicht_gespeichert', 'FU6', 'schreibe: d => { for (const [k, s] of Object.entries(d)) this.zufall(k).s = s; }', 'schreibe: d => {}'],
+  ['siegel_ignoriert', 'FU6', "if (d.siegel !== hash(JSON.stringify(d.teile))) return", 'if (false) return'],
+  ['kein_rand', 'FU7', "(f.st === 'nah' && d <= K.nahRaus)", '(false)'],
+  // Kontingent hat zwei Riegel (Auswahl und Sperre beim Aufstieg); die Gegenprobe nimmt beide weg
+  ['kein_kontingent', 'FU7', ['const sollNah = new Set(willNah.slice(0, K.kontingentNah)', "if (this.n[s] >= (s === 'nah' ? K.kontingentNah : K.kontingentMittel)) continue;"], ['const sollNah = new Set(willNah', '']],
+  ['wechsel_unbegrenzt', 'FU7', 'for (const [f, s] of ab) { if (w >= K.wechselJeRunde) break;', 'for (const [f, s] of ab) {'],
+];
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'fundament-gp-'));
+let gut = 0; const zeilen = [];
+for (const [name, soll, alt, neu] of G) {
+  const alte = [].concat(alt), neue = [].concat(neu); let text = KERN;
+  if (alte.some(a => !KERN.includes(a))) { zeilen.push(`FEHLT ${name}: Stelle im Kern nicht gefunden – Gegenprobe veraltet`); continue; }
+  alte.forEach((a, i) => { text = text.replace(a, neue[i]); });
+  const datei = path.join(tmp, name + '.js'); fs.writeFileSync(datei, text);
+  const r = spawnSync(process.execPath, [path.join(ROOT, 'test/fundament.cjs'), '--json'], { env: { ...process.env, FUNDAMENT_KERN: datei }, encoding: 'utf8', timeout: 600000 });
+  let erg = []; try { erg = JSON.parse(r.stdout.trim().split('\n').pop()); } catch (e) { zeilen.push(`FEHLER ${name}: keine Ausgabe (${(r.stderr || '').slice(0, 200)})`); continue; }
+  const rot = erg.filter(e => !e.ok).map(e => e.nr), ok = rot.includes(soll);
+  if (ok) gut++; zeilen.push(`${ok ? 'rot wie verlangt' : 'NICHT ROT       '} ${name.padEnd(26)} soll ${soll} rot · rot: ${rot.join(', ')}`);
+}
+console.log(zeilen.join('\n')); console.log(`Gegenproben: ${gut} von ${G.length} rot`);
+process.exit(gut === G.length ? 0 : 1);

@@ -1,0 +1,4 @@
+{
+ "hinweis": "THE BLOCK – Preis- und Wirkungstabelle (Ü3; Bauzettel docs/plan/bauzettel-fundament.md 2.9). Einzige Stelle für Preis und Wirkung jeder Ware. Rahmen seit 10.12.2026, leer bis Stufe 4 (Füllung aus daten/preise.json). Aufbau je Ware: \"<id>\": {\"name\": \"…\", \"preis_dm\": 0.0, \"wirkung\": {…}, \"quelle\": \"…\"}.",
+ "waren": {}
+}

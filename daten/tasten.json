@@ -1,0 +1,291 @@
+{
+ "hinweis": "THE BLOCK – Tastentabelle (B1-F4; Gesamtplan Teil F „Tasten einzeln“, 10.12.2026). Einzige Stelle für Tasten: der Motor fragt nur Handlungen ab, nie eine Taste. Tasten als Stelle auf der Tastatur (KeyboardEvent.code). „entwickler“: wirkt nur im Entwickler-Modus. „tut_heute“: hat in der leeren Stadt schon eine Wirkung. Offen: Automatik (kommt mit Teil 6).",
+ "handlungen": {
+  "vor": {
+   "tasten": [
+    "KeyW"
+   ],
+   "was": "vorwärts gehen, im Auto Gas",
+   "quelle": "F5, 15:56",
+   "tut_heute": true
+  },
+  "links": {
+   "tasten": [
+    "KeyA"
+   ],
+   "was": "links",
+   "quelle": "F5, 15:56",
+   "tut_heute": true
+  },
+  "zurueck": {
+   "tasten": [
+    "KeyS"
+   ],
+   "was": "zu Fuß zurück, im Auto nur Bremse (rückwärts mit W im R-Gang)",
+   "quelle": "F5, 15:56; Bauzettel Fahren K3 Abschnitt 67",
+   "tut_heute": true
+  },
+  "rechts": {
+   "tasten": [
+    "KeyD"
+   ],
+   "was": "rechts",
+   "quelle": "F5, 15:56",
+   "tut_heute": true
+  },
+  "rennen": {
+   "tasten": [
+    "ShiftLeft",
+    "ShiftRight"
+   ],
+   "was": "gedrückt halten: rennen",
+   "quelle": "F5, 15:56",
+   "tut_heute": true
+  },
+  "springen": {
+   "tasten": [
+    "Space"
+   ],
+   "was": "zu Fuß springen (Ansatz zum Klettern)",
+   "quelle": "F5, 15:56",
+   "tut_heute": true
+  },
+  "handbremse": {
+   "tasten": [
+    "Space"
+   ],
+   "was": "im Auto Handbremse",
+   "quelle": "F5, 15:56",
+   "tut_heute": false
+  },
+  "handlung": {
+   "tasten": [
+    "KeyE"
+   ],
+   "was": "Handlungstaste: ein Angebot direkt, sonst kleine Auswahl",
+   "quelle": "F2, 15:53",
+   "tut_heute": false
+  },
+  "auto": {
+   "tasten": [
+    "KeyF"
+   ],
+   "was": "ins nächste Auto ein- oder aussteigen",
+   "quelle": "F5, 15:56",
+   "tut_heute": false
+  },
+  "menue": {
+   "tasten": [
+    "KeyQ"
+   ],
+   "was": "Menü aller Handlungen",
+   "quelle": "F5, 15:58",
+   "tut_heute": false
+  },
+  "stadtplan": {
+   "tasten": [
+    "KeyM"
+   ],
+   "was": "Stadtplan",
+   "quelle": "F5, 15:58",
+   "tut_heute": true
+  },
+  "sicht": {
+   "tasten": [
+    "KeyV"
+   ],
+   "was": "Sicht reihum: oben, Schulter, Ego (isometrisch kommt in Stufe 3)",
+   "quelle": "F5, 15:59",
+   "tut_heute": true
+  },
+  "gang1": {
+   "tasten": [
+    "Digit1"
+   ],
+   "was": "Gang 1 im Auto",
+   "quelle": "F5, 15:59",
+   "tut_heute": false
+  },
+  "gang2": {
+   "tasten": [
+    "Digit2"
+   ],
+   "was": "Gang 2 im Auto",
+   "quelle": "F5, 15:59",
+   "tut_heute": false
+  },
+  "gang3": {
+   "tasten": [
+    "Digit3"
+   ],
+   "was": "Gang 3 im Auto",
+   "quelle": "F5, 15:59",
+   "tut_heute": false
+  },
+  "gang4": {
+   "tasten": [
+    "Digit4"
+   ],
+   "was": "Gang 4 im Auto",
+   "quelle": "F5, 15:59",
+   "tut_heute": false
+  },
+  "rueckwaerts": {
+   "tasten": [
+    "KeyR"
+   ],
+   "was": "Rückwärtsgang",
+   "quelle": "F5, 16:00",
+   "tut_heute": false
+  },
+  "hupe": {
+   "tasten": [
+    "KeyG"
+   ],
+   "was": "im Auto hupen",
+   "quelle": "S3-1, 17:30",
+   "tut_heute": false
+  },
+  "armbanduhr": {
+   "tasten": [
+    "KeyZ"
+   ],
+   "was": "auf die Armbanduhr sehen (Stelle links unten; deutsche Tastatur: Y)",
+   "quelle": "F5, 16:00",
+   "tut_heute": false
+  },
+  "portemonnaie": {
+   "tasten": [
+    "KeyB"
+   ],
+   "was": "ins Portemonnaie sehen",
+   "quelle": "F5, 16:00",
+   "tut_heute": false
+  },
+  "beutel": {
+   "tasten": [
+    "Tab"
+   ],
+   "was": "Beutel öffnen",
+   "quelle": "F5, 16:00",
+   "tut_heute": false
+  },
+  "pause": {
+   "tasten": [
+    "Escape"
+   ],
+   "was": "Pause mit Einstellungen, schließt offene Fenster",
+   "quelle": "F5, 16:01",
+   "tut_heute": true
+  },
+  "hinablassen": {
+   "tasten": [
+    "ControlLeft"
+   ],
+   "was": "hinablassen (Klettern)",
+   "quelle": "S3-2, 17:30",
+   "tut_heute": false
+  },
+  "kamera_links": {
+   "tasten": [
+    "ArrowLeft"
+   ],
+   "was": "Kamera drehen",
+   "quelle": "F4, 15:54",
+   "tut_heute": true
+  },
+  "kamera_rechts": {
+   "tasten": [
+    "ArrowRight"
+   ],
+   "was": "Kamera drehen",
+   "quelle": "F4, 15:54",
+   "tut_heute": true
+  },
+  "kamera_hoch": {
+   "tasten": [
+    "ArrowUp"
+   ],
+   "was": "Kamera neigen",
+   "quelle": "F4, 15:54",
+   "tut_heute": true
+  },
+  "kamera_runter": {
+   "tasten": [
+    "ArrowDown"
+   ],
+   "was": "Kamera neigen",
+   "quelle": "F4, 15:54",
+   "tut_heute": true
+  },
+  "schulter": {
+   "tasten": [],
+   "was": "Schulter wechseln: frei belegbar, ab Werk keine Taste",
+   "quelle": "F5, 15:58",
+   "tut_heute": true
+  },
+  "hilfen": {
+   "tasten": [
+    "KeyH"
+   ],
+   "was": "Entwickler-Hilfen und Sprungpunkte",
+   "quelle": "F5, 16:01 (Taste wie bisher)",
+   "entwickler": true,
+   "tut_heute": true
+  },
+  "schnelllauf": {
+   "tasten": [
+    "KeyX"
+   ],
+   "was": "halten: Schnelllauf",
+   "quelle": "F5, 16:01 (Taste wie bisher)",
+   "entwickler": true,
+   "tut_heute": true
+  },
+  "namen": {
+   "tasten": [
+    "KeyN"
+   ],
+   "was": "Straßen- und Gebietsnamen",
+   "quelle": "Grundfassung (Taste wie bisher)",
+   "entwickler": true,
+   "tut_heute": true
+  },
+  "uhr_vor": {
+   "tasten": [
+    "KeyU"
+   ],
+   "was": "Uhr eine Stunde vor (über die Zeitsprung-Regel)",
+   "quelle": "von Claude gewählt, kippbar: Z ist jetzt die Armbanduhr",
+   "entwickler": true,
+   "tut_heute": true
+  },
+  "flug": {
+   "tasten": [
+    "KeyK"
+   ],
+   "was": "freie Kamera „Flug“ an und aus",
+   "quelle": "von Claude gewählt, kippbar: Flug ist nicht mehr Teil von V",
+   "entwickler": true,
+   "tut_heute": true
+  },
+  "flug_hoch": {
+   "tasten": [
+    "Space"
+   ],
+   "was": "im Flug hoch",
+   "quelle": "von Claude gewählt, kippbar",
+   "entwickler": true,
+   "tut_heute": true
+  },
+  "flug_runter": {
+   "tasten": [
+    "ControlLeft"
+   ],
+   "was": "im Flug runter",
+   "quelle": "von Claude gewählt, kippbar",
+   "entwickler": true,
+   "tut_heute": true
+  }
+ }
+}
