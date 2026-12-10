@@ -1,10 +1,10 @@
 {
- "status": "läuft",
+ "status": "frei",
  "start": "2026-12-10 10:49",
- "herzschlag": "2026-12-10 10:53",
+ "herzschlag": "2026-12-10 11:23",
  "strang": "H",
  "auftrag": "2026-12-10-1049-hfp-pruef",
- "paket": "Lauf H 28: HFP Prüfer-Befunde ohne Design-Frage (Gegenprobe spiegelverkehrt/Eckvariante, Haus neu erzeugt, Sicht von oben)",
- "notiz": "Lauf H 28 läuft",
- "ende": ""
+ "paket": "Lauf H 28: HFP-Prüfer-Befunde 20/22 – HP5 (Bild richtig herum über VP, Eckvariante) und HP6 (Sicht oben, neu erzeugt) grün, Gegenproben spiegel/ecketausch rot; Hauptfassung unverändert",
+ "notiz": "Lauf H 28 · Nächstes: Probe weiter beim Projektinhaber (Fragen 24–27); Liste nach der Mittagsfassung geht vor; sonst Befunde 13/28/EG 3,6, dann Lager offen (Frage 10).",
+ "ende": "2026-12-10 11:23"
 }

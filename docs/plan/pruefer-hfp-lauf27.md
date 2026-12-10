@@ -18,9 +18,9 @@ Auftrag nach `pruefer-vorlage.md` (Subagent, nur lesen). 28 Punkte, Zusammenfass
 | 17 | HP2 maß gegen das Loch der Schicht | **behoben**: Loch aus `gen.haus().oeffnungen`, Wand aus dem Soll-Vieleck (LH51) |
 | 18 | HP1 Achszahl aus der Schicht | **behoben**: fest im Test |
 | 19 | nur Ring 35 cm geprüft | **behoben**: ganzes Feld der Achse bis EG-Höhe |
-| 20 | keine Gegenprobe für spiegelverkehrt / Eckvariante vertauscht | offen |
+| 20 | keine Gegenprobe für spiegelverkehrt / Eckvariante vertauscht | **behoben Lauf H 28**: HP5 (über VP, Eckregel aus dem Soll), Gegenproben `spiegel`, `ecketausch` rot |
 | 21 | Pixel nicht aus dem Bildpuffer gelesen (Tiefe, altes Glas) | offen; Bildrunde zeigt es |
-| 22 | Fälle neu erzeugt, `neu()`, Sicht von oben, EG 3,6, Licht | offen |
+| 22 | Fälle neu erzeugt, `neu()`, Sicht von oben, EG 3,6, Licht | **teils behoben Lauf H 28**: HP6 Sicht oben und neu erzeugt grün; EG 3,6 und Licht offen |
 | 23 | Sprungpunkt L360 im Durchgang, Ecken nicht im Bild | **behoben**: Sprungpunkt aus der Rasterwand, 7 m vor der Zonenmitte |
 | 24–27 | Glas einmal, keine Puffer-Lecks, v=0 oben richtig | bestätigt |
 | 28 | EG minimal über Bildhöhe → oberste Zeile verschmiert | offen, nicht gemessen |

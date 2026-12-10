@@ -44409,7 +44409,76 @@
    "bezug": "2026-12-09-0000-straenge",
    "system": "haeuser-innen",
    "deutung": "Welttest test/k3-fassade-probe.cjs um HP5 (Bild richtig herum, gemessen über die Kamera-Matrix VP; Eckvariante nach der Regel des Planers aus Soll-Achse und Wandende) und HP6 (Sicht von oben: Felder zurück, zurück in Schulter-Sicht wieder HP1–HP3; Haus vergessen und neu erzeugt: HP1–HP3 erneut) erweitern; Gegenproben spiegel und ecketausch als ?hfmut in der Probe-Schicht (nur MH_HFP). Hauptfassung unverändert.",
-   "anforderungen": [],
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "HP5 Bild richtig herum (über die Kamera-Matrix VP) und Eckvariante (aus Soll-Achse und Wandende) sowie HP6 Sicht von oben und Haus neu erzeugt: auf der Probe alles grün",
+     "status": "erfüllt",
+     "beleg": "art/karte3/fassade/hp-probe-lauf28.txt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/fassade/hp-probe-lauf28.txt",
+       "enthaelt": [
+        "HP5 grün",
+        "HP6 grün",
+        "HP1 grün",
+        "HP2 grün",
+        "HP3 grün",
+        "ALLES GRÜN",
+        "EXIT 0"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Gegenprobe spiegel (Bild spiegelverkehrt) → HP5 rot",
+     "status": "erfüllt",
+     "beleg": "art/karte3/fassade/hp-gegenprobe-spiegel-lauf28.txt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/fassade/hp-gegenprobe-spiegel-lauf28.txt",
+       "enthaelt": [
+        "HP5 ROT"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Gegenprobe ecketausch (Eckvariante vertauscht) → HP5 rot",
+     "status": "erfüllt",
+     "beleg": "art/karte3/fassade/hp-gegenprobe-ecketausch-lauf28.txt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/fassade/hp-gegenprobe-ecketausch-lauf28.txt",
+       "enthaelt": [
+        "HP5 ROT",
+        "Eckvariante hf_schau_42_er"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Hauptfassung und Spieldatei unverändert (Änderung nur im Abschnitt MH-H HFP, eingebettet nur mit MH_HFP=1)",
+     "status": "erfüllt",
+     "beleg": "git diff tools/karte3/haus_innen_schicht.js (nur MUT spiegel/ecketausch)",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/karte3/haus_innen_schicht.js",
+       "enthaelt": [
+        "MUT === 'spiegel'",
+        "MUT === 'ecketausch'"
+       ]
+      }
+     ]
+    }
+   ],
    "gelesen": {
     "docs/plan/mechaniken-plan.md": {
      "zitat": "Fenster sind echte Öffnungen an den Achsen des Rasters (gleiche Lage außen wie innen); Wände sind Körper, die Deckung geben",
@@ -44444,7 +44513,8 @@
     "f4": "Welttest test/k3-fassade-probe.cjs um HP5/HP6 erweitert vor der Gegenprobe; Ausgangswert: Probe von Lauf 27 (ohne neue Gegenproben-Schalter) – HP5/HP6 grün erwartet, Gegenproben spiegel/ecketausch rot.",
     "f5": "Kein neues Bild; HP4-Bilder bleiben; Probe-Bilder nach Sicht oben → Schulter (hfp-<L>-neu.png).",
     "f6": "Kleinster Schritt: nur Test und zwei ?hfmut-Schalter im Abschnitt MH-H HFP der Schicht (nur mit MH_HFP=1 eingebettet). Nicht angefasst: Hauptfassung, Planer, Erzeuger, Teile, Motor, fahren.js, Karte."
-   }
+   },
+   "ende": "2026-12-10 11:4x"
   },
   {
    "id": "2026-12-10-1042-ue2b",
