@@ -28,6 +28,8 @@ if (GEGEN === 'siegel' && SP3.siegel) { SP3._siegel_ohne_zusatz = true; }
 // halb: schreibt die Zusatz-Teile vor der Prüfung (wie ein Kern, der nicht erst alles prüft) – SW3 muss rot werden
 if (GEGEN === 'halb' && SP3.Spielstand) { const o = SP3.Spielstand.prototype.lade; SP3.Spielstand.prototype.lade = function (S) { if (S && S.zusatz) for (const [k, t] of this.zusatz) { try { if (S.zusatz[k] !== undefined) t.schreibe(S.zusatz[k]); } catch (e) {} } return o.call(this, S); }; }
 if (GEGEN === 'alt' && SP3.Spielstand) { SP3._nur5 = true; }
+// waffen: Munition wird beim Laden nicht geschrieben – SW2 muss rot werden
+if (GEGEN === 'waffen' && SP3.teil_waffen) { const o = SP3.teil_waffen; SP3.teil_waffen = (Q, Sw, K) => { const t = o(Q, Sw, K), s = t.schreibe; t.schreibe = d => s(Object.assign({}, d, { mun: [] })); return t; }; }
 
 // Welt wie die Seite: gesamt + gesamt_c; der Fortschritt (Statistik) meldet sich wie in menue_schicht.js mit seinem Halter an
 function welt() {
@@ -50,6 +52,8 @@ function veraendert() {
   if (T.Bau) { const z = T.Bau.zustand_lies(); z.material = 7; T.Bau.zustand_schreibe(z); }
   T.G.schoepfe('sp:bar', 12345, 's', 'entwickler');
   T.AK.z.geklaut = 3; T.Sw.z.schuesse = 11;
+  // Waffen und Munition (zweiter Prüfer Ü1, Befund 3): eine Schusswaffe mit Magazin und Vorrat, Besitz in Polizei II
+  const wf = Object.keys(T.Sw.R.waffen)[0]; T.Q.inventar.waffen.push(wf); T.Sw.mun.set(wf, { mag: 2, vorrat: 9 }); w.waffe = wf;
   return w;
 }
 
@@ -68,6 +72,8 @@ versuch('SW1', () => {
   for (const [o, n] of kand) if (!inhalte.includes(J(o.zustand_lies()))) fehlt.push(n);
   ok('SW1', fehlt.length === 0, 'Kerne mit Zustand ohne Eintrag im Spielstand: ' + fehlt.join(', '));
   ok('SW1', typeof T.Sp.fehlende === 'function' && T.Sp.fehlende().length === 0, 'fehlende() meldet: ' + J(T.Sp.fehlende && T.Sp.fehlende()));
+  ok('SW1', Z.waffen && Array.isArray(Z.waffen.waffen), 'Waffen und Munition stehen nicht im Spielstand');
+  log('SW1 noch ohne Teil (streng, offen): ' + J(T.Sp.fehlende ? T.Sp.fehlende({ streng: true }) : null));
   log('SW1 Kerne mit zustand_lies: ' + [...kand.values()].join(', ') + ' · im Stand: ' + Object.keys(Z).join(', '));
 });
 
@@ -85,6 +91,7 @@ versuch('SW2', () => {
   ok('SW2', bar(T2) === vorher.bar, 'Bargeld ' + bar(T2) + ' Soll ' + vorher.bar);
   for (const k of Object.keys(KERNE)) ok('SW2', J(amKern(T2, k)) === vorher[k], k + ' nach Laden ≠ gespeichert: ' + J(amKern(T2, k)).slice(0, 200) + ' Soll ' + vorher[k].slice(0, 200));
   ok('SW2', T2.L.leben === 57, 'Leben ' + T2.L.leben + ' Soll 57');
+  { const wf = Object.keys(T2.Sw.R.waffen)[0], M = T2.Sw.mun.get(wf); ok('SW2', T2.Q.inventar.waffen.includes(wf) && M && M.mag === 2 && M.vorrat === 9, 'Waffe/Munition nach Laden: ' + J(T2.Q.inventar.waffen) + ' ' + J(M)); }
   ok('SW2', T2.L.satt_bis === vorher.t - 6 * 3600 + 5000 || T2.L.satt_bis === JSON.parse(vorher.leben).satt_bis, 'satt_bis ' + T2.L.satt_bis);
   const s2 = ST.grundstock(T2, w2.halter.basis);
   ok('SW2', J(s2) === J(vorher.stat), 'Fortschritt nach Laden ≠ gespeichert: ' + J(s2) + ' Soll ' + J(vorher.stat));

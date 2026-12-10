@@ -169,7 +169,7 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
     await sprung(SPRUNG.bett); await schritte(3);
     const vor = await ev(() => window.__aktionen().T.Ba.zustand_lies());
     const r7 = await tue('kh_speichern');
-    const seite = await ev(() => { const m = window.__menue(), b = m.buch(); const s = b.seiten[b.seiten.length - 1]; return s ? { nr: s.nr, ba: s.ba || null } : null; });
+    const seite = await ev(() => { const m = window.__menue(), b = m.buch(); const s = b.seiten[b.seiten.length - 1]; return s ? { nr: s.nr, ba: (b.staende[s.nr] && b.staende[s.nr].zusatz && b.staende[s.nr].zusatz.basis) || null } : null; });   // MH-M Ü1: der Zustand steht im Spielstand der Seite (Block zusatz), nicht mehr in der Seite
     log('KB7 Speichern ' + J(r7) + ' · Seite ' + J(seite));
     ok('KB7', r7 && r7.ok, 'Speichern am Bett abgelehnt: ' + J(r7));
     ok('KB7', vor.lager.waffen.length > 0 && vor.anfang === 'angekommen', 'Vorbedingung: Lager leer oder Anfang nicht angekommen – KB7 hätte nichts gemessen (Befund 12): ' + J(vor));

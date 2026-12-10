@@ -18,19 +18,19 @@
   const A = typeof window.__ausbauA === 'function' ? window.__ausbauA() : null, Sp = A && A.a11 ? A.a11.sp : null;
   const lies = s => { try { return localStorage.getItem(s); } catch (e) { return null; } };
   let einst = M3.lies_einst(lies(SCHL_E)), buch = M3.lies_buch(lies(SCHL_B)), meldung = '', laedt = false;
-  // MH-M U3c Anfang: Fortschritt (statistik.js) – Welt der Aktionsschicht; Basis der Taten (Zähler der Kerne stehen nicht im Spielstand, Bauzettel bauzettel-statistik-mh.md)
+  // MH-M U3c Anfang: Fortschritt (statistik.js) – Welt der Aktionsschicht; Basis der Taten (seit Ü1 als Teil „statistik“ im Spielstand, Bauzettel bauzettel-speicherweg-mh.md)
   const St = window.K3 && window.K3.Statistik3, stT = () => { const f = window.__aktionen, a = f && f(); return a && a.T ? a.T : null; };
   const statH = { basis: {} };   // MH-M Ü1: Halter der Basis – der Spielstand schreibt ihn beim Laden (spielstand.js teil_statistik)
   // MH-M U3c Ende
   // MH-M K1b: Basis (basis_schicht.js vor dieser Schicht)
   const BGEGEN = new URLSearchParams(location.search).get('basisGegenprobe') || '';
-  const baK = () => (window.__basis ? window.__basis() : null), baZ = () => { const B = baK(); return B && BGEGEN !== 'seite' ? B.zustand_lies() : undefined; };
+  const baK = () => (window.__basis ? window.__basis() : null);
   // MH-M K2b: Growhaus (growhaus_schicht.js vor dieser Schicht)
   const GGEGEN = new URLSearchParams(location.search).get('growhausGegenprobe') || '';
-  const ghK = () => (window.__growhaus ? window.__growhaus() : null), ghZ = () => { const G = ghK(); return G && GGEGEN !== 'seite' ? G.zustand_lies() : undefined; };
+  const ghK = () => (window.__growhaus ? window.__growhaus() : null);
   // MH-M K3b: Bausystem (bau_schicht.js vor dieser Schicht)
   const BAUGEGEN = new URLSearchParams(location.search).get('bauGegenprobe') || '';
-  const bauK = () => (window.__bau ? window.__bau() : null), bauZ = () => { const B = bauK(); return B && BAUGEGEN !== 'seite' ? B.zustand_lies() : undefined; };
+  const bauK = () => (window.__bau ? window.__bau() : null);
   const basisNeu = () => { if (window.__basisNeu) window.__basisNeu(); else window.__basisNeuWunsch = true; };
   // frisch wie der Spielstand es sieht (Runde 0 und kein Besitz; zweiter Prüfer U1, Befund 5)
   const frisch = () => (Sp && typeof Sp._frisch === 'function' ? Sp._frisch() : (W.runde || 0) === 0);
@@ -70,9 +70,9 @@
   // Gegenproben der alten Welttests bleiben wirksam: …Gegenprobe=seite / stat_seite → Kern nicht angemeldet; …=laden / stat_laden → Kern liest, schreibt aber nicht.
   const SP3 = window.K3 && window.K3.Spielstand3;
   if (Sp && SP3 && typeof Sp.anmelden === 'function') {
-    const le = window.__leben && window.__leben(), Ba = baK(), Gh = ghK(), Bk = bauK();
+    const le = window.__leben && window.__leben(), Ba = baK(), Gh = ghK(), Bk = bauK(), sw = window.__schuss && window.__schuss(), nk = window.__nahkampf && window.__nahkampf();
     const leer = { anfang: null, einstieg: { aktiv: false, erledigt: [] }, lager: { waffen: [], ware: {}, mun: {} }, kleider: [] };
-    SP3.melde_kerne_an(Sp, { L: le && le.L, Ba: BGEGEN === 'seite' ? null : Ba, Gh: GGEGEN === 'seite' ? null : Gh, Bau: BAUGEGEN === 'seite' ? null : Bk }, {
+    SP3.melde_kerne_an(Sp, { L: le && le.L, Q: Sp.T.Q || (sw && sw.Q), Sw: sw && sw.S, K: nk && nk.K, Ba: BGEGEN === 'seite' ? null : Ba, Gh: GGEGEN === 'seite' ? null : Gh, Bau: BAUGEGEN === 'seite' ? null : Bk }, {
       basis: () => Ba.zustand_schreibe(leer),
       growhaus: () => { if (window.__growhausSchicht) Gh.zustand_schreibe(window.__growhausSchicht.neu()); },
       bauen: () => { if (window.__bauSchicht) Bk.zustand_schreibe(window.__bauSchicht.neu()); } });
@@ -83,6 +83,14 @@
     const origU = Sp.lade.bind(Sp);
     Sp.lade = S => { const r = origU(S); if (r && r.ok) { if (window.__basisSchicht) window.__basisSchicht.nachLaden(); if (window.__bauSchicht) window.__bauSchicht.nachLaden(); } return r; };
   }
+  // alte Seiten (Fassung 4, vor Ü1) trugen Kesselhaus, Growhaus, Bauen und Fortschritt in der Seite: einmal übernehmen, wenn der Teil sie annimmt (zweiter Prüfer Ü1, Befund 6)
+  function alteSeite(S, se) {
+    if (!S || S.fassung !== 4 || !se || !Sp || !Sp.zusatz) return;
+    for (const [k, f] of [['basis', 'ba'], ['growhaus', 'gh'], ['bauen', 'bau'], ['statistik', 'stat']]) { const t = Sp.zusatz.get(k), d = se[f]; if (t && d && typeof d === 'object') { let g = false; try { g = t.pruefe(d); } catch (e) { g = false; } if (g) t.schreibe(JSON.parse(JSON.stringify(d))); } }
+    if (window.__basisSchicht) window.__basisSchicht.nachLaden(); if (window.__bauSchicht) window.__bauSchicht.nachLaden();
+  }
+  // Probe A11 „Laden (Seite neu)“ lädt beim Start vor dieser Schicht – sie wartet darauf, bis die Kerne hier angemeldet sind (zweiter Prüfer Ü1, Befund 1)
+  if (typeof window.__a11LadeSpaet === 'function') { const f = window.__a11LadeSpaet; window.__a11LadeSpaet = null; f(); }
   // MH-M Ü1 Ende
   if (Sp && typeof Sp.speichere === 'function') {
     const orig = Sp.speichere.bind(Sp);
@@ -178,7 +186,8 @@
     const S = M3.voll(buch, nr); if (!S || !Sp) { meldung = '[Seite ' + nr + ' nicht ladbar]'; m.zustand = 'haupt'; return zeichne(); }
     let r; try { r = Sp.lade(S); } catch (e) { r = { ok: false, grund: e.message }; }
     if (!r.ok) { meldung = '[Laden: ' + GRUND(r.grund) + ']'; m.zustand = 'haupt'; return zeichne(); }
-    // MH-M Ü1: die Basis des Fortschritts setzt Sp.lade selbst (Teil „statistik“ im Spielstand)
+    // MH-M Ü1: die Basis des Fortschritts setzt Sp.lade selbst (Teil „statistik“ im Spielstand); alte Seiten einmal übernehmen
+    alteSeite(S, buch.seiten.find(q => q.nr === nr));
     // die Figur an den Ort des Stands erst, wenn der Motor fertig geladen hat (sonst stellt ihn der Start zurück); bis dahin steht die Welt
     laedt = true;
     const stelle = (n = 0) => { if (window.__fertig && window.__sp) { window.__sp.x = S.ort.x; window.__sp.z = S.ort.y; laedt = false; starte(); } else if (n < 6000 && !window.__fehler) setTimeout(() => stelle(n + 1), 100); else { laedt = false; meldung = '[Laden: Welt nicht fertig geladen]'; m.zustand = 'haupt'; oeffne(); } };

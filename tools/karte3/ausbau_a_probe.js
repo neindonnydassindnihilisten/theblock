@@ -536,10 +536,12 @@
     G11.knopf('Speichern (Entwickler, ohne Wohnung)', () => speichern({ entwickler: true }));
     G11.knopf('Laden (Seite neu)', () => { if (!gelesen()) { m11 = 'Laden: noch kein Spielstand'; return zeichne11(); } location.hash = '#laden'; location.reload(); });
     // nach dem Neuladen mit #laden: den Spielstand in die frische Stadt schreiben und die Figur an ihren Ort stellen (LA11: die Figur, nicht W.spieler)
-    if (location.hash === '#laden') { const S = gelesen(); let r; try { r = S ? sp.lade(S) : { ok: false, grund: 'fassung' }; } catch (e) { r = { ok: false, grund: 'Fehler beim Laden: ' + e.message }; }
+    // MH-M Ü1: mit der Menü-Schicht wartet das Laden, bis dort die Kerne am Spielstand angemeldet sind (sonst lehnt der Stand der Fassung 5 ab); Rückfall beim Ereignis load
+    const a11Laden = () => { const S = gelesen(); let r; try { r = S ? sp.lade(S) : { ok: false, grund: 'fassung' }; } catch (e) { r = { ok: false, grund: 'Fehler beim Laden: ' + e.message }; }
       // die Figur entsteht im Motor erst nach dem Laden der Seite: warten, bis es sie gibt
       const stelle = (n = 0) => { if (window.__sp) { window.__sp.x = S.ort.x; window.__sp.z = S.ort.y; } else if (n < 100) setTimeout(() => stelle(n + 1), 100); }; if (r.ok) stelle();
-      m11 = 'Laden: ' + (r.ok ? 'geladen (' + uhr(S.t) + ')' : GRUND[r.grund] || r.grund); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+      m11 = 'Laden: ' + (r.ok ? 'geladen (' + uhr(S.t) + ')' : GRUND[r.grund] || r.grund); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} };
+    if (location.hash === '#laden') { if (window.__menueAn) { window.__a11LadeSpaet = a11Laden; window.addEventListener('load', () => { if (window.__a11LadeSpaet) { const f = window.__a11LadeSpaet; window.__a11LadeSpaet = null; f(); } }); } else a11Laden(); }
     setInterval(zeichne11, 500); window.__ausbauA11Zeichne = zeichne11;
     A.pakete.push('A11a', 'A11b');
     A.a11 = { sp, T, W, zettel: () => text11(), meldung: () => m11 };

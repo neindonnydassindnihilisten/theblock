@@ -158,7 +158,7 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
     // ---------- BW6 Speichern und Laden ----------
     const vor = await ev(() => window.__aktionen().T.Bau.zustand_lies());
     const r6 = await tue('kh_speichern');
-    const seite = await ev(() => { const m = window.__menue(), b = m.buch(); const s = b.seiten[b.seiten.length - 1]; return s ? { nr: s.nr, bau: s.bau || null } : null; });
+    const seite = await ev(() => { const m = window.__menue(), b = m.buch(); const s = b.seiten[b.seiten.length - 1]; return s ? { nr: s.nr, bau: (b.staende[s.nr] && b.staende[s.nr].zusatz && b.staende[s.nr].zusatz.bauen) || null } : null; });   // MH-M Ü1: der Zustand steht im Spielstand der Seite (Block zusatz), nicht mehr in der Seite
     const kern = x => x && Object.fromEntries(Object.entries(x).filter(([k]) => k !== 'aus'));   // ganzer Zustand außer dem Ausgang der Ereignisse (zweiter Prüfer K3b, Befund 9)
     log('BW6 Speichern ' + J(r6 && { ok: r6.ok, grund: r6.grund }) + ' · Seite ' + J(seite && { nr: seite.nr, bau: kern(seite.bau) }));
     ok('BW6', r6 && r6.ok, 'Speichern am Bett abgelehnt: ' + J(r6));
@@ -169,7 +169,7 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
       await warte(2000); await bereit(); await schritte(4);
       const nach = await ev(() => { const a = window.__aktionen && window.__aktionen(); return a && a.T.Bau ? a.T.Bau.zustand_lies() : null; });
       const diag = await ev(nr => { const T = window.__aktionen().T, b = window.__menue().buch(), s = b.seiten.find(q => q.nr === nr), st = b.staende[nr];
-        const B2 = new window.K3.Bauen3.Bauen({ T, daten: D, wuerfel: window.K3.wuerfel }); return { schreibbar: B2.zustand_schreibe(JSON.parse(JSON.stringify(s.bau))), t: [s.t, st && st.t, T.W.uhr.t], ort: [s.ort, st && st.ort], gh: T.Gh.wasser, menue: window.__menue().m.zustand, txt: (document.getElementById('menueBlatt') || {}).innerText }; }, seite.nr);
+        const B2 = new window.K3.Bauen3.Bauen({ T, daten: D, wuerfel: window.K3.wuerfel }); return { schreibbar: B2.zustand_schreibe(JSON.parse(JSON.stringify(st.zusatz.bauen))), t: [s.t, st && st.t, T.W.uhr.t], ort: [s.ort, st && st.ort], gh: T.Gh.wasser, menue: window.__menue().m.zustand, txt: (document.getElementById('menueBlatt') || {}).innerText }; }, seite.nr);
       log('BW6 nach dem Laden ' + J(kern(nach)) + ' · Seite in frischen Kern ' + J(diag));
       ok('BW6', diag.schreibbar && diag.schreibbar.ok, 'Seite lässt sich nicht in einen frischen Kern schreiben: ' + J(diag));
       ok('BW6', nach && J(kern(nach)) === J(kern(seite.bau)), 'Bau nach dem Laden anders: ' + J(kern(nach)));
@@ -177,7 +177,7 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
       ok('BW6', g6 && J(istKoerper(g6)) === J(sollKoerper(p6)), 'Körper nach dem Laden ≠ Kern: ' + J(istKoerper(g6)));
       // eine Seite ohne Bau (Stand vor K3b), geladen OHNE Neuladen in der Welt, die gerade gebaut hat: danach frisch – nur die Belegung der Karte (zweiter Prüfer K3b, Befunde 7/8)
       const hatte = await ev(() => window.__aktionen().T.Bau.plaetze().find(p => p.id === 'B1').stufe);
-      await ev(nr => { const k = 'theblock-menue-seiten', b = JSON.parse(localStorage.getItem(k)); const s = b.seiten.find(q => q.nr === nr); delete s.bau; localStorage.setItem(k, JSON.stringify(b)); const s2 = window.__menue().buch().seiten.find(q => q.nr === nr); delete s2.bau; }, seite.nr);   /* Buch im Speicher der Seite ebenso */
+      await ev(nr => { const k = 'theblock-menue-seiten', b = JSON.parse(localStorage.getItem(k)); const s = b.seiten.find(q => q.nr === nr); delete s.bau; const st = b.staende[nr]; if (st) { delete st.zusatz; st.fassung = 4; st.siegel = window.K3.Spielstand3.siegel(st); } localStorage.setItem(k, JSON.stringify(b)); const s2 = window.__menue().buch().seiten.find(q => q.nr === nr); delete s2.bau; { const b = window.__menue().buch(); const st = b.staende[nr]; if (st) { delete st.zusatz; st.fassung = 4; st.siegel = window.K3.Spielstand3.siegel(st); } } }, seite.nr);   /* Buch im Speicher der Seite ebenso; MH-M Ü1: Stand vor Ü1 (Fassung 4) */   /* Buch im Speicher der Seite ebenso */
       const lade6 = await ev(nr => { const m = window.__menue(); m.fuehre({ art: 'laden', nr }); return m.m.zustand; }, seite.nr);
       await warte(1500); await schritte(4);
       // Laden ohne Neuladen geht nur in einer frischen Welt (spielstand.js _frisch: Runde 0) – dort ist der Bau ohnehin frisch. Nach dem Spielen lehnt der Spielstand ab („nicht_frisch“):

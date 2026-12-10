@@ -52,7 +52,9 @@ function ende() {
     ok('WW0', Array.isArray(a.an) && SOLL.every(k => a.an.includes(k)), 'nicht angemeldet: ' + J(SOLL.filter(k => !(a.an || []).includes(k))));
     ok('WW0', Array.isArray(a.fehlt) && a.fehlt.length === 0, 'fehlende(): ' + J(a.fehlt));
     // ---------- WW1 ----------
-    // gespeichert wird direkt über den Spielstand der Seite (Hülle der Menü-Schicht legt die Seite an); das Menü bleibt, wo es ist
+    // ins Spiel (Hauptmenü → Neues Spiel; ohne ?anfang=1 kein Ladeblatt), dann direkt über den Spielstand der Seite speichern (Hülle der Menü-Schicht legt die Seite an)
+    await klick('neu'); await warte(600);
+    log('WW1 Menü nach „Neues Spiel“: ' + await ev(() => window.__menue().m.zustand));
     const r1 = await ev(() => {
       const L = window.__leben().L, Ba = window.__basis(), Gh = window.__growhaus(), Bk = window.__bau(), W = window.__k3().W;
       L.leben = 57; L.satt_bis = W.uhr.t + 5000;
@@ -71,7 +73,7 @@ function ende() {
     ok('WW1', se && se.fassung === 5 && Array.isArray(se.zusatz) && SOLL.every(k => se.zusatz.includes(k)), 'Stand ohne alle Teile im zusatz: ' + J(se));
     ok('WW1', se && !['ba', 'gh', 'bau', 'stat'].some(k => se.schluessel.includes(k)), 'Seite trägt noch Teilzustände: ' + J(se && se.schluessel));
     // ---------- WW2: Seite laden mit Neuladen ----------
-    for (let i = 0; i < 4 && !['haupt', 'pause'].includes(await ev(() => window.__menue().m.zustand)); i++) { await page.keyboard.press('Escape'); await warte(400); }
+    for (let i = 0; i < 4 && (await ev(() => window.__menue().m.zustand)) !== 'pause'; i++) { await page.keyboard.press('Escape'); await warte(400); }
     log('WW2 Menü vor dem Laden: ' + await ev(() => window.__menue().m.zustand));
     await klick('laden'); await warte(300);
     if (se) { await klick('seite:' + se.nr); await warte(300); }

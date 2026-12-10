@@ -39,7 +39,11 @@
     if (M.BAU && T.Ba && D.bau) { T.Bau = new M.BAU.Bauen({ T, daten: D, wuerfel: M.K3 ? M.K3.wuerfel : undefined }); W.melde_an('bauen', 'folgen', T.Bau); T.Bau.verbinde(W); }
     // MH-M K3 Ende
     // MH-M Ü1 (Auftrag 2026-12-10-0719-ue1): die Kerne mit Zustand (Leben, Basis, Growhaus, Bauen) am Spielstand anmelden – derselbe Aufruf wie menue_schicht.js in der Seite
-    if (T.Sp && M.SP && typeof M.SP.melde_kerne_an === 'function') M.SP.melde_kerne_an(T.Sp, T);
+    if (T.Sp && M.SP && typeof M.SP.melde_kerne_an === 'function') {
+      M.SP.melde_kerne_an(T.Sp, T);
+      // Fortschritt wie in der Seite (zweiter Prüfer Ü1, Befund 7), wenn das Modul statistik.js übergeben ist; die Basis liegt in T.StH
+      if (M.ST) { T.StH = T.StH || { basis: {} }; T.Sp.anmelden('statistik', M.SP.teil_statistik(M.ST, T, T.StH)); }
+    }
     return T;
   }
   // Module laden (Node): dieselben Dateien wie die Seite

@@ -67,10 +67,12 @@
     abmelden(name) { this.zusatz.delete(name); return this; }
     angemeldet() { return [...this.zusatz.keys()]; }
     // Kerne mit Zustand (zustand_lies) in der Welt T oder unter den Systemen der Welt, die nicht angemeldet sind – soll leer sein (Prüfung SW1, SW6)
-    fehlende() {
+    // streng (zweiter Prüfer Ü1, Befund 3): auch Kerne mit Spielerzustand ohne zustand_lies, die noch keinen Teil haben (OFFEN – Autos, Inventar)
+    fehlende(o = {}) {
       const da = new Set([...this.zusatz.values()].map(t => t.quelle).filter(Boolean)), f = [], T = this.T, gesehen = new Set();
       for (const k of Object.keys(T)) { let o; try { o = T[k]; } catch (e) { continue; } if (o && typeof o === 'object' && typeof o.zustand_lies === 'function' && !gesehen.has(o)) { gesehen.add(o); if (!da.has(o)) f.push('T.' + k); } }
       for (const e of (T.W.systeme || [])) if (e.s && typeof e.s.zustand_lies === 'function' && !gesehen.has(e.s)) { gesehen.add(e.s); if (!da.has(e.s)) f.push('W.' + e.name); }
+      if (o.streng) for (const [name, k] of OFFEN) if (T[k] && !this.zusatz.has(name)) f.push(name + ' (T.' + k + ')');
       return f;
     }
     _nein(grund) { this.z.abgelehnt++; return { ok: false, grund }; }
@@ -195,7 +197,10 @@
       // die Stelle der Arbeit misst Pleiten an der Zahl der Betriebe – nach dem Laden der Stadt neu als Ausgangswert (sonst gälte eine gespeicherte Pleite als neu – zweiter Prüfer, Befund 1)
       if (mitStadt && T.Ar && T.Ar.stelle) T.Ar.stelle.pleiten = T.Ar._pleiten(T.Ar.stelle.id);
       // MH-M Ü1: zuletzt die angemeldeten Kerne (sie lesen Geld, Waffen, Ware der geladenen Welt); ohne zusatz (Fassung 4) bleiben sie frisch
-      for (const [k, t] of this.zusatz) { if (mitZusatz) t.schreibe(JSON.parse(JSON.stringify(stand.zusatz[k]))); else if (t.neu) t.neu(); }
+      // zweiter Prüfer Ü1, Befund 10: lehnt ein Teil das Schreiben trotz bestandener Prüfung ab, steht es im Ergebnis (ok bleibt: die übrigen Teile sind geschrieben)
+      const warn = [];
+      for (const [k, t] of this.zusatz) { if (mitZusatz) { const w = t.schreibe(JSON.parse(JSON.stringify(stand.zusatz[k]))); if (w && w.ok === false) warn.push(k); } else if (t.neu) t.neu(); }
+      if (warn.length) { this.z.geladen++; return { ok: true, warnung: warn }; }
       this.z.geladen++; return { ok: true };
     }
     // ----- Prüfen je Teil (ohne Seitenwirkung) -----
@@ -549,9 +554,22 @@
   }
   // MH-M Ü1: die Kerne mit Zustand an einer Welt T anmelden (Node: gesamt_c.js; Seite: menue_schicht.js) – eine Stelle für beide (F58)
   const KERNE_MIT_ZUSTAND = [['leben', 'L'], ['basis', 'Ba'], ['growhaus', 'Gh'], ['bauen', 'Bau']];
+  // noch ohne Teil (zweiter Prüfer Ü1, Befund 3; nächstes Paket): eigene Autos (autohaendler.js besitz), Getragenes und Abgelegtes (inventar.js)
+  const OFFEN = [['autos', 'AH'], ['inventar', 'I']];
   function melde_kerne_an(Sp, T, neu = {}) {
     for (const [name, k] of KERNE_MIT_ZUSTAND) { const K = T && T[k]; if (K && typeof K.zustand_lies === 'function') Sp.anmelden_kern(name, K, neu[name] || null); }
+    // Waffen und Munition (zweiter Prüfer Ü1, Befund 3): Besitz in Polizei II (inventar.waffen, eine Wahrheit), Munition in schuss.js
+    if (T && T.Q && T.Q.inventar && T.Sw) Sp.anmelden('waffen', SP.teil_waffen(T.Q, T.Sw, T.K || null));
     return Sp;
+  }
+  function teil_waffen(Q, Sw, K) {
+    const kennt = w => typeof w === 'string' && ((Sw && Sw.kennt(w)) || (K && typeof K.kennt === 'function' && K.kennt(w)));
+    return { quelle: null,
+      lies: () => ({ waffen: Q.inventar.waffen.slice(), mun: [...Sw.mun.entries()].filter(([w]) => Q.inventar.waffen.includes(w)).map(([w, M]) => [w, { mag: M.mag, vorrat: M.vorrat }]).sort(schl) }),
+      pruefe: d => !!d && Array.isArray(d.waffen) && d.waffen.every(kennt) && new Set(d.waffen).size === d.waffen.length
+        && paare(d.mun, (w, M) => d.waffen.includes(w) && Sw.kennt(w) && !!M && ganz(M.mag) && M.mag <= Sw.R.waffen[w].magazin && ganz(M.vorrat)) && new Set(d.mun.map(x => x[0])).size === d.mun.length,
+      schreibe: d => { Q.inventar.waffen = d.waffen.slice(); for (const w of [...Sw.mun.keys()]) if (!d.waffen.includes(w)) Sw.mun.delete(w); for (const [w, M] of d.mun) Sw.mun.set(w, { mag: M.mag, vorrat: M.vorrat }); return { ok: true }; },
+      neu: null };
   }
   // Fortschritt (statistik.js): die Taten sind Zähler der Kerne; gespeichert wird der Grundstock (Summe je Tat), nach dem Laden wird die Basis neu gerechnet.
   // halter.basis ist die Basis, mit der die Seite den Fortschritt liest (menue_schicht.js statBasis).
@@ -560,6 +578,6 @@
     return { quelle: halter, lies: () => St.grundstock(T, halter.basis), pruefe: d => !!d && typeof d === 'object' && !Array.isArray(d) && Object.keys(d).every(k => ids.includes(k) && ganz(d[k])),
       schreibe: d => { halter.basis = St.basis_nach_laden(T, d); return { ok: true }; }, neu: () => { halter.basis = St.basis_nach_laden(T, null); } };
   }
-  const SP = { Spielstand, FASSUNG, TEILE, STADT, REGELN, siegel, melde_kerne_an, teil_statistik, KERNE_MIT_ZUSTAND };
+  const SP = { Spielstand, FASSUNG, TEILE, STADT, REGELN, siegel, melde_kerne_an, teil_statistik, teil_waffen, KERNE_MIT_ZUSTAND, OFFEN };
   if (typeof module !== 'undefined' && module.exports) module.exports = SP; else wurzel.K3 = Object.assign(wurzel.K3 || {}, { Spielstand3: SP });
 })(typeof window !== 'undefined' ? window : globalThis);
