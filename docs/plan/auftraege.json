@@ -45056,6 +45056,55 @@
     "f5": "Bilder vom echten Start: Schulter 11 Uhr, oben, Brust, Flug, 22 Uhr, Sprungpunkte Licht und Stadt, Karte M, Entwickler-Menü H (0-spielversionen/grundfassung-bilder/). Der Projektinhaber sieht sie mit der Lieferung.",
     "f6": "Kleinster Schritt: erst Liste zum Okay (erledigt), dann eine Lieferung. Nicht angefasst: Karte, Häuser, Fassaden, Generator, welt3.py, Systemdateien (bleiben im Zweig), alter Zweig."
    }
+  },
+  {
+   "id": "2026-12-10-1832-fundament",
+   "zeit": "2026-12-10 18:32",
+   "eingetragen": "2026-12-10 18:47",
+   "system": "fundament",
+   "wortlaut": "Projektinhaber (Projekt-Chat, 10.12., 18:31): „sollen wir schon anfangen zu bauen während ich die fragen im thread beantworte oder wäre das problematisch?“ Auf den Vorschlag, das Fundament (Uhr, Speichern, Tasten, Spielschritt) in einem eigenen Thread mit Bauzettel und Okay zu starten, Karte und Häuser zu warten: (18:32) „Gut“. Grundlage Gesamtplan, Bauliste Stufe 1, B1-F1 bis B1-F4; Teil F, F3: Claude schlägt Spielschritt, Stufen, Ereignisweg im Bauzettel Fundament vor, gebaut wird erst nach Okay.",
+   "okay": "„Gut“ (10.12., 18:32) – gilt für Bauzettel und Messung Strg+W; Okay zum Bau steht aus.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Bauzettel Fundament: Uhr, Spielschritt, Stufen, Ereignisweg, Zeitsprung, Speicherweg, Tastentabelle, Rahmen der Preis- und Wirkungstabelle; mit Quellen, Annahmen, Prüfungen vor dem Bau, was nicht gebaut wird.",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-fundament.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "## 5. Prüfung",
+        "## 3. Was nicht gebaut wird"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Messung: fängt Vollbild mit Tastensperre Strg+W ab (S3-2)?",
+     "status": "teilweise",
+     "fehlt": "Messung am echten Rechner durch den Projektinhaber; hier ohne Bildschirm nicht messbar (Browser-Kürzel greifen bei künstlichen Tasten nicht).",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/fundament/tastensperre_probe.html",
+       "enthaelt": [
+        "keyboard.lock",
+        "beforeunload"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Nach Okay: Fundament bauen auf der leeren Stadt, neue Spieldatei, Karte und Häuser unberührt; Prüfungen FU1–FU11 grün.",
+     "status": "offen",
+     "fehlt": "Okay zum Bau"
+    }
+   ]
   }
  ]
 }

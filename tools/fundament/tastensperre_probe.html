@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>THE BLOCK – Messung Strg+W (Tastensperre)</title>
+<!-- THE BLOCK – Messung für den Bauzettel Fundament (Auftrag 2026-12-10-1832-fundament): Fängt das Vollbild mit Tastensperre (Keyboard Lock) Strg+W ab?
+     Ändert nichts am Spiel. Öffnen im Browser, Knopf drücken, Strg links halten und W drücken, Ergebnis ablesen. -->
+<style>
+ body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#efe8da;color:#2b2620}
+ main{max-width:760px;margin:0 auto;padding:28px}
+ h1{font-size:22px;margin:0 0 6px}
+ ol{padding-left:22px} li{margin:4px 0}
+ button{font:inherit;padding:10px 16px;border:2px solid #2b2620;background:#fff;border-radius:6px;cursor:pointer;margin:4px 8px 4px 0}
+ .feld{background:#fff;border:1px solid #c9bfae;border-radius:6px;padding:12px 14px;margin:14px 0}
+ .gross{font-size:28px;font-weight:700}
+ .gut{color:#1f6b2a} .schlecht{color:#a3261b} .grau{color:#6d6457}
+ kbd{border:1px solid #9b917f;border-bottom-width:2px;border-radius:4px;padding:0 5px;background:#fff;font-size:14px}
+ #log{font:13px/1.4 ui-monospace,monospace;max-height:160px;overflow:auto;white-space:pre}
+ textarea{width:100%;height:90px;font:13px ui-monospace,monospace}
+</style></head><body><main>
+<h1>Messung: Fängt das Spiel <kbd>Strg</kbd>+<kbd>W</kbd> ab?</h1>
+<p class="grau">Für den Bauzettel Fundament. „Hinablassen“ liegt auf der linken Strg-Taste. Auf Windows schließt <kbd>Strg</kbd>+<kbd>W</kbd> normalerweise den Tab. Diese Seite misst, ob das Vollbild mit Tastensperre das verhindert. Sie ändert nichts am Spiel.</p>
+<ol>
+ <li>Diese Datei in <b>Chrome</b> (oder Edge) öffnen.</li>
+ <li>Einmal irgendwo auf die Seite klicken. Dann <b>ohne Vollbild</b>: <kbd>Strg</kbd> links halten und <kbd>W</kbd> drücken. Kommt eine Frage „Seite verlassen?“, auf <b>Abbrechen</b> klicken.</li>
+ <li>Knopf <b>„Vollbild mit Tastensperre“</b> drücken. Fragt Chrome nach einer Erlaubnis, erlauben.</li>
+ <li>Wieder <kbd>Strg</kbd> links halten und <kbd>W</kbd> drücken, ruhig ein paar Mal. Auf dem Mac auch einmal <kbd>⌘</kbd>+<kbd>W</kbd>.</li>
+ <li>Vollbild verlassen: <kbd>Esc</kbd> <b>zwei Sekunden halten</b>. Dann den Text unten kopieren und mir schicken.</li>
+</ol>
+<div>
+ <button id="voll">Vollbild mit Tastensperre</button>
+ <button id="nurvoll">Vollbild ohne Tastensperre (Vergleich)</button>
+ <label><input type="checkbox" id="schutz" checked> Schutzfrage beim Verlassen der Seite</label>
+</div>
+<div class="feld">
+ <div>Tastensperre: <b id="sperre" class="grau">noch nicht gestartet</b></div>
+ <div>Vollbild: <b id="vollst" class="grau">nein</b></div>
+ <div>Strg links gehalten: <b id="strg" class="grau">nein</b></div>
+ <div class="gross">Strg+W abgefangen: <span id="zahl">0</span></div>
+ <div class="grau">davon im Vollbild mit Sperre: <b id="zahlsperre">0</b> · ⌘+W abgefangen: <b id="zahlcmd">0</b> · Seite wurde neu geladen oder kam wieder: <b id="wieder">nein</b></div>
+</div>
+<div class="feld"><b>Letzte Tasten</b><div id="log"></div></div>
+<div class="feld"><b>Ergebnis zum Kopieren</b><textarea id="erg" readonly></textarea></div>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const stand={sperre:'nicht gestartet',ctrlW:0,ctrlWSperre:0,cmdW:0,schutzfrage:true,fehler:''};
+const vorher=sessionStorage.getItem('tb-probe-zahl');if(vorher){$('wieder').textContent='ja (vorher '+vorher+' abgefangen)';$('wieder').className='schlecht'}
+let gesperrt=false;
+function zeige(){
+ $('zahl').textContent=stand.ctrlW;$('zahlsperre').textContent=stand.ctrlWSperre;$('zahlcmd').textContent=stand.cmdW;
+ $('vollst').textContent=document.fullscreenElement?'ja':'nein';$('vollst').className=document.fullscreenElement?'gut':'grau';
+ const os=/Mac/.test(navigator.platform)?'Mac':/Win/.test(navigator.platform)?'Windows':navigator.platform;
+ const br=(navigator.userAgentData&&navigator.userAgentData.brands||[]).map(b=>b.brand+' '+b.version).filter(s=>!/Not/.test(s)).join(', ')||navigator.userAgent;
+ $('erg').value=['Messung Strg+W – '+new Date().toLocaleString('de-DE'),'System: '+os,'Browser: '+br,
+  'Tastensperre-Schnittstelle da: '+(!!(navigator.keyboard&&navigator.keyboard.lock)),'Tastensperre: '+stand.sperre,
+  'Strg+W abgefangen: '+stand.ctrlW+' (davon im Vollbild mit Sperre: '+stand.ctrlWSperre+')','Cmd+W abgefangen: '+stand.cmdW,
+  'Schutzfrage an: '+$('schutz').checked,'Seite kam neu geladen wieder: '+$('wieder').textContent,stand.fehler?'Fehler: '+stand.fehler:''].filter(Boolean).join('\n');
+ sessionStorage.setItem('tb-probe-zahl',String(stand.ctrlW));
+}
+function log(t){const l=$('log');l.textContent=(t+'\n'+l.textContent).slice(0,3000)}
+addEventListener('keydown',e=>{
+ if(e.code==='ControlLeft'){$('strg').textContent='ja';$('strg').className='gut'}
+ if(e.code==='KeyW'&&e.ctrlKey){e.preventDefault();stand.ctrlW++;if(gesperrt&&document.fullscreenElement)stand.ctrlWSperre++;log('Strg+W abgefangen')}
+ else if(e.code==='KeyW'&&e.metaKey){e.preventDefault();stand.cmdW++;log('⌘+W abgefangen')}
+ else log('gedrückt: '+e.code+(e.ctrlKey?' mit Strg':'')+(e.metaKey?' mit ⌘':''));
+ zeige()});
+addEventListener('keyup',e=>{if(e.code==='ControlLeft'){$('strg').textContent='nein';$('strg').className='grau'}});
+addEventListener('beforeunload',e=>{if($('schutz').checked){e.preventDefault();e.returnValue=''}});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&gesperrt){gesperrt=false;stand.sperre+=' (Vollbild verlassen)';$('sperre').textContent=stand.sperre}zeige()});
+async function voll(mitSperre){
+ try{await document.documentElement.requestFullscreen()}catch(err){stand.fehler='Vollbild: '+err.message;zeige();return}
+ if(!mitSperre){stand.sperre='aus (Vergleich)';$('sperre').textContent=stand.sperre;$('sperre').className='grau';zeige();return}
+ if(!(navigator.keyboard&&navigator.keyboard.lock)){stand.sperre='nicht verfügbar in diesem Browser';$('sperre').textContent=stand.sperre;$('sperre').className='schlecht';zeige();return}
+ try{await navigator.keyboard.lock();gesperrt=true;stand.sperre='aktiv';$('sperre').textContent='aktiv';$('sperre').className='gut'}
+ catch(err){stand.sperre='abgelehnt: '+err.message;$('sperre').textContent=stand.sperre;$('sperre').className='schlecht'}
+ zeige()}
+$('voll').onclick=()=>voll(true);$('nurvoll').onclick=()=>voll(false);$('schutz').onchange=zeige;
+window.__probe=stand;zeige();
+</script></body></html>
