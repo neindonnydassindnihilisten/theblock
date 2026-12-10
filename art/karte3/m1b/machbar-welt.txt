@@ -1,0 +1,17 @@
+Datei /tmp/bau-m1b/haupt.html sha1 67f76d484da3
+MW0 {"akt":true,"mb":true,"wn":true}
+Test: Aktion – nur Machbares: angeboten kippen_kaufen,kurier_annehmen,schutzgeld_fordern,stelle_annehmen,ueberfall,rauchen,schlagen,taxi_winken · weggelassen betrieb_kaufen(kein_geld),schicht_beenden(keine_schicht),kuendigen(keine_stelle),kurier_aufgeben(keine_runde),pfand_abgeben(keine_flaschen),musik_spielen(keine_gitarre),musik_aufhoeren(spielt_nicht),tagelohn_aufgeben(kein_tagelohn),auftrag_aufgeben(kein_auftrag),floh_stand_zu(nicht_auf),auto_klauen(nichts),ware_nehmen(keine_ware),schiessen(keine_schusswaffe),nachladen(keine_schusswaffe),werfen(keine_wurfwaffe),waffe_waehlen(nichts_zu_waehlen),sturmhaube_auf(keine_sturmhaube),sturmhaube_ab(nicht_auf)
+Test: Aktion – nur Machbares: Menü L 8 Einträge
+Test: Aktion – nur Machbares: ausgeführt kippen_kaufen=ok, kurier_annehmen=ok, schutzgeld_fordern=ok, stelle_annehmen=ok, schicht_beginnen=ok, ueberfall=ok, kuendigen=ok, rauchen=ok, schlagen=ok, taxi_winken=kein_taxi
+Test: Aktion – Geldautomat: angeboten schlagen,taxi_winken · weggelassen stelle_annehmen(keine_ausbildung),schicht_beenden(keine_schicht),kuendigen(keine_stelle),kurier_aufgeben(keine_runde),musik_spielen(keine_gitarre),musik_aufhoeren(spielt_nicht),tagelohn_aufgeben(kein_tagelohn),auftrag_aufgeben(kein_auftrag),floh_stand_zu(nicht_auf),auto_klauen(nichts),rauchen(raucht_schon),ware_nehmen(keine_ware),schiessen(keine_schusswaffe),nachladen(keine_schusswaffe),werfen(keine_wurfwaffe),waffe_waehlen(nichts_zu_waehlen),sturmhaube_auf(keine_sturmhaube),sturmhaube_ab(nicht_auf)
+Test: Aktion – Geldautomat: Menü L 2 Einträge
+Test: Aktion – Geldautomat: ausgeführt schlagen=ok, taxi_winken=kein_taxi
+Test: Fahren – Gerade: angeboten schlagen · weggelassen taxi_winken(kein_platz),schicht_beenden(keine_schicht),kuendigen(keine_stelle),kurier_aufgeben(keine_runde),musik_spielen(keine_gitarre),musik_aufhoeren(spielt_nicht),tagelohn_aufgeben(kein_tagelohn),auftrag_aufgeben(kein_auftrag),floh_stand_zu(nicht_auf),auto_klauen(nichts),rauchen(raucht_schon),ware_nehmen(keine_ware),schiessen(keine_schusswaffe),nachladen(keine_schusswaffe),werfen(keine_wurfwaffe),waffe_waehlen(nichts_zu_waehlen),sturmhaube_auf(keine_sturmhaube),sturmhaube_ab(nicht_auf)
+Test: Fahren – Gerade: Menü L 1 Einträge
+Test: Fahren – Gerade: ausgeführt schlagen=ok
+MW0 ok
+MW1 ok
+MW2 ok
+MW3 ok
+Seite ok
+ALLES GRÜN

@@ -1,7 +1,7 @@
 // THE BLOCK – Welttest „nur Machbares im Aktionsmenü“ (Strang M, Paket M1b; Auftrag 2026-12-10-0319-m1b; Bauzettel docs/plan/bauzettel-aktionen-mh.md Abschnitt 10). Vor dem Einbau geschrieben.
 // Aufruf aus einem Arbeitsordner: node /home/claude/theblock/test/k3-machbar-welt.cjs <datei> [--gegenprobe]
 //  MW0 Lage: Seite lädt, Aktionsschicht und machbar.js in der Seite, Sprungpunkte da
-//  MW1 angeboten ⇒ geht: an drei Stellen (Kiosk „nur Machbares“, Geldautomat, Straße mit eigenem Wagen) wird nacheinander jedes Angebot der Schicht (alle(), daraus Menü L
+//  MW1 angeboten ⇒ geht: an drei Stellen (Kiosk „nur Machbares“, Geldautomat, Straße „Fahren – Gerade“; der Geldautomat-Sprungpunkt liegt außerhalb der Reichweite des Automaten – Geld misst die Node-Prüfung) wird nacheinander jedes Angebot der Schicht (alle(), daraus Menü L
 //      und Hinweis [E]) mit seiner ersten Auswahl ausgeführt, nach jeder Handlung neu gefragt – jede Antwort des Kerns ok oder ein Ausgang (Taxi kommt nicht, Person lehnt ab …)
 //  MW2 weggelassen ⇒ geht nicht: an denselben Stellen findet die Schicht Handlungen am Ort, die sie NICHT zeigt (es gibt sie – LM22), und der Kern lehnt sie ab
 //  MW3 Menü L: die Einträge (window.__aktionenEintraege) gehören nur zu angebotenen Handlungen; machbar.js ohne Abbruch (K3.Machbar3.fehler leer)
@@ -33,7 +33,7 @@ const AUSGANG = ['kein_taxi', 'lehnt_ab', 'schon_gefragt', 'kein_kunde', 'takt',
       return { an: [...an], weg }; });
     info.push(st + ': angeboten ' + w2.an.join(',') + ' · weggelassen ' + w2.weg.map(q => q.h + '(' + q.grund + ')').join(','));
     if (!GEGEN) ok('MW2', w2.weg.length > 0, st + ': nichts weggelassen – an dieser Stelle misst MW2 nichts');
-    for (const q of w2.weg.slice(0, 6)) {
+    for (const q of w2.weg) {   // alle (zweiter Prüfer M1b, Befund 7), nicht nur die ersten
       const e = await p.evaluate(q => { const S = window.__aktionen(), x = S.A.je.get(q.h), V = S.varianten(q.h); return S.tue(q.h, V && V.length ? V[0] : null, q.ziel); }, q);
       ok('MW2', !e.ok, st + ' ' + q.h + ': weggelassen (' + q.grund + '), aber der Kern führt aus');
     }
