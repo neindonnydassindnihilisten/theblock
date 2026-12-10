@@ -159,3 +159,22 @@ LW0 Wirkung im Zettel nach fester Tabelle, LW1 Essen wirkt, LW2 satt/gesund → 
 
 ## Woran fertig (H2b3)
 LW0–LW7 grün über alle Läden mit Store, Gegenproben 6 von 6 rot, `k3-laden-theke.cjs` grün (jetzt mit Kleidungsstück an der Wand), `k3-leben.cjs`, `k3-polizei2.cjs`, `k3-sucht.cjs` grün, Welttest `k3-laden-theke-welt.cjs` auf der Probe grün. Hauptfassung erst mit Frage 13 (`MH_H2`).
+
+## Zweiter Prüfer H2b3 (Lauf H 18, 10.12.2026, 01:1x) – 14 Befunde, behandelt
+1. Nein zählte nicht in `leben.z.abgewiesen` / `polizei2.z.abgelehnt` → `ware_darf` zählt jetzt wie `iss()`/`kaufe_kleidung()`.
+2. Gründe `fahrgast`, `keine_wirkung` ohne Text in der Schicht → ergänzt (Texte als Stelle in `namen-stellen.json`).
+3. Ereignisdaten ungeprüft → LW1/LW3 prüfen `laden` und `kosten` von `spieler_geheilt`, LW4 `laden` und `gesehen` von `kleidung_neu`; Gegenprobe `ohnedaten`.
+4. Ohne übergebenen Kern ungeprüft → neu **LW8** (Zettel ohne Wirkung, Kauf nur bezahlt); Gegenprobe `wirkungohnekern`.
+5. Leben anders verknüpft als im Spiel (F58) → die Prüfung baut Leben mit `verknuepfe` wie `leben_probe.js`; LW6 prüft jetzt auch Gewahrsam, Unterschlupf, Fahrgast.
+6. Kleidung im Auto und im Unterschlupf ungeprüft → LW4 prüft beides.
+7. Fahndung beim Kleiderkauf ungeprüft → LW4 mit einer Streife, die die Figur erkennt: Beschreibung bekommt die neue Kleidung, `gesehen: true`.
+8. Zustand/Gleichlauf: die Wirkung schreibt nur Felder, die `zustand()` von Leben und Polizei II schon führen (leben, satt_bis, Zähler, kleidung, n_kl); **offen:** `satt_bis` steht nicht in `spielstand.js` (älter als H2b3, Strang M).
+9. Gegenproben trafen auch andere Regeln → das Skript nennt jetzt „dazu rot“; die Nebenwirkungen sind folgerichtig (ohne Wirkung kein Verband, keine Kleidung …), jede Zielregel ist rot.
+10. Kein Rückweg, wenn `ware_wirkt` wirft → abgefangen, Kauf bleibt gebucht, Fehler in der Rückgabe und in der Konsole; `ware_wirkt` bucht nichts (nur heile/melde). Rückbuchung bewusst nicht (eine zweite Buchung wäre selbst fehleranfällig) – kippbar.
+11. Verdrahtung: Namen richtig (bestätigt).
+12. Kern kommt nach dem ersten `start()` → die Schicht reicht `leben`/`polizei2` je Bild nach; neuer Welttest **`test/k3-laden-wirkung-welt.cjs`** LWW1–LWW3 (Kerne der Welt, Nachreichen, echter Kauf im Imbiss L111: +10, satt), Gegenprobe `?ladentheke=ohnewirkung` rot.
+13. Texte im Zettel ohne Rückfrage → als Stelle in `namen-stellen.json` (Frage an den Projektinhaber mit dem Namens-Sheet).
+14. Einteilung der Waren ist Erfindung → so als kippbare Wahl WH88/WH93 und Frage 14 notiert; Preise: Currywurst 3,50, Pommes 2,50, Mittagessen 9,50 usw. zahlen im Laden ihren Zettelpreis, die Aktion „Essen am Imbiss“ zahlt 5 DM (`leben-daten.json`) – zwei Wege, zwei Preise wie bei der Kleidung (Frage 16).
+
+## Ergebnis H2b3 (Lauf H 18)
+`lw-lauf18.txt` LW0–LW8 grün (288 Läden mit Store, 482 Haken, 39 Kleidungsgeschäfte, Wirkung satt 80, heilt 16, kleidung 39); Ausgangswert `lw-vorher-lauf18.txt` (erste Fassung, 6 von 8 rot) und `lw-vorher2-lauf18.txt` (alter Kern gegen Fassung 2: 7 von 9 rot); Gegenproben `lw-gegenprobe-lauf18.txt` 8 von 8. `ht-lauf18.txt` HT0–HT8 grün (jetzt 288 Läden, 482 Haken). Welt: `lww-lauf18.txt` LWW1–LWW3 grün, Gegenprobe `lww-gegenprobe-lauf18.txt` rot; `ltw-lauf18.txt` LTW1–LTW9 grün (Probe vor dem Nachreichen gebaut). `k3-polizei2.cjs` Q1–Q10 grün, `k3-sucht.cjs` grün, `k3-leben.cjs` L1–L11 grün außer L10 (Vergleich „unberührt“ gegen f9005ac: `tools/welt_motor.html` schon vorher geändert, seit 03.12.; `src/k3/polizei2.js` jetzt mit Absicht, Abschnitt MH-H H2b3). Die Mutationsläufe von Leben und Polizei II liefen über 15 min und wurden abgebrochen (offen wie in Lauf 16).

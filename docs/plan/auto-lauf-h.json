@@ -1,9 +1,9 @@
 {
- "status": "läuft",
+ "status": "frei",
  "start": "2026-12-10 00:49",
- "herzschlag": "2026-12-10 01:20",
+ "herzschlag": "2026-12-10 01:29",
  "strang": "H",
  "auftrag": "2026-12-10-0050-h2b3",
- "paket": "H2b3 (Frage 14 nach Vorschlag)",
- "notiz": "Lauf H 18: H2b3 Waren-Besitzer (Essen/Arznei über leben.js) nach Vorschlag, Prüfung zuerst"
+ "paket": "H2b3 fertig in Node und auf der Probe (Lauf 18); nächstes: H3; Fragen 13–16 offen",
+ "notiz": "Lauf H 18 (2026-12-10 00:49–01:29): H2b3 Waren mit Wirkung (Essen/Arznei über leben.js, Kleidung über polizei2.js), LW0–LW8 grün, Gegenproben 8/8, Welttest LWW1–LWW3 grün, zweiter Prüfer 14 Befunde behandelt; nicht in der Hauptfassung (Frage 13)"
 }

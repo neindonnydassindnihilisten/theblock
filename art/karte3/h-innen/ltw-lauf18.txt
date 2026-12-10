@@ -1,0 +1,32 @@
+LTW1 L183 Sprungpunkt 2.50 m vor der Tür, Kosinus 1.00
+LTW1 L183 Haken 3 Schachtel Zigaretten@regal, Zeitung@regal, Flachmann@regal Schicht {"an":true,"laden":"L183","zahl":{"gezeigt":0,"gekauft":0,"nein":4}} Sucht {"hat":true,"ja":true,"nein":false}
+<string>:1: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+LTW2 L183 Pixeldifferenz 3102.00 gezeichnet {"verkaeufer":[{"x":1151.14,"z":780.9,"blick":-1.5707963267948966,"zustand":"zeigt"}],"karten":[{"p":[1150.73,6.61,781.4],"n":"Schachtel Zigaretten","rahmen":false},{"p":[1150.73,6.61,780.9],"n":"Zeitung","rahmen":true},{"p":[1150.73,6.61,780.4],"n":"Flachmann","rahmen":false}],"arm":true}
+LTW7 L183 zeigt Zeitung {"x":1151.14,"z":780.9,"blick":-1.5707963267948966,"zustand":"zeigt"} Blick zur Tür {"x":1151.14,"z":780.9,"blick":1.5707963267948966,"zustand":"wartet"} soll 1.571
+LTW4 L183 Schachtel Zigaretten Preis 500 Bar 5000 → 4500 Kasse 1980500 → 1981000 Lager 2668 → 2667 Kippen 0 → 19
+LTW4 L183 Zeitung Preis 150 Bar 4500 → 4350 Kasse 1981000 → 1981150 Lager 2224 → 2223 
+LTW4 L183 Flachmann Preis 450 Bar 4350 → 3900 Kasse 1981150 → 1981600 Lager 1236 → 1235 
+LTW9 L183 zu {"zettel":false,"v":0,"k":3} E weiter 1
+LTW9 L183 von oben {"zettel":false,"k":3} E weiter 1
+LTW6 L183 {"laden":null,"sucht":false,"steht":9.21}
+LTW1 L175 Haken 3 Schachtel Zigaretten@wand, Zeitung@wand, Flachmann@wand Schicht {"an":true,"laden":"L175","zahl":{"gezeigt":62,"gekauft":3,"nein":34}} Sucht {"hat":true,"ja":true,"nein":false}
+<string>:1: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+LTW2 L175 Pixeldifferenz 1247.00 gezeichnet {"verkaeufer":[{"x":1151.14,"z":880.1,"blick":-1.5707963267948966,"zustand":"zeigt"}],"karten":[{"p":[1150.05,6.6,880.6],"n":"Schachtel Zigaretten","rahmen":false},{"p":[1150.05,6.6,880.1],"n":"Zeitung","rahmen":true},{"p":[1150.05,6.6,879.6],"n":"Flachmann","rahmen":false}],"arm":true}
+LTW7 L175 zeigt Zeitung {"x":1151.14,"z":880.1,"blick":-1.5707963267948966,"zustand":"zeigt"} Blick zur Tür {"x":1151.14,"z":880.1,"blick":1.5707963267948966,"zustand":"wartet"} soll 1.571
+LTW4 L175 Schachtel Zigaretten Preis 500 Bar 3900 → 3400 Kasse 1980500 → 1981000 Lager 2569 → 2568 Kippen 0 → 19
+LTW4 L175 Zeitung Preis 150 Bar 3400 → 3250 Kasse 1981000 → 1981150 Lager 2142 → 2141 
+LTW4 L175 Flachmann Preis 450 Bar 3250 → 2800 Kasse 1981150 → 1981600 Lager 1190 → 1189 
+LTW9 L175 zu {"zettel":false,"v":0,"k":6} E weiter 1
+LTW9 L175 von oben {"zettel":false,"k":6} E weiter 1
+LTW6 L175 {"laden":null,"sucht":false,"steht":9.2}
+LTW1 grün
+LTW2 grün
+LTW3 grün
+LTW4 grün
+LTW5 grün
+LTW6 grün
+LTW7 grün
+LTW8 grün
+LTW9 grün
+ALLES GRÜN
+rc 0
