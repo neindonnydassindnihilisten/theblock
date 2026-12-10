@@ -44398,6 +44398,55 @@
    ]
   },
   {
+   "id": "2026-12-10-1049-hfp-pruef",
+   "zeit": "2026-12-10 10:49",
+   "eingetragen": "2026-12-10 10:55",
+   "wortlaut": "Geplanter Lauf Strang H (strang-lauf.md 6b, 10d): Mittagsfassung schon gebaut (mittag gesetzt, Lauf M). Nach Kurzstand H Lauf 27: offene Befunde des zweiten Prüfers zur HFP-Probe ohne Design-Frage – Befund 20 (Gegenprobe spiegelverkehrt und Eckvariante vertauscht) und Befund 22 (Haus neu erzeugt, Sicht von oben). Nichts in die Spieldatei.",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "haeuser-innen",
+   "deutung": "Welttest test/k3-fassade-probe.cjs um HP5 (Bild richtig herum, gemessen über die Kamera-Matrix VP; Eckvariante nach der Regel des Planers aus Soll-Achse und Wandende) und HP6 (Sicht von oben: Felder zurück, zurück in Schulter-Sicht wieder HP1–HP3; Haus vergessen und neu erzeugt: HP1–HP3 erneut) erweitern; Gegenproben spiegel und ecketausch als ?hfmut in der Probe-Schicht (nur MH_HFP). Hauptfassung unverändert.",
+   "anforderungen": [],
+   "gelesen": {
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "Fenster sind echte Öffnungen an den Achsen des Rasters (gleiche Lage außen wie innen); Wände sind Körper, die Deckung geben",
+     "regel": "Loch und Bild aus einer Quelle – HP5 prüft zusätzlich, dass das Bild richtig herum auf dem Loch liegt."
+    },
+    "docs/plan/strang-lauf.md": {
+     "zitat": "Große Umbauten** (z. B. Fassaden, Überholung Punkt 7) laufen nebenher in eigenen Dateien und kommen **erst nach Okay des Projektinhabers** in die Spieldatei",
+     "regel": "Fassaden nur in eigenen Dateien; dieser Lauf ändert nur Prüfung und Gegenproben-Schalter der Probe (MH_HFP), Hauptfassung unverändert."
+    },
+    "docs/plan/bauzettel-innen-ab.md": {
+     "zitat": "Im Spiel gibt es keine Innenräume. Läden, Wohnungen, Betriebe sind Punkte mit Tür.",
+     "regel": "Häuser werden im Umkreis erzeugt und vergessen – darum Prüfung nach Vergessen und Neu-Erzeugen (Befund 22)."
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "| Gründerzeit | Mitte, Meile, Kanalviertel | 4 bis 6 | Erker, Eckturm, Mansarde, Durchfahrt, Balkone | Putz in Sand, Grau, verblasstem Rot und Grün; Stuck |",
+     "regel": "Material-Fragen bleiben Fragen (27); dieser Lauf ändert kein Material."
+    },
+    "docs/plan/bauzettel-raster.md": {
+     "zitat": "Die Front wird in **Achsen** geteilt: Anzahl = Frontbreite ÷ 3 m, gerundet, mindestens 1; weniger, wenn eine Achse sonst unter 2,4 m fiele.",
+     "regel": "Achsen aus dem Raster bleiben; Eckvariante nach Achsrand ≤ 0,3 m vom Wandende (Planer Befund 10) – HP5b misst gegen Soll-Achse und Soll-Vieleck."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "Befunde des zweiten Prüfers sind Fehler – Befunde 20 und 22 werden hier mit Prüfung und Gegenprobe geschlossen."
+    }
+   },
+   "gelesen_hinweis": "Lauf H 28 (reiner Prüfungs-Lauf): strang-lauf.md und pruefer-vorlage.md (Kopf) ganz neu gelesen; die übrigen Docs nicht ganz neu gelesen – Zitate aus Lauf 27 am heutigen Stand der Docs nachgeprüft (alle sechs wörtlich vorhanden).",
+   "vorab": {
+    "f1": "Daten: Puffer der Probe-Schicht (Dreiecke mit Lage und Bild-u/v je Teil, key hf_schau_*[_el][_er][_klinker], hf_tuer_*), Loch des Erzeugers (gen.haus().oeffnungen mit Wandindex i), Soll-Vieleck und Soll-Achsen (s.p, s.waende[].achsen), Kamera-Matrix VP des Motors (Spalten-Reihenfolge, wie lookAt/persp in welt_motor.html Zeile 46/430).",
+    "f2": "Annahmen: (a) VP ist als globales let im Seiten-Skript lesbar – im Test geprüft (sonst HP5 rot mit Grund); (b) Bild-u 0 = linker Bildrand (Schnitt fassade_teile.py, Bildrunde Lauf 27); (c) Eckregel = Achsrand ≤ 0,3 m vom Wandende (fassade_plan.js Zeile 23–28) – unabhängig aus Soll gerechnet; (d) von oben (kam.modus 0) gibt die Schicht die Felder zurück (Zeile 268) – gemessen über hfprobe.haus().aus.",
+    "f3": "Ursache LH50/LH51: eine Prüfung ohne Gegenprobe für einen Fehlerfall (spiegelverkehrt, Eckvariante) beweist nichts darüber; HP2 sieht nur Alpha, nicht die Richtung.",
+    "f4": "Welttest test/k3-fassade-probe.cjs um HP5/HP6 erweitert vor der Gegenprobe; Ausgangswert: Probe von Lauf 27 (ohne neue Gegenproben-Schalter) – HP5/HP6 grün erwartet, Gegenproben spiegel/ecketausch rot.",
+    "f5": "Kein neues Bild; HP4-Bilder bleiben; Probe-Bilder nach Sicht oben → Schulter (hfp-<L>-neu.png).",
+    "f6": "Kleinster Schritt: nur Test und zwei ?hfmut-Schalter im Abschnitt MH-H HFP der Schicht (nur mit MH_HFP=1 eingebettet). Nicht angefasst: Hauptfassung, Planer, Erzeuger, Teile, Motor, fahren.js, Karte."
+   }
+  },
+  {
    "id": "2026-12-10-1042-ue2b",
    "zeit": "2026-12-10 10:30",
    "eingetragen": "2026-12-10 10:30",

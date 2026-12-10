@@ -120,7 +120,7 @@ precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}out vec4 o;void
   // Material (WH111, kippbar): Haus-Nummer gerade Putz, ungerade Klinker. Stil nicht abgenommen (Frage 24).
   const HFP = (() => { const T = window.__hfTeile; if (!T || !S.fassadeTab || !window.K3 || !K3.FassadePlan || !FEN) return null;
     const q = (() => { try { return new URLSearchParams(location.search).get('hfprobe'); } catch (e) { return null; } })(); if (q === '0') return null;
-    const MUT = (() => { try { return new URLSearchParams(location.search).get('hfmut'); } catch (e) { return null; } })();   /* Gegenproben am Prüfling (LH50): glas10 = Glasstreifen 10 cm verschoben, tuerbreit = Tür 15 % breiter */
+    const MUT = (() => { try { return new URLSearchParams(location.search).get('hfmut'); } catch (e) { return null; } })();   /* Gegenproben am Prüfling (LH50): glas10 = Glasstreifen 10 cm verschoben, tuerbreit = Tür 15 % breiter; Lauf H 28: spiegel, ecketausch */
     const PROBE = q === 'alle' ? null : new Set(window.__hfProbe || []), PL = K3.FassadePlan.plane(S, S.fassadeTab, S.ladenArt || {}), M = {}, ST = { zonen: 0, felder: 0, teile: 0, ohneFeld: 0, ohneBild: 0, geladen: 0, n: 0 };
     for (const f of PL.fronten) { if (PROBE && !PROBE.has(f.laden)) continue; const h = SI[f.haus]; if (!h) continue; const W = h.waende.find(w => w.i === f.wand); if (!W) continue; ST.zonen++;
       for (const t of f.teile) { const a = W.achsen[t.achse]; M[f.haus + '|' + a.c[0].toFixed(2) + '|' + a.c[1].toFixed(2)] = { t, f, a, kl: hausNr(h) % 2 === 1 }; } }
@@ -134,7 +134,7 @@ precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}out vec4 o;void
     // Wand in u (wie fassade_plan.js: ab P[W.i] Richtung P[W.i+1]); u → Feld-Parameter s über die Feldecken
     function baue(A) { if (A.hfB) for (const B of A.hfB) { gl.deleteBuffer(B.buf.b); gl.deleteVertexArray(B.buf.vao); } A.hfB = []; A.hfMess = []; const V = {};
       for (const F of A.fo || []) { if (!F.hfp) continue; const { t, a, kl } = F.hfp, s = A.s, P = s.p, i = F.hfp.f.wand, P0 = P[i], P1 = P[(i + 1) % P.length], L = Math.hypot(P1[0] - P0[0], P1[1] - P0[1]) || 1, d = [(P1[0] - P0[0]) / L, (P1[1] - P0[1]) / L];
-        const w = wand(s.nr, i), rechts = [w.n[1], -w.n[0]], flip = d[0] * rechts[0] + d[1] * rechts[1] < 0;   /* Blick von der Straße auf die Wand: -n; rechts = (n_z, -n_x) */
+        const w = wand(s.nr, i), rechts = [w.n[1], -w.n[0]], flip = (d[0] * rechts[0] + d[1] * rechts[1] < 0) !== (MUT === 'spiegel');   /* Blick von der Straße auf die Wand: -n; rechts = (n_z, -n_x). Gegenprobe Lauf H 28: spiegel = Bild spiegelverkehrt */
         const ea = ecke(F.orig, 0), eb = ecke(F.orig, 1), ed = ecke(F.orig, 5), uV = p => (p[0] - P0[0]) * d[0] + (p[2] - P0[1]) * d[1], ua = uV(ea), ub = uV(eb), ulo = Math.min(ua, ub), uhi = Math.max(ua, ub), ya = ea[1], yd = ed[1];
         if (uhi - ulo < 0.5 || yd - ya < 0.5) { ST.ohneFeld++; continue; } ST.felder++;
         const xV = u => flip ? uhi - u : u - ulo, uX = x => flip ? uhi - x : ulo + x, Wf = uhi - ulo, eg = s.eg, c = [F.orig[5], F.orig[6], F.orig[7]];
@@ -144,7 +144,7 @@ precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}out vec4 o;void
           const ec = [[x0, y0, b0], [x1, y0, b1], [x1, y1, b1], [x0, y1, b0]].map(([x, y, b]) => { const p = punkt(uX(x), s.z + y); return [p[0], p[1], p[2], b / BW, 1 - (y - v0y) / BH]; });
           for (const k of [0, 1, 2, 0, 2, 3]) arr.push(ec[k][0], ec[k][1], ec[k][2], ec[k][3], ec[k][4], c[0], c[1], c[2]); };
         const k = t.key.split('_')[2], uLo = Math.min(t.loch.u0, t.loch.u1), uHi = Math.max(t.loch.u0, t.loch.u1), lx0 = Math.min(xV(uLo), xV(uHi)), lx1 = Math.max(xV(uLo), xV(uHi));
-        const eL = /_el/.test(t.key), eR = /_er/.test(t.key), sL = flip ? eR : eL, sR = flip ? eL : eR, mat = kl ? '_klinker' : '';
+        const eL = /_el/.test(t.key), eR = /_er/.test(t.key), sL0 = flip ? eR : eL, sR0 = flip ? eL : eR, sL = MUT === 'ecketausch' ? sR0 : sL0, sR = MUT === 'ecketausch' ? sL0 : sR0,   /* Gegenprobe Lauf H 28: ecketausch = Eckvariante vertauscht */ mat = kl ? '_klinker' : '';
         const sk = 'hf_schau_' + k + (sL ? '_el' : '') + (sR ? '_er' : '') + mat, SB = T[sk]; if (!SB) { ST.ohneBild++; continue; }
         const BW = SB.groesse_m[0], BH = SB.groesse_m[1], gl0 = SB.glas_m.links, gr0 = SB.glas_m.rechts;
         if (t.art === 'schau') { rechteck(sk, 0, lx0, 0, eg, 0, gl0, BW, BH, 0); rechteck(sk, lx0 + (MUT === 'glas10' ? 0.1 : 0), lx1 + (MUT === 'glas10' ? 0.1 : 0), 0, eg, gl0, BW - gr0, BW, BH, 0); rechteck(sk, lx1 + (MUT === 'glas10' ? 0.1 : 0), Wf, 0, eg, BW - gr0, BW, BW, BH, 0);
