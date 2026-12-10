@@ -353,10 +353,12 @@
       const soll = new Set(); for (const t of G.toepfe()) if (t.besitzer !== 'spieler') soll.add(t.id);
       // neu entstehen darf nur eine Kasse, die Polizei II erst beim Kauf anlegt (polizei2.js: Kleider, Lackierer – zweiter Prüfer, Befund 9); jeder Topf dieser Welt muss im Stand sein
       const Q = this.T.Q, ort = Q && Q.D ? new Set([...(Q.D.klamotten || []), ...(Q.D.werkstaetten || [])].map(x => x.id)) : new Set();
-      const neu = id => id.startsWith('kasse:') && !G.stand(id) && ort.has(id.slice(6));
+      // MH-M K3b: auch die Person beim Amt (bauen.js legt person:amt erst beim Schmieren an) – sonst ist jeder Stand nach dem Schmieren in einer frischen Welt „kaputt:stadt.geld“ (Welttest BW6)
+      const SPAET = ['person:amt'];
+      const neu = id => (id.startsWith('kasse:') && !G.stand(id) && ort.has(id.slice(6))) || (SPAET.includes(id) && !G.stand(id));
       const da = new Set();
       for (const x of d.toepfe) { if (!Array.isArray(x) || x.length !== 3 || !(soll.has(x[0]) || neu(x[0])) || da.has(x[0]) || !ganz(x[1]) || !ganz(x[2])) return false; const t = G.stand(x[0]); if (t && t.art === 'konto' && x[2]) return false; da.add(x[0]); }
-      for (const id of soll) if (!da.has(id)) return false;
+      for (const id of soll) if (!da.has(id) && !SPAET.includes(id)) return false;   // MH-M K3b: ein Stand von vor dem Schmieren darf person:amt nicht kennen
       return Number.isInteger(d.monat);
     }
     _sg_wirtschaft(d, S) {
@@ -470,11 +472,13 @@
     // ----- schreiben -----
     _ss_geld(d) {
       const G = this.T.G;
-      for (const [id, s, w] of d.toepfe) { const t = G.stand(id) || G.topf(id, 'kasse', id.slice(6));
+      for (const [id, s, w] of d.toepfe) { const t = G.stand(id) || (id === 'person:amt' ? G.topf(id, 'person', 'amt') : G.topf(id, 'kasse', id.slice(6)));   // MH-M K3b: Person beim Amt wie in bauen.js
         if (t.s > s) G.vernichte(id, t.s - s, 'entwickler', { wie: 'nur_sauber' });
         if (t.w > w) G.vernichte(id, t.w - w, 'entwickler', { wie: 'nur_schwarz' });
         if (s > t.s) G.schoepfe(id, s - t.s, 's', 'start');
         if (w > t.w) G.schoepfe(id, w - t.w, 'w', 'start'); }
+      // MH-M K3b: Stand von vor dem Schmieren – die Person beim Amt hat dort nichts
+      { const t = G.stand('person:amt'); if (t && !d.toepfe.some(x => x[0] === 'person:amt')) { if (t.s) G.vernichte('person:amt', t.s, 'entwickler', { wie: 'nur_sauber' }); if (t.w) G.vernichte('person:amt', t.w, 'entwickler', { wie: 'nur_schwarz' }); } }
       G.monat = d.monat;
     }
     _ss_wirtschaft(d, S, auf0) {

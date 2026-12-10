@@ -46,9 +46,11 @@
   const baue = K => {
     const V = [], tri = (a, b, c, f) => { for (const q of [a, b, c]) V.push(q[0], q[1], q[2], 0, -100, f[0], f[1], f[2]); }, quad = (a, b, c, d, f) => { tri(a, b, c, f); tri(a, c, d, f); };
     for (const k of K) {
+      k.von = V.length / 8;
       const f = k.stand === 'baugrube' ? FARBE.grube : k.stand === 'rohbau' ? FARBE.rohbau : FARBE[k.bauteil], y0 = k.y0, y1 = k.stand === 'baugrube' ? DATEN.get(k.id).h + k.hoehe : k.y0 + k.hoehe, P = k.p;
       for (let i = 0; i < P.length; i++) { const A = P[i], B = P[(i + 1) % P.length], m = .8 + .12 * (i % 2); quad([A[0], y0, A[1]], [B[0], y0, B[1]], [B[0], y1, B[1]], [A[0], y1, A[1]], f.map(c => c * m)); }
       for (let i = 1; i + 1 < P.length; i++) tri([P[0][0], y1, P[0][1]], [P[i][0], y1, P[i][1]], [P[i + 1][0], y1, P[i + 1][1]], f);
+      k.bis = V.length / 8;
     }
     return V;
   };
@@ -57,8 +59,11 @@
     let K = GEGEN === 'zeichnen' ? [] : koerper(); const key = K.map(k => k.id + k.stand + k.stufe + Math.round(k.hoehe * 50)).join('|');
     if (key !== BKEY) {
       if (BUF) { gl.deleteBuffer(BUF.b); gl.deleteVertexArray(BUF.vao); BUF = null; }   // eslint-disable-line no-undef
-      BKEY = key; GEZ = K.map(k => ({ id: k.id, stand: k.stand, bauteil: k.bauteil, stufe: k.stufe, x: +k.x.toFixed(2), z: +k.z.toFixed(2), y0: +k.y0.toFixed(2), hoehe: +k.hoehe.toFixed(2) }));
-      let V = []; try { V = baue(K); } catch (e) { console.error('bau bild', e); return 0; }
+      BKEY = key; let V = []; try { V = baue(K); } catch (e) { console.error('bau bild', e); return 0; }
+      // was gezeichnet wird, steht im Puffer: Mitte, Boden und Oberkante je Kasten aus den Ecken in V (zweiter Prüfer K3b, Befund 10), nicht aus der Liste K
+      GEZ = K.map((k, i) => { const a = k.von * 8, e = k.bis * 8; let x = 0, z = 0, n = 0, y0 = Infinity, y1 = -Infinity;
+        for (let q = a; q < e; q += 8) { x += V[q]; z += V[q + 2]; n++; y0 = Math.min(y0, V[q + 1]); y1 = Math.max(y1, V[q + 1]); }
+        return { id: k.id, stand: k.stand, bauteil: k.bauteil, stufe: k.stufe, ecken: n, x: +(x / n).toFixed(2), z: +(z / n).toFixed(2), y0: +y0.toFixed(2), y1: +y1.toFixed(2), hoehe: +(y1 - Math.max(y0, DATEN.get(k.id).h)).toFixed(2) }; });
       if (V.length) BUF = puffer(new Float32Array(V));   // eslint-disable-line no-undef
     }
     if (!BUF) return 0; setz(P_FARBE); if (kr) kr(P_FARBE); if (!ORT_KARO) ORT_KARO = gl.getUniformLocation(P_FARBE, 'karo'); gl.uniform1f(ORT_KARO, 0);   // eslint-disable-line no-undef
@@ -101,10 +106,12 @@
 
   // ---------- Meldungen aus den Zählern des Kerns (keine eigene Regel) ----------
   let z0 = Object.assign({}, Bau.z), m0 = Bau.material, l0 = Bau.lieferungen.length;
+  // nach Laden und Sprung-Zugaben: Vergleichsstand neu, sonst melden die geschriebenen Zähler (zweiter Prüfer K3b, Befund 3)
+  const ruhe = () => { z0 = Object.assign({}, Bau.z); m0 = Bau.material; l0 = Bau.lieferungen.length; };
   const meldungen = () => {
     const z = Bau.z;
     if (z.stufen > z0.stufen) melde('[Fertig gebaut]', 4);
-    if (z.briefe > z0.briefe) melde('[Brief vom Amt: Schwarzbau – Besuch in 2 Tagen]', 6);
+    if (z.briefe > z0.briefe) melde('[Brief vom Amt: Schwarzbau – Besuch] ' + zeit(Math.max(...Bau.amt.filter(A => !A.erledigt).map(A => A.besuch_t), W.uhr.t)), 6);   /* Zeit aus dem Kern (Befund 5) */
     if (z.strafen > z0.strafen) melde('[Amt: Strafe] ' + dm(Bau.R.strafe_pf), 6);
     if (z.abrisse > z0.abrisse) melde('[Amt: Abriss der jüngsten Stufe]', 6);
     if (z.abgewendet > z0.abgewendet) melde('[Amt: Besuch abgewendet]', 4);
@@ -120,19 +127,22 @@
     window.sprung = function (i) {
       alt_s(i); const o = D.orte[i]; if (!o || !/^Test: Bauen – /.test(o.n)) return;
       if (o.n === 'Test: Bauen – Bauplatz (anfangen und arbeiten)') {
-        const z = Bau.zustand_lies(), unt = z.lieferungen.reduce((x, l) => x + l.n, 0); z.material = Math.max(z.material, Math.min(60, Bau.R.hof_max - unt)); const r = Bau.zustand_schreibe(z);
+        const z = Bau.zustand_lies(), unt = z.lieferungen.reduce((x, l) => x + l.n, 0); z.material = Math.max(z.material, Math.min(60, Bau.R.hof_max - unt)); const r = Bau.zustand_schreibe(z); ruhe();
         melde('[Test] 60 Baustoff auf dem Hof' + (r.ok ? '' : ' [' + r.grund + ']') + ' – ' + tn('KeyL') + ': Bau anfangen, dann am Bau arbeiten', 6);
       } else if (o.n === 'Test: Bauen – Baustoff im Baumarkt') {
         bar(30000); melde('[Test] 300 DM dabei – ' + tn('KeyL') + ': Baustoff liefern lassen (kommt nach einem Spieltag); nachts zu: klauen', 6);
       } else if (o.n === 'Test: Bauen – Amt (Brief und Schmieren)') {
         bar(40000); const z = Bau.zustand_lies(), t = W.uhr.t;
-        if (!z.amt.some(A => !A.erledigt)) { const P = Object.keys(z.plaetze).find(k => z.plaetze[k].stufe > 0) || 'B1', S = z.plaetze[P];
-          const teil = S.bauteil || 'stellplatz'; z.amt_nr += 1; z.amt.push({ nr: z.amt_nr, platz: P, bauteil: teil, stufe: Math.max(1, S.stufe), brief_t: t, besuch_t: t + Bau.R.besuch_s, erledigt: null }); }
-        const r = Bau.zustand_schreibe(z);
+        if (!z.amt.some(A => !A.erledigt)) {
+          // Brief nur für eine selbst gebaute Stufe (über der Belegung der Karte), wie _fertig im Kern; ohne eigene Stufe stellt der Sprung auf B1 einen [Stellplatz] hin (zweiter Prüfer K3b, Befund 4)
+          let P = Object.keys(z.plaetze).find(k => { const b = DATEN.get(k), s0 = b && b.belegt ? b.belegt.stufe : 0; return z.plaetze[k].stufe > s0; });
+          if (!P) { P = 'B1'; if (!z.plaetze.B1.baustelle) { z.plaetze.B1.bauteil = 'stellplatz'; z.plaetze.B1.stufe = 1; z.nr += 1; } }
+          const S = z.plaetze[P]; z.amt_nr += 1; z.amt.push({ nr: z.amt_nr, platz: P, bauteil: S.bauteil, stufe: S.stufe, brief_t: t, besuch_t: t + Bau.R.besuch_s, erledigt: null }); }
+        const r = Bau.zustand_schreibe(z); ruhe();
         melde('[Test] Brief vom Amt und 400 DM dabei' + (r.ok ? '' : ' [' + r.grund + ']') + ' – ' + tn('KeyL') + ': jemanden beim Amt schmieren', 6);
       }
     };
   }
   window.__bau = () => Bau;
-  window.__bauSchicht = { neu: () => new window.K3.Bauen3.Bauen({ T, daten: D, wuerfel: window.K3.wuerfel }).zustand_lies(), gezeichnet: () => JSON.parse(JSON.stringify(GEZ)), koerper: () => koerper().map(k => ({ id: k.id, stand: k.stand })) };
+  window.__bauSchicht = { neu: () => new window.K3.Bauen3.Bauen({ T, daten: D, wuerfel: window.K3.wuerfel }).zustand_lies(), gezeichnet: () => JSON.parse(JSON.stringify(GEZ)), nachLaden: () => ruhe(), koerper: () => koerper().map(k => ({ id: k.id, stand: k.stand })) };
 })();

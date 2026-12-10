@@ -87,11 +87,14 @@
     gh_samen_kaufen: () => (T.Gh ? Object.keys(T.Gh.S).flatMap(s => [1, 5].map(n => ({ t: n + ' × ' + T.Gh.S[s].name + ' ' + dm(n * T.Gh.R.samen_pf), arg: { sorte: s, n } }))) : []),
     /* MH-M K2b Ende */
     /* MH-M K3b Anfang (Auftrag 2026-12-10-0019-k3b, Bauzettel bauzettel-bauen-mh.md Abschnitt 8): Auswahl am Bauplatz und im Baumarkt – Bauteile aus dem Katalog des Kerns, Mengen an den Grenzen des Kerns (W-K3b-3) */
-    bau_anfangen: () => { const z = ziel('bau_anfangen'); return T.Bau && z != null && GEGEN_BAU !== 'varianten' ? T.Bau.katalog(z).map(k => ({ t: k.name + ' (' + k.mat + ' [Baustoff], ' + k.h + ' h)', arg: k.bauteil })) : []; },
-    bau_bestellen: () => { if (!T.Bau) return []; const B = T.Bau, frei = B.R.hof_max - B.material - B.lieferungen.reduce((x, l) => x + l.n, 0) + (GEGEN_BAU === 'menge' ? 10 : 0);
-      return [...new Set([10, 20, 50, frei].map(n => Math.min(n, frei)))].filter(n => n >= 1).map(n => ({ t: n + ' × [Baustoff] ' + dm(n * B.R.mat_pf + B.R.liefer_pf) + (n === frei ? ' (bis voll)' : ''), arg: n })); },
-    bau_abholen: () => { if (!T.Bau) return []; const B = T.Bau, frei = B.R.ladung_max - (B.ladung ? B.ladung.n : 0);
-      return [...new Set([10, 20, frei].map(n => Math.min(n, frei)))].filter(n => n >= 1).map(n => ({ t: n + ' × [Baustoff] ' + dm(n * B.R.mat_pf) + (n === frei ? ' (voll)' : ''), arg: n })); },
+    /* zweiter Prüfer K3b, Befund 2: nur, was der Kern annimmt – Bauteil mit genug Baustoff auf dem Hof, Mengen, die Hof/Ladung und Bargeld decken; Befund 1: Ladung in einem anderen Wagen zählt nicht (W-K3-10) */
+    bau_anfangen: () => { const z = ziel('bau_anfangen'); return T.Bau && z != null && GEGEN_BAU !== 'varianten' ? T.Bau.katalog(z).filter(k => k.mat <= T.Bau.material).map(k => ({ t: k.name + ' (' + k.mat + ' [Baustoff], ' + k.h + ' h)', arg: k.bauteil })) : []; },
+    bau_bestellen: () => { if (!T.Bau || !T.G) return []; const B = T.Bau, b = T.G.stand('sp:bar'), geld = b ? Math.floor((b.s + b.w - B.R.liefer_pf) / B.R.mat_pf) : 0;
+      const frei = Math.min(B.R.hof_max - B.material - B.lieferungen.reduce((x, l) => x + l.n, 0), geld) + (GEGEN_BAU === 'menge' ? 10 : 0);
+      return [...new Set([10, 20, 50, frei].map(n => Math.min(n, frei)))].filter(n => n >= 1).map(n => ({ t: n + ' × [Baustoff] ' + dm(n * B.R.mat_pf + B.R.liefer_pf) + (n === frei ? ' (alles, was geht)' : ''), arg: n })); },
+    bau_abholen: () => { if (!T.Bau || !T.G) return []; const B = T.Bau, b = T.G.stand('sp:bar'), geld = b ? Math.floor((b.s + b.w) / B.R.mat_pf) : 0, hier = B.ladung && T.auto && B.ladung.auto === T.auto.id ? B.ladung.n : 0;
+      const frei = Math.min(B.R.ladung_max - hier, geld);
+      return [...new Set([10, 20, frei].map(n => Math.min(n, frei)))].filter(n => n >= 1).map(n => ({ t: n + ' × [Baustoff] ' + dm(n * B.R.mat_pf) + (n === frei ? ' (alles, was geht)' : ''), arg: n })); },
     /* MH-M K3b Ende */
   };
   // MH-M U1b Anfang (Strang M, Auftrag 2026-12-09-1019-u1b, Bauzettel docs/plan/bauzettel-betrag-mh.md; Wunsch 09.12., 09:41: „simples Menü zum anpassen wäre gut“)
