@@ -44940,6 +44940,36 @@
    ],
    "status": "erfüllt",
    "deutung": "Beides sind Messungen ohne Änderung (Regel 3: erlaubt ohne Rückfrage). Gebaut oder entfernt wird nichts; „wenn die Läufe ruhen“ gilt für einen späteren Bau."
+  },
+  {
+   "id": "2026-12-10-1357-systeme-raus",
+   "zeit": "2026-12-10 13:55",
+   "eingetragen": "2026-12-10 13:59",
+   "wortlaut": "Projektinhaber (Projekt-Chat, 10.12., 13:55): „Ich würde vielleicht sogar alle Systeme aus der map rausnehmen und schauen, dass wir heute den Tag nutzen um von vorne alles nochmal sorgfältig durchzugehen und frisch aufzubauen.“ Dazu (13:57): „Aber bitte sorgfältig alles raus!“",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Liste: was ist Karte und Stadt (bleibt), was ist Spielsystem (kommt raus), was ist unklar – in einfachen Worten, vor jeder Änderung, Okay abwarten. Fahrzeuge und Fahren entscheidet der Projektinhaber.",
+     "status": "offen"
+    },
+    {
+     "nr": 2,
+     "text": "Nach dem Okay: alle Systeme vollständig entfernen, ohne tote Reste, Schalter oder halbe Aufrufe; auf neuem Zweig, alter Stand bleibt erhalten.",
+     "status": "offen"
+    },
+    {
+     "nr": 3,
+     "text": "Prüfen: Datei lädt ohne Fehler, Stadt vollständig, kein System mehr aktiv oder im Code; Belege mit Bildern aus dem echten Start und Liste des Entfernten.",
+     "status": "offen"
+    },
+    {
+     "nr": 4,
+     "text": "Neue Grundfassung als neue Datei in 0-spielversionen/ ablegen, nichts überschreiben.",
+     "status": "offen"
+    }
+   ],
+   "status": "offen",
+   "deutung": "Schritt 1 ist nur Durchsicht (Regel 3: erlaubt ohne Rückfrage). Entfernt wird erst nach Okay zur Liste."
   }
  ]
 }
