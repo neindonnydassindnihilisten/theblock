@@ -20,6 +20,7 @@
 
   const NB_I = [1, -1, 0, 0], NB_J = [0, 0, 1, -1];   /* Lauf H 13 (Zeit): Nachbarn ohne neue Felder je Punkt, gleiche Reihenfolge */
   function einrichten(E) {
+    let hfJetzt = [];   // MH-H HF (Lauf H 25): Punkte hinter den Schaufenstern des Ladens, der gerade eingerichtet wird (nur mit Fassaden-Plan, E.hf)
     const { h, P, O, zellen, F, raeume, jeG, zonen, ownG, art, mut, laeden, moebel } = E, { drin, abst, randAbst, rahmen, flaeche, r3 } = E.geo;
     const RG = raeume.filter(r => r.geschoss === 0), zi = r => +r.id.split('-').pop(), z = h.z;
     const st0 = jeG[0].st.filter(q => !q.gel), sz0 = jeG[0].sz, gel0 = jeG[0].st.filter(q => q.gel);
@@ -71,7 +72,8 @@
          grenzen (107397: der einzige Raum hinten lag hinter der Wand des Treppenhauses); es darf es nur nicht überdecken */
       const kandF = streng => verkauf.filter(r => r !== r0 && flaeche(r.poly) >= 4 && flaeche(r.poly) <= 0.4 * flE
         && !tz.some(Z => (streng || Z === E.stiegeZ ? Z.some(q => drin(r.poly, q[0], q[1]) || randAbst(r.poly, q[0], q[1]) < 0.5) : Z.some(q => drin(r.poly, q[0], q[1]) && randAbst(r.poly, q[0], q[1]) > 0.05)) || r.poly.some(q => drin(Z, q[0], q[1]) && randAbst(Z, q[0], q[1]) > (streng || Z === E.stiegeZ ? -1 : 0.05)))
-        && !O.some(t => (t.art === 'tuer' || t.art === 'durchgang') && Math.abs(t.y0 - z) < 0.3 && randAbst(r.poly, t.c[0], t.c[1]) < 0.6))
+        && !O.some(t => (t.art === 'tuer' || t.art === 'durchgang') && Math.abs(t.y0 - z) < 0.3 && randAbst(r.poly, t.c[0], t.c[1]) < 0.6)
+        && !hfJetzt.some(q => drin(r.poly, q[0], q[1])))   /* MH-H HF: kein neues Lager hinter einem Schaufenster der Ladenzone */
         .sort((p2, q2) => { const a2 = mitteR(p2), b2 = mitteR(q2); return Math.hypot(b2[0] - o.c[0], b2[1] - o.c[1]) - Math.hypot(a2[0] - o.c[0], a2[1] - o.c[1]); });
       const kand1 = kandF(true);   /* Lauf H 14 (Zeit): der zweite Durchgang wird erst gerechnet, wenn der erste nichts fand */
       if (lager0.length) { const er = probe(verkauf.concat(lager0), true, lager0, true); if (!er || er.size) return null; }   // es gibt schon ein erreichbares Lager (sonst sind die Räume Nebenräume ohne Weg, 107008)
@@ -111,6 +113,7 @@
       laeden.push(eintrag);
       // Mehrere Läden der Karte an derselben Tür (drei Plattenbauten, Frage 9; Lauf H 12, WH64, entschieden nach Vorschlag): der erste bekommt den Raum,
       // die anderen sind Läden ohne eigenen Raum (Feld ohneRaum = id des ersten) – später Ladenzeile mit eigenen Türen im Raster
+      hfJetzt = (E.hf && E.hf[W.id]) || [];   // MH-H HF
       const erster = mut === 'tuerteilen' ? null : tuerErster.get(o); if (erster) { eintrag.ohneRaum = erster.id; eintrag.grund = 'teilt die Tür mit ' + erster.id; continue; } tuerErster.set(o, eintrag);
       const ladenArt = r => r.art === 'laden' || r.art === 'raum' || (r.art === 'treppenhaus' && ownG(zellen[zi(r)], 0) !== 'TH');   // Raum mit der Stiege im Laden (Haus ohne Treppenhaus)
       if (!r0 || !ladenArt(r0)) { eintrag.grund = 'hinter der Tür ' + (r0 ? r0.art : 'kein Raum'); continue; }
@@ -221,6 +224,8 @@
         if (flV0 < 15 && flL > flV0 && lager.length >= 2) { const mitte = r => r.poly.reduce((a2, q) => [a2[0] + q[0] / r.poly.length, a2[1] + q[1] / r.poly.length], [0, 0]);
           const fern = lager.filter(r => flaeche(r.poly) >= 4).sort((p2, q2) => { const a2 = mitte(p2), b2 = mitte(q2); return Math.hypot(b2[0] - o.c[0], b2[1] - o.c[1]) - Math.hypot(a2[0] - o.c[0], a2[1] - o.c[1]); })[0];
           if (fern) { for (const r of lager.filter(r => r !== fern)) verkauf.push(r); lager.length = 0; lager.push(fern); eintrag.umgedreht = true; } } }
+      // MH-H HF (Lauf H 25, HF4): ein Lager hinter einem Schaufenster der Ladenzone wird Verkauf (Nebenraum mit Schaufenster, Tür zum Laden bleibt); ein anderes bleibt Lager
+      if (hfJetzt.length && mut !== 'hfohnelager') for (const r of lager.slice()) if (hfJetzt.some(q => drin(r.poly, q[0], q[1]))) { lager.splice(lager.indexOf(r), 1); verkauf.push(r); eintrag.hfVerkauf = (eintrag.hfVerkauf || 0) + 1; }
       const pruefR = verkauf.concat(lager).map(r => raumK[alleR.indexOf(r)]);
       if (mut === 'keinlager') { verkauf.push(...lager); lager.length = 0; }
       if (geteilt) { eintrag.geteilt = geteilt.id; for (const r of verkauf.concat(lager)) if (r.laden) r.laeden = (r.laeden || [r.laden]).concat([W.id]); }

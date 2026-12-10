@@ -39,7 +39,7 @@ function sollLaeden() { const out = [];   // Fassung 2 (nach dem zweiten Prüfer
     for (const t of quelle) { const dd = Math.hypot(t[0] - a.c[0], t[1] - a.c[1]); if (dd < bd) { bd = dd; bl = t[2]; } }
     out.push({ h, W, i, laden: bd <= a.b / 2 + 0.6 ? bl : null }); });
   return out; }
-function erzeuger() { try { const m = require(path.join(ROOT, 'src/k3/innen_gen.js')); return (m.InnenGen || m).erstelle(S, ''); } catch (e) { return null; } }
+function erzeuger(mitPlan, mut) { try { const m = require(path.join(ROOT, arg('--erzeuger', 'src/k3/innen_gen.js'))); const S2 = mitPlan ? Object.assign({}, S, { fassadeTab: TAB, ladenArt: ART }) : S; return (m.InnenGen || m).erstelle(S2, mut || ''); } catch (e) { console.log('Erzeuger: ' + e.message); return null; } }   // Lauf H 25: mitPlan = wie im Spiel mit MH_HF=1 (S.fassadeTab); --ohne-plan: Erzeuger wie ohne Schalter (Ausgangswert HF1b/HF4)
 function teileMasse() { const p = path.join(ROOT, 'art/spiel/fassade/teile.json'); return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : null; }
 
 // Glasfeld des Bildes in m (9 Felder: Ränder fest in m, Mitte gezogen): teile[key] = { glas_m: { links, rechts, unten, oben } } – links/rechts Abstand vom Teilrand, unten/oben über Fuß
@@ -124,6 +124,27 @@ function pruefeTeil(t, id, h, W, w, a0, a1, H, T, Gen, add) {
     if (!o || Math.abs(o.u - um) > 0.6) add('HF1b', id + ' ' + t.art + ' kein Durchgang an der Tür');
     else { const dy1 = Math.abs((o.o.y1 - h.z) - L.y1); if (Math.abs(o.u - um) > TOL || Math.abs(o.o.b - (L.u1 - L.u0)) > TOL || dy1 > TOL) add('HF1b', id + ' ' + t.art + ' Durchgang Mitte ' + (o.u - um).toFixed(2) + ', Breite ' + o.o.b.toFixed(2) + ' statt ' + (L.u1 - L.u0).toFixed(2) + ', Oberkante ' + (o.o.y1 - h.z).toFixed(2) + ' statt ' + L.y1.toFixed(2)); } }
 }
+// HF4 (Lauf H 25, vor dem Einbau geschrieben): Innen passt zu außen – hinter jeder Achse der Ladenzone liegt im EG ein Verkaufsraum DIESES Ladens (Erzeuger: laeden[].verkauf).
+//   Messpunkt je Achse: Achsmitte 0,5 m ins Haus (Normale über Punkt-im-Vieleck, test/lib/h0-geo.cjs – nicht aus dem Erzeuger), dazu ±0,3·Achsbreite längs der Wand.
+//   Läden, denen der Erzeuger mit Absicht keinen Raum gibt (WH64 Tür geteilt: ohneRaum), stehen als Befund daneben, nicht als grün (LH40) – sie zählen in HF4o.
+const GEO = require('./lib/h0-geo.cjs');
+function pruefeHF4(plan, Gen, mut) { const rot = [], ohne = []; if (!Gen) return { rot: ['Erzeuger fehlt'], ohne };
+  for (const f of (plan && plan.fronten) || []) { const h = HA.find(x => x.nr === f.haus), W = h && h.waende.find(x => x.i === f.wand); if (!W) { rot.push(f.laden + ' Wand fehlt'); continue; }
+    const Hk = Gen.haus(h.nr), e = Hk && (Hk.laeden || []).find(l => l.id === f.laden);
+    if (!e) { rot.push(f.laden + ' (' + h.nr + ') kein Laden im Erzeuger'); continue; }
+    if (e.ohneRaum) { ohne.push(f.laden + ' (' + h.nr + ') teilt die Tür mit ' + e.ohneRaum); continue; }
+    let vk = new Set(e.verkauf || []); if (mut === 'nurerster') vk = new Set((e.verkauf || []).slice(0, 1));
+    const R = (Hk.raeume || []).filter(r => r.geschoss === 0 && vk.has(r.id));
+    if (!R.length) { rot.push(f.laden + ' (' + h.nr + ') ohne Verkaufsraum' + (e.grund ? ' (' + e.grund + ')' : '')); continue; }
+    // Fassung 2 (Lauf H 25, vor dem Einbau in innen_laden): Messpunkte über die Öffnung des Teils (Glas bzw. Tür, je Rand 0,1 m und Mitte), nicht über die ganze Achse –
+    //   neben einer 1-m-Ladentür ist die Achse Mauer (Pfeiler), dahinter darf das Treppenhaus liegen. Achse ohne Teil: rot.
+    const w0 = wand(h, W);
+    for (const j of f.achsen) { const a = W.achsen[j], tl = (f.teile || []).filter(x => x.achse === j), t = 0.5 * (mut === 'aussen' ? -1 : 1), fehlt = [];
+      if (!tl.length) { rot.push(f.laden + ' (' + h.nr + ') Achse ' + j + ' ohne Teil'); continue; }
+      for (const tt of tl) { const L = tt.loch, g = GEO.wand(h.p, W.i, a.c);
+        for (const u of [L.u0 + 0.1, (L.u0 + L.u1) / 2, L.u1 - 0.1]) { const q = [w0.a[0] + w0.d[0] * u + g.n[0] * t, w0.a[1] + w0.d[1] * u + g.n[1] * t]; if (!R.some(r => GEO.drin(r.poly, q[0], q[1]))) fehlt.push(tt.art + '@' + u.toFixed(2)); } }
+      if (fehlt.length) rot.push(f.laden + ' (' + h.nr + ') Achse ' + j + ' (' + a.r + ') kein Verkaufsraum hinter ' + fehlt.join('/')); } }
+  return { rot, ohne }; }
 const f2 = g => g.u0.toFixed(2) + '–' + g.u1.toFixed(2) + '/' + g.y0.toFixed(2) + '–' + g.y1.toFixed(2);
 
 // Ausgangswert: heutiger Stand als Plan
@@ -142,7 +163,7 @@ function bericht(titel, r) { const z = Object.entries(r.E).map(([k, v]) => k + '
   const max = +arg('--max', 4); for (const [k, v] of Object.entries(r.E)) for (const t of v.slice(0, max)) console.log('  ' + k + ' ' + t);
   if (r.unter) console.log('  Befund (kein Fehler, Tabelle „so breit wie da ist“): ' + r.unter.length + ' Läden unter dem Mindestmaß ihrer Art' + (r.unter.length ? ': ' + r.unter.slice(0, max).join(' | ') : '')); return Object.values(r.E).every(v => !v.length); }
 
-const Gen = erzeuger(); if (!Gen) console.log('ERZEUGER FEHLT (src/k3/innen_gen.js) – HF1b rot');
+const Gen = erzeuger(!process.argv.includes('--ohne-plan') && !process.argv.includes('--heute')); if (!Gen) console.log('ERZEUGER FEHLT (src/k3/innen_gen.js) – HF1b rot');
 if (process.argv.includes('--heute')) { const ok = bericht('AUSGANGSWERT heute', pruefe(heute(Gen), null, Gen)); process.exit(ok ? 0 : 1); }
 if (process.argv.includes('--muster') || process.argv.includes('--gegenprobe')) {
   const M = require('./lib/hf-muster.cjs'), T = M.teile(TAB), lauf = m => { const P = M.plane(S, TAB, ART, m), Tm = m === 'bildversatz' ? JSON.parse(JSON.stringify(T)) : T;
@@ -171,4 +192,13 @@ if (process.argv.includes('--gegenprobe-planer')) {   // Mutationen am Ergebnis 
     const r = pruefe(P, null, Gen), sl = r.E[regel].length > r0.E[regel].length; A.eg = EG0; if (sl) rot++; if (process.env.HF_ZEIG === m) console.log(r.E[regel].slice(0, 4).join('\n')); console.log('Gegenprobe Planer ' + m + ' → ' + regel + ' ' + (sl ? 'rot (' + r.E[regel].length + ')' : 'GRÜN – Prüfung sieht es nicht')); }
   console.log('Gegenproben Planer: ' + rot + ' von ' + Object.keys(MUTP).length + ' rot'); process.exit(kon && rot === Object.keys(MUTP).length ? 0 : 1); }
 const T = teileMasse(); if (!T) console.log('TEILE-MASSE FEHLEN (art/spiel/fassade/teile.json – erst nach den gezeichneten Teilen) – HF1a rot');
-const ok = bericht('Planer', pruefe(K ? K.plane(S, TAB, ART, '', Gen) : null, T, Gen)); console.log(ok ? 'ALLES GRÜN' : 'NICHT GRÜN'); process.exit(ok ? 0 : 1);
+const PL = K ? K.plane(S, TAB, ART) : null;
+if (process.argv.includes('--gegenprobe-hf4')) {   // HF4 muss rot werden: Messpunkt draußen, nur der erste Verkaufsraum zählt, Erzeuger ohne Plan
+  const g0 = pruefeHF4(PL, Gen, ''), MUT4 = { aussen: () => pruefeHF4(PL, Gen, 'aussen'), nurerster: () => pruefeHF4(PL, Gen, 'nurerster'), ohneplan: () => pruefeHF4(PL, erzeuger(false), '') }; let rot = 0;
+  console.log('HF4 ohne Mutation: ' + (g0.rot.length ? g0.rot.length + ' rot' : 'grün'));
+  for (const [m, f] of Object.entries(MUT4)) { const r = f(), sl = r.rot.length > g0.rot.length; if (sl) rot++; console.log('Gegenprobe HF4 ' + m + ' ' + (sl ? 'rot (' + r.rot.length + ')' : 'GRÜN – Prüfung sieht es nicht')); }
+  console.log('Gegenproben HF4: ' + rot + ' von ' + Object.keys(MUT4).length + ' rot'); process.exit(!g0.rot.length && rot === Object.keys(MUT4).length ? 0 : 1); }
+const R0 = pruefe(PL, T, Gen), H4 = pruefeHF4(PL, Gen, ''); R0.E.HF4 = H4.rot;
+const ok = bericht('Planer' + (process.argv.includes('--ohne-plan') ? ' (Erzeuger ohne Plan)' : ' (Erzeuger mit Plan, wie MH_HF=1)'), R0);
+console.log('  Befund HF4o (kein Fehler, Erzeuger gibt mit Absicht keinen Raum, WH64): ' + H4.ohne.length + (H4.ohne.length ? ': ' + H4.ohne.slice(0, +arg('--max', 4)).join(' | ') : ''));
+console.log(ok ? 'ALLES GRÜN' : 'NICHT GRÜN'); process.exit(ok ? 0 : 1);

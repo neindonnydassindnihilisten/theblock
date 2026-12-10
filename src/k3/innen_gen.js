@@ -48,6 +48,14 @@
     // H2a: Ladenmodul (Node: Datei daneben; Browser: nur wenn eingebettet, Schalter MH_H2). Ohne Modul baut der Erzeuger wie vor H2a (Läden in Zimmern, Treppenhaus auch hinter Ladentüren).
     const LA = (typeof module !== 'undefined' && module.exports) ? (() => { try { return require('./innen_laden.js').InnenLaden; } catch (e) { return null; } })() : (wurzel.K3 && wurzel.K3.InnenLaden);
     const LADEN = !!LA && mut !== 'ohneladen';
+    // MH-H HF Anfang (Lauf H 25, Auftrag 2026-12-10-0749-hf1b, Bauzettel bauzettel-fassade-mh.md Was 4): Schaufenster, Ladentür und Haustür aus dem Fassaden-Planer
+    // (eine Quelle für Bild, Loch und Durchgang, LH44). Nur wenn S.fassadeTab da ist (Spiel: Schalter MH_HF=1, Node: Prüfung k3-fassade.cjs) – sonst jedes Haus wie vorher.
+    const FPM = !S.fassadeTab || mut === 'ohnehf' ? null : (typeof module !== 'undefined' && module.exports) ? (() => { try { return require('./fassade_plan.js').FassadePlan; } catch (e) { return null; } })() : (wurzel.K3 && wurzel.K3.FassadePlan);
+    const HFT = {}; if (FPM) { const pl = FPM.plane(S, S.fassadeTab, S.ladenArt || {});
+      for (const f of pl.fronten) for (const t of f.teile) HFT[f.haus + '|' + f.wand + '|' + t.achse] = Object.assign({ laden: f.laden }, t);
+      for (const x of pl.haustueren) HFT[x.haus + '|' + x.wand + '|' + x.teil.achse] = x.teil; }
+    const HF = !!FPM;
+    // MH-H HF Ende
     // Ladentüren aus der Karte (D.tueren) je Körper: der Körper, an dessen Rand der Punkt am nächsten liegt (höchstens 0,6 m)
     const LT = {}; for (const t of S.tueren || []) { let b = null, m = 0.6; for (const h of S.haeuser) { if (Math.abs(h.p[0][0] - t[0]) > 120 || Math.abs(h.p[0][1] - t[1]) > 120) continue;
       const e = randAbst(h.p, t[0], t[1]); if (e < m) { m = e; b = h; } } if (b) (LT[b.nr] = LT[b.nr] || []).push(t); }
@@ -105,9 +113,20 @@
       const innenKante = i => { const A = P[i], B = P[(i + 1) % P.length], m = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2]; return (gesch[h.haus] || []).some(k => k.nr !== h.nr && randAbst(k.p, m[0], m[1]) <= 0.1); };
       const kanteBei = c => { let bi = 0, bm = 1e9; for (let i = 0; i < P.length; i++) { const e = abst(c[0], c[1], P[i], P[(i + 1) % P.length]); if (e < bm) { bm = e; bi = i; } } return bi; };
       // 1. Öffnungen an den Achsen des Rasters (WH6: Lage = Achsmitte)
-      const tueren = [];
+      const tueren = [], hfPunkte = {};   // MH-H HF: Punkte 0,5 m hinter den Schaufenstern je Laden (innen_laden.js: kein Lager dort)
       for (const W of h.waende) { if (W.i >= P.length) continue; const wa = wandRicht(P, W.i, W.achsen[0] && W.achsen[0].c), m = W.achsen.filter(a => a.r !== 'W').length, je = m ? W.og.length / m : 0; let k = 0;
+        const PA = P[W.i], PB = P[(W.i + 1) % P.length], PL = Math.hypot(PB[0] - PA[0], PB[1] - PA[1]) || 1, pd = [(PB[0] - PA[0]) / PL, (PB[1] - PA[1]) / PL];   // MH-H HF: u längs der Wand wie fassade_plan.js
         for (const a of W.achsen) {
+          const ht = HF ? HFT[h.nr + '|' + W.i + '|' + W.achsen.indexOf(a)] : null;   // MH-H HF: Teil des Planers auf dieser Achse
+          if (ht) { const L0 = ht.loch, um = (L0.u0 + L0.u1) / 2, c = [r3(PA[0] + pd[0] * um), r3(PA[1] + pd[1] * um)];
+            if (ht.art === 'schau') { O.push({ art: 'fenster', c, b: r3(L0.u1 - L0.u0), y0: r3(h.z + L0.y0), y1: r3(h.z + L0.y1), d: wa.d, n: wa.n, i: W.i, r: 'S', ac: a.c, hf: a.r });
+              if (ht.laden) { const nI = wandRicht(P, W.i, c).n; (hfPunkte[ht.laden] = hfPunkte[ht.laden] || []).push(...[L0.u0 + 0.1, um, L0.u1 - 0.1].map(u => [PA[0] + pd[0] * u + nI[0] * 0.5, PA[1] + pd[1] * u + nI[1] * 0.5])); } }   // MH-H HF: hinter dem Schaufenster muss Verkauf sein (HF4)
+            else { const o = { art: 'tuer', c, b: r3(L0.u1 - L0.u0), y0: h.z, y1: r3(h.z + L0.y1), d: wa.d, n: wa.n, i: W.i, r: a.r, ac: a.c, hf: a.r, bAlt: a.r === 'L' ? Math.max(0.9, Math.min(a.b - 0.4, 2.0)) : Math.max(0.9, Math.min(a.tb > 0 ? a.tb : 1.2, a.b - 0.3)) };
+              if (a.r === 'L') { let bl = null, bd = a.b / 2 + 0.6; for (const l of h.laeden || []) { if (!l.tuer) continue; const dd = Math.hypot(l.tuer[0] - a.c[0], l.tuer[1] - a.c[1]); if (dd < bd) { bd = dd; bl = l.id; } } if (bl) o.laden = bl; }
+              O.push(o); tueren.push(o); }
+            if (a.r !== 'W') { if (je && Number.isInteger(je)) for (let j = 1; j <= je; j++) { const key = W.og[k * je + j - 1]; if (key && !/_wand$/.test(key) && mut !== 'fensterzu') { const y0 = Y[j];
+              O.push({ art: 'fenster', c: a.c, b: r3(Math.max(0.6, Math.min(1.2, a.b - 0.4))), y0: r3(y0 + 0.9), y1: r3(y0 + h.og - 0.3), d: wa.d, n: wa.n, i: W.i, r: 'OG' }); } } k++; }
+            continue; }
           if (a.r === 'T' || a.r === 'H' || a.r === 'L') {
             const b = mut === 'tuerzu' ? 0.5 : a.r === 'L' ? Math.max(0.9, Math.min(a.b - 0.4, 2.0)) : Math.max(0.9, Math.min(a.tb > 0 ? a.tb : 1.2, a.b - 0.3));
             const y1 = h.z + Math.max(2.1, Math.min(2.7, h.eg - (a.ge || 0) - 0.3));
@@ -133,7 +152,7 @@
               for (const b of [1.2, 1.1, 1.0, 0.9]) { const lo = ua - a.b / 2 + b / 2 + 0.02, hi = ua + a.b / 2 - b / 2 - 0.02; if (lo > hi) continue; const u = Math.max(lo, Math.min(hi, uP));
                 if (Math.abs(u - uP) <= b / 2 + 0.45 && (!best || Math.abs(u - uP) < best.d)) { best = { d: Math.abs(u - uP), u, b }; break; } } }
             if (best) { cc = [r3(A[0] + wa.d[0] * best.u), r3(A[1] + wa.d[1] * best.u)]; bb = best.b; } } }
-        if (lk >= 1.4 && !O.some(o => o.art === 'tuer' && o.i === i && Math.abs((cc[0] - o.c[0]) * wa.d[0] + (cc[1] - o.c[1]) * wa.d[1]) <= o.b / 2 + 0.5)) {   // mit der gerückten Lage (Befund 4)
+        if (lk >= 1.4 && !O.some(o => o.art === 'tuer' && o.i === i && Math.abs((cc[0] - (o.ac || o.c)[0]) * wa.d[0] + (cc[1] - (o.ac || o.c)[1]) * wa.d[1]) <= (o.bAlt || o.b) / 2 + 0.5)   /* MH-H HF: Lage und Breite wie ohne Plan */) {   // mit der gerückten Lage (Befund 4)
           const o = { art: 'tuer', c: cc, b: bb, y0: h.z, y1: r3(h.z + 2.4), d: wa.d, n: wa.n, i, r: 'K', laden: t[2] || null }; O.push(o); tueren.push(o); } }
       // Zugang ohne eigene Tür: Durchgang zum Nachbarkörper (beide Seiten), sonst Hoftür auf einer Wand ohne Raster (WH7)
       for (const z of zugaenge(h.haus)) if (z.a === h.nr || z.b === h.nr) { const i = kanteBei(z.c), wa = wandRicht(P, i, z.c);
@@ -456,8 +475,8 @@
 
       // 6. H2a Ladenräume je Ladenart (Lauf H 9, Bauzettel Abschnitt H2): Verkaufsraum, Tresen, Lager – eigenes Modul innen_laden.js
       const laeden = [], moebel = [];
-      if (LADEN) LA.einrichten({ h, P, Y, O, zellen, F, raeume, jeG, zonen: loecherZ, stiegeZ: stiege ? stiege.zone : null, ownG, art: S.ladenArt || {}, lt: LT[h.nr] || [], mut, laeden, moebel, stuecke, stuerze, geo: { drin, abst, randAbst, schnitt, flaeche, rahmen, r3 } });
-      const aus = { nr: h.nr, raeume, laeden, moebel, oeffnungen: O.map(o => ({ art: o.art, c: o.c, b: o.b, y0: o.y0, y1: o.y1, i: o.i, r: o.r }))   /* i, r: Wand und Rolle für H1b (Fenster als Öffnungen) */, treppen: treppenPoly.map(poly => ({ poly })),
+      if (LADEN) LA.einrichten({ h, P, Y, O, zellen, F, raeume, jeG, zonen: loecherZ, stiegeZ: stiege ? stiege.zone : null, ownG, art: S.ladenArt || {}, lt: LT[h.nr] || [], mut, hf: HF ? hfPunkte : null, laeden, moebel, stuecke, stuerze, geo: { drin, abst, randAbst, schnitt, flaeche, rahmen, r3 } });
+      const aus = { nr: h.nr, raeume, laeden, moebel, oeffnungen: O.map(o => o.ac ? { art: o.art, c: o.c, b: o.b, y0: o.y0, y1: o.y1, i: o.i, r: o.r, ac: o.ac, hf: o.hf } : { art: o.art, c: o.c, b: o.b, y0: o.y0, y1: o.y1, i: o.i, r: o.r })   /* MH-H HF: ac = Achsmitte (Feld der Schicht H1b), hf = Rolle im Raster */   /* i, r: Wand und Rolle für H1b (Fenster als Öffnungen) */, treppen: treppenPoly.map(poly => ({ poly })),
         waende: stuecke.filter(q => !q.gel).map(q => ({ a: q.A.map(r3), b: q.B.map(r3), y0: r3(Y[q.g]), y1: r3(Y[q.g] + hoeheG(q.g)) })),
         gelaender: stuecke.filter(q => q.gel).map(q => ({ a: q.A.map(r3), b: q.B.map(r3), y: r3(Y[q.g]) })),
         laeufe: laeufe.map(q => ({ art: q.art, poly: [q.T.F.w(q.u0, q.v0), q.T.F.w(q.u1, q.v0), q.T.F.w(q.u1, q.v1), q.T.F.w(q.u0, q.v1)], y0: r3(q.y(q.v0 + 1e-6)), y1: r3(q.y(q.v1 - 1e-6)) })) };
