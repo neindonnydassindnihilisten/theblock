@@ -189,12 +189,17 @@
     // MH-H H2b3 Anfang (Lauf H 18, Auftrag 2026-12-10-0050-h2b3, Wahlen WH88–WH91): Ware aus dem Laden (laden_theke.js) – bezahlt hat die Wirtschaft (Preis des Zettels, Lager),
     // die Wirkung kommt von hier, mit denselben Regeln wie iss() und kaufe_verband(). Erst fragt der Laden ware_darf (vor dem Bezahlen), dann ware_wirkt.
     ware_darf(art) {   // zweiter Prüfer H2b3 Befund 1: ein Nein zählt wie bei iss()/kaufe_verband() in z.abgewiesen
-      const g = this.darf_handeln(), grund = g || (art !== 'essen' && art !== 'verband' ? 'keine_wirkung' : this.leben >= this.R.leben_max ? 'gesund' : art === 'essen' && this.jetzt() < this.satt_bis ? 'satt' : null);
+      const grund = this.ware_darf_frage(art);   // MH-M Ü3: Bedingung als reine Frage (machbar.js, LM51)
       if (grund) this.z.abgewiesen++; return grund;
     }
+    // MH-M Ü3 Anfang (Auftrag 2026-12-10-1140-ue3): reine Frage ohne Zähler; Leben und Sattzeit der Ware aus der Tabelle (daten.leben, daten.satt_s; ohne Angabe die Regeln wie bisher)
+    ware_darf_frage(art) { const g = this.darf_handeln(); return g || (art !== 'essen' && art !== 'verband' ? 'keine_wirkung' : this.leben >= this.R.leben_max ? 'gesund' : art === 'essen' && this.jetzt() < this.satt_bis ? 'satt' : null); }
     ware_wirkt(art, daten) {
-      if (art === 'essen') { const um = this.heile(this.R.essen_plus, 'essen', daten); this.z.mahlzeiten++; this.satt_bis = this.jetzt() + this.R.satt_s; return { um, leben: this.leben, satt_bis: this.satt_bis }; }
-      if (art === 'verband') { const um = this.heile(this.R.verband_plus, 'verband', daten); this.z.verbaende++; return { um, leben: this.leben }; }
+      const plus = (daten && daten.leben > 0) ? daten.leben : null, satt = (daten && daten.satt_s > 0) ? daten.satt_s : this.R.satt_s;
+      const d = daten ? Object.fromEntries(Object.entries(daten).filter(([k]) => k === 'laden' || k === 'kosten')) : daten;   // Ereignis wie bisher (laden, kosten)
+      if (art === 'essen') { const um = this.heile(plus ?? this.R.essen_plus, 'essen', d); this.z.mahlzeiten++; this.satt_bis = this.jetzt() + satt; return { um, leben: this.leben, satt_bis: this.satt_bis }; }
+      if (art === 'verband') { const um = this.heile(plus ?? this.R.verband_plus, 'verband', d); this.z.verbaende++; return { um, leben: this.leben }; }
+    // MH-M Ü3 Ende
       return null;
     }
     // MH-H H2b3 Ende

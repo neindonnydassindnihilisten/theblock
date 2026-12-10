@@ -23,6 +23,8 @@
       Object.fromEntries(['Döner oder Mahlzeit', 'Currywurst', 'Pommes', 'Mittagessen', 'Bockwurst', 'Brötchen', 'Stück Kuchen'].map(n => [n, 'essen'])))
   };
   const ZETTEL = { essen: 'satt', verband: 'heilt', kleidung: 'kleidung' };
+  // MH-M Ü3 (Auftrag 2026-12-10-1140-ue3): Wirkung aus der Tabelle (daten/wirtschaft.json „wirkung“) und der eine Kauf aus waren.js; R.wirkung gilt nur, wenn die Tabelle fehlt
+  const waren3 = () => (wurzel.K3 && wurzel.K3.Waren3) || (typeof require === 'function' ? (() => { try { return require('./waren.js'); } catch (e) { return require(require('path').join(__dirname, '..', '..', 'src/k3/waren.js')); } })() : null);
   const TAG_S = 86400;
   const r3 = v => Math.round(v * 1000) / 1000;
   const winkel = (dx, dy) => Math.atan2(dx, dy);
@@ -119,7 +121,8 @@
     _besitzer(n) { return this.su && this.su.R && n === this.su.R.ware && this.mut !== 'ohnesucht' ? 'sucht' : 'wirtschaft'; }
     // H2b3: welche Wirkung hält welcher Kern? { art, kern } oder null (bezahlt und verbraucht); nur, wenn der Kern übergeben ist
     _wirkung(n) {
-      let art = R.wirkung[n] || null; if (this.mut === 'verbandessen' && art === 'verband') art = 'essen'; if (this.mut === 'allesessen' && !art && n !== (this.su && this.su.R && this.su.R.ware)) art = 'essen';
+      const tab = this.w && this.w.T && this.w.T.wirkung ? waren3().wirkung(this.w.T, n) : undefined;   // MH-M Ü3
+      let art = tab !== undefined ? (tab ? tab.art : null) : (R.wirkung[n] || null); if (this.mut === 'verbandessen' && art === 'verband') art = 'essen'; if (this.mut === 'allesessen' && !art && n !== (this.su && this.su.R && this.su.R.ware)) art = 'essen';
       if (this.mut === 'wirkungohnekern' && art) return { art, kern: art === 'kleidung' ? (this.q2 || { ware_darf: () => null, ware_wirkt: () => null }) : (this.le || { ware_darf: () => null, ware_wirkt: () => null }) };
       if (art === 'essen' || art === 'verband') return this.le && this.le.ware_darf ? { art, kern: this.le } : null;
       if (art === 'kleidung') return this.q2 && this.q2.ware_darf ? { art, kern: this.q2 } : null;
@@ -137,6 +140,12 @@
       if (!s || !this._kundenseite(E, s)) return this._nein('nicht_kundenseite');
       if (this.mut !== 'kaufzu' && !this._offen(L)) return this._nein('zu');
       if (this._eigen(L)) return this._nein('eigener_laden');
+      // MH-M Ü3: Waren der Wirtschaft gehen über den einen Kauf (waren.js) – derselbe wie im Aktionsmenü; Zigaretten weiter über sucht.js
+      if (this._besitzer(h.n) !== 'sucht' && this.w && this.w.T && this.w.T.wirkung) {
+        const q = waren3().kaufe({ wirtschaft: this.w, leben: this.le, polizei2: this.q2 }, L, h.n, this.mut);
+        if (!q.ok) return this._nein(q.grund); if (q.fehler) this.zahl.fehler = (this.zahl.fehler || 0) + 1;
+        this.zahl.gekauft++; this.z.reicht_s = R.reicht_s; return { ok: true, pf: q.pf, ware: h.n, besitzer: 'wirtschaft', wirkung: q.wirkung, wirkt: q.wirkt };
+      }
       const einmal = () => this._besitzer(h.n) === 'sucht' ? this.su.kaufe(L.id) : this.w.spieler_kauft(L, h.n);
       // H2b3 (WH91): erst fragt der Kern der Wirkung, ob die Ware wirken darf (satt, gesund, im Auto, Gewahrsam …), dann zahlt die Wirtschaft, dann wirkt die Ware – bei Nein bewegt sich nichts
       const Wk = this._besitzer(h.n) === 'sucht' ? null : this._wirkung(h.n);

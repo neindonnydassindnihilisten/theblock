@@ -429,14 +429,24 @@
    ],
    "waren": [
     [
-     "Döner oder Mahlzeit",
+     "Döner",
      5.0,
-     0.7
+     0.45
+    ],
+    [
+     "Currywurst",
+     3.5,
+     0.2
+    ],
+    [
+     "Pommes",
+     2.5,
+     0.1
     ],
     [
      "Cola 0,33 l",
      2.0,
-     0.3
+     0.25
     ]
    ],
    "ek": 0.38,
@@ -617,9 +627,29 @@
    ],
    "waren": [
     [
-     "Kleidungsstück",
+     "Pullover",
      49.0,
-     1
+     0.3
+    ],
+    [
+     "Jeans",
+     89.0,
+     0.3
+    ],
+    [
+     "Windjacke",
+     79.0,
+     0.2
+    ],
+    [
+     "T-Shirt",
+     19.9,
+     0.1
+    ],
+    [
+     "Lederjacke",
+     249.0,
+     0.1
     ]
    ],
    "ek": 0.55,
@@ -1110,5 +1140,62 @@
   },
   "ziel": "Markt mit Rathaus",
   "stand": "29.11.2026, Spur D Lauf 3"
+ },
+ "wirkung_hinweis": "MH-M Ü3 (10.12.2026, Auftrag 2026-12-10-1140-ue3): Wirkung je Ware – die eine Tabelle zusammen mit den Preisen in arten.<art>.waren. art essen (leben +, satt_h Stunden satt), verband (leben +), kleidung (neue Kleidung, Beschreibung passt nicht mehr). Fehlt eine Ware hier: bezahlt und verbraucht. Zahlen: Wahlen W-Ü3-1/2, entschieden nach Vorschlag, kippbar. Erste Ware je Laden-Art = Einkauf der Bewohner (bon), darum bleibt sie beim alten Preis (W-Ü3-3).",
+ "wirkung": {
+  "Döner": {
+   "art": "essen",
+   "leben": 15,
+   "satt_h": 3
+  },
+  "Currywurst": {
+   "art": "essen",
+   "leben": 10,
+   "satt_h": 2
+  },
+  "Pommes": {
+   "art": "essen",
+   "leben": 6,
+   "satt_h": 1
+  },
+  "Mittagessen": {
+   "art": "essen",
+   "leben": 20,
+   "satt_h": 4
+  },
+  "Bockwurst": {
+   "art": "essen",
+   "leben": 8,
+   "satt_h": 1.5
+  },
+  "Brötchen": {
+   "art": "essen",
+   "leben": 3,
+   "satt_h": 0.5
+  },
+  "Stück Kuchen": {
+   "art": "essen",
+   "leben": 5,
+   "satt_h": 1
+  },
+  "Arznei": {
+   "art": "verband",
+   "leben": 25
+  },
+  "Pullover": {
+   "art": "kleidung"
+  },
+  "Jeans": {
+   "art": "kleidung"
+  },
+  "Windjacke": {
+   "art": "kleidung"
+  },
+  "T-Shirt": {
+   "art": "kleidung"
+  },
+  "Lederjacke": {
+   "art": "kleidung"
+  }
  }
 }

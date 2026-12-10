@@ -65,7 +65,8 @@
     // ---------- Loswerden ----------
     // MH-H H2b3 Anfang (Lauf H 18, Auftrag 2026-12-10-0050-h2b3, Wahl WH90): Kleidungsstück aus dem Laden (laden_theke.js) – bezahlt hat die Wirtschaft (Preis des Zettels),
     // die neue Kleidung kommt von hier wie bei kaufe_kleidung(): erst ware_darf (vor dem Bezahlen), dann ware_wirkt.
-    ware_darf() { const grund = this.frei_fuer_handlung() || (this.auto() ? 'im_auto' : null); if (grund) this.z.abgelehnt++; return grund; }   // Befund 1: Nein zählt wie bei kaufe_kleidung()
+    ware_darf() { const grund = this.ware_darf_frage(); if (grund) this.z.abgelehnt++; return grund; }   // Befund 1: Nein zählt wie bei kaufe_kleidung()
+    ware_darf_frage() { return this.frei_fuer_handlung() || (this.auto() ? 'im_auto' : null); }   // MH-M Ü3: reine Frage ohne Zähler (machbar.js, LM51)
     ware_wirkt(daten = {}) {
       const beob = this.erkannt(); this.kleidung = 'k' + (++this.n_kl); this.eigene = this.kleidung; this.z.kleidung++;
       if (beob && this.P.fahndung.stufe) this.ergaenze(this.merkmale());

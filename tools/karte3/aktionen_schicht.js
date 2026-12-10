@@ -48,6 +48,7 @@
   const gebot = x => { const q = (T.Fm && T.Fm.R && T.Fm.R.schritt_pf) || 50; if (GEGEN === 'feilschen') return Math.round(x); return Math.max(q, Math.round(x / q) * q); };
   let zielFest = null;   // MH-M M1b-10 (zweiter Prüfer, Befund 4): Auswahl am Ort, den alle() gewählt hat (erster machbarer), nicht immer am nächsten
   const ziel = h => { if (zielFest && zielFest.h === h) return zielFest.z; const x = A.je.get(h), Z = x ? A.ziele(x) : []; return Z.length ? Z[0].id : null; };
+  const wareZeilen = (h, art) => { const z = ziel(h), L = z != null && T.Wi ? T.Wi.laeden.get(z) : null; return L && K3.Waren3 ? K3.Waren3.angebot(T.Wi, L, art).filter(v => !v.leer).map(v => ({ t: '[' + v.n + '] ' + dm(v.preis_pf), arg: v.n })) : []; };   // MH-M Ü3
   const VAR = {
     taxi_ziel: () => (T.TX ? T.TX.ziele().map(z => ({ t: '[' + z.name + ']', arg: z.id })) : []),
     bus_vorspulen: () => (T.MB ? T.MB.ziele().map(z => ({ t: 'bis ' + z, arg: z })) : []),
@@ -58,6 +59,8 @@
     ticken: () => sorten().map(s => ({ t: '[' + s + ']', arg: s })),
     labor_einrichten: () => sorten().map(s => ({ t: '[' + s + ']', arg: s })),
     ware_nehmen: () => sorten().map(s => ({ t: '[' + s + ']', arg: s })),
+    // MH-M Ü3 (Auftrag 2026-12-10-1140-ue3): je Ware des Ladens eine Zeile mit Preis der Wirtschaft (eine Tabelle; dieselbe Ware wie an der Theke)
+    essen: () => wareZeilen('essen', 'essen'), kleidung_kaufen: () => wareZeilen('kleidung_kaufen', 'kleidung'), verband: () => wareZeilen('verband', 'verband'),
     floh_kaufen: () => { const s = ziel('floh_kaufen'); return s != null && T.Fm ? T.Fm.angebot(s).map(v => ({ t: '[' + v.art + '] ' + dm(v.preis_pf), arg: v.i })) : []; },
     floh_feilschen: () => { const s = ziel('floh_feilschen'); return s != null && T.Fm ? T.Fm.angebot(s).map(v => ({ t: '[' + v.art + '] für ' + dm(gebot(v.preis_pf * 0.75)), arg: { i: v.i, pf: gebot(v.preis_pf * 0.75) } })) : []; },
     floh_stand_auf: () => [0.5, 0.3].map(f => ({ t: 'Preise ×' + String(f).replace('.', ','), arg: f })),

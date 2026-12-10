@@ -1,0 +1,35 @@
+Kern waren.js: fehlt · geprüft: {"geprueft":21,"essen":7,"verband":7,"kleidung":7,"machbar":84}
+WA1 ROT (37)
+   L338 Döner oder Mahlzeit Aktion kauft nicht {"ok":false,"grund":"kein_offener_laden"}
+   L338 Döner oder Mahlzeit Theke {"b":-648,"k":648,"l":-1,"le":10,"sa":7200,"kl":0} ≠ Aktion {"b":0,"k":0,"l":0,"le":0,"sa":-37800,"kl":0}
+   L335 Döner oder Mahlzeit Aktion kauft nicht {"ok":false,"grund":"kein_offener_laden"}
+   L335 Döner oder Mahlzeit Theke {"b":-643,"k":643,"l":-1,"le":10,"sa":7200,"kl":0} ≠ Aktion {"b":0,"k":0,"l":0,"le":0,"sa":-37800,"kl":0}
+   L062 Kleidungsstück Aktion kauft nicht {"ok":false,"grund":"kein_offener_laden"}
+   L062 Kleidungsstück Theke {"b":-6336,"k":6336,"l":-1,"le":0,"sa":-27000,"kl":1} ≠ Aktion {"b":0,"k":0,"l":0,"le":0,"sa":-27000,"kl":0}
+WA2 ROT (21)
+   L338 Döner oder Mahlzeit keine Wirkung in der Tabelle
+   L335 Döner oder Mahlzeit keine Wirkung in der Tabelle
+   L062 Kleidungsstück keine Wirkung in der Tabelle
+   L054 Kleidungsstück keine Wirkung in der Tabelle
+   L083 Arznei keine Wirkung in der Tabelle
+   L111 Döner oder Mahlzeit keine Wirkung in der Tabelle
+WA3 ROT (5)
+   Sammelname „Kleidungsstück“ noch in klamotten
+   Sammelname „Döner oder Mahlzeit“ noch in imbiss
+   Tabelle daten/wirtschaft.json hat keinen Block „wirkung“
+   alle Essen gleich ()
+   Kleidungsladen führt 0 Stück mit Wirkung
+WA4 ROT (5)
+   L054 Kleidungsstück Aktion Lager 0 Kasse +13900 Bargeld -13900 (Preis 6252)
+   L419 Kleidungsstück Aktion Lager 0 Kasse +13900 Bargeld -13900 (Preis 6057)
+   L055 Kleidungsstück Aktion Lager 0 Kasse +13900 Bargeld -13900 (Preis 4900)
+   L126 Arznei Aktion Lager 0 Kasse +1200 Bargeld -1200 (Preis 1556)
+   L197 Döner oder Mahlzeit Aktion Lager 0 Kasse +500 Bargeld -500 (Preis 647)
+WA5 ROT (30)
+   L062 Kleidungsstück Geld: machbar null, Kauf "kein_offener_laden"
+   L062 Kleidungsstück satt: machbar null, Kauf "kein_offener_laden"
+   L062 Kleidungsstück gesund: machbar null, Kauf "kein_offener_laden"
+   L083 Arznei Geld: machbar null, Kauf "kein_offener_laden"
+   L083 Arznei kein Geld: machbar null, Kauf "kein_offener_laden"
+   L083 Arznei satt: machbar null, Kauf "kein_offener_laden"
+ERGEBNIS: 0 von 5 grün

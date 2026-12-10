@@ -44561,6 +44561,36 @@
     "f5": "Kein Bild: Kernänderung ohne sichtbaren Unterschied (Taxi/Bus vorspulen und Bauen-Arbeit verhalten sich wie vorher); Ladetest der Probe mit Bildern je Sprungpunkt.",
     "f6": "Kleinster Schritt: Ü2b1 nur vier Sprungstellen und die Startminute; nicht angefasst: Probe-Knöpfe, Licht-Sprungpunkte, Hauptfassung, Karte, fahren.js, welt_motor.html."
    }
+  },
+  {
+   "id": "2026-12-10-1140-ue3",
+   "zeit": "2026-12-10 11:21",
+   "eingetragen": "2026-12-10 11:21",
+   "wortlaut": "Geplanter Lauf Strang M (strang-lauf.md 6b, 10d(5)): Ü3 – eine Preis- und Wirkungstabelle (mechaniken-plan.md Zeile Ü3; Überholung 10.12. Punkt 3; Projektinhaber 10.12., 03:26: „es sollte doch drauf ankommen was für eine Jacke das ist und um welches Essen es sich handelt“).",
+   "deutung": "Ü3a: Preis je Ware bleibt in daten/wirtschaft.json (arten.*.waren, die einzige Preisstelle), Wirkung je Ware kommt in dieselbe Datei (Block „wirkung“); Kleidungsläden führen einzelne Stücke (Lederjacke, Windjacke …), Imbiss „Döner“ statt „Döner oder Mahlzeit“. Neuer Kern src/k3/waren.js: ein Kauf (darf → Wirtschaft bucht → Wirkung) für Theke und Aktionen; Aktionen Essen, Kleidung kaufen, Verband wählen eine Ware des Ladens. Ü3b: Welt (Probe, Menü L mit Warenauswahl).",
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "wirtschaft",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst (test/k3-waren.cjs): jede Ware gleicher Preis und gleiche Wirkung an Theke und als Aktion, Wirkung aus der Tabelle; Ausgangswert rot",
+     "status": "offen"
+    },
+    {
+     "nr": 2,
+     "text": "Kern waren.js, Theke/Aktionen/Machbar/Leben/Polizei II über die Tabelle; Prüfung grün, Gegenproben rot, alte Tests nicht schlechter",
+     "status": "offen"
+    },
+    {
+     "nr": 3,
+     "text": "Probe dist/probe-m.html, Ladetest grün",
+     "status": "offen"
+    }
+   ]
   }
  ]
 }

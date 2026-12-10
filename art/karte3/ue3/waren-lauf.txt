@@ -1,0 +1,7 @@
+Kern waren.js: da · geprüft: {"geprueft":286,"essen":75,"verband":16,"kleidung":195,"machbar":1144} · Waren: Döner, Currywurst, Pommes, Pullover, Jeans, Windjacke, T-Shirt, Lederjacke, Arznei
+WA1 grün
+WA2 grün
+WA3 grün
+WA4 grün
+WA5 grün
+ERGEBNIS: 5 von 5 grün

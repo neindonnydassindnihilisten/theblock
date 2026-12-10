@@ -1372,6 +1372,7 @@ if GELD_PROBE and os.environ.get('GAMEDESIGN') == '1' and os.environ.get('AUSBAU
         if _o.get('k') == 'Neu zum Testen': _o['k'] = 'Getestet (Gamedesign 25.–27.11.)'; _o['neu'] = 0
     # C1 Leben (Aufträge 2026-11-27-1709-ausbau-c und 2026-11-27-2107-ausbau-c): Kern, Orte (dieselbe Datei wie test/k3-leben.cjs, F58) und Probe; drei Sprungpunkte „Test: Leben – …“
     KERN += '\n' + open('src/k3/leben.js').read()
+    KERN += '\n' + open('src/k3/waren.js').read()   # MH-M Ü3 (Auftrag 2026-12-10-1140-ue3): ein Kauf für Theke und Aktionen, Tabelle D.k3wt
     D['k3lb'] = json.load(open('art/karte3/leben-daten.json'))
     GELD_PROBE += '\n;' + open('tools/karte3/leben_probe.js').read()
     _LS = ('Leben (Probe, Paket C1): Leben 0–100, angezeigt in 6 Stufen; Schaden nur über den Kern (Schlag, Stich, Schuss, Sturz, angefahren). Ab Stufe 2 (Leben bis 33) bist du verletzt und gehst mit 0,75-fachem Tempo; nach einem Sturz aus über 10 m liegst du 0,7 s (so lange auch kein Heilen). '

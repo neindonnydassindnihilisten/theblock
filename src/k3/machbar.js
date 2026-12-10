@@ -19,6 +19,9 @@
   const flohMarkt = () => (typeof window !== 'undefined' && window.K3 && window.K3.Flohmarkt3) || (typeof require === 'function' ? require('./flohmarkt.js') : null);
   const laden = (K, id) => (K && K.w && K.w.laeden ? K.w.laeden.get(id) : null);
   const zuL = (K, id) => { const L = laden(K, id); return !L ? 'nicht_moeglich' : K._zu(L) ? 'zu' : null; };
+  // MH-M Ü3: Essen, Kleidung, Verband – dieselbe Frage wie der Kauf (waren.js warum_nicht, ohne Zähler)
+  const waren3 = () => (wurzel.K3 && wurzel.K3.Waren3) || (typeof require === 'function' ? require('./waren.js') : null);
+  const ware = (T, z, art, a) => waren3().warum_nicht(T, z, art, a, bar(T));
   const lebenSperre = T => (T.L ? T.L.darf_handeln() : null);
   const waffenSperre = K => (K && K.darf ? K.darf() : null);
   const imAuto = T => !!(T.auto);
@@ -40,7 +43,7 @@
     bus_vorspulen: T => (T.MB.fahndung() > 0 ? 'fahndung' : null),
     tram_vorspulen: T => (T.MT.fahndung() > 0 ? 'fahndung' : null),
     // ---------- Polizei ----------
-    kleidung_kaufen: T => nein(T.Q.frei_fuer_handlung(), T.Q.auto() ? 'im_auto' : null, reicht(T, Math.round(T.Q.R.jacke * 100))),
+    kleidung_kaufen: (T, z, a) => ware(T, z, 'kleidung', a),   // MH-M Ü3
     untertauchen: T => nein(T.Q.frei_fuer_handlung(), T.Q.auto() ? 'im_auto' : null),
     lackieren: T => nein(T.Q.frei_fuer_handlung(), T.Q.auto() ? null : 'zu_fuss', T.Q.auto() && T.Q.tempo() >= T.Q.R.steht_v ? 'faehrt' : null, reicht(T, Math.round(T.Q.R.lack * 100))),
     uniform: (T, z) => nein(T.Q.frei_fuer_handlung(), T.Q.auto() ? 'im_auto' : null, T.Q.kleidung === 'uniform' ? 'schon' : null, T.Q.P && T.Q.P.fahndung.stufe ? 'fahndung' : null),   // der einzige Uniform-Ort der Daten ist die Wache
@@ -116,9 +119,9 @@
     rauchen: T => { const S = T.Su, t = S.jetzt(); return nein(S.gewahrsam() ? 'gewahrsam' : null, S.unterwegs() ? 'unterwegs' : null, S.kippen < 1 ? 'keine_kippe' : null, S.letzte !== null && t >= S.letzte && t < S.letzte + S.R.kippe_s ? 'raucht_schon' : null); },
     ware_nehmen: (T, z, s) => nein(T.Ra.gewahrsam() ? 'gewahrsam' : null, T.Ra.auto() ? 'am_steuer' : null, (s ? [s] : Object.keys(T.Wa.R.sorten)).some(x => T.Wa.tasche[x] > 0) ? null : 'keine_ware'),
     // ---------- Körper, Kampf ----------
-    essen: T => { const L = T.L, I = L.naechster(L.D.essen); return nein(lebenSperre(T), L.leben >= L.R.leben_max ? 'gesund' : null, L.jetzt() < L.satt_bis ? 'satt' : null, I ? reicht(T, Math.round(I.preis * 100)) : 'kein_offener_laden'); },
+    essen: (T, z, a) => ware(T, z, 'essen', a),   // MH-M Ü3
     krankenhaus: T => nein(lebenSperre(T), T.L.leben >= T.L.R.leben_max ? 'gesund' : null, reicht(T, Math.round(T.L.R.behandlung * 100))),
-    verband: T => nein(lebenSperre(T), T.L.leben >= T.L.R.leben_max ? 'gesund' : null, reicht(T, Math.round(T.L.R.verband * 100))),
+    verband: (T, z, a) => ware(T, z, 'verband', a),   // MH-M Ü3
     schlagen: T => nein(waffenSperre(T.K), T.Sw && T.Sw.hand() ? 'schusswaffe' : null),
     schiessen: T => { const S = T.Sw, w = S.hand(), M_ = w && S.mun.get(w); return nein(waffenSperre(S), w ? null : 'keine_schusswaffe', w && S.lade_w === w ? 'laedt' : null, w && !(M_ && M_.mag > 0) ? 'keine_munition' : null); },
     nachladen: T => { const S = T.Sw, w = S.hand(), M_ = w && S.mun.get(w); return nein(waffenSperre(S), w ? null : 'keine_schusswaffe', w && S.lade_w === w ? 'laedt' : null, w && !(M_ && M_.vorrat > 0) ? 'keine_munition' : null, w && M_ && M_.mag >= S.R.waffen[w].magazin ? 'voll' : null); },
