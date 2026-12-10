@@ -95,9 +95,9 @@ const ACHSEN = { L145: 3, L360: 1, L149: 3, L062: 4, L106: 2, L031: 4 };   // Be
               for (const [k, t] of T) for (const [i1, i2] of [[0, 1], [1, 2], [0, 2]]) { const A1 = t[i1], A2 = t[i2]; if (Math.abs(A1[1] - A2[1]) > 1e-4 || Math.abs(A1[0] - A2[0]) < 1e-3 || Math.abs(A1[2] - A2[2]) < 1e-4) continue;
                 H5.paare++; if (Math.sign(A2[2] - A1[2]) !== Math.sign(A2[0] - A1[0]) * sd) H5.falsch.push([k, o.art, +A1[0].toFixed(2), +A2[0].toFixed(2), +A1[2].toFixed(3), +A2[2].toFixed(3)]); }
               // Eckvariante: Achsrand ≤ 0,3 m vom Wandende (Regel des Planers, Befund 10) – aus Soll-Achse und Soll-Vieleck; links/rechts aus Sicht des Bildschirms
-              if (o.art === 'schau') { const uP0 = (o.P0[0] - o.c[0]) * d[0] + (o.P0[1] - o.c[1]) * d[1], uP1 = (o.P1[0] - o.c[0]) * d[0] + (o.P1[1] - o.c[1]) * d[1];
+              if (o.art !== 'tuer') { const uP0 = (o.P0[0] - o.c[0]) * d[0] + (o.P0[1] - o.c[1]) * d[1], uP1 = (o.P1[0] - o.c[0]) * d[0] + (o.P1[1] - o.c[1]) * d[1];
                 const rLo = (am - ax.b / 2) - Math.min(uP0, uP1), rHi = Math.max(uP0, uP1) - (am + ax.b / 2), eLo = rLo <= 0.3, eHi = rHi <= 0.3;
-                const sL = sd > 0 ? eLo : eHi, sR = sd > 0 ? eHi : eLo, keys = [...new Set(T.map(q => q[0]).filter(q => /^hf_schau_/.test(q)))];
+                const sL = sd > 0 ? eLo : eHi, sR = sd > 0 ? eHi : eLo, keys = [...new Set(T.filter(q => q[1].every(v => v[0] >= am - ax.b / 2 - 0.01 && v[0] <= am + ax.b / 2 + 0.01)).map(q => q[0]).filter(q => /^hf_schau_/.test(q)))];   /* nur Teile im Feld dieser Achse */
                 for (const key of keys) H5.ecke.push({ key, soll: (sL ? 'el' : '') + (sR ? 'er' : ''), ist: (/_el/.test(key) ? 'el' : '') + (/_er/.test(key) ? 'er' : ''), rl: +(sd > 0 ? rLo : rHi).toFixed(2), rr: +(sd > 0 ? rHi : rLo).toFixed(2) }); } } }
           const hb = o.b / 2, yTop = s.z + s.eg - 0.02, ST = 0.05;
           for (let u = fa; u <= fb + 1e-9; u += ST) for (let y = s.z + 0.03; y <= yTop + 1e-9; y += ST) {
@@ -119,7 +119,7 @@ const ACHSEN = { L145: 3, L360: 1, L149: 3, L062: 4, L106: 2, L031: 4 };   // Be
       ok('HP2', r.nFehl === 0 && r.innen > 0 && r.aussen > 0, L + TAG + ': ' + r.nFehl + ' Punkte falsch ' + JSON.stringify(r.fehl.slice(0, 4)));
       ok('HP3', r.nAlt === 0, L + TAG + ': ' + r.nAlt + ' alte Rahmenstücke ' + JSON.stringify(r.alt.slice(0, 3)));
       ok('HP5', r.hp5 && r.hp5.paare > 0 && r.hp5.falsch.length === 0, L + TAG + ': ' + JSON.stringify(r.hp5 && { paare: r.hp5.paare, falsch: r.hp5.falsch.slice(0, 4) }));
-      if (r.hp5) for (const e of r.hp5.ecke) ok('HP5', e.ist === e.soll, L + TAG + ': Eckvariante ' + e.key + ' soll ' + e.soll + ' (Rand links ' + e.rl + ' m, rechts ' + e.rr + ' m vom Wandende)');
+      if (r.hp5 && r.zone && r.zone.teile.some(k => /^hf_schau_/.test(k))) ok('HP5', r.hp5.ecke.length > 0, L + TAG + ': keine Eckvariante geprüft'); if (r.hp5) for (const e of r.hp5.ecke) ok('HP5', e.ist === e.soll, L + TAG + ': Eckvariante ' + e.key + ' soll ' + e.soll + ' (Rand links ' + e.rl + ' m, rechts ' + e.rr + ' m vom Wandende)');
   }
   async function ende() { if (seite.length) ok('HP1', false, 'Seitenfehler ' + seite.join(' | '));
     const R = NUR_BILD ? ['HP4'] : ['HP1', 'HP2', 'HP3', 'HP5', 'HP6']; let rot = 0;
