@@ -1,0 +1,10 @@
+Datei: /tmp/w22/probe3.html 42.37 MB 
+SR1 Sprungpunkte: [[36,"Test: Spielrunde – Waffe, Leute, Polizei","Neu zum Testen"]]
+SR2 Hand: pistole
+SR3d erster Klick in der Schulter-Sicht: {"modus":1,"z0":0,"schuesse":0,"gefangen":true,"fangen":1}
+SR3 Maus links (Pistole): {"ziel":true,"schuesse":1,"leben":75,"l0":100}
+SR3c Taste R: {"mag":7,"laedt":"pistole","mag2":12}
+SR4–SR7 Lauf: {"fahndung":15,"polizei":66,"handelt":69,"leben":[100,false],"echt":69,"pause":null,"anw":"[{\"key\":41,\"due\":53257}]","taten":"verdaechtiges_verhalten-,schuesse+,verdaechtiges_verhalten-,schuesse+","stufe":2,"punkte":6,"mind":21,"nachgelegt":1,"reaktionen":33,"fliehen":8,"pz":{"melder":6,"gemeldet":4,"abgebrochen":0,"aufgegeben":0,"fern":0,"laden":0,"gesehen_tat":1,"sichtungen":3,"fahndungen":1,"enden":0,"anwohner":1,"gemeldet_melder":2},"melden":6,"zeugen":22,"zugriffe":1,"polizei_schuesse":0,"tempo":30}
+SR8 Abschütteln: {"stufe0":2,"stufe":0,"echt_s":104}
+SR3b Maus links (Faust): {"m":true,"ok":true,"hand":"faust","treffer":1}
+SPIELRUNDE-WELT: ALLES GRÜN

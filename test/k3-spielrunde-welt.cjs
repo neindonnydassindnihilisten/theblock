@@ -7,7 +7,7 @@
 //   SR4 Leute reagieren (NPC I: Reaktionen > 0, davon Fliehen > 0); SR5 Fahndung > 0 (über Zeugen und Meldung, keine Abkürzung);
 //   SR6 Polizei kommt: eine Einheit in höchstens 60 m; SR7 Polizei handelt: Zugriff (Polizei II) oder schießt (Kampfreaktion);
 //   SR8 Abschütteln: weit weg und außer Sicht → Fahndung 0. Dauer je Glied in echten Sekunden (Spielzeit / Tempo der Uhr).
-// Gegenprobe: --gegenprobe ohneschicht (Seite mit ?kampfwelt=0) → SR3 rot.
+// Gegenprobe: --gegenprobe ohneschicht (Seite mit ?kampfwelt=0) → SR3 rot; --gegenprobe mausfrei (?kampfwelt=gegenprobe, Klick schießt ohne gefangene Maus) → SR3d rot.
 // Aufruf aus einem Arbeitsordner: node /home/claude/theblock/test/k3-spielrunde-welt.cjs <datei> [--gegenprobe ohneschicht]
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
 const args = process.argv.slice(2), datei = args.find(a => a.endsWith('.html')), gi = args.indexOf('--gegenprobe'), GP = gi >= 0 ? args[gi + 1] : null;
@@ -15,7 +15,7 @@ const SOLL = { fahndung_s: 120, polizei_s: 240, polizei_m: 60, handelt_s: 240, a
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-dev-shm-usage'] }); const f = [], O = {};
   const p = await b.newPage({ viewport: { width: 1000, height: 640 } }); p.on('pageerror', e => f.push(e.message)); p.on('console', m => { if (m.type() === 'error') f.push('console: ' + m.text()) });
-  await p.goto('file://' + datei + (GP === 'ohneschicht' ? '?kampfwelt=0' : ''));
+  await p.goto('file://' + datei + (GP === 'ohneschicht' ? '?kampfwelt=0' : GP === 'mausfrei' ? '?kampfwelt=gegenprobe' : ''));
   try { await p.waitForFunction('window.__fertig||window.__fehler', null, { timeout: 200000 }) } catch (e) { f.push('lädt nicht in 200 s') }
   const fehler = await p.evaluate(() => window.__fehler || null); if (fehler) f.push('__fehler: ' + fehler);
   console.log('Datei:', datei, (fs.statSync(datei).size / 1e6).toFixed(2), 'MB', GP ? '· Gegenprobe ' + GP : '');

@@ -27,7 +27,7 @@
   }
   // Lauf 22 (zweite Durchsicht): in Schulter- und Brust-Sicht fängt der erste Klick die Maus (Motor: requestPointerLock) und das Ziehen dreht die Kamera –
   // geschossen wird dort erst bei gefangener Maus, sonst würde jeder Klick zum Umsehen schießen. Von oben (keine gefangene Maus) schießt jeder Klick.
-  const maus_frei = () => kam.modus === 0 || document.pointerLockElement === cv;
+  const maus_frei = () => Q.get('kampfwelt') === 'gegenprobe' || kam.modus === 0 || document.pointerLockElement === cv;   // ?kampfwelt=gegenprobe: altes Verhalten (Gegenprobe SR3d)
   addEventListener('mousedown', e => { if (e.button !== 0 || e.target !== cv || !frei()) return; tonAn(); if (!maus_frei()) { z.fangen++; return; } gehalten = true; angriff(false); });
   addEventListener('mouseup', e => { if (e.button === 0) gehalten = false; });
   addEventListener('blur', () => { gehalten = false; });
