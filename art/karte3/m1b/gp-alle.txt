@@ -1,0 +1,4 @@
+musik rc=1
+kuendigen rc=1
+bus rc=1
+geld rc=1

@@ -86,26 +86,43 @@ const ORT = {
 const LAGEN = [];
 for (const o of Object.keys(ORT)) for (const a of Object.keys(AUSST)) LAGEN.push({ n: o + '/' + a, ort: o, aus: a });
 LAGEN.push({ n: 'laden/voll/nachts', ort: 'laden', aus: 'voll', start: 3 * 3600 });
-const lage = L => { const w = welt(L.start); const p = ORT[L.ort](w); if (!p) return null; AUSST[L.aus](w); setz(w, p); return w; };
+// zweiter Prüfer M1b, Befund 6c: Zustände, die vorher keine Lage erreichte – eigener Betrieb, Laden nicht offen geführt, eigene Wohnung, im Unterschlupf (Ablage leer/voll), Gewahrsam, Straße nachts
+const ZUSATZ = {
+  eigen: w => { const o = w.A.orte('laden').find(o => offenerLaden(o, w)); const r = w.T.Be.kaufen(o.id); if (!r.ok) throw new Error('Betrieb kaufen: ' + r.grund); },   // vorher setz an den Laden (Kauf braucht die Nähe)
+  leer: w => { const o = w.A.orte('laden').find(o => offenerLaden(o, w)); w.T.Be.S.get(o.id).stand = 'leer'; },
+  wohnung: w => { const o = w.A.orte('wohnung')[0]; const r = w.T.Im.kaufen(o.id); if (!r.ok) throw new Error('Wohnung kaufen: ' + r.grund); },
+  drin: w => { const r = w.T.Q.rein(); if (!r.ok) throw new Error('rein ' + r.grund); },
+  drin_voll: w => { const r = w.T.Q.rein(); if (!r.ok) throw new Error('rein ' + r.grund); const A = w.T.I.ablage_hier(); const L = w.T.I.lager_von(A.id); const d0 = Object.keys(w.T.I.DI).find(d => !w.T.I.DI[d].gross && w.T.I.DI[d].kaufbar !== false); while (L.length < w.T.I.R.ablage_max) L.push({ d: d0 }); },
+  gewahrsam: w => { w.T.Q.gewahrsam = { seit: w.W.uhr.t, stufe: 1, kaution: 50000, frei_t: w.W.uhr.t + 86400, ort: { x: w.W.spieler.x, y: w.W.spieler.y }, eingezogen: {} }; },
+};
+for (const a of ['arm', 'voll']) { LAGEN.push({ n: 'laden/' + a + '/eigen', ort: 'laden', aus: a, zus: 'eigen' }); LAGEN.push({ n: 'wohnung/' + a + '/eigen', ort: 'wohnung', aus: a, zus: 'wohnung' });
+  LAGEN.push({ n: 'versteck/' + a + '/drin', ort: 'unterschlupf', aus: a, zus: 'drin' }); LAGEN.push({ n: 'strasse/' + a + '/gewahrsam', ort: 'strasse', aus: a, zus: 'gewahrsam' }); }
+LAGEN.push({ n: 'laden/voll/leer', ort: 'laden', aus: 'voll', zus: 'leer' }, { n: 'versteck/voll/drin_voll', ort: 'unterschlupf', aus: 'voll', zus: 'drin_voll' }, { n: 'strasse/voll/nachts', ort: 'strasse', aus: 'voll', start: 2 * 3600 });
+ORT.unterschlupf = w => { const u = w.T.Q.unterschlupfe()[0]; return u ? [u.x, u.y] : null; };
+const lage = L => { const w = welt(L.start); const p = ORT[L.ort](w); if (!p) return null; AUSST[L.aus](w); setz(w, p); if (L.zus) { if (L.zus === 'eigen' || L.zus === 'wohnung') w.T.G.schoepfe('sp:konto', pf(5000000), 's', 'entwickler'); ZUSATZ[L.zus](w); if (L.aus === 'voll') w.T.I.getragen.push({ d: Object.keys(w.T.I.DI).find(d => !w.T.I.DI[d].gross && w.T.I.DI[d].kaufbar !== false) }); } return w; };
 
 // ---------- Auswahl je Handlung (aus den Kernen, nicht aus machbar.js) ----------
 const sorten = w => Object.keys(w.T.Wa.R.sorten);
 const VARS = {
-  abheben: w => [w.T.G.R.stueckelung * 100], einzahlen: w => [Math.min(1000, w.T.G.stand('sp:bar').s)].filter(x => x > 0),
-  ins_versteck: w => [100], aus_versteck: w => [100], fach_einlegen: w => [100], fach_heraus: w => [100], waschen: w => [100],
-  bestechen: w => [20, 50, 100], hehler_kaufen: w => sorten(w).map(s => ({ sorte: s, n: 1 })), ticken: w => sorten(w), labor_einrichten: w => sorten(w), ware_nehmen: w => sorten(w),
+  // Auswahlen wie das Menü (aktionen_schicht.js VAR/BETRAG; zweiter Prüfer M1b, Befund 6d): Beträge der Betragszeile ab ihrem kleinsten Schritt (10 DM bzw. Stückelung), Waschen 1 000 DM, Hehler 10 Stück
+  abheben: w => [w.T.G.R.stueckelung * 100], einzahlen: w => [1000],
+  ins_versteck: w => [1000], aus_versteck: w => [1000], fach_einlegen: w => [1000], fach_heraus: w => [1000], waschen: w => [100000],
+  bestechen: w => [20, 50, 100], hehler_kaufen: w => sorten(w).map(s => ({ sorte: s, n: 10 })),
+  ablegen: w => [...w.T.I.getragen.map(x => x.d), ...(w.T.I.tasche ? ['tasche'] : [])], holen: w => { const A = w.T.I.ablage_hier(); return A ? w.T.I.lager(A.id).map(x => x.d) : []; }, ticken: w => sorten(w), labor_einrichten: w => sorten(w), ware_nehmen: w => sorten(w),
   floh_stand_auf: w => [0.5], auto_kaufen: w => w.T.AH.angebot.map(a => a.modell), auto_holen: w => w.T.AH.besitz.map(e => e.id), tunen: w => ['motor', 'bremsen', 'reifen', 'panzer', 'nitro'],
   // die Waffe, die man schon hält, zu wählen ändert nichts – keine Auswahl (Hand aus den Kernen: Wurf, Schuss, Nahkampf)
   waffe_waehlen: w => { const h = w.T.Wf.hand() || w.T.Sw.hand() || w.T.K.hand() || 'faust'; return ['faust', ...Object.keys(w.T.K.R.waffen), ...Object.keys(w.T.Sw.R.waffen), ...Object.keys(w.T.Wf.R.waffen)].filter((x, i, L) => L.indexOf(x) === i && x !== h); },
   waffe_kaufen: w => Object.keys(w.T.Sw.R.waffen), munition_kaufen: w => Object.keys(w.T.Sw.R.waffen), wurf_kaufen: w => Object.keys(w.T.Wf.R.waffen),
   ausruestung: w => Object.keys(w.T.I.DI), taxi_ziel: w => w.T.TX.ziele().map(z => z.id), bus_vorspulen: w => (w.T.MB.fahrt ? w.T.MB.ziele() : []), tram_vorspulen: w => (w.T.MT.fahrt ? w.T.MT.ziele() : []),
 };
-const AUSWAHL_BEI = { floh_kaufen: 1, floh_feilschen: 1, holen: 1, ablegen: 1 };   // Auswahl aus dem Zustand des Orts (keine Lage dieser Prüfung erreicht sie: Flohmarkt, Ablage)
+const AUSWAHL_BEI = { floh_kaufen: 1, floh_feilschen: 1 };   // Auswahl aus dem Zustand des Orts (keine Lage dieser Prüfung erreicht sie: Flohmarkt, Ablage)
 const zielArg = (x, z) => (x.wo === 'person' ? z.nr : z);
 function versuch(L, x, zid, arg) {   // in einer frischen Welt derselben Lage: Kern ausführen
   const w = lage(L); let z = zid;
   if (x.wo === 'person') { const Z = w.A.ziele(x); z = Z.length ? Z[0].id.nr : null; }
-  try { return AK3.form(x.tue(w.T, x.wo === 'person' ? w.T.F.leute.find(m => m.nr === z) : z, arg)); } catch (e) { return { ok: false, grund: 'fehler: ' + e.message }; }
+  try { const roh = x.tue(w.T, x.wo === 'person' ? w.T.F.leute.find(m => m.nr === z) : z, arg), e = AK3.form(roh);
+    // Abholen mit 0 DM: der Kern sagt ok, es passiert nichts – zählt als „nichts zu holen“ (Wahl W-M1b-2; zweiter Prüfer M1b, Befund 5)
+    if (e.ok && roh && roh.betrag === 0 && (x.id === 'schutzgeld_abholen' || x.id === 'einnahmen_abholen')) return { ok: false, grund: 'leer_0' }; return e; } catch (e) { return { ok: false, grund: 'fehler: ' + e.message }; }
 }
 
 // ---------- Lauf ----------
@@ -134,7 +151,8 @@ for (const L of LAGEN) {
   // MB2: weggelassen ⇒ Kern lehnt jede Auswahl ab
   for (const a of nicht) { n2++; if (AUSWAHL_BEI[a.x.id]) { zeile.push('  - ' + a.x.id + ' (' + a.grund + ', Auswahl aus dem Ort)'); continue; }
     let geht = null; for (const v of a.V) { const e = versuch(L, a.x, a.zid, v); if (e.ok) { geht = v; break; } }
-    if (geht !== null || (a.V.length === 1 && a.V[0] === undefined && false)) { erg.MB2.push(L.n + ' ' + a.x.id + ': weggelassen (' + a.grund + '), Kern führt aus' + (geht !== undefined ? ' mit ' + JSON.stringify(geht) : '')); zeile.push('  ✗ ' + a.x.id + ' weggelassen (' + a.grund + '), Kern führt aus'); }
+    if (!a.V.length) { zeile.push('  - ' + a.x.id + ' (' + a.grund + ', keine Auswahl da – nichts, was der Kern annehmen könnte)'); continue; }
+    if (geht !== null) { erg.MB2.push(L.n + ' ' + a.x.id + ': weggelassen (' + a.grund + '), Kern führt aus' + (geht !== undefined ? ' mit ' + JSON.stringify(geht) : '')); zeile.push('  ✗ ' + a.x.id + ' weggelassen (' + a.grund + '), Kern führt aus'); }
     else zeile.push('  - ' + a.x.id + ' (' + a.grund + ')'); }
   if (L.ort === 'strasse' && angeboten.length > annimmt) erg.MB3.push(L.n + ': ' + angeboten.length + ' Angebote, der Kern nimmt ' + annimmt + ' an');
   beleg.push(zeile.join('\n'));
@@ -151,7 +169,7 @@ let gruen = 0;
 for (const k of Object.keys(NAMEN)) { const ok = !erg[k].length; if (ok) gruen++; out.push((ok ? '  ✓ ' : '  ✗ ') + NAMEN[k] + (ok ? '' : ' – ' + erg[k].length + ': ' + erg[k].slice(0, 12).join(' | '))); }
 out.push('ERGEBNIS: ' + gruen + ' von 5 Prüfungen grün' + (gruen === 5 ? ' – ALLES GRÜN' : ''));
 const text = out.join('\n') + '\n\n--- je Lage ---\n' + beleg.join('\n') + '\n';
-console.log(out.join('\n'));
+console.log(out.join('\n')); if (NUR && !AUS && !GEGEN) console.log(beleg.join('\n'));
 const dir = path.join(ROOT, 'art/karte3/m1b'); fs.mkdirSync(dir, { recursive: true });
-if (!NUR) fs.writeFileSync(path.join(dir, AUS ? 'machbar-ausgangswert.txt' : GEGEN ? 'machbar-gegenprobe-' + GEGEN + '.txt' : 'machbar-lauf.txt'), text);
+if (!NUR || AUS || GEGEN) fs.writeFileSync(path.join(dir, AUS ? 'machbar-ausgangswert.txt' : GEGEN ? 'machbar-gegenprobe-' + GEGEN + '.txt' : 'machbar-lauf.txt'), (NUR ? 'Lagen: nur ' + [...NUR].join(',') + '\n' : '') + text);
 process.exit(gruen === 5 ? 0 : 1);

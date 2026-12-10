@@ -1,0 +1,8 @@
+=== Prüfung nur Machbares (test/k3-machbar.cjs) 2026-12-10T02:56:07.598Z – GEGENPROBE kuendigen
+Daten: dist/der-block-spiel-raster-stadt.html · Lagen 35 · angeboten gemessen 101 · weggelassen gemessen 215 · davon Ausgang 6 · Ausgänge: kein_taxi, lehnt_ab, schon_gefragt, kein_kunde, takt, veraergert
+  ✗ MB1 angeboten ⇒ Kern nimmt an – 13: strasse/arm kuendigen: angeboten, Kern sagt „keine_stelle“ | strasse/voll kuendigen: angeboten, Kern sagt „keine_stelle“ | laden/arm kuendigen: angeboten, Kern sagt „keine_stelle“ | laden/voll kuendigen: angeboten, Kern sagt „keine_stelle“ | kiosk/arm kuendigen: angeboten, Kern sagt „keine_stelle“ | kiosk/voll kuendigen: angeboten, Kern sagt „keine_stelle“ | wohnung/arm kuendigen: angeboten, Kern sagt „keine_stelle“ | wohnung/voll kuendigen: angeboten, Kern sagt „keine_stelle“ | halt/arm kuendigen: angeboten, Kern sagt „keine_stelle“ | halt/voll kuendigen: angeboten, Kern sagt „keine_stelle“ | waffen/arm kuendigen: angeboten, Kern sagt „keine_stelle“ | waffen/voll kuendigen: angeboten, Kern sagt „keine_stelle“
+  ✓ MB2 weggelassen ⇒ Kern lehnt ab
+  ✗ MB3 leere Straße nur Machbares – 2: strasse/arm: 3 Angebote, der Kern nimmt 2 an | strasse/voll: 6 Angebote, der Kern nimmt 5 an
+  ✓ MB4 Lage nachgebaut
+  ✓ MB5 Lagen vollständig
+ERGEBNIS: 3 von 5 Prüfungen grün

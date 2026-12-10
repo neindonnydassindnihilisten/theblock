@@ -1,0 +1,340 @@
+Lagen: nur strasse,laden,kiosk,halt,waffen,wohnung
+=== Prüfung nur Machbares (test/k3-machbar.cjs) 2026-12-10T02:50:25.894Z – GEGENPROBE musik
+Daten: dist/der-block-spiel-raster-stadt.html · Lagen 35 · angeboten gemessen 94 · weggelassen gemessen 222 · davon Ausgang 6 · Ausgänge: kein_taxi, lehnt_ab, schon_gefragt, kein_kunde, takt, veraergert
+  ✗ MB1 angeboten ⇒ Kern nimmt an – 6: strasse/arm musik_spielen: angeboten, Kern sagt „keine_gitarre“ | laden/arm musik_spielen: angeboten, Kern sagt „keine_gitarre“ | kiosk/arm musik_spielen: angeboten, Kern sagt „keine_gitarre“ | wohnung/arm musik_spielen: angeboten, Kern sagt „keine_gitarre“ | halt/arm musik_spielen: angeboten, Kern sagt „keine_gitarre“ | waffen/arm musik_spielen: angeboten, Kern sagt „keine_gitarre“
+  ✓ MB2 weggelassen ⇒ Kern lehnt ab
+  ✗ MB3 leere Straße nur Machbares – 1: strasse/arm: 3 Angebote, der Kern nimmt 2 an
+  ✓ MB4 Lage nachgebaut
+  ✓ MB5 Lagen vollständig
+ERGEBNIS: 3 von 5 Prüfungen grün
+
+--- je Lage ---
+strasse/arm: angeboten 3, weggelassen 16
+  ✗ musik_spielen angeboten, Kern: keine_gitarre
+  + rauchen ok
+  + schlagen ok
+  - taxi_winken (kein_platz)
+  - schicht_beenden (keine_schicht)
+  - kuendigen (keine_stelle)
+  - kurier_aufgeben (keine_runde)
+  - musik_aufhoeren (spielt_nicht)
+  - tagelohn_aufgeben (kein_tagelohn)
+  - auftrag_aufgeben (kein_auftrag)
+  - floh_stand_zu (nicht_auf)
+  - auto_klauen (nichts)
+  - ware_nehmen (keine_ware)
+  - schiessen (keine_schusswaffe)
+  - nachladen (keine_schusswaffe)
+  - werfen (keine_wurfwaffe)
+  - waffe_waehlen (nichts_zu_waehlen)
+  - sturmhaube_auf (keine_sturmhaube)
+  - sturmhaube_ab (nicht_auf)
+strasse/voll: angeboten 5, weggelassen 14
+  + musik_spielen ok
+  + rauchen ok
+  + ware_nehmen ok
+  + schiessen ok
+  + waffe_waehlen ok
+  - taxi_winken (kein_platz)
+  - schicht_beenden (keine_schicht)
+  - kuendigen (keine_stelle)
+  - kurier_aufgeben (keine_runde)
+  - musik_aufhoeren (spielt_nicht)
+  - tagelohn_aufgeben (kein_tagelohn)
+  - auftrag_aufgeben (kein_auftrag)
+  - floh_stand_zu (nicht_auf)
+  - auto_klauen (nichts)
+  - schlagen (schusswaffe)
+  - nachladen (voll)
+  - werfen (keine_wurfwaffe)
+  - sturmhaube_auf (keine_sturmhaube)
+  - sturmhaube_ab (nicht_auf)
+laden/arm: angeboten 6, weggelassen 18
+  + ueberfall ok
+  + schutzgeld_fordern ok
+  + stelle_annehmen ok
+  ✗ musik_spielen angeboten, Kern: keine_gitarre
+  + rauchen ok
+  + schlagen ok
+  - taxi_winken (kein_platz)
+  - betrieb_kaufen (kein_geld)
+  - schicht_beenden (keine_schicht)
+  - kuendigen (keine_stelle)
+  - kurier_aufgeben (keine_runde)
+  - musik_aufhoeren (spielt_nicht)
+  - tagelohn (zu_spaet)
+  - tagelohn_aufgeben (kein_tagelohn)
+  - auftrag_aufgeben (kein_auftrag)
+  - floh_stand_zu (nicht_auf)
+  - auto_klauen (nichts)
+  - ware_nehmen (keine_ware)
+  - schiessen (keine_schusswaffe)
+  - nachladen (keine_schusswaffe)
+  - werfen (keine_wurfwaffe)
+  - waffe_waehlen (nichts_zu_waehlen)
+  - sturmhaube_auf (keine_sturmhaube)
+  - sturmhaube_ab (nicht_auf)
+laden/voll: angeboten 8, weggelassen 16
+  + ueberfall ok
+  + schutzgeld_fordern ok
+  + stelle_annehmen ok
+  + musik_spielen ok
+  + rauchen ok
+  + ware_nehmen ok
+  + schiessen ok
+  + waffe_waehlen ok
+  - taxi_winken (kein_platz)
+  - betrieb_kaufen (kein_geld)
+  - schicht_beenden (keine_schicht)
+  - kuendigen (keine_stelle)
+  - kurier_aufgeben (keine_runde)
+  - musik_aufhoeren (spielt_nicht)
+  - tagelohn (zu_spaet)
+  - tagelohn_aufgeben (kein_tagelohn)
+  - auftrag_aufgeben (kein_auftrag)
+  - floh_stand_zu (nicht_auf)
+  - auto_klauen (nichts)
+  - schlagen (schusswaffe)
+  - nachladen (voll)
+  - werfen (keine_wurfwaffe)
+  - sturmhaube_auf (keine_sturmhaube)
+  - sturmhaube_ab (nicht_auf)
+kiosk/arm: angeboten 9, weggelassen 17
+  + taxi_winken Ausgang kein_taxi
+  + ueberfall ok
+  + schutzgeld_fordern ok
+  + stelle_annehmen ok
+  + kurier_annehmen ok
+  ✗ musik_spielen angeboten, Kern: keine_gitarre
+  + kippen_kaufen ok
+  + rauchen ok
+  + schlagen ok
+  - betrieb_kaufen (kein_geld)
+  - schicht_beenden (keine_schicht)
+  - kuendigen (keine_stelle)
+  - kurier_aufgeben (keine_runde)
+  - pfand_abgeben (keine_flaschen)
+  - musik_aufhoeren (spielt_nicht)
+  - tagelohn_aufgeben (kein_tagelohn)
+  - auftrag_aufgeben (kein_auftrag)
+  - floh_stand_zu (nicht_auf)
+  - auto_klauen (nichts)
+  - ware_nehmen (keine_ware)
+  - schiessen (keine_schusswaffe)
+  - nachladen (keine_schusswaffe)
+  - werfen (keine_wurfwaffe)
+  - waffe_waehlen (nichts_zu_waehlen)
+  - sturmhaube_auf (keine_sturmhaube)
+  - sturmhaube_ab (nicht_auf)
+kiosk/voll: angeboten 12, weggelassen 14
+  + taxi_winken Ausgang kein_taxi
+  + ueberfall ok
+  + schutzgeld_fordern ok
+  + stelle_annehmen ok
+  + kurier_annehmen ok
+  + pfand_abgeben ok
+  + musik_spielen ok
+  + kippen_kaufen ok
+  + rauchen ok
+  + ware_nehmen ok
+  + schiessen ok
+  + waffe_waehlen ok
+  - betrieb_kaufen (kein_geld)
+  - schicht_beenden (keine_schicht)
+  - kuendigen (keine_stelle)
+  - kurier_aufgeben (keine_runde)
+  - musik_aufhoeren (spielt_nicht)
+  - tagelohn_aufgeben (kein_tagelohn)
+  - auftrag_aufgeben (kein_auftrag)
+  - floh_stand_zu (nicht_auf)
+  - auto_klauen (nichts)
+  - schlagen (schusswaffe)
+  - nachladen (voll)
+  - werfen (keine_wurfwaffe)
+  - sturmhaube_auf (keine_sturmhaube)
+  - sturmhaube_ab (nicht_auf)
+wohnung/arm: angeboten 4, weggelassen 21
+  + taxi_winken Ausgang kein_taxi
+  ✗ musik_spielen angeboten, Kern: keine_gitarre
+  + rauchen ok
+  + schlagen ok
+  - schicht_beenden (keine_schicht)
+  - kuendigen (keine_stelle)
+  - kurier_aufgeben (keine_runde)
+  - musik_aufhoeren (spielt_nicht)
+  - tagelohn_aufgeben (kein_tagelohn)
+  - wohnung_kaufen (kein_geld)
+  - wohnung_verkaufen (nicht_deine)
+  - fach_einlegen (nicht_deine)
+  - fach_heraus (nicht_deine)
+  - labor_einrichten (nicht_deine)
+  - labor_abholen (kein_labor)
+  - auftrag_aufgeben (kein_auftrag)
+  - floh_stand_zu (nicht_auf)
+  - auto_klauen (nichts)
+  - ware_nehmen (keine_ware)
+  - schiessen (keine_schusswaffe)
+  - nachladen (keine_schusswaffe)
+  - werfen (keine_wurfwaffe)
+  - waffe_waehlen (nichts_zu_waehlen)
+  - sturmhaube_auf (keine_sturmhaube)
+  - sturmhaube_ab (nicht_auf)
+wohnung/voll: angeboten 6, weggelassen 19
+  + taxi_winken Ausgang kein_taxi
+  + musik_spielen ok
+  + rauchen ok
+  + ware_nehmen ok
+  + schiessen ok
+  + waffe_waehlen ok
+  - schicht_beenden (keine_schicht)
+  - kuendigen (keine_stelle)
+  - kurier_aufgeben (keine_runde)
+  - musik_aufhoeren (spielt_nicht)
+  - tagelohn_aufgeben (kein_tagelohn)
+  - wohnung_kaufen (kein_geld)
+  - wohnung_verkaufen (nicht_deine)
+  - fach_einlegen (nicht_deine)
+  - fach_heraus (nicht_deine)
+  - labor_einrichten (nicht_deine)
+  - labor_abholen (kein_labor)
+  - auftrag_aufgeben (kein_auftrag)
+  - floh_stand_zu (nicht_auf)
+  - auto_klauen (nichts)
+  - schlagen (schusswaffe)
+  - nachladen (voll)
+  - werfen (keine_wurfwaffe)
+  - sturmhaube_auf (keine_sturmhaube)
+  - sturmhaube_ab (nicht_auf)
+halt/arm: angeboten 6, weggelassen 18
+  + taxi_winken Ausgang kein_taxi
+  + bus_schein ok
+  + stelle_annehmen ok
+  ✗ musik_spielen angeboten, Kern: keine_gitarre
+  + rauchen ok
+  + schlagen ok
+  - bus_einsteigen (kein_bus)
+  - bus_schwarz (kein_bus)
+  - schicht_beenden (keine_schicht)
+  - kuendigen (keine_stelle)
+  - kurier_aufgeben (keine_runde)
+  - musik_aufhoeren (spielt_nicht)
+  - tagelohn (zu_spaet)
+  - tagelohn_aufgeben (kein_tagelohn)
+  - auftrag_aufgeben (kein_auftrag)
+  - floh_stand_zu (nicht_auf)
+  - auto_klauen (nichts)
+  - ware_nehmen (keine_ware)
+  - schiessen (keine_schusswaffe)
+  - nachladen (keine_schusswaffe)
+  - werfen (keine_wurfwaffe)
+  - waffe_waehlen (nichts_zu_waehlen)
+  - sturmhaube_auf (keine_sturmhaube)
+  - sturmhaube_ab (nicht_auf)
+halt/voll: angeboten 8, weggelassen 16
+  + taxi_winken Ausgang kein_taxi
+  + bus_schein ok
+  + stelle_annehmen ok
+  + musik_spielen ok
+  + rauchen ok
+  + ware_nehmen ok
+  + schiessen ok
+  + waffe_waehlen ok
+  - bus_einsteigen (kein_bus)
+  - bus_schwarz (kein_bus)
+  - schicht_beenden (keine_schicht)
+  - kuendigen (keine_stelle)
+  - kurier_aufgeben (keine_runde)
+  - musik_aufhoeren (spielt_nicht)
+  - tagelohn (zu_spaet)
+  - tagelohn_aufgeben (kein_tagelohn)
+  - auftrag_aufgeben (kein_auftrag)
+  - floh_stand_zu (nicht_auf)
+  - auto_klauen (nichts)
+  - schlagen (schusswaffe)
+  - nachladen (voll)
+  - werfen (keine_wurfwaffe)
+  - sturmhaube_auf (keine_sturmhaube)
+  - sturmhaube_ab (nicht_auf)
+waffen/arm: angeboten 9, weggelassen 19
+  + ueberfall ok
+  + schutzgeld_fordern ok
+  + stelle_annehmen ok
+  ✗ musik_spielen angeboten, Kern: keine_gitarre
+  + hehler_kaufen ok
+  + rauchen ok
+  + schlagen ok
+  + wurf_kaufen ok
+  + ausruestung ok
+  - taxi_winken (kein_platz)
+  - betrieb_kaufen (kein_geld)
+  - schicht_beenden (keine_schicht)
+  - kuendigen (keine_stelle)
+  - kurier_aufgeben (keine_runde)
+  - musik_aufhoeren (spielt_nicht)
+  - tagelohn_aufgeben (kein_tagelohn)
+  - auftrag_aufgeben (kein_auftrag)
+  - floh_stand_zu (nicht_auf)
+  - auto_klauen (nichts)
+  - ware_nehmen (keine_ware)
+  - schiessen (keine_schusswaffe)
+  - nachladen (keine_schusswaffe)
+  - werfen (keine_wurfwaffe)
+  - waffe_waehlen (nichts_zu_waehlen)
+  - waffe_kaufen (kein_geld)
+  - munition_kaufen (nichts)
+  - sturmhaube_auf (keine_sturmhaube)
+  - sturmhaube_ab (nicht_auf)
+waffen/voll: angeboten 13, weggelassen 15
+  + ueberfall ok
+  + schutzgeld_fordern ok
+  + stelle_annehmen ok
+  + musik_spielen ok
+  + hehler_kaufen ok
+  + rauchen ok
+  + ware_nehmen ok
+  + schiessen ok
+  + waffe_waehlen ok
+  + waffe_kaufen ok
+  + munition_kaufen ok
+  + wurf_kaufen ok
+  + ausruestung ok
+  - taxi_winken (kein_platz)
+  - betrieb_kaufen (kein_geld)
+  - schicht_beenden (keine_schicht)
+  - kuendigen (keine_stelle)
+  - kurier_aufgeben (keine_runde)
+  - musik_aufhoeren (spielt_nicht)
+  - tagelohn_aufgeben (kein_tagelohn)
+  - auftrag_aufgeben (kein_auftrag)
+  - floh_stand_zu (nicht_auf)
+  - auto_klauen (nichts)
+  - schlagen (schusswaffe)
+  - nachladen (voll)
+  - werfen (keine_wurfwaffe)
+  - sturmhaube_auf (keine_sturmhaube)
+  - sturmhaube_ab (nicht_auf)
+laden/voll/nachts: angeboten 5, weggelassen 19
+  + musik_spielen ok
+  + rauchen ok
+  + ware_nehmen ok
+  + schiessen ok
+  + waffe_waehlen ok
+  - taxi_winken (kein_platz)
+  - ueberfall (zu)
+  - schutzgeld_fordern (zu)
+  - betrieb_kaufen (kein_geld)
+  - stelle_annehmen (zu)
+  - schicht_beenden (keine_schicht)
+  - kuendigen (keine_stelle)
+  - kurier_aufgeben (keine_runde)
+  - musik_aufhoeren (spielt_nicht)
+  - tagelohn (zu)
+  - tagelohn_aufgeben (kein_tagelohn)
+  - auftrag_aufgeben (kein_auftrag)
+  - floh_stand_zu (nicht_auf)
+  - auto_klauen (nichts)
+  - schlagen (schusswaffe)
+  - nachladen (voll)
+  - werfen (keine_wurfwaffe)
+  - sturmhaube_auf (keine_sturmhaube)
+  - sturmhaube_ab (nicht_auf)

@@ -55,7 +55,7 @@
     ueberfall: (T, z) => nein(offenBe(T, z), T.Be.lauf ? 'laeuft' : null),
     schutzgeld_fordern: (T, z) => nein(T.Be.S.get(z).schutz ? 'nicht_moeglich' : null, offenBe(T, z)),
     schutzgeld_abholen: (T, z) => { const s = T.Be.S.get(z); return nein(s && s.schutz ? null : 'nicht_moeglich', offenBe(T, z), s && s.schutz && Math.min(s.schutz.offen_pf, topf(T, s.L.kasse)) > 0 ? null : 'leer'); },
-    betrieb_kaufen: (T, z) => (bar(T) + konto(T) >= T.Be.preis(z) ? null : 'kein_geld'),
+    betrieb_kaufen: (T, z) => nein(offenBe(T, z) === 'nicht_moeglich' ? 'nicht_moeglich' : null, bar(T) + konto(T) >= T.Be.preis(z) ? null : 'kein_geld'),
     einnahmen_abholen: (T, z) => (T.G.stand('fach:' + z) && T.Be.fach_pf(z) + (T.Be.S.get(z).eigen ? 0 : T.Be.wfach_pf(z)) > 0 ? null : 'leer'),
     waschen: (T, z, a) => (schwarz(T) >= (a > 0 ? a : 1) ? null : 'kein_schwarz'),
     // ---------- Leute ----------
@@ -91,7 +91,10 @@
     auftrag_aufgeben: T => (T.Tf.auftrag ? null : 'kein_auftrag'),
     rennen_starten: T => { const N = T.RN, h = N.welt.uhr.stunde, w = N.spieler_auto(); return nein(N.phase ? 'laeuft' : null, N.aktiv() ? null : 'tag', h >= N.R.start_bis && h < N.R.nacht_bis ? 'zu_spaet' : null, w ? null : 'zu_fuss',
       N.frei(), w && Math.abs(N.wo().v) >= N.R.steht_v ? 'faehrt' : null, N.P && N.P.fahndung && N.P.fahndung.stufe > 0 ? 'fahndung' : null, w && (w.kaputt || (w.zustand !== undefined && w.zustand <= 0)) ? 'kaputt' : null, reicht(T, N.R.einsatz * 100)); },
-    wuehlen: (T, z) => { const F = T.Fd; return nein(F.drin() ? 'drinnen' : null, F._nahe().some(d => !F._leer(d)) ? null : 'leer'); },
+    // ohne dinge()/_nahe() (die führen den Tag und den Sperrmüll nach – zweiter Prüfer M1b, Befund 8): gelesen am Stand der Liste; abgelaufene „leer“ zählen nicht
+    wuehlen: (T, z) => { const F = T.Fd, p = T.W.spieler, t = F.jetzt(); if (F.drin()) return 'drinnen';
+      const L = F.tonnen.concat(F.container, F.sperr || []).filter(d => Math.hypot(d.x - p.x, d.y - p.y) <= F.R.wuehl_m);
+      return L.some(d => { const S = F.offen.get(d.id); return !S || (d.id[0] !== 'S' && t >= S.seit + F.R.leer_s) || S.rest.length || S.pf; }) ? null : 'leer'; },
     fund_verkaufen: (T, z) => nein(T.Fd.tasche.length ? null : 'nichts_zu_verkaufen', zuL(T.Fd, z)),
     floh_kaufen: (T, z, i) => flohHandel(T, z, i, v => v.preis_pf),
     floh_feilschen: (T, z, a) => flohHandel(T, z, a && a.i, v => (a && a.pf) || 1),
@@ -111,7 +114,7 @@
     speichern: T => ok(T.Sp.kann()),
     kippen_kaufen: (T, z) => { const S = T.Su, L = laden(S, z); return nein(S.auto() ? 'im_auto' : null, S.drin() ? 'drinnen' : null, S.b && S.b.S.get(z) && S.b.S.get(z).eigen ? 'eigener_laden' : null, zuL(S, z), S.kippen + S.R.stueck > S.R.max ? 'voll' : null, kippenDa(T, S, L)); },
     rauchen: T => { const S = T.Su, t = S.jetzt(); return nein(S.gewahrsam() ? 'gewahrsam' : null, S.unterwegs() ? 'unterwegs' : null, S.kippen < 1 ? 'keine_kippe' : null, S.letzte !== null && t >= S.letzte && t < S.letzte + S.R.kippe_s ? 'raucht_schon' : null); },
-    ware_nehmen: (T, z, s) => nein(T.Ra.auto() ? 'am_steuer' : null, (s ? [s] : Object.keys(T.Wa.R.sorten)).some(x => T.Wa.tasche[x] > 0) ? null : 'keine_ware'),
+    ware_nehmen: (T, z, s) => nein(T.Ra.gewahrsam() ? 'gewahrsam' : null, T.Ra.auto() ? 'am_steuer' : null, (s ? [s] : Object.keys(T.Wa.R.sorten)).some(x => T.Wa.tasche[x] > 0) ? null : 'keine_ware'),
     // ---------- Körper, Kampf ----------
     essen: T => { const L = T.L, I = L.naechster(L.D.essen); return nein(lebenSperre(T), L.leben >= L.R.leben_max ? 'gesund' : null, L.jetzt() < L.satt_bis ? 'satt' : null, I ? reicht(T, Math.round(I.preis * 100)) : 'kein_offener_laden'); },
     krankenhaus: T => nein(lebenSperre(T), T.L.leben >= T.L.R.leben_max ? 'gesund' : null, reicht(T, Math.round(T.L.R.behandlung * 100))),
@@ -134,8 +137,12 @@
       return H && H.id === z && I.offen(H) && !(x === 'tasche' && I.tasche) && bar(T) >= I.preis(H, x) && !I.passt(Math.round(I.DI[x].kg * 1000), x === 'tasche' ? 0 : 1, I.DI[x].gross ? 1 : 0); }) ? null : 'nichts'); },
     sturmhaube_auf: T => nein(T.I.darf(), T.I.hat('sturmhaube') ? null : 'keine_sturmhaube', T.I.auf ? 'hat_schon' : null),
     sturmhaube_ab: T => (T.I.auf ? null : 'nicht_auf'),
-    ablegen: T => (T.I.getragen.length || T.I.tasche ? null : 'nichts_dabei'),
-    holen: T => { const A = T.I.ablage_hier(); return A && (T.I.lagerung.get(A.id) || []).length ? null : 'nichts_da'; },
+    // Ablage wie inventar.js lege_ab/hole (zweiter Prüfer M1b, Befund 2): darf, Lager voll, Platz, Tasche; je Ding (arg) oder irgendeins
+    ablegen: (T, z, d) => { const I = T.I, A = I.ablage_hier(); return nein(I.darf_ablage(), A ? null : 'keine_ablage', A && (I.lagerung.get(A.id) || []).length >= I.R.ablage_max ? 'voll' : null,
+      (d ? [d] : [...I.getragen.map(x => x.d), ...(I.tasche ? ['tasche'] : [])]).some(x => x === 'tasche' ? I.tasche && !(I.belegt() > I.R.plaetze || I.gross() > I.R.haende) && !I.getragen.some(y => I.gross_beute(y)) : I.getragen.some(y => y.d === x)) ? null : 'nichts_dabei'); },
+    holen: (T, z, d) => { const I = T.I, A = I.ablage_hier(); if (!A) return 'keine_ablage'; const L = I.lagerung.get(A.id) || [];
+      return nein(I.darf_ablage(), (d ? L.filter(x => x.d === d) : L).some(x => x.d === 'beute' ? true /* beute_dazu legt zur Probe dazu – nicht gerufen, der Kern entscheidet */
+        : x.d === 'tasche' ? !I.tasche : !I.passt(Math.round((I.DI[x.d] ? I.DI[x.d].kg : 0) * 1000), 1, I.DI[x.d] && I.DI[x.d].gross ? 1 : 0)) ? null : 'nichts_da'); },
   };
   // Einsteigen in Bus oder Bahn: nur wenn er am Halt steht (der Kern sucht ihn mit bus_am), und mit Schein oder Geld beim Fahrer
   function einsteigen(T, MF, O, schwarz) {
@@ -143,14 +150,18 @@
     const s = T.W.spieler, h = O.halt_bei(s.x, s.y, MF.R.ein_m); if (!h) return 'kein_halt'; if (!MF.bus_am(h)) return 'kein_bus';
     return schwarz || O.scheine > 0 ? null : reicht(T, O.R.preis_pf);
   }
-  function offenBe(T, z) { const s = T.Be.S.get(z), j = T.Be._jetzt(); return T.Be.w.offen(s.L, j.tag, j.mi) ? null : 'zu'; }
+  // wie betriebe.js: Handel, offen geführt, nicht der eigene (zweiter Prüfer M1b, Befund 1), und Öffnungszeit
+  function offenBe(T, z) { const s = T.Be.S.get(z), j = T.Be._jetzt(); if (!s || !s.handel || s.stand !== 'offen' || s.eigen) return 'nicht_moeglich'; return T.Be.w.offen(s.L, j.tag, j.mi) ? null : 'zu'; }
   // Kauf mit Bargeld (schwarz, wenn erlaubt) und Konto – wie immobilien._kauf
   function kaufgeld(T, I, P) { const B = T.G.stand('sp:bar'), W = I.R.schwarz_kauf ? (B ? B.w : 0) : 0; return W + (B ? B.s : 0) + konto(T) >= P ? null : 'kein_geld'; }
   function kippenDa(T, S, L) { if (!L || !L.ware) return 'keine_kippen_hier'; const i = L.ware.findIndex(x => x.n === S.R.ware); if (i < 0) return 'keine_kippen_hier';
     if (L.ware[i].bestand <= 0) return 'leer'; return reicht(T, S.w.preis(L, i)); }
+  // ohne _heute()/_haendler() (die legen Zwischenspeicher an, die im Spielstand stehen – zweiter Prüfer M1b, Befund 8): dieselben reinen Funktionen des Moduls
+  function flohHeute(F, FM, tag) { return F.heute_tag === tag ? F.heute_set : new Set(FM.heute(F.saat, tag, F.R, F.plaetze.length)); }
+  function flohHaendler(F, FM, p, tag) { const h = F.H_tag === tag && F.H ? F.H.get(p.id) : null; return h || { waren: F.FUm ? FM.angebot(F.saat, tag, p.nr, F.FUm, F.R).map(s => Object.assign(s, { weg: false })) : [], abgelehnt: 0 }; }
   function flohHandel(T, z, i, preis) { const F = T.Fm, FM = flohMarkt(), Mk = FM && FM.markt(F.jetzt(), F.R), p = F.platz.get(z); if (!p) return 'nicht_moeglich';
-    const g = F._sperre(); if (g) return g; if (!Mk || !Mk.auf || !F._heute(Mk.tag).has(p.nr)) return 'zu';
-    const h = F._haendler(p, Mk.tag); if (h.abgelehnt >= F.R.geduld) return 'veraergert';
+    const g = F._sperre(); if (g) return g; if (!Mk || !Mk.auf || !flohHeute(F, FM, Mk.tag).has(p.nr)) return 'zu';
+    const h = flohHaendler(F, FM, p, Mk.tag); if (h.abgelehnt >= F.R.geduld) return 'veraergert';
     const W = h.waren.map((v, k) => Object.assign({ k }, v)).filter(v => !v.weg && (i == null || v.k === i)); return W.some(v => bar(T) >= preis(v)) ? null : (W.length ? 'kein_geld' : 'weg'); }
 
   // Antwort für eine Handlung; ohne Eintrag gilt sie als machbar, sobald Ort und Lage stimmen (aktionen.js ziele) – das sind die Handlungen ohne Zustandsbedingung

@@ -46,7 +46,8 @@
   const sorten = () => keys(T.Wa && T.Wa.R && T.Wa.R.sorten);
   // Gebote in Schritten des Kerns (flohmarkt.js R.schritt_pf, wie gebot() der Probe; zweiter Prüfer Befund 1)
   const gebot = x => { const q = (T.Fm && T.Fm.R && T.Fm.R.schritt_pf) || 50; if (GEGEN === 'feilschen') return Math.round(x); return Math.max(q, Math.round(x / q) * q); };
-  const ziel = h => { const x = A.je.get(h), Z = x ? A.ziele(x) : []; return Z.length ? Z[0].id : null; };
+  let zielFest = null;   // MH-M M1b-10 (zweiter Prüfer, Befund 4): Auswahl am Ort, den alle() gewählt hat (erster machbarer), nicht immer am nächsten
+  const ziel = h => { if (zielFest && zielFest.h === h) return zielFest.z; const x = A.je.get(h), Z = x ? A.ziele(x) : []; return Z.length ? Z[0].id : null; };
   const VAR = {
     taxi_ziel: () => (T.TX ? T.TX.ziele().map(z => ({ t: '[' + z.name + ']', arg: z.id })) : []),
     bus_vorspulen: () => (T.MB ? T.MB.ziele().map(z => ({ t: 'bis ' + z, arg: z })) : []),
@@ -126,19 +127,19 @@
       return [{ t: 'Betrag wählen …', arg: g.start, betrag: { h, ziel: z, grenzen: gz } }]; };
   }
   // MH-M U1b Ende
-  const varianten = h => { const f = VAR[h]; if (!f) return null; let V = []; try { V = f() || []; } catch (e) { V = []; }
+  const varianten = (h, zf) => { const f = VAR[h]; if (!f) return null; let V = []; zielFest = zf === undefined ? null : { h, z: zf }; try { V = f() || []; } catch (e) { V = []; }
     if (GEGEN === 'variante') V = V.map(v => ({ t: v.t, arg: '?' + JSON.stringify(v.arg) }));
     // MH-M M1b-10 (Auftrag 2026-12-10-0319-m1b, Wunsch 10.12., 01:52): nur Auswahlen, die jetzt gehen – Betragszeile nur, wenn ein Betrag möglich ist (sonst „nichts möglich“ weg)
-    if (GEGEN !== 'machbar') { const x = A.je.get(h), Z = x ? A.ziele(x) : [], z = Z.length ? Z[0].id : null;
+    if (GEGEN !== 'machbar') { const x = A.je.get(h), Z = x ? A.ziele(x) : [], z = zf !== undefined ? zf : Z.length ? Z[0].id : null;
       V = V.filter(v => (v.betrag ? !v.betrag.grenzen().leer : !A.warum_nicht(h, z, v.arg))); }
-    return V; };
+    zielFest = null; return V; };
 
   // ---------- Angebote ----------
   function alle() {
     const r = [];
     for (const x of A.handlungen) { if (!x.tue) continue; let Z = A.ziele(x); if (!Z.length) continue;
       // MH-M M1b-10: nur, was jetzt geht – Ziel, an dem der Zustand passt (machbar.js über A.warum_nicht), und bei Auswahl mindestens eine, die geht
-      if (GEGEN !== 'machbar') { const z = Z.find(q => !A.warum_nicht(x.id, q.id)); if (!z) continue; Z = [z]; const V = varianten(x.id); if (V && !V.length) continue; }
+      if (GEGEN !== 'machbar') { const z = Z.find(q => !A.warum_nicht(x.id, q.id)); if (!z) continue; Z = [z]; const V = varianten(x.id, z.id); if (V && !V.length) continue; }
       r.push({ h: x.id, text: x.text, ziel: x.wo === 'person' ? Z[0].id.nr : Z[0].id, d: Z[0].d, rang: rang(x), wo: x.wo }); }
     r.sort((p, q) => p.rang - q.rang || p.d - q.d || (p.h < q.h ? -1 : 1)); return r;
   }
@@ -170,7 +171,7 @@
     if (GEGEN === 'menue') return null;
     const E = [];
     for (const q of alle()) {
-      const V = varianten(q.h), g = gruppe(q), z = q.wo === 'person' ? null : q.ziel;   // am Ort, den das Menü zeigt (F82); Person: die nächste (Kern)
+      const V = varianten(q.h, q.wo === 'person' ? undefined : q.ziel), g = gruppe(q), z = q.wo === 'person' ? null : q.ziel;   // am Ort, den das Menü zeigt (F82); Person: die nächste (Kern)
       if (V) { for (const v of V) { if (v.betrag) { E.push({ t: q.text + ' – ' + v.t, gruppe: g, ziel: z, wo: q.wo, betrag: { titel: q.text, grenzen: v.betrag.grenzen, tue: pf => tue(q.h, { t: dm(pf), arg: pf }, z) } }); continue; }   /* MH-M U1b: Betragszeile im Menü L */
         E.push({ t: q.text + ' – ' + v.t, tue: () => { tue(q.h, v, z); }, gruppe: g, ziel: z, wo: q.wo }); } }
       else E.push({ t: q.text, tue: () => { tue(q.h, null, z); }, gruppe: g, ziel: z, wo: q.wo });

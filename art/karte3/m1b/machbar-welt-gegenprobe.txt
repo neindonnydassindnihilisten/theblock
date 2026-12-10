@@ -1,0 +1,18 @@
+Datei /tmp/bau-m1b/haupt2.html sha1 1aa733d0367d · Gegenprobe ?aktionenGegenprobe=machbar
+MW0 {"akt":true,"mb":true,"wn":true}
+Test: Aktion – nur Machbares: angeboten betrieb_kaufen,kippen_kaufen,kurier_annehmen,pfand_abgeben,schutzgeld_fordern,stelle_annehmen,ueberfall,auftrag_aufgeben,auto_klauen,floh_stand_zu,kuendigen,kurier_aufgeben,musik_aufhoeren,musik_spielen,nachladen,rauchen,schicht_beenden,schiessen,schlagen,sturmhaube_ab,sturmhaube_auf,tagelohn_aufgeben,taxi_winken,waffe_waehlen,ware_nehmen,werfen · weggelassen 
+Test: Aktion – nur Machbares: Menü L 48 Einträge
+Test: Aktion – nur Machbares: ausgeführt betrieb_kaufen=kein_geld, kippen_kaufen=ok, kurier_annehmen=ok, pfand_abgeben=keine_flaschen, schutzgeld_fordern=ok, schutzgeld_abholen=ok, stelle_annehmen=ok, schicht_beginnen=ok, ueberfall=ok, auftrag_aufgeben=kein_auftrag
+Test: Aktion – Geldautomat: angeboten stelle_annehmen,auftrag_aufgeben,auto_klauen,floh_stand_zu,kuendigen,kurier_aufgeben,musik_aufhoeren,musik_spielen,nachladen,rauchen,schicht_beenden,schiessen,schlagen,sturmhaube_ab,sturmhaube_auf,tagelohn_aufgeben,taxi_winken,waffe_waehlen,ware_nehmen,werfen · weggelassen 
+Test: Aktion – Geldautomat: Menü L 42 Einträge
+Test: Aktion – Geldautomat: ausgeführt stelle_annehmen=hat_stelle, auftrag_aufgeben=kein_auftrag, auto_klauen=nichts, floh_stand_zu=nicht_auf, kuendigen=ok, kurier_aufgeben=keine_runde, musik_aufhoeren=spielt_nicht, musik_spielen=keine_gitarre, nachladen=keine_schusswaffe, rauchen=ok
+Test: Fahren – Gerade: angeboten auftrag_aufgeben,auto_klauen,floh_stand_zu,kuendigen,kurier_aufgeben,musik_aufhoeren,musik_spielen,nachladen,rauchen,schicht_beenden,schiessen,schlagen,sturmhaube_ab,sturmhaube_auf,tagelohn_aufgeben,taxi_winken,waffe_waehlen,ware_nehmen,werfen · weggelassen 
+Test: Fahren – Gerade: Menü L 41 Einträge
+Test: Fahren – Gerade: ausgeführt auftrag_aufgeben=kein_auftrag, auto_klauen=nichts, floh_stand_zu=nicht_auf, kuendigen=keine_stelle, kurier_aufgeben=keine_runde, musik_aufhoeren=spielt_nicht, musik_spielen=keine_gitarre, nachladen=keine_schusswaffe, rauchen=raucht_schon, schicht_beenden=keine_schicht
+MW0 ok
+MW1 ROT  Test: Aktion – nur Machbares betrieb_kaufen: angeboten, Kern sagt „kein_geld“ | Test: Aktion – nur Machbares pfand_abgeben: angeboten, Kern sagt „keine_flaschen“ | Test: Aktion – nur Machbares auftrag_aufgeben: angeboten, Kern sagt „kein_auftrag“ | Test: Aktion – Geldautomat stelle_annehmen: angeboten, Kern sagt „hat_stelle“ | Test: Aktion – Geldautomat auftrag_aufgeben: angeboten, Kern sagt „kein_auftrag“ | Test: Aktion – Geldautomat auto_klauen: angeboten, Kern sagt „nichts“
+MW2 ok
+MW3 ok
+Seite ok
+ROT: 1
+Gegenprobe (MW1 muss rot sein): ok, rot
