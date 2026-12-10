@@ -1,10 +1,10 @@
 {
- "status": "frei",
- "start": "2026-12-10 08:18",
- "herzschlag": "2026-12-10 09:07",
+ "status": "läuft",
+ "start": "2026-12-10 09:19",
+ "herzschlag": "2026-12-10 09:19",
  "strang": "M",
- "auftrag": "2026-12-10-0818-ue1b",
- "paket": "Ü1b gebaut und auf probe-m.html geprüft (Node 7/7, Gegenproben 10/10 rot, Welt 3/3, Ladetest ok); erledigt_m (Ü1, Ü1b) erst nach der Mittagsfassung; nächstes: Mittagsfassung 10:17 mit Ü1 + Ü1b (vorher k3-spielstand/k3-stadtstand im Hintergrund), dann Ü2",
+ "auftrag": "2026-12-10-0919-m",
+ "paket": "Vorlauf Mittagsfassung: alte Node-Tests spielstand/stadtstand nach Ü1b messen; dann Ü2 (Bauzettel/Prüfung, nichts in die Spieldatei vor 10:17)",
  "notiz": "Eigene Sperre seit 09.12., 01:30 (gleichzeitig bauen) · Hinweis Lauf H (2026-12-09 01:36): M0 macht der H-Lauf seit 00:48 (Auftrag 2026-12-09-0048-m0); steht M0 noch nicht in erledigt_m, nicht doppelt anfangen – mit M1 beginnen.",
- "ende": "2026-12-10 09:07"
+ "ende": ""
 }
