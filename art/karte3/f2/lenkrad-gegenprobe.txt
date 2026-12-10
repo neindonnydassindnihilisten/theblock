@@ -1,0 +1,11 @@
+LW1 zu Fuß: {"da":true,"bild":"hand_baseball","sicht":2,"auto":false,"wo":[678,1244]}
+LW2 im Auto je Bild: [{"bild":1,"cockpitLenkrad":1,"cockpitAufrufe":1,"hand":"hand_lenkrad","armaturen":false,"summe":2,"auto":true,"sicht":2,"wo":[678,1247]},{"bild":2,"cockpitLenkrad":1,"cockpitAufrufe":1,"hand":"hand_lenkrad","armaturen":false,"summe":2,"auto":true,"sicht":2,"wo":[678,1247]},{"bild":3,"cockpitLenkrad":1,"cockpitAufrufe":1,"hand":"hand_lenkrad","armaturen":false,"summe":2,"auto":true,"sicht":2,"wo":[678,1247]},{"bild":4,"cockpitLenkrad":1,"cockpitAufrufe":1,"hand":"hand_lenkrad","armaturen":false,"summe":2,"auto":true,"sicht":2,"wo":[678,1247]},{"bild":5,"cockpitLenkrad":1,"cockpitAufrufe":1,"hand":"hand_lenkrad","armaturen":false,"summe":2,"auto":true,"sicht":2,"wo":[678,1247]}]
+LW3 ausgestiegen: {"da":true,"bild":"hand_baseball","sicht":2,"auto":false,"wo":[679,1248]}
+LW1 ok
+LW2 ROT  Bild 1: 2 Lenkräder (Cockpit 1, Hand hand_lenkrad, Armaturen false) statt 1 | Bild 2: 2 Lenkräder (Cockpit 1, Hand hand_lenkrad, Armaturen false) statt 1 | Bild 3: 2 Lenkräder (Cockpit 1, Hand hand_lenkrad, Armaturen false) statt 1 | Bild 4: 2 Lenkräder (Cockpit 1, Hand hand_lenkrad, Armaturen false) statt 1 | Bild 5: 2 Lenkräder (Cockpit 1, Hand hand_lenkrad, Armaturen false) statt 1
+LW3 ok
+Seite ok
+ROT: 1
+Gegenprobe (LW2 muss rot sein): ok, rot
+rc 0
+Datei: Gegenprobe F2_GEGENPROBE=1

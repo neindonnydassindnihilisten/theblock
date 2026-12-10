@@ -2331,6 +2331,16 @@ if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1' and D.get('k
     _k0 = next((i for i, o in enumerate(D['orte']) if o['n'].startswith('Test: Growhaus – ') or o['n'].startswith('Test: Kesselhaus – ')), 1)
     for _i, _o in enumerate(_bn): D['orte'].insert(_k0 + _i, _o)
 # MH-M K3b Ende
+# MH-M F2 Anfang (Strang M, Auftrag 2026-12-10-0218-f2, Bauzettel docs/plan/bauzettel-lenkrad-mh.md): Sprungpunkt zum Fix „Lenkrad doppelt“ – derselbe Wagen wie „Test: Fahren – Gerade“
+if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
+    _g = next((o for o in D['orte'] if o['n'] == 'Test: Fahren – Gerade'), None)
+    if _g and _g.get('auto'):
+        _o = dict(n='Test: Fahren – Ich-Sicht (ein Lenkrad)', x=_g['x'], z=_g['z'], blick=_g['blick'], auto=list(_g['auto']), fest=1, neu=1, k='Neu zum Testen',
+                  soll='Fehler F2 behoben (10.12.): F einsteigen, V bis zur Ich-Sicht – nur das Lenkrad des Armaturenbretts mit den gezeichneten Händen, kein zweites Lenkrad darüber. Aussteigen: die Hand je Waffe ist wieder da.',
+                  fehlt='–')
+        _k0 = next((i for i, o in enumerate(D['orte']) if o['n'].startswith('Test: Bauen – ')), 1)
+        D['orte'].insert(_k0, _o)
+# MH-M F2 Ende
 # MH-M Abend Anfang (Strang M, Auftrag 2026-12-09-1718-abend, strang-lauf.md Punkt 10: „Neu zum Testen“ zeigt nur die neuen Stellen der Stränge M/H und des Lichts):
 # die Sprungpunkte der Spielfassung vom 03.12. („Test: Spiel – …“) rücken in eine eigene Gruppe. Nur mit SPIEL=1 und MH_M=1; Lage, Reihenfolge und Inhalt bleiben gleich.
 if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
