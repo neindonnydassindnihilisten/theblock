@@ -44945,31 +44945,117 @@
    "id": "2026-12-10-1357-systeme-raus",
    "zeit": "2026-12-10 13:55",
    "eingetragen": "2026-12-10 13:59",
-   "wortlaut": "Projektinhaber (Projekt-Chat, 10.12., 13:55): „Ich würde vielleicht sogar alle Systeme aus der map rausnehmen und schauen, dass wir heute den Tag nutzen um von vorne alles nochmal sorgfältig durchzugehen und frisch aufzubauen.“ Dazu (13:57): „Aber bitte sorgfältig alles raus!“",
+   "wortlaut": "Projektinhaber (Projekt-Chat, 10.12., 13:55): „Ich würde vielleicht sogar alle Systeme aus der map rausnehmen und schauen, dass wir heute den Tag nutzen um von vorne alles nochmal sorgfältig durchzugehen und frisch aufzubauen.“ Dazu (13:57): „Aber bitte sorgfältig alles raus!“ Dazu (14:02): „Und mit raus, meine ich wirklich die gesamtem Systeme und mechaniken raus, nicht einfach nur \"autos abschalten\" oder so“; Innenräume raus (14:02): „Ja“; (14:19): „Das wichtigste jetzt ist der richtige neuanfang mit dem aktuellsten Stand der map, sodass man alles \"clean\" und frisch von grundauf gestalten kann“; Autos (14:22): „Ganz raus, Stadt leer.“",
    "anforderungen": [
     {
      "nr": 1,
      "text": "Liste: was ist Karte und Stadt (bleibt), was ist Spielsystem (kommt raus), was ist unklar – in einfachen Worten, vor jeder Änderung, Okay abwarten. Fahrzeuge und Fahren entscheidet der Projektinhaber.",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/grundfassung.md",
+       "enthaelt": [
+        "## 2. Was bleibt",
+        "## 3. Was entfernt wurde",
+        "Innenräume"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
      "text": "Nach dem Okay: alle Systeme vollständig entfernen, ohne tote Reste, Schalter oder halbe Aufrufe; auf neuem Zweig, alter Stand bleibt erhalten.",
-     "status": "offen"
+     "status": "erfüllt",
+     "beleg": "tools/grund/ (grund_bau.py, grund_welt.py, grund_motor.html, himmel.js, licht_schicht.js); liest keine Systemdatei; Liste docs/plan/grundfassung.md Abschnitt 3",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/grund/pruef_reste.py dist/der-block-grundfassung.html",
+       "erwartet": [
+        "Gesamt: 0 Treffer"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "! grep -nE \"tools/karte3/[a-z_]+\\.js|src/k3/(fuss|verkehr|leute|fahren|fundament)\" tools/grund/grund_welt.py",
+       "erwartet": []
+      }
+     ]
     },
     {
      "nr": 3,
      "text": "Prüfen: Datei lädt ohne Fehler, Stadt vollständig, kein System mehr aktiv oder im Code; Belege mit Bildern aus dem echten Start und Liste des Entfernten.",
-     "status": "offen"
+     "status": "erfüllt",
+     "beleg": "pruef_reste.py: 0 Treffer (Ausgangswert 1 083); Ladetest ohne Fehler; Sturzkarte 0; Körper 8 142 wie im vollen Bau; Bilder 0-spielversionen/grundfassung-bilder/",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/grund/ladetest.txt",
+       "enthaelt": [
+        "LADETEST: ok",
+        "EXIT 0",
+        "\"hooks\":[\"__raster\"]"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/grund/reste.txt",
+       "enthaelt": [
+        "Gesamt: 0 Treffer"
+       ]
+      },
+      {
+       "art": "blick",
+       "was": "Grundfassung am Mac öffnen: Stadt vollständig, keine Autos, keine Leute, flüssig"
+      }
+     ]
     },
     {
      "nr": 4,
      "text": "Neue Grundfassung als neue Datei in 0-spielversionen/ ablegen, nichts überschreiben.",
-     "status": "offen"
+     "status": "erfüllt",
+     "beleg": "/mnt/project-files/0-spielversionen/2026-12-10-1440_grundfassung-nur-stadt.html (sha1 fcdfab19ff09), neu, nichts überschrieben",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "test -f /mnt/project-files/0-spielversionen/2026-12-10-1440_grundfassung-nur-stadt.html && cmp -s /mnt/project-files/0-spielversionen/2026-12-10-1440_grundfassung-nur-stadt.html dist/der-block-grundfassung.html",
+       "erwartet": []
+      }
+     ]
     }
    ],
-   "status": "offen",
-   "deutung": "Schritt 1 ist nur Durchsicht (Regel 3: erlaubt ohne Rückfrage). Entfernt wird erst nach Okay zur Liste."
+   "status": "erfüllt",
+   "deutung": "Schritt 1 ist nur Durchsicht (Regel 3: erlaubt ohne Rückfrage). Entfernt wird erst nach Okay zur Liste.",
+   "okay": {
+    "wortlaut": "Aber bitte sorgfältig alles raus!",
+    "zeit": "2026-12-10 13:57",
+    "dazu": "Projektinhaber 10.12.: 13:57 „Aber bitte sorgfältig alles raus!“; 14:02 „Und mit raus, meine ich wirklich die gesamtem Systeme und mechaniken raus“; 14:02 Innenräume raus („Ja“); 14:19 „Das wichtigste jetzt ist der richtige neuanfang mit dem aktuellsten Stand der map, sodass man alles \"clean\" und frisch von grundauf gestalten kann“; 14:22 Autos: „Ganz raus, Stadt leer.“"
+   },
+   "system": "grundfassung",
+   "ende": "2026-12-10 14:45",
+   "gelesen": {
+    "docs/plan/systeme.md": {
+     "zitat": "Gebaut und spielbar ist der **Rohbau mit Häusern**: Gelände, Wasser, Bahn, Straßen, Plätze",
+     "regel": "Was zur Stadt gehört, bleibt; Schicht 4 und 5 (Systeme, Aktivitäten) kommen raus."
+    },
+    "docs/plan/bauzettel-licht.md": {
+     "zitat": "Nur der Himmel kennt die Uhr.** `tools/karte3/spiel_zugang.js` Z. 30–46 mischt Tag, Abend und Nacht",
+     "regel": "Licht und Himmel brauchen eine Uhr: einfache Uhr im Motor statt der Uhr des Verkehrs."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Läuft, **bevor** eine neue Bauregel in die ganze Stadt geht – nach der Probe, vor dem Bau.",
+     "regel": "Keine neue Bauregel in diesem Auftrag (nur Entfernen), daher kein zweiter Prüfer nötig."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: art/karte3/l3 (Karte, Höhe, Boden), art/karte3/stadt-haeuser/haeuser.json (Häuser), wirtschaft.json nur für Lage der Läden (Türbilder, Ladenlicht), gehwege.json nur Punkte und Kanten (Laternen). Gemessen: 8 142 Körper, 81 Bildschlüssel, Raster 4 103 Körper – gleich wie im vollen Bau.",
+    "f2": "Annahmen: (1) Die Stadt hängt an keinem System – geprüft durch Vergleich der Daten mit dem vollen Bau (nur Systemfelder fehlen). (2) Licht braucht nur eine Uhr – geprüft: Uhr läuft, Nacht dunkel mit Laternen (Bild 05). (3) Innenraum-Häuser ohne Kollision werden wieder fest – 6 Körper, geprüft.",
+    "f3": "Ursache statt Stelle: nicht Schalter umlegen (dann bleiben Reste im Code), sondern eigener schlanker Bau, der Systemdateien gar nicht liest. Gleiches Muster wie die Trennung Alt/Neu am 13.11.",
+    "f4": "Werkzeug vor dem Bau: tools/grund/pruef_reste.py, Ausgangswert 1 084 (nach Eingrenzung 1 083) an der Testfassung 12:00; dazu Datenvergleich mit vollem Bau, Ladetest, Sturzkarte.",
+    "f5": "Bilder vom echten Start: Schulter 11 Uhr, oben, Brust, Flug, 22 Uhr, Sprungpunkte Licht und Stadt, Karte M, Entwickler-Menü H (0-spielversionen/grundfassung-bilder/). Der Projektinhaber sieht sie mit der Lieferung.",
+    "f6": "Kleinster Schritt: erst Liste zum Okay (erledigt), dann eine Lieferung. Nicht angefasst: Karte, Häuser, Fassaden, Generator, welt3.py, Systemdateien (bleiben im Zweig), alter Zweig."
+   }
   }
  ]
 }

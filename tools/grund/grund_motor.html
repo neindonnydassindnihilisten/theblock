@@ -1,0 +1,423 @@
+<!doctype html><!-- THE BLOCK – Motor der Grundfassung (Auftrag 2026-12-10-1357-systeme-raus): aus tools/welt_motor.html; Fahren, Verkehr, Passanten, Cockpit, Radio, Zeitlupe und Karo-Probe sind entfernt, dazu eine Uhr nur für Tag und Nacht. --><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THE BLOCK – Grundfassung</title>
+<style>
+html,body{margin:0;height:100%;background:#efe9dc;overflow:hidden;font:14px/1.35 Georgia,serif;color:#2b2620}
+canvas{display:block;width:100vw;height:100vh;cursor:crosshair}
+.zettel{position:fixed;background:rgba(239,233,220,.92);border:1.5px solid #2b2620;border-radius:3px;padding:7px 10px;box-shadow:2px 3px 0 rgba(43,38,32,.35)}
+#kopf{left:12px;top:12px}#kopf b{letter-spacing:.06em}#kopf small{display:block;color:#6d6457}
+#ort{left:12px;top:70px;font-variant-numeric:tabular-nums;min-width:230px}
+#sicht{left:50%;top:12px;transform:translateX(-50%);display:flex;gap:6px;padding:6px}
+button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:3px;padding:4px 10px;cursor:pointer;color:#2b2620}
+#sicht button.an{background:#2b2620;color:#efe9dc}
+#mess{right:12px;top:12px;text-align:right;font-variant-numeric:tabular-nums;min-width:170px}
+#hilfe{left:12px;bottom:12px;max-width:520px;color:#3c352c}
+#dev{right:12px;bottom:12px;width:220px}#dev>b{display:block;cursor:pointer;user-select:none}#dev small{display:block;color:#6d6457;margin:2px 0 6px}#dev button{display:block;width:100%;text-align:left;margin-top:3px;padding:3px 8px;background:#f6f1e6}
+#devliste{max-height:calc(100vh - 210px);overflow-y:auto;padding-right:2px}#devliste details{margin-top:5px}#devliste summary{cursor:pointer;font-weight:bold;padding:2px 0;user-select:none}#devliste details.neu{background:#fff3c4;padding:2px 4px 4px;border:1px solid #c9a227}#devliste details button{margin-left:6px;width:calc(100% - 6px)}#dev.zu #devliste,#dev.zu small{display:none}
+#ego{position:fixed;inset:0;pointer-events:none;display:none}
+#rand{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 62%,rgba(60,45,25,.2) 100%)}
+#namen{position:fixed;inset:0;pointer-events:none;overflow:hidden;display:none}#namen i{position:absolute;font-style:normal;transform:translate(-50%,-100%);white-space:nowrap;background:rgba(239,233,220,.9);border:1px solid #2b2620;border-radius:2px;padding:1px 6px;font-size:12px}#namen i.w{font-weight:bold;font-size:13px;background:rgba(43,38,32,.88);color:#efe9dc}
+#soll{left:50%;top:64px;transform:translateX(-50%);max-width:560px;display:none}#soll b.t{display:block;margin-bottom:3px}#soll .z{margin:2px 0}#soll .leg{margin-top:6px;font-size:12px;color:#3c352c}#soll .leg i{display:inline-block;width:11px;height:11px;border:1px solid #2b2620;vertical-align:-1px;margin:0 3px 0 8px}#soll .x{position:absolute;right:6px;top:2px;cursor:pointer}
+#karte{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(43,38,32,.55)}#karte canvas{width:auto;height:auto;max-width:94vw;max-height:94vh;border:2px solid #2b2620;cursor:crosshair;background:#efe9dc}#karte .zettel{left:12px;top:12px}
+#fehler{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#efe9dc;padding:30px;text-align:center}
+</style></head><body>
+<canvas id="c"></canvas><canvas id="ego"></canvas><div id="rand"></div>
+<div class="zettel" id="kopf"><b>THE BLOCK · Grundfassung</b><small>Karte 3 · nur Stadt, ohne Spielsysteme</small></div>
+<div class="zettel" id="ort"></div>
+<div class="zettel" id="sicht"><button data-m="0">1 · Von oben</button><button data-m="1">2 · Schulter</button><button data-m="2">3 · Brust</button><button data-m="3">4 · Flug</button></div>
+<div class="zettel" id="mess"></div>
+<div class="zettel" id="hilfe"></div>
+<div class="zettel zu" id="dev"><b id="devkopf">Entwickler-Hilfen ▸ <span style="font-weight:normal;color:#6d6457">(H)</span></b><small>kein Teil des Spiels · <b style="display:inline">X</b> halten: Schnelllauf (mit Umschalt noch schneller) · <b style="display:inline">M</b> Karte · <b style="display:inline">Z</b> Uhr +1 h · <b style="display:inline">H</b> zuklappen</small><div id="devliste"></div></div>
+<div id="namen"></div>
+<div class="zettel" id="soll"></div>
+<div id="karte"><canvas id="kartebild"></canvas><div class="zettel"><b>Karte</b> (M oder Esc schließt) · Klick: dorthin springen · roter Punkt: du</div></div>
+<div id="fehler"></div>
+<script>
+const T0=performance.now();
+const D=__DATEN__;
+const cv=document.getElementById('c'),gl=cv.getContext('webgl2',{antialias:true,alpha:false});
+if(!gl){const f=document.getElementById('fehler');f.style.display='flex';f.textContent='Dieser Browser kann kein WebGL 2. Der Rohbau braucht das.';throw new Error('kein WebGL2')}
+const Q=new URLSearchParams(location.search);
+// ---------- Rechnen ----------
+const V={sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],norm:a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l]}};
+function persp(fov,asp,n,f){const t=1/Math.tan(fov/2);return[t/asp,0,0,0,0,t,0,0,0,0,(f+n)/(n-f),-1,0,0,2*f*n/(n-f),0]}
+function lookAt(e,c,u){const z=V.norm(V.sub(e,c)),x=V.norm(V.cross(u,z)),y=V.cross(z,x);return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-V.dot(x,e),-V.dot(y,e),-V.dot(z,e),1]}
+function mul(a,b){const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o}
+function winkel(a){while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a}
+// ---------- Karte: Flächen (eine Zahl je Feld) und Höhe (eine Funktion für alles) ----------
+const FW=D.w,FH=D.h,FM=D.feld,WX=FW*FM,WZ=FH*FM;
+const T=new Uint8Array(FW*FH);{let o=0;for(let i=0;i<D.t.length;i+=2){T.fill(D.t[i],o,o+D.t[i+1]);o+=D.t[i+1]}}
+// Feldtyp = Bauwerk der Karte (Brückenregel, Prüfungen der Felder). Bodenart (typ) = was dort liegt, aus der Bodenkarte der Linien (welt_boden.py):
+// Wasser bleibt Wasser · innerhalb der Fahrbahnkante Fahrbahn · innerhalb des Gehwegs Gehweg · sonst die Bodenart außen. Dieselbe Regel rechnet der Shader.
+function feldtyp(x,z){const i=Math.floor(x/FM),j=Math.floor(z/FM);return i<0||j<0||i>=FW||j>=FH?0:T[j*FW+i]}
+let BF=null;
+function bodenAbstand(x,z){const s=BF.s,u=Math.min(Math.max(x/FM*s-.5,0),BF.w-1.001),v=Math.min(Math.max(z/FM*s-.5,0),BF.h-1.001),i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,k=j*BF.w+i,
+  l=(A)=>((A[k]*(1-a)+A[k+1]*a)*(1-b)+(A[k+BF.w]*(1-a)+A[k+BF.w+1]*a)*b-128)/BF.k;return[l(BF.r),l(BF.g)]}
+function typ(x,z){if(!BF)return feldtyp(x,z);if(x<0||z<0||x>=WX||z>=WZ)return 0;const a=BF.a[Math.floor(z/FM*BF.s)*BF.w+Math.floor(x/FM*BF.s)];if(a===4)return a;
+ const[r,g]=bodenAbstand(x,z);return r>0?1:g>0?2:a===BF.park?8:a===BF.pflaster?2:a>=30?8:a}      /* 30–39: Nutzung des Baulands (Karte 3, Flächenplan) – im Spiel Hof */
+const TYPNAME={1:'Fahrbahn',2:'Gehweg',3:'Wiese',4:'Wasser',5:'Haus',8:'Hof',9:'Brücke oder Steg',14:'Sand'};
+const GW=D.gel.w,GH=D.gel.h,GS=D.gel.r*FM;let GZ=D.gel.z?Float32Array.from(D.gel.z,v=>v/10):null;   // Höhe je Feld; seit „Boden formen“ (13.11.) als Bild (16 bit in Rot und Grün, Dezimeter + Versatz), gelesen in laden()
+// Höhe an der Stelle (x, z): zwei Dreiecke je Rasterfeld, genau wie das Bodennetz – Füße, Häuser und Kameras fragen nur diese Funktion
+function hoehe(x,z){let u=(x-GS/2)/GS,v=(z-GS/2)/GS;const u0=u,v0=v;u=Math.min(Math.max(u,0),GW-1.000001);v=Math.min(Math.max(v,0),GH-1.000001);
+ const i=Math.floor(u),j=Math.floor(v);if(GCB&&u0>0&&v0>0&&u0<GW-1&&v0<GH-1&&GCB[j*(GW-1)+i])return hoeheKante(x,z);
+ const a=u-i,b=v-j,k=j*GW+i,h00=GZ[k],h10=GZ[k+1],h01=GZ[k+GW],h11=GZ[k+GW+1];return a>=b?h00+a*(h10-h00)+b*(h11-h10):h00+b*(h01-h00)+a*(h11-h01)}
+// Bruchkanten (Bauzettel „Ufer und Kanten“, 14.11.): Bits je Feld im Blau des Höhenbilds (1 = Kante nach Osten, 2 = nach Süden). In einer Zelle mit Kante hat jedes Feld
+// sein Viertel: Feldmitte C, Kantenmitten Ex/Ez (an einer Kante = C), Ecke K (Mittel der verbundenen Felder); zwei Dreiecke, Diagonale C–K. Gleiche Rechnung: tools/welt_kanten.py
+let GB=null,GCB=null;
+function kViertel(fi,fj,qx,qz){const ci=Math.min(fi,fi+qx),cj=Math.min(fj,fj+qz),ni=Math.min(Math.max(fi+qx,0),GW-1),nj=Math.min(Math.max(fj+qz,0),GH-1),E=(a,b)=>(GB[b*GW+a]&1)>0,S=(a,b)=>(GB[b*GW+a]&2)>0;
+ const bx=E(ci,fj),bz=S(fi,cj),bdx=E(ci,nj),bdz=S(ni,cj),hc=GZ[fj*GW+fi],hx=GZ[fj*GW+ni],hz=GZ[nj*GW+fi],hd=GZ[nj*GW+ni];let su=hc,n=1;if(!bx){su+=hx;n++}if(!bz){su+=hz;n++}if((!bx&&!bdz)||(!bz&&!bdx)){su+=hd;n++}
+ return[hc,bx?hc:(hc+hx)/2,bz?hc:(hc+hz)/2,su/n]}
+function hoeheKante(x,z){const fi=Math.min(GW-1,Math.max(0,Math.floor(x/GS))),fj=Math.min(GH-1,Math.max(0,Math.floor(z/GS))),s=x/GS-fi,t=z/GS-fj,q=kViertel(fi,fj,s>=.5?1:-1,t>=.5?1:-1),sp=Math.abs(s-.5)*2,tp=Math.abs(t-.5)*2;
+ return sp>=tp?q[0]+sp*(q[1]-q[0])+tp*(q[3]-q[1]):q[0]+tp*(q[2]-q[0])+sp*(q[3]-q[2])}
+// Straßenbrücken (1b): auf Fahrbahn, Gehweg und Brückenfeldern gilt der Höhenverlauf der Brückenkante, wo er über dem Gelände liegt
+for(const b of D.bruecken){b.a=1e9;b.b=1e9;b.c=-1e9;b.d=-1e9;for(const q of b.p){b.a=Math.min(b.a,q[0]);b.b=Math.min(b.b,q[1]);b.c=Math.max(b.c,q[0]);b.d=Math.max(b.d,q[1])}}
+function ist(b,i){return i>=0&&i<b.p.length-1&&(!b.h||(b.h[i]&&b.h[i+1]))}
+function deck(x,z){let bd=1e9,by=null;for(const b of D.bruecken){if(x<b.a-b.hw||x>b.c+b.hw||z<b.b-b.hw||z>b.d+b.hw)continue;const P=b.p;let nd=1e9,ny=null,nok=false;for(let i=0;i<P.length-1;i++){if(!ist(b,i))continue;   /* nur wo eine Platte liegt */const a=P[i],c=P[i+1],dx=c[0]-a[0],dz=c[1]-a[1],l=dx*dx+dz*dz||1;const t0=((x-a[0])*dx+(z-a[1])*dz)/l,t=Math.max(0,Math.min(1,t0));const ex=a[0]+t*dx-x,ez=a[1]+t*dz-z,d=ex*ex+ez*ez;if(d<nd){nd=d;ny=a[2]+t*(c[2]-a[2]);nok=!((t0<0&&!ist(b,i-1))||(t0>1&&!ist(b,i+1)))}}   /* nächster Plattenabschnitt; liegt der Punkt hinter einem freien Plattenende, keine Platte (13.11., 18:30) */if(nok&&nd<b.hw*b.hw&&nd<bd){bd=nd;by=ny}}return by}
+// ref = Höhe, auf der die Figur gerade steht: wer unten im Tal läuft, bleibt unten, wer auf der Brücke läuft, bleibt oben
+function bodenY(x,z,ref){const g=hoehe(x,z),y=deck(x,z);if(y!==null&&y>g-.02&&(ref===undefined||ref>=y-1.5))return y;return g}   // Platte, wo sie liegt und nicht unter dem Boden; bis 13.11. erst ab 30 cm über dem Boden – das gab am Brückenanfang eine Kante   // Platte überall, wo sie liegt (seit „Boden formen“ so breit wie die Straße; vorher nur auf Straßenfeldern)
+let steht=undefined;function gang(x,z,r){if(!frei(x,z,r,steht))return false;if(typ(x,z)===4){const d=deck(x,z);if(d===null||steht===undefined||steht<d-1.5)return false}   /* gezeichnetes Wasser trägt nicht – außer man steht auf der Platte darüber (13.11., 18:22) */if(steht===undefined)return true;const by_=bodenY(x,z,steht);return by_>=steht-1.5&&by_<=steht+STUFE_HOCH}   /* hinauf höchstens STUFE_HOCH je Schritt (Bruchkanten, 14.11.): eine Kante ist eine Wand */
+const STUFE_HOCH=.6;
+function viertel(x,z){const fx=x/FM,fz=z/FM,xs=D.viertel.xs,ys=D.viertel.ys;let i=0,j=0;while(i<xs.length-2&&xs[i+1]<=fx)i++;while(j<ys.length-2&&ys[j+1]<=fz)j++;const c=D.viertel.c[j][i];return c<0?'–':D.viertel.n[c]}
+// ---------- Programme ----------
+function prog(vs,fs){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(sh));gl.attachShader(p,sh)}
+ gl.bindAttribLocation(p,0,'p');gl.bindAttribLocation(p,1,'uv');gl.bindAttribLocation(p,2,'c');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));return p}
+const VS=`#version 300 es
+in vec3 p;in vec2 uv;in vec3 c;uniform mat4 VP;uniform vec3 eye;out vec2 vuv;out vec3 vc;out float vd;out vec3 vp;
+void main(){vuv=uv;vc=c;vp=p;vd=distance(p,eye);gl_Position=VP*vec4(p,1.);}`;
+const NEBEL=`uniform vec3 nebelf;uniform float nebel;vec3 dunst(vec3 c,float d){float f=nebel>0.?1.-exp(-pow(d/nebel,1.7)):0.;return mix(c,nebelf,clamp(f,0.,1.));}`;
+// Bodenart je Bildpunkt aus der Bodenkarte (Abstände zu Fahrbahn- und Gehwegkante, gemittelt – daher glatte Kanten; Bodenart außen ohne Mitteln). Gleiche Regel wie typ().
+// Glatte Grünränder (14.11., 20:59): zweites Bild GR – R: Grünanteil weich (> 128 = Grün), G: Bodenart, wo kein Grün ist. Nur Darstellung; das Spiel liest die Felder.
+const BODENART=`uniform sampler2D F;uniform sampler2D GR;uniform float fs,fk,hatGr;
+float bodenart(vec2 uv,out float rb,out float gb){vec3 f=texture(F,uv).rgb*255.;rb=(f.r-128.)/fk;gb=(f.g-128.)/fk;float a=floor(texelFetch(F,ivec2(clamp(uv*fs,vec2(0.),vec2(fs-1.))),0).b*255.+.5);
+ if(a==4.)return a;if(rb>0.)return 1.;if(gb>0.)return 2.;
+ if(hatGr>.5){if(texture(GR,uv).r*255.>128.)return 3.;return floor(texelFetch(GR,ivec2(clamp(uv*fs,vec2(0.),vec2(fs-1.))),0).g*255.+.5);}
+ return a;}
+float bordstein(float rb,float t,out float fuge){float px=fwidth(rb)+1e-4,e=-rb;fuge=t==2.?1.-smoothstep(0.,px*1.2+.015,abs(e)):0.;return t==2.?1.-smoothstep(.21-px,.21+px,e):0.;}`;
+const P_TEX=prog(VS,`#version 300 es
+precision highp float;in vec2 vuv;in vec3 vc;in float vd;uniform sampler2D T;${NEBEL}out vec4 o;
+void main(){vec4 t=texture(T,vuv);if(t.a<.42)discard;o=vec4(dunst(t.rgb*vc,vd),1.);}`);
+const NZF=((D.boden||{}).nutzf||[]).map(([k,r,g,b])=>`t==${k}.?vec3(${r},${g},${b}):`).join('');      /* Karte 3: Bodenfarbe je Nutzung (Flächenplan, 15.11.) */
+const FARBE=`vec3 farbe(float t){return(${NZF}t==1.||t==20.?vec3(136,134,130):t==2.?vec3(205,198,184):t==3.?vec3(166,178,138):t==4.?vec3(140,166,180):t==5.||t==8.?vec3(214,205,176):t==9.?vec3(182,174,160):t==14.?vec3(220,206,160):t==21.?vec3(205,198,184):vec3(239,233,220))/255.;}`;
+const FMAP=D.formen&&D.boden&&D.boden.formcodes?'if('+D.boden.formcodes.map(k=>`t==${k}.`).join('||')+')t=2.;':'';   /* Boden als Formen: unter den Formen zeichnet der Boden Gehweg; die Spiellogik liest weiter die Bodenart */
+const P_BODEN=prog(VS,`#version 300 es
+precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}in vec3 vp;${BODENART}out vec4 o;
+${FARBE}
+void main(){float rb,gb,fu;float t=bodenart(vuv,rb,gb);${FMAP}vec3 c=farbe(t);float k=bordstein(rb,t,fu);c=mix(c,vec3(.82,.81,.78),k);c*=1.-.35*fu;o=vec4(dunst(c*vc,vd),1.);}`);
+// Boden als Formen (Karte 3, Auftrag 16.11., 16:05): Flächen als eigene flache Körper aus ihren Vielecken; Art der Fläche in uv.x, Licht in c
+const P_FORM=D.formen?prog(VS,`#version 300 es
+precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}in vec3 vp;out vec4 o;${FARBE}
+void main(){vec3 c=farbe(floor(vuv.x+.5));o=vec4(dunst(c*vc,vd),1.);}`):null;
+// Welt-Kit (13.11.): gezeichnete Flächen. modus 1 = Fassade (uv.x in Bildbreiten, uv.y in Geschossen: unten Erdgeschoss, darüber das Obergeschoss gestapelt), modus 0 = Fläche in Metern / skala
+const P_KIT=prog(VS,`#version 300 es
+precision highp float;in vec2 vuv;in vec3 vc;in float vd;uniform sampler2D T;uniform float modus,skala;${NEBEL}out vec4 o;
+void main(){vec3 t;if(modus>.5){float g=vuv.y,v=g<0.?.99-fract(-g*.3)*.09:g<1.?1.-clamp(g,.004,.996)*.5:.5-clamp(fract(g),.006,.994)*.5;vec2 q=vuv*vec2(1.,.5);t=g<0.?textureLod(T,vec2(vuv.x,.96),5.5).rgb*.82:textureGrad(T,vec2(vuv.x,v),dFdx(q),dFdy(q)).rgb;}else t=texture(T,vuv/skala).rgb;o=vec4(dunst(t*vc,vd),1.);}`);
+const P_GRUND=prog(VS,`#version 300 es
+precision highp float;in vec2 vuv;in vec3 vc;in float vd;in vec3 vp;uniform sampler2D A,G,W,H,S,N;uniform float wsp;${NEBEL}${BODENART}out vec4 o;
+void main(){float rb,gb;float t=bodenart(vuv,rb,gb);vec2 q=vp.xz;vec3 a=texture(A,q/9.).rgb,g=texture(G,q/1.7).rgb,w=texture(W,q/7.).rgb,h=texture(H,q/7.).rgb,s=texture(S,q/14.).rgb,n=texture(N,q/7.).rgb;
+ vec3 c=wsp>.5?s:t==1.||t==20.?a:t==2.||t==9.?g:t==4.?n:t==5.||t==8.||t>=30.?h:t==14.?n:w;   // Wasser: eigene Spiegelfläche (wsp); auf dem Boden unter Wasserfeldern Ufer und Grund (Karte V1, 13.11.)
+ // Bordstein entlang der Fahrbahnkante der Linien: heller Stein (21 cm) mit dunkler Fuge; auf der Fahrbahn eine dunklere Rinne (30 cm)
+ if(wsp<.5&&vd<260.){float fu,k=bordstein(rb,t,fu);c=mix(c,vec3(.74,.73,.7)*(.9+.2*g.r),k*.9);c*=1.-.45*fu;if(t==1.&&rb<.3)c*=.88+.12*smoothstep(0.,.3,rb);}
+ o=vec4(dunst(c*vc,vd),1.);}`);
+// Körper: Farbe je Ecke; an Wänden feine Linien je Geschoss und je 3 m (Maßstab), Sockel dunkler; Dach (uv.y < -50) ohne Linien
+const P_FARBE=prog(VS,`#version 300 es
+precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}in vec3 vp;uniform sampler2D GR;uniform float wmask;uniform vec2 welt;out vec4 o;
+void main(){if(wmask>.5&&texture(GR,vp.xz/welt).b*255.<128.)discard;vec3 c=vc;if(vuv.y>-50.){if(vuv.y<0.)c*=.8;else{float k=clamp(1.-vd/380.,0.,1.);c*=mix(1.,mix(.84,1.,smoothstep(0.,.04,fract(vuv.y))),k);c*=mix(1.,mix(.94,1.,smoothstep(0.,.03,fract(vuv.x/3.))),k);}}o=vec4(dunst(c,vd),1.);}`);
+// ---------- Texturen ----------
+const tex={};const ani=gl.getExtension('EXT_texture_filter_anisotropic');
+function bild(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})}
+function tex2d(img,nah){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.generateMipmap(gl.TEXTURE_2D);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,nah?gl.NEAREST:gl.LINEAR);
+ if(ani&&!nah)gl.texParameterf(gl.TEXTURE_2D,ani.TEXTURE_MAX_ANISOTROPY_EXT,8);return t}
+// Flächen in schlichten Papierfarben (keine Bilder): ein Bildpunkt je Feld
+
+async function laden(){gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
+ if(D.gel.png){const im=await bild(D.gel.png),c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,c.width,c.height).data,n=c.width*c.height;GZ=new Float32Array(n);for(let k=0;k<n;k++)GZ[k]=((d[4*k]<<8|d[4*k+1])-D.gel.off)/(D.gel.q||10);
+  GB=new Uint8Array(n);let hat=false;for(let k=0;k<n;k++){GB[k]=d[4*k+2];if(GB[k])hat=true}if(hat){GCB=new Uint8Array((GW-1)*(GH-1));for(let j=0;j<GH-1;j++)for(let i=0;i<GW-1;i++){const k=j*GW+i;GCB[j*(GW-1)+i]=((GB[k]&1)|(GB[k+GW]&1)|((GB[k]&2)>>1)|((GB[k+1]&2)>>1))}}else GB=null}
+ await Promise.all(Object.entries(D.tex).map(async([k,v])=>{tex[k]=tex2d(await bild(v))}));
+ if(D.kit){for(const[k,v]of Object.entries(D.kit)){const im=await bild(v),c=document.createElement('canvas');c.width=1024;c.height=1024;c.getContext('2d').drawImage(im,0,0,1024,1024);const t=tex2d(c);gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);tex['k_'+k]=t}
+}
+ // Bodenkarte (welt_boden.py): einmal entpackt, dieselben Zahlen für Shader (Textur) und Spiel (typ)
+ {const im=await bild(D.boden.src),c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,c.width,c.height).data,n=c.width*c.height;
+  BF={w:c.width,h:c.height,s:D.boden.s,k:D.boden.k,park:D.boden.parkplatz,pflaster:D.boden.pflaster??-1,r:new Uint8Array(n),g:new Uint8Array(n),a:new Uint8Array(n)};for(let i=0;i<n;i++){BF.r[i]=d[i*4];BF.g[i]=d[i*4+1];BF.a[i]=d[i*4+2]}
+  tex.boden=tex2d(c,false);gl.bindTexture(gl.TEXTURE_2D,tex.boden);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  if(D.boden.gruen){const ig=await bild(D.boden.gruen),cg=document.createElement('canvas');cg.width=ig.width;cg.height=ig.height;cg.getContext('2d').drawImage(ig,0,0);tex.gruen=tex2d(cg,false);gl.bindTexture(gl.TEXTURE_2D,tex.gruen);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)}}}
+// ---------- Geometrie ----------
+function puffer(daten,dyn){const vao=gl.createVertexArray(),b=gl.createBuffer();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,daten,dyn?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);
+ gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,32,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,2,gl.FLOAT,false,32,12);gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,3,gl.FLOAT,false,32,20);return{vao,b,n:daten.length/8}}
+let markB=null,spiegelB=null,formB=null,KANTF=[];let kitG={};const KSKALA={w_beton:5,b_wiese:7,d_ziegel:3.4,d_flach:6,b_asphalt:9,b_hof:7};let boden,koerper,dynB,dynF,dreiecke=0;const BW=10.8;
+// Wandton je Bauart, Dachton je Dachfarbe (Rohbau: nur zur Unterscheidung, kein Stil)
+const WAND={altbau:[212,196,168],kern:[204,186,160],mitte:[216,200,176],einfach:[206,202,190],platte:[196,196,190],hinterhaus:[190,172,150],schuppen:[160,134,110],bude:[176,150,116],imbiss:[200,170,120],halle:[168,128,108],damm:[142,150,116],bruecke:[170,166,158],bahnbruecke:[120,112,104],hochbahn:[126,118,110],stuetze:[150,146,140],besetzt:[176,164,150],bunker:[150,150,146],kesselhaus:[224,214,196],kran:[150,160,170],tank:[186,186,180],gelaender:[96,98,100],stuetzmauer:[172,166,156],mauer:[168,120,98],pfeiler:[150,104,84],bahnsteig:[176,172,164],stationsdach:[110,122,118],wartehaus:[120,140,146],telefon:[226,190,60],beton:[158,158,154],backstein:[156,84,60],blech:[128,132,136],gelbklinker:[204,160,96]};   /* beton, backstein, blech: Kesselhaus-Turm und Schornstein (Auftrag 2026-11-18-1705); gelbklinker: Nebenbau hinter dem Kesselhaus (Auftrag 2026-11-18-1741), Fotos des Projektinhabers */
+const DACH={rot:[176,104,84],braun:[142,108,86],grau:[128,128,130],gelb:[196,170,110],flach:[156,150,140],karo:[170,150,130],fahrbahn:[136,134,130],gleis:[104,98,92],gehweg:[205,198,184]};
+function dreiecken(P){const n=P.length,idx=[...P.keys()],out=[];let fl=0;for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n];fl+=a[0]*b[1]-b[0]*a[1]}const s=fl>0?1:-1;let wache=0;
+ while(idx.length>3&&wache++<500){let ok=false;for(let i=0;i<idx.length;i++){const a=P[idx[(i+idx.length-1)%idx.length]],b=P[idx[i]],c=P[idx[(i+1)%idx.length]];
+   if(s*((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]))<=1e-9)continue;let innen=false;
+   for(const k of idx){const q=P[k];if(q===a||q===b||q===c)continue;const d1=(b[0]-a[0])*(q[1]-a[1])-(b[1]-a[1])*(q[0]-a[0]),d2=(c[0]-b[0])*(q[1]-b[1])-(c[1]-b[1])*(q[0]-b[0]),d3=(a[0]-c[0])*(q[1]-c[1])-(a[1]-c[1])*(q[0]-c[0]);if(s*d1>0&&s*d2>0&&s*d3>0){innen=true;break}}
+   if(innen)continue;out.push(a,b,c);idx.splice(i,1);ok=true;break}if(!ok)break}
+ if(idx.length===3)out.push(P[idx[0]],P[idx[1]],P[idx[2]]);return{d:out,s}}
+function bauen(){
+ // Boden: Netz aus dem Höhenraster, an den Rändern bis zur Kartenkante verlängert
+ const n=GW+2,xs=[],zs=[];for(let i=0;i<n;i++){xs.push(i===0?0:i===n-1?WX:GS/2+(i-1)*GS);zs.push(i===0?0:i===n-1?WZ:GS/2+(i-1)*GS)}
+ const hz=(i,j)=>GZ[Math.min(Math.max(j-1,0),GH-1)*GW+Math.min(Math.max(i-1,0),GW-1)],L=V.norm([-.35,1,-.3]);
+ const licht=(i,j)=>{const nx=(hz(i-1,j)-hz(i+1,j))/(2*GS),nz=(hz(i,j-1)-hz(i,j+1))/(2*GS),N=V.norm([nx,1,nz]);return Math.max(.55,Math.min(1.12,.62+.42*V.dot(N,L)/L[1]*.908))};
+ // Zellen mit Bruchkante: vier Viertel (je zwei Dreiecke) statt zwei Dreiecke, dazu die senkrechten Seitenflächen (KANTF: x,y,z,u,v,Licht)
+ const zk=(i,j)=>GCB&&i>=1&&j>=1&&i<=n-3&&j<=n-3&&GCB[(j-1)*(GW-1)+(i-1)];let nk=0;if(GCB)for(let j=1;j<=n-3;j++)for(let i=1;i<=n-3;i++)if(zk(i,j))nk++;
+ const a=new Float32Array(((n-1)*(n-1)+nk*3)*48);let o=0;const ecke=(i,j)=>{const l=licht(i,j);a[o++]=xs[i];a[o++]=hz(i,j);a[o++]=zs[j];a[o++]=xs[i]/WX;a[o++]=zs[j]/WZ;a[o++]=l;a[o++]=l;a[o++]=l};
+ const pkt=(x,y,z,l)=>{a[o++]=x;a[o++]=y;a[o++]=z;a[o++]=x/WX;a[o++]=z/WZ;a[o++]=l;a[o++]=l;a[o++]=l};KANTF=[];
+ for(let j=0;j<n-1;j++)for(let i=0;i<n-1;i++){if(!zk(i,j)){ecke(i,j);ecke(i+1,j);ecke(i+1,j+1);ecke(i,j);ecke(i+1,j+1);ecke(i,j+1);continue}
+  const ci=i-1,cj=j-1,kx=(ci+1)*GS,kz=(cj+1)*GS;
+  for(const[fi,fj]of[[ci,cj],[ci+1,cj],[ci,cj+1],[ci+1,cj+1]]){const qx=fi===ci?1:-1,qz=fj===cj?1:-1,q=kViertel(fi,fj,qx,qz),cx=(fi+.5)*GS,cz=(fj+.5)*GS,l=licht(fi+1,fj+1);
+   pkt(cx,q[0],cz,l);pkt(kx,q[1],cz,l);pkt(kx,q[3],kz,l);pkt(cx,q[0],cz,l);pkt(kx,q[3],kz,l);pkt(cx,q[2],kz,l)}
+  // Seitenflächen der Bruchkanten in dieser Zelle (je halbe Feldkante)
+  const E=(a_,b_)=>(GB[b_*GW+a_]&1)>0,S=(a_,b_)=>(GB[b_*GW+a_]&2)>0,wand=(p1,p2,p3,p4,nx,nz)=>{const f=.78+.22*Math.max(0,-nx*.5+nz*.86);KANTF.push([p1,p2,p3,p1,p3,p4,f])};
+  for(const[r,qz]of[[cj,1],[cj+1,-1]])if(E(ci,r)){const zm=(r+.5)*GS,A=kViertel(ci,r,1,qz),Bq=kViertel(ci+1,r,-1,qz),nx=A[0]>Bq[0]?1:-1;wand([kx,A[0],zm],[kx,A[3],kz],[kx,Bq[3],kz],[kx,Bq[0],zm],nx,0)}
+  for(const[c,qx]of[[ci,1],[ci+1,-1]])if(S(c,cj)){const xm=(c+.5)*GS,A=kViertel(c,cj,qx,1),Bq=kViertel(c,cj+1,qx,-1),nz=A[0]>Bq[0]?1:-1;wand([xm,A[0],kz],[kx,A[3],kz],[kx,Bq[3],kz],[xm,Bq[0],kz],0,nz)}}
+ boden=puffer(a.subarray(0,o));dreiecke+=boden.n/3;
+ // Boden als Formen: je Stück [Art, Ebene (a,b,c: y = a·x + b·z + c) oder 0, Dreiecke x,z …]; ohne Ebene liest jede Ecke das Gelände (knapp zur Dreiecksmitte hin, wegen Bruchkanten); Licht wie das Bodennetz
+ if(D.formen){let nv=0;for(const f of D.formen)nv+=f[2].length/2;const w=new Float32Array(nv*8);let o3=0;
+  const lichtAn=(x,z)=>{const u=Math.min(Math.max((x-GS/2)/GS+1,0),n-1.001),v=Math.min(Math.max((z-GS/2)/GS+1,0),n-1.001),i=Math.floor(u),j=Math.floor(v),fu=u-i,fv=v-j;return(licht(i,j)*(1-fu)+licht(i+1,j)*fu)*(1-fv)+(licht(i,j+1)*(1-fu)+licht(i+1,j+1)*fu)*fv};
+  for(const[t,e,T]of D.formen)for(let k=0;k<T.length;k+=6){const mx=(T[k]+T[k+2]+T[k+4])/3,mz=(T[k+1]+T[k+3]+T[k+5])/3;
+   for(let q=0;q<6;q+=2){const x=T[k+q],z=T[k+q+1],y=e?e[0]*x+e[1]*z+e[2]:hoehe(x+(mx-x)*.002,z+(mz-z)*.002)+.005,l=lichtAn(x,z);w[o3++]=x;w[o3++]=y;w[o3++]=z;w[o3++]=t;w[o3++]=0;w[o3++]=l;w[o3++]=l;w[o3++]=l}}
+  formB=puffer(w);dreiecke+=formB.n/3;window.__formen={stuecke:D.formen.length,dreiecke:formB.n/3}}
+ // Wasserspiegel (Karte V1, Stück 1, 13.11.): je Gewässer eine waagerechte Fläche über dem Grund; die Uferlinie liegt dort, wo das Gelände den Spiegel schneidet
+ if(D.spiegel&&D.spiegel.length){const R=D.spiegel,w=new Float32Array(R.length/4*48),kit=!!D.kit;let o2=0;
+  const e2=(x,y,z)=>{w[o2++]=x;w[o2++]=y;w[o2++]=z;w[o2++]=kit?x/WX:0;w[o2++]=kit?z/WZ:-100;w[o2++]=kit?1:.42;w[o2++]=kit?1:.53;w[o2++]=kit?1:.6};
+  for(let k=0;k<R.length;k+=4){const y=R[k]/10,z0=R[k+1]*FM,z1=z0+FM,x0=R[k+2]*FM,x1=(R[k+3]+1)*FM;e2(x0,y,z0);e2(x1,y,z0);e2(x1,y,z1);e2(x0,y,z0);e2(x1,y,z1);e2(x0,y,z1)}
+  spiegelB=puffer(w);dreiecke+=spiegelB.n/3}
+ // Markierungen (welt_boden.py, markierungen): Linien [x0,z0,x1,z1,breite,strich,lücke,brücke], Übergänge [x,z,winkel,breite,tiefe,art,brücke]; Stücke ≤ 1,5 m folgen dem Boden
+ {const m=[],FB=[.92,.91,.87],y=(x,z,br)=>{const g=hoehe(x,z)+.035;if(br){const d=deck(x,z);if(d!==null)return Math.max(d+.07,g)}return g};window.__markY=y;   /* für den Selbsttest: Markierung liegt knapp über der Laufhöhe (Buckel Ring Ost, 13.11., 18:22) */
+  const quad=(x0,z0,x1,z1,b,br,F=FB,st=1.5)=>{const dx=x1-x0,dz=z1-z0,l=Math.hypot(dx,dz);if(l<.01)return;const nx=-dz/l*b/2,nz=dx/l*b/2,n=Math.max(1,Math.ceil(l/st));
+   for(let i=0;i<n;i++){const ax=x0+dx*i/n,az=z0+dz*i/n,bx=x0+dx*(i+1)/n,bz=z0+dz*(i+1)/n,P=[[ax-nx,az-nz],[bx-nx,bz-nz],[bx+nx,bz+nz],[ax+nx,az+nz]].map(q=>[q[0],y(q[0],q[1],br),q[1]]);
+    for(const k of[0,1,2,0,2,3])m.push(P[k][0],P[k][1],P[k][2],0,-100,F[0],F[1],F[2])}};
+  {const GL=D.mark.g||[],GF=[.42,.36,.29];for(let i=0;i<GL.length;i+=4)quad(GL[i],GL[i+1],GL[i+2],GL[i+3],.14,0,GF,4)}      /* Grundstücksgrenzen (Karte 3, Flächenplan): dünn, dunkel, Stücke bis 4 m */
+  const L=D.mark.l;for(let i=0;i<L.length;i+=8){const[x0,z0,x1,z1,b,st,lu,br]=L.slice(i,i+8),l=Math.hypot(x1-x0,z1-z0);if(!st){quad(x0,z0,x1,z1,b,br);continue}
+   for(let s=0;s<l;s+=st+lu){const e=Math.min(s+st,l);quad(x0+(x1-x0)*s/l,z0+(z1-z0)*s/l,x0+(x1-x0)*e/l,z0+(z1-z0)*e/l,b,br)}}
+  const Z=D.mark.z;for(let i=0;i<Z.length;i+=7){const[x,z,a,br_,ti,art,br]=Z.slice(i,i+7),dx=Math.cos(a),dz=Math.sin(a),nx=-dz,nz=dx;
+   if(art===0)for(let o=-br_/2+.5;o<=br_/2-.4;o+=1)quad(x+nx*o-dx*ti/2,z+nz*o-dz*ti/2,x+nx*o+dx*ti/2,z+nz*o+dz*ti/2,.5,br);
+   else for(const sd of[-1,1])for(let o=-br_/2+.3;o<=br_/2-.3;o+=.75)quad(x+dx*sd*ti/2+nx*o,z+dz*sd*ti/2+nz*o,x+dx*sd*ti/2+nx*(o+.5),z+dz*sd*ti/2+nz*(o+.5),.25,br)}
+  markB=m.length?puffer(new Float32Array(m)):null;if(markB)dreiecke+=markB.n/3}
+ // Häuser: Wände vom Sockel (unter dem tiefsten Geländepunkt) bis zur Traufe, flaches Dach in der Dachfarbe
+ const KIT=D.kit,grp={},gv=(key,x,y,z,u,v,c)=>{(grp[key]||(grp[key]=[])).push(x,sy(x,y,z),z,u,v,c[0],c[1],c[2])},DT={rot:[1,1,1],braun:[.72,.62,.55],grau:[.62,.64,.68],gelb:[1.05,.95,.72],flach:[1,1,1],karo:[.9,.92,1],fahrbahn:[1,1,1],gleis:[.8,.78,.76]};
+ // SH: Scherung eines Körpers längs seiner Achse (Brückenstücke mit Steigung): y wandert von -dy/2 am Anfang bis +dy/2 am Ende
+ let SH=null;const sy=(x,y,z)=>{if(!SH)return y;const dx=SH[2]-SH[0],dz=SH[3]-SH[1],t=((x-SH[0])*dx+(z-SH[1])*dz)/(dx*dx+dz*dz||1);return y+(Math.min(1,Math.max(0,t))-.5)*SH[4]};
+ const k=[],kp=[],vp_=(x,y,z,u,v,f)=>kp.push(x,sy(x,y,z),z,u,v,f,f,f),hell=(nx,nz)=>.78+.22*Math.max(0,-nx*.5+nz*.86),ve=(x,y,z,u,v,c,f)=>k.push(x,sy(x,y,z),z,u,v,c[0]*f/255,c[1]*f/255,c[2]*f/255);
+ for(const h of D.haus){SH=h.sh||null;const P=h.p,{d,s}=dreiecken(P),art=D.arten[h.a],w=WAND[art]||[206,196,178],dc=DACH[D.daecher[h.d]]||DACH.flach,ton=art==='bruecke'?1:.94+((h.nr*37)%13)/100,top=h.z+h.h,g=h.h/Math.max(1,h.s);let lauf=0;
+  const F=KIT?D.fas[h.a]:null,fk=F&&F[0],fm=F&&fk[0]==='f',hue=art==='bruecke'?[1,1,1]:[1+((h.nr*13)%9-4)/90,1+((h.nr*29)%9-4)/110,1+((h.nr*7)%9-4)/90],dn=D.daecher[h.d],dk=dn==='fahrbahn'?'b_asphalt':dn==='gleis'?'b_hof':(dn==='flach'||dn==='karo')?'d_flach':'d_ziegel',dtv=(DT[dn]||DT.flach).map(c=>c*ton);
+  for(let i=0;i<P.length;i++){const A=P[i],B=P[(i+1)%P.length],dx=B[0]-A[0],dz=B[1]-A[1],l=Math.hypot(dx,dz)||1,f=hell(s*dz/l,-s*dx/l)*ton,v0=(h.u-h.z)/g,v1=h.h/g;
+   if(KIT){const c=F[1].map((q,j)=>q*f*hue[j]*1.08);let u0=0,u1=lauf,a0=h.u,a1=top;if(fm){const n=Math.max(1,Math.round(l/9.6));u0=l<6.2?.34:0;u1=l<6.2?.66:n;a0=(h.u-h.z)/g;a1=h.h/g}else{u0=lauf;u1=lauf+l}
+    gv(fk,A[0],h.u,A[1],u0,a0,c);gv(fk,B[0],h.u,B[1],u1,a0,c);gv(fk,B[0],top,B[1],u1,a1,c);gv(fk,A[0],h.u,A[1],u0,a0,c);gv(fk,B[0],top,B[1],u1,a1,c);gv(fk,A[0],top,A[1],u0,a1,c);lauf+=l;continue}
+   ve(A[0],h.u,A[1],lauf,v0,w,f);ve(B[0],h.u,B[1],lauf+l,v0,w,f);ve(B[0],top,B[1],lauf+l,v1,w,f);ve(A[0],h.u,A[1],lauf,v0,w,f);ve(B[0],top,B[1],lauf+l,v1,w,f);ve(A[0],top,A[1],lauf,v1,w,f);lauf+=l}
+  if(h.r3){ // Dachflächen für jeden Grundriss (bauzettel-daecher.md, Auftrag 2026-11-18-2128): Flächen [x,z,Höhe über Traufe], Giebel senkrecht in der Wandfarbe
+   for(const Fq of h.r3.f){const t3=dreiecken(Fq).d;if(t3.length<3)continue;const A=t3[0],B=t3[1],C=t3[2],ux=B[0]-A[0],uy=B[2]-A[2],uz=B[1]-A[1],vx=C[0]-A[0],vy=C[2]-A[2],vz=C[1]-A[1];
+    let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;if(ny<0){nx=-nx;ny=-ny;nz=-nz}const nl=Math.hypot(nx,nz)||1,fa=ny>.999*Math.hypot(nx,ny,nz)?1:.86+.2*Math.max(0,-nx/nl*.5+nz/nl*.86),cc=dtv.map(c=>c*fa);
+    for(const q of t3){if(KIT)gv(dk,q[0],top+q[2],q[1],q[0],q[1],cc);else ve(q[0],top+q[2],q[1],0,-100,dc,ton*fa)}}
+   for(const G of h.r3.g){const x0=G[0][0],z0=G[0][1],L=G[G.length-1],dl=Math.hypot(L[0]-x0,L[1]-z0)||1,ux=(L[0]-x0)/dl,uz=(L[1]-z0)/dl,f=hell(uz,-ux)*ton;
+    const Q=G.map(p=>{const q=[(p[0]-x0)*ux+(p[1]-z0)*uz,p[2]];q.p=p;return q}),t3=dreiecken(Q).d;
+    for(const q of t3){const p=q.p;if(KIT){const c=F[1].map((v,j)=>v*f*hue[j]*1.08);gv(fk,p[0],top+p[2],p[1],q[0],(top+p[2])/g,c)}else ve(p[0],top+p[2],p[1],0,-100,w,f)}}}
+  else if(h.f&&P.length===4){ // Satteldach (1) oder Pultdach (2): First längs fr, Neigung fn; Giebel in der Wandfarbe
+   const E=i=>[P[(i+1)%4][0]-P[i%4][0],P[(i+1)%4][1]-P[i%4][1]],ln=v=>Math.hypot(v[0],v[1])||1,pa=i=>Math.abs((E(i)[0]*h.fr[0]+E(i)[1]*h.fr[1])/ln(E(i)));
+   let i0=pa(0)>=pa(1)?0:1;const tn=Math.tan(h.fn*Math.PI/180),Q=n=>P[(i0+n)%4],mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],tiefe=(ln(E(i0+1))+ln(E(i0+3)))/2;
+   const d3=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]),flaeche=(a,b,c,e,fa)=>{if(KIT){const L=d3(a,b),S=d3(b,c),cc=dtv.map(q=>q*fa);gv(dk,a[0],a[1],a[2],0,0,cc);gv(dk,b[0],b[1],b[2],L,0,cc);gv(dk,c[0],c[1],c[2],L,S,cc);gv(dk,a[0],a[1],a[2],0,0,cc);gv(dk,c[0],c[1],c[2],L,S,cc);gv(dk,e[0],e[1],e[2],0,S,cc);return}for(const q of[a,b,c,a,c,e])ve(q[0],q[1],q[2],0,-100,dc,ton*fa)},
+    wand=(pts,nx,nz)=>{const f=hell(s*nz,-s*nx)*ton;if(KIT){const c=F[1].map((q,j)=>q*f*hue[j]*1.08),o=pts[0];for(const q of pts){const dd=Math.hypot(q[0]-o[0],q[2]-o[2]);gv(fk,q[0],q[1],q[2],fm?.02+dd/9.6:dd,fm?h.s+(q[1]-top)/g:q[1],c)}return}for(const q of pts)ve(q[0],q[1],q[2],0,-100,w,f)};
+   const no=i=>{const e=E(i),l=ln(e);return[s*e[1]/l,-s*e[0]/l]};
+   if(h.f===1){const r=Math.min(7,tiefe/2*tn),R1=mid(Q(1),Q(2)),R2=mid(Q(3),Q(0)),n0=no(i0),n2=no(i0+2);
+    flaeche([Q(0)[0],top,Q(0)[1]],[Q(1)[0],top,Q(1)[1]],[R1[0],top+r,R1[1]],[R2[0],top+r,R2[1]],.86+.2*Math.max(0,-n0[0]*.5+n0[1]*.86));
+    flaeche([Q(2)[0],top,Q(2)[1]],[Q(3)[0],top,Q(3)[1]],[R2[0],top+r,R2[1]],[R1[0],top+r,R1[1]],.86+.2*Math.max(0,-n2[0]*.5+n2[1]*.86));
+    const g1=E(i0+1),g3=E(i0+3);wand([[Q(1)[0],top,Q(1)[1]],[Q(2)[0],top,Q(2)[1]],[R1[0],top+r,R1[1]]],g1[0]/ln(g1),g1[1]/ln(g1));wand([[Q(3)[0],top,Q(3)[1]],[Q(0)[0],top,Q(0)[1]],[R2[0],top+r,R2[1]]],g3[0]/ln(g3),g3[1]/ln(g3))}
+   else{const m0=mid(Q(0),Q(1)),m2=mid(Q(2),Q(3));if((m0[0]-m2[0])*h.fh[0]+(m0[1]-m2[1])*h.fh[1]<0)i0+=2;const r=Math.min(4.5,tiefe*tn),A=Q(0),Bq=Q(1),C=Q(2),Dq=Q(3); // A–B ist die hohe Traufe
+    flaeche([C[0],top,C[1]],[Dq[0],top,Dq[1]],[A[0],top+r,A[1]],[Bq[0],top+r,Bq[1]],.95);const e0=E(i0),e1=E(i0+1),e3=E(i0+3);
+    wand([[A[0],top,A[1]],[Bq[0],top,Bq[1]],[Bq[0],top+r,Bq[1]],[A[0],top,A[1]],[Bq[0],top+r,Bq[1]],[A[0],top+r,A[1]]],e0[0]/ln(e0),e0[1]/ln(e0));
+    wand([[Bq[0],top,Bq[1]],[C[0],top,C[1]],[Bq[0],top+r,Bq[1]]],e1[0]/ln(e1),e1[1]/ln(e1));wand([[Dq[0],top,Dq[1]],[A[0],top,A[1]],[A[0],top+r,A[1]]],e3[0]/ln(e3),e3[1]/ln(e3))}}
+  else if(KIT)for(const q of d)gv(dk,q[0],top,q[1],q[0],q[1],dtv);
+  else for(const q of d)ve(q[0],top,q[1],0,-100,dc,ton)}
+ // Schornstein am Kesselhaus: steht dort, wo die Karte ihn hat (Lage ist offen, siehe Bauzettel Abschnitt 8)
+ for(const[sx,sz,sh,rb,rt,zi]of D.tuerme){const g=hoehe(sx,sz)-.4,n=12;for(let i=0;i<n;i++){const w0=i*2*Math.PI/n,w1=(i+1)*2*Math.PI/n,wm=(w0+w1)/2,f=hell(Math.cos(wm),Math.sin(wm)),p=(w,r,y)=>[sx+Math.cos(w)*r,y,sz+Math.sin(w)*r],A=p(w0,rb,g),B=p(w1,rb,g),C=p(w1,rt,g+sh),E=p(w0,rt,g+sh);
+   for(const q of[A,B,C,A,C,E])ve(q[0],q[1],q[2],0,-100,zi,f);for(const q of[[sx,g+sh,sz],E,C])ve(q[0],q[1],q[2],0,-100,zi,.8)}}
+ SH=null;for(const[p1,p2,p3,p1b,p3b,p4,f]of KANTF)for(const q of[p1,p2,p3,p1,p3,p4]){if(KIT)gv('w_beton',q[0],q[1],q[2],q[0]+q[2],q[1],[.95*f,.93*f,.9*f]);else ve(q[0],q[1],q[2],0,-100,[168,160,150],f)}   // Seitenflächen der Bruchkanten (Kai, Kante) als Stein
+ koerper=puffer(new Float32Array(k));dreiecke+=koerper.n/3;
+ for(const key in grp){grp[key]=puffer(new Float32Array(grp[key]));dreiecke+=grp[key].n/3}kitG=grp;
+ dynB=puffer(new Float32Array(8*6*200),true);dynF=puffer(new Float32Array(8*6*4),true)}
+// ---------- Kollision: Haus-Vieleck ist die eine Wahrheit für Bild und Kollision ----------
+const KZ=24,KW=Math.ceil(WX/KZ),KH=Math.ceil(WZ/KZ),KG=Array.from({length:KW*KH},()=>[]);
+for(const h of D.haus){if(h.k===0)continue;let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const q of h.p){a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[0]);d=Math.max(d,q[1])}const e={p:h.p,a,b,c,d,y0:h.u,y1:h.z+h.h};
+ for(let j=Math.max(0,Math.floor((b-1)/KZ));j<=Math.min(KH-1,Math.floor((d+1)/KZ));j++)for(let i=Math.max(0,Math.floor((a-1)/KZ));i<=Math.min(KW-1,Math.floor((c+1)/KZ));i++)KG[j*KW+i].push(e)}
+function imPoly(x,z,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>z)!=(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+function abst2(x,z,a,b){const dx=b[0]-a[0],dz=b[1]-a[1],l=dx*dx+dz*dz||1;let t=((x-a[0])*dx+(z-a[1])*dz)/l;t=Math.max(0,Math.min(1,t));const ex=a[0]+t*dx-x,ez=a[1]+t*dz-z;return ex*ex+ez*ez}
+// Kollision mit Höhe (Bauzettel „Ufer und Kanten“, 14.11.): mit Fußhöhe y sperrt ein Körper nur, wenn er über die Füße reicht (Oberkante über y + 0,35 m) und nicht über dem Kopf endet (Unterkante unter y + 2 m)
+function blockiert(x,z,r,y){const i=Math.floor(x/KZ),j=Math.floor(z/KZ);if(i<0||j<0||i>=KW||j>=KH)return true;
+ for(const k of KG[j*KW+i]){if(x<k.a-r||x>k.c+r||z<k.b-r||z>k.d+r)continue;if(y!==undefined&&(k.y1<y+.35||k.y0>y+2))continue;if(imPoly(x,z,k.p))return true;for(let n=0;n<k.p.length;n++)if(abst2(x,z,k.p[n],k.p[(n+1)%k.p.length])<r*r)return true}
+ for(const s of D.tuerme){const d=s[3]+.2+r;if((x-s[0])**2+(z-s[1])**2<d*d)return true}return false}
+function frei(x,z,r,y){return x>r&&z>r&&x<WX-r&&z<WZ-r&&feldtyp(x,z)!==4&&!blockiert(x,z,r,y)}   // Bauwerk: das Feld der Karte (unter einer Brücke kann der Boden Wasser sein, auf der Platte läuft man trotzdem)
+// ---------- Zustand ----------
+const sp={x:D.start[0],z:D.start[1],blick:D.start[2],geht:0,phase:0,y:0,vy:0,luft:false,steh:0,rauchU:0,lvx:0,lvz:0,rennt:false};
+const kam={modus:+(Q.get('m')??1),gier:D.start[2],neig:-.08,hoehe:+(Q.get('h')??48),abst:2.4,seite:.55,hoch:1.6,look:0,lookT:9};
+// Sicht 4 „Flug“ (Auftrag 2026-11-18-1017): freie Kamera; die Figur bleibt stehen
+const flug={x:0,y:0,z:0,tempo:30};window.__flug=flug;
+let AL=null;
+function sprung(i){const o=D.orte[i];if(!o)return;zeigeSoll(o);sp.x=o.x;sp.z=o.z;sp.blick=kam.gier=o.blick;sp.y=0;sp.vy=0;sp.luft=false;AL=null;steht=o.unten?hoehe(o.x,o.z):undefined;if(kam.modus===3){flug.x=sp.x;flug.z=sp.z+30;flug.y=bodenY(sp.x,sp.z)+35;kam.gier=0;kam.neig=-.85}}
+if(Q.get('ort')!==null)sprung(+Q.get('ort'));if(Q.get('x')!==null){sp.x=+Q.get('x');sp.z=+Q.get('z')}if(Q.get('gier')!==null)sp.blick=kam.gier=+Q.get('gier');if(Q.get('neig')!==null)kam.neig=+Q.get('neig');
+const taste={};addEventListener('keydown',e=>{taste[e.code]=1;
+ if(e.code==='Digit1')sicht(0);if(e.code==='Digit2')sicht(1);if(e.code==='Digit3')sicht(2);if(e.code==='Digit4')sicht(3);if(e.code==='KeyV')sicht((kam.modus+1)%4);if(e.code==='KeyN'&&!e.repeat)namenSchalten();if(e.code==='KeyH'&&!e.repeat)devSchalten();if(e.code==='KeyM'&&!e.repeat)karteSchalten();if(e.code==='Escape'&&karteOffen)karteSchalten(false);if(e.code==='Space'&&!e.repeat)sprungTaste();if(e.code==='KeyC')kam.seite=-kam.seite;if(e.code==='KeyZ'&&!e.repeat)uhr.t+=3600;if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault()});
+addEventListener('keyup',e=>taste[e.code]=0);addEventListener('blur',()=>{for(const k in taste)taste[k]=0});
+let zieht=false;cv.addEventListener('mousedown',()=>{zieht=true;if(kam.modus>0&&cv.requestPointerLock)cv.requestPointerLock()});addEventListener('mouseup',()=>zieht=false);
+addEventListener('mousemove',e=>{if(kam.modus===0)return;if(document.pointerLockElement===cv||zieht){kam.gier+=e.movementX*.0032;kam.neig=Math.max(kam.modus===3?-1.55:-1.1,Math.min(kam.modus===3?1.3:.75,kam.neig-e.movementY*.0026))}});
+addEventListener('wheel',e=>{if(kam.modus===3)flug.tempo=Math.max(3,Math.min(400,flug.tempo*(e.deltaY>0?1/1.2:1.2)));else if(kam.modus===1)kam.abst=Math.max(1.2,Math.min(6,kam.abst+Math.sign(e.deltaY)*.2));else kam.hoehe=Math.max(20,Math.min(2600,kam.hoehe*(e.deltaY>0?1.12:1/1.12)))},{passive:true});
+const HILFE=['<b>W A S D</b> laufen · <b>Shift</b> rennen · <b>Mausrad</b> Kamerahöhe (bis über die ganze Stadt) · <b>1 2 3</b> oder <b>V</b> Sicht · <b>Leertaste</b> springen','<b>W A S D</b> laufen · <b>Maus</b> umsehen (Klick fängt die Maus, Esc gibt sie frei) · <b>Q E</b> drehen · <b>Shift</b> rennen · <b>Leertaste</b> springen · <b>Mausrad</b> Abstand · <b>C</b> Schulter wechseln','<b>W A S D</b> laufen · <b>Maus</b> umsehen · <b>Q E</b> drehen · <b>Shift</b> rennen · <b>Leertaste</b> springen','<b>Flug:</b> <b>Maus</b> schauen (Klick fängt die Maus, Esc gibt sie frei) · <b>W S</b> vor/zurück in Blickrichtung · <b>A D</b> seitwärts · <b>E Q</b> hoch/runter · <b>Shift</b> 4× schneller · <b>Mausrad</b> Grundtempo · <b>4</b> Flug, <b>1 2 3</b> zurück zur Figur'];
+function sicht(m){if(m===3&&kam.modus!==3){if(kam.modus===0){flug.x=sp.x;flug.z=sp.z+kam.hoehe*.35;flug.y=steht+kam.hoehe*.8;kam.gier=0;kam.neig=-.9}else{flug.x=eye[0];flug.y=eye[1]+2;flug.z=eye[2];kam.neig=Math.min(kam.neig,-.2)}}
+ if(m!==0&&m!==3&&kam.modus===3)kam.neig=Math.max(-1.1,Math.min(.75,kam.neig));if(m!==0&&kam.modus===0&&m!==3)kam.gier=sp.blick;if(m===0&&document.pointerLockElement)document.exitPointerLock();kam.modus=m;document.querySelectorAll('#sicht button').forEach(b=>b.classList.toggle('an',+b.dataset.m===m));
+ document.getElementById('hilfe').innerHTML=HILFE[m]+' · <b>N</b> Namen'+' · <b>Z</b> Uhr +1 h';document.getElementById('ego').style.display=m===2?'block':'none'}
+document.querySelectorAll('#sicht button').forEach(b=>b.onclick=()=>{sicht(+b.dataset.m);b.blur()});
+// Sprungpunkte in Gruppen (13.11., 23:57): „Stadt ansehen“ ganz oben und offen, die übrigen Gruppen zugeklappt; Klick auf eine Gruppe klappt sie auf
+{const d=document.getElementById('devliste'),REIHE=['Stadt ansehen','Offene Befunde','Brücken und Wasser','Plätze und Hang','Läden','Gebäude','Sonderbauten','Hochbahn und Durchfahrten','Start und Viertel'],G={};
+ D.orte.forEach((o,i)=>{const k=o.k||'Weitere';(G[k]||(G[k]=[])).push(i)});
+ for(const k of[...REIHE.filter(k=>G[k]),...Object.keys(G).filter(k=>!REIHE.includes(k))]){const g=document.createElement('details');if(k==='Stadt ansehen')g.open=true;g.className=k==='Stadt ansehen'?'neu':'';
+  const sm=document.createElement('summary');sm.textContent=k+' ('+G[k].length+')';g.appendChild(sm);
+  for(const i of G[k]){const o=D.orte[i],b=document.createElement('button');b.textContent='→ '+o.n.replace(/^Test: /,'');b.title=o.n;b.onclick=()=>{sprung(i);b.blur()};g.appendChild(b)}
+  d.appendChild(g)}}
+// Entwickler-Hilfen auf- und zuklappen (13.11., 16:12: „überdeckt den halben Screen und man kann ihn nicht ausschalten“) – Klick auf den Kopf oder Taste H; zu beim Start
+function devSchalten(){const d=document.getElementById('dev');d.classList.toggle('zu');document.getElementById('devkopf').firstChild.textContent=d.classList.contains('zu')?'Entwickler-Hilfen ▸ ':'Entwickler-Hilfen ▾ '}
+document.getElementById('devkopf').onclick=devSchalten;window.__dev=devSchalten;
+const GRAV=11;
+// Springen, ganz einfach (Stand der Probe, 12.11., 17:26): keine Puste, keine Fitness, kein Sturz. Weitere Mechaniken werden einzeln entworfen.
+// Soll-Text am Sprungpunkt (14.11., 20:59: „eine Beschreibung wie es aussehen sollte“): was man hier sieht, was noch fehlt, dazu die Farben des Rohbaus
+var LEGENDE=D.legende||[['#868482','Fahrbahn'],['#cdc6b8','Gehweg, Weg, Pflaster'],['#a6b28a','Grün'],['#d6cdb0','Bauland, Hof'],['#8ca6b4','Wasser']];
+function zeigeSoll(o){const e=document.getElementById('soll');if(!o||!(o.soll||o.fehlt)){e.style.display='none';return}
+ e.innerHTML='<span class="x" onclick="this.parentNode.style.display=\'none\'">✕</span><b class="t">'+o.n+'</b>'+(o.soll?'<div class="z"><b>Soll:</b> '+o.soll+'</div>':'')+(o.fehlt?'<div class="z"><b>Noch nicht da:</b> '+o.fehlt+'</div>':'')+'<div class="leg">'+LEGENDE.map(([f,t])=>'<i style="background:'+f+'"></i>'+t).join('')+'</div>';e.style.display='block'}
+// Karte (M, Wunsch 14.11., 21:01): Plan der Stadt mit deiner Lage und den Sprungpunkten; Klick springt dorthin
+let karteOffen=false,karteIm=null;
+function karteZeichnen(){if(!karteOffen||!karteIm)return;const c=document.getElementById('kartebild'),x=c.getContext('2d'),f=c.width/WX;x.drawImage(karteIm,0,0,c.width,c.height);
+ D.orte.forEach(o=>{if(!o.neu)return;x.fillStyle='#f2c230';x.strokeStyle='#2b2620';x.beginPath();x.arc(o.x*f,o.z*f,5,0,7);x.fill();x.stroke()});
+ const px=sp.x*f,pz=sp.z*f;x.fillStyle='#c0392b';x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(px,pz,7,0,7);x.fill();x.stroke();x.beginPath();x.moveTo(px,pz);x.lineTo(px+Math.sin(sp.blick)*16,pz-Math.cos(sp.blick)*16);x.stroke();x.lineWidth=1}
+function karteSchalten(an){if(!D.karte)return;karteOffen=an??!karteOffen;const k=document.getElementById('karte');k.style.display=karteOffen?'flex':'none';
+ if(karteOffen&&!karteIm){karteIm=new Image();karteIm.onload=()=>{const c=document.getElementById('kartebild');c.width=karteIm.width;c.height=karteIm.height;karteZeichnen()};karteIm.src=D.karte.src}else karteZeichnen()}
+document.getElementById('kartebild').addEventListener('click',e=>{const c=e.target,r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*WX,z=(e.clientY-r.top)/r.height*WZ;
+ sp.x=x;sp.z=z;sp.y=0;sp.vy=0;sp.luft=false;AL=null;steht=undefined;zeigeSoll(null);karteSchalten(false)});
+setInterval(karteZeichnen,250);
+function sprungTaste(){if(sp.luft)return;sp.vy=3.6;sp.luft=true;ascheAb()}
+// Automatischer Lauf entlang des Wegs Bahnhof -> Tor (nur für die Abnahme, Punkt 2 des Bauzettels): benutzt dieselbe Bewegung und Kollision wie die Tasten
+window.__autolauf=(tempo=14,welcher=0)=>{sprung(0);AL={weg:D.wege[welcher],i:0,tempo,t:0,still:0,lx:sp.x,lz:sp.z,fertig:false,haengt:false};window.__al=AL;return AL};
+// Uhr (nur für Tag und Nacht, Licht und Himmel): 1 Spielminute = 2 s echte Zeit, Start 8 Uhr; ?uhr=<Stunde> stellt sie beim Laden, Z eine Stunde vor
+const uhr={t:(+(Q.get('uhr')??8))*3600,tempo:30};window.__uhr=uhr;
+function schritt(dt){
+ uhr.t+=dt*uhr.tempo;if(kam.modus===3){flugSchritt(dt);return}
+ if(kam.modus!==0)kam.gier+=((taste.KeyE||taste.ArrowRight?1:0)-(taste.KeyQ||taste.ArrowLeft?1:0))*dt*2.2;
+ kippeSchritt(dt);
+ const vor=(taste.KeyW||taste.ArrowUp?1:0)-(taste.KeyS||taste.ArrowDown?1:0),quer=(taste.KeyD?1:0)-(taste.KeyA?1:0);
+ let vx=0,vz=0,tempoAL=0;
+ if(AL){const p=AL.weg[AL.i],dx=p[0]-sp.x,dz=p[1]-sp.z;if(Math.hypot(dx,dz)<2.2){AL.i++;if(AL.i>=AL.weg.length){AL.fertig=true;AL=null}}else{vx=dx;vz=dz;tempoAL=AL.tempo}
+  if(AL){AL.t+=dt;AL.still+=dt;if(Math.hypot(sp.x-AL.lx,sp.z-AL.lz)>1){AL.lx=sp.x;AL.lz=sp.z;AL.still=0}if(AL.still>4){AL.haengt=true;AL.wo=[sp.x,sp.z];AL=null}}}
+ else if(kam.modus===0){vx=quer+((taste.ArrowRight?1:0)-(taste.ArrowLeft?1:0));vz=-vor}else{const s=Math.sin(kam.gier),c=Math.cos(kam.gier);vx=s*vor+c*quer;vz=-c*vor+s*quer}
+ const l=Math.hypot(vx,vz),schnell=!!taste.KeyX&&l>0,rennt=(!!(taste.ShiftLeft||taste.ShiftRight)||schnell||tempoAL>0)&&l>0;
+ if(sp.luft){sp.vy-=GRAV*dt;sp.y+=sp.vy*dt;const nx=sp.x+sp.lvx*dt,nz=sp.z+sp.lvz*dt;if(gang(nx,sp.z,.38))sp.x=nx;if(gang(sp.x,nz,.38))sp.z=nz;
+  if(sp.y<=0&&sp.vy<0){sp.y=0;sp.luft=false;ascheAb()}sp.geht=0;return}
+ sp.geht=l>0?1:0;
+ if(l>0){const tempo=tempoAL||(schnell?((taste.ShiftLeft||taste.ShiftRight)?120:32):rennt?5.6:2.3),n=Math.max(1,Math.ceil(tempo*dt/.3)),v=tempo*dt/l/n;sp.lvx=vx/l*Math.min(tempo,5.6);sp.lvz=vz/l*Math.min(tempo,5.6);
+  for(let i=0;i<n;i++){const nx=sp.x+vx*v,nz=sp.z+vz*v;if(gang(nx,sp.z,.38))sp.x=nx;if(gang(sp.x,nz,.38))sp.z=nz}
+  const ziel=Math.atan2(vx,-vz);sp.blick+=winkel(ziel-sp.blick)*Math.min(1,dt*12);if(rennt&&!sp.rennt)ascheAb();sp.rennt=rennt;sp.phase+=dt*(sp.rennt?13:8);sp.steh=0;sp.rauchU=0}
+ else{sp.lvx=sp.lvz=0;sp.rennt=false;sp.steh+=dt;const w=sp.steh%9;sp.rauchU=w>6?Math.min(1,(w-6)/.5,(9-w)/.5):0}
+ if(kam.modus===2&&!AL)sp.blick=kam.gier}
+function flugSchritt(dt){const cs=Math.cos(kam.neig),r=[Math.sin(kam.gier)*cs,Math.sin(kam.neig),-Math.cos(kam.gier)*cs],re=[Math.cos(kam.gier),0,Math.sin(kam.gier)];
+ const vor=(taste.KeyW||taste.ArrowUp?1:0)-(taste.KeyS||taste.ArrowDown?1:0),quer=(taste.KeyD?1:0)-(taste.KeyA?1:0),hoch=(taste.KeyE||taste.Space?1:0)-(taste.KeyQ?1:0);
+ const v=flug.tempo*((taste.ShiftLeft||taste.ShiftRight)?4:1)*dt;flug.x+=(r[0]*vor+re[0]*quer)*v;flug.z+=(r[2]*vor+re[2]*quer)*v;flug.y+=(r[1]*vor+hoch)*v;
+ if(taste.ArrowLeft)kam.gier-=dt*1.6;if(taste.ArrowRight)kam.gier+=dt*1.6;
+ flug.x=Math.max(-300,Math.min(WX+300,flug.x));flug.z=Math.max(-300,Math.min(WZ+300,flug.z));flug.y=Math.max(bodenY(flug.x,flug.z)+1.5,Math.min(3000,flug.y))}   // nicht unter den Boden, nicht weit aus der Stadt
+// Kippe in der Brustkamera (unverändert aus der Probe): gezeichnete Stufen, Asche fällt bei jedem Ruck
+const kip={stufe:0,seit:0,ruhe:0,pause:0,t:0},flocken=[];let gierAlt=0;
+function ascheAb(){if(kip.pause>0||kip.ruhe<1.2)return;kip.ruhe=0;kip.seit=0;const letzte=kip.stufe>=D.ego.stufen.length-1;flocken.push({t:0,x:0,y:0,vx:(Math.random()-.5)*30,vy:20,stummel:letzte,von:kip.stufe,neu:true});if(letzte)kip.pause=3;else kip.stufe++}
+function kippeSchritt(dt){kip.t+=dt;kip.ruhe+=dt;const dg=Math.abs(winkel(kam.gier-gierAlt))/Math.max(dt,.001);gierAlt=kam.gier;if(dg>5)ascheAb();
+ if(kip.pause>0){kip.pause-=dt;if(kip.pause<=0){kip.stufe=0;kip.seit=0}return}
+ kip.seit+=dt;if(kip.seit>14)ascheAb()}
+// ---------- Zeichnen ----------
+let figurTon=null;let dyn=new Map(),eye=[0,0,0],VP,rechts=[1,0,0],gy=0;
+function dq(t,P,U,c){let a=dyn.get(t);if(!a){a=[];dyn.set(t,a)}const T_=figurTon||[1,1,1];for(const i of[0,1,2,0,2,3])a.push(P[i][0],P[i][1],P[i][2],U[i][0],U[i][1],c*T_[0],c*T_[1],c*T_[2])}
+function lieger(t,x,y,z,blick,w,h){const f=[Math.sin(blick)*h/2,-Math.cos(blick)*h/2],r=[Math.cos(blick)*w/2,Math.sin(blick)*w/2];dq(t,[[x+f[0]-r[0],y,z+f[1]-r[1]],[x+f[0]+r[0],y,z+f[1]+r[1]],[x-f[0]+r[0],y,z-f[1]+r[1]],[x-f[0]-r[0],y,z-f[1]-r[1]]],[[0,0],[1,0],[1,1],[0,1]],1)}
+// Gliederpuppe (unverändert aus der Probe, nur auf die Bodenhöhe gy gestellt)
+const GANG={steht:{A:0,B:0,C:0,E:.06,L:-.02,K:0},geht:{A:.42,B:.95,C:.3,E:.22,L:-.06,K:.025},rennt:{A:.74,B:1.55,C:.6,E:1.25,L:-.2,K:.03}};
+const rot2=(v,a)=>{const c=Math.cos(a),s=Math.sin(a);return[v[0]*c-v[1]*s,v[0]*s+v[1]*c]},add2=(a,b)=>[a[0]+b[0],a[1]+b[1]],sub2=(a,b)=>[a[0]-b[0],a[1]-b[1]];
+function zustand(){return sp.luft?'luft':sp.geht?(sp.rennt?'rennt':'geht'):sp.rauchU>0?'raucht':'steht'}
+function lagen(R,x,z,sg,W,oy,hell){let lage=0;const ex=eye[0]-x,ez=eye[2]-z,el=Math.hypot(ex,ez)||1,nx=ex/el,nz=ez/el;
+ return(n,pv,w,c,sy=1,flip=false)=>{lage++;const t=R.teile[n];let r=t.recht,u=t.uv;if(flip){r=[-r[2],r[1],-r[0],r[3]];u=[u[2],u[1],u[0],u[3]]}
+  const P=[[r[0],r[3]],[r[2],r[3]],[r[2],r[1]],[r[0],r[1]]].map(e=>{const q=rot2(add2(pv,rot2([e[0],e[1]*sy],w)),W);return[x+rechts[0]*sg*q[0]+nx*lage*.004,gy+Math.max(.01,q[1]+oy),z+rechts[2]*sg*q[0]+nz*lage*.004]});
+  dq(R.tex,P,[[u[0],u[1]],[u[2],u[1]],[u[2],u[3]],[u[0],u[3]]],c*hell)}}
+function puppeS(x,z,sg,st,tau,hell){const R=D.rig.s,G=R.gelenke,m=st==='rennt'?GANG.rennt:st==='geht'?GANG.geht:GANG.steht;
+ const bein=t=>({th:m.A*Math.sin(t),kb:m.B*Math.pow(Math.max(0,Math.cos(t+Math.PI/4)),2),fz:m.A*.35*Math.max(0,Math.sin(t))}),arm=t=>{const ua=m.L-m.C*Math.sin(t);return{ua,fa:ua+m.E+m.C*.5*Math.max(0,-Math.sin(t))}};
+ let b1=bein(tau),b2=bein(tau+Math.PI),a1=arm(tau),a2=arm(tau+Math.PI),L=m.L,ko=m.L*.4+m.K*Math.sin(2*tau),W=0,oy=0,boden=true;
+ if(st==='raucht'){const u=sp.rauchU;a1={ua:.55*u,fa:.06+2.7*u}}
+ if(st==='luft'){const auf=sp.vy>0;b1=auf?{th:1,kb:1.5,fz:0}:{th:.5,kb:.35,fz:.2};b2=auf?{th:.15,kb:.9,fz:0}:{th:-.25,kb:.5,fz:0};a1=auf?{ua:1.3,fa:1.9}:{ua:2.2,fa:2.5};a2=auf?{ua:-.5,fa:.2}:{ua:1.7,fa:2.1};L=-.16;ko=-.05;boden=false;oy=sp.y}
+ const kin=b=>{const sh=b.th-b.kb,knie=add2(G.huefte,rot2(sub2(G.knie,G.huefte),b.th)),kn=add2(knie,rot2(sub2(G.knoechel,G.knie),sh));return{th:b.th,sh,knie,kn,fu:sh*.45+b.fz}},k1=kin(b1),k2=kin(b2);
+ if(boden)oy=G.knoechel[1]-Math.min(k1.kn[1],k2.kn[1]);
+ const hals=add2(G.huefte,rot2(sub2(G.hals,G.huefte),L)),schu=add2(G.huefte,rot2(sub2(G.schulter,G.huefte),L)),ell=a=>add2(schu,rot2(sub2(G.ellbogen,G.schulter),a.ua)),teil=lagen(R,x,z,sg,W,oy,hell);
+ teil('oberarm',schu,a2.ua,.8);teil('unterarm',ell(a2),a2.fa,.8);teil('schenkel',G.huefte,k2.th,.82);teil('wade',k2.knie,k2.sh,.82);teil('fuss',k2.kn,k2.fu,.82);
+ teil('rumpf',G.huefte,L,1);teil('kopf',hals,ko,1);
+ teil('schenkel',G.huefte,k1.th,1);teil('wade',k1.knie,k1.sh,1);teil('fuss',k1.kn,k1.fu,1);teil('oberarm',schu,a1.ua,1);teil('unterarm',ell(a1),a1.fa,1)}
+function puppeV(x,z,v,st,tau,hell){const R=D.rig[v],G=R.gelenke,m=st==='rennt'?GANG.rennt:st==='geht'?GANG.geht:GANG.steht,s=Math.sin(tau),p=Math.max(0,s),n=Math.max(0,-s);
+ let l1=m.A*.22*p,l2=m.A*.22*n,s1=1-m.A*.3*p,s2=1-m.A*.3*n,sway=m.A*.05*s,W=m.A*.045*s,aL=.03+m.C*.12,aR=.03+m.C*.12,kL=1-m.C*.3*p,kR=1-m.C*.3*n,oy=m.A*.03*Math.abs(Math.cos(tau));
+ if(st==='luft'){const auf=sp.vy>0;l1=l2=0;s1=auf?.7:.92;s2=auf?.78:.95;aL=aR=auf?.9:2.3;kL=kR=1;oy=sp.y+(auf?.12:0);W=0;sway=0}
+ const teil=lagen(R,x+rechts[0]*sway,z+rechts[2]*sway,1,W,oy,hell);
+ teil('bein_l',[G.bein_l[0],G.bein_l[1]+l1],0,1,s1);teil('bein_r',[G.bein_r[0],G.bein_r[1]+l2],0,1,s2);teil('rumpf',G.rumpf,0,1);teil('kopf',G.hals,m.K*s,1);
+ teil('arm',G.schulter_l,-aL,1,kL,true);teil('arm',G.schulter_r,aR,1,kR)}
+function figur(x,z,blick){
+ if(kam.modus===0){const wk=sp.geht?[.06,0,-.06,0][Math.floor(sp.phase)%4]:0,gr=1.25*(1+sp.y*.12);lieger(D.oben[0],x,gy+1.2+sp.y,z,blick+wk,D.oben[1]*gr,D.oben[2]*gr);return}
+ if(kam.modus===2)return;
+ const zu=Math.atan2(x-eye[0],-(z-eye[2])),rel=winkel(blick-zu),a=Math.abs(rel),kz=a<Math.PI/4?'h':a>3*Math.PI/4?'v':'s',st=zustand(),tau=Math.floor(sp.phase*1.5)/1.5/(sp.rennt?5:6)*2*Math.PI;
+ if(kz==='s')puppeS(x,z,rel<0?-1:1,st,tau,1);else puppeV(x,z,kz,st,tau,1)}
+const egoC=document.getElementById('ego'),eg=egoC.getContext('2d'),kinnB=new Image();kinnB.src=D.ego.kinn;const bild1=o=>{const i=new Image();i.src=o.src;return i},stufB=D.ego.stufen.map(bild1),aschB=D.ego.asche.map(bild1);
+function egoBild(huepf,dt){const w=egoC.width=innerWidth,h=egoC.height=innerHeight;eg.clearRect(0,0,w,h);if(!kinnB.complete||!stufB[0].complete)return;
+ const ch=h*.24,cw=ch*D.ego.seiten,kx=(w-cw)/2+Math.sin(sp.phase*.5)*sp.geht*7,ky=-ch*.1+huepf*180-sp.vy*3;
+ const mx=kx+cw*D.ego.mund[0],my=ky+ch*D.ego.mund[1],voll=h*.3,wk=Math.PI/2+.16+Math.sin(sp.phase*.5)*sp.geht*.05+Math.sin(kip.t*1.3)*.012,S=D.ego.stufen[kip.stufe],innen=voll*.07;let tip=[mx,my];
+ if(kip.pause<=0){eg.save();eg.translate(mx,my);eg.rotate(wk);eg.scale(.72,1);eg.drawImage(stufB[kip.stufe],-innen,-S.h*voll/2,S.w*voll,S.h*voll);eg.restore();const L=(S.w*voll-innen)*.72;tip=[mx+Math.cos(wk)*L,my+Math.sin(wk)*L]}
+ eg.drawImage(kinnB,kx,ky,cw,ch);
+ for(let i=flocken.length-1;i>=0;i--){const f=flocken[i];if(f.neu){f.neu=false;f.x=tip[0];f.y=tip[1]}f.t+=dt;f.vy+=520*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.y>h+60){flocken.splice(i,1);continue}
+  if(f.stummel){const Tt=D.ego.stufen[f.von];eg.save();eg.translate(f.x,f.y);eg.rotate(wk+f.t*5);eg.drawImage(stufB[f.von],-Tt.w*voll/2,-Tt.h*voll/2,Tt.w*voll,Tt.h*voll);eg.restore()}
+  else{const k=Math.min(aschB.length-1,Math.floor(f.t/.13)),A=D.ego.asche[k];eg.save();eg.translate(f.x,f.y);eg.rotate(wk-.4);eg.drawImage(aschB[k],-A.w*voll/2,-A.h*voll/2,A.w*voll,A.h*voll);eg.restore()}}}
+// ---------- Namen zum Einschalten (Taste N, Lieferung 2): schwebende Schilder über Sonderbauten, Stationen, benannten Häusern, Läden und Orten ----------
+let namenAn=false;const NAMEN=D.namen||[],namenEl=document.getElementById('namen'),namenPool=[];
+function namenSchalten(an){namenAn=an===undefined?!namenAn:!!an;namenEl.style.display=namenAn?'block':'none'}
+function namenZeigen(VP,eye){if(!namenAn)return;const sicht=[];
+ for(const n of NAMEN){const dx=n[1]-eye[0],dy=n[3]-eye[1],dz=n[2]-eye[2],d=Math.hypot(dx,dy,dz);if(d>(n[4]?170:900))continue;
+  const w=VP[3]*n[1]+VP[7]*n[3]+VP[11]*n[2]+VP[15];if(w<.5)continue;const x=(VP[0]*n[1]+VP[4]*n[3]+VP[8]*n[2]+VP[12])/w,y=(VP[1]*n[1]+VP[5]*n[3]+VP[9]*n[2]+VP[13])/w;if(Math.abs(x)>1.05||Math.abs(y)>1.05)continue;sicht.push([d,x,y,n])}
+ sicht.sort((a,b)=>a[0]-b[0]);const N=Math.min(sicht.length,48);
+ for(let i=0;i<N;i++){let e=namenPool[i];if(!e){e=namenPool[i]=document.createElement('i');namenEl.appendChild(e)}const[d,x,y,n]=sicht[i];if(e.textContent!==n[0])e.textContent=n[0];e.className=n[4]?'':'w';e.style.display='';e.style.left=((x+1)/2*innerWidth).toFixed(0)+'px';e.style.top=((1-y)/2*innerHeight).toFixed(0)+'px';e.style.opacity=d>(n[4]?120:650)?.55:1}
+ for(let i=N;i<namenPool.length;i++)namenPool[i].style.display='none';window.__namenSichtbar=N}
+window.__namen=namenSchalten;
+function zeichne(dt){
+ const w=cv.width=Math.floor(innerWidth*Math.min(devicePixelRatio,2)),h=cv.height=Math.floor(innerHeight*Math.min(devicePixelRatio,2));gl.viewport(0,0,w,h);
+ const huepf=sp.geht?Math.abs(Math.sin(Math.floor(sp.phase)*Math.PI/2+.4))*.045:0;let ziel,auf=[0,1,0],fov=1.05,nebel=1700;gy=bodenY(sp.x,sp.z,steht);steht=gy;
+ let hO=kam.hoehe;if(kam.modus===0){eye=[sp.x,gy+hO,sp.z+.01];ziel=[sp.x,gy,sp.z];auf=[0,0,-1];fov=.9;nebel=0;rechts=[1,0,0]}
+ else if(kam.modus===3){const cs=Math.cos(kam.neig),r=[Math.sin(kam.gier)*cs,Math.sin(kam.neig),-Math.cos(kam.gier)*cs];rechts=[Math.cos(kam.gier),0,Math.sin(kam.gier)];eye=[flug.x,flug.y,flug.z];ziel=[eye[0]+r[0],eye[1]+r[1],eye[2]+r[2]];fov=1.1;nebel=flug.y-bodenY(flug.x,flug.z)>80?0:2500;if(Math.abs(r[1])>.999)auf=[Math.sin(kam.gier),0,-Math.cos(kam.gier)]}
+ else{const cs=Math.cos(kam.neig),r=[Math.sin(kam.gier)*cs,Math.sin(kam.neig),-Math.cos(kam.gier)*cs];rechts=[Math.cos(kam.gier),0,Math.sin(kam.gier)];
+  if(kam.modus===2){eye=[sp.x,gy+D.ego.hoehe+huepf*.6+sp.y,sp.z];fov=1.25}
+  else{let sv=kam.seite;for(;Math.abs(sv)>.05&&blockiert(sp.x+rechts[0]*sv,sp.z+rechts[2]*sv,.2);sv*=.6);const A=kam.abst,tp=[sp.x+rechts[0]*sv,gy+kam.hoch+sp.y*.85,sp.z+rechts[2]*sv];let k=1;for(;k>.12;k-=.06){if(!blockiert(tp[0]-r[0]*A*k,tp[2]-r[2]*A*k,.22))break}
+   const ex=tp[0]-r[0]*A*k,ez=tp[2]-r[2]*A*k;eye=[ex,Math.max(bodenY(ex,ez,steht)+.35,tp[1]-r[1]*A*k),ez];fov=1.12}
+  ziel=[eye[0]+r[0],eye[1]+r[1],eye[2]+r[2]]}
+ VP=mul(persp(fov,w/h,kam.modus===0?Math.max(.5,hO*.02):.3,kam.modus===0?hO+400:7000),lookAt(eye,ziel,auf));
+ namenZeigen(VP,eye);
+ gl.clearColor(.937,.914,.863,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
+ const setz=p=>{gl.useProgram(p);gl.uniformMatrix4fv(gl.getUniformLocation(p,'VP'),false,VP);gl.uniform3fv(gl.getUniformLocation(p,'eye'),eye);gl.uniform3f(gl.getUniformLocation(p,'nebelf'),.937,.914,.863);gl.uniform1f(gl.getUniformLocation(p,'nebel'),nebel)};
+ let rufe=0;
+ const bf=p=>{gl.uniform1f(gl.getUniformLocation(p,'fs'),BF.w);gl.uniform1f(gl.getUniformLocation(p,'fk'),BF.k)};
+ if(D.kit){setz(P_GRUND);bf(P_GRUND);[['F','boden'],['A','k_b_asphalt'],['G','k_b_gehweg'],['W','k_b_wiese'],['H','k_b_hof'],['S','k_b_wasser'],['N','k_b_sand']].forEach(([u,t],i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tex[t]);gl.uniform1i(gl.getUniformLocation(P_GRUND,u),i)});gl.uniform1f(gl.getUniformLocation(P_GRUND,'wsp'),0);gl.activeTexture(gl.TEXTURE0)}
+ else{setz(P_BODEN);bf(P_BODEN);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex.boden);gl.uniform1i(gl.getUniformLocation(P_BODEN,'F'),0);gl.uniform1f(gl.getUniformLocation(P_BODEN,'hatGr'),tex.gruen?1:0);if(tex.gruen){gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex.gruen);gl.uniform1i(gl.getUniformLocation(P_BODEN,'GR'),1);gl.activeTexture(gl.TEXTURE0)}}gl.bindVertexArray(boden.vao);gl.drawArrays(gl.TRIANGLES,0,boden.n);rufe++;
+ if(formB&&P_FORM){setz(P_FORM);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(-1,-2);gl.bindVertexArray(formB.vao);gl.drawArrays(gl.TRIANGLES,0,formB.n);gl.disable(gl.POLYGON_OFFSET_FILL);rufe++}
+ if(spiegelB){if(D.kit){gl.useProgram(P_GRUND);gl.uniform1f(gl.getUniformLocation(P_GRUND,'wsp'),1)}else{setz(P_FARBE);if(tex.gruen){gl.uniform1f(gl.getUniformLocation(P_FARBE,'wmask'),1);gl.uniform2f(gl.getUniformLocation(P_FARBE,'welt'),WX,WZ);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex.gruen);gl.uniform1i(gl.getUniformLocation(P_FARBE,'GR'),1);gl.activeTexture(gl.TEXTURE0)}}gl.bindVertexArray(spiegelB.vao);gl.drawArrays(gl.TRIANGLES,0,spiegelB.n);rufe++;if(!D.kit&&tex.gruen)gl.uniform1f(gl.getUniformLocation(P_FARBE,'wmask'),0);if(D.kit)gl.uniform1f(gl.getUniformLocation(P_GRUND,'wsp'),0)}
+ // Markierungen: flach auf dem Boden, gegen Flimmern nach vorn geschoben
+ if(markB){setz(P_FARBE);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(-1,-4);gl.bindVertexArray(markB.vao);gl.drawArrays(gl.TRIANGLES,0,markB.n);gl.disable(gl.POLYGON_OFFSET_FILL);rufe++}
+ setz(P_FARBE);gl.bindVertexArray(koerper.vao);gl.drawArrays(gl.TRIANGLES,0,koerper.n);rufe++;
+ if(D.kit){setz(P_KIT);gl.uniform1i(gl.getUniformLocation(P_KIT,'T'),0);for(const key in kitG){gl.uniform1f(gl.getUniformLocation(P_KIT,'modus'),key[0]==='f'?1:0);gl.uniform1f(gl.getUniformLocation(P_KIT,'skala'),KSKALA[key]||6);gl.bindTexture(gl.TEXTURE_2D,tex['k_'+key]);gl.bindVertexArray(kitG[key].vao);gl.drawArrays(gl.TRIANGLES,0,kitG[key].n);rufe++}}
+ dyn=new Map();figur(sp.x,sp.z,sp.blick);
+ setz(P_TEX);gl.uniform1i(gl.getUniformLocation(P_TEX,'T'),0);let dynD=0;
+ for(const[t,a]of dyn){const f=new Float32Array(a);gl.bindVertexArray(dynB.vao);gl.bindBuffer(gl.ARRAY_BUFFER,dynB.b);gl.bufferData(gl.ARRAY_BUFFER,f,gl.DYNAMIC_DRAW);gl.bindTexture(gl.TEXTURE_2D,tex[t]);gl.drawArrays(gl.TRIANGLES,0,f.length/8);rufe++;dynD+=f.length/24}
+ // Von weit oben ist die Figur zu klein: ein roter Punkt zeigt, wo sie steht (Entwickler-Hilfe)
+ if(kam.modus===0&&kam.hoehe>95){const s=kam.hoehe*.012,y=gy+2,c=[.82,.2,.16],q=[[sp.x-s,sp.z-s],[sp.x+s,sp.z-s],[sp.x+s,sp.z+s],[sp.x-s,sp.z-s],[sp.x+s,sp.z+s],[sp.x-s,sp.z+s]],f=new Float32Array(48);q.forEach((e,i)=>f.set([e[0],y,e[1],0,-100,...c],i*8));
+  setz(P_FARBE);gl.disable(gl.DEPTH_TEST);gl.bindVertexArray(dynF.vao);gl.bindBuffer(gl.ARRAY_BUFFER,dynF.b);gl.bufferData(gl.ARRAY_BUFFER,f,gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,6);rufe++}
+ if(kam.modus===2)egoBild(huepf,dt);
+ return{rufe,dreiecke:Math.round(dreiecke+dynD)}}
+let zuletzt=performance.now(),ms=[],stand={},ladezeit=0;
+function lauf(t){const echt=t-zuletzt,dt=Math.min(.05,echt/1000);zuletzt=t;schritt(dt);const a=performance.now(),z=zeichne(dt);gl.flush();ms.push(echt);if(ms.length>90)ms.shift();   // echte Bildzeit messen (bis 13.11. stand hier die auf 50 ms begrenzte Spielzeit – die Anzeige zeigte nie unter 20 Bilder/s)
+ const m=ms.reduce((x,y)=>x+y,0)/ms.length;stand={fps:1000/m,ms:m,cpu:performance.now()-a,...z,modus:kam.modus,x:sp.x,z:sp.z,y:sp.y,boden:gy,zustand:zustand(),ladezeit};window.__stand=stand;
+ if(Math.floor(t/250)!==Math.floor((t-dt*1000)/250)){document.getElementById('mess').innerHTML=`<b>${stand.fps.toFixed(0)}</b> Bilder/s · ${m.toFixed(1)} ms<br>${z.dreiecke.toLocaleString('de')} Dreiecke · ${z.rufe} Zeichenrufe<br>${D.info.haeuser.toLocaleString('de')} Häuser, ${D.haus.length-D.info.haeuser} Bauteile · Datei __MB__ MB<br>geladen in ${ladezeit.toFixed(1)} s`;
+  document.getElementById('ort').innerHTML=`Feld <b>${Math.floor(sp.x/FM)}, ${Math.floor(sp.z/FM)}</b> · ${TYPNAME[feldtyp(sp.x,sp.z)===9?9:typ(sp.x,sp.z)]||'–'}<br>Viertel <b>${viertel(sp.x,sp.z)}</b> · Höhe <b>${gy.toFixed(1).replace('.',',')} m</b>`+`<br>Uhr <b>${String(Math.floor(uhr.t/3600)%24).padStart(2,'0')}:${String(Math.floor(uhr.t/60)%60).padStart(2,'0')}</b>`}
+ requestAnimationFrame(lauf)}
+
+window.__gangP=(x,z,r)=>gang(x,z,r);window.__stehtAuf=(x,z)=>{steht=bodenY(x,z)};window.__schritt=(dt,n)=>{for(let i=0;i<n;i++)schritt(dt)};window.__taste=taste;
+window.__kantenZellen=()=>{const r=[];if(GCB)for(let j=0;j<GH-1;j++)for(let i=0;i<GW-1;i++)if(GCB[j*(GW-1)+i])r.push([i,j]);return r};window.__frei=frei;window.__blockiert=blockiert;window.__hoehe=hoehe;window.__boden=bodenY;window.__gang=gang;window.__steht=v=>{if(v!==undefined)steht=v===null?undefined:v;return steht};window.__typ=typ;window.__feldtyp=feldtyp;window.__bodenAbstand=(x,z)=>BF?bodenAbstand(x,z):null;window.__sprung=sprung;window.__sp=sp;window.__kam=kam;window.__sicht=sicht;
+laden().then(()=>{bauen();if(D.kit)document.getElementById('kopf').innerHTML='<b>THE BLOCK · Grundfassung</b><small>'+D.info.karte+' · Grundfassung: nur Stadt, ohne Spielsysteme</small>';sicht(kam.modus);ladezeit=(performance.now()-T0)/1000;window.__fertig=true;requestAnimationFrame(lauf)}).catch(e=>{const f=document.getElementById('fehler');f.style.display='flex';f.textContent='Fehler beim Laden: '+e.message;window.__fehler=e.message});
+</script></body></html>

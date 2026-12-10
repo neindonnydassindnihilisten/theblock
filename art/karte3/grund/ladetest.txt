@@ -1,0 +1,19 @@
+geladen in 7.5 s
+{"haus":8142,"orte":135,"gruppen":["Start","Stadt ansehen","Getestet (Schritte 1–2)","Pflichtorte (Lage)"],"laternen":true,"hooks":["__raster"],"dev":["Stadt ansehen (24)","Start (1)","Getestet (Schritte 1–2) (95)","Pflichtorte (Lage) (15)"],"uhr":28809,"himmelFehler":null}
+Bild 01_start_schulter_11uhr
+Bild 02_start_oben
+Bild 03_start_ego
+Bild 04_start_flug
+gelaufen 6.9 m in 3 s
+Bild 05_nacht_22uhr
+Uhr + 303 s Spielzeit in 10 s
+Bild 06_Test-Licht-Laternen-bei-Nacht
+Bild 07_Test-Licht-Fenster-am-Abend
+Bild 08_Test-Licht-Kiosk-in-der-Nacht
+Bild 09_Test-Licht-Schatten-am-Vormittag
+Bild 10_Test-Licht-Morgenhimmel
+Bild 11_Test-Stadt-altstadt
+Bild 20_karte_M
+Bild 21_entwickler_H
+LADETEST: ok
+EXIT 0

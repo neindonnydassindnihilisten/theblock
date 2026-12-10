@@ -3,9 +3,10 @@
 # Aufruf: python3 tools/grund/pruef_reste.py <spieldatei.html> [--fahren]   → Rückgabewert 0 nur ohne jeden Treffer.
 # Sucht im Text der Datei (Code und Daten) nach den Kennzeichen jedes Systems: Kern-Namen (K3.…), Haken (window.__…),
 # Datenfelder (D.…), Bedienelemente (Element-Ids) und Sprungpunkte „Test: …“. --fahren: Fahren bleibt (Entscheidung des Projektinhabers).
+# 10.12., nach dem ersten Bau: „Test: Fußgängerzone …“ ist ein Ort der Stadt, kein System – Muster mit (?!zone) eingegrenzt.
 import re, sys
 SYSTEME = {
-    'Leute und NPC': [r'K3\.Fuss\b', r'K3\.Npc', r'K3\.Leute3', r'K3\.Verkehrsleute', r'__k3leute', r'LEUTE_MAX', r'leuteSchritt', r'"k3f"\s*:', r'Test: Leute', r'Test: Fußgänger'],
+    'Leute und NPC': [r'K3\.Fuss\b', r'K3\.Npc', r'K3\.Leute3', r'K3\.Verkehrsleute', r'__k3leute', r'LEUTE_MAX', r'leuteSchritt', r'"k3f"\s*:', r'Test: Leute', r'Test: Fußgänger(?!zone)'],
     'Verkehr': [r'K3\.Verkehr3', r'K3\.Welt\b', r'verkehrSchritt', r'Verkehr2', r'"k3v"\s*:', r'K3AMP', r'Test: Verkehr'],
     'Polizei und Fahndung': [r'K3\.Polizei', r'K3\.Ermittlung', r'Fahndung', r'Test: Polizei'],
     'Kampf und Waffen': [r'K3\.Nahkampf', r'K3\.Schuss', r'K3\.Wurf', r'K3\.Kampf', r'"kampfprobe"\s*:', r'Test: Kampf', r'Pistole'],
