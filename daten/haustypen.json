@@ -3,45 +3,160 @@
  "typen": {
   "A": {
    "name": "Gründerzeit-Altbau",
-   "bauarten": ["altbau", "mitte", "kern"],
+   "bauarten": [
+    "altbau",
+    "mitte",
+    "kern"
+   ],
    "eg": {
     "hoehen": {
-     "regel": "Zwei EG-Höhen aus dem Soll (4,2 m bei 3 384 Körpern, 3,6 m bei 111). Alle Höhen unten gelten für 4,2; für 3,6 rückt alles ab der Kämpferlinie um 0,6 m nach unten (Glas 2,0 m statt 2,6 – unter MZ1911, als Grenze vermerkt).",
-     "4.2": {"sockel": 0.5, "kaempfer_unten": 3.1, "kaempfer_oben": 3.35, "schild_unten": 3.35, "schild_oben": 3.95, "gesims_oben": 4.2},
-     "3.6": {"sockel": 0.5, "kaempfer_unten": 2.5, "kaempfer_oben": 2.75, "schild_unten": 2.75, "schild_oben": 3.35, "gesims_oben": 3.6},
-     "quellen": {"sockel": "EF-GS § 5 Abs. 4 (≥ 0,50), FB-GF § 3 Abs. 5 (≥ 0,45)", "glas_hoehe_4.2": "2,60 m = untere Grenze MZ1911 (2,60–3,40)", "kaempfer": "Rollgitterkasten/Oberlicht-Riegel 0,25 m; MZ1911 T1 Verdachung 0,30", "schild": "0,60 m: EF-GS § 7 Abs. 5, FB-GF § 7 Abs. 3 (≤ 0,60), MZ1911 0,45–0,75", "gesims": "Rest bis EG-Höhe (0,25 m)", "eg_hoehe": "SOLL; KO2019 3,14–4,30"}
+     "regel": "Zwei EG-Höhen aus dem Soll (4,2 m bei 3 384 Körpern, 3,6 m bei 111). Alle Höhen unten gelten für 4,2; für 3,6 rückt alles ab der Kämpferlinie um 0,6 m nach unten (Glas 2,0 m statt 2,6 – unter MZ1911, als Grenze vermerkt). OFFEN (Befunde 1 und 8): bei 3,6 m liegt das Glas mit 2,0 m unter MZ1911 und die Markise hat nur 0,25 m Fall bis 2,50 m – Frage an den Projektinhaber; heute hat keine Ladenfront ein EG von 3,6 m.",
+     "4.2": {
+      "sockel": 0.5,
+      "kaempfer_unten": 3.1,
+      "kaempfer_oben": 3.35,
+      "schild_unten": 3.35,
+      "schild_oben": 3.95,
+      "gesims_oben": 4.2
+     },
+     "3.6": {
+      "sockel": 0.5,
+      "kaempfer_unten": 2.5,
+      "kaempfer_oben": 2.75,
+      "schild_unten": 2.75,
+      "schild_oben": 3.35,
+      "gesims_oben": 3.6
+     },
+     "quellen": {
+      "sockel": "EF-GS § 5 Abs. 4 (≥ 0,50), FB-GF § 3 Abs. 5 (≥ 0,45)",
+      "glas_hoehe_4.2": "2,60 m = untere Grenze MZ1911 (2,60–3,40)",
+      "kaempfer": "Wahl WH102 (0,25 m), kein Vorbild mit Zahl (Befund 4)",
+      "schild": "0,60 m: EF-GS § 7 Abs. 5, FB-GF § 7 Abs. 3 (≤ 0,60), MZ1911 0,45–0,75",
+      "gesims": "Rest bis EG-Höhe (0,25 m), Wahl WH102, kein Vorbild (Befund 4)",
+      "eg_hoehe": "SOLL (Geschosshöhe der Karte); KO2019 3,14–4,30 m ist LICHTE Raumhöhe, nicht Geschosshöhe (Befund 9) – passt nur ungefähr"
+     }
     },
-    "pfeiler": {"breite": 0.5, "quelle": "FB-GF § 3 Abs. 2 (≥ 0,49); MZ1911 Pilaster 0,28–0,70", "regel": "je Achse ein halber Pfeiler links und rechts (0,25 + 0,25); an Hausecke und Brandwand ganzer Pfeiler"},
-    "rahmen": {"breite": 0.06, "rueckversatz": 0.15, "quelle": "FB-GF § 5 Abs. 1 (12–24 cm zurückgesetzt); Rahmenbreite Wahl WH102 (FB-GF Pfosten ≤ 14 cm)"},
+    "pfeiler": {
+     "breite": 0.5,
+     "quelle": "FB-GF § 3 Abs. 2 (≥ 0,49); MZ1911 Pilaster 0,28–0,70",
+     "regel": "je Achse ein halber Pfeiler links und rechts (0,25 + 0,25); an Hausecke bzw. Wandende (Achsrand ≤ 0,3 m vom Ende) ein ganzer Pfeiler (Befund 10, Planer seit Lauf 24)"
+    },
+    "rahmen": {
+     "breite": 0.06,
+     "rueckversatz": 0.15,
+     "quelle": "FB-GF § 5 Abs. 1 (Rückversatz 12–24 cm); Rahmenbreite 0,06 Wahl WH102, kein Vorbild (Befund 4)"
+    },
     "schaufenster": {
-     "glas_unten": "sockel", "glas_oben": "kaempfer_unten",
+     "glas_unten": "sockel",
+     "glas_oben": "kaempfer_unten",
      "glas_breite": "achse − pfeiler − 2·rahmen",
-     "grenzen": {"glas_breite": [1.6, 3.4], "glas_hoehe": [2.0, 3.4]},
-     "quelle": "MZ1911 (Breite 1,60–3,40, Höhe 2,60–3,40); Achsbreiten der S-Achsen im Soll 2,50–3,60 → Glas 1,88–2,98"
+     "grenzen": {
+      "glas_breite": [
+       1.6,
+       3.4
+      ],
+      "glas_hoehe": [
+       2.6,
+       3.6
+      ]
+     },
+     "quelle": "MZ1911 Einzeltafeln: Breite 1,60 (T7) bis 3,40 (T12), Höhe 2,60 (T11) bis 3,60 (T6); liegende Formate kommen bei MZ1911 selbst vor (T4 4,30 × 3,40, T16 3,00 × 3,15) – die Regel ½–⅔ (FB-GF § 3 Abs. 2) gilt für Fenster, nicht für Schaufenster (zweiter Prüfer Befund 5, nachgesehen)"
     },
     "ladentuer": {
-     "breite": 1.0, "hoehe": 2.2, "oberlicht_bis": "kaempfer_unten", "rueckversatz": 0.6,
-     "seitenfeld": {"regel": "Rest der Türachse neben der Tür: ≥ 0,40 m Glas (Eingangsfenster, über dem Sockel), sonst Wand", "grenzen": [0.4, 1.0], "quelle": "MZ1911 T7 1,00, T11 0,40"},
+     "breite": 1.0,
+     "hoehe": 2.2,
+     "oberlicht_bis": "kaempfer_unten",
+     "rueckversatz": 0.6,
+     "seitenfeld": {
+      "regel": "Rest der Türachse neben der Tür: ≥ 0,40 m Glas (Eingangsfenster, über dem Sockel), sonst Wand",
+      "grenzen": [
+       0.4,
+       1.0
+      ],
+      "quelle": "MZ1911 T7 1,00, T11 0,40"
+     },
      "quelle": "MZ1911 T4/T16 1,00 × 2,20–2,50, T12 Oberlicht 0,90; Eingang vertieft 0,60 (MZ1911 T10, FB-GF § 5 Abs. 4 ≤ 1,20)"
     },
     "haustuer": {
-     "breite": 1.3, "hoehe": 2.3, "oberlicht_bis": "kaempfer_unten", "rueckversatz": 0.3,
+     "breite": 1.3,
+     "hoehe": 2.3,
+     "oberlicht_bis": "kaempfer_unten",
+     "rueckversatz": 0.3,
      "vorbild": "schwach",
-     "quelle": "MZ1911 T20 (Tür 1,30 × 2,90 – eine Ladentür, kein Haustür-Vorbild gefunden); Oberkante auf der Kämpferlinie wie die Ladenzone (Wahl WH103)"
+     "quelle": "KEIN Vorbild (Befund 3): MZ1911 T20 ist eine Ladentür (1,30 × 2,90), das einzige Haustor T16 (3,00 × 3,40) ist eine Durchfahrt; 1,3 × 2,3 m + Oberlicht bis Kämpfer ist Wahl WH103 – Frage an den Projektinhaber"
     },
-    "markise": {"kasten_unten": "schild_unten", "ausgefahren_unterkante_min": 2.5, "ausladung": 1.5, "quelle": "FB-GF § 5 Abs. 12, EF-GS § 7 Abs. 8 (Durchgang ≥ 2,50); Ausladung Wahl WH102"},
-    "rollgitter": {"kasten": "kaempfer", "quelle": "Antwort des Projektinhabers 10.12., 03:22 (Rollgitter vor den Läden)"},
-    "schildband": {"ueber": "ganze Ladenzone", "schrift_laenge_max": "2/3 der Ladenfront", "quelle": "EF-GS § 7 Abs. 5"}
+    "markise": {
+     "kasten_unten": "schild_unten",
+     "ausgefahren_unterkante_min": 2.5,
+     "ausladung": 1.5,
+     "quelle": "FB-GF § 5 Abs. 12, EF-GS § 7 Abs. 8 (Durchgang ≥ 2,50); Ausladung 1,5 Wahl WH102, kein Vorbild (Befund 4)"
+    },
+    "rollgitter": {
+     "kasten": "kaempfer",
+     "quelle": "Antwort des Projektinhabers 10.12., 03:22 (Rollgitter vor den Läden)"
+    },
+    "schildband": {
+     "ueber": "ganze Ladenzone",
+     "schrift_laenge_max": "2/3 der Ladenfront",
+     "quelle": "EF-GS § 7 Abs. 5"
+    }
    },
    "ladenzone": {
     "regel": "Zusammenhängende Achsen um die Ladentür (Ladentür + 0–3 Schaufenster), nie über eine Haustür (T), eine fremde Ladentür, eine Hausecke oder die Einfahrt; Breite je Ladenart nach Tabelle, so breit wie möglich bis zum Höchstwert; reicht der Platz nicht für das Mindestmaß, so breit wie da ist (Befund in der Prüfung, nicht Fehler).",
     "achsen_je_art": {
-     "quelle": "Antwort des Projektinhabers 10.12., 03:22 (Kiosk/Imbiss 1–2, Bäcker/Fleischer/Friseur 2, Bekleidung/Kaufhalle/Bank 3–4); übrige Arten Wahl WH104",
-     "kiosk": [1, 2], "spaeti": [1, 2], "imbiss": [1, 2], "currywurst": [1, 2],
-     "baeckerei": [2, 2], "fleischer": [2, 2], "friseur": [2, 2],
-     "klamotten": [3, 4], "kaufhalle": [3, 4], "bank": [3, 4],
-     "supermarkt": [3, 4], "discounter": [3, 4],
-     "standard": [2, 3]
+     "quelle": "Antwort des Projektinhabers 10.12., 03:22 (Kiosk/Imbiss 1–2, Bäcker/Fleischer/Friseur 2, Bekleidung/Kaufhalle/Bank 3–4); übrige Arten Wahl WH104 – „standard“ [2, 3] gilt für 250 von 367 Läden, darunter Kneipen, Wettbüro, Spielhalle, Boxkeller (Befund 4): Frage, ob die ohne Schaufenster bleiben",
+     "kiosk": [
+      1,
+      2
+     ],
+     "spaeti": [
+      1,
+      2
+     ],
+     "imbiss": [
+      1,
+      2
+     ],
+     "currywurst": [
+      1,
+      2
+     ],
+     "baeckerei": [
+      2,
+      2
+     ],
+     "fleischer": [
+      2,
+      2
+     ],
+     "friseur": [
+      2,
+      2
+     ],
+     "klamotten": [
+      3,
+      4
+     ],
+     "kaufhalle": [
+      3,
+      4
+     ],
+     "bank": [
+      3,
+      4
+     ],
+     "supermarkt": [
+      3,
+      4
+     ],
+     "discounter": [
+      3,
+      4
+     ],
+     "standard": [
+      2,
+      3
+     ]
     }
    }
   }

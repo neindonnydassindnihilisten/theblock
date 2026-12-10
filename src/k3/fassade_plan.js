@@ -6,7 +6,7 @@
 // Koordinaten: u in m längs der Wand ab Polygonpunkt P[W.i] (Richtung P[W.i] → P[W.i+1]), y in m über dem Fuß des Hauses (h.z).
 (function (wurzel) {
   'use strict';
-  const wandAchse = (h, W) => { const P = h.p, a = P[W.i], b = P[(W.i + 1) % P.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return { a, d: [(b[0] - a[0]) / L, (b[1] - a[1]) / L] }; };
+  const wandAchse = (h, W) => { const P = h.p, a = P[W.i], b = P[(W.i + 1) % P.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return { a, d: [(b[0] - a[0]) / L, (b[1] - a[1]) / L], L }; };
   const uVon = (w, c) => (c[0] - w.a[0]) * w.d[0] + (c[1] - w.a[1]) * w.d[1];
   const r3 = v => Math.round(v * 1000) / 1000;
 
@@ -20,10 +20,13 @@
   function plane(S, TAB, ART) {
     const A = TAB.typen.A, E = A.eg, ZJA = A.ladenzone.achsen_je_art, TYPA = new Set(A.bauarten), fronten = [], haustueren = [], ohne = [];
     const rand = E.pfeiler.breite / 2 + E.rahmen.breite;
-    const loch = (u, b, art, H) => art === 'schau' ? { u0: r3(u - b / 2 + rand), u1: r3(u + b / 2 - rand), y0: H.sockel, y1: H.kaempfer_unten }
+    // Befund 10 (zweiter Prüfer): an Hausecke bzw. Wandende (Achsrand ≤ 0,3 m vom Ende) ein ganzer Pfeiler statt eines halben
+    const ENDE = 0.3, ganz = E.pfeiler.breite + E.rahmen.breite;
+    const loch = (u, b, art, H, eL, eR) => art === 'schau' ? { u0: r3(u - b / 2 + (eL ? ganz : rand)), u1: r3(u + b / 2 - (eR ? ganz : rand)), y0: H.sockel, y1: H.kaempfer_unten }
       : art === 'tuer' ? { u0: r3(u - E.ladentuer.breite / 2), u1: r3(u + E.ladentuer.breite / 2), y0: 0, y1: E.ladentuer.hoehe }
       : { u0: r3(u - E.haustuer.breite / 2), u1: r3(u + E.haustuer.breite / 2), y0: 0, y1: E.haustuer.hoehe };
-    const teil = (W, w, i, art, k, H) => { const a = W.achsen[i], u = uVon(w, a.c), L = loch(u, a.b, art, H); return { achse: i, art, key: 'hf_' + art + '_' + k, loch: L, mitte: r3((L.u0 + L.u1) / 2) }; };
+    const teil = (W, w, i, art, k, H) => { const a = W.achsen[i], u = uVon(w, a.c), eL = u - a.b / 2 <= ENDE, eR = w.L - (u + a.b / 2) <= ENDE, L = loch(u, a.b, art, H, eL, eR);
+      return { achse: i, art, key: 'hf_' + art + '_' + k + (art === 'schau' ? (eL ? '_el' : '') + (eR ? '_er' : '') : ''), loch: L, mitte: r3((L.u0 + L.u1) / 2) }; };   // Eckteil mit ganzem Pfeiler: eigener Schlüssel
     for (const h of S.haeuser) { if (!TYPA.has(h.art)) continue; const z = egZeile(E, h.eg);
       for (const W of h.waende) { const w = wandAchse(h, W), N = W.achsen.length;
         if (!z) { W.achsen.forEach((a, i) => { if (a.r === 'L' || a.r === 'T') ohne.push({ haus: h.nr, wand: W.i, achse: i, grund: 'EG ' + h.eg + ' m nicht in der Tabelle' }); }); continue; }
