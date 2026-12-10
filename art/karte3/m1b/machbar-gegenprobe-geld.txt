@@ -1,7 +1,7 @@
 Lagen: nur strasse,laden,kiosk,halt,waffen,wohnung
-=== Prüfung nur Machbares (test/k3-machbar.cjs) 2026-12-10T03:07:02.030Z – GEGENPROBE geld
-Daten: dist/der-block-spiel-raster-stadt.html · Lagen 35 · angeboten gemessen 98 · weggelassen gemessen 218 · davon Ausgang 6 · Ausgänge: kein_taxi, lehnt_ab, schon_gefragt, kein_kunde, takt, veraergert
-  ✗ MB1 angeboten ⇒ Kern nimmt an – 10: laden/arm betrieb_kaufen: angeboten, Kern sagt „kein_geld“ | laden/voll betrieb_kaufen: angeboten, Kern sagt „kein_geld“ | kiosk/arm betrieb_kaufen: angeboten, Kern sagt „kein_geld“ | kiosk/voll betrieb_kaufen: angeboten, Kern sagt „kein_geld“ | wohnung/arm wohnung_kaufen: angeboten, Kern sagt „kein_geld“ | wohnung/voll wohnung_kaufen: angeboten, Kern sagt „kein_geld“ | waffen/arm betrieb_kaufen: angeboten, Kern sagt „kein_geld“ | waffen/arm waffe_kaufen: angeboten, Kern sagt „kein_geld“ | waffen/voll betrieb_kaufen: angeboten, Kern sagt „kein_geld“ | laden/voll/nachts betrieb_kaufen: angeboten, Kern sagt „kein_geld“
+=== Prüfung nur Machbares (test/k3-machbar.cjs) 2026-12-10T04:24:52.280Z – GEGENPROBE geld
+Daten: dist/der-block-spiel-raster-stadt.html · Lagen 46 · angeboten gemessen 140 · weggelassen gemessen 365 · davon Ausgang 8 · Ausgänge: kein_taxi, lehnt_ab, schon_gefragt, kein_kunde, takt, veraergert
+  ✗ MB1 angeboten ⇒ Kern nimmt an – 15: laden/arm betrieb_kaufen: angeboten, Kern sagt „kein_geld“ | laden/voll betrieb_kaufen: angeboten, Kern sagt „kein_geld“ | kiosk/arm betrieb_kaufen: angeboten, Kern sagt „kein_geld“ | kiosk/voll betrieb_kaufen: angeboten, Kern sagt „kein_geld“ | wohnung/arm wohnung_kaufen: angeboten, Kern sagt „kein_geld“ | wohnung/voll wohnung_kaufen: angeboten, Kern sagt „kein_geld“ | waffen/arm betrieb_kaufen: angeboten, Kern sagt „kein_geld“ | waffen/arm waffe_kaufen: angeboten, Kern sagt „kein_geld“ | waffen/voll betrieb_kaufen: angeboten, Kern sagt „kein_geld“ | laden/voll/nachts betrieb_kaufen: angeboten, Kern sagt „kein_geld“ | laden/arm/eigen betrieb_kaufen: angeboten, Kern sagt „nicht_moeglich“ | wohnung/arm/eigen wohnung_kaufen: angeboten, Kern sagt „gehoert_dir“
   ✓ MB2 weggelassen ⇒ Kern lehnt ab
   ✓ MB3 leere Straße nur Machbares
   ✓ MB4 Lage nachgebaut
@@ -329,6 +329,203 @@ laden/voll/nachts: angeboten 6, weggelassen 18
   - kurier_aufgeben (keine_runde)
   - musik_aufhoeren (spielt_nicht)
   - tagelohn (zu)
+  - tagelohn_aufgeben (kein_tagelohn)
+  - auftrag_aufgeben (kein_auftrag)
+  - floh_stand_zu (nicht_auf)
+  - auto_klauen (nichts)
+  - schlagen (schusswaffe)
+  - nachladen (voll)
+  - werfen (keine_wurfwaffe)
+  - sturmhaube_auf (keine_sturmhaube)
+  - sturmhaube_ab (nicht_auf)
+laden/arm/eigen: angeboten 3, weggelassen 23
+  ✗ betrieb_kaufen angeboten, Kern: nicht_moeglich
+  + rauchen ok
+  + schlagen ok
+  - taxi_winken (kein_platz)
+  - ueberfall (nicht_moeglich)
+  - schutzgeld_fordern (nicht_moeglich)
+  - einnahmen_abholen (leer)
+  - waschen (kein_schwarz)
+  - stelle_annehmen (eigener_betrieb)
+  - schicht_beenden (keine_schicht)
+  - kuendigen (keine_stelle)
+  - kurier_aufgeben (keine_runde)
+  - musik_spielen (keine_gitarre)
+  - musik_aufhoeren (spielt_nicht)
+  - tagelohn (eigener_betrieb)
+  - tagelohn_aufgeben (kein_tagelohn)
+  - auftrag_aufgeben (kein_auftrag)
+  - floh_stand_zu (nicht_auf)
+  - auto_klauen (nichts)
+  - ware_nehmen (keine_ware)
+  - schiessen (keine_schusswaffe)
+  - nachladen (keine_schusswaffe)
+  - werfen (keine_wurfwaffe)
+  - waffe_waehlen (nichts_zu_waehlen)
+  - sturmhaube_auf (keine_sturmhaube)
+  - sturmhaube_ab (nicht_auf)
+wohnung/arm/eigen: angeboten 7, weggelassen 20
+  + taxi_winken Ausgang kein_taxi
+  + untertauchen ok
+  ✗ wohnung_kaufen angeboten, Kern: gehoert_dir
+  + wohnung_verkaufen ok
+  + speichern ok
+  + rauchen ok
+  + schlagen ok
+  - schicht_beenden (keine_schicht)
+  - kuendigen (keine_stelle)
+  - kurier_aufgeben (keine_runde)
+  - musik_spielen (keine_gitarre)
+  - musik_aufhoeren (spielt_nicht)
+  - tagelohn_aufgeben (kein_tagelohn)
+  - fach_einlegen (zu_wenig)
+  - fach_heraus (zu_wenig)
+  - labor_einrichten (kein_geld)
+  - labor_abholen (kein_labor)
+  - auftrag_aufgeben (kein_auftrag)
+  - floh_stand_zu (nicht_auf)
+  - auto_klauen (nichts)
+  - ware_nehmen (keine_ware)
+  - schiessen (keine_schusswaffe)
+  - nachladen (keine_schusswaffe)
+  - werfen (keine_wurfwaffe)
+  - waffe_waehlen (nichts_zu_waehlen)
+  - sturmhaube_auf (keine_sturmhaube)
+  - sturmhaube_ab (nicht_auf)
+strasse/arm/gewahrsam: angeboten 0, weggelassen 20
+  - taxi_winken (kein_platz)
+  - kaution (zu_wenig)
+  - schicht_beenden (keine_schicht)
+  - kuendigen (keine_stelle)
+  - kurier_aufgeben (keine_runde)
+  - musik_spielen (keine_gitarre)
+  - musik_aufhoeren (spielt_nicht)
+  - tagelohn_aufgeben (kein_tagelohn)
+  - auftrag_aufgeben (kein_auftrag)
+  - floh_stand_zu (nicht_auf)
+  - auto_klauen (gewahrsam)
+  - rauchen (gewahrsam)
+  - ware_nehmen (gewahrsam)
+  - schlagen (gewahrsam)
+  - schiessen (gewahrsam)
+  - nachladen (gewahrsam)
+  - werfen (gewahrsam)
+  - waffe_waehlen (nichts_zu_waehlen)
+  - sturmhaube_auf (gewahrsam)
+  - sturmhaube_ab (nicht_auf)
+laden/voll/eigen: angeboten 7, weggelassen 19
+  ✗ betrieb_kaufen angeboten, Kern: nicht_moeglich
+  + musik_spielen ok
+  + rauchen ok
+  + ware_nehmen ok
+  + schiessen ok
+  + waffe_waehlen ok
+  + sturmhaube_auf ok
+  - taxi_winken (kein_platz)
+  - ueberfall (nicht_moeglich)
+  - schutzgeld_fordern (nicht_moeglich)
+  - einnahmen_abholen (leer)
+  - waschen (kein_schwarz)
+  - stelle_annehmen (eigener_betrieb)
+  - schicht_beenden (keine_schicht)
+  - kuendigen (keine_stelle)
+  - kurier_aufgeben (keine_runde)
+  - musik_aufhoeren (spielt_nicht)
+  - tagelohn (eigener_betrieb)
+  - tagelohn_aufgeben (kein_tagelohn)
+  - auftrag_aufgeben (kein_auftrag)
+  - floh_stand_zu (nicht_auf)
+  - auto_klauen (nichts)
+  - schlagen (schusswaffe)
+  - nachladen (voll)
+  - werfen (keine_wurfwaffe)
+  - sturmhaube_ab (nicht_auf)
+wohnung/voll/eigen: angeboten 11, weggelassen 16
+  + taxi_winken Ausgang kein_taxi
+  + untertauchen ok
+  + musik_spielen ok
+  ✗ wohnung_kaufen angeboten, Kern: gehoert_dir
+  + wohnung_verkaufen ok
+  + speichern ok
+  + rauchen ok
+  + ware_nehmen ok
+  + schiessen ok
+  + waffe_waehlen ok
+  + sturmhaube_auf ok
+  - schicht_beenden (keine_schicht)
+  - kuendigen (keine_stelle)
+  - kurier_aufgeben (keine_runde)
+  - musik_aufhoeren (spielt_nicht)
+  - tagelohn_aufgeben (kein_tagelohn)
+  - fach_einlegen (zu_wenig)
+  - fach_heraus (zu_wenig)
+  - labor_einrichten (kein_geld)
+  - labor_abholen (kein_labor)
+  - auftrag_aufgeben (kein_auftrag)
+  - floh_stand_zu (nicht_auf)
+  - auto_klauen (nichts)
+  - schlagen (schusswaffe)
+  - nachladen (voll)
+  - werfen (keine_wurfwaffe)
+  - sturmhaube_ab (nicht_auf)
+strasse/voll/gewahrsam: angeboten 2, weggelassen 18
+  + kaution ok
+  + waffe_waehlen ok
+  - taxi_winken (kein_platz)
+  - schicht_beenden (keine_schicht)
+  - kuendigen (keine_stelle)
+  - kurier_aufgeben (keine_runde)
+  - musik_spielen (gewahrsam)
+  - musik_aufhoeren (spielt_nicht)
+  - tagelohn_aufgeben (kein_tagelohn)
+  - auftrag_aufgeben (kein_auftrag)
+  - floh_stand_zu (nicht_auf)
+  - auto_klauen (gewahrsam)
+  - rauchen (gewahrsam)
+  - ware_nehmen (gewahrsam)
+  - schlagen (gewahrsam)
+  - schiessen (gewahrsam)
+  - nachladen (gewahrsam)
+  - werfen (gewahrsam)
+  - sturmhaube_auf (gewahrsam)
+  - sturmhaube_ab (nicht_auf)
+laden/voll/leer: angeboten 7, weggelassen 17
+  ✗ betrieb_kaufen angeboten, Kern: nicht_moeglich
+  + musik_spielen ok
+  + rauchen ok
+  + ware_nehmen ok
+  + schiessen ok
+  + waffe_waehlen ok
+  + sturmhaube_auf ok
+  - taxi_winken (kein_platz)
+  - ueberfall (nicht_moeglich)
+  - schutzgeld_fordern (nicht_moeglich)
+  - stelle_annehmen (zu)
+  - schicht_beenden (keine_schicht)
+  - kuendigen (keine_stelle)
+  - kurier_aufgeben (keine_runde)
+  - musik_aufhoeren (spielt_nicht)
+  - tagelohn (zu)
+  - tagelohn_aufgeben (kein_tagelohn)
+  - auftrag_aufgeben (kein_auftrag)
+  - floh_stand_zu (nicht_auf)
+  - auto_klauen (nichts)
+  - schlagen (schusswaffe)
+  - nachladen (voll)
+  - werfen (keine_wurfwaffe)
+  - sturmhaube_ab (nicht_auf)
+strasse/voll/nachts: angeboten 5, weggelassen 14
+  + musik_spielen ok
+  + rauchen ok
+  + ware_nehmen ok
+  + schiessen ok
+  + waffe_waehlen ok
+  - taxi_winken (kein_platz)
+  - schicht_beenden (keine_schicht)
+  - kuendigen (keine_stelle)
+  - kurier_aufgeben (keine_runde)
+  - musik_aufhoeren (spielt_nicht)
   - tagelohn_aufgeben (kein_tagelohn)
   - auftrag_aufgeben (kein_auftrag)
   - floh_stand_zu (nicht_auf)

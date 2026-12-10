@@ -1,4 +1,8 @@
+streng rc=1
+waffe rc=1
+aus rc=1
 musik rc=1
 kuendigen rc=1
 bus rc=1
 geld rc=1
+FERTIG

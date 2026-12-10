@@ -1,8 +1,0 @@
-=== Prüfung nur Machbares (test/k3-machbar.cjs) 2026-12-10T02:50:25.894Z – GEGENPROBE musik
-Daten: dist/der-block-spiel-raster-stadt.html · Lagen 35 · angeboten gemessen 94 · weggelassen gemessen 222 · davon Ausgang 6 · Ausgänge: kein_taxi, lehnt_ab, schon_gefragt, kein_kunde, takt, veraergert
-  ✗ MB1 angeboten ⇒ Kern nimmt an – 6: strasse/arm musik_spielen: angeboten, Kern sagt „keine_gitarre“ | laden/arm musik_spielen: angeboten, Kern sagt „keine_gitarre“ | kiosk/arm musik_spielen: angeboten, Kern sagt „keine_gitarre“ | wohnung/arm musik_spielen: angeboten, Kern sagt „keine_gitarre“ | halt/arm musik_spielen: angeboten, Kern sagt „keine_gitarre“ | waffen/arm musik_spielen: angeboten, Kern sagt „keine_gitarre“
-  ✓ MB2 weggelassen ⇒ Kern lehnt ab
-  ✗ MB3 leere Straße nur Machbares – 1: strasse/arm: 3 Angebote, der Kern nimmt 2 an
-  ✓ MB4 Lage nachgebaut
-  ✓ MB5 Lagen vollständig
-ERGEBNIS: 3 von 5 Prüfungen grün

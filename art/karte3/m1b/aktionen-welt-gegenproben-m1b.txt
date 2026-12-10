@@ -1,0 +1,95 @@
+=== Welttest Aktionsschicht (test/k3-aktionen-welt.cjs) · haupt2.html · 2026-12-10T03:40:44.802Z · Gegenprobe hinweis ===
+AW1 nötig 33 Teile: AH AK Ar Ba Bau Be Fd Fm G Gh I Im K Kk Ku L La MB MT N2 O Q RN Ra S SC Sp Su Sw TX Tf Wa Wf · fehlt: – · gleiche Objekte: {"AH":true,"AK":true,"Ar":true,"Ba":true,"Bau":true,"Be":true,"Fd":true,"Fm":true,"G":true,"Gh":true,"I":true,"Im":true,"K":true,"Kk":true,"Ku":true,"L":true,"La":true,"MB":true,"MT":true,"N2":true,"O":true,"Q":true,"RN":true,"Ra":true,"S":true,"SC":true,"Sp":true,"Su":true,"Sw":true,"TX":true,"Tf":true,"Wa":true,"Wf":true}
+Sprungpunkte „Test: Aktion – …“: 8 (nur Machbares → null, Betrag am Geldautomaten → abheben, Kiosk → kippen_kaufen, Geldautomat → einzahlen, Telefonzelle → taxi_rufen, Bushalt → bus_schein, Waffenhändler → waffe_kaufen, Imbiss → essen)
+    (Hinweis nach 10.4 s)
+  Test: Aktion – nur Machbares: Figur 968.1/1233.3 (Sprungpunkt 0.00 m, W.spieler 0.00 m) · oberstes kippen_kaufen · Hinweis „“ · Ort-Angebote 5
+    Node: 5 Ort-Angebote – gleich
+  Test: Aktion – Betrag am Geldautomaten: Figur 1016.5/1038.2 (Sprungpunkt 0.00 m, W.spieler 0.00 m) · oberstes – · Hinweis „“ · Ort-Angebote 0
+    abheben nicht angeboten – Grund des Kerns: kein Ziel in Reichweite
+    Node: 0 Ort-Angebote – gleich
+    (Hinweis nach 10.1 s)
+  Test: Aktion – Kiosk: Figur 968.1/1233.3 (Sprungpunkt 0.00 m, W.spieler 0.00 m) · oberstes kippen_kaufen · Hinweis „“ · Ort-Angebote 5
+    Node: 5 Ort-Angebote – gleich
+  Test: Aktion – Geldautomat: Figur 1016.5/1038.2 (Sprungpunkt 0.00 m, W.spieler 0.00 m) · oberstes – · Hinweis „“ · Ort-Angebote 0
+    einzahlen nicht angeboten – Grund des Kerns: kein Ziel in Reichweite
+    Node: 0 Ort-Angebote – gleich
+    (Hinweis nach 10.2 s)
+  Test: Aktion – Telefonzelle: Figur 1164.6/1174.4 (Sprungpunkt 0.00 m, W.spieler 0.00 m) · oberstes taxi_rufen · Hinweis „“ · Ort-Angebote 1
+    Node: 1 Ort-Angebote – gleich
+    (Hinweis nach 10.8 s)
+  Test: Aktion – Bushalt: Figur 1057.2/1098.8 (Sprungpunkt 0.00 m, W.spieler 0.00 m) · oberstes bus_schein · Hinweis „“ · Ort-Angebote 1
+    Node: 1 Ort-Angebote – gleich
+    (Hinweis nach 10.5 s)
+  Test: Aktion – Waffenhändler: Figur 402.8/1572.1 (Sprungpunkt 0.00 m, W.spieler 0.00 m) · oberstes ausruestung · Hinweis „“ · Ort-Angebote 5
+    Node: 5 Ort-Angebote – gleich
+    (Hinweis nach 10.8 s)
+  Test: Aktion – Imbiss: Figur 941.8/1137.2 (Sprungpunkt 0.00 m, W.spieler 0.00 m) · oberstes schutzgeld_fordern · Hinweis „“ · Ort-Angebote 3
+    essen nicht angeboten – Grund des Kerns: gesund
+    Node: 3 Ort-Angebote – gleich
+  ohne Angebot: Bahnhofsvorplatz (Start) · oberstes – · Hinweis „“
+  ohne Angebot E: Kamera -0.197 → -0.087 · Zähler 0 → 0
+  E bei Test: Aktion – Telefonzelle (ein Angebot taxi_rufen): Zähler 0 → 1 · letzte {"h":"taxi_rufen","ok":true,"grund":null} · Kamera 0.000 → 0.000 · Bargeld 305000 → 305000 · Meldung „“
+  E am Kiosk (5 Angebote): Menü offen true · Zähler 1 → 1 · Bargeld 305000 → 305000
+  Menü L: Gruppen Ziel setzen (nächster Ort) | Aktion · [Hier] | Aktion · [Überall] | Spiel · 19 Einträge
+  Menü: S bis „Zigaretten kaufen“, Enter: Zähler 1 → 2 · letzte {"h":"kippen_kaufen","ok":true,"grund":null} · Bargeld 305000 → 304500 · Menü zu true
+  Kampfgelände: Kampf aktiv true · Zähler 2 → 2 · Hinweis „“ (Angebote der Schicht hier: 1)
+AW7 Varianten je Handlung mit Argument: taxi_ziel 21, bus_vorspulen 0, tram_vorspulen 0, abheben 0, einzahlen 0, ins_versteck 0, aus_versteck 0, waschen 1, bestechen 3, fach_einlegen 0, fach_heraus 0, hehler_kaufen 9, ticken 9, labor_einrichten 9, floh_kaufen 0, floh_feilschen 0, floh_stand_auf 2, auto_kaufen 5, auto_holen 0, tunen 5, ware_nehmen 9, waffe_waehlen 15, waffe_kaufen 7, munition_kaufen 7, wurf_kaufen 3, ausruestung 7, ablegen 0, holen 0, kh_anziehen 0, kh_waffe_ablegen 0, kh_waffe_holen 0, kh_ware_ablegen 0, kh_ware_holen 0, gh_saeen 0, gh_wasser_kaufen 3, gh_samen_kaufen 6, bau_anfangen 0, bau_bestellen 4, bau_abholen 3
+AW7 Feilschen: 22 Waren an offenen Ständen geprüft, Gebote außerhalb der Schritte: –
+  Variante einzahlen (undefined): {"ok":false,"grund":"keine Variante"}
+  Variante abheben (undefined): {"ok":false,"grund":"keine Variante"}
+  Variante waffe_kaufen ([pistole] 400 DM): {"ok":true,"grund":null,"t":"[pistole] 400 DM"}
+  ✓ AW0
+  ✓ AW1
+  ✗ AW2 – Test: Aktion – Betrag am Geldautomaten: Handlung abheben nicht angeboten und ohne Grund () · Test: Aktion – Geldautomat: Handlung einzahlen nicht angeboten und ohne Grund ()
+  ✗ AW3 – Test: Aktion – nur Machbares: Hinweis „“ statt „[E] Zigaretten kaufen (+4, Auswahl)“ · Test: Aktion – Kiosk: Hinweis „“ statt „[E] Zigaretten kaufen (+4, Auswahl)“ · Test: Aktion – Telefonzelle: Hinweis „“ statt „[E] Taxi rufen (Telefonzelle)“ · Test: Aktion – Bushalt: Hinweis „“ statt „[E] Fahrschein am Automaten kaufen (Bus)“ · Test: Aktion – Waffenhändler: Hinweis „“ statt „[E] Ausrüstung kaufen (Werkzeug, Sturmhaube, Tasche) (+4, Auswahl)“ · Test: Aktion – Imbiss: Hinweis „“ statt „[E] Schutzgeld fordern (+2, Auswahl)“
+  ✗ AW4 – Meldung passt nicht zum Bargeld (305000 → 305000): „“
+  ✓ AW5
+  ✓ AW6
+  ✗ AW7 – einzahlen mit erster Variante: {"ok":false,"grund":"keine Variante"} · abheben mit erster Variante: {"ok":false,"grund":"keine Variante"}
+ERGEBNIS: 4 von 8 Prüfungen grün (Gegenprobe hinweis)
+GEGENPROBE hinweis: AW3 rot – wie erwartet
+EXIT 0
+=== Welttest Aktionsschicht (test/k3-aktionen-welt.cjs) · haupt2.html · 2026-12-10T03:44:41.534Z · Gegenprobe menue ===
+AW1 nötig 33 Teile: AH AK Ar Ba Bau Be Fd Fm G Gh I Im K Kk Ku L La MB MT N2 O Q RN Ra S SC Sp Su Sw TX Tf Wa Wf · fehlt: – · gleiche Objekte: {"AH":true,"AK":true,"Ar":true,"Ba":true,"Bau":true,"Be":true,"Fd":true,"Fm":true,"G":true,"Gh":true,"I":true,"Im":true,"K":true,"Kk":true,"Ku":true,"L":true,"La":true,"MB":true,"MT":true,"N2":true,"O":true,"Q":true,"RN":true,"Ra":true,"S":true,"SC":true,"Sp":true,"Su":true,"Sw":true,"TX":true,"Tf":true,"Wa":true,"Wf":true}
+Sprungpunkte „Test: Aktion – …“: 8 (nur Machbares → null, Betrag am Geldautomaten → abheben, Kiosk → kippen_kaufen, Geldautomat → einzahlen, Telefonzelle → taxi_rufen, Bushalt → bus_schein, Waffenhändler → waffe_kaufen, Imbiss → essen)
+  Test: Aktion – nur Machbares: Figur 968.1/1233.3 (Sprungpunkt 0.00 m, W.spieler 0.00 m) · oberstes kippen_kaufen · Hinweis „[E] Zigaretten kaufen (+4, Auswahl)“ · Ort-Angebote 5
+    Node: 5 Ort-Angebote – gleich
+  Test: Aktion – Betrag am Geldautomaten: Figur 1016.5/1038.2 (Sprungpunkt 0.00 m, W.spieler 0.00 m) · oberstes – · Hinweis „“ · Ort-Angebote 0
+    abheben nicht angeboten – Grund des Kerns: kein Ziel in Reichweite
+    Node: 0 Ort-Angebote – gleich
+  Test: Aktion – Kiosk: Figur 968.1/1233.3 (Sprungpunkt 0.00 m, W.spieler 0.00 m) · oberstes kippen_kaufen · Hinweis „[E] Zigaretten kaufen (+4, Auswahl)“ · Ort-Angebote 5
+    Node: 5 Ort-Angebote – gleich
+  Test: Aktion – Geldautomat: Figur 1016.5/1038.2 (Sprungpunkt 0.00 m, W.spieler 0.00 m) · oberstes – · Hinweis „“ · Ort-Angebote 0
+    einzahlen nicht angeboten – Grund des Kerns: kein Ziel in Reichweite
+    Node: 0 Ort-Angebote – gleich
+  Test: Aktion – Telefonzelle: Figur 1164.6/1174.4 (Sprungpunkt 0.00 m, W.spieler 0.00 m) · oberstes taxi_rufen · Hinweis „[E] Taxi rufen (Telefonzelle)“ · Ort-Angebote 1
+    Node: 1 Ort-Angebote – gleich
+  Test: Aktion – Bushalt: Figur 1057.2/1098.8 (Sprungpunkt 0.00 m, W.spieler 0.00 m) · oberstes bus_schein · Hinweis „[E] Fahrschein am Automaten kaufen (Bus)“ · Ort-Angebote 1
+    Node: 1 Ort-Angebote – gleich
+  Test: Aktion – Waffenhändler: Figur 402.8/1572.1 (Sprungpunkt 0.00 m, W.spieler 0.00 m) · oberstes ausruestung · Hinweis „[E] Ausrüstung kaufen (Werkzeug, Sturmhaube, Tasche) (+4, Auswahl)“ · Ort-Angebote 5
+    Node: 5 Ort-Angebote – gleich
+  Test: Aktion – Imbiss: Figur 941.8/1137.2 (Sprungpunkt 0.00 m, W.spieler 0.00 m) · oberstes schutzgeld_fordern · Hinweis „[E] Schutzgeld fordern (+2, Auswahl)“ · Ort-Angebote 3
+    essen nicht angeboten – Grund des Kerns: gesund
+    Node: 3 Ort-Angebote – gleich
+  ohne Angebot: Bahnhofsvorplatz (Start) · oberstes – · Hinweis „“
+  ohne Angebot E: Kamera -0.197 → 0.023 · Zähler 0 → 0
+  E bei Test: Aktion – Telefonzelle (ein Angebot taxi_rufen): Zähler 0 → 1 · letzte {"h":"taxi_rufen","ok":true,"grund":null} · Kamera 0.000 → 0.000 · Bargeld 305000 → 305000 · Meldung „“
+  E am Kiosk (5 Angebote): Menü offen true · Zähler 1 → 1 · Bargeld 305000 → 305000
+  Menü L: Gruppen Ziel setzen (nächster Ort) | Hier: Kiosk Halbe Stunde | Unterwegs | Spiel · 44 Einträge
+  Kampfgelände: Kampf aktiv true · Zähler 1 → 1 · Hinweis „“ (Angebote der Schicht hier: 1)
+AW7 Varianten je Handlung mit Argument: taxi_ziel 21, bus_vorspulen 0, tram_vorspulen 0, abheben 0, einzahlen 0, ins_versteck 0, aus_versteck 0, waschen 1, bestechen 3, fach_einlegen 0, fach_heraus 0, hehler_kaufen 9, ticken 9, labor_einrichten 9, floh_kaufen 0, floh_feilschen 0, floh_stand_auf 2, auto_kaufen 5, auto_holen 0, tunen 5, ware_nehmen 9, waffe_waehlen 15, waffe_kaufen 7, munition_kaufen 7, wurf_kaufen 3, ausruestung 7, ablegen 0, holen 0, kh_anziehen 0, kh_waffe_ablegen 0, kh_waffe_holen 0, kh_ware_ablegen 0, kh_ware_holen 0, gh_saeen 0, gh_wasser_kaufen 3, gh_samen_kaufen 6, bau_anfangen 0, bau_bestellen 4, bau_abholen 3
+AW7 Feilschen: 22 Waren an offenen Ständen geprüft, Gebote außerhalb der Schritte: –
+  Variante einzahlen (undefined): {"ok":false,"grund":"keine Variante"}
+  Variante abheben (undefined): {"ok":false,"grund":"keine Variante"}
+  Variante waffe_kaufen ([pistole] 400 DM): {"ok":true,"grund":null,"t":"[pistole] 400 DM"}
+  ✓ AW0
+  ✓ AW1
+  ✗ AW2 – Test: Aktion – Betrag am Geldautomaten: Handlung abheben nicht angeboten und ohne Grund () · Test: Aktion – Geldautomat: Handlung einzahlen nicht angeboten und ohne Grund ()
+  ✓ AW3
+  ✗ AW4 – Meldung passt nicht zum Bargeld (305000 → 305000): „“
+  ✗ AW5 – Gruppen außerhalb der Schicht: Hier: Kiosk Halbe Stunde | Unterwegs · Angebote fehlen im Menü: Zigaretten kaufen | Stelle annehmen | Laden überfallen | Rauchen | Zuschlagen | Taxi heranwinken · Eintrag „Zigaretten kaufen“ fehlt im Menü am Kiosk
+  ✓ AW6
+  ✗ AW7 – einzahlen mit erster Variante: {"ok":false,"grund":"keine Variante"} · abheben mit erster Variante: {"ok":false,"grund":"keine Variante"}
+ERGEBNIS: 4 von 8 Prüfungen grün (Gegenprobe menue)
+GEGENPROBE menue: AW5 rot – wie erwartet
+EXIT 0
