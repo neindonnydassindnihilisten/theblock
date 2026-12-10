@@ -43303,13 +43303,50 @@
    "anforderungen": [
     {
      "nr": 1,
-     "text": "SR3e und SR9b im Welttest, Ausgangswert auf der Hauptfassung, Gegenprobe rot",
-     "status": "offen"
+     "text": "SR3e (Kamera ≠ Körper, Ziel hinter dem Fadenkreuz) und SR9b (Beutel, Stadtplan, Drinnen, Auto, Flug einzeln) im Welttest; Ausgangswert auf der Hauptfassung 8201f2a02025; Gegenproben rot",
+     "status": "erfüllt",
+     "beleg": "art/karte3/spielrunde/sr-vorher-lauf23.txt, sr-gegenprobe-blickfigur-lauf23.txt, sr-gegenprobe-offenfrei-lauf23.txt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/spielrunde/sr-gegenprobe-blickfigur-lauf23.txt",
+       "enthaelt": [
+        "SR3e Körper quer, Fadenkreuz auf dem Läufer – kein Treffer"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/spielrunde/sr-gegenprobe-offenfrei-lauf23.txt",
+       "enthaelt": [
+        "SR9b drinnen: Kampf trotz Sperre",
+        "SR9b flug: Kampf trotz Sperre"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
-     "text": "Gefundene Fehler behoben, Welttest grün, Ladetest (falls Neubau), Kurzstand, Abnahme",
-     "status": "offen"
+     "text": "Gefundene Fehler: keine in der Schicht (Ausgangswert-Rot waren zwei Testfehler: Leben ohne Stand, Beutel-Klick rüstet aus); voller Welttest SR1–SR9b grün auf der Hauptfassung; keine Neubau nötig; Kurzstand, Abnahme",
+     "status": "erfüllt",
+     "beleg": "art/karte3/spielrunde/sr-haupt-lauf23.txt, docs/plan/kurzstand-h.md",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/spielrunde/sr-haupt-lauf23.txt",
+       "enthaelt": [
+        "SPIELRUNDE-WELT: ALLES GRÜN",
+        "SR3e",
+        "SR9b"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/kurzstand-h.md",
+       "enthaelt": [
+        "Lauf 23"
+       ]
+      }
+     ]
     }
    ],
    "gelesen": {
