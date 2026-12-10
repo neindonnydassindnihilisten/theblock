@@ -1,0 +1,13 @@
+Datei /tmp/n1/base/a.html (sha1 8201f2a02025)
+  Stelle: Test: Spielrunde – Waffe, Leute, Polizei
+  fremde Figuren im Bild (Schulter): 13
+  SP1 Zustände fremd, Spieler steht: {"geht":13} · Spieler springt/rennt: {"luft":13}
+  SP2 Ich-Sicht: {"fremd":13,"puppen":0,"eigen":0}
+  SP3 nächste 13 zivile Figuren: 1 verschiedene Erscheinungen
+  SP4 {"d":899,"pol":[],"wagen":0,"wf":null,"af":null}
+SP0 grün
+SP1 ROT: 13 von 13 fremden Figuren werden springend gezeichnet, wenn die Spielfigur springt · 13 fremde Figuren ändern ihren Zustand mit dem der Spielfigur
+SP2 ROT: Ich-Sicht: 13 fremde Figuren gerufen, aber nur 0 gezeichnet
+SP3 ROT: nur 1 verschiedene Erscheinungen unter 13 Leuten
+SP4 ROT: beim Zugriff keine Beamten zu Fuß unter den Figuren (Abstand Wagen–Figur 899 m) · Streifenwagen ohne eigene Farbe (kein __k3autoFarbe oder kein Wagen da: 0)
+ERGEBNIS: 1 von 5

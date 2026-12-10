@@ -43363,19 +43363,96 @@
     {
      "nr": 1,
      "text": "N2: Ursache bis zur Codezeile nachgewiesen; Welttest: Spieler rennt, springt – keine andere Figur übernimmt Zustand oder Haltung; Ausgangswert vor dem Bau rot; Gegenprobe (Kopplung wieder an) rot",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/n1/leute-welt-ausgangswert.txt",
+       "enthaelt": [
+        "SP1 ROT",
+        "ERGEBNIS: 1 von 5"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/n1/leute-welt.txt",
+       "enthaelt": [
+        "SP1 grün",
+        "SP2 grün"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/n1/leute-welt-gegenprobe-spiegel.txt",
+       "enthaelt": [
+        "GEGENPROBE spiegel",
+        "SP1 ROT"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
      "text": "N1: in einem Bildausschnitt mit ≥ 10 Leuten ≥ 5 verschiedene Erscheinungen; Polizei erkennbar anders; Ausgangswert rot; Gegenprobe alle gleich rot",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/n1/leute-welt-ausgangswert.txt",
+       "enthaelt": [
+        "SP3 ROT"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/n1/leute-welt.txt",
+       "enthaelt": [
+        "SP3 grün",
+        "SP4 grün",
+        "ALLES GRÜN"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/n1/leute-welt-gegenprobe-gleich.txt",
+       "enthaelt": [
+        "GEGENPROBE gleich",
+        "SP3 ROT"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
      "text": "Hauptfassung mit N1/N2 gebaut, Ladetest grün, Sprungpunkt „Test: …“ in Neu zum Testen",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/n1/ladetest.txt",
+       "enthaelt": [
+        "LADETEST: ok"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/karte3/welt3.py",
+       "enthaelt": [
+        "Test: Leute – verschieden, Polizei zu Fuß"
+       ]
+      }
+     ]
     }
-   ]
+   ],
+   "ergebnis": "Hauptfassung sha1 bf595de90188 (LICHT=1 MH_M=1 MH_H=1 MH_H2=1 MH_HS=1), AKTUELL_2026-12-10 im Projektordner. Zweiter Prüfer 7 Befunde, 1–5/7 eingearbeitet. Quellen-Check npc nicht bestanden (Leseliste nicht ganz gelesen) – nicht umgangen.",
+   "vorab": {
+    "f1": "Daten: LEUTE (window.__leute) aus fuss.js je Bild, je Läufer m.nr, m.v (Tempo m/s), m.farbe 0–7; NPC-I-Gruppe aus npc.js profil() (11 Gruppen, Tabelle PROFIL Z. 61–73); Polizei: P.einheiten mit zustand und u.fuss (Meter zu Fuß, polizei2.js Z. 146), P.lage(u) in Weltmetern; Streifenwagen PW.wagen (polizeiwagen.js). Gemessen: 13 Leute im Bild am Markt, Abstand Streife 899 m beim Start.",
+    "f2": "Annahmen: Grundbild der Puppe hell (Atlas angesehen); P.lage = Weltmeter wie F.lage (Beamte 6 m neben der Figur gezeichnet, SP4); profil() ohne Zufallsstrom (npc.js Z. 127–142 gelesen); top-level-Funktionen figur/zustand sind auf window erreichbar (SP0 grün).",
+    "f3": "Ursache, nicht Stelle: welt_motor.html Z. 457 zeichnet Leute mit der Routine der Spielfigur und setzt deren Zustand nur teilweise um (luft, rennt, vy fehlen); Z. 395 Ich-Sicht-Ausnahme gilt für alle Figuren. Behoben an genau diesen Stellen als Haken beim Bau (LM53).",
+    "f4": "Welttest test/k3-leute-welt.cjs vor dem Bau geschrieben; Ausgangswert auf AKTUELL 8201f2a02025: 1 von 5 (art/karte3/n1/leute-welt-ausgangswert.txt); Gegenproben ?spiegel=1 und ?leutebunt=0.",
+    "f5": "Bild aus Schulter-Sicht am Markt: vorher art/karte3/n1/vorher.jpg, nachher nachher.jpg; der Projektinhaber sieht es in der Mittagsfassung 12:00 (Sprungpunkt „Test: Leute – verschieden, Polizei zu Fuß“).",
+    "f6": "Kleinster Schritt: Schalter ?spiegel=1 / ?leutebunt=0 schalten zurück; Farben und Uniform sind Wahlen W-N1-1/2 (kippbar). Nicht angefasst: Motor-Datei, Kerne, Karte, Bilder."
+   }
   }
  ]
 }

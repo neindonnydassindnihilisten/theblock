@@ -1,7 +1,7 @@
 {
- "system": "kampfreaktion",
+ "system": "npc",
  "schritt": null,
- "zeit": "2026-12-10 04:50",
- "auftrag": "2026-12-10-0549-schleife3",
- "quellen_ok": true
+ "zeit": "2026-12-10 06:20",
+ "auftrag": "2026-12-10-0618-n1",
+ "quellen_ok": false
 }
