@@ -127,12 +127,18 @@
   }
   // MH-M U1b Ende
   const varianten = h => { const f = VAR[h]; if (!f) return null; let V = []; try { V = f() || []; } catch (e) { V = []; }
-    if (GEGEN === 'variante') V = V.map(v => ({ t: v.t, arg: '?' + JSON.stringify(v.arg) })); return V; };
+    if (GEGEN === 'variante') V = V.map(v => ({ t: v.t, arg: '?' + JSON.stringify(v.arg) }));
+    // MH-M M1b-10 (Auftrag 2026-12-10-0319-m1b, Wunsch 10.12., 01:52): nur Auswahlen, die jetzt gehen – Betragszeile nur, wenn ein Betrag möglich ist (sonst „nichts möglich“ weg)
+    if (GEGEN !== 'machbar') { const x = A.je.get(h), Z = x ? A.ziele(x) : [], z = Z.length ? Z[0].id : null;
+      V = V.filter(v => (v.betrag ? !v.betrag.grenzen().leer : !A.warum_nicht(h, z, v.arg))); }
+    return V; };
 
   // ---------- Angebote ----------
   function alle() {
     const r = [];
-    for (const x of A.handlungen) { if (!x.tue) continue; const Z = A.ziele(x); if (!Z.length) continue;
+    for (const x of A.handlungen) { if (!x.tue) continue; let Z = A.ziele(x); if (!Z.length) continue;
+      // MH-M M1b-10: nur, was jetzt geht – Ziel, an dem der Zustand passt (machbar.js über A.warum_nicht), und bei Auswahl mindestens eine, die geht
+      if (GEGEN !== 'machbar') { const z = Z.find(q => !A.warum_nicht(x.id, q.id)); if (!z) continue; Z = [z]; const V = varianten(x.id); if (V && !V.length) continue; }
       r.push({ h: x.id, text: x.text, ziel: x.wo === 'person' ? Z[0].id.nr : Z[0].id, d: Z[0].d, rang: rang(x), wo: x.wo }); }
     r.sort((p, q) => p.rang - q.rang || p.d - q.d || (p.h < q.h ? -1 : 1)); return r;
   }

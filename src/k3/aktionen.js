@@ -318,6 +318,17 @@
       for (const x of this.handlungen) { if (!x.tue) continue; const Z = this.ziele(x); if (Z.length) A.push({ h: x.id, ziel: x.wo === 'person' ? Z[0].id.nr : Z[0].id, text: x.text, d: Z[0].d, rang: rang(x) }); }
       A.sort((a, b) => a.rang - b.rang || a.d - b.d || (a.h < b.h ? -1 : 1)); return A.slice(0, this.R.liste_max);
     }
+    // MH-M M1b-10 Anfang (Auftrag 2026-12-10-0319-m1b, Wunsch 10.12., 01:52 „nur die Dinge … die möglich bzw. machbar sind“): geht die Handlung JETZT?
+    // null = ja, sonst Grund. Ort und Abstand prüft ziele(); den Zustand (Ding dabei, läuft, Geld, offen) fragt machbar.js an den Feldern der Kerne. Ändert nichts.
+    warum_nicht(hid, ziel, arg) { const x = this.je.get(hid); if (!x || !x.tue) return 'unbekannt'; const MB = this.MB || (this.MB = machbarModul()); return MB ? MB.warum_nicht(this.T, hid, ziel, arg) : null; }
+    // nur machbare Angebote (ziele() und warum_nicht() zusammen), in derselben Ordnung wie angebote()
+    angebote_machbar() {
+      const A = [], rang = x => (x.wo in LAGE ? 0 : x.wo === 'ueberall' ? 2 : 1);
+      for (const x of this.handlungen) { if (!x.tue) continue; const Z = this.ziele(x); if (!Z.length) continue; const z = Z.find(q => !this.warum_nicht(x.id, q.id)); if (!z) continue;
+        A.push({ h: x.id, ziel: x.wo === 'person' ? z.id.nr : z.id, text: x.text, d: z.d, rang: rang(x) }); }
+      A.sort((a, b) => a.rang - b.rang || a.d - b.d || (a.h < b.h ? -1 : 1)); return A.slice(0, this.R.liste_max);
+    }
+    // MH-M M1b-10 Ende
     // eine Handlung ausführen: ziel = Ort-ID (sonst der nächste passende), arg = Wert für den Kern, in dessen Einheit (Geld, Immobilien, Betriebe: Pfennig; bestechen: DM wie npc2.bestechen; Sorte, Ziel …)
     tue(hid, ziel, arg) {
       const x = this.je.get(hid); if (!x) return this._erg(hid, { ok: false, grund: 'unbekannt' });
@@ -332,6 +343,8 @@
     }
     _erg(hid, e, roh) { e.roh = roh; this.z[e.ok ? 'ok' : 'nein']++; const j = this.z.je[hid] = this.z.je[hid] || { ok: 0, nein: 0 }; j[e.ok ? 'ok' : 'nein']++; return e; }
   }
+  // MH-M M1b-10: machbar.js (Node: require, Seite: K3.Machbar3); fehlt es, gilt alles als machbar (Stand vor M1b)
+  function machbarModul() { if (typeof wurzel !== 'undefined' && wurzel.K3 && wurzel.K3.Machbar3) return wurzel.K3.Machbar3; try { return typeof require === 'function' ? require('./machbar.js') : null; } catch (e) { return null; } }
   const LAGE = { fahrt_taxi: 1, fahrt_bus: 1, fahrt_tram: 1, drin: 1, gewahrsam: 1, taxi: 1 };
   const ORTLOS = new Set(['ueberall', 'fahrt_taxi', 'fahrt_bus', 'fahrt_tram', 'drin', 'gewahrsam', 'taxi']);
   // Kurzname des Teils, den eine Handlung braucht (aus dem Aufruf „TX.winken()“)

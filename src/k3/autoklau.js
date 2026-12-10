@@ -74,13 +74,12 @@
     anzeige(t) { return t + 60 * (this.R.anzeige_min[0] + this.zufall.zahl() * (this.R.anzeige_min[1] - this.R.anzeige_min[0])); }
 
     // ---------- Taste: klauen (oder in den eigenen stehengelassenen Wagen steigen) ----------
-    versuche() {
-      const R = this.R, V = this.V, sp = this.welt.spieler; this.z.versuche++;
-      if (this.spieler_auto()) return this.nein('im_auto');
-      const g = this.frei(); if (g) return this.nein(g);
-      if (this.vorgang) return this.nein('laeuft');
+    // MH-M M1b Anfang (Strang M, Auftrag 2026-12-10-0319-m1b): der Wagen, den versuche() nähme – ohne etwas zu ändern (für machbar.js: „Auto klauen“ nur, wenn einer geht)
+    kandidat() {
+      const R = this.R, V = this.V, sp = this.welt.spieler;
       // gewählt wird der nächste Wagen, der geht; geht keiner, nennt die Antwort den Grund des nächsten, der nicht geht (zweiter Prüfer, Befund 6)
       let best = null, sonst = null;
+
       const nimm = (c, d) => { if (d <= R.griff_m && (!best || d < best.d)) { c.d = d; best = c; } };
       for (const a of V.autos) { const k = V.koerper(a); if (Math.abs(k.x - sp.x) > 12 || Math.abs(k.y - sp.y) > 12) continue;
         const d = abstandR(sp.x, sp.y, k.x, k.y, k.a, a.l, breite(a.l)); if (d > R.griff_m) continue;
@@ -90,6 +89,15 @@
         nimm({ art: 'verkehr', a, k }, d); }
       for (const w of this.wagen) if (!w.geist) nimm({ art: 'eigen', w }, abstandR(sp.x, sp.y, w.x, w.y, w.a, w.l, w.b));
       for (const p of this.nahePlaetze(sp.x, sp.y)) { if (V.belegt.get(p.id) !== 'fest') continue; nimm({ art: 'park', p }, abstandR(sp.x, sp.y, p.x, p.y, p.a, R.park_L, R.park_B)); }
+      return { best, sonst };
+    }
+    // MH-M M1b Ende
+    versuche() {
+      const R = this.R, V = this.V, sp = this.welt.spieler; this.z.versuche++;
+      if (this.spieler_auto()) return this.nein('im_auto');
+      const g = this.frei(); if (g) return this.nein(g);
+      if (this.vorgang) return this.nein('laeuft');
+      const { best, sonst } = this.kandidat();   // MH-M M1b: Suche als reine Funktion (machbar.js fragt sie, ohne zu klauen)
       if (!best) return this.nein(sonst ? sonst.grund : 'nichts');
       const r = this.runde;
       if (best.art === 'eigen') { const w = best.w; if (w.geist) this.geist_weg(w, 'eigen'); this.z.eigen++; this.einsteigen(w); return { ok: true, art: 'eigen', dauer_s: 0 }; }

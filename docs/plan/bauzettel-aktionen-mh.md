@@ -103,3 +103,31 @@ Gegenproben (`--gegenprobe`): `hinweis` (kein Hinweis), `e` (E tut nichts), `men
 2. `W.spieler` folgt der Figur (x = sp.x, y = sp.z): `spiel.js` misst `abst` damit gegen Laden-Koordinaten aus D. Geprüft in AW2 (Abstand nach Sprung < 0,5 m).
 3. E dreht im Motor die Kamera (`welt_motor.html` Z. 339, `taste.KeyE`); die Kampfprobe fängt E nur im Gelände ab (`kampfprobe_schicht.js` Z. 47–51). Ziffern 1–4 schalten Sicht bzw. Gänge (Z. 286–287).
 4. Fahrzeug der Figur: wie `autoklau_probe.js` Z. 18 (`imAuto` → Wagen des Autoklau-Kerns).
+
+## 10. M1b (10.12.) – nur Machbares im Aktionsmenü (Lauf M, 10.12.2026, ab 03:19; Auftrag 2026-12-10-0319-m1b)
+**Wunsch (10.12., 01:52):** „Das Aktionsmenü ist noch super unübersichtlich und man checkt garnicht was man machen kann. Es sollten nur die Dinge angezeigt werden die möglich bzw. machbar sind usw.“ (Plan Zeile M1b; Name gleich wie Teil 8 vom 09.12., gemeint ist das neue Paket.)
+**Bestand (gemessen vor dem Bau, `/tmp/m1b/probe1.cjs`, Daten der Hauptfassung c1c4eda025b5):** leere Straße 12 Angebote, der Kern nimmt 4 an (abgelehnt: Auftrag aufgeben, Auto klauen, Stand abbauen, Kündigen, Kurier aufgeben, Musik aufhören, Musik spielen, Schicht beenden …); am Laden 12 Angebote, 8 abgelehnt; an der Wohnung 12 Angebote, alle 12 abgelehnt (nicht deine, kein Geld …).
+**Was:**
+- Neuer Kern `src/k3/machbar.js` (`K3.Machbar3`): je Handlung eine Antwort „geht jetzt“ (null) oder Grund, gelesen an Feldern und reinen Prüffunktionen der Kerne (`Ar.auskunft`, `Kk.tagelohn_auskunft`, `Ku.angebot`, `Sp.kann`, `Be.preis`, `MB.bus_am`, `AK.kandidat`, `L.naechster` …). Ändert nichts, ruft nichts, das nachführt (LM32: nicht `Su.raucht()`, nicht `Tf.klingelnde()`). Mit Auswahl (Waffe, Sorte, Betrag): „geht diese Auswahl“; ohne: „geht irgendeine“.
+- `autoklau.js` (MH-M M1b): die Wagensuche aus `versuche()` als reine Funktion `kandidat()`; `versuche()` ruft sie (gleiches Verhalten).
+- `aktionen.js` (MH-M M1b-10): `warum_nicht(h, ziel, arg)` und `angebote_machbar()`; `ziele()` bleibt (Ort und Abstand), damit die alten Prüfungen A1–A8 dasselbe messen.
+- `aktionen_schicht.js` (MH-M M1b-10): Hinweis [E] und Menü L zeigen nur Handlungen mit machbarem Ziel und mindestens einer machbaren Auswahl; Auswahlen, die nicht gehen, fallen weg; die Betragszeile nur, wenn ein Betrag möglich ist (U1b zeigte vorher „nichts möglich“). `?aktionenGegenprobe=machbar` schaltet das ab (nur für den Welttest).
+- `welt3.py` (Block MH-M M1c): `machbar.js` vor `aktionen.js` in die Seite.
+**Nicht:** Kerne ändern (außer der reinen Suche in autoklau.js), Texte der Handlungen, neue Tasten, Motor, fahren.js, Karte; Kesselhaus/Growhaus/Bauen (K1–K3) bleiben bei ihren eigenen `frage`- und Auswahl-Regeln (leere Auswahl fällt jetzt weg).
+**Grenzen, die man kennen muss:** Ausgänge beim Ausführen (Taxi findet keinen Wagen, Person lehnt ab, Kunde will nicht, Takt der Schläge, Händler verärgert) bleiben möglich – das ist Ergebnis, nicht Bedingung. Fehlt in einer Fassung ein Kern, wird nicht versteckt (Zählung `Machbar3.fehler`, Soll 0).
+
+**Prüfung zuerst** (`test/k3-machbar.cjs`, Node, echte Gesamtwelt mit Spur C, Daten D der Hauptfassung): 18 Orte (leere Straße, Laden, Kiosk, Trödler, Automat, Schalter, Wohnung, Mietshaus, Versteck, Hehler, Telefon, Bushalt, Waffenhändler, Imbiss, Apotheke, Kleiderladen, Person) × Ausstattung (arm; voll = Geld, Konto, Gitarre, Pfand, Kippen, Ware, Pistole in der Hand, halbes Leben) + Laden nachts = 35 Lagen. Je Handlung, die die Schicht am Ort findet, wird in einer frischen Welt derselben Lage der Kern wirklich ausgeführt. MB1 angeboten ⇒ Kern nimmt an; MB2 weggelassen ⇒ Kern lehnt jede Auswahl ab; MB3 leere Straße; MB4 Lage nachgebaut; MB5 Lagen vollständig und `machbar.js` ohne Abbruch. Ausgangswert: dieselbe Prüfung mit machbar aus (= Stand vor M1b). Gegenproben (machbar zur Laufzeit verfälscht): musik, kuendigen, bus, geld, streng (versteckt, was geht), waffe, aus.
+**Welttest** (`test/k3-machbar-welt.cjs`): in der Spieldatei an Sprungpunkten leere Straße, Laden, Automat – Menü L enthält nur Einträge, deren Handlung der Kern annimmt; Gegenprobe `?aktionenGegenprobe=machbar` rot.
+
+## Quellen (M1b, 10.12.)
+- `docs/plan/mechaniken-plan.md` Zeile M1b (Wunsch 10.12., 01:52) und Reihenfolge. Stand 10.12., ganz gelesen (Quellen-Check „aktionen“ abgeglichen 03:19).
+- `docs/plan/entscheidungen.md` Abschnitt „10.12.2026, 01:49 – Antworten …“ (Punkt Aktionsmenü). Stand 10.12.
+- `docs/plan/strang-lauf.md` (Ablauf, 3b gemeinsame Dateien), `pruefer-vorlage.md`. Stand 09.12.
+- Quelltext der Kerne (Wächter-Zeilen je Handlung, Liste `/tmp/m1b/guards.txt` aus den Methoden), Stand Commit 228cc416.
+
+## Annahmen (M1b, 10.12., vor dem Bau an Quelltext und Daten geprüft)
+1. Jeder Kern prüft seine Bedingungen vor der ersten Änderung und antwortet `{ok:false, grund}` (bzw. npc2 `ausgang`) – nachgelesen je Methode (guards.txt); MB2 misst, dass Weggelassenes wirklich abgelehnt wird.
+2. Zwei frisch gebaute Welten mit derselben Saat und demselben Ablauf sind gleich (fester Zufall, `mehrspieler.md`) – MB4 misst es je Lage.
+3. `Ar.auskunft`, `Kk.tagelohn_auskunft`, `Ku.angebot`, `Sp.kann` ändern nichts außer Zählern (`z.abgewiesen` nur in annehmen) – gelesen (arbeit.js 78–92, kleinkram.js 177–193, kurier.js 91–96, spielstand.js 64–80).
+4. `Su.raucht()` führt die Uhr nach (`_uhr`) – darum liest machbar die Felder `letzte`, `R.kippe_s`; `Tf.klingelnde()` setzt das Fenster – die vorhandene `filter`-Zeile von telefon_abnehmen ruft es schon (seit M1a, LM32 offen), machbar fügt nichts hinzu.
+5. Die Spielfigur hält zu Beginn die Faust; „Waffe wählen“ mit nur der Faust ändert nichts – MB2 zählt die gehaltene Waffe nicht als Auswahl.

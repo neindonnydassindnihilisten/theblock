@@ -2341,6 +2341,17 @@ if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
         _k0 = next((i for i, o in enumerate(D['orte']) if o['n'].startswith('Test: Bauen – ')), 1)
         D['orte'].insert(_k0, _o)
 # MH-M F2 Ende
+# MH-M M1b-10 Anfang (Strang M, Auftrag 2026-12-10-0319-m1b, Bauzettel docs/plan/bauzettel-aktionen-mh.md Abschnitt 10): Sprungpunkt „nur Machbares“ am Kiosk
+# (dort standen vorher die meisten unmöglichen Angebote: Kündigen, Schicht beenden, Musik aufhören …)
+if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
+    _q = next((o for o in D['orte'] if o['n'] == 'Test: Aktion – Kiosk'), None)
+    if _q:
+        _o = dict(n='Test: Aktion – nur Machbares', x=_q['x'], z=_q['z'], blick=_q.get('blick', 0.0), fest=1, neu=1, k='Neu zum Testen',
+                  soll='Wunsch 10.12., 01:52 umgesetzt: Hinweis [E] und Menü L zeigen nur, was jetzt geht. Ohne Geld fehlen hier die Käufe, ohne Stelle „Kündigen“ und „Schicht beenden“, ohne Gitarre „Straßenmusik“; ist der Laden zu (nachts, Uhr im Entwickler-Fenster), fehlen Überfall und Schutzgeld. Mit Geld (Sprung „Test: Bauen – Baustoff im Baumarkt“ gibt 300 DM) erscheinen die Käufe. Auswahlen, die nicht gehen (zu teure Waffe, leeres Fach), stehen nicht mehr in der Liste.',
+                  fehlt='Ob etwas gelingt (Taxi kommt, Person gibt nach, Kunde kauft), zeigt sich weiter erst beim Ausführen. Kesselhaus, Growhaus und Bauen behalten ihre eigenen Regeln.')
+        _k0 = next((i for i, o in enumerate(D['orte']) if o['n'] == 'Test: Fahren – Ich-Sicht (ein Lenkrad)'), 1)
+        D['orte'].insert(_k0, _o)
+# MH-M M1b-10 Ende
 # MH-M Abend Anfang (Strang M, Auftrag 2026-12-09-1718-abend, strang-lauf.md Punkt 10: „Neu zum Testen“ zeigt nur die neuen Stellen der Stränge M/H und des Lichts):
 # die Sprungpunkte der Spielfassung vom 03.12. („Test: Spiel – …“) rücken in eine eigene Gruppe. Nur mit SPIEL=1 und MH_M=1; Lage, Reihenfolge und Inhalt bleiben gleich.
 if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
@@ -2600,7 +2611,8 @@ if os.environ.get('MH_H2') == '1' and os.environ.get('MH_H') == '1' and os.envir
 # MH-M M1c Anfang: Kern der Aktionsschicht und ihre Schicht in der Seite (nach allen Proben; nur mit SPIEL=1 und MH_M=1)
 if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
     _k = html.rindex('</script></body></html>')
-    html = html[:_k] + '</script><script>' + open('src/k3/aktionen.js').read() + '\n;' + open('tools/karte3/aktionen_schicht.js').read() + html[_k:]
+    # MH-M M1b-10 (Auftrag 2026-12-10-0319-m1b): machbar.js vor aktionen.js – die Schicht bietet nur an, was jetzt geht
+    html = html[:_k] + '</script><script>' + open('src/k3/machbar.js').read() + '\n;' + open('src/k3/aktionen.js').read() + '\n;' + open('tools/karte3/aktionen_schicht.js').read() + html[_k:]
 # MH-M M1c Ende
 # MH-M K1b Anfang: Basis-Kern und -Schicht direkt nach der Aktionsschicht und vor der Menü-Schicht (die Menü-Schicht ruft __basis beim Laden und bei „Neues Spiel“)
 if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':

@@ -1,0 +1,15 @@
+Datei /tmp/test-m/aus/vorher.html sha1 c1c4eda025b5
+MW0 {"akt":true,"mb":false,"wn":false}
+Test: Aktion – Geldautomat: angeboten stelle_annehmen,auftrag_aufgeben,auto_klauen,floh_stand_zu,kuendigen,kurier_aufgeben,musik_aufhoeren,musik_spielen,nachladen,rauchen,schicht_beenden,schiessen,schlagen,sturmhaube_ab,sturmhaube_auf,tagelohn_aufgeben,taxi_winken,waffe_waehlen,ware_nehmen,werfen · weggelassen 
+Test: Aktion – Geldautomat: Menü L 42 Einträge
+Test: Aktion – Geldautomat: ausgeführt stelle_annehmen=keine_ausbildung, auftrag_aufgeben=kein_auftrag, auto_klauen=nichts, floh_stand_zu=nicht_auf, kuendigen=keine_stelle, kurier_aufgeben=keine_runde, musik_aufhoeren=spielt_nicht, musik_spielen=keine_gitarre, nachladen=keine_schusswaffe, rauchen=ok
+Test: Fahren – Gerade: angeboten auftrag_aufgeben,auto_klauen,floh_stand_zu,kuendigen,kurier_aufgeben,musik_aufhoeren,musik_spielen,nachladen,rauchen,schicht_beenden,schiessen,schlagen,sturmhaube_ab,sturmhaube_auf,tagelohn_aufgeben,taxi_winken,waffe_waehlen,ware_nehmen,werfen · weggelassen 
+Test: Fahren – Gerade: Menü L 41 Einträge
+Test: Fahren – Gerade: ausgeführt auftrag_aufgeben=kein_auftrag, auto_klauen=nichts, floh_stand_zu=nicht_auf, kuendigen=keine_stelle, kurier_aufgeben=keine_runde, musik_aufhoeren=spielt_nicht, musik_spielen=keine_gitarre, nachladen=keine_schusswaffe, rauchen=raucht_schon, schicht_beenden=keine_schicht
+MW0 ROT  Aktionsschicht oder machbar.js fehlt: {"akt":true,"mb":false,"wn":false} | Sprungpunkt fehlt: Test: Aktion – nur Machbares
+MW1 ROT  Test: Aktion – Geldautomat stelle_annehmen: angeboten, Kern sagt „keine_ausbildung“ | Test: Aktion – Geldautomat auftrag_aufgeben: angeboten, Kern sagt „kein_auftrag“ | Test: Aktion – Geldautomat auto_klauen: angeboten, Kern sagt „nichts“ | Test: Aktion – Geldautomat floh_stand_zu: angeboten, Kern sagt „nicht_auf“ | Test: Aktion – Geldautomat kuendigen: angeboten, Kern sagt „keine_stelle“ | Test: Aktion – Geldautomat kurier_aufgeben: angeboten, Kern sagt „keine_runde“
+MW2 ROT  Test: Aktion – Geldautomat: nichts weggelassen – an dieser Stelle misst MW2 nichts | Test: Fahren – Gerade: nichts weggelassen – an dieser Stelle misst MW2 nichts
+MW3 ROT  machbar.js brach ab: machbar fehlt
+Seite ok
+ROT: 4
+rc=1
