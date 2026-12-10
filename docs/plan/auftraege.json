@@ -43507,19 +43507,84 @@
     {
      "nr": 1,
      "text": "Vorbilder mit Quelle (Maße Gründerzeit-EG mit Laden: Achse, EG-Höhe, Sockel, Schaufenster, Ladentür, Haustür) in art/vorbilder/fassade-1210/ abgelegt; keine Zahl der Tabelle ohne Vorbild",
-     "status": "offen"
+     "status": "teilweise",
+     "fehlt": "Haustür und EG-Wohnfenster ohne Vorbild mit Maßen (Frage 18); Quellen über Lese-Auszug, nicht Seite für Seite geprüft",
+     "beleg": "art/vorbilder/fassade-1210/QUELLEN.md"
     },
     {
      "nr": 2,
      "text": "Maßtabelle Typ A daten/haustypen.json mit Quelle je Zahl",
-     "status": "offen"
+     "status": "teilweise",
+     "fehlt": "Kämpfer, Gesims, Rahmen, Markisen-Ausladung, Haustür als Wahl ohne Vorbild (WH102/WH103); Zeile EG 3,6 m offen (Frage 21)",
+     "beleg": "daten/haustypen.json"
     },
     {
      "nr": 3,
      "text": "Prüfung HF1/HF3 (test/k3-fassade.cjs) vor dem Bau mit Ausgangswert und Gegenproben",
-     "status": "offen"
+     "status": "erfüllt",
+     "beleg": "art/karte3/fassade/hf-vorher-lauf24.txt (Ausgangswert rot), hf-gegenprobe-lauf24.txt (6/6 rot), hf-gegenprobe-planer-lauf24.txt (8/8 rot), hf-planer-lauf24.txt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/fassade/hf-gegenprobe-lauf24.txt",
+       "enthaelt": [
+        "Gegenproben: 6 von 6 rot"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/fassade/hf-gegenprobe-planer-lauf24.txt",
+       "enthaelt": [
+        "Gegenproben Planer: 8 von 8 rot"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/fassade/hf-vorher-lauf24.txt",
+       "enthaelt": [
+        "AUSGANGSWERT heute",
+        "HF3 197 rot"
+       ]
+      }
+     ]
     }
-   ]
+   ],
+   "gelesen": {
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "Fenster sind echte Öffnungen an den Achsen des Rasters (gleiche Lage außen wie innen); Wände sind Körper, die Deckung geben",
+     "regel": "Loch, Durchgang und Bild aus einer Quelle (Tabelle → Planer); Erzeuger muss folgen (HF1b)."
+    },
+    "docs/plan/strang-lauf.md": {
+     "zitat": "Große Umbauten** (z. B. Fassaden, Überholung Punkt 7) laufen nebenher in eigenen Dateien und kommen **erst nach Okay des Projektinhabers** in die Spieldatei",
+     "regel": "HF1a nur in eigenen Dateien; Spieldatei und Hauptfassung unverändert."
+    },
+    "docs/plan/bauzettel-innen-ab.md": {
+     "zitat": "Im Spiel gibt es keine Innenräume. Läden, Wohnungen, Betriebe sind Punkte mit Tür.",
+     "regel": "Ausgangslage vor H1; heute baut innen_gen.js die Räume aus den Achsen – darum muss der Erzeuger der Ladenzone folgen (HF4, nächster Schritt)."
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "| Gründerzeit | Mitte, Meile, Kanalviertel | 4 bis 6 | Erker, Eckturm, Mansarde, Durchfahrt, Balkone | Putz in Sand, Grau, verblasstem Rot und Grün; Stuck |",
+     "regel": "Typ A = Gründerzeit; Putz und Klinker gemischt (Antwort 03:22)."
+    },
+    "docs/plan/bauzettel-raster.md": {
+     "zitat": "Die Front wird in **Achsen** geteilt: Anzahl = Frontbreite ÷ 3 m, gerundet, mindestens 1; weniger, wenn eine Achse sonst unter 2,4 m fiele.",
+     "regel": "Achsen bleiben, wie das Raster sie legt (2,5–3,6 m); der Planer wählt nur, welche Achsen zur Ladenzone gehören und welche Teile darauf kommen."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "Zweiter Prüfer lief; 21 Befunde behoben, widerlegt oder als Frage."
+    }
+   },
+   "vorab": {
+    "f1": "soll.json: 3 496 Typ-A-Körper, 367 Ladentüren (L), 2 934 Haustüren (T), Achsen 2,5–3,6 m, EG 4,2 (3 384) / 3,6 (111); wirtschaft.json Ladenarten; fensterbild.json gemaltes Fenster je Bild.",
+    "f2": "Bild = Achse × EG-Höhe (an L145 auf 6 cm geprüft); L103 fehlt in soll.tueren (gefunden, Ersatz Haustür-Daten); keine Ladenfront mit EG 3,6.",
+    "f3": "Ursache LH44: Bild und Loch aus zwei Rechnungen → eine Tabelle.",
+    "f4": "test/k3-fassade.cjs vor dem Planer, Ausgangswert hf-vorher-lauf24.txt.",
+    "f5": "Noch kein Bild (Probe erst mit Teilen); Projektinhaber sieht die Probe an 4–6 Häusern.",
+    "f6": "Tabelle + Planer in eigenen Dateien; Erzeuger, Schichten, Spieldatei nicht angefasst."
+   },
+   "pruefer_vorab": "Zweiter Prüfer (Unteragent, 10.12., 07:0x): 21 Befunde – behoben 2, 9, 10, 12, 14, 16, 17, 19, 20; widerlegt 5 (MZ1911 hat liegende Schaufenster); offen als Fragen 18–21 bzw. nächster Schritt: 1, 3, 4, 6, 7, 8, 11, 13, 15, 18, 21. Wortlaut zusammengefasst im Bauzettel, Abschnitt Lauf H 24.",
+   "neue_regel": true
   },
   {
    "id": "2026-12-10-0719-ue1",

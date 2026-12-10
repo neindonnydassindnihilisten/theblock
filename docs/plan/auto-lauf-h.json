@@ -1,10 +1,10 @@
 {
- "status": "läuft",
+ "status": "frei",
  "start": "2026-12-10 06:49",
- "herzschlag": "2026-12-10 07:14",
+ "herzschlag": "2026-12-10 07:22",
  "strang": "H",
  "auftrag": "2026-12-10-0649-h24",
- "paket": "Lauf H 24: HF1a zweiter Prüfer behandelt (Prüfung Fassung 2, Gegenproben 6/6 und 8/8 rot); Doku",
- "notiz": "Lauf H 23 · Nächstes: Kurzstand H „Nächstes Paket“ (nach Lauf 23). Abnahme fremd rot wie bisher: Quellen-Check (anderes System), Übergabe-Pfade AKTUELL_2026-12-07/-09.",
- "ende": ""
+ "paket": "Lauf H 24 Schluss: HF1a teilweise – Vorbilder, Maßtabelle, Prüfung (Ausgangswert rot, Gegenproben 6/6 und 8/8 rot), Planer (HF1c/HF2a/HF3 grün); Spieldatei unverändert",
+ "notiz": "Lauf H 24 · Nächstes: HF1b-Einbau hinter MH_HF=1 (Erzeuger und Schicht lesen den Planer), dann EG-Bausatz mit fal. Abnahme fremd rot wie bisher; start.py/abnahme.py mit TZ=Europe/Berlin.",
+ "ende": "2026-12-10 07:22"
 }
