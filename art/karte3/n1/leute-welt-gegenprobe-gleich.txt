@@ -1,0 +1,14 @@
+Datei /tmp/n1/bau/n1.html (sha1 bf595de90188) – GEGENPROBE gleich
+  Stelle: Test: Spielrunde – Waffe, Leute, Polizei
+  fremde Figuren im Bild (Schulter): 13
+  SP1 Zustände fremd, Spieler steht: {"geht":13} · Spieler springt/rennt: {"geht":13}
+  SP2 Ich-Sicht: {"fremd":13,"puppen":13,"eigen":0}
+  SP3 nächste 13 zivile Figuren: 1 verschiedene Erscheinungen (0 Farben am Zeichnen gemessen)
+  SP4 {"d":6,"pol":[{"ob":[0.22,0.45,0.28],"un":[0.78,0.7,0.5],"gez":true},{"ob":[0.22,0.45,0.28],"un":[0.78,0.7,0.5],"gez":true}],"wagen":1,"wf":null,"dach":0,"af":"nr 15"}
+SP0 grün
+SP1 grün
+SP2 grün
+SP3 ROT: nur 1 verschiedene Erscheinungen unter 13 Leuten
+SP4 ROT: weißes Dach der Streifenwagen nicht gezeichnet · Streifenwagen ohne eigene Farbe (kein __k3autoFarbe oder kein Wagen da: 1)
+ERGEBNIS: 3 von 5
+rc=0

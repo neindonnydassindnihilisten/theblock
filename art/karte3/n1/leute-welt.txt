@@ -1,0 +1,14 @@
+Datei /tmp/n1/bau/n1.html (sha1 bf595de90188)
+  Stelle: Test: Spielrunde – Waffe, Leute, Polizei
+  fremde Figuren im Bild (Schulter): 13
+  SP1 Zustände fremd, Spieler steht: {"geht":13} · Spieler springt/rennt: {"geht":13}
+  SP2 Ich-Sicht: {"fremd":13,"puppen":13,"eigen":0}
+  SP3 nächste 13 zivile Figuren: 10 verschiedene Erscheinungen (13 Farben am Zeichnen gemessen)
+  SP4 {"d":6,"pol":[{"ob":[0.22,0.45,0.28],"un":[0.78,0.7,0.5],"gez":true},{"ob":[0.22,0.45,0.28],"un":[0.78,0.7,0.5],"gez":true}],"wagen":1,"wf":[0.2,0.5,0.32],"dach":1,"af":"nr 15"}
+SP0 grün
+SP1 grün
+SP2 grün
+SP3 grün
+SP4 grün
+ERGEBNIS: 5 von 5 – ALLES GRÜN
+rc=0

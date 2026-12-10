@@ -127,3 +127,9 @@
 - **W-M1b-3:** Auswahlzeilen (Sorte, Betrag, Ziel) nur, wenn sie gehen; eine Handlung, von der keine Auswahl geht, fehlt ganz. Betragszeilen bleiben, solange ein Betrag möglich ist (Grenzen des Kerns nicht leer).
 - **W-M1b-4:** Gegenprobe zum Ansehen: `?aktionenGegenprobe=machbar` schaltet den Filter ab (altes Verhalten, alles mit Ort in Reichweite).
 - **W-M1b-5:** Reihenfolge: M1b in diesem Lauf fertig, obwohl die neue Reihenfolge (F2, N1, N2, dann M1b mit Ü1) N1/N2 vorzieht – M1b war schon gebaut und geprüft, ein Abbruch hätte einen halben Stand hinterlassen. N1 und N2 sind die nächsten Pakete.
+
+## N1/N2 (10.12.2026, Lauf M 06:18) – entschieden nach Vorschlag, 09.–11.12., kippbar
+- **W-N1-1** Kleidung nach Gruppe von NPC I: Arbeiter blau/orange/braun, Geschäftsleute und Wohlhabende dunkel/marine/kamel, Nachtschwärmer und Kriminelle schwarz/lila/türkis, Normale bunte Anoraks, Ältere beige/grau, Arme gedeckt; Hautfarben überwiegend hell; Größe 0,94–1,08 (Frauen ×0,93, Ältere ×0,96), Breite 0,92–1,12. Design – Frage an den Projektinhaber.
+- **W-N1-2** Polizei 1996: grüne Jacke, beige Hose; Streifenwagen grün mit weißem Dach. Design – Frage.
+- **W-N1-3** Beamte zu Fuß nur beim Zugriff (zwei je Einheit), nur zu sehen, nicht treffbar.
+- **W-N1-4** Rennen zeichnen ab 2,2 m/s Tempo des Läufers.

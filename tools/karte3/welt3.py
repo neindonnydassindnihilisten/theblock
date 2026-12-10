@@ -2708,8 +2708,8 @@ if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
     _ers = [
         # N2 Ursache: die Leute werden mit figur() der Spielfigur gezeichnet; zustand() liest sp.luft/sp.rennt, puppeS/puppeV lesen sp.vy/sp.y – die Schleife setzte luft, rennt, vy nicht zurück
         ("for(const p of LEUTE){if(Math.abs(p.x-eye[0])+Math.abs(p.z-eye[2])>160)continue;const m={x:sp.x,z:sp.z,g:gy,geht:sp.geht,ph:sp.phase,y:sp.y,ru:sp.rauchU,st:sp.steh};sp.geht=p.geht;",
-         "const N1SP=window.__n1spiegel;for(const p of LEUTE){if(Math.abs(p.x-eye[0])+Math.abs(p.z-eye[2])>160)continue;const m={x:sp.x,z:sp.z,g:gy,geht:sp.geht,ph:sp.phase,y:sp.y,ru:sp.rauchU,st:sp.steh,lu:sp.luft,re:sp.rennt,vy:sp.vy};if(!N1SP){sp.luft=false;sp.rennt=!!p.rennt;sp.vy=0}sp.geht=p.geht;"),
-        ("sp.y=m.y;sp.rauchU=m.ru;sp.steh=m.st}", "sp.y=m.y;sp.rauchU=m.ru;sp.steh=m.st;sp.luft=m.lu;sp.rennt=m.re;sp.vy=m.vy}"),
+         "const N1SP=window.__n1spiegel;for(const p of LEUTE){if(Math.abs(p.x-eye[0])+Math.abs(p.z-eye[2])>160)continue;const m={x:sp.x,z:sp.z,g:gy,geht:sp.geht,ph:sp.phase,y:sp.y,ru:sp.rauchU,st:sp.steh,lu:sp.luft,re:sp.rennt,vy:sp.vy};if(!N1SP){sp.luft=false;sp.rennt=!!p.rennt;sp.vy=0}try{sp.geht=p.geht;"),
+        ("figurTon=p.ton;figur(p.x,p.z,p.b);figurTon=null;gy=m.g;sp.geht=m.geht;sp.phase=m.ph;sp.y=m.y;sp.rauchU=m.ru;sp.steh=m.st}", "figurTon=p.ton;figur(p.x,p.z,p.b)}finally{if(figurTon&&figurTon.ob)figurTon.teil=null;figurTon=null;gy=m.g;sp.geht=m.geht;sp.phase=m.ph;sp.y=m.y;sp.rauchU=m.ru;sp.steh=m.st;sp.luft=m.lu;sp.rennt=m.re;sp.vy=m.vy}}"),
         # N2: in der Ich-Sicht nur die eigene Figur weglassen, nicht die Leute
         ("if(kam.modus===2)return;", "if(kam.modus===2&&!(figurTon&&!window.__n1spiegel))return;"),
         # N1: Erscheinung je Läufer (Haken), rennen nach Tempo; danach Beamte zu Fuß dazu
@@ -2719,7 +2719,7 @@ if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
         ("return[x+rechts[0]*sg*q[0]+nx*lage*.004,gy+Math.max(.01,q[1]+oy),z+rechts[2]*sg*q[0]+nz*lage*.004]",
          "const FS=figurTon&&figurTon.ob?figurTon.s:1,FB=figurTon&&figurTon.ob?figurTon.b:1;return[x+rechts[0]*sg*q[0]*FB+nx*lage*.004,gy+Math.max(.01,q[1]*FS+oy),z+rechts[2]*sg*q[0]*FB+nz*lage*.004]"),
         ("dq(R.tex,P,[[u[0],u[1]],[u[2],u[1]],[u[2],u[3]],[u[0],u[3]]],c*hell)}}",
-         "if(figurTon&&figurTon.ob)figurTon.teil=n==='kopf'?figurTon.ko:(n==='oberarm'||n==='unterarm'||n==='arm')?figurTon.arm:(n==='rumpf')?figurTon.ob:figurTon.un;dq(R.tex,P,[[u[0],u[1]],[u[2],u[1]],[u[2],u[3]],[u[0],u[3]]],c*hell);if(figurTon&&figurTon.ob)figurTon.teil=null}}"),
+         "if(figurTon&&figurTon.ob)figurTon.teil=n==='kopf'?figurTon.ko:(n==='oberarm'||n==='unterarm'||n==='arm')?figurTon.arm:(n==='rumpf')?figurTon.ob:figurTon.un;if(figurTon&&figurTon.ob&&window.__n1dq)window.__n1dq(figurTon,n);dq(R.tex,P,[[u[0],u[1]],[u[2],u[1]],[u[2],u[3]],[u[0],u[3]]],c*hell);if(figurTon&&figurTon.ob)figurTon.teil=null}}"),
         # N1: Streifenwagen in Polizeifarbe
         ("AFARBE[c.nr%AFARBE.length])}", "(window.__k3autoFarbe&&window.__k3autoFarbe(c))||AFARBE[c.nr%AFARBE.length])}"),
     ]

@@ -1,0 +1,14 @@
+Datei /tmp/n1/bau/n1.html (sha1 bf595de90188) – GEGENPROBE spiegel
+  Stelle: Test: Spielrunde – Waffe, Leute, Polizei
+  fremde Figuren im Bild (Schulter): 13
+  SP1 Zustände fremd, Spieler steht: {"geht":13} · Spieler springt/rennt: {"luft":13}
+  SP2 Ich-Sicht: {"fremd":13,"puppen":0,"eigen":0}
+  SP3 nächste 13 zivile Figuren: 10 verschiedene Erscheinungen (13 Farben am Zeichnen gemessen)
+  SP4 {"d":6,"pol":[{"ob":[0.22,0.45,0.28],"un":[0.78,0.7,0.5],"gez":true},{"ob":[0.22,0.45,0.28],"un":[0.78,0.7,0.5],"gez":true}],"wagen":1,"wf":[0.2,0.5,0.32],"dach":1,"af":"nr 15"}
+SP0 grün
+SP1 ROT: 13 von 13 fremden Figuren werden springend gezeichnet, wenn die Spielfigur springt · 13 fremde Figuren ändern ihren Zustand mit dem der Spielfigur
+SP2 ROT: Ich-Sicht: 13 fremde Figuren gerufen, aber nur 0 gezeichnet
+SP3 grün
+SP4 grün
+ERGEBNIS: 3 von 5
+rc=0

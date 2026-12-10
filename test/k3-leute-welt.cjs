@@ -26,7 +26,9 @@ if (!datei) { console.log('Aufruf: node k3-leute-welt.cjs <datei> [--gegenprobe=
     if (fehlt.length) return { fehlt };
     const M = window.__n1mess = { fremd: false, bilder: [], puppen: 0, eigenPuppen: 0 };
     const of = window.figur, oz = window.zustand;
-    window.figur = function (x, z, b) { const sp = window.__sp; M.fremd = !(x === sp.x && z === sp.z); if (M.fremd) { M.bilder.push({ x, z, st: oz() }); } try { return of.apply(this, arguments); } finally { M.fremd = false; } };
+    // gezeichnete Farbe je Teil (Haken __n1dq im lagen-Einsatz; in der alten Fassung gibt es ihn nicht – dann zählt die Farbe aus window.__leute)
+    window.__n1dq = (t, n) => { if (M.fremd && M.cur && t.teil) M.cur.teile[n] = t.teil.slice(); };
+    window.figur = function (x, z, b) { const sp = window.__sp; M.fremd = !(x === sp.x && z === sp.z); M.cur = null; if (M.fremd) { M.cur = { x, z, st: oz(), teile: {} }; M.bilder.push(M.cur); } try { return of.apply(this, arguments); } finally { M.fremd = false; } };
     for (const n of ['puppeS', 'puppeV', 'lieger']) { const o = window[n]; window[n] = function () { if (M.fremd) M.puppen++; else M.eigenPuppen++; return o.apply(this, arguments); }; }
     return { fehlt: [] };
   });
@@ -63,10 +65,12 @@ if (!datei) { console.log('Aufruf: node k3-leute-welt.cjs <datei> [--gegenprobe=
     const er = await p.evaluate(() => { const s = window.__sp, L = window.__leute || [], M = window.__n1mess; M.bilder = []; window.__bild(1 / 30);
       const nah = M.bilder.map(q => ({ q, d: Math.hypot(q.x - s.x, q.z - s.z) })).sort((a, b) => a.d - b.d).slice(0, 16);
       return nah.map(({ q }) => { const e = L.find(l => Math.abs(l.x - q.x) < 1e-6 && Math.abs(l.z - q.z) < 1e-6); const t = e && e.ton; if (!t) return null;
+        const T = q.teile, gez = T.rumpf && (T.schenkel || T.bein_l);
+        if (gez) return { ob: T.rumpf, un: T.schenkel || T.bein_l, ko: T.kopf || T.rumpf, s: t && t.s || 1, pol: !!e.pol, gez: 1 };
         return Array.isArray(t) ? { ob: t, un: t, ko: t, s: 1, pol: !!e.pol } : { ob: t.ob, un: t.un, ko: t.ko, s: t.s || 1, pol: !!e.pol }; }); });
     const zivil = er.filter(e => e && !e.pol), gruppen = [];
     for (const e of zivil) { if (!gruppen.some(g => !verschieden(g, e))) gruppen.push(e); }
-    info.push('SP3 nächste ' + zivil.length + ' zivile Figuren: ' + gruppen.length + ' verschiedene Erscheinungen');
+    info.push('SP3 nächste ' + zivil.length + ' zivile Figuren: ' + gruppen.length + ' verschiedene Erscheinungen (' + zivil.filter(e => e.gez).length + ' Farben am Zeichnen gemessen)');
     ok('SP3', zivil.length >= 10, 'nur ' + zivil.length + ' zivile Figuren mit Erscheinung gefunden');
     ok('SP3', gruppen.length >= 5, 'nur ' + gruppen.length + ' verschiedene Erscheinungen unter ' + zivil.length + ' Leuten');
     // SP4: Polizei
@@ -80,6 +84,7 @@ if (!datei) { console.log('Aufruf: node k3-leute-welt.cjs <datei> [--gegenprobe=
         for (const [ox, oz] of [[150, 0], [0, 150], [-150, 0], [0, -150]]) { if (pwW().length) break; s.x = qv.x + ox; s.z = qv.y + oz; s.y = 0; window.__stehtAuf && window.__stehtAuf(s.x, s.z);
           for (let i = 0; i < 8 && !pwW().length; i++) { window.__schritt(1 / 30, 30); await new Promise(r => setTimeout(r, 30)); } } }
       const wagen0 = pwW(), wf0 = window.__k3autoFarbe && wagen0.length ? window.__k3autoFarbe(wagen0[0]) : null;
+      window.__bild(1 / 30); const dach = window.__n1 ? window.__n1.wagen : 0;
       const q0 = P.lage(u); s.x = q0.x + 15; s.z = q0.y; s.y = 0; window.__stehtAuf && window.__stehtAuf(s.x, s.z);
       for (let i = 0; i < 6; i++) { window.__schritt(1 / 30, 30); await new Promise(r => setTimeout(r, 50)); }
       u.zustand = 'zugriff'; u.fuss = 8; u.zsah = 1e9; u.weg = []; u.zr = null; u.kurz = null;
@@ -88,13 +93,14 @@ if (!datei) { console.log('Aufruf: node k3-leute-welt.cjs <datei> [--gegenprobe=
       const L = window.__leute || [], pol = L.filter(l => l.pol), farbe = window.__k3autoFarbe ? (c => window.__k3autoFarbe(c)) : null;
       const wagen = pw && pw.PW ? [...pw.PW.wagen.values()].map(x => x.a) : [];
       return { d: Math.round(d), pol: pol.map(l => ({ ob: l.ton.ob, un: l.ton.un, gez: M.bilder.some(q => Math.abs(q.x - l.x) < 1e-6 && Math.abs(q.z - l.z) < 1e-6) })),
-        wagen: wagen0.length, wf: wf0, af: wagen0.length ? (window.__k3 && window.__k3().V ? 'nr ' + wagen0[0].nr : '') : '' };
+        wagen: wagen0.length, wf: wf0, dach, af: wagen0.length ? (window.__k3 && window.__k3().V ? 'nr ' + wagen0[0].nr : '') : '' };
     });
     info.push('SP4 ' + JSON.stringify(po).slice(0, 400));
     if (po.kein) ok('SP4', false, 'keine Polizei: ' + po.kein);
     else {
       ok('SP4', po.pol.length >= 1, 'beim Zugriff keine Beamten zu Fuß unter den Figuren (Abstand Wagen–Figur ' + po.d + ' m)');
-      ok('SP4', po.pol.some(x => x.gez) || po.d > 160, 'Beamte zu Fuß nicht gezeichnet');
+      ok('SP4', po.pol.some(x => x.gez), 'Beamte zu Fuß nicht gezeichnet');
+      ok('SP4', po.dach > 0, 'weißes Dach der Streifenwagen nicht gezeichnet');
       for (const x of po.pol) for (const e of zivil) if (dmax(x.ob, e.ob) <= 0.2 && dmax(x.un, e.un) <= 0.2) { ok('SP4', false, 'Beamter sieht aus wie ein Ziviler: ' + JSON.stringify(x.ob)); break; }
       ok('SP4', !!po.wf && ![[.56,.6,.63],[.8,.76,.64],[.42,.5,.45],[.68,.36,.3],[.3,.37,.5],[.84,.82,.78],[.5,.42,.35],[.37,.39,.41],[.72,.66,.4],[.5,.56,.36]].some(f => dmax(f, po.wf) < 0.08), 'Streifenwagen ohne eigene Farbe (kein __k3autoFarbe oder kein Wagen da: ' + po.wagen + ')');
     }

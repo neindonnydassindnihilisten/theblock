@@ -1,4 +1,24 @@
-# Kurzstand Strang M (Stand 10.12.2026, 05:2x – M1b fertig gebaut: Aktionsmenü nur mit Machbarem; nächstes N1, N2)
+# Kurzstand Strang M (Stand 10.12.2026, 07:0x – N1/N2 fertig gebaut: verschiedene Leute, Polizei zu Fuß, kein Spiegeln; nächstes Mittagsfassung 10:17, dann Ü1 mit M1b)
+
+## Stand N1/N2
+- **N1 und N2 gebaut und abgelegt** (Lauf M 10.12., 06:18–07:0x, Auftrag 2026-12-10-0618-n1, Bauzettel `bauzettel-leute-mh.md`). In `erledigt_m` erst, wenn sie in der Mittagsfassung 12:00 spielbar sind (10d).
+  - **N2 Ursache:** `welt_motor.html` Z. 457 zeichnet jeden Passanten mit `figur()` der Spielfigur; `luft`, `rennt`, `vy` wurden nicht umgesetzt → beim Springen sprangen alle 13 Leute im Bild mit. Z. 395: Ich-Sicht ließ alle Figuren weg. Behoben als Haken beim Bau (`welt3.py` Block „MH-M N1 Haken“, try/finally), Motor-Datei unverändert. Liegt nicht in H-Code.
+  - **N1:** `tools/karte3/leute_bunt.js` – Kleidung oben/unten, Ärmel, Haut, Größe, Breite je Person nach Gruppe von NPC I (W-N1-1); Beamte zu Fuß beim Zugriff (zwei je Einheit, grüne Jacke, beige Hose, W-N1-2/3); Streifenwagen grün mit weißem Dach.
+  - Sprungpunkt „Test: Leute – verschieden, Polizei zu Fuß“ (Neu zum Testen, Markt).
+- **Hauptfassung** sha1 **bf595de90188** (`LICHT=1 MH_M=1 MH_H=1 MH_H2=1 MH_HS=1` + übliche Schalter, mit Stand H Lauf 23 bis f90624c) als AKTUELL_2026-12-10; vorige (Spielrunde) umbenannt in `2026-12-10-0545_hauptspiel-raster-stadt-spielrunde.html`; README nachgezogen.
+- **Für H:** Beamte zu Fuß sind nur Figuren aus `__k3leuteZu` (Liste `window.__leute`, Feld `pol: 1`) – „Polizei als Ziel“ kann dort ansetzen.
+
+## Gemessen (N1/N2)
+- Welttest `test/k3-leute-welt.cjs` SP0–SP4 (am Zeichnen gemessen: Hüllen um figur/zustand/puppe, Farben je Teil über Haken `__n1dq`): Ausgangswert auf 8201f2a02025 **1 von 5** (`art/karte3/n1/leute-welt-ausgangswert.txt`); jetzt **5 von 5** (`leute-welt.txt`: 13 Leute → 10 Erscheinungen, Ich-Sicht 13 gezeichnet, 2 Beamte gezeichnet, Wagen grün mit Dach); Gegenproben `spiegel` SP1 rot, `gleich` SP3 rot; Ladetest ok. Bilder `vorher.jpg`/`nachher.jpg`.
+- Zweiter Prüfer: 7 Befunde, 1–5 und 7 eingearbeitet; offen: SP4 setzt Zugriff von Hand (echter Ablauf in SR6/SR7 von H), Breite dehnt in der Seitenansicht die Schrittweite (Spanne verkleinert).
+- Abnahme (07:0x): Anforderungen 1–3 erfüllt. Rot: Quellen-Check „npc“ und Lesenachweis (Leseliste in diesem Lauf nicht ganz gelesen – nicht umgangen, F16); Übergabe-Pfade AKTUELL_… (Projektordner, vorbestehend).
+- fal-Bilder: 0.
+
+## Fragen an den Projektinhaber (N1)
+- Passen die Kleiderfarben je Gruppe und die grüne Polizei (W-N1-1/2)? Sollen Köpfe/Kleidung als gezeichnete Bilder kommen (fal, bis 5 – z. B. 3 Köpfe, Polizeiuniform, Trainingsanzug)?
+
+## Nächstes
+- 10:17: Mittagsfassung (strang-lauf.md 10c/10d) mit allen fertigen Paketen (`MH_HS=1`, N1/N2 drin), danach Ü1 Speicherweg mit M1b, Ü2, Ü3, M1c.
 
 ## Stand M1b
 - **M1b gebaut und abgelegt** (Lauf M 10.12., 03:18–05:0x, Auftrag 2026-12-10-0319-m1b, Bauzettel `bauzettel-aktionen-mh.md` Abschnitt 10; Wunsch 10.12., 01:52). In `erledigt_m` erst, wenn es in der Mittagsfassung 12:00 spielbar ist (strang-lauf.md 10d).
