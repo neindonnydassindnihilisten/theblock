@@ -123,7 +123,8 @@ precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}out vec4 o;void
     const MUT = (() => { try { return new URLSearchParams(location.search).get('hfmut'); } catch (e) { return null; } })();   /* Gegenproben am Prüfling (LH50): glas10 = Glasstreifen 10 cm verschoben, tuerbreit = Tür 15 % breiter */
     const PROBE = q === 'alle' ? null : new Set(window.__hfProbe || []), PL = K3.FassadePlan.plane(S, S.fassadeTab, S.ladenArt || {}), M = {}, ST = { zonen: 0, felder: 0, teile: 0, ohneFeld: 0, ohneBild: 0, geladen: 0, n: 0 };
     for (const f of PL.fronten) { if (PROBE && !PROBE.has(f.laden)) continue; const h = SI[f.haus]; if (!h) continue; const W = h.waende.find(w => w.i === f.wand); if (!W) continue; ST.zonen++;
-      for (const t of f.teile) { const a = W.achsen[t.achse]; M[f.haus + '|' + a.c[0].toFixed(2) + '|' + a.c[1].toFixed(2)] = { t, f, a, kl: f.haus % 2 === 1 }; } }
+      for (const t of f.teile) { const a = W.achsen[t.achse]; M[f.haus + '|' + a.c[0].toFixed(2) + '|' + a.c[1].toFixed(2)] = { t, f, a, kl: hausNr(h) % 2 === 1 }; } }
+    function hausNr(h) { const k = String(h.haus || h.nr); let z = 0; for (const ch of k) z = (z * 31 + ch.charCodeAt(0)) >>> 0; return z; }   /* Befund 12: Material je Haus (alle Körper eines Hauses gleich), nicht je Körper */
     const TX = {}; let bereit = false;
     Promise.all(Object.entries(T).map(([k, e]) => new Promise(ok => { const im = new Image(); im.onload = () => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
@@ -148,7 +149,7 @@ precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}out vec4 o;void
         const BW = SB.groesse_m[0], BH = SB.groesse_m[1], gl0 = SB.glas_m.links, gr0 = SB.glas_m.rechts;
         if (t.art === 'schau') { rechteck(sk, 0, lx0, 0, eg, 0, gl0, BW, BH, 0); rechteck(sk, lx0 + (MUT === 'glas10' ? 0.1 : 0), lx1 + (MUT === 'glas10' ? 0.1 : 0), 0, eg, gl0, BW - gr0, BW, BH, 0); rechteck(sk, lx1 + (MUT === 'glas10' ? 0.1 : 0), Wf, 0, eg, BW - gr0, BW, BW, BH, 0);
           A.hfMess.push({ art: 'schau', key: sk, feld: [ulo, uhi], wf: Wf, flip }); ST.teile++; }
-        else if (t.art === 'tuer') { const tk = 'hf_tuer_' + k, TB = T[tk]; if (!TB) { ST.ohneBild++; continue; } const TW = TB.groesse_m[0] * (MUT === 'tuerbreit' ? 1.15 : 1), TH = TB.groesse_m[1], vs = (TB.mitte_versatz_m || 0) * (flip ? -1 : 1), xc = (lx0 + lx1) / 2 - vs, t0 = xc - TW / 2, t1 = xc + TW / 2;
+        else if (t.art === 'tuer') { const tk = 'hf_tuer_' + k, TB = T[tk]; if (!TB) { ST.ohneBild++; continue; } const TW = TB.groesse_m[0] * (MUT === 'tuerbreit' ? 1.15 : 1), TH = TB.groesse_m[1], vs = TB.mitte_versatz_m || 0 /* Befund 11: x ist schon Straßensicht, das Bild wird nie gespiegelt */, xc = (lx0 + lx1) / 2 - vs, t0 = xc - TW / 2, t1 = xc + TW / 2;
           rechteck(tk, t0, t1, 0, TH, 0, TW, TW, TH, 0);   // Tür mit Oberlicht, Bild bis TH
           rechteck(sk, 0, t0, 0, TH, 0, gl0, BW, BH, 0); rechteck(sk, t1, Wf, 0, TH, BW - gr0, BW, BW, BH, 0); rechteck(sk, 0, Wf, TH, eg, 0, BW, BW, BH, 0);   // Pfeiler links/rechts, Band darüber
           A.hfMess.push({ art: 'tuer', key: tk, feld: [ulo, uhi], wf: Wf, flip }); ST.teile++; } }

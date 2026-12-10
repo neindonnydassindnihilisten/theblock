@@ -90,3 +90,18 @@ Gemeinsam für alle fünf: Stil wie `art/stil/final/` und die Grundteile vom 07.
 - **Gemessen:** Ausgangswert ohne Teile HF1a 3 862 rot (`hf1a-vorher-lauf26.txt`); mit Teilen **HF1a grün** (`hf-lauf26.txt`; HF1b/HF1c/HF2a/HF3 grün, HF1q 1 Haustür-Frage, HF4 12 rot wie Lauf 25); Gegenproben 3 von 3 rot (`hf1a-gegenprobe-lauf26.txt`: Glas 10 cm höher 561, Rand 5 cm schmaler 484, Tür 10 cm breiter 3 301).
 - **Grenzen:** Vorschauen statt Originale (70–120 px/m); Sockel beim Schneiden gestaucht; Wandstücke noch nicht geschnitten; HF1a prüft Maße, nicht den Stil.
 - **Nächster Schritt:** Probe an 4–6 Häusern in eigener Datei (Teile zeichnen statt alter Ladenbilder, hinter `MH_HF=1`, Bildrunde aus Sicht der Figur vorher/nachher) – mit Vermerk „Stil nicht abgenommen“; neue Bilder erst nach Antwort auf Frage 24.
+
+## Lauf H 27 (10.12.2026, 09:49–): Probe EG-Bausatz an sechs Läden (eigene Datei, `MH_HFP=1`, Stil nicht abgenommen)
+- **Was:** Schicht H1b (`haus_innen_schicht.js`, Abschnitt `MH-H HFP`) zeichnet an den Ladenzonen von L145, L360, L149, L062, L106, L031 die geschnittenen Teile statt des alten Rahmens (WH111–WH113); `welt3.py` bettet die Teile (`teile.json`, `hf_*.webp`, 1,8 MB) und die Liste ein und setzt die Sprungpunkte „Test: Ladenfront Lxxx“ (9 m vor der Ladentür). Nur mit `MH_HFP=1` **und** `MH_HF=1`.
+- **Was nicht:** Hauptfassung, Mittagsfassung (bauen ohne `MH_HFP`), Erzeuger, Planer, Karte, Motor, `fahren.js`. Obergeschosse und übrige Achsen bleiben im alten Bild; Band mit Markise und Schild fehlt (Bild verworfen); keine neuen Bilder (Frage 24).
+- **Prüfung zuerst** `test/k3-fassade-probe.cjs`: HP1 (jede Achse der Zone hat ein Teil, altes Feld aus), **HP2 = HF1 in der Welt** (gemessen an den gezeichneten Dreiecken und den Bildpunkten der Bilder gegen das Loch des Erzeugers: innen 2 cm vom Rand durchsichtig, Ring 2–35 cm innerhalb der eigenen Achse deckend), HP3 (kein alter Rahmen vor der Zone), HP4 Bildrunde (`--nur-bild` auf der Hauptfassung = vorher).
+- **Ausgangswert** Hauptfassung (`hp-vorher-lauf27.txt`): HP1 6 rot (keine Probe). Erste Probe: HP2 3 rot – **Testfehler**: der Ring reichte 4 cm über die Zone hinaus in die Nachbarachse (altes Bild); Ring jetzt auf die Achse aus dem Soll begrenzt (`hp-probe1-lauf27.txt`).
+- **Gegenproben am Prüfling:** `?hfmut=glas10` (Glasstreifen 10 cm verschoben), `?hfmut=tuerbreit` (Tür 15 % breiter), `?hfprobe=0` (aus).
+
+## Quellen
+- `bauzettel-fassade-mh.md` (diese Datei, Stand Lauf H 26), `art/spiel/fassade/HERKUNFT.md` und `teile.json` (Lauf H 26), `haus_innen_schicht.js` Abschnitt H1b (Stand Lauf H 25), `tools/welt_motor.html` Zeile 102–104 (P_TEX verwirft Alpha < 0,42).
+
+## Annahmen
+1. Glas der Teile ist Alpha 0 – geprüft (Mittelpunkt aller vier Bildarten Alpha 0).
+2. In der Rasterstadt gibt es keine alten Ladenfront-Bilder (`D.laeden.fronten`) über den Feldern – geprüft (Hauptfassung enthält kein `"fronten"`).
+3. Jedes Zonenfeld ist das EG-Feld einer Achse – im Welttest (HP1) je Laden gemessen.

@@ -2172,21 +2172,19 @@ if os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1' and D.get('r
                   'Fünf Häuser ohne jeden Platz stellen keinen Sperrmüll raus.'))
 # MH-H H1 Ende
 # MH-H HFP Anfang (Strang H, Lauf H 27, Auftrag 2026-12-10-0949-hf1-probe, Bauzettel docs/plan/bauzettel-fassade-mh.md Abschnitt „Lauf H 27“): Probe EG-Bausatz an sechs Läden.
-# Nur mit MH_HFP=1 und MH_HF=1 (Probe, nicht in der Hauptfassung – 10d(4)). Sprungpunkt 9 m vor der Ladentür, Blick auf die Ladenzone. Haus-Nummern aus dem Planer (Lauf H 27).
-HFP_LAEDEN = [('L145', 102455, 'Pfandhaus, 3 Achsen (Befund Ladenfront)'), ('L360', 100924, 'Bank, 1 Achse'), ('L149', 100492, 'Boxkeller, 3 Achsen'), ('L062', 100516, 'Bekleidung, 4 Achsen'),
-              ('L106', 100708, 'Kneipe an der Hausecke, 2 Achsen'), ('L031', 100949, 'Supermarkt an der Hausecke, 4 Achsen, Klinker')]
+# Nur mit MH_HFP=1 und MH_HF=1 (Probe, nicht in der Hauptfassung – 10d(4)). Sprungpunkt 7 m vor der Mitte der Ladenzone, Blick auf die Ladenzone. Haus-Nummern aus dem Planer (Lauf H 27).
+HFP_LAEDEN = [('L145', 102455, 4, 'Pfandhaus, 3 Achsen (Befund Ladenfront)'), ('L360', 100924, 6, 'Bank, 1 Achse'), ('L149', 100492, 3, 'Boxkeller, 3 Achsen'), ('L062', 100516, 0, 'Bekleidung, 4 Achsen'),
+              ('L106', 100708, 4, 'Kneipe am Ende eines Hauskörpers (Eckteil mit ganzem Pfeiler), 2 Achsen'), ('L031', 100949, 2, 'Supermarkt mit Eckteil, 4 Achsen')]   # (Laden, Körper, Wand des Rasters) aus dem Planer
 if os.environ.get('MH_HFP') == '1' and os.environ.get('MH_HF') == '1' and os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1' and D.get('rasterKeys'):
-    _LW = {l['id']: l for l in json.load(open('art/karte3/wirtschaft.json'))['laeden']}
-    for _lid, _nr, _txt in reversed(HFP_LAEDEN):
+    _SO = {h['nr']: h for h in json.load(open('art/karte3/h-innen/soll.json'))['haeuser']}   # Befund 23 (zweiter Prüfer): Mitte der Ladenzone aus den Achsen der Rasterwand, nicht die nächste Wand zur Kartentür
+    for _lid, _nr, _wi, _txt in reversed(HFP_LAEDEN):
         _hk = next((h for h in HAUS if h.get('nr') == _nr), None); assert _hk, 'HFP: Haus fehlt ' + str(_nr)
-        _tp = tuple(_LW[_lid]['tuer']); _P = _hk['p']
-        def _ab(A, B, q):
-            dx, dy = B[0] - A[0], B[1] - A[1]; t = max(0, min(1, ((q[0] - A[0]) * dx + (q[1] - A[1]) * dy) / (dx * dx + dy * dy or 1))); return math.hypot(A[0] + dx * t - q[0], A[1] + dy * t - q[1])
-        _i = min(range(len(_P)), key=lambda i: _ab(_P[i], _P[(i + 1) % len(_P)], _tp))
+        _P = _hk['p']; _W = next(w for w in _SO[_nr]['waende'] if w['i'] == _wi); _ax = [a for a in _W['achsen'] if a['r'] in ('L', 'S')] or _W['achsen']
+        _tp = (sum(a['c'][0] for a in _ax) / len(_ax), sum(a['c'][1] for a in _ax) / len(_ax)); _i = _wi
         _A, _B = _P[_i], _P[(_i + 1) % len(_P)]; _L = math.hypot(_B[0] - _A[0], _B[1] - _A[1]); _n = ((_B[1] - _A[1]) / _L, -(_B[0] - _A[0]) / _L)
         _cx = sum(q[0] for q in _P) / len(_P); _cy = sum(q[1] for q in _P) / len(_P)
         if (_tp[0] - _cx) * _n[0] + (_tp[1] - _cy) * _n[1] < 0: _n = (-_n[0], -_n[1])
-        D['orte'].insert(1, dict(n='Test: Ladenfront ' + _lid, x=round(_tp[0] + _n[0] * 9, 2), z=round(_tp[1] + _n[1] * 9, 2), blick=round(math.atan2(-_n[0], _n[1]), 3), fest=1, neu=1, k='Neu zum Testen',
+        D['orte'].insert(1, dict(n='Test: Ladenfront ' + _lid, x=round(_tp[0] + _n[0] * 7, 2), z=round(_tp[1] + _n[1] * 7, 2), blick=round(math.atan2(-_n[0], _n[1]), 3), fest=1, neu=1, k='Neu zum Testen',
             soll='Probe EG-Bausatz (Strang H, HF1): vor dir ' + _txt + '. Die Ladenzone ist mit den neuen gezeichneten Teilen gebaut: Schaufenster mit Sockel, Rahmen und Kämpfer, '
                  'Ladentür mit Oberlicht, Pfeiler; das Glas liegt genau auf dem Loch, durch das du in den Laden siehst. Geh nah heran und hinein. '
                  'Achte auf: passt das gezeichnete Glas zum Loch, sitzen die Teile neben der alten Fassade, wirken Putz und Klinker wie der Stil der Stadt.',

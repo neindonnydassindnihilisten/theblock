@@ -1,0 +1,11 @@
+HP L145 {"st":{"bereit":true,"geladen":20,"zonen":6},"zone":{"laden":"L145","haus":102455,"wand":4,"achsen":3,"teile":["hf_schau_42","hf_schau_42","hf_tuer_42"]},"felder":3,"aus":3,"loecher":3,"puffer":["hf_schau_42_klinker","hf_tuer_42"],"innen":4996,"aussen":3807,"fehl":[],"nFehl":0,"alt":[],"nAlt":0}
+HP L360 {"st":{"bereit":true,"geladen":20,"zonen":6},"zone":{"laden":"L360","haus":100924,"wand":6,"achsen":1,"teile":["hf_tuer_42"]},"felder":1,"aus":1,"loecher":1,"puffer":["hf_tuer_42","hf_schau_42"],"innen":836,"aussen":861,"fehl":[],"nFehl":0,"alt":[],"nAlt":0}
+HP L149 {"st":{"bereit":true,"geladen":20,"zonen":6},"zone":{"laden":"L149","haus":100492,"wand":3,"achsen":3,"teile":["hf_schau_42","hf_schau_42","hf_tuer_42"]},"felder":3,"aus":3,"loecher":3,"puffer":["hf_schau_42","hf_tuer_42"],"innen":6348,"aussen":4249,"fehl":[],"nFehl":0,"alt":[],"nAlt":0}
+HP L062 {"st":{"bereit":true,"geladen":20,"zonen":6},"zone":{"laden":"L062","haus":100516,"wand":0,"achsen":4,"teile":["hf_schau_42","hf_schau_42","hf_schau_42","hf_tuer_42"]},"felder":4,"aus":4,"loecher":4,"puffer":["hf_schau_42","hf_tuer_42"],"innen":8636,"aussen":5583,"fehl":[],"nFehl":0,"alt":[],"nAlt":0}
+HP L106 {"st":{"bereit":true,"geladen":20,"zonen":6},"zone":{"laden":"L106","haus":100708,"wand":4,"achsen":2,"teile":["hf_schau_42_el","hf_tuer_42"]},"felder":2,"aus":2,"loecher":2,"puffer":["hf_schau_42_el","hf_tuer_42","hf_schau_42"],"innen":3020,"aussen":2506,"fehl":[],"nFehl":0,"alt":[],"nAlt":0}
+HP L031 {"st":{"bereit":true,"geladen":20,"zonen":6},"zone":{"laden":"L031","haus":100949,"wand":2,"achsen":4,"teile":["hf_schau_42_el","hf_schau_42","hf_schau_42","hf_tuer_42"]},"felder":4,"aus":4,"loecher":4,"puffer":["hf_schau_42_el_klinker","hf_schau_42_klinker","hf_tuer_42"],"innen":7619,"aussen":5726,"fehl":[],"nFehl":0,"alt":[],"nAlt":0}
+HP1 grün
+HP2 grün
+HP3 grün
+ALLES GRÜN
+EXIT 0

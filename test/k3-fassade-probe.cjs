@@ -2,7 +2,7 @@
 // Vor dem Bau geschrieben (Prüfung zuerst). Aufruf aus einem Arbeitsordner: node <repo>/test/k3-fassade-probe.cjs <datei> [--gegenprobe aus|glas10|tuerbreit] [--nur-bild] [--name <zusatz>]
 //  HP1 je Probeladen (Sprungpunkt „Test: Ladenfront Lxxx“): Haus erzeugt, Teile geladen, jede Achse der Ladenzone hat ein neues Teil, das alte Feld ist ausgeblendet
 //  HP2 (HF1 in der Welt) Loch = gezeichnetes Glas ≤ 2 cm: gemessen an dem, was gezeichnet wird – Dreiecke aus den Puffern der Schicht und Alpha der Bilder (Bildpunkte),
-//      gegen das Loch des Erzeugers (Öffnung, nicht die Rechnung der Schicht). Innen (2 cm vom Rand) durchsichtig, Ring 2–35 cm außen (bis Fuß/EG-Höhe) deckend.
+//      gegen das Loch des Erzeugers (gen.haus().oeffnungen, Wand aus dem Soll-Vieleck). Innen (2 cm vom Rand) durchsichtig, übriges Feld der Achse (Fuß bis EG-Höhe) deckend. Fassung 2 nach dem zweiten Prüfer (Befunde 17–19).
 //  HP3 kein alter Rahmen auf einem Feld der Zone (Rahmenstücke des alten Bildes liegen nicht vor dem Loch ±0,3 m im EG)
 //  HP4 Prüfbilder aus der Schulter-Sicht je Probeladen: hfp-<laden><zusatz>.png (Bildrunde vorher/nachher: dieselbe Prüfung mit --nur-bild auf der Hauptfassung)
 // Gegenproben am Prüfling (LH50): aus (?hfprobe=0) → HP1 rot; glas10 (?hfmut=glas10, Glasstreifen 10 cm verschoben) → HP2 rot; tuerbreit (?hfmut=tuerbreit) → HP2 rot.
@@ -10,7 +10,8 @@ const { chromium } = require('playwright'), path = require('path');
 const datei = path.resolve(process.argv.slice(2).find(a => !a.startsWith('--') && !/^(aus|glas10|tuerbreit)$/.test(a) && process.argv[process.argv.indexOf(a) - 1] !== '--name'));
 const gi = process.argv.indexOf('--gegenprobe'), GEGEN = gi > 0 ? process.argv[gi + 1] : null, NUR_BILD = process.argv.includes('--nur-bild');
 const ni = process.argv.indexOf('--name'), ZUSATZ = ni > 0 ? process.argv[ni + 1] : '';
-const LAEDEN = { L145: 102455, L360: 100924, L149: 100492, L062: 100516, L106: 100708, L031: 100949 };   // aus dem Planer (Lauf H 27), Haus-Nummern unabhängig von der Schicht
+const LAEDEN = { L145: 102455, L360: 100924, L149: 100492, L062: 100516, L106: 100708, L031: 100949 };
+const ACHSEN = { L145: 3, L360: 1, L149: 3, L062: 4, L106: 2, L031: 4 };   // Befund 18: fest aus dem Planer-Lauf in Node (Lauf H 27), nicht aus der Schicht   // aus dem Planer (Lauf H 27), Haus-Nummern unabhängig von der Schicht
 (async () => {
   const br = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const E = {}, ok = (n, b, t) => { E[n] = E[n] || []; if (!b) E[n].push(t); return b; }, seite = [];
@@ -44,7 +45,12 @@ const LAEDEN = { L145: 102455, L360: 100924, L149: 100492, L062: 100516, L106: 1
           const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); AL[B.key] = { w: im.width, h: im.height, a: x.getImageData(0, 0, im.width, im.height).data }; }
         const alpha = (k, u, v) => { const A = AL[k], x = Math.max(0, Math.min(A.w - 1, Math.floor(u * A.w))), y = Math.max(0, Math.min(A.h - 1, Math.floor(v * A.h))); return A.a[(y * A.w + x) * 4 + 3] / 255; };
         const fehl = []; let innen = 0, aussen = 0;
-        for (const o of hp.loecher) { const d = o.d, n = o.n, U = P => (P[0] - o.c[0]) * d[0] + (P[2] - o.c[1]) * d[1];
+        // Befund 17: Loch aus dem Erzeuger (gen.haus().oeffnungen, über die Achsmitte), Wandrichtung und Normale aus dem Vieleck des Solls – nicht F.o/wand() der Schicht
+        const GO = H.gen.haus(nr).oeffnungen, cx = s.p.reduce((a, q) => a + q[0], 0) / s.p.length, cz = s.p.reduce((a, q) => a + q[1], 0) / s.p.length;
+        const LO = hp.loecher.map(ls => { const g = GO.find(o => o.ac && ls.ac && Math.hypot(o.ac[0] - ls.ac[0], o.ac[1] - ls.ac[1]) < 0.01); if (!g) return null; const P0 = s.p[g.i], P1 = s.p[(g.i + 1) % s.p.length], Lw = Math.hypot(P1[0] - P0[0], P1[1] - P0[1]) || 1, d = [(P1[0] - P0[0]) / Lw, (P1[1] - P0[1]) / Lw];
+          let n = [d[1], -d[0]]; if ((g.c[0] - cx) * n[0] + (g.c[1] - cz) * n[1] < 0) n = [-n[0], -n[1]]; return { art: g.art, c: g.c, ac: g.ac, b: g.b, y0: g.y0, y1: g.y1, d, n }; });
+        if (LO.some(x => !x)) fehl.push(['Loch des Erzeugers fehlt']);
+        for (const o of LO.filter(Boolean)) { const d = o.d, n = o.n, U = P => (P[0] - o.c[0]) * d[0] + (P[2] - o.c[1]) * d[1];
           const T = []; for (const B of hp.puffer) for (let i = 0; i + 23 < B.v.length; i += 24) { const t = [0, 1, 2].map(k => { const j = i + k * 8; return [U([B.v[j], 0, B.v[j + 2]]), B.v[j + 1], B.v[j + 3], B.v[j + 4], Math.abs((B.v[j] - o.c[0]) * n[0] + (B.v[j + 2] - o.c[1]) * n[1])]; }); if (t.every(q => q[4] < 0.3)) T.push([B.key, t]); }
           const deckt = (u, y) => { let r = null; for (const [k, t] of T) { const [a, b, c] = t, den = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1]); if (Math.abs(den) < 1e-9) continue;
               const l1 = ((b[1] - c[1]) * (u - c[0]) + (c[0] - b[0]) * (y - c[1])) / den, l2 = ((c[1] - a[1]) * (u - c[0]) + (a[0] - c[0]) * (y - c[1])) / den, l3 = 1 - l1 - l2; if (l1 < -1e-6 || l2 < -1e-6 || l3 < -1e-6) continue;
@@ -53,9 +59,9 @@ const LAEDEN = { L145: 102455, L360: 100924, L149: 100492, L062: 100516, L106: 1
           let ax = null; for (const W of s.waende) for (const a of W.achsen) if (o.ac && Math.hypot(a.c[0] - o.ac[0], a.c[1] - o.ac[1]) < 0.02) ax = a;
           if (!ax) { fehl.push(['Achse im Soll fehlt', o.art]); continue; } const am = (ax.c[0] - o.c[0]) * d[0] + (ax.c[1] - o.c[1]) * d[1], fa = am - ax.b / 2 + 0.01, fb = am + ax.b / 2 - 0.01;
           const hb = o.b / 2, yTop = s.z + s.eg - 0.02, ST = 0.05;
-          for (let u = -hb - 0.35; u <= hb + 0.35 + 1e-9; u += ST) for (let y = s.z + 0.03; y <= yTop + 1e-9; y += ST) {
+          for (let u = fa; u <= fb + 1e-9; u += ST) for (let y = s.z + 0.03; y <= yTop + 1e-9; y += ST) {
             const inU = Math.abs(u) <= hb - 0.02, inY = y >= o.y0 + 0.02 && y <= o.y1 - 0.02, ausU = Math.abs(u) >= hb + 0.02, ausY = y <= o.y0 - 0.02 || y >= o.y1 + 0.02;
-            const nah = !(inU && inY) && !(ausU || ausY); if (nah) continue; if (y > o.y1 + 0.35) continue; if (u < fa || u > fb) continue;
+            const nah = !(inU && inY) && !(ausU || ausY); if (nah) continue; if (u < fa || u > fb) continue;   /* Befund 19: ganzes Feld der Achse bis EG-Höhe, nicht nur ein Ring */
             const a = deckt(u, y);
             if (inU && inY) { innen++; if (a !== null && a >= 0.42) fehl.push(['deckt im Loch', o.art, +u.toFixed(2), +(y - s.z).toFixed(2), +a.toFixed(2)]); }
             else { aussen++; if (a === null || a < 0.42) fehl.push([a === null ? 'nichts gezeichnet' : 'durchsichtig neben dem Loch', o.art, +u.toFixed(2), +(y - s.z).toFixed(2)]); } } }
@@ -68,7 +74,7 @@ const LAEDEN = { L145: 102455, L360: 100924, L149: 100492, L062: 100516, L106: 1
       }, [L, NR]);
       console.log('HP', L, JSON.stringify(Object.assign({}, r, { st: r.st && { bereit: r.st.bereit, geladen: r.st.geladen, zonen: r.st.zonen } })));
       if (r.fehler) { ok('HP1', false, L + ': ' + r.fehler); continue; }
-      ok('HP1', r.zone && r.felder === r.zone.achsen && r.aus === r.felder && r.loecher === r.zone.achsen, L + ': Felder ' + r.felder + ' aus ' + r.aus + ' Achsen ' + (r.zone && r.zone.achsen));
+      ok('HP1', r.zone && r.felder === ACHSEN[L] && r.aus === r.felder && r.loecher === ACHSEN[L], L + ': Felder ' + r.felder + ' aus ' + r.aus + ' Achsen ' + (r.zone && r.zone.achsen));
       ok('HP2', r.nFehl === 0 && r.innen > 0 && r.aussen > 0, L + ': ' + r.nFehl + ' Punkte falsch ' + JSON.stringify(r.fehl.slice(0, 4)));
       ok('HP3', r.nAlt === 0, L + ': ' + r.nAlt + ' alte Rahmenstücke ' + JSON.stringify(r.alt.slice(0, 3)));
     }
