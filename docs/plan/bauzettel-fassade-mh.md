@@ -51,3 +51,18 @@
 
 ## Woran fertig
 HF1–HF5 grün an der Probe, zweiter Prüfer behandelt, dein Okay, dann ganze Stadt mit HF1–HF4 über alle Körper, Ladetest, Sprungpunkte „Test: Ladenfront 1 Achse … 4 Achsen“, „Test: Pfandhaus (Befund)“ in „Neu zum Testen“.
+
+## Antworten des Projektinhabers (10.12., 03:22, Karten der Koordination)
+1. **Okay für den Bauzettel** – zuerst die Probe an 4–6 Häusern, die geht zum Projektinhaber, erst danach die Stadt.
+2. **Bis zu 5 fal-Bilder.** Stimmung: **Putz und Klinker gemischt, dazu Rollgitter vor den Läden.**
+3. Ladenbreiten je Art wie vorgeschlagen (Kiosk/Imbiss 1–2, Bäcker/Fleischer/Friseur 2, Bekleidung/Kaufhalle/Bank 3–4).
+Keine Vorbildfotos → Vorbilder sucht der Lauf (Abschnitt Quellen).
+
+## Bildbeschreibung zum Abstimmen (Regel 4: vor dem ersten fal-Bild)
+Gemeinsam für alle fünf: Stil wie `art/stil/final/` und die Grundteile vom 07.12. (Referenz 4 und 6), gerade Ansicht frontal ohne Fluchtpunkt, ein Teil je Bild auf neutralem Grund, **Glasflächen als reine Füllfarbe Magenta** (wird zu Loch/Glas ausgeschnitten), keine Schrift, keine Marken, Maße im Bild als Verhältnis zur Tabelle (Höhe EG 4,2 m = volle Bildhöhe).
+1. **Schaufensterfeld Putz** – eine Achse: Pfeilerstreifen links und rechts, Sockel, Holz-/Metallrahmen der 90er, Glas magenta; Rollgitterkasten oben.
+2. **Schaufensterfeld Klinker** – wie 1 in Klinker.
+3. **Türen** – Ladentür (Rahmen mit Glas magenta, Griff) und Gründerzeit-Haustür (Holz, Oberlicht magenta) nebeneinander.
+4. **Band über der Ladenzone** – Schildband leer, Markise gestreift eingerollt und ausgefahren, Rollgitter halb heruntergelassen; seitlich kachelbar.
+5. **Wandstücke EG** – Pfeiler/Wandfeld Putz und Klinker mit Sockel und Kellerfenster, seitlich kachelbar.
+Je Bild höchstens drei Versuche (zählen zu den 5), Selbstprüfung misst Glasfeld und Rahmen in Pixeln gegen die Tabelle.
