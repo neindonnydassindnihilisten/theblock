@@ -1,0 +1,39 @@
+== ohne Probe
+HL7-DEBUG 102292 102292-G0-0 aussen true durchgang false einziger false
+HL7-DEBUG 102292 102292-G0-1 aussen true durchgang false einziger true
+HL7-DEBUG 102292 102292-G0-2 aussen false durchgang false einziger true
+HL7-DEBUG 102292 102292-G0-3 aussen false durchgang true einziger false
+HL7 grün
+HL7 Ausnahmen (jeder Raum Außentür, mit Durchgang ohne anderen Weg; Frage 13, 10.12.): 1 – 102292: L409 (64 m², 4 Räume, 1 Durchgang ohne anderen Weg)
+== ohnedurchgangsraum
+HL7-DEBUG 102292 102292-G0-0 aussen true durchgang false einziger false
+HL7-DEBUG 102292 102292-G0-1 aussen true durchgang false einziger false
+HL7-DEBUG 102292 102292-G0-2 aussen false durchgang false einziger false
+HL7-DEBUG 102292 102292-G0-3 aussen false durchgang true einziger false
+HL7 ROT 1 Befunde an 1 Körpern
+   102292: L409 ohne Lager (64 m²)
+HL7 Ausnahmen (jeder Raum Außentür, mit Durchgang ohne anderen Weg; Frage 13, 10.12.): 0
+== zweitertuer
+HL7-DEBUG 102292 102292-G0-0 aussen true durchgang false einziger false
+HL7-DEBUG 102292 102292-G0-1 aussen true durchgang false einziger false
+HL7-DEBUG 102292 102292-G0-2 aussen false durchgang false einziger false
+HL7-DEBUG 102292 102292-G0-3 aussen true durchgang true einziger false
+HL7 ROT 1 Befunde an 1 Körpern
+   102292: L409 ohne Lager (64 m²)
+HL7 Ausnahmen (jeder Raum Außentür, mit Durchgang ohne anderen Weg; Frage 13, 10.12.): 0
+== mitweg
+HL7-DEBUG 102292 102292-G0-0 aussen true durchgang false einziger false
+HL7-DEBUG 102292 102292-G0-1 aussen true durchgang false einziger false
+HL7-DEBUG 102292 102292-G0-2 aussen false durchgang false einziger false
+HL7-DEBUG 102292 102292-G0-3 aussen false durchgang false einziger false
+HL7 ROT 1 Befunde an 1 Körpern
+   102292: L409 ohne Lager (64 m²)
+HL7 Ausnahmen (jeder Raum Außentür, mit Durchgang ohne anderen Weg; Frage 13, 10.12.): 0
+== ohnesoll
+HL7-DEBUG 102292 102292-G0-0 aussen true durchgang false einziger false
+HL7-DEBUG 102292 102292-G0-1 aussen true durchgang false einziger true
+HL7-DEBUG 102292 102292-G0-2 aussen false durchgang false einziger true
+HL7-DEBUG 102292 102292-G0-3 aussen false durchgang true einziger false
+HL7 ROT 1 Befunde an 1 Körpern
+   102292: L409 wäre Ausnahme nach Frage 13, steht aber nicht in der Sollliste
+HL7 Ausnahmen (jeder Raum Außentür, mit Durchgang ohne anderen Weg; Frage 13, 10.12.): 0

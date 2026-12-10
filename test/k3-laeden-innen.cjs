@@ -42,6 +42,8 @@
 //  Fassung 8 (Lauf H 15, 21:5x, zweiter Prüfer Befunde 1, 3, 5): HL15 Ausnahme nur für Körper ohne jeden anderen Weg (Funktion ausweg); HL16 zusätzlich – Laden zur Halle höchstens auf 2,25 m offen (Strahl über die gemeinsamen Kanten)
 //  Fassung 9 (Lauf H 19, 10.12.2026, 01:5x; Frage 13 beantwortet 10.12., 01:4x, WH94): HL7 nimmt Läden aus, deren jeder Raum eine Außentür hat und die mindestens
 //       einen Durchgang ohne anderen Weg (ausweg, wie HL15) haben; Liste der Ausnahmen in der Ausgabe; --ohne-ausnahme7 schaltet die Ausnahme ab (Gegenprobe)
+//  Fassung 9b (Lauf H 19, nach dem zweiten Prüfer): Öffnung muss ≥ 0,6 m in den Raum führen; Durchgangsraum ohne Öffnung zählt, wenn er auf dem einzigen Weg
+//       vom Durchgang zur Außentür liegt; feste Sollliste AUSNAHME7_SOLL; Gegenproben --hl7-probe (Mutationen ohne Erzeuger, im Test: siehe unten)
 //  Zeit je Ladenkörper (erster Aufruf): Zusatz der Läden = Zeit mit Läden − Zeit desselben Körpers ohne Läden (--mut ohneladen, eigener Erzeuger): Mittel ≤ 25 ms,
 //      höchstens 150 ms (Fassung 2: der Raum-Erzeuger allein braucht für große Körper bis 300 ms, WH16 – das misst k3-haeuser-innen.cjs)
 // --gegenprobe: Mutationen des Erzeugers (moebelweg, tresenzu, keinlager, tresentuer, vorlagegleich, ohneladen) – jede muss ihre Regel rot machen.
@@ -87,7 +89,10 @@ const polyPolyAbst = (A, B) => { let m = 1e9; for (const q of A) m = Math.min(m,
 // der Durchgang ist erlaubt, wenn die Körper hinter ihm (verbunden über Durchgänge, ohne den Laden) alle ohne Tür sind und keiner eine Wand für eine Hoftür hat
 // (Wand ohne Raster, ≥ 2,5 m, nicht an einem Körper desselben Hauses – aus dem Soll, nicht aus dem Prüfling). Sonst Grund zurück.
 const gesch = {}; for (const h of S.haeuser) (gesch[h.haus] = gesch[h.haus] || []).push(h);
-const ausnahmen15 = [], ausnahmen7 = [];
+const ausnahmen15 = [], ausnahmen7 = [], AUSNAHME7_SOLL = ['102292:L409'];
+// Gegenproben der Ausnahme (--hl7-probe, nur mit --nr 102292): ohnedurchgangsraum (einziger Weg zählt nie) / zweitertuer (gedachte Außentür im Raum am Durchgang: G0-2 liegt nicht mehr auf dem einzigen Weg) /
+// mitweg (Durchgang hat einen anderen Weg) / ohnesoll (leere Sollliste) – jede muss HL7 rot machen
+
 const hofMoeglich = h => { const rk = new Set(h.waende.map(W => W.i)); for (let i = 0; i < h.p.length; i++) { if (rk.has(i)) continue; const A = h.p[i], B = h.p[(i + 1) % h.p.length]; if (Math.hypot(B[0] - A[0], B[1] - A[1]) < 2.5) continue;
   const m = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2]; if (!gesch[h.haus].some(k => k.nr !== h.nr && G.randAbst(k.p, m[0], m[1]) <= 0.1)) return true; } return false; };
 function ausweg(h, c, Gen) { const L = gesch[h.haus], k0 = L.find(k => k.nr !== h.nr && G.randAbst(k.p, c[0], c[1]) <= 0.1); if (!k0) return 'kein Körper dahinter';
@@ -232,13 +237,27 @@ function pruefe(Gen, Gen2, liste) {
           if (!ok.length) { // Fassung 9 (Lauf H 19, 10.12.2026, 01:5x; Frage 13, Antwort des Projektinhabers 10.12., 01:4x, WH94): Ausnahme, wenn jeder Raum
             // des Ladens (Verkauf + Lager, EG) eine Außentür (tuer/durchgang des EG auf seinem Rand, ≤ 0,3 m) hat und mindestens eine davon ein Durchgang ohne
             // anderen Weg ist (ausweg = null, wie HL15) – sonst bliebe jeder Laden mit nur einem Raum und Ladentür ausgenommen
-            // „hat die Tür“: ein Punkt der Öffnung (Breite b längs der Außenkante, 0,1 m vom Rand) liegt ≤ 0,3 m am Rand des Raums – eine Öffnung an einer Raumecke gehört beiden Räumen
-            const AT = H.oeffnungen.filter(o => (o.art === 'tuer' || o.art === 'durchgang') && Math.abs(o.y0 - h.z) < 0.3);
-            const beruehrt = (r, o) => { const k = kante(h, o.c[0], o.c[1]), A = h.p[k.i], B = h.p[(k.i + 1) % h.p.length], l = Math.hypot(B[0] - A[0], B[1] - A[1]), d = [(B[0] - A[0]) / l, (B[1] - A[1]) / l], hb = Math.max(0, (o.b || 0) / 2 - 0.1);
-              for (let t = -hb; t <= hb + 1e-9; t += 0.05) if (G.randAbst(r.poly, o.c[0] + d[0] * t, o.c[1] + d[1] * t) <= 0.3) return true; return false; };
-            const ohneWeg = AT.filter(o => o.art === 'durchgang' && verkauf.concat(lager).some(r => beruehrt(r, o)) && ausweg(h, o.c, Gen) === null);
-            const jeder = verkauf.concat(lager).every(r => AT.some(o => beruehrt(r, o)));
-            if (!process.argv.includes('--ohne-ausnahme7') && ohneWeg.length && jeder) ausnahmen7.push(h.nr + ': ' + id + ' (' + fl.toFixed(0) + ' m², ' + verkauf.concat(lager).length + ' Räume, ' + ohneWeg.length + ' Durchgang ohne anderen Weg)');
+            // Fassung 9b (nach dem zweiten Prüfer, Befunde 1–5): eine Öffnung „führt in“ einen Raum, wenn sie ihn auf ≥ 0,6 m (2 r) ihrer Breite überlappt
+            // (Punkt 0,3 m innen hinter der Öffnung im Raum, Schritt 0,05 m); Außentür = tuer des EG, Durchgang zählt nur ohne anderen Weg (ausweg = null);
+            // ein Raum ohne solche Öffnung zählt, wenn er auf dem einzigen Weg liegt: ohne ihn (Raum gesperrt) kommt man vom Durchgang zu keiner Außentür (Flutung 0,25 m, frei())
+            const P7 = arg('--hl7-probe', ''), RL = verkauf.concat(lager), ATu = H.oeffnungen.filter(o => (o.art === 'tuer' || o.art === 'durchgang') && Math.abs(o.y0 - h.z) < 0.3);
+            if (P7 === 'zweitertuer') for (const o of ATu.slice()) if (o.art === 'durchgang') ATu.push(Object.assign({}, o, { art: 'tuer' }));
+            const fuehrt = (r, o) => { const k = kante(h, o.c[0], o.c[1]), n = innenN(h, k.i, o.c), A = h.p[k.i], B = h.p[(k.i + 1) % h.p.length], l = Math.hypot(B[0] - A[0], B[1] - A[1]), d = [(B[0] - A[0]) / l, (B[1] - A[1]) / l], hb = (o.b || 0) / 2;
+              let n0 = 0; for (let t = -hb + 0.025; t < hb; t += 0.05) if (G.drin(r.poly, o.c[0] + d[0] * t + n[0] * 0.3, o.c[1] + d[1] * t + n[1] * 0.3)) n0++; return n0 * 0.05 >= 0.6 - 1e-9; };
+            const ohneWeg = ATu.filter(o => o.art === 'durchgang' && RL.some(r => fuehrt(r, o)) && (P7 === 'mitweg' ? 'probe' : ausweg(h, o.c, Gen)) === null);
+            const aussen = ATu.filter(o => o.art === 'tuer');
+            const einzigerWeg = r => { if (P7 === 'ohnedurchgangsraum') return false; if (!ohneWeg.length || !aussen.length) return false; const gs = 0.25, fr = (x, z) => { try { return !G.drin(r.poly, x, z) && Gen.frei(h.nr, x, z, h.z, 0.3); } catch (e) { return false; } };
+              const innen = o => { const k = kante(h, o.c[0], o.c[1]), n = innenN(h, k.i, o.c), A = h.p[k.i], B = h.p[(k.i + 1) % h.p.length], l = Math.hypot(B[0] - A[0], B[1] - A[1]), d = [(B[0] - A[0]) / l, (B[1] - A[1]) / l], hb = (o.b || 0) / 2, L = [];
+                for (let t = -hb + 0.125; t < hb; t += 0.25) L.push([o.c[0] + d[0] * t + n[0] * 0.5, o.c[1] + d[1] * t + n[1] * 0.5]); return L; }; // Punkte über die ganze Breite der Öffnung, 0,5 m innen
+              const sn = new Set(), Q = [], kk = (i, j) => i + ',' + j; for (const o of ohneWeg) for (const p of innen(o)) { const i = Math.round(p[0] / gs), j = Math.round(p[1] / gs); if (fr(i * gs, j * gs) && !sn.has(kk(i, j))) { sn.add(kk(i, j)); Q.push([i, j]); } }
+              const xs = h.p.map(q => q[0]), zs = h.p.map(q => q[1]), bx = [Math.min(...xs) - 1, Math.max(...xs) + 1, Math.min(...zs) - 1, Math.max(...zs) + 1];
+              while (Q.length) { const [i, j] = Q.pop(); for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a2 = i + di, b2 = j + dj, x = a2 * gs, z = b2 * gs; if (x < bx[0] || x > bx[1] || z < bx[2] || z > bx[3] || sn.has(kk(a2, b2))) continue; sn.add(kk(a2, b2)); if (fr(x, z)) Q.push([a2, b2]); } }
+              const ziel = aussen.flatMap(innen); return !ziel.some(p => { for (let i = Math.round(p[0] / gs) - 1; i <= Math.round(p[0] / gs) + 1; i++) for (let j = Math.round(p[1] / gs) - 1; j <= Math.round(p[1] / gs) + 1; j++) if (sn.has(kk(i, j)) && fr(i * gs, j * gs)) return true; return false; }); };
+            const jeder = RL.every(r => aussen.some(o => fuehrt(r, o)) || ohneWeg.some(o => fuehrt(r, o)) || einzigerWeg(r));
+            if (process.env.HL7_DEBUG) for (const r of RL) console.log('HL7-DEBUG', h.nr, r.id, 'aussen', aussen.some(o => fuehrt(r, o)), 'durchgang', ohneWeg.some(o => fuehrt(r, o)), 'einziger', einzigerWeg(r));
+            // feste Sollliste (zweiter Prüfer Befund 5): nur 102292/L409 nach Frage 13; jede weitere Ausnahme ist rot
+            if (!process.argv.includes('--ohne-ausnahme7') && ohneWeg.length && jeder && !(P7 === 'ohnesoll' ? [] : AUSNAHME7_SOLL).includes(h.nr + ':' + id)) add('HL7', h.nr, id + ' wäre Ausnahme nach Frage 13, steht aber nicht in der Sollliste');
+            else if (!process.argv.includes('--ohne-ausnahme7') && ohneWeg.length && jeder) ausnahmen7.push(h.nr + ': ' + id + ' (' + fl.toFixed(0) + ' m², ' + verkauf.concat(lager).length + ' Räume, ' + ohneWeg.length + ' Durchgang ohne anderen Weg)');
             else add('HL7', h.nr, id + ' ohne Lager (' + fl.toFixed(0) + ' m²)'); } } }
     }
   }
