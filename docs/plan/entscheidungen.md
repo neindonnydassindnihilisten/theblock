@@ -2034,3 +2034,11 @@ Offen waren `erfahrungen.md` 9, 14, 15, 16, 17, 18 (3, 6, 7, 8, 10, 11, 12 hatte
 ## 10.12.2026, 00:28 – Strang H, H2b2: richtige Stores in der Welt (Auftrag 2026-12-09-2349-h2b2)
 - Nach Vorschlag (09.–11.12., kippbar; `wahlen-h.md` WH84–WH87): Zeigen per Blick in Schulter- und Ich-Sicht, Arm der Figur zum Kärtchen; E kauft nur bei offenem Zettel, sonst geht E an die Aktionsschicht; Verkäufer und Waren als Grauraum-Platzhalter; im geschlossenen Laden kein Zettel.
 - Schicht `tools/karte3/laden_theke_schicht.js` nur mit `MH_H2=1` (Probe), Sprungpunkt „Test: Laden kaufen“; Welttest `test/k3-laden-theke-welt.cjs` LTW1–LTW9 grün, Gegenproben 6 von 6 rot. Nicht in der Hauptfassung, solange Frage 13 offen ist.
+
+## 10.12.2026, 01:49 – Antworten des Projektinhabers auf Fragen aus Strang M (über die Entscheidungskarten, weitergereicht im Projekt-Chat)
+- **Schlafen im Kesselhaus heilt.**
+- **Start mit etwas Kleingeld statt 0 DM**; die genaue Summe wählt Strang M (nach Vorschlag, kippbar, in `wahlen-m.md` eintragen).
+- **Baustoff klauen geht auch auf Baustellen in der Stadt** (nicht nur nachts am Baumarkt). Achtung: Baustellen als Ort gibt es in der Karte noch nicht – als Daten-Ergänzung wie `bauplaetze.json` lösen, keine Kartenänderung.
+- **Laternen: gelbes Natriumlicht** (Frage aus dem Licht-Paket, 09.12., ist damit entschieden; gilt auch für Strang H).
+- Noch offen (nicht beantwortet): Zahlen W-K3-1…11, Namen der Bauteile, Sprüche der Ladebilder, Abgleich der Quellen gegen die Entscheidungsliste.
+- Eingetragen von einem M-Lauf, der wegen belegter Sperre nichts gebaut hat; der nächste M-Lauf setzt die Punkte um.
