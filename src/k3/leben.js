@@ -195,7 +195,7 @@
     // MH-M Ü3 Anfang (Auftrag 2026-12-10-1140-ue3): reine Frage ohne Zähler; Leben und Sattzeit der Ware aus der Tabelle (daten.leben, daten.satt_s; ohne Angabe die Regeln wie bisher)
     ware_darf_frage(art) { const g = this.darf_handeln(); return g || (art !== 'essen' && art !== 'verband' ? 'keine_wirkung' : this.leben >= this.R.leben_max ? 'gesund' : art === 'essen' && this.jetzt() < this.satt_bis ? 'satt' : null); }
     ware_wirkt(art, daten) {
-      const plus = (daten && daten.leben > 0) ? daten.leben : null, satt = (daten && daten.satt_s > 0) ? daten.satt_s : this.R.satt_s;
+      const tab = !!(daten && daten.tabelle), plus = tab ? daten.leben : null, satt = tab ? daten.satt_s : this.R.satt_s;   // aus der Tabelle auch 0 (Befund 3); ohne Tabelle die Regeln wie bisher
       const d = daten ? Object.fromEntries(Object.entries(daten).filter(([k]) => k === 'laden' || k === 'kosten')) : daten;   // Ereignis wie bisher (laden, kosten)
       if (art === 'essen') { const um = this.heile(plus ?? this.R.essen_plus, 'essen', d); this.z.mahlzeiten++; this.satt_bis = this.jetzt() + satt; return { um, leben: this.leben, satt_bis: this.satt_bis }; }
       if (art === 'verband') { const um = this.heile(plus ?? this.R.verband_plus, 'verband', d); this.z.verbaende++; return { um, leben: this.leben }; }

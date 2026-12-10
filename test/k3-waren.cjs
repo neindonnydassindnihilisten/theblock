@@ -15,7 +15,7 @@ const ROOT = path.join(__dirname, '..'), lies = p => JSON.parse(fs.readFileSync(
 const REGELN = ['WA1', 'WA2', 'WA3', 'WA4', 'WA5'];
 
 if (process.argv.includes('--gegenprobe')) {
-  const G = { festpreis: 'WA1', wirkungfest: 'WA2', thekeohnedaten: 'WA1', aktionvorbei: 'WA4', machbarfest: 'WA5', sammel: 'WA3' };
+  const G = { machbarzaehlt: 'WA5', festpreis: 'WA1', wirkungfest: 'WA2', thekeohnedaten: 'WA1', aktionvorbei: 'WA4', machbarfest: 'WA5', sammel: 'WA3' };
   let rot = 0; const z = [];
   for (const m in G) { const r = cp.spawnSync(process.execPath, [__filename, '--mut', m], { encoding: 'utf8', maxBuffer: 1 << 26 });
     const ist = new RegExp(G[m] + ' ROT').test(r.stdout); if (ist) rot++; z.push(m + ' → ' + G[m] + (ist ? ' rot' : ' GRÜN (Gegenprobe versagt)')); }
@@ -51,6 +51,7 @@ const P = { fahndung: { stufe: 0, beschreibung: null }, einheiten: [], sicht() {
 const q2 = new P2.Polizei2(P, { daten: kopie(P2D), geld: g, wuerfel: K3.wuerfel, auto: () => null }); q2.verbinde(W);
 const le = LE.verknuepfe({ W, G: g, Q: q2, MB: MBf, Wi: w, daten: kopie(LD), im_auto: () => false });
 if (MUT === 'wirkungfest') { const f = le.ware_wirkt.bind(le); le.ware_wirkt = (art, d) => f(art, d ? { laden: d.laden, kosten: d.kosten } : d); }   // Wirkung fest (Regeln) statt aus der Tabelle
+if (MUT === 'machbarzaehlt') { const f = le.ware_darf_frage.bind(le); le.ware_darf_frage = a => { const g = f(a); if (g) le.z.abgewiesen++; return g; }; }   // machbar mit Zähler (Nebenwirkung)
 th = new LT.Theke({ gen: Gen, wirtschaft: w, geld: g, sucht: su, betriebe: be, leben: le, polizei2: q2, welt: W, mut: MUT === 'thekeohnedaten' ? 'ohnedaten' : '' });
 const T = { W, G: g, Wi: w, L: le, Q: q2, Su: su, Be: be, auto: null };
 
@@ -76,6 +77,7 @@ const n = { geprueft: 0, essen: 0, verband: 0, kleidung: 0, machbar: 0 };
 const fertig = new Set();
 const neu = () => { le.leben = 50; le.satt_bis = 0; le.krankenhaus = null; le.liegt_bis = 0; MBf.fahrt = null; q2.gewahrsam = null; q2.drin = null; setzeBar(1000000); };
 const stand = (L, X) => ({ b: bar(), k: kasse(L), l: X.bestand, le: le.leben, sa: le.satt_bis - W.uhr.t, kl: q2.z.kleidung });
+const J2 = () => JSON.stringify([le.z, q2.z, w.z]);   // Zähler der Kerne: machbar darf nichts zählen (LM51)
 const diff = (a, b) => { const d = {}; for (const f in a) d[f] = b[f] - a[f]; d.sa = b.sa; return d; };
 for (const k of S.haeuser) {
   if (!k.laeden || !k.laeden.length) continue;
@@ -99,7 +101,8 @@ for (const k of S.haeuser) {
       X.bestand = 5; neu(); if (!zeig()) { add('WA1', E.id + ' ' + h.n + ' nicht zeigbar (nicht geprüft)'); continue; }
       const p = w.preis(L, i), a0 = stand(L, X), rT = th.kaufe(), dT = diff(a0, stand(L, X));
       // Aktion: derselbe Ausgangszustand
-      X.bestand = 5; neu(); const b0 = stand(L, X); let rA;
+      const PKT = (art === 'kleidung' ? P2D.klamotten : art === 'essen' ? LD.essen : LD.apotheken).find(o => o.id === E.id), amPunkt = () => { W.spieler = { x: PKT.x, y: PKT.y, blick: 0 }; }, anTheke = () => { W.spieler = { x: ku[0], y: ku[1], blick: winkel(h.p[0] - ku[0], h.p[2] - ku[1]), boden: R.y }; };
+      amPunkt(); X.bestand = 5; neu(); const b0 = stand(L, X); let rA;
       try { rA = HJ.get(AKT[art]).tue(T, E.id, h.n); } catch (e) { rA = { ok: false, grund: 'wirft: ' + String(e).slice(0, 80) }; }
       const dA = diff(b0, stand(L, X));
       const s = JSON.stringify;
@@ -114,12 +117,16 @@ for (const k of S.haeuser) {
         if (art === 'verband' && d.le !== Math.min(t.leben, 50)) add('WA2', E.id + ' ' + h.n + ' ' + wo + ' Leben +' + d.le + ' statt +' + t.leben);
         if (art === 'kleidung' && d.kl !== 1) add('WA2', E.id + ' ' + h.n + ' ' + wo + ' Kleidung nicht gewechselt');
       }
+      // WA1 Standardweg (Taste E, ohne Auswahl): erste Ware der Wirkungsart mit Lager – Soll aus Tabelle und Lager (zweiter Prüfer Befund 6)
+      { neu(); for (const x of L.ware) if (x !== X) x.bestand = Math.max(x.bestand, 0); const sollN = (L.ware.find(x => WT[x.n] && WT[x.n].art === art && x.bestand > 0) || {}).n;
+        const q = HJ.get(AKT[art]).tue(T, E.id); if (!q || !q.ok || q.ware !== sollN) add('WA1', E.id + ' ohne Auswahl ' + JSON.stringify(q && (q.ware || q.grund)) + ' statt ' + sollN); }
       // WA4
       if (rA && rA.ok && (dA.l !== -1 || dA.k !== p || dA.b !== -p)) add('WA4', E.id + ' ' + h.n + ' Aktion Lager ' + dA.l + ' Kasse +' + dA.k + ' Bargeld ' + dA.b + ' (Preis ' + p + ')');
       // WA5: machbar = Kauf, in vier Lagen
-      const lagen = [['Geld', () => {}], ['kein Geld', () => setzeBar(Math.max(0, p - 1))], ['satt', () => { le.satt_bis = W.uhr.t + 3600; }], ['gesund', () => { le.leben = 100; }]];
+      const lagen = [['Geld', () => {}], ['kein Geld', () => setzeBar(Math.max(0, p - 1))], ['satt', () => { le.satt_bis = W.uhr.t + 3600; }], ['gesund', () => { le.leben = 100; }],
+        ['leer', () => { X.bestand = 0; }], ['Gewahrsam', () => { q2.gewahrsam = { test: 1 }; }], ['Fahrgast', () => { MBf.fahrt = { test: 1 }; }], ['weit weg', () => { W.spieler = { x: PKT.x + 30, y: PKT.y, blick: 0 }; }]];   // zweiter Prüfer Ü3 Befund 5
       for (const [nm, f] of lagen) {
-        X.bestand = 5; neu(); f(); const m = MB.warum_nicht(T, AKT[art], E.id, h.n); let r; try { r = HJ.get(AKT[art]).tue(T, E.id, h.n); } catch (e) { r = { ok: false }; }
+        X.bestand = 5; neu(); amPunkt(); f(); const z0 = J2(), m = MB.warum_nicht(T, AKT[art], E.id, h.n); if (J2() !== z0) add('WA5', E.id + ' ' + h.n + ' ' + nm + ': machbar ändert Zähler ' + z0 + ' → ' + J2()); let r; try { r = HJ.get(AKT[art]).tue(T, E.id, h.n); } catch (e) { r = { ok: false }; }
         n.machbar++; if ((m === null) !== !!(r && r.ok)) add('WA5', E.id + ' ' + h.n + ' ' + nm + ': machbar ' + s(m) + ', Kauf ' + s(r && (r.ok || r.grund)));
       }
     }
