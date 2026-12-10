@@ -1,0 +1,14 @@
+Datei: /tmp/mittag/haupt.html 42.41 MB 
+SR1 Sprungpunkte: [[37,"Test: Spielrunde – Waffe, Leute, Polizei","Neu zum Testen"]]
+SR2 Hand: pistole
+SR3d erster Klick in der Schulter-Sicht: {"modus":1,"z0":0,"schuesse":0,"gefangen":true,"fangen":1}
+SR3 Maus links (Pistole): {"ziel":true,"schuesse":1,"leben":75,"l0":100}
+SR3e Kamera ≠ Körper: {"quer":{"gier":4.71,"koerper":6.28,"modus":1,"gefangen":true,"schuesse":1,"l0":100,"leben":75,"hand":"pistole"},"hinten":{"gier":7.85,"koerper":4.71,"modus":1,"gefangen":true,"schuesse":1,"l0":100,"leben":100,"hand":"pistole"}}
+SR3c Taste R: {"mag":5,"laedt":"pistole","mag2":12,"hand":"pistole"}
+SR9 Sperrfälle: {"s0":7,"n0":1,"menue_schuesse":0,"menue_nachladen":0,"s_vor":8,"gedrueckt_schuesse":1,"danach_schuesse":0,"gehalten":false}
+SR9b Sperrfälle einzeln: {"hand0":"pistole","beutel":{"an":true,"aus":true,"hand":null,"schuesse":0,"nachladen":0},"stadtplan":{"an":true,"aus":true,"hand":"pistole","schuesse":0,"nachladen":0},"drinnen":{"an":true,"aus":true,"hand":"pistole","schuesse":0,"nachladen":0},"auto":{"an":true,"aus":true,"hand":"pistole","schuesse":0,"nachladen":0},"flug":{"an":true,"aus":true,"hand":"pistole","schuesse":0,"nachladen":0},"danach":1,"lage":{"frei":true,"letzte":"","fangen":1,"gefangen":true,"modus":1,"auto":false,"hand":"pistole","lade":null,"darf":null}}
+SR4–SR7 Lauf: {"fahndung":2,"quellen":"zeuge","polizei":80,"handelt":84,"leben":[100,false],"echt":84,"pause":null,"anw":"[{\"key\":67,\"due\":55260}]","taten":"verdaechtiges_verhalten-,schuesse+,verdaechtiges_verhalten-,verdaechtiges_verhalten-,schuesse+,verdaechtiges_verhalten-,schuesse+","stufe":2,"punkte":8,"mind":20,"nachgelegt":1,"reaktionen":48,"fliehen":13,"pz":{"melder":7,"gemeldet":5,"abgebrochen":0,"aufgegeben":0,"fern":0,"laden":0,"gesehen_tat":1,"sichtungen":3,"fahndungen":1,"enden":0,"gemeldet_melder":4},"melden":7,"zeugen":33,"zugriffe":1,"polizei_schuesse":0,"tempo":30}
+SR8 Abschütteln: {"stufe0":2,"stufe":0,"echt_s":168}
+SR3b Maus links (Faust): {"m":true,"ok":true,"hand":"faust","treffer":1}
+SPIELRUNDE-WELT: ALLES GRÜN
+RC=0

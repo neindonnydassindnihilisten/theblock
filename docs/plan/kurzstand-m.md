@@ -1,4 +1,13 @@
-# Kurzstand Strang M (Stand 10.12.2026, 09:4x – Ü2a Zeitsprung-Regel gebaut und geprüft; nächstes Mittagsfassung 10:17 mit Ü1 + Ü1b (+ Ü2a, siehe unten), dann Ü2b)
+# Kurzstand Strang M (Stand 10.12.2026, 10:3x – Mittagsfassung 10.12. abgelegt; nächstes Ü2b)
+
+## Mittagsfassung 10.12. (Lauf M 10:18–10:3x, Auftrag 2026-12-10-1018-mittag, strang-lauf.md 10c/10d)
+- Bau `LICHT=1 MH_M=1 MH_H=1 MH_H2=1 MH_HS=1` + übliche Schalter (`SPIEL=1 SPIEL_KIT=1 SPIEL_BILDER=stadt SPIEL_RASTER=stadt SPIEL_BODEN=stadt GAMEDESIGN=1 AUSBAU_A–D=1 INNEN=1 VERKEHR3=art/karte3/spurnetz.json`, `haeuser_probe.py`), Zweig 010c252 (mit Ü1, Ü1b, Ü2a, Stand H bis Lauf 27; HF1-Probe MH_HF/MH_HFP aus). sha1 **ed8f3ce51da4**, 42,4 MB.
+- Ladetest **ok** (`art/karte3/mittag-1012/ladetest.txt`, Blatt geprüft); `test/k3-spielrunde-welt.cjs` auf genau dieser Datei **ALLES GRÜN** (Fahndung 2 über Zeugen, Streife nach 80 s, Zugriff 84 s, abgeschüttelt 168 s; `spielrunde-welt.txt`).
+- Projektordner: `AKTUELL_2026-12-10-1200_testfassung.html`, vorige umbenannt in `2026-12-10-0706_hauptspiel-raster-stadt-n1.html`; Anleitung `NEU_2026-12-10-1200_zum-testen.md` (Kopie `docs/plan/mittag-1012.md`); README nachgezogen.
+- `erledigt_m` + M1b, N1, N2, Ü1, Ü1b, Ü2a; `erledigt_h` + HS (Spielrunde) nach 10d(3).
+- Neu installiert in diesem Container: shapely, scipy, networkx, scikit-image, matplotlib (Bau brach sonst ab).
+- **Bekannt für den Projektinhaber:** auf Polizisten schießen/schlagen geht noch nicht (Beamte sind kein Ziel – Strang H „Polizei als Ziel“).
+
 
 ## Stand Ü2a (Lauf M 10.12., 09:17–09:5x, Auftrag 2026-12-10-0919-ue2, Bauzettel `bauzettel-zeitsprung-mh.md`)
 - **Zeitsprung-Regel im Fundament:** `fundament.js` (MH-M Ü2) `Welt.springe(sekunden)` – Uhr auf Ziel, je System einmal `springe(von, bis, welt)` (falls vorhanden), dann ein Schritt (Uhr Ziel + eine Runde wie vorher, W-Ü2-2). `Ereignisse.melde` nimmt `t` (Zeit des Geschehens); Grenze 200 je Spielminute des Geschehens (W-Ü2-1), Zählung bleibt eine Spielwoche.

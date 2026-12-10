@@ -44254,6 +44254,64 @@
     "f5": "Bildrunde aus Sicht der Figur (Schulter) vor jedem Probeladen, Hauptfassung (vorher) gegen Probe (nachher), Blatt in art/karte3/fassade/.",
     "f6": "Kleinster Schritt: Probe in eigener Datei hinter MH_HFP=1. Nicht angefasst: Hauptfassung, Mittagsfassung, Erzeuger, Planer, Karte, Motor, fahren.js."
    }
+  },
+  {
+   "id": "2026-12-10-1018-mittag",
+   "zeit": "2026-12-10 10:18",
+   "eingetragen": "2026-12-10 10:3x",
+   "wortlaut": "Richte bitte um 12:00 Uhr eine Testversion in der man alle neuerungen und funktionen ausprobieren kann. Bitte mach auch wieder unterschiedliche NPCs rein und auch Polizei usw. (Projektinhaber 10.12., 03:33; strang-lauf.md 10c/10d)",
+   "deutung": "Testfassung 10.12., 12:00: Hauptfassung mit allen fertigen und geprüften Paketen beider Stränge (LICHT=1 MH_M=1 MH_H=1 MH_H2=1 MH_HS=1, mit Ü1/Ü1b/Ü2a), HF1-Probe (MH_HF/MH_HFP) draußen; Ladetest; Welttest der Schleife; Ablage AKTUELL_2026-12-10-1200_testfassung.html, NEU_2026-12-10-1200_zum-testen.md, README.",
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "menue",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Testfassung gebaut, Ladetest grün",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/mittag-1012/ladetest.txt",
+       "enthaelt": [
+        "LADETEST: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Welttest der Schleife (Schuss → Fahndung → Polizei → Abschütteln) grün auf genau dieser Datei",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/mittag-1012/spielrunde-welt.txt",
+       "enthaelt": [
+        "SPIELRUNDE-WELT: ALLES GRÜN"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Ablage AKTUELL + NEU_2026-12-10-1200_zum-testen.md + README im Projektordner bis 11:55",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/mittag-1012.md",
+       "enthaelt": [
+        "So probierst du die Schleife",
+        "ed8f3ce51da4"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

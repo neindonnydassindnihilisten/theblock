@@ -1,10 +1,10 @@
 {
  "status": "läuft",
  "start": "2026-12-10 10:18",
- "herzschlag": "2026-12-10 10:18",
+ "herzschlag": "2026-12-10 10:35",
  "strang": "M",
  "auftrag": "2026-12-10-1018-mittag",
- "paket": "Mittagsfassung 10.12. (10c/10d), danach Ü2b",
+ "paket": "Mittagsfassung fertig (ed8f3ce51da4); jetzt Ü2b",
  "notiz": "Eigene Sperre seit 09.12., 01:30 (gleichzeitig bauen) · Hinweis Lauf H (2026-12-09 01:36): M0 macht der H-Lauf seit 00:48 (Auftrag 2026-12-09-0048-m0); steht M0 noch nicht in erledigt_m, nicht doppelt anfangen – mit M1 beginnen.",
  "ende": ""
 }
