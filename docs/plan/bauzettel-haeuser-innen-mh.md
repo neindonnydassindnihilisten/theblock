@@ -285,3 +285,20 @@ Ausgangswert `art/karte3/h-innen/hl-vorher.txt`: HL1 rot (448 Läden ohne Eintra
 6. HLW6 konnte nicht rot werden (Tresen stoppte nach 0,5 m) – Start 1 m hinter der Tür, Richtung auf den nächsten Raum der Halle, Weg > 0,5 m verlangt; Gegenprobe `?hausinnen=hallenoffen` rot (Figur läuft 14 m in die Halle).
 7. Randfälle: Tor/Tür ohne Stück ≥ Breite + 0,6 m schloss alles – jetzt bleibt es offen; Lager hinter vorhandener Tür ohne Größengrenze – jetzt ≤ 250 m² gesamt; mehrere Tore – `eintrag.tore` als Liste. `tuerZw` mit offenen Durchgängen: `sz0` enthält nur Stürze ohne `voll` (nachgesehen), kein Fehler.
 Nicht geprüft (Prüfer): WH71 `flutPruef` an gemeinsamen Rändern (Raumzuordnung `drin` gegen `raumIdx`) – offen.
+
+## Fenster aufs gemalte Bild (Lauf H 20, 10.12.2026, 02:48–03:3x; Auftrag 2026-12-10-0248-hfenster; Frage 8) – **ausgesetzt 10.12., 03:14**
+**Was:** Tabelle gemaltes Fenster je Bild (`art/karte3/h-innen/fensterbild.json`, Blätter `fensterbild-0..7.png`), Schicht H1b legt das Loch darauf (WH95, WH96), nur mit `MH_HF=1`. **Nicht:** Erzeuger, Kollision, Raster, Bilder, Hauptfassung. 0 fal-Bilder.
+**Prüfung zuerst:** `test/k3-fensterbild-welt.cjs` HF8a–d (Loch aus den uv der gezeichneten Rahmenstücke gegen die Tabelle; Markise L145; Abdeckung; Innenwand vor dem Loch als Mengenvergleich). Ausgangswert `hf8-vorher-lauf20.txt` (783 von 783 Feldern daneben, Markise L145 weg, HF8d 48 Wände schon vor der Achsöffnung); mit Tabelle `hf8-lauf20.txt` ALLES GRÜN (26 Häuser, 783 Felder, größte Abweichung 0,085 nur an 6 geklemmten Feldern); Gegenproben `achse` (HF8a/b) und `ohneklemme` (HF8d) rot; HF1–HF7, HW1–HW8, HLW grün auf der Probe. Ohne Schalter Löcher wie vorher (`hf8-ohne-schalter-lauf20.txt`). Bild `hf8-l145-vorher-nachher.png`.
+**Zweiter Prüfer:** 22 Befunde, nicht behoben (ausgesetzt) – `art/karte3/h-innen/pruefer-fensterbild-lauf20.md`; wichtig fürs Fassadensystem: Loch, Türdurchgang und Bild aus einer Quelle; Bögen, zugenagelte und verklebte Fenster als eigene Teile.
+
+## Quellen
+- `docs/plan/kurzstand-h.md`, Antworten 10.12., 01:4x, Frage 8 (Stand 10.12.2026, 02:2x): „Fensterlöcher genau auf das gemalte Fenster (Tabelle je Bild)“.
+- `docs/plan/befund-ladenfront.md` (Stand 10.12.2026, 02:1x): Schaufensterloch 1,03–3,76 m nimmt die Markise weg; Prüfstelle 102455/L145.
+- `docs/plan/wahlen-h.md` WH34 (Stand 09.12.2026): Vorschlag „Tabelle Glasfläche im Bild“ für später.
+- `docs/plan/lehren-h.md` LH17, LH19, LH29 (Stand 09.12.2026): Prüfpunkte aus dem gemessenen Feld, Mengenvergleich.
+
+## Annahmen (vor dem Bau an den Daten geprüft, 10.12., 02:5x)
+1. Ein Fassadenfeld zeigt das ganze Bild (uv 0–6, Skala 6): geprüft im Motor (`texture(T,vuv/skala)`, KSKALA ohne Fassadenbilder) und in der Probe (alle 783 Felder uv 0/6).
+2. v = 0 ist der obere Bildrand: geprüft – Feldecke unten trägt v = 6, Türen liegen im Bild unten.
+3. Gespiegelte Felder vertauschen u: geprüft – 236 von 783 Feldern mit u (6, 0), HF8a dort grün.
+4. Platzhalter `rp_*` haben kein gemaltes Fenster: geprüft am Bild (einfarbige Fläche mit Rand) – ohne Tabelleneintrag.
