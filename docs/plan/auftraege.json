@@ -42521,6 +42521,81 @@
    },
    "pruefer": "Zweiter Prüfer 10.12., 01:1x: 14 Befunde, alle behandelt (Bauzettel „Zweiter Prüfer H2b3“)",
    "ergebnis": "H2b3 fertig in Node und auf der Probe (LW0–LW8, LWW1–LWW3 grün); H2b als Ganzes wartet auf Frage 13"
+  },
+  {
+   "id": "2026-12-10-0150-h2fertig",
+   "zeit": "2026-12-10 01:50",
+   "eingetragen": "2026-12-10 01:5x",
+   "wortlaut": "Geplanter Lauf Strang H (strang-lauf.md 6b), Reihenfolge aus Kurzstand H (Antworten 10.12., 01:4x), Punkt 1: H2 ins Hauptspiel – Frage 13 beantwortet: die Prüfung nimmt den Sonderfall aus (Läden, deren jeder Raum Außentür oder Durchgang ohne anderen Weg ist).",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "haeuser-innen",
+   "deutung": "Prüfregel HL7 (test/k3-laeden-innen.cjs Fassung 9) bekommt die Ausnahme nach Frage 13, eng gefasst (WH94); H2a und H2b sind damit fertig, die Hauptfassung wird mit MH_H2=1 neu gebaut (alle fertigen Pakete beider Stränge), Ladetest, Welttests der Läden auf der Hauptfassung, Ablage AKTUELL.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "HL7-Ausnahme nach Frage 13; Ladenprüfung über alle Läden grün; Gegenproben rot; --ohne-ausnahme7 macht 102292 rot",
+     "status": "offen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl-lauf19.txt",
+       "enthaelt": [
+        "ALLES GRÜN"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl-gegenprobe-lauf19.txt",
+       "enthaelt": [
+        "von 19 rot"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Hauptfassung mit MH_H2=1, Ladetest grün, Welttests Läden auf der Hauptfassung grün, Ablage AKTUELL",
+     "status": "offen"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/strang-lauf.md": {
+     "zitat": "die Hauptfassung `dist/der-block-spiel-raster-stadt.html` und die AKTUELL-Datei baut nur, wer gerade ein Paket fertig hat, nach frischem `git fetch`, mit allen fertigen Paketen beider Stränge, und nur, wenn der Ladetest grün ist",
+     "regel": "H2 ist mit der Antwort auf Frage 13 fertig: Hauptfassung nach frischem fetch mit LICHT=1 MH_M=1 MH_H=1 MH_H2=1, Sicherung vorher, Ladetest"
+    },
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "| H2 | **Ladenräume je Ladenart**, nahtlos (Schaufenster als große Öffnung, Tresen, Lager, Hinterzimmer); **„richtige Stores“** (09.12.)",
+     "regel": "Abnahme H2: alle Läden mit Tür begehbar – Ladenprüfung über alle 448 Läden und Welttests auf der Hauptfassung"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "zweiter Prüfer über die geänderte Prüfregel HL7 (Ausnahme nicht zu weit) und den Bau"
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "## 5a. Innenräume kaufbarer Immobilien (22:40)",
+     "regel": "Abschnitt 5a gelesen; dieser Lauf ändert keine Räume, nur Prüfregel und Bau"
+    },
+    "docs/plan/bauzettel-innen-ab.md": {
+     "zitat": "Im Spiel gibt es keine Innenräume. Läden, Wohnungen, Betriebe sind Punkte mit Tür.",
+     "regel": "Ausgangslage von I gelesen; H2 bringt die Läden als Räume ins Hauptspiel, Kesselhaus unberührt"
+    },
+    "docs/plan/bauzettel-raster.md": {
+     "zitat": "liegt die Haustür an einer Ladentür (≤ 0,5 m), ist die Ladentür der Eingang (keine eigene Achse)",
+     "regel": "keine Raster-Änderung in diesem Lauf (Frage 6 und 8 kommen in eigenen Läufen)"
+    }
+   },
+   "vorab": {
+    "f1": "Läden aus art/karte3/wirtschaft.json und soll.json (448 Läden an 439 Körpern); 102292 hat 4 Verkaufsräume, 2 Türen, 1 Durchgang (nachgesehen, Grundriss ausgegeben)",
+    "f2": "Annahme: die Ausnahme trifft nur 102292 (Liste in der Ausgabe); Öffnung an einer Raumecke gehört beiden Räumen (Durchgang 1,2 m breit, Ecke von G0-2 liegt im Durchgang – nachgesehen)",
+    "f3": "Ursache ist der Grundriss ohne Hofwand (Frage 13); Antwort des Projektinhabers: Prüfung nimmt den Sonderfall aus – keine Erzeugeränderung",
+    "f4": "k3-laeden-innen.cjs vor und nach (Ausgangswert hl-lauf15.txt: HL7 1 rot), --ohne-ausnahme7 als Gegenprobe; Welttests der Läden auf der neuen Hauptfassung",
+    "f5": "im Hauptspiel Sprungpunkte Test: Laden kaufen / Laden begehbar / Kneipe innen – Tresen, Verkäufer, Waren; sieht der Projektinhaber in der neuen AKTUELL-Datei",
+    "f6": "Prüfregel allein, dann Bau; Erzeuger, Motor, Karte, Raster unberührt"
+   }
   }
  ]
 }

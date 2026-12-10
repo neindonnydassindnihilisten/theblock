@@ -40,6 +40,8 @@
 //       ≤ 250 m² (rund 150 m² Laden und ein Lager), der Rest des EG bleibt Halle (Räume ohne art „laden“, zusammen > 0), und jeder Raum des Rests ist von einer
 //       Außentür des EG aus erreichbar (Flutung 0,3 m mit frei(), r 0,3; über das Tor des Ladens zählt)
 //  Fassung 8 (Lauf H 15, 21:5x, zweiter Prüfer Befunde 1, 3, 5): HL15 Ausnahme nur für Körper ohne jeden anderen Weg (Funktion ausweg); HL16 zusätzlich – Laden zur Halle höchstens auf 2,25 m offen (Strahl über die gemeinsamen Kanten)
+//  Fassung 9 (Lauf H 19, 10.12.2026, 01:5x; Frage 13 beantwortet 10.12., 01:4x, WH94): HL7 nimmt Läden aus, deren jeder Raum eine Außentür hat und die mindestens
+//       einen Durchgang ohne anderen Weg (ausweg, wie HL15) haben; Liste der Ausnahmen in der Ausgabe; --ohne-ausnahme7 schaltet die Ausnahme ab (Gegenprobe)
 //  Zeit je Ladenkörper (erster Aufruf): Zusatz der Läden = Zeit mit Läden − Zeit desselben Körpers ohne Läden (--mut ohneladen, eigener Erzeuger): Mittel ≤ 25 ms,
 //      höchstens 150 ms (Fassung 2: der Raum-Erzeuger allein braucht für große Körper bis 300 ms, WH16 – das misst k3-haeuser-innen.cjs)
 // --gegenprobe: Mutationen des Erzeugers (moebelweg, tresenzu, keinlager, tresentuer, vorlagegleich, ohneladen) – jede muss ihre Regel rot machen.
@@ -85,7 +87,7 @@ const polyPolyAbst = (A, B) => { let m = 1e9; for (const q of A) m = Math.min(m,
 // der Durchgang ist erlaubt, wenn die Körper hinter ihm (verbunden über Durchgänge, ohne den Laden) alle ohne Tür sind und keiner eine Wand für eine Hoftür hat
 // (Wand ohne Raster, ≥ 2,5 m, nicht an einem Körper desselben Hauses – aus dem Soll, nicht aus dem Prüfling). Sonst Grund zurück.
 const gesch = {}; for (const h of S.haeuser) (gesch[h.haus] = gesch[h.haus] || []).push(h);
-const ausnahmen15 = [];
+const ausnahmen15 = [], ausnahmen7 = [];
 const hofMoeglich = h => { const rk = new Set(h.waende.map(W => W.i)); for (let i = 0; i < h.p.length; i++) { if (rk.has(i)) continue; const A = h.p[i], B = h.p[(i + 1) % h.p.length]; if (Math.hypot(B[0] - A[0], B[1] - A[1]) < 2.5) continue;
   const m = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2]; if (!gesch[h.haus].some(k => k.nr !== h.nr && G.randAbst(k.p, m[0], m[1]) <= 0.1)) return true; } return false; };
 function ausweg(h, c, Gen) { const L = gesch[h.haus], k0 = L.find(k => k.nr !== h.nr && G.randAbst(k.p, c[0], c[1]) <= 0.1); if (!k0) return 'kein Körper dahinter';
@@ -227,7 +229,17 @@ function pruefe(Gen, Gen2, liste) {
       // HL7
       if (soll !== 'halle') { const fl = verkauf.concat(lager).reduce((s, r) => s + Math.abs(G.flaeche(r.poly)), 0);
         if (fl >= R.lagerAb) { const ok = lager.filter(r => Math.abs(G.flaeche(r.poly)) >= R.lagerMin && !LD.some(l2 => l2.tuer && G.drin(r.poly, l2.tuer.c[0] + 0, l2.tuer.c[1] + 0)));
-          if (!ok.length) add('HL7', h.nr, id + ' ohne Lager (' + fl.toFixed(0) + ' m²)'); } }
+          if (!ok.length) { // Fassung 9 (Lauf H 19, 10.12.2026, 01:5x; Frage 13, Antwort des Projektinhabers 10.12., 01:4x, WH94): Ausnahme, wenn jeder Raum
+            // des Ladens (Verkauf + Lager, EG) eine Außentür (tuer/durchgang des EG auf seinem Rand, ≤ 0,3 m) hat und mindestens eine davon ein Durchgang ohne
+            // anderen Weg ist (ausweg = null, wie HL15) – sonst bliebe jeder Laden mit nur einem Raum und Ladentür ausgenommen
+            // „hat die Tür“: ein Punkt der Öffnung (Breite b längs der Außenkante, 0,1 m vom Rand) liegt ≤ 0,3 m am Rand des Raums – eine Öffnung an einer Raumecke gehört beiden Räumen
+            const AT = H.oeffnungen.filter(o => (o.art === 'tuer' || o.art === 'durchgang') && Math.abs(o.y0 - h.z) < 0.3);
+            const beruehrt = (r, o) => { const k = kante(h, o.c[0], o.c[1]), A = h.p[k.i], B = h.p[(k.i + 1) % h.p.length], l = Math.hypot(B[0] - A[0], B[1] - A[1]), d = [(B[0] - A[0]) / l, (B[1] - A[1]) / l], hb = Math.max(0, (o.b || 0) / 2 - 0.1);
+              for (let t = -hb; t <= hb + 1e-9; t += 0.05) if (G.randAbst(r.poly, o.c[0] + d[0] * t, o.c[1] + d[1] * t) <= 0.3) return true; return false; };
+            const ohneWeg = AT.filter(o => o.art === 'durchgang' && verkauf.concat(lager).some(r => beruehrt(r, o)) && ausweg(h, o.c, Gen) === null);
+            const jeder = verkauf.concat(lager).every(r => AT.some(o => beruehrt(r, o)));
+            if (!process.argv.includes('--ohne-ausnahme7') && ohneWeg.length && jeder) ausnahmen7.push(h.nr + ': ' + id + ' (' + fl.toFixed(0) + ' m², ' + verkauf.concat(lager).length + ' Räume, ' + ohneWeg.length + ' Durchgang ohne anderen Weg)');
+            else add('HL7', h.nr, id + ' ohne Lager (' + fl.toFixed(0) + ' m²)'); } } }
     }
   }
   return { rot, zeiten };
@@ -271,4 +283,5 @@ const z = e.zeiten, mit = z.reduce((s, v) => s + v, 0) / (z.length || 1), mx = M
 const zeitOk = mit <= R.zeitMittel && mx <= R.zeitMax; if (!zeitOk) alle = false;
 console.log('Zeit der Läden je Körper (Zusatz): Mittel ' + mit.toFixed(1) + ' ms, höchstens ' + mx.toFixed(0) + ' ms ' + (zeitOk ? 'grün' : 'ROT') + ' (höchstens bei ' + ((z.nr || [])[z.indexOf(mx)] || '-') + '; die fünf größten ' + z.map((v, i) => [v, (z.nr || [])[i]]).sort((a, b) => b[0] - a[0]).slice(0, 5).map(q => q[1] + ' ' + q[0].toFixed(0)).join(', ') + ')');
 console.log('HL15 Ausnahmen (Körper dahinter ohne jeden anderen Weg, Frage 13): ' + ausnahmen15.length + (ausnahmen15.length ? ' – ' + ausnahmen15.join(' | ') : ''));
+console.log('HL7 Ausnahmen (jeder Raum Außentür, mit Durchgang ohne anderen Weg; Frage 13, 10.12.): ' + ausnahmen7.length + (ausnahmen7.length ? ' – ' + ausnahmen7.join(' | ') : '') + (process.argv.includes('--ohne-ausnahme7') ? ' (abgeschaltet: --ohne-ausnahme7)' : ''));
 console.log(alle ? 'ALLES GRÜN' : 'NICHT GRÜN'); process.exit(alle ? 0 : 1);
