@@ -3,7 +3,7 @@
 // Aufruf aus einem Arbeitsordner: node test/k3-laden-wirkung-welt.cjs <probe.html> [--gegenprobe ohnewirkung]
 //  LWW1 die Schicht hält dieselben Kerne wie die Welt (__leben().L, __polizei2().Q)
 //  LWW2 nimmt man sie der Schicht weg, reicht sie sie im nächsten Bild nach
-//  LWW3 Kauf im Imbiss L111 (Haus 100938) über die Schicht: Leben +10, satt, Zettel nennt die Wirkung; Kauf eines Kleidungsstücks wechselt die Kleidung der Polizei II der Welt
+//  LWW3 Kauf im Imbiss L111 (Haus 100938) über die Schicht: Leben + Wert der Tabelle (Ü3; vorher +10), satt, Zettel nennt die Wirkung; Kauf eines Kleidungsstücks wechselt die Kleidung der Polizei II der Welt
 const { chromium } = require('playwright');
 const datei = require('path').resolve(process.argv.slice(2).find(a => !a.startsWith('--') && a !== 'ohnewirkung'));
 const gi = process.argv.indexOf('--gegenprobe'), GEGEN = gi > 0 ? process.argv[gi + 1] : null;
@@ -32,7 +32,9 @@ const FAELLE = [{ nr: 100938, id: 'L111', art: 'essen' }];
       return { z: z.ok, wirkung: Z && Z.werte.wirkung, kauf: k, vorher: v, nachher: n, satt }; }, [F.nr, F.id]);
     if (r.fehler) ok('LWW3', false, F.id + ' nicht geprüft: ' + r.fehler);
     else { ok('LWW3', r.wirkung === 'satt', F.id + ' Zettel Wirkung ' + JSON.stringify(r.wirkung)); ok('LWW3', r.kauf && r.kauf.ok, F.id + ' Kauf ' + JSON.stringify(r.kauf));
-      ok('LWW3', r.nachher - r.vorher === 10 && r.satt, F.id + ' Leben ' + r.vorher + ' → ' + r.nachher + ', satt ' + r.satt); }
+      // MH-M Ü3 (Auftrag 2026-12-10-1140-ue3): Soll aus der Tabelle daten/wirtschaft.json „wirkung“ der gekauften Ware (je Essen eigenes Leben), nicht mehr fest +10
+      const WT = require('../daten/wirtschaft.json').wirkung || {}, soll = r.kauf && WT[r.kauf.ware] ? WT[r.kauf.ware].leben : 10;
+      ok('LWW3', r.nachher - r.vorher === soll && r.satt, F.id + ' ' + (r.kauf && r.kauf.ware) + ' Leben ' + r.vorher + ' → ' + r.nachher + ' (Soll +' + soll + '), satt ' + r.satt); }
   }
   ok('LWW1', !seite.length, 'Seitenfehler: ' + seite.slice(0, 3).join(' | '));
   let rot = 0; for (const r of ['LWW1', 'LWW2', 'LWW3']) { const b = E[r] || []; if (b.length) { rot++; console.log(r + ' ROT · ' + b.join(' · ')); } else console.log(r + ' grün'); }

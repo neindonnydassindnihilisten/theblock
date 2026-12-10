@@ -1,0 +1,6 @@
+WS2: 67 Läden mit anderer Warenliste (Imbiss, Kleidung)
+WS3: 174 Läden umgedreht
+WS1 grün
+WS2 grün
+WS3 grün
+ALLES GRÜN

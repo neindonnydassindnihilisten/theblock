@@ -1,0 +1,10 @@
+wirkungweg → LW1 rot (dazu rot: LW2, LW3, LW4)
+ohnedaten → LW1 rot (dazu rot: LW3, LW4)
+vorbezahlt → LW2 rot (dazu rot: LW3, LW4, LW6)
+verbandessen → LW3 rot (dazu rot: LW0)
+kleidungweg → LW4 rot
+allesessen → LW5 rot (dazu rot: LW0)
+ohnesperre → LW6 rot (dazu rot: LW4)
+wirkungohnekern → LW8 rot
+Gegenproben 8 von 8 rot
+EXIT 0

@@ -20,8 +20,11 @@ const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? proces
 const ROOT = path.join(__dirname, '..'), lies = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const KERN = path.resolve(arg('--kern', path.join(ROOT, 'src/k3/laden_theke.js'))), MUT = arg('--mut', '');
 // feste Tabellen (Herkunft: Bauzettel H2b3, Wahlen WH88–WH90; Waren aus daten/wirtschaft.json)
-const ESSEN = ['Döner oder Mahlzeit', 'Currywurst', 'Pommes', 'Mittagessen', 'Bockwurst', 'Brötchen', 'Stück Kuchen'];
-const ARZNEI = ['Arznei'], KLEIDUNG = ['Kleidungsstück'], SUCHT = ['Schachtel Zigaretten'];
+// MH-M Ü3 (Auftrag 2026-12-10-1140-ue3): Waren und Wirkung je Ware aus der einen Tabelle daten/wirtschaft.json „wirkung“ (Daten, nicht der Prüfling – LH6);
+// vorher fest: Essen 'Döner oder Mahlzeit' … +10 / 2 h, Kleidung 'Kleidungsstück'
+const WT = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'daten/wirtschaft.json'), 'utf8')).wirkung || {}, wtn = a => Object.keys(WT).filter(n => WT[n].art === a);
+const ESSEN = wtn('essen');
+const ARZNEI = wtn('verband'), KLEIDUNG = wtn('kleidung'), SUCHT = ['Schachtel Zigaretten'];
 const SOLL = n => ESSEN.includes(n) ? 'satt' : ARZNEI.includes(n) ? 'heilt' : KLEIDUNG.includes(n) ? 'kleidung' : SUCHT.includes(n) ? 'kippen' : null;
 const ESSEN_PLUS = 10, VERBAND_PLUS = 25, SATT_S = 7200, TAG = 1440;   // leben.js REGELN (Stand 27.11.), hier fest abgeschrieben
 const REGELN = ['LW0', 'LW1', 'LW2', 'LW3', 'LW4', 'LW5', 'LW6', 'LW7', 'LW8'];
@@ -98,7 +101,8 @@ for (const k of S.haeuser) {
       const geldOk = r && r.ok && s0.b - s1.b === p && s1.k - s0.k === p && s0.l - s1.l === 1;
       if (soll === 'satt') {
         if (!geldOk) add('LW1', k.nr, E.id + ' ' + h.n + ' Kauf ' + JSON.stringify(r) + ' Bargeld −' + (s0.b - s1.b) + ' Preis ' + p);
-        else { if (s1.le - s0.le !== Math.min(ESSEN_PLUS, 100 - s0.le)) add('LW1', k.nr, E.id + ' ' + h.n + ' Leben +' + (s1.le - s0.le));
+        else { const ESSEN_PLUS = WT[h.n].leben, SATT_S = Math.round(WT[h.n].satt_h * 3600);   // MH-M Ü3: je Ware
+          if (s1.le - s0.le !== Math.min(ESSEN_PLUS, 100 - s0.le)) add('LW1', k.nr, E.id + ' ' + h.n + ' Leben +' + (s1.le - s0.le));
           if (s1.sa !== W.uhr.t + SATT_S) add('LW1', k.nr, E.id + ' ' + h.n + ' satt bis ' + s1.sa + ' statt ' + (W.uhr.t + SATT_S));
           if (s1.m - s0.m !== 1) add('LW1', k.nr, E.id + ' ' + h.n + ' Mahlzeiten +' + (s1.m - s0.m));
           if (!ev.some(e => e.startsWith('spieler_geheilt:') && e.includes('"wie":"essen"') && e.includes('"laden":"' + E.id + '"') && e.includes('"kosten":' + p))) add('LW1', k.nr, E.id + ' ' + h.n + ' kein Ereignis spieler_geheilt (essen, laden, kosten)'); }
@@ -107,7 +111,8 @@ for (const k of S.haeuser) {
         neu(); le.leben = 100; zeig(); { const t0 = stand(); still('LW2', 'gesund', th.kaufe(), t0); }
       } else if (soll === 'heilt') {
         if (!geldOk) add('LW3', k.nr, E.id + ' ' + h.n + ' Kauf ' + JSON.stringify(r) + ' Bargeld −' + (s0.b - s1.b) + ' Preis ' + p);
-        else { if (s1.le - s0.le !== VERBAND_PLUS) add('LW3', k.nr, E.id + ' ' + h.n + ' Leben +' + (s1.le - s0.le) + ' statt +' + VERBAND_PLUS);
+        else { const VERBAND_PLUS = WT[h.n].leben;   // MH-M Ü3
+          if (s1.le - s0.le !== VERBAND_PLUS) add('LW3', k.nr, E.id + ' ' + h.n + ' Leben +' + (s1.le - s0.le) + ' statt +' + VERBAND_PLUS);
           if (s1.v - s0.v !== 1) add('LW3', k.nr, E.id + ' ' + h.n + ' Verbände +' + (s1.v - s0.v));
           if (s1.sa !== s0.sa || s1.m !== s0.m) add('LW3', k.nr, E.id + ' ' + h.n + ' Arznei macht satt');
           if (!ev.some(e => e.startsWith('spieler_geheilt:') && e.includes('"wie":"verband"') && e.includes('"laden":"' + E.id + '"') && e.includes('"kosten":' + p))) add('LW3', k.nr, E.id + ' ' + h.n + ' kein Ereignis spieler_geheilt (verband, laden, kosten)'); }

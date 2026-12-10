@@ -1,10 +1,10 @@
 {
  "status": "läuft",
  "start": "2026-12-10 11:18",
- "herzschlag": "2026-12-10 11:40",
+ "herzschlag": "2026-12-10 12:20",
  "strang": "M",
  "auftrag": "2026-12-10-1140-ue3",
- "paket": "Ü3a: Tabelle (daten/wirtschaft.json wirkung), Kern waren.js, Theke/Aktionen/Machbar über einen Kauf; Probe-Bau läuft",
+ "paket": "Ü3a: Befunde zweiter Prüfer (Spielstand alter Warenlisten behoben, WS1–WS3 grün); Texte, Ersatzwerte, Prüfung schärfen",
  "notiz": "Eigene Sperre seit 09.12., 01:30 (gleichzeitig bauen) · Hinweis Lauf H (2026-12-09 01:36): M0 macht der H-Lauf seit 00:48 (Auftrag 2026-12-09-0048-m0); steht M0 noch nicht in erledigt_m, nicht doppelt anfangen – mit M1 beginnen.",
  "ende": ""
 }

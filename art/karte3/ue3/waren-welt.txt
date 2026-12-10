@@ -1,0 +1,6 @@
+{"waren3":true,"zeilen":["[Döner] 5,00 DM","[Currywurst] 3,50 DM","[Pommes] 2,50 DM"],"kleidung":["[Pullover] 49,00 DM","[Jeans] 89,00 DM","[Windjacke] 79,00 DM","[T-Shirt] 19,90 DM","[Lederjacke] 249,00 DM"],"preise":{"Döner":500,"Currywurst":350,"Pommes":250,"Cola 0,33 l":200},"preis":452,"aktion":{"ok":true,"grund":null,"bar":452,"lager":1,"leben":10},"theke":{"ok":true,"bar":452,"lager":1,"leben":10,"preis":453}}
+WW1 grün · Imbiss: [Döner] 5,00 DM · [Currywurst] 3,50 DM · [Pommes] 2,50 DM
+WW1 grün · Kleidung: [Pullover] 49,00 DM · [Jeans] 89,00 DM · [Windjacke] 79,00 DM · [T-Shirt] 19,90 DM · [Lederjacke] 249,00 DM
+WW2 grün · Aktion {"ok":true,"grund":null,"bar":452,"lager":1,"leben":10} Preis 452 Soll Leben +10
+WW3 grün · Theke {"ok":true,"bar":452,"lager":1,"leben":10,"preis":453}
+ALLES GRÜN
