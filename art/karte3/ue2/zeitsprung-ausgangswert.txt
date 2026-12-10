@@ -1,0 +1,14 @@
+ZS3: vergangene Minute, 2 × 250 Meldungen über einen Minutenwechsel → 400 angenommen
+Vorlauf 10 Tage: bestellt 767, geliefert 587, gehört {"lieferung_bestellt":632,"lieferung_da":423}, verworfen 299, Lieferungen offen 180
+ZS2–ZS4: Schlafen {"ok":true,"h":8.000277777777777} · gemeldet 86, angenommen 86, verworfen 0, größte Minute 86 (16261), gehört {"lieferung_bestellt":36,"lieferung_da":49,"basis_geschlafen":1}
+ZS3: 3 Tage am Stück – gemeldet 522, verworfen 321, größte Minute 200
+ZS6: Summe der Kassen Sprung 1184573124 / Minutenweg 1184573124 (Abstand 0.000 %)
+ZS6: 476 Läden verglichen, abweichend 0
+=== Prüfung Zeitsprung (test/k3-zeitsprung.cjs) ===
+  ✘ ZS1 – Welt hat keine Regel springe(sekunden)
+  ✘ ZS2 – beim Vorlauf (10 × 1 Tag vorspulen) verworfen: 299
+  ✘ ZS3 – Meldungen für eine vergangene Minute über einen Minutenwechsel: 400 angenommen (Grenze 200) | 3 Tage am Stück: verworfen 321, größte Minute 200
+  ✔ ZS4
+  ✘ ZS5 – Schlafen ging nicht genau einmal über W.springe: 0 | keine Regel – Speichern/Taxi können nicht darüber gehen
+  ✔ ZS6
+2 von 6 grün

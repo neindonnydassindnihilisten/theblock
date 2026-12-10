@@ -89,7 +89,8 @@
       const g = this._frei(); if (g) return this.nein(g); if (!this.stelle('bett')) return this.nein('kein_bett');
       const T = this.T, W = T.W, t0 = W.uhr.t;
       if (T.sprung) T.sprung();                              // wie Taxi und Mitfahren: Verkehr und Läufer aus der Blase, sie entstehen neu
-      W.uhr.t = t0 + this.R.schlaf_s; W.schritt();            // ein Schritt: die Kerne rechnen die Zeit nach (Wirtschaft Minute für Minute)
+      // MH-M Ü2: über die Zeitsprung-Regel des Fundaments (ein Schritt darin: die Kerne rechnen die Zeit nach, Wirtschaft Minute für Minute)
+      if (typeof W.springe === 'function') W.springe(this.R.schlaf_s); else { W.uhr.t = t0 + this.R.schlaf_s; W.schritt(); }
       this.z.geschlafen++; if (W.ereignisse) W.ereignisse.melde('basis_geschlafen', { x: this.sp().x, y: this.sp().y, reichweite: 0, dauer: 60, von: 'spieler', daten: { von: t0, bis: W.uhr.t } });
       return { ok: true, von: t0, bis: W.uhr.t };
     }

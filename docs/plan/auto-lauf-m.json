@@ -1,10 +1,10 @@
 {
- "status": "läuft",
+ "status": "frei",
  "start": "2026-12-10 09:19",
- "herzschlag": "2026-12-10 09:29",
+ "herzschlag": "2026-12-10 09:59",
  "strang": "M",
  "auftrag": "2026-12-10-0919-ue2",
- "paket": "Ü2a Zeitsprung-Regel: Kern gebaut, Prüfung 6/6; Probe, Ladetest und zweiter Prüfer laufen; nur bei grün bis 10:15 in die Mittagsfassung",
+ "paket": "Ü2a Zeitsprung-Regel gebaut und geprüft (Node 6/6, Gegenproben 4/4 rot, alte Tests grün, Welt Speicherweg 3/3 und Ladetest auf probe-m.html); Mittagsfassung 10:17 mit Ü1 + Ü1b + Ü2a (Ü2a ist Kernänderung ohne Schalter, kommt automatisch mit); danach Ü2b",
  "notiz": "Eigene Sperre seit 09.12., 01:30 (gleichzeitig bauen) · Hinweis Lauf H (2026-12-09 01:36): M0 macht der H-Lauf seit 00:48 (Auftrag 2026-12-09-0048-m0); steht M0 noch nicht in erledigt_m, nicht doppelt anfangen – mit M1 beginnen.",
- "ende": ""
+ "ende": "2026-12-10 09:59"
 }

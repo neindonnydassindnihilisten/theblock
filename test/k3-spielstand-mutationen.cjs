@@ -6,7 +6,7 @@ module.exports = [
   // ---- Uhr ----
   ['SP3 Uhr 5 Stunden', K, 'const REGELN = { uhr_s: 6 * H };', 'const REGELN = { uhr_s: 5 * H };'],
   ['SP3 Uhr 7 Stunden', K, 'const REGELN = { uhr_s: 6 * H };', 'const REGELN = { uhr_s: 7 * H };'],
-  ['SP3 Speichern ohne Vorspulen', K, '      this.T.W.uhr.t += this.R.uhr_s; this.T.W.schritt(); this.z.gespeichert++;', '      this.T.W.schritt(); this.z.gespeichert++;'],
+  ['SP3 Speichern ohne Vorspulen', K, 'W.springe(this.R.uhr_s);', 'W.schritt();'],
   // Lauf 15 (Fassung 3/4 des Kerns): Stellen nach dem Umbau von lade() und siegel() nachgeführt (LA13)
   ['SP3 Laden stellt die Uhr nicht', K, '      T.W.uhr.t = stand.t; if (T.W.spieler)', '      if (T.W.spieler)'],
   ['SP1 Laden stellt den Spieler nicht', K, '{ T.W.spieler.x = stand.ort.x; T.W.spieler.y = stand.ort.y; }', '{ }'],
@@ -76,7 +76,7 @@ module.exports = [
   ['Prüfer Siegel egal', K, "      if (stand.siegel !== siegel(stand)) return this._nein('kaputt:siegel');\n", ''],
   ['Prüfer Siegel ohne Teile', K, "const k = { fassung: stand.fassung, saat: stand.saat, t: stand.t, ort: stand.ort, teile: stand.teile };", "const k = { fassung: stand.fassung, saat: stand.saat, t: stand.t, ort: stand.ort };"],
   ['Prüfer Befund 3 Laden nach Schritten', K, '      return (T.W.runde || 0) === 0;', '      return true;'],
-  ['Prüfer Befund 9 kein Schritt nach dem Vorspulen', K, 'this.T.W.uhr.t += this.R.uhr_s; this.T.W.schritt();', 'this.T.W.uhr.t += this.R.uhr_s;'],
+  ['Prüfer Befund 9 kein Schritt nach dem Vorspulen', K, 'W.springe(this.R.uhr_s);', 'W.uhr.t += this.R.uhr_s;'],
   ['Prüfer Befund 1 leere Fächer im Stand', K, "for (const t of G.toepfe()) if (t.besitzer === 'spieler' && !weg(t)) r.push(", "for (const t of G.toepfe()) if (t.besitzer === 'spieler') r.push("],
   ['Prüfer Befund 13 Überfall hält nicht auf', K, "      if (T.Be && T.Be.lauf) return this._nein('laeuft_ueberfall');\n", ''],
   ['Prüfer Befund 11 Teil null bei Kern', K, "if (d === null) { if (this['_lies_' + k]() !== null) return this._nein('kaputt:' + k); continue; }", 'if (d === null) continue;'],

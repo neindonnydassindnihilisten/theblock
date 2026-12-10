@@ -41,19 +41,26 @@
   // ---------- Ereignisse: ein Kanal; gemeldet in Runde n, verteilt in Runde n+1 ----------
   // Art, Ort, Stärke, Reichweite (m), Dauer (Spielsekunden), Auslöser. Obergrenze je Spielminute gegen Kettenreaktionen ohne Ende.
   class Ereignisse {
-    constructor(o = {}) { this.neu = []; this.aktiv = []; this.hoerer = []; this.nr = 0; this.grenze = o.grenze ?? 200; this.minute = -1; this.inMinute = 0; this.verworfen = 0; this.zaehler = {}; }
+    constructor(o = {}) { this.neu = []; this.aktiv = []; this.hoerer = []; this.nr = 0; this.grenze = o.grenze ?? 200; this.minute = -1; this.inMinute = 0; this.verworfen = 0; this.zaehler = {}; this.jeMin = new Map(); }
+    // MH-M Ü2 (Auftrag 2026-12-10-0919-ue2, Bauzettel bauzettel-zeitsprung-mh.md): e.t = Spielsekunde des Geschehens (nach einem Zeitsprung in der Vergangenheit).
+    // Die Grenze gilt je Spielminute des Geschehens – ein Sprung über Tage verteilt seine Meldungen auf ihre Minuten, statt alle in die jetzige zu drücken (LM42).
     melde(art, e = {}) {
-      if (this.inMinute >= this.grenze) { this.verworfen++; return null; }
-      this.inMinute++; const ev = { nr: ++this.nr, art, x: e.x ?? 0, y: e.y ?? 0, staerke: e.staerke ?? 1, reichweite: e.reichweite ?? 30, dauer: e.dauer ?? 60, von: e.von ?? null, daten: e.daten ?? null };
+      const eigen = typeof e.t === 'number' && isFinite(e.t), m = eigen ? Math.floor(e.t / 60) : this.minute, n = m === this.minute ? this.inMinute : (this.jeMin.get(m) || 0);
+      if (n >= this.grenze) { this.verworfen++; return null; }
+      if (m === this.minute) this.inMinute++; else this.jeMin.set(m, n + 1);
+      const ev = { nr: ++this.nr, art, x: e.x ?? 0, y: e.y ?? 0, staerke: e.staerke ?? 1, reichweite: e.reichweite ?? 30, dauer: e.dauer ?? 60, von: e.von ?? null, daten: e.daten ?? null };
+      if (eigen) ev.t = e.t;
       this.neu.push(ev); return ev.nr;
     }
     hoere(fn, arten = null) { this.hoerer.push({ fn, arten: arten ? new Set(arten) : null }); }
     verteile(uhr) {
-      const m = Math.floor(uhr.t / 60); if (m !== this.minute) { this.minute = m; this.inMinute = 0; }
+      const m = Math.floor(uhr.t / 60); if (m !== this.minute) { if (this.minute >= 0) this.jeMin.set(this.minute, this.inMinute); this.minute = m; this.inMinute = this.jeMin.get(m) || 0; this.jeMin.delete(m);
+        if (this.jeMin.size > 20000) for (const k of this.jeMin.keys()) if (k < m - 10080) this.jeMin.delete(k); }   // Zählung je Minute bleibt eine Spielwoche (zweiter Prüfer Ü2a, Befund 4: vorher geleert → 200 + 200)
       this.aktiv = this.aktiv.filter(e => e.bis > uhr.t);
       const jetzt = this.neu; this.neu = [];
       for (const e of jetzt) {
-        e.seit = uhr.t; e.bis = uhr.t + e.dauer; this.aktiv.push(e); this.zaehler[e.art] = (this.zaehler[e.art] || 0) + 1;
+        // MH-M Ü2: mit eigener Zeit (aus einem Sprung) gilt das Ereignis ab seiner Zeit; schon Abgelaufenes erreicht Hörer und Zähler, bleibt aber nicht aktiv
+        const ab = e.t !== undefined && e.t < uhr.t ? e.t : uhr.t; e.seit = ab; e.bis = ab + e.dauer; if (e.bis > uhr.t) this.aktiv.push(e); this.zaehler[e.art] = (this.zaehler[e.art] || 0) + 1;
         for (const h of this.hoerer) if (!h.arten || h.arten.has(e.art)) h.fn(e);
       }
       return jetzt.length;
@@ -107,7 +114,7 @@
     constructor(o = {}) {
       this.saat = o.saat ?? 1; this.zufall = new Zufall(this.saat); this.uhr = new Uhr(o.uhr); this.ereignisse = new Ereignisse(o.ereignisse);
       this.plaetze = new Plaetze(o.plaetze || []); this.daten = o.daten || new Daten(); this.systeme = []; this.runde = 0; this.rest = 0; this.zeit_ms = {};
-      this.spieler = { x: 0, y: 0, blick: 0, tempo: 0 };          // was die Systeme vom Spieler wissen dürfen (Ort, Blick)
+      this.spieler = { x: 0, y: 0, blick: 0, tempo: 0 }; this.springt = null;          // was die Systeme vom Spieler wissen dürfen (Ort, Blick)
     }
     melde_an(name, stufe, system) {                                // system: { schritt(dt, welt) } – optional pruefe(welt) liefert Zähler „soll 0“
       const r = REIHENFOLGE.indexOf(stufe); if (r < 0) throw new Error('Stufe unbekannt: ' + stufe);
@@ -125,6 +132,15 @@
       this.rest += Math.min(echt, MAX_RUNDEN_JE_BILD * SCHRITT); let n = 0;
       while (this.rest >= SCHRITT && n < MAX_RUNDEN_JE_BILD) { this.schritt(); this.rest -= SCHRITT; n++; }
       return { runden: n, anteil: this.rest / SCHRITT };
+    }
+    // MH-M Ü2: Zeitsprung von … bis … (Schlafen, Speichern, Arbeit, Uhr-Taste). Jedes System mit springe(von, bis, welt) rechnet den Sprung einmal zusammengefasst;
+    // Systeme ohne springe rechnen wie bisher im folgenden Schritt nach. Während des Sprungs (und seines Schritts) steht welt.springt = { von, bis }; Uhr danach bis + eine Runde.
+    springe(sekunden) {
+      const von = this.uhr.t, bis = von + Math.max(0, sekunden); this.springt = { von, bis };
+      this.uhr.t = bis;                                            // der Schritt danach rückt wie bisher eine Runde weiter (Sprungstellen vorher: Uhr setzen, dann schritt())
+      try { for (const e of this.systeme) if (typeof e.s.springe === 'function') e.s.springe(von, bis, this); this.schritt(); }
+      finally { this.springt = null; }
+      return { von, bis };
     }
     laufe(spielsekunden) { const n = Math.round(spielsekunden / (SCHRITT * this.uhr.tempo)); for (let i = 0; i < n; i++) this.schritt(); return n; }
     laufe_echt(sekunden) { const n = Math.round(sekunden / SCHRITT); for (let i = 0; i < n; i++) this.schritt(); return n; }

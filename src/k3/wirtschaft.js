@@ -107,7 +107,9 @@
       this.welt = welt; const jetzt = Math.floor(welt.uhr.t / 60);
       if (this.minute === null) this.minute = jetzt - 1;
       // auch nach einem Zeitsprung (Vorspulen) wird jede Minute nachgerechnet: kein Haus, Laden oder Monat fällt aus
-      while (this.minute < jetzt) this.minute_rechnen(++this.minute);
+      // MH-M Ü2: Meldungen tragen die Zeit ihrer Minute (Ereignisse.melde, e.t) – nach einem Sprung keine Flut in einer Minute
+      while (this.minute < jetzt) { this.mm_t = (this.minute + 1) * 60; this.minute_rechnen(++this.minute); }
+      this.mm_t = undefined;
     }
     minute_rechnen(mm) {
       const tag = Math.floor(mm / TAG), mi = mm - tag * TAG, mon = Math.floor(tag / this.T.monat_tage);
@@ -171,7 +173,7 @@
         const mm = lt * TAG + this.T.lieferung_von + (L.i * 37 + i * 11) % (this.T.lieferung_bis - this.T.lieferung_von);
         x.bestellt = menge; this.z.bestellt++;
         const e = { mm, L, i, menge }; let j = this.lieferungen.length; while (j > 0 && this.lieferungen[j - 1].mm > mm) j--; this.lieferungen.splice(j, 0, e);
-        this.welt && this.welt.ereignisse.melde('lieferung_bestellt', { x: L.x, y: L.y, reichweite: 0, dauer: 60, von: L.id, daten: { laden: L.id, ware: x.n, menge, bestand: x.bestand, soll: x.soll } });
+        this.welt && this.welt.ereignisse.melde('lieferung_bestellt', { t: this.mm_t, x: L.x, y: L.y, reichweite: 0, dauer: 60, von: L.id, daten: { laden: L.id, ware: x.n, menge, bestand: x.bestand, soll: x.soll } });
       });
     }
     liefern(e) {                                                       // bezahlt bei Lieferung; reicht die Kasse nicht, kommt nur, was bezahlt ist
@@ -179,7 +181,7 @@
       let menge = Math.min(e.menge, Math.floor((K.s + K.w) / x.ek_pf)); const kosten = menge * x.ek_pf;
       if (kosten > 0 && this._ab(L.kasse, kosten) !== kosten) menge = 0;
       x.bestand += menge; x.bestellt = 0; this.z.geliefert++;
-      this.welt && this.welt.ereignisse.melde('lieferung_da', { x: L.x, y: L.y, reichweite: 0, dauer: 60, von: L.id, daten: { laden: L.id, ware: x.n, menge, kosten: menge * x.ek_pf } });
+      this.welt && this.welt.ereignisse.melde('lieferung_da', { t: this.mm_t, x: L.x, y: L.y, reichweite: 0, dauer: 60, von: L.id, daten: { laden: L.id, ware: x.n, menge, kosten: menge * x.ek_pf } });
     }
     laden_monat(L, mon) {
       L.mon = mon; L.z.monate++; const T = this.T;

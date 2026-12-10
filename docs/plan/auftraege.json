@@ -44088,6 +44088,98 @@
     "f5": "Bild aus Sicht der Figur erst mit der Probe an 4–6 Häusern (nächster Lauf); heute nur die Teile selbst (Stilprüfung).",
     "f6": "Kleinster Schritt: Teile + teile.json in eigenen Dateien. Nicht angefasst: Spieldatei, Hauptfassung, Erzeuger, Schichten, Karte, welt3.py."
    }
+  },
+  {
+   "id": "2026-12-10-0919-ue2",
+   "zeit": "2026-12-10 09:19",
+   "eingetragen": "2026-12-10 09:3x",
+   "wortlaut": "Geplanter Lauf Strang M (strang-lauf.md 6b/10d): vor der Mittagsfassung (10:17) die alten Node-Tests Spielstand/Stadtstand nach Ü1b messen; danach Ü2 Zeitsprung-Regel – in diesem Lauf nur Prüfung zuerst und Bauzettel, keine Änderung an Kernen oder Spieldatei vor der Mittagsfassung (Lieferschluss 10:15). Nachtrag 09:2x: Prüfung zuerst war schnell fertig, darum Ü2a (Fundament-Regel, Schlafen, Speichern) im selben Lauf gebaut; geht nur bei grün bis 10:15 in die Mittagsfassung.",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "zeitsprung",
+   "deutung": "Ü2a: fundament.js springe(), Ereignisse mit eigener Zeit (Grenze je Minute des Geschehens), wirtschaft.js meldet mit Minutenzeit, Schlafen und Speichern über springe; Ü2b (Taxi, Mitfahren, Bauen-Arbeit, Krankenhaus, Uhr-Taste, Eigenwege) offen.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Alte Node-Tests k3-spielstand.cjs und k3-stadtstand.cjs nach Ü1b gemessen",
+     "status": "erfüllt",
+     "beleg": "art/karte3/ue2/alte-tests-nach-ue1b.txt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue2/alte-tests-nach-ue1b.txt",
+       "enthaelt": [
+        "rc="
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Prüfung Ü2 vor dem Kern geschrieben, Ausgangswert gemessen (rot: erste Fassung 1 von 6, geschärfte Fassung auf altem Kern 2 von 6)",
+     "status": "erfüllt",
+     "beleg": "test/k3-zeitsprung.cjs, art/karte3/ue2/zeitsprung-ausgangswert.txt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue2/zeitsprung-ausgangswert.txt",
+       "enthaelt": [
+        "2 von 6 grün"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Bauzettel Ü2 mit Quellen und Annahmen",
+     "status": "erfüllt",
+     "beleg": "docs/plan/bauzettel-zeitsprung-mh.md",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-zeitsprung-mh.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Kern Ü2a (fundament.js springe, Ereignisse mit eigener Zeit, Schlafen und Speichern darüber), Prüfung grün, Gegenproben rot, alte Tests grün, Probe mit Ladetest ok, zweiter Prüfer eingearbeitet",
+     "status": "teilweise",
+     "fehlt": "Ü2b (übrige Sprungstellen und Eigenwege); Hauptfassung baut die Mittagsfassung um 10:17",
+     "beleg": "art/karte3/ue2/zeitsprung-lauf.txt, zeitsprung-gegenproben.txt, ladetest-ue2a.txt, speicherweg-welt-ue2a.txt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue2/zeitsprung-lauf.txt",
+       "enthaelt": [
+        "6 von 6 grün"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue2/ladetest-ue2a.txt",
+       "enthaelt": [
+        "LADETEST: ok"
+       ]
+      }
+     ]
+    }
+   ],
+   "vorab": {
+    "f1": "Daten: Ereigniskanal fundament.js (Grenze 200 je Minute, Zähler verworfen), wirtschaft.js lieferungen/z.bestellt (gemessen: 0 Bestellungen bis Tag 2, 767 bis Tag 10), echte Spieldatei D über nodeWelt; Uhr in Spielsekunden, eine Runde = 1 Spielsekunde.",
+    "f2": "Annahmen im Bauzettel Abschnitt Annahmen: Flut aus lieferwagen.js (falsch, grep), Schlaf flutet immer (falsch, erst ab Tag 6), Sprung = Minutenweg für die Wirtschaft (gemessen gleich, nach Test-Korrektur), Prüfung belauscht nur.",
+    "f3": "Ursache: wirtschaft.js meldet beim Nachrechnen alle Minuten in einer Fundament-Minute; Grenze zählte je Uhrminute. LM42 hatte dieselbe Flut falsch zugeordnet (LM59).",
+    "f4": "test/k3-zeitsprung.cjs vor dem Kern; Ausgangswert 1 von 6 bzw. 2 von 6; Gegenproben 4 von 4 rot.",
+    "f5": "Kein Bild: Regel ohne Sicht. Sichtbar wird es nur indirekt (nach dem Schlafen keine verlorenen Meldungen); der Projektinhaber sieht es in der Mittagsfassung beim Schlafen/Speichern.",
+    "f6": "Kleinster Schritt: Ü2a nur Schlafen und Speichern; Taxi, Mitfahren, Bauen, Krankenhaus in Ü2b. Nicht angefasst: fahren.js, welt_motor.html, Karte, bauen.js _raus."
+   }
   }
  ]
 }
