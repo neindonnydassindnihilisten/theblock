@@ -1,4 +1,4 @@
-Datei /tmp/bau-m1b/haupt.html sha1 67f76d484da3 · Gegenprobe ?aktionenGegenprobe=machbar
+Datei /tmp/bau-m1b/haupt2.html sha1 1aa733d0367d · Gegenprobe ?aktionenGegenprobe=machbar
 MW0 {"akt":true,"mb":true,"wn":true}
 Test: Aktion – nur Machbares: angeboten betrieb_kaufen,kippen_kaufen,kurier_annehmen,pfand_abgeben,schutzgeld_fordern,stelle_annehmen,ueberfall,auftrag_aufgeben,auto_klauen,floh_stand_zu,kuendigen,kurier_aufgeben,musik_aufhoeren,musik_spielen,nachladen,rauchen,schicht_beenden,schiessen,schlagen,sturmhaube_ab,sturmhaube_auf,tagelohn_aufgeben,taxi_winken,waffe_waehlen,ware_nehmen,werfen · weggelassen 
 Test: Aktion – nur Machbares: Menü L 48 Einträge

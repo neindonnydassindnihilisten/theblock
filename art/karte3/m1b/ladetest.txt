@@ -1,0 +1,48 @@
+Gehtest Brücke Teichgrabenbrücke Seite -1 durch [82,32]
+Gehtest Brücke Teichgrabenbrücke Seite 0 durch [78,32]
+Gehtest Brücke Teichgrabenbrücke Seite 1 durch [82,32]
+Sprungpunkt 1 Test: Aktion – nur Machbares {"y":4.03000020980835,"typ":2}
+Sprungpunkt 2 Test: Fahren – Ich-Sicht (ein Lenkrad) {"y":7.269999980926514,"typ":1}
+Sprungpunkt 3 Test: Bauen – Bauplatz (anfangen und arbeiten) {"y":3.6751334047317505,"typ":3}
+Sprungpunkt 4 Test: Bauen – Baustoff im Baumarkt {"y":4.2184998273849486,"typ":8}
+Sprungpunkt 5 Test: Bauen – Amt (Brief und Schmieren) {"y":5.989999771118164,"typ":2}
+Sprungpunkt 6 Test: Growhaus – Säen und gießen {"y":3.640000104904175,"typ":3}
+Sprungpunkt 7 Test: Growhaus – Ernte, Schoki und Musik {"y":3.639500105381012,"typ":3}
+Sprungpunkt 8 Test: Growhaus – Einkauf im Baumarkt {"y":4.2184998273849486,"typ":8}
+Sprungpunkt 9 Test: Kesselhaus – Bett (Schlafen, Speichern) {"y":3.6478667640686036,"typ":3}
+Sprungpunkt 10 Test: Kesselhaus – Kleiderschrank {"y":3.640000104904175,"typ":3}
+Sprungpunkt 11 Test: Kesselhaus – Lager (Waffe und Ware) {"y":3.640000104904175,"typ":3}
+Sprungpunkt 12 Test: Kesselhaus – Neues Spiel (Anfang) {"y":4.25,"typ":8}
+Sprungpunkt 13 Test: Fortschritt – Seite im Pausenmenü {"y":4.748666636149089,"typ":8}
+Sprungpunkt 14 Test: Telefon – klingelnde Zelle {"y":4.130333439509074,"typ":2}
+Sprungpunkt 15 Test: Beutel – Waffen und Ausrüstung {"y":3.054666614532471,"typ":2}
+Sprungpunkt 16 Test: Karte – Stadtplan und Ping {"y":4.03000020980835,"typ":2}
+Sprungpunkt 17 Test: Anzeige – Geld, Uhr und Portemonnaie {"y":4.03000020980835,"typ":2}
+Sprungpunkt 18 Test: Anzeige – Waffe und Fahndung {"y":3.054666614532471,"typ":2}
+Sprungpunkt 19 Test: Aktion – Betrag am Geldautomaten {"y":4.748666636149089,"typ":8}
+Sprungpunkt 20 Test: Menü – Pause und Einstellungen {"y":4.25,"typ":8}
+Sprungpunkt 21 Test: Menü – Speichern als Seite {"y":4.748666636149089,"typ":8}
+Sprungpunkt 22 Test: Aktion – Kiosk {"y":4.03000020980835,"typ":2}
+Sprungpunkt 23 Test: Aktion – Geldautomat {"y":4.748666636149089,"typ":8}
+Sprungpunkt 24 Test: Aktion – Telefonzelle {"y":4.130333439509074,"typ":2}
+Sprungpunkt 25 Test: Aktion – Bushalt {"y":4.444666719436646,"typ":2}
+Sprungpunkt 26 Test: Aktion – Waffenhändler {"y":3.054666614532471,"typ":2}
+Sprungpunkt 27 Test: Aktion – Imbiss {"y":4.25866665840149,"typ":2}
+Sprungpunkt 28 Test: Dinge an der Tür {"y":4.728999996185303,"typ":1}
+Sprungpunkt 29 Test: Laden kaufen {"y":5.010000228881836,"typ":2}
+Sprungpunkt 30 Test: Laden ohne Durchgang {"y":6,"typ":1}
+Sprungpunkt 31 Test: Kneipe in der Halle {"y":2.684166729450226,"typ":8}
+Sprungpunkt 32 Test: Kneipe innen {"y":4.864333359400431,"typ":2}
+Sprungpunkt 33 Test: Laden begehbar {"y":4.8026668548583995,"typ":2}
+Sprungpunkt 34 Test: Fenster offen {"y":4.714999794960022,"typ":1}
+Sprungpunkt 35 Test: Haus begehbar {"y":4.735833207766214,"typ":2}
+Sprungpunkt 36 Test: Kampf {"y":4.116666634877523,"typ":8}
+Sprungpunkt 37 Test: Licht – Laternen bei Nacht {"y":4.21773317972819,"typ":1}
+Sprungpunkt 38 Test: Licht – Fenster am Abend {"y":4.234999895095825,"typ":8}
+Sprungpunkt 39 Test: Licht – Kiosk in der Nacht {"y":4.228499984741211,"typ":2}
+Sprungpunkt 40 Test: Licht – Schatten am Vormittag {"y":4.224999904632568,"typ":8}
+Sprungpunkt 41 Test: Licht – Morgenhimmel {"y":4.25,"typ":8}
+Sprungpunkt 42 Test: Auto-Bild – einsteigen {"y":4.269000005722046,"typ":1}
+Soll-Text: block|✕Test: Aktion – nur MachbaresSoll: Wunsc
+LADETEST: ok
+1aa733d0367d

@@ -1,0 +1,8 @@
+=== Prüfung nur Machbares (test/k3-machbar.cjs) 2026-12-10T03:01:35.541Z – GEGENPROBE bus
+Daten: dist/der-block-spiel-raster-stadt.html · Lagen 35 · angeboten gemessen 90 · weggelassen gemessen 226 · davon Ausgang 6 · Ausgänge: kein_taxi, lehnt_ab, schon_gefragt, kein_kunde, takt, veraergert
+  ✗ MB1 angeboten ⇒ Kern nimmt an – 2: halt/arm bus_einsteigen: angeboten, Kern sagt „kein_bus“ | halt/voll bus_einsteigen: angeboten, Kern sagt „kein_bus“
+  ✓ MB2 weggelassen ⇒ Kern lehnt ab
+  ✓ MB3 leere Straße nur Machbares
+  ✓ MB4 Lage nachgebaut
+  ✓ MB5 Lagen vollständig
+ERGEBNIS: 4 von 5 Prüfungen grün

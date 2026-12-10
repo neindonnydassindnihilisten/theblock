@@ -42,7 +42,8 @@ function nodeWelt(html, uhr, saat) {
   const DIR = path.join(ROOT, 'src/k3'), lade = n => require(path.join(DIR, n + '.js'));
   const KERNE = { K3: 'fundament', G3: 'geld', W3: 'wirtschaft', LW: 'lieferwagen', B3: 'betriebe', V3: 'verkehr', FU: 'fuss', L3: 'leute', N3: 'npc', M2: 'npc2', P3: 'polizei', P2: 'polizei2', OE: 'oepnv', MF: 'mitfahren', TX: 'taxi', SB: 'strassenbahn',
     AR: 'arbeit', KK: 'kleinkram', AU: 'aufstieg', IM: 'immobilien', WA: 'ware', LA: 'labor', FD: 'fund', FM: 'flohmarkt', TF: 'telefon', SU: 'sucht', RA: 'rausch', SP: 'spielstand', KU: 'kurier', VL: 'verkehrsleute', PW: 'polizeiwagen', AK: 'autoklau', SC: 'schaden', AH: 'autohaendler', RN: 'rennen',
-    LB: 'leben', NK: 'nahkampf', SK: 'schuss', KR: 'kampfreaktion', CR: 'crews', SZ: 'szenen', IV: 'inventar', WF: 'wurf', ER: 'ermittlung' };
+    LB: 'leben', NK: 'nahkampf', SK: 'schuss', KR: 'kampfreaktion', CR: 'crews', SZ: 'szenen', IV: 'inventar', WF: 'wurf', ER: 'ermittlung',
+    /* MH-M M1b-10: Kerne der Pakete K1–K3 (gesamt_c.js hängt sie an, wenn sie da sind) – ohne sie bot die Seite Growhaus-Handlungen an, Node nicht (Basislauf auf F2) */ BA: 'basis', GH: 'growhaus', BAU: 'bauen' };
   const M = {}; for (const [k, n] of Object.entries(KERNE)) M[k] = lade(n);
   const GS = lade('gesamt'), GC = lade('gesamt_c'), AK3 = lade('aktionen');
   const i = html.indexOf('const D={') + 8; let t = 0, inS = false, esc = false, Dtxt = null;
@@ -54,7 +55,8 @@ function nodeWelt(html, uhr, saat) {
 }
 // Angebote, die nur von festen Orten abhängen (Bewegliches – Personen, Börsen, Fundstellen, Stände, Unterschlupfe, Taxi in Sicht – unterscheidet sich zwischen zwei Welten)
 const BEWEGLICH = new Set(['person', 'boerse', 'fund', 'stand', 'flohplatz', 'unterschlupf', 'taxi', 'ueberall', 'fahrt_taxi', 'fahrt_bus', 'fahrt_tram', 'drin', 'gewahrsam']);
-const ortAngebote = A => { const r = []; for (const x of A.handlungen) { if (!x.tue || BEWEGLICH.has(x.wo)) continue; const Z = A.ziele(x); if (Z.length) r.push(x.id + '@' + Z[0].id); } return r.sort(); };
+// MH-M M1b-10: nur machbare – erstes Ziel, an dem warum_nicht() keinen Grund nennt (wie die Schicht); dieselbe Rechnung läuft auf der Seite (__awOrte), verglichen wird Kern mit Kern
+const ortAngebote = A => { const r = []; for (const x of A.handlungen) { if (!x.tue || BEWEGLICH.has(x.wo)) continue; const z = A.ziele(x).find(q => !A.warum_nicht(x.id, q.id)); if (z) r.push(x.id + '@' + z.id); } return r.sort(); };
 
 (async () => {
   const br = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
@@ -64,6 +66,14 @@ const ortAngebote = A => { const r = []; for (const x of A.handlungen) { if (!x.
   await p.goto('file://' + path.resolve(datei) + '?uhr=11' + (GEGEN ? '&aktionenGegenprobe=' + GEGEN : ''));
   await p.waitForFunction('window.__fertig||window.__fehler', null, { timeout: 300000 });
   await p.waitForTimeout(3000);
+  // MH-M M1b-10 (Auftrag 2026-12-10-0319-m1b): Soll aus dem Kern – A.ziele + A.warum_nicht (machbar.js), Auswahl-Handlungen nur mit mindestens einer machbaren Auswahl
+  await p.evaluate(() => { window.__awSoll = () => { const S = window.__aktionen(); if (!S) return []; const A = S.A, LG = { fahrt_taxi: 1, fahrt_bus: 1, fahrt_tram: 1, drin: 1, gewahrsam: 1, taxi: 1 }, r = [];
+      for (const x of A.handlungen) { if (!x.tue) continue; const z = A.ziele(x).find(q => !A.warum_nicht(x.id, q.id)); if (!z) continue;
+        const V = S.varianten(x.id, x.wo === 'person' ? undefined : z.id); if (V && !V.length) continue;
+        r.push({ h: x.id, text: x.text, d: z.d, rang: x.wo in LG ? 0 : x.wo === 'ueberall' ? 2 : 1 }); }
+      return r.sort((a, b) => a.rang - b.rang || a.d - b.d || (a.h < b.h ? -1 : 1)); };
+    const BEW = new Set(['person', 'boerse', 'fund', 'stand', 'flohplatz', 'unterschlupf', 'taxi', 'ueberall', 'fahrt_taxi', 'fahrt_bus', 'fahrt_tram', 'drin', 'gewahrsam']);
+    window.__awOrte = () => { const A = window.__aktionen().A, r = []; for (const x of A.handlungen) { if (!x.tue || BEW.has(x.wo)) continue; const z = A.ziele(x).find(q => !A.warum_nicht(x.id, q.id)); if (z) r.push(x.id + '@' + z.id); } return r.sort(); }; });
   // AW0
   const da = await p.evaluate(() => typeof window.__aktionen === 'function' && !!window.__aktionen());
   ok('AW0', !seite.length, 'Seitenfehler: ' + seite.join(' | '));
@@ -77,7 +87,8 @@ const ortAngebote = A => { const r = []; for (const x of A.handlungen) { if (!x.
     const AA = teil('ausbauA') || {}, a = (n, f) => (AA[n] ? AA[n][f] : undefined), q = (n, f) => { const t = teil(n); return t ? t[f] : undefined; };
     const SOLL = { G: q('geld', 'g'), Wi: q('wirtschaft', 'w'), Be: q('betriebe', 'b'), N2: q('npc2', 'n2'), Q: q('polizei2', 'Q'), O: q('oepnv', 'O'), MB: q('mitfahren', 'M'), TX: q('taxi', 'T'), S: q('strassenbahn', 'S'), MT: q('strassenbahn', 'M'),
       Ar: a('a2', 'ar'), Kk: a('a3', 'kk'), Im: a('a5', 'im'), Wa: a('a6', 'wa'), La: a('a6b', 'la'), Fd: a('a8', 'fd'), Fm: a('a8b', 'fm'), Tf: a('a9', 'tf'), Su: a('a10', 'su'), Ra: a('a10b', 'ra'), Ku: a('a7a', 'ku'), Sp: a('a11', 'sp'),
-      AK: q('autoklau', 'AK'), SC: q('schaden', 'SC'), AH: q('autohaendler', 'AH'), RN: q('rennen', 'RN'), L: q('leben', 'L'), K: q('nahkampf', 'K'), Sw: q('schuss', 'S'), I: q('inventar', 'I'), Wf: q('wurf', 'X') };
+      AK: q('autoklau', 'AK'), SC: q('schaden', 'SC'), AH: q('autohaendler', 'AH'), RN: q('rennen', 'RN'), L: q('leben', 'L'), K: q('nahkampf', 'K'), Sw: q('schuss', 'S'), I: q('inventar', 'I'), Wf: q('wurf', 'X'),
+      /* MH-M M1b-10: Pakete nach M1c – die Schichten geben ihr Objekt selbst zurück (basis_schicht.js, bau_schicht.js, growhaus_schicht.js) */ Ba: teil('basis'), Bau: teil('bau'), Gh: teil('growhaus') };
     const gleich = {}; for (const k of noetig) gleich[k] = k in SOLL ? (SOLL[k] !== undefined && T[k] === SOLL[k]) : 'ohne Soll';
     return { noetig, fehlt, gleich, sp: T.W === window.__k3().W }; });
   log('AW1 nötig ' + t1.noetig.length + ' Teile: ' + t1.noetig.join(' ') + ' · fehlt: ' + (t1.fehlt.join(' ') || '–') + ' · gleiche Objekte: ' + JSON.stringify(t1.gleich));
@@ -91,13 +102,14 @@ const ortAngebote = A => { const r = []; for (const x of A.handlungen) { if (!x.
   await p.evaluate(() => window.__geld().g.schoepfe('sp:bar', 300000, 's', 'entwickler'));   // Test: Geld für Käufe
   const hin = async i => { await p.evaluate(i => window.__sprung(i), i); await p.waitForTimeout(2500); };
   const lage = () => p.evaluate(() => { const S = window.__aktionen(), W = S.T.W, el = document.getElementById('aktHinweis');
-    // Soll aus dem Kern: erstes Angebot von A.angebote() mit Rang < 2; Zahl aller Angebote mit Rang < 2 über A.ziele (Lage 0, Ort/Person 1, überall 2 – Rang wie angebote())
-    const A = S.A, K = A.angebote().find(q => q.rang < 2), LG = { fahrt_taxi: 1, fahrt_bus: 1, fahrt_tram: 1, drin: 1, gewahrsam: 1, taxi: 1 };
-    const n = A.handlungen.filter(x => x.tue && x.wo !== 'ueberall' && A.ziele(x).length).length, top = K ? { h: K.h, text: K.text } : null;
+    // Soll aus dem Kern: erstes machbares Angebot mit Rang < 2 (__awSoll, MH-M M1b-10); Zahl aller machbaren Angebote mit Rang < 2 (Lage 0, Ort/Person 1, überall 2)
+    const SL = window.__awSoll(), K = SL.find(q => q.rang < 2), n = SL.filter(q => q.rang < 2).length, top = K ? { h: K.h, text: K.text } : null;
     const soll = top ? '[E] ' + top.text + (n > 1 ? ' (+' + (n - 1) + ', Auswahl)' : '') : '';
     const sichtbar = !!el && getComputedStyle(el).display !== 'none' && el.textContent.trim() !== '';
     return { sp: { x: W.spieler.x, y: W.spieler.y }, fig: { x: __sp.x, z: __sp.z }, uhr: W.uhr.t, saat: W.saat, top, n, soll, hinweis: sichtbar ? el.textContent.trim() : '',
-      orte: S.ortAngebote(), alle: S.A.angebote().map(a => a.h), z: S.A.z.ok + S.A.z.nein }; });
+      orte: S.ortAngebote(), kern: window.__awOrte(), bar: (() => { const t = S.T.G.stand('sp:bar'); return { s: t.s, w: t.w }; })(), alle: S.alle().map(a => a.h), z: S.A.z.ok + S.A.z.nein,
+      grund: (() => { const h = (D.orte.find(o => Math.hypot(o.x - __sp.x, o.z - __sp.z) < 1 && o.n.startsWith('Test: Aktion – ')) || {}).handlung, x = h && S.A.je.get(h); if (!x) return null; const Z = S.A.ziele(x);
+        return Z.length ? S.A.warum_nicht(h, Z[0].id) : 'kein Ziel in Reichweite'; })() }; });
   const html = OHNE_NODE ? null : fs.readFileSync(datei, 'utf8');
   let NW = null;
   for (const o of SP) {
@@ -107,13 +119,22 @@ const ortAngebote = A => { const r = []; for (const x of A.handlungen) { if (!x.
     const d = Math.hypot(L.sp.x - L.fig.x, L.sp.y - L.fig.z), d0 = Math.hypot(L.fig.x - o.x, L.fig.z - o.z);
     log('  ' + o.n + ': Figur ' + L.fig.x.toFixed(1) + '/' + L.fig.z.toFixed(1) + ' (Sprungpunkt ' + d0.toFixed(2) + ' m, W.spieler ' + d.toFixed(2) + ' m) · oberstes ' + (L.top ? L.top.h : '–') + ' · Hinweis „' + L.hinweis + '“ · Ort-Angebote ' + L.orte.length);
     ok('AW2', d < 0.5, o.n + ': W.spieler ' + d.toFixed(2) + ' m neben der Figur');
-    ok('AW2', !o.h || L.orte.some(q => q.startsWith(o.h + '@')) || L.alle.includes(o.h), o.n + ': Handlung ' + o.h + ' nicht angeboten (' + L.orte.join(' ') + ')');
-    ok('AW3', !!L.top && L.hinweis === L.soll, o.n + ': Hinweis „' + L.hinweis + '“ statt „' + L.soll + '“');
+    // MH-M M1b-10: die Handlung des Sprungpunkts ist angeboten – oder der Kern nennt den Grund, warum sie jetzt nicht geht (dann steht sie zu Recht nicht da)
+    const da2 = !o.h || L.orte.some(q => q.startsWith(o.h + '@')) || L.alle.includes(o.h);
+    if (!da2) log('    ' + o.h + ' nicht angeboten – Grund des Kerns: ' + L.grund);
+    ok('AW2', da2 || (!!L.grund && L.grund !== 'kein Ziel in Reichweite'), o.n + ': Handlung ' + o.h + ' nicht angeboten und ohne Grund (' + L.orte.join(' ') + ')');
+    // die Schicht nimmt aus der Kern-Liste nur Handlungen ohne machbare Auswahl heraus
+    const zuviel = L.orte.filter(q => !L.kern.includes(q));
+    ok('AW2', !zuviel.length, o.n + ': Schicht bietet an, was der Kern nicht machbar nennt: ' + zuviel.join(' '));
+    // MH-M M1b-10: geht am Sprungpunkt gerade nichts (z. B. Stelle annehmen ohne Ausbildung), ist „kein Hinweis“ das Soll – soll ist dann ''
+    ok('AW3', L.hinweis === L.soll && (!!L.top || L.hinweis === ''), o.n + ': Hinweis „' + L.hinweis + '“ statt „' + L.soll + '“');
     if (!OHNE_NODE) {
       try {
         if (!NW) NW = nodeWelt(html, L.uhr, L.saat);
         NW.T.W.uhr.t = L.uhr; NW.T.W.spieler.x = L.sp.x; NW.T.W.spieler.y = L.sp.y; NW.A.neu_orte();
-        const n = ortAngebote(NW.A), nur_s = L.orte.filter(q => !n.includes(q)), nur_n = n.filter(q => !L.orte.includes(q));
+        // MH-M M1b-10: machbar hängt am Bargeld – die Seite bekam zu Beginn Testgeld; Node bekommt dasselbe nach (nur auffüllen, nie abziehen)
+        const nb = NW.T.G.stand('sp:bar'); for (const k of ['s', 'w']) if (L.bar[k] > nb[k]) NW.T.G.schoepfe('sp:bar', L.bar[k] - nb[k], k, 'entwickler');
+        const n = ortAngebote(NW.A), nur_s = L.kern.filter(q => !n.includes(q)), nur_n = n.filter(q => !L.kern.includes(q));
         log('    Node: ' + n.length + ' Ort-Angebote' + (nur_s.length || nur_n.length ? ' · nur Seite: ' + nur_s.join(' ') + ' · nur Node: ' + nur_n.join(' ') : ' – gleich'));
         ok('AW2', !nur_s.length && !nur_n.length, o.n + ': Seite ≠ Node (nur Seite ' + nur_s.join(' ') + '; nur Node ' + nur_n.join(' ') + ')');
       } catch (e) { ok('AW2', false, 'Node-Welt: ' + e.message); }
@@ -121,7 +142,7 @@ const ortAngebote = A => { const r = []; for (const x of A.handlungen) { if (!x.
   }
   // AW3/AW4 ohne Angebot: eine Stelle suchen, an der kein Ort-, Personen- oder Lage-Angebot steht (Sprungpunkte der Datei der Reihe nach)
   const leer = await p.evaluate(async () => { for (let i = 0; i < D.orte.length; i++) { const o = D.orte[i]; if (/Kampf/.test(o.n)) continue; window.__sprung(i); await new Promise(r => setTimeout(r, 400));
-    if (!window.__aktionen().A.angebote().some(q => q.rang < 2)) return { i, n: o.n }; } return null; });
+    if (!window.__awSoll().some(q => q.rang < 2)) return { i, n: o.n }; } return null; });
   if (!leer) { ok('AW3', false, 'keine Stelle ohne Angebot gefunden'); ok('AW4', false, 'keine Stelle ohne Angebot gefunden'); }
   else {
     await hin(leer.i); const L = await lage();
@@ -174,7 +195,7 @@ const ortAngebote = A => { const r = []; for (const x of A.handlungen) { if (!x.
       const fremd = m.gr.filter(g => !/^Aktion/.test(g) && g !== 'Spiel' && g !== 'Ziel setzen (nächster Ort)');
       log('  Menü L: Gruppen ' + m.gr.join(' | ') + ' · ' + m.e.length + ' Einträge');
       ok('AW5', !fremd.length, 'Gruppen außerhalb der Schicht: ' + fremd.join(' | '));
-      const texte = await p.evaluate(() => window.__aktionen().A.angebote().map(a => a.text));
+      const texte = await p.evaluate(() => window.__awSoll().map(a => a.text));   // MH-M M1b-10: alle machbaren Angebote des Kerns
       const fehlt = texte.filter(t => !m.e.some(e => e.t === t || e.t.startsWith(t + ' – ')));
       ok('AW5', !fehlt.length, 'Angebote fehlen im Menü: ' + fehlt.join(' | '));
       const zi = m.e.findIndex(e => e.t === 'Zigaretten kaufen');
@@ -211,13 +232,19 @@ const ortAngebote = A => { const r = []; for (const x of A.handlungen) { if (!x.
   // AW7 Varianten
   const v = await p.evaluate(() => { const S = window.__aktionen(), r = { ohne: [], je: {} };
     for (const x of S.A.handlungen) { if (!x.tue) continue; const s = x.tue.toString(), m = s.match(/^\(?([^)=]*)\)?\s*=>/), ps = m ? m[1].split(',').map(t => t.trim()) : [];
-      if (ps.length < 3 || !s.slice(m[0].length).includes(ps[2])) continue; const V = S.varianten(x.id); r.je[x.id] = V ? V.length : 0; if (!V) r.ohne.push(x.id); }
+      if (ps.length < 3 || !s.slice(m[0].length).includes(ps[2])) continue;
+      // MH-M M1b-10: Testvorbereitung – hier geht es um die Auswahl-Listen selbst, nicht um „jetzt machbar“ (das prüft test/k3-machbar.cjs): warum_nicht kurz aus, danach zurück
+      S.A.warum_nicht = () => null; let V; try { V = S.varianten(x.id); } finally { delete S.A.warum_nicht; }
+      r.je[x.id] = V ? V.length : 0; if (!V) r.ohne.push(x.id); }
     return r; });
   log('AW7 Varianten je Handlung mit Argument: ' + Object.entries(v.je).map(([k, n]) => k + ' ' + n).join(', '));
   ok('AW7', !v.ohne.length, 'ohne Varianten: ' + v.ohne.join(' '));
   // leer sein dürfen nur Listen, die von der Lage abhängen (eigene Liste mit Grund; alle anderen kommen aus festen Daten der Kerne)
   const LEER_OK = { bus_vorspulen: 'nur im Bus', tram_vorspulen: 'nur in der Bahn', floh_kaufen: 'nur am Stand', floh_feilschen: 'nur am Stand', auto_holen: 'nur mit eigenem Wagen', ablegen: 'nur mit Sachen dabei', holen: 'nur an einer Ablage mit Sachen', fach_heraus: 'nur an eigener Wohnung',
-    /* U1b (09.12.): Betragsvariante nur mit Ziel am Ort – geprüft am Ort in test/k3-betrag-welt.cjs BW6 (alle sechs, mit Buchung) */ abheben: 'nur am Automaten', einzahlen: 'nur am Schalter', ins_versteck: 'nur am Versteck', aus_versteck: 'nur am Versteck', fach_einlegen: 'nur an eigener Wohnung' };
+    /* U1b (09.12.): Betragsvariante nur mit Ziel am Ort – geprüft am Ort in test/k3-betrag-welt.cjs BW6 (alle sechs, mit Buchung) */ abheben: 'nur am Automaten', einzahlen: 'nur am Schalter', ins_versteck: 'nur am Versteck', aus_versteck: 'nur am Versteck', fach_einlegen: 'nur an eigener Wohnung',
+    /* MH-M M1b-10: Listen der Pakete Basis, Growhaus, Bauen (nach M1c dazugekommen) hängen am Besitz – leer, solange nichts da ist; ihre eigenen Gegenproben „varianten“ prüfen sie am Ort */
+    kh_anziehen: 'nur mit Kleidung in der Basis', kh_waffe_ablegen: 'nur mit Waffe dabei', kh_waffe_holen: 'nur mit Waffe im Lager', kh_ware_ablegen: 'nur mit Ware dabei', kh_ware_holen: 'nur mit Ware im Lager',
+    gh_saeen: 'nur mit Samen', bau_anfangen: 'nur an eigener Baustelle mit Baustoff' };
   const leerV = Object.entries(v.je).filter(([h, n]) => !n && !(h in LEER_OK)).map(([h]) => h);
   ok('AW7', !leerV.length, 'leere Varianten ohne Grund: ' + leerV.join(' '));
   // Feilschen: jedes Gebot in Schritten des Kerns (flohmarkt.js prüft b % schritt_pf) – über alle Waren aller Stände

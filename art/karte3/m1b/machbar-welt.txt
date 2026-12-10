@@ -1,4 +1,4 @@
-Datei /tmp/bau-m1b/haupt.html sha1 67f76d484da3
+Datei /tmp/bau-m1b/haupt2.html sha1 1aa733d0367d
 MW0 {"akt":true,"mb":true,"wn":true}
 Test: Aktion – nur Machbares: angeboten kippen_kaufen,kurier_annehmen,schutzgeld_fordern,stelle_annehmen,ueberfall,rauchen,schlagen,taxi_winken · weggelassen betrieb_kaufen(kein_geld),schicht_beenden(keine_schicht),kuendigen(keine_stelle),kurier_aufgeben(keine_runde),pfand_abgeben(keine_flaschen),musik_spielen(keine_gitarre),musik_aufhoeren(spielt_nicht),tagelohn_aufgeben(kein_tagelohn),auftrag_aufgeben(kein_auftrag),floh_stand_zu(nicht_auf),auto_klauen(nichts),ware_nehmen(keine_ware),schiessen(keine_schusswaffe),nachladen(keine_schusswaffe),werfen(keine_wurfwaffe),waffe_waehlen(nichts_zu_waehlen),sturmhaube_auf(keine_sturmhaube),sturmhaube_ab(nicht_auf)
 Test: Aktion – nur Machbares: Menü L 8 Einträge
