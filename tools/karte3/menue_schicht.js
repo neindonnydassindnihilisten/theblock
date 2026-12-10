@@ -85,7 +85,7 @@
     // MH-M K3b: ebenso das Bausystem – aus der Seite, sonst frisch (nur die Belegung der Karte)
     const origBau = Sp.lade.bind(Sp);
     Sp.lade = S => { const r = origBau(S); const Bk = bauK(); if (r && r.ok && S && Bk) { const se = buch.seiten.filter(q => q.t === S.t && q.ort && S.ort && q.ort.x === S.ort.x && q.ort.y === S.ort.y).pop();
-      const z = se && se.bau && BAUGEGEN !== 'laden' ? Bk.zustand_schreibe(se.bau) : null; if ((!z || !z.ok) && window.__bauSchicht) Bk.zustand_schreibe(window.__bauSchicht.neu()); } return r; };
+      const z = se && se.bau && BAUGEGEN !== 'laden' ? Bk.zustand_schreibe(se.bau) : null; if ((!z || !z.ok) && window.__bauSchicht) Bk.zustand_schreibe(window.__bauSchicht.neu()); if (window.__bauSchicht) window.__bauSchicht.nachLaden(); } return r; };
   }
   // MH-M K1b Ende
   if (Sp && typeof Sp.speichere === 'function') {

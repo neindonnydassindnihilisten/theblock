@@ -85,7 +85,9 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
     log('BW1 Sprung ' + s1 + ' · hier ' + b1.hier + ' · Baustoff ' + b1.material + ' · Katalog ' + J(kat1.map(k => k.bauteil + k.stufe)) + ' · Auswahl ' + J(v1) + ' · Angebote ' + J(a1.filter(h => h.startsWith('bau_'))));
     ok('BW1', s1 && b1.hier === 'B1', 'Sprungpunkt fehlt oder nicht an B1: ' + s1 + ' ' + b1.hier);
     ok('BW1', b1.material >= SOLL.stellplatz1.mat, 'Sprungpunkt bringt keinen Baustoff auf den Hof: ' + b1.material);
-    ok('BW1', kat1.length >= 1 && J([...v1].sort()) === J(kat1.map(k => k.bauteil).sort()), 'Auswahl „Bau anfangen“ ≠ Katalog des Kerns: ' + J(v1));
+    ok('BW1', kat1.length >= 1 && J([...v1].sort()) === J(kat1.filter(k => k.mat <= b1.material).map(k => k.bauteil).sort()), 'Auswahl „Bau anfangen“ ≠ Katalog des Kerns mit genug Baustoff: ' + J(v1));
+    const v1leer = await ev(() => { const B = window.__aktionen().T.Bau, m = B.material; B.material = 0; const V = (window.__aktionen().varianten('bau_anfangen') || []).length; B.material = m; return V; });
+    ok('BW1', v1leer === 0, 'ohne Baustoff trotzdem Bauteile angeboten (Kern sagt kein_material): ' + v1leer);
     ok('BW1', a1.includes('bau_anfangen') && a1.includes('bau_katalog'), 'anfangen/Katalog nicht angeboten: ' + J(a1.filter(h => h.startsWith('bau_'))));
     await warte(800); const t1 = await tafel();
     log('BW1 Tafel ' + J(t1));
@@ -111,7 +113,8 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
     ok('BW2', !(g2c || []).some(k => k.id === 'B4' || k.id === 'B5'), 'Körper auf Plätzen, die die Karte schon trägt (B4/B5): ' + J(g2c));
     // Körper liegt auf dem Bauplatz (Mitte im Umriss, Boden = Höhe des Platzes aus den Daten)
     const K = (g2c || []).find(k => k.id === 'B1'), D1 = BP.bauplaetze.find(b => b.id === 'B1');
-    ok('BW2', K && Math.hypot(K.x - D1.x, K.z - D1.y) < 0.5 && Math.abs(K.y0 - D1.h) < 0.6, 'Körper nicht auf dem Bauplatz: ' + J(K) + ' Platz ' + J([D1.x, D1.y, D1.h]));
+    ok('BW2', K && K.ecken >= 36 && Math.hypot(K.x - D1.x, K.z - D1.y) < 0.5 && Math.abs(K.y0 - D1.h) < 0.05, 'Körper im Puffer nicht auf dem Bauplatz: ' + J(K) + ' Platz ' + J([D1.x, D1.y, D1.h]));
+    const KA = (g2a || []).find(k => k.id === 'B1'); ok('BW2', KA && KA.y0 < D1.h - 0.1 && KA.y1 <= D1.h + 0.05, 'Baugrube nicht eingesenkt: ' + J(KA));
     // ---------- BW3 Baumarkt ----------
     const s3 = await sprung(SPRUNG.markt); await schritte(4);
     const k3 = await ev(() => { const T = window.__aktionen().T, L = D.k3w.laeden.find(l => l.art === 'baumarkt'), G = T.G, t = T.W.uhr.t, tag = Math.floor(t / 86400);
@@ -122,7 +125,8 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
     ok('BW3', s3 && k3.d <= 8 && k3.offen, 'Vorbedingung: Sprung nicht am offenen Baumarkt: ' + J(k3));
     ok('BW3', k3.bar >= 20 * SOLL.mat_pf + SOLL.liefer_pf, 'Vorbedingung: Sprungpunkt bringt kein Geld mit: ' + k3.bar);
     ok('BW3', a3.includes('bau_bestellen'), 'liefern lassen nicht angeboten');
-    ok('BW3', v3.length >= 2 && v3.every(n => Number.isInteger(n) && n >= 1 && n <= k3.frei) && new Set(v3).size === v3.length && v3.includes(Math.min(20, k3.frei)), 'Auswahl Mengen nicht 1 … Platz auf dem Hof (mit 20): ' + J(v3) + ' frei ' + k3.frei);
+    const geht3 = Math.min(k3.frei, Math.floor((k3.bar - SOLL.liefer_pf) / SOLL.mat_pf));   // Soll: Platz auf dem Hof und Bargeld (Kern: hof_voll, kein_geld)
+    ok('BW3', v3.length >= 2 && v3.every(n => Number.isInteger(n) && n >= 1 && n <= geht3) && new Set(v3).size === v3.length && v3.includes(Math.min(20, geht3)) && v3.includes(geht3), 'Auswahl Mengen nicht 1 … was Hof und Bargeld zulassen (mit 20 und dem Höchsten): ' + J(v3) + ' geht ' + geht3);
     const b3 = await bau(); const r3 = await tue('bau_bestellen', 20); const b3b = await bau();
     const k3b = await ev(id => { const k = window.__aktionen().T.G.stand('kasse:' + id); return k ? k.s + k.w : 0; }, k3.id);
     log('BW3 bestellen 20 ' + J(r3) + ' · Kasse ' + k3.kasse + ' → ' + k3b + ' · Bar ' + b3.bar + ' → ' + b3b.bar + ' · Lieferungen ' + J(b3b.lieferungen));
@@ -144,18 +148,18 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
     // ---------- BW5 Zeit ----------
     await sprung(BETT); await schritte(3);
     const ziel5 = Math.max(L3 ? L3.t : 0, ...offen4.map(A => A.besuch_t)); const m0 = (await bau()).material; let vorher = null, n5 = 0;
-    for (let i = 0; i < 12; i++) { const b = await bau(); if (b.uhr > ziel5 + 60) break; if (L3 && b.uhr < L3.t && vorher === null && b.uhr + 8 * 3600 >= L3.t) vorher = b.material; const r = await tue('kh_schlafen'); n5++; if (!(r && r.ok)) { log('BW5 Schlafen abgelehnt ' + J(r)); break; } await schritte(2); }
+    for (let i = 0; i < 12; i++) { const b = await bau(); if (b.uhr > ziel5 + 60) break; if (L3 && b.uhr < L3.t) vorher = b.material; const r = await tue('kh_schlafen'); n5++; if (!(r && r.ok)) { log('BW5 Schlafen abgelehnt ' + J(r)); break; } await schritte(2); }
     const b5 = await bau(); const A5 = b5.amt.filter(A => offen4.some(o => o.nr === A.nr));
     log('BW5 ' + n5 + '× geschlafen · Uhr ' + b5.uhr + ' (Ziel ' + ziel5 + ') · Baustoff ' + m0 + ' → ' + b5.material + ' (kurz vor der Lieferung ' + vorher + ') · Lieferungen ' + J(b5.lieferungen) + ' · Amt ' + J(A5));
     ok('BW5', b5.uhr > ziel5, 'Uhr nicht über die Fristen: ' + b5.uhr + ' / ' + ziel5);
     ok('BW5', L3 && b5.material - m0 === 20 && !b5.lieferungen.some(l => l.t === L3.t), 'Lieferung liegt nicht auf dem Hof: ' + m0 + ' → ' + b5.material);
-    ok('BW5', vorher === null || vorher === m0, 'Lieferung vor der Zeit: ' + vorher + ' statt ' + m0);
+    ok('BW5', vorher === m0, 'Lieferung vor der Zeit (letzter Blick vor der Frist): ' + vorher + ' statt ' + m0);   // zweiter Prüfer K3b, Befund 12: der Blick vor der Frist ist Pflicht
     ok('BW5', A5.length >= 1 && A5.every(A => A.erledigt === 'abgewendet'), 'Besuch des Amts nicht abgewendet: ' + J(A5));
     // ---------- BW6 Speichern und Laden ----------
     const vor = await ev(() => window.__aktionen().T.Bau.zustand_lies());
     const r6 = await tue('kh_speichern');
     const seite = await ev(() => { const m = window.__menue(), b = m.buch(); const s = b.seiten[b.seiten.length - 1]; return s ? { nr: s.nr, bau: s.bau || null } : null; });
-    const kern = x => x && { plaetze: x.plaetze, material: x.material, lieferungen: x.lieferungen, amt: x.amt, schmier_bis: x.schmier_bis, z: x.z };
+    const kern = x => x && Object.fromEntries(Object.entries(x).filter(([k]) => k !== 'aus'));   // ganzer Zustand außer dem Ausgang der Ereignisse (zweiter Prüfer K3b, Befund 9)
     log('BW6 Speichern ' + J(r6 && { ok: r6.ok, grund: r6.grund }) + ' · Seite ' + J(seite && { nr: seite.nr, bau: kern(seite.bau) }));
     ok('BW6', r6 && r6.ok, 'Speichern am Bett abgelehnt: ' + J(r6));
     ok('BW6', vor.plaetze.B1.stufe === 1 && vor.material > 0 && vor.amt.length >= 1, 'Vorbedingung: nichts gebaut/kein Baustoff/kein Amt – BW6 hätte nichts gemessen: ' + J(kern(vor)));
@@ -171,10 +175,13 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
       ok('BW6', nach && J(kern(nach)) === J(kern(seite.bau)), 'Bau nach dem Laden anders: ' + J(kern(nach)));
       await warte(800); const g6 = await gez(); const p6 = await ev(() => window.__aktionen().T.Bau.plaetze());
       ok('BW6', g6 && J(istKoerper(g6)) === J(sollKoerper(p6)), 'Körper nach dem Laden ≠ Kern: ' + J(istKoerper(g6)));
-      // eine Seite ohne Bau (Stand vor K3b): nach dem Laden frisch – nur die Belegung der Karte, kein Baustoff, kein Amt
-      await ev(nr => { const k = 'theblock-menue-seiten', b = JSON.parse(localStorage.getItem(k)); const s = b.seiten.find(q => q.nr === nr); delete s.bau; localStorage.setItem(k, JSON.stringify(b)); }, seite.nr);
-      await ev(nr => { window.__menue().fuehre({ art: 'neu_laden', nr }); }, seite.nr);
-      await warte(2000); await bereit(); await schritte(4);
+      // eine Seite ohne Bau (Stand vor K3b), geladen OHNE Neuladen in der Welt, die gerade gebaut hat: danach frisch – nur die Belegung der Karte (zweiter Prüfer K3b, Befunde 7/8)
+      const hatte = await ev(() => window.__aktionen().T.Bau.plaetze().find(p => p.id === 'B1').stufe);
+      await ev(nr => { const k = 'theblock-menue-seiten', b = JSON.parse(localStorage.getItem(k)); const s = b.seiten.find(q => q.nr === nr); delete s.bau; localStorage.setItem(k, JSON.stringify(b)); const s2 = window.__menue().buch().seiten.find(q => q.nr === nr); delete s2.bau; }, seite.nr);   /* Buch im Speicher der Seite ebenso */
+      const lade6 = await ev(nr => { const m = window.__menue(); m.fuehre({ art: 'laden', nr }); return m.m.zustand; }, seite.nr);
+      await warte(1500); await schritte(4);
+      log('BW6 vor dem Laden ohne Neuladen B1 Stufe ' + hatte + ' · Menü ' + lade6);
+      ok('BW6', hatte === 1, 'Vorbedingung: die Welt trägt vor dem Laden keinen Bau – „frisch“ wäre nicht messbar');
       const frisch = await ev(() => { const a = window.__aktionen && window.__aktionen(); return a && a.T.Bau ? a.T.Bau.zustand_lies() : null; });
       log('BW6 Seite ohne Bau → ' + J(kern(frisch)));
       const belegt = id => { const b = BP.bauplaetze.find(q => q.id === id); return b.belegt ? [b.belegt.bauteil, b.belegt.stufe] : [null, 0]; };
