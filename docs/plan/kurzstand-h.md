@@ -1,4 +1,4 @@
-# Kurzstand Strang H (Stand 10.12.2026, Lauf H 28)
+# Kurzstand Strang H (Stand 10.12.2026, Lauf H 29)
 
 ## Was steht
 - Lauf 1 (00:48–02:22): **M0** (`kurzstand-m.md`); Lauf 2 (02:48–03:15): **F1 Auto-Bild** fertig (`bauzettel-autobild-mh.md`).
@@ -105,6 +105,12 @@
   - Probe `/tmp/ph28/probe-h.html` (nicht committet; Bau wie Lauf 27): `hp-probe-lauf28.txt` **HP1–HP6 ALLES GRÜN** (6 Eckteile geprüft: L106, L031 je `_el`); Gegenproben `hp-gegenprobe-spiegel-lauf28.txt` HP5 rot 18, `hp-gegenprobe-ecketausch-lauf28.txt` HP5 rot (L106, L031). Vorfassung ohne Eck-Prüfung `hp-probe-lauf28-vorfassung.txt` (LH52).
   - Nicht gemessen: „gezeichnet“ in HP6 oben ist der Zähler des letzten Bildes vor der Sicht oben (die Schicht zeichnet oben nichts, Zeile 270 – gelesen, nicht gemessen); Befunde 13 (Bezugshöhe am Hang), 21 (Bildpuffer-Pixel), 28 (oberste Zeile), EG 3,6 bleiben offen.
 
+- Lauf 29 (10.12., 11:50–12:4x): **Lager offen statt neuer Wände (Frage 10 beantwortet)** – gebaut und geprüft, noch nicht in der Hauptfassung (Auftrag 2026-12-10-1150-lager-offen, Bauzettel `bauzettel-haeuser-innen-mh.md` Abschnitt „Lager offen“, Wahlen WH114/WH115, Lehre LH53; Belege `art/karte3/h-innen/lager-offen/`).
+  - `innen_laden.js` Lager-Schritt: derselbe Kandidat wie WH66, aber **ohne Wand und Tür** – der entfernteste passende Raum wird offenes Lager (`lagerOffen`); alte Wand nur noch als Gegenprobe `lagerwand`. WH115: in diesen Läden kein Regal näher als 0,9 m an Innentüren (101608).
+  - Prüfung zuerst `k3-laeden-innen.cjs` Fassung 10/10d: **HL17** keine neue Wand im Laden-EG (Bezug: Erzeuger ohne Lager-Schritt), **HL18** Lager des Schritts offen und hinten (Mitte ≥ 0,7 × weitester Punkt der Verkaufsfläche). Ausgangswert HL17 rot an 24 Körpern; neu alle Läden HL1–HL18 grün (Zeit-Rot 101342 wie vorher); Gegenproben 22 von 22 rot; alle Körper alt gegen neu: **24 von 4 103 anders** (genau die Lagerwand-Läden), Raum-Prüfung dieser 24 unverändert, HZ1 grün; Probe `/tmp/ph29/probe-h.html` Ladetest ok. Mit der strengen „hinten“-Regel liegen 102 alte offene Lager (nicht vom Schritt) vorn – gezählt, nicht gewertet.
+  - Zweiter Prüfer 7 Befunde (`pruefer-lauf29.md`): HL18 geschärft (3, 4), Belege nachgezogen (7); offen: Bedingungen des offenen Pfads binden heute nirgends und der freie Streifen ist nicht gemessen (1); **Erzeuger-Flutung ohne Mindestdurchgang gegen rasterabhängige HL4 (2, LH36 – Engstellen in allen Läden möglich, eigenes Paket)**; HL17-Lücken (5); Fragen 28/29.
+  - Kein eigener Schalter: kommt mit dem nächsten Bau der Hauptfassung (Mittagsfassung 11.12.); erst dann in `erledigt_h` (10d(3)). 0 fal-Bilder, keine Namen.
+
 ## Lauf 21 – Übergabe (10.12., 05:0x; Sperre hält Lauf 22)
 - **Befund vor dem Bau:** Kampf gegen echte Läufer ging nur über Knöpfe (Menü L, Entwickler); Maus/Tasten nur im Testgelände von P gegen Papierpuppen. Polizisten sind keine Läufer (Streife = Wagen, Zugriff zu Fuß = gerechneter Abstand) – auf Polizei schießen geht nicht (offen, gehört zu N1).
 - **Gebaut:** `tools/karte3/kampf_welt_schicht.js` (Block `MH-H S` in `welt3.py`, Schalter **`MH_HS=1`**, `?kampfwelt=0` aus): Maus links auf der Bildfläche = Schuss (`schuss.js`, gehalten im Takt) bzw. Schlag (`nahkampf.js`), R = nachladen; Fadenkreuz, Mündungsblitz, Treffermarke, Klang. Sprungpunkt **„Test: Spielrunde – Waffe, Leute, Polizei“** am Markt mit Anleitung „So probierst du die Schleife“.
@@ -184,6 +190,8 @@
 - Reihenfolge für die nächsten H-Läufe (Vorschlag): 1. H2 ins Hauptspiel (Frage 13), 2. Löcher aufs gemalte Fenster (Frage 8, Befund Ladenfront), 3. Lager offen (Frage 10), 4. Ware von draußen sichtbar und [E]-Hinweis weg (Frage 15), 5. Ladentür an der Ecke (Frage 6), 6. mehr Waren (nach Liste), 7. Ladenschilder (fal ≤ 5), dann H3.
 
 ## Fragen an den Projektinhaber
+- **Frage 28 (Lauf 29, Lager offen):** Wie offen soll der Lagerbereich sein? Heute zählt „offen“ als ≥ 1,0 m ohne Wand, in Summe; in 107466 und 107508 ist es ein Raum hinter einem 1-m-Durchgang ohne Tür. Vorschlag: mindestens eine Öffnung von 1,6 m, sonst der nächste Raum.
+- **Frage 29 (Lauf 29):** Kleine Läden in Hafenhallen (WH72) bekommen ihr Lager weiter mit neuer Wand und Tür. Auch dort offen? Vorschlag: ja, wie Frage 10.
 - **Frage 25 (HF1 Probe, Lauf 27):** Neben der Ladentür: Glas (Seitenfeld, wie die Tabelle ab 0,40 m Rest) oder Wand/Pfeiler wie in der Probe? Vorschlag: Glas.
 - **Frage 26 (HF1 Probe, Lauf 27):** Ladentür um 0,6 m zurückgesetzt (Vorbild MZ1911, Satzung Fürstenberg) – schon in der nächsten Probe? Vorschlag: ja, braucht Laibung und Boden im Erzeuger.
 - **Frage 27 (HF1 Probe, Lauf 27):** Putz oder Klinker je Haus nach Nummer (Probe) oder je Gebiet/Bauart? Vorschlag: je Gebiet, Klinker im Hafen- und Kanalviertel.
@@ -225,6 +233,7 @@
 - **„Test: Fenster offen“** (H1b): 8 m vor derselben Fassade; durch die Fenster hinein, drinnen ans Fenster und hinaus.
 
 ## Nächstes Paket
+- **Nach Lauf 29 (12:4x):** Lager offen ist im Zweig (ohne Schalter, kommt mit der Mittagsfassung 11.12.). Liste des Projektinhabers nach der Mittagsfassung geht vor (10d(2)). Sonst: Befund 2 des Prüfers (Mindestdurchgang in der Erzeuger-Flutung, HL4 rasterunabhängig – Prüfung zuerst, alle Körper alt gegen neu), dann Ware von draußen sichtbar und [E]-Hinweis (Frage 15), Ladentür an der Ecke (Frage 6), mehr Waren, dann H3; HFP-Probe wartet auf Fragen 24–27.
 - **Nach Lauf 28 (11:2x):** HFP-Probe ist jetzt auch gegen Spiegeln, vertauschte Ecken, Sicht von oben und Neu-Erzeugen geprüft. Weiter wartet sie auf den Projektinhaber (Bilder `art/karte3/fassade/probe27/`, Fragen 24–27); ohne Okay nichts in die Spieldatei. Wenn der Projektinhaber nach dem Spielen der Mittagsfassung eine Liste schickt, geht die vor (10d(2)). Sonst nächster H-Lauf: offene Befunde ohne Design-Frage (13 Bezugshöhe am Hang messen, 28 oberste Zeile, EG 3,6 im Welttest – Probeladen mit EG 3,6 suchen), danach Reihenfolge unten (Lager offen Frage 10, Ware sichtbar Frage 15, …, dann H3).
 - **Nach Lauf 27 (10:3x):** Probe steht (6 Läden, `MH_HFP=1`). **Probe zum Projektinhaber** (Bilder `art/karte3/fassade/probe27/`, Fragen 24–27) – ohne Okay nichts in die Spieldatei (10d(4)). Nächster H-Lauf: 10:47 Ersatz für die Mittagsfassung, falls `mittag` in `auto-lauf-mh.json` dann nicht gesetzt ist (10c); sonst offene Prüfer-Befunde ohne Design-Frage (Gegenprobe spiegelverkehrt/Eckvariante, Fall Haus neu erzeugt und Sicht von oben im Welttest), danach Reihenfolge unten (Lager offen Frage 10, Ware sichtbar Frage 15, …, dann H3).
 - **Nach Lauf 26 (09:1x):** Teile und `teile.json` stehen, HF1a grün. Nächster H-Lauf (ab 10:00 nichts in die Spieldatei; Ersatz für die Mittagsfassung 10:47 nach 10c, falls `mittag` dann nicht gesetzt): **Probe an 4–6 Häusern** in eigener Datei (`MH_HF=1`, Teile statt alter Ladenbilder an L145, L360, L149, L062, einer Ecke; Wandstücke Bild 5 noch schneiden), Bildrunde aus Sicht der Figur vorher/nachher, zweiter Prüfer, dann zum Projektinhaber. Neue Bilder erst nach Frage 24.

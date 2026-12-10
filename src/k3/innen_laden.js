@@ -77,6 +77,25 @@
         .sort((p2, q2) => { const a2 = mitteR(p2), b2 = mitteR(q2); return Math.hypot(b2[0] - o.c[0], b2[1] - o.c[1]) - Math.hypot(a2[0] - o.c[0], a2[1] - o.c[1]); });
       const kand1 = kandF(true);   /* Lauf H 14 (Zeit): der zweite Durchgang wird erst gerechnet, wenn der erste nichts fand */
       if (lager0.length) { const er = probe(verkauf.concat(lager0), true, lager0, true); if (!er || er.size) return null; }   // es gibt schon ein erreichbares Lager (sonst sind die Räume Nebenräume ohne Weg, 107008)
+      /* MH-H Lager offen (Lauf H 29, WH114; Frage 10 beantwortet 10.12., 01:4x: „Läden ohne Lager bekommen hinten einen offenen Bereich, keine neuen Wände“ – WH66 gekippt):
+         derselbe Kandidat wie vorher (entferntester Raum, Regeln von kandF), aber ohne Wand und Tür: er wird Lager, wenn der Rest ohne ihn verbunden bleibt, er mit dem
+         Verkauf auf ≥ 1,0 m offen ist (gemeinsam: Stücke ohne Wand und Sturz) und die Flutung des Ladens ihn erreicht. Die alte Wand nur noch als Gegenprobe 'lagerwand'. */
+      if (mut !== 'lagerwand' && mut !== 'lagertuerzu' && mut !== 'ohnelagerflut' && mut !== 'ohnezone2') {   // die alten Gegenproben gehören zur Wand (WH66/WH69/WH71) und laufen mit ihr; offen braucht kein Laden den zweiten Durchgang (ohnezone2 offen: alles grün, Lauf H 29)
+        const kAll = kand1.concat(kandF(false).filter(r => !kand1.includes(r)));
+        if (mut === 'lagervorn') kAll.reverse();   // Gegenprobe HL18: nächster statt entferntester Raum
+        for (const C of kAll) {
+          const rest = verkauf.filter(r => r !== C), nb = new Map(rest.map(r => [r, new Set(gemeinsam(r, rest).map(g2 => g2.B))]));
+          const seen2 = new Set([r0]), L2 = [r0]; while (L2.length) { const r = L2.pop(); for (const q of nb.get(r) || []) if (!seen2.has(q)) { seen2.add(q); L2.push(q); } }
+          if (seen2.size !== rest.length) continue;
+          const G2 = gemeinsam(C, verkauf), laenge = g2 => Math.hypot(g2.b[0] - g2.a[0], g2.b[1] - g2.a[1]) * (g2.t1 - g2.t0);
+          if (G2.reduce((a2, g2) => a2 + laenge(g2), 0) < 1.0) continue;
+          if (flutPruef && !flutPruef(C)) continue;
+          // Zugang frei von Möbeln: quer durch die Mitte jedes offenen Stücks ab 0,6 m eine Strecke 1,0 m (wie die Lagertür; 101608: ein Regal an der offenen Kante sperrte Lager und Nachbarraum)
+          for (const g2 of G2) { if (laenge(g2) < 0.6) continue; const l = Math.hypot(g2.b[0] - g2.a[0], g2.b[1] - g2.a[1]), tm = (g2.t0 + g2.t1) / 2;
+            const mm = [g2.a[0] + (g2.b[0] - g2.a[0]) * tm, g2.a[1] + (g2.b[1] - g2.a[1]) * tm], dd = [(g2.b[0] - g2.a[0]) / l, (g2.b[1] - g2.a[1]) / l];
+            lagerWege.push([[mm[0] - dd[1] * 1.0, mm[1] + dd[0] * 1.0], [mm[0] + dd[1] * 1.0, mm[1] - dd[0] * 1.0]]); }
+          verkauf.splice(verkauf.indexOf(C), 1); C.lagerOffen = true; return C; }
+        return null; }
       const vorT = probe(verkauf, true, verkauf), vorO = probe(verkauf, false, verkauf);   // vor jeder Wand: mit Tür (fest) bzw. ohne (Sturz sperrt)
       let kand2 = null; const kandIt = function* () { yield* kand1; kand2 = mut === 'ohnezone2' ? [] : kandF(false).filter(r => !kand1.includes(r)); yield* kand2; };
       for (const C of kandIt()) {   /* erst alle aus dem ersten Durchgang (wie vorher), dann die neuen */
@@ -171,7 +190,7 @@
       }
       // MH-H HF: nur Gegenprobe 'hfumbenannt' (zweiter Prüfer Lauf H 25, Befund 6/8): Raum hinter dem Schaufenster nur in der Liste umbenennen – HF4 muss rot werden
       if (hfJetzt.length && mut === 'hfumbenannt') for (const r of lager0.slice()) if (hfJetzt.some(q => drin(r.poly, q[0], q[1]))) { lager0.splice(lager0.indexOf(r), 1); verkauf.push(r); }
-      // Lager mit neuer Wand (Lauf H 12, WH66; Frage 10 nach Vorschlag „neue Wand“): hat der Laden ab 40 m² keinen abgetrennten Raum, wird der von der Tür
+      // Lager (Lauf H 12, WH66; seit Lauf H 29 WH114 offen ohne Wand, Frage 10 beantwortet): hat der Laden ab 40 m² keinen abgetrennten Raum, wird der von der Tür
       // entfernteste Raum (4 m² bis 40 % der Fläche, ohne Treppe, ohne Außentür, ein Ende im Raumgraph) mit einer Wand und einer Tür (1,0 m) abgetrennt
       if (!geteilt && flE >= 40 && mut !== 'keinewand2' && (VA[art[W.id]] || 'theke') !== 'halle' && E.stuecke) {
         /* Lauf H 15 (WH71): dieselbe Weg-Probe wie die Flutung unten (gleiches Raster, gleicher Start, Rand und feste Teile, Möbel anderer Läden) – die Probe der
@@ -317,7 +336,11 @@
           for (let i = 0; i <= NU; i++) { let f = i < NU; for (let j = jt - fB; j <= jt + nT + nB - fB && f; j++) if (!okI(i, j) || (j >= jt && j <= jt + nT && fu[i * NV + j] < MASS.tresH + MASS.fensterRand)) f = false; if (f && a === null) a = i; if (!f && a !== null) { runs.push([a, i - 1]); a = null; } }
           for (const [ra, rb] of runs) if (rb - ra >= nMin + nD) kand.push({ jt, ra, rb, nah: (ra <= i0 && rb >= i0) ? 0 : Math.min(Math.abs(ra - i0), Math.abs(rb - i0)) }); }
         // schalter: längster Lauf zuerst; sonst die tiefste Lage, nah an der Türachse, breit
-        if (vorlage === 'theke') for (const k of kand) k.regal = rechteckOkI(k.ra, k.rb, k.jt + nT + nB, k.jt + nT + nB + nR) && fuOk(k.ra, k.rb, k.jt + nT + nB, k.jt + nT + nB + nR, MASS.regalH) ? 0 : 1;   // Waren an der Wand: Lage mit Platz für das Regal zuerst (WH42)
+        /* MH-H Lager offen (Lauf H 29, WH115): ein Regal steht nicht näher als 0,9 m (MASS.durch) an der Mitte einer Innentür oder eines offenen Durchgangs – sonst bleibt
+           davor ein Streifen von 0,6 m, durch den die Figur nicht kommt (101608: Regal 0,615 m vor zwei Innentüren, Lager und Nebenraum nicht erreicht, HL4) */
+        const regalTuerOk = (ia, ib, jt2) => { if (mut === 'regaltuer' || !lager.some(r => r.lagerOffen)) return true;   /* nur Läden mit offenem Lager (107018: sonst neue Lage des Tresens, HL4) */ const va = jt2 * S + T + B, Q = [Fd.w((iu0 + ia) * S, va), Fd.w((iu0 + ib) * S, va), Fd.w((iu0 + ib) * S, va + MASS.regalT), Fd.w((iu0 + ia) * S, va + MASS.regalT)];
+          return !eintrag.innentueren.concat(durchG).some(m => drin(Q, m[0], m[1]) || randAbst(Q, m[0], m[1]) < MASS.durch); };
+        if (vorlage === 'theke') for (const k of kand) k.regal = rechteckOkI(k.ra, k.rb, k.jt + nT + nB, k.jt + nT + nB + nR) && fuOk(k.ra, k.rb, k.jt + nT + nB, k.jt + nT + nB + nR, MASS.regalH) && regalTuerOk(k.ra, k.rb, k.jt) ? 0 : 1;   // Waren an der Wand: Lage mit Platz für das Regal zuerst (WH42)
         if (vorlage === 'schalter') kand.sort((p, q) => (q.rb - q.ra) - (p.rb - p.ra) || q.jt - p.jt); else kand.sort((p, q) => (p.regal || 0) - (q.regal || 0) || q.jt - p.jt || p.nah - q.nah || (q.rb - q.ra) - (p.rb - p.ra));
         // schmaler Laden (kein Lauf für Tresen + Durchgang): Tresen über die ganze Breite, der Verkäufer kommt durch das Lager (WH47)
         if (!kand.length && (!RF.quer || RF.flip)) return;
@@ -329,7 +352,7 @@
             if (!okI(Math.round(um / S) - iu0, RF.flip ? jt + nT + Math.round(0.6 / S) : jt - Math.round(0.6 / S))) continue;
             const M2 = [kasten(ua, ub, vt, vt + T, 'tresen', MASS.tresH, 'halb')];
             const kunde = RF.flip ? Fd.w(um, vt + T + 0.55) : Fd.w(um, vt - 0.55), verk = RF.flip ? Fd.w(um, vt - B / 2) : Fd.w(um, vt + T + B / 2);
-            if (vorlage === 'theke' && rechteckOkI(ra, rb, jt + nT + nB, jt + nT + nB + nR) && fuOk(ra, rb, jt + nT + nB, jt + nT + nB + nR, MASS.regalH)) M2.push(kasten((iu0 + ra) * S, (iu0 + rb) * S, vt + T + B, vt + T + B + MASS.regalT, 'regal', MASS.regalH, 'ganz'));
+            if (vorlage === 'theke' && rechteckOkI(ra, rb, jt + nT + nB, jt + nT + nB + nR) && fuOk(ra, rb, jt + nT + nB, jt + nT + nB + nR, MASS.regalH) && regalTuerOk(ra, rb, jt)) M2.push(kasten((iu0 + ra) * S, (iu0 + rb) * S, vt + T + B, vt + T + B + MASS.regalT, 'regal', MASS.regalH, 'ganz'));
             // Kunde und Verkäufer stehen frei (r 0,3 + 5 cm von Wänden, Geländern, Türstürzen) und zwischen ihnen liegt nur der Tresen (Lauf H 11, WH61)
             if (mut !== 'tresenzu' && (geschlossen(kunde[0], kunde[1]) < MASS.r + 0.05 || geschlossen(verk[0], verk[1]) < MASS.r + 0.05)) continue;
             if (mut !== 'tresenzu') { let quer2 = false; const dt2 = Math.min(0.1, 0.02 / (Math.hypot(verk[0] - kunde[0], verk[1] - kunde[1]) || 1)); for (let t2 = 0; t2 <= 1.0001; t2 += dt2) { const x = kunde[0] + (verk[0] - kunde[0]) * t2, q = kunde[1] + (verk[1] - kunde[1]) * t2; if (geschlossen(x, q) < 0.05 || zonen.concat(E.stiegeZ ? [E.stiegeZ] : []).some(Z => drin(Z, x, q) || randAbst(Z, x, q) < 0.05)) { quer2 = true; break; } }   /* auch nicht unter einer Treppe durch */ if (quer2) continue; }

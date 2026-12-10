@@ -1,10 +1,10 @@
 {
- "status": "läuft",
+ "status": "frei",
  "start": "2026-12-10 11:50",
- "herzschlag": "2026-12-10 12:22",
+ "herzschlag": "2026-12-10 12:38",
  "strang": "H",
  "auftrag": "2026-12-10-1150-lager-offen",
- "paket": "Lauf H 29: Lager offen – gebaut, geprüft, zweiter Prüfer; Schlussläufe",
- "notiz": "Lauf H 28 · Nächstes: Probe weiter beim Projektinhaber (Fragen 24–27); Liste nach der Mittagsfassung geht vor; sonst Befunde 13/28/EG 3,6, dann Lager offen (Frage 10).",
- "ende": ""
+ "paket": "Lauf H 29: Lager offen (Frage 10) – gebaut und geprüft (HL1–HL18 grün, Gegenproben 22/22, 24 Körper anders), kommt ohne Schalter mit der nächsten Hauptfassung",
+ "notiz": "Lauf H 29 · Nächstes: Liste nach der Mittagsfassung geht vor; sonst Prüfer-Befund 2 (Mindestdurchgang Flutung/HL4), Frage 15, Frage 6, mehr Waren, H3. Fragen 28/29 neu.",
+ "ende": "2026-12-10 12:38"
 }

@@ -7,4 +7,4 @@ const lade=f=>{const m=require(path.resolve(f)),K=m.InnenGen||(m.K3&&m.K3.InnenG
 const A=lade(process.argv[2]),B=lade(process.argv[3]);
 let nur=process.argv[4]==='laden'?S.haeuser.filter(h=>(h.laeden||[]).length||h.waende.some(W=>W.achsen.some(a=>a.r==='L'))):S.haeuser;
 let gl=0,an=[];for(const h of nur){let a,b;try{a=JSON.stringify(A.haus(h.nr))}catch(e){a='F'+e}try{b=JSON.stringify(B.haus(h.nr))}catch(e){b='F'+e}if(a===b)gl++;else an.push(h.nr);A.vergiss(h.nr);B.vergiss(h.nr);}
-console.log('gleich',gl,'von',nur.length,'anders',an.length,an.slice(0,20).join(','));
+console.log('gleich',gl,'von',nur.length,'anders',an.length,an.slice(0,20).join(','));if(process.argv.includes('--liste'))console.log('liste',an.join(','));

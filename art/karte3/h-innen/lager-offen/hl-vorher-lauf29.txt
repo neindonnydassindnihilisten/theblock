@@ -1,0 +1,37 @@
+HL0 Ladentüren der Karte 443, ohne Körper mit Raster 0; Läden an Körpern mit Raster 448 in 439 Körpern
+HL17 geprüfte Körper 439, HL18 geprüfte offene Lager 367
+HL1 grün
+HL2 grün
+HL3 grün
+HL4 grün
+HL5 grün
+HL6 grün
+HL7 grün
+HL8 grün
+HL9 grün
+HL10 grün
+HL11 grün
+HL12 grün
+HL13 grün
+HL14 grün
+HL15 grün
+HL16 grün
+HL17 ROT 24 Befunde an 24 Körpern
+   101014: neue Wand im EG 4.50 m (z. B. bei 1202.9,1672.3)
+   101015: neue Wand im EG 2.50 m (z. B. bei 1195.8,1669.4)
+   101608: neue Wand im EG 5.00 m (z. B. bei 332.0,1032.1)
+   102740: neue Wand im EG 5.00 m (z. B. bei 318.1,770.8)
+   105967: neue Wand im EG 5.00 m (z. B. bei 1936.8,1220.1)
+   106193: neue Wand im EG 1.50 m (z. B. bei 1938.0,1331.9)
+HL18 ROT 11 Befunde an 11 Körpern
+   103443: L465 offenes Lager 103443-G0-40 vorn (Mitte 3.1 m, Verkauf 24.9 m von der Tür)
+   103460: L313 offenes Lager 103460-G0-40 vorn (Mitte 9.7 m, Verkauf 18.5 m von der Tür)
+   103463: L315 offenes Lager 103463-G0-40 vorn (Mitte 9.7 m, Verkauf 18.6 m von der Tür)
+   103476: L314 offenes Lager 103476-G0-40 vorn (Mitte 9.6 m, Verkauf 18.7 m von der Tür)
+   105314: L321 offenes Lager 105314-G0-43 vorn (Mitte 9.6 m, Verkauf 19.5 m von der Tür)
+   105331: L320 offenes Lager 105331-G0-34 vorn (Mitte 9.7 m, Verkauf 15.9 m von der Tür)
+Zeit der Läden je Körper (Zusatz): Mittel 15.8 ms, höchstens 236 ms ROT (höchstens bei 101342; die fünf größten 101342 236, 103168 122, 100485 102, 102588 81, 107240 80)
+HL15 Ausnahmen (Körper dahinter ohne jeden anderen Weg, Frage 13): 2 – 101342: 1193.5,815.9 (L367) | 102292: 584.8,813.8 (L409)
+HL7 Ausnahmen (jeder Raum Außentür, mit Durchgang ohne anderen Weg; Frage 13, 10.12.): 1 – 102292: L409 (64 m², 4 Räume, 1 Durchgang ohne anderen Weg)
+NICHT GRÜN
+EXIT 1

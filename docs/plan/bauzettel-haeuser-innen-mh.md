@@ -302,3 +302,21 @@ Nicht geprüft (Prüfer): WH71 `flutPruef` an gemeinsamen Rändern (Raumzuordnun
 2. v = 0 ist der obere Bildrand: geprüft – Feldecke unten trägt v = 6, Türen liegen im Bild unten.
 3. Gespiegelte Felder vertauschen u: geprüft – 236 von 783 Feldern mit u (6, 0), HF8a dort grün.
 4. Platzhalter `rp_*` haben kein gemaltes Fenster: geprüft am Bild (einfarbige Fläche mit Rand) – ohne Tabelleneintrag.
+
+## Lager offen (Lauf H 29, 10.12.2026, 11:50–; Auftrag 2026-12-10-1150-lager-offen; Frage 10 beantwortet)
+**Was:** Der Lager-Schritt des Ladenmoduls (`src/k3/innen_laden.js`, `lagerWand`) zieht keine neue Wand und keine Tür mehr; der entfernteste passende Raum wird offenes Lager (WH114). Regal in diesen Läden ≥ 0,9 m von Innentüren (WH115). **Nicht:** Halle-Lager (WH72), Obergeschosse, Schicht, Bilder, Kisten/Darstellung des Lagers, Motor, Karte. 0 fal-Bilder, keine Namen.
+**Prüfung zuerst** (`test/k3-laeden-innen.cjs` Fassung 10): HL17 keine Wand im Laden-EG, die der Erzeuger ohne Lager-Schritt (`keinewand2`) nicht auch zieht; HL18 das vom Lager-Schritt gemachte offene Lager liegt hinten (Mitte weiter von der Ladentür als der Schwerpunkt der Verkaufsfläche), zählt seine Fälle (LH52). Gegenproben `lagerwand` → HL17, `lagervorn` → HL18.
+**Ausgangswert** (`art/karte3/h-innen/lager-offen/hl-vorher-lauf29.txt`, Erzeuger vor dem Lauf): HL17 rot an 24 Körpern; HL1–HL16 grün.
+**Abnahme:** alle Läden HL1–HL18 grün (Zeit wie vorher: höchstens bei 101342 schon rot, Lauf 19), alle Körper alt gegen neu (`k3-innen-gleich.cjs`), Gegenproben rot.
+
+## Quellen
+- `docs/plan/kurzstand-h.md`, Antworten 10.12., 01:4x, Frage 10 (Stand 10.12.2026, 11:2x): „Läden ohne Lager bekommen hinten einen **offenen Bereich, keine neuen Wände** (WH66 kippen – Prüfung zuerst)“.
+- `docs/plan/wahlen-h.md` WH66, WH69, WH71, WH72, WH108 (Stand 10.12.2026): bisherige Lagerwand und ihre Kandidaten.
+- `docs/plan/lehren-h.md` LH36, LH37, LH51, LH52 (Stand 10.12.2026): dieselbe Weg-Probe, alle Körper alt gegen neu, Herkunft jeder Eingabe, Teilprüfung zählt ihre Läufe.
+- `docs/plan/mechaniken-plan.md` Strang H (Stand 10.12.2026): Häuser begehbar, Läden „richtige Stores“.
+
+## Annahmen (vor dem Bau an den Daten geprüft, 10.12., 11:5x)
+1. HL7 verlangt kein abgetrenntes Lager, nur einen Raum mit rolle „lager“ – geprüft im Kopf und Code von `k3-laeden-innen.cjs` (HL7: ≥ 4 m², ohne Ladentür, erreichbar).
+2. Die neuen Wände stammen nur aus `lagerWand` – geprüft: HL17 mit Bezug `keinewand2` ist am alten Erzeuger an 24 Körpern rot und am neuen grün; andere Wände des EG gleich.
+3. Ein Lager hinter einer Tür ist unten offen, oben Sturz – geprüft am Ausgangswert: ohne Stürze galten 374 Lager als „offen“; HL18 zählt Wand und Sturz.
+4. „Hinten“ als Abstand zum Kundenplatz passt nicht (Kunde steht oft tief im Laden) – geprüft: 132 alte Lager „vorn“; jetzt Schwerpunkt der Verkaufsfläche, nur Lager des Schritts gewertet (11 alte offene Lager der Plattenbauten liegen vorn, gezählt).
