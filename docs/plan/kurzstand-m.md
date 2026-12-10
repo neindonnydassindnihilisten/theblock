@@ -1,44 +1,27 @@
-# Kurzstand Strang M (Stand 09.12.2026, 23:4x – K3a fertig: Bausystem als Kern; nächstes K3b)
+# Kurzstand Strang M (Stand 10.12.2026, 01:5x – K3 fertig: Bausystem in der Welt; nächstes K4)
 
 ## Stand
-- **K3a fertig** (Lauf M 09.12., 23:19–23:5x, Auftrag 2026-12-09-2319-k3, Bauzettel `bauzettel-bauen-mh.md`): Bausystem am Kesselhaus – Kern, Bauplätze, Handlungen, nur Node. **K3 geteilt:** K3a (fertig), **K3b in der Welt** (nächster Lauf).
-  - Bauplätze als Daten-Ergänzung: `tools/karte3/bauplaetze_daten.py` → `art/karte3/bauplaetze.json` (Rahmen am Tor aus den Körpern des Kesselhauses, keine Kartenänderung; 7 Plätze B1–B7, Prüfung P1–P5 grün, 3 Gegenproben rot, `bauplaetze-pruefung.txt`).
-  - Kern `src/k3/bauen.js` (`K3.Bauen3`, Kurzname `Bau`, Stufe `folgen`, fester Zufall `K3.wuerfel`): 8 Bauteile in 2–3 Stufen (21 Stufen), Katalog je Platz; Baustoff liefern lassen (24 h), selbst holen im Transporter (bis 40, abladen nur auf dem Grundstück), klauen am geschlossenen Baumarkt (Ereignis `verdaechtiges_verhalten`); anfangen/arbeiten (2 h je Handlung, Baugrube → Rohbau → fertig); Schwarzbau: Brief 30 %, Besuch nach 48 h, Strafe 500 DM oder Abriss der jüngsten Stufe; Schmieren 300 DM wirkt 30 Tage; `nutzen()` als Werte; Zustand mit Ausgang der Ereignisse.
-  - `aktionen.js` MH-M K3: 8 Handlungen `bau_*` mit `frage` an den Kern (Angebot = Kern); Lücke „bauen“ entfernt. `gesamt_c.js` MH-M K3: Bauen nach dem Growhaus als letztes System, nur mit `D.bau`.
-  - **Für K3b:** `welt3.py` muss `art/karte3/bauplaetze.json` als `D.bau` einbetten und `bauen.js` nach `growhaus` laden; Schicht hängt `T.Bau` an (wie `basis_schicht.js`/`growhaus_schicht.js`); Zustand `bau` in die Seite des Menüs; Zwischenstände und Stufen als Platzhalter-Körper auf den Bauplätzen (Kästen, keine Bilder ohne Stilprüfung); Menü L: Bauteil wählen, Menge Baustoff; Sprungpunkte „Test: Bauen – …“; Welttest zuerst.
-- **Befund für den Projektinhaber (LM42):** Nach jedem Zeitsprung meldet `lieferwagen.js` Hunderte Ereignisse in einer Spielminute; `fundament.js` verwirft alles über 200 – auch Ereignisse anderer Kerne (gemessen: amt_besuch, amt_brief, bau_lieferung; vermutlich auch basis_geschlafen). bauen.js umgeht es mit einem Ausgang; die Ursache ist nicht behoben (fremder Kern, kein Auftrag).
+- **K3b fertig, K3 damit fertig** (Lauf M 10.12., 00:19–01:5x, Auftrag 2026-12-10-0019-k3b, Bauzettel `bauzettel-bauen-mh.md` Abschnitt 8): Bausystem in der Spieldatei.
+  - Schicht `tools/karte3/bau_schicht.js` (nach dem Growhaus, vor der Menü-Schicht; Kern als letztes System `bauen`); `D.bau` aus `art/karte3/bauplaetze.json` (welt3.py MH-M K3b, keine Kartenänderung).
+  - Kästen auf den Bauplätzen (Haken `__bauZeichne` vor dem Wagen-Durchgang, eigener Puffer): Baugrube dunkel/eingesenkt, Rohbau grau mit Anteil der Höhe, fertig in Farbe des Bauteils; B4/B5 (Karte trägt Stufe 1) erst ab Stufe 2 (W-K3b-2). Keine Kollision, keine Bilder.
+  - Tafel rechts oben am Bauplatz und am Hof; Meldungen aus den Zählern des Kerns (nach Laden/Sprung neu angesetzt).
+  - Menü L: Bauteil aus dem Katalog (nur mit genug Baustoff), Mengen für Liefern/Abholen bis Hof-/Ladungsgrenze und Bargeld (W-K3b-3). Zustand `bau` in der Seite (W-K3b-4).
+  - **Fehler gefunden und behoben (LM45):** nach dem Schmieren war jeder Spielstand in einer frischen Welt unladbar („kaputt:stadt.geld“, Topf `person:amt` entsteht erst beim Schmieren) – `spielstand.js` MH-M K3b lässt ihn beim Laden entstehen bzw. fehlen.
+  - Sprungpunkte (Neu zum Testen): „Test: Bauen – Bauplatz (anfangen und arbeiten)“, „– Baustoff im Baumarkt“, „– Amt (Brief und Schmieren)“.
+- **Befund für den Projektinhaber (LM42, weiter offen):** nach Zeitsprüngen verwirft `fundament.js` Ereignisse (über 200 je Spielminute, `lieferwagen.js`); bauen.js umgeht es mit einem Ausgang.
+- Davor: K3a (Kern, Bauplätze, Handlungen; Node 11/11, Gegenproben 53/53), K2 (Growhaus), K1 (Kesselhaus) – Einzelheiten in der git-Fassung dieses Kurzstands vor K3b.
 
-## Gemessen (K3a)
-- Node `node --max-old-space-size=6000 test/k3-bauen.cjs` (BU1–BU11, rund 25 s, echte Welt aus D der Hauptfassung 8c4567670ae6): Ausgangswert ohne Kern **0 von 11** (`art/karte3/bauen-ausgangswert.txt`), jetzt **11 von 11** (`bauen-lauf.txt`). BU5 baut alle 21 Stufen über die Aktionsschicht.
-- Gegenproben `test/k3-bauen-mutationen.cjs`: erster Lauf **51 von 53** (2 zahnlos: Garage-Material nur in BU5 sichtbar, Angebot „arbeiten“ ohne Baustelle ungemessen), nachgeschärft, Nachlauf 2 von 2 → **53 von 53**, Vergleichslauf leer (`bauen-gegenproben.txt`, `-nachlauf.txt`). Aktionsschicht `k3-aktionen.cjs` A1–A8 grün mit K3; ihre 33 Gegenproben brachen im Vergleichslauf ohne Ergebnis ab (Last durch gleichzeitige Läufe) – nicht gemessen.
-- Zweiter Prüfer: 20 Befunde, eingearbeitet (Bauzettel Abschnitt 7); offen: Prüfsumme mit zwei Welten nicht eigens geprüft, Amt-Wahrscheinlichkeit nicht statistisch gemessen. Lehren LM42–LM44.
+## Gemessen (K3b)
+- Welttest `test/k3-bauen-welt.cjs` (BW0–BW7, ~8 min, `?menue=1`): Ausgangswert auf der Hauptfassung vor K3b **0 von 8** (`art/karte3/bauen-welt-ausgangswert.txt`); jetzt **8 von 8** (`bauen-welt.txt`); Gegenproben letztes, varianten, tafel, zeichnen, stufe, menge, seite, laden **8 von 8** rot (`bauen-welt-gegenproben.txt`; ein erster Durchgang mit drei Läufen gleichzeitig stürzte ab – nicht gewertet).
+- Node: `k3-bauen.cjs` 11/11; `k3-spielstand.cjs` SP1–SP6 grün nach der Änderung; deren Gegenproben brach die Zeitgrenze ab – **nicht gemessen**.
+- Zweiter Prüfer: 16 Befunde – eingearbeitet 1–5, 7–10, 12, 13 teilweise (Mengen, Auswahl gegen Baustoff/Geld); geprüft und offen siehe unten.
 - fal-Bilder K: 0 von 5.
 
-## Stand K2b
-- **K2b fertig, K2 damit fertig** (Lauf M 09.12., 22:17–23:1x, Auftrag 2026-12-09-2217-k2b, Bauzettel `bauzettel-growhaus-mh.md` Abschnitt 7): Growhaus in der Spieldatei.
-  - Schicht `tools/karte3/growhaus_schicht.js` (nach der Basis, vor der Menü-Schicht; Kern als letztes System `growhaus`): Tafel rechts oben am Lagerplatz (Töpfe dieses Platzes mit Sorte, %, feucht/trocken/reif; Samen, Wasser, Presse, Plattenspieler), aus bei Pause und Ladeblatt.
-  - Menü L (`aktionen_schicht.js` MH-M K2b): säen mit Sortenauswahl, Wasser 1/6/bis voll, Samen 1 oder 5 je Sorte. Zustand in der Seite (`gh`, `menue.js`/`menue_schicht.js` MH-M K2b); Seite ohne Growhaus lädt frisch.
-  - Sprungpunkte (Neu zum Testen): „Test: Growhaus – Säen und gießen“, „– Ernte, Schoki und Musik“, „– Einkauf im Baumarkt“.
-  - Hauptfassung sha1 **8c4567670ae6** (`LICHT=1 MH_M=1 MH_H=1`, ohne MH_H2) als AKTUELL_2026-12-09 im Projektordner.
-- **Offen aus dem zweiten Prüfer K2b** (gilt auch für K1b): Laden über die Probe A11 `#laden` beim Start lässt Basis und Growhaus frisch (Befund 11); Seite beim Laden über Zeit und Ort statt Nummer gesucht (Befund 12); Baumarkt-Sprung stellt die Uhr nicht (Befund 15). Töpfe und Pflanzen sind in 3D nicht zu sehen (W-K2b-5).
-
-## Gemessen (K2b)
-- Welttest `test/k3-growhaus-welt.cjs` (GW0–GW7, ~5 min, `?menue=1`): Ausgangswert auf 883985d24dec **0 von 8**; jetzt **8 von 8** (`art/karte3/growhaus-welt.txt`, Bild `growhaus-welt.jpg`); Gegenproben letztes, varianten, tafel, wasser, schritt, seite, laden **7 von 7** rot wie erwartet (`growhaus-welt-gegenproben.txt`). Ladetest ok (`growhaus-ladetest.txt`). Menü-Node 7/7. Basis-Welttest 9/9 auf 8c4567670ae6 (KB0 nachgezogen: nach der Basis darf nur das Growhaus kommen).
-- Zweiter Prüfer: 16 Befunde, 13 behoben (Bauzettel Abschnitt 7), 3 offen (oben). Lehre LM41.
-- fal-Bilder K: 0 von 5.
-
-## Stand K2a
-- **K2a fertig** (Lauf M 09.12., 20:18–21:2x, Auftrag 2026-12-09-2018-k2, Bauzettel `bauzettel-growhaus-mh.md`): Growhaus nach Weed Firm – Kern und Handlungen, nur Node. **K2 geteilt:** K2a Kern (fertig), **K2b in der Welt** (nächster Lauf).
-  - Kern `src/k3/growhaus.js` (`K3.Growhaus3`, Kurzname `Gh`, Stufe `folgen`, ohne Zufall): Töpfe an den 6 Lagerplätzen der Halle (Ort und Ebene aus `Ba.stelle('lager')`), je Platz 4, 2 leere Töpfe von Anfang an; Einkauf Topf/Presse (Baumarkt L001), Wasser (Getränke- und Lebensmittelläden, bis 12 Flaschen), Samen (Hehler, Geld nach auswärts), Plattenspieler (Elektro); säen, gießen (12 h feucht, nicht aufaddiert), wachsen nur feucht, 24 h trocken → verwelkt, Musik ×1,25 nur mit Tonträger, ernten in die Tasche von ware.js (Rest bleibt reif), Schoki pressen 2 → 3; Verkauf und Rauchen über ware.js/rausch.js; `auffaellig()` und Ereignis `growhaus_ernte` für M3; Zustand als JSON (mit Zählern, streng geprüft).
-  - `aktionen.js` MH-M K2: 10 Handlungen `gh_*` (5 am Lagerplatz über `kh_lager`, 5 an Läden/Hehler mit Radius `Gh.R.laden_m`); Lücke „growhaus“ entfernt. `gesamt_c.js` MH-M K2: Growhaus nach der Basis als letztes System (Modul `GH`). `test/k3-aktionen.cjs`: Zeilen K2 gelten über den Beleg `growhaus-lauf.txt` (wie K1).
-  - **Für K2b:** `basis_schicht.js` muss `T.Gh` anhängen (sonst stehen die `gh_*`-Handlungen in der Seite ohne Kern – wie Befund AW7 in `fehlersuche-0912.md` für K1); Zustand des Growhauses in die Seite des Menüs (wie `ba`, W-K2-11); Menü L: Sorte beim Säen, Menge beim Wasser; Sprungpunkte „Test: Growhaus – …“; Welttest zuerst.
-- Davor: **K1b fertig** (siehe unten).
-
-## Gemessen (K2a)
-- Node `node --max-old-space-size=6000 test/k3-growhaus.cjs` (GH1–GH10, rund 30 s, echte Welt aus D der Hauptfassung 883985d24dec): Ausgangswert ohne Kern **0 von 9** (`art/karte3/growhaus-ausgangswert.txt`), jetzt **10 von 10** (`growhaus-lauf.txt`). GH6 spielt eine Ernte von Samen bis Verkauf über die Aktionsschicht (Samen beim Hehler, Wasser, säen, 4× gießen, 47 h nicht reif, 48,2 h ernten +4, rauchen, Verkauf an einen Läufer am Bahnhof).
-- Gegenproben `test/k3-growhaus-mutationen.cjs`: erster Lauf 23 von 27 (4 zahnlos/gleichwertig, LM39), nach dem Nachschärfen siehe `art/karte3/growhaus-gegenproben.txt`.
-- Zweiter Prüfer: 11 Befunde, alle eingearbeitet (Aufmerksamkeit nur wachsende, unterwegs, Wahlen nachgetragen, Zustand streng und mit Zählern, Uhr rückwärts, Ernte ohne Seiteneffekt, GH8 Tasche voll, GH7 Sprünge über Reife/Welken mit Musik, GH10 Ränder, GH9 kaputte Stände). Offen: Spielstand mit Growhaus (K2b).
-- fal-Bilder K: 0 von 5.
+## Offen aus dem zweiten Prüfer K3b
+- Befund 11: Gegenprobe „letztes“ benennt nur um (Reihenfolge selbst nicht verfälscht).
+- Befund 13: Abholen im Transporter, Abladen, Klauen, Meldungen und die Tafel am Hof nicht im Welttest (Node BU2–BU4 decken den Kern).
+- Befunde 15/16: Laden über die Probe A11 (Stand ohne Seite) setzt den Bau frisch, das Geld beim Amt bleibt – Geld und Bau können auseinanderlaufen (wie Basis und Growhaus, Befund 11 K2b).
+- Befunde 7/8: Laden ohne Neuladen geht nur in einer frischen Welt (`spielstand.js` „nicht_frisch“); nach dem Spielen lehnt es ab, der Bau bleibt unberührt (BW6 misst es).
 
 ## Stand K1b
 - **K1b fertig** (Lauf M 09.12., 18:19–19:4x, Auftrag 2026-12-09-1819-k1b, Bauzettel `bauzettel-basis-mh.md` Abschnitte 7–10): Kesselhaus als Basis in der Spieldatei. **K1 damit fertig** (K1c nicht nötig).
@@ -84,6 +67,7 @@
 - Tests schreiben Ausgaben ins Projekt (`art/karte3/*probelauf*.json`, Bilder in `art/karte3/innen/`): vor dem Commit `git checkout -- art/karte3/` für alles, was nicht zum Paket gehört.
 
 ## Fragen an den Projektinhaber
+00000000000000. (K3b) Bausystem im Spiel so lassen? Baustellen und Stufen als einfarbige Kästen auf den Bauplätzen, Tafel rechts oben, alles über L (W-K3b-1…6, Bild `art/karte3/bau-schulter.jpg`). Sollen Bauteile als gezeichnete Bilder kommen (fal, bis 5 – welche zuerst: Carport, Garage, Schuppen?) und sollen gebaute Teile fest sein (Kollision)?
 0000000000000. (K3a) Bausystem so lassen? 7 Bauplätze am Kesselhaus, 8 Bauteile in 2–3 Stufen, Baustoff 10 DM je Einheit (liefern +25 DM nach einem Tag, selbst holen im Transporter, klauen nachts am Baumarkt), Arbeit 2 h je Handlung, Amt: Brief bei 30 % der fertigen Stufen, Strafe 500 DM oder Abriss, Schmieren 300 DM für 30 Tage (W-K3-1…11). Namen der Bauteile (Design). Soll man auch Baustellen in der Stadt bestehlen können (dafür bräuchte die Karte Baustellen als Ort)?
 000000000000. (K2b) Growhaus im Spiel so lassen? Tafel rechts oben am Lagerplatz statt sichtbarer Töpfe (W-K2b-4/5); sollen Töpfe und Pflanzen als Kästen oder gezeichnete Bilder (fal, bis 5) in die Halle? Eine Ernte dauert 48–96 Spielstunden (1,5–3 echte Stunden, Schlafen spult 8 h vor) – zu lang?
 00000000000. (K2a) Growhaus so lassen? Töpfe an den Lagerplätzen im Kesselhaus, Samen beim Hehler, Wasser in Flaschen aus dem Getränkeladen, 3 Sorten (48/72/96 Spielstunden, 4/6/9 Stück), Plattenspieler mit Tonträger ×1,25, Schoki 2 → 3 Stück (W-K2-1…11). Soll man mit Kunden zusammen rauchen (Weed Firm)? Namen der Sorten (Design).
@@ -101,7 +85,8 @@
 3. **Beantwortet 09.12., 09:41: Ja** – Testzahlen an die Daten von D aus den Daten zählen (Vorschlag 6.6)?
 
 ## Sprungpunkte
-- K3a: keine (nur Node); K3b bringt „Test: Bauen – …“.
+- K3b: „Test: Bauen – Bauplatz (anfangen und arbeiten)“, „Test: Bauen – Baustoff im Baumarkt“, „Test: Bauen – Amt (Brief und Schmieren)“ (Neu zum Testen).
+- K3a: keine (nur Node).
 - K1b: „Test: Kesselhaus – Bett (Schlafen, Speichern)“, „Test: Kesselhaus – Kleiderschrank“, „Test: Kesselhaus – Lager (Waffe und Ware)“, „Test: Kesselhaus – Neues Spiel (Anfang)“ (Neu zum Testen); „Neues Spiel“ im Hauptmenü.
 - U3c: „Test: Fortschritt – Seite im Pausenmenü“ (Neu zum Testen).
 - U3b: „Test: Beutel – Waffen und Ausrüstung“, „Test: Telefon – klingelnde Zelle“ (Neu zum Testen).
@@ -129,7 +114,7 @@
 - Hauptfassung sha1 0593f6da03b0 im Projekt als AKTUELL_2026-12-09 (M1-Stand umbenannt in `2026-12-09-0757_hauptspiel-raster-stadt-m1.html`), README nachgezogen.
 
 ## Nächstes Paket
-- **K3** (mechaniken-plan.md Abschnitt 4, Zeile K3), dann K4, M2, M17, M18 …
+- **K4** (mechaniken-plan.md Abschnitt 4, Zeile K4), dann M2, M17, M18 …
 
 - Hinweis von H (09.12., 13:39, `befund-dinge-tueren.md`): Dinge (Tonne, Container, Automat) sind einfarbige Kästen – Darstellung gehört zu Strang M (U oder M10); als Reserve notiert.
 - Bau in einen eigenen, leeren Ordner – der Bau leert ihn (LM20). Bau der Hauptfassung (rund 75 s): `env LICHT=1 MH_M=1 MH_H=1 SPIEL=1 SPIEL_KIT=1 SPIEL_BILDER=stadt SPIEL_RASTER=stadt SPIEL_BODEN=stadt GAMEDESIGN=1 AUSBAU_A=1 AUSBAU_B=1 AUSBAU_C=1 AUSBAU_D=1 INNEN=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json <ordner> --aus <datei>`.

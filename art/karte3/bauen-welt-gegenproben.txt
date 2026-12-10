@@ -1,0 +1,11 @@
+=== Gegenproben Welttest Bausystem (test/k3-bauen-welt.cjs --gegenprobe=…) auf /tmp/bau3/neu.html (sha1 d8ed81e3b964), 10.12.2026, 01:0x–01:3x Berlin ===
+Erster Durchgang (drei gleichzeitig): letztes, varianten, stufe, zeichnen, menge brachen mit Absturz/Zeitüberschreitung ab (Speicher) – nicht gewertet, einzeln/zu zweit wiederholt:
+ERGEBNIS: 7 von 8 Prüfungen grün (Gegenprobe laden) GEGENPROBE laden: BW6 rot – wie erwartet  (Abbrüche: 0)
+ERGEBNIS: 7 von 8 Prüfungen grün (Gegenprobe letztes) GEGENPROBE letztes: BW0 rot – wie erwartet  (Abbrüche: 0)
+ERGEBNIS: 7 von 8 Prüfungen grün (Gegenprobe menge) GEGENPROBE menge: BW3 rot – wie erwartet  (Abbrüche: 0)
+ERGEBNIS: 7 von 8 Prüfungen grün (Gegenprobe seite) GEGENPROBE seite: BW6 rot – wie erwartet  (Abbrüche: 0)
+ERGEBNIS: 6 von 8 Prüfungen grün (Gegenprobe stufe) GEGENPROBE stufe: BW2 rot – wie erwartet  (Abbrüche: 0)
+ERGEBNIS: 7 von 8 Prüfungen grün (Gegenprobe tafel) GEGENPROBE tafel: BW1 rot – wie erwartet  (Abbrüche: 0)
+ERGEBNIS: 7 von 8 Prüfungen grün (Gegenprobe varianten) GEGENPROBE varianten: BW1 rot – wie erwartet  (Abbrüche: 0)
+ERGEBNIS: 6 von 8 Prüfungen grün (Gegenprobe zeichnen) GEGENPROBE zeichnen: BW2 rot – wie erwartet  (Abbrüche: 0)
+GEGENPROBEN: 8 von 8 rot wie erwartet, ohne Abbruch
