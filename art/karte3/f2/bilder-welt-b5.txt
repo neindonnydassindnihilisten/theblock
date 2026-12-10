@@ -2,4 +2,4 @@ B5 zuletzt: {"da":false,"bild":"hand_baseball"}
 B5 ok
 Seite ok
 rc 0
-Datei: Hauptfassung sha1 c1c4eda025b5 (LICHT=1 MH_M=1 MH_H=1 MH_H2=1)
+Datei: Hauptfassung sha1 c1c4eda025b5

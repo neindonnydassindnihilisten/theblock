@@ -2,7 +2,7 @@
 // Aufruf aus einem Arbeitsordner: node /home/claude/theblock/test/k3-lenkrad-welt.cjs <datei> [--gegenprobe]
 //  LW1 zu Fuß, Ich-Sicht, Baseballschläger: #spielHand sichtbar mit hand_baseball
 //  LW2 im Auto, Ich-Sicht, 5 Bilder: je Bild genau ein Lenkrad, und zwar das des Cockpits
-//      (gezählt: Abrufe B.get('lenkrad'|'lenkrad1') in K3.Cockpit.Ego.cockpit, + #spielHand sichtbar, + #armaturen sichtbar)
+//      (gezählt: Abrufe B.get('lenkrad'|'lenkrad1') in K3.Cockpit.Ego.cockpit, nur wenn #ego sichtbar ist, + #spielHand sichtbar, + #armaturen sichtbar)
 //  LW3 ausgestiegen, Ich-Sicht: Hand wieder sichtbar
 // --gegenprobe: Datei mit F2_GEGENPROBE=1 gebaut – LW2 muss rot sein (Rückgabewert 0, wenn rot)
 const { chromium } = require('playwright');
@@ -28,7 +28,11 @@ if (!datei) { console.log('Aufruf: node k3-lenkrad-welt.cjs <datei> [--gegenprob
     return p.evaluate(`({ da: ${sichtbar('spielHand')}, bild: (document.querySelector('#spielHand img') || {}).dataset ? document.querySelector('#spielHand img').dataset.bild : null, sicht: window.__kam && window.__kam.modus, auto: !!(window.__auto && window.__auto()), wo: window.__sp ? [Math.round(window.__sp.x), Math.round(window.__sp.z)] : null })`); };
 
   // LW1 zu Fuß mit Waffe
-  await p.evaluate(() => window.__sprung(1)); await p.waitForTimeout(800);
+  // Sprung über den Namen (zweiter Prüfer F2, Befund 2): der Sprungpunkt dieses Fixes, sonst „Test: Fahren – Gerade“ (dieselbe Stelle, derselbe Wagen)
+  const sp = await p.evaluate(() => { const n = ['Test: Fahren – Ich-Sicht (ein Lenkrad)', 'Test: Fahren – Gerade']; for (const x of n) { const i = D.orte.findIndex(o => o.n === x); if (i >= 0) { window.__sprung(i); return x; } } return null; });
+  info.push('Sprungpunkt: ' + sp + ' · Gegenprobe-Schalter in der Datei: ' + (await p.evaluate(() => !!D.f2Gegenprobe)));
+  if (!sp) { await br.close(); console.log('LW0 ROT  kein Sprungpunkt „Test: Fahren – Gerade“'); process.exit(1); }
+  await p.waitForTimeout(800);
   await p.evaluate(() => window.__sicht(2)); await p.waitForTimeout(500);
   await p.evaluate(() => { const N = window.__nahkampf(); N.K.nimm('baseball'); N.K.waehle('baseball'); }); await p.waitForTimeout(500);
   let z = await hand(); info.push('LW1 zu Fuß: ' + JSON.stringify(z));
@@ -42,9 +46,9 @@ if (!datei) { console.log('Aufruf: node k3-lenkrad-welt.cjs <datei> [--gegenprob
   const je = [];
   for (let i = 0; i < 5; i++) {
     const zh = await hand();
-    const r = await p.evaluate(`(() => { window.__lwZ = []; window.__bild(1/30); return { ck: window.__lwZ.slice(), arm: ${sichtbar('armaturen')} }; })()`);
-    const ck = r.ck.reduce((a, b) => a + b, 0), n = ck + (zh.da ? 1 : 0) + (r.arm ? 1 : 0);
-    je.push({ bild: i + 1, cockpitLenkrad: ck, cockpitAufrufe: r.ck.length, hand: zh.da ? zh.bild : null, armaturen: r.arm, summe: n, auto: zh.auto, sicht: zh.sicht, wo: zh.wo });
+    const r = await p.evaluate(`(() => { window.__lwZ = []; window.__bild(1/30); return { ck: window.__lwZ.slice(), arm: ${sichtbar('armaturen')}, ego: ${sichtbar('ego')} }; })()`);
+    const ck = r.ego ? r.ck.reduce((a, b) => a + b, 0) : 0, n = ck + (zh.da ? 1 : 0) + (r.arm ? 1 : 0);
+    je.push({ bild: i + 1, cockpitLenkrad: ck, egoSichtbar: r.ego, cockpitAufrufe: r.ck.length, hand: zh.da ? zh.bild : null, armaturen: r.arm, summe: n, auto: zh.auto, sicht: zh.sicht, wo: zh.wo });
   }
   info.push('LW2 im Auto je Bild: ' + JSON.stringify(je));
   for (const b of je) {

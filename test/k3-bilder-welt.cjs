@@ -109,6 +109,8 @@ if (!datei) { console.log('Aufruf: node k3-bilder-welt.cjs <datei> [--nur=B1,B2]
     z = await zustand(); ok('B5', !z.da, 'Sicht von oben: Hände sichtbar');
     const imAuto = await p.evaluate(() => { window.__sicht(2); return !!(window.__autoHer && window.__autoHer()); }); await p.waitForTimeout(1200);
     ok('B5', imAuto, 'Auto hierher hat nicht geklappt');
+    const lage = await p.evaluate(() => ({ sicht: window.__kam && window.__kam.modus, auto: !!(window.__auto && window.__auto()), ego: (() => { const e = document.getElementById('ego'); return !!e && getComputedStyle(e).display !== 'none'; })(), schicht: typeof window.__spielBilder().handBild === 'function' && window.__spielBilder().handBild() === null }));
+    ok('B5', lage.sicht === 2 && lage.auto && lage.ego && lage.schicht, 'im Auto: Lage nicht wie verlangt (Sicht 2, im Auto, Cockpit sichtbar, Hand-Schicht sagt „keine Hand“): ' + JSON.stringify(lage));   /* zweiter Prüfer F2, Befund 3 */
     z = await zustand(); if (imAuto) ok('B5', !z.da, 'im Auto, Ich-Sicht: Hand ' + z.bild + ' sichtbar – das Cockpit hat eigene Hände (F2, Auftrag 2026-12-10-0218-f2; vorher Soll hand_lenkrad = zweites Lenkrad)');
     info.push('B5 zuletzt: ' + JSON.stringify(z));
   }

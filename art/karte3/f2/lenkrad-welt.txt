@@ -1,5 +1,6 @@
+Sprungpunkt: Test: Fahren – Ich-Sicht (ein Lenkrad) · Gegenprobe-Schalter in der Datei: false
 LW1 zu Fuß: {"da":true,"bild":"hand_baseball","sicht":2,"auto":false,"wo":[1181,536]}
-LW2 im Auto je Bild: [{"bild":1,"cockpitLenkrad":1,"cockpitAufrufe":1,"hand":null,"armaturen":false,"summe":1,"auto":true,"sicht":2,"wo":[1181,532]},{"bild":2,"cockpitLenkrad":1,"cockpitAufrufe":1,"hand":null,"armaturen":false,"summe":1,"auto":true,"sicht":2,"wo":[1181,532]},{"bild":3,"cockpitLenkrad":1,"cockpitAufrufe":1,"hand":null,"armaturen":false,"summe":1,"auto":true,"sicht":2,"wo":[1181,532]},{"bild":4,"cockpitLenkrad":1,"cockpitAufrufe":1,"hand":null,"armaturen":false,"summe":1,"auto":true,"sicht":2,"wo":[1181,532]},{"bild":5,"cockpitLenkrad":1,"cockpitAufrufe":1,"hand":null,"armaturen":false,"summe":1,"auto":true,"sicht":2,"wo":[1181,532]}]
+LW2 im Auto je Bild: [{"bild":1,"cockpitLenkrad":1,"egoSichtbar":true,"cockpitAufrufe":1,"hand":null,"armaturen":false,"summe":1,"auto":true,"sicht":2,"wo":[1181,532]},{"bild":2,"cockpitLenkrad":1,"egoSichtbar":true,"cockpitAufrufe":1,"hand":null,"armaturen":false,"summe":1,"auto":true,"sicht":2,"wo":[1181,532]},{"bild":3,"cockpitLenkrad":1,"egoSichtbar":true,"cockpitAufrufe":1,"hand":null,"armaturen":false,"summe":1,"auto":true,"sicht":2,"wo":[1181,532]},{"bild":4,"cockpitLenkrad":1,"egoSichtbar":true,"cockpitAufrufe":1,"hand":null,"armaturen":false,"summe":1,"auto":true,"sicht":2,"wo":[1181,532]},{"bild":5,"cockpitLenkrad":1,"egoSichtbar":true,"cockpitAufrufe":1,"hand":null,"armaturen":false,"summe":1,"auto":true,"sicht":2,"wo":[1181,532]}]
 LW3 ausgestiegen: {"da":true,"bild":"hand_baseball","sicht":2,"auto":false,"wo":[1179,532]}
 LW1 ok
 LW2 ok
@@ -7,4 +8,4 @@ LW3 ok
 Seite ok
 ALLES GRÜN
 rc 0
-Datei: Hauptfassung sha1 c1c4eda025b5 (LICHT=1 MH_M=1 MH_H=1 MH_H2=1)
+Datei: Hauptfassung sha1 c1c4eda025b5 (LICHT=1 MH_M=1 MH_H=1 MH_H2=1 SPIEL=1 SPIEL_KIT=1 SPIEL_BILDER=stadt SPIEL_RASTER=stadt SPIEL_BODEN=stadt GAMEDESIGN=1 AUSBAU_A–D=1 INNEN=1 VERKEHR3)

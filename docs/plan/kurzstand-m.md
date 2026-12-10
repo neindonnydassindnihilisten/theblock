@@ -1,6 +1,15 @@
-# Kurzstand Strang M (Stand 10.12.2026, 01:5x – K3 fertig: Bausystem in der Welt; nächstes K4)
+# Kurzstand Strang M (Stand 10.12.2026, 03:2x – F2 fertig: Lenkrad doppelt behoben; nächstes M1b)
 
 ## Stand
+- **F2 fertig** (Lauf M 10.12., 02:18–03:2x, Auftrag 2026-12-10-0218-f2, Bauzettel `bauzettel-lenkrad-mh.md`): in der Ich-Sicht am Steuer nur noch das Lenkrad des Cockpits. `spiel_bilder.js` (MH-M F2) zeigt im Auto keine Hand; Gegenprobe-Schalter `F2_GEGENPROBE=1` (welt3.py). Sprungpunkt „Test: Fahren – Ich-Sicht (ein Lenkrad)“ (Neu zum Testen, Block MH-M F2 in welt3.py).
+  - Gemessen: `test/k3-lenkrad-welt.cjs` LW1–LW3 – Ausgangswert auf c989ee33f02e rot (2 Lenkräder je Bild), jetzt grün (1 je Bild), Gegenprobe a64d9ecf1c9f rot; `k3-bilder-welt.cjs` B5 grün (Soll umgestellt: im Auto keine Hand, mit Lage – LM49); Ladetest ok. Belege `art/karte3/f2/`.
+  - Zweiter Prüfer: Fix ohne Befund, 4 Befunde an Test/Belegen, alle behoben und neu gemessen (LM48, LM49).
+  - Quellen „fahren“ abgeglichen (nur `erfahrungen.md` Abschnitt 23 geändert; Nachtrag in `verkehr.md`).
+- **Hauptfassung** sha1 **c1c4eda025b5** (`LICHT=1 MH_M=1 MH_H=1 MH_H2=1`, Stand H bis Lauf H 19 mit H2) als AKTUELL_2026-12-10; H2-Stand umbenannt in `2026-12-10-0215_hauptspiel-raster-stadt-h2.html`; README und Nachtrag in `NEU_2026-12-09_zum-testen.md`.
+- **Bau nur nacheinander** (LM47): zwei `haeuser_probe.py` gleichzeitig → „image file is truncated“.
+- **Noch umzusetzen aus den Antworten 10.12., 01:49** (entscheidungen.md): Schlafen heilt; Start mit etwas Kleingeld (Summe nach Vorschlag); Baustoff klauen auch auf Baustellen in der Stadt (Daten-Ergänzung); Laternen gelbes Natriumlicht; Nebenstraßen-Namen erst beim Hineinzoomen; K3-Bauteile als Bilder (fal bis 5, Stilprüfung) und fest (Kollision). Reihenfolge laut Plan: zuerst M1b, dann M1c; die Antworten danach bzw. passend einbauen.
+
+## Stand K3b
 - **K3b fertig, K3 damit fertig** (Lauf M 10.12., 00:19–01:5x, Auftrag 2026-12-10-0019-k3b, Bauzettel `bauzettel-bauen-mh.md` Abschnitt 8): Bausystem in der Spieldatei.
   - Schicht `tools/karte3/bau_schicht.js` (nach dem Growhaus, vor der Menü-Schicht; Kern als letztes System `bauen`); `D.bau` aus `art/karte3/bauplaetze.json` (welt3.py MH-M K3b, keine Kartenänderung).
   - Kästen auf den Bauplätzen (Haken `__bauZeichne` vor dem Wagen-Durchgang, eigener Puffer): Baugrube dunkel/eingesenkt, Rohbau grau mit Anteil der Höhe, fertig in Farbe des Bauteils; B4/B5 (Karte trägt Stufe 1) erst ab Stufe 2 (W-K3b-2). Keine Kollision, keine Bilder.
@@ -85,6 +94,7 @@
 3. **Beantwortet 09.12., 09:41: Ja** – Testzahlen an die Daten von D aus den Daten zählen (Vorschlag 6.6)?
 
 ## Sprungpunkte
+- F2: „Test: Fahren – Ich-Sicht (ein Lenkrad)“ (Neu zum Testen).
 - K3b: „Test: Bauen – Bauplatz (anfangen und arbeiten)“, „Test: Bauen – Baustoff im Baumarkt“, „Test: Bauen – Amt (Brief und Schmieren)“ (Neu zum Testen).
 - K3a: keine (nur Node).
 - K1b: „Test: Kesselhaus – Bett (Schlafen, Speichern)“, „Test: Kesselhaus – Kleiderschrank“, „Test: Kesselhaus – Lager (Waffe und Ware)“, „Test: Kesselhaus – Neues Spiel (Anfang)“ (Neu zum Testen); „Neues Spiel“ im Hauptmenü.
@@ -97,6 +107,7 @@
 - M1c: „Test: Aktion – Kiosk / Geldautomat / Telefonzelle / Bushalt / Waffenhändler / Imbiss“.
 
 ## Abnahme
+- `TZ=Europe/Berlin python3 tools/abnahme.py 2026-12-10-0218-f2` (03:2x): Anforderungen 1–3 erfüllt. Rot: Quellen-Check aller Systeme (fremd: verkehr, karte …); Lesenachweis für re3-studie, gta2-studie, verbindungen, vorbilder (in diesem Lauf nicht gelesen, nur Register-Abgleich der Änderung – nicht nachgetragen, F16); Übergabe-Pfade AKTUELL_… (Projektordner).
 - `TZ=Europe/Berlin python3 tools/abnahme.py 2026-12-10-0019-k3b` (10.12., 01:4x): Anforderungen 1–3 erfüllt (K3a Anforderung 4 jetzt erfüllt). Rot nur fremd: Quellen-Check „verkehr“ (`erfahrungen.md`); Start des Auftrags H2b3 (Lauf H fertig, Stempel jetzt von M); Übergabe-Pfade AKTUELL_… (Projektordner). Quellen „bauen“ bestanden.
 - K3b: Hauptfassung sha1 **eb236aa2d41b** (`LICHT=1 MH_M=1 MH_H=1`, mit dem Stand von H bis Lauf H 18) als AKTUELL_2026-12-10 im Projektordner; K2b-Stand umbenannt in `2026-12-09-2310_hauptspiel-raster-stadt-k2b.html`; README und Nachtrag in `NEU_2026-12-09_zum-testen.md`. Ladetest ok, Welttest 8/8 auf eb236aa2d41b-Vorstufe 6ce67f1ff3f9 (danach nur der Blick des Sprungpunkts B1 gedreht – vorher stand die Kamera im Carport; Ladetest auf eb236aa2d41b ok).
 - `TZ=Europe/Berlin python3 tools/abnahme.py 2026-12-09-2319-k3` (10.12., 00:1x): Anforderungen 1–3 erfüllt, 4 (K3 als Ganzes) teilweise. Rot nur fremd: Quellen-Check „verkehr“ (`erfahrungen.md`); Übergabe-Pfade AKTUELL_… (Projektordner). Quellen „bauen“ abgeglichen (Leseliste ganz gelesen).
@@ -116,7 +127,7 @@
 - Hauptfassung sha1 0593f6da03b0 im Projekt als AKTUELL_2026-12-09 (M1-Stand umbenannt in `2026-12-09-0757_hauptspiel-raster-stadt-m1.html`), README nachgezogen.
 
 ## Nächstes Paket
-- **K4** (mechaniken-plan.md Abschnitt 4, Zeile K4), dann M2, M17, M18 …
+- **M1b** Aktionsmenü aufräumen (nur Machbares), dann **M1c** Dev-Menü (Wünsche 10.12., 01:52), dann die Antworten 01:49, dann **K4**, M2, M17, M18 …
 
 - Hinweis von H (09.12., 13:39, `befund-dinge-tueren.md`): Dinge (Tonne, Container, Automat) sind einfarbige Kästen – Darstellung gehört zu Strang M (U oder M10); als Reserve notiert.
 - Bau in einen eigenen, leeren Ordner – der Bau leert ihn (LM20). Bau der Hauptfassung (rund 75 s): `env LICHT=1 MH_M=1 MH_H=1 SPIEL=1 SPIEL_KIT=1 SPIEL_BILDER=stadt SPIEL_RASTER=stadt SPIEL_BODEN=stadt GAMEDESIGN=1 AUSBAU_A=1 AUSBAU_B=1 AUSBAU_C=1 AUSBAU_D=1 INNEN=1 VERKEHR3=art/karte3/spurnetz.json python3 tools/karte3/haeuser_probe.py art/karte3/stadt-haeuser/haeuser.json <ordner> --aus <datei>`.

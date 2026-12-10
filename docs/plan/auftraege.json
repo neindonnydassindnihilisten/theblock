@@ -42661,22 +42661,85 @@
     {
      "nr": 1,
      "text": "Welttest F2: Ich-Sicht im Auto – #spielHand unsichtbar, Lenkrad genau einmal (Cockpit); zu Fuß mit Waffe in der Ich-Sicht Hand sichtbar; Ausgangswert auf der Hauptfassung vor dem Fix rot",
-     "status": "offen",
-     "pruefung": []
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/f2/lenkrad-ausgangswert.txt",
+       "enthaelt": [
+        "LW2 ROT  Bild 1: 2 Lenkräder",
+        "sha1 c989ee33f02e"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/f2/lenkrad-welt.txt",
+       "enthaelt": [
+        "ALLES GRÜN",
+        "Sprungpunkt: Test: Fahren – Ich-Sicht (ein Lenkrad)",
+        "sha1 c1c4eda025b5"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
      "text": "Gegenprobe: Datei mit altem Verhalten (Hand im Auto) macht den Welttest rot",
-     "status": "offen",
-     "pruefung": []
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/f2/lenkrad-gegenprobe.txt",
+       "enthaelt": [
+        "Gegenprobe (LW2 muss rot sein): ok, rot",
+        "Gegenprobe-Schalter in der Datei: true",
+        "sha1 a64d9ecf1c9f"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
      "text": "Hauptfassung neu (alle fertigen Pakete beider Stränge), Ladetest ok, Ablage AKTUELL",
-     "status": "offen",
-     "pruefung": []
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/f2/ladetest.txt",
+       "enthaelt": [
+        "LADETEST: ok",
+        "c1c4eda025b5"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/f2/bilder-welt-b5.txt",
+       "enthaelt": [
+        "B5 ok"
+       ]
+      }
+     ]
     }
-   ]
+   ],
+   "gelesen": {
+    "docs/plan/erfahrungen.md": {
+     "zitat": "In der Ego-Sicht am Steuer ein gezeichneter Innenraum mit Tacho, Drehzahl, Ganganzeige, Radio mit Sendername; beim Schalten nur die linke Hand am Lenkrad",
+     "regel": "Am Steuer zeichnet das Cockpit Lenkrad und Hände; die Hand-Schicht der Spielfassung zeigt im Auto nichts."
+    },
+    "docs/plan/verkehr.md": {
+     "zitat": "Erster Abgleich für das System „fahren“. Gelesen wurden die Quellen der Leseliste, jeweils ganz",
+     "regel": "Seit 03.12. nur erfahrungen.md (Tabelle Abschnitt 23) geändert; Nachtrag 10.12. dort geschrieben."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Motorzustand __auto(), __kam.modus, Cockpit-Bilder D.cockpit (lenkrad, lenkrad1), Handbilder D.spielBild hand_*; keine Kartendaten.",
+    "f2": "Annahmen im Bauzettel (4 Punkte, im Code geprüft, LW2 misst je Bild).",
+    "f3": "Ursache: zwei Schichten zeichnen am Steuer je ein Lenkrad (cockpit.js und spiel_bilder.js). Die Hand-Schicht kam am 03.12. dazu, als das Cockpit schon Hände hatte.",
+    "f4": "test/k3-lenkrad-welt.cjs vor dem Fix; Ausgangswert rot (2 je Bild).",
+    "f5": "Ich-Sicht am Steuer am Sprungpunkt „Test: Fahren – Ich-Sicht (ein Lenkrad)“; der Projektinhaber sieht es in der AKTUELL-Datei.",
+    "f6": "Eine Bedingung in spiel_bilder.js; cockpit.js, fahren.js, welt_motor.html unangetastet."
+   },
+   "pruefer": "Zweiter Prüfer (Subagent, 10.12., 03:0x): Fix richtig, keine weitere Stelle mit zweitem Lenkrad. Befunde: 1 Gegenprobe nicht belegt (andere Schalter, keine sha1) → neu gebaut mit denselben Schaltern + F2_GEGENPROBE=1 (a64d9ecf1c9f), D.f2Gegenprobe in der Ausgabe; 2 Test sprang über die Listenstelle → Sprung über den Namen; 3 B5 lockerer als vorher → B5 prüft jetzt Sicht 2, im Auto, Cockpit sichtbar, Hand-Schicht „keine Hand“; 4 LW2 zählte auch bei unsichtbarem #ego → zählt nur bei sichtbarem #ego. Alle neu gemessen."
   }
  ]
 }

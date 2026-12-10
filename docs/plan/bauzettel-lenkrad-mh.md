@@ -9,7 +9,7 @@ Auftrag 2026-12-10-0218-f2 (Lauf M 02:18), Okay „Ja, beide Stränge, 3 Tage“
 
 ## 2. Was gebaut wird
 - `spiel_bilder.js` (MH-M F2): im Auto zeigt die Schicht **keine Hand**; das Cockpit hat eigene Hände (Erfahrungen Abschnitt 3: „beim Schalten nur die linke Hand am Lenkrad“). `handBild()` gibt im Auto `null` zurück, `hand()` blendet `#spielHand` dann aus.
-- Die alte Prüfung `test/k3-bilder-welt.cjs` B5 verlangte im Auto `hand_lenkrad` – das ist genau der gemeldete Fehler. Ihr Soll wird nach der Meldung umgestellt (im Auto: keine Hand), **nicht gelockert**: dieselbe Stelle prüft jetzt das Gegenteil, ebenso streng.
+- Die alte Prüfung `test/k3-bilder-welt.cjs` B5 verlangte im Auto `hand_lenkrad` – das ist genau der gemeldete Fehler. Ihr Soll wird nach der Meldung umgestellt (im Auto: keine Hand). Der zweite Prüfer fand das neue Soll allein lockerer (besteht auch, wenn man nicht im Auto ist) – darum prüft B5 jetzt zusätzlich Sicht 2, im Auto, Cockpit sichtbar und „keine Hand“ aus der Schicht.
 
 ## 3. Was nicht gebaut wird
 Keine Änderung an `cockpit.js`, `fahren.js`, `welt_motor.html`; kein neues Bild; das Bild `hand_lenkrad` bleibt in den Daten (Entfernen nur nach Rückfrage, Regel 6) – es wird nur nicht mehr gezeigt.
@@ -42,3 +42,8 @@ Keine Änderung an `cockpit.js`, `fahren.js`, `welt_motor.html`; kein neues Bild
 2. Im Motor ist `CK === window.K3.Cockpit` (`welt_motor.html` Z. 544) – darum wirkt das Umwickeln von `K3.Cockpit.Ego.cockpit` im Test auf den echten Aufruf (`CK.Ego.cockpit(...)`, Z. 578) – geprüft im Code.
 3. `#armaturen` ist in Sicht 2 aus (Z. 579) – geprüft im Code; LW2 misst es.
 4. Nur `spiel_bilder.js` legt ein Lenkrad-Bild außerhalb des Cockpits (`grep lenkrad` über `tools/karte3/`, `src/k3/`: nur spiel_bilder.js, spiel_bilder_vorbereiten.py, cockpit.js, welt3.py) – geprüft.
+
+## 6. Ergebnis (10.12., 03:1x)
+- Ausgangswert (AKTUELL c989ee33f02e): LW2 rot, 2 Lenkräder je Bild. Jetzt (Hauptfassung c1c4eda025b5): LW1–LW3 grün, 1 Lenkrad je Bild. Gegenprobe (a64d9ecf1c9f, dieselben Schalter + F2_GEGENPROBE=1): LW2 rot. B5 grün. Ladetest ok. Belege `art/karte3/f2/`.
+- Zweiter Prüfer: Fix ohne Befund; 4 Befunde an Test und Belegen (Gegenprobe-Bau, Sprung über die Listenstelle, B5 lockerer, `#ego` unsichtbar zählte mit) – alle behoben und neu gemessen.
+- Sprungpunkt „Test: Fahren – Ich-Sicht (ein Lenkrad)“ (Neu zum Testen). Das Bild `hand_lenkrad` bleibt in den Daten, ungenutzt (Entfernen nur nach Rückfrage).

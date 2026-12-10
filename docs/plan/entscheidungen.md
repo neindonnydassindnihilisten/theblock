@@ -2046,3 +2046,7 @@ Offen waren `erfahrungen.md` 9, 14, 15, 16, 17, 18 (3, 6, 7, 8, 10, 11, 12 hatte
 - **Dev-Menü mit Abkürzungen (Waffen spawnen usw.)** → Paket M1c; **Fehler Lenkrad doppelt in der Ich-Sicht** → F2 (Befund im Plan). Beide Strang M, nach K3b, Reihenfolge F2, M1b, M1c.
 - Noch offen (nicht beantwortet): Zahlen W-K3-1…11, Namen der Bauteile, Sprüche der Ladebilder, Abgleich der Quellen gegen die Entscheidungsliste.
 - Eingetragen von einem M-Lauf, der wegen belegter Sperre nichts gebaut hat; der nächste M-Lauf setzt die Punkte um.
+
+## 10.12.2026, 03:1x – F2 Lenkrad doppelt behoben (Strang M, Auftrag 2026-12-10-0218-f2)
+- In der Ich-Sicht am Steuer zeigt die Hand-Schicht der Spielfassung (`spiel_bilder.js`) keine Hand mehr; Lenkrad und Hände kommen nur aus dem Cockpit (`cockpit.js`). Vorschlag aus dem Plan (Zeile F2) umgesetzt. Bild `hand_lenkrad` bleibt ungenutzt in den Daten (Entfernen nur nach Rückfrage).
+- Prüfung `test/k3-lenkrad-welt.cjs` (vorher 2 Lenkräder je Bild, jetzt 1; Gegenprobe rot); `k3-bilder-welt.cjs` B5 umgestellt (im Auto keine Hand, mit Lage). Hauptfassung c1c4eda025b5 als AKTUELL, Sprungpunkt „Test: Fahren – Ich-Sicht (ein Lenkrad)“.
