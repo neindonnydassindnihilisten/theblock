@@ -159,7 +159,7 @@ precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}out vec4 o;void
     function weg(A) { for (const B of A.hfB || []) { gl.deleteBuffer(B.buf.b); gl.deleteVertexArray(B.buf.vao); } A.hfB = null; }
     return { markiere, baue, zeichne, weg, stat: () => Object.assign({ bereit, probe: PROBE ? [...PROBE] : 'alle' }, ST),
       haus: nr => { const A = AKTIV.get(nr); return A ? { felder: (A.fo || []).filter(F => F.hfp).length, aus: (A.fo || []).filter(F => F.hfp && F.aus).length, alteRahmen: (A.stuecke || []).length, mess: A.hfMess || [], puffer: (A.hfB || []).map(B => { const a = new Float32Array(B.buf.n * 8); gl.bindBuffer(gl.ARRAY_BUFFER, B.buf.b); gl.getBufferSubData(gl.ARRAY_BUFFER, 0, a); return { key: B.key, v: Array.from(a) }; }),
-        loecher: (A.fo || []).filter(F => F.hfp).map(F => ({ art: F.o.art, c: F.o.c, b: F.o.b, y0: F.o.y0, y1: F.o.y1, n: F.w.n, d: F.w.d, aus: !!F.aus })) } : null; },
+        loecher: (A.fo || []).filter(F => F.hfp).map(F => ({ art: F.o.art, c: F.o.c, ac: F.o.ac, b: F.o.b, y0: F.o.y0, y1: F.o.y1, n: F.w.n, d: F.w.d, aus: !!F.aus })) } : null; },
       zonen: () => PL.fronten.filter(f => !PROBE || PROBE.has(f.laden)).map(f => ({ laden: f.laden, haus: f.haus, wand: f.wand, achsen: f.achsen.length, teile: f.teile.map(t => t.key) })) }; })();
   // ---------- MH-H HFP Ende ----------
   function baueGlas(A) { if (A.glasB) { gl.deleteBuffer(A.glasB.b); gl.deleteVertexArray(A.glasB.vao); A.glasB = null; } const V = [], c = [.5, .58, .62];

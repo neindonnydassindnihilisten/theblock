@@ -1,0 +1,4 @@
+HP1 ROT 6 Sprungpunkt fehlt: Test: Ladenfront L145 ; Sprungpunkt fehlt: Test: Ladenfront L360 ; Sprungpunkt fehlt: Test: Ladenfront L149 ; Sprungpunkt fehlt: Test: Ladenfront L062 ; Sprungpunkt fehlt: Test: Ladenfront L106 ; Sprungpunkt fehlt: Test: Ladenfront L031
+HP2 grün
+HP3 grün
+NICHT GRÜN (1)
