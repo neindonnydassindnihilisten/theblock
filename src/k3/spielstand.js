@@ -186,8 +186,8 @@
       if (mitZusatz) {
         const Z = stand.zusatz; if (!Z || typeof Z !== 'object' || Array.isArray(Z)) return this._nein('kaputt:zusatz');
         for (const k of Object.keys(Z)) if (!this.zusatz.has(k)) return this._nein('kaputt:zusatz.' + k);
-        for (const k of this.zusatz.keys()) if (!hat(Z, k)) return this._nein('fehlt:zusatz.' + k);
-        for (const [k, t] of this.zusatz) { let gut = false; try { gut = !!t.pruefe(Z[k]); } catch (e) { gut = false; } if (!gut) return this._nein('kaputt:zusatz.' + k); }
+        for (const [k, t] of this.zusatz) if (!hat(Z, k) && !(t.nachgereicht && !SP._nachgereicht_aus)) return this._nein('fehlt:zusatz.' + k);   // MH-M Ü1b: später angemeldete Teile dürfen fehlen (W-Ü1b-2)
+        for (const [k, t] of this.zusatz) { if (!hat(Z, k)) continue; let gut = false; try { gut = !!t.pruefe(Z[k]); } catch (e) { gut = false; } if (!gut) return this._nein('kaputt:zusatz.' + k); }
       } else if (hat(stand, 'zusatz')) return this._nein('kaputt:zusatz');
       if (stand.siegel !== siegel(stand)) return this._nein('kaputt:siegel');
       const T = this.T, auf0 = T.Wi ? new Map([...T.Wi.laeden.values()].map(L => [L.id, L.auf])) : new Map();
@@ -199,7 +199,7 @@
       // MH-M Ü1: zuletzt die angemeldeten Kerne (sie lesen Geld, Waffen, Ware der geladenen Welt); ohne zusatz (Fassung 4) bleiben sie frisch
       // zweiter Prüfer Ü1, Befund 10: lehnt ein Teil das Schreiben trotz bestandener Prüfung ab, steht es im Ergebnis (ok bleibt: die übrigen Teile sind geschrieben)
       const warn = [];
-      for (const [k, t] of this.zusatz) { if (mitZusatz) { const w = t.schreibe(JSON.parse(JSON.stringify(stand.zusatz[k]))); if (w && w.ok === false) warn.push(k); } else if (t.neu) t.neu(); }
+      for (const [k, t] of this.zusatz) { if (mitZusatz && hat(stand.zusatz, k)) { const w = t.schreibe(JSON.parse(JSON.stringify(stand.zusatz[k]))); if (w && w.ok === false) warn.push(k); } else if (t.neu) t.neu(); }
       if (warn.length) { this.z.geladen++; return { ok: true, warnung: warn }; }
       this.z.geladen++; return { ok: true };
     }
@@ -554,12 +554,15 @@
   }
   // MH-M Ü1: die Kerne mit Zustand an einer Welt T anmelden (Node: gesamt_c.js; Seite: menue_schicht.js) – eine Stelle für beide (F58)
   const KERNE_MIT_ZUSTAND = [['leben', 'L'], ['basis', 'Ba'], ['growhaus', 'Gh'], ['bauen', 'Bau']];
-  // noch ohne Teil (zweiter Prüfer Ü1, Befund 3; nächstes Paket): eigene Autos (autohaendler.js besitz), Getragenes und Abgelegtes (inventar.js)
+  // Soll-Liste der Kerne mit Spielerzustand ohne zustand_lies (zweiter Prüfer Ü1, Befund 3; LM55): eigene Autos (autohaendler.js besitz), Getragenes und Abgelegtes (inventar.js) – seit Ü1b angemeldet
   const OFFEN = [['autos', 'AH'], ['inventar', 'I']];
   function melde_kerne_an(Sp, T, neu = {}) {
     for (const [name, k] of KERNE_MIT_ZUSTAND) { const K = T && T[k]; if (K && typeof K.zustand_lies === 'function') Sp.anmelden_kern(name, K, neu[name] || null); }
     // Waffen und Munition (zweiter Prüfer Ü1, Befund 3): Besitz in Polizei II (inventar.waffen, eine Wahrheit), Munition in schuss.js
     if (T && T.Q && T.Q.inventar && T.Sw) Sp.anmelden('waffen', SP.teil_waffen(T.Q, T.Sw, T.K || null));
+    // MH-M Ü1b (Auftrag 2026-12-10-0818-ue1b): eigene Autos und Inventar; nachgereicht – ein Stand von Ü1 ohne sie lädt, sie bleiben frisch (W-Ü1b-2)
+    if (T && T.AH) Sp.anmelden('autos', Object.assign(SP.teil_autos(T.AH), { nachgereicht: true }));
+    if (T && T.I) Sp.anmelden('inventar', Object.assign(SP.teil_inventar(T.I, T.Im || null), { nachgereicht: true }));
     return Sp;
   }
   function teil_waffen(Q, Sw, K) {
@@ -571,6 +574,52 @@
       schreibe: d => { Q.inventar.waffen = d.waffen.slice(); for (const w of [...Sw.mun.keys()]) if (!d.waffen.includes(w)) Sw.mun.delete(w); for (const [w, M] of d.mun) Sw.mun.set(w, { mag: M.mag, vorrat: M.vorrat }); return { ok: true }; },
       neu: null };
   }
+  // MH-M Ü1b: eigene Autos (autohaendler.js). Gespeichert je Wagen: Kennung, Modell, Kaufpreis, Wrack ja/nein, Lage (über lage(): in der Seite der Wagen des Motors), Zustand, Tuning, Farbe, Maße.
+  // Laden legt jeden heilen Wagen wie beim Kauf in Autoklau (aufnehmen, gestellt: einsteigbar, auf der Spur) – dort, wo er stand; ein Wrack bleibt in der Garage (W-Ü1b-1).
+  function teil_autos(AH) {
+    const R = AH.R, modelle = new Set(AH.angebot.map(a => a.modell)), ARTEN = ['motor', 'bremsen', 'reifen', 'panzer', 'nitro'];
+    const r3 = v => Math.round(v * 1000) / 1000;
+    const gut_e = (e, n) => !!e && typeof e === 'object' && typeof e.id === 'string' && /^E[1-9][0-9]*$/.test(e.id) && +e.id.slice(1) <= n && modelle.has(e.modell) && typeof e.name === 'string'
+      && zahl(e.preis_dm) && e.preis_dm > 0 && typeof e.kaputt === 'boolean' && zahl(e.x) && zahl(e.y) && zahl(e.a) && zahl(e.zustand) && e.zustand <= 100 && ganz(e.farbe) && zahl(e.l) && e.l > 0 && zahl(e.b) && e.b > 0
+      && !!e.tuning && typeof e.tuning === 'object' && !Array.isArray(e.tuning) && Object.keys(e.tuning).every(k => ARTEN.includes(k) && ganz(e.tuning[k]) && e.tuning[k] <= R.stufen[k]);
+    return { quelle: AH,
+      lies: () => ({ n: AH.n, besitz: AH.besitz.map(e => { const w = e.w, l = AH.lage(w), q = l && zahl(l.x) && zahl(l.y) ? l : w;   /* ein Wrack nach dem Laden hat in der Seite keinen Wagen des Motors: dann die Lage am Eintrag (Welttest WB2) */ return { id: e.id, modell: e.modell, name: e.name, preis_dm: e.preis_dm, kaputt: !!e.kaputt,
+        x: r3(q.x), y: r3(q.y), a: r3(q.a || 0), zustand: w.zustand ?? 100, tuning: Object.assign({}, w.tuning || {}), farbe: w.farbe, l: w.l, b: w.b }; }) }),
+      pruefe: d => !!d && ganz(d.n) && Array.isArray(d.besitz) && d.besitz.length <= R.max && d.besitz.length <= d.n && d.besitz.every(e => gut_e(e, d.n)) && new Set(d.besitz.map(e => e.id)).size === d.besitz.length,
+      schreibe: d => {
+        for (const e of AH.besitz) if (AH.AK.wagen.includes(e.w)) AH.AK.nimm(e.w);
+        AH.besitz = []; AH.n = d.n;
+        for (const x of d.besitz) {
+          const w = { id: x.id, x: x.x, y: x.y, a: x.a, v: 0, l: x.l, b: x.b, farbe: x.farbe, modell: x.modell, besitz: x.id, tuning: Object.assign({}, x.tuning), fahrwerte: null, zustand: x.zustand };
+          w.fahrwerte = AH.fahrwerte(w.tuning); if (x.kaputt) w.kaputt = true;
+          AH.besitz.push({ id: x.id, modell: x.modell, name: x.name, preis_dm: x.preis_dm, w, kaputt: x.kaputt });
+          if (!x.kaputt) { AH.AK.aufnehmen(w); AH.gestellt(w); }
+        }
+        return { ok: true };
+      }, neu: null };
+  }
+  // MH-M Ü1b: Inventar (inventar.js) – Getragenes (Dinge und Beute), Tasche, Sturmhaube auf, Ablagen (Verstecke von Polizei II, Wohnungen). Verdacht und Uhr des Kerns nicht (laufen neu an).
+  // Geprüft wie inventar.js selbst: nur bekannte Dinge, Plätze, Gewicht (ohne Waffen – die tragen ihren eigenen Teil), große Beute nur mit Tasche, höchstens zwei große Dinge ohne Tasche, Ablage bekannt und nicht übervoll.
+  function teil_inventar(I, Im) {
+    const DI = I.DI, R = I.R;
+    const ding = (x, lager) => !!x && typeof x === 'object' && (x.d === 'beute' ? (Object.keys(x).length === 4 && typeof x.art === 'string' && zahl(x.kg) && x.kg > 0 && ganz(x.wert_pf))
+      : (Object.keys(x).length === 1 && hat(DI, x.d) && (lager || x.d !== 'tasche')));
+    const ablage = id => typeof id === 'string' && (((I.Q && I.Q.D && I.Q.D.unterschlupfe) || []).some(u => u.id === id) || !!(Im && Im.wohnungen && Im.wohnungen.has(id)));
+    return { quelle: I,
+      lies: () => ({ getragen: JSON.parse(JSON.stringify(I.getragen)), tasche: !!I.tasche, auf: !!I.auf, lagerung: [...I.lagerung.entries()].filter(([, L]) => L.length).map(([id, L]) => [id, JSON.parse(JSON.stringify(L))]).sort(schl) }),
+      pruefe: d => {
+        if (!d || !Array.isArray(d.getragen) || typeof d.tasche !== 'boolean' || typeof d.auf !== 'boolean' || !Array.isArray(d.lagerung)) return false;
+        if (!d.getragen.every(x => ding(x, false))) return false;
+        if (!paare(d.lagerung, (id, L) => ablage(id) && Array.isArray(L) && L.length > 0 && L.length <= R.ablage_max && L.every(x => ding(x, true))) || new Set(d.lagerung.map(x => x[0])).size !== d.lagerung.length) return false;
+        // dieselben Regeln wie der Kern, auf einer Kopie (nichts geändert): Plätze, Gewicht, große Beute nur mit Tasche, Sturmhaube auf nur mit Sturmhaube, zwei Hände
+        const P = Object.create(I); P.getragen = d.getragen; P.tasche = d.tasche; P.auf = d.auf; P.lagerung = new Map();
+        const f = P.pruefe(); if (Object.values(f).some(v => v)) return false;
+        if (!d.tasche && P.gross() > R.haende) return false;
+        return true;
+      },
+      schreibe: d => { I.getragen = JSON.parse(JSON.stringify(d.getragen)); I.tasche = d.tasche; I.auf = d.auf; I.lagerung = new Map(d.lagerung.map(([id, L]) => [id, JSON.parse(JSON.stringify(L))])); I.verdacht_bis = -Infinity; return { ok: true }; },
+      neu: null };
+  }
   // Fortschritt (statistik.js): die Taten sind Zähler der Kerne; gespeichert wird der Grundstock (Summe je Tat), nach dem Laden wird die Basis neu gerechnet.
   // halter.basis ist die Basis, mit der die Seite den Fortschritt liest (menue_schicht.js statBasis).
   function teil_statistik(St, T, halter) {
@@ -578,6 +627,6 @@
     return { quelle: halter, lies: () => St.grundstock(T, halter.basis), pruefe: d => !!d && typeof d === 'object' && !Array.isArray(d) && Object.keys(d).every(k => ids.includes(k) && ganz(d[k])),
       schreibe: d => { halter.basis = St.basis_nach_laden(T, d); return { ok: true }; }, neu: () => { halter.basis = St.basis_nach_laden(T, null); } };
   }
-  const SP = { Spielstand, FASSUNG, TEILE, STADT, REGELN, siegel, melde_kerne_an, teil_statistik, teil_waffen, KERNE_MIT_ZUSTAND, OFFEN };
+  const SP = { Spielstand, FASSUNG, TEILE, STADT, REGELN, siegel, melde_kerne_an, teil_statistik, teil_waffen, teil_autos, teil_inventar, KERNE_MIT_ZUSTAND, OFFEN };
   if (typeof module !== 'undefined' && module.exports) module.exports = SP; else wurzel.K3 = Object.assign(wurzel.K3 || {}, { Spielstand3: SP });
 })(typeof window !== 'undefined' ? window : globalThis);

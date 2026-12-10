@@ -139,3 +139,8 @@
 - **W-Ü1-2** Alte Seiten (Fassung 4) laden weiter; Kesselhaus, Growhaus, Bauen und Fortschritt fangen dann frisch an (ihr Zustand aus der alten Seite wird nicht mehr gelesen).
 - **W-Ü1-3** Leben: gespeichert werden Lebenspunkte, satt bis, Krankenhaus; das Liegen nach einem Sturz (echte Sekunden) nicht.
 - **W-Ü1-4** Ein Stand mit einem Teil für einen Kern, den die Welt nicht hat, wird abgelehnt (statt den Teil still zu verwerfen).
+
+## Ü1b Eigene Autos und Inventar im Spielstand (10.12.2026, Lauf M 08:18) – entschieden nach Vorschlag, 09.–11.12., kippbar
+- **W-Ü1b-1** Eigene Wagen stehen nach dem Laden dort, wo sie beim Speichern standen (Lage, Richtung, Zustand, Tuning, Farbe); ein Wrack bleibt in der Garage des Händlers (reparieren und holen wie vorher). Nicht gespeichert: Fahrt, Tempo, Wagen in der Hand fremder Leute.
+- **W-Ü1b-2** Autos und Inventar sind „nachgereicht“: ein Stand der Fassung 5 ohne sie (gespeichert mit Ü1, nur Probe) lädt weiter, Autos und Inventar fangen dann leer an. Die übrigen Teile bleiben streng (fehlt → abgelehnt, W-Ü1-4).
+- **W-Ü1b-3** Inventar: gespeichert werden Getragenes (Dinge und Beute), Tasche, Sturmhaube auf, Ablagen in Verstecken und Wohnungen; der Verdacht-Takt läuft nach dem Laden neu an. Waffen und Munition tragen ihren eigenen Teil (Ü1).

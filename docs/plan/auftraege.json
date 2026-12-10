@@ -43736,6 +43736,45 @@
      "text": "Mit Schalter: alle Körper alt gegen neu, HL/HI/HZ nicht schlechter; Probe mit MH_HF=1 lädt (Ladetest)"
     }
    ]
+  },
+  {
+   "id": "2026-12-10-0818-ue1b",
+   "zeit": "2026-12-10 08:18",
+   "eingetragen": "2026-12-10 08:27",
+   "wortlaut": "Geplanter Lauf Strang M (strang-lauf.md 6b, 10d(5)): Paket Ü1b – Rest von Ü1 „Ein Speicherweg“ (mechaniken-plan.md Ü1; zweiter Prüfer Ü1, Befund 3): eigene Autos (autohaendler.js) und Getragenes/Abgelegtes (inventar.js) stehen noch in keinem Spielstand – anmelden mit lesen, prüfen, schreiben.",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "spielstand",
+   "deutung": "spielstand.js: teil_autos, teil_inventar, in melde_kerne_an; nachgereichte Teile dürfen in einem Stand von Ü1 fehlen (bleiben frisch, W-Ü1b-2). Menü-Schicht meldet sie in der Seite an. Keine Änderung an autohaendler.js/inventar.js, keine Karten- oder Bildänderung, kein fal. Hauptfassung baut die Mittagsfassung (10:17).",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Autos und Inventar stehen im Spielstand (SWB1; Gegenprobe autos_fehlt rot)"
+    },
+    {
+     "nr": 2,
+     "text": "Speichern → Laden gibt dieselben eigenen Wagen (Lage, Zustand, Tuning, Wrack, einsteigbar) und dasselbe Inventar (SWB2, SWB3; Gegenproben tuning, wagen, zaehler, lager rot)"
+    },
+    {
+     "nr": 3,
+     "text": "Kaputte Teile abgelehnt, nichts geändert (SWB4; Gegenprobe pruef rot); Stand von Ü1 ohne die Teile lädt (SWB5; Gegenprobe streng rot)"
+    },
+    {
+     "nr": 4,
+     "text": "In der Seite: Welttest auf der Probe grün, Gegenprobe seite rot; Ladetest"
+    }
+   ],
+   "vorab": {
+    "f1": "Daten: AH.besitz (Einträge mit Wagen w: x, y, a, zustand, tuning, farbe, l, b), AH.n (Kennungs-Zählung E1…), AK.wagen (stehende Wagen); I.getragen, I.tasche, I.auf, I.lagerung (Map Ablage → Liste). In der Seite liegt die echte Lage im Wagen des Motors (w.k) – gelesen über AH.lage().",
+    "f2": "Annahmen: Laden nur in frische Welt (besitz leer) – gemessen SWB2 (frische Welt 0 Wagen); aufnehmen()+gestellt() machen einen Wagen einsteigbar wie beim Kauf (autohaendler.js stelle()) – im Welttest am Wagen des Motors gemessen; Ablagen sind Verstecke (Q.D.unterschlupfe) oder Wohnungen (Im.wohnungen).",
+    "f3": "Ursache: Ü1 meldete nur Kerne mit zustand_lies an; Autos und Inventar haben keins (Befund 3 des zweiten Prüfers Ü1). Behoben an der einen Stelle melde_kerne_an (Node und Seite).",
+    "f4": "test/k3-speicherweg-b.cjs (Node, Ausgangswert 1 von 5) und test/k3-speicherweg-b-welt.cjs (Seite) vor dem Bau bzw. vor dem Einbau in die Seite; Gegenproben.",
+    "f5": "Kein Bild: Zustand nach Neuladen (Wagen steht wieder da, Zettel Autohändler zeigt ihn). Projektinhaber sieht es in der Mittagsfassung 12:00.",
+    "f6": "Kleinster Schritt: nur Speicherteile in spielstand.js plus eine Zeile in menue_schicht.js; autohaendler.js und inventar.js unverändert."
+   }
   }
  ]
 }

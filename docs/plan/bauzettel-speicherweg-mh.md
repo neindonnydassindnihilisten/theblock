@@ -35,3 +35,29 @@ Auftrag 2026-12-10-0719-ue1, Rahmen „Ja, beide Stränge, 3 Tage“ (09.12., 00
 - In der Seite ist der Spielstand `A.a11.sp` mit der Teile-Tabelle der Probe; Basis und Bauen hängen dort schon (`basis_schicht.js` Z. 16, `bau_schicht.js` Z. 15); Leben hängt als System an derselben Welt (`leben_probe.js` → `verknuepfe` → `W.melde_an('leben')`) – in der Welt nachgemessen (Kurzstand, `fehlende()` in der Seite).
 - `statistik.basis_nach_laden(T, null)` gibt eine gültige Basis (Test ST5 der Statistik deckt null und Kaputtes).
 - Leben nach dem Laden: `t_alt` der frischen Welt ist null, die Uhr springt vorwärts → satt_bis wird nicht verschoben (`leben.js` Z. 206 verschiebt nur beim Zurückstellen).
+
+## Ü1b – Eigene Autos und Inventar (Lauf M 10.12., 08:18, Auftrag 2026-12-10-0818-ue1b)
+Rest aus dem zweiten Prüfer Ü1 (Befund 3): `autohaendler.js` (besitz) und `inventar.js` (getragen, Ablagen) hatten keinen Teil im Spielstand – nach Laden waren eigene Wagen und Ausrüstung weg.
+
+### Was gebaut ist
+- `spielstand.js` (Block MH-M Ü1b): `teil_autos(AH)` und `teil_inventar(I, Im)`, angemeldet in `melde_kerne_an` (eine Stelle für Node und Seite), Feld `nachgereicht` (W-Ü1b-2). Autos: je Wagen Kennung, Modell, Kaufpreis, Wrack, Lage über `AH.lage()` (in der Seite der Wagen des Motors), Zustand, Tuning, Farbe, Maße, dazu `n`; Laden legt heile Wagen über `AK.aufnehmen` + `AH.gestellt` ab (wie beim Kauf, einsteigbar), Wracks bleiben in der Garage. Inventar: geprüft mit den Regeln des Kerns (`I.pruefe()` auf einer Kopie, zwei Hände, Ablage bekannt).
+- `menue_schicht.js` (MH-M Ü1b): übergibt `AH`, `I`, `Im` an `melde_kerne_an`; Gegenprobe `?ue1bGegenprobe=seite`.
+- Nicht geändert: `autohaendler.js`, `inventar.js`, Karte, Bilder (fal 0).
+
+### Prüfung (vor dem Kern geschrieben)
+- `test/k3-speicherweg-b.cjs` SWB1–SWB5: Ausgangswert **1 von 5** (SWB5 ohne Aussage grün), jetzt **5 von 5**; Gegenproben autos_fehlt, tuning, wagen, zaehler, lager, pruef, streng **7 von 7 rot** (`art/karte3/ue1/speicherweg-b-*.txt`).
+- `test/k3-speicherweg-b-welt.cjs` WB0–WB2 auf `dist/probe-m.html` mit Gegenprobe `seite` (Ergebnis im Kurzstand).
+- Was unbemerkt falsch sein kann: Wagen nach Laden nur in den Daten, nicht im Motor (WB2 misst `karren.includes(w.k)`); Kennung doppelt nach neuem Kauf (SWB2); Laden schreibt halb (SWB4 prüft „nichts geändert“).
+
+## Quellen
+- Überholung 10.12. Punkt 1 (`/mnt/project-files/2-stand-und-berichte/the-block-ueberholung-1012.md`, Stand 10.12.) – „jedes System mit Zustand meldet sich an“.
+- `mechaniken-plan.md` Zeile Ü1 (Stand 10.12.) – Prüfregel „Speichern → Laden gibt denselben Zustand inkl. … Besitz“.
+- `erfahrungen.md` Abschnitt 3 (Autos, „bis 12 Stück“, Garage) – Stand 13.11.
+- `bauzettel-autohaendler-ab.md` (29.11.) und `bauzettel-inventar-ab.md` (29.11.) – Felder der Kerne.
+- `verbindungen.md` Grundsatz 9 (13.11.) – nur Spieler- und Besitzzustand speichern.
+
+## Annahmen
+- Ein frisch gebauter Autohändler hat keinen Besitz – gemessen (SWB2: „frische Welt hat schon eigene Wagen“ grün).
+- `stelle()` macht einen Wagen über `AK.aufnehmen` + `gestellt` einsteigbar – gelesen (`autohaendler.js` Z. 64–69, `autohaendler_probe.js` Z. 18–27); im Welttest am Wagen des Motors gemessen.
+- Ablagen sind Verstecke (`Q.D.unterschlupfe`) oder Wohnungen (`inventar.js` `ablagen()`) – gelesen Z. 138–143.
+- Wracks sind nicht in `AK.wagen` (`autohaendler.js` `schritt()` nimmt sie heraus) – gelesen, in SWB2 als `in_ak:false` gemessen.

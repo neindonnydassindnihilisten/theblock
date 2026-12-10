@@ -1,0 +1,10 @@
+=== Welttest Speicherweg b (test/k3-speicherweg-b-welt.cjs) · probe-m.html · sha1 52b51f0458b4 · 2026-12-10T07:27:40.293Z · Gegenprobe seite ===
+WB0 angemeldet ["leben","basis","growhaus","bauen","waffen","statistik"], Autohändler true, Inventar true, Seitenfehler 0
+WB1 Seite {"nr":1,"zusatz":["leben","basis","growhaus","bauen","waffen","statistik"],"autos":null} · vorher {"n":2,"anz":2,"heil":1,"motor":2} [{"id":"E1","modell":"kiste","kaputt":false,"x":1852.3,"y":1092.4,"zustand":40,"tuning":{"motor":2,"nitro":1},"in_ak":true,"motor":true},{"id":"E2","modell":"rostlaube","kaputt":true,"x":-100000,"y":-100000,"zustand":0,"tuning":{},"in_ak":false,"motor":true}] · Inventar {"g":[{"d":"sturmhaube"},{"d":"brecheisen"}],"t":true,"a":true,"l":[["S1",[{"d":"seil"}]]]}
+WB2 nachher {"n":0,"anz":0,"heil":0,"motor":0} [] · Inventar {"g":[],"t":false,"a":false,"l":[]}
+  ✗ WB0 – nicht angemeldet: ["autos","inventar"]
+  ✗ WB1 – Ausgangslage falsch (zahnlos): [{"id":"E1","modell":"kiste","kaputt":false,"x":1852.3,"y":1092.4,"zustand":40,"tuning":{"motor":2,"nitro":1},"in_ak":true,"motor":true},{"id":"E2","modell":"rostlaube","kaputt":true,"x":-100000,"y":-100000,"zustand":0,"tuning":{},"in_ak":false,"motor":true}] · Stand ohne autos/inventar: {"nr":1,"zusatz":["leben","basis","growhaus","bauen","waffen","statistik"],"autos":null}
+  ✗ WB2 – eigene Wagen nach Laden ≠ vorher: [] Soll [{"id":"E1","modell":"kiste","kaputt":false,"x":1852.3,"y":1092.4,"zustand":40,"tuning":{"motor":2,"nitro":1},"in_ak":true,"motor":true},{"id":"E2","modell":"rostlaube","kaputt":true,"x":-100000,"y":-100000,"zustand":0,"tuning":{},"in_ak":false,"motor":true}] · Kennungs-Zählung 0 Soll 2 · Inventar {"g":[],"t":false,"a":false,"l":[]} Soll {"g":[{"d":"sturmhaube"},{"d":"brecheisen"}],"t":true,"a":true,"l":[["S1",[{"d":"seil"}]]]}
+ERGEBNIS: 0 von 3 Prüfungen grün (Gegenprobe seite)
+GEGENPROBE seite: WB2 rot – wie erwartet
+EXIT 0
