@@ -121,7 +121,7 @@
           if (ht) { const L0 = ht.loch, um = (L0.u0 + L0.u1) / 2, c = [r3(PA[0] + pd[0] * um), r3(PA[1] + pd[1] * um)];
             if (ht.art === 'schau') { O.push({ art: 'fenster', c, b: r3(L0.u1 - L0.u0), y0: r3(h.z + L0.y0), y1: r3(h.z + L0.y1), d: wa.d, n: wa.n, i: W.i, r: 'S', ac: a.c, hf: a.r });
               if (ht.laden) { const nI = wandRicht(P, W.i, c).n; (hfPunkte[ht.laden] = hfPunkte[ht.laden] || []).push(...[L0.u0 + 0.1, um, L0.u1 - 0.1].map(u => [PA[0] + pd[0] * u + nI[0] * 0.5, PA[1] + pd[1] * u + nI[1] * 0.5])); } }   // MH-H HF: hinter dem Schaufenster muss Verkauf sein (HF4)
-            else { const o = { art: 'tuer', c, b: r3(L0.u1 - L0.u0), y0: h.z, y1: r3(h.z + L0.y1), d: wa.d, n: wa.n, i: W.i, r: a.r, ac: a.c, hf: a.r, bAlt: a.r === 'L' ? Math.max(0.9, Math.min(a.b - 0.4, 2.0)) : Math.max(0.9, Math.min(a.tb > 0 ? a.tb : 1.2, a.b - 0.3)) };
+            else { const o = { art: 'tuer', c, b: mut === 'tuerzu' ? 0.5 : r3(L0.u1 - L0.u0), y0: h.z, y1: r3(h.z + L0.y1), d: wa.d, n: wa.n, i: W.i, r: a.r, ac: a.c, hf: a.r, bAlt: a.r === 'L' ? Math.max(0.9, Math.min(a.b - 0.4, 2.0)) : Math.max(0.9, Math.min(a.tb > 0 ? a.tb : 1.2, a.b - 0.3)) };
               if (a.r === 'L') { let bl = null, bd = a.b / 2 + 0.6; for (const l of h.laeden || []) { if (!l.tuer) continue; const dd = Math.hypot(l.tuer[0] - a.c[0], l.tuer[1] - a.c[1]); if (dd < bd) { bd = dd; bl = l.id; } } if (bl) o.laden = bl; }
               O.push(o); tueren.push(o); }
             if (a.r !== 'W') { if (je && Number.isInteger(je)) for (let j = 1; j <= je; j++) { const key = W.og[k * je + j - 1]; if (key && !/_wand$/.test(key) && mut !== 'fensterzu') { const y0 = Y[j];
@@ -184,7 +184,7 @@
           for (const meide of [true, false]) { if (fund) break; for (const lauf of [M.lauf, M.laufSchmal]) { const Wi = 2 * lauf + M.auge, D = M.vor + L + M.podest;   // erst ohne Ladentür im Treppenhaus, sonst wie vorher (WH56 Fassung 2)
             // Lage längs der Wand: die Haustür bleibt im Vorplatz; bevorzugt so, dass neben dem Treppenhaus links und rechts Platz für eine Wohnungstür ist
             // (Seite „gut“: Punkt 0,6 m hinter der Seitenwand am Vorplatz liegt 0,45 m im Haus) – sonst der kleinste Versatz
-            const dmax = Wi / 2 - t.b / 2 - 0.05; let bestW = -1;
+            const dmax = Wi / 2 - (t.bAlt || t.b) / 2 - 0.05; let bestW = -1;   /* MH-H HF (Lauf H 25): Lage des Treppenhauses wie ohne Plan (Haustür 1,3 statt ≤ 1,2 verschob 27 Treppenhäuser, HI7) */
             for (let j = 0; j <= 2 * Math.floor(dmax / 0.1); j++) { const du = (j % 2 ? -1 : 1) * Math.ceil(j / 2) * 0.1; if (Math.abs(du) > dmax + 1e-9) continue;
               const F = rahmen([t.c[0] + t.d[0] * du, t.c[1] + t.d[1] * du], t.d, t.n);
               if (!passt(F, -Wi / 2 - M.wand, Wi / 2 + M.wand, 0, D + M.wand)) continue;

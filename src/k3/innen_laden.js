@@ -169,9 +169,8 @@
         neuFach();
         verkauf.length = 0; verkauf.push(...teil); lager0.length = 0; if (lagT) lager0.push(lagT); eintrag.halle = true;
       }
-      // MH-H HF (Lauf H 25, HF4): ein abgetrennter Raum hinter einem Schaufenster der Ladenzone wird Verkauf (Nebenraum mit Schaufenster, Tür zum Laden bleibt) –
-      // vor der Lagerwand, damit ein Laden ohne anderes Lager eins mit neuer Wand bekommt (die Lagerwand nimmt keinen Raum hinter einem Schaufenster)
-      const hfZu = []; if (hfJetzt.length && mut !== 'hfohnelager') for (const r of lager0.slice()) if (hfJetzt.some(q => drin(r.poly, q[0], q[1]))) { lager0.splice(lager0.indexOf(r), 1); verkauf.push(r); hfZu.push(r); }
+      // MH-H HF: nur Gegenprobe 'hfumbenannt' (zweiter Prüfer Lauf H 25, Befund 6/8): Raum hinter dem Schaufenster nur in der Liste umbenennen – HF4 muss rot werden
+      if (hfJetzt.length && mut === 'hfumbenannt') for (const r of lager0.slice()) if (hfJetzt.some(q => drin(r.poly, q[0], q[1]))) { lager0.splice(lager0.indexOf(r), 1); verkauf.push(r); }
       // Lager mit neuer Wand (Lauf H 12, WH66; Frage 10 nach Vorschlag „neue Wand“): hat der Laden ab 40 m² keinen abgetrennten Raum, wird der von der Tür
       // entfernteste Raum (4 m² bis 40 % der Fläche, ohne Treppe, ohne Außentür, ein Ende im Raumgraph) mit einer Wand und einer Tür (1,0 m) abgetrennt
       if (!geteilt && flE >= 40 && mut !== 'keinewand2' && (VA[art[W.id]] || 'theke') !== 'halle' && E.stuecke) {
@@ -186,8 +185,6 @@
             for (const k2 of [i + 1 < fnx ? k + fnz : -1, i > 0 ? k - fnz : -1, j + 1 < fnz ? k + 1 : -1, j > 0 ? k - 1 : -1]) { if (k2 < 0 || vis[k2]) continue; vis[k2] = 1; if (ok(k2)) L.push(k2); } }
           return false; };
         const C = lagerWand(verkauf, r0, flE, o, hp, lager0, flutPruef); if (C) lager0.push(C); }
-      // MH-H HF: fand die Lagerwand kein anderes Lager, bleibt der Raum hinter dem Schaufenster Lager (HL7 vor HF4; Befund für die Probe, eintrag.hfLagerAmFenster)
-      if (hfZu.length) { if (!lager0.length && flE >= 40) { for (const r of hfZu) { verkauf.splice(verkauf.indexOf(r), 1); lager0.push(r); } eintrag.hfLagerAmFenster = hfZu.length; } else eintrag.hfVerkauf = hfZu.length; }
       // Grundraster der Flutung (0,2 m über der Einheit; Wände, Geländer, Möbel anderer Läden einmal je Laden gerechnet)
       const gs = flE > 400 ? 0.3 : MASS.flut, fx0 = x0 - 0.5, fz0 = z0 - 0.5, fnx = Math.ceil((Math.max(...xs) + 0.5 - fx0) / gs) + 1, fnz = Math.ceil((Math.max(...zs) + 0.5 - fz0) / gs) + 1;
       const basis = new Uint8Array(fnx * fnz), alleR = verkauf.concat(lager0), raumK = alleR.map(() => []);
