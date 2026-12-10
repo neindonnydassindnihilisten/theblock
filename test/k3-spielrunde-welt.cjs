@@ -7,7 +7,10 @@
 //   SR4 Leute reagieren (NPC I: Reaktionen > 0, davon Fliehen > 0); SR5 Fahndung > 0 (über Zeugen und Meldung, keine Abkürzung);
 //   SR6 Polizei kommt: eine Einheit in höchstens 60 m; SR7 Polizei handelt: Zugriff (Polizei II) oder schießt (Kampfreaktion);
 //   SR8 Abschütteln: weit weg und außer Sicht → Fahndung 0. Dauer je Glied in echten Sekunden (Spielzeit / Tempo der Uhr).
-// Gegenprobe: --gegenprobe ohneschicht (Seite mit ?kampfwelt=0) → SR3 rot; --gegenprobe mausfrei (?kampfwelt=gegenprobe, Klick schießt ohne gefangene Maus) → SR3d rot.
+//   SR3e (Lauf 23, Befund 12): in der Schulter-Sicht zählt die Kamera (Fadenkreuz), nicht der Körper – Körper quer, Kamera auf den Läufer → Treffer; Körper zum Läufer, Kamera weg (Läufer hinter dem Fadenkreuz) → kein Treffer;
+//   SR9b (Lauf 23, Befund 13 Rest): Beutel (Taste Tab), Stadtplan, Drinnen, im Auto, Flug-Kamera – je Fall Zustand an (gemessen), Maus links und R: kein Schuss, kein Nachladen; danach schießt Maus links wieder.
+// Gegenprobe: --gegenprobe ohneschicht (Seite mit ?kampfwelt=0) → SR3 rot; --gegenprobe mausfrei (?kampfwelt=gegenprobe, Klick schießt ohne gefangene Maus) → SR3d rot;
+//   --gegenprobe blickfigur (Kopie der Datei, Schicht nimmt den Körper statt der Kamera) → SR3e rot; --gegenprobe offenfrei (Kopie, Sperren der Menüs aus, frei() ohne Auto/Flug) → SR9b rot.
 // Aufruf aus einem Arbeitsordner: node /home/claude/theblock/test/k3-spielrunde-welt.cjs <datei> [--gegenprobe ohneschicht]
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
 const args = process.argv.slice(2), datei = args.find(a => a.endsWith('.html')), gi = args.indexOf('--gegenprobe'), GP = gi >= 0 ? args[gi + 1] : null;
@@ -15,7 +18,12 @@ const SOLL = { fahndung_s: 120, polizei_s: 240, polizei_m: 60, handelt_s: 240, a
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-dev-shm-usage'] }); const f = [], O = {};
   const p = await b.newPage({ viewport: { width: 1000, height: 640 } }); p.on('pageerror', e => f.push(e.message)); p.on('console', m => { if (m.type() === 'error') f.push('console: ' + m.text()) });
-  await p.goto('file://' + datei + (GP === 'ohneschicht' ? '?kampfwelt=0' : GP === 'mausfrei' ? '?kampfwelt=gegenprobe' : ''));
+  // Lauf 23: Gegenproben blickfigur/offenfrei verändern eine Kopie der Datei (genau eine Stelle, sonst Abbruch)
+  let lade = datei; const MUT = { blickfigur: [['w.spieler.blick = (kam.modus === 0 ? sp.blick : kam.gier) - Math.PI / 2', 'w.spieler.blick = sp.blick - Math.PI / 2']],
+    offenfrei: [['const frei = () => { if (imWagen() || kam.modus === 3 || offen()) return false;', 'const frei = () => { if (false) return false;']] };
+  if (MUT[GP]) { let t = fs.readFileSync(datei, 'utf8'); for (const [a, n] of MUT[GP]) { if (t.split(a).length !== 2) { console.log('GEGENPROBE: Stelle nicht genau einmal gefunden: ' + a); process.exit(2); } t = t.replace(a, n); }
+    lade = path.join(require('os').tmpdir(), 'sr-gp-' + GP + '.html'); fs.writeFileSync(lade, t); }
+  await p.goto('file://' + lade + (GP === 'ohneschicht' ? '?kampfwelt=0' : GP === 'mausfrei' ? '?kampfwelt=gegenprobe' : ''));
   try { await p.waitForFunction('window.__fertig||window.__fehler', null, { timeout: 200000 }) } catch (e) { f.push('lädt nicht in 200 s') }
   const fehler = await p.evaluate(() => window.__fehler || null); if (fehler) f.push('__fehler: ' + fehler);
   console.log('Datei:', datei, (fs.statSync(datei).size / 1e6).toFixed(2), 'MB', GP ? '· Gegenprobe ' + GP : '');
@@ -45,6 +53,20 @@ const SOLL = { fahndung_s: 120, polizei_s: 240, polizei_m: 60, handelt_s: 240, a
     else if (O.sr3.schuesse !== 1 || !(O.sr3.leben < O.sr3.l0)) f.push('SR3 Maus links schießt nicht auf den Läufer: ' + JSON.stringify(O.sr3));
     // weitere Schüsse im Takt (Maus gehalten): Schießerei
     for (let k = 0; k < 4; k++) { await p.evaluate(() => __schritt(1 / 30, 12)); await klick(); }
+    // SR3e (Lauf 23, zweiter Prüfer Befund 12): Kamera und Körper zeigen in verschiedene Richtungen
+    const sr3e = async (fall) => { await p.evaluate(() => __schritt(1 / 30, 15));
+      const v = await p.evaluate(fall => { const sc = window.__schuss(), m = sc.ziel_hin(8); if (!m) return { fehlt: 'kein Läufer' }; const g = kam.gier;
+        if (fall === 'quer') { sp.blick = g + Math.PI / 2; } else { sp.blick = g; kam.gier = g + Math.PI; }   // quer: Körper 90° weg, Kamera auf dem Läufer; hinten: Körper auf dem Läufer, Kamera 180° weg
+        __schritt(1 / 30, 1); window.__sr.e = { sc, m, z0: sc.S.z.schuesse, l0: sc.K.stand(m) ? sc.K.stand(m).leben : 100 };
+        return { gier: +kam.gier.toFixed(2), koerper: +sp.blick.toFixed(2), modus: kam.modus, gefangen: document.pointerLockElement === cv }; }, fall);
+      if (v.fehlt) return v; await klick();
+      return Object.assign(v, await p.evaluate(() => { const X = window.__sr.e, St = X.sc.K.stand(X.m); return { schuesse: X.sc.S.z.schuesse - X.z0, l0: X.l0, leben: St ? St.leben : null }; })); };
+    O.sr3e = { quer: await sr3e('quer'), hinten: await sr3e('hinten') };
+    console.log('SR3e Kamera ≠ Körper:', JSON.stringify(O.sr3e));
+    { const a = O.sr3e.quer, h = O.sr3e.hinten;
+      if (a.fehlt || a.modus !== 1 || a.schuesse !== 1 || !(a.leben < a.l0)) f.push('SR3e Körper quer, Fadenkreuz auf dem Läufer – kein Treffer: ' + JSON.stringify(a));
+      if (h.fehlt || h.modus !== 1 || h.schuesse !== 1 || h.leben !== h.l0) f.push('SR3e Läufer hinter dem Fadenkreuz getroffen (oder kein Schuss): ' + JSON.stringify(h)); }
+    await p.evaluate(() => { kam.gier = sp.blick; __schritt(1 / 30, 15); });
     // SR3c Nachladen mit R
     O.sr3c = await p.evaluate(() => { const S = window.__schuss().S, w = S.hand(), M = S.munition(w); return { mag: M.mag }; });
     await p.keyboard.down('KeyR'); await p.evaluate(() => __schritt(1 / 30, 2)); await p.keyboard.up('KeyR');
@@ -66,6 +88,32 @@ const SOLL = { fahndung_s: 120, polizei_s: 240, polizei_m: 60, handelt_s: 240, a
     }
     console.log('SR9 Sperrfälle:', JSON.stringify(O.sr9));
     if (O.sr9.fehlt || O.sr9.menue_schuesse !== 0 || O.sr9.menue_nachladen !== 0 || O.sr9.danach_schuesse !== 0 || O.sr9.gehalten) f.push('SR9 Kampf trotz offenem Menü oder Weiterfeuern: ' + JSON.stringify(O.sr9));
+    // SR9b (Lauf 23, zweiter Prüfer Befund 13 Rest): Beutel, Stadtplan, Drinnen, Auto, Flug einzeln – Zustand an (gemessen), Maus links und R tun nichts
+    const taste = async c => { await p.keyboard.down(c); await p.evaluate(() => __schritt(1 / 30, 2)); await p.keyboard.up(c); };
+    const FAELLE = {
+      beutel: { auf: async () => { await taste('Tab'); }, an: () => !!(window.__beutel && window.__beutel.offen()), zu: () => { window.__beutel && window.__beutel.zu(); } },
+      stadtplan: { auf: async () => { await p.evaluate(() => window.__spielUI().karteAuf()); }, an: () => !!window.__spielUI().karteOffen(), zu: () => { window.__spielUI().karteZu(); } },
+      drinnen: { auf: async () => { await p.evaluate(() => document.body.classList.add('sp-drinnen')); }, an: () => document.body.classList.contains('sp-drinnen'), zu: () => { document.body.classList.remove('sp-drinnen'); } },
+      auto: { auf: async () => { await p.evaluate(() => { window.__sr.vor = { x: sp.x, z: sp.z }; autoHer(); __schritt(1 / 30, 2); if (!imAuto) { taste.KeyF = true; __schritt(1 / 30, 2); taste.KeyF = false; __schritt(1 / 30, 2); } }); },
+        an: () => !!imAuto, zu: () => { if (imAuto) { imAuto.v = 0; taste.KeyF = true; __schritt(1 / 30, 2); taste.KeyF = false; } __schritt(1 / 30, 2); } },
+      flug: { auf: async () => { await p.evaluate(() => sicht(3)); }, an: () => kam.modus === 3, zu: () => { sicht(1); } } };
+    O.sr9b = {};
+    for (const [n, F] of Object.entries(FAELLE)) {
+      await p.evaluate(() => { const S = window.__schuss().S, M = S.munition(S.hand()); if (M && M.mag > 1) M.mag--; __schritt(1 / 30, 15); });   // Magazin nicht voll, damit R etwas tun könnte
+      await F.auf(); const an = await p.evaluate('(' + F.an.toString() + ')()');
+      const v = await p.evaluate(() => { const kw = window.__kampfWelt ? window.__kampfWelt() : null; return { s0: window.__schuss().S.z.schuesse, n0: kw ? kw.z.nachladen : 0, l0: window.__schuss().S.lade_w || null }; });
+      await klick(); await taste('KeyR');
+      const r = await p.evaluate(v => { const kw = window.__kampfWelt ? window.__kampfWelt() : null; return { schuesse: window.__schuss().S.z.schuesse - v.s0, nachladen: (kw ? kw.z.nachladen : 0) - v.n0 }; }, v);
+      await p.evaluate('(' + F.zu.toString() + ')()'); const aus = await p.evaluate('!(' + F.an.toString() + ')()');
+      O.sr9b[n] = Object.assign({ an, aus }, r);
+    }
+    // danach: Schulter-Sicht, Maus fangen, Maus links schießt wieder (die Sperren bleiben nicht hängen)
+    await p.evaluate(() => { sicht(1); __schritt(1 / 30, 15); }); const s9 = await p.evaluate(() => window.__schuss().S.z.schuesse);
+    if (!(await p.evaluate(() => document.pointerLockElement === cv))) await klick(); await p.evaluate(() => __schritt(1 / 30, 15)); await klick();
+    O.sr9b.danach = await p.evaluate(s9 => window.__schuss().S.z.schuesse - s9, s9);
+    console.log('SR9b Sperrfälle einzeln:', JSON.stringify(O.sr9b));
+    for (const n of Object.keys(FAELLE)) { const x = O.sr9b[n]; if (!x.an) f.push('SR9b ' + n + ': Zustand nicht an (nicht geprüft)'); else if (x.schuesse !== 0 || x.nachladen !== 0) f.push('SR9b ' + n + ': Kampf trotz Sperre ' + JSON.stringify(x)); if (!x.aus) f.push('SR9b ' + n + ': Zustand bleibt an'); }
+    if (O.sr9b.danach !== 1) f.push('SR9b danach schießt Maus links nicht mehr: ' + O.sr9b.danach);
     // SR4–SR7: Welt laufen lassen, Zeit messen (echte Sekunden = Spielsekunden / Tempo der Uhr).
     // Ablauf wie ein Spieler: Pistole wieder in die Hand, Welt in Schritten zu 1 echten Sekunde laufen lassen; ist eine Streife bei laufender Fahndung
     // bis 40 m heran, schießt die Figur mit der Maus noch einmal (vor den Augen der Polizei) – „kämpfen“ (10c)

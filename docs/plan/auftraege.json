@@ -43287,6 +43287,65 @@
      "regel": "Maus fangen und Hinweise sind Steuerung; Treffer, Munition, Nachladen weiter nur über schiesse() und lade()."
     }
    }
+  },
+  {
+   "id": "2026-12-10-0549-schleife3",
+   "zeit": "2026-12-10 05:49",
+   "eingetragen": "2026-12-10 05:5x",
+   "wortlaut": "Geplanter Lauf Strang H 23: Spielrunde schärfen vor der Mittagsfassung 10.12., 12:00 (strang-lauf.md 10c/10d; Kurzstand H „Nächstes Paket“ nach Lauf 22) – offene Befunde 12 und 13 des zweiten Prüfers aus Lauf 22.",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "kampfreaktion",
+   "deutung": "Welttest k3-spielrunde-welt.cjs um SR3e (Kamera ≠ Körper: Schuss geht dorthin, wo das Fadenkreuz zeigt; Ziel hinter der Figur wird nicht getroffen) und SR9b (Beutel, Stadtplan, Drinnen, Auto, Flug einzeln: kein Schuss) erweitern, zuerst mit Ausgangswert auf der Hauptfassung 8201f2a02025 und Gegenprobe; gefundene Fehler in der Schicht beheben; Hauptfassung nur neu, wenn sich die Schicht ändert.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "SR3e und SR9b im Welttest, Ausgangswert auf der Hauptfassung, Gegenprobe rot",
+     "status": "offen"
+    },
+    {
+     "nr": 2,
+     "text": "Gefundene Fehler behoben, Welttest grün, Ladetest (falls Neubau), Kurzstand, Abnahme",
+     "status": "offen"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "„Regeln und Zahlen ganz“ – Leben, Nahkampf, Schusswaffen, Waffenwerte in D-Mark, Reaktionen von Leuten und Polizei; Steuerung und Gefühl später mit dem Projektinhaber.",
+     "regel": "Lauf 23 prüft nur Steuerung der Schicht (Blick, Sperren); Regeln bleiben in den Kernen."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Seit 11.11. entschieden (gilt für das neue Spiel):** Polizei nur mit Zeugen oder wenn ein Polizist es selbst sieht",
+     "regel": "WH99: Anwohner nur, wo Leute in Hörweite waren, und erst nach der Zeit eines Zeugen – er überholt die Zeugen nicht mehr."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "GTA 2 simuliert nur dort, wo der Spieler hinsieht, aber nach festen Regeln, die sich überall gleich anfühlen.",
+     "regel": "Die Sperren der Schicht gelten wie die der Aktionsschicht (gleiche Bedingung), überall gleich."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "Die offenen Befunde 12 und 13 des zweiten Prüfers aus Lauf 22 sind Fehler und werden in diesem Lauf gemessen und behoben."
+    },
+    "docs/plan/bauzettel-nahkampf-ab.md": {
+     "zitat": "Wehrt sich:** bleibt stehen und schlägt zurück, sobald der Spieler heran ist – bis 1,5 m oder bis zur Entfernung des letzten Treffers",
+     "regel": "Im Welttest bleibt der Faust-Teil zuletzt (sonst stirbt die Figur und die Fahndung endet über leben.js)."
+    },
+    "docs/plan/bauzettel-schusswaffen-ab.md": {
+     "zitat": "Ziel** ist der nächste Läufer bis zur Reichweite, im Zielkegel (bis 10° neben der Blickrichtung) und ohne Wand dazwischen",
+     "regel": "SR3e: maßgebend ist die Blickrichtung der Kamera (Fadenkreuz); ein Läufer hinter der Figur liegt außerhalb des Kegels und darf nicht getroffen werden."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Hauptfassung sha1 8201f2a02025 (MH_HS=1), Kern schuss.js ziel(): Zielkegel R.kegel_grad um welt.spieler.blick; Schicht gleiche_ab setzt blick = (kam.modus===0 ? sp.blick : kam.gier) − π/2; Motor Z. 354: nur in Ego (modus 2) folgt sp.blick der Kamera, in Schulter (1) nur beim Gehen.",
+    "f2": "Annahmen: (1) Fadenkreuz ist Bildmitte = Richtung kam.gier (Motor Z. 424, r=[sin gier, …, −cos gier]); (2) Beutel öffnet mit Tab nur, wenn darfAuf() (beutel_schicht.js Z. 83); (3) Stadtplan über __spielUI().karteAuf(); (4) Drinnen = Klasse sp-drinnen (spiel.js Z. 178); (5) Auto über autoHer()/einAus(), imAuto gesetzt; (6) Flug = sicht(3). Je Fall im Test gemessen, ob der Zustand wirklich an ist (Feld an:true), sonst rot (LH40).",
+    "f3": "Befund 12 ist eine Lücke der Prüfung (Blick und Kamera im Test immer gleich), nicht unbedingt ein Fehler der Schicht; Befund 13 Rest ebenso. Gleicher Grund wie LH39/LH40: Prüfung konnte nicht rot werden.",
+    "f4": "Welttest k3-spielrunde-welt.cjs um SR3e/SR9b erweitert vor jeder Änderung an der Schicht; Ausgangswert auf der Hauptfassung 8201f2a02025; Gegenprobe ?kampfwelt=blickfigur (Schicht nimmt den Körper statt der Kamera) muss SR3e rot machen.",
+    "f5": "Bild aus Sicht der Figur: Schulter-Sicht, Figur steht seitlich, Fadenkreuz auf dem Läufer → Treffer; umgedreht → Schuss ins Leere. Projektinhaber sieht es in der Mittagsfassung 12:00 (Sprungpunkt „Test: Spielrunde – Waffe, Leute, Polizei“).",
+    "f6": "Kleinster Schritt: nur Test und, falls nötig, Schicht kampf_welt_schicht.js (hinter MH_HS=1). Nicht angefasst: welt_motor.html, fahren.js, Kerne, Karte, Bilder."
+   }
   }
  ]
 }
