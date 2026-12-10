@@ -44196,27 +44196,109 @@
    "anforderungen": [
     {
      "nr": 1,
-     "text": "Prüfung zuerst: Welttest misst an den Probeläden, dass jedes Zonenfeld ein neues Teil trägt und das gezeichnete Glas auf dem Loch liegt; Ausgangswert ohne MH_HFP rot",
-     "status": "offen",
-     "pruefung": []
+     "text": "Prüfung zuerst: Welttest HP1–HP3 (Loch des Erzeugers = gezeichnetes Glas, ganzes Feld der Achse); Ausgangswert Hauptfassung rot",
+     "status": "erfüllt",
+     "beleg": "art/karte3/fassade/hp-vorher-lauf27.txt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/fassade/hp-vorher-lauf27.txt",
+       "enthaelt": [
+        "HP1 ROT 6"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
-     "text": "Probe dist/probe-h.html mit MH_HF=1 MH_HFP=1, Ladetest grün",
-     "status": "offen",
-     "pruefung": []
+     "text": "Probe mit MH_HF=1 MH_HFP=1: HP1–HP3 grün (Fassung 2 nach dem zweiten Prüfer)",
+     "status": "erfüllt",
+     "beleg": "art/karte3/fassade/hp-probe-lauf27.txt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/fassade/hp-probe-lauf27.txt",
+       "enthaelt": [
+        "HP1 grün",
+        "HP2 grün",
+        "HP3 grün",
+        "ALLES GRÜN",
+        "EXIT 0"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
-     "text": "Bildrunde aus Sicht der Figur vorher/nachher an den Probeläden",
-     "status": "offen",
-     "pruefung": []
+     "text": "Gegenproben am Prüfling rot: glas10, tuerbreit, aus",
+     "status": "erfüllt",
+     "beleg": "art/karte3/fassade/hp-gegenprobe-*-lauf27.txt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/fassade/hp-gegenprobe-glas10-lauf27.txt",
+       "enthaelt": [
+        "HP2 ROT"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/fassade/hp-gegenprobe-tuerbreit-lauf27.txt",
+       "enthaelt": [
+        "HP2 ROT"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/fassade/hp-gegenprobe-aus-lauf27.txt",
+       "enthaelt": [
+        "keine Schicht hfprobe"
+       ]
+      }
+     ]
     },
     {
      "nr": 4,
+     "text": "Bildrunde aus Sicht der Figur vorher/nachher an den sechs Läden",
+     "status": "erfüllt",
+     "beleg": "art/karte3/fassade/probe27/bildrunde-lauf27.jpg",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/fassade/probe27/bildrunde-lauf27.jpg"
+      }
+     ]
+    },
+    {
+     "nr": 5,
+     "text": "Zweiter Prüfer, Befunde behoben oder als Frage",
+     "status": "teilweise",
+     "fehlt": "Fragen 25–27 (Seitenfeld neben der Tür, Rückversatz, Material je Gebiet) und Stil (Frage 24) beim Projektinhaber; Gegenprobe spiegelverkehrt/Eckvariante, Fälle neu erzeugt/Sicht von oben/EG 3,6 nicht im Welttest",
+     "beleg": "docs/plan/pruefer-hfp-lauf27.md",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/pruefer-hfp-lauf27.md",
+       "enthaelt": [
+        "behoben"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 6,
      "text": "Hauptfassung unverändert (baut ohne MH_HFP)",
-     "status": "offen",
-     "pruefung": []
+     "status": "erfüllt",
+     "beleg": "tools/karte3/welt3.py Blöcke MH-H HFP nur mit MH_HFP=1",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "tools/karte3/welt3.py",
+       "enthaelt": [
+        "os.environ.get('MH_HFP') == '1'"
+       ]
+      }
+     ]
     }
    ],
    "gelesen": {
@@ -44253,7 +44335,9 @@
     "f4": "Welttest test/k3-fassade-probe.cjs (vor dem Bau): je Probeladen Zonenfelder mit neuem Teil und Abstand gezeichnetes Glas ↔ Loch ≤ 2 cm; Ausgangswert ohne MH_HFP rot.",
     "f5": "Bildrunde aus Sicht der Figur (Schulter) vor jedem Probeladen, Hauptfassung (vorher) gegen Probe (nachher), Blatt in art/karte3/fassade/.",
     "f6": "Kleinster Schritt: Probe in eigener Datei hinter MH_HFP=1. Nicht angefasst: Hauptfassung, Mittagsfassung, Erzeuger, Planer, Karte, Motor, fahren.js."
-   }
+   },
+   "pruefer_vorab": "Zweiter Prüfer (Subagent, 10.12., 10:0x): 28 Befunde, Tabelle docs/plan/pruefer-hfp-lauf27.md; behoben 7, 11, 12, 17, 18, 19, 23; Fragen 25–27.",
+   "ende": "2026-12-10 10:21"
   }
  ]
 }
