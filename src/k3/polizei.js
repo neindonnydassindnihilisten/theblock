@@ -29,6 +29,11 @@
   // AUSBAU-C Anfang (Paket C10, 30.11.2026, Auftrag 2026-11-30-0637-ausbau-c; Bauzettel docs/plan/bauzettel-ermittlung-ab.md): verdächtiges Verhalten ist nur ein Hinweis (Ermittlung, keine Punkte); aus der Kontrolle entzogen zählt wie eine Tat der Schwere 1
   Object.assign(REGELN.schwere, { verdaechtiges_verhalten: 0, kontrolle_entzogen: 1 });
   // AUSBAU-C Ende
+  // MH-H S Anfang (Strang H, Lauf 21, 10.12.2026, Auftrag 2026-12-10-0350-schleife; Bauzettel docs/plan/bauzettel-spielrunde-mh.md, Wahl WH97): Anwohner hören Schüsse und rufen an.
+  // Schüsse und Tötungen, die nach anwohner_s noch niemand gemeldet hat, meldet ein Anwohner (Ohrenzeuge: Ort, keine Beschreibung). Gemessen vorher: von 12 Zeugen einer Schießerei
+  // meldete oft keiner (die meisten fliehen, der eine Melder kann sterben) – die Fahndung kam in 2 von 3 Läufen nicht. Die Regel „nur mit Zeugen“ (11.11.) bleibt: der Anwohner ist ein Zeuge.
+  Object.assign(REGELN, { anwohner_s: 600, anwohner_arten: ['schuesse', 'toetung'] });
+  // MH-H S Ende
   const ZG = 50;
   // ---------- kleiner Haufen für die Wegsuche ----------
   class Haufen {
@@ -149,6 +154,7 @@
       const A = this.A[e.art], sw = A ? A.sehen * (this.nacht() ? this.R.nacht : 1) : 0;
       if (A) for (const u of this.einheiten) { const q = this.lage(u); if (!q || u.zustand === 'aus') continue; if (Math.hypot(q.x - x, q.y - y) <= sw && this.frei(q.x, q.y, x, y)) { this.z.gesehen_tat++; this.meldung(T, 'polizei', true, u.id); break; } }
       if (e.art === 'ueberfall_laden') { this.laden.push({ key: e.nr, due: t + this.R.laden_s, x, y }); }
+      if (this.R.anwohner_arten && this.R.anwohner_arten.includes(e.art)) { (this.anwohner || (this.anwohner = [])).push({ key: e.nr, due: t + this.R.anwohner_s }); }   // MH-H S
       return T;
     }
     nacht() { const s = this.welt.uhr.stunde; return s >= this.R.nacht_von || s < this.R.nacht_bis; }
@@ -233,6 +239,8 @@
         if (!T) T = this.tat({ nr: 'n' + e.nr, art: d.art || 'bestechung', x: e.x, y: e.y, daten: { opfer: d.nr } });
         this.neuer_melder(d.nr, T.key, !!d.beschreibung, e);
       }
+      // MH-H S: Anwohner melden Schüsse, die bis dahin niemand gemeldet hat (Ohrenzeuge, ohne Beschreibung)
+      if (this.anwohner && this.anwohner.length) for (const A of [...this.anwohner]) { if (t < A.due) continue; this.anwohner.splice(this.anwohner.indexOf(A), 1); const T = this.taten.get(A.key); if (T && !T.gemeldet) { this.z.anwohner = (this.z.anwohner || 0) + 1; this.meldung(T, 'anwohner', false, null); } }
       // Laden meldet vom Ladentelefon
       for (const L of [...this.laden]) { if (t < L.due) continue; if (Math.hypot(sp.x - L.x, sp.y - L.y) <= R.laden_nah_m) { L.due = t + R.laden_wieder_s; continue; } this.laden.splice(this.laden.indexOf(L), 1); const T = this.taten.get(L.key); if (T) { this.z.laden++; this.meldung(T, 'laden', true, null); } }
       // Melder
