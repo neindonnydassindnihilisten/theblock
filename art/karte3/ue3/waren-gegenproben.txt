@@ -1,0 +1,8 @@
+machbarzaehlt → WA5 rot
+festpreis → WA1 rot
+wirkungfest → WA2 rot
+thekeohnedaten → WA1 rot
+aktionvorbei → WA4 rot
+machbarfest → WA5 rot
+sammel → WA3 rot
+Gegenproben 7 von 7 rot

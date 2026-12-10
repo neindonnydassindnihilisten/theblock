@@ -154,3 +154,11 @@
 - **W-Ü2b-1** `springe` bekommt ein `dann` (bei Uhr = Ziel, vor dem Schritt) – die Sprungstellen behalten ihre Reihenfolge (erst ankommen/fertig, dann rechnet die Welt), statt danach nachzuarbeiten.
 - **W-Ü2b-2** Taxi und Bus/Bahn springen **ohne** Schritt in der Handlung (wie vorher; der nächste Schritt kommt mit dem nächsten Bild). Schlafen, Speichern, Bauen-Arbeit mit Schritt (wie vorher).
 - **W-Ü2b-3** Krankenhaus, Licht-Sprungpunkte und Vorspul-Knöpfe der Proben bleiben vorerst beim direkten Uhr-Setzen (Entwickler-Wege) – Ü2c.
+
+## Ü3a eine Preis- und Wirkungstabelle (Lauf M 10.12., 11:18–12:4x, Auftrag 2026-12-10-1140-ue3) – entschieden nach Vorschlag, 09.–11.12., kippbar
+- **W-Ü3-1 Waren und Preise (DM 1996, Vorschlag):** Kleidungsladen Pullover 49, Jeans 89, Windjacke 79, T-Shirt 19,90, Lederjacke 249 (Anteile 0,3/0,3/0,2/0,1/0,1); Imbiss Döner 5,00, Currywurst 3,50, Pommes 2,50, Cola 2,00 (0,45/0,2/0,1/0,25). `daten/preise.json` hat keine Einzelpreise für Kleidung.
+- **W-Ü3-2 Wirkung je Essen (Leben + / Stunden satt):** Döner 15/3, Currywurst 10/2, Pommes 6/1, Mittagessen 20/4, Bockwurst 8/1,5, Brötchen 3/0,5, Stück Kuchen 5/1; Arznei +25 (wie bisher). Kleidung wirkt bei allen Stücken gleich (neue Kleidung, Beschreibung passt nicht mehr).
+- **W-Ü3-3** Die Tabelle ist `daten/wirtschaft.json` (Preise in `arten.*.waren`, Wirkung im Block `wirkung`) – keine zweite Datei. Die erste Ware je Laden-Art behält den alten Preis (Pullover 49 = altes „Kleidungsstück“, Döner 5 = alte „Döner oder Mahlzeit“), weil die Bewohner nur die erste Ware kaufen (`wirtschaft.js kaufe`, bon) – so bleibt ihr Einkauf gleich.
+- **W-Ü3-4** Aktion ohne Auswahl (Taste E) nimmt die erste Ware der Wirkungsart mit Lager; im Menü L steht je Ware eine Zeile mit Preis. Die Aktion misst die Nähe wie bisher (Punkt vor dem Laden, 8 m).
+- **W-Ü3-5** Ein Spielstand trägt jetzt den Namen je Ware; ein Stand von vorher lädt (gleiche Länge: wie gespeichert; andere Länge: dieser Laden bleibt frisch, seine offenen Lieferungen verfallen).
+- **W-Ü3-6** Die Probe-Knöpfe (Polizei II „Kleidung kaufen“, Leben „Verband“, „Essen“) und die Einträge des alten Spielfassungs-Menüs (ohne MH_M) rechnen weiter fest (139 DM, 12 DM +25, 5 DM +10) – Entfernen oder Umlegen nur nach Rückfrage; die Texte sagen es.

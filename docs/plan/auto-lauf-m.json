@@ -1,10 +1,10 @@
 {
- "status": "läuft",
+ "status": "frei",
  "start": "2026-12-10 11:18",
- "herzschlag": "2026-12-10 12:26",
+ "herzschlag": "2026-12-10 12:41",
  "strang": "M",
  "auftrag": "2026-12-10-1140-ue3",
- "paket": "Ü3a: Befunde eingearbeitet (Nähe, Ersatzwerte, Spielstand, Texte), Probe 2cbb9fbac19a, alte Tests laufen",
+ "paket": "Ü3a gebaut und geprüft (Probe 2cbb9fbac19a): eine Preis- und Wirkungstabelle, ein Kauf für Theke und Aktionen; nächstes: Störliste des Projektinhabers, sonst Ü2c/M1c",
  "notiz": "Eigene Sperre seit 09.12., 01:30 (gleichzeitig bauen) · Hinweis Lauf H (2026-12-09 01:36): M0 macht der H-Lauf seit 00:48 (Auftrag 2026-12-09-0048-m0); steht M0 noch nicht in erledigt_m, nicht doppelt anfangen – mit M1 beginnen.",
- "ende": ""
+ "ende": "2026-12-10 12:41"
 }
