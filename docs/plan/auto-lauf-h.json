@@ -1,10 +1,10 @@
 {
- "status": "frei",
- "start": "2026-12-10 07:49",
- "herzschlag": "2026-12-10 08:39",
+ "status": "läuft",
+ "start": "2026-12-10 08:49",
+ "herzschlag": "2026-12-10 08:49",
  "strang": "H",
- "auftrag": "2026-12-10-0749-hf1b",
- "paket": "Lauf H 25 Schluss: HF1b teilweise – Erzeuger/Schicht lesen den Planer hinter MH_HF=1 (HF1b grün, HF4 12 rot, HI2/HL8 gegen Tabelle Frage 23); ohne Schalter Byte-gleich; Hauptfassung unverändert",
- "notiz": "Lauf H 25 · Nächstes: EG-Bausatz mit fal (≤5) → teile.json → HF1a → Probe an 4–6 Häusern; Fragen 22/23. Ab 10:00 kein neues Paket in die Spieldatei (Mittagsfassung M 10:17, Ersatz H 10:47).",
- "ende": "2026-12-10 08:39"
+ "auftrag": "2026-12-10-0848-hf1a-teile",
+ "paket": "Lauf H 26: EG-Bausatz (fal ≤5) → teile.json → HF1a",
+ "notiz": "Lauf H 26 läuft",
+ "ende": ""
 }
