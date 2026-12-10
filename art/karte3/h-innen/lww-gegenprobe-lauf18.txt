@@ -1,0 +1,4 @@
+LWW1 ROT · Schicht hält nicht die Kerne der Welt {"le":false,"q2":false,"da":true,"qda":true}
+LWW2 ROT · nicht nachgereicht {"le":false,"q2":false,"da":true,"qda":true}
+LWW3 ROT · L111 Zettel Wirkung null · L111 Leben 50 → 50, satt false
+ERGEBNIS ROT

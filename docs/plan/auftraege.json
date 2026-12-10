@@ -42339,20 +42339,112 @@
     {
      "nr": 1,
      "text": "Prüfung zuerst test/k3-laden-wirkung.cjs mit Ausgangswert rot und Gegenproben rot",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/lw-vorher-lauf18.txt",
+       "enthaelt": [
+        "ERGEBNIS ROT"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/lw-gegenprobe-lauf18.txt",
+       "enthaelt": [
+        "Gegenproben 8 von 8 rot"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
-     "text": "Kerne: laden_theke.js mit Wirkungstabelle, leben.js und polizei2.js je ein markierter Abschnitt MH-H H2b3; Prüfung grün; vorhandene Prüfungen (k3-laden-theke, k3-leben, k3-polizei2) grün",
-     "status": "offen"
+     "text": "Kerne: laden_theke.js mit Wirkungstabelle, leben.js und polizei2.js je ein markierter Abschnitt MH-H H2b3; Prüfung grün; Laden-Prüfung grün; Welt verdrahtet und geprüft",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/lw-lauf18.txt",
+       "enthaelt": [
+        "LW8 grün",
+        "ALLES GRÜN"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/ht-lauf18.txt",
+       "enthaelt": [
+        "ALLES GRÜN"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/lww-lauf18.txt",
+       "enthaelt": [
+        "LWW3 grün",
+        "ALLES GRÜN"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "src/k3/leben.js",
+       "enthaelt": [
+        "MH-H H2b3 Anfang",
+        "ware_wirkt"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "src/k3/polizei2.js",
+       "enthaelt": [
+        "MH-H H2b3 Anfang"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
      "text": "H2b als Ganzes in der Hauptfassung",
      "status": "teilweise",
-     "fehlt": "Hauptfassung erst mit Antwort auf Frage 13 (MH_H2)"
+     "fehlt": "Hauptfassung erst mit Antwort auf Frage 13 (MH_H2); Fragen 14–16 an den Projektinhaber"
     }
-   ]
+   ],
+   "gelesen": {
+    "docs/plan/strang-lauf.md": {
+     "zitat": "Jeder Strang baut seine Proben als eigene Datei (`dist/probe-m.html`, `dist/probe-h.html`, nicht committen über 50 MB)",
+     "regel": "H2b3 nur in Node und auf der Probe mit MH_H2=1; Hauptfassung unberührt, solange Frage 13 offen ist"
+    },
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "Kein Lauf wartet auf eine Antwort. Wo eine Entscheidung fehlt, gilt bis zur Antwort:",
+     "regel": "Frage 14 ohne Antwort: Vorschlag aus dem Kurzstand bauen, als kippbare Wahl WH88–WH93"
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis.",
+     "regel": "14 Befunde des zweiten Prüfers als Fehler behandelt (Prüfung geschärft, Verdrahtung, Zähler)"
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "**Zweck je Art** bestimmt die Stellflächen (Wohnung: Unterschlupf; Laden: Geldwäsche; Halle: Lager; Keller: Labor).",
+     "regel": "Abschnitt 5a gelesen: H2b3 ändert keine Räume, nur was eine gekaufte Ware tut"
+    },
+    "docs/plan/bauzettel-innen-ab.md": {
+     "zitat": "Laden-Vorlage passt zum Haus des Ladens (Breite und Tiefe je höchstens 1,5 m Unterschied)",
+     "regel": "I1 gelesen: Räume bleiben, H2b3 fasst nur den Kauf an"
+    },
+    "docs/plan/bauzettel-raster.md": {
+     "zitat": "Haustür (vorgemerkt und ohne Bild) 1,6 m breit und höchstens 2,7 m hoch, Mauer links und rechts mit Sockel, Sturz darüber",
+     "regel": "keine Fassaden- oder Rasteränderung in H2b3"
+    }
+   },
+   "vorab": {
+    "f1": "Waren und Preise aus daten/wirtschaft.json (Grundpreise 1996), Regeln aus leben.js REGELN und polizei2.js; leben-daten.json nur 27 Imbisse mit 5 DM",
+    "f2": "Annahmen 1–5 im Bauzettel H2b3, an Daten und Code geprüft (Preise gleich bis auf Jacke 139/49)",
+    "f3": "Lücke H2b1 (wirkung null) ist die Ursache; dieselbe Art wie WH81 (Nähe der Sucht) – darum gleicher Weg: Kern fragt, Laden bucht",
+    "f4": "test/k3-laden-wirkung.cjs vor dem Bau, Ausgangswert 6 von 8 rot; Welt k3-laden-wirkung-welt.cjs",
+    "f5": "Zettel im Laden nennt die Wirkung; Leben-Anzeige steigt nach dem Kauf; sieht der Projektinhaber erst mit MH_H2 in der Hauptfassung (Frage 13)",
+    "f6": "nur Kerne in Node und Probe; Hauptfassung, Karte, Motor, aktionen.js, Preise und Warenlisten unberührt"
+   },
+   "pruefer": "Zweiter Prüfer 10.12., 01:1x: 14 Befunde, alle behandelt (Bauzettel „Zweiter Prüfer H2b3“)",
+   "ergebnis": "H2b3 fertig in Node und auf der Probe (LW0–LW8, LWW1–LWW3 grün); H2b als Ganzes wartet auf Frage 13"
   }
  ]
 }
