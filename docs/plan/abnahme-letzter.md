@@ -1,15 +1,17 @@
-# Abnahme-Bericht 2026-12-10-1042-ue2b (10.12.2026)
+# Abnahme-Bericht 2026-12-10-1150-lager-offen (10.12.2026)
 
-Auftrag im Wortlaut: „Geplanter Lauf Strang M (strang-lauf.md 6b, 10d(5)): Ü2b – die übrigen Sprungstellen über die Zeitsprung-Regel (Bauzettel bauzettel-zeitsprung-mh.md Punkt 4/5, Befund Wirtschaft erster Schritt)."
+Auftrag im Wortlaut: „Geplanter Lauf Strang H (strang-lauf.md 6b, 10d): Antwort des Projektinhabers zu Frage 10 (10.12., 01:4x, über die Koordination): „Läden ohne Lager bekommen hinten einen offenen Bereich, keine neuen Wände“ – WH66 kippen, Prüfung zuerst. Keine Liste nach der Mittagsfassung da (vor 12:00)."
 
-**3 erfüllt · 1 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 4**
+**5 erfüllt · 1 teilweise · 0 offen · 0 nicht möglich · Fehler im Check: 2**
 
 | Nr. | Anforderung | Stand | Beleg oder was fehlt |
 |---|---|---|---|
-| 1 | Prüfung zuerst: ZB0–ZB5 (Regel mit dann, Bauen-Arbeit, Taxi, Bus, Bahn, Wirtschaft erster Schritt); Ausgangswert rot | ✔ erfüllt | art/karte3/ue2/zeitsprung-b-ausgangswert.txt vorhanden und belegt |
-| 2 | Kerne umgestellt, Prüfung grün, Gegenproben rot, alte Tests nicht schlechter als vorher | ✔ erfüllt | art/karte3/ue2/zeitsprung-b-lauf.txt vorhanden und belegt; art/karte3/ue2/zeitsprung-b-gegenprobe-taxi-danach.txt vorhanden und belegt; art/karte3/ue2/zeitsprung-b-gegenprobe-wirtschaft.txt vorhanden und belegt; art/karte3/ue2/zeitsprung-nach-ue2b.txt vorhanden und belegt; art/karte3/ue2/alt-k3-bauen-nach-ue2b.txt vorhanden und belegt; art/karte3/ue2/alt-k3-taxi-2-nach-ue2b.txt vorhanden und belegt; art/karte3/ue2/alt-k3-taxi-vor-ue2b.txt vorhanden und belegt |
-| 3 | Probe dist/probe-m.html, Ladetest grün | ✔ erfüllt | art/karte3/ue2/ladetest-ue2b.txt vorhanden und belegt |
-| 4 | Alle Sprungstellen über die Regel (Krankenhaus, Licht-Sprungpunkte, Vorspul-Knöpfe der Proben) | ◐ teilweise | Ü2c: Licht-Sprungpunkte und rund 20 Vorspul-Knöpfe der Proben setzen die Uhr weiter direkt; Krankenhaus nur in Probe/probelauf (W-Ü2b-3) |
+| 1 | Prüfung zuerst: HL17/HL18 mit Ausgangswert am alten Erzeuger (HL17 rot an 24 Körpern) | ✔ erfüllt | art/karte3/h-innen/lager-offen/hl-vorher-lauf29.txt vorhanden und belegt |
+| 2 | Neuer Erzeuger: alle Läden HL1–HL18 grün (Zeit-Rot 101342 war vorher schon rot) | ✔ erfüllt | art/karte3/h-innen/lager-offen/hl-neu-lauf29.txt vorhanden und belegt |
+| 3 | Gegenproben rot, darunter lagerwand → HL17, lagervorn → HL18, regaltuer → HL4 | ✔ erfüllt | art/karte3/h-innen/lager-offen/hl-gegenprobe-lauf29.txt vorhanden und belegt |
+| 4 | Alle Körper alt gegen neu: nur die 24 Lagerwand-Körper anders; Raum-Prüfung dieser 24 gleich wie vorher; Zugang HZ1 grün | ✔ erfüllt | art/karte3/h-innen/lager-offen/gleich-lauf29.txt vorhanden und belegt; art/karte3/h-innen/lager-offen/hz-lauf29.txt vorhanden und belegt |
+| 5 | Probe mit dem neuen Erzeuger (Schalter der Hauptfassung) lädt | ✔ erfüllt | art/karte3/h-innen/lager-offen/ladetest-probe-lauf29.txt vorhanden und belegt |
+| 6 | In der Spielfassung spielbar (10d(3)) | ◐ teilweise | Hauptfassung nicht neu gebaut; kommt ohne Schalter mit dem nächsten Bau (Mittagsfassung 11.12.). Welttest im Laden auf der Probe nicht gelaufen. |
 
 ## Daueranforderungen
 | Regel | | Beleg |
@@ -22,18 +24,16 @@ Auftrag im Wortlaut: „Geplanter Lauf Strang M (strang-lauf.md 6b, 10d(5)): Ü2
 | Verkehr 2: Messlatte (0 Zusammenstöße, nichts im Bild erzeugt oder entfernt, niemand wartet über 2 Minuten) | ✔ | Fraktionen (Anteil an allen erzeugten Autos je Ort): Mitte: Kiezgrößen 12 %, Polizei 3 % · Platte: Kiezgrößen 9 %, Polizei 3 % · Ostkreuz: Polizei 3 % · Kai: Hafenleute 18 %, Polizei 3 % · Kanalvierte |
 | Keine fremden Spieldaten im Projekt | ✔ | ENDE |
 | Entscheidungsliste nachgezogen (heute) | ✔ | 5 |
-| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✗ | FEHLER: Quellen-Check „zeitsprung“ nicht bestanden (Rückgabewert 1) |
+| Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check) | ✔ | ok – Start für „haeuser-innen“ um 2026-12-10 11:51, Quellen-Check bestanden |
 | Uhrzeiten der Entscheidungsliste (nicht in der Zukunft, aufsteigend; F25) | ✔ | ok – Uhrzeiten stimmen |
 | Neue Bauzettel mit „## Quellen“ und „## Annahmen“ | ✔ | ok – neue Bauzettel haben Quellen und Annahmen |
 | Jede Bauregel nennt ihr Vorbild (SB, stadtbau-regeln.md) | ✔ | ok – jede Bauregel nennt ihr Vorbild (17 SB-Regeln) |
-| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✗ | FEHLER: Lesenachweis – docs/plan/mechaniken-plan.md ohne Nachweis · docs/plan/geplant-nicht-im-plan.md ohne Nachweis · docs/plan/entscheidungen.md ohne Nachweis · docs/plan/verbindungen.md ohne Nachwe |
-| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-12-10-1042-ue2b ohne neue Bauregel |
-| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-12-10-1042-ue2b ist keine Lieferung |
+| Lesenachweis: Zitat und Regel je Doc der Leseliste | ✔ | ok – 6 Docs gelesen und belegt |
+| Erst Probe, dann Stadt (Probe, zweiter Prüfer vor dem Bau, Okay) | ✔ | ok – Auftrag 2026-12-10-1150-lager-offen ohne neue Bauregel |
+| Übergabe nach jeder Lieferung mit den fünf wichtigsten Regeln | ✔ | ok – Auftrag 2026-12-10-1150-lager-offen ist keine Lieferung |
 | Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute) | ✗ | FEHLER: Pfad fehlt: 0-spielversionen/AKTUELL_2026-12-07_hauptspiel-raster-stadt.html · Pfad fehlt: 0-spielversionen/AKTUELL_2026-12-09_hauptspiel-raster-stadt.html (Rückgabewert 1) |
-| Okay-Sperre | ✔ | Okay belegt: „Ja, beide Stränge, 3 Tage“ (2026-12-09 00:00) für 11 gesperrte Dateien |
+| Okay-Sperre | ✔ | Okay belegt: „Ja, beide Stränge, 3 Tage“ (2026-12-09 00:00) für 10 gesperrte Dateien |
 
 ## Fehler
 - Daueranforderung „Quellen-Check bestanden" nicht bestanden – FEHLER (1): (Rückgabewert 1)
-- Daueranforderung „Startbefehl für das System des Auftrags (tools/start.py, Quellen-Check)" nicht bestanden – FEHLER: Quellen-Check „zeitsprung“ nicht bestanden (Rückgabewert 1)
-- Daueranforderung „Lesenachweis: Zitat und Regel je Doc der Leseliste" nicht bestanden – FEHLER: Lesenachweis – docs/plan/mechaniken-plan.md ohne Nachweis · docs/plan/geplant-nicht-im-plan.md ohne Nachweis · docs/plan/entscheidungen.md ohne Nachweis · docs/plan/verbindungen.md ohne Nachwe
 - Daueranforderung „Übergabe vollständig (Pfade, Fehlerliste, Aufträge von heute)" nicht bestanden – FEHLER: Pfad fehlt: 0-spielversionen/AKTUELL_2026-12-07_hauptspiel-raster-stadt.html · Pfad fehlt: 0-spielversionen/AKTUELL_2026-12-09_hauptspiel-raster-stadt.html (Rückgabewert 1)

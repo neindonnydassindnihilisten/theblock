@@ -1,0 +1,26 @@
+Zeit je Haus (erster Aufruf, 24 Körper): Mittel 112.44 ms (Grenze 15), höchstens 260.2 ms bei 107418 (Grenze 50) ROT
+== Erzeuger innen_gen.js (24 Körper) – Türen 51, Ladentüren aus der Karte 24, Fenster 1878 (als Öffnung frei: 1874), Wandproben 35510, Räume 1982, Zugang über eigene Öffnung des Erzeugers 1, ohne Stehfläche 0
+HI0 grün
+HI1 grün
+HI2 ROT (4)
+   107508 Fenster OG G1: Strahl durch die Mitte gesperrt
+   107508 Fenster OG G2: Strahl durch die Mitte gesperrt
+   107508 Fenster OG G3: Strahl durch die Mitte gesperrt
+   107508 Fenster OG G4: Strahl durch die Mitte gesperrt
+HI3 grün
+HI4 grün
+HI5 ROT (8)
+   101608: 14 von 24 Räumen ohne Weg von einer Tür (101608-G1-4, 101608-G1-5, 101608-G2-0)
+   101608: ab der Haustür 2 von 4 Geschossen erreicht
+   105967: 22 von 35 Räumen ohne Weg von einer Tür (105967-G1-6, 105967-G2-0, 105967-G2-1)
+   105967: ab der Haustür 2 von 5 Geschossen erreicht
+HI6 grün
+HI7 ROT (6)
+   101014: hinter keiner Haustür (0,9 m) ein Treppenhaus im EG
+   101015: hinter keiner Haustür (0,9 m) ein Treppenhaus im EG
+   101608: hinter keiner Haustür (0,9 m) ein Treppenhaus im EG
+   102740: hinter keiner Haustür (0,9 m) ein Treppenhaus im EG
+HI8 grün
+Körper ganz grün: 16 von 24
+Zeit 16.9 s
+EXIT 1

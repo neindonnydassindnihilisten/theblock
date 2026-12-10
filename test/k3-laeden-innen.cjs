@@ -46,6 +46,13 @@
 //       vom Durchgang zur Außentür liegt; feste Sollliste AUSNAHME7_SOLL; Gegenproben --hl7-probe (Mutationen ohne Erzeuger, im Test: siehe unten)
 //  Zeit je Ladenkörper (erster Aufruf): Zusatz der Läden = Zeit mit Läden − Zeit desselben Körpers ohne Läden (--mut ohneladen, eigener Erzeuger): Mittel ≤ 25 ms,
 //      höchstens 150 ms (Fassung 2: der Raum-Erzeuger allein braucht für große Körper bis 300 ms, WH16 – das misst k3-haeuser-innen.cjs)
+//  Fassung 10 (Lauf H 29, 10.12.2026, 11:5x, vor dem Bau; Frage 10 beantwortet 10.12., 01:4x: „Läden ohne Lager bekommen hinten einen offenen Bereich, keine neuen Wände“):
+//  HL17 Keine neue Wand für ein Lager: jede Wand des EG (y0 ≤ Boden + 0,3) liegt auch im Erzeuger ohne Lager-Schritt (Schalter keinewand2 – derselbe Erzeuger, nur der Schritt
+//       „Lager anlegen“ fehlt; Herkunft der Bezugswände: Erzeuger mit keinewand2, nicht der Prüfling selbst); Probe je 0,25 m, gedeckt bei ≤ 0,03 m. Gegenprobe lagerwand (alte WH66) → rot.
+//       Grenze: was ein anderer Schritt an Wänden zieht, sieht HL17 nicht (Halle-Lager WH72 bleibt mit Wand, Frage 11 ist ein anderer Fall).
+//  HL18 Offenes Lager liegt hinten (Läden außer halle): ein Lagerraum, dessen gemeinsame Kante mit dem Verkauf auf ≥ 0,9 m ohne Wand und ohne Sturz ist (Punkte je 0,1 m auf dem Rand des Lagers, Verkaufsraum
+//       ≤ 0,02 m daneben, keine Wand des EG ≤ 0,12 m – Wände aus haus().waende, Räume aus haus().raeume), hat seine Mitte weiter von der Ladentür als der Schwerpunkt der Verkaufsfläche (10b; Kundenplatz war zu tief, siehe unten).
+//       Zählt, wie viele offene Lager es prüfte (LH52): 0 bei einem Lauf über alle Läden → rot. Gegenprobe lagervorn (nächster statt entferntester Raum) → rot.
 // --gegenprobe: Mutationen des Erzeugers (moebelweg, tresenzu, keinlager, tresentuer, vorlagegleich, ohneladen) – jede muss ihre Regel rot machen.
 const fs = require('fs'), path = require('path'), G = require('./lib/h0-geo.cjs');
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
@@ -89,7 +96,7 @@ const polyPolyAbst = (A, B) => { let m = 1e9; for (const q of A) m = Math.min(m,
 // der Durchgang ist erlaubt, wenn die Körper hinter ihm (verbunden über Durchgänge, ohne den Laden) alle ohne Tür sind und keiner eine Wand für eine Hoftür hat
 // (Wand ohne Raster, ≥ 2,5 m, nicht an einem Körper desselben Hauses – aus dem Soll, nicht aus dem Prüfling). Sonst Grund zurück.
 const gesch = {}; for (const h of S.haeuser) (gesch[h.haus] = gesch[h.haus] || []).push(h);
-const ausnahmen15 = [], ausnahmen7 = [], AUSNAHME7_SOLL = ['102292:L409'];
+let hl17n = 0, hl18n = 0, hl18neu = 0; const hl18alt = []; const ausnahmen15 = [], ausnahmen7 = [], AUSNAHME7_SOLL = ['102292:L409'];
 // Gegenproben der Ausnahme (--hl7-probe, nur mit --nr 102292): ohnedurchgangsraum (einziger Weg zählt nie) / zweitertuer (gedachte Außentür im Raum am Durchgang: G0-2 liegt nicht mehr auf dem einzigen Weg) /
 // mitweg (Durchgang hat einen anderen Weg) / ohnesoll (leere Sollliste) – jede muss HL7 rot machen
 
@@ -105,7 +112,7 @@ function ausweg(h, c, Gen) { const L = gesch[h.haus], k0 = L.find(k => k.nr !== 
   return null; }
 
 function pruefe(Gen, Gen2, liste) {
-  const GenOhne = ladeGen('ohneladen');
+  const GenOhne = ladeGen('ohneladen'), GenOhneLager = ladeGen('keinewand2');   // HL17: Bezug = Erzeuger ohne den Lager-Schritt (Herkunft: Erzeuger, Schalter keinewand2)
   const rot = {}, add = (k, nr, t) => { (rot[k] = rot[k] || []).push(nr + ': ' + t); };
   const zeiten = [];
   for (const h of liste) {
@@ -133,6 +140,16 @@ function pruefe(Gen, Gen2, liste) {
     for (const o of H.oeffnungen) { if (o.art !== 'durchgang' || Math.abs(o.y0 - h.z) > 0.3) continue; const k = kante(h, o.c[0], o.c[1]), n = innenN(h, k.i, o.c), q = [o.c[0] + n[0] * 0.4, o.c[1] + n[1] * 0.4], rr = raumBei(q[0], q[1]);
       if (rr && rr.art === 'laden') { const grund = ausweg(h, o.c, Gen); if (grund) add('HL15', h.nr, 'Durchgang ' + o.c.map(v => v.toFixed(1)) + ' in ' + rr.rolle + ' ' + (rr.laden || (rr.laeden || []).join('+')) + ' – ' + grund);
         else ausnahmen15.push(h.nr + ': ' + o.c.map(v => v.toFixed(1)) + ' (' + (rr.laden || '') + ')'); } }
+    // HL17 (Fassung 10): Wände des EG gegen den Erzeuger ohne Lager-Schritt
+    const wEG = W2 => (W2 || []).filter(w => w.y0 <= h.z + 0.3 && w.y1 > h.z + 0.3);
+    let HB = null; try { HB = GenOhneLager.haus(h.nr); } catch (e) { HB = null; }
+    const WG = wEG(H.waende);
+    if (HB) { const WB = wEG(HB.waende); let neuL = 0, bsp = null;
+      for (const w of WG) { const l = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]); if (l < 0.05) continue;
+        for (let t = 0.125; t < l; t += 0.25) { const x = w.a[0] + (w.b[0] - w.a[0]) * t / l, z = w.a[1] + (w.b[1] - w.a[1]) * t / l;
+          if (!WB.some(v => G.abst(x, z, v.a, v.b) <= 0.03)) { neuL += 0.25; bsp = bsp || [x, z]; } } }
+      hl17n++; if (neuL > 0.3) add('HL17', h.nr, 'neue Wand im EG ' + neuL.toFixed(2) + ' m (z. B. bei ' + bsp.map(v => v.toFixed(1)) + ')'); }
+    else add('HL17', h.nr, 'Bezug ohne Lager-Schritt fehlt');
     for (const lt of ladenTueren[h.nr] || []) {
       const id = lt.id, L = LD.find(l => l.id === id);
       if (!L) { add('HL1', h.nr, id + ' ohne Eintrag'); continue; }
@@ -259,6 +276,24 @@ function pruefe(Gen, Gen2, liste) {
             if (!process.argv.includes('--ohne-ausnahme7') && ohneWeg.length && jeder && !(P7 === 'ohnesoll' ? [] : AUSNAHME7_SOLL).includes(h.nr + ':' + id)) add('HL7', h.nr, id + ' wäre Ausnahme nach Frage 13, steht aber nicht in der Sollliste');
             else if (!process.argv.includes('--ohne-ausnahme7') && ohneWeg.length && jeder) ausnahmen7.push(h.nr + ': ' + id + ' (' + fl.toFixed(0) + ' m², ' + verkauf.concat(lager).length + ' Räume, ' + ohneWeg.length + ' Durchgang ohne anderen Weg)');
             else add('HL7', h.nr, id + ' ohne Lager (' + fl.toFixed(0) + ' m²)'); } } }
+      // HL18 (Fassung 10): offenes Lager liegt hinten (Kanten aus haus().raeume, Wände aus haus().waende, Tür aus laeden[].tuer – gegen die Karte schon in HL1 geprüft)
+      // Wand ODER Sturz zählt (Fassung 10 nach dem Ausgangswert: eine Tür ist unten offen, oben Sturz – 374 Lager hinter Türen galten sonst als offen)
+      const WS = (H.waende || []).filter(w => w.y1 > h.z + 0.3 && w.y0 < h.z + 3.6);
+      // Fassung 10c (nach dem Ausgangswert): nur Lager, die der Lager-Schritt macht (im Bezug ohne Lager-Schritt nicht rolle „lager“) – 11 alte offene Lager der Plattenbauten
+      // (mehrere Läden an einer Tür, Frage 9) liegen schon vorher vorn; sie werden gezählt, nicht gewertet
+      const altLager = new Set(HB ? HB.raeume.filter(r2 => r2.rolle === 'lager').map(r2 => r2.id) : []);
+      if (soll !== 'halle') for (const r of lager) { let offenL = 0;
+        for (let i = 0; i < r.poly.length; i++) { const a = r.poly[i], b = r.poly[(i + 1) % r.poly.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+          for (let t = 0.05; t < l; t += 0.1) { const x = a[0] + (b[0] - a[0]) * t / l, z = a[1] + (b[1] - a[1]) * t / l;
+            if (!verkauf.some(v => G.randAbst(v.poly, x, z) <= 0.02)) continue; if (WS.some(w => G.abst(x, z, w.a, w.b) <= 0.12)) continue; offenL += 0.1; } }
+        if (offenL < 0.9) { if (!altLager.has(r.id)) add('HL18', h.nr, id + ' Lager des Lager-Schritts ' + r.id + ' nicht offen (' + offenL.toFixed(1) + ' m)'); continue; } hl18n++;   // Fassung 10d (zweiter Prüfer Befund 4): Lager des Schritts muss offen sein
+        const c = r.poly.reduce((s5, q) => [s5[0] + q[0] / r.poly.length, s5[1] + q[1] / r.poly.length], [0, 0]), dL = Math.hypot(c[0] - tc[0], c[1] - tc[1]);
+        // „hinten“ (Fassung 10b nach dem Ausgangswert: der Kundenplatz steht oft tief im Laden vor dem Tresen, 132 alte offene Lager lagen „vor“ ihm): Mitte des Lagers weiter
+        // von der Ladentür als der Schwerpunkt der Verkaufsfläche (Flächen aus haus().raeume, Tür aus laeden[].tuer)
+        let fa = 0, cx = 0, cz = 0; for (const v of verkauf) { const fv = Math.abs(G.flaeche(v.poly)), cv = v.poly.reduce((s6, q) => [s6[0] + q[0] / v.poly.length, s6[1] + q[1] / v.poly.length], [0, 0]); fa += fv; cx += cv[0] * fv; cz += cv[1] * fv; }
+        // Fassung 10d (zweiter Prüfer Befund 3: Schwerpunkt zu schwach, „nächster Raum“ bestand in 14 von 24): hinten = Mitte des Lagers ≥ 0,7 × weitester Punkt der Verkaufsfläche von der Tür
+        let dMax = 0; for (const v of verkauf) for (const q of v.poly) dMax = Math.max(dMax, Math.hypot(q[0] - tc[0], q[1] - tc[1]));
+        const dV = Math.max(fa ? Math.hypot(cx / fa - tc[0], cz / fa - tc[1]) : 0, 0.7 * dMax); if (altLager.has(r.id)) { if (dL <= dV) hl18alt.push(h.nr + ':' + id); continue; } hl18neu++; if (dL <= dV) add('HL18', h.nr, id + ' offenes Lager ' + r.id + ' vorn (Mitte ' + dL.toFixed(1) + ' m, Verkauf ' + dV.toFixed(1) + ' m von der Tür)'); }
     }
   }
   return { rot, zeiten };
@@ -269,9 +304,9 @@ const ladeGen = mut => { const m = require(path.resolve(modul)), K = m.InnenGen 
 let liste = HS14; if (arg('--nr')) { const w = new Set(arg('--nr').split(',').map(Number)); liste = HS14.filter(h => w.has(h.nr)); }
 const nLaeden = HS.reduce((s, h) => s + ladenTueren[h.nr].length, 0);
 console.log('HL0 Ladentüren der Karte ' + S.tueren.length + ', ohne Körper mit Raster ' + ohneKoerper + '; Läden an Körpern mit Raster ' + nLaeden + ' in ' + HS.length + ' Körpern');
-const regeln = ['HL1', 'HL2', 'HL3', 'HL4', 'HL5', 'HL6', 'HL7', 'HL8', 'HL9', 'HL10', 'HL11', 'HL12', 'HL13', 'HL14', 'HL15', 'HL16'];
+const regeln = ['HL1', 'HL2', 'HL3', 'HL4', 'HL5', 'HL6', 'HL7', 'HL8', 'HL9', 'HL10', 'HL11', 'HL12', 'HL13', 'HL14', 'HL15', 'HL16', 'HL17', 'HL18'];
 if (process.argv.includes('--gegenprobe')) {
-  const SOLLROT = { moebelweg: 'HL5', tresenzu: 'HL4', keinlager: 'HL7', tresentuer: 'HL6', vorlagegleich: 'HL2', ohneladen: 'HL1', ohnetische: 'HL10', regalgang: 'HL11', platztausch: 'HL12', treppennah: 'HL13', fenstervoll: 'HL14', tuerteilen: 'HL1', lagertuerzu: 'HL7', ohneflip: 'HL12', ohnezone2: 'HL7', zugladen: 'HL15', ohnelagerflut: 'HL7', ganzehalle: 'HL16', hallenoffen: 'HL16' };
+  const SOLLROT = { moebelweg: 'HL5', tresenzu: 'HL4', keinlager: 'HL7', tresentuer: 'HL6', vorlagegleich: 'HL2', ohneladen: 'HL1', ohnetische: 'HL10', regalgang: 'HL11', platztausch: 'HL12', treppennah: 'HL13', fenstervoll: 'HL14', tuerteilen: 'HL1', lagertuerzu: 'HL7', ohneflip: 'HL12', ohnezone2: 'HL7', zugladen: 'HL15', ohnelagerflut: 'HL7', ganzehalle: 'HL16', hallenoffen: 'HL16', lagerwand: 'HL17', lagervorn: 'HL18', regaltuer: 'HL4' };
   const stich = HS.filter((_, i) => i % 8 === 0); const basis = pruefe(ladeGen(''), ladeGen(''), stich); const roteBasis = new Set(Object.values(basis.rot).flat().map(s => s.split(':')[0]));
   const gruen = stich.filter(h => !roteBasis.has(String(h.nr))); console.log('Gegenproben auf ' + gruen.length + ' grünen Körpern (Stichprobe ' + stich.length + ')');
   // treppennah: Läden mit einer Treppe im Laden sind selten (Stichprobe trifft sie kaum) – diese Gegenprobe läuft über alle grünen Körper mit einem Lauf im EG
@@ -281,7 +316,7 @@ if (process.argv.includes('--gegenprobe')) {
   // tuerteilen / lagertuerzu (Lauf H 12): die Stichprobe trifft die drei Plattenbauten bzw. Läden mit neuer Lagerwand kaum – eigene Listen (grün am heutigen Stand)
   const gruenVon = L => { const b2 = pruefe(ladeGen(''), ladeGen(''), L), rb = new Set(Object.values(b2.rot).flat().map(s => s.split(':')[0])); return L.filter(h => !rb.has(String(h.nr))); };
   const mitGruppe = gruenVon(HS.filter(h => ladenTueren[h.nr].some((q, i, L) => L.some((q2, j) => j !== i && Math.hypot(q.c[0] - q2.c[0], q.c[1] - q2.c[1]) <= R.achsTol))));
-  const mitLagerWand = (() => { const G0 = ladeGen(''); return gruenVon(HS.filter(h => { try { return G0.haus(h.nr).raeume.some(r => r.lagerWand); } catch (e) { return false; } })); })();
+  const mitLagerWand = (() => { const G0 = ladeGen(''); return gruenVon(HS.filter(h => { try { return G0.haus(h.nr).raeume.some(r => r.lagerWand || r.lagerOffen); } catch (e) { return false; } })); })();
   console.log('tuerteilen auf ' + mitGruppe.length + ', lagertuerzu auf ' + mitLagerWand.length + ' grünen Körpern');
   // ohneflip / ohnezone2 (Lauf H 14, Fassung 5, vor dem Bau der Gegenproben): Schalter-Läden bzw. Läden mit neuer Lagerwand (grün am heutigen Stand)
   const mitSchalter = gruenVon(HS.filter(h => ladenTueren[h.nr].some(q => VA[S.ladenArt[q.id]] === 'schalter')));
@@ -290,12 +325,16 @@ if (process.argv.includes('--gegenprobe')) {
   const vorher15 = (() => { try { return new Set((fs.readFileSync(path.join(ROOT, 'art/karte3/h-innen/hl-vorher-lauf15.txt'), 'utf8').match(/^   (\d+): Durchgang/gm) || []).map(z => +z.trim().split(':')[0])); } catch (e) { return new Set(); } })();
   const mitZugang = gruenVon(HS14.filter(h => vorher15.has(h.nr))); console.log('zugladen auf ' + mitZugang.length + ' grünen Körpern (vor WH70 mit Durchgang in den Laden)');
   const mitHalle = gruenVon(HS.filter(h => h.art === 'halle' && ladenTueren[h.nr].some(q => VA[S.ladenArt[q.id]] !== 'halle' || S.ladenArt[q.id] === 'reifen'))); console.log('ganzehalle auf ' + mitHalle.length + ' grünen Hallen mit kleinem Laden');
-  const listeFuer = { treppennah: mitTreppeGruen, tuerteilen: mitGruppe, lagertuerzu: mitLagerWand, ohneflip: mitSchalter, ohnezone2: mitLagerWand, zugladen: mitZugang, ohnelagerflut: mitLagerWand, ganzehalle: mitHalle, hallenoffen: mitHalle };
+  const listeFuer = { treppennah: mitTreppeGruen, tuerteilen: mitGruppe, lagertuerzu: mitLagerWand, ohneflip: mitSchalter, ohnezone2: mitLagerWand, zugladen: mitZugang, ohnelagerflut: mitLagerWand, ganzehalle: mitHalle, hallenoffen: mitHalle, lagerwand: mitLagerWand, lagervorn: mitLagerWand, regaltuer: mitLagerWand };
   let ok = 0; for (const [mut, r] of Object.entries(SOLLROT)) { const e = pruefe(ladeGen(mut), ladeGen(mut), listeFuer[mut] || gruen); const n = (e.rot[r] || []).length; console.log('GEGENPROBE ' + mut + ': ' + r + (n ? ' schlägt an (' + n + ')' : ' BLEIBT GRÜN') + ' – ' + ((e.rot[r] || [])[0] || '')); if (n) ok++; }
   console.log('Gegenproben ' + ok + ' von ' + Object.keys(SOLLROT).length + ' rot'); process.exit(ok === Object.keys(SOLLROT).length ? 0 : 1);
 }
 let Gen, Gen2; try { Gen = ladeGen(arg('--mut', '')); Gen2 = ladeGen(arg('--mut', '')); } catch (e) { console.log('ERZEUGER FEHLT: ' + e); process.exit(1); }
 const e = pruefe(Gen, Gen2, liste); let alle = true;
+// LH52: jede Teilprüfung zählt, wie oft sie lief
+console.log('HL17 geprüfte Körper ' + hl17n + ', HL18 offene Lager ' + hl18n + ', davon vom Lager-Schritt (gewertet) ' + hl18neu + '; alte offene Lager vorn (nicht gewertet): ' + hl18alt.length + ' ' + hl18alt.join(' '));
+if (!hl17n) (e.rot.HL17 = e.rot.HL17 || []).push('-: nie gelaufen');
+if (!hl18neu && !arg('--nr')) (e.rot.HL18 = e.rot.HL18 || []).push('-: kein offenes Lager geprüft (Lauf über alle Läden)');
 for (const k of regeln) { const L = e.rot[k] || []; if (L.length) alle = false; const koerper = new Set(L.map(s => s.split(':')[0])).size;
   console.log(k + (L.length ? ' ROT ' + L.length + ' Befunde an ' + koerper + ' Körpern' : ' grün')); for (const s of L.slice(0, process.argv.includes('--alle') ? 1e9 : 6)) console.log('   ' + s); }
 const z = e.zeiten, mit = z.reduce((s, v) => s + v, 0) / (z.length || 1), mx = Math.max(0, ...z);
