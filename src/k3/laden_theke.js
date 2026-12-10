@@ -120,6 +120,7 @@
     // H2b3: welche Wirkung hält welcher Kern? { art, kern } oder null (bezahlt und verbraucht); nur, wenn der Kern übergeben ist
     _wirkung(n) {
       let art = R.wirkung[n] || null; if (this.mut === 'verbandessen' && art === 'verband') art = 'essen'; if (this.mut === 'allesessen' && !art && n !== (this.su && this.su.R && this.su.R.ware)) art = 'essen';
+      if (this.mut === 'wirkungohnekern' && art) return { art, kern: art === 'kleidung' ? (this.q2 || { ware_darf: () => null, ware_wirkt: () => null }) : (this.le || { ware_darf: () => null, ware_wirkt: () => null }) };
       if (art === 'essen' || art === 'verband') return this.le && this.le.ware_darf ? { art, kern: this.le } : null;
       if (art === 'kleidung') return this.q2 && this.q2.ware_darf ? { art, kern: this.q2 } : null;
       return null;
@@ -145,7 +146,9 @@
       if (!r || !r.ok) return this._nein((r && r.grund) || 'nein');
       if (Wk && this.mut === 'vorbezahlt') { const d = darf(); if (d) return this._nein(d); }
       let wirkt = null;
-      if (Wk && this.mut !== 'wirkungweg' && !(this.mut === 'kleidungweg' && Wk.art === 'kleidung')) wirkt = Wk.art === 'kleidung' ? Wk.kern.ware_wirkt({ laden: L.id, kosten: r.pf }) : Wk.kern.ware_wirkt(Wk.art, { laden: L.id, kosten: r.pf });
+      const dat = this.mut === 'ohnedaten' ? {} : { laden: L.id, kosten: r.pf };
+      // Befund 10: ware_wirkt bucht nichts und ruft nur heile/melde – wirft es trotzdem, bleibt der Kauf gebucht und der Fehler steht in der Rückgabe (die Schicht meldet ihn)
+      if (Wk && this.mut !== 'wirkungweg' && !(this.mut === 'kleidungweg' && Wk.art === 'kleidung')) { try { wirkt = Wk.art === 'kleidung' ? Wk.kern.ware_wirkt(dat) : Wk.kern.ware_wirkt(Wk.art, dat); } catch (e) { this.zahl.fehler = (this.zahl.fehler || 0) + 1; wirkt = { fehler: String(e).slice(0, 120) }; } }
       this.zahl.gekauft++; this.z.reicht_s = R.reicht_s; return { ok: true, pf: r.pf, ware: h.n, besitzer: this._besitzer(h.n), wirkung: Wk ? Wk.art : null, wirkt };
     }
     verkaeufer() {

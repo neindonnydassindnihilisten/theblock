@@ -188,12 +188,9 @@
     }
     // MH-H H2b3 Anfang (Lauf H 18, Auftrag 2026-12-10-0050-h2b3, Wahlen WH88–WH91): Ware aus dem Laden (laden_theke.js) – bezahlt hat die Wirtschaft (Preis des Zettels, Lager),
     // die Wirkung kommt von hier, mit denselben Regeln wie iss() und kaufe_verband(). Erst fragt der Laden ware_darf (vor dem Bezahlen), dann ware_wirkt.
-    ware_darf(art) {
-      const g = this.darf_handeln(); if (g) return g;
-      if (art !== 'essen' && art !== 'verband') return 'keine_wirkung';
-      if (this.leben >= this.R.leben_max) return 'gesund';
-      if (art === 'essen' && this.jetzt() < this.satt_bis) return 'satt';
-      return null;
+    ware_darf(art) {   // zweiter Prüfer H2b3 Befund 1: ein Nein zählt wie bei iss()/kaufe_verband() in z.abgewiesen
+      const g = this.darf_handeln(), grund = g || (art !== 'essen' && art !== 'verband' ? 'keine_wirkung' : this.leben >= this.R.leben_max ? 'gesund' : art === 'essen' && this.jetzt() < this.satt_bis ? 'satt' : null);
+      if (grund) this.z.abgewiesen++; return grund;
     }
     ware_wirkt(art, daten) {
       if (art === 'essen') { const um = this.heile(this.R.essen_plus, 'essen', daten); this.z.mahlzeiten++; this.satt_bis = this.jetzt() + this.R.satt_s; return { um, leben: this.leben, satt_bis: this.satt_bis }; }

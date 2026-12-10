@@ -126,3 +126,36 @@ LTW1–LTW9 grün auf der Probe mit `MH_H2=1`, Ausgangswert ohne Schicht rot, Ge
 16. Arm und Rahmen ungeprüft → LTW2 je Haken. Lage der gezeichneten Form selbst (Dreiecke) bleibt ungeprüft außer über die Pixel.
 17. LTW7 still übersprungen → je Haken; LTW3 prüft Grundpreis, Lager, Bild-Schlüssel.
 18. Gegenproben-Belege, „Woran fertig“, Ausgangswert erst nach dem Bau → Belege `ltw-gegenprobe-lauf17.txt`, Abschnitt oben; der Ausgangswert läuft auf der Probe, die vor der Schicht gebaut wurde (`probe-h-vorher.html`, 23:5x, vor dem ersten Code der Schicht), dort fehlt mit der Schicht auch der Kern in der Seite – „Kern da, Schicht fehlt“ misst die Gegenprobe `0`.
+
+## 10.12.2026, 00:5x – Bauzettel H2b3 (Lauf H 18, Auftrag 2026-12-10-0050-h2b3)
+Frage 14 (Kurzstand H) ohne Antwort → Vorschlag nach Vorgabe 4b (`mechaniken-plan.md`): Essen macht satt und heilt, Arznei heilt, Kleidung wechselt die Kleidung; Bier, Zeitung usw. bleiben „bezahlt und verbraucht“. Keine neuen Waren und keine anderen Preise (Design, bleibt Frage 14).
+
+## Quellen
+- Entscheidung 09.12., 00:42 „richtige Stores … Kaufen“ (`mechaniken-plan.md` H2), Stand 09.12.
+- Entscheidung 14.11., 02:21 „Essen wirkt“ (`geplant-nicht-im-plan.md` 2), Stand 09.12.; Ausbau 27.11. „Leben, Tod, Krankenhaus“ (`bauzettel-leben-ab.md`, Regeln `leben.js` REGELN: essen_plus 10, satt_s 2 h, verband_plus 25).
+- Entscheidung 25.11. Loswerden „Beschreibung ändern (Kleidung, Auto)“ (`polizei2.js` Kopf, `aktionen.js` Q_POL), Stand 25.11.
+- `daten/wirtschaft.json` (Waren und Grundpreise 1996), Stand 25.11.; Vorbild San Andreas: Essen gibt Leben (`re3-studie.md` 36).
+- Kurzstand H Frage 14 (Vorschlag Lauf H 16).
+
+## Annahmen (vor dem Bau an den Daten geprüft)
+1. Die Waren mit Essen gibt es so in `daten/wirtschaft.json`: Döner oder Mahlzeit (imbiss), Currywurst, Pommes, Mittagessen, Bockwurst, Brötchen, Stück Kuchen (bäckerei, café) – geprüft (Liste aller Arten ausgegeben).
+2. Preise: Aktion „Essen am Imbiss“ zahlt `leben-daten.json` preis 5,0 = Döner 5,0 der Wirtschaft (gleich); Verband 12 DM = Arznei 12,0 (gleich); **Jacke 139 DM (polizei2 REGELN) ≠ Kleidungsstück 49 DM** (Wirtschaft) – im Laden gilt der Zettel (WH90), Frage 16.
+3. Vor H2b3 hing in keinem Kleidungsgeschäft etwas (`lw-vorher-lauf18.txt`: 0 Kleidungsgeschäfte mit Store), danach 39.
+4. In der Welt sind `__leben().L` und `__polizei2().Q` die Kerne, die auch die Aktionen benutzen (`leben_probe.js` Z. 96, `polizei2_probe.js` Z. 70) – nachgesehen.
+5. `leben.darf_handeln()` sperrt Krankenhaus, Gewahrsam/geschützt, im Auto, Liegen – dieselbe Sperre wie `iss()`; `polizei2.frei_fuer_handlung()` sperrt Gewahrsam und Unterschlupf – wie `kaufe_kleidung()`.
+
+## Verbindungsplan
+| Verbindung | Weg | Darf nie | Gemessen |
+|---|---|---|---|
+| Laden → leben.js | `ware_darf(art)` vor dem Bezahlen, `ware_wirkt(art, {laden, kosten})` danach (MH-H H2b3) | zahlen ohne Wirkung; wirken ohne Zahlung; Essen trotz satt/gesund | LW1, LW2, LW3, LW6 |
+| Laden → polizei2.js | `ware_darf()`, `ware_wirkt({laden})` (MH-H H2b3) | Kleidung in Gewahrsam; Kauf ohne neue Kleidung | LW4 |
+| Laden → Wirtschaft | wie H2b1: `spieler_kauft` (Preis des Zettels, Lager, Kasse) | Geld an der Wirtschaft vorbei | LW1–LW5 Bargeld/Kasse/Lager |
+| Schicht → Kerne | `laden_theke_schicht.js` übergibt `leben`, `polizei2` | ohne Kern eine Wirkung im Zettel versprechen | Zettel nur mit übergebenem Kern (Kern `_wirkung`) |
+
+## Wahlen (entschieden nach Vorschlag, 09.–11.12., kippbar) – WH88–WH93 in `wahlen-h.md`
+
+## Prüfung zuerst (`test/k3-laden-wirkung.cjs`, rund 13 s; `--gegenprobe` rund 1 min)
+LW0 Wirkung im Zettel nach fester Tabelle, LW1 Essen wirkt, LW2 satt/gesund → nein ohne Bewegung, LW3 Arznei, LW4 Kleidung (auch: jedes Kleidungsgeschäft mit Store hat sie an der Wand; Gewahrsam → nein), LW5 übrige Waren ohne Wirkung, LW6 gesperrt (Auto, Krankenhaus), LW7 kein Geld. Ausgangswert `art/karte3/h-innen/lw-vorher-lauf18.txt`: 6 von 8 rot (LW5, LW7 waren schon richtig). Gegenproben wirkungweg, vorbezahlt, verbandessen, kleidungweg, allesessen, ohnesperre.
+
+## Woran fertig (H2b3)
+LW0–LW7 grün über alle Läden mit Store, Gegenproben 6 von 6 rot, `k3-laden-theke.cjs` grün (jetzt mit Kleidungsstück an der Wand), `k3-leben.cjs`, `k3-polizei2.cjs`, `k3-sucht.cjs` grün, Welttest `k3-laden-theke-welt.cjs` auf der Probe grün. Hauptfassung erst mit Frage 13 (`MH_H2`).

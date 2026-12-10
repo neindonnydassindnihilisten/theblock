@@ -10,3 +10,4 @@ HT6 grün
 HT7 grün
 HT8 grün
 ALLES GRÜN
+rc 0

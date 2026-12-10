@@ -1,0 +1,11 @@
+Läden mit Store 249, Haken 443, Kleidungsgeschäfte 0 · Wirkung satt 80, heilt 16, kleidung 0, kippen 31, ohne 316
+LW0 ROT 97 · 100471: L338 Döner oder Mahlzeit Wirkung null statt "satt" · 100485: L335 Döner oder Mahlzeit Wirkung null statt "satt" · 100903: L083 Arznei Wirkung null statt "heilt" · 100904: L116 Stück Kuchen Wirkung null statt "satt" · 100922: L066 Stück Kuchen Wirkung null statt "satt" · 100938: L111 Döner oder Mahlzeit Wirkung null statt "satt"
+LW1 ROT 320 · 100471: L338 Döner oder Mahlzeit Leben +0 · 100471: L338 Döner oder Mahlzeit satt bis 0 statt 45000 · 100471: L338 Döner oder Mahlzeit Mahlzeiten +0 · 100471: L338 Döner oder Mahlzeit kein Ereignis spieler_geheilt (essen, laden, kosten) · 100485: L335 Döner oder Mahlzeit Leben +0 · 100485: L335 Döner oder Mahlzeit satt bis 0 statt 45000
+LW2 ROT 320 · 100471: L338 Döner oder Mahlzeit satt: Kauf ging · 100471: L338 Döner oder Mahlzeit satt: b 999500 → 999000 · 100471: L338 Döner oder Mahlzeit gesund: Kauf ging · 100471: L338 Döner oder Mahlzeit gesund: b 999000 → 998500 · 100485: L335 Döner oder Mahlzeit satt: Kauf ging · 100485: L335 Döner oder Mahlzeit satt: b 999500 → 999000
+LW3 ROT 80 · 100903: L083 Arznei Leben +0 statt +25 · 100903: L083 Arznei Verbände +0 · 100903: L083 Arznei kein Ereignis spieler_geheilt (verband, laden, kosten) · 100903: L083 Arznei gesund: Kauf ging · 100903: L083 Arznei gesund: b 998800 → 997600 · 101031: L126 Arznei Leben +0 statt +25
+LW4 ROT 2 · -: kein Kleidungsgeschäft mit Store (nicht geprüft) · -: Fahndung nicht geprüft
+LW5 grün
+LW6 ROT 960 · 100471: L338 Döner oder Mahlzeit im Auto: Kauf ging · 100471: L338 Döner oder Mahlzeit im Auto: b 998500 → 998000 · 100471: L338 Döner oder Mahlzeit Krankenhaus: Kauf ging · 100471: L338 Döner oder Mahlzeit Krankenhaus: b 998000 → 997500 · 100471: L338 Döner oder Mahlzeit Gewahrsam: Kauf ging · 100471: L338 Döner oder Mahlzeit Gewahrsam: b 997500 → 997000
+LW7 grün
+LW8 ROT 1 · -: ohne Kern nicht geprüft
+ERGEBNIS ROT (7 Regeln)

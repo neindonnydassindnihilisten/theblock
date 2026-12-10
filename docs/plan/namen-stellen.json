@@ -234,6 +234,14 @@
    "anzahl": 3,
    "strang": "M",
    "paket": "K3b"
+  },
+  {
+   "datei": "tools/karte3/laden_theke_schicht.js",
+   "wo": "MH-H H2b3: Zettel-Zeile Wirkung (macht satt, heilt etwas / heilt / neue Kleidung / Zigaretten) und Gründe (Schon satt, Nicht nötig, Nicht jetzt, Nein)",
+   "art": "Text",
+   "anzahl": 8,
+   "strang": "H",
+   "paket": "H2b3"
   }
  ]
 }
