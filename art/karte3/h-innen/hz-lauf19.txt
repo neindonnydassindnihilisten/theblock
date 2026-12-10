@@ -1,0 +1,3 @@
+HZ1 Körper ohne Weg nach draußen: 0
+HZ1 grün
+rc=0

@@ -1,0 +1,21 @@
+HL0 Ladentüren der Karte 443, ohne Körper mit Raster 0; Läden an Körpern mit Raster 448 in 439 Körpern
+HL1 grün
+HL2 grün
+HL3 grün
+HL4 grün
+HL5 grün
+HL6 grün
+HL7 grün
+HL8 grün
+HL9 grün
+HL10 grün
+HL11 grün
+HL12 grün
+HL13 grün
+HL14 grün
+HL15 grün
+HL16 grün
+Zeit der Läden je Körper (Zusatz): Mittel 12.3 ms, höchstens 164 ms ROT (höchstens bei 101342; die fünf größten 101342 164, 107508 76, 100485 72, 107240 52, 103168 52)
+HL15 Ausnahmen (Körper dahinter ohne jeden anderen Weg, Frage 13): 2 – 101342: 1193.5,815.9 (L367) | 102292: 584.8,813.8 (L409)
+HL7 Ausnahmen (jeder Raum Außentür, mit Durchgang ohne anderen Weg; Frage 13, 10.12.): 1 – 102292: L409 (64 m², 4 Räume, 1 Durchgang ohne anderen Weg)
+NICHT GRÜN

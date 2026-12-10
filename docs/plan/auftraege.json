@@ -42538,20 +42538,28 @@
     {
      "nr": 1,
      "text": "HL7-Ausnahme nach Frage 13; Ladenprüfung über alle Läden grün; Gegenproben rot; --ohne-ausnahme7 macht 102292 rot",
-     "status": "offen",
+     "status": "erfüllt",
      "pruefung": [
       {
        "art": "datei",
        "datei": "art/karte3/h-innen/hl-lauf19.txt",
        "enthaelt": [
-        "ALLES GRÜN"
+        "HL7 grün",
+        "HL7 Ausnahmen (jeder Raum Außentür, mit Durchgang ohne anderen Weg; Frage 13, 10.12.): 1 – 102292: L409"
        ]
       },
       {
        "art": "datei",
        "datei": "art/karte3/h-innen/hl-gegenprobe-lauf19.txt",
        "enthaelt": [
-        "von 19 rot"
+        "Gegenproben 19 von 19 rot"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hl7-ausnahme-gegenprobe-lauf19.txt",
+       "enthaelt": [
+        "wäre Ausnahme nach Frage 13, steht aber nicht in der Sollliste"
        ]
       }
      ]
@@ -42559,7 +42567,44 @@
     {
      "nr": 2,
      "text": "Hauptfassung mit MH_H2=1, Ladetest grün, Welttests Läden auf der Hauptfassung grün, Ablage AKTUELL",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/ladetest-lauf19.txt",
+       "enthaelt": [
+        "LADETEST: ok"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/k3-laden-welt-hauptfassung-lauf19.txt",
+       "enthaelt": [
+        "ALLES GRÜN"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/k3-laden-theke-welt-hauptfassung-lauf19.txt",
+       "enthaelt": [
+        "ALLES GRÜN"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/k3-laden-wirkung-welt-hauptfassung-lauf19.txt",
+       "enthaelt": [
+        "ALLES GRÜN"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/h-innen/hz-lauf19.txt",
+       "enthaelt": [
+        "HZ1 grün"
+       ]
+      }
+     ]
     }
    ],
    "gelesen": {
@@ -42595,7 +42640,10 @@
     "f4": "k3-laeden-innen.cjs vor und nach (Ausgangswert hl-lauf15.txt: HL7 1 rot), --ohne-ausnahme7 als Gegenprobe; Welttests der Läden auf der neuen Hauptfassung",
     "f5": "im Hauptspiel Sprungpunkte Test: Laden kaufen / Laden begehbar / Kneipe innen – Tresen, Verkäufer, Waren; sieht der Projektinhaber in der neuen AKTUELL-Datei",
     "f6": "Prüfregel allein, dann Bau; Erzeuger, Motor, Karte, Raster unberührt"
-   }
+   },
+   "pruefer": "Zweiter Prüfer (Subagent) über die HL7-Ausnahme: 5 Befunde – (1) Nähe statt Zugang, (2) jede Öffnung zählte, (3) Durchgangsraum ohne Öffnung fiel nur zufällig durch, (4) Gegenproben fehlten, (5) keine feste Liste. Alle behoben in Fassung 9b: Öffnung führt ≥ 0,6 m in den Raum, nur tuer oder Durchgang ohne anderen Weg, Raum auf dem einzigen Weg (Flutung ohne den Raum), Sollliste ['102292:L409'], Gegenproben ohnedurchgangsraum/zweitertuer/mitweg/ohnesoll 4 von 4 rot.",
+   "ergebnis": "H2 fertig: HL1–HL16 grün über 448 Läden (Ausnahme HL7 genau 102292/L409), Zeit der Läden rot (höchstens 164 ms am ersten, kalten Körper 101342; Erzeuger seit Lauf 15 unverändert, warm 62 ms – Umgebung, nicht gelockert, offen). Hauptfassung c989ee33f02e mit MH_H2=1, Ladetest ok, Welttests Laden/Theke/Wirkung/Zugang grün, AKTUELL_2026-12-10 im Projekt.",
+   "status": "erledigt"
   }
  ]
 }
