@@ -1,9 +1,9 @@
 {
- "status": "frei",
- "start": "2026-12-10 01:50",
- "herzschlag": "2026-12-10 02:1x",
+ "status": "läuft",
+ "start": "2026-12-10 02:49",
+ "herzschlag": "2026-12-10 02:49",
  "strang": "H",
- "auftrag": "2026-12-10-0150-h2fertig",
- "paket": "H2 fertig und im Hauptspiel (Lauf 19, AKTUELL sha1 c989ee33f02e); nächstes: Fensterlöcher aufs gemalte Fenster (Frage 8, Befund Ladenfront)",
- "notiz": "Lauf H 19 (2026-12-10 01:50–02:1x): Frage 13 → HL7-Ausnahme 102292 (Fassung 9b nach zweitem Prüfer), Hauptfassung mit MH_H2=1, Ladetest ok, Welttests Läden grün; Zeit der Läden am kalten ersten Körper rot (offen)"
+ "auftrag": "2026-12-10-0248-hfenster",
+ "paket": "Löcher aufs gemalte Fenster (Frage 8, Befund Ladenfront)",
+ "notiz": "Lauf H 20 (2026-12-10 02:49–): Frage 8"
 }
