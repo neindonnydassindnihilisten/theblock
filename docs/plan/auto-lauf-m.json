@@ -1,9 +1,9 @@
 {
- "status": "frei",
- "start": "2026-12-10 02:18",
- "herzschlag": "2026-12-10 02:44",
+ "status": "läuft",
+ "start": "2026-12-10 03:18",
+ "herzschlag": "2026-12-10 03:18",
  "strang": "M",
- "auftrag": "2026-12-10-0218-f2",
- "paket": "F2 fertig (Lenkrad doppelt behoben; Welttest grün, Gegenprobe rot, Ladetest ok, AKTUELL c1c4eda025b5); nächstes M1b, dann M1c",
+ "auftrag": "2026-12-10-0319-m1b",
+ "paket": "M1b (Lauf beginnt)",
  "notiz": "Eigene Sperre seit 09.12., 01:30 (gleichzeitig bauen) · Hinweis Lauf H (2026-12-09 01:36): M0 macht der H-Lauf seit 00:48 (Auftrag 2026-12-09-0048-m0); steht M0 noch nicht in erledigt_m, nicht doppelt anfangen – mit M1 beginnen."
 }
