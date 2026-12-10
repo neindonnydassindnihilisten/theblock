@@ -1,0 +1,9 @@
+Gemessen {"haeuser":26,"felder":783,"mitTabelle":783,"ohneTabelle":0,"ohneStuecke":0,"familien":["g","og","S","L"],"groessteAbweichung":"0.540"}
+je Bild g_eg_f0 80× max 0.130 | g_eg_f1 69× max 0.103 | g_eg_t 21× max 0.192 | k_og0 48× max 0.140 | k_og1 45× max 0.100 | k_og2 33× max 0.070 | k_og3 16× max 0.110 | k_og4 54× max 0.150 | k_og5 49× max 0.100 | k_og6 36× max 0.095 | k_og7 17× max 0.115 | ri_og0 40× max 0.115 | ri_og1 38× max 0.115 | ri_og2 34× max 0.115 | ri_og3 29× max 0.115 | ri_og4 44× max 0.205 | ri_og5 41× max 0.205 | ri_og6 36× max 0.205 | ri_og7 31× max 0.205 | ri_kiosk_l 1× max 0.250 | ri_kiosk_r 1× max 0.540 | l_schau0 1× max 0.148 | l_tuer0 1× max 0.055 | l_schau1 1× max 0.182 | l_tuer1 1× max 0.080 | l_schau2 5× max 0.302 | l_tuer2 5× max 0.052 | l_schau6 2× max 0.113 | l_tuer6 2× max 0.085 | l_schau9 1× max 0.205 | l_tuer9 1× max 0.090
+L145 {"key":"l_schau2","v":48,"nr":102455,"feld":[0,1,0,1],"loch":[0.075,0.925,0.105,0.755],"markiseFrei":5100,"flip":false}
+HF8a ROT  783 von 783 Feldern neben dem gemalten Fenster, z. B. [{"key":"g_eg_f0","nr":101676,"loch":[0.27,0.73,0.165,0.625],"soll":[0.29,0.8,0.163,0.63],"d":0.07},{"key":"g_eg_f0","nr":101676,"loch":[0.27,0.73,0.165,0.625],"soll":[0.29,0.8,0.163,0.63],"d":0.07},{"key":"g_eg_f0","nr":102450,"loch":[0.3,0.7,0.165,0.625],"soll":[0.29,0.8,0.163,0.63],"d":0.1}]
+HF8b ROT  Markise nicht ganz gezeichnet: {"key":"l_schau2","v":48,"nr":102455,"feld":[0,1,0,1],"loch":[0.075,0.925,0.105,0.755],"markiseFrei":5100,"flip":false}
+HF8c ok
+Datei probe-h.html sha1 a14e977bbd05
+GEGENPROBE achse: HF8a und HF8b schlagen an
+rc 0

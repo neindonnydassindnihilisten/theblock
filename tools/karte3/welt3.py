@@ -2576,7 +2576,7 @@ if os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1' and D.get('r
     assert html.count(_alt) == 1, 'H1c: Stelle im Motor nicht genau einmal gefunden'
     html = html.replace(_alt, "if(window.__hiZeichne)rufe+=__hiZeichne(setz,kr);" + _alt)
     _k = html.rindex('</script></body></html>')
-    html = html[:_k] + '</script><script>' + (open('src/k3/innen_laden.js').read() + '\n;' if os.environ.get('MH_H2') == '1' else '') + open('src/k3/innen_gen.js').read() + '\n;' + open('tools/karte3/haus_innen_schicht.js').read() + html[_k:]   # MH-H H2a: Ladenmodul vor dem Erzeuger
+    html = html[:_k] + '</script><script>' + (open('src/k3/innen_laden.js').read() + '\n;' if os.environ.get('MH_H2') == '1' else '') + open('src/k3/innen_gen.js').read() + '\n;' + 'window.__fensterBild=' + json.dumps(json.load(open('art/karte3/h-innen/fensterbild.json'))['bild']) + ';\n' + open('tools/karte3/haus_innen_schicht.js').read() + html[_k:]   # MH-H Fenster (Lauf H 20, Frage 8): Tabelle gemaltes Fenster je Bild vor der Schicht; MH-H H2a: Ladenmodul vor dem Erzeuger
     # MH-H H1b (Auftrag 2026-12-09-1048-h1b): der Raster-Code merkt je Feld die Lage im Bildpuffer (Achse v, Obergeschosse W.ogv) – nur Zahlen, das Bild bleibt byte-gleich
     for _alt, _neu in (("const R=RR(),P=(D.rasterPruef||{})[h.nr];", "const R=RR(),P=(D.rasterPruef||{})[h.nr],HV=k=>grp[k]?grp[k].length/8:0;"),
                        ("achsen:[],og:[]}:null", "achsen:[],og:[],ogv:[]}:null"),

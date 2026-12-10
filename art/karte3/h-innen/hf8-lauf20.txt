@@ -1,0 +1,11 @@
+Gemessen {"haeuser":26,"felder":783,"mitTabelle":783,"ohneTabelle":0,"ohneStuecke":0,"familien":["g","og","S","L"],"groessteAbweichung":"0.002"}
+je Bild g_eg_f0 80× max 0.002 | g_eg_f1 69× max 0.002 | g_eg_t 21× max 0.002 | k_og0 48× max 0.000 | k_og1 45× max 0.000 | k_og2 33× max 0.000 | k_og3 16× max 0.000 | k_og4 54× max 0.000 | k_og5 49× max 0.000 | k_og6 36× max 0.000 | k_og7 17× max 0.000 | ri_og0 40× max 0.000 | ri_og1 38× max 0.000 | ri_og2 34× max 0.000 | ri_og3 29× max 0.000 | ri_og4 44× max 0.000 | ri_og5 41× max 0.000 | ri_og6 36× max 0.000 | ri_og7 31× max 0.000 | ri_kiosk_l 1× max 0.000 | ri_kiosk_r 1× max 0.000 | l_schau0 1× max 0.002 | l_tuer0 1× max 0.002 | l_schau1 1× max 0.002 | l_tuer1 1× max 0.000 | l_schau2 5× max 0.002 | l_tuer2 5× max 0.002 | l_schau6 2× max 0.002 | l_tuer6 2× max 0.000 | l_schau9 1× max 0.002 | l_tuer9 1× max 0.002
+HF8d Innenwand vor dem Loch 53 [[107030,"g_eg_f0",[0.29,0.8,0.165,0.63]],[107031,"g_eg_f0",[0.29,0.8,0.165,0.63]],[107111,"g_eg_f0",[0.29,0.8,0.165,0.63]],[107115,"g_eg_f0",[0.29,0.8,0.165,0.63]],[107115,"g_eg_f0",[0.29,0.8,0.165,0.63]]]
+L145 {"key":"l_schau2","v":48,"nr":102455,"wandVor":0,"feld":[0,1,0,1],"loch":[0.02,0.975,0.405,0.795],"markiseFrei":0,"flip":false}
+HF8a ok
+HF8b ok
+HF8c ok
+HF8d ROT  53 Löcher mit einer Innenwand des Erzeugers davor, z. B. [[107030,"g_eg_f0",[0.29,0.8,0.165,0.63]],[107031,"g_eg_f0",[0.29,0.8,0.165,0.63]],[107111,"g_eg_f0",[0.29,0.8,0.165,0.63]]]
+Datei probe-h.html sha1 a14e977bbd05
+ROT (1)
+rc 1
