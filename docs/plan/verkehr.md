@@ -234,3 +234,7 @@ Erster Abgleich für das System „fahren“. Gelesen wurden die Quellen der Les
 - `docs/plan/verbindungen.md`, Abschnitt 9.2: „Fahren ↔ Welt: eigene Kollision des Autos gegen Häuser und Gelände“. Die Kollision mit anderen Autos des Motors hatte bisher keine Prüfung.
 - `docs/plan/vorbilder.md`: GTA 3 und San Andreas sind das Maß fürs Fahren. Auto gegen Auto blockiert dort nicht auf Abstand.
 - `docs/plan/erfahrungen.md` Abschnitt 3 (Autos und Fahren): noch nicht durchgegangen (Abschnitt 23). Der Eintrag E-V3 im Register bleibt „offen“.
+
+### Abgleich 10.12.2026, 02:2x (Lauf M, Auftrag 2026-12-10-0218-f2, Fehler F2 Lenkrad doppelt)
+- Seit dem Abgleich 03.12. hat sich von der Leseliste nur `docs/plan/erfahrungen.md` geändert, und dort nur die Tabelle in Abschnitt 23 (Stand des Ideen-Durchgangs: Abschnitt 3 „Autos und Fahren“ am 27.11. an Claude gegeben, Wahlen kippbar in `wahlen-a.md`–`wahlen-c.md`). Die übrigen Quellen sind Byte-gleich (Register).
+- Für F2 gelesen: `erfahrungen.md` Abschnitt 3, „Innenraum: In der Ego-Sicht am Steuer ein gezeichneter Innenraum mit Tacho, Drehzahl, Ganganzeige, Radio mit Sendername; beim Schalten nur die linke Hand am Lenkrad“ und Abschnitt 16 „Ego-Sicht mit gezeichneten Händen: je Waffe ein Bild“. → Am Steuer zeichnet das Cockpit (`src/k3/cockpit.js`) Lenkrad und Hände selbst; das Handbild der Spielfassung (`spiel_bilder.js`, Hände je Waffe) gehört nur zu Fuß. E-V3 bleibt „offen“.

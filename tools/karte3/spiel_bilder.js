@@ -31,15 +31,17 @@
   function waffe() {
     const sw = teil('schuss'), w = sw && sw.S && sw.S.hand ? sw.S.hand() : null; if (w) return w;
     const nk = teil('nahkampf'); return nk && nk.K && nk.K.hand ? nk.K.hand() : 'faust'; }
+  // MH-M F2 (Auftrag 2026-12-10-0218-f2, Bauzettel docs/plan/bauzettel-lenkrad-mh.md): im Auto keine Hand – das Cockpit (src/k3/cockpit.js) zeichnet Lenkrad und Hände selbst;
+  // vorher lag hier hand_lenkrad als zweites Lenkrad darüber. D.f2Gegenprobe (Bau mit F2_GEGENPROBE=1) stellt das alte Verhalten für die Gegenprobe her.
   function handBild() {
-    if (window.__auto && window.__auto()) return 'hand_lenkrad';
+    if (window.__auto && window.__auto()) return DD && DD.f2Gegenprobe ? 'hand_lenkrad' : null;
     if (performance.now() < rauchenBis) return 'hand_kippe';
     const w = waffe(), k = 'hand_' + w; return B[k] ? k : 'hand_faust'; }
   function hand() {
     const kam = window.__kam, karte = document.getElementById('spielKarte'), menue = document.getElementById('spielMenue');
     const zeigen = !!(kam && kam.modus === 2) && !(karte && karte.style.display === 'block') && !(menue && menue.style.display === 'block');
-    if (!zeigen) { if (HAND.style.display !== 'none') HAND.style.display = 'none'; return; }
-    const k = handBild(); if (HI.dataset.bild !== k) { HI.dataset.bild = k; HI.src = B[k]; }
+    const k = zeigen ? handBild() : null;   /* MH-M F2: null = keine Hand (im Auto) */
+    if (!k) { if (HAND.style.display !== 'none') HAND.style.display = 'none'; return; } if (HI.dataset.bild !== k) { HI.dataset.bild = k; HI.src = B[k]; }
     HAND.style.width = k === 'hand_lenkrad' ? 'min(44vw,700px)' : 'min(62vw,980px)';
     if (HAND.style.display !== 'block') HAND.style.display = 'block'; }
   setInterval(hand, 120);

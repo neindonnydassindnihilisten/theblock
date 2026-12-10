@@ -42644,6 +42644,39 @@
    "pruefer": "Zweiter Prüfer (Subagent) über die HL7-Ausnahme: 5 Befunde – (1) Nähe statt Zugang, (2) jede Öffnung zählte, (3) Durchgangsraum ohne Öffnung fiel nur zufällig durch, (4) Gegenproben fehlten, (5) keine feste Liste. Alle behoben in Fassung 9b: Öffnung führt ≥ 0,6 m in den Raum, nur tuer oder Durchgang ohne anderen Weg, Raum auf dem einzigen Weg (Flutung ohne den Raum), Sollliste ['102292:L409'], Gegenproben ohnedurchgangsraum/zweitertuer/mitweg/ohnesoll 4 von 4 rot.",
    "ergebnis": "H2 fertig: HL1–HL16 grün über 448 Läden (Ausnahme HL7 genau 102292/L409), Zeit der Läden rot (höchstens 164 ms am ersten, kalten Körper 101342; Erzeuger seit Lauf 15 unverändert, warm 62 ms – Umgebung, nicht gelockert, offen). Hauptfassung c989ee33f02e mit MH_H2=1, Ladetest ok, Welttests Laden/Theke/Wirkung/Zugang grün, AKTUELL_2026-12-10 im Projekt.",
    "status": "erledigt"
+  },
+  {
+   "id": "2026-12-10-0218-f2",
+   "zeit": "2026-12-10 02:18",
+   "eingetragen": "2026-12-10 02:2x",
+   "wortlaut": "Geplanter Lauf Strang M (strang-lauf.md 6b), nächstes Paket nach K3b laut mechaniken-plan.md (Wünsche 10.12., 01:52): F2 – Fehler Lenkrad doppelt in der Ich-Sicht beim Fahren.",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "fahren",
+   "deutung": "Gemeldeter Fehler (Regel 3: ohne Rückfrage beheben). Im Auto zeigt spiel_bilder.js keine Hand mehr, das Cockpit (cockpit.js) zeichnet sein Lenkrad mit eigenen Händen. Prüfung zuerst (Welttest mit Ausgangswert), Gegenprobe, Hauptfassung neu, Ladetest.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Welttest F2: Ich-Sicht im Auto – #spielHand unsichtbar, Lenkrad genau einmal (Cockpit); zu Fuß mit Waffe in der Ich-Sicht Hand sichtbar; Ausgangswert auf der Hauptfassung vor dem Fix rot",
+     "status": "offen",
+     "pruefung": []
+    },
+    {
+     "nr": 2,
+     "text": "Gegenprobe: Datei mit altem Verhalten (Hand im Auto) macht den Welttest rot",
+     "status": "offen",
+     "pruefung": []
+    },
+    {
+     "nr": 3,
+     "text": "Hauptfassung neu (alle fertigen Pakete beider Stränge), Ladetest ok, Ablage AKTUELL",
+     "status": "offen",
+     "pruefung": []
+    }
+   ]
   }
  ]
 }

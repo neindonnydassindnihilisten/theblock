@@ -7,7 +7,7 @@
 //  B3 alle eingebetteten Bilder laden (D.kit und D.spielBild: naturalWidth > 0)
 //  B4 Menü L: am Kiosk steht das Ladenbild der Ladenart von wi.hier; beim Autohändler trägt jeder Kauf-Eintrag das Bild seines Modells
 //  (Zeit: feste Rechenschritte __schritt statt Warten, F21; die Hände werden vor jedem Ablesen einmal neu gezeichnet – dieselbe Funktion wie im Takt)
-//  B5 Hände: in der Ich-Sicht sichtbar, in der Sicht von oben nicht; Bild passt zur Waffe in der Hand (Faust, nach Wechsel Baseball), im Auto das Lenkrad
+//  B5 Hände: in der Ich-Sicht sichtbar, in der Sicht von oben nicht; Bild passt zur Waffe in der Hand (Faust, nach Wechsel Baseball), im Auto keine Hand (F2, 10.12.: das Cockpit zeichnet Lenkrad und Hände)
 // --gegenprobe: Datei, die mit SPIEL_BILDER_GEGENPROBE=fachwerk gebaut ist (Fachwerk-Regel aus) – B2 muss rot werden; Rückgabewert 0, wenn B2 rot ist
 const { chromium } = require('playwright');
 const datei = process.argv.slice(2).find(a => !a.startsWith('--')), GEGEN = process.argv.includes('--gegenprobe');
@@ -109,7 +109,7 @@ if (!datei) { console.log('Aufruf: node k3-bilder-welt.cjs <datei> [--nur=B1,B2]
     z = await zustand(); ok('B5', !z.da, 'Sicht von oben: Hände sichtbar');
     const imAuto = await p.evaluate(() => { window.__sicht(2); return !!(window.__autoHer && window.__autoHer()); }); await p.waitForTimeout(1200);
     ok('B5', imAuto, 'Auto hierher hat nicht geklappt');
-    z = await zustand(); if (imAuto) ok('B5', z.da && z.bild === 'hand_lenkrad', 'im Auto, Ich-Sicht: ' + z.bild + ' statt hand_lenkrad');
+    z = await zustand(); if (imAuto) ok('B5', !z.da, 'im Auto, Ich-Sicht: Hand ' + z.bild + ' sichtbar – das Cockpit hat eigene Hände (F2, Auftrag 2026-12-10-0218-f2; vorher Soll hand_lenkrad = zweites Lenkrad)');
     info.push('B5 zuletzt: ' + JSON.stringify(z));
   }
 

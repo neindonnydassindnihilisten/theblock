@@ -1750,6 +1750,7 @@ if _SB and os.environ.get('SPIEL_KIT') == '1':
     for _r, _k in _WARE: D['spielBild'][_k] = _url('art/spiel/ware/' + _k[5:] + '.webp')
     for _k in _HAENDE: D['spielBild']['hand_' + _k] = _url('art/spiel/hand/' + _k + '.webp')
     D['spielBildRegeln'] = dict(FASSADEN=_SB_FAS, LADEN=_LADEN, AUTO=_AUTO, WARE=_WARE)
+    if os.environ.get('F2_GEGENPROBE') == '1': D['f2Gegenprobe'] = 1          # MH-M F2: Gegenprobe – Hand im Auto wie vor dem Fix (test/k3-lenkrad-welt.cjs --gegenprobe)
 # SPIELFASSUNG Ende
 # SPIELFASSUNG Anfang: Fassaden-Raster (Auftrag 2026-12-06-1638-raster, Bauzettel docs/plan/bauzettel-raster.md) – nur mit SPIEL_KIT=1 und
 # SPIEL_RASTER=probe (Körper bis 45 m um 5 Probestellen, Regel 18; Bilder der Stilprobe nur an Altbau/Mitte) oder SPIEL_RASTER=stadt (überall, nur Platzhalter).
