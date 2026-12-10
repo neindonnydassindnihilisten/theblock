@@ -1,0 +1,13 @@
+Sturzkarte: dist/der-block-kartenrunde-s1.html · Raster 1.5 m · 1476881 begehbare Punkte
+A  Sturz auf Fahrbahn, Gehweg oder Platz (über 1 m)                              0 Schritte an    0 Stellen
+B  Stufe auf Fahrbahn, Gehweg oder Platte (0,35 bis 1 m: steiler als 23 %, die Karte erlaubt höchstens 22 %)      0 Schritte an    0 Stellen
+F  Stufe oder steiles Stück auf Hof oder Platz (0,3 bis 1 m)                     0 Schritte an    0 Stellen
+C  Brückenplatte endet mitten auf der Straße                                     0 Schritte an    0 Stellen
+D  Brückenrand ohne Geländer (Platte zum Gelände daneben, über 1 m)              0 Schritte an    0 Stellen
+E  Hang steiler als 1 : 1,5 (Wiese, Ufer)                                        0 Schritte an    0 Stellen
+G  Buckel oder Kante beim Gehen auf Straße oder Platte (Sprung über 15 cm gegen das Gefälle davor und danach)      0 Schritte an    0 Stellen
+H  Kante auf oder an einem Platz (über 0,5 m auf 3 m; Fehler)                    0 Schritte an    0 Stellen
+I  Steile Kante am Ufer auf befestigtem Boden (über 0,35 m auf 0,5 m; Fehler)      0 Schritte an    0 Stellen
+J  Gebaute Kante abseits der Straße (Hofkante, Stützmauer; kein Fehler)          0 Schritte an    0 Stellen
+Bild: /tmp/kr/sturz.png
+rc=0

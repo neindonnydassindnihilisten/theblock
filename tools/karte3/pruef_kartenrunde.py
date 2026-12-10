@@ -8,7 +8,7 @@ from shapely.geometry import Polygon, Point, MultiPolygon
 from shapely.prepared import prep
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(ROOT)
-SOLL = dict(bauten=15, taxistaende=5, telefonzellen=(220, 240), baustellen=10, linien=5, halte=34, laeden_bhf=50, arbeitsplaetze=24000)
+SOLL = dict(bauten=15, taxistaende=5, telefonzellen=(220, 240), baustellen=10, linien=6, halte=37, laeden_bhf=50, arbeitsplaetze=24000)
 
 a = sys.argv[1:]
 KR = json.load(open(a[0])) if a and os.path.exists(a[0]) else None
@@ -17,7 +17,7 @@ H1 = json.load(open(a[1])) if len(a) > 1 else None
 D = json.load(open('art/karte3/geo/stand-l2.json')); L = json.load(open('art/karte3/lage.json'))
 SR = MultiPolygon([Polygon(r[0], r[1:]) for r in D['strassenraum']]).buffer(0); SRp = prep(SR.buffer(-0.5))
 WA = MultiPolygon([Polygon(w['p']) for w in L['wasser']]).buffer(0); WAp = prep(WA)
-GR = {g['id']: MultiPolygon([Polygon(r[0], r[1:]) for r in g['p']]).buffer(0) for g in D['grundstuecke']}
+GR = {g['id']: MultiPolygon([Polygon(r[0], r[1:]) for r in g['p']]).buffer(0) for g in D['grundstuecke'] + H0.get('ersatz_grund', [])}   # mit den Ersatz-Grundstücken der Wohnhöfe (Bahnhofsviertel)
 befunde = []; zeilen = []
 def befund(t): befunde.append(t)
 def zeile(t): zeilen.append(t); print(t)
@@ -59,7 +59,7 @@ geom = lambda K: {(k['haus'], k['teil'], json.dumps(k['p'])) for k in K if k['ha
 anders = geom(H0['koerper']) - geom(H1['koerper']) - {g for g in geom(H0['koerper']) if g[0] in weg}
 if anders: befund(f'{len(anders)} Körper in Form oder Lage geändert, z. B. {list(anders)[:2]}')
 # 3 Orte: nicht auf der Fahrbahn, nicht im Haus, nicht im Wasser
-koerper = [Polygon(k['p']) for k in H1['koerper'] if k.get('k', 1)]
+KK = [k for k in H1['koerper'] if k.get('k', 1)]; koerper = [Polygon(k['p']) for k in KK]   # das eigene Zeichen eines Orts (Zelle, Wartehaus, Schild) zählt nicht als Haus
 from shapely.strtree import STRtree
 baum = STRtree(koerper)
 O = KR['orte']; zz = collections.Counter(o['art'] for o in O)
@@ -72,7 +72,7 @@ for o in O:
     if o['art'] == 'baustelle': continue
     p = Point(o['x'], o['y'])
     if WAp.contains(p): schlecht['im Wasser'] += 1
-    if any(koerper[i].contains(p) for i in baum.query(p)): schlecht['im Haus'] += 1
+    if any(koerper[i].contains(p) for i in baum.query(p) if KK[i]['haus'] != o['n']): schlecht['im Haus'] += 1
     if o.get('fahrbahn'): schlecht['auf der Fahrbahn'] += 1
 if schlecht: befund(f'Orte an falscher Stelle: {dict(schlecht)}')
 # 4 Linien und Halte
@@ -85,7 +85,6 @@ for l in LI:
 zeile(f'Läden Bahnhofsviertel {z1["ld"]} (Soll {SOLL["laeden_bhf"]}); Arbeitsplätze {z1["ap"]} (Soll {SOLL["arbeitsplaetze"]})')
 if z1['ld'] != SOLL['laeden_bhf']: befund('Läden Bahnhofsviertel')
 if abs(z1['ap'] - SOLL['arbeitsplaetze']) > 50: befund('Arbeitsplätze')
-platte_ap = sum((k.get('arbeitsplaetze') or 0) - (k0.get('arbeitsplaetze') or 0) for k, k0 in zip(H1['koerper'], H1['koerper']) if False)
 pl0 = sum(k.get('arbeitsplaetze') or 0 for k in H0['koerper'] if str(k.get('viertel')).startswith('Platte'))
 pl1 = sum(k.get('arbeitsplaetze') or 0 for k in H1['koerper'] if str(k.get('viertel')).startswith('Platte'))
 zeile(f'Arbeitsplätze Platte {pl0} → {pl1}')
@@ -93,7 +92,7 @@ if pl1 > pl0: befund('Arbeitsplätze in der Platte gewachsen')
 # 6 Zustand und Fachwerk
 GS = KR['regeln']['zustand_grund']; st = collections.defaultdict(collections.Counter)
 for k in H1['koerper']:
-    if k.get('zustand'): st[k.get('viertel')][k['zustand']] += 1
+    if k.get('zustand') and not (k['zustand'] == 1 and k.get('am_markt')): st[k.get('viertel')][k['zustand']] += 1   # frisch saniert am Markt ist die Ausnahme des Bauzettels („nur einzeln am Markt“)
 for v, c in sorted(st.items()):
     g = GS.get(v); ok = g is None or all(abs(s - g) <= 1 for s in c)
     zeile(f'Zustand {v}: {dict(sorted(c.items()))} (Grundstufe {g})')

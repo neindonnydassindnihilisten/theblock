@@ -1,0 +1,26 @@
+Ausgangswert (haeuser.json): Körper 5101, Häuser 3485, Bewohner 116992, Arbeitsplätze 5746, Läden Bahnhofsviertel 20 (belegt 17), Fachwerk Altstadt 574/1274, Zustand gesetzt 0
+Nach der Kartenrunde: Körper 5524, Häuser 3744, Bewohner 116205, Arbeitsplätze 24000, Läden Bahnhofsviertel 50 (belegt 44), Fachwerk Altstadt 566/1257, Zustand gesetzt 5243
+Bauten: 15 (Soll 15)
+Häuser weg: 28 (gewollt 28); Bewohner 116992 → 116205 (-787)
+Orte: {'halt': 33, 'taxistand': 5, 'telefonzelle': 230, 'baustelle': 10}
+Linien 6, Halte 37 (Soll 6, 37)
+Läden Bahnhofsviertel 50 (Soll 50); Arbeitsplätze 24000 (Soll 24000)
+Arbeitsplätze Platte 91 → 91
+Zustand Altstadt: {2: 274, 3: 837, 4: 251} (Grundstufe 3)
+Zustand Bahnhofsviertel: {2: 75, 3: 185, 4: 69} (Grundstufe 3)
+Zustand Brache: {3: 1, 4: 5} (Grundstufe 4)
+Zustand Feldrand West: {3: 184} (Grundstufe 3)
+Zustand Gewerbe am Güterbahnhof: {2: 110, 3: 60} (Grundstufe 2)
+Zustand Hafen West: {2: 52, 3: 152, 4: 68} (Grundstufe 3)
+Zustand Hafenvorstadt mit der Meile: {2: 77, 3: 210, 4: 66} (Grundstufe 3)
+Zustand Nordvorstadt: {2: 302, 3: 993, 4: 332} (Grundstufe 3)
+Zustand Ostvorstadt: {2: 157, 3: 440, 4: 138} (Grundstufe 3)
+Zustand Platte Ost: {2: 16, 3: 37, 4: 13} (Grundstufe 3)
+Zustand Platte West: {2: 15, 3: 23, 4: 7} (Grundstufe 3)
+Zustand Stadthafen: {2: 9, 3: 15, 4: 8} (Grundstufe 3)
+Zustand Volkspark: {2: 1} (Grundstufe 3)
+Zustand Wallanlagen: {3: 1} (Grundstufe 3)
+Zustand Werk: {4: 46} (Grundstufe 4)
+Fachwerk Vorderhäuser 574 → 566, davon an Markt oder Haupt-/Sammelstraße 0
+
+Ohne Befund.

@@ -1,0 +1,16 @@
+Bauten 15; Häuser weg 28 (Bewohner -787); neue Körper 476; Orte {'halt': 33, 'taxistand': 5, 'telefonzelle': 230, 'baustelle': 10}; Linien 6 mit 37 Halten an 33 Stellen; Läden neu 30, weg 2; Arbeitsplätze 24000; Fachwerk raus 76, rein 76; Sprungpunkte 19
+  KR01 Zweite Pfarrkirche mit Kirchhof kasten Grund 18 Häuser weg 18 Maßstab 0.95 Zugang {'x': 856.4, 'y': 1603.6, 'abstand': 12.5}
+  KR02 Hochbunker kasten Grund 0 Häuser weg 0 Maßstab - Zugang {'x': 350.0, 'y': 1270.9, 'abstand': 27.4}
+  KR03 Stellwerk kasten Grund 0 Häuser weg 0 Maßstab - Zugang {'x': 912.8, 'y': 1051.2, 'abstand': 6.1}
+  KR04 Besetzte Zeile haus Grund 5 Häuser weg 0 Maßstab - Zugang {'x': 224.9, 'y': 1495.7, 'abstand': 0.0}
+  KR05 Feuerwache (Hauptwache) kasten Grund 5 Häuser weg 5 Maßstab 1.0 Zugang {'x': 1325.8, 'y': 1272.9, 'abstand': 0.6}
+  KR06 Rettungswache kasten Grund 1 Häuser weg 1 Maßstab 0.85 Zugang {'x': 1476.5, 'y': 805.5, 'abstand': 1.0}
+  KR07 Betriebshof Bus und Bahn kasten Grund 2 Häuser weg 2 Maßstab 1.0 Zugang {'x': 1747.9, 'y': 1132.3, 'abstand': 6.3}
+  KR08 Taxizentrale haus Grund 1 Häuser weg 0 Maßstab - Zugang {'x': 1027.4, 'y': 1249.8, 'abstand': 0.6}
+  KR09 Spielbank haus Grund 1 Häuser weg 0 Maßstab - Zugang {'x': 1255.7, 'y': 1996.0, 'abstand': 0.0}
+  KR11 Lackierer haus Grund 1 Häuser weg 0 Maßstab - Zugang {'x': 1978.1, 'y': 1187.2, 'abstand': 0.0}
+  KR12 Tuner haus Grund 1 Häuser weg 0 Maßstab - Zugang {'x': 529.8, 'y': 1923.4, 'abstand': 0.0}
+  KR14 Praxis (heilen) haus Grund 1 Häuser weg 0 Maßstab - Zugang {'x': 529.4, 'y': 1566.1, 'abstand': 0.0}
+  KR10 Trabrennbahn anlage Grund 0 Häuser weg 0 Maßstab - Zugang {'x': 224.0, 'y': 511.5, 'abstand': 159.5}
+  KR13 Bastler kasten Grund 0 Häuser weg 0 Maßstab - Zugang {'x': 177.5, 'y': 1294.7, 'abstand': 3.3}
+  KR15 Wache (Polizei) kasten Grund 2 Häuser weg 2 Maßstab 1.0 Zugang {'x': 993.1, 'y': 1191.0, 'abstand': 7.6}

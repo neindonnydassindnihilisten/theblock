@@ -45179,28 +45179,72 @@
    "zeit": "2026-12-10 21:36",
    "eingetragen": "2026-12-10 22:3x",
    "system": "generator",
-   "wortlaut": "Projektinhaber (Projekt-Chat, 10.12., 21:36 MEZ): „Ja“ auf die Frage, ob die eine Kartenrunde von Stufe 1 „Die Stadt steht“ starten soll (Bauliste B1-K1 bis K3 mit K1b, K1c, K1d). Bauzettel Karte als Doc (https://claude.ai/artifact/6FS5sAzh5hTSH8UPvoQT15), zwölf Fragekarten beantwortet 22:14–22:24 MEZ; Platte größer verworfen 22:14 („lassen wir das“).",
+   "wortlaut": "Projektinhaber (Projekt-Chat, 10.12., 21:36 MEZ): „Ja“ auf die Frage, ob die eine Kartenrunde von Stufe 1 „Die Stadt steht“ starten soll (Bauliste B1-K1 bis K3 mit K1b, K1c, K1d). Bauzettel Karte als Doc (https://claude.ai/artifact/6FS5sAzh5hTSH8UPvoQT15), zwölf Fragekarten beantwortet 22:14–22:24 MEZ; Platte größer verworfen 22:14 („lassen wir das“). Antworten des Projektinhabers auf den Karten im Wortlaut (angetippt): Frage 1 „Datenschicht mit Platzhaltern“; Frage 2 „Ja, wie im Plan“; Frage 3 „Ja, wie in der Tabelle“; Frage 4 „24 000“; Frage 5 „50“; Frage 6 „Etwa 230“; Frage 7 „Linien jetzt mitplanen“; Frage 8 „10“; Frage 9 „Eigenes Grundstück“; Frage 10 „1 000 m am Feldrand“; Frage 12 „Ja, wie im Plan“ (22:24), danach im Thread: „trifft sich alles am bahnhof überhaupt?“, „normalerweise läuft doch alles am bahnhof zusammen oder nicht? xD“, „B2 kommt imernoch nicht am Bahnhof vorbei?“ und auf Fassung 2 „ok“ (22:31 MEZ).",
    "okay": {
-    "wortlaut": "Fragekarten 1–10 und 12 angetippt: Datenschicht mit Platzhaltern; Lage wie im Plan; Größe und Vorbild wie in der Tabelle; 24 000; 50; Etwa 230; Linien jetzt mitplanen; 10; Eigenes Grundstück; 1 000 m am Feldrand; Linien ja, wie im Plan",
-    "zeit": "2026-12-10 22:14–22:24 MEZ",
-    "gilt": "ganzer Bauzettel Karte (Stufe 1): Datenschicht art/karte3/kartenrunde-s1.json, Platzhalter-Kästen, Orte als Marken, neue Spieldatei aus dem Fundament; keine Häuser neu, kein Neulauf des Generators"
+    "wortlaut": "Frage 1 „Datenschicht mit Platzhaltern“",
+    "zeit": "2026-12-10 22:14–22:31 MEZ",
+    "gilt": "ganzer Bauzettel Karte (Stufe 1) mit den Antworten auf Fragen 1–10 und dem Linienplan Fassung 2 („ok“ 22:31): Datenschicht art/karte3/kartenrunde-s1.json, Platzhalter-Kästen, Orte als Zeichen, neue Spieldatei aus dem Fundament; keine Häuser neu, kein Neulauf des Generators"
    },
    "anforderungen": [
     {
      "nr": 1,
      "text": "Bauzettel Karte mit Abgleich B1-P1, Quellen, Annahmen, Prüfungen, was nicht gebaut wird; Fragen als Karten",
      "status": "erfüllt",
-     "beleg": "Doc Bauzettel Karte (Stufe 1); Kopie docs/plan/bauzettel-kartenrunde-s1.md"
+     "beleg": "Doc Bauzettel Karte (Stufe 1); Kopie docs/plan/bauzettel-kartenrunde-s1.md",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-kartenrunde-s1.md",
+       "enthaelt": [
+        "## Abgleich vor dem Bau (B1-P1)",
+        "## Quellen",
+        "## Annahmen",
+        "## Erst messen",
+        "Fassung 2"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
-     "text": "Datenschicht kartenrunde-s1.json: 15 Bauten, Linien und Halte, Taxistände, Telefonzellen, Baustellen, Läden Bahnhofsviertel 50, Arbeitsplätze 24 000, Zustand, Fachwerk",
-     "status": "offen"
+     "text": "Datenschicht kartenrunde-s1.json: 15 Bauten, 6 Linien mit 37 Halten, alle am Bahnhof, Taxistände, Telefonzellen, Baustellen, Läden Bahnhofsviertel 50, Arbeitsplätze 24 000, Zustand, Fachwerk",
+     "status": "erfüllt",
+     "beleg": "python3 tools/karte3/pruef_kartenrunde.py art/karte3/kartenrunde-s1.json art/karte3/kartenrunde-s1/haeuser.json → „Ohne Befund.“ (art/karte3/kartenrunde-s1/pruefung.txt)",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/karte3/pruef_kartenrunde.py art/karte3/kartenrunde-s1.json art/karte3/kartenrunde-s1/haeuser.json",
+       "erwartet": [
+        "Ohne Befund\\.",
+        "Linien 6, Halte 37",
+        "Läden Bahnhofsviertel 50 \\(Soll 50\\); Arbeitsplätze 24000",
+        "Bauten: 15"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
-     "text": "Neue Spieldatei aus dem Fundament, nichts überschrieben; Prüfung pruef_kartenrunde.py ohne Befund, Ladetest, Sturzkarte 0",
-     "status": "offen"
+     "text": "Neue Spieldatei aus dem Fundament, nichts überschrieben; Prüfung pruef_kartenrunde.py ohne Befund, Welttest des Fundaments (FU10), Sturzkarte 0, Bildrunde",
+     "status": "erfüllt",
+     "beleg": "dist/der-block-kartenrunde-s1.html (neu, Fundament Byte-gleich nachgebaut); FU10 19/19 (fundament-test.txt), Sturzkarte alle Arten 0 (sturzkarte.txt), Bildrunde 19 Sprungpunkte (bilder/)",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/kartenrunde-s1/fundament-test.txt",
+       "enthaelt": [
+        "FU10 grün: 19 von 19 Teilen (der-block-kartenrunde-s1.html)"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/kartenrunde-s1/sturzkarte.txt",
+       "enthaelt": [
+        "Sturzkarte: dist/der-block-kartenrunde-s1.html",
+        "A  Sturz auf Fahrbahn, Gehweg oder Platz (über 1 m)                              0 Schritte an    0 Stellen"
+       ]
+      }
+     ]
     }
    ]
   }

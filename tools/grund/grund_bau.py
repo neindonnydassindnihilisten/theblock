@@ -1,7 +1,7 @@
 # THE BLOCK – Bau der Grundfassung (Auftrag 2026-12-10-1357-systeme-raus): nur Stadt, Häuser, Licht; keine Spielsysteme.
 # Setzt wie tools/karte3/haeuser_probe.py die Körper aus haeuser.json in eine Kopie der Karte (art/karte3/l3) samt Sprungpunkten der Stadt,
 # und baut dann mit tools/grund/grund_welt.py (liest keine Systemdateien) und dem schlanken Motor tools/grund/grund_motor.html.
-"""Aufruf: python3 tools/grund/grund_bau.py [<haeuser.json>] [<arbeitsordner>] [--aus dist/der-block-fundament.html]   (Ziel seit dem Fundament, 10.12.: die Datei der Grundfassung wird nicht überschrieben)"""
+"""Aufruf: python3 tools/grund/grund_bau.py [<haeuser.json>] [<arbeitsordner>] [--aus dist/der-block-fundament.html]   Kartenrunde: art/karte3/kartenrunde-s1/haeuser.json … --aus dist/der-block-kartenrunde-s1.html   (Ziel seit dem Fundament, 10.12.: die Datei der Grundfassung wird nicht überschrieben)"""
 import math, json, os, sys, shutil, subprocess
 from shapely.geometry import Point, Polygon, MultiPolygon
 import shapely.ops
@@ -20,7 +20,7 @@ if __name__ == '__main__':
     SR = MultiPolygon([Polygon(r[0], r[1:]) for r in D['strassenraum']]).buffer(-2.5)          # Sprungpunkt mitten auf dem Gehweg oder der Fahrbahn
     if H.get('ersetzt'): K['koerper'] = [b for b in K['koerper'] if b.get('n') not in H['ersetzt']]     # Platzhalter, die ein Sonderbau ersetzt (Bahnhof, Auftrag 2026-11-18-1847)
     for k in H['koerper']:
-        K['koerper'].append(dict(n=k['haus'], haus=k['haus'], art=k['art'], p=k['p'], unten=k['unten'], oben=k['oben'], stock=k['stock'], dach=k['dach'], k=1,
+        K['koerper'].append(dict(n=k['haus'], haus=k['haus'], art=k['art'], p=k['p'], unten=k['unten'], oben=k['oben'], stock=k['stock'], dach=k['dach'], k=k.get('k', 1) if k.get('teil') == 'kartenrunde' else 1,   # Kartenrunde: Gerüst begehbar (k = 0)
                                  **({'f': k['f'], 'fr': k['fr'], 'fn': k['fn'], **({'fh': k['fh']} if k.get('fh') else {})} if k.get('f') and len(k['p']) == 4 and not k.get('r3') else {}), **({'r3': k['r3']} if k.get('r3') else {})))
         if k.get('f') and len(k['p']) != 4 and k.get('dachp') and not k.get('r3'):         # der Motor baut das Satteldach nur auf vier Punkten: Dach als eigener flacher Körper auf den Wänden
             K['koerper'].append(dict(n=k['haus'], haus=k['haus'], art=k['art'], p=k['dachp'], unten=round(k['oben'] - 0.05, 2), oben=k['oben'], stock=1, dach=k['dach'], k=0, f=k['f'], fr=k['fr'], fn=k['fn']))
@@ -54,7 +54,10 @@ if __name__ == '__main__':
         neu.append(dict(n='Test: Dächer – ' + o['n'], x=round(q.x, 1), z=round(q.y, 1), blick=round(math.atan2(o['x'] - q.x, -(o['z'] - q.y)), 4), fest=1, neu=1,
                         soll='Dächer aus dem Grundriss (gerades Skelett): Walm- und Satteldach für jeden Grundriss, Giebel an Brandwänden, Seitenflügel mit Pultdach zum Hof, Terrassen mit Geländer, Hallen flach mit Oberlichtern; Häuser tiefer als 16 m in Flügel um einen Hof geteilt. ' + ('Ganze Stadt (19.11.).' if stadt_ else 'Nur an den Probestellen.') + ' Flug-Sicht (4) zeigt die Dächer am besten.',
                         fehlt='Dachziegel, Gauben, Schornsteine, Rinnen' + ('; Eckhäuser noch nicht mit zwei Flügeln, Hof ohne Durchfahrt' if stadt_ else '; der Rest der Stadt hat noch die alten Dächer')))
+    for o in H.get('kr_orte', []):                                          # Kartenrunde Stufe 1 (Auftrag 2026-12-10-2136-kartenrunde-s1): Sprungpunkte „Test: Karte – …“
+        neu.append(dict(n=o['n'], x=o['x'], z=o['z'], blick=o['blick'], fest=1, neu=1, soll=o['soll'], fehlt=o['fehlt']))
     K['orte'] = K['orte'][:1] + neu + [dict(o, **({'neu': 0} if o.get('neu') else {})) for o in K['orte'][1:]]
     json.dump(K, open(os.path.join(ord_, 'karte.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
-    r = subprocess.run([sys.executable, 'tools/grund/grund_welt.py'], env=dict(os.environ, KARTE3=ord_, AUS=aus), capture_output=True, text=True)
+    r = subprocess.run([sys.executable, 'tools/grund/grund_welt.py'], env=dict(os.environ, KARTE3=ord_, AUS=aus, HAEUSER=a[0] if a else 'art/karte3/stadt-haeuser/haeuser.json',
+                                                                        WIRTSCHAFT=H.get('wirtschaft_datei', 'art/karte3/wirtschaft.json')), capture_output=True, text=True)
     print(r.stderr[-1500:] if r.returncode else r.stdout.strip().splitlines()[-1]); sys.exit(r.returncode)   # bei Fehler die Fehlermeldung, nicht die letzte normale Zeile (18.11.: ein Absturz sah aus wie Erfolg)

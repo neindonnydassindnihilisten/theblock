@@ -1,0 +1,39 @@
+grün Fundament in der Spieldatei (window.__welt)
+grün fester Schritt: 1 s = 60 Runden, Uhr +30 s
+      [60,30]
+grün Bilder treiben den Schritt (Runden steigen in 2,5 s)
+      30
+grün Laufen mit W (3 s, mehr als 4 m)
+      6.9 m
+grün Q dreht nicht
+      0
+grün E dreht nicht
+      0
+grün V wechselt reihum 1 → 2 → 0 → 1 → 2
+      [1,2,0,1,2]
+grün 1 bis 4 schalten keine Sicht
+      [1,1,1,1]
+grün ohne Entwickler-Modus: U, K, H, N, X wirkungslos
+      {"u":0,"k":1,"h":false,"n":false,"a":2.3,"x":2.3,"devSicht":"none","devZu":true}
+grün Esc: Pause hält die Uhr an, Esc noch einmal läuft weiter
+      {"a":{"an":true,"dt":0,"dr":0,"tafel":"pause"},"c":{"an":false,"dt":12.5,"tafel":null}}
+grün Entwickler-Modus: U +1 h über springe, K Flug an/aus, H Hilfen, Sprungpunkt
+      {"u":3600,"gerufen":1,"k1":3,"k2":1,"h":true,"sprung":0}
+grün Flug: Leertaste hoch, Strg links runter
+      {"hoch":30,"runter":-15,"m":1}
+grün Speichern/Laden: Stand und Sicherung, gleiche Prüfsumme, veränderter Stand abgelehnt
+      {"s1":true,"s2":true,"keys":["theblock.spielstand","theblock.spielstand.vorher"],"weg":4.6,"l":true,"zurueck":0,"gleich":true,"verfaelscht":{"ok":false,"grund":"Siegel passt nicht (Spielstand verändert)"},"unveraendert":true}
+grün Laden stellt die Bodenhöhe wieder her (unter der Brücke bleibt unten); __taste da
+      {"s":true,"l":true,"steht":-1.5,"taste":"object"}
+grün Schutzfrage „Seite verlassen?“ gesetzt
+      true
+grün Uhr-Haken des Lichts: vorwärts als Zeitsprung, rückwärts abgelehnt
+      {"vor":7200,"zurueck":7200}
+grün Seite 1 ohne Fehler (Browser und Fundament)
+      [] Fundament-Fehler 0
+grün Starttafel: Welt steht bis zum Knopf, dann läuft sie; ?entwickler=1 schaltet den Modus
+      {"st":{"tafel":"start","steht":true,"entw":true},"los":{"tafel":null,"laeuft":true}}
+grün Seite 2 ohne Fehler
+      []
+FU10 grün: 19 von 19 Teilen (der-block-kartenrunde-s1.html)
+rc=0

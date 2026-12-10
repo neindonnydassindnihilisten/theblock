@@ -349,16 +349,17 @@ D = dict(feld=M, w=W, h=H, t=K['t'], gel=GEL_BILD, haus=HAUS, arten=ARTEN, daech
          info=dict(karte=K['name'], stand='Karte 3, L3: Boden und Felder aus der Geometrie' if GEO_FL is not None else 'Karte 3, Schritt 2: Grundstufe (Gelände, Wasser, Kai, Bahn, Hauptstraßen)', haeuser=GEBAEUDE, meter=[W * M, H * M], pruef=PRUEF))
 # ===== Bilder der Stadt =====
 _TU = json.load(open('art/karte3/stadt-haeuser/tueren-spiel.json'))['laeden']
-LAEDEN = [dict(id=_l['id'], art=_l['art'], x=_l['x'], y=_l['y'], tuer=_TU.get(_l['id'], _l.get('tuer'))) for _l in json.load(open('art/karte3/wirtschaft.json'))['laeden']]
+LAEDEN = [dict(id=_l['id'], art=_l['art'], x=_l['x'], y=_l['y'], tuer=_TU.get(_l['id'], _l.get('tuer'))) for _l in json.load(open(os.environ.get('WIRTSCHAFT', 'art/karte3/wirtschaft.json')))['laeden']]
 # Welt-Kit (art/welt/kit, fal 13./14.11.): Texturen für Wände, Dächer und Böden.
 # Der Motor kann sie seit Karte 2 (D.kit, D.fas: je Bauart Fassade und Abtönung); Zuordnung wie tools/welt_bau.py (_FAS, _TON), dazu die Bauarten, die es nur in Karte 3 gibt
 import base64 as _b64
 if True:
     _FAS3 = dict(altbau='f_altbau', hinterhaus='f_altbau', kern='f_kern', mitte='f_mitte', einfach='f_einfach', bude='f_einfach', imbiss='f_einfach', platte='f_platte',
                  halle='f_halle', schuppen='f_halle', kesselhaus='w_beton', damm='b_wiese', bruecke='w_beton', bahnbruecke='w_beton', stuetze='w_beton', mauer='w_beton',
-                 gelaender='w_beton', stuetzmauer='w_beton', stationsdach='w_beton', bahnhof='f_kern', backstein='f_halle', blech='f_halle', beton='w_beton', gelbklinker='f_mitte')
+                 gelaender='w_beton', stuetzmauer='w_beton', stationsdach='w_beton', bahnhof='f_kern', backstein='f_halle', blech='f_halle', beton='w_beton', gelbklinker='f_mitte',
+                 bunker='w_beton', telefon='w_beton', wartehaus='w_beton')   # Kartenrunde Stufe 1 (Auftrag 2026-12-10-2136): Hochbunker Beton, Telefonzelle gelb, Wartehaus grau
     _TON3 = dict(hinterhaus=[.86, .84, .82], schuppen=[.8, .74, .7], bude=[.95, .9, .78], imbiss=[1.0, .92, .76], kesselhaus=[1.12, 1.1, 1.06], damm=[.9, .94, .84], bahnbruecke=[.74, .7, .68],
-                 mauer=[.92, .8, .72], stationsdach=[.62, .66, .64], gelaender=[.45, .47, .5], stuetzmauer=[.95, .93, .9], blech=[.78, .8, .84], gelbklinker=[1.08, 1.0, .8])
+                 mauer=[.92, .8, .72], stationsdach=[.62, .66, .64], gelaender=[.45, .47, .5], stuetzmauer=[.95, .93, .9], blech=[.78, .8, .84], gelbklinker=[1.08, 1.0, .8], bunker=[.82, .82, .8], telefon=[1.25, 1.05, .35], wartehaus=[.7, .78, .82])
     D['kit'] = {f[:-5]: 'data:image/webp;base64,' + _b64.b64encode(open('art/welt/kit/' + f, 'rb').read()).decode() for f in sorted(os.listdir('art/welt/kit')) if f.endswith('.webp')}
     D['fas'] = [[_FAS3.get(a, 'f_mitte'), _TON3.get(a, [1, 1, 1])] for a in D['arten']]
 # Bilder aus „Generierte Visuals“ (Auftrag 2026-12-03-2003-bilder-einbauen, Bauzettel docs/plan/bauzettel-bilder-einbauen.md)
@@ -375,7 +376,7 @@ if True:
     _DRECK = {}                                                                         # Anteil der verdreckten Fassung (_e): überall rund die Hälfte (Kollege 03.12., 20:55: „Mehr Dreck, rund die Hälfte“)
     import hashlib as _hl
     _HJ = {}                                                                            # je Haus und Bauart des Körpers (ein Haus kann Oberlichter, Geländer u. a. tragen)
-    for _k in json.load(open('art/karte3/stadt-haeuser/haeuser.json'))['koerper']:
+    for _k in json.load(open(os.environ.get('HAEUSER', 'art/karte3/stadt-haeuser/haeuser.json')))['koerper']:
         _h = _HJ.setdefault((_k['haus'], _k['art']), dict(art=_k['art'], viertel=_k.get('viertel'), fw=False, bank=False, m=[]))
         _h['fw'] = _h['fw'] or bool(_k.get('fachwerk')); _h['bank'] = _h['bank'] or _k.get('laden_art') == 'bank'
         _h['m'].append((sum(q[0] for q in _k['p']) / len(_k['p']), sum(q[1] for q in _k['p']) / len(_k['p'])))
@@ -453,7 +454,7 @@ if True:
     _GSATZ = {_a: _GTJ['saetze'][_n] for _n in (_GTJ['saetze'] if _GTJ else {}) for _a in _GTJ['saetze'][_n]['arten']}
     import zlib as _rz32
     _RHK = {}
-    _RHJ = json.load(open('art/karte3/stadt-haeuser/haeuser.json'))
+    _RHJ = json.load(open(os.environ.get('HAEUSER', 'art/karte3/stadt-haeuser/haeuser.json')))
     for _k in _RHJ['koerper']: _RHK[(_k.get('haus'), json.dumps(_k['p']))] = _k
     _RHKL = {_l: True for _k in _RHJ['koerper'] if _k.get('laden_leer') for _l in (_k.get('laeden') or [_k.get('laden')]) if _l}   # leerstehende Läden (Hausdaten)
     _RWL = {_l['id']: _l for _l in LAEDEN}
@@ -734,7 +735,7 @@ if True:
     if os.path.exists('art/spiel/grundteile/b_kopfstein.webp'):   # Grundteile (Nacht 07.12.): Böden im Stil der Stilprobe; Maßstab nach Steinen je Kachel (Kopfstein ~26 × 0,18 m, Platten 6 × 0,4 m, Hofpflaster ~28 × 0,1 m)
         _BB.update({103: ('g_hof', '../grundteile/b_hof', 2.8, [1, 1, 1]), 104: ('g_kopf', '../grundteile/b_kopfstein', 4.7, [1, 1, 1]),
                     107: ('g_platten', '../grundteile/b_gehweg', 2.4, [1, 1, 1]), 108: ('g_asphalt', '../grundteile/b_asphalt', 8.0, [1, 1, 1])})
-    _HV = [(sum(q[0] for q in _k['p']) / len(_k['p']), sum(q[1] for q in _k['p']) / len(_k['p']), _k.get('viertel') or '') for _k in json.load(open('art/karte3/stadt-haeuser/haeuser.json'))['koerper']]
+    _HV = [(sum(q[0] for q in _k['p']) / len(_k['p']), sum(q[1] for q in _k['p']) / len(_k['p']), _k.get('viertel') or '') for _k in json.load(open(os.environ.get('HAEUSER', 'art/karte3/stadt-haeuser/haeuser.json')))['koerper']]
     _kd = _KD([(a, b) for a, b, _ in _HV])
     _markt = [_pl for _pl in K.get('plaetze', []) if 'markt' in _pl['n'].lower()]
     from shapely.geometry import Polygon as _Pg
