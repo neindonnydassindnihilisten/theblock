@@ -1,10 +1,10 @@
 {
  "status": "läuft",
  "start": "2026-12-10 11:50",
- "herzschlag": "2026-12-10 11:50",
+ "herzschlag": "2026-12-10 11:58",
  "strang": "H",
- "auftrag": "",
- "paket": "Lauf H 29: Start",
+ "auftrag": "2026-12-10-1150-lager-offen",
+ "paket": "Lauf H 29: Lager offen (Frage 10) – Prüfung HL17/HL18 zuerst, Erzeuger in Arbeit (noch nicht im Zweig)",
  "notiz": "Lauf H 28 · Nächstes: Probe weiter beim Projektinhaber (Fragen 24–27); Liste nach der Mittagsfassung geht vor; sonst Befunde 13/28/EG 3,6, dann Lager offen (Frage 10).",
  "ende": ""
 }

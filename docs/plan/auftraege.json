@@ -44661,6 +44661,21 @@
      "status": "offen"
     }
    ]
+  },
+  {
+   "id": "2026-12-10-1150-lager-offen",
+   "zeit": "2026-12-10 11:50",
+   "eingetragen": "2026-12-10 11:5x",
+   "wortlaut": "Geplanter Lauf Strang H (strang-lauf.md 6b, 10d): Antwort des Projektinhabers zu Frage 10 (10.12., 01:4x, über die Koordination): „Läden ohne Lager bekommen hinten einen offenen Bereich, keine neuen Wände“ – WH66 kippen, Prüfung zuerst. Keine Liste nach der Mittagsfassung da (vor 12:00).",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "haeuser-innen",
+   "deutung": "Erzeuger (innen_laden.js, lagerWand): statt Wand und Tür wird der von der Ladentür entfernteste geeignete Raum ohne neue Wand Lager (rolle „lager“, lagerOffen). Prüfung zuerst: HL17 (keine Wand im Laden-EG, die der Erzeuger ohne Läden nicht auch zieht; außer Hallen, HL16) und HL18 (offenes Lager liegt hinten: weiter von der Ladentür als der Kundenplatz). Alte WH66 bleibt als Gegenprobe lagerwand (HL17 rot). Halle-Lager (WH72) unberührt.",
+   "anforderungen": [],
+   "ende": ""
   }
  ]
 }
