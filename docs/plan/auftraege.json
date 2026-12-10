@@ -44817,6 +44817,47 @@
     "f5": "Bild: kein neues Bild; im Spiel fehlt hinten im Laden eine Wand (z. B. 101608, L490). Sieht der Projektinhaber mit der nächsten Mittagsfassung.",
     "f6": "Kleinster Schritt: nur innen_laden.js (Lager-Schritt, Regal in diesen Läden) und Prüfung. Nicht angefasst: Halle-Lager, Schicht, Motor, Karte, Bilder, Hauptfassung."
    }
+  },
+  {
+   "id": "2026-12-10-1235-codesuche-fahren",
+   "zeit": "2026-12-10 12:35",
+   "eingetragen": "10.12.2026, 12:50",
+   "wortlaut": "Projektinhaber (Chat ausbau-gesamt), Antworten auf die Fragen vom 09.12., 20:4x (eingegangen bis 10.12., 12:35): Abspecken „einfach eine fehlersuche für unnötigen code“; Zeitpunkt „Hier, wenn die Läufe ruhen (Vorschlag)“; zuerst klären „Fahren: Wagen hängt“.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Fahren: Wagen hängt – Ursache bis zur Codezeile nachweisen, nicht beheben, Vorschlag und Frage.",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/codesuche-1012.md",
+       "enthaelt": [
+        "welt_motor.html` Z. 523",
+        "verkehrsleute.js` Z. 156",
+        "wartet auf Okay"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Suche nach unnötigem Code in der Hauptfassung (nur suchen und belegen, nichts entfernen).",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/codesuche-1012.md",
+       "enthaelt": [
+        "## 2. Suche nach unnötigem Code",
+        "5 929 Funktionen"
+       ]
+      }
+     ]
+    }
+   ],
+   "status": "erfüllt",
+   "deutung": "Beides sind Messungen ohne Änderung (Regel 3: erlaubt ohne Rückfrage). Gebaut oder entfernt wird nichts; „wenn die Läufe ruhen“ gilt für einen späteren Bau."
   }
  ]
 }

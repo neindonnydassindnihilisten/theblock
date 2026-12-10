@@ -22,7 +22,7 @@ Einordnung ist **ein erster Blick, Ursache nicht bis zur Codezeile nachgewiesen*
 | aktionen AW2 | Die Sprungpunkte „Test: Aktion – Geldautomat“ und „… Betrag am Geldautomaten“ landen bei „Stelle annehmen“ (L376) statt am Automaten |
 | aktionen AW7 | Kesselhaus-Handlungen (`kh_anziehen`, `kh_waffe_*`, `kh_ware_*`) stehen in der Aktionsschicht, ihr Kern `basis.js` ist nicht eingebaut → Handlungen ohne Inhalt |
 | beutel BU5 | Klingelnde Telefonzelle: nach dem Abnehmen ist der Hörer (Angebot 500 DM) nicht sichtbar |
-| fahren | 5 Hänger auf 3,9 km: Wagen bleibt „kaputt“ hängen bei (1700, 511), (1631, 1399), (226, 775), (1342, 1688), (1144, 1944) |
+| fahren | 5 Hänger: **geklärt 10.12.** (`docs/plan/codesuche-1012.md` Abschnitt 1) – Totalschaden durch Durchfahren geparkter Wagen: sie sind für dein Auto kein Hindernis und kosten je rund 18 %; der Test-Autopilot fährt dabei neben der Spur |
 | innen-nahtlos Y1, Y4 | Nahtlos durch die Tür hinein (Kneipe, Kesselhaus, Lagerhalle) klappt nicht mehr, Sichten drinnen rot |
 | kampfprobe | Browser stürzt ab, auch allein (Software-Grafik ohne Grafikkarte; auf dem echten Rechner prüfen) |
 | menue MW5–MW7 | „Einstellungen“ im Pausenmenü nicht anklickbar (Element nicht sichtbar oder nicht ruhig) |

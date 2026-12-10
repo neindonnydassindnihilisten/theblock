@@ -22,6 +22,9 @@
 - Auftrag 2026-12-09-1819-k1b (18:19, Strang M): Kesselhaus als Basis, Teil K1b fertig – Basis in der Spieldatei (`tools/karte3/basis_schicht.js`, Node `gesamt_c.js`): „Neues Spiel“ mit drei Ladeblättern, Bahnhof mit 0 DM, Ziel Kesselhaus, Einstieg mit Hinweiszeile; Bett (Schlafen, Speichern nur dort), Schrank und Lager mit Auswahl im Menü L; Basis reist in der Seite des Menüs. Welttest `test/k3-basis-welt.cjs` 9/9 (Ausgangswert 0/9), Gegenproben Welt 5/5, Node 27/27; zweiter Prüfer 16 Befunde behoben (offen: Höhe im Auto nicht gemessen). Sprungpunkte „Test: Kesselhaus – …“. Kurzstand `kurzstand-m.md`.
 - Auftrag 2026-12-09-1619-k1 (16:19, Strang M): Kesselhaus als Basis, Teil K1a fertig – Kern `src/k3/basis.js` (Anfang Knast → Anwalt → Schlüssel → Bahnhof mit 0 DM → Kesselhaus; Speichern und Schlafen am Bett; Kleiderschrank; Lager für Waffen und Ware; geführter Einstieg), 7 Zeilen der Aktionsschicht, Speichern drinnen im Kesselhaus; Node 9/9, Gegenproben 25/25. Noch nicht in der Spieldatei (K1b). Quellen-Check „basis“ wartet auf Bestätigung. (Auftrag 2026-12-09-1548-h2a, 15:48: Strang H, siehe kurzstand-h.md.)
 
+## Zuerst (10.12.2026, 13:00): Fahren-Hänger geklärt, Codesuche – Auftrag 2026-12-10-1235-codesuche-fahren (12:35)
+- Ergebnis und Vorschlag: `docs/plan/codesuche-1012.md` (Hänger = Totalschaden durch geparkte Wagen ohne Kollision; kaum unnötiger Code). Gebaut wird erst nach Okay und wenn die Läufe ruhen.
+
 ## Zuerst (09.12.2026, 20:35): Fehlersuche und Abspecken – Auftrag 2026-12-09-1808-fehlersuche (18:08)
 - Fehlersuch-Fassung ist die Abendfassung 09.12. (`dist/der-block-spiel-raster-stadt.html`, sha1 09295aec8c58); keine neue Fassung gebaut.
 - Alle 64 Welt-Tests gegen diese Datei: 46 grün, 18 rot – Liste mit Einordnung `docs/plan/fehlersuche-0912.md` (Teil B zuerst ansehen).

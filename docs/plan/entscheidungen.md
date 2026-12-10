@@ -2059,3 +2059,8 @@ Offen waren `erfahrungen.md` 9, 14, 15, 16, 17, 18 (3, 6, 7, 8, 10, 11, 12 hatte
 - Wunsch 10.12., 01:52 umgesetzt: Hinweis [E] und Menü L zeigen nur Handlungen, die der Kern jetzt annimmt; Abfrage in `src/k3/machbar.js` an Feldern und reinen Prüfungen der Kerne (W-M1b-1), Auswahlzeilen ebenso (W-M1b-3); Abholen bei 0 DM weg (W-M1b-2). Am Kiosk 19 statt 59 Einträge. Vergleich mit `?aktionenGegenprobe=machbar`.
 - Prüfung `test/k3-machbar.cjs` an 46 Zuständen (vorher 3/5, jetzt 5/5, Gegenproben 7/7 rot), Welt `k3-machbar-welt.cjs` grün, alter Schicht-Welttest umgestellt (5/8; die drei roten schon auf F2 rot: Geldautomat-Sprungpunkte 4,9 m daneben, Meldung leer – als Befund, ohne Okay nicht behoben). Hauptfassung 1aa733d0367d als AKTUELL, Sprungpunkt „Test: Aktion – nur Machbares“.
 - M1b in diesem Lauf fertig gebaut statt abgebrochen (W-M1b-5); in `erledigt_m` erst nach der Mittagsfassung (strang-lauf.md 10d). Nächstes: N1, N2.
+
+## 10.12.2026, 13:00 – Fahren-Hänger geklärt, Codesuche (Auftrag 2026-12-10-1235-codesuche-fahren)
+- Hänger im Fahrtest = Totalschaden durch geparkte Wagen: kein Hindernis für dein Auto (`welt_motor.html` Z. 523/537), Schaden nach voller eigener Geschwindigkeit (`verkehrsleute.js` Z. 156); der Test-Autopilot fährt nach Kurven neben der Spur. Vorschlag a–c in `docs/plan/codesuche-1012.md`, wartet auf Okay; gebaut wird, wenn die Läufe ruhen.
+- Codesuche: kaum unnötiger Code (Laufzeit-Messung und statische Suche); belegte Funde: doppelter Menüweg, 5 Funktionen ohne Aufruf, 7 nie gezeichnete Bilder (0,8 MB).
+
