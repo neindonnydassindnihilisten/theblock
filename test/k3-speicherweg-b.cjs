@@ -5,12 +5,14 @@
 //   sie stehen in Autoklau (einsteigbar), ein Spielschritt danach ändert nichts, ein neuer Kauf bekommt eine neue Kennung, ein Wrack lässt sich holen
 // SWB3 Inventar: Getragenes, Tasche, Sturmhaube auf, Beute und Ablagen gleich nach dem Laden (auch Tempo und „vermummt“)
 // SWB4 kaputte Teile (unbekanntes Modell, doppelte Kennung, Tuning über der Stufe, fremdes Ding, Sturmhaube auf ohne Sturmhaube, fremde Ablage, zu viel getragen) → abgelehnt, nichts geändert
+// SWB6 (zweiter Prüfer Ü1b, Befund 7): ein Stand, den die Kerne auf ihrem eigenen Weg erzeugen (Tuning am Tuner, Nitro ab Werk, Wrack abgeschleppt, Ausrüstung im Laden gekauft, kleine Beute ohne Tasche), wird angenommen und gleich geladen
+// SWB7 (Befund 5): ein zweites Laden in dieselbe Welt wird abgelehnt (nicht_frisch)
 // SWB5 ein Stand der Fassung 5 ohne diese beiden Teile (gespeichert mit Ü1) lädt, Autos und Inventar bleiben frisch (W-Ü1b-2)
 // Das Soll kommt aus den Kernen (AH.besitz, AK.wagen, I.getragen, I.lagerung) – nie aus dem Spielstand (LM14).
 'use strict';
 const path = require('path'), fs = require('fs');
 const ROOT = path.join(__dirname, '..');
-const PRUEF = ['SWB1', 'SWB2', 'SWB3', 'SWB4', 'SWB5'];
+const PRUEF = ['SWB1', 'SWB2', 'SWB3', 'SWB4', 'SWB5', 'SWB6', 'SWB7'];
 const GEGEN = process.env.SPWB_GEGEN || '';
 const E = {}, beleg = [];
 const ok = (n, b, t) => { E[n] = E[n] || []; if (!b) E[n].push(t); };
@@ -37,6 +39,12 @@ if (GEGEN === 'zaehler') huelle('teil_autos', t => { const s = t.schreibe; t.sch
 if (GEGEN === 'lager') huelle('teil_inventar', t => { const s = t.schreibe; t.schreibe = d => s(Object.assign({}, d, { lagerung: [] })); return t; });
 // pruef: Prüfung nimmt alles an → SWB4 rot
 if (GEGEN === 'pruef') { huelle('teil_autos', t => { t.pruefe = () => true; return t; }); huelle('teil_inventar', t => { t.pruefe = () => true; return t; }); }
+// sperre: Laden sperrt die Bordsteinplätze unter den Wagen nicht (zweiter Prüfer Befund 4) → SWB2 rot
+if (GEGEN === 'sperre') huelle('teil_autos', t => { const s = t.schreibe; t.schreibe = d => { const r = s(d), AK = t.quelle.AK; for (const [id] of [...AK.sperre]) { AK.sperre.delete(id); AK.V.belegt.delete(id); } return r; }; return t; });
+// zu_streng: Prüfung lehnt Nitro ab (ein echter Stand wäre unladbar) → SWB6 rot
+if (GEGEN === 'zu_streng') huelle('teil_autos', t => { const p = t.pruefe; t.pruefe = d => p(d) && !d.besitz.some(e => e.tuning.nitro); return t; });
+// doppelt: zweites Laden erlaubt (Befund 5) → SWB7 rot
+if (GEGEN === 'doppelt' && SP3.Spielstand) SP3._doppelt = true;
 // streng: ein Teil, der im Stand fehlt, wird abgelehnt (wie vor Ü1b) → SWB5 rot
 if (GEGEN === 'streng' && SP3.Spielstand) SP3._nachgereicht_aus = true;
 
@@ -44,7 +52,7 @@ function welt() { return nodeWelt(html, 11 * 3600, 1).T; }
 const bar = T => { const t = T.G.stand('sp:bar'); return t ? t.s + t.w : null; };
 // Soll am Kern: die eigenen Wagen, wie sie in der Welt stehen
 const autosAmKern = T => ({ n: T.AH.n, besitz: T.AH.besitz.map(e => { const w = e.w; return { id: e.id, modell: e.modell, name: e.name, preis_dm: e.preis_dm, kaputt: !!e.kaputt,
-  x: +w.x.toFixed(3), y: +w.y.toFixed(3), a: +(w.a || 0).toFixed(3), zustand: w.zustand ?? 100, tuning: w.tuning, fahrwerte: w.fahrwerte, farbe: w.farbe, l: w.l, b: w.b, in_ak: T.AK.wagen.includes(w) }; }) });
+  x: +w.x.toFixed(3), y: +w.y.toFixed(3), a: +(w.a || 0).toFixed(3), zustand: w.zustand ?? 100, tuning: w.tuning, fahrwerte: w.fahrwerte, farbe: w.farbe, l: w.l, b: w.b, in_ak: T.AK.wagen.includes(w), sperre: [...T.AK.sperre].filter(([, x]) => x === w).map(x => x[0]).sort(), belegt: [...T.AK.sperre].filter(([, x]) => x === w).every(([id]) => T.AK.V.belegt.has(id)) }; }) });
 const invAmKern = T => ({ getragen: T.I.getragen, tasche: T.I.tasche, auf: T.I.auf, lagerung: [...T.I.lagerung.entries()].filter(([, L]) => L.length).sort(), tempo: T.I.tempo_faktor(), vermummt: T.I.vermummt() });
 
 // eine Welt mit zwei eigenen Wagen (einer getunt und angeschlagen, einer Wrack in der Garage) und vollem Inventar mit Ablage
@@ -55,7 +63,7 @@ function veraendert() {
   const k1 = T.AH.kaufe(T.AH.angebot[1].modell), k2 = T.AH.kaufe(T.AH.angebot[0].modell);
   if (!k1.ok || !k2.ok) throw new Error('Kauf ging nicht: ' + J([k1, k2]));
   const w1 = k1.w; w1.tuning = { motor: 2, reifen: 1, nitro: 1 }; w1.fahrwerte = T.AH.fahrwerte(w1.tuning); w1.zustand = 40;
-  T.AK.nimm(w1); Object.assign(w1, { x: w1.x + 7.25, y: w1.y - 3.5, a: 1.1 }); T.AK.aufnehmen(w1);
+  // w1 bleibt auf seinem Stellplatz (dort ist der Bordsteinplatz gesperrt – zweiter Prüfer Befund 4)
   const e2 = T.AH.eintrag(k2.w.besitz); k2.w.zustand = 0; T.AK.nimm(k2.w); e2.kaputt = true; k2.w.kaputt = true;
   T.W.schritt();
   // Inventar: Sturmhaube (auf), Brecheisen, Tasche, große Beute; in einem Versteck Handschuhe und Seil
@@ -88,10 +96,11 @@ versuch('SWB2', () => {
   const l = T2.Sp.lade(JSON.parse(J(gespeichert))); ok('SWB2', l && l.ok && !l.warnung, 'lade: ' + J(l)); if (!l || !l.ok) return;
   const nach = autosAmKern(T2);
   ok('SWB2', J(nach) === J(vorherA), 'Autos nach Laden ≠ vorher:\n  ' + J(nach).slice(0, 400) + '\n  Soll ' + J(vorherA).slice(0, 400));
-  // ein Spielschritt danach (LM37): der angeschlagene Wagen steht weiter da, das Wrack bleibt in der Garage
-  T2.W.schritt(); T2.W.schritt();
-  const nach2 = autosAmKern(T2);
-  ok('SWB2', J(nach2) === J(vorherA), 'Autos nach zwei Schritten verändert: ' + J(nach2).slice(0, 300));
+  ok('SWB2', vorherA.besitz.some(e => e.sperre.length), 'Ausgangslage ohne gesperrten Bordsteinplatz (zahnlos für die Sperre)');
+  // 40 Spielschritte in beiden Welten (zweiter Prüfer Befund 8: nach 30 Schritten kommt ein Wagen auf die Spur): gleich wie in der Welt, die gespeichert hat
+  for (let i = 0; i < 40; i++) { T.W.schritt(); T2.W.schritt(); }
+  const a40 = autosAmKern(T), b40 = autosAmKern(T2);
+  ok('SWB2', J(b40) === J(a40), 'Autos nach 40 Schritten anders als in der gespeicherten Welt:\n  ' + J(b40).slice(0, 300) + '\n  Soll ' + J(a40).slice(0, 300));
   // ein neuer Kauf bekommt eine neue Kennung (keine doppelte E1)
   const H = T2.AH.haendler[0]; T2.W.spieler.x = H.x + 10; T2.W.spieler.y = H.y;
   T2.G.schoepfe('sp:bar', 10000000, 's', 'entwickler');
@@ -100,6 +109,9 @@ versuch('SWB2', () => {
   // das Wrack lässt sich reparieren und holen
   const wr = T2.AH.besitz.find(e => e.kaputt); const h = wr ? T2.AH.hole(wr.id) : null;
   ok('SWB2', h && h.ok && h.dm > 0 && T2.AK.wagen.includes(wr.w), 'Wrack holen nach Laden: ' + J(h && (h.ok ? h.dm : h.grund)));
+  // einsteigen in den heilen Wagen (Autoklau versuche, wie Taste F)
+  { const e1 = T2.AH.besitz.find(e => !e.kaputt && e.id !== (k3.ok ? k3.e.id : '')), w = e1.w; T2.W.spieler.x = w.x + Math.cos(w.a + Math.PI / 2) * 1.6; T2.W.spieler.y = w.y + Math.sin(w.a + Math.PI / 2) * 1.6;
+    const v = T2.AK.versuche(); ok('SWB2', v && v.ok, 'einsteigen nach Laden: ' + J(v)); }
   // zweiter Durchgang auf der geladenen Welt
   const T3 = welt(), r2 = (() => { const T4 = welt(); T4.Sp.lade(JSON.parse(J(gespeichert))); return T4.Sp.speichere({ entwickler: true }); })();
   if (r2 && r2.ok) { const l3 = T3.Sp.lade(JSON.parse(J(r2.stand))); ok('SWB2', l3 && l3.ok && autosAmKern(T3).besitz.length === 2 && J(autosAmKern(T3).besitz.map(e => e.tuning)) === J(vorherA.besitz.map(e => e.tuning)), 'zweiter Durchgang: ' + J(l3)); }
@@ -138,6 +150,16 @@ versuch('SWB4', () => {
   r.push(kaputtProbe('SWB4', S => { S.zusatz.inventar.getragen = S.zusatz.inventar.getragen.filter(x => x.d !== 'sturmhaube'); }, 'kaputt:zusatz.inventar'));
   r.push(kaputtProbe('SWB4', S => { S.zusatz.inventar.lagerung.push(['[keine Ablage]', [{ d: 'seil' }]]); }, 'kaputt:zusatz.inventar'));
   r.push(kaputtProbe('SWB4', S => { S.zusatz.inventar.tasche = false; }, 'kaputt:zusatz.inventar'));   // große Beute ohne Tasche
+  // zweiter Prüfer Ü1b, Befunde 1 und 2: was der Kern nie erzeugt
+  r.push(kaputtProbe('SWB4', S => { S.zusatz.autos.besitz[0].preis_dm = 1; }, 'kaputt:zusatz.autos'));
+  r.push(kaputtProbe('SWB4', S => { S.zusatz.autos.besitz[0].l = 500; }, 'kaputt:zusatz.autos'));
+  r.push(kaputtProbe('SWB4', S => { S.zusatz.autos.besitz[0].zustand = -50; }, 'kaputt:zusatz.autos'));
+  r.push(kaputtProbe('SWB4', S => { S.zusatz.autos.besitz[0].farbe = 999; }, 'kaputt:zusatz.autos'));
+  r.push(kaputtProbe('SWB4', S => { const e = S.zusatz.autos.besitz.find(x => x.kaputt); e.zustand = 100; }, 'kaputt:zusatz.autos'));
+  r.push(kaputtProbe('SWB4', S => { S.zusatz.autos.besitz[0].name = '[falsch]'; }, 'kaputt:zusatz.autos'));
+  r.push(kaputtProbe('SWB4', S => { const T0 = welt(); const W1 = [...T0.Im.wohnungen.keys()][0]; S.zusatz.inventar.lagerung.push([W1, [{ d: 'seil' }]]); S.zusatz.inventar.lagerung.sort((a, b) => (a[0] < b[0] ? -1 : 1)); }, 'kaputt:zusatz.inventar'));
+  r.push(kaputtProbe('SWB4', S => { S.zusatz.inventar.getragen.push({ d: 'sprengmittel' }); }, 'kaputt:zusatz.inventar'));
+  r.push(kaputtProbe('SWB4', S => { S.zusatz.inventar.lagerung[0][1].push({ d: 'tresorbohrer' }); }, 'kaputt:zusatz.inventar'));
   log('SWB4 abgelehnt: ' + r.map(x => x && x.grund).join(', '));
 });
 
@@ -148,6 +170,38 @@ versuch('SWB5', () => {
   const r = T.Sp.lade(S); ok('SWB5', r && r.ok, 'Stand ohne Autos/Inventar (Ü1) abgelehnt: ' + J(r));
   if (r && r.ok) { ok('SWB5', J(autosAmKern(T)) === a0 && J(invAmKern(T)) === i0, 'Autos/Inventar nicht frisch'); ok('SWB5', T.L.leben === gespeichert.zusatz.leben.leben, 'übrige Teile nicht geladen'); }
   log('SWB5 Fassung 5 ohne autos/inventar: ' + J(r));
+});
+
+versuch('SWB6', () => {
+  const T = welt(), AH = T.AH, s = T.W.spieler, H = AH.haendler[0];
+  s.x = H.x + 10; s.y = H.y; T.W.schritt(); T.G.schoepfe('sp:bar', 100000000, 's', 'entwickler');
+  // Nitro ab Werk: jedes Modell mit Nitro ab Werk kaufen
+  const ab = [...AH.nitro_ab_werk].filter(m => AH.angebot.some(a => a.modell === m)); const kn = ab.map(m => AH.kaufe(m)); ok('SWB6', ab.length && kn.every(k => k.ok), 'Nitro ab Werk kaufen: ' + J(kn.map(k => k.ok || k.grund)));
+  // Tuning am Tuner: den billigsten Wagen kaufen, zum Tuner stellen, einsteigen (T.auto), zwei Stufen Motor
+  const k = AH.kaufe(AH.angebot[0].modell); ok('SWB6', k.ok, 'Kauf: ' + J(k.grund));
+  const Tu = AH.tuner[0], w = k.w; T.AK.nimm(w); Object.assign(w, { x: Tu.x + 5, y: Tu.y, v: 0 }); T.AK.aufnehmen(w); T.auto = w;
+  const t1 = AH.tune('motor'), t2 = AH.tune('motor'); T.auto = null; ok('SWB6', t1.ok && t2.ok && w.tuning.motor === 2, 'Tuning am Tuner: ' + J([t1, t2]));
+  // Wrack über den Kern: der erste Nitro-Wagen auf Zustand 0, Spieler weit weg → abgeschleppt
+  if (kn[0] && kn[0].ok) { kn[0].w.zustand = 0; s.x = H.x + 3000; s.y = H.y; for (let i = 0; i < 3; i++) T.W.schritt(); ok('SWB6', AH.eintrag(kn[0].w.besitz).kaputt, 'Wrack nicht abgeschleppt'); }
+  // Ausrüstung im Laden gekauft, kleine Beute ohne Tasche
+  const I = T.I, L = I.D.laeden.find(x => x.sortiment.includes('sturmhaube') && !x.unter_der_hand) || I.D.laeden[0];
+  s.x = L.x + 0.5; s.y = L.y; T.W.schritt();
+  const kb = I.kaufe('sturmhaube'); ok('SWB6', kb.ok, 'Sturmhaube kaufen: ' + J(kb));
+  const pb = I.packe_beute('[Platzhalter-Beute]', 0.4, 120000); ok('SWB6', pb.ok && !I.tasche, 'kleine Beute ohne Tasche: ' + J(pb));
+  T.W.schritt();
+  const r = T.Sp.speichere({ entwickler: true }); ok('SWB6', r.ok, 'speichere: ' + J(r.grund)); if (!r.ok) return;
+  const vA = J(autosAmKern(T)), vI = J(invAmKern(T));
+  const T2 = welt(), l = T2.Sp.lade(JSON.parse(J(r.stand)));
+  ok('SWB6', l.ok, 'Stand aus dem Kern-Weg abgelehnt: ' + J(l));
+  if (l.ok) { ok('SWB6', J(autosAmKern(T2)) === vA, 'Autos ungleich: ' + J(autosAmKern(T2)).slice(0, 300)); ok('SWB6', J(invAmKern(T2)) === vI, 'Inventar ungleich: ' + J(invAmKern(T2))); }
+  log('SWB6 Kern-Weg: ' + AH.besitz.map(e => e.id + ' ' + e.modell + (e.kaputt ? ' Wrack' : ' ' + J(e.w.tuning))).join('; ') + ' · Inventar ' + vI + ' · lade ' + J(l));
+});
+versuch('SWB7', () => {
+  if (!gespeichert) { ok('SWB7', false, 'kein Stand'); return; }
+  const T = welt(), l1 = T.Sp.lade(JSON.parse(J(gespeichert))), n1 = T.AH.besitz.length, l2 = T.Sp.lade(JSON.parse(J(gespeichert)));
+  ok('SWB7', l1.ok && !l2.ok && l2.grund === 'nicht_frisch', 'zweites Laden in dieselbe Welt: ' + J([l1, l2]));
+  ok('SWB7', T.AH.besitz.length === n1, 'nach dem zweiten Laden ' + T.AH.besitz.length + ' Wagen, Soll ' + n1);
+  log('SWB7 zweites Laden: ' + J(l2));
 });
 
 let n = 0; const z = [];

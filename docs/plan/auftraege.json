@@ -43752,19 +43752,142 @@
    "anforderungen": [
     {
      "nr": 1,
-     "text": "Autos und Inventar stehen im Spielstand (SWB1; Gegenprobe autos_fehlt rot)"
+     "text": "Autos und Inventar stehen im Spielstand (SWB1; Gegenprobe autos_fehlt rot)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue1/speicherweg-b-lauf.txt",
+       "enthaelt": [
+        "SWB1 grün",
+        "ERGEBNIS: 7 von 7"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue1/speicherweg-b-gegenprobe-autos_fehlt.txt",
+       "enthaelt": [
+        "SWB1 ROT"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
-     "text": "Speichern → Laden gibt dieselben eigenen Wagen (Lage, Zustand, Tuning, Wrack, einsteigbar) und dasselbe Inventar (SWB2, SWB3; Gegenproben tuning, wagen, zaehler, lager rot)"
+     "text": "Speichern → Laden gibt dieselben eigenen Wagen (Lage, Zustand, Tuning, Wrack, einsteigbar) und dasselbe Inventar (SWB2, SWB3; Gegenproben tuning, wagen, zaehler, lager rot)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue1/speicherweg-b-lauf.txt",
+       "enthaelt": [
+        "SWB2 grün",
+        "SWB3 grün",
+        "SWB6 grün"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue1/speicherweg-b-gegenprobe-tuning.txt",
+       "enthaelt": [
+        "SWB2 ROT"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue1/speicherweg-b-gegenprobe-wagen.txt",
+       "enthaelt": [
+        "SWB2 ROT"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue1/speicherweg-b-gegenprobe-zaehler.txt",
+       "enthaelt": [
+        "SWB2 ROT"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue1/speicherweg-b-gegenprobe-lager.txt",
+       "enthaelt": [
+        "SWB3 ROT"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue1/speicherweg-b-gegenprobe-sperre.txt",
+       "enthaelt": [
+        "SWB2 ROT"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
-     "text": "Kaputte Teile abgelehnt, nichts geändert (SWB4; Gegenprobe pruef rot); Stand von Ü1 ohne die Teile lädt (SWB5; Gegenprobe streng rot)"
+     "text": "Kaputte Teile abgelehnt, nichts geändert (SWB4; Gegenprobe pruef rot); Stand von Ü1 ohne die Teile lädt (SWB5; Gegenprobe streng rot)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue1/speicherweg-b-lauf.txt",
+       "enthaelt": [
+        "SWB4 grün",
+        "SWB5 grün",
+        "SWB7 grün"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue1/speicherweg-b-gegenprobe-pruef.txt",
+       "enthaelt": [
+        "SWB4 ROT"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue1/speicherweg-b-gegenprobe-streng.txt",
+       "enthaelt": [
+        "SWB5 ROT"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue1/speicherweg-b-gegenprobe-doppelt.txt",
+       "enthaelt": [
+        "SWB7 ROT"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue1/speicherweg-b-gegenprobe-zu_streng.txt",
+       "enthaelt": [
+        "SWB6 ROT"
+       ]
+      }
+     ]
     },
     {
      "nr": 4,
-     "text": "In der Seite: Welttest auf der Probe grün, Gegenprobe seite rot; Ladetest"
+     "text": "In der Seite: Welttest auf der Probe grün, Gegenprobe seite rot; Ladetest – Hauptfassung baut die Mittagsfassung (10:17)",
+     "status": "teilweise",
+     "fehlt": "in der Hauptfassung erst mit der Mittagsfassung 10:17 (strang-lauf.md 10c/10d)",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue1/speicherweg-b-welt.txt",
+       "enthaelt": [
+        "ERGEBNIS: 3 von 3"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue1/speicherweg-b-welt-gegenprobe.txt",
+       "enthaelt": [
+        "rot – wie erwartet"
+       ]
+      }
+     ]
     }
    ],
    "vorab": {
@@ -43774,7 +43897,8 @@
     "f4": "test/k3-speicherweg-b.cjs (Node, Ausgangswert 1 von 5) und test/k3-speicherweg-b-welt.cjs (Seite) vor dem Bau bzw. vor dem Einbau in die Seite; Gegenproben.",
     "f5": "Kein Bild: Zustand nach Neuladen (Wagen steht wieder da, Zettel Autohändler zeigt ihn). Projektinhaber sieht es in der Mittagsfassung 12:00.",
     "f6": "Kleinster Schritt: nur Speicherteile in spielstand.js plus eine Zeile in menue_schicht.js; autohaendler.js und inventar.js unverändert."
-   }
+   },
+   "pruefer": "Zweiter Prüfer (Unteragent) 10.12., 08:4x: 9 Befunde – 1, 2, 4, 5, 7, 8, 9 eingearbeitet (Prüfung zuerst, Ausgangswert 4 von 7), 6 kein Fehler, 3 offen (inventar.js, Okay nötig), Lage gegen Karte offen."
   }
  ]
 }

@@ -163,6 +163,8 @@
       if (T.Be && T.Be.eigene.length) return false;
       if (T.La && T.La.labore.size) return false;
       // vor dem ersten Schritt: sonst rechnet die Welt beim Stellen der Uhr die Zeit bis zum Spielstand nach (Miete, Kassen, Kontoführung – zweiter Prüfer, Befund 3)
+      // MH-M Ü1b (zweiter Prüfer Befund 5): schon geladene eigene Wagen oder Ausrüstung – dann ist die Welt nicht mehr frisch (kein zweites Laden in Runde 0)
+      if (!SP._doppelt) for (const k of ['autos', 'inventar']) { const t = this.zusatz.get(k), q = t && t.quelle; if (q && ((q.besitz && q.besitz.length) || (q.getragen && (q.getragen.length || q.tasche || q.lagerung.size)))) return false; }
       return (T.W.runde || 0) === 0;
     }
     lade(stand) {
@@ -579,8 +581,11 @@
   function teil_autos(AH) {
     const R = AH.R, modelle = new Set(AH.angebot.map(a => a.modell)), ARTEN = ['motor', 'bremsen', 'reifen', 'panzer', 'nitro'];
     const r3 = v => Math.round(v * 1000) / 1000;
-    const gut_e = (e, n) => !!e && typeof e === 'object' && typeof e.id === 'string' && /^E[1-9][0-9]*$/.test(e.id) && +e.id.slice(1) <= n && modelle.has(e.modell) && typeof e.name === 'string'
-      && zahl(e.preis_dm) && e.preis_dm > 0 && typeof e.kaputt === 'boolean' && zahl(e.x) && zahl(e.y) && zahl(e.a) && zahl(e.zustand) && e.zustand <= 100 && ganz(e.farbe) && zahl(e.l) && e.l > 0 && zahl(e.b) && e.b > 0
+    // zweiter Prüfer Ü1b, Befund 1: Modell, Name, Preis und Maße wie im Angebot (kaufe()), Farbe in der Farbtafel, Zustand 0–100, ein Wrack hat Zustand 0 oder weniger (schritt())
+    const A_ = m => AH.angebot.find(a => a.modell === m);
+    const gut_e = (e, n) => !!e && typeof e === 'object' && typeof e.id === 'string' && /^E[1-9][0-9]*$/.test(e.id) && +e.id.slice(1) <= n && modelle.has(e.modell) && e.name === A_(e.modell).name
+      && e.preis_dm === A_(e.modell).preis_dm && typeof e.kaputt === 'boolean' && zahl(e.x) && zahl(e.y) && zahl(e.a) && zahl(e.zustand) && e.zustand >= 0 && e.zustand <= 100 && (!e.kaputt || e.zustand <= 0)
+      && ganz(e.farbe) && e.farbe < (AH.farben || 10) && e.l === A_(e.modell).laenge_m && zahl(e.b) && e.b > 0 && (A_(e.modell).breite_m === undefined || e.b === A_(e.modell).breite_m)
       && !!e.tuning && typeof e.tuning === 'object' && !Array.isArray(e.tuning) && Object.keys(e.tuning).every(k => ARTEN.includes(k) && ganz(e.tuning[k]) && e.tuning[k] <= R.stufen[k]);
     return { quelle: AH,
       lies: () => ({ n: AH.n, besitz: AH.besitz.map(e => { const w = e.w, l = AH.lage(w), q = l && zahl(l.x) && zahl(l.y) ? l : w;   /* ein Wrack nach dem Laden hat in der Seite keinen Wagen des Motors: dann die Lage am Eintrag (Welttest WB2) */ return { id: e.id, modell: e.modell, name: e.name, preis_dm: e.preis_dm, kaputt: !!e.kaputt,
@@ -595,6 +600,8 @@
           AH.besitz.push({ id: x.id, modell: x.modell, name: x.name, preis_dm: x.preis_dm, w, kaputt: x.kaputt });
           if (!x.kaputt) { AH.AK.aufnehmen(w); AH.gestellt(w); }
         }
+        // zweiter Prüfer Befund 4: Bordsteinplätze unter den Wagen gleich sperren (wie autoklau.js schritt(), sonst erst im nächsten Schritt)
+        const AK = AH.AK, sm = AK.R && AK.R.sperre_m; if (typeof AK.nahePlaetze === 'function' && zahl(sm)) for (const e of AH.besitz) { if (e.kaputt) continue; const w = e.w; for (const p of AK.nahePlaetze(w.x, w.y)) if (Math.hypot(w.x - p.x, w.y - p.y) < sm) AK.sperre_platz(p.id, w); }
         return { ok: true };
       }, neu: null };
   }
@@ -602,9 +609,11 @@
   // Geprüft wie inventar.js selbst: nur bekannte Dinge, Plätze, Gewicht (ohne Waffen – die tragen ihren eigenen Teil), große Beute nur mit Tasche, höchstens zwei große Dinge ohne Tasche, Ablage bekannt und nicht übervoll.
   function teil_inventar(I, Im) {
     const DI = I.DI, R = I.R;
-    const ding = (x, lager) => !!x && typeof x === 'object' && (x.d === 'beute' ? (Object.keys(x).length === 4 && typeof x.art === 'string' && zahl(x.kg) && x.kg > 0 && ganz(x.wert_pf))
-      : (Object.keys(x).length === 1 && hat(DI, x.d) && (lager || x.d !== 'tasche')));
-    const ablage = id => typeof id === 'string' && (((I.Q && I.Q.D && I.Q.D.unterschlupfe) || []).some(u => u.id === id) || !!(Im && Im.wohnungen && Im.wohnungen.has(id)));
+    // zweiter Prüfer Ü1b, Befund 2: nicht kaufbare Platzhalter (Tresorbohrer, Sprengmittel) gibt es im Spiel noch nicht; Ablagen nur, die der Kern kennt (ablagen(): Verstecke und seine Wohnungen –
+    // eine eigene Wohnung aus dem Teil „immobilien“ ist beim Prüfen noch nicht geschrieben, darum zählen zusätzlich die Wohnungen, die der Stand als eigen trägt, wenn der Kern Wohnungen liest: hier leer, W-Ü1b-3)
+    const ding = (x, lager) => !!x && typeof x === 'object' && (x.d === 'beute' ? (Object.keys(x).length === 4 && typeof x.art === 'string' && x.art.length > 0 && zahl(x.kg) && x.kg > 0 && ganz(x.wert_pf))
+      : (Object.keys(x).length === 1 && hat(DI, x.d) && DI[x.d].kaufbar !== false && (lager || x.d !== 'tasche')));
+    const ablage = id => typeof id === 'string' && I.ablagen().some(a => a.id === id);
     return { quelle: I,
       lies: () => ({ getragen: JSON.parse(JSON.stringify(I.getragen)), tasche: !!I.tasche, auf: !!I.auf, lagerung: [...I.lagerung.entries()].filter(([, L]) => L.length).map(([id, L]) => [id, JSON.parse(JSON.stringify(L))]).sort(schl) }),
       pruefe: d => {

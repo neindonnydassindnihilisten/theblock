@@ -44,9 +44,19 @@ Rest aus dem zweiten Prüfer Ü1 (Befund 3): `autohaendler.js` (besitz) und `inv
 - `menue_schicht.js` (MH-M Ü1b): übergibt `AH`, `I`, `Im` an `melde_kerne_an`; Gegenprobe `?ue1bGegenprobe=seite`.
 - Nicht geändert: `autohaendler.js`, `inventar.js`, Karte, Bilder (fal 0).
 
+### Zweiter Prüfer Ü1b (9 Befunde) – eingearbeitet, Prüfung jeweils zuerst (LM40)
+- Befund 1 (Autos-Prüfung zu großzügig): Modell, Name, Preis, Länge, Breite wie im Angebot; Farbe in der Farbtafel; Zustand 0–100; Wrack nur mit Zustand ≤ 0. Lage gegen die Karte: **nicht geprüft** (offen).
+- Befund 2 (Inventar): Ablage nur, wenn der Kern sie kennt (`I.ablagen()`); nicht kaufbare Platzhalter (Tresorbohrer, Sprengmittel) abgelehnt; Beute mit leerer Art abgelehnt.
+- Befund 3 (`packe_beute` nimmt kg als Zeichenkette): **offen** – Fehler in `inventar.js`, heute nur mit Zahlen aufgerufen; Vorschlag: `packe_beute` prüft `typeof kg === 'number'` (Okay nötig, nicht mein Kern).
+- Befund 4 (Bordsteinplätze erst einen Schritt nach dem Laden gesperrt): Laden sperrt gleich (wie `autoklau.js` Z. 208).
+- Befund 5 (zweites Laden in Runde 0): `_frisch()` lehnt ab, sobald eigene Wagen oder Ausrüstung geladen sind.
+- Befund 6: kein Fehler (Speichern im Auto abgelehnt).
+- Befunde 7–9 (Prüfungen zu schwach): neu SWB6 (Stand aus dem Kern-Weg: Tuning am Tuner, Nitro ab Werk, Wrack abgeschleppt, im Laden gekauft, kleine Beute), SWB7 (zweites Laden), SWB2 mit Sperre, 40 Schritten gegen die gespeicherte Welt und Einsteigen über `AK.versuche()`; Gegenproben sperre, zu_streng, doppelt.
+- Ausgangswert der neuen Prüfungen vor der Behebung: **4 von 7** (`art/karte3/ue1/speicherweg-b-vor-befunden.txt`).
+
 ### Prüfung (vor dem Kern geschrieben)
-- `test/k3-speicherweg-b.cjs` SWB1–SWB5: Ausgangswert **1 von 5** (SWB5 ohne Aussage grün), jetzt **5 von 5**; Gegenproben autos_fehlt, tuning, wagen, zaehler, lager, pruef, streng **7 von 7 rot** (`art/karte3/ue1/speicherweg-b-*.txt`).
-- `test/k3-speicherweg-b-welt.cjs` WB0–WB2 auf `dist/probe-m.html` mit Gegenprobe `seite` (Ergebnis im Kurzstand).
+- `test/k3-speicherweg-b.cjs` SWB1–SWB5: Ausgangswert **1 von 5** (SWB5 ohne Aussage grün); nach dem zweiten Prüfer SWB1–SWB7 **7 von 7**; Gegenproben autos_fehlt, tuning, wagen, zaehler, lager, pruef, streng, sperre, zu_streng, doppelt **10 von 10 rot** (`art/karte3/ue1/speicherweg-b-*.txt`).
+- `test/k3-speicherweg-b-welt.cjs` WB0–WB2 auf `dist/probe-m.html` (sha1 29c6f1d155a9): **3 von 3**, Gegenprobe `seite` 0 von 3 (rot). Der erste Lauf fand einen Fehler: ein Wrack hat nach dem Laden in der Seite keinen Wagen des Motors, `AH.lage()` (lageM der Probe) gab dann `y: undefined` – der nächste Stand wäre unladbar gewesen. Prüfung „nach dem Laden wieder gelesen ist ladbar“ zuerst (auf der alten Probe rot, `speicherweg-b-welt-vorher-wrack.txt`), dann Behebung: Lage am Eintrag, wenn die Lage keine Zahl ist.
 - Was unbemerkt falsch sein kann: Wagen nach Laden nur in den Daten, nicht im Motor (WB2 misst `karren.includes(w.k)`); Kennung doppelt nach neuem Kauf (SWB2); Laden schreibt halb (SWB4 prüft „nichts geändert“).
 
 ## Quellen

@@ -1,4 +1,23 @@
-# Kurzstand Strang M (Stand 10.12.2026, 08:xx – Ü1 Ein Speicherweg gebaut und auf der Probe geprüft; nächstes Mittagsfassung 10:17 mit Ü1, dann M1b-Rest/Ü2)
+# Kurzstand Strang M (Stand 10.12.2026, 09:0x – Ü1b eigene Autos und Inventar im Spielstand, geprüft auf der Probe; nächstes Mittagsfassung 10:17 mit Ü1 + Ü1b, dann Ü2)
+
+## Stand Ü1b (Lauf M 10.12., 08:18–09:0x, Auftrag 2026-12-10-0818-ue1b, Bauzettel `bauzettel-speicherweg-mh.md` Abschnitt Ü1b)
+- **Eigene Autos und Inventar im Spielstand:** `spielstand.js` (MH-M Ü1b) `teil_autos(AH)`, `teil_inventar(I, Im)`, angemeldet in `melde_kerne_an` (Node und Seite); `menue_schicht.js` übergibt AH, I, Im (Gegenprobe `?ue1bGegenprobe=seite`). Damit ist `fehlende({ streng: true })` leer – Ü1 ist vollständig.
+- Wagen stehen nach dem Laden, wo sie standen (Lage, Zustand, Tuning, Farbe), sind einsteigbar, Bordsteinplatz gleich gesperrt; Wracks bleiben in der Garage; Kennungen laufen weiter (E3 nach E1, E2). Inventar: Getragenes, Beute, Tasche, Sturmhaube auf, Ablagen.
+- „Nachgereicht“ (W-Ü1b-2): ein Stand von Ü1 ohne die zwei Teile lädt, Autos/Inventar leer. Zweites Laden in Runde 0 jetzt abgelehnt.
+- Wahlen W-Ü1b-1…3, Lehren LM57–LM58. `autohaendler.js`, `inventar.js` unverändert. fal 0.
+- **In `erledigt_m` (Ü1, Ü1b) erst nach der Mittagsfassung** (10d). Probe `dist/probe-m.html` sha1 29c6f1d155a9 (`MH_H2=1 MH_HS=1`, Stand H bis Lauf 25).
+
+## Gemessen (Ü1b)
+- Node `test/k3-speicherweg-b.cjs`: Ausgangswert **1 von 5**; nach Kern 5/5; neue Prüfungen aus dem zweiten Prüfer vor der Behebung **4 von 7** (`speicherweg-b-vor-befunden.txt`), jetzt **7 von 7** (`speicherweg-b-lauf.txt`); Gegenproben **10 von 10 rot**. Ü1-Test `k3-speicherweg.cjs` weiter 6/6.
+- Welt `test/k3-speicherweg-b-welt.cjs` auf der Probe **3 von 3**, Gegenprobe `seite` rot. Der erste Welttest fand einen Fehler (geladenes Wrack: Lage `y: undefined`, nächster Stand unladbar) – Prüfung zuerst, dann behoben (LM58).
+- Ladetest auf der Probe sha1 29c6f1d155a9: **ok** (`ladetest-ue1b.txt`).
+- Alte Node-Tests `k3-spielstand.cjs` und `k3-stadtstand.cjs` nach Ü1b **nicht gemessen** (über 4,5 min, Zeitgrenze abgebrochen; `_frisch()` geändert – der Lauf um 10:17 lässt sie vor der Mittagsfassung im Hintergrund laufen). `k3-speicherweg.cjs` 6/6.
+- Abnahme `2026-12-10-0818-ue1b` (09:0x): Anforderungen 1–3 erfüllt, 4 teilweise (Hauptfassung = Mittagsfassung). Rot: Quellen-Check „spielstand“, Startbefehl (derselbe Grund), Lesenachweis (ausbau-1127, verbindungen, erfahrungen, pruefer-vorlage nicht ganz gelesen – F16, nicht nachgetragen), Übergabe-Pfade AKTUELL_… (vorbestehend).
+- Zweiter Prüfer: 9 Befunde – 1, 2, 4, 5, 7, 8, 9 behoben; 6 kein Fehler; **offen:** 3 (`inventar.js` `packe_beute` nimmt kg als Zeichenkette – Vorschlag `typeof kg === 'number'`, Okay nötig) und Lage eines Wagens gegen die Karte (nicht geprüft).
+- Quellen-Check „spielstand“ weiter nicht bestanden (wie Ü1, nicht umgangen). Startbefehl lief erst nach dem Kern (08:3x) – Reihenfolge falsch, vermerkt.
+
+## Fragen an den Projektinhaber (Ü1b)
+- Sollen eigene Wagen nach dem Laden dort stehen, wo du sie abgestellt hast (gebaut), oder alle beim Händler/in einer Garage am Kesselhaus?
 
 ## Stand Ü1 (Lauf M 10.12., 07:19–08:xx, Auftrag 2026-12-10-0719-ue1, Bauzettel `bauzettel-speicherweg-mh.md`)
 - **Ein Speicherweg:** `spielstand.js` Fassung 5 mit Anmeldung (`anmelden`, `anmelden_kern`, `abmelden`, `angemeldet`, `fehlende`) und Block `zusatz`. Angemeldet: **Leben** (Lebenspunkte, satt, Krankenhaus – neu `zustand_*` in `leben.js`), **Kesselhaus**, **Growhaus**, **Bauen** (`zustand_pruefe` herausgelöst), **Fortschritt** (`teil_statistik`), **Waffen und Munition** (`teil_waffen`: Besitz in Polizei II, Munition in schuss.js – vorher gar nicht gespeichert). Eine Stelle für Node und Seite: `melde_kerne_an` (gesamt_c.js bzw. menue_schicht.js).

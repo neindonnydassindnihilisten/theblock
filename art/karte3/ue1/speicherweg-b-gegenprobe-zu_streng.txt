@@ -1,0 +1,14 @@
+GEGENPROBE zu_streng
+SWB1 grün
+SWB2 ROT: lade: {"ok":false,"grund":"kaputt:zusatz.autos"}
+SWB3 ROT: lade: {"ok":false,"grund":"kaputt:zusatz.autos"}
+SWB4 ROT: kaputter Stand angenommen oder falscher Grund: {"ok":false,"grund":"kaputt:zusatz.autos"} Soll kaputt:zusatz.inventar | kaputter Stand angenommen oder falscher Grund: {"ok":false,"grund":"kaputt:zusatz.autos"} Soll kaputt:zusatz.inventar | kaputter Stand angenommen oder falscher Grund: {"ok":false,"grund":"kaputt:zusatz.autos"} Soll kaputt:zusatz.inventar | kaputter Stand angenommen oder falscher Grund: {"ok":false,"grund":"kaputt:zusatz.autos"} Soll kaputt:zusatz.inventar
+SWB5 grün
+SWB6 ROT: Stand aus dem Kern-Weg abgelehnt: {"ok":false,"grund":"kaputt:zusatz.autos"}
+SWB7 ROT: zweites Laden in dieselbe Welt: [{"ok":false,"grund":"kaputt:zusatz.autos"},{"ok":false,"grund":"kaputt:zusatz.autos"}]
+ERGEBNIS: 2 von 7
+SWB1 angemeldet: leben, basis, growhaus, bauen, waffen, autos, inventar · fehlende(streng): []
+SWB4 abgelehnt: kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.autos
+SWB5 Fassung 5 ohne autos/inventar: {"ok":true}
+SWB6 Kern-Weg: E1 turbo_gt Wrack; E2 rostlaube {"motor":2} · Inventar {"getragen":[{"d":"sturmhaube"},{"d":"beute","art":"[Platzhalter-Beute]","kg":0.4,"wert_pf":120000}],"tasche":false,"auf":false,"lagerung":[],"tempo":1,"vermummt":false} · lade {"ok":false,"grund":"kaputt:zusatz.autos"}
+SWB7 zweites Laden: {"ok":false,"grund":"kaputt:zusatz.autos"}

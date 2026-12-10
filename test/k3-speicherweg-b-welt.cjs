@@ -42,7 +42,7 @@ function ende() {
   // Zustand, gelesen an den Kernen der Seite (nicht am Spielstand)
   const kerne = () => ev(() => { const ah = window.__autohaendler(), AH = ah.AH, AK = ah.AK, I = window.__inventar().I;
     const r3 = v => Math.round(v * 1000) / 1000;
-    const autos = AH.besitz.map(e => { const w = e.w, q = AH.lage(w); return { id: e.id, modell: e.modell, kaputt: !!e.kaputt, x: r3(q.x), y: r3(q.y), zustand: w.zustand ?? 100, tuning: w.tuning, in_ak: AK.wagen.includes(w),
+    const autos = AH.besitz.map(e => { const w = e.w, q = w.k ? AH.lage(w) : w;   /* lageM der Probe liest ohne Wagen des Motors c.z (gibt es am Eintrag nicht): dann die Lage am Eintrag */ return { id: e.id, modell: e.modell, kaputt: !!e.kaputt, x: r3(q.x), y: r3(q.y), zustand: w.zustand ?? 100, tuning: w.tuning, in_ak: AK.wagen.includes(w),
       motor: e.kaputt ? null : !!(w.k && typeof karren !== 'undefined' && karren.includes(w.k)) }; });   /* ein Wrack steht in der Garage: Wagen des Motors erst beim Holen */
     return { n: AH.n, autos: JSON.stringify(autos), anz: autos.length, motor: autos.filter(a => a.motor === true).length, heil: autos.filter(a => !a.kaputt).length,
       inv: JSON.stringify({ g: I.getragen, t: I.tasche, a: I.auf, l: [...I.lagerung.entries()].filter(([, L]) => L.length).sort() }) }; });

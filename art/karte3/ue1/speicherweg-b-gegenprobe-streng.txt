@@ -4,9 +4,13 @@ SWB2 grün
 SWB3 grün
 SWB4 grün
 SWB5 ROT: Stand ohne Autos/Inventar (Ü1) abgelehnt: {"ok":false,"grund":"fehlt:zusatz.autos"}
-ERGEBNIS: 4 von 5
+SWB6 grün
+SWB7 grün
+ERGEBNIS: 6 von 7
 SWB1 angemeldet: leben, basis, growhaus, bauen, waffen, autos, inventar · fehlende(streng): []
 SWB2 Autos: E1 kiste Zustand 40 Tuning {"motor":2,"reifen":1,"nitro":1}; E2 rostlaube Wrack · nach Laden gleich · neuer Kauf E3 · Wrack geholt 140 DM
 SWB3 Inventar: {"getragen":[{"d":"sturmhaube"},{"d":"brecheisen"},{"d":"beute","art":"[Platzhalter-Beute]","kg":3.5,"wert_pf":650000}],"tasche":true,"auf":true,"lagerung":[["S1",[{"d":"handschuhe"},{"d":"seil"}]]],"tempo":1,"vermummt":true}
-SWB4 abgelehnt: kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.inventar, kaputt:zusatz.inventar, kaputt:zusatz.inventar, kaputt:zusatz.inventar
+SWB4 abgelehnt: kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.inventar, kaputt:zusatz.inventar, kaputt:zusatz.inventar, kaputt:zusatz.inventar, kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.inventar, kaputt:zusatz.inventar, kaputt:zusatz.inventar
 SWB5 Fassung 5 ohne autos/inventar: {"ok":false,"grund":"fehlt:zusatz.autos"}
+SWB6 Kern-Weg: E1 turbo_gt Wrack; E2 rostlaube {"motor":2} · Inventar {"getragen":[{"d":"sturmhaube"},{"d":"beute","art":"[Platzhalter-Beute]","kg":0.4,"wert_pf":120000}],"tasche":false,"auf":false,"lagerung":[],"tempo":1,"vermummt":false} · lade {"ok":true}
+SWB7 zweites Laden: {"ok":false,"grund":"nicht_frisch"}

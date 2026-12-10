@@ -1,0 +1,18 @@
+GEGENPROBE sperre
+SWB1 grün
+SWB2 ROT: Autos nach Laden ≠ vorher:
+  {"n":2,"besitz":[{"id":"E1","modell":"kiste","name":"Kiste","preis_dm":6500,"kaputt":false,"x":1852.3,"y":1092.4,"a":-0.249,"zustand":40,"tuning":{"motor":2,"reifen":1,"nitro":1},"fahrwerte":{"spitze":1.1400000000000001,"zug":1.28,"bremse":1,"haftung":1.12,"lenkung":1.07,"nitro":true},"farbe":3,"l":4.1,"b":1.65,"in_ak":true,"sperre":[],"belegt":true},{"id":"E2","modell":"rostlaube","name":"Rostlau
+  Soll {"n":2,"besitz":[{"id":"E1","modell":"kiste","name":"Kiste","preis_dm":6500,"kaputt":false,"x":1852.3,"y":1092.4,"a":-0.249,"zustand":40,"tuning":{"motor":2,"reifen":1,"nitro":1},"fahrwerte":{"spitze":1.1400000000000001,"zug":1.28,"bremse":1,"haftung":1.12,"lenkung":1.07,"nitro":true},"farbe":3,"l":4.1,"b":1.65,"in_ak":true,"sperre":["B6769"],"belegt":true},{"id":"E2","modell":"rostlaube","name":"
+SWB3 grün
+SWB4 grün
+SWB5 grün
+SWB6 grün
+SWB7 grün
+ERGEBNIS: 6 von 7
+SWB1 angemeldet: leben, basis, growhaus, bauen, waffen, autos, inventar · fehlende(streng): []
+SWB2 Autos: E1 kiste Zustand 40 Tuning {"motor":2,"reifen":1,"nitro":1}; E2 rostlaube Wrack · nach Laden gleich · neuer Kauf E3 · Wrack geholt 140 DM
+SWB3 Inventar: {"getragen":[{"d":"sturmhaube"},{"d":"brecheisen"},{"d":"beute","art":"[Platzhalter-Beute]","kg":3.5,"wert_pf":650000}],"tasche":true,"auf":true,"lagerung":[["S1",[{"d":"handschuhe"},{"d":"seil"}]]],"tempo":1,"vermummt":true}
+SWB4 abgelehnt: kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.inventar, kaputt:zusatz.inventar, kaputt:zusatz.inventar, kaputt:zusatz.inventar, kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.autos, kaputt:zusatz.inventar, kaputt:zusatz.inventar, kaputt:zusatz.inventar
+SWB5 Fassung 5 ohne autos/inventar: {"ok":true}
+SWB6 Kern-Weg: E1 turbo_gt Wrack; E2 rostlaube {"motor":2} · Inventar {"getragen":[{"d":"sturmhaube"},{"d":"beute","art":"[Platzhalter-Beute]","kg":0.4,"wert_pf":120000}],"tasche":false,"auf":false,"lagerung":[],"tempo":1,"vermummt":false} · lade {"ok":true}
+SWB7 zweites Laden: {"ok":false,"grund":"nicht_frisch"}
