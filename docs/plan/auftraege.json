@@ -42909,14 +42909,33 @@
      "nr": 1,
      "text": "Welttest der Schleife zuerst geschrieben, Ausgangswert auf der Hauptfassung (c1c4eda025b5 bzw. frischer Bau) gemessen",
      "status": "erfüllt",
-     "beleg": "art/karte3/spielrunde/sr-vorher-lauf21.txt"
+     "beleg": "art/karte3/spielrunde/sr-vorher-lauf21.txt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/spielrunde/sr-vorher-lauf21.txt",
+       "enthaelt": [
+        "SPIELRUNDE-WELT: FEHLER",
+        "SR3 Maus links schießt nicht"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
      "text": "Fehlende Glieder geschlossen; Welttest grün; Gegenprobe (abgeschaltetes Glied) rot",
      "status": "teilweise",
      "beleg": "art/karte3/spielrunde/sr-probe2-lauf21.txt, sr-gegenprobe-ohneschicht-lauf21.txt",
-     "fehlt": "zweiter Prüfer, Ladetest der Hauptfassung mit MH_HS=1 (Übergabe an Lauf 22)"
+     "fehlt": "zweiter Prüfer, Ladetest der Hauptfassung mit MH_HS=1 (Übergabe an Lauf 22)",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/spielrunde/sr-probe2-lauf21.txt",
+       "enthaelt": [
+        "SPIELRUNDE-WELT: ALLES GRÜN"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
@@ -42925,7 +42944,41 @@
      "fehlt": "erst mit dem Bau der Mittagsfassung (MH_HS=1) in der Spieldatei"
     }
    ],
-   "status": "teilweise"
+   "status": "teilweise",
+   "gelesen": {
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "„Regeln und Zahlen ganz“ – Leben, Nahkampf, Schusswaffen, Waffenwerte in D-Mark, Reaktionen von Leuten und Polizei; Steuerung und Gefühl später mit dem Projektinhaber",
+     "regel": "Die Kerne rechnen die Regeln; die Schicht liefert nur Steuerung und Gefühl – keine zweite Regel in der Schicht."
+    },
+    "docs/plan/erfahrungen.md": {
+     "zitat": "Seit 11.11. entschieden (gilt für das neue Spiel):** Polizei nur mit Zeugen oder wenn ein Polizist es selbst sieht",
+     "regel": "Die Anwohner-Meldung (WH97) ist ein Ohrenzeuge, keine Abkürzung ohne Zeugen; ohne Beschreibung erkennt die Polizei erst bei Sicht."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "GTA 2 simuliert nur dort, wo der Spieler hinsieht, aber nach festen Regeln, die sich überall gleich anfühlen.",
+     "regel": "Die Kampf-Steuerung gilt in der ganzen Welt gleich (nicht nur im Testgelände)."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "Zweiter Prüfer der Schicht steht noch aus (Lauf 22); seine Befunde sind Fehler."
+    },
+    "docs/plan/bauzettel-nahkampf-ab.md": {
+     "zitat": "Wehrt sich:** bleibt stehen und schlägt zurück, sobald der Spieler heran ist",
+     "regel": "Wer geschlagen wird, kann die Figur umhauen – im Test Faust-Teil zuletzt (sonst endet die Fahndung über leben.js)."
+    },
+    "docs/plan/bauzettel-schusswaffen-ab.md": {
+     "zitat": "Tasten, Zielen mit der Maus, Fadenkreuz, Rückstoß, Mündungsfeuer, Ton (Steuerung und Gefühl später)",
+     "regel": "Genau diese Lücke schließt die Schicht: Maus links, R, Fadenkreuz, Blitz, Ton – über schiesse() und lade() des Kerns."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: echte Läufer (F.leute), Einheiten der Polizei I (Wagen auf dem Spurnetz), Taten/Meldungen der Polizei I; gemessen: 12–22 Zeugen je Schießerei am Markt, 1–3 wollen melden, Streife aus 400–900 m.",
+    "f2": "Annahmen A1–A4 im Bauzettel, je an Code und Welttest geprüft (gleiche_ab wie die Proben, Maus links auf cv frei, R zu Fuß frei, Fehlschuss = Tat).",
+    "f3": "Ursache der fehlenden Fahndung nachgewiesen: (a) oft meldet kein Zeuge (Gewichte npc.js gewichte(), Melder stirbt) → WH97; (b) im Test wurde die Figur umgehauen → leben.js fahndung_aus() setzt alle Taten gemeldet (Testablauf, kein Spielfehler).",
+    "f4": "test/k3-spielrunde-welt.cjs vor dem Bau, Ausgangswert art/karte3/spielrunde/sr-vorher-lauf21.txt rot; Gegenprobe ohneschicht rot.",
+    "f5": "Sicht der Figur: Schulter-Sicht am Markt, Fadenkreuz und Mündungsblitz; Bild sieht der Projektinhaber in der Mittagsfassung (Sprungpunkt Test: Spielrunde).",
+    "f6": "Kleinster Schritt: Schalter MH_HS (ohne ihn alles wie vorher) und anwohner_s in REGELN; nicht angefasst: Motor, fahren.js, Karte, Bilder, übrige Kerne."
+   }
   }
  ]
 }
