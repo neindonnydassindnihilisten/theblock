@@ -2171,6 +2171,28 @@ if os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1' and D.get('r
                   'Masten, Schilder, Haltestellen und Telefonzellen sind nicht geprüft. Die Kästen schweben noch rund 0,45 m über dem Boden (Zeichnen der Proben, gehört zur Darstellung). '
                   'Fünf Häuser ohne jeden Platz stellen keinen Sperrmüll raus.'))
 # MH-H H1 Ende
+# MH-H HFP Anfang (Strang H, Lauf H 27, Auftrag 2026-12-10-0949-hf1-probe, Bauzettel docs/plan/bauzettel-fassade-mh.md Abschnitt „Lauf H 27“): Probe EG-Bausatz an sechs Läden.
+# Nur mit MH_HFP=1 und MH_HF=1 (Probe, nicht in der Hauptfassung – 10d(4)). Sprungpunkt 9 m vor der Ladentür, Blick auf die Ladenzone. Haus-Nummern aus dem Planer (Lauf H 27).
+HFP_LAEDEN = [('L145', 102455, 'Pfandhaus, 3 Achsen (Befund Ladenfront)'), ('L360', 100924, 'Bank, 1 Achse'), ('L149', 100492, 'Boxkeller, 3 Achsen'), ('L062', 100516, 'Bekleidung, 4 Achsen'),
+              ('L106', 100708, 'Kneipe an der Hausecke, 2 Achsen'), ('L031', 100949, 'Supermarkt an der Hausecke, 4 Achsen, Klinker')]
+if os.environ.get('MH_HFP') == '1' and os.environ.get('MH_HF') == '1' and os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1' and D.get('rasterKeys'):
+    _LW = {l['id']: l for l in json.load(open('art/karte3/wirtschaft.json'))['laeden']}
+    for _lid, _nr, _txt in reversed(HFP_LAEDEN):
+        _hk = next((h for h in HAUS if h.get('nr') == _nr), None); assert _hk, 'HFP: Haus fehlt ' + str(_nr)
+        _tp = tuple(_LW[_lid]['tuer']); _P = _hk['p']
+        def _ab(A, B, q):
+            dx, dy = B[0] - A[0], B[1] - A[1]; t = max(0, min(1, ((q[0] - A[0]) * dx + (q[1] - A[1]) * dy) / (dx * dx + dy * dy or 1))); return math.hypot(A[0] + dx * t - q[0], A[1] + dy * t - q[1])
+        _i = min(range(len(_P)), key=lambda i: _ab(_P[i], _P[(i + 1) % len(_P)], _tp))
+        _A, _B = _P[_i], _P[(_i + 1) % len(_P)]; _L = math.hypot(_B[0] - _A[0], _B[1] - _A[1]); _n = ((_B[1] - _A[1]) / _L, -(_B[0] - _A[0]) / _L)
+        _cx = sum(q[0] for q in _P) / len(_P); _cy = sum(q[1] for q in _P) / len(_P)
+        if (_tp[0] - _cx) * _n[0] + (_tp[1] - _cy) * _n[1] < 0: _n = (-_n[0], -_n[1])
+        D['orte'].insert(1, dict(n='Test: Ladenfront ' + _lid, x=round(_tp[0] + _n[0] * 9, 2), z=round(_tp[1] + _n[1] * 9, 2), blick=round(math.atan2(-_n[0], _n[1]), 3), fest=1, neu=1, k='Neu zum Testen',
+            soll='Probe EG-Bausatz (Strang H, HF1): vor dir ' + _txt + '. Die Ladenzone ist mit den neuen gezeichneten Teilen gebaut: Schaufenster mit Sockel, Rahmen und Kämpfer, '
+                 'Ladentür mit Oberlicht, Pfeiler; das Glas liegt genau auf dem Loch, durch das du in den Laden siehst. Geh nah heran und hinein. '
+                 'Achte auf: passt das gezeichnete Glas zum Loch, sitzen die Teile neben der alten Fassade, wirken Putz und Klinker wie der Stil der Stadt.',
+            fehlt='STIL NICHT ABGENOMMEN (Frage 24): Konturen blasser als die Stadt, Klinker wie Fototextur, Sockel gestaucht. Band mit Markise und Schild fehlt (Bild verworfen). '
+                  'Nur diese sechs Läden; die Obergeschosse und der Rest des Hauses bleiben im alten Bild. Von oben (Sicht 1) bleibt die alte Fassade.'))
+# MH-H HFP Ende
 # MH-M M1c Anfang (Strang M, Auftrag 2026-12-09-0718-m1c, Bauzettel docs/plan/bauzettel-aktionen-mh.md Abschnitt 9): Sprungpunkte „Test: Aktion – …“ an Orten der Aktionsschicht,
 # je der Ort seiner Art, der dem Start am nächsten liegt (aus denselben Daten, die die Kerne lesen). Nur mit SPIEL=1 und MH_M=1.
 if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
@@ -2622,6 +2644,15 @@ if os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1' and D.get('r
         assert html.count(_alt) == 1, 'H1b: Stelle im Raster-Code nicht genau einmal gefunden: ' + _alt
         html = html.replace(_alt, _neu)
 # MH-H H1 Ende
+# MH-H HFP Anfang: Teile des EG-Bausatzes (teile.json, hf_*.webp) und Liste der Probeläden für die Schicht – nur MH_HFP=1 und MH_HF=1
+if os.environ.get('MH_HFP') == '1' and os.environ.get('MH_HF') == '1' and os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1' and D.get('rasterKeys'):
+    _T = {}
+    for _kk, _e in json.load(open('art/spiel/fassade/teile.json')).items():
+        if not _kk.startswith('hf_'): continue
+        _T[_kk] = dict(url='data:image/webp;base64,' + base64.b64encode(open(_e['bild'], 'rb').read()).decode(), groesse_m=_e['groesse_m'], glas_m=_e['glas_m'], mitte_versatz_m=_e.get('mitte_versatz_m', 0))
+    _k = html.rindex('</script></body></html>')
+    html = html[:_k] + '</script><script>window.__hfTeile=' + json.dumps(_T) + ';window.__hfProbe=' + json.dumps([q[0] for q in HFP_LAEDEN]) + ';\n' + html[_k:]
+# MH-H HFP Ende
 # MH-H H2b Anfang (Strang H, Lauf H 17, Auftrag 2026-12-09-2349-h2b2, Bauzettel docs/plan/bauzettel-laden-theke-mh.md Abschnitt H2b2): richtige Stores in der Welt – nur mit MH_H2=1
 if os.environ.get('MH_H2') == '1' and os.environ.get('MH_H') == '1' and os.environ.get('SPIEL') == '1' and D.get('rasterKeys'):
     _alt = "if(window.__hiZeichne)rufe+=__hiZeichne(setz,kr);"
