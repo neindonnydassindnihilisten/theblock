@@ -1,0 +1,12 @@
+=== Welttest Speicherweg (test/k3-speicherweg-welt.cjs) · probe-m.html · sha1 23d5f544eb57 · 2026-12-10T07:03:10.281Z · Gegenprobe seite ===
+WW0 angemeldet ["leben","growhaus","bauen","waffen","statistik"], fehlende ["T.Ba"], Seitenfehler 0
+WW1 Menü nach „Neues Spiel“: spiel
+WW1 Seite {"nr":1,"schluessel":["nr","echt","t","ort","bar_pf","ruf","wohnung","entw"],"zusatz":["leben","growhaus","bauen","waffen","statistik"],"fassung":5} · Kerne vorher {"leben":57,"satt_bis":44603,"bar":17345}
+WW2 Menü vor dem Laden: pause
+WW2 Kerne nachher {"leben":57,"satt_bis":44603,"bar":17345}
+  ✗ WW0 – nicht angemeldet: ["basis"] · fehlende(): ["T.Ba"]
+  ✗ WW1 – Stand ohne alle Teile im zusatz: {"nr":1,"schluessel":["nr","echt","t","ort","bar_pf","ruf","wohnung","entw"],"zusatz":["leben","growhaus","bauen","waffen","statistik"],"fassung":5}
+  ✗ WW2 – Kesselhaus {"anfang":null,"einstieg":{"aktiv":false,"erledigt":[]},"lager":{"waffen":[],"ware":{},"mun":{}},"kleider":["k0"]} Soll {"anfang":null,"einstieg":{"aktiv":true,"erledigt":["kesselhaus","geld"]},"lager":{"waffen":[],"ware":{},"mun":{}},"kleider":["k0","[Platzhalter-Jacke]"]}
+ERGEBNIS: 0 von 3 Prüfungen grün (Gegenprobe seite)
+GEGENPROBE seite: WW2 rot – wie erwartet
+EXIT 0

@@ -43601,21 +43601,110 @@
    "anforderungen": [
     {
      "nr": 1,
-     "text": "Jeder Kern mit Zustand steht im Spielstand (Prüfung SW1; Gegenprobe: ein nicht angemeldeter Kern wird rot)"
+     "text": "Jeder Kern mit Zustand steht im Spielstand (Prüfung SW1; Gegenprobe: ein nicht angemeldeter Kern wird rot)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue1/speicherweg-lauf.txt",
+       "enthaelt": [
+        "SW1 grün",
+        "ERGEBNIS: 6 von 6"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue1/speicherweg-gegenprobe-leben_fehlt.txt",
+       "enthaelt": [
+        "GEGENPROBE leben_fehlt",
+        "SW1 ROT"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
-     "text": "Speichern → Laden gibt denselben Zustand inkl. Leben, satt, Geld, Besitz, Kesselhaus, Growhaus, Bauen, Fortschritt (SW2)"
+     "text": "Speichern → Laden gibt denselben Zustand inkl. Leben, satt, Geld, Besitz, Kesselhaus, Growhaus, Bauen, Fortschritt (SW2)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue1/speicherweg-lauf.txt",
+       "enthaelt": [
+        "SW2 grün"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue1/speicherweg-gegenprobe-satt.txt",
+       "enthaelt": [
+        "SW2 ROT"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue1/speicherweg-welt.txt",
+       "enthaelt": [
+        "✓ WW2"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
-     "text": "Kaputter Teil → nichts geändert; Siegel deckt die neuen Teile (SW3, SW4); alter Stand (Fassung 4) lädt (SW5)"
+     "text": "Kaputter Teil → nichts geändert; Siegel deckt die neuen Teile (SW3, SW4); alter Stand (Fassung 4) lädt (SW5)",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue1/speicherweg-lauf.txt",
+       "enthaelt": [
+        "SW3 grün",
+        "SW4 grün",
+        "SW5 grün"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue1/speicherweg-gegenprobe-halb.txt",
+       "enthaelt": [
+        "SW3 ROT"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue1/speicherweg-gegenprobe-siegel.txt",
+       "enthaelt": [
+        "SW4 ROT"
+       ]
+      }
+     ]
     },
     {
      "nr": 4,
-     "text": "In der Hauptfassung: Menü-Seite ohne Teilzustände, Laden über den einen Weg; Ladetest grün"
+     "text": "In der Hauptfassung: Menü-Seite ohne Teilzustände, Laden über den einen Weg; Ladetest grün",
+     "status": "teilweise",
+     "fehlt": "Geprüft auf der Probe dist/probe-m.html (Welttest WW0–WW2 grün, Ladetest); die Hauptfassung baut der Lauf der Mittagsfassung 10:17 (strang-lauf.md 10c) mit Ü1.",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue1/speicherweg-welt.txt",
+       "enthaelt": [
+        "ERGEBNIS: 3 von 3"
+       ]
+      }
+     ]
     }
-   ]
+   ],
+   "vorab": {
+    "f1": "Daten: Spielstand-JSON (spielstand.js Fassung 4: 16 feste Teile + stadt), Zustand-JSON der Kerne basis/growhaus/bauen (zustand_lies), Felder leben/satt_bis/krankenhaus in leben.js, Polizei II inventar.waffen, schuss.js mun, Grundstock statistik.js. Gelesen im Code, nicht aus Namen geschlossen.",
+    "f2": "Annahmen im Bauzettel Abschnitt „Annahmen“ (Prüfen vor Schreiben in den Kernen, Seite nutzt A11-Spielstand, basis_nach_laden(null) gültig, satt_bis wird beim Vorwärtssprung nicht verschoben) – je gelesen bzw. gemessen.",
+    "f3": "Ursache: zwei Speicherwege (Seite und Spielstand) – Überholung Punkt 1; gleiche Ursache wie „Geld und Bau laufen auseinander“ (K2b/K3b Befunde 11/15/16). Behoben an der Ursache (ein Weg), nicht an einer Stelle.",
+    "f4": "Vor dem Bau test/k3-speicherweg.cjs, Ausgangswert 1 von 6; Welttest test/k3-speicherweg-welt.cjs.",
+    "f5": "Kein Bild: Wirkung zeigt sich nach Speichern → Laden (Leben, Kesselhaus usw. bleiben). Projektinhaber sieht es in der Mittagsfassung 12:00.",
+    "f6": "Kleinster Schritt: Kern ohne Seite (Node) – dann Menü-Schicht. Nicht angefasst: Karte, Bilder, Motor, fahren.js, festen 16 Teile."
+   },
+   "ergebnis": "Ü1 gebaut: ein Speicherweg mit Anmeldung (Leben, Kesselhaus, Growhaus, Bauen, Fortschritt, Waffen/Munition); Node 6/6, Gegenproben 6/6 rot, Welt 3/3 auf probe-m.html. Offen: Autos und Inventar im Spielstand (Ü1b)."
   },
   {
    "id": "2026-12-10-0749-hf1b",
