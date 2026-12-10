@@ -71,7 +71,7 @@ const SOLL = { fahndung_s: 120, polizei_s: 240, polizei_m: 60, handelt_s: 240, a
     if (!lauf.handelt) f.push('SR7 Polizei handelt nicht (Zugriff oder Schuss) binnen ' + SOLL.handelt_s + ' s');
     // SR8 Abschütteln: Figur 500 m weg, auf einen Gehweg ohne Polizei in Sicht, warten
     const ab = await p.evaluate(S => { const X = window.__sr, W = X.W, P = X.P, T = W.uhr.tempo || 30, sp = window.__sp, s0 = { x: sp.x, z: sp.z }; const F = window.__schuss().F;
-      let g = null; for (const q of F.gehwege) { const d = Math.hypot(q.x - s0.x, q.y - s0.z); if (d > 500 && d < 700 && P.einheiten.every(u => { const l = P.lage(u); return Math.hypot(l.x - q.x, l.y - q.y) > 200; })) { g = q; break; } }
+      let g = null; for (const q of F.gehwege) { const d = Math.hypot(q.x - s0.x, q.y - s0.z); if (d > 500 && d < 700 && P.einheiten.every(u => { const l = P.lage(u); return !l || Math.hypot(l.x - q.x, l.y - q.y) > 200; })) { g = q; break; } }
       if (!g) return { fehlt: 'kein Ort' }; sp.x = g.x; sp.z = g.y; W.spieler.x = g.x; W.spieler.y = g.y; const t0 = W.uhr.t, st0 = P.fahndung.stufe;
       for (let i = 0; i < S.ab_s * 30 && P.fahndung.stufe > 0; i++) __schritt(1 / 30, 1); return { stufe0: st0, stufe: P.fahndung.stufe, echt_s: Math.round((W.uhr.t - t0) / T) }; }, SOLL);
     console.log('SR8 Abschütteln:', JSON.stringify(ab)); if (ab.fehlt || !(ab.stufe0 > 0) || ab.stufe !== 0) f.push('SR8 nicht abgeschüttelt: ' + JSON.stringify(ab));

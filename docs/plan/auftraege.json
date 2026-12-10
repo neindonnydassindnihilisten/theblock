@@ -42908,19 +42908,24 @@
     {
      "nr": 1,
      "text": "Welttest der Schleife zuerst geschrieben, Ausgangswert auf der Hauptfassung (c1c4eda025b5 bzw. frischer Bau) gemessen",
-     "status": "offen"
+     "status": "erfüllt",
+     "beleg": "art/karte3/spielrunde/sr-vorher-lauf21.txt"
     },
     {
      "nr": 2,
      "text": "Fehlende Glieder geschlossen; Welttest grün; Gegenprobe (abgeschaltetes Glied) rot",
-     "status": "offen"
+     "status": "teilweise",
+     "beleg": "art/karte3/spielrunde/sr-probe2-lauf21.txt, sr-gegenprobe-ohneschicht-lauf21.txt",
+     "fehlt": "zweiter Prüfer, Ladetest der Hauptfassung mit MH_HS=1 (Übergabe an Lauf 22)"
     },
     {
      "nr": 3,
      "text": "Sprungpunkt „Test: Spielrunde …“ in Neu zum Testen; bis 10:15 fertig auf dem Zweig",
-     "status": "offen"
+     "status": "teilweise",
+     "fehlt": "erst mit dem Bau der Mittagsfassung (MH_HS=1) in der Spieldatei"
     }
-   ]
+   ],
+   "status": "teilweise"
   }
  ]
 }
