@@ -1,20 +1,20 @@
-test/fundament.cjs nach dem Bau des Kerns, 10.12.2026, 18:5x MEZ
+Lauf nach den Befunden des zweiten Prüfers, 10.12.2026, 19:1x MEZ
 grün FU1 Gleiche Prüfsumme nach 10 Spielminuten bei 60, 20, 7 Bildern/s und stotternden Bildzeiten
-      {"7":"96a2dcc1@37800.000","20":"96a2dcc1@37800.000","60":"96a2dcc1@37800.000","stottern":"96a2dcc1@37800.000"}
+      {"7":"b2a8889f@37800.000","20":"b2a8889f@37800.000","60":"b2a8889f@37800.000","stottern":"b2a8889f@37800.000"} · 5 je Bild true · Takt alle 6: 10-mal
 grün FU2 Zwei Welten ohne Bild mit denselben Befehlen: gleiche Prüfsumme nach 10 Minuten; andere Saat: andere Prüfsumme
-      a=8bb877ff b=8bb877ff andere Saat=696554f7
+      a=c871a2eb b=c871a2eb andere Saat=ee04dfc2
 grün FU3 Uhr: 48 min echt = 1 Spieltag, Pause hält an, Wochentag und Datum über Monatsgrenzen
       Tag=true Pause=true Datum={"jahr":1996,"monat":11,"tag":2} Wochentag=5 (soll 5)
 grün FU4 Zeitsprung über 3 Tage mit 1 000 Meldungen: jedes System genau einmal, 0 verworfen, Uhr genau, Meldungen kommen an
-      Rufe probe=1 zweit=1 Uhr=true verworfen=0 angekommen=1000
+      Rufe probe=1 zweit=1 Uhr=true verworfen=0 angekommen=1000 · ungültige Sprünge abgelehnt true · Sprung im Sprung abgelehnt true · 12 000 Meldungen: an 12000, längste Runde 5.30 ms
 grün FU5 Ereignis: gemeldet in Runde n, an in Runde n+1; Zeugen nach Sicht und Gehör; über 200 je Spielminute gezählt; Chronik eine Spielwoche, dann Zahl je Gebiet
-      Weg=true Zeugen={"nah10":"gesehen","hinterwand":"gehört","hoer40":"gehört"} Grenze: verteilt 200, verworfen 50 · Chronik: sofort true, nach 6 Tagen true, nach 8 Tagen true {"–":1}
+      Weg=true Zeugen={"hinterwand":"gehört","hoer40":"gehört","nah10":"gesehen"} Grenze: verteilt 202, verworfen 50 · Chronik: sofort true, nach 6 Tagen true, nach 8 Tagen true {"–":1}, unsortiert true, ohne Sprung true · Arten-Filter true · fern als Zahl true
 grün FU6 Speichern → Text → frische Welt → Laden: gleiche Prüfsumme, auch nach 10 weiteren Minuten; kaputt/fehlt/fremd abgelehnt ohne Änderung
-      geladen=true gleich=true weiter=true Gegenstände={"kaputt":true,"fehlt":true,"fremd":true,"halb":true} vollständig=true
+      geladen=true gleich=true weiter=true neuer Strom gleich=true rest=0 true Gegenstände={"kaputt":true,"fehlt":true,"siegel":true,"fremd":true,"stufen_doppelt":true,"stufen_kontingent":true,"halb":true} vollständig=true Rückrollen=true
 grün FU7 Stufen nah/mittel/fern mit 3 500 Probe-Punkten: Kontingente gehalten, kein Flackern an beiden Grenzen, Wechsel je Runde begrenzt, Runde unter 4 ms
-      max nah 150/150, max mittel 300/300, max Wechsel 40/40, Flackern nah 1 mittel 0, vorher nah, bis fern 1 Runden, Runde im Mittel 0.419 ms
+      max nah 150/150, max mittel 300/300, max Wechsel 40/40, Flackern nah 1 mittel 0, vorher nah, bis fern 1 Runden, Runde im Mittel 0.556 ms · wie im Spiel p99 2.13 ms, Spitze 5.31 ms · Heben bei vollem Kontingent (true) nach 1 Runden · im Bild bleibt true, außer Sicht true · Takt mittel 10/60, nah 60/60
 ROT  FU8 Tastentabelle gleich Teil F; Motor fragt keine Taste direkt ab; Test-Tasten nur im Entwickler-Modus
-      Abweichungen 0  · doppelt [] · direkte Abfragen im Motor 43
+      Abweichungen 0  · doppelt [] · direkte Abfragen im Motor 44
 grün FU9 Kein Math.random im Kern; Preise nur in daten/waren.json
       Math.random 0, Warentabelle true, Preise im Code 0
 Fundament: 8 von 9 grün
@@ -22,8 +22,8 @@ Fundament: 8 von 9 grün
 rot wie verlangt uhr_im_bild                soll FU1 rot · rot: FU1, FU8
 rot wie verlangt zufall_math                soll FU2 rot · rot: FU1, FU2, FU6, FU8, FU9
 rot wie verlangt pause_wirkt_nicht          soll FU3 rot · rot: FU3, FU8
-rot wie verlangt grenze_uhrminute           soll FU4 rot · rot: FU4, FU8
-rot wie verlangt sprung_doppelt             soll FU4 rot · rot: FU4, FU8
+rot wie verlangt grenze_uhrminute           soll FU4 rot · rot: FU4, FU5, FU8
+rot wie verlangt sprung_doppelt             soll FU4 rot · rot: FU4, FU5, FU8
 rot wie verlangt sofort_verteilen           soll FU5 rot · rot: FU5, FU8
 rot wie verlangt zeugen_ohne_sicht          soll FU5 rot · rot: FU5, FU8
 rot wie verlangt chronik_nie_falten         soll FU5 rot · rot: FU5, FU8
@@ -33,4 +33,20 @@ rot wie verlangt siegel_ignoriert           soll FU6 rot · rot: FU6, FU8
 rot wie verlangt kein_rand                  soll FU7 rot · rot: FU7, FU8
 rot wie verlangt kein_kontingent            soll FU7 rot · rot: FU7, FU8
 rot wie verlangt wechsel_unbegrenzt         soll FU7 rot · rot: FU7, FU8
-Gegenproben: 14 von 14 rot
+rot wie verlangt fremd_weg                  soll FU6 rot · rot: FU6, FU8
+rot wie verlangt heben_weg                  soll FU7 rot · rot: FU7, FU8
+rot wie verlangt alle_ignoriert             soll FU1 rot · rot: FU1, FU8
+rot wie verlangt max5_weg                   soll FU1 rot · rot: FU1, FU8
+rot wie verlangt rest_nicht_null            soll FU6 rot · rot: FU6, FU8
+rot wie verlangt arten_filter_weg           soll FU5 rot · rot: FU5, FU8
+rot wie verlangt falte_nur_ueber_springe    soll FU5 rot · rot: FU5, FU8
+rot wie verlangt preis_im_kern              soll FU9 rot · rot: FU8, FU9
+rot wie verlangt saat_nicht_gespeichert     soll FU6 rot · rot: FU6, FU8
+rot wie verlangt kein_zurueckrollen         soll FU6 rot · rot: FU6, FU8
+rot wie verlangt fern_einzeln               soll FU5 rot · rot: FU5, FU8
+rot wie verlangt chronik_unsortiert         soll FU5 rot · rot: FU5, FU8
+rot wie verlangt kein_deckel_je_runde       soll FU4 rot · rot: FU4, FU8
+rot wie verlangt sprung_im_sprung           soll FU4 rot · rot: FU4, FU8
+rot wie verlangt im_bild_egal               soll FU7 rot · rot: FU7, FU8
+rot wie verlangt stufen_pruefe_lasch        soll FU6 rot · rot: FU6, FU8
+Gegenproben: 30 von 30 rot

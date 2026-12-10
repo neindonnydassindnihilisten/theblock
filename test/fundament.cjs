@@ -59,7 +59,11 @@ pruefe('FU1', 'Gleiche Prüfsumme nach 10 Spielminuten bei 60, 20, 7 Bildern/s u
     summen[name] = s.schnapp ? s.schnapp.pruef + '@' + s.schnapp.t.toFixed(3) : 'nie erreicht';
   }
   const werte = new Set(Object.values(summen));
-  return { ok: werte.size === 1 && !werte.has('nie erreicht'), info: JSON.stringify(summen) };
+  // höchstens 5 Schritte je Bild (sonst Todesspirale); Takt „alle“: ein System mit alle: 6 läuft 10-mal in 60 Runden mit dt = 6 Schritte
+  const M = F.neueWelt({ saat: 2 }); M.bild(1.0); const max5 = M.runde === 5;
+  const T = F.neueWelt({ saat: 2 }), takt = []; T.anmelden('takt', { reihe: 'stadt', alle: 6, ohneZustand: true, schritt(W, dt) { takt.push(dt); } });
+  for (let i = 0; i < 60; i++) T.schritt(); const alle = takt.length === 10 && takt.every(d => Math.abs(d - 6 / SEK) < 1e-12);
+  return { ok: werte.size === 1 && !werte.has('nie erreicht') && max5 && alle, info: JSON.stringify(summen) + ` · 5 je Bild ${max5} · Takt alle 6: ${takt.length}-mal` };
 });
 
 // ---------- FU2 zwei Welten, gleiche Befehle ----------
@@ -93,8 +97,18 @@ pruefe('FU4', 'Zeitsprung über 3 Tage mit 1 000 Meldungen: jedes System genau e
   const uhr = W.uhr.t === von + 3 * 86400;
   W.schritt(); W.schritt();
   const angekommen = s.gehoert.filter(g => g.art === 'probe_sprung').length;
-  const ok = s.springeRufe.length === 1 && s.springeRufe[0][0] === von && s.springeRufe[0][1] === von + 3 * 86400 && zweit.rufe === 1 && uhr && W.ereignisse.verworfen === 0 && angekommen === 1000;
-  return { ok, info: `Rufe probe=${s.springeRufe.length} zweit=${zweit.rufe} Uhr=${uhr} verworfen=${W.ereignisse.verworfen} angekommen=${angekommen}` };
+  const teil1 = s.springeRufe.length === 1 && s.springeRufe[0][0] === von && s.springeRufe[0][1] === von + 3 * 86400 && zweit.rufe === 1 && uhr && W.ereignisse.verworfen === 0 && angekommen === 1000;
+  const info1 = `Rufe probe=${s.springeRufe.length} zweit=${zweit.rufe} Uhr=${uhr} verworfen=${W.ereignisse.verworfen} angekommen=${angekommen}`;
+  const tVor = W.uhr.t, ungueltig = [Infinity, -5, 0, NaN, 400 * 86400].every(x => W.springe(x) === false) && W.uhr.t === tVor;
+  let innen = null; W.springe(60, (W) => { innen = W.springe(60); }); const verschachtelt = innen === false;
+  // 1 h Sprung mit 200 Meldungen je Spielminute (12 000) bei 3 500 Figuren: keine geht verloren, keine Runde danach über 8 ms (Befund zweiter Prüfer 4)
+  const V = F.neueWelt({ saat: 4 }), z = F.zufall(4); for (let i = 0; i < 3500; i++) V.stufen.figur('p' + i, z.zahl() * 2304, z.zahl() * 2304); V.stufen.spieler(1000, 1000);
+  let n12 = 0; V.ereignisse.hoere(() => n12++, ['viel']);
+  V.anmelden('viel', { reihe: 'stadt', ohneZustand: true, springe(von, bis, W) { for (let m = 0; m < 60; m++) for (let i = 0; i < 200; i++) W.ereignisse.melde('viel', { t: von + m * 60 + i * 0.25, x: (i * 37) % 2304, z: (i * 91) % 2304, taeter: 'x' + i }); } });
+  V.springe(3600); let maxMs = 0; for (let i = 0; i < 60; i++) { const a = process.hrtime.bigint(); V.schritt(); maxMs = Math.max(maxMs, Number(process.hrtime.bigint() - a) / 1e6); }
+  const flut = n12 === 12000 && V.ereignisse.verworfen === 0 && maxMs < 8;
+  const ok = teil1 && ungueltig && verschachtelt && flut;
+  return { ok, info: `${info1} · ungültige Sprünge abgelehnt ${ungueltig} · Sprung im Sprung abgelehnt ${verschachtelt} · 12 000 Meldungen: an ${n12}, längste Runde ${maxMs.toFixed(2)} ms` };
 });
 
 // ---------- FU5 Ereignisweg ----------
@@ -122,8 +136,25 @@ pruefe('FU5', 'Ereignis: gemeldet in Runde n, an in Runde n+1; Zeugen nach Sicht
   const c0 = W.chronik.taten.length === 1 && JSON.stringify(W.chronik.taten[0].gesehen) === '["nah10"]';
   W.springe(6 * 86400); const c6 = W.chronik.taten.length === 1;
   W.springe(2 * 86400); const c8 = W.chronik.taten.length === 0 && W.chronik.gebiete['–'] === 1;
-  const chronik = c0 && c6 && c8;
-  return { ok: weg && zeugenOk && grenze && chronik, info: `Weg=${weg} Zeugen=${JSON.stringify(zeugen)} Grenze: verteilt ${n}, verworfen ${W2.ereignisse.verworfen} · Chronik: sofort ${c0}, nach 6 Tagen ${c6}, nach 8 Tagen ${c8} ${JSON.stringify(W.chronik.gebiete)}` };
+  // Hörer bekommt nur seine Arten (Meldungen mit eigener Zeit in einer früheren Spielminute: die jetzige ist schon voll)
+  let fremdeArt = 0; W2.ereignisse.hoere(() => fremdeArt++, ['schlag']); W2.anmelden('flut2', { reihe: 'folgen', ohneZustand: true, schritt(W) { if (W.runde === 5) W.ereignisse.melde('flut', { x: 0, z: 0, t: W.uhr.t - 120 }); } }); for (let i = 0; i < 3; i++) W2.schritt();
+  let eigeneArt = 0; W2.ereignisse.hoere(() => eigeneArt++, ['flut']); W2.anmelden('flut3', { reihe: 'folgen', ohneZustand: true, schritt(W) { if (W.runde === 8) W.ereignisse.melde('flut', { x: 0, z: 0, t: W.uhr.t - 240 }); } }); for (let i = 0; i < 3; i++) W2.schritt();
+  const filter = fremdeArt === 0 && eigeneArt === 1;   // Gegenstück: der Hörer für „flut“ bekommt sie (sonst wäre die Probe zahnlos)
+  // ferne Zeugen nur als Zahl (Bauzettel 2.4)
+  const W3 = F.neueWelt({ saat: 8 }); W3.stufen.spieler(0, 0); W3.stufen.figur('fernzeuge', 2000, 2000); W3.schritt(); let e3 = null; W3.ereignisse.hoere(e => { e3 = e; }, ['schuss']);
+  W3.ereignisse.melde('schuss', { x: 2005, z: 2000, taeter: 'jemand', sicht: 60, hoer: 200 }); W3.schritt();
+  const fern = !!e3 && e3.zeugen.length === 0 && e3.zeugenFern === 1 && W3.chronik.taten.length === 1;
+  // Chronik, Taten aus einem Sprung in umgekehrter Zeitfolge (Befund 7); der Melder gibt die Zeugen selbst mit
+  const W4 = F.neueWelt({ saat: 9 }); const v4 = W4.uhr.t;
+  W4.anmelden('rueck', { reihe: 'stadt', ohneZustand: true, springe(von, bis, W) { if (bis - von === 7 * 86400) { W.ereignisse.melde('tat', { t: von + 6 * 86400, taeter: 'a', zeugen: [{ id: 'z', gesehen: true }] }); W.ereignisse.melde('tat', { t: von + 0.5 * 86400, taeter: 'b', zeugen: [{ id: 'z', gesehen: true }] }); } } });
+  W4.springe(7 * 86400); W4.schritt(); const vor4 = W4.chronik.taten.length; W4.springe(86400);
+  const sortiert = vor4 === 2 && W4.chronik.taten.length === 1 && W4.chronik.taten[0].taeter === 'a';
+  // Chronik faltet auch im normalen Lauf ohne Sprung (Befund 8): 7 Spieltage und eine Spielminute Schritte
+  const W5 = F.neueWelt({ saat: 10 }); W5.ereignisse.melde('tat', { taeter: 'c', zeugen: [{ id: 'z', gesehen: false }] }); W5.schritt();
+  const lauf5 = W5.chronik.taten.length === 1; for (let i = 0; i < (7 * 86400 + 120) / (F.DT * F.TEMPO); i++) W5.schritt();
+  const normal = lauf5 && W5.chronik.taten.length === 0 && W5.chronik.gebiete['–'] === 1;
+  const chronik = c0 && c6 && c8 && filter && fern && sortiert && normal;
+  return { ok: weg && zeugenOk && grenze && chronik, info: `Weg=${weg} Zeugen=${JSON.stringify(zeugen)} Grenze: verteilt ${n}, verworfen ${W2.ereignisse.verworfen} · Chronik: sofort ${c0}, nach 6 Tagen ${c6}, nach 8 Tagen ${c8} ${JSON.stringify(W.chronik.gebiete)}, unsortiert ${sortiert}, ohne Sprung ${normal} · Arten-Filter ${filter} · fern als Zahl ${fern}` };
 });
 
 // ---------- FU6 Speicherweg ----------
@@ -132,8 +163,9 @@ pruefe('FU6', 'Speichern → Text → frische Welt → Laden: gleiche Prüfsumme
   const A = F.neueWelt({ saat: 11 }); probeSystem(A, { befehle, meldeJeRunde: 97 });
   for (let i = 0; i < RUNDEN_10MIN; i++) A.schritt();
   const text = A.speichere();
-  const B = F.neueWelt({ saat: 999 }); probeSystem(B, { befehle, meldeJeRunde: 97 });
-  const r = B.lade(text);
+  const B = F.neueWelt({ saat: 999 }); probeSystem(B, { befehle, meldeJeRunde: 97 }); B.zufall('verkehr').zahl(); B.rest = 0.01;
+  const r = B.lade(text); const restNull = B.rest === 0;
+  const neuerStrom = A.zufall('leute').zahl() === B.zufall('leute').zahl();
   const gleich = r.ok && A.pruefsumme() === B.pruefsumme();
   for (let i = 0; i < RUNDEN_10MIN; i++) { A.schritt(); B.schritt(); }
   const weiter = A.pruefsumme() === B.pruefsumme();
@@ -145,11 +177,19 @@ pruefe('FU6', 'Speichern → Text → frische Welt → Laden: gleiche Prüfsumme
   };
   versuch('kaputt', d => { d.teile.probe.punkte[0] = 'x'; F.siegeln(d); });
   versuch('fehlt', d => { delete d.teile.probe; F.siegeln(d); });
-  versuch('fremd', d => { d.teile.probe.zaehler += 1; });                         // ohne neues Siegel
+  versuch('siegel', d => { d.teile.probe.zaehler += 1; });                        // ohne neues Siegel
+  versuch('fremd', d => { d.teile.unbekannt = { x: 1 }; F.siegeln(d); });          // Teil, den diese Welt nicht kennt
+  versuch('stufen_doppelt', d => { d.teile.stufen.figuren.push(['p', 1, 1, 'fern'], ['p', 2, 2, 'fern']); F.siegeln(d); });
+  versuch('stufen_kontingent', d => { for (let i = 0; i < 200; i++) d.teile.stufen.figuren.push(['n' + i, 1, 1, 'nah']); F.siegeln(d); });
   versuch('halb', d => { d.teile.uhr = { t: 'kaputt' }; F.siegeln(d); });         // Uhr kaputt: Probe darf vorher nicht schon geschrieben sein
   const vollstaendig = A.fehlende().length === 0 && 'probe' in JSON.parse(text).teile && 'uhr' in JSON.parse(text).teile && 'ereignisse' in JSON.parse(text).teile;
-  const ok = gleich && weiter && Object.values(proben).every(Boolean) && vollstaendig;
-  return { ok, info: `geladen=${r.ok} gleich=${gleich} weiter=${weiter} Gegenstände=${JSON.stringify(proben)} vollständig=${vollstaendig}` };
+  // Rückrollen: pruefe sagt gut, schreibe wirft – nichts darf geändert bleiben (Befund 2)
+  const R = F.neueWelt({ saat: 12 }); const rz = { v: 1 }; R.anmelden('a', { reihe: 'stadt', zustand: { lies: () => ({ v: rz.v }), pruefe: () => true, schreibe: d => { rz.v = d.v; } } });
+  R.anmelden('wirft', { reihe: 'folgen', zustand: { lies: () => ({}), pruefe: () => true, schreibe: () => { throw new Error('kaputt beim Schreiben'); } } });
+  const rText = (() => { const S = F.neueWelt({ saat: 12 }); const sz = { v: 42 }; S.anmelden('a', { reihe: 'stadt', zustand: { lies: () => ({ v: sz.v }), pruefe: () => true, schreibe: () => {} } }); S.anmelden('wirft', { reihe: 'folgen', zustand: { lies: () => ({}), pruefe: () => true, schreibe: () => {} } }); S.schritt(); return S.speichere(); })();
+  const rVor = R.pruefsumme(), rr = R.lade(rText), zurueck = !rr.ok && /schreiben/.test(rr.grund) && R.pruefsumme() === rVor && rz.v === 1;
+  const ok = gleich && weiter && neuerStrom && restNull && Object.values(proben).every(Boolean) && vollstaendig && zurueck;
+  return { ok, info: `geladen=${r.ok} gleich=${gleich} weiter=${weiter} neuer Strom gleich=${neuerStrom} rest=0 ${restNull} Gegenstände=${JSON.stringify(proben)} vollständig=${vollstaendig} Rückrollen=${zurueck}` };
 });
 
 // ---------- FU7 Stufen ----------
@@ -173,8 +213,24 @@ pruefe('FU7', 'Stufen nah/mittel/fern mit 3 500 Probe-Punkten: Kontingente gehal
   R.stufen.spieler(1000, 1100); for (let i = 0; i < 60; i++) R.schritt(); const vorFern = R.stufen.ist('rand');
   R.stufen.spieler(0, 2304); let rundenBisFern = 0; while (R.stufen.ist('rand') !== 'fern' && rundenBisFern < 10 * SEK) { R.schritt(); rundenBisFern++; }
   const mittel = zeit / runden;
-  const ok = maxNah <= K.kontingentNah && maxMittel <= K.kontingentMittel && maxMittel > 0 && maxWechsel <= K.wechselJeRunde && wechsel <= 1 && wechselM <= 1 && vorFern === 'nah' && R.stufen.ist('rand') === 'fern' && mittel < 4;
-  return { ok, info: `max nah ${maxNah}/${K.kontingentNah}, max mittel ${maxMittel}/${K.kontingentMittel}, max Wechsel ${maxWechsel}/${K.wechselJeRunde}, Flackern nah ${wechsel} mittel ${wechselM}, vorher ${vorFern}, bis fern ${rundenBisFern} Runden, Runde im Mittel ${mittel.toFixed(3)} ms` };
+  // Zeit wie im Spiel: 2 Spieler, Meldungsschübe (200 je Spielminute, 30 Taten wirken lange), Spieler springen alle 10 Runden; p99 je ganze Runde
+  const L = F.neueWelt({ saat: 23 }), zl = F.zufall(23); for (let i = 0; i < 3500; i++) L.stufen.figur('p' + i, zl.zahl() * 2304, zl.zahl() * 2304);
+  L.anmelden('schub', { reihe: 'folgen', ohneZustand: true, schritt(W) { if (W.runde % 120 === 1) for (let i = 0; i < 200; i++) W.ereignisse.melde(i < 30 ? 'schiesserei' : 'laerm', { x: zl.zahl() * 2304, z: zl.zahl() * 2304, taeter: 't' + i, dauer: i < 30 ? 3600 : 30, tat: i < 30 }); } });
+  const zeiten = []; for (let i = 0; i < 1200; i++) { if (i % 10 === 0) { L.stufen.spieler(zl.zahl() * 2304, zl.zahl() * 2304, 's1'); L.stufen.spieler(zl.zahl() * 2304, zl.zahl() * 2304, 's2'); } const a = process.hrtime.bigint(); L.schritt(); zeiten.push(Number(process.hrtime.bigint() - a) / 1e6); }
+  zeiten.sort((a, b) => a - b); const p99 = zeiten[Math.floor(zeiten.length * 0.99)], spitze = zeiten[zeiten.length - 1];
+  // Heben bei vollem Mittel-Kontingent (Befund 5): Zeuge einer Tat weit weg von den Spielern wird binnen 10 Runden mittel
+  W.stufen.spieler(1500, 1500); for (let i = 0; i < 30; i++) W.schritt(); W.stufen.figur('zeuge', 200, 2200); for (let i = 0; i < 30; i++) W.schritt();
+  const vollM = W.stufen.zahl('mittel') === K.kontingentMittel; W.ereignisse.melde('schuss', { x: 205, z: 2200, taeter: 'jemand', dauer: 600 });
+  let gehoben = -1; for (let i = 0; i < 10; i++) { W.schritt(); if (W.stufen.ist('zeuge') !== 'fern') { gehoben = i + 1; break; } }
+  // Kein Wechsel von oder nach nah im Bild (Grundsatz 8); außer Sicht wechselt er sofort
+  const B2 = F.neueWelt({ saat: 24 }); B2.stufen.figur('blick', 1000, 1000); B2.stufen.spieler(1010, 1000); B2.schritt(); let imBild = true; B2.stufen.setzeImBild(() => imBild);
+  B2.stufen.spieler(1300, 1000); for (let i = 0; i < 5; i++) B2.schritt(); const bleibt = B2.stufen.ist('blick') === 'nah'; imBild = false; B2.schritt(); const geht = B2.stufen.ist('blick') !== 'nah';
+  // Takt der Mittelstufe: mittel rechnet jede sechste Runde, nah jede Runde
+  const T6 = F.neueWelt({ saat: 25 }); T6.stufen.figur('m', 1300, 1000); T6.stufen.figur('n', 1010, 1000); T6.stufen.spieler(1000, 1000); T6.schritt(); let dm = 0, dn = 0;
+  for (let i = 0; i < 60; i++) { T6.schritt(); if (T6.stufen.istDran('m')) dm++; if (T6.stufen.istDran('n')) dn++; }
+  const takt = T6.stufen.ist('m') === 'mittel' && dm === 10 && dn === 60;
+  const ok = maxNah <= K.kontingentNah && maxMittel <= K.kontingentMittel && maxMittel > 0 && maxWechsel <= K.wechselJeRunde && wechsel <= 1 && wechselM <= 1 && vorFern === 'nah' && R.stufen.ist('rand') === 'fern' && mittel < 4 && p99 < 4 && vollM && gehoben > 0 && bleibt && geht && takt;
+  return { ok, info: `max nah ${maxNah}/${K.kontingentNah}, max mittel ${maxMittel}/${K.kontingentMittel}, max Wechsel ${maxWechsel}/${K.wechselJeRunde}, Flackern nah ${wechsel} mittel ${wechselM}, vorher ${vorFern}, bis fern ${rundenBisFern} Runden, Runde im Mittel ${mittel.toFixed(3)} ms · wie im Spiel p99 ${p99.toFixed(2)} ms, Spitze ${spitze.toFixed(2)} ms · Heben bei vollem Kontingent (${vollM}) nach ${gehoben} Runden · im Bild bleibt ${bleibt}, außer Sicht ${geht} · Takt mittel ${dm}/60, nah ${dn}/60` };
 });
 
 // ---------- FU8 Tasten ----------
@@ -195,7 +251,8 @@ pruefe('FU8', 'Tastentabelle gleich Teil F; Motor fragt keine Taste direkt ab; T
   const belegt = {}; for (const [h, v] of Object.entries(T)) for (const k of v.tasten) (belegt[k] = belegt[k] || []).push(h);
   const doppelt = Object.entries(belegt).filter(([k, hs]) => hs.length > 1 && !(k === 'Space' && hs.every(h => ['springen', 'handbremse', 'flug_hoch'].includes(h))) && !(k === 'ControlLeft' && hs.every(h => ['hinablassen', 'flug_runter'].includes(h))));
   const motor = fs.readFileSync(path.join(ROOT, 'tools/grund/grund_motor.html'), 'utf8');
-  const direkt = (motor.match(/e\.code\s*===|taste\.(Key|Arrow|Shift|Space|Digit|Control|Escape|Tab)\w*/g) || []);
+  // kein Tastenname im Motor (die Tabelle wird hineingebaut und steht nicht in grund_motor.html); dazu keine Abfrage über e.key (Befund 10)
+  const direkt = (motor.match(/['"](Key[A-Z]|Digit\d|Arrow(Up|Down|Left|Right)|Shift(Left|Right)|Control(Left|Right)|Space|Escape|Tab)['"]|\.(Key[A-Z]|Digit\d|Arrow(Up|Down|Left|Right)|ShiftLeft|ShiftRight|ControlLeft|Space)\b|e\.key\b|startsWith\(['"](Arrow|Key|Digit)/g) || []);
   return { ok: abw.length === 0 && doppelt.length === 0 && direkt.length === 0, info: `Abweichungen ${abw.length} ${abw.slice(0, 4).join('; ')} · doppelt ${JSON.stringify(doppelt)} · direkte Abfragen im Motor ${direkt.length}` };
 });
 
@@ -207,7 +264,7 @@ pruefe('FU9', 'Kein Math.random im Kern; Preise nur in daten/waren.json', () => 
   const waren = path.join(ROOT, 'daten/waren.json'); const W = fs.existsSync(waren) ? JSON.parse(fs.readFileSync(waren, 'utf8')) : null;
   const tabelle = !!W && typeof W.waren === 'object' && typeof F.ware === 'function';
   const motor = fs.readFileSync(path.join(ROOT, 'tools/grund/grund_motor.html'), 'utf8');
-  const preise = ((kern + motor).match(/preis\w*\s*[:=]\s*\d/gi) || []).length;
+  const preise = ((kern + motor).match(/["']?preis\w*["']?\s*[:=]\s*["']?\d/gi) || []).length;
   return { ok: zufall === 0 && tabelle && preise === 0, info: `Math.random ${zufall}, Warentabelle ${tabelle}, Preise im Code ${preise}` };
 });
 

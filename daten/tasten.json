@@ -1,5 +1,5 @@
 {
- "hinweis": "THE BLOCK – Tastentabelle (B1-F4; Gesamtplan Teil F „Tasten einzeln“, 10.12.2026). Einzige Stelle für Tasten: der Motor fragt nur Handlungen ab, nie eine Taste. Tasten als Stelle auf der Tastatur (KeyboardEvent.code). „entwickler“: wirkt nur im Entwickler-Modus. „tut_heute“: hat in der leeren Stadt schon eine Wirkung. Offen: Automatik (kommt mit Teil 6).",
+ "hinweis": "THE BLOCK – Tastentabelle (B1-F4; Gesamtplan Teil F „Tasten einzeln“, 10.12.2026). Einzige Stelle für Tasten: der Motor fragt nur Handlungen ab, nie eine Taste. Tasten als Stelle auf der Tastatur (KeyboardEvent.code). „entwickler“: wirkt nur im Entwickler-Modus. „tut_heute“: hat in der leeren Stadt schon eine Wirkung. Offen: Automatik (kommt mit Teil 6). Maus: Kamera drehen (F4, 15:54), steht nicht als Taste in der Tabelle.",
  "handlungen": {
   "vor": {
    "tasten": [

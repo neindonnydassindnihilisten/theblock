@@ -45062,8 +45062,12 @@
    "zeit": "2026-12-10 18:32",
    "eingetragen": "2026-12-10 18:47",
    "system": "fundament",
-   "wortlaut": "Projektinhaber (Projekt-Chat, 10.12., 18:31): „sollen wir schon anfangen zu bauen während ich die fragen im thread beantworte oder wäre das problematisch?“ Auf den Vorschlag, das Fundament (Uhr, Speichern, Tasten, Spielschritt) in einem eigenen Thread mit Bauzettel und Okay zu starten, Karte und Häuser zu warten: (18:32) „Gut“. Grundlage Gesamtplan, Bauliste Stufe 1, B1-F1 bis B1-F4; Teil F, F3: Claude schlägt Spielschritt, Stufen, Ereignisweg im Bauzettel Fundament vor, gebaut wird erst nach Okay.",
-   "okay": "„Gut“ (10.12., 18:32) für Bauzettel und Messung; „fang schonmal an zu bauen, was sicher gebaut werden kann“ (10.12., 18:46) für den Bau der Teile, die von offenen Änderungen am Bauzettel nicht abhängen: Kern (Uhr, Schritt, Zufall, Ereignisweg, Chronik, Zeitsprung, Speicherweg, Stufen) und Tastentabelle aus Teil F. Einbau in den Motor erst nach den Änderungswünschen.",
+   "wortlaut": "Projektinhaber (Projekt-Chat, 10.12., 18:31): „sollen wir schon anfangen zu bauen während ich die fragen im thread beantworte oder wäre das problematisch?“ Auf den Vorschlag, das Fundament (Uhr, Speichern, Tasten, Spielschritt) in einem eigenen Thread mit Bauzettel und Okay zu starten, Karte und Häuser zu warten: (18:32) „Gut“. Grundlage Gesamtplan, Bauliste Stufe 1, B1-F1 bis B1-F4; Teil F, F3: Claude schlägt Spielschritt, Stufen, Ereignisweg im Bauzettel Fundament vor, gebaut wird erst nach Okay. Nach dem Bauzettel (18:46): „fang schonmal an zu bauen, was sicher gebaut werden kann“.",
+   "okay": {
+    "wortlaut": "fang schonmal an zu bauen, was sicher gebaut werden kann",
+    "zeit": "2026-12-10 18:46",
+    "gilt": "Kern (Uhr, Schritt, Zufall, Stufen, Ereignisweg, Chronik, Zeitsprung, Speicherweg), Tastentabelle aus Teil F, leerer Rahmen der Warentabelle, Prüfungen. Nicht: Einbau in den Motor (wartet auf die Änderungen am Bauzettel)."
+   },
    "anforderungen": [
     {
      "nr": 1,
@@ -45101,10 +45105,46 @@
     {
      "nr": 3,
      "text": "Nach Okay: Fundament bauen auf der leeren Stadt, neue Spieldatei, Karte und Häuser unberührt; Prüfungen FU1–FU11 grün.",
-     "status": "offen",
-     "fehlt": "Okay zum Bau"
+     "status": "teilweise",
+     "fehlt": "Einbau in den Motor, neue Spieldatei, FU8, FU10, FU11 – wartet auf Dudels Änderungen am Bauzettel",
+     "beleg": "Kern tools/fundament/fundament.js; test/fundament.cjs 8 von 9 (FU8 wartet auf den Motor); Gegenproben 30 von 30; art/karte3/fundament/kern-lauf.txt",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/fundament.cjs | tail -1",
+       "erwartet": [
+        "8 von 9 grün"
+       ]
+      }
+     ]
     }
-   ]
+   ],
+   "gelesen": {
+    "docs/plan/verbindungen.md": {
+     "zitat": "**Fester Takt, feste Reihenfolge** je Runde: Uhr → Ereignisse verteilen → Stufen zuteilen",
+     "regel": "Welt.schritt: Uhr, Ereignisse verteilen, Stufen, dann Systeme in fester Reihe; Ereignisse wirken erst in der nächsten Runde."
+    },
+    "docs/plan/mehrspieler.md": {
+     "zitat": "**Simulation und Darstellung trennen.** Die Simulation bekommt Befehle und liefert Zustand. Zeichnen, Ton und Eingabe hängen außen dran.",
+     "regel": "Der Kern kennt weder Zeichnen noch Tasten; Sicht und „im Bild“ gibt der Motor als Funktion hinein; Prüfsumme über den ganzen Zustand."
+    },
+    "docs/plan/bauzettel-zeitsprung-mh.md": {
+     "zitat": "Die Grenze 200 gilt **je Spielminute des Geschehens**, nicht je Minute der Uhr",
+     "regel": "Meldungen tragen ihre eigene Zeit; die Grenze zählt je Minute des Geschehens (LM42), Sprung ruft jedes System einmal."
+    },
+    "docs/plan/bauzettel-speicherweg-mh.md": {
+     "zitat": "`lade()` prüft erst jeden angemeldeten Teil (fehlt → `fehlt:zusatz.<k>`, kaputt oder fremd → `kaputt:zusatz.<k>`), dann das Siegel",
+     "regel": "Ein Speicherweg: erst alle Teile prüfen, Siegel, dann schreiben; neu dazu: Zurückrollen, wenn Schreiben wirft."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: keine Kartendaten. Der Kern rechnet nur mit eigenen Zahlen (Uhr 1 Spielminute = 2 s, 60 Schritte/s, Stufen 120/150 m und 400/450 m, Kontingente 150/300, Stadtfläche 768 × 3 m = 2 304 m für die Probe-Punkte, 3 500 Benannte aus dem Gesamtplan Teil 2).",
+    "f2": "Annahmen im Bauzettel „## Annahmen“, je Punkt am Code der leeren Stadt geprüft (kein fester Schritt, Uhr im Bild-Schritt, Q/E drehen, Z = Stelle des deutschen Y, kein localStorage). Ungeprüft und so gekennzeichnet: Strg+W auf Windows; Leistung am Mac.",
+    "f3": "Ursache statt Stelle: Die Überholung 10.12. (Punkte 1, 2, 7) zeigt dieselbe Ursache – Systeme wickelten sich umeinander. Darum meldet sich jedes System einmal am Fundament an (Schritt, Sprung, Speichern, Hörer). Lehre LM42 (Grenze je Minute des Geschehens) übernommen.",
+    "f4": "Gemessen mit test/fundament.cjs (FU1–FU9) und test/fundament-gegenproben.cjs, beide vor dem Kern geschrieben. Ausgangswert 0 von 9 an der Grundfassung; nach dem zweiten Prüfer geschärft, Ausgangswert am alten Kern 4 von 9; jetzt 8 von 9, Gegenproben 30 von 30 rot.",
+    "f5": "Ein Bild aus Sicht der Figur gibt es erst mit dem Einbau in den Motor (wartet auf Dudels Änderungen): Bildrunde oben, Schulter, Ego, Pause, Entwickler-Menü vorher und nachher. Der Kern selbst ist unsichtbar; Beleg sind die Prüfläufe in art/karte3/fundament/.",
+    "f6": "Kleinster Schritt: erst nur der Kern ohne Motor (Okay 18:46 „was sicher gebaut werden kann“). Nicht angefasst: Karte, Häuser, Licht, Motor, Spieldatei, src/k3. Dudel kann vor dem Einbau in den Motor jede Wahl kippen."
+   }
   }
  ]
 }

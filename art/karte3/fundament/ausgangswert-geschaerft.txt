@@ -1,0 +1,20 @@
+Ausgangswert der geschärften Prüfung (nach dem zweiten Prüfer) am Kern 05354320, 10.12.2026, 19:1x MEZ
+grün FU1 Gleiche Prüfsumme nach 10 Spielminuten bei 60, 20, 7 Bildern/s und stotternden Bildzeiten
+      {"7":"96a2dcc1@37800.000","20":"96a2dcc1@37800.000","60":"96a2dcc1@37800.000","stottern":"96a2dcc1@37800.000"} · 5 je Bild true · Takt alle 6: 10-mal
+grün FU2 Zwei Welten ohne Bild mit denselben Befehlen: gleiche Prüfsumme nach 10 Minuten; andere Saat: andere Prüfsumme
+      a=8bb877ff b=8bb877ff andere Saat=696554f7
+grün FU3 Uhr: 48 min echt = 1 Spieltag, Pause hält an, Wochentag und Datum über Monatsgrenzen
+      Tag=true Pause=true Datum={"jahr":1996,"monat":11,"tag":2} Wochentag=5 (soll 5)
+ROT  FU4 Zeitsprung über 3 Tage mit 1 000 Meldungen: jedes System genau einmal, 0 verworfen, Uhr genau, Meldungen kommen an
+      Rufe probe=4 zweit=4 Uhr=true verworfen=2800 angekommen=1000 · ungültige Sprünge abgelehnt false · Sprung im Sprung abgelehnt false · 12 000 Meldungen: an 12000, längste Runde 1385.34 ms
+ROT  FU5 Ereignis: gemeldet in Runde n, an in Runde n+1; Zeugen nach Sicht und Gehör; über 200 je Spielminute gezählt; Chronik eine Spielwoche, dann Zahl je Gebiet
+      Weg=true Zeugen={"nah10":"gesehen","hinterwand":"gehört","hoer40":"gehört"} Grenze: verteilt 200, verworfen 51 · Chronik: sofort true, nach 6 Tagen true, nach 8 Tagen true {"–":1}, unsortiert false, ohne Sprung false · Arten-Filter true · fern als Zahl false
+ROT  FU6 Speichern → Text → frische Welt → Laden: gleiche Prüfsumme, auch nach 10 weiteren Minuten; kaputt/fehlt/fremd abgelehnt ohne Änderung
+      Fehler: kaputt beim Schreiben
+ROT  FU7 Stufen nah/mittel/fern mit 3 500 Probe-Punkten: Kontingente gehalten, kein Flackern an beiden Grenzen, Wechsel je Runde begrenzt, Runde unter 4 ms
+      Fehler: B2.stufen.setzeImBild is not a function
+ROT  FU8 Tastentabelle gleich Teil F; Motor fragt keine Taste direkt ab; Test-Tasten nur im Entwickler-Modus
+      Abweichungen 0  · doppelt [] · direkte Abfragen im Motor 44
+grün FU9 Kein Math.random im Kern; Preise nur in daten/waren.json
+      Math.random 0, Warentabelle true, Preise im Code 0
+Fundament: 4 von 9 grün

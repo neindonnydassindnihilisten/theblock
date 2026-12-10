@@ -1,4 +1,4 @@
-# Bauzettel Fundament (Entwurf 1, 10.12.2026, 18:45)
+# Bauzettel Fundament (Entwurf 1, 10.12.2026, 18:37; nachgeführt bis 19:1x)
 
 Auftrag `2026-12-10-1832-fundament`. Grundlage: Gesamtplan, Bauliste Stufe 1, Gruppe Fundament B1-F1 bis B1-F4 (freigegeben 10.12., 16:42), Teil F „Von Dudel entschieden“ (F1 bis F5) und Stufe 3, S3-2 (Hinablassen auf Strg links).
 **Stand: zum Okay. Gebaut wird erst nach Dudels Okay** (Teil F, F3). Bis dahin ist nur die Messung `tools/fundament/tastensperre_probe.html` entstanden (ändert nichts am Spiel).
@@ -17,8 +17,8 @@ Gebaut wird auf der leeren Stadt (Grundfassung 10.12., 14:40). Karte und Häuser
 ## 2. Was gebaut wird
 ### 2.1 Uhr (B1-F3)
 - Eine Uhr, 1 Spielminute = 2 s, ein Tag = 48 min (09.12., 00:43). Sie läuft nur im Spielschritt, nie im Zeichnen.
-- Sie kennt Tag, Wochentag, Datum, Stunde, Minute. **Startdatum: später (von Dudel entschieden, 10.12., 18:42, Karte 4).** Bis dahin Platzhalter: Tag 1 ist ein Montag, Start 8 Uhr, ohne Jahreszeit. Die Uhr kann ein Datum tragen (für die Prüfung FU3), das Spiel setzt aber keins.
-- Pause (Esc) hält die Uhr an.
+- Sie kennt Tag, Wochentag, Datum, Stunde, Minute. **Startdatum: später (von Dudel entschieden, 10.12., 18:42, Karte 4).** Bis dahin Platzhalter: der erste Spieltag (Tag 0) ist ein Montag, Start 8 Uhr, ohne Jahreszeit. Die Uhr kann ein Datum tragen (für die Prüfung FU3), das Spiel setzt aber keins.
+- Pause (Esc) hält die Uhr an. Ob pausiert ist, wird nicht gespeichert: Ein geladener Stand läuft weiter, sobald das Spiel läuft.
 
 ### 2.2 Spielschritt (B1-F2)
 - **Fester Schritt: 60 Schritte je Sekunde (von Dudel entschieden, 10.12., 18:39, Karte 1).** Grund: Die Physik-Bibliothek (F1) und das Fahren (Stufe 3, „knackig“) arbeiten am besten mit 60; die leere Stadt kostet heute fast nichts.
@@ -35,7 +35,9 @@ Gebaut wird auf der leeren Stadt (Grundfassung 10.12., 14:40). Karte und Häuser
   - **Mittel:** Ring bis 400 m. Lage und Entscheidungen genau, ohne Physik und ohne Bild, gerechnet jede sechste Runde (10-mal je Sekunde). Kontingent 300 Leute. Wechselt sofort auf nah.
   - **Fern:** der Rest der Stadt. Je Benanntem nur Ort, Tätigkeit und Ziel, gerechnet aus Uhrzeit, Tagesplan und festem Zufall, einmal je Spielminute. Namenlose sind fern nur Zahlen je Ort (Stufe 2, Frage 10).
   - **Rand gegen Flackern:** nah hinein bei 120 m, hinaus erst bei 150 m; mittel hinein bei 400 m, hinaus bei 450 m. Wer über dem Kontingent liegt, bleibt eine Stufe gröber (die Nächsten zuerst). Wechsel je Runde begrenzt. Ein Wechsel passiert nie im Blickfeld.
-  - Ein Ereignis hebt seine Umgebung kurz auf nah, auch ohne Spieler (dann ohne Bild).
+  - Ein Ereignis hebt seine Umgebung für seine Dauer auf mindestens mittel, auch ohne Spieler (verbindungen.md Grundsatz 6; bis 19:0x stand hier „nah“, berichtigt nach dem zweiten Prüfer, Befund 5). Dafür sind 60 Plätze der Mittelstufe vorgehalten.
+  - Takt je Stufe: nah jede Runde, mittel jede sechste, fern einmal je Spielminute, je Figur versetzt (`istDran`).
+  - Ein Wechsel von oder nach nah passiert nie im Bild: Der Motor sagt dem Fundament, was im Bild ist (`setzeImBild`).
 - Die Abläufe der Leute wissen nichts von den Stufen (verbindungen.md, Grundsatz 7).
 - Zahlen sind Startwerte. Sie werden in Stufe 2 an echten Leuten gemessen, nicht jetzt festgeschrieben.
 - Getestet wird jetzt mit **3 500 Probe-Punkten** (Zahl der Benannten, Teil 2) ohne Bild. Sie sind kein Spielsystem und erscheinen nur im Entwickler-Modus als Punkte.
@@ -118,6 +120,28 @@ Was unbemerkt falsch sein kann, und womit es gemessen wird:
 - Gegenproben: Jede Prüfung bekommt eine absichtlich falsche Fassung, die rot werden muss (zum Beispiel Uhr im Zeichnen statt im Schritt → FU1 rot; Grenze je Uhrminute → FU4 rot; Laden schreibt vor dem Prüfen → FU6 rot).
 - Zweiter Prüfer vor der Lieferung.
 - Bildrunde vorher und nachher: oben, Schulter, Ego, Pause, Entwickler-Menü.
+
+## 5b. Stand des Baus (10.12., 19:1x)
+Okay 18:46 („fang schonmal an zu bauen, was sicher gebaut werden kann“). Gebaut ist nur, was von offenen Änderungen nicht abhängt:
+- `tools/fundament/fundament.js` (Kern), `daten/tasten.json` (Tabelle nach Teil F), `daten/waren.json` (leerer Rahmen), `test/fundament.cjs`, `test/fundament-gegenproben.cjs`.
+- **Nicht gebaut:** Einbau in den Motor, Pause, Entwickler-Modus, Vollbild, neue Spieldatei. Das wartet auf Dudels Änderungen am Bauzettel. FU8 bleibt bis dahin rot (der Motor fragt noch 44-mal Tasten direkt ab), FU10 und FU11 sind noch nicht gelaufen.
+- **Prüfung:** Ausgangswert 0 von 9 (Grundfassung); nach dem Kern 8 von 9. Nach dem zweiten Prüfer geschärft: Ausgangswert am alten Kern 4 von 9, jetzt **8 von 9** (`art/karte3/fundament/`). Gegenproben **30 von 30 rot**.
+- **Gemessen (Server, nicht der Mac):** Runde mit 3 500 Figuren, 2 Spielern, Meldungsschüben und 30 wirkenden Taten: p99 2,2 ms, Spitze 4,8 ms (Grenze 4 ms je Runde für p99). Zeitsprung 1 h mit 12 000 Meldungen: keine verloren, längste Runde danach 4,7 ms (vorher 1 385 ms).
+- **Zweiter Prüfer (Unteragent, 18:5x–19:00), 15 Befunde:**
+  1. Saat und Zufallsströme beim Laden falsch → Saat reist mit der Uhr, nur benutzte Ströme im Stand, übrige beginnen neu. Behoben.
+  2. Laden konnte halb schreiben, wenn ein Teil beim Schreiben wirft → Zurückrollen auf den Stand vorher. Behoben.
+  3. und 4. Leistung: Heber und Zeugen gingen alle Figuren durch; ein Sprung mit vielen Meldungen hielt die Welt über eine Sekunde an → Raster 50 m, höchstens 1 000 Meldungen je Runde, Meldungen aus der Vergangenheit ohne Zeugen aus heutigen Lagen, ferne Zeugen nur als Zahl. Behoben.
+  5. Heben wirkte nicht bei vollem Kontingent; „nah“ gegen „mittel“ → Vorhalt 60 Plätze, Text oben berichtigt. Behoben.
+  6. Abmelden ließ Hörer stehen; ein werfender Hörer verlor Meldungen → Hörer mit Besitzer, Fehler werden gezählt. Behoben.
+  7. Chronik faltete zu spät bei Taten in umgekehrter Zeitfolge → einsortiert nach Zeit. Behoben.
+  8. Acht zahnlose Stellen in der Prüfung → je eine Gegenprobe, Prüfung geschärft.
+  9. Zeitmessung zu gnädig → p99 mit 2 Spielern, Schüben und Hebern.
+  10. FU8 sucht zu eng → sucht jetzt jeden Tastennamen im Motor. **Offen:** Das Soll der Tasten in der Prüfung habe ich selbst aus Teil F abgeschrieben; Dudel sollte die Tabelle einmal ansehen.
+  11. Stufen-Prüfung ließ doppelte Nummern und zu volle Stufen durch. Behoben.
+  12. Unendliche Sprünge und Sprung im Sprung → abgelehnt (längster Sprung 30 Tage). Behoben.
+  13. Takt mittel unbenutzt, „nie im Bild“ fehlte, Tag 0/1, Pause → gebaut bzw. hier berichtigt.
+  14. `Math.hypot` ist nicht in jedem Browser bitgleich → ersetzt. Behoben.
+  15. Entwickler-Tasten U (Uhr +1 h) und K (Flug) habe ich gewählt; **sie brauchen Dudels Okay.** Strg+W auf Windows ist weiter nicht gemessen.
 
 ## 6. Woran fertig
 - FU1 bis FU11 grün, alle Gegenproben rot.
