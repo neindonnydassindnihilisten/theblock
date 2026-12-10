@@ -1,0 +1,575 @@
+{
+ "hinweis": "Teile-Maße des EG-Bausatzes (Lauf H 26). glas_m im fertigen Bild über die Magenta-Fläche gemessen (tools/karte3/fassade_teile.py), nicht aus der Tabelle. Quellen: 768-px-Vorschauen der fal-Bilder (HERKUNFT.md).",
+ "hf_schau_42": {
+  "bild": "art/spiel/fassade/hf_schau_42.webp",
+  "px_m": 100,
+  "quelle": "schau_putz.png",
+  "material": "putz",
+  "groesse_m": [
+   2.97,
+   4.2
+  ],
+  "glas_m": {
+   "links": 0.31,
+   "rechts": 0.31,
+   "unten": 0.5,
+   "oben": 3.1
+  },
+  "gemessen_px": [
+   31,
+   266,
+   110,
+   370
+  ],
+  "quelle_glas_px": [
+   43,
+   299,
+   162,
+   421
+  ]
+ },
+ "hf_schau_42_el": {
+  "bild": "art/spiel/fassade/hf_schau_42_el.webp",
+  "px_m": 100,
+  "quelle": "schau_putz.png",
+  "material": "putz",
+  "groesse_m": [
+   2.97,
+   4.2
+  ],
+  "glas_m": {
+   "links": 0.56,
+   "rechts": 0.31,
+   "unten": 0.5,
+   "oben": 3.1
+  },
+  "gemessen_px": [
+   56,
+   266,
+   110,
+   370
+  ],
+  "quelle_glas_px": [
+   43,
+   299,
+   162,
+   421
+  ]
+ },
+ "hf_schau_42_er": {
+  "bild": "art/spiel/fassade/hf_schau_42_er.webp",
+  "px_m": 100,
+  "quelle": "schau_putz.png",
+  "material": "putz",
+  "groesse_m": [
+   2.97,
+   4.2
+  ],
+  "glas_m": {
+   "links": 0.31,
+   "rechts": 0.56,
+   "unten": 0.5,
+   "oben": 3.1
+  },
+  "gemessen_px": [
+   31,
+   241,
+   110,
+   370
+  ],
+  "quelle_glas_px": [
+   43,
+   299,
+   162,
+   421
+  ]
+ },
+ "hf_schau_42_el_er": {
+  "bild": "art/spiel/fassade/hf_schau_42_el_er.webp",
+  "px_m": 100,
+  "quelle": "schau_putz.png",
+  "material": "putz",
+  "groesse_m": [
+   2.97,
+   4.2
+  ],
+  "glas_m": {
+   "links": 0.56,
+   "rechts": 0.56,
+   "unten": 0.5,
+   "oben": 3.1
+  },
+  "gemessen_px": [
+   56,
+   241,
+   110,
+   370
+  ],
+  "quelle_glas_px": [
+   43,
+   299,
+   162,
+   421
+  ]
+ },
+ "hf_schau_36": {
+  "bild": "art/spiel/fassade/hf_schau_36.webp",
+  "px_m": 100,
+  "quelle": "schau_putz.png",
+  "material": "putz",
+  "groesse_m": [
+   2.97,
+   3.6
+  ],
+  "glas_m": {
+   "links": 0.31,
+   "rechts": 0.31,
+   "unten": 0.5,
+   "oben": 2.5
+  },
+  "gemessen_px": [
+   31,
+   266,
+   110,
+   310
+  ],
+  "quelle_glas_px": [
+   43,
+   299,
+   162,
+   421
+  ]
+ },
+ "hf_schau_36_el": {
+  "bild": "art/spiel/fassade/hf_schau_36_el.webp",
+  "px_m": 100,
+  "quelle": "schau_putz.png",
+  "material": "putz",
+  "groesse_m": [
+   2.97,
+   3.6
+  ],
+  "glas_m": {
+   "links": 0.56,
+   "rechts": 0.31,
+   "unten": 0.5,
+   "oben": 2.5
+  },
+  "gemessen_px": [
+   56,
+   266,
+   110,
+   310
+  ],
+  "quelle_glas_px": [
+   43,
+   299,
+   162,
+   421
+  ]
+ },
+ "hf_schau_36_er": {
+  "bild": "art/spiel/fassade/hf_schau_36_er.webp",
+  "px_m": 100,
+  "quelle": "schau_putz.png",
+  "material": "putz",
+  "groesse_m": [
+   2.97,
+   3.6
+  ],
+  "glas_m": {
+   "links": 0.31,
+   "rechts": 0.56,
+   "unten": 0.5,
+   "oben": 2.5
+  },
+  "gemessen_px": [
+   31,
+   241,
+   110,
+   310
+  ],
+  "quelle_glas_px": [
+   43,
+   299,
+   162,
+   421
+  ]
+ },
+ "hf_schau_36_el_er": {
+  "bild": "art/spiel/fassade/hf_schau_36_el_er.webp",
+  "px_m": 100,
+  "quelle": "schau_putz.png",
+  "material": "putz",
+  "groesse_m": [
+   2.97,
+   3.6
+  ],
+  "glas_m": {
+   "links": 0.56,
+   "rechts": 0.56,
+   "unten": 0.5,
+   "oben": 2.5
+  },
+  "gemessen_px": [
+   56,
+   241,
+   110,
+   310
+  ],
+  "quelle_glas_px": [
+   43,
+   299,
+   162,
+   421
+  ]
+ },
+ "hf_schau_42_klinker": {
+  "bild": "art/spiel/fassade/hf_schau_42_klinker.webp",
+  "px_m": 100,
+  "quelle": "schau_klinker.png",
+  "material": "klinker",
+  "groesse_m": [
+   2.97,
+   4.2
+  ],
+  "glas_m": {
+   "links": 0.31,
+   "rechts": 0.31,
+   "unten": 0.5,
+   "oben": 3.1
+  },
+  "gemessen_px": [
+   31,
+   266,
+   110,
+   370
+  ],
+  "quelle_glas_px": [
+   41,
+   301,
+   162,
+   420
+  ]
+ },
+ "hf_schau_42_el_klinker": {
+  "bild": "art/spiel/fassade/hf_schau_42_el_klinker.webp",
+  "px_m": 100,
+  "quelle": "schau_klinker.png",
+  "material": "klinker",
+  "groesse_m": [
+   2.97,
+   4.2
+  ],
+  "glas_m": {
+   "links": 0.56,
+   "rechts": 0.31,
+   "unten": 0.5,
+   "oben": 3.1
+  },
+  "gemessen_px": [
+   56,
+   266,
+   110,
+   370
+  ],
+  "quelle_glas_px": [
+   41,
+   301,
+   162,
+   420
+  ]
+ },
+ "hf_schau_42_er_klinker": {
+  "bild": "art/spiel/fassade/hf_schau_42_er_klinker.webp",
+  "px_m": 100,
+  "quelle": "schau_klinker.png",
+  "material": "klinker",
+  "groesse_m": [
+   2.97,
+   4.2
+  ],
+  "glas_m": {
+   "links": 0.31,
+   "rechts": 0.56,
+   "unten": 0.5,
+   "oben": 3.1
+  },
+  "gemessen_px": [
+   31,
+   241,
+   110,
+   370
+  ],
+  "quelle_glas_px": [
+   41,
+   301,
+   162,
+   420
+  ]
+ },
+ "hf_schau_42_el_er_klinker": {
+  "bild": "art/spiel/fassade/hf_schau_42_el_er_klinker.webp",
+  "px_m": 100,
+  "quelle": "schau_klinker.png",
+  "material": "klinker",
+  "groesse_m": [
+   2.97,
+   4.2
+  ],
+  "glas_m": {
+   "links": 0.56,
+   "rechts": 0.56,
+   "unten": 0.5,
+   "oben": 3.1
+  },
+  "gemessen_px": [
+   56,
+   241,
+   110,
+   370
+  ],
+  "quelle_glas_px": [
+   41,
+   301,
+   162,
+   420
+  ]
+ },
+ "hf_schau_36_klinker": {
+  "bild": "art/spiel/fassade/hf_schau_36_klinker.webp",
+  "px_m": 100,
+  "quelle": "schau_klinker.png",
+  "material": "klinker",
+  "groesse_m": [
+   2.97,
+   3.6
+  ],
+  "glas_m": {
+   "links": 0.31,
+   "rechts": 0.31,
+   "unten": 0.5,
+   "oben": 2.5
+  },
+  "gemessen_px": [
+   31,
+   266,
+   110,
+   310
+  ],
+  "quelle_glas_px": [
+   41,
+   301,
+   162,
+   420
+  ]
+ },
+ "hf_schau_36_el_klinker": {
+  "bild": "art/spiel/fassade/hf_schau_36_el_klinker.webp",
+  "px_m": 100,
+  "quelle": "schau_klinker.png",
+  "material": "klinker",
+  "groesse_m": [
+   2.97,
+   3.6
+  ],
+  "glas_m": {
+   "links": 0.56,
+   "rechts": 0.31,
+   "unten": 0.5,
+   "oben": 2.5
+  },
+  "gemessen_px": [
+   56,
+   266,
+   110,
+   310
+  ],
+  "quelle_glas_px": [
+   41,
+   301,
+   162,
+   420
+  ]
+ },
+ "hf_schau_36_er_klinker": {
+  "bild": "art/spiel/fassade/hf_schau_36_er_klinker.webp",
+  "px_m": 100,
+  "quelle": "schau_klinker.png",
+  "material": "klinker",
+  "groesse_m": [
+   2.97,
+   3.6
+  ],
+  "glas_m": {
+   "links": 0.31,
+   "rechts": 0.56,
+   "unten": 0.5,
+   "oben": 2.5
+  },
+  "gemessen_px": [
+   31,
+   241,
+   110,
+   310
+  ],
+  "quelle_glas_px": [
+   41,
+   301,
+   162,
+   420
+  ]
+ },
+ "hf_schau_36_el_er_klinker": {
+  "bild": "art/spiel/fassade/hf_schau_36_el_er_klinker.webp",
+  "px_m": 100,
+  "quelle": "schau_klinker.png",
+  "material": "klinker",
+  "groesse_m": [
+   2.97,
+   3.6
+  ],
+  "glas_m": {
+   "links": 0.56,
+   "rechts": 0.56,
+   "unten": 0.5,
+   "oben": 2.5
+  },
+  "gemessen_px": [
+   56,
+   241,
+   110,
+   310
+  ],
+  "quelle_glas_px": [
+   41,
+   301,
+   162,
+   420
+  ]
+ },
+ "hf_tuer_42": {
+  "bild": "art/spiel/fassade/hf_tuer_42.webp",
+  "px_m": 100,
+  "quelle": "tueren.png",
+  "groesse_m": [
+   1.6,
+   3.1
+  ],
+  "glas_m": {
+   "breite": 1.01,
+   "unten": 0.0,
+   "oben": 2.2
+  },
+  "mitte_versatz_m": 0.005,
+  "gemessen_px": [
+   30,
+   131,
+   90,
+   310
+  ],
+  "quelle_glas_px": [
+   71,
+   138,
+   73,
+   233
+  ],
+  "quelle_px_m": [
+   67.0,
+   72.7
+  ]
+ },
+ "hf_tuer_36": {
+  "bild": "art/spiel/fassade/hf_tuer_36.webp",
+  "px_m": 100,
+  "quelle": "tueren.png",
+  "groesse_m": [
+   1.6,
+   2.5
+  ],
+  "glas_m": {
+   "breite": 1.01,
+   "unten": 0.0,
+   "oben": 2.2
+  },
+  "mitte_versatz_m": 0.005,
+  "gemessen_px": [
+   30,
+   131,
+   30,
+   250
+  ],
+  "quelle_glas_px": [
+   71,
+   138,
+   73,
+   233
+  ],
+  "quelle_px_m": [
+   67.0,
+   72.7
+  ]
+ },
+ "hf_haustuer_42": {
+  "bild": "art/spiel/fassade/hf_haustuer_42.webp",
+  "px_m": 100,
+  "quelle": "tueren.png",
+  "groesse_m": [
+   1.9,
+   3.1
+  ],
+  "glas_m": {
+   "breite": 1.3,
+   "unten": 0.0,
+   "oben": 2.3
+  },
+  "mitte_versatz_m": 0.0,
+  "gemessen_px": [
+   30,
+   160,
+   80,
+   310
+  ],
+  "quelle_glas_px": [
+   247,
+   319,
+   76,
+   231
+  ],
+  "quelle_px_m": [
+   55.4,
+   67.4
+  ]
+ },
+ "hf_haustuer_36": {
+  "bild": "art/spiel/fassade/hf_haustuer_36.webp",
+  "px_m": 100,
+  "quelle": "tueren.png",
+  "groesse_m": [
+   1.9,
+   2.5
+  ],
+  "glas_m": {
+   "breite": 1.3,
+   "unten": 0.0,
+   "oben": 2.3
+  },
+  "mitte_versatz_m": 0.0,
+  "gemessen_px": [
+   30,
+   160,
+   20,
+   250
+  ],
+  "quelle_glas_px": [
+   247,
+   319,
+   76,
+   231
+  ],
+  "quelle_px_m": [
+   55.4,
+   67.4
+  ]
+ }
+}

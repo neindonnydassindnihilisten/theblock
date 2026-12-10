@@ -43721,21 +43721,91 @@
    "anforderungen": [
     {
      "nr": 1,
-     "text": "Prüfung zuerst: HF4 (Verkaufsraum hinter jeder Achse der Ladenzone) in test/k3-fassade.cjs mit Ausgangswert und Gegenprobe"
+     "text": "Prüfung zuerst: HF4 (Verkaufsraum hinter jeder Achse der Ladenzone) in test/k3-fassade.cjs mit Ausgangswert und Gegenprobe",
+     "status": "erfüllt",
+     "beleg": "art/karte3/fassade/hf-vorher-lauf25.txt (HF4 11 rot, HF1b 3862 rot), hf4-gegenprobe-lauf25.txt (4/4 rot)",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/fassade/hf4-gegenprobe-lauf25.txt",
+       "enthaelt": [
+        "Gegenproben: 4 von 4 rot"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/fassade/hf-vorher-lauf25.txt",
+       "enthaelt": [
+        "Erzeuger ohne Plan",
+        "HF4 11 rot"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
-     "text": "Erzeuger mit Plan: HF1b (Loch = Durchgang/Öffnung) grün, HF1c/HF2a/HF3 bleiben grün"
+     "text": "Erzeuger mit Plan: HF1b (Loch = Durchgang/Öffnung) grün, HF1c/HF2a/HF3 bleiben grün",
+     "status": "teilweise",
+     "fehlt": "HF4 12 rot (Lager hinter Schaufenster, Frage 22; Hausflur L227; L116 nicht untersucht)",
+     "beleg": "art/karte3/fassade/hf-lauf25.txt (HF1b grün, HF1c/HF2a/HF3 grün)"
     },
     {
      "nr": 3,
-     "text": "Ohne Schalter alle Körper Byte-gleich zum Stand vor dem Lauf (k3-innen-gleich)"
+     "text": "Ohne Schalter alle Körper Byte-gleich zum Stand vor dem Lauf (k3-innen-gleich)",
+     "status": "erfüllt",
+     "beleg": "art/karte3/fassade/gleich-ohne-schalter-lauf25.txt (4103 von 4103 gleich)",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/fassade/gleich-ohne-schalter-lauf25.txt",
+       "enthaelt": [
+        "gleich 4103 von 4103 anders 0"
+       ]
+      }
+     ]
     },
     {
      "nr": 4,
-     "text": "Mit Schalter: alle Körper alt gegen neu, HL/HI/HZ nicht schlechter; Probe mit MH_HF=1 lädt (Ladetest)"
+     "text": "Mit Schalter: alle Körper alt gegen neu, HL/HI/HZ nicht schlechter; Probe mit MH_HF=1 lädt (Ladetest)",
+     "status": "teilweise",
+     "fehlt": "HI2 551 und HL8 328 rot gegen die Tabelle (Frage 23), HI1 L479 (WH107)",
+     "beleg": "art/karte3/fassade/hi-mitplan-lauf25.txt, hi-ohneplan-lauf25.txt, hl-mitplan-lauf25.txt, hz-mitplan-lauf25.txt; Ladetest Probe /tmp/ph25 (nicht committet)"
     }
-   ]
+   ],
+   "gelesen": {
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "Fenster sind echte Öffnungen an den Achsen des Rasters (gleiche Lage außen wie innen); Wände sind Körper, die Deckung geben",
+     "regel": "Loch, Durchgang und Bild aus einer Quelle (Tabelle → Planer); Erzeuger muss folgen (HF1b)."
+    },
+    "docs/plan/strang-lauf.md": {
+     "zitat": "Große Umbauten** (z. B. Fassaden, Überholung Punkt 7) laufen nebenher in eigenen Dateien und kommen **erst nach Okay des Projektinhabers** in die Spieldatei",
+     "regel": "HF1a nur in eigenen Dateien; Spieldatei und Hauptfassung unverändert."
+    },
+    "docs/plan/bauzettel-innen-ab.md": {
+     "zitat": "Im Spiel gibt es keine Innenräume. Läden, Wohnungen, Betriebe sind Punkte mit Tür.",
+     "regel": "Ausgangslage vor H1; heute baut innen_gen.js die Räume aus den Achsen – darum muss der Erzeuger der Ladenzone folgen (HF4, nächster Schritt)."
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "| Gründerzeit | Mitte, Meile, Kanalviertel | 4 bis 6 | Erker, Eckturm, Mansarde, Durchfahrt, Balkone | Putz in Sand, Grau, verblasstem Rot und Grün; Stuck |",
+     "regel": "Typ A = Gründerzeit; Putz und Klinker gemischt (Antwort 03:22)."
+    },
+    "docs/plan/bauzettel-raster.md": {
+     "zitat": "Die Front wird in **Achsen** geteilt: Anzahl = Frontbreite ÷ 3 m, gerundet, mindestens 1; weniger, wenn eine Achse sonst unter 2,4 m fiele.",
+     "regel": "Achsen bleiben, wie das Raster sie legt (2,5–3,6 m); der Planer wählt nur, welche Achsen zur Ladenzone gehören und welche Teile darauf kommen."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "Zweiter Prüfer lief; 21 Befunde behoben, widerlegt oder als Frage."
+    }
+   },
+   "vorab": {
+    "f1": "soll.json (4 103 Körper, 367 Ladentüren Typ A, Achsen je Wand), daten/haustypen.json, wirtschaft.json (Ladenarten wie das Spiel); Plan: 367 Fronten, 2 934 Haustüren.",
+    "f2": "Ohne S.fassadeTab bleibt jedes Haus gleich – geprüft (4103/4103). Schicht findet das Feld über die Achsmitte – über ac gelöst. Haustür 1,3 m ändert nichts an Räumen – widerlegt (27 Treppenhäuser), mit alter Breite behoben.",
+    "f3": "Ursache LH44: Loch und Durchgang aus zwei Rechnungen → Erzeuger liest den Planer.",
+    "f4": "HF1b/HF4 in test/k3-fassade.cjs vor dem Einbau, Ausgangswert hf-vorher-lauf25.txt; HI/HL/HZ alt gegen neu.",
+    "f5": "Kein Bild aus Sicht der Figur neu – das Loch liegt noch im alten gemalten Feld (HF1a erst mit dem Bausatz); Projektinhaber sieht es mit der Probe an 4–6 Häusern.",
+    "f6": "Nur hinter MH_HF=1; Hauptfassung, Raster, Karte, Bilder unverändert; kein fal."
+   }
   },
   {
    "id": "2026-12-10-0818-ue1b",
@@ -43899,6 +43969,125 @@
     "f6": "Kleinster Schritt: nur Speicherteile in spielstand.js plus eine Zeile in menue_schicht.js; autohaendler.js und inventar.js unverändert."
    },
    "pruefer": "Zweiter Prüfer (Unteragent) 10.12., 08:4x: 9 Befunde – 1, 2, 4, 5, 7, 8, 9 eingearbeitet (Prüfung zuerst, Ausgangswert 4 von 7), 6 kein Fehler, 3 offen (inventar.js, Okay nötig), Lage gegen Karte offen."
+  },
+  {
+   "id": "2026-12-10-0848-hf1a-teile",
+   "zeit": "2026-12-10 08:48",
+   "eingetragen": "2026-12-10 09:00",
+   "wortlaut": "Geplanter Lauf Strang H (strang-lauf.md 6b): HF1 Fassadensystem, nächster Schritt nach Kurzstand H Lauf 25 – EG-Bausatz mit fal (höchstens 5 Bilder, Bildbeschreibung freigegeben 10.12., 03:25 „Halte dich an die festen Stilvorlagen.“) → art/spiel/fassade/teile.json → HF1a. Ab 10:00 kein neues Paket in die Spieldatei.",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "haeuser-innen",
+   "deutung": "Fünf Bilder nach der Bildbeschreibung im Bauzettel HF1 (Schaufenster Putz, Schaufenster Klinker, Türen, Band, Wandstücke); Teile auf die Tabelle geschnitten (9 Felder), Glasfeld im fertigen Bild über die Magenta-Fläche gemessen → teile.json; HF1a grün mit Gegenproben. Spieldatei, Erzeuger, Schichten, Hauptfassung unverändert (10d(4)); Probe an Häusern erst im nächsten Lauf.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Höchstens 5 fal-Bilder nach der freigegebenen Beschreibung, Herkunft und Originale vermerkt",
+     "status": "erfüllt",
+     "beleg": "art/spiel/fassade/HERKUNFT.md",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/spiel/fassade/HERKUNFT.md",
+       "enthaelt": [
+        "5 von 5",
+        "verworfen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Teile auf Tabellenmaß, Glasfeld im Bild gemessen → teile.json; HF1a grün (Ausgangswert rot)",
+     "status": "erfüllt",
+     "beleg": "art/karte3/fassade/hf-lauf26.txt, hf1a-vorher-lauf26.txt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/fassade/hf-lauf26.txt",
+       "enthaelt": [
+        "HF1a grün"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/fassade/hf1a-vorher-lauf26.txt",
+       "enthaelt": [
+        "HF1a 3862 rot"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Gegenproben: verschobenes Glas, schmaler Rand, breitere Tür → HF1a rot",
+     "status": "erfüllt",
+     "beleg": "art/karte3/fassade/hf1a-gegenprobe-lauf26.txt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/fassade/hf1a-gegenprobe-lauf26.txt",
+       "enthaelt": [
+        "sockel: Planer",
+        "HF1a 561 rot",
+        "HF1a 484 rot",
+        "HF1a 3301 rot"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Pflicht-Stilprüfung jedes Bildes durch einen zweiten Prüfer (Plan 4a)",
+     "status": "teilweise",
+     "fehlt": "Zweiter Prüfer: 4 Bilder „passt mit Befund“ (Konturen blasser als eg_gruender; Klinker wie Fototextur; Haustür-Flügel perspektivisch), Band verworfen – nach Plan 4a nicht einbaufertig; Überarbeitung braucht neue Bilder (Frage 24)",
+     "beleg": "art/spiel/fassade/HERKUNFT.md"
+    },
+    {
+     "nr": 5,
+     "text": "Band über der Ladenzone (Bild 4) brauchbar",
+     "status": "nicht möglich",
+     "fehlt": "Bild verworfen (ganze Ladenfront statt Streifen), Kontingent 5/5 verbraucht – braucht neue Freigabe"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "Fenster sind echte Öffnungen an den Achsen des Rasters (gleiche Lage außen wie innen); Wände sind Körper, die Deckung geben",
+     "regel": "Loch, Durchgang und Bild aus einer Quelle (Tabelle → Planer); Erzeuger muss folgen (HF1b)."
+    },
+    "docs/plan/strang-lauf.md": {
+     "zitat": "Große Umbauten** (z. B. Fassaden, Überholung Punkt 7) laufen nebenher in eigenen Dateien und kommen **erst nach Okay des Projektinhabers** in die Spieldatei",
+     "regel": "HF1a nur in eigenen Dateien; Spieldatei und Hauptfassung unverändert."
+    },
+    "docs/plan/bauzettel-innen-ab.md": {
+     "zitat": "Im Spiel gibt es keine Innenräume. Läden, Wohnungen, Betriebe sind Punkte mit Tür.",
+     "regel": "Ausgangslage vor H1; heute baut innen_gen.js die Räume aus den Achsen – darum muss der Erzeuger der Ladenzone folgen (HF4, nächster Schritt)."
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "| Gründerzeit | Mitte, Meile, Kanalviertel | 4 bis 6 | Erker, Eckturm, Mansarde, Durchfahrt, Balkone | Putz in Sand, Grau, verblasstem Rot und Grün; Stuck |",
+     "regel": "Typ A = Gründerzeit; Putz und Klinker gemischt (Antwort 03:22)."
+    },
+    "docs/plan/bauzettel-raster.md": {
+     "zitat": "Die Front wird in **Achsen** geteilt: Anzahl = Frontbreite ÷ 3 m, gerundet, mindestens 1; weniger, wenn eine Achse sonst unter 2,4 m fiele.",
+     "regel": "Achsen bleiben, wie das Raster sie legt (2,5–3,6 m); der Planer wählt nur, welche Achsen zur Ladenzone gehören und welche Teile darauf kommen."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "Zweiter Prüfer lief; 21 Befunde behoben, widerlegt oder als Frage."
+    }
+   },
+   "gelesen_hinweis": "Zitate aus Lauf H 25 übernommen; in diesem Lauf neu gelesen: strang-lauf.md ganz, mechaniken-plan.md 4a, bauzettel-fassade-mh.md ganz, lehren-h.md LH40–LH49, grundteile/HERKUNFT.md.",
+   "vorab": {
+    "f1": "Daten: daten/haustypen.json (Sockel 0,5, Kämpfer 3,1/2,5, Pfeiler 0,5, Rahmen 0,06, Ladentür 1,0×2,2, Haustür 1,3×2,3); Schlüssel der Teile aus src/k3/fassade_plan.js (hf_schau_42/36 mit _el/_er, hf_tuer_*, hf_haustuer_*); fal-Vorschauen 341×512 bzw. 384×256 (rund 70–120 px/m).",
+    "f2": "Annahmen: (a) Magenta-Fläche = Glasfeld – an allen Bildern gemessen, Füllgrad 0,95–1,0; Klinker-Bild lieferte Glas als durchsichtige Fläche, mit erfasst; (b) stückweises Strecken verzerrt Sockel/Wand sichtbar, nicht das Glas – Bildrunde offen; (c) HF1a nimmt den Versatz der Türöffnung nicht an – jetzt gemessen (mitte_versatz_m, 0–5 mm) und im Test berücksichtigt.",
+    "f3": "Ursache LH44/LH48: Bild, Loch, Durchgang aus einer Quelle – die Teile werden auf die Tabelle geschnitten, aber das Glas wird im fertigen Bild gemessen, nicht aus der Tabelle kopiert.",
+    "f4": "test/k3-fassade.cjs HF1a (stand vor dem Bau, Lauf 24); Ausgangswert ohne Teile HF1a 3862 rot (hf1a-vorher-lauf26.txt); Gegenproben über HF_MUT im Schneidewerkzeug.",
+    "f5": "Bild aus Sicht der Figur erst mit der Probe an 4–6 Häusern (nächster Lauf); heute nur die Teile selbst (Stilprüfung).",
+    "f6": "Kleinster Schritt: Teile + teile.json in eigenen Dateien. Nicht angefasst: Spieldatei, Hauptfassung, Erzeuger, Schichten, Karte, welt3.py."
+   }
   }
  ]
 }

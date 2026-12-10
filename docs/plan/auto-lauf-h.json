@@ -1,10 +1,10 @@
 {
- "status": "läuft",
- "start": "2026-12-10 07:49",
- "herzschlag": "2026-12-10 08:19",
+ "status": "frei",
+ "start": "2026-12-10 08:49",
+ "herzschlag": "2026-12-10 09:04",
  "strang": "H",
- "auftrag": "2026-12-10-0749-hf1b",
- "paket": "Lauf H 25: HF1b – zweiter Prüfer behandelt, Raum-Prüfungen mit Plan laufen",
- "notiz": "Lauf H 24 · Nächstes: HF1b-Einbau hinter MH_HF=1 (Erzeuger und Schicht lesen den Planer), dann EG-Bausatz mit fal. Abnahme fremd rot wie bisher; start.py/abnahme.py mit TZ=Europe/Berlin.",
- "ende": ""
+ "auftrag": "2026-12-10-0848-hf1a-teile",
+ "paket": "Lauf H 26: HF1a EG-Bausatz – 5/5 fal-Bilder (Band verworfen), Teile auf Tabellenmaß, teile.json, HF1a grün (Gegenproben 3/3); Stil nur „passt mit Befund“ → nicht im Spiel (Frage 24); Hauptfassung unverändert",
+ "notiz": "Lauf H 26 · Nächstes: Probe an 4–6 Häusern (eigene Datei, MH_HF=1) mit Vermerk „Stil nicht abgenommen“; Frage 24 (neue Bilder). Ab 10:00 nichts in die Spieldatei; 10:47 Ersatz Mittagsfassung, falls mittag nicht gesetzt.",
+ "ende": "2026-12-10 09:04"
 }

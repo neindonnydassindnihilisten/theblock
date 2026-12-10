@@ -1,0 +1,11 @@
+{
+ "modell": "openai/gpt-image-2.6/flare/edit",
+ "zeit": "10.12.2026, 08:5x (Lauf H 26)",
+ "bilder": {
+  "hf_schau_putz": "https://v3b.fal.media/files/b/0ab5d5cf/twF-iTkCYI8rTXoBukZmg_TMx5CeEq.png",
+  "hf_tueren": "https://v3b.fal.media/files/b/0ab5d5cf/SUZEvdZnM_cB0G03nD1_b_LBGCaxxs.png",
+  "hf_band_verworfen": "https://v3b.fal.media/files/b/0ab5d5cf/uJ8TnJ9zDjLtvZUYycnAi_RwsYheJy.png",
+  "hf_schau_klinker": "https://v3b.fal.media/files/b/0ab5d5db/6Krmucmyzp5WAx255kHbL_o8Yv9elW.png",
+  "hf_wand": "https://v3b.fal.media/files/b/0ab5d5db/8SxPOCY7mgJbhRN99bkDb_Pf3J5lgw.png"
+ }
+}

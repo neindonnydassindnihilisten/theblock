@@ -1,0 +1,2 @@
+TEILE-MASSE FEHLEN (art/spiel/fassade/teile.json – erst nach den gezeichneten Teilen) – HF1a rot
+Planer (Erzeuger mit Plan, wie MH_HF=1) (367 Ladentüren in Typ A): HF1a 3862 rot · HF1b grün · HF1c grün · HF1q 1 rot · HF2a grün · HF3 grün · HF4 12 rot
