@@ -1,0 +1,14 @@
+HP L145 {"fehler":"keine Schicht hfprobe"}
+HP L360 {"fehler":"keine Schicht hfprobe"}
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: Target page, context or browser has been closed
+    at bild (/home/user/theblock/test/k3-fassade-probe.cjs:23:23)
+    at /home/user/theblock/test/k3-fassade-probe.cjs:39:13 {
+  log: []
+}
+
+Node.js v22.23.5
+Abgebrochen nach 2 von 6 Läden (je 2 min Warten auf die Probe-Schicht); beide rot: HP1 ohne Schicht hfprobe (?hfprobe=0)
