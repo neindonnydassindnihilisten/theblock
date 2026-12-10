@@ -1,0 +1,20 @@
+Ausgangswert test/fundament.cjs an der Grundfassung (Zweig-Stand 9bf418cf), 10.12.2026, 18:4x MEZ
+ROT  FU1 Gleiche Prüfsumme nach 10 Spielminuten bei 60, 20, 7 Bildern/s und stotternden Bildzeiten
+      Kern fehlt (tools/fundament/fundament.js)
+ROT  FU2 Zwei Welten ohne Bild mit denselben Befehlen: gleiche Prüfsumme nach 10 Minuten; andere Saat: andere Prüfsumme
+      Kern fehlt (tools/fundament/fundament.js)
+ROT  FU3 Uhr: 48 min echt = 1 Spieltag, Pause hält an, Wochentag und Datum über Monatsgrenzen
+      Kern fehlt (tools/fundament/fundament.js)
+ROT  FU4 Zeitsprung über 3 Tage mit 1 000 Meldungen: jedes System genau einmal, 0 verworfen, Uhr genau, Meldungen kommen an
+      Kern fehlt (tools/fundament/fundament.js)
+ROT  FU5 Ereignis: gemeldet in Runde n, an in Runde n+1; Zeugen nach Sicht und Gehör; über 200 je Spielminute gezählt
+      Kern fehlt (tools/fundament/fundament.js)
+ROT  FU6 Speichern → Text → frische Welt → Laden: gleiche Prüfsumme, auch nach 10 weiteren Minuten; kaputt/fehlt/fremd abgelehnt ohne Änderung
+      Kern fehlt (tools/fundament/fundament.js)
+ROT  FU7 Stufen nah/mittel/fern mit 3 500 Probe-Punkten: Kontingente gehalten, kein Flackern an beiden Grenzen, Wechsel je Runde begrenzt, Runde unter 4 ms
+      Kern fehlt (tools/fundament/fundament.js)
+ROT  FU8 Tastentabelle gleich Teil F; Motor fragt keine Taste direkt ab; Test-Tasten nur im Entwickler-Modus
+      daten/tasten.json fehlt
+ROT  FU9 Kein Math.random im Kern; Preise nur in daten/waren.json
+      Kern fehlt (tools/fundament/fundament.js)
+Fundament: 0 von 9 grün

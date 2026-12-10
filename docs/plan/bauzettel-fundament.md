@@ -21,7 +21,7 @@ Gebaut wird auf der leeren Stadt (Grundfassung 10.12., 14:40). Karte und Häuser
 - Pause (Esc) hält die Uhr an.
 
 ### 2.2 Spielschritt (B1-F2)
-- **Fester Schritt: Frage an Dudel (Karte 1). Vorschlag 60 Schritte je Sekunde.** Grund: Die Physik-Bibliothek (F1) und das Fahren (Stufe 3, „knackig“) arbeiten am besten mit 60; die leere Stadt kostet heute fast nichts.
+- **Fester Schritt: 60 Schritte je Sekunde (von Dudel entschieden, 10.12., 18:39, Karte 1).** Grund: Die Physik-Bibliothek (F1) und das Fahren (Stufe 3, „knackig“) arbeiten am besten mit 60; die leere Stadt kostet heute fast nichts.
 - Langsame Systeme laufen in einem eigenen Takt (zum Beispiel einmal je Spielminute) und verteilen ihre Arbeit über mehrere Schritte, damit es keine Ruckler gibt.
 - Höchstens 5 Schritte je Bild. Ist der Rechner langsamer, läuft die Welt kurz langsamer, statt zu stocken.
 - Das Bild zeigt den Zustand zwischen den letzten beiden Schritten (glatt auch bei 144 Bildern je Sekunde).
@@ -30,10 +30,11 @@ Gebaut wird auf der leeren Stadt (Grundfassung 10.12., 14:40). Karte und Häuser
 - Eigener fester Zufall je System; die Simulation benutzt nie `Math.random` (mehrspieler.md, Regel 3).
 
 ### 2.3 Stufen (B1-F2)
-- **Zahl der Stufen: Frage an Dudel (Karte 2). Vorschlag zwei Stufen, nah und fern, wie in der Bauliste.**
-  - **Nah:** bis 120 m um den Spieler (40 Felder, heutige Sichtweite für Leute). Jede Figur und jedes Auto einzeln, mit Physik und Bild.
+- **Drei Stufen: nah, mittel, fern (von Dudel entschieden, 10.12., 18:39, Karte 2; ersetzt „Nah- und Fernstufe“ in B1-F2, entspricht verbindungen.md Grundsatz 6).**
+  - **Nah:** bis 120 m um den Spieler (40 Felder, heutige Sichtweite für Leute). Jede Figur und jedes Auto einzeln, mit Physik und Bild. Kontingent 150 Leute (verbindungen.md, Grundsatz 10).
+  - **Mittel:** Ring bis 400 m. Lage und Entscheidungen genau, ohne Physik und ohne Bild, gerechnet jede sechste Runde (10-mal je Sekunde). Kontingent 300 Leute. Wechselt sofort auf nah.
   - **Fern:** der Rest der Stadt. Je Benanntem nur Ort, Tätigkeit und Ziel, gerechnet aus Uhrzeit, Tagesplan und festem Zufall, einmal je Spielminute. Namenlose sind fern nur Zahlen je Ort (Stufe 2, Frage 10).
-  - **Rand gegen Flackern:** hinein bei 120 m, hinaus erst bei 150 m. Wechsel je Runde begrenzt. Ein Wechsel passiert nie im Blickfeld.
+  - **Rand gegen Flackern:** nah hinein bei 120 m, hinaus erst bei 150 m; mittel hinein bei 400 m, hinaus bei 450 m. Wer über dem Kontingent liegt, bleibt eine Stufe gröber (die Nächsten zuerst). Wechsel je Runde begrenzt. Ein Wechsel passiert nie im Blickfeld.
   - Ein Ereignis hebt seine Umgebung kurz auf nah, auch ohne Spieler (dann ohne Bild).
 - Die Abläufe der Leute wissen nichts von den Stufen (verbindungen.md, Grundsatz 7).
 - Zahlen sind Startwerte. Sie werden in Stufe 2 an echten Leuten gemessen, nicht jetzt festgeschrieben.
@@ -44,7 +45,7 @@ Gebaut wird auf der leeren Stadt (Grundfassung 10.12., 14:40). Karte und Häuser
 - Gemeldet in einer Runde, verteilt in der nächsten (verbindungen.md, Grundsatz 2). So kann keine Kettenreaktion in einer Runde endlos laufen.
 - **Zeugen bestimmt der Kanal, nicht der Melder:** nah, wer in Sichtweite ist und freie Sicht hat, hat es gesehen; wer in Hörweite ist, hat es gehört. Fern ergibt sich die Zahl der Zeugen aus den Leuten an dem Ort und festem Zufall. Eine Regel für alle Taten.
 - Grenze 200 Meldungen je Spielminute des Geschehens (Lehre LM42: nicht je Minute der Uhr, sonst verschluckt ein Zeitsprung fremde Meldungen). Verworfene Meldungen werden gezählt; die Prüfung verlangt 0.
-- **Gedächtnis der Stadt: Frage an Dudel (Karte 3). Vorschlag: Jede Tat mit Zeugen bleibt eine Spielwoche in der Chronik (wer, was, wo, wann, wer hat es gesehen) und geht danach nur noch als Zahl je Gebiet weiter** (Gerüchte als Zahl je Gebiet, 25.11.). So haben Taten auch später Folgen (Leitfaden: „Taten haben sichtbare Folgen, auch später“), und der Spielstand wächst nicht ohne Ende.
+- **Gedächtnis der Stadt (von Dudel entschieden, 10.12., 18:40, Karte 3): Jede Tat mit Zeugen bleibt eine Spielwoche in der Chronik (wer, was, wo, wann, wer hat es gesehen) und geht danach nur noch als Zahl je Gebiet weiter** (Gerüchte als Zahl je Gebiet, 25.11.). So haben Taten auch später Folgen (Leitfaden: „Taten haben sichtbare Folgen, auch später“), und der Spielstand wächst nicht ohne Ende.
 - Ereignisse sind zugleich das, was später im Mehrspieler übertragen wird (mehrspieler.md, Regel 4).
 
 ### 2.5 Zeitsprung (B1-F3, Ü2)
@@ -112,7 +113,7 @@ Was unbemerkt falsch sein kann, und womit es gemessen wird:
 | FU9 | Kein `Math.random` in der Simulation; kein Preis außerhalb der Warentabelle | grep |
 | FU10 | Spieldatei lädt ohne Fehler; Laufen geht; Q und E drehen nicht; V wechselt drei Sichten; Esc hält die Uhr an; Sprungpunkte gehen im Entwickler-Modus | Chromium ohne Grafikkarte, `fundament-welt.cjs` |
 | FU11 | Stadt unverändert: Sturzkarte alle Arten 0, Reste-Prüfung 0, Körperzahl 8 142 | `pruef_sturz.py`, `pruef_reste.py` |
-- Ausgangswert: an der Grundfassung (vor dem Bau gemessen und abgelegt in `art/karte3/fundament/ausgangswert.txt`). Erwartet: FU1 bis FU9 rot, weil es den Kern noch nicht gibt; FU10 rot bei Q, E, V und Esc; FU11 grün.
+- Ausgangswert: an der Grundfassung, gemessen 10.12., 18:4x: **`test/fundament.cjs` 0 von 9 grün** (Kern und Tastentabelle fehlen; `art/karte3/fundament/ausgangswert.txt`). Für die Welt-Prüfung erwartet: FU10 rot bei Q, E, V und Esc; FU11 grün.
 - Gegenproben: Jede Prüfung bekommt eine absichtlich falsche Fassung, die rot werden muss (zum Beispiel Uhr im Zeichnen statt im Schritt → FU1 rot; Grenze je Uhrminute → FU4 rot; Laden schreibt vor dem Prüfen → FU6 rot).
 - Zweiter Prüfer vor der Lieferung.
 - Bildrunde vorher und nachher: oben, Schulter, Ego, Pause, Entwickler-Menü.
@@ -124,7 +125,7 @@ Was unbemerkt falsch sein kann, und womit es gemessen wird:
 
 ## 7. Grenzen und Risiken
 - Flüssiges Laufen kann ich hier nicht prüfen (ohne Grafikkarte 1 bis 2 Bilder je Sekunde). Das prüft Dudel am Mac.
-- Die Zahlen der Stufen (120 m, 150 m, Kontingent) sind Startwerte. Ob sie halten, zeigt sich erst mit echten Leuten in Stufe 2.
+- Die Zahlen der Stufen (120/150 m, 400/450 m, Kontingente 150 und 300) sind Startwerte. Ob sie halten, zeigt sich erst mit echten Leuten in Stufe 2.
 - Wenn Karte und Häuser in den nächsten Tagen neu gebaut werden, bleibt das Fundament davon unberührt; nur die Daten der Stadt werden neu eingesetzt.
 - Aufwand: ein Lauf von einigen Stunden nach dem Okay.
 
