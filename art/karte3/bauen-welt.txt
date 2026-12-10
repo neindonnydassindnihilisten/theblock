@@ -1,0 +1,28 @@
+=== Welttest Bausystem (test/k3-bauen-welt.cjs) · neu.html · sha1 d8ed81e3b964 · 2026-12-10T00:05:53.726Z ===
+BW0 Bau true · Systeme (letzte 3) ["basis","growhaus","bauen"] · D.bau 7 Plätze · Fehler 0
+BW1 Sprung true · hier B1 · Baustoff 60 · Katalog ["stellplatz1"] · Auswahl ["stellplatz"] · Angebote ["bau_anfangen","bau_katalog"]
+BW1 Tafel {"text":"[Bauplatz neben dem Stellplatz] · B1\n[frei]\n[Stellplatz] · 6 [Baustoff] · 4 h\n[Baustoff auf dem Hof] 60/200\nL: [Bau-Handlungen]","platz":"B1","material":"60"}
+BW1 anfangen {"ok":true,"grund":null,"roh":{"ok":true,"bauteil":"stellplatz","stufe":1,"name":"[Stellplatz]","mat":6}} · B1 {"id":"B1","n":"[Bauplatz neben dem Stellplatz]","erlaubt":["stellplatz"],"bauteil":null,"stufe":0,"name":null,"baustelle":{"bauteil":"stellplatz","stufe":1,"anteil":0,"stand":"baugrube"}} · Baustoff 60 → 54
+BW2 gezeichnet (Baugrube) [{"id":"B1","stand":"baugrube","bauteil":"stellplatz","stufe":1,"ecken":30,"x":678.38,"z":1240.47,"y0":3.43,"y1":3.7,"hoehe":0.02}] · Soll [{"id":"B1","stand":"baugrube","bauteil":"stellplatz"}]
+BW2 arbeiten {"ok":true,"grund":null} · Uhr +7208 s · B1 {"bauteil":"stellplatz","stufe":1,"anteil":0.5,"stand":"rohbau"} · gezeichnet [{"id":"B1","stand":"rohbau","bauteil":"stellplatz","stufe":1,"ecken":30,"x":678.38,"z":1240.47,"y0":3.68,"y1":3.73,"hoehe":0.05}]
+BW2 arbeiten {"ok":true,"grund":null} · B1 {"bauteil":"stellplatz","stufe":1,"baustelle":null} · gezeichnet [{"id":"B1","stand":"fertig","bauteil":"stellplatz","stufe":1,"ecken":30,"x":678.38,"z":1240.47,"y0":3.68,"y1":3.76,"hoehe":0.08}] · Höhen [0.02,0.05,0.08]
+BW3 Sprung true · Baumarkt {"id":"L001","offen":true,"kasse":13400000,"bar":30000,"frei":146,"d":0} · Angebote ["bau_bestellen"] · Auswahl [10,20,27]
+BW3 bestellen 20 {"ok":true,"grund":null,"roh":{"ok":true,"n":20,"pf":22500,"kommt":133269}} · Kasse 13400000 → 13422500 · Bar 30000 → 7500 · Lieferungen [{"t":133269,"n":20}]
+BW4 Sprung true · Amt {"id":"L038","offen":true,"amt":0,"d":0} · offene Briefe [{"nr":1,"platz":"B1","bauteil":"stellplatz","stufe":1,"brief_t":46874,"besuch_t":219674,"erledigt":null}] · Bar 40000 · Angebote ["bau_schmieren"]
+BW4 schmieren {"ok":true,"grund":null,"roh":{"ok":true,"pf":30000,"t":46886,"bis":2638886}} · person:amt 0 → 30000 · schmier_bis 2638886 (Uhr 46881)
+BW5 6× geschlafen · Uhr 219743 (Ziel 219674) · Baustoff 54 → 74 (kurz vor der Lieferung 54) · Lieferungen [] · Amt [{"nr":1,"platz":"B1","bauteil":"stellplatz","stufe":1,"brief_t":46874,"besuch_t":219674,"erledigt":"abgewendet"}]
+BW6 Speichern {"ok":true,"grund":null} · Seite {"nr":1,"bau":{"plaetze":{"B1":{"bauteil":"stellplatz","stufe":1,"baustelle":null},"B2":{"bauteil":null,"stufe":0,"baustelle":null},"B3":{"bauteil":null,"stufe":0,"baustelle":null},"B4":{"bauteil":"anbau","stufe":1,"baustelle":null},"B5":{"bauteil":"werkstatt","stufe":1,"baustelle":null},"B6":{"bauteil":null,"stufe":0,"baustelle":null},"B7":{"bauteil":null,"stufe":0,"baustelle":null}},"material":74,"ladung":null,"traegt":0,"lieferungen":[],"amt":[{"nr":1,"platz":"B1","bauteil":"stellplatz","stufe":1,"brief_t":46874,"besuch_t":219674,"erledigt":"abgewendet"}],"schmier_bis":2638886,"klau_bis":{},"nr":1,"amt_nr":1,"z":{"bestellt":20,"abgeholt":0,"geklaut":0,"stufen":1,"briefe":0,"strafen":0,"abrisse":0,"abgewendet":1,"geschmiert":1,"verloren":0}}}
+BW6 nach dem Laden {"plaetze":{"B1":{"bauteil":"stellplatz","stufe":1,"baustelle":null},"B2":{"bauteil":null,"stufe":0,"baustelle":null},"B3":{"bauteil":null,"stufe":0,"baustelle":null},"B4":{"bauteil":"anbau","stufe":1,"baustelle":null},"B5":{"bauteil":"werkstatt","stufe":1,"baustelle":null},"B6":{"bauteil":null,"stufe":0,"baustelle":null},"B7":{"bauteil":null,"stufe":0,"baustelle":null}},"material":74,"ladung":null,"traegt":0,"lieferungen":[],"amt":[{"nr":1,"platz":"B1","bauteil":"stellplatz","stufe":1,"brief_t":46874,"besuch_t":219674,"erledigt":"abgewendet"}],"schmier_bis":2638886,"klau_bis":{},"nr":1,"amt_nr":1,"z":{"bestellt":20,"abgeholt":0,"geklaut":0,"stufen":1,"briefe":0,"strafen":0,"abrisse":0,"abgewendet":1,"geschmiert":1,"verloren":0}} · Seite in frischen Kern {"schreibbar":{"ok":true},"t":[241347,241347,241356],"ort":[{"x":657.33,"y":1230.97},{"x":657.33,"y":1230.97}],"gh":0,"menue":"spiel","txt":""}
+BW6 Laden ohne Neuladen nach dem Spielen: Menü haupt · "[Laden: die Stadt läuft schon – Seite neu laden]" · B1 vorher Stufe 1, danach 1
+BW6 Seite ohne Bau → {"plaetze":{"B1":{"bauteil":null,"stufe":0,"baustelle":null},"B2":{"bauteil":null,"stufe":0,"baustelle":null},"B3":{"bauteil":null,"stufe":0,"baustelle":null},"B4":{"bauteil":"anbau","stufe":1,"baustelle":null},"B5":{"bauteil":"werkstatt","stufe":1,"baustelle":null},"B6":{"bauteil":null,"stufe":0,"baustelle":null},"B7":{"bauteil":null,"stufe":0,"baustelle":null}},"material":0,"ladung":null,"traegt":0,"lieferungen":[],"amt":[],"schmier_bis":null,"klau_bis":{},"nr":0,"amt_nr":0,"z":{"bestellt":0,"abgeholt":0,"geklaut":0,"stufen":0,"briefe":0,"strafen":0,"abrisse":0,"abgewendet":0,"geschmiert":0,"verloren":0}}
+BW7 ["Neu zum Testen","Neu zum Testen","Neu zum Testen"]
+  ✓ BW0
+  ✓ BW1
+  ✓ BW2
+  ✓ BW3
+  ✓ BW4
+  ✓ BW5
+  ✓ BW6
+  ✓ BW7
+ERGEBNIS: 8 von 8 Prüfungen grün
+EXIT 0

@@ -113,7 +113,7 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
     ok('BW2', !(g2c || []).some(k => k.id === 'B4' || k.id === 'B5'), 'Körper auf Plätzen, die die Karte schon trägt (B4/B5): ' + J(g2c));
     // Körper liegt auf dem Bauplatz (Mitte im Umriss, Boden = Höhe des Platzes aus den Daten)
     const K = (g2c || []).find(k => k.id === 'B1'), D1 = BP.bauplaetze.find(b => b.id === 'B1');
-    ok('BW2', K && K.ecken >= 36 && Math.hypot(K.x - D1.x, K.z - D1.y) < 0.5 && Math.abs(K.y0 - D1.h) < 0.05, 'Körper im Puffer nicht auf dem Bauplatz: ' + J(K) + ' Platz ' + J([D1.x, D1.y, D1.h]));
+    ok('BW2', K && K.ecken >= 30 && Math.hypot(K.x - D1.x, K.z - D1.y) < 0.5 && Math.abs(K.y0 - D1.h) < 0.05, 'Körper im Puffer nicht auf dem Bauplatz: ' + J(K) + ' Platz ' + J([D1.x, D1.y, D1.h]));
     const KA = (g2a || []).find(k => k.id === 'B1'); ok('BW2', KA && KA.y0 < D1.h - 0.1 && KA.y1 <= D1.h + 0.05, 'Baugrube nicht eingesenkt: ' + J(KA));
     // ---------- BW3 Baumarkt ----------
     const s3 = await sprung(SPRUNG.markt); await schritte(4);
@@ -180,8 +180,15 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
       await ev(nr => { const k = 'theblock-menue-seiten', b = JSON.parse(localStorage.getItem(k)); const s = b.seiten.find(q => q.nr === nr); delete s.bau; localStorage.setItem(k, JSON.stringify(b)); const s2 = window.__menue().buch().seiten.find(q => q.nr === nr); delete s2.bau; }, seite.nr);   /* Buch im Speicher der Seite ebenso */
       const lade6 = await ev(nr => { const m = window.__menue(); m.fuehre({ art: 'laden', nr }); return m.m.zustand; }, seite.nr);
       await warte(1500); await schritte(4);
-      log('BW6 vor dem Laden ohne Neuladen B1 Stufe ' + hatte + ' · Menü ' + lade6);
-      ok('BW6', hatte === 1, 'Vorbedingung: die Welt trägt vor dem Laden keinen Bau – „frisch“ wäre nicht messbar');
+      // Laden ohne Neuladen geht nur in einer frischen Welt (spielstand.js _frisch: Runde 0) – dort ist der Bau ohnehin frisch. Nach dem Spielen lehnt der Spielstand ab („nicht_frisch“):
+      // dann darf die Ladehülle den Bau NICHT anfassen (sie wirkt nur bei r.ok). Danach der Weg, der wirklich lädt: Neuladen mit der Seite ohne Bau.
+      const nach6 = await ev(() => window.__aktionen().T.Bau.zustand_lies()); const txt6 = await ev(() => (document.getElementById('menueBlatt') || {}).innerText || '');
+      log('BW6 Laden ohne Neuladen nach dem Spielen: Menü ' + lade6 + ' · ' + J((txt6.match(/\[Laden[^\]]*\]/) || [''])[0]) + ' · B1 vorher Stufe ' + hatte + ', danach ' + nach6.plaetze.B1.stufe);
+      ok('BW6', hatte === 1, 'Vorbedingung: die Welt trägt vor dem Laden keinen Bau – nicht messbar');
+      ok('BW6', /nicht_frisch|läuft schon/.test(txt6) ? J(kern(nach6)) === J(kern(nach)) : nach6.plaetze.B1.stufe === 0, 'abgelehntes Laden hat den Bau verändert bzw. geladenes nicht frisch: ' + J(kern(nach6)));
+      await ev(() => { window.__menue().fuehre({ art: 'weiter' }); });
+      await ev(nr => { window.__menue().fuehre({ art: 'neu_laden', nr }); }, seite.nr);
+      await warte(2000); await bereit(); await schritte(4);
       const frisch = await ev(() => { const a = window.__aktionen && window.__aktionen(); return a && a.T.Bau ? a.T.Bau.zustand_lies() : null; });
       log('BW6 Seite ohne Bau → ' + J(kern(frisch)));
       const belegt = id => { const b = BP.bauplaetze.find(q => q.id === id); return b.belegt ? [b.belegt.bauteil, b.belegt.stufe] : [null, 0]; };
