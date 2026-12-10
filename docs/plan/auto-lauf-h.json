@@ -1,10 +1,10 @@
 {
- "status": "läuft",
+ "status": "frei",
  "start": "2026-12-10 07:49",
- "herzschlag": "2026-12-10 08:31",
+ "herzschlag": "2026-12-10 08:39",
  "strang": "H",
  "auftrag": "2026-12-10-0749-hf1b",
- "paket": "Lauf H 25: HF1b – zweiter Prüfer behandelt, Raum-Prüfungen mit Plan laufen",
- "notiz": "Lauf H 24 · Nächstes: HF1b-Einbau hinter MH_HF=1 (Erzeuger und Schicht lesen den Planer), dann EG-Bausatz mit fal. Abnahme fremd rot wie bisher; start.py/abnahme.py mit TZ=Europe/Berlin.",
- "ende": ""
+ "paket": "Lauf H 25 Schluss: HF1b teilweise – Erzeuger/Schicht lesen den Planer hinter MH_HF=1 (HF1b grün, HF4 12 rot, HI2/HL8 gegen Tabelle Frage 23); ohne Schalter Byte-gleich; Hauptfassung unverändert",
+ "notiz": "Lauf H 25 · Nächstes: EG-Bausatz mit fal (≤5) → teile.json → HF1a → Probe an 4–6 Häusern; Fragen 22/23. Ab 10:00 kein neues Paket in die Spieldatei (Mittagsfassung M 10:17, Ersatz H 10:47).",
+ "ende": "2026-12-10 08:39"
 }

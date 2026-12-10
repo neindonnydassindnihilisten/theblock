@@ -1,4 +1,4 @@
-# Kurzstand Strang H (Stand 10.12.2026, Lauf H 24)
+# Kurzstand Strang H (Stand 10.12.2026, Lauf H 25)
 
 ## Was steht
 - Lauf 1 (00:48–02:22): **M0** (`kurzstand-m.md`); Lauf 2 (02:48–03:15): **F1 Auto-Bild** fertig (`bauzettel-autobild-mh.md`).
@@ -83,6 +83,11 @@
   - Planer `src/k3/fassade_plan.js` (Ladenzone 1–4 Achsen je Laden, Teile mit Loch aus der Tabelle, Band): HF1c, HF2a, HF3 grün; HF1a rot (Teile nicht gezeichnet), HF1b rot (Erzeuger liest die Tabelle noch nicht), HF1q nur die Haustür-Frage. Gegenproben Muster 6/6, Planer 8/8 rot. Zweiter Prüfer 21 Befunde, behandelt bzw. als Fragen 18–21.
   - Abnahme: eigene Punkte grün bis auf „Erst Probe, dann Stadt“ (Probe kommt erst mit den Teilen – erwartet rot); fremd rot wie bisher (Quellen-Check eines anderen Systems, Übergabe-Pfade AKTUELL_2026-12-07/-09). **`start.py` und `abnahme.py` mit `TZ=Europe/Berlin` aufrufen** – ohne stempelt `start.py` UTC und die Abnahme findet keinen Start.
 
+- Lauf 25 (10.12., 07:49–08:5x): **HF1b – Erzeuger und Schicht lesen den Fassaden-Planer, nur hinter `MH_HF=1`** (Auftrag 2026-12-10-0749-hf1b, Bauzettel `bauzettel-fassade-mh.md` Abschnitt „Lauf H 25“, Wahlen WH106–WH108, Lehre LH49). **Spieldatei und Hauptfassung unverändert** (baut ohne `MH_HF`).
+  - Prüfung zuerst: **HF4** (Verkaufsraum hinter jeder Öffnung der Ladenzone, ohne Innentür erreichbar) in `test/k3-fassade.cjs`; `--ohne-plan`, `--gegenprobe-hf4`. Node-Erzeuger wie mit Schalter: `test/lib/innen-gen-hf.cjs`.
+  - `innen_gen.js`/`innen_laden.js` Abschnitte `MH-H HF`, Schicht H1b über `ac`, `welt3.py` bettet mit `MH_HF=1` Planer + `daten/haustypen.json` ein; **alte Fenster-Tabelle (Lauf 20) jetzt `MH_HF8=1`**.
+  - Gemessen: ohne Schalter 4 103/4 103 Körper Byte-gleich; mit Plan HF1b grün, HF4 12 rot (Ausgangswert 11), HI wie ohne Plan bis auf HI2 (Tabelle gegen altes Raster, Frage 23) und HI1 L479 (K-Tür, WH107), HL grün bis auf HL8 (Frage 23), HZ1 grün; Probe (`/tmp/ph25/probe-h.html`, sha1 ecd4465f41c6, nicht committet): Ladetest ok, Welttest „Haus begehbar“ HW1–HW8 grün (`art/karte3/fassade/ladetest-probe-lauf25.txt`, `hw-probe-lauf25.txt`).
+
 ## Lauf 21 – Übergabe (10.12., 05:0x; Sperre hält Lauf 22)
 - **Befund vor dem Bau:** Kampf gegen echte Läufer ging nur über Knöpfe (Menü L, Entwickler); Maus/Tasten nur im Testgelände von P gegen Papierpuppen. Polizisten sind keine Läufer (Streife = Wagen, Zugriff zu Fuß = gerechneter Abstand) – auf Polizei schießen geht nicht (offen, gehört zu N1).
 - **Gebaut:** `tools/karte3/kampf_welt_schicht.js` (Block `MH-H S` in `welt3.py`, Schalter **`MH_HS=1`**, `?kampfwelt=0` aus): Maus links auf der Bildfläche = Schuss (`schuss.js`, gehalten im Takt) bzw. Schlag (`nahkampf.js`), R = nachladen; Fadenkreuz, Mündungsblitz, Treffermarke, Klang. Sprungpunkt **„Test: Spielrunde – Waffe, Leute, Polizei“** am Markt mit Anleitung „So probierst du die Schleife“.
@@ -162,6 +167,8 @@
 - Reihenfolge für die nächsten H-Läufe (Vorschlag): 1. H2 ins Hauptspiel (Frage 13), 2. Löcher aufs gemalte Fenster (Frage 8, Befund Ladenfront), 3. Lager offen (Frage 10), 4. Ware von draußen sichtbar und [E]-Hinweis weg (Frage 15), 5. Ladentür an der Ecke (Frage 6), 6. mehr Waren (nach Liste), 7. Ladenschilder (fal ≤ 5), dann H3.
 
 ## Fragen an den Projektinhaber
+- **Frage 22 (Lauf 25, WH108):** Liegt hinter einem Schaufenster der Ladenzone ein abgetrennter Raum (heute Lager, L039, L278): Zone schmaler machen, Wand durchbrechen (Raum wird Verkauf) oder Lager mit Schaufenster lassen?
+- **Frage 23 (Lauf 25):** HI2 (Brüstung ≥ 0,6 m im Band des alten Rasters) und HL8 (Schaufenster ≥ Achse − 0,45 m) widersprechen der Maßtabelle (Sockel 0,5, Glas = Achse − Pfeiler − 2 Rahmen). Vorschlag: unter `MH_HF` lesen beide die Tabelle (mit Okay zur Probe).
 21. **(HF1, neu Lauf 24)** Häuser mit nur 3,6 m hohem Erdgeschoss (111 von 3 496): dort wäre das Schaufenster nur 2,0 m hoch und die Markise hätte kaum Fall. Vorschlag: dort keine Markise, Schaufenster bis unter das Schild (2,3 m). Heute hat keine Ladenfront ein EG von 3,6 m.
 20. **(HF1, neu Lauf 24)** Ladentür: heute mittig in ihrer Achse mit Wand links und rechts. Die Vorbilder von 1911 haben die Tür oft seitlich und **vertieft** (0,6–1,0 m zurück) mit einem schmalen Glasfeld daneben. Lieber so?
 19. **(HF1, neu Lauf 24)** Kneipen, Wettbüro, Spielhalle, Boxkeller, Sexshop bekommen nach Vorschlag 2–3 Schaufenster wie andere Läden. Sollen solche Läden eher kleine, hohe Fenster oder verklebte Scheiben haben (Design)?
@@ -197,6 +204,7 @@
 - **„Test: Fenster offen“** (H1b): 8 m vor derselben Fassade; durch die Fenster hinein, drinnen ans Fenster und hinaus.
 
 ## Nächstes Paket
+- **Nach Lauf 25 (08:5x):** HF1b steht hinter `MH_HF=1` (Erzeuger, Schicht, Einbettung). Offen: HF4 12 rot (Lager hinter Schaufenster L039/L278 – Frage 22; L227 Hausflur hinter der Zone; L116 nach der Treppenhaus-Änderung nicht untersucht), HI2/HL8 gegen die Tabelle (Frage 23), K-Tür L479 (WH107). Nächster H-Lauf: ab 10:00 kein neues Paket in die Spieldatei (Mittagsfassung Strang M 10:17, Ersatz H 10:47 nach 10c); sonst EG-Bausatz mit fal (≤ 5, Beschreibung freigegeben 03:25) → `art/spiel/fassade/teile.json` → HF1a → Probe an 4–6 Häusern.
 - **Nach Lauf 24 (07:2x):** HF1a steht in eigenen Dateien (Tabelle, Prüfung, Planer). Nächster H-Lauf vor 10:00: **HF1b-Einbau hinter `MH_HF=1`**: Erzeuger (`innen_gen.js`, Abschnitt `// MH-H HF`) und Schicht H1b nehmen Schaufenster, Ladentür und Haustür aus dem Planer; alle Körper alt gegen neu (LH37), HF1b und HF4 (Verkaufsraum hinter der ganzen Zone, auch über EG-Wohnfenster) grün; Hauptfassung baut weiter ohne `MH_HF`. Danach EG-Bausatz mit fal (≤ 5, Bildbeschreibung freigegeben 03:25) → `art/spiel/fassade/teile.json` → HF1a → Probe an 4–6 Häusern (L145, L360 eine Achse, L149, L062 vier Achsen, ein Eckladen) → Projektinhaber. Mittagsfassung (Strang M, 10:17) ohne HF.
 - **Nach Lauf 23 (06:4x):** Spielrunde-Befunde 12/13 geschlossen, Hauptfassung unverändert (8201f2a02025, `MH_HS=1`). Nächster H-Lauf: bis 10:00 kein neues großes Paket in die Spieldatei; sinnvoll: HF1 Fassadensystem Vorbereitung in eigenen Dateien (Maßtabelle, Prüfung mit Ausgangswert, kein fal ohne Abstimmung) oder Polizei als Ziel, sobald N1 (Strang M) steht. Mittagsfassung baut Strang M um 10:17 mit `MH_HS=1`.
 - **Nach Lauf 22 (05:4x):** Spielrunde steht in der Hauptfassung (`MH_HS=1`). Der nächste H-Lauf: (1) Spielrunde schärfen, solange vor 10:15 – Prüfer-Befunde 12/13 Rest im Welttest, Polizei als Ziel nur mit N1 (Strang M); (2) sonst HF1 Fassadensystem nach Bauzettel (Probe an 4–6 Häusern, eigene Datei, erst nach Okay in die Spieldatei, 10d(4)). Mittagsfassung baut Strang M um 10:17 – mit `MH_HS=1`.
