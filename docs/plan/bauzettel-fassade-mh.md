@@ -65,4 +65,4 @@ Gemeinsam für alle fünf: Stil wie `art/stil/final/` und die Grundteile vom 07.
 3. **Türen** – Ladentür (Rahmen mit Glas magenta, Griff) und Gründerzeit-Haustür (Holz, Oberlicht magenta) nebeneinander.
 4. **Band über der Ladenzone** – Schildband leer, Markise gestreift eingerollt und ausgefahren, Rollgitter halb heruntergelassen; seitlich kachelbar.
 5. **Wandstücke EG** – Pfeiler/Wandfeld Putz und Klinker mit Sockel und Kellerfenster, seitlich kachelbar.
-Je Bild höchstens drei Versuche (zählen zu den 5), Selbstprüfung misst Glasfeld und Rahmen in Pixeln gegen die Tabelle.
+**Freigegeben 10.12., 03:25** („Halte dich an die festen Stilvorlagen.“): jedes Bild streng nach den festen Stilvorlagen `art/stil/final/` (Pflicht-Stilprüfung gegen sie, Plan 4a). Je Bild höchstens drei Versuche (zählen zu den 5), Selbstprüfung misst Glasfeld und Rahmen in Pixeln gegen die Tabelle.
