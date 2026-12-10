@@ -216,7 +216,7 @@
     // Leben, satt bis (Spielzeit), Krankenhaus (Spielzeit); das Liegen nach einem Sturz zählt in echter Zeit und wird nicht gespeichert (W-Ü1-3)
     zustand_lies() { const K = this.krankenhaus; return { leben: this.leben, satt_bis: this.satt_bis, krankenhaus: K ? { seit: K.seit, bis: K.bis, ort: { x: K.ort.x, y: K.ort.y }, art: K.art } : null }; }
     zustand_pruefe(d) {
-      if (!d || typeof d !== 'object' || Array.isArray(d) || !zahl(d.leben) || d.leben < 0 || d.leben > this.R.leben_max || !zahl(d.satt_bis) || d.satt_bis < 0) return false;
+      if (!d || typeof d !== 'object' || Array.isArray(d) || !Number.isInteger(d.leben) || d.leben < 0 || d.leben > this.R.leben_max || !zahl(d.satt_bis) || d.satt_bis < 0) return false;
       const K = d.krankenhaus; if (K === null) return d.leben > 0;
       return !!K && typeof K === 'object' && zahl(K.seit) && zahl(K.bis) && K.bis >= K.seit && !!K.ort && zahl(K.ort.x) && zahl(K.ort.y) && ARTEN.includes(K.art) && d.leben === 0;
     }

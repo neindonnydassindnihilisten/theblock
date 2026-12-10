@@ -150,7 +150,7 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
     await sprung(BETT); await schritte(3);
     const vor = await ev(() => window.__aktionen().T.Gh.zustand_lies());
     const r6 = await tue('kh_speichern');
-    const seite = await ev(() => { const m = window.__menue(), b = m.buch(); const s = b.seiten[b.seiten.length - 1]; return s ? { nr: s.nr, gh: s.gh || null } : null; });
+    const seite = await ev(() => { const m = window.__menue(), b = m.buch(); const s = b.seiten[b.seiten.length - 1]; return s ? { nr: s.nr, gh: (b.staende[s.nr] && b.staende[s.nr].zusatz && b.staende[s.nr].zusatz.growhaus) || null } : null; });   // MH-M Ü1: der Zustand steht im Spielstand der Seite (Block zusatz), nicht mehr in der Seite
     const kern = x => x && { toepfe: x.toepfe.map(P => [P.id, P.sorte, P.rest]), samen: x.samen, wasser: x.wasser, presse: x.presse, platte: x.platte, an: x.an, z: x.z };
     log('GW6 Speichern ' + J(r6 && { ok: r6.ok, grund: r6.grund }) + ' · Seite ' + J(seite && { nr: seite.nr, gh: kern(seite.gh) }));
     ok('GW6', r6 && r6.ok, 'Speichern am Bett abgelehnt: ' + J(r6));
@@ -169,7 +169,7 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
       const w0 = seite.gh.toepfe.filter(P => P.sorte), w1 = nach ? nach.toepfe.filter(P => P.sorte) : [];
       ok('GW6', w0.every(P => { const q = w1.find(x => x.id === P.id); return q && q.wachs >= P.wachs && q.wachs - P.wachs <= 3600; }), 'Wachstum nach dem Laden nicht vom Stand der Seite: ' + J(w1.map(P => [P.id, P.wachs])));
       // eine Seite ohne Growhaus (Stand vor K2b): nach dem Laden frisch – 2 leere Anfangstöpfe, keine Samen, kein Wasser (zweiter Prüfer K2b, Befund 8)
-      await ev(nr => { const k = 'theblock-menue-seiten', b = JSON.parse(localStorage.getItem(k)); const s = b.seiten.find(q => q.nr === nr); delete s.gh; localStorage.setItem(k, JSON.stringify(b)); }, seite.nr);
+      await ev(nr => { const k = 'theblock-menue-seiten', b = JSON.parse(localStorage.getItem(k)); const s = b.seiten.find(q => q.nr === nr); delete s.gh; const st = b.staende[nr]; if (st) { delete st.zusatz; st.fassung = 4; st.siegel = window.K3.Spielstand3.siegel(st); } localStorage.setItem(k, JSON.stringify(b)); }, seite.nr);   // MH-M Ü1: Stand vor Ü1 (Fassung 4, ohne zusatz)
       await ev(nr => { window.__menue().fuehre({ art: 'neu_laden', nr }); }, seite.nr);
       await warte(2000); await bereit(); await schritte(4);
       const frisch = await ev(() => { const a = window.__aktionen && window.__aktionen(); return a && a.T.Gh ? a.T.Gh.zustand_lies() : null; });

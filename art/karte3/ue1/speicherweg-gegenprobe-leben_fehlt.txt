@@ -2,19 +2,20 @@ GEGENPROBE leben_fehlt
 SW1 ROT: Kern leben steht nicht im Spielstand | Kerne mit Zustand ohne Eintrag im Spielstand: T.L | fehlende() meldet: ["T.L"]
 SW2 ROT: leben nach Laden ≠ gespeichert: {"leben":100,"satt_bis":0,"krankenhaus":null} Soll {"leben":57,"satt_bis":44600,"krankenhaus":null} | Leben 100 Soll 57 | satt_bis 0 | zweiter Durchgang: {"ok":true} Leben 100
 SW3 ROT: Ausnahme: TypeError: Cannot set properties of undefined (setting 'leben')
-    at /home/user/theblock/test/k3-speicherweg.cjs:110:61
-    at kaputtProbe (/home/user/theblock/test/k3-speicherweg.cjs:99:41)
-    at /home/user/theblock/test/k3-speicherweg.cjs:110:14
-    at versuch (/home/user/theblock/test/k3-speic
+    at /home/user/theblock/test/k3-speicherweg.cjs:118:61
+    at kaputtProbe (/home/user/theblock/test/k3-speicherweg.cjs:107:41)
+    at /home/user/theblock/test/k3-speicherweg.cjs:118:14
+    at versuch (/home/user/theblock/test/k3-spei
 SW4 ROT: Ausnahme: TypeError: Cannot set properties of undefined (setting 'leben')
-    at /home/user/theblock/test/k3-speicherweg.cjs:118:60
-    at kaputtProbe (/home/user/theblock/test/k3-speicherweg.cjs:99:41)
-    at /home/user/theblock/test/k3-speicherweg.cjs:118:13
-    at versuch (/home/user/theblock/test/k3-speic
+    at /home/user/theblock/test/k3-speicherweg.cjs:126:60
+    at kaputtProbe (/home/user/theblock/test/k3-speicherweg.cjs:107:41)
+    at /home/user/theblock/test/k3-speicherweg.cjs:126:13
+    at versuch (/home/user/theblock/test/k3-spei
 SW5 grün
 SW6 ROT: fehlende() nach Abmelden des Growhauses: ["T.L","T.Gh"]
 ERGEBNIS: 1 von 6
-SW1 Kerne mit zustand_lies: T.L, T.Ba, T.Gh, T.Bau · im Stand: basis, growhaus, bauen, statistik
+SW1 noch ohne Teil (streng, offen): ["T.L","autos (T.AH)","inventar (T.I)"]
+SW1 Kerne mit zustand_lies: T.L, T.Ba, T.Gh, T.Bau · im Stand: basis, growhaus, bauen, waffen, statistik
 SW2 Uhr 61201, Bargeld 17345 Pf, Leben 57, Basis/Growhaus/Bauen/Fortschritt gleich nach Laden
 SW5 Fassung 4 ohne zusatz: {"ok":true}
 SW6 fehlende() nach Abmelden: ["T.L","T.Gh"]
