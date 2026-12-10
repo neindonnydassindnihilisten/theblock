@@ -1,4 +1,4 @@
-# Neu zum Testen – Testfassung 10.12.2026, 12:00
+# Neu zum Testen – Testfassung 10.12.2026 (Mittag; Kopie der Anleitung im Projektordner)
 
 **Datei:** `0-spielversionen/AKTUELL_2026-12-10-1200_testfassung.html` (gebaut 10:2x vom Lauf M; sha1 `ed8f3ce51da4`, 42 MB; Bau `LICHT=1 MH_M=1 MH_H=1 MH_H2=1 MH_HS=1` + übliche Schalter, Zweig `claude/project-thread-u7fbq2` Stand `010c252`).
 **Ladetest:** grün (`karte3-lade.cjs`, alle Sprungpunkte von „Neu zum Testen“ geladen, Bilder geprüft).

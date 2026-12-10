@@ -1,0 +1,14 @@
+ZB0: [["springe",28800,32400],["schritt",32401],["springe",32401,36001],["schritt",36002]] · Fehlerwege {"aus":"probe","dn":0,"sch":0,"a3":null,"d3":0,"s3":1}
+ZB1: B1 stellplatz – 50 × arbeiten, über springe 50×, Uhr +360111 s, bau_fertig 0
+ZB2: taxi_vorspulen {"ok":true,"grund":null}, über springe 1×, Uhr +2718 s, Folge true
+ZB3: bus_vorspulen {"ok":false,"grund":"keine_antwort"}, über springe 1×, Uhr +2283 s, Folge true
+ZB4: tram_vorspulen {"ok":false,"grund":"keine_antwort"}, über springe 1×, Uhr +1407 s, Folge true
+ZB5: Summe Sprung 1184573124 / Minutenweg 1184573124 (0.000 %), abweichend 0, Minute 720 / 720
+=== Prüfung Zeitsprung Ü2b (test/k3-zeitsprung-b.cjs) · Gegenprobe fundament=/tmp/gp/fundament.js ===
+  ✘ ZB0 – dann nicht genau einmal: [["springe",28800,32400],["schritt",32401]] | dann nicht bei Uhr = bis im Sprung: [] | Reihenfolge nicht springe → dann → schritt: ["springe","schritt"]
+  ✘ ZB1 – Stufe nicht im Sprung vor dem Schritt fertig (wie vorher): {"fertig":false,"gesehen":false} | Stufe nicht fertig oder bau_fertig nicht genau einmal: {"baustelle":{"bauteil":"stellplatz","stufe":1,"soll_s":14400,"getan_s":360000},"fertig":[]}
+  ✘ ZB2 – taxi_vorspulen: Zähler vorgespult 0 → 0 statt +1 (Ankunft am Ziel über den Sprung) | taxi_vorspulen: Ankunft nicht im Sprung (bei Rückkehr von springe): {"vg":0,"fahrt":false,"bis":54344,"uhr":54345} | taxi_vorspulen: Rückgabe t 54345 statt Ziel 54344
+  ✘ ZB3 – bus_vorspulen: {"ok":false,"grund":"keine_antwort","roh":null} | bus_vorspulen: Zähler vorgespult 0 → 0 statt +1 (Ankunft am Ziel über den Sprung) | bus_vorspulen: Ankunft nicht im Sprung (bei Rückkehr von springe): {"vg":0,"fahrt":false,"bis":38008.94948549759,"uhr":38009.94948549759}
+  ✘ ZB4 – tram_vorspulen: {"ok":false,"grund":"keine_antwort","roh":null} | tram_vorspulen: Zähler vorgespult 0 → 0 statt +1 (Ankunft am Ziel über den Sprung) | tram_vorspulen: Ankunft nicht im Sprung (bei Rückkehr von springe): {"vg":0,"fahrt":false,"bis":34942.77199504337,"uhr":34943.77199504337}
+  ✔ ZB5
+ERGEBNIS: 1 von 6 grün

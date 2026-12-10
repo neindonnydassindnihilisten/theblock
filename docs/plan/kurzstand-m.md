@@ -1,4 +1,13 @@
-# Kurzstand Strang M (Stand 10.12.2026, 10:3x – Mittagsfassung 10.12. abgelegt; nächstes Ü2b)
+# Kurzstand Strang M (Stand 10.12.2026, 11:1x – Mittagsfassung abgelegt, Ü2b1 gebaut und geprüft; nächstes Ü2c bzw. Ü3)
+
+## Stand Ü2b1 (Lauf M 10.12., 10:42–11:1x, Auftrag 2026-12-10-1042-ue2b, Bauzettel `bauzettel-zeitsprung-mh.md` Abschnitt Ü2b1)
+- `fundament.js` `springe(sekunden, dann, o)` (dann bei Uhr = Ziel vor dem Schritt; `{ schritt: false }` ohne Schritt); `wirtschaft.js` `springe` setzt die Startminute (Sprung als erster Schritt rechnete 1 statt 121 Minuten); Bauen-Arbeit, Taxi- und Bus/Bahn-Vorspulen gehen über die Regel (Taxi/Bus ohne Schritt, wie vorher – W-Ü2b-2).
+- Prüfung `test/k3-zeitsprung-b.cjs`: Ausgangswert 0/6, jetzt 6/6, Gegenproben 9/9 rot; alte Tests wie vor Ü2b (zeitsprung 6/6, bauen 11/11, taxi 8/10, mitfahren 9/10 – rote T2/T10/M10 auch auf dem Stand vorher); Mutationen M6/T6 auf neue Stellen (LM60), beide rot.
+- Probe `dist/probe-m.html` sha1 **4797a02a6da6**, Ladetest ok. Hauptfassung unverändert (Mittagsfassung ed8f3ce51da4) – Ü2b1 kommt mit dem nächsten Bau ohne Schalter mit.
+- **Offen Ü2c:** Licht-Sprungpunkte (`licht_schicht.js` Z. 117) und rund 20 Vorspul-Knöpfe der Proben setzen die Uhr direkt; übrige Eigenwege je Kern prüfen. Zweiter Prüfer Befunde 6/7 vermerkt.
+- Abnahme 11:1x: Anforderungen 1–3 erfüllt, 4 teilweise (Ü2c). Rot: Quellen-Check „zeitsprung“ und damit Startbefehl (neues System, nie abgeglichen – braucht den Projektinhaber, nicht umgangen); Lesenachweis (Leseliste in diesem Lauf nicht ganz gelesen – F16, nicht nachgetragen); Übergabe-Pfade AKTUELL_… (vorbestehend). Lehre LM61, Wahlen W-Ü2b-1…3.
+- Container: shapely, scipy, networkx, scikit-image, matplotlib nachinstalliert (stehen schon in requirements.txt außer networkx – nicht nachgetragen, prüfen).
+- **Nächstes:** nach 10d zuerst, was den Projektinhaber beim Spielen der Mittagsfassung am meisten stört; sonst Ü3, dann M1c-Rest bzw. Reihenfolge 6b.
 
 ## Mittagsfassung 10.12. (Lauf M 10:18–10:3x, Auftrag 2026-12-10-1018-mittag, strang-lauf.md 10c/10d)
 - Bau `LICHT=1 MH_M=1 MH_H=1 MH_H2=1 MH_HS=1` + übliche Schalter (`SPIEL=1 SPIEL_KIT=1 SPIEL_BILDER=stadt SPIEL_RASTER=stadt SPIEL_BODEN=stadt GAMEDESIGN=1 AUSBAU_A–D=1 INNEN=1 VERKEHR3=art/karte3/spurnetz.json`, `haeuser_probe.py`), Zweig 010c252 (mit Ü1, Ü1b, Ü2a, Stand H bis Lauf 27; HF1-Probe MH_HF/MH_HFP aus). sha1 **ed8f3ce51da4**, 42,4 MB.

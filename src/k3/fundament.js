@@ -135,10 +135,12 @@
     }
     // MH-M Ü2: Zeitsprung von … bis … (Schlafen, Speichern, Arbeit, Uhr-Taste). Jedes System mit springe(von, bis, welt) rechnet den Sprung einmal zusammengefasst;
     // Systeme ohne springe rechnen wie bisher im folgenden Schritt nach. Während des Sprungs (und seines Schritts) steht welt.springt = { von, bis }; Uhr danach bis + eine Runde.
-    springe(sekunden) {
+    // MH-M Ü2b: dann(welt) – was die Sprungstelle bei Uhr = bis erledigt (Ankunft, Ausstieg, Stufe fertig), nach den Systemen und vor dem Schritt (wie vorher: Uhr setzen, erledigen, Schritt)
+    // o.schritt === false: ohne den Schritt danach (Taxi, Bus und Bahn setzten vorher nur die Uhr; der nächste Schritt kommt mit dem nächsten Bild)
+    springe(sekunden, dann, o) {
       const von = this.uhr.t, bis = von + Math.max(0, sekunden); this.springt = { von, bis };
       this.uhr.t = bis;                                            // der Schritt danach rückt wie bisher eine Runde weiter (Sprungstellen vorher: Uhr setzen, dann schritt())
-      try { for (const e of this.systeme) if (typeof e.s.springe === 'function') e.s.springe(von, bis, this); this.schritt(); }
+      try { for (const e of this.systeme) if (typeof e.s.springe === 'function') e.s.springe(von, bis, this); if (typeof dann === 'function') dann(this); if (!(o && o.schritt === false)) this.schritt(); }
       finally { this.springt = null; }
       return { von, bis };
     }

@@ -1,0 +1,14 @@
+ZB0: [["springe",28800,32400],["dann",32400,true],["schritt",32401],["springe",32401,36001]] · Fehlerwege {"aus":"probe","dn":0,"sch":0,"a3":"dann","d3":1,"s3":0}
+ZB1: B1 stellplatz – 2 × arbeiten, über springe 2×, Uhr +14463 s, bau_fertig 1
+ZB2: taxi_vorspulen {"ok":true,"grund":null}, über springe 1×, Uhr +2717 s, Folge true
+ZB3: bus_vorspulen {"ok":true,"grund":null}, über springe 1×, Uhr +2282 s, Folge true
+ZB4: tram_vorspulen {"ok":true,"grund":null}, über springe 1×, Uhr +1406 s, Folge true
+ZB5: Summe Sprung 1184573124 / Minutenweg 1184573124 (0.000 %), abweichend 0, Minute 720 / 720
+=== Prüfung Zeitsprung Ü2b (test/k3-zeitsprung-b.cjs) ===
+  ✔ ZB0
+  ✔ ZB1
+  ✔ ZB2
+  ✔ ZB3
+  ✔ ZB4
+  ✔ ZB5
+ERGEBNIS: 6 von 6 grün

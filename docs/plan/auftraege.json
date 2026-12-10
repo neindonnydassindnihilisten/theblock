@@ -44396,6 +44396,122 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-12-10-1042-ue2b",
+   "zeit": "2026-12-10 10:30",
+   "eingetragen": "2026-12-10 10:30",
+   "wortlaut": "Geplanter Lauf Strang M (strang-lauf.md 6b, 10d(5)): Ü2b – die übrigen Sprungstellen über die Zeitsprung-Regel (Bauzettel bauzettel-zeitsprung-mh.md Punkt 4/5, Befund Wirtschaft erster Schritt).",
+   "deutung": "Ü2b1: Bauen-Arbeit, Taxi-Vorspulen und Mitfahren-Vorspulen gehen über W.springe; Wirtschaft rechnet auch bei einem Sprung als allererstem Schritt die Zeit nach (springe setzt die Startminute). Krankenhaus hat im Spiel keinen eigenen Sprung (nur Probe-Knopf), Z ist ‚auf die Uhr sehen‘ (kein Sprung) – beides nur vermerkt. Übrige Eigenwege (leben, growhaus, arbeit, kleinkram) Ü2c.",
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "zeitsprung",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst: ZB0–ZB5 (Regel mit dann, Bauen-Arbeit, Taxi, Bus, Bahn, Wirtschaft erster Schritt); Ausgangswert rot",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue2/zeitsprung-b-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 0 von 6 grün"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Kerne umgestellt, Prüfung grün, Gegenproben rot, alte Tests nicht schlechter als vorher",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue2/zeitsprung-b-lauf.txt",
+       "enthaelt": [
+        "ERGEBNIS: 6 von 6 grün"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue2/zeitsprung-b-gegenprobe-taxi-danach.txt",
+       "enthaelt": [
+        "✘ ZB2"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue2/zeitsprung-b-gegenprobe-wirtschaft.txt",
+       "enthaelt": [
+        "✘ ZB5"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue2/zeitsprung-nach-ue2b.txt",
+       "enthaelt": [
+        "6 von 6 grün"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue2/alt-k3-bauen-nach-ue2b.txt",
+       "enthaelt": [
+        "11 von 11"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue2/alt-k3-taxi-2-nach-ue2b.txt",
+       "enthaelt": [
+        "ERGEBNIS: 8 von 10"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue2/alt-k3-taxi-vor-ue2b.txt",
+       "enthaelt": [
+        "ERGEBNIS: 8 von 10"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Probe dist/probe-m.html, Ladetest grün",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue2/ladetest-ue2b.txt",
+       "enthaelt": [
+        "LADETEST: ok"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Alle Sprungstellen über die Regel (Krankenhaus, Licht-Sprungpunkte, Vorspul-Knöpfe der Proben)",
+     "status": "teilweise",
+     "fehlt": "Ü2c: Licht-Sprungpunkte und rund 20 Vorspul-Knöpfe der Proben setzen die Uhr weiter direkt; Krankenhaus nur in Probe/probelauf (W-Ü2b-3)",
+     "pruefung": []
+    }
+   ],
+   "pruefer": "Zweiter Prüfer (Unteragent, 10.12., 10:4x): 7 Befunde – 1 Umfang (Bauzettel enger), 2–5 Prüfung geschärft, 6/7 vermerkt (Bauzettel Abschnitt Ü2b1).",
+   "vermerk": "Uhrzeit in der id geschätzt (10:42); eingetragen laut date um 10:30, Startbefehl 10:31.",
+   "vorab": {
+    "f1": "Daten: D der Hauptfassung (Läden mit Lager und Öffnungszeiten, Taxiplätze, Bus- und Bahnlinien mit Fahrplan, Bauplätze aus bauplaetze.json) über dieselbe Gesamtwelt wie test/k3-aktionen.cjs; Uhr in Spielsekunden, Wirtschaft rechnet je Spielminute (Wi.minute = Minutenzahl seit Spielbeginn, null bis zum ersten Schritt – gelesen in wirtschaft.js Z. 106–113).",
+    "f2": "Annahmen: (a) Taxi/Mitfahren setzten nur die Uhr, ohne Schritt – geprüft im Code und an T6/M6 (mit Schritt rot, gemessen); (b) Bauen tat _fertig vor dem Schritt – Code Z. 187–190; (c) Krankenhaus springt im Spiel selbst – falsch, nur probelauf/Probe-Knopf (grep); (d) Z ist eine Uhr-Taste – falsch, Z = auf die Uhr sehen (anzeige_schicht.js Z. 65); (e) Wirtschaft-Sprung als erster Schritt verliert Zeit – gemessen 1 statt 121 Minuten.",
+    "f3": "Ursache: Sprungstellen setzten die Uhr je für sich (W.uhr.t = …) statt über eine Regel; Ü2a stellte nur Schlafen/Speichern um. Gleiche Ursache wie LM42/LM59 (Flut nach Sprüngen). Kein Generatorthema.",
+    "f4": "Gemessen mit test/k3-zeitsprung-b.cjs (vor dem Kern geschrieben), Ausgangswert 0 von 6; alte Tests vor und nach (Basislauf im git worktree).",
+    "f5": "Kein Bild: Kernänderung ohne sichtbaren Unterschied (Taxi/Bus vorspulen und Bauen-Arbeit verhalten sich wie vorher); Ladetest der Probe mit Bildern je Sprungpunkt.",
+    "f6": "Kleinster Schritt: Ü2b1 nur vier Sprungstellen und die Startminute; nicht angefasst: Probe-Knöpfe, Licht-Sprungpunkte, Hauptfassung, Karte, fahren.js, welt_motor.html."
+   }
   }
  ]
 }

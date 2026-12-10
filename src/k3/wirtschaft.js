@@ -103,6 +103,8 @@
     }
     // ---------- fester Schritt ----------
     verbinde(welt) { this.welt = welt; }
+    // MH-M Ü2b: Sprung als allererster Schritt – die Minute beginnt bei „von“, nicht erst bei „bis“ (sonst fiele die ganze Zeit des Sprungs aus)
+    springe(von, bis, welt) { if (this.minute === null) this.minute = Math.floor(von / 60) - 1; }
     schritt(dt, welt) {
       this.welt = welt; const jetzt = Math.floor(welt.uhr.t / 60);
       if (this.minute === null) this.minute = jetzt - 1;

@@ -1,0 +1,14 @@
+ZB0: [["springe",28800,32400],["schritt",32401]]
+ZB1: B1 stellplatz – 2 × arbeiten, über springe 0×, Uhr +14463 s, bau_fertig 1
+ZB2: taxi_vorspulen {"ok":true,"grund":null}, über springe 0×, Uhr +2717 s, Folge true
+ZB3: bus_vorspulen {"ok":true,"grund":null}, über springe 0×, Uhr +2282 s, Folge true
+ZB4: tram_vorspulen {"ok":true,"grund":null}, über springe 0×, Uhr +1406 s, Folge true
+ZB5: Summe Sprung 1184060000 / Minutenweg 1184573124 (0.043 %), abweichend 1, Minute 720 / 720
+=== Prüfung Zeitsprung Ü2b (test/k3-zeitsprung-b.cjs) ===
+  ✘ ZB0 – dann nicht genau einmal: [["springe",28800,32400],["schritt",32401]] | dann nicht bei Uhr = bis im Sprung: [] | Reihenfolge nicht springe → dann → schritt: ["springe","schritt"]
+  ✘ ZB1 – Arbeit ging nicht je Mal genau einmal über W.springe: 0 Sprünge bei 2 Arbeiten
+  ✘ ZB2 – taxi_vorspulen ging nicht genau einmal über W.springe: 0×
+  ✘ ZB3 – bus_vorspulen ging nicht genau einmal über W.springe: 0×
+  ✘ ZB4 – tram_vorspulen ging nicht genau einmal über W.springe: 0×
+  ✘ ZB5 – 1 von 476 Läden weichen ab, z. B. ["L231",[1980000,"1739,2981"],[2021700,"1724,2960"]]
+ERGEBNIS: 0 von 6 grün
