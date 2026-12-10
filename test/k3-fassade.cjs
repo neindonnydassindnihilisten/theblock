@@ -128,5 +128,16 @@ if (process.argv.includes('--muster') || process.argv.includes('--gegenprobe')) 
     console.log('Gegenprobe ' + m + ' → ' + regel + ' ' + (s ? 'rot (' + r.E[regel].length + ')' : 'GRÜN – Prüfung sieht es nicht')); }
   console.log('Gegenproben: ' + rot + ' von ' + Object.keys(MUT).length + ' rot'); process.exit(ok0 && rot === Object.keys(MUT).length ? 0 : 1); }
 let K = null; try { const m = require(path.join(ROOT, 'src/k3/fassade_plan.js')); K = m.FassadePlan || m; } catch (e) { console.log('PLANER FEHLT (src/k3/fassade_plan.js)'); }
+if (process.argv.includes('--gegenprobe-planer')) {   // Mutationen am Ergebnis des echten Planers (HF1c, HF2a, HF3 müssen dort grün sein und je Mutation rot werden)
+  const MUTP = { bandimfeld: 'HF2a', ueberhaustuer: 'HF3', zuschmal: 'HF3', achse: 'HF1c' }, r0 = pruefe(K.plane(S, TAB, ART), null, Gen);
+  const kon = !r0.E.HF1c.length && !r0.E.HF2a.length && !r0.E.HF3.length; console.log('Planer ohne Mutation: HF1c/HF2a/HF3 ' + (kon ? 'grün' : 'NICHT grün')); let rot = 0;
+  for (const [m, regel] of Object.entries(MUTP)) { const P = K.plane(S, TAB, ART);
+    for (const f of P.fronten) { const h = HA.find(x => x.nr === f.haus), W = h.waende.find(x => x.i === f.wand), ti = f.teile.find(t => t.art === 'tuer');
+      if (m === 'bandimfeld' && ti) { const w = wand(h, W), [a0, a1] = kante(w, W.achsen[ti.achse]); f.band = { u0: a0, u1: a1 }; }
+      if (m === 'ueberhaustuer') { const j = W.achsen.findIndex(a => a.r === 'T'); if (j >= 0 && !f.achsen.includes(j)) { f.achsen.push(j); } }
+      if (m === 'zuschmal' && ti) { f.achsen = [ti.achse]; f.teile = [ti]; }
+      if (m === 'achse') for (const t of f.teile) if (t.art === 'schau') { t.loch.y0 = W.achsen[t.achse].so; } }
+    const r = pruefe(P, null, Gen), sl = r.E[regel].length > 0; if (sl) rot++; console.log('Gegenprobe Planer ' + m + ' → ' + regel + ' ' + (sl ? 'rot (' + r.E[regel].length + ')' : 'GRÜN – Prüfung sieht es nicht')); }
+  console.log('Gegenproben Planer: ' + rot + ' von ' + Object.keys(MUTP).length + ' rot'); process.exit(kon && rot === Object.keys(MUTP).length ? 0 : 1); }
 const T = teileMasse(); if (!T) console.log('TEILE-MASSE FEHLEN (art/spiel/fassade/teile.json – erst nach den gezeichneten Teilen) – HF1a rot');
 const ok = bericht('Planer', pruefe(K ? K.plane(S, TAB, ART, '', Gen) : null, T, Gen)); console.log(ok ? 'ALLES GRÜN' : 'NICHT GRÜN'); process.exit(ok ? 0 : 1);

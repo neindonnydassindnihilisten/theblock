@@ -1,0 +1,6 @@
+Planer ohne Mutation: HF1c/HF2a/HF3 grün
+Gegenprobe Planer bandimfeld → HF2a rot (328)
+Gegenprobe Planer ueberhaustuer → HF3 rot (745)
+Gegenprobe Planer zuschmal → HF3 rot (328)
+Gegenprobe Planer achse → HF1c rot (561)
+Gegenproben Planer: 4 von 4 rot

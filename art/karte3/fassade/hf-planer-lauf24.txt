@@ -1,0 +1,9 @@
+TEILE-MASSE FEHLEN (art/spiel/fassade/teile.json – erst nach den gezeichneten Teilen) – HF1a rot
+Planer (367 Ladentüren in Typ A): HF1a 3862 rot · HF1b 3301 rot · HF1c grün · HF2a grün · HF3 grün
+  HF1a L149 A1 schau Teil hf_schau_42 ohne gemessenes Glasfeld
+  HF1a L149 A2 schau Teil hf_schau_42 ohne gemessenes Glasfeld
+  HF1a L149 A3 tuer Teil hf_tuer_42 ohne gemessenes Glasfeld
+  HF1b L149 A3 tuer Durchgang Mitte -0.00, Breite 2.00 statt 1.00, Oberkante 2.70 statt 2.20
+  HF1b L062 A4 tuer Durchgang Mitte 0.00, Breite 2.00 statt 1.00, Oberkante 2.70 statt 2.20
+  HF1b L054 A2 tuer Durchgang Mitte -0.00, Breite 2.00 statt 1.00, Oberkante 2.70 statt 2.20
+NICHT GRÜN
