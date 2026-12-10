@@ -44648,17 +44648,99 @@
     {
      "nr": 1,
      "text": "Prüfung zuerst (test/k3-waren.cjs): jede Ware gleicher Preis und gleiche Wirkung an Theke und als Aktion, Wirkung aus der Tabelle; Ausgangswert rot",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue3/waren-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 0 von 5 grün"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
      "text": "Kern waren.js, Theke/Aktionen/Machbar/Leben/Polizei II über die Tabelle; Prüfung grün, Gegenproben rot, alte Tests nicht schlechter",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue3/waren-lauf.txt",
+       "enthaelt": [
+        "ERGEBNIS: 5 von 5 grün"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue3/waren-gegenproben.txt",
+       "enthaelt": [
+        "Gegenproben 7 von 7 rot"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue3/laden-wirkung-nach-ue3.txt",
+       "enthaelt": [
+        "ALLES GRÜN"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue3/laden-theke-gegenproben-nach-ue3.txt",
+       "enthaelt": [
+        "Gegenproben 8 von 8 rot"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue3/waren-spielstand.txt",
+       "enthaelt": [
+        "ALLES GRÜN"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue3/alt-k3-aktionen-nach-ue3.txt",
+       "enthaelt": [
+        "8 von 8 Prüfungen grün"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
-     "text": "Probe dist/probe-m.html, Ladetest grün",
-     "status": "offen"
+     "text": "Probe dist/probe-m.html, Ladetest grün, Welttest Theke = Aktion",
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue3/ladetest.txt",
+       "enthaelt": [
+        "LADETEST: ok"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue3/waren-welt.txt",
+       "enthaelt": [
+        "ALLES GRÜN"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/ue3/laden-wirkung-welt-nach-ue3.txt",
+       "enthaelt": [
+        "ALLES GRÜN"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "In der Hauptfassung spielbar (10d(3): erst mit der nächsten Mittagsfassung)",
+     "status": "teilweise",
+     "fehlt": "Hauptfassung baut die Mittagsfassung 11.12.; Ü3 ist im Zweig ohne eigenen Schalter"
     }
    ]
   },

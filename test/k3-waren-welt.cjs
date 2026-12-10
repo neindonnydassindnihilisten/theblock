@@ -24,7 +24,6 @@ const NR = 100938, ID = 'L111', WARE = 'Currywurst';
     for (let tag = 0, ok = false; tag < 7 && !ok; tag++) for (let h = 10; h < 22; h++) if (T.Wi.offen(L, tag, h * 60 + 30)) { T.W.uhr.t = tag * 86400 + (h * 60 + 30) * 60; ok = true; break; }
     l.leben = 50; l.satt_bis = 0; for (const x of L.ware) x.bestand = Math.max(x.bestand, 3);   // verletzt und hungrig, sonst bietet das Menü kein Essen an (machbar: gesund/satt)
     out.zeilen = (AK.varianten('essen', id) || []).map(v => v.t);
-    const K = [...T.Wi.laeden.values()].find(x => x.art === 'klamotten'); for (const x of K.ware) x.bestand = Math.max(x.bestand, 3); out.kleidung = (AK.varianten('kleidung_kaufen', K.id) || []).map(v => v.t);
     out.preise = Object.fromEntries(L.ware.map((x, i) => [x.n, T.Wi.preis(L, i)]));
     const i = L.ware.findIndex(x => x.n === ware), X = L.ware[i];
     const neu = () => { X.bestand = 5; l.leben = 50; l.satt_bis = 0; if (bar() < 100000) ge.schoepfe('sp:bar', 100000, 's', 'entwickler'); };
@@ -32,6 +31,12 @@ const NR = 100938, ID = 'L111', WARE = 'Currywurst';
     out.aktion = { ok: ra.ok, grund: ra.grund, bar: b0 - bar(), lager: 5 - X.bestand, leben: l.leben - 50, ware: ra.ware };
     return out;
   }, [NR, ID, WARE]);
+  // Kleidung: Figur an den Punkt vor dem ersten Kleidungsladen (polizei2-daten), alle Stücke auf Lager
+  await p.evaluate(() => { const q = D.k3p2.klamotten[0], T = window.__aktionen().T, K = T.Wi.laeden.get(q.id); for (const x of K.ware) x.bestand = Math.max(x.bestand, 3); __sp.x = q.x; __sp.z = q.y; });
+  await p.evaluate(n => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), 10);
+  r.kleidung = await p.evaluate(() => { const T = window.__aktionen().T, q = D.k3p2.klamotten[0], K = T.Wi.laeden.get(q.id), t = T.W.uhr.t;
+    for (let tag = 0, ok = false; tag < 7 && !ok; tag++) for (let h = 10; h < 18; h++) if (T.Wi.offen(K, tag, h * 60 + 30)) { T.W.uhr.t = tag * 86400 + (h * 60 + 30) * 60; ok = true; break; }
+    const z = (window.__aktionen().varianten('kleidung_kaufen', q.id) || []).map(v => v.t); T.W.uhr.t = t; return z; });
   // Theke: Figur zum Haus (wie k3-laden-wirkung-welt.cjs), Haus erzeugen lassen
   await p.evaluate(nr => { const H = window.__hausInnen(), s = H.soll(nr), c = s.p.reduce((a, q) => [a[0] + q[0] / s.p.length, a[1] + q[1] / s.p.length], [0, 0]); __sp.x = c[0]; __sp.z = c[1]; }, NR);
   await p.evaluate(n => new Promise(r => { let k = 0; const f = () => (++k >= n ? r() : requestAnimationFrame(f)); requestAnimationFrame(f); }), 30);
@@ -51,7 +56,7 @@ const NR = 100938, ID = 'L111', WARE = 'Currywurst';
   console.log(JSON.stringify(r)); if (fehler.length) console.log('Seitenfehler: ' + fehler.join(' | '));
   const essen = Object.keys(WT).filter(n => WT[n].art === 'essen' && r.preise && n in r.preise);
   ok('WW1', r.waren3 && essen.length >= 2 && essen.every(n => r.zeilen.some(t => t.startsWith('[' + n + ']') && t.includes((r.preise[n] / 100).toFixed(2).replace('.', ',')))), 'Imbiss: ' + r.zeilen.join(' · '));
-  ok('WW1', r.kleidung.length >= 2, 'Kleidung: ' + r.kleidung.join(' · '));
+  ok('WW1', r.kleidung.length >= 5, 'Kleidung: ' + r.kleidung.join(' · '));
   ok('WW2', r.aktion.ok && r.aktion.bar === r.preis && r.aktion.lager === 1 && r.aktion.leben === WT[WARE].leben, 'Aktion ' + JSON.stringify(r.aktion) + ' Preis ' + r.preis + ' Soll Leben +' + WT[WARE].leben);
   ok('WW3', r.theke && r.theke.ok && r.theke.bar === r.aktion.bar && r.theke.leben === r.aktion.leben, 'Theke ' + JSON.stringify(r.theke));
   console.log(z.join('\n')); console.log(rot ? 'ERGEBNIS ROT' : 'ALLES GRÜN'); await br.close(); process.exit(rot ? 1 : 0);
