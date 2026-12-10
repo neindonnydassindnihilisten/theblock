@@ -45086,7 +45086,7 @@
      "nr": 2,
      "text": "Messung: fängt Vollbild mit Tastensperre Strg+W ab (S3-2)?",
      "status": "teilweise",
-     "fehlt": "Messung am echten Rechner durch den Projektinhaber; hier ohne Bildschirm nicht messbar (Browser-Kürzel greifen bei künstlichen Tasten nicht).",
+     "fehlt": "Messung auf Windows (Strg+W). Mac gemessen 10.12., 18:45 (Dudel): Tastensperre aktiv, ⌘+W 46-mal abgefangen, Seite blieb offen; Strg+W 0-mal angekommen.",
      "pruefung": [
       {
        "art": "datei",

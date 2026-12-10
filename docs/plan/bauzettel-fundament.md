@@ -17,7 +17,7 @@ Gebaut wird auf der leeren Stadt (Grundfassung 10.12., 14:40). Karte und Häuser
 ## 2. Was gebaut wird
 ### 2.1 Uhr (B1-F3)
 - Eine Uhr, 1 Spielminute = 2 s, ein Tag = 48 min (09.12., 00:43). Sie läuft nur im Spielschritt, nie im Zeichnen.
-- Sie kennt Tag, Wochentag, Datum, Stunde, Minute. **Startdatum: Frage an Dudel (Karte 4).** Bis dahin Platzhalter Montag, 8 Uhr.
+- Sie kennt Tag, Wochentag, Datum, Stunde, Minute. **Startdatum: später (von Dudel entschieden, 10.12., 18:42, Karte 4).** Bis dahin Platzhalter: Tag 1 ist ein Montag, Start 8 Uhr, ohne Jahreszeit. Die Uhr kann ein Datum tragen (für die Prüfung FU3), das Spiel setzt aber keins.
 - Pause (Esc) hält die Uhr an.
 
 ### 2.2 Spielschritt (B1-F2)
@@ -75,6 +75,7 @@ Gebaut wird auf der leeren Stadt (Grundfassung 10.12., 14:40). Karte und Häuser
 - **Nachgesehen (Chrome-Doku zur Tastensperre):** Im Vollbild, das das Spiel selbst startet, kann die Tastensperre (Keyboard Lock) auch Strg+W abfangen. Seit Chrome 130 fragt der Browser dafür einmal um Erlaubnis. Das Vollbild verlässt man dann mit Esc **zwei Sekunden lang halten**; kurz Esc bleibt die Pause. Das gibt es nur in Chrome und Edge, nicht in Firefox und Safari.
 - **Nicht gemessen:** Hier läuft ein Browser ohne Bildschirm. Gedrückte Tasten von außen lösen dort die Kürzel des Browsers gar nicht aus. Die Messung geht nur an einem echten Rechner.
 - **Messung für Dudel:** `tastensperre_probe.html` öffnen, einmal ohne und einmal mit Vollbild Strg+W drücken, das Ergebnis kopieren. Am wichtigsten auf einem Windows-PC, falls einer da ist.
+- **Gemessen von Dudel (10.12., 18:45, Mac, Google Chrome 158):** Tastensperre aktiv. ⌘+W wurde 46-mal abgefangen, die Seite blieb offen und wurde nicht neu geladen. Strg+W kam 0-mal an (vermutlich nicht gedrückt; auf dem Mac schließt Strg+W ohnehin nichts). Folgerung: Auf dem Mac hält die Tastensperre sogar ⌘+W. **Offen: Windows** (dort ist Strg+W das Schließen-Kürzel), noch nicht gemessen.
 - **Vorschlag für den Bau:** Das Spiel startet auf Knopfdruck im Vollbild mit Tastensperre. Dazu immer eine Schutzfrage „Seite verlassen?“ beim Schließen, als Netz für Fenster-Betrieb und andere Browser. Zeigt die Messung, dass beides nicht hält, kommt eine neue Frage zur Taste.
 
 ### 2.9 Preis- und Wirkungstabelle (B1-F3, Ü3) – nur der Rahmen
