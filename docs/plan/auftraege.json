@@ -43413,6 +43413,36 @@
      "status": "offen"
     }
    ]
+  },
+  {
+   "id": "2026-12-10-0649-hf1a",
+   "zeit": "2026-12-10 06:49",
+   "eingetragen": "2026-12-10 06:5x",
+   "wortlaut": "Geplanter Lauf Strang H (strang-lauf.md 6b, 10d(4)): HF1 Fassadensystem, EG Gründerzeit-Altbau – Teil HF1a: Vorbilder sammeln, Maßtabelle Typ A (daten/haustypen.json), Prüfung HF1/HF3 zuerst mit Ausgangswert. Auftrag des Projektinhabers 10.12., 03:14 („Generell muss die Architektur nach einem sinnvollen logischen System gebaut werden … Wir brauchen ja \"echte\" häuser“); Okay Bauzettel 03:22 (Probe zuerst), Bildbeschreibung 03:25.",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "haeuser-innen",
+   "deutung": "Nur eigene Dateien (10d(4): großer Umbau nebenher, erst nach Okay in die Spieldatei). Keine Rasteränderung, kein fal in diesem Teil, Spieldatei unverändert.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Vorbilder mit Quelle (Maße Gründerzeit-EG mit Laden: Achse, EG-Höhe, Sockel, Schaufenster, Ladentür, Haustür) in art/vorbilder/fassade-1210/ abgelegt; keine Zahl der Tabelle ohne Vorbild",
+     "status": "offen"
+    },
+    {
+     "nr": 2,
+     "text": "Maßtabelle Typ A daten/haustypen.json mit Quelle je Zahl",
+     "status": "offen"
+    },
+    {
+     "nr": 3,
+     "text": "Prüfung HF1/HF3 (test/k3-fassade.cjs) vor dem Bau mit Ausgangswert und Gegenproben",
+     "status": "offen"
+    }
+   ]
   }
  ]
 }
