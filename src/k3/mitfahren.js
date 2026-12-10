@@ -109,12 +109,16 @@
       const tz = an(j) + 1;
       V.entferne(a); O.zurueck(b, t, 'vorgespult');
       this.sprung();
-      this.welt.uhr.t = tz;
-      const q = O.lage_fern(b, tz);
-      if (!q || !q.steht || q.halt !== j || !O.setze(b, q, tz, true)) { this.z.verloren++; this.raus_an(K.halte[j]); this.fahrt = null; this.melde('fahrt_ende', { grund: 'verloren', halt: K.halte[j].id, bus: b.id }); return { ok: false, grund: 'verloren' }; }
-      this.z.vorgespult++; f.halt = j;
-      const r = this.aussteigen(f.raus ? 'personalien' : 'vorgespult');
-      return { ok: true, halt: r.halt, t: tz, abschnitte: n };
+      let erg = null; const W = this.welt, dann = () => {
+        const q = O.lage_fern(b, tz);
+        if (!q || !q.steht || q.halt !== j || !O.setze(b, q, tz, true)) { this.z.verloren++; this.raus_an(K.halte[j]); this.fahrt = null; this.melde('fahrt_ende', { grund: 'verloren', halt: K.halte[j].id, bus: b.id }); erg = { ok: false, grund: 'verloren' }; return; }
+        this.z.vorgespult++; f.halt = j;
+        const r = this.aussteigen(f.raus ? 'personalien' : 'vorgespult');
+        erg = { ok: true, halt: r.halt, t: tz, abschnitte: n };
+      };
+      // MH-M Ü2b: über die Zeitsprung-Regel – Bus an den Halt setzen und aussteigen bei Uhr = Ankunft, vor dem Schritt der Systeme
+      if (typeof W.springe === 'function') W.springe(tz - W.uhr.t, dann, { schritt: false }); else { W.uhr.t = tz; dann(); }
+      return erg;
     }
     pruefe() { const f = this.fahrt; return { fahrt_ohne_bus: f && (f.bus.modus !== 'nah' || !f.bus.a) ? 1 : 0 }; }
     zustand() { const f = this.fahrt; return [this.nr, this.offen_pf / 100, this.z.kontrollen, this.z.abschnitte, f ? 1 : 0, f ? f.ein_i : -1, f && f.halt !== null ? f.halt : -1, f && f.abschnitt !== null ? f.abschnitt : -1, f && f.bezahlt ? 1 : 0, f && f.raus ? 1 : 0]; }

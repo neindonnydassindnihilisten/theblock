@@ -1,0 +1,16 @@
+ZS1: springe(3600) → Uhr +3601 s, System-Aufrufe [[28800,32400]], Rückgabe {"von":28800,"bis":32400}
+ZS3: vergangene Minute, 2 × 250 Meldungen über einen Minutenwechsel → 200 angenommen
+Vorlauf 10 Tage: bestellt 836, geliefert 768, gehört {"lieferung_bestellt":836,"lieferung_da":768}, verworfen 0, Lieferungen offen 68
+ZS2–ZS4: Schlafen {"ok":true,"h":8.000277777777777} · gemeldet 43, angenommen 43, verworfen 0, größte Minute 3 (16206), gehört {"lieferung_bestellt":29,"lieferung_da":13,"basis_geschlafen":1}
+ZS3: 3 Tage am Stück – gemeldet 596, verworfen 0, größte Minute 4
+ZS5: Speichern über springe 1×
+ZS6: Summe der Kassen Sprung 1184573124 / Minutenweg 1184573124 (Abstand 0.000 %)
+ZS6: 476 Läden verglichen, abweichend 0
+=== Prüfung Zeitsprung (test/k3-zeitsprung.cjs) ===
+  ✔ ZS1
+  ✔ ZS2
+  ✔ ZS3
+  ✔ ZS4
+  ✔ ZS5
+  ✔ ZS6
+6 von 6 grün

@@ -235,10 +235,14 @@
       if (this.fahndung() > 0) return { ok: false, grund: 'fahndung' };
       const t = f.taxi, a = t.a, V = this.V, p = this.pid.get(f.zielplatz); if (!a || !V.autos.includes(a)) return { ok: false, grund: 'verloren' };
       const m = this.weg_laenge(a.seg, a.d, a.weg, p, a.l), dt = this.weg_zeit(a.seg, a.d, a.weg, p, a.l);
-      f.m += m; V.entferne(a); this.sprung(); this.welt.uhr.t += Math.round(dt);
-      V.belegt.set(p.id, MARKE); t.a = null; t.zustand = 'steht'; t.quelle = 'ziel'; t.bis = this.jetzt() + this.R.warte_ziel_s * this.spielsek;
-      this.raus_am(p); this.z.vorgespult++;
-      const r = this.zahle(f, 'vorgespult'); return Object.assign({ ok: true, t: this.jetzt(), dt: Math.round(dt), m }, r);
+      f.m += m; V.entferne(a); this.sprung();
+      let r = null; const W = this.welt, dann = () => {
+        V.belegt.set(p.id, MARKE); t.a = null; t.zustand = 'steht'; t.quelle = 'ziel'; t.bis = this.jetzt() + this.R.warte_ziel_s * this.spielsek;
+        this.raus_am(p); this.z.vorgespult++; r = this.zahle(f, 'vorgespult');
+      };
+      // MH-M Ü2b: über die Zeitsprung-Regel – Ankunft und Bezahlen bei Uhr = Ziel, vor dem Schritt der Systeme
+      if (typeof W.springe === 'function') W.springe(Math.round(dt), dann, { schritt: false }); else { W.uhr.t += Math.round(dt); dann(); }
+      return Object.assign({ ok: true, t: this.jetzt(), dt: Math.round(dt), m }, r);
     }
     // ---------- fester Schritt ----------
     schritt(dt, welt) {

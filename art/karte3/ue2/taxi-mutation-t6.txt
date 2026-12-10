@@ -1,0 +1,9 @@
+fatal: invalid object name 'b0d6ad6'.
+fatal: invalid object name '3f05514'.
+fatal: invalid object name '3f05514'.
+fatal: invalid object name '3f05514'.
+fatal: invalid object name '3f05514'.
+fatal: invalid object name '3f05514'.
+fatal: invalid object name '3f05514'.
+ROT: T2,T6,T10
+RC=0

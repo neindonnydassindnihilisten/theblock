@@ -33,7 +33,7 @@ module.exports = [
   ['T5 Rundung 1 DM', 'runden_pf: 10,', 'runden_pf: 100,'],
   ['T6 Faktor 0,8', 'faktor: 0.7,', 'faktor: 0.8,'],
   ['T6 Vorspulen ohne Preis', 'f.m += m; V.entferne(a);', 'V.entferne(a);'],
-  ['T6 Verkehr nicht geräumt', 'V.entferne(a); this.sprung(); this.welt.uhr.t', 'V.entferne(a); this.welt.uhr.t'],
+  ['T6 Verkehr nicht geräumt', 'f.m += m; V.entferne(a); this.sprung();\n', 'f.m += m; V.entferne(a);\n'],   // MH-M Ü2b (LM60): neue Stelle
   ['T6 Vorspulen mit Fahndung', "if (this.fahndung() > 0) return { ok: false, grund: 'fahndung' };", ''],
   ['T7 aussteigen bei voller Fahrt', 'if (!a || a.v >= this.R.langsam) return', 'if (!a) return'],
   ['T7 Zielplatz bleibt belegt', 'if (a.parkziel && V.belegt.get(a.parkziel) === a.nr) V.belegt.delete(a.parkziel); a.parkziel = null; a.ziel = null; a.weg', 'a.weg'],

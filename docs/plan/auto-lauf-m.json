@@ -1,10 +1,10 @@
 {
  "status": "läuft",
- "start": "2026-12-10 10:18",
- "herzschlag": "2026-12-10 11:00",
+ "start": "2026-12-10 11:18",
+ "herzschlag": "2026-12-10 11:18",
  "strang": "M",
- "auftrag": "2026-12-10-1018-mittag",
- "paket": "Ü2b1: Bauen-Arbeit, Taxi, Mitfahren über W.springe; Wirtschaft erste Minute (Prüfung 6/6, Ausgangswert 0/6, Gegenproben 5/5 rot); alte Tests laufen",
+ "auftrag": "",
+ "paket": "Lauf M 11:18: Ü2c/Ü3 oder Störliste",
  "notiz": "Eigene Sperre seit 09.12., 01:30 (gleichzeitig bauen) · Hinweis Lauf H (2026-12-09 01:36): M0 macht der H-Lauf seit 00:48 (Auftrag 2026-12-09-0048-m0); steht M0 noch nicht in erledigt_m, nicht doppelt anfangen – mit M1 beginnen.",
  "ende": ""
 }

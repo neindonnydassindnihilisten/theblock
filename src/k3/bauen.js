@@ -184,10 +184,10 @@
       const S = this.S[id], B = S.baustelle; if (!B) return this.nein('keine_baustelle');
       const T = this.T, W = this.W(), t0 = W.uhr.t;
       if (T.sprung) T.sprung();                               // wie Schlafen: Verkehr und Läufer aus der Blase
-      W.uhr.t = t0 + this.R.arbeit_s; B.getan_s += this.R.arbeit_s;
-      let fertig = false;
-      if (B.getan_s >= B.soll_s - 1e-9) { fertig = true; this._fertig(id, B); }
-      W.schritt();
+      B.getan_s += this.R.arbeit_s;
+      const fertig = B.getan_s >= B.soll_s - 1e-9, dann = () => { if (fertig) this._fertig(id, B); };
+      // MH-M Ü2b: über die Zeitsprung-Regel (Stufe fertig bei Uhr = Ende der Arbeit, vor dem Schritt – wie vorher)
+      if (typeof W.springe === 'function') W.springe(this.R.arbeit_s, dann); else { W.uhr.t = t0 + this.R.arbeit_s; dann(); W.schritt(); }
       return { ok: true, fertig, von: t0, bis: W.uhr.t, stand: fertig ? 'fertig' : this._stand(B) };
     }
     _fertig(id, B) {

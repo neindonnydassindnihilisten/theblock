@@ -149,3 +149,8 @@
 - **W-Ü2-1** Ereignisse aus einem Sprung tragen die Zeit ihres Geschehens; die Grenze 200 gilt je Spielminute des Geschehens (nicht je Minute der Uhr). Grund: so bleibt der Schutz gegen Kettenreaktionen, und nach Schlafen/Speichern geht nichts mehr verloren (vorher 299 verworfen in 10 Tagen).
 - **W-Ü2-2** Nach `springe` steht die Uhr auf Ziel + eine Runde (1 Spielsekunde), wie bei allen Sprungstellen vorher – keine Änderung an gespeicherten Ständen.
 - **W-Ü2-3** Ü2a stellt nur Schlafen und Speichern um; Taxi, Mitfahren, Bauen-Arbeit, Krankenhaus und Uhr-Taste folgen in Ü2b. `bauen.js` behält seinen Ausgang `_raus` (Entfernen nur nach Rückfrage).
+
+## Ü2b1 Sprungstellen über die Regel (Lauf M 10.12., 10:42, Auftrag 2026-12-10-1042-ue2b) – entschieden nach Vorschlag, 09.–11.12., kippbar
+- **W-Ü2b-1** `springe` bekommt ein `dann` (bei Uhr = Ziel, vor dem Schritt) – die Sprungstellen behalten ihre Reihenfolge (erst ankommen/fertig, dann rechnet die Welt), statt danach nachzuarbeiten.
+- **W-Ü2b-2** Taxi und Bus/Bahn springen **ohne** Schritt in der Handlung (wie vorher; der nächste Schritt kommt mit dem nächsten Bild). Schlafen, Speichern, Bauen-Arbeit mit Schritt (wie vorher).
+- **W-Ü2b-3** Krankenhaus, Licht-Sprungpunkte und Vorspul-Knöpfe der Proben bleiben vorerst beim direkten Uhr-Setzen (Entwickler-Wege) – Ü2c.

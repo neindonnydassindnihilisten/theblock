@@ -25,7 +25,7 @@ module.exports = [
   ['M6 Verspätung vergessen (stehend)', 'const vsp = steht ? Math.max(0, b.t_an + O.R.halt_s * O.spielsek - (b.runde + P.ab[b.halt])) :', 'const vsp = steht ? 0 :'],
   ['M6 Verspätung vergessen (fahrend)', ': Math.max(0, (t - b.runde) - O.planzeit(K, a.abschnitt, a.seg, a.d));', ': 0;'],
   ['M6 Verkehr nicht geräumt', '      this.sprung();\n', ''],
-  ['M6 Uhr nicht gestellt', '      this.welt.uhr.t = tz;\n', ''],
+  ['M6 Uhr nicht gestellt', 'W.springe(tz - W.uhr.t, dann, { schritt: false });', 'dann();'],   // MH-M Ü2b (LM60): neue Stelle über die Zeitsprung-Regel
   ['M6 eine Runde zu spät', 'const an = jj => b.runde + P.an[jj] + vsp,', 'const an = jj => b.runde + P.U + P.an[jj] + vsp,'],
   ['M6 nach dem Vorspulen im Bus', "const r = this.aussteigen(f.raus ? 'personalien' : 'vorgespult');", 'const r = { halt: K.halte[j].id };'],
   ['M7 Kontrolle 8 %', 'p_kontrolle: 0.04,', 'p_kontrolle: 0.08,'],
