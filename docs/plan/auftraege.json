@@ -45173,6 +45173,36 @@
     "f5": "Ein Bild aus Sicht der Figur gibt es erst mit dem Einbau in den Motor (wartet auf Dudels Änderungen): Bildrunde oben, Schulter, Ego, Pause, Entwickler-Menü vorher und nachher. Der Kern selbst ist unsichtbar; Beleg sind die Prüfläufe in art/karte3/fundament/.",
     "f6": "Kleinster Schritt: erst nur der Kern ohne Motor (Okay 18:46 „was sicher gebaut werden kann“). Nicht angefasst: Karte, Häuser, Licht, Motor, Spieldatei, src/k3. Dudel kann vor dem Einbau in den Motor jede Wahl kippen."
    }
+  },
+  {
+   "id": "2026-12-10-2136-kartenrunde-s1",
+   "zeit": "2026-12-10 21:36",
+   "eingetragen": "2026-12-10 22:3x",
+   "system": "generator",
+   "wortlaut": "Projektinhaber (Projekt-Chat, 10.12., 21:36 MEZ): „Ja“ auf die Frage, ob die eine Kartenrunde von Stufe 1 „Die Stadt steht“ starten soll (Bauliste B1-K1 bis K3 mit K1b, K1c, K1d). Bauzettel Karte als Doc (https://claude.ai/artifact/6FS5sAzh5hTSH8UPvoQT15), zwölf Fragekarten beantwortet 22:14–22:24 MEZ; Platte größer verworfen 22:14 („lassen wir das“).",
+   "okay": {
+    "wortlaut": "Fragekarten 1–10 und 12 angetippt: Datenschicht mit Platzhaltern; Lage wie im Plan; Größe und Vorbild wie in der Tabelle; 24 000; 50; Etwa 230; Linien jetzt mitplanen; 10; Eigenes Grundstück; 1 000 m am Feldrand; Linien ja, wie im Plan",
+    "zeit": "2026-12-10 22:14–22:24 MEZ",
+    "gilt": "ganzer Bauzettel Karte (Stufe 1): Datenschicht art/karte3/kartenrunde-s1.json, Platzhalter-Kästen, Orte als Marken, neue Spieldatei aus dem Fundament; keine Häuser neu, kein Neulauf des Generators"
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Bauzettel Karte mit Abgleich B1-P1, Quellen, Annahmen, Prüfungen, was nicht gebaut wird; Fragen als Karten",
+     "status": "erfüllt",
+     "beleg": "Doc Bauzettel Karte (Stufe 1); Kopie docs/plan/bauzettel-kartenrunde-s1.md"
+    },
+    {
+     "nr": 2,
+     "text": "Datenschicht kartenrunde-s1.json: 15 Bauten, Linien und Halte, Taxistände, Telefonzellen, Baustellen, Läden Bahnhofsviertel 50, Arbeitsplätze 24 000, Zustand, Fachwerk",
+     "status": "offen"
+    },
+    {
+     "nr": 3,
+     "text": "Neue Spieldatei aus dem Fundament, nichts überschrieben; Prüfung pruef_kartenrunde.py ohne Befund, Ladetest, Sturzkarte 0",
+     "status": "offen"
+    }
+   ]
   }
  ]
 }
