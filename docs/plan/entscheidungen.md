@@ -2039,6 +2039,8 @@ Offen waren `erfahrungen.md` 9, 14, 15, 16, 17, 18 (3, 6, 7, 8, 10, 11, 12 hatte
 - **Schlafen im Kesselhaus heilt.**
 - **Start mit etwas Kleingeld statt 0 DM**; die genaue Summe wählt Strang M (nach Vorschlag, kippbar, in `wahlen-m.md` eintragen).
 - **Baustoff klauen geht auch auf Baustellen in der Stadt** (nicht nur nachts am Baumarkt). Achtung: Baustellen als Ort gibt es in der Karte noch nicht – als Daten-Ergänzung wie `bauplaetze.json` lösen, keine Kartenänderung.
-- **Laternen: gelbes Natriumlicht** (Frage aus dem Licht-Paket, 09.12., ist damit entschieden; gilt auch für Strang H).
+- **Laternen: gelbes Natriumlicht** (Frage aus dem Licht-Paket, 09.12., ist damit entschieden). **Umsetzung in Strang M** (Strang H übernimmt es nicht, Hinweis 01:50).
+- **Stadtplan: Namen der Nebenstraßen erscheinen erst beim Hineinzoomen.** Umsetzung in Strang M (Strang H übernimmt es nicht). Namen selbst bleiben Design-Frage, nur `[Platzhalter]`.
+- **Bausystem K3: gebaute Teile am Kesselhaus bekommen gezeichnete Bilder statt Kästen, höchstens 5** (fal nach `mechaniken-plan.md` Abschnitt 4a, mit Pflicht-Stilprüfung), **und sind fest (Kollision)**. Umsetzung Strang M.
 - Noch offen (nicht beantwortet): Zahlen W-K3-1…11, Namen der Bauteile, Sprüche der Ladebilder, Abgleich der Quellen gegen die Entscheidungsliste.
 - Eingetragen von einem M-Lauf, der wegen belegter Sperre nichts gebaut hat; der nächste M-Lauf setzt die Punkte um.
