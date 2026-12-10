@@ -40,12 +40,12 @@ function sollLaeden() { const out = [];   // Fassung 2 (nach dem zweiten Prüfer
     out.push({ h, W, i, laden: bd <= a.b / 2 + 0.6 ? bl : null }); });
   return out; }
 function erzeuger(mitPlan, mut) { try { const m = require(path.join(ROOT, arg('--erzeuger', 'src/k3/innen_gen.js'))); const S2 = mitPlan ? Object.assign({}, S, { fassadeTab: TAB, ladenArt: ART }) : S; return (m.InnenGen || m).erstelle(S2, mut || ''); } catch (e) { console.log('Erzeuger: ' + e.message); return null; } }   // Lauf H 25: mitPlan = wie im Spiel mit MH_HF=1 (S.fassadeTab); --ohne-plan: Erzeuger wie ohne Schalter (Ausgangswert HF1b/HF4)
-function teileMasse() { const p = path.join(ROOT, 'art/spiel/fassade/teile.json'); return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : null; }
+function teileMasse() { const p = path.resolve(ROOT, arg('--teile', 'art/spiel/fassade/teile.json')); /* Lauf H 26: --teile <datei> für Gegenproben des Bausatzes */ return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : null; }
 
 // Glasfeld des Bildes in m (9 Felder: Ränder fest in m, Mitte gezogen): teile[key] = { glas_m: { links, rechts, unten, oben } } – links/rechts Abstand vom Teilrand, unten/oben über Fuß
 //   Türen: glas_m = { breite, unten, oben } – Teil fester Breite, mittig an der Stelle t.mitte, die der Planer für Bild und Loch gemeinsam setzt
 function bildGlas(T, key, a0, a1, t0) { const t = T && T[key]; if (!t || !t.glas_m) return null; const g = t.glas_m;
-  if (g.breite != null) { if (t0.mitte == null) return null; return { u0: t0.mitte - g.breite / 2, u1: t0.mitte + g.breite / 2, y0: g.unten, y1: g.oben }; }
+  if (g.breite != null) { if (t0.mitte == null) return null; const v = t.mitte_versatz_m || 0; return { u0: t0.mitte + v - g.breite / 2, u1: t0.mitte + v + g.breite / 2, y0: g.unten, y1: g.oben }; }   /* Lauf H 26: gemessener Versatz der Öffnung gegen die Bildmitte zählt mit */
   return { u0: a0 + g.links, u1: a1 - g.rechts, y0: g.unten, y1: g.oben }; }
 
 function pruefe(plan, T, Gen, opt) {

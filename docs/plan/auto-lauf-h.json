@@ -1,10 +1,10 @@
 {
- "status": "läuft",
+ "status": "frei",
  "start": "2026-12-10 08:49",
- "herzschlag": "2026-12-10 08:49",
+ "herzschlag": "2026-12-10 09:04",
  "strang": "H",
  "auftrag": "2026-12-10-0848-hf1a-teile",
- "paket": "Lauf H 26: EG-Bausatz (fal ≤5) → teile.json → HF1a",
- "notiz": "Lauf H 26 läuft",
- "ende": ""
+ "paket": "Lauf H 26: HF1a EG-Bausatz – 5/5 fal-Bilder (Band verworfen), Teile auf Tabellenmaß, teile.json, HF1a grün (Gegenproben 3/3); Stil nur „passt mit Befund“ → nicht im Spiel (Frage 24); Hauptfassung unverändert",
+ "notiz": "Lauf H 26 · Nächstes: Probe an 4–6 Häusern (eigene Datei, MH_HF=1) mit Vermerk „Stil nicht abgenommen“; Frage 24 (neue Bilder). Ab 10:00 nichts in die Spieldatei; 10:47 Ersatz Mittagsfassung, falls mittag nicht gesetzt.",
+ "ende": "2026-12-10 09:04"
 }

@@ -43845,6 +43845,125 @@
     "f5": "Kein Bild: Zustand nach Neuladen (Wagen steht wieder da, Zettel Autohändler zeigt ihn). Projektinhaber sieht es in der Mittagsfassung 12:00.",
     "f6": "Kleinster Schritt: nur Speicherteile in spielstand.js plus eine Zeile in menue_schicht.js; autohaendler.js und inventar.js unverändert."
    }
+  },
+  {
+   "id": "2026-12-10-0848-hf1a-teile",
+   "zeit": "2026-12-10 08:48",
+   "eingetragen": "2026-12-10 09:00",
+   "wortlaut": "Geplanter Lauf Strang H (strang-lauf.md 6b): HF1 Fassadensystem, nächster Schritt nach Kurzstand H Lauf 25 – EG-Bausatz mit fal (höchstens 5 Bilder, Bildbeschreibung freigegeben 10.12., 03:25 „Halte dich an die festen Stilvorlagen.“) → art/spiel/fassade/teile.json → HF1a. Ab 10:00 kein neues Paket in die Spieldatei.",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "haeuser-innen",
+   "deutung": "Fünf Bilder nach der Bildbeschreibung im Bauzettel HF1 (Schaufenster Putz, Schaufenster Klinker, Türen, Band, Wandstücke); Teile auf die Tabelle geschnitten (9 Felder), Glasfeld im fertigen Bild über die Magenta-Fläche gemessen → teile.json; HF1a grün mit Gegenproben. Spieldatei, Erzeuger, Schichten, Hauptfassung unverändert (10d(4)); Probe an Häusern erst im nächsten Lauf.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Höchstens 5 fal-Bilder nach der freigegebenen Beschreibung, Herkunft und Originale vermerkt",
+     "status": "erfüllt",
+     "beleg": "art/spiel/fassade/HERKUNFT.md",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/spiel/fassade/HERKUNFT.md",
+       "enthaelt": [
+        "5 von 5",
+        "verworfen"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 2,
+     "text": "Teile auf Tabellenmaß, Glasfeld im Bild gemessen → teile.json; HF1a grün (Ausgangswert rot)",
+     "status": "erfüllt",
+     "beleg": "art/karte3/fassade/hf-lauf26.txt, hf1a-vorher-lauf26.txt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/fassade/hf-lauf26.txt",
+       "enthaelt": [
+        "HF1a grün"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/fassade/hf1a-vorher-lauf26.txt",
+       "enthaelt": [
+        "HF1a 3862 rot"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 3,
+     "text": "Gegenproben: verschobenes Glas, schmaler Rand, breitere Tür → HF1a rot",
+     "status": "erfüllt",
+     "beleg": "art/karte3/fassade/hf1a-gegenprobe-lauf26.txt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/fassade/hf1a-gegenprobe-lauf26.txt",
+       "enthaelt": [
+        "sockel: Planer",
+        "HF1a 561 rot",
+        "HF1a 484 rot",
+        "HF1a 3301 rot"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Pflicht-Stilprüfung jedes Bildes durch einen zweiten Prüfer (Plan 4a)",
+     "status": "teilweise",
+     "fehlt": "Zweiter Prüfer: 4 Bilder „passt mit Befund“ (Konturen blasser als eg_gruender; Klinker wie Fototextur; Haustür-Flügel perspektivisch), Band verworfen – nach Plan 4a nicht einbaufertig; Überarbeitung braucht neue Bilder (Frage 24)",
+     "beleg": "art/spiel/fassade/HERKUNFT.md"
+    },
+    {
+     "nr": 5,
+     "text": "Band über der Ladenzone (Bild 4) brauchbar",
+     "status": "nicht möglich",
+     "fehlt": "Bild verworfen (ganze Ladenfront statt Streifen), Kontingent 5/5 verbraucht – braucht neue Freigabe"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "Fenster sind echte Öffnungen an den Achsen des Rasters (gleiche Lage außen wie innen); Wände sind Körper, die Deckung geben",
+     "regel": "Loch, Durchgang und Bild aus einer Quelle (Tabelle → Planer); Erzeuger muss folgen (HF1b)."
+    },
+    "docs/plan/strang-lauf.md": {
+     "zitat": "Große Umbauten** (z. B. Fassaden, Überholung Punkt 7) laufen nebenher in eigenen Dateien und kommen **erst nach Okay des Projektinhabers** in die Spieldatei",
+     "regel": "HF1a nur in eigenen Dateien; Spieldatei und Hauptfassung unverändert."
+    },
+    "docs/plan/bauzettel-innen-ab.md": {
+     "zitat": "Im Spiel gibt es keine Innenräume. Läden, Wohnungen, Betriebe sind Punkte mit Tür.",
+     "regel": "Ausgangslage vor H1; heute baut innen_gen.js die Räume aus den Achsen – darum muss der Erzeuger der Ladenzone folgen (HF4, nächster Schritt)."
+    },
+    "docs/plan/architektur.md": {
+     "zitat": "| Gründerzeit | Mitte, Meile, Kanalviertel | 4 bis 6 | Erker, Eckturm, Mansarde, Durchfahrt, Balkone | Putz in Sand, Grau, verblasstem Rot und Grün; Stuck |",
+     "regel": "Typ A = Gründerzeit; Putz und Klinker gemischt (Antwort 03:22)."
+    },
+    "docs/plan/bauzettel-raster.md": {
+     "zitat": "Die Front wird in **Achsen** geteilt: Anzahl = Frontbreite ÷ 3 m, gerundet, mindestens 1; weniger, wenn eine Achse sonst unter 2,4 m fiele.",
+     "regel": "Achsen bleiben, wie das Raster sie legt (2,5–3,6 m); der Planer wählt nur, welche Achsen zur Ladenzone gehören und welche Teile darauf kommen."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "Zweiter Prüfer lief; 21 Befunde behoben, widerlegt oder als Frage."
+    }
+   },
+   "gelesen_hinweis": "Zitate aus Lauf H 25 übernommen; in diesem Lauf neu gelesen: strang-lauf.md ganz, mechaniken-plan.md 4a, bauzettel-fassade-mh.md ganz, lehren-h.md LH40–LH49, grundteile/HERKUNFT.md.",
+   "vorab": {
+    "f1": "Daten: daten/haustypen.json (Sockel 0,5, Kämpfer 3,1/2,5, Pfeiler 0,5, Rahmen 0,06, Ladentür 1,0×2,2, Haustür 1,3×2,3); Schlüssel der Teile aus src/k3/fassade_plan.js (hf_schau_42/36 mit _el/_er, hf_tuer_*, hf_haustuer_*); fal-Vorschauen 341×512 bzw. 384×256 (rund 70–120 px/m).",
+    "f2": "Annahmen: (a) Magenta-Fläche = Glasfeld – an allen Bildern gemessen, Füllgrad 0,95–1,0; Klinker-Bild lieferte Glas als durchsichtige Fläche, mit erfasst; (b) stückweises Strecken verzerrt Sockel/Wand sichtbar, nicht das Glas – Bildrunde offen; (c) HF1a nimmt den Versatz der Türöffnung nicht an – jetzt gemessen (mitte_versatz_m, 0–5 mm) und im Test berücksichtigt.",
+    "f3": "Ursache LH44/LH48: Bild, Loch, Durchgang aus einer Quelle – die Teile werden auf die Tabelle geschnitten, aber das Glas wird im fertigen Bild gemessen, nicht aus der Tabelle kopiert.",
+    "f4": "test/k3-fassade.cjs HF1a (stand vor dem Bau, Lauf 24); Ausgangswert ohne Teile HF1a 3862 rot (hf1a-vorher-lauf26.txt); Gegenproben über HF_MUT im Schneidewerkzeug.",
+    "f5": "Bild aus Sicht der Figur erst mit der Probe an 4–6 Häusern (nächster Lauf); heute nur die Teile selbst (Stilprüfung).",
+    "f6": "Kleinster Schritt: Teile + teile.json in eigenen Dateien. Nicht angefasst: Spieldatei, Hauptfassung, Erzeuger, Schichten, Karte, welt3.py."
+   }
   }
  ]
 }

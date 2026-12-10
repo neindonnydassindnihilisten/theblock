@@ -508,6 +508,11 @@ hol "art/probe/stufe1" "bilder_anzeige.png" "https://v3b.fal.media/files/b/0ab22
 hol "art/probe/stufe1" "bilder_altbau_dach_v1.png" "https://v3b.fal.media/files/b/0ab22b9b/csd15_UnedCU1jdgvUXsD_d8H8idt9.png"
 hol "art/probe/stufe1" "bilder_figur_v1.png" "https://v3b.fal.media/files/b/0ab22b9b/CjRAGHcJbfUsb_dlaLFji_Jcbsktcy.png"
 hol "art/probe/stufe1" "bilder_figur_v2.png" "https://v3b.fal.media/files/b/0ab22bd9/Wf6Dc78BrOWyUeo7ywBiu_CtiTo0Cx.png"
+hol "art/spiel/fassade/quelle" "bilder_hf_schau_putz.png" "https://v3b.fal.media/files/b/0ab5d5cf/twF-iTkCYI8rTXoBukZmg_TMx5CeEq.png"
+hol "art/spiel/fassade/quelle" "bilder_hf_tueren.png" "https://v3b.fal.media/files/b/0ab5d5cf/SUZEvdZnM_cB0G03nD1_b_LBGCaxxs.png"
+hol "art/spiel/fassade/quelle" "bilder_hf_band_verworfen.png" "https://v3b.fal.media/files/b/0ab5d5cf/uJ8TnJ9zDjLtvZUYycnAi_RwsYheJy.png"
+hol "art/spiel/fassade/quelle" "bilder_hf_schau_klinker.png" "https://v3b.fal.media/files/b/0ab5d5db/6Krmucmyzp5WAx255kHbL_o8Yv9elW.png"
+hol "art/spiel/fassade/quelle" "bilder_hf_wand.png" "https://v3b.fal.media/files/b/0ab5d5db/8SxPOCY7mgJbhRN99bkDb_Pf3J5lgw.png"
 hol "art/spiel" "bilder_speicher.png" "https://v3b.fal.media/files/b/0ab4fb09/n8PXgD_JUMy1C-sMkAgth_16HByhtV.png"
 hol "art/spiel" "verworfen_speicher_versuch1.png" "https://v3b.fal.media/files/b/0ab4fadb/g73NTJFvoHRFbPbu0apZt_secLpumW.png"
 hol "art/ui" "vorschau_zettel.png" "https://v3b.fal.media/files/b/0ab1d3ca/mHafnyy6ld3EFnTFfr7EG_Vwsl1jnm.png"
@@ -544,7 +549,7 @@ hol "art/welt/laden" "bilder_l_baumarkt.png" "https://v3b.fal.media/files/b/0ab2
 hol "art/welt/laden" "bilder_l_bretterbude.png" "https://v3b.fal.media/files/b/0ab259b2/xDKUG5ARyuR_XQmPa-_h6_9gpPL7dA.png"
 }
 MODUS=pruef; liste
-echo "Stand der Liste: 537 Bilder. Schon gesichert: $DA. Es fehlen: $NEU."
+echo "Stand der Liste: 542 Bilder. Schon gesichert: $DA. Es fehlen: $NEU."
 if [ "$NEU" = 0 ]; then echo "Alles gesichert, nichts zu tun. Dieses Fenster kann geschlossen werden."; exit 0; fi
 : > FEHLT.txt; MODUS=lade; liste
 echo; echo "Fertig: $(find art -type f | wc -l) Dateien im Ordner, $(wc -l < FEHLT.txt) nicht ladbar (siehe FEHLT.txt)"

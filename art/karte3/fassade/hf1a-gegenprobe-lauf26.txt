@@ -1,0 +1,3 @@
+Gegenprobe sockel: Planer (Erzeuger mit Plan, wie MH_HF=1) (367 Ladentüren in Typ A): HF1a 561 rot · HF1b grün · HF1c grün · HF1q 1 rot · HF2a grün · HF3 grün · HF4 12 rot
+Gegenprobe rand: Planer (Erzeuger mit Plan, wie MH_HF=1) (367 Ladentüren in Typ A): HF1a 484 rot · HF1b grün · HF1c grün · HF1q 1 rot · HF2a grün · HF3 grün · HF4 12 rot
+Gegenprobe tuer: Planer (Erzeuger mit Plan, wie MH_HF=1) (367 Ladentüren in Typ A): HF1a 3301 rot · HF1b grün · HF1c grün · HF1q 1 rot · HF2a grün · HF3 grün · HF4 12 rot
