@@ -1,0 +1,87 @@
+// THE BLOCK – Welttest der Spielrunde (Strang H, Lauf 21, 10.12.2026; Auftrag 2026-12-10-0350-schleife; Bauzettel docs/plan/bauzettel-spielrunde-mh.md; strang-lauf.md 10c).
+// Vor dem Bau geschrieben (Ausgangswert gegen die Hauptfassung ohne Schicht: SR3/SR3b rot – Kampf gegen echte Leute ging nur über Knöpfe im Menü).
+// Spielt die Schleife einmal mit echten Maus-Eingaben auf der Bildfläche durch:
+//   SR1 Sprungpunkt „Test: Spielrunde …“ in „Neu zum Testen“; SR2 Waffe in die Hand (Entwickler-Knopf „Pistole in die Hand“);
+//   SR3 Maus links mit Pistole trifft einen Läufer vor dir (Kern schuss.js zählt den Schuss, der Läufer verliert Leben);
+//   SR3b Maus links ohne Schusswaffe = Faustschlag (Kern nahkampf.js trifft); SR3c Taste R lädt nach;
+//   SR4 Leute reagieren (NPC I: Reaktionen > 0, davon Fliehen > 0); SR5 Fahndung > 0 (über Zeugen und Meldung, keine Abkürzung);
+//   SR6 Polizei kommt: eine Einheit in höchstens 60 m; SR7 Polizei handelt: Zugriff (Polizei II) oder schießt (Kampfreaktion);
+//   SR8 Abschütteln: weit weg und außer Sicht → Fahndung 0. Dauer je Glied in echten Sekunden (Spielzeit / Tempo der Uhr).
+// Gegenprobe: --gegenprobe ohneschicht (Seite mit ?kampfwelt=0) → SR3 rot.
+// Aufruf aus einem Arbeitsordner: node /home/claude/theblock/test/k3-spielrunde-welt.cjs <datei> [--gegenprobe ohneschicht]
+const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
+const args = process.argv.slice(2), datei = args.find(a => a.endsWith('.html')), gi = args.indexOf('--gegenprobe'), GP = gi >= 0 ? args[gi + 1] : null;
+const SOLL = { fahndung_s: 120, polizei_s: 240, polizei_m: 60, handelt_s: 240, ab_s: 300 };   // Grenzen in echten Sekunden (Bauzettel Abschnitt 4)
+(async () => {
+  const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-dev-shm-usage'] }); const f = [], O = {};
+  const p = await b.newPage({ viewport: { width: 1000, height: 640 } }); p.on('pageerror', e => f.push(e.message)); p.on('console', m => { if (m.type() === 'error') f.push('console: ' + m.text()) });
+  await p.goto('file://' + datei + (GP === 'ohneschicht' ? '?kampfwelt=0' : ''));
+  try { await p.waitForFunction('window.__fertig||window.__fehler', null, { timeout: 200000 }) } catch (e) { f.push('lädt nicht in 200 s') }
+  const fehler = await p.evaluate(() => window.__fehler || null); if (fehler) f.push('__fehler: ' + fehler);
+  console.log('Datei:', datei, (fs.statSync(datei).size / 1e6).toFixed(2), 'MB', GP ? '· Gegenprobe ' + GP : '');
+  const klick = async (knopf = 'left') => { const r = await p.evaluate(() => { const c = document.querySelector('canvas'); const q = c.getBoundingClientRect(); return [q.x + q.width / 2, q.y + q.height / 2]; });
+    await p.mouse.move(r[0], r[1]); await p.mouse.down({ button: knopf }); await p.evaluate(() => __schritt(1 / 30, 2)); await p.mouse.up({ button: knopf }); };
+  if (!f.length) {
+    // SR1 Sprungpunkt
+    const sp = await p.evaluate(() => D.orte.map((o, i) => [i, o.n, o.k]).filter(o => o[1].startsWith('Test: Spielrunde')));
+    console.log('SR1 Sprungpunkte:', JSON.stringify(sp)); if (sp.length !== 1 || sp[0][2] !== 'Neu zum Testen') f.push('SR1 Sprungpunkt „Test: Spielrunde …“: ' + sp.length);
+    const start = sp.length ? sp[0][0] : await p.evaluate(() => D.orte.findIndex(o => o.n.startsWith('Test: Gesamt – Markt')));
+    await p.evaluate(i => { __sprung(i); __schritt(1 / 30, 30); }, start); await p.waitForTimeout(300);
+    // SR2 Waffe in die Hand über den Entwickler-Knopf
+    O.sr2 = await p.evaluate(() => { const k = [...document.querySelectorAll('#devknoepfe button, #uiFenster button')].find(x => x.textContent.startsWith('Entwickler: Pistole in die Hand')); if (!k) return 'Knopf fehlt'; k.click(); return window.__schuss().S.hand(); });
+    console.log('SR2 Hand:', O.sr2); if (O.sr2 !== 'pistole') f.push('SR2 Pistole nicht in der Hand: ' + O.sr2);
+    // SR3 Schuss mit der Maus auf einen Läufer 8 m vor der Figur (Blick und Kamera zeigen auf ihn)
+    await p.evaluate(() => { const sc = window.__schuss(); window.__sr = { sc, m: sc.ziel_hin(8), z0: sc.S.z.schuesse, N: window.__npc().n, P: window.__polizei().P, W: sc.W };
+      window.__sr.n0 = Object.assign({}, window.__sr.N.z, { je: Object.assign({}, window.__sr.N.z.je) }); window.__sr.l0 = window.__sr.m ? sc.K.stand(window.__sr.m) : null; window.__sr.l0 = window.__sr.l0 ? window.__sr.l0.leben : 100; __schritt(1 / 30, 1); });
+    await klick();
+    O.sr3 = await p.evaluate(() => { const X = window.__sr, St = X.m ? X.sc.K.stand(X.m) : null; return { ziel: !!X.m, schuesse: X.sc.S.z.schuesse - X.z0, leben: St ? St.leben : null, l0: X.l0 }; });
+    console.log('SR3 Maus links (Pistole):', JSON.stringify(O.sr3)); if (!O.sr3.ziel) f.push('SR3 kein Läufer vor der Figur');
+    else if (O.sr3.schuesse !== 1 || !(O.sr3.leben < O.sr3.l0)) f.push('SR3 Maus links schießt nicht auf den Läufer: ' + JSON.stringify(O.sr3));
+    // weitere Schüsse im Takt (Maus gehalten): Schießerei
+    for (let k = 0; k < 4; k++) { await p.evaluate(() => __schritt(1 / 30, 12)); await klick(); }
+    // SR3c Nachladen mit R
+    O.sr3c = await p.evaluate(() => { const S = window.__schuss().S, w = S.hand(), M = S.munition(w); return { mag: M.mag }; });
+    await p.keyboard.down('KeyR'); await p.evaluate(() => __schritt(1 / 30, 2)); await p.keyboard.up('KeyR');
+    O.sr3c.laedt = await p.evaluate(() => window.__schuss().S.lade_w || null); await p.evaluate(() => __schritt(1 / 30, 60));
+    O.sr3c.mag2 = await p.evaluate(() => { const S = window.__schuss().S; return S.munition(S.hand()).mag; });
+    console.log('SR3c Taste R:', JSON.stringify(O.sr3c)); if (!(O.sr3c.laedt || O.sr3c.mag2 > O.sr3c.mag)) f.push('SR3c R lädt nicht nach: ' + JSON.stringify(O.sr3c));
+    // SR3b Faust: Waffe weg, an einen Läufer herantreten, Maus links
+    O.sr3b = await p.evaluate(() => { const nk = window.__nahkampf(), sc = window.__schuss(); sc.S.waffe = null; sc.S.lade_ab && sc.S.lade_ab(); if (nk.K.waehle) nk.K.waehle('faust');
+      const m = nk.stelle_hin(); window.__sr.nk = { m, t0: nk.K.z.treffer || 0, ok: m ? nk.tritt_an(m) : false }; __schritt(1 / 30, 1); return { m: !!m, ok: window.__sr.nk.ok, hand: nk.K.hand() }; });
+    await klick();
+    Object.assign(O.sr3b, await p.evaluate(() => { const nk = window.__nahkampf(); return { treffer: (nk.K.z.treffer || 0) - window.__sr.nk.t0 }; }));
+    console.log('SR3b Maus links (Faust):', JSON.stringify(O.sr3b)); if (!(O.sr3b.treffer >= 1)) f.push('SR3b Maus links schlägt nicht: ' + JSON.stringify(O.sr3b));
+    // SR4–SR7: Welt laufen lassen, Zeit messen (echte Sekunden = Spielsekunden / Tempo der Uhr)
+    // Ablauf wie ein Spieler: Pistole wieder in die Hand, Welt in Schritten zu 1 echten Sekunde laufen lassen; ist eine Streife bei laufender Fahndung
+    // bis 40 m heran, schießt die Figur mit der Maus noch einmal (vor den Augen der Polizei) – „kämpfen“ (10c)
+    await p.evaluate(() => { const X = window.__sr, W = X.W, kr = window.__kampfreaktion(), Q = window.__polizei2() && window.__polizei2().Q; X.sc.S.waehle('pistole');
+      X.L = { T: W.uhr.tempo || 30, t0: W.uhr.t, R: {}, mind: Infinity, z0: { zugriffe: Q ? Q.z.zugriffe : 0, ps: kr.R.z.polizei_schuesse }, nach: 0 }; });
+    for (let sek = 0; sek < SOLL.handelt_s; sek++) {
+      const st = await p.evaluate(S => { const X = window.__sr, W = X.W, P = X.P, s = W.spieler, L = X.L, R = L.R, kr = window.__kampfreaktion(), Q = window.__polizei2() && window.__polizei2().Q;
+        __schritt(1 / 30, 30); const echt = (W.uhr.t - L.t0) / L.T; let nah = Infinity;
+        if (!R.fahndung && P.fahndung.stufe > 0) R.fahndung = Math.round(echt);
+        for (const u of P.einheiten) { const q = P.lage(u); if (!q) continue; const d = Math.hypot(q.x - s.x, q.y - s.y); L.mind = Math.min(L.mind, d); if (P.fahndung.stufe > 0) nah = Math.min(nah, d); if (!R.polizei && d <= S.polizei_m && P.fahndung.stufe > 0) R.polizei = Math.round(echt); }
+        if (!R.handelt && ((Q && Q.z.zugriffe > L.z0.zugriffe) || kr.R.z.polizei_schuesse > L.z0.ps)) R.handelt = Math.round(echt);
+        return { nah, handelt: !!R.handelt, ende: !P.fahndung.stufe && !!R.fahndung }; }, SOLL);
+      if (st.handelt) break;
+      if (st.nah <= 40 && sek % 3 === 0) { await klick(); await p.evaluate(() => { window.__sr.L.nach++; }); }
+    }
+    const lauf = await p.evaluate(() => { const X = window.__sr, P = X.P, N = X.N, L = X.L, R = L.R, kr = window.__kampfreaktion(), Q = window.__polizei2() && window.__polizei2().Q;
+      R.stufe = P.fahndung.stufe; R.punkte = P.fahndung.punkte; R.mind = Math.round(L.mind); R.nachgelegt = L.nach; R.reaktionen = N.z.reaktionen - X.n0.reaktionen; R.fliehen = (N.z.je.fliehen || 0) - (X.n0.je.fliehen || 0);
+      R.pz = Object.assign({}, P.z); R.melden = N.z.melden - (X.n0.melden || 0); R.zeugen = N.z.zeugen - (X.n0.zeugen || 0);
+      R.zugriffe = Q ? Q.z.zugriffe - L.z0.zugriffe : null; R.polizei_schuesse = kr.R.z.polizei_schuesse - L.z0.ps; R.tempo = L.T; return R; });
+    console.log('SR4–SR7 Lauf:', JSON.stringify(lauf));
+    if (!(lauf.reaktionen > 0 && lauf.fliehen > 0)) f.push('SR4 Leute reagieren nicht: ' + JSON.stringify([lauf.reaktionen, lauf.fliehen]));
+    if (!lauf.fahndung || lauf.fahndung > SOLL.fahndung_s) f.push('SR5 Fahndung nicht in ' + SOLL.fahndung_s + ' s: ' + lauf.fahndung);
+    if (!lauf.polizei || lauf.polizei > SOLL.polizei_s) f.push('SR6 Polizei nicht in ' + SOLL.polizei_m + ' m binnen ' + SOLL.polizei_s + ' s (nächste ' + lauf.mind + ' m)');
+    if (!lauf.handelt) f.push('SR7 Polizei handelt nicht (Zugriff oder Schuss) binnen ' + SOLL.handelt_s + ' s');
+    // SR8 Abschütteln: Figur 500 m weg, auf einen Gehweg ohne Polizei in Sicht, warten
+    const ab = await p.evaluate(S => { const X = window.__sr, W = X.W, P = X.P, T = W.uhr.tempo || 30, sp = window.__sp, s0 = { x: sp.x, z: sp.z }; const F = window.__schuss().F;
+      let g = null; for (const q of F.gehwege) { const d = Math.hypot(q.x - s0.x, q.y - s0.z); if (d > 500 && d < 700 && P.einheiten.every(u => { const l = P.lage(u); return Math.hypot(l.x - q.x, l.y - q.y) > 200; })) { g = q; break; } }
+      if (!g) return { fehlt: 'kein Ort' }; sp.x = g.x; sp.z = g.y; W.spieler.x = g.x; W.spieler.y = g.y; const t0 = W.uhr.t, st0 = P.fahndung.stufe;
+      for (let i = 0; i < S.ab_s * 30 && P.fahndung.stufe > 0; i++) __schritt(1 / 30, 1); return { stufe0: st0, stufe: P.fahndung.stufe, echt_s: Math.round((W.uhr.t - t0) / T) }; }, SOLL);
+    console.log('SR8 Abschütteln:', JSON.stringify(ab)); if (ab.fehlt || !(ab.stufe0 > 0) || ab.stufe !== 0) f.push('SR8 nicht abgeschüttelt: ' + JSON.stringify(ab));
+  }
+  console.log(f.length ? 'SPIELRUNDE-WELT: FEHLER ' + JSON.stringify(f) : 'SPIELRUNDE-WELT: ALLES GRÜN');
+  await b.close(); process.exit(f.length ? 1 : 0);
+})();

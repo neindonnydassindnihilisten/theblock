@@ -42891,6 +42891,36 @@
      "status": "offen"
     }
    ]
+  },
+  {
+   "id": "2026-12-10-0350-schleife",
+   "zeit": "2026-12-10 03:50",
+   "eingetragen": "2026-12-10 03:5x",
+   "wortlaut": "Geplanter Lauf Strang H (strang-lauf.md 6b, Vorrang 10c/10d): Mittagsfassung 10.12., 12:00 – grobe Spielschleife Waffe nehmen → auf Leute/Polizei schießen oder schlagen → Leute reagieren → Fahndung steigt → Polizei kommt zu Fuß und im Wagen, verfolgt, kämpft → fliehen und abschütteln. Auftrag des Projektinhabers 10.12., 03:33/03:35: „Mit GTA ähnlich spielbar, meinte ich, dass grobe Systeme schon funktionieren, sodass man etwas Spaß haben kann, wie mit Waffen oder Leuten interagieren, vor der Polizei fliehen bzw kämpfen.“",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "kampfreaktion",
+   "deutung": "Erst messen: ein Welttest spielt die Schleife in der Hauptfassung durch (Schuss → Fahndung > 0 → Polizei in der Nähe → Abschütteln). Fehlende Glieder in der Hauptfassung schließen, mit Sprungpunkt und Anleitung für die Mittagsfassung. Keine Namen/Sprüche, keine neuen Bilder.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Welttest der Schleife zuerst geschrieben, Ausgangswert auf der Hauptfassung (c1c4eda025b5 bzw. frischer Bau) gemessen",
+     "status": "offen"
+    },
+    {
+     "nr": 2,
+     "text": "Fehlende Glieder geschlossen; Welttest grün; Gegenprobe (abgeschaltetes Glied) rot",
+     "status": "offen"
+    },
+    {
+     "nr": 3,
+     "text": "Sprungpunkt „Test: Spielrunde …“ in Neu zum Testen; bis 10:15 fertig auf dem Zweig",
+     "status": "offen"
+    }
+   ]
   }
  ]
 }
