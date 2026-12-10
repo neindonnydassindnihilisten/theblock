@@ -63,6 +63,15 @@
     nein(grund) { this.z.abgelehnt++; return { ok: false, grund }; }
     frei_fuer_handlung() { if (this.gewahrsam) return 'gewahrsam'; if (this.drin) return 'drin'; return null; }
     // ---------- Loswerden ----------
+    // MH-H H2b3 Anfang (Lauf H 18, Auftrag 2026-12-10-0050-h2b3, Wahl WH90): Kleidungsstück aus dem Laden (laden_theke.js) – bezahlt hat die Wirtschaft (Preis des Zettels),
+    // die neue Kleidung kommt von hier wie bei kaufe_kleidung(): erst ware_darf (vor dem Bezahlen), dann ware_wirkt.
+    ware_darf() { const g = this.frei_fuer_handlung(); if (g) return g; if (this.auto()) return 'im_auto'; return null; }
+    ware_wirkt(daten = {}) {
+      const beob = this.erkannt(); this.kleidung = 'k' + (++this.n_kl); this.eigene = this.kleidung; this.z.kleidung++;
+      if (beob && this.P.fahndung.stufe) this.ergaenze(this.merkmale());
+      this.melde('kleidung_neu', { laden: daten.laden, gesehen: !!beob }); return { kleidung: this.kleidung };
+    }
+    // MH-H H2b3 Ende
     kaufe_kleidung() {
       const g = this.frei_fuer_handlung(); if (g) return this.nein(g); if (this.auto()) return this.nein('im_auto');
       const L = this.naechster(this.D.klamotten, this.R.laden_m); if (!L) return this.nein('kein_offener_laden');

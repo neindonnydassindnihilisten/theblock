@@ -42322,6 +42322,37 @@
      "status": "offen"
     }
    ]
+  },
+  {
+   "id": "2026-12-10-0050-h2b3",
+   "zeit": "2026-12-10 00:50",
+   "eingetragen": "2026-12-10 00:5x",
+   "wortlaut": "Geplanter Lauf Strang H (strang-lauf.md 6b): Kurzstand H „Nächstes Paket“ – H2b3 weitere Kerne als Besitzer ihrer Waren (Essen und Arznei über leben.js, Kleidung über polizei2.js); Frage 14 ohne Antwort, darum nach Vorschlag (Vorgabe 4b), Prüfung zuerst.",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "haeuser-innen",
+   "deutung": "Fortsetzung von 2026-12-09-2250-h2b (Teil H2b3, Bauzettel bauzettel-laden-theke-mh.md). Kauf im Laden zahlt weiter über die Wirtschaft (Preis des Zettels, Lager), die Wirkung hält der Kern der Ware (leben.js: satt und heilen wie iss/kaufe_verband; polizei2.js: neue Kleidung wie kaufe_kleidung). Bier, Zeitung usw. bleiben bezahlt und verbraucht. Keine neuen Waren (Design, Frage 14). Nur Node-Kern und Prüfung; Welt bleibt hinter MH_H2 (Frage 13).",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Prüfung zuerst test/k3-laden-wirkung.cjs mit Ausgangswert rot und Gegenproben rot",
+     "status": "offen"
+    },
+    {
+     "nr": 2,
+     "text": "Kerne: laden_theke.js mit Wirkungstabelle, leben.js und polizei2.js je ein markierter Abschnitt MH-H H2b3; Prüfung grün; vorhandene Prüfungen (k3-laden-theke, k3-leben, k3-polizei2) grün",
+     "status": "offen"
+    },
+    {
+     "nr": 3,
+     "text": "H2b als Ganzes in der Hauptfassung",
+     "status": "teilweise",
+     "fehlt": "Hauptfassung erst mit Antwort auf Frage 13 (MH_H2)"
+    }
+   ]
   }
  ]
 }

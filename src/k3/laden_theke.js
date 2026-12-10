@@ -17,8 +17,12 @@
     auge_m: 1.6,             // WH76: Augenhöhe der Figur
     zeig_grad: 12, zeig_m: 8, // WH76
     reicht_s: 1.0,           // WH79
-    nicht_an_der_wand: ['Kleidungsstück']   // WH80: Besitzer polizei2.js, noch nicht angeschlossen (H2b3)
+    nicht_an_der_wand: [],   // WH80 bis H2b3: Kleidungsstück hing nicht an der Wand; seit H2b3 (WH92) hält polizei2.js die Ware
+    // H2b3 (WH88–WH90): Waren, deren Wirkung ein anderer Kern hält; alle übrigen sind „bezahlt und verbraucht“ (WH93). Zigaretten: sucht.js (H2b1).
+    wirkung: Object.assign({ 'Arznei': 'verband', 'Kleidungsstück': 'kleidung' },
+      Object.fromEntries(['Döner oder Mahlzeit', 'Currywurst', 'Pommes', 'Mittagessen', 'Bockwurst', 'Brötchen', 'Stück Kuchen'].map(n => [n, 'essen'])))
   };
+  const ZETTEL = { essen: 'satt', verband: 'heilt', kleidung: 'kleidung' };
   const TAG_S = 86400;
   const r3 = v => Math.round(v * 1000) / 1000;
   const winkel = (dx, dy) => Math.atan2(dx, dy);
@@ -76,6 +80,7 @@
   class Theke {
     constructor(o = {}) {
       this.b = o.betriebe || null;   // eigene oder geschlossene Betriebe (betriebe.js S: eigen, stand) wie sucht.js (Befund 10)
+      this.le = o.leben || null; this.q2 = o.polizei2 || null;   // H2b3: Besitzer der Wirkung (fehlt einer, ist seine Ware nur bezahlt)
       this.gen = o.gen; this.w = o.wirtschaft; this.g = o.geld; this.su = o.sucht || null; this.welt = o.welt || null; this.mut = o.mut || ''; this.R = R;
       this.cache = new Map(); this.z = { nr: null, id: null, gezeigt: null, reicht_s: 0 }; this.zahl = { gezeigt: 0, gekauft: 0, nein: 0 };
     }
@@ -112,11 +117,18 @@
     zeige_weg() { this.z.gezeigt = null; }
     _haken() { const E = this.einrichtung(); return E && this.z.gezeigt ? E.haken.find(h => h.n === this.z.gezeigt) || null : null; }
     _besitzer(n) { return this.su && this.su.R && n === this.su.R.ware && this.mut !== 'ohnesucht' ? 'sucht' : 'wirtschaft'; }
+    // H2b3: welche Wirkung hält welcher Kern? { art, kern } oder null (bezahlt und verbraucht); nur, wenn der Kern übergeben ist
+    _wirkung(n) {
+      let art = R.wirkung[n] || null; if (this.mut === 'verbandessen' && art === 'verband') art = 'essen'; if (this.mut === 'allesessen' && !art && n !== (this.su && this.su.R && this.su.R.ware)) art = 'essen';
+      if (art === 'essen' || art === 'verband') return this.le && this.le.ware_darf ? { art, kern: this.le } : null;
+      if (art === 'kleidung') return this.q2 && this.q2.ware_darf ? { art, kern: this.q2 } : null;
+      return null;
+    }
     zettel() {
       const h = this._haken(), L = this._L(); if (!h || !L) return null; const i = L.ware.findIndex(x => x.n === h.n); if (i < 0) return null; const x = L.ware[i];
       const f = this.w.faktor ? this.w.faktor(L, i) : 1;
       return { ware: { n: h.n, i }, bild: 'ware:' + L.art + ':' + i, text: h.n,
-        werte: { preis_pf: this.w.preis(L, i), grund_pf: x.grund_pf, lager: x.bestand <= 0 ? 'leer' : f > 1 ? 'knapp' : 'da', besitzer: this._besitzer(h.n), wirkung: this._besitzer(h.n) === 'sucht' ? 'kippen' : null } };   // wirkung null: bezahlt, kein Kern hält die Ware (Lücke H2b3)
+        werte: { preis_pf: this.w.preis(L, i), grund_pf: x.grund_pf, lager: x.bestand <= 0 ? 'leer' : f > 1 ? 'knapp' : 'da', besitzer: this._besitzer(h.n), wirkung: this._besitzer(h.n) === 'sucht' ? 'kippen' : (this._wirkung(h.n) ? ZETTEL[this._wirkung(h.n).art] : null) } };   // wirkung null: bezahlt und verbraucht (WH93)
     }
     kaufe() {
       const E = this.einrichtung(), s = this._sp(), L = this._L(), h = this._haken(); if (!E || !L) return this._nein('kein_store');
@@ -125,9 +137,16 @@
       if (this.mut !== 'kaufzu' && !this._offen(L)) return this._nein('zu');
       if (this._eigen(L)) return this._nein('eigener_laden');
       const einmal = () => this._besitzer(h.n) === 'sucht' ? this.su.kaufe(L.id) : this.w.spieler_kauft(L, h.n);
+      // H2b3 (WH91): erst fragt der Kern der Wirkung, ob die Ware wirken darf (satt, gesund, im Auto, Gewahrsam …), dann zahlt die Wirtschaft, dann wirkt die Ware – bei Nein bewegt sich nichts
+      const Wk = this._besitzer(h.n) === 'sucht' ? null : this._wirkung(h.n);
+      const darf = () => { const d = Wk.art === 'kleidung' ? Wk.kern.ware_darf() : Wk.kern.ware_darf(Wk.art); return this.mut === 'ohnesperre' && /im_auto|krankenhaus/.test(d || '') ? null : d; };
+      if (Wk && this.mut !== 'vorbezahlt') { const d = darf(); if (d) return this._nein(d); }
       const r = einmal(); if (this.mut === 'kaufdoppelt' && r && r.ok) einmal();
       if (!r || !r.ok) return this._nein((r && r.grund) || 'nein');
-      this.zahl.gekauft++; this.z.reicht_s = R.reicht_s; return { ok: true, pf: r.pf, ware: h.n, besitzer: this._besitzer(h.n) };
+      if (Wk && this.mut === 'vorbezahlt') { const d = darf(); if (d) return this._nein(d); }
+      let wirkt = null;
+      if (Wk && this.mut !== 'wirkungweg' && !(this.mut === 'kleidungweg' && Wk.art === 'kleidung')) wirkt = Wk.art === 'kleidung' ? Wk.kern.ware_wirkt({ laden: L.id, kosten: r.pf }) : Wk.kern.ware_wirkt(Wk.art, { laden: L.id, kosten: r.pf });
+      this.zahl.gekauft++; this.z.reicht_s = R.reicht_s; return { ok: true, pf: r.pf, ware: h.n, besitzer: this._besitzer(h.n), wirkung: Wk ? Wk.art : null, wirkt };
     }
     verkaeufer() {
       const E = this.einrichtung(), L = this._L(); if (!E || !L || !this._offen(L)) return { da: false };

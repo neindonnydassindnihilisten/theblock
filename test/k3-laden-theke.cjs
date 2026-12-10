@@ -21,7 +21,7 @@ const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? proces
 const ROOT = path.join(__dirname, '..'), lies = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const KERN = path.resolve(arg('--kern', path.join(ROOT, 'src/k3/laden_theke.js'))), MUT = arg('--mut', '');
 // feste Tabellen (Herkunft: Bauzettel WH78, WH80)
-const NICHT_AN_DER_WAND = ['Kleidungsstück'];            // Besitzer polizei2.js, noch nicht angeschlossen (H2b3)
+const NICHT_AN_DER_WAND = [];                            // bis H2b3: ['Kleidungsstück']; seit H2b3 (WH92) hält polizei2.js die Ware, sie hängt an der Wand
 const SUCHT_WARE = 'Schachtel Zigaretten';               // Besitzer sucht.js
 const H_MIN = 1.0, H_MAX = 2.0, ABST = 0.35, AUGE = 1.6, WINKEL_DANEBEN = 30 * Math.PI / 180, TAG = 1440;
 
