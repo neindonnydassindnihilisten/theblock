@@ -14,7 +14,7 @@
   const W = () => { const k = teil('k3'); return k && k.W; };
   // Ort und Blick des Spielers an die Kerne geben (wie die Proben: der Motor gleicht sonst erst im nächsten Bild ab)
   const gleiche_ab = w => { w.spieler.x = sp.x; w.spieler.y = sp.z; w.spieler.blick = (kam.modus === 0 ? sp.blick : kam.gier) - Math.PI / 2; };
-  const z = { schuesse: 0, schlaege: 0, treffer: 0, nachladen: 0, abgelehnt: 0 }; let gehalten = false, blitzBis = 0, markeBis = 0, letzte = '';
+  const z = { schuesse: 0, schlaege: 0, treffer: 0, nachladen: 0, abgelehnt: 0, fangen: 0 }; let gehalten = false, blitzBis = 0, markeBis = 0, letzte = '';
   function schusswaffe() { const sc = teil('schuss'); return sc && sc.S && sc.S.hand() ? sc : null; }
   function angriff(dauer) {
     const w = W(); if (!w || !frei()) return null; gleiche_ab(w);
@@ -25,13 +25,16 @@
     const nk = teil('nahkampf'); if (!nk || !nk.K) return null; const r = nk.K.schlag(); if (!r.ok) { z.abgelehnt++; letzte = r.grund; return r; }
     z.schlaege++; klang(r.treffer ? 'schlag' : 'luft'); if (r.treffer) { z.treffer++; markeBis = performance.now() + 160; } return r;
   }
-  addEventListener('mousedown', e => { if (e.button !== 0 || e.target !== cv || !frei()) return; tonAn(); gehalten = true; angriff(false); });
+  // Lauf 22 (zweite Durchsicht): in Schulter- und Brust-Sicht fängt der erste Klick die Maus (Motor: requestPointerLock) und das Ziehen dreht die Kamera –
+  // geschossen wird dort erst bei gefangener Maus, sonst würde jeder Klick zum Umsehen schießen. Von oben (keine gefangene Maus) schießt jeder Klick.
+  const maus_frei = () => kam.modus === 0 || document.pointerLockElement === cv;
+  addEventListener('mousedown', e => { if (e.button !== 0 || e.target !== cv || !frei()) return; tonAn(); if (!maus_frei()) { z.fangen++; return; } gehalten = true; angriff(false); });
   addEventListener('mouseup', e => { if (e.button === 0) gehalten = false; });
   addEventListener('blur', () => { gehalten = false; });
   addEventListener('keydown', e => { if (e.code !== 'KeyR' || e.repeat || !frei()) return; const sc = schusswaffe(); if (!sc) return; const r = sc.S.lade(); if (r.ok) { z.nachladen++; klang('laden'); } });
   // gehaltene Maus: Schusswaffe feuert im Takt der Waffe weiter (der Kern lehnt vor dem Takt ab)
   const schrittAlt = schritt;
-  schritt = function (dt) { schrittAlt(dt); if (gehalten) { if (frei() && schusswaffe()) angriff(true); else if (!frei()) gehalten = false; } };
+  schritt = function (dt) { schrittAlt(dt); if (gehalten) { if (frei() && maus_frei() && schusswaffe()) angriff(true); else if (!frei() || !maus_frei()) gehalten = false; } };
   // ---------- Zeichnen: Fadenkreuz, Mündungsblitz, Treffermarke (eigene Fläche) ----------
   const LW = document.createElement('canvas'); LW.id = 'kampfWeltLeinwand'; LW.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:5'; document.body.appendChild(LW);
   const C = LW.getContext('2d');

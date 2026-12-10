@@ -1,0 +1,23 @@
+Datei: /tmp/w22/probe-h.html 42.37 MB 
+SR1 Sprungpunkte: [[36,"Test: Spielrunde – Waffe, Leute, Polizei","Neu zum Testen"]]
+SR2 Hand: pistole
+SR3 Maus links (Pistole): {"ziel":true,"schuesse":1,"leben":75,"l0":100}
+SR3c Taste R: {"mag":7,"laedt":"pistole","mag2":12}
+SR3b Maus links (Faust): {"m":true,"ok":true,"hand":"faust","treffer":1}
+SR3b weg vom Gegner: 15
+SR4–SR7 Lauf: {"fahndung":37,"polizei":98,"handelt":103,"stufe":2,"punkte":6,"mind":6,"nachgelegt":1,"reaktionen":44,"fliehen":13,"pz":{"melder":7,"gemeldet":2,"abgebrochen":0,"aufgegeben":1,"fern":0,"laden":0,"gesehen_tat":1,"sichtungen":2,"fahndungen":1,"enden":0,"gemeldet_melder":1},"melden":8,"zeugen":26,"zugriffe":1,"polizei_schuesse":0,"tempo":30}
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: TypeError: Cannot read properties of null (reading 'x')
+    at eval (eval at evaluate (:311:30), <anonymous>:2:188)
+    at Array.every (<anonymous>)
+    at eval (eval at evaluate (:311:30), <anonymous>:2:134)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/user/theblock/test/k3-spielrunde-welt.cjs:85:24 {
+  log: []
+}
+
+Node.js v22.23.5

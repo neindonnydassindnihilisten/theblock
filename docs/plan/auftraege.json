@@ -42921,6 +42921,36 @@
      "status": "offen"
     }
    ]
+  },
+  {
+   "id": "2026-12-10-0450-schleife2",
+   "zeit": "2026-12-10 04:50",
+   "eingetragen": "2026-12-10 04:5x",
+   "wortlaut": "Geplanter Lauf Strang H 22: Fortsetzung von 2026-12-10-0350-schleife (Lauf H 21 ohne Herzschlag seit 04:02, Sperre nach strang-lauf.md Punkt 3 übernommen) – grobe Spielschleife für die Mittagsfassung 10.12., 12:00 (strang-lauf.md 10c/10d). Auftrag des Projektinhabers 10.12., 03:35: „Mit GTA ähnlich spielbar, meinte ich, dass grobe Systeme schon funktionieren, sodass man etwas Spaß haben kann, wie mit Waffen oder Leuten interagieren, vor der Polizei fliehen bzw kämpfen.“",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "kampfreaktion",
+   "deutung": "Welttest k3-spielrunde-welt.cjs (Lauf 21) auf einem Bau mit MH_HS=1 laufen lassen, fehlende Glieder schließen, Bauzettel nachholen, Gegenprobe, Sprungpunkt; bis 10:15 auf dem Zweig.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Bauzettel docs/plan/bauzettel-spielrunde-mh.md mit Quellen und Annahmen (in Lauf 21 genannt, nicht geschrieben)",
+     "status": "offen"
+    },
+    {
+     "nr": 2,
+     "text": "Welttest SR1–SR8 auf dem Bau mit MH_HS=1 gemessen; fehlende Glieder geschlossen; Gegenprobe rot",
+     "status": "offen"
+    },
+    {
+     "nr": 3,
+     "text": "Sprungpunkt „Test: Spielrunde …“ in Neu zum Testen; Kurzstand, Abnahme",
+     "status": "offen"
+    }
+   ]
   }
  ]
 }
