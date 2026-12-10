@@ -42878,19 +42878,196 @@
     {
      "nr": 1,
      "text": "Prüfung zuerst (Node, echte Welt): an mehreren Stellen (Laden, Person, Automat, Tür/Wohnung, leere Straße, im Auto) erscheinen nur Handlungen, die der Kern beim Ausführen annimmt; Ausgangswert vor dem Bau rot",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/m1b/machbar-ausgangswert.txt",
+       "enthaelt": [
+        "ERGEBNIS: 3 von 5"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/m1b/machbar-lauf.txt",
+       "enthaelt": [
+        "ERGEBNIS: 5 von 5 Prüfungen grün – ALLES GRÜN"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/m1b/machbar-welt-ausgangswert.txt",
+       "enthaelt": [
+        "MW1 ROT"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
      "text": "Gegenproben: eine nicht erfüllte Bedingung im Angebot (Kern absichtlich verfälscht) macht die Prüfung rot",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/m1b/machbar-gegenprobe-streng.txt",
+       "enthaelt": [
+        "GEGENPROBE streng",
+        "ERGEBNIS: "
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/m1b/machbar-gegenprobe-waffe.txt",
+       "enthaelt": [
+        "GEGENPROBE waffe",
+        "ERGEBNIS: "
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/m1b/machbar-gegenprobe-aus.txt",
+       "enthaelt": [
+        "GEGENPROBE aus",
+        "ERGEBNIS: "
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/m1b/machbar-gegenprobe-musik.txt",
+       "enthaelt": [
+        "GEGENPROBE musik",
+        "ERGEBNIS: "
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/m1b/machbar-gegenprobe-kuendigen.txt",
+       "enthaelt": [
+        "GEGENPROBE kuendigen",
+        "ERGEBNIS: "
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/m1b/machbar-gegenprobe-bus.txt",
+       "enthaelt": [
+        "GEGENPROBE bus",
+        "ERGEBNIS: "
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/m1b/machbar-gegenprobe-geld.txt",
+       "enthaelt": [
+        "GEGENPROBE geld",
+        "ERGEBNIS: "
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/m1b/machbar-welt-gegenprobe.txt",
+       "enthaelt": [
+        "Gegenprobe (MW1 muss rot sein): ok, rot"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/m1b/aktionen-welt-gegenproben-m1b.txt",
+       "enthaelt": [
+        "GEGENPROBE hinweis: AW3 rot – wie erwartet",
+        "GEGENPROBE menue: AW5 rot – wie erwartet"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
      "text": "Hauptfassung neu, Ladetest ok, Welttest Menü L nur Machbares, Sprungpunkt in Neu zum Testen",
-     "status": "offen"
+     "status": "erfüllt",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/m1b/ladetest.txt",
+       "enthaelt": [
+        "LADETEST: ok",
+        "1aa733d0367d"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/m1b/machbar-welt.txt",
+       "enthaelt": [
+        "ALLES GRÜN"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/karte3/welt3.py",
+       "enthaelt": [
+        "Test: Aktion – nur Machbares"
+       ]
+      }
+     ]
+    },
+    {
+     "nr": 4,
+     "text": "Alte Leser der Angebotsliste umgestellt (LM26/LM50): test/k3-aktionen-welt.cjs misst nur Machbares; was dort rot bleibt, ist auf der F2-Fassung schon rot (Basislauf)",
+     "status": "teilweise",
+     "fehlt": "AW2/AW7 Geldautomat-Sprungpunkte 4,9 m neben dem Automaten (seit H1d) und AW4 Meldung leer – beide schon auf F2 rot, nicht von M1b; Behebung braucht Okay (Kurzstand M, Befunde 1 und 2). Gegenproben ort/variante dieses Tests nicht aussagekräftig, solange AW2/AW7 vorher rot sind – nicht gelaufen.",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/m1b/aktionen-welt-m1b.txt",
+       "enthaelt": [
+        "ERGEBNIS: 5 von 8"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/m1b/aktionen-welt-alt-auf-f2.txt",
+       "enthaelt": [
+        "ERGEBNIS: 4 von 8"
+       ]
+      }
+     ]
     }
-   ]
+   ],
+   "pruefer_vorab": "Zweiter Prüfer M1b (Unteragent, 10.12., 02:5x): 8 Befunde – (1) eigener/geschlossener Betrieb als kaufbar gemeldet, (2) Ablage/Beute anders als inventar.js, (3) Ware nehmen im Gewahrsam, (4) Auswahl am nächsten statt am gewählten Ort, (5) Abholen bei 0 DM strenger als der Kern, (6) zu wenige Zustände, (7) Welttest MW2 nur an einer Stelle, (8) Flohmarkt/Fund über Zwischenspeicher-Helfer. Behoben 1–4, 8; 5 als Wahl W-M1b-2; 6 mit 12 Zusatz-Zuständen und Menü-gleichen Beträgen; 7: MW2 über alle weggelassenen Handlungen, Geldautomat-Sprungpunkt außer Reichweite als Befund.",
+   "vorab": {
+    "f1": "Gemessen vor dem Bau: Kerne src/k3/*.js (Rückgabegründe je Handlung aus 46 Zuständen der echten Welt, guards.txt), Menü am Kiosk 59 Einträge auf c1c4eda025b5, Sprungpunkte aus D.orte der Hauptfassung.",
+    "f2": "Annahmen im Bauzettel Abschnitt 10 (Kernfelder statt Nachbau, kein Zwischenspeicher, Ausgänge nach dem Ausführen, Ziel des Menüs) – je an den Kernen geprüft (machbar-lauf: MB1/MB2 an 46 Zuständen).",
+    "f3": "Drei-Flicken-Grenze nicht berührt: neuer Filter in eigener Datei machbar.js, Haken in aktionen.js und Schicht markiert MH-M M1b-10; autoklau.js nur Wagensuche herausgelöst (gleichwertig).",
+    "f4": "test/k3-machbar.cjs und k3-machbar-welt.cjs vor dem Filter geschrieben, Ausgangswert rot (3/5 bzw. MW1 rot), Gegenproben streng, waffe, aus, musik, kuendigen, bus, geld.",
+    "f5": "Der Projektinhaber sieht es in AKTUELL_2026-12-10 (1aa733d0367d) am Sprungpunkt „Test: Aktion – nur Machbares“; Vergleich mit ?aktionenGegenprobe=machbar.",
+    "f6": "Kleinster Schritt: machbar.js + zwei Haken + Schicht-Filter + Sprungpunkt; nicht angefasst: Karte, Generator, Motor-Datei, fahren.js, alt/, fremde Sprungpunkte (Befund Geldautomat nur gemeldet)."
+   },
+   "gelesen": {
+    "docs/plan/mechaniken-plan.md": {
+     "zitat": "nicht machbare werden nicht angezeigt; kurze, klare Anzeige",
+     "regel": "Filter in Hinweis und Menü L; Handlung ohne machbare Auswahl fehlt ganz (W-M1b-3)."
+    },
+    "docs/plan/geplant-nicht-im-plan.md": {
+     "zitat": "Statistik und Fortschritt (Ruf, Besitz, Sammelsachen, Taten) als Seite im Pausenmenü, für Langzeitmotivation",
+     "regel": "Nichts aus der Liste „geplant, nicht im Plan“ in M1b gezogen; Pausenmenü und Fortschritt unberührt."
+    },
+    "docs/plan/gamedesign-1125.md": {
+     "zitat": "Kontostand nur auf Knopf am Automaten; Taste P öffnet das Portemonnaie",
+     "regel": "Machbar liest Bargeld und Konto am Topf des Kerns (geld.js), keine zweite Rechnung."
+    },
+    "docs/plan/ausbau-1127.md": {
+     "zitat": "Braucht ein Paket dort eine Änderung, dann so klein wie möglich, markiert wie in 4, mit neu gelaufenen Prüfungen des Kerns.",
+     "regel": "autoklau.js nur Wagensuche als reine Funktion herausgelöst, markiert MH-M M1b, Prüfungen neu gelaufen."
+    },
+    "docs/plan/strang-lauf.md": {
+     "zitat": "Prüfung ZUERST mit Ausgangswert und Gegenproben (ein absichtlich falscher Kern muss rot werden)",
+     "regel": "k3-machbar vor dem Filter, Ausgangswert 3/5 rot, sieben Gegenproben rot."
+    },
+    "docs/plan/pruefer-vorlage.md": {
+     "zitat": "Jeder Befund unter 1–3 ist ein **Fehler**, kein Hinweis. Antworte auf Deutsch, knapp, mit nummerierten Befunden.",
+     "regel": "Zweiter Prüfer als Unteragent; 8 Befunde, Behandlung in pruefer_vorab und Kurzstand."
+    }
+   }
   },
   {
    "id": "2026-12-10-0350-schleife",

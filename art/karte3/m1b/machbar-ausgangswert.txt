@@ -1,0 +1,1156 @@
+=== Prüfung nur Machbares (test/k3-machbar.cjs) 2026-12-10T04:02:37.175Z – AUSGANGSWERT (machbar aus)
+Daten: dist/der-block-spiel-raster-stadt.html · Lagen 46 · angeboten gemessen 1097 · weggelassen gemessen 3 · davon Ausgang 24 · Ausgänge: kein_taxi, lehnt_ab, schon_gefragt, kein_kunde, takt, veraergert
+  ✗ MB1 angeboten ⇒ Kern nimmt an – 805: strasse/arm taxi_winken: angeboten, Kern sagt „kein_platz“ | strasse/arm schicht_beenden: angeboten, Kern sagt „keine_schicht“ | strasse/arm kuendigen: angeboten, Kern sagt „keine_stelle“ | strasse/arm kurier_aufgeben: angeboten, Kern sagt „keine_runde“ | strasse/arm musik_spielen: angeboten, Kern sagt „keine_gitarre“ | strasse/arm musik_aufhoeren: angeboten, Kern sagt „spielt_nicht“ | strasse/arm tagelohn_aufgeben: angeboten, Kern sagt „kein_tagelohn“ | strasse/arm auftrag_aufgeben: angeboten, Kern sagt „kein_auftrag“ | strasse/arm floh_stand_zu: angeboten, Kern sagt „nicht_auf“ | strasse/arm auto_klauen: angeboten, Kern sagt „nichts“ | strasse/arm ware_nehmen: angeboten, Kern sagt „keine_ware“ | strasse/arm schiessen: angeboten, Kern sagt „keine_schusswaffe“
+  ✓ MB2 weggelassen ⇒ Kern lehnt ab
+  ✗ MB3 leere Straße nur Machbares – 5: strasse/arm: 19 Angebote, der Kern nimmt 2 an | strasse/voll: 19 Angebote, der Kern nimmt 5 an | strasse/arm/gewahrsam: 20 Angebote, der Kern nimmt 0 an | strasse/voll/gewahrsam: 20 Angebote, der Kern nimmt 2 an | strasse/voll/nachts: 19 Angebote, der Kern nimmt 5 an
+  ✓ MB4 Lage nachgebaut
+  ✓ MB5 Lagen vollständig
+ERGEBNIS: 3 von 5 Prüfungen grün
+
+--- je Lage ---
+strasse/arm: angeboten 19, weggelassen 0
+  ✗ taxi_winken angeboten, Kern: kein_platz
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  ✗ musik_spielen angeboten, Kern: keine_gitarre
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  ✗ ware_nehmen angeboten, Kern: keine_ware
+  + schlagen ok
+  ✗ schiessen angeboten, Kern: keine_schusswaffe
+  ✗ nachladen angeboten, Kern: keine_schusswaffe
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  ✗ waffe_waehlen angeboten, Kern: nicht_im_besitz
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+strasse/voll: angeboten 19, weggelassen 0
+  ✗ taxi_winken angeboten, Kern: kein_platz
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  + musik_spielen ok
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  + ware_nehmen ok
+  ✗ schlagen angeboten, Kern: schusswaffe
+  + schiessen ok
+  ✗ nachladen angeboten, Kern: voll
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  + waffe_waehlen ok
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+laden/arm: angeboten 24, weggelassen 0
+  ✗ taxi_winken angeboten, Kern: kein_platz
+  + ueberfall ok
+  + schutzgeld_fordern ok
+  ✗ betrieb_kaufen angeboten, Kern: kein_geld
+  + stelle_annehmen ok
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  ✗ musik_spielen angeboten, Kern: keine_gitarre
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn angeboten, Kern: zu_spaet
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  ✗ ware_nehmen angeboten, Kern: keine_ware
+  + schlagen ok
+  ✗ schiessen angeboten, Kern: keine_schusswaffe
+  ✗ nachladen angeboten, Kern: keine_schusswaffe
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  ✗ waffe_waehlen angeboten, Kern: nicht_im_besitz
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+laden/voll: angeboten 24, weggelassen 0
+  ✗ taxi_winken angeboten, Kern: kein_platz
+  + ueberfall ok
+  + schutzgeld_fordern ok
+  ✗ betrieb_kaufen angeboten, Kern: kein_geld
+  + stelle_annehmen ok
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  + musik_spielen ok
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn angeboten, Kern: zu_spaet
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  + ware_nehmen ok
+  ✗ schlagen angeboten, Kern: schusswaffe
+  + schiessen ok
+  ✗ nachladen angeboten, Kern: voll
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  + waffe_waehlen ok
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+kiosk/arm: angeboten 26, weggelassen 0
+  + taxi_winken Ausgang kein_taxi
+  + ueberfall ok
+  + schutzgeld_fordern ok
+  ✗ betrieb_kaufen angeboten, Kern: kein_geld
+  + stelle_annehmen ok
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  + kurier_annehmen ok
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  ✗ pfand_abgeben angeboten, Kern: keine_flaschen
+  ✗ musik_spielen angeboten, Kern: keine_gitarre
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + kippen_kaufen ok
+  + rauchen ok
+  ✗ ware_nehmen angeboten, Kern: keine_ware
+  + schlagen ok
+  ✗ schiessen angeboten, Kern: keine_schusswaffe
+  ✗ nachladen angeboten, Kern: keine_schusswaffe
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  ✗ waffe_waehlen angeboten, Kern: nicht_im_besitz
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+kiosk/voll: angeboten 26, weggelassen 0
+  + taxi_winken Ausgang kein_taxi
+  + ueberfall ok
+  + schutzgeld_fordern ok
+  ✗ betrieb_kaufen angeboten, Kern: kein_geld
+  + stelle_annehmen ok
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  + kurier_annehmen ok
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  + pfand_abgeben ok
+  + musik_spielen ok
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + kippen_kaufen ok
+  + rauchen ok
+  + ware_nehmen ok
+  ✗ schlagen angeboten, Kern: schusswaffe
+  + schiessen ok
+  ✗ nachladen angeboten, Kern: voll
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  + waffe_waehlen ok
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+troedel/arm: angeboten 25, weggelassen 0
+  + taxi_winken Ausgang kein_taxi
+  + ueberfall ok
+  + schutzgeld_fordern ok
+  ✗ betrieb_kaufen angeboten, Kern: kein_geld
+  + stelle_annehmen ok
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  ✗ gitarre_kaufen angeboten, Kern: kein_geld
+  ✗ musik_spielen angeboten, Kern: keine_gitarre
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ fund_verkaufen angeboten, Kern: nichts_zu_verkaufen
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  ✗ ware_nehmen angeboten, Kern: keine_ware
+  + schlagen ok
+  ✗ schiessen angeboten, Kern: keine_schusswaffe
+  ✗ nachladen angeboten, Kern: keine_schusswaffe
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  ✗ waffe_waehlen angeboten, Kern: nicht_im_besitz
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+troedel/voll: angeboten 25, weggelassen 0
+  + taxi_winken Ausgang kein_taxi
+  + ueberfall ok
+  + schutzgeld_fordern ok
+  ✗ betrieb_kaufen angeboten, Kern: kein_geld
+  + stelle_annehmen ok
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  ✗ gitarre_kaufen angeboten, Kern: hat_gitarre
+  + musik_spielen ok
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ fund_verkaufen angeboten, Kern: nichts_zu_verkaufen
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  + ware_nehmen ok
+  ✗ schlagen angeboten, Kern: schusswaffe
+  + schiessen ok
+  ✗ nachladen angeboten, Kern: voll
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  + waffe_waehlen ok
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+automat/arm: angeboten 21, weggelassen 0
+  + taxi_winken Ausgang kein_taxi
+  ✗ abheben angeboten, Kern: ungedeckt
+  ✗ stelle_annehmen angeboten, Kern: keine_ausbildung
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  ✗ musik_spielen angeboten, Kern: keine_gitarre
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  ✗ ware_nehmen angeboten, Kern: keine_ware
+  + schlagen ok
+  ✗ schiessen angeboten, Kern: keine_schusswaffe
+  ✗ nachladen angeboten, Kern: keine_schusswaffe
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  ✗ waffe_waehlen angeboten, Kern: nicht_im_besitz
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+automat/voll: angeboten 21, weggelassen 0
+  + taxi_winken Ausgang kein_taxi
+  + abheben ok
+  ✗ stelle_annehmen angeboten, Kern: keine_ausbildung
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  + musik_spielen ok
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  + ware_nehmen ok
+  ✗ schlagen angeboten, Kern: schusswaffe
+  + schiessen ok
+  ✗ nachladen angeboten, Kern: voll
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  + waffe_waehlen ok
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+schalter/arm: angeboten 22, weggelassen 0
+  + taxi_winken Ausgang kein_taxi
+  ✗ abheben angeboten, Kern: ungedeckt
+  + einzahlen ok
+  ✗ stelle_annehmen angeboten, Kern: keine_ausbildung
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  ✗ musik_spielen angeboten, Kern: keine_gitarre
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  ✗ ware_nehmen angeboten, Kern: keine_ware
+  + schlagen ok
+  ✗ schiessen angeboten, Kern: keine_schusswaffe
+  ✗ nachladen angeboten, Kern: keine_schusswaffe
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  ✗ waffe_waehlen angeboten, Kern: nicht_im_besitz
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+schalter/voll: angeboten 22, weggelassen 0
+  + taxi_winken Ausgang kein_taxi
+  + abheben ok
+  + einzahlen ok
+  ✗ stelle_annehmen angeboten, Kern: keine_ausbildung
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  + musik_spielen ok
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  + ware_nehmen ok
+  ✗ schlagen angeboten, Kern: schusswaffe
+  + schiessen ok
+  ✗ nachladen angeboten, Kern: voll
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  + waffe_waehlen ok
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+wohnung/arm: angeboten 25, weggelassen 0
+  + taxi_winken Ausgang kein_taxi
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  ✗ musik_spielen angeboten, Kern: keine_gitarre
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ wohnung_kaufen angeboten, Kern: kein_geld
+  ✗ wohnung_verkaufen angeboten, Kern: nicht_deine
+  ✗ fach_einlegen angeboten, Kern: nicht_deine
+  ✗ fach_heraus angeboten, Kern: nicht_deine
+  ✗ labor_einrichten angeboten, Kern: nicht_deine
+  ✗ labor_abholen angeboten, Kern: kein_labor
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  ✗ ware_nehmen angeboten, Kern: keine_ware
+  + schlagen ok
+  ✗ schiessen angeboten, Kern: keine_schusswaffe
+  ✗ nachladen angeboten, Kern: keine_schusswaffe
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  ✗ waffe_waehlen angeboten, Kern: nicht_im_besitz
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+wohnung/voll: angeboten 25, weggelassen 0
+  + taxi_winken Ausgang kein_taxi
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  + musik_spielen ok
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ wohnung_kaufen angeboten, Kern: kein_geld
+  ✗ wohnung_verkaufen angeboten, Kern: nicht_deine
+  ✗ fach_einlegen angeboten, Kern: nicht_deine
+  ✗ fach_heraus angeboten, Kern: nicht_deine
+  ✗ labor_einrichten angeboten, Kern: nicht_deine
+  ✗ labor_abholen angeboten, Kern: kein_labor
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  + ware_nehmen ok
+  ✗ schlagen angeboten, Kern: schusswaffe
+  + schiessen ok
+  ✗ nachladen angeboten, Kern: voll
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  + waffe_waehlen ok
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+mietshaus/arm: angeboten 22, weggelassen 0
+  ✗ taxi_winken angeboten, Kern: kein_platz
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  ✗ musik_spielen angeboten, Kern: keine_gitarre
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ haus_kaufen angeboten, Kern: kein_geld
+  ✗ haus_verkaufen angeboten, Kern: nicht_deine
+  ✗ miete_abholen angeboten, Kern: nicht_deine
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  ✗ ware_nehmen angeboten, Kern: keine_ware
+  + schlagen ok
+  ✗ schiessen angeboten, Kern: keine_schusswaffe
+  ✗ nachladen angeboten, Kern: keine_schusswaffe
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  ✗ waffe_waehlen angeboten, Kern: nicht_im_besitz
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+mietshaus/voll: angeboten 22, weggelassen 0
+  ✗ taxi_winken angeboten, Kern: kein_platz
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  + musik_spielen ok
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ haus_kaufen angeboten, Kern: kein_geld
+  ✗ haus_verkaufen angeboten, Kern: nicht_deine
+  ✗ miete_abholen angeboten, Kern: nicht_deine
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  + ware_nehmen ok
+  ✗ schlagen angeboten, Kern: schusswaffe
+  + schiessen ok
+  ✗ nachladen angeboten, Kern: voll
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  + waffe_waehlen ok
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+versteck/arm: angeboten 21, weggelassen 0
+  + taxi_winken Ausgang kein_taxi
+  + ins_versteck ok
+  ✗ aus_versteck angeboten, Kern: nein
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  ✗ musik_spielen angeboten, Kern: keine_gitarre
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  ✗ ware_nehmen angeboten, Kern: keine_ware
+  + schlagen ok
+  ✗ schiessen angeboten, Kern: keine_schusswaffe
+  ✗ nachladen angeboten, Kern: keine_schusswaffe
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  ✗ waffe_waehlen angeboten, Kern: nicht_im_besitz
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+versteck/voll: angeboten 21, weggelassen 0
+  + taxi_winken Ausgang kein_taxi
+  + ins_versteck ok
+  ✗ aus_versteck angeboten, Kern: nein
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  + musik_spielen ok
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  + ware_nehmen ok
+  ✗ schlagen angeboten, Kern: schusswaffe
+  + schiessen ok
+  ✗ nachladen angeboten, Kern: voll
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  + waffe_waehlen ok
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+hehler/arm: angeboten 28, weggelassen 0
+  ✗ taxi_winken angeboten, Kern: kein_platz
+  + ueberfall ok
+  + schutzgeld_fordern ok
+  ✗ betrieb_kaufen angeboten, Kern: kein_geld
+  + stelle_annehmen ok
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  ✗ musik_spielen angeboten, Kern: keine_gitarre
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  + hehler_kaufen ok
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  ✗ ware_nehmen angeboten, Kern: keine_ware
+  + schlagen ok
+  ✗ schiessen angeboten, Kern: keine_schusswaffe
+  ✗ nachladen angeboten, Kern: keine_schusswaffe
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  ✗ waffe_waehlen angeboten, Kern: nicht_im_besitz
+  ✗ waffe_kaufen angeboten, Kern: kein_geld
+  ✗ munition_kaufen angeboten, Kern: nicht_im_besitz
+  + wurf_kaufen ok
+  + ausruestung ok
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+hehler/voll: angeboten 28, weggelassen 0
+  ✗ taxi_winken angeboten, Kern: kein_platz
+  + ueberfall ok
+  + schutzgeld_fordern ok
+  ✗ betrieb_kaufen angeboten, Kern: kein_geld
+  + stelle_annehmen ok
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  + musik_spielen ok
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  + hehler_kaufen ok
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  + ware_nehmen ok
+  ✗ schlagen angeboten, Kern: schusswaffe
+  + schiessen ok
+  ✗ nachladen angeboten, Kern: voll
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  + waffe_waehlen ok
+  + waffe_kaufen ok
+  + munition_kaufen ok
+  + wurf_kaufen ok
+  + ausruestung ok
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+telefon/arm: angeboten 21, weggelassen 0
+  + taxi_winken Ausgang kein_taxi
+  + taxi_rufen ok
+  ✗ stelle_annehmen angeboten, Kern: keine_ausbildung
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  ✗ musik_spielen angeboten, Kern: keine_gitarre
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  ✗ ware_nehmen angeboten, Kern: keine_ware
+  + schlagen ok
+  ✗ schiessen angeboten, Kern: keine_schusswaffe
+  ✗ nachladen angeboten, Kern: keine_schusswaffe
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  ✗ waffe_waehlen angeboten, Kern: nicht_im_besitz
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+telefon/voll: angeboten 21, weggelassen 0
+  + taxi_winken Ausgang kein_taxi
+  + taxi_rufen ok
+  ✗ stelle_annehmen angeboten, Kern: keine_ausbildung
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  + musik_spielen ok
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  + ware_nehmen ok
+  ✗ schlagen angeboten, Kern: schusswaffe
+  + schiessen ok
+  ✗ nachladen angeboten, Kern: voll
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  + waffe_waehlen ok
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+halt/arm: angeboten 24, weggelassen 0
+  + taxi_winken Ausgang kein_taxi
+  + bus_schein ok
+  ✗ bus_einsteigen angeboten, Kern: kein_bus
+  ✗ bus_schwarz angeboten, Kern: kein_bus
+  + stelle_annehmen ok
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  ✗ musik_spielen angeboten, Kern: keine_gitarre
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn angeboten, Kern: zu_spaet
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  ✗ ware_nehmen angeboten, Kern: keine_ware
+  + schlagen ok
+  ✗ schiessen angeboten, Kern: keine_schusswaffe
+  ✗ nachladen angeboten, Kern: keine_schusswaffe
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  ✗ waffe_waehlen angeboten, Kern: nicht_im_besitz
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+halt/voll: angeboten 24, weggelassen 0
+  + taxi_winken Ausgang kein_taxi
+  + bus_schein ok
+  ✗ bus_einsteigen angeboten, Kern: kein_bus
+  ✗ bus_schwarz angeboten, Kern: kein_bus
+  + stelle_annehmen ok
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  + musik_spielen ok
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn angeboten, Kern: zu_spaet
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  + ware_nehmen ok
+  ✗ schlagen angeboten, Kern: schusswaffe
+  + schiessen ok
+  ✗ nachladen angeboten, Kern: voll
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  + waffe_waehlen ok
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+waffen/arm: angeboten 28, weggelassen 0
+  ✗ taxi_winken angeboten, Kern: kein_platz
+  + ueberfall ok
+  + schutzgeld_fordern ok
+  ✗ betrieb_kaufen angeboten, Kern: kein_geld
+  + stelle_annehmen ok
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  ✗ musik_spielen angeboten, Kern: keine_gitarre
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  + hehler_kaufen ok
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  ✗ ware_nehmen angeboten, Kern: keine_ware
+  + schlagen ok
+  ✗ schiessen angeboten, Kern: keine_schusswaffe
+  ✗ nachladen angeboten, Kern: keine_schusswaffe
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  ✗ waffe_waehlen angeboten, Kern: nicht_im_besitz
+  ✗ waffe_kaufen angeboten, Kern: kein_geld
+  ✗ munition_kaufen angeboten, Kern: nicht_im_besitz
+  + wurf_kaufen ok
+  + ausruestung ok
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+waffen/voll: angeboten 28, weggelassen 0
+  ✗ taxi_winken angeboten, Kern: kein_platz
+  + ueberfall ok
+  + schutzgeld_fordern ok
+  ✗ betrieb_kaufen angeboten, Kern: kein_geld
+  + stelle_annehmen ok
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  + musik_spielen ok
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  + hehler_kaufen ok
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  + ware_nehmen ok
+  ✗ schlagen angeboten, Kern: schusswaffe
+  + schiessen ok
+  ✗ nachladen angeboten, Kern: voll
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  + waffe_waehlen ok
+  + waffe_kaufen ok
+  + munition_kaufen ok
+  + wurf_kaufen ok
+  + ausruestung ok
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+imbiss/arm: angeboten 24, weggelassen 0
+  + taxi_winken Ausgang kein_taxi
+  + ueberfall ok
+  + schutzgeld_fordern ok
+  ✗ betrieb_kaufen angeboten, Kern: kein_geld
+  + stelle_annehmen ok
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  ✗ musik_spielen angeboten, Kern: keine_gitarre
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  ✗ ware_nehmen angeboten, Kern: keine_ware
+  ✗ essen angeboten, Kern: gesund
+  + schlagen ok
+  ✗ schiessen angeboten, Kern: keine_schusswaffe
+  ✗ nachladen angeboten, Kern: keine_schusswaffe
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  ✗ waffe_waehlen angeboten, Kern: nicht_im_besitz
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+imbiss/voll: angeboten 24, weggelassen 0
+  + taxi_winken Ausgang kein_taxi
+  + ueberfall ok
+  + schutzgeld_fordern ok
+  ✗ betrieb_kaufen angeboten, Kern: kein_geld
+  + stelle_annehmen ok
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  + musik_spielen ok
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  + ware_nehmen ok
+  + essen ok
+  ✗ schlagen angeboten, Kern: schusswaffe
+  + schiessen ok
+  ✗ nachladen angeboten, Kern: voll
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  + waffe_waehlen ok
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+apotheke/arm: angeboten 24, weggelassen 0
+  ✗ taxi_winken angeboten, Kern: kein_platz
+  + ueberfall ok
+  + schutzgeld_fordern ok
+  ✗ betrieb_kaufen angeboten, Kern: kein_geld
+  ✗ stelle_annehmen angeboten, Kern: keine_ausbildung
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  ✗ musik_spielen angeboten, Kern: keine_gitarre
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  ✗ ware_nehmen angeboten, Kern: keine_ware
+  + schlagen ok
+  ✗ schiessen angeboten, Kern: keine_schusswaffe
+  ✗ nachladen angeboten, Kern: keine_schusswaffe
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  ✗ waffe_waehlen angeboten, Kern: nicht_im_besitz
+  ✗ verband angeboten, Kern: gesund
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+apotheke/voll: angeboten 24, weggelassen 0
+  ✗ taxi_winken angeboten, Kern: kein_platz
+  + ueberfall ok
+  + schutzgeld_fordern ok
+  ✗ betrieb_kaufen angeboten, Kern: kein_geld
+  ✗ stelle_annehmen angeboten, Kern: keine_ausbildung
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  + musik_spielen ok
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  + ware_nehmen ok
+  ✗ schlagen angeboten, Kern: schusswaffe
+  + schiessen ok
+  ✗ nachladen angeboten, Kern: voll
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  + waffe_waehlen ok
+  + verband ok
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+klamotten/arm: angeboten 25, weggelassen 0
+  + taxi_winken Ausgang kein_taxi
+  ✗ kleidung_kaufen angeboten, Kern: zu_wenig
+  + ueberfall ok
+  + schutzgeld_fordern ok
+  ✗ betrieb_kaufen angeboten, Kern: kein_geld
+  + stelle_annehmen ok
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  ✗ musik_spielen angeboten, Kern: keine_gitarre
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  ✗ ware_nehmen angeboten, Kern: keine_ware
+  + schlagen ok
+  ✗ schiessen angeboten, Kern: keine_schusswaffe
+  ✗ nachladen angeboten, Kern: keine_schusswaffe
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  ✗ waffe_waehlen angeboten, Kern: nicht_im_besitz
+  ✗ verband angeboten, Kern: gesund
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+klamotten/voll: angeboten 25, weggelassen 0
+  + taxi_winken Ausgang kein_taxi
+  + kleidung_kaufen ok
+  + ueberfall ok
+  + schutzgeld_fordern ok
+  ✗ betrieb_kaufen angeboten, Kern: kein_geld
+  + stelle_annehmen ok
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  + musik_spielen ok
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  + ware_nehmen ok
+  ✗ schlagen angeboten, Kern: schusswaffe
+  + schiessen ok
+  ✗ nachladen angeboten, Kern: voll
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  + waffe_waehlen ok
+  + verband ok
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+person/arm: angeboten 30, weggelassen 0
+  + taxi_winken Ausgang kein_taxi
+  + ansprechen ok
+  + bedrohen ok
+  + berauben ok
+  + bestechen ok
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  ✗ musik_spielen angeboten, Kern: keine_gitarre
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ wohnung_kaufen angeboten, Kern: kein_geld
+  ✗ wohnung_verkaufen angeboten, Kern: nicht_deine
+  ✗ fach_einlegen angeboten, Kern: nicht_deine
+  ✗ fach_heraus angeboten, Kern: nicht_deine
+  ✗ ticken angeboten, Kern: keine_ware
+  ✗ labor_einrichten angeboten, Kern: nicht_deine
+  ✗ labor_abholen angeboten, Kern: kein_labor
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  ✗ ware_nehmen angeboten, Kern: keine_ware
+  + schlagen ok
+  ✗ schiessen angeboten, Kern: keine_schusswaffe
+  ✗ nachladen angeboten, Kern: keine_schusswaffe
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  ✗ waffe_waehlen angeboten, Kern: nicht_im_besitz
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+person/voll: angeboten 30, weggelassen 0
+  + taxi_winken Ausgang kein_taxi
+  + ansprechen ok
+  + bedrohen ok
+  + berauben ok
+  + bestechen ok
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  + musik_spielen ok
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ wohnung_kaufen angeboten, Kern: kein_geld
+  ✗ wohnung_verkaufen angeboten, Kern: nicht_deine
+  ✗ fach_einlegen angeboten, Kern: nicht_deine
+  ✗ fach_heraus angeboten, Kern: nicht_deine
+  + ticken ok
+  ✗ labor_einrichten angeboten, Kern: nicht_deine
+  ✗ labor_abholen angeboten, Kern: kein_labor
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  + ware_nehmen ok
+  ✗ schlagen angeboten, Kern: schusswaffe
+  + schiessen ok
+  ✗ nachladen angeboten, Kern: voll
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  + waffe_waehlen ok
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+laden/voll/nachts: angeboten 24, weggelassen 0
+  ✗ taxi_winken angeboten, Kern: kein_platz
+  ✗ ueberfall angeboten, Kern: zu
+  ✗ schutzgeld_fordern angeboten, Kern: zu
+  ✗ betrieb_kaufen angeboten, Kern: kein_geld
+  ✗ stelle_annehmen angeboten, Kern: zu
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  + musik_spielen ok
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn angeboten, Kern: zu
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  + ware_nehmen ok
+  ✗ schlagen angeboten, Kern: schusswaffe
+  + schiessen ok
+  ✗ nachladen angeboten, Kern: voll
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  + waffe_waehlen ok
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+laden/arm/eigen: angeboten 26, weggelassen 0
+  ✗ taxi_winken angeboten, Kern: kein_platz
+  ✗ ueberfall angeboten, Kern: nicht_moeglich
+  ✗ schutzgeld_fordern angeboten, Kern: nicht_moeglich
+  ✗ betrieb_kaufen angeboten, Kern: nicht_moeglich
+  ✗ einnahmen_abholen angeboten, Kern: leer_0
+  ✗ waschen angeboten, Kern: kein_schwarz
+  ✗ stelle_annehmen angeboten, Kern: eigener_betrieb
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  ✗ musik_spielen angeboten, Kern: keine_gitarre
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn angeboten, Kern: eigener_betrieb
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  ✗ ware_nehmen angeboten, Kern: keine_ware
+  + schlagen ok
+  ✗ schiessen angeboten, Kern: keine_schusswaffe
+  ✗ nachladen angeboten, Kern: keine_schusswaffe
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  ✗ waffe_waehlen angeboten, Kern: nicht_im_besitz
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+wohnung/arm/eigen: angeboten 27, weggelassen 0
+  + taxi_winken Ausgang kein_taxi
+  + untertauchen ok
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  ✗ musik_spielen angeboten, Kern: keine_gitarre
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ wohnung_kaufen angeboten, Kern: gehoert_dir
+  + wohnung_verkaufen ok
+  ✗ fach_einlegen angeboten, Kern: zu_wenig
+  ✗ fach_heraus angeboten, Kern: zu_wenig
+  ✗ labor_einrichten angeboten, Kern: kein_geld
+  ✗ labor_abholen angeboten, Kern: kein_labor
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + speichern ok
+  + rauchen ok
+  ✗ ware_nehmen angeboten, Kern: keine_ware
+  + schlagen ok
+  ✗ schiessen angeboten, Kern: keine_schusswaffe
+  ✗ nachladen angeboten, Kern: keine_schusswaffe
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  ✗ waffe_waehlen angeboten, Kern: nicht_im_besitz
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+versteck/arm/drin: angeboten 21, weggelassen 2
+  ✗ taxi_winken angeboten, Kern: kein_platz
+  + auftauchen ok
+  + umziehen ok
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  ✗ musik_spielen angeboten, Kern: keine_gitarre
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: drin
+  + rauchen ok
+  ✗ ware_nehmen angeboten, Kern: keine_ware
+  ✗ schlagen angeboten, Kern: drin
+  ✗ schiessen angeboten, Kern: drin
+  ✗ nachladen angeboten, Kern: drin
+  ✗ werfen angeboten, Kern: drin
+  ✗ waffe_waehlen angeboten, Kern: nicht_im_besitz
+  ✗ sturmhaube_auf angeboten, Kern: drin
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+  - ablegen (null, keine Auswahl da – nichts, was der Kern annehmen könnte)
+  - holen (null, keine Auswahl da – nichts, was der Kern annehmen könnte)
+strasse/arm/gewahrsam: angeboten 20, weggelassen 0
+  ✗ taxi_winken angeboten, Kern: kein_platz
+  ✗ kaution angeboten, Kern: zu_wenig
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  ✗ musik_spielen angeboten, Kern: keine_gitarre
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: gewahrsam
+  ✗ rauchen angeboten, Kern: gewahrsam
+  ✗ ware_nehmen angeboten, Kern: gewahrsam
+  ✗ schlagen angeboten, Kern: gewahrsam
+  ✗ schiessen angeboten, Kern: gewahrsam
+  ✗ nachladen angeboten, Kern: gewahrsam
+  ✗ werfen angeboten, Kern: gewahrsam
+  ✗ waffe_waehlen angeboten, Kern: nicht_im_besitz
+  ✗ sturmhaube_auf angeboten, Kern: gewahrsam
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+laden/voll/eigen: angeboten 26, weggelassen 0
+  ✗ taxi_winken angeboten, Kern: kein_platz
+  ✗ ueberfall angeboten, Kern: nicht_moeglich
+  ✗ schutzgeld_fordern angeboten, Kern: nicht_moeglich
+  ✗ betrieb_kaufen angeboten, Kern: nicht_moeglich
+  ✗ einnahmen_abholen angeboten, Kern: leer_0
+  ✗ waschen angeboten, Kern: kein_schwarz
+  ✗ stelle_annehmen angeboten, Kern: eigener_betrieb
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  + musik_spielen ok
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn angeboten, Kern: eigener_betrieb
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  + ware_nehmen ok
+  ✗ schlagen angeboten, Kern: schusswaffe
+  + schiessen ok
+  ✗ nachladen angeboten, Kern: voll
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  + waffe_waehlen ok
+  + sturmhaube_auf ok
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+wohnung/voll/eigen: angeboten 27, weggelassen 0
+  + taxi_winken Ausgang kein_taxi
+  + untertauchen ok
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  + musik_spielen ok
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ wohnung_kaufen angeboten, Kern: gehoert_dir
+  + wohnung_verkaufen ok
+  ✗ fach_einlegen angeboten, Kern: zu_wenig
+  ✗ fach_heraus angeboten, Kern: zu_wenig
+  ✗ labor_einrichten angeboten, Kern: kein_geld
+  ✗ labor_abholen angeboten, Kern: kein_labor
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + speichern ok
+  + rauchen ok
+  + ware_nehmen ok
+  ✗ schlagen angeboten, Kern: schusswaffe
+  + schiessen ok
+  ✗ nachladen angeboten, Kern: voll
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  + waffe_waehlen ok
+  + sturmhaube_auf ok
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+versteck/voll/drin: angeboten 22, weggelassen 1
+  ✗ taxi_winken angeboten, Kern: kein_platz
+  + auftauchen ok
+  + umziehen ok
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  + musik_spielen ok
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: drin
+  + rauchen ok
+  + ware_nehmen ok
+  ✗ schlagen angeboten, Kern: drin
+  ✗ schiessen angeboten, Kern: drin
+  ✗ nachladen angeboten, Kern: drin
+  ✗ werfen angeboten, Kern: drin
+  + waffe_waehlen ok
+  ✗ sturmhaube_auf angeboten, Kern: drin
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+  + ablegen ok
+  - holen (null, keine Auswahl da – nichts, was der Kern annehmen könnte)
+strasse/voll/gewahrsam: angeboten 20, weggelassen 0
+  ✗ taxi_winken angeboten, Kern: kein_platz
+  + kaution ok
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  ✗ musik_spielen angeboten, Kern: gewahrsam
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: gewahrsam
+  ✗ rauchen angeboten, Kern: gewahrsam
+  ✗ ware_nehmen angeboten, Kern: gewahrsam
+  ✗ schlagen angeboten, Kern: gewahrsam
+  ✗ schiessen angeboten, Kern: gewahrsam
+  ✗ nachladen angeboten, Kern: gewahrsam
+  ✗ werfen angeboten, Kern: gewahrsam
+  + waffe_waehlen ok
+  ✗ sturmhaube_auf angeboten, Kern: gewahrsam
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+laden/voll/leer: angeboten 24, weggelassen 0
+  ✗ taxi_winken angeboten, Kern: kein_platz
+  ✗ ueberfall angeboten, Kern: nicht_moeglich
+  ✗ schutzgeld_fordern angeboten, Kern: nicht_moeglich
+  ✗ betrieb_kaufen angeboten, Kern: nicht_moeglich
+  ✗ stelle_annehmen angeboten, Kern: zu
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  + musik_spielen ok
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn angeboten, Kern: zu
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  + ware_nehmen ok
+  ✗ schlagen angeboten, Kern: schusswaffe
+  + schiessen ok
+  ✗ nachladen angeboten, Kern: voll
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  + waffe_waehlen ok
+  + sturmhaube_auf ok
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+versteck/voll/drin_voll: angeboten 23, weggelassen 0
+  ✗ taxi_winken angeboten, Kern: kein_platz
+  + auftauchen ok
+  + umziehen ok
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  + musik_spielen ok
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: drin
+  + rauchen ok
+  + ware_nehmen ok
+  ✗ schlagen angeboten, Kern: drin
+  ✗ schiessen angeboten, Kern: drin
+  ✗ nachladen angeboten, Kern: drin
+  ✗ werfen angeboten, Kern: drin
+  + waffe_waehlen ok
+  ✗ sturmhaube_auf angeboten, Kern: drin
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf
+  ✗ ablegen angeboten, Kern: voll
+  + holen ok
+strasse/voll/nachts: angeboten 19, weggelassen 0
+  ✗ taxi_winken angeboten, Kern: kein_platz
+  ✗ schicht_beenden angeboten, Kern: keine_schicht
+  ✗ kuendigen angeboten, Kern: keine_stelle
+  ✗ kurier_aufgeben angeboten, Kern: keine_runde
+  + musik_spielen ok
+  ✗ musik_aufhoeren angeboten, Kern: spielt_nicht
+  ✗ tagelohn_aufgeben angeboten, Kern: kein_tagelohn
+  ✗ auftrag_aufgeben angeboten, Kern: kein_auftrag
+  ✗ floh_stand_zu angeboten, Kern: nicht_auf
+  ✗ auto_klauen angeboten, Kern: nichts
+  + rauchen ok
+  + ware_nehmen ok
+  ✗ schlagen angeboten, Kern: schusswaffe
+  + schiessen ok
+  ✗ nachladen angeboten, Kern: voll
+  ✗ werfen angeboten, Kern: keine_wurfwaffe
+  + waffe_waehlen ok
+  ✗ sturmhaube_auf angeboten, Kern: keine_sturmhaube
+  ✗ sturmhaube_ab angeboten, Kern: nicht_auf

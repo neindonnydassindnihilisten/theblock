@@ -1,13 +1,29 @@
-# Kurzstand Strang M (Stand 10.12.2026, 03:2x – F2 fertig: Lenkrad doppelt behoben; nächstes M1b)
+# Kurzstand Strang M (Stand 10.12.2026, 05:2x – M1b fertig gebaut: Aktionsmenü nur mit Machbarem; nächstes N1, N2)
 
-## Stand
-- **F2 fertig** (Lauf M 10.12., 02:18–03:2x, Auftrag 2026-12-10-0218-f2, Bauzettel `bauzettel-lenkrad-mh.md`): in der Ich-Sicht am Steuer nur noch das Lenkrad des Cockpits. `spiel_bilder.js` (MH-M F2) zeigt im Auto keine Hand; Gegenprobe-Schalter `F2_GEGENPROBE=1` (welt3.py). Sprungpunkt „Test: Fahren – Ich-Sicht (ein Lenkrad)“ (Neu zum Testen, Block MH-M F2 in welt3.py).
-  - Gemessen: `test/k3-lenkrad-welt.cjs` LW1–LW3 – Ausgangswert auf c989ee33f02e rot (2 Lenkräder je Bild), jetzt grün (1 je Bild), Gegenprobe a64d9ecf1c9f rot; `k3-bilder-welt.cjs` B5 grün (Soll umgestellt: im Auto keine Hand, mit Lage – LM49); Ladetest ok. Belege `art/karte3/f2/`.
-  - Zweiter Prüfer: Fix ohne Befund, 4 Befunde an Test/Belegen, alle behoben und neu gemessen (LM48, LM49).
-  - Quellen „fahren“ abgeglichen (nur `erfahrungen.md` Abschnitt 23 geändert; Nachtrag in `verkehr.md`).
-- **Hauptfassung** sha1 **c1c4eda025b5** (`LICHT=1 MH_M=1 MH_H=1 MH_H2=1`, Stand H bis Lauf H 19 mit H2) als AKTUELL_2026-12-10; H2-Stand umbenannt in `2026-12-10-0215_hauptspiel-raster-stadt-h2.html`; README und Nachtrag in `NEU_2026-12-09_zum-testen.md`.
-- **Bau nur nacheinander** (LM47): zwei `haeuser_probe.py` gleichzeitig → „image file is truncated“.
-- **Noch umzusetzen aus den Antworten 10.12., 01:49** (entscheidungen.md): Schlafen heilt; Start mit etwas Kleingeld (Summe nach Vorschlag); Baustoff klauen auch auf Baustellen in der Stadt (Daten-Ergänzung); Laternen gelbes Natriumlicht; Nebenstraßen-Namen erst beim Hineinzoomen; K3-Bauteile als Bilder (fal bis 5, Stilprüfung) und fest (Kollision). Reihenfolge laut Plan: zuerst M1b, dann M1c; die Antworten danach bzw. passend einbauen.
+## Stand M1b
+- **M1b gebaut und abgelegt** (Lauf M 10.12., 03:18–05:0x, Auftrag 2026-12-10-0319-m1b, Bauzettel `bauzettel-aktionen-mh.md` Abschnitt 10; Wunsch 10.12., 01:52). In `erledigt_m` erst, wenn es in der Mittagsfassung 12:00 spielbar ist (strang-lauf.md 10d).
+  - Neu `src/k3/machbar.js` (`K3.Machbar3`): je Handlung „geht jetzt?“ an Feldern und reinen Prüfungen der Kerne (Bargeld, Konto, offen, Ding dabei, Lager voll, läuft schon, Gewahrsam …), ändert nichts (LM51). `aktionen.js` (MH-M M1b-10): `warum_nicht()`, `angebote_machbar()`. `autoklau.js` (MH-M M1b): Wagensuche als reine `kandidat()` herausgelöst (gleichwertig, zweiter Prüfer).
+  - Schicht `aktionen_schicht.js` (M1b-10): Hinweis [E] und Menü L nur Machbares, erstes machbares Ziel; Auswahlzeilen nur, wenn sie gehen; Gegenprobe `?aktionenGegenprobe=machbar` = altes Menü. Am Kiosk 19 statt 59 Einträge.
+  - Sprungpunkt „Test: Aktion – nur Machbares“ (Neu zum Testen, am Kiosk).
+  - Wahlen W-M1b-1 bis 5 (`wahlen-m.md`), Lehren LM50–LM52.
+- **Hauptfassung** sha1 **1aa733d0367d** als AKTUELL_2026-12-10 (F2-Stand daneben als `2026-12-10-0441_hauptspiel-raster-stadt-f2.html`), `dist/der-block-spiel-raster-stadt.html`; README und Nachtrag in `NEU_2026-12-09_zum-testen.md`. Schalter H der Spielrunde (MH_HS, Lauf H 21) nicht drin.
+- **Davor F2** (Lenkrad doppelt, 02:18–03:2x): Einzelheiten in der git-Fassung dieses Kurzstands vor M1b.
+- **Noch umzusetzen aus den Antworten 10.12., 01:49** (entscheidungen.md): Schlafen heilt; Start mit etwas Kleingeld; Baustoff klauen auch auf Baustellen in der Stadt; Laternen gelbes Natriumlicht; Nebenstraßen-Namen erst beim Hineinzoomen; K3-Bauteile als Bilder und fest. **Reihenfolge jetzt:** N1 (verschiedene Leute und Polizei), N2, dann Ü1–Ü3, M1c (strang-lauf.md 10d).
+- **Bau nur nacheinander** (LM47).
+
+## Gemessen (M1b)
+- Node `test/k3-machbar.cjs` MB1–MB5 an 46 Zuständen (17 Orte × arm/voll, Nacht, eigener Betrieb/Wohnung, Unterschlupf, Lager voll, Gewahrsam, Stand leer, Straße nachts): **5 von 5** (`art/karte3/m1b/machbar-lauf.txt`); Ausgangswert ohne Filter **3 von 5** rot (`machbar-ausgangswert.txt`); Gegenproben streng, waffe, aus, musik, kuendigen, bus, geld **7 von 7 rot** (`machbar-gegenprobe-*.txt`, `machbar-gegenproben-alle.txt`). Die Lagedaten D las der Schlusslauf noch aus der H2-Fassung (gleiche Karte, nur Sprungpunkte anders).
+- Welt `test/k3-machbar-welt.cjs` MW0–MW3: Ausgangswert auf c1c4eda025b5 rot, auf 1aa733d0367d grün, Gegenprobe rot (`machbar-welt*.txt`); Ladetest ok (`ladetest.txt`).
+- Alter Welttest der Schicht `test/k3-aktionen-welt.cjs` umgestellt (LM50: Soll = machbare Angebote des Kerns; AW1 mit Basis/Growhaus/Bauen; Node-Welt mit deren Kernen und demselben Bargeld): **5 von 8** (`aktionen-welt-m1b.txt`). Die drei roten sind **schon auf der F2-Fassung rot** (Basislauf mit dem alten Test: 4 von 8, `aktionen-welt-alt-auf-f2.txt`), nicht von M1b – siehe Befunde. Gegenproben hinweis → AW3 rot, menue → AW5 rot (`aktionen-welt-gegenproben-m1b.txt`); ort/variante nicht gelaufen (AW2/AW7 schon vorher rot, also ohne Aussage).
+- Zweiter Prüfer (Unteragent): 8 Befunde – 1–4, 8 behoben, 5 als Wahl W-M1b-2, 6 und 7 durch mehr Zustände und MW2 über alle weggelassenen Handlungen.
+
+## Befunde für den Projektinhaber (nicht von M1b, nicht behoben – Okay nötig)
+1. **Geldautomat-Sprungpunkte daneben:** „Test: Aktion – Geldautomat“ und „– Betrag am Geldautomaten“ liegen 4,9 m vom Automaten GA-L376, Reichweite `geld.js` `nah: 3`. Ursache: H1d (09.12., 12:59, `dinge_lage.py`) legte die Automaten neben die Tür; `welt3.py` (Blöcke MH-M M1c, Zeile 2184, und U1b, Zeile 2218) setzt den Sprungpunkt auf `tuer`. Vorschlag: Sprungpunkt auf `x/y` des Automaten (aus `D.k3g.automaten`). Okay?
+2. **Meldung nach E zu kurz** (AW4): gemessen 10.12., 05:4x auf 1aa733d0367d (`/tmp`-Probe, nichts geändert): E an der Telefonzelle → „Taxi rufen (Telefonzelle): ok“ steht in `#azMeld`, ist aber nach 0,4–0,5 s weg, **während E noch gehalten wird**, und die Meldungsliste der Anzeige ist dann leer (gewollt: 3 s, `aktionen_schicht.js` `S.melde(t, 3)`). Direkt über `__aktionen().tue('taxi_rufen')` bleibt sie stehen. Ursache bis zur Codezeile **noch nicht gefunden**: `anzeige.js` löscht nur über `bis` (Echtzeit `performance.now`), `setze_zustand` ruft niemand – nächster Verdacht: eine Schicht, die auf gehaltenes E reagiert und die Anzeige neu anlegt.
+   - Zu Befund 1: Die Koordination bat 10.12., 05:30, beide Sprungpunkte innerhalb von 3 m an den Automaten zu setzen. Das ist eine Codeänderung (`welt3.py`) – nach Regel 3 braucht sie das Okay des Projektinhabers selbst; die Bitte der Koordination ersetzt es nicht. Nicht gebaut, Vorschlag steht.
+
+## Fragen an den Projektinhaber
+- Passt „nur Machbares“ so, oder sollen abgelehnte Handlungen grau mit Grund dastehen (z. B. „Betrieb kaufen – [zu wenig Geld]“)? Gebaut ist: ganz weg (Wunsch-Wortlaut).
 
 ## Stand K3b
 - **K3b fertig, K3 damit fertig** (Lauf M 10.12., 00:19–01:5x, Auftrag 2026-12-10-0019-k3b, Bauzettel `bauzettel-bauen-mh.md` Abschnitt 8): Bausystem in der Spieldatei.

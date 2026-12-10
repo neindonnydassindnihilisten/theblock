@@ -2054,3 +2054,8 @@ Offen waren `erfahrungen.md` 9, 14, 15, 16, 17, 18 (3, 6, 7, 8, 10, 11, 12 hatte
 ## 10.12.2026, 03:1x – F2 Lenkrad doppelt behoben (Strang M, Auftrag 2026-12-10-0218-f2)
 - In der Ich-Sicht am Steuer zeigt die Hand-Schicht der Spielfassung (`spiel_bilder.js`) keine Hand mehr; Lenkrad und Hände kommen nur aus dem Cockpit (`cockpit.js`). Vorschlag aus dem Plan (Zeile F2) umgesetzt. Bild `hand_lenkrad` bleibt ungenutzt in den Daten (Entfernen nur nach Rückfrage).
 - Prüfung `test/k3-lenkrad-welt.cjs` (vorher 2 Lenkräder je Bild, jetzt 1; Gegenprobe rot); `k3-bilder-welt.cjs` B5 umgestellt (im Auto keine Hand, mit Lage). Hauptfassung c1c4eda025b5 als AKTUELL, Sprungpunkt „Test: Fahren – Ich-Sicht (ein Lenkrad)“.
+
+## 10.12.2026, 05:2x – M1b Aktionsmenü nur mit Machbarem (Strang M, Auftrag 2026-12-10-0319-m1b)
+- Wunsch 10.12., 01:52 umgesetzt: Hinweis [E] und Menü L zeigen nur Handlungen, die der Kern jetzt annimmt; Abfrage in `src/k3/machbar.js` an Feldern und reinen Prüfungen der Kerne (W-M1b-1), Auswahlzeilen ebenso (W-M1b-3); Abholen bei 0 DM weg (W-M1b-2). Am Kiosk 19 statt 59 Einträge. Vergleich mit `?aktionenGegenprobe=machbar`.
+- Prüfung `test/k3-machbar.cjs` an 46 Zuständen (vorher 3/5, jetzt 5/5, Gegenproben 7/7 rot), Welt `k3-machbar-welt.cjs` grün, alter Schicht-Welttest umgestellt (5/8; die drei roten schon auf F2 rot: Geldautomat-Sprungpunkte 4,9 m daneben, Meldung leer – als Befund, ohne Okay nicht behoben). Hauptfassung 1aa733d0367d als AKTUELL, Sprungpunkt „Test: Aktion – nur Machbares“.
+- M1b in diesem Lauf fertig gebaut statt abgebrochen (W-M1b-5); in `erledigt_m` erst nach der Mittagsfassung (strang-lauf.md 10d). Nächstes: N1, N2.

@@ -1,8 +1,0 @@
-=== Prüfung nur Machbares (test/k3-machbar.cjs) 2026-12-10T03:30:46.799Z – GEGENPROBE streng
-Daten: dist/der-block-spiel-raster-stadt.html · Lagen 46 · angeboten gemessen 111 · weggelassen gemessen 394 · davon Ausgang 8 · Ausgänge: kein_taxi, lehnt_ab, schon_gefragt, kein_kunde, takt, veraergert
-  ✓ MB1 angeboten ⇒ Kern nimmt an
-  ✗ MB2 weggelassen ⇒ Kern lehnt ab – 14: laden/arm ueberfall: weggelassen (x), Kern führt aus | laden/arm stelle_annehmen: weggelassen (x), Kern führt aus | laden/voll ueberfall: weggelassen (x), Kern führt aus | laden/voll stelle_annehmen: weggelassen (x), Kern führt aus | kiosk/arm ueberfall: weggelassen (x), Kern führt aus | kiosk/arm stelle_annehmen: weggelassen (x), Kern führt aus | kiosk/voll ueberfall: weggelassen (x), Kern führt aus | kiosk/voll stelle_annehmen: weggelassen (x), Kern führt aus | halt/arm stelle_annehmen: weggelassen (x), Kern führt aus | halt/voll stelle_annehmen: weggelassen (x), Kern führt aus | waffen/arm ueberfall: weggelassen (x), Kern führt aus | waffen/arm stelle_annehmen: weggelassen (x), Kern führt aus
-  ✓ MB3 leere Straße nur Machbares
-  ✓ MB4 Lage nachgebaut
-  ✓ MB5 Lagen vollständig
-ERGEBNIS: 4 von 5 Prüfungen grün

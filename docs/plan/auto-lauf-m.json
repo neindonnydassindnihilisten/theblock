@@ -1,9 +1,10 @@
 {
- "status": "läuft",
+ "status": "frei",
  "start": "2026-12-10 03:18",
- "herzschlag": "2026-12-10 04:41",
+ "herzschlag": "2026-12-10 05:30",
  "strang": "M",
  "auftrag": "2026-12-10-0319-m1b",
- "paket": "M1b: Hauptfassung 1aa733d0367d abgelegt, Gegenproben laufen, Abschluss",
- "notiz": "Eigene Sperre seit 09.12., 01:30 (gleichzeitig bauen) · Hinweis Lauf H (2026-12-09 01:36): M0 macht der H-Lauf seit 00:48 (Auftrag 2026-12-09-0048-m0); steht M0 noch nicht in erledigt_m, nicht doppelt anfangen – mit M1 beginnen."
+ "paket": "M1b gebaut, abgelegt (1aa733d0367d), Abnahme 3 erfüllt/1 teilweise; erledigt_m erst nach der Mittagsfassung (10d); nächstes N1, N2",
+ "notiz": "Eigene Sperre seit 09.12., 01:30 (gleichzeitig bauen) · Hinweis Lauf H (2026-12-09 01:36): M0 macht der H-Lauf seit 00:48 (Auftrag 2026-12-09-0048-m0); steht M0 noch nicht in erledigt_m, nicht doppelt anfangen – mit M1 beginnen.",
+ "ende": "2026-12-10 05:30"
 }
