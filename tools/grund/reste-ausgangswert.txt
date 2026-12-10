@@ -1,0 +1,13 @@
+REST Leute und NPC: 61 Treffer – K3\.Fuss\b ×7, K3\.Npc ×16, K3\.Leute3 ×6, K3\.Verkehrsleute ×2, __k3leute ×8, LEUTE_MAX ×2, leuteSchritt ×2, "k3f"\s*: ×1, Test: Leute ×13, Test: Fußgänger ×4
+REST Verkehr: 93 Treffer – K3\.Verkehr3 ×21, K3\.Welt\b ×22, verkehrSchritt ×3, Verkehr2 ×2, "k3v"\s*: ×1, K3AMP ×5, Test: Verkehr ×39
+REST Polizei und Fahndung: 227 Treffer – K3\.Polizei ×11, K3\.Ermittlung ×3, Fahndung ×199, Test: Polizei ×14
+REST Kampf und Waffen: 62 Treffer – K3\.Nahkampf ×8, K3\.Schuss ×6, K3\.Wurf ×4, K3\.Kampf ×6, "kampfprobe"\s*: ×1, Test: Kampf ×2, Pistole ×35
+REST Geld und Wirtschaft: 101 Treffer – K3\.Geld3 ×29, K3\.Wirtschaft ×5, K3\.Betriebe ×3, K3\.Lieferwagen ×3, K3\.Ware3 ×3, K3\.LadenTheke ×4, "k3g"\s*: ×1, Geldautomat ×42, Test: Geld ×7, Test: Wirtschaft ×4
+REST Inventar, Leben, Speichern: 35 Treffer – K3\.Inventar ×3, K3\.Beutel ×3, K3\.Leben3 ×4, K3\.Rausch ×2, K3\.Sucht ×2, K3\.Spielstand ×3, localStorage ×11, Test: Beutel ×4, Test: Leben ×3
+REST Kesselhaus-Basis, Growhaus, Bauen, Immobilien: 45 Treffer – K3\.Basis3 ×3, K3\.Growhaus ×4, K3\.Bauen3 ×5, K3\.Immobilien ×2, "bau"\s*:\s*\{ ×1, Test: Kesselhaus – ×11, Test: Growhaus ×9, Test: Bauen ×10
+REST Jobs und Nebensachen: 43 Treffer – K3\.Kurier ×2, K3\.Arbeit ×2, K3\.Aufstieg ×2, K3\.Crews ×3, K3\.Labor ×2, K3\.Fund3 ×6, K3\.Flohmarkt ×3, K3\.Rennen ×2, K3\.Autohaendler ×2, K3\.Autoklau ×4, K3\.Schaden ×4, K3\.Kleinkram ×2, K3\.Telefon ×2, K3\.Statistik ×2, K3\.Szenen ×3, K3\.Gesamt ×2
+REST ÖPNV und Taxi: 34 Treffer – K3\.Oepnv ×9, K3\.Strassenbahn ×3, K3\.Taxi ×4, K3\.Mitfahren ×7, K3\.Polizeiwagen ×2, Test: Bus ×3, Test: Taxi ×6
+REST Menüs und Anzeige: 142 Treffer – K3\.Menue ×4, K3\.Aktionen ×3, K3\.Machbar ×4, K3\.Anzeige ×3, K3\.Karte3 ×3, uiFenster ×22, __spielUI ×11, __spiel\b ×19, Neu zum Testen ×49, Test: Menü ×3, Test: Aktion ×8, Test: Spiel ×13
+REST alte Platzhalter im Motor: 11 Treffer – karoZeig ×3, radioWeiter ×2, id="radio" ×1, zeitlupe ×5
+REST Fahren: 230 Treffer – K3\.Fahren ×2, K3\.Cockpit ×2, K3\.Wagentypen ×2, fahren3 ×11, einAus ×13, imAuto\b ×190, "cockpit"\s*: ×1, Test: Fahren ×9
+Gesamt: 1084 Treffer in /mnt/project-files/0-spielversionen/AKTUELL_2026-12-10-1200_testfassung.html
