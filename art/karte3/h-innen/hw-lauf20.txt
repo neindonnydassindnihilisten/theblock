@@ -1,4 +1,4 @@
-HW1 {"n":11,"jeBild":1,"mittel":33.94,"max":116.9}
+HW1 {"n":11,"jeBild":1,"mittel":36.55,"max":127.6}
 HW2 {"x":1035.87,"z":1037.1083333333258,"st":4.74,"drin":true} EG 4.74
 HW3 Proben 70 Innenwände EG 26 offen 0 []
 HW4 Räume 50 ohne Prüfpunkt 0 ohne Boden 0 [] Läufe [{"y0":4.915,"y1":6.84,"oben":6.84,"maxS":0.175},{"y0":6.84,"y1":6.84,"oben":6.84,"maxS":0},{"y0":8.94,"y1":7.015,"oben":8.94,"maxS":0.175}]

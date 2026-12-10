@@ -67,18 +67,28 @@ precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}out vec4 o;void
       if (orig.every(q => q === 0)) { Fz.fehler++; continue; }
       const yu = Math.min(orig[1], orig[41]), yo = Math.max(orig[1], orig[41]), y0 = Math.max(o.y0, yu), y1 = Math.min(o.y1, yo); if (y1 - y0 < 0.3) { Fz.ohneFeld++; continue; }   /* Befund 7: Loch nie höher als das Feld */
       const id = s.nr + ':' + out.length, w = wand(s.nr, o.i !== undefined ? o.i : f.wi);
-      const om = gemalt(f.key, orig, o, y0, y1);   /* Lauf H 20 (Frage 8): Loch auf das gemalte Fenster bzw. die gemalte Tür des Bildes (Tabelle), sonst wie vorher aus der Achse */
+      const om = gemalt(f.key, orig, o, y0, y1, A.g);   /* Lauf H 20 (Frage 8): Loch auf das gemalte Fenster bzw. die gemalte Tür des Bildes (Tabelle), sonst wie vorher aus der Achse */
       out.push(Object.assign({ o: om, w, id, orig, glas: o.art === 'fenster' ? (KAPUTT_GLAS.has(id) ? 0 : 1) : 0 }, f)); }
     if (FM === 'wand') for (const W of K.waende) for (const a of W.achsen) if ((a.r === 'B' || a.r === 'E') && a.v >= 0 && kitG[a.key]) { const orig = new Float32Array(48); gl.bindBuffer(gl.ARRAY_BUFFER, kitG[a.key].b); gl.getBufferSubData(gl.ARRAY_BUFFER, a.v * 32, orig); out.push({ o: null, key: a.key, v: a.v, j: 0, wi: W.i, nurWand: true, orig }); }   /* Gegenprobe: auch Mauerstücke aus */
     return out; }
   // Lauf H 20 (Frage 8, WH95): Rechteck des gemalten Fensters aus window.__fensterBild ([x0, x1, y0, y1] im Bild, von links und von oben) über die uv der Feldecken in die Welt.
   // Fenster: alle vier Kanten aus dem Bild; Türen: Breite und Oberkante aus dem Bild, unten bleibt der Boden der Öffnung (gemalte Stufe wird mit ausgeschnitten). Ohne Eintrag (Platzhalter rp_*) wie vorher.
-  const FB = FM === 'achse' ? null : (window.__fensterBild || null), FBz = { gemalt: 0, achse: 0 };
-  function gemalt(key, f, o, y0, y1) { const T = FB && FB[key]; if (!T) { FBz.achse++; return Object.assign({}, o, { y0, y1 }); }
+  const FB = FM === 'achse' ? null : (window.__fensterBild || null), FBz = { gemalt: 0, achse: 0, geklemmt: 0 };
+  function gemalt(key, f, o, y0, y1, g) { const T = FB && FB[key]; if (!T) { FBz.achse++; return Object.assign({}, o, { y0, y1 }); }
     const a = ecke(f, 0), b = ecke(f, 1), d = ecke(f, 5), du = b[3] - a[3], dv = d[4] - a[4]; if (Math.abs(du) < 1e-6 || Math.abs(dv) < 1e-6) { FBz.achse++; return Object.assign({}, o, { y0, y1 }); }
     const cl = v => Math.max(0, Math.min(1, v)), sA = cl((T[0] * 6 - a[3]) / du), sB = cl((T[1] * 6 - a[3]) / du), tA = cl((T[2] * 6 - a[4]) / dv), tB = cl((T[3] * 6 - a[4]) / dv);
     const s0 = Math.min(sA, sB), s1 = Math.max(sA, sB), sm = (s0 + s1) / 2, L = Math.hypot(b[0] - a[0], b[2] - a[2]), H = d[1] - a[1];
     const c = [a[0] + (b[0] - a[0]) * sm, a[2] + (b[2] - a[2]) * sm], yo = a[1] + H * Math.max(tA, tB), yu = o.art === 'tuer' ? y0 : a[1] + H * Math.min(tA, tB);
+    // WH96: steht eine Innenwand des Erzeugers vor dem gemalten Fenster, aber nicht vor seiner eigenen Öffnung (Achse), endet das Loch 6 cm vor der Wand (Fenster versetzt gegenüber der Achse;
+    // der Erzeuger kennt das gemalte Fenster nicht – Vorschlag für später: Erzeuger mit der Tabelle). Gemessen 6 von 783 Feldern in der Probe (HF8d).
+    const nx = -(b[2] - a[2]) / L, nz = (b[0] - a[0]) / L, ya = Math.min(yu, yo), yb = Math.max(yu, yo), oa = ((o.c[0] - a[0]) * (b[0] - a[0]) + (o.c[1] - a[2]) * (b[2] - a[2])) / (L * L) - o.b / 2 / L, ob = oa + o.b / L;
+    let k0 = s0, k1 = s1, clip = 0;
+    for (const W of (FM === 'ohneklemme' ? [] : (g && g.waende) || [])) { if (W.y1 <= ya + 0.05 || W.y0 >= yb - 0.05) continue; const ox = W.a[0] - W.b[0], oz = W.a[1] - W.b[1], ol = Math.hypot(ox, oz) || 1; if (Math.abs((ox * (b[0] - a[0]) + oz * (b[2] - a[2])) / (ol * L)) >= 0.5) continue;
+      const vorAlt = (W.y1 > o.y0 + 0.05 && W.y0 < o.y1 - 0.05);
+      for (const q of [W.a, W.b]) { const px = q[0] - a[0], pz = q[1] - a[2], ss = (px * (b[0] - a[0]) + pz * (b[2] - a[2])) / (L * L), dd = Math.abs(px * nx + pz * nz); if (dd > 0.15) continue;
+        if (!(ss * L > s0 * L + 0.05 && ss * L < s1 * L - 0.05)) continue; if (vorAlt && ss * L > oa * L + 0.05 && ss * L < ob * L - 0.05) continue;
+        if (ss < sm) k0 = Math.max(k0, ss + 0.06 / L); else k1 = Math.min(k1, ss - 0.06 / L); clip++; } }
+    if (clip && k1 - k0 > 0.3 / L) { const km = (k0 + k1) / 2; FBz.geklemmt++; return Object.assign({}, o, { c: [a[0] + (b[0] - a[0]) * km, a[2] + (b[2] - a[2]) * km], b: (k1 - k0) * L, y0: yu, y1: yo, gemalt: key, geklemmt: clip }); }
     FBz.gemalt++; return Object.assign({}, o, { c, b: (s1 - s0) * L, y0: yu, y1: yo, gemalt: key }); }
   const NULL48 = new Float32Array(48);
   function fensterAn(A) { if (!FEN || !A.fo || !A.fo.length) return; const st = {};
@@ -227,7 +237,7 @@ precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}out vec4 o;void
     return true; }
   function fensterAPI() { return {
     stuecke: nr => { const A = AKTIV.get(nr); return A && A.stuecke ? A.stuecke.map(q => ({ key: q.key, b: q.buf.b, n: q.buf.n })) : null; },   /* Lauf H 20: Rahmenstücke roh für die Prüfung HF8 (Loch in Bildkoordinaten) */
-    stat: () => ({ gemalt: FBz.gemalt, achse: FBz.achse, geschnitten: Fz.geschnitten, ohneFeld: Fz.ohneFeld, fehler: Fz.fehler, aus: FEN_AUS, modus: FM }),
+    stat: () => ({ gemalt: FBz.gemalt, achse: FBz.achse, geklemmt: FBz.geklemmt, geschnitten: Fz.geschnitten, ohneFeld: Fz.ohneFeld, fehler: Fz.fehler, aus: FEN_AUS, modus: FM }),
     haus: nr => { const A = AKTIV.get(nr); if (!A) return null; void 0; const fo = (A.fo || []).filter(F => F.o); return { oeffnungen: fo.filter(F => F.aus).length, ladentueren: fo.filter(F => F.aus && F.o.art === 'tuer' && F.o.r === 'L').length, glas: fo.filter(F => F.o.art === 'fenster').map(F => F.glas), laibung: A.laibung || 0, innenflaechen: A.innenflaechen || 0 }; },
     zerbrich: (nr, pt) => { const A = AKTIV.get(nr); if (!A) return false; let best = null, bd = 1.0; for (const F of A.glasF || []) { if (!F.glas) continue; const o = F.o, y = Math.max(o.y0, Math.min(o.y1, pt[1])), d = Math.hypot(o.c[0] - pt[0], o.c[1] - pt[2], y - pt[1]) - o.b / 2; if (d < bd) { bd = d; best = F; } }
       if (!best) return false; best.glas = 0; KAPUTT_GLAS.add(best.id); baueGlas(A); return true; },

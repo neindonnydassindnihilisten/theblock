@@ -5,9 +5,10 @@
 // nicht bedeckt ist, ist das Loch. Soll: art/karte3/h-innen/fensterbild.json (gemessen am Bild, unabhängig von der Schicht).
 //  HF8a jedes ausgeschnittene Feld eines Bildes aus der Tabelle: Loch = gemaltes Rechteck, jede Kante auf 0,015 (Bildbruchteil) genau
 //  HF8b Prüfstelle Pfandhaus L145 (Körper 102455): Schaufensterfeld l_schau2 erzeugt und ausgeschnitten, Markise (0,25–0,40 von oben) ganz gezeichnet, Loch nur unter der Markise
-//  HF8d keine Innenwand des Erzeugers steht vor einem Loch (Wandende in der Wandebene, quer zur Wand, im Bereich des Lochs und im selben Geschoss) – Fenster versetzt gegenüber der Achse
+//  HF8d kein Loch bekommt eine Innenwand des Erzeugers davor, die nicht schon vor seiner eigenen Öffnung (Achse) stand (Wandende in der Wandebene, quer zur Wand, im Bereich des Lochs,
+//       im selben Geschoss; Mengenvergleich wie LH29 – Wände vor der Öffnung des Erzeugers sind ein Befund des Erzeugers (HI2) und werden nur gezählt)
 //  HF8c genug gemessen: ≥ 10 erzeugte Häuser, ≥ 150 Felder mit Tabelle, ≥ 4 verschiedene Bildfamilien (g, e/k/p/ri, l_schau, l_tuer)
-// Gegenprobe: achse (?hausfenster=achse, Loch wie vorher aus der Achse) → HF8a und HF8b rot.
+// Gegenproben: achse (?hausfenster=achse, Loch wie vorher aus der Achse) → HF8a und HF8b rot; ohneklemme (?hausfenster=ohneklemme, WH96 aus) → HF8d rot.
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const datei = path.resolve(process.argv.slice(2).find(a => !a.startsWith('--')));
 const gi = process.argv.indexOf('--gegenprobe'), GEGEN = gi > 0 ? process.argv[gi + 1] : null;
@@ -57,23 +58,37 @@ const START = 'Bahnhofsvorplatz (Start)', NR = 102455, TUER = [402.9, 1571.5], G
         const hz = (u1 - u0) / N / 2, vz = (v1 - v0) / N / 2;   // halbe Rasterweite: Kante liegt zwischen Mittelpunkten
         const loch = frei ? [hx0 - hz, hx1 + hz, hy0 - vz, hy1 + vz].map(q => Math.round(q * 1000) / 1000) : null;
         // HF8d: Innenwand des Erzeugers vor dem Loch – Wandstück im selben Geschoss, das die Außenwand im Bereich des Lochs (±0,05 m) berührt (bis 0,15 m Abstand zur Wandebene)
-        let wandVor = 0; if (frei) { const g = H.gen.haus(nrF), sx = x => (x * 6 - U[0]) / (U[1] - U[0]), ty = y => (y * 6 - V[0]) / (V[1] - V[0]), sa = Math.min(sx(hx0), sx(hx1)), sb = Math.max(sx(hx0), sx(hx1)), ya = E0[1] + Hh * Math.min(ty(hy0), ty(hy1)), yb = E0[1] + Hh * Math.max(ty(hy0), ty(hy1));
-          for (const W of (g && g.waende) || []) { if (W.y1 <= ya + 0.05 || W.y0 >= yb - 0.05) continue;
-            for (const q of [W.a, W.b]) { const px = q[0] - E0[0], pz = q[1] - E0[2], ss = (px * dx + pz * dz) / (L * L), dd = Math.abs(px * nx + pz * nz); if (dd <= 0.15 && ss * L > sa * L + 0.05 && ss * L < sb * L - 0.05) { const ox = W.a[0] - W.b[0], oz = W.a[1] - W.b[1], ol = Math.hypot(ox, oz) || 1; if (Math.abs((ox * dx + oz * dz) / (ol * L)) < 0.5) wandVor++; } } } }
-        const F = { key: k, v: i / 8, nr: nrF, wandVor, feld: [u0, u1, v0, v1].map(q => Math.round(q * 1000) / 1000), loch, markiseFrei, flip: U[0] > U[1] };
+        let wandVor = 0, wandAlt = 0; const wx = []; if (frei) { const g = H.gen.haus(nrF), sx = x => (x * 6 - U[0]) / (U[1] - U[0]), ty = y => (y * 6 - V[0]) / (V[1] - V[0]);
+          const vor = (sa, sb, ya, yb) => { const out = new Set(); for (const W of (g && g.waende) || []) { if (W.y1 <= ya + 0.05 || W.y0 >= yb - 0.05) continue;
+              const ox = W.a[0] - W.b[0], oz = W.a[1] - W.b[1], ol = Math.hypot(ox, oz) || 1; if (Math.abs((ox * dx + oz * dz) / (ol * L)) >= 0.5) continue;
+              for (const q of [W.a, W.b]) { const px = q[0] - E0[0], pz = q[1] - E0[2], ss = (px * dx + pz * dz) / (L * L), dd = Math.abs(px * nx + pz * nz); if (dd <= 0.15 && ss * L > sa * L + 0.05 && ss * L < sb * L - 0.05) out.add(W.a.join() + '|' + W.b.join()); } } return out; };
+          const neuV = vor(Math.min(sx(hx0), sx(hx1)), Math.max(sx(hx0), sx(hx1)), E0[1] + Hh * Math.min(ty(hy0), ty(hy1)), E0[1] + Hh * Math.max(ty(hy0), ty(hy1)));
+          // Öffnung des Erzeugers in diesem Feld (Mitte im Viereck, Wandebene ±5 cm): mit ihr der Vergleich „vorher“
+          const og = ((g && g.oeffnungen) || []).find(o => { const px = o.c[0] - E0[0], pz = o.c[1] - E0[2], ss = (px * dx + pz * dz) / (L * L), ym = (o.y0 + o.y1) / 2; return ss > 0 && ss < 1 && Math.abs(px * nx + pz * nz) <= 0.05 && ym > E0[1] && ym < E0[1] + Hh; });
+          const altV = og ? vor(((og.c[0] - E0[0]) * dx + (og.c[1] - E0[2]) * dz) / (L * L) - og.b / 2 / L, ((og.c[0] - E0[0]) * dx + (og.c[1] - E0[2]) * dz) / (L * L) + og.b / 2 / L, og.y0, og.y1) : new Set();
+          wandAlt = altV.size; for (const w of neuV) if (!altV.has(w)) wandVor++;
+          // Wandenden in der Wandebene (alle Geschosshöhen des Lochs) als Bild-x – für die Ausnahme in HF8a (Loch endet vor einer Innenwand, WH96)
+          const ya = E0[1] + Hh * Math.min(ty(hy0), ty(hy1)), yb = E0[1] + Hh * Math.max(ty(hy0), ty(hy1));
+          for (const W of (g && g.waende) || []) { if (W.y1 <= ya + 0.05 || W.y0 >= yb - 0.05) continue; for (const q of [W.a, W.b]) { const px = q[0] - E0[0], pz = q[1] - E0[2], ss = (px * dx + pz * dz) / (L * L); if (Math.abs(px * nx + pz * nz) <= 0.15 && ss > 0 && ss < 1) wx.push(+((U[0] + ss * (U[1] - U[0])) / 6).toFixed(4)); } } }
+        const F = { key: k, v: i / 8, nr: nrF, wandVor, wandAlt, wx, L, feld: [u0, u1, v0, v1].map(q => Math.round(q * 1000) / 1000), loch, markiseFrei, flip: U[0] > U[1] };
         if (!TAB[k]) out.ohneTab++;
         out.felder.push(F); if (nrF === nr && k === 'l_schau2') out.l145 = F; } }
     out.erzeugt = H.erzeugt(nr); return out; }, [NR, TAB]);
   const mitTab = R.felder.filter(F => TAB[F.key]), fam = new Set(mitTab.map(F => F.key.startsWith('l_schau') ? 'S' : F.key.startsWith('l_tuer') ? 'L' : F.key.startsWith('g_') ? 'g' : 'og'));
-  const ab = mitTab.map(F => { const T = TAB[F.key], c = [Math.max(T[0], F.feld[0]), Math.min(T[1], F.feld[1]), Math.max(T[2], F.feld[2]), Math.min(T[3], F.feld[3])]; return { F, d: F.loch ? Math.max(...F.loch.map((q, j) => Math.abs(q - c[j]))) : 9 }; });
-  const schlecht = ab.filter(q => q.d > GENAU);
+  const ab = mitTab.map(F => { const T = TAB[F.key], c = [Math.max(T[0], F.feld[0]), Math.min(T[1], F.feld[1]), Math.max(T[2], F.feld[2]), Math.min(T[3], F.feld[3])]; return { F, c, d: F.loch ? Math.max(...F.loch.map((q, j) => Math.abs(q - c[j]))) : 9 }; });
+  // WH96: ein Loch darf an einer Seite vor einer Innenwand enden (6 cm davor, Wandende im gemalten Bereich); oben und unten und die andere Seite bleiben genau, kleiner, nie größer
+  const geklemmt = ab.filter(q => { if (q.d <= GENAU || !q.F.loch) return false; const T = TAB[q.F.key], l = q.F.loch, c = q.c, sx = 0.06 / q.F.L * (q.F.feld[1] - q.F.feld[0]);
+    if (Math.abs(l[2] - c[2]) > GENAU || Math.abs(l[3] - c[3]) > GENAU) return false; const li = Math.abs(l[0] - c[0]) > GENAU, re = Math.abs(l[1] - c[1]) > GENAU; void T;
+    const wand = x => q.F.wx.some(w => Math.abs(w - x) <= sx + GENAU); return (!li || (l[0] > c[0] && wand(l[0] - sx))) && (!re || (l[1] < c[1] && wand(l[1] + sx))); });
+  const schlecht = ab.filter(q => q.d > GENAU && !geklemmt.includes(q));
+  console.log('HF8a vor einer Innenwand geklemmt (WH96)', geklemmt.length, JSON.stringify(geklemmt.slice(0, 6).map(q => [q.F.nr, q.F.key, q.F.loch, q.c])));
   console.log('Gemessen', JSON.stringify({ haeuser: R.haeuser, felder: R.felder.length, mitTabelle: mitTab.length, ohneTabelle: R.ohneTab, ohneStuecke: R.ohneStuecke, familien: [...fam], groessteAbweichung: Math.max(0, ...ab.map(q => q.d)).toFixed(3) }));
   const jeKey = {}; for (const q of ab) { const j = jeKey[q.F.key] || (jeKey[q.F.key] = { n: 0, max: 0 }); j.n++; j.max = Math.max(j.max, q.d); }
   console.log('je Bild', Object.entries(jeKey).map(([k, j]) => k + ' ' + j.n + '×' + ' max ' + j.max.toFixed(3)).join(' | '));
   ok('HF8a', mitTab.length > 0 && !schlecht.length, schlecht.length + ' von ' + mitTab.length + ' Feldern neben dem gemalten Fenster, z. B. ' + JSON.stringify(schlecht.slice(0, 3).map(q => ({ key: q.F.key, nr: q.F.nr, loch: q.F.loch, soll: TAB[q.F.key], d: +q.d.toFixed(3) }))));
   ok('HF8a', R.ohneStuecke === 0, 'ausgeschnittene Felder ohne Rahmen: ' + R.ohneStuecke);
-  const wv = R.felder.filter(F => F.wandVor > 0); console.log('HF8d Innenwand vor dem Loch', wv.length, JSON.stringify(wv.slice(0, 5).map(F => [F.nr, F.key, F.loch])));
-  ok('HF8d', wv.length === 0, wv.length + ' Löcher mit einer Innenwand des Erzeugers davor, z. B. ' + JSON.stringify(wv.slice(0, 3).map(F => [F.nr, F.key, F.loch])));
+  const wv = R.felder.filter(F => F.wandVor > 0); console.log('HF8d Innenwand vor dem Loch (neu gegenüber der Öffnung des Erzeugers)', wv.length, 'schon vor der Öffnung des Erzeugers', R.felder.filter(F => F.wandAlt > 0).length, JSON.stringify(wv.slice(0, 5).map(F => [F.nr, F.key, F.loch])));
+  ok('HF8d', wv.length === 0, wv.length + ' Löcher mit einer Innenwand des Erzeugers davor, die vor seiner eigenen Öffnung nicht stand, z. B. ' + JSON.stringify(wv.slice(0, 3).map(F => [F.nr, F.key, F.loch])));
   console.log('L145', JSON.stringify(R.l145));
   ok('HF8b', R.erzeugt && !!R.l145, 'Schaufensterfeld l_schau2 von 102455 nicht ausgeschnitten gefunden');
   ok('HF8b', R.l145 && R.l145.markiseFrei === 0 && R.l145.loch && R.l145.loch[2] >= 0.40 - GENAU, 'Markise nicht ganz gezeichnet: ' + JSON.stringify(R.l145));
@@ -85,7 +100,7 @@ const START = 'Bahnhofsvorplatz (Start)', NR = 102455, TUER = [402.9, 1571.5], G
     await br.close();
     let rot = 0; for (const n of ['HF8a', 'HF8b', 'HF8c', 'HF8d']) { if (!E[n]) { console.log(n, '– (nicht erreicht)'); rot++; continue; } if (E[n].length) { rot++; console.log(n, 'ROT  ' + E[n].join(' · ').slice(0, 600)); } else console.log(n, 'ok'); }
     console.log('Datei', path.basename(datei), 'sha1', require('crypto').createHash('sha1').update(fs.readFileSync(datei)).digest('hex').slice(0, 12));
-    if (GEGEN) { const an = (E.HF8a && E.HF8a.length) && (E.HF8b && E.HF8b.length); console.log('GEGENPROBE ' + GEGEN + ': HF8a und HF8b ' + (an ? 'schlagen an' : 'SCHLAGEN NICHT AN')); process.exit(an ? 0 : 1); }
+    if (GEGEN) { const soll = GEGEN === 'ohneklemme' ? ['HF8d'] : ['HF8a', 'HF8b'], an = soll.every(n => E[n] && E[n].length); console.log('GEGENPROBE ' + GEGEN + ': ' + soll.join(' und ') + ' ' + (an ? 'schlägt an' : 'SCHLÄGT NICHT AN')); process.exit(an ? 0 : 1); }
     console.log(rot ? 'ROT (' + rot + ')' : 'ALLES GRÜN'); process.exit(rot ? 1 : 0);
   }
 })().catch(e => { console.error('FEHLER', e); process.exit(2); });

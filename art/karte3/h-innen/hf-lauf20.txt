@@ -1,5 +1,5 @@
 Ausgang {"oeffnungen":35,"ohneSchluessel":0,"felder":35,"nichtDa":true,"nullVor":0,"keys":11}
-HF1 {"nochGanz":0,"von":35,"stat":{"gemalt":740,"achse":5,"geschnitten":610,"ohneFeld":0,"fehler":0,"aus":false,"modus":null}}
+HF1 {"nochGanz":0,"von":35,"stat":{"gemalt":732,"achse":5,"geklemmt":8,"geschnitten":610,"ohneFeld":0,"fehler":0,"aus":false,"modus":null}}
 HF1 alle {"haeuser":11,"oeffnungen":607,"ganz":0,"bsp":[]}
 HF7 {"nullen":610,"schicht":610,"aktiv":11}
 HF4/5 {"oeff":35,"glasFenster":34,"glas0":34,"glas1":33,"r":true,"strahl":true,"laibung":140,"innen":144,"bru":[0.9,0.9],"nbru":28}
