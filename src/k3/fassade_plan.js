@@ -2,7 +2,7 @@
 // Eine Quelle für Bild, Loch und Durchgang (LH44): aus Raster (Achsen je Wand), Ladenarten und der Maßtabelle daten/haustypen.json entsteht je Laden die Ladenzone
 // (1–4 zusammenhängende Achsen um die Ladentür), je Achse ein Teil (Schaufenster, Ladentür, Haustür) mit Loch in m und dem Schlüssel des gezeichneten Teils, dazu das
 // durchgehende Band (Markise, Schild, Rollgitterkasten) über der ganzen Zone. Kein Zufall, keine Uhr: gleiche Daten, gleicher Plan.
-// Läuft in Node und im Browser. Nicht in der Spieldatei (10d(4): erst Probe an 4–6 Häusern, dann Okay des Projektinhabers). Wahlen WH101–WH105 (wahlen-h.md).
+// Läuft in Node und im Browser. In der Spieldatei nur mit Schalter MH_HF=1 (seit Lauf H 25, Probe; Hauptfassung ohne – 10d(4): erst Probe an 4–6 Häusern, dann Okay des Projektinhabers). Wahlen WH101–WH105 (wahlen-h.md).
 // Koordinaten: u in m längs der Wand ab Polygonpunkt P[W.i] (Richtung P[W.i] → P[W.i+1]), y in m über dem Fuß des Hauses (h.z).
 (function (wurzel) {
   'use strict';

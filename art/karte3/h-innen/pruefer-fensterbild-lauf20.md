@@ -22,4 +22,4 @@ Paket **ausgesetzt** (Wunsch des Projektinhabers 10.12., 03:14: Häuser nach ein
 21. Gegenproben für die Tabelle selbst und für fehlende Schlüssel fehlen.
 22. WH96 zu weit und lückenhaft; sauberer: der Erzeuger legt Türen und Fenster aus derselben Tabelle (behebt auch 15–17).
 
-**Behandlung:** nicht behoben – Paket ausgesetzt, Stand hinter Schalter `MH_HF=1` (Hauptfassung ohne). Die Punkte 2, 3, 4, 15–17, 22 gehören in den Bauzettel des Fassadensystems: **Öffnung, Türdurchgang und Bild aus einer Quelle** (das Bauteil bestimmt Loch und Durchgang zugleich), Bögen und geschlossene Fenster als eigene Teile.
+**Behandlung:** nicht behoben – Paket ausgesetzt, Stand hinter Schalter `MH_HF=1` (seit Lauf H 25: `MH_HF8=1`) (Hauptfassung ohne). Die Punkte 2, 3, 4, 15–17, 22 gehören in den Bauzettel des Fassadensystems: **Öffnung, Türdurchgang und Bild aus einer Quelle** (das Bauteil bestimmt Loch und Durchgang zugleich), Bögen und geschlossene Fenster als eigene Teile.

@@ -169,6 +169,8 @@
         neuFach();
         verkauf.length = 0; verkauf.push(...teil); lager0.length = 0; if (lagT) lager0.push(lagT); eintrag.halle = true;
       }
+      // MH-H HF: nur Gegenprobe 'hfumbenannt' (zweiter Prüfer Lauf H 25, Befund 6/8): Raum hinter dem Schaufenster nur in der Liste umbenennen – HF4 muss rot werden
+      if (hfJetzt.length && mut === 'hfumbenannt') for (const r of lager0.slice()) if (hfJetzt.some(q => drin(r.poly, q[0], q[1]))) { lager0.splice(lager0.indexOf(r), 1); verkauf.push(r); }
       // Lager mit neuer Wand (Lauf H 12, WH66; Frage 10 nach Vorschlag „neue Wand“): hat der Laden ab 40 m² keinen abgetrennten Raum, wird der von der Tür
       // entfernteste Raum (4 m² bis 40 % der Fläche, ohne Treppe, ohne Außentür, ein Ende im Raumgraph) mit einer Wand und einer Tür (1,0 m) abgetrennt
       if (!geteilt && flE >= 40 && mut !== 'keinewand2' && (VA[art[W.id]] || 'theke') !== 'halle' && E.stuecke) {
@@ -224,8 +226,6 @@
         if (flV0 < 15 && flL > flV0 && lager.length >= 2) { const mitte = r => r.poly.reduce((a2, q) => [a2[0] + q[0] / r.poly.length, a2[1] + q[1] / r.poly.length], [0, 0]);
           const fern = lager.filter(r => flaeche(r.poly) >= 4).sort((p2, q2) => { const a2 = mitte(p2), b2 = mitte(q2); return Math.hypot(b2[0] - o.c[0], b2[1] - o.c[1]) - Math.hypot(a2[0] - o.c[0], a2[1] - o.c[1]); })[0];
           if (fern) { for (const r of lager.filter(r => r !== fern)) verkauf.push(r); lager.length = 0; lager.push(fern); eintrag.umgedreht = true; } } }
-      // MH-H HF (Lauf H 25, HF4): ein Lager hinter einem Schaufenster der Ladenzone wird Verkauf (Nebenraum mit Schaufenster, Tür zum Laden bleibt); ein anderes bleibt Lager
-      if (hfJetzt.length && mut !== 'hfohnelager') for (const r of lager.slice()) if (hfJetzt.some(q => drin(r.poly, q[0], q[1]))) { lager.splice(lager.indexOf(r), 1); verkauf.push(r); eintrag.hfVerkauf = (eintrag.hfVerkauf || 0) + 1; }
       const pruefR = verkauf.concat(lager).map(r => raumK[alleR.indexOf(r)]);
       if (mut === 'keinlager') { verkauf.push(...lager); lager.length = 0; }
       if (geteilt) { eintrag.geteilt = geteilt.id; for (const r of verkauf.concat(lager)) if (r.laden) r.laeden = (r.laeden || [r.laden]).concat([W.id]); }

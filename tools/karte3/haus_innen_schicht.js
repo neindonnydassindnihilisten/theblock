@@ -33,6 +33,7 @@
     S.haeuser.push({ nr: K.nr, haus: K.haus || null, art: K.art, geschosse: K.geschosse, eg: r3(K.eg), og: r3(K.og), z: h.z, u: h.u, hoehe: h.h, p: h.p.map(q => [r3(q[0]), r3(q[1])]),
       tuer: K.tuer || null, laeden: (K.laeden || []).map(l => Object.assign({}, l)),
       waende: K.waende.map(W => ({ i: W.i, laenge: r3(W.laenge), art: W.art, og: W.og, achsen: W.achsen.map(a => ({ c: [r3(a.c[0]), r3(a.c[1])], b: r3(a.b), r: a.r, key: a.key, so: r3(a.so || 0), ge: r3(a.ge || 0), tb: r3(a.tb || 0), st: r3(a.st || 0) })) })) }); }
+  if (window.__fassadeTab && K3.FassadePlan) S.fassadeTab = window.__fassadeTab;   // MH-H HF (Lauf H 25): Fassaden-Plan nur mit MH_HF=1 – Schaufenster, Ladentür, Haustür aus dem Planer
   const gen = K3.InnenGen.erstelle(S, MODUS === 'hallenoffen' ? 'hallenoffen' : ''), SI = {};   /* MH-H H2a Lauf H 15: Gegenprobe HLW6 (?hausinnen=hallenoffen) */ for (const s of S.haeuser) { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const q of s.p) { a = Math.min(a, q[0]); b = Math.min(b, q[1]); c = Math.max(c, q[0]); d = Math.max(d, q[1]); } s.bb = [a, b, c, d]; SI[s.nr] = s; }
   // ---------- Geometrie ----------
   function imPolyH(x, z, P) { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
@@ -59,7 +60,7 @@ precision highp float;in vec2 vuv;in vec3 vc;in float vd;${NEBEL}out vec4 o;void
     const Y = j => j === 0 ? s.z : s.z + s.eg + (j - 1) * s.og;
     for (const o of A.g.oeffnungen) { if (o.art !== 'fenster' && !(o.art === 'tuer' && (o.r === 'T' || o.r === 'H' || (o.r === 'L' && LADEN_AUF)))) continue;   /* H2a: Ladentüren L offen (WH36 → H2) */ let f = null;
       for (const W of K.waende) { if (f) break; const ach = W.achsen.filter(a => a.r !== 'W'), m = ach.length, je = m ? W.og.length / m : 0;
-        for (let k = 0; k < m && !f; k++) { const a = ach[k]; if (Math.hypot(a.c[0] - o.c[0], a.c[1] - o.c[1]) > 0.01) continue; const ym = (o.y0 + o.y1) / 2; let j = 0; for (let jj = 1; jj < s.geschosse; jj++) if (ym >= Y(jj)) j = jj;
+        for (let k = 0; k < m && !f; k++) { const a = ach[k]; const oc = o.ac || o.c; if (Math.hypot(a.c[0] - oc[0], a.c[1] - oc[1]) > 0.01) continue;   /* MH-H HF: Feld über die Achsmitte (ac), das Loch kann im Plan neben ihr liegen */ const ym = (o.y0 + o.y1) / 2; let j = 0; for (let jj = 1; jj < s.geschosse; jj++) if (ym >= Y(jj)) j = jj;
           const key = j === 0 ? a.key : W.og[k * je + j - 1], v = j === 0 ? a.v : (W.ogv || [])[k * je + j - 1]; f = { key, v, j, wi: W.i }; } }
       if (!f || !(f.v >= 0) || !kitG[f.key]) { Fz.ohneFeld++; continue; }
       if (out.some(F => F.key === f.key && F.v === f.v)) { Fz.doppelt++; continue; }   /* Befund 2: zwei Öffnungen auf einem Feld – die zweite gar nicht (kein Loch ohne Rahmenschnitt) */
