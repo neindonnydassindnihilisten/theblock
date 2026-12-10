@@ -2364,6 +2364,16 @@ if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
         _k0 = next((i for i, o in enumerate(D['orte']) if o['n'] == 'Test: Fahren – Ich-Sicht (ein Lenkrad)'), 1)
         D['orte'].insert(_k0, _o)
 # MH-M M1b-10 Ende
+# MH-M N1 Anfang (Strang M, Auftrag 2026-12-10-0618-n1, Bauzettel docs/plan/bauzettel-leute-mh.md): Sprungpunkt am Markt für verschiedene Leute, Spiegel-Fehler und Polizei zu Fuß
+if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
+    _q = next((o for o in D['orte'] if o['n'].startswith('Test: Gesamt – Markt')), None) or next((o for o in D['orte'] if o['n'] == 'Test: Leute – Markt (Streit, Gefahr)'), None)
+    if _q:
+        D['orte'].insert(1, dict(n='Test: Leute – verschieden, Polizei zu Fuß', x=_q['x'], z=_q['z'], blick=_q.get('blick', 0.0), fest=1, neu=1, k='Neu zum Testen',
+            soll='N1/N2 (10.12.): Die Leute am Markt sehen verschieden aus – Jacke, Hose, Haut, Größe und Breite je Person, nach ihrer Gruppe (Arbeiter blau/orange, Geschäftsleute dunkel, Ältere beige/grau, Nachtschwärmer schwarz/lila/türkis …). '
+                 'Spring (Leertaste) oder renn: die anderen machen es nicht mehr nach (vorher sprangen alle mit). Ich-Sicht (V): die Leute sind jetzt auch dort zu sehen. '
+                 'Polizei: Streifenwagen grün mit weißem Dach; beim Zugriff steigen zwei Beamte in grüner Jacke und beiger Hose aus und kommen zu Fuß auf dich zu (Schleife: Sprungpunkt „Test: Spielrunde – Waffe, Leute, Polizei“).',
+            fehlt='Alle tragen noch dieselbe gezeichnete Puppe (ein Gesicht, eine Frisur), nur umgefärbt und gestreckt; keine Mützen, keine eigenen Bilder je Gruppe. Beamte zu Fuß sind nur zu sehen – treffen kann man sie noch nicht (eigener Schritt).'))
+# MH-M N1 Ende
 # MH-M Abend Anfang (Strang M, Auftrag 2026-12-09-1718-abend, strang-lauf.md Punkt 10: „Neu zum Testen“ zeigt nur die neuen Stellen der Stränge M/H und des Lichts):
 # die Sprungpunkte der Spielfassung vom 03.12. („Test: Spiel – …“) rücken in eine eigene Gruppe. Nur mit SPIEL=1 und MH_M=1; Lage, Reihenfolge und Inhalt bleiben gleich.
 if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
@@ -2690,6 +2700,36 @@ if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
     _k = html.rindex('</script></body></html>')
     html = html[:_k] + '</script><script>' + open('src/k3/beutel.js').read() + '\n;' + open('tools/karte3/beutel_schicht.js').read() + html[_k:]
 # MH-M U3b Ende
+# MH-M N1 Haken (Strang M, Auftrag 2026-12-10-0618-n1, Bauzettel docs/plan/bauzettel-leute-mh.md): Leute zeichnen ohne den Zustand der Spielfigur (N2) und je Person eigene Erscheinung (N1).
+# Motor bleibt unverändert; Einsätze an genau einer Stelle je Fundort. ?spiegel=1 = Gegenprobe N2 (Kopplung wieder an), ?leutebunt=0 = Gegenprobe N1 (alle gleich).
+if os.environ.get('MH_M') == '1' and os.environ.get('SPIEL') == '1':
+    _pk = subprocess.run([sys.executable, 'tools/pruef_kommentar.py', 'tools/karte3/leute_bunt.js'], capture_output=True, text=True)
+    assert _pk.returncode == 0, 'N1: Code im Zeilenkommentar (F86): ' + _pk.stdout
+    _ers = [
+        # N2 Ursache: die Leute werden mit figur() der Spielfigur gezeichnet; zustand() liest sp.luft/sp.rennt, puppeS/puppeV lesen sp.vy/sp.y – die Schleife setzte luft, rennt, vy nicht zurück
+        ("for(const p of LEUTE){if(Math.abs(p.x-eye[0])+Math.abs(p.z-eye[2])>160)continue;const m={x:sp.x,z:sp.z,g:gy,geht:sp.geht,ph:sp.phase,y:sp.y,ru:sp.rauchU,st:sp.steh};sp.geht=p.geht;",
+         "const N1SP=window.__n1spiegel;for(const p of LEUTE){if(Math.abs(p.x-eye[0])+Math.abs(p.z-eye[2])>160)continue;const m={x:sp.x,z:sp.z,g:gy,geht:sp.geht,ph:sp.phase,y:sp.y,ru:sp.rauchU,st:sp.steh,lu:sp.luft,re:sp.rennt,vy:sp.vy};if(!N1SP){sp.luft=false;sp.rennt=!!p.rennt;sp.vy=0}sp.geht=p.geht;"),
+        ("sp.y=m.y;sp.rauchU=m.ru;sp.steh=m.st}", "sp.y=m.y;sp.rauchU=m.ru;sp.steh=m.st;sp.luft=m.lu;sp.rennt=m.re;sp.vy=m.vy}"),
+        # N2: in der Ich-Sicht nur die eigene Figur weglassen, nicht die Leute
+        ("if(kam.modus===2)return;", "if(kam.modus===2&&!(figurTon&&!window.__n1spiegel))return;"),
+        # N1: Erscheinung je Läufer (Haken), rennen nach Tempo; danach Beamte zu Fuß dazu
+        ("ton:K3TON[m.farbe%8],y:bodenY(q.x,q.y)})}return}", "ton:window.__k3leuteTon?window.__k3leuteTon(m):K3TON[m.farbe%8],rennt:(m.v||0)>2.2,y:bodenY(q.x,q.y)})}if(window.__k3leuteZu)window.__k3leuteZu(LEUTE);return}"),
+        # N1: Farbe je Teil der Puppe und Statur (Größe s, Breite b); figurTon bleibt für alles andere ein Farbtripel
+        ("const T_=figurTon||[1,1,1]", "const T_=figurTon?(figurTon.ob?(figurTon.teil||figurTon.ob):figurTon):[1,1,1]"),
+        ("return[x+rechts[0]*sg*q[0]+nx*lage*.004,gy+Math.max(.01,q[1]+oy),z+rechts[2]*sg*q[0]+nz*lage*.004]",
+         "const FS=figurTon&&figurTon.ob?figurTon.s:1,FB=figurTon&&figurTon.ob?figurTon.b:1;return[x+rechts[0]*sg*q[0]*FB+nx*lage*.004,gy+Math.max(.01,q[1]*FS+oy),z+rechts[2]*sg*q[0]*FB+nz*lage*.004]"),
+        ("dq(R.tex,P,[[u[0],u[1]],[u[2],u[1]],[u[2],u[3]],[u[0],u[3]]],c*hell)}}",
+         "if(figurTon&&figurTon.ob)figurTon.teil=n==='kopf'?figurTon.ko:(n==='oberarm'||n==='unterarm'||n==='arm')?figurTon.arm:(n==='rumpf')?figurTon.ob:figurTon.un;dq(R.tex,P,[[u[0],u[1]],[u[2],u[1]],[u[2],u[3]],[u[0],u[3]]],c*hell);if(figurTon&&figurTon.ob)figurTon.teil=null}}"),
+        # N1: Streifenwagen in Polizeifarbe
+        ("AFARBE[c.nr%AFARBE.length])}", "(window.__k3autoFarbe&&window.__k3autoFarbe(c))||AFARBE[c.nr%AFARBE.length])}"),
+    ]
+    for _alt, _neu in _ers:
+        assert html.count(_alt) == 1, 'N1: Stelle im Motor nicht genau einmal gefunden (%d): %s' % (html.count(_alt), _alt[:70])
+        html = html.replace(_alt, _neu)
+    html = html.replace('<body>', '<body><script>window.__n1spiegel=new URLSearchParams(location.search).get("spiegel")==="1";</script>', 1)
+    _k = html.rindex('</script></body></html>')
+    html = html[:_k] + '</script><script>' + open('tools/karte3/leute_bunt.js').read() + html[_k:]
+# MH-M N1 Haken Ende
 # MH-L Licht Anfang (Auftrag 2026-12-09-1348-licht, Bauzettel docs/plan/bauzettel-licht.md, Okay 09.12., 13:58 „Okay, Schatten als Schraffur“; nur mit LICHT=1 und SPIEL=1).
 # Der Motor bleibt unverändert: Einsätze an genau einer Stelle je Fundort (sonst bricht der Bau ab). Ohne LICHT=1 ist die Datei byte-gleich wie vorher.
 #  1. Vertex-Shader gibt die Weltlage zusätzlich als vw aus; 2. NEBEL bekommt das Licht: dunst() rechnet zuerst lLicht() (Sonne, Schatten, Schraffur, Laternen, Fenster);

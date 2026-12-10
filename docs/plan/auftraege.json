@@ -43383,6 +43383,36 @@
     "f5": "Bild aus Sicht der Figur: Schulter-Sicht, Figur steht seitlich, Fadenkreuz auf dem Läufer → Treffer; umgedreht → Schuss ins Leere. Projektinhaber sieht es in der Mittagsfassung 12:00 (Sprungpunkt „Test: Spielrunde – Waffe, Leute, Polizei“).",
     "f6": "Kleinster Schritt: nur Test und, falls nötig, Schicht kampf_welt_schicht.js (hinter MH_HS=1). Nicht angefasst: welt_motor.html, fahren.js, Kerne, Karte, Bilder."
    }
+  },
+  {
+   "id": "2026-12-10-0618-n1",
+   "zeit": "2026-12-10 06:18",
+   "eingetragen": "2026-12-10 06:3x",
+   "wortlaut": "Geplanter Lauf Strang M (strang-lauf.md 6b, 10c/10d), Pakete N1 und N2 laut mechaniken-plan.md. Auftrag des Projektinhabers 10.12., 03:33: „Bitte mach auch wieder unterschiedliche NPCs rein und auch Polizei usw. Bis jetzt ist es immer noch überall der gleiche dude“; Fehler gemeldet 10.12., 03:33: Leute spiegeln die Eingaben des Spielers.",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "npc",
+   "deutung": "N2: Ursache bis zur Codezeile nachweisen und beheben (Haken beim Bau, Motor-Datei unverändert). N1: Passanten sehen verschieden aus (Kleidung oben/unten, Haut, Statur) aus der Nummer des Läufers, ohne neue Bilder; Polizei sichtbar: Beamte zu Fuß beim Zugriff in Uniform, Streifenwagen grün-weiß erkennbar.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "N2: Ursache bis zur Codezeile nachgewiesen; Welttest: Spieler rennt, springt – keine andere Figur übernimmt Zustand oder Haltung; Ausgangswert vor dem Bau rot; Gegenprobe (Kopplung wieder an) rot",
+     "status": "offen"
+    },
+    {
+     "nr": 2,
+     "text": "N1: in einem Bildausschnitt mit ≥ 10 Leuten ≥ 5 verschiedene Erscheinungen; Polizei erkennbar anders; Ausgangswert rot; Gegenprobe alle gleich rot",
+     "status": "offen"
+    },
+    {
+     "nr": 3,
+     "text": "Hauptfassung mit N1/N2 gebaut, Ladetest grün, Sprungpunkt „Test: …“ in Neu zum Testen",
+     "status": "offen"
+    }
+   ]
   }
  ]
 }
