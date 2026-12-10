@@ -1,10 +1,10 @@
 {
- "status": "frei",
- "start": "2026-12-10 05:49",
- "herzschlag": "2026-12-10 06:42",
+ "status": "läuft",
+ "start": "2026-12-10 06:49",
+ "herzschlag": "2026-12-10 06:49",
  "strang": "H",
- "auftrag": "2026-12-10-0549-schleife2",
- "paket": "Lauf H 23 Schluss: Spielrunde-Befunde 12/13 geschlossen (SR3e, SR9b), Welttest ALLES GRÜN auf 8201f2a02025, Gegenproben rot; Schicht und Hauptfassung unverändert",
+ "auftrag": "2026-12-10-0649-h24",
+ "paket": "Lauf H 24: Paket wählen (HF1-Vorbereitung oder Polizei als Ziel)",
  "notiz": "Lauf H 23 · Nächstes: Kurzstand H „Nächstes Paket“ (nach Lauf 23). Abnahme fremd rot wie bisher: Quellen-Check (anderes System), Übergabe-Pfade AKTUELL_2026-12-07/-09.",
- "ende": "2026-12-10 06:42"
+ "ende": ""
 }
