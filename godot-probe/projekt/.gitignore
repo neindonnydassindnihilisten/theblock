@@ -1,0 +1,6 @@
+# erzeugt aus der Fundament-Datei (tools/alles_bauen.sh)
+.godot/
+daten/
+tex/
+szenen/stadt.tscn
+szenen/figur.tscn
