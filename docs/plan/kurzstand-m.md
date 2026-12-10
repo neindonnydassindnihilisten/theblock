@@ -1,4 +1,25 @@
-# Kurzstand Strang M (Stand 10.12.2026, 07:0x – N1/N2 fertig gebaut: verschiedene Leute, Polizei zu Fuß, kein Spiegeln; nächstes Mittagsfassung 10:17, dann Ü1 mit M1b)
+# Kurzstand Strang M (Stand 10.12.2026, 08:xx – Ü1 Ein Speicherweg gebaut und auf der Probe geprüft; nächstes Mittagsfassung 10:17 mit Ü1, dann M1b-Rest/Ü2)
+
+## Stand Ü1 (Lauf M 10.12., 07:19–08:xx, Auftrag 2026-12-10-0719-ue1, Bauzettel `bauzettel-speicherweg-mh.md`)
+- **Ein Speicherweg:** `spielstand.js` Fassung 5 mit Anmeldung (`anmelden`, `anmelden_kern`, `abmelden`, `angemeldet`, `fehlende`) und Block `zusatz`. Angemeldet: **Leben** (Lebenspunkte, satt, Krankenhaus – neu `zustand_*` in `leben.js`), **Kesselhaus**, **Growhaus**, **Bauen** (`zustand_pruefe` herausgelöst), **Fortschritt** (`teil_statistik`), **Waffen und Munition** (`teil_waffen`: Besitz in Polizei II, Munition in schuss.js – vorher gar nicht gespeichert). Eine Stelle für Node und Seite: `melde_kerne_an` (gesamt_c.js bzw. menue_schicht.js).
+- Laden prüft jeden Teil vor dem Schreiben, Siegel deckt `zusatz`; Fassung 4 lädt weiter, alte Seiten übernehmen Kesselhaus/Growhaus/Bauen/Fortschritt einmal aus der Seite (W-Ü1-2, Befund 6).
+- Menü-Schicht: Seite ohne Teilzustände; Probe A11 „Laden (Seite neu)“ wartet, bis die Kerne angemeldet sind (Befund 1).
+- **In `erledigt_m` erst nach der Mittagsfassung** (10d). Probe `dist/probe-m.html` (mit `MH_H2=1 MH_HS=1`, Stand H bis Lauf 24). Die Hauptfassung baut der Lauf um 10:17 (Mittagsfassung) – dann mit Ü1.
+- **Offen (zweiter Prüfer Befund 3, nächstes Paket Ü1b):** eigene Autos (`autohaendler.js` besitz) und Getragenes/Abgelegtes (`inventar.js`) stehen noch in keinem Spielstand; `fehlende({ streng: true })` nennt sie (`SP.OFFEN`). Waffe in der Hand wird nicht gespeichert (Start mit Faust).
+
+## Gemessen (Ü1)
+- Node `test/k3-speicherweg.cjs` SW1–SW6: Ausgangswert **1 von 6** (`art/karte3/ue1/speicherweg-ausgangswert.txt`; SW5 war ohne Aussage grün), jetzt **6 von 6** (`speicherweg-lauf.txt`); Gegenproben leben_fehlt, satt, siegel, halb, alt, waffen **6 von 6 rot**.
+- Alte Node-Tests nach Ü1 (ohne Gegenproben-Nachlauf): spielstand 6/6 (Soll Fassung 5), stadtstand 5/5, basis 9/9, growhaus 10/10, bauen 11/11, statistik 7/7, menue 7/7. Gegenproben-Läufe von spielstand/stadtstand **nicht gemessen** (Zeit).
+- Welt auf `dist/probe-m.html`: `test/k3-speicherweg-welt.cjs` **3 von 3** (angemeldet 6 Teile, `fehlende()` leer, Seite ohne Teilzustände, Laden mit Neuladen: Leben 57, satt, Bargeld, Kesselhaus, Growhaus, Bauen gleich – `art/karte3/ue1/speicherweg-welt.txt`); Gegenprobe `seite` 0/3 rot; Fortschritt-Welttest 7/7 (`statistik-welt-ue1.txt`); Ladetest ok (`ladetest.txt`). Welttests Kesselhaus/Growhaus/Bauen umgestellt (lesen `staende[nr].zusatz`), **nicht gelaufen** (je 4–8 min).
+- Quellen-Check „spielstand“ nicht bestanden (`erfahrungen.md` geändert: nur Stand-Tabelle Abschnitt 23, gelesen); `--abgeglichen` in diesem Lauf verweigert – nicht umgangen.
+- Zweiter Prüfer: 11 Befunde – 1, 2 (Probe statt Hauptfassung, Hauptfassung 10:17), 4, 5 (tote Verweise; `menue.js` liest alte Seiten weiter, absichtlich), 6, 7, 8, 10 behoben; 3 teilweise (Waffen ja, Autos/Inventar offen); 9 offen (Basis prüft „Waffe zugleich im Lager und in der Hand“ beim Laden nicht – erst wichtig mit Inventar); 11 teilweise (Welttest mit Gegenprobe seite).
+
+## Abnahme (Ü1)
+- `TZ=Europe/Berlin python3 tools/abnahme.py 2026-12-10-0719-ue1`: Anforderungen 1–3 erfüllt, 4 teilweise (Hauptfassung baut die Mittagsfassung). Rot: Quellen-Check „spielstand“ (verweigert, s. o.); **Startbefehl** – mein Stempel von 07:2x ging verloren, weil ich `docs/plan/start.json` (gemeinsam mit H) vor dem Commit zurückgesetzt habe (LM54; nicht nachträglich neu gestempelt); Lesenachweis der Leseliste (nur Änderung von erfahrungen.md, verbindungen Grundsatz 9 und pruefer-vorlage gelesen – nicht nachgetragen, F16); Übergabe-Pfade AKTUELL_… (Projektordner, vorbestehend).
+
+## Sprungpunkte (Ü1)
+- Keine neuen Orte: Speichern wie bisher „Test: Kesselhaus – Bett (Schlafen, Speichern)“ und „Test: Menü – Speichern als Seite“; danach Esc → Laden.
+
 
 ## Stand N1/N2
 - **N1 und N2 gebaut und abgelegt** (Lauf M 10.12., 06:18–07:0x, Auftrag 2026-12-10-0618-n1, Bauzettel `bauzettel-leute-mh.md`). In `erledigt_m` erst, wenn sie in der Mittagsfassung 12:00 spielbar sind (10d).
@@ -18,7 +39,7 @@
 - Passen die Kleiderfarben je Gruppe und die grüne Polizei (W-N1-1/2)? Sollen Köpfe/Kleidung als gezeichnete Bilder kommen (fal, bis 5 – z. B. 3 Köpfe, Polizeiuniform, Trainingsanzug)?
 
 ## Nächstes
-- 10:17: Mittagsfassung (strang-lauf.md 10c/10d) mit allen fertigen Paketen (`MH_HS=1`, N1/N2 drin), danach Ü1 Speicherweg mit M1b, Ü2, Ü3, M1c.
+- 10:17: Mittagsfassung (strang-lauf.md 10c/10d) mit allen fertigen Paketen (`MH_HS=1`, N1/N2, M1b, **Ü1**), danach Ü1b (Autos, Inventar im Spielstand), Ü2, Ü3, M1c.
 
 ## Stand M1b
 - **M1b gebaut und abgelegt** (Lauf M 10.12., 03:18–05:0x, Auftrag 2026-12-10-0319-m1b, Bauzettel `bauzettel-aktionen-mh.md` Abschnitt 10; Wunsch 10.12., 01:52). In `erledigt_m` erst, wenn es in der Mittagsfassung 12:00 spielbar ist (strang-lauf.md 10d).
