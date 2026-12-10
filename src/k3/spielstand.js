@@ -106,7 +106,7 @@
     speichere(o = {}) {
       const r = this.kann(o); if (!r.ok) return r;
       // 6 Spielstunden vor, dann ein Schritt: die Kerne rechnen die Zeit nach (Mitternacht, Monat, Miete), bevor gelesen wird – die frische Welt beginnt genau dort
-      this.T.W.uhr.t += this.R.uhr_s; this.T.W.schritt(); this.z.gespeichert++;
+      { const W = this.T.W; if (typeof W.springe === 'function') W.springe(this.R.uhr_s); else { W.uhr.t += this.R.uhr_s; W.schritt(); } } this.z.gespeichert++;   // MH-M Ü2: über die Zeitsprung-Regel
       return { ok: true, stand: this.lies() };
     }
     // ---------- lesen: je Teil die Daten des Spielers (null, wenn der Kern fehlt) ----------

@@ -1,0 +1,12 @@
+=== Welttest Speicherweg (test/k3-speicherweg-welt.cjs) · probe-m.html · sha1 9bc5aa968aad · 2026-12-10T08:37:57.094Z ===
+WW0 angemeldet ["leben","basis","growhaus","bauen","waffen","autos","inventar","statistik"], fehlende [], Seitenfehler 0
+WW1 Menü nach „Neues Spiel“: spiel
+WW1 Seite {"nr":1,"schluessel":["nr","echt","t","ort","bar_pf","ruf","wohnung","entw"],"zusatz":["leben","basis","growhaus","bauen","waffen","autos","inventar","statistik"],"fassung":5} · Kerne vorher {"leben":57,"satt_bis":44603,"bar":17345}
+WW2 Menü vor dem Laden: pause
+WW2 Kerne nachher {"leben":57,"satt_bis":44603,"bar":17345}
+  ✓ WW0
+  ✓ WW1
+  ✓ WW2
+ERGEBNIS: 3 von 3 Prüfungen grün
+EXIT 0
+rc=0

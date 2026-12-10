@@ -1,0 +1,17 @@
+=== Prüfung Speichern und Laden A11a (test/k3-spielstand.cjs) ===
+  ✔ SP1 Hin und zurück – 16 Teile gleich nach dem Laden (Wohnung W1 mit Fach, Mietshaus M1, Betrieb L007, Labor, Ruf 4, Ware, Fund, Kleinkram, Anstellung L098, Sucht, Rausch); 9 Töpfe des Spielers je sauber und schwarz gleich; alle pruefe() 0
+  ✔ SP2 Speichern nur, wo es geht – Gewahrsam, Auto, Fahrgast (Bus, Bahn, Taxi), gesucht, Schicht, Tagelohn, Musik, Telefon-Auftrag, eigener Stand: nein (auch Entwickler), Uhr bleibt; 5,1 m und fremde Wohnung nein, 5,0 m und drinnen ja; Entwickler ohne Wohnung ja
+  ✔ SP3 Uhr – Speichern rückt die Uhr genau 6 Spielstunden vor, der Spielstand trägt die neue Zeit; Laden stellt die Uhr; Sucht und Rausch danach gleich
+  ✔ SP4 Laden prüft – andere Fassung, andere Saat, Welt mit Besitz, je fehlender Teil, kaputte Werte (Wohnung, Tasche, Pfennig, negativ, Konto schwarz, Fund, Labor, Betrieb), kein Spielstand: nein, Welt unverändert
+  ✔ SP5 Weiter nach dem Laden – nach dem Laden: Labor stellt her, Polizei II kennt den Unterschlupf, Miete kommt ins Mietfach, Anstellung mit Ausgangswert der neuen Welt
+  ✔ SP6 JSON und Geld – JSON hin und zurück gleich; zwei Ladungen gleiche Prüfsumme; Bargeld genau wie gespeichert (Startgeld weg), auch ohne Startgeld; geld.pruefe 0
+Gegenproben (Mutationen, test/k3-spielstand-mutationen.cjs):
+--- stadtstand
+=== Prüfung Speichern: Stadt-Zahlen A11b (test/k3-stadtstand.cjs) ===
+  ✔ ST1 Hin und zurück (Gesamtwelt) – Stadt gleich: 8662 Töpfe, 327 Läden (Pleite L007, Überfall L008), 3371 Häuser, 2478 Benannte, 15 Lieferungen, 9 Personen, Gerücht, 1 Tonnen, Flaschen, 1 Händler; Geld der Welt gleich (81384516.30 DM)
+  ✔ ST2 Gleichlauf (Welt ohne Zufall) – A und B 40 Spieltage gleich (8660 Töpfe, Pleite L007 wieder offen, Überfall L008; 91 s)
+  ✔ ST3 Laden prüft die Stadt – 107 verfälschte Stände abgelehnt, Welt jedes Mal unverändert (Spieler-Teil nicht geschrieben)
+  ✔ ST4 Alte Stände und Siegel – Stand ohne Stadt lädt (Stadt frisch, Spieler wie gespeichert); geänderte Stadt → Siegel; kaputter Spieler-Teil → Stadt nicht geschrieben; Siegel deckt die Stadt
+  ✔ ST5 Geld – jeder Topf der Welt (Stadt und Spieler) sauber und schwarz wie in A; Summe gleich; geld.pruefe 0; nichts gewaschen; zwei Ladungen gleiche Prüfsumme
+Gegenproben (Mutationen, test/k3-stadtstand-mutationen.cjs):
+rc= (Hauptprüfungen gelesen; Gegenproben-Lauf 09:4x abgebrochen, weil Ü2a den Kern änderte – Neulauf unten)

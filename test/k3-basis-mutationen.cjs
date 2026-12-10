@@ -20,7 +20,7 @@ const G = [
   ['Spielstand: Kesselhaus nicht erlaubt', "if (!o.entwickler && !this._wohnung() && !(T.Ba && T.Ba.stelle('bett')))", "if (!o.entwickler && !this._wohnung())", 'BA3', 'sp'],
   ['Schlafen 6 Stunden', "schlaf_s: 8 * H,", "schlaf_s: 6 * H,", 'BA4', 'kern'],
   ['Schlafen bei Fahndung', "if ((T.P && T.P.fahndung && T.P.fahndung.stufe) > 0) return 'gesucht';", "", 'BA4', 'kern'],
-  ['Schlafen ohne Nachrechnen', "W.uhr.t = t0 + this.R.schlaf_s; W.schritt();", "W.uhr.t = t0 + this.R.schlaf_s; if (T.Wi) T.Wi.minute = Math.floor(t0 / 60);", 'BA4', 'kern'],
+  ['Schlafen ohne Nachrechnen', "W.springe(this.R.schlaf_s);", "{ W.uhr.t = t0 + this.R.schlaf_s; if (T.Wi) T.Wi.minute = Math.floor(t0 / 60); }", 'BA4', 'kern'],
   ['fremde Kleidung erlaubt', "if (!this.kleider_.includes(k)) return this.nein('nicht_im_schrank');", "", 'BA5', 'kern'],
   ['Schrank merkt nichts', "!this.kleider_.includes(Q.kleidung)) this.kleider_.push(Q.kleidung); }", "false) this.kleider_.push(Q.kleidung); }", 'BA5', 'kern'],
   ['Waffe bleibt bei der Figur', "I.splice(i, 1); this.lag.waffen.push(w);", "this.lag.waffen.push(w);", 'BA6', 'kern'],

@@ -144,3 +144,8 @@
 - **W-Ü1b-1** Eigene Wagen stehen nach dem Laden dort, wo sie beim Speichern standen (Lage, Richtung, Zustand, Tuning, Farbe); ein Wrack bleibt in der Garage des Händlers (reparieren und holen wie vorher). Nicht gespeichert: Fahrt, Tempo, Wagen in der Hand fremder Leute.
 - **W-Ü1b-2** Autos und Inventar sind „nachgereicht“: ein Stand der Fassung 5 ohne sie (gespeichert mit Ü1, nur Probe) lädt weiter, Autos und Inventar fangen dann leer an. Die übrigen Teile bleiben streng (fehlt → abgelehnt, W-Ü1-4).
 - **W-Ü1b-3** Inventar: gespeichert werden Getragenes (Dinge und Beute), Tasche, Sturmhaube auf, Ablagen in Verstecken und Wohnungen; der Verdacht-Takt läuft nach dem Laden neu an. Waffen und Munition tragen ihren eigenen Teil (Ü1).
+
+## Ü2a Zeitsprung-Regel (Lauf M 10.12., 09:17, Auftrag 2026-12-10-0919-ue2) – entschieden nach Vorschlag, 09.–11.12., kippbar
+- **W-Ü2-1** Ereignisse aus einem Sprung tragen die Zeit ihres Geschehens; die Grenze 200 gilt je Spielminute des Geschehens (nicht je Minute der Uhr). Grund: so bleibt der Schutz gegen Kettenreaktionen, und nach Schlafen/Speichern geht nichts mehr verloren (vorher 299 verworfen in 10 Tagen).
+- **W-Ü2-2** Nach `springe` steht die Uhr auf Ziel + eine Runde (1 Spielsekunde), wie bei allen Sprungstellen vorher – keine Änderung an gespeicherten Ständen.
+- **W-Ü2-3** Ü2a stellt nur Schlafen und Speichern um; Taxi, Mitfahren, Bauen-Arbeit, Krankenhaus und Uhr-Taste folgen in Ü2b. `bauen.js` behält seinen Ausgang `_raus` (Entfernen nur nach Rückfrage).

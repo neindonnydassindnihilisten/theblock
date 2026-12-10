@@ -1,0 +1,15 @@
+== ohne_systeme
+  ✘ ZS1 – System bekam den Sprung nicht genau einmal mit von/bis: []
+5 von 6 grün
+== grenze_uhrminute
+  ✘ ZS2 – beim Vorlauf (10 × 1 Tag vorspulen) verworfen: 299
+  ✘ ZS3 – Meldungen für eine vergangene Minute über einen Minutenwechsel: 400 angenommen (Grenze 200) | 3 Tage am Stück: verworfen 321, größte Minute 4
+4 von 6 grün
+== jemin_geleert
+  ✘ ZS3 – Meldungen für eine vergangene Minute über einen Minutenwechsel: 400 angenommen (Grenze 200)
+5 von 6 grün
+== ohne_schritt
+  ✘ ZS1 – Uhr nach springe(3600): +3600 statt 3600 + eine Runde (wie die Sprungstellen vorher)
+  ✘ ZS2 – Messung zahnlos: nur 0 Bestellungen im Vorlauf
+  ✘ ZS6 – 1 von 476 Läden weichen über die Toleranz ab (Kasse 2 %, Ware 2 % bzw. 5 Stück), z. B. ["L231",[1980000,"1739,2981"],[2021700,"1724,2960"]] | Uhren gehen auseinander: 43201 / 43202
+3 von 6 grün

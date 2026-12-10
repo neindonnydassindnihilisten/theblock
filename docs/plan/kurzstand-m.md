@@ -1,4 +1,23 @@
-# Kurzstand Strang M (Stand 10.12.2026, 09:0x – Ü1b eigene Autos und Inventar im Spielstand, geprüft auf der Probe; nächstes Mittagsfassung 10:17 mit Ü1 + Ü1b, dann Ü2)
+# Kurzstand Strang M (Stand 10.12.2026, 09:4x – Ü2a Zeitsprung-Regel gebaut und geprüft; nächstes Mittagsfassung 10:17 mit Ü1 + Ü1b (+ Ü2a, siehe unten), dann Ü2b)
+
+## Stand Ü2a (Lauf M 10.12., 09:17–09:5x, Auftrag 2026-12-10-0919-ue2, Bauzettel `bauzettel-zeitsprung-mh.md`)
+- **Zeitsprung-Regel im Fundament:** `fundament.js` (MH-M Ü2) `Welt.springe(sekunden)` – Uhr auf Ziel, je System einmal `springe(von, bis, welt)` (falls vorhanden), dann ein Schritt (Uhr Ziel + eine Runde wie vorher, W-Ü2-2). `Ereignisse.melde` nimmt `t` (Zeit des Geschehens); Grenze 200 je Spielminute des Geschehens (W-Ü2-1), Zählung bleibt eine Spielwoche.
+- `wirtschaft.js` (MH-M Ü2): `lieferung_bestellt`/`lieferung_da` mit der Zeit ihrer Minute. **Die Flut kam aus der Wirtschaft, nicht aus `lieferwagen.js`** (LM42 korrigiert, LM59).
+- Schlafen (`basis.js`) und Speichern (`spielstand.js`) gehen über `W.springe`. **Ü2b offen:** Taxi, Mitfahren, Bauen-Arbeit, Krankenhaus, Uhr-Taste, übrige Eigenwege; Befund: `wirtschaft.js` setzt seine Minute erst im ersten Schritt – ein Sprung als allererster Schritt überspringt die Zeit.
+- Gegenproben anderer Tests auf die neue Stelle gesetzt (`k3-spielstand-mutationen.cjs` SP3/Befund 9, `k3-basis-mutationen.cjs` Schlafen) – LM60.
+- Probe `dist/probe-m.html` sha1 9bc5aa968aad (`LICHT=1 MH_M=1 MH_H=1 MH_H2=1 MH_HS=1`, Ü1 + Ü1b + Ü2a, Stand H bis Lauf 26). Hauptfassung unverändert (baut die Mittagsfassung).
+- **Für die Mittagsfassung (Lauf 10:17):** Ü2a ist im Zweig; der Bau nimmt es automatisch mit (kein eigener Schalter, Kernänderung). In `erledigt_m` erst nach der Mittagsfassung (10d).
+
+## Gemessen (Ü2a)
+- Node `test/k3-zeitsprung.cjs` ZS1–ZS6: Ausgangswert erste Fassung **1 von 6**, geschärfte Fassung auf altem Kern **2 von 6** (`art/karte3/ue2/zeitsprung-ausgangswert.txt`: 299 verworfen in 10 Tagessprüngen, 321 bei 3 Tagen am Stück); jetzt **6 von 6** (`zeitsprung-lauf.txt`: 0 verworfen, größte Minute 4); Gegenproben **4 von 4 rot** (`zeitsprung-gegenproben.txt`). ZS6 (Wirtschaft Sprung = Minutenweg) ist nur Wache, keine Aussage über Ü2a (zweiter Prüfer Befund 5).
+- Alte Node-Tests nach Ü2a: fundament grün, basis 9/9, bauen 11/11, speicherweg 6/6, spielstand 6/6, stadtstand 5/5 (Gegenproben-Läufe siehe `art/karte3/ue2/alte-tests-nach-ue2a.txt`).
+- Welt `test/k3-speicherweg-welt.cjs` auf der Probe **3 von 3** (Speichern im Browser über `springe`).
+- Gegenproben anderer Tests: `k3-basis-mutationen.cjs` **27 von 27** (auch „Schlafen ohne Nachrechnen“ auf der neuen Stelle); `k3-spielstand-mutationen.cjs` und `k3-stadtstand-mutationen.cjs` bei Laufende noch nicht fertig – **nicht gemessen**.
+- Ladetest auf der Probe 9bc5aa968aad **ok** (`ladetest-ue2a.txt`; zwei erste Läufe stürzten bei voller Speicherlast ab – 4 Gegenproben-Läufe gleichzeitig, nicht gewertet).
+- Zweiter Prüfer: 7 Befunde, alle eingearbeitet oder vermerkt (Bauzettel Abschnitt Prüfung).
+- Abnahme 09:5x: Anforderungen 1–3 erfüllt, 4 teilweise (Ü2b). Rot: Quellen-Check „zeitsprung“ (neu, nie abgeglichen), Startbefehl (derselbe Grund), Lesenachweis (Leseliste nicht ganz gelesen – F16, nicht nachgetragen), Übergabe-Pfade AKTUELL_… (vorbestehend).
+- Quellen-Check „zeitsprung“ nicht bestanden (neues System, nie abgeglichen) – nicht umgangen. Startbefehl lief nach der Prüfung, vor dem Kern.
+- Vor Ü2a gemessen (für die Mittagsfassung mit Ü1b): `k3-spielstand.cjs` 6/6, `k3-stadtstand.cjs` 5/5 (`alte-tests-nach-ue1b.txt`; Gegenproben-Lauf abgebrochen, Neulauf nach Ü2a).
 
 ## Stand Ü1b (Lauf M 10.12., 08:18–09:0x, Auftrag 2026-12-10-0818-ue1b, Bauzettel `bauzettel-speicherweg-mh.md` Abschnitt Ü1b)
 - **Eigene Autos und Inventar im Spielstand:** `spielstand.js` (MH-M Ü1b) `teil_autos(AH)`, `teil_inventar(I, Im)`, angemeldet in `melde_kerne_an` (Node und Seite); `menue_schicht.js` übergibt AH, I, Im (Gegenprobe `?ue1bGegenprobe=seite`). Damit ist `fehlende({ streng: true })` leer – Ü1 ist vollständig.
