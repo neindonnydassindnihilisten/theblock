@@ -1,10 +1,10 @@
 {
- "status": "frei",
- "start": "2026-12-10 09:49",
- "herzschlag": "2026-12-10 10:23",
+ "status": "läuft",
+ "start": "2026-12-10 10:49",
+ "herzschlag": "2026-12-10 10:49",
  "strang": "H",
- "auftrag": "2026-12-10-0949-hf1-probe",
- "paket": "Lauf H 27: HF1 Probe EG-Bausatz an 6 Läden hinter MH_HFP=1 – HP1–HP3 grün, Gegenproben rot, Bildrunde vorher/nachher, zweiter Prüfer 28 Befunde (7 behoben, Fragen 25–27); Stil nicht abgenommen (Frage 24); Hauptfassung unverändert",
- "notiz": "Lauf H 27 · Nächstes: Probe zum Projektinhaber (art/karte3/fassade/probe27/), ohne Okay nichts in die Spieldatei; 10:47 Ersatz Mittagsfassung, falls mittag in auto-lauf-mh.json nicht gesetzt; sonst offene Prüfer-Befunde ohne Design-Frage.",
- "ende": "2026-12-10 10:23"
+ "auftrag": "2026-12-10-1049-hfp-pruef",
+ "paket": "Lauf H 28: HFP Prüfer-Befunde ohne Design-Frage (Gegenprobe spiegelverkehrt/Eckvariante, Haus neu erzeugt, Sicht von oben)",
+ "notiz": "Lauf H 28 läuft",
+ "ende": ""
 }
