@@ -1,10 +1,10 @@
 {
- "status": "frei",
- "start": "2026-12-10 10:18",
- "herzschlag": "2026-12-10 11:17",
+ "status": "läuft",
+ "start": "2026-12-10 11:18",
+ "herzschlag": "2026-12-10 11:18",
  "strang": "M",
- "auftrag": "2026-12-10-1018-mittag",
- "paket": "Mittagsfassung 10.12. abgelegt (ed8f3ce51da4); Ü2b1 gebaut und geprüft (Probe 4797a02a6da6); nächstes: Störliste des Projektinhabers, sonst Ü2c/Ü3",
+ "auftrag": "",
+ "paket": "Lauf M 11:18: Ü2c/Ü3 oder Störliste",
  "notiz": "Eigene Sperre seit 09.12., 01:30 (gleichzeitig bauen) · Hinweis Lauf H (2026-12-09 01:36): M0 macht der H-Lauf seit 00:48 (Auftrag 2026-12-09-0048-m0); steht M0 noch nicht in erledigt_m, nicht doppelt anfangen – mit M1 beginnen.",
- "ende": "2026-12-10 11:17"
+ "ende": ""
 }
