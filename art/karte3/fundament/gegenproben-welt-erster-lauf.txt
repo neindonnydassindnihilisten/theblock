@@ -1,0 +1,10 @@
+rot (gut) pause_ohne_wirkung: Esc: Pause hält die Uhr an, Esc noch einmal läuft weiter | Entwickler-Modus: U +1 h über springe, K Flug an/aus, H Hilfen, Sprungpunkt | Flug: Leertaste hoch, Strg links runter | Speichern/Laden: Stand und Sicherung, gleiche Prüfsumme, veränderter Stand abgelehnt
+rot (gut) q_e_drehen_wieder: Q dreht nicht | E dreht nicht
+rot (gut) entwickler_immer: ohne Entwickler-Modus: U, K, H, N, X wirkungslos
+rot (gut) uhr_im_zeichnen: Esc: Pause hält die Uhr an, Esc noch einmal läuft weiter | Starttafel: Welt steht bis zum Knopf, dann läuft sie; ?entwickler=1 schaltet den Modus
+rot (gut) vier_sichten: V wechselt reihum 1 → 2 → 0 → 1 → 2
+rot (gut) ohne_sicherung: Speichern/Laden: Stand und Sicherung, gleiche Prüfsumme, veränderter Stand abgelehnt
+rot (gut) ohne_schutzfrage: Schutzfrage „Seite verlassen?“ gesetzt
+rot (gut) uhr_rueckwaerts: Uhr-Haken des Lichts: vorwärts als Zeitsprung, rückwärts abgelehnt
+Gegenproben FU10: 8 von 8 rot am richtigen Teil
+rc=0

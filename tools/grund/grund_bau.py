@@ -1,7 +1,7 @@
 # THE BLOCK – Bau der Grundfassung (Auftrag 2026-12-10-1357-systeme-raus): nur Stadt, Häuser, Licht; keine Spielsysteme.
 # Setzt wie tools/karte3/haeuser_probe.py die Körper aus haeuser.json in eine Kopie der Karte (art/karte3/l3) samt Sprungpunkten der Stadt,
 # und baut dann mit tools/grund/grund_welt.py (liest keine Systemdateien) und dem schlanken Motor tools/grund/grund_motor.html.
-"""Aufruf: python3 tools/grund/grund_bau.py [<haeuser.json>] [<arbeitsordner>] [--aus dist/der-block-grundfassung.html]"""
+"""Aufruf: python3 tools/grund/grund_bau.py [<haeuser.json>] [<arbeitsordner>] [--aus dist/der-block-fundament.html]   (Ziel seit dem Fundament, 10.12.: die Datei der Grundfassung wird nicht überschrieben)"""
 import math, json, os, sys, shutil, subprocess
 from shapely.geometry import Point, Polygon, MultiPolygon
 import shapely.ops
@@ -13,7 +13,7 @@ SOLL = {'altstadt': 'Altstadt (Block 224 und Nachbarn), Probe 7: kein Haus tiefe
         'platte': 'Platte Ost, Probe 7: zwei Höfe aus je vier Riegeln (5–6 Geschosse, Ecklücken 8 m), 24 m zwischen den Höfen; Hochhausgruppe zur Endstelle: drei vorn (das mit 18 Geschossen der Endstelle am nächsten), zwei dahinter, 22–25 m Abstand. kurze Parktaschen mit je eigener Zufahrt, Spielplatz und Kiosk stehen nur im Planbild.'}
 if __name__ == '__main__':
     ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(ROOT)
-    a = sys.argv[1:]; aus = a[a.index('--aus') + 1] if '--aus' in a else 'dist/der-block-grundfassung.html'; a = [x for x in a if x not in ('--aus', aus)]
+    a = sys.argv[1:]; aus = a[a.index('--aus') + 1] if '--aus' in a else 'dist/der-block-fundament.html'; a = [x for x in a if x not in ('--aus', aus)]
     H = json.load(open(a[0] if a else 'art/karte3/stadt-haeuser/haeuser.json')); ord_ = a[1] if len(a) > 1 else '/tmp/grundfassung-ordner'
     shutil.rmtree(ord_, ignore_errors=True); shutil.copytree('art/karte3/l3', ord_)
     K = json.load(open(os.path.join(ord_, 'karte.json'))); D = json.load(open('art/karte3/geo/stand-l2.json'))

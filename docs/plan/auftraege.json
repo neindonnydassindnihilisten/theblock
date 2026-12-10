@@ -45062,11 +45062,16 @@
    "zeit": "2026-12-10 18:32",
    "eingetragen": "2026-12-10 18:47",
    "system": "fundament",
-   "wortlaut": "Projektinhaber (Projekt-Chat, 10.12., 18:31): „sollen wir schon anfangen zu bauen während ich die fragen im thread beantworte oder wäre das problematisch?“ Auf den Vorschlag, das Fundament (Uhr, Speichern, Tasten, Spielschritt) in einem eigenen Thread mit Bauzettel und Okay zu starten, Karte und Häuser zu warten: (18:32) „Gut“. Grundlage Gesamtplan, Bauliste Stufe 1, B1-F1 bis B1-F4; Teil F, F3: Claude schlägt Spielschritt, Stufen, Ereignisweg im Bauzettel Fundament vor, gebaut wird erst nach Okay. Nach dem Bauzettel (18:46): „fang schonmal an zu bauen, was sicher gebaut werden kann“.",
+   "wortlaut": "Projektinhaber (Projekt-Chat, 10.12., 18:31): „sollen wir schon anfangen zu bauen während ich die fragen im thread beantworte oder wäre das problematisch?“ Auf den Vorschlag, das Fundament (Uhr, Speichern, Tasten, Spielschritt) in einem eigenen Thread mit Bauzettel und Okay zu starten, Karte und Häuser zu warten: (18:32) „Gut“. Grundlage Gesamtplan, Bauliste Stufe 1, B1-F1 bis B1-F4; Teil F, F3: Claude schlägt Spielschritt, Stufen, Ereignisweg im Bauzettel Fundament vor, gebaut wird erst nach Okay. Nach dem Bauzettel (18:46): „fang schonmal an zu bauen, was sicher gebaut werden kann“. Nach den Antworten auf den Karten (U und K bestätigt, 19:47) zum Bauzettel (19:50): „passt so“.",
    "okay": {
-    "wortlaut": "fang schonmal an zu bauen, was sicher gebaut werden kann",
-    "zeit": "2026-12-10 18:46",
-    "gilt": "Kern (Uhr, Schritt, Zufall, Stufen, Ereignisweg, Chronik, Zeitsprung, Speicherweg), Tastentabelle aus Teil F, leerer Rahmen der Warentabelle, Prüfungen. Nicht: Einbau in den Motor (wartet auf die Änderungen am Bauzettel)."
+    "wortlaut": "passt so",
+    "zeit": "2026-12-10 19:50",
+    "gilt": "ganzer Bauzettel Fundament einschließlich Einbau in den Motor der leeren Stadt (neue Spieldatei, Karte und Häuser unberührt).",
+    "vorher": {
+     "wortlaut": "fang schonmal an zu bauen, was sicher gebaut werden kann",
+     "zeit": "2026-12-10 18:46",
+     "gilt": "Kern, Tastentabelle, Rahmen Warentabelle, Prüfungen"
+    }
    },
    "anforderungen": [
     {
@@ -45105,15 +45110,38 @@
     {
      "nr": 3,
      "text": "Nach Okay: Fundament bauen auf der leeren Stadt, neue Spieldatei, Karte und Häuser unberührt; Prüfungen FU1–FU11 grün.",
-     "status": "teilweise",
-     "fehlt": "Einbau in den Motor, neue Spieldatei, FU8, FU10, FU11 – wartet auf Dudels Änderungen am Bauzettel",
-     "beleg": "Kern tools/fundament/fundament.js; test/fundament.cjs 8 von 9 (FU8 wartet auf den Motor); Gegenproben 30 von 30; art/karte3/fundament/kern-lauf.txt",
+     "status": "erfüllt",
+     "beleg": "Kern tools/fundament/fundament.js; Einbau in tools/grund/grund_motor.html (Okay 19:50), Spieldatei dist/der-block-fundament.html = Projektordner 0-spielversionen/2026-12-10-2034_fundament.html; test/fundament.cjs 9 von 9; test/fundament-welt.cjs 19 von 19 (Ausgangswert Grundfassung 2 von 18); Gegenproben Kern 30/30, Welt 9/9; FU11: Stadtdaten gleich der Grundfassung, 8 142 Körper, Sturzkarte 0, Reste 0; zweiter Prüfer 20:0x, Befunde 1–6 behoben (Bauzettel 5c)",
      "pruefung": [
       {
        "art": "befehl",
        "befehl": "node test/fundament.cjs | tail -1",
        "erwartet": [
-        "8 von 9 grün"
+        "9 von 9 grün"
+       ]
+      },
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/grund/pruef_reste.py dist/der-block-fundament.html | tail -1",
+       "erwartet": [
+        "Gesamt: 0 Treffer"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-fundament.md",
+       "enthaelt": [
+        "## 5c. Einbau in den Motor",
+        "19 von 19"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "tools/grund/grund_motor.html",
+       "enthaelt": [
+        "W.anmelden('spieler'",
+        "trifft(e,'pause')",
+        "keyboard.lock"
        ]
       }
      ]

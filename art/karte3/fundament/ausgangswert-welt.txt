@@ -1,0 +1,37 @@
+Ausgangswert FU10 an der Grundfassung (dist/der-block-grundfassung.html = 0-spielversionen/2026-12-10-1440_grundfassung-nur-stadt.html, md5 c0b3ec0e…), gemessen 10.12.2026 19:57 vor dem Einbau
+ROT  Fundament in der Spieldatei (window.__welt)
+ROT  fester Schritt: 1 s = 60 Runden, Uhr +30 s
+      {"fehler":"page.evaluate: TypeError: Cannot read properties of undefined (reading 'runde')"}
+ROT  Bilder treiben den Schritt (Runden steigen in 2,5 s)
+      [object Object]
+grün Laufen mit W (3 s, mehr als 4 m)
+      6.9 m
+ROT  Q dreht nicht
+      -2.199999999999998
+ROT  E dreht nicht
+      2.199999999999998
+ROT  V wechselt reihum 1 → 2 → 0 → 1 → 2
+      [1,2,3,0,1]
+ROT  1 bis 4 schalten keine Sicht
+      [0,1,2,3]
+ROT  ohne Entwickler-Modus: U, K, H, N, X wirkungslos
+      {"fehler":"page.evaluate: TypeError: Cannot read properties of undefined (reading 'uhr')"}
+ROT  Esc: Pause hält die Uhr an, Esc noch einmal läuft weiter
+      {"a":{"fehler":"page.evaluate: TypeError: Cannot read properties of undefined (reading 'uhr')"},"c":{"fehler":"page.evaluate: TypeError: Cannot read properties of undefined (reading 'uhr')"}}
+ROT  Entwickler-Modus: U +1 h über springe, K Flug an/aus, H Hilfen, Sprungpunkt
+      {"fehler":"page.evaluate: TypeError: window.__entwickler is not a function"}
+ROT  Flug: Leertaste hoch, Strg links runter
+      {"hoch":0,"runter":0,"m":1}
+ROT  Speichern/Laden: Stand und Sicherung, gleiche Prüfsumme, veränderter Stand abgelehnt
+      {"fehler":"page.evaluate: TypeError: window.__entwickler is not a function"}
+ROT  Schutzfrage „Seite verlassen?“ gesetzt
+      false
+ROT  Uhr-Haken des Lichts: vorwärts als Zeitsprung, rückwärts abgelehnt
+      {"fehler":"page.evaluate: TypeError: Cannot read properties of undefined (reading 'uhr')"}
+ROT  Seite 1 ohne Fehler (Browser und Fundament)
+      [] Fundament-Fehler -1
+ROT  Starttafel: Welt steht bis zum Knopf, dann läuft sie; ?entwickler=1 schaltet den Modus
+      {"st":{},"los":{"fehler":"page.click: Timeout 5000ms exceeded."}}
+grün Seite 2 ohne Fehler
+      []
+FU10 ROT: 2 von 18 Teilen (der-block-grundfassung.html)

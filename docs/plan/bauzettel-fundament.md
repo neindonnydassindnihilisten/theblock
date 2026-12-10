@@ -143,6 +143,36 @@ Okay 18:46 („fang schonmal an zu bauen, was sicher gebaut werden kann“). Geb
   14. `Math.hypot` ist nicht in jedem Browser bitgleich → ersetzt. Behoben.
   15. Entwickler-Tasten U (Uhr +1 h) und K (Flug): von Dudel bestätigt (10.12., 19:47). Strg+W auf Windows ist weiter nicht gemessen.
 
+## 5c. Einbau in den Motor (10.12., 19:52–20:35, Okay 19:50 „passt so“)
+- **Gebaut:** `tools/grund/grund_motor.html` angepasst (kein zweiter Motor), `tools/grund/grund_welt.py` bettet den Kern, die Tastentabelle und die Warentabelle ein, `tools/grund/grund_bau.py` baut nach `dist/der-block-fundament.html`. Die Grundfassung bleibt unverändert (Projektordner `2026-12-10-1440_grundfassung-nur-stadt.html`).
+- **Was jetzt anders ist:**
+  - Fester Schritt 60/s aus dem Fundament. Der Spieler ist ein System des Fundaments: Er bewegt sich nur im Schritt, steht im Spielstand und gibt den Stufen seine Stelle. Gezeichnet wird zwischen den letzten beiden Schritten. Das Zeichnen ändert keinen Spielzustand mehr; die Bodenhöhe der Figur wurde bis heute im Zeichnen nachgeführt.
+  - Die Uhr ist die des Fundaments. Licht und Himmel lesen sie wie vorher über `window.__uhr`. Vorstellen geht nur vorwärts als Zeitsprung; die Licht-Sprungpunkte springen nach dem Bild.
+  - Tasten nur über `daten/tasten.json`: Q und E drehen nicht, 1 bis 4 schalten keine Sicht, V reihum oben → Schulter → Brust, Pfeiltasten drehen und neigen die Kamera (von oben tun sie nichts), C tut nichts.
+  - Starttafel („Im Vollbild spielen (mit Tastensperre)“ oder „Im Fenster spielen“). `?direkt=1` überspringt sie.
+  - Esc: Pause. Uhr und Schritt stehen. Die Tafel hat Weiter, Vollbild, Speichern, Laden, „Vorigen Spielstand laden“ und den Schalter Entwickler-Modus. Gibt der Browser die Maus oder das Vollbild frei, geht das Spiel ebenfalls in die Pause.
+  - Entwickler-Modus über `?entwickler=1` oder den Schalter in der Pause. Nur dann wirken H, X, N, U (Uhr +1 h über den Zeitsprung), K (Flug; Leertaste hoch, Strg links runter) und der Klick auf den Stadtplan. In den Entwickler-Hilfen steht oben die Gruppe „Fundament“: Uhr +1 h, Probe-Punkte (3 500; nah rot, mittel gelb, fern grau), Speichern, Laden, Prüfsumme.
+  - Speichern im Browser: ein Stand plus Sicherung des vorigen. Ein veränderter Stand wird abgelehnt, mit Grund.
+  - Schutzfrage beim Schließen der Seite.
+- **Prüfung vorab geschrieben:** `test/fundament-welt.cjs` (FU10). Ausgangswert an der Grundfassung **2 von 18 Teilen** (`art/karte3/fundament/ausgangswert-welt.txt`), jetzt **19 von 19**. Der 19. Teil kam mit dem zweiten Prüfer dazu.
+- **Gegenproben:** `test/fundament-welt-gegenproben.cjs` **9 von 9** rot am richtigen Teil, Kern weiter **30 von 30**. `test/fundament.cjs` **9 von 9** (FU8: 0 direkte Tastenabfragen im Motor, vorher 44).
+- **FU11, Stadt unverändert:** Die Stadtdaten der neuen Datei sind gleich denen der Grundfassung; neu sind nur `tasten` und `waren`. 8 142 Körper, 135 Sprungpunkte. Sturzkarte alle Arten 0, Ausgabe gleich der Grundfassung. Reste-Prüfung 0.
+  - `pruef_reste.py` zählt `localStorage.getItem/setItem(SPEICHER | SPEICHER_VORHER)` nicht mehr als Rest; begründet in der Datei. An der Testfassung von 12:00 findet sie weiter alle 11 alten Stellen.
+- **Gemessen (Server, ohne Grafikkarte):** Runde mit 3 500 Probe-Punkten in der Spieldatei p99 2,0 ms, Spitze 3,8 ms. Bilder vorher und nachher: `art/karte3/fundament/bilder-vorher/`, `bilder-nachher/`. Die Stadt ist im Bild gleich (Schulter: 0 abweichende Bildpunkte in der Mitte).
+- **Zweiter Prüfer (Unteragent, 20:0x–20:15), behoben:**
+  1. Laden setzte die Figur unter einer Brücke auf die Platte → Bodenhöhe im Stand.
+  2. `window.__taste` war in einen Kommentar gerutscht → wieder da, Teil in FU10.
+  3. Licht-Sprungpunkte stellten die Uhr während des Zeichnens → Sprung erst nach dem Bild.
+  4. In der Pause wurde ein Schritt zu früh gezeichnet → letzter Stand.
+  5. Die Meldung „Vollbild ging nicht“ ging verloren; die Pausentafel wurde nach dem Verlassen des Vollbilds nicht neu gezeichnet → behoben.
+  6. Die Probe-Punkte zogen am Zufall der Welt (Prüfsumme) → eigener Zufall.
+- **Offen gelassen (Kleinigkeiten, Prüfer):**
+  - `?ort=`, `?x=`, `?uhr=` in der Adresse wirken auch ohne Entwickler-Modus (Prüfadressen).
+  - Zweimal Esc schneller als 0,35 s zählt nur einmal.
+  - Die Schutzfrage kommt auch direkt nach dem Speichern (so im Bauzettel).
+  - Laden schaltet die Probe-Punkte ab, auch wenn es scheitert.
+- **Nicht geprüft (geht hier nicht):** Maus fangen, Vollbild und Tastensperre im echten Browser; flüssiges Laufen. Das prüft Dudel. Strg+W auf Windows ist weiter offen.
+
 ## 6. Woran fertig
 - FU1 bis FU11 grün, alle Gegenproben rot.
 - Dudel kann die neue Datei öffnen, läuft wie in der Grundfassung durch die Stadt, und die Tasten tun, was in Teil F steht.

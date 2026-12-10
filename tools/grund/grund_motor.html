@@ -1,5 +1,5 @@
-<!doctype html><!-- THE BLOCK – Motor der Grundfassung (Auftrag 2026-12-10-1357-systeme-raus): aus tools/welt_motor.html; Fahren, Verkehr, Passanten, Cockpit, Radio, Zeitlupe und Karo-Probe sind entfernt, dazu eine Uhr nur für Tag und Nacht. --><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>THE BLOCK – Grundfassung</title>
+<!doctype html><!-- THE BLOCK – Motor der Grundfassung (Auftrag 2026-12-10-1357-systeme-raus): aus tools/welt_motor.html; Fahren, Verkehr, Passanten, Cockpit, Radio, Zeitlupe und Karo-Probe sind entfernt, dazu eine Uhr nur für Tag und Nacht. Seit 10.12. (Auftrag 2026-12-10-1832-fundament, Bauzettel docs/plan/bauzettel-fundament.md): Spielschritt, Uhr, Stufen, Ereignisweg und Speicherweg aus dem Fundament (tools/fundament/fundament.js), Tasten nur aus daten/tasten.json, Pause, Entwickler-Modus, Vollbild mit Tastensperre. --><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THE BLOCK – Fundament</title>
 <style>
 html,body{margin:0;height:100%;background:#efe9dc;overflow:hidden;font:14px/1.35 Georgia,serif;color:#2b2620}
 canvas{display:block;width:100vw;height:100vh;cursor:crosshair}
@@ -18,18 +18,21 @@ button{font:inherit;background:#efe9dc;border:1.5px solid #2b2620;border-radius:
 #namen{position:fixed;inset:0;pointer-events:none;overflow:hidden;display:none}#namen i{position:absolute;font-style:normal;transform:translate(-50%,-100%);white-space:nowrap;background:rgba(239,233,220,.9);border:1px solid #2b2620;border-radius:2px;padding:1px 6px;font-size:12px}#namen i.w{font-weight:bold;font-size:13px;background:rgba(43,38,32,.88);color:#efe9dc}
 #soll{left:50%;top:64px;transform:translateX(-50%);max-width:560px;display:none}#soll b.t{display:block;margin-bottom:3px}#soll .z{margin:2px 0}#soll .leg{margin-top:6px;font-size:12px;color:#3c352c}#soll .leg i{display:inline-block;width:11px;height:11px;border:1px solid #2b2620;vertical-align:-1px;margin:0 3px 0 8px}#soll .x{position:absolute;right:6px;top:2px;cursor:pointer}
 #karte{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(43,38,32,.55)}#karte canvas{width:auto;height:auto;max-width:94vw;max-height:94vh;border:2px solid #2b2620;cursor:crosshair;background:#efe9dc}#karte .zettel{left:12px;top:12px}
+#tafel{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(43,38,32,.45)}#tafel .zettel{position:static;min-width:320px;max-width:470px;padding:14px 18px}#tafel h2{margin:0 0 8px;font-size:20px;letter-spacing:.06em}#tafel button{display:block;width:100%;margin-top:6px;text-align:left}#tafel small{display:block;color:#6d6457;margin-top:10px}#tafel label{display:block;margin-top:10px;cursor:pointer}#tafel .meld{margin-top:8px;min-height:1.2em;color:#6d3a20}
+body:not(.entw) #dev{display:none}body:not(.entw) #sicht button[data-m="3"]{display:none}
 #fehler{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#efe9dc;padding:30px;text-align:center}
 </style></head><body>
 <canvas id="c"></canvas><canvas id="ego"></canvas><div id="rand"></div>
-<div class="zettel" id="kopf"><b>THE BLOCK · Grundfassung</b><small>Karte 3 · nur Stadt, ohne Spielsysteme</small></div>
+<div class="zettel" id="kopf"><b>THE BLOCK · Fundament</b><small>Karte 3 · leere Stadt mit Fundament</small></div>
 <div class="zettel" id="ort"></div>
-<div class="zettel" id="sicht"><button data-m="0">1 · Von oben</button><button data-m="1">2 · Schulter</button><button data-m="2">3 · Brust</button><button data-m="3">4 · Flug</button></div>
+<div class="zettel" id="sicht"><button data-m="0">Von oben</button><button data-m="1">Schulter</button><button data-m="2">Brust</button><button data-m="3">Flug (K)</button></div>
 <div class="zettel" id="mess"></div>
 <div class="zettel" id="hilfe"></div>
-<div class="zettel zu" id="dev"><b id="devkopf">Entwickler-Hilfen ▸ <span style="font-weight:normal;color:#6d6457">(H)</span></b><small>kein Teil des Spiels · <b style="display:inline">X</b> halten: Schnelllauf (mit Umschalt noch schneller) · <b style="display:inline">M</b> Karte · <b style="display:inline">Z</b> Uhr +1 h · <b style="display:inline">H</b> zuklappen</small><div id="devliste"></div></div>
+<div class="zettel zu" id="dev"><b id="devkopf">Entwickler-Hilfen ▸ <span style="font-weight:normal;color:#6d6457">(H)</span></b><small>kein Teil des Spiels, nur im Entwickler-Modus · <b style="display:inline">X</b> halten: Schnelllauf (mit Umschalt noch schneller) · <b style="display:inline">U</b> Uhr +1 h · <b style="display:inline">K</b> Flug · <b style="display:inline">N</b> Namen · <b style="display:inline">H</b> zuklappen</small><div id="devliste"></div></div>
 <div id="namen"></div>
 <div class="zettel" id="soll"></div>
-<div id="karte"><canvas id="kartebild"></canvas><div class="zettel"><b>Karte</b> (M oder Esc schließt) · Klick: dorthin springen · roter Punkt: du</div></div>
+<div id="karte"><canvas id="kartebild"></canvas><div class="zettel"><b>Stadtplan</b> (M oder Esc schließt) · roter Punkt: du · im Entwickler-Modus: Klick springt dorthin</div></div>
+<div id="tafel"><div class="zettel" id="tafelInhalt"></div></div>
 <div id="fehler"></div>
 <script>
 const T0=performance.now();
@@ -37,6 +40,12 @@ const D=__DATEN__;
 const cv=document.getElementById('c'),gl=cv.getContext('webgl2',{antialias:true,alpha:false});
 if(!gl){const f=document.getElementById('fehler');f.style.display='flex';f.textContent='Dieser Browser kann kein WebGL 2. Der Rohbau braucht das.';throw new Error('kein WebGL2')}
 const Q=new URLSearchParams(location.search);
+// ---------- Fundament (Auftrag 2026-12-10-1832-fundament): eine Welt mit festem Schritt (60 je Sekunde), Uhr, Stufen, Ereignisweg, Speicherweg ----------
+const W=Fundament.neueWelt({stunde:+(Q.get('uhr')??8)});Fundament.setzeWaren(D.waren);window.__welt=W;window.__fundament=Fundament;
+// Tasten nur über die Tabelle daten/tasten.json (Handlung → Stelle der Taste); Handlungen mit „entwickler“ wirken nur im Entwickler-Modus
+const TA=D.tasten,ENTW={an:Q.get('entwickler')==='1'},SPIELTASTEN=new Set(Object.values(TA).flatMap(t=>t.tasten));
+function an(h){const t=TA[h];if(!t||(t.entwickler&&!ENTW.an))return false;for(const k of t.tasten)if(taste[k])return true;return false}
+function trifft(e,h){const t=TA[h];return!!t&&(!t.entwickler||ENTW.an)&&t.tasten.includes(e.code)}
 // ---------- Rechnen ----------
 const V={sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],norm:a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l]}};
 function persp(fov,asp,n,f){const t=1/Math.tan(fov/2);return[t/asp,0,0,0,0,t,0,0,0,0,(f+n)/(n-f),-1,0,0,2*f*n/(n-f),0]}
@@ -250,21 +259,31 @@ function frei(x,z,r,y){return x>r&&z>r&&x<WX-r&&z<WZ-r&&feldtyp(x,z)!==4&&!block
 const sp={x:D.start[0],z:D.start[1],blick:D.start[2],geht:0,phase:0,y:0,vy:0,luft:false,steh:0,rauchU:0,lvx:0,lvz:0,rennt:false};
 const kam={modus:+(Q.get('m')??1),gier:D.start[2],neig:-.08,hoehe:+(Q.get('h')??48),abst:2.4,seite:.55,hoch:1.6,look:0,lookT:9};
 // Sicht 4 „Flug“ (Auftrag 2026-11-18-1017): freie Kamera; die Figur bleibt stehen
-const flug={x:0,y:0,z:0,tempo:30};window.__flug=flug;
+const flug={x:0,y:0,z:0,tempo:30};window.__flug=flug;let flugVorher=1;if(kam.modus===3&&!ENTW.an)kam.modus=1;if(!(kam.modus>=0&&kam.modus<=3))kam.modus=1;
 let AL=null;
-function sprung(i){const o=D.orte[i];if(!o)return;zeigeSoll(o);sp.x=o.x;sp.z=o.z;sp.blick=kam.gier=o.blick;sp.y=0;sp.vy=0;sp.luft=false;AL=null;steht=o.unten?hoehe(o.x,o.z):undefined;if(kam.modus===3){flug.x=sp.x;flug.z=sp.z+30;flug.y=bodenY(sp.x,sp.z)+35;kam.gier=0;kam.neig=-.85}}
+function sprung(i){const o=D.orte[i];if(!o)return;zeigeSoll(o);sp.x=o.x;sp.z=o.z;sp.blick=kam.gier=o.blick;sp.y=0;sp.vy=0;sp.luft=false;AL=null;steht=o.unten?hoehe(o.x,o.z):undefined;if(kam.modus===3){flug.x=sp.x;flug.z=sp.z+30;flug.y=bodenY(sp.x,sp.z)+35;kam.gier=0;kam.neig=-.85}fest()}
 if(Q.get('ort')!==null)sprung(+Q.get('ort'));if(Q.get('x')!==null){sp.x=+Q.get('x');sp.z=+Q.get('z')}if(Q.get('gier')!==null)sp.blick=kam.gier=+Q.get('gier');if(Q.get('neig')!==null)kam.neig=+Q.get('neig');
-const taste={};addEventListener('keydown',e=>{taste[e.code]=1;
- if(e.code==='Digit1')sicht(0);if(e.code==='Digit2')sicht(1);if(e.code==='Digit3')sicht(2);if(e.code==='Digit4')sicht(3);if(e.code==='KeyV')sicht((kam.modus+1)%4);if(e.code==='KeyN'&&!e.repeat)namenSchalten();if(e.code==='KeyH'&&!e.repeat)devSchalten();if(e.code==='KeyM'&&!e.repeat)karteSchalten();if(e.code==='Escape'&&karteOffen)karteSchalten(false);if(e.code==='Space'&&!e.repeat)sprungTaste();if(e.code==='KeyC')kam.seite=-kam.seite;if(e.code==='KeyZ'&&!e.repeat)uhr.t+=3600;if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault()});
+const taste={};addEventListener('keydown',e=>{
+ // Esc: offene Fenster schließen, sonst Pause an oder aus (nicht auf der Starttafel). Kam die Pause eben erst vom Verlust der Maus oder des Vollbilds, zählt dieselbe Taste nicht noch einmal.
+ if(trifft(e,'pause')){e.preventDefault();if(e.repeat)return;if(karteOffen){karteSchalten(false);return}if(TAFEL.art==='start')return;if(W.pausiert&&performance.now()-TAFEL.seit<350)return;pauseSchalten(!W.pausiert);return}
+ if(TAFEL.art)return;taste[e.code]=1;if(SPIELTASTEN.has(e.code))e.preventDefault();if(e.repeat)return;
+ if(trifft(e,'sicht'))sicht(kam.modus===3?flugVorher:(kam.modus+1)%3);if(trifft(e,'flug'))sicht(kam.modus===3?flugVorher:3);if(trifft(e,'stadtplan'))karteSchalten();
+ if(trifft(e,'namen'))namenSchalten();if(trifft(e,'hilfen'))devSchalten();if(trifft(e,'uhr_vor'))W.springe(3600);if(trifft(e,'springen')&&kam.modus!==3)sprungTaste();if(trifft(e,'schulter'))kam.seite=-kam.seite});
 addEventListener('keyup',e=>taste[e.code]=0);addEventListener('blur',()=>{for(const k in taste)taste[k]=0});
-let zieht=false;cv.addEventListener('mousedown',()=>{zieht=true;if(kam.modus>0&&cv.requestPointerLock)cv.requestPointerLock()});addEventListener('mouseup',()=>zieht=false);
-addEventListener('mousemove',e=>{if(kam.modus===0)return;if(document.pointerLockElement===cv||zieht){kam.gier+=e.movementX*.0032;kam.neig=Math.max(kam.modus===3?-1.55:-1.1,Math.min(kam.modus===3?1.3:.75,kam.neig-e.movementY*.0026))}});
-addEventListener('wheel',e=>{if(kam.modus===3)flug.tempo=Math.max(3,Math.min(400,flug.tempo*(e.deltaY>0?1/1.2:1.2)));else if(kam.modus===1)kam.abst=Math.max(1.2,Math.min(6,kam.abst+Math.sign(e.deltaY)*.2));else kam.hoehe=Math.max(20,Math.min(2600,kam.hoehe*(e.deltaY>0?1.12:1/1.12)))},{passive:true});
-const HILFE=['<b>W A S D</b> laufen · <b>Shift</b> rennen · <b>Mausrad</b> Kamerahöhe (bis über die ganze Stadt) · <b>1 2 3</b> oder <b>V</b> Sicht · <b>Leertaste</b> springen','<b>W A S D</b> laufen · <b>Maus</b> umsehen (Klick fängt die Maus, Esc gibt sie frei) · <b>Q E</b> drehen · <b>Shift</b> rennen · <b>Leertaste</b> springen · <b>Mausrad</b> Abstand · <b>C</b> Schulter wechseln','<b>W A S D</b> laufen · <b>Maus</b> umsehen · <b>Q E</b> drehen · <b>Shift</b> rennen · <b>Leertaste</b> springen','<b>Flug:</b> <b>Maus</b> schauen (Klick fängt die Maus, Esc gibt sie frei) · <b>W S</b> vor/zurück in Blickrichtung · <b>A D</b> seitwärts · <b>E Q</b> hoch/runter · <b>Shift</b> 4× schneller · <b>Mausrad</b> Grundtempo · <b>4</b> Flug, <b>1 2 3</b> zurück zur Figur'];
-function sicht(m){if(m===3&&kam.modus!==3){if(kam.modus===0){flug.x=sp.x;flug.z=sp.z+kam.hoehe*.35;flug.y=steht+kam.hoehe*.8;kam.gier=0;kam.neig=-.9}else{flug.x=eye[0];flug.y=eye[1]+2;flug.z=eye[2];kam.neig=Math.min(kam.neig,-.2)}}
- if(m!==0&&m!==3&&kam.modus===3)kam.neig=Math.max(-1.1,Math.min(.75,kam.neig));if(m!==0&&kam.modus===0&&m!==3)kam.gier=sp.blick;if(m===0&&document.pointerLockElement)document.exitPointerLock();kam.modus=m;document.querySelectorAll('#sicht button').forEach(b=>b.classList.toggle('an',+b.dataset.m===m));
- document.getElementById('hilfe').innerHTML=HILFE[m]+' · <b>N</b> Namen'+' · <b>Z</b> Uhr +1 h';document.getElementById('ego').style.display=m===2?'block':'none'}
-document.querySelectorAll('#sicht button').forEach(b=>b.onclick=()=>{sicht(+b.dataset.m);b.blur()});
+let zieht=false;cv.addEventListener('mousedown',()=>{zieht=true;if(kam.modus>0&&!W.pausiert)mausFangen()});
+// Maus fangen und freigeben: gibt der Browser die Maus frei (Esc, Fensterwechsel), geht das Spiel in die Pause; gibt das Spiel sie selbst frei, nicht
+const MAUS={eigen:false};function mausFangen(){if(!cv.requestPointerLock)return;try{const p=cv.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+function mausFrei(){if(document.pointerLockElement){MAUS.eigen=true;document.exitPointerLock()}}
+document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement)return;if(MAUS.eigen){MAUS.eigen=false;return}if(!TAFEL.art)pauseSchalten(true)});
+document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement)return;if(!TAFEL.art)pauseSchalten(true);else if(TAFEL.art==='pause')tafelZeigen('pause')});addEventListener('mouseup',()=>zieht=false);
+addEventListener('mousemove',e=>{if(kam.modus===0||W.pausiert)return;if(document.pointerLockElement===cv||zieht){kam.gier+=e.movementX*.0032;kam.neig=Math.max(kam.modus===3?-1.55:-1.1,Math.min(kam.modus===3?1.3:.75,kam.neig-e.movementY*.0026))}});
+addEventListener('wheel',e=>{if(W.pausiert)return;if(kam.modus===3)flug.tempo=Math.max(3,Math.min(400,flug.tempo*(e.deltaY>0?1/1.2:1.2)));else if(kam.modus===1)kam.abst=Math.max(1.2,Math.min(6,kam.abst+Math.sign(e.deltaY)*.2));else kam.hoehe=Math.max(20,Math.min(2600,kam.hoehe*(e.deltaY>0?1.12:1/1.12)))},{passive:true});
+const HILFE=['<b>W A S D</b> laufen · <b>Shift</b> rennen · <b>Leertaste</b> springen · <b>Mausrad</b> Kamerahöhe (bis über die ganze Stadt) · <b>V</b> Sicht · <b>M</b> Stadtplan · <b>Esc</b> Pause','<b>W A S D</b> laufen · <b>Maus</b> oder <b>Pfeiltasten</b> umsehen (Klick fängt die Maus) · <b>Shift</b> rennen · <b>Leertaste</b> springen · <b>Mausrad</b> Abstand · <b>V</b> Sicht · <b>M</b> Stadtplan · <b>Esc</b> Pause','<b>W A S D</b> laufen · <b>Maus</b> oder <b>Pfeiltasten</b> umsehen · <b>Shift</b> rennen · <b>Leertaste</b> springen · <b>V</b> Sicht · <b>M</b> Stadtplan · <b>Esc</b> Pause','<b>Flug:</b> <b>Maus</b> oder <b>Pfeiltasten</b> schauen · <b>W S</b> vor/zurück in Blickrichtung · <b>A D</b> seitwärts · <b>Leertaste</b> hoch · <b>Strg links</b> runter · <b>Shift</b> 4× schneller · <b>Mausrad</b> Grundtempo · <b>K</b> oder <b>V</b> zurück zur Figur'];
+function hilfeText(){document.getElementById('hilfe').innerHTML=HILFE[kam.modus]+(ENTW.an?' · <i>Entwickler:</i> <b>H</b> Hilfen · <b>K</b> Flug · <b>U</b> Uhr +1 h · <b>N</b> Namen · <b>X</b> Schnelllauf':'')}
+function sicht(m){if(m===3&&!ENTW.an)return;if(m===3&&kam.modus!==3){flugVorher=kam.modus;if(kam.modus===0){flug.x=sp.x;flug.z=sp.z+kam.hoehe*.35;flug.y=(steht??bodenY(sp.x,sp.z))+kam.hoehe*.8;kam.gier=0;kam.neig=-.9}else{flug.x=eye[0];flug.y=eye[1]+2;flug.z=eye[2];kam.neig=Math.min(kam.neig,-.2)}}
+ if(m!==0&&m!==3&&kam.modus===3)kam.neig=Math.max(-1.1,Math.min(.75,kam.neig));if(m!==0&&kam.modus===0&&m!==3)kam.gier=sp.blick;if(m===0)mausFrei();kam.modus=m;fest();document.querySelectorAll('#sicht button').forEach(b=>b.classList.toggle('an',+b.dataset.m===m));
+ hilfeText();document.getElementById('ego').style.display=m===2?'block':'none'}
+document.querySelectorAll('#sicht button').forEach(b=>b.onclick=()=>{if(!W.pausiert)sicht(+b.dataset.m);b.blur()});
 // Sprungpunkte in Gruppen (13.11., 23:57): „Stadt ansehen“ ganz oben und offen, die übrigen Gruppen zugeklappt; Klick auf eine Gruppe klappt sie auf
 {const d=document.getElementById('devliste'),REIHE=['Stadt ansehen','Offene Befunde','Brücken und Wasser','Plätze und Hang','Läden','Gebäude','Sonderbauten','Hochbahn und Durchfahrten','Start und Viertel'],G={};
  D.orte.forEach((o,i)=>{const k=o.k||'Weitere';(G[k]||(G[k]=[])).push(i)});
@@ -275,6 +294,53 @@ document.querySelectorAll('#sicht button').forEach(b=>b.onclick=()=>{sicht(+b.da
 // Entwickler-Hilfen auf- und zuklappen (13.11., 16:12: „überdeckt den halben Screen und man kann ihn nicht ausschalten“) – Klick auf den Kopf oder Taste H; zu beim Start
 function devSchalten(){const d=document.getElementById('dev');d.classList.toggle('zu');document.getElementById('devkopf').firstChild.textContent=d.classList.contains('zu')?'Entwickler-Hilfen ▸ ':'Entwickler-Hilfen ▾ '}
 document.getElementById('devkopf').onclick=devSchalten;window.__dev=devSchalten;
+// ---------- Starttafel und Pause (Esc), schlicht; die gestaltete Pause mit Einstellungen kommt mit Stufe 3 (Bauzettel Fundament 2.7) ----------
+const TAFEL={art:null,seit:0,meld:''},SPEICHER='theblock.spielstand',SPEICHER_VORHER='theblock.spielstand.vorher';
+const sperreDa=()=>!!(navigator.keyboard&&navigator.keyboard.lock);
+// Vollbild mit Tastensperre (Bauzettel 2.8, gemessen 10.12., 18:45 auf dem Mac: hält sogar ⌘+W): nur auf Knopfdruck; Esc zwei Sekunden halten verlässt das Vollbild
+async function vollbild(){try{await document.documentElement.requestFullscreen()}catch(e){TAFEL.meld='Vollbild ging nicht: '+e.message;return false}
+ if(sperreDa()){try{await navigator.keyboard.lock()}catch(e){TAFEL.meld='Tastensperre ging nicht: '+e.message}}return true}
+function tafelZeigen(art){TAFEL.art=art;TAFEL.seit=performance.now();const t=document.getElementById('tafel'),i=document.getElementById('tafelInhalt');if(!art){t.style.display='none';return}
+ const vb=sperreDa()?'Im Vollbild spielen (mit Tastensperre)':'Im Vollbild spielen';
+ if(art==='start')i.innerHTML='<h2>THE BLOCK</h2><div>Leere Stadt mit Fundament: Uhr, Pause, Speichern, Tasten aus der Tabelle.</div><button data-los="vollbild">▶ '+vb+'</button><button data-los="fenster">▶ Im Fenster spielen</button>'
+  +'<small>Esc: Pause. Im Vollbild: Esc zwei Sekunden halten verlässt das Vollbild. Die Tastensperre (Chrome und Edge) hält dort auch Strg+W ab; beim Schließen der Seite fragt das Spiel nach.</small>';
+ else i.innerHTML='<h2>Pause</h2><div>'+uhrText()+'</div><button data-los="weiter">▶ Weiter</button>'+(document.fullscreenElement?'':'<button data-los="vollbild">'+vb+'</button>')
+  +'<button data-los="speichern">Spielstand speichern</button><button data-los="laden">Spielstand laden</button><button data-los="vorher">Vorigen Spielstand laden (Sicherung)</button>'
+  +'<label><input type="checkbox" data-los="entw"'+(ENTW.an?' checked':'')+'> Entwickler-Modus (H Hilfen, K Flug, U Uhr +1 h, N Namen, X Schnelllauf)</label><div class="meld"></div>';
+ const m=i.querySelector('.meld');if(m)m.textContent=TAFEL.meld||'';t.style.display='flex'}
+function weiter(){TAFEL.meld='';tafelZeigen(null);for(const k in taste)taste[k]=0;fest();W.pause(false)}   // die Maus fängt ein Klick ins Bild (wie vorher)
+function pauseSchalten(an){if(TAFEL.art==='start')return;if(an){if(TAFEL.art==='pause')return;W.pause(true);for(const k in taste)taste[k]=0;mausFrei();tafelZeigen('pause')}else weiter()}
+document.getElementById('tafel').addEventListener('click',async e=>{const b=e.target.closest('[data-los]');if(!b)return;const was=b.dataset.los;
+ if(was==='entw'){entwickler(b.checked);return}if(was==='vollbild'){if(await vollbild())weiter();else tafelZeigen(TAFEL.art);return}if(was==='fenster'||was==='weiter'){weiter();return}
+ const r=was==='speichern'?spielstandSpeichern():spielstandLaden(was==='vorher');
+ TAFEL.meld=r.ok?(was==='speichern'?'Gespeichert: ':was==='vorher'?'Vorigen Stand geladen: ':'Geladen: ')+uhrText():(was==='speichern'?'Nicht gespeichert: ':'Nicht geladen: ')+r.grund;tafelZeigen('pause')});
+// Schutzfrage beim Schließen der Seite (Netz für Fenster-Betrieb und Browser ohne Tastensperre)
+addEventListener('beforeunload',e=>{e.preventDefault();e.returnValue=''});window.__schutz=true;
+// Entwickler-Modus: ?entwickler=1 oder Schalter in der Pause. Nur dann wirken H, X, N, U, K (Tabelle: „entwickler“) und der Klick auf den Stadtplan
+function entwickler(an){if(an===undefined)return ENTW.an;ENTW.an=!!an;document.body.classList.toggle('entw',ENTW.an);
+ if(!ENTW.an){if(kam.modus===3)sicht(flugVorher);namenSchalten(false);probeSchalten(false);if(!document.getElementById('dev').classList.contains('zu'))devSchalten()}hilfeText();return ENTW.an}
+document.body.classList.toggle('entw',ENTW.an);
+// Speichern (Bauzettel 2.6): ein Spielstand im Browser plus Sicherung des vorigen; Laden prüft erst alles (Fundament), ändert sonst nichts und nennt den Grund
+function spielstandSpeichern(){probeSchalten(false);let text;try{text=W.speichere()}catch(e){return{ok:false,grund:'Fehler beim Speichern ('+e.message+')'}}
+ try{const alt=localStorage.getItem(SPEICHER);if(alt!==null)localStorage.setItem(SPEICHER_VORHER,alt);localStorage.setItem(SPEICHER,text)}catch(e){return{ok:false,grund:'der Browser lässt nicht speichern ('+e.message+')'}}return{ok:true}}
+function spielstandLaden(vorher){let text=null;try{if(vorher)text=localStorage.getItem(SPEICHER_VORHER);else text=localStorage.getItem(SPEICHER)}catch(e){return{ok:false,grund:'der Browser lässt nicht lesen ('+e.message+')'}}
+ if(text===null)return{ok:false,grund:vorher?'keine Sicherung da':'kein Spielstand gespeichert'};probeSchalten(false);const r=W.lade(text);if(r.ok)fest();return r}
+window.__speichern=spielstandSpeichern;window.__laden=spielstandLaden;window.__entwickler=entwickler;window.__pause=pauseSchalten;window.__tafel=()=>TAFEL.art;
+// Probe-Punkte (Bauzettel 2.3): 3 500 Punkte ohne Bild zum Ansehen der Stufen, nur im Entwickler-Modus; kein Spielsystem, nicht im Spielstand (eigener Zufall außerhalb der Welt, Befund 7)
+const PROBE={an:false,punkte:[],n:3500};
+function probeSchalten(an){an=an===undefined?!PROBE.an:!!an;if(an===PROBE.an)return;PROBE.an=an;
+ if(!an){W.abmelden('probe');for(const p of PROBE.punkte)W.stufen.weg(p.id);PROBE.punkte=[];return}
+ const z=Fundament.zufall(3500);for(let i=0;i<PROBE.n;i++){const p={id:'probe'+i,x:z.zahl()*WX,z:z.zahl()*WZ,w:z.zahl()*6.283,r:W.runde,y:0};p.y=hoehe(p.x,p.z);PROBE.punkte.push(p);W.stufen.figur(p.id,p.x,p.z)}
+ W.anmelden('probe',{reihe:'leute',ohneZustand:true,schritt(){for(const p of PROBE.punkte){if(!W.stufen.istDran(p.id))continue;const d=(W.runde-p.r)*Fundament.DT;p.r=W.runde;   // nah jede Runde, mittel jede sechste, fern einmal je Spielminute
+  p.w+=(z.zahl()-.5)*Math.min(d,20)*.5;p.x+=Math.sin(p.w)*1.4*d;p.z-=Math.cos(p.w)*1.4*d;if(p.x<0||p.x>WX){p.w=-p.w;p.x=Math.min(WX,Math.max(0,p.x))}if(p.z<0||p.z>WZ){p.w=Math.PI-p.w;p.z=Math.min(WZ,Math.max(0,p.z))}
+  p.y=hoehe(p.x,p.z);W.stufen.figur(p.id,p.x,p.z)}}})}
+// Gruppe „Fundament“ ganz oben in den Entwickler-Hilfen (Regel 16: Abkürzungen gleich mitbauen)
+{const d=document.getElementById('devliste'),g=document.createElement('details');g.open=true;g.className='neu';const sm=document.createElement('summary');sm.textContent='Fundament (neu, 10.12.)';g.appendChild(sm);
+ const meld=document.createElement('small');const zeig=(r,t)=>{meld.textContent=r.ok?t:'Nicht geklappt: '+r.grund};
+ for(const[t,fn]of[['Uhr +1 h (Zeitsprung, wie U)',()=>zeig({ok:W.springe(3600),grund:'Sprung abgelehnt'},'Uhr: '+uhrText())],['Probe-Punkte an/aus (3 500; nah rot, mittel gelb, fern grau)',()=>{probeSchalten();zeig({ok:true},PROBE.an?'Probe-Punkte an':'Probe-Punkte aus')}],
+   ['Spielstand speichern',()=>zeig(spielstandSpeichern(),'Gespeichert: '+uhrText())],['Spielstand laden',()=>zeig(spielstandLaden(false),'Geladen: '+uhrText())],['Prüfsumme der Welt',()=>zeig({ok:true},'Prüfsumme '+W.pruefsumme()+' · Runde '+W.runde)]]){
+  const b=document.createElement('button');b.textContent='→ '+t;b.onclick=()=>{fn();b.blur()};g.appendChild(b)}
+ g.appendChild(meld);d.insertBefore(g,d.firstChild)}
 const GRAV=11;
 // Springen, ganz einfach (Stand der Probe, 12.11., 17:26): keine Puste, keine Fitness, kein Sturz. Weitere Mechaniken werden einzeln entworfen.
 // Soll-Text am Sprungpunkt (14.11., 20:59: „eine Beschreibung wie es aussehen sollte“): was man hier sieht, was noch fehlt, dazu die Farben des Rohbaus
@@ -286,42 +352,56 @@ let karteOffen=false,karteIm=null;
 function karteZeichnen(){if(!karteOffen||!karteIm)return;const c=document.getElementById('kartebild'),x=c.getContext('2d'),f=c.width/WX;x.drawImage(karteIm,0,0,c.width,c.height);
  D.orte.forEach(o=>{if(!o.neu)return;x.fillStyle='#f2c230';x.strokeStyle='#2b2620';x.beginPath();x.arc(o.x*f,o.z*f,5,0,7);x.fill();x.stroke()});
  const px=sp.x*f,pz=sp.z*f;x.fillStyle='#c0392b';x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(px,pz,7,0,7);x.fill();x.stroke();x.beginPath();x.moveTo(px,pz);x.lineTo(px+Math.sin(sp.blick)*16,pz-Math.cos(sp.blick)*16);x.stroke();x.lineWidth=1}
-function karteSchalten(an){if(!D.karte)return;karteOffen=an??!karteOffen;const k=document.getElementById('karte');k.style.display=karteOffen?'flex':'none';
+function karteSchalten(an){if(!D.karte)return;karteOffen=an??!karteOffen;if(karteOffen)mausFrei();const k=document.getElementById('karte');k.style.display=karteOffen?'flex':'none';
  if(karteOffen&&!karteIm){karteIm=new Image();karteIm.onload=()=>{const c=document.getElementById('kartebild');c.width=karteIm.width;c.height=karteIm.height;karteZeichnen()};karteIm.src=D.karte.src}else karteZeichnen()}
-document.getElementById('kartebild').addEventListener('click',e=>{const c=e.target,r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*WX,z=(e.clientY-r.top)/r.height*WZ;
- sp.x=x;sp.z=z;sp.y=0;sp.vy=0;sp.luft=false;AL=null;steht=undefined;zeigeSoll(null);karteSchalten(false)});
+document.getElementById('kartebild').addEventListener('click',e=>{if(!ENTW.an)return;const c=e.target,r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*WX,z=(e.clientY-r.top)/r.height*WZ;
+ sp.x=x;sp.z=z;sp.y=0;sp.vy=0;sp.luft=false;AL=null;steht=undefined;fest();zeigeSoll(null);karteSchalten(false)});
 setInterval(karteZeichnen,250);
 function sprungTaste(){if(sp.luft)return;sp.vy=3.6;sp.luft=true;ascheAb()}
 // Automatischer Lauf entlang des Wegs Bahnhof -> Tor (nur für die Abnahme, Punkt 2 des Bauzettels): benutzt dieselbe Bewegung und Kollision wie die Tasten
 window.__autolauf=(tempo=14,welcher=0)=>{sprung(0);AL={weg:D.wege[welcher],i:0,tempo,t:0,still:0,lx:sp.x,lz:sp.z,fertig:false,haengt:false};window.__al=AL;return AL};
-// Uhr (nur für Tag und Nacht, Licht und Himmel): 1 Spielminute = 2 s echte Zeit, Start 8 Uhr; ?uhr=<Stunde> stellt sie beim Laden, Z eine Stunde vor
-const uhr={t:(+(Q.get('uhr')??8))*3600,tempo:30};window.__uhr=uhr;
+// Uhr: die des Fundaments (W.uhr; 1 Spielminute = 2 s, läuft nur im Spielschritt; ?uhr=<Stunde> stellt sie beim Laden). Licht und Himmel lesen window.__uhr.t;
+// Vorstellen (Licht-Sprungpunkte, U) geht nur vorwärts und nur über die Zeitsprung-Regel W.springe
+const UHR={zeichnet:false,vor:0};   // stellt das Licht die Uhr während des Zeichnens vor, springt sie erst nach dem Bild (zweiter Prüfer, Befund 3)
+window.__uhr={get t(){return W.uhr.t+UHR.vor},set t(v){const d=v-W.uhr.t-UHR.vor;if(d>0&&UHR.zeichnet)UHR.vor+=d;else if(d>0)W.springe(d);else if(d<0)console.warn('Uhr: rückwärts stellen geht nicht, nur vorwärts als Zeitsprung')},tempo:Fundament.TEMPO};
+const TAGE=['Mo','Di','Mi','Do','Fr','Sa','So'];function uhrText(){return TAGE[W.uhr.wochentag]+', Tag '+(W.uhr.tag+1)+' · '+W.uhr.text()+' Uhr'}
 function schritt(dt){
- uhr.t+=dt*uhr.tempo;if(kam.modus===3){flugSchritt(dt);return}
- if(kam.modus!==0)kam.gier+=((taste.KeyE||taste.ArrowRight?1:0)-(taste.KeyQ||taste.ArrowLeft?1:0))*dt*2.2;
+ if(kam.modus===3){flugSchritt(dt);return}
+ if(kam.modus!==0){kam.gier+=((an('kamera_rechts')?1:0)-(an('kamera_links')?1:0))*dt*2.2;kam.neig=Math.max(-1.1,Math.min(.75,kam.neig+((an('kamera_hoch')?1:0)-(an('kamera_runter')?1:0))*dt*1.2))}   // Q und E drehen nicht mehr (F4)
  kippeSchritt(dt);
- const vor=(taste.KeyW||taste.ArrowUp?1:0)-(taste.KeyS||taste.ArrowDown?1:0),quer=(taste.KeyD?1:0)-(taste.KeyA?1:0);
+ const vor=(an('vor')?1:0)-(an('zurueck')?1:0),quer=(an('rechts')?1:0)-(an('links')?1:0);
  let vx=0,vz=0,tempoAL=0;
  if(AL){const p=AL.weg[AL.i],dx=p[0]-sp.x,dz=p[1]-sp.z;if(Math.hypot(dx,dz)<2.2){AL.i++;if(AL.i>=AL.weg.length){AL.fertig=true;AL=null}}else{vx=dx;vz=dz;tempoAL=AL.tempo}
   if(AL){AL.t+=dt;AL.still+=dt;if(Math.hypot(sp.x-AL.lx,sp.z-AL.lz)>1){AL.lx=sp.x;AL.lz=sp.z;AL.still=0}if(AL.still>4){AL.haengt=true;AL.wo=[sp.x,sp.z];AL=null}}}
- else if(kam.modus===0){vx=quer+((taste.ArrowRight?1:0)-(taste.ArrowLeft?1:0));vz=-vor}else{const s=Math.sin(kam.gier),c=Math.cos(kam.gier);vx=s*vor+c*quer;vz=-c*vor+s*quer}
- const l=Math.hypot(vx,vz),schnell=!!taste.KeyX&&l>0,rennt=(!!(taste.ShiftLeft||taste.ShiftRight)||schnell||tempoAL>0)&&l>0;
+ else if(kam.modus===0){vx=quer;vz=-vor}else{const s=Math.sin(kam.gier),c=Math.cos(kam.gier);vx=s*vor+c*quer;vz=-c*vor+s*quer}
+ const l=Math.hypot(vx,vz),schnell=an('schnelllauf')&&l>0,rennt=(an('rennen')||schnell||tempoAL>0)&&l>0;
  if(sp.luft){sp.vy-=GRAV*dt;sp.y+=sp.vy*dt;const nx=sp.x+sp.lvx*dt,nz=sp.z+sp.lvz*dt;if(gang(nx,sp.z,.38))sp.x=nx;if(gang(sp.x,nz,.38))sp.z=nz;
   if(sp.y<=0&&sp.vy<0){sp.y=0;sp.luft=false;ascheAb()}sp.geht=0;return}
  sp.geht=l>0?1:0;
- if(l>0){const tempo=tempoAL||(schnell?((taste.ShiftLeft||taste.ShiftRight)?120:32):rennt?5.6:2.3),n=Math.max(1,Math.ceil(tempo*dt/.3)),v=tempo*dt/l/n;sp.lvx=vx/l*Math.min(tempo,5.6);sp.lvz=vz/l*Math.min(tempo,5.6);
+ if(l>0){const tempo=tempoAL||(schnell?(an('rennen')?120:32):rennt?5.6:2.3),n=Math.max(1,Math.ceil(tempo*dt/.3)),v=tempo*dt/l/n;sp.lvx=vx/l*Math.min(tempo,5.6);sp.lvz=vz/l*Math.min(tempo,5.6);
   for(let i=0;i<n;i++){const nx=sp.x+vx*v,nz=sp.z+vz*v;if(gang(nx,sp.z,.38))sp.x=nx;if(gang(sp.x,nz,.38))sp.z=nz}
   const ziel=Math.atan2(vx,-vz);sp.blick+=winkel(ziel-sp.blick)*Math.min(1,dt*12);if(rennt&&!sp.rennt)ascheAb();sp.rennt=rennt;sp.phase+=dt*(sp.rennt?13:8);sp.steh=0;sp.rauchU=0}
  else{sp.lvx=sp.lvz=0;sp.rennt=false;sp.steh+=dt;const w=sp.steh%9;sp.rauchU=w>6?Math.min(1,(w-6)/.5,(9-w)/.5):0}
  if(kam.modus===2&&!AL)sp.blick=kam.gier}
 function flugSchritt(dt){const cs=Math.cos(kam.neig),r=[Math.sin(kam.gier)*cs,Math.sin(kam.neig),-Math.cos(kam.gier)*cs],re=[Math.cos(kam.gier),0,Math.sin(kam.gier)];
- const vor=(taste.KeyW||taste.ArrowUp?1:0)-(taste.KeyS||taste.ArrowDown?1:0),quer=(taste.KeyD?1:0)-(taste.KeyA?1:0),hoch=(taste.KeyE||taste.Space?1:0)-(taste.KeyQ?1:0);
- const v=flug.tempo*((taste.ShiftLeft||taste.ShiftRight)?4:1)*dt;flug.x+=(r[0]*vor+re[0]*quer)*v;flug.z+=(r[2]*vor+re[2]*quer)*v;flug.y+=(r[1]*vor+hoch)*v;
- if(taste.ArrowLeft)kam.gier-=dt*1.6;if(taste.ArrowRight)kam.gier+=dt*1.6;
+ const vor=(an('vor')?1:0)-(an('zurueck')?1:0),quer=(an('rechts')?1:0)-(an('links')?1:0),hoch=(an('flug_hoch')?1:0)-(an('flug_runter')?1:0);
+ const v=flug.tempo*(an('rennen')?4:1)*dt;flug.x+=(r[0]*vor+re[0]*quer)*v;flug.z+=(r[2]*vor+re[2]*quer)*v;flug.y+=(r[1]*vor+hoch)*v;
+ kam.gier+=((an('kamera_rechts')?1:0)-(an('kamera_links')?1:0))*dt*1.6;kam.neig=Math.max(-1.55,Math.min(1.3,kam.neig+((an('kamera_hoch')?1:0)-(an('kamera_runter')?1:0))*dt*1.2));
  flug.x=Math.max(-300,Math.min(WX+300,flug.x));flug.z=Math.max(-300,Math.min(WZ+300,flug.z));flug.y=Math.max(bodenY(flug.x,flug.z)+1.5,Math.min(3000,flug.y))}   // nicht unter den Boden, nicht weit aus der Stadt
+// Spieler als System des Fundaments: Bewegung im festen Schritt, Stelle für die Stufen, Zustand im Spielstand. Die Bodenhöhe „steht“ wird jetzt im Schritt
+// nachgeführt (bis 10.12. im Zeichnen – das Zeichnen ändert keinen Spielzustand mehr). spAlt: Stand vor dem letzten Schritt, gezeichnet wird dazwischen.
+const spAlt={x:0,z:0,y:0,fx:0,fy:0,fz:0};function fest(){spAlt.x=sp.x;spAlt.z=sp.z;spAlt.y=sp.y;spAlt.fx=flug.x;spAlt.fy=flug.y;spAlt.fz=flug.z}
+W.anmelden('spieler',{reihe:'bewegung',
+ schritt(W_,dt){fest();schritt(dt);if(kam.modus!==3)steht=bodenY(sp.x,sp.z,steht);W.stufen.spieler(sp.x,sp.z)},
+ zustand:{lies:()=>({x:sp.x,z:sp.z,blick:sp.blick,gier:kam.gier,sicht:kam.modus===3?flugVorher:kam.modus,steht:steht??null}),   // steht: unter oder auf der Brückenplatte (zweiter Prüfer, Befund 1)
+  pruefe:d=>!!d&&[d.x,d.z,d.blick,d.gier].every(Number.isFinite)&&d.x>=0&&d.z>=0&&d.x<=WX&&d.z<=WZ&&[0,1,2].includes(d.sicht)&&(d.steht===null||(Number.isFinite(d.steht)&&Math.abs(d.steht)<1000)),
+  schreibe:d=>{sp.x=d.x;sp.z=d.z;sp.blick=d.blick;sp.y=0;sp.vy=0;sp.luft=false;AL=null;window.__al=null;steht=d.steht===null?undefined:d.steht;sicht(d.sicht);kam.gier=d.gier;fest()}}});
+W.setzeGebiet((x,z)=>viertel(x,z));
+W.setzeSicht((x1,z1,x2,z2)=>{const n=Math.ceil(Math.sqrt((x2-x1)*(x2-x1)+(z2-z1)*(z2-z1))/3);for(let i=1;i<n;i++){const f=i/n;if(blockiert(x1+(x2-x1)*f,z1+(z2-z1)*f,0))return false}return true});   // freie Sicht: kein Haus dazwischen
+W.stufen.setzeImBild((x,z)=>{if(!VP)return false;const y=gy+1,w=VP[3]*x+VP[7]*y+VP[11]*z+VP[15];if(w<.1)return false;const cx=(VP[0]*x+VP[4]*y+VP[8]*z+VP[12])/w,cy=(VP[1]*x+VP[5]*y+VP[9]*z+VP[13])/w;return Math.abs(cx)<1.1&&Math.abs(cy)<1.1});
 // Kippe in der Brustkamera (unverändert aus der Probe): gezeichnete Stufen, Asche fällt bei jedem Ruck
-const kip={stufe:0,seit:0,ruhe:0,pause:0,t:0},flocken=[];let gierAlt=0;
-function ascheAb(){if(kip.pause>0||kip.ruhe<1.2)return;kip.ruhe=0;kip.seit=0;const letzte=kip.stufe>=D.ego.stufen.length-1;flocken.push({t:0,x:0,y:0,vx:(Math.random()-.5)*30,vy:20,stummel:letzte,von:kip.stufe,neu:true});if(letzte)kip.pause=3;else kip.stufe++}
+const kip={stufe:0,seit:0,ruhe:0,pause:0,t:0},flocken=[],ascheZ=Fundament.zufall(7);let gierAlt=0;   // fester Zufall auch für die Asche (nur Bild)
+function ascheAb(){if(kip.pause>0||kip.ruhe<1.2)return;kip.ruhe=0;kip.seit=0;const letzte=kip.stufe>=D.ego.stufen.length-1;flocken.push({t:0,x:0,y:0,vx:(ascheZ.zahl()-.5)*30,vy:20,stummel:letzte,von:kip.stufe,neu:true});if(letzte)kip.pause=3;else kip.stufe++}
 function kippeSchritt(dt){kip.t+=dt;kip.ruhe+=dt;const dg=Math.abs(winkel(kam.gier-gierAlt))/Math.max(dt,.001);gierAlt=kam.gier;if(dg>5)ascheAb();
  if(kip.pause>0){kip.pause-=dt;if(kip.pause<=0){kip.stufe=0;kip.seit=0}return}
  kip.seit+=dt;if(kip.seit>14)ascheAb()}
@@ -380,7 +460,7 @@ function namenZeigen(VP,eye){if(!namenAn)return;const sicht=[];
 window.__namen=namenSchalten;
 function zeichne(dt){
  const w=cv.width=Math.floor(innerWidth*Math.min(devicePixelRatio,2)),h=cv.height=Math.floor(innerHeight*Math.min(devicePixelRatio,2));gl.viewport(0,0,w,h);
- const huepf=sp.geht?Math.abs(Math.sin(Math.floor(sp.phase)*Math.PI/2+.4))*.045:0;let ziel,auf=[0,1,0],fov=1.05,nebel=1700;gy=bodenY(sp.x,sp.z,steht);steht=gy;
+ const huepf=sp.geht?Math.abs(Math.sin(Math.floor(sp.phase)*Math.PI/2+.4))*.045:0;let ziel,auf=[0,1,0],fov=1.05,nebel=1700;gy=bodenY(sp.x,sp.z,steht);
  let hO=kam.hoehe;if(kam.modus===0){eye=[sp.x,gy+hO,sp.z+.01];ziel=[sp.x,gy,sp.z];auf=[0,0,-1];fov=.9;nebel=0;rechts=[1,0,0]}
  else if(kam.modus===3){const cs=Math.cos(kam.neig),r=[Math.sin(kam.gier)*cs,Math.sin(kam.neig),-Math.cos(kam.gier)*cs];rechts=[Math.cos(kam.gier),0,Math.sin(kam.gier)];eye=[flug.x,flug.y,flug.z];ziel=[eye[0]+r[0],eye[1]+r[1],eye[2]+r[2]];fov=1.1;nebel=flug.y-bodenY(flug.x,flug.z)>80?0:2500;if(Math.abs(r[1])>.999)auf=[Math.sin(kam.gier),0,-Math.cos(kam.gier)]}
  else{const cs=Math.cos(kam.neig),r=[Math.sin(kam.gier)*cs,Math.sin(kam.neig),-Math.cos(kam.gier)*cs];rechts=[Math.cos(kam.gier),0,Math.sin(kam.gier)];
@@ -408,16 +488,21 @@ function zeichne(dt){
  // Von weit oben ist die Figur zu klein: ein roter Punkt zeigt, wo sie steht (Entwickler-Hilfe)
  if(kam.modus===0&&kam.hoehe>95){const s=kam.hoehe*.012,y=gy+2,c=[.82,.2,.16],q=[[sp.x-s,sp.z-s],[sp.x+s,sp.z-s],[sp.x+s,sp.z+s],[sp.x-s,sp.z-s],[sp.x+s,sp.z+s],[sp.x-s,sp.z+s]],f=new Float32Array(48);q.forEach((e,i)=>f.set([e[0],y,e[1],0,-100,...c],i*8));
   setz(P_FARBE);gl.disable(gl.DEPTH_TEST);gl.bindVertexArray(dynF.vao);gl.bindBuffer(gl.ARRAY_BUFFER,dynF.b);gl.bufferData(gl.ARRAY_BUFFER,f,gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,6);rufe++}
+ if(PROBE.an&&PROBE.punkte.length){const s=kam.modus===0?Math.max(.8,kam.hoehe*.006):.7,FA={nah:[.85,.2,.15],mittel:[.95,.7,.1],fern:[.4,.42,.5]},f=PROBE.buf||(PROBE.buf=new Float32Array(PROBE.n*48));let o=0;
+  for(const p of PROBE.punkte){const c=FA[W.stufen.ist(p.id)]||FA.fern,y=p.y+.4;for(const q of[[-s,-s],[s,-s],[s,s],[-s,-s],[s,s],[-s,s]]){f[o++]=p.x+q[0];f[o++]=y;f[o++]=p.z+q[1];f[o++]=0;f[o++]=-100;f[o++]=c[0];f[o++]=c[1];f[o++]=c[2]}}
+  if(!PROBE.pb)PROBE.pb=puffer(f,true);setz(P_FARBE);gl.bindVertexArray(PROBE.pb.vao);gl.bindBuffer(gl.ARRAY_BUFFER,PROBE.pb.b);gl.bufferData(gl.ARRAY_BUFFER,f.subarray(0,o),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,o/8);rufe++}
  if(kam.modus===2)egoBild(huepf,dt);
  return{rufe,dreiecke:Math.round(dreiecke+dynD)}}
-let zuletzt=performance.now(),ms=[],stand={},ladezeit=0;
-function lauf(t){const echt=t-zuletzt,dt=Math.min(.05,echt/1000);zuletzt=t;schritt(dt);const a=performance.now(),z=zeichne(dt);gl.flush();ms.push(echt);if(ms.length>90)ms.shift();   // echte Bildzeit messen (bis 13.11. stand hier die auf 50 ms begrenzte Spielzeit – die Anzeige zeigte nie unter 20 Bilder/s)
+let zuletzt=performance.now(),ms=[],stand={},ladezeit=0;const SCHRITT={ms:0,n:0};
+function lauf(t){const echt=t-zuletzt,dt=Math.min(.05,echt/1000);zuletzt=t;const s0=performance.now(),r0=W.runde,al=W.pausiert?(W.bild(0),1):W.bild(echt/1000);   // Pause: den letzten Stand zeigen (Befund 4)SCHRITT.ms=performance.now()-s0;SCHRITT.n=W.runde-r0;
+ const echtS=[sp.x,sp.z,sp.y,flug.x,flug.y,flug.z];sp.x=spAlt.x+(sp.x-spAlt.x)*al;sp.z=spAlt.z+(sp.z-spAlt.z)*al;sp.y=spAlt.y+(sp.y-spAlt.y)*al;flug.x=spAlt.fx+(flug.x-spAlt.fx)*al;flug.y=spAlt.fy+(flug.y-spAlt.fy)*al;flug.z=spAlt.fz+(flug.z-spAlt.fz)*al;
+ let z;const a=performance.now();UHR.zeichnet=true;try{z=zeichne(dt)}finally{UHR.zeichnet=false;[sp.x,sp.z,sp.y,flug.x,flug.y,flug.z]=echtS}gl.flush();if(UHR.vor>0){const d=UHR.vor;UHR.vor=0;W.springe(d)}ms.push(echt);if(ms.length>90)ms.shift();   // echte Bildzeit messen (bis 13.11. stand hier die auf 50 ms begrenzte Spielzeit – die Anzeige zeigte nie unter 20 Bilder/s)
  const m=ms.reduce((x,y)=>x+y,0)/ms.length;stand={fps:1000/m,ms:m,cpu:performance.now()-a,...z,modus:kam.modus,x:sp.x,z:sp.z,y:sp.y,boden:gy,zustand:zustand(),ladezeit};window.__stand=stand;
- if(Math.floor(t/250)!==Math.floor((t-dt*1000)/250)){document.getElementById('mess').innerHTML=`<b>${stand.fps.toFixed(0)}</b> Bilder/s · ${m.toFixed(1)} ms<br>${z.dreiecke.toLocaleString('de')} Dreiecke · ${z.rufe} Zeichenrufe<br>${D.info.haeuser.toLocaleString('de')} Häuser, ${D.haus.length-D.info.haeuser} Bauteile · Datei __MB__ MB<br>geladen in ${ladezeit.toFixed(1)} s`;
-  document.getElementById('ort').innerHTML=`Feld <b>${Math.floor(sp.x/FM)}, ${Math.floor(sp.z/FM)}</b> · ${TYPNAME[feldtyp(sp.x,sp.z)===9?9:typ(sp.x,sp.z)]||'–'}<br>Viertel <b>${viertel(sp.x,sp.z)}</b> · Höhe <b>${gy.toFixed(1).replace('.',',')} m</b>`+`<br>Uhr <b>${String(Math.floor(uhr.t/3600)%24).padStart(2,'0')}:${String(Math.floor(uhr.t/60)%60).padStart(2,'0')}</b>`}
+ if(Math.floor(t/250)!==Math.floor((t-dt*1000)/250)){document.getElementById('mess').innerHTML=`<b>${stand.fps.toFixed(0)}</b> Bilder/s · ${m.toFixed(1)} ms<br>${z.dreiecke.toLocaleString('de')} Dreiecke · ${z.rufe} Zeichenrufe<br>${D.info.haeuser.toLocaleString('de')} Häuser, ${D.haus.length-D.info.haeuser} Bauteile · Datei __MB__ MB<br>geladen in ${ladezeit.toFixed(1)} s`+(ENTW.an?`<br>Fundament: Runde ${W.runde} · ${SCHRITT.n} Schritte, ${SCHRITT.ms.toFixed(1)} ms<br>Stufen: nah ${W.stufen.zahl('nah')} · mittel ${W.stufen.zahl('mittel')} · fern ${W.stufen.zahl('fern')}`:'');
+  document.getElementById('ort').innerHTML=`Feld <b>${Math.floor(sp.x/FM)}, ${Math.floor(sp.z/FM)}</b> · ${TYPNAME[feldtyp(sp.x,sp.z)===9?9:typ(sp.x,sp.z)]||'–'}<br>Viertel <b>${viertel(sp.x,sp.z)}</b> · Höhe <b>${gy.toFixed(1).replace('.',',')} m</b>`+`<br><b>${uhrText()}</b>${W.pausiert?' · Pause':''}`}
  requestAnimationFrame(lauf)}
 
-window.__gangP=(x,z,r)=>gang(x,z,r);window.__stehtAuf=(x,z)=>{steht=bodenY(x,z)};window.__schritt=(dt,n)=>{for(let i=0;i<n;i++)schritt(dt)};window.__taste=taste;
+window.__gangP=(x,z,r)=>gang(x,z,r);window.__stehtAuf=(x,z)=>{steht=bodenY(x,z)};window.__schritt=(dt,n)=>{const k=Math.round(dt*n/Fundament.DT);for(let i=0;i<k;i++)W.schritt()};window.__bild=echt=>W.bild(echt);   /* __schritt: dt·n Spielsekunden in festen Schritten */window.__taste=taste;
 window.__kantenZellen=()=>{const r=[];if(GCB)for(let j=0;j<GH-1;j++)for(let i=0;i<GW-1;i++)if(GCB[j*(GW-1)+i])r.push([i,j]);return r};window.__frei=frei;window.__blockiert=blockiert;window.__hoehe=hoehe;window.__boden=bodenY;window.__gang=gang;window.__steht=v=>{if(v!==undefined)steht=v===null?undefined:v;return steht};window.__typ=typ;window.__feldtyp=feldtyp;window.__bodenAbstand=(x,z)=>BF?bodenAbstand(x,z):null;window.__sprung=sprung;window.__sp=sp;window.__kam=kam;window.__sicht=sicht;
-laden().then(()=>{bauen();if(D.kit)document.getElementById('kopf').innerHTML='<b>THE BLOCK · Grundfassung</b><small>'+D.info.karte+' · Grundfassung: nur Stadt, ohne Spielsysteme</small>';sicht(kam.modus);ladezeit=(performance.now()-T0)/1000;window.__fertig=true;requestAnimationFrame(lauf)}).catch(e=>{const f=document.getElementById('fehler');f.style.display='flex';f.textContent='Fehler beim Laden: '+e.message;window.__fehler=e.message});
+laden().then(()=>{bauen();if(D.kit)document.getElementById('kopf').innerHTML='<b>THE BLOCK · Fundament</b><small>'+D.info.karte+' · leere Stadt mit Fundament</small>';sicht(kam.modus);fest();if(Q.get('direkt')!=='1'){W.pause(true);tafelZeigen('start')}ladezeit=(performance.now()-T0)/1000;window.__fertig=true;requestAnimationFrame(lauf)}).catch(e=>{const f=document.getElementById('fehler');f.style.display='flex';f.textContent='Fehler beim Laden: '+e.message;window.__fehler=e.message});
 </script></body></html>

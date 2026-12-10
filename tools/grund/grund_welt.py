@@ -785,8 +785,12 @@ if True:
 _G = json.load(open('art/karte3/gehwege.json'))
 D['gehwege'] = dict(punkte=[[round(x, 1), round(y, 1)] for x, y in _G['punkte']], kanten=[e[:4] for e in _G['kanten']])
 D['laedenLicht'] = [dict(id=_l['id'], art=_l['art'], x=_l['x'], y=_l['y'], **({'tuer': _l['tuer']} if _l.get('tuer') else {})) for _l in LAEDEN]
+# Fundament (Auftrag 2026-12-10-1832-fundament, Okay 10.12., 19:50): Tastentabelle und Warentabelle als Daten, der Kern als eigenes Skript vor dem Motor
+D['tasten'] = json.load(open('daten/tasten.json'))['handlungen']
+D['waren'] = json.load(open('daten/waren.json'))
 html = open('tools/grund/grund_motor.html').read().replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 _einmal = lambda alt, neu, was: (html.count(alt) == 1 or sys.exit(was + ': Stelle im Motor nicht genau einmal gefunden: ' + alt[:70])) and html.replace(alt, neu)
+html = _einmal('<script>\nconst T0=performance.now();', '<script>' + open('tools/fundament/fundament.js').read() + '\n</script><script>\nconst T0=performance.now();', 'Fundament')
 # Fassadenbilder der Häuser (aus welt3.py, Auftrag 2026-12-03-2003-bilder-einbauen)
 for _alt, _neu in (("const F=KIT?D.fas[h.a]:null", "const F=KIT?(h.fz!=null?D.fasH[h.fz]:D.fas[h.a]):null"),
                    ("const n=Math.max(1,Math.round(l/9.6));u0=l<6.2?.34:0;u1=l<6.2?.66:n", "const n=F[2]?l/F[2]:Math.max(1,Math.round(l/9.6));u0=l<6.2&&!F[2]?.34:0;u1=l<6.2&&!F[2]?.66:n"),
@@ -820,15 +824,15 @@ for _alt, _neu in ((_RA, _RA + _RWJS), (_RUA, _RUS + _RUA),
                    ("if(KIT){const c=F[1].map((q,j)=>q*f*hue[j]*1.08);let u0=0", "if(KIT&&h.rs&&RW(h,i,A,B,l,f,hue,F)){lauf+=l;continue}if(KIT){const c=F[1].map((q,j)=>q*f*hue[j]*1.08);let u0=0")):
     html = _einmal(_alt, _neu, 'Raster')
 # Test-Brücke (aus welt3.py, claude/the-block-gpu-tests.md): feste Befehle per postMessage, kein eval; ohne Autos und Leute
-_BR = "window.__schritt=(dt,n)=>{for(let i=0;i<n;i++)schritt(dt)}"
+_BR = "window.__schritt=(dt,n)=>{const k=Math.round(dt*n/Fundament.DT);for(let i=0;i<k;i++)W.schritt()};"   # seit dem Fundament (10.12.): feste Schritte des Fundaments
 _BRJS = (";window.addEventListener('message',e=>{const m=e.data;if(!m||m.theblock!==1)return;const an=r=>{try{e.source.postMessage({theblock:1,id:m.id,r},'*')}catch(x){}};try{"
          "if(m.cmd==='fertig')return an({fertig:!!window.__fertig,fehler:String(window.__fehler||'')});"
          "if(m.cmd==='stand')return an({stand:window.__stand||null,uhr:window.__uhr?window.__uhr.t:null,gl:(()=>{const d=gl.getExtension('WEBGL_debug_renderer_info');return d?gl.getParameter(d.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)})()});"
          "if(m.cmd==='orte')return an([...document.querySelectorAll('#devliste button')].map(b=>b.title));"
          "if(m.cmd==='sprung'){const b=[...document.querySelectorAll('#devliste button')].find(x=>x.title===m.name);if(!b)return an({ok:false});b.click();return an({ok:true})}"
          "if(m.cmd==='kamera'){kam.modus=+m.modus;return an({ok:true,modus:kam.modus})}"
-         "if(m.cmd==='schritt'){const n=Math.min(3600,+m.n||1),dt=+m.dt||1/30;for(let i=0;i<n;i++)schritt(dt);return an({ok:true})}"
-         "if(m.cmd==='messe'){const n=Math.min(600,+m.n||60),t=[];for(let i=0;i<n;i++){schritt(1/60);const a=performance.now();zeichne(1/60);gl.finish();t.push(performance.now()-a)}t.sort((x,y)=>x-y);"
+         "if(m.cmd==='schritt'){const n=Math.min(3600,+m.n||1),dt=+m.dt||1/30,k=Math.min(36000,Math.round(n*dt/Fundament.DT));for(let i=0;i<k;i++)W.schritt();return an({ok:true})}"
+         "if(m.cmd==='messe'){const n=Math.min(600,+m.n||60),t=[];for(let i=0;i<n;i++){W.schritt();const a=performance.now();zeichne(1/60);gl.finish();t.push(performance.now()-a)}t.sort((x,y)=>x-y);"
          "return an({n,mittel:t.reduce((x,y)=>x+y,0)/n,median:t[n>>1],p95:t[Math.floor(n*.95)],max:t[n-1]})}"
          "if(m.cmd==='bild'){zeichne(0);return an({url:document.querySelector('canvas').toDataURL('image/jpeg',.8)})}"
          "an({fehler:'unbekannter Befehl'})}catch(x){an({fehler:String(x)})}});")
