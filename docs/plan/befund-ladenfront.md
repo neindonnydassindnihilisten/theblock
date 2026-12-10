@@ -16,3 +16,10 @@ Raster der Straßenwand von links: F F **S L** T F F – Schaufenster (`l_schau2
 
 ## Bild (Probe mit allen H-Paketen, 10.12., 01:5x)
 `art/karte3/h-innen/befund-ladenfront-L145-jetzt.png`: Kasten weg; Tür und Schaufenster als graue Löcher, Markise halb.
+
+## Nachtrag 10.12., 02:1x: dasselbe Foto noch einmal (Antwort auf Frage 17)
+Der Projektinhaber hat auf Frage 17 ohne Text dasselbe Foto geschickt. Gelesen (Projekt-Koordination): Das gemalte Ladenbild sitzt neben den Öffnungen – links ein leeres Schaufensterloch, Tür und Markise rechts daneben. **Nachgesehen (Daten, Bild, Foto):**
+- Die Bilder sitzen **nicht** verschoben: Schaufenster-Feld `l_schau2` (Achse S) und Tür-Feld `l_tuer2` (Achse L) liegen je genau auf ihrer Achse; beide Bilder haben eine durchgehende Markise (`art/spiel/grundteile/l_schau2.webp`, `l_tuer2.webp`).
+- Was fehlt, schneidet das Loch weg: Schaufenster-Öffnung in 102455 **1,03–3,76 m** über dem Boden, 2,27 m breit (Erzeuger, Achse S, Sockel 0,83 m, EG 4,2 m). Im Bild `l_schau2` liegt das gemalte Fenster bei rund 0,8–2,45 m, die Markise bei 2,45–3,25 m, die Schildfläche darüber bis rund 4,0 m (Zeilen des Bildes gemessen, Feld = Höhe des EG angenommen; auf dem Foto passen Lochoberkante 3,7 m und Markise rechts 2,4–3,1 m dazu). Das Loch nimmt also Markise und halbe Schildfläche des Schaufenster-Felds mit; übrig bleibt die Markise nur über der Tür → die Ladenfront wirkt nach rechts verrutscht.
+- Ursache ist dieselbe wie Punkt 1 oben: Lochmaß aus der Achse statt aus dem gemalten Fenster (WH34, `haus_innen_schicht.js` H1b). Die Antwort auf Frage 8 (Löcher genau aufs gemalte Fenster, Tabelle je Bild) behebt genau das; der nächste H-Lauf baut sie (Kurzstand H, Reihenfolge Punkt 2) und nimmt 102455 / L145 als Prüfstelle (Markise im Schaufenster-Feld sichtbar, Loch innerhalb des gemalten Rahmens).
+- Zusätzlich auf dem Foto: helle senkrechte Linien an den Feldrändern (Punkt 4, Ursache weiter nicht geprüft).
