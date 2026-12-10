@@ -1,9 +1,9 @@
 {
- "status": "frei",
- "start": "2026-12-10 02:49",
- "herzschlag": "2026-12-10 03:39",
+ "status": "läuft",
+ "start": "2026-12-10 03:49",
+ "herzschlag": "2026-12-10 03:49",
  "strang": "H",
- "auftrag": "2026-12-10-0248-hfenster",
- "paket": "Löcher aufs gemalte Fenster (Frage 8, Befund Ladenfront)",
- "notiz": "Lauf H 20 (2026-12-10 02:49–2026-12-10 03:39): Löcher aufs gemalte Fenster gebaut (Probe, HF8 grün), dann ausgesetzt auf Wunsch 03:14 – nur Schalter MH_HF=1, Hauptfassung unverändert; zweiter Prüfer 22 Befunde gesichert"
+ "auftrag": "2026-12-10-0350-schleife",
+ "paket": "Spielschleife für die Mittagsfassung: Kampf gegen echte Leute und Polizei (Vorrang 10c/10d)",
+ "notiz": "Lauf H 21"
 }
