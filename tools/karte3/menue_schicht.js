@@ -20,7 +20,7 @@
   let einst = M3.lies_einst(lies(SCHL_E)), buch = M3.lies_buch(lies(SCHL_B)), meldung = '', laedt = false;
   // MH-M U3c Anfang: Fortschritt (statistik.js) – Welt der Aktionsschicht; Basis der Taten (Zähler der Kerne stehen nicht im Spielstand, Bauzettel bauzettel-statistik-mh.md)
   const St = window.K3 && window.K3.Statistik3, stT = () => { const f = window.__aktionen, a = f && f(); return a && a.T ? a.T : null; };
-  let statBasis = {};
+  const statH = { basis: {} };   // MH-M Ü1: Halter der Basis – der Spielstand schreibt ihn beim Laden (spielstand.js teil_statistik)
   // MH-M U3c Ende
   // MH-M K1b: Basis (basis_schicht.js vor dieser Schicht)
   const BGEGEN = new URLSearchParams(location.search).get('basisGegenprobe') || '';
@@ -61,33 +61,29 @@
   function neueSeite(stand, o) {
     const bar = stand.teile && stand.teile.geld ? stand.teile.geld.toepfe.find(t => t.id === 'sp:bar') : null;
     const r = M3.seite_neu(buch, stand, { echt: jetzt(), bar_pf: bar ? bar.s + bar.w : null, ruf: stand.teile && stand.teile.aufstieg ? stand.teile.aufstieg.ruf : null,
-      wohnung: (stand.teile && stand.teile.immobilien && stand.teile.immobilien.wohnungen.map(w => w.id).join(', ')) || null, entw: !!(o && o.entwickler),
-      stat: St && stT() && GEGEN !== 'stat_seite' ? St.grundstock(stT(), statBasis) : undefined,
-      ba: baZ(), gh: ghZ(), bau: bauZ() });   /* MH-M K3b: Zustand des Bausystems in die Seite */   /* MH-M K2b: Zustand des Growhauses in die Seite */   // MH-M U3c: Grundstock der Taten in die Seite; MH-M K1b: Zustand der Basis in die Seite   // MH-M U3c: Grundstock der Taten in die Seite
+      wohnung: (stand.teile && stand.teile.immobilien && stand.teile.immobilien.wohnungen.map(w => w.id).join(', ')) || null, entw: !!(o && o.entwickler) });   /* MH-M Ü1: Kesselhaus, Growhaus, Bauen und Fortschritt stehen im Spielstand selbst (Block zusatz), nicht mehr in der Seite */
     if (!buchSchreiben(r.buch)) { if (m.zustand === 'spiel') fuehre(m.zurueck()); else zeichne(); return; }
     m.zeige_seite(r.nr); oeffne();
   }
-  // MH-M U3c: auch ein Laden an der Seite des Menüs vorbei (Probe A11 „Laden (Seite neu)“) setzt die Basis – die Seite mit gleicher Zeit und gleichem Ort (zweiter Prüfer, Befund 6)
-  if (Sp && typeof Sp.lade === 'function' && St) {
-    const origL = Sp.lade.bind(Sp);
-    Sp.lade = S => { const r = origL(S); if (r && r.ok && S && GEGEN !== 'stat_laden') { const se = buch.seiten.filter(q => q.t === S.t && q.ort && S.ort && q.ort.x === S.ort.x && q.ort.y === S.ort.y).pop(); const T = stT(); if (T) statBasis = St.basis_nach_laden(T, se && se.stat); } return r; };
+  // MH-M Ü1 Anfang (Auftrag 2026-12-10-0719-ue1, Bauzettel docs/plan/bauzettel-speicherweg-mh.md): ein Speicherweg – Leben, Kesselhaus, Growhaus, Bauen und Fortschritt
+  // melden sich am Spielstand an (lesen, prüfen, schreiben; spielstand.js Block zusatz). Die Seite trägt keine Teilzustände mehr; Laden geht nur über Sp.lade.
+  // Gegenproben der alten Welttests bleiben wirksam: …Gegenprobe=seite / stat_seite → Kern nicht angemeldet; …=laden / stat_laden → Kern liest, schreibt aber nicht.
+  const SP3 = window.K3 && window.K3.Spielstand3;
+  if (Sp && SP3 && typeof Sp.anmelden === 'function') {
+    const le = window.__leben && window.__leben(), Ba = baK(), Gh = ghK(), Bk = bauK();
+    const leer = { anfang: null, einstieg: { aktiv: false, erledigt: [] }, lager: { waffen: [], ware: {}, mun: {} }, kleider: [] };
+    SP3.melde_kerne_an(Sp, { L: le && le.L, Ba: BGEGEN === 'seite' ? null : Ba, Gh: GGEGEN === 'seite' ? null : Gh, Bau: BAUGEGEN === 'seite' ? null : Bk }, {
+      basis: () => Ba.zustand_schreibe(leer),
+      growhaus: () => { if (window.__growhausSchicht) Gh.zustand_schreibe(window.__growhausSchicht.neu()); },
+      bauen: () => { if (window.__bauSchicht) Bk.zustand_schreibe(window.__bauSchicht.neu()); } });
+    if (GGEGEN === 'laden' && Sp.zusatz.has('growhaus')) Sp.zusatz.get('growhaus').schreibe = () => ({ ok: true });
+    if (BAUGEGEN === 'laden' && Sp.zusatz.has('bauen')) Sp.zusatz.get('bauen').schreibe = () => ({ ok: true });
+    if (St && stT() && GEGEN !== 'stat_seite') { const t = SP3.teil_statistik(St, stT(), statH); if (GEGEN === 'stat_laden') t.schreibe = () => ({ ok: true }); Sp.anmelden('statistik', t); }
+    // nach jedem Laden (Seite des Menüs oder Probe A11): Schichten auf den geladenen Stand setzen (Blatt zu, Kästen neu)
+    const origU = Sp.lade.bind(Sp);
+    Sp.lade = S => { const r = origU(S); if (r && r.ok) { if (window.__basisSchicht) window.__basisSchicht.nachLaden(); if (window.__bauSchicht) window.__bauSchicht.nachLaden(); } return r; };
   }
-  // MH-M K1b Anfang: nach jedem Laden (Seite des Menüs oder Probe A11) den Zustand der Basis aus der Seite mit gleicher Zeit und gleichem Ort; ohne: frische Basis
-  if (Sp && typeof Sp.lade === 'function') {
-    const origB = Sp.lade.bind(Sp);
-    Sp.lade = S => { const r = origB(S); const Ba = baK(); if (r && r.ok && S && Ba) { const se = buch.seiten.filter(q => q.t === S.t && q.ort && S.ort && q.ort.x === S.ort.x && q.ort.y === S.ort.y).pop();
-      const z = se && se.ba ? Ba.zustand_schreibe(se.ba) : null; if (!z || !z.ok) Ba.zustand_schreibe({ anfang: null, einstieg: { aktiv: false, erledigt: [] }, lager: { waffen: [], ware: {}, mun: {} }, kleider: [] });
-      if (window.__basisSchicht) window.__basisSchicht.nachLaden(); } return r; };
-    // MH-M K2b: ebenso das Growhaus – aus der Seite, sonst frisch (Anfangstöpfe)
-    const origG = Sp.lade.bind(Sp);
-    Sp.lade = S => { const r = origG(S); const Gh = ghK(); if (r && r.ok && S && Gh) { const se = buch.seiten.filter(q => q.t === S.t && q.ort && S.ort && q.ort.x === S.ort.x && q.ort.y === S.ort.y).pop();
-      const z = se && se.gh && GGEGEN !== 'laden' ? Gh.zustand_schreibe(se.gh) : null; if ((!z || !z.ok) && window.__growhausSchicht) Gh.zustand_schreibe(window.__growhausSchicht.neu()); } return r; };
-    // MH-M K3b: ebenso das Bausystem – aus der Seite, sonst frisch (nur die Belegung der Karte)
-    const origBau = Sp.lade.bind(Sp);
-    Sp.lade = S => { const r = origBau(S); const Bk = bauK(); if (r && r.ok && S && Bk) { const se = buch.seiten.filter(q => q.t === S.t && q.ort && S.ort && q.ort.x === S.ort.x && q.ort.y === S.ort.y).pop();
-      const z = se && se.bau && BAUGEGEN !== 'laden' ? Bk.zustand_schreibe(se.bau) : null; if ((!z || !z.ok) && window.__bauSchicht) Bk.zustand_schreibe(window.__bauSchicht.neu()); if (window.__bauSchicht) window.__bauSchicht.nachLaden(); } return r; };
-  }
-  // MH-M K1b Ende
+  // MH-M Ü1 Ende
   if (Sp && typeof Sp.speichere === 'function') {
     const orig = Sp.speichere.bind(Sp);
     Sp.speichere = o => { const r = orig(o); if (r && r.ok && GEGEN !== 'seite') neueSeite(r.stand, o); return r; };
@@ -138,7 +134,7 @@
   const DING = d => '[' + d + ']', ZG = { ruf: 'Ruf fehlt', vorher: 'erst', vielfalt: 'Arten fehlen' };
   function fortschritt() {
     const T = stT(); if (!St || !T) return '<div class="hinweis">[Fortschritt nicht verfügbar]</div>';
-    const b = St.lies(T, statBasis), Z = (t, v) => '<div class="z"><span>' + esc(t) + '</span><b>' + esc(v) + '</b></div>', B = b.besitz, R = b.ruf;
+    const b = St.lies(T, statH.basis), Z = (t, v) => '<div class="z"><span>' + esc(t) + '</span><b>' + esc(v) + '</b></div>', B = b.besitz, R = b.ruf;
     let h = '<div class="fs">' + Z('Tage in der Stadt', b.tage);
     h += '<h3>Ruf</h3>' + (R ? Z('Ruf', R.ruf) + Z('Arten von Taten mit Ruf', R.arten) +
       (R.geschafft.length ? R.geschafft.map(g => Z('Geschafft ' + DING(g.ding), '×' + g.n)).join('') : Z('Große Dinger geschafft', 0)) +
@@ -182,7 +178,7 @@
     const S = M3.voll(buch, nr); if (!S || !Sp) { meldung = '[Seite ' + nr + ' nicht ladbar]'; m.zustand = 'haupt'; return zeichne(); }
     let r; try { r = Sp.lade(S); } catch (e) { r = { ok: false, grund: e.message }; }
     if (!r.ok) { meldung = '[Laden: ' + GRUND(r.grund) + ']'; m.zustand = 'haupt'; return zeichne(); }
-    { const se = buch.seiten.find(q => q.nr === nr); if (St && stT() && GEGEN !== 'stat_laden') statBasis = St.basis_nach_laden(stT(), se && se.stat); }   // MH-M U3c: Taten zählen weiter
+    // MH-M Ü1: die Basis des Fortschritts setzt Sp.lade selbst (Teil „statistik“ im Spielstand)
     // die Figur an den Ort des Stands erst, wenn der Motor fertig geladen hat (sonst stellt ihn der Start zurück); bis dahin steht die Welt
     laedt = true;
     const stelle = (n = 0) => { if (window.__fertig && window.__sp) { window.__sp.x = S.ort.x; window.__sp.z = S.ort.y; laedt = false; starte(); } else if (n < 6000 && !window.__fehler) setTimeout(() => stelle(n + 1), 100); else { laedt = false; meldung = '[Laden: Welt nicht fertig geladen]'; m.zustand = 'haupt'; oeffne(); } };
@@ -229,6 +225,6 @@
   else if (GEGEN === 'start') { m.zustand = 'spiel'; starte(); }          // Gegenprobe: ohne Hauptmenü beim Start
   else zeichne();
 
-  window.__menue = () => ({ m, statBasis: () => statBasis, buch: () => buch, einst: () => einst, ton: () => (window.__menueTon ? window.__menueTon.regler() : []), fuehre, zeichne, laedt: () => laedt });
+  window.__menue = () => ({ m, statBasis: () => statH.basis, buch: () => buch, einst: () => einst, ton: () => (window.__menueTon ? window.__menueTon.regler() : []), fuehre, zeichne, laedt: () => laedt });
   } catch (x) { los(); window.__menue = () => null; throw x; }
 })();

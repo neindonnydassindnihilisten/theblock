@@ -13,7 +13,7 @@ const ROOT = path.join(__dirname, '..'), DIR = path.join(ROOT, 'src/k3'), A_ = p
 const log = MUT ? () => {} : console.log;
 const PRUEF = ['SP1 Hin und zurück', 'SP2 Speichern nur, wo es geht', 'SP3 Uhr', 'SP4 Laden prüft', 'SP5 Weiter nach dem Laden', 'SP6 JSON und Geld'];
 const H = 3600, TAG = 86400;
-const SOLL = { fassung: 4,   // Lauf 19: Fassung 4 – Tagesstand des Kuriers (A7a, zweiter Prüfer Befund 8)
+const SOLL = { fassung: 5,   // Lauf 19: Fassung 4 – Tagesstand des Kuriers (A7a, zweiter Prüfer Befund 8); MH-M Ü1: Fassung 5 – Block zusatz (angemeldete Kerne), Fassung 4 lädt weiter (test/k3-speicherweg.cjs SW5)
     // Lauf 18: Fassung 3 – Schwarz-Anteil des Kaufs je Wohnung und Mietshaus (Befund 12 A12b)
     // Lauf 17: Fassung 2 seit der neuen Verteilung der Immobilien (A5c, zweiter Prüfer Befund 17)
   uhr_s: 6 * H, nah_m: 5,

@@ -19,7 +19,9 @@
   // Lauf 17 (A5c, zweiter Prüfer Befund 17): Fassung 2 – die Kennungen der Wohnungen und Mietshäuser zeigen seit der neuen Verteilung auf andere Häuser; ein Stand von vorher wird abgelehnt
   // Lauf 18 (Befund 12 A12b, nach Vorschlag 30.11., kippbar): Fassung 3 – je Wohnung und Mietshaus der Schwarz-Anteil des Kaufs (der Verkauf zahlt ihn schwarz zurück)
   // Lauf 19 (A7a, zweiter Prüfer Befund 8): Fassung 4 – Teil „kurier“ (Tagesstand: Spieltag und Runden an diesem Tag, Nummer der letzten Runde); sonst gäbe Laden am selben Tag 3 neue Runden
-  const FASSUNG = 4;
+  // MH-M Ü1 (Strang M, 10.12.2026, Auftrag 2026-12-10-0719-ue1, Bauzettel docs/plan/bauzettel-speicherweg-mh.md): Fassung 5 – Block „zusatz“ mit den angemeldeten Kernen
+  // (lesen, prüfen, schreiben: Leben, Kesselhaus, Growhaus, Bauen, Fortschritt). Ein Stand der Fassung 4 (ohne zusatz) lädt weiter; die angemeldeten Kerne bleiben dann frisch (W-Ü1-2).
+  const FASSUNG = 5, FASSUNGEN = [4, 5];
   const REGELN = { uhr_s: 6 * H };   // Speichern rückt die Uhr 6 Spielstunden vor (GTA III bis San Andreas)
   const TEILE = ['uhr', 'geld', 'immobilien', 'betriebe', 'labor', 'aufstieg', 'ware', 'fund', 'kleinkram', 'arbeit', 'sucht', 'rausch', 'telefon', 'kurier', 'flohmarkt', 'polizei'];
   // A11b: Teile des Blocks stadt (je null, wenn der Kern in der Welt fehlt)
@@ -38,6 +40,8 @@
     const k = { fassung: stand.fassung, saat: stand.saat, t: stand.t, ort: stand.ort, teile: stand.teile };
     // A11b: die Stadt gehört zum Siegel, wenn der Stand sie trägt (Stände aus Lauf 14 ohne stadt behalten ihr Siegel)
     if (hat(stand, 'stadt')) k.stadt = stand.stadt;
+    // MH-M Ü1: die angemeldeten Kerne gehören zum Siegel, wenn der Stand sie trägt
+    if (hat(stand, 'zusatz') && !SP._siegel_ohne_zusatz) k.zusatz = stand.zusatz;
     const j = JSON.stringify(k); let h = 0x811C9DC5;
     for (let i = 0; i < j.length; i++) h = Math.imul(h ^ j.charCodeAt(i), 0x01000193) >>> 0;
     return ('0000000' + h.toString(16)).slice(-8);
@@ -49,6 +53,25 @@
       if (!o || !o.T || !o.T.W) throw new Error('Spielstand braucht die Welt T');
       this.T = o.T; this.saat = o.saat ?? 1; this.R = Object.assign({}, REGELN, o.regeln || {});
       this.z = { gespeichert: 0, geladen: 0, abgelehnt: 0 };
+      this.zusatz = new Map();   // MH-M Ü1: name → { lies(), pruefe(d), schreibe(d), neu?(), quelle? }
+    }
+    // ---------- MH-M Ü1: Anmeldung der Kerne mit Zustand (ein Speicherweg) ----------
+    anmelden(name, teil) {
+      if (typeof name !== 'string' || !name || !teil || typeof teil.lies !== 'function' || typeof teil.pruefe !== 'function' || typeof teil.schreibe !== 'function') throw new Error('Spielstand.anmelden: name, lies, pruefe, schreibe');
+      this.zusatz.set(name, teil); return this;
+    }
+    // ein Kern mit zustand_lies / zustand_pruefe / zustand_schreibe (basis.js, growhaus.js, bauen.js, leben.js)
+    anmelden_kern(name, kern, neu) {
+      return this.anmelden(name, { quelle: kern, lies: () => kern.zustand_lies(), pruefe: d => !!kern.zustand_pruefe(d), schreibe: d => kern.zustand_schreibe(d), neu: neu || null });
+    }
+    abmelden(name) { this.zusatz.delete(name); return this; }
+    angemeldet() { return [...this.zusatz.keys()]; }
+    // Kerne mit Zustand (zustand_lies) in der Welt T oder unter den Systemen der Welt, die nicht angemeldet sind – soll leer sein (Prüfung SW1, SW6)
+    fehlende() {
+      const da = new Set([...this.zusatz.values()].map(t => t.quelle).filter(Boolean)), f = [], T = this.T, gesehen = new Set();
+      for (const k of Object.keys(T)) { let o; try { o = T[k]; } catch (e) { continue; } if (o && typeof o === 'object' && typeof o.zustand_lies === 'function' && !gesehen.has(o)) { gesehen.add(o); if (!da.has(o)) f.push('T.' + k); } }
+      for (const e of (T.W.systeme || [])) if (e.s && typeof e.s.zustand_lies === 'function' && !gesehen.has(e.s)) { gesehen.add(e.s); if (!da.has(e.s)) f.push('W.' + e.name); }
+      return f;
     }
     _nein(grund) { this.z.abgelehnt++; return { ok: false, grund }; }
     _stufe() { const P = this.T.P; return P && P.fahndung ? P.fahndung.stufe || 0 : 0; }
@@ -91,6 +114,8 @@
       const S = { fassung: FASSUNG, saat: this.saat, t: T.W.uhr.t, ort: { x: p.x, y: p.y }, teile };
       // A11b: Stadt-Zahlen
       const stadt = {}; for (const k of STADT) stadt[k] = this['_sl_' + k](); S.stadt = stadt;
+      // MH-M Ü1: angemeldete Kerne (Kopie über JSON: der Stand ist reines JSON)
+      const zu = {}; for (const [k, t] of this.zusatz) zu[k] = JSON.parse(JSON.stringify(t.lies())); S.zusatz = zu;
       S.siegel = siegel(S); return S;
     }
     _lies_uhr() { return { t: this.T.W.uhr.t }; }
@@ -139,7 +164,7 @@
       return (T.W.runde || 0) === 0;
     }
     lade(stand) {
-      if (!stand || typeof stand !== 'object' || stand.fassung !== FASSUNG) return this._nein('fassung');
+      if (!stand || typeof stand !== 'object' || !FASSUNGEN.includes(stand.fassung) || (SP._nur5 && stand.fassung !== FASSUNG)) return this._nein('fassung');
       if (stand.saat !== this.saat) return this._nein('andere_welt');
       if (!this._frisch()) return this._nein('nicht_frisch');
       if (!stand.teile || typeof stand.teile !== 'object' || !zahl(stand.t) || !stand.ort || !zahl(stand.ort.x) || !zahl(stand.ort.y)) return this._nein('kaputt:kopf');
@@ -154,6 +179,14 @@
         for (const k of STADT) { const d = Z[k]; if (d === null) { if (this['_sl_' + k]() !== null) return this._nein('kaputt:stadt.' + k); continue; } let gut = false; try { gut = !!this['_sg_' + k](d, stand); } catch (e) { gut = false; } if (!gut) return this._nein('kaputt:stadt.' + k); }
         let gut = false; try { gut = this._sg_quer(Z, stand); } catch (e) { gut = false; } if (!gut) return this._nein('kaputt:stadt.quer');
       }
+      // MH-M Ü1: angemeldete Kerne – Fassung 5 trägt jeden angemeldeten Kern und keinen fremden; jeder Teil erst geprüft (abgelehnt heißt: nichts geändert)
+      const mitZusatz = stand.fassung >= 5;
+      if (mitZusatz) {
+        const Z = stand.zusatz; if (!Z || typeof Z !== 'object' || Array.isArray(Z)) return this._nein('kaputt:zusatz');
+        for (const k of Object.keys(Z)) if (!this.zusatz.has(k)) return this._nein('kaputt:zusatz.' + k);
+        for (const k of this.zusatz.keys()) if (!hat(Z, k)) return this._nein('fehlt:zusatz.' + k);
+        for (const [k, t] of this.zusatz) { let gut = false; try { gut = !!t.pruefe(Z[k]); } catch (e) { gut = false; } if (!gut) return this._nein('kaputt:zusatz.' + k); }
+      } else if (hat(stand, 'zusatz')) return this._nein('kaputt:zusatz');
       if (stand.siegel !== siegel(stand)) return this._nein('kaputt:siegel');
       const T = this.T, auf0 = T.Wi ? new Map([...T.Wi.laeden.values()].map(L => [L.id, L.auf])) : new Map();
       T.W.uhr.t = stand.t; if (T.W.spieler) { T.W.spieler.x = stand.ort.x; T.W.spieler.y = stand.ort.y; }
@@ -161,6 +194,8 @@
       if (mitStadt) for (const k of STADT) { const d = stand.stadt[k]; if (d !== null) this['_ss_' + k](d, stand, auf0); }
       // die Stelle der Arbeit misst Pleiten an der Zahl der Betriebe – nach dem Laden der Stadt neu als Ausgangswert (sonst gälte eine gespeicherte Pleite als neu – zweiter Prüfer, Befund 1)
       if (mitStadt && T.Ar && T.Ar.stelle) T.Ar.stelle.pleiten = T.Ar._pleiten(T.Ar.stelle.id);
+      // MH-M Ü1: zuletzt die angemeldeten Kerne (sie lesen Geld, Waffen, Ware der geladenen Welt); ohne zusatz (Fassung 4) bleiben sie frisch
+      for (const [k, t] of this.zusatz) { if (mitZusatz) t.schreibe(JSON.parse(JSON.stringify(stand.zusatz[k]))); else if (t.neu) t.neu(); }
       this.z.geladen++; return { ok: true };
     }
     // ----- Prüfen je Teil (ohne Seitenwirkung) -----
@@ -512,6 +547,19 @@
       for (const [id, abg, ws] of d.H) { const h = this._fm_neu(Fm.platz.get(id), d.tag); h.abgelehnt = abg; ws.forEach((w, i) => { h.waren[i].preis_pf = w[0]; h.waren[i].weg = w[1]; }); Fm.H.set(id, h); }
     }
   }
-  const SP = { Spielstand, FASSUNG, TEILE, STADT, REGELN, siegel };
+  // MH-M Ü1: die Kerne mit Zustand an einer Welt T anmelden (Node: gesamt_c.js; Seite: menue_schicht.js) – eine Stelle für beide (F58)
+  const KERNE_MIT_ZUSTAND = [['leben', 'L'], ['basis', 'Ba'], ['growhaus', 'Gh'], ['bauen', 'Bau']];
+  function melde_kerne_an(Sp, T, neu = {}) {
+    for (const [name, k] of KERNE_MIT_ZUSTAND) { const K = T && T[k]; if (K && typeof K.zustand_lies === 'function') Sp.anmelden_kern(name, K, neu[name] || null); }
+    return Sp;
+  }
+  // Fortschritt (statistik.js): die Taten sind Zähler der Kerne; gespeichert wird der Grundstock (Summe je Tat), nach dem Laden wird die Basis neu gerechnet.
+  // halter.basis ist die Basis, mit der die Seite den Fortschritt liest (menue_schicht.js statBasis).
+  function teil_statistik(St, T, halter) {
+    const ids = St.IDS || St.TATEN.map(x => x.id);
+    return { quelle: halter, lies: () => St.grundstock(T, halter.basis), pruefe: d => !!d && typeof d === 'object' && !Array.isArray(d) && Object.keys(d).every(k => ids.includes(k) && ganz(d[k])),
+      schreibe: d => { halter.basis = St.basis_nach_laden(T, d); return { ok: true }; }, neu: () => { halter.basis = St.basis_nach_laden(T, null); } };
+  }
+  const SP = { Spielstand, FASSUNG, TEILE, STADT, REGELN, siegel, melde_kerne_an, teil_statistik, KERNE_MIT_ZUSTAND };
   if (typeof module !== 'undefined' && module.exports) module.exports = SP; else wurzel.K3 = Object.assign(wurzel.K3 || {}, { Spielstand3: SP });
 })(typeof window !== 'undefined' ? window : globalThis);

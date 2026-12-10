@@ -43520,6 +43520,37 @@
      "status": "offen"
     }
    ]
+  },
+  {
+   "id": "2026-12-10-0719-ue1",
+   "zeit": "2026-12-10 07:19",
+   "eingetragen": "2026-12-10 07:3x",
+   "wortlaut": "Geplanter Lauf Strang M (strang-lauf.md 6b, 10d(5)): Paket Ü1 „Ein Speicherweg“ (mechaniken-plan.md Ü1; Überholung 10.12., Punkt 1; Reihenfolge vom Projektinhaber 10.12., 03:25): nur noch ein Speicherweg; jedes System mit Zustand meldet sich mit lesen, prüfen, schreiben an – auch leben.js (Lebenspunkte, satt), Kesselhaus, Growhaus, Bauen, Fortschritt; spielstand.js und die „Seite“ des Menüs zusammenführen.",
+   "okay": {
+    "wortlaut": "Ja, beide Stränge, 3 Tage",
+    "zeit": "2026-12-09 00:00"
+   },
+   "bezug": "2026-12-09-0000-straenge",
+   "system": "spielstand",
+   "deutung": "Kern spielstand.js bekommt Anmeldungen (lesen, prüfen, schreiben) und Fassung 5 mit Block zusatz; leben.js, basis.js, growhaus.js, bauen.js je zustand_lies/zustand_pruefe/zustand_schreibe; Menü-Schicht trägt keine Teilzustände mehr in der Seite. Keine Karten- oder Bildänderung, kein fal.",
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Jeder Kern mit Zustand steht im Spielstand (Prüfung SW1; Gegenprobe: ein nicht angemeldeter Kern wird rot)"
+    },
+    {
+     "nr": 2,
+     "text": "Speichern → Laden gibt denselben Zustand inkl. Leben, satt, Geld, Besitz, Kesselhaus, Growhaus, Bauen, Fortschritt (SW2)"
+    },
+    {
+     "nr": 3,
+     "text": "Kaputter Teil → nichts geändert; Siegel deckt die neuen Teile (SW3, SW4); alter Stand (Fassung 4) lädt (SW5)"
+    },
+    {
+     "nr": 4,
+     "text": "In der Hauptfassung: Menü-Seite ohne Teilzustände, Laden über den einen Weg; Ladetest grün"
+    }
+   ]
   }
  ]
 }

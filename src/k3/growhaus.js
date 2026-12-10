@@ -173,8 +173,9 @@
     zustand_lies() {
       return { toepfe: this.toepfe_.map(P => Object.assign({}, P)), samen: Object.assign({}, this.samen), wasser: this.wasser, presse: this.presse, platte: this.platte, an: this.an, z: Object.assign({}, this.z) };   // Befund 5: Zähler gehören zum Zustand
     }
-    zustand_schreibe(d) {
-      const gut = (() => {
+    // MH-M Ü1: Prüfen ohne Schreiben (spielstand.js prüft jeden Teil, bevor es schreibt)
+    zustand_pruefe(d) {
+      return (() => {
         if (!d || typeof d !== 'object' || Array.isArray(d) || !Array.isArray(d.toepfe)) return false;
         const ids = new Set(), je = {};
         for (const P of d.toepfe) {
@@ -195,6 +196,9 @@
         if (typeof d.presse !== 'boolean' || typeof d.platte !== 'boolean' || typeof d.an !== 'boolean' || (d.an && !d.platte)) return false;
         return true;
       })();
+    }
+    zustand_schreibe(d) {
+      const gut = this.zustand_pruefe(d);
       if (!gut) return this.nein('kaputt');
       this.toepfe_ = d.toepfe.map(P => ({ id: P.id, platz: P.platz, sorte: P.sorte, wachs: P.wachs, feucht_bis: P.feucht_bis, t: P.t, rest: P.rest }));
       this.samen = {}; for (const s of Object.keys(SORTEN)) this.samen[s] = d.samen[s] || 0;

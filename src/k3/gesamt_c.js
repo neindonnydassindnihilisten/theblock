@@ -38,6 +38,8 @@
     // MH-M K3 Anfang (Strang M, Auftrag 2026-12-09-2319-k3, Bauzettel docs/plan/bauzettel-bauen-mh.md): Bauen am Grundstück des Kesselhauses nach dem Growhaus, letztes System; nur mit D.bau
     if (M.BAU && T.Ba && D.bau) { T.Bau = new M.BAU.Bauen({ T, daten: D, wuerfel: M.K3 ? M.K3.wuerfel : undefined }); W.melde_an('bauen', 'folgen', T.Bau); T.Bau.verbinde(W); }
     // MH-M K3 Ende
+    // MH-M Ü1 (Auftrag 2026-12-10-0719-ue1): die Kerne mit Zustand (Leben, Basis, Growhaus, Bauen) am Spielstand anmelden – derselbe Aufruf wie menue_schicht.js in der Seite
+    if (T.Sp && M.SP && typeof M.SP.melde_kerne_an === 'function') M.SP.melde_kerne_an(T.Sp, T);
     return T;
   }
   // Module laden (Node): dieselben Dateien wie die Seite

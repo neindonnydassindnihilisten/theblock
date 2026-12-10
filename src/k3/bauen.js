@@ -262,9 +262,10 @@
         amt: this.amt.map(A => ({ nr: A.nr, platz: A.platz, bauteil: A.bauteil, stufe: A.stufe, brief_t: A.brief_t, besuch_t: A.besuch_t, erledigt: A.erledigt })),
         schmier_bis: zahl(this.schmier_bis) ? this.schmier_bis : null, klau_bis: Object.assign({}, this.klau_bis), nr: this.nr, amt_nr: this.amt_nr, aus: JSON.parse(JSON.stringify(this.aus)), z: Object.assign({}, this.z) };
     }
-    zustand_schreibe(d) {
+    // MH-M Ü1: Prüfen ohne Schreiben (spielstand.js prüft jeden Teil, bevor es schreibt)
+    zustand_pruefe(d) {
       const ids = this.daten.map(b => b.id);
-      const gut = (() => {
+      return (() => {
         if (!obj(d) || !obj(d.plaetze)) return false;
         const k = Object.keys(d.plaetze); if (k.length !== ids.length || !ids.every(i => hat(d.plaetze, i))) return false;
         for (const id of ids) {
@@ -290,6 +291,10 @@
         if (!obj(d.z) || !Object.keys(this.z).every(k => ganz0(d.z[k]))) return false;
         return true;
       })();
+    }
+    zustand_schreibe(d) {
+      const ids = this.daten.map(b => b.id);
+      const gut = this.zustand_pruefe(d);
       if (!gut) return this.nein('kaputt');
       for (const id of ids) { const S = d.plaetze[id]; this.S[id] = { bauteil: S.bauteil, stufe: S.stufe, baustelle: S.baustelle ? { bauteil: S.baustelle.bauteil, stufe: S.baustelle.stufe, soll_s: S.baustelle.soll_s, getan_s: S.baustelle.getan_s } : null }; }
       this.material = d.material; this.ladung = d.ladung ? { auto: d.ladung.auto, n: d.ladung.n } : null; this.traegt = d.traegt;

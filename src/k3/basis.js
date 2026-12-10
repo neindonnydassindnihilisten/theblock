@@ -160,8 +160,9 @@
     }
     // ---------- Zustand (Seite des Menüs, Übertragung) ----------
     zustand_lies() { return { anfang: this.anfang, einstieg: { aktiv: this.einstieg.aktiv, erledigt: this.einstieg.erledigt.slice() }, lager: this.lager(), kleider: this.kleider_.slice() }; }
-    zustand_schreibe(d) {
-      const gut = (() => {
+    // MH-M Ü1: Prüfen ohne Schreiben (spielstand.js prüft jeden Teil, bevor es schreibt)
+    zustand_pruefe(d) {
+      return (() => {
         if (!d || typeof d !== 'object' || Array.isArray(d)) return false;
         if (!(d.anfang === null || ANFANG.includes(d.anfang))) return false;
         const E = d.einstieg; if (!E || typeof E.aktiv !== 'boolean' || !Array.isArray(E.erledigt) || !E.erledigt.every((x, i) => x === EINSTIEG[i])) return false;
@@ -173,6 +174,9 @@
         if (!Array.isArray(d.kleider) || !d.kleider.every(k => typeof k === 'string')) return false;
         return true;
       })();
+    }
+    zustand_schreibe(d) {
+      const gut = this.zustand_pruefe(d);
       if (!gut) return this.nein('kaputt');
       this.anfang = d.anfang; this.einstieg = { aktiv: d.einstieg.aktiv, erledigt: d.einstieg.erledigt.slice() };
       this.lag = { waffen: d.lager.waffen.slice(), ware: Object.assign({}, d.lager.ware), mun: JSON.parse(J(d.lager.mun || {})) }; for (const k of Object.keys(this.lag.ware)) if (!this.lag.ware[k]) delete this.lag.ware[k];

@@ -1,0 +1,13 @@
+SW1 grün
+SW2 grün
+SW3 grün
+SW4 grün
+SW5 grün
+SW6 grün
+ERGEBNIS: 6 von 6
+SW1 Kerne mit zustand_lies: T.L, T.Ba, T.Gh, T.Bau · im Stand: leben, basis, growhaus, bauen, statistik
+SW2 Uhr 61201, Bargeld 17345 Pf, Leben 57, Basis/Growhaus/Bauen/Fortschritt gleich nach Laden
+SW3 abgelehnt: kaputt:zusatz.basis, kaputt:zusatz.leben, fehlt:zusatz.bauen, kaputt:zusatz.fremd, kaputt:zusatz.statistik
+SW4 von Hand geändertes Leben ohne neues Siegel: "kaputt:siegel"
+SW5 Fassung 4 ohne zusatz: {"ok":true}
+SW6 fehlende() nach Abmelden: ["T.Gh"]

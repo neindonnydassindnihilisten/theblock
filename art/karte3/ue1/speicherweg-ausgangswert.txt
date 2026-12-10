@@ -1,0 +1,12 @@
+SW1 ROT: Spielstand ohne Block zusatz | Kern leben steht nicht im Spielstand | Kern basis steht nicht im Spielstand | Kern growhaus steht nicht im Spielstand
+SW2 ROT: leben nach Laden ≠ gespeichert: {"leben":100,"satt_bis":0,"krankenhaus":null} Soll {"leben":57,"satt_bis":44600,"krankenhaus":null} | basis nach Laden ≠ gespeichert: {"anfang":null,"einstieg":{"aktiv":false,"erledigt":[]},"lager":{"waffen":[],"ware":{},"mun":{}},"kleider":["k0"]} Soll {"anfang":null,"einstieg":{"aktiv":true,"erledigt":["kesselhaus","geld"]},"lager":{"waffen":[],"ware":{},"mun":{}},"kleider":["k0","[Platzhalter-Jacke]"]} | growhaus nach Laden ≠ gespeichert: {"toepfe":[{"id":"topf_lager_1_1","platz":"lager_1","sorte":null,"wachs":0,"feucht_bis":0,"t":0,"rest":null},{"id":"topf_lager_1_2","platz":"lager_1","sorte":null,"wachs":0,"feucht_bis":0,"t":0,"rest" Soll {"toepfe":[{"id":"topf_lager_1_1","platz":"lager_1","sorte":null,"wachs":0,"feucht_bis":0,"t":0,"rest":null},{"id":"topf_lager_1_2","platz":"lager_1","sorte":null,"wachs":0,"feucht_bis":0,"t":0,"rest" | bauen nach Laden ≠ gespeichert: {"plaetze":{"B1":{"bauteil":null,"stufe":0,"baustelle":null},"B2":{"bauteil":null,"stufe":0,"baustelle":null},"B3":{"bauteil":null,"stufe":0,"baustelle":null},"B4":{"bauteil":"anbau","stufe":1,"bauste Soll {"plaetze":{"B1":{"bauteil":null,"stufe":0,"baustelle":null},"B2":{"bauteil":null,"stufe":0,"baustelle":null},"B3":{"bauteil":null,"stufe":0,"baustelle":null},"B4":{"bauteil":"anbau","stufe":1,"bauste
+SW3 ROT: kein gespeicherter Stand mit zusatz | kein gespeicherter Stand mit zusatz | kein gespeicherter Stand mit zusatz | kein gespeicherter Stand mit zusatz
+SW4 ROT: kein gespeicherter Stand mit zusatz
+SW5 grün
+SW6 ROT: kein abmelden()
+ERGEBNIS: 1 von 6
+SW1 Kerne mit zustand_lies: T.Ba, T.Gh, T.Bau · im Stand: 
+SW2 Uhr 61201, Bargeld 17345 Pf, Leben 57, Basis/Growhaus/Bauen/Fortschritt gleich nach Laden
+SW3 abgelehnt: , , , , 
+SW4 von Hand geändertes Leben ohne neues Siegel: undefined
+SW5 Fassung 4 ohne zusatz: {"ok":true}
