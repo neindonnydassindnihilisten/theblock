@@ -45370,42 +45370,100 @@
     {
      "nr": 1,
      "text": "Bauzettel Stufe 2, Teil Leute, im Stil des Fundament-Bauzettels: was, was nicht, Dateien, Prüfungen vor dem Bau, Grenzen, Quellen, Annahmen; Abgleich B2-P1.",
-     "status": "offen"
+     "status": "erfüllt",
+     "beleg": "docs/plan/bauzettel-stufe2-leute.md mit Abgleich B2-P1, Quellen, Annahmen; Kopie im Projektordner 5-technik",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-stufe2-leute.md",
+       "enthaelt": [
+        "## Quellen",
+        "## Annahmen",
+        "Runde 3, Nachträge beim Bau"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
      "text": "Runde 1: Bevölkerung als Daten (rund 3 500 Benannte, Namenlose als Zahl je Haus, Gruppen, Arbeit).",
-     "status": "offen"
+     "status": "erfüllt",
+     "beleg": "3 485 Benannte, Namenlose je Haus; LB 9 von 9, Gegenproben 9 von 9 (Ausgangswert 0 von 9)",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "python3 tools/leben/pruef_bevoelkerung.py",
+       "erwartet": "9 von 9"
+      }
+     ]
     },
     {
      "nr": 3,
      "text": "Runde 2: Tagesablauf auf den drei Stufen (Rechenkern, Zeitsprung, Speichern).",
-     "status": "offen"
+     "status": "erfüllt",
+     "beleg": "Kern tools/leben/leben.js; LE1–LE10 grün (jetzt 11 von 11 mit LE11), Gegenproben 56 von 56",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/leben/pruefung-kern.txt",
+       "enthaelt": [
+        "Leute-Kern: 11 von 11 grün"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/leben/gegenproben-kern.txt",
+       "enthaelt": [
+        "56 von 56 richtig"
+       ]
+      }
+     ]
     },
     {
      "nr": 4,
      "text": "Runde 3: Leute in der Spieldatei, Namenlose um den Spieler, Entwickler-Hilfen, Sprungpunkte.",
-     "status": "offen"
+     "status": "erfüllt",
+     "beleg": "dist/der-block-leben.html, sechs Sprungpunkte „Test: Leute – …“, Gruppe „Leute“ im Entwickler-Menü; LW 15 von 15, Gegenproben 13 von 13 rot am richtigen Teil; Abweichungen vom Bauzettel stehen dort als Nachträge und sind von Dudel noch abzunehmen",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/leben/pruefung-welt.txt",
+       "enthaelt": [
+        "LW grün: 15 von 15"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/leben/gegenproben-welt.txt",
+       "enthaelt": [
+        "13 von 13 rot am richtigen Teil"
+       ]
+      }
+     ]
     },
     {
      "nr": 5,
      "text": "Runde 4: Zeugen, Chronik, Gerüchte als Zahl je Gebiet.",
-     "status": "offen"
+     "status": "offen",
+     "fehlt": "Runde steht aus; sie folgt nach Runde 3 (Prüfungen zuerst)."
     },
     {
      "nr": 6,
      "text": "Runde 5: Kriminalität ohne den Spieler; Zeuge geht melden.",
-     "status": "offen"
+     "status": "offen",
+     "fehlt": "Runde steht aus; sie folgt nach Runde 3 (Prüfungen zuerst)."
     },
     {
      "nr": 7,
      "text": "Runde 6: Notdienste fahren zum Vorfall.",
-     "status": "offen"
+     "status": "offen",
+     "fehlt": "Runde steht aus; sie folgt nach Runde 3 (Prüfungen zuerst)."
     },
     {
      "nr": 8,
      "text": "Je Runde: Prüfung vor dem Bau mit Ausgangswert, Gegenproben, Fassung mit Notiz in 0-spielversionen.",
-     "status": "offen"
+     "status": "teilweise",
+     "fehlt": "Runden 1 bis 3 geliefert (Prüfungen vor dem Bau mit Ausgangswert, Gegenproben, Fassung 2026-12-12-0537_stufe2-leute.html mit Notiz). Runden 4 bis 6 stehen aus. Nicht regelgerecht: Startbefehl erst nach dem ersten Code der Runden 1 und 2; LE11 und LW nach dem ersten Bau geschärft; zweiter Prüfer nach dem Bau, vor der Lieferung."
     }
    ],
    "gelesen": {

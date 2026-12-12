@@ -75,6 +75,8 @@
     }
     weg(id) { const f = this.f.get(id); if (!f) return; this.n[f.st]--; const c = this.zellen.get(f.k); c.delete(f); if (!c.size) this.zellen.delete(f.k); this.f.delete(id); }
     ist(id) { const f = this.f.get(id); return f ? f.st : null; }
+    // Abstand zum nächsten Spieler, Stand der letzten Runde (Stufe 2, 12.12.: bei vollem Kontingent bleibt mancher nah am Spieler „fern“ – er soll trotzdem in echtem Schritt gehen); unbekannt oder noch nie eingestuft: unendlich
+    abstand(id) { const f = this.f.get(id); return f && f.d !== undefined ? f.d : Infinity; }
     zahl(st) { return this.n[st]; }
     // Takt je Stufe (Bauzettel 2.3): nah jede Runde, mittel jede sechste, fern einmal je Spielminute – je Figur versetzt, damit die Last sich verteilt
     istDran(id) { const f = this.f.get(id); if (!f) return false; if (f.st === 'nah') return true; const n = f.st === 'mittel' ? this.grenzen.mittelAlle : this.grenzen.fernAlle; return (this.W.runde + f.h) % n === 0; }

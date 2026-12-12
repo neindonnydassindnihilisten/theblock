@@ -37,6 +37,7 @@ const G = [
   ['sprung_im_sprung', 'FU4', '|| this.springt) return false;', ') return false;'],
   ['im_bild_egal', 'FU7', "if ((f.st === 'nah' || s === 'nah') && !f.neu && this.imBild(f.x, f.z)) return;", ''],
   ['neue_figur_wie_alle', 'FU7', "if ((f.st === 'nah' || s === 'nah') && !f.neu && this.imBild(f.x, f.z)) return;", "if ((f.st === 'nah' || s === 'nah') && this.imBild(f.x, f.z)) return;"],
+  ['abstand_veraltet', 'FU7', "abstand(id) { const f = this.f.get(id); return f && f.d !== undefined ? f.d : Infinity; }", "abstand(id) { return this.f.has(id) ? 0 : Infinity; }"],
   ['neu_bleibt_ewig', 'FU7', "f.st = s; f.neu = false; w++;", "f.st = s; w++;"],
   ['neu_nicht_im_spielstand', 'FU7', "f.neu ? [f.id, f.x, f.z, f.st, 1] : [f.id, f.x, f.z, f.st]", "[f.id, f.x, f.z, f.st]"],
   ['stufen_pruefe_lasch', 'FU6', 'return n.nah <= this.grenzen.kontingentNah && n.mittel <= this.grenzen.kontingentMittel;', 'return true;'],

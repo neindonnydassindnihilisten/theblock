@@ -188,6 +188,12 @@ Okay 18:46 („fang schonmal an zu bauen, was sicher gebaut werden kann“). Geb
 - **Kein zweiter Prüfer:** kleine Fixes, je mit eigenem Prüfteil und Gegenprobe (Regel „Prüfen nach Größe des Schritts“).
 - **Weiter offen (nur Dudel):** Tastentabelle ansehen (2.7), Strg+W auf Windows messen, flüssiges Laufen.
 
+## 5e. Zwei Zusätze für Stufe 2 (12.12.2026; Auftrag 2026-12-12-0127-stufe2-leute)
+- **Neue Figur:** Eine Figur, die gerade entsteht (jemand tritt aus einer Tür), wird einmal auch im Bild eingestuft. Sonst blieb sie vor den Augen des Spielers „fern“. Danach gilt Grundsatz 8 wie für alle. Das Merkmal „neu“ steht im Spielstand.
+- **Abstand:** `stufen.abstand(id)` gibt den Abstand einer Figur zum nächsten Spieler (Stand der letzten Runde). Die Leute brauchen ihn, wenn das Kontingent voll ist: wer nah am Spieler „fern“ bleiben muss, geht trotzdem in echtem Schritt.
+- Geprüft in FU7 (drei neue Welten), Gegenproben `neue_figur_wie_alle`, `neu_bleibt_ewig`, `neu_nicht_im_spielstand`, `abstand_veraltet`. Kern 9 von 9, Gegenproben 34 von 34 rot, FU10 an der neu gebauten Fundament-Datei 24 von 24 (sha1 c5a4c4a217c1).
+- Ohne den Schalter `LEBEN=1` ändert sich an der Fundament-Datei sonst nichts.
+
 ## 6. Woran fertig
 - FU1 bis FU11 grün, alle Gegenproben rot.
 - Dudel kann die neue Datei öffnen, läuft wie in der Grundfassung durch die Stadt, und die Tasten tun, was in Teil F steht.

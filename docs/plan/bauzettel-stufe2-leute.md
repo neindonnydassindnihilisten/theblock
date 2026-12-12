@@ -50,6 +50,22 @@ Geprüft am 12.12. gegen Gesamtplan, Bauliste und Kartendaten (`art/karte3/karte
 - **Namenlose um den Spieler:** Zahl nach Uhrzeit und Bewohnern der Häuser ringsum (`daten/belegung.json`, Platzhalter), kommen aus einer Tür, gehen zu einem Ziel und verschwinden dort. Höchstens so viele, wie das Kontingent „nah“ (150) und „mittel“ (300) erlaubt. Sie erscheinen und verschwinden nie im Bild.
 - Entwickler-Hilfen, Gruppe „Leute“: Zähler je Stufe und Tätigkeit, eine Person verfolgen, Tagesplan einer Person zeigen. Sprungpunkte „Test: Leute – …“.
 
+#### Runde 3, Nachträge beim Bau (12.12., 02:40 bis 05:40) – zum Abnehmen durch Dudel
+Beim Bau und in der zweiten Prüfung (19 Befunde, alle unten eingeordnet) zeigte sich, dass einige Sätze oben so nicht gehen. Was davon abweicht, steht hier; alle Zahlen sind Platzhalter in `daten/belegung.json` und `daten/tagesablauf.json`.
+
+1. **„Erscheinen nie im Bild“ gilt nicht ganz.** Mit dieser Regel blieb die Straße vor dem Spieler leer, weil dort jede Tür im Bild ist. Jetzt: Namenlose treten aus einer Tür, nie näher als 50 m; liegt die Tür im Bild (und nicht hinter einem Haus), erst ab 70 m. So weit weg sieht es aus, als käme jemand aus dem Haus.
+2. **Schnitt.** Nach Spielbeginn, einem Sprung über 50 m oder einem Zeitsprung wechselt das ganze Bild. Dann wird die Straße sofort belegt, die Leute stehen schon mitten auf ihrem Weg, auch im Bild (nie näher als 12 m). Ohne Schnitt entsteht mitten auf dem Weg nur, wer nicht zu sehen ist.
+3. **Namenlose sind eine Dichte um den Spieler.** Sie entstehen bis 130 m um ihn; wer weiter als 230 m weg und nicht zu sehen ist, macht Platz. Höchstens 110 zugleich.
+4. **Stehplätze im Freien.** Wer zu einem Platz, einer Grünfläche, Haltestelle, Telefonzelle oder zum Taxistand geht, geht vom Gehweg gerade zu seinem eigenen Stehplatz. Vorher sprang er bis zu 30 m zur Mitte des Platzes.
+5. **Echter Schritt in der Nähe.** Die Uhr läuft 30-mal schneller als echt. Wer näher als 450 m am Spieler geht, geht trotzdem 1,4 m in der echten Sekunde, auch wenn er wegen des vollen Kontingents in der Stufe „fern“ bleibt, und wird dann auch gezeichnet. Er kommt deshalb später an, als sein Plan will.
+6. **Weg zu Ende, dann Mindestaufenthalt.** Wer in der Nähe des Spielers geht, kehrt nicht mitten auf der Straße um, wenn sein Plan inzwischen weiter ist (in der zweiten Prüfung kehrten 120 von 188 um). Er geht zu Ende, bleibt mindestens 15 Spielminuten (`mindest_aufenthalt_min`) und folgt dann wieder dem Plan. Weit weg vom Spieler bleibt alles beim Plan.
+7. **Der Dienst geht vor.** Korb, Revier und alle anderen Zeilen verdrängen keinen Arbeitstag mehr (eine Person verlor so ihren ganzen Dienst).
+8. **Fundament, zwei kleine Zusätze:** Eine neue Figur wird einmal auch im Bild eingestuft (sonst lief, wer vor dem Spieler aus der Tür trat, im Takt „fern“). Die Stufen geben den Abstand einer Figur zum nächsten Spieler heraus. FU7 prüft beides, mit Gegenproben.
+9. **Farben der Kästen (Platzhalter):** einfach blau, arm braun, wohlhabend rot, Namenlose dunkelgrau.
+10. **Spielstand:** Ein veränderter Stand wird abgelehnt, wenn eine Person nicht zu sich selbst oder zu den Listen passt (13 Fälle geprüft). Passen Uhr und Weckerstand nicht, werden alle nach Plan gesetzt. Ein Fehler bei einer Person hält die anderen nicht auf; er wird gemeldet.
+
+**Gemessen am Bahnhofsvorplatz, 6:45 bis 8:00 Uhr (Kern):** Das Kontingent „mittel“ (300) ist in 44 % der Runden voll. Das stört nach Punkt 5 das Bild nicht mehr. Die Startwerte 150 und 300 bleiben vorerst.
+
 ### Runde 4: Zeugen, Chronik, Gerüchte (B2-L1)
 - Leute hören den Ereignisweg. **Zeuge** ist nur, wer freie Sicht hat oder in Hörweite ist (das rechnet das Fundament).
 - **Reaktion** nach Temperament: fliehen, gaffen, melden gehen, weitergehen. Platzhalter-Tabelle `daten/reaktionen.json`.
@@ -90,25 +106,41 @@ Geprüft am 12.12. gegen Gesamtplan, Bauliste und Kartendaten (`art/karte3/karte
 | Nr. | Was | Soll |
 | --- | --- | --- |
 | LB1–LB9 | Bevölkerung: 3 % je Gebiet; Benannte + Namenlose = Bewohner je Haus; jede Wohnung und jeder Arbeitsort hängt am Gehwegnetz; Alter ab 14 nach Verteilung; Hälfte der Arbeitenden in der Stadt; nie mehr Leute als Arbeitsplätze; jeder offene Laden hat Personal; Gruppen in genauer Zahl am richtigen Wohnort; gleicher Startwert, gleiche Datei | 0 Befunde |
-| LE1 | Tagesplan: gleiche Person, gleicher Tag, gleicher Plan | gleich |
+| LE1 | Tagesplan: gleiche Person, gleicher Tag, gleicher Plan; der Plan hängt nicht am Tor, über das jemand gerade ausweicht; wer Korb spielt, behält seinen Dienst | gleich |
 | LE2 | Drei Spieltage: jede Person ist jede Minute an genau einem Ort oder auf einem Weg | 0 Verlorene |
-| LE3 | Jeder Schritt einer Figur liegt auf einer Kante des Gehwegnetzes | 0 daneben |
-| LE4 | Stufen: fern dauert ein Weg Weglänge durch 1,4 m/s in Spielzeit (± 2 Spielminuten); nah und mittel geht niemand schneller als 1,4 m/s echt; gleicher Weg auf allen Stufen | 0 Abweichungen |
+| LE3 | Jeder Schritt einer Figur liegt auf einer Kante des Gehwegnetzes oder auf dem geraden Stück zum eigenen Stehplatz; Ankunft und Losgehen im Freien ohne Sprung | 0 daneben |
+| LE4 | Stufen: fern dauert ein Weg Weglänge durch 1,4 m/s in Spielzeit (± 2 Spielminuten); nah und mittel geht niemand schneller als 1,4 m/s echt; gleicher Weg auf allen Stufen; bei vollem Kontingent geht auch „fern“ näher als 400 m in echtem Schritt und ohne Rucke | 0 Abweichungen |
 | LE5 | Zeitsprung: nach 6 Stunden Sprung steht jeder in derselben Planstelle wie nach 6 Stunden Laufen | 0 Abweichungen |
-| LE6 | Speichern, Laden, weiterlaufen: gleiche Prüfsumme wie ohne Speichern | gleich |
+| LE6 | Speichern, Laden, weiterlaufen: gleiche Prüfsumme wie ohne Speichern, jede Spielminute, 300 Minuten lang; 13 veränderte Stände abgelehnt, 3 geheilt | gleich |
 | LE7 | Rechenzeit je Runde mit allen Benannten | p99 unter 4 ms (Grenze Verbindungsplan) |
 | LE8 | Plätze: kein Ort über seiner Platzzahl | 0 |
 | LE9 | Tagesgang der Wege am Werktag: am meisten 7–8 und 16–18 Uhr, am wenigsten 2–5 Uhr; um 3 Uhr mindestens 90 % zu Hause | erfüllt |
-| LE10 | Nichts hängt ewig: niemand länger als 90 Spielminuten „unterwegs“ | 0 |
-| LE11 | Namenlose: Summe je Haus bleibt erhalten (wer draußen läuft, fehlt im Haus und kommt wieder an) | 0 Abweichungen |
+| LE10 | Nichts hängt ewig: niemand länger als 90 Spielminuten „unterwegs“; nah am Spieler kehrt keiner um, jeder bleibt nach der Ankunft die Mindestzeit; ein Fehler bei einer Person hält die anderen nicht auf | 0 |
+| LE11 | Namenlose: Summe je Haus bleibt erhalten (wer draußen läuft, fehlt im Haus und kommt wieder an); Türen ab 50 m, im Bild ab 70 m; Schnitt belegt sofort; Wochentag und halbe Stunde nach Tabelle; niemand bleibt zurück; auch wenn alles im Bild ist, kommen Leute aus Türen; Abstand zu jedem Spieler | 0 Abweichungen |
 | LE12–LE16 | Zeugen nur mit freier Sicht oder in Hörweite; Tat mit Zeugen steht in der Chronik; Gerücht steigt nur in Gebieten, in denen Zeugen sind oder waren, und sinkt in einer Spielwoche auf 0; Reaktion je Temperament nach Tabelle; Namenloser Zeuge wird benannt | erfüllt |
 | LE17–LE19 | Taten: Verhältnis 5 : 2 : 1 : 1 : 1 über 30 Spieltage (± 1 Punkt); Raten in Sichtweite nach Tabelle; Meldung erst bei Ankunft an Telefonzelle oder Wache | erfüllt |
 | LE20–LE21 | Notdienst: Wagen fährt nur nach Meldung, nur auf Straßen, kommt an und kehrt zurück | erfüllt |
-| LW1–… | In der Spieldatei (`test/leben-welt.cjs`): Leute da und bewegen sich, kommen aus Türen, niemand erscheint im Bild, Entwickler-Hilfen, Speichern und Laden mit Leuten, Zeitsprung, Runde bleibt unter 4 ms; FU10 weiter 24 von 24 | alle grün |
+| LW1–… | In der Spieldatei (`test/leben-welt.cjs`): Leute da und bewegen sich, kommen aus Türen, niemand erscheint im Bild, Entwickler-Hilfen, Speichern und Laden mit Leuten, Zeitsprung, Runde bleibt unter 4 ms; Figuren wirklich im Bild (LW11); echter Schritt in der Nähe (LW14); volles Kontingent am Bahnhof (LW15); FU10 weiter 24 von 24 | alle grün |
 | Gegenproben | zu jeder Prüfung mindestens eine absichtlich falsche Fassung | alle rot am richtigen Teil |
 | FU11 | Stadt unverändert: Sturzkarte alle Arten 0, Reste-Prüfung 0 | wie vorher |
 
 Dazu je Runde: Bildrunde an festen Stellen (Markt, Bahnhof, Meile, Platte, Nordvorstadt; 8, 13, 18 und 23 Uhr) und ein zweiter Prüfer vor der Lieferung.
+
+### Stand nach Runde 3 (12.12.2026, 05:37)
+| Was | Ergebnis | Vorher |
+| --- | --- | --- |
+| LB1–LB9 Bevölkerung | 9 von 9, Gegenproben 9 von 9 rot | 0 von 9 |
+| LE1–LE11 Rechenkern | 11 von 11 (`art/karte3/leben/pruefung-kern.txt`) | 0 von 10; nach der zweiten Prüfung mit den erweiterten Teilen 6 von 11 (`ausgangswert-le-zweite-pruefung.txt`) |
+| Gegenproben Kern | 56 von 56 richtig, mit Vorprobe je Teil (`gegenproben-kern.txt`) | – |
+| LW1–LW15 in der Spieldatei | 15 von 15 (`pruefung-welt.txt`) | 1 von 13 an der Fundament-Datei |
+| Gegenproben in der Spieldatei | 13 von 13 rot am richtigen Teil (`gegenproben-welt.txt`) | – |
+| Fundament | Kern 9 von 9, Gegenproben 34 von 34 rot; FU10 an der Leute-Datei 24 von 24, an der Fundament-Datei 24 von 24 | 9 von 9, 30 von 30, 24 von 24 |
+| Sturzkarte an der Leute-Datei | alle Arten 0 | 0 |
+| Zweiter Prüfer | 19 Befunde, davon 6 Fehler: 14 behoben und mit Prüfung belegt, 5 als Grenze in Abschnitt 8 | – |
+
+Gemessen: Rechenzeit des Kerns im Mittel 0,08 ms, p99 0,5 ms je Runde (Grenze 4 ms); Spielstand 121 KB; mittags am Markt rund 100 Namenlose, nachts 4.
+
+Nicht so gelaufen, wie die Regeln es wollen: Der Startbefehl lief erst nach dem ersten Code der Runden 1 und 2. Die Prüfungen LE11 und LW wurden nach dem ersten Bau noch geschärft (jeweils mit neuem Ausgangswert). Der zweite Prüfer kam nach dem Bau der Runde 3, aber vor der Lieferung.
 
 ## 7. Woran fertig
 Jede Runde ist fertig, wenn ihre Prüfungen grün und die Gegenproben rot sind, die Spieldatei lädt und die Fassung mit Notiz in `0-spielversionen` liegt. Der Teil Leute ist fertig, wenn Dudel im Spiel an Markt, Bahnhof und Meile zu vier Uhrzeiten Leute nach Plan sieht und die Entwickler-Hilfen Zeugen, Chronik und Gerüchte zeigen.
@@ -122,6 +154,14 @@ Jede Runde ist fertig, wenn ihre Prüfungen grün und die Gegenproben rot sind, 
 - **Laden ohne benannten Verkäufer:** Jeder Laden hat einen Benannten als Personal, aber der hat nur eine Schicht. In der übrigen Öffnungszeit steht dort Personal ohne Namen (nur als Zahl). Der Verbindungsplan will „kein Laden offen ohne Verkäufer“; das ist damit nur als Zahl erfüllt.
 - **Schulen stehen nicht in der Karte:** Schüler unter 18 gehen zur nächsten Haltestelle, Ältere und Pendler zum Bahnhof, und sind dann „auswärts“. An der Haltestelle verschwindet niemand, solange der Spieler hinsieht; nach 30 Spielminuten Warten geht er weiter zum Bahnhof. Das gilt, bis Bahnen fahren.
 - **Penner haben ein Haus als Anker in den Daten,** leben aber nach Plan draußen.
+- **Nachtrag 12.12., aus der zweiten Prüfung (Grenzen, nicht behoben):**
+  - **Die Straße hängt an der Kamera.** Wo Namenlose entstehen und wann jemand an der Haltestelle „wegfährt“, hängt davon ab, was im Bild ist. Die Kamera steht nicht im Spielstand. Lädt man einen Stand und schaut woanders hin, läuft die Straße anders weiter (die Benannten und ihr Plan nicht). Für mehrere Spieler braucht jeder seine eigene Sicht; das kommt mit dem Mehrspieler-Teil.
+  - **Echter Schritt gegen schnelle Uhr.** Ein Weg von 500 m dauert in echt sechs Minuten, das sind drei Spielstunden. In der Nähe des Spielers kommen Leute deshalb spät an (Nachtrag Runde 3, Punkte 5 und 6). Der Berufsverkehr dauert vor den Augen des Spielers länger als auf der Uhr.
+  - **Auf dem Markt selbst steht fast niemand:** das Gehwegnetz läuft um den Platz herum; nur wer den Platz als Ziel hat, geht zu seinem Stehplatz. Wege quer über Plätze fehlen im Netz.
+  - **Beim schnellen Fahren wird es dünn:** aus Türen kommen höchstens 6 Namenlose je Spielminute (3 je echter Sekunde); mitten auf dem Weg entsteht ohne Schnitt niemand im Bild.
+  - **Mittelstufe ruckt leicht:** wer weiter als 120 m weg ist, rückt zehnmal je Sekunde um 14 cm vor. Zwischenschritte beim Zeichnen fehlen noch.
+  - **Zwei Spitzen in der Rechenzeit:** um Mitternacht werden alle Tagespläne neu gerechnet (gemessen 11,6 ms, einmal je Spieltag), die erste Belegung nach einem Schnitt kostet bis 16 ms (einmal je Sprung). Beides liegt unter einem Bild, steht aber über der Grenze von 4 ms.
+  - Beim Zeichnen der Kästen entstehen je Bild kleine Listen (Speicher); das wird mit den echten Figuren neu gebaut.
 
 ## Quellen
 - Gesamtplan, Bauliste Stufe 2 (freigegeben 10.12., 17:27) und Entscheidungen Frage 1 bis 11 vom 10.12. – Stand 12.12., gelesen.

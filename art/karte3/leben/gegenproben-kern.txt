@@ -1,34 +1,61 @@
+Gegenproben zum Rechenkern „Leute“ (12.12.2026, 05:07), nach den Korrekturen aus der zweiten Prüfung: node test/leben-gegenproben.cjs
 grün (gut) vorprobe_enge_plaetze: richtiger Kern, ein Gastplatz je Kneipe – 0 Proben über der Platzzahl
-rot (gut)  plan_zufall → LE1: rot LE1 – 4648 Pläne: 3155 ungleich, 0 mit Lücke, 0 ohne Ort
+grün (gut) vorprobe_allein LE1: richtiger Kern, nur dieser Teil – 4648 Pläne: 0 ungleich, 0 mit Lücke, 0 ohne Ort; Plan hängt am Tor bei 0 von 168; Korb und Arbeit: 0 von 7 ohn
+rot (gut)  plan_zufall → LE1: rot LE1 – 4648 Pläne: 3176 ungleich, 0 mit Lücke, 0 ohne Ort; Plan hängt am Tor bei 124 von 168; Korb und Arbeit: 0 von 7 ohne Dienst am Dienstag
 rot (gut)  plan_luecke → LE1: rot LE1 – Fehler: TypeError: Cannot read properties of undefined (reading 'ort')
-    at setze (/tmp/leben-gp-yHeD1E/plan_luecke.js:233:66)
+    at setze (/tmp/leben-gp-iFR4Ek/plan_luecke.js:246:66)
     at Object.neu (/t
-rot (gut)  fahrt_verloren → LE2: rot LE2 – Absturz oder Zeit um: /tmp/leben-gp-yHeD1E/fahrt_verloren.js:25
-    const luft = (a, b) => wurzel2(O[a].x - O[b].x, O[a].y - O[b].y);
-        
-rot (gut)  luftlinie → LE3: rot LE3 – 13259 Proben beim Gehen, 11534 daneben (größter Abstand Infinity m); nah am Spieler: 6 Ankünfte im Freien, 6 mit Sprung, 2-mal losgegangen, 0 mit Spru
-rot (gut)  fern_im_echten_schritt → LE4: rot LE4 – 2850 Fußwege fern, 2849 über 2 Spielminuten daneben (größte Abweichung 749.8 min); nah/mittel 5240 Proben, 0 zu schnell (schnellste 1.40 m/s)
-rot (gut)  nah_rast → LE4: rot LE4 – 4844 Fußwege fern, 0 über 2 Spielminuten daneben (größte Abweichung 1.0 min); nah/mittel 673 Proben, 673 zu schnell (schnellste 42.30 m/s)
+grün (gut) vorprobe_allein LE2: richtiger Kern, nur dieser Teil – 1505520 Proben, 0 verloren, Fehler der Welt 0
+rot (gut)  fahrt_verloren → LE2: rot LE2 – 1505520 Proben, 144421 verloren, Fehler der Welt 17325 (leute P3477: Cannot read properties of undefined (reading 'x'))
+grün (gut) vorprobe_allein LE3: richtiger Kern, nur dieser Teil – 18077 Proben beim Gehen, 0 daneben (größter Abstand 0.00 m); nah am Spieler: 15 Ankünfte im Freien, 0 mit Spru
+rot (gut)  luftlinie → LE3: rot LE3 – 13259 Proben beim Gehen, 11534 daneben (größter Abstand Infinity m); nah am Spieler: 13 Ankünfte im Freien, 13 mit Sprung, 4-mal losgegangen, 0 mit Sp
+grün (gut) vorprobe_allein LE4: richtiger Kern, nur dieser Teil – 8723 Fußwege fern, 0 über 2 Spielminuten daneben (größte Abweichung 1.0 min); nah/mittel 9210 Proben, 0 zu sch
+rot (gut)  fern_im_echten_schritt → LE4: rot LE4 – 4093 Fußwege fern, 4090 über 2 Spielminuten daneben (größte Abweichung 825.3 min); nah/mittel 5244 Proben, 0 zu schnell (schnellste 1.40 m/s); Vorplat
+rot (gut)  nah_rast → LE4: rot LE4 – 8723 Fußwege fern, 0 über 2 Spielminuten daneben (größte Abweichung 1.0 min); nah/mittel 724 Proben, 724 zu schnell (schnellste 42.30 m/s); Vorplatz 6
+rot (gut)  fern_rast_in_der_naehe → LE4: rot LE4 – 8723 Fußwege fern, 0 über 2 Spielminuten daneben (größte Abweichung 1.0 min); nah/mittel 10812 Proben, 0 zu schnell (schnellste 1.40 m/s); Vorplatz 6:
+rot (gut)  fern_ruckt_in_der_naehe → LE4: rot LE4 – 8723 Fußwege fern, 0 über 2 Spielminuten daneben (größte Abweichung 1.0 min); nah/mittel 9158 Proben, 0 zu schnell (schnellste 1.40 m/s); Vorplatz 6:4
+rot (gut)  plan_haengt_am_tor → LE1: rot LE1 – 4648 Pläne: 0 ungleich, 0 mit Lücke, 0 ohne Ort; Plan hängt am Tor bei 166 von 168; Korb und Arbeit: 0 von 7 ohne Dienst am Dienstag
+rot (gut)  korb_vor_dienst → LE1: rot LE1 – 4648 Pläne: 0 ungleich, 0 mit Lücke, 0 ohne Ort; Plan hängt am Tor bei 0 von 168; Korb und Arbeit: 1 von 7 ohne Dienst am Dienstag
+grün (gut) vorprobe_allein LE6: richtiger Kern, nur dieser Teil – Prüfsummen jede Minute, 300 Minuten nach dem Laden: alle gleich (800f7f0d), Stand 121 KB; Stand ohne Teil „leu
+rot (gut)  speicher_pruefung_lasch → LE6: rot LE6 – Prüfsummen jede Minute, 300 Minuten nach dem Laden: alle gleich (800f7f0d), Stand 121 KB; Stand ohne Teil „leute“ abgelehnt; 13 veränderte Stände: ang
+rot (gut)  fahrt_merkt_alte_lage → LE6: rot LE6 – Prüfsummen jede Minute, 300 Minuten nach dem Laden: ungleich ab 234 min (67 Minuten), Stand 121 KB; Stand ohne Teil „leute“ abgelehnt; 13 veränderte S
+rot (gut)  uhr_und_wecker_ungeheilt → LE6: rot LE6 – Prüfsummen jede Minute, 300 Minuten nach dem Laden: alle gleich (800f7f0d), Stand 121 KB; Stand ohne Teil „leute“ abgelehnt; 13 veränderte Stände: all
+grün (gut) vorprobe_allein LE10: richtiger Kern, nur dieser Teil – 33373 Wege, längster 50 Spielminuten, 0 Proben über 90; am Vorplatz 6:30–9:30: 0 kehren nah am Spieler um (wei
+rot (gut)  umkehren_in_der_naehe → LE10: rot LE10 – 33373 Wege, längster 50 Spielminuten, 0 Proben über 90; am Vorplatz 6:30–9:30: 23 kehren nah am Spieler um (weit weg 17), 137 Ankünfte in der Nähe, 0 
+rot (gut)  ohne_mindestaufenthalt → LE10: rot LE10 – 33373 Wege, längster 50 Spielminuten, 0 Proben über 90; am Vorplatz 6:30–9:30: 0 kehren nah am Spieler um (weit weg 0), 137 Ankünfte in der Nähe, 6 ge
+rot (gut)  fehler_haelt_alle_auf → LE10: rot LE10 – 33373 Wege, längster 50 Spielminuten, 0 Proben über 90; am Vorplatz 6:30–9:30: 0 kehren nah am Spieler um (weit weg 0), 137 Ankünfte in der Nähe, 0 ge
+grün (gut) vorprobe_allein LE8: richtiger Kern, nur dieser Teil – 0 Proben über der Platzzahl
+rot (gut)  ersatz_bleibt_im_vollen_haus → LE8: rot LE8 – 1 Proben über der Platzzahl
+grün (gut) vorprobe_allein LE5: richtiger Kern, nur dieser Teil – 3485 Personen, 0 Abweichungen (1 im Lauf gerade unterwegs)
 rot (gut)  sprung_tot → LE5: rot LE5 – 3485 Personen, 186 Abweichungen (1 im Lauf gerade unterwegs): P0029 Sprung 136, Lauf 3785 · P0086 Sprung 339, Lauf 3553 · P0110 Sprung 4238, Lauf 728
-rot (gut)  speicher_ohne_wegstelle → LE6: rot LE6 – Prüfsummen 1, 3, 10 und 120 Spielminuten nach dem Laden: ungleich nach 1, 3, 10, 120 min, Stand 114 KB; veränderter Stand abgelehnt
-rot (gut)  speicher_ohne_wecker → LE6: rot LE6 – Prüfsummen 1, 3, 10 und 120 Spielminuten nach dem Laden: ungleich nach 1, 3, 10, 120 min, Stand 110 KB; veränderter Stand abgelehnt
-rot (gut)  plan_jede_runde → LE7: rot LE7 – Mittel 8.526 ms, p99 10.44 ms, Spitze 27.2 ms; Wegsuchen 1492, im Mittel 0.11 ms
+rot (gut)  speicher_ohne_wegstelle → LE6: rot LE6 – Prüfsummen jede Minute, 300 Minuten nach dem Laden: ungleich ab 1 min (16 Minuten), Stand 121 KB; Stand ohne Teil „leute“ abgelehnt; 13 veränderte Stä
+rot (gut)  speicher_ohne_wecker → LE6: rot LE6 – Laden abgelehnt: kaputt:leute
+grün (gut) vorprobe_allein LE7: richtiger Kern, nur dieser Teil – Mittel 0.091 ms, p99 0.68 ms, Spitze 2.9 ms; Wegsuchen 1499, im Mittel 0.11 ms
+rot (gut)  plan_jede_runde → LE7: rot LE7 – Mittel 9.765 ms, p99 11.65 ms, Spitze 30.2 ms; Wegsuchen 1499, im Mittel 0.12 ms
+grün (gut) vorprobe_allein LE8: richtiger Kern, nur dieser Teil – 0 Proben über der Platzzahl
 rot (gut)  platz_egal → LE8: rot LE8 – 4037 Proben über der Platzzahl
+grün (gut) vorprobe_allein LE9: richtiger Kern, nur dieser Teil – 11131 Wege am Dienstag (3.2 je Person); je Stunde 5 43 56 15 7 104 479 1062 530 577 665 617 374 509 562 1187 2
 rot (gut)  dienst_um_eins → LE9: rot LE9 – 11231 Wege am Dienstag (3.2 je Person); je Stunde 4 1975 56 15 7 9 258 53 502 1630 2276 633 374 205 419 563 614 369 375 393 240 130 110 21; um 3 Uhr z
-rot (gut)  kommt_nie_an → LE10: rot LE10 – 1017 Wege, längster 4310 Spielminuten, 1217488 Proben über 90
-rot (gut)  nl_ohne_gutschrift → LE11: rot LE11 – mittags 96 (höchstens 96; gleich nach dem Schnitt 81, davon im Bild 25), nachts 3, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 90 (ers
-rot (gut)  nl_vor_der_nase → LE11: rot LE11 – mittags 94 (höchstens 94; gleich nach dem Schnitt 81, davon im Bild 25), nachts 3, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 75 (ers
-rot (gut)  nl_ohne_uhr → LE11: rot LE11 – mittags 84 (höchstens 84; gleich nach dem Schnitt 73, davon im Bild 24), nachts 110, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 55 (e
-FALSCH     nl_bleibt_stehen → LE11: alles grün – mittags 94 (höchstens 94; gleich nach dem Schnitt 81, davon im Bild 25), nachts 3, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 64 (ers
-rot (gut)  nl_speicher_ohne_wegstelle → LE11: rot LE11 – mittags 94 (höchstens 94; gleich nach dem Schnitt 81, davon im Bild 25), nachts 3, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 46 (ers
-rot (gut)  nl_luftlinie → LE11: rot LE11 – mittags 98 (höchstens 98; gleich nach dem Schnitt 76, davon im Bild 25), nachts 3, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 85 (ers
-rot (gut)  nl_im_bild → LE11: rot LE11 – mittags 93 (höchstens 94; gleich nach dem Schnitt 81, davon im Bild 25), nachts 3, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 46 (ers
-rot (gut)  nl_sprung_im_bild → LE11: rot LE11 – mittags 94 (höchstens 94; gleich nach dem Schnitt 81, davon im Bild 25), nachts 3, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 91 (ers
-rot (gut)  nl_strasse_bleibt_leer → LE11: rot LE11 – mittags 92 (höchstens 92; gleich nach dem Schnitt 0, davon im Bild 0), nachts 3, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 0 (erste 
-rot (gut)  nl_schnitt_bleibt_leer → LE11: rot LE11 – mittags 91 (höchstens 95; gleich nach dem Schnitt 81, davon im Bild 0), nachts 3, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 95 (erst
-rot (gut)  nl_speicher_ohne_schnitt → LE11: rot LE11 – mittags 94 (höchstens 94; gleich nach dem Schnitt 81, davon im Bild 25), nachts 3, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 46 (ers
-rot (gut)  sprung_zum_stehplatz → LE3: rot LE3 – 17992 Proben beim Gehen, 0 daneben (größter Abstand 0.00 m); nah am Spieler: 22 Ankünfte im Freien, 22 mit Sprung, 55-mal losgegangen, 0 mit Sprung (g
-FALSCH     nl_weit_bleibt → LE11: alles grün – mittags 100 (höchstens 100; gleich nach dem Schnitt 81, davon im Bild 25), nachts 3, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 55 (e
-rot (gut)  nl_ohne_deckel → LE11: rot LE11 – mittags 354 (höchstens 356; gleich nach dem Schnitt 324, davon im Bild 104), nachts 14, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 23
-Gegenproben Leute-Kern: 26 von 28 richtig
-rc=1
+rot (gut)  kommt_nie_an → LE10: rot LE10 – Absturz oder Zeit um: 
+grün (gut) vorprobe_allein LE11: richtiger Kern, nur dieser Teil – mittags 98 (höchstens 100; gleich nach dem Schnitt 80, davon im Bild 25), nachts 4, ohne Spieler 0, nach dem W
+rot (gut)  nl_ohne_gutschrift → LE11: rot LE11 – mittags 99 (höchstens 99; gleich nach dem Schnitt 80, davon im Bild 25), nachts 4, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 81 (ers
+rot (gut)  nl_vor_der_nase → LE11: rot LE11 – mittags 98 (höchstens 100; gleich nach dem Schnitt 80, davon im Bild 25), nachts 4, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 80 (er
+rot (gut)  nl_ohne_uhr → LE11: rot LE11 – mittags 84 (höchstens 84; gleich nach dem Schnitt 72, davon im Bild 24), nachts 110, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 67 (e
+rot (gut)  nl_steht_ausser_nah → LE11: rot LE11 – mittags 96 (höchstens 97; gleich nach dem Schnitt 80, davon im Bild 25), nachts 4, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 80 (ers
+rot (gut)  nl_falscher_wochentag → LE11: rot LE11 – mittags 98 (höchstens 100; gleich nach dem Schnitt 80, davon im Bild 25), nachts 4, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 80 (er
+rot (gut)  nl_volle_stunde → LE11: rot LE11 – mittags 94 (höchstens 98; gleich nach dem Schnitt 80, davon im Bild 25), nachts 3, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 83 (ers
+rot (gut)  nl_alles_im_bild_leer → LE11: rot LE11 – mittags 98 (höchstens 100; gleich nach dem Schnitt 80, davon im Bild 25), nachts 4, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 80 (er
+rot (gut)  nl_suchen_umsonst → LE11: rot LE11 – mittags 98 (höchstens 100; gleich nach dem Schnitt 80, davon im Bild 25), nachts 4, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 9 (ers
+rot (gut)  nl_zweiter_spieler_egal → LE11: rot LE11 – mittags 98 (höchstens 100; gleich nach dem Schnitt 80, davon im Bild 25), nachts 4, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 80 (er
+rot (gut)  nl_speicher_ohne_wegstelle → LE11: rot LE11 – mittags 98 (höchstens 100; gleich nach dem Schnitt 80, davon im Bild 25), nachts 4, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 80 (er
+rot (gut)  nl_luftlinie → LE11: rot LE11 – mittags 101 (höchstens 103; gleich nach dem Schnitt 76, davon im Bild 25), nachts 4, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 74 (e
+rot (gut)  nl_im_bild → LE11: rot LE11 – mittags 96 (höchstens 100; gleich nach dem Schnitt 80, davon im Bild 25), nachts 4, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 81 (er
+rot (gut)  nl_sprung_im_bild → LE11: rot LE11 – mittags 98 (höchstens 100; gleich nach dem Schnitt 80, davon im Bild 25), nachts 4, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 81 (er
+rot (gut)  nl_strasse_bleibt_leer → LE11: rot LE11 – mittags 94 (höchstens 97; gleich nach dem Schnitt 0, davon im Bild 0), nachts 4, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 79 (erste
+rot (gut)  nl_schnitt_bleibt_leer → LE11: rot LE11 – mittags 94 (höchstens 97; gleich nach dem Schnitt 81, davon im Bild 0), nachts 4, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 79 (erst
+rot (gut)  nl_speicher_ohne_schnitt → LE11: rot LE11 – mittags 98 (höchstens 100; gleich nach dem Schnitt 80, davon im Bild 25), nachts 4, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 80 (er
+rot (gut)  sprung_zum_stehplatz → LE3: rot LE3 – 17992 Proben beim Gehen, 0 daneben (größter Abstand 0.00 m); nah am Spieler: 27 Ankünfte im Freien, 27 mit Sprung, 54-mal losgegangen, 0 mit Sprung (g
+rot (gut)  nl_weit_bleibt → LE11: rot LE11 – mittags 104 (höchstens 104; gleich nach dem Schnitt 81, davon im Bild 25), nachts 4, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 85 (e
+rot (gut)  nl_ohne_deckel → LE11: rot LE11 – mittags 377 (höchstens 382; gleich nach dem Schnitt 322, davon im Bild 104), nachts 18, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 11
+Gegenproben Leute-Kern: 56 von 56 richtig
+rc=0

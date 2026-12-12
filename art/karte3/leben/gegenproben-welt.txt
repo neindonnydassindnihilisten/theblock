@@ -1,1 +1,15 @@
+Gegenproben LW an dist/der-block-leben.html (12.12.2026, 05:34, sha1 9d990f59f179), drei Läufe nebeneinander: node test/leben-welt-gegenproben.cjs
 rot (gut) kaesten_unter_dem_boden → LW11: rot LW11
+rot (gut) ohne_sichtprobe → LW4: rot LW4
+rot (gut) neue_figur_bleibt_fern → LW14: rot LW14
+rot (gut) stehplatz_ungeprueft → LW3: rot LW3
+rot (gut) leute_nicht_im_spielstand → LW8: rot LW8, LW9, LW12
+rot (gut) sprungpunkt_ohne_uhr → LW7: rot LW7
+rot (gut) zeitsprung_tot → LW9: rot LW7, LW9, LW12
+rot (gut) hilfe_tagesplan_fehlt → LW6: rot LW6
+rot (gut) leute_rasen → LW2: rot LW2, LW14, LW15
+rot (gut) fern_in_der_naehe_unsichtbar → LW15: rot LW15
+rot (gut) fern_in_der_naehe_rast → LW15: rot LW15
+rot (gut) sprung_ins_haus → LW6: rot LW6
+rot (gut) tuer_im_haus → LW5: rot LW3, LW5, LW14, LW15
+Gegenproben LW: 13 von 13 rot am richtigen Teil

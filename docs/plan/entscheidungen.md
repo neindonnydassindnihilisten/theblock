@@ -2069,3 +2069,9 @@ Offen waren `erfahrungen.md` 9, 14, 15, 16, 17, 18 (3, 6, 7, 8, 10, 11, 12 hatte
 - Das Fundament war seit 10.12. gebaut. Behoben sind drei der vier Reste aus Bauzettel 5c und zwei gefundene Fehler (`?ort=` ließ die Seite nicht laden; Anzeige „Schritte, ms“ immer 0). Die Schutzfrage nach dem Speichern bleibt, wie der Bauzettel sie verlangt. Einzelheiten: `bauzettel-fundament.md` 5d.
 - Die Entscheidungen vom 10.12. zu Fundament, Kartenrunde und Stufe 2 stehen im Gesamtplan (Claude Doc), nicht in dieser Liste.
 
+## 12.12.2026, 05:37 – Stufe 2, Runden 1 bis 3: Leute in der Spieldatei (Auftrag 2026-12-12-0127-stufe2-leute)
+- Okay: Auswahl „Stufe 2: lebende Stadt“ (Dudel, 12.12., 01:27). Bauzettel `bauzettel-stufe2-leute.md`.
+- Gebaut: 3 485 Benannte mit Tagesplan (3 % der Bewohner), Namenlose als Zahl je Haus und als Dichte um den Spieler, Leute als Kästen in `dist/der-block-leben.html`, Entwickler-Hilfen „Leute“, sechs Sprungpunkte „Test: Leute – …“.
+- **Von Claude beim Bau entschieden, von Dudel noch abzunehmen** (Bauzettel, „Runde 3, Nachträge“): Türen im Bild erst ab 70 m statt „nie im Bild“; nach einem Schnitt wird die Straße sofort belegt; Stehplätze im Freien; echter Schritt näher als 450 m, auch bei vollem Kontingent; wer nah am Spieler geht, geht zu Ende und bleibt 15 Spielminuten; der Dienst geht vor Korb und Revier; Farben der Kästen. Alle Zahlen sind Platzhalter in `daten/belegung.json` und `daten/tagesablauf.json`.
+- Fundament: zwei Zusätze (neue Figur wird einmal im Bild eingestuft; Abstand einer Figur zum Spieler), `bauzettel-fundament.md` 5e.
+- Zweiter Prüfer vor der Lieferung: 19 Befunde, 14 behoben, 5 als Grenze im Bauzettel (Abschnitt 8). Drei Lehren in der Fehlerliste: F89, F90, F91.

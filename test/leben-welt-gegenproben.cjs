@@ -13,6 +13,9 @@ const PROBEN = [
   ['zeitsprung_tot', 'LW9', "W.anmelden('leute', { reihe: 'leute', schritt, springe: (von, bis) => setze(bis), zustand });", "W.anmelden('leute', { reihe: 'leute', schritt, springe: () => {}, zustand });"],
   ['hilfe_tagesplan_fehlt', 'LW6', "knopf('Tagesplan dieser Person zeigen',", "if (0) knopf('Tagesplan dieser Person zeigen',"],
   ['leute_rasen', 'LW2', 'if (geh(n, V * sek)) {', 'if (geh(n, V * sek * 4)) {'],
+  ['fern_in_der_naehe_unsichtbar', 'LW15', "if (st === 'fern' && !(W.stufen.abstand(p.id) <= NAH_M)) {", "if (st === 'fern') {"],
+  ['fern_in_der_naehe_rast', 'LW15', "const nah = st !== 'fern' || W.stufen.abstand(p.id) <= NAH_M;", "const nah = st !== 'fern';"],
+  ['sprung_ins_haus', 'LW6', "t = drin ? L.punkt(O[p.ort].k) : [p.x, p.z], a = (p.blick || 0) + Math.PI;", "t = [p.x, p.z], a = (p.blick || 0) + Math.PI; if (drin) { sp.x = p.x; sp.z = p.z; fest(); return true; }"],
   ['tuer_im_haus', 'LW5', "if (!O[von].aussen) { p.x = NP[O[von].k][0]; p.z = NP[O[von].k][1]; }", "if (!O[von].aussen) { p.x = NP[O[von].k][0] + 4; p.z = NP[O[von].k][1] + 4; }"],
 ];
 const html = fs.readFileSync(datei, 'utf8'); let gut = 0, n = 0;

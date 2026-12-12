@@ -15,7 +15,16 @@
   2. `python3 tools/abnahme.py` (muss ohne Fehler laufen)
   3. `python3 tools/regelcheck.py vollstaendig`
 
-## Zuerst (12.12.2026, 02:31): Fundament-Reste behoben – Auftrag 2026-12-12-0123-fundament-rest (01:23)
+## Zuerst (12.12.2026, 05:37): Stufe 2, Runden 1 bis 3 – Leute in der Spieldatei – Auftrag 2026-12-12-0127-stufe2-leute (01:27)
+- Zweig `claude/project-thread-dlhx70`. Bauzettel `docs/plan/bauzettel-stufe2-leute.md` (sechs Runden; 1 bis 3 gebaut, 4 Zeugen/Chronik/Gerüchte, 5 Kriminalität, 6 Notdienste stehen aus). Okay: Auswahl „Stufe 2: lebende Stadt“.
+- **Bauen:** `python3 tools/leben/bevoelkerung.py` → `art/karte3/leben/bevoelkerung.json`; Spieldatei `LEBEN=1 python3 tools/grund/grund_bau.py art/karte3/kartenrunde-s1/haeuser.json <arbeitsordner> --aus dist/der-block-leben.html` (rund 40 s; sha1 9d990f59f179). Ohne `LEBEN=1` entsteht die Fundament-Datei.
+- **Teile:** Kern `tools/leben/leben.js` (Benannte mit Tagesplan, Namenlose um den Spieler; läuft ohne Bild), Schicht `tools/leben/leben_schicht.js` (Kästen, Entwickler-Hilfen), Tabellen `daten/tagesablauf.json` und `daten/belegung.json` (alles Platzhalter).
+- **Prüfen:** `python3 tools/leben/pruef_bevoelkerung.py` (9/9), `node test/leben.cjs` (11/11), `node test/leben-gegenproben.cjs` (56/56, rund 25 min), aus einem Arbeitsordner `test/leben-welt.cjs` (15/15) und `test/leben-welt-gegenproben.cjs` (13 von 13 rot am richtigen Teil); Ergebnisse in `art/karte3/leben/`. Zeit-Teile (FU4, FU7, LE7) nicht neben anderen schweren Läufen starten.
+- **Von Dudel abzunehmen:** die Nachträge zu Runde 3 im Bauzettel (Türregel 70 m, Schnitt, echter Schritt, Mindestaufenthalt, Dienst vor Korb, Farben, Dichte).
+- **Grenzen** (Bauzettel Abschnitt 8): die Straße hängt an der Kamera; auf Plätzen steht fast niemand (Netz läuft außen herum); beim schnellen Fahren dünn; Mittelstufe ruckt leicht.
+- **Nächster Schritt:** Runde 4 (Zeugen, Chronik, Gerüchte): erst Prüfungen LE12–LE16, dann die Tabelle der Reaktionen (reaktionen.json unter daten, noch nicht angelegt), echte Sichtprobe über `W.setzeSicht`. Neue Lehren in der Fehlerliste: F89 (gerechnet, aber nicht zu sehen), F90 (Gegenprobe ohne Vorprobe sagt nichts), F91 (Szenario verstellt sich selbst; „Fehler“ erst nach Nachweis).
+
+## Davor (12.12.2026, 02:31): Fundament-Reste behoben – Auftrag 2026-12-12-0123-fundament-rest (01:23)
 - Zweig `claude/project-thread-dlhx70` (Basis: Kartenrunde S1). Der Bauzettel Fundament war seit 10.12. gebaut; behoben sind die Reste aus 5c und zwei gefundene Fehler. Einzelheiten `docs/plan/bauzettel-fundament.md` 5d.
 - Spieldatei `dist/der-block-fundament.html` (sha1 6146fe3927b3). Prüfen: `node test/fundament.cjs` (9/9), aus einem Arbeitsordner `node …/test/fundament-welt.cjs <datei>` (24/24), Gegenproben `test/fundament-welt-gegenproben.cjs` (15/15 rot).
 - Prüfadressen (`?ort=`, `?x=&z=`, `?uhr=`) wirken nur noch mit `?entwickler=1`.

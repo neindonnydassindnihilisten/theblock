@@ -1,8 +1,9 @@
 {
- "hinweis": "Tagesablauf je Lage und Gruppe für Stufe 2 (Bauzettel docs/plan/bauzettel-stufe2-leute.md). ALLES PLATZHALTER von Claude, bis Dudel die Fragerunde Tagesablauf je Schicht beantwortet hat (Gesamtplan Frage 10). Zeiten in Minuten des Tages; von = frühester und spätester Beginn, dauer = kürzeste und längste Dauer, p = Anteil der Tage. Die Reihenfolge der Zeilen ist der Vorrang. ort: h Zuhause, ar Arbeit, ek Einkauf, ki Kiosk oder Imbiss, kn Stammkneipe, gr Grün oder Platz, rv Revier der Gruppe, O:… fester Ort. wie = Zeilen einer anderen Rolle kommen dahinter. Was nicht verplant ist, ist Zuhause (sonst-Ort).",
+ "hinweis": "Tagesablauf je Lage und Gruppe für Stufe 2 (Bauzettel docs/plan/bauzettel-stufe2-leute.md). ALLES PLATZHALTER von Claude, bis Dudel die Fragerunde Tagesablauf je Schicht beantwortet hat (Gesamtplan Frage 10). Zeiten in Minuten des Tages; von = frühester und spätester Beginn, dauer = kürzeste und längste Dauer, p = Anteil der Tage. Die Reihenfolge der Zeilen ist der Vorrang. ort: h Zuhause, ar Arbeit, ek Einkauf, ki Kiosk oder Imbiss, kn Stammkneipe, gr Grün oder Platz, rv Revier der Gruppe, O:… fester Ort. wie = Zeilen einer anderen Rolle kommen dahinter. Was nicht verplant ist, ist Zuhause (sonst-Ort). mindest_aufenthalt_min: wer nah am Spieler in echtem Schritt geht, kommt später an, als der Plan will; er bleibt dann wenigstens so lange am Ziel, bevor er weitergeht (12.12., Platzhalter).",
  "quellen": "Stoßzeiten 7–8 und 16:30–17:30 Uhr, knapp 3 Wege je Tag, Freizeit und Einkauf mehr Wege als Arbeit (bevoelkerung.md 2 und 5); Einfache gehen in Altstadt, Hafenvorstadt und Bahnhofsviertel aus (Gesamtplan Frage 7).",
  "gehen_m_je_s": 1.4, "rad_m_je_s": 4.0, "auto_m_je_s": 8.0, "rad_ab_m": 600, "auto_ab_m": 900, "umweg": 1.3,
  "warten_am_halt_min": 30,
+  "mindest_aufenthalt_min": 15,
  "rollen": {
   "arbeit": {
    "werktag": [{"was": "dienst"}, {"was": "einkauf", "ort": "ek", "nach_dienst": [5, 30], "dauer": [15, 35], "p": 0.35}, {"was": "kneipe", "ort": "kn", "von": [1110, 1260], "dauer": [60, 170], "p": 0.25}, {"was": "draussen", "ort": "gr", "von": [1080, 1200], "dauer": [30, 70], "p": 0.12}],

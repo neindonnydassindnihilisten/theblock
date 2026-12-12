@@ -12,7 +12,7 @@
   // gerader Weg vom Netzpunkt zu einem Stehplatz im Freien: keine Wand, keine Fahrbahn, kein Wasser (Feldkarte; läuft schon vor dem Laden der Bilder)
   function geradeFrei(ax, az, bx, bz) { const dx = bx - ax, dz = bz - az, n = Math.max(1, Math.ceil(Math.hypot(dx, dz))); for (let i = 1; i <= n; i++) { const t = i / n, x = ax + dx * t, z = az + dz * t, f = feldtyp(x, z); if (f === 1 || f === 4 || f === 0 || blockiert(x, z, .3)) return false; } return true; }
   const L = Leben.neu(W, { bev: D.leben, netz: D.gehwege, plan: D.tagesablauf, belegung: D.belegung, sichtbar, frei: geradeFrei });
-  const O = L.orte, P = L.personen, AUS = L.AUS;
+  const O = L.orte, P = L.personen, AUS = L.AUS, NAH_M = W.stufen.grenzen.mittelRaus;
   // ---------- Farben (Platzhalter): Benannte nach Schicht, Namenlose grau ----------
   const SCHICHT = { arm: [.52, .36, .2], einfach: [.2, .36, .62], wohlhabend: [.62, .2, .24] }, GRAU = [.3, .3, .31], KOPF = [.86, .72, .6];
   const ST = { fernPunkte: false, folgt: -1, mit: false, gezeichnet: 0, benannteDa: 0, namenloseDa: 0 };
@@ -35,7 +35,8 @@
       o = kasten(buf, o, p.x, y, p.z, cs, sn, .15 * g, .25 * g, 0, 1.47, c); if (d2 < 150 * 150) o = kasten(buf, o, p.x, y, p.z, cs, sn, .11 * g, .1 * g, 1.5, 1.75, KOPF);
     };
     for (const p of P) { if (!(p.modus === 'fuss' || (p.ort >= 0 && p.ort < AUS && O[p.ort].aussen))) continue; const st = W.stufen.ist(p.id); if (!st) continue;
-      if (st === 'fern') { if (ST.fernPunkte) figur(p, null, true); continue; } const vor = n; figur(p, SCHICHT[p.d.s] || GRAU); nb += n - vor; }
+      if (st === 'fern' && !(W.stufen.abstand(p.id) <= NAH_M)) { if (ST.fernPunkte) figur(p, null, true); continue; }   // „fern“, aber nah am Spieler (Kontingent voll): geht in echtem Schritt und wird gezeichnet wie alle
+      const vor = n; figur(p, SCHICHT[p.d.s] || GRAU); nb += n - vor; }
     for (const q of L.namenlose()) { const vor = n; figur(q, GRAU); nn += n - vor; }
     if (ST.folgt >= 0) { const p = P[ST.folgt]; if (p.modus === 'fuss' || (p.ort >= 0 && p.ort < AUS && O[p.ort].aussen)) { if (o + 480 > buf.length) { const g = new Float32Array(buf.length * 2); g.set(buf); buf = g; }
       o = kasten(buf, o, p.x, bodenY(p.x, p.z), p.z, 1, 0, .06, .06, 2.0, kam.modus === 0 ? 2.2 : 3.2, [.95, .8, .1]); } }
@@ -53,8 +54,11 @@
     unterwegs: la.unterwegs, modus: la.modus, ziel: la.unterwegs ? ortName(la.ziel) : null, stufe: W.stufen.ist(p.id) || 'drinnen', x: p.x, z: p.z }; }
   function planText(nr) { const p = P[nr]; return L.planVon(p, W.uhr.tag).map(b => zeit(b.a) + '–' + zeit(b.b === 1440 ? 0 : b.b) + ' ' + b.was + ' (' + ortName(b.ort) + ')'); }
   function naechste(nurDraussen) { const s = sp; let best = -1, e = Infinity; for (const p of P) { if (p.nr === ST.folgt) continue; const draussen = p.modus === 'fuss'; if (nurDraussen && !draussen) continue; const d = Math.hypot(p.x - s.x, p.z - s.z); if (d < e) { e = d; best = p.nr; } } return best; }
-  function hin(nr) { const p = P[nr]; if (p.ort === AUS || p.modus === 'fahrt') return false; const a = (p.blick || 0) + Math.PI, x = p.x + Math.cos(a) * 3, z = p.z + Math.sin(a) * 3, frei_ = !blockiert(x, z, .4);
-    sp.x = frei_ ? x : p.x; sp.z = frei_ ? z : p.z; sp.y = 0; sp.vy = 0; sp.luft = false; steht = undefined; fest(); return true; }
+  // freie Stelle bei (x, z): nicht im Haus, nicht im Wasser, nicht außerhalb, nicht in einer Wand – sonst im Umkreis bis 5 m
+  function freiBei(x, z) { for (const r of [0, 1.5, 3, 5]) for (let i = 0; i < (r ? 8 : 1); i++) { const a = i * Math.PI / 4, qx = x + Math.cos(a) * r, qz = z + Math.sin(a) * r, f = feldtyp(qx, qz); if (f !== 5 && f !== 4 && f !== 0 && !blockiert(qx, qz, .4)) return [qx, qz]; } return null; }
+  function hin(nr) { const p = P[nr]; if (p.ort === AUS || p.modus === 'fahrt') return false; const drin = p.ort >= 0 && !O[p.ort].aussen, t = drin ? L.punkt(O[p.ort].k) : [p.x, p.z], a = (p.blick || 0) + Math.PI;   // wer im Haus ist: vor seine Tür, nicht ins Haus
+    const q = (!drin && freiBei(t[0] + Math.cos(a) * 3, t[1] + Math.sin(a) * 3)) || freiBei(t[0], t[1]); if (!q) return false;
+    sp.x = q[0]; sp.z = q[1]; sp.y = 0; sp.vy = 0; sp.luft = false; AL = null; steht = undefined; fest(); return true; }
   W.anmelden('leutehilfe', { reihe: 'folgen', ohneZustand: true, schritt() { if (!ST.mit || ST.folgt < 0) return; const p = P[ST.folgt]; if (p.modus !== 'fuss') return; if (Math.hypot(p.x - sp.x, p.z - sp.z) > 14) hin(ST.folgt); } });
   window.__leute = { L, stand, person, planText, sichtbar, sichtFrei, zustand: ST, folge: (nr) => { ST.folgt = nr; }, hin, naechste, farben: SCHICHT };
   // ---------- Entwickler-Hilfen: Gruppe „Leute“ (oben, offen) ----------

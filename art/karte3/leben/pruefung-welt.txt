@@ -1,0 +1,33 @@
+Prüfung LW an dist/der-block-leben.html (12.12.2026, 05:12, sha1 9d990f59f179): node test/leben-welt.cjs
+grün LW1 Leute in der Spieldatei: 3 485 Benannte, jeder an genau einer Stelle, System „leute“ angemeldet
+      {"benannte":3485,"summe":3485,"system":true,"fehler":0,"stunde":8} []
+grün LW2 Markt um 11 Uhr: gleich nach dem Sprung Namenlose da, gezeichnet, sie gehen (in 6 s höchstens 8,5 m)
+      {"ok":true,"stunde":11,"sofort":81,"soll":81,"gezeichnet":90,"namenlose":86,"bewegt":73,"weitester":8.4,"draussen":41}
+grün LW3 alle Gehenden auf dem Gehwegnetz oder auf dem geraden Stück zu ihrem Stehplatz (höchstens 15 cm daneben; die Spieldatei rundet das Netz auf 10 cm); kein Stehplatz in einem Haus, auf der Fahrbahn oder im Wasser
+      {"n":114,"daneben":0,"max":0,"aufStich":0,"stehplaetze":"247 von 295","stehN":613,"stehFalsch":0}
+grün LW4 in 60 Spielminuten am Markt: jeder Namenlose entsteht an einer Tür, keiner näher als 50 m, sichtbar (im Bild, keine Hauswand dazwischen) erst ab 70 m; mitten auf dem Weg nur unsichtbar (zu Fuß in die Platte)
+      {"neu":64,"imBild":10,"sichtbarNeu":0,"sichtbarWeit":2,"erst":20,"erstZuFuss":20,"erstSichtbar":0,"nichtTuer":0,"nahe":52,"bsp":[],"abstandZumZiel":0,"groessterSchritt":14.9,"spielminutenUnterwegs":2.9}
+grün LW5 Benannte beginnen ihren Weg am Türpunkt ihres Orts (im Freien: an ihrem Stehplatz); bei Häusern liegt er an der Hauswand (mindestens 95 %)
+      {"starts":1337,"nichtAmOrt":0,"haus":449,"anWand":448,"ankunft":1334,"fern":["H:P3280 2.6 m"],"stunde":17}
+grün LW6 Entwickler-Hilfen „Leute“: Zähler, Person verfolgen, Tagesplan, hinspringen, mitgehen, ferne Punkte
+      {"gruppe":"Leute (neu, 12.12.)","offen":true,"zaehler":"Benannte 3485: drinnen 3001, draußen 279, zu Fuß 203, in Fah","wer":"Person 3343, 25 J., arm, ohne Arbeit, dealer, mutigwohnt: Haus T2813_1jetzt: zuh","folgt":3342,"plan":6,"planAnfang":"00:00–01:02 stehen (Telefonzelle 149)01:","abstand":3,"geht":true,"abstandNach":13,"stufe":"nah","fern":true,"aus":true,"drin":40,"imHaus":0,"weitVonTuer":0,"nichtHin":0}
+grün LW7 Sprungpunkte „Test: Leute – …“: mindestens 5, Uhr gestellt, frei begehbar, mit Soll und Fehlt; am Tag Leute im Bild, nachts fast keine
+      [{"n":"Markt am Vormittag","uhr":11,"stunde":11,"gezeichnet":90,"namenlose":86,"frei":true,"soll":true,"fehlt":true},{"n":"Berufsverkehr am Bahnhof","uhr":7,"stunde":7,"gezeichnet":89,"namenlose":86,"frei":true,"soll":true,"fehlt":true},{"n":"Feierabend in der Platte","uhr":17,"stunde":17,"gezeichnet":106,"namenlose":27,"frei":true,"soll":true,"fehlt":true},{"n":"Meile bei Nacht","uhr":23,"stunde":23,"gezeichnet":41,"namenlose":30,"frei":true,"soll":true,"fehlt":true},{"n":"Nachts ist die Stadt leer","uhr":3,"stunde":3,"gezeichnet":6,"namenlose":1,"frei":true,"soll":true,"fehlt":true},{"n":"Haltestelle am Morgen","uhr":7,"stunde":7,"gezeichnet":53,"namenlose":48,"frei":true,"soll":true,"fehlt":true}]
+grün LW8 Speichern und Laden: gleiche Leute an gleicher Stelle (Prüfsumme nach 3 Spielminuten gleich); Stand ohne Leute abgelehnt
+      {"l":{"ok":true},"s1":"eec7963c","s2":"eec7963c","kb":140,"namenlose":[86,86],"fuss":[35,35],"ohne":{"ok":false,"grund":"fehlt:leute"},"knopf":[{"ok":true},{"ok":true}]}
+grün LW9 Zeitsprung 6 Stunden: jeder steht nach Plan (niemand mitten auf dem Weg), die Straße wird neu belegt, kein Fehler
+      {"ok":true,"summe":3485,"fuss":0,"alt":0,"danach":97,"fehler":0,"stunde":17}
+grün LW10 Rechenzeit je Runde, 7 bis 8 Uhr am Markt: Mittel unter 1 ms, p99 unter 4 ms
+      {"mittel":0.058,"p99":0.6,"spitze":8.2,"stunde":7,"stand":{"nah":4,"mittel":151,"fern":115}}
+grün LW11 Figuren im Bild (mindestens 3 Namenlose sichtbar, näher als 100 m): Bild mit Leuten ist anders als ohne, und zweimal gleich
+      {"n":3,"runden":120,"anders":true,"gleich":true,"laenge":[1628118,1628130]}
+grün LW14 Feierabend in der Platte, 90 Sekunden: im Umkreis von 110 m geht niemand schneller als 1,4 m/s, keiner bleibt in der Stufe „fern“
+      {"proben":1760,"zuSchnell":0,"fernNah":0,"schnellste":1.4,"neuInDerNaehe":16,"stunde":17}
+grün LW15 Berufsverkehr am Bahnhof an einem Werktag, 75 Sekunden: auch bei vollem Kontingent geht im Umkreis von 300 m niemand schneller als 1,4 m/s, und jeder dort wird gezeichnet (auch wer „fern“ bleiben muss)
+      {"proben":8365,"zuSchnell":0,"schnellste":1.52,"fernNah":248,"nichtGezeichnet":0,"mittelVollInSekunden":6,"meisteIn300m":140,"stufen":{"nah":67,"mittel":299,"fern":215},"stunde":7,"wochentag":0}
+grün LW12 Kontingent: höchstens 150 nah und 300 mittel, Namenlose höchstens wie in der Tabelle, kein Fehler der Welt
+      {"stufenAlle":{"nah":67,"mittel":300,"fern":214},"grenzen":[null,null],"namenlose":80,"hoechstens":110,"fehler":0}
+grün LW13 Seite ohne Fehler (Browser)
+      []
+LW grün: 15 von 15 Teilen (der-block-leben.html)
+rc=0
