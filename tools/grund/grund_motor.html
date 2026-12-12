@@ -400,7 +400,7 @@ W.anmelden('spieler',{reihe:'bewegung',
   pruefe:d=>!!d&&[d.x,d.z,d.blick,d.gier].every(Number.isFinite)&&d.x>=0&&d.z>=0&&d.x<=WX&&d.z<=WZ&&[0,1,2].includes(d.sicht)&&(d.steht===null||(Number.isFinite(d.steht)&&Math.abs(d.steht)<1000)),
   schreibe:d=>{sp.x=d.x;sp.z=d.z;sp.blick=d.blick;sp.y=0;sp.vy=0;sp.luft=false;AL=null;window.__al=null;steht=d.steht===null?undefined:d.steht;sicht(d.sicht);kam.gier=d.gier;fest()}}});
 W.setzeGebiet((x,z)=>viertel(x,z));
-W.setzeSicht((x1,z1,x2,z2)=>{const n=Math.ceil(Math.sqrt((x2-x1)*(x2-x1)+(z2-z1)*(z2-z1))/3);for(let i=1;i<n;i++){const f=i/n;if(blockiert(x1+(x2-x1)*f,z1+(z2-z1)*f,0))return false}return true});   // freie Sicht: kein Haus dazwischen
+W.setzeSicht((x1,z1,x2,z2)=>{const n=Math.ceil(Math.sqrt((x2-x1)*(x2-x1)+(z2-z1)*(z2-z1))/.5);for(let i=1;i<n;i++){const f=i/n;if(blockiert(x1+(x2-x1)*f,z1+(z2-z1)*f,0))return false}return true});   // freie Sicht: kein Haus dazwischen; alle 0,5 m geprüft (12.12., Stufe 2 Runde 4: bei 3 m sah man durch Hausecken)
 W.stufen.setzeImBild((x,z)=>{if(!VP)return false;const y=gy+1,w=VP[3]*x+VP[7]*y+VP[11]*z+VP[15];if(w<.1)return false;const cx=(VP[0]*x+VP[4]*y+VP[8]*z+VP[12])/w,cy=(VP[1]*x+VP[5]*y+VP[9]*z+VP[13])/w;return Math.abs(cx)<1.1&&Math.abs(cy)<1.1});
 // Kippe in der Brustkamera (unverändert aus der Probe): gezeichnete Stufen, Asche fällt bei jedem Ruck
 const kip={stufe:0,seit:0,ruhe:0,pause:0,t:0},flocken=[],ascheZ=Fundament.zufall(7);let gierAlt=0;   // fester Zufall auch für die Asche (nur Bild)

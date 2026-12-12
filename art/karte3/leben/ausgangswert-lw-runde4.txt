@@ -1,0 +1,21 @@
+Ausgangswert LW16–LW18 vor dem Bau der Spieldatei von Runde 4 (12.12.2026, 06:22), an der Spieldatei von 05:37 (sha1 9d990f59f179)
+grün LW1 Leute in der Spieldatei: 3 485 Benannte, jeder an genau einer Stelle, System „leute“ angemeldet
+grün LW2 Markt um 11 Uhr: gleich nach dem Sprung Namenlose da, gezeichnet, sie gehen (in 6 s höchstens 8,5 m)
+grün LW3 alle Gehenden auf dem Gehwegnetz oder auf dem geraden Stück zu ihrem Stehplatz (höchstens 15 cm daneben; die Spieldatei rundet das Netz auf 10 cm); kein Stehplatz in einem Haus, auf der Fahrbahn oder im Wasser
+grün LW4 in 60 Spielminuten am Markt: jeder Namenlose entsteht an einer Tür, keiner näher als 50 m, sichtbar (im Bild, keine Hauswand dazwischen) erst ab 70 m; mitten auf dem Weg nur unsichtbar (zu Fuß in die Platte)
+grün LW5 Benannte beginnen ihren Weg am Türpunkt ihres Orts (im Freien: an ihrem Stehplatz); bei Häusern liegt er an der Hauswand (mindestens 95 %)
+grün LW6 Entwickler-Hilfen „Leute“: Zähler, Person verfolgen, Tagesplan, hinspringen, mitgehen, ferne Punkte
+grün LW7 Sprungpunkte „Test: Leute – …“: mindestens 5, Uhr gestellt, frei begehbar, mit Soll und Fehlt; am Tag Leute im Bild, nachts fast keine
+grün LW8 Speichern und Laden: gleiche Leute an gleicher Stelle (Prüfsumme nach 3 Spielminuten gleich); Stand ohne Leute abgelehnt
+grün LW9 Zeitsprung 6 Stunden: jeder steht nach Plan (niemand mitten auf dem Weg), die Straße wird neu belegt, kein Fehler
+grün LW10 Rechenzeit je Runde, 7 bis 8 Uhr am Markt: Mittel unter 1 ms, p99 unter 4 ms
+grün LW11 Figuren im Bild (mindestens 3 Namenlose sichtbar, näher als 100 m): Bild mit Leuten ist anders als ohne, und zweimal gleich
+grün LW14 Feierabend in der Platte, 90 Sekunden: im Umkreis von 110 m geht niemand schneller als 1,4 m/s, keiner bleibt in der Stufe „fern“
+grün LW15 Berufsverkehr am Bahnhof an einem Werktag, 75 Sekunden: auch bei vollem Kontingent geht im Umkreis von 300 m niemand schneller als 1,4 m/s, und jeder dort wird gezeichnet (auch wer „fern“ bleiben muss)
+ROT  LW16 Test-Tat (hart) am Markt um 17 Uhr: Zeugen nur mit freier Sicht oder in Hörweite (keiner sieht durch eine Hauswand, keiner im Haus), Namenlose werden benannt, Marken, Chronik, Gerücht im Gebiet; nach 10 Sekunden sind die Fliehenden weiter weg und d
+ROT  LW17 Test-Tat (klein) in der Platte: Stärke 1, Sicht 30 m, Hörweite 50 m; mit Zeugen ein Eintrag in der Chronik und Gerücht plus 1, ohne Zeugen nichts; „Zeugen-Marken an/aus“ wirkt
+ROT  LW18 Speichern und Laden mit Zeugen: gleiche Prüfsumme nach dem Laden, benannte Namenlose, Reaktionen, Chronik und Gerüchte wie beim Speichern; ein Stand der alten Fassung wird abgelehnt
+grün LW12 Kontingent: höchstens 150 nah und 300 mittel, Namenlose höchstens wie in der Tabelle, kein Fehler der Welt
+grün LW13 Seite ohne Fehler (Browser)
+LW ROT: 15 von 18 Teilen (der-block-leben.html)
+rc=1

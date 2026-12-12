@@ -1,15 +1,29 @@
-Gegenproben LW an dist/der-block-leben.html (12.12.2026, 05:34, sha1 9d990f59f179), drei Läufe nebeneinander: node test/leben-welt-gegenproben.cjs
+Gegenproben LW an dist/der-block-leben.html (12.12.2026, 08:47), Runde 4 nach den Nachträgen, drei Läufe nebeneinander: node test/leben-welt-gegenproben.cjs
+Die Probe „folgen_bleibt_nach_laden“ ließ die Prüfung zuerst abstürzen (das Spiel blieb stehen, wie der Fehler es tat); LW18 schaltet das Verfolgen danach jetzt selbst aus und meldet sauber rot. Diese Probe lief danach noch einmal allein, die Prüfung LW an der fertigen Datei ebenfalls. 25 Proben liefen an dem Bau vor der letzten Änderung (eine Textzeile im Zähler der Namenlosen in der Schicht); Kern und Motor sind dieselben wie in der gelieferten Datei.
 rot (gut) kaesten_unter_dem_boden → LW11: rot LW11
-rot (gut) ohne_sichtprobe → LW4: rot LW4
-rot (gut) neue_figur_bleibt_fern → LW14: rot LW14
 rot (gut) stehplatz_ungeprueft → LW3: rot LW3
-rot (gut) leute_nicht_im_spielstand → LW8: rot LW8, LW9, LW12
-rot (gut) sprungpunkt_ohne_uhr → LW7: rot LW7
-rot (gut) zeitsprung_tot → LW9: rot LW7, LW9, LW12
-rot (gut) hilfe_tagesplan_fehlt → LW6: rot LW6
-rot (gut) leute_rasen → LW2: rot LW2, LW14, LW15
+rot (gut) zeitsprung_tot → LW9: rot LW7, LW9, LW16, LW17, LW12
 rot (gut) fern_in_der_naehe_unsichtbar → LW15: rot LW15
+rot (gut) tuer_im_haus → LW5: rot LW3, LW5, LW15
+rot (gut) sicht_grob → LW16: rot LW16
+rot (gut) gebiet_fehlt → LW16: rot LW16, LW17
+rot (gut) klein_wie_hart → LW17: rot LW17
+rot (gut) ohne_sichtprobe → LW4: rot LW4
+rot (gut) leute_nicht_im_spielstand → LW8: rot LW8, LW9, LW16, LW17, LW18, LW12
+rot (gut) hilfe_tagesplan_fehlt → LW6: rot LW6
 rot (gut) fern_in_der_naehe_rast → LW15: rot LW15
+rot (gut) tat_knopf_tot → LW16: rot LW16
+rot (gut) ohne_marken → LW16: rot LW16, LW17
+rot (gut) gaffer_gehen_im_spiel_weiter → LW16: rot LW16
+rot (gut) marken_schalter_tot → LW17: rot LW17
+rot (gut) alte_fassung_angenommen → LW18: rot LW18
+rot (gut) neue_figur_bleibt_fern → LW14: rot LW14
+rot (gut) sprungpunkt_ohne_uhr → LW7: rot LW7
+rot (gut) leute_rasen → LW2: rot LW2, LW14, LW15, LW16
 rot (gut) sprung_ins_haus → LW6: rot LW6
-rot (gut) tuer_im_haus → LW5: rot LW3, LW5, LW14, LW15
-Gegenproben LW: 13 von 13 rot am richtigen Teil
+rot (gut) sicht_durch_waende → LW16: rot LW16
+rot (gut) reaktionen_fehlen_in_der_datei → LW16: rot LW16, LW17, LW18
+rot (gut) flucht_steht_im_spiel → LW16: rot LW16
+rot (gut) reaktionen_nicht_im_spielstand → LW18: rot LW18
+rot (gut) folgen_bleibt_nach_laden → LW18: rot LW18
+Gegenproben LW gesamt: 26 von 26 rot am richtigen Teil

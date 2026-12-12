@@ -74,6 +74,33 @@ Beim Bau und in der zweiten Prüfung (19 Befunde, alle unten eingeordnet) zeigte
 - Ein Namenloser, der Zeuge oder Opfer wird, wird benannt (mit Haus, Schicht und Tagesplan).
 - Entwickler-Hilfen: „Test-Tat hier (klein / hart)“, Anzeige der Zeugen, Chronik, Gerüchte je Gebiet.
 
+#### Runde 4, Festlegungen vor dem Bau (12.12., 05:57) – zum Abnehmen durch Dudel
+Die Punkte oben lassen einiges offen. So wird es gebaut; alle Zahlen und Anteile sind Platzhalter in `daten/reaktionen.json`.
+
+1. **Wer reagiert.** Nur wer draußen ist und vom Fundament einzeln als Zeuge gezählt wird (Stufe nah oder mittel). Wer im Haus ist, ist nie Zeuge. Wer weit weg vom Spieler ist (Stufe fern), zählt nur als Zahl: Die Tat steht in der Chronik und hebt das Gerücht im Gebiet, aber niemand reagiert einzeln.
+2. **Klein und hart.** Eine Tat ab Stärke 3 gilt als hart. Die Tabelle hat je Temperament vier Anteile (weitergehen, gaffen, melden, fliehen), getrennt für klein und hart und getrennt für „gesehen“ und „nur gehört“.
+3. **Was die vier Reaktionen tun.** Weitergehen: nichts ändert sich. Gaffen: stehen bleiben und hinsehen, 10 bis 30 Spielminuten, dann weiter nach Plan. Fliehen: wer draußen steht, läuft nach Hause; führt die Richtung nach Hause auf die Tat zu, läuft er zu dem eigenen Ort mit Tür (Einkauf, Kiosk, Kneipe, Arbeit), dessen Richtung am ehesten von der Tat wegführt. Wer geht, sieht die nächsten 60 m seines Wegs an: führt er auf die Tat zu und der Rückweg weniger, dreht er auf der Stelle um und läuft dorthin zurück, wo er herkam; sonst läuft er seinen Weg weiter. Immer im Laufschritt (2,2-mal so schnell), am Ziel bleibt er 30 Spielminuten. (Beim Bau geändert, 12.12., 06:11: „nach Hause“ führte oft wieder an der Tat vorbei.) Melden gehen: zur nächsten Telefonzelle oder zur Wache (Luftlinie), dort 3 Spielminuten; das Ereignis „Meldung“ selbst kommt erst in Runde 5. Wer schon reagiert, reagiert auf eine zweite Tat nicht noch einmal.
+4. **Gerücht als Zahl.** Eine Tat mit Zeugen hebt die Zahl im Gebiet der Tat um ihre Stärke. Jeder einzelne Zeuge hebt sie um die halbe Stärke an den nächsten zwei Orten, an denen er ankommt (innerhalb von 24 Spielstunden; „auswärts“ zählt nicht). Jeder Beitrag sinkt gleichmäßig und ist nach einer Spielwoche bei 0. Bei einem Zeitsprung zählt der Ort, an dem der Zeuge danach nach Plan ist, als eine Ankunft.
+5. **Namenlose werden benannt.** Jeder Namenlose, der einzeln Zeuge wird (gesehen oder gehört) oder Opfer ist, wird ein Benannter: gleiche Kennung, gleiches Haus, Schicht wie die Benannten seines Hauses (sonst wie das Gebiet), Alter, Lage, Temperament, Auto und Rad nach den Regeln der Bevölkerung (Runde 1), Arbeit immer auswärts, Einkauf, Kiosk, Kneipe und Grün nach denselben Regeln wie in Runde 1. Sein Haus hat danach einen Namenlosen weniger; die Summe je Haus bleibt. Er geht seinen Weg zu Ende und lebt dann nach Tagesplan. Er bleibt benannt (kein Vergessen in diesem Bau). Die Zahl der Benannten wächst also mit jeder Tat; das wird gemessen.
+6. **Spielstand.** Der Teil „leute“ bekommt die Fassung 3 (neu: benannte Namenlose, laufende Reaktionen, Gerüchte). Ältere Stände mit Leuten werden abgelehnt.
+7. **Fundament-Kern:** bleibt unverändert. Die Chronik und die Zeugenrechnung des Fundaments reichen, weil der benannte Namenlose seine Kennung behält.
+8. **Entwickler-Hilfen.** „Test-Tat hier (klein)“: Stärke 1, Sicht 30 m, Hörweite 50 m. „Test-Tat hier (hart)“: Stärke 4, Sicht 40 m, Hörweite 120 m. Die Tat hat keinen Täter und kein Opfer; der Spieler zählt nicht als Zeuge. Zeugen bekommen eine Marke über dem Kopf (Farbe nach Reaktion, klein bei „nur gehört“); dazu Listen: letzte Tat, Chronik, Gerüchte je Gebiet.
+9. **Nachtrag beim Bau (12.12., 06:35): Sichtrechnung des Motors feiner.** Die Prüfung im Spiel fand Zeugen, die durch eine Hausecke „sahen“: Bei 120 m Sichtweite ging bei 3 von 51 die Sichtlinie 0,6 bis 1,3 m durch ein Haus. Ursache nachgewiesen: Die Sichtrechnung in `tools/grund/grund_motor.html` (Zeile mit `W.setzeSicht`) prüft die Linie nur alle 3 m. Sie prüft jetzt alle 0,5 m. Das ist eine Zeile im Motor, nicht im Fundament-Kern; sie gilt auch für die Fundament-Datei (FU10 läuft danach neu). Wer weniger als 0,5 m um eine Ecke schaut, sieht weiterhin.
+
+#### Runde 4, Nachträge nach der zweiten Prüfung (12.12., 07:30) – zum Abnehmen durch Dudel
+Der zweite Prüfer hat 16 Befunde gemeldet (Liste und Verbleib: „Stand nach Runde 4“ in Abschnitt 6). Das wird vor der Lieferung noch geändert; der Fundament-Kern bleibt unverändert.
+
+10. **Dichte auf der Straße.** Früher Namenlose, die im Umkreis des Spielers zu Fuß unterwegs sind, zählen bei der Dichte der Namenlosen mit (es sind dieselben Leute, nur mit Namen). Sonst käme zu jedem Benannten ein neuer Namenloser dazu, und die Straße würde mit jeder Tat voller. Das Wachstum der Benannten selbst bleibt (Festlegung 5); ob Zeugen wieder vergessen werden, entscheidet Dudel (Vorschlag in Abschnitt 8).
+11. **Gerücht beim Zeitsprung.** Festlegung 4 gilt auch, wenn die 24 Stunden während des Sprungs ablaufen: Wer beim Beginn des Sprungs noch etwas weiterzutragen hatte, trägt es einmal an den Ort, an dem er danach ist. Gebucht wird es zur Zeit des Ablaufs, spätestens zur Zeit nach dem Sprung.
+12. **Spielstand.** Wer zu Fuß geht, steht mit seinem ganzen Weg im Stand (bisher nur mit dem Rest). Sonst entscheidet ein Fliehender nach dem Laden anders als ohne Laden, weil er nicht mehr weiß, woher er kam. Der Stand wird dadurch größer (wird gemessen). Die Prüfung beim Laden wird strenger: Ende einer Reaktion höchstens die Höchstdauer nach der Uhr des Stands, Meldeort nur Telefonzelle oder Wache, Gewichte und Stunden der Gerüchte in festen Grenzen.
+13. **Eigene Stände laden immer.** Ein Gerücht mit Gewicht 0 oder für 0 Orte wird gar nicht erst vermerkt; eine Tat mit einer Zeit in der Zukunft oder älter als eine Spielwoche hebt kein Gerücht mit falscher Stunde (Zukunft zählt als jetzt, zu alt zählt nicht).
+14. **Gaffer im Stehen** werden zum Ende ihrer Gaffzeit geweckt; die Reaktion endet dann wirklich (bisher erst beim nächsten Wecker des Tagesplans).
+15. **Melden dauert 3 Spielminuten**, auch in der Nähe des Spielers (bisher galt dort der Mindestaufenthalt von 15 Minuten).
+16. **Wer weit weg vom Spieler ist, reist in Spielzeit**, auch wenn eine Tat ihn auf Stufe mittel gehoben hat. Bisher ging er dann im echten Schritt, obwohl ihn niemand sieht; eine Flucht war dort langsamer als normales Gehen. Festlegung 1 genauer: „weit weg“ heißt Stufe fern im Augenblick der Tat. Eine Tat hebt ihre Umgebung (Fundament); eine zweite Tat an derselben Stelle findet deshalb einzelne Zeugen, die reagieren.
+17. **Zahlen in die Tabelle.** Aus dem Code nach `daten/reaktionen.json`: Blick nach vorn beim Fliehen (60 m), Schwelle zum Umdrehen (1 m), Grenze „nach Hause führt weg“ (0,3), Höchstdauer einer Reaktion (6 Stunden), höchstens 8 offene Gerüchte je Zeuge, Werte der beiden Test-Taten.
+18. **Entwickler-Hilfe „Person verfolgen“.** Nach dem Laden eines Stands wird das Verfolgen beendet, wenn es die verfolgte Person dort nicht gibt (bisher blieb das Spiel stehen).
+19. **Gebaut, stand aber nicht in den Festlegungen:** Ein Zeitsprung beendet alle Reaktionen. An der Stelle der Tat steht ein dünner Pfahl, solange sie läuft. Knopf „Zeugen-Marken an/aus“. Zähler „davon früher namenlos“. Tätigkeiten „flieht“ und „meldet“. Die Marke wird weiß, sobald die Reaktion endet. Als Ankunft fürs Weitertragen zählt jeder Ort in der Stadt, auch Haltestelle, Bahnhof, Telefonzelle und die Rückkehr zum Ausgangsort. Der Laufschritt gilt nur in der Nähe des Spielers (weit weg wird in Spielzeit gereist). Eine Tat außerhalb aller Gebiete zählt im Gebiet „–“.
+
 ### Runde 5: Kriminalität ohne den Spieler (B2-L2)
 - `tools/leben/taten.js`, Tabelle `daten/kriminalitaet.json` (Platzhalter): von zehn Taten fünf Diebstahl, zwei Sprühen und Randale, eine Dealen, eine Prügelei, eine harte Tat. In Sichtweite des Spielers rund 4 kleine Taten je Spielstunde und rund eine harte je Spielstunde; nachts, an der Meile, am Hafen und an der Brache mehr. Im Rest der Stadt passieren Taten nach derselben Tabelle, nur ausgewählt.
 - Täter sind Benannte „vom Krummen“, die gerade draußen sind. Keine Schießereien aus dem Alltag.
@@ -95,7 +122,7 @@ Beim Bau und in der zweiten Prüfung (19 Befunde, alle unten eingeordnet) zeigte
 | --- | --- |
 | `tools/leben/bevoelkerung.py`, `pruef_bevoelkerung.py` | Bevölkerung erzeugen und prüfen |
 | `art/karte3/leben/bevoelkerung.json` | Benannte, Namenlose je Haus, Orte |
-| `daten/tagesablauf.json`, `belegung.json`, `reaktionen.json`, `kriminalitaet.json` | Platzhalter-Tabellen zum Ändern ohne Code |
+| `daten/tagesablauf.json`, `belegung.json`, `reaktionen.json` (seit Runde 4, auch die Werte der Test-Taten), `kriminalitaet.json` (Runde 5) | Platzhalter-Tabellen zum Ändern ohne Code |
 | `tools/leben/leben.js`, `taten.js`, `dienste.js` | Rechenkerne (laufen ohne Bild, in Node geprüft) |
 | `tools/leben/leben_schicht.js` | Zeichnen und Entwickler-Hilfen in der Spieldatei |
 | `tools/grund/grund_welt.py` | bettet bei `LEBEN=1` Daten und Kerne ein |
@@ -117,10 +144,15 @@ Beim Bau und in der zweiten Prüfung (19 Befunde, alle unten eingeordnet) zeigte
 | LE9 | Tagesgang der Wege am Werktag: am meisten 7–8 und 16–18 Uhr, am wenigsten 2–5 Uhr; um 3 Uhr mindestens 90 % zu Hause | erfüllt |
 | LE10 | Nichts hängt ewig: niemand länger als 90 Spielminuten „unterwegs“; nah am Spieler kehrt keiner um, jeder bleibt nach der Ankunft die Mindestzeit; ein Fehler bei einer Person hält die anderen nicht auf | 0 |
 | LE11 | Namenlose: Summe je Haus bleibt erhalten (wer draußen läuft, fehlt im Haus und kommt wieder an); Türen ab 50 m, im Bild ab 70 m; Schnitt belegt sofort; Wochentag und halbe Stunde nach Tabelle; niemand bleibt zurück; auch wenn alles im Bild ist, kommen Leute aus Türen; Abstand zu jedem Spieler | 0 Abweichungen |
-| LE12–LE16 | Zeugen nur mit freier Sicht oder in Hörweite; Tat mit Zeugen steht in der Chronik; Gerücht steigt nur in Gebieten, in denen Zeugen sind oder waren, und sinkt in einer Spielwoche auf 0; Reaktion je Temperament nach Tabelle; Namenloser Zeuge wird benannt | erfüllt |
+| LE12 | Zeugen: gesehen nur mit freier Sicht, gehört nur in Hörweite, im Haus nie; nur Zeugen reagieren; wer schon reagiert, würfelt bei einer zweiten Tat nicht neu, die übrigen schon; weit weg vom Spieler nur als Zahl | erfüllt |
+| LE13 | Chronik: Tat mit Zeugen steht einzeln darin, ohne Zeugen nicht; nach einer Spielwoche nur noch als Zahl je Gebiet | erfüllt |
+| LE14 | Gerücht: steigt im Gebiet der Tat und dort, wo Zeugen ankommen (eigene Buchführung), sonst nirgends; sinkt gleichmäßig; eine Spielwoche nach dem letzten Beitrag 0; ein Zeitsprung zählt als eine Ankunft | 0 Abweichungen |
+| LE15 | Reaktion je Temperament nach Tabelle (16 Felder); weitergehen, gaffen (jeder bis zum Ende seiner Gaffzeit), fliehen und melden tun, was sie sollen; Melden dauert die Zeit aus der Tabelle; alle bleiben auf dem Netz | 0 falsch |
+| LE16 | Namenloser Zeuge oder Opfer wird benannt (Kennung, Haus, Schicht, Tagesplan); Summe je Haus bleibt; Speichern und Laden nach der Tat; 7 veränderte Stände abgelehnt; die Runde mit der Tat rechnet unter 12 ms | erfüllt |
+| LE16b | Nachträge 10 bis 16, zwölf Teile: Dichte bleibt nach dem Benennen; Benannte sind verschiedene Leute; zwei Taten werden beide getragen; nur ferne Zeugen heben das Gerücht im Gebiet; Zeitsprung über die Frist; nach einer Woche ist der Stand leer; Speichern vor der Tat; eigene Stände laden immer; veränderte Stände abgelehnt oder gekürzt; Reaktionen enden pünktlich; Zeitsprung beendet Reaktionen; weit weg in Spielzeit | alle erfüllt |
 | LE17–LE19 | Taten: Verhältnis 5 : 2 : 1 : 1 : 1 über 30 Spieltage (± 1 Punkt); Raten in Sichtweite nach Tabelle; Meldung erst bei Ankunft an Telefonzelle oder Wache | erfüllt |
 | LE20–LE21 | Notdienst: Wagen fährt nur nach Meldung, nur auf Straßen, kommt an und kehrt zurück | erfüllt |
-| LW1–… | In der Spieldatei (`test/leben-welt.cjs`): Leute da und bewegen sich, kommen aus Türen, niemand erscheint im Bild, Entwickler-Hilfen, Speichern und Laden mit Leuten, Zeitsprung, Runde bleibt unter 4 ms; Figuren wirklich im Bild (LW11); echter Schritt in der Nähe (LW14); volles Kontingent am Bahnhof (LW15); FU10 weiter 24 von 24 | alle grün |
+| LW1–… | In der Spieldatei (`test/leben-welt.cjs`): Leute da und bewegen sich, kommen aus Türen, niemand erscheint im Bild, Entwickler-Hilfen, Speichern und Laden mit Leuten, Zeitsprung, Runde bleibt unter 4 ms; Figuren wirklich im Bild (LW11); echter Schritt in der Nähe (LW14); volles Kontingent am Bahnhof (LW15); Test-Tat hart am Markt mit Zeugen, Marken, Reaktionen, Chronik und Gerücht, niemand sieht durch ein Haus (LW16); Test-Tat klein, Marken an und aus (LW17); Speichern und Laden mit Zeugen, „Person verfolgen“ endet nach dem Laden (LW18); FU10 weiter 24 von 24 | alle grün |
 | Gegenproben | zu jeder Prüfung mindestens eine absichtlich falsche Fassung | alle rot am richtigen Teil |
 | FU11 | Stadt unverändert: Sturzkarte alle Arten 0, Reste-Prüfung 0 | wie vorher |
 
@@ -142,6 +174,42 @@ Gemessen: Rechenzeit des Kerns im Mittel 0,08 ms, p99 0,5 ms je Runde (Grenze 4 
 
 Nicht so gelaufen, wie die Regeln es wollen: Der Startbefehl lief erst nach dem ersten Code der Runden 1 und 2. Die Prüfungen LE11 und LW wurden nach dem ersten Bau noch geschärft (jeweils mit neuem Ausgangswert). Der zweite Prüfer kam nach dem Bau der Runde 3, aber vor der Lieferung.
 
+Nachtrag zu Runde 3: Die Bildrunde lief an den sechs Sprungpunkten „Test: Leute – …“ (je Schulter und von oben), nicht an fünf Stellen zu vier Uhrzeiten.
+
+### Stand nach Runde 4 (12.12.2026, 08:47)
+| Was | Ergebnis | Vorher |
+| --- | --- | --- |
+| LE1–LE16b Rechenkern | 17 von 17 (`art/karte3/leben/pruefung-kern.txt`) | LE12–LE16 vor dem Bau: 0 von 5 (`ausgangswert-le-runde4.txt`); LE16b vor den Nachträgen: 8 von 12 Teilen rot, dazu LE14 (`ausgangswert-le-nachtraege-runde4.txt`) |
+| Gegenproben Kern | 124 von 124 richtig, mit Vorprobe je Teil (`gegenproben-kern.txt`); 102 falsche Fassungen | 56 |
+| LW1–LW18 in der Spieldatei | 18 von 18 (`pruefung-welt.txt`) | 15 von 18 (`ausgangswert-lw-runde4.txt`) |
+| Gegenproben in der Spieldatei | 26 von 26 rot am richtigen Teil (`gegenproben-welt.txt`) | 13 |
+| Fundament | Kern unverändert (9 von 9 und 34 von 34 aus Runde 3 gelten weiter); FU10 an der Leute-Datei 24 von 24, an der Fundament-Datei 24 von 24 (neu gebaut wegen der feineren Sichtrechnung) | 24 von 24 |
+| Sturzkarte an der Leute-Datei | alle Arten 0 | 0 |
+| Bildrunde | Test-Tat am Markt (17 Uhr) und an der Meile (23 Uhr), je vorher, gleich danach und 12 Sekunden später, Schulter und von oben; ein Bild mit offenem Menü (`art/karte3/leben/bilder-runde4/`) | – |
+| Zweiter Prüfer | 16 Befunde (siehe unten) | – |
+
+Gemessen: Rechenzeit des Kerns im Mittel 0,09 ms, p99 0,8 ms je Runde; die Runde mit einer Tat 3 ms (53 Namenlose werden benannt). Spielstand 124 KB ohne Taten, 194 KB kurz nach einer harten Tat am Markt. Eine harte Test-Tat am Markt um 17 Uhr: 27 sehen sie, 64 hören sie, 14 weit weg; 66 Namenlose werden benannt.
+
+**Verbleib der 16 Befunde des zweiten Prüfers:**
+1. Die Straße wird mit jeder Tat voller: **gemildert** (Nachtrag 10, LE16b „Dichte“). Nach 26 Spielstunden mit den Raten aus Runde 5 sind es 346 Benannte mehr statt 1 157; am zweiten Morgen 149 statt 508 früher Namenlose im Umkreis. Der Rest ist eine Entscheidung für Dudel (Vergessen, Abschnitt 8).
+2. Gerücht nach langem Zeitsprung: **behoben** (Nachtrag 11, LE14 und LE16b).
+3. „Person verfolgen“ friert nach dem Laden ein: **behoben** (Nachtrag 18, LW18).
+4. Speichern vor der Tat läuft auseinander: **behoben** (Nachtrag 12, LE16b; zwei Ursachen, Fehlerliste F92).
+5. Eigene Stände laden nicht: **behoben** (Nachtrag 13, LE16b).
+6. Weit weg: echter Schritt nach dem Heben **behoben** (Nachtrag 16, LE16b); dass die zweite Tat einzelne Zeugen findet, bleibt (Grenze).
+7. Veränderte Stände angenommen: **behoben** bis auf einen Fall (andere Nummer eines benannten Namenlosen; Grenze).
+8. Rechenzeit der Tat-Runde: jetzt **geprüft** (LE16, unter 12 ms); liegt weiter über 4 ms (Grenze).
+9. Melder: Dauer **behoben** (Nachtrag 15, LE15); das Gedränge an einer Zelle bleibt bis Runde 5.
+10. Gaffer im Stehen enden nicht: **behoben** (Nachtrag 14, LE16b).
+11. Abweichungen vom Bauzettel: Zahlen stehen jetzt in der Tabelle (Nachtrag 17), das Gebaute steht im Bauzettel (Nachtrag 19).
+12. „Was gibt es in echt nicht?“: als **Grenzen** in Abschnitt 8 (Rollen, Gaffen ohne Sicht, Fluchtziele, Opfer).
+13. Löcher in den Prüfungen: von 15 genannten falschen Fassungen werden jetzt **11 erkannt**; vier stehen in Abschnitt 8.
+14. Prüfteile, die immer grün sind: Rechenzeit ist jetzt eine Grenze; LE13 prüft weiter vor allem das Fundament (das ist dort schon mit Gegenproben belegt).
+15. Wachstum von Chronik und Stand: **Grenze**, mit Zahl in Abschnitt 8; Runde 5 braucht eine Regel.
+16. Alte Ergebnisdateien: **erledigt**, alle vier neu geschrieben.
+
+Nicht so gelaufen, wie die Regeln es wollen: Der zweite Prüfer kam wieder erst nach dem Bau (vor der Lieferung). Zwei Uhrzeiten im Bauzettel waren zuerst geschätzt und sind berichtigt. Eine Gegenprobe wurde durch die neue Aufräum-Regel wertlos und erst beim Gesamtlauf bemerkt (F94).
+
 ## 7. Woran fertig
 Jede Runde ist fertig, wenn ihre Prüfungen grün und die Gegenproben rot sind, die Spieldatei lädt und die Fassung mit Notiz in `0-spielversionen` liegt. Der Teil Leute ist fertig, wenn Dudel im Spiel an Markt, Bahnhof und Meile zu vier Uhrzeiten Leute nach Plan sieht und die Entwickler-Hilfen Zeugen, Chronik und Gerüchte zeigen.
 
@@ -162,6 +230,22 @@ Jede Runde ist fertig, wenn ihre Prüfungen grün und die Gegenproben rot sind, 
   - **Mittelstufe ruckt leicht:** wer weiter als 120 m weg ist, rückt zehnmal je Sekunde um 14 cm vor. Zwischenschritte beim Zeichnen fehlen noch.
   - **Zwei Spitzen in der Rechenzeit:** um Mitternacht werden alle Tagespläne neu gerechnet (gemessen 11,6 ms, einmal je Spieltag), die erste Belegung nach einem Schnitt kostet bis 16 ms (einmal je Sprung). Beides liegt unter einem Bild, steht aber über der Grenze von 4 ms.
   - Beim Zeichnen der Kästen entstehen je Bild kleine Listen (Speicher); das wird mit den echten Figuren neu gebaut.
+- **Nachtrag 12.12., Runde 4 (Grenzen und offene Entscheidungen nach der zweiten Prüfung):**
+  - **Die Zahl der Benannten wächst mit jeder Tat** (Festlegung 5). Gemessen mit den Raten aus Runde 5 am Markt: nach 26 Spielstunden 346 mehr (vor Nachtrag 10: 1 157), am zweiten Morgen 149 früher Namenlose im Umkreis von 190 m bei einem Soll von 73 (vorher 508). Sie wohnen alle nahe der Tat und gehen nach vollem Tagesplan. **Entscheidung für Dudel: sollen reine Zeugen wieder vergessen werden?** Vorschlag: Wer nur Zeuge war, wird wieder namenlos, wenn die Tat aus der Chronik gefaltet ist (eine Spielwoche) und er zu Hause ist. Wird mit Runde 5 gebaut, wenn Dudel nichts anderes sagt.
+  - **Das Gerücht hängt fast nur an der Zahl der Zeugen.** Eine harte Tat am Markt hebt die Altstadt sofort um 4 und in sechs Stunden auf rund 160, weil 91 Zeugen je zweimal die halbe Stärke weitertragen. Das ist die Tabelle (`geruecht.je_zeuge`, `orte`); Dudel entscheidet, ob das so sein soll.
+  - **Rollen zählen noch nicht.** Die Reaktion hängt nur am Temperament. Auch Dealer und Kiezgrößen gehen melden. Vorschlag für Runde 5: Leute „vom Krummen“ melden nie.
+  - **Gaffen ohne Sicht:** Wer die Tat nur gehört hat, bleibt nach Tabelle auch stehen und sieht dann zur Wand.
+  - **Fliehen:** Ziele achten nicht auf Öffnungszeiten. Wer umdreht und von einer Haltestelle kam, steht dort 30 Minuten im Freien. 2 von 83 Fliehenden kamen der Tat über 25 m näher, weil beide Wege an ihr vorbeiführen.
+  - **Das Opfer** geht weiter, als wäre nichts (Verhalten des Opfers kommt mit den Notdiensten, Runde 6).
+  - **Melder drängen sich** an der nächsten Telefonzelle (gemessen: 15 an einer Zelle mit zwei Stehplätzen). Wird mit dem Ereignis „Meldung“ in Runde 5 geregelt.
+  - **Zweite Tat an derselben Stelle weit weg:** Die erste Tat hebt ihre Umgebung (Fundament), die zweite findet dort einzelne Zeugen, die reagieren. Sie reisen dabei in Spielzeit (Nachtrag 16). Wichtig für Runde 5, wo die meisten Taten weit weg vom Spieler passieren.
+  - **Die Chronik wächst:** je Tat stehen alle Zeugen mit Kennung darin. Mit den Raten aus Runde 5 rund 65 KB je Spieltag, rund 400 KB je Spielwoche. Runde 5 braucht dafür eine Grenze (das wäre ein Nachtrag am Fundament).
+  - **Spielstand:** 124 KB ohne Taten; nach einem Spieltag mit Taten 230 bis 450 KB (ganze Wege, Chronik, benannte Namenlose).
+  - **Rechenzeit der Runde mit einer Tat:** allein gemessen 3 ms bei 53 Benannten, mit vielen Zeugen und unter Last bis 10 ms. Das liegt über der Grenze von 4 ms, aber unter einem Bild; geprüft wird jetzt „unter 12 ms“.
+  - **Veränderter Stand:** Eine andere Nummer bei einem benannten Namenlosen wird angenommen; dann bleibt eine Figur der Stufen ohne Person übrig.
+  - **Tabelle geändert, alter Stand geladen:** Eine Reaktion, die länger dauern würde als die Höchstdauer der Tabelle, wird beim Laden gekürzt, nicht abgelehnt.
+  - **Ohne Gegenprobe geblieben** (vom zweiten Prüfer genannt): Flucht, bevor der Weg gesucht ist; Gaffer auf Stufe fern; Melden auf dem Weg zum Tor; Umdrehen auf dem Weg zum Tor. Zwei Schutzzeilen im Kern (Gerücht mit Stunde unter 0 oder älter als eine Woche; Frist schon abgelaufen) kann das Fundament heute gar nicht auslösen.
+  - **Marken** über den Köpfen sind in der Schulter-Sicht klein; von oben sind sie gut zu sehen.
 
 ## Quellen
 - Gesamtplan, Bauliste Stufe 2 (freigegeben 10.12., 17:27) und Entscheidungen Frage 1 bis 11 vom 10.12. – Stand 12.12., gelesen.

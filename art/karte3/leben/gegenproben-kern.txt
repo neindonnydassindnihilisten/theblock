@@ -1,9 +1,9 @@
-Gegenproben zum Rechenkern „Leute“ (12.12.2026, 05:07), nach den Korrekturen aus der zweiten Prüfung: node test/leben-gegenproben.cjs
+Gegenproben zum Rechenkern „Leute“ (12.12.2026, 08:21), Runde 4 nach den Nachträgen: node test/leben-gegenproben.cjs, in vier Läufen nach Teilen (LE1–LE10 ohne LE7; LE11–LE14 und LE16; LE15 und LE16b; LE7). 102 falsche Fassungen, dazu die Vorproben (die Vorprobe „enge Plätze“ läuft in jedem der vier Läufe).
 grün (gut) vorprobe_enge_plaetze: richtiger Kern, ein Gastplatz je Kneipe – 0 Proben über der Platzzahl
 grün (gut) vorprobe_allein LE1: richtiger Kern, nur dieser Teil – 4648 Pläne: 0 ungleich, 0 mit Lücke, 0 ohne Ort; Plan hängt am Tor bei 0 von 168; Korb und Arbeit: 0 von 7 ohn
-rot (gut)  plan_zufall → LE1: rot LE1 – 4648 Pläne: 3176 ungleich, 0 mit Lücke, 0 ohne Ort; Plan hängt am Tor bei 124 von 168; Korb und Arbeit: 0 von 7 ohne Dienst am Dienstag
+rot (gut)  plan_zufall → LE1: rot LE1 – 4648 Pläne: 3124 ungleich, 0 mit Lücke, 0 ohne Ort; Plan hängt am Tor bei 121 von 168; Korb und Arbeit: 0 von 7 ohne Dienst am Dienstag
 rot (gut)  plan_luecke → LE1: rot LE1 – Fehler: TypeError: Cannot read properties of undefined (reading 'ort')
-    at setze (/tmp/leben-gp-iFR4Ek/plan_luecke.js:246:66)
+    at setze (/tmp/leben-gp-OwioXD/plan_luecke.js:334:66)
     at Object.neu (/t
 grün (gut) vorprobe_allein LE2: richtiger Kern, nur dieser Teil – 1505520 Proben, 0 verloren, Fehler der Welt 0
 rot (gut)  fahrt_verloren → LE2: rot LE2 – 1505520 Proben, 144421 verloren, Fehler der Welt 17325 (leute P3477: Cannot read properties of undefined (reading 'x'))
@@ -16,10 +16,10 @@ rot (gut)  fern_rast_in_der_naehe → LE4: rot LE4 – 8723 Fußwege fern, 0 üb
 rot (gut)  fern_ruckt_in_der_naehe → LE4: rot LE4 – 8723 Fußwege fern, 0 über 2 Spielminuten daneben (größte Abweichung 1.0 min); nah/mittel 9158 Proben, 0 zu schnell (schnellste 1.40 m/s); Vorplatz 6:4
 rot (gut)  plan_haengt_am_tor → LE1: rot LE1 – 4648 Pläne: 0 ungleich, 0 mit Lücke, 0 ohne Ort; Plan hängt am Tor bei 166 von 168; Korb und Arbeit: 0 von 7 ohne Dienst am Dienstag
 rot (gut)  korb_vor_dienst → LE1: rot LE1 – 4648 Pläne: 0 ungleich, 0 mit Lücke, 0 ohne Ort; Plan hängt am Tor bei 0 von 168; Korb und Arbeit: 1 von 7 ohne Dienst am Dienstag
-grün (gut) vorprobe_allein LE6: richtiger Kern, nur dieser Teil – Prüfsummen jede Minute, 300 Minuten nach dem Laden: alle gleich (800f7f0d), Stand 121 KB; Stand ohne Teil „leu
-rot (gut)  speicher_pruefung_lasch → LE6: rot LE6 – Prüfsummen jede Minute, 300 Minuten nach dem Laden: alle gleich (800f7f0d), Stand 121 KB; Stand ohne Teil „leute“ abgelehnt; 13 veränderte Stände: ang
-rot (gut)  fahrt_merkt_alte_lage → LE6: rot LE6 – Prüfsummen jede Minute, 300 Minuten nach dem Laden: ungleich ab 234 min (67 Minuten), Stand 121 KB; Stand ohne Teil „leute“ abgelehnt; 13 veränderte S
-rot (gut)  uhr_und_wecker_ungeheilt → LE6: rot LE6 – Prüfsummen jede Minute, 300 Minuten nach dem Laden: alle gleich (800f7f0d), Stand 121 KB; Stand ohne Teil „leute“ abgelehnt; 13 veränderte Stände: all
+grün (gut) vorprobe_allein LE6: richtiger Kern, nur dieser Teil – Prüfsummen jede Minute, 300 Minuten nach dem Laden: alle gleich (39f9fbe1), Stand 124 KB; Stand ohne Teil „leu
+rot (gut)  speicher_pruefung_lasch → LE6: rot LE6 – Laden abgelehnt: kaputt:leute
+rot (gut)  fahrt_merkt_alte_lage → LE6: rot LE6 – Prüfsummen jede Minute, 300 Minuten nach dem Laden: ungleich ab 234 min (67 Minuten), Stand 124 KB; Stand ohne Teil „leute“ abgelehnt; 13 veränderte S
+rot (gut)  uhr_und_wecker_ungeheilt → LE6: rot LE6 – Prüfsummen jede Minute, 300 Minuten nach dem Laden: alle gleich (39f9fbe1), Stand 124 KB; Stand ohne Teil „leute“ abgelehnt; 13 veränderte Stände: all
 grün (gut) vorprobe_allein LE10: richtiger Kern, nur dieser Teil – 33373 Wege, längster 50 Spielminuten, 0 Proben über 90; am Vorplatz 6:30–9:30: 0 kehren nah am Spieler um (wei
 rot (gut)  umkehren_in_der_naehe → LE10: rot LE10 – 33373 Wege, längster 50 Spielminuten, 0 Proben über 90; am Vorplatz 6:30–9:30: 23 kehren nah am Spieler um (weit weg 17), 137 Ankünfte in der Nähe, 0 
 rot (gut)  ohne_mindestaufenthalt → LE10: rot LE10 – 33373 Wege, längster 50 Spielminuten, 0 Proben über 90; am Vorplatz 6:30–9:30: 0 kehren nah am Spieler um (weit weg 0), 137 Ankünfte in der Nähe, 6 ge
@@ -28,15 +28,16 @@ grün (gut) vorprobe_allein LE8: richtiger Kern, nur dieser Teil – 0 Proben ü
 rot (gut)  ersatz_bleibt_im_vollen_haus → LE8: rot LE8 – 1 Proben über der Platzzahl
 grün (gut) vorprobe_allein LE5: richtiger Kern, nur dieser Teil – 3485 Personen, 0 Abweichungen (1 im Lauf gerade unterwegs)
 rot (gut)  sprung_tot → LE5: rot LE5 – 3485 Personen, 186 Abweichungen (1 im Lauf gerade unterwegs): P0029 Sprung 136, Lauf 3785 · P0086 Sprung 339, Lauf 3553 · P0110 Sprung 4238, Lauf 728
-rot (gut)  speicher_ohne_wegstelle → LE6: rot LE6 – Prüfsummen jede Minute, 300 Minuten nach dem Laden: ungleich ab 1 min (16 Minuten), Stand 121 KB; Stand ohne Teil „leute“ abgelehnt; 13 veränderte Stä
+rot (gut)  speicher_ohne_wegstelle → LE6: rot LE6 – Prüfsummen jede Minute, 300 Minuten nach dem Laden: ungleich ab 1 min (16 Minuten), Stand 123 KB; Stand ohne Teil „leute“ abgelehnt; 13 veränderte Stä
 rot (gut)  speicher_ohne_wecker → LE6: rot LE6 – Laden abgelehnt: kaputt:leute
-grün (gut) vorprobe_allein LE7: richtiger Kern, nur dieser Teil – Mittel 0.091 ms, p99 0.68 ms, Spitze 2.9 ms; Wegsuchen 1499, im Mittel 0.11 ms
-rot (gut)  plan_jede_runde → LE7: rot LE7 – Mittel 9.765 ms, p99 11.65 ms, Spitze 30.2 ms; Wegsuchen 1499, im Mittel 0.12 ms
 grün (gut) vorprobe_allein LE8: richtiger Kern, nur dieser Teil – 0 Proben über der Platzzahl
 rot (gut)  platz_egal → LE8: rot LE8 – 4037 Proben über der Platzzahl
 grün (gut) vorprobe_allein LE9: richtiger Kern, nur dieser Teil – 11131 Wege am Dienstag (3.2 je Person); je Stunde 5 43 56 15 7 104 479 1062 530 577 665 617 374 509 562 1187 2
 rot (gut)  dienst_um_eins → LE9: rot LE9 – 11231 Wege am Dienstag (3.2 je Person); je Stunde 4 1975 56 15 7 9 258 53 502 1630 2276 633 374 205 419 563 614 369 375 393 240 130 110 21; um 3 Uhr z
 rot (gut)  kommt_nie_an → LE10: rot LE10 – Absturz oder Zeit um: 
+rot (gut)  sprung_zum_stehplatz → LE3: rot LE3 – 17992 Proben beim Gehen, 0 daneben (größter Abstand 0.00 m); nah am Spieler: 27 Ankünfte im Freien, 27 mit Sprung, 54-mal losgegangen, 0 mit Sprung (g
+Gegenproben Leute-Kern: 35 von 35 richtig
+grün (gut) vorprobe_enge_plaetze: richtiger Kern, ein Gastplatz je Kneipe – 0 Proben über der Platzzahl
 grün (gut) vorprobe_allein LE11: richtiger Kern, nur dieser Teil – mittags 98 (höchstens 100; gleich nach dem Schnitt 80, davon im Bild 25), nachts 4, ohne Spieler 0, nach dem W
 rot (gut)  nl_ohne_gutschrift → LE11: rot LE11 – mittags 99 (höchstens 99; gleich nach dem Schnitt 80, davon im Bild 25), nachts 4, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 81 (ers
 rot (gut)  nl_vor_der_nase → LE11: rot LE11 – mittags 98 (höchstens 100; gleich nach dem Schnitt 80, davon im Bild 25), nachts 4, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 80 (er
@@ -54,8 +55,78 @@ rot (gut)  nl_sprung_im_bild → LE11: rot LE11 – mittags 98 (höchstens 100; 
 rot (gut)  nl_strasse_bleibt_leer → LE11: rot LE11 – mittags 94 (höchstens 97; gleich nach dem Schnitt 0, davon im Bild 0), nachts 4, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 79 (erste
 rot (gut)  nl_schnitt_bleibt_leer → LE11: rot LE11 – mittags 94 (höchstens 97; gleich nach dem Schnitt 81, davon im Bild 0), nachts 4, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 79 (erst
 rot (gut)  nl_speicher_ohne_schnitt → LE11: rot LE11 – mittags 98 (höchstens 100; gleich nach dem Schnitt 80, davon im Bild 25), nachts 4, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 80 (er
-rot (gut)  sprung_zum_stehplatz → LE3: rot LE3 – 17992 Proben beim Gehen, 0 daneben (größter Abstand 0.00 m); nah am Spieler: 27 Ankünfte im Freien, 27 mit Sprung, 54-mal losgegangen, 0 mit Sprung (g
 rot (gut)  nl_weit_bleibt → LE11: rot LE11 – mittags 104 (höchstens 104; gleich nach dem Schnitt 81, davon im Bild 25), nachts 4, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 85 (e
 rot (gut)  nl_ohne_deckel → LE11: rot LE11 – mittags 377 (höchstens 382; gleich nach dem Schnitt 322, davon im Bild 104), nachts 18, ohne Spieler 0, nach dem Wegspringen 0, in Schritten zurück 11
-Gegenproben Leute-Kern: 56 von 56 richtig
-rc=0
+grün (gut) vorprobe_allein LE12: richtiger Kern, nur dieser Teil – gesehen 29 (Soll 29), gehört 52 (Soll 52, davon 19 in Sichtweite hinter der Wand), fern 0 (Soll 0); gemeldete 
+rot (gut)  zeuge_immer_gesehen → LE12: rot LE12 – gesehen 29 (Soll 29), gehört 52 (Soll 52, davon 19 in Sichtweite hinter der Wand), fern 0 (Soll 0); gemeldete Zeugen 81 UNGLEICH; im Haus in Sichtweit
+rot (gut)  alle_in_hoerweite_reagieren → LE12: rot LE12 – gesehen 29 (Soll 29), gehört 52 (Soll 52, davon 19 in Sichtweite hinter der Wand), fern 0 (Soll 0); gemeldete Zeugen 202 UNGLEICH; im Haus in Sichtwei
+rot (gut)  reagiert_doppelt → LE12: rot LE12 – gesehen 29 (Soll 29), gehört 52 (Soll 52, davon 19 in Sichtweite hinter der Wand), fern 0 (Soll 0); gemeldete Zeugen 81 gleich; im Haus in Sichtweite 
+grün (gut) vorprobe_allein LE13: richtiger Kern, nur dieser Teil – Eintrag stimmt (1 gesehen, 56 gehört); Zeugen ohne Person 0, vorher namenlos 52, davon noch namenlos 0; ohne Z
+rot (gut)  benannt_neue_kennung → LE13: rot LE13 – Eintrag stimmt (1 gesehen, 56 gehört); Zeugen ohne Person 52, vorher namenlos 52, davon noch namenlos 52; ohne Zeugen kein Eintrag; nur ferne Zeugen a
+grün (gut) vorprobe_allein LE14: richtiger Kern, nur dieser Teil – gleich nach der Tat 2.00 im Gebiet der Tat (Soll 2), 1 Gebiet; ohne Zeugen nichts; nach 6 Stunden 15 Gebiete (
+rot (gut)  geruecht_ohne_zeugen → LE14: rot LE14 – gleich nach der Tat 2.00 im Gebiet der Tat (Soll 2), 1 Gebiet; ohne Zeugen FALSCH; nach 6 Stunden 16 Gebiete (Soll 15), 92-mal weitergetragen, 1 Abwei
+rot (gut)  geruecht_sinkt_nicht → LE14: rot LE14 – gleich nach der Tat 2.00 im Gebiet der Tat (Soll 2), 1 Gebiet; ohne Zeugen nichts; nach 6 Stunden 15 Gebiete (Soll 15), 92-mal weitergetragen, 15 Abwe
+rot (gut)  geruecht_zuhause_statt_ankunft → LE14: rot LE14 – gleich nach der Tat 2.00 im Gebiet der Tat (Soll 2), 1 Gebiet; ohne Zeugen nichts; nach 6 Stunden 7 Gebiete (Soll 15), 92-mal weitergetragen, 15 Abwei
+rot (gut)  geruecht_ohne_weitertragen → LE14: rot LE14 – gleich nach der Tat 2.00 im Gebiet der Tat (Soll 2), 1 Gebiet; ohne Zeugen nichts; nach 6 Stunden 1 Gebiete (Soll 15), 92-mal weitergetragen, 15 Abwei
+rot (gut)  geruecht_an_jedem_ort → LE14: rot LE14 – gleich nach der Tat 2.00 im Gebiet der Tat (Soll 2), 1 Gebiet; ohne Zeugen nichts; nach 6 Stunden 15 Gebiete (Soll 15), 92-mal weitergetragen, 4 Abwei
+rot (gut)  geruecht_sprung_vergisst → LE14: rot LE14 – gleich nach der Tat 2.00 im Gebiet der Tat (Soll 2), 1 Gebiet; ohne Zeugen nichts; nach 6 Stunden 15 Gebiete (Soll 15), 92-mal weitergetragen, 0 Abwei
+grün (gut) vorprobe_allein LE16: richtiger Kern, nur dieser Teil – 53 benannt (Soll 53), davon 26 mit Arbeit; 0 falsch; Häuser mit falscher Summe vorher 0, nach der Tat 0, nach 
+rot (gut)  zeugen_bleiben_namenlos → LE16: rot LE16 – 0 benannt (Soll 53, UNGLEICH), davon 0 mit Arbeit; 0 falsch; Häuser mit falscher Summe vorher 0, nach der Tat 0, nach 4 Stunden 0; Opfer FALSCH; Laden
+rot (gut)  opfer_bleibt_namenlos → LE16: rot LE16 – 52 benannt (Soll 53, UNGLEICH), davon 25 mit Arbeit; 0 falsch; Häuser mit falscher Summe vorher 0, nach der Tat 0, nach 4 Stunden 0; Opfer FALSCH; Lad
+rot (gut)  benannt_und_gutschrift → LE16: rot LE16 – 53 benannt (Soll 53), davon 26 mit Arbeit; 0 falsch; Häuser mit falscher Summe vorher 0, nach der Tat 43, nach 4 Stunden 43; Opfer benannt; Laden gut,
+rot (gut)  benannt_falsche_schicht → LE16: rot LE16 – 53 benannt (Soll 53), davon 30 mit Arbeit; 53 falsch (n5: Schicht wohlhabend); Häuser mit falscher Summe vorher 0, nach der Tat 0, nach 4 Stunden 0; O
+rot (gut)  benannt_bleibt_stehen → LE16: rot LE16 – 53 benannt (Soll 53), davon 26 mit Arbeit; 0 falsch; Häuser mit falscher Summe vorher 0, nach der Tat 0, nach 4 Stunden 0; Opfer benannt; Laden abgele
+rot (gut)  benannt_zufall → LE16: rot LE16 – 53 benannt (Soll 53), davon 23 mit Arbeit; 0 falsch; Häuser mit falscher Summe vorher 0, nach der Tat 0, nach 4 Stunden 0; Opfer benannt; Laden abgele
+rot (gut)  benannt_springt → LE16: rot LE16 – 53 benannt (Soll 53), davon 26 mit Arbeit; 15 falsch (n5: Sprung beim Benennen); Häuser mit falscher Summe vorher 0, nach der Tat 0, nach 4 Stunden 0;
+rot (gut)  speicher_ohne_reaktion → LE16: rot LE16 – 53 benannt (Soll 53), davon 26 mit Arbeit; 0 falsch; Häuser mit falscher Summe vorher 0, nach der Tat 0, nach 4 Stunden 0; Opfer benannt; Laden gut, 6
+rot (gut)  speicher_ohne_geruecht → LE16: rot LE16 – 53 benannt (Soll 53), davon 26 mit Arbeit; 0 falsch; Häuser mit falscher Summe vorher 0, nach der Tat 0, nach 4 Stunden 0; Opfer benannt; Laden gut, 6
+rot (gut)  speicher_benannte_lasch → LE16: rot LE16 – 53 benannt (Soll 53), davon 26 mit Arbeit; 0 falsch; Häuser mit falscher Summe vorher 0, nach der Tat 0, nach 4 Stunden 0; Opfer benannt; Laden gut, 0
+rot (gut)  speicher_reaktion_lasch → LE16: rot LE16 – 53 benannt (Soll 53), davon 26 mit Arbeit; 0 falsch; Häuser mit falscher Summe vorher 0, nach der Tat 0, nach 4 Stunden 0; Opfer benannt; Laden gut, 0
+rot (gut)  zweite_tat_wuerfelt_nicht → LE12: rot LE12 – gesehen 29 (Soll 29), gehört 52 (Soll 52, davon 19 in Sichtweite hinter der Wand), fern 0 (Soll 0); gemeldete Zeugen 81 gleich; im Haus in Sichtweite 
+rot (gut)  tat_runde_langsam → LE16: rot LE16 – 53 benannt (Soll 53), davon 26 mit Arbeit; 0 falsch; Häuser mit falscher Summe vorher 0, nach der Tat 0, nach 4 Stunden 0; Opfer benannt; Laden gut, 0
+Gegenproben Leute-Kern: 47 von 47 richtig
+grün (gut) vorprobe_enge_plaetze: richtiger Kern, ein Gastplatz je Kneipe – 0 Proben über der Platzzahl
+grün (gut) vorprobe_allein LE15: richtiger Kern, nur dieser Teil – Anteile: 3700 Reaktionen in 16 Feldern (kleinstes 98), 0 Felder zu dünn, 0 Abweichungen, größte 0.09, trotz An
+rot (gut)  temperament_egal → LE15: rot LE15 – Anteile: 3651 Reaktionen in 16 Feldern (kleinstes 103), 0 Felder zu dünn, 25 Abweichungen (gesehen, aengstlich, klein, melden: 0.34 statt 0.15), größt
+rot (gut)  hart_wie_klein → LE15: rot LE15 – Anteile: 3636 Reaktionen in 16 Feldern (kleinstes 89), 0 Felder zu dünn, 17 Abweichungen (gesehen, mutig, hart, weiter: 0.50 statt 0.15), größte 0.65,
+rot (gut)  gehoert_wie_gesehen → LE15: rot LE15 – Anteile: 3692 Reaktionen in 16 Feldern (kleinstes 95), 0 Felder zu dünn, 16 Abweichungen (gehoert, mutig, klein, weiter: 0.41 statt 0.85), größte 0.44
+rot (gut)  gaffer_geht_weiter → LE15: rot LE15 – Anteile: 3700 Reaktionen in 16 Feldern (kleinstes 106), 0 Felder zu dünn, 0 Abweichungen, größte 0.07, trotz Anteil 0 gewählt 0; Verhalten (im Gehen/i
+rot (gut)  gaffer_steht_ewig → LE15: rot LE15 – Anteile: 3652 Reaktionen in 16 Feldern (kleinstes 104), 0 Felder zu dünn, 0 Abweichungen, größte 0.07, trotz Anteil 0 gewählt 0; Verhalten (im Gehen/i
+rot (gut)  flucht_im_schritt → LE15: rot LE15 – Anteile: 3699 Reaktionen in 16 Feldern (kleinstes 98), 0 Felder zu dünn, 0 Abweichungen, größte 0.09, trotz Anteil 0 gewählt 0; Verhalten (im Gehen/im
+rot (gut)  flucht_ohne_umdrehen → LE15: rot LE15 – Anteile: 3659 Reaktionen in 16 Feldern (kleinstes 98), 0 Felder zu dünn, 0 Abweichungen, größte 0.09, trotz Anteil 0 gewählt 0; Verhalten (im Gehen/im
+rot (gut)  flucht_immer_umdrehen → LE15: rot LE15 – Anteile: 3644 Reaktionen in 16 Feldern (kleinstes 91), 0 Felder zu dünn, 0 Abweichungen, größte 0.07, trotz Anteil 0 gewählt 0; Verhalten (im Gehen/im
+rot (gut)  flucht_ohne_bleiben → LE15: rot LE15 – Anteile: 3712 Reaktionen in 16 Feldern (kleinstes 109), 0 Felder zu dünn, 0 Abweichungen, größte 0.07, trotz Anteil 0 gewählt 0; Verhalten (im Gehen/i
+rot (gut)  flucht_steher_bleibt → LE15: rot LE15 – Anteile: 3696 Reaktionen in 16 Feldern (kleinstes 98), 0 Felder zu dünn, 0 Abweichungen, größte 0.09, trotz Anteil 0 gewählt 0; Verhalten (im Gehen/im
+rot (gut)  flucht_immer_nach_hause → LE15: rot LE15 – Anteile: 3702 Reaktionen in 16 Feldern (kleinstes 98), 0 Felder zu dünn, 0 Abweichungen, größte 0.09, trotz Anteil 0 gewählt 0; Verhalten (im Gehen/im
+rot (gut)  melden_irgendwo → LE15: rot LE15 – Anteile: 3645 Reaktionen in 16 Feldern (kleinstes 114), 0 Felder zu dünn, 0 Abweichungen, größte 0.08, trotz Anteil 0 gewählt 0; Verhalten (im Gehen/i
+rot (gut)  melden_ohne_ankunft → LE15: rot LE15 – Anteile: 3700 Reaktionen in 16 Feldern (kleinstes 98), 0 Felder zu dünn, 0 Abweichungen, größte 0.09, trotz Anteil 0 gewählt 0; Verhalten (im Gehen/im
+rot (gut)  flucht_neben_dem_netz → LE15: rot LE15 – Anteile: 3561 Reaktionen in 16 Feldern (kleinstes 94), 0 Felder zu dünn, 0 Abweichungen, größte 0.08, trotz Anteil 0 gewählt 0; Verhalten (im Gehen/im
+rot (gut)  melden_mit_mindestaufenthalt → LE15: rot LE15 – Anteile: 3700 Reaktionen in 16 Feldern (kleinstes 98), 0 Felder zu dünn, 0 Abweichungen, größte 0.09, trotz Anteil 0 gewählt 0; Verhalten (im Gehen/im
+grün (gut) vorprobe_allein LE16b: richtiger Kern, nur dieser Teil – Dichte: 84 benannt; in 30 Spielminuten 34 neue Namenlose, davon 0 über dem Soll (Namenlose und früher Namenlos
+rot (gut)  dichte_ohne_benannte → LE16b (Dichte): rot LE16b – ROT: Dichte · Dichte: FALSCH – 84 benannt; in 30 Spielminuten 37 neue Namenlose, davon 37 über dem Soll (Namenlose und früher Namenlose zu Fuß im Umkr
+rot (gut)  alle_benannten_gleich → LE16b (Leute): rot LE16b – ROT: Leute · Dichte: 84 benannt; in 30 Spielminuten 32 neue Namenlose, davon 0 über dem Soll (Namenlose und früher Namenlose zu Fuß im Umkreis zusamme
+rot (gut)  nur_erste_tat_getragen → LE16b (zwei Taten): rot LE16b – ROT: zwei Taten · Dichte: 84 benannt; in 30 Spielminuten 34 neue Namenlose, davon 0 über dem Soll (Namenlose und früher Namenlose zu Fuß im Umkreis zu
+rot (gut)  ferne_zeugen_ohne_geruecht → LE16b (weit weg): rot LE16b – ROT: weit weg · Dichte: 84 benannt; in 30 Spielminuten 34 neue Namenlose, davon 0 über dem Soll (Namenlose und früher Namenlose zu Fuß im Umkreis zusa
+rot (gut)  sprung_nach_frist_vergisst → LE16b (langer Zeitsprung): rot LE16b – ROT: langer Zeitsprung · Dichte: 84 benannt; in 30 Spielminuten 34 neue Namenlose, davon 0 über dem Soll (Namenlose und früher Namenlose zu Fuß im Umk
+rot (gut)  geruechte_bleiben_im_stand → LE16b (nach einer Woche): rot LE16b – ROT: nach einer Woche · Dichte: 84 benannt; in 30 Spielminuten 34 neue Namenlose, davon 0 über dem Soll (Namenlose und früher Namenlose zu Fuß im Umkr
+rot (gut)  fristen_bleiben_im_stand → LE16b (nach einer Woche): rot LE16b – ROT: nach einer Woche · Dichte: 84 benannt; in 30 Spielminuten 34 neue Namenlose, davon 0 über dem Soll (Namenlose und früher Namenlose zu Fuß im Umkr
+rot (gut)  speicher_nur_restweg → LE16b (Speichern vor der Tat): rot LE16b – ROT: Speichern vor der Tat · Dichte: 84 benannt; in 30 Spielminuten 34 neue Namenlose, davon 0 über dem Soll (Namenlose und früher Namenlose zu Fuß im
+rot (gut)  naehe_aus_den_stufen → LE16b (Speichern vor der Tat): rot LE16b – ROT: Speichern vor der Tat · Dichte: 84 benannt; in 30 Spielminuten 34 neue Namenlose, davon 0 über dem Soll (Namenlose und früher Namenlose zu Fuß im
+rot (gut)  gewicht_null_vermerkt → LE16b (eigene Stände): rot LE16b – ROT: eigene Stände · Dichte: 84 benannt; in 30 Spielminuten 34 neue Namenlose, davon 0 über dem Soll (Namenlose und früher Namenlose zu Fuß im Umkreis
+rot (gut)  geruecht_mit_falscher_stunde → LE16b (eigene Stände): rot LE16b – ROT: eigene Stände · Dichte: 84 benannt; in 30 Spielminuten 34 neue Namenlose, davon 0 über dem Soll (Namenlose und früher Namenlose zu Fuß im Umkreis
+rot (gut)  speicher_reaktion_ohne_grenze → LE16b (veränderte Stände): rot LE16b – ROT: veränderte Stände · Dichte: 84 benannt; in 30 Spielminuten 34 neue Namenlose, davon 0 über dem Soll (Namenlose und früher Namenlose zu Fuß im Umk
+rot (gut)  speicher_meldeort_egal → LE16b (veränderte Stände): rot LE16b – ROT: veränderte Stände · Dichte: 84 benannt; in 30 Spielminuten 34 neue Namenlose, davon 0 über dem Soll (Namenlose und früher Namenlose zu Fuß im Umk
+rot (gut)  speicher_geruecht_lasch → LE16b (veränderte Stände): rot LE16b – ROT: veränderte Stände · Dichte: 84 benannt; in 30 Spielminuten 34 neue Namenlose, davon 0 über dem Soll (Namenlose und früher Namenlose zu Fuß im Umk
+rot (gut)  speicher_geruecht_zukunft → LE16b (veränderte Stände): rot LE16b – ROT: veränderte Stände · Dichte: 84 benannt; in 30 Spielminuten 34 neue Namenlose, davon 0 über dem Soll (Namenlose und früher Namenlose zu Fuß im Umk
+rot (gut)  speicher_wegstelle_ungeprueft → LE16b (veränderte Stände): rot LE16b – ROT: veränderte Stände · Dichte: 84 benannt; in 30 Spielminuten 34 neue Namenlose, davon 0 über dem Soll (Namenlose und früher Namenlose zu Fuß im Umk
+rot (gut)  reaktion_nicht_gekuerzt → LE16b (veränderte Stände): rot LE16b – ROT: veränderte Stände · Dichte: 84 benannt; in 30 Spielminuten 34 neue Namenlose, davon 0 über dem Soll (Namenlose und früher Namenlose zu Fuß im Umk
+rot (gut)  gaffer_nicht_geweckt → LE16b (Reaktionen enden): rot LE16b – ROT: Reaktionen enden · Dichte: 84 benannt; in 30 Spielminuten 34 neue Namenlose, davon 0 über dem Soll (Namenlose und früher Namenlose zu Fuß im Umkr
+rot (gut)  reaktion_ohne_hoechstdauer → LE16b (Reaktionen enden): rot LE16b – ROT: Reaktionen enden · Dichte: 84 benannt; in 30 Spielminuten 34 neue Namenlose, davon 0 über dem Soll (Namenlose und früher Namenlose zu Fuß im Umkr
+rot (gut)  sprung_laesst_reaktionen → LE16b (Zeitsprung beendet Reaktionen): rot LE16b – ROT: Zeitsprung beendet Reaktionen · Dichte: 84 benannt; in 30 Spielminuten 34 neue Namenlose, davon 0 über dem Soll (Namenlose und früher Namenlose z
+rot (gut)  gehoben_im_echten_schritt → LE16b (weit weg in Spielzeit): rot LE16b – ROT: weit weg in Spielzeit · Dichte: 84 benannt; in 30 Spielminuten 34 neue Namenlose, davon 0 über dem Soll (Namenlose und früher Namenlose zu Fuß im
+Gegenproben Leute-Kern: 39 von 39 richtig
+grün (gut) vorprobe_enge_plaetze: richtiger Kern, ein Gastplatz je Kneipe – 0 Proben über der Platzzahl
+grün (gut) vorprobe_allein LE7: richtiger Kern, nur dieser Teil – Mittel 0.096 ms, p99 0.70 ms, Spitze 7.7 ms; Wegsuchen 1499, im Mittel 0.10 ms
+rot (gut)  plan_jede_runde → LE7: rot LE7 – Mittel 13.825 ms, p99 33.83 ms, Spitze 53.0 ms; Wegsuchen 1499, im Mittel 0.13 ms
+Gegenproben Leute-Kern: 3 von 3 richtig
+Gegenproben Leute-Kern gesamt: 124 von 124 richtig

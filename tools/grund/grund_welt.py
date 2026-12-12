@@ -793,7 +793,7 @@ D['waren'] = json.load(open('daten/waren.json'))
 LEBEN = os.environ.get('LEBEN') == '1'
 if LEBEN:
     import math as _m
-    D['leben'] = json.load(open('art/karte3/leben/bevoelkerung.json')); D['tagesablauf'] = json.load(open('daten/tagesablauf.json')); D['belegung'] = json.load(open('daten/belegung.json'))
+    D['leben'] = json.load(open('art/karte3/leben/bevoelkerung.json')); D['tagesablauf'] = json.load(open('daten/tagesablauf.json')); D['belegung'] = json.load(open('daten/belegung.json')); D['reaktionen'] = json.load(open('daten/reaktionen.json'))
     _LO = {_o['id']: _o for _o in D['leben']['orte']}; _NB = {}
     for _e in _G['kanten']: _NB.setdefault(_e[0], []).append((_e[1], _e[3], _e[2])); _NB.setdefault(_e[1], []).append((_e[0], _e[3], _e[2]))
     def _davor(_id, _weit=9.0):                                              # Punkt auf dem Gehweg rund 9 m neben dem Ort, Blick zum Ort (Regel 16: Sprungpunkt zu jedem neuen Stück)
@@ -814,6 +814,10 @@ if LEBEN:
             ('Haltestelle am Morgen', 'O:halt:15', 7, '7 Uhr an einer Haltestelle: Schüler kommen aus den Häusern ringsum und warten hier. Weil noch keine Bahn fährt, verschwinden sie, sobald du wegsiehst; siehst du lange hin, gehen sie nach einer halben Spielstunde zu Fuß zum Bahnhof.')):
         _q = dict(x=_LO[_id]['x'], z=_LO[_id]['y'], blick=0.0) if _id == 'O:platz:markt' else _davor(_id)
         D['orte'].append(dict(n='Test: Leute – ' + _n, k='Leute', fest=1, neu=1, lichtUhr=_uhr, soll=_soll, fehlt=_LF, **_q))
+    # Runde 4 (12.12.): Zeugen, Chronik, Gerüchte – ein eigener Sprungpunkt, 4 m neben dem Markt-Punkt (zwei Punkte an derselben Stelle könnte der Uhr-Sprung nicht unterscheiden)
+    D['orte'].append(dict(n='Test: Leute – Zeugen am Markt (Test-Tat)', k='Leute', fest=1, neu=1, lichtUhr=17, x=_LO['O:platz:markt']['x'] + 4, z=_LO['O:platz:markt']['y'], blick=0.0,
+        soll='17 Uhr am Markt, viele stehen auf dem Platz. Entwickler-Hilfen (H), Gruppe „Leute“: „Test-Tat hier (hart)“ drücken. Wer die Stelle sieht oder in Hörweite ist, wird Zeuge und bekommt eine Marke über dem Kopf: weiß = geht weiter, gelb = bleibt stehen und gafft, rot = läuft weg, hellblau = geht zur nächsten Telefonzelle oder zur Wache. Kleine Marke = nur gehört. Graue Namenlose, die Zeugen werden, werden farbig (sie sind dann Benannte mit Haus und Tagesplan). Unter den Knöpfen stehen die letzte Tat, die Chronik und die Gerüchte je Gebiet.',
+        fehlt=_LF + ' Zu Runde 4: Es gibt noch keine echten Taten, nur die Test-Tat. Wer melden geht, kommt an der Telefonzelle an, aber es folgt noch nichts (Polizei kommt in Runde 6). Wer hinter einer Hausecke steht, hört nur. Alle Anteile der Reaktionen sind Platzhalter.'))
     print('Leute: %d Benannte, %d Orte, Sprungpunkte %s' % (len(D['leben']['personen']), len(D['leben']['orte']), json.dumps([[o['n'][14:], o['x'], o['z']] for o in D['orte'] if o.get('k') == 'Leute'], ensure_ascii=False)))
 html = open('tools/grund/grund_motor.html').read().replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 _einmal = lambda alt, neu, was: (html.count(alt) == 1 or sys.exit(was + ': Stelle im Motor nicht genau einmal gefunden: ' + alt[:70])) and html.replace(alt, neu)

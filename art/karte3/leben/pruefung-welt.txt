@@ -1,4 +1,4 @@
-Prüfung LW an dist/der-block-leben.html (12.12.2026, 05:12, sha1 9d990f59f179): node test/leben-welt.cjs
+Prüfung LW an dist/der-block-leben.html (12.12.2026, 08:47, sha1 02aaa8674f3e), Runde 4 nach den Nachträgen: node test/leben-welt.cjs
 grün LW1 Leute in der Spieldatei: 3 485 Benannte, jeder an genau einer Stelle, System „leute“ angemeldet
       {"benannte":3485,"summe":3485,"system":true,"fehler":0,"stunde":8} []
 grün LW2 Markt um 11 Uhr: gleich nach dem Sprung Namenlose da, gezeichnet, sie gehen (in 6 s höchstens 8,5 m)
@@ -12,22 +12,27 @@ grün LW5 Benannte beginnen ihren Weg am Türpunkt ihres Orts (im Freien: an ihr
 grün LW6 Entwickler-Hilfen „Leute“: Zähler, Person verfolgen, Tagesplan, hinspringen, mitgehen, ferne Punkte
       {"gruppe":"Leute (neu, 12.12.)","offen":true,"zaehler":"Benannte 3485: drinnen 3001, draußen 279, zu Fuß 203, in Fah","wer":"Person 3343, 25 J., arm, ohne Arbeit, dealer, mutigwohnt: Haus T2813_1jetzt: zuh","folgt":3342,"plan":6,"planAnfang":"00:00–01:02 stehen (Telefonzelle 149)01:","abstand":3,"geht":true,"abstandNach":13,"stufe":"nah","fern":true,"aus":true,"drin":40,"imHaus":0,"weitVonTuer":0,"nichtHin":0}
 grün LW7 Sprungpunkte „Test: Leute – …“: mindestens 5, Uhr gestellt, frei begehbar, mit Soll und Fehlt; am Tag Leute im Bild, nachts fast keine
-      [{"n":"Markt am Vormittag","uhr":11,"stunde":11,"gezeichnet":90,"namenlose":86,"frei":true,"soll":true,"fehlt":true},{"n":"Berufsverkehr am Bahnhof","uhr":7,"stunde":7,"gezeichnet":89,"namenlose":86,"frei":true,"soll":true,"fehlt":true},{"n":"Feierabend in der Platte","uhr":17,"stunde":17,"gezeichnet":106,"namenlose":27,"frei":true,"soll":true,"fehlt":true},{"n":"Meile bei Nacht","uhr":23,"stunde":23,"gezeichnet":41,"namenlose":30,"frei":true,"soll":true,"fehlt":true},{"n":"Nachts ist die Stadt leer","uhr":3,"stunde":3,"gezeichnet":6,"namenlose":1,"frei":true,"soll":true,"fehlt":true},{"n":"Haltestelle am Morgen","uhr":7,"stunde":7,"gezeichnet":53,"namenlose":48,"frei":true,"soll":true,"fehlt":true}]
+      [{"n":"Markt am Vormittag","uhr":11,"stunde":11,"gezeichnet":90,"namenlose":86,"frei":true,"soll":true,"fehlt":true},{"n":"Berufsverkehr am Bahnhof","uhr":7,"stunde":7,"gezeichnet":89,"namenlose":86,"frei":true,"soll":true,"fehlt":true},{"n":"Feierabend in der Platte","uhr":17,"stunde":17,"gezeichnet":106,"namenlose":27,"frei":true,"soll":true,"fehlt":true},{"n":"Meile bei Nacht","uhr":23,"stunde":23,"gezeichnet":41,"namenlose":30,"frei":true,"soll":true,"fehlt":true},{"n":"Nachts ist die Stadt leer","uhr":3,"stunde":3,"gezeichnet":6,"namenlose":1,"frei":true,"soll":true,"fehlt":true},{"n":"Haltestelle am Morgen","uhr":7,"stunde":7,"gezeichnet":53,"namenlose":48,"frei":true,"soll":true,"fehlt":true},{"n":"Zeugen am Markt (Test-Tat)","uhr":17,"stunde":17,"gezeichnet":266,"namenlose":100,"frei":true,"soll":true,"fehlt":true}]
 grün LW8 Speichern und Laden: gleiche Leute an gleicher Stelle (Prüfsumme nach 3 Spielminuten gleich); Stand ohne Leute abgelehnt
-      {"l":{"ok":true},"s1":"eec7963c","s2":"eec7963c","kb":140,"namenlose":[86,86],"fuss":[35,35],"ohne":{"ok":false,"grund":"fehlt:leute"},"knopf":[{"ok":true},{"ok":true}]}
+      {"l":{"ok":true},"s1":"0f9a0d11","s2":"0f9a0d11","kb":142,"namenlose":[85,85],"fuss":[40,40],"ohne":{"ok":false,"grund":"fehlt:leute"},"knopf":[{"ok":true},{"ok":true}]}
 grün LW9 Zeitsprung 6 Stunden: jeder steht nach Plan (niemand mitten auf dem Weg), die Straße wird neu belegt, kein Fehler
-      {"ok":true,"summe":3485,"fuss":0,"alt":0,"danach":97,"fehler":0,"stunde":17}
+      {"ok":true,"summe":3485,"fuss":0,"alt":0,"danach":100,"fehler":0,"stunde":17}
 grün LW10 Rechenzeit je Runde, 7 bis 8 Uhr am Markt: Mittel unter 1 ms, p99 unter 4 ms
-      {"mittel":0.058,"p99":0.6,"spitze":8.2,"stunde":7,"stand":{"nah":4,"mittel":151,"fern":115}}
+      {"mittel":0.015,"p99":0.1,"spitze":4.1,"stunde":7,"stand":{"nah":2,"mittel":6,"fern":19}}
 grün LW11 Figuren im Bild (mindestens 3 Namenlose sichtbar, näher als 100 m): Bild mit Leuten ist anders als ohne, und zweimal gleich
-      {"n":3,"runden":120,"anders":true,"gleich":true,"laenge":[1628118,1628130]}
+      {"n":3,"runden":120,"anders":true,"gleich":true,"laenge":[1628230,1628130]}
 grün LW14 Feierabend in der Platte, 90 Sekunden: im Umkreis von 110 m geht niemand schneller als 1,4 m/s, keiner bleibt in der Stufe „fern“
-      {"proben":1760,"zuSchnell":0,"fernNah":0,"schnellste":1.4,"neuInDerNaehe":16,"stunde":17}
+      {"proben":1209,"zuSchnell":0,"fernNah":0,"schnellste":1.52,"neuInDerNaehe":14,"stunde":17}
 grün LW15 Berufsverkehr am Bahnhof an einem Werktag, 75 Sekunden: auch bei vollem Kontingent geht im Umkreis von 300 m niemand schneller als 1,4 m/s, und jeder dort wird gezeichnet (auch wer „fern“ bleiben muss)
-      {"proben":8365,"zuSchnell":0,"schnellste":1.52,"fernNah":248,"nichtGezeichnet":0,"mittelVollInSekunden":6,"meisteIn300m":140,"stufen":{"nah":67,"mittel":299,"fern":215},"stunde":7,"wochentag":0}
+      {"proben":8372,"zuSchnell":0,"schnellste":1.52,"fernNah":250,"nichtGezeichnet":0,"mittelVollInSekunden":7,"meisteIn300m":139,"stufen":{"nah":67,"mittel":300,"fern":213},"stunde":7,"wochentag":0}
+grün LW16 Test-Tat (hart) am Markt um 17 Uhr: Zeugen nur mit freier Sicht oder in Hörweite (keiner sieht durch ein Haus – auch nicht bei 120 m Sichtweite –, keiner im Haus), Namenlose werden benannt, Marken, Chronik, Gerücht im Gebiet; nach 10 Sekunden sind die meisten Fliehenden mindestens 8 m weiter weg (höchstens jeder Fünfte ist näher an der Tat) und die Gaffer stehen
+      {"ok":true,"knopf":true,"ereignis":true,"sicht2":{"gesehen":43,"gehoert":81,"durchWand":0,"hinterWand":34,"gehoertFrei":0,"knapp":0},"stunde":17,"staerke":4,"sicht":40,"hoer":120,"gesehen":18,"gehoert":63,"fern":14,"durchWand":0,"hinterWand":0,"gehoertFrei":0,"imHaus":0,"ohnePerson":0,"weit":0,"warNamenlos":63,"benannteMehr":0,"art":{"weiter":15,"gaffen":24,"fliehen":25,"melden":17},"chronik":{"gebiet":"Altstadt","gesehen":18,"gehoert":63},"gebiet":"Altstadt","geruecht":4,"marken":81,"text":"Letzte Test-Tat (hart, Stärke 4) Tag 7, 17:02 in Altstadt: 18 haben sie gesehen, 63 nur gehört, 14 weit weg (nur gezählt).Reagieren gerade: gaffen 24, fliehen 25, melden gehen 17; die übrigen 15 gehen","textOk":true,"zaehlerOk":true,"flN":25,"flWeg":20,"flNaeher":3,"gaN":21,"gaStill":21,"spaeterImHaus":0,"daneben":0,"maxDaneben":0,"tatMs":6.4,"fehler":0,"fehlerText":""}
+grün LW17 Test-Tat (klein) in der Platte: Stärke 1, Sicht 30 m, Hörweite 50 m; mit Zeugen ein Eintrag in der Chronik und Gerücht plus 1, ohne Zeugen nichts; „Zeugen-Marken an/aus“ wirkt
+      {"ereignis":true,"staerke":1,"sicht":30,"hoer":50,"zeugen":7,"fern":0,"weit":0,"geruechtMehr":1,"chronikMehr":1,"marken":7,"markenAus":0,"markenWieder":7,"niemand":false,"klein":true,"gebiet":"Platte Ost","fehler":0}
+grün LW18 Speichern und Laden mit Zeugen: gleiche Prüfsumme nach dem Laden, benannte Namenlose, Reaktionen, Chronik und Gerüchte wie beim Speichern; ein Stand der alten Fassung wird abgelehnt; „Person verfolgen“ endet, wenn es die Person im geladenen Stand nicht gibt
+      {"l":{"ok":true},"gleich":true,"benannte":[3634,3647,3634],"frueherNamenlos":149,"reagieren":[53,53],"geruechtGleich":true,"chronik":[4,4],"kb":194,"alteFassung":{"ok":false,"grund":"kaputt:leute"},"wieder":true,"folgtVor":"n1667","folgt":null,"folgtFehler":"","fehler":0}
 grün LW12 Kontingent: höchstens 150 nah und 300 mittel, Namenlose höchstens wie in der Tabelle, kein Fehler der Welt
-      {"stufenAlle":{"nah":67,"mittel":300,"fern":214},"grenzen":[null,null],"namenlose":80,"hoechstens":110,"fehler":0}
+      {"stufenAlle":{"nah":79,"mittel":166,"fern":344},"grenzen":[null,null],"namenlose":40,"hoechstens":110,"fehler":0}
 grün LW13 Seite ohne Fehler (Browser)
       []
-LW grün: 15 von 15 Teilen (der-block-leben.html)
-rc=0
+LW grün: 18 von 18 Teilen (der-block-leben.html)

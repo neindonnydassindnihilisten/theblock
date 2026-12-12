@@ -1,0 +1,28 @@
+{
+ "hinweis": "Reaktionen der Zeugen (Stufe 2, Runde 4). ALLES PLATZHALTER von Claude, zum Abnehmen durch Dudel. Je Temperament vier Anteile (Summe 1): weiter = geht weiter, gaffen = bleibt stehen und sieht hin, melden = geht zur nächsten Telefonzelle oder zur Wache, fliehen = läuft weg. Getrennt für kleine und harte Taten (hart ab hart_ab_staerke) und dafür, ob jemand die Tat gesehen oder nur gehört hat. Zeiten in Spielminuten. geruecht: je_staerke = so viel hebt eine Tat mit Zeugen die Zahl im Gebiet der Tat (mal Stärke); je_zeuge = so viel trägt jeder einzelne Zeuge weiter (mal Stärke), an den nächsten 'orte' Orten, an denen er ankommt, höchstens bis_std Spielstunden lang; woche_std = nach so vielen Spielstunden ist ein Beitrag bei 0; je_person_max = so viele offene Gerüchte trägt ein Zeuge höchstens (1 bis 8). reaktion_max_std = keine Reaktion dauert länger (Spielstunden). Fliehen im Gehen: wer in den nächsten fliehen_blick_m Metern seines Wegs der Tat um mehr als fliehen_schwelle_m Meter näher käme und auf dem Rückweg weniger, dreht um. Fliehen im Stehen: nach Hause, wenn die Richtung nach Hause von der Tat wegführt (Kosinus über fliehen_heim_cos; 1 = genau weg, 0 = quer). test_tat: Werte der beiden Knöpfe „Test-Tat hier“ (Sicht und Hörweite in Metern, Dauer in Spielsekunden).",
+ "hart_ab_staerke": 3,
+ "gaffen_min": [10, 30],
+ "fliehen_tempo": 2.2,
+ "fliehen_bleib_min": 30,
+ "melden_min": 3,
+ "reaktion_max_std": 6,
+ "fliehen_blick_m": 60,
+ "fliehen_schwelle_m": 1,
+ "fliehen_heim_cos": 0.3,
+ "test_tat": {"klein": {"staerke": 1, "sicht": 30, "hoer": 50, "dauer": 1800}, "hart": {"staerke": 4, "sicht": 40, "hoer": 120, "dauer": 3600}},
+ "geruecht": {"je_staerke": 1, "je_zeuge": 0.5, "orte": 2, "bis_std": 24, "woche_std": 168, "je_person_max": 8},
+ "reaktion": {
+  "gesehen": {
+   "mutig":      {"klein": {"weiter": 0.50, "gaffen": 0.20, "melden": 0.30, "fliehen": 0.00}, "hart": {"weiter": 0.15, "gaffen": 0.15, "melden": 0.55, "fliehen": 0.15}},
+   "aengstlich": {"klein": {"weiter": 0.50, "gaffen": 0.10, "melden": 0.15, "fliehen": 0.25}, "hart": {"weiter": 0.05, "gaffen": 0.00, "melden": 0.25, "fliehen": 0.70}},
+   "neugierig":  {"klein": {"weiter": 0.20, "gaffen": 0.65, "melden": 0.10, "fliehen": 0.05}, "hart": {"weiter": 0.05, "gaffen": 0.50, "melden": 0.20, "fliehen": 0.25}},
+   "aggressiv":  {"klein": {"weiter": 0.60, "gaffen": 0.30, "melden": 0.05, "fliehen": 0.05}, "hart": {"weiter": 0.30, "gaffen": 0.40, "melden": 0.10, "fliehen": 0.20}}
+  },
+  "gehoert": {
+   "mutig":      {"klein": {"weiter": 0.85, "gaffen": 0.15, "melden": 0.00, "fliehen": 0.00}, "hart": {"weiter": 0.45, "gaffen": 0.30, "melden": 0.20, "fliehen": 0.05}},
+   "aengstlich": {"klein": {"weiter": 0.85, "gaffen": 0.05, "melden": 0.00, "fliehen": 0.10}, "hart": {"weiter": 0.25, "gaffen": 0.00, "melden": 0.15, "fliehen": 0.60}},
+   "neugierig":  {"klein": {"weiter": 0.55, "gaffen": 0.45, "melden": 0.00, "fliehen": 0.00}, "hart": {"weiter": 0.20, "gaffen": 0.55, "melden": 0.10, "fliehen": 0.15}},
+   "aggressiv":  {"klein": {"weiter": 0.80, "gaffen": 0.20, "melden": 0.00, "fliehen": 0.00}, "hart": {"weiter": 0.50, "gaffen": 0.35, "melden": 0.05, "fliehen": 0.10}}
+  }
+ }
+}

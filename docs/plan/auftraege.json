@@ -45401,20 +45401,20 @@
      "nr": 3,
      "text": "Runde 2: Tagesablauf auf den drei Stufen (Rechenkern, Zeitsprung, Speichern).",
      "status": "erfüllt",
-     "beleg": "Kern tools/leben/leben.js; LE1–LE10 grün (jetzt 11 von 11 mit LE11), Gegenproben 56 von 56",
+     "beleg": "Kern tools/leben/leben.js; LE1–LE11 grün (jetzt 17 von 17 mit LE12–LE16b), Gegenproben 124 von 124",
      "pruefung": [
       {
        "art": "datei",
        "datei": "art/karte3/leben/pruefung-kern.txt",
        "enthaelt": [
-        "Leute-Kern: 11 von 11 grün"
+        "Leute-Kern: 17 von 17 grün"
        ]
       },
       {
        "art": "datei",
        "datei": "art/karte3/leben/gegenproben-kern.txt",
        "enthaelt": [
-        "56 von 56 richtig"
+        "Gegenproben Leute-Kern gesamt: 124 von 124 richtig"
        ]
       }
      ]
@@ -45423,20 +45423,20 @@
      "nr": 4,
      "text": "Runde 3: Leute in der Spieldatei, Namenlose um den Spieler, Entwickler-Hilfen, Sprungpunkte.",
      "status": "erfüllt",
-     "beleg": "dist/der-block-leben.html, sechs Sprungpunkte „Test: Leute – …“, Gruppe „Leute“ im Entwickler-Menü; LW 15 von 15, Gegenproben 13 von 13 rot am richtigen Teil; Abweichungen vom Bauzettel stehen dort als Nachträge und sind von Dudel noch abzunehmen",
+     "beleg": "dist/der-block-leben.html, sechs Sprungpunkte „Test: Leute – …“, Gruppe „Leute“ im Entwickler-Menü; LW 15 von 15 (jetzt 18 von 18 mit Runde 4), Gegenproben 26 von 26 rot am richtigen Teil; Abweichungen vom Bauzettel stehen dort als Nachträge und sind von Dudel noch abzunehmen",
      "pruefung": [
       {
        "art": "datei",
        "datei": "art/karte3/leben/pruefung-welt.txt",
        "enthaelt": [
-        "LW grün: 15 von 15"
+        "LW grün: 18 von 18"
        ]
       },
       {
        "art": "datei",
        "datei": "art/karte3/leben/gegenproben-welt.txt",
        "enthaelt": [
-        "13 von 13 rot am richtigen Teil"
+        "Gegenproben LW gesamt: 26 von 26 rot am richtigen Teil"
        ]
       }
      ]
@@ -45444,26 +45444,65 @@
     {
      "nr": 5,
      "text": "Runde 4: Zeugen, Chronik, Gerüchte als Zahl je Gebiet.",
-     "status": "offen",
-     "fehlt": "Runde steht aus; sie folgt nach Runde 3 (Prüfungen zuerst)."
+     "status": "erfüllt",
+     "beleg": "Zeugen, Reaktionen, Chronik, Gerücht je Gebiet, Benennen; Tabelle daten/reaktionen.json; LE12–LE16b grün (Ausgangswert 0 von 5), LW16–LW18 grün (Ausgangswert rot); 16 Befunde des zweiten Prüfers behoben oder als Grenze im Bauzettel; Festlegungen 1–9 und Nachträge 10–19 sind von Dudel noch abzunehmen; Fassung 2026-12-12-0847_stufe2-zeugen.html",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "art/karte3/leben/pruefung-kern.txt",
+       "enthaelt": [
+        "grün LE12",
+        "grün LE13",
+        "grün LE14",
+        "grün LE15",
+        "grün LE16 ",
+        "grün LE16b"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/leben/pruefung-welt.txt",
+       "enthaelt": [
+        "grün LW16",
+        "grün LW17",
+        "grün LW18"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "daten/reaktionen.json",
+       "enthaelt": [
+        "test_tat",
+        "reaktion_max_std"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-stufe2-leute.md",
+       "enthaelt": [
+        "Stand nach Runde 4",
+        "Nachträge nach der zweiten Prüfung"
+       ]
+      }
+     ]
     },
     {
      "nr": 6,
      "text": "Runde 5: Kriminalität ohne den Spieler; Zeuge geht melden.",
      "status": "offen",
-     "fehlt": "Runde steht aus; sie folgt nach Runde 3 (Prüfungen zuerst)."
+     "fehlt": "Runde steht aus; sie folgt nach Runde 4 (erst Festlegungen im Bauzettel, dann Prüfungen)."
     },
     {
      "nr": 7,
      "text": "Runde 6: Notdienste fahren zum Vorfall.",
      "status": "offen",
-     "fehlt": "Runde steht aus; sie folgt nach Runde 3 (Prüfungen zuerst)."
+     "fehlt": "Runde steht aus; sie folgt nach Runde 4 (erst Festlegungen im Bauzettel, dann Prüfungen)."
     },
     {
      "nr": 8,
      "text": "Je Runde: Prüfung vor dem Bau mit Ausgangswert, Gegenproben, Fassung mit Notiz in 0-spielversionen.",
      "status": "teilweise",
-     "fehlt": "Runden 1 bis 3 geliefert (Prüfungen vor dem Bau mit Ausgangswert, Gegenproben, Fassung 2026-12-12-0537_stufe2-leute.html mit Notiz). Runden 4 bis 6 stehen aus. Nicht regelgerecht: Startbefehl erst nach dem ersten Code der Runden 1 und 2; LE11 und LW nach dem ersten Bau geschärft; zweiter Prüfer nach dem Bau, vor der Lieferung."
+     "fehlt": "Runden 1 bis 4 geliefert (Prüfungen vor dem Bau mit Ausgangswert, Gegenproben, Fassungen 2026-12-12-0537_stufe2-leute.html und 2026-12-12-0847_stufe2-zeugen.html mit Notiz). Runden 5 und 6 stehen aus. Nicht regelgerecht: Startbefehl erst nach dem ersten Code der Runden 1 und 2; LE11 und LW nach dem ersten Bau geschärft; zweiter Prüfer in Runde 3 und 4 nach dem Bau, vor der Lieferung."
     }
    ],
    "gelesen": {

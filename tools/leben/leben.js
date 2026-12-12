@@ -7,6 +7,10 @@
 // (1,4 m je echter Sekunde) – sonst sähe man sie rasen. Wer in der Nähe des Spielers geht, kommt deshalb später an; der Plan fängt das ab.
 // Nachtrag 12.12. (zweite Prüfung, 19 Befunde): „in der Nähe“ heißt Stufe nah oder mittel ODER näher als 450 m – bei vollem Kontingent bleibt mancher „fern“ und geht trotzdem
 // in echtem Schritt. Wer in der Nähe geht, geht seinen Weg zu Ende (kehrt nicht mitten auf der Straße um) und bleibt am Ziel eine Mindestzeit (mindest_aufenthalt_min).
+// Runde 4 (12.12., Festlegungen im Bauzettel): Leute hören die Taten des Fundaments. Einzelne Zeugen reagieren nach Temperament (daten/reaktionen.json), tragen das Gerücht weiter,
+// und ein Namenloser, der Zeuge oder Opfer wird, wird ein Benannter mit derselben Kennung. Der Fundament-Kern bleibt dafür unverändert.
+// Nachträge nach der zweiten Prüfung (12.12., Bauzettel Runde 4, Nachträge 10 bis 17): „in der Nähe“ heißt jetzt nur noch: näher als 450 m an einem Spieler (wen eine Tat weit weg auf Stufe mittel hebt,
+// der reist weiter in Spielzeit); früher Namenlose zählen bei der Dichte mit; wer geht, steht mit dem ganzen Weg im Stand; alle Zahlen der Reaktionen stehen in daten/reaktionen.json.
 // Alle Zahlen des Tagesablaufs stehen in daten/tagesablauf.json (Platzhalter), nicht hier.
 (function (wurzel) {
   'use strict';
@@ -66,17 +70,18 @@
     const wegLaenge = (w, ab = 0) => { let l = 0; for (let i = ab; i < w.length - 1; i++) l += wurzel2(NP[w[i + 1]][0] - NP[w[i]][0], NP[w[i + 1]][1] - NP[w[i]][1]); return l; };
     // ---------- Personen ----------
     const nrVon = (id) => (id === undefined || id === null) ? -1 : (ortNr.has(id) ? ortNr.get(id) : -1);
-    const P = B.personen.map((d, i) => {
-      const heim = ortNr.get(d.h), p = { nr: i, id: d.id, d, heim, ort: heim, tun: 'zuhause', x: O[heim].x, z: O[heim].y, modus: null, weg: null, wi: 0, ws: 0, von: -1, ziel: -1, dann: -1, an: 0, r: 0, w: -1, tag: null, plan: null, ersatz: -1, ersatzBlock: -1, seit: 0, tor: -1, torAnfang: -1, bleib: 0 };
+    function person(d, i) {                                                                         // rechnet nur; ändert nichts an der Welt (auch die Prüfung eines Spielstands ruft das)
+      const heim = ortNr.get(d.h), p = { nr: i, id: d.id, d, heim, ort: heim, tun: 'zuhause', x: O[heim].x, z: O[heim].y, modus: null, weg: null, wi: 0, ws: 0, von: -1, ziel: -1, dann: -1, an: 0, r: 0, w: -1, tag: null, plan: null, ersatz: -1, ersatzBlock: -1, seit: 0, tor: -1, torAnfang: -1, bleib: 0, reak: null, zg: [] };
       p.ref = { h: heim, ek: nrVon(d.ek), ki: nrVon(d.ki), kn: nrVon(d.kn), gr: nrVon(d.gr), rv: nrVon(d.rv), ar: -1 };
       if (d.l === 'arbeit' && d.ar) { if (d.ar === 'aus:auto') p.ref.ar = AUS; else if (d.ar === 'aus:bahn') { p.ref.ar = AUS; p.tor = bahnhof; } else p.ref.ar = nrVon(d.ar); }
       else if (d.l === 'schule' && d.d) { p.ref.ar = AUS; p.tor = bahnhof;                           // Schulen stehen nicht in der Karte: unter 18 zur nächsten Haltestelle, sonst zum Bahnhof (Platzhalter)
         if (d.a < 18 && halte.length) { let best = Infinity; for (const h of halte) { const e = wurzel2(h.x - O[heim].x, h.y - O[heim].y); if (e < best) { best = e; p.tor = h.nr; } } } }
       p.torAnfang = p.tor; return p;
-    });
-    const L = { personen: P, orte: O, AUS, messung, beobachte: null, wegZwischen, ortNr: (id) => nrVon(id), personal: (k) => belPers[k], belegung: (k) => bel[k] };
+    }
+    const P = B.personen.map(person), BASIS = P.length, nrVonId = new Map(P.map(p => [p.id, p.nr]));   // hinter BASIS stehen die benannten Namenlosen (Runde 4)
+    const L = { personen: P, basis: BASIS, orte: O, AUS, messung, beobachte: null, wegZwischen, ortNr: (id) => nrVon(id), personal: (k) => belPers[k], belegung: (k) => bel[k] };
     const sag = (art, p, d) => { if (L.beobachte) L.beobachte(art, p, d || {}); };
-    const NAH_M = W.stufen.grenzen.mittelRaus, nahe = (id) => { const st = W.stufen.ist(id); return st === 'nah' || st === 'mittel' || W.stufen.abstand(id) <= NAH_M; };   // in der Nähe eines Spielers: echter Schritt, Weg zu Ende, Mindestaufenthalt
+    const NAH_M = W.stufen.grenzen.mittelRaus, nahe = (p) => naechster(p.x, p.z) <= NAH_M;   // in der Nähe eines Spielers: echter Schritt, Weg zu Ende, Mindestaufenthalt. Selbst gerechnet (nicht der Abstand der Stufen: der fehlt in der ersten Runde nach dem Laden)
     const naechster = (x, z) => { let m = Infinity; for (const s of W.stufen.spielerL.values()) { const a = (x - s.x) * (x - s.x) + (z - s.z) * (z - s.z); if (a < m) m = a; } return Math.sqrt(m); };   // Abstand zum nächsten Spieler
     const sichtbar = o.sichtbar || ((x, z) => W.stufen.imBild(x, z));                               // die Spieldatei gibt eine genauere Probe mit (im Bild und nicht hinter einem Haus)
     // ---------- Tagesplan: aus Person, Tag und Tabelle errechnet ----------
@@ -132,16 +137,17 @@
     function durchsTor(p) { verlasse(p); p.ort = -1; betritt(p, AUS); p.tun = 'auswaerts'; }
     function ersatzOrt(p, k) { let best = -1, e = Infinity; for (const q of O) if (q.art === O[k].art && q.nr !== k && bel[q.nr] - belPers[q.nr] < q.pl) { const a = luft(k, q.nr); if (a < e) { e = a; best = q.nr; } } return best < 0 ? p.heim : best; }
     function komm(p, k) {                                                                           // Ankunft zu Fuß oder nach einer Fahrt
-      const dann = p.dann, nah = p.modus === 'fuss' && nahe(p.id); betritt(p, k); p.dann = -1; p.bleib = nah ? W.uhr.t + T.mindest_aufenthalt_min * 60 : 0; sag('ankunft', p, { ort: k });
+      const dann = p.dann, nah = p.modus === 'fuss' && nahe(p), rk = p.reak; betritt(p, k); p.dann = -1; p.bleib = nah ? W.uhr.t + T.mindest_aufenthalt_min * 60 : 0; sag('ankunft', p, { ort: k });
+      if (rk) angekommen(p, k, rk); if (k !== AUS && p.zg.length) trage(p, k, W.uhr.t);                // Runde 4: Reaktion endet am Ziel; das Gerücht kommt mit
       if (dann === AUS && k === p.tor) { if (O[k].aussen) { p.tun = 'wartet'; p.seit = W.uhr.t; stell(p, letzte + 1); return; } durchsTor(p); weck(p); return; }
       if (k !== AUS && O[k].gast && p.ref.ar !== k && bel[k] - belPers[k] > O[k].pl) { const c = blockBei(p, W.uhr.t), cb = c.tag * 100 + c.bi; p.bleib = 0; if ((p.ersatzBlock === cb ? p.ersatz : c.b.ort) === k) { p.ersatz = ersatzOrt(p, k); p.ersatzBlock = cb; } }   // kein Platz: nächster Ort derselben Art, sonst nach Hause – aber nur, wenn der Plan (oder der Ersatz) ihn jetzt noch hier haben will
       weck(p);
     }
     function weck(p) {
-      const t = W.uhr.t;
+      const t = W.uhr.t; if (p.reak && t >= p.reak.bis) p.reak = null;
       if (p.modus === 'fahrt') { if (t < p.an) { stell(p, Math.ceil(p.an / 60)); return; } komm(p, p.ziel); return; }
       const c = blockBei(p, t), soll = (p.ersatzBlock === c.tag * 100 + c.bi) ? p.ersatz : c.b.ort, ende = c.tag * 1440 + c.b.b;
-      if (p.modus === 'fuss') { const zielJetzt = p.dann === AUS ? AUS : p.ziel; if (zielJetzt !== soll && !nahe(p.id)) lenkUm(p, soll); stell(p, ende); return; }   // in der Nähe eines Spielers geht man seinen Weg zu Ende
+      if (p.modus === 'fuss') { const zielJetzt = p.dann === AUS ? AUS : p.ziel; if (zielJetzt !== soll && !nahe(p) && !p.reak) lenkUm(p, soll); stell(p, ende); return; }   // in der Nähe eines Spielers geht man seinen Weg zu Ende
       if (p.tun === 'wartet' && soll === AUS) {                                                     // an der Haltestelle: weg, sobald keiner hinsieht; nach langer Wartezeit weiter zum Bahnhof (bis Bahnen fahren)
         if (!sichtbar(p.x, p.z)) { durchsTor(p); stell(p, ende); return; }
         if (t - p.seit >= T.warten_am_halt_min * 60 && p.ort !== bahnhof) { gehLos(p, bahnhof, AUS); p.tor = bahnhof; stell(p, ende); return; }
@@ -154,6 +160,17 @@
       const zielOrt = soll === AUS ? (p.tor < 0 ? p.heim : p.tor) : soll; p.ziel = zielOrt; p.dann = (soll === AUS && p.tor >= 0) ? AUS : -1;
       if (!p.weg) return; const i = Math.min(p.wi, p.weg.length - 1), j = Math.min(i + 1, p.weg.length - 1), s0 = p.weg[j], kn = s0 >= nK ? vk[s0 - nK] : s0, rest = suche(kn, O[zielOrt].k) || [kn], sb = stehplatz(p, zielOrt); if (kn !== s0) rest.unshift(s0); if (sb !== rest[rest.length - 1]) rest.push(sb);
       p.weg = i === j ? rest : [p.weg[i]].concat(rest); p.wi = 0; sag('weg', p, { laenge: wegLaenge(p.weg) - p.ws, umgelenkt: true });
+    }
+    function kehrUm(p) {                                                                            // auf der Stelle umdrehen (Flucht): den gegangenen Weg zurück, dorthin, wo man herkam
+      const w = p.weg, i = Math.min(p.wi, w.length - 2), a = w[i], b = w[i + 1], l = wurzel2(NP[b][0] - NP[a][0], NP[b][1] - NP[a][1]), zur = w.slice(0, i + 1).reverse(), von = p.von, e = zur[zur.length - 1];
+      if (e !== O[von].k && !O[von].steh.includes(e)) { const kn = e >= nK ? vk[e - nK] : e, rest = suche(kn, O[von].k) || [kn]; for (const k of rest) if (k !== zur[zur.length - 1]) zur.push(k); const sb = stehplatz(p, von); if (sb !== zur[zur.length - 1]) zur.push(sb); }   // wer mitten auf dem Weg entstand: weiter bis zum Ort
+      p.weg = [b].concat(zur); p.wi = 0; p.ws = Math.max(0, l - p.ws); p.ziel = von; p.dann = -1; sag('weg', p, { laenge: wegLaenge(p.weg) - p.ws, umgelenkt: true });
+    }
+    function anflug(x, z, knoten, ex, ez, weit) {                                                   // um wie viele Meter kommt man der Stelle (ex, ez) näher, wenn man von (x, z) aus die nächsten „weit“ Meter über diese Wegpunkte geht?
+      const d0 = wurzel2(x - ex, z - ez); let m = d0, rest = weit, ax = x, az = z;
+      for (const k of knoten) { if (rest <= 0) break; let bx = NP[k][0], bz = NP[k][1]; const l = wurzel2(bx - ax, bz - az); if (l > rest) { bx = ax + (bx - ax) * rest / l; bz = az + (bz - az) * rest / l; }
+        const dx = bx - ax, dz = bz - az, l2 = dx * dx + dz * dz, t = l2 ? Math.max(0, Math.min(1, ((ex - ax) * dx + (ez - az) * dz) / l2)) : 0, d = wurzel2(ax + dx * t - ex, az + dz * t - ez); if (d < m) m = d; rest -= l; ax = bx; az = bz; }
+      return d0 - m;
     }
     function geh(p, m) {                                                                            // m Meter weiter auf dem Weg; true bei Ankunft
       const w = p.weg; let i = p.wi, s = p.ws + m;
@@ -190,7 +207,7 @@
         const dx = O[von].x - sx, dy = O[von].y - sy, d = wurzel2(dx, dy), dn = naechster(O[von].x, O[von].y);                      // d: zu dem Spieler, für den jemand entsteht; dn: zum nächsten aller Spieler
         if (!erst && (dn < BL.abstand_min_m || d > BL.abstand_max_m || (dn < BL.im_bild_ab_m && sichtbar(O[von].x, O[von].y)))) continue;   // aus einer Tür im Bild treten sie nur weit weg
         const weg = wegZwischen(von, ziel), lg = wegLaenge(weg); if (lg < BL.weg_min_m || lg > BL.weg_max_m) continue;
-        const n = { nr: ++nlNr, id: '', heim, ziel, x: NP[weg[0]][0], z: NP[weg[0]][1], r: W.runde, ws: 0, wi: 0, weg }; n.id = 'n' + n.nr;
+        const n = { nr: ++nlNr, id: '', heim, von, ziel, x: NP[weg[0]][0], z: NP[weg[0]][1], r: W.runde, ws: 0, wi: 0, weg }; n.id = 'n' + n.nr;
         if (erst) { geh(n, ort * lg * 0.9); if (naechster(n.x, n.z) < 12 || (!schnitt && sichtbar(n.x, n.z))) { nlNr--; continue; } const w = n.weg.slice(n.wi); n.weg = w; n.wi = 0; }
         nl[heim]--; NL.push(n); W.stufen.figur(n.id, n.x, n.z); sag('namenlos', n, { erst: !!erst }); return true;
       }
@@ -202,6 +219,7 @@
       const S = [...W.stufen.spielerL].sort((a, b) => a[0] < b[0] ? -1 : 1);
       if (!S.length) { if (NL.length) { for (const n of NL) nlWeg(n, 'kein_spieler'); NL = []; } return; }
       for (const [, s] of S) { const r2 = (BL.abstand_max_m + 60) * (BL.abstand_max_m + 60); let da = 0; for (const n of NL) { const dx = n.x - s.x, dz = n.z - s.z; if (dx * dx + dz * dz <= r2) da++; }
+        for (let i = BASIS; i < P.length; i++) { const p = P[i]; if (p.modus !== 'fuss') continue; const dx = p.x - s.x, dz = p.z - s.z; if (dx * dx + dz * dz <= r2) da++; }   // früher Namenlose zu Fuß zählen mit: dieselben Leute, nur mit Namen (Nachtrag 10)
         if (nurErst && da > 0) continue; const soll = nlSoll(s.x, s.z), erst = da === 0 && soll >= 8, deckel = BL.hoechstens * S.length; if (nurErst && !erst) continue; let gesetzt = 0;
         if (erst) for (let i = 0; i < soll && NL.length < deckel; i++) { if (!nlNeu(s.x, s.z, true, schnitt)) break; gesetzt++; }
         if (!nurErst && !gesetzt) for (let i = 0, n = Math.min(BL.neu_je_spielminute, soll - da); i < n && NL.length < deckel; i++) if (!nlNeu(s.x, s.z, false, false)) break; }   // auch wenn die erste Belegung nichts fand (alles im Bild): dann kommen sie aus den Türen
@@ -223,29 +241,99 @@
       if (fort) { NL = NL.filter(n => { if (n.fort) nlWeg(n, n.fort); return !n.fort; }); }
     }
     L.namenlose = () => NL; L.namenloseIm = (k) => nl[k]; L.namenloseSoll = (x, z) => BL ? nlSoll(x, z) : 0;
+    // ---------- Runde 4: Zeugen, Reaktionen, Gerüchte; Namenlose werden benannt ----------
+    const RK = o.reaktionen || null, ARTEN = ['fliehen', 'gaffen', 'melden', 'weiter'], nlBasis = nlAnfang.slice(), GER = new Map(), WOCHE = RK ? RK.geruecht.woche_std * 3600 : 1, datenMerk = new Map(); let zb = [];
+    const meldeOrte = O.filter(q => q.art === 'telefonzelle' || q.id === 'O:wache').map(q => q.nr), schichtHaus = new Map(); for (const d of B.personen) if (!schichtHaus.has(d.h)) schichtHaus.set(d.h, d.s);
+    const d2 = (ax, az, bx, bz) => (ax - bx) * (ax - bx) + (az - bz) * (az - bz), KNEIPEN = ['kneipe', 'hafenkneipe', 'club', 'cafe', 'gaststaette_schale'], AUSGEHEN = ['Altstadt', 'Hafenvorstadt mit der Meile', 'Bahnhofsviertel'];
+    const jeArt = new Map(); for (const q of O) { let l = jeArt.get(q.art); if (!l) jeArt.set(q.art, l = []); l.push(q); }
+    function naheOrte(arten, x, z, n, w, gebiete) { const l = []; for (const a of arten) for (const q of jeArt.get(a) || []) if (!gebiete || gebiete.includes(q.v)) l.push([d2(q.x, q.y, x, z), q.nr]); if (!l.length) return undefined; l.sort((a, b) => a[0] - b[0] || a[1] - b[1]); return O[l[Math.floor(w * Math.min(n, l.length))][1]].id; }   // einer der n nächsten
+    function datenFuer(id, heim) {                                                                  // Angaben eines benannten Namenlosen: aus Kennung und Haus errechnet (fester Zufall), nach den Regeln der Bevölkerung aus Runde 1
+      const key = id + '|' + heim; let d = datenMerk.get(key); if (d) return d;
+      const R = B.regeln, h = O[heim], w = (k) => F.wuerfel('benannt', id, k), s = schichtHaus.get(h.id) || (B.gebiete[h.v] || {}).schicht || 'einfach'; d = { id, n: 'Person ' + id, h: h.id, s, z: 1 };
+      { let r = w('alter') * R.alter.reduce((x, y) => x + y[2], 0); d.a = R.alter[R.alter.length - 1][1]; for (const y of R.alter) { r -= y[2]; if (r < 0) { d.a = y[0] + Math.floor(w('jahr') * (y[1] - y[0] + 1)); break; } } }
+      const kl = d.a < 18 ? '14-17' : d.a < 25 ? '18-24' : d.a < 55 ? '25-54' : d.a < 65 ? '55-64' : '65-85', lg = Object.entries(R.lage[kl]).map(([k, v]) => [k, k === 'ohne' ? v * R.ohne_arbeit_faktor[s] : v]);
+      { let r = w('lage') * lg.reduce((x, y) => x + y[1], 0); d.l = lg[lg.length - 1][0]; for (const y of lg) { r -= y[1]; if (r < 0) { d.l = y[0]; break; } } }
+      d.t = R.temperamente[Math.floor(w('wesen') * R.temperamente.length)]; if (d.a >= 18 && w('auto') < R.auto[s]) d.auto = 1; if (d.a < 70 && w('rad') < R.rad) d.rad = 1;
+      if (d.l === 'arbeit') { const a = Math.round(410 + 90 * (w('dienst1') + w('dienst2')) / 2); d.ar = d.auto && (s === 'wohlhabend' || w('wagen') < .4) ? 'aus:auto' : 'aus:bahn'; d.d = [a, a + 540]; }   // Arbeit immer auswärts (die Arbeitsplätze der Stadt sind vergeben)
+      else if (d.l === 'schule') d.d = d.a < 18 ? [465, 795] : [540, 960];
+      if (d.a >= 18 && w('kneipe') < R.stammkneipe[s]) { const kn = s === 'einfach' ? naheOrte(KNEIPEN, h.x, h.y, 4, w('kn'), AUSGEHEN) : s === 'arm' ? naheOrte(['kneipe', 'hafenkneipe'], h.x, h.y, 3, w('kn')) : naheOrte(['cafe', 'gaststaette_schale'], h.x, h.y, 2, w('kn')); if (kn) d.kn = kn; }
+      d.ek = naheOrte(['supermarkt', 'discounter', 'kaufhalle', 'eckladen'], h.x, h.y, 2, w('ek')); d.ki = naheOrte(['kiosk', 'imbiss', 'currywurst', 'spaeti'], h.x, h.y, 2, w('ki')); d.gr = naheOrte(['gruen', 'platz'], h.x, h.y, 3, w('gr'));
+      if (datenMerk.size > 5000) datenMerk.clear(); datenMerk.set(key, d); return d;
+    }
+    function benenne(n) {                                                                           // der Namenlose wird ein Benannter: gleiche Kennung (die Figur der Stufen bleibt), sein Haus hat einen Namenlosen weniger, er geht seinen Weg zu Ende
+      const p = person(datenFuer(n.id, n.heim), P.length); P.push(p); nrVonId.set(p.id, p.nr); zb.push([n.nr, n.heim]); nlAnfang[n.heim]--;
+      p.ort = -1; p.modus = 'fuss'; p.von = n.von; p.ziel = n.ziel; p.weg = n.weg; p.wi = n.wi; p.ws = n.ws; p.x = n.x; p.z = n.z; p.r = n.r; p.tun = 'unterwegs';
+      geher.push(p.nr); sag('benannt', p, {}); sicher(weck, p); return p;                                // aus der Liste der Namenlosen nimmt ihn aufTat (einmal je Tat)
+    }
+    // Gerüchte: je Spielstunde und Gebiet eine Zahl; jeder Beitrag sinkt gleichmäßig und ist eine Spielwoche nach dem Ende seiner Stunde bei 0
+    const zahlOk = (x) => typeof x === 'number' && Number.isFinite(x), REAK_MAX = RK ? RK.reaktion_max_std * 3600 : 0, ZG_MAX = RK ? Math.max(1, Math.min(8, Math.floor(RK.geruecht.je_person_max || 8))) : 8;
+    const gerAnteil = (h, t) => Math.max(0, Math.min(1, 1 - (t - (h + 1) * 3600) / WOCHE)), gerListe = () => [...GER].sort((a, b) => a[0] - b[0]);
+    function geruecht(g, w, t) { if (!(w > 0) || g === null || g === undefined) return; g = String(g); const jetzt = W.uhr.t, h = Math.floor(Math.min(t, jetzt) / 3600); if (h < 0 || gerAnteil(h, jetzt) <= 0) return;   // Zukunft zählt als jetzt, älter als eine Woche zählt nicht (Nachtrag 13)
+      let m = GER.get(h); if (!m) GER.set(h, m = new Map()); m.set(g, (m.get(g) || 0) + w); }
+    function trage(p, k, t, von) { const g = W.gebietVon(O[k].x, O[k].y), rest = [], ab = von === undefined ? t : von; for (const c of p.zg) { if (ab > c[2]) continue; geruecht(g, c[0], Math.min(t, c[2])); if (--c[1] > 0) rest.push(c); } p.zg = rest; }   // der Zeuge trägt das Gerücht dorthin, wo er ankommt; beim Zeitsprung (von) zählt, ob die Frist bei seinem Beginn noch lief (Nachtrag 11)
+    L.geruechte = () => { const t = W.uhr.t, s = {}; for (const [h, m] of gerListe()) { const f = gerAnteil(h, t); if (f > 0) for (const [g, w] of m) s[g] = (s[g] || 0) + w * f; } return s; };
+    L.geruecht = (g) => { g = String(g); const t = W.uhr.t; let s = 0; for (const [h, m] of gerListe()) { const f = gerAnteil(h, t), w = m.get(g); if (w && f > 0) s += w * f; } return s; };
+    function fluchtOrt(p, e) {                                                                      // Richtung zählt (Luftlinie): nach Hause, wenn das von der Tat wegführt (cos über fliehen_heim_cos); sonst der eigene Ort mit Tür (Einkauf, Kiosk, Kneipe, Arbeit, Zuhause), der am ehesten wegführt
+      const wx = p.x - e.x, wz = p.z - e.z, wl = wurzel2(wx, wz) || 1; let best = p.heim, bw = -Infinity;
+      for (const k of [p.heim, p.ref.ek, p.ref.ki, p.ref.kn, p.ref.ar]) { if (!(k >= 0) || k >= AUS || O[k].aussen || k === p.ort) continue; const dx = O[k].x - p.x, dz = O[k].y - p.z, c = (dx * wx + dz * wz) / ((wurzel2(dx, dz) || 1) * wl); if (k === p.heim && c > RK.fliehen_heim_cos) return k; if (c > bw) { bw = c; best = k; } }
+      return best;
+    }
+    function angekommen(p, k, rk) { p.reak = null; const t = W.uhr.t;                                // am Ziel endet die Reaktion
+      if (rk.art === 'melden') { if (k === rk.ort) { p.bleib = t + RK.melden_min * 60; sag('gemeldet', p, { tat: rk.tat, ort: k }); } }   // die Meldezeit aus der Tabelle, nicht der Mindestaufenthalt (Nachtrag 15)
+      else if (rk.art === 'fliehen') p.bleib = Math.max(p.bleib, t + RK.fliehen_bleib_min * 60); }
+    function reagiere(p, e, gesehen) {                                                              // ein einzelner Zeuge: Reaktion nach Temperament aus der Tabelle (fester Zufall je Person und Tat)
+      const t = W.uhr.t; if (p.reak && t >= p.reak.bis) p.reak = null;
+      const frei = p.modus === 'fuss' || (p.ort >= 0 && p.ort < AUS && O[p.ort].aussen), tab = ((RK.reaktion[gesehen ? 'gesehen' : 'gehoert'] || {})[p.d.t] || {})[e.staerke >= RK.hart_ab_staerke ? 'hart' : 'klein'];
+      if (p.reak || !frei || !tab) { sag('zeuge', p, { tat: e.nr, gesehen, reaktion: null }); return; }   // wer schon reagiert, reagiert nicht noch einmal
+      let r = F.wuerfel('reaktion', p.id, e.nr), art = 'weiter', ziel = -1; for (const k of ARTEN) { r -= tab[k] || 0; if (r < 0) { art = k; break; } }
+      if (art === 'melden') { let best = Infinity; for (const k of meldeOrte) { const a = d2(O[k].x, O[k].y, p.x, p.z); if (a < best) { best = a; ziel = k; } } if (ziel < 0) art = 'weiter'; }   // nächste Telefonzelle oder Wache (Luftlinie)
+      sag('zeuge', p, { tat: e.nr, gesehen, reaktion: art }); if (art === 'weiter') return;
+      p.reak = { art, bis: t + REAK_MAX, tat: e.nr, ort: ziel, x: e.x, z: e.z };
+      if (art === 'gaffen') { p.reak.bis = t + Math.round(mix(RK.gaffen_min, F.wuerfel('gaffen', p.id, e.nr))) * 60; if (p.modus !== 'fuss') { p.bleib = Math.max(p.bleib, p.reak.bis); const wm = Math.ceil(p.reak.bis / 60); if (wm < p.w) stell(p, wm); } }   // wer geht, bleibt stehen (Runde); wer steht, bleibt länger und wird zum Ende geweckt (Nachtrag 14)
+      else if (art === 'fliehen') { p.tun = 'flieht';
+        if (p.modus !== 'fuss') gehLos(p, fluchtOrt(p, e), -1);                                       // wer draußen steht, läuft nach Hause – oder zu einem anderen eigenen Ort, wenn es nach Hause auf die Tat zugeht
+        else if (!p.weg) { p.ziel = p.heim; p.dann = -1; }
+        else if (p.weg.length > 1 && p.von >= 0 && p.von < AUS) { const w = p.weg, i = Math.min(p.wi, w.length - 2), vor = anflug(p.x, p.z, w.slice(i + 1), e.x, e.z, RK.fliehen_blick_m);
+          if (vor > RK.fliehen_schwelle_m && anflug(p.x, p.z, w.slice(0, i + 1).reverse(), e.x, e.z, RK.fliehen_blick_m) < vor) kehrUm(p); } }   // der eigene Weg führt auf die Tat zu: umdrehen und zurück, wo man herkam – wenn das weiter wegführt; sonst den eigenen Weg weiter, nur schneller
+      else { p.tun = 'meldet'; if (p.modus === 'fuss') lenkUm(p, ziel); else if (p.ort === ziel) angekommen(p, ziel, p.reak); else gehLos(p, ziel, -1); }
+    }
+    function aufTat(e) {                                                                            // das Fundament verteilt eine Tat: e.zeugen sind die einzelnen Zeugen (nah und mittel), e.zeugenFern die übrigen als Zahl
+      if (!e.tat) return; const zeugen = e.zeugen || [], fremd = [e.opfer].concat(zeugen.map(z => z.id)).filter(id => typeof id === 'string' && !nrVonId.has(id));
+      if (fremd.length && NL.length) { const je = new Map(NL.map(n => [n.id, n])); let neu = 0; for (const id of fremd) { const n = je.get(id); if (n && !nrVonId.has(id)) { benenne(n); neu++; } } if (neu) NL = NL.filter(n => !nrVonId.has(n.id)); }
+      if (!zeugen.length && !e.zeugenFern) return;
+      geruecht(e.gebiet, e.staerke * RK.geruecht.je_staerke, e.t); const wz = e.staerke * RK.geruecht.je_zeuge, orte = Math.min(100, Math.floor(RK.geruecht.orte)), frist = Math.min(e.t, W.uhr.t) + RK.geruecht.bis_std * 3600;
+      for (const z of zeugen) { const nr = nrVonId.get(z.id); if (nr === undefined) continue; const p = P[nr];
+        if (wz > 0 && orte >= 1 && frist >= W.uhr.t && p.zg.length < ZG_MAX) p.zg.push([wz, orte, frist]); reagiere(p, e, !!z.gesehen); }   // ohne Gewicht, ohne Orte oder nach der Frist gibt es nichts zu tragen (Nachtrag 13)
+    }
+    L.reaktionen = RK;
+    if (RK) for (const k of ['hart_ab_staerke', 'fliehen_tempo', 'fliehen_bleib_min', 'melden_min', 'reaktion_max_std', 'fliehen_blick_m', 'fliehen_schwelle_m', 'fliehen_heim_cos']) if (!zahlOk(RK[k])) throw new Error('Leute: in daten/reaktionen.json fehlt die Zahl „' + k + '“');
     // ---------- eine Runde ----------
     function sicher(fn, p, k) { try { fn(p, k); } catch (e) { W.fehler('leute ' + p.id + ': ' + (e && e.message)); if (!(p.w > letzte)) { p.w = -1; stell(p, letzte + 60); } } }   // ein Fehler bei einer Person hält die anderen nicht auf; sie wird in einer Stunde wieder geweckt
     function schritt(W) {
       const jetzt = Math.floor(W.uhr.t / 60), neueMinute = letzte < jetzt;
       if (jetzt < letzte || jetzt - letzte > 1440) { W.fehler('leute: Uhr und Weckerstand passen nicht (Minute ' + jetzt + ', Wecker ' + letzte + '); alle werden nach Plan gesetzt'); setze(W.uhr.t); }   // nur bei einem veränderten Spielstand
       while (letzte < jetzt) { letzte++; const l = wecker.get(letzte); if (!l) continue; wecker.delete(letzte); l.sort((a, b) => a - b); for (const nr of l) { const p = P[nr]; if (p.w === letzte) sicher(weck, p); } }
+      if (neueMinute && jetzt % 60 === 0 && RK) { const t = W.uhr.t; for (const h of [...GER.keys()]) if (gerAnteil(h, t) <= 0) GER.delete(h);   // zur vollen Stunde: Gerüchte, die bei 0 sind, fallen weg; ebenso abgelaufene Reaktionen und Fristen (nichts hängt ewig)
+        for (const p of P) { if (p.reak && t >= p.reak.bis) p.reak = null; if (p.zg.length && p.zg.some(c => t > c[2])) p.zg = p.zg.filter(c => t <= c[2]); } }
       let n = 0; while (schlange.length && n < WEGE_JE_RUNDE) { const p = P[schlange.shift()]; if (p.modus !== 'fuss' || p.weg) continue; n++; p.weg = wegFuer(p, p.von, p.ziel); p.wi = 0; p.ws = 0; p.r = W.runde; sag('weg', p, { laenge: wegLaenge(p.weg) }); }
       const da = [];
       for (const nr of geher) { const p = P[nr], st = W.stufen.ist(p.id); if (!st) { W.stufen.figur(p.id, p.x, p.z); continue; }
-        const nah = st !== 'fern' || W.stufen.abstand(p.id) <= NAH_M;                                // in der Nähe eines Spielers: echter Schritt, auch wenn das Kontingent voll ist und die Figur „fern“ bleibt
-        if (!(W.stufen.istDran(p.id) || (st === 'fern' && nah && (W.runde + nr) % 6 === 0))) continue; const sek = Math.max(0, W.runde - p.r) * F.DT; p.r = W.runde; if (!p.weg) continue;
-        if (geh(p, V * sek * (nah ? 1 : F.TEMPO))) da.push(p); else W.stufen.figur(p.id, p.x, p.z); }
+        const dran = W.stufen.istDran(p.id); if (!dran && !(st === 'fern' && (W.runde + nr) % 6 === 0)) continue;
+        const nah = nahe(p); if (!dran && !nah) continue;                                            // in der Nähe eines Spielers: echter Schritt, auch wenn das Kontingent voll ist und die Figur „fern“ bleibt; weit weg Spielzeit, auch wenn eine Tat die Figur gehoben hat (Nachtrag 16)
+        const sek = Math.max(0, W.runde - p.r) * F.DT; p.r = W.runde; if (!p.weg) continue;
+        const rk = p.reak; if (rk && rk.art === 'gaffen') { if (W.uhr.t < rk.bis) continue; p.reak = null; }   // wer gafft, bleibt stehen
+        if (geh(p, V * sek * (nah ? (rk && rk.art === 'fliehen' ? RK.fliehen_tempo : 1) : F.TEMPO))) da.push(p); else W.stufen.figur(p.id, p.x, p.z); }
       if (da.length) { const weg = new Set(da.map(p => p.nr)); geher = geher.filter(nr => !weg.has(nr)); for (const p of da) sicher(komm, p, p.ziel); }
       if (BL) { nlSchnitt(); if (neueMinute) nlTakt(false); else if (W.runde % 6 === 0) nlTakt(true); if (NL.length) nlSchritt(); }
     }
     // ---------- nach Plan setzen: Spielbeginn und Zeitsprung („ausgewählt, nicht ausgeführt“) ----------
-    function setze(t) {
+    function setze(t, von) {
       wecker.clear(); geher = []; schlange = []; bel.fill(0); belPers.fill(0); letzte = Math.floor(t / 60);
       for (const n of NL) nlWeg(n, 'zeitsprung'); NL = []; nlSchnittBis = W.runde + SCHNITT_RUNDEN;                                                         // Zeitsprung: die Straße wird neu belegt
-      for (const p of P) { W.stufen.weg(p.id); p.ort = -1; p.modus = null; p.weg = null; p.dann = -1; p.ersatz = -1; p.ersatzBlock = -1; p.bleib = 0; p.tor = p.torAnfang; }
+      for (const p of P) { W.stufen.weg(p.id); p.ort = -1; p.modus = null; p.weg = null; p.dann = -1; p.ersatz = -1; p.ersatzBlock = -1; p.bleib = 0; p.tor = p.torAnfang; p.reak = null; }
       for (const p of P) { const c = blockBei(p, t); let k = c.b.ort;
         if (k !== AUS && O[k].gast && p.ref.ar !== k && bel[k] - belPers[k] >= O[k].pl) { k = p.heim; p.ersatz = k; p.ersatzBlock = c.tag * 100 + c.bi; }
-        betritt(p, k); p.tun = k === c.b.ort ? c.b.was : 'zuhause'; stell(p, c.tag * 1440 + c.b.b); }
+        betritt(p, k); p.tun = k === c.b.ort ? c.b.was : 'zuhause'; stell(p, c.tag * 1440 + c.b.b); if (k !== AUS && p.zg.length) trage(p, k, t, von); }   // Zeitsprung: der Ort danach zählt als eine Ankunft
     }
     // ---------- Auskunft ----------
     L.punkt = (i) => NP[i];
@@ -254,14 +342,14 @@
     L.zaehle = () => { const z = { drin: 0, draussen: 0, fuss: 0, fahrt: 0, auswaerts: 0, tun: {} }; for (const p of P) { if (p.modus === 'fuss') z.fuss++; else if (p.modus === 'fahrt') z.fahrt++; else if (p.ort === AUS) z.auswaerts++; else if (O[p.ort].aussen) z.draussen++; else z.drin++; const k = p.modus || p.tun; z.tun[k] = (z.tun[k] || 0) + 1; } return z; };
     // ---------- Spielstand ----------
     const zahl = (x) => typeof x === 'number' && Number.isFinite(x), ganz = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
-    // Person im Stand: kurz [ort, tun, wecker, ersatz, ersatzBlock, tor, bleib]; lang dazu [modus, von, ziel, dann, an, seit, x, z, r, ws, weg] (zu Fuß, in einer Fahrt, im Freien)
-    function personOk(a, i, d, inG, inS) {                                                          // passt die Person zu sich selbst und zu den Listen? (zweite Prüfung, Befund 3: ein veränderter Stand darf nichts hängen lassen)
-      const p = P[i]; if (!Array.isArray(a) || (a.length !== 7 && a.length !== 18)) return false;
+    // Person im Stand: kurz [ort, tun, wecker, ersatz, ersatzBlock, tor, bleib]; lang dazu [modus, von, ziel, dann, an, seit, x, z, r, ws, weg, wi] – der ganze Weg mit der Stelle darauf (Nachtrag 12: wer flieht, muss wissen, woher er kam) (zu Fuß, in einer Fahrt, im Freien)
+    function personOk(a, i, d, inG, inS, p) {                                                          // passt die Person zu sich selbst und zu den Listen? (zweite Prüfung, Befund 3: ein veränderter Stand darf nichts hängen lassen)
+      if (!Array.isArray(a) || (a.length !== 7 && a.length !== 19)) return false;
       if (!ganz(a[0], -1, AUS) || typeof a[1] !== 'string' || a[1].length > 40 || !ganz(a[2], d.letzte + 1, d.letzte + 200000) || !ganz(a[3], -1, AUS - 1) || !ganz(a[4], -1, 1e9) || (a[4] >= 0 && a[3] < 0)) return false;
       if (!(a[5] === p.torAnfang || (p.torAnfang >= 0 && a[5] === bahnhof)) || !zahl(a[6]) || a[6] < 0) return false;
       if (a.length === 7) return a[0] >= 0 && !inG.has(i);                                          // steht an einem Ort oder ist auswärts
       if (!ganz(a[7], 0, 2) || !ganz(a[8], -1, AUS) || !ganz(a[9], -1, AUS) || !(a[10] === -1 || a[10] === AUS) || !zahl(a[11]) || a[11] < 0 || !zahl(a[12]) || a[12] < 0 || !zahl(a[13]) || !zahl(a[14]) || !ganz(a[15], 0, 1e12) || !zahl(a[16]) || a[16] < 0) return false;
-      const w = a[17]; if (w !== null && !(Array.isArray(w) && w.length >= 1 && w.length <= 5000 && w.every(k => ganz(k, 0, NP.length - 1)))) return false;
+      const w = a[17]; if (w !== null && !(Array.isArray(w) && w.length >= 1 && w.length <= 5000 && w.every(k => ganz(k, 0, NP.length - 1)))) return false; if (!ganz(a[18], 0, w === null ? 0 : w.length - 1)) return false;
       if (a[7] === 0) return a[0] >= 0 && a[0] < AUS && w === null && !inG.has(i);                    // steht im Freien oder wartet
       if (a[0] !== -1) return false;
       if (a[7] === 2) return a[9] >= 0 && w === null && !inG.has(i);                                 // Fahrt: das Ziel ist ein Ort oder auswärts
@@ -270,26 +358,34 @@
       const e = w[w.length - 1]; return e === O[a[9]].k || O[a[9]].steh.includes(e);                // der Weg endet am Ziel
     }
     const zustand = {
-      lies: () => ({ fassung: 2, letzte, geher: geher.slice(), schlange: schlange.slice(), nl: { nr: nlNr, sb: nlSchnittBis, sp: [...nlLetzt].map(([id, a]) => [id, a[0], a[1]]), l: NL.map(n => [n.nr, n.heim, n.ziel, n.x, n.z, n.r, n.ws, n.weg.slice(n.wi)]) },
-        p: P.map(p => { const a = [p.ort, p.tun, p.w, p.ersatz, p.ersatzBlock, p.tor, p.bleib]; if (p.modus || p.tun === 'wartet' || (p.ort >= 0 && p.ort < AUS && O[p.ort].aussen)) a.push(p.modus === 'fuss' ? 1 : p.modus === 'fahrt' ? 2 : 0, p.von, p.ziel, p.dann, p.an, p.seit, p.x, p.z, p.r, p.ws, p.weg ? p.weg.slice(p.wi) : null); return a; }) }),
-      pruefe: (d) => { if (!d || d.fassung !== 2 || !ganz(d.letzte, 0, 1e9) || !Array.isArray(d.p) || d.p.length !== P.length || !Array.isArray(d.geher) || !Array.isArray(d.schlange) || d.schlange.length > 4 * P.length) return false;
-        if (!d.geher.every(n => ganz(n, 0, P.length - 1)) || !d.schlange.every(n => ganz(n, 0, P.length - 1))) return false; const inG = new Set(d.geher), inS = new Set(d.schlange); if (inG.size !== d.geher.length) return false;
-        return d.p.every((a, i) => personOk(a, i, d, inG, inS))
-        && !!d.nl && ganz(d.nl.nr, 0, 1e12) && ganz(d.nl.sb, -1, 1e12) && Array.isArray(d.nl.sp) && d.nl.sp.every(a => Array.isArray(a) && a.length === 3 && typeof a[0] === 'string' && zahl(a[1]) && zahl(a[2])) && Array.isArray(d.nl.l) && d.nl.l.length <= 10000 && d.nl.l.every(a => Array.isArray(a) && a.length === 8 && ganz(a[0], 1, d.nl.nr) && ganz(a[1], 0, AUS - 1) && ganz(a[2], 0, AUS - 1)
-          && zahl(a[3]) && zahl(a[4]) && ganz(a[5], 0, 1e12) && zahl(a[6]) && a[6] >= 0 && Array.isArray(a[7]) && a[7].length >= 1 && a[7].length <= 5000 && a[7].every(k => ganz(k, 0, nK - 1)))
-        && new Set(d.nl.l.map(a => a[0])).size === d.nl.l.length && (() => { const je = new Map(); for (const a of d.nl.l) je.set(a[1], (je.get(a[1]) || 0) + 1); for (const [k, n] of je) if (n > nlAnfang[k]) return false; return true; })(); },
+      lies: () => ({ fassung: 3, letzte, geher: geher.slice(), schlange: schlange.slice(), nl: { nr: nlNr, sb: nlSchnittBis, sp: [...nlLetzt].map(([id, a]) => [id, a[0], a[1]]), l: NL.map(n => [n.nr, n.heim, n.ziel, n.x, n.z, n.r, n.ws, n.weg.slice(), n.von, n.wi]) },
+        zb: zb.map(a => a.slice()), rk: P.filter(p => p.reak).map(p => [p.nr, p.reak.art, p.reak.bis, p.reak.tat, p.reak.ort, p.reak.x, p.reak.z]), zg: P.filter(p => p.zg.length).map(p => [p.nr, p.zg.map(c => c.slice())]), ger: gerListe().map(([h, m]) => [h, [...m]]),   // Runde 4: benannte Namenlose, Reaktionen, Gerüchte
+        p: P.map(p => { const a = [p.ort, p.tun, p.w, p.ersatz, p.ersatzBlock, p.tor, p.bleib]; if (p.modus || p.tun === 'wartet' || (p.ort >= 0 && p.ort < AUS && O[p.ort].aussen)) a.push(p.modus === 'fuss' ? 1 : p.modus === 'fahrt' ? 2 : 0, p.von, p.ziel, p.dann, p.an, p.seit, p.x, p.z, p.r, p.ws, p.weg ? p.weg.slice() : null, p.weg ? p.wi : 0); return a; }) }),
+      pruefe: (d) => { if (!d || d.fassung !== 3 || !ganz(d.letzte, 0, 1e9) || !Array.isArray(d.p) || !Array.isArray(d.geher) || !Array.isArray(d.schlange) || d.schlange.length > 4 * d.p.length || !Array.isArray(d.zb) || d.zb.length > 200000 || d.p.length !== BASIS + d.zb.length) return false;
+        if (!d.nl || !ganz(d.nl.nr, 0, 1e12) || !ganz(d.nl.sb, -1, 1e12) || !Array.isArray(d.nl.sp) || !d.nl.sp.every(a => Array.isArray(a) && a.length === 3 && typeof a[0] === 'string' && zahl(a[1]) && zahl(a[2])) || !Array.isArray(d.nl.l) || d.nl.l.length > 10000) return false;
+        if (!d.nl.l.every(a => Array.isArray(a) && a.length === 10 && ganz(a[0], 1, d.nl.nr) && ganz(a[1], 0, AUS - 1) && ganz(a[2], 0, AUS - 1) && zahl(a[3]) && zahl(a[4]) && ganz(a[5], 0, 1e12) && zahl(a[6]) && a[6] >= 0 && Array.isArray(a[7]) && a[7].length >= 1 && a[7].length <= 5000 && a[7].every(k => ganz(k, 0, nK - 1)) && ganz(a[8], 0, AUS - 1) && ganz(a[9], 0, a[7].length - 1))) return false;
+        if (!d.zb.every(a => Array.isArray(a) && a.length === 2 && ganz(a[0], 1, d.nl.nr) && ganz(a[1], 0, AUS - 1))) return false;                                    // benannte Namenlose: jede Kennung einmal, je Haus nie mehr, als dort Namenlose wohnen
+        const nrn = new Set(d.nl.l.map(a => a[0]).concat(d.zb.map(a => a[0]))), je = new Map(); if (nrn.size !== d.nl.l.length + d.zb.length) return false;
+        for (const a of d.nl.l) je.set(a[1], (je.get(a[1]) || 0) + 1); for (const a of d.zb) je.set(a[1], (je.get(a[1]) || 0) + 1); for (const [k, n] of je) if (n > nlBasis[k]) return false;
+        const N = d.p.length; if (!d.geher.every(n => ganz(n, 0, N - 1)) || !d.schlange.every(n => ganz(n, 0, N - 1))) return false; const inG = new Set(d.geher), inS = new Set(d.schlange); if (inG.size !== d.geher.length) return false;
+        if (!d.p.every((a, i) => personOk(a, i, d, inG, inS, i < BASIS ? P[i] : person(datenFuer('n' + d.zb[i - BASIS][0], d.zb[i - BASIS][1]), i)))) return false;
+        const jetzt = (d.letzte + 1) * 60; if (!Array.isArray(d.rk) || !d.rk.every(a => Array.isArray(a) && a.length === 7 && ganz(a[0], 0, N - 1) && ARTEN.includes(a[1]) && a[1] !== 'weiter' && zahl(a[2]) && a[2] <= jetzt + F.SPRUNG_MAX && ganz(a[3], 0, 1e12) && ganz(a[4], -1, AUS - 1) && (a[1] === 'melden' ? meldeOrte.includes(a[4]) : a[4] === -1) && zahl(a[5]) && zahl(a[6])) || new Set(d.rk.map(a => a[0])).size !== d.rk.length) return false;
+        if (!Array.isArray(d.zg) || !d.zg.every(a => Array.isArray(a) && a.length === 2 && ganz(a[0], 0, N - 1) && Array.isArray(a[1]) && a[1].length >= 1 && a[1].length <= 8 && a[1].every(c => Array.isArray(c) && c.length === 3 && zahl(c[0]) && c[0] > 0 && c[0] <= 1e6 && ganz(c[1], 1, 100) && zahl(c[2]) && c[2] <= jetzt + F.SPRUNG_MAX)) || new Set(d.zg.map(a => a[0])).size !== d.zg.length) return false;
+        return Array.isArray(d.ger) && d.ger.length <= 400 && d.ger.every(a => Array.isArray(a) && a.length === 2 && ganz(a[0], 0, Math.floor(jetzt / 3600)) && Array.isArray(a[1]) && a[1].length <= 500 && a[1].every(c => Array.isArray(c) && c.length === 2 && typeof c[0] === 'string' && c[0].length <= 80 && zahl(c[1]) && c[1] > 0 && c[1] <= 1e9)) && new Set(d.ger.map(a => a[0])).size === d.ger.length; },
       schreibe: (d) => {
         wecker.clear(); bel.fill(0); belPers.fill(0); letzte = d.letzte;   // die Figuren der Stufen stellt das Fundament selbst wieder her (Teil „stufen“)
+        P.length = BASIS; nrVonId.clear(); for (const p of P) nrVonId.set(p.id, p.nr); nlAnfang.set(nlBasis); zb = d.zb.map(a => a.slice()); for (const a of zb) { const p = person(datenFuer('n' + a[0], a[1]), P.length); P.push(p); nrVonId.set(p.id, p.nr); nlAnfang[a[1]]--; }   // benannte Namenlose neu errechnen
         geher = d.geher.slice(); schlange = d.schlange.slice();
-        nl.set(nlAnfang); nlNr = d.nl.nr; nlSchnittBis = d.nl.sb; nlLetzt.clear(); for (const a of d.nl.sp) nlLetzt.set(a[0], [a[1], a[2]]); NL = d.nl.l.map(a => { nl[a[1]]--; return { nr: a[0], id: 'n' + a[0], heim: a[1], ziel: a[2], x: a[3], z: a[4], r: a[5], ws: a[6], wi: 0, weg: a[7].slice() }; });
-        d.p.forEach((a, i) => { const p = P[i]; p.tag = null; p.ort = a[0]; p.tun = a[1]; p.ersatz = a[3]; p.ersatzBlock = a[4]; p.tor = a[5]; p.bleib = a[6]; p.modus = null; p.weg = null; p.von = -1; p.ziel = -1; p.dann = -1; p.an = 0; p.seit = 0; p.ws = 0; p.wi = 0; p.r = 0;
-          if (a.length === 18) { p.modus = a[7] === 1 ? 'fuss' : a[7] === 2 ? 'fahrt' : null; p.von = a[8]; p.ziel = a[9]; p.dann = a[10]; p.an = a[11]; p.seit = a[12]; p.x = a[13]; p.z = a[14]; p.r = a[15]; p.ws = a[16]; p.weg = a[17] ? a[17].slice() : null; }
+        nl.set(nlAnfang); nlNr = d.nl.nr; nlSchnittBis = d.nl.sb; nlLetzt.clear(); for (const a of d.nl.sp) nlLetzt.set(a[0], [a[1], a[2]]); NL = d.nl.l.map(a => { nl[a[1]]--; return { nr: a[0], id: 'n' + a[0], heim: a[1], von: a[8], ziel: a[2], x: a[3], z: a[4], r: a[5], ws: a[6], wi: a[9], weg: a[7].slice() }; });
+        d.p.forEach((a, i) => { const p = P[i]; p.tag = null; p.reak = null; p.zg = []; p.ort = a[0]; p.tun = a[1]; p.ersatz = a[3]; p.ersatzBlock = a[4]; p.tor = a[5]; p.bleib = a[6]; p.modus = null; p.weg = null; p.von = -1; p.ziel = -1; p.dann = -1; p.an = 0; p.seit = 0; p.ws = 0; p.wi = 0; p.r = 0;
+          if (a.length === 19) { p.modus = a[7] === 1 ? 'fuss' : a[7] === 2 ? 'fahrt' : null; p.von = a[8]; p.ziel = a[9]; p.dann = a[10]; p.an = a[11]; p.seit = a[12]; p.x = a[13]; p.z = a[14]; p.r = a[15]; p.ws = a[16]; p.weg = a[17] ? a[17].slice() : null; p.wi = a[18]; }
           else if (p.ort === AUS) { p.x = 0; p.z = 0; }
           if (p.ort >= 0 && p.ort < AUS) { bel[p.ort]++; if (p.ref.ar === p.ort) belPers[p.ort]++; if (a.length === 7) stehe(p, p.ort); }
           p.w = a[2]; let l = wecker.get(a[2]); if (!l) wecker.set(a[2], l = []); l.push(p.nr); });
+        for (const a of d.rk) P[a[0]].reak = { art: a[1], bis: Math.min(a[2], (d.letzte + 1) * 60 + REAK_MAX), tat: a[3], ort: a[4], x: a[5], z: a[6] }; for (const a of d.zg) P[a[0]].zg = a[1].map(c => c.slice()); GER.clear(); for (const a of d.ger) GER.set(a[0], new Map(a[1]));
       }
     };
-    W.anmelden('leute', { reihe: 'leute', schritt, springe: (von, bis) => setze(bis), zustand });
+    W.anmelden('leute', { reihe: 'leute', schritt, springe: (von, bis) => setze(bis, von), zustand, hoere: RK ? { arten: null, fn: aufTat } : undefined });
     setze(W.uhr.t);
     return L;
   }
