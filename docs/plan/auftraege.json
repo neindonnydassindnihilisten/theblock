@@ -45264,19 +45264,95 @@
     {
      "nr": 1,
      "text": "Alle Fundament-Prüfungen am heutigen Stand neu laufen lassen (FU1–FU11, Gegenproben).",
-     "status": "offen"
+     "status": "erfüllt",
+     "beleg": "Kern 9/9, Gegenproben 30/30, FU10 24/24, Gegenproben FU10 15/15, Sturzkarte 0, Reste 0 (bauzettel-fundament.md 5d)",
+     "pruefung": [
+      {
+       "art": "befehl",
+       "befehl": "node test/fundament.cjs",
+       "erwartet": "9 von 9"
+      },
+      {
+       "art": "datei",
+       "datei": "docs/plan/bauzettel-fundament.md",
+       "enthaelt": [
+        "## 5d. Reste aus 5c behoben",
+        "24 von 24",
+        "15 von 15"
+       ]
+      }
+     ]
     },
     {
      "nr": 2,
      "text": "Die vier in Bauzettel 5c offen gelassenen Kleinigkeiten beheben, Prüfung je Punkt vor dem Bau.",
-     "status": "offen"
+     "status": "teilweise",
+     "fehlt": "Drei von vier behoben. Die Schutzfrage direkt nach dem Speichern bleibt mit Absicht, weil der Bauzettel (2.8) „immer eine Schutzfrage“ verlangt; das zu ändern wäre eine Entscheidung von Dudel.",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "test/fundament-welt.cjs",
+       "enthaelt": [
+        "Prüfadressen ohne Entwickler-Modus",
+        "zweimal Esc schnell",
+        "Laden gescheitert"
+       ]
+      },
+      {
+       "art": "datei",
+       "datei": "art/karte3/fundament/ausgangswert-rest-1212.txt",
+       "enthaelt": [
+        "19 von 24"
+       ]
+      }
+     ]
     },
     {
      "nr": 3,
      "text": "Neue datierte Fassung in 0-spielversionen mit kurzer Notiz zum Testen.",
-     "status": "offen"
+     "status": "erfüllt",
+     "beleg": "Projektordner 0-spielversionen, Datei 2026-12-12-…_fundament-rest.html mit Notiz …-zum-testen.md",
+     "pruefung": [
+      {
+       "art": "datei",
+       "datei": "dist/der-block-fundament.html",
+       "enthaelt": [
+        "pruefAdresse"
+       ]
+      }
+     ]
     }
-   ]
+   ],
+   "gelesen": {
+    "docs/plan/bauzettel-fundament.md": {
+     "zitat": "Zweimal Esc schneller als 0,35 s zählt nur einmal.",
+     "regel": "Nur die in 5c genannten Reste werden behoben; jede bekommt vorher einen Prüfteil in FU10 und eine Gegenprobe."
+    },
+    "docs/plan/verbindungen.md": {
+     "zitat": "**Fester Takt, feste Reihenfolge** je Runde: Uhr → Ereignisse verteilen → Stufen zuteilen",
+     "regel": "Die Fixes ändern nichts am Schritt: Prüfadressen wirken nach dem Laden einmal, nicht im Schritt."
+    },
+    "docs/plan/mehrspieler.md": {
+     "zitat": "**Simulation und Darstellung trennen.** Die Simulation bekommt Befehle und liefert Zustand. Zeichnen, Ton und Eingabe hängen außen dran.",
+     "regel": "Die Fixes liegen nur im Motor (Eingabe, Anzeige, Prüfadressen); der Kern fundament.js bleibt unverändert."
+    },
+    "docs/plan/bauzettel-zeitsprung-mh.md": {
+     "zitat": "Die Grenze 200 bleibt (Schutz gegen Kettenreaktionen) – sie wird nicht gelockert, nur richtig gezählt.",
+     "regel": "Die Uhr wird über ?uhr= nur beim Anlegen der Welt gestellt, nie im Lauf direkt; vorstellen weiter nur über springe."
+    },
+    "docs/plan/bauzettel-speicherweg-mh.md": {
+     "zitat": "Keine neue Spielregel, keine Bilder, keine Kartenänderung. Laden weiter nur in eine frische Welt (Runde 0).",
+     "regel": "Laden bleibt „alles prüfen, dann schreiben“: scheitert es, ändert sich nichts – auch die Probe-Punkte bleiben an."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: keine Kartendaten berührt; die Stadtdaten der Spieldatei bleiben gleich (FU11: Sturzkarte 0, Reste 0, 8 142 Körper, 135 Sprungpunkte).",
+    "f2": "Annahmen: Die vier Reste stehen in Bauzettel 5c; am Code nachgesehen (TAFEL.seit, spielstandLaden, Zeile mit Q.get('ort')). Ungeprüft: echte Maus, Vollbild, Strg+W auf Windows.",
+    "f3": "Ursache statt Stelle: ?ort= warf, weil der Sprung auf oberster Ebene vor dem Bau der Stadt lief; die Anzeige zeigte 0, weil Code in einem Zeilenkommentar stand (F84). Beides an der Wurzel behoben, nicht umgangen.",
+    "f4": "Was unbemerkt falsch sein kann: Esc-Sperre greift zu oft oder nie (zwei Gegenproben), Adressen wirken doch ohne Modus (Gegenprobe), Anzeige wieder im Kommentar (pruef_kommentar.py, Gegenprobe).",
+    "f5": "Grenzen: Server ohne Grafikkarte; flüssiges Laufen, Maus fangen und Tastensperre prüft Dudel. Die Schutzfrage bleibt wie im Bauzettel.",
+    "f6": "Fertig, wenn FU10 24 von 24, alle 15 Gegenproben rot am richtigen Teil, Kern 9 von 9, FU11 unverändert und die Fassung mit Notiz im Projektordner liegt."
+   }
   }
  ]
 }

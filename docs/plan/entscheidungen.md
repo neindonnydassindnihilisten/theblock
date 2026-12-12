@@ -2064,3 +2064,8 @@ Offen waren `erfahrungen.md` 9, 14, 15, 16, 17, 18 (3, 6, 7, 8, 10, 11, 12 hatte
 - Hänger im Fahrtest = Totalschaden durch geparkte Wagen: kein Hindernis für dein Auto (`welt_motor.html` Z. 523/537), Schaden nach voller eigener Geschwindigkeit (`verkehrsleute.js` Z. 156); der Test-Autopilot fährt nach Kurven neben der Spur. Vorschlag a–c in `docs/plan/codesuche-1012.md`, wartet auf Okay; gebaut wird, wenn die Läufe ruhen.
 - Codesuche: kaum unnötiger Code (Laufzeit-Messung und statische Suche); belegte Funde: doppelter Menüweg, 5 Funktionen ohne Aufruf, 7 nie gezeichnete Bilder (0,8 MB).
 
+## 12.12.2026, 02:31 – Fundament-Reste behoben (Auftrag 2026-12-12-0123-fundament-rest)
+- Dudel (Projekt-Chat, 01:23): über Nacht bis Samstagabend etwas Aufwändiges mit Fable laufen lassen. Auswahl 01:24 „Fundament fertig ausbauen“, 01:27 „Stufe 2: lebende Stadt“, 01:28: falls früher fertig, mit Stufe 3 weitermachen.
+- Das Fundament war seit 10.12. gebaut. Behoben sind drei der vier Reste aus Bauzettel 5c und zwei gefundene Fehler (`?ort=` ließ die Seite nicht laden; Anzeige „Schritte, ms“ immer 0). Die Schutzfrage nach dem Speichern bleibt, wie der Bauzettel sie verlangt. Einzelheiten: `bauzettel-fundament.md` 5d.
+- Die Entscheidungen vom 10.12. zu Fundament, Kartenrunde und Stufe 2 stehen im Gesamtplan (Claude Doc), nicht in dieser Liste.
+

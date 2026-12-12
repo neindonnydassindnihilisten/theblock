@@ -174,6 +174,20 @@ Okay 18:46 („fang schonmal an zu bauen, was sicher gebaut werden kann“). Geb
 - **Nicht geprüft (geht hier nicht):** Maus fangen, Vollbild und Tastensperre im echten Browser; flüssiges Laufen. Das prüft Dudel. Strg+W auf Windows ist weiter offen.
 - **Gemessen von Dudel (10.12., 20:53, Mac):** läuft mit 120 Bildern je Sekunde. 20:54: Vollbild, Maus und Pause laufen „bis jetzt ja“ wie gewollt. Noch offen: Tastentabelle ansehen, Strg+W auf Windows.
 
+## 5d. Reste aus 5c behoben (12.12.2026, 02:31; Auftrag 2026-12-12-0123-fundament-rest, Okay 01:24 „Fundament fertig ausbauen“)
+- **Vorher neu gelaufen:** `test/fundament.cjs` 9 von 9, Gegenproben 30 von 30, FU10 an der Datei vom 10.12. 19 von 19; Neubau der Datei vom 10.12. Byte-gleich.
+- **Prüfung zuerst:** FU10 um fünf Teile erweitert (24 Teile). Ausgangswert an der Datei vom 10.12.: **19 von 24** (`art/karte3/fundament/ausgangswert-rest-1212.txt`).
+- **Behoben in `tools/grund/grund_motor.html`:**
+  1. Prüfadressen (`?ort=`, `?x=&z=`, `?gier=`, `?neig=`, `?uhr=`) wirken nur noch mit `?entwickler=1`. Dabei gefunden: `?ort=` ließ die Seite gar nicht laden (der Sprung lief, bevor die Stadt gebaut war); er läuft jetzt nach dem Laden.
+  2. Zweimal Esc schnell hintereinander zählt zweimal. Die Sperre von 0,35 s gilt nur noch, wenn der Browser selbst die Maus oder das Vollbild freigegeben hat.
+  3. Scheitert das Laden, bleiben die Probe-Punkte an.
+  4. Gefunden mit `tools/pruef_kommentar.py`: Die Entwickler-Anzeige „Schritte, ms“ zeigte immer 0 (die Zeile stand in einem Kommentar). Behoben.
+- **Nicht geändert:** Die Schutzfrage kommt weiter immer, auch direkt nach dem Speichern (so steht es in 2.8).
+- **Jetzt:** FU10 **24 von 24**, Gegenproben FU10 **15 von 15** rot am richtigen Teil (6 neue), Kern 9 von 9. FU11: Sturzkarte alle Arten 0, Reste-Prüfung 0. Bildrunde: unter 0,1 % abweichende Bildpunkte gegen die Bilder vom 10.12.
+- **Spieldatei:** `dist/der-block-fundament.html` (sha1 6146fe3927b3), im Projektordner `0-spielversionen/2026-12-12-0235_fundament-rest.html`.
+- **Kein zweiter Prüfer:** kleine Fixes, je mit eigenem Prüfteil und Gegenprobe (Regel „Prüfen nach Größe des Schritts“).
+- **Weiter offen (nur Dudel):** Tastentabelle ansehen (2.7), Strg+W auf Windows messen, flüssiges Laufen.
+
 ## 6. Woran fertig
 - FU1 bis FU11 grün, alle Gegenproben rot.
 - Dudel kann die neue Datei öffnen, läuft wie in der Grundfassung durch die Stadt, und die Tasten tun, was in Teil F steht.

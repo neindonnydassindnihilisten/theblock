@@ -15,6 +15,12 @@
   2. `python3 tools/abnahme.py` (muss ohne Fehler laufen)
   3. `python3 tools/regelcheck.py vollstaendig`
 
+## Zuerst (12.12.2026, 02:31): Fundament-Reste behoben – Auftrag 2026-12-12-0123-fundament-rest (01:23)
+- Zweig `claude/project-thread-dlhx70` (Basis: Kartenrunde S1). Der Bauzettel Fundament war seit 10.12. gebaut; behoben sind die Reste aus 5c und zwei gefundene Fehler. Einzelheiten `docs/plan/bauzettel-fundament.md` 5d.
+- Spieldatei `dist/der-block-fundament.html` (sha1 6146fe3927b3). Prüfen: `node test/fundament.cjs` (9/9), aus einem Arbeitsordner `node …/test/fundament-welt.cjs <datei>` (24/24), Gegenproben `test/fundament-welt-gegenproben.cjs` (15/15 rot).
+- Prüfadressen (`?ort=`, `?x=&z=`, `?uhr=`) wirken nur noch mit `?entwickler=1`.
+- Danach in diesem Zweig: Stufe 2 „Die Stadt lebt“, Teil Leute – Bauzettel `docs/plan/bauzettel-stufe2-leute.md` (Okay: Auswahl „Stufe 2: lebende Stadt“, 01:27).
+
 ## Zuerst (10.12.2026, abends): Kartenrunde Stufe 1 – Auftrag 2026-12-10-2136-kartenrunde-s1
 - Bauzettel: Doc „THE BLOCK – Bauzettel Karte (Stufe 1, Kartenrunde)“ (Kopie `docs/plan/bauzettel-kartenrunde-s1.md`), Bauliste B1-K1e und B1-K1f im Gesamtplan.
 - Weg (Frage 1): **Datenschicht mit Platzhalter-Kästen**, der Generator läuft nicht neu. `python3 tools/karte3/kartenrunde_s1.py` → `art/karte3/kartenrunde-s1.json` (Bauten, Orte, Linien, Regeln) und `art/karte3/kartenrunde-s1/haeuser.json` + `wirtschaft.json` (Kopien; die Originale bleiben).

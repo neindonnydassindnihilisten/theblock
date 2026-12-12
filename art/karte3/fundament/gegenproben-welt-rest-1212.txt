@@ -1,0 +1,17 @@
+rot (gut) pause_ohne_wirkung: Esc: Pause hält die Uhr an, Esc noch einmal läuft weiter | Entwickler-Modus: U +1 h über springe, K Flug an/aus, H Hilfen, Sprungpunkt | Flug: Leertaste hoch, Strg links runter | Speichern/Laden: Stand und Sicherung, gleiche Prüfsumme, veränderter Stand abgelehnt | zweimal Esc schnell: beide zählen; nach Freigabe der Maus durch den Browser zählt Esc 0,35 s nicht
+rot (gut) q_e_drehen_wieder: Q dreht nicht | E dreht nicht
+rot (gut) entwickler_immer: ohne Entwickler-Modus: U, K, H, N, X wirkungslos
+rot (gut) uhr_im_zeichnen: Esc: Pause hält die Uhr an, Esc noch einmal läuft weiter | Starttafel: Welt steht bis zum Knopf, dann läuft sie; ?entwickler=1 schaltet den Modus
+rot (gut) vier_sichten: V wechselt reihum 1 → 2 → 0 → 1 → 2
+rot (gut) ohne_sicherung: Speichern/Laden: Stand und Sicherung, gleiche Prüfsumme, veränderter Stand abgelehnt
+rot (gut) ohne_schutzfrage: Schutzfrage „Seite verlassen?“ gesetzt
+rot (gut) steht_nicht_gespeichert: Speichern/Laden: Stand und Sicherung, gleiche Prüfsumme, veränderter Stand abgelehnt | Laden stellt die Bodenhöhe wieder her (unter der Brücke bleibt unten); __taste da
+rot (gut) uhr_rueckwaerts: Uhr-Haken des Lichts: vorwärts als Zeitsprung, rückwärts abgelehnt
+rot (gut) esc_sperre_immer: zweimal Esc schnell: beide zählen; nach Freigabe der Maus durch den Browser zählt Esc 0,35 s nicht
+rot (gut) esc_sperre_nie: zweimal Esc schnell: beide zählen; nach Freigabe der Maus durch den Browser zählt Esc 0,35 s nicht
+rot (gut) probe_aus_bei_fehler: Laden gescheitert: Probe-Punkte bleiben an; Laden gelungen: aus
+rot (gut) adresse_ohne_modus: Prüfadressen ohne Entwickler-Modus wirkungslos (Start, 8 Uhr)
+rot (gut) adresse_tot: Prüfadressen mit ?entwickler=1 wirken (Sprungpunkt 5, 11 Uhr)
+rot (gut) anzeige_tot: Entwickler-Anzeige zählt die Schritte je Bild (nicht immer 0)
+Gegenproben FU10: 15 von 15 rot am richtigen Teil
+rc=0
