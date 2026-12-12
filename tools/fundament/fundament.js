@@ -70,7 +70,7 @@
     zelle(x, z) { return Math.floor(x / ZELLE) * 65536 + Math.floor(z / ZELLE); }
     figur(id, x, z) {
       let f = this.f.get(id); const k = this.zelle(x, z);
-      if (!f) { f = { id, x, z, st: 'fern', k: null, h: streu(id) }; this.f.set(id, f); this.n.fern++; }
+      if (!f) { f = { id, x, z, st: 'fern', k: null, h: streu(id), neu: true }; this.f.set(id, f); this.n.fern++; }   // neu: noch nie eingestuft (Stufe 2, 12.12.: wer aus einer Tür tritt, wird auch im Bild sofort eingestuft)
       f.x = x; f.z = z; if (f.k !== k) { if (f.k !== null) { const c = this.zellen.get(f.k); c.delete(f); if (!c.size) this.zellen.delete(f.k); } let c = this.zellen.get(k); if (!c) this.zellen.set(k, c = new Set()); c.add(f); f.k = k; }
     }
     weg(id) { const f = this.f.get(id); if (!f) return; this.n[f.st]--; const c = this.zellen.get(f.k); c.delete(f); if (!c.size) this.zellen.delete(f.k); this.f.delete(id); }
@@ -103,19 +103,19 @@
       const sollMittel = new Set(res.map(f => f.id).concat(mittelKand.slice(0, K.kontingentMittel - res.length).map(f => f.id)));
       const soll = (f) => sollNah.has(f.id) ? 'nah' : sollMittel.has(f.id) ? 'mittel' : 'fern';
       const ab = [], auf = [];
-      for (const f of this.f.values()) { const s = soll(f); if (s !== f.st) (RANG[s] > RANG[f.st] ? ab : auf).push([f, s]); }
+      for (const f of this.f.values()) { const s = soll(f); if (s !== f.st) (RANG[s] > RANG[f.st] ? ab : auf).push([f, s]); else f.neu = false; }
       ab.sort((a, b) => b[0].d - a[0].d || (a[0].id < b[0].id ? -1 : 1)); auf.sort((a, b) => a[0].d - b[0].d || (a[0].id < b[0].id ? -1 : 1));
       let w = 0;
-      const setze = (f, s) => { if ((f.st === 'nah' || s === 'nah') && this.imBild(f.x, f.z)) return;   // nie im Bild auftauchen oder verschwinden (Grundsatz 8)
-        const von = f.st; this.n[von]--; this.n[s]++; f.st = s; w++; for (const h of this.hoerer) h(f.id, von, s); };
+      const setze = (f, s) => { if ((f.st === 'nah' || s === 'nah') && !f.neu && this.imBild(f.x, f.z)) return;   // nie im Bild auftauchen oder verschwinden (Grundsatz 8); eine neue Figur wird einmal ohne diese Sperre eingestuft
+        const von = f.st; this.n[von]--; this.n[s]++; f.st = s; f.neu = false; w++; for (const h of this.hoerer) h(f.id, von, s); };
       for (const [f, s] of ab) { if (w >= K.wechselJeRunde) break; setze(f, s); }
       for (const [f, s] of auf) { if (w >= K.wechselJeRunde) break; if (this.n[s] >= (s === 'nah' ? K.kontingentNah : K.kontingentMittel)) continue; setze(f, s); }
       this.wechselLetzteRunde = w;
     }
-    lies() { return { spieler: [...this.spielerL].map(([id, s]) => [id, s.x, s.z]), figuren: [...this.f.values()].map(f => [f.id, f.x, f.z, f.st]), heber: this.heber.map(h => [h.x, h.z, h.r, h.bis]) }; }
+    lies() { return { spieler: [...this.spielerL].map(([id, s]) => [id, s.x, s.z]), figuren: [...this.f.values()].map(f => f.neu ? [f.id, f.x, f.z, f.st, 1] : [f.id, f.x, f.z, f.st]), heber: this.heber.map(h => [h.x, h.z, h.r, h.bis]) }; }
     pruefe(d) {
       if (!d || !Array.isArray(d.spieler) || !Array.isArray(d.figuren) || !Array.isArray(d.heber)) return false;
-      if (!d.figuren.every(f => Array.isArray(f) && f.length === 4 && typeof f[0] === 'string' && zahl(f[1]) && zahl(f[2]) && f[3] in RANG)) return false;
+      if (!d.figuren.every(f => Array.isArray(f) && (f.length === 4 || (f.length === 5 && f[4] === 1)) && typeof f[0] === 'string' && zahl(f[1]) && zahl(f[2]) && f[3] in RANG)) return false;
       if (!d.spieler.every(s => Array.isArray(s) && s.length === 3 && typeof s[0] === 'string' && zahl(s[1]) && zahl(s[2])) || !d.heber.every(h => Array.isArray(h) && h.length === 4 && h.every(zahl))) return false;
       if (new Set(d.figuren.map(f => f[0])).size !== d.figuren.length || new Set(d.spieler.map(s => s[0])).size !== d.spieler.length) return false;   // feste Nummern sind eindeutig
       const n = { nah: 0, mittel: 0, fern: 0 }; for (const f of d.figuren) n[f[3]]++;
@@ -123,7 +123,7 @@
     }
     schreibe(d) {
       this.spielerL = new Map(d.spieler.map(s => [s[0], { x: s[1], z: s[2] }])); this.f = new Map(); this.zellen = new Map(); this.n = { nah: 0, mittel: 0, fern: 0 };
-      for (const [id, x, z, st] of d.figuren) { this.figur(id, x, z); const f = this.f.get(id); this.n.fern--; this.n[st]++; f.st = st; }
+      for (const [id, x, z, st, neu] of d.figuren) { this.figur(id, x, z); const f = this.f.get(id); this.n.fern--; this.n[st]++; f.st = st; f.neu = neu === 1; }
       this.heber = d.heber.map(h => ({ x: h[0], z: h[1], r: h[2], bis: h[3] }));
     }
   }

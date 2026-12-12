@@ -1,0 +1,273 @@
+// THE BLOCK – Rechenkern „Leute“ für Stufe 2 (Auftrag 2026-12-12-0127-stufe2-leute, Bauzettel docs/plan/bauzettel-stufe2-leute.md, Runde 2).
+// Okay: Auswahl „Stufe 2: lebende Stadt“ (Dudel, 12.12., 01:27).
+// Benannte mit Tagesplan auf den drei Stufen des Fundaments. Läuft ohne Bild in Node und im Browser; kennt weder Zeichnen noch Tasten.
+// Grundsätze (verbindungen.md Abschnitt 2): ein System, einmal angemeldet; eigener Takt und eigene Uhr gibt es nicht; fester Zufall je Person und Tag
+// (ausgewählt, nicht ausgeführt); derselbe Ablauf auf allen Stufen, nur die Schrittweite ist anders; nichts hängt ewig.
+// Zeit: Die Uhr läuft 30-mal schneller als echt. Fern reist eine Person in Spielzeit (1,4 m je Spielsekunde), nah und mittel geht sie in echtem Schritt
+// (1,4 m je echter Sekunde) – sonst sähe man sie rasen. Wer in der Nähe des Spielers geht, kommt deshalb später an; der Plan fängt das ab.
+// Alle Zahlen des Tagesablaufs stehen in daten/tagesablauf.json (Platzhalter), nicht hier.
+(function (wurzel) {
+  'use strict';
+  const F = (typeof module === 'object' && module.exports) ? require('../fundament/fundament.js') : wurzel.Fundament;
+  const AUSSEN = new Set(['platz', 'gruen', 'halt', 'taxistand', 'telefonzelle']);                 // hier steht man draußen und bleibt eine Figur
+  const GAST = new Set(['kneipe', 'hafenkneipe', 'club', 'cafe', 'gaststaette_schale', 'imbiss', 'currywurst', 'kiosk', 'spaeti', 'spielhalle', 'wettbuero', 'fitness', 'boxkeller', 'jugendtreff']);
+  const WEGE_JE_RUNDE = 6, SPEICHER_MAX = 30000, FAHRT_AUS = 12 * 60;                              // Wegsuchen je Runde; gemerkte Wege; Fahrt nach auswärts (Spielsekunden, Platzhalter)
+  const wurzel2 = (dx, dz) => Math.sqrt(dx * dx + dz * dz);                                        // ohne Math.hypot (nicht überall bitgleich)
+  const mix = (r, w) => r[0] + (r[1] - r[0]) * w;
+  const tagart = (wt) => wt < 5 ? 'werktag' : wt === 5 ? 'samstag' : 'sonntag';
+
+  function neu(W, o) {
+    const B = o.bev, T = o.plan, NP = o.netz.punkte.slice(), nK = NP.length, V = T.gehen_m_je_s;   // NP: Netzpunkte, dahinter (ab nK) die Stehplätze der Orte im Freien
+    // ---------- Orte ----------
+    const O = B.orte.map((q, i) => ({ id: q.id, nr: i, art: q.art, x: q.x, y: q.y, k: q.k, v: q.v, pl: q.pl || 0, gast: GAST.has(q.art), aussen: AUSSEN.has(q.art) }));
+    const AUS = O.length, ortNr = new Map(O.map(q => [q.id, q.nr])), bahnhof = ortNr.get('O:bahnhof'), halte = O.filter(q => q.art === 'halt');
+    const bel = new Int32Array(AUS + 1), belPers = new Int32Array(AUS + 1);                        // Leute am Ort; davon Personal
+    const luft = (a, b) => wurzel2(O[a].x - O[b].x, O[a].y - O[b].y);
+    // ---------- Stehplätze im Freien: Platz, Grün, Haltestelle, Taxistand, Telefonzelle. Man geht vom Netzpunkt gerade zu seinem Platz (kein Sprung im Bild). ----------
+    // Ein Stehplatz gilt nur, wenn der gerade Weg dorthin frei ist (die Spieldatei prüft Hauswände, Fahrbahn und Wasser); sonst steht man am Netzpunkt.
+    const STEH = { platz: [24, 3, 12], gruen: [12, 2, 8], halt: [8, 1, 3], taxistand: [4, 1, 2], telefonzelle: [2, .8, .9] }, vk = [], freiGerade = o.frei || (() => true);   // Zahl, Radius von und bis (Platzhalter)
+    for (const q of O) { q.steh = [q.k]; if (!q.aussen) continue; const S = STEH[q.art], kn = NP[q.k], liste = [];
+      if (wurzel2(q.x - kn[0], q.y - kn[1]) <= 45) for (let i = 0; i < S[0]; i++) { const a = i * 2.399963, r = S[1] + (S[2] - S[1]) * Math.sqrt((i + .5) / S[0]), x = Math.round((q.x + Math.cos(a) * r) * 10) / 10, z = Math.round((q.y + Math.sin(a) * r) * 10) / 10;
+        if (freiGerade(kn[0], kn[1], x, z)) { liste.push(NP.length); NP.push([x, z]); vk.push(q.k); } }
+      if (!liste.length) for (let i = 0; i < Math.min(S[0], 8); i++) { const a = i * 2.399963, r = 0.6 + 1.4 * Math.sqrt((i + .5) / 8), x = Math.round((kn[0] + Math.cos(a) * r) * 10) / 10, z = Math.round((kn[1] + Math.sin(a) * r) * 10) / 10;   // sonst dicht um den Netzpunkt
+        if (freiGerade(kn[0], kn[1], x, z)) { liste.push(NP.length); NP.push([x, z]); vk.push(q.k); } }
+      if (liste.length) q.steh = liste; }
+    const stehplatz = (p, k) => { const s = O[k].steh; return s.length === 1 ? s[0] : s[Math.floor(F.wuerfel('steh', p.id, k) * s.length)]; };
+    // ---------- Gehwegnetz: Nachbarn je Punkt, kürzester Weg (A*) ----------
+    const grad = new Int32Array(nK + 1); for (const e of o.netz.kanten) { grad[e[0] + 1]++; grad[e[1] + 1]++; } for (let i = 0; i < nK; i++) grad[i + 1] += grad[i];
+    const nach = new Int32Array(grad[nK]), lang = new Float64Array(grad[nK]), fuell = grad.slice(0, nK);
+    for (const e of o.netz.kanten) { const l = wurzel2(NP[e[0]][0] - NP[e[1]][0], NP[e[0]][1] - NP[e[1]][1]); nach[fuell[e[0]]] = e[1]; lang[fuell[e[0]]++] = l; nach[fuell[e[1]]] = e[0]; lang[fuell[e[1]]++] = l; }
+    const gW = new Float64Array(nK), vor = new Int32Array(nK), marke = new Int32Array(nK), fertig = new Int32Array(nK), hk = [], hf = []; let stempel = 0;
+    const messung = { wegsuchen: 0, wegMs: 0, gemerkt: 0 };
+    function suche(a, b) {
+      if (a === b) return [a];
+      const t0 = (typeof performance !== 'undefined' ? performance.now() : 0); stempel++; const bx = NP[b][0], bz = NP[b][1]; let n = 0;
+      const vorn = (i, j) => hf[i] < hf[j] || (hf[i] === hf[j] && hk[i] < hk[j]);
+      const rein = (k, f) => { let i = n++; hk[i] = k; hf[i] = f; while (i > 0) { const e = (i - 1) >> 1; if (!vorn(i, e)) break; const tk = hk[i], tf = hf[i]; hk[i] = hk[e]; hf[i] = hf[e]; hk[e] = tk; hf[e] = tf; i = e; } };
+      const raus = () => { const k = hk[0]; n--; if (n > 0) { hk[0] = hk[n]; hf[0] = hf[n]; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < n && vorn(l, m)) m = l; if (r < n && vorn(r, m)) m = r; if (m === i) break; const tk = hk[i], tf = hf[i]; hk[i] = hk[m]; hf[i] = hf[m]; hk[m] = tk; hf[m] = tf; i = m; } } return k; };
+      gW[a] = 0; marke[a] = stempel; vor[a] = -1; rein(a, wurzel2(NP[a][0] - bx, NP[a][1] - bz)); let gefunden = false;
+      while (n > 0) { const k = raus(); if (fertig[k] === stempel) continue; fertig[k] = stempel; if (k === b) { gefunden = true; break; }
+        for (let j = grad[k]; j < grad[k + 1]; j++) { const m = nach[j]; if (fertig[m] === stempel) continue; const g = gW[k] + lang[j];
+          if (marke[m] !== stempel || g < gW[m]) { marke[m] = stempel; gW[m] = g; vor[m] = k; rein(m, g + wurzel2(NP[m][0] - bx, NP[m][1] - bz)); } } }
+      messung.wegsuchen++; if (t0) messung.wegMs += performance.now() - t0;
+      if (!gefunden) return null; const w = []; for (let k = b; k !== -1; k = vor[k]) w.push(k); return w.reverse();
+    }
+    const gemerkt = new Map();
+    function wegZwischen(a, b) {                                                                   // Ort → Ort, als Liste von Netzpunkten; gemerkt, hin wie zurück derselbe Weg
+      const hin = a <= b, key = hin ? a * 8192 + b : b * 8192 + a; let w = gemerkt.get(key);
+      if (!w) { w = suche(O[hin ? a : b].k, O[hin ? b : a].k) || [O[hin ? a : b].k, O[hin ? b : a].k]; if (gemerkt.size >= SPEICHER_MAX) gemerkt.clear(); gemerkt.set(key, w); messung.gemerkt = gemerkt.size; }
+      return hin ? w.slice() : w.slice().reverse();
+    }
+    const wegLaenge = (w, ab = 0) => { let l = 0; for (let i = ab; i < w.length - 1; i++) l += wurzel2(NP[w[i + 1]][0] - NP[w[i]][0], NP[w[i + 1]][1] - NP[w[i]][1]); return l; };
+    // ---------- Personen ----------
+    const nrVon = (id) => (id === undefined || id === null) ? -1 : (ortNr.has(id) ? ortNr.get(id) : -1);
+    const P = B.personen.map((d, i) => {
+      const heim = ortNr.get(d.h), p = { nr: i, id: d.id, d, heim, ort: heim, tun: 'zuhause', x: O[heim].x, z: O[heim].y, modus: null, weg: null, wi: 0, ws: 0, von: -1, ziel: -1, dann: -1, an: 0, r: 0, w: -1, tag: null, plan: null, ersatz: -1, ersatzBlock: -1, seit: 0, tor: -1 };
+      p.ref = { h: heim, ek: nrVon(d.ek), ki: nrVon(d.ki), kn: nrVon(d.kn), gr: nrVon(d.gr), rv: nrVon(d.rv), ar: -1 };
+      if (d.l === 'arbeit' && d.ar) { if (d.ar === 'aus:auto') p.ref.ar = AUS; else if (d.ar === 'aus:bahn') { p.ref.ar = AUS; p.tor = bahnhof; } else p.ref.ar = nrVon(d.ar); }
+      else if (d.l === 'schule' && d.d) { p.ref.ar = AUS; p.tor = bahnhof;                           // Schulen stehen nicht in der Karte: unter 18 zur nächsten Haltestelle, sonst zum Bahnhof (Platzhalter)
+        if (d.a < 18 && halte.length) { let best = Infinity; for (const h of halte) { const e = wurzel2(h.x - O[heim].x, h.y - O[heim].y); if (e < best) { best = e; p.tor = h.nr; } } } }
+      return p;
+    });
+    const L = { personen: P, orte: O, AUS, messung, beobachte: null, wegZwischen, ortNr: (id) => nrVon(id), personal: (k) => belPers[k], belegung: (k) => bel[k] };
+    const sag = (art, p, d) => { if (L.beobachte) L.beobachte(art, p, d || {}); };
+    const sichtbar = o.sichtbar || ((x, z) => W.stufen.imBild(x, z));                               // die Spieldatei gibt eine genauere Probe mit (im Bild und nicht hinter einem Haus)
+    // ---------- Tagesplan: aus Person, Tag und Tabelle errechnet ----------
+    const modusFuer = (p, von, ziel) => { const e = luft(von, ziel); if (O[ziel].aussen || O[von].aussen) return 'fuss'; if (p.d.auto && e >= T.auto_ab_m) return 'auto'; if (p.d.rad && e >= T.rad_ab_m) return 'rad'; return 'fuss'; };
+    const reise = (von, ziel, m) => Math.max(120, luft(von, ziel) * T.umweg / (m === 'auto' ? T.auto_m_je_s : m === 'rad' ? T.rad_m_je_s : V));      // Spielsekunden
+    function vorlauf(p, ziel) { if (ziel === AUS) return p.tor < 0 ? 2 : Math.ceil(reise(p.heim, p.tor, 'fuss') / 60) + 2; return Math.ceil(reise(p.heim, ziel, modusFuer(p, p.heim, ziel)) / 60) + 2; }
+    const rolle = (p) => (p.d.g && T.rollen[p.d.g]) ? p.d.g : p.d.l;
+    function zeilen(name, ta) { const r = T.rollen[name]; if (!r) return []; const eig = r[ta] || r.alle || []; return r.wie ? eig.concat(zeilen(r.wie, ta)) : eig; }
+    function roh(p, tag) {                                                                          // Blöcke eines Tages in Minuten ab 0 Uhr; dürfen über 24 Uhr hinausgehen
+      const wt = (((W.uhr.wochentag0 + tag) % 7) + 7) % 7, ta = tagart(wt), d = p.d, R = []; let dEnde = null, hatDienst = false;
+      const frei = (a, b) => R.every(x => b <= x.a || a >= x.b);
+      (d.korb ? T.rollen.korb.alle : []).concat(zeilen(rolle(p), ta)).forEach((e, k) => {
+        if (e.was === 'dienst') { if (hatDienst) return; hatDienst = true; if (!d.d || p.ref.ar < 0 || !(wt < 5 || (wt === 5 && d.sa) || (wt === 6 && d.so))) return;
+          let a = d.d[0], b = d.d[1]; if (b <= a) b += 1440; a -= vorlauf(p, p.ref.ar); if (!frei(a, b)) return; R.push({ a, b, was: p.ref.ar === AUS ? 'auswaerts' : 'dienst', ort: p.ref.ar }); dEnde = b; return; }
+        const ort = e.ort.startsWith('O:') ? nrVon(e.ort) : p.ref[e.ort]; if (ort === undefined || ort < 0) return;
+        if (!(F.wuerfel('plan', p.id, tag, k, 'p') < e.p)) return;
+        let a; if (e.nach_dienst) { if (dEnde === null) return; a = dEnde + mix(e.nach_dienst, F.wuerfel('plan', p.id, tag, k, 'a')); } else a = mix(e.von, F.wuerfel('plan', p.id, tag, k, 'a'));
+        a = Math.round(a); const b = a + Math.round(mix(e.dauer, F.wuerfel('plan', p.id, tag, k, 'd'))); if (b <= a || !frei(a - 5, b + 5)) return; R.push({ a, b, was: e.was, ort });
+      });
+      return R;
+    }
+    function planVon(p, tag) {
+      const R = []; for (const x of roh(p, tag - 1)) if (x.b > 1440) R.push({ a: Math.max(0, x.a - 1440), b: Math.min(1440, x.b - 1440), was: x.was, ort: x.ort });
+      for (const x of roh(p, tag)) { const a = Math.max(0, x.a), b = Math.min(1440, x.b); if (b > a && R.every(y => b <= y.a || a >= y.b)) R.push({ a, b, was: x.was, ort: x.ort }); }
+      R.sort((u, v) => u.a - v.a); const r = T.rollen[rolle(p)], so = (r && r.sonst && p.ref[r.sonst] >= 0) ? p.ref[r.sonst] : p.heim, was = so === p.heim ? 'zuhause' : 'draussen', aus = []; let t = 0;
+      for (const x of R) { if (x.a > t) aus.push({ a: t, b: x.a, was, ort: so }); aus.push(x); t = x.b; }
+      if (t < 1440) aus.push({ a: t, b: 1440, was, ort: so }); return aus;
+    }
+    function planHeute(p, tag) { if (p.tag !== tag) { p.plan = planVon(p, tag); p.tag = tag; } return p.plan; }
+    function blockBei(p, t) { const tag = Math.floor(t / 86400), min = Math.floor((t - tag * 86400) / 60), pl = planHeute(p, tag); let bi = pl.findIndex(b => min >= b.a && min < b.b); if (bi < 0) bi = pl.length - 1; return { tag, min, bi, b: pl[bi] }; }
+    // ---------- Wecker: je Spielminute die Leute, bei denen sich etwas ändert ----------
+    const wecker = new Map(); let letzte = Math.floor(W.uhr.t / 60); let geher = [], schlange = [];
+    function stell(p, m) { m = Math.max(m, letzte + 1); p.w = m; let l = wecker.get(m); if (!l) wecker.set(m, l = []); l.push(p.nr); }
+    // ---------- kommen, gehen, fahren ----------
+    function stehe(p, k) { const q = O[k]; if (q.aussen) { const s = NP[stehplatz(p, k)]; p.x = s[0]; p.z = s[1]; } else { p.x = q.x; p.z = q.y; } }
+    function wegFuer(p, a, b) { const w = wegZwischen(a, b), sa = stehplatz(p, a), sb = stehplatz(p, b); if (sa !== w[0]) w.unshift(sa); if (sb !== w[w.length - 1]) w.push(sb); return w; }   // mit dem eigenen Stehplatz an beiden Enden
+    function betritt(p, k) { p.ort = k; p.modus = null; p.weg = null; p.von = -1; p.ziel = -1; p.an = 0; p.seit = 0; p.ws = 0; p.wi = 0;
+      if (k === AUS) { W.stufen.weg(p.id); return; } bel[k]++; if (p.ref.ar === k) belPers[k]++; stehe(p, k); if (O[k].aussen) W.stufen.figur(p.id, p.x, p.z); else W.stufen.weg(p.id); }
+    function verlasse(p) { const k = p.ort; if (k >= 0 && k < AUS) { bel[k]--; if (p.ref.ar === k) belPers[k]--; } }
+    function fahr(p, ziel, sek, modus) { const von = p.ort; verlasse(p); W.stufen.weg(p.id); p.von = von; p.ort = -1; p.modus = 'fahrt'; p.ziel = ziel; p.dann = -1; p.weg = null; p.an = W.uhr.t + sek; sag('start', p, { modus: modus || 'fahrt', von, ziel }); }
+    function gehLos(p, ziel, dann) { const von = p.ort; verlasse(p); p.von = von; p.ort = -1; p.modus = 'fuss'; p.ziel = ziel; p.dann = dann; p.weg = null; p.wi = 0; p.ws = 0; p.an = 0; p.seit = 0; p.r = W.runde;
+      if (!O[von].aussen) { p.x = NP[O[von].k][0]; p.z = NP[O[von].k][1]; } W.stufen.figur(p.id, p.x, p.z);   /* aus dem Haus: an der Tür; im Freien: von dort, wo man steht */ geher.push(p.nr); schlange.push(p.nr); sag('start', p, { modus: 'fuss', von, ziel: dann === AUS ? AUS : ziel }); }
+    function starte(p, ziel) {
+      const von = p.ort;
+      if (ziel === AUS) { if (p.tor < 0) return fahr(p, AUS, FAHRT_AUS, 'auto'); if (von === p.tor) return durchsTor(p); return gehLos(p, p.tor, AUS); }
+      if (von === AUS) { if (p.tor < 0) return fahr(p, ziel, FAHRT_AUS, 'auto');
+        let e = p.tor; if (O[e].aussen && sichtbar(O[e].x, O[e].y)) e = bahnhof;             // nie im Bild auftauchen: dann kommt man aus dem Bahnhof
+        betritt(p, e); if (e === ziel) return; return starte(p, ziel); }
+      if (von === ziel) return;
+      const m = modusFuer(p, von, ziel); if (m !== 'fuss') return fahr(p, ziel, reise(von, ziel, m), m); gehLos(p, ziel, -1);
+    }
+    function durchsTor(p) { verlasse(p); p.ort = -1; betritt(p, AUS); p.tun = 'auswaerts'; }
+    function ersatzOrt(p, k) { let best = -1, e = Infinity; for (const q of O) if (q.art === O[k].art && q.nr !== k && bel[q.nr] - belPers[q.nr] < q.pl) { const a = luft(k, q.nr); if (a < e) { e = a; best = q.nr; } } return best < 0 ? p.heim : best; }
+    function komm(p, k) {                                                                           // Ankunft zu Fuß oder nach einer Fahrt
+      const dann = p.dann; betritt(p, k); p.dann = -1; sag('ankunft', p, { ort: k });
+      if (dann === AUS && k === p.tor) { if (O[k].aussen) { p.tun = 'wartet'; p.seit = W.uhr.t; stell(p, letzte + 1); return; } durchsTor(p); weck(p); return; }
+      if (k !== AUS && O[k].gast && p.ref.ar !== k && bel[k] - belPers[k] > O[k].pl) { const c = blockBei(p, W.uhr.t); p.ersatz = ersatzOrt(p, k); p.ersatzBlock = c.tag * 100 + c.bi; }   // kein Platz: nächster Ort derselben Art, sonst nach Hause
+      weck(p);
+    }
+    function weck(p) {
+      const t = W.uhr.t;
+      if (p.modus === 'fahrt') { if (t < p.an) { stell(p, Math.ceil(p.an / 60)); return; } komm(p, p.ziel); return; }
+      const c = blockBei(p, t), soll = (p.ersatzBlock === c.tag * 100 + c.bi) ? p.ersatz : c.b.ort, ende = c.tag * 1440 + c.b.b;
+      if (p.modus === 'fuss') { const zielJetzt = p.dann === AUS ? AUS : p.ziel; if (zielJetzt !== soll) lenkUm(p, soll); stell(p, ende); return; }
+      if (p.tun === 'wartet' && soll === AUS) {                                                     // an der Haltestelle: weg, sobald keiner hinsieht; nach langer Wartezeit weiter zum Bahnhof (bis Bahnen fahren)
+        if (!sichtbar(p.x, p.z)) { durchsTor(p); stell(p, ende); return; }
+        if (t - p.seit >= T.warten_am_halt_min * 60 && p.ort !== bahnhof) { gehLos(p, bahnhof, AUS); p.tor = bahnhof; stell(p, ende); return; }
+        stell(p, letzte + 1); return; }
+      if (p.ort === soll) p.tun = c.b.was; else { starte(p, soll); if (p.modus === 'fahrt') { stell(p, Math.ceil(p.an / 60)); return; } if (p.ort === soll) p.tun = c.b.was; }
+      stell(p, ende);
+    }
+    function lenkUm(p, soll) {                                                                      // unterwegs und der Plan ist weiter: vom nächsten Netzpunkt aus neu
+      const zielOrt = soll === AUS ? (p.tor < 0 ? p.heim : p.tor) : soll; p.ziel = zielOrt; p.dann = (soll === AUS && p.tor >= 0) ? AUS : -1;
+      if (soll === AUS && p.tor < 0) p.ersatzHeim = 1;
+      if (!p.weg) return; const i = Math.min(p.wi, p.weg.length - 1), j = Math.min(i + 1, p.weg.length - 1), s0 = p.weg[j], kn = s0 >= nK ? vk[s0 - nK] : s0, rest = suche(kn, O[zielOrt].k) || [kn], sb = stehplatz(p, zielOrt); if (kn !== s0) rest.unshift(s0); if (sb !== rest[rest.length - 1]) rest.push(sb);
+      p.weg = i === j ? rest : [p.weg[i]].concat(rest); p.wi = 0; sag('weg', p, { laenge: wegLaenge(p.weg) - p.ws, umgelenkt: true });
+    }
+    function geh(p, m) {                                                                            // m Meter weiter auf dem Weg; true bei Ankunft
+      const w = p.weg; let i = p.wi, s = p.ws + m;
+      while (i < w.length - 1) { const a = NP[w[i]], b = NP[w[i + 1]], l = wurzel2(b[0] - a[0], b[1] - a[1]); if (s < l) { const f = s / l; p.x = a[0] + (b[0] - a[0]) * f; p.z = a[1] + (b[1] - a[1]) * f; p.wi = i; p.ws = s; return false; } s -= l; i++; }
+      const e = NP[w[w.length - 1]]; p.x = e[0]; p.z = e[1]; p.wi = w.length - 1; p.ws = 0; return true;
+    }
+    // ---------- Namenlose um den Spieler (Runde 3): eine Dichte, kein Tagesplan ----------
+    // Jedes Haus hat eine Zahl Namenloser (orte[].n). Wer draußen geht, fehlt so lange in seinem Haus: Haus + Unterwegs = immer dieselbe Summe.
+    // Sie entstehen an einer Tür (nie näher als abstand_min_m; im Bild nur ab im_bild_ab_m, so weit weg tritt jemand aus einer Haustür), gehen in echtem Schritt
+    // über das Gehwegnetz und verschwinden am Ziel in einer Tür.
+    // Ist um den Spieler noch niemand, wird die Straße sofort gefüllt; dann stehen sie schon mitten auf ihrem Weg. Das geschieht nie im Bild – außer nach einem
+    // Schnitt (Spielbeginn, Sprung des Spielers über 50 m, Zeitsprung): da wechselt das ganze Bild, und die Straße vor dem Spieler darf nicht leer sein.
+    const BL = o.belegung || null, nlAnfang = Int32Array.from(B.orte, q => q.n || 0), nl = nlAnfang.slice(); let NL = [], nlNr = 0, nlSchnittBis = -1; const nlLetzt = new Map(), SCHNITT_M2 = 50 * 50, SCHNITT_RUNDEN = 12;
+    const zn = BL ? W.zufall('namenlose') : null, GZ = 100, gitterH = new Map(), gitterZ = new Map();
+    if (BL) for (const q of O) { const bew = B.orte[q.nr].b || 0, g = (q.art === 'haus') ? (bew > 0 ? gitterH : null) : (q.aussen ? null : gitterZ); if (!g) continue;                 // Ziele nur mit Tür: im Freien verschwände man vor aller Augen
+      const k = Math.floor(q.x / GZ) * 4096 + Math.floor(q.y / GZ); let l = g.get(k); if (!l) g.set(k, l = []); l.push(q.nr); }
+    function imUmkreis(g, x, y, r, fn) { const r2 = r * r; for (let i = Math.floor((x - r) / GZ); i <= Math.floor((x + r) / GZ); i++) for (let j = Math.floor((y - r) / GZ); j <= Math.floor((y + r) / GZ); j++) { const l = g.get(i * 4096 + j); if (!l) continue;
+      for (const k of l) { const dx = O[k].x - x, dy = O[k].y - y, d2 = dx * dx + dy * dy; if (d2 <= r2) fn(k, d2); } } }
+    function nlSoll(sx, sy) {                                                                       // so viele sollen um diesen Spieler zu Fuß unterwegs sein
+      const h = W.uhr.stunde, h0 = Math.floor(h) % 24, f = h - Math.floor(h), tab = BL.je_1000[tagart(W.uhr.wochentag0)], je = tab[h0] + (tab[(h0 + 1) % 24] - tab[h0]) * f;
+      const nv = BL.nacht_von_bis, nacht = nv[0] > nv[1] ? (h >= nv[0] || h < nv[1]) : (h >= nv[0] && h < nv[1]); let s = 0;
+      imUmkreis(gitterH, sx, sy, BL.umkreis_m, (k) => { const v = O[k].v; s += B.orte[k].b * (BL.gebiet_faktor[v] || 1) * (nacht ? (BL.nacht_faktor[v] || 1) : 1); });
+      return Math.min(BL.hoechstens, Math.round(s * je / 1000));
+    }
+    function nlNeu(sx, sy, erst, schnitt) {                                                                  // einer mehr; false, wenn sich kein passender Weg findet
+      const H = [], Z = []; let summe = 0;
+      imUmkreis(gitterH, sx, sy, BL.abstand_max_m, (k) => { if (nl[k] > 0) { H.push(k); summe += nl[k]; } }); if (!H.length) return false;
+      H.sort((a, b) => a - b);
+      for (let versuch = 0; versuch < 6; versuch++) {
+        let r = zn.zahl() * summe, heim = H[H.length - 1]; for (const k of H) { r -= nl[k]; if (r < 0) { heim = k; break; } }
+        const art = zn.zahl(), heimweg = art < BL.anteil_heimweg, besuch = !heimweg && art < BL.anteil_heimweg + BL.anteil_besuch;
+        Z.length = 0; imUmkreis(besuch ? gitterH : gitterZ, O[heim].x, O[heim].y, BL.ziel_bis_m, (k) => { if (k !== heim) Z.push(k); }); if (!Z.length) continue;
+        Z.sort((a, b) => a - b); const fremd = Z[zn.ganz(Z.length)], von = heimweg ? fremd : heim, ziel = heimweg ? heim : fremd, ort = zn.zahl();
+        const dx = O[von].x - sx, dy = O[von].y - sy, d = wurzel2(dx, dy);
+        if (!erst && (d < BL.abstand_min_m || d > BL.abstand_max_m || (d < BL.im_bild_ab_m && sichtbar(O[von].x, O[von].y)))) continue;   // aus einer Tür im Bild treten sie nur weit weg
+        const weg = wegZwischen(von, ziel), lg = wegLaenge(weg); if (lg < BL.weg_min_m || lg > BL.weg_max_m) continue;
+        const n = { nr: ++nlNr, id: '', heim, ziel, x: NP[weg[0]][0], z: NP[weg[0]][1], r: W.runde, ws: 0, wi: 0, weg }; n.id = 'n' + n.nr;
+        if (erst) { geh(n, ort * lg * 0.9); const ex = n.x - sx, ez = n.z - sy; if (ex * ex + ez * ez < 144 || (!schnitt && sichtbar(n.x, n.z))) { nlNr--; continue; } const w = n.weg.slice(n.wi); n.weg = w; n.wi = 0; }
+        nl[heim]--; NL.push(n); W.stufen.figur(n.id, n.x, n.z); sag('namenlos', n, { erst: !!erst }); return true;
+      }
+      return false;
+    }
+    function nlWeg(n, grund) { nl[n.heim]++; W.stufen.weg(n.id); sag('namenlos_weg', n, { grund }); }
+    function nlTakt(nurErst) {                                                                      // einmal je Spielminute; dazwischen (nurErst) nur die erste Belegung nach einem Sprung
+      const S = [...W.stufen.spielerL].sort((a, b) => a[0] < b[0] ? -1 : 1);
+      if (!S.length) { if (NL.length) { for (const n of NL) nlWeg(n, 'kein_spieler'); NL = []; } return; }
+      for (const [, s] of S) { const r2 = (BL.abstand_max_m + 60) * (BL.abstand_max_m + 60); let da = 0; for (const n of NL) { const dx = n.x - s.x, dz = n.z - s.z; if (dx * dx + dz * dz <= r2) da++; }
+        if (nurErst && da > 0) continue; const soll = nlSoll(s.x, s.z), erst = da === 0 && soll >= 8; if (nurErst && !erst) continue; const neu = erst ? soll : Math.min(BL.neu_je_spielminute, soll - da);
+        for (let i = 0; i < neu && NL.length < BL.hoechstens * S.length; i++) if (!nlNeu(s.x, s.z, erst, W.runde <= nlSchnittBis)) break; }
+    }
+    function nlSchnitt() {                                                                          // jede Runde: ist ein Spieler gesprungen oder neu da? Dann zählt die nächste erste Belegung als Schnitt
+      let neu = false; for (const [id, s] of W.stufen.spielerL) { const a = nlLetzt.get(id); if (!a) { nlLetzt.set(id, [s.x, s.z]); neu = true; continue; } const dx = s.x - a[0], dz = s.z - a[1]; if (dx * dx + dz * dz > SCHNITT_M2) neu = true; a[0] = s.x; a[1] = s.z; }
+      if (nlLetzt.size > W.stufen.spielerL.size) for (const id of [...nlLetzt.keys()]) if (!W.stufen.spielerL.has(id)) nlLetzt.delete(id);
+      if (!neu) return; nlSchnittBis = W.runde + SCHNITT_RUNDEN; if (!NL.length) return;                // wer jetzt weit weg von allen Spielern ist, macht Platz
+      const r2 = (BL.abstand_max_m + 60) * (BL.abstand_max_m + 60), S = [...W.stufen.spielerL.values()];
+      NL = NL.filter(n => { if (S.some(s => (n.x - s.x) * (n.x - s.x) + (n.z - s.z) * (n.z - s.z) <= r2)) return true; nlWeg(n, 'schnitt'); return false; });
+    }
+    function nlSchritt() {                                                                          // gehen; am Ziel oder weit weg vom Spieler (fern) verschwinden
+      let fort = 0;
+      for (const n of NL) { const st = W.stufen.ist(n.id);
+        if (st === 'fern' || !st) { if (W.runde - n.r >= 30) { n.fort = 'fern'; fort++; } continue; }
+        if ((W.runde + n.nr) % 60 === 0) { let d2 = Infinity; for (const s of W.stufen.spielerL.values()) { const a = (n.x - s.x) * (n.x - s.x) + (n.z - s.z) * (n.z - s.z); if (a < d2) d2 = a; }   // einmal je Sekunde: weit weg und nicht zu sehen → macht Platz für einen näheren
+          if (d2 > BL.weg_ab_m * BL.weg_ab_m && !sichtbar(n.x, n.z)) { n.fort = 'weit'; fort++; continue; } }
+        if (!W.stufen.istDran(n.id)) continue; const sek = (W.runde - n.r) * F.DT; n.r = W.runde;
+        if (geh(n, V * sek)) { n.fort = 'ziel'; fort++; } else W.stufen.figur(n.id, n.x, n.z); }
+      if (fort) { NL = NL.filter(n => { if (n.fort) nlWeg(n, n.fort); return !n.fort; }); }
+    }
+    L.namenlose = () => NL; L.namenloseIm = (k) => nl[k]; L.namenloseSoll = (x, z) => BL ? nlSoll(x, z) : 0;
+    // ---------- eine Runde ----------
+    function schritt(W) {
+      const jetzt = Math.floor(W.uhr.t / 60), neueMinute = letzte < jetzt;
+      while (letzte < jetzt) { letzte++; const l = wecker.get(letzte); if (!l) continue; wecker.delete(letzte); l.sort((a, b) => a - b); for (const nr of l) { const p = P[nr]; if (p.w === letzte) weck(p); } }
+      let n = 0; while (schlange.length && n < WEGE_JE_RUNDE) { const p = P[schlange.shift()]; if (p.modus !== 'fuss' || p.weg) continue; n++; p.weg = wegFuer(p, p.von, p.ziel); p.wi = 0; p.ws = 0; p.r = W.runde; sag('weg', p, { laenge: wegLaenge(p.weg) }); }
+      const da = [];
+      for (const nr of geher) { const p = P[nr]; if (!W.stufen.istDran(p.id)) continue; const sek = (W.runde - p.r) * F.DT; p.r = W.runde; if (!p.weg) continue;
+        const fern = W.stufen.ist(p.id) === 'fern'; if (geh(p, V * sek * (fern ? F.TEMPO : 1))) da.push(p); else W.stufen.figur(p.id, p.x, p.z); }
+      if (da.length) { const weg = new Set(da.map(p => p.nr)); geher = geher.filter(nr => !weg.has(nr)); for (const p of da) { const k = p.ziel; if (p.ersatzHeim) { p.ersatzHeim = 0; } komm(p, k); } }
+      if (BL) { nlSchnitt(); if (neueMinute) nlTakt(false); else if (W.runde % 6 === 0) nlTakt(true); if (NL.length) nlSchritt(); }
+    }
+    // ---------- nach Plan setzen: Spielbeginn und Zeitsprung („ausgewählt, nicht ausgeführt“) ----------
+    function setze(t) {
+      wecker.clear(); geher = []; schlange = []; bel.fill(0); belPers.fill(0); letzte = Math.floor(t / 60);
+      for (const n of NL) nlWeg(n, 'zeitsprung'); NL = []; nlSchnittBis = W.runde + SCHNITT_RUNDEN;                                                         // Zeitsprung: die Straße wird neu belegt
+      for (const p of P) { W.stufen.weg(p.id); p.ort = -1; p.modus = null; p.weg = null; p.dann = -1; p.ersatz = -1; p.ersatzBlock = -1; p.ersatzHeim = 0; if (p.d.l === 'schule' || p.d.ar === 'aus:bahn') p.tor = p.torAnfang ?? p.tor; }
+      for (const p of P) { const c = blockBei(p, t); let k = c.b.ort;
+        if (k !== AUS && O[k].gast && p.ref.ar !== k && bel[k] - belPers[k] >= O[k].pl) { k = p.heim; p.ersatz = k; p.ersatzBlock = c.tag * 100 + c.bi; }
+        betritt(p, k); p.tun = k === c.b.ort ? c.b.was : 'zuhause'; stell(p, c.tag * 1440 + c.b.b); }
+    }
+    for (const p of P) p.torAnfang = p.tor;
+    // ---------- Auskunft ----------
+    L.punkt = (i) => NP[i];
+    L.planVon = (p, tag) => planVon(p, tag).map(b => ({ a: b.a, b: b.b, was: b.was, ort: b.ort }));
+    L.lage = (p) => { const c = blockBei(p, W.uhr.t), wartet = p.tun === 'wartet'; return { block: c.bi, was: c.b.was, tun: p.tun, ort: (p.ort >= 0 && !wartet) ? p.ort : null, unterwegs: !!p.modus || wartet, von: wartet ? p.ort : p.von, ziel: (p.dann === AUS || wartet) ? AUS : p.ziel, ersatz: p.ersatzBlock === c.tag * 100 + c.bi, modus: p.modus }; };
+    L.zaehle = () => { const z = { drin: 0, draussen: 0, fuss: 0, fahrt: 0, auswaerts: 0, tun: {} }; for (const p of P) { if (p.modus === 'fuss') z.fuss++; else if (p.modus === 'fahrt') z.fahrt++; else if (p.ort === AUS) z.auswaerts++; else if (O[p.ort].aussen) z.draussen++; else z.drin++; const k = p.modus || p.tun; z.tun[k] = (z.tun[k] || 0) + 1; } return z; };
+    // ---------- Spielstand ----------
+    const zahl = (x) => typeof x === 'number' && Number.isFinite(x), ganz = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
+    const zustand = {
+      lies: () => ({ fassung: 1, letzte, geher: geher.slice(), schlange: schlange.slice(), nl: { nr: nlNr, sb: nlSchnittBis, sp: [...nlLetzt].map(([id, a]) => [id, a[0], a[1]]), l: NL.map(n => [n.nr, n.heim, n.ziel, n.x, n.z, n.r, n.ws, n.weg.slice(n.wi)]) },
+        p: P.map(p => { const a = [p.ort, p.tun, p.w, p.ersatz, p.ersatzBlock, p.tor]; if (p.modus || p.tun === 'wartet' || (p.ort >= 0 && p.ort < AUS && O[p.ort].aussen)) a.push(p.modus === 'fuss' ? 1 : p.modus === 'fahrt' ? 2 : 0, p.von, p.ziel, p.dann, p.an, p.seit, p.x, p.z, p.r, p.ws, p.ersatzHeim ? 1 : 0, p.weg ? p.weg.slice(p.wi) : null); return a; }) }),
+      pruefe: (d) => !!d && d.fassung === 1 && ganz(d.letzte, 0, 1e9) && Array.isArray(d.p) && d.p.length === P.length && Array.isArray(d.geher) && Array.isArray(d.schlange)
+        && d.geher.every(n => ganz(n, 0, P.length - 1)) && d.schlange.every(n => ganz(n, 0, P.length - 1)) && new Set(d.geher).size === d.geher.length
+        && d.p.every(a => Array.isArray(a) && (a.length === 6 || a.length === 18) && ganz(a[0], -1, AUS) && typeof a[1] === 'string' && ganz(a[2], -1, 1e9) && ganz(a[3], -1, AUS) && ganz(a[4], -1, 1e9) && ganz(a[5], -1, AUS - 1)
+          && (a.length === 6 ? a[0] >= 0 : (ganz(a[6], 0, 2) && ganz(a[7], -1, AUS) && ganz(a[8], -1, AUS) && ganz(a[9], -1, AUS) && zahl(a[10]) && zahl(a[11]) && zahl(a[12]) && zahl(a[13]) && ganz(a[14], 0, 1e12) && zahl(a[15]) && a[15] >= 0
+            && (a[17] === null || (Array.isArray(a[17]) && a[17].length >= 1 && a[17].every(k => ganz(k, 0, NP.length - 1)))) && (a[6] === 0) === (a[0] >= 0) && (a[6] !== 1 || a[8] >= 0))))
+        && d.geher.every(n => d.p[n].length === 18 && d.p[n][6] === 1)
+        && !!d.nl && ganz(d.nl.nr, 0, 1e12) && ganz(d.nl.sb, -1, 1e12) && Array.isArray(d.nl.sp) && d.nl.sp.every(a => Array.isArray(a) && a.length === 3 && typeof a[0] === 'string' && zahl(a[1]) && zahl(a[2])) && Array.isArray(d.nl.l) && d.nl.l.length <= 10000 && d.nl.l.every(a => Array.isArray(a) && a.length === 8 && ganz(a[0], 1, d.nl.nr) && ganz(a[1], 0, AUS - 1) && ganz(a[2], 0, AUS - 1)
+          && zahl(a[3]) && zahl(a[4]) && ganz(a[5], 0, 1e12) && zahl(a[6]) && a[6] >= 0 && Array.isArray(a[7]) && a[7].length >= 1 && a[7].every(k => ganz(k, 0, nK - 1)))
+        && new Set(d.nl.l.map(a => a[0])).size === d.nl.l.length && (() => { const je = new Map(); for (const a of d.nl.l) je.set(a[1], (je.get(a[1]) || 0) + 1); for (const [k, n] of je) if (n > nlAnfang[k]) return false; return true; })(),
+      schreibe: (d) => {
+        wecker.clear(); bel.fill(0); belPers.fill(0); letzte = d.letzte;   // die Figuren der Stufen stellt das Fundament selbst wieder her (Teil „stufen“)
+        geher = d.geher.slice(); schlange = d.schlange.slice();
+        nl.set(nlAnfang); nlNr = d.nl.nr; nlSchnittBis = d.nl.sb; nlLetzt.clear(); for (const a of d.nl.sp) nlLetzt.set(a[0], [a[1], a[2]]); NL = d.nl.l.map(a => { nl[a[1]]--; return { nr: a[0], id: 'n' + a[0], heim: a[1], ziel: a[2], x: a[3], z: a[4], r: a[5], ws: a[6], wi: 0, weg: a[7].slice() }; });
+        d.p.forEach((a, i) => { const p = P[i]; p.tag = null; p.ort = a[0]; p.tun = a[1]; p.ersatz = a[3]; p.ersatzBlock = a[4]; p.tor = a[5]; p.modus = null; p.weg = null; p.von = -1; p.ziel = -1; p.dann = -1; p.an = 0; p.seit = 0; p.ws = 0; p.wi = 0; p.ersatzHeim = 0;
+          if (a.length === 18) { p.modus = a[6] === 1 ? 'fuss' : a[6] === 2 ? 'fahrt' : null; p.von = a[7]; p.ziel = a[8]; p.dann = a[9]; p.an = a[10]; p.seit = a[11]; p.x = a[12]; p.z = a[13]; p.r = a[14]; p.ws = a[15]; p.ersatzHeim = a[16]; p.weg = a[17] ? a[17].slice() : null; }
+          if (p.ort >= 0 && p.ort < AUS) { bel[p.ort]++; if (p.ref.ar === p.ort) belPers[p.ort]++; if (a.length === 6) stehe(p, p.ort); }
+          if (a[2] >= 0) { p.w = a[2]; let l = wecker.get(a[2]); if (!l) wecker.set(a[2], l = []); l.push(p.nr); } else p.w = -1; });
+      }
+    };
+    W.anmelden('leute', { reihe: 'leute', schritt, springe: (von, bis) => setze(bis), zustand });
+    setze(W.uhr.t);
+    return L;
+  }
+  const Leben = { neu };
+  if (typeof module === 'object' && module.exports) module.exports = Leben; else wurzel.Leben = Leben;
+})(typeof globalThis !== 'undefined' ? globalThis : this);

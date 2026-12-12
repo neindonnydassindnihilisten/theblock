@@ -126,10 +126,11 @@ const ev = async (p, fn, arg) => { try { return await p.evaluate(fn, arg); } cat
   const pl = await ev(p, () => {
     const W = window.__welt; window.__entwickler(true); localStorage.clear(); const s = window.__speichern();
     const knopf = [...document.querySelectorAll('#devliste button')].find(b2 => /Probe-Punkte/.test(b2.textContent)); if (!knopf) return { fehler: 'kein Knopf Probe-Punkte' };
-    knopf.click(); const an0 = W.stufen.f.size;
+    const proben = () => [...W.stufen.f.keys()].filter(k => k.startsWith('probe')).length;   /* nur die Probe-Punkte zählen: mit Stufe 2 stehen auch Leute in den Stufen */
+    knopf.click(); const an0 = proben();
     const txt = localStorage.getItem('theblock.spielstand'), d = JSON.parse(txt); d.teile.spieler.x += 50; localStorage.setItem('theblock.spielstand', JSON.stringify(d));
-    const l1 = window.__laden(), nachFehl = W.stufen.f.size, sys1 = W.systeme.some(q => q.name === 'probe');
-    localStorage.setItem('theblock.spielstand', txt); const l2 = window.__laden(), nachGut = W.stufen.f.size, sys2 = W.systeme.some(q => q.name === 'probe');
+    const l1 = window.__laden(), nachFehl = proben(), sys1 = W.systeme.some(q => q.name === 'probe');
+    localStorage.setItem('theblock.spielstand', txt); const l2 = window.__laden(), nachGut = proben(), sys2 = W.systeme.some(q => q.name === 'probe');
     window.__entwickler(false);
     return { s: s.ok, an0, l1: l1.ok, nachFehl, sys1, l2: l2.ok, nachGut, sys2 };
   });

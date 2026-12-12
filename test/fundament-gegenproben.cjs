@@ -35,7 +35,10 @@ const G = [
   ['chronik_unsortiert', 'FU5', "while (i > 0 && (this.taten[i - 1].t > k.t || (this.taten[i - 1].t === k.t && this.taten[i - 1].nr > k.nr))) i--;", ''],
   ['kein_deckel_je_runde', 'FU4', 'this.neu.length > VERTEILEN_JE_RUNDE ?', 'false ?'],
   ['sprung_im_sprung', 'FU4', '|| this.springt) return false;', ') return false;'],
-  ['im_bild_egal', 'FU7', "if ((f.st === 'nah' || s === 'nah') && this.imBild(f.x, f.z)) return;", ''],
+  ['im_bild_egal', 'FU7', "if ((f.st === 'nah' || s === 'nah') && !f.neu && this.imBild(f.x, f.z)) return;", ''],
+  ['neue_figur_wie_alle', 'FU7', "if ((f.st === 'nah' || s === 'nah') && !f.neu && this.imBild(f.x, f.z)) return;", "if ((f.st === 'nah' || s === 'nah') && this.imBild(f.x, f.z)) return;"],
+  ['neu_bleibt_ewig', 'FU7', "f.st = s; f.neu = false; w++;", "f.st = s; w++;"],
+  ['neu_nicht_im_spielstand', 'FU7', "f.neu ? [f.id, f.x, f.z, f.st, 1] : [f.id, f.x, f.z, f.st]", "[f.id, f.x, f.z, f.st]"],
   ['stufen_pruefe_lasch', 'FU6', 'return n.nah <= this.grenzen.kontingentNah && n.mittel <= this.grenzen.kontingentMittel;', 'return true;'],
 ];
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'fundament-gp-'));

@@ -1,0 +1,28 @@
+ROT  LW1 Leute in der Spieldatei: 3 485 Benannte, jeder an genau einer Stelle, System „leute“ angemeldet
+      null []
+ROT  LW2 Markt um 11 Uhr
+      Leute fehlen in dieser Datei
+ROT  LW3 auf dem Gehwegnetz
+      Leute fehlen in dieser Datei
+ROT  LW4 niemand entsteht im Bild
+      Leute fehlen in dieser Datei
+ROT  LW5 Benannte kommen aus Türen
+      Leute fehlen in dieser Datei
+ROT  LW6 Entwickler-Hilfen
+      Leute fehlen in dieser Datei
+ROT  LW7 Sprungpunkte
+      Leute fehlen in dieser Datei
+ROT  LW8 Speichern und Laden
+      Leute fehlen in dieser Datei
+ROT  LW9 Zeitsprung
+      Leute fehlen in dieser Datei
+ROT  LW10 Rechenzeit
+      Leute fehlen in dieser Datei
+ROT  LW11 gezeichnet
+      Leute fehlen in dieser Datei
+ROT  LW12 Kontingent
+      Leute fehlen in dieser Datei
+grün LW13 Seite ohne Fehler (Browser)
+      []
+LW ROT: 1 von 13 Teilen (der-block-fundament.html)
+rc=1

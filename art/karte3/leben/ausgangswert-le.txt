@@ -1,0 +1,31 @@
+ROT  LE1  – Kern oder Daten fehlen (Cannot find module '/home/user/theblock/tools/leben/leben.js'
+Require stack:
+- /home/user/theblock/test/leben.cjs)
+ROT  LE2  – Kern oder Daten fehlen (Cannot find module '/home/user/theblock/tools/leben/leben.js'
+Require stack:
+- /home/user/theblock/test/leben.cjs)
+ROT  LE3  – Kern oder Daten fehlen (Cannot find module '/home/user/theblock/tools/leben/leben.js'
+Require stack:
+- /home/user/theblock/test/leben.cjs)
+ROT  LE4  – Kern oder Daten fehlen (Cannot find module '/home/user/theblock/tools/leben/leben.js'
+Require stack:
+- /home/user/theblock/test/leben.cjs)
+ROT  LE5  – Kern oder Daten fehlen (Cannot find module '/home/user/theblock/tools/leben/leben.js'
+Require stack:
+- /home/user/theblock/test/leben.cjs)
+ROT  LE6  – Kern oder Daten fehlen (Cannot find module '/home/user/theblock/tools/leben/leben.js'
+Require stack:
+- /home/user/theblock/test/leben.cjs)
+ROT  LE7  – Kern oder Daten fehlen (Cannot find module '/home/user/theblock/tools/leben/leben.js'
+Require stack:
+- /home/user/theblock/test/leben.cjs)
+ROT  LE8  – Kern oder Daten fehlen (Cannot find module '/home/user/theblock/tools/leben/leben.js'
+Require stack:
+- /home/user/theblock/test/leben.cjs)
+ROT  LE9  – Kern oder Daten fehlen (Cannot find module '/home/user/theblock/tools/leben/leben.js'
+Require stack:
+- /home/user/theblock/test/leben.cjs)
+ROT  LE10  – Kern oder Daten fehlen (Cannot find module '/home/user/theblock/tools/leben/leben.js'
+Require stack:
+- /home/user/theblock/test/leben.cjs)
+Leute-Kern: 0 von 10 grün

@@ -1,0 +1,45 @@
+{
+ "hinweis": "Tagesablauf je Lage und Gruppe für Stufe 2 (Bauzettel docs/plan/bauzettel-stufe2-leute.md). ALLES PLATZHALTER von Claude, bis Dudel die Fragerunde Tagesablauf je Schicht beantwortet hat (Gesamtplan Frage 10). Zeiten in Minuten des Tages; von = frühester und spätester Beginn, dauer = kürzeste und längste Dauer, p = Anteil der Tage. Die Reihenfolge der Zeilen ist der Vorrang. ort: h Zuhause, ar Arbeit, ek Einkauf, ki Kiosk oder Imbiss, kn Stammkneipe, gr Grün oder Platz, rv Revier der Gruppe, O:… fester Ort. wie = Zeilen einer anderen Rolle kommen dahinter. Was nicht verplant ist, ist Zuhause (sonst-Ort).",
+ "quellen": "Stoßzeiten 7–8 und 16:30–17:30 Uhr, knapp 3 Wege je Tag, Freizeit und Einkauf mehr Wege als Arbeit (bevoelkerung.md 2 und 5); Einfache gehen in Altstadt, Hafenvorstadt und Bahnhofsviertel aus (Gesamtplan Frage 7).",
+ "gehen_m_je_s": 1.4, "rad_m_je_s": 4.0, "auto_m_je_s": 8.0, "rad_ab_m": 600, "auto_ab_m": 900, "umweg": 1.3,
+ "warten_am_halt_min": 30,
+ "rollen": {
+  "arbeit": {
+   "werktag": [{"was": "dienst"}, {"was": "einkauf", "ort": "ek", "nach_dienst": [5, 30], "dauer": [15, 35], "p": 0.35}, {"was": "kneipe", "ort": "kn", "von": [1110, 1260], "dauer": [60, 170], "p": 0.25}, {"was": "draussen", "ort": "gr", "von": [1080, 1200], "dauer": [30, 70], "p": 0.12}],
+   "samstag": [{"was": "dienst"}, {"was": "einkauf", "ort": "ek", "von": [540, 720], "dauer": [25, 50], "p": 0.6}, {"was": "draussen", "ort": "gr", "von": [840, 1020], "dauer": [40, 120], "p": 0.3}, {"was": "kneipe", "ort": "kn", "von": [1140, 1290], "dauer": [90, 240], "p": 0.45}],
+   "sonntag": [{"was": "dienst"}, {"was": "draussen", "ort": "gr", "von": [600, 960], "dauer": [40, 120], "p": 0.4}, {"was": "kneipe", "ort": "kn", "von": [1080, 1200], "dauer": [60, 150], "p": 0.15}]
+  },
+  "rente": {
+   "werktag": [{"was": "einkauf", "ort": "ek", "von": [480, 630], "dauer": [20, 45], "p": 0.7}, {"was": "kiosk", "ort": "ki", "von": [640, 720], "dauer": [5, 15], "p": 0.3}, {"was": "draussen", "ort": "gr", "von": [840, 990], "dauer": [40, 110], "p": 0.5}, {"was": "kneipe", "ort": "kn", "von": [960, 1080], "dauer": [60, 120], "p": 0.15}],
+   "samstag": [{"was": "einkauf", "ort": "ek", "von": [480, 630], "dauer": [20, 45], "p": 0.6}, {"was": "draussen", "ort": "gr", "von": [840, 990], "dauer": [40, 110], "p": 0.5}, {"was": "kneipe", "ort": "kn", "von": [960, 1080], "dauer": [60, 120], "p": 0.15}],
+   "sonntag": [{"was": "draussen", "ort": "gr", "von": [600, 930], "dauer": [40, 120], "p": 0.55}]
+  },
+  "schule": {
+   "werktag": [{"was": "dienst"}, {"was": "kiosk", "ort": "ki", "nach_dienst": [5, 30], "dauer": [10, 25], "p": 0.4}, {"was": "draussen", "ort": "gr", "von": [870, 1020], "dauer": [60, 170], "p": 0.6}, {"was": "kneipe", "ort": "kn", "von": [1200, 1290], "dauer": [60, 150], "p": 0.2}],
+   "samstag": [{"was": "draussen", "ort": "gr", "von": [720, 960], "dauer": [60, 200], "p": 0.7}, {"was": "kiosk", "ort": "ki", "von": [660, 1080], "dauer": [10, 30], "p": 0.4}, {"was": "kneipe", "ort": "kn", "von": [1200, 1320], "dauer": [90, 240], "p": 0.4}],
+   "sonntag": [{"was": "draussen", "ort": "gr", "von": [720, 960], "dauer": [60, 200], "p": 0.5}]
+  },
+  "ohne": {
+   "werktag": [{"was": "kiosk", "ort": "ki", "von": [630, 780], "dauer": [15, 60], "p": 0.6}, {"was": "einkauf", "ort": "ek", "von": [800, 900], "dauer": [15, 40], "p": 0.3}, {"was": "draussen", "ort": "gr", "von": [910, 1020], "dauer": [40, 150], "p": 0.5}, {"was": "kneipe", "ort": "kn", "von": [1080, 1200], "dauer": [90, 240], "p": 0.4}],
+   "samstag": [{"was": "kiosk", "ort": "ki", "von": [630, 780], "dauer": [15, 60], "p": 0.6}, {"was": "draussen", "ort": "gr", "von": [840, 1020], "dauer": [40, 150], "p": 0.5}, {"was": "kneipe", "ort": "kn", "von": [1080, 1260], "dauer": [90, 300], "p": 0.5}],
+   "sonntag": [{"was": "kiosk", "ort": "ki", "von": [660, 840], "dauer": [15, 60], "p": 0.5}, {"was": "draussen", "ort": "gr", "von": [840, 1020], "dauer": [40, 150], "p": 0.4}]
+  },
+  "zuhause": {
+   "werktag": [{"was": "einkauf", "ort": "ek", "von": [510, 660], "dauer": [25, 50], "p": 0.75}, {"was": "draussen", "ort": "gr", "von": [870, 990], "dauer": [40, 90], "p": 0.3}, {"was": "kiosk", "ort": "ki", "von": [700, 800], "dauer": [5, 15], "p": 0.2}],
+   "samstag": [{"was": "einkauf", "ort": "ek", "von": [510, 660], "dauer": [25, 50], "p": 0.7}, {"was": "draussen", "ort": "gr", "von": [870, 990], "dauer": [40, 120], "p": 0.4}],
+   "sonntag": [{"was": "draussen", "ort": "gr", "von": [660, 960], "dauer": [40, 120], "p": 0.5}]
+  },
+  "kiezgroesse": {"wie": "ohne", "alle": [{"was": "revier", "ort": "rv", "von": [1140, 1230], "dauer": [330, 450], "p": 0.9}]},
+  "hafenleute": {"wie": "arbeit", "alle": [{"was": "dienst"}, {"was": "revier", "ort": "rv", "von": [900, 1020], "dauer": [90, 200], "p": 0.6}, {"was": "revier", "ort": "rv", "von": [1320, 1400], "dauer": [120, 240], "p": 0.3}]},
+  "baeckerei": {"wie": "arbeit"},
+  "dealer": {"wie": "ohne", "alle": [{"was": "stehen", "ort": "rv", "von": [840, 960], "dauer": [120, 240], "p": 0.7}, {"was": "stehen", "ort": "rv", "von": [1290, 1380], "dauer": [150, 270], "p": 0.8}]},
+  "hehler": {"wie": "ohne", "alle": [{"was": "stehen", "ort": "rv", "von": [660, 780], "dauer": [120, 300], "p": 0.6}]},
+  "taschendieb": {"wie": "ohne", "alle": [{"was": "stehen", "ort": "rv", "von": [830, 880], "dauer": [100, 150], "p": 0.8}, {"was": "stehen", "ort": "rv", "von": [1320, 1380], "dauer": [60, 150], "p": 0.3}]},
+  "autoknacker": {"wie": "ohne", "alle": [{"was": "stehen", "ort": "rv", "von": [120, 180], "dauer": [100, 180], "p": 0.7}]},
+  "schmuggler": {"wie": "ohne", "alle": [{"was": "stehen", "ort": "rv", "von": [100, 200], "dauer": [120, 200], "p": 0.6}]},
+  "penner": {"sonst": "rv", "alle": [{"was": "kiosk", "ort": "ki", "von": [600, 900], "dauer": [20, 60], "p": 0.6}, {"was": "draussen", "ort": "gr", "von": [900, 1100], "dauer": [60, 200], "p": 0.5}]},
+  "flaschensammler": {"wie": "ohne", "alle": [{"was": "sammeln", "ort": "rv", "von": [330, 400], "dauer": [60, 120], "p": 0.9}, {"was": "sammeln", "ort": "gr", "von": [1080, 1200], "dauer": [60, 120], "p": 0.8}]},
+  "strassenmusiker": {"wie": "ohne", "alle": [{"was": "spielen", "ort": "rv", "von": [780, 900], "dauer": [150, 270], "p": 0.85}]},
+  "korb": {"alle": [{"was": "korb", "ort": "O:platz:basketball", "von": [1080, 1140], "dauer": [90, 180], "p": 0.7}]}
+ }
+}

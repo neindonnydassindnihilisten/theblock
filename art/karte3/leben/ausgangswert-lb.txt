@@ -1,0 +1,10 @@
+ROT  LB1 : Datei art/karte3/leben/bevoelkerung.json fehlt
+ROT  LB2 : Datei art/karte3/leben/bevoelkerung.json fehlt
+ROT  LB3 : Datei art/karte3/leben/bevoelkerung.json fehlt
+ROT  LB4 : Datei art/karte3/leben/bevoelkerung.json fehlt
+ROT  LB5 : Datei art/karte3/leben/bevoelkerung.json fehlt
+ROT  LB6 : Datei art/karte3/leben/bevoelkerung.json fehlt
+ROT  LB7 : Datei art/karte3/leben/bevoelkerung.json fehlt
+ROT  LB8 : Datei art/karte3/leben/bevoelkerung.json fehlt
+ROT  LB9 : Datei art/karte3/leben/bevoelkerung.json fehlt
+Bevölkerung: 0 von 9 grün

@@ -789,6 +789,32 @@ D['laedenLicht'] = [dict(id=_l['id'], art=_l['art'], x=_l['x'], y=_l['y'], **({'
 # Fundament (Auftrag 2026-12-10-1832-fundament, Okay 10.12., 19:50): Tastentabelle und Warentabelle als Daten, der Kern als eigenes Skript vor dem Motor
 D['tasten'] = json.load(open('daten/tasten.json'))['handlungen']
 D['waren'] = json.load(open('daten/waren.json'))
+# Stufe 2, Leute (Auftrag 2026-12-12-0127-stufe2-leute, Okay 12.12., 01:27 „Stufe 2: lebende Stadt“): nur mit LEBEN=1; ohne den Schalter bleibt die Datei Byte-gleich
+LEBEN = os.environ.get('LEBEN') == '1'
+if LEBEN:
+    import math as _m
+    D['leben'] = json.load(open('art/karte3/leben/bevoelkerung.json')); D['tagesablauf'] = json.load(open('daten/tagesablauf.json')); D['belegung'] = json.load(open('daten/belegung.json'))
+    _LO = {_o['id']: _o for _o in D['leben']['orte']}; _NB = {}
+    for _e in _G['kanten']: _NB.setdefault(_e[0], []).append((_e[1], _e[3], _e[2])); _NB.setdefault(_e[1], []).append((_e[0], _e[3], _e[2]))
+    def _davor(_id, _weit=9.0):                                              # Punkt auf dem Gehweg rund 9 m neben dem Ort, Blick zum Ort (Regel 16: Sprungpunkt zu jedem neuen Stück)
+        _o = _LO[_id]; _k0 = _o['k']; _d = {_k0: 0.0}; _r = [_k0]; _best = _k0
+        while _r:
+            _k = _r.pop(0)
+            if _d[_k] >= _weit: _best = _k; break
+            for _n, _l, _a in _NB.get(_k, []):
+                if _n not in _d and _a != 'tuer' or (_n not in _d and _k == _k0): _d[_n] = _d[_k] + _l; _r.append(_n); _best = _n
+        _x, _z = _G['punkte'][_best]; return dict(x=round(_x, 1), z=round(_z, 1), blick=round(_m.atan2(_o['x'] - _x, -(_o['y'] - _z)), 3))
+    _LF = 'Die Leute sind Kästen (1,75 m hoch; blau = einfach, braun = arm, rot = wohlhabend, dunkelgrau = Namenlose) – noch keine gezeichneten Figuren. Sie reagieren nicht auf dich, weichen nicht aus und gehen durcheinander hindurch. Keine Autos, Busse und Bahnen. Alle Zeiten und Mengen sind Platzhalter.'
+    for _n, _id, _uhr, _soll in (
+            ('Markt am Vormittag', 'O:platz:markt', 11, '11 Uhr am Markt: ringsum sind Leute zu Fuß unterwegs, sie kommen aus Haustüren und Läden und verschwinden wieder in einer Tür. Graue Kästen sind Namenlose, farbige sind Benannte mit Tagesplan (Rentner beim Einkauf, Leute auf dem Platz). Entwickler-Hilfen (H), Gruppe „Leute“: Zähler, eine Person verfolgen, Tagesplan zeigen.'),
+            ('Berufsverkehr am Bahnhof', 'O:platz:vorplatz', 7, '7 Uhr am Bahnhofsvorplatz: Wer auswärts arbeitet und kein Auto hat, geht jetzt zum Bahnhof und verschwindet im Eingang; zwischen 6:30 und 8 Uhr sind es am meisten. Gegen 16 bis 18 Uhr kommen sie aus dem Bahnhof zurück (mit Z die Uhr vordrehen).'),
+            ('Feierabend in der Platte', 'H:T2812_0', 17, '17 Uhr vor dem größten Hochhaus der Platte Ost: Leute kommen von der Arbeit nach Hause und gehen in die Eingänge, andere gehen noch einkaufen oder in die Kneipe.'),
+            ('Meile bei Nacht', 'L:L134', 23, '23 Uhr auf der Meile: hier ist nachts mehr los als überall sonst. Stammgäste gehen in die Kneipen und den Club, die Kiezgrößen sind unterwegs.'),
+            ('Nachts ist die Stadt leer', 'H:G573', 3, '3 Uhr in der Nordvorstadt: fast niemand ist draußen, höchstens ein einzelner Heimkehrer. Rund 98 von 100 Benannten sind zu Hause (Zähler in den Entwickler-Hilfen).'),
+            ('Haltestelle am Morgen', 'O:halt:15', 7, '7 Uhr an einer Haltestelle: Schüler kommen aus den Häusern ringsum und warten hier. Weil noch keine Bahn fährt, verschwinden sie, sobald du wegsiehst; siehst du lange hin, gehen sie nach einer halben Spielstunde zu Fuß zum Bahnhof.')):
+        _q = dict(x=_LO[_id]['x'], z=_LO[_id]['y'], blick=0.0) if _id == 'O:platz:markt' else _davor(_id)
+        D['orte'].append(dict(n='Test: Leute – ' + _n, k='Leute', fest=1, neu=1, lichtUhr=_uhr, soll=_soll, fehlt=_LF, **_q))
+    print('Leute: %d Benannte, %d Orte, Sprungpunkte %s' % (len(D['leben']['personen']), len(D['leben']['orte']), json.dumps([[o['n'][14:], o['x'], o['z']] for o in D['orte'] if o.get('k') == 'Leute'], ensure_ascii=False)))
 html = open('tools/grund/grund_motor.html').read().replace('__DATEN__', json.dumps(D, ensure_ascii=False, separators=(',', ':')))
 _einmal = lambda alt, neu, was: (html.count(alt) == 1 or sys.exit(was + ': Stelle im Motor nicht genau einmal gefunden: ' + alt[:70])) and html.replace(alt, neu)
 html = _einmal('<script>\nconst T0=performance.now();', '<script>' + open('tools/fundament/fundament.js').read() + '\n</script><script>\nconst T0=performance.now();', 'Fundament')
@@ -885,6 +911,15 @@ for _k, _u in list(D.get('kit', {}).items()):
 print('Licht: %d Fassadenbilder mit Glas-Maske' % _n)
 _k = html.rindex('</script></body></html>')
 html = html[:_k] + '</script><script>' + open('src/k3/licht.js').read() + '\n;' + open('tools/grund/licht_schicht.js').read() + html[_k:]
+if LEBEN:
+    _pk = subprocess.run([sys.executable, 'tools/pruef_kommentar.py', 'tools/leben/leben.js', 'tools/leben/leben_schicht.js'], capture_output=True, text=True)
+    assert _pk.returncode == 0, 'Leute: Code im Zeilenkommentar (F86): ' + _pk.stdout
+    for _alt, _neu in (("</script><script>\nconst T0=performance.now();", "</script><script>" + open('tools/leben/leben.js').read() + "\n</script><script>\nconst T0=performance.now();"),
+                       ("\n // Von weit oben ist die Figur zu klein", "\n if(window.__leuteZeichne)rufe+=__leuteZeichne(setz);\n // Von weit oben ist die Figur zu klein"),
+                       ("<b>THE BLOCK · Fundament</b><small>'+D.info.karte+' · leere Stadt mit Fundament</small>'", "<b>THE BLOCK · Stufe 2, Leute</b><small>'+D.info.karte+' · Stadt mit Leuten (Kästen)</small>'")):
+        html = _einmal(_alt, _neu, 'Leute')
+    _k = html.rindex('</script></body></html>')
+    html = html[:_k] + '</script><script>' + open('tools/leben/leben_schicht.js').read() + html[_k:]
 html = html.replace('__MB__', '%.1f' % (len(html.encode()) / 1e6))
 AUS = os.environ['AUS']
 open(AUS, 'w').write(html)

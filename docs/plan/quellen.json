@@ -581,30 +581,26 @@
    "abgeglichen": "2026-12-02"
   },
   "leben": {
-   "doc": "docs/plan/bauzettel-leben-ab.md",
+   "doc": "docs/plan/bauzettel-stufe2-leute.md",
    "abschnitt": "## Quellen",
    "lesen": [
-    "docs/plan/ausbau-1127.md",
-    "docs/plan/erfahrungen.md",
     "docs/plan/verbindungen.md",
-    "docs/plan/re3-studie.md",
-    "docs/plan/gta2-studie.md",
-    "docs/plan/vorbilder.md",
-    "docs/plan/bewegung.md",
-    "docs/plan/pruefer-vorlage.md"
+    "docs/plan/mehrspieler.md",
+    "docs/plan/bevoelkerung.md",
+    "docs/plan/npc-system.md",
+    "docs/plan/typen.md",
+    "docs/plan/bauzettel-fundament.md"
    ],
-   "hinweis": "AUSBAU-C Anfang/Ende: angelegt 27.11.2026, 17:09 (Ausbau-Lauf 1 der Spur C, Paket C1 Leben). Eigene Wahlen stehen in docs/plan/wahlen-c.md (nicht auf der Leseliste, weil jeder Lauf dort anhängt).",
+   "hinweis": "angelegt 12.12.2026 (Auftrag 2026-12-12-0127-stufe2-leute): Stufe 2 „Die Stadt lebt“, Teil Leute, auf dem Fundament der leeren Stadt.",
    "stand": {
-    "docs/plan/ausbau-1127.md": "c704dc3e8634",
-    "docs/plan/erfahrungen.md": "451d269c5a7a",
     "docs/plan/verbindungen.md": "b102dc7ac3ce",
-    "docs/plan/re3-studie.md": "558573ab09e1",
-    "docs/plan/gta2-studie.md": "0af3acdaee80",
-    "docs/plan/vorbilder.md": "4734ae08cf4d",
-    "docs/plan/bewegung.md": "295b8a0b7401",
-    "docs/plan/pruefer-vorlage.md": "f491d0581eee"
+    "docs/plan/mehrspieler.md": "75f5a1f4c0d0",
+    "docs/plan/bevoelkerung.md": "ce09f1417e48",
+    "docs/plan/npc-system.md": "a47f0e5d5185",
+    "docs/plan/typen.md": "6ac887f05872",
+    "docs/plan/bauzettel-fundament.md": "53a1da61bb67"
    },
-   "abgeglichen": "2026-11-30"
+   "abgeglichen": "2026-12-12"
   },
   "nahkampf": {
    "doc": "docs/plan/bauzettel-nahkampf-ab.md",

@@ -45353,6 +45353,95 @@
     "f5": "Grenzen: Server ohne Grafikkarte; flüssiges Laufen, Maus fangen und Tastensperre prüft Dudel. Die Schutzfrage bleibt wie im Bauzettel.",
     "f6": "Fertig, wenn FU10 24 von 24, alle 15 Gegenproben rot am richtigen Teil, Kern 9 von 9, FU11 unverändert und die Fassung mit Notiz im Projektordner liegt."
    }
+  },
+  {
+   "id": "2026-12-12-0127-stufe2-leute",
+   "zeit": "2026-12-12 01:27",
+   "eingetragen": "2026-12-12 02:37",
+   "system": "leben",
+   "wortlaut": "Projektinhaber (Projekt-Chat, 12.12., 01:26 MEZ): „Das wird doch relativ schnell fertig oder? Könnte man mit fable nicht komplexeres ausarbeiten was mehr Zeit und Energie benötigt?“ Auswahl auf der Karte (01:27): „Stufe 2: lebende Stadt“ („Echte Leute mit Tagesabläufen auf den drei Stufen, Zeugen, Chronik und Gerüchte. Groß, und es fordert das Fundament richtig.“). (01:28) „Falls es früher fertig wird, einfach mit Stufe 3 weitermachen, oder?“ Hinweis der Projekt-Leitung: erst Bauzettel im Stil des Fundament-Bauzettels, dann in Runden bis Samstagabend bauen, je Runde prüfen und eine datierte Fassung mit Notiz in 0-spielversionen legen; streng am Bauzettel bleiben.",
+   "deutung": "Gebaut wird der Teil Leute der Bauliste Stufe 2 (B2-B1 bis B2-B6, B2-B8, B2-L1 bis B2-L3) in sechs Runden nach docs/plan/bauzettel-stufe2-leute.md. Alles, was Dudel noch nicht entschieden hat (Tagesablauf je Schicht, Leute-Typen, Raten), steht als Platzhalter in Daten-Tabellen. Keine Figuren, keine Bilder, kein Verkehr, nichts aus Stufe 3.",
+   "okay": {
+    "wortlaut": "Stufe 2: lebende Stadt",
+    "zeit": "2026-12-12 01:27",
+    "gilt": "Teil Leute der Stufe 2 nach dem Bauzettel docs/plan/bauzettel-stufe2-leute.md: Leute mit Tagesabläufen auf den drei Stufen, Zeugen, Chronik, Gerüchte; dazu aus der Bauliste Kriminalität ohne den Spieler und Notdienste (B2-L2, B2-L3). Platzhalter-Zahlen kann Dudel jederzeit ändern."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Bauzettel Stufe 2, Teil Leute, im Stil des Fundament-Bauzettels: was, was nicht, Dateien, Prüfungen vor dem Bau, Grenzen, Quellen, Annahmen; Abgleich B2-P1.",
+     "status": "offen"
+    },
+    {
+     "nr": 2,
+     "text": "Runde 1: Bevölkerung als Daten (rund 3 500 Benannte, Namenlose als Zahl je Haus, Gruppen, Arbeit).",
+     "status": "offen"
+    },
+    {
+     "nr": 3,
+     "text": "Runde 2: Tagesablauf auf den drei Stufen (Rechenkern, Zeitsprung, Speichern).",
+     "status": "offen"
+    },
+    {
+     "nr": 4,
+     "text": "Runde 3: Leute in der Spieldatei, Namenlose um den Spieler, Entwickler-Hilfen, Sprungpunkte.",
+     "status": "offen"
+    },
+    {
+     "nr": 5,
+     "text": "Runde 4: Zeugen, Chronik, Gerüchte als Zahl je Gebiet.",
+     "status": "offen"
+    },
+    {
+     "nr": 6,
+     "text": "Runde 5: Kriminalität ohne den Spieler; Zeuge geht melden.",
+     "status": "offen"
+    },
+    {
+     "nr": 7,
+     "text": "Runde 6: Notdienste fahren zum Vorfall.",
+     "status": "offen"
+    },
+    {
+     "nr": 8,
+     "text": "Je Runde: Prüfung vor dem Bau mit Ausgangswert, Gegenproben, Fassung mit Notiz in 0-spielversionen.",
+     "status": "offen"
+    }
+   ],
+   "gelesen": {
+    "docs/plan/verbindungen.md": {
+     "zitat": "**Fester Takt, feste Reihenfolge** je Runde: Uhr → Ereignisse verteilen → Stufen zuteilen",
+     "regel": "Die Leute sind ein System in der Reihe „leute“; kein eigener Takt, keine eigene Uhr; derselbe Ablauf auf allen Stufen, nur die Schrittweite ändert sich."
+    },
+    "docs/plan/mehrspieler.md": {
+     "zitat": "**Auf Schienen beschreiben.** Auto = Spur, Stelle, Tempo. Person = Weg, Stelle, Ziel. Keine freie Lage, wo es nicht nötig ist.",
+     "regel": "Eine Person ist Ort oder Weg + Stelle + Ziel auf dem Gehwegnetz; der Tagesplan entsteht aus Person, Tag und festem Zufall und wird nicht gespeichert."
+    },
+    "docs/plan/bevoelkerung.md": {
+     "zitat": "**Freizeit und Einkauf machen mehr Wege als Arbeit.**",
+     "regel": "Alter, Lagen, Wege je Tag und Stoßzeiten kommen aus der Recherche (Abschnitte 2, 4.2, 5); die Verteilung auf Viertel dort gilt nur für Karte 2 und wird nicht übernommen."
+    },
+    "docs/plan/npc-system.md": {
+     "zitat": "**Stufen:** nah, mittel, fern nach Kontingent. Abläufe heißen „geh zur Kneipe\"; wie genau gerechnet wird, entscheidet die Stufe.",
+     "regel": "Wer drinnen ist, ist keine Figur; Zeugen bestimmt der Ereignisweg des Fundaments; wer meldet, muss erst zur Telefonzelle oder Wache."
+    },
+    "docs/plan/typen.md": {
+     "zitat": "Das NPC-System kennt vier Temperamente (mutig, ängstlich, neugierig, aggressiv); sie steuern, wie eine Figur auf Ereignisse reagiert.",
+     "regel": "Nur die vier Temperamente werden benutzt; die 36 Typen sind nicht abgenommen und kommen nicht in den Bau."
+    },
+    "docs/plan/bauzettel-fundament.md": {
+     "zitat": "Scheitert das Laden, bleiben die Probe-Punkte an.",
+     "regel": "Das System meldet sich einmal mit schritt, springe und zustand an; Speichern heißt alles prüfen, dann schreiben; die Figuren der Stufen stellt das Fundament selbst wieder her."
+    }
+   },
+   "vorab": {
+    "f1": "Daten: Hausdaten der Kartenrunde (art/karte3/kartenrunde-s1/haeuser.json: 116 205 Bewohner, 24 000 Arbeitsplätze, nachgezählt), wirtschaft.json (Schicht je Haus, 504 Läden), gehwege.json (14 042 Punkte, alle Türen im großen Netz), kartenrunde-s1.json (230 Telefonzellen, 33 Halte, Wachen).",
+    "f2": "Annahmen im Bauzettel „## Annahmen“, je Punkt an den Daten geprüft. Ungeprüft und so gekennzeichnet: Der Fundament-Kern reicht ohne Änderung; Rechenzeit mit Wegsuche (gemessen in LE7).",
+    "f3": "Ursache statt Stelle: Die alten Bevölkerungsdaten (81 854 Bewohner) passen nicht mehr zur Karte (116 205); deshalb wird die Bevölkerung neu aus den Hausdaten erzeugt statt die alte Datei zu flicken. Die Uhr läuft 30-mal schneller als echt: fern in Spielzeit, nah in echtem Schritt – als Regel im Kern, nicht als Ausnahme.",
+    "f4": "Was unbemerkt falsch sein kann: Leute neben dem Netz (LE3), verlorene Personen (LE2), Zeitsprung und Laufen laufen auseinander (LE5), Speichern verändert den Lauf (LE6), Tagesgang kippt (LE9), Plätze überfüllt (LE8), Rechenzeit (LE7). Zu jeder Prüfung eine Gegenprobe.",
+    "f5": "Grenzen: Server ohne Grafikkarte, flüssiges Laufen prüft Dudel. Tagesablauf, Typen, Raten sind Platzhalter bis zur Fragerunde. Keine Figuren und Bilder, kein Verkehr; wer fährt, ist nicht zu sehen.",
+    "f6": "Fertig je Runde, wenn die Prüfungen grün und die Gegenproben rot sind, die Spieldatei lädt und die Fassung mit Notiz im Projektordner liegt."
+   }
   }
  ]
 }

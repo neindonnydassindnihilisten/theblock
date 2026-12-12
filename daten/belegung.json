@@ -1,0 +1,14 @@
+{
+ "hinweis": "Namenlose um den Spieler (Stufe 2, Runde 3). ALLES PLATZHALTER von Claude. Die Zahl der Namenlosen, die im Umkreis des Spielers zu Fuß unterwegs sind, folgt den Bewohnern der Häuser ringsum und der Uhrzeit. je_1000 = so viele von 1 000 Bewohnern im Umkreis sind zu dieser Stunde zu Fuß draußen (24 Werte, 0 bis 23 Uhr). Die Uhr läuft 30-mal schneller als echt; deshalb wird eine Dichte gehalten und nicht jeder Weg einzeln gezählt. abstand_min_m = näher am Spieler tritt kein Namenloser aus einer Tür; im_bild_ab_m = ist die Tür im Bild zu sehen, muss sie mindestens so weit weg sein (sonst bliebe eine lange Straße vor dem Spieler leer). abstand_max_m = weiter weg entsteht keiner; weg_ab_m = wer weiter weg ist und nicht zu sehen, verschwindet und macht Platz für einen näheren.",
+ "quellen": "Tagesgang der Wege: Stoßzeiten 7–8 und 16:30–17:30 Uhr, nachts fast leer (bevoelkerung.md 2 und 5). Die Höhe der Zahlen ist nicht belegt.",
+ "umkreis_m": 200, "abstand_min_m": 50, "im_bild_ab_m": 70, "abstand_max_m": 130, "weg_ab_m": 230, "ziel_bis_m": 350, "weg_min_m": 30, "weg_max_m": 700,
+ "hoechstens": 110, "neu_je_spielminute": 6, "anteil_heimweg": 0.4, "anteil_besuch": 0.25,
+ "je_1000": {
+  "werktag": [0.6, 0.4, 0.3, 0.3, 0.5, 2, 6, 12, 10, 9, 10, 11, 12, 10, 10, 11, 13, 14, 11, 8, 6, 4, 2.5, 1.2],
+  "samstag": [1.5, 1.2, 0.8, 0.5, 0.5, 1, 2.5, 5, 8, 11, 13, 13, 11, 9, 9, 10, 10, 9, 8, 8, 7, 5, 4, 2.5],
+  "sonntag": [2, 1.5, 1, 0.6, 0.5, 0.6, 1.2, 2.5, 4, 6, 8, 9, 8, 7, 8, 9, 9, 8, 6, 5, 4, 3, 2, 1]
+ },
+ "gebiet_faktor": {"Altstadt": 1.5, "Hafenvorstadt mit der Meile": 1.4, "Bahnhofsviertel": 1.5, "Nordvorstadt": 0.8, "Ostvorstadt": 0.8, "Platte Ost": 0.9, "Platte West": 0.9},
+ "nacht_faktor": {"Hafenvorstadt mit der Meile": 4.0, "Bahnhofsviertel": 2.0, "Altstadt": 1.5},
+ "nacht_von_bis": [21, 4]
+}

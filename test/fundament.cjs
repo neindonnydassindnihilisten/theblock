@@ -225,12 +225,17 @@ pruefe('FU7', 'Stufen nah/mittel/fern mit 3 500 Probe-Punkten: Kontingente gehal
   // Kein Wechsel von oder nach nah im Bild (Grundsatz 8); außer Sicht wechselt er sofort
   const B2 = F.neueWelt({ saat: 24 }); B2.stufen.figur('blick', 1000, 1000); B2.stufen.spieler(1010, 1000); B2.schritt(); let imBild = true; B2.stufen.setzeImBild(() => imBild);
   B2.stufen.spieler(1300, 1000); for (let i = 0; i < 5; i++) B2.schritt(); const bleibt = B2.stufen.ist('blick') === 'nah'; imBild = false; B2.schritt(); const geht = B2.stufen.ist('blick') !== 'nah';
+  // Neue Figur (jemand tritt aus einer Tür, Stufe 2 Runde 3, 12.12.): auch im Bild wird sie beim ersten Einstufen sofort nah – sonst liefe sie im Takt „fern“ vor den Augen des Spielers. Danach gilt die Regel wie für alle; „neu“ reist im Spielstand mit.
+  const B3 = F.neueWelt({ saat: 26 }); B3.stufen.spieler(1000, 1000); B3.stufen.setzeImBild(() => true); B3.schritt(); B3.stufen.figur('tuer', 1040, 1000); B3.schritt(); const neuNah = B3.stufen.ist('tuer') === 'nah';
+  B3.stufen.spieler(1400, 1000); for (let i = 0; i < 5; i++) B3.schritt(); const neuDanach = B3.stufen.ist('tuer') === 'nah';
+  const B4 = F.neueWelt({ saat: 27 }); B4.stufen.spieler(1000, 1000); B4.stufen.setzeImBild(() => true); B4.schritt(); B4.stufen.figur('tuer2', 1040, 1000); const st4 = B4.speichere();
+  const B5 = F.neueWelt({ saat: 27 }); B5.stufen.setzeImBild(() => true); const l5 = B5.lade(st4); B5.schritt(); B4.schritt(); const neuGeladen = l5.ok && B5.stufen.ist('tuer2') === 'nah' && B4.pruefsumme() === B5.pruefsumme();
   // Takt der Mittelstufe: mittel rechnet jede sechste Runde, nah jede Runde
   const T6 = F.neueWelt({ saat: 25 }); T6.stufen.figur('m', 1300, 1000); T6.stufen.figur('n', 1010, 1000); T6.stufen.spieler(1000, 1000); T6.schritt(); let dm = 0, dn = 0;
   for (let i = 0; i < 60; i++) { T6.schritt(); if (T6.stufen.istDran('m')) dm++; if (T6.stufen.istDran('n')) dn++; }
   const takt = T6.stufen.ist('m') === 'mittel' && dm === 10 && dn === 60;
-  const ok = maxNah <= K.kontingentNah && maxMittel <= K.kontingentMittel && maxMittel > 0 && maxWechsel <= K.wechselJeRunde && wechsel <= 1 && wechselM <= 1 && vorFern === 'nah' && R.stufen.ist('rand') === 'fern' && mittel < 4 && p99 < 4 && vollM && gehoben > 0 && bleibt && geht && takt;
-  return { ok, info: `max nah ${maxNah}/${K.kontingentNah}, max mittel ${maxMittel}/${K.kontingentMittel}, max Wechsel ${maxWechsel}/${K.wechselJeRunde}, Flackern nah ${wechsel} mittel ${wechselM}, vorher ${vorFern}, bis fern ${rundenBisFern} Runden, Runde im Mittel ${mittel.toFixed(3)} ms · wie im Spiel p99 ${p99.toFixed(2)} ms, Spitze ${spitze.toFixed(2)} ms · Heben bei vollem Kontingent (${vollM}) nach ${gehoben} Runden · im Bild bleibt ${bleibt}, außer Sicht ${geht} · Takt mittel ${dm}/60, nah ${dn}/60` };
+  const ok = maxNah <= K.kontingentNah && maxMittel <= K.kontingentMittel && maxMittel > 0 && maxWechsel <= K.wechselJeRunde && wechsel <= 1 && wechselM <= 1 && vorFern === 'nah' && R.stufen.ist('rand') === 'fern' && mittel < 4 && p99 < 4 && vollM && gehoben > 0 && bleibt && geht && takt && neuNah && neuDanach && neuGeladen;
+  return { ok, info: `max nah ${maxNah}/${K.kontingentNah}, max mittel ${maxMittel}/${K.kontingentMittel}, max Wechsel ${maxWechsel}/${K.wechselJeRunde}, Flackern nah ${wechsel} mittel ${wechselM}, vorher ${vorFern}, bis fern ${rundenBisFern} Runden, Runde im Mittel ${mittel.toFixed(3)} ms · wie im Spiel p99 ${p99.toFixed(2)} ms, Spitze ${spitze.toFixed(2)} ms · Heben bei vollem Kontingent (${vollM}) nach ${gehoben} Runden · im Bild bleibt ${bleibt}, außer Sicht ${geht} · neue Figur im Bild sofort nah ${neuNah}, danach wie alle ${neuDanach}, nach dem Laden ${neuGeladen} · Takt mittel ${dm}/60, nah ${dn}/60` };
 });
 
 // ---------- FU8 Tasten ----------
