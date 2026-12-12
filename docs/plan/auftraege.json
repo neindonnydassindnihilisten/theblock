@@ -45247,6 +45247,36 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-12-12-0123-fundament-rest",
+   "zeit": "2026-12-12 01:23",
+   "eingetragen": "2026-12-12 01:30",
+   "system": "fundament",
+   "wortlaut": "Projektinhaber (Projekt-Chat, 12.12., 01:23 MEZ): „Können wir über die Nacht bzw bis Samstag Abend etwas aufwändiges mit fable laufen lassen um das Limit auszuschöpfen?“ (01:24) „Sodass sich fable auch lohnt“. Auswahl auf der Karte (01:24): „Fundament fertig ausbauen“ („Fable baut die Fundament-Fassung nach dem Bauzettel Schritt für Schritt bis zu einer stabil spielbaren Basis aus.“). Danach (01:26): „Das wird doch relativ schnell fertig oder? Könnte man mit fable nicht komplexeres ausarbeiten was mehr Zeit und Energie benötigt?“, Auswahl (01:27): „Stufe 2: lebende Stadt“; (01:28) „Falls es früher fertig wird, einfach mit Stufe 3 weitermachen, oder?“. Dieser Auftrag ist nur der erste Teil: das Fundament prüfen und fertig machen. Stufe 2 und Stufe 3 bekommen je einen eigenen Auftrag mit Bauzettel.",
+   "deutung": "Der Bauzettel Fundament ist seit 10.12. gebaut (FU1–FU11 grün, 5b und 5c). „Fertig ausbauen“ heißt deshalb: alle Prüfungen neu laufen lassen, die vier in 5c offen gelassenen Kleinigkeiten beheben, lange Läufe als Stabilitätsprobe, neue datierte Fassung mit Testnotiz. Nichts darüber hinaus (Hinweis der Projekt-Leitung: streng am Bauzettel bleiben).",
+   "okay": {
+    "wortlaut": "Fundament fertig ausbauen",
+    "zeit": "2026-12-12 01:24",
+    "gilt": "Reste des Bauzettels Fundament (Abschnitt 5c „Offen gelassen“) und Prüfen; Grundlage bleibt das Okay „passt so“ vom 10.12., 19:50 zum ganzen Bauzettel."
+   },
+   "anforderungen": [
+    {
+     "nr": 1,
+     "text": "Alle Fundament-Prüfungen am heutigen Stand neu laufen lassen (FU1–FU11, Gegenproben).",
+     "status": "offen"
+    },
+    {
+     "nr": 2,
+     "text": "Die vier in Bauzettel 5c offen gelassenen Kleinigkeiten beheben, Prüfung je Punkt vor dem Bau.",
+     "status": "offen"
+    },
+    {
+     "nr": 3,
+     "text": "Neue datierte Fassung in 0-spielversionen mit kurzer Notiz zum Testen.",
+     "status": "offen"
+    }
+   ]
   }
  ]
 }

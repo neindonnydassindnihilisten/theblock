@@ -112,6 +112,33 @@ const ev = async (p, fn, arg) => { try { return await p.evaluate(fn, arg); } cat
   // Uhr der Licht-Schicht geht nur vorwärts über den Zeitsprung
   const lu = await ev(p, () => { const W = window.__welt, t0 = W.uhr.t; window.__uhr.t = t0 + 7200; const a = W.uhr.t - t0; window.__uhr.t = t0; const b2 = W.uhr.t - t0; return { vor: a, zurueck: b2 }; });
   pruefe('Uhr-Haken des Lichts: vorwärts als Zeitsprung, rückwärts abgelehnt', lu && lu.vor === 7200 && lu.zurueck === 7200, JSON.stringify(lu));
+  // ---------- Reste aus Bauzettel 5c „Offen gelassen“ (Auftrag 2026-12-12-0123-fundament-rest; vor dem Bau geschrieben, Ausgangswert an der Fassung vom 10.12. rot) ----------
+  // Zweimal Esc kurz hintereinander: Pause an und gleich wieder aus (beide zählen). Nur wenn der Browser selbst die Maus freigegeben hat, zählt dieselbe Taste 0,35 s lang nicht.
+  const esc2 = await ev(p, async () => {
+    const W = window.__welt, esc = () => window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Escape', bubbles: true }));
+    window.__pause(false); esc(); const a = W.pausiert; esc(); const b2 = W.pausiert;                      // von der Taste: beide zählen
+    document.dispatchEvent(new Event('pointerlockchange')); const c = W.pausiert; esc(); const d = W.pausiert;   // vom Browser: dieselbe Taste zählt nicht
+    await new Promise(ok => setTimeout(ok, 450)); esc(); const e2 = W.pausiert;
+    return { a, b: b2, c, d, e: e2 };
+  });
+  pruefe('zweimal Esc schnell: beide zählen; nach Freigabe der Maus durch den Browser zählt Esc 0,35 s nicht', esc2 && esc2.a === true && esc2.b === false && esc2.c === true && esc2.d === true && esc2.e === false, JSON.stringify(esc2));
+  // Scheitert das Laden, bleiben die Probe-Punkte an; gelingt es, sind sie aus (sie stehen nicht im Spielstand)
+  const pl = await ev(p, () => {
+    const W = window.__welt; window.__entwickler(true); localStorage.clear(); const s = window.__speichern();
+    const knopf = [...document.querySelectorAll('#devliste button')].find(b2 => /Probe-Punkte/.test(b2.textContent)); if (!knopf) return { fehler: 'kein Knopf Probe-Punkte' };
+    knopf.click(); const an0 = W.stufen.f.size;
+    const txt = localStorage.getItem('theblock.spielstand'), d = JSON.parse(txt); d.teile.spieler.x += 50; localStorage.setItem('theblock.spielstand', JSON.stringify(d));
+    const l1 = window.__laden(), nachFehl = W.stufen.f.size, sys1 = W.systeme.some(q => q.name === 'probe');
+    localStorage.setItem('theblock.spielstand', txt); const l2 = window.__laden(), nachGut = W.stufen.f.size, sys2 = W.systeme.some(q => q.name === 'probe');
+    window.__entwickler(false);
+    return { s: s.ok, an0, l1: l1.ok, nachFehl, sys1, l2: l2.ok, nachGut, sys2 };
+  });
+  pruefe('Laden gescheitert: Probe-Punkte bleiben an; Laden gelungen: aus', pl && pl.s && pl.an0 === 3500 && pl.l1 === false && pl.nachFehl === 3500 && pl.sys1 === true && pl.l2 === true && pl.nachGut === 0 && pl.sys2 === false, JSON.stringify(pl));
+  // Anzeige „Fundament: … Schritte, … ms“ im Entwickler-Modus misst wirklich (stand bis 12.12. hinter einem Zeilenkommentar und zeigte immer 0; gefunden von tools/pruef_kommentar.py)
+  const mess = await ev(p, async () => { window.__entwickler(true); window.__pause(false); let n = 0, txt = '';
+    for (let i = 0; i < 40 && n === 0; i++) { await new Promise(ok => setTimeout(ok, 250)); txt = document.getElementById('mess').textContent; const m = /(\d+) Schritte/.exec(txt); if (m) n = Math.max(n, +m[1]); }
+    window.__entwickler(false); return { n, txt: txt.slice(-90) }; });
+  pruefe('Entwickler-Anzeige zählt die Schritte je Bild (nicht immer 0)', mess && mess.n > 0, JSON.stringify(mess));
   const fehler1 = await ev(p, () => window.__welt ? window.__welt.fehlerZahl : -1);
   pruefe('Seite 1 ohne Fehler (Browser und Fundament)', f.length === 0 && fehler1 === 0, JSON.stringify(f.slice(0, 3)) + ' Fundament-Fehler ' + fehler1);
   await p.close();
@@ -123,6 +150,13 @@ const ev = async (p, fn, arg) => { try { return await p.evaluate(fn, arg); } cat
   catch (e) { los = { fehler: e.message.split('\n')[0] }; }
   pruefe('Starttafel: Welt steht bis zum Knopf, dann läuft sie; ?entwickler=1 schaltet den Modus', st && st.tafel === 'start' && st.steht && st.entw === true && los && !los.tafel && los.laeuft, JSON.stringify({ st, los }));
   pruefe('Seite 2 ohne Fehler', s2.f.length === 0, JSON.stringify(s2.f.slice(0, 3)));
+  await s2.p.close();
+  // ---------- Seiten 3 und 4: Prüfadressen (?ort, ?x, ?z, ?uhr, ?gier, ?neig) wirken nur mit ?entwickler=1 (Bauzettel 5c, erster offener Punkt) ----------
+  const adr = async (frage) => { const s = await oeffne(b, frage); const r = await ev(s.p, () => ({ x: __sp.x, z: __sp.z, start: [D.start[0], D.start[1]], ort: [D.orte[5].x, D.orte[5].z], stunde: window.__welt.uhr.stunde, gier: __kam.gier, start2: D.start[2] })); await s.p.close(); return { r, f: s.f }; };
+  const a3 = await adr('?direkt=1&ort=5&uhr=11&gier=2.5'), a4 = await adr('?direkt=1&entwickler=1&ort=5&uhr=11');
+  const nah = (r, q) => !!r && Array.isArray(q) && Math.hypot(r.x - q[0], r.z - q[1]) < 0.5;
+  pruefe('Prüfadressen ohne Entwickler-Modus wirkungslos (Start, 8 Uhr)', a3.r && nah(a3.r, a3.r.start) && !nah(a3.r, a3.r.ort) && a3.r.stunde === 8 && a3.r.gier === a3.r.start2 && a3.f.length === 0, JSON.stringify(a3));
+  pruefe('Prüfadressen mit ?entwickler=1 wirken (Sprungpunkt 5, 11 Uhr)', a4.r && nah(a4.r, a4.r.ort) && a4.r.stunde === 11 && a4.f.length === 0, JSON.stringify(a4));
   await b.close();
   const gruen = teile.filter(t => t[1]).length, ok = gruen === teile.length;
   if (process.argv.includes('--json')) console.log(JSON.stringify({ ok, teile }));

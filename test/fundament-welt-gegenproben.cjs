@@ -13,6 +13,13 @@ const PROBEN = [
   ['ohne_schutzfrage', 'Schutzfrage', "window.__schutz=true;", ""],
   ['steht_nicht_gespeichert', 'Bodenhöhe', "steht=d.steht===null?undefined:d.steht;", "steht=undefined;"],
   ['uhr_rueckwaerts', 'Uhr-Haken', "else if(d<0)console.warn(", "else if(d<0&&(W.uhr.t+=d))console.warn("],
+  // Reste aus Bauzettel 5c (Auftrag 2026-12-12-0123-fundament-rest)
+  ['esc_sperre_immer', 'zweimal Esc', "TAFEL.vomBrowser&&performance.now()-TAFEL.seit<350", "performance.now()-TAFEL.seit<350"],
+  ['esc_sperre_nie', 'zweimal Esc', "if(MAUS.eigen){MAUS.eigen=false;return}if(!TAFEL.art){pauseSchalten(true);TAFEL.vomBrowser=true}", "if(MAUS.eigen){MAUS.eigen=false;return}if(!TAFEL.art){pauseSchalten(true)}"],
+  ['probe_aus_bei_fehler', 'Probe-Punkte bleiben', "const r=W.lade(text);if(r.ok){probeSchalten(false);fest()}return r}", "probeSchalten(false);const r=W.lade(text);if(r.ok)fest();return r}"],
+  ['adresse_ohne_modus', 'Prüfadressen ohne', "function pruefAdresse(){if(!ENTW_ADR)return;", "function pruefAdresse(){"],
+  ['adresse_tot', 'Prüfadressen mit', "bauen();pruefAdresse();", "bauen();"],
+  ['anzeige_tot', 'Entwickler-Anzeige', "SCHRITT.ms=performance.now()-s0;SCHRITT.n=W.runde-r0;", ""],
 ];
 const html = fs.readFileSync(datei, 'utf8'); let gut = 0;
 for (const [name, teil, alt, neu] of PROBEN) {
